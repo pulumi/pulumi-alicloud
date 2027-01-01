@@ -91,14 +91,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eds/nasFileSystem:NasFileSystem")
 public class NasFileSystem extends com.pulumi.resources.CustomResource {
     /**
-     * The description of nas file system.
+     * Description of the NAS file system.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of nas file system.
+     * @return Description of the NAS file system.
      * 
      */
     public Output<Optional<String>> description() {
@@ -133,28 +133,34 @@ public class NasFileSystem extends com.pulumi.resources.CustomResource {
         return this.mountTargetDomain;
     }
     /**
-     * The name of nas file system.
+     * Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      * 
      */
     @Export(name="nasFileSystemName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> nasFileSystemName;
 
     /**
-     * @return The name of nas file system.
+     * @return Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      * 
      */
     public Output<Optional<String>> nasFileSystemName() {
         return Codegen.optional(this.nasFileSystemName);
     }
     /**
-     * The ID of office site.
+     * Workspace ID.
      * 
      */
     @Export(name="officeSiteId", refs={String.class}, tree="[0]")
     private Output<String> officeSiteId;
 
     /**
-     * @return The ID of office site.
+     * @return Workspace ID.
      * 
      */
     public Output<String> officeSiteId() {
@@ -175,18 +181,32 @@ public class NasFileSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.reset);
     }
     /**
-     * The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+     * (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+     * @return (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
      * 
      */
     public Output<String> status() {
         return this.status;
+    }
+    /**
+     * (String, Available since v2.8.0) The zone ID of the NAS file system.
+     * 
+     */
+    @Export(name="zoneId", refs={String.class}, tree="[0]")
+    private Output<String> zoneId;
+
+    /**
+     * @return (String, Available since v2.8.0) The zone ID of the NAS file system.
+     * 
+     */
+    public Output<String> zoneId() {
+        return this.zoneId;
     }
 
     /**

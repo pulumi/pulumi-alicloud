@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomPropertiesPropertyPropertyValue {
     /**
-     * @return The value of an attribute.
+     * @return (String) The value of an attribute.
      * 
      */
     private String propertyValue;
     /**
-     * @return The value of an attribute id.
+     * @return (String) The value of an attribute id.
      * 
      */
     private String propertyValueId;
 
     private GetCustomPropertiesPropertyPropertyValue() {}
     /**
-     * @return The value of an attribute.
+     * @return (String) The value of an attribute.
      * 
      */
     public String propertyValue() {
         return this.propertyValue;
     }
     /**
-     * @return The value of an attribute id.
+     * @return (String) The value of an attribute id.
      * 
      */
     public String propertyValueId() {

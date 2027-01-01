@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Returns `Opened` when `enable` is `On`, or an empty string otherwise. This is a compatibility value, not the actual service status.
+        (String) Returns `Opened` when `enable` is `On`, or an empty string otherwise. This is a compatibility value, not the actual service status.
         """
         return pulumi.get(self, "status")
 
@@ -89,7 +89,7 @@ def get_service(enable: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
     """
     __args__ = dict()
     __args__['enable'] = enable
@@ -119,7 +119,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
     """
     __args__ = dict()
     __args__['enable'] = enable

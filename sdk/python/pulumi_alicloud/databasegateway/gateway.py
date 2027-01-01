@@ -67,7 +67,7 @@ class _GatewayState:
 
         :param pulumi.Input[_builtins.str] gateway_desc: The description of Gateway.
         :param pulumi.Input[_builtins.str] gateway_name: The name of the Gateway.
-        :param pulumi.Input[_builtins.str] status: The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         """
         if gateway_desc is not None:
             pulumi.set(__self__, "gateway_desc", gateway_desc)
@@ -104,7 +104,7 @@ class _GatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         """
         return pulumi.get(self, "status")
 
@@ -127,7 +127,7 @@ class Gateway(pulumi.CustomResource):
 
         For information about Database Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/doc-detail/123415.htm).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0+.
 
         ## Example Usage
 
@@ -167,7 +167,7 @@ class Gateway(pulumi.CustomResource):
 
         For information about Database Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/doc-detail/123415.htm).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0+.
 
         ## Example Usage
 
@@ -244,7 +244,7 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] gateway_desc: The description of Gateway.
         :param pulumi.Input[_builtins.str] gateway_name: The name of the Gateway.
-        :param pulumi.Input[_builtins.str] status: The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -287,7 +287,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         """
         return pulumi.get(self, "status")
 

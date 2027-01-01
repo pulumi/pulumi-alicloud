@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetPublicIpAddressPoolsPoolResult
     {
         /// <summary>
-        /// The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+        /// (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the Vpc Public Ip Address Pool.
+        /// (String) The description of the Vpc Public Ip Address Pool.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Vpc Public Ip Address Pool.
+        /// (String) The ID of the Vpc Public Ip Address Pool.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+        /// (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
         /// </summary>
         public readonly bool IpAddressRemaining;
         /// <summary>
-        /// The Internet service provider.
+        /// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
         /// </summary>
         public readonly string Isp;
         /// <summary>
-        /// The ID of the Vpc Public Ip Address Pool.
+        /// (String) The ID of the Vpc Public Ip Address Pool.
         /// </summary>
         public readonly string PublicIpAddressPoolId;
         /// <summary>
-        /// The name of the Vpc Public Ip Address Pool.
+        /// The name of the VPC Public IP address pool.
         /// </summary>
         public readonly string PublicIpAddressPoolName;
         /// <summary>
-        /// The region ID of the Vpc Public Ip Address Pool.
+        /// (String) The region ID of the Vpc Public Ip Address Pool.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the Vpc Public Ip Address Pool.
+        /// The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The total number of IP addresses in the Vpc Public Ip Address Pool.
+        /// (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
         /// </summary>
         public readonly int TotalIpNum;
         /// <summary>
-        /// The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+        /// (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
         /// </summary>
         public readonly int UsedIpNum;
         /// <summary>
-        /// The user type.
+        /// (String) The user type.
         /// </summary>
         public readonly string UserType;
 

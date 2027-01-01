@@ -161,14 +161,14 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Job Type
+     * The job type. Supported values:
      * 
      */
     @Import(name="jobType", required=true)
     private Output<String> jobType;
 
     /**
-     * @return Job Type
+     * @return The job type. Supported values:
      * 
      */
     public Output<String> jobType() {
@@ -251,14 +251,14 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * User-defined parameters, which can be obtained at runtime.
+     * User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
      * 
      */
     @Import(name="parameters")
     private @Nullable Output<String> parameters;
 
     /**
-     * @return User-defined parameters, which can be obtained at runtime.
+     * @return User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
      * 
      */
     public Optional<Output<String>> parameters() {
@@ -267,6 +267,8 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      * 
      */
     @Import(name="status")
@@ -274,6 +276,8 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      * 
      */
     public Optional<Output<String>> status() {
@@ -311,14 +315,17 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * K8s task type custom task template
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
      * 
      */
     @Import(name="template")
     private @Nullable Output<String> template;
 
     /**
-     * @return K8s task type custom task template
+     * @return {{% examples %}}
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+     * 
+     * {{% /examples %}}
      * 
      */
     public Optional<Output<String>> template() {
@@ -610,7 +617,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobType Job Type
+         * @param jobType The job type. Supported values:
          * 
          * @return builder
          * 
@@ -621,7 +628,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobType Job Type
+         * @param jobType The job type. Supported values:
          * 
          * @return builder
          * 
@@ -736,7 +743,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters User-defined parameters, which can be obtained at runtime.
+         * @param parameters User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
          * 
          * @return builder
          * 
@@ -747,7 +754,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters User-defined parameters, which can be obtained at runtime.
+         * @param parameters User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
          * 
          * @return builder
          * 
@@ -758,6 +765,8 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status Task status. The values are as follows:
+         * - `Enable`: Enabled and can be triggered normally.
+         * - `Disable`: Disabled and will not be triggered.
          * 
          * @return builder
          * 
@@ -769,6 +778,8 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status Task status. The values are as follows:
+         * - `Enable`: Enabled and can be triggered normally.
+         * - `Disable`: Disabled and will not be triggered.
          * 
          * @return builder
          * 
@@ -820,7 +831,10 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param template K8s task type custom task template
+         * @param template {{% examples %}}
+         * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+         * 
+         * {{% /examples %}}
          * 
          * @return builder
          * 
@@ -831,7 +845,10 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param template K8s task type custom task template
+         * @param template {{% examples %}}
+         * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+         * 
+         * {{% /examples %}}
          * 
          * @return builder
          * 

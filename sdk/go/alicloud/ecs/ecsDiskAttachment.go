@@ -152,7 +152,7 @@ type EcsDiskAttachment struct {
 	Bootable pulumi.BoolPtrOutput `pulumi:"bootable"`
 	// Indicates whether the disk is released together with the instance. Default to: `false`.
 	DeleteWithInstance pulumi.BoolPtrOutput `pulumi:"deleteWithInstance"`
-	// The name of the cloud disk device.
+	// (String) The name of the cloud disk device.
 	Device pulumi.StringOutput `pulumi:"device"`
 	// ID of the Disk to be attached.
 	DiskId pulumi.StringOutput `pulumi:"diskId"`
@@ -204,7 +204,7 @@ type ecsDiskAttachmentState struct {
 	Bootable *bool `pulumi:"bootable"`
 	// Indicates whether the disk is released together with the instance. Default to: `false`.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
-	// The name of the cloud disk device.
+	// (String) The name of the cloud disk device.
 	Device *string `pulumi:"device"`
 	// ID of the Disk to be attached.
 	DiskId *string `pulumi:"diskId"`
@@ -221,7 +221,7 @@ type EcsDiskAttachmentState struct {
 	Bootable pulumi.BoolPtrInput
 	// Indicates whether the disk is released together with the instance. Default to: `false`.
 	DeleteWithInstance pulumi.BoolPtrInput
-	// The name of the cloud disk device.
+	// (String) The name of the cloud disk device.
 	Device pulumi.StringPtrInput
 	// ID of the Disk to be attached.
 	DiskId pulumi.StringPtrInput
@@ -371,7 +371,7 @@ func (o EcsDiskAttachmentOutput) DeleteWithInstance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EcsDiskAttachment) pulumi.BoolPtrOutput { return v.DeleteWithInstance }).(pulumi.BoolPtrOutput)
 }
 
-// The name of the cloud disk device.
+// (String) The name of the cloud disk device.
 func (o EcsDiskAttachmentOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDiskAttachment) pulumi.StringOutput { return v.Device }).(pulumi.StringOutput)
 }

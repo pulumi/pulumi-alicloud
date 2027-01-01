@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetBasicEndpointsEndpointResult
     {
         /// <summary>
-        /// The ID of the Global Accelerator Basic Accelerator instance.
+        /// (String) The ID of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The name of the Basic Endpoint.
+        /// (String) The name of the Basic Endpoint.
         /// </summary>
         public readonly string BasicEndpointName;
         /// <summary>
-        /// The address of the Basic Endpoint.
+        /// (String) The address of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointAddress;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The sub address of the Basic Endpoint.
+        /// (String) The sub address of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointSubAddress;
         /// <summary>
-        /// The sub address type of the Basic Endpoint.
+        /// (String) The sub address type of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointSubAddressType;
         /// <summary>
@@ -46,15 +46,15 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointType;
         /// <summary>
-        /// The zone id of the Basic Endpoint.
+        /// (String) The zone id of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointZoneId;
         /// <summary>
-        /// The id of the Global Accelerator Basic Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;endpoint_id&gt;`.
+        /// (String) The id of the Global Accelerator Basic Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;endpoint_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the Global Accelerator Basic Endpoint. Valid Value: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`.
+        /// The status of the Global Accelerator Basic Endpoint. Valid Value: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`. Valid values: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`.
         /// </summary>
         public readonly string Status;
 

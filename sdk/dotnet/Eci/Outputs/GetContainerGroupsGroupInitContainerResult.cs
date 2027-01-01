@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupInitContainerResult
     {
         /// <summary>
-        /// The arguments passed to the commands.
+        /// (List) The arguments passed to the commands.
         /// </summary>
         public readonly ImmutableArray<string> Args;
         /// <summary>
-        /// The commands run by the container.
+        /// (List) The commands run by the container.
         /// </summary>
         public readonly ImmutableArray<string> Commands;
         /// <summary>
-        /// The amount of CPU resources allocated to the container.
+        /// (Float) The amount of CPU resources allocated to the container.
         /// </summary>
         public readonly double Cpu;
         /// <summary>
@@ -30,23 +30,23 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupInitContainerEnvironmentVarResult> EnvironmentVars;
         /// <summary>
-        /// The amount of GPU resources allocated to the container.
+        /// (Int) The amount of GPU resources allocated to the container.
         /// </summary>
         public readonly int Gpu;
         /// <summary>
-        /// The image of the container.
+        /// (String) The image of the container.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// The policy for pulling an image.
+        /// (String) The policy for pulling an image.
         /// </summary>
         public readonly string ImagePullPolicy;
         /// <summary>
-        /// The amount of memory resources allocated to the container.
+        /// (Float) The amount of memory resources allocated to the container.
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// The name of the init container.
+        /// (String) The name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -54,11 +54,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupInitContainerPortResult> Ports;
         /// <summary>
-        /// Indicates whether the container is ready.
+        /// (Bool) Indicates whether the container is ready.
         /// </summary>
         public readonly bool Ready;
         /// <summary>
-        /// The number of times that the container has restarted.
+        /// (Int) The number of times that the container has restarted.
         /// </summary>
         public readonly int RestartCount;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupInitContainerVolumeMountResult> VolumeMounts;
         /// <summary>
-        /// The working directory of the container.
+        /// (String) The working directory of the container.
         /// </summary>
         public readonly string WorkingDir;
 

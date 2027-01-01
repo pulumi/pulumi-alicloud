@@ -177,11 +177,13 @@ type Etl struct {
 	RoleArn pulumi.StringPtrOutput `pulumi:"roleArn"`
 	// Job scheduling type, the default value is Resident.
 	Schedule pulumi.StringPtrOutput `pulumi:"schedule"`
-	// Processing operation grammar.
+	// The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
 	Script pulumi.StringOutput `pulumi:"script"`
 	// Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+	//
+	// > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
 	ToTime pulumi.IntPtrOutput `pulumi:"toTime"`
 	// Log etl job version. the default value is `2`.
 	Version pulumi.IntPtrOutput `pulumi:"version"`
@@ -286,11 +288,13 @@ type etlState struct {
 	RoleArn *string `pulumi:"roleArn"`
 	// Job scheduling type, the default value is Resident.
 	Schedule *string `pulumi:"schedule"`
-	// Processing operation grammar.
+	// The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
 	Script *string `pulumi:"script"`
 	// Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
 	Status *string `pulumi:"status"`
 	// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+	//
+	// > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
 	ToTime *int `pulumi:"toTime"`
 	// Log etl job version. the default value is `2`.
 	Version *int `pulumi:"version"`
@@ -337,11 +341,13 @@ type EtlState struct {
 	RoleArn pulumi.StringPtrInput
 	// Job scheduling type, the default value is Resident.
 	Schedule pulumi.StringPtrInput
-	// Processing operation grammar.
+	// The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
 	Script pulumi.StringPtrInput
 	// Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
 	Status pulumi.StringPtrInput
 	// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+	//
+	// > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
 	ToTime pulumi.IntPtrInput
 	// Log etl job version. the default value is `2`.
 	Version pulumi.IntPtrInput
@@ -398,11 +404,13 @@ type etlArgs struct {
 	RoleArn *string `pulumi:"roleArn"`
 	// Job scheduling type, the default value is Resident.
 	Schedule *string `pulumi:"schedule"`
-	// Processing operation grammar.
+	// The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
 	Script string `pulumi:"script"`
 	// Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
 	Status *string `pulumi:"status"`
 	// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+	//
+	// > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
 	ToTime *int `pulumi:"toTime"`
 	// Log etl job version. the default value is `2`.
 	Version *int `pulumi:"version"`
@@ -450,11 +458,13 @@ type EtlArgs struct {
 	RoleArn pulumi.StringPtrInput
 	// Job scheduling type, the default value is Resident.
 	Schedule pulumi.StringPtrInput
-	// Processing operation grammar.
+	// The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
 	Script pulumi.StringInput
 	// Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
 	Status pulumi.StringPtrInput
 	// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+	//
+	// > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
 	ToTime pulumi.IntPtrInput
 	// Log etl job version. the default value is `2`.
 	Version pulumi.IntPtrInput
@@ -647,7 +657,7 @@ func (o EtlOutput) Schedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Etl) pulumi.StringPtrOutput { return v.Schedule }).(pulumi.StringPtrOutput)
 }
 
-// Processing operation grammar.
+// The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
 func (o EtlOutput) Script() pulumi.StringOutput {
 	return o.ApplyT(func(v *Etl) pulumi.StringOutput { return v.Script }).(pulumi.StringOutput)
 }
@@ -658,6 +668,8 @@ func (o EtlOutput) Status() pulumi.StringOutput {
 }
 
 // Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+//
+// > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
 func (o EtlOutput) ToTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Etl) pulumi.IntPtrOutput { return v.ToTime }).(pulumi.IntPtrOutput)
 }

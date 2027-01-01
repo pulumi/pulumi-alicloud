@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.DirectMail
     /// 
     /// &gt; **NOTE:** Available since v1.134.0.
     /// 
+    /// &gt; **NOTE:** The `PasswordWo` and `PasswordWoVersion` arguments require Terraform v1.11.0 or later.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -54,7 +56,7 @@ namespace Pulumi.AliCloud.DirectMail
     /// });
     /// ```
     /// 
-    /// &gt; **Note:**
+    /// &gt; **NOTE:**
     /// A maximum of 10 mailing addresses can be added.
     /// Individual users: Up to 10 mailing addresses can be deleted within a month.
     /// Enterprise users: Up to 10 mailing addresses can be deleted within a month.
@@ -79,10 +81,29 @@ namespace Pulumi.AliCloud.DirectMail
         public Output<string> AccountName { get; private set; } = null!;
 
         /// <summary>
-        /// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        /// The ID of the associated configuration set.
+        /// </summary>
+        [Output("configSetId")]
+        public Output<string?> ConfigSetId { get; private set; } = null!;
+
+        /// <summary>
+        /// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `PasswordWo`.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `PasswordWoVersion`. It conflicts with `Password`.
+        /// </summary>
+        [Output("passwordWo")]
+        public Output<string?> PasswordWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Output("passwordWoVersion")]
+        public Output<int?> PasswordWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// Return address.
@@ -97,7 +118,7 @@ namespace Pulumi.AliCloud.DirectMail
         public Output<string> Sendtype { get; private set; } = null!;
 
         /// <summary>
-        /// Account Status freeze: 1, normal: 0.
+        /// (String) Account Status freeze: 1, normal: 0.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -128,6 +149,7 @@ namespace Pulumi.AliCloud.DirectMail
                 AdditionalSecretOutputs =
                 {
                     "password",
+                    "passwordWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -158,11 +180,17 @@ namespace Pulumi.AliCloud.DirectMail
         [Input("accountName", required: true)]
         public Input<string> AccountName { get; set; } = null!;
 
+        /// <summary>
+        /// The ID of the associated configuration set.
+        /// </summary>
+        [Input("configSetId")]
+        public Input<string>? ConfigSetId { get; set; }
+
         [Input("password")]
         private Input<string>? _password;
 
         /// <summary>
-        /// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        /// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `PasswordWo`.
         /// </summary>
         public Input<string>? Password
         {
@@ -173,6 +201,29 @@ namespace Pulumi.AliCloud.DirectMail
                 _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `PasswordWoVersion`. It conflicts with `Password`.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
 
         /// <summary>
         /// Return address.
@@ -200,11 +251,17 @@ namespace Pulumi.AliCloud.DirectMail
         [Input("accountName")]
         public Input<string>? AccountName { get; set; }
 
+        /// <summary>
+        /// The ID of the associated configuration set.
+        /// </summary>
+        [Input("configSetId")]
+        public Input<string>? ConfigSetId { get; set; }
+
         [Input("password")]
         private Input<string>? _password;
 
         /// <summary>
-        /// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        /// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `PasswordWo`.
         /// </summary>
         public Input<string>? Password
         {
@@ -215,6 +272,29 @@ namespace Pulumi.AliCloud.DirectMail
                 _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `PasswordWoVersion`. It conflicts with `Password`.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
 
         /// <summary>
         /// Return address.
@@ -229,7 +309,7 @@ namespace Pulumi.AliCloud.DirectMail
         public Input<string>? Sendtype { get; set; }
 
         /// <summary>
-        /// Account Status freeze: 1, normal: 0.
+        /// (String) Account Status freeze: 1, normal: 0.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

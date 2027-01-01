@@ -83,14 +83,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/v3LayerVersion:V3LayerVersion")
 public class V3LayerVersion extends com.pulumi.resources.CustomResource {
     /**
-     * The access permission of the layer, 1: public, 0: private, default is private
+     * The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      * 
      */
     @Export(name="acl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> acl;
 
     /**
-     * @return The access permission of the layer, 1: public, 0: private, default is private
+     * @return The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      * 
      */
     public Output<Optional<String>> acl() {
@@ -111,14 +111,14 @@ public class V3LayerVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.code);
     }
     /**
-     * (Available since v1.234.0) The code package size of the layer, in bytes.
+     * (String, Available since v1.234.0) The code package size of the layer, in bytes.
      * 
      */
     @Export(name="codeSize", refs={String.class}, tree="[0]")
     private Output<String> codeSize;
 
     /**
-     * @return (Available since v1.234.0) The code package size of the layer, in bytes.
+     * @return (String, Available since v1.234.0) The code package size of the layer, in bytes.
      * 
      */
     public Output<String> codeSize() {
@@ -139,14 +139,14 @@ public class V3LayerVersion extends com.pulumi.resources.CustomResource {
         return this.compatibleRuntimes;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -181,14 +181,14 @@ public class V3LayerVersion extends com.pulumi.resources.CustomResource {
         return this.layerName;
     }
     /**
-     * (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+     * (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
      * 
      */
     @Export(name="layerVersionArn", refs={String.class}, tree="[0]")
     private Output<String> layerVersionArn;
 
     /**
-     * @return (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+     * @return (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
      * 
      */
     public Output<String> layerVersionArn() {
@@ -209,28 +209,28 @@ public class V3LayerVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.license);
     }
     /**
-     * Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * Whether to expose the layer. Enumeration values: true, false.
      * 
      */
     @Export(name="public", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> public_;
 
     /**
-     * @return Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * @return Whether to expose the layer. Enumeration values: true, false.
      * 
      */
     public Output<Optional<String>> public_() {
         return Codegen.optional(this.public_);
     }
     /**
-     * The version of the layer
+     * (String) The version of the layer
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return The version of the layer
+     * @return (String) The version of the layer
      * 
      */
     public Output<String> version() {

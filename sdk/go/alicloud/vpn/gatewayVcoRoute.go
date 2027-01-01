@@ -171,7 +171,7 @@ type GatewayVcoRoute struct {
 	OverlayMode pulumi.StringPtrOutput `pulumi:"overlayMode"`
 	// The destination network segment of the destination route.
 	RouteDest pulumi.StringOutput `pulumi:"routeDest"`
-	// The status of the vpn route entry.
+	// (String) The status of the vpn route entry.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The id of the vpn attachment.
 	VpnConnectionId pulumi.StringOutput `pulumi:"vpnConnectionId"`
@@ -227,7 +227,7 @@ type gatewayVcoRouteState struct {
 	OverlayMode *string `pulumi:"overlayMode"`
 	// The destination network segment of the destination route.
 	RouteDest *string `pulumi:"routeDest"`
-	// The status of the vpn route entry.
+	// (String) The status of the vpn route entry.
 	Status *string `pulumi:"status"`
 	// The id of the vpn attachment.
 	VpnConnectionId *string `pulumi:"vpnConnectionId"`
@@ -242,7 +242,7 @@ type GatewayVcoRouteState struct {
 	OverlayMode pulumi.StringPtrInput
 	// The destination network segment of the destination route.
 	RouteDest pulumi.StringPtrInput
-	// The status of the vpn route entry.
+	// (String) The status of the vpn route entry.
 	Status pulumi.StringPtrInput
 	// The id of the vpn attachment.
 	VpnConnectionId pulumi.StringPtrInput
@@ -389,7 +389,7 @@ func (o GatewayVcoRouteOutput) RouteDest() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayVcoRoute) pulumi.StringOutput { return v.RouteDest }).(pulumi.StringOutput)
 }
 
-// The status of the vpn route entry.
+// (String) The status of the vpn route entry.
 func (o GatewayVcoRouteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayVcoRoute) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

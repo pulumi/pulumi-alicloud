@@ -66,7 +66,7 @@ class GetPoliciesResult:
     @pulumi.getter(name="attachResourceIds")
     def attach_resource_ids(self) -> Optional[_builtins.str]:
         """
-        The Mount point id list.
+        (List) The Mount point id list.
         """
         return pulumi.get(self, "attach_resource_ids")
 
@@ -74,7 +74,7 @@ class GetPoliciesResult:
     @pulumi.getter(name="attachResourceType")
     def attach_resource_type(self) -> Optional[_builtins.str]:
         """
-        The mount point type of the policy.
+        (String) The mount point type of the policy.
         """
         return pulumi.get(self, "attach_resource_type")
 
@@ -87,7 +87,7 @@ class GetPoliciesResult:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> Optional[_builtins.str]:
         """
-        Environment id.
+        (String) Environment id.
         """
         return pulumi.get(self, "environment_id")
 
@@ -95,7 +95,7 @@ class GetPoliciesResult:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        Gateway id.
+        (String) Gateway id.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -121,7 +121,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Policy names.
+        (List) A list of Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -134,7 +134,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetPoliciesPolicyResult']:
         """
-        A list of Policy Entries. Each element contains the following attributes:
+        A list of Policy Entries.
         """
         return pulumi.get(self, "policies")
 

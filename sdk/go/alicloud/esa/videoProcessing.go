@@ -90,7 +90,7 @@ import (
 type VideoProcessing struct {
 	pulumi.CustomResourceState
 
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Custom FLV end parameters.
 	FlvSeekEnd pulumi.StringPtrOutput `pulumi:"flvSeekEnd"`
@@ -114,7 +114,7 @@ type VideoProcessing struct {
 	Sequence pulumi.IntPtrOutput `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 	// Drag and drop the play function switch. Value range:
 	VideoSeekEnable pulumi.StringPtrOutput `pulumi:"videoSeekEnable"`
@@ -153,7 +153,7 @@ func GetVideoProcessing(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VideoProcessing resources.
 type videoProcessingState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// Custom FLV end parameters.
 	FlvSeekEnd *string `pulumi:"flvSeekEnd"`
@@ -177,14 +177,14 @@ type videoProcessingState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Drag and drop the play function switch. Value range:
 	VideoSeekEnable *string `pulumi:"videoSeekEnable"`
 }
 
 type VideoProcessingState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// Custom FLV end parameters.
 	FlvSeekEnd pulumi.StringPtrInput
@@ -208,7 +208,7 @@ type VideoProcessingState struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// Drag and drop the play function switch. Value range:
 	VideoSeekEnable pulumi.StringPtrInput
@@ -247,7 +247,7 @@ type videoProcessingArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Drag and drop the play function switch. Value range:
 	VideoSeekEnable *string `pulumi:"videoSeekEnable"`
@@ -277,7 +277,7 @@ type VideoProcessingArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// Drag and drop the play function switch. Value range:
 	VideoSeekEnable pulumi.StringPtrInput
@@ -370,7 +370,7 @@ func (o VideoProcessingOutput) ToVideoProcessingOutputWithContext(ctx context.Co
 	return o
 }
 
-// Config Id
+// (Int) Config Id
 func (o VideoProcessingOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *VideoProcessing) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -427,7 +427,7 @@ func (o VideoProcessingOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VideoProcessing) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o VideoProcessingOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *VideoProcessing) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

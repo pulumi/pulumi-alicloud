@@ -31,16 +31,18 @@ class ProtocolServiceArgs:
         The set of arguments for constructing a ProtocolService resource.
 
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster.
+        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
                - Value range: General、CL1、CL2
-               - Default value: General
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service.
+               - Default value: `General`
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service. Valid values: `NFS`.
                
                Value range:
+               
                - NFS: Protocol Service supports NFS protocol access.
         :param pulumi.Input[_builtins.str] description: Description of the agreement service.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -49,6 +51,7 @@ class ProtocolServiceArgs:
                The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
                
                Value:
+               
                - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
                - false (default): Send a normal request and directly create an instance after passing the check.
                
@@ -87,9 +90,9 @@ class ProtocolServiceArgs:
     @pulumi.getter(name="protocolSpec")
     def protocol_spec(self) -> pulumi.Input[_builtins.str]:
         """
-        The specification of the protocol machine cluster.
+        The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
         - Value range: General、CL1、CL2
-        - Default value: General
+        - Default value: `General`
         """
         return pulumi.get(self, "protocol_spec")
 
@@ -101,9 +104,10 @@ class ProtocolServiceArgs:
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol type supported by the protocol service.
+        The protocol type supported by the protocol service. Valid values: `NFS`.
 
         Value range:
+
         - NFS: Protocol Service supports NFS protocol access.
         """
         return pulumi.get(self, "protocol_type")
@@ -119,6 +123,7 @@ class ProtocolServiceArgs:
         Description of the agreement service.
 
         Limitations:
+
         - Length is 2~128 English or Chinese characters.
         - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
         - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -138,6 +143,7 @@ class ProtocolServiceArgs:
         The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 
         Value:
+
         - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
         - false (default): Send a normal request and directly create an instance after passing the check.
 
@@ -203,10 +209,11 @@ class _ProtocolServiceState:
         """
         Input properties used for looking up and filtering ProtocolService resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the protocol server service was created. The UTC time.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the protocol server service was created. The UTC time.
         :param pulumi.Input[_builtins.str] description: Description of the agreement service.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -215,21 +222,23 @@ class _ProtocolServiceState:
                The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
                
                Value:
+               
                - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
                - false (default): Send a normal request and directly create an instance after passing the check.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] protocol_service_id: Protocol Service ID
-        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster.
+        :param pulumi.Input[_builtins.str] protocol_service_id: (String) Protocol Service ID
+        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
                - Value range: General、CL1、CL2
-               - Default value: General
+               - Default value: `General`
         :param pulumi.Input[_builtins.int] protocol_throughput: The throughput of the protocol service. Unit: MB/s.
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service. Valid values: `NFS`.
                
                Value range:
+               
                - NFS: Protocol Service supports NFS protocol access.
-        :param pulumi.Input[_builtins.str] status: Agreement service status.
+        :param pulumi.Input[_builtins.str] status: (String) Agreement service status.
         :param pulumi.Input[_builtins.str] vpc_id: The VpcId of the protocol service, which must be consistent with the VPC of the file system.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitchId of the protocol service.
         """
@@ -260,7 +269,7 @@ class _ProtocolServiceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the protocol server service was created. The UTC time.
+        (String) The time when the protocol server service was created. The UTC time.
         """
         return pulumi.get(self, "create_time")
 
@@ -275,6 +284,7 @@ class _ProtocolServiceState:
         Description of the agreement service.
 
         Limitations:
+
         - Length is 2~128 English or Chinese characters.
         - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
         - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -294,6 +304,7 @@ class _ProtocolServiceState:
         The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 
         Value:
+
         - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
         - false (default): Send a normal request and directly create an instance after passing the check.
 
@@ -321,7 +332,7 @@ class _ProtocolServiceState:
     @pulumi.getter(name="protocolServiceId")
     def protocol_service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Protocol Service ID
+        (String) Protocol Service ID
         """
         return pulumi.get(self, "protocol_service_id")
 
@@ -333,9 +344,9 @@ class _ProtocolServiceState:
     @pulumi.getter(name="protocolSpec")
     def protocol_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the protocol machine cluster.
+        The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
         - Value range: General、CL1、CL2
-        - Default value: General
+        - Default value: `General`
         """
         return pulumi.get(self, "protocol_spec")
 
@@ -359,9 +370,10 @@ class _ProtocolServiceState:
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type supported by the protocol service.
+        The protocol type supported by the protocol service. Valid values: `NFS`.
 
         Value range:
+
         - NFS: Protocol Service supports NFS protocol access.
         """
         return pulumi.get(self, "protocol_type")
@@ -374,7 +386,7 @@ class _ProtocolServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Agreement service status.
+        (String) Agreement service status.
         """
         return pulumi.get(self, "status")
 
@@ -487,6 +499,7 @@ class ProtocolService(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the agreement service.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -495,18 +508,20 @@ class ProtocolService(pulumi.CustomResource):
                The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
                
                Value:
+               
                - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
                - false (default): Send a normal request and directly create an instance after passing the check.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster.
+        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
                - Value range: General、CL1、CL2
-               - Default value: General
+               - Default value: `General`
         :param pulumi.Input[_builtins.int] protocol_throughput: The throughput of the protocol service. Unit: MB/s.
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service. Valid values: `NFS`.
                
                Value range:
+               
                - NFS: Protocol Service supports NFS protocol access.
         :param pulumi.Input[_builtins.str] vpc_id: The VpcId of the protocol service, which must be consistent with the VPC of the file system.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitchId of the protocol service.
@@ -654,10 +669,11 @@ class ProtocolService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the protocol server service was created. The UTC time.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the protocol server service was created. The UTC time.
         :param pulumi.Input[_builtins.str] description: Description of the agreement service.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -666,21 +682,23 @@ class ProtocolService(pulumi.CustomResource):
                The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
                
                Value:
+               
                - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
                - false (default): Send a normal request and directly create an instance after passing the check.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] protocol_service_id: Protocol Service ID
-        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster.
+        :param pulumi.Input[_builtins.str] protocol_service_id: (String) Protocol Service ID
+        :param pulumi.Input[_builtins.str] protocol_spec: The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
                - Value range: General、CL1、CL2
-               - Default value: General
+               - Default value: `General`
         :param pulumi.Input[_builtins.int] protocol_throughput: The throughput of the protocol service. Unit: MB/s.
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type supported by the protocol service. Valid values: `NFS`.
                
                Value range:
+               
                - NFS: Protocol Service supports NFS protocol access.
-        :param pulumi.Input[_builtins.str] status: Agreement service status.
+        :param pulumi.Input[_builtins.str] status: (String) Agreement service status.
         :param pulumi.Input[_builtins.str] vpc_id: The VpcId of the protocol service, which must be consistent with the VPC of the file system.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitchId of the protocol service.
         """
@@ -733,7 +751,7 @@ class ProtocolService(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the protocol server service was created. The UTC time.
+        (String) The time when the protocol server service was created. The UTC time.
         """
         return pulumi.get(self, "create_time")
 
@@ -744,6 +762,7 @@ class ProtocolService(pulumi.CustomResource):
         Description of the agreement service.
 
         Limitations:
+
         - Length is 2~128 English or Chinese characters.
         - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
         - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -759,6 +778,7 @@ class ProtocolService(pulumi.CustomResource):
         The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 
         Value:
+
         - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
         - false (default): Send a normal request and directly create an instance after passing the check.
 
@@ -778,7 +798,7 @@ class ProtocolService(pulumi.CustomResource):
     @pulumi.getter(name="protocolServiceId")
     def protocol_service_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Protocol Service ID
+        (String) Protocol Service ID
         """
         return pulumi.get(self, "protocol_service_id")
 
@@ -786,9 +806,9 @@ class ProtocolService(pulumi.CustomResource):
     @pulumi.getter(name="protocolSpec")
     def protocol_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The specification of the protocol machine cluster.
+        The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
         - Value range: General、CL1、CL2
-        - Default value: General
+        - Default value: `General`
         """
         return pulumi.get(self, "protocol_spec")
 
@@ -804,9 +824,10 @@ class ProtocolService(pulumi.CustomResource):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol type supported by the protocol service.
+        The protocol type supported by the protocol service. Valid values: `NFS`.
 
         Value range:
+
         - NFS: Protocol Service supports NFS protocol access.
         """
         return pulumi.get(self, "protocol_type")
@@ -815,7 +836,7 @@ class ProtocolService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Agreement service status.
+        (String) Agreement service status.
         """
         return pulumi.get(self, "status")
 

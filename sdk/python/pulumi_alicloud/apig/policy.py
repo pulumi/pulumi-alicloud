@@ -19,18 +19,20 @@ __all__ = ['PolicyArgs', 'Policy']
 @pulumi.input_type
 class PolicyArgs:
     def __init__(__self__, *,
-                 attach_resource_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 attach_resource_type: pulumi.Input[_builtins.str],
                  policy_class_name: pulumi.Input[_builtins.str],
                  policy_config: pulumi.Input[_builtins.str],
+                 attach_resource_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 attach_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Policy resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list.
-        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types.
+        :param pulumi.Input[_builtins.str] policy_class_name: policy class name
+        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
+        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
                - HttpApi:HttpApi.
                - Operation: the Operation of the HttpApi.
                - GatewayRoute: Gateway route.
@@ -38,53 +40,24 @@ class PolicyArgs:
                - GatewayServicePort: The Gateway service port.
                - Domain: The Gateway Domain name.
                - Gateway: Gateway.
-        :param pulumi.Input[_builtins.str] policy_class_name: policy class name
-        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration
-        :param pulumi.Input[_builtins.str] environment_id: Environment id
-        :param pulumi.Input[_builtins.str] gateway_id: Gateway id
-        :param pulumi.Input[_builtins.str] policy_name: Policy Name
+               
+               These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+        :param pulumi.Input[_builtins.str] environment_id: Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
+        :param pulumi.Input[_builtins.str] gateway_id: Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
+        :param pulumi.Input[_builtins.str] policy_name: Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
-        pulumi.set(__self__, "attach_resource_ids", attach_resource_ids)
-        pulumi.set(__self__, "attach_resource_type", attach_resource_type)
         pulumi.set(__self__, "policy_class_name", policy_class_name)
         pulumi.set(__self__, "policy_config", policy_config)
+        if attach_resource_ids is not None:
+            pulumi.set(__self__, "attach_resource_ids", attach_resource_ids)
+        if attach_resource_type is not None:
+            pulumi.set(__self__, "attach_resource_type", attach_resource_type)
         if environment_id is not None:
             pulumi.set(__self__, "environment_id", environment_id)
         if gateway_id is not None:
             pulumi.set(__self__, "gateway_id", gateway_id)
         if policy_name is not None:
             pulumi.set(__self__, "policy_name", policy_name)
-
-    @_builtins.property
-    @pulumi.getter(name="attachResourceIds")
-    def attach_resource_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        """
-        The Mount point id list.
-        """
-        return pulumi.get(self, "attach_resource_ids")
-
-    @attach_resource_ids.setter
-    def attach_resource_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "attach_resource_ids", value)
-
-    @_builtins.property
-    @pulumi.getter(name="attachResourceType")
-    def attach_resource_type(self) -> pulumi.Input[_builtins.str]:
-        """
-        Policies support mount point types.
-        - HttpApi:HttpApi.
-        - Operation: the Operation of the HttpApi.
-        - GatewayRoute: Gateway route.
-        - GatewayService: Gateway service.
-        - GatewayServicePort: The Gateway service port.
-        - Domain: The Gateway Domain name.
-        - Gateway: Gateway.
-        """
-        return pulumi.get(self, "attach_resource_type")
-
-    @attach_resource_type.setter
-    def attach_resource_type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "attach_resource_type", value)
 
     @_builtins.property
     @pulumi.getter(name="policyClassName")
@@ -102,7 +75,7 @@ class PolicyArgs:
     @pulumi.getter(name="policyConfig")
     def policy_config(self) -> pulumi.Input[_builtins.str]:
         """
-        Policy Configuration
+        Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
         """
         return pulumi.get(self, "policy_config")
 
@@ -111,10 +84,43 @@ class PolicyArgs:
         pulumi.set(self, "policy_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="attachResourceIds")
+    def attach_resource_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
+        """
+        return pulumi.get(self, "attach_resource_ids")
+
+    @attach_resource_ids.setter
+    def attach_resource_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "attach_resource_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceType")
+    def attach_resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
+        - HttpApi:HttpApi.
+        - Operation: the Operation of the HttpApi.
+        - GatewayRoute: Gateway route.
+        - GatewayService: Gateway service.
+        - GatewayServicePort: The Gateway service port.
+        - Domain: The Gateway Domain name.
+        - Gateway: Gateway.
+
+        These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+        """
+        return pulumi.get(self, "attach_resource_type")
+
+    @attach_resource_type.setter
+    def attach_resource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "attach_resource_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Environment id
+        Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         """
         return pulumi.get(self, "environment_id")
 
@@ -126,7 +132,7 @@ class PolicyArgs:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Gateway id
+        Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -138,7 +144,7 @@ class PolicyArgs:
     @pulumi.getter(name="policyName")
     def policy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Name
+        Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
         return pulumi.get(self, "policy_name")
 
@@ -161,8 +167,8 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list.
-        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
+        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
                - HttpApi:HttpApi.
                - Operation: the Operation of the HttpApi.
                - GatewayRoute: Gateway route.
@@ -170,12 +176,14 @@ class _PolicyState:
                - GatewayServicePort: The Gateway service port.
                - Domain: The Gateway Domain name.
                - Gateway: Gateway.
-        :param pulumi.Input[_builtins.str] environment_id: Environment id
-        :param pulumi.Input[_builtins.str] gateway_id: Gateway id
+               
+               These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+        :param pulumi.Input[_builtins.str] environment_id: Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
+        :param pulumi.Input[_builtins.str] gateway_id: Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         :param pulumi.Input[_builtins.str] policy_class_id: policy class id.
         :param pulumi.Input[_builtins.str] policy_class_name: policy class name
-        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration
-        :param pulumi.Input[_builtins.str] policy_name: Policy Name
+        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
+        :param pulumi.Input[_builtins.str] policy_name: Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
         if attach_resource_ids is not None:
             pulumi.set(__self__, "attach_resource_ids", attach_resource_ids)
@@ -198,7 +206,7 @@ class _PolicyState:
     @pulumi.getter(name="attachResourceIds")
     def attach_resource_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The Mount point id list.
+        The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         """
         return pulumi.get(self, "attach_resource_ids")
 
@@ -210,7 +218,7 @@ class _PolicyState:
     @pulumi.getter(name="attachResourceType")
     def attach_resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policies support mount point types.
+        Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         - HttpApi:HttpApi.
         - Operation: the Operation of the HttpApi.
         - GatewayRoute: Gateway route.
@@ -218,6 +226,8 @@ class _PolicyState:
         - GatewayServicePort: The Gateway service port.
         - Domain: The Gateway Domain name.
         - Gateway: Gateway.
+
+        These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
         """
         return pulumi.get(self, "attach_resource_type")
 
@@ -229,7 +239,7 @@ class _PolicyState:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Environment id
+        Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         """
         return pulumi.get(self, "environment_id")
 
@@ -241,7 +251,7 @@ class _PolicyState:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Gateway id
+        Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -277,7 +287,7 @@ class _PolicyState:
     @pulumi.getter(name="policyConfig")
     def policy_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Configuration
+        Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
         """
         return pulumi.get(self, "policy_config")
 
@@ -289,7 +299,7 @@ class _PolicyState:
     @pulumi.getter(name="policyName")
     def policy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Name
+        Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
         return pulumi.get(self, "policy_name")
 
@@ -315,9 +325,17 @@ class Policy(pulumi.CustomResource):
         """
         Provides a APIG Policy resource.
 
-        For information about APIG Policy and how to use it, see [What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateAndAttachPolicy).
+        For information about APIG Policy and how to use it, see [What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePolicy).
 
         > **NOTE:** Available since v1.292.0.
+
+        > **NOTE:** The resource supports two creation modes. Omitting `attach_resource_type` and `attach_resource_ids` creates a standalone policy, whose mount points are managed by alicloud_apig_policy_attachment; setting both fields creates the policy and attaches it in one step through the CreateAndAttachPolicy API. The two fields must be set together or omitted together. The two resources manage disjoint bindings: the create-and-attach mode creates one attachment record covering every id in `attach_resource_ids` — a record that covers several resources is managed only here (or outside Terraform), while apig.PolicyAttachment models a single binding and rejects such a record on create, import and refresh. Do not declare the same mount point in both resources.
+
+        > **NOTE:** A standalone policy requires `policy_name`: the CreatePolicy and UpdatePolicy APIs always send the name, so a configuration without it — creating a standalone policy, or removing the name of an existing one — is rejected at plan time. `policy_name` stays optional in the create-and-attach mode.
+
+        > **NOTE:** Importing reads back the policy itself, without the attach fields. Mount points of an imported policy are managed by apig.PolicyAttachment resources.
+
+        > **NOTE:** Some attach points are environment-independent: a `ServiceTls` policy mounted on a `GatewayService` is reported with `environmentId` `"*"` covering every environment of the gateway, whatever environment the mount was declared with. Declare `environment_id = "*"` for such attach points in alicloud_apig_policy_attachment; a concrete environment fails with an explicit error at creation time.
 
         ## Example Usage
 
@@ -331,44 +349,43 @@ class Policy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-vpc",
-            cidr_block="192.168.0.0/16")
-        default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-vsw",
-            vpc_id=default.id,
-            zone_id="cn-hangzhou-b",
-            cidr_block="192.168.15.0/24")
+        default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
+        default_get_switches = alicloud.vpc.get_switches(vpc_id=default.ids[0])
         default_gateway = alicloud.apig.Gateway("default",
-            gateway_name=f"{name}-gw",
-            gateway_type="API",
-            payment_type="PayAsYouGo",
-            spec="apigw.small.x1",
             network_access_config={
-                "type": "Intranet",
-            },
-            vpc={
-                "vpc_id": default.id,
-            },
-            vswitch={
-                "vswitch_id": default_switch.id,
+                "type": "Internet",
             },
             zone_config={
                 "select_option": "Auto",
-            })
+            },
+            vpc={
+                "vpc_id": default.ids[0],
+            },
+            vswitch={
+                "vswitch_id": default_get_switches.ids[0],
+            },
+            gateway_type="API",
+            payment_type="PayAsYouGo",
+            gateway_name=f"{name}gw",
+            spec="apigw.small.x1")
         default_service = alicloud.apig.Service("default",
-            service_name=f"{name}-svc",
+            service_name=f"{name}svc",
             source_type="DNS",
             gateway_id=default_gateway.id,
             addresses=["httpbin.org:8080"])
         default_policy = alicloud.apig.Policy("default",
-            policy_name=name,
+            policy_name=f"{name}policy",
             policy_class_name="ServiceTls",
-            policy_config="{\\"mode\\":\\"SIMPLE\\",\\"sni\\":\\"aaaa\\",\\"enable\\":true}",
+            policy_config="{\\"enable\\":true,\\"mode\\":\\"SIMPLE\\",\\"sni\\":\\"aaaa\\"}")
+        # A ServiceTls policy mounted on a GatewayService is environment-independent:
+        # the service reports the attachment's environmentId as "*", covering every
+        # environment of the gateway.
+        default_policy_attachment = alicloud.apig.PolicyAttachment("default",
+            policy_id=default_policy.id,
             gateway_id=default_gateway.id,
-            environment_id=default_gateway.environments[0].environment_id,
-            attach_resource_type="GatewayService",
-            attach_resource_ids=[default_service.id])
+            environment_id="*",
+            attach_resource_id=default_service.id,
+            attach_resource_type="GatewayService")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -384,8 +401,8 @@ class Policy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list.
-        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
+        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
                - HttpApi:HttpApi.
                - Operation: the Operation of the HttpApi.
                - GatewayRoute: Gateway route.
@@ -393,11 +410,13 @@ class Policy(pulumi.CustomResource):
                - GatewayServicePort: The Gateway service port.
                - Domain: The Gateway Domain name.
                - Gateway: Gateway.
-        :param pulumi.Input[_builtins.str] environment_id: Environment id
-        :param pulumi.Input[_builtins.str] gateway_id: Gateway id
+               
+               These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+        :param pulumi.Input[_builtins.str] environment_id: Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
+        :param pulumi.Input[_builtins.str] gateway_id: Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         :param pulumi.Input[_builtins.str] policy_class_name: policy class name
-        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration
-        :param pulumi.Input[_builtins.str] policy_name: Policy Name
+        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
+        :param pulumi.Input[_builtins.str] policy_name: Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
         ...
     @overload
@@ -408,9 +427,17 @@ class Policy(pulumi.CustomResource):
         """
         Provides a APIG Policy resource.
 
-        For information about APIG Policy and how to use it, see [What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateAndAttachPolicy).
+        For information about APIG Policy and how to use it, see [What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePolicy).
 
         > **NOTE:** Available since v1.292.0.
+
+        > **NOTE:** The resource supports two creation modes. Omitting `attach_resource_type` and `attach_resource_ids` creates a standalone policy, whose mount points are managed by alicloud_apig_policy_attachment; setting both fields creates the policy and attaches it in one step through the CreateAndAttachPolicy API. The two fields must be set together or omitted together. The two resources manage disjoint bindings: the create-and-attach mode creates one attachment record covering every id in `attach_resource_ids` — a record that covers several resources is managed only here (or outside Terraform), while apig.PolicyAttachment models a single binding and rejects such a record on create, import and refresh. Do not declare the same mount point in both resources.
+
+        > **NOTE:** A standalone policy requires `policy_name`: the CreatePolicy and UpdatePolicy APIs always send the name, so a configuration without it — creating a standalone policy, or removing the name of an existing one — is rejected at plan time. `policy_name` stays optional in the create-and-attach mode.
+
+        > **NOTE:** Importing reads back the policy itself, without the attach fields. Mount points of an imported policy are managed by apig.PolicyAttachment resources.
+
+        > **NOTE:** Some attach points are environment-independent: a `ServiceTls` policy mounted on a `GatewayService` is reported with `environmentId` `"*"` covering every environment of the gateway, whatever environment the mount was declared with. Declare `environment_id = "*"` for such attach points in alicloud_apig_policy_attachment; a concrete environment fails with an explicit error at creation time.
 
         ## Example Usage
 
@@ -424,44 +451,43 @@ class Policy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-vpc",
-            cidr_block="192.168.0.0/16")
-        default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-vsw",
-            vpc_id=default.id,
-            zone_id="cn-hangzhou-b",
-            cidr_block="192.168.15.0/24")
+        default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
+        default_get_switches = alicloud.vpc.get_switches(vpc_id=default.ids[0])
         default_gateway = alicloud.apig.Gateway("default",
-            gateway_name=f"{name}-gw",
-            gateway_type="API",
-            payment_type="PayAsYouGo",
-            spec="apigw.small.x1",
             network_access_config={
-                "type": "Intranet",
-            },
-            vpc={
-                "vpc_id": default.id,
-            },
-            vswitch={
-                "vswitch_id": default_switch.id,
+                "type": "Internet",
             },
             zone_config={
                 "select_option": "Auto",
-            })
+            },
+            vpc={
+                "vpc_id": default.ids[0],
+            },
+            vswitch={
+                "vswitch_id": default_get_switches.ids[0],
+            },
+            gateway_type="API",
+            payment_type="PayAsYouGo",
+            gateway_name=f"{name}gw",
+            spec="apigw.small.x1")
         default_service = alicloud.apig.Service("default",
-            service_name=f"{name}-svc",
+            service_name=f"{name}svc",
             source_type="DNS",
             gateway_id=default_gateway.id,
             addresses=["httpbin.org:8080"])
         default_policy = alicloud.apig.Policy("default",
-            policy_name=name,
+            policy_name=f"{name}policy",
             policy_class_name="ServiceTls",
-            policy_config="{\\"mode\\":\\"SIMPLE\\",\\"sni\\":\\"aaaa\\",\\"enable\\":true}",
+            policy_config="{\\"enable\\":true,\\"mode\\":\\"SIMPLE\\",\\"sni\\":\\"aaaa\\"}")
+        # A ServiceTls policy mounted on a GatewayService is environment-independent:
+        # the service reports the attachment's environmentId as "*", covering every
+        # environment of the gateway.
+        default_policy_attachment = alicloud.apig.PolicyAttachment("default",
+            policy_id=default_policy.id,
             gateway_id=default_gateway.id,
-            environment_id=default_gateway.environments[0].environment_id,
-            attach_resource_type="GatewayService",
-            attach_resource_ids=[default_service.id])
+            environment_id="*",
+            attach_resource_id=default_service.id,
+            attach_resource_type="GatewayService")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -506,11 +532,7 @@ class Policy(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = PolicyArgs.__new__(PolicyArgs)
 
-            if attach_resource_ids is None and not opts.urn:
-                raise TypeError("Missing required property 'attach_resource_ids'")
             __props__.__dict__["attach_resource_ids"] = attach_resource_ids
-            if attach_resource_type is None and not opts.urn:
-                raise TypeError("Missing required property 'attach_resource_type'")
             __props__.__dict__["attach_resource_type"] = attach_resource_type
             __props__.__dict__["environment_id"] = environment_id
             __props__.__dict__["gateway_id"] = gateway_id
@@ -547,8 +569,8 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list.
-        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] attach_resource_ids: The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
+        :param pulumi.Input[_builtins.str] attach_resource_type: Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
                - HttpApi:HttpApi.
                - Operation: the Operation of the HttpApi.
                - GatewayRoute: Gateway route.
@@ -556,12 +578,14 @@ class Policy(pulumi.CustomResource):
                - GatewayServicePort: The Gateway service port.
                - Domain: The Gateway Domain name.
                - Gateway: Gateway.
-        :param pulumi.Input[_builtins.str] environment_id: Environment id
-        :param pulumi.Input[_builtins.str] gateway_id: Gateway id
+               
+               These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+        :param pulumi.Input[_builtins.str] environment_id: Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
+        :param pulumi.Input[_builtins.str] gateway_id: Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         :param pulumi.Input[_builtins.str] policy_class_id: policy class id.
         :param pulumi.Input[_builtins.str] policy_class_name: policy class name
-        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration
-        :param pulumi.Input[_builtins.str] policy_name: Policy Name
+        :param pulumi.Input[_builtins.str] policy_config: Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
+        :param pulumi.Input[_builtins.str] policy_name: Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -601,17 +625,17 @@ class Policy(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="attachResourceIds")
-    def attach_resource_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
+    def attach_resource_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The Mount point id list.
+        The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `apig.PolicyAttachment`. Must be set together with `attach_resource_type`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         """
         return pulumi.get(self, "attach_resource_ids")
 
     @_builtins.property
     @pulumi.getter(name="attachResourceType")
-    def attach_resource_type(self) -> pulumi.Output[_builtins.str]:
+    def attach_resource_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Policies support mount point types.
+        Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attach_resource_ids`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         - HttpApi:HttpApi.
         - Operation: the Operation of the HttpApi.
         - GatewayRoute: Gateway route.
@@ -619,6 +643,8 @@ class Policy(pulumi.CustomResource):
         - GatewayServicePort: The Gateway service port.
         - Domain: The Gateway Domain name.
         - Gateway: Gateway.
+
+        These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
         """
         return pulumi.get(self, "attach_resource_type")
 
@@ -626,7 +652,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Environment id
+        Environment id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         """
         return pulumi.get(self, "environment_id")
 
@@ -634,7 +660,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Gateway id
+        Gateway id. Only used when the policy is created and attached in one step, i.e. when `attach_resource_type` and `attach_resource_ids` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -658,7 +684,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyConfig")
     def policy_config(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy Configuration
+        Policy Configuration. The value is a JSON object whose fields depend on `policy_class_name`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{"unit":"Second","limit":100,"responseStatusCode":429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{"mode":"SIMPLE","sni":"aaaa","enable":true}`.
         """
         return pulumi.get(self, "policy_config")
 
@@ -666,7 +692,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Policy Name
+        Policy Name. Required when `attach_resource_type` and `attach_resource_ids` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
         """
         return pulumi.get(self, "policy_name")
 

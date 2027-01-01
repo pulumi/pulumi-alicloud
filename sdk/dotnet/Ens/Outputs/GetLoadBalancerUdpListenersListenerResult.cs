@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Ens.Outputs
     public sealed class GetLoadBalancerUdpListenersListenerResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The port used by the backend server of the load balancer instance.
+        /// (Int) The port used by the backend server of the load balancer instance.
         /// </summary>
         public readonly int BackendServerPort;
         /// <summary>
-        /// The description of the listener.
+        /// (String) The description of the listener.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Whether EIP transparent transmission is enabled.
+        /// (String) Whether EIP transparent transmission is enabled.
         /// </summary>
         public readonly string EipTransmit;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The timeout period of the connection. Unit: seconds.
+        /// (Int) The timeout period of the connection. Unit: seconds.
         /// </summary>
         public readonly int EstablishedTimeout;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The port used for health checks.
+        /// (Int) The port used for health checks.
         /// </summary>
         public readonly int HealthCheckConnectPort;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The amount of time to wait for a response from the health check. Unit: seconds.
+        /// (Int) The amount of time to wait for a response from the health check. Unit: seconds.
         /// </summary>
         public readonly int HealthCheckConnectTimeout;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The expected response string for the UDP listener health check.
+        /// (String) The expected response string for the UDP listener health check.
         /// </summary>
         public readonly string HealthCheckExp;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The interval between two consecutive health checks. Unit: seconds.
+        /// (Int) The interval between two consecutive health checks. Unit: seconds.
         /// </summary>
         public readonly int HealthCheckInterval;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The request string for the UDP listener health check.
+        /// (String) The request string for the UDP listener health check.
         /// </summary>
         public readonly string HealthCheckReq;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+        /// (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
         /// </summary>
         public readonly int HealthyThreshold;
         /// <summary>
-        /// The ID of the listener. The value is formulated as `&lt;load_balancer_id&gt;:&lt;listener_port&gt;`.
+        /// (String) The ID of the listener. The value is formulated as `&lt;load_balancer_id&gt;:&lt;listener_port&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The frontend port used by the load balancer instance.
+        /// (Int) The frontend port used by the load balancer instance.
         /// </summary>
         public readonly int ListenerPort;
         /// <summary>
@@ -66,19 +66,19 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// The protocol of the listener. The value is `Udp`.
+        /// (String) The protocol of the listener. The value is `Udp`.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The scheduling algorithm.
+        /// (String) The scheduling algorithm.
         /// </summary>
         public readonly string Scheduler;
         /// <summary>
-        /// The status of the listener.
+        /// (String) The status of the listener.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+        /// (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
         /// </summary>
         public readonly int UnhealthyThreshold;
 

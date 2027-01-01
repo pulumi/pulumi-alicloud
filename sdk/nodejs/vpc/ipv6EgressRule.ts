@@ -148,7 +148,7 @@ export class Ipv6EgressRule extends pulumi.CustomResource {
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * The ID of the IPv6 EgressRule.
+     * (String) The ID of the IPv6 EgressRule.
      */
     declare public /*out*/ readonly ipv6EgressRuleId: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export class Ipv6EgressRule extends pulumi.CustomResource {
      */
     declare public readonly ipv6GatewayId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -222,7 +222,7 @@ export interface Ipv6EgressRuleState {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the IPv6 EgressRule.
+     * (String) The ID of the IPv6 EgressRule.
      */
     ipv6EgressRuleId?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface Ipv6EgressRuleState {
      */
     ipv6GatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -57,7 +57,7 @@ class GetBasicAccelerateIpsResult:
     @pulumi.getter(name="accelerateIpAddress")
     def accelerate_ip_address(self) -> Optional[_builtins.str]:
         """
-        The address of the Basic Accelerate IP.
+        (String) The address of the Basic Accelerate IP.
         """
         return pulumi.get(self, "accelerate_ip_address")
 
@@ -65,7 +65,7 @@ class GetBasicAccelerateIpsResult:
     @pulumi.getter(name="accelerateIpId")
     def accelerate_ip_id(self) -> Optional[_builtins.str]:
         """
-        The id of the Basic Accelerate IP.
+        (String) The id of the Basic Accelerate IP.
         """
         return pulumi.get(self, "accelerate_ip_id")
 
@@ -86,7 +86,7 @@ class GetBasicAccelerateIpsResult:
     @pulumi.getter(name="ipSetId")
     def ip_set_id(self) -> _builtins.str:
         """
-        The ID of the Basic Ip Set.
+        (String) The ID of the Basic Ip Set.
         """
         return pulumi.get(self, "ip_set_id")
 
@@ -94,7 +94,7 @@ class GetBasicAccelerateIpsResult:
     @pulumi.getter
     def ips(self) -> Sequence['outputs.GetBasicAccelerateIpsIpResult']:
         """
-        A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+        A list of Global Accelerator Basic Accelerate IPs.
         """
         return pulumi.get(self, "ips")
 
@@ -107,7 +107,7 @@ class GetBasicAccelerateIpsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Basic Accelerate IP instance.
+        (String) The status of the Basic Accelerate IP instance.
         """
         return pulumi.get(self, "status")
 
@@ -159,7 +159,7 @@ def get_basic_accelerate_ips(accelerate_ip_address: Optional[_builtins.str] = No
     :param Sequence[_builtins.str] ids: A list of Global Accelerator Basic Accelerate IP IDs.
     :param _builtins.str ip_set_id: The ID of the Basic Ip Set.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
     """
     __args__ = dict()
     __args__['accelerateIpAddress'] = accelerate_ip_address
@@ -211,7 +211,7 @@ def get_basic_accelerate_ips_output(accelerate_ip_address: pulumi.Input[Optional
     :param Sequence[_builtins.str] ids: A list of Global Accelerator Basic Accelerate IP IDs.
     :param _builtins.str ip_set_id: The ID of the Basic Ip Set.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
     """
     __args__ = dict()
     __args__['accelerateIpAddress'] = accelerate_ip_address

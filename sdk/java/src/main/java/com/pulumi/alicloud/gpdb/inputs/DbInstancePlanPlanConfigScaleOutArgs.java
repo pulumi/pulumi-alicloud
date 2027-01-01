@@ -46,14 +46,14 @@ public final class DbInstancePlanPlanConfigScaleOutArgs extends com.pulumi.resou
     }
 
     /**
-     * (Available since v1.231.0) The status of the plan task.
+     * (String, Available since v1.231.0) The status of the plan task.
      * 
      */
     @Import(name="planTaskStatus")
     private @Nullable Output<String> planTaskStatus;
 
     /**
-     * @return (Available since v1.231.0) The status of the plan task.
+     * @return (String, Available since v1.231.0) The status of the plan task.
      * 
      */
     public Optional<Output<String>> planTaskStatus() {
@@ -145,7 +145,7 @@ public final class DbInstancePlanPlanConfigScaleOutArgs extends com.pulumi.resou
         }
 
         /**
-         * @param planTaskStatus (Available since v1.231.0) The status of the plan task.
+         * @param planTaskStatus (String, Available since v1.231.0) The status of the plan task.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class DbInstancePlanPlanConfigScaleOutArgs extends com.pulumi.resou
         }
 
         /**
-         * @param planTaskStatus (Available since v1.231.0) The status of the plan task.
+         * @param planTaskStatus (String, Available since v1.231.0) The status of the plan task.
          * 
          * @return builder
          * 

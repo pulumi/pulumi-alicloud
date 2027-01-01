@@ -176,42 +176,42 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
         return this.dbProxyConnectionPrefix;
     }
     /**
-     * Connection instance string.
+     * (String) Connection instance string.
      * 
      */
     @Export(name="dbProxyConnectionString", refs={String.class}, tree="[0]")
     private Output<String> dbProxyConnectionString;
 
     /**
-     * @return Connection instance string.
+     * @return (String) Connection instance string.
      * 
      */
     public Output<String> dbProxyConnectionString() {
         return this.dbProxyConnectionString;
     }
     /**
-     * Remarks of agent terminal.
+     * (String) Remarks of agent terminal.
      * 
      */
     @Export(name="dbProxyEndpointAliases", refs={String.class}, tree="[0]")
     private Output<String> dbProxyEndpointAliases;
 
     /**
-     * @return Remarks of agent terminal.
+     * @return (String) Remarks of agent terminal.
      * 
      */
     public Output<String> dbProxyEndpointAliases() {
         return this.dbProxyEndpointAliases;
     }
     /**
-     * Proxy connection address ID.
+     * (String) Proxy connection address ID.
      * 
      */
     @Export(name="dbProxyEndpointId", refs={String.class}, tree="[0]")
     private Output<String> dbProxyEndpointId;
 
     /**
-     * @return Proxy connection address ID.
+     * @return (String) Proxy connection address ID.
      * 
      */
     public Output<String> dbProxyEndpointId() {
@@ -270,14 +270,14 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
         return this.dbProxyFeatures;
     }
     /**
-     * The number of proxy instances that are enabled. Valid values: 1 to 60.
+     * The number of proxy instances that are enabled. Valid values: `1` to `60`.
      * 
      */
     @Export(name="dbProxyInstanceNum", refs={Integer.class}, tree="[0]")
     private Output<Integer> dbProxyInstanceNum;
 
     /**
-     * @return The number of proxy instances that are enabled. Valid values: 1 to 60.
+     * @return The number of proxy instances that are enabled. Valid values: `1` to `60`.
      * 
      */
     public Output<Integer> dbProxyInstanceNum() {
@@ -285,8 +285,6 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The database proxy type. Valid values:
-     * - common: universal proxy.
-     * - exclusive: Exclusive proxy (default).
      * 
      */
     @Export(name="dbProxyInstanceType", refs={String.class}, tree="[0]")
@@ -294,8 +292,6 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The database proxy type. Valid values:
-     * - common: universal proxy.
-     * - exclusive: Exclusive proxy (default).
      * 
      */
     public Output<String> dbProxyInstanceType() {
@@ -303,9 +299,9 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The SSL configuration setting that you want to apply on the instance. Valid values:
-     * - Close: disables SSL encryption.
-     * - Open: enables SSL encryption or modifies the endpoint that requires SSL encryption.
-     * - Update: updates the validity period of the SSL certificate.
+     * - `Close`: disables SSL encryption.
+     * - `Open`: enables SSL encryption or modifies the endpoint that requires SSL encryption.
+     * - `Update`: updates the validity period of the SSL certificate.
      * 
      */
     @Export(name="dbProxySslEnabled", refs={String.class}, tree="[0]")
@@ -313,9 +309,9 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The SSL configuration setting that you want to apply on the instance. Valid values:
-     * - Close: disables SSL encryption.
-     * - Open: enables SSL encryption or modifies the endpoint that requires SSL encryption.
-     * - Update: updates the validity period of the SSL certificate.
+     * - `Close`: disables SSL encryption.
+     * - `Open`: enables SSL encryption or modifies the endpoint that requires SSL encryption.
+     * - `Update`: updates the validity period of the SSL certificate.
      * 
      */
     public Output<String> dbProxySslEnabled() {
@@ -337,9 +333,9 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
     }
     /**
      * When modifying the number of proxy instances,The time when you want to apply the new database proxy settings.Valid values:
-     * - Immediate: ApsaraDB RDS immediately applies the new settings.
-     * - MaintainTime: ApsaraDB RDS applies the new settings during the maintenance window that you specified. For more information, see Modify the maintenance window.
-     * - SpecificTime: ApsaraDB RDS applies the new settings at a specified point in time.
+     * - `Immediate`: ApsaraDB RDS immediately applies the new settings.
+     * - `MaintainTime`: ApsaraDB RDS applies the new settings during the maintenance window that you specified. For more information, see Modify the maintenance window.
+     * - `SpecificTime`: ApsaraDB RDS applies the new settings at a specified point in time.
      * 
      * &gt; **NOTE:** Note If you set the EffectiveTime parameter to SpecificTime, you must specify the EffectiveSpecificTime parameter.
      * 
@@ -349,9 +345,9 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return When modifying the number of proxy instances,The time when you want to apply the new database proxy settings.Valid values:
-     * - Immediate: ApsaraDB RDS immediately applies the new settings.
-     * - MaintainTime: ApsaraDB RDS applies the new settings during the maintenance window that you specified. For more information, see Modify the maintenance window.
-     * - SpecificTime: ApsaraDB RDS applies the new settings at a specified point in time.
+     * - `Immediate`: ApsaraDB RDS immediately applies the new settings.
+     * - `MaintainTime`: ApsaraDB RDS applies the new settings during the maintenance window that you specified. For more information, see Modify the maintenance window.
+     * - `SpecificTime`: ApsaraDB RDS applies the new settings at a specified point in time.
      * 
      * &gt; **NOTE:** Note If you set the EffectiveTime parameter to SpecificTime, you must specify the EffectiveSpecificTime parameter.
      * 
@@ -374,28 +370,28 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The network type of the instance. Set the value to VPC.
+     * The network type of the instance. Set the value to VPC. Valid values: `VPC`.
      * 
      */
     @Export(name="instanceNetworkType", refs={String.class}, tree="[0]")
     private Output<String> instanceNetworkType;
 
     /**
-     * @return The network type of the instance. Set the value to VPC.
+     * @return The network type of the instance. Set the value to VPC. Valid values: `VPC`.
      * 
      */
     public Output<String> instanceNetworkType() {
         return this.instanceNetworkType;
     }
     /**
-     * Network type of proxy connection address.
+     * (String) Network type of proxy connection address.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
     private Output<String> netType;
 
     /**
-     * @return Network type of proxy connection address.
+     * @return (String) Network type of proxy connection address.
      * 
      */
     public Output<String> netType() {
@@ -403,8 +399,8 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The policy that is used to allocate read weights. Valid values:
-     * - Standard: ApsaraDB RDS automatically allocates read weights to the instance and its read-only instances based on the specifications of the instances.
-     * - Custom: You must manually allocate read weights to the instance and its read-only instances.
+     * - `Standard`: ApsaraDB RDS automatically allocates read weights to the instance and its read-only instances based on the specifications of the instances.
+     * - `Custom`: You must manually allocate read weights to the instance and its read-only instances.
      * 
      * &gt; **NOTE:** Note If you set the ReadOnlyInstanceDistributionType parameter to Custom, you must specify the ReadOnlyInstanceWeight parameter.
      * 
@@ -414,8 +410,8 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The policy that is used to allocate read weights. Valid values:
-     * - Standard: ApsaraDB RDS automatically allocates read weights to the instance and its read-only instances based on the specifications of the instances.
-     * - Custom: You must manually allocate read weights to the instance and its read-only instances.
+     * - `Standard`: ApsaraDB RDS automatically allocates read weights to the instance and its read-only instances based on the specifications of the instances.
+     * - `Custom`: You must manually allocate read weights to the instance and its read-only instances.
      * 
      * &gt; **NOTE:** Note If you set the ReadOnlyInstanceDistributionType parameter to Custom, you must specify the ReadOnlyInstanceWeight parameter.
      * 
@@ -424,7 +420,7 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
         return this.readOnlyInstanceDistributionType;
     }
     /**
-     * The maximum latency threshold that is allowed for read/write splitting. If the latency on a read-only instance exceeds the threshold that you specified, ApsaraDB RDS no longer forwards read requests to the read-only instance. If you do not specify this parameter, the default value of this parameter is retained. Unit: seconds. Valid values: 0 to 3600.
+     * The maximum latency threshold that is allowed for read/write splitting. If the latency on a read-only instance exceeds the threshold that you specified, ApsaraDB RDS no longer forwards read requests to the read-only instance. If you do not specify this parameter, the default value of this parameter is retained. Unit: seconds. Valid values: `0` to `3600`.
      * 
      * &gt; **NOTE:** Note If the instance runs PostgreSQL, you can enable only the read/write splitting feature, which is specified by ReadWriteSpliting.
      * 
@@ -433,7 +429,7 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
     private Output<Integer> readOnlyInstanceMaxDelayTime;
 
     /**
-     * @return The maximum latency threshold that is allowed for read/write splitting. If the latency on a read-only instance exceeds the threshold that you specified, ApsaraDB RDS no longer forwards read requests to the read-only instance. If you do not specify this parameter, the default value of this parameter is retained. Unit: seconds. Valid values: 0 to 3600.
+     * @return The maximum latency threshold that is allowed for read/write splitting. If the latency on a read-only instance exceeds the threshold that you specified, ApsaraDB RDS no longer forwards read requests to the read-only instance. If you do not specify this parameter, the default value of this parameter is retained. Unit: seconds. Valid values: `0` to `3600`.
      * 
      * &gt; **NOTE:** Note If the instance runs PostgreSQL, you can enable only the read/write splitting feature, which is specified by ReadWriteSpliting.
      * 
@@ -442,14 +438,14 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
         return this.readOnlyInstanceMaxDelayTime;
     }
     /**
-     * A list of the read weights of the instance and its read-only instances.  It contains two sub-fields(instance_id and weight). Read weights increase in increments of 100, and the maximum read weight is 10000. See `readOnlyInstanceWeight` below.
+     * A list of the read weights of the instance and its read-only instances.  It contains two sub-fields(`instanceId` and weight). Read weights increase in increments of 100, and the maximum read weight is 10000. See `readOnlyInstanceWeight` below.
      * 
      */
     @Export(name="readOnlyInstanceWeights", refs={List.class,RdsDbProxyReadOnlyInstanceWeight.class}, tree="[0,1]")
     private Output<List<RdsDbProxyReadOnlyInstanceWeight>> readOnlyInstanceWeights;
 
     /**
-     * @return A list of the read weights of the instance and its read-only instances.  It contains two sub-fields(instance_id and weight). Read weights increase in increments of 100, and the maximum read weight is 10000. See `readOnlyInstanceWeight` below.
+     * @return A list of the read weights of the instance and its read-only instances.  It contains two sub-fields(`instanceId` and weight). Read weights increase in increments of 100, and the maximum read weight is 10000. See `readOnlyInstanceWeight` below.
      * 
      */
     public Output<List<RdsDbProxyReadOnlyInstanceWeight>> readOnlyInstanceWeights() {
@@ -470,48 +466,52 @@ public class RdsDbProxy extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The time when the certificate expires.
+     * (String) The time when the certificate expires.
      * 
      */
     @Export(name="sslExpiredTime", refs={String.class}, tree="[0]")
     private Output<String> sslExpiredTime;
 
     /**
-     * @return The time when the certificate expires.
+     * @return (String) The time when the certificate expires.
      * 
      */
     public Output<String> sslExpiredTime() {
         return this.sslExpiredTime;
     }
     /**
-     * The point in time at which you want to upgrade the database proxy version of the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+     * The point in time at which you want to upgrade the database proxy version of the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The API requires this argument when `upgradeTime` is `SpecifyTime`.
+     * 
+     * &gt; **NOTE:** `SpecifyTime` is the correct API spelling, but the current Provider checks for `SpecificTime` before sending `SwitchTime`. Because the Provider schema accepts `SpecifyTime` and rejects `SpecificTime`, setting `upgradeTime` to `SpecifyTime` does not send the required `switchTime`. Scheduled upgrades are therefore unavailable through these arguments in the current Provider.
      * 
      */
     @Export(name="switchTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> switchTime;
 
     /**
-     * @return The point in time at which you want to upgrade the database proxy version of the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+     * @return The point in time at which you want to upgrade the database proxy version of the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The API requires this argument when `upgradeTime` is `SpecifyTime`.
+     * 
+     * &gt; **NOTE:** `SpecifyTime` is the correct API spelling, but the current Provider checks for `SpecificTime` before sending `SwitchTime`. Because the Provider schema accepts `SpecifyTime` and rejects `SpecificTime`, setting `upgradeTime` to `SpecifyTime` does not send the required `switchTime`. Scheduled upgrades are therefore unavailable through these arguments in the current Provider.
      * 
      */
     public Output<Optional<String>> switchTime() {
         return Codegen.optional(this.switchTime);
     }
     /**
-     * The time when you want to upgrade the database proxy version of the instance. Valid values:
-     * - MaintainTime: ApsaraDB RDS performs the upgrade during the maintenance window that you specified. This is the default value. For more information, see Modify the maintenance window.
-     * - Immediate: ApsaraDB RDS immediately performs the upgrade.
-     * - SpecificTime: ApsaraDB RDS performs the upgrade at a specified point in time.
+     * The time when you want to upgrade the database proxy version of the instance. Supported values:
+     * - `MaintainTime`: ApsaraDB RDS performs the upgrade during the maintenance window that you specified. This is the default value. For more information, see Modify the maintenance window.
+     * - `Immediate`: ApsaraDB RDS immediately performs the upgrade.
+     * - `SpecifyTime`: ApsaraDB RDS performs the upgrade at a specified point in time.
      * 
      */
     @Export(name="upgradeTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> upgradeTime;
 
     /**
-     * @return The time when you want to upgrade the database proxy version of the instance. Valid values:
-     * - MaintainTime: ApsaraDB RDS performs the upgrade during the maintenance window that you specified. This is the default value. For more information, see Modify the maintenance window.
-     * - Immediate: ApsaraDB RDS immediately performs the upgrade.
-     * - SpecificTime: ApsaraDB RDS performs the upgrade at a specified point in time.
+     * @return The time when you want to upgrade the database proxy version of the instance. Supported values:
+     * - `MaintainTime`: ApsaraDB RDS performs the upgrade during the maintenance window that you specified. This is the default value. For more information, see Modify the maintenance window.
+     * - `Immediate`: ApsaraDB RDS immediately performs the upgrade.
+     * - `SpecifyTime`: ApsaraDB RDS performs the upgrade at a specified point in time.
      * 
      */
     public Output<Optional<String>> upgradeTime() {

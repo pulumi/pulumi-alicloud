@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
     public sealed class ServiceMeshMeshConfigKialiGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+        /// (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
         /// </summary>
         [Input("aggregatedKialiAddress")]
         public Input<string>? AggregatedKialiAddress { get; set; }
 
         /// <summary>
-        /// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+        /// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `Token`, `Openid`, `Ramoauth`.
         /// </summary>
         [Input("authStrategy")]
         public Input<string>? AuthStrategy { get; set; }
@@ -31,13 +31,13 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<string>? CustomPrometheusUrl { get; set; }
 
         /// <summary>
-        /// The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+        /// (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
         /// </summary>
         [Input("distributedKialiAccessTokens")]
         public Input<string>? DistributedKialiAccessTokens { get; set; }
 
         /// <summary>
-        /// When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+        /// (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
         /// </summary>
         [Input("distributedKialiAddresses")]
         public Input<string>? DistributedKialiAddresses { get; set; }
@@ -85,13 +85,13 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<Inputs.ServiceMeshMeshConfigKialiServerConfigGetArgs>? ServerConfig { get; set; }
 
         /// <summary>
-        /// Kiali service address
+        /// (String) Kiali service address
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+        /// (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
         /// </summary>
         [Input("usePopulatedArmsPrometheus")]
         public Input<bool>? UsePopulatedArmsPrometheus { get; set; }

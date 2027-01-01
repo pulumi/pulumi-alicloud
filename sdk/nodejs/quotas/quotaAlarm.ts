@@ -91,7 +91,7 @@ export class QuotaAlarm extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -115,13 +115,11 @@ export class QuotaAlarm extends pulumi.CustomResource {
      */
     declare public readonly threshold: pulumi.Output<number | undefined>;
     /**
-     * The threshold percent of Quota Alarm.
+     * The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      */
     declare public readonly thresholdPercent: pulumi.Output<number | undefined>;
     /**
-     * Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * Quota alarm type. Supported values:
      */
     declare public readonly thresholdType: pulumi.Output<string>;
     /**
@@ -182,7 +180,7 @@ export class QuotaAlarm extends pulumi.CustomResource {
  */
 export interface QuotaAlarmState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -206,13 +204,11 @@ export interface QuotaAlarmState {
      */
     threshold?: pulumi.Input<number | undefined>;
     /**
-     * The threshold percent of Quota Alarm.
+     * The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      */
     thresholdPercent?: pulumi.Input<number | undefined>;
     /**
-     * Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * Quota alarm type. Supported values:
      */
     thresholdType?: pulumi.Input<string | undefined>;
     /**
@@ -246,13 +242,11 @@ export interface QuotaAlarmArgs {
      */
     threshold?: pulumi.Input<number | undefined>;
     /**
-     * The threshold percent of Quota Alarm.
+     * The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      */
     thresholdPercent?: pulumi.Input<number | undefined>;
     /**
-     * Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * Quota alarm type. Supported values:
      */
     thresholdType?: pulumi.Input<string | undefined>;
     /**

@@ -103,16 +103,16 @@ export interface GetDomainConfigsArgs {
  */
 export interface GetDomainConfigsResult {
     /**
-     * The ID of the feature configuration.
+     * (String) The ID of the feature configuration.
      */
     readonly configId?: string;
     /**
-     * A list of Domain Configs. Each element contains the following attributes:
+     * A list of Domain Configs.
      */
     readonly configs: outputs.cdn.GetDomainConfigsConfig[];
     readonly domainName: string;
     /**
-     * The name of the feature.
+     * (String) The name of the feature.
      */
     readonly functionName?: string;
     /**
@@ -122,12 +122,12 @@ export interface GetDomainConfigsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Domain Config names.
+     * (List) A list of Domain Config names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the configuration.
+     * (String) The status of the configuration.
      */
     readonly status?: string;
 }

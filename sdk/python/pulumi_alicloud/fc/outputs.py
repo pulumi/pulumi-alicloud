@@ -182,8 +182,8 @@ class CustomDomainCertConfig(dict):
                  private_key: _builtins.str):
         """
         :param _builtins.str cert_name: The name of the certificate, used to distinguish different certificates.
-        :param _builtins.str certificate: Certificate data of the HTTPS certificates, follow the 'pem' format.
-        :param _builtins.str private_key: Private key of the HTTPS certificates, follow the 'pem' format.
+        :param _builtins.str certificate: Certificate data of the HTTPS certificates, follow the `pem` format.
+        :param _builtins.str private_key: Private key of the HTTPS certificates, follow the `pem` format.
         """
         pulumi.set(__self__, "cert_name", cert_name)
         pulumi.set(__self__, "certificate", certificate)
@@ -201,7 +201,7 @@ class CustomDomainCertConfig(dict):
     @pulumi.getter
     def certificate(self) -> _builtins.str:
         """
-        Certificate data of the HTTPS certificates, follow the 'pem' format.
+        Certificate data of the HTTPS certificates, follow the `pem` format.
         """
         return pulumi.get(self, "certificate")
 
@@ -209,7 +209,7 @@ class CustomDomainCertConfig(dict):
     @pulumi.getter(name="privateKey")
     def private_key(self) -> _builtins.str:
         """
-        Private key of the HTTPS certificates, follow the 'pem' format.
+        Private key of the HTTPS certificates, follow the `pem` format.
         """
         return pulumi.get(self, "private_key")
 
@@ -612,7 +612,7 @@ class ServiceTracingConfig(dict):
                  params: Mapping[str, _builtins.str],
                  type: _builtins.str):
         """
-        :param Mapping[str, _builtins.str] params: Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+        :param Mapping[str, _builtins.str] params: Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
         :param _builtins.str type: Tracing protocol type. Currently, only Jaeger is supported.
         """
         pulumi.set(__self__, "params", params)
@@ -622,7 +622,7 @@ class ServiceTracingConfig(dict):
     @pulumi.getter
     def params(self) -> Mapping[str, _builtins.str]:
         """
-        Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+        Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
         """
         return pulumi.get(self, "params")
 
@@ -1303,7 +1303,7 @@ class V3CustomDomainAuthConfig(dict):
                  auth_type: Optional[_builtins.str] = None):
         """
         :param _builtins.str auth_info: Authentication Information
-        :param _builtins.str auth_type: Authentication type. anonymous, function, or jwt.
+        :param _builtins.str auth_type: Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
         """
         if auth_info is not None:
             pulumi.set(__self__, "auth_info", auth_info)
@@ -1322,7 +1322,7 @@ class V3CustomDomainAuthConfig(dict):
     @pulumi.getter(name="authType")
     def auth_type(self) -> Optional[_builtins.str]:
         """
-        Authentication type. anonymous, function, or jwt.
+        Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
         """
         return pulumi.get(self, "auth_type")
 
@@ -1786,8 +1786,8 @@ class V3CustomDomainTlsConfig(dict):
                  min_version: Optional[_builtins.str] = None):
         """
         :param Sequence[_builtins.str] cipher_suites: List of TLS cipher suites
-        :param _builtins.str max_version: The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
-        :param _builtins.str min_version: TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+        :param _builtins.str max_version: The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
+        :param _builtins.str min_version: TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
         """
         if cipher_suites is not None:
             pulumi.set(__self__, "cipher_suites", cipher_suites)
@@ -1808,7 +1808,7 @@ class V3CustomDomainTlsConfig(dict):
     @pulumi.getter(name="maxVersion")
     def max_version(self) -> Optional[_builtins.str]:
         """
-        The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+        The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
         """
         return pulumi.get(self, "max_version")
 
@@ -1816,7 +1816,7 @@ class V3CustomDomainTlsConfig(dict):
     @pulumi.getter(name="minVersion")
     def min_version(self) -> Optional[_builtins.str]:
         """
-        TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+        TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
         """
         return pulumi.get(self, "min_version")
 
@@ -1975,7 +1975,7 @@ class V3FunctionCustomContainerConfig(dict):
                  resolved_image_uri: Optional[_builtins.str] = None):
         """
         :param 'V3FunctionCustomContainerConfigAccelerationInfoArgs' acceleration_info: (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
-        :param _builtins.str acceleration_type: Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        :param _builtins.str acceleration_type: Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         :param _builtins.str acr_instance_id: ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)
         :param Sequence[_builtins.str] commands: Container startup parameters.
         :param Sequence[_builtins.str] entrypoints: Container start command.
@@ -1983,7 +1983,7 @@ class V3FunctionCustomContainerConfig(dict):
         :param _builtins.str image: The container Image address.
         :param _builtins.int port: The listening port of the HTTP Server when the custom container runs.
         :param 'V3FunctionCustomContainerConfigRegistryConfigArgs' registry_config: The configuration of the custom image registry. See `registry_config` below.
-        :param _builtins.str resolved_image_uri: The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        :param _builtins.str resolved_image_uri: (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
         if acceleration_info is not None:
             pulumi.set(__self__, "acceleration_info", acceleration_info)
@@ -2020,7 +2020,7 @@ class V3FunctionCustomContainerConfig(dict):
     @_utilities.deprecated("""Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)""")
     def acceleration_type(self) -> Optional[_builtins.str]:
         """
-        Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         """
         return pulumi.get(self, "acceleration_type")
 
@@ -2085,7 +2085,7 @@ class V3FunctionCustomContainerConfig(dict):
     @pulumi.getter(name="resolvedImageUri")
     def resolved_image_uri(self) -> Optional[_builtins.str]:
         """
-        The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
         return pulumi.get(self, "resolved_image_uri")
 
@@ -2095,7 +2095,7 @@ class V3FunctionCustomContainerConfigAccelerationInfo(dict):
     def __init__(__self__, *,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str status: Image Acceleration Status (Deprecated)
+        :param _builtins.str status: (Deprecated, String) Image Acceleration Status (Deprecated)
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -2105,7 +2105,7 @@ class V3FunctionCustomContainerConfigAccelerationInfo(dict):
     @_utilities.deprecated("""Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)""")
     def status(self) -> Optional[_builtins.str]:
         """
-        Image Acceleration Status (Deprecated)
+        (Deprecated, String) Image Acceleration Status (Deprecated)
         """
         return pulumi.get(self, "status")
 
@@ -2676,11 +2676,14 @@ class V3FunctionGpuConfig(dict):
                  gpu_memory_size: Optional[_builtins.int] = None,
                  gpu_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.int gpu_memory_size: GPU memory specification, unit: MB, multiple of 1024MB
-        :param _builtins.str gpu_type: GPU card architecture.
+        :param _builtins.int gpu_memory_size: GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
+        :param _builtins.str gpu_type: GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
                - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
                - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-               - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+               - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+               - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+               - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+               - g1 is the same as fc.gpu.tesla.1.
         """
         if gpu_memory_size is not None:
             pulumi.set(__self__, "gpu_memory_size", gpu_memory_size)
@@ -2691,7 +2694,7 @@ class V3FunctionGpuConfig(dict):
     @pulumi.getter(name="gpuMemorySize")
     def gpu_memory_size(self) -> Optional[_builtins.int]:
         """
-        GPU memory specification, unit: MB, multiple of 1024MB
+        GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
         """
         return pulumi.get(self, "gpu_memory_size")
 
@@ -2699,10 +2702,13 @@ class V3FunctionGpuConfig(dict):
     @pulumi.getter(name="gpuType")
     def gpu_type(self) -> Optional[_builtins.str]:
         """
-        GPU card architecture.
+        GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
         - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
         - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-        - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+        - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+        - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+        - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+        - g1 is the same as fc.gpu.tesla.1.
         """
         return pulumi.get(self, "gpu_type")
 
@@ -2850,7 +2856,7 @@ class V3FunctionInvocationRestriction(dict):
                  reason: Optional[_builtins.str] = None):
         """
         :param _builtins.bool disable: Whether invocation is disabled
-        :param _builtins.str last_modified_time: Last time the function was Updated
+        :param _builtins.str last_modified_time: (String) Last modified time of invocation restriction
         :param _builtins.str reason: Disable Reason
         """
         if disable is not None:
@@ -2872,7 +2878,7 @@ class V3FunctionInvocationRestriction(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> Optional[_builtins.str]:
         """
-        Last time the function was Updated
+        (String) Last modified time of invocation restriction
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -2917,7 +2923,7 @@ class V3FunctionLogConfig(dict):
         """
         :param _builtins.bool enable_instance_metrics: After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
         :param _builtins.bool enable_request_metrics: After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
-        :param _builtins.str log_begin_rule: Log Line First Matching Rules
+        :param _builtins.str log_begin_rule: Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
         :param _builtins.str logstore: The Logstore name of log service.
         :param _builtins.str project: The name of the log service Project.
         """
@@ -2952,7 +2958,7 @@ class V3FunctionLogConfig(dict):
     @pulumi.getter(name="logBeginRule")
     def log_begin_rule(self) -> Optional[_builtins.str]:
         """
-        Log Line First Matching Rules
+        Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
         """
         return pulumi.get(self, "log_begin_rule")
 
@@ -3225,8 +3231,8 @@ class V3FunctionTracingConfig(dict):
                  params: Optional[Mapping[str, _builtins.str]] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param Mapping[str, _builtins.str] params: Tracing parameters
-        :param _builtins.str type: The tracing protocol type. Currently, only Jaeger is supported.
+        :param Mapping[str, _builtins.str] params: (Map) Tracing parameters
+        :param _builtins.str type: (String) The tracing protocol type. Currently, only Jaeger is supported.
         """
         if params is not None:
             pulumi.set(__self__, "params", params)
@@ -3237,7 +3243,7 @@ class V3FunctionTracingConfig(dict):
     @pulumi.getter
     def params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Tracing parameters
+        (Map) Tracing parameters
         """
         return pulumi.get(self, "params")
 
@@ -3245,7 +3251,7 @@ class V3FunctionTracingConfig(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The tracing protocol type. Currently, only Jaeger is supported.
+        (String) The tracing protocol type. Currently, only Jaeger is supported.
         """
         return pulumi.get(self, "type")
 
@@ -3649,8 +3655,8 @@ class V3TriggerHttpTrigger(dict):
                  url_internet: Optional[_builtins.str] = None,
                  url_intranet: Optional[_builtins.str] = None):
         """
-        :param _builtins.str url_internet: The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
-        :param _builtins.str url_intranet: The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        :param _builtins.str url_internet: (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        :param _builtins.str url_intranet: (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         """
         if url_internet is not None:
             pulumi.set(__self__, "url_internet", url_internet)
@@ -3661,7 +3667,7 @@ class V3TriggerHttpTrigger(dict):
     @pulumi.getter(name="urlInternet")
     def url_internet(self) -> Optional[_builtins.str]:
         """
-        The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
         """
         return pulumi.get(self, "url_internet")
 
@@ -3669,7 +3675,7 @@ class V3TriggerHttpTrigger(dict):
     @pulumi.getter(name="urlIntranet")
     def url_intranet(self) -> Optional[_builtins.str]:
         """
-        The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         """
         return pulumi.get(self, "url_intranet")
 
@@ -3687,14 +3693,14 @@ class GetCustomDomainsDomainResult(dict):
                  protocol: _builtins.str,
                  route_configs: Sequence['outputs.GetCustomDomainsDomainRouteConfigResult']):
         """
-        :param _builtins.str account_id: The account id.
-        :param _builtins.str api_version: The API version of the Function Compute service.
+        :param _builtins.str account_id: (String) The account id.
+        :param _builtins.str api_version: (String) The API version of the Function Compute service.
         :param 'GetCustomDomainsDomainCertConfigArgs' cert_config: The configuration of HTTPS certificate.
-        :param _builtins.str created_time: The created time of the custom domain.
-        :param _builtins.str domain_name: The custom domain name.
-        :param _builtins.str id: The custom domain id, same as domain name.
-        :param _builtins.str last_modified_time: The last modified time of the custom domain.
-        :param _builtins.str protocol: The custom domain protocol.
+        :param _builtins.str created_time: (String) The created time of the custom domain.
+        :param _builtins.str domain_name: (String) The custom domain name.
+        :param _builtins.str id: (String) The custom domain id, same as domain name.
+        :param _builtins.str last_modified_time: (String) The last modified time of the custom domain.
+        :param _builtins.str protocol: (String) The custom domain protocol.
         :param Sequence['GetCustomDomainsDomainRouteConfigArgs'] route_configs: The configuration of domain route, mapping the path and Function Compute function.
         """
         pulumi.set(__self__, "account_id", account_id)
@@ -3711,7 +3717,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The account id.
+        (String) The account id.
         """
         return pulumi.get(self, "account_id")
 
@@ -3719,7 +3725,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> _builtins.str:
         """
-        The API version of the Function Compute service.
+        (String) The API version of the Function Compute service.
         """
         return pulumi.get(self, "api_version")
 
@@ -3735,7 +3741,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The created time of the custom domain.
+        (String) The created time of the custom domain.
         """
         return pulumi.get(self, "created_time")
 
@@ -3743,7 +3749,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The custom domain name.
+        (String) The custom domain name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -3751,7 +3757,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The custom domain id, same as domain name.
+        (String) The custom domain id, same as domain name.
         """
         return pulumi.get(self, "id")
 
@@ -3759,7 +3765,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        The last modified time of the custom domain.
+        (String) The last modified time of the custom domain.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -3767,7 +3773,7 @@ class GetCustomDomainsDomainResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The custom domain protocol.
+        (String) The custom domain protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -3786,8 +3792,8 @@ class GetCustomDomainsDomainCertConfigResult(dict):
                  cert_name: _builtins.str,
                  certificate: _builtins.str):
         """
-        :param _builtins.str cert_name: The name of the certificate.
-        :param _builtins.str certificate: Certificate data of the HTTPS certificates, follow the 'pem'.
+        :param _builtins.str cert_name: (String) The name of the certificate.
+        :param _builtins.str certificate: (String) Certificate data of the HTTPS certificates, follow the `pem`.
         """
         pulumi.set(__self__, "cert_name", cert_name)
         pulumi.set(__self__, "certificate", certificate)
@@ -3796,7 +3802,7 @@ class GetCustomDomainsDomainCertConfigResult(dict):
     @pulumi.getter(name="certName")
     def cert_name(self) -> _builtins.str:
         """
-        The name of the certificate.
+        (String) The name of the certificate.
         """
         return pulumi.get(self, "cert_name")
 
@@ -3804,7 +3810,7 @@ class GetCustomDomainsDomainCertConfigResult(dict):
     @pulumi.getter
     def certificate(self) -> _builtins.str:
         """
-        Certificate data of the HTTPS certificates, follow the 'pem'.
+        (String) Certificate data of the HTTPS certificates, follow the `pem`.
         """
         return pulumi.get(self, "certificate")
 
@@ -3818,11 +3824,11 @@ class GetCustomDomainsDomainRouteConfigResult(dict):
                  qualifier: _builtins.str,
                  service_name: _builtins.str):
         """
-        :param _builtins.str function_name: The name of the Function Compute function that requests are routed to.
-        :param Sequence[_builtins.str] methods: The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
-        :param _builtins.str path: The path that requests are routed from.
-        :param _builtins.str qualifier: The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
-        :param _builtins.str service_name: The name of the Function Compute service that requests are routed to.
+        :param _builtins.str function_name: (String) The name of the Function Compute function that requests are routed to.
+        :param Sequence[_builtins.str] methods: (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
+        :param _builtins.str path: (String) The path that requests are routed from.
+        :param _builtins.str qualifier: (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+        :param _builtins.str service_name: (String) The name of the Function Compute service that requests are routed to.
         """
         pulumi.set(__self__, "function_name", function_name)
         pulumi.set(__self__, "methods", methods)
@@ -3834,7 +3840,7 @@ class GetCustomDomainsDomainRouteConfigResult(dict):
     @pulumi.getter(name="functionName")
     def function_name(self) -> _builtins.str:
         """
-        The name of the Function Compute function that requests are routed to.
+        (String) The name of the Function Compute function that requests are routed to.
         """
         return pulumi.get(self, "function_name")
 
@@ -3842,7 +3848,7 @@ class GetCustomDomainsDomainRouteConfigResult(dict):
     @pulumi.getter
     def methods(self) -> Sequence[_builtins.str]:
         """
-        The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
+        (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
         """
         return pulumi.get(self, "methods")
 
@@ -3850,7 +3856,7 @@ class GetCustomDomainsDomainRouteConfigResult(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        The path that requests are routed from.
+        (String) The path that requests are routed from.
         """
         return pulumi.get(self, "path")
 
@@ -3858,7 +3864,7 @@ class GetCustomDomainsDomainRouteConfigResult(dict):
     @pulumi.getter
     def qualifier(self) -> _builtins.str:
         """
-        The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+        (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
         """
         return pulumi.get(self, "qualifier")
 
@@ -3866,7 +3872,7 @@ class GetCustomDomainsDomainRouteConfigResult(dict):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
         """
-        The name of the Function Compute service that requests are routed to.
+        (String) The name of the Function Compute service that requests are routed to.
         """
         return pulumi.get(self, "service_name")
 
@@ -3893,24 +3899,24 @@ class GetFunctionsFunctionResult(dict):
                  timeout: _builtins.int,
                  custom_container_config: Optional['outputs.GetFunctionsFunctionCustomContainerConfigResult'] = None):
         """
-        :param _builtins.int ca_port: The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
-        :param _builtins.str code_checksum: Checksum (crc64) of the function code.
-        :param _builtins.int code_size: Function code size in bytes.
-        :param _builtins.str creation_time: Function creation time.
-        :param _builtins.str description: Function description.
-        :param Mapping[str, _builtins.str] environment_variables: A map that defines environment variables for the function.
-        :param _builtins.str handler: Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
-        :param _builtins.str id: Function ID.
-        :param _builtins.int initialization_timeout: The maximum length of time, in seconds, that the function's initialization should be run for.
-        :param _builtins.str initializer: The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
-        :param _builtins.int instance_concurrency: The maximum number of requests can be executed concurrently within the single function instance.
-        :param _builtins.str instance_type: The instance type of the function.
-        :param _builtins.str last_modification_time: Function last modification time.
-        :param _builtins.int memory_size: Amount of memory in MB the function can use at runtime.
-        :param _builtins.str name: Function name.
-        :param _builtins.str runtime: Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
-        :param _builtins.int timeout: Maximum amount of time the function can run in seconds.
-        :param 'GetFunctionsFunctionCustomContainerConfigArgs' custom_container_config: The configuration for custom container runtime. It contains following attributes:
+        :param _builtins.int ca_port: (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+        :param _builtins.str code_checksum: (String) Checksum (crc64) of the function code.
+        :param _builtins.int code_size: (Int) Function code size in bytes.
+        :param _builtins.str creation_time: (String) Function creation time.
+        :param _builtins.str description: (String) Function description.
+        :param Mapping[str, _builtins.str] environment_variables: (Map) A map that defines environment variables for the function.
+        :param _builtins.str handler: (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+        :param _builtins.str id: (String) Function ID.
+        :param _builtins.int initialization_timeout: (Int) The maximum length of time, in seconds, that the function's initialization should be run for.
+        :param _builtins.str initializer: (String) The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+        :param _builtins.int instance_concurrency: (Int) The maximum number of requests can be executed concurrently within the single function instance.
+        :param _builtins.str instance_type: (String) The instance type of the function.
+        :param _builtins.str last_modification_time: (String) Function last modification time.
+        :param _builtins.int memory_size: (Int) Amount of memory in MB the function can use at runtime.
+        :param _builtins.str name: (String) Function name.
+        :param _builtins.str runtime: (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+        :param _builtins.int timeout: (Int) Maximum amount of time the function can run in seconds.
+        :param 'GetFunctionsFunctionCustomContainerConfigArgs' custom_container_config: (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
         """
         pulumi.set(__self__, "ca_port", ca_port)
         pulumi.set(__self__, "code_checksum", code_checksum)
@@ -3936,7 +3942,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="caPort")
     def ca_port(self) -> _builtins.int:
         """
-        The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+        (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
         """
         return pulumi.get(self, "ca_port")
 
@@ -3944,7 +3950,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="codeChecksum")
     def code_checksum(self) -> _builtins.str:
         """
-        Checksum (crc64) of the function code.
+        (String) Checksum (crc64) of the function code.
         """
         return pulumi.get(self, "code_checksum")
 
@@ -3952,7 +3958,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="codeSize")
     def code_size(self) -> _builtins.int:
         """
-        Function code size in bytes.
+        (Int) Function code size in bytes.
         """
         return pulumi.get(self, "code_size")
 
@@ -3960,7 +3966,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Function creation time.
+        (String) Function creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -3968,7 +3974,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Function description.
+        (String) Function description.
         """
         return pulumi.get(self, "description")
 
@@ -3976,7 +3982,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="environmentVariables")
     def environment_variables(self) -> Mapping[str, _builtins.str]:
         """
-        A map that defines environment variables for the function.
+        (Map) A map that defines environment variables for the function.
         """
         return pulumi.get(self, "environment_variables")
 
@@ -3984,7 +3990,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def handler(self) -> _builtins.str:
         """
-        Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+        (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
         """
         return pulumi.get(self, "handler")
 
@@ -3992,7 +3998,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Function ID.
+        (String) Function ID.
         """
         return pulumi.get(self, "id")
 
@@ -4000,7 +4006,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="initializationTimeout")
     def initialization_timeout(self) -> _builtins.int:
         """
-        The maximum length of time, in seconds, that the function's initialization should be run for.
+        (Int) The maximum length of time, in seconds, that the function's initialization should be run for.
         """
         return pulumi.get(self, "initialization_timeout")
 
@@ -4008,7 +4014,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def initializer(self) -> _builtins.str:
         """
-        The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+        (String) The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
         """
         return pulumi.get(self, "initializer")
 
@@ -4016,7 +4022,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="instanceConcurrency")
     def instance_concurrency(self) -> _builtins.int:
         """
-        The maximum number of requests can be executed concurrently within the single function instance.
+        (Int) The maximum number of requests can be executed concurrently within the single function instance.
         """
         return pulumi.get(self, "instance_concurrency")
 
@@ -4024,7 +4030,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the function.
+        (String) The instance type of the function.
         """
         return pulumi.get(self, "instance_type")
 
@@ -4032,7 +4038,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="lastModificationTime")
     def last_modification_time(self) -> _builtins.str:
         """
-        Function last modification time.
+        (String) Function last modification time.
         """
         return pulumi.get(self, "last_modification_time")
 
@@ -4040,7 +4046,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="memorySize")
     def memory_size(self) -> _builtins.int:
         """
-        Amount of memory in MB the function can use at runtime.
+        (Int) Amount of memory in MB the function can use at runtime.
         """
         return pulumi.get(self, "memory_size")
 
@@ -4048,7 +4054,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Function name.
+        (String) Function name.
         """
         return pulumi.get(self, "name")
 
@@ -4056,7 +4062,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def runtime(self) -> _builtins.str:
         """
-        Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+        (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
         """
         return pulumi.get(self, "runtime")
 
@@ -4064,7 +4070,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter
     def timeout(self) -> _builtins.int:
         """
-        Maximum amount of time the function can run in seconds.
+        (Int) Maximum amount of time the function can run in seconds.
         """
         return pulumi.get(self, "timeout")
 
@@ -4072,7 +4078,7 @@ class GetFunctionsFunctionResult(dict):
     @pulumi.getter(name="customContainerConfig")
     def custom_container_config(self) -> Optional['outputs.GetFunctionsFunctionCustomContainerConfigResult']:
         """
-        The configuration for custom container runtime. It contains following attributes:
+        (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
         """
         return pulumi.get(self, "custom_container_config")
 
@@ -4084,9 +4090,9 @@ class GetFunctionsFunctionCustomContainerConfigResult(dict):
                  command: _builtins.str,
                  image: _builtins.str):
         """
-        :param _builtins.str args: The args field specifies the arguments passed to the command.
-        :param _builtins.str command: The entry point of the container, which specifies the actual command run by the container.
-        :param _builtins.str image: The container image address.
+        :param _builtins.str args: (String) The args field specifies the arguments passed to the command.
+        :param _builtins.str command: (String) The entry point of the container, which specifies the actual command run by the container.
+        :param _builtins.str image: (String) The container image address.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "command", command)
@@ -4096,7 +4102,7 @@ class GetFunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def args(self) -> _builtins.str:
         """
-        The args field specifies the arguments passed to the command.
+        (String) The args field specifies the arguments passed to the command.
         """
         return pulumi.get(self, "args")
 
@@ -4104,7 +4110,7 @@ class GetFunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def command(self) -> _builtins.str:
         """
-        The entry point of the container, which specifies the actual command run by the container.
+        (String) The entry point of the container, which specifies the actual command run by the container.
         """
         return pulumi.get(self, "command")
 
@@ -4112,7 +4118,7 @@ class GetFunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        The container image address.
+        (String) The container image address.
         """
         return pulumi.get(self, "image")
 
@@ -4131,16 +4137,16 @@ class GetServicesServiceResult(dict):
                  role: _builtins.str,
                  vpc_config: 'outputs.GetServicesServiceVpcConfigResult'):
         """
-        :param _builtins.str creation_time: FC service creation time.
-        :param _builtins.str description: FC service description.
-        :param _builtins.str id: FC service ID.
-        :param _builtins.bool internet_access: Indicate whether the service can access to internet or not.
-        :param _builtins.str last_modification_time: FC service last modification time.
-        :param 'GetServicesServiceLogConfigArgs' log_config: A list of one element containing information about the associated log store. It contains the following attributes:
-        :param _builtins.str name: FC service name.
+        :param _builtins.str creation_time: (String) FC service creation time.
+        :param _builtins.str description: (String) FC service description.
+        :param _builtins.str id: (String) FC service ID.
+        :param _builtins.bool internet_access: (Bool) Indicate whether the service can access to internet or not.
+        :param _builtins.str last_modification_time: (String) FC service last modification time.
+        :param 'GetServicesServiceLogConfigArgs' log_config: A list of one element containing information about the associated log store.
+        :param _builtins.str name: (String) FC service name.
         :param 'GetServicesServiceNasConfigArgs' nas_config: A list of one element about the nas configuration.
-        :param _builtins.str role: FC service role ARN.
-        :param 'GetServicesServiceVpcConfigArgs' vpc_config: A list of one element containing information about accessible VPC resources. It contains the following attributes:
+        :param _builtins.str role: (String) FC service role ARN.
+        :param 'GetServicesServiceVpcConfigArgs' vpc_config: A list of one element containing information about accessible VPC resources.
         """
         pulumi.set(__self__, "creation_time", creation_time)
         pulumi.set(__self__, "description", description)
@@ -4157,7 +4163,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        FC service creation time.
+        (String) FC service creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -4165,7 +4171,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        FC service description.
+        (String) FC service description.
         """
         return pulumi.get(self, "description")
 
@@ -4173,7 +4179,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        FC service ID.
+        (String) FC service ID.
         """
         return pulumi.get(self, "id")
 
@@ -4181,7 +4187,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="internetAccess")
     def internet_access(self) -> _builtins.bool:
         """
-        Indicate whether the service can access to internet or not.
+        (Bool) Indicate whether the service can access to internet or not.
         """
         return pulumi.get(self, "internet_access")
 
@@ -4189,7 +4195,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="lastModificationTime")
     def last_modification_time(self) -> _builtins.str:
         """
-        FC service last modification time.
+        (String) FC service last modification time.
         """
         return pulumi.get(self, "last_modification_time")
 
@@ -4197,7 +4203,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="logConfig")
     def log_config(self) -> 'outputs.GetServicesServiceLogConfigResult':
         """
-        A list of one element containing information about the associated log store. It contains the following attributes:
+        A list of one element containing information about the associated log store.
         """
         return pulumi.get(self, "log_config")
 
@@ -4205,7 +4211,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        FC service name.
+        (String) FC service name.
         """
         return pulumi.get(self, "name")
 
@@ -4221,7 +4227,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        FC service role ARN.
+        (String) FC service role ARN.
         """
         return pulumi.get(self, "role")
 
@@ -4229,7 +4235,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="vpcConfig")
     def vpc_config(self) -> 'outputs.GetServicesServiceVpcConfigResult':
         """
-        A list of one element containing information about accessible VPC resources. It contains the following attributes:
+        A list of one element containing information about accessible VPC resources.
         """
         return pulumi.get(self, "vpc_config")
 
@@ -4240,8 +4246,8 @@ class GetServicesServiceLogConfigResult(dict):
                  logstore: _builtins.str,
                  project: _builtins.str):
         """
-        :param _builtins.str logstore: Log Service store name.
-        :param _builtins.str project: Log Service project name.
+        :param _builtins.str logstore: (String) Log Service store name.
+        :param _builtins.str project: (String) Log Service project name.
         """
         pulumi.set(__self__, "logstore", logstore)
         pulumi.set(__self__, "project", project)
@@ -4250,7 +4256,7 @@ class GetServicesServiceLogConfigResult(dict):
     @pulumi.getter
     def logstore(self) -> _builtins.str:
         """
-        Log Service store name.
+        (String) Log Service store name.
         """
         return pulumi.get(self, "logstore")
 
@@ -4258,7 +4264,7 @@ class GetServicesServiceLogConfigResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Log Service project name.
+        (String) Log Service project name.
         """
         return pulumi.get(self, "project")
 
@@ -4270,9 +4276,9 @@ class GetServicesServiceNasConfigResult(dict):
                  mount_points: Sequence['outputs.GetServicesServiceNasConfigMountPointResult'],
                  user_id: _builtins.int):
         """
-        :param _builtins.int group_id: The group id of the NAS file system.
-        :param Sequence['GetServicesServiceNasConfigMountPointArgs'] mount_points: The mount points configuration, including following attributes:
-        :param _builtins.int user_id: The user id of the NAS file system.
+        :param _builtins.int group_id: (Int) The group id of the NAS file system.
+        :param Sequence['GetServicesServiceNasConfigMountPointArgs'] mount_points: The mount points configuration.
+        :param _builtins.int user_id: (Int) The user id of the NAS file system.
         """
         pulumi.set(__self__, "group_id", group_id)
         pulumi.set(__self__, "mount_points", mount_points)
@@ -4282,7 +4288,7 @@ class GetServicesServiceNasConfigResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.int:
         """
-        The group id of the NAS file system.
+        (Int) The group id of the NAS file system.
         """
         return pulumi.get(self, "group_id")
 
@@ -4290,7 +4296,7 @@ class GetServicesServiceNasConfigResult(dict):
     @pulumi.getter(name="mountPoints")
     def mount_points(self) -> Sequence['outputs.GetServicesServiceNasConfigMountPointResult']:
         """
-        The mount points configuration, including following attributes:
+        The mount points configuration.
         """
         return pulumi.get(self, "mount_points")
 
@@ -4298,7 +4304,7 @@ class GetServicesServiceNasConfigResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.int:
         """
-        The user id of the NAS file system.
+        (Int) The user id of the NAS file system.
         """
         return pulumi.get(self, "user_id")
 
@@ -4309,8 +4315,8 @@ class GetServicesServiceNasConfigMountPointResult(dict):
                  mount_dir: _builtins.str,
                  server_addr: _builtins.str):
         """
-        :param _builtins.str mount_dir: The local address where to mount your remote NAS directory.
-        :param _builtins.str server_addr: The address of the remote NAS directory.
+        :param _builtins.str mount_dir: (String) The local address where to mount your remote NAS directory.
+        :param _builtins.str server_addr: (String) The address of the remote NAS directory.
         """
         pulumi.set(__self__, "mount_dir", mount_dir)
         pulumi.set(__self__, "server_addr", server_addr)
@@ -4319,7 +4325,7 @@ class GetServicesServiceNasConfigMountPointResult(dict):
     @pulumi.getter(name="mountDir")
     def mount_dir(self) -> _builtins.str:
         """
-        The local address where to mount your remote NAS directory.
+        (String) The local address where to mount your remote NAS directory.
         """
         return pulumi.get(self, "mount_dir")
 
@@ -4327,7 +4333,7 @@ class GetServicesServiceNasConfigMountPointResult(dict):
     @pulumi.getter(name="serverAddr")
     def server_addr(self) -> _builtins.str:
         """
-        The address of the remote NAS directory.
+        (String) The address of the remote NAS directory.
         """
         return pulumi.get(self, "server_addr")
 
@@ -4339,9 +4345,9 @@ class GetServicesServiceVpcConfigResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str security_group_id: Associated security group ID.
-        :param _builtins.str vpc_id: Associated VPC ID.
-        :param Sequence[_builtins.str] vswitch_ids: Associated vSwitch IDs.
+        :param _builtins.str security_group_id: (String) Associated security group ID.
+        :param _builtins.str vpc_id: (String) Associated VPC ID.
+        :param Sequence[_builtins.str] vswitch_ids: (List) Associated vSwitch IDs.
         """
         pulumi.set(__self__, "security_group_id", security_group_id)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -4351,7 +4357,7 @@ class GetServicesServiceVpcConfigResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        Associated security group ID.
+        (String) Associated security group ID.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -4359,7 +4365,7 @@ class GetServicesServiceVpcConfigResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        Associated VPC ID.
+        (String) Associated VPC ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -4367,7 +4373,7 @@ class GetServicesServiceVpcConfigResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        Associated vSwitch IDs.
+        (List) Associated vSwitch IDs.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -4384,14 +4390,14 @@ class GetTriggersTriggerResult(dict):
                  source_arn: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str config: JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
-        :param _builtins.str creation_time: FC trigger creation time.
-        :param _builtins.str id: FC trigger ID.
-        :param _builtins.str invocation_role: RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
-        :param _builtins.str last_modification_time: FC trigger last modification time.
-        :param _builtins.str name: FC trigger name.
-        :param _builtins.str source_arn: Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
-        :param _builtins.str type: Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events` and `eventbridge`.
+        :param _builtins.str config: (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        :param _builtins.str creation_time: (String) FC trigger creation time.
+        :param _builtins.str id: (String) FC trigger ID.
+        :param _builtins.str invocation_role: (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+        :param _builtins.str last_modification_time: (String) FC trigger last modification time.
+        :param _builtins.str name: (String) FC trigger name.
+        :param _builtins.str source_arn: (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+        :param _builtins.str type: (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events` and `eventbridge`.
         """
         pulumi.set(__self__, "config", config)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -4406,7 +4412,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter
     def config(self) -> _builtins.str:
         """
-        JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
         """
         return pulumi.get(self, "config")
 
@@ -4414,7 +4420,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        FC trigger creation time.
+        (String) FC trigger creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -4422,7 +4428,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        FC trigger ID.
+        (String) FC trigger ID.
         """
         return pulumi.get(self, "id")
 
@@ -4430,7 +4436,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter(name="invocationRole")
     def invocation_role(self) -> _builtins.str:
         """
-        RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+        (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         """
         return pulumi.get(self, "invocation_role")
 
@@ -4438,7 +4444,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter(name="lastModificationTime")
     def last_modification_time(self) -> _builtins.str:
         """
-        FC trigger last modification time.
+        (String) FC trigger last modification time.
         """
         return pulumi.get(self, "last_modification_time")
 
@@ -4446,7 +4452,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        FC trigger name.
+        (String) FC trigger name.
         """
         return pulumi.get(self, "name")
 
@@ -4454,7 +4460,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter(name="sourceArn")
     def source_arn(self) -> _builtins.str:
         """
-        Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+        (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         """
         return pulumi.get(self, "source_arn")
 
@@ -4462,7 +4468,7 @@ class GetTriggersTriggerResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events` and `eventbridge`.
+        (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events` and `eventbridge`.
         """
         return pulumi.get(self, "type")
 
@@ -4513,46 +4519,46 @@ class GetV3FunctionsFunctionResult(dict):
                  tracing_config: 'outputs.GetV3FunctionsFunctionTracingConfigResult',
                  vpc_config: 'outputs.GetV3FunctionsFunctionVpcConfigResult'):
         """
-        :param _builtins.int code_size: The code package size of the function returned by the system, in byte Example : 1024
-        :param _builtins.float cpu: The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
-        :param _builtins.str create_time: The creation time of the function.
+        :param _builtins.int code_size: (Int) The code package size of the function returned by the system, in byte Example : 1024
+        :param _builtins.float cpu: (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+        :param _builtins.str create_time: (String) The creation time of the function.
         :param 'GetV3FunctionsFunctionCustomContainerConfigArgs' custom_container_config: The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
         :param 'GetV3FunctionsFunctionCustomDnsArgs' custom_dns: Function custom DNS configuration
         :param 'GetV3FunctionsFunctionCustomRuntimeConfigArgs' custom_runtime_config: Customize the runtime configuration.
-        :param _builtins.str description: The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
-        :param _builtins.int disk_size: The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
-        :param Mapping[str, _builtins.str] environment_variables: The environment variable set for the function, you can get the value of the environment variable in the function.
-        :param _builtins.str function_arn: ARN of function
-        :param _builtins.str function_id: The first ID of the resource
-        :param _builtins.str function_name: The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+        :param _builtins.str description: (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+        :param _builtins.int disk_size: (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+        :param Mapping[str, _builtins.str] environment_variables: (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
+        :param _builtins.str function_arn: (String) ARN of function
+        :param _builtins.str function_id: (String) The first ID of the resource
+        :param _builtins.str function_name: (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
         :param 'GetV3FunctionsFunctionGpuConfigArgs' gpu_config: Function GPU configuration.
-        :param _builtins.str handler: The execution entry of the callback method, which is similar to the request handler.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.int idle_timeout: Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
-        :param _builtins.int instance_concurrency: Maximum instance concurrency.
-        :param _builtins.str instance_isolation_mode: Instance isolation mode
+        :param _builtins.str handler: (String) The execution entry of the callback method, which is similar to the request handler.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.int idle_timeout: (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+        :param _builtins.int instance_concurrency: (Int) Maximum instance concurrency.
+        :param _builtins.str instance_isolation_mode: (String) Instance isolation mode
         :param 'GetV3FunctionsFunctionInstanceLifecycleConfigArgs' instance_lifecycle_config: Instance lifecycle callback method configuration.
-        :param _builtins.bool internet_access: Allow function to access public network
+        :param _builtins.bool internet_access: (Bool) Allow function to access public network
         :param 'GetV3FunctionsFunctionInvocationRestrictionArgs' invocation_restriction: Invocation Restriction Detail
-        :param _builtins.str last_modified_time: Last time the function was Updated
-        :param _builtins.str last_update_status: The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
-        :param _builtins.str last_update_status_reason: The reason that caused the last function to update the Operation State to the current value
-        :param _builtins.str last_update_status_reason_code: Status code of the reason that caused the last function update operation status to the current value
+        :param _builtins.str last_modified_time: (String) Last modified time of invocation restriction.
+        :param _builtins.str last_update_status: (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+        :param _builtins.str last_update_status_reason: (String) The reason that caused the last function to update the Operation State to the current value
+        :param _builtins.str last_update_status_reason_code: (String) Status code of the reason that caused the last function update operation status to the current value
         :param Sequence['GetV3FunctionsFunctionLayerArgs'] layers: The list of layers.
         :param 'GetV3FunctionsFunctionLogConfigArgs' log_config: The logs generated by the function are written to the configured Logstore.
-        :param _builtins.int memory_size: The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+        :param _builtins.int memory_size: (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
         :param 'GetV3FunctionsFunctionNasConfigArgs' nas_config: NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
         :param 'GetV3FunctionsFunctionOssMountConfigArgs' oss_mount_config: OSS mount configuration
         :param _builtins.str resource_group_id: Resource Group ID
-        :param _builtins.str role: The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
-        :param _builtins.str runtime: Function runtime type
-        :param _builtins.str session_affinity: The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
-        :param _builtins.str session_affinity_config: When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
-        :param _builtins.str state: Function Status
-        :param _builtins.str state_reason: The reason why the function is in the current state
-        :param _builtins.str state_reason_code: The status code of the reason the function is in the current state.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource
-        :param _builtins.int timeout: The maximum running time of the function, in seconds.
+        :param _builtins.str role: (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+        :param _builtins.str runtime: (String) Function runtime type
+        :param _builtins.str session_affinity: (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+        :param _builtins.str session_affinity_config: (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+        :param _builtins.str state: (String) Function Status
+        :param _builtins.str state_reason: (String) The reason why the function is in the current state
+        :param _builtins.str state_reason_code: (String) The status code of the reason the function is in the current state.
+        :param Mapping[str, _builtins.str] tags: (Map) The tag of the resource
+        :param _builtins.int timeout: (Int) The timeout time of the callback method, in seconds.
         :param 'GetV3FunctionsFunctionTracingConfigArgs' tracing_config: Tracing configuration
         :param 'GetV3FunctionsFunctionVpcConfigArgs' vpc_config: VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
         """
@@ -4603,7 +4609,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="codeSize")
     def code_size(self) -> _builtins.int:
         """
-        The code package size of the function returned by the system, in byte Example : 1024
+        (Int) The code package size of the function returned by the system, in byte Example : 1024
         """
         return pulumi.get(self, "code_size")
 
@@ -4611,7 +4617,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+        (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
         """
         return pulumi.get(self, "cpu")
 
@@ -4619,7 +4625,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the function.
+        (String) The creation time of the function.
         """
         return pulumi.get(self, "create_time")
 
@@ -4651,7 +4657,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+        (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
         """
         return pulumi.get(self, "description")
 
@@ -4659,7 +4665,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="diskSize")
     def disk_size(self) -> _builtins.int:
         """
-        The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+        (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
         """
         return pulumi.get(self, "disk_size")
 
@@ -4667,7 +4673,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="environmentVariables")
     def environment_variables(self) -> Mapping[str, _builtins.str]:
         """
-        The environment variable set for the function, you can get the value of the environment variable in the function.
+        (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
         """
         return pulumi.get(self, "environment_variables")
 
@@ -4675,7 +4681,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> _builtins.str:
         """
-        ARN of function
+        (String) ARN of function
         """
         return pulumi.get(self, "function_arn")
 
@@ -4683,7 +4689,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="functionId")
     def function_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "function_id")
 
@@ -4691,7 +4697,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="functionName")
     def function_name(self) -> _builtins.str:
         """
-        The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+        (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
         """
         return pulumi.get(self, "function_name")
 
@@ -4707,7 +4713,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def handler(self) -> _builtins.str:
         """
-        The execution entry of the callback method, which is similar to the request handler.
+        (String) The execution entry of the callback method, which is similar to the request handler.
         """
         return pulumi.get(self, "handler")
 
@@ -4715,7 +4721,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4723,7 +4729,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="idleTimeout")
     def idle_timeout(self) -> _builtins.int:
         """
-        Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+        (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
         """
         return pulumi.get(self, "idle_timeout")
 
@@ -4731,7 +4737,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="instanceConcurrency")
     def instance_concurrency(self) -> _builtins.int:
         """
-        Maximum instance concurrency.
+        (Int) Maximum instance concurrency.
         """
         return pulumi.get(self, "instance_concurrency")
 
@@ -4739,7 +4745,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="instanceIsolationMode")
     def instance_isolation_mode(self) -> _builtins.str:
         """
-        Instance isolation mode
+        (String) Instance isolation mode
         """
         return pulumi.get(self, "instance_isolation_mode")
 
@@ -4755,7 +4761,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="internetAccess")
     def internet_access(self) -> _builtins.bool:
         """
-        Allow function to access public network
+        (Bool) Allow function to access public network
         """
         return pulumi.get(self, "internet_access")
 
@@ -4771,7 +4777,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        Last time the function was Updated
+        (String) Last modified time of invocation restriction.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -4779,7 +4785,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="lastUpdateStatus")
     def last_update_status(self) -> _builtins.str:
         """
-        The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+        (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
         """
         return pulumi.get(self, "last_update_status")
 
@@ -4787,7 +4793,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="lastUpdateStatusReason")
     def last_update_status_reason(self) -> _builtins.str:
         """
-        The reason that caused the last function to update the Operation State to the current value
+        (String) The reason that caused the last function to update the Operation State to the current value
         """
         return pulumi.get(self, "last_update_status_reason")
 
@@ -4795,7 +4801,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="lastUpdateStatusReasonCode")
     def last_update_status_reason_code(self) -> _builtins.str:
         """
-        Status code of the reason that caused the last function update operation status to the current value
+        (String) Status code of the reason that caused the last function update operation status to the current value
         """
         return pulumi.get(self, "last_update_status_reason_code")
 
@@ -4819,7 +4825,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="memorySize")
     def memory_size(self) -> _builtins.int:
         """
-        The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+        (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
         """
         return pulumi.get(self, "memory_size")
 
@@ -4851,7 +4857,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+        (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
         """
         return pulumi.get(self, "role")
 
@@ -4859,7 +4865,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def runtime(self) -> _builtins.str:
         """
-        Function runtime type
+        (String) Function runtime type
         """
         return pulumi.get(self, "runtime")
 
@@ -4867,7 +4873,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="sessionAffinity")
     def session_affinity(self) -> _builtins.str:
         """
-        The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+        (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
         """
         return pulumi.get(self, "session_affinity")
 
@@ -4875,7 +4881,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="sessionAffinityConfig")
     def session_affinity_config(self) -> _builtins.str:
         """
-        When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+        (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
         """
         return pulumi.get(self, "session_affinity_config")
 
@@ -4883,7 +4889,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        Function Status
+        (String) Function Status
         """
         return pulumi.get(self, "state")
 
@@ -4891,7 +4897,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="stateReason")
     def state_reason(self) -> _builtins.str:
         """
-        The reason why the function is in the current state
+        (String) The reason why the function is in the current state
         """
         return pulumi.get(self, "state_reason")
 
@@ -4899,7 +4905,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter(name="stateReasonCode")
     def state_reason_code(self) -> _builtins.str:
         """
-        The status code of the reason the function is in the current state.
+        (String) The status code of the reason the function is in the current state.
         """
         return pulumi.get(self, "state_reason_code")
 
@@ -4907,7 +4913,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource
+        (Map) The tag of the resource
         """
         return pulumi.get(self, "tags")
 
@@ -4915,7 +4921,7 @@ class GetV3FunctionsFunctionResult(dict):
     @pulumi.getter
     def timeout(self) -> _builtins.int:
         """
-        The maximum running time of the function, in seconds.
+        (Int) The timeout time of the callback method, in seconds.
         """
         return pulumi.get(self, "timeout")
 
@@ -4951,15 +4957,15 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
                  resolved_image_uri: _builtins.str):
         """
         :param 'GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArgs' acceleration_info: Image Acceleration Information (Obsolete).
-        :param _builtins.str acceleration_type: Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
-        :param _builtins.str acr_instance_id: ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
-        :param Sequence[_builtins.str] commands: Lifecycle Initialization Phase Callback Instructions.
-        :param Sequence[_builtins.str] entrypoints: Container start command.
+        :param _builtins.str acceleration_type: (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
+        :param _builtins.str acr_instance_id: (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+        :param Sequence[_builtins.str] commands: (List) Lifecycle Initialization Phase Callback Instructions.
+        :param Sequence[_builtins.str] entrypoints: (List) Container start command.
         :param 'GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArgs' health_check_config: Function custom health check configuration.
-        :param _builtins.str image: The container Image address.
-        :param _builtins.int port: The listening port of the HTTP Server.
+        :param _builtins.str image: (String) The container Image address.
+        :param _builtins.int port: (Int) The listening port of the HTTP Server.
         :param Sequence['GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArgs'] registry_configs: The configuration of the custom image registry. The data source exposes `cert_config` and `network_config`; `auth_config` (registry username/password) is not returned by the ListFunctions API and is not available in the data source.
-        :param _builtins.str resolved_image_uri: The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        :param _builtins.str resolved_image_uri: (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
         pulumi.set(__self__, "acceleration_info", acceleration_info)
         pulumi.set(__self__, "acceleration_type", acceleration_type)
@@ -4984,7 +4990,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter(name="accelerationType")
     def acceleration_type(self) -> _builtins.str:
         """
-        Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+        (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
         """
         return pulumi.get(self, "acceleration_type")
 
@@ -4992,7 +4998,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter(name="acrInstanceId")
     def acr_instance_id(self) -> _builtins.str:
         """
-        ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+        (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
         """
         return pulumi.get(self, "acr_instance_id")
 
@@ -5000,7 +5006,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        Lifecycle Initialization Phase Callback Instructions.
+        (List) Lifecycle Initialization Phase Callback Instructions.
         """
         return pulumi.get(self, "commands")
 
@@ -5008,7 +5014,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def entrypoints(self) -> Sequence[_builtins.str]:
         """
-        Container start command.
+        (List) Container start command.
         """
         return pulumi.get(self, "entrypoints")
 
@@ -5024,7 +5030,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        The container Image address.
+        (String) The container Image address.
         """
         return pulumi.get(self, "image")
 
@@ -5032,7 +5038,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The listening port of the HTTP Server.
+        (Int) The listening port of the HTTP Server.
         """
         return pulumi.get(self, "port")
 
@@ -5048,7 +5054,7 @@ class GetV3FunctionsFunctionCustomContainerConfigResult(dict):
     @pulumi.getter(name="resolvedImageUri")
     def resolved_image_uri(self) -> _builtins.str:
         """
-        The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
         return pulumi.get(self, "resolved_image_uri")
 
@@ -5058,7 +5064,7 @@ class GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult(dict):
     def __init__(__self__, *,
                  status: _builtins.str):
         """
-        :param _builtins.str status: Image Acceleration Status (Deprecated).
+        :param _builtins.str status: (String) Image Acceleration Status.
         """
         pulumi.set(__self__, "status", status)
 
@@ -5066,7 +5072,7 @@ class GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Image Acceleration Status (Deprecated).
+        (String) Image Acceleration Status.
         """
         return pulumi.get(self, "status")
 
@@ -5081,12 +5087,12 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
                  success_threshold: _builtins.int,
                  timeout_seconds: _builtins.int):
         """
-        :param _builtins.int failure_threshold: The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
-        :param _builtins.str http_get_url: The URL of the container's custom health check. No more than 2048 characters in length.
-        :param _builtins.int initial_delay_seconds: The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
-        :param _builtins.int period_seconds: Health check cycle. The value range is 1~120. The default value is 3.
-        :param _builtins.int success_threshold: The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
-        :param _builtins.int timeout_seconds: Health check timeout. Value range 1~3. The default value is 1.
+        :param _builtins.int failure_threshold: (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+        :param _builtins.str http_get_url: (String) The URL of the container's custom health check. No more than 2048 characters in length.
+        :param _builtins.int initial_delay_seconds: (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+        :param _builtins.int period_seconds: (Int) Health check cycle. The value range is 1~120. The default value is 3.
+        :param _builtins.int success_threshold: (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+        :param _builtins.int timeout_seconds: (Int) Health check timeout. Value range 1~3. The default value is 1.
         """
         pulumi.set(__self__, "failure_threshold", failure_threshold)
         pulumi.set(__self__, "http_get_url", http_get_url)
@@ -5099,7 +5105,7 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="failureThreshold")
     def failure_threshold(self) -> _builtins.int:
         """
-        The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+        (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
         """
         return pulumi.get(self, "failure_threshold")
 
@@ -5107,7 +5113,7 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="httpGetUrl")
     def http_get_url(self) -> _builtins.str:
         """
-        The URL of the container's custom health check. No more than 2048 characters in length.
+        (String) The URL of the container's custom health check. No more than 2048 characters in length.
         """
         return pulumi.get(self, "http_get_url")
 
@@ -5115,7 +5121,7 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="initialDelaySeconds")
     def initial_delay_seconds(self) -> _builtins.int:
         """
-        The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+        (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
         """
         return pulumi.get(self, "initial_delay_seconds")
 
@@ -5123,7 +5129,7 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="periodSeconds")
     def period_seconds(self) -> _builtins.int:
         """
-        Health check cycle. The value range is 1~120. The default value is 3.
+        (Int) Health check cycle. The value range is 1~120. The default value is 3.
         """
         return pulumi.get(self, "period_seconds")
 
@@ -5131,7 +5137,7 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="successThreshold")
     def success_threshold(self) -> _builtins.int:
         """
-        The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+        (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
         """
         return pulumi.get(self, "success_threshold")
 
@@ -5139,7 +5145,7 @@ class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="timeoutSeconds")
     def timeout_seconds(self) -> _builtins.int:
         """
-        Health check timeout. Value range 1~3. The default value is 1.
+        (Int) Health check timeout. Value range 1~3. The default value is 1.
         """
         return pulumi.get(self, "timeout_seconds")
 
@@ -5179,8 +5185,8 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigResult(
                  insecure: _builtins.bool,
                  root_ca_cert_base64: _builtins.str):
         """
-        :param _builtins.bool insecure: Specifies whether to skip certificate verification.
-        :param _builtins.str root_ca_cert_base64: The Base64-encoded root CA certificate of the image registry.
+        :param _builtins.bool insecure: (Bool) Specifies whether to skip certificate verification.
+        :param _builtins.str root_ca_cert_base64: (String) The Base64-encoded root CA certificate of the image registry.
         """
         pulumi.set(__self__, "insecure", insecure)
         pulumi.set(__self__, "root_ca_cert_base64", root_ca_cert_base64)
@@ -5189,7 +5195,7 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigResult(
     @pulumi.getter
     def insecure(self) -> _builtins.bool:
         """
-        Specifies whether to skip certificate verification.
+        (Bool) Specifies whether to skip certificate verification.
         """
         return pulumi.get(self, "insecure")
 
@@ -5197,7 +5203,7 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigResult(
     @pulumi.getter(name="rootCaCertBase64")
     def root_ca_cert_base64(self) -> _builtins.str:
         """
-        The Base64-encoded root CA certificate of the image registry.
+        (String) The Base64-encoded root CA certificate of the image registry.
         """
         return pulumi.get(self, "root_ca_cert_base64")
 
@@ -5209,9 +5215,9 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigResu
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str security_group_id: Security group ID.
-        :param _builtins.str vpc_id: VPC network ID.
-        :param _builtins.str vswitch_id: The ID of the vSwitch that can connect to the image registry.
+        :param _builtins.str security_group_id: (String) Security group ID.
+        :param _builtins.str vpc_id: (String) VPC network ID.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch that can connect to the image registry.
         """
         pulumi.set(__self__, "security_group_id", security_group_id)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -5221,7 +5227,7 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigResu
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        Security group ID.
+        (String) Security group ID.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -5229,7 +5235,7 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigResu
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        VPC network ID.
+        (String) VPC network ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -5237,7 +5243,7 @@ class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigResu
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch that can connect to the image registry.
+        (String) The ID of the vSwitch that can connect to the image registry.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -5250,8 +5256,8 @@ class GetV3FunctionsFunctionCustomDnsResult(dict):
                  searches: Sequence[_builtins.str]):
         """
         :param Sequence['GetV3FunctionsFunctionCustomDnsDnsOptionArgs'] dns_options: List of configuration items in the resolv.conf file. Each item corresponds to a key-value pair in the format of key:value, where the key is required.
-        :param Sequence[_builtins.str] name_servers: IP Address List of DNS servers.
-        :param Sequence[_builtins.str] searches: DNS search domain list.
+        :param Sequence[_builtins.str] name_servers: (List) IP Address List of DNS servers.
+        :param Sequence[_builtins.str] searches: (List) DNS search domain list.
         """
         pulumi.set(__self__, "dns_options", dns_options)
         pulumi.set(__self__, "name_servers", name_servers)
@@ -5269,7 +5275,7 @@ class GetV3FunctionsFunctionCustomDnsResult(dict):
     @pulumi.getter(name="nameServers")
     def name_servers(self) -> Sequence[_builtins.str]:
         """
-        IP Address List of DNS servers.
+        (List) IP Address List of DNS servers.
         """
         return pulumi.get(self, "name_servers")
 
@@ -5277,7 +5283,7 @@ class GetV3FunctionsFunctionCustomDnsResult(dict):
     @pulumi.getter
     def searches(self) -> Sequence[_builtins.str]:
         """
-        DNS search domain list.
+        (List) DNS search domain list.
         """
         return pulumi.get(self, "searches")
 
@@ -5288,8 +5294,8 @@ class GetV3FunctionsFunctionCustomDnsDnsOptionResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: Configuration Item Name.
-        :param _builtins.str value: Configuration Item Value.
+        :param _builtins.str name: (String) Configuration Item Name.
+        :param _builtins.str value: (String) Configuration Item Value.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -5298,7 +5304,7 @@ class GetV3FunctionsFunctionCustomDnsDnsOptionResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Configuration Item Name.
+        (String) Configuration Item Name.
         """
         return pulumi.get(self, "name")
 
@@ -5306,7 +5312,7 @@ class GetV3FunctionsFunctionCustomDnsDnsOptionResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Configuration Item Value.
+        (String) Configuration Item Value.
         """
         return pulumi.get(self, "value")
 
@@ -5319,10 +5325,10 @@ class GetV3FunctionsFunctionCustomRuntimeConfigResult(dict):
                  health_check_config: 'outputs.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult',
                  port: _builtins.int):
         """
-        :param Sequence[_builtins.str] args: Instance startup parameters.
-        :param Sequence[_builtins.str] commands: Lifecycle Initialization Phase Callback Instructions.
+        :param Sequence[_builtins.str] args: (List) Instance startup parameters.
+        :param Sequence[_builtins.str] commands: (List) Lifecycle Initialization Phase Callback Instructions.
         :param 'GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArgs' health_check_config: Function custom health check configuration.
-        :param _builtins.int port: The listening port of the HTTP Server.
+        :param _builtins.int port: (Int) The listening port of the HTTP Server.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "commands", commands)
@@ -5333,7 +5339,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigResult(dict):
     @pulumi.getter
     def args(self) -> Sequence[_builtins.str]:
         """
-        Instance startup parameters.
+        (List) Instance startup parameters.
         """
         return pulumi.get(self, "args")
 
@@ -5341,7 +5347,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        Lifecycle Initialization Phase Callback Instructions.
+        (List) Lifecycle Initialization Phase Callback Instructions.
         """
         return pulumi.get(self, "commands")
 
@@ -5357,7 +5363,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The listening port of the HTTP Server.
+        (Int) The listening port of the HTTP Server.
         """
         return pulumi.get(self, "port")
 
@@ -5372,12 +5378,12 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
                  success_threshold: _builtins.int,
                  timeout_seconds: _builtins.int):
         """
-        :param _builtins.int failure_threshold: The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
-        :param _builtins.str http_get_url: The URL of the container's custom health check. No more than 2048 characters in length.
-        :param _builtins.int initial_delay_seconds: The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
-        :param _builtins.int period_seconds: Health check cycle. The value range is 1~120. The default value is 3.
-        :param _builtins.int success_threshold: The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
-        :param _builtins.int timeout_seconds: Health check timeout. Value range 1~3. The default value is 1.
+        :param _builtins.int failure_threshold: (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+        :param _builtins.str http_get_url: (String) The URL of the container's custom health check. No more than 2048 characters in length.
+        :param _builtins.int initial_delay_seconds: (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+        :param _builtins.int period_seconds: (Int) Health check cycle. The value range is 1~120. The default value is 3.
+        :param _builtins.int success_threshold: (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+        :param _builtins.int timeout_seconds: (Int) Health check timeout. Value range 1~3. The default value is 1.
         """
         pulumi.set(__self__, "failure_threshold", failure_threshold)
         pulumi.set(__self__, "http_get_url", http_get_url)
@@ -5390,7 +5396,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="failureThreshold")
     def failure_threshold(self) -> _builtins.int:
         """
-        The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+        (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
         """
         return pulumi.get(self, "failure_threshold")
 
@@ -5398,7 +5404,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="httpGetUrl")
     def http_get_url(self) -> _builtins.str:
         """
-        The URL of the container's custom health check. No more than 2048 characters in length.
+        (String) The URL of the container's custom health check. No more than 2048 characters in length.
         """
         return pulumi.get(self, "http_get_url")
 
@@ -5406,7 +5412,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="initialDelaySeconds")
     def initial_delay_seconds(self) -> _builtins.int:
         """
-        The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+        (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
         """
         return pulumi.get(self, "initial_delay_seconds")
 
@@ -5414,7 +5420,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="periodSeconds")
     def period_seconds(self) -> _builtins.int:
         """
-        Health check cycle. The value range is 1~120. The default value is 3.
+        (Int) Health check cycle. The value range is 1~120. The default value is 3.
         """
         return pulumi.get(self, "period_seconds")
 
@@ -5422,7 +5428,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="successThreshold")
     def success_threshold(self) -> _builtins.int:
         """
-        The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+        (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
         """
         return pulumi.get(self, "success_threshold")
 
@@ -5430,7 +5436,7 @@ class GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult(dict):
     @pulumi.getter(name="timeoutSeconds")
     def timeout_seconds(self) -> _builtins.int:
         """
-        Health check timeout. Value range 1~3. The default value is 1.
+        (Int) Health check timeout. Value range 1~3. The default value is 1.
         """
         return pulumi.get(self, "timeout_seconds")
 
@@ -5441,8 +5447,8 @@ class GetV3FunctionsFunctionGpuConfigResult(dict):
                  gpu_memory_size: _builtins.int,
                  gpu_type: _builtins.str):
         """
-        :param _builtins.int gpu_memory_size: GPU memory specification, unit: MB, multiple of 1024MB.
-        :param _builtins.str gpu_type: GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+        :param _builtins.int gpu_memory_size: (Int) GPU memory specification, unit: MB, multiple of 1024MB.
+        :param _builtins.str gpu_type: (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
         """
         pulumi.set(__self__, "gpu_memory_size", gpu_memory_size)
         pulumi.set(__self__, "gpu_type", gpu_type)
@@ -5451,7 +5457,7 @@ class GetV3FunctionsFunctionGpuConfigResult(dict):
     @pulumi.getter(name="gpuMemorySize")
     def gpu_memory_size(self) -> _builtins.int:
         """
-        GPU memory specification, unit: MB, multiple of 1024MB.
+        (Int) GPU memory specification, unit: MB, multiple of 1024MB.
         """
         return pulumi.get(self, "gpu_memory_size")
 
@@ -5459,7 +5465,7 @@ class GetV3FunctionsFunctionGpuConfigResult(dict):
     @pulumi.getter(name="gpuType")
     def gpu_type(self) -> _builtins.str:
         """
-        GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+        (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
         """
         return pulumi.get(self, "gpu_type")
 
@@ -5500,9 +5506,9 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult(dict):
                  handler: _builtins.str,
                  timeout: _builtins.int):
         """
-        :param Sequence[_builtins.str] commands: Lifecycle Initialization Phase Callback Instructions.
-        :param _builtins.str handler: The execution entry of the callback method, which is similar to the request handler.
-        :param _builtins.int timeout: The maximum running time of the function, in seconds.
+        :param Sequence[_builtins.str] commands: (List) Lifecycle Initialization Phase Callback Instructions.
+        :param _builtins.str handler: (String) The execution entry of the callback method, which is similar to the request handler.
+        :param _builtins.int timeout: (Int) The timeout time of the callback method, in seconds.
         """
         pulumi.set(__self__, "commands", commands)
         pulumi.set(__self__, "handler", handler)
@@ -5512,7 +5518,7 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        Lifecycle Initialization Phase Callback Instructions.
+        (List) Lifecycle Initialization Phase Callback Instructions.
         """
         return pulumi.get(self, "commands")
 
@@ -5520,7 +5526,7 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult(dict):
     @pulumi.getter
     def handler(self) -> _builtins.str:
         """
-        The execution entry of the callback method, which is similar to the request handler.
+        (String) The execution entry of the callback method, which is similar to the request handler.
         """
         return pulumi.get(self, "handler")
 
@@ -5528,7 +5534,7 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult(dict):
     @pulumi.getter
     def timeout(self) -> _builtins.int:
         """
-        The maximum running time of the function, in seconds.
+        (Int) The timeout time of the callback method, in seconds.
         """
         return pulumi.get(self, "timeout")
 
@@ -5539,8 +5545,8 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult(dict):
                  handler: _builtins.str,
                  timeout: _builtins.int):
         """
-        :param _builtins.str handler: The execution entry of the callback method, which is similar to the request handler.
-        :param _builtins.int timeout: The maximum running time of the function, in seconds.
+        :param _builtins.str handler: (String) The execution entry of the callback method, which is similar to the request handler.
+        :param _builtins.int timeout: (Int) The timeout time of the callback method, in seconds.
         """
         pulumi.set(__self__, "handler", handler)
         pulumi.set(__self__, "timeout", timeout)
@@ -5549,7 +5555,7 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult(dict):
     @pulumi.getter
     def handler(self) -> _builtins.str:
         """
-        The execution entry of the callback method, which is similar to the request handler.
+        (String) The execution entry of the callback method, which is similar to the request handler.
         """
         return pulumi.get(self, "handler")
 
@@ -5557,7 +5563,7 @@ class GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult(dict):
     @pulumi.getter
     def timeout(self) -> _builtins.int:
         """
-        The maximum running time of the function, in seconds.
+        (Int) The timeout time of the callback method, in seconds.
         """
         return pulumi.get(self, "timeout")
 
@@ -5569,9 +5575,9 @@ class GetV3FunctionsFunctionInvocationRestrictionResult(dict):
                  last_modified_time: _builtins.str,
                  reason: _builtins.str):
         """
-        :param _builtins.bool disable: Whether invocation is disabled.
-        :param _builtins.str last_modified_time: Last time the function was Updated
-        :param _builtins.str reason: Disable Reason.
+        :param _builtins.bool disable: (Bool) Whether invocation is disabled.
+        :param _builtins.str last_modified_time: (String) Last modified time of invocation restriction.
+        :param _builtins.str reason: (String) Disable Reason.
         """
         pulumi.set(__self__, "disable", disable)
         pulumi.set(__self__, "last_modified_time", last_modified_time)
@@ -5581,7 +5587,7 @@ class GetV3FunctionsFunctionInvocationRestrictionResult(dict):
     @pulumi.getter
     def disable(self) -> _builtins.bool:
         """
-        Whether invocation is disabled.
+        (Bool) Whether invocation is disabled.
         """
         return pulumi.get(self, "disable")
 
@@ -5589,7 +5595,7 @@ class GetV3FunctionsFunctionInvocationRestrictionResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        Last time the function was Updated
+        (String) Last modified time of invocation restriction.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -5597,7 +5603,7 @@ class GetV3FunctionsFunctionInvocationRestrictionResult(dict):
     @pulumi.getter
     def reason(self) -> _builtins.str:
         """
-        Disable Reason.
+        (String) Disable Reason.
         """
         return pulumi.get(self, "reason")
 
@@ -5608,8 +5614,8 @@ class GetV3FunctionsFunctionLayerResult(dict):
                  arn: _builtins.str,
                  size: _builtins.str):
         """
-        :param _builtins.str arn: The resource identifier of the layer version.
-        :param _builtins.str size: The size of the layer code package. Unit: bytes.
+        :param _builtins.str arn: (String) The resource identifier of the layer version.
+        :param _builtins.str size: (String) The size of the layer code package. Unit: bytes.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "size", size)
@@ -5618,7 +5624,7 @@ class GetV3FunctionsFunctionLayerResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The resource identifier of the layer version.
+        (String) The resource identifier of the layer version.
         """
         return pulumi.get(self, "arn")
 
@@ -5626,7 +5632,7 @@ class GetV3FunctionsFunctionLayerResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.str:
         """
-        The size of the layer code package. Unit: bytes.
+        (String) The size of the layer code package. Unit: bytes.
         """
         return pulumi.get(self, "size")
 
@@ -5640,11 +5646,11 @@ class GetV3FunctionsFunctionLogConfigResult(dict):
                  logstore: _builtins.str,
                  project: _builtins.str):
         """
-        :param _builtins.bool enable_instance_metrics: After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
-        :param _builtins.bool enable_request_metrics: After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
-        :param _builtins.str log_begin_rule: Log Line First Matching Rules.
-        :param _builtins.str logstore: The Logstore name of log service.
-        :param _builtins.str project: The name of the log service Project.
+        :param _builtins.bool enable_instance_metrics: (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+        :param _builtins.bool enable_request_metrics: (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+        :param _builtins.str log_begin_rule: (String) Log Line First Matching Rules.
+        :param _builtins.str logstore: (String) The Logstore name of log service.
+        :param _builtins.str project: (String) The name of the log service Project.
         """
         pulumi.set(__self__, "enable_instance_metrics", enable_instance_metrics)
         pulumi.set(__self__, "enable_request_metrics", enable_request_metrics)
@@ -5656,7 +5662,7 @@ class GetV3FunctionsFunctionLogConfigResult(dict):
     @pulumi.getter(name="enableInstanceMetrics")
     def enable_instance_metrics(self) -> _builtins.bool:
         """
-        After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+        (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
         """
         return pulumi.get(self, "enable_instance_metrics")
 
@@ -5664,7 +5670,7 @@ class GetV3FunctionsFunctionLogConfigResult(dict):
     @pulumi.getter(name="enableRequestMetrics")
     def enable_request_metrics(self) -> _builtins.bool:
         """
-        After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+        (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
         """
         return pulumi.get(self, "enable_request_metrics")
 
@@ -5672,7 +5678,7 @@ class GetV3FunctionsFunctionLogConfigResult(dict):
     @pulumi.getter(name="logBeginRule")
     def log_begin_rule(self) -> _builtins.str:
         """
-        Log Line First Matching Rules.
+        (String) Log Line First Matching Rules.
         """
         return pulumi.get(self, "log_begin_rule")
 
@@ -5680,7 +5686,7 @@ class GetV3FunctionsFunctionLogConfigResult(dict):
     @pulumi.getter
     def logstore(self) -> _builtins.str:
         """
-        The Logstore name of log service.
+        (String) The Logstore name of log service.
         """
         return pulumi.get(self, "logstore")
 
@@ -5688,7 +5694,7 @@ class GetV3FunctionsFunctionLogConfigResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The name of the log service Project.
+        (String) The name of the log service Project.
         """
         return pulumi.get(self, "project")
 
@@ -5700,9 +5706,9 @@ class GetV3FunctionsFunctionNasConfigResult(dict):
                  mount_points: Sequence['outputs.GetV3FunctionsFunctionNasConfigMountPointResult'],
                  user_id: _builtins.int):
         """
-        :param _builtins.int group_id: Group ID.
+        :param _builtins.int group_id: (Int) Group ID.
         :param Sequence['GetV3FunctionsFunctionNasConfigMountPointArgs'] mount_points: OSS mount point list.
-        :param _builtins.int user_id: Account ID.
+        :param _builtins.int user_id: (Int) Account ID.
         """
         pulumi.set(__self__, "group_id", group_id)
         pulumi.set(__self__, "mount_points", mount_points)
@@ -5712,7 +5718,7 @@ class GetV3FunctionsFunctionNasConfigResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.int:
         """
-        Group ID.
+        (Int) Group ID.
         """
         return pulumi.get(self, "group_id")
 
@@ -5728,7 +5734,7 @@ class GetV3FunctionsFunctionNasConfigResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.int:
         """
-        Account ID.
+        (Int) Account ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -5740,9 +5746,9 @@ class GetV3FunctionsFunctionNasConfigMountPointResult(dict):
                  mount_dir: _builtins.str,
                  server_addr: _builtins.str):
         """
-        :param _builtins.bool enable_tls: Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
-        :param _builtins.str mount_dir: Mount Directory.
-        :param _builtins.str server_addr: NAS server address.
+        :param _builtins.bool enable_tls: (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+        :param _builtins.str mount_dir: (String) Mount Directory.
+        :param _builtins.str server_addr: (String) NAS server address.
         """
         pulumi.set(__self__, "enable_tls", enable_tls)
         pulumi.set(__self__, "mount_dir", mount_dir)
@@ -5752,7 +5758,7 @@ class GetV3FunctionsFunctionNasConfigMountPointResult(dict):
     @pulumi.getter(name="enableTls")
     def enable_tls(self) -> _builtins.bool:
         """
-        Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+        (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
         """
         return pulumi.get(self, "enable_tls")
 
@@ -5760,7 +5766,7 @@ class GetV3FunctionsFunctionNasConfigMountPointResult(dict):
     @pulumi.getter(name="mountDir")
     def mount_dir(self) -> _builtins.str:
         """
-        Mount Directory.
+        (String) Mount Directory.
         """
         return pulumi.get(self, "mount_dir")
 
@@ -5768,7 +5774,7 @@ class GetV3FunctionsFunctionNasConfigMountPointResult(dict):
     @pulumi.getter(name="serverAddr")
     def server_addr(self) -> _builtins.str:
         """
-        NAS server address.
+        (String) NAS server address.
         """
         return pulumi.get(self, "server_addr")
 
@@ -5800,11 +5806,11 @@ class GetV3FunctionsFunctionOssMountConfigMountPointResult(dict):
                  mount_dir: _builtins.str,
                  read_only: _builtins.bool):
         """
-        :param _builtins.str bucket_name: OSS Bucket name.
-        :param _builtins.str bucket_path: Path of the mounted OSS Bucket.
-        :param _builtins.str endpoint: OSS access endpoint.
-        :param _builtins.str mount_dir: Mount Directory.
-        :param _builtins.bool read_only: Read-only.
+        :param _builtins.str bucket_name: (String) OSS Bucket name.
+        :param _builtins.str bucket_path: (String) Path of the mounted OSS Bucket.
+        :param _builtins.str endpoint: (String) OSS access endpoint.
+        :param _builtins.str mount_dir: (String) Mount Directory.
+        :param _builtins.bool read_only: (Bool) Read-only.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "bucket_path", bucket_path)
@@ -5816,7 +5822,7 @@ class GetV3FunctionsFunctionOssMountConfigMountPointResult(dict):
     @pulumi.getter(name="bucketName")
     def bucket_name(self) -> _builtins.str:
         """
-        OSS Bucket name.
+        (String) OSS Bucket name.
         """
         return pulumi.get(self, "bucket_name")
 
@@ -5824,7 +5830,7 @@ class GetV3FunctionsFunctionOssMountConfigMountPointResult(dict):
     @pulumi.getter(name="bucketPath")
     def bucket_path(self) -> _builtins.str:
         """
-        Path of the mounted OSS Bucket.
+        (String) Path of the mounted OSS Bucket.
         """
         return pulumi.get(self, "bucket_path")
 
@@ -5832,7 +5838,7 @@ class GetV3FunctionsFunctionOssMountConfigMountPointResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        OSS access endpoint.
+        (String) OSS access endpoint.
         """
         return pulumi.get(self, "endpoint")
 
@@ -5840,7 +5846,7 @@ class GetV3FunctionsFunctionOssMountConfigMountPointResult(dict):
     @pulumi.getter(name="mountDir")
     def mount_dir(self) -> _builtins.str:
         """
-        Mount Directory.
+        (String) Mount Directory.
         """
         return pulumi.get(self, "mount_dir")
 
@@ -5848,7 +5854,7 @@ class GetV3FunctionsFunctionOssMountConfigMountPointResult(dict):
     @pulumi.getter(name="readOnly")
     def read_only(self) -> _builtins.bool:
         """
-        Read-only.
+        (Bool) Read-only.
         """
         return pulumi.get(self, "read_only")
 
@@ -5859,8 +5865,8 @@ class GetV3FunctionsFunctionTracingConfigResult(dict):
                  params: Mapping[str, _builtins.str],
                  type: _builtins.str):
         """
-        :param Mapping[str, _builtins.str] params: Tracing parameters.
-        :param _builtins.str type: The tracing protocol type. Currently, only Jaeger is supported.
+        :param Mapping[str, _builtins.str] params: (Map) Tracing parameters.
+        :param _builtins.str type: (String) The tracing protocol type. Currently, only Jaeger is supported.
         """
         pulumi.set(__self__, "params", params)
         pulumi.set(__self__, "type", type)
@@ -5869,7 +5875,7 @@ class GetV3FunctionsFunctionTracingConfigResult(dict):
     @pulumi.getter
     def params(self) -> Mapping[str, _builtins.str]:
         """
-        Tracing parameters.
+        (Map) Tracing parameters.
         """
         return pulumi.get(self, "params")
 
@@ -5877,7 +5883,7 @@ class GetV3FunctionsFunctionTracingConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The tracing protocol type. Currently, only Jaeger is supported.
+        (String) The tracing protocol type. Currently, only Jaeger is supported.
         """
         return pulumi.get(self, "type")
 
@@ -5889,9 +5895,9 @@ class GetV3FunctionsFunctionVpcConfigResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str security_group_id: Security group ID.
-        :param _builtins.str vpc_id: VPC network ID.
-        :param Sequence[_builtins.str] vswitch_ids: Switch List.
+        :param _builtins.str security_group_id: (String) Security group ID.
+        :param _builtins.str vpc_id: (String) VPC network ID.
+        :param Sequence[_builtins.str] vswitch_ids: (List) Switch List.
         """
         pulumi.set(__self__, "security_group_id", security_group_id)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -5901,7 +5907,7 @@ class GetV3FunctionsFunctionVpcConfigResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        Security group ID.
+        (String) Security group ID.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -5909,7 +5915,7 @@ class GetV3FunctionsFunctionVpcConfigResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        VPC network ID.
+        (String) VPC network ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -5917,7 +5923,7 @@ class GetV3FunctionsFunctionVpcConfigResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        Switch List.
+        (List) Switch List.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -5940,20 +5946,20 @@ class GetV3TriggersTriggerResult(dict):
                  trigger_name: _builtins.str,
                  trigger_type: _builtins.str):
         """
-        :param _builtins.str create_time: Creation time
-        :param _builtins.str description: Description of the trigger
+        :param _builtins.str create_time: (String) Creation time
+        :param _builtins.str description: (String) Description of the trigger
         :param 'GetV3TriggersTriggerHttpTriggerArgs' http_trigger: HTTP trigger information
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str invocation_role: The role required by the event source (such as OSS) to call the function.
-        :param _builtins.str last_modified_time: The last modified time of the trigger
-        :param _builtins.str qualifier: The version or alias of the function
-        :param _builtins.str source_arn: Trigger Event source ARN
-        :param _builtins.str status: The state of the trigger
-        :param _builtins.str target_arn: Resource identity of the function
-        :param _builtins.str trigger_config: Trigger configuration. The configuration varies for different types of triggers.
-        :param _builtins.str trigger_id: Trigger ID
-        :param _builtins.str trigger_name: Trigger Name
-        :param _builtins.str trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str invocation_role: (String) The role required by the event source (such as OSS) to call the function.
+        :param _builtins.str last_modified_time: (String) The last modified time of the trigger
+        :param _builtins.str qualifier: (String) The version or alias of the function
+        :param _builtins.str source_arn: (String) Trigger Event source ARN
+        :param _builtins.str status: (String) The state of the trigger
+        :param _builtins.str target_arn: (String) Resource identity of the function
+        :param _builtins.str trigger_config: (String) Trigger configuration. The configuration varies for different types of triggers.
+        :param _builtins.str trigger_id: (String) Trigger ID
+        :param _builtins.str trigger_name: (String) Trigger Name
+        :param _builtins.str trigger_type: (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -5974,7 +5980,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -5982,7 +5988,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the trigger
+        (String) Description of the trigger
         """
         return pulumi.get(self, "description")
 
@@ -5998,7 +6004,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -6006,7 +6012,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="invocationRole")
     def invocation_role(self) -> _builtins.str:
         """
-        The role required by the event source (such as OSS) to call the function.
+        (String) The role required by the event source (such as OSS) to call the function.
         """
         return pulumi.get(self, "invocation_role")
 
@@ -6014,7 +6020,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        The last modified time of the trigger
+        (String) The last modified time of the trigger
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -6022,7 +6028,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter
     def qualifier(self) -> _builtins.str:
         """
-        The version or alias of the function
+        (String) The version or alias of the function
         """
         return pulumi.get(self, "qualifier")
 
@@ -6030,7 +6036,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="sourceArn")
     def source_arn(self) -> _builtins.str:
         """
-        Trigger Event source ARN
+        (String) Trigger Event source ARN
         """
         return pulumi.get(self, "source_arn")
 
@@ -6038,7 +6044,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The state of the trigger
+        (String) The state of the trigger
         """
         return pulumi.get(self, "status")
 
@@ -6046,7 +6052,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="targetArn")
     def target_arn(self) -> _builtins.str:
         """
-        Resource identity of the function
+        (String) Resource identity of the function
         """
         return pulumi.get(self, "target_arn")
 
@@ -6054,7 +6060,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="triggerConfig")
     def trigger_config(self) -> _builtins.str:
         """
-        Trigger configuration. The configuration varies for different types of triggers.
+        (String) Trigger configuration. The configuration varies for different types of triggers.
         """
         return pulumi.get(self, "trigger_config")
 
@@ -6062,7 +6068,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="triggerId")
     def trigger_id(self) -> _builtins.str:
         """
-        Trigger ID
+        (String) Trigger ID
         """
         return pulumi.get(self, "trigger_id")
 
@@ -6070,7 +6076,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="triggerName")
     def trigger_name(self) -> _builtins.str:
         """
-        Trigger Name
+        (String) Trigger Name
         """
         return pulumi.get(self, "trigger_name")
 
@@ -6078,7 +6084,7 @@ class GetV3TriggersTriggerResult(dict):
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> _builtins.str:
         """
-        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -6089,8 +6095,8 @@ class GetV3TriggersTriggerHttpTriggerResult(dict):
                  url_internet: _builtins.str,
                  url_intranet: _builtins.str):
         """
-        :param _builtins.str url_internet: The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
-        :param _builtins.str url_intranet: The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        :param _builtins.str url_internet: (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        :param _builtins.str url_intranet: (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         """
         pulumi.set(__self__, "url_internet", url_internet)
         pulumi.set(__self__, "url_intranet", url_intranet)
@@ -6099,7 +6105,7 @@ class GetV3TriggersTriggerHttpTriggerResult(dict):
     @pulumi.getter(name="urlInternet")
     def url_internet(self) -> _builtins.str:
         """
-        The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
         """
         return pulumi.get(self, "url_internet")
 
@@ -6107,7 +6113,7 @@ class GetV3TriggersTriggerHttpTriggerResult(dict):
     @pulumi.getter(name="urlIntranet")
     def url_intranet(self) -> _builtins.str:
         """
-        The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         """
         return pulumi.get(self, "url_intranet")
 
@@ -6117,7 +6123,7 @@ class GetZonesZoneResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str):
         """
-        :param _builtins.str id: ID of the zone.
+        :param _builtins.str id: (String) ID of the zone.
         """
         pulumi.set(__self__, "id", id)
 
@@ -6125,7 +6131,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 

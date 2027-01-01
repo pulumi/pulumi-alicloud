@@ -27,7 +27,7 @@ class TrafficQosAssociationArgs:
 
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         """
         pulumi.set(__self__, "qos_id", qos_id)
         if instance_id is not None:
@@ -63,7 +63,7 @@ class TrafficQosAssociationArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the associated instance. Value: **physical connection** physical connection.
+        The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -83,9 +83,9 @@ class _TrafficQosAssociationState:
         Input properties used for looking up and filtering TrafficQosAssociation resources.
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
-        :param pulumi.Input[_builtins.str] status: The status of the associated instance. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the associated instance. Value:
         """
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
@@ -112,7 +112,7 @@ class _TrafficQosAssociationState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the associated instance. Value: **physical connection** physical connection.
+        The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -136,7 +136,7 @@ class _TrafficQosAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the associated instance. Value:
+        (String) The status of the associated instance. Value:
         """
         return pulumi.get(self, "status")
 
@@ -198,7 +198,7 @@ class TrafficQosAssociation(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
         """
         ...
@@ -302,9 +302,9 @@ class TrafficQosAssociation(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
-        :param pulumi.Input[_builtins.str] status: The status of the associated instance. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the associated instance. Value:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -342,7 +342,7 @@ class TrafficQosAssociation(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the associated instance. Value: **physical connection** physical connection.
+        The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -358,7 +358,7 @@ class TrafficQosAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the associated instance. Value:
+        (String) The status of the associated instance. Value:
         """
         return pulumi.get(self, "status")
 

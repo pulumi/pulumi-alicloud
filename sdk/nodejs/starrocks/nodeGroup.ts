@@ -141,7 +141,7 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * The creation time of the node group.
+     * (String) The creation time of the node group.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -179,7 +179,7 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly localStorageInstanceType: pulumi.Output<string | undefined>;
     /**
-     * The ID of the node group.
+     * (String) The ID of the node group.
      */
     declare public /*out*/ readonly nodeGroupId: pulumi.Output<string>;
     /**
@@ -209,7 +209,7 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the node group.
+     * (String) The region ID of the node group.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -226,7 +226,7 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly specType: pulumi.Output<string | undefined>;
     /**
-     * Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+     * (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -314,7 +314,7 @@ export interface NodeGroupState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The creation time of the node group.
+     * (String) The creation time of the node group.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -352,7 +352,7 @@ export interface NodeGroupState {
      */
     localStorageInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the node group.
+     * (String) The ID of the node group.
      */
     nodeGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -382,7 +382,7 @@ export interface NodeGroupState {
      */
     promotionOptionNo?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the node group.
+     * (String) The region ID of the node group.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -399,7 +399,7 @@ export interface NodeGroupState {
      */
     specType?: pulumi.Input<string | undefined>;
     /**
-     * Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+     * (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
      */
     status?: pulumi.Input<string | undefined>;
     /**

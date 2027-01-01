@@ -167,26 +167,26 @@ type TransitRouterVpnAttachment struct {
 	AutoPublishRouteEnabled pulumi.BoolPtrOutput `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringOutput `pulumi:"cenId"`
-	// The billing method.
-	// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+	// The billing method. Supported values:
+	// - `POSTPAY`: Pay-as-you-go billing method (default).
 	ChargeType pulumi.StringOutput `pulumi:"chargeType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The entity that pays the fees of the network instance. Valid values:
 	//
 	// - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
 	// - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
 	OrderType pulumi.StringOutput `pulumi:"orderType"`
-	// The ID of the region where the transit router is deployed.
+	// (String) The ID of the region where the transit router is deployed.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Status.
+	// (String) Status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The new description of the VPN attachment.
 	// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
 	TransitRouterAttachmentDescription pulumi.StringPtrOutput `pulumi:"transitRouterAttachmentDescription"`
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
 	TransitRouterAttachmentName pulumi.StringOutput `pulumi:"transitRouterAttachmentName"`
@@ -247,26 +247,26 @@ type transitRouterVpnAttachmentState struct {
 	AutoPublishRouteEnabled *bool `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
-	// The billing method.
-	// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+	// The billing method. Supported values:
+	// - `POSTPAY`: Pay-as-you-go billing method (default).
 	ChargeType *string `pulumi:"chargeType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The entity that pays the fees of the network instance. Valid values:
 	//
 	// - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
 	// - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
 	OrderType *string `pulumi:"orderType"`
-	// The ID of the region where the transit router is deployed.
+	// (String) The ID of the region where the transit router is deployed.
 	RegionId *string `pulumi:"regionId"`
-	// Status.
+	// (String) Status.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
 	// The new description of the VPN attachment.
 	// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
 	TransitRouterAttachmentDescription *string `pulumi:"transitRouterAttachmentDescription"`
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
 	TransitRouterAttachmentName *string `pulumi:"transitRouterAttachmentName"`
@@ -295,26 +295,26 @@ type TransitRouterVpnAttachmentState struct {
 	AutoPublishRouteEnabled pulumi.BoolPtrInput
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringPtrInput
-	// The billing method.
-	// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+	// The billing method. Supported values:
+	// - `POSTPAY`: Pay-as-you-go billing method (default).
 	ChargeType pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The entity that pays the fees of the network instance. Valid values:
 	//
 	// - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
 	// - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
 	OrderType pulumi.StringPtrInput
-	// The ID of the region where the transit router is deployed.
+	// (String) The ID of the region where the transit router is deployed.
 	RegionId pulumi.StringPtrInput
-	// Status.
+	// (String) Status.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
 	// The new description of the VPN attachment.
 	// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
 	TransitRouterAttachmentDescription pulumi.StringPtrInput
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
 	TransitRouterAttachmentName pulumi.StringPtrInput
@@ -353,8 +353,8 @@ type transitRouterVpnAttachmentArgs struct {
 	AutoPublishRouteEnabled *bool `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
-	// The billing method.
-	// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+	// The billing method. Supported values:
+	// - `POSTPAY`: Pay-as-you-go billing method (default).
 	ChargeType *string `pulumi:"chargeType"`
 	// The entity that pays the fees of the network instance. Valid values:
 	//
@@ -366,7 +366,7 @@ type transitRouterVpnAttachmentArgs struct {
 	// The new description of the VPN attachment.
 	// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
 	TransitRouterAttachmentDescription *string `pulumi:"transitRouterAttachmentDescription"`
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
 	TransitRouterAttachmentName *string `pulumi:"transitRouterAttachmentName"`
@@ -396,8 +396,8 @@ type TransitRouterVpnAttachmentArgs struct {
 	AutoPublishRouteEnabled pulumi.BoolPtrInput
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringPtrInput
-	// The billing method.
-	// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+	// The billing method. Supported values:
+	// - `POSTPAY`: Pay-as-you-go billing method (default).
 	ChargeType pulumi.StringPtrInput
 	// The entity that pays the fees of the network instance. Valid values:
 	//
@@ -409,7 +409,7 @@ type TransitRouterVpnAttachmentArgs struct {
 	// The new description of the VPN attachment.
 	// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
 	TransitRouterAttachmentDescription pulumi.StringPtrInput
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
 	TransitRouterAttachmentName pulumi.StringPtrInput
@@ -530,13 +530,13 @@ func (o TransitRouterVpnAttachmentOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterVpnAttachment) pulumi.StringOutput { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The billing method.
-// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+// The billing method. Supported values:
+// - `POSTPAY`: Pay-as-you-go billing method (default).
 func (o TransitRouterVpnAttachmentOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterVpnAttachment) pulumi.StringOutput { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o TransitRouterVpnAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterVpnAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -549,12 +549,12 @@ func (o TransitRouterVpnAttachmentOutput) OrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterVpnAttachment) pulumi.StringOutput { return v.OrderType }).(pulumi.StringOutput)
 }
 
-// The ID of the region where the transit router is deployed.
+// (String) The ID of the region where the transit router is deployed.
 func (o TransitRouterVpnAttachmentOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterVpnAttachment) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Status.
+// (String) Status.
 func (o TransitRouterVpnAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterVpnAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -572,7 +572,7 @@ func (o TransitRouterVpnAttachmentOutput) TransitRouterAttachmentDescription() p
 	}).(pulumi.StringPtrOutput)
 }
 
-// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
 //
 // Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
 func (o TransitRouterVpnAttachmentOutput) TransitRouterAttachmentName() pulumi.StringOutput {

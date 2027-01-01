@@ -30,7 +30,7 @@ class NamespaceArgs:
         :param pulumi.Input[_builtins.str] namespace_name: The Name of Namespace.
         :param pulumi.Input[_builtins.bool] enable_micro_registration: Specifies whether to enable the SAE built-in registry. If you do not use the built-in registry, you can set `enable_micro_registration` to `false` to accelerate the creation of the namespace. Default value: `true`. Valid values:
         :param pulumi.Input[_builtins.str] namespace_description: The Description of Namespace.
-        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         :param pulumi.Input[_builtins.str] namespace_short_id: The short ID of the Namespace. You do not need to specify a region ID. The value of `namespace_short_id` can be up to 20 characters in length and can contain only lowercase letters and digits.
         """
         pulumi.set(__self__, "namespace_name", namespace_name)
@@ -83,7 +83,7 @@ class NamespaceArgs:
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -117,7 +117,7 @@ class _NamespaceState:
 
         :param pulumi.Input[_builtins.bool] enable_micro_registration: Specifies whether to enable the SAE built-in registry. If you do not use the built-in registry, you can set `enable_micro_registration` to `false` to accelerate the creation of the namespace. Default value: `true`. Valid values:
         :param pulumi.Input[_builtins.str] namespace_description: The Description of Namespace.
-        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         :param pulumi.Input[_builtins.str] namespace_name: The Name of Namespace.
         :param pulumi.Input[_builtins.str] namespace_short_id: The short ID of the Namespace. You do not need to specify a region ID. The value of `namespace_short_id` can be up to 20 characters in length and can contain only lowercase letters and digits.
         """
@@ -160,7 +160,7 @@ class _NamespaceState:
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -251,7 +251,7 @@ class Namespace(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_micro_registration: Specifies whether to enable the SAE built-in registry. If you do not use the built-in registry, you can set `enable_micro_registration` to `false` to accelerate the creation of the namespace. Default value: `true`. Valid values:
         :param pulumi.Input[_builtins.str] namespace_description: The Description of Namespace.
-        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         :param pulumi.Input[_builtins.str] namespace_name: The Name of Namespace.
         :param pulumi.Input[_builtins.str] namespace_short_id: The short ID of the Namespace. You do not need to specify a region ID. The value of `namespace_short_id` can be up to 20 characters in length and can contain only lowercase letters and digits.
         """
@@ -363,7 +363,7 @@ class Namespace(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_micro_registration: Specifies whether to enable the SAE built-in registry. If you do not use the built-in registry, you can set `enable_micro_registration` to `false` to accelerate the creation of the namespace. Default value: `true`. Valid values:
         :param pulumi.Input[_builtins.str] namespace_description: The Description of Namespace.
-        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        :param pulumi.Input[_builtins.str] namespace_id: The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         :param pulumi.Input[_builtins.str] namespace_name: The Name of Namespace.
         :param pulumi.Input[_builtins.str] namespace_short_id: The short ID of the Namespace. You do not need to specify a region ID. The value of `namespace_short_id` can be up to 20 characters in length and can contain only lowercase letters and digits.
         """
@@ -414,7 +414,7 @@ class Namespace(pulumi.CustomResource):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespace_id` and `namespace_short_id` must be specified.
         """
         return pulumi.get(self, "namespace_id")
 

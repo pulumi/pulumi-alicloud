@@ -98,12 +98,12 @@ class _DbInstanceEndpointAddressState:
         """
         Input properties used for looking up and filtering DbInstanceEndpointAddress resources.
 
-        :param pulumi.Input[_builtins.str] connection_string: The endpoint of the instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The endpoint of the instance.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix of the public endpoint.
         :param pulumi.Input[_builtins.str] db_instance_endpoint_id: The Endpoint ID of the instance.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] ip_address: The IP address of the endpoint.
-        :param pulumi.Input[_builtins.str] ip_type: The type of the IP address.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The IP address of the endpoint.
+        :param pulumi.Input[_builtins.str] ip_type: (String) The type of the IP address.
         :param pulumi.Input[_builtins.str] port: The port number of the public endpoint.
         """
         if connection_string is not None:
@@ -125,7 +125,7 @@ class _DbInstanceEndpointAddressState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -173,7 +173,7 @@ class _DbInstanceEndpointAddressState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the endpoint.
+        (String) The IP address of the endpoint.
         """
         return pulumi.get(self, "ip_address")
 
@@ -185,7 +185,7 @@ class _DbInstanceEndpointAddressState:
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the IP address.
+        (String) The type of the IP address.
         """
         return pulumi.get(self, "ip_type")
 
@@ -467,12 +467,12 @@ class DbInstanceEndpointAddress(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_string: The endpoint of the instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The endpoint of the instance.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix of the public endpoint.
         :param pulumi.Input[_builtins.str] db_instance_endpoint_id: The Endpoint ID of the instance.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] ip_address: The IP address of the endpoint.
-        :param pulumi.Input[_builtins.str] ip_type: The type of the IP address.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The IP address of the endpoint.
+        :param pulumi.Input[_builtins.str] ip_type: (String) The type of the IP address.
         :param pulumi.Input[_builtins.str] port: The port number of the public endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -512,7 +512,7 @@ class DbInstanceEndpointAddress(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -544,7 +544,7 @@ class DbInstanceEndpointAddress(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP address of the endpoint.
+        (String) The IP address of the endpoint.
         """
         return pulumi.get(self, "ip_address")
 
@@ -552,7 +552,7 @@ class DbInstanceEndpointAddress(pulumi.CustomResource):
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the IP address.
+        (String) The type of the IP address.
         """
         return pulumi.get(self, "ip_type")
 

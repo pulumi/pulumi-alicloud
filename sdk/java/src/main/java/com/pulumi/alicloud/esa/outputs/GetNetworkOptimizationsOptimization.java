@@ -22,27 +22,27 @@ public final class GetNetworkOptimizationsOptimization {
      */
     private String configType;
     /**
-     * @return Whether to enable GRPC.
+     * @return (String) Whether to enable GRPC.
      * 
      */
     private String grpc;
     /**
-     * @return Whether to enable HTTP2 origin.
+     * @return (String) Whether to enable HTTP2 origin.
      * 
      */
     private String http2Origin;
     /**
-     * @return The ID of the Network Optimization.
+     * @return (String) The ID of the Network Optimization.
      * 
      */
     private String id;
     /**
-     * @return Rule content.
+     * @return (String) Rule content.
      * 
      */
     private String rule;
     /**
-     * @return Rule switch.
+     * @return (String) Rule switch.
      * 
      */
     private String ruleEnable;
@@ -52,7 +52,7 @@ public final class GetNetworkOptimizationsOptimization {
      */
     private String ruleName;
     /**
-     * @return The rule execution order prioritizes lower numerical values.
+     * @return (Int) The rule execution order prioritizes lower numerical values.
      * 
      */
     private Integer sequence;
@@ -62,17 +62,17 @@ public final class GetNetworkOptimizationsOptimization {
      */
     private Integer siteVersion;
     /**
-     * @return Whether to enable smart routing service.
+     * @return (String) Whether to enable smart routing service.
      * 
      */
     private String smartRouting;
     /**
-     * @return Maximum upload file size.
+     * @return (String) Maximum upload file size.
      * 
      */
     private String uploadMaxFilesize;
     /**
-     * @return Whether to enable Websocket.
+     * @return (String) Whether to enable Websocket.
      * 
      */
     private String websocket;
@@ -93,35 +93,35 @@ public final class GetNetworkOptimizationsOptimization {
         return this.configType;
     }
     /**
-     * @return Whether to enable GRPC.
+     * @return (String) Whether to enable GRPC.
      * 
      */
     public String grpc() {
         return this.grpc;
     }
     /**
-     * @return Whether to enable HTTP2 origin.
+     * @return (String) Whether to enable HTTP2 origin.
      * 
      */
     public String http2Origin() {
         return this.http2Origin;
     }
     /**
-     * @return The ID of the Network Optimization.
+     * @return (String) The ID of the Network Optimization.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Rule content.
+     * @return (String) Rule content.
      * 
      */
     public String rule() {
         return this.rule;
     }
     /**
-     * @return Rule switch.
+     * @return (String) Rule switch.
      * 
      */
     public String ruleEnable() {
@@ -135,7 +135,7 @@ public final class GetNetworkOptimizationsOptimization {
         return this.ruleName;
     }
     /**
-     * @return The rule execution order prioritizes lower numerical values.
+     * @return (Int) The rule execution order prioritizes lower numerical values.
      * 
      */
     public Integer sequence() {
@@ -149,21 +149,21 @@ public final class GetNetworkOptimizationsOptimization {
         return this.siteVersion;
     }
     /**
-     * @return Whether to enable smart routing service.
+     * @return (String) Whether to enable smart routing service.
      * 
      */
     public String smartRouting() {
         return this.smartRouting;
     }
     /**
-     * @return Maximum upload file size.
+     * @return (String) Maximum upload file size.
      * 
      */
     public String uploadMaxFilesize() {
         return this.uploadMaxFilesize;
     }
     /**
-     * @return Whether to enable Websocket.
+     * @return (String) Whether to enable Websocket.
      * 
      */
     public String websocket() {

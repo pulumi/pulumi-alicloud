@@ -39,8 +39,8 @@ class TransitRouterVpnAttachmentArgs:
         :param pulumi.Input[_builtins.str] vpn_id: The ID of the IPsec-VPN attachment.
         :param pulumi.Input[_builtins.bool] auto_publish_route_enabled: Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment. Valid values:
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] charge_type: The billing method.
-               Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        :param pulumi.Input[_builtins.str] charge_type: The billing method. Supported values:
+               - `POSTPAY`: Pay-as-you-go billing method (default).
         :param pulumi.Input[_builtins.str] order_type: The entity that pays the fees of the network instance. Valid values:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
@@ -48,7 +48,7 @@ class TransitRouterVpnAttachmentArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the VPN attachment.
                The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpn_attachment_name: The name of the VPN attachment.
                The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
@@ -129,8 +129,8 @@ class TransitRouterVpnAttachmentArgs:
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method.
-        Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        The billing method. Supported values:
+        - `POSTPAY`: Pay-as-you-go billing method (default).
         """
         return pulumi.get(self, "charge_type")
 
@@ -183,7 +183,7 @@ class TransitRouterVpnAttachmentArgs:
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -271,19 +271,19 @@ class _TransitRouterVpnAttachmentState:
 
         :param pulumi.Input[_builtins.bool] auto_publish_route_enabled: Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment. Valid values:
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] charge_type: The billing method.
-               Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] charge_type: The billing method. Supported values:
+               - `POSTPAY`: Pay-as-you-go billing method (default).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] order_type: The entity that pays the fees of the network instance. Valid values:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the transit router is deployed.
-        :param pulumi.Input[_builtins.str] status: Status.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the transit router is deployed.
+        :param pulumi.Input[_builtins.str] status: (String) Status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the VPN attachment.
                The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpn_attachment_name: The name of the VPN attachment.
                The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
@@ -360,8 +360,8 @@ class _TransitRouterVpnAttachmentState:
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method.
-        Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        The billing method. Supported values:
+        - `POSTPAY`: Pay-as-you-go billing method (default).
         """
         return pulumi.get(self, "charge_type")
 
@@ -373,7 +373,7 @@ class _TransitRouterVpnAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -400,7 +400,7 @@ class _TransitRouterVpnAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the transit router is deployed.
+        (String) The ID of the region where the transit router is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -412,7 +412,7 @@ class _TransitRouterVpnAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -450,7 +450,7 @@ class _TransitRouterVpnAttachmentState:
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -661,8 +661,8 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_publish_route_enabled: Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment. Valid values:
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] charge_type: The billing method.
-               Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        :param pulumi.Input[_builtins.str] charge_type: The billing method. Supported values:
+               - `POSTPAY`: Pay-as-you-go billing method (default).
         :param pulumi.Input[_builtins.str] order_type: The entity that pays the fees of the network instance. Valid values:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
@@ -670,7 +670,7 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the VPN attachment.
                The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpn_attachment_name: The name of the VPN attachment.
                The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
@@ -889,19 +889,19 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_publish_route_enabled: Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment. Valid values:
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] charge_type: The billing method.
-               Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] charge_type: The billing method. Supported values:
+               - `POSTPAY`: Pay-as-you-go billing method (default).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] order_type: The entity that pays the fees of the network instance. Valid values:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the transit router is deployed.
-        :param pulumi.Input[_builtins.str] status: Status.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the transit router is deployed.
+        :param pulumi.Input[_builtins.str] status: (String) Status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the VPN attachment.
                The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpn_attachment_name: The name of the VPN attachment.
                The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
@@ -993,8 +993,8 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method.
-        Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        The billing method. Supported values:
+        - `POSTPAY`: Pay-as-you-go billing method (default).
         """
         return pulumi.get(self, "charge_type")
 
@@ -1002,7 +1002,7 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1021,7 +1021,7 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the transit router is deployed.
+        (String) The ID of the region where the transit router is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -1029,7 +1029,7 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -1055,7 +1055,7 @@ class TransitRouterVpnAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        . Field `transit_router_attachment_name` has been deprecated from provider version 1.274.0. New field `transit_router_vpn_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 

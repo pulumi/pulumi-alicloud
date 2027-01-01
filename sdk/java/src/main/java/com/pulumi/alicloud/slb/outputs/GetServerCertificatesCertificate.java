@@ -17,57 +17,57 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServerCertificatesCertificate {
     /**
-     * @return Id of server certificate issued by alibaba cloud.
+     * @return (String) Id of server certificate issued by alibaba cloud.
      * 
      */
     private String alicloudCertificateId;
     /**
-     * @return Name of server certificate issued by alibaba cloud.
+     * @return (String) Name of server certificate issued by alibaba cloud.
      * 
      */
     private String alicloudCertificateName;
     /**
-     * @return Server certificate common name.
+     * @return (String) Server certificate common name.
      * 
      */
     private String commonName;
     /**
-     * @return Server certificate created time.
+     * @return (String) Server certificate created time.
      * 
      */
     private String createdTime;
     /**
-     * @return Server certificate created timestamp.
+     * @return (Int) Server certificate created timestamp.
      * 
      */
     private Integer createdTimestamp;
     /**
-     * @return Server certificate expired time.
+     * @return (String) Server certificate expired time.
      * 
      */
     private String expiredTime;
     /**
-     * @return Server certificate expired timestamp.
+     * @return (Int) Server certificate expired timestamp.
      * 
      */
     private Integer expiredTimestamp;
     /**
-     * @return Server certificate fingerprint.
+     * @return (String) Server certificate fingerprint.
      * 
      */
     private String fingerprint;
     /**
-     * @return Server certificate ID.
+     * @return (String) Server certificate ID.
      * 
      */
     private String id;
     /**
-     * @return Is server certificate issued by alibaba cloud or not.
+     * @return (Bool) Is server certificate issued by alibaba cloud or not.
      * 
      */
     private Boolean isAlicloudCertificate;
     /**
-     * @return Server certificate name.
+     * @return (String) Server certificate name.
      * 
      */
     private String name;
@@ -77,7 +77,7 @@ public final class GetServerCertificatesCertificate {
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return Server certificate subject alternative name list.
+     * @return (List) Server certificate subject alternative name list.
      * 
      */
     private List<String> subjectAlternativeNames;
@@ -89,77 +89,77 @@ public final class GetServerCertificatesCertificate {
 
     private GetServerCertificatesCertificate() {}
     /**
-     * @return Id of server certificate issued by alibaba cloud.
+     * @return (String) Id of server certificate issued by alibaba cloud.
      * 
      */
     public String alicloudCertificateId() {
         return this.alicloudCertificateId;
     }
     /**
-     * @return Name of server certificate issued by alibaba cloud.
+     * @return (String) Name of server certificate issued by alibaba cloud.
      * 
      */
     public String alicloudCertificateName() {
         return this.alicloudCertificateName;
     }
     /**
-     * @return Server certificate common name.
+     * @return (String) Server certificate common name.
      * 
      */
     public String commonName() {
         return this.commonName;
     }
     /**
-     * @return Server certificate created time.
+     * @return (String) Server certificate created time.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return Server certificate created timestamp.
+     * @return (Int) Server certificate created timestamp.
      * 
      */
     public Integer createdTimestamp() {
         return this.createdTimestamp;
     }
     /**
-     * @return Server certificate expired time.
+     * @return (String) Server certificate expired time.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return Server certificate expired timestamp.
+     * @return (Int) Server certificate expired timestamp.
      * 
      */
     public Integer expiredTimestamp() {
         return this.expiredTimestamp;
     }
     /**
-     * @return Server certificate fingerprint.
+     * @return (String) Server certificate fingerprint.
      * 
      */
     public String fingerprint() {
         return this.fingerprint;
     }
     /**
-     * @return Server certificate ID.
+     * @return (String) Server certificate ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Is server certificate issued by alibaba cloud or not.
+     * @return (Bool) Is server certificate issued by alibaba cloud or not.
      * 
      */
     public Boolean isAlicloudCertificate() {
         return this.isAlicloudCertificate;
     }
     /**
-     * @return Server certificate name.
+     * @return (String) Server certificate name.
      * 
      */
     public String name() {
@@ -173,7 +173,7 @@ public final class GetServerCertificatesCertificate {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Server certificate subject alternative name list.
+     * @return (List) Server certificate subject alternative name list.
      * 
      */
     public List<String> subjectAlternativeNames() {

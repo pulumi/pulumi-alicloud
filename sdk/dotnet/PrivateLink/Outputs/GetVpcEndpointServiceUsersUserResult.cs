@@ -14,9 +14,13 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
     public sealed class GetVpcEndpointServiceUsersUserResult
     {
         /// <summary>
-        /// The ID of the Vpc Endpoint Service User.
+        /// (String) The ID of the Vpc Endpoint Service User. The value is formulated as `&lt;service_id&gt;:&lt;user_id&gt;` for entries with a `UserId`, or `&lt;service_id&gt;::&lt;user_arn&gt;` for pure ARN entries such as `*`.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+        /// </summary>
+        public readonly string UserArn;
         /// <summary>
         /// The Id of Ram User.
         /// </summary>
@@ -26,9 +30,12 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
         private GetVpcEndpointServiceUsersUserResult(
             string id,
 
+            string userArn,
+
             string userId)
         {
             Id = id;
+            UserArn = userArn;
             UserId = userId;
         }
     }

@@ -57,7 +57,7 @@ func GetAliases(ctx *pulumi.Context, args *GetAliasesArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getAliases.
 type GetAliasesArgs struct {
-	// A list of KMS aliases IDs. The value is same as KMS alias_name.
+	// A list of KMS aliases IDs. The value is same as KMS `aliasName`.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter the results by the KMS alias name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -67,14 +67,14 @@ type GetAliasesArgs struct {
 
 // A collection of values returned by getAliases.
 type GetAliasesResult struct {
-	// A list of KMS User alias. Each element contains the following attributes:
+	// A list of KMS User alias.
 	Aliases []GetAliasesAlias `pulumi:"aliases"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of kms aliases IDs. The value is same as KMS alias_name.
+	// (List) A list of kms aliases IDs. The value is same as KMS `aliasName`.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of KMS alias name.
+	// (List) A list of KMS alias name.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -86,7 +86,7 @@ func GetAliasesOutput(ctx *pulumi.Context, args GetAliasesOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getAliases.
 type GetAliasesOutputArgs struct {
-	// A list of KMS aliases IDs. The value is same as KMS alias_name.
+	// A list of KMS aliases IDs. The value is same as KMS `aliasName`.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter the results by the KMS alias name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -113,7 +113,7 @@ func (o GetAliasesResultOutput) ToGetAliasesResultOutputWithContext(ctx context.
 	return o
 }
 
-// A list of KMS User alias. Each element contains the following attributes:
+// A list of KMS User alias.
 func (o GetAliasesResultOutput) Aliases() GetAliasesAliasArrayOutput {
 	return o.ApplyT(func(v GetAliasesResult) []GetAliasesAlias { return v.Aliases }).(GetAliasesAliasArrayOutput)
 }
@@ -123,7 +123,7 @@ func (o GetAliasesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAliasesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of kms aliases IDs. The value is same as KMS alias_name.
+// (List) A list of kms aliases IDs. The value is same as KMS `aliasName`.
 func (o GetAliasesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAliasesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -132,7 +132,7 @@ func (o GetAliasesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAliasesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of KMS alias name.
+// (List) A list of KMS alias name.
 func (o GetAliasesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAliasesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

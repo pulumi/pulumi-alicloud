@@ -76,7 +76,7 @@ export class StageModel extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the Stage Model.
+     * (String) The creation time of the Stage Model.
      */
     declare public /*out*/ readonly createdTime: pulumi.Output<string>;
     /**
@@ -84,7 +84,7 @@ export class StageModel extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The last modified time of the Stage Model.
+     * (String) The last modified time of the Stage Model.
      */
     declare public /*out*/ readonly modifiedTime: pulumi.Output<string>;
     /**
@@ -92,15 +92,15 @@ export class StageModel extends pulumi.CustomResource {
      */
     declare public readonly stageModelAlias: pulumi.Output<string>;
     /**
-     * The ID of the Stage Model.
+     * (String) The ID of the Stage Model.
      */
     declare public /*out*/ readonly stageModelId: pulumi.Output<string>;
     /**
-     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      */
     declare public readonly stageModelName: pulumi.Output<string>;
     /**
-     * The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+     * (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
 
@@ -150,7 +150,7 @@ export class StageModel extends pulumi.CustomResource {
  */
 export interface StageModelState {
     /**
-     * The creation time of the Stage Model.
+     * (String) The creation time of the Stage Model.
      */
     createdTime?: pulumi.Input<string | undefined>;
     /**
@@ -158,7 +158,7 @@ export interface StageModelState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The last modified time of the Stage Model.
+     * (String) The last modified time of the Stage Model.
      */
     modifiedTime?: pulumi.Input<string | undefined>;
     /**
@@ -166,15 +166,15 @@ export interface StageModelState {
      */
     stageModelAlias?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Stage Model.
+     * (String) The ID of the Stage Model.
      */
     stageModelId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      */
     stageModelName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+     * (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -192,7 +192,7 @@ export interface StageModelArgs {
      */
     stageModelAlias: pulumi.Input<string>;
     /**
-     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      */
     stageModelName: pulumi.Input<string>;
 }

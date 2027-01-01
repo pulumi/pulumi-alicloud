@@ -109,11 +109,11 @@ export class Flow extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The unique ID of the flow.
+     * (String) The unique ID of the flow.
      */
     declare public /*out*/ readonly flowId: pulumi.Output<string>;
     /**
-     * The time when the flow was last modified.
+     * (String) The time when the flow was last modified.
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -186,11 +186,11 @@ export interface FlowState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The unique ID of the flow.
+     * (String) The unique ID of the flow.
      */
     flowId?: pulumi.Input<string | undefined>;
     /**
-     * The time when the flow was last modified.
+     * (String) The time when the flow was last modified.
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**

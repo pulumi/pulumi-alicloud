@@ -13,146 +13,146 @@ import java.util.Objects;
 @CustomType
 public final class GetPublicIpAddressPoolsPool {
     /**
-     * @return The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+     * @return (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Vpc Public Ip Address Pool.
+     * @return (String) The description of the Vpc Public Ip Address Pool.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Vpc Public Ip Address Pool.
+     * @return (String) The ID of the Vpc Public Ip Address Pool.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+     * @return (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
      * 
      */
     private Boolean ipAddressRemaining;
     /**
-     * @return The Internet service provider.
+     * @return The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
      * 
      */
     private String isp;
     /**
-     * @return The ID of the Vpc Public Ip Address Pool.
+     * @return (String) The ID of the Vpc Public Ip Address Pool.
      * 
      */
     private String publicIpAddressPoolId;
     /**
-     * @return The name of the Vpc Public Ip Address Pool.
+     * @return The name of the VPC Public IP address pool.
      * 
      */
     private String publicIpAddressPoolName;
     /**
-     * @return The region ID of the Vpc Public Ip Address Pool.
+     * @return (String) The region ID of the Vpc Public Ip Address Pool.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the Vpc Public Ip Address Pool.
+     * @return The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
      * 
      */
     private String status;
     /**
-     * @return The total number of IP addresses in the Vpc Public Ip Address Pool.
+     * @return (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
      * 
      */
     private Integer totalIpNum;
     /**
-     * @return The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+     * @return (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
      * 
      */
     private Integer usedIpNum;
     /**
-     * @return The user type.
+     * @return (String) The user type.
      * 
      */
     private String userType;
 
     private GetPublicIpAddressPoolsPool() {}
     /**
-     * @return The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+     * @return (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Vpc Public Ip Address Pool.
+     * @return (String) The description of the Vpc Public Ip Address Pool.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Vpc Public Ip Address Pool.
+     * @return (String) The ID of the Vpc Public Ip Address Pool.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+     * @return (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
      * 
      */
     public Boolean ipAddressRemaining() {
         return this.ipAddressRemaining;
     }
     /**
-     * @return The Internet service provider.
+     * @return The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
      * 
      */
     public String isp() {
         return this.isp;
     }
     /**
-     * @return The ID of the Vpc Public Ip Address Pool.
+     * @return (String) The ID of the Vpc Public Ip Address Pool.
      * 
      */
     public String publicIpAddressPoolId() {
         return this.publicIpAddressPoolId;
     }
     /**
-     * @return The name of the Vpc Public Ip Address Pool.
+     * @return The name of the VPC Public IP address pool.
      * 
      */
     public String publicIpAddressPoolName() {
         return this.publicIpAddressPoolName;
     }
     /**
-     * @return The region ID of the Vpc Public Ip Address Pool.
+     * @return (String) The region ID of the Vpc Public Ip Address Pool.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the Vpc Public Ip Address Pool.
+     * @return The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The total number of IP addresses in the Vpc Public Ip Address Pool.
+     * @return (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
      * 
      */
     public Integer totalIpNum() {
         return this.totalIpNum;
     }
     /**
-     * @return The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+     * @return (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
      * 
      */
     public Integer usedIpNum() {
         return this.usedIpNum;
     }
     /**
-     * @return The user type.
+     * @return (String) The user type.
      * 
      */
     public String userType() {

@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string?> AliasPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the Mount point resource.
+        /// (String) The creation time of the Mount point resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string> FileSystemId { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+        /// (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
         /// </summary>
         [Output("mountPointId")]
         public Output<string> MountPointId { get; private set; } = null!;
@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string> NetworkType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.242.0) The region ID of the Mount Point.
+        /// (String, Available since v1.242.0) The region ID of the Mount Point.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? AliasPrefix { get; set; }
 
         /// <summary>
-        /// The creation time of the Mount point resource.
+        /// (String) The creation time of the Mount point resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -288,7 +288,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? FileSystemId { get; set; }
 
         /// <summary>
-        /// The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+        /// (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
         /// </summary>
         [Input("mountPointId")]
         public Input<string>? MountPointId { get; set; }
@@ -300,7 +300,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// (Available since v1.242.0) The region ID of the Mount Point.
+        /// (String, Available since v1.242.0) The region ID of the Mount Point.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

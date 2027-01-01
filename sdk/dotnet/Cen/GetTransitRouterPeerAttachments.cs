@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Transit Router peer attachments available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.128.0+
+        /// &gt; **NOTE:** Available since v1.128.0+
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Transit Router peer attachments available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.128.0+
+        /// &gt; **NOTE:** Available since v1.128.0+
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Transit Router peer attachments available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.128.0+
+        /// &gt; **NOTE:** Available since v1.128.0+
         /// 
         /// ## Example Usage
         /// 
@@ -219,6 +219,9 @@ namespace Pulumi.AliCloud.Cen
     [OutputType]
     public sealed class GetTransitRouterPeerAttachmentsResult
     {
+        /// <summary>
+        /// A list of CEN Transit Router peer Attachments.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterPeerAttachmentsAttachmentResult> Attachments;
         public readonly string CenId;
         /// <summary>
@@ -226,25 +229,25 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN Transit Router peer attachments IDs.
+        /// (List) A list of CEN Transit Router peer attachments IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of CEN Transit Router peer attachments names.
+        /// (List) A list of CEN Transit Router peer attachments names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the transit router attachment.
+        /// (String) The status of the transit router attachment.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// ID of the transit router attachment.
+        /// (String) ID of the transit router attachment.
         /// </summary>
         public readonly string? TransitRouterAttachmentId;
         /// <summary>
-        /// ID of the transit router.
+        /// (String) ID of the transit router.
         /// </summary>
         public readonly string? TransitRouterId;
 

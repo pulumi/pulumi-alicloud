@@ -49,14 +49,14 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Job Run Health Score
+     * (Int) Job Run Health Score
      * 
      */
     @Import(name="healthScore")
     private @Nullable Output<Integer> healthScore;
 
     /**
-     * @return Job Run Health Score
+     * @return (Int) Job Run Health Score
      * 
      */
     public Optional<Output<Integer>> healthScore() {
@@ -64,14 +64,14 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Risk level, which indicates the risk level of the operation status of the job.
+     * (String) Risk level, which indicates the risk level of the operation status of the job.
      * 
      */
     @Import(name="riskLevel")
     private @Nullable Output<String> riskLevel;
 
     /**
-     * @return Risk level, which indicates the risk level of the operation status of the job.
+     * @return (String) Risk level, which indicates the risk level of the operation status of the job.
      * 
      */
     public Optional<Output<String>> riskLevel() {
@@ -164,7 +164,7 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthScore Job Run Health Score
+         * @param healthScore (Int) Job Run Health Score
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthScore Job Run Health Score
+         * @param healthScore (Int) Job Run Health Score
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param riskLevel Risk level, which indicates the risk level of the operation status of the job.
+         * @param riskLevel (String) Risk level, which indicates the risk level of the operation status of the job.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param riskLevel Risk level, which indicates the risk level of the operation status of the job.
+         * @param riskLevel (String) Risk level, which indicates the risk level of the operation status of the job.
          * 
          * @return builder
          * 

@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetIndexsIndexLine {
     /**
-     * @return Is case sensitive.
+     * @return (Bool) Is case sensitive.
      * 
      */
     private Boolean caseSensitive;
     /**
-     * @return Does it include Chinese.
+     * @return (Bool) Does it include Chinese.
      * 
      */
     private Boolean chn;
     /**
-     * @return List of excluded fields.
+     * @return (List) List of excluded fields.
      * 
      */
     private List<String> excludeKeys;
     /**
-     * @return Include field list.
+     * @return (List) Include field list.
      * 
      */
     private List<String> includeKeys;
     /**
-     * @return Delimiter.
+     * @return (List) Delimiter.
      * 
      */
     private List<String> tokens;
 
     private GetIndexsIndexLine() {}
     /**
-     * @return Is case sensitive.
+     * @return (Bool) Is case sensitive.
      * 
      */
     public Boolean caseSensitive() {
         return this.caseSensitive;
     }
     /**
-     * @return Does it include Chinese.
+     * @return (Bool) Does it include Chinese.
      * 
      */
     public Boolean chn() {
         return this.chn;
     }
     /**
-     * @return List of excluded fields.
+     * @return (List) List of excluded fields.
      * 
      */
     public List<String> excludeKeys() {
         return this.excludeKeys;
     }
     /**
-     * @return Include field list.
+     * @return (List) Include field list.
      * 
      */
     public List<String> includeKeys() {
         return this.includeKeys;
     }
     /**
-     * @return Delimiter.
+     * @return (List) Delimiter.
      * 
      */
     public List<String> tokens() {

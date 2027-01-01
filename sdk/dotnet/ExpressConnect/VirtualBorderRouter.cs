@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> CircuitCode { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.263.0) The creation time of the VBR.
+        /// (String, Available since v1.263.0) The creation time of the VBR.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// Multiple of detection time.
         /// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-        /// Valid values: **3 to 10 * *.
+        /// Valid values: `3` to `10`.
         /// </summary>
         [Output("detectMultiplier")]
         public Output<int> DetectMultiplier { get; private set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.263.0) The ID of the route table of the VBR.
+        /// (String, Available since v1.263.0) The ID of the route table of the VBR.
         /// </summary>
         [Output("routeTableId")]
         public Output<string> RouteTableId { get; private set; } = null!;
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<bool?> SitelinkEnable { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the VBR
+        /// The status of the VBR. Supported values:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -307,7 +307,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// Multiple of detection time.
         /// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-        /// Valid values: **3 to 10 * *.
+        /// Valid values: `3` to `10`.
         /// </summary>
         [Input("detectMultiplier")]
         public Input<int>? DetectMultiplier { get; set; }
@@ -391,7 +391,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<bool>? SitelinkEnable { get; set; }
 
         /// <summary>
-        /// Status of the VBR
+        /// The status of the VBR. Supported values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -459,7 +459,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? CircuitCode { get; set; }
 
         /// <summary>
-        /// (Available since v1.263.0) The creation time of the VBR.
+        /// (String, Available since v1.263.0) The creation time of the VBR.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -473,7 +473,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// Multiple of detection time.
         /// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-        /// Valid values: **3 to 10 * *.
+        /// Valid values: `3` to `10`.
         /// </summary>
         [Input("detectMultiplier")]
         public Input<int>? DetectMultiplier { get; set; }
@@ -551,7 +551,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// (Available since v1.263.0) The ID of the route table of the VBR.
+        /// (String, Available since v1.263.0) The ID of the route table of the VBR.
         /// </summary>
         [Input("routeTableId")]
         public Input<string>? RouteTableId { get; set; }
@@ -563,7 +563,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<bool>? SitelinkEnable { get; set; }
 
         /// <summary>
-        /// Status of the VBR
+        /// The status of the VBR. Supported values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

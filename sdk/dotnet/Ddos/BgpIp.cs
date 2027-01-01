@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the IP address.
+        /// (String) The status of the IP address.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -207,7 +207,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the IP address.
+        /// (String) The status of the IP address.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetTrafficMirrorSessionsSessionResult
     {
         /// <summary>
-        /// Indicates whether traffic mirror sessions are enabled. default to `False`.
+        /// Specifies whether to enable traffic mirror sessions. default to `False`.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The ID of the Traffic Mirror Session.
+        /// (String) The ID of the Traffic Mirror Session.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The maximum transmission unit (MTU).
+        /// (Int) The maximum transmission unit (MTU).
         /// </summary>
         public readonly int PacketLength;
         /// <summary>
-        /// The priority of the traffic mirror session. A smaller value indicates a higher priority.
+        /// The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
         /// </summary>
         public readonly int Priority;
         /// <summary>
@@ -38,23 +38,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string TrafficMirrorFilterId;
         /// <summary>
-        /// The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+        /// (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
         /// </summary>
         public readonly string TrafficMirrorSessionBusinessStatus;
         /// <summary>
-        /// The description of the traffic mirror session.
+        /// (String) The description of the traffic mirror session.
         /// </summary>
         public readonly string TrafficMirrorSessionDescription;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string TrafficMirrorSessionId;
         /// <summary>
-        /// The name of the traffic mirror session.
+        /// The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
         /// </summary>
         public readonly string TrafficMirrorSessionName;
         /// <summary>
-        /// The ID of the mirror source.
+        /// (List) The ID of the mirror source.
         /// </summary>
         public readonly ImmutableArray<string> TrafficMirrorSourceIds;
         /// <summary>
@@ -62,11 +62,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string TrafficMirrorTargetId;
         /// <summary>
-        /// The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+        /// (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
         /// </summary>
         public readonly string TrafficMirrorTargetType;
         /// <summary>
-        /// You can specify VNIs to distinguish different mirrored traffic.
+        /// (Int) You can specify VNIs to distinguish different mirrored traffic.
         /// </summary>
         public readonly int VirtualNetworkId;
 

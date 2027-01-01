@@ -12,11 +12,17 @@ namespace Pulumi.AliCloud.Cms.Inputs
 
     public sealed class AlertRuleV2QueryConfigArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+        /// </summary>
+        [Input("aggregate")]
+        public Input<string>? Aggregate { get; set; }
+
         [Input("dimensions")]
         private InputList<ImmutableDictionary<string, string>>? _dimensions;
 
         /// <summary>
-        /// The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `Dimensions` below.
+        /// Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `Dimensions` below.
         /// </summary>
         public InputList<ImmutableDictionary<string, string>> Dimensions
         {
@@ -25,13 +31,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+        /// Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `False` is supported.
         /// </summary>
         [Input("enableDataCompleteCheck")]
         public Input<bool>? EnableDataCompleteCheck { get; set; }
 
         /// <summary>
-        /// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+        /// Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
         /// </summary>
         [Input("entityDomain")]
         public Input<string>? EntityDomain { get; set; }
@@ -40,7 +46,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         private InputList<Inputs.AlertRuleV2QueryConfigEntityFieldArgs>? _entityFields;
 
         /// <summary>
-        /// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `EntityFields` below.
+        /// List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `EntityFields` below.
         /// </summary>
         public InputList<Inputs.AlertRuleV2QueryConfigEntityFieldArgs> EntityFields
         {
@@ -52,7 +58,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         private InputList<Inputs.AlertRuleV2QueryConfigEntityFilterArgs>? _entityFilters;
 
         /// <summary>
-        /// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `EntityFilters` below.
+        /// The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `EntityFilters` below.
         /// </summary>
         public InputList<Inputs.AlertRuleV2QueryConfigEntityFilterArgs> EntityFilters
         {
@@ -61,13 +67,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// Entity type (type=UMODEL_METRICSET_QUERY)
+        /// Entity type for UModel metric-set, metric-set multi, and log-set queries.
         /// </summary>
         [Input("entityType")]
         public Input<string>? EntityType { get; set; }
 
         /// <summary>
-        /// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+        /// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
         /// </summary>
         [Input("expr")]
         public Input<string>? Expr { get; set; }
@@ -84,17 +90,47 @@ namespace Pulumi.AliCloud.Cms.Inputs
             set => _filterLists = value;
         }
 
+        [Input("groupFieldLists")]
+        private InputList<string>? _groupFieldLists;
+
         /// <summary>
-        /// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+        /// Ordered SLS custom grouping field names. Use only with `GroupType = "custom"`; for example, `["hostName"]`.
+        /// </summary>
+        public InputList<string> GroupFieldLists
+        {
+            get => _groupFieldLists ?? (_groupFieldLists = new InputList<string>());
+            set => _groupFieldLists = value;
+        }
+
+        /// <summary>
+        /// Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `RelationType = "GROUP"`.
         /// </summary>
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
+
+        /// <summary>
+        /// SLS query grouping type. Valid values: `None`, `Label`, and `Custom`.
+        /// </summary>
+        [Input("groupType")]
+        public Input<string>? GroupType { get; set; }
+
+        [Input("joinings")]
+        private InputList<Inputs.AlertRuleV2QueryConfigJoiningArgs>? _joinings;
+
+        /// <summary>
+        /// Ordered SLS query joins. See `Joinings` below.
+        /// </summary>
+        public InputList<Inputs.AlertRuleV2QueryConfigJoiningArgs> Joinings
+        {
+            get => _joinings ?? (_joinings = new InputList<Inputs.AlertRuleV2QueryConfigJoiningArgs>());
+            set => _joinings = value;
+        }
 
         [Input("labelFilters")]
         private InputList<Inputs.AlertRuleV2QueryConfigLabelFilterArgs>? _labelFilters;
 
         /// <summary>
-        /// List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `LabelFilters` below.
+        /// Label filters for a UModel metric-set multi query. See `LabelFilters` below.
         /// </summary>
         public InputList<Inputs.AlertRuleV2QueryConfigLabelFilterArgs> LabelFilters
         {
@@ -114,6 +150,12 @@ namespace Pulumi.AliCloud.Cms.Inputs
         [Input("legacyType")]
         public Input<string>? LegacyType { get; set; }
 
+        /// <summary>
+        /// UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+        /// </summary>
+        [Input("logSet")]
+        public Input<string>? LogSet { get; set; }
+
         [Input("measureLists")]
         private InputList<Inputs.AlertRuleV2QueryConfigMeasureListArgs>? _measureLists;
 
@@ -127,22 +169,28 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// Metric name (type=UMODEL_METRICSET_QUERY)
+        /// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
         /// </summary>
         [Input("metric")]
         public Input<string>? Metric { get; set; }
 
         /// <summary>
-        /// Metric set name (type=UMODEL_METRICSET_QUERY)
+        /// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
         /// </summary>
         [Input("metricSet")]
         public Input<string>? MetricSet { get; set; }
 
         /// <summary>
-        /// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+        /// Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
+
+        /// <summary>
+        /// Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+        /// </summary>
+        [Input("offsetSecs")]
+        public Input<int>? OffsetSecs { get; set; }
 
         /// <summary>
         /// [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
@@ -150,8 +198,20 @@ namespace Pulumi.AliCloud.Cms.Inputs
         [Input("promQl")]
         public Input<string>? PromQl { get; set; }
 
+        [Input("queries")]
+        private InputList<Inputs.AlertRuleV2QueryConfigQueryArgs>? _queries;
+
         /// <summary>
-        /// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+        /// Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `QueryName` references must match a query `Name`. See `Queries` below.
+        /// </summary>
+        public InputList<Inputs.AlertRuleV2QueryConfigQueryArgs> Queries
+        {
+            get => _queries ?? (_queries = new InputList<Inputs.AlertRuleV2QueryConfigQueryArgs>());
+            set => _queries = value;
+        }
+
+        /// <summary>
+        /// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
         /// </summary>
         [Input("relationType")]
         public Input<string>? RelationType { get; set; }
@@ -169,10 +229,16 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+        /// The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
+
+        /// <summary>
+        /// Query Time Window (Seconds)
+        /// </summary>
+        [Input("windowSecs")]
+        public Input<int>? WindowSecs { get; set; }
 
         public AlertRuleV2QueryConfigArgs()
         {

@@ -22,11 +22,31 @@ public final class GetDbInstancePlansResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of DB Instance Plan names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) Plan scheduling type. Valid values: `Postpone`, `Regular`.
+     * 
+     */
     private @Nullable String planScheduleType;
+    /**
+     * @return (String) The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * 
+     */
     private @Nullable String planType;
+    /**
+     * @return A list of Gpdb Db Instance Plans.
+     * 
+     */
     private List<GetDbInstancePlansPlan> plans;
+    /**
+     * @return (String) The Status of the Plan.
+     * 
+     */
     private @Nullable String status;
 
     private GetDbInstancePlansResult() {}
@@ -46,21 +66,41 @@ public final class GetDbInstancePlansResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of DB Instance Plan names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) Plan scheduling type. Valid values: `Postpone`, `Regular`.
+     * 
+     */
     public Optional<String> planScheduleType() {
         return Optional.ofNullable(this.planScheduleType);
     }
+    /**
+     * @return (String) The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * 
+     */
     public Optional<String> planType() {
         return Optional.ofNullable(this.planType);
     }
+    /**
+     * @return A list of Gpdb Db Instance Plans.
+     * 
+     */
     public List<GetDbInstancePlansPlan> plans() {
         return this.plans;
     }
+    /**
+     * @return (String) The Status of the Plan.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

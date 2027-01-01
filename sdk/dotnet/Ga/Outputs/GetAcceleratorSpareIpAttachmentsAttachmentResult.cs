@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The ID of the Accelerator Spare Ip Attachment.
+        /// (String) The ID of the Accelerator Spare Ip Attachment.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+        /// (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
         /// </summary>
         public readonly string SpareIp;
         /// <summary>

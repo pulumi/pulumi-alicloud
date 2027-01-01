@@ -14,85 +14,97 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     public sealed class GetProvisionedProductsProductResult
     {
         /// <summary>
-        /// The creation time of the product instance
+        /// (String) The creation time of the product instance
         /// </summary>
         public readonly string CreateTime;
+        /// <summary>
+        /// (String) The ID of the provisioned product.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the last instance operation task
+        /// (String) The ID of the last instance operation task
         /// </summary>
         public readonly string LastProvisioningTaskId;
         /// <summary>
-        /// The ID of the last successful instance operation task
+        /// (String) The ID of the last successful instance operation task
         /// </summary>
         public readonly string LastSuccessfulProvisioningTaskId;
         /// <summary>
-        /// The ID of the last task
+        /// (String) The ID of the last task
         /// </summary>
         public readonly string LastTaskId;
+        /// <summary>
+        /// The output value of the template.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetProvisionedProductsProductOutputResult> Outputs;
         /// <summary>
-        /// The RAM entity ID of the owner
+        /// (String) The RAM entity ID of the owner
         /// </summary>
         public readonly string OwnerPrincipalId;
         /// <summary>
-        /// The RAM entity type of the owner
+        /// (String) The RAM entity type of the owner
         /// </summary>
         public readonly string OwnerPrincipalType;
+        /// <summary>
+        /// The template parameters entered by the user.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetProvisionedProductsProductParameterResult> Parameters;
         /// <summary>
-        /// Product mix ID.&gt; When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+        /// (String) Product mix ID.
         /// </summary>
         public readonly string PortfolioId;
         /// <summary>
-        /// Product ID.
+        /// (String) Product ID.
         /// </summary>
         public readonly string ProductId;
         /// <summary>
-        /// The name of the product
+        /// (String) The name of the product
         /// </summary>
         public readonly string ProductName;
         /// <summary>
-        /// Product version ID.
+        /// (String) Product version ID.
         /// </summary>
         public readonly string ProductVersionId;
         /// <summary>
-        /// The name of the product version
+        /// (String) The name of the product version
         /// </summary>
         public readonly string ProductVersionName;
         /// <summary>
-        /// The ARN of the product instance
+        /// (String) The ARN of the product instance
         /// </summary>
         public readonly string ProvisionedProductArn;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string ProvisionedProductId;
         /// <summary>
-        /// The name of the instance.The length is 1~128 characters.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string ProvisionedProductName;
         /// <summary>
-        /// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        /// (String) Instance type.
         /// </summary>
         public readonly string ProvisionedProductType;
         /// <summary>
-        /// The ID of the ROS stack
+        /// (String) The ID of the ROS stack
         /// </summary>
         public readonly string StackId;
         /// <summary>
-        /// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+        /// (String) The ID of the region to which the resource stack belongs.
         /// </summary>
         public readonly string StackRegionId;
         /// <summary>
-        /// Instance status
+        /// (String) Instance status
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The status message of the product instance
+        /// (String) The status message of the product instance
         /// </summary>
         public readonly string StatusMessage;
-        public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (Map) A mapping of tags of the provisioned product.
+        /// </summary>
+        public readonly ImmutableDictionary<string, string> Tags;
 
         [OutputConstructor]
         private GetProvisionedProductsProductResult(
@@ -140,7 +152,7 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
 
             string statusMessage,
 
-            ImmutableDictionary<string, string>? tags)
+            ImmutableDictionary<string, string> tags)
         {
             CreateTime = createTime;
             Id = id;

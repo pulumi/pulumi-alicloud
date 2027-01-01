@@ -24,6 +24,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.194.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -51,13 +53,10 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var default_ = new BasicAccelerator("default", BasicAcceleratorArgs.builder()
- *             .duration(1)
- *             .pricingCycle("Month")
+ *             .paymentType("PayAsYouGo")
  *             .basicAcceleratorName("tf-example-value")
  *             .description("tf-example-value")
- *             .bandwidthBillingType("BandwidthPackage")
- *             .autoPay(true)
- *             .autoUseCoupon("true")
+ *             .bandwidthBillingType("CDT")
  *             .build());
  * 
  *     }
@@ -107,28 +106,36 @@ public class BasicAccelerator extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+     * The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
      * 
      */
     @Export(name="autoRenewDuration", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> autoRenewDuration;
 
     /**
-     * @return The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+     * @return The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
      * 
      */
     public Output<Optional<Integer>> autoRenewDuration() {
         return Codegen.optional(this.autoRenewDuration);
     }
     /**
-     * Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+     * Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoPay` is set to `true`.
      * 
      */
     @Export(name="autoUseCoupon", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> autoUseCoupon;
 
     /**
-     * @return Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+     * @return Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoPay` is set to `true`.
      * 
      */
     public Output<Optional<String>> autoUseCoupon() {
@@ -237,42 +244,50 @@ public class BasicAccelerator extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pricingCycle);
     }
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     @Export(name="promotionOptionNo", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> promotionOptionNo;
 
     /**
-     * @return The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * @return The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     public Output<Optional<String>> promotionOptionNo() {
         return Codegen.optional(this.promotionOptionNo);
     }
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Output<String> resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * The status of the Basic Accelerator instance.
+     * (String) The status of the Basic Accelerator instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Basic Accelerator instance.
+     * @return (String) The status of the Basic Accelerator instance.
      * 
      */
     public Output<String> status() {

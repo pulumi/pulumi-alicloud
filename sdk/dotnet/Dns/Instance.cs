@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
     /// 
     /// &gt; **DEPRECATED:** This resource has been renamed to alicloud.dns.AlidnsInstance from version 1.95.0.
     /// 
-    /// &gt; **NOTE:** Available in v1.80.0+.
+    /// &gt; **NOTE:** Available since v1.80.0.
     /// 
     /// ## Example Usage
     /// 
@@ -66,6 +66,9 @@ namespace Pulumi.AliCloud.Dns
         [Output("domainNumbers")]
         public Output<string> DomainNumbers { get; private set; } = null!;
 
+        /// <summary>
+        /// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+        /// </summary>
         [Output("paymentType")]
         public Output<string?> PaymentType { get; private set; } = null!;
 
@@ -94,7 +97,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<string> VersionCode { get; private set; } = null!;
 
         /// <summary>
-        /// Paid package version name.
+        /// (String) Paid package version name.
         /// </summary>
         [Output("versionName")]
         public Output<string> VersionName { get; private set; } = null!;
@@ -157,6 +160,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("domainNumbers", required: true)]
         public Input<string> DomainNumbers { get; set; } = null!;
 
+        /// <summary>
+        /// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+        /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
@@ -204,6 +210,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("domainNumbers")]
         public Input<string>? DomainNumbers { get; set; }
 
+        /// <summary>
+        /// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+        /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
@@ -232,7 +241,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? VersionCode { get; set; }
 
         /// <summary>
-        /// Paid package version name.
+        /// (String) Paid package version name.
         /// </summary>
         [Input("versionName")]
         public Input<string>? VersionName { get; set; }

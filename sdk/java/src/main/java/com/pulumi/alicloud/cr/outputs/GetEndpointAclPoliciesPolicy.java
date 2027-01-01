@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointAclPoliciesPolicy {
     /**
-     * @return The description of the entry.
+     * @return (String) The description of the entry.
      * 
      */
     private String description;
@@ -21,12 +21,12 @@ public final class GetEndpointAclPoliciesPolicy {
      */
     private String endpointType;
     /**
-     * @return The IP segment that allowed to access.
+     * @return (String) The IP segment that allowed to access.
      * 
      */
     private String entry;
     /**
-     * @return The ID of the Endpoint Acl Policy.
+     * @return (String) The ID of the Endpoint Acl Policy.
      * 
      */
     private String id;
@@ -38,7 +38,7 @@ public final class GetEndpointAclPoliciesPolicy {
 
     private GetEndpointAclPoliciesPolicy() {}
     /**
-     * @return The description of the entry.
+     * @return (String) The description of the entry.
      * 
      */
     public String description() {
@@ -52,14 +52,14 @@ public final class GetEndpointAclPoliciesPolicy {
         return this.endpointType;
     }
     /**
-     * @return The IP segment that allowed to access.
+     * @return (String) The IP segment that allowed to access.
      * 
      */
     public String entry() {
         return this.entry;
     }
     /**
-     * @return The ID of the Endpoint Acl Policy.
+     * @return (String) The ID of the Endpoint Acl Policy.
      * 
      */
     public String id() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetApplicationLoadBalancersBalancerBackendServerResult
     {
         /// <summary>
-        /// The description of protocol.
+        /// (String) The description of protocol.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// The type of servers.
+        /// (String) The type of servers.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The weight of servers.
+        /// (Int) The weight of servers.
         /// </summary>
         public readonly int Weight;
 

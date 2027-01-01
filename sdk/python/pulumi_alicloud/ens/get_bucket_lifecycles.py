@@ -51,7 +51,7 @@ class GetBucketLifecyclesResult:
     @pulumi.getter(name="bucketName")
     def bucket_name(self) -> _builtins.str:
         """
-        The name of the ENS bucket.
+        (String) The name of the ENS bucket.
         """
         return pulumi.get(self, "bucket_name")
 
@@ -67,7 +67,7 @@ class GetBucketLifecyclesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
+        (List) A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetBucketLifecyclesResult:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> Optional[_builtins.str]:
         """
-        The unique ID of the rule.
+        (String) The unique ID of the rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -88,7 +88,7 @@ class GetBucketLifecyclesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetBucketLifecyclesRuleResult']:
         """
-        A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+        A list of ENS Bucket Lifecycle rules.
         """
         return pulumi.get(self, "rules")
 

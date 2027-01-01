@@ -63,14 +63,14 @@ public final class GetGatewayEnhancedVpnGatewaysArgs extends com.pulumi.resource
     }
 
     /**
-     * The status of the resource
+     * The status of the resource. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the resource. Supported values:
      * 
      */
     public Optional<Output<String>> status() {
@@ -210,7 +210,7 @@ public final class GetGatewayEnhancedVpnGatewaysArgs extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the resource. Supported values:
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class GetGatewayEnhancedVpnGatewaysArgs extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the resource. Supported values:
          * 
          * @return builder
          * 

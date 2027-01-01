@@ -152,7 +152,7 @@ class _TransitRouteTableAggregationState:
         """
         Input properties used for looking up and filtering TransitRouteTableAggregation resources.
 
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] transit_route_table_aggregation_cidr: The destination CIDR block of the aggregate route.
                
                > **NOTE:**   The following CIDR blocks are not supported:
@@ -189,7 +189,7 @@ class _TransitRouteTableAggregationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -465,7 +465,7 @@ class TransitRouteTableAggregation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] transit_route_table_aggregation_cidr: The destination CIDR block of the aggregate route.
                
                > **NOTE:**   The following CIDR blocks are not supported:
@@ -520,7 +520,7 @@ class TransitRouteTableAggregation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

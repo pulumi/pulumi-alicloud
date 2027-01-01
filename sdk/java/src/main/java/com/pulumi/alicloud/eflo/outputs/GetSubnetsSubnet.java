@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetSubnetsSubnet {
     /**
-     * @return Network segment
+     * @return (String) Network segment
      * 
      */
     private String cidr;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return Modification time
+     * @return (String) Modification time
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String id;
     /**
-     * @return Error message
+     * @return (String) Error message
      * 
      */
     private String message;
@@ -41,7 +41,7 @@ public final class GetSubnetsSubnet {
      */
     private String resourceGroupId;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
      * 
      */
     private String status;
@@ -58,8 +58,8 @@ public final class GetSubnetsSubnet {
     /**
      * @return Eflo subnet usage type, optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     private String type;
@@ -76,35 +76,35 @@ public final class GetSubnetsSubnet {
 
     private GetSubnetsSubnet() {}
     /**
-     * @return Network segment
+     * @return (String) Network segment
      * 
      */
     public String cidr() {
         return this.cidr;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Modification time
+     * @return (String) Modification time
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Error message
+     * @return (String) Error message
      * 
      */
     public String message() {
@@ -118,7 +118,7 @@ public final class GetSubnetsSubnet {
         return this.resourceGroupId;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
      * 
      */
     public String status() {
@@ -141,8 +141,8 @@ public final class GetSubnetsSubnet {
     /**
      * @return Eflo subnet usage type, optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     public String type() {

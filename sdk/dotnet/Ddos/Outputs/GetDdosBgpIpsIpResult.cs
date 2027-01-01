@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class GetDdosBgpIpsIpResult
     {
         /// <summary>
-        /// The ID of the Ip. The value formats as `&lt;instance_id&gt;:&lt;ip&gt;`.
+        /// (String) The ID of the Ip. The value formats as `&lt;instance_id&gt;:&lt;ip&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The IP address.
+        /// (String) The IP address.
         /// </summary>
         public readonly string Ip;
         /// <summary>
-        /// The type of cloud asset to which the IP address belongs.
+        /// (String) The type of cloud asset to which the IP address belongs.
         /// </summary>
         public readonly string Product;
         /// <summary>
-        /// The current state of the IP address.
+        /// The current state of the IP address. Valid Value:
         /// </summary>
         public readonly string Status;
 

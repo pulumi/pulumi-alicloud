@@ -40,13 +40,20 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
+ * import com.pulumi.alicloud.ram.Role;
+ * import com.pulumi.alicloud.ram.RoleArgs;
+ * import com.pulumi.alicloud.ram.Policy;
+ * import com.pulumi.alicloud.ram.PolicyArgs;
+ * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+ * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
  * import com.pulumi.alicloud.oss.BucketInventory;
  * import com.pulumi.alicloud.oss.BucketInventoryArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationArgs;
+ * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationOssBucketDestinationArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketInventoryOptionalFieldsArgs;
- * import com.pulumi.alicloud.oss.inputs.BucketInventoryFilterArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketInventoryScheduleArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -55,20 +62,86 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
+ *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
+ *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+ * 
  *         var createBucket = new Bucket("createBucket", BucketArgs.builder()
  *             .storageClass("Standard")
  *             .build());
  * 
- *         var default_ = new BucketInventory("default", BucketInventoryArgs.builder()
+ *         var destinationBucket = new Bucket("destinationBucket", BucketArgs.builder()
+ *             .storageClass("Standard")
+ *             .build());
+ * 
+ *         var default_ = new Role("default", RoleArgs.builder()
+ *             .roleName(String.format("%s-inventory", name))
+ *             .description("The role that OSS assumes to export the inventory manifest.")
+ *             .force(true)
+ *             .assumeRolePolicyDocument("""
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+ *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+ *         }&#92;{@code "Service}&#92;{@code ": [
+ *           }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+ *         ]
+ *       }}{@code
+ *     }}{@code
+ *   ],
+ *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
+ *             """)
+ *             .build());
+ * 
+ *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+ *             .policyName(String.format("%s-inventory", name))
+ *             .force(true)
+ *             .policyDocument(Output.tuple(createBucket.id(), destinationBucket.id()).applyValue(values -> }{{@code
+ *                 var createBucketId = values.t1;
+ *                 var destinationBucketId = values.t2;
+ *                 return """
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *       }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:ListObjects}&#92;{@code ", }&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:AbortMultipartUpload}&#92;{@code "],
+ *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *       }&#92;{@code "Resource}&#92;{@code ": [
+ *         }&#92;{@code "acs:oss:*:*:%s}&#92;{@code ",
+ *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code ",
+ *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code "
+ *       ]
+ *     }}{@code
+ *   ],
+ *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
+ * ", createBucketId,createBucketId,destinationBucketId);
+ *             }}{@code ))
+ *             .build());
+ * 
+ *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+ *             .policyName(defaultPolicy.policyName())
+ *             .policyType(defaultPolicy.type())
+ *             .roleName(default_.roleName())
+ *             .build());
+ * 
+ *         var defaultBucketInventory = new BucketInventory("defaultBucketInventory", BucketInventoryArgs.builder()
  *             .destination(BucketInventoryDestinationArgs.builder()
+ *                 .ossBucketDestination(BucketInventoryDestinationOssBucketDestinationArgs.builder()
+ *                     .format("CSV")
+ *                     .accountId(current.id())
+ *                     .roleArn(defaultRolePolicyAttachment.roleName().applyValue(_roleName -> String.format("acs:ram::%s:role/%s", current.id(),_roleName)))
+ *                     .bucket(destinationBucket.id().applyValue(_id -> String.format("acs:oss:::%s", _id)))
+ *                     .prefix("inventory/")
+ *                     .build())
  *                 .build())
  *             .optionalFields(BucketInventoryOptionalFieldsArgs.builder()
  *                 .fields(                
@@ -77,22 +150,16 @@ import javax.annotation.Nullable;
  *                     "ETag")
  *                 .build())
  *             .bucket(createBucket.id())
- *             .filter(BucketInventoryFilterArgs.builder()
- *                 .prefix("Pics/")
- *                 .lowerSizeBound(256)
- *                 .upperSizeBound(999999)
- *                 .storageClass("Standard")
- *                 .build())
  *             .includedObjectVersions("Current")
  *             .schedule(BucketInventoryScheduleArgs.builder()
  *                 .frequency("Daily")
  *                 .build())
  *             .inventoryId("report01")
- *             .isEnabled(false)
+ *             .isEnabled(true)
  *             .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -124,14 +191,22 @@ public class BucketInventory extends com.pulumi.resources.CustomResource {
         return this.bucket;
     }
     /**
-     * Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * Holds the container that holds the location of the inventory results.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * 
+     * &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
      * 
      */
     @Export(name="destination", refs={BucketInventoryDestination.class}, tree="[0]")
     private Output</* @Nullable */ BucketInventoryDestination> destination;
 
     /**
-     * @return Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * @return Holds the container that holds the location of the inventory results.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * 
+     * &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
      * 
      */
     public Output<Optional<BucketInventoryDestination>> destination() {
@@ -152,28 +227,32 @@ public class BucketInventory extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.filter);
     }
     /**
-     * Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+     * Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
      * 
      */
     @Export(name="includedObjectVersions", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> includedObjectVersions;
 
     /**
-     * @return Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+     * @return Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
      * 
      */
     public Output<Optional<String>> includedObjectVersions() {
         return Codegen.optional(this.includedObjectVersions);
     }
     /**
-     * Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+     * Configuration container for incremental inventory.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
      * 
      */
     @Export(name="incrementalInventory", refs={BucketInventoryIncrementalInventory.class}, tree="[0]")
     private Output</* @Nullable */ BucketInventoryIncrementalInventory> incrementalInventory;
 
     /**
-     * @return Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+     * @return Configuration container for incremental inventory.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
      * 
      */
     public Output<Optional<BucketInventoryIncrementalInventory>> incrementalInventory() {
@@ -194,14 +273,14 @@ public class BucketInventory extends com.pulumi.resources.CustomResource {
         return this.inventoryId;
     }
     /**
-     * Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+     * Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
      * 
      */
     @Export(name="isEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> isEnabled;
 
     /**
-     * @return Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+     * @return Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
      * 
      */
     public Output<Optional<Boolean>> isEnabled() {

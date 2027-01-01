@@ -64,14 +64,14 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Job type.
+     * Job type. Valid values: `StartNow`, `StartLater`.
      * 
      */
     @Import(name="jobType", required=true)
     private Output<String> jobType;
 
     /**
-     * @return Job type.
+     * @return Job type. Valid values: `StartNow`, `StartLater`.
      * 
      */
     public Output<String> jobType() {
@@ -94,14 +94,14 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Resource type.
+     * Resource type. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     @Import(name="resourceType", required=true)
     private Output<String> resourceType;
 
     /**
-     * @return Resource type.
+     * @return Resource type. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     public Output<String> resourceType() {
@@ -109,14 +109,14 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -217,7 +217,7 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param jobType Job type.
+         * @param jobType Job type. Valid values: `StartNow`, `StartLater`.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param jobType Job type.
+         * @param jobType Job type. Valid values: `StartNow`, `StartLater`.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param resourceType Resource type.
+         * @param resourceType Resource type. Valid values: `PHYSICALCONNECTION`.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param resourceType Resource type.
+         * @param resourceType Resource type. Valid values: `PHYSICALCONNECTION`.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class EcFailoverTestJobArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
          * 
          * @return builder
          * 

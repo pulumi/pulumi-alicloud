@@ -120,7 +120,7 @@ class _EipInstanceAttachmentState:
         :param pulumi.Input[_builtins.bool] standby: Indicates whether the EIP is a backup EIP. Value:
                - true: Spare.
                - false: not standby.
-        :param pulumi.Input[_builtins.str] status: The status of the EIP.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the EIP.
         """
         if allocation_id is not None:
             pulumi.set(__self__, "allocation_id", allocation_id)
@@ -191,7 +191,7 @@ class _EipInstanceAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the EIP.
+        (String) The status of the EIP.
         """
         return pulumi.get(self, "status")
 
@@ -433,7 +433,7 @@ class EipInstanceAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] standby: Indicates whether the EIP is a backup EIP. Value:
                - true: Spare.
                - false: not standby.
-        :param pulumi.Input[_builtins.str] status: The status of the EIP.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the EIP.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -504,7 +504,7 @@ class EipInstanceAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the EIP.
+        (String) The status of the EIP.
         """
         return pulumi.get(self, "status")
 

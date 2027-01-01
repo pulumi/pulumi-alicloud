@@ -22,7 +22,7 @@ __all__ = [
 class PolicyNetRedirectPolicyArgsDict(TypedDict):
     custom_proxy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether to manually configure the transparent proxy.
+    Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
     """
     host_addr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -30,7 +30,7 @@ class PolicyNetRedirectPolicyArgsDict(TypedDict):
     """
     net_redirect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether to enable network redirection.
+    Whether to enable network redirection. Valid values: `on`, `off`.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -42,7 +42,7 @@ class PolicyNetRedirectPolicyArgsDict(TypedDict):
     """
     proxy_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Agent protocol type.
+    Agent protocol type. Valid values: `socks5`.
     """
     proxy_user_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -60,12 +60,12 @@ class PolicyNetRedirectPolicyArgs:
                  proxy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  proxy_user_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] custom_proxy: Whether to manually configure the transparent proxy.
+        :param pulumi.Input[_builtins.str] custom_proxy: Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
         :param pulumi.Input[_builtins.str] host_addr: The transparent proxy IP address. The format is IPv4 address.
-        :param pulumi.Input[_builtins.str] net_redirect: Whether to enable network redirection.
+        :param pulumi.Input[_builtins.str] net_redirect: Whether to enable network redirection. Valid values: `on`, `off`.
         :param pulumi.Input[_builtins.str] port: Transparent proxy port. The Port value range is 1\\~ 65535.
         :param pulumi.Input[_builtins.str] proxy_password: The proxy password. The length range is 1\\~ 256. Chinese characters and white space characters are not allowed.
-        :param pulumi.Input[_builtins.str] proxy_type: Agent protocol type.
+        :param pulumi.Input[_builtins.str] proxy_type: Agent protocol type. Valid values: `socks5`.
         :param pulumi.Input[_builtins.str] proxy_user_name: The proxy user name. The length range is 1\\~ 256. Chinese characters and white space characters are not allowed.
         """
         if custom_proxy is not None:
@@ -87,7 +87,7 @@ class PolicyNetRedirectPolicyArgs:
     @pulumi.getter(name="customProxy")
     def custom_proxy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to manually configure the transparent proxy.
+        Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "custom_proxy")
 
@@ -111,7 +111,7 @@ class PolicyNetRedirectPolicyArgs:
     @pulumi.getter(name="netRedirect")
     def net_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to enable network redirection.
+        Whether to enable network redirection. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "net_redirect")
 
@@ -147,7 +147,7 @@ class PolicyNetRedirectPolicyArgs:
     @pulumi.getter(name="proxyType")
     def proxy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Agent protocol type.
+        Agent protocol type. Valid values: `socks5`.
         """
         return pulumi.get(self, "proxy_type")
 

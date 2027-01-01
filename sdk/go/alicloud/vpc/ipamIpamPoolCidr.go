@@ -91,7 +91,7 @@ type IpamIpamPoolCidr struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	NetmaskLength pulumi.IntPtrOutput `pulumi:"netmaskLength"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -136,7 +136,7 @@ type ipamIpamPoolCidrState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	NetmaskLength *int `pulumi:"netmaskLength"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -149,7 +149,7 @@ type IpamIpamPoolCidrState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	NetmaskLength pulumi.IntPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -290,7 +290,7 @@ func (o IpamIpamPoolCidrOutput) NetmaskLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpamIpamPoolCidr) pulumi.IntPtrOutput { return v.NetmaskLength }).(pulumi.IntPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o IpamIpamPoolCidrOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPoolCidr) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

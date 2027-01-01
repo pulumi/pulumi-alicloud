@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetRegionRouteEntriesEntryResult
     {
         /// <summary>
-        /// The destination CIDR block of the route entry.
+        /// (String) The destination CIDR block of the route entry.
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// ID of the next hop.
+        /// (String) ID of the next hop.
         /// </summary>
         public readonly string NextHopId;
         /// <summary>
-        /// ID of the region where the next hop is located.
+        /// (String) ID of the region where the next hop is located.
         /// </summary>
         public readonly string NextHopRegionId;
         /// <summary>
-        /// Type of the next hop.
+        /// (String) Type of the next hop.
         /// </summary>
         public readonly string NextHopType;
         /// <summary>
-        /// Type of the route entry.
+        /// (String) Type of the route entry.
         /// </summary>
         public readonly string Type;
 

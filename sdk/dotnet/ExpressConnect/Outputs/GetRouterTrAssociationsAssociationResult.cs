@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetRouterTrAssociationsAssociationResult
     {
         /// <summary>
-        /// The prefix-based routing mode.
+        /// (List) The prefix-based routing mode.
         /// </summary>
         public readonly ImmutableArray<string> AllowedPrefixes;
         /// <summary>
-        /// The prefix-based routing mode.
+        /// (String) The prefix-based routing mode.
         /// </summary>
         public readonly string AllowedPrefixesMode;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string AssociationId;
         /// <summary>
-        /// The type of the associated resource.
+        /// (String) The type of the associated resource.
         /// </summary>
         public readonly string AssociationNodeType;
         /// <summary>
@@ -34,19 +34,23 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The time when the association was created.
+        /// (String) The time when the association was created.
         /// </summary>
         public readonly string CreateTime;
+        /// <summary>
+        /// (String, Available since v2.4.0) The description of the association resource.
+        /// </summary>
+        public readonly string Description;
         /// <summary>
         /// The ID of the Express Connect Router instance.
         /// </summary>
         public readonly string EcrId;
         /// <summary>
-        /// The ID of the Tr Association.
+        /// (String) The ID of the Tr Association.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the association was modified.
+        /// (String) The time when the association was modified.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
@@ -58,7 +62,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string TransitRouterId;
         /// <summary>
-        /// The ID of the Alibaba Cloud account that owns the TR.
+        /// (String) The ID of the Alibaba Cloud account that owns the TR.
         /// </summary>
         public readonly string TransitRouterOwnerId;
 
@@ -75,6 +79,8 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
             string cenId,
 
             string createTime,
+
+            string description,
 
             string ecrId,
 
@@ -94,6 +100,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
             AssociationNodeType = associationNodeType;
             CenId = cenId;
             CreateTime = createTime;
+            Description = description;
             EcrId = ecrId;
             Id = id;
             ModifyTime = modifyTime;

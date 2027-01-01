@@ -56,12 +56,12 @@ export interface GetTopicsResult {
     readonly id: string;
     readonly namePrefix?: string;
     /**
-     * A list of topic names.
+     * (List) A list of topic names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of topics. Each element contains the following attributes:
+     * A list of topics.
      */
     readonly topics: outputs.mns.GetTopicsTopic[];
 }

@@ -78,14 +78,14 @@ public final class VscMountPointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+     * (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
      * 
      */
     @Import(name="mountPointId")
     private @Nullable Output<String> mountPointId;
 
     /**
-     * @return VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+     * @return (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
      * 
      */
     public Optional<Output<String>> mountPointId() {
@@ -215,7 +215,7 @@ public final class VscMountPointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param mountPointId VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+         * @param mountPointId (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class VscMountPointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param mountPointId VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+         * @param mountPointId (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
          * 
          * @return builder
          * 

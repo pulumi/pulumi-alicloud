@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
         public Input<Inputs.JobStatusFailureArgs>? Failure { get; set; }
 
         /// <summary>
-        /// Job Run Health Score
+        /// (Int) Job Run Health Score
         /// </summary>
         [Input("healthScore")]
         public Input<int>? HealthScore { get; set; }
 
         /// <summary>
-        /// Risk level, which indicates the risk level of the operation status of the job.
+        /// (String) Risk level, which indicates the risk level of the operation status of the job.
         /// </summary>
         [Input("riskLevel")]
         public Input<string>? RiskLevel { get; set; }

@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetPatchBaselinesBaselineResult
     {
         /// <summary>
-        /// Accept the rules.
+        /// (String) Accept the rules.
         /// </summary>
         public readonly string ApprovalRules;
         /// <summary>
-        /// The create time of patch baselines.
+        /// (String) The create time of patch baselines.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The user who created the patch baselines.
+        /// (String) The user who created the patch baselines.
         /// </summary>
         public readonly string CreatedBy;
         /// <summary>
-        /// Patches baseline description information.
+        /// (String) Patches baseline description information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Patch Baseline. Its value is same as `PatchBaselineName`.
+        /// (String) The ID of the Patch Baseline. Its value is same as `PatchBaselineName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether it is the default patch baseline.
+        /// (Bool) Whether it is the default patch baseline.
         /// </summary>
         public readonly bool IsDefault;
         /// <summary>
-        /// Operating system type.
+        /// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
         /// </summary>
         public readonly string OperationSystem;
         /// <summary>
-        /// Patch baseline ID.
+        /// (String) Patch baseline ID.
         /// </summary>
         public readonly string PatchBaselineId;
         /// <summary>
-        /// The name of the patch baseline.
+        /// (String) The name of the patch baseline.
         /// </summary>
         public readonly string PatchBaselineName;
         /// <summary>
-        /// Patch baseline sharing type.
+        /// Patch baseline sharing type. Valid values: `Private`, `Public`.
         /// </summary>
         public readonly string ShareType;
         /// <summary>
-        /// The user who updated the patch baselines.
+        /// (String) The user who updated the patch baselines.
         /// </summary>
         public readonly string UpdatedBy;
         /// <summary>
-        /// The update time of patch baselines.
+        /// (String) The update time of patch baselines.
         /// </summary>
         public readonly string UpdatedDate;
 

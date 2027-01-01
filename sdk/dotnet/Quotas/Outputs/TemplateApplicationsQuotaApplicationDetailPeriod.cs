@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class TemplateApplicationsQuotaApplicationDetailPeriod
     {
         /// <summary>
-        /// Quota calculation cycle unit.
+        /// (String) Quota calculation cycle unit.
         /// </summary>
         public readonly string? PeriodUnit;
         /// <summary>
-        /// The quota calculation period value.
+        /// (Int) The quota calculation period value.
         /// </summary>
         public readonly int? PeriodValue;
 

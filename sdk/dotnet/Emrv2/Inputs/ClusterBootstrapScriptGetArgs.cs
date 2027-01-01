@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
     public sealed class ClusterBootstrapScriptGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+        /// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
         /// </summary>
         [Input("executionFailStrategy", required: true)]
         public Input<string> ExecutionFailStrategy { get; set; } = null!;
 
         /// <summary>
-        /// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+        /// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
         /// </summary>
         [Input("executionMoment", required: true)]
         public Input<string> ExecutionMoment { get; set; } = null!;

@@ -16,14 +16,14 @@ public final class AliasState extends com.pulumi.resources.ResourceArgs {
     public static final AliasState Empty = new AliasState();
 
     /**
-     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      * 
      */
     @Import(name="aliasName")
     private @Nullable Output<String> aliasName;
 
     /**
-     * @return The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * @return The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      * 
      */
     public Optional<Output<String>> aliasName() {
@@ -83,7 +83,7 @@ public final class AliasState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aliasName The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+         * @param aliasName The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class AliasState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aliasName The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+         * @param aliasName The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
          * 
          * @return builder
          * 

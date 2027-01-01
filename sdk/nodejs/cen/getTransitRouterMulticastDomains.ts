@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -60,7 +60,7 @@ export interface GetTransitRouterMulticastDomainsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the multicast domain. Valid Value: `Active`.
+     * The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
      */
     status?: string;
     /**
@@ -78,7 +78,7 @@ export interface GetTransitRouterMulticastDomainsArgs {
  */
 export interface GetTransitRouterMulticastDomainsResult {
     /**
-     * A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+     * A list of Cen Transit Router Multicast Domains.
      */
     readonly domains: outputs.cen.GetTransitRouterMulticastDomainsDomain[];
     /**
@@ -88,27 +88,27 @@ export interface GetTransitRouterMulticastDomainsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Transit Router Multicast Domain names.
+     * (List) A list of Transit Router Multicast Domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the Transit Router Multicast Domain.
+     * (String) The status of the Transit Router Multicast Domain.
      */
     readonly status?: string;
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      */
     readonly transitRouterId: string;
     /**
-     * The ID of the Transit Router Multicast Domain.
+     * (String) The ID of the Transit Router Multicast Domain.
      */
     readonly transitRouterMulticastDomainId?: string;
 }
 /**
  * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -159,7 +159,7 @@ export interface GetTransitRouterMulticastDomainsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the multicast domain. Valid Value: `Active`.
+     * The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

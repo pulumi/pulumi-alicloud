@@ -27,7 +27,7 @@ class GetVpcEndpointServiceUsersResult:
     """
     A collection of values returned by getVpcEndpointServiceUsers.
     """
-    def __init__(__self__, id=None, ids=None, output_file=None, service_id=None, user_id=None, users=None):
+    def __init__(__self__, id=None, ids=None, output_file=None, service_id=None, user_arn=None, user_id=None, user_list_type=None, users=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -40,9 +40,15 @@ class GetVpcEndpointServiceUsersResult:
         if service_id and not isinstance(service_id, str):
             raise TypeError("Expected argument 'service_id' to be a str")
         pulumi.set(__self__, "service_id", service_id)
+        if user_arn and not isinstance(user_arn, str):
+            raise TypeError("Expected argument 'user_arn' to be a str")
+        pulumi.set(__self__, "user_arn", user_arn)
         if user_id and not isinstance(user_id, str):
             raise TypeError("Expected argument 'user_id' to be a str")
         pulumi.set(__self__, "user_id", user_id)
+        if user_list_type and not isinstance(user_list_type, str):
+            raise TypeError("Expected argument 'user_list_type' to be a str")
+        pulumi.set(__self__, "user_list_type", user_list_type)
         if users and not isinstance(users, list):
             raise TypeError("Expected argument 'users' to be a list")
         pulumi.set(__self__, "users", users)
@@ -59,7 +65,7 @@ class GetVpcEndpointServiceUsersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Endpoint Service User IDs.
+        (List) A list of Vpc Endpoint Service User IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -74,18 +80,31 @@ class GetVpcEndpointServiceUsersResult:
         return pulumi.get(self, "service_id")
 
     @_builtins.property
+    @pulumi.getter(name="userArn")
+    def user_arn(self) -> Optional[_builtins.str]:
+        """
+        (String) The whitelist entry in the format of ARN. Entries added by `user_id` are projected to their account-level ARN `acs:ram:*:<user_id>:*`.
+        """
+        return pulumi.get(self, "user_arn")
+
+    @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.str]:
         """
-        The Id of Ram User.
+        (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
         """
         return pulumi.get(self, "user_id")
+
+    @_builtins.property
+    @pulumi.getter(name="userListType")
+    def user_list_type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "user_list_type")
 
     @_builtins.property
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetVpcEndpointServiceUsersUserResult']:
         """
-        A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+        A list of Privatelink Vpc Endpoint Service Users.
         """
         return pulumi.get(self, "users")
 
@@ -100,13 +119,17 @@ class AwaitableGetVpcEndpointServiceUsersResult(GetVpcEndpointServiceUsersResult
             ids=self.ids,
             output_file=self.output_file,
             service_id=self.service_id,
+            user_arn=self.user_arn,
             user_id=self.user_id,
+            user_list_type=self.user_list_type,
             users=self.users)
 
 
 def get_vpc_endpoint_service_users(output_file: Optional[_builtins.str] = None,
                                    service_id: Optional[_builtins.str] = None,
+                                   user_arn: Optional[_builtins.str] = None,
                                    user_id: Optional[_builtins.str] = None,
+                                   user_list_type: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVpcEndpointServiceUsersResult:
     """
     This data source provides the Privatelink Vpc Endpoint Service Users of the current Alibaba Cloud user.
@@ -121,19 +144,51 @@ def get_vpc_endpoint_service_users(output_file: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    example = alicloud.privatelink.get_vpc_endpoint_service_users(service_id="epsrv-gw81c6vxxxxxx")
+    current = alicloud.get_account()
+    example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
+        service_description="tf-example-privatelink-users",
+        connect_bandwidth=103,
+        auto_accept_connection=False)
+    example_vpc_endpoint_service_user = alicloud.privatelink.VpcEndpointServiceUser("example",
+        service_id=example_vpc_endpoint_service.id,
+        user_arn=f"acs:ram:*:{current.id}:*")
+    example = alicloud.privatelink.get_vpc_endpoint_service_users_output(service_id=example_vpc_endpoint_service.id,
+        user_id=example_vpc_endpoint_service_user.user_id)
     pulumi.export("firstPrivatelinkVpcEndpointServiceUserId", example.users[0].id)
+    ```
+
+    List only the ARN-form whitelist entries of the endpoint service:
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
+        service_description="tf-example-privatelink-user-arns",
+        connect_bandwidth=103,
+        auto_accept_connection=False)
+    example_vpc_endpoint_service_user = alicloud.privatelink.VpcEndpointServiceUser("example",
+        service_id=example_vpc_endpoint_service.id,
+        user_arn="*")
+    example = alicloud.privatelink.get_vpc_endpoint_service_users_output(service_id=example_vpc_endpoint_service.id,
+        user_arn=example_vpc_endpoint_service_user.user_arn,
+        user_list_type="UserARNs")
+    pulumi.export("firstPrivatelinkVpcEndpointServiceUserArn", example.users[0].user_arn)
     ```
 
 
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str service_id: The Id of Vpc Endpoint Service.
+    :param _builtins.str user_arn: The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
     :param _builtins.str user_id: The Id of Ram User.
+    :param _builtins.str user_list_type: The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `user_id`.
     """
     __args__ = dict()
     __args__['outputFile'] = output_file
     __args__['serviceId'] = service_id
+    __args__['userArn'] = user_arn
     __args__['userId'] = user_id
+    __args__['userListType'] = user_list_type
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('alicloud:privatelink/getVpcEndpointServiceUsers:getVpcEndpointServiceUsers', __args__, opts=opts, typ=GetVpcEndpointServiceUsersResult).value
 
@@ -142,11 +197,15 @@ def get_vpc_endpoint_service_users(output_file: Optional[_builtins.str] = None,
         ids=pulumi.get(__ret__, 'ids'),
         output_file=pulumi.get(__ret__, 'output_file'),
         service_id=pulumi.get(__ret__, 'service_id'),
+        user_arn=pulumi.get(__ret__, 'user_arn'),
         user_id=pulumi.get(__ret__, 'user_id'),
+        user_list_type=pulumi.get(__ret__, 'user_list_type'),
         users=pulumi.get(__ret__, 'users'))
 def get_vpc_endpoint_service_users_output(output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                           service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          user_arn: pulumi.Input[Optional[_builtins.str]] = None,
                                           user_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          user_list_type: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcEndpointServiceUsersResult]:
     """
     This data source provides the Privatelink Vpc Endpoint Service Users of the current Alibaba Cloud user.
@@ -161,19 +220,51 @@ def get_vpc_endpoint_service_users_output(output_file: pulumi.Input[Optional[_bu
     import pulumi
     import pulumi_alicloud as alicloud
 
-    example = alicloud.privatelink.get_vpc_endpoint_service_users(service_id="epsrv-gw81c6vxxxxxx")
+    current = alicloud.get_account()
+    example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
+        service_description="tf-example-privatelink-users",
+        connect_bandwidth=103,
+        auto_accept_connection=False)
+    example_vpc_endpoint_service_user = alicloud.privatelink.VpcEndpointServiceUser("example",
+        service_id=example_vpc_endpoint_service.id,
+        user_arn=f"acs:ram:*:{current.id}:*")
+    example = alicloud.privatelink.get_vpc_endpoint_service_users_output(service_id=example_vpc_endpoint_service.id,
+        user_id=example_vpc_endpoint_service_user.user_id)
     pulumi.export("firstPrivatelinkVpcEndpointServiceUserId", example.users[0].id)
+    ```
+
+    List only the ARN-form whitelist entries of the endpoint service:
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
+        service_description="tf-example-privatelink-user-arns",
+        connect_bandwidth=103,
+        auto_accept_connection=False)
+    example_vpc_endpoint_service_user = alicloud.privatelink.VpcEndpointServiceUser("example",
+        service_id=example_vpc_endpoint_service.id,
+        user_arn="*")
+    example = alicloud.privatelink.get_vpc_endpoint_service_users_output(service_id=example_vpc_endpoint_service.id,
+        user_arn=example_vpc_endpoint_service_user.user_arn,
+        user_list_type="UserARNs")
+    pulumi.export("firstPrivatelinkVpcEndpointServiceUserArn", example.users[0].user_arn)
     ```
 
 
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str service_id: The Id of Vpc Endpoint Service.
+    :param _builtins.str user_arn: The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
     :param _builtins.str user_id: The Id of Ram User.
+    :param _builtins.str user_list_type: The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `user_id`.
     """
     __args__ = dict()
     __args__['outputFile'] = output_file
     __args__['serviceId'] = service_id
+    __args__['userArn'] = user_arn
     __args__['userId'] = user_id
+    __args__['userListType'] = user_list_type
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('alicloud:privatelink/getVpcEndpointServiceUsers:getVpcEndpointServiceUsers', __args__, opts=opts, typ=GetVpcEndpointServiceUsersResult)
     return __ret__.apply(lambda __response__: GetVpcEndpointServiceUsersResult(
@@ -181,5 +272,7 @@ def get_vpc_endpoint_service_users_output(output_file: pulumi.Input[Optional[_bu
         ids=pulumi.get(__response__, 'ids'),
         output_file=pulumi.get(__response__, 'output_file'),
         service_id=pulumi.get(__response__, 'service_id'),
+        user_arn=pulumi.get(__response__, 'user_arn'),
         user_id=pulumi.get(__response__, 'user_id'),
+        user_list_type=pulumi.get(__response__, 'user_list_type'),
         users=pulumi.get(__response__, 'users')))

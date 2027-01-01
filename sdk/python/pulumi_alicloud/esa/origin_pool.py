@@ -101,7 +101,7 @@ class _OriginPoolState:
         Input properties used for looking up and filtering OriginPool resources.
 
         :param pulumi.Input[_builtins.bool] enabled: Whether the source address pool is enabled:
-        :param pulumi.Input[_builtins.str] origin_pool_id: OriginPool Id
+        :param pulumi.Input[_builtins.str] origin_pool_id: (String) OriginPool Id
         :param pulumi.Input[_builtins.str] origin_pool_name: The source address pool name.
         :param pulumi.Input[Sequence[pulumi.Input['OriginPoolOriginArgs']]] origins: The Source station information added to the source address pool. Multiple Source stations use arrays to transfer values. See `origins` below.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
@@ -133,7 +133,7 @@ class _OriginPoolState:
     @pulumi.getter(name="originPoolId")
     def origin_pool_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OriginPool Id
+        (String) OriginPool Id
         """
         return pulumi.get(self, "origin_pool_id")
 
@@ -436,7 +436,7 @@ class OriginPool(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enabled: Whether the source address pool is enabled:
-        :param pulumi.Input[_builtins.str] origin_pool_id: OriginPool Id
+        :param pulumi.Input[_builtins.str] origin_pool_id: (String) OriginPool Id
         :param pulumi.Input[_builtins.str] origin_pool_name: The source address pool name.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OriginPoolOriginArgs', 'OriginPoolOriginArgsDict', 'outputs.OriginPoolOrigin']]]] origins: The Source station information added to the source address pool. Multiple Source stations use arrays to transfer values. See `origins` below.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
@@ -480,7 +480,7 @@ class OriginPool(pulumi.CustomResource):
     @pulumi.getter(name="originPoolId")
     def origin_pool_id(self) -> pulumi.Output[_builtins.str]:
         """
-        OriginPool Id
+        (String) OriginPool Id
         """
         return pulumi.get(self, "origin_pool_id")
 

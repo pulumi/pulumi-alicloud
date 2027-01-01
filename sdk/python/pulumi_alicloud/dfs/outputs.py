@@ -50,8 +50,8 @@ class VscMountPointInstance(dict):
                  status: Optional[_builtins.str] = None,
                  vscs: Optional[Sequence['outputs.VscMountPointInstanceVsc']] = None):
         """
-        :param _builtins.str instance_id: The ID of the ECS instance to which the HDFS file system is mounted.
-        :param _builtins.str status: The status of the ECS instance on which the HDFS file system is mounted.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance to which the HDFS file system is mounted.
+        :param _builtins.str status: (String) The status of the ECS instance on which the HDFS file system is mounted.
         :param Sequence['VscMountPointInstanceVscArgs'] vscs: The VSC list of mounted HDFS file systems.
         """
         if instance_id is not None:
@@ -65,7 +65,7 @@ class VscMountPointInstance(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the ECS instance to which the HDFS file system is mounted.
+        (String) The ID of the ECS instance to which the HDFS file system is mounted.
         """
         return pulumi.get(self, "instance_id")
 
@@ -73,7 +73,7 @@ class VscMountPointInstance(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the ECS instance on which the HDFS file system is mounted.
+        (String) The status of the ECS instance on which the HDFS file system is mounted.
         """
         return pulumi.get(self, "status")
 
@@ -114,9 +114,9 @@ class VscMountPointInstanceVsc(dict):
                  vsc_status: Optional[_builtins.str] = None,
                  vsc_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str vsc_id: VSC Channel primary key representation, used to retrieve the specified VSC Channel.
-        :param _builtins.str vsc_status: VSC Mount status.
-        :param _builtins.str vsc_type: The VSC type.
+        :param _builtins.str vsc_id: (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+        :param _builtins.str vsc_status: (String) VSC Mount status.
+        :param _builtins.str vsc_type: (String) The VSC type.
         """
         if vsc_id is not None:
             pulumi.set(__self__, "vsc_id", vsc_id)
@@ -129,7 +129,7 @@ class VscMountPointInstanceVsc(dict):
     @pulumi.getter(name="vscId")
     def vsc_id(self) -> Optional[_builtins.str]:
         """
-        VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+        (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
         """
         return pulumi.get(self, "vsc_id")
 
@@ -137,7 +137,7 @@ class VscMountPointInstanceVsc(dict):
     @pulumi.getter(name="vscStatus")
     def vsc_status(self) -> Optional[_builtins.str]:
         """
-        VSC Mount status.
+        (String) VSC Mount status.
         """
         return pulumi.get(self, "vsc_status")
 
@@ -145,7 +145,7 @@ class VscMountPointInstanceVsc(dict):
     @pulumi.getter(name="vscType")
     def vsc_type(self) -> Optional[_builtins.str]:
         """
-        The VSC type.
+        (String) The VSC type.
         """
         return pulumi.get(self, "vsc_type")
 
@@ -162,14 +162,14 @@ class GetAccessGroupsGroupResult(dict):
                  network_type: _builtins.str,
                  rule_count: _builtins.int):
         """
-        :param _builtins.str access_group_id: The length of `description` does not exceed 100 bytes.
-        :param _builtins.str access_group_name: The Name of Access Group. The length Of `access_group_name` does not exceed 100 bytes.
-        :param _builtins.str create_time: The CreateTime of Access Group.
-        :param _builtins.str description: The Description of Access Group. The length Of `description` does not exceed 100 bytes.
-        :param _builtins.str id: The ID of the Access Group.
-        :param _builtins.int mount_point_count: The Number of attached mountpoint.
-        :param _builtins.str network_type: The NetworkType of Access Group. Valid values: `VPC`.
-        :param _builtins.int rule_count: The Number of access rule.
+        :param _builtins.str access_group_id: (String) The length of `description` does not exceed 100 bytes.
+        :param _builtins.str access_group_name: (String) The Name of Access Group. The length Of `access_group_name` does not exceed 100 bytes.
+        :param _builtins.str create_time: (String) The CreateTime of Access Group.
+        :param _builtins.str description: (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+        :param _builtins.str id: (String) The ID of the Access Group.
+        :param _builtins.int mount_point_count: (Int) The Number of attached mountpoint.
+        :param _builtins.str network_type: (String) The NetworkType of Access Group. Valid values: `VPC`.
+        :param _builtins.int rule_count: (Int) The Number of access rule.
         """
         pulumi.set(__self__, "access_group_id", access_group_id)
         pulumi.set(__self__, "access_group_name", access_group_name)
@@ -184,7 +184,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="accessGroupId")
     def access_group_id(self) -> _builtins.str:
         """
-        The length of `description` does not exceed 100 bytes.
+        (String) The length of `description` does not exceed 100 bytes.
         """
         return pulumi.get(self, "access_group_id")
 
@@ -192,7 +192,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="accessGroupName")
     def access_group_name(self) -> _builtins.str:
         """
-        The Name of Access Group. The length Of `access_group_name` does not exceed 100 bytes.
+        (String) The Name of Access Group. The length Of `access_group_name` does not exceed 100 bytes.
         """
         return pulumi.get(self, "access_group_name")
 
@@ -200,7 +200,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of Access Group.
+        (String) The CreateTime of Access Group.
         """
         return pulumi.get(self, "create_time")
 
@@ -208,7 +208,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+        (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
         """
         return pulumi.get(self, "description")
 
@@ -216,7 +216,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Access Group.
+        (String) The ID of the Access Group.
         """
         return pulumi.get(self, "id")
 
@@ -224,7 +224,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="mountPointCount")
     def mount_point_count(self) -> _builtins.int:
         """
-        The Number of attached mountpoint.
+        (Int) The Number of attached mountpoint.
         """
         return pulumi.get(self, "mount_point_count")
 
@@ -232,7 +232,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The NetworkType of Access Group. Valid values: `VPC`.
+        (String) The NetworkType of Access Group. Valid values: `VPC`.
         """
         return pulumi.get(self, "network_type")
 
@@ -240,7 +240,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="ruleCount")
     def rule_count(self) -> _builtins.int:
         """
-        The Number of access rule.
+        (Int) The Number of access rule.
         """
         return pulumi.get(self, "rule_count")
 
@@ -258,13 +258,13 @@ class GetAccessRulesRuleResult(dict):
                  rw_access_type: _builtins.str):
         """
         :param _builtins.str access_group_id: The resource ID of the Access Group.
-        :param _builtins.str access_rule_id: The ID of the Access Rule.
-        :param _builtins.str create_time: The created time of the Access Rule.
-        :param _builtins.str description: The description of the Access Rule.
-        :param _builtins.str id: The resource ID of Access Rule.
-        :param _builtins.str network_segment: The NetworkSegment of the Access Rule.
-        :param _builtins.int priority: The priority of the Access Rule.
-        :param _builtins.str rw_access_type: RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+        :param _builtins.str access_rule_id: (String) The ID of the Access Rule.
+        :param _builtins.str create_time: (String) The created time of the Access Rule.
+        :param _builtins.str description: (String) The description of the Access Rule.
+        :param _builtins.str id: (String) The resource ID of Access Rule.
+        :param _builtins.str network_segment: (String) The NetworkSegment of the Access Rule.
+        :param _builtins.int priority: (Int) The priority of the Access Rule.
+        :param _builtins.str rw_access_type: (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
         """
         pulumi.set(__self__, "access_group_id", access_group_id)
         pulumi.set(__self__, "access_rule_id", access_rule_id)
@@ -287,7 +287,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter(name="accessRuleId")
     def access_rule_id(self) -> _builtins.str:
         """
-        The ID of the Access Rule.
+        (String) The ID of the Access Rule.
         """
         return pulumi.get(self, "access_rule_id")
 
@@ -295,7 +295,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The created time of the Access Rule.
+        (String) The created time of the Access Rule.
         """
         return pulumi.get(self, "create_time")
 
@@ -303,7 +303,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Access Rule.
+        (String) The description of the Access Rule.
         """
         return pulumi.get(self, "description")
 
@@ -311,7 +311,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID of Access Rule.
+        (String) The resource ID of Access Rule.
         """
         return pulumi.get(self, "id")
 
@@ -319,7 +319,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter(name="networkSegment")
     def network_segment(self) -> _builtins.str:
         """
-        The NetworkSegment of the Access Rule.
+        (String) The NetworkSegment of the Access Rule.
         """
         return pulumi.get(self, "network_segment")
 
@@ -327,7 +327,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the Access Rule.
+        (Int) The priority of the Access Rule.
         """
         return pulumi.get(self, "priority")
 
@@ -335,7 +335,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> _builtins.str:
         """
-        RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+        (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
         """
         return pulumi.get(self, "rw_access_type")
 
@@ -360,22 +360,22 @@ class GetFileSystemsSystemResult(dict):
                  used_space_size: _builtins.float,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the File system.
-        :param _builtins.str description: The description of the File system.
-        :param _builtins.str file_system_id: The ID of the File System.
-        :param _builtins.str file_system_name: The name of the File system.
-        :param _builtins.str id: The ID of the File System.
-        :param _builtins.int mount_point_count: The number of Mount points.
-        :param _builtins.int number_of_directories: The number of directories.
-        :param _builtins.int number_of_files: The number of files.
-        :param _builtins.str protocol_type: The protocol type. Valid values: `HDFS`.
-        :param _builtins.int provisioned_throughput_in_mi_bps: The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
-        :param _builtins.int space_capacity: The capacity budget of the File system.
-        :param _builtins.str storage_package_id: Storage package Id.
-        :param _builtins.str storage_type: The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
-        :param _builtins.str throughput_mode: The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
-        :param _builtins.float used_space_size: The used space of the File system.
-        :param _builtins.str zone_id: The zone ID of the File system.
+        :param _builtins.str create_time: (String) The creation time of the File system.
+        :param _builtins.str description: (String) The description of the File system.
+        :param _builtins.str file_system_id: (String) The ID of the File System.
+        :param _builtins.str file_system_name: (String) The name of the File system.
+        :param _builtins.str id: (String) The ID of the File System.
+        :param _builtins.int mount_point_count: (Int) The number of Mount points.
+        :param _builtins.int number_of_directories: (Int) The number of directories.
+        :param _builtins.int number_of_files: (Int) The number of files.
+        :param _builtins.str protocol_type: (String) The protocol type. Valid values: `HDFS`.
+        :param _builtins.int provisioned_throughput_in_mi_bps: (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+        :param _builtins.int space_capacity: (Int) The capacity budget of the File system.
+        :param _builtins.str storage_package_id: (String) Storage package Id.
+        :param _builtins.str storage_type: (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+        :param _builtins.str throughput_mode: (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+        :param _builtins.float used_space_size: (Float) The used space of the File system.
+        :param _builtins.str zone_id: (String) The zone ID of the File system.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -398,7 +398,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the File system.
+        (String) The creation time of the File system.
         """
         return pulumi.get(self, "create_time")
 
@@ -406,7 +406,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the File system.
+        (String) The description of the File system.
         """
         return pulumi.get(self, "description")
 
@@ -414,7 +414,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
         """
-        The ID of the File System.
+        (String) The ID of the File System.
         """
         return pulumi.get(self, "file_system_id")
 
@@ -422,7 +422,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="fileSystemName")
     def file_system_name(self) -> _builtins.str:
         """
-        The name of the File system.
+        (String) The name of the File system.
         """
         return pulumi.get(self, "file_system_name")
 
@@ -430,7 +430,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the File System.
+        (String) The ID of the File System.
         """
         return pulumi.get(self, "id")
 
@@ -438,7 +438,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="mountPointCount")
     def mount_point_count(self) -> _builtins.int:
         """
-        The number of Mount points.
+        (Int) The number of Mount points.
         """
         return pulumi.get(self, "mount_point_count")
 
@@ -446,7 +446,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="numberOfDirectories")
     def number_of_directories(self) -> _builtins.int:
         """
-        The number of directories.
+        (Int) The number of directories.
         """
         return pulumi.get(self, "number_of_directories")
 
@@ -454,7 +454,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="numberOfFiles")
     def number_of_files(self) -> _builtins.int:
         """
-        The number of files.
+        (Int) The number of files.
         """
         return pulumi.get(self, "number_of_files")
 
@@ -462,7 +462,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> _builtins.str:
         """
-        The protocol type. Valid values: `HDFS`.
+        (String) The protocol type. Valid values: `HDFS`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -470,7 +470,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="provisionedThroughputInMiBps")
     def provisioned_throughput_in_mi_bps(self) -> _builtins.int:
         """
-        The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+        (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
         """
         return pulumi.get(self, "provisioned_throughput_in_mi_bps")
 
@@ -478,7 +478,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="spaceCapacity")
     def space_capacity(self) -> _builtins.int:
         """
-        The capacity budget of the File system.
+        (Int) The capacity budget of the File system.
         """
         return pulumi.get(self, "space_capacity")
 
@@ -486,7 +486,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="storagePackageId")
     def storage_package_id(self) -> _builtins.str:
         """
-        Storage package Id.
+        (String) Storage package Id.
         """
         return pulumi.get(self, "storage_package_id")
 
@@ -494,7 +494,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+        (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -502,7 +502,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="throughputMode")
     def throughput_mode(self) -> _builtins.str:
         """
-        The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+        (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
         """
         return pulumi.get(self, "throughput_mode")
 
@@ -510,7 +510,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="usedSpaceSize")
     def used_space_size(self) -> _builtins.float:
         """
-        The used space of the File system.
+        (Float) The used space of the File system.
         """
         return pulumi.get(self, "used_space_size")
 
@@ -518,7 +518,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the File system.
+        (String) The zone ID of the File system.
         """
         return pulumi.get(self, "zone_id")
 
@@ -538,17 +538,17 @@ class GetMountPointsPointResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str access_group_id: The ID of the Access Group.
-        :param _builtins.str create_time: The created time of the Mount Point.
-        :param _builtins.str description: The description of the Mount Point.
+        :param _builtins.str access_group_id: (String) The ID of the Access Group.
+        :param _builtins.str create_time: (String) The created time of the Mount Point.
+        :param _builtins.str description: (String) The description of the Mount Point.
         :param _builtins.str file_system_id: The ID of the File System.
-        :param _builtins.str id: The ID of the Mount Point.
-        :param _builtins.str mount_point_domain: The domain name of the Mount Point.
-        :param _builtins.str mount_point_id: The ID of the Mount Point.
-        :param _builtins.str network_type: The network type of the Mount Point. Valid values: `VPC`.
+        :param _builtins.str id: (String) The ID of the Mount Point.
+        :param _builtins.str mount_point_domain: (String) The domain name of the Mount Point.
+        :param _builtins.str mount_point_id: (String) The ID of the Mount Point.
+        :param _builtins.str network_type: (String) The network type of the Mount Point. Valid values: `VPC`.
         :param _builtins.str status: The status of the Mount Point. Valid values: `Active`, `Inactive`.
-        :param _builtins.str vpc_id: The ID of the VPC network.
-        :param _builtins.str vswitch_id: The vswitch id.
+        :param _builtins.str vpc_id: (String) The ID of the VPC network.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
         """
         pulumi.set(__self__, "access_group_id", access_group_id)
         pulumi.set(__self__, "create_time", create_time)
@@ -566,7 +566,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="accessGroupId")
     def access_group_id(self) -> _builtins.str:
         """
-        The ID of the Access Group.
+        (String) The ID of the Access Group.
         """
         return pulumi.get(self, "access_group_id")
 
@@ -574,7 +574,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The created time of the Mount Point.
+        (String) The created time of the Mount Point.
         """
         return pulumi.get(self, "create_time")
 
@@ -582,7 +582,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Mount Point.
+        (String) The description of the Mount Point.
         """
         return pulumi.get(self, "description")
 
@@ -598,7 +598,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Mount Point.
+        (String) The ID of the Mount Point.
         """
         return pulumi.get(self, "id")
 
@@ -606,7 +606,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="mountPointDomain")
     def mount_point_domain(self) -> _builtins.str:
         """
-        The domain name of the Mount Point.
+        (String) The domain name of the Mount Point.
         """
         return pulumi.get(self, "mount_point_domain")
 
@@ -614,7 +614,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="mountPointId")
     def mount_point_id(self) -> _builtins.str:
         """
-        The ID of the Mount Point.
+        (String) The ID of the Mount Point.
         """
         return pulumi.get(self, "mount_point_id")
 
@@ -622,7 +622,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type of the Mount Point. Valid values: `VPC`.
+        (String) The network type of the Mount Point. Valid values: `VPC`.
         """
         return pulumi.get(self, "network_type")
 
@@ -638,7 +638,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC network.
+        (String) The ID of the VPC network.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -646,7 +646,7 @@ class GetMountPointsPointResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -658,7 +658,7 @@ class GetZonesZoneResult(dict):
                  zone_id: _builtins.str):
         """
         :param Sequence['GetZonesZoneOptionArgs'] options: A list of available configurations of the Zone.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "options", options)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -675,7 +675,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -686,8 +686,8 @@ class GetZonesZoneOptionResult(dict):
                  protocol_type: _builtins.str,
                  storage_type: _builtins.str):
         """
-        :param _builtins.str protocol_type: The protocol type. Valid values: `HDFS`.
-        :param _builtins.str storage_type: The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+        :param _builtins.str protocol_type: (String) The protocol type. Valid values: `HDFS`.
+        :param _builtins.str storage_type: (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
         """
         pulumi.set(__self__, "protocol_type", protocol_type)
         pulumi.set(__self__, "storage_type", storage_type)
@@ -696,7 +696,7 @@ class GetZonesZoneOptionResult(dict):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> _builtins.str:
         """
-        The protocol type. Valid values: `HDFS`.
+        (String) The protocol type. Valid values: `HDFS`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -704,7 +704,7 @@ class GetZonesZoneOptionResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+        (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
         """
         return pulumi.get(self, "storage_type")
 

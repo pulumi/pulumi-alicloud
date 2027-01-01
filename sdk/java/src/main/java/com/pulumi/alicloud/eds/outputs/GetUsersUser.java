@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetUsersUser {
     /**
-     * @return The email of the user email.
+     * @return (String) The email of the user email.
      * 
      */
     private String email;
     /**
-     * @return The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+     * @return (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
      * 
      */
     private String endUserId;
     /**
-     * @return The ID of the user id.
+     * @return (String) The ID of the user id.
      * 
      */
     private String id;
     /**
-     * @return The phone of the mobile phone number.
+     * @return (String) The phone of the mobile phone number.
      * 
      */
     private String phone;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Unlocked`, `Locked`.
      * 
      */
     private String status;
 
     private GetUsersUser() {}
     /**
-     * @return The email of the user email.
+     * @return (String) The email of the user email.
      * 
      */
     public String email() {
         return this.email;
     }
     /**
-     * @return The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+     * @return (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
      * 
      */
     public String endUserId() {
         return this.endUserId;
     }
     /**
-     * @return The ID of the user id.
+     * @return (String) The ID of the user id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The phone of the mobile phone number.
+     * @return (String) The phone of the mobile phone number.
      * 
      */
     public String phone() {
         return this.phone;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Unlocked`, `Locked`.
      * 
      */
     public String status() {

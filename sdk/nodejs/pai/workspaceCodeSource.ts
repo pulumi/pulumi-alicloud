@@ -91,10 +91,14 @@ export class WorkspaceCodeSource extends pulumi.CustomResource {
 
     /**
      * Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      */
     declare public readonly accessibility: pulumi.Output<string>;
+    /**
+     * The clone type of the code. Defaults to `0`. Valid values:
+     */
+    declare public readonly cloneType: pulumi.Output<number | undefined>;
     /**
      * Code repository branch.
      */
@@ -116,7 +120,7 @@ export class WorkspaceCodeSource extends pulumi.CustomResource {
      */
     declare public readonly codeRepoUserName: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -150,6 +154,7 @@ export class WorkspaceCodeSource extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as WorkspaceCodeSourceState | undefined;
             resourceInputs["accessibility"] = state?.accessibility;
+            resourceInputs["cloneType"] = state?.cloneType;
             resourceInputs["codeBranch"] = state?.codeBranch;
             resourceInputs["codeCommit"] = state?.codeCommit;
             resourceInputs["codeRepo"] = state?.codeRepo;
@@ -178,6 +183,7 @@ export class WorkspaceCodeSource extends pulumi.CustomResource {
                 throw new Error("Missing required property 'workspaceId'");
             }
             resourceInputs["accessibility"] = args?.accessibility;
+            resourceInputs["cloneType"] = args?.cloneType;
             resourceInputs["codeBranch"] = args?.codeBranch;
             resourceInputs["codeCommit"] = args?.codeCommit;
             resourceInputs["codeRepo"] = args?.codeRepo;
@@ -200,10 +206,14 @@ export class WorkspaceCodeSource extends pulumi.CustomResource {
 export interface WorkspaceCodeSourceState {
     /**
      * Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      */
     accessibility?: pulumi.Input<string | undefined>;
+    /**
+     * The clone type of the code. Defaults to `0`. Valid values:
+     */
+    cloneType?: pulumi.Input<number | undefined>;
     /**
      * Code repository branch.
      */
@@ -225,7 +235,7 @@ export interface WorkspaceCodeSourceState {
      */
     codeRepoUserName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -252,10 +262,14 @@ export interface WorkspaceCodeSourceState {
 export interface WorkspaceCodeSourceArgs {
     /**
      * Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      */
     accessibility: pulumi.Input<string>;
+    /**
+     * The clone type of the code. Defaults to `0`. Valid values:
+     */
+    cloneType?: pulumi.Input<number | undefined>;
     /**
      * Code repository branch.
      */

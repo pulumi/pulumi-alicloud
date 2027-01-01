@@ -121,30 +121,30 @@ export interface GetParametersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Parameter names.
+     * (List) A list of Parameter names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of the common parameter.
+     * (String) The name of the common parameter.
      */
     readonly parameterName?: string;
     /**
-     * A list of Oos Parameters. Each element contains the following attributes:
+     * A list of Oos Parameters.
      */
     readonly parameters: outputs.oos.GetParametersParameter[];
     /**
-     * The ID of the Resource Group.
+     * (String) The ID of the Resource Group.
      */
     readonly resourceGroupId?: string;
     readonly sortField?: string;
     readonly sortOrder?: string;
     /**
-     * The tags added to the common parameter.
+     * (Map) The tags added to the common parameter.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The data type of the common parameter.
+     * (String) The data type of the common parameter.
      */
     readonly type?: string;
 }

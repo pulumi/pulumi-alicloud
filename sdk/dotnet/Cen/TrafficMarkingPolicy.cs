@@ -89,19 +89,19 @@ namespace Pulumi.AliCloud.Cen
         public Output<int> MarkingDscp { get; private set; } = null!;
 
         /// <summary>
-        /// Priority
+        /// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         /// </summary>
         [Output("priority")]
         public Output<int> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("trafficMarkingPolicyId")]
         public Output<string> TrafficMarkingPolicyId { get; private set; } = null!;
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<int> MarkingDscp { get; set; } = null!;
 
         /// <summary>
-        /// Priority
+        /// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         /// </summary>
         [Input("priority", required: true)]
         public Input<int> Priority { get; set; } = null!;
@@ -259,19 +259,19 @@ namespace Pulumi.AliCloud.Cen
         public Input<int>? MarkingDscp { get; set; }
 
         /// <summary>
-        /// Priority
+        /// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("trafficMarkingPolicyId")]
         public Input<string>? TrafficMarkingPolicyId { get; set; }

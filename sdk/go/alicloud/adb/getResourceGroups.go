@@ -66,11 +66,11 @@ type GetResourceGroupsArgs struct {
 
 // A collection of values returned by getResourceGroups.
 type GetResourceGroupsResult struct {
-	// DB cluster id.
+	// (String) DB cluster id.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The name of the resource pool.
+	// (String) The name of the resource pool.
 	GroupName *string `pulumi:"groupName"`
-	// A list of Resource Group Entries. Each element contains the following attributes:
+	// A list of Resource Group Entries.
 	Groups []GetResourceGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -114,17 +114,17 @@ func (o GetResourceGroupsResultOutput) ToGetResourceGroupsResultOutputWithContex
 	return o
 }
 
-// DB cluster id.
+// (String) DB cluster id.
 func (o GetResourceGroupsResultOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the resource pool.
+// (String) The name of the resource pool.
 func (o GetResourceGroupsResultOutput) GroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) *string { return v.GroupName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Resource Group Entries. Each element contains the following attributes:
+// A list of Resource Group Entries.
 func (o GetResourceGroupsResultOutput) Groups() GetResourceGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) []GetResourceGroupsGroup { return v.Groups }).(GetResourceGroupsGroupArrayOutput)
 }

@@ -31,7 +31,7 @@ class AccessConfigurationProvisioningArgs:
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.str] target_id: The ID of the target to create the resource range.
         :param pulumi.Input[_builtins.str] target_type: The type of the resource range target to be accessed. Valid values: `RD-Account`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`.
         """
         pulumi.set(__self__, "access_configuration_id", access_configuration_id)
         pulumi.set(__self__, "directory_id", directory_id)
@@ -92,7 +92,7 @@ class AccessConfigurationProvisioningArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        The status of the resource. Valid values: `Provisioned`.
         """
         return pulumi.get(self, "status")
 
@@ -114,7 +114,7 @@ class _AccessConfigurationProvisioningState:
 
         :param pulumi.Input[_builtins.str] access_configuration_id: The Access configuration ID.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`.
         :param pulumi.Input[_builtins.str] target_id: The ID of the target to create the resource range.
         :param pulumi.Input[_builtins.str] target_type: The type of the resource range target to be accessed. Valid values: `RD-Account`.
         """
@@ -157,7 +157,7 @@ class _AccessConfigurationProvisioningState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        The status of the resource. Valid values: `Provisioned`.
         """
         return pulumi.get(self, "status")
 
@@ -209,50 +209,7 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.148.0.
 
-        ## Example Usage
-
-        Basic Usage
-
-        ```python
-        import pulumi
-        from typing import Any
-        import pulumi_alicloud as alicloud
-        import pulumi_random as random
-        import pulumi_std as std
-
-        config = pulumi.Config()
-        name = config.get("name")
-        if name is None:
-            name = "tf-example"
-        default = alicloud.cloudsso.get_directories()
-        default_get_resource_directories = alicloud.resourcemanager.get_resource_directories()
-        default_directory: list[alicloud.cloudsso.Directory] = []
-        def create_default(range_body):
-            for default_directory_range in [{"value": i} for i in range(0, range_body)]:
-                default_directory.append(alicloud.cloudsso.Directory(f"default-{default_directory_range['value']}", directory_name=name))
-
-        0 if len(default.ids) > 0 else 1.apply(create_default)
-        directory_id = default.ids[0] if len(default.ids) > 0 else std.concat(input=[
-            [__item.id for __item in default_directory],
-            [""],
-        ]).result[0]
-        default_integer = random.Integer("default",
-            min=10000,
-            max=99999)
-        default_user = alicloud.cloudsso.User("default",
-            directory_id=directory_id.apply(lambda x: str(x)),
-            user_name=f"{name}-{default_integer['result']}")
-        default_access_configuration = alicloud.cloudsso.AccessConfiguration("default",
-            access_configuration_name=f"{name}-{default_integer['result']}",
-            directory_id=directory_id.apply(lambda x: str(x)))
-        default_access_configuration_provisioning = alicloud.cloudsso.AccessConfigurationProvisioning("default",
-            directory_id=directory_id.apply(lambda x: str(x)),
-            access_configuration_id=default_access_configuration.access_configuration_id,
-            target_type="RD-Account",
-            target_id=default_get_resource_directories.directories[0].master_account_id)
-        ```
-
-        📚 Need more examples? VIEW MORE EXAMPLES
+        > **NOTE:** A CloudSSO management account can have only one directory. If your account already has a directory, set the `directory_id` variable to that directory ID so the example reuses it instead of creating a new directory.
 
         ## Import
 
@@ -267,7 +224,7 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_configuration_id: The Access configuration ID.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`.
         :param pulumi.Input[_builtins.str] target_id: The ID of the target to create the resource range.
         :param pulumi.Input[_builtins.str] target_type: The type of the resource range target to be accessed. Valid values: `RD-Account`.
         """
@@ -284,50 +241,7 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.148.0.
 
-        ## Example Usage
-
-        Basic Usage
-
-        ```python
-        import pulumi
-        from typing import Any
-        import pulumi_alicloud as alicloud
-        import pulumi_random as random
-        import pulumi_std as std
-
-        config = pulumi.Config()
-        name = config.get("name")
-        if name is None:
-            name = "tf-example"
-        default = alicloud.cloudsso.get_directories()
-        default_get_resource_directories = alicloud.resourcemanager.get_resource_directories()
-        default_directory: list[alicloud.cloudsso.Directory] = []
-        def create_default(range_body):
-            for default_directory_range in [{"value": i} for i in range(0, range_body)]:
-                default_directory.append(alicloud.cloudsso.Directory(f"default-{default_directory_range['value']}", directory_name=name))
-
-        0 if len(default.ids) > 0 else 1.apply(create_default)
-        directory_id = default.ids[0] if len(default.ids) > 0 else std.concat(input=[
-            [__item.id for __item in default_directory],
-            [""],
-        ]).result[0]
-        default_integer = random.Integer("default",
-            min=10000,
-            max=99999)
-        default_user = alicloud.cloudsso.User("default",
-            directory_id=directory_id.apply(lambda x: str(x)),
-            user_name=f"{name}-{default_integer['result']}")
-        default_access_configuration = alicloud.cloudsso.AccessConfiguration("default",
-            access_configuration_name=f"{name}-{default_integer['result']}",
-            directory_id=directory_id.apply(lambda x: str(x)))
-        default_access_configuration_provisioning = alicloud.cloudsso.AccessConfigurationProvisioning("default",
-            directory_id=directory_id.apply(lambda x: str(x)),
-            access_configuration_id=default_access_configuration.access_configuration_id,
-            target_type="RD-Account",
-            target_id=default_get_resource_directories.directories[0].master_account_id)
-        ```
-
-        📚 Need more examples? VIEW MORE EXAMPLES
+        > **NOTE:** A CloudSSO management account can have only one directory. If your account already has a directory, set the `directory_id` variable to that directory ID so the example reuses it instead of creating a new directory.
 
         ## Import
 
@@ -404,7 +318,7 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_configuration_id: The Access configuration ID.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Provisioned`.
         :param pulumi.Input[_builtins.str] target_id: The ID of the target to create the resource range.
         :param pulumi.Input[_builtins.str] target_type: The type of the resource range target to be accessed. Valid values: `RD-Account`.
         """
@@ -455,7 +369,7 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        The status of the resource. Valid values: `Provisioned`.
         """
         return pulumi.get(self, "status")
 

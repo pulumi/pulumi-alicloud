@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetCrossRegionsRegion {
     /**
-     * @return ID of the region.
+     * @return (String) ID of the region.
      * 
      */
     private String id;
 
     private GetCrossRegionsRegion() {}
     /**
-     * @return ID of the region.
+     * @return (String) ID of the region.
      * 
      */
     public String id() {

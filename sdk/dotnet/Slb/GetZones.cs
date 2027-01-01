@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
-        /// &gt; **NOTE:** Available in v1.73.0+.
+        /// &gt; **NOTE:** Available since v1.73.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
-        /// &gt; **NOTE:** Available in v1.73.0+.
+        /// &gt; **NOTE:** Available since v1.73.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
-        /// &gt; **NOTE:** Available in v1.73.0+.
+        /// &gt; **NOTE:** Available since v1.73.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -97,22 +97,19 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetZonesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Filter the results by a slb instance address version. Can be either `Ipv4`, or `Ipv6`.
+        /// Filter the results by a slb instance address version. Can be either `Ipv4`, or `Ipv6`. Valid values: `Ipv4`, `Ipv6`.
         /// </summary>
         [Input("availableSlbAddressIpVersion")]
         public string? AvailableSlbAddressIpVersion { get; set; }
 
         /// <summary>
-        /// Filter the results by a slb instance network type. Valid values:
-        /// * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-        /// * classic_internet: a public-facing SLB instance.
-        /// * classic_intranet: an internal SLB instance that is deployed in a classic network.
+        /// Filter the results by a slb instance network type. Supported values:
         /// </summary>
         [Input("availableSlbAddressType")]
         public string? AvailableSlbAddressType { get; set; }
 
         /// <summary>
-        /// Default to false and only output `Id` in the `Zones` block. Set it to true can output more details.
+        /// Default to `False` and only output `Id` in the `Zones` block. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         [Obsolete(@"The parameter EnableDetails has been deprecated from version v1.154.0+")]
@@ -145,22 +142,19 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetZonesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Filter the results by a slb instance address version. Can be either `Ipv4`, or `Ipv6`.
+        /// Filter the results by a slb instance address version. Can be either `Ipv4`, or `Ipv6`. Valid values: `Ipv4`, `Ipv6`.
         /// </summary>
         [Input("availableSlbAddressIpVersion")]
         public Input<string>? AvailableSlbAddressIpVersion { get; set; }
 
         /// <summary>
-        /// Filter the results by a slb instance network type. Valid values:
-        /// * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-        /// * classic_internet: a public-facing SLB instance.
-        /// * classic_intranet: an internal SLB instance that is deployed in a classic network.
+        /// Filter the results by a slb instance network type. Supported values:
         /// </summary>
         [Input("availableSlbAddressType")]
         public Input<string>? AvailableSlbAddressType { get; set; }
 
         /// <summary>
-        /// Default to false and only output `Id` in the `Zones` block. Set it to true can output more details.
+        /// Default to `False` and only output `Id` in the `Zones` block. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         [Obsolete(@"The parameter EnableDetails has been deprecated from version v1.154.0+")]
@@ -203,20 +197,20 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of primary zone IDs.
+        /// (List) A list of primary zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// (Available in 1.157.0+) The primary zone.
+        /// (String, Available in 1.157.0+) The primary zone.
         /// </summary>
         public readonly string? MasterZoneId;
         public readonly string? OutputFile;
         /// <summary>
-        /// (Available in 1.157.0+) The secondary zone.
+        /// (String, Available in 1.157.0+) The secondary zone.
         /// </summary>
         public readonly string? SlaveZoneId;
         /// <summary>
-        /// A list of availability zones. Each element contains the following attributes:
+        /// A list of availability zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

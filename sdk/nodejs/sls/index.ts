@@ -15,6 +15,11 @@ export type CollectionPolicy = import("./collectionPolicy").CollectionPolicy;
 export const CollectionPolicy: typeof import("./collectionPolicy").CollectionPolicy = null as any;
 utilities.lazyLoad(exports, ["CollectionPolicy"], () => require("./collectionPolicy"));
 
+export { DashboardArgs, DashboardState } from "./dashboard";
+export type Dashboard = import("./dashboard").Dashboard;
+export const Dashboard: typeof import("./dashboard").Dashboard = null as any;
+utilities.lazyLoad(exports, ["Dashboard"], () => require("./dashboard"));
+
 export { EtlArgs, EtlState } from "./etl";
 export type Etl = import("./etl").Etl;
 export const Etl: typeof import("./etl").Etl = null as any;
@@ -55,6 +60,11 @@ export type Index = import("./index_").Index;
 export const Index: typeof import("./index_").Index = null as any;
 utilities.lazyLoad(exports, ["Index"], () => require("./index_"));
 
+export { IngestProcessorArgs, IngestProcessorState } from "./ingestProcessor";
+export type IngestProcessor = import("./ingestProcessor").IngestProcessor;
+export const IngestProcessor: typeof import("./ingestProcessor").IngestProcessor = null as any;
+utilities.lazyLoad(exports, ["IngestProcessor"], () => require("./ingestProcessor"));
+
 export { LogtailConfigArgs, LogtailConfigState } from "./logtailConfig";
 export type LogtailConfig = import("./logtailConfig").LogtailConfig;
 export const LogtailConfig: typeof import("./logtailConfig").LogtailConfig = null as any;
@@ -85,6 +95,16 @@ export type ScheduledSql = import("./scheduledSql").ScheduledSql;
 export const ScheduledSql: typeof import("./scheduledSql").ScheduledSql = null as any;
 utilities.lazyLoad(exports, ["ScheduledSql"], () => require("./scheduledSql"));
 
+export { ServiceArgs, ServiceState } from "./service";
+export type Service = import("./service").Service;
+export const Service: typeof import("./service").Service = null as any;
+utilities.lazyLoad(exports, ["Service"], () => require("./service"));
+
+export { StoreViewArgs, StoreViewState } from "./storeView";
+export type StoreView = import("./storeView").StoreView;
+export const StoreView: typeof import("./storeView").StoreView = null as any;
+utilities.lazyLoad(exports, ["StoreView"], () => require("./storeView"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -94,10 +114,14 @@ const _module = {
                 return new Alert(name, <any>undefined, { urn })
             case "alicloud:sls/collectionPolicy:CollectionPolicy":
                 return new CollectionPolicy(name, <any>undefined, { urn })
+            case "alicloud:sls/dashboard:Dashboard":
+                return new Dashboard(name, <any>undefined, { urn })
             case "alicloud:sls/etl:Etl":
                 return new Etl(name, <any>undefined, { urn })
             case "alicloud:sls/index:Index":
                 return new Index(name, <any>undefined, { urn })
+            case "alicloud:sls/ingestProcessor:IngestProcessor":
+                return new IngestProcessor(name, <any>undefined, { urn })
             case "alicloud:sls/logtailConfig:LogtailConfig":
                 return new LogtailConfig(name, <any>undefined, { urn })
             case "alicloud:sls/logtailPipelineConfig:LogtailPipelineConfig":
@@ -110,6 +134,10 @@ const _module = {
                 return new OssExportSink(name, <any>undefined, { urn })
             case "alicloud:sls/scheduledSql:ScheduledSql":
                 return new ScheduledSql(name, <any>undefined, { urn })
+            case "alicloud:sls/service:Service":
+                return new Service(name, <any>undefined, { urn })
+            case "alicloud:sls/storeView:StoreView":
+                return new StoreView(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -117,11 +145,15 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "sls/alert", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/collectionPolicy", _module)
+pulumi.runtime.registerResourceModule("alicloud", "sls/dashboard", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/etl", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/index", _module)
+pulumi.runtime.registerResourceModule("alicloud", "sls/ingestProcessor", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/logtailConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/logtailPipelineConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/machineGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/metricStore", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/ossExportSink", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sls/scheduledSql", _module)
+pulumi.runtime.registerResourceModule("alicloud", "sls/service", _module)
+pulumi.runtime.registerResourceModule("alicloud", "sls/storeView", _module)

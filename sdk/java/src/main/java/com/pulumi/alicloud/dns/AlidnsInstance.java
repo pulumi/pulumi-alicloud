@@ -172,14 +172,14 @@ public class AlidnsInstance extends com.pulumi.resources.CustomResource {
         return this.versionCode;
     }
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      * 
      */
     @Export(name="versionName", refs={String.class}, tree="[0]")
     private Output<String> versionName;
 
     /**
-     * @return Paid package version name.
+     * @return (String) Paid package version name.
      * 
      */
     public Output<String> versionName() {

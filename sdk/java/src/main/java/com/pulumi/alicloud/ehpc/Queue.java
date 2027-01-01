@@ -66,7 +66,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ehpc.inputs.ClusterV2ManagerDirectoryServiceArgs;
  * import com.pulumi.alicloud.ehpc.Queue;
  * import com.pulumi.alicloud.ehpc.QueueArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -265,9 +264,7 @@ import javax.annotation.Nullable;
  *                     .version("1.0")
  *                     .build())
  *                 .build())
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(queueMinimalExampleAccessRule)
- *                 .build());
+ *             .build());
  * 
  *         var default_ = new Queue("default", QueueArgs.builder()
  *             .clusterId(queueMinimalClusterExample.id())
@@ -294,7 +291,7 @@ import javax.annotation.Nullable;
 public class Queue extends com.pulumi.resources.CustomResource {
     /**
      * The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      * 
      */
     @Export(name="clusterId", refs={String.class}, tree="[0]")
@@ -302,7 +299,7 @@ public class Queue extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      * 
      */
     public Output<String> clusterId() {
@@ -323,14 +320,14 @@ public class Queue extends com.pulumi.resources.CustomResource {
         return this.computeNodes;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {

@@ -156,7 +156,7 @@ class _ShardingAuditFilterState:
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the sharding cluster instance.
         :param pulumi.Input[_builtins.str] filter: The type of logs collected by the audit log feature of the instance. Separate multiple types with commas (,). Valid values:
         :param pulumi.Input[_builtins.int] hot_storage_period: The hot storage duration of the audit log, in days. The value range is 0 to 7. Only takes effect when `service_type` is `V2_Standard`.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the sharding cluster instance.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the sharding cluster instance.
         :param pulumi.Input[_builtins.str] role_type: The role of the node in the sharding cluster instance that the audit log filter applies to. Valid values:
         :param pulumi.Input[_builtins.str] service_type: The edition of the audit log. Valid values: `Standard`, `V2_Standard`. If omitted, the Provider sends `Standard`. In regions where only the V2 audit log is available, set this to `V2_Standard`. Changes to this field are ignored while `audit_status` is `disabled` — the server switches the edition internally when audit is off and restores the declared value on re-enable.
         :param pulumi.Input[_builtins.int] storage_period: Audit log retention duration, in days.
@@ -232,7 +232,7 @@ class _ShardingAuditFilterState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the sharding cluster instance.
+        (String) The region ID of the sharding cluster instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -525,7 +525,7 @@ class ShardingAuditFilter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the sharding cluster instance.
         :param pulumi.Input[_builtins.str] filter: The type of logs collected by the audit log feature of the instance. Separate multiple types with commas (,). Valid values:
         :param pulumi.Input[_builtins.int] hot_storage_period: The hot storage duration of the audit log, in days. The value range is 0 to 7. Only takes effect when `service_type` is `V2_Standard`.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the sharding cluster instance.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the sharding cluster instance.
         :param pulumi.Input[_builtins.str] role_type: The role of the node in the sharding cluster instance that the audit log filter applies to. Valid values:
         :param pulumi.Input[_builtins.str] service_type: The edition of the audit log. Valid values: `Standard`, `V2_Standard`. If omitted, the Provider sends `Standard`. In regions where only the V2 audit log is available, set this to `V2_Standard`. Changes to this field are ignored while `audit_status` is `disabled` — the server switches the edition internally when audit is off and restores the declared value on re-enable.
         :param pulumi.Input[_builtins.int] storage_period: Audit log retention duration, in days.
@@ -604,7 +604,7 @@ class ShardingAuditFilter(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the sharding cluster instance.
+        (String) The region ID of the sharding cluster instance.
         """
         return pulumi.get(self, "region_id")
 

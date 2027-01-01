@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> RegionNo { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Normal`, `Opening`, `Closed`, `Open`, `Close`, `Configuring`, `Closing`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -282,7 +282,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string> RegionNo { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Normal`, `Opening`, `Closed`, `Open`, `Close`, `Configuring`, `Closing`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -368,7 +368,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? RegionNo { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Normal`, `Opening`, `Closed`, `Open`, `Close`, `Configuring`, `Closing`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

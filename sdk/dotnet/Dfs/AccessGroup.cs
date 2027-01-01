@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string> AccessGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the permission group resource.
+        /// (String) The creation time of the permission group resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The permission group type. Only VPC (VPC) is supported.
+        /// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         /// </summary>
         [Output("networkType")]
         public Output<string> NetworkType { get; private set; } = null!;
@@ -140,7 +140,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The permission group type. Only VPC (VPC) is supported.
+        /// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         /// </summary>
         [Input("networkType", required: true)]
         public Input<string> NetworkType { get; set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? AccessGroupName { get; set; }
 
         /// <summary>
-        /// The creation time of the permission group resource.
+        /// (String) The creation time of the permission group resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The permission group type. Only VPC (VPC) is supported.
+        /// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }

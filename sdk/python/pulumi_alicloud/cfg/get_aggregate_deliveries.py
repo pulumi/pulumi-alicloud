@@ -57,7 +57,7 @@ class GetAggregateDeliveriesResult:
     @pulumi.getter(name="aggregatorId")
     def aggregator_id(self) -> _builtins.str:
         """
-        The ID of the Aggregator.
+        (String) The ID of the Aggregator.
         """
         return pulumi.get(self, "aggregator_id")
 
@@ -65,7 +65,7 @@ class GetAggregateDeliveriesResult:
     @pulumi.getter
     def deliveries(self) -> Sequence['outputs.GetAggregateDeliveriesDeliveryResult']:
         """
-        A list of Config Aggregate Deliveries. Each element contains the following attributes:
+        A list of Config Aggregate Deliveries.
         """
         return pulumi.get(self, "deliveries")
 
@@ -91,7 +91,7 @@ class GetAggregateDeliveriesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Aggregate Delivery names.
+        (List) A list of Aggregate Delivery names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetAggregateDeliveriesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.int]:
         """
-        The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+        (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
         """
         return pulumi.get(self, "status")
 

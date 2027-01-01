@@ -35,7 +35,7 @@ public final class ScalingRuleHybridMetric {
      */
     private @Nullable String metricName;
     /**
-     * @return The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+     * @return The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
      * 
      */
     private @Nullable String statistic;
@@ -71,7 +71,7 @@ public final class ScalingRuleHybridMetric {
         return Optional.ofNullable(this.metricName);
     }
     /**
-     * @return The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+     * @return The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
      * 
      */
     public Optional<String> statistic() {

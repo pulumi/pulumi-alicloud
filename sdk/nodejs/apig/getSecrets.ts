@@ -118,7 +118,7 @@ export interface GetSecretsArgs {
  */
 export interface GetSecretsResult {
     /**
-     * The gateway type.
+     * (String) The gateway type.
      */
     readonly gatewayType?: string;
     /**
@@ -129,16 +129,16 @@ export interface GetSecretsResult {
     readonly nameLike?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Secret names.
+     * (List) A list of Secret names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Secrets. Each element contains the following attributes:
+     * A list of Secrets.
      */
     readonly secrets: outputs.apig.GetSecretsSecret[];
     /**
-     * The status of the secret.
+     * (String) The status of the secret.
      */
     readonly status?: string;
 }

@@ -28,6 +28,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.13.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -163,28 +165,28 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.bandwidth;
     }
     /**
-     * The business status of the VPN gateway.
+     * (String) The business status of the VPN gateway.
      * 
      */
     @Export(name="businessStatus", refs={String.class}, tree="[0]")
     private Output<String> businessStatus;
 
     /**
-     * @return The business status of the VPN gateway.
+     * @return (String) The business status of the VPN gateway.
      * 
      */
     public Output<String> businessStatus() {
         return this.businessStatus;
     }
     /**
-     * The time when the VPN gateway was created.
+     * (Int) The time when the VPN gateway was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the VPN gateway was created.
+     * @return (Int) The time when the VPN gateway was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -205,14 +207,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+     * (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
      * 
      */
     @Export(name="disasterRecoveryInternetIp", refs={String.class}, tree="[0]")
     private Output<String> disasterRecoveryInternetIp;
 
     /**
-     * @return The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+     * @return (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
      * 
      */
     public Output<String> disasterRecoveryInternetIp() {
@@ -233,21 +235,21 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.disasterRecoveryVswitchId;
     }
     /**
-     * Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+     * Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
      * 
      */
     @Export(name="enableIpsec", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableIpsec;
 
     /**
-     * @return Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+     * @return Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
      * 
      */
     public Output<Optional<Boolean>> enableIpsec() {
         return Codegen.optional(this.enableIpsec);
     }
     /**
-     * Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+     * Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -256,7 +258,7 @@ public class Gateway extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Boolean> enableSsl;
 
     /**
-     * @return Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+     * @return Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -265,7 +267,7 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enableSsl);
     }
     /**
-     * . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.216.0. New field &#39;payment_type&#39; instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.215.0. New field &#39;payment_type&#39; instead.
      * 
@@ -275,28 +277,28 @@ public class Gateway extends com.pulumi.resources.CustomResource {
     private Output<String> instanceChargeType;
 
     /**
-     * @return . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.216.0. New field &#39;payment_type&#39; instead.
+     * @return . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
      * 
      */
     public Output<String> instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * The internet ip of the VPN.
+     * (String) The internet ip of the VPN.
      * 
      */
     @Export(name="internetIp", refs={String.class}, tree="[0]")
     private Output<String> internetIp;
 
     /**
-     * @return The internet ip of the VPN.
+     * @return (String) The internet ip of the VPN.
      * 
      */
     public Output<String> internetIp() {
         return this.internetIp;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_gateway_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.215.0. New field &#39;vpn_gateway_name&#39; instead.
      * 
@@ -306,49 +308,49 @@ public class Gateway extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_gateway_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+     * The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
      * 
      */
     @Export(name="networkType", refs={String.class}, tree="[0]")
     private Output<String> networkType;
 
     /**
-     * @return The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+     * @return The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
      * 
      */
     public Output<String> networkType() {
         return this.networkType;
     }
     /**
-     * Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+     * Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+     * @return Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+     * The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+     * @return The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
      * 
      */
     public Output<Optional<Integer>> period() {
@@ -383,28 +385,28 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.sslConnections;
     }
     /**
-     * The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+     * (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
      * 
      */
     @Export(name="sslVpnInternetIp", refs={String.class}, tree="[0]")
     private Output<String> sslVpnInternetIp;
 
     /**
-     * @return The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+     * @return (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
      * 
      */
     public Output<String> sslVpnInternetIp() {
         return this.sslVpnInternetIp;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
@@ -453,14 +455,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.vpnGatewayName;
     }
     /**
-     * The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+     * The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
      * 
      */
     @Export(name="vpnType", refs={String.class}, tree="[0]")
     private Output<String> vpnType;
 
     /**
-     * @return The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+     * @return The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
      * 
      */
     public Output<String> vpnType() {

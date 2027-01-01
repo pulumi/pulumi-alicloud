@@ -111,7 +111,7 @@ export class HostAccount extends pulumi.CustomResource {
     }
 
     /**
-     * Hosting account ID.
+     * (String) Hosting account ID.
      */
     declare public /*out*/ readonly hostAccountId: pulumi.Output<string>;
     /**
@@ -127,7 +127,9 @@ export class HostAccount extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+     * The passphrase of the private key for the host account.
+     *
+     * > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
      */
     declare public readonly passPhrase: pulumi.Output<string | undefined>;
     /**
@@ -135,11 +137,13 @@ export class HostAccount extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
-     * The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+     * The private key of the host account. The value is a Base64-encoded string.
+     *
+     * > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
      */
     declare public readonly privateKey: pulumi.Output<string | undefined>;
     /**
-     * The protocol used by the host account. Valid values: SSH,RDP
+     * The protocol used by the host account. Valid values: `SSH`,`RDP`
      */
     declare public readonly protocolName: pulumi.Output<string>;
 
@@ -199,7 +203,7 @@ export class HostAccount extends pulumi.CustomResource {
  */
 export interface HostAccountState {
     /**
-     * Hosting account ID.
+     * (String) Hosting account ID.
      */
     hostAccountId?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +219,9 @@ export interface HostAccountState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+     * The passphrase of the private key for the host account.
+     *
+     * > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
      */
     passPhrase?: pulumi.Input<string | undefined>;
     /**
@@ -223,11 +229,13 @@ export interface HostAccountState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+     * The private key of the host account. The value is a Base64-encoded string.
+     *
+     * > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The protocol used by the host account. Valid values: SSH,RDP
+     * The protocol used by the host account. Valid values: `SSH`,`RDP`
      */
     protocolName?: pulumi.Input<string | undefined>;
 }
@@ -249,7 +257,9 @@ export interface HostAccountArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+     * The passphrase of the private key for the host account.
+     *
+     * > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
      */
     passPhrase?: pulumi.Input<string | undefined>;
     /**
@@ -257,11 +267,13 @@ export interface HostAccountArgs {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+     * The private key of the host account. The value is a Base64-encoded string.
+     *
+     * > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The protocol used by the host account. Valid values: SSH,RDP
+     * The protocol used by the host account. Valid values: `SSH`,`RDP`
      */
     protocolName: pulumi.Input<string>;
 }

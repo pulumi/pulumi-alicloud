@@ -83,7 +83,7 @@ export class LoginProfile extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -149,7 +149,7 @@ export class LoginProfile extends pulumi.CustomResource {
  */
 export interface LoginProfileState {
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

@@ -158,8 +158,6 @@ public final class DefenseTemplateArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      * 
      */
     @Import(name="templateType", required=true)
@@ -167,8 +165,6 @@ public final class DefenseTemplateArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      * 
      */
     public Output<String> templateType() {
@@ -423,8 +419,6 @@ public final class DefenseTemplateArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param templateType The type of the protection rule template. Valid values:
-         * - **user_default:** default template.
-         * - **user_custom:** custom template.
          * 
          * @return builder
          * 
@@ -436,8 +430,6 @@ public final class DefenseTemplateArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param templateType The type of the protection rule template. Valid values:
-         * - **user_default:** default template.
-         * - **user_custom:** custom template.
          * 
          * @return builder
          * 

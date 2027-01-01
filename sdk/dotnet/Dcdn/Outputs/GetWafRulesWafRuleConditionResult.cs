@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafRulesWafRuleConditionResult
     {
         /// <summary>
-        /// The match field.
+        /// (String) The match field.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The logical symbol.
+        /// (String) The logical symbol.
         /// </summary>
         public readonly string OpValue;
         /// <summary>
-        /// The subfield of the target field.
+        /// (String) The subfield of the target field.
         /// </summary>
         public readonly string SubKey;
         /// <summary>
-        /// The match content. Separate multiple values with commas (,).
+        /// (String) The match content. Separate multiple values with commas (,).
         /// </summary>
         public readonly string Values;
 

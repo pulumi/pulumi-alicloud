@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GatewayZoneConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Zone selection option.
+        /// Zone selection option. Valid values: `Auto`, `Manual`.
         /// </summary>
         [Input("selectOption", required: true)]
         public Input<string> SelectOption { get; set; } = null!;

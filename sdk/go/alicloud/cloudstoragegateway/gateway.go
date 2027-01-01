@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.132.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -110,15 +112,21 @@ type Gateway struct {
 
 	// The description of the gateway.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
 	GatewayClass pulumi.StringPtrOutput `pulumi:"gatewayClass"`
 	// The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
 	GatewayName pulumi.StringOutput `pulumi:"gatewayName"`
 	// The location of the gateway. Valid values: `Cloud`, `On_Premise`.
 	Location pulumi.StringOutput `pulumi:"location"`
-	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+	//
+	// > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
 	PaymentType pulumi.StringPtrOutput `pulumi:"paymentType"`
-	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+	//
+	// > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
 	PublicNetworkBandwidth pulumi.IntOutput `pulumi:"publicNetworkBandwidth"`
 	// The detailed reason why you want to delete the gateway.
 	ReasonDetail pulumi.StringPtrOutput `pulumi:"reasonDetail"`
@@ -126,13 +134,15 @@ type Gateway struct {
 	ReasonType pulumi.StringPtrOutput `pulumi:"reasonType"`
 	// Specifies whether to release the gateway after the subscription expires. Valid values:
 	ReleaseAfterExpiration pulumi.BoolPtrOutput `pulumi:"releaseAfterExpiration"`
-	// The status of the Gateway.
+	// (String) The status of the Gateway.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the gateway cluster.
 	StorageBundleId pulumi.StringOutput `pulumi:"storageBundleId"`
 	// The type of the gateway. Valid values: `File`, `Iscsi`.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+	// The ID of the VSwitch.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
 }
 
@@ -180,15 +190,21 @@ func GetGateway(ctx *pulumi.Context,
 type gatewayState struct {
 	// The description of the gateway.
 	Description *string `pulumi:"description"`
-	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
 	GatewayClass *string `pulumi:"gatewayClass"`
 	// The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
 	GatewayName *string `pulumi:"gatewayName"`
 	// The location of the gateway. Valid values: `Cloud`, `On_Premise`.
 	Location *string `pulumi:"location"`
-	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+	//
+	// > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
 	PaymentType *string `pulumi:"paymentType"`
-	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+	//
+	// > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
 	PublicNetworkBandwidth *int `pulumi:"publicNetworkBandwidth"`
 	// The detailed reason why you want to delete the gateway.
 	ReasonDetail *string `pulumi:"reasonDetail"`
@@ -196,28 +212,36 @@ type gatewayState struct {
 	ReasonType *string `pulumi:"reasonType"`
 	// Specifies whether to release the gateway after the subscription expires. Valid values:
 	ReleaseAfterExpiration *bool `pulumi:"releaseAfterExpiration"`
-	// The status of the Gateway.
+	// (String) The status of the Gateway.
 	Status *string `pulumi:"status"`
 	// The ID of the gateway cluster.
 	StorageBundleId *string `pulumi:"storageBundleId"`
 	// The type of the gateway. Valid values: `File`, `Iscsi`.
 	Type *string `pulumi:"type"`
-	// The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+	// The ID of the VSwitch.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
 type GatewayState struct {
 	// The description of the gateway.
 	Description pulumi.StringPtrInput
-	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
 	GatewayClass pulumi.StringPtrInput
 	// The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
 	GatewayName pulumi.StringPtrInput
 	// The location of the gateway. Valid values: `Cloud`, `On_Premise`.
 	Location pulumi.StringPtrInput
-	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+	//
+	// > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
 	PaymentType pulumi.StringPtrInput
-	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+	//
+	// > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
 	PublicNetworkBandwidth pulumi.IntPtrInput
 	// The detailed reason why you want to delete the gateway.
 	ReasonDetail pulumi.StringPtrInput
@@ -225,13 +249,15 @@ type GatewayState struct {
 	ReasonType pulumi.StringPtrInput
 	// Specifies whether to release the gateway after the subscription expires. Valid values:
 	ReleaseAfterExpiration pulumi.BoolPtrInput
-	// The status of the Gateway.
+	// (String) The status of the Gateway.
 	Status pulumi.StringPtrInput
 	// The ID of the gateway cluster.
 	StorageBundleId pulumi.StringPtrInput
 	// The type of the gateway. Valid values: `File`, `Iscsi`.
 	Type pulumi.StringPtrInput
-	// The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+	// The ID of the VSwitch.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -248,15 +274,21 @@ func GatewayExists(ctx *pulumi.Context,
 type gatewayArgs struct {
 	// The description of the gateway.
 	Description *string `pulumi:"description"`
-	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
 	GatewayClass *string `pulumi:"gatewayClass"`
 	// The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
 	GatewayName string `pulumi:"gatewayName"`
 	// The location of the gateway. Valid values: `Cloud`, `On_Premise`.
 	Location string `pulumi:"location"`
-	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+	//
+	// > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
 	PaymentType *string `pulumi:"paymentType"`
-	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+	//
+	// > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
 	PublicNetworkBandwidth *int `pulumi:"publicNetworkBandwidth"`
 	// The detailed reason why you want to delete the gateway.
 	ReasonDetail *string `pulumi:"reasonDetail"`
@@ -268,7 +300,9 @@ type gatewayArgs struct {
 	StorageBundleId string `pulumi:"storageBundleId"`
 	// The type of the gateway. Valid values: `File`, `Iscsi`.
 	Type string `pulumi:"type"`
-	// The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+	// The ID of the VSwitch.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -276,15 +310,21 @@ type gatewayArgs struct {
 type GatewayArgs struct {
 	// The description of the gateway.
 	Description pulumi.StringPtrInput
-	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+	// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
 	GatewayClass pulumi.StringPtrInput
 	// The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
 	GatewayName pulumi.StringInput
 	// The location of the gateway. Valid values: `Cloud`, `On_Premise`.
 	Location pulumi.StringInput
-	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+	// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+	//
+	// > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
 	PaymentType pulumi.StringPtrInput
-	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+	// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+	//
+	// > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
 	PublicNetworkBandwidth pulumi.IntPtrInput
 	// The detailed reason why you want to delete the gateway.
 	ReasonDetail pulumi.StringPtrInput
@@ -296,7 +336,9 @@ type GatewayArgs struct {
 	StorageBundleId pulumi.StringInput
 	// The type of the gateway. Valid values: `File`, `Iscsi`.
 	Type pulumi.StringInput
-	// The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+	// The ID of the VSwitch.
+	//
+	// > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -392,7 +434,9 @@ func (o GatewayOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+//
+// > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
 func (o GatewayOutput) GatewayClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.GatewayClass }).(pulumi.StringPtrOutput)
 }
@@ -407,12 +451,16 @@ func (o GatewayOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Location }).(pulumi.StringOutput)
 }
 
-// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+//
+// > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
 func (o GatewayOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+//
+// > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
 func (o GatewayOutput) PublicNetworkBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.PublicNetworkBandwidth }).(pulumi.IntOutput)
 }
@@ -432,7 +480,7 @@ func (o GatewayOutput) ReleaseAfterExpiration() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.BoolPtrOutput { return v.ReleaseAfterExpiration }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the Gateway.
+// (String) The status of the Gateway.
 func (o GatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -447,7 +495,9 @@ func (o GatewayOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+// The ID of the VSwitch.
+//
+// > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
 func (o GatewayOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

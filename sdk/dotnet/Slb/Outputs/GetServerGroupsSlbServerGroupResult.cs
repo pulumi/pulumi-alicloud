@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetServerGroupsSlbServerGroupResult
     {
         /// <summary>
-        /// VServer group ID.
+        /// (String) VServer group ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// VServer group name.
+        /// (String) VServer group name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// ECS instances associated to the group. Each element contains the following attributes:
+        /// ECS instances associated to the group.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsSlbServerGroupServerResult> Servers;
 

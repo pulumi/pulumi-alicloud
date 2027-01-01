@@ -86,14 +86,14 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * create time of function.
+     * (String) create time of function.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return create time of function.
+     * @return (String) create time of function.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -206,14 +206,14 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
+     * (String) The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
      * 
      */
     @Import(name="functionArn")
     private @Nullable Output<String> functionArn;
 
     /**
-     * @return The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
+     * @return (String) The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
      * 
      */
     public Optional<Output<String>> functionArn() {
@@ -352,6 +352,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * List of layers.
+     * 
      * &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
      * 
      */
@@ -360,6 +361,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return List of layers.
+     * 
      * &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
      * 
      */
@@ -561,7 +563,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime create time of function.
+         * @param createTime (String) create time of function.
          * 
          * @return builder
          * 
@@ -572,7 +574,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime create time of function.
+         * @param createTime (String) create time of function.
          * 
          * @return builder
          * 
@@ -729,7 +731,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArn The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
+         * @param functionArn (String) The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
          * 
          * @return builder
          * 
@@ -740,7 +742,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArn The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
+         * @param functionArn (String) The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
          * 
          * @return builder
          * 
@@ -929,6 +931,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param layers List of layers.
+         * 
          * &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
          * 
          * @return builder
@@ -941,6 +944,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param layers List of layers.
+         * 
          * &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
          * 
          * @return builder
@@ -952,6 +956,7 @@ public final class V2FunctionState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param layers List of layers.
+         * 
          * &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
          * 
          * @return builder

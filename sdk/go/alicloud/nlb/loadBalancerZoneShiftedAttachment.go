@@ -116,7 +116,7 @@ type LoadBalancerZoneShiftedAttachment struct {
 
 	// Network load balancer id
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// Status
+	// (String) Status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The list of zones and vSwitch mappings
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -165,7 +165,7 @@ func GetLoadBalancerZoneShiftedAttachment(ctx *pulumi.Context,
 type loadBalancerZoneShiftedAttachmentState struct {
 	// Network load balancer id
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// Status
+	// (String) Status
 	Status *string `pulumi:"status"`
 	// The list of zones and vSwitch mappings
 	VswitchId *string `pulumi:"vswitchId"`
@@ -176,7 +176,7 @@ type loadBalancerZoneShiftedAttachmentState struct {
 type LoadBalancerZoneShiftedAttachmentState struct {
 	// Network load balancer id
 	LoadBalancerId pulumi.StringPtrInput
-	// Status
+	// (String) Status
 	Status pulumi.StringPtrInput
 	// The list of zones and vSwitch mappings
 	VswitchId pulumi.StringPtrInput
@@ -305,7 +305,7 @@ func (o LoadBalancerZoneShiftedAttachmentOutput) LoadBalancerId() pulumi.StringO
 	return o.ApplyT(func(v *LoadBalancerZoneShiftedAttachment) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Status
+// (String) Status
 func (o LoadBalancerZoneShiftedAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerZoneShiftedAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

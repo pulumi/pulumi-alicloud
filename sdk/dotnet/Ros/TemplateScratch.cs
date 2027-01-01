@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Ros
     public partial class TemplateScratch : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Description of the Template Scratch.
+        /// The Description of the Template Scratch. The description can be up to 256 characters in length.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -87,31 +87,31 @@ namespace Pulumi.AliCloud.Ros
         public Output<string> LogicalIdStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// Priority parameter. See the following `Block PreferenceParameters`.
+        /// Priority parameter. See `PreferenceParameters` below.
         /// </summary>
         [Output("preferenceParameters")]
         public Output<ImmutableArray<Outputs.TemplateScratchPreferenceParameter>> PreferenceParameters { get; private set; } = null!;
 
         /// <summary>
-        /// Source resource grouping. See the following `Block SourceResourceGroup`.
+        /// Source Resource grouping. See `SourceResourceGroup` below.
         /// </summary>
         [Output("sourceResourceGroup")]
         public Output<Outputs.TemplateScratchSourceResourceGroup?> SourceResourceGroup { get; private set; } = null!;
 
         /// <summary>
-        /// Source resource. See the following `Block SourceResources`.
+        /// Source Resource. See `SourceResources` below.
         /// </summary>
         [Output("sourceResources")]
         public Output<ImmutableArray<Outputs.TemplateScratchSourceResource>> SourceResources { get; private set; } = null!;
 
         /// <summary>
-        /// Source tag. See the following `Block SourceTag`.
+        /// Source tag. See `SourceTag` below. Exactly one of `SourceResourceGroup`, `SourceTag` and `SourceResources` must be specified.
         /// </summary>
         [Output("sourceTag")]
         public Output<Outputs.TemplateScratchSourceTag?> SourceTag { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Ros
     public sealed class TemplateScratchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Description of the Template Scratch.
+        /// The Description of the Template Scratch. The description can be up to 256 characters in length.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.TemplateScratchPreferenceParameterArgs>? _preferenceParameters;
 
         /// <summary>
-        /// Priority parameter. See the following `Block PreferenceParameters`.
+        /// Priority parameter. See `PreferenceParameters` below.
         /// </summary>
         public InputList<Inputs.TemplateScratchPreferenceParameterArgs> PreferenceParameters
         {
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// Source resource grouping. See the following `Block SourceResourceGroup`.
+        /// Source Resource grouping. See `SourceResourceGroup` below.
         /// </summary>
         [Input("sourceResourceGroup")]
         public Input<Inputs.TemplateScratchSourceResourceGroupArgs>? SourceResourceGroup { get; set; }
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.TemplateScratchSourceResourceArgs>? _sourceResources;
 
         /// <summary>
-        /// Source resource. See the following `Block SourceResources`.
+        /// Source Resource. See `SourceResources` below.
         /// </summary>
         public InputList<Inputs.TemplateScratchSourceResourceArgs> SourceResources
         {
@@ -217,7 +217,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// Source tag. See the following `Block SourceTag`.
+        /// Source tag. See `SourceTag` below. Exactly one of `SourceResourceGroup`, `SourceTag` and `SourceResources` must be specified.
         /// </summary>
         [Input("sourceTag")]
         public Input<Inputs.TemplateScratchSourceTagArgs>? SourceTag { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Ros
     public sealed class TemplateScratchState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Description of the Template Scratch.
+        /// The Description of the Template Scratch. The description can be up to 256 characters in length.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -258,7 +258,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.TemplateScratchPreferenceParameterGetArgs>? _preferenceParameters;
 
         /// <summary>
-        /// Priority parameter. See the following `Block PreferenceParameters`.
+        /// Priority parameter. See `PreferenceParameters` below.
         /// </summary>
         public InputList<Inputs.TemplateScratchPreferenceParameterGetArgs> PreferenceParameters
         {
@@ -267,7 +267,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// Source resource grouping. See the following `Block SourceResourceGroup`.
+        /// Source Resource grouping. See `SourceResourceGroup` below.
         /// </summary>
         [Input("sourceResourceGroup")]
         public Input<Inputs.TemplateScratchSourceResourceGroupGetArgs>? SourceResourceGroup { get; set; }
@@ -276,7 +276,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.TemplateScratchSourceResourceGetArgs>? _sourceResources;
 
         /// <summary>
-        /// Source resource. See the following `Block SourceResources`.
+        /// Source Resource. See `SourceResources` below.
         /// </summary>
         public InputList<Inputs.TemplateScratchSourceResourceGetArgs> SourceResources
         {
@@ -285,13 +285,13 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// Source tag. See the following `Block SourceTag`.
+        /// Source tag. See `SourceTag` below. Exactly one of `SourceResourceGroup`, `SourceTag` and `SourceResources` must be specified.
         /// </summary>
         [Input("sourceTag")]
         public Input<Inputs.TemplateScratchSourceTagGetArgs>? SourceTag { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

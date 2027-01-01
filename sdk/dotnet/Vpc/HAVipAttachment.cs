@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> HaVipId { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        /// . Field `HavipId` has been deprecated from provider version 1.259.0. New field `HaVipId` instead.
         /// </summary>
         [Output("havipId")]
         [Obsolete(@"Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.")]
@@ -142,13 +142,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        /// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? HaVipId { get; set; }
 
         /// <summary>
-        /// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        /// . Field `HavipId` has been deprecated from provider version 1.259.0. New field `HaVipId` instead.
         /// </summary>
         [Input("havipId")]
         [Obsolete(@"Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.")]
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        /// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -251,7 +251,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? HaVipId { get; set; }
 
         /// <summary>
-        /// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        /// . Field `HavipId` has been deprecated from provider version 1.259.0. New field `HaVipId` instead.
         /// </summary>
         [Input("havipId")]
         [Obsolete(@"Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.")]
@@ -264,13 +264,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        /// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

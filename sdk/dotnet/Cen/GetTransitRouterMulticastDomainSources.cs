@@ -178,11 +178,11 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+        /// A list of Transit Router Multicast Domain Source Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterMulticastDomainSourcesSourceResult> Sources;
         /// <summary>
-        /// The ID of the multicast domain to which the multicast source belongs.
+        /// (String) The ID of the multicast domain to which the multicast source belongs.
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
 

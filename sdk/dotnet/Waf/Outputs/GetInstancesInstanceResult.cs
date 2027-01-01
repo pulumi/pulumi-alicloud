@@ -14,32 +14,35 @@ namespace Pulumi.AliCloud.Waf.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The timestamp (in seconds) indicating when the WAF instance expires.
+        /// (Int) The timestamp (in seconds) indicating when the WAF instance expires.
         /// </summary>
         public readonly int EndDate;
         /// <summary>
-        /// The ID of the WAF instance.
+        /// (String) The ID of the WAF instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the WAF instance has overdue payments.
+        /// (Int) Indicates whether the WAF instance has overdue payments.
         /// </summary>
         public readonly int InDebt;
         /// <summary>
-        /// The ID of WAF the instance.
+        /// (String) The ID of WAF the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The number of days before the trial period of the WAF instance expires.
+        /// (Int) The number of days before the trial period of the WAF instance expires.
         /// </summary>
         public readonly int RemainDay;
         /// <summary>
         /// The status of WAF instance to filter results. Optional value: `0`: The instance has expired, `1` : The instance has not expired and is working properly.
         /// </summary>
         public readonly int Status;
+        /// <summary>
+        /// (String) The billing method of the WAF instance.
+        /// </summary>
         public readonly string SubscriptionType;
         /// <summary>
-        /// Indicates whether this is a trial instance.
+        /// (Int) Indicates whether this is a trial instance.
         /// </summary>
         public readonly int Trial;
 

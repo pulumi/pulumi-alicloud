@@ -12,78 +12,90 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomerGatewaysGateway {
     /**
-     * @return The autonomous system number of the local data center gateway device of the VPN customer gateway.
+     * @return (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
      * 
      */
     private Integer asn;
     /**
-     * @return The creation time of the VPN customer gateway.
+     * @return (String) The creation time of the VPN customer gateway.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the VPN customer gateway.
+     * @return (String) The description of the VPN customer gateway.
      * 
      */
     private String description;
     /**
-     * @return ID of the VPN customer gateway .
+     * @return (String) ID of the VPN customer gateway .
      * 
      */
     private String id;
     /**
-     * @return The ip address of the VPN customer gateway.
+     * @return (String) The ip address of the VPN customer gateway.
      * 
      */
     private String ipAddress;
     /**
-     * @return The name of the VPN customer gateway.
+     * @return (String) The name of the VPN customer gateway.
      * 
      */
     private String name;
+    /**
+     * @return (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+     * 
+     */
+    private String resourceGroupId;
 
     private GetCustomerGatewaysGateway() {}
     /**
-     * @return The autonomous system number of the local data center gateway device of the VPN customer gateway.
+     * @return (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
      * 
      */
     public Integer asn() {
         return this.asn;
     }
     /**
-     * @return The creation time of the VPN customer gateway.
+     * @return (String) The creation time of the VPN customer gateway.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the VPN customer gateway.
+     * @return (String) The description of the VPN customer gateway.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the VPN customer gateway .
+     * @return (String) ID of the VPN customer gateway .
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ip address of the VPN customer gateway.
+     * @return (String) The ip address of the VPN customer gateway.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The name of the VPN customer gateway.
+     * @return (String) The name of the VPN customer gateway.
      * 
      */
     public String name() {
         return this.name;
+    }
+    /**
+     * @return (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+     * 
+     */
+    public String resourceGroupId() {
+        return this.resourceGroupId;
     }
 
     public static Builder builder() {
@@ -101,6 +113,7 @@ public final class GetCustomerGatewaysGateway {
         private String id;
         private String ipAddress;
         private String name;
+        private String resourceGroupId;
         public Builder() {}
         public Builder(GetCustomerGatewaysGateway defaults) {
     	      Objects.requireNonNull(defaults);
@@ -110,6 +123,7 @@ public final class GetCustomerGatewaysGateway {
     	      this.id = defaults.id;
     	      this.ipAddress = defaults.ipAddress;
     	      this.name = defaults.name;
+    	      this.resourceGroupId = defaults.resourceGroupId;
         }
 
         @CustomType.Setter
@@ -160,6 +174,14 @@ public final class GetCustomerGatewaysGateway {
             this.name = name;
             return this;
         }
+        @CustomType.Setter
+        public Builder resourceGroupId(String resourceGroupId) {
+            if (resourceGroupId == null) {
+              throw new MissingRequiredPropertyException("GetCustomerGatewaysGateway", "resourceGroupId");
+            }
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
         public GetCustomerGatewaysGateway build() {
             final var _resultValue = new GetCustomerGatewaysGateway();
             _resultValue.asn = asn;
@@ -168,6 +190,7 @@ public final class GetCustomerGatewaysGateway {
             _resultValue.id = id;
             _resultValue.ipAddress = ipAddress;
             _resultValue.name = name;
+            _resultValue.resourceGroupId = resourceGroupId;
             return _resultValue;
         }
     }

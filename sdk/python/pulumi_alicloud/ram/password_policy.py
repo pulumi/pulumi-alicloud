@@ -38,21 +38,21 @@ class PasswordPolicyArgs:
                - false (default): After the password expires, the RAM user can change the password and log on normally.
         :param pulumi.Input[_builtins.int] max_login_attemps: Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
                Value range: 0~32.
-               Default value: 0, which means that the password retry constraint is not enabled.
+               Default value: `0`, which means that the password retry constraint is not enabled.
         :param pulumi.Input[_builtins.int] max_password_age: Password validity period.
                Value range: 0~1095. Unit: days.
-               Default value: 0, which means never expires.
+               Default value: `0`, which means never expires.
         :param pulumi.Input[_builtins.int] minimum_password_different_character: The minimum number of unique characters in the password.
-               Valid values: 0 to 8.
+               Valid values: `0` to `8`.
                The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         :param pulumi.Input[_builtins.int] minimum_password_length: The minimum number of characters in the password.
-               Valid values: 8 to 32. Default value: 8.
+               Valid values: `8` to `32`. Default value: `8`.
         :param pulumi.Input[_builtins.bool] password_not_contain_user_name: Whether the user name is not allowed in the password. Value:
                - true: The password cannot contain the user name.
                - false (default): The user name can be included in the password.
         :param pulumi.Input[_builtins.int] password_reuse_prevention: Historical password check policy.
                Do not use the previous N Passwords. The value range of N is 0 to 24.
-               Default value: 0, indicating that the historical password check policy is not enabled.
+               Default value: `0`, indicating that the historical password check policy is not enabled.
         :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies whether the password must contain lowercase letters. Valid values:
                - true
                - false (default)
@@ -109,7 +109,7 @@ class PasswordPolicyArgs:
         """
         Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
         Value range: 0~32.
-        Default value: 0, which means that the password retry constraint is not enabled.
+        Default value: `0`, which means that the password retry constraint is not enabled.
         """
         return pulumi.get(self, "max_login_attemps")
 
@@ -123,7 +123,7 @@ class PasswordPolicyArgs:
         """
         Password validity period.
         Value range: 0~1095. Unit: days.
-        Default value: 0, which means never expires.
+        Default value: `0`, which means never expires.
         """
         return pulumi.get(self, "max_password_age")
 
@@ -136,7 +136,7 @@ class PasswordPolicyArgs:
     def minimum_password_different_character(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The minimum number of unique characters in the password.
-        Valid values: 0 to 8.
+        Valid values: `0` to `8`.
         The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         """
         return pulumi.get(self, "minimum_password_different_character")
@@ -150,7 +150,7 @@ class PasswordPolicyArgs:
     def minimum_password_length(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The minimum number of characters in the password.
-        Valid values: 8 to 32. Default value: 8.
+        Valid values: `8` to `32`. Default value: `8`.
         """
         return pulumi.get(self, "minimum_password_length")
 
@@ -178,7 +178,7 @@ class PasswordPolicyArgs:
         """
         Historical password check policy.
         Do not use the previous N Passwords. The value range of N is 0 to 24.
-        Default value: 0, indicating that the historical password check policy is not enabled.
+        Default value: `0`, indicating that the historical password check policy is not enabled.
         """
         return pulumi.get(self, "password_reuse_prevention")
 
@@ -265,21 +265,21 @@ class _PasswordPolicyState:
                - false (default): After the password expires, the RAM user can change the password and log on normally.
         :param pulumi.Input[_builtins.int] max_login_attemps: Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
                Value range: 0~32.
-               Default value: 0, which means that the password retry constraint is not enabled.
+               Default value: `0`, which means that the password retry constraint is not enabled.
         :param pulumi.Input[_builtins.int] max_password_age: Password validity period.
                Value range: 0~1095. Unit: days.
-               Default value: 0, which means never expires.
+               Default value: `0`, which means never expires.
         :param pulumi.Input[_builtins.int] minimum_password_different_character: The minimum number of unique characters in the password.
-               Valid values: 0 to 8.
+               Valid values: `0` to `8`.
                The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         :param pulumi.Input[_builtins.int] minimum_password_length: The minimum number of characters in the password.
-               Valid values: 8 to 32. Default value: 8.
+               Valid values: `8` to `32`. Default value: `8`.
         :param pulumi.Input[_builtins.bool] password_not_contain_user_name: Whether the user name is not allowed in the password. Value:
                - true: The password cannot contain the user name.
                - false (default): The user name can be included in the password.
         :param pulumi.Input[_builtins.int] password_reuse_prevention: Historical password check policy.
                Do not use the previous N Passwords. The value range of N is 0 to 24.
-               Default value: 0, indicating that the historical password check policy is not enabled.
+               Default value: `0`, indicating that the historical password check policy is not enabled.
         :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies whether the password must contain lowercase letters. Valid values:
                - true
                - false (default)
@@ -336,7 +336,7 @@ class _PasswordPolicyState:
         """
         Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
         Value range: 0~32.
-        Default value: 0, which means that the password retry constraint is not enabled.
+        Default value: `0`, which means that the password retry constraint is not enabled.
         """
         return pulumi.get(self, "max_login_attemps")
 
@@ -350,7 +350,7 @@ class _PasswordPolicyState:
         """
         Password validity period.
         Value range: 0~1095. Unit: days.
-        Default value: 0, which means never expires.
+        Default value: `0`, which means never expires.
         """
         return pulumi.get(self, "max_password_age")
 
@@ -363,7 +363,7 @@ class _PasswordPolicyState:
     def minimum_password_different_character(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The minimum number of unique characters in the password.
-        Valid values: 0 to 8.
+        Valid values: `0` to `8`.
         The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         """
         return pulumi.get(self, "minimum_password_different_character")
@@ -377,7 +377,7 @@ class _PasswordPolicyState:
     def minimum_password_length(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The minimum number of characters in the password.
-        Valid values: 8 to 32. Default value: 8.
+        Valid values: `8` to `32`. Default value: `8`.
         """
         return pulumi.get(self, "minimum_password_length")
 
@@ -405,7 +405,7 @@ class _PasswordPolicyState:
         """
         Historical password check policy.
         Do not use the previous N Passwords. The value range of N is 0 to 24.
-        Default value: 0, indicating that the historical password check policy is not enabled.
+        Default value: `0`, indicating that the historical password check policy is not enabled.
         """
         return pulumi.get(self, "password_reuse_prevention")
 
@@ -545,21 +545,21 @@ class PasswordPolicy(pulumi.CustomResource):
                - false (default): After the password expires, the RAM user can change the password and log on normally.
         :param pulumi.Input[_builtins.int] max_login_attemps: Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
                Value range: 0~32.
-               Default value: 0, which means that the password retry constraint is not enabled.
+               Default value: `0`, which means that the password retry constraint is not enabled.
         :param pulumi.Input[_builtins.int] max_password_age: Password validity period.
                Value range: 0~1095. Unit: days.
-               Default value: 0, which means never expires.
+               Default value: `0`, which means never expires.
         :param pulumi.Input[_builtins.int] minimum_password_different_character: The minimum number of unique characters in the password.
-               Valid values: 0 to 8.
+               Valid values: `0` to `8`.
                The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         :param pulumi.Input[_builtins.int] minimum_password_length: The minimum number of characters in the password.
-               Valid values: 8 to 32. Default value: 8.
+               Valid values: `8` to `32`. Default value: `8`.
         :param pulumi.Input[_builtins.bool] password_not_contain_user_name: Whether the user name is not allowed in the password. Value:
                - true: The password cannot contain the user name.
                - false (default): The user name can be included in the password.
         :param pulumi.Input[_builtins.int] password_reuse_prevention: Historical password check policy.
                Do not use the previous N Passwords. The value range of N is 0 to 24.
-               Default value: 0, indicating that the historical password check policy is not enabled.
+               Default value: `0`, indicating that the historical password check policy is not enabled.
         :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies whether the password must contain lowercase letters. Valid values:
                - true
                - false (default)
@@ -708,21 +708,21 @@ class PasswordPolicy(pulumi.CustomResource):
                - false (default): After the password expires, the RAM user can change the password and log on normally.
         :param pulumi.Input[_builtins.int] max_login_attemps: Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
                Value range: 0~32.
-               Default value: 0, which means that the password retry constraint is not enabled.
+               Default value: `0`, which means that the password retry constraint is not enabled.
         :param pulumi.Input[_builtins.int] max_password_age: Password validity period.
                Value range: 0~1095. Unit: days.
-               Default value: 0, which means never expires.
+               Default value: `0`, which means never expires.
         :param pulumi.Input[_builtins.int] minimum_password_different_character: The minimum number of unique characters in the password.
-               Valid values: 0 to 8.
+               Valid values: `0` to `8`.
                The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         :param pulumi.Input[_builtins.int] minimum_password_length: The minimum number of characters in the password.
-               Valid values: 8 to 32. Default value: 8.
+               Valid values: `8` to `32`. Default value: `8`.
         :param pulumi.Input[_builtins.bool] password_not_contain_user_name: Whether the user name is not allowed in the password. Value:
                - true: The password cannot contain the user name.
                - false (default): The user name can be included in the password.
         :param pulumi.Input[_builtins.int] password_reuse_prevention: Historical password check policy.
                Do not use the previous N Passwords. The value range of N is 0 to 24.
-               Default value: 0, indicating that the historical password check policy is not enabled.
+               Default value: `0`, indicating that the historical password check policy is not enabled.
         :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies whether the password must contain lowercase letters. Valid values:
                - true
                - false (default)
@@ -797,7 +797,7 @@ class PasswordPolicy(pulumi.CustomResource):
         """
         Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
         Value range: 0~32.
-        Default value: 0, which means that the password retry constraint is not enabled.
+        Default value: `0`, which means that the password retry constraint is not enabled.
         """
         return pulumi.get(self, "max_login_attemps")
 
@@ -807,7 +807,7 @@ class PasswordPolicy(pulumi.CustomResource):
         """
         Password validity period.
         Value range: 0~1095. Unit: days.
-        Default value: 0, which means never expires.
+        Default value: `0`, which means never expires.
         """
         return pulumi.get(self, "max_password_age")
 
@@ -816,7 +816,7 @@ class PasswordPolicy(pulumi.CustomResource):
     def minimum_password_different_character(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The minimum number of unique characters in the password.
-        Valid values: 0 to 8.
+        Valid values: `0` to `8`.
         The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         """
         return pulumi.get(self, "minimum_password_different_character")
@@ -826,7 +826,7 @@ class PasswordPolicy(pulumi.CustomResource):
     def minimum_password_length(self) -> pulumi.Output[_builtins.int]:
         """
         The minimum number of characters in the password.
-        Valid values: 8 to 32. Default value: 8.
+        Valid values: `8` to `32`. Default value: `8`.
         """
         return pulumi.get(self, "minimum_password_length")
 
@@ -846,7 +846,7 @@ class PasswordPolicy(pulumi.CustomResource):
         """
         Historical password check policy.
         Do not use the previous N Passwords. The value range of N is 0 to 24.
-        Default value: 0, indicating that the historical password check policy is not enabled.
+        Default value: `0`, indicating that the historical password check policy is not enabled.
         """
         return pulumi.get(self, "password_reuse_prevention")
 

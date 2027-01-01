@@ -14,7 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ContainerGroupAcrRegistryInfo struct {
-	// The domain name of the ACR Enterprise Edition instance. Defaults to all domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
+	// The ARN of a RAM role in the account that owns the container group. ECI assumes this role to obtain the image pull credential. On its own, it restricts which role ECI uses to pull images from an ACR Personal Edition instance, or from an ACR Enterprise Edition instance through its default domain, in the same account. To pull from an ACR Enterprise Edition instance in another account, set it together with `arnUser`. The role must trust `eci.aliyuncs.com` and be granted `AliyunSTSAssumeRoleAccess`. The value can be built with the provider-defined function `arnBuild`, for example `provider::alicloud::arn_build("ram", "", "<account-id>", "role/<role-name>")`.
+	ArnService *string `pulumi:"arnService"`
+	// The ARN of a RAM role in the account that owns the ACR Enterprise Edition instance, used for cross-account image pulling. It must be set together with `arnService`. The role must trust the role specified by `arnService` and be granted image pull permissions on the instance, for example `cr:GetAuthorizationToken` and `cr:PullRepository` (the official example grants `AliyunContainerRegistryFullAccess`). When the instance is accessed through a custom domain, `instanceId` is required.
+	//
+	// > **NOTE:** `arnService` and `arnUser` are create-time inputs. They are retained in Terraform state after creation, but cannot be retrieved from an existing container group during import. Configuring them after import requires replacement of the container group. Review the plan before applying configuration to an imported group.
+	ArnUser *string `pulumi:"arnUser"`
+	// The domain name of the ACR Enterprise Edition instance. Defaults to `all` domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
 	Domains []string `pulumi:"domains"`
 	// The ACR enterprise edition example ID.
 	InstanceId *string `pulumi:"instanceId"`
@@ -36,7 +42,13 @@ type ContainerGroupAcrRegistryInfoInput interface {
 }
 
 type ContainerGroupAcrRegistryInfoArgs struct {
-	// The domain name of the ACR Enterprise Edition instance. Defaults to all domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
+	// The ARN of a RAM role in the account that owns the container group. ECI assumes this role to obtain the image pull credential. On its own, it restricts which role ECI uses to pull images from an ACR Personal Edition instance, or from an ACR Enterprise Edition instance through its default domain, in the same account. To pull from an ACR Enterprise Edition instance in another account, set it together with `arnUser`. The role must trust `eci.aliyuncs.com` and be granted `AliyunSTSAssumeRoleAccess`. The value can be built with the provider-defined function `arnBuild`, for example `provider::alicloud::arn_build("ram", "", "<account-id>", "role/<role-name>")`.
+	ArnService pulumi.StringPtrInput `pulumi:"arnService"`
+	// The ARN of a RAM role in the account that owns the ACR Enterprise Edition instance, used for cross-account image pulling. It must be set together with `arnService`. The role must trust the role specified by `arnService` and be granted image pull permissions on the instance, for example `cr:GetAuthorizationToken` and `cr:PullRepository` (the official example grants `AliyunContainerRegistryFullAccess`). When the instance is accessed through a custom domain, `instanceId` is required.
+	//
+	// > **NOTE:** `arnService` and `arnUser` are create-time inputs. They are retained in Terraform state after creation, but cannot be retrieved from an existing container group during import. Configuring them after import requires replacement of the container group. Review the plan before applying configuration to an imported group.
+	ArnUser pulumi.StringPtrInput `pulumi:"arnUser"`
+	// The domain name of the ACR Enterprise Edition instance. Defaults to `all` domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
 	Domains pulumi.StringArrayInput `pulumi:"domains"`
 	// The ACR enterprise edition example ID.
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
@@ -97,7 +109,19 @@ func (o ContainerGroupAcrRegistryInfoOutput) ToContainerGroupAcrRegistryInfoOutp
 	return o
 }
 
-// The domain name of the ACR Enterprise Edition instance. Defaults to all domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
+// The ARN of a RAM role in the account that owns the container group. ECI assumes this role to obtain the image pull credential. On its own, it restricts which role ECI uses to pull images from an ACR Personal Edition instance, or from an ACR Enterprise Edition instance through its default domain, in the same account. To pull from an ACR Enterprise Edition instance in another account, set it together with `arnUser`. The role must trust `eci.aliyuncs.com` and be granted `AliyunSTSAssumeRoleAccess`. The value can be built with the provider-defined function `arnBuild`, for example `provider::alicloud::arn_build("ram", "", "<account-id>", "role/<role-name>")`.
+func (o ContainerGroupAcrRegistryInfoOutput) ArnService() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ContainerGroupAcrRegistryInfo) *string { return v.ArnService }).(pulumi.StringPtrOutput)
+}
+
+// The ARN of a RAM role in the account that owns the ACR Enterprise Edition instance, used for cross-account image pulling. It must be set together with `arnService`. The role must trust the role specified by `arnService` and be granted image pull permissions on the instance, for example `cr:GetAuthorizationToken` and `cr:PullRepository` (the official example grants `AliyunContainerRegistryFullAccess`). When the instance is accessed through a custom domain, `instanceId` is required.
+//
+// > **NOTE:** `arnService` and `arnUser` are create-time inputs. They are retained in Terraform state after creation, but cannot be retrieved from an existing container group during import. Configuring them after import requires replacement of the container group. Review the plan before applying configuration to an imported group.
+func (o ContainerGroupAcrRegistryInfoOutput) ArnUser() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ContainerGroupAcrRegistryInfo) *string { return v.ArnUser }).(pulumi.StringPtrOutput)
+}
+
+// The domain name of the ACR Enterprise Edition instance. Defaults to `all` domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
 func (o ContainerGroupAcrRegistryInfoOutput) Domains() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ContainerGroupAcrRegistryInfo) []string { return v.Domains }).(pulumi.StringArrayOutput)
 }
@@ -3504,6 +3528,7 @@ func (o ContainerGroupSecurityContextSysctlArrayOutput) Index(i pulumi.IntInput)
 
 type ContainerGroupVolume struct {
 	// The paths of the ConfigFile volume. See `configFileVolumeConfigFileToPaths` below.
+	//
 	// > **NOTE:** Every volumes mounted must have `name` and `type` attributes.
 	ConfigFileVolumeConfigFileToPaths []ContainerGroupVolumeConfigFileVolumeConfigFileToPath `pulumi:"configFileVolumeConfigFileToPaths"`
 	// The ID of DiskVolume.
@@ -3541,6 +3566,7 @@ type ContainerGroupVolumeInput interface {
 
 type ContainerGroupVolumeArgs struct {
 	// The paths of the ConfigFile volume. See `configFileVolumeConfigFileToPaths` below.
+	//
 	// > **NOTE:** Every volumes mounted must have `name` and `type` attributes.
 	ConfigFileVolumeConfigFileToPaths ContainerGroupVolumeConfigFileVolumeConfigFileToPathArrayInput `pulumi:"configFileVolumeConfigFileToPaths"`
 	// The ID of DiskVolume.
@@ -3617,6 +3643,7 @@ func (o ContainerGroupVolumeOutput) ToContainerGroupVolumeOutputWithContext(ctx 
 }
 
 // The paths of the ConfigFile volume. See `configFileVolumeConfigFileToPaths` below.
+//
 // > **NOTE:** Every volumes mounted must have `name` and `type` attributes.
 func (o ContainerGroupVolumeOutput) ConfigFileVolumeConfigFileToPaths() ContainerGroupVolumeConfigFileVolumeConfigFileToPathArrayOutput {
 	return o.ApplyT(func(v ContainerGroupVolume) []ContainerGroupVolumeConfigFileVolumeConfigFileToPath {
@@ -3913,8 +3940,11 @@ func (o ImageCacheImageRegistryCredentialArrayOutput) Index(i pulumi.IntInput) I
 }
 
 type OpenApiImageCacheImageRegistryCredential struct {
+	// The password of the Image Registry.
 	Password *string `pulumi:"password"`
-	Server   *string `pulumi:"server"`
+	// The address of Image Registry without `http://` or `https://`.
+	Server *string `pulumi:"server"`
+	// The user name of Image Registry.
 	UserName *string `pulumi:"userName"`
 }
 
@@ -3930,8 +3960,11 @@ type OpenApiImageCacheImageRegistryCredentialInput interface {
 }
 
 type OpenApiImageCacheImageRegistryCredentialArgs struct {
+	// The password of the Image Registry.
 	Password pulumi.StringPtrInput `pulumi:"password"`
-	Server   pulumi.StringPtrInput `pulumi:"server"`
+	// The address of Image Registry without `http://` or `https://`.
+	Server pulumi.StringPtrInput `pulumi:"server"`
+	// The user name of Image Registry.
 	UserName pulumi.StringPtrInput `pulumi:"userName"`
 }
 
@@ -3986,14 +4019,17 @@ func (o OpenApiImageCacheImageRegistryCredentialOutput) ToOpenApiImageCacheImage
 	return o
 }
 
+// The password of the Image Registry.
 func (o OpenApiImageCacheImageRegistryCredentialOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OpenApiImageCacheImageRegistryCredential) *string { return v.Password }).(pulumi.StringPtrOutput)
 }
 
+// The address of Image Registry without `http://` or `https://`.
 func (o OpenApiImageCacheImageRegistryCredentialOutput) Server() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OpenApiImageCacheImageRegistryCredential) *string { return v.Server }).(pulumi.StringPtrOutput)
 }
 
+// The user name of Image Registry.
 func (o OpenApiImageCacheImageRegistryCredentialOutput) UserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OpenApiImageCacheImageRegistryCredential) *string { return v.UserName }).(pulumi.StringPtrOutput)
 }
@@ -4134,64 +4170,65 @@ func (o VirtualNodeTaintArrayOutput) Index(i pulumi.IntInput) VirtualNodeTaintOu
 }
 
 type GetContainerGroupsGroup struct {
-	// The id if ContainerGroup.
+	// (String) The id if ContainerGroup.
 	ContainerGroupId string `pulumi:"containerGroupId"`
 	// The name of ContainerGroup.
 	ContainerGroupName string `pulumi:"containerGroupName"`
-	// A list of containers. Each element contains the following attributes:
+	// A list of containers.
 	Containers []GetContainerGroupsGroupContainer `pulumi:"containers"`
-	// The amount of CPU resources allocated to the container group.
-	Cpu      float64 `pulumi:"cpu"`
-	Discount int     `pulumi:"discount"`
+	// (Float) The amount of CPU resources allocated to the container.
+	Cpu float64 `pulumi:"cpu"`
+	// (Int) The discount of the container group.
+	Discount int `pulumi:"discount"`
 	// The DNS settings.
 	DnsConfigs []GetContainerGroupsGroupDnsConfig `pulumi:"dnsConfigs"`
 	// The security context of the container group.
 	EciSecurityContexts []GetContainerGroupsGroupEciSecurityContext `pulumi:"eciSecurityContexts"`
-	// The ID of the ENI instance.
+	// (String) The ID of the ENI instance.
 	EniInstanceId string `pulumi:"eniInstanceId"`
 	// The events of the container group. Maximum: `50`.
 	Events []GetContainerGroupsGroupEvent `pulumi:"events"`
-	// The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+	// (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+	// (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
 	FailedTime string `pulumi:"failedTime"`
 	// The mapping between host names and IP addresses for a container in the container group.
 	HostAliases []GetContainerGroupsGroupHostAlias `pulumi:"hostAliases"`
-	// The ID of the Container Group.
+	// (String) The ID of the Container Group.
 	Id string `pulumi:"id"`
-	// A list of init containers. Each element contains the following attributes:
+	// A list of init containers.
 	InitContainers []GetContainerGroupsGroupInitContainer `pulumi:"initContainers"`
-	// The type of the ECS instance.
+	// (String) The type of the ECS instance.
 	InstanceType string `pulumi:"instanceType"`
-	// The public IP address of the container group.
+	// (String) The public IP address of the container group.
 	InternetIp string `pulumi:"internetIp"`
-	// The internal IP address of the container group.
+	// (String) The internal IP address of the container group.
 	IntranetIp string `pulumi:"intranetIp"`
-	// The IPv6 address.
+	// (String) The IPv6 address.
 	Ipv6Address string `pulumi:"ipv6Address"`
-	// The amount of memory resources allocated to the container group.
+	// (Float) The amount of memory resources allocated to the container.
 	Memory float64 `pulumi:"memory"`
-	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+	// (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName string `pulumi:"ramRoleName"`
 	// The ID of the resource group to which the container group belongs. If you have not specified a resource group for the container group, it is added to the default resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The restart policy of the container group.
+	// (String) The restart policy of the container group.
 	RestartPolicy string `pulumi:"restartPolicy"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The status of container.
+	// The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
 	Status string `pulumi:"status"`
-	// The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+	// (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
 	SucceededTime string `pulumi:"succeededTime"`
-	// The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The information about the mounted volume. You can mount up to 20 volumes.
 	Volumes []GetContainerGroupsGroupVolume `pulumi:"volumes"`
-	// The if of vpc.
+	// (String) The if of vpc.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
 	VswitchId string `pulumi:"vswitchId"`
-	// The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -4207,64 +4244,65 @@ type GetContainerGroupsGroupInput interface {
 }
 
 type GetContainerGroupsGroupArgs struct {
-	// The id if ContainerGroup.
+	// (String) The id if ContainerGroup.
 	ContainerGroupId pulumi.StringInput `pulumi:"containerGroupId"`
 	// The name of ContainerGroup.
 	ContainerGroupName pulumi.StringInput `pulumi:"containerGroupName"`
-	// A list of containers. Each element contains the following attributes:
+	// A list of containers.
 	Containers GetContainerGroupsGroupContainerArrayInput `pulumi:"containers"`
-	// The amount of CPU resources allocated to the container group.
-	Cpu      pulumi.Float64Input `pulumi:"cpu"`
-	Discount pulumi.IntInput     `pulumi:"discount"`
+	// (Float) The amount of CPU resources allocated to the container.
+	Cpu pulumi.Float64Input `pulumi:"cpu"`
+	// (Int) The discount of the container group.
+	Discount pulumi.IntInput `pulumi:"discount"`
 	// The DNS settings.
 	DnsConfigs GetContainerGroupsGroupDnsConfigArrayInput `pulumi:"dnsConfigs"`
 	// The security context of the container group.
 	EciSecurityContexts GetContainerGroupsGroupEciSecurityContextArrayInput `pulumi:"eciSecurityContexts"`
-	// The ID of the ENI instance.
+	// (String) The ID of the ENI instance.
 	EniInstanceId pulumi.StringInput `pulumi:"eniInstanceId"`
 	// The events of the container group. Maximum: `50`.
 	Events GetContainerGroupsGroupEventArrayInput `pulumi:"events"`
-	// The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+	// (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+	// (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
 	FailedTime pulumi.StringInput `pulumi:"failedTime"`
 	// The mapping between host names and IP addresses for a container in the container group.
 	HostAliases GetContainerGroupsGroupHostAliasArrayInput `pulumi:"hostAliases"`
-	// The ID of the Container Group.
+	// (String) The ID of the Container Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of init containers. Each element contains the following attributes:
+	// A list of init containers.
 	InitContainers GetContainerGroupsGroupInitContainerArrayInput `pulumi:"initContainers"`
-	// The type of the ECS instance.
+	// (String) The type of the ECS instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The public IP address of the container group.
+	// (String) The public IP address of the container group.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The internal IP address of the container group.
+	// (String) The internal IP address of the container group.
 	IntranetIp pulumi.StringInput `pulumi:"intranetIp"`
-	// The IPv6 address.
+	// (String) The IPv6 address.
 	Ipv6Address pulumi.StringInput `pulumi:"ipv6Address"`
-	// The amount of memory resources allocated to the container group.
+	// (Float) The amount of memory resources allocated to the container.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+	// (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
 	// The ID of the resource group to which the container group belongs. If you have not specified a resource group for the container group, it is added to the default resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The restart policy of the container group.
+	// (String) The restart policy of the container group.
 	RestartPolicy pulumi.StringInput `pulumi:"restartPolicy"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The status of container.
+	// The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+	// (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
 	SucceededTime pulumi.StringInput `pulumi:"succeededTime"`
-	// The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The information about the mounted volume. You can mount up to 20 volumes.
 	Volumes GetContainerGroupsGroupVolumeArrayInput `pulumi:"volumes"`
-	// The if of vpc.
+	// (String) The if of vpc.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -4319,7 +4357,7 @@ func (o GetContainerGroupsGroupOutput) ToGetContainerGroupsGroupOutputWithContex
 	return o
 }
 
-// The id if ContainerGroup.
+// (String) The id if ContainerGroup.
 func (o GetContainerGroupsGroupOutput) ContainerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.ContainerGroupId }).(pulumi.StringOutput)
 }
@@ -4329,16 +4367,17 @@ func (o GetContainerGroupsGroupOutput) ContainerGroupName() pulumi.StringOutput 
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.ContainerGroupName }).(pulumi.StringOutput)
 }
 
-// A list of containers. Each element contains the following attributes:
+// A list of containers.
 func (o GetContainerGroupsGroupOutput) Containers() GetContainerGroupsGroupContainerArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) []GetContainerGroupsGroupContainer { return v.Containers }).(GetContainerGroupsGroupContainerArrayOutput)
 }
 
-// The amount of CPU resources allocated to the container group.
+// (Float) The amount of CPU resources allocated to the container.
 func (o GetContainerGroupsGroupOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetContainerGroupsGroup) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
 
+// (Int) The discount of the container group.
 func (o GetContainerGroupsGroupOutput) Discount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) int { return v.Discount }).(pulumi.IntOutput)
 }
@@ -4355,7 +4394,7 @@ func (o GetContainerGroupsGroupOutput) EciSecurityContexts() GetContainerGroupsG
 	}).(GetContainerGroupsGroupEciSecurityContextArrayOutput)
 }
 
-// The ID of the ENI instance.
+// (String) The ID of the ENI instance.
 func (o GetContainerGroupsGroupOutput) EniInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.EniInstanceId }).(pulumi.StringOutput)
 }
@@ -4365,12 +4404,12 @@ func (o GetContainerGroupsGroupOutput) Events() GetContainerGroupsGroupEventArra
 	return o.ApplyT(func(v GetContainerGroupsGroup) []GetContainerGroupsGroupEvent { return v.Events }).(GetContainerGroupsGroupEventArrayOutput)
 }
 
-// The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+// (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
 func (o GetContainerGroupsGroupOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+// (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
 func (o GetContainerGroupsGroupOutput) FailedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.FailedTime }).(pulumi.StringOutput)
 }
@@ -4380,42 +4419,42 @@ func (o GetContainerGroupsGroupOutput) HostAliases() GetContainerGroupsGroupHost
 	return o.ApplyT(func(v GetContainerGroupsGroup) []GetContainerGroupsGroupHostAlias { return v.HostAliases }).(GetContainerGroupsGroupHostAliasArrayOutput)
 }
 
-// The ID of the Container Group.
+// (String) The ID of the Container Group.
 func (o GetContainerGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of init containers. Each element contains the following attributes:
+// A list of init containers.
 func (o GetContainerGroupsGroupOutput) InitContainers() GetContainerGroupsGroupInitContainerArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) []GetContainerGroupsGroupInitContainer { return v.InitContainers }).(GetContainerGroupsGroupInitContainerArrayOutput)
 }
 
-// The type of the ECS instance.
+// (String) The type of the ECS instance.
 func (o GetContainerGroupsGroupOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The public IP address of the container group.
+// (String) The public IP address of the container group.
 func (o GetContainerGroupsGroupOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The internal IP address of the container group.
+// (String) The internal IP address of the container group.
 func (o GetContainerGroupsGroupOutput) IntranetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.IntranetIp }).(pulumi.StringOutput)
 }
 
-// The IPv6 address.
+// (String) The IPv6 address.
 func (o GetContainerGroupsGroupOutput) Ipv6Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.Ipv6Address }).(pulumi.StringOutput)
 }
 
-// The amount of memory resources allocated to the container group.
+// (Float) The amount of memory resources allocated to the container.
 func (o GetContainerGroupsGroupOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetContainerGroupsGroup) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+// (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 func (o GetContainerGroupsGroupOutput) RamRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.RamRoleName }).(pulumi.StringOutput)
 }
@@ -4425,27 +4464,27 @@ func (o GetContainerGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The restart policy of the container group.
+// (String) The restart policy of the container group.
 func (o GetContainerGroupsGroupOutput) RestartPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.RestartPolicy }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetContainerGroupsGroupOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The status of container.
+// The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
 func (o GetContainerGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+// (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
 func (o GetContainerGroupsGroupOutput) SucceededTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.SucceededTime }).(pulumi.StringOutput)
 }
 
-// The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+// A mapping of tags to assign to the resource.
 func (o GetContainerGroupsGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -4455,17 +4494,17 @@ func (o GetContainerGroupsGroupOutput) Volumes() GetContainerGroupsGroupVolumeAr
 	return o.ApplyT(func(v GetContainerGroupsGroup) []GetContainerGroupsGroupVolume { return v.Volumes }).(GetContainerGroupsGroupVolumeArrayOutput)
 }
 
-// The if of vpc.
+// (String) The if of vpc.
 func (o GetContainerGroupsGroupOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
 func (o GetContainerGroupsGroupOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 func (o GetContainerGroupsGroupOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroup) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -4491,33 +4530,33 @@ func (o GetContainerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetContaine
 }
 
 type GetContainerGroupsGroupContainer struct {
-	// The arguments passed to the commands. Maximum: `10`.
+	// (List) The arguments passed to the commands.
 	Args []string `pulumi:"args"`
-	// The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+	// (List) The commands run by the container.
 	Commands []string `pulumi:"commands"`
-	// The amount of CPU resources allocated to the container.
+	// (Float) The amount of CPU resources allocated to the container.
 	Cpu float64 `pulumi:"cpu"`
 	// The environment variables.
 	EnvironmentVars []GetContainerGroupsGroupContainerEnvironmentVar `pulumi:"environmentVars"`
-	// The amount of GPU resources allocated to the container.
+	// (Int) The amount of GPU resources allocated to the container.
 	Gpu int `pulumi:"gpu"`
-	// The image of the container.
+	// (String) The image of the container.
 	Image string `pulumi:"image"`
-	// The policy for pulling an image.
+	// (String) The policy for pulling an image.
 	ImagePullPolicy string `pulumi:"imagePullPolicy"`
-	// The amount of memory resources allocated to the container.
+	// (Float) The amount of memory resources allocated to the container.
 	Memory float64 `pulumi:"memory"`
-	// The name of the container.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// The list of exposed ports and protocols. Maximum: 100.
+	// The exposed ports and protocols. Maximum: `100`.
 	Ports []GetContainerGroupsGroupContainerPort `pulumi:"ports"`
-	// Indicates whether the container is ready.
+	// (Bool) Indicates whether the container is ready.
 	Ready bool `pulumi:"ready"`
-	// The number of times that the container has restarted.
+	// (Int) The number of times that the container has restarted.
 	RestartCount int `pulumi:"restartCount"`
 	// The list of volumes mounted to the container.
 	VolumeMounts []GetContainerGroupsGroupContainerVolumeMount `pulumi:"volumeMounts"`
-	// The working directory of the container.
+	// (String) The working directory of the container.
 	WorkingDir string `pulumi:"workingDir"`
 }
 
@@ -4533,33 +4572,33 @@ type GetContainerGroupsGroupContainerInput interface {
 }
 
 type GetContainerGroupsGroupContainerArgs struct {
-	// The arguments passed to the commands. Maximum: `10`.
+	// (List) The arguments passed to the commands.
 	Args pulumi.StringArrayInput `pulumi:"args"`
-	// The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+	// (List) The commands run by the container.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
-	// The amount of CPU resources allocated to the container.
+	// (Float) The amount of CPU resources allocated to the container.
 	Cpu pulumi.Float64Input `pulumi:"cpu"`
 	// The environment variables.
 	EnvironmentVars GetContainerGroupsGroupContainerEnvironmentVarArrayInput `pulumi:"environmentVars"`
-	// The amount of GPU resources allocated to the container.
+	// (Int) The amount of GPU resources allocated to the container.
 	Gpu pulumi.IntInput `pulumi:"gpu"`
-	// The image of the container.
+	// (String) The image of the container.
 	Image pulumi.StringInput `pulumi:"image"`
-	// The policy for pulling an image.
+	// (String) The policy for pulling an image.
 	ImagePullPolicy pulumi.StringInput `pulumi:"imagePullPolicy"`
-	// The amount of memory resources allocated to the container.
+	// (Float) The amount of memory resources allocated to the container.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// The name of the container.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The list of exposed ports and protocols. Maximum: 100.
+	// The exposed ports and protocols. Maximum: `100`.
 	Ports GetContainerGroupsGroupContainerPortArrayInput `pulumi:"ports"`
-	// Indicates whether the container is ready.
+	// (Bool) Indicates whether the container is ready.
 	Ready pulumi.BoolInput `pulumi:"ready"`
-	// The number of times that the container has restarted.
+	// (Int) The number of times that the container has restarted.
 	RestartCount pulumi.IntInput `pulumi:"restartCount"`
 	// The list of volumes mounted to the container.
 	VolumeMounts GetContainerGroupsGroupContainerVolumeMountArrayInput `pulumi:"volumeMounts"`
-	// The working directory of the container.
+	// (String) The working directory of the container.
 	WorkingDir pulumi.StringInput `pulumi:"workingDir"`
 }
 
@@ -4614,17 +4653,17 @@ func (o GetContainerGroupsGroupContainerOutput) ToGetContainerGroupsGroupContain
 	return o
 }
 
-// The arguments passed to the commands. Maximum: `10`.
+// (List) The arguments passed to the commands.
 func (o GetContainerGroupsGroupContainerOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) []string { return v.Args }).(pulumi.StringArrayOutput)
 }
 
-// The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+// (List) The commands run by the container.
 func (o GetContainerGroupsGroupContainerOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
-// The amount of CPU resources allocated to the container.
+// (Float) The amount of CPU resources allocated to the container.
 func (o GetContainerGroupsGroupContainerOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
@@ -4636,42 +4675,42 @@ func (o GetContainerGroupsGroupContainerOutput) EnvironmentVars() GetContainerGr
 	}).(GetContainerGroupsGroupContainerEnvironmentVarArrayOutput)
 }
 
-// The amount of GPU resources allocated to the container.
+// (Int) The amount of GPU resources allocated to the container.
 func (o GetContainerGroupsGroupContainerOutput) Gpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) int { return v.Gpu }).(pulumi.IntOutput)
 }
 
-// The image of the container.
+// (String) The image of the container.
 func (o GetContainerGroupsGroupContainerOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) string { return v.Image }).(pulumi.StringOutput)
 }
 
-// The policy for pulling an image.
+// (String) The policy for pulling an image.
 func (o GetContainerGroupsGroupContainerOutput) ImagePullPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) string { return v.ImagePullPolicy }).(pulumi.StringOutput)
 }
 
-// The amount of memory resources allocated to the container.
+// (Float) The amount of memory resources allocated to the container.
 func (o GetContainerGroupsGroupContainerOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// The name of the container.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupContainerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The list of exposed ports and protocols. Maximum: 100.
+// The exposed ports and protocols. Maximum: `100`.
 func (o GetContainerGroupsGroupContainerOutput) Ports() GetContainerGroupsGroupContainerPortArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) []GetContainerGroupsGroupContainerPort { return v.Ports }).(GetContainerGroupsGroupContainerPortArrayOutput)
 }
 
-// Indicates whether the container is ready.
+// (Bool) Indicates whether the container is ready.
 func (o GetContainerGroupsGroupContainerOutput) Ready() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) bool { return v.Ready }).(pulumi.BoolOutput)
 }
 
-// The number of times that the container has restarted.
+// (Int) The number of times that the container has restarted.
 func (o GetContainerGroupsGroupContainerOutput) RestartCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) int { return v.RestartCount }).(pulumi.IntOutput)
 }
@@ -4683,7 +4722,7 @@ func (o GetContainerGroupsGroupContainerOutput) VolumeMounts() GetContainerGroup
 	}).(GetContainerGroupsGroupContainerVolumeMountArrayOutput)
 }
 
-// The working directory of the container.
+// (String) The working directory of the container.
 func (o GetContainerGroupsGroupContainerOutput) WorkingDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainer) string { return v.WorkingDir }).(pulumi.StringOutput)
 }
@@ -4709,9 +4748,9 @@ func (o GetContainerGroupsGroupContainerArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetContainerGroupsGroupContainerEnvironmentVar struct {
-	// The name of the variable.
+	// (String) The name of the variable.
 	Key string `pulumi:"key"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value string `pulumi:"value"`
 }
 
@@ -4727,9 +4766,9 @@ type GetContainerGroupsGroupContainerEnvironmentVarInput interface {
 }
 
 type GetContainerGroupsGroupContainerEnvironmentVarArgs struct {
-	// The name of the variable.
+	// (String) The name of the variable.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -4784,12 +4823,12 @@ func (o GetContainerGroupsGroupContainerEnvironmentVarOutput) ToGetContainerGrou
 	return o
 }
 
-// The name of the variable.
+// (String) The name of the variable.
 func (o GetContainerGroupsGroupContainerEnvironmentVarOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerEnvironmentVar) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the variable.
+// (String) The value of the variable.
 func (o GetContainerGroupsGroupContainerEnvironmentVarOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerEnvironmentVar) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -4815,9 +4854,9 @@ func (o GetContainerGroupsGroupContainerEnvironmentVarArrayOutput) Index(i pulum
 }
 
 type GetContainerGroupsGroupContainerPort struct {
-	// The port number. Valid values: 1 to 65535.
+	// (Int) The port number. Valid values: `1` to `65535`.
 	Port int `pulumi:"port"`
-	// Valid values: `TCP` and `UDP`.
+	// (String) Valid values: `TCP` and `UDP`.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -4833,9 +4872,9 @@ type GetContainerGroupsGroupContainerPortInput interface {
 }
 
 type GetContainerGroupsGroupContainerPortArgs struct {
-	// The port number. Valid values: 1 to 65535.
+	// (Int) The port number. Valid values: `1` to `65535`.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Valid values: `TCP` and `UDP`.
+	// (String) Valid values: `TCP` and `UDP`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -4890,12 +4929,12 @@ func (o GetContainerGroupsGroupContainerPortOutput) ToGetContainerGroupsGroupCon
 	return o
 }
 
-// The port number. Valid values: 1 to 65535.
+// (Int) The port number. Valid values: `1` to `65535`.
 func (o GetContainerGroupsGroupContainerPortOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerPort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Valid values: `TCP` and `UDP`.
+// (String) Valid values: `TCP` and `UDP`.
 func (o GetContainerGroupsGroupContainerPortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerPort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -4921,11 +4960,11 @@ func (o GetContainerGroupsGroupContainerPortArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetContainerGroupsGroupContainerVolumeMount struct {
-	// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+	// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
 	MountPath string `pulumi:"mountPath"`
-	// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// Default value: `false`.
+	// (Bool) Default value: `false`.
 	ReadOnly bool `pulumi:"readOnly"`
 }
 
@@ -4941,11 +4980,11 @@ type GetContainerGroupsGroupContainerVolumeMountInput interface {
 }
 
 type GetContainerGroupsGroupContainerVolumeMountArgs struct {
-	// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+	// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
 	MountPath pulumi.StringInput `pulumi:"mountPath"`
-	// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Default value: `false`.
+	// (Bool) Default value: `false`.
 	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
 }
 
@@ -5000,17 +5039,17 @@ func (o GetContainerGroupsGroupContainerVolumeMountOutput) ToGetContainerGroupsG
 	return o
 }
 
-// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
 func (o GetContainerGroupsGroupContainerVolumeMountOutput) MountPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerVolumeMount) string { return v.MountPath }).(pulumi.StringOutput)
 }
 
-// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupContainerVolumeMountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerVolumeMount) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Default value: `false`.
+// (Bool) Default value: `false`.
 func (o GetContainerGroupsGroupContainerVolumeMountOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupContainerVolumeMount) bool { return v.ReadOnly }).(pulumi.BoolOutput)
 }
@@ -5036,11 +5075,11 @@ func (o GetContainerGroupsGroupContainerVolumeMountArrayOutput) Index(i pulumi.I
 }
 
 type GetContainerGroupsGroupDnsConfig struct {
-	// The list of DNS server IP addresses.
+	// (List) The list of DNS server IP addresses.
 	NameServers []string `pulumi:"nameServers"`
 	// The list of objects. Each object is a name-value pair. The value is optional.
 	Options []GetContainerGroupsGroupDnsConfigOption `pulumi:"options"`
-	// The list of DNS lookup domains.
+	// (List) The list of DNS lookup domains.
 	Searches []string `pulumi:"searches"`
 }
 
@@ -5056,11 +5095,11 @@ type GetContainerGroupsGroupDnsConfigInput interface {
 }
 
 type GetContainerGroupsGroupDnsConfigArgs struct {
-	// The list of DNS server IP addresses.
+	// (List) The list of DNS server IP addresses.
 	NameServers pulumi.StringArrayInput `pulumi:"nameServers"`
 	// The list of objects. Each object is a name-value pair. The value is optional.
 	Options GetContainerGroupsGroupDnsConfigOptionArrayInput `pulumi:"options"`
-	// The list of DNS lookup domains.
+	// (List) The list of DNS lookup domains.
 	Searches pulumi.StringArrayInput `pulumi:"searches"`
 }
 
@@ -5115,7 +5154,7 @@ func (o GetContainerGroupsGroupDnsConfigOutput) ToGetContainerGroupsGroupDnsConf
 	return o
 }
 
-// The list of DNS server IP addresses.
+// (List) The list of DNS server IP addresses.
 func (o GetContainerGroupsGroupDnsConfigOutput) NameServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupDnsConfig) []string { return v.NameServers }).(pulumi.StringArrayOutput)
 }
@@ -5125,7 +5164,7 @@ func (o GetContainerGroupsGroupDnsConfigOutput) Options() GetContainerGroupsGrou
 	return o.ApplyT(func(v GetContainerGroupsGroupDnsConfig) []GetContainerGroupsGroupDnsConfigOption { return v.Options }).(GetContainerGroupsGroupDnsConfigOptionArrayOutput)
 }
 
-// The list of DNS lookup domains.
+// (List) The list of DNS lookup domains.
 func (o GetContainerGroupsGroupDnsConfigOutput) Searches() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupDnsConfig) []string { return v.Searches }).(pulumi.StringArrayOutput)
 }
@@ -5151,9 +5190,9 @@ func (o GetContainerGroupsGroupDnsConfigArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetContainerGroupsGroupDnsConfigOption struct {
-	// The name of the object variable.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// The value of the object variable.
+	// (String) The value of the variable.
 	Value string `pulumi:"value"`
 }
 
@@ -5169,9 +5208,9 @@ type GetContainerGroupsGroupDnsConfigOptionInput interface {
 }
 
 type GetContainerGroupsGroupDnsConfigOptionArgs struct {
-	// The name of the object variable.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value of the object variable.
+	// (String) The value of the variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -5226,12 +5265,12 @@ func (o GetContainerGroupsGroupDnsConfigOptionOutput) ToGetContainerGroupsGroupD
 	return o
 }
 
-// The name of the object variable.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupDnsConfigOptionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupDnsConfigOption) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value of the object variable.
+// (String) The value of the variable.
 func (o GetContainerGroupsGroupDnsConfigOptionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupDnsConfigOption) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -5356,9 +5395,9 @@ func (o GetContainerGroupsGroupEciSecurityContextArrayOutput) Index(i pulumi.Int
 }
 
 type GetContainerGroupsGroupEciSecurityContextSysctl struct {
-	// The name of the variable.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value string `pulumi:"value"`
 }
 
@@ -5374,9 +5413,9 @@ type GetContainerGroupsGroupEciSecurityContextSysctlInput interface {
 }
 
 type GetContainerGroupsGroupEciSecurityContextSysctlArgs struct {
-	// The name of the variable.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -5431,12 +5470,12 @@ func (o GetContainerGroupsGroupEciSecurityContextSysctlOutput) ToGetContainerGro
 	return o
 }
 
-// The name of the variable.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupEciSecurityContextSysctlOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEciSecurityContextSysctl) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value of the variable.
+// (String) The value of the variable.
 func (o GetContainerGroupsGroupEciSecurityContextSysctlOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEciSecurityContextSysctl) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -5462,19 +5501,19 @@ func (o GetContainerGroupsGroupEciSecurityContextSysctlArrayOutput) Index(i pulu
 }
 
 type GetContainerGroupsGroupEvent struct {
-	// The number of events.
+	// (Int) The number of events.
 	Count int `pulumi:"count"`
-	// The time when the event started.
+	// (String) The time when the event started.
 	FirstTimestamp string `pulumi:"firstTimestamp"`
-	// The time when the event ended.
+	// (String) The time when the event ended.
 	LastTimestamp string `pulumi:"lastTimestamp"`
-	// The content of the event.
+	// (String) The content of the event.
 	Message string `pulumi:"message"`
-	// The name of the object to which the event belongs.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// The name of the event.
+	// (String) The name of the event.
 	Reason string `pulumi:"reason"`
-	// The type of the event. Valid values: Normal and Warning.
+	// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
 	Type string `pulumi:"type"`
 }
 
@@ -5490,19 +5529,19 @@ type GetContainerGroupsGroupEventInput interface {
 }
 
 type GetContainerGroupsGroupEventArgs struct {
-	// The number of events.
+	// (Int) The number of events.
 	Count pulumi.IntInput `pulumi:"count"`
-	// The time when the event started.
+	// (String) The time when the event started.
 	FirstTimestamp pulumi.StringInput `pulumi:"firstTimestamp"`
-	// The time when the event ended.
+	// (String) The time when the event ended.
 	LastTimestamp pulumi.StringInput `pulumi:"lastTimestamp"`
-	// The content of the event.
+	// (String) The content of the event.
 	Message pulumi.StringInput `pulumi:"message"`
-	// The name of the object to which the event belongs.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The name of the event.
+	// (String) The name of the event.
 	Reason pulumi.StringInput `pulumi:"reason"`
-	// The type of the event. Valid values: Normal and Warning.
+	// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -5557,37 +5596,37 @@ func (o GetContainerGroupsGroupEventOutput) ToGetContainerGroupsGroupEventOutput
 	return o
 }
 
-// The number of events.
+// (Int) The number of events.
 func (o GetContainerGroupsGroupEventOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) int { return v.Count }).(pulumi.IntOutput)
 }
 
-// The time when the event started.
+// (String) The time when the event started.
 func (o GetContainerGroupsGroupEventOutput) FirstTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) string { return v.FirstTimestamp }).(pulumi.StringOutput)
 }
 
-// The time when the event ended.
+// (String) The time when the event ended.
 func (o GetContainerGroupsGroupEventOutput) LastTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) string { return v.LastTimestamp }).(pulumi.StringOutput)
 }
 
-// The content of the event.
+// (String) The content of the event.
 func (o GetContainerGroupsGroupEventOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// The name of the object to which the event belongs.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupEventOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The name of the event.
+// (String) The name of the event.
 func (o GetContainerGroupsGroupEventOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) string { return v.Reason }).(pulumi.StringOutput)
 }
 
-// The type of the event. Valid values: Normal and Warning.
+// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
 func (o GetContainerGroupsGroupEventOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupEvent) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -5613,9 +5652,9 @@ func (o GetContainerGroupsGroupEventArrayOutput) Index(i pulumi.IntInput) GetCon
 }
 
 type GetContainerGroupsGroupHostAlias struct {
-	// The name of the host.
+	// (List) The name of the host.
 	Hostnames []string `pulumi:"hostnames"`
-	// The IP address of the container.
+	// (String) The IP address of the container.
 	Ip string `pulumi:"ip"`
 }
 
@@ -5631,9 +5670,9 @@ type GetContainerGroupsGroupHostAliasInput interface {
 }
 
 type GetContainerGroupsGroupHostAliasArgs struct {
-	// The name of the host.
+	// (List) The name of the host.
 	Hostnames pulumi.StringArrayInput `pulumi:"hostnames"`
-	// The IP address of the container.
+	// (String) The IP address of the container.
 	Ip pulumi.StringInput `pulumi:"ip"`
 }
 
@@ -5688,12 +5727,12 @@ func (o GetContainerGroupsGroupHostAliasOutput) ToGetContainerGroupsGroupHostAli
 	return o
 }
 
-// The name of the host.
+// (List) The name of the host.
 func (o GetContainerGroupsGroupHostAliasOutput) Hostnames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupHostAlias) []string { return v.Hostnames }).(pulumi.StringArrayOutput)
 }
 
-// The IP address of the container.
+// (String) The IP address of the container.
 func (o GetContainerGroupsGroupHostAliasOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupHostAlias) string { return v.Ip }).(pulumi.StringOutput)
 }
@@ -5719,33 +5758,33 @@ func (o GetContainerGroupsGroupHostAliasArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetContainerGroupsGroupInitContainer struct {
-	// The arguments passed to the commands.
+	// (List) The arguments passed to the commands.
 	Args []string `pulumi:"args"`
-	// The commands run by the container.
+	// (List) The commands run by the container.
 	Commands []string `pulumi:"commands"`
-	// The amount of CPU resources allocated to the container.
+	// (Float) The amount of CPU resources allocated to the container.
 	Cpu float64 `pulumi:"cpu"`
 	// The environment variables.
 	EnvironmentVars []GetContainerGroupsGroupInitContainerEnvironmentVar `pulumi:"environmentVars"`
-	// The amount of GPU resources allocated to the container.
+	// (Int) The amount of GPU resources allocated to the container.
 	Gpu int `pulumi:"gpu"`
-	// The image of the container.
+	// (String) The image of the container.
 	Image string `pulumi:"image"`
-	// The policy for pulling an image.
+	// (String) The policy for pulling an image.
 	ImagePullPolicy string `pulumi:"imagePullPolicy"`
-	// The amount of memory resources allocated to the container.
+	// (Float) The amount of memory resources allocated to the container.
 	Memory float64 `pulumi:"memory"`
-	// The name of the init container.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
 	// The exposed ports and protocols. Maximum: `100`.
 	Ports []GetContainerGroupsGroupInitContainerPort `pulumi:"ports"`
-	// Indicates whether the container is ready.
+	// (Bool) Indicates whether the container is ready.
 	Ready bool `pulumi:"ready"`
-	// The number of times that the container has restarted.
+	// (Int) The number of times that the container has restarted.
 	RestartCount int `pulumi:"restartCount"`
 	// The list of volumes mounted to the container.
 	VolumeMounts []GetContainerGroupsGroupInitContainerVolumeMount `pulumi:"volumeMounts"`
-	// The working directory of the container.
+	// (String) The working directory of the container.
 	WorkingDir string `pulumi:"workingDir"`
 }
 
@@ -5761,33 +5800,33 @@ type GetContainerGroupsGroupInitContainerInput interface {
 }
 
 type GetContainerGroupsGroupInitContainerArgs struct {
-	// The arguments passed to the commands.
+	// (List) The arguments passed to the commands.
 	Args pulumi.StringArrayInput `pulumi:"args"`
-	// The commands run by the container.
+	// (List) The commands run by the container.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
-	// The amount of CPU resources allocated to the container.
+	// (Float) The amount of CPU resources allocated to the container.
 	Cpu pulumi.Float64Input `pulumi:"cpu"`
 	// The environment variables.
 	EnvironmentVars GetContainerGroupsGroupInitContainerEnvironmentVarArrayInput `pulumi:"environmentVars"`
-	// The amount of GPU resources allocated to the container.
+	// (Int) The amount of GPU resources allocated to the container.
 	Gpu pulumi.IntInput `pulumi:"gpu"`
-	// The image of the container.
+	// (String) The image of the container.
 	Image pulumi.StringInput `pulumi:"image"`
-	// The policy for pulling an image.
+	// (String) The policy for pulling an image.
 	ImagePullPolicy pulumi.StringInput `pulumi:"imagePullPolicy"`
-	// The amount of memory resources allocated to the container.
+	// (Float) The amount of memory resources allocated to the container.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// The name of the init container.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The exposed ports and protocols. Maximum: `100`.
 	Ports GetContainerGroupsGroupInitContainerPortArrayInput `pulumi:"ports"`
-	// Indicates whether the container is ready.
+	// (Bool) Indicates whether the container is ready.
 	Ready pulumi.BoolInput `pulumi:"ready"`
-	// The number of times that the container has restarted.
+	// (Int) The number of times that the container has restarted.
 	RestartCount pulumi.IntInput `pulumi:"restartCount"`
 	// The list of volumes mounted to the container.
 	VolumeMounts GetContainerGroupsGroupInitContainerVolumeMountArrayInput `pulumi:"volumeMounts"`
-	// The working directory of the container.
+	// (String) The working directory of the container.
 	WorkingDir pulumi.StringInput `pulumi:"workingDir"`
 }
 
@@ -5842,17 +5881,17 @@ func (o GetContainerGroupsGroupInitContainerOutput) ToGetContainerGroupsGroupIni
 	return o
 }
 
-// The arguments passed to the commands.
+// (List) The arguments passed to the commands.
 func (o GetContainerGroupsGroupInitContainerOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) []string { return v.Args }).(pulumi.StringArrayOutput)
 }
 
-// The commands run by the container.
+// (List) The commands run by the container.
 func (o GetContainerGroupsGroupInitContainerOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
-// The amount of CPU resources allocated to the container.
+// (Float) The amount of CPU resources allocated to the container.
 func (o GetContainerGroupsGroupInitContainerOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
@@ -5864,27 +5903,27 @@ func (o GetContainerGroupsGroupInitContainerOutput) EnvironmentVars() GetContain
 	}).(GetContainerGroupsGroupInitContainerEnvironmentVarArrayOutput)
 }
 
-// The amount of GPU resources allocated to the container.
+// (Int) The amount of GPU resources allocated to the container.
 func (o GetContainerGroupsGroupInitContainerOutput) Gpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) int { return v.Gpu }).(pulumi.IntOutput)
 }
 
-// The image of the container.
+// (String) The image of the container.
 func (o GetContainerGroupsGroupInitContainerOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) string { return v.Image }).(pulumi.StringOutput)
 }
 
-// The policy for pulling an image.
+// (String) The policy for pulling an image.
 func (o GetContainerGroupsGroupInitContainerOutput) ImagePullPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) string { return v.ImagePullPolicy }).(pulumi.StringOutput)
 }
 
-// The amount of memory resources allocated to the container.
+// (Float) The amount of memory resources allocated to the container.
 func (o GetContainerGroupsGroupInitContainerOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// The name of the init container.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupInitContainerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -5896,12 +5935,12 @@ func (o GetContainerGroupsGroupInitContainerOutput) Ports() GetContainerGroupsGr
 	}).(GetContainerGroupsGroupInitContainerPortArrayOutput)
 }
 
-// Indicates whether the container is ready.
+// (Bool) Indicates whether the container is ready.
 func (o GetContainerGroupsGroupInitContainerOutput) Ready() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) bool { return v.Ready }).(pulumi.BoolOutput)
 }
 
-// The number of times that the container has restarted.
+// (Int) The number of times that the container has restarted.
 func (o GetContainerGroupsGroupInitContainerOutput) RestartCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) int { return v.RestartCount }).(pulumi.IntOutput)
 }
@@ -5913,7 +5952,7 @@ func (o GetContainerGroupsGroupInitContainerOutput) VolumeMounts() GetContainerG
 	}).(GetContainerGroupsGroupInitContainerVolumeMountArrayOutput)
 }
 
-// The working directory of the container.
+// (String) The working directory of the container.
 func (o GetContainerGroupsGroupInitContainerOutput) WorkingDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainer) string { return v.WorkingDir }).(pulumi.StringOutput)
 }
@@ -5939,9 +5978,9 @@ func (o GetContainerGroupsGroupInitContainerArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetContainerGroupsGroupInitContainerEnvironmentVar struct {
-	// The name of the variable.
+	// (String) The name of the variable.
 	Key string `pulumi:"key"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value string `pulumi:"value"`
 }
 
@@ -5957,9 +5996,9 @@ type GetContainerGroupsGroupInitContainerEnvironmentVarInput interface {
 }
 
 type GetContainerGroupsGroupInitContainerEnvironmentVarArgs struct {
-	// The name of the variable.
+	// (String) The name of the variable.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6014,12 +6053,12 @@ func (o GetContainerGroupsGroupInitContainerEnvironmentVarOutput) ToGetContainer
 	return o
 }
 
-// The name of the variable.
+// (String) The name of the variable.
 func (o GetContainerGroupsGroupInitContainerEnvironmentVarOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerEnvironmentVar) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the variable.
+// (String) The value of the variable.
 func (o GetContainerGroupsGroupInitContainerEnvironmentVarOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerEnvironmentVar) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -6045,9 +6084,9 @@ func (o GetContainerGroupsGroupInitContainerEnvironmentVarArrayOutput) Index(i p
 }
 
 type GetContainerGroupsGroupInitContainerPort struct {
-	// The port number. Valid values: 1 to 65535.
+	// (Int) The port number. Valid values: `1` to `65535`.
 	Port int `pulumi:"port"`
-	// Valid values: `TCP` and `UDP`.
+	// (String) Valid values: `TCP` and `UDP`.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -6063,9 +6102,9 @@ type GetContainerGroupsGroupInitContainerPortInput interface {
 }
 
 type GetContainerGroupsGroupInitContainerPortArgs struct {
-	// The port number. Valid values: 1 to 65535.
+	// (Int) The port number. Valid values: `1` to `65535`.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Valid values: `TCP` and `UDP`.
+	// (String) Valid values: `TCP` and `UDP`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -6120,12 +6159,12 @@ func (o GetContainerGroupsGroupInitContainerPortOutput) ToGetContainerGroupsGrou
 	return o
 }
 
-// The port number. Valid values: 1 to 65535.
+// (Int) The port number. Valid values: `1` to `65535`.
 func (o GetContainerGroupsGroupInitContainerPortOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerPort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Valid values: `TCP` and `UDP`.
+// (String) Valid values: `TCP` and `UDP`.
 func (o GetContainerGroupsGroupInitContainerPortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerPort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -6151,11 +6190,11 @@ func (o GetContainerGroupsGroupInitContainerPortArrayOutput) Index(i pulumi.IntI
 }
 
 type GetContainerGroupsGroupInitContainerVolumeMount struct {
-	// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+	// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
 	MountPath string `pulumi:"mountPath"`
-	// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// Default value: `false`.
+	// (Bool) Default value: `false`.
 	ReadOnly bool `pulumi:"readOnly"`
 }
 
@@ -6171,11 +6210,11 @@ type GetContainerGroupsGroupInitContainerVolumeMountInput interface {
 }
 
 type GetContainerGroupsGroupInitContainerVolumeMountArgs struct {
-	// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+	// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
 	MountPath pulumi.StringInput `pulumi:"mountPath"`
-	// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Default value: `false`.
+	// (Bool) Default value: `false`.
 	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
 }
 
@@ -6230,17 +6269,17 @@ func (o GetContainerGroupsGroupInitContainerVolumeMountOutput) ToGetContainerGro
 	return o
 }
 
-// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
 func (o GetContainerGroupsGroupInitContainerVolumeMountOutput) MountPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerVolumeMount) string { return v.MountPath }).(pulumi.StringOutput)
 }
 
-// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupInitContainerVolumeMountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerVolumeMount) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Default value: `false`.
+// (Bool) Default value: `false`.
 func (o GetContainerGroupsGroupInitContainerVolumeMountOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupInitContainerVolumeMount) bool { return v.ReadOnly }).(pulumi.BoolOutput)
 }
@@ -6268,25 +6307,25 @@ func (o GetContainerGroupsGroupInitContainerVolumeMountArrayOutput) Index(i pulu
 type GetContainerGroupsGroupVolume struct {
 	// The list of configuration file paths.
 	ConfigFileVolumeConfigFileToPaths []GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath `pulumi:"configFileVolumeConfigFileToPaths"`
-	// The ID of DiskVolume.
+	// (String) The ID of DiskVolume.
 	DiskVolumeDiskId string `pulumi:"diskVolumeDiskId"`
-	// The type of DiskVolume.
+	// (String) The type of DiskVolume.
 	DiskVolumeFsType string `pulumi:"diskVolumeFsType"`
-	// The name of the FlexVolume driver.
+	// (String) The name of the FlexVolume driver.
 	FlexVolumeDriver string `pulumi:"flexVolumeDriver"`
-	// The type of the mounted file system. The default value is determined by the script of FlexVolume.
+	// (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
 	FlexVolumeFsType string `pulumi:"flexVolumeFsType"`
-	// The list of FlexVolume objects.
+	// (String) The list of FlexVolume objects.
 	FlexVolumeOptions string `pulumi:"flexVolumeOptions"`
-	// The name of the volume.
+	// (String) The name of the volume.
 	Name string `pulumi:"name"`
-	// The path to the NFS volume.
+	// (String) The path to the NFS volume.
 	NfsVolumePath string `pulumi:"nfsVolumePath"`
-	// Default value: `false`.
+	// (Bool) Default value: `false`.
 	NfsVolumeReadOnly bool `pulumi:"nfsVolumeReadOnly"`
-	// The address of the NFS server.
+	// (String) The address of the NFS server.
 	NfsVolumeServer string `pulumi:"nfsVolumeServer"`
-	// The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+	// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
 	Type string `pulumi:"type"`
 }
 
@@ -6304,25 +6343,25 @@ type GetContainerGroupsGroupVolumeInput interface {
 type GetContainerGroupsGroupVolumeArgs struct {
 	// The list of configuration file paths.
 	ConfigFileVolumeConfigFileToPaths GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathArrayInput `pulumi:"configFileVolumeConfigFileToPaths"`
-	// The ID of DiskVolume.
+	// (String) The ID of DiskVolume.
 	DiskVolumeDiskId pulumi.StringInput `pulumi:"diskVolumeDiskId"`
-	// The type of DiskVolume.
+	// (String) The type of DiskVolume.
 	DiskVolumeFsType pulumi.StringInput `pulumi:"diskVolumeFsType"`
-	// The name of the FlexVolume driver.
+	// (String) The name of the FlexVolume driver.
 	FlexVolumeDriver pulumi.StringInput `pulumi:"flexVolumeDriver"`
-	// The type of the mounted file system. The default value is determined by the script of FlexVolume.
+	// (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
 	FlexVolumeFsType pulumi.StringInput `pulumi:"flexVolumeFsType"`
-	// The list of FlexVolume objects.
+	// (String) The list of FlexVolume objects.
 	FlexVolumeOptions pulumi.StringInput `pulumi:"flexVolumeOptions"`
-	// The name of the volume.
+	// (String) The name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The path to the NFS volume.
+	// (String) The path to the NFS volume.
 	NfsVolumePath pulumi.StringInput `pulumi:"nfsVolumePath"`
-	// Default value: `false`.
+	// (Bool) Default value: `false`.
 	NfsVolumeReadOnly pulumi.BoolInput `pulumi:"nfsVolumeReadOnly"`
-	// The address of the NFS server.
+	// (String) The address of the NFS server.
 	NfsVolumeServer pulumi.StringInput `pulumi:"nfsVolumeServer"`
-	// The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+	// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6384,52 +6423,52 @@ func (o GetContainerGroupsGroupVolumeOutput) ConfigFileVolumeConfigFileToPaths()
 	}).(GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathArrayOutput)
 }
 
-// The ID of DiskVolume.
+// (String) The ID of DiskVolume.
 func (o GetContainerGroupsGroupVolumeOutput) DiskVolumeDiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.DiskVolumeDiskId }).(pulumi.StringOutput)
 }
 
-// The type of DiskVolume.
+// (String) The type of DiskVolume.
 func (o GetContainerGroupsGroupVolumeOutput) DiskVolumeFsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.DiskVolumeFsType }).(pulumi.StringOutput)
 }
 
-// The name of the FlexVolume driver.
+// (String) The name of the FlexVolume driver.
 func (o GetContainerGroupsGroupVolumeOutput) FlexVolumeDriver() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.FlexVolumeDriver }).(pulumi.StringOutput)
 }
 
-// The type of the mounted file system. The default value is determined by the script of FlexVolume.
+// (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
 func (o GetContainerGroupsGroupVolumeOutput) FlexVolumeFsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.FlexVolumeFsType }).(pulumi.StringOutput)
 }
 
-// The list of FlexVolume objects.
+// (String) The list of FlexVolume objects.
 func (o GetContainerGroupsGroupVolumeOutput) FlexVolumeOptions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.FlexVolumeOptions }).(pulumi.StringOutput)
 }
 
-// The name of the volume.
+// (String) The name of the volume.
 func (o GetContainerGroupsGroupVolumeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The path to the NFS volume.
+// (String) The path to the NFS volume.
 func (o GetContainerGroupsGroupVolumeOutput) NfsVolumePath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.NfsVolumePath }).(pulumi.StringOutput)
 }
 
-// Default value: `false`.
+// (Bool) Default value: `false`.
 func (o GetContainerGroupsGroupVolumeOutput) NfsVolumeReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) bool { return v.NfsVolumeReadOnly }).(pulumi.BoolOutput)
 }
 
-// The address of the NFS server.
+// (String) The address of the NFS server.
 func (o GetContainerGroupsGroupVolumeOutput) NfsVolumeServer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.NfsVolumeServer }).(pulumi.StringOutput)
 }
 
-// The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
 func (o GetContainerGroupsGroupVolumeOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolume) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -6455,9 +6494,9 @@ func (o GetContainerGroupsGroupVolumeArrayOutput) Index(i pulumi.IntInput) GetCo
 }
 
 type GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath struct {
-	// The content of the configuration file. Maximum size: 32 KB.
+	// (String) The content of the configuration file. Maximum size: 32 KB.
 	Content string `pulumi:"content"`
-	// The relative file path.
+	// (String) The relative file path.
 	Path string `pulumi:"path"`
 }
 
@@ -6473,9 +6512,9 @@ type GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathInput interfac
 }
 
 type GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathArgs struct {
-	// The content of the configuration file. Maximum size: 32 KB.
+	// (String) The content of the configuration file. Maximum size: 32 KB.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The relative file path.
+	// (String) The relative file path.
 	Path pulumi.StringInput `pulumi:"path"`
 }
 
@@ -6530,12 +6569,12 @@ func (o GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathOutput) ToG
 	return o
 }
 
-// The content of the configuration file. Maximum size: 32 KB.
+// (String) The content of the configuration file. Maximum size: 32 KB.
 func (o GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The relative file path.
+// (String) The relative file path.
 func (o GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath) string { return v.Path }).(pulumi.StringOutput)
 }
@@ -6561,25 +6600,25 @@ func (o GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathArrayOutput
 }
 
 type GetImageCachesCache struct {
-	// The id of container group.
+	// (String) The id of container group.
 	ContainerGroupId string `pulumi:"containerGroupId"`
 	// Image cache pulls image event information.
 	Events []GetImageCachesCacheEvent `pulumi:"events"`
-	// The time of expired.
+	// (String) The time of expired.
 	ExpireDateTime string `pulumi:"expireDateTime"`
-	// The ID of the ECI Image Cache.
+	// (String) The ID of the ECI Image Cache.
 	Id string `pulumi:"id"`
-	// The id of the ECI Image Cache.
+	// (String) The id of the ECI Image Cache.
 	ImageCacheId string `pulumi:"imageCacheId"`
 	// The name of ECI Image Cache.
 	ImageCacheName string `pulumi:"imageCacheName"`
-	// The list of cached images.
+	// (List) The list of cached images.
 	Images []string `pulumi:"images"`
-	// The progress of ECI Image Cache.
+	// (String) The progress of ECI Image Cache.
 	Progress string `pulumi:"progress"`
 	// The id of snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// The status of ECI Image Cache.
+	// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
 	Status string `pulumi:"status"`
 }
 
@@ -6595,25 +6634,25 @@ type GetImageCachesCacheInput interface {
 }
 
 type GetImageCachesCacheArgs struct {
-	// The id of container group.
+	// (String) The id of container group.
 	ContainerGroupId pulumi.StringInput `pulumi:"containerGroupId"`
 	// Image cache pulls image event information.
 	Events GetImageCachesCacheEventArrayInput `pulumi:"events"`
-	// The time of expired.
+	// (String) The time of expired.
 	ExpireDateTime pulumi.StringInput `pulumi:"expireDateTime"`
-	// The ID of the ECI Image Cache.
+	// (String) The ID of the ECI Image Cache.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The id of the ECI Image Cache.
+	// (String) The id of the ECI Image Cache.
 	ImageCacheId pulumi.StringInput `pulumi:"imageCacheId"`
 	// The name of ECI Image Cache.
 	ImageCacheName pulumi.StringInput `pulumi:"imageCacheName"`
-	// The list of cached images.
+	// (List) The list of cached images.
 	Images pulumi.StringArrayInput `pulumi:"images"`
-	// The progress of ECI Image Cache.
+	// (String) The progress of ECI Image Cache.
 	Progress pulumi.StringInput `pulumi:"progress"`
 	// The id of snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// The status of ECI Image Cache.
+	// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6668,7 +6707,7 @@ func (o GetImageCachesCacheOutput) ToGetImageCachesCacheOutputWithContext(ctx co
 	return o
 }
 
-// The id of container group.
+// (String) The id of container group.
 func (o GetImageCachesCacheOutput) ContainerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.ContainerGroupId }).(pulumi.StringOutput)
 }
@@ -6678,17 +6717,17 @@ func (o GetImageCachesCacheOutput) Events() GetImageCachesCacheEventArrayOutput 
 	return o.ApplyT(func(v GetImageCachesCache) []GetImageCachesCacheEvent { return v.Events }).(GetImageCachesCacheEventArrayOutput)
 }
 
-// The time of expired.
+// (String) The time of expired.
 func (o GetImageCachesCacheOutput) ExpireDateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.ExpireDateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the ECI Image Cache.
+// (String) The ID of the ECI Image Cache.
 func (o GetImageCachesCacheOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The id of the ECI Image Cache.
+// (String) The id of the ECI Image Cache.
 func (o GetImageCachesCacheOutput) ImageCacheId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.ImageCacheId }).(pulumi.StringOutput)
 }
@@ -6698,12 +6737,12 @@ func (o GetImageCachesCacheOutput) ImageCacheName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.ImageCacheName }).(pulumi.StringOutput)
 }
 
-// The list of cached images.
+// (List) The list of cached images.
 func (o GetImageCachesCacheOutput) Images() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetImageCachesCache) []string { return v.Images }).(pulumi.StringArrayOutput)
 }
 
-// The progress of ECI Image Cache.
+// (String) The progress of ECI Image Cache.
 func (o GetImageCachesCacheOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.Progress }).(pulumi.StringOutput)
 }
@@ -6713,7 +6752,7 @@ func (o GetImageCachesCacheOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The status of ECI Image Cache.
+// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
 func (o GetImageCachesCacheOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCache) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6739,16 +6778,17 @@ func (o GetImageCachesCacheArrayOutput) Index(i pulumi.IntInput) GetImageCachesC
 }
 
 type GetImageCachesCacheEvent struct {
-	// Number of events.
+	// (Int) Number of events.
 	Count int `pulumi:"count"`
-	// Start time.
+	// (String) Start time.
 	FirstTimestamp string `pulumi:"firstTimestamp"`
-	// End time.
+	// (String) End time.
 	LastTimestamp string `pulumi:"lastTimestamp"`
-	Message       string `pulumi:"message"`
-	// The name of event.
+	// (String) The content of the event.
+	Message string `pulumi:"message"`
+	// (String) The name of event.
 	Name string `pulumi:"name"`
-	// The type of event.
+	// (String) The type of event.
 	Type string `pulumi:"type"`
 }
 
@@ -6764,16 +6804,17 @@ type GetImageCachesCacheEventInput interface {
 }
 
 type GetImageCachesCacheEventArgs struct {
-	// Number of events.
+	// (Int) Number of events.
 	Count pulumi.IntInput `pulumi:"count"`
-	// Start time.
+	// (String) Start time.
 	FirstTimestamp pulumi.StringInput `pulumi:"firstTimestamp"`
-	// End time.
+	// (String) End time.
 	LastTimestamp pulumi.StringInput `pulumi:"lastTimestamp"`
-	Message       pulumi.StringInput `pulumi:"message"`
-	// The name of event.
+	// (String) The content of the event.
+	Message pulumi.StringInput `pulumi:"message"`
+	// (String) The name of event.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The type of event.
+	// (String) The type of event.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6828,31 +6869,32 @@ func (o GetImageCachesCacheEventOutput) ToGetImageCachesCacheEventOutputWithCont
 	return o
 }
 
-// Number of events.
+// (Int) Number of events.
 func (o GetImageCachesCacheEventOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetImageCachesCacheEvent) int { return v.Count }).(pulumi.IntOutput)
 }
 
-// Start time.
+// (String) Start time.
 func (o GetImageCachesCacheEventOutput) FirstTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCacheEvent) string { return v.FirstTimestamp }).(pulumi.StringOutput)
 }
 
-// End time.
+// (String) End time.
 func (o GetImageCachesCacheEventOutput) LastTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCacheEvent) string { return v.LastTimestamp }).(pulumi.StringOutput)
 }
 
+// (String) The content of the event.
 func (o GetImageCachesCacheEventOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCacheEvent) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// The name of event.
+// (String) The name of event.
 func (o GetImageCachesCacheEventOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCacheEvent) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The type of event.
+// (String) The type of event.
 func (o GetImageCachesCacheEventOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesCacheEvent) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -6878,40 +6920,41 @@ func (o GetImageCachesCacheEventArrayOutput) Index(i pulumi.IntInput) GetImageCa
 }
 
 type GetVirtualNodesNode struct {
-	// The Number of CPU.
+	// (Int) The Number of CPU.
 	Cpu int `pulumi:"cpu"`
-	// The creation time of the virtual node.
+	// (String) The creation time of the virtual node.
 	CreateTime string `pulumi:"createTime"`
-	// The ENI instance ID.
+	// (String) The ENI instance ID.
 	EniInstanceId string `pulumi:"eniInstanceId"`
 	// The event list.
 	Events []GetVirtualNodesNodeEvent `pulumi:"events"`
-	// The ID of the Virtual Node.
+	// (String) The ID of the Virtual Node.
 	Id string `pulumi:"id"`
-	// The IP address of a public network.
+	// (String) The IP address of a public network.
 	InternetIp string `pulumi:"internetIp"`
-	// The private IP address of the RDS instance.
+	// (String) The private IP address of the RDS instance.
 	IntranetIp string `pulumi:"intranetIp"`
-	// The memory size.
+	// (Int) The memory size.
 	Memory int `pulumi:"memory"`
-	// The ram role.
+	// (String) The ram role.
 	RamRoleName string `pulumi:"ramRoleName"`
-	// The resource group ID.
+	// The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account's default resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The security group ID.
+	// VNode itself and by VNode created (ECI) the security group used by.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The Status of the virtual node.
+	// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Of the virtual node number.
+	// (String) Of the virtual node number.
 	VirtualNodeId string `pulumi:"virtualNodeId"`
 	// The name of the virtual node.
 	VirtualNodeName string `pulumi:"virtualNodeName"`
-	VpcId           string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The ID of the VPC.
+	VpcId string `pulumi:"vpcId"`
+	// The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
-	// The Zone.
+	// (String) The Zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -6927,40 +6970,41 @@ type GetVirtualNodesNodeInput interface {
 }
 
 type GetVirtualNodesNodeArgs struct {
-	// The Number of CPU.
+	// (Int) The Number of CPU.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// The creation time of the virtual node.
+	// (String) The creation time of the virtual node.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ENI instance ID.
+	// (String) The ENI instance ID.
 	EniInstanceId pulumi.StringInput `pulumi:"eniInstanceId"`
 	// The event list.
 	Events GetVirtualNodesNodeEventArrayInput `pulumi:"events"`
-	// The ID of the Virtual Node.
+	// (String) The ID of the Virtual Node.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The IP address of a public network.
+	// (String) The IP address of a public network.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The private IP address of the RDS instance.
+	// (String) The private IP address of the RDS instance.
 	IntranetIp pulumi.StringInput `pulumi:"intranetIp"`
-	// The memory size.
+	// (Int) The memory size.
 	Memory pulumi.IntInput `pulumi:"memory"`
-	// The ram role.
+	// (String) The ram role.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
-	// The resource group ID.
+	// The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account's default resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The security group ID.
+	// VNode itself and by VNode created (ECI) the security group used by.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The Status of the virtual node.
+	// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Of the virtual node number.
+	// (String) Of the virtual node number.
 	VirtualNodeId pulumi.StringInput `pulumi:"virtualNodeId"`
 	// The name of the virtual node.
 	VirtualNodeName pulumi.StringInput `pulumi:"virtualNodeName"`
-	VpcId           pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The ID of the VPC.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The Zone.
+	// (String) The Zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -7015,17 +7059,17 @@ func (o GetVirtualNodesNodeOutput) ToGetVirtualNodesNodeOutputWithContext(ctx co
 	return o
 }
 
-// The Number of CPU.
+// (Int) The Number of CPU.
 func (o GetVirtualNodesNodeOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The creation time of the virtual node.
+// (String) The creation time of the virtual node.
 func (o GetVirtualNodesNodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ENI instance ID.
+// (String) The ENI instance ID.
 func (o GetVirtualNodesNodeOutput) EniInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.EniInstanceId }).(pulumi.StringOutput)
 }
@@ -7035,42 +7079,42 @@ func (o GetVirtualNodesNodeOutput) Events() GetVirtualNodesNodeEventArrayOutput 
 	return o.ApplyT(func(v GetVirtualNodesNode) []GetVirtualNodesNodeEvent { return v.Events }).(GetVirtualNodesNodeEventArrayOutput)
 }
 
-// The ID of the Virtual Node.
+// (String) The ID of the Virtual Node.
 func (o GetVirtualNodesNodeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The IP address of a public network.
+// (String) The IP address of a public network.
 func (o GetVirtualNodesNodeOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The private IP address of the RDS instance.
+// (String) The private IP address of the RDS instance.
 func (o GetVirtualNodesNodeOutput) IntranetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.IntranetIp }).(pulumi.StringOutput)
 }
 
-// The memory size.
+// (Int) The memory size.
 func (o GetVirtualNodesNodeOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) int { return v.Memory }).(pulumi.IntOutput)
 }
 
-// The ram role.
+// (String) The ram role.
 func (o GetVirtualNodesNodeOutput) RamRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.RamRoleName }).(pulumi.StringOutput)
 }
 
-// The resource group ID.
+// The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account's default resource group.
 func (o GetVirtualNodesNodeOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The security group ID.
+// VNode itself and by VNode created (ECI) the security group used by.
 func (o GetVirtualNodesNodeOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The Status of the virtual node.
+// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 func (o GetVirtualNodesNodeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -7080,7 +7124,7 @@ func (o GetVirtualNodesNodeOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Of the virtual node number.
+// (String) Of the virtual node number.
 func (o GetVirtualNodesNodeOutput) VirtualNodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.VirtualNodeId }).(pulumi.StringOutput)
 }
@@ -7090,16 +7134,17 @@ func (o GetVirtualNodesNodeOutput) VirtualNodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.VirtualNodeName }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the VPC.
 func (o GetVirtualNodesNodeOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// The ID of the vSwitch.
 func (o GetVirtualNodesNodeOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The Zone.
+// (String) The Zone.
 func (o GetVirtualNodesNodeOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNode) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -7125,19 +7170,19 @@ func (o GetVirtualNodesNodeArrayOutput) Index(i pulumi.IntInput) GetVirtualNodes
 }
 
 type GetVirtualNodesNodeEvent struct {
-	// The number of occurrences.
+	// (Int) The number of occurrences.
 	Count int `pulumi:"count"`
-	// The first presentation time stamp.
+	// (String) The first presentation time stamp.
 	FirstTimestamp string `pulumi:"firstTimestamp"`
-	// The most recent time stamp.
+	// (String) The most recent time stamp.
 	LastTimestamp string `pulumi:"lastTimestamp"`
-	// The event of the message body.
+	// (String) The event of the message body.
 	Message string `pulumi:"message"`
-	// The name of the event.
+	// (String) The name of the event.
 	Name string `pulumi:"name"`
-	// The causes of the incident.
+	// (String) The causes of the incident.
 	Reason string `pulumi:"reason"`
-	// The Event type.
+	// (String) The Event type.
 	Type string `pulumi:"type"`
 }
 
@@ -7153,19 +7198,19 @@ type GetVirtualNodesNodeEventInput interface {
 }
 
 type GetVirtualNodesNodeEventArgs struct {
-	// The number of occurrences.
+	// (Int) The number of occurrences.
 	Count pulumi.IntInput `pulumi:"count"`
-	// The first presentation time stamp.
+	// (String) The first presentation time stamp.
 	FirstTimestamp pulumi.StringInput `pulumi:"firstTimestamp"`
-	// The most recent time stamp.
+	// (String) The most recent time stamp.
 	LastTimestamp pulumi.StringInput `pulumi:"lastTimestamp"`
-	// The event of the message body.
+	// (String) The event of the message body.
 	Message pulumi.StringInput `pulumi:"message"`
-	// The name of the event.
+	// (String) The name of the event.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The causes of the incident.
+	// (String) The causes of the incident.
 	Reason pulumi.StringInput `pulumi:"reason"`
-	// The Event type.
+	// (String) The Event type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -7220,37 +7265,37 @@ func (o GetVirtualNodesNodeEventOutput) ToGetVirtualNodesNodeEventOutputWithCont
 	return o
 }
 
-// The number of occurrences.
+// (Int) The number of occurrences.
 func (o GetVirtualNodesNodeEventOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) int { return v.Count }).(pulumi.IntOutput)
 }
 
-// The first presentation time stamp.
+// (String) The first presentation time stamp.
 func (o GetVirtualNodesNodeEventOutput) FirstTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) string { return v.FirstTimestamp }).(pulumi.StringOutput)
 }
 
-// The most recent time stamp.
+// (String) The most recent time stamp.
 func (o GetVirtualNodesNodeEventOutput) LastTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) string { return v.LastTimestamp }).(pulumi.StringOutput)
 }
 
-// The event of the message body.
+// (String) The event of the message body.
 func (o GetVirtualNodesNodeEventOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// The name of the event.
+// (String) The name of the event.
 func (o GetVirtualNodesNodeEventOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The causes of the incident.
+// (String) The causes of the incident.
 func (o GetVirtualNodesNodeEventOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) string { return v.Reason }).(pulumi.StringOutput)
 }
 
-// The Event type.
+// (String) The Event type.
 func (o GetVirtualNodesNodeEventOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualNodesNodeEvent) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -7276,9 +7321,9 @@ func (o GetVirtualNodesNodeEventArrayOutput) Index(i pulumi.IntInput) GetVirtual
 }
 
 type GetZonesZone struct {
-	// The endpoint of the region.
+	// (String) The endpoint of the region.
 	RegionEndpoint string `pulumi:"regionEndpoint"`
-	// The list of available zone ids.
+	// (List) The list of available zone ids.
 	ZoneIds []string `pulumi:"zoneIds"`
 }
 
@@ -7294,9 +7339,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The endpoint of the region.
+	// (String) The endpoint of the region.
 	RegionEndpoint pulumi.StringInput `pulumi:"regionEndpoint"`
-	// The list of available zone ids.
+	// (List) The list of available zone ids.
 	ZoneIds pulumi.StringArrayInput `pulumi:"zoneIds"`
 }
 
@@ -7351,12 +7396,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The endpoint of the region.
+// (String) The endpoint of the region.
 func (o GetZonesZoneOutput) RegionEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.RegionEndpoint }).(pulumi.StringOutput)
 }
 
-// The list of available zone ids.
+// (List) The list of available zone ids.
 func (o GetZonesZoneOutput) ZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.ZoneIds }).(pulumi.StringArrayOutput)
 }

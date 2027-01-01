@@ -92,7 +92,7 @@ type LoadBalancer struct {
 
 	// The list of backend servers. See `backendServers` below.
 	BackendServers LoadBalancerBackendServerArrayOutput `pulumi:"backendServers"`
-	// The creation Time (UTC) of the load balancing instance.
+	// (String) The creation Time (UTC) of the load balancing instance.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the ENS node.
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
@@ -102,9 +102,9 @@ type LoadBalancer struct {
 	LoadBalancerSpec pulumi.StringOutput `pulumi:"loadBalancerSpec"`
 	// The network ID of the created edge load balancing (ELB) instance.
 	NetworkId pulumi.StringOutput `pulumi:"networkId"`
-	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The status of the SLB instance.
+	// (String) The status of the SLB instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the vSwitch to which the VPC instance belongs.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -157,7 +157,7 @@ func GetLoadBalancer(ctx *pulumi.Context,
 type loadBalancerState struct {
 	// The list of backend servers. See `backendServers` below.
 	BackendServers []LoadBalancerBackendServer `pulumi:"backendServers"`
-	// The creation Time (UTC) of the load balancing instance.
+	// (String) The creation Time (UTC) of the load balancing instance.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the ENS node.
 	EnsRegionId *string `pulumi:"ensRegionId"`
@@ -167,9 +167,9 @@ type loadBalancerState struct {
 	LoadBalancerSpec *string `pulumi:"loadBalancerSpec"`
 	// The network ID of the created edge load balancing (ELB) instance.
 	NetworkId *string `pulumi:"networkId"`
-	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The status of the SLB instance.
+	// (String) The status of the SLB instance.
 	Status *string `pulumi:"status"`
 	// The ID of the vSwitch to which the VPC instance belongs.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -178,7 +178,7 @@ type loadBalancerState struct {
 type LoadBalancerState struct {
 	// The list of backend servers. See `backendServers` below.
 	BackendServers LoadBalancerBackendServerArrayInput
-	// The creation Time (UTC) of the load balancing instance.
+	// (String) The creation Time (UTC) of the load balancing instance.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the ENS node.
 	EnsRegionId pulumi.StringPtrInput
@@ -188,9 +188,9 @@ type LoadBalancerState struct {
 	LoadBalancerSpec pulumi.StringPtrInput
 	// The network ID of the created edge load balancing (ELB) instance.
 	NetworkId pulumi.StringPtrInput
-	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The status of the SLB instance.
+	// (String) The status of the SLB instance.
 	Status pulumi.StringPtrInput
 	// The ID of the vSwitch to which the VPC instance belongs.
 	VswitchId pulumi.StringPtrInput
@@ -217,7 +217,7 @@ type loadBalancerArgs struct {
 	LoadBalancerSpec string `pulumi:"loadBalancerSpec"`
 	// The network ID of the created edge load balancing (ELB) instance.
 	NetworkId string `pulumi:"networkId"`
-	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
 	// The ID of the vSwitch to which the VPC instance belongs.
 	VswitchId string `pulumi:"vswitchId"`
@@ -235,7 +235,7 @@ type LoadBalancerArgs struct {
 	LoadBalancerSpec pulumi.StringInput
 	// The network ID of the created edge load balancing (ELB) instance.
 	NetworkId pulumi.StringInput
-	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+	// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringInput
 	// The ID of the vSwitch to which the VPC instance belongs.
 	VswitchId pulumi.StringInput
@@ -333,7 +333,7 @@ func (o LoadBalancerOutput) BackendServers() LoadBalancerBackendServerArrayOutpu
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerBackendServerArrayOutput { return v.BackendServers }).(LoadBalancerBackendServerArrayOutput)
 }
 
-// The creation Time (UTC) of the load balancing instance.
+// (String) The creation Time (UTC) of the load balancing instance.
 func (o LoadBalancerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -358,12 +358,12 @@ func (o LoadBalancerOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.NetworkId }).(pulumi.StringOutput)
 }
 
-// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
 func (o LoadBalancerOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The status of the SLB instance.
+// (String) The status of the SLB instance.
 func (o LoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

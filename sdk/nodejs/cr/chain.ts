@@ -217,11 +217,13 @@ export class Chain extends pulumi.CustomResource {
     }
 
     /**
-     * The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The configuration of delivery chain. See `chainConfig` below.
+     *
+     * > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      */
     declare public readonly chainConfigs: pulumi.Output<outputs.cr.ChainChainConfig[] | undefined>;
     /**
-     * Delivery chain ID.
+     * (String) Delivery chain ID.
      */
     declare public /*out*/ readonly chainId: pulumi.Output<string>;
     /**
@@ -237,11 +239,15 @@ export class Chain extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition repository.
+     *
+     * > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      */
     declare public readonly repoName: pulumi.Output<string | undefined>;
     /**
-     * The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition namespace.
+     *
+     * > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      */
     declare public readonly repoNamespaceName: pulumi.Output<string | undefined>;
 
@@ -291,11 +297,13 @@ export class Chain extends pulumi.CustomResource {
  */
 export interface ChainState {
     /**
-     * The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The configuration of delivery chain. See `chainConfig` below.
+     *
+     * > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      */
     chainConfigs?: pulumi.Input<pulumi.Input<inputs.cr.ChainChainConfig>[] | undefined>;
     /**
-     * Delivery chain ID.
+     * (String) Delivery chain ID.
      */
     chainId?: pulumi.Input<string | undefined>;
     /**
@@ -311,11 +319,15 @@ export interface ChainState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition repository.
+     *
+     * > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      */
     repoName?: pulumi.Input<string | undefined>;
     /**
-     * The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition namespace.
+     *
+     * > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      */
     repoNamespaceName?: pulumi.Input<string | undefined>;
 }
@@ -325,7 +337,9 @@ export interface ChainState {
  */
 export interface ChainArgs {
     /**
-     * The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The configuration of delivery chain. See `chainConfig` below.
+     *
+     * > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      */
     chainConfigs?: pulumi.Input<pulumi.Input<inputs.cr.ChainChainConfig>[] | undefined>;
     /**
@@ -341,11 +355,15 @@ export interface ChainArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition repository.
+     *
+     * > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      */
     repoName?: pulumi.Input<string | undefined>;
     /**
-     * The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition namespace.
+     *
+     * > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      */
     repoNamespaceName?: pulumi.Input<string | undefined>;
 }

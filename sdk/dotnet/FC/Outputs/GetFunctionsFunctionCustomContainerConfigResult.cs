@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetFunctionsFunctionCustomContainerConfigResult
     {
         /// <summary>
-        /// The args field specifies the arguments passed to the command.
+        /// (String) The args field specifies the arguments passed to the command.
         /// </summary>
         public readonly string Args;
         /// <summary>
-        /// The entry point of the container, which specifies the actual command run by the container.
+        /// (String) The entry point of the container, which specifies the actual command run by the container.
         /// </summary>
         public readonly string Command;
         /// <summary>
-        /// The container image address.
+        /// (String) The container image address.
         /// </summary>
         public readonly string Image;
 

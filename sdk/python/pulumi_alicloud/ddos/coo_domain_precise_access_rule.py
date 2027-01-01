@@ -29,9 +29,10 @@ class CooDomainPreciseAccessRuleArgs:
         """
         The set of arguments for constructing a CooDomainPreciseAccessRule resource.
 
-        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values:
+        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         :param pulumi.Input[Sequence[pulumi.Input['CooDomainPreciseAccessRuleConditionArgs']]] conditions: List of matching conditions. See `condition` below.
         :param pulumi.Input[_builtins.str] domain: Domain name of the website service.
+               
                > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         :param pulumi.Input[_builtins.int] expires: Rule validity period, in seconds. This parameter takes effect only when the rule's matching action is set to block (`action` is `block`), blocking access requests during the validity period. If this parameter is not specified, the rule remains effective permanently.
         :param pulumi.Input[_builtins.str] name: Rule name.
@@ -48,7 +49,7 @@ class CooDomainPreciseAccessRuleArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[_builtins.str]:
         """
-        Action to take on match. Valid values:
+        Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         """
         return pulumi.get(self, "action")
 
@@ -73,6 +74,7 @@ class CooDomainPreciseAccessRuleArgs:
     def domain(self) -> pulumi.Input[_builtins.str]:
         """
         Domain name of the website service.
+
         > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         """
         return pulumi.get(self, "domain")
@@ -117,9 +119,10 @@ class _CooDomainPreciseAccessRuleState:
         """
         Input properties used for looking up and filtering CooDomainPreciseAccessRule resources.
 
-        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values:
+        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         :param pulumi.Input[Sequence[pulumi.Input['CooDomainPreciseAccessRuleConditionArgs']]] conditions: List of matching conditions. See `condition` below.
         :param pulumi.Input[_builtins.str] domain: Domain name of the website service.
+               
                > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         :param pulumi.Input[_builtins.int] expires: Rule validity period, in seconds. This parameter takes effect only when the rule's matching action is set to block (`action` is `block`), blocking access requests during the validity period. If this parameter is not specified, the rule remains effective permanently.
         :param pulumi.Input[_builtins.str] name: Rule name.
@@ -139,7 +142,7 @@ class _CooDomainPreciseAccessRuleState:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Action to take on match. Valid values:
+        Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         """
         return pulumi.get(self, "action")
 
@@ -164,6 +167,7 @@ class _CooDomainPreciseAccessRuleState:
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Domain name of the website service.
+
         > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         """
         return pulumi.get(self, "domain")
@@ -269,9 +273,10 @@ class CooDomainPreciseAccessRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values:
+        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CooDomainPreciseAccessRuleConditionArgs', 'CooDomainPreciseAccessRuleConditionArgsDict', 'outputs.CooDomainPreciseAccessRuleCondition']]]] conditions: List of matching conditions. See `condition` below.
         :param pulumi.Input[_builtins.str] domain: Domain name of the website service.
+               
                > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         :param pulumi.Input[_builtins.int] expires: Rule validity period, in seconds. This parameter takes effect only when the rule's matching action is set to block (`action` is `block`), blocking access requests during the validity period. If this parameter is not specified, the rule remains effective permanently.
         :param pulumi.Input[_builtins.str] name: Rule name.
@@ -402,9 +407,10 @@ class CooDomainPreciseAccessRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values:
+        :param pulumi.Input[_builtins.str] action: Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CooDomainPreciseAccessRuleConditionArgs', 'CooDomainPreciseAccessRuleConditionArgsDict', 'outputs.CooDomainPreciseAccessRuleCondition']]]] conditions: List of matching conditions. See `condition` below.
         :param pulumi.Input[_builtins.str] domain: Domain name of the website service.
+               
                > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         :param pulumi.Input[_builtins.int] expires: Rule validity period, in seconds. This parameter takes effect only when the rule's matching action is set to block (`action` is `block`), blocking access requests during the validity period. If this parameter is not specified, the rule remains effective permanently.
         :param pulumi.Input[_builtins.str] name: Rule name.
@@ -440,7 +446,7 @@ class CooDomainPreciseAccessRule(pulumi.CustomResource):
     @pulumi.getter
     def action(self) -> pulumi.Output[_builtins.str]:
         """
-        Action to take on match. Valid values:
+        Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
         """
         return pulumi.get(self, "action")
 
@@ -457,6 +463,7 @@ class CooDomainPreciseAccessRule(pulumi.CustomResource):
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
         Domain name of the website service.
+
         > **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         """
         return pulumi.get(self, "domain")

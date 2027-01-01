@@ -48,14 +48,14 @@ public final class SwitchDasProState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the database instance has DAS professional.
+     * (Bool) Whether the database instance has DAS professional.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Boolean> status;
 
     /**
-     * @return Whether the database instance has DAS professional.
+     * @return (Bool) Whether the database instance has DAS professional.
      * 
      */
     public Optional<Output<Boolean>> status() {
@@ -147,7 +147,7 @@ public final class SwitchDasProState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Whether the database instance has DAS professional.
+         * @param status (Bool) Whether the database instance has DAS professional.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class SwitchDasProState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Whether the database instance has DAS professional.
+         * @param status (Bool) Whether the database instance has DAS professional.
          * 
          * @return builder
          * 

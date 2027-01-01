@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetBackupPoliciesPolicyResult
     {
         /// <summary>
-        /// Data backup days. Valid values: `7` to `730`.
+        /// (Int) Data backup days. Valid values: `7` to `730`.
         /// </summary>
         public readonly int BackupRetentionPeriod;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The ID of the Backup Policy.
+        /// (String) The ID of the Backup Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// DBCluster Backup period.
+        /// (Set) DBCluster Backup period.
         /// </summary>
         public readonly ImmutableArray<string> PreferredBackupPeriods;
         /// <summary>
-        /// Backup Time, UTC time.
+        /// (String) Backup Time, UTC time.
         /// </summary>
         public readonly string PreferredBackupTime;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
 

@@ -51,7 +51,7 @@ export interface GetInternetEndpointArgs {
  */
 export interface GetInternetEndpointResult {
     /**
-     * The ACL entries of the Internet endpoint. Each element contains:
+     * The ACL entries of the Internet endpoint.
      */
     readonly entries: outputs.cr.GetInternetEndpointEntry[];
     /**
@@ -60,7 +60,7 @@ export interface GetInternetEndpointResult {
     readonly id: string;
     readonly instanceId: string;
     /**
-     * The status of the Internet endpoint.
+     * (String) The status of the Internet endpoint.
      */
     readonly status: string;
 }

@@ -143,6 +143,14 @@ namespace Pulumi.AliCloud.CS
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Cs Kubernetes Permissions can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:cs/kubernetesPermission:KubernetesPermission example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:cs/kubernetesPermission:KubernetesPermission")]
     public partial class KubernetesPermission : global::Pulumi.CustomResource

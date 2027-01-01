@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Live
         public Output<string?> CasterName { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -102,15 +102,13 @@ namespace Pulumi.AliCloud.Live
         public Output<string?> DomainName { get; private set; } = null!;
 
         /// <summary>
-        /// Guide station specification type. Value:
-        /// - 0: Broadcast single type.
-        /// - 1: General purpose.
+        /// Guide station specification type. Supported values:
         /// </summary>
         [Output("normType")]
         public Output<int> NormType { get; private set; } = null!;
 
         /// <summary>
-        /// The paymen type of the resource
+        /// The paymen type of the resource. Valid values: `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -178,9 +176,7 @@ namespace Pulumi.AliCloud.Live
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Transcoding configuration.
-        /// 
-        /// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        /// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"LpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         /// </summary>
         [Output("transcodeConfig")]
         public Output<string?> TranscodeConfig { get; private set; } = null!;
@@ -296,15 +292,13 @@ namespace Pulumi.AliCloud.Live
         public Input<string>? DomainName { get; set; }
 
         /// <summary>
-        /// Guide station specification type. Value:
-        /// - 0: Broadcast single type.
-        /// - 1: General purpose.
+        /// Guide station specification type. Supported values:
         /// </summary>
         [Input("normType", required: true)]
         public Input<int> NormType { get; set; } = null!;
 
         /// <summary>
-        /// The paymen type of the resource
+        /// The paymen type of the resource. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -378,9 +372,7 @@ namespace Pulumi.AliCloud.Live
         }
 
         /// <summary>
-        /// Transcoding configuration.
-        /// 
-        /// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        /// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"LpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         /// </summary>
         [Input("transcodeConfig")]
         public Input<string>? TranscodeConfig { get; set; }
@@ -446,7 +438,7 @@ namespace Pulumi.AliCloud.Live
         public Input<string>? CasterName { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -464,15 +456,13 @@ namespace Pulumi.AliCloud.Live
         public Input<string>? DomainName { get; set; }
 
         /// <summary>
-        /// Guide station specification type. Value:
-        /// - 0: Broadcast single type.
-        /// - 1: General purpose.
+        /// Guide station specification type. Supported values:
         /// </summary>
         [Input("normType")]
         public Input<int>? NormType { get; set; }
 
         /// <summary>
-        /// The paymen type of the resource
+        /// The paymen type of the resource. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -546,9 +536,7 @@ namespace Pulumi.AliCloud.Live
         }
 
         /// <summary>
-        /// Transcoding configuration.
-        /// 
-        /// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        /// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"LpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         /// </summary>
         [Input("transcodeConfig")]
         public Input<string>? TranscodeConfig { get; set; }

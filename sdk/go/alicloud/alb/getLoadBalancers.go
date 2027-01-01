@@ -164,7 +164,7 @@ type GetLoadBalancersArgs struct {
 	Ids []string `pulumi:"ids"`
 	// Load Balancing of the Service Status. Valid Values: `Abnormal`and `Normal`.
 	LoadBalancerBusinessStatus *string `pulumi:"loadBalancerBusinessStatus"`
-	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
 	//
 	// Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
 	LoadBalancerBussinessStatus *string `pulumi:"loadBalancerBussinessStatus"`
@@ -192,37 +192,37 @@ type GetLoadBalancersArgs struct {
 
 // A collection of values returned by getLoadBalancers.
 type GetLoadBalancersResult struct {
-	// The type of IP address that the ALB instance uses to provide services.
+	// (String) The type of IP address that the ALB instance uses to provide services.
 	AddressType *string `pulumi:"addressType"`
-	// A list of Alb Load Balancers. Each element contains the following attributes:
+	// A list of Alb Load Balancers.
 	Balancers     []GetLoadBalancersBalancer `pulumi:"balancers"`
 	EnableDetails *bool                      `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// (Available since v1.142.0) Load Balancing of the Service Status.
+	// (String, Available since v1.142.0) Load Balancing of the Service Status.
 	LoadBalancerBusinessStatus *string `pulumi:"loadBalancerBusinessStatus"`
-	// (Deprecated since v1.142.0) Load Balancing of the Service Status. **NOTE:** Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+	// (Deprecated since v1.142.0, String) Load Balancing of the Service Status.
 	//
 	// Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
 	LoadBalancerBussinessStatus *string  `pulumi:"loadBalancerBussinessStatus"`
 	LoadBalancerIds             []string `pulumi:"loadBalancerIds"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
 	NameRegex        *string `pulumi:"nameRegex"`
-	// A list of Load Balancer names.
+	// (List) A list of Load Balancer names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available since v1.250.0) The zone status.
+	// (String, Available since v1.250.0) The zone status.
 	Status *string `pulumi:"status"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
+	// (String) The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
 	VpcId  *string  `pulumi:"vpcId"`
 	VpcIds []string `pulumi:"vpcIds"`
-	// The ID of the zone to which the ALB instance belongs.
+	// (String) The ID of the zone to which the ALB instance belongs.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -241,7 +241,7 @@ type GetLoadBalancersOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// Load Balancing of the Service Status. Valid Values: `Abnormal`and `Normal`.
 	LoadBalancerBusinessStatus pulumi.StringPtrInput `pulumi:"loadBalancerBusinessStatus"`
-	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
 	//
 	// Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
 	LoadBalancerBussinessStatus pulumi.StringPtrInput `pulumi:"loadBalancerBussinessStatus"`
@@ -286,12 +286,12 @@ func (o GetLoadBalancersResultOutput) ToGetLoadBalancersResultOutputWithContext(
 	return o
 }
 
-// The type of IP address that the ALB instance uses to provide services.
+// (String) The type of IP address that the ALB instance uses to provide services.
 func (o GetLoadBalancersResultOutput) AddressType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.AddressType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Alb Load Balancers. Each element contains the following attributes:
+// A list of Alb Load Balancers.
 func (o GetLoadBalancersResultOutput) Balancers() GetLoadBalancersBalancerArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) []GetLoadBalancersBalancer { return v.Balancers }).(GetLoadBalancersBalancerArrayOutput)
 }
@@ -309,12 +309,12 @@ func (o GetLoadBalancersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.142.0) Load Balancing of the Service Status.
+// (String, Available since v1.142.0) Load Balancing of the Service Status.
 func (o GetLoadBalancersResultOutput) LoadBalancerBusinessStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.LoadBalancerBusinessStatus }).(pulumi.StringPtrOutput)
 }
 
-// (Deprecated since v1.142.0) Load Balancing of the Service Status. **NOTE:** Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+// (Deprecated since v1.142.0, String) Load Balancing of the Service Status.
 //
 // Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
 func (o GetLoadBalancersResultOutput) LoadBalancerBussinessStatus() pulumi.StringPtrOutput {
@@ -325,7 +325,7 @@ func (o GetLoadBalancersResultOutput) LoadBalancerIds() pulumi.StringArrayOutput
 	return o.ApplyT(func(v GetLoadBalancersResult) []string { return v.LoadBalancerIds }).(pulumi.StringArrayOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetLoadBalancersResultOutput) LoadBalancerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.LoadBalancerName }).(pulumi.StringPtrOutput)
 }
@@ -334,7 +334,7 @@ func (o GetLoadBalancersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Load Balancer names.
+// (List) A list of Load Balancer names.
 func (o GetLoadBalancersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -343,22 +343,22 @@ func (o GetLoadBalancersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetLoadBalancersResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.250.0) The zone status.
+// (String, Available since v1.250.0) The zone status.
 func (o GetLoadBalancersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tag of the resource.
+// (Map) The tag of the resource.
 func (o GetLoadBalancersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
+// (String) The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
 func (o GetLoadBalancersResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
@@ -367,7 +367,7 @@ func (o GetLoadBalancersResultOutput) VpcIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) []string { return v.VpcIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the zone to which the ALB instance belongs.
+// (String) The ID of the zone to which the ALB instance belongs.
 func (o GetLoadBalancersResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadBalancersResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

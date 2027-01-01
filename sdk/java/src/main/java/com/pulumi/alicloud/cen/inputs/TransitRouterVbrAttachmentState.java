@@ -48,14 +48,14 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -99,14 +99,14 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * RegionId.
+     * (String) RegionId.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return RegionId.
+     * @return (String) RegionId.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -129,7 +129,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+     * Whether to enabled route table association.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
      * 
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      * 
@@ -139,7 +141,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     private @Nullable Output<Boolean> routeTableAssociationEnabled;
 
     /**
-     * @return Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+     * @return Whether to enabled route table association.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
      * 
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      * 
@@ -150,7 +154,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+     * Whether to enabled route table propagation.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
      * 
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      * 
@@ -160,7 +166,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     private @Nullable Output<Boolean> routeTablePropagationEnabled;
 
     /**
-     * @return Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+     * @return Whether to enabled route table propagation.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
      * 
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      * 
@@ -171,14 +179,14 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -216,14 +224,14 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="transitRouterAttachmentId")
     private @Nullable Output<String> transitRouterAttachmentId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> transitRouterAttachmentId() {
@@ -373,7 +381,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -384,7 +392,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -442,7 +450,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId RegionId.
+         * @param regionId (String) RegionId.
          * 
          * @return builder
          * 
@@ -453,7 +461,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId RegionId.
+         * @param regionId (String) RegionId.
          * 
          * @return builder
          * 
@@ -484,7 +492,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param routeTableAssociationEnabled Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+         * @param routeTableAssociationEnabled Whether to enabled route table association.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
          * 
          * @return builder
          * 
@@ -498,7 +508,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param routeTableAssociationEnabled Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+         * @param routeTableAssociationEnabled Whether to enabled route table association.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
          * 
          * @return builder
          * 
@@ -511,7 +523,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param routeTablePropagationEnabled Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+         * @param routeTablePropagationEnabled Whether to enabled route table propagation.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
          * 
          * @return builder
          * 
@@ -525,7 +539,9 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param routeTablePropagationEnabled Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+         * @param routeTablePropagationEnabled Whether to enabled route table propagation.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
          * 
          * @return builder
          * 
@@ -538,7 +554,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -549,7 +565,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -601,7 +617,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param transitRouterAttachmentId The first ID of the resource.
+         * @param transitRouterAttachmentId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -612,7 +628,7 @@ public final class TransitRouterVbrAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param transitRouterAttachmentId The first ID of the resource.
+         * @param transitRouterAttachmentId (String) The first ID of the resource.
          * 
          * @return builder
          * 

@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return The ID of zone.
+     * @return (String) The ID of zone.
      * 
      */
     private String id;
     /**
-     * @return The local name.
+     * @return (String) The local name.
      * 
      */
     private String localName;
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
 
     private GetZonesZone() {}
     /**
-     * @return The ID of zone.
+     * @return (String) The ID of zone.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The local name.
+     * @return (String) The local name.
      * 
      */
     public String localName() {
         return this.localName;
     }
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {

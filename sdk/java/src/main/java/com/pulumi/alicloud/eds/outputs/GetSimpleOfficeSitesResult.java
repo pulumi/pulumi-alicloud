@@ -21,9 +21,21 @@ public final class GetSimpleOfficeSitesResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Simple Office Site names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Ecd Simple Office Sites.
+     * 
+     */
     private List<GetSimpleOfficeSitesSite> sites;
+    /**
+     * @return (String) Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+     * 
+     */
     private @Nullable String status;
 
     private GetSimpleOfficeSitesResult() {}
@@ -40,15 +52,27 @@ public final class GetSimpleOfficeSitesResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Simple Office Site names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Ecd Simple Office Sites.
+     * 
+     */
     public List<GetSimpleOfficeSitesSite> sites() {
         return this.sites;
     }
+    /**
+     * @return (String) Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

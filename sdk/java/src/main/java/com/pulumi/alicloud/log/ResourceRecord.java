@@ -129,14 +129,14 @@ public class ResourceRecord extends com.pulumi.resources.CustomResource {
         return this.recordId;
     }
     /**
-     * The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      * 
      */
     @Export(name="resourceName", refs={String.class}, tree="[0]")
     private Output<String> resourceName;
 
     /**
-     * @return The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * @return The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      * 
      */
     public Output<String> resourceName() {

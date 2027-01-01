@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Market product items of Alibaba Cloud.
 //
-// > **NOTE:** Available in 1.64.0+
+// > **NOTE:** Available since v1.64.0+.
 //
 // ## Example Usage
 //
@@ -80,22 +80,22 @@ type GetProductsArgs struct {
 
 // A collection of values returned by getProducts.
 type GetProductsResult struct {
-	// The category id of the product.
+	// (Int) The category id of the product.
 	CategoryId *string `pulumi:"categoryId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of product codes.
+	// (List) A list of product codes.
 	Ids         []string `pulumi:"ids"`
 	NameRegex   *string  `pulumi:"nameRegex"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ProductType *string  `pulumi:"productType"`
-	// A list of products. Each element contains the following attributes:
+	// A list of products.
 	Products   []GetProductsProduct `pulumi:"products"`
 	SearchTerm *string              `pulumi:"searchTerm"`
 	Sort       *string              `pulumi:"sort"`
-	// The suggested price of the product.
+	// (String) The suggested price of the product.
 	SuggestedPrice *float64 `pulumi:"suggestedPrice"`
-	// The supplier id of the product.
+	// (Int) The supplier id of the product.
 	SupplierId          *string `pulumi:"supplierId"`
 	SupplierNameKeyword *string `pulumi:"supplierNameKeyword"`
 }
@@ -148,7 +148,7 @@ func (o GetProductsResultOutput) ToGetProductsResultOutputWithContext(ctx contex
 	return o
 }
 
-// The category id of the product.
+// (Int) The category id of the product.
 func (o GetProductsResultOutput) CategoryId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *string { return v.CategoryId }).(pulumi.StringPtrOutput)
 }
@@ -158,7 +158,7 @@ func (o GetProductsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of product codes.
+// (List) A list of product codes.
 func (o GetProductsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProductsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -175,7 +175,7 @@ func (o GetProductsResultOutput) ProductType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *string { return v.ProductType }).(pulumi.StringPtrOutput)
 }
 
-// A list of products. Each element contains the following attributes:
+// A list of products.
 func (o GetProductsResultOutput) Products() GetProductsProductArrayOutput {
 	return o.ApplyT(func(v GetProductsResult) []GetProductsProduct { return v.Products }).(GetProductsProductArrayOutput)
 }
@@ -188,12 +188,12 @@ func (o GetProductsResultOutput) Sort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *string { return v.Sort }).(pulumi.StringPtrOutput)
 }
 
-// The suggested price of the product.
+// (String) The suggested price of the product.
 func (o GetProductsResultOutput) SuggestedPrice() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *float64 { return v.SuggestedPrice }).(pulumi.Float64PtrOutput)
 }
 
-// The supplier id of the product.
+// (Int) The supplier id of the product.
 func (o GetProductsResultOutput) SupplierId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *string { return v.SupplierId }).(pulumi.StringPtrOutput)
 }

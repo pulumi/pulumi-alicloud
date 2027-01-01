@@ -16,18 +16,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstanceEnginesResult {
     /**
-     * @return DB Instance category.
+     * @return (String) DB Instance category.
      * 
      */
     private @Nullable String category;
     private @Nullable String dbInstanceStorageType;
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     private @Nullable String engine;
     /**
-     * @return DB Instance version.
+     * @return (String) DB Instance version.
      * 
      */
     private @Nullable String engineVersion;
@@ -37,13 +37,13 @@ public final class GetInstanceEnginesResult {
      */
     private String id;
     /**
-     * @return A list of engines.
+     * @return (List) A list of engines.
      * 
      */
     private List<String> ids;
     private @Nullable String instanceChargeType;
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource.
      * 
      */
     private List<GetInstanceEnginesInstanceEngine> instanceEngines;
@@ -53,7 +53,7 @@ public final class GetInstanceEnginesResult {
 
     private GetInstanceEnginesResult() {}
     /**
-     * @return DB Instance category.
+     * @return (String) DB Instance category.
      * 
      */
     public Optional<String> category() {
@@ -63,14 +63,14 @@ public final class GetInstanceEnginesResult {
         return Optional.ofNullable(this.dbInstanceStorageType);
     }
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     public Optional<String> engine() {
         return Optional.ofNullable(this.engine);
     }
     /**
-     * @return DB Instance version.
+     * @return (String) DB Instance version.
      * 
      */
     public Optional<String> engineVersion() {
@@ -84,7 +84,7 @@ public final class GetInstanceEnginesResult {
         return this.id;
     }
     /**
-     * @return A list of engines.
+     * @return (List) A list of engines.
      * 
      */
     public List<String> ids() {
@@ -94,7 +94,7 @@ public final class GetInstanceEnginesResult {
         return Optional.ofNullable(this.instanceChargeType);
     }
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource.
      * 
      */
     public List<GetInstanceEnginesInstanceEngine> instanceEngines() {

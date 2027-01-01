@@ -15,42 +15,42 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return The VPCs associated with the zone. **Note:** `bindVpcs` takes effect only if `enableDetails` is set to `true`.
+     * @return The VPCs associated with the zone.
      * 
      */
     private List<GetZonesZoneBindVpc> bindVpcs;
     /**
-     * @return The time when the zone was created.
+     * @return (Int) The time when the zone was created.
      * 
      */
     private Integer createTimestamp;
     /**
-     * @return The ID of the Private Zone.
+     * @return (String) The ID of the Private Zone.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the zone is a reverse lookup zone.
+     * @return (Bool) Indicates whether the zone is a reverse lookup zone.
      * 
      */
     private Boolean isPtr;
     /**
-     * @return The Name of the Zone.
+     * @return (String) The Name of the Zone.
      * 
      */
     private String name;
     /**
-     * @return Indicates whether the recursive resolution proxy for subdomain names is enabled.
+     * @return (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
      * 
      */
     private String proxyPattern;
     /**
-     * @return The number of Domain Name System (DNS) records added in the zone.
+     * @return (Int) The number of Domain Name System (DNS) records added in the zone.
      * 
      */
     private Integer recordCount;
     /**
-     * @return The description of the zone.
+     * @return (String) The description of the zone.
      * 
      */
     private String remark;
@@ -60,78 +60,78 @@ public final class GetZonesZone {
      */
     private String resourceGroupId;
     /**
-     * @return Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slaveDns` takes effect only if `enableDetails` is set to `true`.
+     * @return (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
      * 
      */
     private Boolean slaveDns;
     /**
-     * @return The time when the DNS record was updated.
+     * @return (Int) The time when the DNS record was updated.
      * 
      */
     private Integer updateTimestamp;
     /**
-     * @return The ID of the Zone.
+     * @return (String) The ID of the Zone.
      * 
      */
     private String zoneId;
     /**
-     * @return The Name of the Private Zone.
+     * @return (String) The Name of the Private Zone.
      * 
      */
     private String zoneName;
 
     private GetZonesZone() {}
     /**
-     * @return The VPCs associated with the zone. **Note:** `bindVpcs` takes effect only if `enableDetails` is set to `true`.
+     * @return The VPCs associated with the zone.
      * 
      */
     public List<GetZonesZoneBindVpc> bindVpcs() {
         return this.bindVpcs;
     }
     /**
-     * @return The time when the zone was created.
+     * @return (Int) The time when the zone was created.
      * 
      */
     public Integer createTimestamp() {
         return this.createTimestamp;
     }
     /**
-     * @return The ID of the Private Zone.
+     * @return (String) The ID of the Private Zone.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the zone is a reverse lookup zone.
+     * @return (Bool) Indicates whether the zone is a reverse lookup zone.
      * 
      */
     public Boolean isPtr() {
         return this.isPtr;
     }
     /**
-     * @return The Name of the Zone.
+     * @return (String) The Name of the Zone.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Indicates whether the recursive resolution proxy for subdomain names is enabled.
+     * @return (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
      * 
      */
     public String proxyPattern() {
         return this.proxyPattern;
     }
     /**
-     * @return The number of Domain Name System (DNS) records added in the zone.
+     * @return (Int) The number of Domain Name System (DNS) records added in the zone.
      * 
      */
     public Integer recordCount() {
         return this.recordCount;
     }
     /**
-     * @return The description of the zone.
+     * @return (String) The description of the zone.
      * 
      */
     public String remark() {
@@ -145,28 +145,28 @@ public final class GetZonesZone {
         return this.resourceGroupId;
     }
     /**
-     * @return Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slaveDns` takes effect only if `enableDetails` is set to `true`.
+     * @return (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
      * 
      */
     public Boolean slaveDns() {
         return this.slaveDns;
     }
     /**
-     * @return The time when the DNS record was updated.
+     * @return (Int) The time when the DNS record was updated.
      * 
      */
     public Integer updateTimestamp() {
         return this.updateTimestamp;
     }
     /**
-     * @return The ID of the Zone.
+     * @return (String) The ID of the Zone.
      * 
      */
     public String zoneId() {
         return this.zoneId;
     }
     /**
-     * @return The Name of the Private Zone.
+     * @return (String) The Name of the Private Zone.
      * 
      */
     public String zoneName() {

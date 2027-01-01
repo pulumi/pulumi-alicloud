@@ -42,19 +42,19 @@ type GetGatewayVpnAttachmentsArgs struct {
 
 // A collection of values returned by getGatewayVpnAttachments.
 type GetGatewayVpnAttachmentsResult struct {
-	// A list of Vpn Attachment Entries. Each element contains the following attributes:
+	// A list of Vpn Attachment Entries.
 	Attachments []GetGatewayVpnAttachmentsAttachment `pulumi:"attachments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpn Attachment IDs.
+	// (List) A list of Vpn Attachment IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Vpn Attachments.
+	// (List) A list of name of Vpn Attachments.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+	// (String) The negotiation status of Tunnel. - `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
 	Status *string `pulumi:"status"`
 }
 
@@ -98,7 +98,7 @@ func (o GetGatewayVpnAttachmentsResultOutput) ToGetGatewayVpnAttachmentsResultOu
 	return o
 }
 
-// A list of Vpn Attachment Entries. Each element contains the following attributes:
+// A list of Vpn Attachment Entries.
 func (o GetGatewayVpnAttachmentsResultOutput) Attachments() GetGatewayVpnAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) []GetGatewayVpnAttachmentsAttachment { return v.Attachments }).(GetGatewayVpnAttachmentsAttachmentArrayOutput)
 }
@@ -108,7 +108,7 @@ func (o GetGatewayVpnAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpn Attachment IDs.
+// (List) A list of Vpn Attachment IDs.
 func (o GetGatewayVpnAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -117,7 +117,7 @@ func (o GetGatewayVpnAttachmentsResultOutput) NameRegex() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Vpn Attachments.
+// (List) A list of name of Vpn Attachments.
 func (o GetGatewayVpnAttachmentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -134,7 +134,7 @@ func (o GetGatewayVpnAttachmentsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+// (String) The negotiation status of Tunnel. - `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
 func (o GetGatewayVpnAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

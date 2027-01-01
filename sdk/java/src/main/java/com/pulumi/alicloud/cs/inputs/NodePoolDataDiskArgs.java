@@ -18,14 +18,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     public static final NodePoolDataDiskArgs Empty = new NodePoolDataDiskArgs();
 
     /**
-     * Whether to automatically mount the data disk. Valid values: true and false.
+     * Whether to automatically mount the data disk. Valid values: `true` and `false`.
      * 
      */
     @Import(name="autoFormat")
     private @Nullable Output<String> autoFormat;
 
     /**
-     * @return Whether to automatically mount the data disk. Valid values: true and false.
+     * @return Whether to automatically mount the data disk. Valid values: `true` and `false`.
      * 
      */
     public Optional<Output<String>> autoFormat() {
@@ -48,14 +48,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+     * Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
      * 
      */
     @Import(name="burstingEnabled")
     private @Nullable Output<Boolean> burstingEnabled;
 
     /**
-     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
      * 
      */
     public Optional<Output<Boolean>> burstingEnabled() {
@@ -93,14 +93,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+     * Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
      * 
      */
     @Import(name="encrypted")
     private @Nullable Output<String> encrypted;
 
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+     * @return Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
      * 
      */
     public Optional<Output<String>> encrypted() {
@@ -108,14 +108,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+     * The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
      * 
      */
     @Import(name="fileSystem")
     private @Nullable Output<String> fileSystem;
 
     /**
-     * @return The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+     * @return The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
      * 
      */
     public Optional<Output<String>> fileSystem() {
@@ -138,14 +138,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The Mount path. Works when autoFormat is true.
+     * The Mount path. Works when `autoFormat` is true.
      * 
      */
     @Import(name="mountTarget")
     private @Nullable Output<String> mountTarget;
 
     /**
-     * @return The Mount path. Works when autoFormat is true.
+     * @return The Mount path. Works when `autoFormat` is true.
      * 
      */
     public Optional<Output<String>> mountTarget() {
@@ -153,14 +153,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+     * The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -183,14 +183,14 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+     * The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
      * 
      */
     @Import(name="provisionedIops")
     private @Nullable Output<Integer> provisionedIops;
 
     /**
-     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
      * 
      */
     public Optional<Output<Integer>> provisionedIops() {
@@ -265,7 +265,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoFormat Whether to automatically mount the data disk. Valid values: true and false.
+         * @param autoFormat Whether to automatically mount the data disk. Valid values: `true` and `false`.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoFormat Whether to automatically mount the data disk. Valid values: true and false.
+         * @param autoFormat Whether to automatically mount the data disk. Valid values: `true` and `false`.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param burstingEnabled Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+         * @param burstingEnabled Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param burstingEnabled Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+         * @param burstingEnabled Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encrypted Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+         * @param encrypted Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encrypted Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+         * @param encrypted Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param fileSystem The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+         * @param fileSystem The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
          * 
          * @return builder
          * 
@@ -402,7 +402,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param fileSystem The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+         * @param fileSystem The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
          * 
          * @return builder
          * 
@@ -433,7 +433,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mountTarget The Mount path. Works when autoFormat is true.
+         * @param mountTarget The Mount path. Works when `autoFormat` is true.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mountTarget The Mount path. Works when autoFormat is true.
+         * @param mountTarget The Mount path. Works when `autoFormat` is true.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+         * @param name The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
          * 
          * @return builder
          * 
@@ -465,7 +465,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+         * @param name The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
          * 
          * @return builder
          * 
@@ -496,7 +496,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param provisionedIops The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+         * @param provisionedIops The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
          * 
          * @return builder
          * 
@@ -507,7 +507,7 @@ public final class NodePoolDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param provisionedIops The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+         * @param provisionedIops The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
          * 
          * @return builder
          * 

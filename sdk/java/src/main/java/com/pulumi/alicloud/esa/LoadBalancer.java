@@ -202,14 +202,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.fallbackPool;
     }
     /**
-     * The unique identifier ID of the load balancer.
+     * (String) The unique identifier ID of the load balancer.
      * 
      */
     @Export(name="loadBalancerId", refs={String.class}, tree="[0]")
     private Output<String> loadBalancerId;
 
     /**
-     * @return The unique identifier ID of the load balancer.
+     * @return (String) The unique identifier ID of the load balancer.
      * 
      */
     public Output<String> loadBalancerId() {
@@ -314,28 +314,28 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * The status of the load balancer.
+     * (String) The status of the load balancer.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the load balancer.
+     * @return (String) The status of the load balancer.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Load balancing policy.
+     * The load balancing policy. Supported values:
      * 
      */
     @Export(name="steeringPolicy", refs={String.class}, tree="[0]")
     private Output<String> steeringPolicy;
 
     /**
-     * @return Load balancing policy.
+     * @return The load balancing policy. Supported values:
      * 
      */
     public Output<String> steeringPolicy() {

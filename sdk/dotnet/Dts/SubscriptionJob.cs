@@ -53,6 +53,7 @@ namespace Pulumi.AliCloud.Dts
     ///         InstanceChargeType = "PostPaid",
     ///         Category = "Basic",
     ///         DbInstanceStorageType = "cloud_essd",
+    ///         DbInstanceClass = "mysql.n2.medium.1",
     ///     });
     /// 
     ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
@@ -71,7 +72,7 @@ namespace Pulumi.AliCloud.Dts
     /// 
     ///     var exampleSecurityGroup = new AliCloud.Ecs.SecurityGroup("example", new()
     ///     {
-    ///         Name = name,
+    ///         SecurityGroupName = name,
     ///         VpcId = exampleNetwork.Id,
     ///     });
     /// 
@@ -80,7 +81,7 @@ namespace Pulumi.AliCloud.Dts
     ///         Engine = "MySQL",
     ///         EngineVersion = "8.0",
     ///         InstanceType = exampleGetInstanceClasses.Apply(getInstanceClassesResult =&gt; getInstanceClassesResult.InstanceClasses[0]?.InstanceClass),
-    ///         InstanceStorage = exampleGetInstanceClasses.Apply(getInstanceClassesResult =&gt; getInstanceClassesResult.InstanceClasses[0]?.StorageRanges?.Min),
+    ///         InstanceStorage = Output.Create(exampleGetInstanceClasses.Apply(getInstanceClassesResult =&gt; getInstanceClassesResult.InstanceClasses[0]?.StorageRanges[0]?.Min)).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///         InstanceChargeType = "Postpaid",
     ///         InstanceName = name,
     ///         VswitchId = exampleSwitch.Id,
@@ -95,14 +96,14 @@ namespace Pulumi.AliCloud.Dts
     ///     var exampleRdsAccount = new AliCloud.Rds.RdsAccount("example", new()
     ///     {
     ///         DbInstanceId = exampleInstance.Id,
-    ///         AccountName = "test_mysql",
+    ///         AccountName = "example_mysql",
     ///         AccountPassword = "N1cetest",
     ///     });
     /// 
     ///     var exampleDatabase = new AliCloud.Rds.Database("example", new()
     ///     {
     ///         InstanceId = exampleInstance.Id,
-    ///         Name = name,
+    ///         DataBaseName = name,
     ///     });
     /// 
     ///     var exampleAccountPrivilege = new AliCloud.Rds.AccountPrivilege("example", new()
@@ -112,7 +113,7 @@ namespace Pulumi.AliCloud.Dts
     ///         Privilege = "ReadWrite",
     ///         DbNames = new[]
     ///         {
-    ///             exampleDatabase.Name,
+    ///             exampleDatabase.DataBaseName,
     ///         },
     ///     });
     /// 
@@ -124,14 +125,14 @@ namespace Pulumi.AliCloud.Dts
     ///         SourceEndpointRegion = example.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id),
     ///         SourceEndpointInstanceType = "RDS",
     ///         SourceEndpointInstanceId = exampleInstance.Id,
-    ///         SourceEndpointDatabaseName = exampleDatabase.Name,
+    ///         SourceEndpointDatabaseName = exampleDatabase.DataBaseName,
     ///         SourceEndpointUserName = exampleRdsAccount.AccountName,
     ///         SourceEndpointPassword = exampleRdsAccount.AccountPassword,
-    ///         DbList = Output.JsonSerialize(Output.Create(exampleDatabase.Name.Apply(name =&gt; 
+    ///         DbList = Output.JsonSerialize(Output.Create(exampleDatabase.DataBaseName.Apply(dataBaseName =&gt; 
     ///         {
-    ///             { name, 
+    ///             { dataBaseName, 
     ///             {
-    ///                 { "name", name },
+    ///                 { "name", dataBaseName },
     ///                 { "all", true },
     ///             } },
     ///         }))),
@@ -148,11 +149,15 @@ namespace Pulumi.AliCloud.Dts
     /// 
     /// ## Import
     /// 
-    /// DTS Subscription Job can be imported using the id, e.g.
+    /// DTS Subscription Job can be imported using its canonical `DtsJobId`, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example &lt;id&gt;
+    /// $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example &lt;DtsJobId&gt;
     /// ```
+    /// 
+    /// The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+    /// 
+    /// If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
     /// </summary>
     [AliCloudResourceType("alicloud:dts/subscriptionJob:SubscriptionJob")]
     public partial class SubscriptionJob : global::Pulumi.CustomResource
@@ -314,7 +319,7 @@ namespace Pulumi.AliCloud.Dts
         public Output<string?> SourceEndpointPassword { get; private set; } = null!;
 
         /// <summary>
-        /// The port of source database.
+        /// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
         /// </summary>
         [Output("sourceEndpointPort")]
         public Output<string?> SourceEndpointPort { get; private set; } = null!;
@@ -332,13 +337,19 @@ namespace Pulumi.AliCloud.Dts
         public Output<string?> SourceEndpointRole { get; private set; } = null!;
 
         /// <summary>
+        /// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+        /// </summary>
+        [Output("sourceEndpointSsl")]
+        public Output<string> SourceEndpointSsl { get; private set; } = null!;
+
+        /// <summary>
         /// The username of source database instance account.
         /// </summary>
         [Output("sourceEndpointUserName")]
         public Output<string?> SourceEndpointUserName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+        /// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -594,7 +605,7 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? SourceEndpointPassword { get; set; }
 
         /// <summary>
-        /// The port of source database.
+        /// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
         /// </summary>
         [Input("sourceEndpointPort")]
         public Input<string>? SourceEndpointPort { get; set; }
@@ -612,13 +623,19 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? SourceEndpointRole { get; set; }
 
         /// <summary>
+        /// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+        /// </summary>
+        [Input("sourceEndpointSsl")]
+        public Input<string>? SourceEndpointSsl { get; set; }
+
+        /// <summary>
         /// The username of source database instance account.
         /// </summary>
         [Input("sourceEndpointUserName")]
         public Input<string>? SourceEndpointUserName { get; set; }
 
         /// <summary>
-        /// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+        /// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -842,7 +859,7 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? SourceEndpointPassword { get; set; }
 
         /// <summary>
-        /// The port of source database.
+        /// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
         /// </summary>
         [Input("sourceEndpointPort")]
         public Input<string>? SourceEndpointPort { get; set; }
@@ -860,13 +877,19 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? SourceEndpointRole { get; set; }
 
         /// <summary>
+        /// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+        /// </summary>
+        [Input("sourceEndpointSsl")]
+        public Input<string>? SourceEndpointSsl { get; set; }
+
+        /// <summary>
         /// The username of source database instance account.
         /// </summary>
         [Input("sourceEndpointUserName")]
         public Input<string>? SourceEndpointUserName { get; set; }
 
         /// <summary>
-        /// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+        /// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

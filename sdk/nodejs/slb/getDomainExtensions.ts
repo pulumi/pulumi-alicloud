@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the domain extensions associated with a server load balancer listener.
  *
- * > **NOTE:** Available in 1.60.0+
+ * > **NOTE:** Available since v1.60.0
  *
  * ## Example Usage
  *
@@ -39,7 +39,7 @@ export function getDomainExtensions(args: GetDomainExtensionsArgs, opts?: pulumi
  */
 export interface GetDomainExtensionsArgs {
     /**
-     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
      */
     frontendPort: number;
     /**
@@ -50,6 +50,9 @@ export interface GetDomainExtensionsArgs {
      * The ID of the SLB instance.
      */
     loadBalancerId: string;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: string;
 }
 
@@ -58,7 +61,7 @@ export interface GetDomainExtensionsArgs {
  */
 export interface GetDomainExtensionsResult {
     /**
-     * A list of SLB domain extension. Each element contains the following attributes:
+     * A list of SLB domain extension.
      */
     readonly extensions: outputs.slb.GetDomainExtensionsExtension[];
     readonly frontendPort: number;
@@ -73,7 +76,7 @@ export interface GetDomainExtensionsResult {
 /**
  * This data source provides the domain extensions associated with a server load balancer listener.
  *
- * > **NOTE:** Available in 1.60.0+
+ * > **NOTE:** Available since v1.60.0
  *
  * ## Example Usage
  *
@@ -103,7 +106,7 @@ export function getDomainExtensionsOutput(args: GetDomainExtensionsOutputArgs, o
  */
 export interface GetDomainExtensionsOutputArgs {
     /**
-     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
      */
     frontendPort: pulumi.Input<number>;
     /**
@@ -114,5 +117,8 @@ export interface GetDomainExtensionsOutputArgs {
      * The ID of the SLB instance.
      */
     loadBalancerId: pulumi.Input<string>;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: pulumi.Input<string | undefined>;
 }

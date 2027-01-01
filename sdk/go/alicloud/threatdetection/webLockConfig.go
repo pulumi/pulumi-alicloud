@@ -69,7 +69,7 @@ import (
 type WebLockConfig struct {
 	pulumi.CustomResourceState
 
-	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
 	DefenceMode pulumi.StringOutput `pulumi:"defenceMode"`
 	// Specify the protection directory.
 	Dir pulumi.StringOutput `pulumi:"dir"`
@@ -83,7 +83,7 @@ type WebLockConfig struct {
 	InclusiveFileType pulumi.StringPtrOutput `pulumi:"inclusiveFileType"`
 	// The local backup path is used to protect the safe backup of the Directory.
 	LocalBackupDir pulumi.StringOutput `pulumi:"localBackupDir"`
-	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
 	Mode pulumi.StringOutput `pulumi:"mode"`
 	// Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
 	Uuid pulumi.StringOutput `pulumi:"uuid"`
@@ -134,7 +134,7 @@ func GetWebLockConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WebLockConfig resources.
 type webLockConfigState struct {
-	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
 	DefenceMode *string `pulumi:"defenceMode"`
 	// Specify the protection directory.
 	Dir *string `pulumi:"dir"`
@@ -148,14 +148,14 @@ type webLockConfigState struct {
 	InclusiveFileType *string `pulumi:"inclusiveFileType"`
 	// The local backup path is used to protect the safe backup of the Directory.
 	LocalBackupDir *string `pulumi:"localBackupDir"`
-	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
 	Mode *string `pulumi:"mode"`
 	// Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
 	Uuid *string `pulumi:"uuid"`
 }
 
 type WebLockConfigState struct {
-	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
 	DefenceMode pulumi.StringPtrInput
 	// Specify the protection directory.
 	Dir pulumi.StringPtrInput
@@ -169,7 +169,7 @@ type WebLockConfigState struct {
 	InclusiveFileType pulumi.StringPtrInput
 	// The local backup path is used to protect the safe backup of the Directory.
 	LocalBackupDir pulumi.StringPtrInput
-	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
 	Mode pulumi.StringPtrInput
 	// Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
 	Uuid pulumi.StringPtrInput
@@ -186,7 +186,7 @@ func WebLockConfigExists(ctx *pulumi.Context,
 }
 
 type webLockConfigArgs struct {
-	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
 	DefenceMode string `pulumi:"defenceMode"`
 	// Specify the protection directory.
 	Dir string `pulumi:"dir"`
@@ -200,7 +200,7 @@ type webLockConfigArgs struct {
 	InclusiveFileType *string `pulumi:"inclusiveFileType"`
 	// The local backup path is used to protect the safe backup of the Directory.
 	LocalBackupDir string `pulumi:"localBackupDir"`
-	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
 	Mode string `pulumi:"mode"`
 	// Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
 	Uuid string `pulumi:"uuid"`
@@ -208,7 +208,7 @@ type webLockConfigArgs struct {
 
 // The set of arguments for constructing a WebLockConfig resource.
 type WebLockConfigArgs struct {
-	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+	// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
 	DefenceMode pulumi.StringInput
 	// Specify the protection directory.
 	Dir pulumi.StringInput
@@ -222,7 +222,7 @@ type WebLockConfigArgs struct {
 	InclusiveFileType pulumi.StringPtrInput
 	// The local backup path is used to protect the safe backup of the Directory.
 	LocalBackupDir pulumi.StringInput
-	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+	// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
 	Mode pulumi.StringInput
 	// Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
 	Uuid pulumi.StringInput
@@ -315,7 +315,7 @@ func (o WebLockConfigOutput) ToWebLockConfigOutputWithContext(ctx context.Contex
 	return o
 }
 
-// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
 func (o WebLockConfigOutput) DefenceMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebLockConfig) pulumi.StringOutput { return v.DefenceMode }).(pulumi.StringOutput)
 }
@@ -350,7 +350,7 @@ func (o WebLockConfigOutput) LocalBackupDir() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebLockConfig) pulumi.StringOutput { return v.LocalBackupDir }).(pulumi.StringOutput)
 }
 
-// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
 func (o WebLockConfigOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebLockConfig) pulumi.StringOutput { return v.Mode }).(pulumi.StringOutput)
 }

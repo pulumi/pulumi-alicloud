@@ -109,7 +109,7 @@ export class ImagePipelineExecution extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the image build task was created.
+     * (String) The time when the image build task was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -157,7 +157,7 @@ export class ImagePipelineExecution extends pulumi.CustomResource {
  */
 export interface ImagePipelineExecutionState {
     /**
-     * The time when the image build task was created.
+     * (String) The time when the image build task was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

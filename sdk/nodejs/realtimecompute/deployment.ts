@@ -131,7 +131,7 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public readonly batchResourceSetting: pulumi.Output<outputs.realtimecompute.DeploymentBatchResourceSetting | undefined>;
     /**
-     * Resource property field representing the primary resource ID
+     * (String) Resource property field representing the primary resource ID
      */
     declare public /*out*/ readonly deploymentId: pulumi.Output<string>;
     /**
@@ -151,7 +151,7 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * Execution mode. Valid values: STREAMING or BATCH.
+     * Execution mode. Valid values: `STREAMING` or `BATCH`.
      */
     declare public readonly executionMode: pulumi.Output<string>;
     /**
@@ -262,7 +262,7 @@ export interface DeploymentState {
      */
     batchResourceSetting?: pulumi.Input<inputs.realtimecompute.DeploymentBatchResourceSetting | undefined>;
     /**
-     * Resource property field representing the primary resource ID
+     * (String) Resource property field representing the primary resource ID
      */
     deploymentId?: pulumi.Input<string | undefined>;
     /**
@@ -282,7 +282,7 @@ export interface DeploymentState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Execution mode. Valid values: STREAMING or BATCH.
+     * Execution mode. Valid values: `STREAMING` or `BATCH`.
      */
     executionMode?: pulumi.Input<string | undefined>;
     /**
@@ -344,7 +344,7 @@ export interface DeploymentArgs {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Execution mode. Valid values: STREAMING or BATCH.
+     * Execution mode. Valid values: `STREAMING` or `BATCH`.
      */
     executionMode: pulumi.Input<string>;
     /**

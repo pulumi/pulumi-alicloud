@@ -45,6 +45,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GrafanaWorkspace{}
 	case "alicloud:arms/integrationExporter:IntegrationExporter":
 		r = &IntegrationExporter{}
+	case "alicloud:arms/notificationPolicy:NotificationPolicy":
+		r = &NotificationPolicy{}
 	case "alicloud:arms/prometheus:Prometheus":
 		r = &Prometheus{}
 	case "alicloud:arms/prometheusAlertRule:PrometheusAlertRule":
@@ -55,6 +57,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &RemoteWrite{}
 	case "alicloud:arms/syntheticTask:SyntheticTask":
 		r = &SyntheticTask{}
+	case "alicloud:arms/webhookContact:WebhookContact":
+		r = &WebhookContact{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -130,6 +134,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"arms/notificationPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"arms/prometheus",
 		&module{version},
 	)
@@ -151,6 +160,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"arms/syntheticTask",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"arms/webhookContact",
 		&module{version},
 	)
 }

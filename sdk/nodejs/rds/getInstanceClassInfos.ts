@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.196.0+
+ * > **NOTE:** Available since v1.196.0
  *
  * ## Example Usage
  *
@@ -42,14 +42,6 @@ export function getInstanceClassInfos(args: GetInstanceClassInfosArgs, opts?: pu
 export interface GetInstanceClassInfosArgs {
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      */
     commodityCode: string;
     /**
@@ -57,21 +49,21 @@ export interface GetInstanceClassInfosArgs {
      */
     dbInstanceId?: string;
     /**
-     * A list of Rds available resource. Each element contains the following attributes:
+     * A list of Rds available resource. See `infos` below.
      */
     infos?: inputs.rds.GetInstanceClassInfosInfo[];
     /**
      * FThe type of order that you want to query. Valid values:
-     * * **BUY**: specifies the query orders that are used to purchase instances.
-     * * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-     * * **RENEW**: specifies the query orders that are used to renew instances.
-     * * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+     * * `BUY`: specifies the query orders that are used to purchase instances.
+     * * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+     * * `RENEW`: specifies the query orders that are used to renew instances.
+     * * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
      */
     orderType: string;
     /**
      * File name where to save data source results (after running `pulumi up`).
      *
-     * > **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+     * > **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
      */
     outputFile?: string;
 }
@@ -87,11 +79,11 @@ export interface GetInstanceClassInfosResult {
      */
     readonly id: string;
     /**
-     * A list of Rds instance class codes.
+     * (List) A list of Rds instance class codes.
      */
     readonly ids: string[];
     /**
-     * A list of Rds available resource. Each element contains the following attributes:
+     * A list of Rds available resource.
      */
     readonly infos?: outputs.rds.GetInstanceClassInfosInfo[];
     readonly orderType: string;
@@ -100,7 +92,7 @@ export interface GetInstanceClassInfosResult {
 /**
  * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.196.0+
+ * > **NOTE:** Available since v1.196.0
  *
  * ## Example Usage
  *
@@ -133,14 +125,6 @@ export function getInstanceClassInfosOutput(args: GetInstanceClassInfosOutputArg
 export interface GetInstanceClassInfosOutputArgs {
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      */
     commodityCode: pulumi.Input<string>;
     /**
@@ -148,21 +132,21 @@ export interface GetInstanceClassInfosOutputArgs {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * A list of Rds available resource. Each element contains the following attributes:
+     * A list of Rds available resource. See `infos` below.
      */
     infos?: pulumi.Input<pulumi.Input<inputs.rds.GetInstanceClassInfosInfoArgs>[] | undefined>;
     /**
      * FThe type of order that you want to query. Valid values:
-     * * **BUY**: specifies the query orders that are used to purchase instances.
-     * * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-     * * **RENEW**: specifies the query orders that are used to renew instances.
-     * * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+     * * `BUY`: specifies the query orders that are used to purchase instances.
+     * * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+     * * `RENEW`: specifies the query orders that are used to renew instances.
+     * * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
      */
     orderType: pulumi.Input<string>;
     /**
      * File name where to save data source results (after running `pulumi up`).
      *
-     * > **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+     * > **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
      */
     outputFile?: pulumi.Input<string | undefined>;
 }

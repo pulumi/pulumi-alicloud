@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigTimeConfigTimePeriod {
     /**
-     * @return The end time of each day when the rule is effective.
+     * @return (Int) The end time of each day when the rule is effective.
      * 
      */
     private Integer end;
     /**
-     * @return The start time of each day when the rule is effective.
+     * @return (Int) The start time of each day when the rule is effective.
      * 
      */
     private Integer start;
 
     private GetDefenseRulesRuleConfigTimeConfigTimePeriod() {}
     /**
-     * @return The end time of each day when the rule is effective.
+     * @return (Int) The end time of each day when the rule is effective.
      * 
      */
     public Integer end() {
         return this.end;
     }
     /**
-     * @return The start time of each day when the rule is effective.
+     * @return (Int) The start time of each day when the rule is effective.
      * 
      */
     public Integer start() {

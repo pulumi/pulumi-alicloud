@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetHostEcsLevelInfosInfo {
     /**
-     * @return The description of the host ecs level info.
+     * @return (String) The description of the host ecs level info.
      * 
      */
     private String description;
     /**
-     * @return The instance family of the host ecs level info.
+     * @return (String) The instance family of the host ecs level info.
      * 
      */
     private String ecsClass;
     /**
-     * @return The Elastic Compute Service (ECS) instance type.
+     * @return (String) The Elastic Compute Service (ECS) instance type.
      * 
      */
     private String ecsClassCode;
     /**
-     * @return The ApsaraDB RDS instance type of the host ecs level info.
+     * @return (String) The ApsaraDB RDS instance type of the host ecs level info.
      * 
      */
     private String resClassCode;
 
     private GetHostEcsLevelInfosInfo() {}
     /**
-     * @return The description of the host ecs level info.
+     * @return (String) The description of the host ecs level info.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The instance family of the host ecs level info.
+     * @return (String) The instance family of the host ecs level info.
      * 
      */
     public String ecsClass() {
         return this.ecsClass;
     }
     /**
-     * @return The Elastic Compute Service (ECS) instance type.
+     * @return (String) The Elastic Compute Service (ECS) instance type.
      * 
      */
     public String ecsClassCode() {
         return this.ecsClassCode;
     }
     /**
-     * @return The ApsaraDB RDS instance type of the host ecs level info.
+     * @return (String) The ApsaraDB RDS instance type of the host ecs level info.
      * 
      */
     public String resClassCode() {

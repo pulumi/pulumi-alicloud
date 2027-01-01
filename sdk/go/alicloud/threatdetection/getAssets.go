@@ -51,7 +51,9 @@ func GetAssets(ctx *pulumi.Context, args *GetAssetsArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getAssets.
 type GetAssetsArgs struct {
-	// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+	// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+	//
+	// > **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
 	Criteria *string `pulumi:"criteria"`
 	// A list of Asset IDs.
 	Ids []string `pulumi:"ids"`
@@ -61,14 +63,12 @@ type GetAssetsArgs struct {
 	// - **0**: Test asset
 	Importance *int `pulumi:"importance"`
 	// Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-	// - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-	// - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+	// - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+	// - `AND`: indicates that the relationship between multiple search conditions is **AND**.
 	LogicalExp *string `pulumi:"logicalExp"`
 	// The type of asset to query. Value:
-	// - **ecs**: server.
-	// - **cloud_product**: Cloud product.
 	MachineTypes *string `pulumi:"machineTypes"`
-	// Specifies whether to internationalize the name of the default group. Default value: false
+	// Specifies whether to internationalize the name of the default group. Default value: `false`
 	NoGroupTrace *bool `pulumi:"noGroupTrace"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -78,12 +78,12 @@ type GetAssetsArgs struct {
 
 // A collection of values returned by getAssets.
 type GetAssetsResult struct {
-	// A list of Asset Entries. Each element contains the following attributes:
+	// A list of Asset Entries.
 	Assets   []GetAssetsAsset `pulumi:"assets"`
 	Criteria *string          `pulumi:"criteria"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Asset IDs.
+	// (List) A list of Asset IDs.
 	Ids          []string `pulumi:"ids"`
 	Importance   *int     `pulumi:"importance"`
 	LogicalExp   *string  `pulumi:"logicalExp"`
@@ -101,7 +101,9 @@ func GetAssetsOutput(ctx *pulumi.Context, args GetAssetsOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getAssets.
 type GetAssetsOutputArgs struct {
-	// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+	// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+	//
+	// > **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
 	Criteria pulumi.StringPtrInput `pulumi:"criteria"`
 	// A list of Asset IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -111,14 +113,12 @@ type GetAssetsOutputArgs struct {
 	// - **0**: Test asset
 	Importance pulumi.IntPtrInput `pulumi:"importance"`
 	// Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-	// - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-	// - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+	// - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+	// - `AND`: indicates that the relationship between multiple search conditions is **AND**.
 	LogicalExp pulumi.StringPtrInput `pulumi:"logicalExp"`
 	// The type of asset to query. Value:
-	// - **ecs**: server.
-	// - **cloud_product**: Cloud product.
 	MachineTypes pulumi.StringPtrInput `pulumi:"machineTypes"`
-	// Specifies whether to internationalize the name of the default group. Default value: false
+	// Specifies whether to internationalize the name of the default group. Default value: `false`
 	NoGroupTrace pulumi.BoolPtrInput `pulumi:"noGroupTrace"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -145,7 +145,7 @@ func (o GetAssetsResultOutput) ToGetAssetsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of Asset Entries. Each element contains the following attributes:
+// A list of Asset Entries.
 func (o GetAssetsResultOutput) Assets() GetAssetsAssetArrayOutput {
 	return o.ApplyT(func(v GetAssetsResult) []GetAssetsAsset { return v.Assets }).(GetAssetsAssetArrayOutput)
 }
@@ -159,7 +159,7 @@ func (o GetAssetsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Asset IDs.
+// (List) A list of Asset IDs.
 func (o GetAssetsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAssetsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

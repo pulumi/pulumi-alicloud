@@ -178,8 +178,6 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Waiting room enabled status. Value:
-        /// - 'on': Enable waiting room
-        /// - 'off': Disabled waiting room
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -191,7 +189,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> TotalActiveUsers { get; private set; } = null!;
 
         /// <summary>
-        /// The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+        /// (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
         /// </summary>
         [Output("waitingRoomId")]
         public Output<string> WaitingRoomId { get; private set; } = null!;
@@ -340,8 +338,6 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Waiting room enabled status. Value:
-        /// - 'on': Enable waiting room
-        /// - 'off': Disabled waiting room
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
@@ -458,8 +454,6 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Waiting room enabled status. Value:
-        /// - 'on': Enable waiting room
-        /// - 'off': Disabled waiting room
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -471,7 +465,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? TotalActiveUsers { get; set; }
 
         /// <summary>
-        /// The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+        /// (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
         /// </summary>
         [Input("waitingRoomId")]
         public Input<string>? WaitingRoomId { get; set; }

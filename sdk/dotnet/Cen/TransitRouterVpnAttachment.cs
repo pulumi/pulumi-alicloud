@@ -164,14 +164,14 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method.
-        /// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        /// The billing method. Supported values:
+        /// - `POSTPAY`: Pay-as-you-go billing method (default).
         /// </summary>
         [Output("chargeType")]
         public Output<string> ChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -186,13 +186,13 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> OrderType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where the transit router is deployed.
+        /// (String) The ID of the region where the transit router is deployed.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Status.
+        /// (String) Status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> TransitRouterAttachmentDescription { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        /// . Field `TransitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `TransitRouterVpnAttachmentName` instead.
         /// </summary>
         [Output("transitRouterAttachmentName")]
         [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.")]
@@ -314,8 +314,8 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// The billing method.
-        /// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        /// The billing method. Supported values:
+        /// - `POSTPAY`: Pay-as-you-go billing method (default).
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
@@ -349,7 +349,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterAttachmentDescription { get; set; }
 
         /// <summary>
-        /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        /// . Field `TransitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `TransitRouterVpnAttachmentName` instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
         [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.")]
@@ -420,14 +420,14 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// The billing method.
-        /// Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+        /// The billing method. Supported values:
+        /// - `POSTPAY`: Pay-as-you-go billing method (default).
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -442,13 +442,13 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OrderType { get; set; }
 
         /// <summary>
-        /// The ID of the region where the transit router is deployed.
+        /// (String) The ID of the region where the transit router is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Status.
+        /// (String) Status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -473,7 +473,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterAttachmentDescription { get; set; }
 
         /// <summary>
-        /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+        /// . Field `TransitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `TransitRouterVpnAttachmentName` instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
         [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.")]

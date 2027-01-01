@@ -45,7 +45,7 @@ class StudioApplicationInstance(dict):
                  node_name: Optional[_builtins.str] = None,
                  node_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str id: The resource ID in terraform of Application.
+        :param _builtins.str id: The id of the instance.
         :param _builtins.str node_name: The name of the instance.
         :param _builtins.str node_type: The type of the instance.
         """
@@ -60,7 +60,7 @@ class StudioApplicationInstance(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The resource ID in terraform of Application.
+        The id of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -93,14 +93,14 @@ class GetStudioApplicationsApplicationResult(dict):
                  status: _builtins.str,
                  topo_url: _builtins.str):
         """
-        :param _builtins.str application_id: The ID of the Application.
-        :param _builtins.str application_name: The name of the Application.
-        :param _builtins.str create_time: The creation time of the Application.
-        :param _builtins.str id: The ID of the Application.
-        :param _builtins.str image_url: The image url of the Application.
+        :param _builtins.str application_id: (String) The ID of the Application.
+        :param _builtins.str application_name: (String) The name of the Application.
+        :param _builtins.str create_time: (String) The creation time of the Application.
+        :param _builtins.str id: (String) The ID of the Application.
+        :param _builtins.str image_url: (String) The image url of the Application.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param _builtins.str status: The status of the Application. Valid values: `success`, `release`.
-        :param _builtins.str topo_url: (Deprecated) The topo url of the Application.
+        :param _builtins.str topo_url: (Deprecated, String) The topo url of the Application.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "application_name", application_name)
@@ -115,7 +115,7 @@ class GetStudioApplicationsApplicationResult(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         """
-        The ID of the Application.
+        (String) The ID of the Application.
         """
         return pulumi.get(self, "application_id")
 
@@ -123,7 +123,7 @@ class GetStudioApplicationsApplicationResult(dict):
     @pulumi.getter(name="applicationName")
     def application_name(self) -> _builtins.str:
         """
-        The name of the Application.
+        (String) The name of the Application.
         """
         return pulumi.get(self, "application_name")
 
@@ -131,7 +131,7 @@ class GetStudioApplicationsApplicationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the Application.
+        (String) The creation time of the Application.
         """
         return pulumi.get(self, "create_time")
 
@@ -139,7 +139,7 @@ class GetStudioApplicationsApplicationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Application.
+        (String) The ID of the Application.
         """
         return pulumi.get(self, "id")
 
@@ -147,7 +147,7 @@ class GetStudioApplicationsApplicationResult(dict):
     @pulumi.getter(name="imageUrl")
     def image_url(self) -> _builtins.str:
         """
-        The image url of the Application.
+        (String) The image url of the Application.
         """
         return pulumi.get(self, "image_url")
 
@@ -172,7 +172,7 @@ class GetStudioApplicationsApplicationResult(dict):
     @_utilities.deprecated("""Field 'topo_url' has been deprecated and it is no longer returned by the server.""")
     def topo_url(self) -> _builtins.str:
         """
-        (Deprecated) The topo url of the Application.
+        (Deprecated, String) The topo url of the Application.
         """
         return pulumi.get(self, "topo_url")
 

@@ -616,7 +616,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetEnvPodMonitorsResult
     {
         /// <summary>
-        /// The environment ID.
+        /// (String) The environment ID.
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
@@ -625,12 +625,12 @@ namespace Pulumi.AliCloud.Arms
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of ARMS Env Pod Monitors. Each element contains the following attributes:
+        /// A list of ARMS Env Pod Monitors.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnvPodMonitorsMonitorResult> Monitors;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ARMS Env Pod Monitor names.
+        /// (List) A list of ARMS Env Pod Monitor names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

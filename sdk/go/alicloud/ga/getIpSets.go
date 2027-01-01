@@ -75,9 +75,9 @@ type GetIpSetsResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ga Ip Sets. Each element contains the following attributes:
+	// A list of Ga Ip Sets.
 	Sets []GetIpSetsSet `pulumi:"sets"`
-	// The status of the acceleration region.
+	// (String) The status of the acceleration region.
 	Status *string `pulumi:"status"`
 }
 
@@ -134,12 +134,12 @@ func (o GetIpSetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpSetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ga Ip Sets. Each element contains the following attributes:
+// A list of Ga Ip Sets.
 func (o GetIpSetsResultOutput) Sets() GetIpSetsSetArrayOutput {
 	return o.ApplyT(func(v GetIpSetsResult) []GetIpSetsSet { return v.Sets }).(GetIpSetsSetArrayOutput)
 }
 
-// The status of the acceleration region.
+// (String) The status of the acceleration region.
 func (o GetIpSetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpSetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

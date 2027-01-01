@@ -50,8 +50,12 @@ class AccessStrategyArgs:
         :param pulumi.Input[_builtins.str] strategy_name: The name of the access policy.
         :param pulumi.Input[_builtins.str] access_mode: The primary/secondary switchover policy for address pool groups. Valid values: `AUTO`, `DEFAULT`, `FAILOVER`.
         :param pulumi.Input[_builtins.str] default_latency_optimization: Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
-        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
-        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+               
+               > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set.
+               
+               > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         :param pulumi.Input[_builtins.str] failover_addr_pool_type: The type of the secondary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyFailoverAddrPoolArgs']]] failover_addr_pools: List of backup address pool sets. See `failover_addr_pools` below for details.
         :param pulumi.Input[_builtins.str] failover_latency_optimization: Specifies whether to enable scheduling optimization for latency resolution for the secondary address pool group. Valid values: `OPEN`, `CLOSE`.
@@ -59,7 +63,9 @@ class AccessStrategyArgs:
         :param pulumi.Input[_builtins.int] failover_max_return_addr_num: The maximum number of returned addresses in the standby address pool.
         :param pulumi.Input[_builtins.int] failover_min_available_addr_num: The minimum number of available addresses in the standby address pool.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyLineArgs']]] lines: The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyLineArgs']]] lines: The source regions. See `lines` below for details.
+               
+               > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         """
         pulumi.set(__self__, "default_addr_pool_type", default_addr_pool_type)
         pulumi.set(__self__, "default_addr_pools", default_addr_pools)
@@ -192,7 +198,9 @@ class AccessStrategyArgs:
     @pulumi.getter(name="defaultLbaStrategy")
     def default_lba_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+
+        > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
         """
         return pulumi.get(self, "default_lba_strategy")
 
@@ -204,7 +212,9 @@ class AccessStrategyArgs:
     @pulumi.getter(name="defaultMaxReturnAddrNum")
     def default_max_return_addr_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        The maximum number of addresses returned by the primary address pool set.
+
+        > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         """
         return pulumi.get(self, "default_max_return_addr_num")
 
@@ -300,7 +310,9 @@ class AccessStrategyArgs:
     @pulumi.getter
     def lines(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessStrategyLineArgs']]]]:
         """
-        The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        The source regions. See `lines` below for details.
+
+        > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         """
         return pulumi.get(self, "lines")
 
@@ -337,8 +349,12 @@ class _AccessStrategyState:
         :param pulumi.Input[_builtins.str] default_addr_pool_type: The type of the primary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyDefaultAddrPoolArgs']]] default_addr_pools: List of primary address pool collections. See `default_addr_pools` below for details.
         :param pulumi.Input[_builtins.str] default_latency_optimization: Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
-        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
-        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+               
+               > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set.
+               
+               > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         :param pulumi.Input[_builtins.int] default_min_available_addr_num: The minimum number of available addresses for the primary address pool set.
         :param pulumi.Input[_builtins.str] failover_addr_pool_type: The type of the secondary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyFailoverAddrPoolArgs']]] failover_addr_pools: List of backup address pool sets. See `failover_addr_pools` below for details.
@@ -348,7 +364,9 @@ class _AccessStrategyState:
         :param pulumi.Input[_builtins.int] failover_min_available_addr_num: The minimum number of available addresses in the standby address pool.
         :param pulumi.Input[_builtins.str] instance_id: The Id of the associated instance.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyLineArgs']]] lines: The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[Sequence[pulumi.Input['AccessStrategyLineArgs']]] lines: The source regions. See `lines` below for details.
+               
+               > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
         :param pulumi.Input[_builtins.str] strategy_name: The name of the access policy.
         """
@@ -441,7 +459,9 @@ class _AccessStrategyState:
     @pulumi.getter(name="defaultLbaStrategy")
     def default_lba_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+
+        > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
         """
         return pulumi.get(self, "default_lba_strategy")
 
@@ -453,7 +473,9 @@ class _AccessStrategyState:
     @pulumi.getter(name="defaultMaxReturnAddrNum")
     def default_max_return_addr_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        The maximum number of addresses returned by the primary address pool set.
+
+        > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         """
         return pulumi.get(self, "default_max_return_addr_num")
 
@@ -573,7 +595,9 @@ class _AccessStrategyState:
     @pulumi.getter
     def lines(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessStrategyLineArgs']]]]:
         """
-        The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        The source regions. See `lines` below for details.
+
+        > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         """
         return pulumi.get(self, "lines")
 
@@ -732,8 +756,12 @@ class AccessStrategy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] default_addr_pool_type: The type of the primary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyDefaultAddrPoolArgs', 'AccessStrategyDefaultAddrPoolArgsDict', 'outputs.AccessStrategyDefaultAddrPool']]]] default_addr_pools: List of primary address pool collections. See `default_addr_pools` below for details.
         :param pulumi.Input[_builtins.str] default_latency_optimization: Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
-        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
-        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+               
+               > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set.
+               
+               > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         :param pulumi.Input[_builtins.int] default_min_available_addr_num: The minimum number of available addresses for the primary address pool set.
         :param pulumi.Input[_builtins.str] failover_addr_pool_type: The type of the secondary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyFailoverAddrPoolArgs', 'AccessStrategyFailoverAddrPoolArgsDict', 'outputs.AccessStrategyFailoverAddrPool']]]] failover_addr_pools: List of backup address pool sets. See `failover_addr_pools` below for details.
@@ -743,7 +771,9 @@ class AccessStrategy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] failover_min_available_addr_num: The minimum number of available addresses in the standby address pool.
         :param pulumi.Input[_builtins.str] instance_id: The Id of the associated instance.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyLineArgs', 'AccessStrategyLineArgsDict', 'outputs.AccessStrategyLine']]]] lines: The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyLineArgs', 'AccessStrategyLineArgsDict', 'outputs.AccessStrategyLine']]]] lines: The source regions. See `lines` below for details.
+               
+               > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
         :param pulumi.Input[_builtins.str] strategy_name: The name of the access policy.
         """
@@ -959,8 +989,12 @@ class AccessStrategy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] default_addr_pool_type: The type of the primary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyDefaultAddrPoolArgs', 'AccessStrategyDefaultAddrPoolArgsDict', 'outputs.AccessStrategyDefaultAddrPool']]]] default_addr_pools: List of primary address pool collections. See `default_addr_pools` below for details.
         :param pulumi.Input[_builtins.str] default_latency_optimization: Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
-        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
-        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        :param pulumi.Input[_builtins.str] default_lba_strategy: The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+               
+               > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[_builtins.int] default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set.
+               
+               > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         :param pulumi.Input[_builtins.int] default_min_available_addr_num: The minimum number of available addresses for the primary address pool set.
         :param pulumi.Input[_builtins.str] failover_addr_pool_type: The type of the secondary address pool. Valid values: `IPV4`, `IPV6`, `DOMAIN`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyFailoverAddrPoolArgs', 'AccessStrategyFailoverAddrPoolArgsDict', 'outputs.AccessStrategyFailoverAddrPool']]]] failover_addr_pools: List of backup address pool sets. See `failover_addr_pools` below for details.
@@ -970,7 +1004,9 @@ class AccessStrategy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] failover_min_available_addr_num: The minimum number of available addresses in the standby address pool.
         :param pulumi.Input[_builtins.str] instance_id: The Id of the associated instance.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyLineArgs', 'AccessStrategyLineArgsDict', 'outputs.AccessStrategyLine']]]] lines: The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessStrategyLineArgs', 'AccessStrategyLineArgsDict', 'outputs.AccessStrategyLine']]]] lines: The source regions. See `lines` below for details.
+               
+               > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
         :param pulumi.Input[_builtins.str] strategy_name: The name of the access policy.
         """
@@ -1076,7 +1112,9 @@ class AccessStrategy(pulumi.CustomResource):
     @pulumi.getter(name="defaultLbaStrategy")
     def default_lba_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
+        The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+
+        > **NOTE:** The `default_lba_strategy` is required under the condition that `strategy_mode` is `GEO`.
         """
         return pulumi.get(self, "default_lba_strategy")
 
@@ -1084,7 +1122,9 @@ class AccessStrategy(pulumi.CustomResource):
     @pulumi.getter(name="defaultMaxReturnAddrNum")
     def default_max_return_addr_num(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The maximum number of addresses returned by the primary address pool set. **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
+        The maximum number of addresses returned by the primary address pool set.
+
+        > **NOTE:** The `default_max_return_addr_num` is required under the condition that `strategy_mode` is `LATENCY`.
         """
         return pulumi.get(self, "default_max_return_addr_num")
 
@@ -1164,7 +1204,9 @@ class AccessStrategy(pulumi.CustomResource):
     @pulumi.getter
     def lines(self) -> pulumi.Output[Optional[Sequence['outputs.AccessStrategyLine']]]:
         """
-        The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
+        The source regions. See `lines` below for details.
+
+        > **NOTE:** The `lines` is required under the condition that `strategy_mode` is `GEO`.
         """
         return pulumi.get(self, "lines")
 

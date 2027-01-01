@@ -13,6 +13,181 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DiskPoolTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// DiskPoolTimeoutsInput is an input type that accepts DiskPoolTimeoutsArgs and DiskPoolTimeoutsOutput values.
+// You can construct a concrete instance of `DiskPoolTimeoutsInput` via:
+//
+//	DiskPoolTimeoutsArgs{...}
+type DiskPoolTimeoutsInput interface {
+	pulumi.Input
+
+	ToDiskPoolTimeoutsOutput() DiskPoolTimeoutsOutput
+	ToDiskPoolTimeoutsOutputWithContext(context.Context) DiskPoolTimeoutsOutput
+}
+
+type DiskPoolTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DiskPoolTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskPoolTimeouts)(nil)).Elem()
+}
+
+func (i DiskPoolTimeoutsArgs) ToDiskPoolTimeoutsOutput() DiskPoolTimeoutsOutput {
+	return i.ToDiskPoolTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DiskPoolTimeoutsArgs) ToDiskPoolTimeoutsOutputWithContext(ctx context.Context) DiskPoolTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DiskPoolTimeoutsOutput)
+}
+
+func (i DiskPoolTimeoutsArgs) ToDiskPoolTimeoutsPtrOutput() DiskPoolTimeoutsPtrOutput {
+	return i.ToDiskPoolTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DiskPoolTimeoutsArgs) ToDiskPoolTimeoutsPtrOutputWithContext(ctx context.Context) DiskPoolTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DiskPoolTimeoutsOutput).ToDiskPoolTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DiskPoolTimeoutsPtrInput is an input type that accepts DiskPoolTimeoutsArgs, DiskPoolTimeoutsPtr and DiskPoolTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DiskPoolTimeoutsPtrInput` via:
+//
+//	        DiskPoolTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DiskPoolTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDiskPoolTimeoutsPtrOutput() DiskPoolTimeoutsPtrOutput
+	ToDiskPoolTimeoutsPtrOutputWithContext(context.Context) DiskPoolTimeoutsPtrOutput
+}
+
+type diskPoolTimeoutsPtrType DiskPoolTimeoutsArgs
+
+func DiskPoolTimeoutsPtr(v *DiskPoolTimeoutsArgs) DiskPoolTimeoutsPtrInput {
+	return (*diskPoolTimeoutsPtrType)(v)
+}
+
+func (*diskPoolTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskPoolTimeouts)(nil)).Elem()
+}
+
+func (i *diskPoolTimeoutsPtrType) ToDiskPoolTimeoutsPtrOutput() DiskPoolTimeoutsPtrOutput {
+	return i.ToDiskPoolTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *diskPoolTimeoutsPtrType) ToDiskPoolTimeoutsPtrOutputWithContext(ctx context.Context) DiskPoolTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DiskPoolTimeoutsPtrOutput)
+}
+
+type DiskPoolTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DiskPoolTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskPoolTimeouts)(nil)).Elem()
+}
+
+func (o DiskPoolTimeoutsOutput) ToDiskPoolTimeoutsOutput() DiskPoolTimeoutsOutput {
+	return o
+}
+
+func (o DiskPoolTimeoutsOutput) ToDiskPoolTimeoutsOutputWithContext(ctx context.Context) DiskPoolTimeoutsOutput {
+	return o
+}
+
+func (o DiskPoolTimeoutsOutput) ToDiskPoolTimeoutsPtrOutput() DiskPoolTimeoutsPtrOutput {
+	return o.ToDiskPoolTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DiskPoolTimeoutsOutput) ToDiskPoolTimeoutsPtrOutputWithContext(ctx context.Context) DiskPoolTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DiskPoolTimeouts) *DiskPoolTimeouts {
+		return &v
+	}).(DiskPoolTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DiskPoolTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiskPoolTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DiskPoolTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiskPoolTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DiskPoolTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiskPoolTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DiskPoolTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DiskPoolTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskPoolTimeouts)(nil)).Elem()
+}
+
+func (o DiskPoolTimeoutsPtrOutput) ToDiskPoolTimeoutsPtrOutput() DiskPoolTimeoutsPtrOutput {
+	return o
+}
+
+func (o DiskPoolTimeoutsPtrOutput) ToDiskPoolTimeoutsPtrOutputWithContext(ctx context.Context) DiskPoolTimeoutsPtrOutput {
+	return o
+}
+
+func (o DiskPoolTimeoutsPtrOutput) Elem() DiskPoolTimeoutsOutput {
+	return o.ApplyT(func(v *DiskPoolTimeouts) DiskPoolTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DiskPoolTimeouts
+		return ret
+	}).(DiskPoolTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DiskPoolTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiskPoolTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DiskPoolTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiskPoolTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DiskPoolTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiskPoolTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type EnterpriseSnapshotPolicyCrossRegionCopyInfo struct {
 	// Enable Snapshot replication.
 	Enabled *bool `pulumi:"enabled"`
@@ -1117,38 +1292,39 @@ func (o SolutionInstanceParameterArrayOutput) Index(i pulumi.IntInput) SolutionI
 }
 
 type GetDedicatedBlockStorageClustersCluster struct {
-	// The available capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 	AvailableCapacity string `pulumi:"availableCapacity"`
-	// The type of cloud disk that can be created by a dedicated block storage cluster.
+	// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 	Category string `pulumi:"category"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	DedicatedBlockStorageClusterId string `pulumi:"dedicatedBlockStorageClusterId"`
-	// The name of the resource
+	// (String) The name of the resource
 	DedicatedBlockStorageClusterName string `pulumi:"dedicatedBlockStorageClusterName"`
-	// Capacity to be delivered in GB.
+	// (String) Capacity to be delivered in GB.
 	DeliveryCapacity string `pulumi:"deliveryCapacity"`
-	// The description of the dedicated block storage cluster.
+	// (String) The description of the dedicated block storage cluster.
 	Description string `pulumi:"description"`
-	// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+	// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 	ExpiredTime string `pulumi:"expiredTime"`
-	Id          string `pulumi:"id"`
-	// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+	// (String) The first ID of the Dedicated Block Storage Cluster.
+	Id string `pulumi:"id"`
+	// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 	PerformanceLevel string `pulumi:"performanceLevel"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
-	// This parameter is not supported.
+	// (String) This parameter is not supported.
 	SupportedCategory string `pulumi:"supportedCategory"`
-	// The total capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
 	TotalCapacity string `pulumi:"totalCapacity"`
-	// The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+	// (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
 	Type string `pulumi:"type"`
-	// The used (created disk) capacity of the current cluster, in GB
+	// (String) The used (created disk) capacity of the current cluster, in GB
 	UsedCapacity string `pulumi:"usedCapacity"`
-	// The zone ID  of the resource
+	// (String) The zone ID  of the resource
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1164,38 +1340,39 @@ type GetDedicatedBlockStorageClustersClusterInput interface {
 }
 
 type GetDedicatedBlockStorageClustersClusterArgs struct {
-	// The available capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 	AvailableCapacity pulumi.StringInput `pulumi:"availableCapacity"`
-	// The type of cloud disk that can be created by a dedicated block storage cluster.
+	// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	DedicatedBlockStorageClusterId pulumi.StringInput `pulumi:"dedicatedBlockStorageClusterId"`
-	// The name of the resource
+	// (String) The name of the resource
 	DedicatedBlockStorageClusterName pulumi.StringInput `pulumi:"dedicatedBlockStorageClusterName"`
-	// Capacity to be delivered in GB.
+	// (String) Capacity to be delivered in GB.
 	DeliveryCapacity pulumi.StringInput `pulumi:"deliveryCapacity"`
-	// The description of the dedicated block storage cluster.
+	// (String) The description of the dedicated block storage cluster.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+	// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	Id          pulumi.StringInput `pulumi:"id"`
-	// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+	// (String) The first ID of the Dedicated Block Storage Cluster.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
-	// This parameter is not supported.
+	// (String) This parameter is not supported.
 	SupportedCategory pulumi.StringInput `pulumi:"supportedCategory"`
-	// The total capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
 	TotalCapacity pulumi.StringInput `pulumi:"totalCapacity"`
-	// The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+	// (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The used (created disk) capacity of the current cluster, in GB
+	// (String) The used (created disk) capacity of the current cluster, in GB
 	UsedCapacity pulumi.StringInput `pulumi:"usedCapacity"`
-	// The zone ID  of the resource
+	// (String) The zone ID  of the resource
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1250,86 +1427,87 @@ func (o GetDedicatedBlockStorageClustersClusterOutput) ToGetDedicatedBlockStorag
 	return o
 }
 
-// The available capacity of the dedicated block storage cluster. Unit: GiB.
+// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 func (o GetDedicatedBlockStorageClustersClusterOutput) AvailableCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.AvailableCapacity }).(pulumi.StringOutput)
 }
 
-// The type of cloud disk that can be created by a dedicated block storage cluster.
+// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 func (o GetDedicatedBlockStorageClustersClusterOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetDedicatedBlockStorageClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetDedicatedBlockStorageClustersClusterOutput) DedicatedBlockStorageClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.DedicatedBlockStorageClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the resource
+// (String) The name of the resource
 func (o GetDedicatedBlockStorageClustersClusterOutput) DedicatedBlockStorageClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.DedicatedBlockStorageClusterName }).(pulumi.StringOutput)
 }
 
-// Capacity to be delivered in GB.
+// (String) Capacity to be delivered in GB.
 func (o GetDedicatedBlockStorageClustersClusterOutput) DeliveryCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.DeliveryCapacity }).(pulumi.StringOutput)
 }
 
-// The description of the dedicated block storage cluster.
+// (String) The description of the dedicated block storage cluster.
 func (o GetDedicatedBlockStorageClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 func (o GetDedicatedBlockStorageClustersClusterOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
+// (String) The first ID of the Dedicated Block Storage Cluster.
 func (o GetDedicatedBlockStorageClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 func (o GetDedicatedBlockStorageClustersClusterOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group
+// (String) The ID of the resource group
 func (o GetDedicatedBlockStorageClustersClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetDedicatedBlockStorageClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// This parameter is not supported.
+// (String) This parameter is not supported.
 func (o GetDedicatedBlockStorageClustersClusterOutput) SupportedCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.SupportedCategory }).(pulumi.StringOutput)
 }
 
-// The total capacity of the dedicated block storage cluster. Unit: GiB.
+// (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
 func (o GetDedicatedBlockStorageClustersClusterOutput) TotalCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.TotalCapacity }).(pulumi.StringOutput)
 }
 
-// The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+// (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
 func (o GetDedicatedBlockStorageClustersClusterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The used (created disk) capacity of the current cluster, in GB
+// (String) The used (created disk) capacity of the current cluster, in GB
 func (o GetDedicatedBlockStorageClustersClusterOutput) UsedCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.UsedCapacity }).(pulumi.StringOutput)
 }
 
-// The zone ID  of the resource
+// (String) The zone ID  of the resource
 func (o GetDedicatedBlockStorageClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1354,40 +1532,227 @@ func (o GetDedicatedBlockStorageClustersClusterArrayOutput) Index(i pulumi.IntIn
 	}).(GetDedicatedBlockStorageClustersClusterOutput)
 }
 
-type GetDiskReplicaGroupsGroup struct {
-	// The description of the consistent replication group.
-	Description string `pulumi:"description"`
-	// The ID of the region to which the disaster recovery site belongs.
-	DestinationRegionId string `pulumi:"destinationRegionId"`
-	// The ID of the zone to which the disaster recovery site belongs.
-	DestinationZoneId string `pulumi:"destinationZoneId"`
-	// Whether to enable replication time control.
-	EnableRtc bool `pulumi:"enableRtc"`
-	// Consistent replication group name.
-	GroupName string `pulumi:"groupName"`
-	// The ID of the Disk Replica Group.
+type GetDiskPoolsPool struct {
+	// The capacity of the DiskPool in GB.
+	CapacityGb int `pulumi:"capacityGb"`
+	// The ID of the DiskPool.
+	DiskPoolId string `pulumi:"diskPoolId"`
+	// The DiskPool name used to filter results.
+	DiskPoolName string `pulumi:"diskPoolName"`
+	// Whether automatic capacity expansion is enabled.
+	EnableAutoExpand bool `pulumi:"enableAutoExpand"`
+	// The target usage threshold used by automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+	ExpandTargetThreshold float64 `pulumi:"expandTargetThreshold"`
+	// The free-space threshold that triggers automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+	ExpandTriggerFreeThreshold float64 `pulumi:"expandTriggerFreeThreshold"`
+	// The ID of the DiskPool.
 	Id string `pulumi:"id"`
-	// The most recent recovery point time of the replication pair-consistent group.
+	// The region ID of the DiskPools. It must match the region configured on the provider; a mismatch is rejected because the requests are signed and routed for the provider region. If not set, the region configured on the provider is used.
+	RegionId string `pulumi:"regionId"`
+	// The DiskPool status used to filter results. Valid values: `Creating`, `Running` and `Deleting`.
+	Status string `pulumi:"status"`
+	// The type of the DiskPool.
+	Type string `pulumi:"type"`
+	// The zone ID used to filter DiskPools.
+	ZoneId string `pulumi:"zoneId"`
+}
+
+// GetDiskPoolsPoolInput is an input type that accepts GetDiskPoolsPoolArgs and GetDiskPoolsPoolOutput values.
+// You can construct a concrete instance of `GetDiskPoolsPoolInput` via:
+//
+//	GetDiskPoolsPoolArgs{...}
+type GetDiskPoolsPoolInput interface {
+	pulumi.Input
+
+	ToGetDiskPoolsPoolOutput() GetDiskPoolsPoolOutput
+	ToGetDiskPoolsPoolOutputWithContext(context.Context) GetDiskPoolsPoolOutput
+}
+
+type GetDiskPoolsPoolArgs struct {
+	// The capacity of the DiskPool in GB.
+	CapacityGb pulumi.IntInput `pulumi:"capacityGb"`
+	// The ID of the DiskPool.
+	DiskPoolId pulumi.StringInput `pulumi:"diskPoolId"`
+	// The DiskPool name used to filter results.
+	DiskPoolName pulumi.StringInput `pulumi:"diskPoolName"`
+	// Whether automatic capacity expansion is enabled.
+	EnableAutoExpand pulumi.BoolInput `pulumi:"enableAutoExpand"`
+	// The target usage threshold used by automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+	ExpandTargetThreshold pulumi.Float64Input `pulumi:"expandTargetThreshold"`
+	// The free-space threshold that triggers automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+	ExpandTriggerFreeThreshold pulumi.Float64Input `pulumi:"expandTriggerFreeThreshold"`
+	// The ID of the DiskPool.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The region ID of the DiskPools. It must match the region configured on the provider; a mismatch is rejected because the requests are signed and routed for the provider region. If not set, the region configured on the provider is used.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The DiskPool status used to filter results. Valid values: `Creating`, `Running` and `Deleting`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The type of the DiskPool.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The zone ID used to filter DiskPools.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (GetDiskPoolsPoolArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDiskPoolsPool)(nil)).Elem()
+}
+
+func (i GetDiskPoolsPoolArgs) ToGetDiskPoolsPoolOutput() GetDiskPoolsPoolOutput {
+	return i.ToGetDiskPoolsPoolOutputWithContext(context.Background())
+}
+
+func (i GetDiskPoolsPoolArgs) ToGetDiskPoolsPoolOutputWithContext(ctx context.Context) GetDiskPoolsPoolOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDiskPoolsPoolOutput)
+}
+
+// GetDiskPoolsPoolArrayInput is an input type that accepts GetDiskPoolsPoolArray and GetDiskPoolsPoolArrayOutput values.
+// You can construct a concrete instance of `GetDiskPoolsPoolArrayInput` via:
+//
+//	GetDiskPoolsPoolArray{ GetDiskPoolsPoolArgs{...} }
+type GetDiskPoolsPoolArrayInput interface {
+	pulumi.Input
+
+	ToGetDiskPoolsPoolArrayOutput() GetDiskPoolsPoolArrayOutput
+	ToGetDiskPoolsPoolArrayOutputWithContext(context.Context) GetDiskPoolsPoolArrayOutput
+}
+
+type GetDiskPoolsPoolArray []GetDiskPoolsPoolInput
+
+func (GetDiskPoolsPoolArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDiskPoolsPool)(nil)).Elem()
+}
+
+func (i GetDiskPoolsPoolArray) ToGetDiskPoolsPoolArrayOutput() GetDiskPoolsPoolArrayOutput {
+	return i.ToGetDiskPoolsPoolArrayOutputWithContext(context.Background())
+}
+
+func (i GetDiskPoolsPoolArray) ToGetDiskPoolsPoolArrayOutputWithContext(ctx context.Context) GetDiskPoolsPoolArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDiskPoolsPoolArrayOutput)
+}
+
+type GetDiskPoolsPoolOutput struct{ *pulumi.OutputState }
+
+func (GetDiskPoolsPoolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDiskPoolsPool)(nil)).Elem()
+}
+
+func (o GetDiskPoolsPoolOutput) ToGetDiskPoolsPoolOutput() GetDiskPoolsPoolOutput {
+	return o
+}
+
+func (o GetDiskPoolsPoolOutput) ToGetDiskPoolsPoolOutputWithContext(ctx context.Context) GetDiskPoolsPoolOutput {
+	return o
+}
+
+// The capacity of the DiskPool in GB.
+func (o GetDiskPoolsPoolOutput) CapacityGb() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) int { return v.CapacityGb }).(pulumi.IntOutput)
+}
+
+// The ID of the DiskPool.
+func (o GetDiskPoolsPoolOutput) DiskPoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.DiskPoolId }).(pulumi.StringOutput)
+}
+
+// The DiskPool name used to filter results.
+func (o GetDiskPoolsPoolOutput) DiskPoolName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.DiskPoolName }).(pulumi.StringOutput)
+}
+
+// Whether automatic capacity expansion is enabled.
+func (o GetDiskPoolsPoolOutput) EnableAutoExpand() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) bool { return v.EnableAutoExpand }).(pulumi.BoolOutput)
+}
+
+// The target usage threshold used by automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+func (o GetDiskPoolsPoolOutput) ExpandTargetThreshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetDiskPoolsPool) float64 { return v.ExpandTargetThreshold }).(pulumi.Float64Output)
+}
+
+// The free-space threshold that triggers automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+func (o GetDiskPoolsPoolOutput) ExpandTriggerFreeThreshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetDiskPoolsPool) float64 { return v.ExpandTriggerFreeThreshold }).(pulumi.Float64Output)
+}
+
+// The ID of the DiskPool.
+func (o GetDiskPoolsPoolOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The region ID of the DiskPools. It must match the region configured on the provider; a mismatch is rejected because the requests are signed and routed for the provider region. If not set, the region configured on the provider is used.
+func (o GetDiskPoolsPoolOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The DiskPool status used to filter results. Valid values: `Creating`, `Running` and `Deleting`.
+func (o GetDiskPoolsPoolOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The type of the DiskPool.
+func (o GetDiskPoolsPoolOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The zone ID used to filter DiskPools.
+func (o GetDiskPoolsPoolOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDiskPoolsPool) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type GetDiskPoolsPoolArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDiskPoolsPoolArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDiskPoolsPool)(nil)).Elem()
+}
+
+func (o GetDiskPoolsPoolArrayOutput) ToGetDiskPoolsPoolArrayOutput() GetDiskPoolsPoolArrayOutput {
+	return o
+}
+
+func (o GetDiskPoolsPoolArrayOutput) ToGetDiskPoolsPoolArrayOutputWithContext(ctx context.Context) GetDiskPoolsPoolArrayOutput {
+	return o
+}
+
+func (o GetDiskPoolsPoolArrayOutput) Index(i pulumi.IntInput) GetDiskPoolsPoolOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDiskPoolsPool {
+		return vs[0].([]GetDiskPoolsPool)[vs[1].(int)]
+	}).(GetDiskPoolsPoolOutput)
+}
+
+type GetDiskReplicaGroupsGroup struct {
+	// (String) The description of the consistent replication group.
+	Description string `pulumi:"description"`
+	// (String) The ID of the region to which the disaster recovery site belongs.
+	DestinationRegionId string `pulumi:"destinationRegionId"`
+	// (String) The ID of the zone to which the disaster recovery site belongs.
+	DestinationZoneId string `pulumi:"destinationZoneId"`
+	// (Bool) Whether to enable replication time control.
+	EnableRtc bool `pulumi:"enableRtc"`
+	// (String) Consistent replication group name.
+	GroupName string `pulumi:"groupName"`
+	// (String) The ID of the Disk Replica Group.
+	Id string `pulumi:"id"`
+	// (String) The most recent recovery point time of the replication pair-consistent group.
 	LastRecoverPoint string `pulumi:"lastRecoverPoint"`
-	// The initial source region of the replication group.
+	// (String) The initial source region of the replication group.
 	PrimaryRegion string `pulumi:"primaryRegion"`
-	// The initial source available area of the replication group.
+	// (String) The initial source available area of the replication group.
 	PrimaryZone string `pulumi:"primaryZone"`
-	// The ID of the consistent replication group.
+	// (String) The ID of the consistent replication group.
 	ReplicaGroupId string `pulumi:"replicaGroupId"`
-	// The recovery point objective (RPO) of the replication pair-consistent group.
+	// (Int) The recovery point objective (RPO) of the replication pair-consistent group.
 	Rpo int `pulumi:"rpo"`
-	// Site information sources for replication pairs and consistent replication groups.
+	// (String) Site information sources for replication pairs and consistent replication groups.
 	Site string `pulumi:"site"`
-	// The ID of the region to which the production site belongs.
+	// (String) The ID of the region to which the production site belongs.
 	SourceRegionId string `pulumi:"sourceRegionId"`
-	// The ID of the zone to which the production site belongs.
+	// (String) The ID of the zone to which the production site belongs.
 	SourceZoneId string `pulumi:"sourceZoneId"`
-	// The initial destination region of the replication group.
+	// (String) The initial destination region of the replication group.
 	StandbyRegion string `pulumi:"standbyRegion"`
-	// The initial destination zone of the replication group.
+	// (String) The initial destination zone of the replication group.
 	StandbyZone string `pulumi:"standbyZone"`
-	// The status of the consistent replication group. Possible values:
+	// (String) The status of the consistent replication group. Possible values:
 	Status string `pulumi:"status"`
 }
 
@@ -1403,39 +1768,39 @@ type GetDiskReplicaGroupsGroupInput interface {
 }
 
 type GetDiskReplicaGroupsGroupArgs struct {
-	// The description of the consistent replication group.
+	// (String) The description of the consistent replication group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the region to which the disaster recovery site belongs.
+	// (String) The ID of the region to which the disaster recovery site belongs.
 	DestinationRegionId pulumi.StringInput `pulumi:"destinationRegionId"`
-	// The ID of the zone to which the disaster recovery site belongs.
+	// (String) The ID of the zone to which the disaster recovery site belongs.
 	DestinationZoneId pulumi.StringInput `pulumi:"destinationZoneId"`
-	// Whether to enable replication time control.
+	// (Bool) Whether to enable replication time control.
 	EnableRtc pulumi.BoolInput `pulumi:"enableRtc"`
-	// Consistent replication group name.
+	// (String) Consistent replication group name.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The ID of the Disk Replica Group.
+	// (String) The ID of the Disk Replica Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The most recent recovery point time of the replication pair-consistent group.
+	// (String) The most recent recovery point time of the replication pair-consistent group.
 	LastRecoverPoint pulumi.StringInput `pulumi:"lastRecoverPoint"`
-	// The initial source region of the replication group.
+	// (String) The initial source region of the replication group.
 	PrimaryRegion pulumi.StringInput `pulumi:"primaryRegion"`
-	// The initial source available area of the replication group.
+	// (String) The initial source available area of the replication group.
 	PrimaryZone pulumi.StringInput `pulumi:"primaryZone"`
-	// The ID of the consistent replication group.
+	// (String) The ID of the consistent replication group.
 	ReplicaGroupId pulumi.StringInput `pulumi:"replicaGroupId"`
-	// The recovery point objective (RPO) of the replication pair-consistent group.
+	// (Int) The recovery point objective (RPO) of the replication pair-consistent group.
 	Rpo pulumi.IntInput `pulumi:"rpo"`
-	// Site information sources for replication pairs and consistent replication groups.
+	// (String) Site information sources for replication pairs and consistent replication groups.
 	Site pulumi.StringInput `pulumi:"site"`
-	// The ID of the region to which the production site belongs.
+	// (String) The ID of the region to which the production site belongs.
 	SourceRegionId pulumi.StringInput `pulumi:"sourceRegionId"`
-	// The ID of the zone to which the production site belongs.
+	// (String) The ID of the zone to which the production site belongs.
 	SourceZoneId pulumi.StringInput `pulumi:"sourceZoneId"`
-	// The initial destination region of the replication group.
+	// (String) The initial destination region of the replication group.
 	StandbyRegion pulumi.StringInput `pulumi:"standbyRegion"`
-	// The initial destination zone of the replication group.
+	// (String) The initial destination zone of the replication group.
 	StandbyZone pulumi.StringInput `pulumi:"standbyZone"`
-	// The status of the consistent replication group. Possible values:
+	// (String) The status of the consistent replication group. Possible values:
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1490,87 +1855,87 @@ func (o GetDiskReplicaGroupsGroupOutput) ToGetDiskReplicaGroupsGroupOutputWithCo
 	return o
 }
 
-// The description of the consistent replication group.
+// (String) The description of the consistent replication group.
 func (o GetDiskReplicaGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the disaster recovery site belongs.
+// (String) The ID of the region to which the disaster recovery site belongs.
 func (o GetDiskReplicaGroupsGroupOutput) DestinationRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.DestinationRegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the zone to which the disaster recovery site belongs.
+// (String) The ID of the zone to which the disaster recovery site belongs.
 func (o GetDiskReplicaGroupsGroupOutput) DestinationZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.DestinationZoneId }).(pulumi.StringOutput)
 }
 
-// Whether to enable replication time control.
+// (Bool) Whether to enable replication time control.
 func (o GetDiskReplicaGroupsGroupOutput) EnableRtc() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) bool { return v.EnableRtc }).(pulumi.BoolOutput)
 }
 
-// Consistent replication group name.
+// (String) Consistent replication group name.
 func (o GetDiskReplicaGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the Disk Replica Group.
+// (String) The ID of the Disk Replica Group.
 func (o GetDiskReplicaGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The most recent recovery point time of the replication pair-consistent group.
+// (String) The most recent recovery point time of the replication pair-consistent group.
 func (o GetDiskReplicaGroupsGroupOutput) LastRecoverPoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.LastRecoverPoint }).(pulumi.StringOutput)
 }
 
-// The initial source region of the replication group.
+// (String) The initial source region of the replication group.
 func (o GetDiskReplicaGroupsGroupOutput) PrimaryRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.PrimaryRegion }).(pulumi.StringOutput)
 }
 
-// The initial source available area of the replication group.
+// (String) The initial source available area of the replication group.
 func (o GetDiskReplicaGroupsGroupOutput) PrimaryZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.PrimaryZone }).(pulumi.StringOutput)
 }
 
-// The ID of the consistent replication group.
+// (String) The ID of the consistent replication group.
 func (o GetDiskReplicaGroupsGroupOutput) ReplicaGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.ReplicaGroupId }).(pulumi.StringOutput)
 }
 
-// The recovery point objective (RPO) of the replication pair-consistent group.
+// (Int) The recovery point objective (RPO) of the replication pair-consistent group.
 func (o GetDiskReplicaGroupsGroupOutput) Rpo() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) int { return v.Rpo }).(pulumi.IntOutput)
 }
 
-// Site information sources for replication pairs and consistent replication groups.
+// (String) Site information sources for replication pairs and consistent replication groups.
 func (o GetDiskReplicaGroupsGroupOutput) Site() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.Site }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the production site belongs.
+// (String) The ID of the region to which the production site belongs.
 func (o GetDiskReplicaGroupsGroupOutput) SourceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.SourceRegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the zone to which the production site belongs.
+// (String) The ID of the zone to which the production site belongs.
 func (o GetDiskReplicaGroupsGroupOutput) SourceZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.SourceZoneId }).(pulumi.StringOutput)
 }
 
-// The initial destination region of the replication group.
+// (String) The initial destination region of the replication group.
 func (o GetDiskReplicaGroupsGroupOutput) StandbyRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.StandbyRegion }).(pulumi.StringOutput)
 }
 
-// The initial destination zone of the replication group.
+// (String) The initial destination zone of the replication group.
 func (o GetDiskReplicaGroupsGroupOutput) StandbyZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.StandbyZone }).(pulumi.StringOutput)
 }
 
-// The status of the consistent replication group. Possible values:
+// (String) The status of the consistent replication group. Possible values:
 func (o GetDiskReplicaGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1596,32 +1961,33 @@ func (o GetDiskReplicaGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetDiskRe
 }
 
 type GetDiskReplicaPairsPair struct {
-	// The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+	// (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth string `pulumi:"bandwidth"`
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description string `pulumi:"description"`
-	// The ID of the standby disk.
+	// (String) The ID of the standby disk.
 	DestinationDiskId string `pulumi:"destinationDiskId"`
-	// The ID of the region to which the disaster recovery site belongs.
+	// (String) The ID of the region to which the disaster recovery site belongs.
 	DestinationRegionId string `pulumi:"destinationRegionId"`
-	// The ID of the zone to which the disaster recovery site belongs.
+	// (String) The ID of the zone to which the disaster recovery site belongs.
 	DestinationZoneId string `pulumi:"destinationZoneId"`
-	// The ID of the primary disk.
+	// (String) The ID of the primary disk.
 	DiskId string `pulumi:"diskId"`
-	Id     string `pulumi:"id"`
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// (String) The first ID of the Disk Replica Pair.
+	Id string `pulumi:"id"`
+	// (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	PairName string `pulumi:"pairName"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ReplicaPairId string `pulumi:"replicaPairId"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+	// (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo string `pulumi:"rpo"`
-	// The ID of the zone to which the production site belongs.
+	// (String) The ID of the zone to which the production site belongs.
 	SourceZoneId string `pulumi:"sourceZoneId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -1637,32 +2003,33 @@ type GetDiskReplicaPairsPairInput interface {
 }
 
 type GetDiskReplicaPairsPairArgs struct {
-	// The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+	// (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the standby disk.
+	// (String) The ID of the standby disk.
 	DestinationDiskId pulumi.StringInput `pulumi:"destinationDiskId"`
-	// The ID of the region to which the disaster recovery site belongs.
+	// (String) The ID of the region to which the disaster recovery site belongs.
 	DestinationRegionId pulumi.StringInput `pulumi:"destinationRegionId"`
-	// The ID of the zone to which the disaster recovery site belongs.
+	// (String) The ID of the zone to which the disaster recovery site belongs.
 	DestinationZoneId pulumi.StringInput `pulumi:"destinationZoneId"`
-	// The ID of the primary disk.
+	// (String) The ID of the primary disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	Id     pulumi.StringInput `pulumi:"id"`
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// (String) The first ID of the Disk Replica Pair.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	PairName pulumi.StringInput `pulumi:"pairName"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ReplicaPairId pulumi.StringInput `pulumi:"replicaPairId"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+	// (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo pulumi.StringInput `pulumi:"rpo"`
-	// The ID of the zone to which the production site belongs.
+	// (String) The ID of the zone to which the production site belongs.
 	SourceZoneId pulumi.StringInput `pulumi:"sourceZoneId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1717,71 +2084,72 @@ func (o GetDiskReplicaPairsPairOutput) ToGetDiskReplicaPairsPairOutputWithContex
 	return o
 }
 
-// The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+// (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 func (o GetDiskReplicaPairsPairOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
-// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+// (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 func (o GetDiskReplicaPairsPairOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the standby disk.
+// (String) The ID of the standby disk.
 func (o GetDiskReplicaPairsPairOutput) DestinationDiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.DestinationDiskId }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the disaster recovery site belongs.
+// (String) The ID of the region to which the disaster recovery site belongs.
 func (o GetDiskReplicaPairsPairOutput) DestinationRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.DestinationRegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the zone to which the disaster recovery site belongs.
+// (String) The ID of the zone to which the disaster recovery site belongs.
 func (o GetDiskReplicaPairsPairOutput) DestinationZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.DestinationZoneId }).(pulumi.StringOutput)
 }
 
-// The ID of the primary disk.
+// (String) The ID of the primary disk.
 func (o GetDiskReplicaPairsPairOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
+// (String) The first ID of the Disk Replica Pair.
 func (o GetDiskReplicaPairsPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+// (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 func (o GetDiskReplicaPairsPairOutput) PairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.PairName }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetDiskReplicaPairsPairOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetDiskReplicaPairsPairOutput) ReplicaPairId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.ReplicaPairId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group
+// (String) The ID of the resource group
 func (o GetDiskReplicaPairsPairOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+// (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 func (o GetDiskReplicaPairsPairOutput) Rpo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.Rpo }).(pulumi.StringOutput)
 }
 
-// The ID of the zone to which the production site belongs.
+// (String) The ID of the zone to which the production site belongs.
 func (o GetDiskReplicaPairsPairOutput) SourceZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.SourceZoneId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetDiskReplicaPairsPairOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsPair) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1807,7 +2175,7 @@ func (o GetDiskReplicaPairsPairArrayOutput) Index(i pulumi.IntInput) GetDiskRepl
 }
 
 type GetRegionsRegion struct {
-	// The ID of the region.
+	// A list of Disk Replica Group IDs.
 	RegionId string `pulumi:"regionId"`
 	// A list of Ebs Zones.
 	Zones []GetRegionsRegionZone `pulumi:"zones"`
@@ -1825,7 +2193,7 @@ type GetRegionsRegionInput interface {
 }
 
 type GetRegionsRegionArgs struct {
-	// The ID of the region.
+	// A list of Disk Replica Group IDs.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// A list of Ebs Zones.
 	Zones GetRegionsRegionZoneArrayInput `pulumi:"zones"`
@@ -1882,7 +2250,7 @@ func (o GetRegionsRegionOutput) ToGetRegionsRegionOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the region.
+// A list of Disk Replica Group IDs.
 func (o GetRegionsRegionOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -1913,7 +2281,7 @@ func (o GetRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetRegionsRegionOu
 }
 
 type GetRegionsRegionZone struct {
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1929,7 +2297,7 @@ type GetRegionsRegionZoneInput interface {
 }
 
 type GetRegionsRegionZoneArgs struct {
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1984,7 +2352,7 @@ func (o GetRegionsRegionZoneOutput) ToGetRegionsRegionZoneOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the zone.
+// (String) The ID of the zone.
 func (o GetRegionsRegionZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegionZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2010,6 +2378,8 @@ func (o GetRegionsRegionZoneArrayOutput) Index(i pulumi.IntInput) GetRegionsRegi
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DiskPoolTimeoutsInput)(nil)).Elem(), DiskPoolTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DiskPoolTimeoutsPtrInput)(nil)).Elem(), DiskPoolTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnterpriseSnapshotPolicyCrossRegionCopyInfoInput)(nil)).Elem(), EnterpriseSnapshotPolicyCrossRegionCopyInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnterpriseSnapshotPolicyCrossRegionCopyInfoPtrInput)(nil)).Elem(), EnterpriseSnapshotPolicyCrossRegionCopyInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnterpriseSnapshotPolicyCrossRegionCopyInfoRegionInput)(nil)).Elem(), EnterpriseSnapshotPolicyCrossRegionCopyInfoRegionArgs{})
@@ -2028,6 +2398,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SolutionInstanceParameterArrayInput)(nil)).Elem(), SolutionInstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDedicatedBlockStorageClustersClusterInput)(nil)).Elem(), GetDedicatedBlockStorageClustersClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDedicatedBlockStorageClustersClusterArrayInput)(nil)).Elem(), GetDedicatedBlockStorageClustersClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDiskPoolsPoolInput)(nil)).Elem(), GetDiskPoolsPoolArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDiskPoolsPoolArrayInput)(nil)).Elem(), GetDiskPoolsPoolArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDiskReplicaGroupsGroupInput)(nil)).Elem(), GetDiskReplicaGroupsGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDiskReplicaGroupsGroupArrayInput)(nil)).Elem(), GetDiskReplicaGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDiskReplicaPairsPairInput)(nil)).Elem(), GetDiskReplicaPairsPairArgs{})
@@ -2036,6 +2408,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionArrayInput)(nil)).Elem(), GetRegionsRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionZoneInput)(nil)).Elem(), GetRegionsRegionZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionZoneArrayInput)(nil)).Elem(), GetRegionsRegionZoneArray{})
+	pulumi.RegisterOutputType(DiskPoolTimeoutsOutput{})
+	pulumi.RegisterOutputType(DiskPoolTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(EnterpriseSnapshotPolicyCrossRegionCopyInfoOutput{})
 	pulumi.RegisterOutputType(EnterpriseSnapshotPolicyCrossRegionCopyInfoPtrOutput{})
 	pulumi.RegisterOutputType(EnterpriseSnapshotPolicyCrossRegionCopyInfoRegionOutput{})
@@ -2054,6 +2428,8 @@ func init() {
 	pulumi.RegisterOutputType(SolutionInstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetDedicatedBlockStorageClustersClusterOutput{})
 	pulumi.RegisterOutputType(GetDedicatedBlockStorageClustersClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetDiskPoolsPoolOutput{})
+	pulumi.RegisterOutputType(GetDiskPoolsPoolArrayOutput{})
 	pulumi.RegisterOutputType(GetDiskReplicaGroupsGroupOutput{})
 	pulumi.RegisterOutputType(GetDiskReplicaGroupsGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetDiskReplicaPairsPairOutput{})

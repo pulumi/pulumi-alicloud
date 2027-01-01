@@ -60,7 +60,7 @@ class GetServiceCertificatesResult:
     @pulumi.getter
     def certificates(self) -> Sequence['outputs.GetServiceCertificatesCertificateResult']:
         """
-        A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+        A list of Ssl Certificates Service Certificates.
         """
         return pulumi.get(self, "certificates")
 
@@ -102,7 +102,7 @@ class GetServiceCertificatesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Ssl Certificates names.
+        (List) A list of Ssl Certificates names.
         """
         return pulumi.get(self, "names")
 
@@ -214,7 +214,7 @@ def get_service_certificates(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.bool enable_details: Whether to query the detailed list of resource attributes. Default value: `false`.
     :param Sequence[_builtins.str] ids: A list of Ssl Certificates IDs.
     :param _builtins.str keyword: The domain name that is bound or the ID of the resource. Fuzzy match is supported.
-    :param _builtins.str lang: The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+    :param _builtins.str lang: The language of the content within the request and response.
     :param _builtins.str name_regex: A regex string to filter results by Ssl Certificates name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
@@ -323,7 +323,7 @@ def get_service_certificates_output(enable_details: pulumi.Input[Optional[_built
     :param _builtins.bool enable_details: Whether to query the detailed list of resource attributes. Default value: `false`.
     :param Sequence[_builtins.str] ids: A list of Ssl Certificates IDs.
     :param _builtins.str keyword: The domain name that is bound or the ID of the resource. Fuzzy match is supported.
-    :param _builtins.str lang: The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+    :param _builtins.str lang: The language of the content within the request and response.
     :param _builtins.str name_regex: A regex string to filter results by Ssl Certificates name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """

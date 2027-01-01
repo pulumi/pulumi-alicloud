@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetStackInstancesInstance {
     /**
-     * @return The ID of the Stack Instance. The value formats as `&lt;stack_group_name&gt;:&lt;stack_instance_account_id&gt;:&lt;stack_instance_region_id&gt;`.
+     * @return (String) The ID of the Stack Instance. The value formats as `&lt;stack_group_name&gt;:&lt;stack_instance_account_id&gt;:&lt;stack_instance_region_id&gt;`.
      * 
      */
     private String id;
@@ -23,17 +23,17 @@ public final class GetStackInstancesInstance {
      */
     private List<GetStackInstancesInstanceParameterOverride> parameterOverrides;
     /**
-     * @return The ID of the stack group.
+     * @return (String) The ID of the stack group.
      * 
      */
     private String stackGroupId;
     /**
-     * @return The name of the stack group.
+     * @return The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     private String stackGroupName;
     /**
-     * @return The ID of the stack corresponding to the stack instance.
+     * @return (String) The ID of the stack corresponding to the stack instance.
      * 
      */
     private String stackId;
@@ -58,14 +58,14 @@ public final class GetStackInstancesInstance {
      */
     private String status;
     /**
-     * @return The reason why the stack is in its current state.
+     * @return (String) The reason why the stack is in its current state.
      * 
      */
     private String statusReason;
 
     private GetStackInstancesInstance() {}
     /**
-     * @return The ID of the Stack Instance. The value formats as `&lt;stack_group_name&gt;:&lt;stack_instance_account_id&gt;:&lt;stack_instance_region_id&gt;`.
+     * @return (String) The ID of the Stack Instance. The value formats as `&lt;stack_group_name&gt;:&lt;stack_instance_account_id&gt;:&lt;stack_instance_region_id&gt;`.
      * 
      */
     public String id() {
@@ -79,21 +79,21 @@ public final class GetStackInstancesInstance {
         return this.parameterOverrides;
     }
     /**
-     * @return The ID of the stack group.
+     * @return (String) The ID of the stack group.
      * 
      */
     public String stackGroupId() {
         return this.stackGroupId;
     }
     /**
-     * @return The name of the stack group.
+     * @return The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public String stackGroupName() {
         return this.stackGroupName;
     }
     /**
-     * @return The ID of the stack corresponding to the stack instance.
+     * @return (String) The ID of the stack corresponding to the stack instance.
      * 
      */
     public String stackId() {
@@ -126,7 +126,7 @@ public final class GetStackInstancesInstance {
         return this.status;
     }
     /**
-     * @return The reason why the stack is in its current state.
+     * @return (String) The reason why the stack is in its current state.
      * 
      */
     public String statusReason() {

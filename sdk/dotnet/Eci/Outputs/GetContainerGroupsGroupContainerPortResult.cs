@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupContainerPortResult
     {
         /// <summary>
-        /// The port number. Valid values: 1 to 65535.
+        /// (Int) The port number. Valid values: `1` to `65535`.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Valid values: `TCP` and `UDP`.
+        /// (String) Valid values: `TCP` and `UDP`.
         /// </summary>
         public readonly string Protocol;
 

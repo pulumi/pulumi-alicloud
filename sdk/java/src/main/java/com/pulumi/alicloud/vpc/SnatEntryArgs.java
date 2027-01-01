@@ -48,14 +48,18 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `snatIp` can be modified.
      * 
      */
     @Import(name="snatIp", required=true)
     private Output<String> snatIp;
 
     /**
-     * @return The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * @return The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `snatIp` can be modified.
      * 
      */
     public Output<String> snatIp() {
@@ -78,14 +82,14 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The source CIDR block specified in the SNAT entry.
+     * The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      * 
      */
     @Import(name="sourceCidr")
     private @Nullable Output<String> sourceCidr;
 
     /**
-     * @return The source CIDR block specified in the SNAT entry.
+     * @return The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      * 
      */
     public Optional<Output<String>> sourceCidr() {
@@ -93,14 +97,14 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the vSwitch.
+     * The ID of the vSwitch. It conflicts with `sourceCidr`.
      * 
      */
     @Import(name="sourceVswitchId")
     private @Nullable Output<String> sourceVswitchId;
 
     /**
-     * @return The ID of the vSwitch.
+     * @return The ID of the vSwitch. It conflicts with `sourceCidr`.
      * 
      */
     public Optional<Output<String>> sourceVswitchId() {
@@ -179,7 +183,9 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snatIp The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+         * @param snatIp The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+         * 
+         * &gt; **NOTE:** From version 1.241.0, `snatIp` can be modified.
          * 
          * @return builder
          * 
@@ -190,7 +196,9 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snatIp The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+         * @param snatIp The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+         * 
+         * &gt; **NOTE:** From version 1.241.0, `snatIp` can be modified.
          * 
          * @return builder
          * 
@@ -221,7 +229,7 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceCidr The source CIDR block specified in the SNAT entry.
+         * @param sourceCidr The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
          * 
          * @return builder
          * 
@@ -232,7 +240,7 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceCidr The source CIDR block specified in the SNAT entry.
+         * @param sourceCidr The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
          * 
          * @return builder
          * 
@@ -242,7 +250,7 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceVswitchId The ID of the vSwitch.
+         * @param sourceVswitchId The ID of the vSwitch. It conflicts with `sourceCidr`.
          * 
          * @return builder
          * 
@@ -253,7 +261,7 @@ public final class SnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceVswitchId The ID of the vSwitch.
+         * @param sourceVswitchId The ID of the vSwitch. It conflicts with `sourceCidr`.
          * 
          * @return builder
          * 

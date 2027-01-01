@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *     cenId: "cen-cjok7uyb5w2b27573v",
  *     memberUid: "1415189284827022",
  *     status: "closed",
- *     vpcFirewallName: "tf-test",
+ *     vpcFirewallName: "tf-example",
  * });
  * export const alicloudCloudFirewallVpcFirewallCenExampleId = _default.then(_default => _default.cens?.[0]?.id);
  * ```
@@ -94,11 +94,11 @@ export interface GetVpcFirewallCensArgs {
  */
 export interface GetVpcFirewallCensResult {
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId?: string;
     /**
-     * A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+     * A list of Vpc Firewall Cen Entries.
      */
     readonly cens: outputs.cloudfirewall.GetVpcFirewallCensCen[];
     /**
@@ -106,31 +106,28 @@ export interface GetVpcFirewallCensResult {
      */
     readonly id: string;
     /**
-     * A list of Vpc Firewall Cen IDs.
+     * (List) A list of Vpc Firewall Cen IDs.
      */
     readonly ids: string[];
     readonly lang?: string;
-    /**
-     * The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-     */
     readonly memberUid?: string;
     /**
-     * The ID of the VPC instance that created the VPC firewall.
+     * (String) The ID of the VPC instance that created the VPC firewall.
      */
     readonly networkInstanceId?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * Firewall switch status
+     * (String) Firewall switch status
      */
     readonly status?: string;
     /**
-     * VPC firewall ID
+     * (String) VPC firewall ID
      */
     readonly vpcFirewallId?: string;
     /**
-     * The name of the VPC firewall instance.
+     * (String) The name of the VPC firewall instance.
      */
     readonly vpcFirewallName?: string;
 }
@@ -150,7 +147,7 @@ export interface GetVpcFirewallCensResult {
  *     cenId: "cen-cjok7uyb5w2b27573v",
  *     memberUid: "1415189284827022",
  *     status: "closed",
- *     vpcFirewallName: "tf-test",
+ *     vpcFirewallName: "tf-example",
  * });
  * export const alicloudCloudFirewallVpcFirewallCenExampleId = _default.then(_default => _default.cens?.[0]?.id);
  * ```

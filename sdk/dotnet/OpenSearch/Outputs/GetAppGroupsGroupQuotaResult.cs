@@ -14,22 +14,15 @@ namespace Pulumi.AliCloud.OpenSearch.Outputs
     public sealed class GetAppGroupsGroupQuotaResult
     {
         /// <summary>
-        /// Computing resources. Unit: LCU.
+        /// (String) Computing resources. Unit: LCU.
         /// </summary>
         public readonly string ComputeResource;
         /// <summary>
-        /// Storage Size. Unit: GB.
+        /// (String) Storage Size. Unit: GB.
         /// </summary>
         public readonly string DocSize;
         /// <summary>
-        /// Specification. Valid values:
-        /// * `opensearch.share.junior`: Entry-level.
-        /// * `opensearch.share.common`: Shared universal.
-        /// * `opensearch.share.compute`: Shared computing.
-        /// * `opensearch.share.storage`: Shared storage type.
-        /// * `opensearch.private.common`: Exclusive universal type.
-        /// * `opensearch.private.compute`: Exclusive computing type.
-        /// * `opensearch.private.storage`: Exclusive storage type
+        /// (String) Specification.
         /// </summary>
         public readonly string Spec;
 

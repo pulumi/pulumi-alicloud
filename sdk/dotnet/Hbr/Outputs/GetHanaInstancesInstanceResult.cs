@@ -14,55 +14,59 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetHanaInstancesInstanceResult
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        /// (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
         /// </summary>
         public readonly string AlertSetting;
         /// <summary>
-        /// The ID of the SAP HANA instance.
+        /// (String) The ID of the SAP HANA instance.
         /// </summary>
         public readonly string HanaInstanceId;
         /// <summary>
-        /// The name of the SAP HANA instance.
+        /// (String) The name of the SAP HANA instance.
         /// </summary>
         public readonly string HanaName;
         /// <summary>
-        /// The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+        /// (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// The ID of the Hana Instance. The value formats as `&lt;vault_id&gt;:&lt;hana_instance_id&gt;`.
+        /// (String) The ID of the Hana Instance. The value formats as `&lt;vault_id&gt;:&lt;hana_instance_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The instance number of the SAP HANA system.
+        /// (Int) The instance number of the SAP HANA system.
         /// </summary>
         public readonly int InstanceNumber;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The status of the SAP HANA instance.
+        /// The status of the SAP HANA instance. Valid values:
+        /// - `INITIALIZING`: The instance is being initialized.
+        /// - `INITIALIZED`: The instance is registered.
+        /// - `INVALID_HANA_NODE`: The instance is invalid.
+        /// - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The status information.
+        /// (String) The status information.
         /// </summary>
         public readonly string StatusMessage;
         /// <summary>
-        /// Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+        /// (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
         /// </summary>
         public readonly bool UseSsl;
         /// <summary>
-        /// The username of the SYSTEMDB database.
+        /// (String) The username of the SYSTEMDB database.
         /// </summary>
         public readonly string UserName;
         /// <summary>
-        /// Indicates whether the SSL certificate of the SAP HANA instance is verified.
+        /// (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
         /// </summary>
         public readonly bool ValidateCertificate;
         /// <summary>
-        /// The ID of the backup vault.
+        /// The id of the vault.
         /// </summary>
         public readonly string VaultId;
 

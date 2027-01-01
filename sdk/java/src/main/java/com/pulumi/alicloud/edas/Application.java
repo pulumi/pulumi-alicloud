@@ -216,14 +216,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logicalRegionId);
     }
     /**
-     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
      * 
      */
     @Export(name="packageType", refs={String.class}, tree="[0]")
     private Output<String> packageType;
 
     /**
-     * @return The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * @return The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
      * 
      */
     public Output<String> packageType() {

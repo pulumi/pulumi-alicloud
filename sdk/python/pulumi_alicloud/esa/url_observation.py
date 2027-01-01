@@ -80,7 +80,7 @@ class _UrlObservationState:
         """
         Input properties used for looking up and filtering UrlObservation resources.
 
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] sdk_type: SDK integration mode. Value:
         :param pulumi.Input[_builtins.str] site_id: The site ID.
         :param pulumi.Input[_builtins.str] url: The URL of the page to monitor.
@@ -98,7 +98,7 @@ class _UrlObservationState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -311,7 +311,7 @@ class UrlObservation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] sdk_type: SDK integration mode. Value:
         :param pulumi.Input[_builtins.str] site_id: The site ID.
         :param pulumi.Input[_builtins.str] url: The URL of the page to monitor.
@@ -344,7 +344,7 @@ class UrlObservation(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 

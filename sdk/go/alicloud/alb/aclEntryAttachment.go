@@ -132,7 +132,7 @@ type AclEntryAttachment struct {
 	//
 	// Deprecated: Field 'entry' has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field 'entries'.
 	Entry pulumi.StringPtrOutput `pulumi:"entry"`
-	// The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+	// (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -179,7 +179,7 @@ type aclEntryAttachmentState struct {
 	//
 	// Deprecated: Field 'entry' has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field 'entries'.
 	Entry *string `pulumi:"entry"`
-	// The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+	// (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
 	Status *string `pulumi:"status"`
 }
 
@@ -194,7 +194,7 @@ type AclEntryAttachmentState struct {
 	//
 	// Deprecated: Field 'entry' has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field 'entries'.
 	Entry pulumi.StringPtrInput
-	// The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+	// (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
 	Status pulumi.StringPtrInput
 }
 
@@ -344,7 +344,7 @@ func (o AclEntryAttachmentOutput) Entry() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AclEntryAttachment) pulumi.StringPtrOutput { return v.Entry }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+// (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
 func (o AclEntryAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclEntryAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

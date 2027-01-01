@@ -82,38 +82,43 @@ namespace Pulumi.AliCloud.Oos
     public partial class ApplicationGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the Application group.
+        /// The name of the application group.
         /// </summary>
         [Output("applicationGroupName")]
         public Output<string> ApplicationGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Application.
+        /// The name of the application.
         /// </summary>
         [Output("applicationName")]
         public Output<string> ApplicationName { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the deployment.
+        /// The ID of the CloudMonitor application group. Use the `Id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        /// </summary>
+        [Output("cmsGroupId")]
+        public Output<string> CmsGroupId { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the region in which the related resources reside.
         /// </summary>
         [Output("deployRegionId")]
         public Output<string> DeployRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Application group description information.
+        /// The description of the application group.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `ImportTagKey` and `ImportTagValue` are left empty, the default is app-{ApplicationName} (application name).
+        /// The key of the tag. You must set both `ImportTagKey` and `ImportTagValue`, or leave both of them empty. If you do not set `ImportTagKey` and `ImportTagValue`, the default key is `app-{ApplicationName}`.
         /// </summary>
         [Output("importTagKey")]
         public Output<string> ImportTagKey { get; private set; } = null!;
 
         /// <summary>
-        /// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `ImportTagKey` and `ImportTagValue` are left empty, the default is application group name.
-        /// .
+        /// The value of the tag. You must set both `ImportTagKey` and `ImportTagValue`, or leave both of them empty. If you do not set `ImportTagKey` and `ImportTagValue`, the application group name is used for this parameter by default.
         /// </summary>
         [Output("importTagValue")]
         public Output<string> ImportTagValue { get; private set; } = null!;
@@ -165,38 +170,43 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ApplicationGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the Application group.
+        /// The name of the application group.
         /// </summary>
         [Input("applicationGroupName", required: true)]
         public Input<string> ApplicationGroupName { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Application.
+        /// The name of the application.
         /// </summary>
         [Input("applicationName", required: true)]
         public Input<string> ApplicationName { get; set; } = null!;
 
         /// <summary>
-        /// The region ID of the deployment.
+        /// The ID of the CloudMonitor application group. Use the `Id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        /// </summary>
+        [Input("cmsGroupId")]
+        public Input<string>? CmsGroupId { get; set; }
+
+        /// <summary>
+        /// The ID of the region in which the related resources reside.
         /// </summary>
         [Input("deployRegionId", required: true)]
         public Input<string> DeployRegionId { get; set; } = null!;
 
         /// <summary>
-        /// Application group description information.
+        /// The description of the application group.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `ImportTagKey` and `ImportTagValue` are left empty, the default is app-{ApplicationName} (application name).
+        /// The key of the tag. You must set both `ImportTagKey` and `ImportTagValue`, or leave both of them empty. If you do not set `ImportTagKey` and `ImportTagValue`, the default key is `app-{ApplicationName}`.
         /// </summary>
         [Input("importTagKey")]
         public Input<string>? ImportTagKey { get; set; }
 
         /// <summary>
-        /// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `ImportTagKey` and `ImportTagValue` are left empty, the default is application group name.
-        /// .
+        /// The value of the tag. You must set both `ImportTagKey` and `ImportTagValue`, or leave both of them empty. If you do not set `ImportTagKey` and `ImportTagValue`, the application group name is used for this parameter by default.
         /// </summary>
         [Input("importTagValue")]
         public Input<string>? ImportTagValue { get; set; }
@@ -210,38 +220,43 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ApplicationGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the Application group.
+        /// The name of the application group.
         /// </summary>
         [Input("applicationGroupName")]
         public Input<string>? ApplicationGroupName { get; set; }
 
         /// <summary>
-        /// The name of the Application.
+        /// The name of the application.
         /// </summary>
         [Input("applicationName")]
         public Input<string>? ApplicationName { get; set; }
 
         /// <summary>
-        /// The region ID of the deployment.
+        /// The ID of the CloudMonitor application group. Use the `Id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        /// </summary>
+        [Input("cmsGroupId")]
+        public Input<string>? CmsGroupId { get; set; }
+
+        /// <summary>
+        /// The ID of the region in which the related resources reside.
         /// </summary>
         [Input("deployRegionId")]
         public Input<string>? DeployRegionId { get; set; }
 
         /// <summary>
-        /// Application group description information.
+        /// The description of the application group.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `ImportTagKey` and `ImportTagValue` are left empty, the default is app-{ApplicationName} (application name).
+        /// The key of the tag. You must set both `ImportTagKey` and `ImportTagValue`, or leave both of them empty. If you do not set `ImportTagKey` and `ImportTagValue`, the default key is `app-{ApplicationName}`.
         /// </summary>
         [Input("importTagKey")]
         public Input<string>? ImportTagKey { get; set; }
 
         /// <summary>
-        /// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `ImportTagKey` and `ImportTagValue` are left empty, the default is application group name.
-        /// .
+        /// The value of the tag. You must set both `ImportTagKey` and `ImportTagValue`, or leave both of them empty. If you do not set `ImportTagKey` and `ImportTagValue`, the application group name is used for this parameter by default.
         /// </summary>
         [Input("importTagValue")]
         public Input<string>? ImportTagValue { get; set; }

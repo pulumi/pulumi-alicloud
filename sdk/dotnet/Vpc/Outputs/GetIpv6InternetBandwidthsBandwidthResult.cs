@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpv6InternetBandwidthsBandwidthResult
     {
         /// <summary>
-        /// The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+        /// (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The ID of the Ipv6 Internet Bandwidth.
+        /// (String) The ID of the Ipv6 Internet Bandwidth.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The metering method of the Internet bandwidth resources of the IPv6 gateway.
+        /// (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Ipv6AddressId;
         /// <summary>
-        /// The ID of the IPv6 gateway.
+        /// (String) The ID of the IPv6 gateway.
         /// </summary>
         public readonly string Ipv6GatewayId;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Ipv6InternetBandwidthId;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        /// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
         /// </summary>
         public readonly string Status;
 

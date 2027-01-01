@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the ECS instance type families of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.54.0+
+        /// &gt; **NOTE:** Available since v1.54.0
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the ECS instance type families of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.54.0+
+        /// &gt; **NOTE:** Available since v1.54.0
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the ECS instance type families of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.54.0+
+        /// &gt; **NOTE:** Available since v1.54.0
         /// 
         /// ## Example Usage
         /// 
@@ -186,9 +186,12 @@ namespace Pulumi.AliCloud.Ecs
     [OutputType]
     public sealed class GetInstanceTypeFamiliesResult
     {
+        /// <summary>
+        /// A list of instance type families.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypeFamiliesFamilyResult> Families;
         /// <summary>
-        /// The generation of the instance type family.
+        /// (String) The generation of the instance type family.
         /// </summary>
         public readonly string? Generation;
         /// <summary>
@@ -196,7 +199,7 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance type family IDs.
+        /// (List) A list of instance type family IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;

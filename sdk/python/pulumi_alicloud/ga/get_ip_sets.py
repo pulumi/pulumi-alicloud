@@ -74,7 +74,7 @@ class GetIpSetsResult:
     @pulumi.getter
     def sets(self) -> Sequence['outputs.GetIpSetsSetResult']:
         """
-        A list of Ga Ip Sets. Each element contains the following attributes:
+        A list of Ga Ip Sets.
         """
         return pulumi.get(self, "sets")
 
@@ -82,7 +82,7 @@ class GetIpSetsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the acceleration region.
+        (String) The status of the acceleration region.
         """
         return pulumi.get(self, "status")
 

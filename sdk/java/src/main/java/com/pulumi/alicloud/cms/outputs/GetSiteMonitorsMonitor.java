@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetSiteMonitorsMonitor {
     /**
-     * @return Address.
+     * @return (String) Address.
      * 
      */
     private String address;
     /**
-     * @return CreateTime.
+     * @return (String) CreateTime.
      * 
      */
     private String createTime;
     /**
-     * @return Monitoring frequency.
+     * @return (String) Monitoring frequency.
      * 
      */
     private String interval;
@@ -31,33 +31,41 @@ public final class GetSiteMonitorsMonitor {
      */
     private String taskId;
     /**
-     * @return Task Name.
+     * @return (String) Task Name.
      * 
      */
     private String taskName;
     /**
-     * @return Task Type.
+     * @return The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      * 
      */
     private String taskType;
 
     private GetSiteMonitorsMonitor() {}
     /**
-     * @return Address.
+     * @return (String) Address.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return CreateTime.
+     * @return (String) CreateTime.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Monitoring frequency.
+     * @return (String) Monitoring frequency.
      * 
      */
     public String interval() {
@@ -71,14 +79,22 @@ public final class GetSiteMonitorsMonitor {
         return this.taskId;
     }
     /**
-     * @return Task Name.
+     * @return (String) Task Name.
      * 
      */
     public String taskName() {
         return this.taskName;
     }
     /**
-     * @return Task Type.
+     * @return The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      * 
      */
     public String taskType() {

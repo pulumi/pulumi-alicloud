@@ -95,7 +95,7 @@ export class V3FunctionVersion extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -107,11 +107,11 @@ export class V3FunctionVersion extends pulumi.CustomResource {
      */
     declare public readonly functionName: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) Update time
+     * (String, Available since v1.234.0) Update time
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
-     * Function Version
+     * (String) Function Version
      */
     declare public /*out*/ readonly versionId: pulumi.Output<string>;
 
@@ -154,7 +154,7 @@ export class V3FunctionVersion extends pulumi.CustomResource {
  */
 export interface V3FunctionVersionState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -166,11 +166,11 @@ export interface V3FunctionVersionState {
      */
     functionName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) Update time
+     * (String, Available since v1.234.0) Update time
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
-     * Function Version
+     * (String) Function Version
      */
     versionId?: pulumi.Input<string | undefined>;
 }

@@ -99,7 +99,7 @@ import (
 type VbrPconnAssociation struct {
 	pulumi.CustomResourceState
 
-	// (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+	// (Computed, String) The circuit code provided by the operator for the physical connection.
 	CircuitCode pulumi.StringOutput `pulumi:"circuitCode"`
 	// Whether IPv6 is enabled. Value:
 	EnableIpv6 pulumi.BoolOutput `pulumi:"enableIpv6"`
@@ -123,11 +123,11 @@ type VbrPconnAssociation struct {
 	PeeringSubnetMask pulumi.StringPtrOutput `pulumi:"peeringSubnetMask"`
 	// The ID of the leased line instance.
 	PhysicalConnectionId pulumi.StringOutput `pulumi:"physicalConnectionId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the VBR instance.
 	VbrId pulumi.StringOutput `pulumi:"vbrId"`
-	// VLAN ID of the VBR. Valid values: **0 to 2999**.
+	// VLAN ID of the VBR. Valid values: `0` to `2999`.
 	//
 	// > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
 	VlanId pulumi.IntOutput `pulumi:"vlanId"`
@@ -172,7 +172,7 @@ func GetVbrPconnAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VbrPconnAssociation resources.
 type vbrPconnAssociationState struct {
-	// (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+	// (Computed, String) The circuit code provided by the operator for the physical connection.
 	CircuitCode *string `pulumi:"circuitCode"`
 	// Whether IPv6 is enabled. Value:
 	EnableIpv6 *bool `pulumi:"enableIpv6"`
@@ -196,18 +196,18 @@ type vbrPconnAssociationState struct {
 	PeeringSubnetMask *string `pulumi:"peeringSubnetMask"`
 	// The ID of the leased line instance.
 	PhysicalConnectionId *string `pulumi:"physicalConnectionId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The ID of the VBR instance.
 	VbrId *string `pulumi:"vbrId"`
-	// VLAN ID of the VBR. Valid values: **0 to 2999**.
+	// VLAN ID of the VBR. Valid values: `0` to `2999`.
 	//
 	// > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
 	VlanId *int `pulumi:"vlanId"`
 }
 
 type VbrPconnAssociationState struct {
-	// (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+	// (Computed, String) The circuit code provided by the operator for the physical connection.
 	CircuitCode pulumi.StringPtrInput
 	// Whether IPv6 is enabled. Value:
 	EnableIpv6 pulumi.BoolPtrInput
@@ -231,11 +231,11 @@ type VbrPconnAssociationState struct {
 	PeeringSubnetMask pulumi.StringPtrInput
 	// The ID of the leased line instance.
 	PhysicalConnectionId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The ID of the VBR instance.
 	VbrId pulumi.StringPtrInput
-	// VLAN ID of the VBR. Valid values: **0 to 2999**.
+	// VLAN ID of the VBR. Valid values: `0` to `2999`.
 	//
 	// > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
 	VlanId pulumi.IntPtrInput
@@ -276,7 +276,7 @@ type vbrPconnAssociationArgs struct {
 	PhysicalConnectionId string `pulumi:"physicalConnectionId"`
 	// The ID of the VBR instance.
 	VbrId string `pulumi:"vbrId"`
-	// VLAN ID of the VBR. Valid values: **0 to 2999**.
+	// VLAN ID of the VBR. Valid values: `0` to `2999`.
 	//
 	// > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
 	VlanId int `pulumi:"vlanId"`
@@ -308,7 +308,7 @@ type VbrPconnAssociationArgs struct {
 	PhysicalConnectionId pulumi.StringInput
 	// The ID of the VBR instance.
 	VbrId pulumi.StringInput
-	// VLAN ID of the VBR. Valid values: **0 to 2999**.
+	// VLAN ID of the VBR. Valid values: `0` to `2999`.
 	//
 	// > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
 	VlanId pulumi.IntInput
@@ -401,7 +401,7 @@ func (o VbrPconnAssociationOutput) ToVbrPconnAssociationOutputWithContext(ctx co
 	return o
 }
 
-// (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+// (Computed, String) The circuit code provided by the operator for the physical connection.
 func (o VbrPconnAssociationOutput) CircuitCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrPconnAssociation) pulumi.StringOutput { return v.CircuitCode }).(pulumi.StringOutput)
 }
@@ -452,7 +452,7 @@ func (o VbrPconnAssociationOutput) PhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrPconnAssociation) pulumi.StringOutput { return v.PhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o VbrPconnAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrPconnAssociation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -462,7 +462,7 @@ func (o VbrPconnAssociationOutput) VbrId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrPconnAssociation) pulumi.StringOutput { return v.VbrId }).(pulumi.StringOutput)
 }
 
-// VLAN ID of the VBR. Valid values: **0 to 2999**.
+// VLAN ID of the VBR. Valid values: `0` to `2999`.
 //
 // > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
 func (o VbrPconnAssociationOutput) VlanId() pulumi.IntOutput {

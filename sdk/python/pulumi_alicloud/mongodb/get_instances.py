@@ -69,7 +69,7 @@ class GetInstancesResult:
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> Optional[_builtins.str]:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -95,7 +95,7 @@ class GetInstancesResult:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> Optional[_builtins.str]:
         """
-        The instance type.
+        (String) The instance type.
         """
         return pulumi.get(self, "instance_class")
 
@@ -103,7 +103,7 @@ class GetInstancesResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        The instance architecture.
+        (String) The instance architecture.
         """
         return pulumi.get(self, "instance_type")
 
@@ -111,7 +111,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Instances. Each element contains the following attributes:
+        A list of Instances.
         """
         return pulumi.get(self, "instances")
 
@@ -124,7 +124,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.42.0) A list of Instance names.
+        (List, Available since v1.42.0) A list of Instance names.
         """
         return pulumi.get(self, "names")
 
@@ -137,7 +137,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "status")
 
@@ -145,7 +145,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.66.0) The details of the resource tags.
+        (Map, Available since v1.66.0) The details of the resource tags.
         """
         return pulumi.get(self, "tags")
 

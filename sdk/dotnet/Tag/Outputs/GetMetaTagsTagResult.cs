@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Tag.Outputs
     public sealed class GetMetaTagsTagResult
     {
         /// <summary>
-        /// The type of the resource tags.
+        /// (String) The type of the resource tags.
         /// </summary>
         public readonly string Category;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Tag.Outputs
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// The name of the value.
+        /// (String) The name of the value.
         /// </summary>
         public readonly string ValueName;
 

@@ -47,14 +47,14 @@ public final class GetUserTenantsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the user tenant.
+     * The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the user tenant.
+     * @return The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -140,7 +140,7 @@ public final class GetUserTenantsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the user tenant.
+         * @param status The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class GetUserTenantsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the user tenant.
+         * @param status The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
          * 
          * @return builder
          * 

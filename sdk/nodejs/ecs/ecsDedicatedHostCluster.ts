@@ -93,6 +93,10 @@ export class EcsDedicatedHostCluster extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
+     * (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+     */
+    declare public /*out*/ readonly resourceGroupId: pulumi.Output<string>;
+    /**
      * A mapping of tags to assign to the resource.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
@@ -117,6 +121,7 @@ export class EcsDedicatedHostCluster extends pulumi.CustomResource {
             resourceInputs["dedicatedHostClusterName"] = state?.dedicatedHostClusterName;
             resourceInputs["description"] = state?.description;
             resourceInputs["dryRun"] = state?.dryRun;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["zoneId"] = state?.zoneId;
         } else {
@@ -129,6 +134,7 @@ export class EcsDedicatedHostCluster extends pulumi.CustomResource {
             resourceInputs["dryRun"] = args?.dryRun;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["resourceGroupId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(EcsDedicatedHostCluster.__pulumiType, name, resourceInputs, opts);
@@ -151,6 +157,10 @@ export interface EcsDedicatedHostClusterState {
      * The dry run.
      */
     dryRun?: pulumi.Input<boolean | undefined>;
+    /**
+     * (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * A mapping of tags to assign to the resource.
      */

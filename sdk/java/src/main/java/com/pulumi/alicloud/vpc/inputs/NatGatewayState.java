@@ -35,7 +35,10 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+     * The disaster recovery mode of the NAT gateway.
+     * 
+     * &gt; **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+     * 
      * - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
      * - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
      * 
@@ -44,7 +47,10 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> availabilityMode;
 
     /**
-     * @return The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+     * @return The disaster recovery mode of the NAT gateway.
+     * 
+     * &gt; **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+     * 
      * - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
      * - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
      * 
@@ -73,14 +79,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+     * Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+     * @return Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -137,14 +143,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The nat gateway will auto create a forward item.
+     * (String) The nat gateway will auto create a forward item.
      * 
      */
     @Import(name="forwardTableIds")
     private @Nullable Output<String> forwardTableIds;
 
     /**
-     * @return The nat gateway will auto create a forward item.
+     * @return (String) The nat gateway will auto create a forward item.
      * 
      */
     public Optional<Output<String>> forwardTableIds() {
@@ -167,7 +173,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+     * Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * &gt; **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
      * 
@@ -181,7 +187,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+     * @return Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * &gt; **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
      * 
@@ -196,14 +202,18 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+     * The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+     * 
+     * &gt; **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+     * @return The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+     * 
+     * &gt; **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -232,14 +242,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+     * Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
      * 
      */
     @Import(name="natGatewayName")
     private @Nullable Output<String> natGatewayName;
 
     /**
-     * @return Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+     * @return Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> natGatewayName() {
@@ -247,14 +257,18 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+     * The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+     * 
+     * &gt; **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
      * 
      */
     @Import(name="natType")
     private @Nullable Output<String> natType;
 
     /**
-     * @return The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+     * @return The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+     * 
+     * &gt; **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
      * 
      */
     public Optional<Output<String>> natType() {
@@ -277,14 +291,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+     * The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+     * @return The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -292,16 +306,22 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify &#34;period&#34; and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+     * The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+     * 
+     * &gt; **NOTE:** International station only supports `Subscription`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify &#34;period&#34; and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+     * @return The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+     * 
+     * &gt; **NOTE:** International station only supports `Subscription`.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -324,14 +344,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The nat gateway will auto create a snat item.
+     * (String) The nat gateway will auto create a snat item.
      * 
      */
     @Import(name="snatTableIds")
     private @Nullable Output<String> snatTableIds;
 
     /**
-     * @return The nat gateway will auto create a snat item.
+     * @return (String) The nat gateway will auto create a snat item.
      * 
      */
     public Optional<Output<String>> snatTableIds() {
@@ -339,14 +359,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+     * The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
      * 
      */
     @Import(name="specification")
     private @Nullable Output<String> specification;
 
     /**
-     * @return The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+     * @return The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
      * 
      */
     public Optional<Output<String>> specification() {
@@ -354,14 +374,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.121.0) The status of NAT gateway.
+     * (String, Available since v1.121.0) The status of NAT gateway.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.121.0) The status of NAT gateway.
+     * @return (String, Available since v1.121.0) The status of NAT gateway.
      * 
      */
     public Optional<Output<String>> status() {
@@ -399,14 +419,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of VSwitch. The parameter is immutable after resource creation.
+     * The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
      * 
      */
     @Import(name="vswitchId")
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return The id of VSwitch. The parameter is immutable after resource creation.
+     * @return The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
      * 
      */
     public Optional<Output<String>> vswitchId() {
@@ -482,7 +502,10 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availabilityMode The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+         * @param availabilityMode The disaster recovery mode of the NAT gateway.
+         * 
+         * &gt; **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+         * 
          * - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
          * - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
          * 
@@ -495,7 +518,10 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availabilityMode The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+         * @param availabilityMode The disaster recovery mode of the NAT gateway.
+         * 
+         * &gt; **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+         * 
          * - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
          * - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
          * 
@@ -532,7 +558,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+         * @param description Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -543,7 +569,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+         * @param description Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -620,7 +646,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param forwardTableIds The nat gateway will auto create a forward item.
+         * @param forwardTableIds (String) The nat gateway will auto create a forward item.
          * 
          * @return builder
          * 
@@ -631,7 +657,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param forwardTableIds The nat gateway will auto create a forward item.
+         * @param forwardTableIds (String) The nat gateway will auto create a forward item.
          * 
          * @return builder
          * 
@@ -662,7 +688,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
          * 
          * &gt; **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
          * 
@@ -680,7 +706,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
          * 
          * &gt; **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
          * 
@@ -697,7 +723,9 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+         * @param internetChargeType The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+         * 
+         * &gt; **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
          * 
          * @return builder
          * 
@@ -708,7 +736,9 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+         * @param internetChargeType The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+         * 
+         * &gt; **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
          * 
          * @return builder
          * 
@@ -745,7 +775,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param natGatewayName Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+         * @param natGatewayName Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -756,7 +786,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param natGatewayName Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+         * @param natGatewayName Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -766,7 +796,9 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param natType The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+         * @param natType The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+         * 
+         * &gt; **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -777,7 +809,9 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param natType The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+         * @param natType The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+         * 
+         * &gt; **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -808,7 +842,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+         * @param paymentType The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
          * 
          * @return builder
          * 
@@ -819,7 +853,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+         * @param paymentType The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
          * 
          * @return builder
          * 
@@ -829,8 +863,11 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify &#34;period&#34; and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+         * @param period The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+         * 
+         * &gt; **NOTE:** International station only supports `Subscription`.
          * 
          * @return builder
          * 
@@ -841,8 +878,11 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify &#34;period&#34; and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+         * @param period The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+         * 
+         * &gt; **NOTE:** International station only supports `Subscription`.
          * 
          * @return builder
          * 
@@ -873,7 +913,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snatTableIds The nat gateway will auto create a snat item.
+         * @param snatTableIds (String) The nat gateway will auto create a snat item.
          * 
          * @return builder
          * 
@@ -884,7 +924,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snatTableIds The nat gateway will auto create a snat item.
+         * @param snatTableIds (String) The nat gateway will auto create a snat item.
          * 
          * @return builder
          * 
@@ -894,7 +934,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param specification The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+         * @param specification The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
          * 
          * @return builder
          * 
@@ -905,7 +945,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param specification The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+         * @param specification The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
          * 
          * @return builder
          * 
@@ -915,7 +955,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.121.0) The status of NAT gateway.
+         * @param status (String, Available since v1.121.0) The status of NAT gateway.
          * 
          * @return builder
          * 
@@ -926,7 +966,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.121.0) The status of NAT gateway.
+         * @param status (String, Available since v1.121.0) The status of NAT gateway.
          * 
          * @return builder
          * 
@@ -978,7 +1018,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The id of VSwitch. The parameter is immutable after resource creation.
+         * @param vswitchId The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -989,7 +1029,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The id of VSwitch. The parameter is immutable after resource creation.
+         * @param vswitchId The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
          * 
          * @return builder
          * 

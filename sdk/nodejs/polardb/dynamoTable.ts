@@ -151,7 +151,7 @@ export class DynamoTable extends pulumi.CustomResource {
      */
     declare public readonly accountName: pulumi.Output<string>;
     /**
-     * The ARN of the table, if returned by the endpoint.
+     * (String) The ARN of the table, if returned by the endpoint.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
@@ -278,7 +278,7 @@ export interface DynamoTableState {
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the table, if returned by the endpoint.
+     * (String) The ARN of the table, if returned by the endpoint.
      */
     arn?: pulumi.Input<string | undefined>;
     /**

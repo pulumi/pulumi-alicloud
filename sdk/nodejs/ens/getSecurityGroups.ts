@@ -83,21 +83,21 @@ export interface GetSecurityGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of Security Group IDs.
+     * (List) A list of Security Group IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Security Group names.
+     * (List) A list of Security Group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the Security Group.
+     * (String) The ID of the Security Group.
      */
     readonly securityGroupId?: string;
     /**
-     * Security group name.
+     * (String) Security group name.
      */
     readonly securityGroupName?: string;
 }

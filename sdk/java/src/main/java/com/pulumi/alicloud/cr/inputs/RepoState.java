@@ -33,14 +33,14 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Optional) A list of repository domain.
+     * (Computed) A list of repository domain.
      * 
      */
     @Import(name="domainLists")
     private @Nullable Output<List<RepoDomainListArgs>> domainLists;
 
     /**
-     * @return (Optional) A list of repository domain.
+     * @return (Computed) A list of repository domain.
      * 
      */
     public Optional<Output<List<RepoDomainListArgs>>> domainLists() {
@@ -78,14 +78,18 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+     * The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      * 
      */
     @Import(name="repoType")
     private @Nullable Output<String> repoType;
 
     /**
-     * @return `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+     * @return The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      * 
      */
     public Optional<Output<String>> repoType() {
@@ -158,7 +162,7 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainLists (Optional) A list of repository domain.
+         * @param domainLists (Computed) A list of repository domain.
          * 
          * @return builder
          * 
@@ -169,7 +173,7 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainLists (Optional) A list of repository domain.
+         * @param domainLists (Computed) A list of repository domain.
          * 
          * @return builder
          * 
@@ -179,7 +183,7 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainLists (Optional) A list of repository domain.
+         * @param domainLists (Computed) A list of repository domain.
          * 
          * @return builder
          * 
@@ -231,7 +235,9 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoType `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+         * @param repoType The visibility of the repository. Supported values:
+         * - `PUBLIC`: Public repository.
+         * - `PRIVATE`: Private repository.
          * 
          * @return builder
          * 
@@ -242,7 +248,9 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoType `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+         * @param repoType The visibility of the repository. Supported values:
+         * - `PUBLIC`: Public repository.
+         * - `PRIVATE`: Private repository.
          * 
          * @return builder
          * 

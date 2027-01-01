@@ -84,7 +84,7 @@ class _AcceleratorSpareIpAttachmentState:
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the global acceleration instance.
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] spare_ip: The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
-        :param pulumi.Input[_builtins.str] status: The status of the standby CNAME IP address.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the standby CNAME IP address.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -135,7 +135,7 @@ class _AcceleratorSpareIpAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the standby CNAME IP address.
+        (String) The status of the standby CNAME IP address.
         """
         return pulumi.get(self, "status")
 
@@ -325,7 +325,7 @@ class AcceleratorSpareIpAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the global acceleration instance.
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] spare_ip: The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
-        :param pulumi.Input[_builtins.str] status: The status of the standby CNAME IP address.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the standby CNAME IP address.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -379,7 +379,7 @@ class AcceleratorSpareIpAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the standby CNAME IP address.
+        (String) The status of the standby CNAME IP address.
         """
         return pulumi.get(self, "status")
 

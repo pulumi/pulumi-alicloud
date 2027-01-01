@@ -83,18 +83,19 @@ export class ParameterGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      */
     declare public readonly dbType: pulumi.Output<string>;
     /**
-     * The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      */
     declare public readonly dbVersion: pulumi.Output<string>;
     /**
@@ -102,7 +103,7 @@ export class ParameterGroup extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+     * . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
      */
@@ -119,10 +120,14 @@ export class ParameterGroup extends pulumi.CustomResource {
      * Details about the parameters. See `parameters` below.
      *
      * > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+     */
+    declare public readonly parameters: pulumi.Output<outputs.polardb.ParameterGroupParameter[]>;
+    /**
+     * The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    declare public readonly parameters: pulumi.Output<outputs.polardb.ParameterGroupParameter[]>;
+    declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
 
     /**
      * Create a ParameterGroup resource with the given unique name, arguments, and options.
@@ -144,6 +149,7 @@ export class ParameterGroup extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["parameterGroupName"] = state?.parameterGroupName;
             resourceInputs["parameters"] = state?.parameters;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
         } else {
             const args = argsOrState as ParameterGroupArgs | undefined;
             if (args?.dbType === undefined && !opts.urn) {
@@ -161,6 +167,7 @@ export class ParameterGroup extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["parameterGroupName"] = args?.parameterGroupName;
             resourceInputs["parameters"] = args?.parameters;
+            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -173,18 +180,19 @@ export class ParameterGroup extends pulumi.CustomResource {
  */
 export interface ParameterGroupState {
     /**
-     * The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
-     * The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      */
     dbVersion?: pulumi.Input<string | undefined>;
     /**
@@ -192,7 +200,7 @@ export interface ParameterGroupState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+     * . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
      */
@@ -209,10 +217,14 @@ export interface ParameterGroupState {
      * Details about the parameters. See `parameters` below.
      *
      * > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+     */
+    parameters?: pulumi.Input<pulumi.Input<inputs.polardb.ParameterGroupParameter>[] | undefined>;
+    /**
+     * The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    parameters?: pulumi.Input<pulumi.Input<inputs.polardb.ParameterGroupParameter>[] | undefined>;
+    resourceGroupId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -220,14 +232,15 @@ export interface ParameterGroupState {
  */
 export interface ParameterGroupArgs {
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      */
     dbType: pulumi.Input<string>;
     /**
-     * The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      */
     dbVersion: pulumi.Input<string>;
     /**
@@ -235,7 +248,7 @@ export interface ParameterGroupArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+     * . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
      */
@@ -252,8 +265,12 @@ export interface ParameterGroupArgs {
      * Details about the parameters. See `parameters` below.
      *
      * > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+     */
+    parameters: pulumi.Input<pulumi.Input<inputs.polardb.ParameterGroupParameter>[]>;
+    /**
+     * The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    parameters: pulumi.Input<pulumi.Input<inputs.polardb.ParameterGroupParameter>[]>;
+    resourceGroupId?: pulumi.Input<string | undefined>;
 }

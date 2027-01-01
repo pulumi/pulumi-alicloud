@@ -90,10 +90,6 @@ import javax.annotation.Nullable;
 public class InstanceConfig extends com.pulumi.resources.CustomResource {
     /**
      * The load balancing strategy among address pools:
-     * - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-     * - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-     * - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      * 
      */
     @Export(name="addressPoolLbStrategy", refs={String.class}, tree="[0]")
@@ -101,24 +97,20 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The load balancing strategy among address pools:
-     * - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-     * - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-     * - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      * 
      */
     public Output<Optional<String>> addressPoolLbStrategy() {
         return Codegen.optional(this.addressPoolLbStrategy);
     }
     /**
-     * The domain name instance configuration ID.
+     * (String) The domain name instance configuration ID.
      * 
      */
     @Export(name="configId", refs={String.class}, tree="[0]")
     private Output<String> configId;
 
     /**
-     * @return The domain name instance configuration ID.
+     * @return (String) The domain name instance configuration ID.
      * 
      */
     public Output<String> configId() {
@@ -126,8 +118,6 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
     }
     /**
      * The enable status of the domain instance:
-     * - enable: Enabled. The GTM instance&#39;s intelligent scheduling policy is active.
-     * - disable: Disabled. The GTM instance&#39;s intelligent scheduling policy is inactive.
      * 
      */
     @Export(name="enableStatus", refs={String.class}, tree="[0]")
@@ -135,22 +125,20 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The enable status of the domain instance:
-     * - enable: Enabled. The GTM instance&#39;s intelligent scheduling policy is active.
-     * - disable: Disabled. The GTM instance&#39;s intelligent scheduling policy is inactive.
      * 
      */
     public Output<String> enableStatus() {
         return this.enableStatus;
     }
     /**
-     * The instance ID associated with the GTM 3.
+     * (String) The instance ID associated with the GTM 3.
      * 
      */
     @Export(name="instanceId", refs={String.class}, tree="[0]")
     private Output<String> instanceId;
 
     /**
-     * @return The instance ID associated with the GTM 3.
+     * @return (String) The instance ID associated with the GTM 3.
      * 
      */
     public Output<String> instanceId() {
@@ -186,9 +174,9 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
     }
     /**
      * Record type for the access domain name:
-     * - A: IPv4 address
-     * - AAAA: IPv6 address
-     * - CNAME: domain name.
+     * - `A`: IPv4 address
+     * - `AAAA`: IPv6 address
+     * - `CNAME`: domain name.
      * 
      */
     @Export(name="scheduleRrType", refs={String.class}, tree="[0]")
@@ -196,9 +184,9 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Record type for the access domain name:
-     * - A: IPv4 address
-     * - AAAA: IPv6 address
-     * - CNAME: domain name.
+     * - `A`: IPv4 address
+     * - `AAAA`: IPv6 address
+     * - `CNAME`: domain name.
      * 
      */
     public Output<String> scheduleRrType() {
@@ -206,8 +194,6 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
     }
     /**
      * Access domain name assignment mode:
-     * - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-     * - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
      * 
      */
     @Export(name="scheduleZoneMode", refs={String.class}, tree="[0]")
@@ -215,8 +201,6 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Access domain name assignment mode:
-     * - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-     * - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
      * 
      */
     public Output<String> scheduleZoneMode() {
@@ -238,8 +222,6 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
     }
     /**
      * When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
      * 
      */
     @Export(name="sequenceLbStrategyMode", refs={String.class}, tree="[0]")
@@ -247,8 +229,6 @@ public class InstanceConfig extends com.pulumi.resources.CustomResource {
 
     /**
      * @return When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
      * 
      */
     public Output<Optional<String>> sequenceLbStrategyMode() {

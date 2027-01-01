@@ -17,14 +17,14 @@ public final class RouteBackendServiceArgs extends com.pulumi.resources.Resource
     public static final RouteBackendServiceArgs Empty = new RouteBackendServiceArgs();
 
     /**
-     * The name of the second-level domain name.
+     * (String) The name of the second-level domain name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -47,14 +47,14 @@ public final class RouteBackendServiceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The domain protocol, such as HTTP or HTTPS.
+     * (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -136,7 +136,7 @@ public final class RouteBackendServiceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class RouteBackendServiceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class RouteBackendServiceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param protocol The domain protocol, such as HTTP or HTTPS.
+         * @param protocol (String) The domain protocol, such as HTTP or HTTPS.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class RouteBackendServiceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param protocol The domain protocol, such as HTTP or HTTPS.
+         * @param protocol (String) The domain protocol, such as HTTP or HTTPS.
          * 
          * @return builder
          * 

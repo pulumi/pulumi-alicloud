@@ -20,14 +20,14 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
     public static final PrefixListArgs Empty = new PrefixListArgs();
 
     /**
-     * The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * The CIDR address block list of the prefix list. See `entrys` below.
      * 
      */
     @Import(name="entrys")
     private @Nullable Output<List<PrefixListEntryArgs>> entrys;
 
     /**
-     * @return The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * @return The CIDR address block list of the prefix list. See `entrys` below.
      * 
      */
     public Optional<Output<List<PrefixListEntryArgs>>> entrys() {
@@ -35,14 +35,14 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      * 
      */
     @Import(name="ipVersion")
     private @Nullable Output<String> ipVersion;
 
     /**
-     * @return The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * @return The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      * 
      */
     public Optional<Output<String>> ipVersion() {
@@ -155,7 +155,7 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrys The CIDR address block list of the prefix list.See the following `Block Entrys`.
+         * @param entrys The CIDR address block list of the prefix list. See `entrys` below.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrys The CIDR address block list of the prefix list.See the following `Block Entrys`.
+         * @param entrys The CIDR address block list of the prefix list. See `entrys` below.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrys The CIDR address block list of the prefix list.See the following `Block Entrys`.
+         * @param entrys The CIDR address block list of the prefix list. See `entrys` below.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class PrefixListArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
          * 
          * @return builder
          * 

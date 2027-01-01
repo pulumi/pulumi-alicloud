@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigPilot {
     /**
-     * @return Whether to support the HTTP1.0.
+     * @return (Bool) Whether to support the HTTP1.0.
      * 
      */
     private Boolean http10Enabled;
     /**
-     * @return The  percentage of the Link trace sampling.
+     * @return (Float) The  percentage of the Link trace sampling.
      * 
      */
     private Double traceSampling;
 
     private GetServiceMeshesMeshMeshConfigPilot() {}
     /**
-     * @return Whether to support the HTTP1.0.
+     * @return (Bool) Whether to support the HTTP1.0.
      * 
      */
     public Boolean http10Enabled() {
         return this.http10Enabled;
     }
     /**
-     * @return The  percentage of the Link trace sampling.
+     * @return (Float) The  percentage of the Link trace sampling.
      * 
      */
     public Double traceSampling() {

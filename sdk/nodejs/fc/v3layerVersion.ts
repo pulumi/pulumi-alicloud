@@ -86,7 +86,7 @@ export class V3LayerVersion extends pulumi.CustomResource {
     }
 
     /**
-     * The access permission of the layer, 1: public, 0: private, default is private
+     * The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      */
     declare public readonly acl: pulumi.Output<string | undefined>;
     /**
@@ -94,7 +94,7 @@ export class V3LayerVersion extends pulumi.CustomResource {
      */
     declare public readonly code: pulumi.Output<outputs.fc.V3LayerVersionCode | undefined>;
     /**
-     * (Available since v1.234.0) The code package size of the layer, in bytes.
+     * (String, Available since v1.234.0) The code package size of the layer, in bytes.
      */
     declare public /*out*/ readonly codeSize: pulumi.Output<string>;
     /**
@@ -102,7 +102,7 @@ export class V3LayerVersion extends pulumi.CustomResource {
      */
     declare public readonly compatibleRuntimes: pulumi.Output<string[]>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class V3LayerVersion extends pulumi.CustomResource {
      */
     declare public readonly layerName: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+     * (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
      */
     declare public /*out*/ readonly layerVersionArn: pulumi.Output<string>;
     /**
@@ -122,11 +122,11 @@ export class V3LayerVersion extends pulumi.CustomResource {
      */
     declare public readonly license: pulumi.Output<string | undefined>;
     /**
-     * Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * Whether to expose the layer. Enumeration values: true, false.
      */
     declare public readonly public: pulumi.Output<string | undefined>;
     /**
-     * The version of the layer
+     * (String) The version of the layer
      */
     declare public /*out*/ readonly version: pulumi.Output<string>;
 
@@ -181,7 +181,7 @@ export class V3LayerVersion extends pulumi.CustomResource {
  */
 export interface V3LayerVersionState {
     /**
-     * The access permission of the layer, 1: public, 0: private, default is private
+     * The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface V3LayerVersionState {
      */
     code?: pulumi.Input<inputs.fc.V3LayerVersionCode | undefined>;
     /**
-     * (Available since v1.234.0) The code package size of the layer, in bytes.
+     * (String, Available since v1.234.0) The code package size of the layer, in bytes.
      */
     codeSize?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface V3LayerVersionState {
      */
     compatibleRuntimes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +209,7 @@ export interface V3LayerVersionState {
      */
     layerName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+     * (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
      */
     layerVersionArn?: pulumi.Input<string | undefined>;
     /**
@@ -217,11 +217,11 @@ export interface V3LayerVersionState {
      */
     license?: pulumi.Input<string | undefined>;
     /**
-     * Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * Whether to expose the layer. Enumeration values: true, false.
      */
     public?: pulumi.Input<string | undefined>;
     /**
-     * The version of the layer
+     * (String) The version of the layer
      */
     version?: pulumi.Input<string | undefined>;
 }
@@ -231,7 +231,7 @@ export interface V3LayerVersionState {
  */
 export interface V3LayerVersionArgs {
     /**
-     * The access permission of the layer, 1: public, 0: private, default is private
+     * The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
@@ -255,7 +255,7 @@ export interface V3LayerVersionArgs {
      */
     license?: pulumi.Input<string | undefined>;
     /**
-     * Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * Whether to expose the layer. Enumeration values: true, false.
      */
     public?: pulumi.Input<string | undefined>;
 }

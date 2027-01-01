@@ -18,14 +18,14 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
     public static final AutoSnapShotPolicyState Empty = new AutoSnapShotPolicyState();
 
     /**
-     * The number of database file systems set by the automatic snapshot policy.
+     * (Int) The number of database file systems set by the automatic snapshot policy.
      * 
      */
     @Import(name="appliedDbfsNumber")
     private @Nullable Output<Integer> appliedDbfsNumber;
 
     /**
-     * @return The number of database file systems set by the automatic snapshot policy.
+     * @return (Int) The number of database file systems set by the automatic snapshot policy.
      * 
      */
     public Optional<Output<Integer>> appliedDbfsNumber() {
@@ -33,14 +33,14 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -48,14 +48,14 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Last modification time of automatic snapshot policy
+     * (String) Last modification time of automatic snapshot policy
      * 
      */
     @Import(name="lastModified")
     private @Nullable Output<String> lastModified;
 
     /**
-     * @return Last modification time of automatic snapshot policy
+     * @return (String) Last modification time of automatic snapshot policy
      * 
      */
     public Optional<Output<String>> lastModified() {
@@ -63,14 +63,14 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Automatic snapshot policy ID
+     * (String) Automatic snapshot policy ID
      * 
      */
     @Import(name="policyId")
     private @Nullable Output<String> policyId;
 
     /**
-     * @return Automatic snapshot policy ID
+     * @return (String) Automatic snapshot policy ID
      * 
      */
     public Optional<Output<String>> policyId() {
@@ -123,14 +123,14 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Automatic snapshot policy status
+     * (String) Automatic snapshot policy status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Automatic snapshot policy status
+     * @return (String) Automatic snapshot policy status
      * 
      */
     public Optional<Output<String>> status() {
@@ -138,14 +138,14 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Automatic snapshot policy status details
+     * (String) Automatic snapshot policy status details
      * 
      */
     @Import(name="statusDetail")
     private @Nullable Output<String> statusDetail;
 
     /**
-     * @return Automatic snapshot policy status details
+     * @return (String) Automatic snapshot policy status details
      * 
      */
     public Optional<Output<String>> statusDetail() {
@@ -201,7 +201,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param appliedDbfsNumber The number of database file systems set by the automatic snapshot policy.
+         * @param appliedDbfsNumber (Int) The number of database file systems set by the automatic snapshot policy.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param appliedDbfsNumber The number of database file systems set by the automatic snapshot policy.
+         * @param appliedDbfsNumber (Int) The number of database file systems set by the automatic snapshot policy.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastModified Last modification time of automatic snapshot policy
+         * @param lastModified (String) Last modification time of automatic snapshot policy
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastModified Last modification time of automatic snapshot policy
+         * @param lastModified (String) Last modification time of automatic snapshot policy
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param policyId Automatic snapshot policy ID
+         * @param policyId (String) Automatic snapshot policy ID
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param policyId Automatic snapshot policy ID
+         * @param policyId (String) Automatic snapshot policy ID
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Automatic snapshot policy status
+         * @param status (String) Automatic snapshot policy status
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Automatic snapshot policy status
+         * @param status (String) Automatic snapshot policy status
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param statusDetail Automatic snapshot policy status details
+         * @param statusDetail (String) Automatic snapshot policy status details
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class AutoSnapShotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param statusDetail Automatic snapshot policy status details
+         * @param statusDetail (String) Automatic snapshot policy status details
          * 
          * @return builder
          * 

@@ -73,11 +73,11 @@ type GetWebLockConfigsArgs struct {
 
 // A collection of values returned by getWebLockConfigs.
 type GetWebLockConfigsResult struct {
-	// A list of Web Lock Config Entries. Each element contains the following attributes:
+	// A list of Web Lock Config Entries.
 	Configs []GetWebLockConfigsConfig `pulumi:"configs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Web Lock Config IDs.
+	// (List) A list of Web Lock Config IDs.
 	Ids        []string `pulumi:"ids"`
 	Lang       *string  `pulumi:"lang"`
 	OutputFile *string  `pulumi:"outputFile"`
@@ -130,7 +130,7 @@ func (o GetWebLockConfigsResultOutput) ToGetWebLockConfigsResultOutputWithContex
 	return o
 }
 
-// A list of Web Lock Config Entries. Each element contains the following attributes:
+// A list of Web Lock Config Entries.
 func (o GetWebLockConfigsResultOutput) Configs() GetWebLockConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetWebLockConfigsResult) []GetWebLockConfigsConfig { return v.Configs }).(GetWebLockConfigsConfigArrayOutput)
 }
@@ -140,7 +140,7 @@ func (o GetWebLockConfigsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Web Lock Config IDs.
+// (List) A list of Web Lock Config IDs.
 func (o GetWebLockConfigsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWebLockConfigsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

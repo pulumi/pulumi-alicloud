@@ -16,14 +16,14 @@ public final class RouteMatchPathArgs extends com.pulumi.resources.ResourceArgs 
     public static final RouteMatchPathArgs Empty = new RouteMatchPathArgs();
 
     /**
-     * The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * @return The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     public Optional<Output<String>> type() {
@@ -71,7 +71,7 @@ public final class RouteMatchPathArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * @param type The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class RouteMatchPathArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * @param type The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          * 
          * @return builder
          * 

@@ -89,7 +89,7 @@ class NatFirewallControlPolicyArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: Collection of recurring dates for the policy validity period of the access control policy.
                - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
                - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-               - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+               - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         :param pulumi.Input[_builtins.str] repeat_end_time: The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
                
                > **NOTE:**  When RepeatType is set to Permanent or None, RepeatEndTime is null. When the RepeatType is Daily, Weekly, or Monthly, the RepeatEndTime must have a value, and you need to set the repeat end time.
@@ -389,7 +389,7 @@ class NatFirewallControlPolicyArgs:
         Collection of recurring dates for the policy validity period of the access control policy.
         - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
         - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-        - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+        - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         """
         return pulumi.get(self, "repeat_days")
 
@@ -489,9 +489,9 @@ class _NatFirewallControlPolicyState:
         Input properties used for looking up and filtering NatFirewallControlPolicy resources.
 
         :param pulumi.Input[_builtins.str] acl_action: The method (action) of access traffic passing through Cloud Firewall in the security access control policy. Valid values:
-        :param pulumi.Input[_builtins.str] acl_uuid: The unique ID of the security access control policy.
+        :param pulumi.Input[_builtins.str] acl_uuid: (String) The unique ID of the security access control policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The list of application types supported by the access control policy.
-        :param pulumi.Input[_builtins.int] create_time: The time when the policy was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the policy was created.
         :param pulumi.Input[_builtins.str] description: The description of the access control policy.
         :param pulumi.Input[_builtins.str] dest_port: The destination port of traffic access in the access control policy. Value:
                - When the protocol type is set to ICMP, the value of DestPort is null.
@@ -530,7 +530,7 @@ class _NatFirewallControlPolicyState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: Collection of recurring dates for the policy validity period of the access control policy.
                - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
                - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-               - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+               - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         :param pulumi.Input[_builtins.str] repeat_end_time: The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
                
                > **NOTE:**  When RepeatType is set to Permanent or None, RepeatEndTime is null. When the RepeatType is Daily, Weekly, or Monthly, the RepeatEndTime must have a value, and you need to set the repeat end time.
@@ -618,7 +618,7 @@ class _NatFirewallControlPolicyState:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique ID of the security access control policy.
+        (String) The unique ID of the security access control policy.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -642,7 +642,7 @@ class _NatFirewallControlPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the policy was created.
+        (Int) The time when the policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -846,7 +846,7 @@ class _NatFirewallControlPolicyState:
         Collection of recurring dates for the policy validity period of the access control policy.
         - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
         - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-        - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+        - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         """
         return pulumi.get(self, "repeat_days")
 
@@ -977,7 +977,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.224.0.
 
-        > **NOTE** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
+        > **NOTE:** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
         If you want manged the policy order in parallel, **do not** set the `new_order`, instead use `cloudfirewall.NatFirewallControlPolicyOrder` manage the policy order.
 
         ## Example Usage
@@ -1151,7 +1151,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: Collection of recurring dates for the policy validity period of the access control policy.
                - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
                - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-               - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+               - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         :param pulumi.Input[_builtins.str] repeat_end_time: The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
                
                > **NOTE:**  When RepeatType is set to Permanent or None, RepeatEndTime is null. When the RepeatType is Daily, Weekly, or Monthly, the RepeatEndTime must have a value, and you need to set the repeat end time.
@@ -1185,7 +1185,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.224.0.
 
-        > **NOTE** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
+        > **NOTE:** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
         If you want manged the policy order in parallel, **do not** set the `new_order`, instead use `cloudfirewall.NatFirewallControlPolicyOrder` manage the policy order.
 
         ## Example Usage
@@ -1452,9 +1452,9 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_action: The method (action) of access traffic passing through Cloud Firewall in the security access control policy. Valid values:
-        :param pulumi.Input[_builtins.str] acl_uuid: The unique ID of the security access control policy.
+        :param pulumi.Input[_builtins.str] acl_uuid: (String) The unique ID of the security access control policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The list of application types supported by the access control policy.
-        :param pulumi.Input[_builtins.int] create_time: The time when the policy was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the policy was created.
         :param pulumi.Input[_builtins.str] description: The description of the access control policy.
         :param pulumi.Input[_builtins.str] dest_port: The destination port of traffic access in the access control policy. Value:
                - When the protocol type is set to ICMP, the value of DestPort is null.
@@ -1493,7 +1493,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: Collection of recurring dates for the policy validity period of the access control policy.
                - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
                - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-               - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+               - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         :param pulumi.Input[_builtins.str] repeat_end_time: The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
                
                > **NOTE:**  When RepeatType is set to Permanent or None, RepeatEndTime is null. When the RepeatType is Daily, Weekly, or Monthly, the RepeatEndTime must have a value, and you need to set the repeat end time.
@@ -1613,7 +1613,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique ID of the security access control policy.
+        (String) The unique ID of the security access control policy.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -1629,7 +1629,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the policy was created.
+        (Int) The time when the policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1773,7 +1773,7 @@ class NatFirewallControlPolicy(pulumi.CustomResource):
         Collection of recurring dates for the policy validity period of the access control policy.
         - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
         - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-        - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+        - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         """
         return pulumi.get(self, "repeat_days")
 

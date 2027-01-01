@@ -15,27 +15,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouteServicesResult {
     /**
-     * @return The region of the network instances that access the cloud services.
+     * @return (String) The region of the network instances that access the cloud services.
      * 
      */
     private @Nullable String accessRegionId;
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private String cenId;
     /**
-     * @return The domain name or IP address of the cloud service.
+     * @return (String) The domain name or IP address of the cloud service.
      * 
      */
     private @Nullable String host;
     /**
-     * @return The region of the cloud service.
+     * @return (String) The region of the cloud service.
      * 
      */
     private @Nullable String hostRegionId;
     /**
-     * @return The VPC associated with the cloud service.
+     * @return (String) The VPC associated with the cloud service.
      * 
      */
     private @Nullable String hostVpcId;
@@ -45,53 +45,53 @@ public final class GetRouteServicesResult {
      */
     private String id;
     /**
-     * @return A list of CEN Route Service IDs.
+     * @return (List) A list of CEN Route Service IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of CEN Route Services. Each element contains the following attributes:
+     * @return A list of CEN Route Services.
      * 
      */
     private List<GetRouteServicesService> services;
     /**
-     * @return The status of the cloud service.
+     * @return (String) The status of the cloud service.
      * 
      */
     private @Nullable String status;
 
     private GetRouteServicesResult() {}
     /**
-     * @return The region of the network instances that access the cloud services.
+     * @return (String) The region of the network instances that access the cloud services.
      * 
      */
     public Optional<String> accessRegionId() {
         return Optional.ofNullable(this.accessRegionId);
     }
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return The domain name or IP address of the cloud service.
+     * @return (String) The domain name or IP address of the cloud service.
      * 
      */
     public Optional<String> host() {
         return Optional.ofNullable(this.host);
     }
     /**
-     * @return The region of the cloud service.
+     * @return (String) The region of the cloud service.
      * 
      */
     public Optional<String> hostRegionId() {
         return Optional.ofNullable(this.hostRegionId);
     }
     /**
-     * @return The VPC associated with the cloud service.
+     * @return (String) The VPC associated with the cloud service.
      * 
      */
     public Optional<String> hostVpcId() {
@@ -105,7 +105,7 @@ public final class GetRouteServicesResult {
         return this.id;
     }
     /**
-     * @return A list of CEN Route Service IDs.
+     * @return (List) A list of CEN Route Service IDs.
      * 
      */
     public List<String> ids() {
@@ -115,14 +115,14 @@ public final class GetRouteServicesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of CEN Route Services. Each element contains the following attributes:
+     * @return A list of CEN Route Services.
      * 
      */
     public List<GetRouteServicesService> services() {
         return this.services;
     }
     /**
-     * @return The status of the cloud service.
+     * @return (String) The status of the cloud service.
      * 
      */
     public Optional<String> status() {

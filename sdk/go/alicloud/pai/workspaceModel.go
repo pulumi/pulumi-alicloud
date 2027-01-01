@@ -123,6 +123,8 @@ type WorkspaceModel struct {
 	OrderNumber pulumi.IntPtrOutput `pulumi:"orderNumber"`
 	// The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
 	Origin pulumi.StringPtrOutput `pulumi:"origin"`
+	// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+	ParameterSize pulumi.IntOutput `pulumi:"parameterSize"`
 	// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
 	Task pulumi.StringPtrOutput `pulumi:"task"`
 	// The ID of the workspace.
@@ -184,6 +186,8 @@ type workspaceModelState struct {
 	OrderNumber *int `pulumi:"orderNumber"`
 	// The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
 	Origin *string `pulumi:"origin"`
+	// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+	ParameterSize *int `pulumi:"parameterSize"`
 	// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
 	Task *string `pulumi:"task"`
 	// The ID of the workspace.
@@ -213,6 +217,8 @@ type WorkspaceModelState struct {
 	OrderNumber pulumi.IntPtrInput
 	// The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
 	Origin pulumi.StringPtrInput
+	// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+	ParameterSize pulumi.IntPtrInput
 	// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
 	Task pulumi.StringPtrInput
 	// The ID of the workspace.
@@ -252,6 +258,8 @@ type workspaceModelArgs struct {
 	OrderNumber *int `pulumi:"orderNumber"`
 	// The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
 	Origin *string `pulumi:"origin"`
+	// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+	ParameterSize *int `pulumi:"parameterSize"`
 	// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
 	Task *string `pulumi:"task"`
 	// The ID of the workspace.
@@ -282,6 +290,8 @@ type WorkspaceModelArgs struct {
 	OrderNumber pulumi.IntPtrInput
 	// The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
 	Origin pulumi.StringPtrInput
+	// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+	ParameterSize pulumi.IntPtrInput
 	// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
 	Task pulumi.StringPtrInput
 	// The ID of the workspace.
@@ -425,6 +435,11 @@ func (o WorkspaceModelOutput) OrderNumber() pulumi.IntPtrOutput {
 // The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
 func (o WorkspaceModelOutput) Origin() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceModel) pulumi.StringPtrOutput { return v.Origin }).(pulumi.StringPtrOutput)
+}
+
+// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+func (o WorkspaceModelOutput) ParameterSize() pulumi.IntOutput {
+	return o.ApplyT(func(v *WorkspaceModel) pulumi.IntOutput { return v.ParameterSize }).(pulumi.IntOutput)
 }
 
 // The task of the model. Describes the specific problem that the model solves. Example: text-classification.

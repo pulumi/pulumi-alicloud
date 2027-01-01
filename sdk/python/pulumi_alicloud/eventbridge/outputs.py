@@ -636,7 +636,9 @@ class ConnectionNetworkParameters(dict):
                  vpc_id: Optional[_builtins.str] = None,
                  vswitche_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str network_type: The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
+        :param _builtins.str network_type: The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+               
+               > **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
         :param _builtins.str security_group_id: The ID of the security group.
         :param _builtins.str vpc_id: The ID of the VPC.
         :param _builtins.str vswitche_id: The ID of the VSwitch.
@@ -653,7 +655,9 @@ class ConnectionNetworkParameters(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
+        The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+
+        > **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
         """
         return pulumi.get(self, "network_type")
 
@@ -725,7 +729,7 @@ class EventSourceV2SourceHttpEventParameters(dict):
                - OPTIONS
                - TRACE
                - CONNECT
-        :param Sequence[_builtins.str] public_web_hook_urls: The public network request URL.
+        :param Sequence[_builtins.str] public_web_hook_urls: (List) The public network request URL.
         :param Sequence[_builtins.str] referers: Security domain name configuration. This parameter must be set only when SecurityConfig is set to referer. You can fill in the domain name.
         :param _builtins.str security_config: Select the type of security configuration. The optional range is as follows:
                - none: No configuration is required.
@@ -735,7 +739,7 @@ class EventSourceV2SourceHttpEventParameters(dict):
                - HTTP
                - HTTPS
                - HTTP&HTTPS
-        :param Sequence[_builtins.str] vpc_web_hook_urls: The intranet request URL.
+        :param Sequence[_builtins.str] vpc_web_hook_urls: (List) The intranet request URL.
         """
         if ips is not None:
             pulumi.set(__self__, "ips", ips)
@@ -781,7 +785,7 @@ class EventSourceV2SourceHttpEventParameters(dict):
     @pulumi.getter(name="publicWebHookUrls")
     def public_web_hook_urls(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The public network request URL.
+        (List) The public network request URL.
         """
         return pulumi.get(self, "public_web_hook_urls")
 
@@ -819,7 +823,7 @@ class EventSourceV2SourceHttpEventParameters(dict):
     @pulumi.getter(name="vpcWebHookUrls")
     def vpc_web_hook_urls(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The intranet request URL.
+        (List) The intranet request URL.
         """
         return pulumi.get(self, "vpc_web_hook_urls")
 
@@ -1649,7 +1653,8 @@ class RuleTarget(dict):
         :param Sequence['RuleTargetParamListArgs'] param_lists: The parameters that are configured for the event target. See `param_list` below.
         :param _builtins.str target_id: The ID of the custom event target.
         :param _builtins.str type: The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-               **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+               
+               > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
         :param 'RuleTargetDeadLetterQueueArgs' dead_letter_queue: The dead letter queue. Events that are not processed or exceed the number of retries will be written to the dead letter. Support message service MNS and message queue RocketMQ. See `dead_letter_queue` below.
         :param _builtins.str push_retry_strategy: The retry policy that is used to push the event. Valid values:
                - `BACKOFF_RETRY`: Backoff retry. The request can be retried up to three times. The interval between two consecutive retries is a random value between 10 and 20 seconds.
@@ -1693,7 +1698,8 @@ class RuleTarget(dict):
     def type(self) -> _builtins.str:
         """
         The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-        **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+
+        > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
         """
         return pulumi.get(self, "type")
 
@@ -1765,19 +1771,7 @@ class RuleTargetParamList(dict):
         :param _builtins.str template: The template of the event target parameter.
         :param _builtins.str value: The value of the event target parameter.
                
-               > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-               
-               ```
-               param_list {
-               resource_key = "IsBase64Encode"
-               form         = "CONSTANT"
-               value        = "false"
-               template     = ""
-               }
-               ```
-               
-               In order to fix the diff, from version 1.160.0, this resource has removed the param which `resource_key = "IsBase64Encode"` and `value = "false"`.
-               If you want to set `resource_key = "IsBase64Encode"`, please avoid to set `value = "false"`.
+               > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
         """
         pulumi.set(__self__, "form", form)
         pulumi.set(__self__, "resource_key", resource_key)
@@ -1816,19 +1810,7 @@ class RuleTargetParamList(dict):
         """
         The value of the event target parameter.
 
-        > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-
-        ```
-        param_list {
-        resource_key = "IsBase64Encode"
-        form         = "CONSTANT"
-        value        = "false"
-        template     = ""
-        }
-        ```
-
-        In order to fix the diff, from version 1.160.0, this resource has removed the param which `resource_key = "IsBase64Encode"` and `value = "false"`.
-        If you want to set `resource_key = "IsBase64Encode"`, please avoid to set `value = "false"`.
+        > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
         """
         return pulumi.get(self, "value")
 
@@ -1841,10 +1823,10 @@ class GetEventBusesBusResult(dict):
                  event_bus_name: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str create_time: The time of this bus was created.
-        :param _builtins.str description: The description of event bus.
-        :param _builtins.str event_bus_name: The name of event bus.
-        :param _builtins.str id: The ID of the Event Bus. Its value is same as Queue Name.
+        :param _builtins.str create_time: (String) The time of this bus was created.
+        :param _builtins.str description: (String) The description of event bus.
+        :param _builtins.str event_bus_name: (String) The name of event bus.
+        :param _builtins.str id: (String) The ID of the Event Bus. Its value is same as Queue Name.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1855,7 +1837,7 @@ class GetEventBusesBusResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time of this bus was created.
+        (String) The time of this bus was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1863,7 +1845,7 @@ class GetEventBusesBusResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of event bus.
+        (String) The description of event bus.
         """
         return pulumi.get(self, "description")
 
@@ -1871,7 +1853,7 @@ class GetEventBusesBusResult(dict):
     @pulumi.getter(name="eventBusName")
     def event_bus_name(self) -> _builtins.str:
         """
-        The name of event bus.
+        (String) The name of event bus.
         """
         return pulumi.get(self, "event_bus_name")
 
@@ -1879,7 +1861,7 @@ class GetEventBusesBusResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Event Bus. Its value is same as Queue Name.
+        (String) The ID of the Event Bus. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -1895,12 +1877,13 @@ class GetEventSourcesSourceResult(dict):
                  linked_external_source: _builtins.bool,
                  type: _builtins.str):
         """
-        :param _builtins.str description: The detail describe of event source.
-        :param _builtins.str event_source_name: The code name of event source.
-        :param Mapping[str, _builtins.str] external_source_config: The config of external data source.
-        :param _builtins.str external_source_type: The type of external data source.
-        :param _builtins.str id: The ID of the Event Source.
-        :param _builtins.bool linked_external_source: Whether to connect to an external data source.
+        :param _builtins.str description: (String) The detail describe of event source.
+        :param _builtins.str event_source_name: (String) The code name of event source.
+        :param Mapping[str, _builtins.str] external_source_config: (Map) The config of external data source.
+        :param _builtins.str external_source_type: (String) The type of external data source.
+        :param _builtins.str id: (String) The ID of the Event Source.
+        :param _builtins.bool linked_external_source: (Bool) Whether to connect to an external data source.
+        :param _builtins.str type: (String) The type of the event source.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "event_source_name", event_source_name)
@@ -1914,7 +1897,7 @@ class GetEventSourcesSourceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The detail describe of event source.
+        (String) The detail describe of event source.
         """
         return pulumi.get(self, "description")
 
@@ -1922,7 +1905,7 @@ class GetEventSourcesSourceResult(dict):
     @pulumi.getter(name="eventSourceName")
     def event_source_name(self) -> _builtins.str:
         """
-        The code name of event source.
+        (String) The code name of event source.
         """
         return pulumi.get(self, "event_source_name")
 
@@ -1930,7 +1913,7 @@ class GetEventSourcesSourceResult(dict):
     @pulumi.getter(name="externalSourceConfig")
     def external_source_config(self) -> Mapping[str, _builtins.str]:
         """
-        The config of external data source.
+        (Map) The config of external data source.
         """
         return pulumi.get(self, "external_source_config")
 
@@ -1938,7 +1921,7 @@ class GetEventSourcesSourceResult(dict):
     @pulumi.getter(name="externalSourceType")
     def external_source_type(self) -> _builtins.str:
         """
-        The type of external data source.
+        (String) The type of external data source.
         """
         return pulumi.get(self, "external_source_type")
 
@@ -1946,7 +1929,7 @@ class GetEventSourcesSourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Event Source.
+        (String) The ID of the Event Source.
         """
         return pulumi.get(self, "id")
 
@@ -1954,13 +1937,16 @@ class GetEventSourcesSourceResult(dict):
     @pulumi.getter(name="linkedExternalSource")
     def linked_external_source(self) -> _builtins.bool:
         """
-        Whether to connect to an external data source.
+        (Bool) Whether to connect to an external data source.
         """
         return pulumi.get(self, "linked_external_source")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        (String) The type of the event source.
+        """
         return pulumi.get(self, "type")
 
 
@@ -1975,12 +1961,12 @@ class GetRulesRuleResult(dict):
                  status: _builtins.str,
                  targets: Sequence['outputs.GetRulesRuleTargetResult']):
         """
-        :param _builtins.str description: The description of rule.
+        :param _builtins.str description: (String) The description of rule.
         :param _builtins.str event_bus_name: The name of event bus.
-        :param _builtins.str filter_pattern: The pattern to match interested events.
-        :param _builtins.str id: The ID of the Rule.
-        :param _builtins.str rule_name: The name of rule.
-        :param _builtins.str status: Rule status, either Enable or Disable.
+        :param _builtins.str filter_pattern: (String) The pattern to match interested events.
+        :param _builtins.str id: (String) The ID of the Rule.
+        :param _builtins.str rule_name: (String) The name of rule.
+        :param _builtins.str status: Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
         :param Sequence['GetRulesRuleTargetArgs'] targets: The target for rule.
         """
         pulumi.set(__self__, "description", description)
@@ -1995,7 +1981,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of rule.
+        (String) The description of rule.
         """
         return pulumi.get(self, "description")
 
@@ -2011,7 +1997,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="filterPattern")
     def filter_pattern(self) -> _builtins.str:
         """
-        The pattern to match interested events.
+        (String) The pattern to match interested events.
         """
         return pulumi.get(self, "filter_pattern")
 
@@ -2019,7 +2005,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Rule.
+        (String) The ID of the Rule.
         """
         return pulumi.get(self, "id")
 
@@ -2027,7 +2013,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> _builtins.str:
         """
-        The name of rule.
+        (String) The name of rule.
         """
         return pulumi.get(self, "rule_name")
 
@@ -2035,7 +2021,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Rule status, either Enable or Disable.
+        Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
         """
         return pulumi.get(self, "status")
 
@@ -2055,9 +2041,9 @@ class GetRulesRuleTargetResult(dict):
                  target_id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str endpoint: The endpoint.
-        :param _builtins.str target_id: The id of target.
-        :param _builtins.str type: The type of target.
+        :param _builtins.str endpoint: (String) The endpoint.
+        :param _builtins.str target_id: (String) The id of target.
+        :param _builtins.str type: (String) The type of target.
         """
         pulumi.set(__self__, "endpoint", endpoint)
         pulumi.set(__self__, "target_id", target_id)
@@ -2067,7 +2053,7 @@ class GetRulesRuleTargetResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The endpoint.
+        (String) The endpoint.
         """
         return pulumi.get(self, "endpoint")
 
@@ -2075,7 +2061,7 @@ class GetRulesRuleTargetResult(dict):
     @pulumi.getter(name="targetId")
     def target_id(self) -> _builtins.str:
         """
-        The id of target.
+        (String) The id of target.
         """
         return pulumi.get(self, "target_id")
 
@@ -2083,7 +2069,7 @@ class GetRulesRuleTargetResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of target.
+        (String) The type of target.
         """
         return pulumi.get(self, "type")
 

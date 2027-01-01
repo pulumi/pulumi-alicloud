@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAddressPoolsPoolResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string AddressPoolId;
         /// <summary>
-        /// The name of the address pool.
+        /// (String) The name of the address pool.
         /// </summary>
         public readonly string AddressPoolName;
         /// <summary>
-        /// The address lists of the Address Pool.
+        /// (String) The address that you want to add to the address pool.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAddressPoolsPoolAddressResult> Addresses;
         /// <summary>
-        /// The time when the address pool was created.
+        /// (String) The time when the address pool was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The timestamp that indicates when the address pool was created.
+        /// (String) The timestamp that indicates when the address pool was created.
         /// </summary>
         public readonly string CreateTimestamp;
         /// <summary>
-        /// The ID of the Address Pool.
+        /// (String) The ID of the Address Pool.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,27 +42,27 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The load balancing policy of the address pool.
+        /// (String) The load balancing policy of the address pool.
         /// </summary>
         public readonly string LbaStrategy;
         /// <summary>
-        /// The ID of the health check task.
+        /// (String) The ID of the health check task.
         /// </summary>
         public readonly string MonitorConfigId;
         /// <summary>
-        /// Indicates whether health checks are configured.
+        /// (String) Indicates whether health checks are configured.
         /// </summary>
         public readonly string MonitorStatus;
         /// <summary>
-        /// The type of the address pool.
+        /// (String) The type of the address pool.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The time when the address pool was updated.
+        /// (String) The time when the address pool was updated.
         /// </summary>
         public readonly string UpdateTime;
         /// <summary>
-        /// The timestamp that indicates when the address pool was updated.
+        /// (String) The timestamp that indicates when the address pool was updated.
         /// </summary>
         public readonly string UpdateTimestamp;
 

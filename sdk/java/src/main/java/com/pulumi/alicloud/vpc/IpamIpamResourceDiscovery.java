@@ -83,14 +83,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/ipamIpamResourceDiscovery:IpamIpamResourceDiscovery")
 public class IpamIpamResourceDiscovery extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the resource discovery was created.
+     * (String) The time when the resource discovery was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the resource discovery was created.
+     * @return (String) The time when the resource discovery was created.
      * 
      */
     public Output<String> createTime() {
@@ -139,14 +139,14 @@ public class IpamIpamResourceDiscovery extends com.pulumi.resources.CustomResour
         return this.operatingRegionLists;
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
@@ -167,14 +167,14 @@ public class IpamIpamResourceDiscovery extends com.pulumi.resources.CustomResour
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource discovery instance. Value:
+     * (String) The status of the resource discovery instance. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource discovery instance. Value:
+     * @return (String) The status of the resource discovery instance. Value:
      * 
      */
     public Output<String> status() {

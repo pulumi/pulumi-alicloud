@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class IpamIpamResourceDiscovery : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the resource discovery was created.
+        /// (String) The time when the resource discovery was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<string>> OperatingRegionLists { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource discovery instance. Value:
+        /// (String) The status of the resource discovery instance. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class IpamIpamResourceDiscoveryState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the resource discovery was created.
+        /// (String) The time when the resource discovery was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource discovery instance. Value:
+        /// (String) The status of the resource discovery instance. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

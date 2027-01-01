@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTuple {
     /**
-     * @return The ID of the destination server group to which requests are forwarded.
+     * @return (String) The ID of the destination server group to which requests are forwarded.
      * 
      */
     private String serverGroupId;
 
     private GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTuple() {}
     /**
-     * @return The ID of the destination server group to which requests are forwarded.
+     * @return (String) The ID of the destination server group to which requests are forwarded.
      * 
      */
     public String serverGroupId() {

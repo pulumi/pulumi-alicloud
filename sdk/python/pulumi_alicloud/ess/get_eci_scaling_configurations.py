@@ -54,7 +54,7 @@ class GetEciScalingConfigurationsResult:
     @pulumi.getter
     def configurations(self) -> Sequence['outputs.GetEciScalingConfigurationsConfigurationResult']:
         """
-        A list of ECI scaling configurations. Each element contains the following attributes:
+        A list of ECI scaling configurations.
         """
         return pulumi.get(self, "configurations")
 
@@ -70,7 +70,7 @@ class GetEciScalingConfigurationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling configuration IDs.
+        (List) A list of scaling configuration IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetEciScalingConfigurationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling configuration names.
+        (List) A list of scaling configuration names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetEciScalingConfigurationsResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> Optional[_builtins.str]:
         """
-        ID of the scaling group.
+        (String) ID of the scaling group.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -124,7 +124,7 @@ def get_eci_scaling_configurations(ids: Optional[Sequence[_builtins.str]] = None
     """
     This data source provides available ECI scaling configuration resources.
 
-    > **NOTE:** Available since v1.294.0
+    > **NOTE:** Available since v1.294.0.
 
     ## Example Usage
 
@@ -212,7 +212,7 @@ def get_eci_scaling_configurations_output(ids: pulumi.Input[Optional[Sequence[pu
     """
     This data source provides available ECI scaling configuration resources.
 
-    > **NOTE:** Available since v1.294.0
+    > **NOTE:** Available since v1.294.0.
 
     ## Example Usage
 

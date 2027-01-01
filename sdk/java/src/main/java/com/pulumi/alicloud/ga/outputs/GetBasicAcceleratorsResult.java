@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
 public final class GetBasicAcceleratorsResult {
     private @Nullable String acceleratorId;
     /**
-     * @return A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Accelerators.
      * 
      */
     private List<GetBasicAcceleratorsAccelerator> accelerators;
     /**
-     * @return The bandwidth billing method.
+     * @return (String) The bandwidth billing method.
      * 
      */
     private @Nullable String bandwidthBillingType;
@@ -34,7 +34,7 @@ public final class GetBasicAcceleratorsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Global Accelerator Basic Accelerator names.
+     * @return (List) A list of Global Accelerator Basic Accelerator names.
      * 
      */
     private List<String> names;
@@ -42,7 +42,7 @@ public final class GetBasicAcceleratorsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The status of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The status of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private @Nullable String status;
@@ -52,14 +52,14 @@ public final class GetBasicAcceleratorsResult {
         return Optional.ofNullable(this.acceleratorId);
     }
     /**
-     * @return A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Accelerators.
      * 
      */
     public List<GetBasicAcceleratorsAccelerator> accelerators() {
         return this.accelerators;
     }
     /**
-     * @return The bandwidth billing method.
+     * @return (String) The bandwidth billing method.
      * 
      */
     public Optional<String> bandwidthBillingType() {
@@ -79,7 +79,7 @@ public final class GetBasicAcceleratorsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Global Accelerator Basic Accelerator names.
+     * @return (List) A list of Global Accelerator Basic Accelerator names.
      * 
      */
     public List<String> names() {
@@ -95,7 +95,7 @@ public final class GetBasicAcceleratorsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The status of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The status of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public Optional<String> status() {

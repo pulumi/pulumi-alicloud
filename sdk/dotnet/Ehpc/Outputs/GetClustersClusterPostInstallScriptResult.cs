@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ehpc.Outputs
     public sealed class GetClustersClusterPostInstallScriptResult
     {
         /// <summary>
-        /// The parameters of the script.
+        /// (String) The parameters of the script.
         /// </summary>
         public readonly string Args;
         /// <summary>
-        /// The download path of the script.
+        /// (String) The download path of the script.
         /// </summary>
         public readonly string Url;
 

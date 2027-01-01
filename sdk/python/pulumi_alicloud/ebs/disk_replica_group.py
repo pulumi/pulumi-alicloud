@@ -43,36 +43,18 @@ class DiskReplicaGroupArgs:
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
         :param pulumi.Input[_builtins.str] description: The description of the consistent replication group.
         :param pulumi.Input[_builtins.str] disk_replica_group_name: Consistent replication group name.
-        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: false.
-        :param pulumi.Input[_builtins.str] group_name: . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: `false`.
+        :param pulumi.Input[_builtins.str] group_name: . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pair_ids: List of replication pair IDs contained in a consistent replication group.
         :param pulumi.Input[_builtins.str] resource_group_id: resource group ID of enterprise
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] status: The status of the consistent replication group. Possible values:
-               - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-               - creating: creating.
-               - created: created.
-               - create_failed: creation failed.
-               - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-               - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-               - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-               - stopping: stopping.
-               - stopped: stopped.
-               - stop_failed: Stop failed.
-               - Failover: failover.
-               - Failed: failover completed.
-               - failover_failed: failover failed.
-               - Reprotection: In reverse copy operation.
-               - reprotect_failed: reverse replication failed.
-               - deleting: deleting.
-               - delete_failed: delete failed.
-               - deleted: deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -183,7 +165,7 @@ class DiskReplicaGroupArgs:
     @pulumi.getter(name="enableRtc")
     def enable_rtc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable replication time control. Default value: false.
+        Whether to enable replication time control. Default value: `false`.
         """
         return pulumi.get(self, "enable_rtc")
 
@@ -196,7 +178,7 @@ class DiskReplicaGroupArgs:
     @_utilities.deprecated("""Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.""")
     def group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         """
         return pulumi.get(self, "group_name")
 
@@ -212,7 +194,7 @@ class DiskReplicaGroupArgs:
         - true: Start data synchronization immediately.
         - false: Data Synchronization starts after the RPO time period.
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "one_shot")
 
@@ -248,7 +230,7 @@ class DiskReplicaGroupArgs:
     @pulumi.getter(name="reverseReplicate")
     def reverse_replicate(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         """
         return pulumi.get(self, "reverse_replicate")
 
@@ -273,24 +255,6 @@ class DiskReplicaGroupArgs:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the consistent replication group. Possible values:
-        - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-        - creating: creating.
-        - created: created.
-        - create_failed: creation failed.
-        - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-        - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-        - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-        - stopping: stopping.
-        - stopped: stopped.
-        - stop_failed: Stop failed.
-        - Failover: failover.
-        - Failed: failover completed.
-        - failover_failed: failover failed.
-        - Reprotection: In reverse copy operation.
-        - reprotect_failed: reverse replication failed.
-        - deleting: deleting.
-        - delete_failed: delete failed.
-        - deleted: deleted.
         """
         return pulumi.get(self, "status")
 
@@ -338,38 +302,20 @@ class _DiskReplicaGroupState:
         :param pulumi.Input[_builtins.str] destination_region_id: The ID of the region to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] disk_replica_group_name: Consistent replication group name.
-        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: false.
-        :param pulumi.Input[_builtins.str] group_name: . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: `false`.
+        :param pulumi.Input[_builtins.str] group_name: . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pair_ids: List of replication pair IDs contained in a consistent replication group.
         :param pulumi.Input[_builtins.str] resource_group_id: resource group ID of enterprise
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] source_region_id: The ID of the region to which the production site belongs.
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
         :param pulumi.Input[_builtins.str] status: The status of the consistent replication group. Possible values:
-               - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-               - creating: creating.
-               - created: created.
-               - create_failed: creation failed.
-               - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-               - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-               - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-               - stopping: stopping.
-               - stopped: stopped.
-               - stop_failed: Stop failed.
-               - Failover: failover.
-               - Failed: failover completed.
-               - failover_failed: failover failed.
-               - Reprotection: In reverse copy operation.
-               - reprotect_failed: reverse replication failed.
-               - deleting: deleting.
-               - delete_failed: delete failed.
-               - deleted: deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -460,7 +406,7 @@ class _DiskReplicaGroupState:
     @pulumi.getter(name="enableRtc")
     def enable_rtc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable replication time control. Default value: false.
+        Whether to enable replication time control. Default value: `false`.
         """
         return pulumi.get(self, "enable_rtc")
 
@@ -473,7 +419,7 @@ class _DiskReplicaGroupState:
     @_utilities.deprecated("""Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.""")
     def group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         """
         return pulumi.get(self, "group_name")
 
@@ -489,7 +435,7 @@ class _DiskReplicaGroupState:
         - true: Start data synchronization immediately.
         - false: Data Synchronization starts after the RPO time period.
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "one_shot")
 
@@ -525,7 +471,7 @@ class _DiskReplicaGroupState:
     @pulumi.getter(name="reverseReplicate")
     def reverse_replicate(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         """
         return pulumi.get(self, "reverse_replicate")
 
@@ -574,24 +520,6 @@ class _DiskReplicaGroupState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the consistent replication group. Possible values:
-        - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-        - creating: creating.
-        - created: created.
-        - create_failed: creation failed.
-        - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-        - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-        - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-        - stopping: stopping.
-        - stopped: stopped.
-        - stop_failed: Stop failed.
-        - Failover: failover.
-        - Failed: failover completed.
-        - failover_failed: failover failed.
-        - Reprotection: In reverse copy operation.
-        - reprotect_failed: reverse replication failed.
-        - deleting: deleting.
-        - delete_failed: delete failed.
-        - deleted: deleted.
         """
         return pulumi.get(self, "status")
 
@@ -686,38 +614,20 @@ class DiskReplicaGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_region_id: The ID of the region to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] disk_replica_group_name: Consistent replication group name.
-        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: false.
-        :param pulumi.Input[_builtins.str] group_name: . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: `false`.
+        :param pulumi.Input[_builtins.str] group_name: . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pair_ids: List of replication pair IDs contained in a consistent replication group.
         :param pulumi.Input[_builtins.str] resource_group_id: resource group ID of enterprise
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] source_region_id: The ID of the region to which the production site belongs.
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
         :param pulumi.Input[_builtins.str] status: The status of the consistent replication group. Possible values:
-               - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-               - creating: creating.
-               - created: created.
-               - create_failed: creation failed.
-               - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-               - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-               - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-               - stopping: stopping.
-               - stopped: stopped.
-               - stop_failed: Stop failed.
-               - Failover: failover.
-               - Failed: failover completed.
-               - failover_failed: failover failed.
-               - Reprotection: In reverse copy operation.
-               - reprotect_failed: reverse replication failed.
-               - deleting: deleting.
-               - delete_failed: delete failed.
-               - deleted: deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -870,38 +780,20 @@ class DiskReplicaGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_region_id: The ID of the region to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] disk_replica_group_name: Consistent replication group name.
-        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: false.
-        :param pulumi.Input[_builtins.str] group_name: . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        :param pulumi.Input[_builtins.bool] enable_rtc: Whether to enable replication time control. Default value: `false`.
+        :param pulumi.Input[_builtins.str] group_name: . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pair_ids: List of replication pair IDs contained in a consistent replication group.
         :param pulumi.Input[_builtins.str] resource_group_id: resource group ID of enterprise
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] source_region_id: The ID of the region to which the production site belongs.
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
         :param pulumi.Input[_builtins.str] status: The status of the consistent replication group. Possible values:
-               - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-               - creating: creating.
-               - created: created.
-               - create_failed: creation failed.
-               - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-               - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-               - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-               - stopping: stopping.
-               - stopped: stopped.
-               - stop_failed: Stop failed.
-               - Failover: failover.
-               - Failed: failover completed.
-               - failover_failed: failover failed.
-               - Reprotection: In reverse copy operation.
-               - reprotect_failed: reverse replication failed.
-               - deleting: deleting.
-               - delete_failed: delete failed.
-               - deleted: deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -999,7 +891,7 @@ class DiskReplicaGroup(pulumi.CustomResource):
     @pulumi.getter(name="enableRtc")
     def enable_rtc(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to enable replication time control. Default value: false.
+        Whether to enable replication time control. Default value: `false`.
         """
         return pulumi.get(self, "enable_rtc")
 
@@ -1008,7 +900,7 @@ class DiskReplicaGroup(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.""")
     def group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        . Field `group_name` has been deprecated from provider version 1.245.0. New field `disk_replica_group_name` instead.
         """
         return pulumi.get(self, "group_name")
 
@@ -1020,7 +912,7 @@ class DiskReplicaGroup(pulumi.CustomResource):
         - true: Start data synchronization immediately.
         - false: Data Synchronization starts after the RPO time period.
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "one_shot")
 
@@ -1044,7 +936,7 @@ class DiskReplicaGroup(pulumi.CustomResource):
     @pulumi.getter(name="reverseReplicate")
     def reverse_replicate(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         """
         return pulumi.get(self, "reverse_replicate")
 
@@ -1077,24 +969,6 @@ class DiskReplicaGroup(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the consistent replication group. Possible values:
-        - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-        - creating: creating.
-        - created: created.
-        - create_failed: creation failed.
-        - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-        - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-        - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-        - stopping: stopping.
-        - stopped: stopped.
-        - stop_failed: Stop failed.
-        - Failover: failover.
-        - Failed: failover completed.
-        - failover_failed: failover failed.
-        - Reprotection: In reverse copy operation.
-        - reprotect_failed: reverse replication failed.
-        - deleting: deleting.
-        - delete_failed: delete failed.
-        - deleted: deleted.
         """
         return pulumi.get(self, "status")
 

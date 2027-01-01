@@ -59,7 +59,7 @@ class GetSystemPolicysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of System Policy IDs.
+        (List) A list of System Policy IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetSystemPolicysResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of System Policys.
+        (List) A list of name of System Policys.
         """
         return pulumi.get(self, "names")
 
@@ -85,7 +85,7 @@ class GetSystemPolicysResult:
     @pulumi.getter
     def policys(self) -> Sequence['outputs.GetSystemPolicysPolicyResult']:
         """
-        A list of System Policy Entries. Each element contains the following attributes:
+        A list of System Policy Entries.
         """
         return pulumi.get(self, "policys")
 

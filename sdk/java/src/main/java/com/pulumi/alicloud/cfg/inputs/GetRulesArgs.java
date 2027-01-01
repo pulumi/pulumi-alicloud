@@ -19,7 +19,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetRulesArgs Empty = new GetRulesArgs();
 
     /**
-     * Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+     * Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
      * 
      * @deprecated Field &#39;config_rule_state&#39; has been deprecated from provider version 1.124.1. New field &#39;status&#39; instead.
      * 
@@ -29,7 +29,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     private @Nullable Output<String> configRuleState;
 
     /**
-     * @return Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+     * @return Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
      * 
      * @deprecated Field &#39;config_rule_state&#39; has been deprecated from provider version 1.124.1. New field &#39;status&#39; instead.
      * 
@@ -176,7 +176,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param configRuleState Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+         * @param configRuleState Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param configRuleState Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+         * @param configRuleState Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
          * 
          * @return builder
          * 

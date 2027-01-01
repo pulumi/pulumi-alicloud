@@ -11,11 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+// > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
 //
 // This data source provides a list Container Registry repositories on Alibaba Cloud.
 //
-// > **NOTE:** Available in v1.35.0+
+// > **NOTE:** Available since v1.35.0.
 //
 // ## Example Usage
 //
@@ -72,15 +72,15 @@ type GetReposResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Container Registry Repositories. Its element is set to `names`.
+	// (List) A list of matched Container Registry Repositories. Its element is set to `names`.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of repository names.
+	// (List) A list of repository names.
 	Names []string `pulumi:"names"`
-	// Name of container registry namespace where repo is located.
+	// (String) Name of container registry namespace where repo is located.
 	Namespace  *string `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of matched Container Registry Namespaces. Each element contains the following attributes:
+	// A list of matched Container Registry Namespaces.
 	Repos []GetReposRepo `pulumi:"repos"`
 }
 
@@ -129,7 +129,7 @@ func (o GetReposResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Container Registry Repositories. Its element is set to `names`.
+// (List) A list of matched Container Registry Repositories. Its element is set to `names`.
 func (o GetReposResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetReposResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -138,12 +138,12 @@ func (o GetReposResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetReposResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of repository names.
+// (List) A list of repository names.
 func (o GetReposResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetReposResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// Name of container registry namespace where repo is located.
+// (String) Name of container registry namespace where repo is located.
 func (o GetReposResultOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetReposResult) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }
@@ -152,7 +152,7 @@ func (o GetReposResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetReposResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of matched Container Registry Namespaces. Each element contains the following attributes:
+// A list of matched Container Registry Namespaces.
 func (o GetReposResultOutput) Repos() GetReposRepoArrayOutput {
 	return o.ApplyT(func(v GetReposResult) []GetReposRepo { return v.Repos }).(GetReposRepoArrayOutput)
 }

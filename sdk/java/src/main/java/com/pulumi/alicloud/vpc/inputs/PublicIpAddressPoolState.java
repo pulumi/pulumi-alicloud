@@ -20,14 +20,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     public static final PublicIpAddressPoolState Empty = new PublicIpAddressPoolState();
 
     /**
-     * The name of the VPC Public IP address pool.
+     * The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      * 
      */
     @Import(name="bizType")
     private @Nullable Output<String> bizType;
 
     /**
-     * @return The name of the VPC Public IP address pool.
+     * @return The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      * 
      */
     public Optional<Output<String>> bizType() {
@@ -35,14 +35,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -65,14 +65,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Whether there is a free IP address.
+     * (Bool) Whether there is a free IP address.
      * 
      */
     @Import(name="ipAddressRemaining")
     private @Nullable Output<Boolean> ipAddressRemaining;
 
     /**
-     * @return Whether there is a free IP address.
+     * @return (Bool) Whether there is a free IP address.
      * 
      */
     public Optional<Output<Boolean>> ipAddressRemaining() {
@@ -95,14 +95,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The resource ID in terraform of VPC Public Ip Address Pool.
+     * (String) The resource ID in terraform of VPC Public Ip Address Pool.
      * 
      */
     @Import(name="publicIpAddressPoolId")
     private @Nullable Output<String> publicIpAddressPoolId;
 
     /**
-     * @return The resource ID in terraform of VPC Public Ip Address Pool.
+     * @return (String) The resource ID in terraform of VPC Public Ip Address Pool.
      * 
      */
     public Optional<Output<String>> publicIpAddressPoolId() {
@@ -159,14 +159,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the VPC Public IP address pool.
+     * (String) The status of the VPC Public IP address pool.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the VPC Public IP address pool.
+     * @return (String) The status of the VPC Public IP address pool.
      * 
      */
     public Optional<Output<String>> status() {
@@ -189,14 +189,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The total number of public IP address pools.
+     * (Int) The total number of public IP address pools.
      * 
      */
     @Import(name="totalIpNum")
     private @Nullable Output<Integer> totalIpNum;
 
     /**
-     * @return The total number of public IP address pools.
+     * @return (Int) The total number of public IP address pools.
      * 
      */
     public Optional<Output<Integer>> totalIpNum() {
@@ -204,14 +204,14 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The number of used IP addresses in the public IP address pool.
+     * (Int) The number of used IP addresses in the public IP address pool.
      * 
      */
     @Import(name="usedIpNum")
     private @Nullable Output<Integer> usedIpNum;
 
     /**
-     * @return The number of used IP addresses in the public IP address pool.
+     * @return (Int) The number of used IP addresses in the public IP address pool.
      * 
      */
     public Optional<Output<Integer>> usedIpNum() {
@@ -255,7 +255,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param bizType The name of the VPC Public IP address pool.
+         * @param bizType The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param bizType The name of the VPC Public IP address pool.
+         * @param bizType The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipAddressRemaining Whether there is a free IP address.
+         * @param ipAddressRemaining (Bool) Whether there is a free IP address.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipAddressRemaining Whether there is a free IP address.
+         * @param ipAddressRemaining (Bool) Whether there is a free IP address.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param publicIpAddressPoolId The resource ID in terraform of VPC Public Ip Address Pool.
+         * @param publicIpAddressPoolId (String) The resource ID in terraform of VPC Public Ip Address Pool.
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param publicIpAddressPoolId The resource ID in terraform of VPC Public Ip Address Pool.
+         * @param publicIpAddressPoolId (String) The resource ID in terraform of VPC Public Ip Address Pool.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the VPC Public IP address pool.
+         * @param status (String) The status of the VPC Public IP address pool.
          * 
          * @return builder
          * 
@@ -471,7 +471,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the VPC Public IP address pool.
+         * @param status (String) The status of the VPC Public IP address pool.
          * 
          * @return builder
          * 
@@ -502,7 +502,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param totalIpNum The total number of public IP address pools.
+         * @param totalIpNum (Int) The total number of public IP address pools.
          * 
          * @return builder
          * 
@@ -513,7 +513,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param totalIpNum The total number of public IP address pools.
+         * @param totalIpNum (Int) The total number of public IP address pools.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param usedIpNum The number of used IP addresses in the public IP address pool.
+         * @param usedIpNum (Int) The number of used IP addresses in the public IP address pool.
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class PublicIpAddressPoolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param usedIpNum The number of used IP addresses in the public IP address pool.
+         * @param usedIpNum (Int) The number of used IP addresses in the public IP address pool.
          * 
          * @return builder
          * 

@@ -24,20 +24,24 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     public static final LoadBalancerArgs Empty = new LoadBalancerArgs();
 
     /**
-     * The protocol version. Valid values:
+     * The protocol version. Default value: `Ipv4`. Valid values:
      * 
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     * 
+     * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The protocol version. Valid values:
+     * @return The protocol version. Default value: `Ipv4`. Valid values:
      * 
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     * 
+     * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -198,14 +202,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      * 
      */
     @Import(name="loadBalancerType")
     private @Nullable Output<String> loadBalancerType;
 
     /**
-     * @return The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * @return The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      * 
      */
     public Optional<Output<String>> loadBalancerType() {
@@ -262,14 +266,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -397,10 +401,12 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressIpVersion The protocol version. Valid values:
+         * @param addressIpVersion The protocol version. Default value: `Ipv4`. Valid values:
          * 
-         * - **ipv4:** IPv4. This is the default value.
-         * - **DualStack:** dual stack.
+         * - `Ipv4`: IPv4.
+         * - `DualStack`: dual stack.
+         * 
+         * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
          * 
          * @return builder
          * 
@@ -411,10 +417,12 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressIpVersion The protocol version. Valid values:
+         * @param addressIpVersion The protocol version. Default value: `Ipv4`. Valid values:
          * 
-         * - **ipv4:** IPv4. This is the default value.
-         * - **DualStack:** dual stack.
+         * - `Ipv4`: IPv4.
+         * - `DualStack`: dual stack.
+         * 
+         * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
          * 
          * @return builder
          * 
@@ -631,7 +639,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
          * 
          * @return builder
          * 
@@ -642,7 +650,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
          * 
          * @return builder
          * 
@@ -719,7 +727,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -730,7 +738,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 

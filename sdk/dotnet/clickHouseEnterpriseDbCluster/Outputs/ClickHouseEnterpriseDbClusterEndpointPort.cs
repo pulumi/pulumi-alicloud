@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Outputs
     public sealed class ClickHouseEnterpriseDbClusterEndpointPort
     {
         /// <summary>
-        /// The access port.
+        /// (Int) The access port.
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// The protocol type.
+        /// (String) The protocol type.
         /// </summary>
         public readonly string? Protocol;
 

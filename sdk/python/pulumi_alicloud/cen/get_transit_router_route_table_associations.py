@@ -60,7 +60,7 @@ class GetTransitRouterRouteTableAssociationsResult:
     @pulumi.getter
     def associations(self) -> Sequence['outputs.GetTransitRouterRouteTableAssociationsAssociationResult']:
         """
-        A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+        (List) A list of CEN Transit Router Route Table Associations. See `associations` below.
         """
         return pulumi.get(self, "associations")
 
@@ -76,7 +76,7 @@ class GetTransitRouterRouteTableAssociationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Transit Router Route Table Association IDs.
+        (List) A list of transit router attachment IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -89,7 +89,7 @@ class GetTransitRouterRouteTableAssociationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the route table.
+        (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
         """
         return pulumi.get(self, "status")
 
@@ -97,7 +97,7 @@ class GetTransitRouterRouteTableAssociationsResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> Optional[_builtins.str]:
         """
-        ID of the transit router attachment.
+        (String) ID of the transit router attachment.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -115,7 +115,7 @@ class GetTransitRouterRouteTableAssociationsResult:
     @pulumi.getter(name="transitRouterRouteTableId")
     def transit_router_route_table_id(self) -> Optional[_builtins.str]:
         """
-        ID of the transit router route table.
+        (String) ID of the transit router route table.
         """
         return pulumi.get(self, "transit_router_route_table_id")
 
@@ -146,31 +146,21 @@ def get_transit_router_route_table_associations(ids: Optional[Sequence[_builtins
                                                 transit_router_route_table_id: Optional[_builtins.str] = None,
                                                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTransitRouterRouteTableAssociationsResult:
     """
-    This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+    This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
 
-    > **NOTE:** Available in 1.126.0+
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    default = alicloud.cen.get_transit_router_route_table_associations(transit_router_route_table_id="rtb-id1")
-    pulumi.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default.associations[0].resource_type)
-    ```
+    > **NOTE:** Available since v1.126.0+
 
 
-    :param Sequence[_builtins.str] ids: A list of CEN Transit Router Route Table Association IDs.
+    :param Sequence[_builtins.str] ids: A list of transit router attachment IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the route table, including `Active`, `Associating`, `Dissociating`.
+    :param _builtins.str status: The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
     :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
     :param _builtins.str transit_router_attachment_resource_id: The ID of the next hop.
     :param _builtins.str transit_router_attachment_resource_type: The type of next hop. Valid values:
            * `VPC`: virtual private cloud (VPC)
            * `VBR`: virtual border router (VBR)
            * `TR`: transit router
-           * `VPN`: VPN attachment
+           * `VPN`: VPN connection
     :param _builtins.str transit_router_route_table_id: The ID of the route table of the Enterprise Edition transit router.
     """
     __args__ = dict()
@@ -203,31 +193,21 @@ def get_transit_router_route_table_associations_output(ids: pulumi.Input[Optiona
                                                        transit_router_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterRouteTableAssociationsResult]:
     """
-    This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+    This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
 
-    > **NOTE:** Available in 1.126.0+
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    default = alicloud.cen.get_transit_router_route_table_associations(transit_router_route_table_id="rtb-id1")
-    pulumi.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default.associations[0].resource_type)
-    ```
+    > **NOTE:** Available since v1.126.0+
 
 
-    :param Sequence[_builtins.str] ids: A list of CEN Transit Router Route Table Association IDs.
+    :param Sequence[_builtins.str] ids: A list of transit router attachment IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the route table, including `Active`, `Associating`, `Dissociating`.
+    :param _builtins.str status: The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
     :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
     :param _builtins.str transit_router_attachment_resource_id: The ID of the next hop.
     :param _builtins.str transit_router_attachment_resource_type: The type of next hop. Valid values:
            * `VPC`: virtual private cloud (VPC)
            * `VBR`: virtual border router (VBR)
            * `TR`: transit router
-           * `VPN`: VPN attachment
+           * `VPN`: VPN connection
     :param _builtins.str transit_router_route_table_id: The ID of the route table of the Enterprise Edition transit router.
     """
     __args__ = dict()

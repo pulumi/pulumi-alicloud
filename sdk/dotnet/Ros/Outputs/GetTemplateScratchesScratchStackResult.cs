@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetTemplateScratchesScratchStackResult
     {
         /// <summary>
-        /// The ID of the Resource stack.
+        /// (String) The ID of the Resource stack.
         /// </summary>
         public readonly string StackId;
 

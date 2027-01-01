@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class ManagedKubernetesRrsaMetadataArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the RRSA feature has been enabled.
+        /// (Bool) Whether the RRSA feature has been enabled.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// The arn of OIDC provider that was registered in RAM.
+        /// (String) The arn of OIDC provider that was registered in RAM.
         /// </summary>
         [Input("ramOidcProviderArn")]
         public Input<string>? RamOidcProviderArn { get; set; }
 
         /// <summary>
-        /// The name of OIDC Provider that was registered in RAM.
+        /// (String) The name of OIDC Provider that was registered in RAM.
         /// </summary>
         [Input("ramOidcProviderName")]
         public Input<string>? RamOidcProviderName { get; set; }
 
         /// <summary>
-        /// The issuer URL of RRSA OIDC Token.
+        /// (String) The issuer URL of RRSA OIDC Token.
         /// </summary>
         [Input("rrsaOidcIssuerUrl")]
         public Input<string>? RrsaOidcIssuerUrl { get; set; }

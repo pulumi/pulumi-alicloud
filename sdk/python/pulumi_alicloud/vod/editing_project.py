@@ -119,7 +119,7 @@ class _EditingProjectState:
         :param pulumi.Input[_builtins.str] cover_url: The thumbnail URL of the online editing project. If you do not specify this parameter and the video track in the timeline has mezzanine files, the thumbnail of the first mezzanine file in the timeline is used.
         :param pulumi.Input[_builtins.str] division: The region where you want to create the online editing project.
         :param pulumi.Input[_builtins.str] editing_project_name: The description of the online editing project.
-        :param pulumi.Input[_builtins.str] status: The Status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The Status of the resource.
         :param pulumi.Input[_builtins.str] timeline: The timeline of the online editing project, in JSON format. For more information about the structure, see [Timeline](https://www.alibabacloud.com/help/en/apsaravideo-for-vod/latest/basic-structures). If you do not specify this parameter, an empty timeline is created and the duration of the online editing project is zero.
         :param pulumi.Input[_builtins.str] title: The title of the online editing project.
         """
@@ -176,7 +176,7 @@ class _EditingProjectState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Status of the resource.
+        (String) The Status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -400,7 +400,7 @@ class EditingProject(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cover_url: The thumbnail URL of the online editing project. If you do not specify this parameter and the video track in the timeline has mezzanine files, the thumbnail of the first mezzanine file in the timeline is used.
         :param pulumi.Input[_builtins.str] division: The region where you want to create the online editing project.
         :param pulumi.Input[_builtins.str] editing_project_name: The description of the online editing project.
-        :param pulumi.Input[_builtins.str] status: The Status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The Status of the resource.
         :param pulumi.Input[_builtins.str] timeline: The timeline of the online editing project, in JSON format. For more information about the structure, see [Timeline](https://www.alibabacloud.com/help/en/apsaravideo-for-vod/latest/basic-structures). If you do not specify this parameter, an empty timeline is created and the duration of the online editing project is zero.
         :param pulumi.Input[_builtins.str] title: The title of the online editing project.
         """
@@ -462,7 +462,7 @@ class EditingProject(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The Status of the resource.
+        (String) The Status of the resource.
         """
         return pulumi.get(self, "status")
 

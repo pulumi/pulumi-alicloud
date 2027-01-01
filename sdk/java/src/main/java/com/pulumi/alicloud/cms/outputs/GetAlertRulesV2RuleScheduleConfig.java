@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleScheduleConfig {
     /**
-     * @return The scheduling interval in seconds.
+     * @return (Int) The scheduling interval in seconds.
      * 
      */
     private Integer intervalSecs;
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
 
     private GetAlertRulesV2RuleScheduleConfig() {}
     /**
-     * @return The scheduling interval in seconds.
+     * @return (Int) The scheduling interval in seconds.
      * 
      */
     public Integer intervalSecs() {
         return this.intervalSecs;
     }
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {

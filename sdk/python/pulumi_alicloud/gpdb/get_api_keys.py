@@ -56,7 +56,7 @@ class GetApiKeysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Api Key IDs.
+        (List) A list of Api Key IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -64,7 +64,7 @@ class GetApiKeysResult:
     @pulumi.getter
     def keys(self) -> Sequence['outputs.GetApiKeysKeyResult']:
         """
-        A list of Api Key Entries. Each element contains the following attributes:
+        A list of Api Key Entries.
         """
         return pulumi.get(self, "keys")
 

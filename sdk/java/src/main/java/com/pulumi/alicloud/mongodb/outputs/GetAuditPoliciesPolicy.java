@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAuditPoliciesPolicy {
     /**
-     * @return The status of the log audit feature.
+     * @return (String) The status of the log audit feature.
      * 
      */
     private String auditStatus;
@@ -22,29 +22,29 @@ public final class GetAuditPoliciesPolicy {
      */
     private String dbInstanceId;
     /**
-     * @return (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+     * @return (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
      * 
      */
     private Integer hotStoragePeriod;
     /**
-     * @return The ID of the Audit Policy.
+     * @return (String) The ID of the Audit Policy.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+     * @return (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
      * 
      */
     private String serviceType;
     /**
-     * @return (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+     * @return (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
      * 
      */
     private Integer storagePeriod;
 
     private GetAuditPoliciesPolicy() {}
     /**
-     * @return The status of the log audit feature.
+     * @return (String) The status of the log audit feature.
      * 
      */
     public String auditStatus() {
@@ -58,28 +58,28 @@ public final class GetAuditPoliciesPolicy {
         return this.dbInstanceId;
     }
     /**
-     * @return (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+     * @return (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
      * 
      */
     public Integer hotStoragePeriod() {
         return this.hotStoragePeriod;
     }
     /**
-     * @return The ID of the Audit Policy.
+     * @return (String) The ID of the Audit Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+     * @return (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
      * 
      */
     public String serviceType() {
         return this.serviceType;
     }
     /**
-     * @return (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+     * @return (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
      * 
      */
     public Integer storagePeriod() {

@@ -22,12 +22,12 @@ public final class GetRouteServicesService {
      */
     private String cenId;
     /**
-     * @return The IP address of the cloud service.
+     * @return (List) The IP address of the cloud service.
      * 
      */
     private List<String> cidrs;
     /**
-     * @return The description of the cloud service.
+     * @return (String) The description of the cloud service.
      * 
      */
     private String description;
@@ -47,7 +47,7 @@ public final class GetRouteServicesService {
      */
     private String hostVpcId;
     /**
-     * @return The ID of the route service.
+     * @return (String) The ID of the route service.
      * 
      */
     private String id;
@@ -57,7 +57,7 @@ public final class GetRouteServicesService {
      */
     private String status;
     /**
-     * @return The update interval. Default value: 5. The value cannot be modified.
+     * @return (String) The update interval. Default value: `5`. The value cannot be modified.
      * 
      */
     private String updateInterval;
@@ -78,14 +78,14 @@ public final class GetRouteServicesService {
         return this.cenId;
     }
     /**
-     * @return The IP address of the cloud service.
+     * @return (List) The IP address of the cloud service.
      * 
      */
     public List<String> cidrs() {
         return this.cidrs;
     }
     /**
-     * @return The description of the cloud service.
+     * @return (String) The description of the cloud service.
      * 
      */
     public String description() {
@@ -113,7 +113,7 @@ public final class GetRouteServicesService {
         return this.hostVpcId;
     }
     /**
-     * @return The ID of the route service.
+     * @return (String) The ID of the route service.
      * 
      */
     public String id() {
@@ -127,7 +127,7 @@ public final class GetRouteServicesService {
         return this.status;
     }
     /**
-     * @return The update interval. Default value: 5. The value cannot be modified.
+     * @return (String) The update interval. Default value: `5`. The value cannot be modified.
      * 
      */
     public String updateInterval() {

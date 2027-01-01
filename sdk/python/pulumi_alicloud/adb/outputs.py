@@ -181,24 +181,51 @@ class GetClustersClusterResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str charge_type: Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
-        :param _builtins.str create_time: The CreateTime of the ADB cluster.
-        :param _builtins.str db_node_class: The DBNodeClass of the ADB cluster.
-        :param _builtins.int db_node_count: The DBNodeCount of the ADB cluster.
-        :param _builtins.int db_node_storage: The DBNodeStorage of the ADB cluster.
-        :param _builtins.str description: The description of the ADB cluster.
-        :param _builtins.str expire_time: Expiration time. Pay-As-You-Go clusters never expire.
-        :param _builtins.str expired: The expired of the ADB cluster.
-        :param _builtins.str id: The ID of the ADB cluster.
-        :param _builtins.str lock_mode: The LockMode of the ADB cluster.
-        :param _builtins.str network_type: The DBClusterNetworkType of the ADB cluster.
-        :param _builtins.str region_id: Region ID the cluster belongs to.
-        :param _builtins.str status: The status of the cluster. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`. For more information, see [Cluster status](https://www.alibabacloud.com/help/doc-detail/143075.htm).
-        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-               - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
-               - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param _builtins.str vpc_id: ID of the VPC the cluster belongs to.
-        :param _builtins.str zone_id: The ZoneId of the ADB cluster.
+        :param _builtins.int auto_renew_period: (Int) Auto-renewal period of an cluster, in the unit of the month.
+        :param Sequence['GetClustersClusterAvailableKernelVersionArgs'] available_kernel_versions: The minor versions to which you can update the current minor version of the cluster.
+        :param _builtins.str charge_type: (String) The payment type of the resource.
+        :param _builtins.str commodity_code: (String) The name of the service.
+        :param _builtins.str compute_resource: (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+        :param _builtins.str connection_string: (String) The endpoint of the cluster.
+        :param _builtins.str create_time: (String) The CreateTime of the ADB cluster.
+        :param _builtins.str db_cluster_category: (String) The db cluster category.
+        :param _builtins.str db_cluster_id: (String) The db cluster id.
+        :param _builtins.str db_cluster_network_type: (String) The db cluster network type.
+        :param _builtins.str db_cluster_type: (String) The db cluster type.
+        :param _builtins.str db_cluster_version: (String) The db cluster version.
+        :param _builtins.str db_node_class: (String) The db node class.
+        :param _builtins.int db_node_count: (Int) The db node count.
+        :param _builtins.int db_node_storage: (Int) The db node storage.
+        :param _builtins.str description: The description of DBCluster.
+        :param _builtins.str disk_type: (String) The type of the disk.
+        :param _builtins.str dts_job_id: (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+        :param _builtins.int elastic_io_resource: (Int) The elastic io resource.
+        :param _builtins.str engine: (String) The engine of the database.
+        :param _builtins.str engine_version: (String) The engine version of the database.
+        :param _builtins.str executor_count: (String) The number of nodes. The node resources are used for data computing in elastic mode.
+        :param _builtins.str expire_time: (String) The time when the cluster expires.
+        :param _builtins.str expired: (String) Indicates whether the cluster has expired.
+        :param _builtins.str id: (String) The ID of the DBCluster.
+        :param _builtins.str kernel_version: (String) The minor version. Example: 3.1.9.
+        :param _builtins.str lock_mode: (String) The lock mode of the cluster.
+        :param _builtins.str lock_reason: (String) The reason why the cluster is locked.
+        :param _builtins.str maintain_time: (String) The maintenance window of the cluster.
+        :param _builtins.str mode: (String) The lock mode of the cluster.
+        :param _builtins.str network_type: (String) The db cluster network type.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.int port: (Int) The port that is used to access the cluster.
+        :param _builtins.str rds_instance_id: (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+        :param _builtins.str region_id: (String) The region ID  of the resource.
+        :param _builtins.str renewal_status: (String) The status of renewal.
+        :param _builtins.str resource_group_id: The ID of the resource group.
+        :param Sequence[_builtins.str] security_ips: (List) List of IP addresses allowed to access all databases of an cluster.
+        :param _builtins.str status: The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
+        :param _builtins.str storage_resource: (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the cluster.
+        :param _builtins.str vpc_cloud_instance_id: (String) The vpc cloud instance id.
+        :param _builtins.str vpc_id: (String) The vpc id.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID  of the resource.
         """
         pulumi.set(__self__, "auto_renew_period", auto_renew_period)
         pulumi.set(__self__, "available_kernel_versions", available_kernel_versions)
@@ -249,74 +276,104 @@ class GetClustersClusterResult(dict):
     @_builtins.property
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> _builtins.int:
+        """
+        (Int) Auto-renewal period of an cluster, in the unit of the month.
+        """
         return pulumi.get(self, "auto_renew_period")
 
     @_builtins.property
     @pulumi.getter(name="availableKernelVersions")
     def available_kernel_versions(self) -> Sequence['outputs.GetClustersClusterAvailableKernelVersionResult']:
+        """
+        The minor versions to which you can update the current minor version of the cluster.
+        """
         return pulumi.get(self, "available_kernel_versions")
 
     @_builtins.property
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "charge_type")
 
     @_builtins.property
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> _builtins.str:
+        """
+        (String) The name of the service.
+        """
         return pulumi.get(self, "commodity_code")
 
     @_builtins.property
     @pulumi.getter(name="computeResource")
     def compute_resource(self) -> _builtins.str:
+        """
+        (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+        """
         return pulumi.get(self, "compute_resource")
 
     @_builtins.property
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
+        """
+        (String) The endpoint of the cluster.
+        """
         return pulumi.get(self, "connection_string")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the ADB cluster.
+        (String) The CreateTime of the ADB cluster.
         """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterCategory")
     def db_cluster_category(self) -> _builtins.str:
+        """
+        (String) The db cluster category.
+        """
         return pulumi.get(self, "db_cluster_category")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
+        """
+        (String) The db cluster id.
+        """
         return pulumi.get(self, "db_cluster_id")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterNetworkType")
     def db_cluster_network_type(self) -> _builtins.str:
+        """
+        (String) The db cluster network type.
+        """
         return pulumi.get(self, "db_cluster_network_type")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterType")
     def db_cluster_type(self) -> _builtins.str:
+        """
+        (String) The db cluster type.
+        """
         return pulumi.get(self, "db_cluster_type")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterVersion")
     def db_cluster_version(self) -> _builtins.str:
+        """
+        (String) The db cluster version.
+        """
         return pulumi.get(self, "db_cluster_version")
 
     @_builtins.property
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The DBNodeClass of the ADB cluster.
+        (String) The db node class.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -324,7 +381,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeCount")
     def db_node_count(self) -> _builtins.int:
         """
-        The DBNodeCount of the ADB cluster.
+        (Int) The db node count.
         """
         return pulumi.get(self, "db_node_count")
 
@@ -332,7 +389,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeStorage")
     def db_node_storage(self) -> _builtins.int:
         """
-        The DBNodeStorage of the ADB cluster.
+        (Int) The db node storage.
         """
         return pulumi.get(self, "db_node_storage")
 
@@ -340,45 +397,63 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the ADB cluster.
+        The description of DBCluster.
         """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
+        """
+        (String) The type of the disk.
+        """
         return pulumi.get(self, "disk_type")
 
     @_builtins.property
     @pulumi.getter(name="dtsJobId")
     def dts_job_id(self) -> _builtins.str:
+        """
+        (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+        """
         return pulumi.get(self, "dts_job_id")
 
     @_builtins.property
     @pulumi.getter(name="elasticIoResource")
     def elastic_io_resource(self) -> _builtins.int:
+        """
+        (Int) The elastic io resource.
+        """
         return pulumi.get(self, "elastic_io_resource")
 
     @_builtins.property
     @pulumi.getter
     def engine(self) -> _builtins.str:
+        """
+        (String) The engine of the database.
+        """
         return pulumi.get(self, "engine")
 
     @_builtins.property
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
+        """
+        (String) The engine version of the database.
+        """
         return pulumi.get(self, "engine_version")
 
     @_builtins.property
     @pulumi.getter(name="executorCount")
     def executor_count(self) -> _builtins.str:
+        """
+        (String) The number of nodes. The node resources are used for data computing in elastic mode.
+        """
         return pulumi.get(self, "executor_count")
 
     @_builtins.property
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        Expiration time. Pay-As-You-Go clusters never expire.
+        (String) The time when the cluster expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -386,7 +461,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.str:
         """
-        The expired of the ADB cluster.
+        (String) Indicates whether the cluster has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -394,130 +469,167 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the ADB cluster.
+        (String) The ID of the DBCluster.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="kernelVersion")
     def kernel_version(self) -> _builtins.str:
+        """
+        (String) The minor version. Example: 3.1.9.
+        """
         return pulumi.get(self, "kernel_version")
 
     @_builtins.property
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The LockMode of the ADB cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "lock_mode")
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
+        """
+        (String) The reason why the cluster is locked.
+        """
         return pulumi.get(self, "lock_reason")
 
     @_builtins.property
     @pulumi.getter(name="maintainTime")
     def maintain_time(self) -> _builtins.str:
+        """
+        (String) The maintenance window of the cluster.
+        """
         return pulumi.get(self, "maintain_time")
 
     @_builtins.property
     @pulumi.getter
     def mode(self) -> _builtins.str:
+        """
+        (String) The lock mode of the cluster.
+        """
         return pulumi.get(self, "mode")
 
     @_builtins.property
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The DBClusterNetworkType of the ADB cluster.
+        (String) The db cluster network type.
         """
         return pulumi.get(self, "network_type")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
+        """
+        (String) The payment type of the resource.
+        """
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> _builtins.int:
+        """
+        (Int) The port that is used to access the cluster.
+        """
         return pulumi.get(self, "port")
 
     @_builtins.property
     @pulumi.getter(name="rdsInstanceId")
     def rds_instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+        """
         return pulumi.get(self, "rds_instance_id")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the cluster belongs to.
+        (String) The region ID  of the resource.
         """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> _builtins.str:
+        """
+        (String) The status of renewal.
+        """
         return pulumi.get(self, "renewal_status")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
+        """
+        The ID of the resource group.
+        """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter(name="securityIps")
     def security_ips(self) -> Sequence[_builtins.str]:
+        """
+        (List) List of IP addresses allowed to access all databases of an cluster.
+        """
         return pulumi.get(self, "security_ips")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the cluster. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`. For more information, see [Cluster status](https://www.alibabacloud.com/help/doc-detail/143075.htm).
+        The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="storageResource")
     def storage_resource(self) -> _builtins.str:
+        """
+        (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+        """
         return pulumi.get(self, "storage_resource")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A mapping of tags to assign to the resource.
-        - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
-        - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
+        A map of tags assigned to the cluster.
         """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="vpcCloudInstanceId")
     def vpc_cloud_instance_id(self) -> _builtins.str:
+        """
+        (String) The vpc cloud instance id.
+        """
         return pulumi.get(self, "vpc_cloud_instance_id")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        ID of the VPC the cluster belongs to.
+        (String) The vpc id.
         """
         return pulumi.get(self, "vpc_id")
 
     @_builtins.property
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
+        """
+        (String) The vswitch id.
+        """
         return pulumi.get(self, "vswitch_id")
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ZoneId of the ADB cluster.
+        (String) The zone ID  of the resource.
         """
         return pulumi.get(self, "zone_id")
 
@@ -528,6 +640,11 @@ class GetClustersClusterAvailableKernelVersionResult(dict):
                  expire_date: _builtins.str,
                  kernel_version: _builtins.str,
                  release_date: _builtins.str):
+        """
+        :param _builtins.str expire_date: (String) The maintenance expiration time of the version
+        :param _builtins.str kernel_version: (String) The minor version. Example: 3.1.9.
+        :param _builtins.str release_date: (String) The time when the minor version was released.
+        """
         pulumi.set(__self__, "expire_date", expire_date)
         pulumi.set(__self__, "kernel_version", kernel_version)
         pulumi.set(__self__, "release_date", release_date)
@@ -535,16 +652,25 @@ class GetClustersClusterAvailableKernelVersionResult(dict):
     @_builtins.property
     @pulumi.getter(name="expireDate")
     def expire_date(self) -> _builtins.str:
+        """
+        (String) The maintenance expiration time of the version
+        """
         return pulumi.get(self, "expire_date")
 
     @_builtins.property
     @pulumi.getter(name="kernelVersion")
     def kernel_version(self) -> _builtins.str:
+        """
+        (String) The minor version. Example: 3.1.9.
+        """
         return pulumi.get(self, "kernel_version")
 
     @_builtins.property
     @pulumi.getter(name="releaseDate")
     def release_date(self) -> _builtins.str:
+        """
+        (String) The time when the minor version was released.
+        """
         return pulumi.get(self, "release_date")
 
 
@@ -573,27 +699,27 @@ class GetDBClusterLakeVersionsVersionResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str commodity_code: The name of the service.
-        :param _builtins.str compute_resource: The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
-        :param _builtins.str connection_string: The endpoint of the cluster.
-        :param _builtins.str create_time: The CreateTime of the ADB cluster.
-        :param _builtins.str db_cluster_id: The ID of the DBCluster.
-        :param _builtins.str db_cluster_version: The db cluster version.
-        :param _builtins.str engine: The engine of the database.
-        :param _builtins.str engine_version: The engine version of the database.
-        :param _builtins.str expire_time: The time when the cluster expires.
-        :param _builtins.str expired: Indicates whether the cluster has expired.
-        :param _builtins.str id: The ID of the DBCluster.
-        :param _builtins.str lock_mode: The lock mode of the cluster.
-        :param _builtins.str lock_reason: The reason why the cluster is locked.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str port: The port that is used to access the cluster.
+        :param _builtins.str commodity_code: (String) The name of the service.
+        :param _builtins.str compute_resource: (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+        :param _builtins.str connection_string: (String) The endpoint of the cluster.
+        :param _builtins.str create_time: (String) The CreateTime of the ADB cluster.
+        :param _builtins.str db_cluster_id: (String) The ID of the DBCluster.
+        :param _builtins.str db_cluster_version: (String) The db cluster version.
+        :param _builtins.str engine: (String) The engine of the database.
+        :param _builtins.str engine_version: (String) The engine version of the database.
+        :param _builtins.str expire_time: (String) The time when the cluster expires.
+        :param _builtins.str expired: (String) Indicates whether the cluster has expired.
+        :param _builtins.str id: (String) The ID of the DBCluster.
+        :param _builtins.str lock_mode: (String) The lock mode of the cluster.
+        :param _builtins.str lock_reason: (String) The reason why the cluster is locked.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str port: (String) The port that is used to access the cluster.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param _builtins.str status: The status of the resource. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
-        :param _builtins.str storage_resource: The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
-        :param _builtins.str vpc_id: The vpc id.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID  of the resource.
+        :param _builtins.str storage_resource: (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+        :param _builtins.str vpc_id: (String) The vpc id.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID  of the resource.
         """
         pulumi.set(__self__, "commodity_code", commodity_code)
         pulumi.set(__self__, "compute_resource", compute_resource)
@@ -621,7 +747,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> _builtins.str:
         """
-        The name of the service.
+        (String) The name of the service.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -629,7 +755,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="computeResource")
     def compute_resource(self) -> _builtins.str:
         """
-        The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+        (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
         """
         return pulumi.get(self, "compute_resource")
 
@@ -637,7 +763,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        The endpoint of the cluster.
+        (String) The endpoint of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -645,7 +771,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the ADB cluster.
+        (String) The CreateTime of the ADB cluster.
         """
         return pulumi.get(self, "create_time")
 
@@ -653,7 +779,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
         """
-        The ID of the DBCluster.
+        (String) The ID of the DBCluster.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -661,7 +787,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="dbClusterVersion")
     def db_cluster_version(self) -> _builtins.str:
         """
-        The db cluster version.
+        (String) The db cluster version.
         """
         return pulumi.get(self, "db_cluster_version")
 
@@ -669,7 +795,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The engine of the database.
+        (String) The engine of the database.
         """
         return pulumi.get(self, "engine")
 
@@ -677,7 +803,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The engine version of the database.
+        (String) The engine version of the database.
         """
         return pulumi.get(self, "engine_version")
 
@@ -685,7 +811,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The time when the cluster expires.
+        (String) The time when the cluster expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -693,7 +819,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.str:
         """
-        Indicates whether the cluster has expired.
+        (String) Indicates whether the cluster has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -701,7 +827,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the DBCluster.
+        (String) The ID of the DBCluster.
         """
         return pulumi.get(self, "id")
 
@@ -709,7 +835,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock mode of the cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -717,7 +843,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
         """
-        The reason why the cluster is locked.
+        (String) The reason why the cluster is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -725,7 +851,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -733,7 +859,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        The port that is used to access the cluster.
+        (String) The port that is used to access the cluster.
         """
         return pulumi.get(self, "port")
 
@@ -757,7 +883,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="storageResource")
     def storage_resource(self) -> _builtins.str:
         """
-        The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+        (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
         """
         return pulumi.get(self, "storage_resource")
 
@@ -765,7 +891,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The vpc id.
+        (String) The vpc id.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -773,7 +899,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -781,7 +907,7 @@ class GetDBClusterLakeVersionsVersionResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID  of the resource.
+        (String) The zone ID  of the resource.
         """
         return pulumi.get(self, "zone_id")
 
@@ -835,51 +961,51 @@ class GetDBClustersClusterResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int auto_renew_period: Auto-renewal period of an cluster, in the unit of the month.
+        :param _builtins.int auto_renew_period: (Int) Auto-renewal period of an cluster, in the unit of the month.
         :param Sequence['GetDBClustersClusterAvailableKernelVersionArgs'] available_kernel_versions: The minor versions to which you can update the current minor version of the cluster.
-        :param _builtins.str charge_type: The payment type of the resource.
-        :param _builtins.str commodity_code: The name of the service.
-        :param _builtins.str compute_resource: The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
-        :param _builtins.str connection_string: The endpoint of the cluster.
-        :param _builtins.str create_time: The CreateTime of the ADB cluster.
-        :param _builtins.str db_cluster_category: The db cluster category.
-        :param _builtins.str db_cluster_id: The db cluster id.
-        :param _builtins.str db_cluster_network_type: The db cluster network type.
-        :param _builtins.str db_cluster_type: The db cluster type.
-        :param _builtins.str db_cluster_version: The db cluster version.
-        :param _builtins.str db_node_class: The db node class.
-        :param _builtins.int db_node_count: The db node count.
-        :param _builtins.int db_node_storage: The db node storage.
+        :param _builtins.str charge_type: (String) The payment type of the resource.
+        :param _builtins.str commodity_code: (String) The name of the service.
+        :param _builtins.str compute_resource: (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+        :param _builtins.str connection_string: (String) The endpoint of the cluster.
+        :param _builtins.str create_time: (String) The CreateTime of the ADB cluster.
+        :param _builtins.str db_cluster_category: (String) The db cluster category.
+        :param _builtins.str db_cluster_id: (String) The db cluster id.
+        :param _builtins.str db_cluster_network_type: (String) The db cluster network type.
+        :param _builtins.str db_cluster_type: (String) The db cluster type.
+        :param _builtins.str db_cluster_version: (String) The db cluster version.
+        :param _builtins.str db_node_class: (String) The db node class.
+        :param _builtins.int db_node_count: (Int) The db node count.
+        :param _builtins.int db_node_storage: (Int) The db node storage.
         :param _builtins.str description: The description of DBCluster.
-        :param _builtins.str disk_type: The type of the disk.
-        :param _builtins.str dts_job_id: The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
-        :param _builtins.int elastic_io_resource: The elastic io resource.
-        :param _builtins.str engine: The engine of the database.
-        :param _builtins.str engine_version: The engine version of the database.
-        :param _builtins.str executor_count: The number of nodes. The node resources are used for data computing in elastic mode.
-        :param _builtins.str expire_time: The time when the cluster expires.
-        :param _builtins.str expired: Indicates whether the cluster has expired.
-        :param _builtins.str id: The ID of the DBCluster.
-        :param _builtins.str kernel_version: The minor version. Example: 3.1.9.
-        :param _builtins.str lock_mode: The lock mode of the cluster.
-        :param _builtins.str lock_reason: The reason why the cluster is locked.
-        :param _builtins.str maintain_time: The maintenance window of the cluster.
-        :param _builtins.str mode: The lock mode of the cluster.
-        :param _builtins.str network_type: The db cluster network type.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.int port: The port that is used to access the cluster.
-        :param _builtins.str rds_instance_id: The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
-        :param _builtins.str region_id: The region ID  of the resource.
-        :param _builtins.str renewal_status: The status of renewal.
+        :param _builtins.str disk_type: (String) The type of the disk.
+        :param _builtins.str dts_job_id: (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+        :param _builtins.int elastic_io_resource: (Int) The elastic io resource.
+        :param _builtins.str engine: (String) The engine of the database.
+        :param _builtins.str engine_version: (String) The engine version of the database.
+        :param _builtins.str executor_count: (String) The number of nodes. The node resources are used for data computing in elastic mode.
+        :param _builtins.str expire_time: (String) The time when the cluster expires.
+        :param _builtins.str expired: (String) Indicates whether the cluster has expired.
+        :param _builtins.str id: (String) The ID of the DBCluster.
+        :param _builtins.str kernel_version: (String) The minor version. Example: 3.1.9.
+        :param _builtins.str lock_mode: (String) The lock mode of the cluster.
+        :param _builtins.str lock_reason: (String) The reason why the cluster is locked.
+        :param _builtins.str maintain_time: (String) The maintenance window of the cluster.
+        :param _builtins.str mode: (String) The lock mode of the cluster.
+        :param _builtins.str network_type: (String) The db cluster network type.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.int port: (Int) The port that is used to access the cluster.
+        :param _builtins.str rds_instance_id: (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+        :param _builtins.str region_id: (String) The region ID  of the resource.
+        :param _builtins.str renewal_status: (String) The status of renewal.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param Sequence[_builtins.str] security_ips: List of IP addresses allowed to access all databases of an cluster.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str storage_resource: The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+        :param Sequence[_builtins.str] security_ips: (List) List of IP addresses allowed to access all databases of an cluster.
+        :param _builtins.str status: The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
+        :param _builtins.str storage_resource: (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the cluster.
-        :param _builtins.str vpc_cloud_instance_id: The vpc cloud instance id.
-        :param _builtins.str vpc_id: The vpc id.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID  of the resource.
+        :param _builtins.str vpc_cloud_instance_id: (String) The vpc cloud instance id.
+        :param _builtins.str vpc_id: (String) The vpc id.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID  of the resource.
         """
         pulumi.set(__self__, "auto_renew_period", auto_renew_period)
         pulumi.set(__self__, "available_kernel_versions", available_kernel_versions)
@@ -931,7 +1057,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> _builtins.int:
         """
-        Auto-renewal period of an cluster, in the unit of the month.
+        (Int) Auto-renewal period of an cluster, in the unit of the month.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -947,7 +1073,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "charge_type")
 
@@ -955,7 +1081,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> _builtins.str:
         """
-        The name of the service.
+        (String) The name of the service.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -963,7 +1089,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="computeResource")
     def compute_resource(self) -> _builtins.str:
         """
-        The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+        (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
         """
         return pulumi.get(self, "compute_resource")
 
@@ -971,7 +1097,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        The endpoint of the cluster.
+        (String) The endpoint of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -979,7 +1105,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the ADB cluster.
+        (String) The CreateTime of the ADB cluster.
         """
         return pulumi.get(self, "create_time")
 
@@ -987,7 +1113,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterCategory")
     def db_cluster_category(self) -> _builtins.str:
         """
-        The db cluster category.
+        (String) The db cluster category.
         """
         return pulumi.get(self, "db_cluster_category")
 
@@ -995,7 +1121,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
         """
-        The db cluster id.
+        (String) The db cluster id.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -1003,7 +1129,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterNetworkType")
     def db_cluster_network_type(self) -> _builtins.str:
         """
-        The db cluster network type.
+        (String) The db cluster network type.
         """
         return pulumi.get(self, "db_cluster_network_type")
 
@@ -1011,7 +1137,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterType")
     def db_cluster_type(self) -> _builtins.str:
         """
-        The db cluster type.
+        (String) The db cluster type.
         """
         return pulumi.get(self, "db_cluster_type")
 
@@ -1019,7 +1145,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterVersion")
     def db_cluster_version(self) -> _builtins.str:
         """
-        The db cluster version.
+        (String) The db cluster version.
         """
         return pulumi.get(self, "db_cluster_version")
 
@@ -1027,7 +1153,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The db node class.
+        (String) The db node class.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -1035,7 +1161,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeCount")
     def db_node_count(self) -> _builtins.int:
         """
-        The db node count.
+        (Int) The db node count.
         """
         return pulumi.get(self, "db_node_count")
 
@@ -1043,7 +1169,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeStorage")
     def db_node_storage(self) -> _builtins.int:
         """
-        The db node storage.
+        (Int) The db node storage.
         """
         return pulumi.get(self, "db_node_storage")
 
@@ -1059,7 +1185,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
         """
-        The type of the disk.
+        (String) The type of the disk.
         """
         return pulumi.get(self, "disk_type")
 
@@ -1067,7 +1193,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="dtsJobId")
     def dts_job_id(self) -> _builtins.str:
         """
-        The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+        (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
         """
         return pulumi.get(self, "dts_job_id")
 
@@ -1075,7 +1201,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="elasticIoResource")
     def elastic_io_resource(self) -> _builtins.int:
         """
-        The elastic io resource.
+        (Int) The elastic io resource.
         """
         return pulumi.get(self, "elastic_io_resource")
 
@@ -1083,7 +1209,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The engine of the database.
+        (String) The engine of the database.
         """
         return pulumi.get(self, "engine")
 
@@ -1091,7 +1217,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The engine version of the database.
+        (String) The engine version of the database.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1099,7 +1225,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="executorCount")
     def executor_count(self) -> _builtins.str:
         """
-        The number of nodes. The node resources are used for data computing in elastic mode.
+        (String) The number of nodes. The node resources are used for data computing in elastic mode.
         """
         return pulumi.get(self, "executor_count")
 
@@ -1107,7 +1233,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The time when the cluster expires.
+        (String) The time when the cluster expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1115,7 +1241,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.str:
         """
-        Indicates whether the cluster has expired.
+        (String) Indicates whether the cluster has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -1123,7 +1249,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the DBCluster.
+        (String) The ID of the DBCluster.
         """
         return pulumi.get(self, "id")
 
@@ -1131,7 +1257,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="kernelVersion")
     def kernel_version(self) -> _builtins.str:
         """
-        The minor version. Example: 3.1.9.
+        (String) The minor version. Example: 3.1.9.
         """
         return pulumi.get(self, "kernel_version")
 
@@ -1139,7 +1265,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock mode of the cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -1147,7 +1273,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
         """
-        The reason why the cluster is locked.
+        (String) The reason why the cluster is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -1155,7 +1281,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="maintainTime")
     def maintain_time(self) -> _builtins.str:
         """
-        The maintenance window of the cluster.
+        (String) The maintenance window of the cluster.
         """
         return pulumi.get(self, "maintain_time")
 
@@ -1163,7 +1289,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        The lock mode of the cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "mode")
 
@@ -1171,7 +1297,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The db cluster network type.
+        (String) The db cluster network type.
         """
         return pulumi.get(self, "network_type")
 
@@ -1179,7 +1305,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1187,7 +1313,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port that is used to access the cluster.
+        (Int) The port that is used to access the cluster.
         """
         return pulumi.get(self, "port")
 
@@ -1195,7 +1321,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="rdsInstanceId")
     def rds_instance_id(self) -> _builtins.str:
         """
-        The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+        (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
         """
         return pulumi.get(self, "rds_instance_id")
 
@@ -1203,7 +1329,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID  of the resource.
+        (String) The region ID  of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -1211,7 +1337,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> _builtins.str:
         """
-        The status of renewal.
+        (String) The status of renewal.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -1227,7 +1353,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="securityIps")
     def security_ips(self) -> Sequence[_builtins.str]:
         """
-        List of IP addresses allowed to access all databases of an cluster.
+        (List) List of IP addresses allowed to access all databases of an cluster.
         """
         return pulumi.get(self, "security_ips")
 
@@ -1235,7 +1361,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
         """
         return pulumi.get(self, "status")
 
@@ -1243,7 +1369,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="storageResource")
     def storage_resource(self) -> _builtins.str:
         """
-        The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+        (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
         """
         return pulumi.get(self, "storage_resource")
 
@@ -1259,7 +1385,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="vpcCloudInstanceId")
     def vpc_cloud_instance_id(self) -> _builtins.str:
         """
-        The vpc cloud instance id.
+        (String) The vpc cloud instance id.
         """
         return pulumi.get(self, "vpc_cloud_instance_id")
 
@@ -1267,7 +1393,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The vpc id.
+        (String) The vpc id.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1275,7 +1401,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1283,7 +1409,7 @@ class GetDBClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID  of the resource.
+        (String) The zone ID  of the resource.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1295,9 +1421,9 @@ class GetDBClustersClusterAvailableKernelVersionResult(dict):
                  kernel_version: _builtins.str,
                  release_date: _builtins.str):
         """
-        :param _builtins.str expire_date: The maintenance expiration time of the version
-        :param _builtins.str kernel_version: The minor version. Example: 3.1.9.
-        :param _builtins.str release_date: The time when the minor version was released.
+        :param _builtins.str expire_date: (String) The maintenance expiration time of the version
+        :param _builtins.str kernel_version: (String) The minor version. Example: 3.1.9.
+        :param _builtins.str release_date: (String) The time when the minor version was released.
         """
         pulumi.set(__self__, "expire_date", expire_date)
         pulumi.set(__self__, "kernel_version", kernel_version)
@@ -1307,7 +1433,7 @@ class GetDBClustersClusterAvailableKernelVersionResult(dict):
     @pulumi.getter(name="expireDate")
     def expire_date(self) -> _builtins.str:
         """
-        The maintenance expiration time of the version
+        (String) The maintenance expiration time of the version
         """
         return pulumi.get(self, "expire_date")
 
@@ -1315,7 +1441,7 @@ class GetDBClustersClusterAvailableKernelVersionResult(dict):
     @pulumi.getter(name="kernelVersion")
     def kernel_version(self) -> _builtins.str:
         """
-        The minor version. Example: 3.1.9.
+        (String) The minor version. Example: 3.1.9.
         """
         return pulumi.get(self, "kernel_version")
 
@@ -1323,7 +1449,7 @@ class GetDBClustersClusterAvailableKernelVersionResult(dict):
     @pulumi.getter(name="releaseDate")
     def release_date(self) -> _builtins.str:
         """
-        The time when the minor version was released.
+        (String) The time when the minor version was released.
         """
         return pulumi.get(self, "release_date")
 
@@ -1339,16 +1465,16 @@ class GetResourceGroupsGroupResult(dict):
                  node_num: _builtins.int,
                  user: _builtins.str):
         """
-        :param _builtins.str create_time: Creation time.
+        :param _builtins.str create_time: (String) Creation time.
         :param _builtins.str db_cluster_id: DBClusterId
         :param _builtins.str group_name: The name of the resource pool, which cannot exceed 64 bytes in length.
-        :param _builtins.str group_type: Query type, value description:
+        :param _builtins.str group_type: (String) Query type, value description:
                * **etl**: Batch query mode.
                * **interactive**: interactive Query mode
                * **default_type**: the default query mode.
-        :param _builtins.str id: The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
-        :param _builtins.int node_num: The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
-        :param _builtins.str user: Binding User.
+        :param _builtins.str id: (String) The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
+        :param _builtins.int node_num: (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+        :param _builtins.str user: (String) Binding User.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
@@ -1362,7 +1488,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1386,7 +1512,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter(name="groupType")
     def group_type(self) -> _builtins.str:
         """
-        Query type, value description:
+        (String) Query type, value description:
         * **etl**: Batch query mode.
         * **interactive**: interactive Query mode
         * **default_type**: the default query mode.
@@ -1397,7 +1523,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
+        (String) The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -1405,7 +1531,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter(name="nodeNum")
     def node_num(self) -> _builtins.int:
         """
-        The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+        (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
         """
         return pulumi.get(self, "node_num")
 
@@ -1413,7 +1539,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter
     def user(self) -> _builtins.str:
         """
-        Binding User.
+        (String) Binding User.
         """
         return pulumi.get(self, "user")
 
@@ -1424,8 +1550,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -1434,7 +1560,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -1442,7 +1568,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

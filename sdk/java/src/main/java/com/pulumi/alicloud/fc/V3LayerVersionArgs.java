@@ -19,14 +19,14 @@ public final class V3LayerVersionArgs extends com.pulumi.resources.ResourceArgs 
     public static final V3LayerVersionArgs Empty = new V3LayerVersionArgs();
 
     /**
-     * The access permission of the layer, 1: public, 0: private, default is private
+     * The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      * 
      */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
-     * @return The access permission of the layer, 1: public, 0: private, default is private
+     * @return The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      * 
      */
     public Optional<Output<String>> acl() {
@@ -109,14 +109,14 @@ public final class V3LayerVersionArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * Whether to expose the layer. Enumeration values: true, false.
      * 
      */
     @Import(name="public")
     private @Nullable Output<String> public_;
 
     /**
-     * @return Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * @return Whether to expose the layer. Enumeration values: true, false.
      * 
      */
     public Optional<Output<String>> public_() {
@@ -154,7 +154,7 @@ public final class V3LayerVersionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param acl The access permission of the layer, 1: public, 0: private, default is private
+         * @param acl The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class V3LayerVersionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param acl The access permission of the layer, 1: public, 0: private, default is private
+         * @param acl The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class V3LayerVersionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param public_ Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+         * @param public_ Whether to expose the layer. Enumeration values: true, false.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class V3LayerVersionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param public_ Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+         * @param public_ Whether to expose the layer. Enumeration values: true, false.
          * 
          * @return builder
          * 

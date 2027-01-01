@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.142.0+.
+ * > **NOTE:** Available since v1.142.0+.
  *
  * ## Example Usage
  *
@@ -86,23 +86,38 @@ export interface GetIpv6GatewaysArgs {
  * A collection of values returned by getIpv6Gateways.
  */
 export interface GetIpv6GatewaysResult {
+    /**
+     * A list of Vpc Ipv6 Gateways.
+     */
     readonly gateways: outputs.vpc.GetIpv6GatewaysGateway[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The name of the IPv6 gateway.
+     */
     readonly ipv6GatewayName?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Ipv6 Gateway names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+     */
     readonly status?: string;
+    /**
+     * (String) The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
+     */
     readonly vpcId?: string;
 }
 /**
  * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.142.0+.
+ * > **NOTE:** Available since v1.142.0+.
  *
  * ## Example Usage
  *

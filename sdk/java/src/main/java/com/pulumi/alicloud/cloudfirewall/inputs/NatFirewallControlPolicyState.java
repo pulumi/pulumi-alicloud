@@ -33,14 +33,14 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
     }
 
     /**
-     * The unique ID of the security access control policy.
+     * (String) The unique ID of the security access control policy.
      * 
      */
     @Import(name="aclUuid")
     private @Nullable Output<String> aclUuid;
 
     /**
-     * @return The unique ID of the security access control policy.
+     * @return (String) The unique ID of the security access control policy.
      * 
      */
     public Optional<Output<String>> aclUuid() {
@@ -63,14 +63,14 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
     }
 
     /**
-     * The time when the policy was created.
+     * (Int) The time when the policy was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the policy was created.
+     * @return (Int) The time when the policy was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -333,7 +333,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
      * Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      * 
      */
     @Import(name="repeatDays")
@@ -343,7 +343,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
      * @return Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      * 
      */
     public Optional<Output<List<Integer>>> repeatDays() {
@@ -536,7 +536,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param aclUuid The unique ID of the security access control policy.
+         * @param aclUuid (String) The unique ID of the security access control policy.
          * 
          * @return builder
          * 
@@ -547,7 +547,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param aclUuid The unique ID of the security access control policy.
+         * @param aclUuid (String) The unique ID of the security access control policy.
          * 
          * @return builder
          * 
@@ -588,7 +588,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The time when the policy was created.
+         * @param createTime (Int) The time when the policy was created.
          * 
          * @return builder
          * 
@@ -599,7 +599,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The time when the policy was created.
+         * @param createTime (Int) The time when the policy was created.
          * 
          * @return builder
          * 
@@ -948,7 +948,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
          * @param repeatDays Collection of recurring dates for the policy validity period of the access control policy.
          * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
          * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-         * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+         * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
          * 
          * @return builder
          * 
@@ -962,7 +962,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
          * @param repeatDays Collection of recurring dates for the policy validity period of the access control policy.
          * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
          * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-         * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+         * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
          * 
          * @return builder
          * 
@@ -975,7 +975,7 @@ public final class NatFirewallControlPolicyState extends com.pulumi.resources.Re
          * @param repeatDays Collection of recurring dates for the policy validity period of the access control policy.
          * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
          * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-         * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+         * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
          * 
          * @return builder
          * 

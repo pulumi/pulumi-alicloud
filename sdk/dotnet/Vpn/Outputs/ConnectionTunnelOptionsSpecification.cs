@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly bool? EnableNatTraversal;
         /// <summary>
-        /// The local internet IP in Tunnel.
+        /// (String) The local internet IP in Tunnel.
         /// </summary>
         public readonly string? InternetIp;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string? Role;
         /// <summary>
-        /// The state of Tunnel.
+        /// (String) The state of Tunnel.
         /// </summary>
         public readonly string? State;
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         public readonly string? Status;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly Outputs.ConnectionTunnelOptionsSpecificationTunnelBgpConfig? TunnelBgpConfig;
         /// <summary>
-        /// The tunnel ID of IPsec-VPN connection.
+        /// (String) The tunnel ID of IPsec-VPN connection.
         /// </summary>
         public readonly string? TunnelId;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly Outputs.ConnectionTunnelOptionsSpecificationTunnelIpsecConfig? TunnelIpsecConfig;
         /// <summary>
-        /// The zoneNo of tunnel.
+        /// (String) The zoneNo of tunnel.
         /// </summary>
         public readonly string? ZoneNo;
 

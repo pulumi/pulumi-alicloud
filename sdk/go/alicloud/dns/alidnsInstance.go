@@ -75,7 +75,7 @@ type AlidnsInstance struct {
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
 	// Paid package version. Valid values: `versionPersonal`, `versionEnterpriseBasic`, `versionEnterpriseAdvanced`.
 	VersionCode pulumi.StringOutput `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName pulumi.StringOutput `pulumi:"versionName"`
 }
 
@@ -132,7 +132,7 @@ type alidnsInstanceState struct {
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// Paid package version. Valid values: `versionPersonal`, `versionEnterpriseBasic`, `versionEnterpriseAdvanced`.
 	VersionCode *string `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName *string `pulumi:"versionName"`
 }
 
@@ -151,7 +151,7 @@ type AlidnsInstanceState struct {
 	RenewalStatus pulumi.StringPtrInput
 	// Paid package version. Valid values: `versionPersonal`, `versionEnterpriseBasic`, `versionEnterpriseAdvanced`.
 	VersionCode pulumi.StringPtrInput
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName pulumi.StringPtrInput
 }
 
@@ -322,7 +322,7 @@ func (o AlidnsInstanceOutput) VersionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsInstance) pulumi.StringOutput { return v.VersionCode }).(pulumi.StringOutput)
 }
 
-// Paid package version name.
+// (String) Paid package version name.
 func (o AlidnsInstanceOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsInstance) pulumi.StringOutput { return v.VersionName }).(pulumi.StringOutput)
 }

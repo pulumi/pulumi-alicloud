@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServicePort {
     /**
-     * @return Port name.
+     * @return (String) Port name.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     private @Nullable Integer port;
@@ -32,14 +32,14 @@ public final class ServicePort {
 
     private ServicePort() {}
     /**
-     * @return Port name.
+     * @return (String) Port name.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     public Optional<Integer> port() {

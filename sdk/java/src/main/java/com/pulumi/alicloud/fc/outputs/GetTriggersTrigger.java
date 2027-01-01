@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetTriggersTrigger {
     /**
-     * @return JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * @return (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      * 
      */
     private String config;
     /**
-     * @return FC trigger creation time.
+     * @return (String) FC trigger creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return FC trigger ID.
+     * @return (String) FC trigger ID.
      * 
      */
     private String id;
     /**
-     * @return RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is &#34;acs:ram::$account-id:role/$role-name&#34;. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+     * @return (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is &#34;acs:ram::$account-id:role/$role-name&#34;. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
      * 
      */
     private String invocationRole;
     /**
-     * @return FC trigger last modification time.
+     * @return (String) FC trigger last modification time.
      * 
      */
     private String lastModificationTime;
     /**
-     * @return FC trigger name.
+     * @return (String) FC trigger name.
      * 
      */
     private String name;
     /**
-     * @return Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+     * @return (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
      * 
      */
     private String sourceArn;
     /**
-     * @return Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
+     * @return (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
      * 
      */
     private String type;
 
     private GetTriggersTrigger() {}
     /**
-     * @return JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * @return (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      * 
      */
     public String config() {
         return this.config;
     }
     /**
-     * @return FC trigger creation time.
+     * @return (String) FC trigger creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return FC trigger ID.
+     * @return (String) FC trigger ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is &#34;acs:ram::$account-id:role/$role-name&#34;. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+     * @return (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is &#34;acs:ram::$account-id:role/$role-name&#34;. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
      * 
      */
     public String invocationRole() {
         return this.invocationRole;
     }
     /**
-     * @return FC trigger last modification time.
+     * @return (String) FC trigger last modification time.
      * 
      */
     public String lastModificationTime() {
         return this.lastModificationTime;
     }
     /**
-     * @return FC trigger name.
+     * @return (String) FC trigger name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+     * @return (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
      * 
      */
     public String sourceArn() {
         return this.sourceArn;
     }
     /**
-     * @return Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
+     * @return (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
      * 
      */
     public String type() {

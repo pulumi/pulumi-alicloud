@@ -66,7 +66,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        DB Instance category.
+        (String) DB Instance category.
         """
         return pulumi.get(self, "category")
 
@@ -79,7 +79,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter
     def engine(self) -> Optional[_builtins.str]:
         """
-        Database type.
+        (String) Database type.
         """
         return pulumi.get(self, "engine")
 
@@ -87,7 +87,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> Optional[_builtins.str]:
         """
-        DB Instance version.
+        (String) DB Instance version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -103,7 +103,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of engines.
+        (List) A list of engines.
         """
         return pulumi.get(self, "ids")
 
@@ -116,7 +116,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter(name="instanceEngines")
     def instance_engines(self) -> Sequence['outputs.GetInstanceEnginesInstanceEngineResult']:
         """
-        A list of Rds available resource. Each element contains the following attributes:
+        A list of Rds available resource.
         """
         return pulumi.get(self, "instance_engines")
 
@@ -167,7 +167,7 @@ def get_instance_engines(category: Optional[_builtins.str] = None,
     """
     This data source provides the RDS instance engines resource available info of Alibaba Cloud.
 
-    > **NOTE:** Available in v1.46.0+
+    > **NOTE:** Available since v1.46.0+
 
     ## Example Usage
 
@@ -183,9 +183,9 @@ def get_instance_engines(category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
-    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: "cloud_ssd", "local_ssd", "cloud_essd", "cloud_essd2", "cloud_essd3".
-    :param _builtins.str engine: Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
+    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: `cloud_ssd`, `local_ssd`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`.
+    :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
     :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.bool multi_zone: Whether to show multi available zone. Default false to not show multi availability zone.
@@ -228,7 +228,7 @@ def get_instance_engines_output(category: pulumi.Input[Optional[_builtins.str]] 
     """
     This data source provides the RDS instance engines resource available info of Alibaba Cloud.
 
-    > **NOTE:** Available in v1.46.0+
+    > **NOTE:** Available since v1.46.0+
 
     ## Example Usage
 
@@ -244,9 +244,9 @@ def get_instance_engines_output(category: pulumi.Input[Optional[_builtins.str]] 
     ```
 
 
-    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
-    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: "cloud_ssd", "local_ssd", "cloud_essd", "cloud_essd2", "cloud_essd3".
-    :param _builtins.str engine: Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
+    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: `cloud_ssd`, `local_ssd`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`.
+    :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
     :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.bool multi_zone: Whether to show multi available zone. Default false to not show multi availability zone.

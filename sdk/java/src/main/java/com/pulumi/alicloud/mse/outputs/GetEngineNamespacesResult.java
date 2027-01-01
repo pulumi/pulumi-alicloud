@@ -24,7 +24,7 @@ public final class GetEngineNamespacesResult {
     private List<String> ids;
     private @Nullable String instanceId;
     /**
-     * @return A list of Mse Engine Namespaces. Each element contains the following attributes:
+     * @return A list of Mse Engine Namespaces.
      * 
      */
     private List<GetEngineNamespacesNamespace> namespaces;
@@ -51,7 +51,7 @@ public final class GetEngineNamespacesResult {
         return Optional.ofNullable(this.instanceId);
     }
     /**
-     * @return A list of Mse Engine Namespaces. Each element contains the following attributes:
+     * @return A list of Mse Engine Namespaces.
      * 
      */
     public List<GetEngineNamespacesNamespace> namespaces() {

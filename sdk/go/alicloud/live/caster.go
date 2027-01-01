@@ -80,17 +80,15 @@ type Caster struct {
 	CallbackUrl pulumi.StringPtrOutput `pulumi:"callbackUrl"`
 	// Guide station name.
 	CasterName pulumi.StringPtrOutput `pulumi:"casterName"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Delayed playback. Time unit: seconds.
 	Delay pulumi.Float64PtrOutput `pulumi:"delay"`
 	// Master play domain name.
 	DomainName pulumi.StringPtrOutput `pulumi:"domainName"`
-	// Guide station specification type. Value:
-	// - 0: Broadcast single type.
-	// - 1: General purpose.
+	// Guide station specification type. Supported values:
 	NormType pulumi.IntOutput `pulumi:"normType"`
-	// The paymen type of the resource
+	// The paymen type of the resource. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// Carousel effective flag.
 	//
@@ -118,9 +116,7 @@ type Caster struct {
 	SyncGroupsConfig pulumi.StringPtrOutput `pulumi:"syncGroupsConfig"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Transcoding configuration.
-	//
-	// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+	// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
 	TranscodeConfig pulumi.StringPtrOutput `pulumi:"transcodeConfig"`
 	// The ID of the picture material of the media library.
 	UrgentImageId pulumi.StringPtrOutput `pulumi:"urgentImageId"`
@@ -180,17 +176,15 @@ type casterState struct {
 	CallbackUrl *string `pulumi:"callbackUrl"`
 	// Guide station name.
 	CasterName *string `pulumi:"casterName"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Delayed playback. Time unit: seconds.
 	Delay *float64 `pulumi:"delay"`
 	// Master play domain name.
 	DomainName *string `pulumi:"domainName"`
-	// Guide station specification type. Value:
-	// - 0: Broadcast single type.
-	// - 1: General purpose.
+	// Guide station specification type. Supported values:
 	NormType *int `pulumi:"normType"`
-	// The paymen type of the resource
+	// The paymen type of the resource. Valid values: `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
 	// Carousel effective flag.
 	//
@@ -218,9 +212,7 @@ type casterState struct {
 	SyncGroupsConfig *string `pulumi:"syncGroupsConfig"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
-	// Transcoding configuration.
-	//
-	// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+	// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
 	TranscodeConfig *string `pulumi:"transcodeConfig"`
 	// The ID of the picture material of the media library.
 	UrgentImageId *string `pulumi:"urgentImageId"`
@@ -245,17 +237,15 @@ type CasterState struct {
 	CallbackUrl pulumi.StringPtrInput
 	// Guide station name.
 	CasterName pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Delayed playback. Time unit: seconds.
 	Delay pulumi.Float64PtrInput
 	// Master play domain name.
 	DomainName pulumi.StringPtrInput
-	// Guide station specification type. Value:
-	// - 0: Broadcast single type.
-	// - 1: General purpose.
+	// Guide station specification type. Supported values:
 	NormType pulumi.IntPtrInput
-	// The paymen type of the resource
+	// The paymen type of the resource. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
 	// Carousel effective flag.
 	//
@@ -283,9 +273,7 @@ type CasterState struct {
 	SyncGroupsConfig pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
-	// Transcoding configuration.
-	//
-	// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+	// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
 	TranscodeConfig pulumi.StringPtrInput
 	// The ID of the picture material of the media library.
 	UrgentImageId pulumi.StringPtrInput
@@ -324,11 +312,9 @@ type casterArgs struct {
 	Delay *float64 `pulumi:"delay"`
 	// Master play domain name.
 	DomainName *string `pulumi:"domainName"`
-	// Guide station specification type. Value:
-	// - 0: Broadcast single type.
-	// - 1: General purpose.
+	// Guide station specification type. Supported values:
 	NormType int `pulumi:"normType"`
-	// The paymen type of the resource
+	// The paymen type of the resource. Valid values: `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
 	// Carousel effective flag.
 	//
@@ -356,9 +342,7 @@ type casterArgs struct {
 	SyncGroupsConfig *string `pulumi:"syncGroupsConfig"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
-	// Transcoding configuration.
-	//
-	// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+	// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
 	TranscodeConfig *string `pulumi:"transcodeConfig"`
 	// The ID of the picture material of the media library.
 	UrgentImageId *string `pulumi:"urgentImageId"`
@@ -388,11 +372,9 @@ type CasterArgs struct {
 	Delay pulumi.Float64PtrInput
 	// Master play domain name.
 	DomainName pulumi.StringPtrInput
-	// Guide station specification type. Value:
-	// - 0: Broadcast single type.
-	// - 1: General purpose.
+	// Guide station specification type. Supported values:
 	NormType pulumi.IntInput
-	// The paymen type of the resource
+	// The paymen type of the resource. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringInput
 	// Carousel effective flag.
 	//
@@ -420,9 +402,7 @@ type CasterArgs struct {
 	SyncGroupsConfig pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
-	// Transcoding configuration.
-	//
-	// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+	// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
 	TranscodeConfig pulumi.StringPtrInput
 	// The ID of the picture material of the media library.
 	UrgentImageId pulumi.StringPtrInput
@@ -545,7 +525,7 @@ func (o CasterOutput) CasterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Caster) pulumi.StringPtrOutput { return v.CasterName }).(pulumi.StringPtrOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o CasterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Caster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -560,14 +540,12 @@ func (o CasterOutput) DomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Caster) pulumi.StringPtrOutput { return v.DomainName }).(pulumi.StringPtrOutput)
 }
 
-// Guide station specification type. Value:
-// - 0: Broadcast single type.
-// - 1: General purpose.
+// Guide station specification type. Supported values:
 func (o CasterOutput) NormType() pulumi.IntOutput {
 	return o.ApplyT(func(v *Caster) pulumi.IntOutput { return v.NormType }).(pulumi.IntOutput)
 }
 
-// The paymen type of the resource
+// The paymen type of the resource. Valid values: `PayAsYouGo`.
 func (o CasterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Caster) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -625,9 +603,7 @@ func (o CasterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Caster) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Transcoding configuration.
-//
-// JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+// The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
 func (o CasterOutput) TranscodeConfig() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Caster) pulumi.StringPtrOutput { return v.TranscodeConfig }).(pulumi.StringPtrOutput)
 }

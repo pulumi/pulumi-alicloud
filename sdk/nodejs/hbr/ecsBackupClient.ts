@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Hybrid Backup Recovery (HBR) Ecs Backup Client and how to use it, see [What is Ecs Backup Client](https://www.alibabacloud.com/help/doc-detail/186570.htm).
  *
- * > **NOTE:** Available in v1.132.0+.
+ * > **NOTE:** Available since v1.132.0+.
  *
  * ## Example Usage
  *
@@ -72,7 +72,8 @@ import * as utilities from "../utilities";
  *
  * ## Notice
  *
- * > **Note:** Please read the following precautions carefully before deleting a client:
+ * > **NOTE:** Please read the following precautions carefully before deleting a client:
+ *
  * 1. You cannot delete active clients that have received heartbeat packets within one hour.
  * 2. You can make the client inactive by change the status of client to `STOPPED`.
  * 3. The resources bound to the client will be deleted in cascade, including:
@@ -128,7 +129,9 @@ export class EcsBackupClient extends pulumi.CustomResource {
     }
 
     /**
-     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+     *
+     * > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
      */
     declare public readonly dataNetworkType: pulumi.Output<string>;
     /**
@@ -164,7 +167,7 @@ export class EcsBackupClient extends pulumi.CustomResource {
      */
     declare public readonly proxyUser: pulumi.Output<string>;
     /**
-     * Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+     * Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -223,7 +226,9 @@ export class EcsBackupClient extends pulumi.CustomResource {
  */
 export interface EcsBackupClientState {
     /**
-     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+     *
+     * > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
      */
     dataNetworkType?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +264,7 @@ export interface EcsBackupClientState {
      */
     proxyUser?: pulumi.Input<string | undefined>;
     /**
-     * Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+     * Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -273,7 +278,9 @@ export interface EcsBackupClientState {
  */
 export interface EcsBackupClientArgs {
     /**
-     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+     *
+     * > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
      */
     dataNetworkType?: pulumi.Input<string | undefined>;
     /**
@@ -309,7 +316,7 @@ export interface EcsBackupClientArgs {
      */
     proxyUser?: pulumi.Input<string | undefined>;
     /**
-     * Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+     * Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
      */
     status?: pulumi.Input<string | undefined>;
     /**

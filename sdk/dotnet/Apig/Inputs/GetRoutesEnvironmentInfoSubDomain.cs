@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GetRoutesEnvironmentInfoSubDomainArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ID of the second-level domain name.
+        /// (String) The ID of the second-level domain name.
         /// </summary>
         [Input("domainId", required: true)]
         public string DomainId { get; set; } = null!;
 
         /// <summary>
-        /// The parameter name.
+        /// (String) The parameter name.
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
         /// <summary>
-        /// The domain access type, such as Intranet or Internet.
+        /// (String) The domain access type, such as Intranet or Internet.
         /// </summary>
         [Input("networkType", required: true)]
         public string NetworkType { get; set; } = null!;
 
         /// <summary>
-        /// The domain protocol, such as HTTP or HTTPS.
+        /// (String) The domain protocol, such as HTTP or HTTPS.
         /// </summary>
         [Input("protocol", required: true)]
         public string Protocol { get; set; } = null!;

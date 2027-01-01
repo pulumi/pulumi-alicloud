@@ -201,7 +201,7 @@ import (
 type V3Trigger struct {
 	pulumi.CustomResourceState
 
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the trigger
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -211,23 +211,23 @@ type V3Trigger struct {
 	HttpTrigger V3TriggerHttpTriggerOutput `pulumi:"httpTrigger"`
 	// The role required by the event source (such as OSS) to call the function.
 	InvocationRole pulumi.StringPtrOutput `pulumi:"invocationRole"`
-	// (Available since v1.234.0) The last modified time of the trigger
+	// (String, Available since v1.234.0) The last modified time of the trigger
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
 	// The version or alias of the function
 	Qualifier pulumi.StringOutput `pulumi:"qualifier"`
 	// Trigger Event source ARN
 	SourceArn pulumi.StringOutput `pulumi:"sourceArn"`
-	// The state of the trigger
+	// (String) The state of the trigger
 	Status pulumi.StringOutput `pulumi:"status"`
-	// (Available since v1.234.0) Resource identity of the function
+	// (String, Available since v1.234.0) Resource identity of the function
 	TargetArn pulumi.StringOutput `pulumi:"targetArn"`
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
 	TriggerConfig pulumi.StringPtrOutput `pulumi:"triggerConfig"`
-	// (Available since v1.234.0) Trigger ID
+	// (String, Available since v1.234.0) Trigger ID
 	TriggerId pulumi.StringOutput `pulumi:"triggerId"`
 	// Trigger Name
 	TriggerName pulumi.StringOutput `pulumi:"triggerName"`
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType pulumi.StringOutput `pulumi:"triggerType"`
 }
 
@@ -270,7 +270,7 @@ func GetV3Trigger(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering V3Trigger resources.
 type v3triggerState struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the trigger
 	Description *string `pulumi:"description"`
@@ -280,28 +280,28 @@ type v3triggerState struct {
 	HttpTrigger *V3TriggerHttpTrigger `pulumi:"httpTrigger"`
 	// The role required by the event source (such as OSS) to call the function.
 	InvocationRole *string `pulumi:"invocationRole"`
-	// (Available since v1.234.0) The last modified time of the trigger
+	// (String, Available since v1.234.0) The last modified time of the trigger
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// The version or alias of the function
 	Qualifier *string `pulumi:"qualifier"`
 	// Trigger Event source ARN
 	SourceArn *string `pulumi:"sourceArn"`
-	// The state of the trigger
+	// (String) The state of the trigger
 	Status *string `pulumi:"status"`
-	// (Available since v1.234.0) Resource identity of the function
+	// (String, Available since v1.234.0) Resource identity of the function
 	TargetArn *string `pulumi:"targetArn"`
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
 	TriggerConfig *string `pulumi:"triggerConfig"`
-	// (Available since v1.234.0) Trigger ID
+	// (String, Available since v1.234.0) Trigger ID
 	TriggerId *string `pulumi:"triggerId"`
 	// Trigger Name
 	TriggerName *string `pulumi:"triggerName"`
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType *string `pulumi:"triggerType"`
 }
 
 type V3TriggerState struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringPtrInput
 	// Description of the trigger
 	Description pulumi.StringPtrInput
@@ -311,23 +311,23 @@ type V3TriggerState struct {
 	HttpTrigger V3TriggerHttpTriggerPtrInput
 	// The role required by the event source (such as OSS) to call the function.
 	InvocationRole pulumi.StringPtrInput
-	// (Available since v1.234.0) The last modified time of the trigger
+	// (String, Available since v1.234.0) The last modified time of the trigger
 	LastModifiedTime pulumi.StringPtrInput
 	// The version or alias of the function
 	Qualifier pulumi.StringPtrInput
 	// Trigger Event source ARN
 	SourceArn pulumi.StringPtrInput
-	// The state of the trigger
+	// (String) The state of the trigger
 	Status pulumi.StringPtrInput
-	// (Available since v1.234.0) Resource identity of the function
+	// (String, Available since v1.234.0) Resource identity of the function
 	TargetArn pulumi.StringPtrInput
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
 	TriggerConfig pulumi.StringPtrInput
-	// (Available since v1.234.0) Trigger ID
+	// (String, Available since v1.234.0) Trigger ID
 	TriggerId pulumi.StringPtrInput
 	// Trigger Name
 	TriggerName pulumi.StringPtrInput
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType pulumi.StringPtrInput
 }
 
@@ -352,11 +352,11 @@ type v3triggerArgs struct {
 	Qualifier string `pulumi:"qualifier"`
 	// Trigger Event source ARN
 	SourceArn *string `pulumi:"sourceArn"`
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
 	TriggerConfig *string `pulumi:"triggerConfig"`
 	// Trigger Name
 	TriggerName *string `pulumi:"triggerName"`
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType string `pulumi:"triggerType"`
 }
 
@@ -372,11 +372,11 @@ type V3TriggerArgs struct {
 	Qualifier pulumi.StringInput
 	// Trigger Event source ARN
 	SourceArn pulumi.StringPtrInput
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
 	TriggerConfig pulumi.StringPtrInput
 	// Trigger Name
 	TriggerName pulumi.StringPtrInput
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType pulumi.StringInput
 }
 
@@ -467,7 +467,7 @@ func (o V3TriggerOutput) ToV3TriggerOutputWithContext(ctx context.Context) V3Tri
 	return o
 }
 
-// Creation time
+// (String) Creation time
 func (o V3TriggerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -492,7 +492,7 @@ func (o V3TriggerOutput) InvocationRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringPtrOutput { return v.InvocationRole }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.234.0) The last modified time of the trigger
+// (String, Available since v1.234.0) The last modified time of the trigger
 func (o V3TriggerOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
@@ -507,22 +507,22 @@ func (o V3TriggerOutput) SourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.SourceArn }).(pulumi.StringOutput)
 }
 
-// The state of the trigger
+// (String) The state of the trigger
 func (o V3TriggerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.234.0) Resource identity of the function
+// (String, Available since v1.234.0) Resource identity of the function
 func (o V3TriggerOutput) TargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.TargetArn }).(pulumi.StringOutput)
 }
 
-// Trigger configuration. The configuration varies for different types of triggers.
+// The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
 func (o V3TriggerOutput) TriggerConfig() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringPtrOutput { return v.TriggerConfig }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.234.0) Trigger ID
+// (String, Available since v1.234.0) Trigger ID
 func (o V3TriggerOutput) TriggerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.TriggerId }).(pulumi.StringOutput)
 }
@@ -532,7 +532,7 @@ func (o V3TriggerOutput) TriggerName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.TriggerName }).(pulumi.StringOutput)
 }
 
-// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 func (o V3TriggerOutput) TriggerType() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Trigger) pulumi.StringOutput { return v.TriggerType }).(pulumi.StringOutput)
 }

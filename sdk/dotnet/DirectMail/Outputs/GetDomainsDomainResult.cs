@@ -14,107 +14,107 @@ namespace Pulumi.AliCloud.DirectMail.Outputs
     public sealed class GetDomainsDomainResult
     {
         /// <summary>
-        /// Indicates whether your ownership of the domain is verified.
+        /// (String) Indicates whether your ownership of the domain is verified.
         /// </summary>
         public readonly string CnameAuthStatus;
         /// <summary>
-        /// Indicates whether the CNAME record is successfully verified. **Note:** `CnameConfirmStatus` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) Indicates whether the CNAME record is successfully verified.
         /// </summary>
         public readonly string CnameConfirmStatus;
         /// <summary>
-        /// The value of the CNAME record. **Note:** `CnameRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The value of the CNAME record.
         /// </summary>
         public readonly string CnameRecord;
         /// <summary>
-        /// The time when the DNS record was created.
+        /// (String) The time when the DNS record was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The default domain name. **Note:** `DefaultDomain` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The default domain name.
         /// </summary>
         public readonly string DefaultDomain;
         /// <summary>
-        /// (Available since v1.227.1) The DKIM validation flag. **Note:** `DkimAuthStatus` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DKIM validation flag.
         /// </summary>
         public readonly string DkimAuthStatus;
         /// <summary>
-        /// (Available since v1.227.1) The DKIM public key. **Note:** `DkimPublicKey` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DKIM public key.
         /// </summary>
         public readonly string DkimPublicKey;
         /// <summary>
-        /// (Available since v1.227.1) The DKIM Host Record. **Note:** `DkimRr` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DKIM Host Record.
         /// </summary>
         public readonly string DkimRr;
         /// <summary>
-        /// (Available since v1.227.1) The DMARC validation flag. **Note:** `DmarcAuthStatus` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DMARC validation flag.
         /// </summary>
         public readonly string DmarcAuthStatus;
         /// <summary>
-        /// (Available since v1.227.1) The DMARC Host Record. **Note:** `DmarcHostRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DMARC Host Record.
         /// </summary>
         public readonly string DmarcHostRecord;
         /// <summary>
-        /// (Available since v1.227.1) The DMARC record. **Note:** `DmarcRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DMARC record.
         /// </summary>
         public readonly string DmarcRecord;
         /// <summary>
-        /// (Available since v1.227.1) The DMARC record value resolved through public DNS. **Note:** `DnsDmarc` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The DMARC record value resolved through public DNS.
         /// </summary>
         public readonly string DnsDmarc;
         /// <summary>
-        /// The MX record value resolved through public DNS. **Note:** `DnsMx` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The MX record value resolved through public DNS.
         /// </summary>
         public readonly string DnsMx;
         /// <summary>
-        /// The SPF record value resolved through public DNS. **Note:** `DnsSpf` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The SPF record value resolved through public DNS.
         /// </summary>
         public readonly string DnsSpf;
         /// <summary>
-        /// The TXT record value resolved through public DNS. **Note:** `DnsTxt` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The TXT record value resolved through public DNS.
         /// </summary>
         public readonly string DnsTxt;
         /// <summary>
-        /// The ID of the domain name.
+        /// (String) The ID of the domain name.
         /// </summary>
         public readonly string DomainId;
         /// <summary>
-        /// The domain name.
+        /// (String) The domain name.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// (Available since v1.227.1) The value of the Domain record.
+        /// (String, Available since v1.227.1) The value of the Domain record.
         /// </summary>
         public readonly string DomainRecord;
         /// <summary>
-        /// The type of the domain. **Note:** `DomainType` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The type of the domain.
         /// </summary>
         public readonly string DomainType;
         /// <summary>
-        /// (Available since v1.227.1) The value of the host record. **Note:** `HostRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.227.1) The value of the host record.
         /// </summary>
         public readonly string HostRecord;
         /// <summary>
-        /// The status of ICP filing.
+        /// (String) The status of ICP filing.
         /// </summary>
         public readonly string IcpStatus;
         /// <summary>
-        /// The ID of the Domain.
+        /// (String) The ID of the Domain.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the MX record is successfully verified.
+        /// (String) Indicates whether the MX record is successfully verified.
         /// </summary>
         public readonly string MxAuthStatus;
         /// <summary>
-        /// The MX verification record provided by the Direct Mail console. **Note:** `MxRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The MX verification record provided by the Direct Mail console.
         /// </summary>
         public readonly string MxRecord;
         /// <summary>
-        /// Indicates whether the SPF record is successfully verified.
+        /// (String) Indicates whether the SPF record is successfully verified.
         /// </summary>
         public readonly string SpfAuthStatus;
         /// <summary>
-        /// The SPF verification record provided by the Direct Mail console. **Note:** `SpfRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The SPF verification record provided by the Direct Mail console.
         /// </summary>
         public readonly string SpfRecord;
         /// <summary>
@@ -122,11 +122,11 @@ namespace Pulumi.AliCloud.DirectMail.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The primary domain name. **Note:** `TlDomainName` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The primary domain name.
         /// </summary>
         public readonly string TlDomainName;
         /// <summary>
-        /// The CNAME verification record provided by the Direct Mail console. **Note:** `TracefRecord` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The CNAME verification record provided by the Direct Mail console.
         /// </summary>
         public readonly string TracefRecord;
 

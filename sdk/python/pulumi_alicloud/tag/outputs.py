@@ -15,8 +15,52 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'CreatedByTimeouts',
     'GetMetaTagsTagResult',
 ]
+
+@pulumi.output_type
+class CreatedByTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class GetMetaTagsTagResult(dict):
@@ -25,9 +69,9 @@ class GetMetaTagsTagResult(dict):
                  key_name: _builtins.str,
                  value_name: _builtins.str):
         """
-        :param _builtins.str category: The type of the resource tags.
+        :param _builtins.str category: (String) The type of the resource tags.
         :param _builtins.str key_name: The name of the key.
-        :param _builtins.str value_name: The name of the value.
+        :param _builtins.str value_name: (String) The name of the value.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "key_name", key_name)
@@ -37,7 +81,7 @@ class GetMetaTagsTagResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of the resource tags.
+        (String) The type of the resource tags.
         """
         return pulumi.get(self, "category")
 
@@ -53,7 +97,7 @@ class GetMetaTagsTagResult(dict):
     @pulumi.getter(name="valueName")
     def value_name(self) -> _builtins.str:
         """
-        The name of the value.
+        (String) The name of the value.
         """
         return pulumi.get(self, "value_name")
 

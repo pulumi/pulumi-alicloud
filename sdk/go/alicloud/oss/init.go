@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "alicloud:oss/accessPoint:AccessPoint":
 		r = &AccessPoint{}
+	case "alicloud:oss/accessPointPolicy:AccessPointPolicy":
+		r = &AccessPointPolicy{}
 	case "alicloud:oss/accountPublicAccessBlock:AccountPublicAccessBlock":
 		r = &AccountPublicAccessBlock{}
 	case "alicloud:oss/bucket:Bucket":
@@ -97,6 +99,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"oss/accessPoint",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"oss/accessPointPolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

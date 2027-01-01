@@ -32,7 +32,7 @@ public final class RoleUserAttachmentArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Role Name, Valid Values: super_administrator, admin, Custom Role
+     * Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      * 
      * &gt; **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      * 
@@ -41,7 +41,7 @@ public final class RoleUserAttachmentArgs extends com.pulumi.resources.ResourceA
     private Output<String> roleName;
 
     /**
-     * @return Role Name, Valid Values: super_administrator, admin, Custom Role
+     * @return Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      * 
      * &gt; **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      * 
@@ -117,7 +117,7 @@ public final class RoleUserAttachmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleName Role Name, Valid Values: super_administrator, admin, Custom Role
+         * @param roleName Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
          * 
          * &gt; **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
          * 
@@ -130,7 +130,7 @@ public final class RoleUserAttachmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleName Role Name, Valid Values: super_administrator, admin, Custom Role
+         * @param roleName Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
          * 
          * &gt; **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
          * 

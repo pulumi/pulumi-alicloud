@@ -14,7 +14,7 @@ import (
 
 // Add a group of backend servers (ECS or ENI instance) to the Server Load Balancer or remove them from it.
 //
-// > **NOTE:** Available in 1.53.0+
+// > **NOTE:** Available since v1.53.0+
 //
 // ## Import
 //
@@ -26,9 +26,9 @@ import (
 type BackendServer struct {
 	pulumi.CustomResourceState
 
-	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows.
+	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows. See `backendServers` below.
 	BackendServers BackendServerBackendServerArrayOutput `pulumi:"backendServers"`
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrOutput `pulumi:"deleteProtectionValidation"`
 	// ID of the load balancer.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
@@ -67,18 +67,18 @@ func GetBackendServer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BackendServer resources.
 type backendServerState struct {
-	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows.
+	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows. See `backendServers` below.
 	BackendServers []BackendServerBackendServer `pulumi:"backendServers"`
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation *bool `pulumi:"deleteProtectionValidation"`
 	// ID of the load balancer.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 }
 
 type BackendServerState struct {
-	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows.
+	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows. See `backendServers` below.
 	BackendServers BackendServerBackendServerArrayInput
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrInput
 	// ID of the load balancer.
 	LoadBalancerId pulumi.StringPtrInput
@@ -95,9 +95,9 @@ func BackendServerExists(ctx *pulumi.Context,
 }
 
 type backendServerArgs struct {
-	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows.
+	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows. See `backendServers` below.
 	BackendServers []BackendServerBackendServer `pulumi:"backendServers"`
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation *bool `pulumi:"deleteProtectionValidation"`
 	// ID of the load balancer.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
@@ -105,9 +105,9 @@ type backendServerArgs struct {
 
 // The set of arguments for constructing a BackendServer resource.
 type BackendServerArgs struct {
-	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows.
+	// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows. See `backendServers` below.
 	BackendServers BackendServerBackendServerArrayInput
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrInput
 	// ID of the load balancer.
 	LoadBalancerId pulumi.StringInput
@@ -200,12 +200,12 @@ func (o BackendServerOutput) ToBackendServerOutputWithContext(ctx context.Contex
 	return o
 }
 
-// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows.
+// A list of instances to added backend server in the SLB. It contains three sub-fields as `Block server` follows. See `backendServers` below.
 func (o BackendServerOutput) BackendServers() BackendServerBackendServerArrayOutput {
 	return o.ApplyT(func(v *BackendServer) BackendServerBackendServerArrayOutput { return v.BackendServers }).(BackendServerBackendServerArrayOutput)
 }
 
-// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 func (o BackendServerOutput) DeleteProtectionValidation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BackendServer) pulumi.BoolPtrOutput { return v.DeleteProtectionValidation }).(pulumi.BoolPtrOutput)
 }

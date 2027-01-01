@@ -19,9 +19,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDisksResult {
     private @Nullable List<String> additionalAttributes;
+    /**
+     * @return (String) The ID of the automatic snapshot policy.
+     * 
+     */
     private @Nullable String autoSnapshotPolicyId;
     /**
-     * @return Availability zone of the disk.
+     * @return (String) Availability zone of the disk.
      * 
      * @deprecated Field &#39;availability_zone&#39; has been deprecated from provider version 1.122.0. New field &#39;zone_id&#39; instead
      * 
@@ -29,25 +33,49 @@ public final class GetDisksResult {
     @Deprecated
     private @Nullable String availabilityZone;
     /**
-     * @return Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk).
+     * @return (String) Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk).
      * 
      */
     private @Nullable String category;
+    /**
+     * @return (Bool) Whether to delete the automatic snapshot.
+     * 
+     */
     private @Nullable Boolean deleteAutoSnapshot;
+    /**
+     * @return (Bool) Whether to delete the disk with the instance.
+     * 
+     */
     private @Nullable Boolean deleteWithInstance;
+    /**
+     * @return (String) The name of the disk.
+     * 
+     */
     private @Nullable String diskName;
+    /**
+     * @return (String) The disk type.
+     * 
+     */
     private @Nullable String diskType;
     /**
-     * @return A list of disks. Each element contains the following attributes:
+     * @return A list of disks.
      * 
      */
     private List<GetDisksDisk> disks;
     private @Nullable Boolean dryRun;
+    /**
+     * @return (Bool) Whether to enable the automatic snapshot.
+     * 
+     */
     private @Nullable Boolean enableAutoSnapshot;
+    /**
+     * @return (Bool) Whether to enable the automated snapshot policy.
+     * 
+     */
     private @Nullable Boolean enableAutomatedSnapshotPolicy;
     private @Nullable Boolean enableShared;
     /**
-     * @return Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
+     * @return (String) Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
      * 
      */
     private @Nullable String encrypted;
@@ -58,59 +86,87 @@ public final class GetDisksResult {
     private String id;
     private List<String> ids;
     /**
-     * @return ID of the related instance. It is `null` unless the `status` is `In_use`.
+     * @return (String) The ID of the instance.
      * 
      */
     private @Nullable String instanceId;
+    /**
+     * @return (String) The KMS key ID.
+     * 
+     */
     private @Nullable String kmsKeyId;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of disk names.
+     * 
+     */
     private List<String> names;
+    /**
+     * @return Operation locks.
+     * 
+     */
     private @Nullable List<GetDisksOperationLock> operationLocks;
     private @Nullable String outputFile;
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
+    /**
+     * @return (String) The payment type.
+     * 
+     */
     private @Nullable String paymentType;
+    /**
+     * @return (Bool) Whether the disk is portable.
+     * 
+     */
     private @Nullable Boolean portable;
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+     * @return (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
      * 
      */
     private @Nullable String snapshotId;
     /**
-     * @return Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+     * @return (String) Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A map of tags assigned to the disk.
+     * @return (Map) A map of tags assigned to the disk.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return Disk type. Possible values: `system` and `data`.
+     * @return (String) Disk type. Possible values: `system` and `data`.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.122.0. New field &#39;disk_type&#39; instead.
      * 
      */
     @Deprecated
     private @Nullable String type;
+    /**
+     * @return (String) The zone ID.
+     * 
+     */
     private @Nullable String zoneId;
 
     private GetDisksResult() {}
     public List<String> additionalAttributes() {
         return this.additionalAttributes == null ? List.of() : this.additionalAttributes;
     }
+    /**
+     * @return (String) The ID of the automatic snapshot policy.
+     * 
+     */
     public Optional<String> autoSnapshotPolicyId() {
         return Optional.ofNullable(this.autoSnapshotPolicyId);
     }
     /**
-     * @return Availability zone of the disk.
+     * @return (String) Availability zone of the disk.
      * 
      * @deprecated Field &#39;availability_zone&#39; has been deprecated from provider version 1.122.0. New field &#39;zone_id&#39; instead
      * 
@@ -120,26 +176,42 @@ public final class GetDisksResult {
         return Optional.ofNullable(this.availabilityZone);
     }
     /**
-     * @return Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk).
+     * @return (String) Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk).
      * 
      */
     public Optional<String> category() {
         return Optional.ofNullable(this.category);
     }
+    /**
+     * @return (Bool) Whether to delete the automatic snapshot.
+     * 
+     */
     public Optional<Boolean> deleteAutoSnapshot() {
         return Optional.ofNullable(this.deleteAutoSnapshot);
     }
+    /**
+     * @return (Bool) Whether to delete the disk with the instance.
+     * 
+     */
     public Optional<Boolean> deleteWithInstance() {
         return Optional.ofNullable(this.deleteWithInstance);
     }
+    /**
+     * @return (String) The name of the disk.
+     * 
+     */
     public Optional<String> diskName() {
         return Optional.ofNullable(this.diskName);
     }
+    /**
+     * @return (String) The disk type.
+     * 
+     */
     public Optional<String> diskType() {
         return Optional.ofNullable(this.diskType);
     }
     /**
-     * @return A list of disks. Each element contains the following attributes:
+     * @return A list of disks.
      * 
      */
     public List<GetDisksDisk> disks() {
@@ -148,9 +220,17 @@ public final class GetDisksResult {
     public Optional<Boolean> dryRun() {
         return Optional.ofNullable(this.dryRun);
     }
+    /**
+     * @return (Bool) Whether to enable the automatic snapshot.
+     * 
+     */
     public Optional<Boolean> enableAutoSnapshot() {
         return Optional.ofNullable(this.enableAutoSnapshot);
     }
+    /**
+     * @return (Bool) Whether to enable the automated snapshot policy.
+     * 
+     */
     public Optional<Boolean> enableAutomatedSnapshotPolicy() {
         return Optional.ofNullable(this.enableAutomatedSnapshotPolicy);
     }
@@ -158,7 +238,7 @@ public final class GetDisksResult {
         return Optional.ofNullable(this.enableShared);
     }
     /**
-     * @return Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
+     * @return (String) Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
      * 
      */
     public Optional<String> encrypted() {
@@ -175,21 +255,33 @@ public final class GetDisksResult {
         return this.ids;
     }
     /**
-     * @return ID of the related instance. It is `null` unless the `status` is `In_use`.
+     * @return (String) The ID of the instance.
      * 
      */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
+    /**
+     * @return (String) The KMS key ID.
+     * 
+     */
     public Optional<String> kmsKeyId() {
         return Optional.ofNullable(this.kmsKeyId);
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of disk names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
+    /**
+     * @return Operation locks.
+     * 
+     */
     public List<GetDisksOperationLock> operationLocks() {
         return this.operationLocks == null ? List.of() : this.operationLocks;
     }
@@ -202,35 +294,43 @@ public final class GetDisksResult {
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
+    /**
+     * @return (String) The payment type.
+     * 
+     */
     public Optional<String> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
+    /**
+     * @return (Bool) Whether the disk is portable.
+     * 
+     */
     public Optional<Boolean> portable() {
         return Optional.ofNullable(this.portable);
     }
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+     * @return (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
      * 
      */
     public Optional<String> snapshotId() {
         return Optional.ofNullable(this.snapshotId);
     }
     /**
-     * @return Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+     * @return (String) Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the disk.
+     * @return (Map) A map of tags assigned to the disk.
      * 
      */
     public Map<String,String> tags() {
@@ -240,7 +340,7 @@ public final class GetDisksResult {
         return this.totalCount;
     }
     /**
-     * @return Disk type. Possible values: `system` and `data`.
+     * @return (String) Disk type. Possible values: `system` and `data`.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.122.0. New field &#39;disk_type&#39; instead.
      * 
@@ -249,6 +349,10 @@ public final class GetDisksResult {
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
+    /**
+     * @return (String) The zone ID.
+     * 
+     */
     public Optional<String> zoneId() {
         return Optional.ofNullable(this.zoneId);
     }

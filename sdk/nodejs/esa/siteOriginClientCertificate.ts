@@ -122,7 +122,7 @@ export class SiteOriginClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly certificate: pulumi.Output<string>;
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -134,7 +134,7 @@ export class SiteOriginClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The certificate ID on ESA.
+     * (String) The certificate ID on ESA.
      */
     declare public /*out*/ readonly siteOriginClientCertificateId: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export class SiteOriginClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly siteOriginClientCertificateName: pulumi.Output<string | undefined>;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -201,7 +201,7 @@ export interface SiteOriginClientCertificateState {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +213,7 @@ export interface SiteOriginClientCertificateState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The certificate ID on ESA.
+     * (String) The certificate ID on ESA.
      */
     siteOriginClientCertificateId?: pulumi.Input<string | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface SiteOriginClientCertificateState {
      */
     siteOriginClientCertificateName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     status?: pulumi.Input<string | undefined>;
 }

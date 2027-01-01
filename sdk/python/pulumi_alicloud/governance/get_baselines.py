@@ -51,7 +51,7 @@ class GetBaselinesResult:
     @pulumi.getter
     def baselines(self) -> Sequence['outputs.GetBaselinesBaselineResult']:
         """
-        A list of Baseline Entries. Each element contains the following attributes:
+        A list of Baseline Entries.
         """
         return pulumi.get(self, "baselines")
 
@@ -67,7 +67,7 @@ class GetBaselinesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Baseline IDs.
+        (List) A list of Baseline IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetBaselinesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Baselines.
+        (List) A list of name of Baselines.
         """
         return pulumi.get(self, "names")
 

@@ -13,38 +13,38 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionInstanceLifecycleConfigInitializer {
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     private List<String> commands;
     /**
-     * @return The execution entry of the callback method, which is similar to the request handler.
+     * @return (String) The execution entry of the callback method, which is similar to the request handler.
      * 
      */
     private String handler;
     /**
-     * @return The maximum running time of the function, in seconds.
+     * @return (Int) The timeout time of the callback method, in seconds.
      * 
      */
     private Integer timeout;
 
     private GetV3FunctionsFunctionInstanceLifecycleConfigInitializer() {}
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return The execution entry of the callback method, which is similar to the request handler.
+     * @return (String) The execution entry of the callback method, which is similar to the request handler.
      * 
      */
     public String handler() {
         return this.handler;
     }
     /**
-     * @return The maximum running time of the function, in seconds.
+     * @return (Int) The timeout time of the callback method, in seconds.
      * 
      */
     public Integer timeout() {

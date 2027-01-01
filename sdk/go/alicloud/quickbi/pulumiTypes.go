@@ -14,25 +14,25 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetUsersUser struct {
-	// Alibaba Cloud account ID.
+	// (String) Alibaba Cloud account ID.
 	AccountId string `pulumi:"accountId"`
-	// An Alibaba Cloud account, Alibaba Cloud name.
+	// (String) An Alibaba Cloud account, Alibaba Cloud name.
 	AccountName string `pulumi:"accountName"`
-	// Whether it is the administrator. Valid values: `true` and `false`.
+	// (Bool) Whether it is the administrator. Valid values: `true` and `false`.
 	AdminUser bool `pulumi:"adminUser"`
-	// Whether this is a permissions administrator. Valid values: `true` and `false`.
+	// (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
 	AuthAdminUser bool `pulumi:"authAdminUser"`
-	// The email of the user.
+	// (String) The email of the user.
 	Email string `pulumi:"email"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id string `pulumi:"id"`
-	// The nickname of the user.
+	// (String) The nickname of the user.
 	NickName string `pulumi:"nickName"`
-	// The phone number of the user.
+	// (String) The phone number of the user.
 	Phone string `pulumi:"phone"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	UserId string `pulumi:"userId"`
-	// The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+	// (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
 	UserType string `pulumi:"userType"`
 }
 
@@ -48,25 +48,25 @@ type GetUsersUserInput interface {
 }
 
 type GetUsersUserArgs struct {
-	// Alibaba Cloud account ID.
+	// (String) Alibaba Cloud account ID.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// An Alibaba Cloud account, Alibaba Cloud name.
+	// (String) An Alibaba Cloud account, Alibaba Cloud name.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// Whether it is the administrator. Valid values: `true` and `false`.
+	// (Bool) Whether it is the administrator. Valid values: `true` and `false`.
 	AdminUser pulumi.BoolInput `pulumi:"adminUser"`
-	// Whether this is a permissions administrator. Valid values: `true` and `false`.
+	// (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
 	AuthAdminUser pulumi.BoolInput `pulumi:"authAdminUser"`
-	// The email of the user.
+	// (String) The email of the user.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The nickname of the user.
+	// (String) The nickname of the user.
 	NickName pulumi.StringInput `pulumi:"nickName"`
-	// The phone number of the user.
+	// (String) The phone number of the user.
 	Phone pulumi.StringInput `pulumi:"phone"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+	// (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
 	UserType pulumi.StringInput `pulumi:"userType"`
 }
 
@@ -121,52 +121,52 @@ func (o GetUsersUserOutput) ToGetUsersUserOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Alibaba Cloud account ID.
+// (String) Alibaba Cloud account ID.
 func (o GetUsersUserOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// An Alibaba Cloud account, Alibaba Cloud name.
+// (String) An Alibaba Cloud account, Alibaba Cloud name.
 func (o GetUsersUserOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// Whether it is the administrator. Valid values: `true` and `false`.
+// (Bool) Whether it is the administrator. Valid values: `true` and `false`.
 func (o GetUsersUserOutput) AdminUser() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetUsersUser) bool { return v.AdminUser }).(pulumi.BoolOutput)
 }
 
-// Whether this is a permissions administrator. Valid values: `true` and `false`.
+// (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
 func (o GetUsersUserOutput) AuthAdminUser() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetUsersUser) bool { return v.AuthAdminUser }).(pulumi.BoolOutput)
 }
 
-// The email of the user.
+// (String) The email of the user.
 func (o GetUsersUserOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the User.
+// (String) The ID of the User.
 func (o GetUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The nickname of the user.
+// (String) The nickname of the user.
 func (o GetUsersUserOutput) NickName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.NickName }).(pulumi.StringOutput)
 }
 
-// The phone number of the user.
+// (String) The phone number of the user.
 func (o GetUsersUserOutput) Phone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Phone }).(pulumi.StringOutput)
 }
 
-// The ID of the User.
+// (String) The ID of the User.
 func (o GetUsersUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+// (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
 func (o GetUsersUserOutput) UserType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserType }).(pulumi.StringOutput)
 }

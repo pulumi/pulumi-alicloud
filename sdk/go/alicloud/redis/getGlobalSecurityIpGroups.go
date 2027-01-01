@@ -88,13 +88,13 @@ type GetGlobalSecurityIpGroupsArgs struct {
 // A collection of values returned by getGlobalSecurityIpGroups.
 type GetGlobalSecurityIpGroupsResult struct {
 	Engine *string `pulumi:"engine"`
-	// The ID of the IP whitelist template.
+	// (String) The ID of the IP whitelist template.
 	GlobalSecurityGroupId *string `pulumi:"globalSecurityGroupId"`
-	// A list of Global Security Ip Group Entries. Each element contains the following attributes:
+	// A list of Global Security Ip Group Entries.
 	Groups []GetGlobalSecurityIpGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Global Security Ip Group IDs.
+	// (List) A list of Global Security Ip Group IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -139,12 +139,12 @@ func (o GetGlobalSecurityIpGroupsResultOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsResult) *string { return v.Engine }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the IP whitelist template.
+// (String) The ID of the IP whitelist template.
 func (o GetGlobalSecurityIpGroupsResultOutput) GlobalSecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsResult) *string { return v.GlobalSecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Global Security Ip Group Entries. Each element contains the following attributes:
+// A list of Global Security Ip Group Entries.
 func (o GetGlobalSecurityIpGroupsResultOutput) Groups() GetGlobalSecurityIpGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsResult) []GetGlobalSecurityIpGroupsGroup { return v.Groups }).(GetGlobalSecurityIpGroupsGroupArrayOutput)
 }
@@ -154,7 +154,7 @@ func (o GetGlobalSecurityIpGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Global Security Ip Group IDs.
+// (List) A list of Global Security Ip Group IDs.
 func (o GetGlobalSecurityIpGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

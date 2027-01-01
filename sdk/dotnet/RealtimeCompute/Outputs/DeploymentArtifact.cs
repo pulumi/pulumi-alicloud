@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly Outputs.DeploymentArtifactJarArtifact? JarArtifact;
         /// <summary>
-        /// Artifact type
+        /// Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
         /// </summary>
         public readonly string Kind;
         /// <summary>

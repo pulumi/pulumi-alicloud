@@ -99,7 +99,7 @@ class GetBackupPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Threat Detection Backup Policy names.
+        (List) A list of Threat Detection Backup Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -117,7 +117,7 @@ class GetBackupPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetBackupPoliciesPolicyResult']:
         """
-        A list of Threat Detection Backup policies. Each element contains the following attributes:
+        A list of Threat Detection Backup policies.
         """
         return pulumi.get(self, "policies")
 
@@ -125,7 +125,7 @@ class GetBackupPoliciesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the anti-ransomware policy.
+        (String) The status of the anti-ransomware policy.
         """
         return pulumi.get(self, "status")
 
@@ -161,7 +161,7 @@ def get_backup_policies(current_page: Optional[_builtins.int] = None,
     """
     This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -178,12 +178,13 @@ def get_backup_policies(current_page: Optional[_builtins.int] = None,
     ```
 
 
+    :param _builtins.int current_page: The page number. Must be greater than 0.
     :param Sequence[_builtins.str] ids: A list of Threat Detection Backup Policies IDs.
     :param _builtins.str machine_remark: The information that you want to use to identify the servers protected by the anti-ransomware policy. You can enter the IP address or ID of a server.
     :param _builtins.str name: The name of the anti-ransomware policy that you want to query.
     :param _builtins.str name_regex: A regex string to filter results by Threat Detection Backup Policies name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+    :param _builtins.str status: The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
     """
     __args__ = dict()
     __args__['currentPage'] = current_page
@@ -221,7 +222,7 @@ def get_backup_policies_output(current_page: pulumi.Input[Optional[_builtins.int
     """
     This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -238,12 +239,13 @@ def get_backup_policies_output(current_page: pulumi.Input[Optional[_builtins.int
     ```
 
 
+    :param _builtins.int current_page: The page number. Must be greater than 0.
     :param Sequence[_builtins.str] ids: A list of Threat Detection Backup Policies IDs.
     :param _builtins.str machine_remark: The information that you want to use to identify the servers protected by the anti-ransomware policy. You can enter the IP address or ID of a server.
     :param _builtins.str name: The name of the anti-ransomware policy that you want to query.
     :param _builtins.str name_regex: A regex string to filter results by Threat Detection Backup Policies name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+    :param _builtins.str status: The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
     """
     __args__ = dict()
     __args__['currentPage'] = current_page

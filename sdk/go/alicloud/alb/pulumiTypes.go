@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AScriptExtAttribute struct {
-	// Key to extend attribute
+	// Key to extend attribute. Valid values: `EsDebug`.
 	AttributeKey *string `pulumi:"attributeKey"`
 	// The value of the extended attribute
 	AttributeValue *string `pulumi:"attributeValue"`
@@ -32,7 +32,7 @@ type AScriptExtAttributeInput interface {
 }
 
 type AScriptExtAttributeArgs struct {
-	// Key to extend attribute
+	// Key to extend attribute. Valid values: `EsDebug`.
 	AttributeKey pulumi.StringPtrInput `pulumi:"attributeKey"`
 	// The value of the extended attribute
 	AttributeValue pulumi.StringPtrInput `pulumi:"attributeValue"`
@@ -89,7 +89,7 @@ func (o AScriptExtAttributeOutput) ToAScriptExtAttributeOutputWithContext(ctx co
 	return o
 }
 
-// Key to extend attribute
+// Key to extend attribute. Valid values: `EsDebug`.
 func (o AScriptExtAttributeOutput) AttributeKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AScriptExtAttribute) *string { return v.AttributeKey }).(pulumi.StringPtrOutput)
 }
@@ -365,7 +365,7 @@ type ListenerAccessLogTracingConfig struct {
 	TracingEnabled bool `pulumi:"tracingEnabled"`
 	// Xtrace Sampling Rate. Value: 1~10000. `tracingenabled` valued True When Effective.
 	TracingSample *int `pulumi:"tracingSample"`
-	// Xtrace Type Value Is `Zipkin`.
+	// Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
 	//
 	// > **NOTE:**  `tracingenabled` valued True When Effective.
 	TracingType *string `pulumi:"tracingType"`
@@ -389,7 +389,7 @@ type ListenerAccessLogTracingConfigArgs struct {
 	TracingEnabled pulumi.BoolInput `pulumi:"tracingEnabled"`
 	// Xtrace Sampling Rate. Value: 1~10000. `tracingenabled` valued True When Effective.
 	TracingSample pulumi.IntPtrInput `pulumi:"tracingSample"`
-	// Xtrace Type Value Is `Zipkin`.
+	// Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
 	//
 	// > **NOTE:**  `tracingenabled` valued True When Effective.
 	TracingType pulumi.StringPtrInput `pulumi:"tracingType"`
@@ -484,7 +484,7 @@ func (o ListenerAccessLogTracingConfigOutput) TracingSample() pulumi.IntPtrOutpu
 	return o.ApplyT(func(v ListenerAccessLogTracingConfig) *int { return v.TracingSample }).(pulumi.IntPtrOutput)
 }
 
-// Xtrace Type Value Is `Zipkin`.
+// Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
 //
 // > **NOTE:**  `tracingenabled` valued True When Effective.
 func (o ListenerAccessLogTracingConfigOutput) TracingType() pulumi.StringPtrOutput {
@@ -537,7 +537,7 @@ func (o ListenerAccessLogTracingConfigPtrOutput) TracingSample() pulumi.IntPtrOu
 	}).(pulumi.IntPtrOutput)
 }
 
-// Xtrace Type Value Is `Zipkin`.
+// Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
 //
 // > **NOTE:**  `tracingenabled` valued True When Effective.
 func (o ListenerAccessLogTracingConfigPtrOutput) TracingType() pulumi.StringPtrOutput {
@@ -708,7 +708,13 @@ func (o ListenerAclConfigPtrOutput) AclType() pulumi.StringPtrOutput {
 type ListenerAclConfigAclRelation struct {
 	// Snooping Binding of the Access Policy Group ID List.
 	AclId *string `pulumi:"aclId"`
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status *string `pulumi:"status"`
 }
 
@@ -726,7 +732,13 @@ type ListenerAclConfigAclRelationInput interface {
 type ListenerAclConfigAclRelationArgs struct {
 	// Snooping Binding of the Access Policy Group ID List.
 	AclId pulumi.StringPtrInput `pulumi:"aclId"`
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -786,7 +798,13 @@ func (o ListenerAclConfigAclRelationOutput) AclId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListenerAclConfigAclRelation) *string { return v.AclId }).(pulumi.StringPtrOutput)
 }
 
-// The Current IP Address of the Listened State
+// The current status of the listener. Supported values:
+// - `Provisioning`: Provisioning.
+// - `Running`: Running.
+// - `Configuring`: Configuring.
+// - `Stopped`: Stopped.
+//
+// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 func (o ListenerAclConfigAclRelationOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListenerAclConfigAclRelation) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -2143,7 +2161,7 @@ func (o LoadBalancerAccessLogConfigPtrOutput) LogStore() pulumi.StringPtrOutput 
 type LoadBalancerDeletionProtectionConfig struct {
 	// Remove the Protection Status
 	Enabled *bool `pulumi:"enabled"`
-	// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+	// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
 	EnabledTime *string `pulumi:"enabledTime"`
 }
 
@@ -2161,7 +2179,7 @@ type LoadBalancerDeletionProtectionConfigInput interface {
 type LoadBalancerDeletionProtectionConfigArgs struct {
 	// Remove the Protection Status
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
-	// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+	// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
 	EnabledTime pulumi.StringPtrInput `pulumi:"enabledTime"`
 }
 
@@ -2247,7 +2265,7 @@ func (o LoadBalancerDeletionProtectionConfigOutput) Enabled() pulumi.BoolPtrOutp
 	return o.ApplyT(func(v LoadBalancerDeletionProtectionConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
 func (o LoadBalancerDeletionProtectionConfigOutput) EnabledTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerDeletionProtectionConfig) *string { return v.EnabledTime }).(pulumi.StringPtrOutput)
 }
@@ -2286,7 +2304,7 @@ func (o LoadBalancerDeletionProtectionConfigPtrOutput) Enabled() pulumi.BoolPtrO
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
 func (o LoadBalancerDeletionProtectionConfigPtrOutput) EnabledTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerDeletionProtectionConfig) *string {
 		if v == nil {
@@ -2297,7 +2315,7 @@ func (o LoadBalancerDeletionProtectionConfigPtrOutput) EnabledTime() pulumi.Stri
 }
 
 type LoadBalancerLoadBalancerBillingConfig struct {
-	// Pay Type
+	// Pay Type. Valid values: `PayAsYouGo`.
 	PayType string `pulumi:"payType"`
 }
 
@@ -2313,7 +2331,7 @@ type LoadBalancerLoadBalancerBillingConfigInput interface {
 }
 
 type LoadBalancerLoadBalancerBillingConfigArgs struct {
-	// Pay Type
+	// Pay Type. Valid values: `PayAsYouGo`.
 	PayType pulumi.StringInput `pulumi:"payType"`
 }
 
@@ -2394,7 +2412,7 @@ func (o LoadBalancerLoadBalancerBillingConfigOutput) ToLoadBalancerLoadBalancerB
 	}).(LoadBalancerLoadBalancerBillingConfigPtrOutput)
 }
 
-// Pay Type
+// Pay Type. Valid values: `PayAsYouGo`.
 func (o LoadBalancerLoadBalancerBillingConfigOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v LoadBalancerLoadBalancerBillingConfig) string { return v.PayType }).(pulumi.StringOutput)
 }
@@ -2423,7 +2441,7 @@ func (o LoadBalancerLoadBalancerBillingConfigPtrOutput) Elem() LoadBalancerLoadB
 	}).(LoadBalancerLoadBalancerBillingConfigOutput)
 }
 
-// Pay Type
+// Pay Type. Valid values: `PayAsYouGo`.
 func (o LoadBalancerLoadBalancerBillingConfigPtrOutput) PayType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerLoadBalancerBillingConfig) *string {
 		if v == nil {
@@ -2590,15 +2608,15 @@ func (o LoadBalancerModificationProtectionConfigPtrOutput) Status() pulumi.Strin
 }
 
 type LoadBalancerZoneMapping struct {
-	// An IP address of the IPv4 type.
+	// (String) An IP address of the IPv4 type.
 	Address *string `pulumi:"address"`
 	// The ID of the EIP instance.
 	AllocationId *string `pulumi:"allocationId"`
-	// The type of the EIP instance.
+	// The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
 	EipType *string `pulumi:"eipType"`
 	// IPv4 private network address.
 	IntranetAddress *string `pulumi:"intranetAddress"`
-	// An IP address of the IPv6 type.
+	// (String) An IP address of the IPv6 type.
 	Ipv6Address *string `pulumi:"ipv6Address"`
 	// The instance address.
 	LoadBalancerAddresses []LoadBalancerZoneMappingLoadBalancerAddress `pulumi:"loadBalancerAddresses"`
@@ -2620,15 +2638,15 @@ type LoadBalancerZoneMappingInput interface {
 }
 
 type LoadBalancerZoneMappingArgs struct {
-	// An IP address of the IPv4 type.
+	// (String) An IP address of the IPv4 type.
 	Address pulumi.StringPtrInput `pulumi:"address"`
 	// The ID of the EIP instance.
 	AllocationId pulumi.StringPtrInput `pulumi:"allocationId"`
-	// The type of the EIP instance.
+	// The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
 	EipType pulumi.StringPtrInput `pulumi:"eipType"`
 	// IPv4 private network address.
 	IntranetAddress pulumi.StringPtrInput `pulumi:"intranetAddress"`
-	// An IP address of the IPv6 type.
+	// (String) An IP address of the IPv6 type.
 	Ipv6Address pulumi.StringPtrInput `pulumi:"ipv6Address"`
 	// The instance address.
 	LoadBalancerAddresses LoadBalancerZoneMappingLoadBalancerAddressArrayInput `pulumi:"loadBalancerAddresses"`
@@ -2689,7 +2707,7 @@ func (o LoadBalancerZoneMappingOutput) ToLoadBalancerZoneMappingOutputWithContex
 	return o
 }
 
-// An IP address of the IPv4 type.
+// (String) An IP address of the IPv4 type.
 func (o LoadBalancerZoneMappingOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
@@ -2699,7 +2717,7 @@ func (o LoadBalancerZoneMappingOutput) AllocationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.AllocationId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the EIP instance.
+// The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
 func (o LoadBalancerZoneMappingOutput) EipType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.EipType }).(pulumi.StringPtrOutput)
 }
@@ -2709,7 +2727,7 @@ func (o LoadBalancerZoneMappingOutput) IntranetAddress() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.IntranetAddress }).(pulumi.StringPtrOutput)
 }
 
-// An IP address of the IPv6 type.
+// (String) An IP address of the IPv6 type.
 func (o LoadBalancerZoneMappingOutput) Ipv6Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.Ipv6Address }).(pulumi.StringPtrOutput)
 }
@@ -2752,23 +2770,23 @@ func (o LoadBalancerZoneMappingArrayOutput) Index(i pulumi.IntInput) LoadBalance
 }
 
 type LoadBalancerZoneMappingLoadBalancerAddress struct {
-	// An IP address of the IPv4 type.
+	// (String) An IP address of the IPv4 type.
 	Address *string `pulumi:"address"`
-	// The elastic IP identifier.
+	// (String) The elastic IP identifier.
 	AllocationId *string `pulumi:"allocationId"`
-	// The type of the public EIP. Value:
+	// (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
 	EipType *string `pulumi:"eipType"`
-	// IPv4 private network address.
+	// (String) IPv4 private network address.
 	IntranetAddress *string `pulumi:"intranetAddress"`
-	// The private network IPv4 address detection status of the application-oriented load balancing instance.
+	// (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
 	IntranetAddressHcStatus *string `pulumi:"intranetAddressHcStatus"`
-	// IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+	// (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
 	Ipv4LocalAddresses []string `pulumi:"ipv4LocalAddresses"`
-	// An IP address of the IPv6 type.
+	// (String) An IP address of the IPv6 type.
 	Ipv6Address *string `pulumi:"ipv6Address"`
-	// The IPv6 address detection status of the application-based load balancing instance.
+	// (String) The IPv6 address detection status of the application-based load balancing instance.
 	Ipv6AddressHcStatus *string `pulumi:"ipv6AddressHcStatus"`
-	// IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+	// (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
 	Ipv6LocalAddresses []string `pulumi:"ipv6LocalAddresses"`
 }
 
@@ -2784,23 +2802,23 @@ type LoadBalancerZoneMappingLoadBalancerAddressInput interface {
 }
 
 type LoadBalancerZoneMappingLoadBalancerAddressArgs struct {
-	// An IP address of the IPv4 type.
+	// (String) An IP address of the IPv4 type.
 	Address pulumi.StringPtrInput `pulumi:"address"`
-	// The elastic IP identifier.
+	// (String) The elastic IP identifier.
 	AllocationId pulumi.StringPtrInput `pulumi:"allocationId"`
-	// The type of the public EIP. Value:
+	// (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
 	EipType pulumi.StringPtrInput `pulumi:"eipType"`
-	// IPv4 private network address.
+	// (String) IPv4 private network address.
 	IntranetAddress pulumi.StringPtrInput `pulumi:"intranetAddress"`
-	// The private network IPv4 address detection status of the application-oriented load balancing instance.
+	// (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
 	IntranetAddressHcStatus pulumi.StringPtrInput `pulumi:"intranetAddressHcStatus"`
-	// IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+	// (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
 	Ipv4LocalAddresses pulumi.StringArrayInput `pulumi:"ipv4LocalAddresses"`
-	// An IP address of the IPv6 type.
+	// (String) An IP address of the IPv6 type.
 	Ipv6Address pulumi.StringPtrInput `pulumi:"ipv6Address"`
-	// The IPv6 address detection status of the application-based load balancing instance.
+	// (String) The IPv6 address detection status of the application-based load balancing instance.
 	Ipv6AddressHcStatus pulumi.StringPtrInput `pulumi:"ipv6AddressHcStatus"`
-	// IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+	// (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
 	Ipv6LocalAddresses pulumi.StringArrayInput `pulumi:"ipv6LocalAddresses"`
 }
 
@@ -2855,47 +2873,47 @@ func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) ToLoadBalancerZoneMapp
 	return o
 }
 
-// An IP address of the IPv4 type.
+// (String) An IP address of the IPv4 type.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
 
-// The elastic IP identifier.
+// (String) The elastic IP identifier.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) AllocationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.AllocationId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the public EIP. Value:
+// (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) EipType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.EipType }).(pulumi.StringPtrOutput)
 }
 
-// IPv4 private network address.
+// (String) IPv4 private network address.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) IntranetAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.IntranetAddress }).(pulumi.StringPtrOutput)
 }
 
-// The private network IPv4 address detection status of the application-oriented load balancing instance.
+// (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) IntranetAddressHcStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.IntranetAddressHcStatus }).(pulumi.StringPtrOutput)
 }
 
-// IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+// (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) Ipv4LocalAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) []string { return v.Ipv4LocalAddresses }).(pulumi.StringArrayOutput)
 }
 
-// An IP address of the IPv6 type.
+// (String) An IP address of the IPv6 type.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) Ipv6Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.Ipv6Address }).(pulumi.StringPtrOutput)
 }
 
-// The IPv6 address detection status of the application-based load balancing instance.
+// (String) The IPv6 address detection status of the application-based load balancing instance.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) Ipv6AddressHcStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.Ipv6AddressHcStatus }).(pulumi.StringPtrOutput)
 }
 
-// IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+// (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) Ipv6LocalAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) []string { return v.Ipv6LocalAddresses }).(pulumi.StringArrayOutput)
 }
@@ -4146,19 +4164,19 @@ func (o RuleRuleActionInsertHeaderConfigPtrOutput) ValueType() pulumi.StringPtrO
 }
 
 type RuleRuleActionRedirectConfig struct {
-	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 	Host *string `pulumi:"host"`
 	// The redirect method. Valid values: `301`, `302`, `303`, `307`, and `308`.
 	HttpCode *string `pulumi:"httpCode"`
-	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 	Path *string `pulumi:"path"`
-	// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+	// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
 	Port *string `pulumi:"port"`
-	// The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+	// The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
 	//
 	// > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
 	Protocol *string `pulumi:"protocol"`
-	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 	Query *string `pulumi:"query"`
 }
 
@@ -4174,19 +4192,19 @@ type RuleRuleActionRedirectConfigInput interface {
 }
 
 type RuleRuleActionRedirectConfigArgs struct {
-	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 	Host pulumi.StringPtrInput `pulumi:"host"`
 	// The redirect method. Valid values: `301`, `302`, `303`, `307`, and `308`.
 	HttpCode pulumi.StringPtrInput `pulumi:"httpCode"`
-	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 	Path pulumi.StringPtrInput `pulumi:"path"`
-	// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+	// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
 	Port pulumi.StringPtrInput `pulumi:"port"`
-	// The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+	// The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
 	//
 	// > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
-	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 	Query pulumi.StringPtrInput `pulumi:"query"`
 }
 
@@ -4267,7 +4285,7 @@ func (o RuleRuleActionRedirectConfigOutput) ToRuleRuleActionRedirectConfigPtrOut
 	}).(RuleRuleActionRedirectConfigPtrOutput)
 }
 
-// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 func (o RuleRuleActionRedirectConfigOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRedirectConfig) *string { return v.Host }).(pulumi.StringPtrOutput)
 }
@@ -4277,24 +4295,24 @@ func (o RuleRuleActionRedirectConfigOutput) HttpCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRedirectConfig) *string { return v.HttpCode }).(pulumi.StringPtrOutput)
 }
 
-// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRedirectConfigOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRedirectConfig) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
-// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
 func (o RuleRuleActionRedirectConfigOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRedirectConfig) *string { return v.Port }).(pulumi.StringPtrOutput)
 }
 
-// The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+// The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
 //
 // > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
 func (o RuleRuleActionRedirectConfigOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRedirectConfig) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
-// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRedirectConfigOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRedirectConfig) *string { return v.Query }).(pulumi.StringPtrOutput)
 }
@@ -4323,7 +4341,7 @@ func (o RuleRuleActionRedirectConfigPtrOutput) Elem() RuleRuleActionRedirectConf
 	}).(RuleRuleActionRedirectConfigOutput)
 }
 
-// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 func (o RuleRuleActionRedirectConfigPtrOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRedirectConfig) *string {
 		if v == nil {
@@ -4343,7 +4361,7 @@ func (o RuleRuleActionRedirectConfigPtrOutput) HttpCode() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRedirectConfigPtrOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRedirectConfig) *string {
 		if v == nil {
@@ -4353,7 +4371,7 @@ func (o RuleRuleActionRedirectConfigPtrOutput) Path() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+// The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
 func (o RuleRuleActionRedirectConfigPtrOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRedirectConfig) *string {
 		if v == nil {
@@ -4363,7 +4381,7 @@ func (o RuleRuleActionRedirectConfigPtrOutput) Port() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+// The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
 //
 // > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
 func (o RuleRuleActionRedirectConfigPtrOutput) Protocol() pulumi.StringPtrOutput {
@@ -4375,7 +4393,7 @@ func (o RuleRuleActionRedirectConfigPtrOutput) Protocol() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRedirectConfigPtrOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRedirectConfig) *string {
 		if v == nil {
@@ -4519,11 +4537,11 @@ func (o RuleRuleActionRemoveHeaderConfigPtrOutput) Key() pulumi.StringPtrOutput 
 }
 
 type RuleRuleActionRewriteConfig struct {
-	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 	Host *string `pulumi:"host"`
-	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 	Path *string `pulumi:"path"`
-	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 	Query *string `pulumi:"query"`
 }
 
@@ -4539,11 +4557,11 @@ type RuleRuleActionRewriteConfigInput interface {
 }
 
 type RuleRuleActionRewriteConfigArgs struct {
-	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+	// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 	Host pulumi.StringPtrInput `pulumi:"host"`
-	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+	// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 	Path pulumi.StringPtrInput `pulumi:"path"`
-	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+	// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 	Query pulumi.StringPtrInput `pulumi:"query"`
 }
 
@@ -4624,17 +4642,17 @@ func (o RuleRuleActionRewriteConfigOutput) ToRuleRuleActionRewriteConfigPtrOutpu
 	}).(RuleRuleActionRewriteConfigPtrOutput)
 }
 
-// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 func (o RuleRuleActionRewriteConfigOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRewriteConfig) *string { return v.Host }).(pulumi.StringPtrOutput)
 }
 
-// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRewriteConfigOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRewriteConfig) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
-// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRewriteConfigOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleRuleActionRewriteConfig) *string { return v.Query }).(pulumi.StringPtrOutput)
 }
@@ -4663,7 +4681,7 @@ func (o RuleRuleActionRewriteConfigPtrOutput) Elem() RuleRuleActionRewriteConfig
 	}).(RuleRuleActionRewriteConfigOutput)
 }
 
-// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+// The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
 func (o RuleRuleActionRewriteConfigPtrOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRewriteConfig) *string {
 		if v == nil {
@@ -4673,7 +4691,7 @@ func (o RuleRuleActionRewriteConfigPtrOutput) Host() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+// The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRewriteConfigPtrOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRewriteConfig) *string {
 		if v == nil {
@@ -4683,7 +4701,7 @@ func (o RuleRuleActionRewriteConfigPtrOutput) Path() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+// The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
 func (o RuleRuleActionRewriteConfigPtrOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleRuleActionRewriteConfig) *string {
 		if v == nil {
@@ -6929,6 +6947,181 @@ func (o RuleRuleConditionSourceIpConfigPtrOutput) Values() pulumi.StringArrayOut
 	}).(pulumi.StringArrayOutput)
 }
 
+type ServerGroupAttachmentTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// ServerGroupAttachmentTimeoutsInput is an input type that accepts ServerGroupAttachmentTimeoutsArgs and ServerGroupAttachmentTimeoutsOutput values.
+// You can construct a concrete instance of `ServerGroupAttachmentTimeoutsInput` via:
+//
+//	ServerGroupAttachmentTimeoutsArgs{...}
+type ServerGroupAttachmentTimeoutsInput interface {
+	pulumi.Input
+
+	ToServerGroupAttachmentTimeoutsOutput() ServerGroupAttachmentTimeoutsOutput
+	ToServerGroupAttachmentTimeoutsOutputWithContext(context.Context) ServerGroupAttachmentTimeoutsOutput
+}
+
+type ServerGroupAttachmentTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ServerGroupAttachmentTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerGroupAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i ServerGroupAttachmentTimeoutsArgs) ToServerGroupAttachmentTimeoutsOutput() ServerGroupAttachmentTimeoutsOutput {
+	return i.ToServerGroupAttachmentTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ServerGroupAttachmentTimeoutsArgs) ToServerGroupAttachmentTimeoutsOutputWithContext(ctx context.Context) ServerGroupAttachmentTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerGroupAttachmentTimeoutsOutput)
+}
+
+func (i ServerGroupAttachmentTimeoutsArgs) ToServerGroupAttachmentTimeoutsPtrOutput() ServerGroupAttachmentTimeoutsPtrOutput {
+	return i.ToServerGroupAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ServerGroupAttachmentTimeoutsArgs) ToServerGroupAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ServerGroupAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerGroupAttachmentTimeoutsOutput).ToServerGroupAttachmentTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ServerGroupAttachmentTimeoutsPtrInput is an input type that accepts ServerGroupAttachmentTimeoutsArgs, ServerGroupAttachmentTimeoutsPtr and ServerGroupAttachmentTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ServerGroupAttachmentTimeoutsPtrInput` via:
+//
+//	        ServerGroupAttachmentTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServerGroupAttachmentTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToServerGroupAttachmentTimeoutsPtrOutput() ServerGroupAttachmentTimeoutsPtrOutput
+	ToServerGroupAttachmentTimeoutsPtrOutputWithContext(context.Context) ServerGroupAttachmentTimeoutsPtrOutput
+}
+
+type serverGroupAttachmentTimeoutsPtrType ServerGroupAttachmentTimeoutsArgs
+
+func ServerGroupAttachmentTimeoutsPtr(v *ServerGroupAttachmentTimeoutsArgs) ServerGroupAttachmentTimeoutsPtrInput {
+	return (*serverGroupAttachmentTimeoutsPtrType)(v)
+}
+
+func (*serverGroupAttachmentTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerGroupAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i *serverGroupAttachmentTimeoutsPtrType) ToServerGroupAttachmentTimeoutsPtrOutput() ServerGroupAttachmentTimeoutsPtrOutput {
+	return i.ToServerGroupAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *serverGroupAttachmentTimeoutsPtrType) ToServerGroupAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ServerGroupAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerGroupAttachmentTimeoutsPtrOutput)
+}
+
+type ServerGroupAttachmentTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ServerGroupAttachmentTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerGroupAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o ServerGroupAttachmentTimeoutsOutput) ToServerGroupAttachmentTimeoutsOutput() ServerGroupAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o ServerGroupAttachmentTimeoutsOutput) ToServerGroupAttachmentTimeoutsOutputWithContext(ctx context.Context) ServerGroupAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o ServerGroupAttachmentTimeoutsOutput) ToServerGroupAttachmentTimeoutsPtrOutput() ServerGroupAttachmentTimeoutsPtrOutput {
+	return o.ToServerGroupAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ServerGroupAttachmentTimeoutsOutput) ToServerGroupAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ServerGroupAttachmentTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerGroupAttachmentTimeouts) *ServerGroupAttachmentTimeouts {
+		return &v
+	}).(ServerGroupAttachmentTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerGroupAttachmentTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerGroupAttachmentTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ServerGroupAttachmentTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerGroupAttachmentTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerGroupAttachmentTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerGroupAttachmentTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ServerGroupAttachmentTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ServerGroupAttachmentTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerGroupAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o ServerGroupAttachmentTimeoutsPtrOutput) ToServerGroupAttachmentTimeoutsPtrOutput() ServerGroupAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServerGroupAttachmentTimeoutsPtrOutput) ToServerGroupAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ServerGroupAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServerGroupAttachmentTimeoutsPtrOutput) Elem() ServerGroupAttachmentTimeoutsOutput {
+	return o.ApplyT(func(v *ServerGroupAttachmentTimeouts) ServerGroupAttachmentTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ServerGroupAttachmentTimeouts
+		return ret
+	}).(ServerGroupAttachmentTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerGroupAttachmentTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerGroupAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ServerGroupAttachmentTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerGroupAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerGroupAttachmentTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerGroupAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type ServerGroupConnectionDrainConfig struct {
 	// Specifies whether to enable connection draining. Valid values:
 	ConnectionDrainEnabled *bool `pulumi:"connectionDrainEnabled"`
@@ -7116,23 +7309,23 @@ type ServerGroupHealthCheckConfig struct {
 	HealthCheckEnabled bool `pulumi:"healthCheckEnabled"`
 	// The domain name that is used for health checks.
 	//
-	// *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+	// * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
 	//
-	// *   **Custom Domain Name**: Enter a domain name.
+	// * **Custom Domain Name**: Enter a domain name.
 	//
-	// *   The domain name must be 1 to 80 characters in length.
-	// *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-	// *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-	// *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-	// *   The domain name cannot start or end with a hyphen (-).
+	// * The domain name must be 1 to 80 characters in length.
+	// * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+	// * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+	// * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+	// * The domain name cannot start or end with a hyphen (-).
 	//
 	// > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
 	HealthCheckHost *string `pulumi:"healthCheckHost"`
 	// The HTTP version that is used for health checks. Valid values:
 	//
-	// *   **HTTP1.0**
+	// * **HTTP1.0**
 	//
-	// *   **HTTP1.1**
+	// * **HTTP1.1**
 	//
 	// > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
 	HealthCheckHttpVersion *string `pulumi:"healthCheckHttpVersion"`
@@ -7144,11 +7337,11 @@ type ServerGroupHealthCheckConfig struct {
 	HealthCheckInterval *int `pulumi:"healthCheckInterval"`
 	// The HTTP method that is used for health checks. Valid values:
 	//
-	// *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+	// * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
 	//
-	// *   `POST`: gRPC health checks use the POST method by default.
+	// * `POST`: gRPC health checks use the POST method by default.
 	//
-	// *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+	// * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
 	//
 	// > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
 	HealthCheckMethod *string `pulumi:"healthCheckMethod"`
@@ -7211,23 +7404,23 @@ type ServerGroupHealthCheckConfigArgs struct {
 	HealthCheckEnabled pulumi.BoolInput `pulumi:"healthCheckEnabled"`
 	// The domain name that is used for health checks.
 	//
-	// *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+	// * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
 	//
-	// *   **Custom Domain Name**: Enter a domain name.
+	// * **Custom Domain Name**: Enter a domain name.
 	//
-	// *   The domain name must be 1 to 80 characters in length.
-	// *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-	// *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-	// *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-	// *   The domain name cannot start or end with a hyphen (-).
+	// * The domain name must be 1 to 80 characters in length.
+	// * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+	// * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+	// * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+	// * The domain name cannot start or end with a hyphen (-).
 	//
 	// > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
 	HealthCheckHost pulumi.StringPtrInput `pulumi:"healthCheckHost"`
 	// The HTTP version that is used for health checks. Valid values:
 	//
-	// *   **HTTP1.0**
+	// * **HTTP1.0**
 	//
-	// *   **HTTP1.1**
+	// * **HTTP1.1**
 	//
 	// > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
 	HealthCheckHttpVersion pulumi.StringPtrInput `pulumi:"healthCheckHttpVersion"`
@@ -7239,11 +7432,11 @@ type ServerGroupHealthCheckConfigArgs struct {
 	HealthCheckInterval pulumi.IntPtrInput `pulumi:"healthCheckInterval"`
 	// The HTTP method that is used for health checks. Valid values:
 	//
-	// *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+	// * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
 	//
-	// *   `POST`: gRPC health checks use the POST method by default.
+	// * `POST`: gRPC health checks use the POST method by default.
 	//
-	// *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+	// * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
 	//
 	// > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
 	HealthCheckMethod pulumi.StringPtrInput `pulumi:"healthCheckMethod"`
@@ -7380,15 +7573,15 @@ func (o ServerGroupHealthCheckConfigOutput) HealthCheckEnabled() pulumi.BoolOutp
 
 // The domain name that is used for health checks.
 //
-// *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+// * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
 //
-// *   **Custom Domain Name**: Enter a domain name.
+// * **Custom Domain Name**: Enter a domain name.
 //
-// *   The domain name must be 1 to 80 characters in length.
-// *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-// *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-// *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-// *   The domain name cannot start or end with a hyphen (-).
+// * The domain name must be 1 to 80 characters in length.
+// * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+// * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+// * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+// * The domain name cannot start or end with a hyphen (-).
 //
 // > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
 func (o ServerGroupHealthCheckConfigOutput) HealthCheckHost() pulumi.StringPtrOutput {
@@ -7397,9 +7590,9 @@ func (o ServerGroupHealthCheckConfigOutput) HealthCheckHost() pulumi.StringPtrOu
 
 // The HTTP version that is used for health checks. Valid values:
 //
-// *   **HTTP1.0**
+// * **HTTP1.0**
 //
-// *   **HTTP1.1**
+// * **HTTP1.1**
 //
 // > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
 func (o ServerGroupHealthCheckConfigOutput) HealthCheckHttpVersion() pulumi.StringPtrOutput {
@@ -7417,11 +7610,11 @@ func (o ServerGroupHealthCheckConfigOutput) HealthCheckInterval() pulumi.IntPtrO
 
 // The HTTP method that is used for health checks. Valid values:
 //
-// *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+// * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
 //
-// *   `POST`: gRPC health checks use the POST method by default.
+// * `POST`: gRPC health checks use the POST method by default.
 //
-// *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+// * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
 //
 // > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
 func (o ServerGroupHealthCheckConfigOutput) HealthCheckMethod() pulumi.StringPtrOutput {
@@ -7536,15 +7729,15 @@ func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckEnabled() pulumi.BoolP
 
 // The domain name that is used for health checks.
 //
-// *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+// * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
 //
-// *   **Custom Domain Name**: Enter a domain name.
+// * **Custom Domain Name**: Enter a domain name.
 //
-// *   The domain name must be 1 to 80 characters in length.
-// *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-// *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-// *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-// *   The domain name cannot start or end with a hyphen (-).
+// * The domain name must be 1 to 80 characters in length.
+// * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+// * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+// * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+// * The domain name cannot start or end with a hyphen (-).
 //
 // > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
 func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckHost() pulumi.StringPtrOutput {
@@ -7558,9 +7751,9 @@ func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckHost() pulumi.StringPt
 
 // The HTTP version that is used for health checks. Valid values:
 //
-// *   **HTTP1.0**
+// * **HTTP1.0**
 //
-// *   **HTTP1.1**
+// * **HTTP1.1**
 //
 // > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
 func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckHttpVersion() pulumi.StringPtrOutput {
@@ -7588,11 +7781,11 @@ func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckInterval() pulumi.IntP
 
 // The HTTP method that is used for health checks. Valid values:
 //
-// *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+// * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
 //
-// *   `POST`: gRPC health checks use the POST method by default.
+// * `POST`: gRPC health checks use the POST method by default.
 //
-// *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+// * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
 //
 // > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
 func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckMethod() pulumi.StringPtrOutput {
@@ -7684,13 +7877,13 @@ type ServerGroupServer struct {
 	Port *int `pulumi:"port"`
 	// Specifies whether to enable the remote IP feature. You can specify at most 200 servers in each call. Default values:
 	RemoteIpEnabled *bool `pulumi:"remoteIpEnabled"`
-	// The ID of the server group.
+	// (String) The ID of the server group.
 	ServerGroupId *string `pulumi:"serverGroupId"`
 	// The ID of the backend server. You can specify at most 200 servers in each call.
 	//
-	// *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+	// * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
 	//
-	// *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+	// * If the server group is of the `Ip` type, set ServerId to IP addresses.
 	//
 	// > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
 	ServerId string `pulumi:"serverId"`
@@ -7706,12 +7899,13 @@ type ServerGroupServer struct {
 	// - `Ip`: IP address
 	// - `Fc`: Function Compute
 	ServerType string `pulumi:"serverType"`
-	// The status of the resource
+	// (String) The addition status of the backend server. Value:
 	Status *string `pulumi:"status"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
 	//
 	// > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-	// **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+	//
+	// > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
 	Weight *int `pulumi:"weight"`
 }
 
@@ -7735,13 +7929,13 @@ type ServerGroupServerArgs struct {
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// Specifies whether to enable the remote IP feature. You can specify at most 200 servers in each call. Default values:
 	RemoteIpEnabled pulumi.BoolPtrInput `pulumi:"remoteIpEnabled"`
-	// The ID of the server group.
+	// (String) The ID of the server group.
 	ServerGroupId pulumi.StringPtrInput `pulumi:"serverGroupId"`
 	// The ID of the backend server. You can specify at most 200 servers in each call.
 	//
-	// *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+	// * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
 	//
-	// *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+	// * If the server group is of the `Ip` type, set ServerId to IP addresses.
 	//
 	// > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
 	ServerId pulumi.StringInput `pulumi:"serverId"`
@@ -7757,12 +7951,13 @@ type ServerGroupServerArgs struct {
 	// - `Ip`: IP address
 	// - `Fc`: Function Compute
 	ServerType pulumi.StringInput `pulumi:"serverType"`
-	// The status of the resource
+	// (String) The addition status of the backend server. Value:
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
 	//
 	// > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-	// **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+	//
+	// > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
 	Weight pulumi.IntPtrInput `pulumi:"weight"`
 }
 
@@ -7834,16 +8029,16 @@ func (o ServerGroupServerOutput) RemoteIpEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerGroupServer) *bool { return v.RemoteIpEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of the server group.
+// (String) The ID of the server group.
 func (o ServerGroupServerOutput) ServerGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupServer) *string { return v.ServerGroupId }).(pulumi.StringPtrOutput)
 }
 
 // The ID of the backend server. You can specify at most 200 servers in each call.
 //
-// *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+// * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
 //
-// *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+// * If the server group is of the `Ip` type, set ServerId to IP addresses.
 //
 // > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
 func (o ServerGroupServerOutput) ServerId() pulumi.StringOutput {
@@ -7868,7 +8063,7 @@ func (o ServerGroupServerOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v ServerGroupServer) string { return v.ServerType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The addition status of the backend server. Value:
 func (o ServerGroupServerOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupServer) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -7876,7 +8071,8 @@ func (o ServerGroupServerOutput) Status() pulumi.StringPtrOutput {
 // The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
 //
 // > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-// **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+//
+// > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
 func (o ServerGroupServerOutput) Weight() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerGroupServer) *int { return v.Weight }).(pulumi.IntPtrOutput)
 }
@@ -7904,9 +8100,9 @@ func (o ServerGroupServerArrayOutput) Index(i pulumi.IntInput) ServerGroupServer
 type ServerGroupSlowStartConfig struct {
 	// The duration of a slow start.
 	//
-	// Valid values: 30 to 900.
+	// Valid values: `30` to `900`.
 	//
-	// Default value: 30.
+	// Default value: `30`.
 	SlowStartDuration *int `pulumi:"slowStartDuration"`
 	// Indicates whether slow starts are enabled. Valid values:
 	SlowStartEnabled *bool `pulumi:"slowStartEnabled"`
@@ -7926,9 +8122,9 @@ type ServerGroupSlowStartConfigInput interface {
 type ServerGroupSlowStartConfigArgs struct {
 	// The duration of a slow start.
 	//
-	// Valid values: 30 to 900.
+	// Valid values: `30` to `900`.
 	//
-	// Default value: 30.
+	// Default value: `30`.
 	SlowStartDuration pulumi.IntPtrInput `pulumi:"slowStartDuration"`
 	// Indicates whether slow starts are enabled. Valid values:
 	SlowStartEnabled pulumi.BoolPtrInput `pulumi:"slowStartEnabled"`
@@ -8013,9 +8209,9 @@ func (o ServerGroupSlowStartConfigOutput) ToServerGroupSlowStartConfigPtrOutputW
 
 // The duration of a slow start.
 //
-// Valid values: 30 to 900.
+// Valid values: `30` to `900`.
 //
-// Default value: 30.
+// Default value: `30`.
 func (o ServerGroupSlowStartConfigOutput) SlowStartDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerGroupSlowStartConfig) *int { return v.SlowStartDuration }).(pulumi.IntPtrOutput)
 }
@@ -8051,9 +8247,9 @@ func (o ServerGroupSlowStartConfigPtrOutput) Elem() ServerGroupSlowStartConfigOu
 
 // The duration of a slow start.
 //
-// Valid values: 30 to 900.
+// Valid values: `30` to `900`.
 //
-// Default value: 30.
+// Default value: `30`.
 func (o ServerGroupSlowStartConfigPtrOutput) SlowStartDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServerGroupSlowStartConfig) *int {
 		if v == nil {
@@ -8092,11 +8288,11 @@ type ServerGroupStickySessionConfig struct {
 	StickySessionEnabled *bool `pulumi:"stickySessionEnabled"`
 	// The method that is used to handle a cookie. Valid values:
 	//
-	// *   `Insert`: inserts a cookie.
+	// * `Insert`: inserts a cookie.
 	//
 	// ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
 	//
-	// *   `Server`: rewrites a cookie.
+	// * `Server`: rewrites a cookie.
 	//
 	// When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
 	//
@@ -8134,11 +8330,11 @@ type ServerGroupStickySessionConfigArgs struct {
 	StickySessionEnabled pulumi.BoolPtrInput `pulumi:"stickySessionEnabled"`
 	// The method that is used to handle a cookie. Valid values:
 	//
-	// *   `Insert`: inserts a cookie.
+	// * `Insert`: inserts a cookie.
 	//
 	// ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
 	//
-	// *   `Server`: rewrites a cookie.
+	// * `Server`: rewrites a cookie.
 	//
 	// When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
 	//
@@ -8250,11 +8446,11 @@ func (o ServerGroupStickySessionConfigOutput) StickySessionEnabled() pulumi.Bool
 
 // The method that is used to handle a cookie. Valid values:
 //
-// *   `Insert`: inserts a cookie.
+// * `Insert`: inserts a cookie.
 //
 // ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
 //
-// *   `Server`: rewrites a cookie.
+// * `Server`: rewrites a cookie.
 //
 // When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
 //
@@ -8329,11 +8525,11 @@ func (o ServerGroupStickySessionConfigPtrOutput) StickySessionEnabled() pulumi.B
 
 // The method that is used to handle a cookie. Valid values:
 //
-// *   `Insert`: inserts a cookie.
+// * `Insert`: inserts a cookie.
 //
 // ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
 //
-// *   `Server`: rewrites a cookie.
+// * `Server`: rewrites a cookie.
 //
 // When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
 //
@@ -8348,7 +8544,7 @@ func (o ServerGroupStickySessionConfigPtrOutput) StickySessionType() pulumi.Stri
 }
 
 type ServerGroupUchConfig struct {
-	// The parameter type. Only QueryString can be filled.
+	// The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
 	Type *string `pulumi:"type"`
 	// Consistency hash parameter value
 	Value *string `pulumi:"value"`
@@ -8366,7 +8562,7 @@ type ServerGroupUchConfigInput interface {
 }
 
 type ServerGroupUchConfigArgs struct {
-	// The parameter type. Only QueryString can be filled.
+	// The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Consistency hash parameter value
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -8449,7 +8645,7 @@ func (o ServerGroupUchConfigOutput) ToServerGroupUchConfigPtrOutputWithContext(c
 	}).(ServerGroupUchConfigPtrOutput)
 }
 
-// The parameter type. Only QueryString can be filled.
+// The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
 func (o ServerGroupUchConfigOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupUchConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -8483,7 +8679,7 @@ func (o ServerGroupUchConfigPtrOutput) Elem() ServerGroupUchConfigOutput {
 	}).(ServerGroupUchConfigOutput)
 }
 
-// The parameter type. Only QueryString can be filled.
+// The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
 func (o ServerGroupUchConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServerGroupUchConfig) *string {
 		if v == nil {
@@ -8506,17 +8702,17 @@ func (o ServerGroupUchConfigPtrOutput) Value() pulumi.StringPtrOutput {
 type GetAclsAcl struct {
 	// ACL Entries.
 	AclEntries []GetAclsAclAclEntry `pulumi:"aclEntries"`
-	// Access Control Policy ID.
+	// (String) Access Control Policy ID.
 	AclId string `pulumi:"aclId"`
 	// The ACL Name.
 	AclName string `pulumi:"aclName"`
-	// Address Protocol Version.
+	// (String) Address Protocol Version.
 	AddressIpVersion string `pulumi:"addressIpVersion"`
-	// The ID of the Acl.
+	// (String) The ID of the Acl.
 	Id string `pulumi:"id"`
 	// Resource Group to Which the Number.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The state of the ACL. Valid values:`Provisioning` , `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+	// The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status string `pulumi:"status"`
 }
 
@@ -8534,17 +8730,17 @@ type GetAclsAclInput interface {
 type GetAclsAclArgs struct {
 	// ACL Entries.
 	AclEntries GetAclsAclAclEntryArrayInput `pulumi:"aclEntries"`
-	// Access Control Policy ID.
+	// (String) Access Control Policy ID.
 	AclId pulumi.StringInput `pulumi:"aclId"`
 	// The ACL Name.
 	AclName pulumi.StringInput `pulumi:"aclName"`
-	// Address Protocol Version.
+	// (String) Address Protocol Version.
 	AddressIpVersion pulumi.StringInput `pulumi:"addressIpVersion"`
-	// The ID of the Acl.
+	// (String) The ID of the Acl.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Resource Group to Which the Number.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The state of the ACL. Valid values:`Provisioning` , `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+	// The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -8604,7 +8800,7 @@ func (o GetAclsAclOutput) AclEntries() GetAclsAclAclEntryArrayOutput {
 	return o.ApplyT(func(v GetAclsAcl) []GetAclsAclAclEntry { return v.AclEntries }).(GetAclsAclAclEntryArrayOutput)
 }
 
-// Access Control Policy ID.
+// (String) Access Control Policy ID.
 func (o GetAclsAclOutput) AclId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.AclId }).(pulumi.StringOutput)
 }
@@ -8614,12 +8810,12 @@ func (o GetAclsAclOutput) AclName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.AclName }).(pulumi.StringOutput)
 }
 
-// Address Protocol Version.
+// (String) Address Protocol Version.
 func (o GetAclsAclOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the Acl.
+// (String) The ID of the Acl.
 func (o GetAclsAclOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8629,7 +8825,7 @@ func (o GetAclsAclOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The state of the ACL. Valid values:`Provisioning` , `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+// The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 func (o GetAclsAclOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8655,11 +8851,11 @@ func (o GetAclsAclArrayOutput) Index(i pulumi.IntInput) GetAclsAclOutput {
 }
 
 type GetAclsAclAclEntry struct {
-	// Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
+	// (String) Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
 	Description string `pulumi:"description"`
-	// The resource ID in terraform of Acl.
+	// (String) The resource ID in terraform of Acl.
 	Entry string `pulumi:"entry"`
-	// The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+	// The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status string `pulumi:"status"`
 }
 
@@ -8675,11 +8871,11 @@ type GetAclsAclAclEntryInput interface {
 }
 
 type GetAclsAclAclEntryArgs struct {
-	// Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
+	// (String) Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The resource ID in terraform of Acl.
+	// (String) The resource ID in terraform of Acl.
 	Entry pulumi.StringInput `pulumi:"entry"`
-	// The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+	// The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -8734,17 +8930,17 @@ func (o GetAclsAclAclEntryOutput) ToGetAclsAclAclEntryOutputWithContext(ctx cont
 	return o
 }
 
-// Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
+// (String) Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
 func (o GetAclsAclAclEntryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAclAclEntry) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Acl.
+// (String) The resource ID in terraform of Acl.
 func (o GetAclsAclAclEntryOutput) Entry() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAclAclEntry) string { return v.Entry }).(pulumi.StringOutput)
 }
 
-// The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+// The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 func (o GetAclsAclAclEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAclAclEntry) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8770,25 +8966,27 @@ func (o GetAclsAclAclEntryArrayOutput) Index(i pulumi.IntInput) GetAclsAclAclEnt
 }
 
 type GetAscriptsAscript struct {
-	// Script identification.
+	// (String) Script identification.
 	AscriptId string `pulumi:"ascriptId"`
 	// Script name.
 	AscriptName string `pulumi:"ascriptName"`
-	// Whether scripts are enabled.
+	// (Bool) Whether scripts are enabled.
 	Enabled bool `pulumi:"enabled"`
-	// Whether extension parameters are enabled.
+	// (Bool) Whether extension parameters are enabled.
 	ExtAttributeEnabled bool `pulumi:"extAttributeEnabled"`
 	// Extended attribute list.
 	ExtAttributes []GetAscriptsAscriptExtAttribute `pulumi:"extAttributes"`
-	Id            string                           `pulumi:"id"`
+	// (String) The ID of the AScript.
+	Id string `pulumi:"id"`
 	// Listener ID of script attribution
-	ListenerId     string `pulumi:"listenerId"`
+	ListenerId string `pulumi:"listenerId"`
+	// (String) The ID of the load balancer to which the listener belongs.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// Script execution location.
+	// (String) Script execution location.
 	Position string `pulumi:"position"`
-	// Script content.
+	// (String) Script content.
 	ScriptContent string `pulumi:"scriptContent"`
-	// Script status.
+	// (String) Script status.
 	Status string `pulumi:"status"`
 }
 
@@ -8804,25 +9002,27 @@ type GetAscriptsAscriptInput interface {
 }
 
 type GetAscriptsAscriptArgs struct {
-	// Script identification.
+	// (String) Script identification.
 	AscriptId pulumi.StringInput `pulumi:"ascriptId"`
 	// Script name.
 	AscriptName pulumi.StringInput `pulumi:"ascriptName"`
-	// Whether scripts are enabled.
+	// (Bool) Whether scripts are enabled.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// Whether extension parameters are enabled.
+	// (Bool) Whether extension parameters are enabled.
 	ExtAttributeEnabled pulumi.BoolInput `pulumi:"extAttributeEnabled"`
 	// Extended attribute list.
 	ExtAttributes GetAscriptsAscriptExtAttributeArrayInput `pulumi:"extAttributes"`
-	Id            pulumi.StringInput                       `pulumi:"id"`
+	// (String) The ID of the AScript.
+	Id pulumi.StringInput `pulumi:"id"`
 	// Listener ID of script attribution
-	ListenerId     pulumi.StringInput `pulumi:"listenerId"`
+	ListenerId pulumi.StringInput `pulumi:"listenerId"`
+	// (String) The ID of the load balancer to which the listener belongs.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
-	// Script execution location.
+	// (String) Script execution location.
 	Position pulumi.StringInput `pulumi:"position"`
-	// Script content.
+	// (String) Script content.
 	ScriptContent pulumi.StringInput `pulumi:"scriptContent"`
-	// Script status.
+	// (String) Script status.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -8877,7 +9077,7 @@ func (o GetAscriptsAscriptOutput) ToGetAscriptsAscriptOutputWithContext(ctx cont
 	return o
 }
 
-// Script identification.
+// (String) Script identification.
 func (o GetAscriptsAscriptOutput) AscriptId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.AscriptId }).(pulumi.StringOutput)
 }
@@ -8887,12 +9087,12 @@ func (o GetAscriptsAscriptOutput) AscriptName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.AscriptName }).(pulumi.StringOutput)
 }
 
-// Whether scripts are enabled.
+// (Bool) Whether scripts are enabled.
 func (o GetAscriptsAscriptOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Whether extension parameters are enabled.
+// (Bool) Whether extension parameters are enabled.
 func (o GetAscriptsAscriptOutput) ExtAttributeEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) bool { return v.ExtAttributeEnabled }).(pulumi.BoolOutput)
 }
@@ -8902,6 +9102,7 @@ func (o GetAscriptsAscriptOutput) ExtAttributes() GetAscriptsAscriptExtAttribute
 	return o.ApplyT(func(v GetAscriptsAscript) []GetAscriptsAscriptExtAttribute { return v.ExtAttributes }).(GetAscriptsAscriptExtAttributeArrayOutput)
 }
 
+// (String) The ID of the AScript.
 func (o GetAscriptsAscriptOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8911,21 +9112,22 @@ func (o GetAscriptsAscriptOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the load balancer to which the listener belongs.
 func (o GetAscriptsAscriptOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Script execution location.
+// (String) Script execution location.
 func (o GetAscriptsAscriptOutput) Position() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.Position }).(pulumi.StringOutput)
 }
 
-// Script content.
+// (String) Script content.
 func (o GetAscriptsAscriptOutput) ScriptContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.ScriptContent }).(pulumi.StringOutput)
 }
 
-// Script status.
+// (String) Script status.
 func (o GetAscriptsAscriptOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscript) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8951,9 +9153,9 @@ func (o GetAscriptsAscriptArrayOutput) Index(i pulumi.IntInput) GetAscriptsAscri
 }
 
 type GetAscriptsAscriptExtAttribute struct {
-	// The key of the extended attribute.
+	// (String) The key of the extended attribute.
 	AttributeKey string `pulumi:"attributeKey"`
-	// The value of the extended attribute.
+	// (String) The value of the extended attribute.
 	AttributeValue string `pulumi:"attributeValue"`
 }
 
@@ -8969,9 +9171,9 @@ type GetAscriptsAscriptExtAttributeInput interface {
 }
 
 type GetAscriptsAscriptExtAttributeArgs struct {
-	// The key of the extended attribute.
+	// (String) The key of the extended attribute.
 	AttributeKey pulumi.StringInput `pulumi:"attributeKey"`
-	// The value of the extended attribute.
+	// (String) The value of the extended attribute.
 	AttributeValue pulumi.StringInput `pulumi:"attributeValue"`
 }
 
@@ -9026,12 +9228,12 @@ func (o GetAscriptsAscriptExtAttributeOutput) ToGetAscriptsAscriptExtAttributeOu
 	return o
 }
 
-// The key of the extended attribute.
+// (String) The key of the extended attribute.
 func (o GetAscriptsAscriptExtAttributeOutput) AttributeKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscriptExtAttribute) string { return v.AttributeKey }).(pulumi.StringOutput)
 }
 
-// The value of the extended attribute.
+// (String) The value of the extended attribute.
 func (o GetAscriptsAscriptExtAttributeOutput) AttributeValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsAscriptExtAttribute) string { return v.AttributeValue }).(pulumi.StringOutput)
 }
@@ -9057,33 +9259,33 @@ func (o GetAscriptsAscriptExtAttributeArrayOutput) Index(i pulumi.IntInput) GetA
 }
 
 type GetHealthCheckTemplatesTemplate struct {
-	// The HTTP status code that indicates a successful health check.
+	// (List) The HTTP status code that indicates a successful health check.
 	HealthCheckCodes []string `pulumi:"healthCheckCodes"`
-	// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`  0 `. This default value indicates that the backend server is used for health checks.
+	// (Int) The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`0`. This default value indicates that the backend server is used for health checks.
 	HealthCheckConnectPort int `pulumi:"healthCheckConnectPort"`
-	// The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
+	// (String) The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
 	HealthCheckHost string `pulumi:"healthCheckHost"`
-	// The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
+	// (String) The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
 	HealthCheckHttpVersion string `pulumi:"healthCheckHttpVersion"`
-	// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+	// (Int) The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
 	HealthCheckInterval int `pulumi:"healthCheckInterval"`
-	// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+	// (String) The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
 	HealthCheckMethod string `pulumi:"healthCheckMethod"`
-	// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `  _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/) `.
+	// (String) The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
 	HealthCheckPath string `pulumi:"healthCheckPath"`
-	// The protocol that is used for health checks.  Valid values: HTTP and TCP.  Default value: HTTP.
+	// (String) The protocol that is used for health checks.  Valid values: `HTTP` and `TCP`.  Default value: `HTTP`.
 	HealthCheckProtocol string `pulumi:"healthCheckProtocol"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	HealthCheckTemplateId string `pulumi:"healthCheckTemplateId"`
 	// The name of the health check template.  The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
 	HealthCheckTemplateName string `pulumi:"healthCheckTemplateName"`
-	// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
+	// (Int) The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
 	HealthCheckTimeout int `pulumi:"healthCheckTimeout"`
-	// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+	// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
 	HealthyThreshold int `pulumi:"healthyThreshold"`
-	// The ID of the Health Check Template.
+	// (String) The ID of the Health Check Template.
 	Id string `pulumi:"id"`
-	// The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+	// (Int) The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
 	UnhealthyThreshold int `pulumi:"unhealthyThreshold"`
 }
 
@@ -9099,33 +9301,33 @@ type GetHealthCheckTemplatesTemplateInput interface {
 }
 
 type GetHealthCheckTemplatesTemplateArgs struct {
-	// The HTTP status code that indicates a successful health check.
+	// (List) The HTTP status code that indicates a successful health check.
 	HealthCheckCodes pulumi.StringArrayInput `pulumi:"healthCheckCodes"`
-	// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`  0 `. This default value indicates that the backend server is used for health checks.
+	// (Int) The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`0`. This default value indicates that the backend server is used for health checks.
 	HealthCheckConnectPort pulumi.IntInput `pulumi:"healthCheckConnectPort"`
-	// The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
+	// (String) The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
 	HealthCheckHost pulumi.StringInput `pulumi:"healthCheckHost"`
-	// The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
+	// (String) The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
 	HealthCheckHttpVersion pulumi.StringInput `pulumi:"healthCheckHttpVersion"`
-	// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+	// (Int) The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
 	HealthCheckInterval pulumi.IntInput `pulumi:"healthCheckInterval"`
-	// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+	// (String) The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
 	HealthCheckMethod pulumi.StringInput `pulumi:"healthCheckMethod"`
-	// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `  _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/) `.
+	// (String) The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
 	HealthCheckPath pulumi.StringInput `pulumi:"healthCheckPath"`
-	// The protocol that is used for health checks.  Valid values: HTTP and TCP.  Default value: HTTP.
+	// (String) The protocol that is used for health checks.  Valid values: `HTTP` and `TCP`.  Default value: `HTTP`.
 	HealthCheckProtocol pulumi.StringInput `pulumi:"healthCheckProtocol"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	HealthCheckTemplateId pulumi.StringInput `pulumi:"healthCheckTemplateId"`
 	// The name of the health check template.  The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
 	HealthCheckTemplateName pulumi.StringInput `pulumi:"healthCheckTemplateName"`
-	// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
+	// (Int) The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
 	HealthCheckTimeout pulumi.IntInput `pulumi:"healthCheckTimeout"`
-	// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+	// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
 	HealthyThreshold pulumi.IntInput `pulumi:"healthyThreshold"`
-	// The ID of the Health Check Template.
+	// (String) The ID of the Health Check Template.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+	// (Int) The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
 	UnhealthyThreshold pulumi.IntInput `pulumi:"unhealthyThreshold"`
 }
 
@@ -9180,47 +9382,47 @@ func (o GetHealthCheckTemplatesTemplateOutput) ToGetHealthCheckTemplatesTemplate
 	return o
 }
 
-// The HTTP status code that indicates a successful health check.
+// (List) The HTTP status code that indicates a successful health check.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckCodes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) []string { return v.HealthCheckCodes }).(pulumi.StringArrayOutput)
 }
 
-// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`  0 `. This default value indicates that the backend server is used for health checks.
+// (Int) The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`0`. This default value indicates that the backend server is used for health checks.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckConnectPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) int { return v.HealthCheckConnectPort }).(pulumi.IntOutput)
 }
 
-// The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
+// (String) The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckHost }).(pulumi.StringOutput)
 }
 
-// The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
+// (String) The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckHttpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckHttpVersion }).(pulumi.StringOutput)
 }
 
-// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+// (Int) The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) int { return v.HealthCheckInterval }).(pulumi.IntOutput)
 }
 
-// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+// (String) The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckMethod }).(pulumi.StringOutput)
 }
 
-// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `  _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/) `.
+// (String) The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckPath }).(pulumi.StringOutput)
 }
 
-// The protocol that is used for health checks.  Valid values: HTTP and TCP.  Default value: HTTP.
+// (String) The protocol that is used for health checks.  Valid values: `HTTP` and `TCP`.  Default value: `HTTP`.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckProtocol }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckTemplateId }).(pulumi.StringOutput)
 }
@@ -9230,22 +9432,22 @@ func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckTemplateName() pulumi.
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.HealthCheckTemplateName }).(pulumi.StringOutput)
 }
 
-// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
+// (Int) The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthCheckTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) int { return v.HealthCheckTimeout }).(pulumi.IntOutput)
 }
 
-// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
 func (o GetHealthCheckTemplatesTemplateOutput) HealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) int { return v.HealthyThreshold }).(pulumi.IntOutput)
 }
 
-// The ID of the Health Check Template.
+// (String) The ID of the Health Check Template.
 func (o GetHealthCheckTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+// (Int) The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
 func (o GetHealthCheckTemplatesTemplateOutput) UnhealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHealthCheckTemplatesTemplate) int { return v.UnhealthyThreshold }).(pulumi.IntOutput)
 }
@@ -9271,9 +9473,7 @@ func (o GetHealthCheckTemplatesTemplateArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetListenersListener struct {
-	// Indicates whether the access log has a custom header field. Valid values: true and false. Default value: false.
-	//
-	// > **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+	// (Bool) Indicates whether the access log has a custom header field. Valid values: `true` and `false`. Default value: `false`.
 	AccessLogRecordCustomizedHeadersEnabled bool `pulumi:"accessLogRecordCustomizedHeadersEnabled"`
 	// Xtrace Configuration Information.
 	AccessLogTracingConfigs []GetListenersListenerAccessLogTracingConfig `pulumi:"accessLogTracingConfigs"`
@@ -9283,39 +9483,35 @@ type GetListenersListener struct {
 	Certificates []GetListenersListenerCertificate `pulumi:"certificates"`
 	// The Default Rule Action List.
 	DefaultActions []GetListenersListenerDefaultAction `pulumi:"defaultActions"`
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
+	// (Bool) Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
 	GzipEnabled bool `pulumi:"gzipEnabled"`
-	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
-	//
-	// > **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+	// (Bool) Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
 	Http2Enabled bool `pulumi:"http2Enabled"`
-	// The ID of the Listener.
+	// (String) The ID of the Listener.
 	Id string `pulumi:"id"`
-	// Specify the Connection Idle Timeout Value: `1` to `60`. Unit: Seconds.
+	// (Int) Specify the Connection Idle Timeout Value: `1` to `600`. Unit: Seconds.
 	IdleTimeout int `pulumi:"idleTimeout"`
-	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
+	// (String) Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription string `pulumi:"listenerDescription"`
-	// on Behalf of the Resource Level Id of the Resources Property Fields.
+	// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
 	ListenerId string `pulumi:"listenerId"`
-	// The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
+	// (Int) The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
 	ListenerPort int `pulumi:"listenerPort"`
 	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
 	ListenerProtocol string `pulumi:"listenerProtocol"`
-	// The ALB Instance Id.
+	// (String) The ALB Instance Id.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// This Request Returned by the Maximum Number of Records.
 	MaxResults string `pulumi:"maxResults"`
-	// The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
+	// (String) The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
 	NextToken string `pulumi:"nextToken"`
 	// Configuration Associated with the QuIC Listening.
 	QuicConfigs []GetListenersListenerQuicConfig `pulumi:"quicConfigs"`
-	// The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: 60. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// (Int) The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: `60`. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout int `pulumi:"requestTimeout"`
-	// Security Policy.
-	//
-	// > **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+	// (String) Security Policy.
 	SecurityPolicyId string `pulumi:"securityPolicyId"`
-	// The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+	// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
 	Status string `pulumi:"status"`
 	// xforwardfor Related Attribute Configuration.
 	XforwardedForConfigs []GetListenersListenerXforwardedForConfig `pulumi:"xforwardedForConfigs"`
@@ -9333,9 +9529,7 @@ type GetListenersListenerInput interface {
 }
 
 type GetListenersListenerArgs struct {
-	// Indicates whether the access log has a custom header field. Valid values: true and false. Default value: false.
-	//
-	// > **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+	// (Bool) Indicates whether the access log has a custom header field. Valid values: `true` and `false`. Default value: `false`.
 	AccessLogRecordCustomizedHeadersEnabled pulumi.BoolInput `pulumi:"accessLogRecordCustomizedHeadersEnabled"`
 	// Xtrace Configuration Information.
 	AccessLogTracingConfigs GetListenersListenerAccessLogTracingConfigArrayInput `pulumi:"accessLogTracingConfigs"`
@@ -9345,39 +9539,35 @@ type GetListenersListenerArgs struct {
 	Certificates GetListenersListenerCertificateArrayInput `pulumi:"certificates"`
 	// The Default Rule Action List.
 	DefaultActions GetListenersListenerDefaultActionArrayInput `pulumi:"defaultActions"`
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
+	// (Bool) Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
 	GzipEnabled pulumi.BoolInput `pulumi:"gzipEnabled"`
-	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
-	//
-	// > **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+	// (Bool) Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
 	Http2Enabled pulumi.BoolInput `pulumi:"http2Enabled"`
-	// The ID of the Listener.
+	// (String) The ID of the Listener.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Specify the Connection Idle Timeout Value: `1` to `60`. Unit: Seconds.
+	// (Int) Specify the Connection Idle Timeout Value: `1` to `600`. Unit: Seconds.
 	IdleTimeout pulumi.IntInput `pulumi:"idleTimeout"`
-	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
+	// (String) Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription pulumi.StringInput `pulumi:"listenerDescription"`
-	// on Behalf of the Resource Level Id of the Resources Property Fields.
+	// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
+	// (Int) The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
 	ListenerPort pulumi.IntInput `pulumi:"listenerPort"`
 	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
 	ListenerProtocol pulumi.StringInput `pulumi:"listenerProtocol"`
-	// The ALB Instance Id.
+	// (String) The ALB Instance Id.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
 	// This Request Returned by the Maximum Number of Records.
 	MaxResults pulumi.StringInput `pulumi:"maxResults"`
-	// The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
+	// (String) The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
 	NextToken pulumi.StringInput `pulumi:"nextToken"`
 	// Configuration Associated with the QuIC Listening.
 	QuicConfigs GetListenersListenerQuicConfigArrayInput `pulumi:"quicConfigs"`
-	// The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: 60. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// (Int) The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: `60`. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout pulumi.IntInput `pulumi:"requestTimeout"`
-	// Security Policy.
-	//
-	// > **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+	// (String) Security Policy.
 	SecurityPolicyId pulumi.StringInput `pulumi:"securityPolicyId"`
-	// The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+	// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
 	Status pulumi.StringInput `pulumi:"status"`
 	// xforwardfor Related Attribute Configuration.
 	XforwardedForConfigs GetListenersListenerXforwardedForConfigArrayInput `pulumi:"xforwardedForConfigs"`
@@ -9434,9 +9624,7 @@ func (o GetListenersListenerOutput) ToGetListenersListenerOutputWithContext(ctx 
 	return o
 }
 
-// Indicates whether the access log has a custom header field. Valid values: true and false. Default value: false.
-//
-// > **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+// (Bool) Indicates whether the access log has a custom header field. Valid values: `true` and `false`. Default value: `false`.
 func (o GetListenersListenerOutput) AccessLogRecordCustomizedHeadersEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.AccessLogRecordCustomizedHeadersEnabled }).(pulumi.BoolOutput)
 }
@@ -9463,39 +9651,37 @@ func (o GetListenersListenerOutput) DefaultActions() GetListenersListenerDefault
 	return o.ApplyT(func(v GetListenersListener) []GetListenersListenerDefaultAction { return v.DefaultActions }).(GetListenersListenerDefaultActionArrayOutput)
 }
 
-// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
+// (Bool) Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
 func (o GetListenersListenerOutput) GzipEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.GzipEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
-//
-// > **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+// (Bool) Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
 func (o GetListenersListenerOutput) Http2Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.Http2Enabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the Listener.
+// (String) The ID of the Listener.
 func (o GetListenersListenerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Specify the Connection Idle Timeout Value: `1` to `60`. Unit: Seconds.
+// (Int) Specify the Connection Idle Timeout Value: `1` to `600`. Unit: Seconds.
 func (o GetListenersListenerOutput) IdleTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.IdleTimeout }).(pulumi.IntOutput)
 }
 
-// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
+// (String) Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 func (o GetListenersListenerOutput) ListenerDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerDescription }).(pulumi.StringOutput)
 }
 
-// on Behalf of the Resource Level Id of the Resources Property Fields.
+// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
 func (o GetListenersListenerOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
+// (Int) The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
 func (o GetListenersListenerOutput) ListenerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.ListenerPort }).(pulumi.IntOutput)
 }
@@ -9505,7 +9691,7 @@ func (o GetListenersListenerOutput) ListenerProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerProtocol }).(pulumi.StringOutput)
 }
 
-// The ALB Instance Id.
+// (String) The ALB Instance Id.
 func (o GetListenersListenerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
@@ -9515,7 +9701,7 @@ func (o GetListenersListenerOutput) MaxResults() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.MaxResults }).(pulumi.StringOutput)
 }
 
-// The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
+// (String) The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
 func (o GetListenersListenerOutput) NextToken() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.NextToken }).(pulumi.StringOutput)
 }
@@ -9525,19 +9711,17 @@ func (o GetListenersListenerOutput) QuicConfigs() GetListenersListenerQuicConfig
 	return o.ApplyT(func(v GetListenersListener) []GetListenersListenerQuicConfig { return v.QuicConfigs }).(GetListenersListenerQuicConfigArrayOutput)
 }
 
-// The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: 60. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+// (Int) The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: `60`. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 func (o GetListenersListenerOutput) RequestTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.RequestTimeout }).(pulumi.IntOutput)
 }
 
-// Security Policy.
-//
-// > **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+// (String) Security Policy.
 func (o GetListenersListenerOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
 func (o GetListenersListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -9568,17 +9752,11 @@ func (o GetListenersListenerArrayOutput) Index(i pulumi.IntInput) GetListenersLi
 }
 
 type GetListenersListenerAccessLogTracingConfig struct {
-	// Xtrace Function. Value: True Or False. Default Value: False.
-	//
-	// > **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+	// (Bool) Xtrace Function. Value: True Or False. Default Value: `False`.
 	TracingEnabled bool `pulumi:"tracingEnabled"`
-	// Xtrace Sampling Rate. Value: **1~10000**.
-	//
-	// > **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+	// (Int) Xtrace Sampling Rate. Value: **1~10000**.
 	TracingSample int `pulumi:"tracingSample"`
-	// Xtrace Type Value Is **Zipkin**.
-	//
-	// > **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+	// (String) Xtrace Type Value Is **Zipkin**.
 	TracingType string `pulumi:"tracingType"`
 }
 
@@ -9594,17 +9772,11 @@ type GetListenersListenerAccessLogTracingConfigInput interface {
 }
 
 type GetListenersListenerAccessLogTracingConfigArgs struct {
-	// Xtrace Function. Value: True Or False. Default Value: False.
-	//
-	// > **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+	// (Bool) Xtrace Function. Value: True Or False. Default Value: `False`.
 	TracingEnabled pulumi.BoolInput `pulumi:"tracingEnabled"`
-	// Xtrace Sampling Rate. Value: **1~10000**.
-	//
-	// > **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+	// (Int) Xtrace Sampling Rate. Value: **1~10000**.
 	TracingSample pulumi.IntInput `pulumi:"tracingSample"`
-	// Xtrace Type Value Is **Zipkin**.
-	//
-	// > **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+	// (String) Xtrace Type Value Is **Zipkin**.
 	TracingType pulumi.StringInput `pulumi:"tracingType"`
 }
 
@@ -9659,23 +9831,17 @@ func (o GetListenersListenerAccessLogTracingConfigOutput) ToGetListenersListener
 	return o
 }
 
-// Xtrace Function. Value: True Or False. Default Value: False.
-//
-// > **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+// (Bool) Xtrace Function. Value: True Or False. Default Value: `False`.
 func (o GetListenersListenerAccessLogTracingConfigOutput) TracingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerAccessLogTracingConfig) bool { return v.TracingEnabled }).(pulumi.BoolOutput)
 }
 
-// Xtrace Sampling Rate. Value: **1~10000**.
-//
-// > **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+// (Int) Xtrace Sampling Rate. Value: **1~10000**.
 func (o GetListenersListenerAccessLogTracingConfigOutput) TracingSample() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListenerAccessLogTracingConfig) int { return v.TracingSample }).(pulumi.IntOutput)
 }
 
-// Xtrace Type Value Is **Zipkin**.
-//
-// > **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+// (String) Xtrace Type Value Is **Zipkin**.
 func (o GetListenersListenerAccessLogTracingConfigOutput) TracingType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerAccessLogTracingConfig) string { return v.TracingType }).(pulumi.StringOutput)
 }
@@ -9703,7 +9869,7 @@ func (o GetListenersListenerAccessLogTracingConfigArrayOutput) Index(i pulumi.In
 type GetListenersListenerAclConfig struct {
 	// The ACLs that are associated with the listener.
 	AclRelations []GetListenersListenerAclConfigAclRelation `pulumi:"aclRelations"`
-	// The type of the ACL. Valid values: `White` Or `Black`. `White`: specifies the ACL as a whitelist. Only requests from the IP addresses or CIDR blocks in the ACL are forwarded. Whitelists apply to scenarios where only specific IP addresses are allowed to access an application. Risks may occur if the whitelist is improperly set. After you set a whitelist for an Application Load Balancer (ALB) listener, only requests from IP addresses that are added to the whitelist are distributed by the listener. If the whitelist is enabled without IP addresses specified, the ALB listener does not forward requests. `Black`: All requests from the IP addresses or CIDR blocks in the ACL are denied. The blacklist is used to prevent specified IP addresses from accessing an application. If the blacklist is enabled but the corresponding ACL does not contain IP addresses, the ALB listener forwards all requests.
+	// (String) The type of the ACL. Valid values: `White` Or `Black`. `White`: specifies the ACL as a whitelist. Only requests from the IP addresses or CIDR blocks in the ACL are forwarded. Whitelists apply to scenarios where only specific IP addresses are allowed to access an application. Risks may occur if the whitelist is improperly set. After you set a whitelist for an Application Load Balancer (ALB) listener, only requests from IP addresses that are added to the whitelist are distributed by the listener. If the whitelist is enabled without IP addresses specified, the ALB listener does not forward requests. `Black`: All requests from the IP addresses or CIDR blocks in the ACL are denied. The blacklist is used to prevent specified IP addresses from accessing an application. If the blacklist is enabled but the corresponding ACL does not contain IP addresses, the ALB listener forwards all requests.
 	AclType string `pulumi:"aclType"`
 }
 
@@ -9721,7 +9887,7 @@ type GetListenersListenerAclConfigInput interface {
 type GetListenersListenerAclConfigArgs struct {
 	// The ACLs that are associated with the listener.
 	AclRelations GetListenersListenerAclConfigAclRelationArrayInput `pulumi:"aclRelations"`
-	// The type of the ACL. Valid values: `White` Or `Black`. `White`: specifies the ACL as a whitelist. Only requests from the IP addresses or CIDR blocks in the ACL are forwarded. Whitelists apply to scenarios where only specific IP addresses are allowed to access an application. Risks may occur if the whitelist is improperly set. After you set a whitelist for an Application Load Balancer (ALB) listener, only requests from IP addresses that are added to the whitelist are distributed by the listener. If the whitelist is enabled without IP addresses specified, the ALB listener does not forward requests. `Black`: All requests from the IP addresses or CIDR blocks in the ACL are denied. The blacklist is used to prevent specified IP addresses from accessing an application. If the blacklist is enabled but the corresponding ACL does not contain IP addresses, the ALB listener forwards all requests.
+	// (String) The type of the ACL. Valid values: `White` Or `Black`. `White`: specifies the ACL as a whitelist. Only requests from the IP addresses or CIDR blocks in the ACL are forwarded. Whitelists apply to scenarios where only specific IP addresses are allowed to access an application. Risks may occur if the whitelist is improperly set. After you set a whitelist for an Application Load Balancer (ALB) listener, only requests from IP addresses that are added to the whitelist are distributed by the listener. If the whitelist is enabled without IP addresses specified, the ALB listener does not forward requests. `Black`: All requests from the IP addresses or CIDR blocks in the ACL are denied. The blacklist is used to prevent specified IP addresses from accessing an application. If the blacklist is enabled but the corresponding ACL does not contain IP addresses, the ALB listener forwards all requests.
 	AclType pulumi.StringInput `pulumi:"aclType"`
 }
 
@@ -9783,7 +9949,7 @@ func (o GetListenersListenerAclConfigOutput) AclRelations() GetListenersListener
 	}).(GetListenersListenerAclConfigAclRelationArrayOutput)
 }
 
-// The type of the ACL. Valid values: `White` Or `Black`. `White`: specifies the ACL as a whitelist. Only requests from the IP addresses or CIDR blocks in the ACL are forwarded. Whitelists apply to scenarios where only specific IP addresses are allowed to access an application. Risks may occur if the whitelist is improperly set. After you set a whitelist for an Application Load Balancer (ALB) listener, only requests from IP addresses that are added to the whitelist are distributed by the listener. If the whitelist is enabled without IP addresses specified, the ALB listener does not forward requests. `Black`: All requests from the IP addresses or CIDR blocks in the ACL are denied. The blacklist is used to prevent specified IP addresses from accessing an application. If the blacklist is enabled but the corresponding ACL does not contain IP addresses, the ALB listener forwards all requests.
+// (String) The type of the ACL. Valid values: `White` Or `Black`. `White`: specifies the ACL as a whitelist. Only requests from the IP addresses or CIDR blocks in the ACL are forwarded. Whitelists apply to scenarios where only specific IP addresses are allowed to access an application. Risks may occur if the whitelist is improperly set. After you set a whitelist for an Application Load Balancer (ALB) listener, only requests from IP addresses that are added to the whitelist are distributed by the listener. If the whitelist is enabled without IP addresses specified, the ALB listener does not forward requests. `Black`: All requests from the IP addresses or CIDR blocks in the ACL are denied. The blacklist is used to prevent specified IP addresses from accessing an application. If the blacklist is enabled but the corresponding ACL does not contain IP addresses, the ALB listener forwards all requests.
 func (o GetListenersListenerAclConfigOutput) AclType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerAclConfig) string { return v.AclType }).(pulumi.StringOutput)
 }
@@ -9809,9 +9975,9 @@ func (o GetListenersListenerAclConfigArrayOutput) Index(i pulumi.IntInput) GetLi
 }
 
 type GetListenersListenerAclConfigAclRelation struct {
-	// Snooping Binding of the Access Policy Group ID List.
+	// (String) Snooping Binding of the Access Policy Group ID List.
 	AclId string `pulumi:"aclId"`
-	// The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+	// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
 	Status string `pulumi:"status"`
 }
 
@@ -9827,9 +9993,9 @@ type GetListenersListenerAclConfigAclRelationInput interface {
 }
 
 type GetListenersListenerAclConfigAclRelationArgs struct {
-	// Snooping Binding of the Access Policy Group ID List.
+	// (String) Snooping Binding of the Access Policy Group ID List.
 	AclId pulumi.StringInput `pulumi:"aclId"`
-	// The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+	// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -9884,12 +10050,12 @@ func (o GetListenersListenerAclConfigAclRelationOutput) ToGetListenersListenerAc
 	return o
 }
 
-// Snooping Binding of the Access Policy Group ID List.
+// (String) Snooping Binding of the Access Policy Group ID List.
 func (o GetListenersListenerAclConfigAclRelationOutput) AclId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerAclConfigAclRelation) string { return v.AclId }).(pulumi.StringOutput)
 }
 
-// The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
 func (o GetListenersListenerAclConfigAclRelationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerAclConfigAclRelation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -9915,7 +10081,7 @@ func (o GetListenersListenerAclConfigAclRelationArrayOutput) Index(i pulumi.IntI
 }
 
 type GetListenersListenerCertificate struct {
-	// The ID of the Certificate.
+	// (String) The ID of the Certificate.
 	CertificateId string `pulumi:"certificateId"`
 }
 
@@ -9931,7 +10097,7 @@ type GetListenersListenerCertificateInput interface {
 }
 
 type GetListenersListenerCertificateArgs struct {
-	// The ID of the Certificate.
+	// (String) The ID of the Certificate.
 	CertificateId pulumi.StringInput `pulumi:"certificateId"`
 }
 
@@ -9986,7 +10152,7 @@ func (o GetListenersListenerCertificateOutput) ToGetListenersListenerCertificate
 	return o
 }
 
-// The ID of the Certificate.
+// (String) The ID of the Certificate.
 func (o GetListenersListenerCertificateOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerCertificate) string { return v.CertificateId }).(pulumi.StringOutput)
 }
@@ -10014,7 +10180,7 @@ func (o GetListenersListenerCertificateArrayOutput) Index(i pulumi.IntInput) Get
 type GetListenersListenerDefaultAction struct {
 	// The configuration of the forwarding rule action. This parameter is required if the Type parameter is set to FowardGroup.
 	ForwardGroupConfigs []GetListenersListenerDefaultActionForwardGroupConfig `pulumi:"forwardGroupConfigs"`
-	// Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
+	// (String) Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
 	Type string `pulumi:"type"`
 }
 
@@ -10032,7 +10198,7 @@ type GetListenersListenerDefaultActionInput interface {
 type GetListenersListenerDefaultActionArgs struct {
 	// The configuration of the forwarding rule action. This parameter is required if the Type parameter is set to FowardGroup.
 	ForwardGroupConfigs GetListenersListenerDefaultActionForwardGroupConfigArrayInput `pulumi:"forwardGroupConfigs"`
-	// Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
+	// (String) Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -10094,7 +10260,7 @@ func (o GetListenersListenerDefaultActionOutput) ForwardGroupConfigs() GetListen
 	}).(GetListenersListenerDefaultActionForwardGroupConfigArrayOutput)
 }
 
-// Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
+// (String) Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
 func (o GetListenersListenerDefaultActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerDefaultAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -10219,7 +10385,7 @@ func (o GetListenersListenerDefaultActionForwardGroupConfigArrayOutput) Index(i 
 }
 
 type GetListenersListenerDefaultActionForwardGroupConfigServerGroupTuple struct {
-	// The ID of the destination server group to which requests are forwarded.
+	// (String) The ID of the destination server group to which requests are forwarded.
 	ServerGroupId string `pulumi:"serverGroupId"`
 }
 
@@ -10235,7 +10401,7 @@ type GetListenersListenerDefaultActionForwardGroupConfigServerGroupTupleInput in
 }
 
 type GetListenersListenerDefaultActionForwardGroupConfigServerGroupTupleArgs struct {
-	// The ID of the destination server group to which requests are forwarded.
+	// (String) The ID of the destination server group to which requests are forwarded.
 	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
 }
 
@@ -10290,7 +10456,7 @@ func (o GetListenersListenerDefaultActionForwardGroupConfigServerGroupTupleOutpu
 	return o
 }
 
-// The ID of the destination server group to which requests are forwarded.
+// (String) The ID of the destination server group to which requests are forwarded.
 func (o GetListenersListenerDefaultActionForwardGroupConfigServerGroupTupleOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerDefaultActionForwardGroupConfigServerGroupTuple) string {
 		return v.ServerGroupId
@@ -10318,9 +10484,9 @@ func (o GetListenersListenerDefaultActionForwardGroupConfigServerGroupTupleArray
 }
 
 type GetListenersListenerQuicConfig struct {
-	// The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
+	// (String) The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
 	QuicListenerId string `pulumi:"quicListenerId"`
-	// Indicates whether quic upgrade is enabled. Valid values: true and false. Default value: false.
+	// (Bool) Indicates whether quic upgrade is enabled. Valid values: `true` and `false`. Default value: `false`.
 	QuicUpgradeEnabled bool `pulumi:"quicUpgradeEnabled"`
 }
 
@@ -10336,9 +10502,9 @@ type GetListenersListenerQuicConfigInput interface {
 }
 
 type GetListenersListenerQuicConfigArgs struct {
-	// The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
+	// (String) The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
 	QuicListenerId pulumi.StringInput `pulumi:"quicListenerId"`
-	// Indicates whether quic upgrade is enabled. Valid values: true and false. Default value: false.
+	// (Bool) Indicates whether quic upgrade is enabled. Valid values: `true` and `false`. Default value: `false`.
 	QuicUpgradeEnabled pulumi.BoolInput `pulumi:"quicUpgradeEnabled"`
 }
 
@@ -10393,12 +10559,12 @@ func (o GetListenersListenerQuicConfigOutput) ToGetListenersListenerQuicConfigOu
 	return o
 }
 
-// The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
+// (String) The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
 func (o GetListenersListenerQuicConfigOutput) QuicListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerQuicConfig) string { return v.QuicListenerId }).(pulumi.StringOutput)
 }
 
-// Indicates whether quic upgrade is enabled. Valid values: true and false. Default value: false.
+// (Bool) Indicates whether quic upgrade is enabled. Valid values: `true` and `false`. Default value: `false`.
 func (o GetListenersListenerQuicConfigOutput) QuicUpgradeEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerQuicConfig) bool { return v.QuicUpgradeEnabled }).(pulumi.BoolOutput)
 }
@@ -10424,31 +10590,31 @@ func (o GetListenersListenerQuicConfigArrayOutput) Index(i pulumi.IntInput) GetL
 }
 
 type GetListenersListenerXforwardedForConfig struct {
-	// The Custom Header Field Names Only When `xforwardedforclientcertIssuerdnenabled`, Which Evaluates to True When the Entry into Force of.
+	// (String) The Custom Header Field Names Only When `xforwardedforclientcertIssuerdnenabled`, Which Evaluates to True When the Entry into Force of.
 	XforwardedforclientcertIssuerdnalias string `pulumi:"xforwardedforclientcertIssuerdnalias"`
-	// Indicates Whether the `X-Forwarded-Clientcert-issuerdn` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate after the Manifests Are Signed, the Publisher Information.
+	// (Bool) Indicates Whether the `X-Forwarded-Clientcert-issuerdn` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate after the Manifests Are Signed, the Publisher Information.
 	XforwardedforclientcertIssuerdnenabled bool `pulumi:"xforwardedforclientcertIssuerdnenabled"`
-	// The Custom Header Field Names Only When `xforwardedforclientcertclientverifyenabled` Has a Value of True, this Value Will Not Take Effect until.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+	// (String) The Custom Header Field Names Only When `xforwardedforclientcertclientverifyenabled` Has a Value of True, this Value Will Not Take Effect until.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 	Xforwardedforclientcertclientverifyalias string `pulumi:"xforwardedforclientcertclientverifyalias"`
-	// Indicates Whether the `X-Forwarded-Clientcert-clientverify` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate to Verify the Results.
+	// (Bool) Indicates Whether the `X-Forwarded-Clientcert-clientverify` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate to Verify the Results.
 	Xforwardedforclientcertclientverifyenabled bool `pulumi:"xforwardedforclientcertclientverifyenabled"`
-	// The Custom Header Field Names Only When `xforwardedforclientcertfingerprintenabled`, Which Evaluates to True When the Entry into Force of.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+	// (String) The Custom Header Field Names Only When `xforwardedforclientcertfingerprintenabled`, Which Evaluates to True When the Entry into Force of.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 	Xforwardedforclientcertfingerprintalias string `pulumi:"xforwardedforclientcertfingerprintalias"`
-	// Indicates Whether the `X-Forwarded-Clientcert-fingerprint` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate Fingerprint Value.
+	// (Bool) Indicates Whether the `X-Forwarded-Clientcert-fingerprint` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate Fingerprint Value.
 	Xforwardedforclientcertfingerprintenabled bool `pulumi:"xforwardedforclientcertfingerprintenabled"`
-	// The name of the custom header. This parameter is valid only if `xforwardedforclientcertsubjectdnenabled` is set to true. The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+	// (String) The name of the custom header. This parameter is valid only if `xforwardedforclientcertsubjectdnenabled` is set to true. The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 	Xforwardedforclientcertsubjectdnalias string `pulumi:"xforwardedforclientcertsubjectdnalias"`
-	// Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain information about the owner of the ALB client certificate. Valid values: true and false. Default value: false.
+	// (Bool) Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain information about the owner of the ALB client certificate. Valid values: `true` and `false`. Default value: `false`.
 	Xforwardedforclientcertsubjectdnenabled bool `pulumi:"xforwardedforclientcertsubjectdnenabled"`
-	// Indicates Whether the X-Forwarded-Client-Port Header Field Is Used to Obtain Access to Server Load Balancer Instances to the Client, and Those of the Ports.
+	// (Bool) Indicates Whether the X-Forwarded-Client-Port Header Field Is Used to Obtain Access to Server Load Balancer Instances to the Client, and Those of the Ports.
 	Xforwardedforclientsrcportenabled bool `pulumi:"xforwardedforclientsrcportenabled"`
-	// Indicates whether the X-Forwarded-For header field is used to obtain the real IP address of tqhe client. Valid values: true and false. Default value: true.
+	// (Bool) Indicates whether the X-Forwarded-For header field is used to obtain the real IP address of tqhe client. Valid values: `true` and `false`. Default value: `true`.
 	Xforwardedforenabled bool `pulumi:"xforwardedforenabled"`
-	// Indicates Whether the X-Forwarded-Proto Header Field Is Used to Obtain the Server Load Balancer Instance Snooping Protocols.
+	// (Bool) Indicates Whether the X-Forwarded-Proto Header Field Is Used to Obtain the Server Load Balancer Instance Snooping Protocols.
 	Xforwardedforprotoenabled bool `pulumi:"xforwardedforprotoenabled"`
-	// Indicates whether the SLB-ID header field is used to obtain the ID of the ALB instance. Valid values: true and false. Default value: false.
+	// (Bool) Indicates whether the SLB-ID header field is used to obtain the ID of the ALB instance. Valid values: `true` and `false`. Default value: `false`.
 	Xforwardedforslbidenabled bool `pulumi:"xforwardedforslbidenabled"`
-	// Indicates Whether the X-Forwarded-Port Header Field Is Used to Obtain the Server Load Balancer Instance Listening Port.
+	// (Bool) Indicates Whether the X-Forwarded-Port Header Field Is Used to Obtain the Server Load Balancer Instance Listening Port.
 	Xforwardedforslbportenabled bool `pulumi:"xforwardedforslbportenabled"`
 }
 
@@ -10464,31 +10630,31 @@ type GetListenersListenerXforwardedForConfigInput interface {
 }
 
 type GetListenersListenerXforwardedForConfigArgs struct {
-	// The Custom Header Field Names Only When `xforwardedforclientcertIssuerdnenabled`, Which Evaluates to True When the Entry into Force of.
+	// (String) The Custom Header Field Names Only When `xforwardedforclientcertIssuerdnenabled`, Which Evaluates to True When the Entry into Force of.
 	XforwardedforclientcertIssuerdnalias pulumi.StringInput `pulumi:"xforwardedforclientcertIssuerdnalias"`
-	// Indicates Whether the `X-Forwarded-Clientcert-issuerdn` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate after the Manifests Are Signed, the Publisher Information.
+	// (Bool) Indicates Whether the `X-Forwarded-Clientcert-issuerdn` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate after the Manifests Are Signed, the Publisher Information.
 	XforwardedforclientcertIssuerdnenabled pulumi.BoolInput `pulumi:"xforwardedforclientcertIssuerdnenabled"`
-	// The Custom Header Field Names Only When `xforwardedforclientcertclientverifyenabled` Has a Value of True, this Value Will Not Take Effect until.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+	// (String) The Custom Header Field Names Only When `xforwardedforclientcertclientverifyenabled` Has a Value of True, this Value Will Not Take Effect until.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 	Xforwardedforclientcertclientverifyalias pulumi.StringInput `pulumi:"xforwardedforclientcertclientverifyalias"`
-	// Indicates Whether the `X-Forwarded-Clientcert-clientverify` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate to Verify the Results.
+	// (Bool) Indicates Whether the `X-Forwarded-Clientcert-clientverify` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate to Verify the Results.
 	Xforwardedforclientcertclientverifyenabled pulumi.BoolInput `pulumi:"xforwardedforclientcertclientverifyenabled"`
-	// The Custom Header Field Names Only When `xforwardedforclientcertfingerprintenabled`, Which Evaluates to True When the Entry into Force of.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+	// (String) The Custom Header Field Names Only When `xforwardedforclientcertfingerprintenabled`, Which Evaluates to True When the Entry into Force of.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 	Xforwardedforclientcertfingerprintalias pulumi.StringInput `pulumi:"xforwardedforclientcertfingerprintalias"`
-	// Indicates Whether the `X-Forwarded-Clientcert-fingerprint` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate Fingerprint Value.
+	// (Bool) Indicates Whether the `X-Forwarded-Clientcert-fingerprint` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate Fingerprint Value.
 	Xforwardedforclientcertfingerprintenabled pulumi.BoolInput `pulumi:"xforwardedforclientcertfingerprintenabled"`
-	// The name of the custom header. This parameter is valid only if `xforwardedforclientcertsubjectdnenabled` is set to true. The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+	// (String) The name of the custom header. This parameter is valid only if `xforwardedforclientcertsubjectdnenabled` is set to true. The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 	Xforwardedforclientcertsubjectdnalias pulumi.StringInput `pulumi:"xforwardedforclientcertsubjectdnalias"`
-	// Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain information about the owner of the ALB client certificate. Valid values: true and false. Default value: false.
+	// (Bool) Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain information about the owner of the ALB client certificate. Valid values: `true` and `false`. Default value: `false`.
 	Xforwardedforclientcertsubjectdnenabled pulumi.BoolInput `pulumi:"xforwardedforclientcertsubjectdnenabled"`
-	// Indicates Whether the X-Forwarded-Client-Port Header Field Is Used to Obtain Access to Server Load Balancer Instances to the Client, and Those of the Ports.
+	// (Bool) Indicates Whether the X-Forwarded-Client-Port Header Field Is Used to Obtain Access to Server Load Balancer Instances to the Client, and Those of the Ports.
 	Xforwardedforclientsrcportenabled pulumi.BoolInput `pulumi:"xforwardedforclientsrcportenabled"`
-	// Indicates whether the X-Forwarded-For header field is used to obtain the real IP address of tqhe client. Valid values: true and false. Default value: true.
+	// (Bool) Indicates whether the X-Forwarded-For header field is used to obtain the real IP address of tqhe client. Valid values: `true` and `false`. Default value: `true`.
 	Xforwardedforenabled pulumi.BoolInput `pulumi:"xforwardedforenabled"`
-	// Indicates Whether the X-Forwarded-Proto Header Field Is Used to Obtain the Server Load Balancer Instance Snooping Protocols.
+	// (Bool) Indicates Whether the X-Forwarded-Proto Header Field Is Used to Obtain the Server Load Balancer Instance Snooping Protocols.
 	Xforwardedforprotoenabled pulumi.BoolInput `pulumi:"xforwardedforprotoenabled"`
-	// Indicates whether the SLB-ID header field is used to obtain the ID of the ALB instance. Valid values: true and false. Default value: false.
+	// (Bool) Indicates whether the SLB-ID header field is used to obtain the ID of the ALB instance. Valid values: `true` and `false`. Default value: `false`.
 	Xforwardedforslbidenabled pulumi.BoolInput `pulumi:"xforwardedforslbidenabled"`
-	// Indicates Whether the X-Forwarded-Port Header Field Is Used to Obtain the Server Load Balancer Instance Listening Port.
+	// (Bool) Indicates Whether the X-Forwarded-Port Header Field Is Used to Obtain the Server Load Balancer Instance Listening Port.
 	Xforwardedforslbportenabled pulumi.BoolInput `pulumi:"xforwardedforslbportenabled"`
 }
 
@@ -10543,75 +10709,75 @@ func (o GetListenersListenerXforwardedForConfigOutput) ToGetListenersListenerXfo
 	return o
 }
 
-// The Custom Header Field Names Only When `xforwardedforclientcertIssuerdnenabled`, Which Evaluates to True When the Entry into Force of.
+// (String) The Custom Header Field Names Only When `xforwardedforclientcertIssuerdnenabled`, Which Evaluates to True When the Entry into Force of.
 func (o GetListenersListenerXforwardedForConfigOutput) XforwardedforclientcertIssuerdnalias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) string { return v.XforwardedforclientcertIssuerdnalias }).(pulumi.StringOutput)
 }
 
-// Indicates Whether the `X-Forwarded-Clientcert-issuerdn` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate after the Manifests Are Signed, the Publisher Information.
+// (Bool) Indicates Whether the `X-Forwarded-Clientcert-issuerdn` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate after the Manifests Are Signed, the Publisher Information.
 func (o GetListenersListenerXforwardedForConfigOutput) XforwardedforclientcertIssuerdnenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.XforwardedforclientcertIssuerdnenabled }).(pulumi.BoolOutput)
 }
 
-// The Custom Header Field Names Only When `xforwardedforclientcertclientverifyenabled` Has a Value of True, this Value Will Not Take Effect until.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+// (String) The Custom Header Field Names Only When `xforwardedforclientcertclientverifyenabled` Has a Value of True, this Value Will Not Take Effect until.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientcertclientverifyalias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) string {
 		return v.Xforwardedforclientcertclientverifyalias
 	}).(pulumi.StringOutput)
 }
 
-// Indicates Whether the `X-Forwarded-Clientcert-clientverify` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate to Verify the Results.
+// (Bool) Indicates Whether the `X-Forwarded-Clientcert-clientverify` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate to Verify the Results.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientcertclientverifyenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool {
 		return v.Xforwardedforclientcertclientverifyenabled
 	}).(pulumi.BoolOutput)
 }
 
-// The Custom Header Field Names Only When `xforwardedforclientcertfingerprintenabled`, Which Evaluates to True When the Entry into Force of.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+// (String) The Custom Header Field Names Only When `xforwardedforclientcertfingerprintenabled`, Which Evaluates to True When the Entry into Force of.The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientcertfingerprintalias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) string {
 		return v.Xforwardedforclientcertfingerprintalias
 	}).(pulumi.StringOutput)
 }
 
-// Indicates Whether the `X-Forwarded-Clientcert-fingerprint` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate Fingerprint Value.
+// (Bool) Indicates Whether the `X-Forwarded-Clientcert-fingerprint` Header Field Is Used to Obtain Access to the Server Load Balancer Instance of the Client Certificate Fingerprint Value.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientcertfingerprintenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool {
 		return v.Xforwardedforclientcertfingerprintenabled
 	}).(pulumi.BoolOutput)
 }
 
-// The name of the custom header. This parameter is valid only if `xforwardedforclientcertsubjectdnenabled` is set to true. The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
+// (String) The name of the custom header. This parameter is valid only if `xforwardedforclientcertsubjectdnenabled` is set to true. The name must be 1 to 40 characters in length, and can contain letters, hyphens (-), underscores (_), and digits.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientcertsubjectdnalias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) string { return v.Xforwardedforclientcertsubjectdnalias }).(pulumi.StringOutput)
 }
 
-// Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain information about the owner of the ALB client certificate. Valid values: true and false. Default value: false.
+// (Bool) Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain information about the owner of the ALB client certificate. Valid values: `true` and `false`. Default value: `false`.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientcertsubjectdnenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.Xforwardedforclientcertsubjectdnenabled }).(pulumi.BoolOutput)
 }
 
-// Indicates Whether the X-Forwarded-Client-Port Header Field Is Used to Obtain Access to Server Load Balancer Instances to the Client, and Those of the Ports.
+// (Bool) Indicates Whether the X-Forwarded-Client-Port Header Field Is Used to Obtain Access to Server Load Balancer Instances to the Client, and Those of the Ports.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforclientsrcportenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.Xforwardedforclientsrcportenabled }).(pulumi.BoolOutput)
 }
 
-// Indicates whether the X-Forwarded-For header field is used to obtain the real IP address of tqhe client. Valid values: true and false. Default value: true.
+// (Bool) Indicates whether the X-Forwarded-For header field is used to obtain the real IP address of tqhe client. Valid values: `true` and `false`. Default value: `true`.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.Xforwardedforenabled }).(pulumi.BoolOutput)
 }
 
-// Indicates Whether the X-Forwarded-Proto Header Field Is Used to Obtain the Server Load Balancer Instance Snooping Protocols.
+// (Bool) Indicates Whether the X-Forwarded-Proto Header Field Is Used to Obtain the Server Load Balancer Instance Snooping Protocols.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforprotoenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.Xforwardedforprotoenabled }).(pulumi.BoolOutput)
 }
 
-// Indicates whether the SLB-ID header field is used to obtain the ID of the ALB instance. Valid values: true and false. Default value: false.
+// (Bool) Indicates whether the SLB-ID header field is used to obtain the ID of the ALB instance. Valid values: `true` and `false`. Default value: `false`.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforslbidenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.Xforwardedforslbidenabled }).(pulumi.BoolOutput)
 }
 
-// Indicates Whether the X-Forwarded-Port Header Field Is Used to Obtain the Server Load Balancer Instance Listening Port.
+// (Bool) Indicates Whether the X-Forwarded-Port Header Field Is Used to Obtain the Server Load Balancer Instance Listening Port.
 func (o GetListenersListenerXforwardedForConfigOutput) Xforwardedforslbportenabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListenerXforwardedForConfig) bool { return v.Xforwardedforslbportenabled }).(pulumi.BoolOutput)
 }
@@ -10639,32 +10805,32 @@ func (o GetListenersListenerXforwardedForConfigArrayOutput) Index(i pulumi.IntIn
 type GetLoadBalancersBalancer struct {
 	// The Access Logging Configuration Structure.
 	AccessLogConfigs []GetLoadBalancersBalancerAccessLogConfig `pulumi:"accessLogConfigs"`
-	// The method in which IP addresses are assigned.
+	// (String) The method in which IP addresses are assigned.
 	AddressAllocatedMode string `pulumi:"addressAllocatedMode"`
 	// The type of IP address that the ALB instance uses to provide services. Valid values: `Intranet`, `Internet`.
 	AddressType string `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
+	// (String) The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
 	// public IP address.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
 	// Remove the Protection Configuration.
 	DeletionProtectionConfigs []GetLoadBalancersBalancerDeletionProtectionConfig `pulumi:"deletionProtectionConfigs"`
-	// DNS Domain Name.
+	// (String) DNS Domain Name.
 	DnsName string `pulumi:"dnsName"`
-	// The ID of the Load Balancer.
+	// (String) The ID of the Load Balancer.
 	Id string `pulumi:"id"`
 	// The configuration of the billing method.
 	LoadBalancerBillingConfigs []GetLoadBalancersBalancerLoadBalancerBillingConfig `pulumi:"loadBalancerBillingConfigs"`
 	// Load Balancing of the Service Status. Valid Values: `Abnormal`and `Normal`.
 	LoadBalancerBusinessStatus string `pulumi:"loadBalancerBusinessStatus"`
-	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
 	//
 	// Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter 'load_balancer_business_status' instead.
 	LoadBalancerBussinessStatus string `pulumi:"loadBalancerBussinessStatus"`
-	// The edition of the ALB instance.
+	// (String) The edition of the ALB instance.
 	LoadBalancerEdition string `pulumi:"loadBalancerEdition"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The name of the resource.
 	LoadBalancerName string `pulumi:"loadBalancerName"`
@@ -10698,32 +10864,32 @@ type GetLoadBalancersBalancerInput interface {
 type GetLoadBalancersBalancerArgs struct {
 	// The Access Logging Configuration Structure.
 	AccessLogConfigs GetLoadBalancersBalancerAccessLogConfigArrayInput `pulumi:"accessLogConfigs"`
-	// The method in which IP addresses are assigned.
+	// (String) The method in which IP addresses are assigned.
 	AddressAllocatedMode pulumi.StringInput `pulumi:"addressAllocatedMode"`
 	// The type of IP address that the ALB instance uses to provide services. Valid values: `Intranet`, `Internet`.
 	AddressType pulumi.StringInput `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
+	// (String) The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
 	// public IP address.
 	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// Remove the Protection Configuration.
 	DeletionProtectionConfigs GetLoadBalancersBalancerDeletionProtectionConfigArrayInput `pulumi:"deletionProtectionConfigs"`
-	// DNS Domain Name.
+	// (String) DNS Domain Name.
 	DnsName pulumi.StringInput `pulumi:"dnsName"`
-	// The ID of the Load Balancer.
+	// (String) The ID of the Load Balancer.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The configuration of the billing method.
 	LoadBalancerBillingConfigs GetLoadBalancersBalancerLoadBalancerBillingConfigArrayInput `pulumi:"loadBalancerBillingConfigs"`
 	// Load Balancing of the Service Status. Valid Values: `Abnormal`and `Normal`.
 	LoadBalancerBusinessStatus pulumi.StringInput `pulumi:"loadBalancerBusinessStatus"`
-	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+	// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
 	//
 	// Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter 'load_balancer_business_status' instead.
 	LoadBalancerBussinessStatus pulumi.StringInput `pulumi:"loadBalancerBussinessStatus"`
-	// The edition of the ALB instance.
+	// (String) The edition of the ALB instance.
 	LoadBalancerEdition pulumi.StringInput `pulumi:"loadBalancerEdition"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
 	// The name of the resource.
 	LoadBalancerName pulumi.StringInput `pulumi:"loadBalancerName"`
@@ -10799,7 +10965,7 @@ func (o GetLoadBalancersBalancerOutput) AccessLogConfigs() GetLoadBalancersBalan
 	return o.ApplyT(func(v GetLoadBalancersBalancer) []GetLoadBalancersBalancerAccessLogConfig { return v.AccessLogConfigs }).(GetLoadBalancersBalancerAccessLogConfigArrayOutput)
 }
 
-// The method in which IP addresses are assigned.
+// (String) The method in which IP addresses are assigned.
 func (o GetLoadBalancersBalancerOutput) AddressAllocatedMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.AddressAllocatedMode }).(pulumi.StringOutput)
 }
@@ -10809,13 +10975,13 @@ func (o GetLoadBalancersBalancerOutput) AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.AddressType }).(pulumi.StringOutput)
 }
 
-// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
+// (String) The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
 // public IP address.
 func (o GetLoadBalancersBalancerOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetLoadBalancersBalancerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -10827,12 +10993,12 @@ func (o GetLoadBalancersBalancerOutput) DeletionProtectionConfigs() GetLoadBalan
 	}).(GetLoadBalancersBalancerDeletionProtectionConfigArrayOutput)
 }
 
-// DNS Domain Name.
+// (String) DNS Domain Name.
 func (o GetLoadBalancersBalancerOutput) DnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.DnsName }).(pulumi.StringOutput)
 }
 
-// The ID of the Load Balancer.
+// (String) The ID of the Load Balancer.
 func (o GetLoadBalancersBalancerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -10849,19 +11015,19 @@ func (o GetLoadBalancersBalancerOutput) LoadBalancerBusinessStatus() pulumi.Stri
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerBusinessStatus }).(pulumi.StringOutput)
 }
 
-// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+// Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
 //
 // Deprecated: Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter 'load_balancer_business_status' instead.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerBussinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerBussinessStatus }).(pulumi.StringOutput)
 }
 
-// The edition of the ALB instance.
+// (String) The edition of the ALB instance.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerEdition }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
@@ -10931,9 +11097,9 @@ func (o GetLoadBalancersBalancerArrayOutput) Index(i pulumi.IntInput) GetLoadBal
 }
 
 type GetLoadBalancersBalancerAccessLogConfig struct {
-	// The log service that access logs are shipped to.
+	// (String) The log service that access logs are shipped to.
 	LogProject string `pulumi:"logProject"`
-	// The logstore that access logs are shipped to.
+	// (String) The logstore that access logs are shipped to.
 	LogStore string `pulumi:"logStore"`
 }
 
@@ -10949,9 +11115,9 @@ type GetLoadBalancersBalancerAccessLogConfigInput interface {
 }
 
 type GetLoadBalancersBalancerAccessLogConfigArgs struct {
-	// The log service that access logs are shipped to.
+	// (String) The log service that access logs are shipped to.
 	LogProject pulumi.StringInput `pulumi:"logProject"`
-	// The logstore that access logs are shipped to.
+	// (String) The logstore that access logs are shipped to.
 	LogStore pulumi.StringInput `pulumi:"logStore"`
 }
 
@@ -11006,12 +11172,12 @@ func (o GetLoadBalancersBalancerAccessLogConfigOutput) ToGetLoadBalancersBalance
 	return o
 }
 
-// The log service that access logs are shipped to.
+// (String) The log service that access logs are shipped to.
 func (o GetLoadBalancersBalancerAccessLogConfigOutput) LogProject() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerAccessLogConfig) string { return v.LogProject }).(pulumi.StringOutput)
 }
 
-// The logstore that access logs are shipped to.
+// (String) The logstore that access logs are shipped to.
 func (o GetLoadBalancersBalancerAccessLogConfigOutput) LogStore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerAccessLogConfig) string { return v.LogStore }).(pulumi.StringOutput)
 }
@@ -11037,9 +11203,9 @@ func (o GetLoadBalancersBalancerAccessLogConfigArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetLoadBalancersBalancerDeletionProtectionConfig struct {
-	// Remove the Protection Status.
+	// (Bool) Remove the Protection Status.
 	Enabled bool `pulumi:"enabled"`
-	// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
+	// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
 	EnabledTime string `pulumi:"enabledTime"`
 }
 
@@ -11055,9 +11221,9 @@ type GetLoadBalancersBalancerDeletionProtectionConfigInput interface {
 }
 
 type GetLoadBalancersBalancerDeletionProtectionConfigArgs struct {
-	// Remove the Protection Status.
+	// (Bool) Remove the Protection Status.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
+	// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
 	EnabledTime pulumi.StringInput `pulumi:"enabledTime"`
 }
 
@@ -11112,12 +11278,12 @@ func (o GetLoadBalancersBalancerDeletionProtectionConfigOutput) ToGetLoadBalance
 	return o
 }
 
-// Remove the Protection Status.
+// (Bool) Remove the Protection Status.
 func (o GetLoadBalancersBalancerDeletionProtectionConfigOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerDeletionProtectionConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
+// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
 func (o GetLoadBalancersBalancerDeletionProtectionConfigOutput) EnabledTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerDeletionProtectionConfig) string { return v.EnabledTime }).(pulumi.StringOutput)
 }
@@ -11143,7 +11309,7 @@ func (o GetLoadBalancersBalancerDeletionProtectionConfigArrayOutput) Index(i pul
 }
 
 type GetLoadBalancersBalancerLoadBalancerBillingConfig struct {
-	// The billing method of the ALB instance.
+	// (String) The billing method of the ALB instance.
 	PayType string `pulumi:"payType"`
 }
 
@@ -11159,7 +11325,7 @@ type GetLoadBalancersBalancerLoadBalancerBillingConfigInput interface {
 }
 
 type GetLoadBalancersBalancerLoadBalancerBillingConfigArgs struct {
-	// The billing method of the ALB instance.
+	// (String) The billing method of the ALB instance.
 	PayType pulumi.StringInput `pulumi:"payType"`
 }
 
@@ -11214,7 +11380,7 @@ func (o GetLoadBalancersBalancerLoadBalancerBillingConfigOutput) ToGetLoadBalanc
 	return o
 }
 
-// The billing method of the ALB instance.
+// (String) The billing method of the ALB instance.
 func (o GetLoadBalancersBalancerLoadBalancerBillingConfigOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerLoadBalancerBillingConfig) string { return v.PayType }).(pulumi.StringOutput)
 }
@@ -11240,9 +11406,9 @@ func (o GetLoadBalancersBalancerLoadBalancerBillingConfigArrayOutput) Index(i pu
 }
 
 type GetLoadBalancersBalancerLoadBalancerOperationLock struct {
-	// The Locking of the Reasons.
+	// (String) The Locking of the Reasons.
 	LockReason string `pulumi:"lockReason"`
-	// The Locking of the Type.
+	// (String) The Locking of the Type.
 	LockType string `pulumi:"lockType"`
 }
 
@@ -11258,9 +11424,9 @@ type GetLoadBalancersBalancerLoadBalancerOperationLockInput interface {
 }
 
 type GetLoadBalancersBalancerLoadBalancerOperationLockArgs struct {
-	// The Locking of the Reasons.
+	// (String) The Locking of the Reasons.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// The Locking of the Type.
+	// (String) The Locking of the Type.
 	LockType pulumi.StringInput `pulumi:"lockType"`
 }
 
@@ -11315,12 +11481,12 @@ func (o GetLoadBalancersBalancerLoadBalancerOperationLockOutput) ToGetLoadBalanc
 	return o
 }
 
-// The Locking of the Reasons.
+// (String) The Locking of the Reasons.
 func (o GetLoadBalancersBalancerLoadBalancerOperationLockOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerLoadBalancerOperationLock) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// The Locking of the Type.
+// (String) The Locking of the Type.
 func (o GetLoadBalancersBalancerLoadBalancerOperationLockOutput) LockType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerLoadBalancerOperationLock) string { return v.LockType }).(pulumi.StringOutput)
 }
@@ -11346,7 +11512,7 @@ func (o GetLoadBalancersBalancerLoadBalancerOperationLockArrayOutput) Index(i pu
 }
 
 type GetLoadBalancersBalancerModificationProtectionConfig struct {
-	// The reason for modification protection.
+	// (String) The reason for modification protection.
 	Reason string `pulumi:"reason"`
 	// The load balancer status. Valid values: `Active`, `Configuring`, `CreateFailed`, `Inactive` and `Provisioning`.
 	Status string `pulumi:"status"`
@@ -11364,7 +11530,7 @@ type GetLoadBalancersBalancerModificationProtectionConfigInput interface {
 }
 
 type GetLoadBalancersBalancerModificationProtectionConfigArgs struct {
-	// The reason for modification protection.
+	// (String) The reason for modification protection.
 	Reason pulumi.StringInput `pulumi:"reason"`
 	// The load balancer status. Valid values: `Active`, `Configuring`, `CreateFailed`, `Inactive` and `Provisioning`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -11421,7 +11587,7 @@ func (o GetLoadBalancersBalancerModificationProtectionConfigOutput) ToGetLoadBal
 	return o
 }
 
-// The reason for modification protection.
+// (String) The reason for modification protection.
 func (o GetLoadBalancersBalancerModificationProtectionConfigOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerModificationProtectionConfig) string { return v.Reason }).(pulumi.StringOutput)
 }
@@ -11456,7 +11622,7 @@ type GetLoadBalancersBalancerZoneMapping struct {
 	LoadBalancerAddresses []GetLoadBalancersBalancerZoneMappingLoadBalancerAddress `pulumi:"loadBalancerAddresses"`
 	// The load balancer status. Valid values: `Active`, `Configuring`, `CreateFailed`, `Inactive` and `Provisioning`.
 	Status string `pulumi:"status"`
-	// The ID of the vSwitch that corresponds to the zone.
+	// (String) The ID of the vSwitch that corresponds to the zone.
 	VswitchId string `pulumi:"vswitchId"`
 	// The zone ID of the resource.
 	ZoneId string `pulumi:"zoneId"`
@@ -11478,7 +11644,7 @@ type GetLoadBalancersBalancerZoneMappingArgs struct {
 	LoadBalancerAddresses GetLoadBalancersBalancerZoneMappingLoadBalancerAddressArrayInput `pulumi:"loadBalancerAddresses"`
 	// The load balancer status. Valid values: `Active`, `Configuring`, `CreateFailed`, `Inactive` and `Provisioning`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the vSwitch that corresponds to the zone.
+	// (String) The ID of the vSwitch that corresponds to the zone.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 	// The zone ID of the resource.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
@@ -11547,7 +11713,7 @@ func (o GetLoadBalancersBalancerZoneMappingOutput) Status() pulumi.StringOutput 
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch that corresponds to the zone.
+// (String) The ID of the vSwitch that corresponds to the zone.
 func (o GetLoadBalancersBalancerZoneMappingOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -11578,23 +11744,23 @@ func (o GetLoadBalancersBalancerZoneMappingArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetLoadBalancersBalancerZoneMappingLoadBalancerAddress struct {
-	// IPv4 address.
+	// (String) IPv4 address.
 	Address string `pulumi:"address"`
-	// The elastic IP address (EIP).
+	// (String) The elastic IP address (EIP).
 	AllocationId string `pulumi:"allocationId"`
-	// The type of EIP.
+	// (String) The type of EIP.
 	EipType string `pulumi:"eipType"`
-	// The private IPv4 address.
+	// (String) The private IPv4 address.
 	IntranetAddress string `pulumi:"intranetAddress"`
-	// The health status of the private IPv4 address of the ALB instance.
+	// (String) The health status of the private IPv4 address of the ALB instance.
 	IntranetAddressHcStatus string `pulumi:"intranetAddressHcStatus"`
-	// The IPv4 link-local addresses.
+	// (List) The IPv4 link-local addresses.
 	Ipv4LocalAddresses []string `pulumi:"ipv4LocalAddresses"`
-	// IPv6 address.
+	// (String) IPv6 address.
 	Ipv6Address string `pulumi:"ipv6Address"`
-	// The health status of the private IPv6 address of the ALB instance.
+	// (String) The health status of the private IPv6 address of the ALB instance.
 	Ipv6AddressHcStatus string `pulumi:"ipv6AddressHcStatus"`
-	// The IPv6 link-local addresses.
+	// (List) The IPv6 link-local addresses.
 	Ipv6LocalAddresses []string `pulumi:"ipv6LocalAddresses"`
 }
 
@@ -11610,23 +11776,23 @@ type GetLoadBalancersBalancerZoneMappingLoadBalancerAddressInput interface {
 }
 
 type GetLoadBalancersBalancerZoneMappingLoadBalancerAddressArgs struct {
-	// IPv4 address.
+	// (String) IPv4 address.
 	Address pulumi.StringInput `pulumi:"address"`
-	// The elastic IP address (EIP).
+	// (String) The elastic IP address (EIP).
 	AllocationId pulumi.StringInput `pulumi:"allocationId"`
-	// The type of EIP.
+	// (String) The type of EIP.
 	EipType pulumi.StringInput `pulumi:"eipType"`
-	// The private IPv4 address.
+	// (String) The private IPv4 address.
 	IntranetAddress pulumi.StringInput `pulumi:"intranetAddress"`
-	// The health status of the private IPv4 address of the ALB instance.
+	// (String) The health status of the private IPv4 address of the ALB instance.
 	IntranetAddressHcStatus pulumi.StringInput `pulumi:"intranetAddressHcStatus"`
-	// The IPv4 link-local addresses.
+	// (List) The IPv4 link-local addresses.
 	Ipv4LocalAddresses pulumi.StringArrayInput `pulumi:"ipv4LocalAddresses"`
-	// IPv6 address.
+	// (String) IPv6 address.
 	Ipv6Address pulumi.StringInput `pulumi:"ipv6Address"`
-	// The health status of the private IPv6 address of the ALB instance.
+	// (String) The health status of the private IPv6 address of the ALB instance.
 	Ipv6AddressHcStatus pulumi.StringInput `pulumi:"ipv6AddressHcStatus"`
-	// The IPv6 link-local addresses.
+	// (List) The IPv6 link-local addresses.
 	Ipv6LocalAddresses pulumi.StringArrayInput `pulumi:"ipv6LocalAddresses"`
 }
 
@@ -11681,49 +11847,49 @@ func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) ToGetLoadB
 	return o
 }
 
-// IPv4 address.
+// (String) IPv4 address.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// The elastic IP address (EIP).
+// (String) The elastic IP address (EIP).
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) AllocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string { return v.AllocationId }).(pulumi.StringOutput)
 }
 
-// The type of EIP.
+// (String) The type of EIP.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) EipType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string { return v.EipType }).(pulumi.StringOutput)
 }
 
-// The private IPv4 address.
+// (String) The private IPv4 address.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) IntranetAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string { return v.IntranetAddress }).(pulumi.StringOutput)
 }
 
-// The health status of the private IPv4 address of the ALB instance.
+// (String) The health status of the private IPv4 address of the ALB instance.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) IntranetAddressHcStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string {
 		return v.IntranetAddressHcStatus
 	}).(pulumi.StringOutput)
 }
 
-// The IPv4 link-local addresses.
+// (List) The IPv4 link-local addresses.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) Ipv4LocalAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) []string { return v.Ipv4LocalAddresses }).(pulumi.StringArrayOutput)
 }
 
-// IPv6 address.
+// (String) IPv6 address.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) Ipv6Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string { return v.Ipv6Address }).(pulumi.StringOutput)
 }
 
-// The health status of the private IPv6 address of the ALB instance.
+// (String) The health status of the private IPv6 address of the ALB instance.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) Ipv6AddressHcStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) string { return v.Ipv6AddressHcStatus }).(pulumi.StringOutput)
 }
 
-// The IPv6 link-local addresses.
+// (List) The IPv6 link-local addresses.
 func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressOutput) Ipv6LocalAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMappingLoadBalancerAddress) []string { return v.Ipv6LocalAddresses }).(pulumi.StringArrayOutput)
 }
@@ -11749,21 +11915,23 @@ func (o GetLoadBalancersBalancerZoneMappingLoadBalancerAddressArrayOutput) Index
 }
 
 type GetRulesRule struct {
-	// The ID of the Rule.
+	// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+	Direction string `pulumi:"direction"`
+	// (String) The ID of the Rule.
 	Id string `pulumi:"id"`
-	// The ID of the listener to which the forwarding rule belongs.
+	// (String) The ID of the listener to which the forwarding rule belongs.
 	ListenerId string `pulumi:"listenerId"`
-	// The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
+	// (String) The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// The priority of the rule.
+	// (Int) The priority of the rule.
 	Priority int `pulumi:"priority"`
 	// The actions of the forwarding rules.
 	RuleActions []GetRulesRuleRuleAction `pulumi:"ruleActions"`
 	// The conditions of the forwarding rule.
 	RuleConditions []GetRulesRuleRuleCondition `pulumi:"ruleConditions"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	RuleId string `pulumi:"ruleId"`
-	// The name of the forwarding rule.
+	// (String) The name of the forwarding rule.
 	RuleName string `pulumi:"ruleName"`
 	// The status of the forwarding rule. Valid values: `Provisioning`, `Configuring`, `Available`.
 	Status string `pulumi:"status"`
@@ -11781,21 +11949,23 @@ type GetRulesRuleInput interface {
 }
 
 type GetRulesRuleArgs struct {
-	// The ID of the Rule.
+	// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+	Direction pulumi.StringInput `pulumi:"direction"`
+	// (String) The ID of the Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the listener to which the forwarding rule belongs.
+	// (String) The ID of the listener to which the forwarding rule belongs.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
+	// (String) The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
-	// The priority of the rule.
+	// (Int) The priority of the rule.
 	Priority pulumi.IntInput `pulumi:"priority"`
 	// The actions of the forwarding rules.
 	RuleActions GetRulesRuleRuleActionArrayInput `pulumi:"ruleActions"`
 	// The conditions of the forwarding rule.
 	RuleConditions GetRulesRuleRuleConditionArrayInput `pulumi:"ruleConditions"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// The name of the forwarding rule.
+	// (String) The name of the forwarding rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
 	// The status of the forwarding rule. Valid values: `Provisioning`, `Configuring`, `Available`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -11852,22 +12022,27 @@ func (o GetRulesRuleOutput) ToGetRulesRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of the Rule.
+// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+func (o GetRulesRuleOutput) Direction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRulesRule) string { return v.Direction }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Rule.
 func (o GetRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the listener to which the forwarding rule belongs.
+// (String) The ID of the listener to which the forwarding rule belongs.
 func (o GetRulesRuleOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
+// (String) The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
 func (o GetRulesRuleOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The priority of the rule.
+// (Int) The priority of the rule.
 func (o GetRulesRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRule) int { return v.Priority }).(pulumi.IntOutput)
 }
@@ -11882,12 +12057,12 @@ func (o GetRulesRuleOutput) RuleConditions() GetRulesRuleRuleConditionArrayOutpu
 	return o.ApplyT(func(v GetRulesRule) []GetRulesRuleRuleCondition { return v.RuleConditions }).(GetRulesRuleRuleConditionArrayOutput)
 }
 
-// The ID of the Rule.
+// (String) The ID of the Rule.
 func (o GetRulesRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// The name of the forwarding rule.
+// (String) The name of the forwarding rule.
 func (o GetRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
@@ -11918,23 +12093,27 @@ func (o GetRulesRuleArrayOutput) Index(i pulumi.IntInput) GetRulesRuleOutput {
 }
 
 type GetRulesRuleRuleAction struct {
+	// (List, Available since v2.7.0) The configuration of the CORS policy. See `corsConfig` below.
+	CorsConfigs []GetRulesRuleRuleActionCorsConfig `pulumi:"corsConfigs"`
 	// The configuration of the fixed response.
 	FixedResponseConfigs []GetRulesRuleRuleActionFixedResponseConfig `pulumi:"fixedResponseConfigs"`
 	// The configurations of the destination server groups.
 	ForwardGroupConfigs []GetRulesRuleRuleActionForwardGroupConfig `pulumi:"forwardGroupConfigs"`
 	// The configuration of the inserted header field.
 	InsertHeaderConfigs []GetRulesRuleRuleActionInsertHeaderConfig `pulumi:"insertHeaderConfigs"`
-	// The order of the forwarding rule actions.
+	// (Int) The order of the forwarding rule actions.
 	Order int `pulumi:"order"`
 	// The configuration of the external redirect action.
 	RedirectConfigs []GetRulesRuleRuleActionRedirectConfig `pulumi:"redirectConfigs"`
+	// (List, Available since v2.7.0) The configuration of the removed header field. See `removeHeaderConfig` below.
+	RemoveHeaderConfigs []GetRulesRuleRuleActionRemoveHeaderConfig `pulumi:"removeHeaderConfigs"`
 	// The redirect action within ALB.
 	RewriteConfigs []GetRulesRuleRuleActionRewriteConfig `pulumi:"rewriteConfigs"`
 	// The Flow speed limit.
 	TrafficLimitConfigs []GetRulesRuleRuleActionTrafficLimitConfig `pulumi:"trafficLimitConfigs"`
 	// The Traffic mirroring.
 	TrafficMirrorConfigs []GetRulesRuleRuleActionTrafficMirrorConfig `pulumi:"trafficMirrorConfigs"`
-	// The type of the forwarding rule.
+	// (String) The type of the forwarding rule.
 	Type string `pulumi:"type"`
 }
 
@@ -11950,23 +12129,27 @@ type GetRulesRuleRuleActionInput interface {
 }
 
 type GetRulesRuleRuleActionArgs struct {
+	// (List, Available since v2.7.0) The configuration of the CORS policy. See `corsConfig` below.
+	CorsConfigs GetRulesRuleRuleActionCorsConfigArrayInput `pulumi:"corsConfigs"`
 	// The configuration of the fixed response.
 	FixedResponseConfigs GetRulesRuleRuleActionFixedResponseConfigArrayInput `pulumi:"fixedResponseConfigs"`
 	// The configurations of the destination server groups.
 	ForwardGroupConfigs GetRulesRuleRuleActionForwardGroupConfigArrayInput `pulumi:"forwardGroupConfigs"`
 	// The configuration of the inserted header field.
 	InsertHeaderConfigs GetRulesRuleRuleActionInsertHeaderConfigArrayInput `pulumi:"insertHeaderConfigs"`
-	// The order of the forwarding rule actions.
+	// (Int) The order of the forwarding rule actions.
 	Order pulumi.IntInput `pulumi:"order"`
 	// The configuration of the external redirect action.
 	RedirectConfigs GetRulesRuleRuleActionRedirectConfigArrayInput `pulumi:"redirectConfigs"`
+	// (List, Available since v2.7.0) The configuration of the removed header field. See `removeHeaderConfig` below.
+	RemoveHeaderConfigs GetRulesRuleRuleActionRemoveHeaderConfigArrayInput `pulumi:"removeHeaderConfigs"`
 	// The redirect action within ALB.
 	RewriteConfigs GetRulesRuleRuleActionRewriteConfigArrayInput `pulumi:"rewriteConfigs"`
 	// The Flow speed limit.
 	TrafficLimitConfigs GetRulesRuleRuleActionTrafficLimitConfigArrayInput `pulumi:"trafficLimitConfigs"`
 	// The Traffic mirroring.
 	TrafficMirrorConfigs GetRulesRuleRuleActionTrafficMirrorConfigArrayInput `pulumi:"trafficMirrorConfigs"`
-	// The type of the forwarding rule.
+	// (String) The type of the forwarding rule.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -12021,6 +12204,11 @@ func (o GetRulesRuleRuleActionOutput) ToGetRulesRuleRuleActionOutputWithContext(
 	return o
 }
 
+// (List, Available since v2.7.0) The configuration of the CORS policy. See `corsConfig` below.
+func (o GetRulesRuleRuleActionOutput) CorsConfigs() GetRulesRuleRuleActionCorsConfigArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleAction) []GetRulesRuleRuleActionCorsConfig { return v.CorsConfigs }).(GetRulesRuleRuleActionCorsConfigArrayOutput)
+}
+
 // The configuration of the fixed response.
 func (o GetRulesRuleRuleActionOutput) FixedResponseConfigs() GetRulesRuleRuleActionFixedResponseConfigArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleAction) []GetRulesRuleRuleActionFixedResponseConfig {
@@ -12042,7 +12230,7 @@ func (o GetRulesRuleRuleActionOutput) InsertHeaderConfigs() GetRulesRuleRuleActi
 	}).(GetRulesRuleRuleActionInsertHeaderConfigArrayOutput)
 }
 
-// The order of the forwarding rule actions.
+// (Int) The order of the forwarding rule actions.
 func (o GetRulesRuleRuleActionOutput) Order() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleAction) int { return v.Order }).(pulumi.IntOutput)
 }
@@ -12050,6 +12238,13 @@ func (o GetRulesRuleRuleActionOutput) Order() pulumi.IntOutput {
 // The configuration of the external redirect action.
 func (o GetRulesRuleRuleActionOutput) RedirectConfigs() GetRulesRuleRuleActionRedirectConfigArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleAction) []GetRulesRuleRuleActionRedirectConfig { return v.RedirectConfigs }).(GetRulesRuleRuleActionRedirectConfigArrayOutput)
+}
+
+// (List, Available since v2.7.0) The configuration of the removed header field. See `removeHeaderConfig` below.
+func (o GetRulesRuleRuleActionOutput) RemoveHeaderConfigs() GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleAction) []GetRulesRuleRuleActionRemoveHeaderConfig {
+		return v.RemoveHeaderConfigs
+	}).(GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput)
 }
 
 // The redirect action within ALB.
@@ -12071,7 +12266,7 @@ func (o GetRulesRuleRuleActionOutput) TrafficMirrorConfigs() GetRulesRuleRuleAct
 	}).(GetRulesRuleRuleActionTrafficMirrorConfigArrayOutput)
 }
 
-// The type of the forwarding rule.
+// (String) The type of the forwarding rule.
 func (o GetRulesRuleRuleActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -12096,12 +12291,154 @@ func (o GetRulesRuleRuleActionArrayOutput) Index(i pulumi.IntInput) GetRulesRule
 	}).(GetRulesRuleRuleActionOutput)
 }
 
+type GetRulesRuleRuleActionCorsConfig struct {
+	// (String) Specifies whether the credentials are allowed. Valid values: `on`, `off`.
+	AllowCredentials string `pulumi:"allowCredentials"`
+	// (List) The cross-origin request headers that are allowed.
+	AllowHeaders []string `pulumi:"allowHeaders"`
+	// (List) The cross-origin request methods that are allowed.
+	AllowMethods []string `pulumi:"allowMethods"`
+	// (List) The sources of the cross-origin requests that are allowed.
+	AllowOrigins []string `pulumi:"allowOrigins"`
+	// (List) The response headers that allow cross-origin access.
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// (Int) The validity period of the preflight request.
+	MaxAge int `pulumi:"maxAge"`
+}
+
+// GetRulesRuleRuleActionCorsConfigInput is an input type that accepts GetRulesRuleRuleActionCorsConfigArgs and GetRulesRuleRuleActionCorsConfigOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleActionCorsConfigInput` via:
+//
+//	GetRulesRuleRuleActionCorsConfigArgs{...}
+type GetRulesRuleRuleActionCorsConfigInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleActionCorsConfigOutput() GetRulesRuleRuleActionCorsConfigOutput
+	ToGetRulesRuleRuleActionCorsConfigOutputWithContext(context.Context) GetRulesRuleRuleActionCorsConfigOutput
+}
+
+type GetRulesRuleRuleActionCorsConfigArgs struct {
+	// (String) Specifies whether the credentials are allowed. Valid values: `on`, `off`.
+	AllowCredentials pulumi.StringInput `pulumi:"allowCredentials"`
+	// (List) The cross-origin request headers that are allowed.
+	AllowHeaders pulumi.StringArrayInput `pulumi:"allowHeaders"`
+	// (List) The cross-origin request methods that are allowed.
+	AllowMethods pulumi.StringArrayInput `pulumi:"allowMethods"`
+	// (List) The sources of the cross-origin requests that are allowed.
+	AllowOrigins pulumi.StringArrayInput `pulumi:"allowOrigins"`
+	// (List) The response headers that allow cross-origin access.
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// (Int) The validity period of the preflight request.
+	MaxAge pulumi.IntInput `pulumi:"maxAge"`
+}
+
+func (GetRulesRuleRuleActionCorsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleActionCorsConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleActionCorsConfigArgs) ToGetRulesRuleRuleActionCorsConfigOutput() GetRulesRuleRuleActionCorsConfigOutput {
+	return i.ToGetRulesRuleRuleActionCorsConfigOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleActionCorsConfigArgs) ToGetRulesRuleRuleActionCorsConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleActionCorsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleActionCorsConfigOutput)
+}
+
+// GetRulesRuleRuleActionCorsConfigArrayInput is an input type that accepts GetRulesRuleRuleActionCorsConfigArray and GetRulesRuleRuleActionCorsConfigArrayOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleActionCorsConfigArrayInput` via:
+//
+//	GetRulesRuleRuleActionCorsConfigArray{ GetRulesRuleRuleActionCorsConfigArgs{...} }
+type GetRulesRuleRuleActionCorsConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleActionCorsConfigArrayOutput() GetRulesRuleRuleActionCorsConfigArrayOutput
+	ToGetRulesRuleRuleActionCorsConfigArrayOutputWithContext(context.Context) GetRulesRuleRuleActionCorsConfigArrayOutput
+}
+
+type GetRulesRuleRuleActionCorsConfigArray []GetRulesRuleRuleActionCorsConfigInput
+
+func (GetRulesRuleRuleActionCorsConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleActionCorsConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleActionCorsConfigArray) ToGetRulesRuleRuleActionCorsConfigArrayOutput() GetRulesRuleRuleActionCorsConfigArrayOutput {
+	return i.ToGetRulesRuleRuleActionCorsConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleActionCorsConfigArray) ToGetRulesRuleRuleActionCorsConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleActionCorsConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleActionCorsConfigArrayOutput)
+}
+
+type GetRulesRuleRuleActionCorsConfigOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleActionCorsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleActionCorsConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleActionCorsConfigOutput) ToGetRulesRuleRuleActionCorsConfigOutput() GetRulesRuleRuleActionCorsConfigOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleActionCorsConfigOutput) ToGetRulesRuleRuleActionCorsConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleActionCorsConfigOutput {
+	return o
+}
+
+// (String) Specifies whether the credentials are allowed. Valid values: `on`, `off`.
+func (o GetRulesRuleRuleActionCorsConfigOutput) AllowCredentials() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionCorsConfig) string { return v.AllowCredentials }).(pulumi.StringOutput)
+}
+
+// (List) The cross-origin request headers that are allowed.
+func (o GetRulesRuleRuleActionCorsConfigOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionCorsConfig) []string { return v.AllowHeaders }).(pulumi.StringArrayOutput)
+}
+
+// (List) The cross-origin request methods that are allowed.
+func (o GetRulesRuleRuleActionCorsConfigOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionCorsConfig) []string { return v.AllowMethods }).(pulumi.StringArrayOutput)
+}
+
+// (List) The sources of the cross-origin requests that are allowed.
+func (o GetRulesRuleRuleActionCorsConfigOutput) AllowOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionCorsConfig) []string { return v.AllowOrigins }).(pulumi.StringArrayOutput)
+}
+
+// (List) The response headers that allow cross-origin access.
+func (o GetRulesRuleRuleActionCorsConfigOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionCorsConfig) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// (Int) The validity period of the preflight request.
+func (o GetRulesRuleRuleActionCorsConfigOutput) MaxAge() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionCorsConfig) int { return v.MaxAge }).(pulumi.IntOutput)
+}
+
+type GetRulesRuleRuleActionCorsConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleActionCorsConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleActionCorsConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleActionCorsConfigArrayOutput) ToGetRulesRuleRuleActionCorsConfigArrayOutput() GetRulesRuleRuleActionCorsConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleActionCorsConfigArrayOutput) ToGetRulesRuleRuleActionCorsConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleActionCorsConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleActionCorsConfigArrayOutput) Index(i pulumi.IntInput) GetRulesRuleRuleActionCorsConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRulesRuleRuleActionCorsConfig {
+		return vs[0].([]GetRulesRuleRuleActionCorsConfig)[vs[1].(int)]
+	}).(GetRulesRuleRuleActionCorsConfigOutput)
+}
+
 type GetRulesRuleRuleActionFixedResponseConfig struct {
-	// The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
+	// (String) The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
 	Content string `pulumi:"content"`
-	// The format of the fixed response.
+	// (String) The format of the fixed response.
 	ContentType string `pulumi:"contentType"`
-	// The redirect method.
+	// (String) The redirect method.
 	HttpCode string `pulumi:"httpCode"`
 }
 
@@ -12117,11 +12454,11 @@ type GetRulesRuleRuleActionFixedResponseConfigInput interface {
 }
 
 type GetRulesRuleRuleActionFixedResponseConfigArgs struct {
-	// The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
+	// (String) The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The format of the fixed response.
+	// (String) The format of the fixed response.
 	ContentType pulumi.StringInput `pulumi:"contentType"`
-	// The redirect method.
+	// (String) The redirect method.
 	HttpCode pulumi.StringInput `pulumi:"httpCode"`
 }
 
@@ -12176,17 +12513,17 @@ func (o GetRulesRuleRuleActionFixedResponseConfigOutput) ToGetRulesRuleRuleActio
 	return o
 }
 
-// The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
+// (String) The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
 func (o GetRulesRuleRuleActionFixedResponseConfigOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionFixedResponseConfig) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The format of the fixed response.
+// (String) The format of the fixed response.
 func (o GetRulesRuleRuleActionFixedResponseConfigOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionFixedResponseConfig) string { return v.ContentType }).(pulumi.StringOutput)
 }
 
-// The redirect method.
+// (String) The redirect method.
 func (o GetRulesRuleRuleActionFixedResponseConfigOutput) HttpCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionFixedResponseConfig) string { return v.HttpCode }).(pulumi.StringOutput)
 }
@@ -12311,9 +12648,9 @@ func (o GetRulesRuleRuleActionForwardGroupConfigArrayOutput) Index(i pulumi.IntI
 }
 
 type GetRulesRuleRuleActionForwardGroupConfigServerGroupTuple struct {
-	// The ID of the destination server group to which requests are forwarded.
+	// (String) The ID of the destination server group to which requests are forwarded.
 	ServerGroupId string `pulumi:"serverGroupId"`
-	// The Weight of server group.
+	// (Int) The Weight of server group.
 	Weight int `pulumi:"weight"`
 }
 
@@ -12329,9 +12666,9 @@ type GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleInput interface {
 }
 
 type GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleArgs struct {
-	// The ID of the destination server group to which requests are forwarded.
+	// (String) The ID of the destination server group to which requests are forwarded.
 	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
-	// The Weight of server group.
+	// (Int) The Weight of server group.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -12386,12 +12723,12 @@ func (o GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleOutput) ToGetRul
 	return o
 }
 
-// The ID of the destination server group to which requests are forwarded.
+// (String) The ID of the destination server group to which requests are forwarded.
 func (o GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionForwardGroupConfigServerGroupTuple) string { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// The Weight of server group.
+// (Int) The Weight of server group.
 func (o GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionForwardGroupConfigServerGroupTuple) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -12417,11 +12754,11 @@ func (o GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleArrayOutput) Ind
 }
 
 type GetRulesRuleRuleActionInsertHeaderConfig struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key string `pulumi:"key"`
-	// The value of the query string.
+	// (String) The value of the query string.
 	Value string `pulumi:"value"`
-	// The value type of the inserted header field.
+	// (String) The value type of the inserted header field.
 	ValueType string `pulumi:"valueType"`
 }
 
@@ -12437,11 +12774,11 @@ type GetRulesRuleRuleActionInsertHeaderConfigInput interface {
 }
 
 type GetRulesRuleRuleActionInsertHeaderConfigArgs struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the query string.
+	// (String) The value of the query string.
 	Value pulumi.StringInput `pulumi:"value"`
-	// The value type of the inserted header field.
+	// (String) The value type of the inserted header field.
 	ValueType pulumi.StringInput `pulumi:"valueType"`
 }
 
@@ -12496,17 +12833,17 @@ func (o GetRulesRuleRuleActionInsertHeaderConfigOutput) ToGetRulesRuleRuleAction
 	return o
 }
 
-// The key of the query string.
+// (String) The key of the response header field.
 func (o GetRulesRuleRuleActionInsertHeaderConfigOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionInsertHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the query string.
+// (String) The value of the query string.
 func (o GetRulesRuleRuleActionInsertHeaderConfigOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionInsertHeaderConfig) string { return v.Value }).(pulumi.StringOutput)
 }
 
-// The value type of the inserted header field.
+// (String) The value type of the inserted header field.
 func (o GetRulesRuleRuleActionInsertHeaderConfigOutput) ValueType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionInsertHeaderConfig) string { return v.ValueType }).(pulumi.StringOutput)
 }
@@ -12532,17 +12869,17 @@ func (o GetRulesRuleRuleActionInsertHeaderConfigArrayOutput) Index(i pulumi.IntI
 }
 
 type GetRulesRuleRuleActionRedirectConfig struct {
-	// The host name of the destination to which requests are redirected within ALB.
+	// (String) The host name of the destination to which requests are redirected within ALB.
 	Host string `pulumi:"host"`
-	// The redirect method.
+	// (String) The redirect method.
 	HttpCode string `pulumi:"httpCode"`
-	// The path to which requests are to be redirected within ALB.
+	// (String) The path to which requests are to be redirected within ALB.
 	Path string `pulumi:"path"`
-	// The port of the destination to which requests are redirected.
+	// (String) The port of the destination to which requests are redirected.
 	Port string `pulumi:"port"`
-	// The protocol of the requests to be redirected.
+	// (String) The protocol of the requests to be redirected.
 	Protocol string `pulumi:"protocol"`
-	// The query string of the request to be redirected within ALB.
+	// (String) The query string of the request to be redirected within ALB.
 	Query string `pulumi:"query"`
 }
 
@@ -12558,17 +12895,17 @@ type GetRulesRuleRuleActionRedirectConfigInput interface {
 }
 
 type GetRulesRuleRuleActionRedirectConfigArgs struct {
-	// The host name of the destination to which requests are redirected within ALB.
+	// (String) The host name of the destination to which requests are redirected within ALB.
 	Host pulumi.StringInput `pulumi:"host"`
-	// The redirect method.
+	// (String) The redirect method.
 	HttpCode pulumi.StringInput `pulumi:"httpCode"`
-	// The path to which requests are to be redirected within ALB.
+	// (String) The path to which requests are to be redirected within ALB.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The port of the destination to which requests are redirected.
+	// (String) The port of the destination to which requests are redirected.
 	Port pulumi.StringInput `pulumi:"port"`
-	// The protocol of the requests to be redirected.
+	// (String) The protocol of the requests to be redirected.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The query string of the request to be redirected within ALB.
+	// (String) The query string of the request to be redirected within ALB.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -12623,32 +12960,32 @@ func (o GetRulesRuleRuleActionRedirectConfigOutput) ToGetRulesRuleRuleActionRedi
 	return o
 }
 
-// The host name of the destination to which requests are redirected within ALB.
+// (String) The host name of the destination to which requests are redirected within ALB.
 func (o GetRulesRuleRuleActionRedirectConfigOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRedirectConfig) string { return v.Host }).(pulumi.StringOutput)
 }
 
-// The redirect method.
+// (String) The redirect method.
 func (o GetRulesRuleRuleActionRedirectConfigOutput) HttpCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRedirectConfig) string { return v.HttpCode }).(pulumi.StringOutput)
 }
 
-// The path to which requests are to be redirected within ALB.
+// (String) The path to which requests are to be redirected within ALB.
 func (o GetRulesRuleRuleActionRedirectConfigOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRedirectConfig) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The port of the destination to which requests are redirected.
+// (String) The port of the destination to which requests are redirected.
 func (o GetRulesRuleRuleActionRedirectConfigOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRedirectConfig) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// The protocol of the requests to be redirected.
+// (String) The protocol of the requests to be redirected.
 func (o GetRulesRuleRuleActionRedirectConfigOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRedirectConfig) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The query string of the request to be redirected within ALB.
+// (String) The query string of the request to be redirected within ALB.
 func (o GetRulesRuleRuleActionRedirectConfigOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRedirectConfig) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -12673,12 +13010,109 @@ func (o GetRulesRuleRuleActionRedirectConfigArrayOutput) Index(i pulumi.IntInput
 	}).(GetRulesRuleRuleActionRedirectConfigOutput)
 }
 
+type GetRulesRuleRuleActionRemoveHeaderConfig struct {
+	// (String) The key of the response header field.
+	Key string `pulumi:"key"`
+}
+
+// GetRulesRuleRuleActionRemoveHeaderConfigInput is an input type that accepts GetRulesRuleRuleActionRemoveHeaderConfigArgs and GetRulesRuleRuleActionRemoveHeaderConfigOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleActionRemoveHeaderConfigInput` via:
+//
+//	GetRulesRuleRuleActionRemoveHeaderConfigArgs{...}
+type GetRulesRuleRuleActionRemoveHeaderConfigInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleActionRemoveHeaderConfigOutput() GetRulesRuleRuleActionRemoveHeaderConfigOutput
+	ToGetRulesRuleRuleActionRemoveHeaderConfigOutputWithContext(context.Context) GetRulesRuleRuleActionRemoveHeaderConfigOutput
+}
+
+type GetRulesRuleRuleActionRemoveHeaderConfigArgs struct {
+	// (String) The key of the response header field.
+	Key pulumi.StringInput `pulumi:"key"`
+}
+
+func (GetRulesRuleRuleActionRemoveHeaderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleActionRemoveHeaderConfigArgs) ToGetRulesRuleRuleActionRemoveHeaderConfigOutput() GetRulesRuleRuleActionRemoveHeaderConfigOutput {
+	return i.ToGetRulesRuleRuleActionRemoveHeaderConfigOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleActionRemoveHeaderConfigArgs) ToGetRulesRuleRuleActionRemoveHeaderConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleActionRemoveHeaderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleActionRemoveHeaderConfigOutput)
+}
+
+// GetRulesRuleRuleActionRemoveHeaderConfigArrayInput is an input type that accepts GetRulesRuleRuleActionRemoveHeaderConfigArray and GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleActionRemoveHeaderConfigArrayInput` via:
+//
+//	GetRulesRuleRuleActionRemoveHeaderConfigArray{ GetRulesRuleRuleActionRemoveHeaderConfigArgs{...} }
+type GetRulesRuleRuleActionRemoveHeaderConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutput() GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput
+	ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutputWithContext(context.Context) GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput
+}
+
+type GetRulesRuleRuleActionRemoveHeaderConfigArray []GetRulesRuleRuleActionRemoveHeaderConfigInput
+
+func (GetRulesRuleRuleActionRemoveHeaderConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleActionRemoveHeaderConfigArray) ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutput() GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput {
+	return i.ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleActionRemoveHeaderConfigArray) ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput)
+}
+
+type GetRulesRuleRuleActionRemoveHeaderConfigOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleActionRemoveHeaderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleActionRemoveHeaderConfigOutput) ToGetRulesRuleRuleActionRemoveHeaderConfigOutput() GetRulesRuleRuleActionRemoveHeaderConfigOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleActionRemoveHeaderConfigOutput) ToGetRulesRuleRuleActionRemoveHeaderConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleActionRemoveHeaderConfigOutput {
+	return o
+}
+
+// (String) The key of the response header field.
+func (o GetRulesRuleRuleActionRemoveHeaderConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleActionRemoveHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+type GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput) ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutput() GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput) ToGetRulesRuleRuleActionRemoveHeaderConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput) Index(i pulumi.IntInput) GetRulesRuleRuleActionRemoveHeaderConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRulesRuleRuleActionRemoveHeaderConfig {
+		return vs[0].([]GetRulesRuleRuleActionRemoveHeaderConfig)[vs[1].(int)]
+	}).(GetRulesRuleRuleActionRemoveHeaderConfigOutput)
+}
+
 type GetRulesRuleRuleActionRewriteConfig struct {
-	// The host name of the destination to which requests are redirected within ALB.
+	// (String) The host name of the destination to which requests are redirected within ALB.
 	Host string `pulumi:"host"`
-	// The path to which requests are to be redirected within ALB.
+	// (String) The path to which requests are to be redirected within ALB.
 	Path string `pulumi:"path"`
-	// The query string of the request to be redirected within ALB.
+	// (String) The query string of the request to be redirected within ALB.
 	Query string `pulumi:"query"`
 }
 
@@ -12694,11 +13128,11 @@ type GetRulesRuleRuleActionRewriteConfigInput interface {
 }
 
 type GetRulesRuleRuleActionRewriteConfigArgs struct {
-	// The host name of the destination to which requests are redirected within ALB.
+	// (String) The host name of the destination to which requests are redirected within ALB.
 	Host pulumi.StringInput `pulumi:"host"`
-	// The path to which requests are to be redirected within ALB.
+	// (String) The path to which requests are to be redirected within ALB.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The query string of the request to be redirected within ALB.
+	// (String) The query string of the request to be redirected within ALB.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -12753,17 +13187,17 @@ func (o GetRulesRuleRuleActionRewriteConfigOutput) ToGetRulesRuleRuleActionRewri
 	return o
 }
 
-// The host name of the destination to which requests are redirected within ALB.
+// (String) The host name of the destination to which requests are redirected within ALB.
 func (o GetRulesRuleRuleActionRewriteConfigOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRewriteConfig) string { return v.Host }).(pulumi.StringOutput)
 }
 
-// The path to which requests are to be redirected within ALB.
+// (String) The path to which requests are to be redirected within ALB.
 func (o GetRulesRuleRuleActionRewriteConfigOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRewriteConfig) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The query string of the request to be redirected within ALB.
+// (String) The query string of the request to be redirected within ALB.
 func (o GetRulesRuleRuleActionRewriteConfigOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionRewriteConfig) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -12789,7 +13223,7 @@ func (o GetRulesRuleRuleActionRewriteConfigArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetRulesRuleRuleActionTrafficLimitConfig struct {
-	// The Number of requests per second.
+	// (Int) The Number of requests per second.
 	Qps int `pulumi:"qps"`
 }
 
@@ -12805,7 +13239,7 @@ type GetRulesRuleRuleActionTrafficLimitConfigInput interface {
 }
 
 type GetRulesRuleRuleActionTrafficLimitConfigArgs struct {
-	// The Number of requests per second.
+	// (Int) The Number of requests per second.
 	Qps pulumi.IntInput `pulumi:"qps"`
 }
 
@@ -12860,7 +13294,7 @@ func (o GetRulesRuleRuleActionTrafficLimitConfigOutput) ToGetRulesRuleRuleAction
 	return o
 }
 
-// The Number of requests per second.
+// (Int) The Number of requests per second.
 func (o GetRulesRuleRuleActionTrafficLimitConfigOutput) Qps() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionTrafficLimitConfig) int { return v.Qps }).(pulumi.IntOutput)
 }
@@ -12888,7 +13322,7 @@ func (o GetRulesRuleRuleActionTrafficLimitConfigArrayOutput) Index(i pulumi.IntI
 type GetRulesRuleRuleActionTrafficMirrorConfig struct {
 	// The Traffic is mirrored to the server group.
 	MirrorGroupConfigs []GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfig `pulumi:"mirrorGroupConfigs"`
-	// The Mirror target type.
+	// (String) The Mirror target type.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -12906,7 +13340,7 @@ type GetRulesRuleRuleActionTrafficMirrorConfigInput interface {
 type GetRulesRuleRuleActionTrafficMirrorConfigArgs struct {
 	// The Traffic is mirrored to the server group.
 	MirrorGroupConfigs GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigArrayInput `pulumi:"mirrorGroupConfigs"`
-	// The Mirror target type.
+	// (String) The Mirror target type.
 	TargetType pulumi.StringInput `pulumi:"targetType"`
 }
 
@@ -12968,7 +13402,7 @@ func (o GetRulesRuleRuleActionTrafficMirrorConfigOutput) MirrorGroupConfigs() Ge
 	}).(GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigArrayOutput)
 }
 
-// The Mirror target type.
+// (String) The Mirror target type.
 func (o GetRulesRuleRuleActionTrafficMirrorConfigOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionTrafficMirrorConfig) string { return v.TargetType }).(pulumi.StringOutput)
 }
@@ -13093,7 +13527,7 @@ func (o GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigArrayOutput) I
 }
 
 type GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTuple struct {
-	// The ID of the destination server group to which requests are forwarded.
+	// (String) The ID of the destination server group to which requests are forwarded.
 	ServerGroupId string `pulumi:"serverGroupId"`
 }
 
@@ -13109,7 +13543,7 @@ type GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTupleI
 }
 
 type GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTupleArgs struct {
-	// The ID of the destination server group to which requests are forwarded.
+	// (String) The ID of the destination server group to which requests are forwarded.
 	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
 }
 
@@ -13164,7 +13598,7 @@ func (o GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTup
 	return o
 }
 
-// The ID of the destination server group to which requests are forwarded.
+// (String) The ID of the destination server group to which requests are forwarded.
 func (o GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTupleOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTuple) string {
 		return v.ServerGroupId
@@ -13204,9 +13638,13 @@ type GetRulesRuleRuleCondition struct {
 	PathConfigs []GetRulesRuleRuleConditionPathConfig `pulumi:"pathConfigs"`
 	// The configuration of the query string.
 	QueryStringConfigs []GetRulesRuleRuleConditionQueryStringConfig `pulumi:"queryStringConfigs"`
+	// (List, Available since v2.7.0) The configuration of the response header field. See `responseHeaderConfig` below.
+	ResponseHeaderConfigs []GetRulesRuleRuleConditionResponseHeaderConfig `pulumi:"responseHeaderConfigs"`
+	// (List, Available since v2.7.0) The configuration of the response status code. See `responseStatusCodeConfig` below.
+	ResponseStatusCodeConfigs []GetRulesRuleRuleConditionResponseStatusCodeConfig `pulumi:"responseStatusCodeConfigs"`
 	// The Based on source IP traffic matching.
 	SourceIpConfigs []GetRulesRuleRuleConditionSourceIpConfig `pulumi:"sourceIpConfigs"`
-	// The type of the forwarding rule.
+	// (String) The type of the forwarding rule.
 	Type string `pulumi:"type"`
 }
 
@@ -13234,9 +13672,13 @@ type GetRulesRuleRuleConditionArgs struct {
 	PathConfigs GetRulesRuleRuleConditionPathConfigArrayInput `pulumi:"pathConfigs"`
 	// The configuration of the query string.
 	QueryStringConfigs GetRulesRuleRuleConditionQueryStringConfigArrayInput `pulumi:"queryStringConfigs"`
+	// (List, Available since v2.7.0) The configuration of the response header field. See `responseHeaderConfig` below.
+	ResponseHeaderConfigs GetRulesRuleRuleConditionResponseHeaderConfigArrayInput `pulumi:"responseHeaderConfigs"`
+	// (List, Available since v2.7.0) The configuration of the response status code. See `responseStatusCodeConfig` below.
+	ResponseStatusCodeConfigs GetRulesRuleRuleConditionResponseStatusCodeConfigArrayInput `pulumi:"responseStatusCodeConfigs"`
 	// The Based on source IP traffic matching.
 	SourceIpConfigs GetRulesRuleRuleConditionSourceIpConfigArrayInput `pulumi:"sourceIpConfigs"`
-	// The type of the forwarding rule.
+	// (String) The type of the forwarding rule.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -13323,12 +13765,26 @@ func (o GetRulesRuleRuleConditionOutput) QueryStringConfigs() GetRulesRuleRuleCo
 	}).(GetRulesRuleRuleConditionQueryStringConfigArrayOutput)
 }
 
+// (List, Available since v2.7.0) The configuration of the response header field. See `responseHeaderConfig` below.
+func (o GetRulesRuleRuleConditionOutput) ResponseHeaderConfigs() GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleCondition) []GetRulesRuleRuleConditionResponseHeaderConfig {
+		return v.ResponseHeaderConfigs
+	}).(GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput)
+}
+
+// (List, Available since v2.7.0) The configuration of the response status code. See `responseStatusCodeConfig` below.
+func (o GetRulesRuleRuleConditionOutput) ResponseStatusCodeConfigs() GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleCondition) []GetRulesRuleRuleConditionResponseStatusCodeConfig {
+		return v.ResponseStatusCodeConfigs
+	}).(GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput)
+}
+
 // The Based on source IP traffic matching.
 func (o GetRulesRuleRuleConditionOutput) SourceIpConfigs() GetRulesRuleRuleConditionSourceIpConfigArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleCondition) []GetRulesRuleRuleConditionSourceIpConfig { return v.SourceIpConfigs }).(GetRulesRuleRuleConditionSourceIpConfigArrayOutput)
 }
 
-// The type of the forwarding rule.
+// (String) The type of the forwarding rule.
 func (o GetRulesRuleRuleConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -13354,7 +13810,7 @@ func (o GetRulesRuleRuleConditionArrayOutput) Index(i pulumi.IntInput) GetRulesR
 }
 
 type GetRulesRuleRuleConditionCookieConfig struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []GetRulesRuleRuleConditionCookieConfigValue `pulumi:"values"`
 }
 
@@ -13370,7 +13826,7 @@ type GetRulesRuleRuleConditionCookieConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionCookieConfigArgs struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values GetRulesRuleRuleConditionCookieConfigValueArrayInput `pulumi:"values"`
 }
 
@@ -13425,7 +13881,7 @@ func (o GetRulesRuleRuleConditionCookieConfigOutput) ToGetRulesRuleRuleCondition
 	return o
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionCookieConfigOutput) Values() GetRulesRuleRuleConditionCookieConfigValueArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionCookieConfig) []GetRulesRuleRuleConditionCookieConfigValue {
 		return v.Values
@@ -13453,9 +13909,9 @@ func (o GetRulesRuleRuleConditionCookieConfigArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetRulesRuleRuleConditionCookieConfigValue struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key string `pulumi:"key"`
-	// The value of the query string.
+	// (String) The value of the query string.
 	Value string `pulumi:"value"`
 }
 
@@ -13471,9 +13927,9 @@ type GetRulesRuleRuleConditionCookieConfigValueInput interface {
 }
 
 type GetRulesRuleRuleConditionCookieConfigValueArgs struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the query string.
+	// (String) The value of the query string.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -13528,12 +13984,12 @@ func (o GetRulesRuleRuleConditionCookieConfigValueOutput) ToGetRulesRuleRuleCond
 	return o
 }
 
-// The key of the query string.
+// (String) The key of the response header field.
 func (o GetRulesRuleRuleConditionCookieConfigValueOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionCookieConfigValue) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the query string.
+// (String) The value of the query string.
 func (o GetRulesRuleRuleConditionCookieConfigValueOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionCookieConfigValue) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -13559,9 +14015,9 @@ func (o GetRulesRuleRuleConditionCookieConfigValueArrayOutput) Index(i pulumi.In
 }
 
 type GetRulesRuleRuleConditionHeaderConfig struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key string `pulumi:"key"`
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []string `pulumi:"values"`
 }
 
@@ -13577,9 +14033,9 @@ type GetRulesRuleRuleConditionHeaderConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionHeaderConfigArgs struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -13634,12 +14090,12 @@ func (o GetRulesRuleRuleConditionHeaderConfigOutput) ToGetRulesRuleRuleCondition
 	return o
 }
 
-// The key of the query string.
+// (String) The key of the response header field.
 func (o GetRulesRuleRuleConditionHeaderConfigOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionHeaderConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionHeaderConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -13665,7 +14121,7 @@ func (o GetRulesRuleRuleConditionHeaderConfigArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetRulesRuleRuleConditionHostConfig struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []string `pulumi:"values"`
 }
 
@@ -13681,7 +14137,7 @@ type GetRulesRuleRuleConditionHostConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionHostConfigArgs struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -13736,7 +14192,7 @@ func (o GetRulesRuleRuleConditionHostConfigOutput) ToGetRulesRuleRuleConditionHo
 	return o
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionHostConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionHostConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -13762,7 +14218,7 @@ func (o GetRulesRuleRuleConditionHostConfigArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetRulesRuleRuleConditionMethodConfig struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []string `pulumi:"values"`
 }
 
@@ -13778,7 +14234,7 @@ type GetRulesRuleRuleConditionMethodConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionMethodConfigArgs struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -13833,7 +14289,7 @@ func (o GetRulesRuleRuleConditionMethodConfigOutput) ToGetRulesRuleRuleCondition
 	return o
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionMethodConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionMethodConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -13859,7 +14315,7 @@ func (o GetRulesRuleRuleConditionMethodConfigArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetRulesRuleRuleConditionPathConfig struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []string `pulumi:"values"`
 }
 
@@ -13875,7 +14331,7 @@ type GetRulesRuleRuleConditionPathConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionPathConfigArgs struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -13930,7 +14386,7 @@ func (o GetRulesRuleRuleConditionPathConfigOutput) ToGetRulesRuleRuleConditionPa
 	return o
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionPathConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionPathConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -13956,7 +14412,7 @@ func (o GetRulesRuleRuleConditionPathConfigArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetRulesRuleRuleConditionQueryStringConfig struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []GetRulesRuleRuleConditionQueryStringConfigValue `pulumi:"values"`
 }
 
@@ -13972,7 +14428,7 @@ type GetRulesRuleRuleConditionQueryStringConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionQueryStringConfigArgs struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values GetRulesRuleRuleConditionQueryStringConfigValueArrayInput `pulumi:"values"`
 }
 
@@ -14027,7 +14483,7 @@ func (o GetRulesRuleRuleConditionQueryStringConfigOutput) ToGetRulesRuleRuleCond
 	return o
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionQueryStringConfigOutput) Values() GetRulesRuleRuleConditionQueryStringConfigValueArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionQueryStringConfig) []GetRulesRuleRuleConditionQueryStringConfigValue {
 		return v.Values
@@ -14055,9 +14511,9 @@ func (o GetRulesRuleRuleConditionQueryStringConfigArrayOutput) Index(i pulumi.In
 }
 
 type GetRulesRuleRuleConditionQueryStringConfigValue struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key string `pulumi:"key"`
-	// The value of the query string.
+	// (String) The value of the query string.
 	Value string `pulumi:"value"`
 }
 
@@ -14073,9 +14529,9 @@ type GetRulesRuleRuleConditionQueryStringConfigValueInput interface {
 }
 
 type GetRulesRuleRuleConditionQueryStringConfigValueArgs struct {
-	// The key of the query string.
+	// (String) The key of the response header field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the query string.
+	// (String) The value of the query string.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -14130,12 +14586,12 @@ func (o GetRulesRuleRuleConditionQueryStringConfigValueOutput) ToGetRulesRuleRul
 	return o
 }
 
-// The key of the query string.
+// (String) The key of the response header field.
 func (o GetRulesRuleRuleConditionQueryStringConfigValueOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionQueryStringConfigValue) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the query string.
+// (String) The value of the query string.
 func (o GetRulesRuleRuleConditionQueryStringConfigValueOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionQueryStringConfigValue) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -14160,8 +14616,211 @@ func (o GetRulesRuleRuleConditionQueryStringConfigValueArrayOutput) Index(i pulu
 	}).(GetRulesRuleRuleConditionQueryStringConfigValueOutput)
 }
 
+type GetRulesRuleRuleConditionResponseHeaderConfig struct {
+	// (String) The key of the response header field.
+	Key string `pulumi:"key"`
+	// (List) Add one or more IP addresses or IP address segments.
+	Values []string `pulumi:"values"`
+}
+
+// GetRulesRuleRuleConditionResponseHeaderConfigInput is an input type that accepts GetRulesRuleRuleConditionResponseHeaderConfigArgs and GetRulesRuleRuleConditionResponseHeaderConfigOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleConditionResponseHeaderConfigInput` via:
+//
+//	GetRulesRuleRuleConditionResponseHeaderConfigArgs{...}
+type GetRulesRuleRuleConditionResponseHeaderConfigInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleConditionResponseHeaderConfigOutput() GetRulesRuleRuleConditionResponseHeaderConfigOutput
+	ToGetRulesRuleRuleConditionResponseHeaderConfigOutputWithContext(context.Context) GetRulesRuleRuleConditionResponseHeaderConfigOutput
+}
+
+type GetRulesRuleRuleConditionResponseHeaderConfigArgs struct {
+	// (String) The key of the response header field.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (List) Add one or more IP addresses or IP address segments.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetRulesRuleRuleConditionResponseHeaderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleConditionResponseHeaderConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleConditionResponseHeaderConfigArgs) ToGetRulesRuleRuleConditionResponseHeaderConfigOutput() GetRulesRuleRuleConditionResponseHeaderConfigOutput {
+	return i.ToGetRulesRuleRuleConditionResponseHeaderConfigOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleConditionResponseHeaderConfigArgs) ToGetRulesRuleRuleConditionResponseHeaderConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseHeaderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleConditionResponseHeaderConfigOutput)
+}
+
+// GetRulesRuleRuleConditionResponseHeaderConfigArrayInput is an input type that accepts GetRulesRuleRuleConditionResponseHeaderConfigArray and GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleConditionResponseHeaderConfigArrayInput` via:
+//
+//	GetRulesRuleRuleConditionResponseHeaderConfigArray{ GetRulesRuleRuleConditionResponseHeaderConfigArgs{...} }
+type GetRulesRuleRuleConditionResponseHeaderConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutput() GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput
+	ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutputWithContext(context.Context) GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput
+}
+
+type GetRulesRuleRuleConditionResponseHeaderConfigArray []GetRulesRuleRuleConditionResponseHeaderConfigInput
+
+func (GetRulesRuleRuleConditionResponseHeaderConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleConditionResponseHeaderConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleConditionResponseHeaderConfigArray) ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutput() GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput {
+	return i.ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleConditionResponseHeaderConfigArray) ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput)
+}
+
+type GetRulesRuleRuleConditionResponseHeaderConfigOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleConditionResponseHeaderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleConditionResponseHeaderConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleConditionResponseHeaderConfigOutput) ToGetRulesRuleRuleConditionResponseHeaderConfigOutput() GetRulesRuleRuleConditionResponseHeaderConfigOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleConditionResponseHeaderConfigOutput) ToGetRulesRuleRuleConditionResponseHeaderConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseHeaderConfigOutput {
+	return o
+}
+
+// (String) The key of the response header field.
+func (o GetRulesRuleRuleConditionResponseHeaderConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleConditionResponseHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// (List) Add one or more IP addresses or IP address segments.
+func (o GetRulesRuleRuleConditionResponseHeaderConfigOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleConditionResponseHeaderConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleConditionResponseHeaderConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput) ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutput() GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput) ToGetRulesRuleRuleConditionResponseHeaderConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput) Index(i pulumi.IntInput) GetRulesRuleRuleConditionResponseHeaderConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRulesRuleRuleConditionResponseHeaderConfig {
+		return vs[0].([]GetRulesRuleRuleConditionResponseHeaderConfig)[vs[1].(int)]
+	}).(GetRulesRuleRuleConditionResponseHeaderConfigOutput)
+}
+
+type GetRulesRuleRuleConditionResponseStatusCodeConfig struct {
+	// (List) Add one or more IP addresses or IP address segments.
+	Values []string `pulumi:"values"`
+}
+
+// GetRulesRuleRuleConditionResponseStatusCodeConfigInput is an input type that accepts GetRulesRuleRuleConditionResponseStatusCodeConfigArgs and GetRulesRuleRuleConditionResponseStatusCodeConfigOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleConditionResponseStatusCodeConfigInput` via:
+//
+//	GetRulesRuleRuleConditionResponseStatusCodeConfigArgs{...}
+type GetRulesRuleRuleConditionResponseStatusCodeConfigInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutput() GetRulesRuleRuleConditionResponseStatusCodeConfigOutput
+	ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutputWithContext(context.Context) GetRulesRuleRuleConditionResponseStatusCodeConfigOutput
+}
+
+type GetRulesRuleRuleConditionResponseStatusCodeConfigArgs struct {
+	// (List) Add one or more IP addresses or IP address segments.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetRulesRuleRuleConditionResponseStatusCodeConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleConditionResponseStatusCodeConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleConditionResponseStatusCodeConfigArgs) ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutput() GetRulesRuleRuleConditionResponseStatusCodeConfigOutput {
+	return i.ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleConditionResponseStatusCodeConfigArgs) ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseStatusCodeConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleConditionResponseStatusCodeConfigOutput)
+}
+
+// GetRulesRuleRuleConditionResponseStatusCodeConfigArrayInput is an input type that accepts GetRulesRuleRuleConditionResponseStatusCodeConfigArray and GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput values.
+// You can construct a concrete instance of `GetRulesRuleRuleConditionResponseStatusCodeConfigArrayInput` via:
+//
+//	GetRulesRuleRuleConditionResponseStatusCodeConfigArray{ GetRulesRuleRuleConditionResponseStatusCodeConfigArgs{...} }
+type GetRulesRuleRuleConditionResponseStatusCodeConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput() GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput
+	ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutputWithContext(context.Context) GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput
+}
+
+type GetRulesRuleRuleConditionResponseStatusCodeConfigArray []GetRulesRuleRuleConditionResponseStatusCodeConfigInput
+
+func (GetRulesRuleRuleConditionResponseStatusCodeConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleConditionResponseStatusCodeConfig)(nil)).Elem()
+}
+
+func (i GetRulesRuleRuleConditionResponseStatusCodeConfigArray) ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput() GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput {
+	return i.ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetRulesRuleRuleConditionResponseStatusCodeConfigArray) ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput)
+}
+
+type GetRulesRuleRuleConditionResponseStatusCodeConfigOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleConditionResponseStatusCodeConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRulesRuleRuleConditionResponseStatusCodeConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleConditionResponseStatusCodeConfigOutput) ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutput() GetRulesRuleRuleConditionResponseStatusCodeConfigOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleConditionResponseStatusCodeConfigOutput) ToGetRulesRuleRuleConditionResponseStatusCodeConfigOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseStatusCodeConfigOutput {
+	return o
+}
+
+// (List) Add one or more IP addresses or IP address segments.
+func (o GetRulesRuleRuleConditionResponseStatusCodeConfigOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRulesRuleRuleConditionResponseStatusCodeConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRulesRuleRuleConditionResponseStatusCodeConfig)(nil)).Elem()
+}
+
+func (o GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput) ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput() GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput) ToGetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutputWithContext(ctx context.Context) GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput {
+	return o
+}
+
+func (o GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput) Index(i pulumi.IntInput) GetRulesRuleRuleConditionResponseStatusCodeConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRulesRuleRuleConditionResponseStatusCodeConfig {
+		return vs[0].([]GetRulesRuleRuleConditionResponseStatusCodeConfig)[vs[1].(int)]
+	}).(GetRulesRuleRuleConditionResponseStatusCodeConfigOutput)
+}
+
 type GetRulesRuleRuleConditionSourceIpConfig struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values []string `pulumi:"values"`
 }
 
@@ -14177,7 +14836,7 @@ type GetRulesRuleRuleConditionSourceIpConfigInput interface {
 }
 
 type GetRulesRuleRuleConditionSourceIpConfigArgs struct {
-	// Add one or more IP addresses or IP address segments.
+	// (List) Add one or more IP addresses or IP address segments.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -14232,7 +14891,7 @@ func (o GetRulesRuleRuleConditionSourceIpConfigOutput) ToGetRulesRuleRuleConditi
 	return o
 }
 
-// Add one or more IP addresses or IP address segments.
+// (List) Add one or more IP addresses or IP address segments.
 func (o GetRulesRuleRuleConditionSourceIpConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRuleRuleConditionSourceIpConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -14258,19 +14917,19 @@ func (o GetRulesRuleRuleConditionSourceIpConfigArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetSecurityPoliciesPolicy struct {
-	// The supported cipher suites, which are determined by the TLS protocol version.
+	// (List) The supported cipher suites, which are determined by the TLS protocol version.
 	Ciphers []string `pulumi:"ciphers"`
-	// The ID of the Security Policy.
+	// (String) The ID of the Security Policy.
 	Id string `pulumi:"id"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	SecurityPolicyId string `pulumi:"securityPolicyId"`
-	// The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the resource.
 	SecurityPolicyName string `pulumi:"securityPolicyName"`
-	// The status of the resource.
+	// The status of the resource. Valid values : `Available`, `Configuring`.
 	Status string `pulumi:"status"`
-	// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+	// (List) The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
 	TlsVersions []string `pulumi:"tlsVersions"`
 }
 
@@ -14286,19 +14945,19 @@ type GetSecurityPoliciesPolicyInput interface {
 }
 
 type GetSecurityPoliciesPolicyArgs struct {
-	// The supported cipher suites, which are determined by the TLS protocol version.
+	// (List) The supported cipher suites, which are determined by the TLS protocol version.
 	Ciphers pulumi.StringArrayInput `pulumi:"ciphers"`
-	// The ID of the Security Policy.
+	// (String) The ID of the Security Policy.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	SecurityPolicyId pulumi.StringInput `pulumi:"securityPolicyId"`
-	// The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the resource.
 	SecurityPolicyName pulumi.StringInput `pulumi:"securityPolicyName"`
-	// The status of the resource.
+	// The status of the resource. Valid values : `Available`, `Configuring`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+	// (List) The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
 	TlsVersions pulumi.StringArrayInput `pulumi:"tlsVersions"`
 }
 
@@ -14353,12 +15012,12 @@ func (o GetSecurityPoliciesPolicyOutput) ToGetSecurityPoliciesPolicyOutputWithCo
 	return o
 }
 
-// The supported cipher suites, which are determined by the TLS protocol version.
+// (List) The supported cipher suites, which are determined by the TLS protocol version.
 func (o GetSecurityPoliciesPolicyOutput) Ciphers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) []string { return v.Ciphers }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Security Policy.
+// (String) The ID of the Security Policy.
 func (o GetSecurityPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -14368,22 +15027,22 @@ func (o GetSecurityPoliciesPolicyOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetSecurityPoliciesPolicyOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
+// The name of the resource.
 func (o GetSecurityPoliciesPolicyOutput) SecurityPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.SecurityPolicyName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values : `Available`, `Configuring`.
 func (o GetSecurityPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+// (List) The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
 func (o GetSecurityPoliciesPolicyOutput) TlsVersions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) []string { return v.TlsVersions }).(pulumi.StringArrayOutput)
 }
@@ -14409,23 +15068,23 @@ func (o GetSecurityPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetSecuri
 }
 
 type GetServerGroupsGroup struct {
-	// The configuration of health checks. **Note:** `healthCheckConfig` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of health checks.
 	HealthCheckConfigs []GetServerGroupsGroupHealthCheckConfig `pulumi:"healthCheckConfigs"`
-	// The ID of the Server Group.
+	// (String) The ID of the Server Group.
 	Id string `pulumi:"id"`
-	// The backend protocol.
+	// (String) The backend protocol.
 	Protocol string `pulumi:"protocol"`
-	// The scheduling algorithm.
+	// (String) The scheduling algorithm.
 	Scheduler string `pulumi:"scheduler"`
-	// The ID of the Server Group.
+	// (String) The ID of the Server Group.
 	ServerGroupId string `pulumi:"serverGroupId"`
 	// The names of the Server Group.
 	ServerGroupName string `pulumi:"serverGroupName"`
-	// The backend server. **Note:** `servers` takes effect only if `enableDetails` is set to `true`.
+	// The backend server.
 	Servers []GetServerGroupsGroupServer `pulumi:"servers"`
 	// The status of the Server Group. Valid values: `Available`, `Configuring`, `Provisioning`.
 	Status string `pulumi:"status"`
-	// The configuration of the sticky session. **Note:** `stickySessionConfig` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the sticky session.
 	StickySessionConfigs []GetServerGroupsGroupStickySessionConfig `pulumi:"stickySessionConfigs"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -14445,23 +15104,23 @@ type GetServerGroupsGroupInput interface {
 }
 
 type GetServerGroupsGroupArgs struct {
-	// The configuration of health checks. **Note:** `healthCheckConfig` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of health checks.
 	HealthCheckConfigs GetServerGroupsGroupHealthCheckConfigArrayInput `pulumi:"healthCheckConfigs"`
-	// The ID of the Server Group.
+	// (String) The ID of the Server Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The backend protocol.
+	// (String) The backend protocol.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The scheduling algorithm.
+	// (String) The scheduling algorithm.
 	Scheduler pulumi.StringInput `pulumi:"scheduler"`
-	// The ID of the Server Group.
+	// (String) The ID of the Server Group.
 	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
 	// The names of the Server Group.
 	ServerGroupName pulumi.StringInput `pulumi:"serverGroupName"`
-	// The backend server. **Note:** `servers` takes effect only if `enableDetails` is set to `true`.
+	// The backend server.
 	Servers GetServerGroupsGroupServerArrayInput `pulumi:"servers"`
 	// The status of the Server Group. Valid values: `Available`, `Configuring`, `Provisioning`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The configuration of the sticky session. **Note:** `stickySessionConfig` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the sticky session.
 	StickySessionConfigs GetServerGroupsGroupStickySessionConfigArrayInput `pulumi:"stickySessionConfigs"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -14520,27 +15179,27 @@ func (o GetServerGroupsGroupOutput) ToGetServerGroupsGroupOutputWithContext(ctx 
 	return o
 }
 
-// The configuration of health checks. **Note:** `healthCheckConfig` takes effect only if `enableDetails` is set to `true`.
+// The configuration of health checks.
 func (o GetServerGroupsGroupOutput) HealthCheckConfigs() GetServerGroupsGroupHealthCheckConfigArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) []GetServerGroupsGroupHealthCheckConfig { return v.HealthCheckConfigs }).(GetServerGroupsGroupHealthCheckConfigArrayOutput)
 }
 
-// The ID of the Server Group.
+// (String) The ID of the Server Group.
 func (o GetServerGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The backend protocol.
+// (String) The backend protocol.
 func (o GetServerGroupsGroupOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The scheduling algorithm.
+// (String) The scheduling algorithm.
 func (o GetServerGroupsGroupOutput) Scheduler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Scheduler }).(pulumi.StringOutput)
 }
 
-// The ID of the Server Group.
+// (String) The ID of the Server Group.
 func (o GetServerGroupsGroupOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.ServerGroupId }).(pulumi.StringOutput)
 }
@@ -14550,7 +15209,7 @@ func (o GetServerGroupsGroupOutput) ServerGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.ServerGroupName }).(pulumi.StringOutput)
 }
 
-// The backend server. **Note:** `servers` takes effect only if `enableDetails` is set to `true`.
+// The backend server.
 func (o GetServerGroupsGroupOutput) Servers() GetServerGroupsGroupServerArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) []GetServerGroupsGroupServer { return v.Servers }).(GetServerGroupsGroupServerArrayOutput)
 }
@@ -14560,7 +15219,7 @@ func (o GetServerGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The configuration of the sticky session. **Note:** `stickySessionConfig` takes effect only if `enableDetails` is set to `true`.
+// The configuration of the sticky session.
 func (o GetServerGroupsGroupOutput) StickySessionConfigs() GetServerGroupsGroupStickySessionConfigArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) []GetServerGroupsGroupStickySessionConfig { return v.StickySessionConfigs }).(GetServerGroupsGroupStickySessionConfigArrayOutput)
 }
@@ -14596,29 +15255,29 @@ func (o GetServerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetServerGroup
 }
 
 type GetServerGroupsGroupHealthCheckConfig struct {
-	// The status code for a successful health check. Multiple status codes can be specified as a list.
+	// (List) The status code for a successful health check. Multiple status codes can be specified as a list.
 	HealthCheckCodes []string `pulumi:"healthCheckCodes"`
-	// The port of the backend server that is used for health checks.
+	// (Int) The port of the backend server that is used for health checks.
 	HealthCheckConnectPort int `pulumi:"healthCheckConnectPort"`
-	// Indicates whether health checks are enabled.
+	// (Bool) Indicates whether health checks are enabled.
 	HealthCheckEnabled bool `pulumi:"healthCheckEnabled"`
-	// The domain name that is used for health checks.
+	// (String) The domain name that is used for health checks.
 	HealthCheckHost string `pulumi:"healthCheckHost"`
-	// HTTP protocol version.
+	// (String) HTTP protocol version.
 	HealthCheckHttpVersion string `pulumi:"healthCheckHttpVersion"`
-	// The time interval between two consecutive health checks.
+	// (Int) The time interval between two consecutive health checks.
 	HealthCheckInterval int `pulumi:"healthCheckInterval"`
-	// Health check method.
+	// (String) Health check method.
 	HealthCheckMethod string `pulumi:"healthCheckMethod"`
-	// The forwarding rule path of health checks.
+	// (String) The forwarding rule path of health checks.
 	HealthCheckPath string `pulumi:"healthCheckPath"`
-	// Health check protocol.
+	// (String) Health check protocol.
 	HealthCheckProtocol string `pulumi:"healthCheckProtocol"`
-	// The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
+	// (Int) The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
 	HealthCheckTimeout int `pulumi:"healthCheckTimeout"`
-	// The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
+	// (Int) The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
 	HealthyThreshold int `pulumi:"healthyThreshold"`
-	// The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
+	// (Int) The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
 	UnhealthyThreshold int `pulumi:"unhealthyThreshold"`
 }
 
@@ -14634,29 +15293,29 @@ type GetServerGroupsGroupHealthCheckConfigInput interface {
 }
 
 type GetServerGroupsGroupHealthCheckConfigArgs struct {
-	// The status code for a successful health check. Multiple status codes can be specified as a list.
+	// (List) The status code for a successful health check. Multiple status codes can be specified as a list.
 	HealthCheckCodes pulumi.StringArrayInput `pulumi:"healthCheckCodes"`
-	// The port of the backend server that is used for health checks.
+	// (Int) The port of the backend server that is used for health checks.
 	HealthCheckConnectPort pulumi.IntInput `pulumi:"healthCheckConnectPort"`
-	// Indicates whether health checks are enabled.
+	// (Bool) Indicates whether health checks are enabled.
 	HealthCheckEnabled pulumi.BoolInput `pulumi:"healthCheckEnabled"`
-	// The domain name that is used for health checks.
+	// (String) The domain name that is used for health checks.
 	HealthCheckHost pulumi.StringInput `pulumi:"healthCheckHost"`
-	// HTTP protocol version.
+	// (String) HTTP protocol version.
 	HealthCheckHttpVersion pulumi.StringInput `pulumi:"healthCheckHttpVersion"`
-	// The time interval between two consecutive health checks.
+	// (Int) The time interval between two consecutive health checks.
 	HealthCheckInterval pulumi.IntInput `pulumi:"healthCheckInterval"`
-	// Health check method.
+	// (String) Health check method.
 	HealthCheckMethod pulumi.StringInput `pulumi:"healthCheckMethod"`
-	// The forwarding rule path of health checks.
+	// (String) The forwarding rule path of health checks.
 	HealthCheckPath pulumi.StringInput `pulumi:"healthCheckPath"`
-	// Health check protocol.
+	// (String) Health check protocol.
 	HealthCheckProtocol pulumi.StringInput `pulumi:"healthCheckProtocol"`
-	// The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
+	// (Int) The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
 	HealthCheckTimeout pulumi.IntInput `pulumi:"healthCheckTimeout"`
-	// The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
+	// (Int) The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
 	HealthyThreshold pulumi.IntInput `pulumi:"healthyThreshold"`
-	// The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
+	// (Int) The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
 	UnhealthyThreshold pulumi.IntInput `pulumi:"unhealthyThreshold"`
 }
 
@@ -14711,62 +15370,62 @@ func (o GetServerGroupsGroupHealthCheckConfigOutput) ToGetServerGroupsGroupHealt
 	return o
 }
 
-// The status code for a successful health check. Multiple status codes can be specified as a list.
+// (List) The status code for a successful health check. Multiple status codes can be specified as a list.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckCodes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) []string { return v.HealthCheckCodes }).(pulumi.StringArrayOutput)
 }
 
-// The port of the backend server that is used for health checks.
+// (Int) The port of the backend server that is used for health checks.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckConnectPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) int { return v.HealthCheckConnectPort }).(pulumi.IntOutput)
 }
 
-// Indicates whether health checks are enabled.
+// (Bool) Indicates whether health checks are enabled.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) bool { return v.HealthCheckEnabled }).(pulumi.BoolOutput)
 }
 
-// The domain name that is used for health checks.
+// (String) The domain name that is used for health checks.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) string { return v.HealthCheckHost }).(pulumi.StringOutput)
 }
 
-// HTTP protocol version.
+// (String) HTTP protocol version.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckHttpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) string { return v.HealthCheckHttpVersion }).(pulumi.StringOutput)
 }
 
-// The time interval between two consecutive health checks.
+// (Int) The time interval between two consecutive health checks.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) int { return v.HealthCheckInterval }).(pulumi.IntOutput)
 }
 
-// Health check method.
+// (String) Health check method.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) string { return v.HealthCheckMethod }).(pulumi.StringOutput)
 }
 
-// The forwarding rule path of health checks.
+// (String) The forwarding rule path of health checks.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) string { return v.HealthCheckPath }).(pulumi.StringOutput)
 }
 
-// Health check protocol.
+// (String) Health check protocol.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) string { return v.HealthCheckProtocol }).(pulumi.StringOutput)
 }
 
-// The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
+// (Int) The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthCheckTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) int { return v.HealthCheckTimeout }).(pulumi.IntOutput)
 }
 
-// The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
+// (Int) The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) HealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) int { return v.HealthyThreshold }).(pulumi.IntOutput)
 }
 
-// The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
+// (Int) The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
 func (o GetServerGroupsGroupHealthCheckConfigOutput) UnhealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheckConfig) int { return v.UnhealthyThreshold }).(pulumi.IntOutput)
 }
@@ -14792,19 +15451,19 @@ func (o GetServerGroupsGroupHealthCheckConfigArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetServerGroupsGroupServer struct {
-	// The description of the server.
+	// (String) The description of the server.
 	Description string `pulumi:"description"`
-	// The port that is used by the server.
+	// (Int) The port that is used by the server.
 	Port int `pulumi:"port"`
-	// The ID of the ECS instance, ENI instance or ECI instance.
+	// (String) The ID of the ECS instance, ENI instance or ECI instance.
 	ServerId string `pulumi:"serverId"`
-	// The IP address of the ENI instance when it is in the inclusive ENI mode.
+	// (String) The IP address of the ENI instance when it is in the inclusive ENI mode.
 	ServerIp string `pulumi:"serverIp"`
-	// The type of the server. The type of the server.
+	// (String) The type of the server. The type of the server.
 	ServerType string `pulumi:"serverType"`
 	// The status of the Server Group. Valid values: `Available`, `Configuring`, `Provisioning`.
 	Status string `pulumi:"status"`
-	// The weight of the server.
+	// (Int) The weight of the server.
 	Weight int `pulumi:"weight"`
 }
 
@@ -14820,19 +15479,19 @@ type GetServerGroupsGroupServerInput interface {
 }
 
 type GetServerGroupsGroupServerArgs struct {
-	// The description of the server.
+	// (String) The description of the server.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The port that is used by the server.
+	// (Int) The port that is used by the server.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The ID of the ECS instance, ENI instance or ECI instance.
+	// (String) The ID of the ECS instance, ENI instance or ECI instance.
 	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// The IP address of the ENI instance when it is in the inclusive ENI mode.
+	// (String) The IP address of the ENI instance when it is in the inclusive ENI mode.
 	ServerIp pulumi.StringInput `pulumi:"serverIp"`
-	// The type of the server. The type of the server.
+	// (String) The type of the server. The type of the server.
 	ServerType pulumi.StringInput `pulumi:"serverType"`
 	// The status of the Server Group. Valid values: `Available`, `Configuring`, `Provisioning`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The weight of the server.
+	// (Int) The weight of the server.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -14887,27 +15546,27 @@ func (o GetServerGroupsGroupServerOutput) ToGetServerGroupsGroupServerOutputWith
 	return o
 }
 
-// The description of the server.
+// (String) The description of the server.
 func (o GetServerGroupsGroupServerOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The port that is used by the server.
+// (Int) The port that is used by the server.
 func (o GetServerGroupsGroupServerOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The ID of the ECS instance, ENI instance or ECI instance.
+// (String) The ID of the ECS instance, ENI instance or ECI instance.
 func (o GetServerGroupsGroupServerOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) string { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// The IP address of the ENI instance when it is in the inclusive ENI mode.
+// (String) The IP address of the ENI instance when it is in the inclusive ENI mode.
 func (o GetServerGroupsGroupServerOutput) ServerIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) string { return v.ServerIp }).(pulumi.StringOutput)
 }
 
-// The type of the server. The type of the server.
+// (String) The type of the server. The type of the server.
 func (o GetServerGroupsGroupServerOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) string { return v.ServerType }).(pulumi.StringOutput)
 }
@@ -14917,7 +15576,7 @@ func (o GetServerGroupsGroupServerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The weight of the server.
+// (Int) The weight of the server.
 func (o GetServerGroupsGroupServerOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupServer) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -14943,13 +15602,13 @@ func (o GetServerGroupsGroupServerArrayOutput) Index(i pulumi.IntInput) GetServe
 }
 
 type GetServerGroupsGroupStickySessionConfig struct {
-	// the cookie that is configured on the server.
+	// (String) the cookie that is configured on the server.
 	Cookie string `pulumi:"cookie"`
-	// The timeout period of a cookie. The timeout period of a cookie.
+	// (Int) The timeout period of a cookie. The timeout period of a cookie.
 	CookieTimeout int `pulumi:"cookieTimeout"`
-	// Indicates whether sticky session is enabled.
+	// (Bool) Indicates whether sticky session is enabled.
 	StickySessionEnabled bool `pulumi:"stickySessionEnabled"`
-	// The method that is used to handle a cookie.
+	// (String) The method that is used to handle a cookie.
 	StickySessionType string `pulumi:"stickySessionType"`
 }
 
@@ -14965,13 +15624,13 @@ type GetServerGroupsGroupStickySessionConfigInput interface {
 }
 
 type GetServerGroupsGroupStickySessionConfigArgs struct {
-	// the cookie that is configured on the server.
+	// (String) the cookie that is configured on the server.
 	Cookie pulumi.StringInput `pulumi:"cookie"`
-	// The timeout period of a cookie. The timeout period of a cookie.
+	// (Int) The timeout period of a cookie. The timeout period of a cookie.
 	CookieTimeout pulumi.IntInput `pulumi:"cookieTimeout"`
-	// Indicates whether sticky session is enabled.
+	// (Bool) Indicates whether sticky session is enabled.
 	StickySessionEnabled pulumi.BoolInput `pulumi:"stickySessionEnabled"`
-	// The method that is used to handle a cookie.
+	// (String) The method that is used to handle a cookie.
 	StickySessionType pulumi.StringInput `pulumi:"stickySessionType"`
 }
 
@@ -15026,22 +15685,22 @@ func (o GetServerGroupsGroupStickySessionConfigOutput) ToGetServerGroupsGroupSti
 	return o
 }
 
-// the cookie that is configured on the server.
+// (String) the cookie that is configured on the server.
 func (o GetServerGroupsGroupStickySessionConfigOutput) Cookie() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupStickySessionConfig) string { return v.Cookie }).(pulumi.StringOutput)
 }
 
-// The timeout period of a cookie. The timeout period of a cookie.
+// (Int) The timeout period of a cookie. The timeout period of a cookie.
 func (o GetServerGroupsGroupStickySessionConfigOutput) CookieTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupStickySessionConfig) int { return v.CookieTimeout }).(pulumi.IntOutput)
 }
 
-// Indicates whether sticky session is enabled.
+// (Bool) Indicates whether sticky session is enabled.
 func (o GetServerGroupsGroupStickySessionConfigOutput) StickySessionEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupStickySessionConfig) bool { return v.StickySessionEnabled }).(pulumi.BoolOutput)
 }
 
-// The method that is used to handle a cookie.
+// (String) The method that is used to handle a cookie.
 func (o GetServerGroupsGroupStickySessionConfigOutput) StickySessionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupStickySessionConfig) string { return v.StickySessionType }).(pulumi.StringOutput)
 }
@@ -15067,13 +15726,13 @@ func (o GetServerGroupsGroupStickySessionConfigArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetSystemSecurityPoliciesPolicy struct {
-	// The supported cipher suites, which are determined by the TLS protocol version.
+	// (List) The supported cipher suites, which are determined by the TLS protocol version.
 	Ciphers []string `pulumi:"ciphers"`
-	// The ID of the Security Policy.
+	// (String) The ID of the Security Policy.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	SecurityPolicyId string `pulumi:"securityPolicyId"`
-	// The TLS protocol versions are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+	// (List) The TLS protocol versions are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
 	TlsVersions []string `pulumi:"tlsVersions"`
 }
 
@@ -15089,13 +15748,13 @@ type GetSystemSecurityPoliciesPolicyInput interface {
 }
 
 type GetSystemSecurityPoliciesPolicyArgs struct {
-	// The supported cipher suites, which are determined by the TLS protocol version.
+	// (List) The supported cipher suites, which are determined by the TLS protocol version.
 	Ciphers pulumi.StringArrayInput `pulumi:"ciphers"`
-	// The ID of the Security Policy.
+	// (String) The ID of the Security Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	SecurityPolicyId pulumi.StringInput `pulumi:"securityPolicyId"`
-	// The TLS protocol versions are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+	// (List) The TLS protocol versions are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
 	TlsVersions pulumi.StringArrayInput `pulumi:"tlsVersions"`
 }
 
@@ -15150,22 +15809,22 @@ func (o GetSystemSecurityPoliciesPolicyOutput) ToGetSystemSecurityPoliciesPolicy
 	return o
 }
 
-// The supported cipher suites, which are determined by the TLS protocol version.
+// (List) The supported cipher suites, which are determined by the TLS protocol version.
 func (o GetSystemSecurityPoliciesPolicyOutput) Ciphers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesPolicy) []string { return v.Ciphers }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Security Policy.
+// (String) The ID of the Security Policy.
 func (o GetSystemSecurityPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetSystemSecurityPoliciesPolicyOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesPolicy) string { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// The TLS protocol versions are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+// (List) The TLS protocol versions are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
 func (o GetSystemSecurityPoliciesPolicyOutput) TlsVersions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesPolicy) []string { return v.TlsVersions }).(pulumi.StringArrayOutput)
 }
@@ -15191,11 +15850,11 @@ func (o GetSystemSecurityPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetZonesZone struct {
-	// The ID of zone.
+	// (String) The ID of zone.
 	Id string `pulumi:"id"`
-	// The local name.
+	// (String) The local name.
 	LocalName string `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -15211,11 +15870,11 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The ID of zone.
+	// (String) The ID of zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The local name.
+	// (String) The local name.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -15270,17 +15929,17 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of zone.
+// (String) The ID of zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The local name.
+// (String) The local name.
 func (o GetZonesZoneOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -15396,6 +16055,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleRuleConditionResponseStatusCodeConfigPtrInput)(nil)).Elem(), RuleRuleConditionResponseStatusCodeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleRuleConditionSourceIpConfigInput)(nil)).Elem(), RuleRuleConditionSourceIpConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleRuleConditionSourceIpConfigPtrInput)(nil)).Elem(), RuleRuleConditionSourceIpConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerGroupAttachmentTimeoutsInput)(nil)).Elem(), ServerGroupAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerGroupAttachmentTimeoutsPtrInput)(nil)).Elem(), ServerGroupAttachmentTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerGroupConnectionDrainConfigInput)(nil)).Elem(), ServerGroupConnectionDrainConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerGroupConnectionDrainConfigPtrInput)(nil)).Elem(), ServerGroupConnectionDrainConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerGroupHealthCheckConfigInput)(nil)).Elem(), ServerGroupHealthCheckConfigArgs{})
@@ -15458,6 +16119,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleArrayInput)(nil)).Elem(), GetRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionInput)(nil)).Elem(), GetRulesRuleRuleActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionArrayInput)(nil)).Elem(), GetRulesRuleRuleActionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionCorsConfigInput)(nil)).Elem(), GetRulesRuleRuleActionCorsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionCorsConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleActionCorsConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionFixedResponseConfigInput)(nil)).Elem(), GetRulesRuleRuleActionFixedResponseConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionFixedResponseConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleActionFixedResponseConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionForwardGroupConfigInput)(nil)).Elem(), GetRulesRuleRuleActionForwardGroupConfigArgs{})
@@ -15468,6 +16131,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionInsertHeaderConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleActionInsertHeaderConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionRedirectConfigInput)(nil)).Elem(), GetRulesRuleRuleActionRedirectConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionRedirectConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleActionRedirectConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionRemoveHeaderConfigInput)(nil)).Elem(), GetRulesRuleRuleActionRemoveHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionRemoveHeaderConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleActionRemoveHeaderConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionRewriteConfigInput)(nil)).Elem(), GetRulesRuleRuleActionRewriteConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionRewriteConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleActionRewriteConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleActionTrafficLimitConfigInput)(nil)).Elem(), GetRulesRuleRuleActionTrafficLimitConfigArgs{})
@@ -15496,6 +16161,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionQueryStringConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleConditionQueryStringConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionQueryStringConfigValueInput)(nil)).Elem(), GetRulesRuleRuleConditionQueryStringConfigValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionQueryStringConfigValueArrayInput)(nil)).Elem(), GetRulesRuleRuleConditionQueryStringConfigValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionResponseHeaderConfigInput)(nil)).Elem(), GetRulesRuleRuleConditionResponseHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionResponseHeaderConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleConditionResponseHeaderConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionResponseStatusCodeConfigInput)(nil)).Elem(), GetRulesRuleRuleConditionResponseStatusCodeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionResponseStatusCodeConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleConditionResponseStatusCodeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionSourceIpConfigInput)(nil)).Elem(), GetRulesRuleRuleConditionSourceIpConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulesRuleRuleConditionSourceIpConfigArrayInput)(nil)).Elem(), GetRulesRuleRuleConditionSourceIpConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityPoliciesPolicyInput)(nil)).Elem(), GetSecurityPoliciesPolicyArgs{})
@@ -15602,6 +16271,8 @@ func init() {
 	pulumi.RegisterOutputType(RuleRuleConditionResponseStatusCodeConfigPtrOutput{})
 	pulumi.RegisterOutputType(RuleRuleConditionSourceIpConfigOutput{})
 	pulumi.RegisterOutputType(RuleRuleConditionSourceIpConfigPtrOutput{})
+	pulumi.RegisterOutputType(ServerGroupAttachmentTimeoutsOutput{})
+	pulumi.RegisterOutputType(ServerGroupAttachmentTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ServerGroupConnectionDrainConfigOutput{})
 	pulumi.RegisterOutputType(ServerGroupConnectionDrainConfigPtrOutput{})
 	pulumi.RegisterOutputType(ServerGroupHealthCheckConfigOutput{})
@@ -15664,6 +16335,8 @@ func init() {
 	pulumi.RegisterOutputType(GetRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionArrayOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleActionCorsConfigOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleActionCorsConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionFixedResponseConfigOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionFixedResponseConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionForwardGroupConfigOutput{})
@@ -15674,6 +16347,8 @@ func init() {
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionInsertHeaderConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionRedirectConfigOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionRedirectConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleActionRemoveHeaderConfigOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleActionRemoveHeaderConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionRewriteConfigOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionRewriteConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleActionTrafficLimitConfigOutput{})
@@ -15702,6 +16377,10 @@ func init() {
 	pulumi.RegisterOutputType(GetRulesRuleRuleConditionQueryStringConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleConditionQueryStringConfigValueOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleConditionQueryStringConfigValueArrayOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleConditionResponseHeaderConfigOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleConditionResponseHeaderConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleConditionResponseStatusCodeConfigOutput{})
+	pulumi.RegisterOutputType(GetRulesRuleRuleConditionResponseStatusCodeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleConditionSourceIpConfigOutput{})
 	pulumi.RegisterOutputType(GetRulesRuleRuleConditionSourceIpConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetSecurityPoliciesPolicyOutput{})

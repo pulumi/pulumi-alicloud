@@ -27,6 +27,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/apig"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -38,6 +39,69 @@ import (
 //			name := "terraform-example"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
+//			}
+//			_default, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				CidrBlock: pulumi.String("172.16.0.0/12"),
+//				VpcName:   pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+//				VpcId:     _default.ID(),
+//				ZoneId:    pulumi.String("cn-hangzhou-k"),
+//				CidrBlock: pulumi.String("172.16.1.0/24"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			routeGatewayArr, err := apig.NewGateway(ctx, "route_gateway_arr", &apig.GatewayArgs{
+//				NetworkAccessConfig: &apig.GatewayNetworkAccessConfigArgs{
+//					Type: pulumi.String("Internet"),
+//				},
+//				ZoneConfig: &apig.GatewayZoneConfigArgs{
+//					SelectOption: pulumi.String("Auto"),
+//				},
+//				Vpc: &apig.GatewayVpcArgs{
+//					VpcId: _default.ID(),
+//				},
+//				Vswitch: &apig.GatewayVswitchArgs{
+//					VswitchId: defaultSwitch.ID(),
+//				},
+//				GatewayType: pulumi.String("API"),
+//				PaymentType: pulumi.String("PayAsYouGo"),
+//				GatewayName: pulumi.Sprintf("%vgw", name),
+//				Spec:        pulumi.String("apigw.small.x1"),
+//				LogConfig: &apig.GatewayLogConfigArgs{
+//					Sls: &apig.GatewayLogConfigSlsArgs{
+//						Enable: pulumi.Bool(true),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			routeSvcArr1, err := apig.NewService(ctx, "route_svc_arr_1", &apig.ServiceArgs{
+//				ServiceName: pulumi.Sprintf("%vsvc1", name),
+//				SourceType:  pulumi.String("DNS"),
+//				GatewayId:   routeGatewayArr.ID(),
+//				Addresses: pulumi.StringArray{
+//					pulumi.String("httpbin.org:80"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			routeSvcArr2, err := apig.NewService(ctx, "route_svc_arr_2", &apig.ServiceArgs{
+//				ServiceName: pulumi.Sprintf("%vsvc2", name),
+//				SourceType:  pulumi.String("DNS"),
+//				GatewayId:   routeGatewayArr.ID(),
+//				Addresses: pulumi.StringArray{
+//					pulumi.String("httpbin.org:80"),
+//				},
+//			})
+//			if err != nil {
+//				return err
 //			}
 //			routeHttpapiArr, err := apig.NewHttpApi(ctx, "route_httpapi_arr", &apig.HttpApiArgs{
 //				HttpApiName: pulumi.String("cspec-route-arr-httpapi"),
@@ -52,32 +116,31 @@ import (
 //				return err
 //			}
 //			_, err = apig.NewRoute(ctx, "default", &apig.RouteArgs{
-//				DomainInfos: []map[string]interface{}{
-//					map[string]interface{}{},
-//					map[string]interface{}{},
-//				},
 //				Backend: &apig.RouteBackendArgs{
 //					Services: apig.RouteBackendServiceArray{
 //						&apig.RouteBackendServiceArgs{
-//							Version:   pulumi.String("v1.0"),
 //							Port:      pulumi.Int(8080),
 //							Protocol:  pulumi.String("HTTP"),
 //							Weight:    pulumi.Int(70),
-//							ServiceId: pulumi.String("svc-a"),
+//							ServiceId: routeSvcArr1.ID(),
 //						},
 //						&apig.RouteBackendServiceArgs{
-//							Version:   pulumi.String("v1.0"),
 //							Port:      pulumi.Int(8081),
 //							Protocol:  pulumi.String("HTTP"),
 //							Weight:    pulumi.Int(30),
-//							ServiceId: pulumi.String("svc-b"),
+//							ServiceId: routeSvcArr2.ID(),
 //						},
 //					},
-//					Scene: pulumi.String("SingleService"),
+//					Scene: pulumi.String("MultiServiceByRatio"),
 //				},
 //				Description: pulumi.String("array route description"),
 //				RouteName:   pulumi.String("cspec-arr-route"),
 //				HttpApiId:   routeHttpapiArr.ID(),
+//				EnvironmentInfo: &apig.RouteEnvironmentInfoArgs{
+//					EnvironmentId: routeGatewayArr.Environments.ApplyT(func(environments []apig.GatewayEnvironment) (*string, error) {
+//						return environments[0].EnvironmentId, nil
+//					}).(pulumi.StringPtrOutput),
+//				},
 //				Match: &apig.RouteMatchArgs{
 //					Path: &apig.RouteMatchPathArgs{
 //						Type:  pulumi.String("Prefix"),
@@ -138,10 +201,20 @@ type Route struct {
 
 	// Backend service. See `backend` below.
 	Backend RouteBackendPtrOutput `pulumi:"backend"`
-	// Indicates whether the route is a built-in route.
+	// (String) Indicates whether the route is a built-in route.
 	Builtin pulumi.StringOutput `pulumi:"builtin"`
-	// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
+	// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+	//
+	// > **NOTE:** Available since v2.5.0.
+	//
+	// > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+	//
+	// > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+	//
+	// > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+	Deploy pulumi.BoolPtrOutput `pulumi:"deploy"`
 	// The description of the route.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The list of domain name identifiers associated with this APIG route for inbound traffic routing.
@@ -150,21 +223,21 @@ type Route struct {
 	DomainIds pulumi.StringArrayOutput `pulumi:"domainIds"`
 	// The environment information of the route. See `environmentInfo` below.
 	EnvironmentInfo RouteEnvironmentInfoPtrOutput `pulumi:"environmentInfo"`
-	// The publishing status of the route on each gateway.
+	// (Map) The publishing status of the route on each gateway.
 	GatewayStatus pulumi.StringMapOutput `pulumi:"gatewayStatus"`
 	// The ID of the HTTP API to which the route belongs.
 	HttpApiId pulumi.StringOutput `pulumi:"httpApiId"`
 	// The route match rule. See `match` below.
 	Match RouteMatchPtrOutput `pulumi:"match"`
-	// The unique identifier of the APIG HTTP API route generated by the service backend.
+	// (String) The unique identifier of the APIG HTTP API route generated by the service backend.
 	RouteId pulumi.StringOutput `pulumi:"routeId"`
 	// The name of the route.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	RouteName pulumi.StringPtrOutput `pulumi:"routeName"`
-	// The deployment status of the route.
+	// (String) The deployment status of the route.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The update time in Greenwich Mean Time (GMT).
+	// (String) The update time in Greenwich Mean Time (GMT).
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 }
 
@@ -200,10 +273,20 @@ func GetRoute(ctx *pulumi.Context,
 type routeState struct {
 	// Backend service. See `backend` below.
 	Backend *RouteBackend `pulumi:"backend"`
-	// Indicates whether the route is a built-in route.
+	// (String) Indicates whether the route is a built-in route.
 	Builtin *string `pulumi:"builtin"`
-	// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime *string `pulumi:"createTime"`
+	// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+	//
+	// > **NOTE:** Available since v2.5.0.
+	//
+	// > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+	//
+	// > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+	//
+	// > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+	Deploy *bool `pulumi:"deploy"`
 	// The description of the route.
 	Description *string `pulumi:"description"`
 	// The list of domain name identifiers associated with this APIG route for inbound traffic routing.
@@ -212,31 +295,41 @@ type routeState struct {
 	DomainIds []string `pulumi:"domainIds"`
 	// The environment information of the route. See `environmentInfo` below.
 	EnvironmentInfo *RouteEnvironmentInfo `pulumi:"environmentInfo"`
-	// The publishing status of the route on each gateway.
+	// (Map) The publishing status of the route on each gateway.
 	GatewayStatus map[string]string `pulumi:"gatewayStatus"`
 	// The ID of the HTTP API to which the route belongs.
 	HttpApiId *string `pulumi:"httpApiId"`
 	// The route match rule. See `match` below.
 	Match *RouteMatch `pulumi:"match"`
-	// The unique identifier of the APIG HTTP API route generated by the service backend.
+	// (String) The unique identifier of the APIG HTTP API route generated by the service backend.
 	RouteId *string `pulumi:"routeId"`
 	// The name of the route.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	RouteName *string `pulumi:"routeName"`
-	// The deployment status of the route.
+	// (String) The deployment status of the route.
 	Status *string `pulumi:"status"`
-	// The update time in Greenwich Mean Time (GMT).
+	// (String) The update time in Greenwich Mean Time (GMT).
 	UpdateTime *string `pulumi:"updateTime"`
 }
 
 type RouteState struct {
 	// Backend service. See `backend` below.
 	Backend RouteBackendPtrInput
-	// Indicates whether the route is a built-in route.
+	// (String) Indicates whether the route is a built-in route.
 	Builtin pulumi.StringPtrInput
-	// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringPtrInput
+	// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+	//
+	// > **NOTE:** Available since v2.5.0.
+	//
+	// > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+	//
+	// > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+	//
+	// > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+	Deploy pulumi.BoolPtrInput
 	// The description of the route.
 	Description pulumi.StringPtrInput
 	// The list of domain name identifiers associated with this APIG route for inbound traffic routing.
@@ -245,21 +338,21 @@ type RouteState struct {
 	DomainIds pulumi.StringArrayInput
 	// The environment information of the route. See `environmentInfo` below.
 	EnvironmentInfo RouteEnvironmentInfoPtrInput
-	// The publishing status of the route on each gateway.
+	// (Map) The publishing status of the route on each gateway.
 	GatewayStatus pulumi.StringMapInput
 	// The ID of the HTTP API to which the route belongs.
 	HttpApiId pulumi.StringPtrInput
 	// The route match rule. See `match` below.
 	Match RouteMatchPtrInput
-	// The unique identifier of the APIG HTTP API route generated by the service backend.
+	// (String) The unique identifier of the APIG HTTP API route generated by the service backend.
 	RouteId pulumi.StringPtrInput
 	// The name of the route.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	RouteName pulumi.StringPtrInput
-	// The deployment status of the route.
+	// (String) The deployment status of the route.
 	Status pulumi.StringPtrInput
-	// The update time in Greenwich Mean Time (GMT).
+	// (String) The update time in Greenwich Mean Time (GMT).
 	UpdateTime pulumi.StringPtrInput
 }
 
@@ -276,6 +369,16 @@ func RouteExists(ctx *pulumi.Context,
 type routeArgs struct {
 	// Backend service. See `backend` below.
 	Backend *RouteBackend `pulumi:"backend"`
+	// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+	//
+	// > **NOTE:** Available since v2.5.0.
+	//
+	// > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+	//
+	// > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+	//
+	// > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+	Deploy *bool `pulumi:"deploy"`
 	// The description of the route.
 	Description *string `pulumi:"description"`
 	// The list of domain name identifiers associated with this APIG route for inbound traffic routing.
@@ -298,6 +401,16 @@ type routeArgs struct {
 type RouteArgs struct {
 	// Backend service. See `backend` below.
 	Backend RouteBackendPtrInput
+	// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+	//
+	// > **NOTE:** Available since v2.5.0.
+	//
+	// > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+	//
+	// > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+	//
+	// > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+	Deploy pulumi.BoolPtrInput
 	// The description of the route.
 	Description pulumi.StringPtrInput
 	// The list of domain name identifiers associated with this APIG route for inbound traffic routing.
@@ -408,14 +521,27 @@ func (o RouteOutput) Backend() RouteBackendPtrOutput {
 	return o.ApplyT(func(v *Route) RouteBackendPtrOutput { return v.Backend }).(RouteBackendPtrOutput)
 }
 
-// Indicates whether the route is a built-in route.
+// (String) Indicates whether the route is a built-in route.
 func (o RouteOutput) Builtin() pulumi.StringOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.Builtin }).(pulumi.StringOutput)
 }
 
-// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 func (o RouteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+//
+// > **NOTE:** Available since v2.5.0.
+//
+// > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+//
+// > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+//
+// > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+func (o RouteOutput) Deploy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Route) pulumi.BoolPtrOutput { return v.Deploy }).(pulumi.BoolPtrOutput)
 }
 
 // The description of the route.
@@ -435,7 +561,7 @@ func (o RouteOutput) EnvironmentInfo() RouteEnvironmentInfoPtrOutput {
 	return o.ApplyT(func(v *Route) RouteEnvironmentInfoPtrOutput { return v.EnvironmentInfo }).(RouteEnvironmentInfoPtrOutput)
 }
 
-// The publishing status of the route on each gateway.
+// (Map) The publishing status of the route on each gateway.
 func (o RouteOutput) GatewayStatus() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringMapOutput { return v.GatewayStatus }).(pulumi.StringMapOutput)
 }
@@ -450,7 +576,7 @@ func (o RouteOutput) Match() RouteMatchPtrOutput {
 	return o.ApplyT(func(v *Route) RouteMatchPtrOutput { return v.Match }).(RouteMatchPtrOutput)
 }
 
-// The unique identifier of the APIG HTTP API route generated by the service backend.
+// (String) The unique identifier of the APIG HTTP API route generated by the service backend.
 func (o RouteOutput) RouteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.RouteId }).(pulumi.StringOutput)
 }
@@ -462,12 +588,12 @@ func (o RouteOutput) RouteName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringPtrOutput { return v.RouteName }).(pulumi.StringPtrOutput)
 }
 
-// The deployment status of the route.
+// (String) The deployment status of the route.
 func (o RouteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time in Greenwich Mean Time (GMT).
+// (String) The update time in Greenwich Mean Time (GMT).
 func (o RouteOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
 }

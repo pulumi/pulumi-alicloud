@@ -31,7 +31,7 @@ class SlbAttachmentArgs:
         :param pulumi.Input[_builtins.str] app_id: The ID of the application to which you want to bind an SLB instance.
         :param pulumi.Input[_builtins.str] slb_id: The ID of the SLB instance that is going to be bound.
         :param pulumi.Input[_builtins.str] slb_ip: The IP address that is allocated to the bound SLB instance.
-        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance.
+        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         :param pulumi.Input[_builtins.int] listener_port: The listening port for the bound SLB instance.
         :param pulumi.Input[_builtins.str] vserver_group_id: The ID of the virtual server (VServer) group associated with the intranet SLB instance.
         """
@@ -84,7 +84,7 @@ class SlbAttachmentArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the bound SLB instance.
+        The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         """
         return pulumi.get(self, "type")
 
@@ -135,10 +135,10 @@ class _SlbAttachmentState:
         :param pulumi.Input[_builtins.int] listener_port: The listening port for the bound SLB instance.
         :param pulumi.Input[_builtins.str] slb_id: The ID of the SLB instance that is going to be bound.
         :param pulumi.Input[_builtins.str] slb_ip: The IP address that is allocated to the bound SLB instance.
-        :param pulumi.Input[_builtins.str] slb_status: Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
-        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance.
+        :param pulumi.Input[_builtins.str] slb_status: (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         :param pulumi.Input[_builtins.str] vserver_group_id: The ID of the virtual server (VServer) group associated with the intranet SLB instance.
-        :param pulumi.Input[_builtins.str] vswitch_id: VPC related vswitch ID.
+        :param pulumi.Input[_builtins.str] vswitch_id: (String) VPC related vswitch ID.
         """
         if app_id is not None:
             pulumi.set(__self__, "app_id", app_id)
@@ -209,7 +209,7 @@ class _SlbAttachmentState:
     @pulumi.getter(name="slbStatus")
     def slb_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+        (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
         """
         return pulumi.get(self, "slb_status")
 
@@ -221,7 +221,7 @@ class _SlbAttachmentState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the bound SLB instance.
+        The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         """
         return pulumi.get(self, "type")
 
@@ -245,7 +245,7 @@ class _SlbAttachmentState:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        VPC related vswitch ID.
+        (String) VPC related vswitch ID.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -338,6 +338,14 @@ class SlbAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Edas Slb Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:edas/slbAttachment:SlbAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -345,7 +353,7 @@ class SlbAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] listener_port: The listening port for the bound SLB instance.
         :param pulumi.Input[_builtins.str] slb_id: The ID of the SLB instance that is going to be bound.
         :param pulumi.Input[_builtins.str] slb_ip: The IP address that is allocated to the bound SLB instance.
-        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance.
+        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         :param pulumi.Input[_builtins.str] vserver_group_id: The ID of the virtual server (VServer) group associated with the intranet SLB instance.
         """
         ...
@@ -425,6 +433,14 @@ class SlbAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Edas Slb Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:edas/slbAttachment:SlbAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param SlbAttachmentArgs args: The arguments to use to populate this resource's properties.
@@ -501,10 +517,10 @@ class SlbAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] listener_port: The listening port for the bound SLB instance.
         :param pulumi.Input[_builtins.str] slb_id: The ID of the SLB instance that is going to be bound.
         :param pulumi.Input[_builtins.str] slb_ip: The IP address that is allocated to the bound SLB instance.
-        :param pulumi.Input[_builtins.str] slb_status: Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
-        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance.
+        :param pulumi.Input[_builtins.str] slb_status: (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+        :param pulumi.Input[_builtins.str] type: The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         :param pulumi.Input[_builtins.str] vserver_group_id: The ID of the virtual server (VServer) group associated with the intranet SLB instance.
-        :param pulumi.Input[_builtins.str] vswitch_id: VPC related vswitch ID.
+        :param pulumi.Input[_builtins.str] vswitch_id: (String) VPC related vswitch ID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -578,7 +594,7 @@ class SlbAttachment(pulumi.CustomResource):
     @pulumi.getter(name="slbStatus")
     def slb_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+        (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
         """
         return pulumi.get(self, "slb_status")
 
@@ -586,7 +602,7 @@ class SlbAttachment(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the bound SLB instance.
+        The type of the bound SLB instance. Valid values: `internet`, `intranet`.
         """
         return pulumi.get(self, "type")
 
@@ -602,7 +618,7 @@ class SlbAttachment(pulumi.CustomResource):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Output[_builtins.str]:
         """
-        VPC related vswitch ID.
+        (String) VPC related vswitch ID.
         """
         return pulumi.get(self, "vswitch_id")
 

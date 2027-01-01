@@ -72,23 +72,23 @@ type GetClustersArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource. Valid values:
+	// The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getClusters.
 type GetClustersResult struct {
-	// A list of Ehpc Clusters. Each element contains the following attributes:
+	// A list of Ehpc Clusters.
 	Clusters      []GetClustersCluster `pulumi:"clusters"`
 	EnableDetails *bool                `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Cluster names.
+	// (List) A list of Cluster names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -107,7 +107,7 @@ type GetClustersOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource. Valid values:
+	// The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -130,7 +130,7 @@ func (o GetClustersResultOutput) ToGetClustersResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of Ehpc Clusters. Each element contains the following attributes:
+// A list of Ehpc Clusters.
 func (o GetClustersResultOutput) Clusters() GetClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []GetClustersCluster { return v.Clusters }).(GetClustersClusterArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetClustersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cluster names.
+// (List) A list of Cluster names.
 func (o GetClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -161,7 +161,7 @@ func (o GetClustersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetClustersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

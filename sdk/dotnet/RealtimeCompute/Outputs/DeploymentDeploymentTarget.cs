@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
     public sealed class DeploymentDeploymentTarget
     {
         /// <summary>
-        /// Deployment mode, valid values: PER_JOB or SESSION
+        /// Deployment mode, valid values: `PER_JOB` or `SESSION`
         /// </summary>
         public readonly string Mode;
         /// <summary>

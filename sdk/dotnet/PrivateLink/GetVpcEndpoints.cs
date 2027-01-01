@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class GetVpcEndpointsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The status of Connection.
+        /// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
         /// </summary>
         [Input("connectionStatus")]
         public string? ConnectionStatus { get; set; }
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public string? ServiceName { get; set; }
 
         /// <summary>
-        /// The status of Vpc Endpoint.
+        /// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class GetVpcEndpointsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The status of Connection.
+        /// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
         /// </summary>
         [Input("connectionStatus")]
         public Input<string>? ConnectionStatus { get; set; }
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? ServiceName { get; set; }
 
         /// <summary>
-        /// The status of Vpc Endpoint.
+        /// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -286,12 +286,12 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class GetVpcEndpointsResult
     {
         /// <summary>
-        /// The status of Connection.
+        /// (String) The status of Connection.
         /// </summary>
         public readonly string? ConnectionStatus;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+        /// A list of Privatelink Vpc Endpoints.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointsEndpointResult> Endpoints;
         /// <summary>
@@ -301,28 +301,28 @@ namespace Pulumi.AliCloud.PrivateLink
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Vpc Endpoint names.
+        /// (List) A list of Vpc Endpoint names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the terminal node service associated with the terminal node.
+        /// (String) The name of the terminal node service associated with the terminal node.
         /// </summary>
         public readonly string? ServiceName;
         /// <summary>
-        /// The status of Vpc Endpoint.
+        /// (String) The status of Vpc Endpoint.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// Tag tags of Vpc Endpoint.
+        /// (Map) Tag tags of Vpc Endpoint.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The name of Vpc Endpoint.
+        /// (String) The name of Vpc Endpoint.
         /// </summary>
         public readonly string? VpcEndpointName;
         /// <summary>
-        /// The private network to which the terminal node belongs.
+        /// (String) The private network to which the terminal node belongs.
         /// </summary>
         public readonly string? VpcId;
 

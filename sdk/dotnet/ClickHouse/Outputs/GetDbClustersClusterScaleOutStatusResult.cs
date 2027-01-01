@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetDbClustersClusterScaleOutStatusResult
     {
         /// <summary>
-        /// Process.
+        /// (String) Process.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// Efficiency.
+        /// (String) Efficiency.
         /// </summary>
         public readonly string Ratio;
 

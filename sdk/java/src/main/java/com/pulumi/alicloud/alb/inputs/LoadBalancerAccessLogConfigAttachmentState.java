@@ -16,14 +16,14 @@ public final class LoadBalancerAccessLogConfigAttachmentState extends com.pulumi
     public static final LoadBalancerAccessLogConfigAttachmentState Empty = new LoadBalancerAccessLogConfigAttachmentState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -103,7 +103,7 @@ public final class LoadBalancerAccessLogConfigAttachmentState extends com.pulumi
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class LoadBalancerAccessLogConfigAttachmentState extends com.pulumi
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 

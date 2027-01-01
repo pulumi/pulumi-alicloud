@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetHoneypotPresetsPresetMeta {
     /**
-     * @return Burp counter.
+     * @return (String) Burp counter.
      * 
      */
     private String burp;
     /**
-     * @return Social traceability.
+     * @return (Bool) Social traceability.
      * 
      */
     private Boolean portraitOption;
     /**
-     * @return Git countered.
+     * @return (String) Git countered.
      * 
      */
     private String trojanGit;
 
     private GetHoneypotPresetsPresetMeta() {}
     /**
-     * @return Burp counter.
+     * @return (String) Burp counter.
      * 
      */
     public String burp() {
         return this.burp;
     }
     /**
-     * @return Social traceability.
+     * @return (Bool) Social traceability.
      * 
      */
     public Boolean portraitOption() {
         return this.portraitOption;
     }
     /**
-     * @return Git countered.
+     * @return (String) Git countered.
      * 
      */
     public String trojanGit() {

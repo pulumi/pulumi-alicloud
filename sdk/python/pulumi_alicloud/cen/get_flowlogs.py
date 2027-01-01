@@ -90,7 +90,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        The ID of Cen instance.
+        (String) The ID of Cen instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -98,7 +98,7 @@ class GetFlowlogsResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        The description of the flowlog.
+        (String) The description of the flowlog.
         """
         return pulumi.get(self, "description")
 
@@ -106,7 +106,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="flowLogId")
     def flow_log_id(self) -> Optional[_builtins.str]:
         """
-        The ID of FlowLog.
+        (String) The ID of FlowLog.
         """
         return pulumi.get(self, "flow_log_id")
 
@@ -114,7 +114,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="flowLogName")
     def flow_log_name(self) -> Optional[_builtins.str]:
         """
-        The name of the flowlog.
+        (String) The name of the flowlog.
         """
         return pulumi.get(self, "flow_log_name")
 
@@ -122,7 +122,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="flowLogVersion")
     def flow_log_version(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.236.0) Flowlog Version.
+        (String, Available since v1.236.0) Flowlog Version.
         """
         return pulumi.get(self, "flow_log_version")
 
@@ -130,7 +130,7 @@ class GetFlowlogsResult:
     @pulumi.getter
     def flowlogs(self) -> Sequence['outputs.GetFlowlogsFlowlogResult']:
         """
-        A list of Flow Log Entries. Each element contains the following attributes:
+        A list of Flow Log Entries.
         """
         return pulumi.get(self, "flowlogs")
 
@@ -146,7 +146,7 @@ class GetFlowlogsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Flow Log IDs.
+        (List) A list of Flow Log IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -154,7 +154,7 @@ class GetFlowlogsResult:
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+        (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         """
         return pulumi.get(self, "interval")
 
@@ -162,7 +162,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="logStoreName")
     def log_store_name(self) -> Optional[_builtins.str]:
         """
-        The LogStore that stores the flowlog.
+        (String) The LogStore that stores the flowlog.
         """
         return pulumi.get(self, "log_store_name")
 
@@ -175,7 +175,7 @@ class GetFlowlogsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Flow Logs.
+        (List) A list of name of Flow Logs.
         """
         return pulumi.get(self, "names")
 
@@ -198,7 +198,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="projectName")
     def project_name(self) -> Optional[_builtins.str]:
         """
-        The Project that stores the flowlog.
+        (String) The Project that stores the flowlog.
         """
         return pulumi.get(self, "project_name")
 
@@ -206,7 +206,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.236.0) Region Id.
+        (String, Available since v1.236.0) Region Id.
         """
         return pulumi.get(self, "region_id")
 
@@ -214,7 +214,7 @@ class GetFlowlogsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+        (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
         """
         return pulumi.get(self, "status")
 
@@ -222,7 +222,7 @@ class GetFlowlogsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.236.0) Transit Router ID.
+        (String, Available since v1.236.0) Transit Router ID.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -325,7 +325,7 @@ def get_flowlogs(cen_id: Optional[_builtins.str] = None,
     :param _builtins.str flow_log_name: The name of the flowlog.
     :param _builtins.str flow_log_version: Flowlog Version.
     :param Sequence[_builtins.str] ids: A list of Flow Log IDs.
-    :param _builtins.int interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+    :param _builtins.int interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
     :param _builtins.str log_store_name: The LogStore that stores the flowlog.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -333,7 +333,7 @@ def get_flowlogs(cen_id: Optional[_builtins.str] = None,
     :param _builtins.int page_size: Number of records per page.
     :param _builtins.str project_name: The Project that stores the flowlog.
     :param _builtins.str region_id: Region id
-    :param _builtins.str status: The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+    :param _builtins.str status: The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
     :param _builtins.str transit_router_id: Transit Router ID
     """
     __args__ = dict()
@@ -447,7 +447,7 @@ def get_flowlogs_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.str flow_log_name: The name of the flowlog.
     :param _builtins.str flow_log_version: Flowlog Version.
     :param Sequence[_builtins.str] ids: A list of Flow Log IDs.
-    :param _builtins.int interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+    :param _builtins.int interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
     :param _builtins.str log_store_name: The LogStore that stores the flowlog.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -455,7 +455,7 @@ def get_flowlogs_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.int page_size: Number of records per page.
     :param _builtins.str project_name: The Project that stores the flowlog.
     :param _builtins.str region_id: Region id
-    :param _builtins.str status: The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+    :param _builtins.str status: The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
     :param _builtins.str transit_router_id: Transit Router ID
     """
     __args__ = dict()

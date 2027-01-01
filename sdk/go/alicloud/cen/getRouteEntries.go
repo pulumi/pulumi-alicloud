@@ -13,6 +13,8 @@ import (
 
 // This data source provides CEN Route Entries available to the user.
 //
+// > **NOTE:** Available since v1.20.0+
+//
 // ## Example Usage
 //
 // ```go
@@ -64,16 +66,16 @@ type GetRouteEntriesArgs struct {
 
 // A collection of values returned by getRouteEntries.
 type GetRouteEntriesResult struct {
-	// The destination CIDR block of the conflicted route entry.
+	// (String) The destination CIDR block of the conflicted route entry.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// A list of CEN Route Entries. Each element contains the following attributes:
+	// A list of CEN Route Entries.
 	Entries []GetRouteEntriesEntry `pulumi:"entries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// ID of the CEN child instance.
+	// (String) ID of the CEN child instance.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// ID of the route table.
+	// (String) ID of the route table.
 	RouteTableId string `pulumi:"routeTableId"`
 }
 
@@ -113,12 +115,12 @@ func (o GetRouteEntriesResultOutput) ToGetRouteEntriesResultOutputWithContext(ct
 	return o
 }
 
-// The destination CIDR block of the conflicted route entry.
+// (String) The destination CIDR block of the conflicted route entry.
 func (o GetRouteEntriesResultOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN Route Entries. Each element contains the following attributes:
+// A list of CEN Route Entries.
 func (o GetRouteEntriesResultOutput) Entries() GetRouteEntriesEntryArrayOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) []GetRouteEntriesEntry { return v.Entries }).(GetRouteEntriesEntryArrayOutput)
 }
@@ -128,7 +130,7 @@ func (o GetRouteEntriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the CEN child instance.
+// (String) ID of the CEN child instance.
 func (o GetRouteEntriesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -137,7 +139,7 @@ func (o GetRouteEntriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the route table.
+// (String) ID of the route table.
 func (o GetRouteEntriesResultOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) string { return v.RouteTableId }).(pulumi.StringOutput)
 }

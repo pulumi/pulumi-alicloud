@@ -17,14 +17,14 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
     public static final BaselineStrategyState Empty = new BaselineStrategyState();
 
     /**
-     * The ID of the baseline check policy.
+     * (String) The ID of the baseline check policy.
      * 
      */
     @Import(name="baselineStrategyId")
     private @Nullable Output<String> baselineStrategyId;
 
     /**
-     * @return The ID of the baseline check policy.
+     * @return (String) The ID of the baseline check policy.
      * 
      */
     public Optional<Output<String>> baselineStrategyId() {
@@ -48,8 +48,6 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
     /**
      * The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      * 
      */
     @Import(name="customType")
@@ -57,8 +55,6 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      * 
      */
     public Optional<Output<String>> customType() {
@@ -150,8 +146,7 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
     /**
      * The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      * 
      */
     @Import(name="targetType")
@@ -159,8 +154,7 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      * 
      */
     public Optional<Output<String>> targetType() {
@@ -200,7 +194,7 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param baselineStrategyId The ID of the baseline check policy.
+         * @param baselineStrategyId (String) The ID of the baseline check policy.
          * 
          * @return builder
          * 
@@ -211,7 +205,7 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param baselineStrategyId The ID of the baseline check policy.
+         * @param baselineStrategyId (String) The ID of the baseline check policy.
          * 
          * @return builder
          * 
@@ -243,8 +237,6 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param customType The type of policy. Value:
-         * * **common**: standard policy
-         * * **custom**: custom policy
          * 
          * @return builder
          * 
@@ -256,8 +248,6 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param customType The type of policy. Value:
-         * * **common**: standard policy
-         * * **custom**: custom policy
          * 
          * @return builder
          * 
@@ -381,8 +371,7 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param targetType The method of adding assets that take effect from the policy. Value:
-         * * **groupId**: Added by asset group.
-         * * **uuid**: Add by single asset.
+         * * `groupId`: Added by asset group.
          * 
          * @return builder
          * 
@@ -394,8 +383,7 @@ public final class BaselineStrategyState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param targetType The method of adding assets that take effect from the policy. Value:
-         * * **groupId**: Added by asset group.
-         * * **uuid**: Add by single asset.
+         * * `groupId`: Added by asset group.
          * 
          * @return builder
          * 

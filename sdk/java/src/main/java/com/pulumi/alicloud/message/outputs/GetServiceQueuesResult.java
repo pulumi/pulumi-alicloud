@@ -23,7 +23,7 @@ public final class GetServiceQueuesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Queue names.
+     * @return (List) A list of Queue names.
      * 
      */
     private List<String> names;
@@ -31,12 +31,12 @@ public final class GetServiceQueuesResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The name of the queue.
+     * @return (String) The name of the queue.
      * 
      */
     private @Nullable String queueName;
     /**
-     * @return A list of Queues. Each element contains the following attributes:
+     * @return A list of Queues.
      * 
      */
     private List<GetServiceQueuesQueue> queues;
@@ -56,7 +56,7 @@ public final class GetServiceQueuesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Queue names.
+     * @return (List) A list of Queue names.
      * 
      */
     public List<String> names() {
@@ -72,14 +72,14 @@ public final class GetServiceQueuesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The name of the queue.
+     * @return (String) The name of the queue.
      * 
      */
     public Optional<String> queueName() {
         return Optional.ofNullable(this.queueName);
     }
     /**
-     * @return A list of Queues. Each element contains the following attributes:
+     * @return A list of Queues.
      * 
      */
     public List<GetServiceQueuesQueue> queues() {

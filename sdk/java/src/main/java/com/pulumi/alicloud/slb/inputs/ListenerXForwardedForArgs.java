@@ -16,18 +16,33 @@ public final class ListenerXForwardedForArgs extends com.pulumi.resources.Resour
     public static final ListenerXForwardedForArgs Empty = new ListenerXForwardedForArgs();
 
     /**
-     * Whether to retrieve the client ip.
+     * (Bool) Whether to retrieve the client ip.
      * 
      */
     @Import(name="retriveClientIp")
     private @Nullable Output<Boolean> retriveClientIp;
 
     /**
-     * @return Whether to retrieve the client ip.
+     * @return (Bool) Whether to retrieve the client ip.
      * 
      */
     public Optional<Output<Boolean>> retriveClientIp() {
         return Optional.ofNullable(this.retriveClientIp);
+    }
+
+    /**
+     * Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+     * 
+     */
+    @Import(name="retriveClientSrcPort")
+    private @Nullable Output<Boolean> retriveClientSrcPort;
+
+    /**
+     * @return Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+     * 
+     */
+    public Optional<Output<Boolean>> retriveClientSrcPort() {
+        return Optional.ofNullable(this.retriveClientSrcPort);
     }
 
     /**
@@ -61,6 +76,21 @@ public final class ListenerXForwardedForArgs extends com.pulumi.resources.Resour
     }
 
     /**
+     * Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+     * 
+     */
+    @Import(name="retriveSlbPort")
+    private @Nullable Output<Boolean> retriveSlbPort;
+
+    /**
+     * @return Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+     * 
+     */
+    public Optional<Output<Boolean>> retriveSlbPort() {
+        return Optional.ofNullable(this.retriveSlbPort);
+    }
+
+    /**
      * Specifies whether to use the X-Forwarded-Proto header to retrieve the listener protocol. Default value: `false`. Valid values: `true`, `false`.
      * 
      */
@@ -79,8 +109,10 @@ public final class ListenerXForwardedForArgs extends com.pulumi.resources.Resour
 
     private ListenerXForwardedForArgs(ListenerXForwardedForArgs $) {
         this.retriveClientIp = $.retriveClientIp;
+        this.retriveClientSrcPort = $.retriveClientSrcPort;
         this.retriveSlbId = $.retriveSlbId;
         this.retriveSlbIp = $.retriveSlbIp;
+        this.retriveSlbPort = $.retriveSlbPort;
         this.retriveSlbProto = $.retriveSlbProto;
     }
 
@@ -103,7 +135,7 @@ public final class ListenerXForwardedForArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param retriveClientIp Whether to retrieve the client ip.
+         * @param retriveClientIp (Bool) Whether to retrieve the client ip.
          * 
          * @return builder
          * 
@@ -114,13 +146,34 @@ public final class ListenerXForwardedForArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param retriveClientIp Whether to retrieve the client ip.
+         * @param retriveClientIp (Bool) Whether to retrieve the client ip.
          * 
          * @return builder
          * 
          */
         public Builder retriveClientIp(Boolean retriveClientIp) {
             return retriveClientIp(Output.of(retriveClientIp));
+        }
+
+        /**
+         * @param retriveClientSrcPort Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retriveClientSrcPort(@Nullable Output<Boolean> retriveClientSrcPort) {
+            $.retriveClientSrcPort = retriveClientSrcPort;
+            return this;
+        }
+
+        /**
+         * @param retriveClientSrcPort Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retriveClientSrcPort(Boolean retriveClientSrcPort) {
+            return retriveClientSrcPort(Output.of(retriveClientSrcPort));
         }
 
         /**
@@ -163,6 +216,27 @@ public final class ListenerXForwardedForArgs extends com.pulumi.resources.Resour
          */
         public Builder retriveSlbIp(Boolean retriveSlbIp) {
             return retriveSlbIp(Output.of(retriveSlbIp));
+        }
+
+        /**
+         * @param retriveSlbPort Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retriveSlbPort(@Nullable Output<Boolean> retriveSlbPort) {
+            $.retriveSlbPort = retriveSlbPort;
+            return this;
+        }
+
+        /**
+         * @param retriveSlbPort Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retriveSlbPort(Boolean retriveSlbPort) {
+            return retriveSlbPort(Output.of(retriveSlbPort));
         }
 
         /**

@@ -37,7 +37,7 @@ class VPCRouteEntryArgs:
         :param pulumi.Input[_builtins.str] description: Description of the route entry.
         :param pulumi.Input[Sequence[pulumi.Input['VPCRouteEntryNextHopArgs']]] next_hops: Next jump See `next_hops` below.
         :param pulumi.Input[_builtins.str] nexthop_id: The ID of the next hop instance of the custom route entry.
-        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values:
+        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
                - `Instance` (default): The ECS Instance.
                - `HaVip`: a highly available virtual IP address.
                - `RouterInterface`: indicates the router interface.
@@ -133,7 +133,7 @@ class VPCRouteEntryArgs:
     @pulumi.getter(name="nexthopType")
     def nexthop_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the next hop of the custom route entry. Valid values:
+        The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
         - `Instance` (default): The ECS Instance.
         - `HaVip`: a highly available virtual IP address.
         - `RouterInterface`: indicates the router interface.
@@ -198,7 +198,7 @@ class _VPCRouteEntryState:
         :param pulumi.Input[_builtins.str] destination_cidr_block: The destination network segment of the routing entry.
         :param pulumi.Input[Sequence[pulumi.Input['VPCRouteEntryNextHopArgs']]] next_hops: Next jump See `next_hops` below.
         :param pulumi.Input[_builtins.str] nexthop_id: The ID of the next hop instance of the custom route entry.
-        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values:
+        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
                - `Instance` (default): The ECS Instance.
                - `HaVip`: a highly available virtual IP address.
                - `RouterInterface`: indicates the router interface.
@@ -215,7 +215,7 @@ class _VPCRouteEntryState:
         :param pulumi.Input[_builtins.str] route_entry_name: The name of the route entry.
         :param pulumi.Input[Sequence[pulumi.Input['VPCRouteEntryRoutePublishTargetArgs']]] route_publish_targets: Route publish status and publish target type See `route_publish_targets` below.
         :param pulumi.Input[_builtins.str] route_table_id: Routing table ID
-        :param pulumi.Input[_builtins.str] status: The status of the route entry.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the route entry.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -288,7 +288,7 @@ class _VPCRouteEntryState:
     @pulumi.getter(name="nexthopType")
     def nexthop_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the next hop of the custom route entry. Valid values:
+        The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
         - `Instance` (default): The ECS Instance.
         - `HaVip`: a highly available virtual IP address.
         - `RouterInterface`: indicates the router interface.
@@ -349,7 +349,7 @@ class _VPCRouteEntryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the route entry.
+        (String) The status of the route entry.
         """
         return pulumi.get(self, "status")
 
@@ -425,7 +425,7 @@ class VPCRouteEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_cidr_block: The destination network segment of the routing entry.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VPCRouteEntryNextHopArgs', 'VPCRouteEntryNextHopArgsDict', 'outputs.VPCRouteEntryNextHop']]]] next_hops: Next jump See `next_hops` below.
         :param pulumi.Input[_builtins.str] nexthop_id: The ID of the next hop instance of the custom route entry.
-        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values:
+        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
                - `Instance` (default): The ECS Instance.
                - `HaVip`: a highly available virtual IP address.
                - `RouterInterface`: indicates the router interface.
@@ -570,7 +570,7 @@ class VPCRouteEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_cidr_block: The destination network segment of the routing entry.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VPCRouteEntryNextHopArgs', 'VPCRouteEntryNextHopArgsDict', 'outputs.VPCRouteEntryNextHop']]]] next_hops: Next jump See `next_hops` below.
         :param pulumi.Input[_builtins.str] nexthop_id: The ID of the next hop instance of the custom route entry.
-        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values:
+        :param pulumi.Input[_builtins.str] nexthop_type: The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
                - `Instance` (default): The ECS Instance.
                - `HaVip`: a highly available virtual IP address.
                - `RouterInterface`: indicates the router interface.
@@ -587,7 +587,7 @@ class VPCRouteEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] route_entry_name: The name of the route entry.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VPCRouteEntryRoutePublishTargetArgs', 'VPCRouteEntryRoutePublishTargetArgsDict', 'outputs.VPCRouteEntryRoutePublishTarget']]]] route_publish_targets: Route publish status and publish target type See `route_publish_targets` below.
         :param pulumi.Input[_builtins.str] route_table_id: Routing table ID
-        :param pulumi.Input[_builtins.str] status: The status of the route entry.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the route entry.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -664,7 +664,7 @@ class VPCRouteEntry(pulumi.CustomResource):
     @pulumi.getter(name="nexthopType")
     def nexthop_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the next hop of the custom route entry. Valid values:
+        The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
         - `Instance` (default): The ECS Instance.
         - `HaVip`: a highly available virtual IP address.
         - `RouterInterface`: indicates the router interface.
@@ -709,7 +709,7 @@ class VPCRouteEntry(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the route entry.
+        (String) The status of the route entry.
         """
         return pulumi.get(self, "status")
 

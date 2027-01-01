@@ -67,7 +67,7 @@ class GetAlidnsInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance IDs.
+        (List) A list of instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetAlidnsInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetAlidnsInstancesInstanceResult']:
         """
-        A list of instances. Each element contains the following attributes:
+        A list of instances.
         """
         return pulumi.get(self, "instances")
 
@@ -119,7 +119,7 @@ def get_alidns_instances(domain_type: Optional[_builtins.str] = None,
     """
     This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:**  Available in 1.95.0+.
+    > **NOTE:** Available since v1.95.0.
 
     ## Example Usage
 
@@ -132,7 +132,9 @@ def get_alidns_instances(domain_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str domain_type: The type of domain.
+    :param _builtins.str domain_type: The type of the domain. Supported values:
+           - `PUBLIC`: Authoritative hosted domain (default).
+           - `CACHE`: Authoritative proxy domain.
     :param Sequence[_builtins.str] ids: A list of instance IDs.
     :param _builtins.str lang: Language.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -164,7 +166,7 @@ def get_alidns_instances_output(domain_type: pulumi.Input[Optional[_builtins.str
     """
     This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:**  Available in 1.95.0+.
+    > **NOTE:** Available since v1.95.0.
 
     ## Example Usage
 
@@ -177,7 +179,9 @@ def get_alidns_instances_output(domain_type: pulumi.Input[Optional[_builtins.str
     ```
 
 
-    :param _builtins.str domain_type: The type of domain.
+    :param _builtins.str domain_type: The type of the domain. Supported values:
+           - `PUBLIC`: Authoritative hosted domain (default).
+           - `CACHE`: Authoritative proxy domain.
     :param Sequence[_builtins.str] ids: A list of instance IDs.
     :param _builtins.str lang: Language.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

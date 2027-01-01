@@ -16,14 +16,14 @@ public final class FirewallVpcFirewallCenLocalVpcEniListArgs extends com.pulumi.
     public static final FirewallVpcFirewallCenLocalVpcEniListArgs Empty = new FirewallVpcFirewallCenLocalVpcEniListArgs();
 
     /**
-     * The ID of the instance of the ENI in the VPC.
+     * (String) The ID of the instance of the ENI in the VPC.
      * 
      */
     @Import(name="eniId")
     private @Nullable Output<String> eniId;
 
     /**
-     * @return The ID of the instance of the ENI in the VPC.
+     * @return (String) The ID of the instance of the ENI in the VPC.
      * 
      */
     public Optional<Output<String>> eniId() {
@@ -31,14 +31,14 @@ public final class FirewallVpcFirewallCenLocalVpcEniListArgs extends com.pulumi.
     }
 
     /**
-     * The private IP address of the ENI in the VPC.
+     * (String) The private IP address of the ENI in the VPC.
      * 
      */
     @Import(name="eniPrivateIpAddress")
     private @Nullable Output<String> eniPrivateIpAddress;
 
     /**
-     * @return The private IP address of the ENI in the VPC.
+     * @return (String) The private IP address of the ENI in the VPC.
      * 
      */
     public Optional<Output<String>> eniPrivateIpAddress() {
@@ -71,7 +71,7 @@ public final class FirewallVpcFirewallCenLocalVpcEniListArgs extends com.pulumi.
         }
 
         /**
-         * @param eniId The ID of the instance of the ENI in the VPC.
+         * @param eniId (String) The ID of the instance of the ENI in the VPC.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class FirewallVpcFirewallCenLocalVpcEniListArgs extends com.pulumi.
         }
 
         /**
-         * @param eniId The ID of the instance of the ENI in the VPC.
+         * @param eniId (String) The ID of the instance of the ENI in the VPC.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class FirewallVpcFirewallCenLocalVpcEniListArgs extends com.pulumi.
         }
 
         /**
-         * @param eniPrivateIpAddress The private IP address of the ENI in the VPC.
+         * @param eniPrivateIpAddress (String) The private IP address of the ENI in the VPC.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class FirewallVpcFirewallCenLocalVpcEniListArgs extends com.pulumi.
         }
 
         /**
-         * @param eniPrivateIpAddress The private IP address of the ENI in the VPC.
+         * @param eniPrivateIpAddress (String) The private IP address of the ENI in the VPC.
          * 
          * @return builder
          * 

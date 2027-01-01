@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "tf-testAccServiceCatalogProvisionedProduct";
+    ///     var name = config.Get("name") ?? "tf-accServiceCatalogProvisionedProduct";
     ///     var @default = new AliCloud.ServiceCatalog.ProvisionedProduct("default", new()
     ///     {
     ///         ProvisionedProductName = name,
@@ -68,25 +68,25 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public partial class ProvisionedProduct : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the product instance
+        /// (String) The creation time of the product instance
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the last instance operation task
+        /// (String) The ID of the last instance operation task
         /// </summary>
         [Output("lastProvisioningTaskId")]
         public Output<string> LastProvisioningTaskId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the last successful instance operation task
+        /// (String) The ID of the last successful instance operation task
         /// </summary>
         [Output("lastSuccessfulProvisioningTaskId")]
         public Output<string> LastSuccessfulProvisioningTaskId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the last task
+        /// (String) The ID of the last task
         /// </summary>
         [Output("lastTaskId")]
         public Output<string> LastTaskId { get; private set; } = null!;
@@ -98,19 +98,19 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<ImmutableArray<Outputs.ProvisionedProductOutput>> Outputs { get; private set; } = null!;
 
         /// <summary>
-        /// The RAM entity ID of the owner
+        /// (String) The RAM entity ID of the owner
         /// </summary>
         [Output("ownerPrincipalId")]
         public Output<string> OwnerPrincipalId { get; private set; } = null!;
 
         /// <summary>
-        /// The RAM entity type of the owner
+        /// (String) The RAM entity type of the owner
         /// </summary>
         [Output("ownerPrincipalType")]
         public Output<string> OwnerPrincipalType { get; private set; } = null!;
 
         /// <summary>
-        /// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        /// Template parameters entered by the user.The maximum value of N is 200.See `Parameters` below.
         /// </summary>
         [Output("parameters")]
         public Output<ImmutableArray<Outputs.ProvisionedProductParameter>> Parameters { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> ProductId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the product
+        /// (String) The name of the product
         /// </summary>
         [Output("productName")]
         public Output<string> ProductName { get; private set; } = null!;
@@ -140,13 +140,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> ProductVersionId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the product version
+        /// (String) The name of the product version
         /// </summary>
         [Output("productVersionName")]
         public Output<string> ProductVersionName { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the product instance
+        /// (String) The ARN of the product instance
         /// </summary>
         [Output("provisionedProductArn")]
         public Output<string> ProvisionedProductArn { get; private set; } = null!;
@@ -164,13 +164,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> ProvisionedProductName { get; private set; } = null!;
 
         /// <summary>
-        /// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        /// (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
         /// </summary>
         [Output("provisionedProductType")]
         public Output<string> ProvisionedProductType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the ROS stack
+        /// (String) The ID of the ROS stack
         /// </summary>
         [Output("stackId")]
         public Output<string> StackId { get; private set; } = null!;
@@ -182,13 +182,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> StackRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Instance status
+        /// (String) Instance status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The status message of the product instance
+        /// (String) The status message of the product instance
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         private InputList<Inputs.ProvisionedProductParameterArgs>? _parameters;
 
         /// <summary>
-        /// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        /// Template parameters entered by the user.The maximum value of N is 200.See `Parameters` below.
         /// </summary>
         public InputList<Inputs.ProvisionedProductParameterArgs> Parameters
         {
@@ -314,25 +314,25 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public sealed class ProvisionedProductState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the product instance
+        /// (String) The creation time of the product instance
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The ID of the last instance operation task
+        /// (String) The ID of the last instance operation task
         /// </summary>
         [Input("lastProvisioningTaskId")]
         public Input<string>? LastProvisioningTaskId { get; set; }
 
         /// <summary>
-        /// The ID of the last successful instance operation task
+        /// (String) The ID of the last successful instance operation task
         /// </summary>
         [Input("lastSuccessfulProvisioningTaskId")]
         public Input<string>? LastSuccessfulProvisioningTaskId { get; set; }
 
         /// <summary>
-        /// The ID of the last task
+        /// (String) The ID of the last task
         /// </summary>
         [Input("lastTaskId")]
         public Input<string>? LastTaskId { get; set; }
@@ -350,13 +350,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         }
 
         /// <summary>
-        /// The RAM entity ID of the owner
+        /// (String) The RAM entity ID of the owner
         /// </summary>
         [Input("ownerPrincipalId")]
         public Input<string>? OwnerPrincipalId { get; set; }
 
         /// <summary>
-        /// The RAM entity type of the owner
+        /// (String) The RAM entity type of the owner
         /// </summary>
         [Input("ownerPrincipalType")]
         public Input<string>? OwnerPrincipalType { get; set; }
@@ -365,7 +365,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         private InputList<Inputs.ProvisionedProductParameterGetArgs>? _parameters;
 
         /// <summary>
-        /// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        /// Template parameters entered by the user.The maximum value of N is 200.See `Parameters` below.
         /// </summary>
         public InputList<Inputs.ProvisionedProductParameterGetArgs> Parameters
         {
@@ -386,7 +386,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? ProductId { get; set; }
 
         /// <summary>
-        /// The name of the product
+        /// (String) The name of the product
         /// </summary>
         [Input("productName")]
         public Input<string>? ProductName { get; set; }
@@ -398,13 +398,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? ProductVersionId { get; set; }
 
         /// <summary>
-        /// The name of the product version
+        /// (String) The name of the product version
         /// </summary>
         [Input("productVersionName")]
         public Input<string>? ProductVersionName { get; set; }
 
         /// <summary>
-        /// The ARN of the product instance
+        /// (String) The ARN of the product instance
         /// </summary>
         [Input("provisionedProductArn")]
         public Input<string>? ProvisionedProductArn { get; set; }
@@ -422,13 +422,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? ProvisionedProductName { get; set; }
 
         /// <summary>
-        /// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        /// (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
         /// </summary>
         [Input("provisionedProductType")]
         public Input<string>? ProvisionedProductType { get; set; }
 
         /// <summary>
-        /// The ID of the ROS stack
+        /// (String) The ID of the ROS stack
         /// </summary>
         [Input("stackId")]
         public Input<string>? StackId { get; set; }
@@ -440,13 +440,13 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? StackRegionId { get; set; }
 
         /// <summary>
-        /// Instance status
+        /// (String) Instance status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The status message of the product instance
+        /// (String) The status message of the product instance
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }

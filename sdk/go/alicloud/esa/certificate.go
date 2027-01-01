@@ -76,7 +76,7 @@ type Certificate struct {
 	CertName pulumi.StringOutput `pulumi:"certName"`
 	// Certificate content.
 	Certificate pulumi.StringOutput `pulumi:"certificate"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The certificate type.
 	CreatedType pulumi.StringOutput `pulumi:"createdType"`
@@ -92,7 +92,7 @@ type Certificate struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The site ID, which can be obtained by calling the ListSites interface.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+	// (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The certificate type. Valid values:
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -142,7 +142,7 @@ type certificateState struct {
 	CertName *string `pulumi:"certName"`
 	// Certificate content.
 	Certificate *string `pulumi:"certificate"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// The certificate type.
 	CreatedType *string `pulumi:"createdType"`
@@ -158,7 +158,7 @@ type certificateState struct {
 	Region *string `pulumi:"region"`
 	// The site ID, which can be obtained by calling the ListSites interface.
 	SiteId *string `pulumi:"siteId"`
-	// Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+	// (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
 	Status *string `pulumi:"status"`
 	// The certificate type. Valid values:
 	Type *string `pulumi:"type"`
@@ -173,7 +173,7 @@ type CertificateState struct {
 	CertName pulumi.StringPtrInput
 	// Certificate content.
 	Certificate pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// The certificate type.
 	CreatedType pulumi.StringPtrInput
@@ -189,7 +189,7 @@ type CertificateState struct {
 	Region pulumi.StringPtrInput
 	// The site ID, which can be obtained by calling the ListSites interface.
 	SiteId pulumi.StringPtrInput
-	// Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+	// (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
 	Status pulumi.StringPtrInput
 	// The certificate type. Valid values:
 	Type pulumi.StringPtrInput
@@ -367,7 +367,7 @@ func (o CertificateOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Certificate }).(pulumi.StringOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o CertificateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -401,7 +401,7 @@ func (o CertificateOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+// (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
 func (o CertificateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

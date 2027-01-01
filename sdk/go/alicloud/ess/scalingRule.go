@@ -168,9 +168,9 @@ type ScalingRule struct {
 	pulumi.CustomResourceState
 
 	// Adjustment mode of a scaling rule. Optional values:
-	// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-	// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-	// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+	// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+	// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+	// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
 	AdjustmentType pulumi.StringPtrOutput `pulumi:"adjustmentType"`
 	// The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
 	// - QuantityChangeInCapacity：(0, 500] U (-500, 0]
@@ -179,13 +179,13 @@ type ScalingRule struct {
 	AdjustmentValue pulumi.IntPtrOutput `pulumi:"adjustmentValue"`
 	// AlarmDimension for StepScalingRule. See `alarmDimension` below.
 	AlarmDimension ScalingRuleAlarmDimensionPtrOutput `pulumi:"alarmDimension"`
-	// The unique identifier of the scaling rule.
+	// (Computed, String) The unique identifier of the scaling rule.
 	Ari pulumi.StringOutput `pulumi:"ari"`
 	// The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
 	Cooldown pulumi.IntPtrOutput `pulumi:"cooldown"`
-	// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+	// Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
 	DisableScaleIn pulumi.BoolPtrOutput `pulumi:"disableScaleIn"`
-	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
 	EstimatedInstanceWarmup pulumi.IntOutput `pulumi:"estimatedInstanceWarmup"`
 	// The Hybrid Cloud Monitoring metrics. See `hybridMetrics` below.
 	HybridMetrics ScalingRuleHybridMetricArrayOutput `pulumi:"hybridMetrics"`
@@ -195,17 +195,17 @@ type ScalingRule struct {
 	InitialMaxSize pulumi.IntOutput `pulumi:"initialMaxSize"`
 	// A CloudMonitor metric name.
 	MetricName pulumi.StringPtrOutput `pulumi:"metricName"`
-	// The type of the metric. Valid values: system, custom, hybrid.
+	// The type of the metric. Valid values: `system`, `custom`, `hybrid`.
 	MetricType pulumi.StringOutput `pulumi:"metricType"`
 	// The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
 	MinAdjustmentMagnitude pulumi.IntPtrOutput `pulumi:"minAdjustmentMagnitude"`
-	// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+	// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
 	PredictiveScalingMode pulumi.StringOutput `pulumi:"predictiveScalingMode"`
-	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
 	PredictiveTaskBufferTime pulumi.IntOutput `pulumi:"predictiveTaskBufferTime"`
-	// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+	// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
 	PredictiveValueBehavior pulumi.StringOutput `pulumi:"predictiveValueBehavior"`
-	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
 	PredictiveValueBuffer pulumi.IntOutput `pulumi:"predictiveValueBuffer"`
 	// The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
 	ScaleInEvaluationCount pulumi.IntOutput `pulumi:"scaleInEvaluationCount"`
@@ -215,7 +215,7 @@ type ScalingRule struct {
 	ScalingGroupId pulumi.StringOutput `pulumi:"scalingGroupId"`
 	// Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
 	ScalingRuleName pulumi.StringOutput `pulumi:"scalingRuleName"`
-	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
 	ScalingRuleType pulumi.StringPtrOutput `pulumi:"scalingRuleType"`
 	// Steps for StepScalingRule. See `stepAdjustment` below.
 	StepAdjustments ScalingRuleStepAdjustmentArrayOutput `pulumi:"stepAdjustments"`
@@ -257,9 +257,9 @@ func GetScalingRule(ctx *pulumi.Context,
 // Input properties used for looking up and filtering ScalingRule resources.
 type scalingRuleState struct {
 	// Adjustment mode of a scaling rule. Optional values:
-	// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-	// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-	// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+	// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+	// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+	// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
 	AdjustmentType *string `pulumi:"adjustmentType"`
 	// The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
 	// - QuantityChangeInCapacity：(0, 500] U (-500, 0]
@@ -268,13 +268,13 @@ type scalingRuleState struct {
 	AdjustmentValue *int `pulumi:"adjustmentValue"`
 	// AlarmDimension for StepScalingRule. See `alarmDimension` below.
 	AlarmDimension *ScalingRuleAlarmDimension `pulumi:"alarmDimension"`
-	// The unique identifier of the scaling rule.
+	// (Computed, String) The unique identifier of the scaling rule.
 	Ari *string `pulumi:"ari"`
 	// The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
 	Cooldown *int `pulumi:"cooldown"`
-	// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+	// Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
 	DisableScaleIn *bool `pulumi:"disableScaleIn"`
-	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
 	EstimatedInstanceWarmup *int `pulumi:"estimatedInstanceWarmup"`
 	// The Hybrid Cloud Monitoring metrics. See `hybridMetrics` below.
 	HybridMetrics []ScalingRuleHybridMetric `pulumi:"hybridMetrics"`
@@ -284,17 +284,17 @@ type scalingRuleState struct {
 	InitialMaxSize *int `pulumi:"initialMaxSize"`
 	// A CloudMonitor metric name.
 	MetricName *string `pulumi:"metricName"`
-	// The type of the metric. Valid values: system, custom, hybrid.
+	// The type of the metric. Valid values: `system`, `custom`, `hybrid`.
 	MetricType *string `pulumi:"metricType"`
 	// The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
 	MinAdjustmentMagnitude *int `pulumi:"minAdjustmentMagnitude"`
-	// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+	// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
 	PredictiveScalingMode *string `pulumi:"predictiveScalingMode"`
-	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
 	PredictiveTaskBufferTime *int `pulumi:"predictiveTaskBufferTime"`
-	// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+	// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
 	PredictiveValueBehavior *string `pulumi:"predictiveValueBehavior"`
-	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
 	PredictiveValueBuffer *int `pulumi:"predictiveValueBuffer"`
 	// The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
 	ScaleInEvaluationCount *int `pulumi:"scaleInEvaluationCount"`
@@ -304,7 +304,7 @@ type scalingRuleState struct {
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 	// Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
 	ScalingRuleName *string `pulumi:"scalingRuleName"`
-	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
 	ScalingRuleType *string `pulumi:"scalingRuleType"`
 	// Steps for StepScalingRule. See `stepAdjustment` below.
 	StepAdjustments []ScalingRuleStepAdjustment `pulumi:"stepAdjustments"`
@@ -314,9 +314,9 @@ type scalingRuleState struct {
 
 type ScalingRuleState struct {
 	// Adjustment mode of a scaling rule. Optional values:
-	// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-	// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-	// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+	// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+	// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+	// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
 	AdjustmentType pulumi.StringPtrInput
 	// The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
 	// - QuantityChangeInCapacity：(0, 500] U (-500, 0]
@@ -325,13 +325,13 @@ type ScalingRuleState struct {
 	AdjustmentValue pulumi.IntPtrInput
 	// AlarmDimension for StepScalingRule. See `alarmDimension` below.
 	AlarmDimension ScalingRuleAlarmDimensionPtrInput
-	// The unique identifier of the scaling rule.
+	// (Computed, String) The unique identifier of the scaling rule.
 	Ari pulumi.StringPtrInput
 	// The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
 	Cooldown pulumi.IntPtrInput
-	// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+	// Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
 	DisableScaleIn pulumi.BoolPtrInput
-	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
 	EstimatedInstanceWarmup pulumi.IntPtrInput
 	// The Hybrid Cloud Monitoring metrics. See `hybridMetrics` below.
 	HybridMetrics ScalingRuleHybridMetricArrayInput
@@ -341,17 +341,17 @@ type ScalingRuleState struct {
 	InitialMaxSize pulumi.IntPtrInput
 	// A CloudMonitor metric name.
 	MetricName pulumi.StringPtrInput
-	// The type of the metric. Valid values: system, custom, hybrid.
+	// The type of the metric. Valid values: `system`, `custom`, `hybrid`.
 	MetricType pulumi.StringPtrInput
 	// The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
 	MinAdjustmentMagnitude pulumi.IntPtrInput
-	// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+	// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
 	PredictiveScalingMode pulumi.StringPtrInput
-	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
 	PredictiveTaskBufferTime pulumi.IntPtrInput
-	// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+	// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
 	PredictiveValueBehavior pulumi.StringPtrInput
-	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
 	PredictiveValueBuffer pulumi.IntPtrInput
 	// The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
 	ScaleInEvaluationCount pulumi.IntPtrInput
@@ -361,7 +361,7 @@ type ScalingRuleState struct {
 	ScalingGroupId pulumi.StringPtrInput
 	// Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
 	ScalingRuleName pulumi.StringPtrInput
-	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
 	ScalingRuleType pulumi.StringPtrInput
 	// Steps for StepScalingRule. See `stepAdjustment` below.
 	StepAdjustments ScalingRuleStepAdjustmentArrayInput
@@ -381,9 +381,9 @@ func ScalingRuleExists(ctx *pulumi.Context,
 
 type scalingRuleArgs struct {
 	// Adjustment mode of a scaling rule. Optional values:
-	// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-	// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-	// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+	// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+	// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+	// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
 	AdjustmentType *string `pulumi:"adjustmentType"`
 	// The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
 	// - QuantityChangeInCapacity：(0, 500] U (-500, 0]
@@ -394,9 +394,9 @@ type scalingRuleArgs struct {
 	AlarmDimension *ScalingRuleAlarmDimension `pulumi:"alarmDimension"`
 	// The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
 	Cooldown *int `pulumi:"cooldown"`
-	// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+	// Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
 	DisableScaleIn *bool `pulumi:"disableScaleIn"`
-	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
 	EstimatedInstanceWarmup *int `pulumi:"estimatedInstanceWarmup"`
 	// The Hybrid Cloud Monitoring metrics. See `hybridMetrics` below.
 	HybridMetrics []ScalingRuleHybridMetric `pulumi:"hybridMetrics"`
@@ -406,17 +406,17 @@ type scalingRuleArgs struct {
 	InitialMaxSize *int `pulumi:"initialMaxSize"`
 	// A CloudMonitor metric name.
 	MetricName *string `pulumi:"metricName"`
-	// The type of the metric. Valid values: system, custom, hybrid.
+	// The type of the metric. Valid values: `system`, `custom`, `hybrid`.
 	MetricType *string `pulumi:"metricType"`
 	// The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
 	MinAdjustmentMagnitude *int `pulumi:"minAdjustmentMagnitude"`
-	// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+	// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
 	PredictiveScalingMode *string `pulumi:"predictiveScalingMode"`
-	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
 	PredictiveTaskBufferTime *int `pulumi:"predictiveTaskBufferTime"`
-	// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+	// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
 	PredictiveValueBehavior *string `pulumi:"predictiveValueBehavior"`
-	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
 	PredictiveValueBuffer *int `pulumi:"predictiveValueBuffer"`
 	// The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
 	ScaleInEvaluationCount *int `pulumi:"scaleInEvaluationCount"`
@@ -426,7 +426,7 @@ type scalingRuleArgs struct {
 	ScalingGroupId string `pulumi:"scalingGroupId"`
 	// Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
 	ScalingRuleName *string `pulumi:"scalingRuleName"`
-	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
 	ScalingRuleType *string `pulumi:"scalingRuleType"`
 	// Steps for StepScalingRule. See `stepAdjustment` below.
 	StepAdjustments []ScalingRuleStepAdjustment `pulumi:"stepAdjustments"`
@@ -437,9 +437,9 @@ type scalingRuleArgs struct {
 // The set of arguments for constructing a ScalingRule resource.
 type ScalingRuleArgs struct {
 	// Adjustment mode of a scaling rule. Optional values:
-	// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-	// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-	// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+	// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+	// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+	// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
 	AdjustmentType pulumi.StringPtrInput
 	// The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
 	// - QuantityChangeInCapacity：(0, 500] U (-500, 0]
@@ -450,9 +450,9 @@ type ScalingRuleArgs struct {
 	AlarmDimension ScalingRuleAlarmDimensionPtrInput
 	// The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
 	Cooldown pulumi.IntPtrInput
-	// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+	// Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
 	DisableScaleIn pulumi.BoolPtrInput
-	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+	// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
 	EstimatedInstanceWarmup pulumi.IntPtrInput
 	// The Hybrid Cloud Monitoring metrics. See `hybridMetrics` below.
 	HybridMetrics ScalingRuleHybridMetricArrayInput
@@ -462,17 +462,17 @@ type ScalingRuleArgs struct {
 	InitialMaxSize pulumi.IntPtrInput
 	// A CloudMonitor metric name.
 	MetricName pulumi.StringPtrInput
-	// The type of the metric. Valid values: system, custom, hybrid.
+	// The type of the metric. Valid values: `system`, `custom`, `hybrid`.
 	MetricType pulumi.StringPtrInput
 	// The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
 	MinAdjustmentMagnitude pulumi.IntPtrInput
-	// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+	// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
 	PredictiveScalingMode pulumi.StringPtrInput
-	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+	// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
 	PredictiveTaskBufferTime pulumi.IntPtrInput
-	// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+	// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
 	PredictiveValueBehavior pulumi.StringPtrInput
-	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+	// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
 	PredictiveValueBuffer pulumi.IntPtrInput
 	// The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
 	ScaleInEvaluationCount pulumi.IntPtrInput
@@ -482,7 +482,7 @@ type ScalingRuleArgs struct {
 	ScalingGroupId pulumi.StringInput
 	// Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
 	ScalingRuleName pulumi.StringPtrInput
-	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+	// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
 	ScalingRuleType pulumi.StringPtrInput
 	// Steps for StepScalingRule. See `stepAdjustment` below.
 	StepAdjustments ScalingRuleStepAdjustmentArrayInput
@@ -578,9 +578,9 @@ func (o ScalingRuleOutput) ToScalingRuleOutputWithContext(ctx context.Context) S
 }
 
 // Adjustment mode of a scaling rule. Optional values:
-// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
 func (o ScalingRuleOutput) AdjustmentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringPtrOutput { return v.AdjustmentType }).(pulumi.StringPtrOutput)
 }
@@ -598,7 +598,7 @@ func (o ScalingRuleOutput) AlarmDimension() ScalingRuleAlarmDimensionPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) ScalingRuleAlarmDimensionPtrOutput { return v.AlarmDimension }).(ScalingRuleAlarmDimensionPtrOutput)
 }
 
-// The unique identifier of the scaling rule.
+// (Computed, String) The unique identifier of the scaling rule.
 func (o ScalingRuleOutput) Ari() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringOutput { return v.Ari }).(pulumi.StringOutput)
 }
@@ -608,12 +608,12 @@ func (o ScalingRuleOutput) Cooldown() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.IntPtrOutput { return v.Cooldown }).(pulumi.IntPtrOutput)
 }
 
-// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+// Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
 func (o ScalingRuleOutput) DisableScaleIn() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.BoolPtrOutput { return v.DisableScaleIn }).(pulumi.BoolPtrOutput)
 }
 
-// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
 func (o ScalingRuleOutput) EstimatedInstanceWarmup() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.IntOutput { return v.EstimatedInstanceWarmup }).(pulumi.IntOutput)
 }
@@ -638,7 +638,7 @@ func (o ScalingRuleOutput) MetricName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringPtrOutput { return v.MetricName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the metric. Valid values: system, custom, hybrid.
+// The type of the metric. Valid values: `system`, `custom`, `hybrid`.
 func (o ScalingRuleOutput) MetricType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringOutput { return v.MetricType }).(pulumi.StringOutput)
 }
@@ -648,22 +648,22 @@ func (o ScalingRuleOutput) MinAdjustmentMagnitude() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.IntPtrOutput { return v.MinAdjustmentMagnitude }).(pulumi.IntPtrOutput)
 }
 
-// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
 func (o ScalingRuleOutput) PredictiveScalingMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringOutput { return v.PredictiveScalingMode }).(pulumi.StringOutput)
 }
 
-// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
 func (o ScalingRuleOutput) PredictiveTaskBufferTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.IntOutput { return v.PredictiveTaskBufferTime }).(pulumi.IntOutput)
 }
 
-// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
 func (o ScalingRuleOutput) PredictiveValueBehavior() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringOutput { return v.PredictiveValueBehavior }).(pulumi.StringOutput)
 }
 
-// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
 func (o ScalingRuleOutput) PredictiveValueBuffer() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.IntOutput { return v.PredictiveValueBuffer }).(pulumi.IntOutput)
 }
@@ -688,7 +688,7 @@ func (o ScalingRuleOutput) ScalingRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringOutput { return v.ScalingRuleName }).(pulumi.StringOutput)
 }
 
-// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
 func (o ScalingRuleOutput) ScalingRuleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingRule) pulumi.StringPtrOutput { return v.ScalingRuleType }).(pulumi.StringPtrOutput)
 }

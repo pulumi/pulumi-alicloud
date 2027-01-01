@@ -20,47 +20,44 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
- * import * as std from "@pulumi/std";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = alicloud.getAccount({});
- * const defaultEventBus = new alicloud.eventbridge.EventBus("default", {eventBusName: name});
- * const queue1 = new alicloud.mns.Queue("queue1", {name: name});
- * const mnsEndpointA = std.format({
- *     input: "acs:mns:cn-hangzhou:%s:queues/%s",
- *     args: [
- *         _default.then(_default => _default.id),
- *         queue1.name,
- *     ],
- * }).then(invoke => invoke.result);
- * const fnfEndpoint = std.format({
- *     input: "acs:fnf:cn-hangzhou:%s:flow/${flow}",
- *     args: [_default.then(_default => _default.id)],
- * }).then(invoke => invoke.result);
+ * const _default = new alicloud.eventbridge.EventBus("default", {eventBusName: name});
  * const example = new alicloud.eventbridge.Rule("example", {
- *     eventBusName: defaultEventBus.eventBusName,
+ *     eventBusName: _default.eventBusName,
  *     ruleName: name,
  *     description: "example",
- *     filterPattern: "{\"source\":[\"crmabc.newsletter\"],\"type\":[\"UserSignUp\", \"UserLogin\"]}",
+ *     filterPattern: JSON.stringify({
+ *         source: ["crmabc.newsletter"],
+ *         type: [
+ *             "UserSignUp",
+ *             "UserLogin",
+ *         ],
+ *     }),
  *     targets: [{
  *         targetId: "tf-example1",
- *         endpoint: mnsEndpointA,
- *         type: "acs.mns.queue",
+ *         endpoint: "http://www.aliyun.com",
+ *         type: "http",
+ *         pushRetryStrategy: "BACKOFF_RETRY",
  *         paramLists: [
  *             {
- *                 resourceKey: "queue",
- *                 form: "CONSTANT",
- *                 value: "tf-testaccEbRule",
- *             },
- *             {
  *                 resourceKey: "Body",
- *                 form: "ORIGINAL",
+ *                 form: "TEMPLATE",
+ *                 template: "This is ${v1}",
+ *                 value: JSON.stringify({
+ *                     v1: "$.source",
+ *                 }),
  *             },
  *             {
+ *                 resourceKey: "url",
  *                 form: "CONSTANT",
- *                 resourceKey: "IsBase64Encode",
- *                 value: "true",
+ *                 value: "http://www.aliyun.com",
+ *             },
+ *             {
+ *                 resourceKey: "Network",
+ *                 form: "CONSTANT",
+ *                 value: "PublicNetwork",
  *             },
  *         ],
  *     }],

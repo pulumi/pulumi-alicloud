@@ -968,13 +968,13 @@ func (o JobTimeConfigPtrOutput) TimeType() pulumi.IntPtrOutput {
 }
 
 type GetNamespacesNamespace struct {
-	// The description of the resource.
+	// (String) The description of the resource.
 	Description string `pulumi:"description"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id string `pulumi:"id"`
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	NamespaceId string `pulumi:"namespaceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	NamespaceName string `pulumi:"namespaceName"`
 }
 
@@ -990,13 +990,13 @@ type GetNamespacesNamespaceInput interface {
 }
 
 type GetNamespacesNamespaceArgs struct {
-	// The description of the resource.
+	// (String) The description of the resource.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	NamespaceName pulumi.StringInput `pulumi:"namespaceName"`
 }
 
@@ -1051,22 +1051,22 @@ func (o GetNamespacesNamespaceOutput) ToGetNamespacesNamespaceOutputWithContext(
 	return o
 }
 
-// The description of the resource.
+// (String) The description of the resource.
 func (o GetNamespacesNamespaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetNamespacesNamespaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Namespace.
+// (String) The ID of the Namespace.
 func (o GetNamespacesNamespaceOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetNamespacesNamespaceOutput) NamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceName }).(pulumi.StringOutput)
 }

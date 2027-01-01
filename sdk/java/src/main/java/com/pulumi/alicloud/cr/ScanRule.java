@@ -98,14 +98,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cr/scanRule:ScanRule")
 public class ScanRule extends com.pulumi.resources.CustomResource {
     /**
-     * Creation time
+     * (Int) Creation time
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Creation time
+     * @return (Int) Creation time
      * 
      */
     public Output<Integer> createTime() {
@@ -190,28 +190,28 @@ public class ScanRule extends com.pulumi.resources.CustomResource {
         return this.ruleName;
     }
     /**
-     * Rule ID
+     * (String) Rule ID
      * 
      */
     @Export(name="scanRuleId", refs={String.class}, tree="[0]")
     private Output<String> scanRuleId;
 
     /**
-     * @return Rule ID
+     * @return (String) Rule ID
      * 
      */
     public Output<String> scanRuleId() {
         return this.scanRuleId;
     }
     /**
-     * Scan scope
+     * Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      * 
      */
     @Export(name="scanScope", refs={String.class}, tree="[0]")
     private Output<String> scanScope;
 
     /**
-     * @return Scan scope
+     * @return Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      * 
      */
     public Output<String> scanScope() {
@@ -240,14 +240,14 @@ public class ScanRule extends com.pulumi.resources.CustomResource {
         return this.scanType;
     }
     /**
-     * Trigger type
+     * Trigger type. Valid values: `MANUAL`, `AUTO`.
      * 
      */
     @Export(name="triggerType", refs={String.class}, tree="[0]")
     private Output<String> triggerType;
 
     /**
-     * @return Trigger type
+     * @return Trigger type. Valid values: `MANUAL`, `AUTO`.
      * 
      */
     public Output<String> triggerType() {

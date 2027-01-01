@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<int>? Id { get; set; }
 
         /// <summary>
-        /// The ID of the managed rule group (deprecated).
+        /// (Int) The ID of the managed rule group (deprecated).
         /// </summary>
         [Input("managedGroupId")]
         public Input<int>? ManagedGroupId { get; set; }

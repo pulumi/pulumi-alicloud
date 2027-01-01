@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The ID of the Custom Routing Endpoint.
+        /// (String) The ID of the Custom Routing Endpoint.
         /// </summary>
         public readonly string CustomRoutingEndpointId;
         /// <summary>
-        /// The ID of the endpoint (vSwitch).
+        /// (String) The ID of the endpoint (vSwitch).
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointGroupId;
         /// <summary>
-        /// The id of the Global Accelerator Custom Routing Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_id&gt;`.
+        /// (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// The access policy of traffic for the specified endpoint.
+        /// (String) The access policy of traffic for the specified endpoint.
         /// </summary>
         public readonly string TrafficToEndpointPolicy;
         /// <summary>
-        /// The backend service type of the endpoint.
+        /// (String) The backend service type of the endpoint.
         /// </summary>
         public readonly string Type;
 

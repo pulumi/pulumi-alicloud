@@ -16,14 +16,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     public static final HandshakeState Empty = new HandshakeState();
 
     /**
-     * The time when the invitation was created. The time is displayed in UTC.
+     * (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the invitation was created. The time is displayed in UTC.
+     * @return (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the invitation expires. The time is displayed in UTC.
+     * (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<String> expireTime;
 
     /**
-     * @return The time when the invitation expires. The time is displayed in UTC.
+     * @return (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> expireTime() {
@@ -46,14 +46,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the management account of the resource directory.
+     * (String) The ID of the management account of the resource directory.
      * 
      */
     @Import(name="masterAccountId")
     private @Nullable Output<String> masterAccountId;
 
     /**
-     * @return The ID of the management account of the resource directory.
+     * @return (String) The ID of the management account of the resource directory.
      * 
      */
     public Optional<Output<String>> masterAccountId() {
@@ -61,14 +61,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the management account of the resource directory.
+     * (String) The name of the management account of the resource directory.
      * 
      */
     @Import(name="masterAccountName")
     private @Nullable Output<String> masterAccountName;
 
     /**
-     * @return The name of the management account of the resource directory.
+     * @return (String) The name of the management account of the resource directory.
      * 
      */
     public Optional<Output<String>> masterAccountName() {
@@ -76,14 +76,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the invitation was modified. The time is displayed in UTC.
+     * (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<String> modifyTime;
 
     /**
-     * @return The time when the invitation was modified. The time is displayed in UTC.
+     * @return (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> modifyTime() {
@@ -108,14 +108,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource directory.
+     * (String) The ID of the resource directory.
      * 
      */
     @Import(name="resourceDirectoryId")
     private @Nullable Output<String> resourceDirectoryId;
 
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public Optional<Output<String>> resourceDirectoryId() {
@@ -123,14 +123,14 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the invitation.
+     * (String) The status of the invitation.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the invitation.
+     * @return (String) The status of the invitation.
      * 
      */
     public Optional<Output<String>> status() {
@@ -207,7 +207,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the invitation was created. The time is displayed in UTC.
+         * @param createTime (String) The time when the invitation was created. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the invitation was created. The time is displayed in UTC.
+         * @param createTime (String) The time when the invitation was created. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expireTime The time when the invitation expires. The time is displayed in UTC.
+         * @param expireTime (String) The time when the invitation expires. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expireTime The time when the invitation expires. The time is displayed in UTC.
+         * @param expireTime (String) The time when the invitation expires. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAccountId The ID of the management account of the resource directory.
+         * @param masterAccountId (String) The ID of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAccountId The ID of the management account of the resource directory.
+         * @param masterAccountId (String) The ID of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAccountName The name of the management account of the resource directory.
+         * @param masterAccountName (String) The name of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAccountName The name of the management account of the resource directory.
+         * @param masterAccountName (String) The name of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime The time when the invitation was modified. The time is displayed in UTC.
+         * @param modifyTime (String) The time when the invitation was modified. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime The time when the invitation was modified. The time is displayed in UTC.
+         * @param modifyTime (String) The time when the invitation was modified. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceDirectoryId The ID of the resource directory.
+         * @param resourceDirectoryId (String) The ID of the resource directory.
          * 
          * @return builder
          * 
@@ -346,7 +346,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceDirectoryId The ID of the resource directory.
+         * @param resourceDirectoryId (String) The ID of the resource directory.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the invitation.
+         * @param status (String) The status of the invitation.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class HandshakeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the invitation.
+         * @param status (String) The status of the invitation.
          * 
          * @return builder
          * 

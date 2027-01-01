@@ -22,7 +22,7 @@ public final class GetZonesResult {
      */
     private String id;
     /**
-     * @return A list of zone IDs.
+     * @return (List) A list of zone IDs.
      * 
      */
     private List<String> ids;
@@ -31,7 +31,7 @@ public final class GetZonesResult {
     private @Nullable String outputFile;
     private @Nullable String productType;
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     private List<GetZonesZone> zones;
@@ -48,7 +48,7 @@ public final class GetZonesResult {
         return this.id;
     }
     /**
-     * @return A list of zone IDs.
+     * @return (List) A list of zone IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetZonesResult {
         return Optional.ofNullable(this.productType);
     }
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     public List<GetZonesZone> zones() {

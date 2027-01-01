@@ -31,7 +31,7 @@ class EnterpriseProxyAccessArgs:
         :param pulumi.Input[_builtins.str] user_id: The user ID.
         :param pulumi.Input[_builtins.str] indep_account: Database account.
         :param pulumi.Input[_builtins.str] indep_password: Database password.
-        :param pulumi.Input[_builtins.str] proxy_access_id: Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        :param pulumi.Input[_builtins.str] proxy_access_id: (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         """
         pulumi.set(__self__, "proxy_id", proxy_id)
         pulumi.set(__self__, "user_id", user_id)
@@ -94,7 +94,7 @@ class EnterpriseProxyAccessArgs:
     @pulumi.getter(name="proxyAccessId")
     def proxy_access_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         """
         return pulumi.get(self, "proxy_access_id")
 
@@ -121,19 +121,20 @@ class _EnterpriseProxyAccessState:
         """
         Input properties used for looking up and filtering EnterpriseProxyAccess resources.
 
-        :param pulumi.Input[_builtins.str] access_id: The authorized account of the security agent.
-        :param pulumi.Input[_builtins.str] access_secret: Secure access agent authorization password.
+        :param pulumi.Input[_builtins.str] access_id: (String) The authorized account of the security agent.
+        :param pulumi.Input[_builtins.str] access_secret: (Sensitive, String) Secure access agent authorization password.
+        :param pulumi.Input[_builtins.str] create_time: (String) The authorization time of the security access agent permission.
         :param pulumi.Input[_builtins.str] indep_account: Database account.
         :param pulumi.Input[_builtins.str] indep_password: Database password.
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] origin_info: The source information of the security access agent permission is enabled, and the return value is as follows:
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the instance.
+        :param pulumi.Input[_builtins.str] origin_info: (String) The source information of the security access agent permission is enabled, and the return value is as follows:
                * **Owner Authorization**: The UID of the owner in parentheses.
                * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
-        :param pulumi.Input[_builtins.str] proxy_access_id: Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        :param pulumi.Input[_builtins.str] proxy_access_id: (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         :param pulumi.Input[_builtins.str] proxy_id: The ID of the security agent.
         :param pulumi.Input[_builtins.str] user_id: The user ID.
-        :param pulumi.Input[_builtins.str] user_name: User nickname.
-        :param pulumi.Input[_builtins.str] user_uid: User UID.
+        :param pulumi.Input[_builtins.str] user_name: (String) User nickname.
+        :param pulumi.Input[_builtins.str] user_uid: (String) User UID.
         """
         if access_id is not None:
             pulumi.set(__self__, "access_id", access_id)
@@ -164,7 +165,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="accessId")
     def access_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authorized account of the security agent.
+        (String) The authorized account of the security agent.
         """
         return pulumi.get(self, "access_id")
 
@@ -176,7 +177,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="accessSecret")
     def access_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Secure access agent authorization password.
+        (Sensitive, String) Secure access agent authorization password.
         """
         return pulumi.get(self, "access_secret")
 
@@ -187,6 +188,9 @@ class _EnterpriseProxyAccessState:
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The authorization time of the security access agent permission.
+        """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
@@ -221,7 +225,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -233,7 +237,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="originInfo")
     def origin_info(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source information of the security access agent permission is enabled, and the return value is as follows:
+        (String) The source information of the security access agent permission is enabled, and the return value is as follows:
         * **Owner Authorization**: The UID of the owner in parentheses.
         * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
         """
@@ -247,7 +251,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="proxyAccessId")
     def proxy_access_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         """
         return pulumi.get(self, "proxy_access_id")
 
@@ -283,7 +287,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="userName")
     def user_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User nickname.
+        (String) User nickname.
         """
         return pulumi.get(self, "user_name")
 
@@ -295,7 +299,7 @@ class _EnterpriseProxyAccessState:
     @pulumi.getter(name="userUid")
     def user_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User UID.
+        (String) User UID.
         """
         return pulumi.get(self, "user_uid")
 
@@ -354,7 +358,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] indep_account: Database account.
         :param pulumi.Input[_builtins.str] indep_password: Database password.
-        :param pulumi.Input[_builtins.str] proxy_access_id: Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        :param pulumi.Input[_builtins.str] proxy_access_id: (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         :param pulumi.Input[_builtins.str] proxy_id: The ID of the security agent.
         :param pulumi.Input[_builtins.str] user_id: The user ID.
         """
@@ -474,19 +478,20 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_id: The authorized account of the security agent.
-        :param pulumi.Input[_builtins.str] access_secret: Secure access agent authorization password.
+        :param pulumi.Input[_builtins.str] access_id: (String) The authorized account of the security agent.
+        :param pulumi.Input[_builtins.str] access_secret: (Sensitive, String) Secure access agent authorization password.
+        :param pulumi.Input[_builtins.str] create_time: (String) The authorization time of the security access agent permission.
         :param pulumi.Input[_builtins.str] indep_account: Database account.
         :param pulumi.Input[_builtins.str] indep_password: Database password.
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] origin_info: The source information of the security access agent permission is enabled, and the return value is as follows:
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the instance.
+        :param pulumi.Input[_builtins.str] origin_info: (String) The source information of the security access agent permission is enabled, and the return value is as follows:
                * **Owner Authorization**: The UID of the owner in parentheses.
                * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
-        :param pulumi.Input[_builtins.str] proxy_access_id: Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        :param pulumi.Input[_builtins.str] proxy_access_id: (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         :param pulumi.Input[_builtins.str] proxy_id: The ID of the security agent.
         :param pulumi.Input[_builtins.str] user_id: The user ID.
-        :param pulumi.Input[_builtins.str] user_name: User nickname.
-        :param pulumi.Input[_builtins.str] user_uid: User UID.
+        :param pulumi.Input[_builtins.str] user_name: (String) User nickname.
+        :param pulumi.Input[_builtins.str] user_uid: (String) User UID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -540,7 +545,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="accessId")
     def access_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The authorized account of the security agent.
+        (String) The authorized account of the security agent.
         """
         return pulumi.get(self, "access_id")
 
@@ -548,13 +553,16 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="accessSecret")
     def access_secret(self) -> pulumi.Output[_builtins.str]:
         """
-        Secure access agent authorization password.
+        (Sensitive, String) Secure access agent authorization password.
         """
         return pulumi.get(self, "access_secret")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String) The authorization time of the security access agent permission.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
@@ -577,7 +585,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -585,7 +593,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="originInfo")
     def origin_info(self) -> pulumi.Output[_builtins.str]:
         """
-        The source information of the security access agent permission is enabled, and the return value is as follows:
+        (String) The source information of the security access agent permission is enabled, and the return value is as follows:
         * **Owner Authorization**: The UID of the owner in parentheses.
         * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
         """
@@ -595,7 +603,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="proxyAccessId")
     def proxy_access_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         """
         return pulumi.get(self, "proxy_access_id")
 
@@ -619,7 +627,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="userName")
     def user_name(self) -> pulumi.Output[_builtins.str]:
         """
-        User nickname.
+        (String) User nickname.
         """
         return pulumi.get(self, "user_name")
 
@@ -627,7 +635,7 @@ class EnterpriseProxyAccess(pulumi.CustomResource):
     @pulumi.getter(name="userUid")
     def user_uid(self) -> pulumi.Output[_builtins.str]:
         """
-        User UID.
+        (String) User UID.
         """
         return pulumi.get(self, "user_uid")
 

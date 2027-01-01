@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
 //
-// > **NOTE:** Available in v1.90.0+
+// > **NOTE:** Available since v1.90.0+
 //
 // ## Example Usage
 //
@@ -31,8 +31,8 @@ import (
 // // Declare the function
 // mySyncRules, err := cs.GetRegistryEnterpriseSyncRules(ctx, &cs.GetRegistryEnterpriseSyncRulesArgs{
 // InstanceId: "cri-xxx",
-// NamespaceName: pulumi.StringRef("test-namespace"),
-// RepoName: pulumi.StringRef("test-repo"),
+// NamespaceName: pulumi.StringRef("example-namespace"),
+// RepoName: pulumi.StringRef("example-repo"),
 // TargetInstanceId: pulumi.StringRef("cri-yyy"),
 // NameRegex: pulumi.StringRef("test-rule"),
 // }, nil);
@@ -76,21 +76,21 @@ type GetRegistryEnterpriseSyncRulesArgs struct {
 type GetRegistryEnterpriseSyncRulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+	// (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
 	Ids []string `pulumi:"ids"`
-	// ID of Container Registry Enterprise Edition local instance.
+	// (String) ID of Container Registry Enterprise Edition local instance.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of sync rule names.
+	// (List) A list of sync rule names.
 	Names []string `pulumi:"names"`
-	// Name of Container Registry Enterprise Edition local namespace.
+	// (String) Name of Container Registry Enterprise Edition local namespace.
 	NamespaceName *string `pulumi:"namespaceName"`
 	OutputFile    *string `pulumi:"outputFile"`
-	// Name of Container Registry Enterprise Edition local repo.
+	// (String) Name of Container Registry Enterprise Edition local repo.
 	RepoName *string `pulumi:"repoName"`
-	// A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+	// A list of matched Container Registry Enterprise Edition sync rules.
 	Rules []GetRegistryEnterpriseSyncRulesRule `pulumi:"rules"`
-	// ID of Container Registry Enterprise Edition target instance.
+	// (String) ID of Container Registry Enterprise Edition target instance.
 	TargetInstanceId *string `pulumi:"targetInstanceId"`
 }
 
@@ -141,12 +141,12 @@ func (o GetRegistryEnterpriseSyncRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+// (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// ID of Container Registry Enterprise Edition local instance.
+// (String) ID of Container Registry Enterprise Edition local instance.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -155,12 +155,12 @@ func (o GetRegistryEnterpriseSyncRulesResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of sync rule names.
+// (List) A list of sync rule names.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// Name of Container Registry Enterprise Edition local namespace.
+// (String) Name of Container Registry Enterprise Edition local namespace.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) NamespaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) *string { return v.NamespaceName }).(pulumi.StringPtrOutput)
 }
@@ -169,17 +169,17 @@ func (o GetRegistryEnterpriseSyncRulesResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Name of Container Registry Enterprise Edition local repo.
+// (String) Name of Container Registry Enterprise Edition local repo.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) RepoName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) *string { return v.RepoName }).(pulumi.StringPtrOutput)
 }
 
-// A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+// A list of matched Container Registry Enterprise Edition sync rules.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) Rules() GetRegistryEnterpriseSyncRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) []GetRegistryEnterpriseSyncRulesRule { return v.Rules }).(GetRegistryEnterpriseSyncRulesRuleArrayOutput)
 }
 
-// ID of Container Registry Enterprise Edition target instance.
+// (String) ID of Container Registry Enterprise Edition target instance.
 func (o GetRegistryEnterpriseSyncRulesResultOutput) TargetInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseSyncRulesResult) *string { return v.TargetInstanceId }).(pulumi.StringPtrOutput)
 }

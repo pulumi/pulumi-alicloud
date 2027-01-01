@@ -59,7 +59,7 @@ class GetForwardingRulesResult:
     @pulumi.getter(name="forwardingRules")
     def forwarding_rules(self) -> Sequence['outputs.GetForwardingRulesForwardingRuleResult']:
         """
-        A list of Ga Forwarding Rules. Each element contains the following attributes:
+        A list of Ga Forwarding Rules.
         """
         return pulumi.get(self, "forwarding_rules")
 
@@ -80,7 +80,7 @@ class GetForwardingRulesResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> _builtins.str:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 

@@ -52,13 +52,13 @@ namespace Pulumi.AliCloud.CloudSso
     public partial class Directory : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// CreateTime
+        /// (String) CreateTime
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Directory Global Acceleration activation status
+        /// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Output("directoryGlobalAccessStatus")]
         public Output<string> DirectoryGlobalAccessStatus { get; private set; } = null!;
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<Outputs.DirectoryMfaAuthenticationSettingInfo> MfaAuthenticationSettingInfo { get; private set; } = null!;
 
         /// <summary>
-        /// MFA Authentication Status
+        /// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Output("mfaAuthenticationStatus")]
         public Output<string> MfaAuthenticationStatus { get; private set; } = null!;
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<Outputs.DirectorySamlServiceProvider> SamlServiceProvider { get; private set; } = null!;
 
         /// <summary>
-        /// SCIM Synchronization Status
+        /// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Output("scimSynchronizationStatus")]
         public Output<string> ScimSynchronizationStatus { get; private set; } = null!;
@@ -164,7 +164,7 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class DirectoryArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Directory Global Acceleration activation status
+        /// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Input("directoryGlobalAccessStatus")]
         public Input<string>? DirectoryGlobalAccessStatus { get; set; }
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<Inputs.DirectoryMfaAuthenticationSettingInfoArgs>? MfaAuthenticationSettingInfo { get; set; }
 
         /// <summary>
-        /// MFA Authentication Status
+        /// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("mfaAuthenticationStatus")]
         public Input<string>? MfaAuthenticationStatus { get; set; }
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<Inputs.DirectorySamlServiceProviderArgs>? SamlServiceProvider { get; set; }
 
         /// <summary>
-        /// SCIM Synchronization Status
+        /// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("scimSynchronizationStatus")]
         public Input<string>? ScimSynchronizationStatus { get; set; }
@@ -232,13 +232,13 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class DirectoryState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// CreateTime
+        /// (String) CreateTime
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Directory Global Acceleration activation status
+        /// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Input("directoryGlobalAccessStatus")]
         public Input<string>? DirectoryGlobalAccessStatus { get; set; }
@@ -262,7 +262,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<Inputs.DirectoryMfaAuthenticationSettingInfoGetArgs>? MfaAuthenticationSettingInfo { get; set; }
 
         /// <summary>
-        /// MFA Authentication Status
+        /// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("mfaAuthenticationStatus")]
         public Input<string>? MfaAuthenticationStatus { get; set; }
@@ -286,7 +286,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<Inputs.DirectorySamlServiceProviderGetArgs>? SamlServiceProvider { get; set; }
 
         /// <summary>
-        /// SCIM Synchronization Status
+        /// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("scimSynchronizationStatus")]
         public Input<string>? ScimSynchronizationStatus { get; set; }

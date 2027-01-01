@@ -21,13 +21,13 @@ public final class GetMetricStoresResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of MetricStores. Each element contains the following attributes:
+     * @return A list of MetricStores.
      * 
      */
     private List<GetMetricStoresMetricStore> metricStores;
     private @Nullable String nameRegex;
     /**
-     * @return A list of MetricStore names.
+     * @return (List) A list of MetricStore names.
      * 
      */
     private List<String> names;
@@ -46,7 +46,7 @@ public final class GetMetricStoresResult {
         return this.ids;
     }
     /**
-     * @return A list of MetricStores. Each element contains the following attributes:
+     * @return A list of MetricStores.
      * 
      */
     public List<GetMetricStoresMetricStore> metricStores() {
@@ -56,7 +56,7 @@ public final class GetMetricStoresResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of MetricStore names.
+     * @return (List) A list of MetricStore names.
      * 
      */
     public List<String> names() {

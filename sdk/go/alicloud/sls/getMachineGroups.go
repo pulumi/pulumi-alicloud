@@ -101,13 +101,13 @@ type GetMachineGroupsArgs struct {
 
 // A collection of values returned by getMachineGroups.
 type GetMachineGroupsResult struct {
-	// Machine Group name
+	// (String) Machine Group name
 	GroupName *string `pulumi:"groupName"`
-	// A list of Machine Group Entries. Each element contains the following attributes:
+	// A list of Machine Group Entries.
 	Groups []GetMachineGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Machine Group IDs.
+	// (List) A list of Machine Group IDs.
 	Ids         []string `pulumi:"ids"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ProjectName string   `pulumi:"projectName"`
@@ -149,12 +149,12 @@ func (o GetMachineGroupsResultOutput) ToGetMachineGroupsResultOutputWithContext(
 	return o
 }
 
-// Machine Group name
+// (String) Machine Group name
 func (o GetMachineGroupsResultOutput) GroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMachineGroupsResult) *string { return v.GroupName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Machine Group Entries. Each element contains the following attributes:
+// A list of Machine Group Entries.
 func (o GetMachineGroupsResultOutput) Groups() GetMachineGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetMachineGroupsResult) []GetMachineGroupsGroup { return v.Groups }).(GetMachineGroupsGroupArrayOutput)
 }
@@ -164,7 +164,7 @@ func (o GetMachineGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMachineGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Machine Group IDs.
+// (List) A list of Machine Group IDs.
 func (o GetMachineGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMachineGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

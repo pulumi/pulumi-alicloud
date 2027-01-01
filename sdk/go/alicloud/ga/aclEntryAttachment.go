@@ -77,9 +77,9 @@ type AclEntryAttachment struct {
 	AclId pulumi.StringOutput `pulumi:"aclId"`
 	// The entry (IP address or CIDR block) that you want to add.
 	Entry pulumi.StringOutput `pulumi:"entry"`
-	// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription pulumi.StringPtrOutput `pulumi:"entryDescription"`
-	// The status of the Acl Entry Attachment.
+	// (String) The status of the Acl Entry Attachment.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -123,9 +123,9 @@ type aclEntryAttachmentState struct {
 	AclId *string `pulumi:"aclId"`
 	// The entry (IP address or CIDR block) that you want to add.
 	Entry *string `pulumi:"entry"`
-	// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription *string `pulumi:"entryDescription"`
-	// The status of the Acl Entry Attachment.
+	// (String) The status of the Acl Entry Attachment.
 	Status *string `pulumi:"status"`
 }
 
@@ -134,9 +134,9 @@ type AclEntryAttachmentState struct {
 	AclId pulumi.StringPtrInput
 	// The entry (IP address or CIDR block) that you want to add.
 	Entry pulumi.StringPtrInput
-	// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription pulumi.StringPtrInput
-	// The status of the Acl Entry Attachment.
+	// (String) The status of the Acl Entry Attachment.
 	Status pulumi.StringPtrInput
 }
 
@@ -155,7 +155,7 @@ type aclEntryAttachmentArgs struct {
 	AclId string `pulumi:"aclId"`
 	// The entry (IP address or CIDR block) that you want to add.
 	Entry string `pulumi:"entry"`
-	// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription *string `pulumi:"entryDescription"`
 }
 
@@ -165,7 +165,7 @@ type AclEntryAttachmentArgs struct {
 	AclId pulumi.StringInput
 	// The entry (IP address or CIDR block) that you want to add.
 	Entry pulumi.StringInput
-	// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription pulumi.StringPtrInput
 }
 
@@ -266,12 +266,12 @@ func (o AclEntryAttachmentOutput) Entry() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclEntryAttachment) pulumi.StringOutput { return v.Entry }).(pulumi.StringOutput)
 }
 
-// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 func (o AclEntryAttachmentOutput) EntryDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AclEntryAttachment) pulumi.StringPtrOutput { return v.EntryDescription }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Acl Entry Attachment.
+// (String) The status of the Acl Entry Attachment.
 func (o AclEntryAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclEntryAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

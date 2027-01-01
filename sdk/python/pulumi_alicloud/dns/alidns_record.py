@@ -34,14 +34,14 @@ class AlidnsRecordArgs:
         The set of arguments for constructing a AlidnsRecord resource.
 
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
-        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         :param pulumi.Input[_builtins.str] type: The type of domain record. For more information, see [How to use it](https://www.alibabacloud.com/help/en/dns/dns-record-types).
         :param pulumi.Input[_builtins.str] value: The value of domain record, When the `type` is `MX`,`NS`,`CNAME`,`SRV`, the server will treat the `value` as a fully qualified domain name, so it's no need to add a `.` at the end.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         :param pulumi.Input[_builtins.int] priority: The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
         :param pulumi.Input[_builtins.str] remark: The remark of the domain record.
-        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         :param pulumi.Input[_builtins.int] ttl: The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
         """
@@ -80,7 +80,7 @@ class AlidnsRecordArgs:
     @pulumi.getter
     def rr(self) -> pulumi.Input[_builtins.str]:
         """
-        Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         """
         return pulumi.get(self, "rr")
 
@@ -128,7 +128,7 @@ class AlidnsRecordArgs:
     @pulumi.getter
     def line(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         """
         return pulumi.get(self, "line")
 
@@ -164,7 +164,7 @@ class AlidnsRecordArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         """
         return pulumi.get(self, "status")
 
@@ -216,11 +216,11 @@ class _AlidnsRecordState:
 
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         :param pulumi.Input[_builtins.int] priority: The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
         :param pulumi.Input[_builtins.str] remark: The remark of the domain record.
-        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
-        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         :param pulumi.Input[_builtins.int] ttl: The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
         :param pulumi.Input[_builtins.str] type: The type of domain record. For more information, see [How to use it](https://www.alibabacloud.com/help/en/dns/dns-record-types).
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
@@ -277,7 +277,7 @@ class _AlidnsRecordState:
     @pulumi.getter
     def line(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         """
         return pulumi.get(self, "line")
 
@@ -313,7 +313,7 @@ class _AlidnsRecordState:
     @pulumi.getter
     def rr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         """
         return pulumi.get(self, "rr")
 
@@ -325,7 +325,7 @@ class _AlidnsRecordState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         """
         return pulumi.get(self, "status")
 
@@ -445,11 +445,11 @@ class AlidnsRecord(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         :param pulumi.Input[_builtins.int] priority: The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
         :param pulumi.Input[_builtins.str] remark: The remark of the domain record.
-        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
-        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         :param pulumi.Input[_builtins.int] ttl: The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
         :param pulumi.Input[_builtins.str] type: The type of domain record. For more information, see [How to use it](https://www.alibabacloud.com/help/en/dns/dns-record-types).
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
@@ -586,11 +586,11 @@ class AlidnsRecord(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        :param pulumi.Input[_builtins.str] line: The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         :param pulumi.Input[_builtins.int] priority: The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
         :param pulumi.Input[_builtins.str] remark: The remark of the domain record.
-        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
-        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        :param pulumi.Input[_builtins.str] rr: Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        :param pulumi.Input[_builtins.str] status: The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         :param pulumi.Input[_builtins.int] ttl: The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
         :param pulumi.Input[_builtins.str] type: The type of domain record. For more information, see [How to use it](https://www.alibabacloud.com/help/en/dns/dns-record-types).
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
@@ -661,7 +661,7 @@ class AlidnsRecord(pulumi.CustomResource):
     @pulumi.getter
     def line(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns_get_resolution_lines in data source to get the value.
+        The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns_get_resolution_lines` in data source to get the value.
         """
         return pulumi.get(self, "line")
 
@@ -685,7 +685,7 @@ class AlidnsRecord(pulumi.CustomResource):
     @pulumi.getter
     def rr(self) -> pulumi.Output[_builtins.str]:
         """
-        Host record for the domain record. This host_record can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        Host record for the domain record. This `host_record` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         """
         return pulumi.get(self, "rr")
 
@@ -693,7 +693,7 @@ class AlidnsRecord(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         """
         return pulumi.get(self, "status")
 

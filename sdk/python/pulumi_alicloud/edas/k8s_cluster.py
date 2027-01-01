@@ -69,17 +69,17 @@ class _K8sClusterState:
         """
         Input properties used for looking up and filtering K8sCluster resources.
 
-        :param pulumi.Input[_builtins.int] cluster_import_status: The import status of cluster:
+        :param pulumi.Input[_builtins.int] cluster_import_status: (Int) The import status of cluster:
                `1`: success.
                `2`: failed.
                `3`: importing.
                `4`: deleted.
-        :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster that you want to create.
-        :param pulumi.Input[_builtins.int] cluster_type: The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+        :param pulumi.Input[_builtins.str] cluster_name: (String) The name of the cluster that you want to create.
+        :param pulumi.Input[_builtins.int] cluster_type: (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
         :param pulumi.Input[_builtins.str] cs_cluster_id: The ID of the alicloud container service kubernetes cluster that you want to import.
         :param pulumi.Input[_builtins.str] namespace_id: The ID of the namespace where you want to import. You can call the [ListUserDefineRegion](https://www.alibabacloud.com/help/en/doc-detail/149377.htm?spm=a2c63.p38356.879954.34.331054faK2yNvC#doc-api-Edas-ListUserDefineRegion) operation to query the namespace ID.
-        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC) for the cluster.
+        :param pulumi.Input[_builtins.int] network_mode: (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         if cluster_import_status is not None:
             pulumi.set(__self__, "cluster_import_status", cluster_import_status)
@@ -100,7 +100,7 @@ class _K8sClusterState:
     @pulumi.getter(name="clusterImportStatus")
     def cluster_import_status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The import status of cluster:
+        (Int) The import status of cluster:
         `1`: success.
         `2`: failed.
         `3`: importing.
@@ -116,7 +116,7 @@ class _K8sClusterState:
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the cluster that you want to create.
+        (String) The name of the cluster that you want to create.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -128,7 +128,7 @@ class _K8sClusterState:
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+        (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -164,7 +164,7 @@ class _K8sClusterState:
     @pulumi.getter(name="networkMode")
     def network_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         """
         return pulumi.get(self, "network_mode")
 
@@ -176,7 +176,7 @@ class _K8sClusterState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Virtual Private Cloud (VPC) for the cluster.
+        (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -400,17 +400,17 @@ class K8sCluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] cluster_import_status: The import status of cluster:
+        :param pulumi.Input[_builtins.int] cluster_import_status: (Int) The import status of cluster:
                `1`: success.
                `2`: failed.
                `3`: importing.
                `4`: deleted.
-        :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster that you want to create.
-        :param pulumi.Input[_builtins.int] cluster_type: The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+        :param pulumi.Input[_builtins.str] cluster_name: (String) The name of the cluster that you want to create.
+        :param pulumi.Input[_builtins.int] cluster_type: (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
         :param pulumi.Input[_builtins.str] cs_cluster_id: The ID of the alicloud container service kubernetes cluster that you want to import.
         :param pulumi.Input[_builtins.str] namespace_id: The ID of the namespace where you want to import. You can call the [ListUserDefineRegion](https://www.alibabacloud.com/help/en/doc-detail/149377.htm?spm=a2c63.p38356.879954.34.331054faK2yNvC#doc-api-Edas-ListUserDefineRegion) operation to query the namespace ID.
-        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC) for the cluster.
+        :param pulumi.Input[_builtins.int] network_mode: (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -449,7 +449,7 @@ class K8sCluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterImportStatus")
     def cluster_import_status(self) -> pulumi.Output[_builtins.int]:
         """
-        The import status of cluster:
+        (Int) The import status of cluster:
         `1`: success.
         `2`: failed.
         `3`: importing.
@@ -461,7 +461,7 @@ class K8sCluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the cluster that you want to create.
+        (String) The name of the cluster that you want to create.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -469,7 +469,7 @@ class K8sCluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+        (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -493,7 +493,7 @@ class K8sCluster(pulumi.CustomResource):
     @pulumi.getter(name="networkMode")
     def network_mode(self) -> pulumi.Output[_builtins.int]:
         """
-        The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         """
         return pulumi.get(self, "network_mode")
 
@@ -501,7 +501,7 @@ class K8sCluster(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Virtual Private Cloud (VPC) for the cluster.
+        (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         return pulumi.get(self, "vpc_id")
 

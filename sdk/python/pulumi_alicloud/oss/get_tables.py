@@ -64,7 +64,7 @@ class GetTablesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of table IDs.
+        (List) A list of table IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetTablesResult:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The OTS instance name.
+        (String) The OTS instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -85,7 +85,7 @@ class GetTablesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of table names.
+        (List) A list of table names.
         """
         return pulumi.get(self, "names")
 
@@ -98,7 +98,7 @@ class GetTablesResult:
     @pulumi.getter
     def tables(self) -> Sequence['outputs.GetTablesTableResult']:
         """
-        A list of tables. Each element contains the following attributes:
+        A list of tables.
         """
         return pulumi.get(self, "tables")
 
@@ -126,7 +126,7 @@ def get_tables(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the ots tables of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.40.0+.
+    > **NOTE:** Available since v1.40.0.
 
     ## Example Usage
 
@@ -171,7 +171,7 @@ def get_tables_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins
     """
     This data source provides the ots tables of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.40.0+.
+    > **NOTE:** Available since v1.40.0.
 
     ## Example Usage
 

@@ -38,6 +38,12 @@ __all__ = [
     'GetStackInstancesInstanceParameterOverrideResult',
     'GetStacksStackResult',
     'GetStacksStackParameterResult',
+    'GetTemplateEstimateCostParameterResult',
+    'GetTemplateEstimateCostResourceResult',
+    'GetTemplateEstimateCostResourceResultResult',
+    'GetTemplateEstimateCostResourceResultOrderResult',
+    'GetTemplateEstimateCostResourceResultOrderSupplementResult',
+    'GetTemplateEstimateCostResourceResultRuleResult',
     'GetTemplateScratchesScratchResult',
     'GetTemplateScratchesScratchPreferenceParameterResult',
     'GetTemplateScratchesScratchSourceResourceResult',
@@ -325,10 +331,10 @@ class StackInstancesOperationPreferences(dict):
                  max_concurrent_percentage: Optional[_builtins.int] = None,
                  region_concurrency_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.int failure_tolerance_count: Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failure_tolerance_percentage`.
-        :param _builtins.int failure_tolerance_percentage: Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failure_tolerance_count`.
-        :param _builtins.int max_concurrent_count: Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `max_concurrent_percentage`.
-        :param _builtins.int max_concurrent_percentage: Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `max_concurrent_count`.
+        :param _builtins.int failure_tolerance_count: Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failure_tolerance_percentage`.
+        :param _builtins.int failure_tolerance_percentage: Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failure_tolerance_count`.
+        :param _builtins.int max_concurrent_count: Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `max_concurrent_percentage`.
+        :param _builtins.int max_concurrent_percentage: Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `max_concurrent_count`.
         :param _builtins.str region_concurrency_type: Concurrency type for regions. Valid values: `SEQUENTIAL`, `PARALLEL`.
         """
         if failure_tolerance_count is not None:
@@ -346,7 +352,7 @@ class StackInstancesOperationPreferences(dict):
     @pulumi.getter(name="failureToleranceCount")
     def failure_tolerance_count(self) -> Optional[_builtins.int]:
         """
-        Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failure_tolerance_percentage`.
+        Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failure_tolerance_percentage`.
         """
         return pulumi.get(self, "failure_tolerance_count")
 
@@ -354,7 +360,7 @@ class StackInstancesOperationPreferences(dict):
     @pulumi.getter(name="failureTolerancePercentage")
     def failure_tolerance_percentage(self) -> Optional[_builtins.int]:
         """
-        Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failure_tolerance_count`.
+        Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failure_tolerance_count`.
         """
         return pulumi.get(self, "failure_tolerance_percentage")
 
@@ -362,7 +368,7 @@ class StackInstancesOperationPreferences(dict):
     @pulumi.getter(name="maxConcurrentCount")
     def max_concurrent_count(self) -> Optional[_builtins.int]:
         """
-        Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `max_concurrent_percentage`.
+        Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `max_concurrent_percentage`.
         """
         return pulumi.get(self, "max_concurrent_count")
 
@@ -370,7 +376,7 @@ class StackInstancesOperationPreferences(dict):
     @pulumi.getter(name="maxConcurrentPercentage")
     def max_concurrent_percentage(self) -> Optional[_builtins.int]:
         """
-        Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `max_concurrent_count`.
+        Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `max_concurrent_count`.
         """
         return pulumi.get(self, "max_concurrent_percentage")
 
@@ -482,17 +488,17 @@ class StackInstancesStackInstance(dict):
                  status: Optional[_builtins.str] = None,
                  status_reason: Optional[_builtins.str] = None):
         """
-        :param _builtins.str account_id: The Alibaba Cloud account ID where the stack instance is deployed.
-        :param _builtins.str drift_detection_time: The timestamp when drift detection was last performed.
-        :param _builtins.str last_operation_id: The ID of the last operation performed on this stack instance.
-        :param _builtins.str rd_folder_id: The Resource Directory folder ID (if applicable).
-        :param _builtins.str region_id: The region ID where the stack instance is deployed.
-        :param _builtins.str stack_drift_status: The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
-        :param _builtins.str stack_group_id: The ID of the stack group to which this instance belongs.
-        :param _builtins.str stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
-        :param _builtins.str stack_id: The ID of the underlying stack.
-        :param _builtins.str status: The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
-        :param _builtins.str status_reason: The reason for the current status of the stack instance.
+        :param _builtins.str account_id: (String) The Alibaba Cloud account ID where the stack instance is deployed.
+        :param _builtins.str drift_detection_time: (String) The timestamp when drift detection was last performed.
+        :param _builtins.str last_operation_id: (String) The ID of the last operation performed on this stack instance.
+        :param _builtins.str rd_folder_id: (String) The Resource Directory folder ID (if applicable).
+        :param _builtins.str region_id: (String) The region ID where the stack instance is deployed.
+        :param _builtins.str stack_drift_status: (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+        :param _builtins.str stack_group_id: (String) The ID of the stack group to which this instance belongs.
+        :param _builtins.str stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param _builtins.str stack_id: (String) The ID of the underlying stack.
+        :param _builtins.str status: (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+        :param _builtins.str status_reason: (String) The reason for the current status of the stack instance.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -521,7 +527,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        The Alibaba Cloud account ID where the stack instance is deployed.
+        (String) The Alibaba Cloud account ID where the stack instance is deployed.
         """
         return pulumi.get(self, "account_id")
 
@@ -529,7 +535,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="driftDetectionTime")
     def drift_detection_time(self) -> Optional[_builtins.str]:
         """
-        The timestamp when drift detection was last performed.
+        (String) The timestamp when drift detection was last performed.
         """
         return pulumi.get(self, "drift_detection_time")
 
@@ -537,7 +543,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="lastOperationId")
     def last_operation_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the last operation performed on this stack instance.
+        (String) The ID of the last operation performed on this stack instance.
         """
         return pulumi.get(self, "last_operation_id")
 
@@ -545,7 +551,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="rdFolderId")
     def rd_folder_id(self) -> Optional[_builtins.str]:
         """
-        The Resource Directory folder ID (if applicable).
+        (String) The Resource Directory folder ID (if applicable).
         """
         return pulumi.get(self, "rd_folder_id")
 
@@ -553,7 +559,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        The region ID where the stack instance is deployed.
+        (String) The region ID where the stack instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -561,7 +567,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="stackDriftStatus")
     def stack_drift_status(self) -> Optional[_builtins.str]:
         """
-        The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+        (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
         """
         return pulumi.get(self, "stack_drift_status")
 
@@ -569,7 +575,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="stackGroupId")
     def stack_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the stack group to which this instance belongs.
+        (String) The ID of the stack group to which this instance belongs.
         """
         return pulumi.get(self, "stack_group_id")
 
@@ -577,7 +583,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> Optional[_builtins.str]:
         """
-        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -585,7 +591,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the underlying stack.
+        (String) The ID of the underlying stack.
         """
         return pulumi.get(self, "stack_id")
 
@@ -593,7 +599,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+        (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
         """
         return pulumi.get(self, "status")
 
@@ -601,7 +607,7 @@ class StackInstancesStackInstance(dict):
     @pulumi.getter(name="statusReason")
     def status_reason(self) -> Optional[_builtins.str]:
         """
-        The reason for the current status of the stack instance.
+        (String) The reason for the current status of the stack instance.
         """
         return pulumi.get(self, "status_reason")
 
@@ -729,7 +735,7 @@ class TemplateScratchSourceResource(dict):
                  resource_type: _builtins.str):
         """
         :param _builtins.str resource_id: The ID of the Source Resource.
-        :param _builtins.str resource_type: The type of the Source resource.
+        :param _builtins.str resource_type: The type of the Source Resource.
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -746,7 +752,7 @@ class TemplateScratchSourceResource(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of the Source resource.
+        The type of the Source Resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -777,6 +783,9 @@ class TemplateScratchSourceResourceGroup(dict):
                  resource_type_filters: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str resource_group_id: The ID of the Source Resource Group.
+        :param Sequence[_builtins.str] resource_type_filters: Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+               
+               > **NOTE:** A maximum of `20` resource type filter can be configured.
         """
         pulumi.set(__self__, "resource_group_id", resource_group_id)
         if resource_type_filters is not None:
@@ -793,6 +802,11 @@ class TemplateScratchSourceResourceGroup(dict):
     @_builtins.property
     @pulumi.getter(name="resourceTypeFilters")
     def resource_type_filters(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+
+        > **NOTE:** A maximum of `20` resource type filter can be configured.
+        """
         return pulumi.get(self, "resource_type_filters")
 
 
@@ -821,7 +835,12 @@ class TemplateScratchSourceTag(dict):
                  resource_tags: Mapping[str, _builtins.str],
                  resource_type_filters: Optional[Sequence[_builtins.str]] = None):
         """
-        :param Mapping[str, _builtins.str] resource_tags: Source label. **NOTE:** A maximum of 10 source labels can be configured.
+        :param Mapping[str, _builtins.str] resource_tags: Source label.
+               
+               > **NOTE:** A maximum of 10 source labels can be configured.
+        :param Sequence[_builtins.str] resource_type_filters: Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+               
+               > **NOTE:** A maximum of `20` resource type filter can be configured.
         """
         pulumi.set(__self__, "resource_tags", resource_tags)
         if resource_type_filters is not None:
@@ -831,13 +850,20 @@ class TemplateScratchSourceTag(dict):
     @pulumi.getter(name="resourceTags")
     def resource_tags(self) -> Mapping[str, _builtins.str]:
         """
-        Source label. **NOTE:** A maximum of 10 source labels can be configured.
+        Source label.
+
+        > **NOTE:** A maximum of 10 source labels can be configured.
         """
         return pulumi.get(self, "resource_tags")
 
     @_builtins.property
     @pulumi.getter(name="resourceTypeFilters")
     def resource_type_filters(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+
+        > **NOTE:** A maximum of `20` resource type filter can be configured.
+        """
         return pulumi.get(self, "resource_type_filters")
 
 
@@ -858,19 +884,19 @@ class GetChangeSetsSetResult(dict):
                  template_body: _builtins.str,
                  timeout_in_minutes: _builtins.int):
         """
-        :param _builtins.str change_set_id: The ID of the change set.
+        :param _builtins.str change_set_id: (String) The ID of the change set.
         :param _builtins.str change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param _builtins.str change_set_type: The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
-        :param _builtins.str description: The description of the change set. The description can be up to 1,024 bytes in length.
-        :param _builtins.bool disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
-        :param _builtins.str execution_status: The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
-        :param _builtins.str id: The ID of the Change Set.
-        :param Sequence['GetChangeSetsSetParameterArgs'] parameters: Parameters.
+        :param _builtins.str change_set_type: (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        :param _builtins.str description: (String) The description of the change set. The description can be up to 1,024 bytes in length.
+        :param _builtins.bool disable_rollback: (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param _builtins.str execution_status: (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+        :param _builtins.str id: (String) The ID of the Change Set.
+        :param Sequence['GetChangeSetsSetParameterArgs'] parameters: Parameters. See `parameters` below.
         :param _builtins.str stack_id: The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
-        :param _builtins.str stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
-        :param _builtins.str status: The status of the change set.
-        :param _builtins.str template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
-        :param _builtins.int timeout_in_minutes: Timeout In Minutes.
+        :param _builtins.str stack_name: (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param _builtins.str status: The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
+        :param _builtins.str template_body: (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+        :param _builtins.int timeout_in_minutes: (Int) Timeout In Minutes.
         """
         pulumi.set(__self__, "change_set_id", change_set_id)
         pulumi.set(__self__, "change_set_name", change_set_name)
@@ -890,7 +916,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="changeSetId")
     def change_set_id(self) -> _builtins.str:
         """
-        The ID of the change set.
+        (String) The ID of the change set.
         """
         return pulumi.get(self, "change_set_id")
 
@@ -906,7 +932,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="changeSetType")
     def change_set_type(self) -> _builtins.str:
         """
-        The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
         """
         return pulumi.get(self, "change_set_type")
 
@@ -914,7 +940,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the change set. The description can be up to 1,024 bytes in length.
+        (String) The description of the change set. The description can be up to 1,024 bytes in length.
         """
         return pulumi.get(self, "description")
 
@@ -922,7 +948,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="disableRollback")
     def disable_rollback(self) -> _builtins.bool:
         """
-        Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "disable_rollback")
 
@@ -930,7 +956,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="executionStatus")
     def execution_status(self) -> _builtins.str:
         """
-        The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+        (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
         """
         return pulumi.get(self, "execution_status")
 
@@ -938,7 +964,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Change Set.
+        (String) The ID of the Change Set.
         """
         return pulumi.get(self, "id")
 
@@ -946,7 +972,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter
     def parameters(self) -> Sequence['outputs.GetChangeSetsSetParameterResult']:
         """
-        Parameters.
+        Parameters. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -962,7 +988,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="stackName")
     def stack_name(self) -> _builtins.str:
         """
-        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "stack_name")
 
@@ -970,7 +996,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the change set.
+        The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
         """
         return pulumi.get(self, "status")
 
@@ -978,7 +1004,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="templateBody")
     def template_body(self) -> _builtins.str:
         """
-        The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+        (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
         """
         return pulumi.get(self, "template_body")
 
@@ -986,7 +1012,7 @@ class GetChangeSetsSetResult(dict):
     @pulumi.getter(name="timeoutInMinutes")
     def timeout_in_minutes(self) -> _builtins.int:
         """
-        Timeout In Minutes.
+        (Int) Timeout In Minutes.
         """
         return pulumi.get(self, "timeout_in_minutes")
 
@@ -997,8 +1023,8 @@ class GetChangeSetsSetParameterResult(dict):
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
         """
-        :param _builtins.str parameter_key: The parameters.
-        :param _builtins.str parameter_value: The parameters.
+        :param _builtins.str parameter_key: (String) The parameters.
+        :param _builtins.str parameter_value: (String) The parameters.
         """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -1007,7 +1033,7 @@ class GetChangeSetsSetParameterResult(dict):
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
         """
-        The parameters.
+        (String) The parameters.
         """
         return pulumi.get(self, "parameter_key")
 
@@ -1015,7 +1041,7 @@ class GetChangeSetsSetParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The parameters.
+        (String) The parameters.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -1027,9 +1053,9 @@ class GetRegionsRegionResult(dict):
                  region_endpoint: _builtins.str,
                  region_id: _builtins.str):
         """
-        :param _builtins.str local_name: The name of the region.
-        :param _builtins.str region_endpoint: The endpoint of the region.
-        :param _builtins.str region_id: The ID of the region.
+        :param _builtins.str local_name: (String) The name of the region.
+        :param _builtins.str region_endpoint: (String) The endpoint of the region.
+        :param _builtins.str region_id: (String) The ID of the region.
         """
         pulumi.set(__self__, "local_name", local_name)
         pulumi.set(__self__, "region_endpoint", region_endpoint)
@@ -1039,7 +1065,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        The name of the region.
+        (String) The name of the region.
         """
         return pulumi.get(self, "local_name")
 
@@ -1047,7 +1073,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="regionEndpoint")
     def region_endpoint(self) -> _builtins.str:
         """
-        The endpoint of the region.
+        (String) The endpoint of the region.
         """
         return pulumi.get(self, "region_endpoint")
 
@@ -1055,7 +1081,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of the region.
+        (String) The ID of the region.
         """
         return pulumi.get(self, "region_id")
 
@@ -1073,15 +1099,15 @@ class GetStackGroupsGroupResult(dict):
                  status: _builtins.str,
                  template_body: _builtins.str):
         """
-        :param _builtins.str administration_role_name: The name of the RAM administrator role assumed by ROS.
-        :param _builtins.str description: The description of the stack group.
-        :param _builtins.str execution_role_name: The name of the RAM execution role assumed by the administrator role.
-        :param _builtins.str id: The ID of the Stack Group.
-        :param Sequence['GetStackGroupsGroupParameterArgs'] parameters: The parameters.
-        :param _builtins.str stack_group_id: The id of Stack Group.
-        :param _builtins.str stack_group_name: The name of the stack group..
-        :param _builtins.str status: The status of Stack Group.
-        :param _builtins.str template_body: The structure that contains the template body.
+        :param _builtins.str administration_role_name: (String) The name of the RAM administrator role assumed by ROS.
+        :param _builtins.str description: (String) The description of the stack group.
+        :param _builtins.str execution_role_name: (String) The name of the RAM execution role assumed by the administrator role.
+        :param _builtins.str id: (String) The ID of the Stack Group.
+        :param Sequence['GetStackGroupsGroupParameterArgs'] parameters: The parameters. See `parameters` below.
+        :param _builtins.str stack_group_id: (String) The id of Stack Group.
+        :param _builtins.str stack_group_name: (String) The name of the stack group..
+        :param _builtins.str status: The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
+        :param _builtins.str template_body: (String) The structure that contains the template body.
         """
         pulumi.set(__self__, "administration_role_name", administration_role_name)
         pulumi.set(__self__, "description", description)
@@ -1097,7 +1123,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter(name="administrationRoleName")
     def administration_role_name(self) -> _builtins.str:
         """
-        The name of the RAM administrator role assumed by ROS.
+        (String) The name of the RAM administrator role assumed by ROS.
         """
         return pulumi.get(self, "administration_role_name")
 
@@ -1105,7 +1131,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the stack group.
+        (String) The description of the stack group.
         """
         return pulumi.get(self, "description")
 
@@ -1113,7 +1139,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter(name="executionRoleName")
     def execution_role_name(self) -> _builtins.str:
         """
-        The name of the RAM execution role assumed by the administrator role.
+        (String) The name of the RAM execution role assumed by the administrator role.
         """
         return pulumi.get(self, "execution_role_name")
 
@@ -1121,7 +1147,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Stack Group.
+        (String) The ID of the Stack Group.
         """
         return pulumi.get(self, "id")
 
@@ -1129,7 +1155,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter
     def parameters(self) -> Sequence['outputs.GetStackGroupsGroupParameterResult']:
         """
-        The parameters.
+        The parameters. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -1137,7 +1163,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter(name="stackGroupId")
     def stack_group_id(self) -> _builtins.str:
         """
-        The id of Stack Group.
+        (String) The id of Stack Group.
         """
         return pulumi.get(self, "stack_group_id")
 
@@ -1145,7 +1171,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> _builtins.str:
         """
-        The name of the stack group..
+        (String) The name of the stack group..
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -1153,7 +1179,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of Stack Group.
+        The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
         """
         return pulumi.get(self, "status")
 
@@ -1161,7 +1187,7 @@ class GetStackGroupsGroupResult(dict):
     @pulumi.getter(name="templateBody")
     def template_body(self) -> _builtins.str:
         """
-        The structure that contains the template body.
+        (String) The structure that contains the template body.
         """
         return pulumi.get(self, "template_body")
 
@@ -1172,8 +1198,8 @@ class GetStackGroupsGroupParameterResult(dict):
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
         """
-        :param _builtins.str parameter_key: The parameter key.
-        :param _builtins.str parameter_value: The parameter value.
+        :param _builtins.str parameter_key: (String) The parameter key.
+        :param _builtins.str parameter_value: (String) The parameter value.
         """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -1182,7 +1208,7 @@ class GetStackGroupsGroupParameterResult(dict):
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
         """
-        The parameter key.
+        (String) The parameter key.
         """
         return pulumi.get(self, "parameter_key")
 
@@ -1190,7 +1216,7 @@ class GetStackGroupsGroupParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The parameter value.
+        (String) The parameter value.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -1208,11 +1234,11 @@ class GetStackInstancesInstanceResult(dict):
                  status: _builtins.str,
                  status_reason: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
+        :param _builtins.str id: (String) The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
         :param Sequence['GetStackInstancesInstanceParameterOverrideArgs'] parameter_overrides: ParameterOverrides.
-        :param _builtins.str stack_group_id: The ID of the stack group.
-        :param _builtins.str stack_group_name: The name of the stack group.
-        :param _builtins.str stack_id: The ID of the stack corresponding to the stack instance.
+        :param _builtins.str stack_group_id: (String) The ID of the stack group.
+        :param _builtins.str stack_group_name: The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param _builtins.str stack_id: (String) The ID of the stack corresponding to the stack instance.
         :param _builtins.str stack_instance_account_id: The account to which the stack instance belongs.
         :param _builtins.str stack_instance_region_id: The region of the stack instance.
         :param _builtins.str status: The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
@@ -1221,7 +1247,7 @@ class GetStackInstancesInstanceResult(dict):
                * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
                * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
                * The create or update operation is not complete.
-        :param _builtins.str status_reason: The reason why the stack is in its current state.
+        :param _builtins.str status_reason: (String) The reason why the stack is in its current state.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "parameter_overrides", parameter_overrides)
@@ -1237,7 +1263,7 @@ class GetStackInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
+        (String) The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1253,7 +1279,7 @@ class GetStackInstancesInstanceResult(dict):
     @pulumi.getter(name="stackGroupId")
     def stack_group_id(self) -> _builtins.str:
         """
-        The ID of the stack group.
+        (String) The ID of the stack group.
         """
         return pulumi.get(self, "stack_group_id")
 
@@ -1261,7 +1287,7 @@ class GetStackInstancesInstanceResult(dict):
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> _builtins.str:
         """
-        The name of the stack group.
+        The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -1269,7 +1295,7 @@ class GetStackInstancesInstanceResult(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
         """
-        The ID of the stack corresponding to the stack instance.
+        (String) The ID of the stack corresponding to the stack instance.
         """
         return pulumi.get(self, "stack_id")
 
@@ -1306,7 +1332,7 @@ class GetStackInstancesInstanceResult(dict):
     @pulumi.getter(name="statusReason")
     def status_reason(self) -> _builtins.str:
         """
-        The reason why the stack is in its current state.
+        (String) The reason why the stack is in its current state.
         """
         return pulumi.get(self, "status_reason")
 
@@ -1317,8 +1343,8 @@ class GetStackInstancesInstanceParameterOverrideResult(dict):
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
         """
-        :param _builtins.str parameter_key: The key of override parameter.
-        :param _builtins.str parameter_value: The value of override parameter.
+        :param _builtins.str parameter_key: (String) The key of override parameter.
+        :param _builtins.str parameter_value: (String) The value of override parameter.
         """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -1327,7 +1353,7 @@ class GetStackInstancesInstanceParameterOverrideResult(dict):
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
         """
-        The key of override parameter.
+        (String) The key of override parameter.
         """
         return pulumi.get(self, "parameter_key")
 
@@ -1335,7 +1361,7 @@ class GetStackInstancesInstanceParameterOverrideResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The value of override parameter.
+        (String) The value of override parameter.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -1362,24 +1388,24 @@ class GetStacksStackResult(dict):
                  template_description: _builtins.str,
                  timeout_in_minutes: _builtins.int):
         """
-        :param _builtins.str deletion_protection: Specifies whether to enable deletion protection on the stack.
-        :param _builtins.str description: The Description of the Stack.
-        :param _builtins.bool disable_rollback: Specifies whether to disable rollback on stack creation failure..
-        :param _builtins.str drift_detection_time: Drift DetectionTime.
-        :param _builtins.str id: The ID of the Stack.
+        :param _builtins.str deletion_protection: (String) Specifies whether to enable deletion protection on the stack.
+        :param _builtins.str description: (String) The Description of the Stack.
+        :param _builtins.bool disable_rollback: (Bool) Specifies whether to disable rollback on stack creation failure..
+        :param _builtins.str drift_detection_time: (String) Drift DetectionTime.
+        :param _builtins.str id: (String) The ID of the Stack.
         :param Sequence['GetStacksStackParameterArgs'] parameters: The parameters.
-        :param _builtins.str parent_stack_id: Parent Stack Id.
-        :param _builtins.str ram_role_name: The RamRoleName.
-        :param _builtins.str root_stack_id: Root Stack Id.
-        :param _builtins.str stack_drift_status: Stack DriftStatus.
-        :param _builtins.str stack_id: Stack Id.
-        :param _builtins.str stack_name: Stack Name.
-        :param _builtins.str stack_policy_body: The structure that contains the stack policy body.
+        :param _builtins.str parent_stack_id: ParentStackId.
+        :param _builtins.str ram_role_name: (String) The RamRoleName.
+        :param _builtins.str root_stack_id: (String) Root Stack Id.
+        :param _builtins.str stack_drift_status: (String) Stack DriftStatus.
+        :param _builtins.str stack_id: (String) Stack Id.
+        :param _builtins.str stack_name: StackName.
+        :param _builtins.str stack_policy_body: (String) The structure that contains the stack policy body.
         :param _builtins.str status: The status of Stack. Valid Values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `DELETE_COMPLETE`, `DELETE_FAILED`, `DELETE_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED`, `ROLLBACK_IN_PROGRESS`.
-        :param _builtins.str status_reason: Status Reason.
+        :param _builtins.str status_reason: (String) Status Reason.
         :param Mapping[str, _builtins.str] tags: Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
-        :param _builtins.str template_description: Template Description.
-        :param _builtins.int timeout_in_minutes: Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+        :param _builtins.str template_description: (String) Template Description.
+        :param _builtins.int timeout_in_minutes: (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
         """
         pulumi.set(__self__, "deletion_protection", deletion_protection)
         pulumi.set(__self__, "description", description)
@@ -1404,7 +1430,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.str:
         """
-        Specifies whether to enable deletion protection on the stack.
+        (String) Specifies whether to enable deletion protection on the stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1412,7 +1438,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Description of the Stack.
+        (String) The Description of the Stack.
         """
         return pulumi.get(self, "description")
 
@@ -1420,7 +1446,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="disableRollback")
     def disable_rollback(self) -> _builtins.bool:
         """
-        Specifies whether to disable rollback on stack creation failure..
+        (Bool) Specifies whether to disable rollback on stack creation failure..
         """
         return pulumi.get(self, "disable_rollback")
 
@@ -1428,7 +1454,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="driftDetectionTime")
     def drift_detection_time(self) -> _builtins.str:
         """
-        Drift DetectionTime.
+        (String) Drift DetectionTime.
         """
         return pulumi.get(self, "drift_detection_time")
 
@@ -1436,7 +1462,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Stack.
+        (String) The ID of the Stack.
         """
         return pulumi.get(self, "id")
 
@@ -1452,7 +1478,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="parentStackId")
     def parent_stack_id(self) -> _builtins.str:
         """
-        Parent Stack Id.
+        ParentStackId.
         """
         return pulumi.get(self, "parent_stack_id")
 
@@ -1460,7 +1486,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> _builtins.str:
         """
-        The RamRoleName.
+        (String) The RamRoleName.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -1468,7 +1494,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="rootStackId")
     def root_stack_id(self) -> _builtins.str:
         """
-        Root Stack Id.
+        (String) Root Stack Id.
         """
         return pulumi.get(self, "root_stack_id")
 
@@ -1476,7 +1502,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="stackDriftStatus")
     def stack_drift_status(self) -> _builtins.str:
         """
-        Stack DriftStatus.
+        (String) Stack DriftStatus.
         """
         return pulumi.get(self, "stack_drift_status")
 
@@ -1484,7 +1510,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
         """
-        Stack Id.
+        (String) Stack Id.
         """
         return pulumi.get(self, "stack_id")
 
@@ -1492,7 +1518,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="stackName")
     def stack_name(self) -> _builtins.str:
         """
-        Stack Name.
+        StackName.
         """
         return pulumi.get(self, "stack_name")
 
@@ -1500,7 +1526,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="stackPolicyBody")
     def stack_policy_body(self) -> _builtins.str:
         """
-        The structure that contains the stack policy body.
+        (String) The structure that contains the stack policy body.
         """
         return pulumi.get(self, "stack_policy_body")
 
@@ -1516,7 +1542,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="statusReason")
     def status_reason(self) -> _builtins.str:
         """
-        Status Reason.
+        (String) Status Reason.
         """
         return pulumi.get(self, "status_reason")
 
@@ -1532,7 +1558,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="templateDescription")
     def template_description(self) -> _builtins.str:
         """
-        Template Description.
+        (String) Template Description.
         """
         return pulumi.get(self, "template_description")
 
@@ -1540,7 +1566,7 @@ class GetStacksStackResult(dict):
     @pulumi.getter(name="timeoutInMinutes")
     def timeout_in_minutes(self) -> _builtins.int:
         """
-        Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+        (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
         """
         return pulumi.get(self, "timeout_in_minutes")
 
@@ -1551,8 +1577,8 @@ class GetStacksStackParameterResult(dict):
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
         """
-        :param _builtins.str parameter_key: The key of parameters.
-        :param _builtins.str parameter_value: The value of parameters.
+        :param _builtins.str parameter_key: (String) The key of parameters.
+        :param _builtins.str parameter_value: (String) The value of parameters.
         """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -1561,7 +1587,7 @@ class GetStacksStackParameterResult(dict):
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
         """
-        The key of parameters.
+        (String) The key of parameters.
         """
         return pulumi.get(self, "parameter_key")
 
@@ -1569,9 +1595,315 @@ class GetStacksStackParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The value of parameters.
+        (String) The value of parameters.
         """
         return pulumi.get(self, "parameter_value")
+
+
+@pulumi.output_type
+class GetTemplateEstimateCostParameterResult(dict):
+    def __init__(__self__, *,
+                 parameter_key: _builtins.str,
+                 parameter_value: _builtins.str):
+        """
+        :param _builtins.str parameter_key: The name of the template parameter.
+        :param _builtins.str parameter_value: The value of the template parameter.
+        """
+        pulumi.set(__self__, "parameter_key", parameter_key)
+        pulumi.set(__self__, "parameter_value", parameter_value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> _builtins.str:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter(name="parameterValue")
+    def parameter_value(self) -> _builtins.str:
+        """
+        The value of the template parameter.
+        """
+        return pulumi.get(self, "parameter_value")
+
+
+@pulumi.output_type
+class GetTemplateEstimateCostResourceResult(dict):
+    def __init__(__self__, *,
+                 logical_id: _builtins.str,
+                 result: 'outputs.GetTemplateEstimateCostResourceResultResult',
+                 success: _builtins.bool,
+                 type: _builtins.str):
+        """
+        :param _builtins.str logical_id: (String) The logical resource ID declared in the template.
+        :param 'GetTemplateEstimateCostResourceResultArgs' result: The inquiry result of the resource. See `result` below.
+        :param _builtins.bool success: (Bool) Whether the inquiry of the resource succeeded.
+        :param _builtins.str type: (String) The resource type declared in the template.
+        """
+        pulumi.set(__self__, "logical_id", logical_id)
+        pulumi.set(__self__, "result", result)
+        pulumi.set(__self__, "success", success)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="logicalId")
+    def logical_id(self) -> _builtins.str:
+        """
+        (String) The logical resource ID declared in the template.
+        """
+        return pulumi.get(self, "logical_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def result(self) -> 'outputs.GetTemplateEstimateCostResourceResultResult':
+        """
+        The inquiry result of the resource. See `result` below.
+        """
+        return pulumi.get(self, "result")
+
+    @_builtins.property
+    @pulumi.getter
+    def success(self) -> _builtins.bool:
+        """
+        (Bool) Whether the inquiry of the resource succeeded.
+        """
+        return pulumi.get(self, "success")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (String) The resource type declared in the template.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetTemplateEstimateCostResourceResultResult(dict):
+    def __init__(__self__, *,
+                 inquiry_type: _builtins.str,
+                 order: 'outputs.GetTemplateEstimateCostResourceResultOrderResult',
+                 order_supplement: 'outputs.GetTemplateEstimateCostResourceResultOrderSupplementResult',
+                 rules: Sequence['outputs.GetTemplateEstimateCostResourceResultRuleResult']):
+        """
+        :param _builtins.str inquiry_type: (String) The type of the inquiry. Valid values: `Buy` and `ModificationBuy`.
+        :param 'GetTemplateEstimateCostResourceResultOrderArgs' order: The order of the resource. See `order` below.
+        :param 'GetTemplateEstimateCostResourceResultOrderSupplementArgs' order_supplement: The supplementary order information of the resource. See `order_supplement` below.
+        :param Sequence['GetTemplateEstimateCostResourceResultRuleArgs'] rules: The pricing rules of the resource. See `rules` below.
+        """
+        pulumi.set(__self__, "inquiry_type", inquiry_type)
+        pulumi.set(__self__, "order", order)
+        pulumi.set(__self__, "order_supplement", order_supplement)
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter(name="inquiryType")
+    def inquiry_type(self) -> _builtins.str:
+        """
+        (String) The type of the inquiry. Valid values: `Buy` and `ModificationBuy`.
+        """
+        return pulumi.get(self, "inquiry_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def order(self) -> 'outputs.GetTemplateEstimateCostResourceResultOrderResult':
+        """
+        The order of the resource. See `order` below.
+        """
+        return pulumi.get(self, "order")
+
+    @_builtins.property
+    @pulumi.getter(name="orderSupplement")
+    def order_supplement(self) -> 'outputs.GetTemplateEstimateCostResourceResultOrderSupplementResult':
+        """
+        The supplementary order information of the resource. See `order_supplement` below.
+        """
+        return pulumi.get(self, "order_supplement")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Sequence['outputs.GetTemplateEstimateCostResourceResultRuleResult']:
+        """
+        The pricing rules of the resource. See `rules` below.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class GetTemplateEstimateCostResourceResultOrderResult(dict):
+    def __init__(__self__, *,
+                 currency: _builtins.str,
+                 discount_amount: _builtins.float,
+                 original_amount: _builtins.float,
+                 rule_ids: Sequence[_builtins.int],
+                 tax_amount: _builtins.float,
+                 trade_amount: _builtins.float):
+        """
+        :param _builtins.str currency: (String) The currency of the order amounts.
+        :param _builtins.float discount_amount: (Float) The discount amount of the order.
+        :param _builtins.float original_amount: (Float) The original amount of the order.
+        :param Sequence[_builtins.int] rule_ids: (List) The IDs of the pricing rules that the order applied.
+        :param _builtins.float tax_amount: (Float) The tax amount of the order.
+        :param _builtins.float trade_amount: (Float) The amount that is actually payable for the order.
+        """
+        pulumi.set(__self__, "currency", currency)
+        pulumi.set(__self__, "discount_amount", discount_amount)
+        pulumi.set(__self__, "original_amount", original_amount)
+        pulumi.set(__self__, "rule_ids", rule_ids)
+        pulumi.set(__self__, "tax_amount", tax_amount)
+        pulumi.set(__self__, "trade_amount", trade_amount)
+
+    @_builtins.property
+    @pulumi.getter
+    def currency(self) -> _builtins.str:
+        """
+        (String) The currency of the order amounts.
+        """
+        return pulumi.get(self, "currency")
+
+    @_builtins.property
+    @pulumi.getter(name="discountAmount")
+    def discount_amount(self) -> _builtins.float:
+        """
+        (Float) The discount amount of the order.
+        """
+        return pulumi.get(self, "discount_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="originalAmount")
+    def original_amount(self) -> _builtins.float:
+        """
+        (Float) The original amount of the order.
+        """
+        return pulumi.get(self, "original_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleIds")
+    def rule_ids(self) -> Sequence[_builtins.int]:
+        """
+        (List) The IDs of the pricing rules that the order applied.
+        """
+        return pulumi.get(self, "rule_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="taxAmount")
+    def tax_amount(self) -> _builtins.float:
+        """
+        (Float) The tax amount of the order.
+        """
+        return pulumi.get(self, "tax_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="tradeAmount")
+    def trade_amount(self) -> _builtins.float:
+        """
+        (Float) The amount that is actually payable for the order.
+        """
+        return pulumi.get(self, "trade_amount")
+
+
+@pulumi.output_type
+class GetTemplateEstimateCostResourceResultOrderSupplementResult(dict):
+    def __init__(__self__, *,
+                 auto_renew: _builtins.bool,
+                 charge_type: _builtins.str,
+                 period: _builtins.int,
+                 period_unit: _builtins.str,
+                 price_type: _builtins.str,
+                 quantity: _builtins.int):
+        """
+        :param _builtins.bool auto_renew: (Bool) Whether the order renews automatically.
+        :param _builtins.str charge_type: (String) The billing method of the order.
+        :param _builtins.int period: (Int) The subscription period of the order.
+        :param _builtins.str period_unit: (String) The unit of the subscription period.
+        :param _builtins.str price_type: (String) The price type of the order.
+        :param _builtins.int quantity: (Int) The purchased quantity of the resource.
+        """
+        pulumi.set(__self__, "auto_renew", auto_renew)
+        pulumi.set(__self__, "charge_type", charge_type)
+        pulumi.set(__self__, "period", period)
+        pulumi.set(__self__, "period_unit", period_unit)
+        pulumi.set(__self__, "price_type", price_type)
+        pulumi.set(__self__, "quantity", quantity)
+
+    @_builtins.property
+    @pulumi.getter(name="autoRenew")
+    def auto_renew(self) -> _builtins.bool:
+        """
+        (Bool) Whether the order renews automatically.
+        """
+        return pulumi.get(self, "auto_renew")
+
+    @_builtins.property
+    @pulumi.getter(name="chargeType")
+    def charge_type(self) -> _builtins.str:
+        """
+        (String) The billing method of the order.
+        """
+        return pulumi.get(self, "charge_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> _builtins.int:
+        """
+        (Int) The subscription period of the order.
+        """
+        return pulumi.get(self, "period")
+
+    @_builtins.property
+    @pulumi.getter(name="periodUnit")
+    def period_unit(self) -> _builtins.str:
+        """
+        (String) The unit of the subscription period.
+        """
+        return pulumi.get(self, "period_unit")
+
+    @_builtins.property
+    @pulumi.getter(name="priceType")
+    def price_type(self) -> _builtins.str:
+        """
+        (String) The price type of the order.
+        """
+        return pulumi.get(self, "price_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def quantity(self) -> _builtins.int:
+        """
+        (Int) The purchased quantity of the resource.
+        """
+        return pulumi.get(self, "quantity")
+
+
+@pulumi.output_type
+class GetTemplateEstimateCostResourceResultRuleResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 rule_desc_id: _builtins.int):
+        """
+        :param _builtins.str name: (String) The name of the pricing rule.
+        :param _builtins.int rule_desc_id: (Int) The description ID of the pricing rule.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "rule_desc_id", rule_desc_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the pricing rule.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleDescId")
+    def rule_desc_id(self) -> _builtins.int:
+        """
+        (Int) The description ID of the pricing rule.
+        """
+        return pulumi.get(self, "rule_desc_id")
 
 
 @pulumi.output_type
@@ -1590,18 +1922,18 @@ class GetTemplateScratchesScratchResult(dict):
                  template_scratch_id: _builtins.str,
                  template_scratch_type: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str description: The description of the Template Scratch.
-        :param _builtins.str id: The ID of the Template Scratch.
-        :param _builtins.str logical_id_strategy: The Logical ID generation strategy of the Template Scratch.
-        :param Sequence['GetTemplateScratchesScratchPreferenceParameterArgs'] preference_parameters: Priority parameter.
-        :param Sequence['GetTemplateScratchesScratchSourceResourceGroupArgs'] source_resource_groups: Source resource grouping.
-        :param Sequence['GetTemplateScratchesScratchSourceResourceArgs'] source_resources: Source resource.
-        :param Sequence['GetTemplateScratchesScratchSourceTagArgs'] source_tags: The Source label list.
-        :param Sequence['GetTemplateScratchesScratchStackArgs'] stacks: A list of resource stacks associated with the resource scene.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str template_scratch_id: The ID of the Template Scratch.
-        :param _builtins.str template_scratch_type: The type of the Template Scratch.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str description: (String) The description of the Template Scratch.
+        :param _builtins.str id: (String) The ID of the Template Scratch.
+        :param _builtins.str logical_id_strategy: (String) The Logical ID generation strategy of the Template Scratch.
+        :param Sequence['GetTemplateScratchesScratchPreferenceParameterArgs'] preference_parameters: Priority parameter. See `preference_parameters` below.
+        :param Sequence['GetTemplateScratchesScratchSourceResourceGroupArgs'] source_resource_groups: Source Resource grouping. See `source_resource_group` below.
+        :param Sequence['GetTemplateScratchesScratchSourceResourceArgs'] source_resources: Source Resource. See `source_resources` below.
+        :param Sequence['GetTemplateScratchesScratchSourceTagArgs'] source_tags: The Source label list. See `source_tag` below.
+        :param Sequence['GetTemplateScratchesScratchStackArgs'] stacks: A list of resource stacks associated with the resource scene. See `stacks` below.
+        :param _builtins.str status: The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
+        :param _builtins.str template_scratch_id: (String) The ID of the Template Scratch.
+        :param _builtins.str template_scratch_type: The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1620,7 +1952,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1628,7 +1960,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Template Scratch.
+        (String) The description of the Template Scratch.
         """
         return pulumi.get(self, "description")
 
@@ -1636,7 +1968,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Template Scratch.
+        (String) The ID of the Template Scratch.
         """
         return pulumi.get(self, "id")
 
@@ -1644,7 +1976,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="logicalIdStrategy")
     def logical_id_strategy(self) -> _builtins.str:
         """
-        The Logical ID generation strategy of the Template Scratch.
+        (String) The Logical ID generation strategy of the Template Scratch.
         """
         return pulumi.get(self, "logical_id_strategy")
 
@@ -1652,7 +1984,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="preferenceParameters")
     def preference_parameters(self) -> Sequence['outputs.GetTemplateScratchesScratchPreferenceParameterResult']:
         """
-        Priority parameter.
+        Priority parameter. See `preference_parameters` below.
         """
         return pulumi.get(self, "preference_parameters")
 
@@ -1660,7 +1992,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="sourceResourceGroups")
     def source_resource_groups(self) -> Sequence['outputs.GetTemplateScratchesScratchSourceResourceGroupResult']:
         """
-        Source resource grouping.
+        Source Resource grouping. See `source_resource_group` below.
         """
         return pulumi.get(self, "source_resource_groups")
 
@@ -1668,7 +2000,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="sourceResources")
     def source_resources(self) -> Sequence['outputs.GetTemplateScratchesScratchSourceResourceResult']:
         """
-        Source resource.
+        Source Resource. See `source_resources` below.
         """
         return pulumi.get(self, "source_resources")
 
@@ -1676,7 +2008,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="sourceTags")
     def source_tags(self) -> Sequence['outputs.GetTemplateScratchesScratchSourceTagResult']:
         """
-        The Source label list.
+        The Source label list. See `source_tag` below.
         """
         return pulumi.get(self, "source_tags")
 
@@ -1684,7 +2016,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter
     def stacks(self) -> Sequence['outputs.GetTemplateScratchesScratchStackResult']:
         """
-        A list of resource stacks associated with the resource scene.
+        A list of resource stacks associated with the resource scene. See `stacks` below.
         """
         return pulumi.get(self, "stacks")
 
@@ -1692,7 +2024,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
         """
         return pulumi.get(self, "status")
 
@@ -1700,7 +2032,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="templateScratchId")
     def template_scratch_id(self) -> _builtins.str:
         """
-        The ID of the Template Scratch.
+        (String) The ID of the Template Scratch.
         """
         return pulumi.get(self, "template_scratch_id")
 
@@ -1708,7 +2040,7 @@ class GetTemplateScratchesScratchResult(dict):
     @pulumi.getter(name="templateScratchType")
     def template_scratch_type(self) -> _builtins.str:
         """
-        The type of the Template Scratch.
+        The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
         """
         return pulumi.get(self, "template_scratch_type")
 
@@ -1719,8 +2051,8 @@ class GetTemplateScratchesScratchPreferenceParameterResult(dict):
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
         """
-        :param _builtins.str parameter_key: Priority parameter key.
-        :param _builtins.str parameter_value: Priority parameter value.
+        :param _builtins.str parameter_key: (String) Priority parameter key.
+        :param _builtins.str parameter_value: (String) Priority parameter value.
         """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -1729,7 +2061,7 @@ class GetTemplateScratchesScratchPreferenceParameterResult(dict):
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
         """
-        Priority parameter key.
+        (String) Priority parameter key.
         """
         return pulumi.get(self, "parameter_key")
 
@@ -1737,7 +2069,7 @@ class GetTemplateScratchesScratchPreferenceParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        Priority parameter value.
+        (String) Priority parameter value.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -1748,8 +2080,8 @@ class GetTemplateScratchesScratchSourceResourceResult(dict):
                  resource_id: _builtins.str,
                  resource_type: _builtins.str):
         """
-        :param _builtins.str resource_id: The ID of the Source Resource.
-        :param _builtins.str resource_type: The type of the Source resource.
+        :param _builtins.str resource_id: (String) The ID of the Source Resource.
+        :param _builtins.str resource_type: (String) The type of the Source Resource.
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -1758,7 +2090,7 @@ class GetTemplateScratchesScratchSourceResourceResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The ID of the Source Resource.
+        (String) The ID of the Source Resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -1766,7 +2098,7 @@ class GetTemplateScratchesScratchSourceResourceResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of the Source resource.
+        (String) The type of the Source Resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -1777,8 +2109,8 @@ class GetTemplateScratchesScratchSourceResourceGroupResult(dict):
                  resource_group_id: _builtins.str,
                  resource_type_filters: Sequence[_builtins.str]):
         """
-        :param _builtins.str resource_group_id: The ID of the Source Resource Group.
-        :param Sequence[_builtins.str] resource_type_filters: Source resource type filter list.
+        :param _builtins.str resource_group_id: (String) The ID of the Source Resource Group.
+        :param Sequence[_builtins.str] resource_type_filters: (List) Source Resource type filter list.
         """
         pulumi.set(__self__, "resource_group_id", resource_group_id)
         pulumi.set(__self__, "resource_type_filters", resource_type_filters)
@@ -1787,7 +2119,7 @@ class GetTemplateScratchesScratchSourceResourceGroupResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the Source Resource Group.
+        (String) The ID of the Source Resource Group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -1795,7 +2127,7 @@ class GetTemplateScratchesScratchSourceResourceGroupResult(dict):
     @pulumi.getter(name="resourceTypeFilters")
     def resource_type_filters(self) -> Sequence[_builtins.str]:
         """
-        Source resource type filter list.
+        (List) Source Resource type filter list.
         """
         return pulumi.get(self, "resource_type_filters")
 
@@ -1806,8 +2138,8 @@ class GetTemplateScratchesScratchSourceTagResult(dict):
                  resource_tags: Mapping[str, _builtins.str],
                  resource_type_filters: Sequence[_builtins.str]):
         """
-        :param Mapping[str, _builtins.str] resource_tags: Source label.
-        :param Sequence[_builtins.str] resource_type_filters: Source resource type filter list.
+        :param Mapping[str, _builtins.str] resource_tags: (Map) Source label.
+        :param Sequence[_builtins.str] resource_type_filters: (List) Source Resource type filter list.
         """
         pulumi.set(__self__, "resource_tags", resource_tags)
         pulumi.set(__self__, "resource_type_filters", resource_type_filters)
@@ -1816,7 +2148,7 @@ class GetTemplateScratchesScratchSourceTagResult(dict):
     @pulumi.getter(name="resourceTags")
     def resource_tags(self) -> Mapping[str, _builtins.str]:
         """
-        Source label.
+        (Map) Source label.
         """
         return pulumi.get(self, "resource_tags")
 
@@ -1824,7 +2156,7 @@ class GetTemplateScratchesScratchSourceTagResult(dict):
     @pulumi.getter(name="resourceTypeFilters")
     def resource_type_filters(self) -> Sequence[_builtins.str]:
         """
-        Source resource type filter list.
+        (List) Source Resource type filter list.
         """
         return pulumi.get(self, "resource_type_filters")
 
@@ -1834,7 +2166,7 @@ class GetTemplateScratchesScratchStackResult(dict):
     def __init__(__self__, *,
                  stack_id: _builtins.str):
         """
-        :param _builtins.str stack_id: The ID of the Resource stack.
+        :param _builtins.str stack_id: (String) The ID of the Resource stack.
         """
         pulumi.set(__self__, "stack_id", stack_id)
 
@@ -1842,7 +2174,7 @@ class GetTemplateScratchesScratchStackResult(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
         """
-        The ID of the Resource stack.
+        (String) The ID of the Resource stack.
         """
         return pulumi.get(self, "stack_id")
 
@@ -1862,17 +2194,17 @@ class GetTemplatesTemplateResult(dict):
                  template_name: _builtins.str,
                  template_version: _builtins.str):
         """
-        :param _builtins.str change_set_id: The ID of the change set.
-        :param _builtins.str description: The description of the template. The description can be up to 256 characters in length.
-        :param _builtins.str id: The ID of the Template.
-        :param _builtins.str share_type: Share Type.
-        :param _builtins.str stack_group_name: The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param _builtins.str stack_id: The ID of the stack.
-        :param Mapping[str, _builtins.str] tags: Tags.
-        :param _builtins.str template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
-        :param _builtins.str template_id: The ID of the template.
-        :param _builtins.str template_name: The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param _builtins.str template_version: Template Version.
+        :param _builtins.str change_set_id: (String) The ID of the change set.
+        :param _builtins.str description: (String) The description of the template. The description can be up to 256 characters in length.
+        :param _builtins.str id: (String) The ID of the Template.
+        :param _builtins.str share_type: Share Type. Valid Values: `Private`, `Shared`
+        :param _builtins.str stack_group_name: (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param _builtins.str stack_id: (String) The ID of the stack.
+        :param Mapping[str, _builtins.str] tags: Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
+        :param _builtins.str template_body: (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+        :param _builtins.str template_id: (String) The ID of the template.
+        :param _builtins.str template_name: The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+        :param _builtins.str template_version: (String) Template Version.
         """
         pulumi.set(__self__, "change_set_id", change_set_id)
         pulumi.set(__self__, "description", description)
@@ -1890,7 +2222,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="changeSetId")
     def change_set_id(self) -> _builtins.str:
         """
-        The ID of the change set.
+        (String) The ID of the change set.
         """
         return pulumi.get(self, "change_set_id")
 
@@ -1898,7 +2230,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the template. The description can be up to 256 characters in length.
+        (String) The description of the template. The description can be up to 256 characters in length.
         """
         return pulumi.get(self, "description")
 
@@ -1906,7 +2238,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Template.
+        (String) The ID of the Template.
         """
         return pulumi.get(self, "id")
 
@@ -1914,7 +2246,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="shareType")
     def share_type(self) -> _builtins.str:
         """
-        Share Type.
+        Share Type. Valid Values: `Private`, `Shared`
         """
         return pulumi.get(self, "share_type")
 
@@ -1922,7 +2254,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> _builtins.str:
         """
-        The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -1930,7 +2262,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
         """
-        The ID of the stack.
+        (String) The ID of the stack.
         """
         return pulumi.get(self, "stack_id")
 
@@ -1938,7 +2270,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        Tags.
+        Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
         """
         return pulumi.get(self, "tags")
 
@@ -1946,7 +2278,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateBody")
     def template_body(self) -> _builtins.str:
         """
-        The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+        (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
         """
         return pulumi.get(self, "template_body")
 
@@ -1954,7 +2286,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateId")
     def template_id(self) -> _builtins.str:
         """
-        The ID of the template.
+        (String) The ID of the template.
         """
         return pulumi.get(self, "template_id")
 
@@ -1962,7 +2294,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateName")
     def template_name(self) -> _builtins.str:
         """
-        The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         """
         return pulumi.get(self, "template_name")
 
@@ -1970,7 +2302,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateVersion")
     def template_version(self) -> _builtins.str:
         """
-        Template Version.
+        (String) Template Version.
         """
         return pulumi.get(self, "template_version")
 

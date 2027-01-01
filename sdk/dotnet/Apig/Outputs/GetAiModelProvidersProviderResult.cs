@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetAiModelProvidersProviderResult
     {
         /// <summary>
-        /// A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+        /// A list of AI service summaries currently bound to this model vendor.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAiModelProvidersProviderBoundServiceResult> BoundServices;
         /// <summary>
-        /// Model supplier presentation name.
+        /// (String) Model supplier presentation name.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
@@ -26,31 +26,31 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+        /// A list of model cards currently associated with the model supplier.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAiModelProvidersProviderModelCardResult> ModelCards;
         /// <summary>
-        /// The number of model cards currently associated with the model supplier.
+        /// (Int) The number of model cards currently associated with the model supplier.
         /// </summary>
         public readonly int ModelCount;
         /// <summary>
-        /// The model provider identifier.
+        /// (String) The model provider identifier.
         /// </summary>
         public readonly string ModelProvider;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ModelProviderId;
         /// <summary>
-        /// The model source.
+        /// (String) The model source.
         /// </summary>
         public readonly string Source;
         /// <summary>
-        /// The last update time of the model card.
+        /// (String) The last update time of the model card.
         /// </summary>
         public readonly string UpdateTime;
 

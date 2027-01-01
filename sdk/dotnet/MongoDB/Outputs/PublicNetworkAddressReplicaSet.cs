@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class PublicNetworkAddressReplicaSet
     {
         /// <summary>
-        /// The connection address of the node.
+        /// (String) The connection address of the node.
         /// </summary>
         public readonly string? ConnectionDomain;
         /// <summary>
-        /// The connection port of the node.
+        /// (String) The connection port of the node.
         /// </summary>
         public readonly string? ConnectionPort;
         /// <summary>
-        /// The connection type.
+        /// (String) The connection type.
         /// </summary>
         public readonly string? ConnectionType;
         /// <summary>
-        /// The network type, should be always "Public".
+        /// (String) The network type, should be always "Public".
         /// </summary>
         public readonly string? NetworkType;
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         public readonly string? ReplicaSetRole;
         /// <summary>
-        /// The id of the role.
+        /// (String) The id of the role.
         /// </summary>
         public readonly string? RoleId;
 

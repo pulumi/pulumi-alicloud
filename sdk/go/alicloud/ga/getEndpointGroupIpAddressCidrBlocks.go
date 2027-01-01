@@ -66,9 +66,9 @@ type GetEndpointGroupIpAddressCidrBlocksArgs struct {
 // A collection of values returned by getEndpointGroupIpAddressCidrBlocks.
 type GetEndpointGroupIpAddressCidrBlocksResult struct {
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+	// A list of Endpoint Group Ip Address Cidr Blocks.
 	EndpointGroupIpAddressCidrBlocks []GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock `pulumi:"endpointGroupIpAddressCidrBlocks"`
-	// The region ID of the endpoint group.
+	// (String) The region ID of the endpoint group.
 	EndpointGroupRegion string `pulumi:"endpointGroupRegion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
@@ -113,14 +113,14 @@ func (o GetEndpointGroupIpAddressCidrBlocksResultOutput) AcceleratorId() pulumi.
 	return o.ApplyT(func(v GetEndpointGroupIpAddressCidrBlocksResult) *string { return v.AcceleratorId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+// A list of Endpoint Group Ip Address Cidr Blocks.
 func (o GetEndpointGroupIpAddressCidrBlocksResultOutput) EndpointGroupIpAddressCidrBlocks() GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupIpAddressCidrBlocksResult) []GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock {
 		return v.EndpointGroupIpAddressCidrBlocks
 	}).(GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockArrayOutput)
 }
 
-// The region ID of the endpoint group.
+// (String) The region ID of the endpoint group.
 func (o GetEndpointGroupIpAddressCidrBlocksResultOutput) EndpointGroupRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupIpAddressCidrBlocksResult) string { return v.EndpointGroupRegion }).(pulumi.StringOutput)
 }

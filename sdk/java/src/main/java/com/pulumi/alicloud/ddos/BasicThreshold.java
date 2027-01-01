@@ -191,28 +191,28 @@ public class BasicThreshold extends com.pulumi.resources.CustomResource {
         return this.internetIp;
     }
     /**
-     * Maximum flow cleaning threshold. Unit: Mbps.
+     * (Int) Maximum flow cleaning threshold. Unit: Mbps.
      * 
      */
     @Export(name="maxBps", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxBps;
 
     /**
-     * @return Maximum flow cleaning threshold. Unit: Mbps.
+     * @return (Int) Maximum flow cleaning threshold. Unit: Mbps.
      * 
      */
     public Output<Integer> maxBps() {
         return this.maxBps;
     }
     /**
-     * The maximum number of messages cleaning threshold. Unit: pps.
+     * (Int) The maximum number of messages cleaning threshold. Unit: pps.
      * 
      */
     @Export(name="maxPps", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxPps;
 
     /**
-     * @return The maximum number of messages cleaning threshold. Unit: pps.
+     * @return (Int) The maximum number of messages cleaning threshold. Unit: pps.
      * 
      */
     public Output<Integer> maxPps() {

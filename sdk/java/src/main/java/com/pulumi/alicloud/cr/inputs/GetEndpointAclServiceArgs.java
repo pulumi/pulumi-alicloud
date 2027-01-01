@@ -63,7 +63,7 @@ public final class GetEndpointAclServiceArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * The ModuleName. Valid values: `Registry`.
+     * The ModuleName. Valid values: `Chart`, `Registry`.
      * 
      * &gt; **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
      * 
@@ -74,7 +74,7 @@ public final class GetEndpointAclServiceArgs extends com.pulumi.resources.Invoke
     private @Nullable Output<String> moduleName;
 
     /**
-     * @return The ModuleName. Valid values: `Registry`.
+     * @return The ModuleName. Valid values: `Chart`, `Registry`.
      * 
      * &gt; **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
      * 
@@ -176,7 +176,7 @@ public final class GetEndpointAclServiceArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param moduleName The ModuleName. Valid values: `Registry`.
+         * @param moduleName The ModuleName. Valid values: `Chart`, `Registry`.
          * 
          * &gt; **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
          * 
@@ -191,7 +191,7 @@ public final class GetEndpointAclServiceArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param moduleName The ModuleName. Valid values: `Registry`.
+         * @param moduleName The ModuleName. Valid values: `Chart`, `Registry`.
          * 
          * &gt; **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
          * 

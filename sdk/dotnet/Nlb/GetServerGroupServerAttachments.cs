@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.Nlb
     public sealed class GetServerGroupServerAttachmentsResult
     {
         /// <summary>
-        /// A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+        /// A list of Nlb Server Group Server Attachments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupServerAttachmentsAttachmentResult> Attachments;
         /// <summary>
@@ -245,7 +245,7 @@ namespace Pulumi.AliCloud.Nlb
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the server group.
+        /// (String) The ID of the server group.
         /// </summary>
         public readonly string? ServerGroupId;
         public readonly ImmutableArray<string> ServerIds;

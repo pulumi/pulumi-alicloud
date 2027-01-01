@@ -26,7 +26,7 @@ class StageModelArgs:
         The set of arguments for constructing a StageModel resource.
 
         :param pulumi.Input[_builtins.str] stage_model_alias: The alias of the Stage Model.
-        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
         :param pulumi.Input[_builtins.str] description: The description of the Stage Model.
         """
         pulumi.set(__self__, "stage_model_alias", stage_model_alias)
@@ -50,7 +50,7 @@ class StageModelArgs:
     @pulumi.getter(name="stageModelName")
     def stage_model_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
         """
         return pulumi.get(self, "stage_model_name")
 
@@ -84,13 +84,13 @@ class _StageModelState:
         """
         Input properties used for looking up and filtering StageModel resources.
 
-        :param pulumi.Input[_builtins.str] created_time: The creation time of the Stage Model.
+        :param pulumi.Input[_builtins.str] created_time: (String) The creation time of the Stage Model.
         :param pulumi.Input[_builtins.str] description: The description of the Stage Model.
-        :param pulumi.Input[_builtins.str] modified_time: The last modified time of the Stage Model.
+        :param pulumi.Input[_builtins.str] modified_time: (String) The last modified time of the Stage Model.
         :param pulumi.Input[_builtins.str] stage_model_alias: The alias of the Stage Model.
-        :param pulumi.Input[_builtins.str] stage_model_id: The ID of the Stage Model.
-        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
-        :param pulumi.Input[_builtins.str] type: The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+        :param pulumi.Input[_builtins.str] stage_model_id: (String) The ID of the Stage Model.
+        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
         """
         if created_time is not None:
             pulumi.set(__self__, "created_time", created_time)
@@ -111,7 +111,7 @@ class _StageModelState:
     @pulumi.getter(name="createdTime")
     def created_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the Stage Model.
+        (String) The creation time of the Stage Model.
         """
         return pulumi.get(self, "created_time")
 
@@ -135,7 +135,7 @@ class _StageModelState:
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The last modified time of the Stage Model.
+        (String) The last modified time of the Stage Model.
         """
         return pulumi.get(self, "modified_time")
 
@@ -159,7 +159,7 @@ class _StageModelState:
     @pulumi.getter(name="stageModelId")
     def stage_model_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Stage Model.
+        (String) The ID of the Stage Model.
         """
         return pulumi.get(self, "stage_model_id")
 
@@ -171,7 +171,7 @@ class _StageModelState:
     @pulumi.getter(name="stageModelName")
     def stage_model_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
         """
         return pulumi.get(self, "stage_model_name")
 
@@ -183,7 +183,7 @@ class _StageModelState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+        (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
         """
         return pulumi.get(self, "type")
 
@@ -238,7 +238,7 @@ class StageModel(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the Stage Model.
         :param pulumi.Input[_builtins.str] stage_model_alias: The alias of the Stage Model.
-        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
         """
         ...
     @overload
@@ -340,13 +340,13 @@ class StageModel(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] created_time: The creation time of the Stage Model.
+        :param pulumi.Input[_builtins.str] created_time: (String) The creation time of the Stage Model.
         :param pulumi.Input[_builtins.str] description: The description of the Stage Model.
-        :param pulumi.Input[_builtins.str] modified_time: The last modified time of the Stage Model.
+        :param pulumi.Input[_builtins.str] modified_time: (String) The last modified time of the Stage Model.
         :param pulumi.Input[_builtins.str] stage_model_alias: The alias of the Stage Model.
-        :param pulumi.Input[_builtins.str] stage_model_id: The ID of the Stage Model.
-        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
-        :param pulumi.Input[_builtins.str] type: The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+        :param pulumi.Input[_builtins.str] stage_model_id: (String) The ID of the Stage Model.
+        :param pulumi.Input[_builtins.str] stage_model_name: The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -385,7 +385,7 @@ class StageModel(pulumi.CustomResource):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the Stage Model.
+        (String) The creation time of the Stage Model.
         """
         return pulumi.get(self, "created_time")
 
@@ -401,7 +401,7 @@ class StageModel(pulumi.CustomResource):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The last modified time of the Stage Model.
+        (String) The last modified time of the Stage Model.
         """
         return pulumi.get(self, "modified_time")
 
@@ -417,7 +417,7 @@ class StageModel(pulumi.CustomResource):
     @pulumi.getter(name="stageModelId")
     def stage_model_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Stage Model.
+        (String) The ID of the Stage Model.
         """
         return pulumi.get(self, "stage_model_id")
 
@@ -425,7 +425,7 @@ class StageModel(pulumi.CustomResource):
     @pulumi.getter(name="stageModelName")
     def stage_model_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
         """
         return pulumi.get(self, "stage_model_name")
 
@@ -433,7 +433,7 @@ class StageModel(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+        (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
         """
         return pulumi.get(self, "type")
 

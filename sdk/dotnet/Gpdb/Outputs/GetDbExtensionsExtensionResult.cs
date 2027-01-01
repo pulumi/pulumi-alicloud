@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetDbExtensionsExtensionResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Plug-in current version.
+        /// (String) Plug-in current version.
         /// </summary>
         public readonly string CurrentVersion;
         /// <summary>
-        /// Plug-in description.
+        /// (String) Plug-in description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Plug-in id.
+        /// (String) Plug-in id.
         /// </summary>
         public readonly string ExtensionId;
         /// <summary>
-        /// The name of the extension to install.
+        /// (String) The name of the extension to install.
         /// </summary>
         public readonly string ExtensionName;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Whether the instance needs to be restarted for installation.
+        /// (Bool) Whether the instance needs to be restarted for installation.
         /// </summary>
         public readonly bool IsInstallNeedRestart;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Whether the extension is at its latest version.
+        /// (Bool) Whether the extension is at its latest version.
         /// </summary>
         public readonly bool IsLatestVersion;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Plug-in latest version.
+        /// (String) Plug-in latest version.
         /// </summary>
         public readonly string LatestVersion;
         /// <summary>
-        /// The status of the extension.
+        /// (String) The status of the extension.
         /// </summary>
         public readonly string Status;
 

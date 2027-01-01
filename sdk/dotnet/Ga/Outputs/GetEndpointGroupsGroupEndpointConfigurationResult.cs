@@ -14,31 +14,43 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetEndpointGroupsGroupEndpointConfigurationResult
     {
         /// <summary>
-        /// Indicates whether client IP addresses are reserved.
+        /// (Bool) Indicates whether client IP addresses are reserved.
         /// </summary>
         public readonly bool EnableClientipPreservation;
+        /// <summary>
+        /// (Bool) Indicates whether the proxy protocol is enabled.
+        /// </summary>
         public readonly bool EnableProxyProtocol;
         /// <summary>
-        /// The IP address or domain name of Endpoint N in the endpoint group.
+        /// (String) The IP address or domain name of Endpoint N in the endpoint group.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Probe Port.
+        /// (Int) Probe Port.
         /// </summary>
         public readonly int ProbePort;
         /// <summary>
-        /// Probe Protocol.
+        /// (String) Probe Protocol.
         /// </summary>
         public readonly string ProbeProtocol;
+        /// <summary>
+        /// (String) The sub address of the endpoint.
+        /// </summary>
         public readonly string SubAddress;
         /// <summary>
-        /// The type of Endpoint N in the endpoint group.
+        /// (String) The type of Endpoint N in the endpoint group.
         /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// (String) The ID of the VPC to which the endpoint belongs.
+        /// </summary>
         public readonly string VpcId;
+        /// <summary>
+        /// (List) The IDs of the vSwitches to which the endpoint belongs.
+        /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
         /// <summary>
-        /// The weight of Endpoint N in the endpoint group.
+        /// (Int) The weight of Endpoint N in the endpoint group.
         /// </summary>
         public readonly int Weight;
 

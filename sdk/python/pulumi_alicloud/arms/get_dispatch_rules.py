@@ -57,7 +57,7 @@ class GetDispatchRulesResult:
     @pulumi.getter(name="dispatchRuleName")
     def dispatch_rule_name(self) -> Optional[_builtins.str]:
         """
-        The name of the dispatch rule.
+        (String) The name of the dispatch rule.
         """
         return pulumi.get(self, "dispatch_rule_name")
 
@@ -88,7 +88,7 @@ class GetDispatchRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Dispatch Rule names.
+        (List) A list of Dispatch Rule names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetDispatchRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetDispatchRulesRuleResult']:
         """
-        A list of Arms Dispatch Rules. Each element contains the following attributes:
+        A list of Arms Dispatch Rules.
         """
         return pulumi.get(self, "rules")
 

@@ -105,7 +105,7 @@ namespace Pulumi.AliCloud.Cen
     public partial class TransitRouterMulticastDomainAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The status of the Transit Router Multicast Domain Association.
+        /// (String) The status of the Transit Router Multicast Domain Association.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class TransitRouterMulticastDomainAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the Transit Router Multicast Domain Association.
+        /// (String) The status of the Transit Router Multicast Domain Association.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

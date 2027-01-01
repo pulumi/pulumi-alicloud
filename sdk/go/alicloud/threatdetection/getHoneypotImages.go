@@ -13,7 +13,7 @@ import (
 
 // This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0.
 //
 // ## Example Usage
 //
@@ -60,7 +60,8 @@ type GetHoneypotImagesArgs struct {
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter results by Honeypot mirror nam.
 	NameRegex *string `pulumi:"nameRegex"`
-	NodeId    *string `pulumi:"nodeId"`
+	// The id of the honeypot management node.
+	NodeId *string `pulumi:"nodeId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -69,12 +70,12 @@ type GetHoneypotImagesArgs struct {
 type GetHoneypotImagesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Honeypot Image IDs.
+	// (List) A list of Honeypot Image IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Honeypot Image Entries. Each element contains the following attributes:
+	// A list of Honeypot Image Entries.
 	Images    []GetHoneypotImagesImage `pulumi:"images"`
 	NameRegex *string                  `pulumi:"nameRegex"`
-	// A list of name of Honeypot Images.
+	// (List) A list of name of Honeypot Images.
 	Names      []string `pulumi:"names"`
 	NodeId     *string  `pulumi:"nodeId"`
 	OutputFile *string  `pulumi:"outputFile"`
@@ -91,7 +92,8 @@ type GetHoneypotImagesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter results by Honeypot mirror nam.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
-	NodeId    pulumi.StringPtrInput `pulumi:"nodeId"`
+	// The id of the honeypot management node.
+	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
@@ -120,12 +122,12 @@ func (o GetHoneypotImagesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Honeypot Image IDs.
+// (List) A list of Honeypot Image IDs.
 func (o GetHoneypotImagesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotImagesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Honeypot Image Entries. Each element contains the following attributes:
+// A list of Honeypot Image Entries.
 func (o GetHoneypotImagesResultOutput) Images() GetHoneypotImagesImageArrayOutput {
 	return o.ApplyT(func(v GetHoneypotImagesResult) []GetHoneypotImagesImage { return v.Images }).(GetHoneypotImagesImageArrayOutput)
 }
@@ -134,7 +136,7 @@ func (o GetHoneypotImagesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotImagesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Honeypot Images.
+// (List) A list of name of Honeypot Images.
 func (o GetHoneypotImagesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotImagesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

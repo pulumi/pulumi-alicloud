@@ -31,14 +31,14 @@ public final class AclAclEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+     * The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     @Import(name="entryDescription")
     private @Nullable Output<String> entryDescription;
 
     /**
-     * @return The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+     * @return The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     public Optional<Output<String>> entryDescription() {
@@ -92,7 +92,7 @@ public final class AclAclEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entryDescription The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+         * @param entryDescription The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class AclAclEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entryDescription The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+         * @param entryDescription The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
          * 
          * @return builder
          * 

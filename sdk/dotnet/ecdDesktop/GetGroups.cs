@@ -430,16 +430,16 @@ namespace Pulumi.AliCloud.ecdDesktop
     public sealed class GetGroupsResult
     {
         /// <summary>
-        /// The ID of the desktop group.
+        /// (String) The ID of the desktop group.
         /// </summary>
         public readonly string? DesktopGroupId;
         /// <summary>
-        /// The name of the desktop group.
+        /// (String) The name of the desktop group.
         /// </summary>
         public readonly string? DesktopGroupName;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Desktop Group Entries. Each element contains the following attributes:
+        /// A list of Desktop Group Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupsGroupResult> Groups;
         /// <summary>
@@ -447,16 +447,16 @@ namespace Pulumi.AliCloud.ecdDesktop
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Desktop Group IDs.
+        /// (List) A list of Desktop Group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Desktop Groups.
+        /// (List) A list of name of Desktop Groups.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The ID of the office network.
+        /// (String) The ID of the office network.
         /// </summary>
         public readonly string? OfficeSiteId;
         public readonly string? OutputFile;

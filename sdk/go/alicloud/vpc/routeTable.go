@@ -79,21 +79,21 @@ type RouteTable struct {
 	// - `VSwitch`: switch.
 	// - `Gateway`:IPv4 Gateway.
 	AssociateType pulumi.StringOutput `pulumi:"associateType"`
-	// The creation time of the routing table
+	// (String) The creation time of the routing table
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the routing table.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+	// . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Resource group ID.
+	// (String) Resource group ID.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// Route Table Receive Propagate Route State
 	RoutePropagationEnable pulumi.BoolOutput `pulumi:"routePropagationEnable"`
 	// The name of the routing table.
 	RouteTableName pulumi.StringOutput `pulumi:"routeTableName"`
-	// Routing table state
+	// (String) Routing table state
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -140,21 +140,21 @@ type routeTableState struct {
 	// - `VSwitch`: switch.
 	// - `Gateway`:IPv4 Gateway.
 	AssociateType *string `pulumi:"associateType"`
-	// The creation time of the routing table
+	// (String) The creation time of the routing table
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the routing table.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+	// . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
 	Name *string `pulumi:"name"`
-	// Resource group ID.
+	// (String) Resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Route Table Receive Propagate Route State
 	RoutePropagationEnable *bool `pulumi:"routePropagationEnable"`
 	// The name of the routing table.
 	RouteTableName *string `pulumi:"routeTableName"`
-	// Routing table state
+	// (String) Routing table state
 	Status *string `pulumi:"status"`
 	// The tag
 	Tags map[string]string `pulumi:"tags"`
@@ -169,21 +169,21 @@ type RouteTableState struct {
 	// - `VSwitch`: switch.
 	// - `Gateway`:IPv4 Gateway.
 	AssociateType pulumi.StringPtrInput
-	// The creation time of the routing table
+	// (String) The creation time of the routing table
 	CreateTime pulumi.StringPtrInput
 	// Description of the routing table.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+	// . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
 	Name pulumi.StringPtrInput
-	// Resource group ID.
+	// (String) Resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
 	// Route Table Receive Propagate Route State
 	RoutePropagationEnable pulumi.BoolPtrInput
 	// The name of the routing table.
 	RouteTableName pulumi.StringPtrInput
-	// Routing table state
+	// (String) Routing table state
 	Status pulumi.StringPtrInput
 	// The tag
 	Tags pulumi.StringMapInput
@@ -210,7 +210,7 @@ type routeTableArgs struct {
 	AssociateType *string `pulumi:"associateType"`
 	// Description of the routing table.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+	// . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
 	Name *string `pulumi:"name"`
@@ -234,7 +234,7 @@ type RouteTableArgs struct {
 	AssociateType pulumi.StringPtrInput
 	// Description of the routing table.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+	// . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
 	Name pulumi.StringPtrInput
@@ -344,7 +344,7 @@ func (o RouteTableOutput) AssociateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.AssociateType }).(pulumi.StringOutput)
 }
 
-// The creation time of the routing table
+// (String) The creation time of the routing table
 func (o RouteTableOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -354,14 +354,14 @@ func (o RouteTableOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+// . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
 func (o RouteTableOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Resource group ID.
+// (String) Resource group ID.
 func (o RouteTableOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -376,7 +376,7 @@ func (o RouteTableOutput) RouteTableName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.RouteTableName }).(pulumi.StringOutput)
 }
 
-// Routing table state
+// (String) Routing table state
 func (o RouteTableOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

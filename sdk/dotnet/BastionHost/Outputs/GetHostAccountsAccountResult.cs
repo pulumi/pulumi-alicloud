@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetHostAccountsAccountResult
     {
         /// <summary>
-        /// Whether to set a new password.
+        /// (Bool) Whether to set a new password.
         /// </summary>
         public readonly bool HasPassword;
         /// <summary>
-        /// Hosting account ID.
+        /// (String) Hosting account ID.
         /// </summary>
         public readonly string HostAccountId;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string HostId;
         /// <summary>
-        /// The ID of the Host Account.
+        /// (String) The ID of the Host Account.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The situation where the private keys of the fingerprint information.
+        /// (String) The situation where the private keys of the fingerprint information.
         /// </summary>
         public readonly string PrivateKeyFingerprint;
         /// <summary>
-        /// Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+        /// Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
         /// </summary>
         public readonly string ProtocolName;
 

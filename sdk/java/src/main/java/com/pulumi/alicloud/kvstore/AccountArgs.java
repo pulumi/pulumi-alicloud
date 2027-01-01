@@ -72,14 +72,14 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      * 
      */
     @Import(name="accountPasswordWoVersion")
     private @Nullable Output<Integer> accountPasswordWoVersion;
 
     /**
-     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      * 
      */
     public Optional<Output<Integer>> accountPasswordWoVersion() {
@@ -108,7 +108,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      * 
      */
     @Import(name="accountType")
@@ -117,7 +117,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      * 
      */
     public Optional<Output<String>> accountType() {
@@ -289,7 +289,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param accountType Privilege type of account.
          * - Normal: Common privilege.
-         *   Default to Normal.
+         *   Default to `Normal`.
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param accountType Privilege type of account.
          * - Normal: Common privilege.
-         *   Default to Normal.
+         *   Default to `Normal`.
          * 
          * @return builder
          * 

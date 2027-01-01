@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetNamespacesNamespace {
     /**
-     * @return Create the timestamp of the indicator warehouse.
+     * @return (String) Create the timestamp of the indicator warehouse.
      * 
      */
     private String createTime;
     /**
-     * @return Description of indicator warehouse.
+     * @return (String) Description of indicator warehouse.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     private String id;
     /**
-     * @return The timestamp of the last modification indicator warehouse.
+     * @return (String) The timestamp of the last modification indicator warehouse.
      * 
      */
     private String modifyTime;
     /**
-     * @return Indicator warehouse name.
+     * @return (String) Indicator warehouse name.
      * 
      */
     private String namespace;
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     private String namespaceId;
     /**
-     * @return Data storage duration.
+     * @return (String) Data storage duration.
      * 
      */
     private String specification;
 
     private GetNamespacesNamespace() {}
     /**
-     * @return Create the timestamp of the indicator warehouse.
+     * @return (String) Create the timestamp of the indicator warehouse.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Description of indicator warehouse.
+     * @return (String) Description of indicator warehouse.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The timestamp of the last modification indicator warehouse.
+     * @return (String) The timestamp of the last modification indicator warehouse.
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return Indicator warehouse name.
+     * @return (String) Indicator warehouse name.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     public String namespaceId() {
         return this.namespaceId;
     }
     /**
-     * @return Data storage duration.
+     * @return (String) Data storage duration.
      * 
      */
     public String specification() {

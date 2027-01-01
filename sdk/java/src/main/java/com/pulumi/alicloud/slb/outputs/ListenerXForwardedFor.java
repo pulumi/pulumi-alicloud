@@ -12,10 +12,15 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ListenerXForwardedFor {
     /**
-     * @return Whether to retrieve the client ip.
+     * @return (Bool) Whether to retrieve the client ip.
      * 
      */
     private @Nullable Boolean retriveClientIp;
+    /**
+     * @return Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+     * 
+     */
+    private @Nullable Boolean retriveClientSrcPort;
     /**
      * @return Indicates whether the SLB-ID header is used to retrieve the ID of the CLB instance. Default value: `false`. Valid values: `true`, `false`.
      * 
@@ -27,6 +32,11 @@ public final class ListenerXForwardedFor {
      */
     private @Nullable Boolean retriveSlbIp;
     /**
+     * @return Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+     * 
+     */
+    private @Nullable Boolean retriveSlbPort;
+    /**
      * @return Specifies whether to use the X-Forwarded-Proto header to retrieve the listener protocol. Default value: `false`. Valid values: `true`, `false`.
      * 
      */
@@ -34,11 +44,18 @@ public final class ListenerXForwardedFor {
 
     private ListenerXForwardedFor() {}
     /**
-     * @return Whether to retrieve the client ip.
+     * @return (Bool) Whether to retrieve the client ip.
      * 
      */
     public Optional<Boolean> retriveClientIp() {
         return Optional.ofNullable(this.retriveClientIp);
+    }
+    /**
+     * @return Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+     * 
+     */
+    public Optional<Boolean> retriveClientSrcPort() {
+        return Optional.ofNullable(this.retriveClientSrcPort);
     }
     /**
      * @return Indicates whether the SLB-ID header is used to retrieve the ID of the CLB instance. Default value: `false`. Valid values: `true`, `false`.
@@ -53,6 +70,13 @@ public final class ListenerXForwardedFor {
      */
     public Optional<Boolean> retriveSlbIp() {
         return Optional.ofNullable(this.retriveSlbIp);
+    }
+    /**
+     * @return Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+     * 
+     */
+    public Optional<Boolean> retriveSlbPort() {
+        return Optional.ofNullable(this.retriveSlbPort);
     }
     /**
      * @return Specifies whether to use the X-Forwarded-Proto header to retrieve the listener protocol. Default value: `false`. Valid values: `true`, `false`.
@@ -72,15 +96,19 @@ public final class ListenerXForwardedFor {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean retriveClientIp;
+        private @Nullable Boolean retriveClientSrcPort;
         private @Nullable Boolean retriveSlbId;
         private @Nullable Boolean retriveSlbIp;
+        private @Nullable Boolean retriveSlbPort;
         private @Nullable Boolean retriveSlbProto;
         public Builder() {}
         public Builder(ListenerXForwardedFor defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.retriveClientIp = defaults.retriveClientIp;
+    	      this.retriveClientSrcPort = defaults.retriveClientSrcPort;
     	      this.retriveSlbId = defaults.retriveSlbId;
     	      this.retriveSlbIp = defaults.retriveSlbIp;
+    	      this.retriveSlbPort = defaults.retriveSlbPort;
     	      this.retriveSlbProto = defaults.retriveSlbProto;
         }
 
@@ -88,6 +116,12 @@ public final class ListenerXForwardedFor {
         public Builder retriveClientIp(@Nullable Boolean retriveClientIp) {
 
             this.retriveClientIp = retriveClientIp;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder retriveClientSrcPort(@Nullable Boolean retriveClientSrcPort) {
+
+            this.retriveClientSrcPort = retriveClientSrcPort;
             return this;
         }
         @CustomType.Setter
@@ -103,6 +137,12 @@ public final class ListenerXForwardedFor {
             return this;
         }
         @CustomType.Setter
+        public Builder retriveSlbPort(@Nullable Boolean retriveSlbPort) {
+
+            this.retriveSlbPort = retriveSlbPort;
+            return this;
+        }
+        @CustomType.Setter
         public Builder retriveSlbProto(@Nullable Boolean retriveSlbProto) {
 
             this.retriveSlbProto = retriveSlbProto;
@@ -111,8 +151,10 @@ public final class ListenerXForwardedFor {
         public ListenerXForwardedFor build() {
             final var _resultValue = new ListenerXForwardedFor();
             _resultValue.retriveClientIp = retriveClientIp;
+            _resultValue.retriveClientSrcPort = retriveClientSrcPort;
             _resultValue.retriveSlbId = retriveSlbId;
             _resultValue.retriveSlbIp = retriveSlbIp;
+            _resultValue.retriveSlbPort = retriveSlbPort;
             _resultValue.retriveSlbProto = retriveSlbProto;
             return _resultValue;
         }

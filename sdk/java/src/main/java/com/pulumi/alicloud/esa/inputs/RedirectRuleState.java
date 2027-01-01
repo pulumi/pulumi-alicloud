@@ -17,14 +17,14 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
     public static final RedirectRuleState Empty = new RedirectRuleState();
 
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Import(name="configId")
     private @Nullable Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Optional<Output<Integer>> configId() {
@@ -132,14 +132,14 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -190,8 +190,6 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The redirection type. Value range:
-     * - static: static mode.
-     * - dynamic: dynamic mode.
      * 
      */
     @Import(name="type")
@@ -199,8 +197,6 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The redirection type. Value range:
-     * - static: static mode.
-     * - dynamic: dynamic mode.
      * 
      */
     public Optional<Output<String>> type() {
@@ -242,7 +238,7 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId Config Id
+         * @param configId (Int) Config Id
          * 
          * @return builder
          * 
@@ -253,7 +249,7 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId Config Id
+         * @param configId (Int) Config Id
          * 
          * @return builder
          * 
@@ -399,7 +395,7 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -410,7 +406,7 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -475,8 +471,6 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param type The redirection type. Value range:
-         * - static: static mode.
-         * - dynamic: dynamic mode.
          * 
          * @return builder
          * 
@@ -488,8 +482,6 @@ public final class RedirectRuleState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param type The redirection type. Value range:
-         * - static: static mode.
-         * - dynamic: dynamic mode.
          * 
          * @return builder
          * 

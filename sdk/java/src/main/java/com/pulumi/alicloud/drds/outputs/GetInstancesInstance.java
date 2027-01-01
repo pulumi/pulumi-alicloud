@@ -12,122 +12,122 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return (Available in 1.196.0+) The connection string of the DRDS instance.
+     * @return (String, Available in 1.196.0+) The connection string of the DRDS instance.
      * 
      */
     private String connectionString;
     /**
-     * @return Creation time of the instance.
+     * @return (Int) Creation time of the instance.
      * 
      */
     private Integer createTime;
     /**
-     * @return The DRDS instance description.
+     * @return (String) The DRDS instance description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the DRDS instance.
+     * @return (String) The ID of the DRDS instance.
      * 
      */
     private String id;
     /**
-     * @return `Classic` for public classic network or `VPC` for private network.
+     * @return (String) `Classic` for public classic network or `VPC` for private network.
      * 
      */
     private String networkType;
     /**
-     * @return (Available in 1.196.0+) The connection port of the DRDS instance.
+     * @return (String, Available in 1.196.0+) The connection port of the DRDS instance.
      * 
      */
     private String port;
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     private String status;
     /**
-     * @return The DRDS Instance type.
+     * @return (String) The DRDS Instance type.
      * 
      */
     private String type;
     /**
-     * @return The DRDS Instance version.
+     * @return (Int) The DRDS Instance version.
      * 
      */
     private Integer version;
     /**
-     * @return Zone ID the instance belongs to.
+     * @return (String) Zone ID the instance belongs to.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return (Available in 1.196.0+) The connection string of the DRDS instance.
+     * @return (String, Available in 1.196.0+) The connection string of the DRDS instance.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return Creation time of the instance.
+     * @return (Int) Creation time of the instance.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The DRDS instance description.
+     * @return (String) The DRDS instance description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the DRDS instance.
+     * @return (String) The ID of the DRDS instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return `Classic` for public classic network or `VPC` for private network.
+     * @return (String) `Classic` for public classic network or `VPC` for private network.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return (Available in 1.196.0+) The connection port of the DRDS instance.
+     * @return (String, Available in 1.196.0+) The connection port of the DRDS instance.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The DRDS Instance type.
+     * @return (String) The DRDS Instance type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The DRDS Instance version.
+     * @return (Int) The DRDS Instance version.
      * 
      */
     public Integer version() {
         return this.version;
     }
     /**
-     * @return Zone ID the instance belongs to.
+     * @return (String) Zone ID the instance belongs to.
      * 
      */
     public String zoneId() {

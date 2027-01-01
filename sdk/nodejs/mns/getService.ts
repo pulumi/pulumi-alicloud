@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
  *
- * > **NOTE:** Deprecated since v1.252.0.
+ * > **DEPRECATED:** Deprecated since v1.252.0.
  *
  * > **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
  *
@@ -56,7 +56,7 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -65,7 +65,7 @@ export interface GetServiceResult {
  *
  * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
  *
- * > **NOTE:** Deprecated since v1.252.0.
+ * > **DEPRECATED:** Deprecated since v1.252.0.
  *
  * > **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
  *

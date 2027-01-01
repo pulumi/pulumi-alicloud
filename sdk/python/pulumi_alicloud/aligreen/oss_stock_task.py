@@ -63,7 +63,7 @@ class OssStockTaskArgs:
         :param pulumi.Input[_builtins.str] audio_scenes: The audio detection scenarios included in the oss stock scan task. Set the value to antispam.
         :param pulumi.Input[_builtins.str] auto_freeze_type: Automatic freeze type. Value: acl: modify permissions, copy: Move files
         :param pulumi.Input[_builtins.str] biz_type: Business scenarios used by the oss stock scan task
-        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         :param pulumi.Input[_builtins.int] callback_id: The ID of the primary key of the notification message bound to the oss stock scan task.
         :param pulumi.Input[_builtins.str] end_date: The end time of the file upload time range indicates the scanning of files uploaded before this time point.
         :param pulumi.Input[_builtins.str] image_ad_freeze_config: Picture automatically freezes the configuration of ad scenes. Example: {"type": "suggestion", "value": "block,review"}. The result will be frozen according to the suggestion in the picture detection result.
@@ -265,7 +265,7 @@ class OssStockTaskArgs:
     @pulumi.getter
     def buckets(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         """
         return pulumi.get(self, "buckets")
 
@@ -618,7 +618,7 @@ class _OssStockTaskState:
         :param pulumi.Input[_builtins.str] audio_scenes: The audio detection scenarios included in the oss stock scan task. Set the value to antispam.
         :param pulumi.Input[_builtins.str] auto_freeze_type: Automatic freeze type. Value: acl: modify permissions, copy: Move files
         :param pulumi.Input[_builtins.str] biz_type: Business scenarios used by the oss stock scan task
-        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         :param pulumi.Input[_builtins.int] callback_id: The ID of the primary key of the notification message bound to the oss stock scan task.
         :param pulumi.Input[_builtins.str] end_date: The end time of the file upload time range indicates the scanning of files uploaded before this time point.
         :param pulumi.Input[_builtins.str] image_ad_freeze_config: Picture automatically freezes the configuration of ad scenes. Example: {"type": "suggestion", "value": "block,review"}. The result will be frozen according to the suggestion in the picture detection result.
@@ -820,7 +820,7 @@ class _OssStockTaskState:
     @pulumi.getter
     def buckets(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         """
         return pulumi.get(self, "buckets")
 
@@ -1296,7 +1296,7 @@ class OssStockTask(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] audio_scenes: The audio detection scenarios included in the oss stock scan task. Set the value to antispam.
         :param pulumi.Input[_builtins.str] auto_freeze_type: Automatic freeze type. Value: acl: modify permissions, copy: Move files
         :param pulumi.Input[_builtins.str] biz_type: Business scenarios used by the oss stock scan task
-        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         :param pulumi.Input[_builtins.int] callback_id: The ID of the primary key of the notification message bound to the oss stock scan task.
         :param pulumi.Input[_builtins.str] end_date: The end time of the file upload time range indicates the scanning of files uploaded before this time point.
         :param pulumi.Input[_builtins.str] image_ad_freeze_config: Picture automatically freezes the configuration of ad scenes. Example: {"type": "suggestion", "value": "block,review"}. The result will be frozen according to the suggestion in the picture detection result.
@@ -1605,7 +1605,7 @@ class OssStockTask(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] audio_scenes: The audio detection scenarios included in the oss stock scan task. Set the value to antispam.
         :param pulumi.Input[_builtins.str] auto_freeze_type: Automatic freeze type. Value: acl: modify permissions, copy: Move files
         :param pulumi.Input[_builtins.str] biz_type: Business scenarios used by the oss stock scan task
-        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        :param pulumi.Input[_builtins.str] buckets: The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         :param pulumi.Input[_builtins.int] callback_id: The ID of the primary key of the notification message bound to the oss stock scan task.
         :param pulumi.Input[_builtins.str] end_date: The end time of the file upload time range indicates the scanning of files uploaded before this time point.
         :param pulumi.Input[_builtins.str] image_ad_freeze_config: Picture automatically freezes the configuration of ad scenes. Example: {"type": "suggestion", "value": "block,review"}. The result will be frozen according to the suggestion in the picture detection result.
@@ -1819,7 +1819,7 @@ class OssStockTask(pulumi.CustomResource):
     @pulumi.getter
     def buckets(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket_01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+        The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket_01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
         """
         return pulumi.get(self, "buckets")
 

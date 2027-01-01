@@ -218,7 +218,7 @@ class _DwResourceGroupState:
         Input properties used for looking up and filtering DwResourceGroup resources.
 
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. The default value is false.
-        :param pulumi.Input[_builtins.int] create_time: Resource group creation time
+        :param pulumi.Input[_builtins.int] create_time: (Int) Resource group creation time
         :param pulumi.Input[_builtins.str] default_vpc_id: The VPC ID of the default network resource.
         :param pulumi.Input[_builtins.str] default_vswitch_id: The ID of the vswitch bound to the network resource by default.
         :param pulumi.Input[_builtins.int] payment_duration: When the payment method is Prepaid, the unit is PaymentDurationUnit.
@@ -228,7 +228,7 @@ class _DwResourceGroupState:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name
         :param pulumi.Input[_builtins.int] specification: Package year and package month resource group specifications, unit CU
-        :param pulumi.Input[_builtins.str] status: Resource group status:
+        :param pulumi.Input[_builtins.str] status: (String) Resource group status:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         """
         if auto_renew is not None:
@@ -274,7 +274,7 @@ class _DwResourceGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Resource group creation time
+        (Int) Resource group creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -394,7 +394,7 @@ class _DwResourceGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource group status:
+        (String) Resource group status:
         """
         return pulumi.get(self, "status")
 
@@ -656,7 +656,7 @@ class DwResourceGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. The default value is false.
-        :param pulumi.Input[_builtins.int] create_time: Resource group creation time
+        :param pulumi.Input[_builtins.int] create_time: (Int) Resource group creation time
         :param pulumi.Input[_builtins.str] default_vpc_id: The VPC ID of the default network resource.
         :param pulumi.Input[_builtins.str] default_vswitch_id: The ID of the vswitch bound to the network resource by default.
         :param pulumi.Input[_builtins.int] payment_duration: When the payment method is Prepaid, the unit is PaymentDurationUnit.
@@ -666,7 +666,7 @@ class DwResourceGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name
         :param pulumi.Input[_builtins.int] specification: Package year and package month resource group specifications, unit CU
-        :param pulumi.Input[_builtins.str] status: Resource group status:
+        :param pulumi.Input[_builtins.str] status: (String) Resource group status:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -732,7 +732,7 @@ class DwResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Resource group creation time
+        (Int) Resource group creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -812,7 +812,7 @@ class DwResourceGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource group status:
+        (String) Resource group status:
         """
         return pulumi.get(self, "status")
 

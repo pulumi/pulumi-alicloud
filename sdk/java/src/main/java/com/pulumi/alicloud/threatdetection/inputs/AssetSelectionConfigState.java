@@ -16,14 +16,28 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
     public static final AssetSelectionConfigState Empty = new AssetSelectionConfigState();
 
     /**
-     * The first ID of the resource
+     * The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     * 
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      * 
      */
     @Import(name="businessType")
     private @Nullable Output<String> businessType;
 
     /**
-     * @return The first ID of the resource
+     * @return The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     * 
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      * 
      */
     public Optional<Output<String>> businessType() {
@@ -31,14 +45,14 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The operating system type.
+     * The operating system type. Valid values: `all`.
      * 
      */
     @Import(name="platform")
     private @Nullable Output<String> platform;
 
     /**
-     * @return The operating system type.
+     * @return The operating system type. Valid values: `all`.
      * 
      */
     public Optional<Output<String>> platform() {
@@ -46,14 +60,14 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Target object type.
+     * The target asset type. Supported values:
      * 
      */
     @Import(name="targetType")
     private @Nullable Output<String> targetType;
 
     /**
-     * @return Target object type.
+     * @return The target asset type. Supported values:
      * 
      */
     public Optional<Output<String>> targetType() {
@@ -87,7 +101,14 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param businessType The first ID of the resource
+         * @param businessType The business type of the asset selection. Supported values:
+         * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+         * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+         * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+         * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+         * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+         * 
+         * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
          * 
          * @return builder
          * 
@@ -98,7 +119,14 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param businessType The first ID of the resource
+         * @param businessType The business type of the asset selection. Supported values:
+         * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+         * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+         * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+         * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+         * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+         * 
+         * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
          * 
          * @return builder
          * 
@@ -108,7 +136,7 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param platform The operating system type.
+         * @param platform The operating system type. Valid values: `all`.
          * 
          * @return builder
          * 
@@ -119,7 +147,7 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param platform The operating system type.
+         * @param platform The operating system type. Valid values: `all`.
          * 
          * @return builder
          * 
@@ -129,7 +157,7 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param targetType Target object type.
+         * @param targetType The target asset type. Supported values:
          * 
          * @return builder
          * 
@@ -140,7 +168,7 @@ public final class AssetSelectionConfigState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param targetType Target object type.
+         * @param targetType The target asset type. Supported values:
          * 
          * @return builder
          * 

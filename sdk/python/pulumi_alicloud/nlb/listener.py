@@ -468,7 +468,7 @@ class _ListenerState:
                > **NOTE:**  This parameter is supported only by TCP listeners and listeners that use SSL over TCP.
         :param pulumi.Input['ListenerProxyProtocolConfigArgs'] proxy_protocol_config: The Proxy Protocol is used to carry the VpcId, PrivateLinkEpId, and PrivateLinkEpsId information to the backend server for configuration. See `proxy_protocol_config` below.
         :param pulumi.Input[_builtins.bool] proxy_protocol_enabled: Specifies whether to use the Proxy protocol to pass client IP addresses to backend servers. Valid values:
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
                You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
         :param pulumi.Input[_builtins.bool] sec_sensor_enabled: Specifies whether to enable fine-grained monitoring. Valid values:
         :param pulumi.Input[_builtins.str] security_policy_id: The security policy ID. System security policies and custom security policies are supported.
@@ -730,7 +730,7 @@ class _ListenerState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+        (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
         You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
         """
         return pulumi.get(self, "region_id")
@@ -1267,7 +1267,7 @@ class Listener(pulumi.CustomResource):
                > **NOTE:**  This parameter is supported only by TCP listeners and listeners that use SSL over TCP.
         :param pulumi.Input[Union['ListenerProxyProtocolConfigArgs', 'ListenerProxyProtocolConfigArgsDict', 'outputs.ListenerProxyProtocolConfig']] proxy_protocol_config: The Proxy Protocol is used to carry the VpcId, PrivateLinkEpId, and PrivateLinkEpsId information to the backend server for configuration. See `proxy_protocol_config` below.
         :param pulumi.Input[_builtins.bool] proxy_protocol_enabled: Specifies whether to use the Proxy protocol to pass client IP addresses to backend servers. Valid values:
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
                You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
         :param pulumi.Input[_builtins.bool] sec_sensor_enabled: Specifies whether to enable fine-grained monitoring. Valid values:
         :param pulumi.Input[_builtins.str] security_policy_id: The security policy ID. System security policies and custom security policies are supported.
@@ -1502,7 +1502,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+        (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
         You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
         """
         return pulumi.get(self, "region_id")

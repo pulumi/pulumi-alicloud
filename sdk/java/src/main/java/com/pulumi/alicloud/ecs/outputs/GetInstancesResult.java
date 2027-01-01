@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesResult {
     /**
-     * @return Availability zone the instance belongs to.
+     * @return (String) Availability zone the instance belongs to.
      * 
      */
     private @Nullable String availabilityZone;
@@ -30,19 +30,19 @@ public final class GetInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return Image ID the instance is using.
+     * @return (String) Image ID the instance is using.
      * 
      */
     private @Nullable String imageId;
     private @Nullable String instanceName;
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of instances names.
+     * @return (List) A list of instances names.
      * 
      */
     private List<String> names;
@@ -50,40 +50,40 @@ public final class GetInstancesResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The Ram role name.
+     * @return (String) The Ram role name.
      * 
      */
     private @Nullable String ramRoleName;
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return Instance current status.
+     * @return (String) Instance current status.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A map of tags assigned to the ECS instance.
+     * @return (Map) A map of tags assigned to the ECS instance.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return ID of the VPC the instance belongs to.
+     * @return (String) ID of the VPC the instance belongs to.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return ID of the vSwitch the instance belongs to.
+     * @return (String) ID of the vSwitch the instance belongs to.
      * 
      */
     private @Nullable String vswitchId;
 
     private GetInstancesResult() {}
     /**
-     * @return Availability zone the instance belongs to.
+     * @return (String) Availability zone the instance belongs to.
      * 
      */
     public Optional<String> availabilityZone() {
@@ -103,7 +103,7 @@ public final class GetInstancesResult {
         return this.ids;
     }
     /**
-     * @return Image ID the instance is using.
+     * @return (String) Image ID the instance is using.
      * 
      */
     public Optional<String> imageId() {
@@ -113,7 +113,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.instanceName);
     }
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -123,7 +123,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of instances names.
+     * @return (List) A list of instances names.
      * 
      */
     public List<String> names() {
@@ -139,28 +139,28 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The Ram role name.
+     * @return (String) The Ram role name.
      * 
      */
     public Optional<String> ramRoleName() {
         return Optional.ofNullable(this.ramRoleName);
     }
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Instance current status.
+     * @return (String) Instance current status.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the ECS instance.
+     * @return (Map) A map of tags assigned to the ECS instance.
      * 
      */
     public Map<String,String> tags() {
@@ -170,14 +170,14 @@ public final class GetInstancesResult {
         return this.totalCount;
     }
     /**
-     * @return ID of the VPC the instance belongs to.
+     * @return (String) ID of the VPC the instance belongs to.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return ID of the vSwitch the instance belongs to.
+     * @return (String) ID of the vSwitch the instance belongs to.
      * 
      */
     public Optional<String> vswitchId() {

@@ -64,7 +64,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Authorized direction
+     * Authorized direction. Valid values: `ingress`, `egress`.
      * Example value: ingress
      * 
      */
@@ -72,7 +72,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
     private @Nullable Output<String> direction;
 
     /**
-     * @return Authorized direction
+     * @return Authorized direction. Valid values: `ingress`, `egress`.
      * Example value: ingress
      * 
      */
@@ -81,7 +81,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * IP protocol
+     * IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
      * Example value: TCP
      * 
      */
@@ -89,7 +89,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
     private @Nullable Output<String> ipProtocol;
 
     /**
-     * @return IP protocol
+     * @return IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
      * Example value: TCP
      * 
      */
@@ -128,7 +128,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Authorization Policy
+     * Authorization Policy. Valid values: `Accept`, `Drop`.
      * Example value: Accept
      * 
      */
@@ -136,7 +136,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
     private @Nullable Output<String> policy;
 
     /**
-     * @return Authorization Policy
+     * @return Authorization Policy. Valid values: `Accept`, `Drop`.
      * Example value: Accept
      * 
      */
@@ -309,7 +309,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param direction Authorized direction
+         * @param direction Authorized direction. Valid values: `ingress`, `egress`.
          * Example value: ingress
          * 
          * @return builder
@@ -321,7 +321,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param direction Authorized direction
+         * @param direction Authorized direction. Valid values: `ingress`, `egress`.
          * Example value: ingress
          * 
          * @return builder
@@ -332,7 +332,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ipProtocol IP protocol
+         * @param ipProtocol IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
          * Example value: TCP
          * 
          * @return builder
@@ -344,7 +344,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ipProtocol IP protocol
+         * @param ipProtocol IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
          * Example value: TCP
          * 
          * @return builder
@@ -397,7 +397,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param policy Authorization Policy
+         * @param policy Authorization Policy. Valid values: `Accept`, `Drop`.
          * Example value: Accept
          * 
          * @return builder
@@ -409,7 +409,7 @@ public final class SecurityGroupPermissionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param policy Authorization Policy
+         * @param policy Authorization Policy. Valid values: `Accept`, `Drop`.
          * Example value: Accept
          * 
          * @return builder

@@ -14,34 +14,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the Ecs Invocations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.168.0+.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// Basic Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ids = AliCloud.Ecs.GetEcsInvocations.Invoke(new()
-        ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             "example-id",
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["ecsInvocationId1"] = ids.Apply(getEcsInvocationsResult =&gt; getEcsInvocationsResult.Invocations[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.168.0.
         /// </summary>
         public static Task<GetEcsInvocationsResult> InvokeAsync(GetEcsInvocationsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetEcsInvocationsResult>("alicloud:ecs/getEcsInvocations:getEcsInvocations", args ?? new GetEcsInvocationsArgs(), options.WithDefaults());
@@ -49,34 +22,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the Ecs Invocations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.168.0+.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// Basic Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ids = AliCloud.Ecs.GetEcsInvocations.Invoke(new()
-        ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             "example-id",
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["ecsInvocationId1"] = ids.Apply(getEcsInvocationsResult =&gt; getEcsInvocationsResult.Invocations[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.168.0.
         /// </summary>
         public static Output<GetEcsInvocationsResult> Invoke(GetEcsInvocationsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetEcsInvocationsResult>("alicloud:ecs/getEcsInvocations:getEcsInvocations", args ?? new GetEcsInvocationsInvokeArgs(), options.WithDefaults());
@@ -84,34 +30,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the Ecs Invocations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.168.0+.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// Basic Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ids = AliCloud.Ecs.GetEcsInvocations.Invoke(new()
-        ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             "example-id",
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["ecsInvocationId1"] = ids.Apply(getEcsInvocationsResult =&gt; getEcsInvocationsResult.Invocations[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.168.0.
         /// </summary>
         public static Output<GetEcsInvocationsResult> Invoke(GetEcsInvocationsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetEcsInvocationsResult>("alicloud:ecs/getEcsInvocations:getEcsInvocations", args ?? new GetEcsInvocationsInvokeArgs(), options.WithDefaults());
@@ -136,7 +55,7 @@ namespace Pulumi.AliCloud.Ecs
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of Invocation IDs.
+        /// A list of Invocation IDs. When `Ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `Ids`; `PageNumber` has no effect in this case.
         /// </summary>
         public List<string> Ids
         {
@@ -186,7 +105,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of Invocation IDs.
+        /// A list of Invocation IDs. When `Ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `Ids`; `PageNumber` has no effect in this case.
         /// </summary>
         public InputList<string> Ids
         {
@@ -222,6 +141,9 @@ namespace Pulumi.AliCloud.Ecs
     [OutputType]
     public sealed class GetEcsInvocationsResult
     {
+        /// <summary>
+        /// (String) The ID of the command.
+        /// </summary>
         public readonly string? CommandId;
         public readonly string? ContentEncoding;
         /// <summary>
@@ -229,7 +151,13 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of Ecs Invocations.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsInvocationsInvocationResult> Invocations;
+        /// <summary>
+        /// (String) The overall execution state of the command.
+        /// </summary>
         public readonly string? InvokeStatus;
         public readonly string? OutputFile;
         public readonly int? PageNumber;

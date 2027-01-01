@@ -14,39 +14,39 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetEnterpriseDatabasesDatabase struct {
-	// The name of the Database Directory.> PG Series databases will display the database name.
+	// (String) The name of the Database Directory.> PG Series databases will display the database name.
 	CatalogName string `pulumi:"catalogName"`
-	// The ID of the physical library.
+	// (String) The ID of the physical library.
 	DatabaseId string `pulumi:"databaseId"`
-	// Database type.
+	// (String) Database type.
 	DbType string `pulumi:"dbType"`
-	// The DBA user ID of the target database.
+	// (String) The DBA user ID of the target database.
 	DbaId string `pulumi:"dbaId"`
-	// The DBA nickname of the target Library.
+	// (String) The DBA nickname of the target Library.
 	DbaName string `pulumi:"dbaName"`
-	// Database encoding.
+	// (String) Database encoding.
 	Encoding string `pulumi:"encoding"`
-	// The environment type of the database.
+	// (String) The environment type of the database.
 	EnvType string `pulumi:"envType"`
-	// The database connection address.
+	// (String) The database connection address.
 	Host string `pulumi:"host"`
-	// The Database ID, same value as `databaseId`.
+	// (String) The Database ID, same value as `databaseId`.
 	Id string `pulumi:"id"`
 	// The instance ID of the target database.
 	InstanceId string `pulumi:"instanceId"`
-	// Library Owner User ID list.
+	// (List) Library Owner User ID list.
 	OwnerIdLists []string `pulumi:"ownerIdLists"`
-	// Library Owner nickname list.
+	// (List) Library Owner nickname list.
 	OwnerNameLists []string `pulumi:"ownerNameLists"`
-	// The connection port of the database.
+	// (Int) The connection port of the database.
 	Port int `pulumi:"port"`
-	// The name of the database.> PG Series databases will display schema names.
+	// (String) The name of the database.> PG Series databases will display schema names.
 	SchemaName string `pulumi:"schemaName"`
-	// Library search name.
+	// (String) Library search name.
 	SearchName string `pulumi:"searchName"`
-	// Database SID.> only Oracle Database Display.
+	// (String) Database SID.> only Oracle Database Display.
 	Sid string `pulumi:"sid"`
-	// Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+	// (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
 	State string `pulumi:"state"`
 }
 
@@ -62,39 +62,39 @@ type GetEnterpriseDatabasesDatabaseInput interface {
 }
 
 type GetEnterpriseDatabasesDatabaseArgs struct {
-	// The name of the Database Directory.> PG Series databases will display the database name.
+	// (String) The name of the Database Directory.> PG Series databases will display the database name.
 	CatalogName pulumi.StringInput `pulumi:"catalogName"`
-	// The ID of the physical library.
+	// (String) The ID of the physical library.
 	DatabaseId pulumi.StringInput `pulumi:"databaseId"`
-	// Database type.
+	// (String) Database type.
 	DbType pulumi.StringInput `pulumi:"dbType"`
-	// The DBA user ID of the target database.
+	// (String) The DBA user ID of the target database.
 	DbaId pulumi.StringInput `pulumi:"dbaId"`
-	// The DBA nickname of the target Library.
+	// (String) The DBA nickname of the target Library.
 	DbaName pulumi.StringInput `pulumi:"dbaName"`
-	// Database encoding.
+	// (String) Database encoding.
 	Encoding pulumi.StringInput `pulumi:"encoding"`
-	// The environment type of the database.
+	// (String) The environment type of the database.
 	EnvType pulumi.StringInput `pulumi:"envType"`
-	// The database connection address.
+	// (String) The database connection address.
 	Host pulumi.StringInput `pulumi:"host"`
-	// The Database ID, same value as `databaseId`.
+	// (String) The Database ID, same value as `databaseId`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The instance ID of the target database.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Library Owner User ID list.
+	// (List) Library Owner User ID list.
 	OwnerIdLists pulumi.StringArrayInput `pulumi:"ownerIdLists"`
-	// Library Owner nickname list.
+	// (List) Library Owner nickname list.
 	OwnerNameLists pulumi.StringArrayInput `pulumi:"ownerNameLists"`
-	// The connection port of the database.
+	// (Int) The connection port of the database.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The name of the database.> PG Series databases will display schema names.
+	// (String) The name of the database.> PG Series databases will display schema names.
 	SchemaName pulumi.StringInput `pulumi:"schemaName"`
-	// Library search name.
+	// (String) Library search name.
 	SearchName pulumi.StringInput `pulumi:"searchName"`
-	// Database SID.> only Oracle Database Display.
+	// (String) Database SID.> only Oracle Database Display.
 	Sid pulumi.StringInput `pulumi:"sid"`
-	// Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+	// (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
 	State pulumi.StringInput `pulumi:"state"`
 }
 
@@ -149,47 +149,47 @@ func (o GetEnterpriseDatabasesDatabaseOutput) ToGetEnterpriseDatabasesDatabaseOu
 	return o
 }
 
-// The name of the Database Directory.> PG Series databases will display the database name.
+// (String) The name of the Database Directory.> PG Series databases will display the database name.
 func (o GetEnterpriseDatabasesDatabaseOutput) CatalogName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.CatalogName }).(pulumi.StringOutput)
 }
 
-// The ID of the physical library.
+// (String) The ID of the physical library.
 func (o GetEnterpriseDatabasesDatabaseOutput) DatabaseId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.DatabaseId }).(pulumi.StringOutput)
 }
 
-// Database type.
+// (String) Database type.
 func (o GetEnterpriseDatabasesDatabaseOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.DbType }).(pulumi.StringOutput)
 }
 
-// The DBA user ID of the target database.
+// (String) The DBA user ID of the target database.
 func (o GetEnterpriseDatabasesDatabaseOutput) DbaId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.DbaId }).(pulumi.StringOutput)
 }
 
-// The DBA nickname of the target Library.
+// (String) The DBA nickname of the target Library.
 func (o GetEnterpriseDatabasesDatabaseOutput) DbaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.DbaName }).(pulumi.StringOutput)
 }
 
-// Database encoding.
+// (String) Database encoding.
 func (o GetEnterpriseDatabasesDatabaseOutput) Encoding() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.Encoding }).(pulumi.StringOutput)
 }
 
-// The environment type of the database.
+// (String) The environment type of the database.
 func (o GetEnterpriseDatabasesDatabaseOutput) EnvType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.EnvType }).(pulumi.StringOutput)
 }
 
-// The database connection address.
+// (String) The database connection address.
 func (o GetEnterpriseDatabasesDatabaseOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.Host }).(pulumi.StringOutput)
 }
 
-// The Database ID, same value as `databaseId`.
+// (String) The Database ID, same value as `databaseId`.
 func (o GetEnterpriseDatabasesDatabaseOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -199,37 +199,37 @@ func (o GetEnterpriseDatabasesDatabaseOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Library Owner User ID list.
+// (List) Library Owner User ID list.
 func (o GetEnterpriseDatabasesDatabaseOutput) OwnerIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) []string { return v.OwnerIdLists }).(pulumi.StringArrayOutput)
 }
 
-// Library Owner nickname list.
+// (List) Library Owner nickname list.
 func (o GetEnterpriseDatabasesDatabaseOutput) OwnerNameLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) []string { return v.OwnerNameLists }).(pulumi.StringArrayOutput)
 }
 
-// The connection port of the database.
+// (Int) The connection port of the database.
 func (o GetEnterpriseDatabasesDatabaseOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The name of the database.> PG Series databases will display schema names.
+// (String) The name of the database.> PG Series databases will display schema names.
 func (o GetEnterpriseDatabasesDatabaseOutput) SchemaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.SchemaName }).(pulumi.StringOutput)
 }
 
-// Library search name.
+// (String) Library search name.
 func (o GetEnterpriseDatabasesDatabaseOutput) SearchName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.SearchName }).(pulumi.StringOutput)
 }
 
-// Database SID.> only Oracle Database Display.
+// (String) Database SID.> only Oracle Database Display.
 func (o GetEnterpriseDatabasesDatabaseOutput) Sid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.Sid }).(pulumi.StringOutput)
 }
 
-// Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+// (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
 func (o GetEnterpriseDatabasesDatabaseOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesDatabase) string { return v.State }).(pulumi.StringOutput)
 }
@@ -255,51 +255,53 @@ func (o GetEnterpriseDatabasesDatabaseArrayOutput) Index(i pulumi.IntInput) GetE
 }
 
 type GetEnterpriseInstancesInstance struct {
-	// The name of the data link for the database instance.
+	// (String) The name of the data link for the database instance.
 	DataLinkName string `pulumi:"dataLinkName"`
-	// The logon password of the database instance.
+	// (String) The logon password of the database instance.
 	DatabasePassword string `pulumi:"databasePassword"`
-	// The logon username of the database instance.
+	// (String) The logon username of the database instance.
 	DatabaseUser string `pulumi:"databaseUser"`
-	// The ID of the database administrator (DBA) of the database instance.
+	// (String) The ID of the database administrator (DBA) of the database instance.
 	DbaId string `pulumi:"dbaId"`
-	// The nickname of the DBA.
+	// (String) The nickname of the DBA.
 	DbaNickName string `pulumi:"dbaNickName"`
-	// Indicates whether the online data description language (DDL) service was enabled for the database instance.
+	// (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
 	DdlOnline int `pulumi:"ddlOnline"`
-	// The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+	// (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
 	EcsInstanceId string `pulumi:"ecsInstanceId"`
-	// The region where the database instance resides.
+	// (String) The region where the database instance resides.
 	EcsRegion string `pulumi:"ecsRegion"`
 	// The type of the environment to which the database instance belongs.
 	EnvType string `pulumi:"envType"`
-	// The timeout period for exporting the database instance.
+	// (Int) The timeout period for exporting the database instance.
 	ExportTimeout int `pulumi:"exportTimeout"`
-	// The endpoint of the database instance.
+	// (String) The endpoint of the database instance.
 	Host string `pulumi:"host"`
-	Id   string `pulumi:"id"`
-	// The alias of the database instance.
+	// (String) The ID of the DMS Enterprise Instance.
+	Id string `pulumi:"id"`
+	// (String) The alias of the database instance.
 	InstanceAlias string `pulumi:"instanceAlias"`
-	// The ID of the database instance.
-	InstanceId   string `pulumi:"instanceId"`
+	// (String) The ID of the database instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the database instance.
 	InstanceName string `pulumi:"instanceName"`
 	// The source of the database instance.
 	InstanceSource string `pulumi:"instanceSource"`
-	// The ID of the database instance.
+	// The type of the database instance.
 	InstanceType string `pulumi:"instanceType"`
-	// The connection port of the database instance.
+	// (Int) The connection port of the database instance.
 	Port int `pulumi:"port"`
-	// The timeout period for querying the database instance.
+	// (Int) The timeout period for querying the database instance.
 	QueryTimeout int `pulumi:"queryTimeout"`
-	// The ID of the security rule for the database instance.
+	// (String) The ID of the security rule for the database instance.
 	SafeRuleId string `pulumi:"safeRuleId"`
-	// The system ID (SID) of the database instance.
+	// (String) The system ID (SID) of the database instance.
 	Sid string `pulumi:"sid"`
-	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
 	Status string `pulumi:"status"`
-	// Indicates whether cross-database query was enabled for the database instance.
+	// (Int) Indicates whether cross-database query was enabled for the database instance.
 	UseDsql int `pulumi:"useDsql"`
-	// The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+	// (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -315,51 +317,53 @@ type GetEnterpriseInstancesInstanceInput interface {
 }
 
 type GetEnterpriseInstancesInstanceArgs struct {
-	// The name of the data link for the database instance.
+	// (String) The name of the data link for the database instance.
 	DataLinkName pulumi.StringInput `pulumi:"dataLinkName"`
-	// The logon password of the database instance.
+	// (String) The logon password of the database instance.
 	DatabasePassword pulumi.StringInput `pulumi:"databasePassword"`
-	// The logon username of the database instance.
+	// (String) The logon username of the database instance.
 	DatabaseUser pulumi.StringInput `pulumi:"databaseUser"`
-	// The ID of the database administrator (DBA) of the database instance.
+	// (String) The ID of the database administrator (DBA) of the database instance.
 	DbaId pulumi.StringInput `pulumi:"dbaId"`
-	// The nickname of the DBA.
+	// (String) The nickname of the DBA.
 	DbaNickName pulumi.StringInput `pulumi:"dbaNickName"`
-	// Indicates whether the online data description language (DDL) service was enabled for the database instance.
+	// (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
 	DdlOnline pulumi.IntInput `pulumi:"ddlOnline"`
-	// The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+	// (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
 	EcsInstanceId pulumi.StringInput `pulumi:"ecsInstanceId"`
-	// The region where the database instance resides.
+	// (String) The region where the database instance resides.
 	EcsRegion pulumi.StringInput `pulumi:"ecsRegion"`
 	// The type of the environment to which the database instance belongs.
 	EnvType pulumi.StringInput `pulumi:"envType"`
-	// The timeout period for exporting the database instance.
+	// (Int) The timeout period for exporting the database instance.
 	ExportTimeout pulumi.IntInput `pulumi:"exportTimeout"`
-	// The endpoint of the database instance.
+	// (String) The endpoint of the database instance.
 	Host pulumi.StringInput `pulumi:"host"`
-	Id   pulumi.StringInput `pulumi:"id"`
-	// The alias of the database instance.
+	// (String) The ID of the DMS Enterprise Instance.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The alias of the database instance.
 	InstanceAlias pulumi.StringInput `pulumi:"instanceAlias"`
-	// The ID of the database instance.
-	InstanceId   pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The ID of the database instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the database instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
 	// The source of the database instance.
 	InstanceSource pulumi.StringInput `pulumi:"instanceSource"`
-	// The ID of the database instance.
+	// The type of the database instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The connection port of the database instance.
+	// (Int) The connection port of the database instance.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The timeout period for querying the database instance.
+	// (Int) The timeout period for querying the database instance.
 	QueryTimeout pulumi.IntInput `pulumi:"queryTimeout"`
-	// The ID of the security rule for the database instance.
+	// (String) The ID of the security rule for the database instance.
 	SafeRuleId pulumi.StringInput `pulumi:"safeRuleId"`
-	// The system ID (SID) of the database instance.
+	// (String) The system ID (SID) of the database instance.
 	Sid pulumi.StringInput `pulumi:"sid"`
-	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Indicates whether cross-database query was enabled for the database instance.
+	// (Int) Indicates whether cross-database query was enabled for the database instance.
 	UseDsql pulumi.IntInput `pulumi:"useDsql"`
-	// The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+	// (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -414,42 +418,42 @@ func (o GetEnterpriseInstancesInstanceOutput) ToGetEnterpriseInstancesInstanceOu
 	return o
 }
 
-// The name of the data link for the database instance.
+// (String) The name of the data link for the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) DataLinkName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.DataLinkName }).(pulumi.StringOutput)
 }
 
-// The logon password of the database instance.
+// (String) The logon password of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) DatabasePassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.DatabasePassword }).(pulumi.StringOutput)
 }
 
-// The logon username of the database instance.
+// (String) The logon username of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) DatabaseUser() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.DatabaseUser }).(pulumi.StringOutput)
 }
 
-// The ID of the database administrator (DBA) of the database instance.
+// (String) The ID of the database administrator (DBA) of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) DbaId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.DbaId }).(pulumi.StringOutput)
 }
 
-// The nickname of the DBA.
+// (String) The nickname of the DBA.
 func (o GetEnterpriseInstancesInstanceOutput) DbaNickName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.DbaNickName }).(pulumi.StringOutput)
 }
 
-// Indicates whether the online data description language (DDL) service was enabled for the database instance.
+// (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) DdlOnline() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) int { return v.DdlOnline }).(pulumi.IntOutput)
 }
 
-// The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+// (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
 func (o GetEnterpriseInstancesInstanceOutput) EcsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.EcsInstanceId }).(pulumi.StringOutput)
 }
 
-// The region where the database instance resides.
+// (String) The region where the database instance resides.
 func (o GetEnterpriseInstancesInstanceOutput) EcsRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.EcsRegion }).(pulumi.StringOutput)
 }
@@ -459,30 +463,32 @@ func (o GetEnterpriseInstancesInstanceOutput) EnvType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.EnvType }).(pulumi.StringOutput)
 }
 
-// The timeout period for exporting the database instance.
+// (Int) The timeout period for exporting the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) ExportTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) int { return v.ExportTimeout }).(pulumi.IntOutput)
 }
 
-// The endpoint of the database instance.
+// (String) The endpoint of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.Host }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the DMS Enterprise Instance.
 func (o GetEnterpriseInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The alias of the database instance.
+// (String) The alias of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) InstanceAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.InstanceAlias }).(pulumi.StringOutput)
 }
 
-// The ID of the database instance.
+// (String) The ID of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The name of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -492,42 +498,42 @@ func (o GetEnterpriseInstancesInstanceOutput) InstanceSource() pulumi.StringOutp
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.InstanceSource }).(pulumi.StringOutput)
 }
 
-// The ID of the database instance.
+// The type of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The connection port of the database instance.
+// (Int) The connection port of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The timeout period for querying the database instance.
+// (Int) The timeout period for querying the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) QueryTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) int { return v.QueryTimeout }).(pulumi.IntOutput)
 }
 
-// The ID of the security rule for the database instance.
+// (String) The ID of the security rule for the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) SafeRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.SafeRuleId }).(pulumi.StringOutput)
 }
 
-// The system ID (SID) of the database instance.
+// (String) The system ID (SID) of the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) Sid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.Sid }).(pulumi.StringOutput)
 }
 
-// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
 func (o GetEnterpriseInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Indicates whether cross-database query was enabled for the database instance.
+// (Int) Indicates whether cross-database query was enabled for the database instance.
 func (o GetEnterpriseInstancesInstanceOutput) UseDsql() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) int { return v.UseDsql }).(pulumi.IntOutput)
 }
 
-// The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+// (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
 func (o GetEnterpriseInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -553,27 +559,27 @@ func (o GetEnterpriseInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetE
 }
 
 type GetEnterpriseLogicDatabasesDatabase struct {
-	// Logical Library alias.
+	// (String) Logical Library alias.
 	Alias string `pulumi:"alias"`
-	// Sub-Database ID.
+	// (List) Sub-Database ID.
 	DatabaseIds []string `pulumi:"databaseIds"`
-	// Database type.
+	// (String) Database type.
 	DbType string `pulumi:"dbType"`
-	// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+	// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 	EnvType string `pulumi:"envType"`
-	// Logic Database ID.
+	// (String) Logic Database ID.
 	Id string `pulumi:"id"`
-	// Whether it is a logical Library, the return value is true.
+	// (Bool) Whether it is a logical Library, the return value is true.
 	Logic bool `pulumi:"logic"`
-	// The ID of the logical Library.
+	// (String) The ID of the logical Library.
 	LogicDatabaseId string `pulumi:"logicDatabaseId"`
-	// The user ID list of the logical library Owner.
+	// (List) The user ID list of the logical library Owner.
 	OwnerIdLists []string `pulumi:"ownerIdLists"`
-	// The nickname list of the logical library Owner.
+	// (List) The nickname list of the logical library Owner.
 	OwnerNameLists []string `pulumi:"ownerNameLists"`
-	// Logical Library name.
+	// (String) Logical Library name.
 	SchemaName string `pulumi:"schemaName"`
-	// Logical library search name.
+	// (String) Logical library search name.
 	SearchName string `pulumi:"searchName"`
 }
 
@@ -589,27 +595,27 @@ type GetEnterpriseLogicDatabasesDatabaseInput interface {
 }
 
 type GetEnterpriseLogicDatabasesDatabaseArgs struct {
-	// Logical Library alias.
+	// (String) Logical Library alias.
 	Alias pulumi.StringInput `pulumi:"alias"`
-	// Sub-Database ID.
+	// (List) Sub-Database ID.
 	DatabaseIds pulumi.StringArrayInput `pulumi:"databaseIds"`
-	// Database type.
+	// (String) Database type.
 	DbType pulumi.StringInput `pulumi:"dbType"`
-	// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+	// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 	EnvType pulumi.StringInput `pulumi:"envType"`
-	// Logic Database ID.
+	// (String) Logic Database ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether it is a logical Library, the return value is true.
+	// (Bool) Whether it is a logical Library, the return value is true.
 	Logic pulumi.BoolInput `pulumi:"logic"`
-	// The ID of the logical Library.
+	// (String) The ID of the logical Library.
 	LogicDatabaseId pulumi.StringInput `pulumi:"logicDatabaseId"`
-	// The user ID list of the logical library Owner.
+	// (List) The user ID list of the logical library Owner.
 	OwnerIdLists pulumi.StringArrayInput `pulumi:"ownerIdLists"`
-	// The nickname list of the logical library Owner.
+	// (List) The nickname list of the logical library Owner.
 	OwnerNameLists pulumi.StringArrayInput `pulumi:"ownerNameLists"`
-	// Logical Library name.
+	// (String) Logical Library name.
 	SchemaName pulumi.StringInput `pulumi:"schemaName"`
-	// Logical library search name.
+	// (String) Logical library search name.
 	SearchName pulumi.StringInput `pulumi:"searchName"`
 }
 
@@ -664,57 +670,57 @@ func (o GetEnterpriseLogicDatabasesDatabaseOutput) ToGetEnterpriseLogicDatabases
 	return o
 }
 
-// Logical Library alias.
+// (String) Logical Library alias.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.Alias }).(pulumi.StringOutput)
 }
 
-// Sub-Database ID.
+// (List) Sub-Database ID.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) DatabaseIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) []string { return v.DatabaseIds }).(pulumi.StringArrayOutput)
 }
 
-// Database type.
+// (String) Database type.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.DbType }).(pulumi.StringOutput)
 }
 
-// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) EnvType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.EnvType }).(pulumi.StringOutput)
 }
 
-// Logic Database ID.
+// (String) Logic Database ID.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether it is a logical Library, the return value is true.
+// (Bool) Whether it is a logical Library, the return value is true.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) Logic() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) bool { return v.Logic }).(pulumi.BoolOutput)
 }
 
-// The ID of the logical Library.
+// (String) The ID of the logical Library.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) LogicDatabaseId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.LogicDatabaseId }).(pulumi.StringOutput)
 }
 
-// The user ID list of the logical library Owner.
+// (List) The user ID list of the logical library Owner.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) OwnerIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) []string { return v.OwnerIdLists }).(pulumi.StringArrayOutput)
 }
 
-// The nickname list of the logical library Owner.
+// (List) The nickname list of the logical library Owner.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) OwnerNameLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) []string { return v.OwnerNameLists }).(pulumi.StringArrayOutput)
 }
 
-// Logical Library name.
+// (String) Logical Library name.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) SchemaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.SchemaName }).(pulumi.StringOutput)
 }
 
-// Logical library search name.
+// (String) Logical library search name.
 func (o GetEnterpriseLogicDatabasesDatabaseOutput) SearchName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesDatabase) string { return v.SearchName }).(pulumi.StringOutput)
 }
@@ -740,29 +746,29 @@ func (o GetEnterpriseLogicDatabasesDatabaseArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetEnterpriseProxiesProxy struct {
-	// The ID of the user who enabled the secure access proxy feature.
+	// (String) The ID of the user who enabled the secure access proxy feature.
 	CreatorId string `pulumi:"creatorId"`
-	// The nickname of the user who enabled the secure access proxy feature.
+	// (String) The nickname of the user who enabled the secure access proxy feature.
 	CreatorName string `pulumi:"creatorName"`
-	// The port that was used by HTTPS clients to connect to the database instance.
+	// (Int) The port that was used by HTTPS clients to connect to the database instance.
 	HttpsPort int `pulumi:"httpsPort"`
-	// The ID of the Proxy.
+	// (String) The ID of the Proxy.
 	Id string `pulumi:"id"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Indicates whether the internal endpoint is enabled. Default value: true.
+	// (Bool) Indicates whether the internal endpoint is enabled. Default value: `true`.
 	PrivateEnable bool `pulumi:"privateEnable"`
-	// The internal endpoint.
+	// (String) The internal endpoint.
 	PrivateHost string `pulumi:"privateHost"`
-	// Database protocol connection port number.
+	// (Int) Database protocol connection port number.
 	ProtocolPort int `pulumi:"protocolPort"`
-	// Database protocol type, for example, MYSQL.
+	// (String) Database protocol type, for example, MYSQL.
 	ProtocolType string `pulumi:"protocolType"`
-	// The ID of the secure access proxy.
+	// (String) The ID of the secure access proxy.
 	ProxyId string `pulumi:"proxyId"`
-	// Indicates whether the public endpoint is enabled.
+	// (Bool) Indicates whether the public endpoint is enabled.
 	PublicEnable bool `pulumi:"publicEnable"`
-	// The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled. **Note:** When the public network address is in the **true** state, the returned public network address is a valid address with DNS resolution capability. When the public address is in the **false** state, the returned Public address is an invalid address without DNS resolution.
+	// (String) The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled.
 	PublicHost string `pulumi:"publicHost"`
 }
 
@@ -778,29 +784,29 @@ type GetEnterpriseProxiesProxyInput interface {
 }
 
 type GetEnterpriseProxiesProxyArgs struct {
-	// The ID of the user who enabled the secure access proxy feature.
+	// (String) The ID of the user who enabled the secure access proxy feature.
 	CreatorId pulumi.StringInput `pulumi:"creatorId"`
-	// The nickname of the user who enabled the secure access proxy feature.
+	// (String) The nickname of the user who enabled the secure access proxy feature.
 	CreatorName pulumi.StringInput `pulumi:"creatorName"`
-	// The port that was used by HTTPS clients to connect to the database instance.
+	// (Int) The port that was used by HTTPS clients to connect to the database instance.
 	HttpsPort pulumi.IntInput `pulumi:"httpsPort"`
-	// The ID of the Proxy.
+	// (String) The ID of the Proxy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Indicates whether the internal endpoint is enabled. Default value: true.
+	// (Bool) Indicates whether the internal endpoint is enabled. Default value: `true`.
 	PrivateEnable pulumi.BoolInput `pulumi:"privateEnable"`
-	// The internal endpoint.
+	// (String) The internal endpoint.
 	PrivateHost pulumi.StringInput `pulumi:"privateHost"`
-	// Database protocol connection port number.
+	// (Int) Database protocol connection port number.
 	ProtocolPort pulumi.IntInput `pulumi:"protocolPort"`
-	// Database protocol type, for example, MYSQL.
+	// (String) Database protocol type, for example, MYSQL.
 	ProtocolType pulumi.StringInput `pulumi:"protocolType"`
-	// The ID of the secure access proxy.
+	// (String) The ID of the secure access proxy.
 	ProxyId pulumi.StringInput `pulumi:"proxyId"`
-	// Indicates whether the public endpoint is enabled.
+	// (Bool) Indicates whether the public endpoint is enabled.
 	PublicEnable pulumi.BoolInput `pulumi:"publicEnable"`
-	// The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled. **Note:** When the public network address is in the **true** state, the returned public network address is a valid address with DNS resolution capability. When the public address is in the **false** state, the returned Public address is an invalid address without DNS resolution.
+	// (String) The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled.
 	PublicHost pulumi.StringInput `pulumi:"publicHost"`
 }
 
@@ -855,62 +861,62 @@ func (o GetEnterpriseProxiesProxyOutput) ToGetEnterpriseProxiesProxyOutputWithCo
 	return o
 }
 
-// The ID of the user who enabled the secure access proxy feature.
+// (String) The ID of the user who enabled the secure access proxy feature.
 func (o GetEnterpriseProxiesProxyOutput) CreatorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.CreatorId }).(pulumi.StringOutput)
 }
 
-// The nickname of the user who enabled the secure access proxy feature.
+// (String) The nickname of the user who enabled the secure access proxy feature.
 func (o GetEnterpriseProxiesProxyOutput) CreatorName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.CreatorName }).(pulumi.StringOutput)
 }
 
-// The port that was used by HTTPS clients to connect to the database instance.
+// (Int) The port that was used by HTTPS clients to connect to the database instance.
 func (o GetEnterpriseProxiesProxyOutput) HttpsPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) int { return v.HttpsPort }).(pulumi.IntOutput)
 }
 
-// The ID of the Proxy.
+// (String) The ID of the Proxy.
 func (o GetEnterpriseProxiesProxyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the database instance.
+// (String) The ID of the database instance.
 func (o GetEnterpriseProxiesProxyOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the internal endpoint is enabled. Default value: true.
+// (Bool) Indicates whether the internal endpoint is enabled. Default value: `true`.
 func (o GetEnterpriseProxiesProxyOutput) PrivateEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) bool { return v.PrivateEnable }).(pulumi.BoolOutput)
 }
 
-// The internal endpoint.
+// (String) The internal endpoint.
 func (o GetEnterpriseProxiesProxyOutput) PrivateHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.PrivateHost }).(pulumi.StringOutput)
 }
 
-// Database protocol connection port number.
+// (Int) Database protocol connection port number.
 func (o GetEnterpriseProxiesProxyOutput) ProtocolPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) int { return v.ProtocolPort }).(pulumi.IntOutput)
 }
 
-// Database protocol type, for example, MYSQL.
+// (String) Database protocol type, for example, MYSQL.
 func (o GetEnterpriseProxiesProxyOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.ProtocolType }).(pulumi.StringOutput)
 }
 
-// The ID of the secure access proxy.
+// (String) The ID of the secure access proxy.
 func (o GetEnterpriseProxiesProxyOutput) ProxyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.ProxyId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the public endpoint is enabled.
+// (Bool) Indicates whether the public endpoint is enabled.
 func (o GetEnterpriseProxiesProxyOutput) PublicEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) bool { return v.PublicEnable }).(pulumi.BoolOutput)
 }
 
-// The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled. **Note:** When the public network address is in the **true** state, the returned public network address is a valid address with DNS resolution capability. When the public address is in the **false** state, the returned Public address is an invalid address without DNS resolution.
+// (String) The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled.
 func (o GetEnterpriseProxiesProxyOutput) PublicHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesProxy) string { return v.PublicHost }).(pulumi.StringOutput)
 }
@@ -936,28 +942,29 @@ func (o GetEnterpriseProxiesProxyArrayOutput) Index(i pulumi.IntInput) GetEnterp
 }
 
 type GetEnterpriseProxyAccessesAccess struct {
-	// The authorized account of the security agent.
-	AccessId     string `pulumi:"accessId"`
+	// (String) The authorized account of the security agent.
+	AccessId string `pulumi:"accessId"`
+	// (Sensitive, String) The secret of the database access account.
 	AccessSecret string `pulumi:"accessSecret"`
-	// The authorization time of the security access agent permission.
+	// (String) The authorization time of the security access agent permission.
 	CreateTime string `pulumi:"createTime"`
-	// Security Protection authorization ID.
+	// (String) Security Protection authorization ID.
 	Id string `pulumi:"id"`
-	// Database account.
+	// (String) Database account.
 	IndepAccount string `pulumi:"indepAccount"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+	// (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 	OriginInfo string `pulumi:"originInfo"`
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId string `pulumi:"proxyAccessId"`
 	// The ID of the security agent.
 	ProxyId string `pulumi:"proxyId"`
-	// The user ID.
+	// (String) The user ID.
 	UserId string `pulumi:"userId"`
-	// User nickname.
+	// (String) User nickname.
 	UserName string `pulumi:"userName"`
-	// User UID.
+	// (String) User UID.
 	UserUid string `pulumi:"userUid"`
 }
 
@@ -973,28 +980,29 @@ type GetEnterpriseProxyAccessesAccessInput interface {
 }
 
 type GetEnterpriseProxyAccessesAccessArgs struct {
-	// The authorized account of the security agent.
-	AccessId     pulumi.StringInput `pulumi:"accessId"`
+	// (String) The authorized account of the security agent.
+	AccessId pulumi.StringInput `pulumi:"accessId"`
+	// (Sensitive, String) The secret of the database access account.
 	AccessSecret pulumi.StringInput `pulumi:"accessSecret"`
-	// The authorization time of the security access agent permission.
+	// (String) The authorization time of the security access agent permission.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Security Protection authorization ID.
+	// (String) Security Protection authorization ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Database account.
+	// (String) Database account.
 	IndepAccount pulumi.StringInput `pulumi:"indepAccount"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+	// (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 	OriginInfo pulumi.StringInput `pulumi:"originInfo"`
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId pulumi.StringInput `pulumi:"proxyAccessId"`
 	// The ID of the security agent.
 	ProxyId pulumi.StringInput `pulumi:"proxyId"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// User nickname.
+	// (String) User nickname.
 	UserName pulumi.StringInput `pulumi:"userName"`
-	// User UID.
+	// (String) User UID.
 	UserUid pulumi.StringInput `pulumi:"userUid"`
 }
 
@@ -1049,41 +1057,42 @@ func (o GetEnterpriseProxyAccessesAccessOutput) ToGetEnterpriseProxyAccessesAcce
 	return o
 }
 
-// The authorized account of the security agent.
+// (String) The authorized account of the security agent.
 func (o GetEnterpriseProxyAccessesAccessOutput) AccessId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.AccessId }).(pulumi.StringOutput)
 }
 
+// (Sensitive, String) The secret of the database access account.
 func (o GetEnterpriseProxyAccessesAccessOutput) AccessSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.AccessSecret }).(pulumi.StringOutput)
 }
 
-// The authorization time of the security access agent permission.
+// (String) The authorization time of the security access agent permission.
 func (o GetEnterpriseProxyAccessesAccessOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Security Protection authorization ID.
+// (String) Security Protection authorization ID.
 func (o GetEnterpriseProxyAccessesAccessOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Database account.
+// (String) Database account.
 func (o GetEnterpriseProxyAccessesAccessOutput) IndepAccount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.IndepAccount }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetEnterpriseProxyAccessesAccessOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+// (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 func (o GetEnterpriseProxyAccessesAccessOutput) OriginInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.OriginInfo }).(pulumi.StringOutput)
 }
 
-// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+// (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 func (o GetEnterpriseProxyAccessesAccessOutput) ProxyAccessId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.ProxyAccessId }).(pulumi.StringOutput)
 }
@@ -1093,17 +1102,17 @@ func (o GetEnterpriseProxyAccessesAccessOutput) ProxyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.ProxyId }).(pulumi.StringOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o GetEnterpriseProxyAccessesAccessOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// User nickname.
+// (String) User nickname.
 func (o GetEnterpriseProxyAccessesAccessOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.UserName }).(pulumi.StringOutput)
 }
 
-// User UID.
+// (String) User UID.
 func (o GetEnterpriseProxyAccessesAccessOutput) UserUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesAccess) string { return v.UserUid }).(pulumi.StringOutput)
 }
@@ -1129,24 +1138,25 @@ func (o GetEnterpriseProxyAccessesAccessArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetEnterpriseUsersUser struct {
-	// The Alibaba Cloud unique ID (UID) of the user.
+	// (String) The Alibaba Cloud unique ID (UID) of the user.
 	Id string `pulumi:"id"`
-	// The DingTalk number or mobile number of the user.
+	// (String) The DingTalk number or mobile number of the user.
 	Mobile string `pulumi:"mobile"`
-	// The nickname of the user.
+	// (String) The nickname of the user.
 	NickName string `pulumi:"nickName"`
-	// The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+	// (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
 	ParentUid int `pulumi:"parentUid"`
-	// The list ids of the role that the user plays.
+	// (List) The list ids of the role that the user plays.
 	RoleIds []int `pulumi:"roleIds"`
-	// The list names of the role that he user plays.
+	// (List) The list names of the role that he user plays.
 	RoleNames []string `pulumi:"roleNames"`
-	// The status of the user.
+	// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
 	Status string `pulumi:"status"`
-	Uid    string `pulumi:"uid"`
-	// The ID of the user.
+	// (String) The UID of the user.
+	Uid string `pulumi:"uid"`
+	// (String) The ID of the user.
 	UserId string `pulumi:"userId"`
-	// The nickname of the user.
+	// (String) The nickname of the user.
 	UserName string `pulumi:"userName"`
 }
 
@@ -1162,24 +1172,25 @@ type GetEnterpriseUsersUserInput interface {
 }
 
 type GetEnterpriseUsersUserArgs struct {
-	// The Alibaba Cloud unique ID (UID) of the user.
+	// (String) The Alibaba Cloud unique ID (UID) of the user.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The DingTalk number or mobile number of the user.
+	// (String) The DingTalk number or mobile number of the user.
 	Mobile pulumi.StringInput `pulumi:"mobile"`
-	// The nickname of the user.
+	// (String) The nickname of the user.
 	NickName pulumi.StringInput `pulumi:"nickName"`
-	// The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+	// (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
 	ParentUid pulumi.IntInput `pulumi:"parentUid"`
-	// The list ids of the role that the user plays.
+	// (List) The list ids of the role that the user plays.
 	RoleIds pulumi.IntArrayInput `pulumi:"roleIds"`
-	// The list names of the role that he user plays.
+	// (List) The list names of the role that he user plays.
 	RoleNames pulumi.StringArrayInput `pulumi:"roleNames"`
-	// The status of the user.
+	// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
 	Status pulumi.StringInput `pulumi:"status"`
-	Uid    pulumi.StringInput `pulumi:"uid"`
-	// The ID of the user.
+	// (String) The UID of the user.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// (String) The ID of the user.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// The nickname of the user.
+	// (String) The nickname of the user.
 	UserName pulumi.StringInput `pulumi:"userName"`
 }
 
@@ -1234,51 +1245,52 @@ func (o GetEnterpriseUsersUserOutput) ToGetEnterpriseUsersUserOutputWithContext(
 	return o
 }
 
-// The Alibaba Cloud unique ID (UID) of the user.
+// (String) The Alibaba Cloud unique ID (UID) of the user.
 func (o GetEnterpriseUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The DingTalk number or mobile number of the user.
+// (String) The DingTalk number or mobile number of the user.
 func (o GetEnterpriseUsersUserOutput) Mobile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.Mobile }).(pulumi.StringOutput)
 }
 
-// The nickname of the user.
+// (String) The nickname of the user.
 func (o GetEnterpriseUsersUserOutput) NickName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.NickName }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+// (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
 func (o GetEnterpriseUsersUserOutput) ParentUid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) int { return v.ParentUid }).(pulumi.IntOutput)
 }
 
-// The list ids of the role that the user plays.
+// (List) The list ids of the role that the user plays.
 func (o GetEnterpriseUsersUserOutput) RoleIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) []int { return v.RoleIds }).(pulumi.IntArrayOutput)
 }
 
-// The list names of the role that he user plays.
+// (List) The list names of the role that he user plays.
 func (o GetEnterpriseUsersUserOutput) RoleNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) []string { return v.RoleNames }).(pulumi.StringArrayOutput)
 }
 
-// The status of the user.
+// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
 func (o GetEnterpriseUsersUserOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (String) The UID of the user.
 func (o GetEnterpriseUsersUserOutput) Uid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.Uid }).(pulumi.StringOutput)
 }
 
-// The ID of the user.
+// (String) The ID of the user.
 func (o GetEnterpriseUsersUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// The nickname of the user.
+// (String) The nickname of the user.
 func (o GetEnterpriseUsersUserOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersUser) string { return v.UserName }).(pulumi.StringOutput)
 }
@@ -1304,13 +1316,13 @@ func (o GetEnterpriseUsersUserArrayOutput) Index(i pulumi.IntInput) GetEnterpris
 }
 
 type GetUserTenantsTenant struct {
-	// The user tenant id.
+	// (String) The user tenant id.
 	Id string `pulumi:"id"`
-	// The status of the user tenant.
+	// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
 	Status string `pulumi:"status"`
-	// The name of the user tenant.
+	// (String) The name of the user tenant.
 	TenantName string `pulumi:"tenantName"`
-	// The user tenant id. Same as id.
+	// (String) The user tenant id. Same as id.
 	Tid string `pulumi:"tid"`
 }
 
@@ -1326,13 +1338,13 @@ type GetUserTenantsTenantInput interface {
 }
 
 type GetUserTenantsTenantArgs struct {
-	// The user tenant id.
+	// (String) The user tenant id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the user tenant.
+	// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The name of the user tenant.
+	// (String) The name of the user tenant.
 	TenantName pulumi.StringInput `pulumi:"tenantName"`
-	// The user tenant id. Same as id.
+	// (String) The user tenant id. Same as id.
 	Tid pulumi.StringInput `pulumi:"tid"`
 }
 
@@ -1387,22 +1399,22 @@ func (o GetUserTenantsTenantOutput) ToGetUserTenantsTenantOutputWithContext(ctx 
 	return o
 }
 
-// The user tenant id.
+// (String) The user tenant id.
 func (o GetUserTenantsTenantOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserTenantsTenant) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the user tenant.
+// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
 func (o GetUserTenantsTenantOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserTenantsTenant) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of the user tenant.
+// (String) The name of the user tenant.
 func (o GetUserTenantsTenantOutput) TenantName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserTenantsTenant) string { return v.TenantName }).(pulumi.StringOutput)
 }
 
-// The user tenant id. Same as id.
+// (String) The user tenant id. Same as id.
 func (o GetUserTenantsTenantOutput) Tid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserTenantsTenant) string { return v.Tid }).(pulumi.StringOutput)
 }

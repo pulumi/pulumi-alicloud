@@ -153,13 +153,15 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         /// <summary>
-        /// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `CidrBlock` is required.
+        /// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `CidrBlock` is required.
         /// </summary>
         [Output("cidrBlock")]
         public Output<string> CidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the VSwitch.
+        /// (String) The creation time of the VSwitch.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -177,7 +179,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool> EnableIpv6 { get; private set; } = null!;
 
         /// <summary>
-        /// The IPv6 CIDR block of the VSwitch.
+        /// (String) The IPv6 CIDR block of the VSwitch.
         /// </summary>
         [Output("ipv6CidrBlock")]
         public Output<string> Ipv6CidrBlock { get; private set; } = null!;
@@ -205,7 +207,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -217,7 +219,9 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `VpcId` is required.
+        /// The VPC ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `VpcId` is required.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -237,7 +241,9 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> VswitchName { get; private set; } = null!;
 
         /// <summary>
-        /// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        /// The AZ for the VSwitch.
+        /// 
+        /// &gt; **NOTE:** Required for a VPC VSwitch.
         /// </summary>
         [Output("zoneId")]
         public Output<string> ZoneId { get; private set; } = null!;
@@ -296,7 +302,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
-        /// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `CidrBlock` is required.
+        /// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `CidrBlock` is required.
         /// </summary>
         [Input("cidrBlock")]
         public Input<string>? CidrBlock { get; set; }
@@ -348,7 +356,9 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `VpcId` is required.
+        /// The VPC ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `VpcId` is required.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -368,7 +378,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? VswitchName { get; set; }
 
         /// <summary>
-        /// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        /// The AZ for the VSwitch.
+        /// 
+        /// &gt; **NOTE:** Required for a VPC VSwitch.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }
@@ -389,13 +401,15 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
-        /// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `CidrBlock` is required.
+        /// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `CidrBlock` is required.
         /// </summary>
         [Input("cidrBlock")]
         public Input<string>? CidrBlock { get; set; }
 
         /// <summary>
-        /// The creation time of the VSwitch.
+        /// (String) The creation time of the VSwitch.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -413,7 +427,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? EnableIpv6 { get; set; }
 
         /// <summary>
-        /// The IPv6 CIDR block of the VSwitch.
+        /// (String) The IPv6 CIDR block of the VSwitch.
         /// </summary>
         [Input("ipv6CidrBlock")]
         public Input<string>? Ipv6CidrBlock { get; set; }
@@ -441,7 +455,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -459,7 +473,9 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `VpcId` is required.
+        /// The VPC ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, if you do not set `IsDefault`, or set `IsDefault` to `False`, `VpcId` is required.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -479,7 +495,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? VswitchName { get; set; }
 
         /// <summary>
-        /// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        /// The AZ for the VSwitch.
+        /// 
+        /// &gt; **NOTE:** Required for a VPC VSwitch.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

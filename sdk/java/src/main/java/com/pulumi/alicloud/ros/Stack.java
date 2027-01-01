@@ -53,20 +53,20 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) }{{@code
  *         var example = new Stack("example", StackArgs.builder()
- *             .stackName("tf-testaccstack")
+ *             .stackName("tfaccstack")
  *             .templateBody("""
  *     }{{@code
- *     }&#92;{@code t}&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
+ *       }&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
  *     }}{@code
  *             """)
  *             .stackPolicyBody("""
  *     }{{@code
- *     }&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [}{{@code
- *     }&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": }&#92;{@code "Update:Delete}&#92;{@code ",
- *     }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": }&#92;{@code "*}&#92;{@code ",
- *     }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- *     }&#92;{@code t}&#92;{@code t}&#92;{@code "Principal}&#92;{@code ": }&#92;{@code "*}&#92;{@code "
- *     }&#92;{@code t}}{@code ]
+ *       }&#92;{@code "Statement}&#92;{@code ": [}{{@code
+ *         }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "Update:Delete}&#92;{@code ",
+ *         }&#92;{@code "Resource}&#92;{@code ": }&#92;{@code "*}&#92;{@code ",
+ *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *         }&#92;{@code "Principal}&#92;{@code ": }&#92;{@code "*}&#92;{@code "
+ *       }}{@code ]
  *     }}{@code
  *             """)
  *             .build());
@@ -90,14 +90,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ros/stack:Stack")
 public class Stack extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies whether to delete the stack after it is created.
+     * Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      * 
      */
     @Export(name="createOption", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> createOption;
 
     /**
-     * @return Specifies whether to delete the stack after it is created.
+     * @return Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      * 
      */
     public Output<Optional<String>> createOption() {
@@ -146,14 +146,14 @@ public class Stack extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.notificationUrls);
     }
     /**
-     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      * 
      */
     @Export(name="parameters", refs={List.class,StackParameter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<StackParameter>> parameters;
 
     /**
-     * @return The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * @return The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      * 
      */
     public Output<Optional<List<StackParameter>>> parameters() {
@@ -216,14 +216,14 @@ public class Stack extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.retainResources);
     }
     /**
-     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     @Export(name="stackName", refs={String.class}, tree="[0]")
     private Output<String> stackName;
 
     /**
-     * @return The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     public Output<String> stackName() {
@@ -286,14 +286,14 @@ public class Stack extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.stackPolicyUrl);
     }
     /**
-     * The status of Stack.
+     * (String) The status of Stack.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Stack.
+     * @return (String) The status of Stack.
      * 
      */
     public Output<String> status() {

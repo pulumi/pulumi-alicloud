@@ -80,7 +80,7 @@ public final class SearchIndexArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      * 
      */
@@ -88,7 +88,7 @@ public final class SearchIndexArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> timeToLive;
 
     /**
-     * @return The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * @return The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      * 
      */
@@ -219,7 +219,7 @@ public final class SearchIndexArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
          * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
          * 
          * @return builder
@@ -231,7 +231,7 @@ public final class SearchIndexArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
          * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
          * 
          * @return builder

@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Nlb.Inputs
     public sealed class LoadBalancerModificationProtectionConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Opening time of the configuration read-only mode.
+        /// (String) Opening time of the configuration read-only mode.
         /// </summary>
         [Input("enabledTime")]
         public Input<string>? EnabledTime { get; set; }

@@ -208,17 +208,17 @@ import (
 type EnvPodMonitor struct {
 	pulumi.CustomResourceState
 
-	// Language environment, default is Chinese zh | en.
+	// Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
 	AliyunLang pulumi.StringPtrOutput `pulumi:"aliyunLang"`
 	// Yaml configuration string.
 	ConfigYaml pulumi.StringOutput `pulumi:"configYaml"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	EnvPodMonitorName pulumi.StringOutput `pulumi:"envPodMonitorName"`
 	// Environment id.
 	EnvironmentId pulumi.StringOutput `pulumi:"environmentId"`
-	// Resource namespace.
+	// (String) Resource namespace.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// PodMonitor status.
+	// (String) PodMonitor status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -258,32 +258,32 @@ func GetEnvPodMonitor(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EnvPodMonitor resources.
 type envPodMonitorState struct {
-	// Language environment, default is Chinese zh | en.
+	// Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
 	AliyunLang *string `pulumi:"aliyunLang"`
 	// Yaml configuration string.
 	ConfigYaml *string `pulumi:"configYaml"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	EnvPodMonitorName *string `pulumi:"envPodMonitorName"`
 	// Environment id.
 	EnvironmentId *string `pulumi:"environmentId"`
-	// Resource namespace.
+	// (String) Resource namespace.
 	Namespace *string `pulumi:"namespace"`
-	// PodMonitor status.
+	// (String) PodMonitor status.
 	Status *string `pulumi:"status"`
 }
 
 type EnvPodMonitorState struct {
-	// Language environment, default is Chinese zh | en.
+	// Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
 	AliyunLang pulumi.StringPtrInput
 	// Yaml configuration string.
 	ConfigYaml pulumi.StringPtrInput
-	// The name of the resource.
+	// (String) The name of the resource.
 	EnvPodMonitorName pulumi.StringPtrInput
 	// Environment id.
 	EnvironmentId pulumi.StringPtrInput
-	// Resource namespace.
+	// (String) Resource namespace.
 	Namespace pulumi.StringPtrInput
-	// PodMonitor status.
+	// (String) PodMonitor status.
 	Status pulumi.StringPtrInput
 }
 
@@ -298,7 +298,7 @@ func EnvPodMonitorExists(ctx *pulumi.Context,
 }
 
 type envPodMonitorArgs struct {
-	// Language environment, default is Chinese zh | en.
+	// Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
 	AliyunLang *string `pulumi:"aliyunLang"`
 	// Yaml configuration string.
 	ConfigYaml string `pulumi:"configYaml"`
@@ -308,7 +308,7 @@ type envPodMonitorArgs struct {
 
 // The set of arguments for constructing a EnvPodMonitor resource.
 type EnvPodMonitorArgs struct {
-	// Language environment, default is Chinese zh | en.
+	// Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
 	AliyunLang pulumi.StringPtrInput
 	// Yaml configuration string.
 	ConfigYaml pulumi.StringInput
@@ -403,7 +403,7 @@ func (o EnvPodMonitorOutput) ToEnvPodMonitorOutputWithContext(ctx context.Contex
 	return o
 }
 
-// Language environment, default is Chinese zh | en.
+// Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
 func (o EnvPodMonitorOutput) AliyunLang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EnvPodMonitor) pulumi.StringPtrOutput { return v.AliyunLang }).(pulumi.StringPtrOutput)
 }
@@ -413,7 +413,7 @@ func (o EnvPodMonitorOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvPodMonitor) pulumi.StringOutput { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o EnvPodMonitorOutput) EnvPodMonitorName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvPodMonitor) pulumi.StringOutput { return v.EnvPodMonitorName }).(pulumi.StringOutput)
 }
@@ -423,12 +423,12 @@ func (o EnvPodMonitorOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvPodMonitor) pulumi.StringOutput { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// Resource namespace.
+// (String) Resource namespace.
 func (o EnvPodMonitorOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvPodMonitor) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// PodMonitor status.
+// (String) PodMonitor status.
 func (o EnvPodMonitorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvPodMonitor) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

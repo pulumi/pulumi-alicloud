@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.Tsdb
     ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
     ///     {
     ///         CidrBlock = "192.168.0.0/16",
-    ///         Name = "tf-testaccTsdbInstance",
+    ///         Name = "tf-exampleaccTsdbInstance",
     ///     });
     /// 
     ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Tsdb
     ///         InstanceStorage = "50",
     ///         InstanceClass = "tsdb.1x.basic",
     ///         EngineType = "tsdb_tsdb",
-    ///         InstanceAlias = "tf-testaccTsdbInstance",
+    ///         InstanceAlias = "tf-exampleaccTsdbInstance",
     ///     });
     /// 
     /// });
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Output<string?> Duration { get; private set; } = null!;
 
         /// <summary>
-        /// The engine type of instance Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// The engine type of instance Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `TsdbInfluxdb`, `TsdbTsdb`.
         /// </summary>
         [Output("engineType")]
         public Output<string?> EngineType { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Output<string?> InstanceAlias { get; private set; } = null!;
 
         /// <summary>
-        /// The specification of the instance.
+        /// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
         /// - Following enumerative value for TSDB for InfluxDB️ standart edition:
         /// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
         /// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        /// (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<string>? Duration { get; set; }
 
         /// <summary>
-        /// The engine type of instance Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// The engine type of instance Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `TsdbInfluxdb`, `TsdbTsdb`.
         /// </summary>
         [Input("engineType")]
         public Input<string>? EngineType { get; set; }
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<string>? InstanceAlias { get; set; }
 
         /// <summary>
-        /// The specification of the instance.
+        /// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
         /// - Following enumerative value for TSDB for InfluxDB️ standart edition:
         /// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
         /// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -314,7 +314,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<string>? Duration { get; set; }
 
         /// <summary>
-        /// The engine type of instance Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// The engine type of instance Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `TsdbInfluxdb`, `TsdbTsdb`.
         /// </summary>
         [Input("engineType")]
         public Input<string>? EngineType { get; set; }
@@ -326,7 +326,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<string>? InstanceAlias { get; set; }
 
         /// <summary>
-        /// The specification of the instance.
+        /// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
         /// - Following enumerative value for TSDB for InfluxDB️ standart edition:
         /// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
         /// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -366,7 +366,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        /// (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -13,7 +13,13 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplatesTemplate {
     /**
-     * @return The category of template.
+     * @return The category of template. Supported values:
+     * - `TimerTrigger`: Timer trigger template.
+     * - `EventTrigger`: Event trigger template.
+     * - `AlarmTrigger`: Alarm trigger template.
+     * - `Other`: Other template.
+     * 
+     * &gt; **NOTE:** The API description lists these categories with &#34;etc.&#34;; additional categories may be supported.
      * 
      */
     private String category;
@@ -28,7 +34,7 @@ public final class GetTemplatesTemplate {
      */
     private String createdDate;
     /**
-     * @return Description of the OOS Template.
+     * @return (String) Description of the OOS Template.
      * 
      */
     private String description;
@@ -38,7 +44,7 @@ public final class GetTemplatesTemplate {
      */
     private Boolean hasTrigger;
     /**
-     * @return ID of the OOS Template. The value is same as template_name.
+     * @return (String) ID of the OOS Template. The value is same as `templateName`.
      * 
      */
     private String id;
@@ -58,39 +64,48 @@ public final class GetTemplatesTemplate {
      */
     private String templateFormat;
     /**
-     * @return ID of the OOS Template resource.
+     * @return (String) ID of the OOS Template resource.
      * 
      */
     private String templateId;
     /**
-     * @return Name of the OOS Template.
+     * @return (String) Name of the OOS Template.
      * 
      */
     private String templateName;
     /**
-     * @return The type of OOS Template.
+     * @return The type of OOS template. Supported values:
+     * - `Automation`: Automation template.
+     * - `State`: Configuration list (State) template.
+     * - `Package`: Package template.
      * 
      */
     private String templateType;
     /**
-     * @return Version of the OOS Template.
+     * @return (String) Version of the OOS Template.
      * 
      */
     private String templateVersion;
     /**
-     * @return The user who updated the template.
+     * @return (String) The user who updated the template.
      * 
      */
     private String updatedBy;
     /**
-     * @return The time when the template was updated.
+     * @return (String) The time when the template was updated.
      * 
      */
     private String updatedDate;
 
     private GetTemplatesTemplate() {}
     /**
-     * @return The category of template.
+     * @return The category of template. Supported values:
+     * - `TimerTrigger`: Timer trigger template.
+     * - `EventTrigger`: Event trigger template.
+     * - `AlarmTrigger`: Alarm trigger template.
+     * - `Other`: Other template.
+     * 
+     * &gt; **NOTE:** The API description lists these categories with &#34;etc.&#34;; additional categories may be supported.
      * 
      */
     public String category() {
@@ -111,7 +126,7 @@ public final class GetTemplatesTemplate {
         return this.createdDate;
     }
     /**
-     * @return Description of the OOS Template.
+     * @return (String) Description of the OOS Template.
      * 
      */
     public String description() {
@@ -125,7 +140,7 @@ public final class GetTemplatesTemplate {
         return this.hasTrigger;
     }
     /**
-     * @return ID of the OOS Template. The value is same as template_name.
+     * @return (String) ID of the OOS Template. The value is same as `templateName`.
      * 
      */
     public String id() {
@@ -153,42 +168,45 @@ public final class GetTemplatesTemplate {
         return this.templateFormat;
     }
     /**
-     * @return ID of the OOS Template resource.
+     * @return (String) ID of the OOS Template resource.
      * 
      */
     public String templateId() {
         return this.templateId;
     }
     /**
-     * @return Name of the OOS Template.
+     * @return (String) Name of the OOS Template.
      * 
      */
     public String templateName() {
         return this.templateName;
     }
     /**
-     * @return The type of OOS Template.
+     * @return The type of OOS template. Supported values:
+     * - `Automation`: Automation template.
+     * - `State`: Configuration list (State) template.
+     * - `Package`: Package template.
      * 
      */
     public String templateType() {
         return this.templateType;
     }
     /**
-     * @return Version of the OOS Template.
+     * @return (String) Version of the OOS Template.
      * 
      */
     public String templateVersion() {
         return this.templateVersion;
     }
     /**
-     * @return The user who updated the template.
+     * @return (String) The user who updated the template.
      * 
      */
     public String updatedBy() {
         return this.updatedBy;
     }
     /**
-     * @return The time when the template was updated.
+     * @return (String) The time when the template was updated.
      * 
      */
     public String updatedDate() {

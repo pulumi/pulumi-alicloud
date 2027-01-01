@@ -16,8 +16,6 @@ namespace Pulumi.AliCloud.Alb
     /// 
     /// &gt; **NOTE:** Available since v1.133.0.
     /// 
-    /// &gt; **NOTE:** This version only supports forwarding rules in the request direction.
-    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -314,7 +312,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> RuleName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -490,7 +488,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

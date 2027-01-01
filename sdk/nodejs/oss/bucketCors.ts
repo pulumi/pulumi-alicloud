@@ -103,7 +103,7 @@ export class BucketCors extends pulumi.CustomResource {
      */
     declare public readonly corsRules: pulumi.Output<outputs.oss.BucketCorsCorsRule[]>;
     /**
-     * Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      */
     declare public readonly responseVary: pulumi.Output<boolean>;
 
@@ -153,7 +153,7 @@ export interface BucketCorsState {
      */
     corsRules?: pulumi.Input<pulumi.Input<inputs.oss.BucketCorsCorsRule>[] | undefined>;
     /**
-     * Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      */
     responseVary?: pulumi.Input<boolean | undefined>;
 }
@@ -171,7 +171,7 @@ export interface BucketCorsArgs {
      */
     corsRules: pulumi.Input<pulumi.Input<inputs.oss.BucketCorsCorsRule>[]>;
     /**
-     * Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      */
     responseVary?: pulumi.Input<boolean | undefined>;
 }

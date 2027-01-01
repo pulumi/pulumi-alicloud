@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetInternetEndpointEntry {
     /**
-     * @return The comment of the entry.
+     * @return (String) The comment of the entry.
      * 
      */
     private String comment;
     /**
-     * @return The CIDR-formatted IP address range that is allowed to access.
+     * @return (String) The CIDR-formatted IP address range that is allowed to access.
      * 
      */
     private String entry;
 
     private GetInternetEndpointEntry() {}
     /**
-     * @return The comment of the entry.
+     * @return (String) The comment of the entry.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return The CIDR-formatted IP address range that is allowed to access.
+     * @return (String) The CIDR-formatted IP address range that is allowed to access.
      * 
      */
     public String entry() {

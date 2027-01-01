@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo {
     /**
-     * @return Image Acceleration Status (Deprecated).
+     * @return (String) Image Acceleration Status.
      * 
      */
     private String status;
 
     private GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo() {}
     /**
-     * @return Image Acceleration Status (Deprecated).
+     * @return (String) Image Acceleration Status.
      * 
      */
     public String status() {

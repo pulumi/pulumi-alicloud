@@ -44,8 +44,12 @@ class TransitRouterVbrAttachmentArgs:
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vbr attachment. Default value: `VBR`. Valid values: `VBR`.
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: TransitRouterAttachmentDescription
         :param pulumi.Input[_builtins.str] transit_router_attachment_name: TransitRouterAttachmentName
@@ -164,7 +168,9 @@ class TransitRouterVbrAttachmentArgs:
     @_utilities.deprecated("""Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead.""")
     def route_table_association_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        Whether to enabled route table association.
+
+        > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         """
         return pulumi.get(self, "route_table_association_enabled")
 
@@ -177,7 +183,9 @@ class TransitRouterVbrAttachmentArgs:
     @_utilities.deprecated("""Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead.""")
     def route_table_propagation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        Whether to enabled route table propagation.
+
+        > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         """
         return pulumi.get(self, "route_table_propagation_enabled")
 
@@ -271,20 +279,24 @@ class _TransitRouterVbrAttachmentState:
 
         :param pulumi.Input[_builtins.bool] auto_publish_route_enabled: AutoPublishRouteEnabled
         :param pulumi.Input[_builtins.str] cen_id: CenId
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] order_type: The entity that pays the fees of the network instance. Valid values:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] region_id: RegionId.
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vbr attachment. Default value: `VBR`. Valid values: `VBR`.
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: TransitRouterAttachmentDescription
-        :param pulumi.Input[_builtins.str] transit_router_attachment_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] transit_router_attachment_name: TransitRouterAttachmentName
         :param pulumi.Input[_builtins.str] transit_router_id: TransitRouterId
         :param pulumi.Input[_builtins.str] vbr_id: VbrId
@@ -359,7 +371,7 @@ class _TransitRouterVbrAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -398,7 +410,7 @@ class _TransitRouterVbrAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RegionId.
+        (String) RegionId.
         """
         return pulumi.get(self, "region_id")
 
@@ -423,7 +435,9 @@ class _TransitRouterVbrAttachmentState:
     @_utilities.deprecated("""Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead.""")
     def route_table_association_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        Whether to enabled route table association.
+
+        > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         """
         return pulumi.get(self, "route_table_association_enabled")
 
@@ -436,7 +450,9 @@ class _TransitRouterVbrAttachmentState:
     @_utilities.deprecated("""Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead.""")
     def route_table_propagation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        Whether to enabled route table propagation.
+
+        > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         """
         return pulumi.get(self, "route_table_propagation_enabled")
 
@@ -448,7 +464,7 @@ class _TransitRouterVbrAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -484,7 +500,7 @@ class _TransitRouterVbrAttachmentState:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -624,8 +640,12 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vbr attachment. Default value: `VBR`. Valid values: `VBR`.
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: TransitRouterAttachmentDescription
         :param pulumi.Input[_builtins.str] transit_router_attachment_name: TransitRouterAttachmentName
@@ -784,20 +804,24 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_publish_route_enabled: AutoPublishRouteEnabled
         :param pulumi.Input[_builtins.str] cen_id: CenId
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] order_type: The entity that pays the fees of the network instance. Valid values:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] region_id: RegionId.
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vbr attachment. Default value: `VBR`. Valid values: `VBR`.
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: TransitRouterAttachmentDescription
-        :param pulumi.Input[_builtins.str] transit_router_attachment_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] transit_router_attachment_name: TransitRouterAttachmentName
         :param pulumi.Input[_builtins.str] transit_router_id: TransitRouterId
         :param pulumi.Input[_builtins.str] vbr_id: VbrId
@@ -886,7 +910,7 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -913,7 +937,7 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        RegionId.
+        (String) RegionId.
         """
         return pulumi.get(self, "region_id")
 
@@ -930,7 +954,9 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead.""")
     def route_table_association_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        Whether to enabled route table association.
+
+        > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         """
         return pulumi.get(self, "route_table_association_enabled")
 
@@ -939,7 +965,9 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead.""")
     def route_table_propagation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        Whether to enabled route table propagation.
+
+        > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.233.1. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         """
         return pulumi.get(self, "route_table_propagation_enabled")
 
@@ -947,7 +975,7 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -971,7 +999,7 @@ class TransitRouterVbrAttachment(pulumi.CustomResource):
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 

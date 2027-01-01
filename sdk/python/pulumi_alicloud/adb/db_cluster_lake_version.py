@@ -48,7 +48,9 @@ class DBClusterLakeVersionArgs:
         The set of arguments for constructing a DBClusterLakeVersion resource.
 
         :param pulumi.Input[_builtins.str] db_cluster_version: The version of the cluster. Valid values: `5.0`.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+               
+               > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the resource.
@@ -56,7 +58,7 @@ class DBClusterLakeVersionArgs:
         :param pulumi.Input[_builtins.str] compute_resource: The computing resources of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the cluster.
         :param pulumi.Input[_builtins.bool] disk_encryption: Specifies whether to enable disk encryption. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to user_default resource groups.
+        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to `user_default` resource groups.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] kms_id: The ID of the key that is used to encrypt disk data. `kms_id` is valid only when `disk_encryption` is set to `true`.
         :param pulumi.Input[_builtins.int] period: The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
@@ -66,6 +68,7 @@ class DBClusterLakeVersionArgs:
         :param pulumi.Input[_builtins.str] product_version: The edition of the cluster. Valid values:
                - `BasicVersion`: Basic Edition.
                - `EnterpriseVersion`: Enterprise Edition.
+               
                > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         :param pulumi.Input[_builtins.int] reserved_node_count: The number of reserved resource nodes.
         :param pulumi.Input[_builtins.str] reserved_node_size: The specifications of reserved resource nodes.
@@ -142,7 +145,9 @@ class DBClusterLakeVersionArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+
+        > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         """
         return pulumi.get(self, "payment_type")
 
@@ -238,7 +243,7 @@ class DBClusterLakeVersionArgs:
     @pulumi.getter(name="enableDefaultResourceGroup")
     def enable_default_resource_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable default allocation of resources to user_default resource groups.
+        Whether to enable default allocation of resources to `user_default` resource groups.
         """
         return pulumi.get(self, "enable_default_resource_group")
 
@@ -303,6 +308,7 @@ class DBClusterLakeVersionArgs:
         The edition of the cluster. Valid values:
         - `BasicVersion`: Basic Edition.
         - `EnterpriseVersion`: Enterprise Edition.
+
         > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         """
         return pulumi.get(self, "product_version")
@@ -477,31 +483,34 @@ class _DBClusterLakeVersionState:
         Input properties used for looking up and filtering DBClusterLakeVersion resources.
 
         :param pulumi.Input[_builtins.str] backup_set_id: The ID of the backup set that you want to use to restore data.
-        :param pulumi.Input[_builtins.str] commodity_code: The name of the service.
+        :param pulumi.Input[_builtins.str] commodity_code: (String) The name of the service.
         :param pulumi.Input[_builtins.str] compute_resource: The computing resources of the cluster.
-        :param pulumi.Input[_builtins.str] connection_string: The endpoint of the cluster.
-        :param pulumi.Input[_builtins.str] create_time: The createTime of the cluster.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The endpoint of the cluster.
+        :param pulumi.Input[_builtins.str] create_time: (String) The createTime of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_version: The version of the cluster. Valid values: `5.0`.
         :param pulumi.Input[_builtins.bool] disk_encryption: Specifies whether to enable disk encryption. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to user_default resource groups.
+        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to `user_default` resource groups.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] engine: The engine of the database.
-        :param pulumi.Input[_builtins.str] engine_version: The engine version of the database.
-        :param pulumi.Input[_builtins.str] expire_time: The time when the cluster expires.
-        :param pulumi.Input[_builtins.bool] expired: Indicates whether the cluster has expired.
+        :param pulumi.Input[_builtins.str] engine: (String) The engine of the database.
+        :param pulumi.Input[_builtins.str] engine_version: (String) The engine version of the database.
+        :param pulumi.Input[_builtins.str] expire_time: (String) The time when the cluster expires.
+        :param pulumi.Input[_builtins.bool] expired: (Bool) Indicates whether the cluster has expired.
         :param pulumi.Input[_builtins.str] kms_id: The ID of the key that is used to encrypt disk data. `kms_id` is valid only when `disk_encryption` is set to `true`.
-        :param pulumi.Input[_builtins.str] lock_mode: The lock mode of the cluster.
-        :param pulumi.Input[_builtins.str] lock_reason: The reason why the cluster is locked.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        :param pulumi.Input[_builtins.str] lock_mode: (String) The lock mode of the cluster.
+        :param pulumi.Input[_builtins.str] lock_reason: (String) The reason why the cluster is locked.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+               
+               > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         :param pulumi.Input[_builtins.int] period: The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
-        :param pulumi.Input[_builtins.str] port: The port that is used to access the cluster.
+        :param pulumi.Input[_builtins.str] port: (String) The port that is used to access the cluster.
         :param pulumi.Input[_builtins.str] product_form: The product form of the cluster. Valid values:
                - `IntegrationForm`: Integrated.
                - `LegacyForm`: Data Lakehouse Edition.
         :param pulumi.Input[_builtins.str] product_version: The edition of the cluster. Valid values:
                - `BasicVersion`: Basic Edition.
                - `EnterpriseVersion`: Enterprise Edition.
+               
                > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         :param pulumi.Input[_builtins.int] reserved_node_count: The number of reserved resource nodes.
         :param pulumi.Input[_builtins.str] reserved_node_size: The specifications of reserved resource nodes.
@@ -514,7 +523,7 @@ class _DBClusterLakeVersionState:
                - IP addresses, such as 10.23.XX.XX.
                - CIDR blocks, such as 10.23.xx.xx/24. In this example, 24 indicates that the prefix of each IP address in the IP whitelist is 24 bits in length. You can replace 24 with a value within the range of 1 to 32.
         :param pulumi.Input[_builtins.str] source_db_cluster_id: The ID of the source AnalyticDB for MySQL Data Warehouse Edition cluster.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] storage_resource: The storage resources of the cluster.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
@@ -609,7 +618,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the service.
+        (String) The name of the service.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -633,7 +642,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The endpoint of the cluster.
+        (String) The endpoint of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -645,7 +654,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The createTime of the cluster.
+        (String) The createTime of the cluster.
         """
         return pulumi.get(self, "create_time")
 
@@ -693,7 +702,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="enableDefaultResourceGroup")
     def enable_default_resource_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable default allocation of resources to user_default resource groups.
+        Whether to enable default allocation of resources to `user_default` resource groups.
         """
         return pulumi.get(self, "enable_default_resource_group")
 
@@ -717,7 +726,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine of the database.
+        (String) The engine of the database.
         """
         return pulumi.get(self, "engine")
 
@@ -729,7 +738,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine version of the database.
+        (String) The engine version of the database.
         """
         return pulumi.get(self, "engine_version")
 
@@ -741,7 +750,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the cluster expires.
+        (String) The time when the cluster expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -753,7 +762,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter
     def expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the cluster has expired.
+        (Bool) Indicates whether the cluster has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -777,7 +786,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The lock mode of the cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -789,7 +798,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason why the cluster is locked.
+        (String) The reason why the cluster is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -801,7 +810,9 @@ class _DBClusterLakeVersionState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+
+        > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         """
         return pulumi.get(self, "payment_type")
 
@@ -825,7 +836,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port that is used to access the cluster.
+        (String) The port that is used to access the cluster.
         """
         return pulumi.get(self, "port")
 
@@ -854,6 +865,7 @@ class _DBClusterLakeVersionState:
         The edition of the cluster. Valid values:
         - `BasicVersion`: Basic Edition.
         - `EnterpriseVersion`: Enterprise Edition.
+
         > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         """
         return pulumi.get(self, "product_version")
@@ -976,7 +988,7 @@ class _DBClusterLakeVersionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1072,6 +1084,8 @@ class DBClusterLakeVersion(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.190.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `payment_type = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -1113,10 +1127,12 @@ class DBClusterLakeVersion(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_version: The version of the cluster. Valid values: `5.0`.
         :param pulumi.Input[_builtins.bool] disk_encryption: Specifies whether to enable disk encryption. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to user_default resource groups.
+        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to `user_default` resource groups.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] kms_id: The ID of the key that is used to encrypt disk data. `kms_id` is valid only when `disk_encryption` is set to `true`.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+               
+               > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         :param pulumi.Input[_builtins.int] period: The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
         :param pulumi.Input[_builtins.str] product_form: The product form of the cluster. Valid values:
                - `IntegrationForm`: Integrated.
@@ -1124,6 +1140,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] product_version: The edition of the cluster. Valid values:
                - `BasicVersion`: Basic Edition.
                - `EnterpriseVersion`: Enterprise Edition.
+               
                > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         :param pulumi.Input[_builtins.int] reserved_node_count: The number of reserved resource nodes.
         :param pulumi.Input[_builtins.str] reserved_node_size: The specifications of reserved resource nodes.
@@ -1153,6 +1170,8 @@ class DBClusterLakeVersion(pulumi.CustomResource):
         For information about AnalyticDB for MySQL (ADB) DB Cluster Lake Version and how to use it, see [What is DB Cluster Lake Version](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2021-12-01-createdbcluster).
 
         > **NOTE:** Available since v1.190.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `payment_type = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -1337,31 +1356,34 @@ class DBClusterLakeVersion(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] backup_set_id: The ID of the backup set that you want to use to restore data.
-        :param pulumi.Input[_builtins.str] commodity_code: The name of the service.
+        :param pulumi.Input[_builtins.str] commodity_code: (String) The name of the service.
         :param pulumi.Input[_builtins.str] compute_resource: The computing resources of the cluster.
-        :param pulumi.Input[_builtins.str] connection_string: The endpoint of the cluster.
-        :param pulumi.Input[_builtins.str] create_time: The createTime of the cluster.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The endpoint of the cluster.
+        :param pulumi.Input[_builtins.str] create_time: (String) The createTime of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_version: The version of the cluster. Valid values: `5.0`.
         :param pulumi.Input[_builtins.bool] disk_encryption: Specifies whether to enable disk encryption. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to user_default resource groups.
+        :param pulumi.Input[_builtins.bool] enable_default_resource_group: Whether to enable default allocation of resources to `user_default` resource groups.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] engine: The engine of the database.
-        :param pulumi.Input[_builtins.str] engine_version: The engine version of the database.
-        :param pulumi.Input[_builtins.str] expire_time: The time when the cluster expires.
-        :param pulumi.Input[_builtins.bool] expired: Indicates whether the cluster has expired.
+        :param pulumi.Input[_builtins.str] engine: (String) The engine of the database.
+        :param pulumi.Input[_builtins.str] engine_version: (String) The engine version of the database.
+        :param pulumi.Input[_builtins.str] expire_time: (String) The time when the cluster expires.
+        :param pulumi.Input[_builtins.bool] expired: (Bool) Indicates whether the cluster has expired.
         :param pulumi.Input[_builtins.str] kms_id: The ID of the key that is used to encrypt disk data. `kms_id` is valid only when `disk_encryption` is set to `true`.
-        :param pulumi.Input[_builtins.str] lock_mode: The lock mode of the cluster.
-        :param pulumi.Input[_builtins.str] lock_reason: The reason why the cluster is locked.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        :param pulumi.Input[_builtins.str] lock_mode: (String) The lock mode of the cluster.
+        :param pulumi.Input[_builtins.str] lock_reason: (String) The reason why the cluster is locked.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+               
+               > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         :param pulumi.Input[_builtins.int] period: The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
-        :param pulumi.Input[_builtins.str] port: The port that is used to access the cluster.
+        :param pulumi.Input[_builtins.str] port: (String) The port that is used to access the cluster.
         :param pulumi.Input[_builtins.str] product_form: The product form of the cluster. Valid values:
                - `IntegrationForm`: Integrated.
                - `LegacyForm`: Data Lakehouse Edition.
         :param pulumi.Input[_builtins.str] product_version: The edition of the cluster. Valid values:
                - `BasicVersion`: Basic Edition.
                - `EnterpriseVersion`: Enterprise Edition.
+               
                > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         :param pulumi.Input[_builtins.int] reserved_node_count: The number of reserved resource nodes.
         :param pulumi.Input[_builtins.str] reserved_node_size: The specifications of reserved resource nodes.
@@ -1374,7 +1396,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
                - IP addresses, such as 10.23.XX.XX.
                - CIDR blocks, such as 10.23.xx.xx/24. In this example, 24 indicates that the prefix of each IP address in the IP whitelist is 24 bits in length. You can replace 24 with a value within the range of 1 to 32.
         :param pulumi.Input[_builtins.str] source_db_cluster_id: The ID of the source AnalyticDB for MySQL Data Warehouse Edition cluster.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] storage_resource: The storage resources of the cluster.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
@@ -1512,7 +1534,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the service.
+        (String) The name of the service.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -1528,7 +1550,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The endpoint of the cluster.
+        (String) The endpoint of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1536,7 +1558,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The createTime of the cluster.
+        (String) The createTime of the cluster.
         """
         return pulumi.get(self, "create_time")
 
@@ -1568,7 +1590,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="enableDefaultResourceGroup")
     def enable_default_resource_group(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable default allocation of resources to user_default resource groups.
+        Whether to enable default allocation of resources to `user_default` resource groups.
         """
         return pulumi.get(self, "enable_default_resource_group")
 
@@ -1584,7 +1606,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        The engine of the database.
+        (String) The engine of the database.
         """
         return pulumi.get(self, "engine")
 
@@ -1592,7 +1614,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The engine version of the database.
+        (String) The engine version of the database.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1600,7 +1622,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the cluster expires.
+        (String) The time when the cluster expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1608,7 +1630,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter
     def expired(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether the cluster has expired.
+        (Bool) Indicates whether the cluster has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -1624,7 +1646,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The lock mode of the cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -1632,7 +1654,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> pulumi.Output[_builtins.str]:
         """
-        The reason why the cluster is locked.
+        (String) The reason why the cluster is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -1640,7 +1662,9 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+
+        > **NOTE:** From version 1.245.0, `payment_type` can be set to `Subscription`. From version 1.272.0, `payment_type` can be modified.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1656,7 +1680,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        The port that is used to access the cluster.
+        (String) The port that is used to access the cluster.
         """
         return pulumi.get(self, "port")
 
@@ -1677,6 +1701,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
         The edition of the cluster. Valid values:
         - `BasicVersion`: Basic Edition.
         - `EnterpriseVersion`: Enterprise Edition.
+
         > **NOTE:** `product_version` must be specified only when `product_form` is set to `IntegrationForm`.
         """
         return pulumi.get(self, "product_version")
@@ -1759,7 +1784,7 @@ class DBClusterLakeVersion(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

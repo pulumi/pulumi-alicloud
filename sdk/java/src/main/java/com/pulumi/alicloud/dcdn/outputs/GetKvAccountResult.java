@@ -16,7 +16,7 @@ public final class GetKvAccountResult {
      */
     private String id;
     /**
-     * @return The current kv account enable status.
+     * @return (String) The current kv account enable status.
      * 
      */
     private String status;
@@ -30,7 +30,7 @@ public final class GetKvAccountResult {
         return this.id;
     }
     /**
-     * @return The current kv account enable status.
+     * @return (String) The current kv account enable status.
      * 
      */
     public String status() {

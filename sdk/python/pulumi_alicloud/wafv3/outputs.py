@@ -16,6 +16,7 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'DefenseResourceLogStatusTimeouts',
     'DefenseRuleConfig',
     'DefenseRuleConfigAccountIdentifier',
     'DefenseRuleConfigCondition',
@@ -30,8 +31,11 @@ __all__ = [
     'DefenseRuleConfigWafBaseConfigRuleDetail',
     'DomainListen',
     'DomainRedirect',
+    'DomainRedirectBackendPort',
     'DomainRedirectRequestHeader',
     'GetAddressBooksBookResult',
+    'GetDefenseResourceLogStatusesStatusResult',
+    'GetDefenseResourcesResourceResult',
     'GetDefenseRulesRuleResult',
     'GetDefenseRulesRuleConfigResult',
     'GetDefenseRulesRuleConfigAccountIdentifierResult',
@@ -51,6 +55,49 @@ __all__ = [
     'GetDomainsDomainRedirectRequestHeaderResult',
     'GetInstancesInstanceResult',
 ]
+
+@pulumi.output_type
+class DefenseResourceLogStatusTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class DefenseRuleConfig(dict):
@@ -136,8 +183,8 @@ class DefenseRuleConfig(dict):
         :param _builtins.str abroad_regions: The regions outside China from which you want to block requests. Separate multiple region codes with commas (,). You can call the DescribeIpAbroadCountryInfos operation to query the countries and regions outside China that can be blocked.
         :param Sequence['DefenseRuleConfigAccountIdentifierArgs'] account_identifiers: The policies for account extraction. Up to five policies are supported. Each policy is a JSON string. For more information, see accountIdentifiers description. See `account_identifiers` below.
         :param _builtins.bool auto_update: Whether the new Web core protection rules are automatically updated. Values:
-        :param Sequence[_builtins.str] bypass_regular_rules: The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
-        :param Sequence[_builtins.str] bypass_regular_types: The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+        :param Sequence[_builtins.str] bypass_regular_rules: The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regular_rule`).
+        :param Sequence[_builtins.str] bypass_regular_types: The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regular_type`). Value:
                - sqli: Indicates SQL injection.
                - xss: Indicates cross-site scripting (XSS).
                - cmdi: Indicates OS command injection.
@@ -192,7 +239,7 @@ class DefenseRuleConfig(dict):
         :param _builtins.int mode: The HTTP flood protection mode. Valid values:
                - 0 (default): indicates normal protection.
                - 1: indicates emergency protection.
-        :param _builtins.str protocol: The protocol type of the cached page address. Valid values: http, https.
+        :param _builtins.str protocol: The protocol type of the cached page address. Valid values: `http`, `https`.
         :param 'DefenseRuleConfigRateLimitArgs' rate_limit: The detailed speed limit configuration, which is described in the JSON string format. This information is configured only when CcStatus is set to 1. For specific configuration information, see detailed configuration of Ratelimit. See `rate_limit` below.
         :param Sequence[_builtins.str] remote_addrs: The IP addresses that you want to add to the blacklist. Specify the value of this parameter in the ["ip1","ip2",...] format.
         :param _builtins.str rule_action: Web core protection rule action. Valid values:
@@ -284,7 +331,7 @@ class DefenseRuleConfig(dict):
     @pulumi.getter(name="bypassRegularRules")
     def bypass_regular_rules(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+        The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regular_rule`).
         """
         return pulumi.get(self, "bypass_regular_rules")
 
@@ -292,7 +339,7 @@ class DefenseRuleConfig(dict):
     @pulumi.getter(name="bypassRegularTypes")
     def bypass_regular_types(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+        The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regular_type`). Value:
         - sqli: Indicates SQL injection.
         - xss: Indicates cross-site scripting (XSS).
         - cmdi: Indicates OS command injection.
@@ -417,7 +464,7 @@ class DefenseRuleConfig(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        The protocol type of the cached page address. Valid values: http, https.
+        The protocol type of the cached page address. Valid values: `http`, `https`.
         """
         return pulumi.get(self, "protocol")
 
@@ -530,11 +577,11 @@ class DefenseRuleConfigAccountIdentifier(dict):
                - plain: indicates plaintext.
                - basic: indicates Basic authentication.
                - jwt: indicates JWT authentication. For JWT authentication, you must specify the field that stores the decoded account information (position).
-        :param _builtins.str key: Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        :param _builtins.str key: Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
                
                > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         :param _builtins.str position: The field that stores the decoded account information.
-        :param _builtins.int priority: The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+        :param _builtins.int priority: The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
         :param _builtins.str sub_key: The characteristics of the statistical object. When the Target parameter is set to cookie, header, or queryarg, you must specify the corresponding information in the Subkey parameter.
         """
         if decode_type is not None:
@@ -563,7 +610,7 @@ class DefenseRuleConfigAccountIdentifier(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 
         > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         """
@@ -581,7 +628,7 @@ class DefenseRuleConfigAccountIdentifier(dict):
     @pulumi.getter
     def priority(self) -> Optional[_builtins.int]:
         """
-        The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+        The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
         """
         return pulumi.get(self, "priority")
 
@@ -621,7 +668,7 @@ class DefenseRuleConfigCondition(dict):
                  sub_key: Optional[_builtins.str] = None,
                  values: Optional[_builtins.str] = None):
         """
-        :param _builtins.str key: Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        :param _builtins.str key: Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
                
                > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         :param _builtins.str op_value: Logical character. Value:
@@ -671,7 +718,7 @@ class DefenseRuleConfigCondition(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 
         > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         """
@@ -824,7 +871,7 @@ class DefenseRuleConfigRateLimit(dict):
                  ttl: Optional[_builtins.int] = None):
         """
         :param _builtins.int interval: The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-               Valid values: 1 to 1800 seconds.
+               Valid values: `1` to `1800` seconds.
         :param 'DefenseRuleConfigRateLimitStatusArgs' status: Response code frequency setting. The description is in the JSON string format. See `status` below.
         :param _builtins.str sub_key: The characteristics of the statistical object. When the Target parameter is set to cookie, header, or queryarg, you must specify the corresponding information in the Subkey parameter.
         :param _builtins.str target: The type of the statistical object. Valid values:
@@ -835,7 +882,7 @@ class DefenseRuleConfigRateLimit(dict):
                - cookie: indicates custom cookies. If you use custom cookies, you must specify the cookies in subkey.
         :param _builtins.int threshold: The maximum number of requests that can be sent from a statistical object.
         :param _builtins.int ttl: The period of time during which you want the specified action to be valid. Unit: seconds.
-               Valid values: 60 to 86400.
+               Valid values: `60` to `86400`.
         """
         if interval is not None:
             pulumi.set(__self__, "interval", interval)
@@ -855,7 +902,7 @@ class DefenseRuleConfigRateLimit(dict):
     def interval(self) -> Optional[_builtins.int]:
         """
         The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-        Valid values: 1 to 1800 seconds.
+        Valid values: `1` to `1800` seconds.
         """
         return pulumi.get(self, "interval")
 
@@ -901,7 +948,7 @@ class DefenseRuleConfigRateLimit(dict):
     def ttl(self) -> Optional[_builtins.int]:
         """
         The period of time during which you want the specified action to be valid. Unit: seconds.
-        Valid values: 60 to 86400.
+        Valid values: `60` to `86400`.
         """
         return pulumi.get(self, "ttl")
 
@@ -914,8 +961,8 @@ class DefenseRuleConfigRateLimitStatus(dict):
                  ratio: Optional[_builtins.int] = None):
         """
         :param _builtins.int code: Required. Specifies the response code.
-        :param _builtins.int count: The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
-        :param _builtins.int ratio: The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        :param _builtins.int count: The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        :param _builtins.int ratio: The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -936,7 +983,7 @@ class DefenseRuleConfigRateLimitStatus(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
         """
         return pulumi.get(self, "count")
 
@@ -944,7 +991,7 @@ class DefenseRuleConfigRateLimitStatus(dict):
     @pulumi.getter
     def ratio(self) -> Optional[_builtins.int]:
         """
-        The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
         """
         return pulumi.get(self, "ratio")
 
@@ -1230,7 +1277,7 @@ class DefenseRuleConfigWafBaseConfigRuleDetail(dict):
                  rule_status: Optional[_builtins.int] = None):
         """
         :param _builtins.str rule_action: Web core protection rule action. Valid values:
-        :param _builtins.str rule_id: The protection rule ID.
+        :param _builtins.str rule_id: (Int) The protection rule ID.
         :param _builtins.int rule_status: Protection rule status.
         """
         if rule_action is not None:
@@ -1252,7 +1299,7 @@ class DefenseRuleConfigWafBaseConfigRuleDetail(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> Optional[_builtins.str]:
         """
-        The protection rule ID.
+        (Int) The protection rule ID.
         """
         return pulumi.get(self, "rule_id")
 
@@ -1540,7 +1587,9 @@ class DomainRedirect(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "backupBackends":
+        if key == "backendPorts":
+            suggest = "backend_ports"
+        elif key == "backupBackends":
             suggest = "backup_backends"
         elif key == "connectTimeout":
             suggest = "connect_timeout"
@@ -1582,6 +1631,7 @@ class DomainRedirect(dict):
 
     def __init__(__self__, *,
                  loadbalance: _builtins.str,
+                 backend_ports: Optional[Sequence['outputs.DomainRedirectBackendPort']] = None,
                  backends: Optional[Sequence[_builtins.str]] = None,
                  backup_backends: Optional[Sequence[_builtins.str]] = None,
                  connect_timeout: Optional[_builtins.int] = None,
@@ -1601,26 +1651,28 @@ class DomainRedirect(dict):
                  xff_proto: Optional[_builtins.bool] = None):
         """
         :param _builtins.str loadbalance: The load balancing algorithm that you want to use to forward requests to the origin server. Valid values:
+        :param Sequence['DomainRedirectBackendPortArgs'] backend_ports: The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backend_ports` below.
         :param Sequence[_builtins.str] backends: The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
                
                - If you specify IP addresses, specify the value in the **\\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
                - If you specify domain names, specify the value in the **\\["domain"]** format. You can enter up to 20 domain names.
         :param Sequence[_builtins.str] backup_backends: The secondary IP address or domain name of the origin server.
         :param _builtins.int connect_timeout: Connection timeout duration. Unit: seconds.
-               Value range: 1~3600. Default value: 5.
+               Value range: 1~3600. Default value: `5`.
         :param _builtins.bool focus_http_backend: Specifies whether to enable force redirect from HTTPS to HTTP for back-to-origin requests. This parameter is available only if you specify `HttpsPorts`. Valid values:
         :param _builtins.bool http2_origin: Specifies whether to enable HTTP/2 for back-to-origin traffic. Valid values:
         :param _builtins.int http2_origin_max_concurrency: The maximum number of concurrent HTTP/2 back-to-origin requests. Valid values: `1` to `512`. Default value: `128`.
         :param _builtins.bool keepalive: Specifies whether to enable the persistent connection feature. Valid values:
-        :param _builtins.int keepalive_requests: The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+        :param _builtins.int keepalive_requests: The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
                
                > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
         :param _builtins.int keepalive_timeout: Idle long connection timeout, value range: 1~60, default 15, unit: seconds.
                
                > **NOTE:**  How long the multiplexed long connection is idle and then released.
         :param _builtins.int max_body_size: The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+               
                > **NOTE:** This parameter is supported only by the Ultimate edition.
-        :param _builtins.int read_timeout: The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        :param _builtins.int read_timeout: The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         :param Sequence['DomainRedirectRequestHeaderArgs'] request_headers: The traffic marking field and value of the domain name, which is used to mark the traffic processed by WAF.
                By specifying custom request header fields and corresponding values, when the access traffic of the domain name passes through WAF, WAF automatically adds the set custom field value to the request header as a traffic mark, which facilitates the statistics of back-end services. See `request_headers` below.
         :param _builtins.bool retry: Specifies whether WAF retries if WAF fails to forward requests to the origin server. Valid values:
@@ -1628,10 +1680,12 @@ class DomainRedirect(dict):
         :param _builtins.str sni_host: The custom value of the SNI field. If you do not specify this parameter, the value of the `Host` header field is automatically used. In most cases, you do not need to specify a custom value for the SNI field. However, if you want WAF to use an SNI field whose value is different from the value of the Host header field in back-to-origin requests, you can specify a custom value for the SNI field.
                
                > **NOTE:**   This parameter is required only if you set `SniEnabled` to true.
-        :param _builtins.int write_timeout: The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        :param _builtins.int write_timeout: The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         :param _builtins.bool xff_proto: Specifies whether to use the X-Forward-For-Proto header field to pass the protocol used by WAF to forward requests to the origin server. Valid values:
         """
         pulumi.set(__self__, "loadbalance", loadbalance)
+        if backend_ports is not None:
+            pulumi.set(__self__, "backend_ports", backend_ports)
         if backends is not None:
             pulumi.set(__self__, "backends", backends)
         if backup_backends is not None:
@@ -1676,6 +1730,14 @@ class DomainRedirect(dict):
         return pulumi.get(self, "loadbalance")
 
     @_builtins.property
+    @pulumi.getter(name="backendPorts")
+    def backend_ports(self) -> Optional[Sequence['outputs.DomainRedirectBackendPort']]:
+        """
+        The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backend_ports` below.
+        """
+        return pulumi.get(self, "backend_ports")
+
+    @_builtins.property
     @pulumi.getter
     def backends(self) -> Optional[Sequence[_builtins.str]]:
         """
@@ -1699,7 +1761,7 @@ class DomainRedirect(dict):
     def connect_timeout(self) -> Optional[_builtins.int]:
         """
         Connection timeout duration. Unit: seconds.
-        Value range: 1~3600. Default value: 5.
+        Value range: 1~3600. Default value: `5`.
         """
         return pulumi.get(self, "connect_timeout")
 
@@ -1739,7 +1801,7 @@ class DomainRedirect(dict):
     @pulumi.getter(name="keepaliveRequests")
     def keepalive_requests(self) -> Optional[_builtins.int]:
         """
-        The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+        The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 
         > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
         """
@@ -1760,6 +1822,7 @@ class DomainRedirect(dict):
     def max_body_size(self) -> Optional[_builtins.int]:
         """
         The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+
         > **NOTE:** This parameter is supported only by the Ultimate edition.
         """
         return pulumi.get(self, "max_body_size")
@@ -1768,7 +1831,7 @@ class DomainRedirect(dict):
     @pulumi.getter(name="readTimeout")
     def read_timeout(self) -> Optional[_builtins.int]:
         """
-        The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         """
         return pulumi.get(self, "read_timeout")
 
@@ -1811,7 +1874,7 @@ class DomainRedirect(dict):
     @pulumi.getter(name="writeTimeout")
     def write_timeout(self) -> Optional[_builtins.int]:
         """
-        The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         """
         return pulumi.get(self, "write_timeout")
 
@@ -1822,6 +1885,68 @@ class DomainRedirect(dict):
         Specifies whether to use the X-Forward-For-Proto header field to pass the protocol used by WAF to forward requests to the origin server. Valid values:
         """
         return pulumi.get(self, "xff_proto")
+
+
+@pulumi.output_type
+class DomainRedirectBackendPort(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backendPort":
+            suggest = "backend_port"
+        elif key == "listenPort":
+            suggest = "listen_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DomainRedirectBackendPort. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DomainRedirectBackendPort.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DomainRedirectBackendPort.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 backend_port: Optional[_builtins.int] = None,
+                 listen_port: Optional[_builtins.int] = None,
+                 protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int backend_port: The back-to-source port. Valid values: `1` to `65535`. Required together with `listen_port` and `protocol`.
+        :param _builtins.int listen_port: The listening port. Valid values: `1` to `65535`. Required together with `backend_port` and `protocol`.
+        :param _builtins.str protocol: The protocol type. Valid values: `http` and `https`. Required together with `listen_port` and `backend_port`.
+        """
+        if backend_port is not None:
+            pulumi.set(__self__, "backend_port", backend_port)
+        if listen_port is not None:
+            pulumi.set(__self__, "listen_port", listen_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter(name="backendPort")
+    def backend_port(self) -> Optional[_builtins.int]:
+        """
+        The back-to-source port. Valid values: `1` to `65535`. Required together with `listen_port` and `protocol`.
+        """
+        return pulumi.get(self, "backend_port")
+
+    @_builtins.property
+    @pulumi.getter(name="listenPort")
+    def listen_port(self) -> Optional[_builtins.int]:
+        """
+        The listening port. Valid values: `1` to `65535`. Required together with `backend_port` and `protocol`.
+        """
+        return pulumi.get(self, "listen_port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        The protocol type. Valid values: `http` and `https`. Required together with `listen_port` and `backend_port`.
+        """
+        return pulumi.get(self, "protocol")
 
 
 @pulumi.output_type
@@ -1865,12 +1990,12 @@ class GetAddressBooksBookResult(dict):
                  description: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str address_book_id: The ID of the Address Book.
-        :param _builtins.str address_book_name: The name of the Address Book.
-        :param _builtins.str address_book_type: The type of the Address Book. Valid values: `ip`.
-        :param Sequence[_builtins.str] address_lists: The address list of the Address Book. **NOTE:** This field is only available when `enable_details` is `true`.
-        :param _builtins.str description: The description of the Address Book.
-        :param _builtins.str id: The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
+        :param _builtins.str address_book_id: (String) The ID of the Address Book.
+        :param _builtins.str address_book_name: (String) The name of the Address Book.
+        :param _builtins.str address_book_type: (String) The type of the Address Book. Valid values: `ip`.
+        :param Sequence[_builtins.str] address_lists: (Set) The address list of the Address Book.
+        :param _builtins.str description: (String) The description of the Address Book.
+        :param _builtins.str id: (String) The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
         """
         pulumi.set(__self__, "address_book_id", address_book_id)
         pulumi.set(__self__, "address_book_name", address_book_name)
@@ -1883,7 +2008,7 @@ class GetAddressBooksBookResult(dict):
     @pulumi.getter(name="addressBookId")
     def address_book_id(self) -> _builtins.str:
         """
-        The ID of the Address Book.
+        (String) The ID of the Address Book.
         """
         return pulumi.get(self, "address_book_id")
 
@@ -1891,7 +2016,7 @@ class GetAddressBooksBookResult(dict):
     @pulumi.getter(name="addressBookName")
     def address_book_name(self) -> _builtins.str:
         """
-        The name of the Address Book.
+        (String) The name of the Address Book.
         """
         return pulumi.get(self, "address_book_name")
 
@@ -1899,7 +2024,7 @@ class GetAddressBooksBookResult(dict):
     @pulumi.getter(name="addressBookType")
     def address_book_type(self) -> _builtins.str:
         """
-        The type of the Address Book. Valid values: `ip`.
+        (String) The type of the Address Book. Valid values: `ip`.
         """
         return pulumi.get(self, "address_book_type")
 
@@ -1907,7 +2032,7 @@ class GetAddressBooksBookResult(dict):
     @pulumi.getter(name="addressLists")
     def address_lists(self) -> Sequence[_builtins.str]:
         """
-        The address list of the Address Book. **NOTE:** This field is only available when `enable_details` is `true`.
+        (Set) The address list of the Address Book.
         """
         return pulumi.get(self, "address_lists")
 
@@ -1915,7 +2040,7 @@ class GetAddressBooksBookResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Address Book.
+        (String) The description of the Address Book.
         """
         return pulumi.get(self, "description")
 
@@ -1923,9 +2048,177 @@ class GetAddressBooksBookResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
+        (String) The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
         """
         return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class GetDefenseResourceLogStatusesStatusResult(dict):
+    def __init__(__self__, *,
+                 resource: _builtins.str,
+                 status: _builtins.bool):
+        """
+        :param _builtins.str resource: (String) The name of the protection object.
+        :param _builtins.bool status: (Bool) Whether log collection is enabled for the protection object. `true` means enabled and `false` means disabled.
+        """
+        pulumi.set(__self__, "resource", resource)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> _builtins.str:
+        """
+        (String) The name of the protection object.
+        """
+        return pulumi.get(self, "resource")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.bool:
+        """
+        (Bool) Whether log collection is enabled for the protection object. `true` means enabled and `false` means disabled.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetDefenseResourcesResourceResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 gmt_create: _builtins.int,
+                 gmt_modified: _builtins.int,
+                 instance_id: _builtins.str,
+                 owner_user_id: _builtins.str,
+                 pattern: _builtins.str,
+                 product: _builtins.str,
+                 resource: _builtins.str,
+                 resource_group: _builtins.str,
+                 resource_manager_resource_group_id: _builtins.str,
+                 resource_origin: _builtins.str,
+                 resource_status: _builtins.str):
+        """
+        :param _builtins.str description: (String) The description of the protection object.
+        :param _builtins.int gmt_create: (Int) The time when the protection object was created, in milliseconds.
+        :param _builtins.int gmt_modified: (Int) The time when the protection object was last modified, in milliseconds.
+        :param _builtins.str instance_id: The ID of the WAF 3.0 instance that owns the protection objects, such as `waf-cn-zz11zcl****`. The instance ID can be read from the `wafv3_get_instances` data source or the WAF console.
+        :param _builtins.str owner_user_id: (String) The ID of the account that owns the protection object in a multi-account management scenario.
+        :param _builtins.str pattern: (String) The protection pattern of the object, for example `domain`.
+        :param _builtins.str product: The asset type of the protection objects to return. Valid values: `waf`, `alb`, `clb`, `ecs`, `mse` and `fc`. `waf` means objects connected through CNAME or another WAF-only method, while the other values mean objects connected through that cloud product. When it is not set, protection objects of every asset type are returned.
+        :param _builtins.str resource: (String) The name of the protection object, for example an ALB protection object such as `alb-wewbb23dfsetetcic1242-0****`. This is the name accepted by `wafv3.DefenseResourceLogStatus` and `wafv3_get_defense_resource_log_statuses`.
+        :param _builtins.str resource_group: (String) The name of the protection object group the object belongs to.
+        :param _builtins.str resource_manager_resource_group_id: (String) The ID of the Alibaba Cloud resource group that contains the protection object.
+        :param _builtins.str resource_origin: (String) How the protection object was added, for example `custom`.
+        :param _builtins.str resource_status: (String) The status of the protection object. Valid values: `initializing`, `active` and `init_failed`.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "gmt_create", gmt_create)
+        pulumi.set(__self__, "gmt_modified", gmt_modified)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "owner_user_id", owner_user_id)
+        pulumi.set(__self__, "pattern", pattern)
+        pulumi.set(__self__, "product", product)
+        pulumi.set(__self__, "resource", resource)
+        pulumi.set(__self__, "resource_group", resource_group)
+        pulumi.set(__self__, "resource_manager_resource_group_id", resource_manager_resource_group_id)
+        pulumi.set(__self__, "resource_origin", resource_origin)
+        pulumi.set(__self__, "resource_status", resource_status)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (String) The description of the protection object.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="gmtCreate")
+    def gmt_create(self) -> _builtins.int:
+        """
+        (Int) The time when the protection object was created, in milliseconds.
+        """
+        return pulumi.get(self, "gmt_create")
+
+    @_builtins.property
+    @pulumi.getter(name="gmtModified")
+    def gmt_modified(self) -> _builtins.int:
+        """
+        (Int) The time when the protection object was last modified, in milliseconds.
+        """
+        return pulumi.get(self, "gmt_modified")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the WAF 3.0 instance that owns the protection objects, such as `waf-cn-zz11zcl****`. The instance ID can be read from the `wafv3_get_instances` data source or the WAF console.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ownerUserId")
+    def owner_user_id(self) -> _builtins.str:
+        """
+        (String) The ID of the account that owns the protection object in a multi-account management scenario.
+        """
+        return pulumi.get(self, "owner_user_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def pattern(self) -> _builtins.str:
+        """
+        (String) The protection pattern of the object, for example `domain`.
+        """
+        return pulumi.get(self, "pattern")
+
+    @_builtins.property
+    @pulumi.getter
+    def product(self) -> _builtins.str:
+        """
+        The asset type of the protection objects to return. Valid values: `waf`, `alb`, `clb`, `ecs`, `mse` and `fc`. `waf` means objects connected through CNAME or another WAF-only method, while the other values mean objects connected through that cloud product. When it is not set, protection objects of every asset type are returned.
+        """
+        return pulumi.get(self, "product")
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> _builtins.str:
+        """
+        (String) The name of the protection object, for example an ALB protection object such as `alb-wewbb23dfsetetcic1242-0****`. This is the name accepted by `wafv3.DefenseResourceLogStatus` and `wafv3_get_defense_resource_log_statuses`.
+        """
+        return pulumi.get(self, "resource")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroup")
+    def resource_group(self) -> _builtins.str:
+        """
+        (String) The name of the protection object group the object belongs to.
+        """
+        return pulumi.get(self, "resource_group")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceManagerResourceGroupId")
+    def resource_manager_resource_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Alibaba Cloud resource group that contains the protection object.
+        """
+        return pulumi.get(self, "resource_manager_resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOrigin")
+    def resource_origin(self) -> _builtins.str:
+        """
+        (String) How the protection object was added, for example `custom`.
+        """
+        return pulumi.get(self, "resource_origin")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceStatus")
+    def resource_status(self) -> _builtins.str:
+        """
+        (String) The status of the protection object. Valid values: `initializing`, `active` and `init_failed`.
+        """
+        return pulumi.get(self, "resource_status")
 
 
 @pulumi.output_type
@@ -1944,16 +2237,16 @@ class GetDefenseRulesRuleResult(dict):
                  template_id: _builtins.int):
         """
         :param Sequence['GetDefenseRulesRuleConfigArgs'] configs: Rule configuration content, in JSON format, constructed with a series of parameters.
-        :param _builtins.str defense_origin: Sources of protection.
-        :param _builtins.str defense_scene: The WAF protection scenario to be created.
+        :param _builtins.str defense_origin: (String) Sources of protection.
+        :param _builtins.str defense_scene: (String) The WAF protection scenario to be created.
         :param _builtins.str defense_type: The protection rule type. Value:
-        :param _builtins.str gmt_modified: The modification time of the protection rule.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str resource: The protection object corresponding to the rule to be queried.
-        :param _builtins.int rule_id: The protection rule ID.
-        :param _builtins.str rule_name: The rule name.
-        :param _builtins.int rule_status: Protection rule status.
-        :param _builtins.int template_id: The protection template ID of the protection rule to be created.
+        :param _builtins.str gmt_modified: (String) The modification time of the protection rule.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str resource: (String) The protection object corresponding to the rule to be queried.
+        :param _builtins.int rule_id: (String) The ID of the core Web protection rule.
+        :param _builtins.str rule_name: (String) The rule name.
+        :param _builtins.int rule_status: (Int) The status of Web core protection rules.
+        :param _builtins.int template_id: (Int) The protection template ID of the protection rule to be created.
         """
         pulumi.set(__self__, "configs", configs)
         pulumi.set(__self__, "defense_origin", defense_origin)
@@ -1979,7 +2272,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="defenseOrigin")
     def defense_origin(self) -> _builtins.str:
         """
-        Sources of protection.
+        (String) Sources of protection.
         """
         return pulumi.get(self, "defense_origin")
 
@@ -1987,7 +2280,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> _builtins.str:
         """
-        The WAF protection scenario to be created.
+        (String) The WAF protection scenario to be created.
         """
         return pulumi.get(self, "defense_scene")
 
@@ -2003,7 +2296,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        The modification time of the protection rule.
+        (String) The modification time of the protection rule.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -2011,7 +2304,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2019,7 +2312,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter
     def resource(self) -> _builtins.str:
         """
-        The protection object corresponding to the rule to be queried.
+        (String) The protection object corresponding to the rule to be queried.
         """
         return pulumi.get(self, "resource")
 
@@ -2027,7 +2320,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> _builtins.int:
         """
-        The protection rule ID.
+        (String) The ID of the core Web protection rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -2035,7 +2328,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> _builtins.str:
         """
-        The rule name.
+        (String) The rule name.
         """
         return pulumi.get(self, "rule_name")
 
@@ -2043,7 +2336,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="ruleStatus")
     def rule_status(self) -> _builtins.int:
         """
-        Protection rule status.
+        (Int) The status of Web core protection rules.
         """
         return pulumi.get(self, "rule_status")
 
@@ -2051,7 +2344,7 @@ class GetDefenseRulesRuleResult(dict):
     @pulumi.getter(name="templateId")
     def template_id(self) -> _builtins.int:
         """
-        The protection template ID of the protection rule to be created.
+        (Int) The protection template ID of the protection rule to be created.
         """
         return pulumi.get(self, "template_id")
 
@@ -2084,29 +2377,29 @@ class GetDefenseRulesRuleConfigResult(dict):
                  url: _builtins.str,
                  waf_base_configs: Sequence['outputs.GetDefenseRulesRuleConfigWafBaseConfigResult']):
         """
-        :param _builtins.str abroad_regions: The regions outside China from which you want to block requests.
+        :param _builtins.str abroad_regions: (String) The regions outside China from which you want to block requests.
         :param Sequence['GetDefenseRulesRuleConfigAccountIdentifierArgs'] account_identifiers: The policies for account extraction.
-        :param _builtins.bool auto_update: Whether the new Web core protection rules are automatically updated.
-        :param Sequence[_builtins.str] bypass_regular_rules: The list of regular rule IDs that are not detected.
-        :param Sequence[_builtins.str] bypass_regular_types: The regular rule type is not detected.
-        :param Sequence[_builtins.str] bypass_tags: The modules to which the whitelist applies.
-        :param _builtins.str cc_effect: Set the effective range of the speed limit.
-        :param _builtins.int cc_status: Whether to open the speed limit.
-        :param _builtins.str cn_regions: The regions in China from which you want to block requests.
-        :param Sequence[_builtins.str] codec_lists: The type to enable decoding.
+        :param _builtins.bool auto_update: (Bool) Whether the new Web core protection rules are automatically updated.
+        :param Sequence[_builtins.str] bypass_regular_rules: (Set) The list of regular rule IDs that are not detected.
+        :param Sequence[_builtins.str] bypass_regular_types: (Set) The regular rule type is not detected.
+        :param Sequence[_builtins.str] bypass_tags: (Set) The modules to which the whitelist applies.
+        :param _builtins.str cc_effect: (String) Set the effective range of the speed limit.
+        :param _builtins.int cc_status: (Int) Whether to open the speed limit.
+        :param _builtins.str cn_regions: (String) The regions in China from which you want to block requests.
+        :param Sequence[_builtins.str] codec_lists: (Set) The type to enable decoding.
         :param Sequence['GetDefenseRulesRuleConfigConditionArgs'] conditions: The traffic characteristics of ACL, which are described in JSON format.
         :param Sequence['GetDefenseRulesRuleConfigGrayConfigArgs'] gray_configs: The canary release configuration for the rule.
-        :param _builtins.int gray_status: Specifies whether to enable canary release for the rule.
-        :param _builtins.int mode: The HTTP flood protection mode.
-        :param _builtins.str protocol: The protocol type of the cached page address.
+        :param _builtins.int gray_status: (Int) Specifies whether to enable canary release for the rule.
+        :param _builtins.int mode: (Int) The HTTP flood protection mode.
+        :param _builtins.str protocol: (String) The protocol type of the cached page address.
         :param Sequence['GetDefenseRulesRuleConfigRateLimitArgs'] rate_limits: The detailed speed limit configuration, which is described in the JSON string format.
-        :param Sequence[_builtins.str] remote_addrs: The IP addresses that you want to add to the blacklist.
-        :param _builtins.str rule_action: Web core protection rule action.
-        :param _builtins.int throttle_threhold: The throttling threshold.
-        :param _builtins.str throttle_type: The throttling method.
+        :param Sequence[_builtins.str] remote_addrs: (Set) The IP addresses that you want to add to the blacklist.
+        :param _builtins.str rule_action: (String) Web core protection rule action.
+        :param _builtins.int throttle_threhold: (Int) The throttling threshold.
+        :param _builtins.str throttle_type: (String) The throttling method.
         :param Sequence['GetDefenseRulesRuleConfigTimeConfigArgs'] time_configs: The scheduled rule configuration.
-        :param _builtins.str ua: The User-Agent string that is allowed for access to the address.
-        :param _builtins.str url: The address of the cached page.
+        :param _builtins.str ua: (String) The User-Agent string that is allowed for access to the address.
+        :param _builtins.str url: (String) The address of the cached page.
         :param Sequence['GetDefenseRulesRuleConfigWafBaseConfigArgs'] waf_base_configs: The configuration of the Web core protection rules to be modified.
         """
         pulumi.set(__self__, "abroad_regions", abroad_regions)
@@ -2138,7 +2431,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="abroadRegions")
     def abroad_regions(self) -> _builtins.str:
         """
-        The regions outside China from which you want to block requests.
+        (String) The regions outside China from which you want to block requests.
         """
         return pulumi.get(self, "abroad_regions")
 
@@ -2154,7 +2447,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="autoUpdate")
     def auto_update(self) -> _builtins.bool:
         """
-        Whether the new Web core protection rules are automatically updated.
+        (Bool) Whether the new Web core protection rules are automatically updated.
         """
         return pulumi.get(self, "auto_update")
 
@@ -2162,7 +2455,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="bypassRegularRules")
     def bypass_regular_rules(self) -> Sequence[_builtins.str]:
         """
-        The list of regular rule IDs that are not detected.
+        (Set) The list of regular rule IDs that are not detected.
         """
         return pulumi.get(self, "bypass_regular_rules")
 
@@ -2170,7 +2463,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="bypassRegularTypes")
     def bypass_regular_types(self) -> Sequence[_builtins.str]:
         """
-        The regular rule type is not detected.
+        (Set) The regular rule type is not detected.
         """
         return pulumi.get(self, "bypass_regular_types")
 
@@ -2178,7 +2471,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="bypassTags")
     def bypass_tags(self) -> Sequence[_builtins.str]:
         """
-        The modules to which the whitelist applies.
+        (Set) The modules to which the whitelist applies.
         """
         return pulumi.get(self, "bypass_tags")
 
@@ -2186,7 +2479,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="ccEffect")
     def cc_effect(self) -> _builtins.str:
         """
-        Set the effective range of the speed limit.
+        (String) Set the effective range of the speed limit.
         """
         return pulumi.get(self, "cc_effect")
 
@@ -2194,7 +2487,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="ccStatus")
     def cc_status(self) -> _builtins.int:
         """
-        Whether to open the speed limit.
+        (Int) Whether to open the speed limit.
         """
         return pulumi.get(self, "cc_status")
 
@@ -2202,7 +2495,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="cnRegions")
     def cn_regions(self) -> _builtins.str:
         """
-        The regions in China from which you want to block requests.
+        (String) The regions in China from which you want to block requests.
         """
         return pulumi.get(self, "cn_regions")
 
@@ -2210,7 +2503,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="codecLists")
     def codec_lists(self) -> Sequence[_builtins.str]:
         """
-        The type to enable decoding.
+        (Set) The type to enable decoding.
         """
         return pulumi.get(self, "codec_lists")
 
@@ -2234,7 +2527,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="grayStatus")
     def gray_status(self) -> _builtins.int:
         """
-        Specifies whether to enable canary release for the rule.
+        (Int) Specifies whether to enable canary release for the rule.
         """
         return pulumi.get(self, "gray_status")
 
@@ -2242,7 +2535,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.int:
         """
-        The HTTP flood protection mode.
+        (Int) The HTTP flood protection mode.
         """
         return pulumi.get(self, "mode")
 
@@ -2250,7 +2543,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol type of the cached page address.
+        (String) The protocol type of the cached page address.
         """
         return pulumi.get(self, "protocol")
 
@@ -2266,7 +2559,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="remoteAddrs")
     def remote_addrs(self) -> Sequence[_builtins.str]:
         """
-        The IP addresses that you want to add to the blacklist.
+        (Set) The IP addresses that you want to add to the blacklist.
         """
         return pulumi.get(self, "remote_addrs")
 
@@ -2274,7 +2567,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> _builtins.str:
         """
-        Web core protection rule action.
+        (String) Web core protection rule action.
         """
         return pulumi.get(self, "rule_action")
 
@@ -2282,7 +2575,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="throttleThrehold")
     def throttle_threhold(self) -> _builtins.int:
         """
-        The throttling threshold.
+        (Int) The throttling threshold.
         """
         return pulumi.get(self, "throttle_threhold")
 
@@ -2290,7 +2583,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter(name="throttleType")
     def throttle_type(self) -> _builtins.str:
         """
-        The throttling method.
+        (String) The throttling method.
         """
         return pulumi.get(self, "throttle_type")
 
@@ -2306,7 +2599,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter
     def ua(self) -> _builtins.str:
         """
-        The User-Agent string that is allowed for access to the address.
+        (String) The User-Agent string that is allowed for access to the address.
         """
         return pulumi.get(self, "ua")
 
@@ -2314,7 +2607,7 @@ class GetDefenseRulesRuleConfigResult(dict):
     @pulumi.getter
     def url(self) -> _builtins.str:
         """
-        The address of the cached page.
+        (String) The address of the cached page.
         """
         return pulumi.get(self, "url")
 
@@ -2336,11 +2629,11 @@ class GetDefenseRulesRuleConfigAccountIdentifierResult(dict):
                  priority: _builtins.int,
                  sub_key: _builtins.str):
         """
-        :param _builtins.str decode_type: The authentication mode.
-        :param _builtins.str key: Match field.
-        :param _builtins.str position: The field that stores the decoded account information.
-        :param _builtins.int priority: The priority of the current extraction configuration.
-        :param _builtins.str sub_key: The characteristics of the statistical object.
+        :param _builtins.str decode_type: (String) The authentication mode.
+        :param _builtins.str key: (String) Match field.
+        :param _builtins.str position: (String) The field that stores the decoded account information.
+        :param _builtins.int priority: (Int) The priority of the current extraction configuration.
+        :param _builtins.str sub_key: (String) The characteristics of the statistical object.
         """
         pulumi.set(__self__, "decode_type", decode_type)
         pulumi.set(__self__, "key", key)
@@ -2352,7 +2645,7 @@ class GetDefenseRulesRuleConfigAccountIdentifierResult(dict):
     @pulumi.getter(name="decodeType")
     def decode_type(self) -> _builtins.str:
         """
-        The authentication mode.
+        (String) The authentication mode.
         """
         return pulumi.get(self, "decode_type")
 
@@ -2360,7 +2653,7 @@ class GetDefenseRulesRuleConfigAccountIdentifierResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Match field.
+        (String) Match field.
         """
         return pulumi.get(self, "key")
 
@@ -2368,7 +2661,7 @@ class GetDefenseRulesRuleConfigAccountIdentifierResult(dict):
     @pulumi.getter
     def position(self) -> _builtins.str:
         """
-        The field that stores the decoded account information.
+        (String) The field that stores the decoded account information.
         """
         return pulumi.get(self, "position")
 
@@ -2376,7 +2669,7 @@ class GetDefenseRulesRuleConfigAccountIdentifierResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the current extraction configuration.
+        (Int) The priority of the current extraction configuration.
         """
         return pulumi.get(self, "priority")
 
@@ -2384,7 +2677,7 @@ class GetDefenseRulesRuleConfigAccountIdentifierResult(dict):
     @pulumi.getter(name="subKey")
     def sub_key(self) -> _builtins.str:
         """
-        The characteristics of the statistical object.
+        (String) The characteristics of the statistical object.
         """
         return pulumi.get(self, "sub_key")
 
@@ -2397,10 +2690,10 @@ class GetDefenseRulesRuleConfigConditionResult(dict):
                  sub_key: _builtins.str,
                  values: _builtins.str):
         """
-        :param _builtins.str key: Match field.
-        :param _builtins.str op_value: Logical character.
-        :param _builtins.str sub_key: The characteristics of the statistical object.
-        :param _builtins.str values: Match the content and fill in the corresponding content as needed.
+        :param _builtins.str key: (String) Match field.
+        :param _builtins.str op_value: (String) Logical character.
+        :param _builtins.str sub_key: (String) The characteristics of the statistical object.
+        :param _builtins.str values: (String) Match the content and fill in the corresponding content as needed.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "op_value", op_value)
@@ -2411,7 +2704,7 @@ class GetDefenseRulesRuleConfigConditionResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Match field.
+        (String) Match field.
         """
         return pulumi.get(self, "key")
 
@@ -2419,7 +2712,7 @@ class GetDefenseRulesRuleConfigConditionResult(dict):
     @pulumi.getter(name="opValue")
     def op_value(self) -> _builtins.str:
         """
-        Logical character.
+        (String) Logical character.
         """
         return pulumi.get(self, "op_value")
 
@@ -2427,7 +2720,7 @@ class GetDefenseRulesRuleConfigConditionResult(dict):
     @pulumi.getter(name="subKey")
     def sub_key(self) -> _builtins.str:
         """
-        The characteristics of the statistical object.
+        (String) The characteristics of the statistical object.
         """
         return pulumi.get(self, "sub_key")
 
@@ -2435,7 +2728,7 @@ class GetDefenseRulesRuleConfigConditionResult(dict):
     @pulumi.getter
     def values(self) -> _builtins.str:
         """
-        Match the content and fill in the corresponding content as needed.
+        (String) Match the content and fill in the corresponding content as needed.
         """
         return pulumi.get(self, "values")
 
@@ -2447,9 +2740,9 @@ class GetDefenseRulesRuleConfigGrayConfigResult(dict):
                  gray_sub_key: _builtins.str,
                  gray_target: _builtins.str):
         """
-        :param _builtins.int gray_rate: The percentage of traffic for which the canary release takes effect.
-        :param _builtins.str gray_sub_key: The sub-feature of the statistical object.
-        :param _builtins.str gray_target: The type of the canary release object.
+        :param _builtins.int gray_rate: (Int) The percentage of traffic for which the canary release takes effect.
+        :param _builtins.str gray_sub_key: (String) The sub-feature of the statistical object.
+        :param _builtins.str gray_target: (String) The type of the canary release object.
         """
         pulumi.set(__self__, "gray_rate", gray_rate)
         pulumi.set(__self__, "gray_sub_key", gray_sub_key)
@@ -2459,7 +2752,7 @@ class GetDefenseRulesRuleConfigGrayConfigResult(dict):
     @pulumi.getter(name="grayRate")
     def gray_rate(self) -> _builtins.int:
         """
-        The percentage of traffic for which the canary release takes effect.
+        (Int) The percentage of traffic for which the canary release takes effect.
         """
         return pulumi.get(self, "gray_rate")
 
@@ -2467,7 +2760,7 @@ class GetDefenseRulesRuleConfigGrayConfigResult(dict):
     @pulumi.getter(name="graySubKey")
     def gray_sub_key(self) -> _builtins.str:
         """
-        The sub-feature of the statistical object.
+        (String) The sub-feature of the statistical object.
         """
         return pulumi.get(self, "gray_sub_key")
 
@@ -2475,7 +2768,7 @@ class GetDefenseRulesRuleConfigGrayConfigResult(dict):
     @pulumi.getter(name="grayTarget")
     def gray_target(self) -> _builtins.str:
         """
-        The type of the canary release object.
+        (String) The type of the canary release object.
         """
         return pulumi.get(self, "gray_target")
 
@@ -2490,12 +2783,12 @@ class GetDefenseRulesRuleConfigRateLimitResult(dict):
                  threshold: _builtins.int,
                  ttl: _builtins.int):
         """
-        :param _builtins.int interval: The statistical period, in seconds.
+        :param _builtins.int interval: (Int) The statistical period, in seconds.
         :param Sequence['GetDefenseRulesRuleConfigRateLimitStatusArgs'] statuses: Response code frequency setting.
-        :param _builtins.str sub_key: The characteristics of the statistical object.
-        :param _builtins.str target: The type of the statistical object.
-        :param _builtins.int threshold: The maximum number of requests that can be sent from a statistical object.
-        :param _builtins.int ttl: The period of time during which you want the specified action to be valid.
+        :param _builtins.str sub_key: (String) The characteristics of the statistical object.
+        :param _builtins.str target: (String) The type of the statistical object.
+        :param _builtins.int threshold: (Int) The maximum number of requests that can be sent from a statistical object.
+        :param _builtins.int ttl: (Int) The period of time during which you want the specified action to be valid.
         """
         pulumi.set(__self__, "interval", interval)
         pulumi.set(__self__, "statuses", statuses)
@@ -2508,7 +2801,7 @@ class GetDefenseRulesRuleConfigRateLimitResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.int:
         """
-        The statistical period, in seconds.
+        (Int) The statistical period, in seconds.
         """
         return pulumi.get(self, "interval")
 
@@ -2524,7 +2817,7 @@ class GetDefenseRulesRuleConfigRateLimitResult(dict):
     @pulumi.getter(name="subKey")
     def sub_key(self) -> _builtins.str:
         """
-        The characteristics of the statistical object.
+        (String) The characteristics of the statistical object.
         """
         return pulumi.get(self, "sub_key")
 
@@ -2532,7 +2825,7 @@ class GetDefenseRulesRuleConfigRateLimitResult(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        The type of the statistical object.
+        (String) The type of the statistical object.
         """
         return pulumi.get(self, "target")
 
@@ -2540,7 +2833,7 @@ class GetDefenseRulesRuleConfigRateLimitResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.int:
         """
-        The maximum number of requests that can be sent from a statistical object.
+        (Int) The maximum number of requests that can be sent from a statistical object.
         """
         return pulumi.get(self, "threshold")
 
@@ -2548,7 +2841,7 @@ class GetDefenseRulesRuleConfigRateLimitResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        The period of time during which you want the specified action to be valid.
+        (Int) The period of time during which you want the specified action to be valid.
         """
         return pulumi.get(self, "ttl")
 
@@ -2560,9 +2853,9 @@ class GetDefenseRulesRuleConfigRateLimitStatusResult(dict):
                  count: _builtins.int,
                  ratio: _builtins.int):
         """
-        :param _builtins.int code: Required.
-        :param _builtins.int count: The threshold for the number of occurrences.
-        :param _builtins.int ratio: The threshold for the proportion of occurrences (percentage).
+        :param _builtins.int code: (Int) Required.
+        :param _builtins.int count: (Int) The threshold for the number of occurrences.
+        :param _builtins.int ratio: (Int) The threshold for the proportion of occurrences (percentage).
         """
         pulumi.set(__self__, "code", code)
         pulumi.set(__self__, "count", count)
@@ -2572,7 +2865,7 @@ class GetDefenseRulesRuleConfigRateLimitStatusResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.int:
         """
-        Required.
+        (Int) Required.
         """
         return pulumi.get(self, "code")
 
@@ -2580,7 +2873,7 @@ class GetDefenseRulesRuleConfigRateLimitStatusResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        The threshold for the number of occurrences.
+        (Int) The threshold for the number of occurrences.
         """
         return pulumi.get(self, "count")
 
@@ -2588,7 +2881,7 @@ class GetDefenseRulesRuleConfigRateLimitStatusResult(dict):
     @pulumi.getter
     def ratio(self) -> _builtins.int:
         """
-        The threshold for the proportion of occurrences (percentage).
+        (Int) The threshold for the proportion of occurrences (percentage).
         """
         return pulumi.get(self, "ratio")
 
@@ -2602,8 +2895,8 @@ class GetDefenseRulesRuleConfigTimeConfigResult(dict):
                  week_time_periods: Sequence['outputs.GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodResult']):
         """
         :param Sequence['GetDefenseRulesRuleConfigTimeConfigTimePeriodArgs'] time_periods: The time period during which the rule is effective.
-        :param _builtins.str time_scope: The effective period of the rule.
-        :param _builtins.int time_zone: The time zone in which the rule is effective.
+        :param _builtins.str time_scope: (String) The effective period of the rule.
+        :param _builtins.int time_zone: (Int) The time zone in which the rule is effective.
         :param Sequence['GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodArgs'] week_time_periods: The periodic time period during which the rule is effective.
         """
         pulumi.set(__self__, "time_periods", time_periods)
@@ -2623,7 +2916,7 @@ class GetDefenseRulesRuleConfigTimeConfigResult(dict):
     @pulumi.getter(name="timeScope")
     def time_scope(self) -> _builtins.str:
         """
-        The effective period of the rule.
+        (String) The effective period of the rule.
         """
         return pulumi.get(self, "time_scope")
 
@@ -2631,7 +2924,7 @@ class GetDefenseRulesRuleConfigTimeConfigResult(dict):
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> _builtins.int:
         """
-        The time zone in which the rule is effective.
+        (Int) The time zone in which the rule is effective.
         """
         return pulumi.get(self, "time_zone")
 
@@ -2650,8 +2943,8 @@ class GetDefenseRulesRuleConfigTimeConfigTimePeriodResult(dict):
                  end: _builtins.int,
                  start: _builtins.int):
         """
-        :param _builtins.int end: The end time of each day when the rule is effective.
-        :param _builtins.int start: The start time of each day when the rule is effective.
+        :param _builtins.int end: (Int) The end time of each day when the rule is effective.
+        :param _builtins.int start: (Int) The start time of each day when the rule is effective.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "start", start)
@@ -2660,7 +2953,7 @@ class GetDefenseRulesRuleConfigTimeConfigTimePeriodResult(dict):
     @pulumi.getter
     def end(self) -> _builtins.int:
         """
-        The end time of each day when the rule is effective.
+        (Int) The end time of each day when the rule is effective.
         """
         return pulumi.get(self, "end")
 
@@ -2668,7 +2961,7 @@ class GetDefenseRulesRuleConfigTimeConfigTimePeriodResult(dict):
     @pulumi.getter
     def start(self) -> _builtins.int:
         """
-        The start time of each day when the rule is effective.
+        (Int) The start time of each day when the rule is effective.
         """
         return pulumi.get(self, "start")
 
@@ -2679,7 +2972,7 @@ class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodResult(dict):
                  day: _builtins.str,
                  day_periods: Sequence['outputs.GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodResult']):
         """
-        :param _builtins.str day: The time period of each day when the rule is effective.
+        :param _builtins.str day: (String) The time period of each day when the rule is effective.
         :param Sequence['GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodArgs'] day_periods: The time period of each day when the rule is effective.
         """
         pulumi.set(__self__, "day", day)
@@ -2689,7 +2982,7 @@ class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodResult(dict):
     @pulumi.getter
     def day(self) -> _builtins.str:
         """
-        The time period of each day when the rule is effective.
+        (String) The time period of each day when the rule is effective.
         """
         return pulumi.get(self, "day")
 
@@ -2708,8 +3001,8 @@ class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodResult(dict):
                  end: _builtins.int,
                  start: _builtins.int):
         """
-        :param _builtins.int end: The end time of each day when the rule is effective.
-        :param _builtins.int start: The start time of each day when the rule is effective.
+        :param _builtins.int end: (Int) The end time of each day when the rule is effective.
+        :param _builtins.int start: (Int) The start time of each day when the rule is effective.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "start", start)
@@ -2718,7 +3011,7 @@ class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodResult(dict):
     @pulumi.getter
     def end(self) -> _builtins.int:
         """
-        The end time of each day when the rule is effective.
+        (Int) The end time of each day when the rule is effective.
         """
         return pulumi.get(self, "end")
 
@@ -2726,7 +3019,7 @@ class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodResult(dict):
     @pulumi.getter
     def start(self) -> _builtins.int:
         """
-        The start time of each day when the rule is effective.
+        (Int) The start time of each day when the rule is effective.
         """
         return pulumi.get(self, "start")
 
@@ -2738,7 +3031,7 @@ class GetDefenseRulesRuleConfigWafBaseConfigResult(dict):
                  rule_details: Sequence['outputs.GetDefenseRulesRuleConfigWafBaseConfigRuleDetailResult'],
                  rule_type: _builtins.str):
         """
-        :param _builtins.str rule_batch_operation_config: The batch operation on rules.
+        :param _builtins.str rule_batch_operation_config: (String) The batch operation on rules.
         :param Sequence['GetDefenseRulesRuleConfigWafBaseConfigRuleDetailArgs'] rule_details: The configuration of the Web core protection rules to be modified.
         :param _builtins.str rule_type: The protection rule type. Value:
         """
@@ -2750,7 +3043,7 @@ class GetDefenseRulesRuleConfigWafBaseConfigResult(dict):
     @pulumi.getter(name="ruleBatchOperationConfig")
     def rule_batch_operation_config(self) -> _builtins.str:
         """
-        The batch operation on rules.
+        (String) The batch operation on rules.
         """
         return pulumi.get(self, "rule_batch_operation_config")
 
@@ -2778,9 +3071,9 @@ class GetDefenseRulesRuleConfigWafBaseConfigRuleDetailResult(dict):
                  rule_id: _builtins.str,
                  rule_status: _builtins.int):
         """
-        :param _builtins.str rule_action: Web core protection rule action.
-        :param _builtins.str rule_id: The protection rule ID.
-        :param _builtins.int rule_status: Protection rule status.
+        :param _builtins.str rule_action: (String) Web core protection rule action.
+        :param _builtins.str rule_id: (String) The ID of the core Web protection rule.
+        :param _builtins.int rule_status: (Int) The status of Web core protection rules.
         """
         pulumi.set(__self__, "rule_action", rule_action)
         pulumi.set(__self__, "rule_id", rule_id)
@@ -2790,7 +3083,7 @@ class GetDefenseRulesRuleConfigWafBaseConfigRuleDetailResult(dict):
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> _builtins.str:
         """
-        Web core protection rule action.
+        (String) Web core protection rule action.
         """
         return pulumi.get(self, "rule_action")
 
@@ -2798,7 +3091,7 @@ class GetDefenseRulesRuleConfigWafBaseConfigRuleDetailResult(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> _builtins.str:
         """
-        The protection rule ID.
+        (String) The ID of the core Web protection rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -2806,7 +3099,7 @@ class GetDefenseRulesRuleConfigWafBaseConfigRuleDetailResult(dict):
     @pulumi.getter(name="ruleStatus")
     def rule_status(self) -> _builtins.int:
         """
-        Protection rule status.
+        (Int) The status of Web core protection rules.
         """
         return pulumi.get(self, "rule_status")
 
@@ -2823,14 +3116,14 @@ class GetDomainsDomainResult(dict):
                  resource_manager_resource_group_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str cname: The CNAME assigned by WAF to the domain name.
+        :param _builtins.str cname: (String) The CNAME assigned by WAF to the domain name.
         :param _builtins.str domain: The name of the domain name to query.
-        :param _builtins.str domain_id: The numeric domain ID assigned by WAF. Populated only when `enable_details` is `true`.
-        :param _builtins.str id: The ID of the domain. It formats as `<instance_id>:<domain>`.
+        :param _builtins.str domain_id: (String) The numeric domain ID assigned by WAF. Populated only when `enable_details` is `true`.
+        :param _builtins.str id: (String) The ID of the domain. It formats as `<instance_id>:<domain>`.
         :param Sequence['GetDomainsDomainListenArgs'] listens: Configure listening information
         :param Sequence['GetDomainsDomainRedirectArgs'] redirects: Configure forwarding information.
-        :param _builtins.str resource_manager_resource_group_id: The ID of the resource group.
-        :param _builtins.str status: The status of the domain.
+        :param _builtins.str resource_manager_resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str status: (String) The status of the domain.
         """
         pulumi.set(__self__, "cname", cname)
         pulumi.set(__self__, "domain", domain)
@@ -2845,7 +3138,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def cname(self) -> _builtins.str:
         """
-        The CNAME assigned by WAF to the domain name.
+        (String) The CNAME assigned by WAF to the domain name.
         """
         return pulumi.get(self, "cname")
 
@@ -2861,7 +3154,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        The numeric domain ID assigned by WAF. Populated only when `enable_details` is `true`.
+        (String) The numeric domain ID assigned by WAF. Populated only when `enable_details` is `true`.
         """
         return pulumi.get(self, "domain_id")
 
@@ -2869,7 +3162,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the domain. It formats as `<instance_id>:<domain>`.
+        (String) The ID of the domain. It formats as `<instance_id>:<domain>`.
         """
         return pulumi.get(self, "id")
 
@@ -2893,7 +3186,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="resourceManagerResourceGroupId")
     def resource_manager_resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_manager_resource_group_id")
 
@@ -2901,7 +3194,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the domain.
+        (String) The status of the domain.
         """
         return pulumi.get(self, "status")
 
@@ -2924,20 +3217,20 @@ class GetDomainsDomainListenResult(dict):
                  xff_header_mode: _builtins.int,
                  xff_headers: Sequence[_builtins.str]):
         """
-        :param _builtins.str cert_id: The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param _builtins.int cipher_suite: The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param Sequence[_builtins.str] custom_ciphers: The specific custom encryption suite to add.
-        :param _builtins.bool enable_tlsv3: Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param _builtins.bool exclusive_ip: Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
-        :param _builtins.bool focus_https: Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `https_ports` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
-        :param _builtins.bool http2_enabled: Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param Sequence[_builtins.int] http_ports: The listening port of the HTTP protocol.
-        :param Sequence[_builtins.int] https_ports: The listening port of the HTTPS protocol.
-        :param _builtins.bool ipv6_enabled: Whether IPv6 is turned on.
-        :param _builtins.str protection_resource: The type of protection resource to use.
-        :param _builtins.str tls_version: The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param _builtins.int xff_header_mode: WAF obtains the real IP address of the client.
-        :param Sequence[_builtins.str] xff_headers: Set the list of custom fields used to obtain the client IP address.
+        :param _builtins.str cert_id: (String) The ID of the certificate to be added. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param _builtins.int cipher_suite: (Int) The type of encryption suite to add. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param Sequence[_builtins.str] custom_ciphers: (List) The specific custom encryption suite to add.
+        :param _builtins.bool enable_tlsv3: (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param _builtins.bool exclusive_ip: (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6_enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protection_resource` is **share** (indicating that a shared cluster is used).
+        :param _builtins.bool focus_https: (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `https_ports` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+        :param _builtins.bool http2_enabled: (Bool) Whether to turn on http2. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param Sequence[_builtins.int] http_ports: (List) The listening port of the HTTP protocol.
+        :param Sequence[_builtins.int] https_ports: (List) The listening port of the HTTPS protocol.
+        :param _builtins.bool ipv6_enabled: (Bool) Whether IPv6 is turned on.
+        :param _builtins.str protection_resource: (String) The type of protection resource to use.
+        :param _builtins.str tls_version: (String) The version of TLS to add. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param _builtins.int xff_header_mode: (Int) WAF obtains the real IP address of the client.
+        :param Sequence[_builtins.str] xff_headers: (List) Set the list of custom fields used to obtain the client IP address.
         """
         pulumi.set(__self__, "cert_id", cert_id)
         pulumi.set(__self__, "cipher_suite", cipher_suite)
@@ -2958,7 +3251,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="certId")
     def cert_id(self) -> _builtins.str:
         """
-        The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (String) The ID of the certificate to be added. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "cert_id")
 
@@ -2966,7 +3259,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="cipherSuite")
     def cipher_suite(self) -> _builtins.int:
         """
-        The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (Int) The type of encryption suite to add. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "cipher_suite")
 
@@ -2974,7 +3267,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="customCiphers")
     def custom_ciphers(self) -> Sequence[_builtins.str]:
         """
-        The specific custom encryption suite to add.
+        (List) The specific custom encryption suite to add.
         """
         return pulumi.get(self, "custom_ciphers")
 
@@ -2982,7 +3275,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="enableTlsv3")
     def enable_tlsv3(self) -> _builtins.bool:
         """
-        Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "enable_tlsv3")
 
@@ -2990,7 +3283,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="exclusiveIp")
     def exclusive_ip(self) -> _builtins.bool:
         """
-        Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+        (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6_enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protection_resource` is **share** (indicating that a shared cluster is used).
         """
         return pulumi.get(self, "exclusive_ip")
 
@@ -2998,7 +3291,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="focusHttps")
     def focus_https(self) -> _builtins.bool:
         """
-        Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `https_ports` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+        (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `https_ports` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
         """
         return pulumi.get(self, "focus_https")
 
@@ -3006,7 +3299,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="http2Enabled")
     def http2_enabled(self) -> _builtins.bool:
         """
-        Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (Bool) Whether to turn on http2. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "http2_enabled")
 
@@ -3014,7 +3307,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="httpPorts")
     def http_ports(self) -> Sequence[_builtins.int]:
         """
-        The listening port of the HTTP protocol.
+        (List) The listening port of the HTTP protocol.
         """
         return pulumi.get(self, "http_ports")
 
@@ -3022,7 +3315,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="httpsPorts")
     def https_ports(self) -> Sequence[_builtins.int]:
         """
-        The listening port of the HTTPS protocol.
+        (List) The listening port of the HTTPS protocol.
         """
         return pulumi.get(self, "https_ports")
 
@@ -3030,7 +3323,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="ipv6Enabled")
     def ipv6_enabled(self) -> _builtins.bool:
         """
-        Whether IPv6 is turned on.
+        (Bool) Whether IPv6 is turned on.
         """
         return pulumi.get(self, "ipv6_enabled")
 
@@ -3038,7 +3331,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="protectionResource")
     def protection_resource(self) -> _builtins.str:
         """
-        The type of protection resource to use.
+        (String) The type of protection resource to use.
         """
         return pulumi.get(self, "protection_resource")
 
@@ -3046,7 +3339,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="tlsVersion")
     def tls_version(self) -> _builtins.str:
         """
-        The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (String) The version of TLS to add. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "tls_version")
 
@@ -3054,7 +3347,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="xffHeaderMode")
     def xff_header_mode(self) -> _builtins.int:
         """
-        WAF obtains the real IP address of the client.
+        (Int) WAF obtains the real IP address of the client.
         """
         return pulumi.get(self, "xff_header_mode")
 
@@ -3062,7 +3355,7 @@ class GetDomainsDomainListenResult(dict):
     @pulumi.getter(name="xffHeaders")
     def xff_headers(self) -> Sequence[_builtins.str]:
         """
-        Set the list of custom fields used to obtain the client IP address.
+        (List) Set the list of custom fields used to obtain the client IP address.
         """
         return pulumi.get(self, "xff_headers")
 
@@ -3084,19 +3377,19 @@ class GetDomainsDomainRedirectResult(dict):
                  sni_host: _builtins.str,
                  write_timeout: _builtins.int):
         """
-        :param Sequence[_builtins.str] backends: The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
-        :param _builtins.int connect_timeout: Connection timeout, Unit: seconds, value range: 5~120.
-        :param _builtins.bool focus_http_backend: Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param _builtins.bool keepalive: Open long connection, default true.
-        :param _builtins.int keepalive_requests: Number of long connections, default: `60`. range :60-1000.
-        :param _builtins.int keepalive_timeout: Long connection over time, default: `15`. Range: 1-60.
-        :param _builtins.str loadbalance: The load balancing algorithm used when returning to the source.
-        :param _builtins.int read_timeout: Read timeout duration. Unit: seconds, Value range: 5~1800.
-        :param Sequence['GetDomainsDomainRedirectRequestHeaderArgs'] request_headers: The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. where_key_represents the specified custom request header field, and_value_represents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
-        :param _builtins.bool retry: Back to Source Retry. default `true`, retry 3 times by default.
-        :param _builtins.bool sni_enabled: Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
-        :param _builtins.str sni_host: Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).> This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
-        :param _builtins.int write_timeout: Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+        :param Sequence[_builtins.str] backends: (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+        :param _builtins.int connect_timeout: (Int) Connection timeout, Unit: seconds, value range: 5~120.
+        :param _builtins.bool focus_http_backend: (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param _builtins.bool keepalive: (Bool) Open long connection, default true.
+        :param _builtins.int keepalive_requests: (Int) Number of long connections, default: `60`. range :60-1000.
+        :param _builtins.int keepalive_timeout: (Int) Long connection over time, default: `15`. Range: 1-60.
+        :param _builtins.str loadbalance: (String) The load balancing algorithm used when returning to the source.
+        :param _builtins.int read_timeout: (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
+        :param Sequence['GetDomainsDomainRedirectRequestHeaderArgs'] request_headers: The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `where_key_represents` the specified custom request header field, `and_value_represents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+        :param _builtins.bool retry: (Bool) Back to Source Retry. default `true`, retry 3 times by default.
+        :param _builtins.bool sni_enabled: (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
+        :param _builtins.str sni_host: (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
+        :param _builtins.int write_timeout: (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
         """
         pulumi.set(__self__, "backends", backends)
         pulumi.set(__self__, "connect_timeout", connect_timeout)
@@ -3116,7 +3409,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter
     def backends(self) -> Sequence[_builtins.str]:
         """
-        The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+        (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
         """
         return pulumi.get(self, "backends")
 
@@ -3124,7 +3417,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="connectTimeout")
     def connect_timeout(self) -> _builtins.int:
         """
-        Connection timeout, Unit: seconds, value range: 5~120.
+        (Int) Connection timeout, Unit: seconds, value range: 5~120.
         """
         return pulumi.get(self, "connect_timeout")
 
@@ -3132,7 +3425,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="focusHttpBackend")
     def focus_http_backend(self) -> _builtins.bool:
         """
-        Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "focus_http_backend")
 
@@ -3140,7 +3433,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter
     def keepalive(self) -> _builtins.bool:
         """
-        Open long connection, default true.
+        (Bool) Open long connection, default true.
         """
         return pulumi.get(self, "keepalive")
 
@@ -3148,7 +3441,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="keepaliveRequests")
     def keepalive_requests(self) -> _builtins.int:
         """
-        Number of long connections, default: `60`. range :60-1000.
+        (Int) Number of long connections, default: `60`. range :60-1000.
         """
         return pulumi.get(self, "keepalive_requests")
 
@@ -3156,7 +3449,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="keepaliveTimeout")
     def keepalive_timeout(self) -> _builtins.int:
         """
-        Long connection over time, default: `15`. Range: 1-60.
+        (Int) Long connection over time, default: `15`. Range: 1-60.
         """
         return pulumi.get(self, "keepalive_timeout")
 
@@ -3164,7 +3457,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter
     def loadbalance(self) -> _builtins.str:
         """
-        The load balancing algorithm used when returning to the source.
+        (String) The load balancing algorithm used when returning to the source.
         """
         return pulumi.get(self, "loadbalance")
 
@@ -3172,7 +3465,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="readTimeout")
     def read_timeout(self) -> _builtins.int:
         """
-        Read timeout duration. Unit: seconds, Value range: 5~1800.
+        (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
         """
         return pulumi.get(self, "read_timeout")
 
@@ -3180,7 +3473,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="requestHeaders")
     def request_headers(self) -> Sequence['outputs.GetDomainsDomainRedirectRequestHeaderResult']:
         """
-        The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. where_key_represents the specified custom request header field, and_value_represents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+        The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `where_key_represents` the specified custom request header field, `and_value_represents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
         """
         return pulumi.get(self, "request_headers")
 
@@ -3188,7 +3481,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter
     def retry(self) -> _builtins.bool:
         """
-        Back to Source Retry. default `true`, retry 3 times by default.
+        (Bool) Back to Source Retry. default `true`, retry 3 times by default.
         """
         return pulumi.get(self, "retry")
 
@@ -3196,7 +3489,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="sniEnabled")
     def sni_enabled(self) -> _builtins.bool:
         """
-        Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `https_ports` is not empty (indicating that the domain name uses the HTTPS protocol).
         """
         return pulumi.get(self, "sni_enabled")
 
@@ -3204,7 +3497,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="sniHost")
     def sni_host(self) -> _builtins.str:
         """
-        Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).> This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
+        (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
         """
         return pulumi.get(self, "sni_host")
 
@@ -3212,7 +3505,7 @@ class GetDomainsDomainRedirectResult(dict):
     @pulumi.getter(name="writeTimeout")
     def write_timeout(self) -> _builtins.int:
         """
-        Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+        (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
         """
         return pulumi.get(self, "write_timeout")
 
@@ -3223,8 +3516,8 @@ class GetDomainsDomainRedirectRequestHeaderResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. where_key_represents the specified custom request header field, and_value_represents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
-        :param _builtins.str value: The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. where_key_represents the specified custom request header field, and_value_represents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+        :param _builtins.str key: (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `where_key_represents` the specified custom request header field, `and_value_represents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+        :param _builtins.str value: (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `where_key_represents` the specified custom request header field, `and_value_represents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -3233,7 +3526,7 @@ class GetDomainsDomainRedirectRequestHeaderResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. where_key_represents the specified custom request header field, and_value_represents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+        (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `where_key_represents` the specified custom request header field, `and_value_represents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
         """
         return pulumi.get(self, "key")
 
@@ -3241,7 +3534,7 @@ class GetDomainsDomainRedirectRequestHeaderResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. where_key_represents the specified custom request header field, and_value_represents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+        (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `where_key_represents` the specified custom request header field, `and_value_represents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
         """
         return pulumi.get(self, "value")
 
@@ -3254,10 +3547,10 @@ class GetInstancesInstanceResult(dict):
                  instance_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str id: The ID of the resource.
-        :param _builtins.str instance_id: The first ID of the resource.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str id: (String) The ID of the resource.
+        :param _builtins.str instance_id: (String) The first ID of the resource.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -3268,7 +3561,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -3276,7 +3569,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -3284,7 +3577,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "instance_id")
 
@@ -3292,7 +3585,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Imp
         /// <summary>
         /// This data source provides the Imp App Templates of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.137.0+.
+        /// &gt; **NOTE:** Available since v1.137.0.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Imp
         /// <summary>
         /// This data source provides the Imp App Templates of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.137.0+.
+        /// &gt; **NOTE:** Available since v1.137.0.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Imp
         /// <summary>
         /// This data source provides the Imp App Templates of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.137.0+.
+        /// &gt; **NOTE:** Available since v1.137.0.
         /// 
         /// ## Example Usage
         /// 
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Imp
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Application template usage status. Valid values: ["attached", "unattached"].
+        /// Application template usage status. Valid values: `Attached`, `Unattached`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -183,7 +183,7 @@ namespace Pulumi.AliCloud.Imp
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Application template usage status. Valid values: ["attached", "unattached"].
+        /// Application template usage status. Valid values: `Attached`, `Unattached`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -204,9 +204,18 @@ namespace Pulumi.AliCloud.Imp
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of App Template names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) Application template usage status.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// A list of Imp App Templates.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetAppTemplatesTemplateResult> Templates;
 
         [OutputConstructor]

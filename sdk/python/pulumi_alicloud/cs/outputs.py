@@ -16,6 +16,12 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'AutoRepairPolicyRule',
+    'AutoRepairPolicyRuleIncident',
+    'AutoRepairPolicyRuleRepairProcedure',
+    'AutoRepairPolicyRuleRepairProcedureIntervention',
+    'AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabel',
+    'AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabel',
     'EdgeKubernetesAddon',
     'EdgeKubernetesCertificateAuthority',
     'EdgeKubernetesConnection',
@@ -73,9 +79,11 @@ __all__ = [
     'ServerlessKubernetesOperationPolicy',
     'ServerlessKubernetesOperationPolicyClusterAutoUpgrade',
     'ServerlessKubernetesRrsaMetadata',
+    'GetAutoRepairPoliciesPolicyResult',
     'GetClusterCredentialCertificateAuthorityResult',
     'GetClustersClusterResult',
     'GetClustersClusterAutoModeResult',
+    'GetClustersClusterConnectionResult',
     'GetClustersClusterMaintenanceWindowResult',
     'GetClustersClusterOperationPolicyResult',
     'GetClustersClusterOperationPolicyClusterAutoUpgradeResult',
@@ -120,6 +128,248 @@ __all__ = [
 ]
 
 @pulumi.output_type
+class AutoRepairPolicyRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "repairProcedures":
+            suggest = "repair_procedures"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoRepairPolicyRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoRepairPolicyRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoRepairPolicyRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 incidents: Sequence['outputs.AutoRepairPolicyRuleIncident'],
+                 repair_procedures: Sequence['outputs.AutoRepairPolicyRuleRepairProcedure']):
+        """
+        :param Sequence['AutoRepairPolicyRuleIncidentArgs'] incidents: The incidents that trigger the repair. See `incidents` below.
+        :param Sequence['AutoRepairPolicyRuleRepairProcedureArgs'] repair_procedures: The repair procedures executed in order when the incidents are detected. See `repair_procedure` below. The procedures must be a subsequence of the built-in template of the incident, and the procedures marked as required in the template must be included. A procedure cannot be repeated, and `QuarantineNode` must be listed before `Evict` and `UnquarantineNode`.
+        """
+        pulumi.set(__self__, "incidents", incidents)
+        pulumi.set(__self__, "repair_procedures", repair_procedures)
+
+    @_builtins.property
+    @pulumi.getter
+    def incidents(self) -> Sequence['outputs.AutoRepairPolicyRuleIncident']:
+        """
+        The incidents that trigger the repair. See `incidents` below.
+        """
+        return pulumi.get(self, "incidents")
+
+    @_builtins.property
+    @pulumi.getter(name="repairProcedures")
+    def repair_procedures(self) -> Sequence['outputs.AutoRepairPolicyRuleRepairProcedure']:
+        """
+        The repair procedures executed in order when the incidents are detected. See `repair_procedure` below. The procedures must be a subsequence of the built-in template of the incident, and the procedures marked as required in the template must be included. A procedure cannot be repeated, and `QuarantineNode` must be listed before `Evict` and `UnquarantineNode`.
+        """
+        return pulumi.get(self, "repair_procedures")
+
+
+@pulumi.output_type
+class AutoRepairPolicyRuleIncident(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str):
+        """
+        :param _builtins.str name: The name of the auto repair policy.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the auto repair policy.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class AutoRepairPolicyRuleRepairProcedure(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 config: Optional[_builtins.str] = None,
+                 intervention: Optional['outputs.AutoRepairPolicyRuleRepairProcedureIntervention'] = None):
+        """
+        :param _builtins.str name: The name of the auto repair policy.
+        :param _builtins.str config: The configuration of the procedure as a JSON object, for example `jsonencode({ evict_timeout = 300 })` for `Evict`. An empty value and an empty JSON object are equivalent. See the `config` key table in Repair procedure reference for the accepted keys.
+        :param 'AutoRepairPolicyRuleRepairProcedureInterventionArgs' intervention: The manual approval configuration of the procedure. See `intervention` below.
+        """
+        pulumi.set(__self__, "name", name)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if intervention is not None:
+            pulumi.set(__self__, "intervention", intervention)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the auto repair policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Optional[_builtins.str]:
+        """
+        The configuration of the procedure as a JSON object, for example `jsonencode({ evict_timeout = 300 })` for `Evict`. An empty value and an empty JSON object are equivalent. See the `config` key table in Repair procedure reference for the accepted keys.
+        """
+        return pulumi.get(self, "config")
+
+    @_builtins.property
+    @pulumi.getter
+    def intervention(self) -> Optional['outputs.AutoRepairPolicyRuleRepairProcedureIntervention']:
+        """
+        The manual approval configuration of the procedure. See `intervention` below.
+        """
+        return pulumi.get(self, "intervention")
+
+
+@pulumi.output_type
+class AutoRepairPolicyRuleRepairProcedureIntervention(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "approvedLabel":
+            suggest = "approved_label"
+        elif key == "inquiringLabel":
+            suggest = "inquiring_label"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoRepairPolicyRuleRepairProcedureIntervention. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoRepairPolicyRuleRepairProcedureIntervention.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoRepairPolicyRuleRepairProcedureIntervention.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 approved_label: Optional['outputs.AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabel'] = None,
+                 enable: Optional[_builtins.bool] = None,
+                 inquiring_label: Optional['outputs.AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabel'] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param 'AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs' approved_label: The label that marks the request as approved. The value must differ from the value of the inquiring label, for example `approved`. See `approved_label` below.
+               
+               When manual approval is enabled, the procedure pauses after the inquiring label is written, and all subsequent procedures of the same policy wait until the approved label is written to the node.
+        :param _builtins.bool enable: Whether manual approval is required before the procedure runs. Defaults to `false`.
+        :param 'AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs' inquiring_label: The label written to the node to request approval. The key identifies the procedure, for example `intervention.autorepair.node.k8s.aliyun.com/<procedure_name>`, with the `hypernode` domain for Lingjun super nodes, and the value is the inquiry value, for example `inquiring`. See `inquiring_label` below.
+        :param _builtins.str type: (String) The type of the auto repair policy. Valid values: `custom`, `builtin`.
+        """
+        if approved_label is not None:
+            pulumi.set(__self__, "approved_label", approved_label)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if inquiring_label is not None:
+            pulumi.set(__self__, "inquiring_label", inquiring_label)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="approvedLabel")
+    def approved_label(self) -> Optional['outputs.AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabel']:
+        """
+        The label that marks the request as approved. The value must differ from the value of the inquiring label, for example `approved`. See `approved_label` below.
+
+        When manual approval is enabled, the procedure pauses after the inquiring label is written, and all subsequent procedures of the same policy wait until the approved label is written to the node.
+        """
+        return pulumi.get(self, "approved_label")
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> Optional[_builtins.bool]:
+        """
+        Whether manual approval is required before the procedure runs. Defaults to `false`.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="inquiringLabel")
+    def inquiring_label(self) -> Optional['outputs.AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabel']:
+        """
+        The label written to the node to request approval. The key identifies the procedure, for example `intervention.autorepair.node.k8s.aliyun.com/<procedure_name>`, with the `hypernode` domain for Lingjun super nodes, and the value is the inquiry value, for example `inquiring`. See `inquiring_label` below.
+        """
+        return pulumi.get(self, "inquiring_label")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        (String) The type of the auto repair policy. Valid values: `custom`, `builtin`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabel(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: The key of the label. Both labels must use the same key.
+        :param _builtins.str value: The value of the label. It must differ from the value of the inquiring label.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        The key of the label. Both labels must use the same key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value of the label. It must differ from the value of the inquiring label.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabel(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: The key of the label. Both labels must use the same key.
+        :param _builtins.str value: The value of the label. It must differ from the value of the inquiring label.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        The key of the label. Both labels must use the same key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value of the label. It must differ from the value of the inquiring label.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class EdgeKubernetesAddon(dict):
     def __init__(__self__, *,
                  config: Optional[_builtins.str] = None,
@@ -127,21 +377,10 @@ class EdgeKubernetesAddon(dict):
                  name: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str config: The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        :param _builtins.str config: The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         :param _builtins.bool disabled: Disables the automatic installation of a component. Default is `false`.
                
                The following example is the definition of addons block, The type of this field is list:
-               
-               ```
-               # install nginx ingress, conflict with SLB ingress
-               addons {
-               name = "nginx-ingress-controller"
-               # use internet
-               config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               # if use intranet, detail below.
-               # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               }
-               ```
         :param _builtins.str name: Name of the ACK add-on. The name must match one of the names returned by [DescribeAddons](https://help.aliyun.com/document_detail/171524.html).
         :param _builtins.str version: It specifies the version of the component.
         """
@@ -158,7 +397,7 @@ class EdgeKubernetesAddon(dict):
     @pulumi.getter
     def config(self) -> Optional[_builtins.str]:
         """
-        The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -169,17 +408,6 @@ class EdgeKubernetesAddon(dict):
         Disables the automatic installation of a component. Default is `false`.
 
         The following example is the definition of addons block, The type of this field is list:
-
-        ```
-        # install nginx ingress, conflict with SLB ingress
-        addons {
-        name = "nginx-ingress-controller"
-        # use internet
-        config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        # if use intranet, detail below.
-        # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        }
-        ```
         """
         return pulumi.get(self, "disabled")
 
@@ -228,9 +456,9 @@ class EdgeKubernetesCertificateAuthority(dict):
                  client_key: Optional[_builtins.str] = None,
                  cluster_cert: Optional[_builtins.str] = None):
         """
-        :param _builtins.str client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param _builtins.str client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param _builtins.str cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        :param _builtins.str client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param _builtins.str client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param _builtins.str cluster_cert: (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         if client_cert is not None:
             pulumi.set(__self__, "client_cert", client_cert)
@@ -243,7 +471,7 @@ class EdgeKubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> Optional[_builtins.str]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -251,7 +479,7 @@ class EdgeKubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> Optional[_builtins.str]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -259,7 +487,7 @@ class EdgeKubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> Optional[_builtins.str]:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -295,10 +523,10 @@ class EdgeKubernetesConnection(dict):
                  master_public_ip: Optional[_builtins.str] = None,
                  service_domain: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
-        :param _builtins.str master_public_ip: Master node SSH IP address.
-        :param _builtins.str service_domain: Service Access Domain.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
+        :param _builtins.str master_public_ip: (String) Master node SSH IP address.
+        :param _builtins.str service_domain: (String) Service Access Domain.
         """
         if api_server_internet is not None:
             pulumi.set(__self__, "api_server_internet", api_server_internet)
@@ -313,7 +541,7 @@ class EdgeKubernetesConnection(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> Optional[_builtins.str]:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -321,7 +549,7 @@ class EdgeKubernetesConnection(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> Optional[_builtins.str]:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -329,7 +557,7 @@ class EdgeKubernetesConnection(dict):
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> Optional[_builtins.str]:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -337,7 +565,7 @@ class EdgeKubernetesConnection(dict):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> Optional[_builtins.str]:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -378,17 +606,10 @@ class EdgeKubernetesRuntime(dict):
                  name: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        :param _builtins.str name: The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         :param _builtins.str version: The version of the runtime.
                
                The following example is the definition of runtime block:
-               
-               ```
-               runtime = {
-               name = "containerd"
-               version = "1.6.28"
-               }
-               ```
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -399,7 +620,7 @@ class EdgeKubernetesRuntime(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         """
         return pulumi.get(self, "name")
 
@@ -410,13 +631,6 @@ class EdgeKubernetesRuntime(dict):
         The version of the runtime.
 
         The following example is the definition of runtime block:
-
-        ```
-        runtime = {
-        name = "containerd"
-        version = "1.6.28"
-        }
-        ```
         """
         return pulumi.get(self, "version")
 
@@ -458,9 +672,9 @@ class EdgeKubernetesWorkerDataDisk(dict):
                  snapshot_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str auto_snapshot_policy_id: Worker node data disk auto snapshot policy.
-        :param _builtins.str category: The type of the data disks. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd` and `cloud_essd`. Default to `cloud_efficiency`.
+        :param _builtins.str category: The type of the data disks. Valid values: `all`, `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `local_disk`. Default to `cloud_efficiency`.
         :param _builtins.str device: The device of the data disks.
-        :param _builtins.str encrypted: Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+        :param _builtins.str encrypted: Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
         :param _builtins.str kms_key_id: The id of the kms key.
         :param _builtins.str name: The name of the data disks.
         :param _builtins.str performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
@@ -498,7 +712,7 @@ class EdgeKubernetesWorkerDataDisk(dict):
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        The type of the data disks. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd` and `cloud_essd`. Default to `cloud_efficiency`.
+        The type of the data disks. Valid values: `all`, `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `local_disk`. Default to `cloud_efficiency`.
         """
         return pulumi.get(self, "category")
 
@@ -514,7 +728,7 @@ class EdgeKubernetesWorkerDataDisk(dict):
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.str]:
         """
-        Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+        Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -583,9 +797,9 @@ class EdgeKubernetesWorkerNode(dict):
                  name: Optional[_builtins.str] = None,
                  private_ip: Optional[_builtins.str] = None):
         """
-        :param _builtins.str id: ID of the node.
+        :param _builtins.str id: (String) ID of the node.
         :param _builtins.str name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param _builtins.str private_ip: The private IP address of node.
+        :param _builtins.str private_ip: (String) The private IP address of node.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -598,7 +812,7 @@ class EdgeKubernetesWorkerNode(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -614,7 +828,7 @@ class EdgeKubernetesWorkerNode(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> Optional[_builtins.str]:
         """
-        The private IP address of node.
+        (String) The private IP address of node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -627,12 +841,12 @@ class KubernetesAddon(dict):
                  name: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str config: The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        :param _builtins.str config: The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         :param _builtins.bool disabled: Disables the automatic installation of a component. Default is `false`.
                
                The following example is the definition of addons block, The type of this field is list:
                
-               ```
+               ```text
                # install nginx ingress, conflict with SLB ingress
                addons {
                name = "nginx-ingress-controller"
@@ -658,7 +872,7 @@ class KubernetesAddon(dict):
     @pulumi.getter
     def config(self) -> Optional[_builtins.str]:
         """
-        The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -670,7 +884,7 @@ class KubernetesAddon(dict):
 
         The following example is the definition of addons block, The type of this field is list:
 
-        ```
+        ```text
         # install nginx ingress, conflict with SLB ingress
         addons {
         name = "nginx-ingress-controller"
@@ -771,9 +985,9 @@ class KubernetesCertificateAuthority(dict):
                  client_key: Optional[_builtins.str] = None,
                  cluster_cert: Optional[_builtins.str] = None):
         """
-        :param _builtins.str client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param _builtins.str client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param _builtins.str cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        :param _builtins.str client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param _builtins.str client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param _builtins.str cluster_cert: (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         if client_cert is not None:
             pulumi.set(__self__, "client_cert", client_cert)
@@ -786,7 +1000,7 @@ class KubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> Optional[_builtins.str]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -794,7 +1008,7 @@ class KubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> Optional[_builtins.str]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -802,7 +1016,7 @@ class KubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> Optional[_builtins.str]:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -838,10 +1052,10 @@ class KubernetesConnection(dict):
                  master_public_ip: Optional[_builtins.str] = None,
                  service_domain: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
-        :param _builtins.str master_public_ip: Master node SSH IP address.
-        :param _builtins.str service_domain: Service Access Domain.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
+        :param _builtins.str master_public_ip: (String) Master node SSH IP address.
+        :param _builtins.str service_domain: (String) Service Access Domain.
         """
         if api_server_internet is not None:
             pulumi.set(__self__, "api_server_internet", api_server_internet)
@@ -856,7 +1070,7 @@ class KubernetesConnection(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> Optional[_builtins.str]:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -864,7 +1078,7 @@ class KubernetesConnection(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> Optional[_builtins.str]:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -872,7 +1086,7 @@ class KubernetesConnection(dict):
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> Optional[_builtins.str]:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -880,7 +1094,7 @@ class KubernetesConnection(dict):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> Optional[_builtins.str]:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -917,7 +1131,7 @@ class KubernetesDeleteOption(dict):
                - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
                - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
                
-               ```
+               ```text
                ...
                // Specify delete_options as below when deleting cluster
                // delete SLB resources created by the Nginx Ingress Service
@@ -965,7 +1179,7 @@ class KubernetesDeleteOption(dict):
         - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
         - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
 
-        ```
+        ```text
         ...
         // Specify delete_options as below when deleting cluster
         // delete SLB resources created by the Nginx Ingress Service
@@ -1017,9 +1231,9 @@ class KubernetesMasterNode(dict):
                  name: Optional[_builtins.str] = None,
                  private_ip: Optional[_builtins.str] = None):
         """
-        :param _builtins.str id: ID of the node.
+        :param _builtins.str id: (Computed, String) The id of a node.
         :param _builtins.str name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param _builtins.str private_ip: The private IP address of node.
+        :param _builtins.str private_ip: (Computed, String) The private ip of a node.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -1032,7 +1246,7 @@ class KubernetesMasterNode(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        ID of the node.
+        (Computed, String) The id of a node.
         """
         return pulumi.get(self, "id")
 
@@ -1048,7 +1262,7 @@ class KubernetesMasterNode(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> Optional[_builtins.str]:
         """
-        The private IP address of node.
+        (Computed, String) The private ip of a node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -1091,7 +1305,7 @@ class KubernetesPermissionPermission(dict):
         :param _builtins.str role_type: The authorization type. Valid values `cluster`, `namespace` and `all-clusters`.
         :param _builtins.bool is_custom: Specifies whether to perform a custom authorization. To perform a custom authorization, the value of `is_custom` must be `true`, and set `role_name` to a custom cluster role.
         :param _builtins.bool is_ram_role: Specifies whether the permissions are granted to a RAM role. When `uid` is ram role id, the value of `is_ram_role` must be `true`.
-        :param _builtins.str namespace: The namespace to which the permissions are scoped. This parameter is required only if you set role_type to namespace.
+        :param _builtins.str namespace: The namespace to which the permissions are scoped. This parameter is required only if you set `role_type` to namespace.
         """
         pulumi.set(__self__, "cluster", cluster)
         pulumi.set(__self__, "role_name", role_name)
@@ -1147,7 +1361,7 @@ class KubernetesPermissionPermission(dict):
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        The namespace to which the permissions are scoped. This parameter is required only if you set role_type to namespace.
+        The namespace to which the permissions are scoped. This parameter is required only if you set `role_type` to namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -1158,12 +1372,12 @@ class KubernetesRuntime(dict):
                  name: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        :param _builtins.str name: The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         :param _builtins.str version: The version of the runtime.
                
                The following example is the definition of runtime block:
                
-               ```
+               ```text
                runtime = {
                name = "containerd"
                version = "1.6.28"
@@ -1179,7 +1393,7 @@ class KubernetesRuntime(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         """
         return pulumi.get(self, "name")
 
@@ -1191,7 +1405,7 @@ class KubernetesRuntime(dict):
 
         The following example is the definition of runtime block:
 
-        ```
+        ```text
         runtime = {
         name = "containerd"
         version = "1.6.28"
@@ -1209,7 +1423,7 @@ class ManagedKubernetesAddon(dict):
                  name: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str config: If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+        :param _builtins.str config: If this parameter is left empty, no configurations are required. For more config information, see `cs_kubernetes_addon_metadata`.
         :param _builtins.bool disabled: It specifies whether to disable automatic installation.
                
                It is a new field since 1.75.0. You can specific network plugin, log component,ingress component and so on.
@@ -1220,183 +1434,81 @@ class ManagedKubernetesAddon(dict):
                
                `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
                
-               The `main.tf`:
+               Add the following `dynamic` block to the `cs.ManagedKubernetes` resource in your `main.tf`:
                
-               ```python
-               import pulumi
-               import pulumi_alicloud as alicloud
-               import pulumi_std as std
-               
-               k8s = alicloud.cs.ManagedKubernetes("k8s", addons=[{
-                   "name": output(std.lookup(map=entry["value"],
-                       key="name",
-                       default=cluster_addons).result).apply(lambda x: str(x)),
-                   "config": output(std.lookup(map=entry["value"],
-                       key="config",
-                       default=cluster_addons).result).apply(lambda x: str(x)),
-                   "version": output(std.lookup(map=entry["value"],
-                       key="version",
-                       default=cluster_addons).result).apply(lambda x: str(x)),
-                   "disabled": output(std.lookup(map=entry["value"],
-                       key="disabled",
-                       default=cluster_addons).result).apply(lambda x: x == "true"),
-               } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]])
+               ```text
+               dynamic "addons" {
+               for_each = var.cluster_addons
+               content {
+               name     = lookup(addons.value, "name", var.cluster_addons)
+               config   = lookup(addons.value, "config", var.cluster_addons)
+               version  = lookup(addons.value, "version", var.cluster_addons)
+               disabled = lookup(addons.value, "disabled", var.cluster_addons)
+               }
+               }
                ```
                
-               The `varibales.tf`:
+               The `cluster_addons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
                
-               ```
-               # Network-flannel is required, Conflicts With Network-terway
-               variable "cluster_addons" {
-               description = "Addon components in kubernetes cluster"
-               
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
+               ```text
+               cluster_addons = [
                {
-               "name"     = "flannel",
-               "config"   = "",
-               }
-               ]
-               }
-               
-               # Network-terway is required, Conflicts With Network-flannel
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
-               {
-               "name"     = "terway-eniip",
-               "config"   = "",
-               }
-               ]
-               }
-               
-               # Storage-csi is required, Conflicts With Storage-flexvolume
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
-               {
-               "name"     = "csi-plugin",
-               "config"   = "",
+               name   = "flannel"
+               config = ""
                },
                {
-               "name"     = "csi-provisioner",
-               "config"   = "",
-               }
-               ]
-               }
-               
-               # Storage-flexvolume is required, Conflicts With Storage-csi
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
+               name   = "csi-plugin"
+               config = ""
+               },
                {
-               "name"     = "flexvolume",
-               "config"   = "",
-               }
+               name   = "csi-provisioner"
+               config = ""
+               },
                ]
-               }
+               ```
                
-               # Log, Optional
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
+               `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+               
+               Append the optional components to the same list:
+               
+               ```text
+               # Logs.
                {
-               "name"     = "logtail-ds",
-               "config"   = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}",
-               }
-               ]
-               }
-               
-               # Ingress,Optional
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
+               name   = "logtail-ds"
+               config = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}"
+               },
+               # Ingress. IngressSlbNetworkType is internet or intranet.
                {
-               "name"     = "nginx-ingress-controller",
-               "config"   = "{\\"IngressSlbNetworkType\\":\\"internet\\"}",
-               }
-               ]
-               }
-               
-               # Ingress-Disable, Optional
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               disabled  = bool
-               }))
-               
-               default = [
+               name   = "nginx-ingress-controller"
+               config = "{\\"IngressSlbNetworkType\\":\\"internet\\"}"
+               },
+               # Prometheus monitoring.
                {
-               "name"     = "nginx-ingress-controller",
-               "config"   = "",
-               "disabled": true,
-               }
-               ]
-               
-               # Prometheus, Optional.
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
+               name   = "arms-prometheus"
+               config = ""
+               },
+               # Event center.
                {
-               "name"     = "arms-prometheus",
-               "config"   = "",
-               }
-               ]
-               }
+               name   = "ack-node-problem-detector"
+               config = "{\\"sls_project_name\\":\\"\\"}"
+               },
+               # ACK default alert.
+               {
+               name   = "alicloud-monitor-controller"
+               config = "{\\"group_contact_ids\\":\\"[159]\\"}"
+               },
+               ```
                
-               # Event Center, Optional.
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
+               To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+               
+               ```text
+               cluster_addons = [
                {
-               "name"     = "ack-node-problem-detector",
-               "config"   = "{\\"sls_project_name\\":\\"\\"}",
-               }
+               name     = "nginx-ingress-controller"
+               config   = ""
+               disabled = true
+               },
                ]
-               }
-               # ACK default alert, Optional.
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
-               {
-               "name"     = "alicloud-monitor-controller",
-               "config"   = "{\\"group_contact_ids\\":\\"[159]\\"}",
-               }
-               ]
-               }
                ```
         :param _builtins.str name: This parameter specifies the name of the component.
         :param _builtins.str version: It specifies the version of the component.
@@ -1414,7 +1526,7 @@ class ManagedKubernetesAddon(dict):
     @pulumi.getter
     def config(self) -> Optional[_builtins.str]:
         """
-        If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+        If this parameter is left empty, no configurations are required. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -1432,183 +1544,81 @@ class ManagedKubernetesAddon(dict):
 
         `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
 
-        The `main.tf`:
+        Add the following `dynamic` block to the `cs.ManagedKubernetes` resource in your `main.tf`:
 
-        ```python
-        import pulumi
-        import pulumi_alicloud as alicloud
-        import pulumi_std as std
-
-        k8s = alicloud.cs.ManagedKubernetes("k8s", addons=[{
-            "name": output(std.lookup(map=entry["value"],
-                key="name",
-                default=cluster_addons).result).apply(lambda x: str(x)),
-            "config": output(std.lookup(map=entry["value"],
-                key="config",
-                default=cluster_addons).result).apply(lambda x: str(x)),
-            "version": output(std.lookup(map=entry["value"],
-                key="version",
-                default=cluster_addons).result).apply(lambda x: str(x)),
-            "disabled": output(std.lookup(map=entry["value"],
-                key="disabled",
-                default=cluster_addons).result).apply(lambda x: x == "true"),
-        } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]])
+        ```text
+        dynamic "addons" {
+        for_each = var.cluster_addons
+        content {
+        name     = lookup(addons.value, "name", var.cluster_addons)
+        config   = lookup(addons.value, "config", var.cluster_addons)
+        version  = lookup(addons.value, "version", var.cluster_addons)
+        disabled = lookup(addons.value, "disabled", var.cluster_addons)
+        }
+        }
         ```
 
-        The `varibales.tf`:
+        The `cluster_addons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
 
-        ```
-        # Network-flannel is required, Conflicts With Network-terway
-        variable "cluster_addons" {
-        description = "Addon components in kubernetes cluster"
-
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
+        ```text
+        cluster_addons = [
         {
-        "name"     = "flannel",
-        "config"   = "",
-        }
-        ]
-        }
-
-        # Network-terway is required, Conflicts With Network-flannel
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
-        {
-        "name"     = "terway-eniip",
-        "config"   = "",
-        }
-        ]
-        }
-
-        # Storage-csi is required, Conflicts With Storage-flexvolume
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
-        {
-        "name"     = "csi-plugin",
-        "config"   = "",
+        name   = "flannel"
+        config = ""
         },
         {
-        "name"     = "csi-provisioner",
-        "config"   = "",
-        }
-        ]
-        }
-
-        # Storage-flexvolume is required, Conflicts With Storage-csi
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
+        name   = "csi-plugin"
+        config = ""
+        },
         {
-        "name"     = "flexvolume",
-        "config"   = "",
-        }
+        name   = "csi-provisioner"
+        config = ""
+        },
         ]
-        }
+        ```
 
-        # Log, Optional
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
+        `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+
+        Append the optional components to the same list:
+
+        ```text
+        # Logs.
         {
-        "name"     = "logtail-ds",
-        "config"   = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}",
-        }
-        ]
-        }
-
-        # Ingress,Optional
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
+        name   = "logtail-ds"
+        config = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}"
+        },
+        # Ingress. IngressSlbNetworkType is internet or intranet.
         {
-        "name"     = "nginx-ingress-controller",
-        "config"   = "{\\"IngressSlbNetworkType\\":\\"internet\\"}",
-        }
-        ]
-        }
-
-        # Ingress-Disable, Optional
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        disabled  = bool
-        }))
-
-        default = [
+        name   = "nginx-ingress-controller"
+        config = "{\\"IngressSlbNetworkType\\":\\"internet\\"}"
+        },
+        # Prometheus monitoring.
         {
-        "name"     = "nginx-ingress-controller",
-        "config"   = "",
-        "disabled": true,
-        }
-        ]
-
-        # Prometheus, Optional.
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
+        name   = "arms-prometheus"
+        config = ""
+        },
+        # Event center.
         {
-        "name"     = "arms-prometheus",
-        "config"   = "",
-        }
-        ]
-        }
+        name   = "ack-node-problem-detector"
+        config = "{\\"sls_project_name\\":\\"\\"}"
+        },
+        # ACK default alert.
+        {
+        name   = "alicloud-monitor-controller"
+        config = "{\\"group_contact_ids\\":\\"[159]\\"}"
+        },
+        ```
 
-        # Event Center, Optional.
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
+        To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+
+        ```text
+        cluster_addons = [
         {
-        "name"     = "ack-node-problem-detector",
-        "config"   = "{\\"sls_project_name\\":\\"\\"}",
-        }
+        name     = "nginx-ingress-controller"
+        config   = ""
+        disabled = true
+        },
         ]
-        }
-        # ACK default alert, Optional.
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
-        {
-        "name"     = "alicloud-monitor-controller",
-        "config"   = "{\\"group_contact_ids\\":\\"[159]\\"}",
-        }
-        ]
-        }
         ```
         """
         return pulumi.get(self, "disabled")
@@ -1725,9 +1735,9 @@ class ManagedKubernetesCertificateAuthority(dict):
                  client_key: Optional[_builtins.str] = None,
                  cluster_cert: Optional[_builtins.str] = None):
         """
-        :param _builtins.str client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param _builtins.str client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param _builtins.str cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        :param _builtins.str client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param _builtins.str client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param _builtins.str cluster_cert: (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         if client_cert is not None:
             pulumi.set(__self__, "client_cert", client_cert)
@@ -1740,7 +1750,7 @@ class ManagedKubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> Optional[_builtins.str]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -1748,7 +1758,7 @@ class ManagedKubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> Optional[_builtins.str]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -1756,7 +1766,7 @@ class ManagedKubernetesCertificateAuthority(dict):
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> Optional[_builtins.str]:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -1792,10 +1802,10 @@ class ManagedKubernetesConnection(dict):
                  master_public_ip: Optional[_builtins.str] = None,
                  service_domain: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
-        :param _builtins.str master_public_ip: Master node SSH IP address.
-        :param _builtins.str service_domain: Service Access Domain.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
+        :param _builtins.str master_public_ip: (String) Master node SSH IP address.
+        :param _builtins.str service_domain: (String) Service Access Domain.
         """
         if api_server_internet is not None:
             pulumi.set(__self__, "api_server_internet", api_server_internet)
@@ -1810,7 +1820,7 @@ class ManagedKubernetesConnection(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> Optional[_builtins.str]:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -1818,7 +1828,7 @@ class ManagedKubernetesConnection(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> Optional[_builtins.str]:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -1826,7 +1836,7 @@ class ManagedKubernetesConnection(dict):
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> Optional[_builtins.str]:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -1834,7 +1844,7 @@ class ManagedKubernetesConnection(dict):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> Optional[_builtins.str]:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -1913,7 +1923,7 @@ class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig(dict):
                  enabled: Optional[_builtins.bool] = None):
         """
         :param Sequence[_builtins.str] bind_vpcs: The list of VPCs where the API Server access domain name takes effect. By default, the VPC of the cluster is included.
-        :param _builtins.bool enabled: Whether the RRSA feature has been enabled.
+        :param _builtins.bool enabled: (Bool) Whether the RRSA feature has been enabled.
         """
         if bind_vpcs is not None:
             pulumi.set(__self__, "bind_vpcs", bind_vpcs)
@@ -1932,7 +1942,7 @@ class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -2031,7 +2041,7 @@ class ManagedKubernetesDeleteOption(dict):
                - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
                - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
                
-               ```
+               ```text
                ...
                // Specify delete_options as below when deleting cluster
                // delete SLB resources created by the Nginx Ingress Service
@@ -2079,7 +2089,7 @@ class ManagedKubernetesDeleteOption(dict):
         - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
         - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
 
-        ```
+        ```text
         ...
         // Specify delete_options as below when deleting cluster
         // delete SLB resources created by the Nginx Ingress Service
@@ -2140,7 +2150,8 @@ class ManagedKubernetesMaintenanceWindow(dict):
         :param _builtins.str weekly_period: Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
                
                for example:
-               ```
+               
+               ```text
                maintenance_window {
                enable            = true
                maintenance_time  = "2024-10-15T12:31:00.000+08:00"
@@ -2189,7 +2200,8 @@ class ManagedKubernetesMaintenanceWindow(dict):
         Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
 
         for example:
-        ```
+
+        ```text
         maintenance_window {
         enable            = true
         maintenance_time  = "2024-10-15T12:31:00.000+08:00"
@@ -2246,7 +2258,8 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgrade(dict):
         :param _builtins.str channel: The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
                
                for example:
-               ```
+               
+               ```text
                operation_policy {
                cluster_auto_upgrade {
                enabled = true
@@ -2254,7 +2267,7 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgrade(dict):
                }
                }
                ```
-        :param _builtins.bool enabled: Whether the RRSA feature has been enabled.
+        :param _builtins.bool enabled: (Bool) Whether the RRSA feature has been enabled.
         """
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
@@ -2268,7 +2281,8 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgrade(dict):
         The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
 
         for example:
-        ```
+
+        ```text
         operation_policy {
         cluster_auto_upgrade {
         enabled = true
@@ -2283,7 +2297,7 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgrade(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -2317,10 +2331,10 @@ class ManagedKubernetesRrsaMetadata(dict):
                  ram_oidc_provider_name: Optional[_builtins.str] = None,
                  rrsa_oidc_issuer_url: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Whether the RRSA feature has been enabled.
-        :param _builtins.str ram_oidc_provider_arn: The arn of OIDC provider that was registered in RAM.
-        :param _builtins.str ram_oidc_provider_name: The name of OIDC Provider that was registered in RAM.
-        :param _builtins.str rrsa_oidc_issuer_url: The issuer URL of RRSA OIDC Token.
+        :param _builtins.bool enabled: (Bool) Whether the RRSA feature has been enabled.
+        :param _builtins.str ram_oidc_provider_arn: (String) The arn of OIDC provider that was registered in RAM.
+        :param _builtins.str ram_oidc_provider_name: (String) The name of OIDC Provider that was registered in RAM.
+        :param _builtins.str rrsa_oidc_issuer_url: (String) The issuer URL of RRSA OIDC Token.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -2335,7 +2349,7 @@ class ManagedKubernetesRrsaMetadata(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -2343,7 +2357,7 @@ class ManagedKubernetesRrsaMetadata(dict):
     @pulumi.getter(name="ramOidcProviderArn")
     def ram_oidc_provider_arn(self) -> Optional[_builtins.str]:
         """
-        The arn of OIDC provider that was registered in RAM.
+        (String) The arn of OIDC provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_arn")
 
@@ -2351,7 +2365,7 @@ class ManagedKubernetesRrsaMetadata(dict):
     @pulumi.getter(name="ramOidcProviderName")
     def ram_oidc_provider_name(self) -> Optional[_builtins.str]:
         """
-        The name of OIDC Provider that was registered in RAM.
+        (String) The name of OIDC Provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_name")
 
@@ -2359,7 +2373,7 @@ class ManagedKubernetesRrsaMetadata(dict):
     @pulumi.getter(name="rrsaOidcIssuerUrl")
     def rrsa_oidc_issuer_url(self) -> Optional[_builtins.str]:
         """
-        The issuer URL of RRSA OIDC Token.
+        (String) The issuer URL of RRSA OIDC Token.
         """
         return pulumi.get(self, "rrsa_oidc_issuer_url")
 
@@ -2389,7 +2403,8 @@ class ManagedKubernetesUpgradePolicy(dict):
         :param _builtins.bool control_plane_only: Whether to upgrade only the control plane without upgrading worker nodes. Valid values: `true`, `false`. When set to `true`, only the cluster control plane components will be upgraded, and worker nodes will remain at their current version. Default is `false`.
                
                for example:
-               ```
+               
+               ```text
                # Upgrade cluster version with control plane only
                version = "1.32.1-aliyun.1"
                
@@ -2410,7 +2425,8 @@ class ManagedKubernetesUpgradePolicy(dict):
         Whether to upgrade only the control plane without upgrading worker nodes. Valid values: `true`, `false`. When set to `true`, only the cluster control plane components will be upgraded, and worker nodes will remain at their current version. Default is `false`.
 
         for example:
-        ```
+
+        ```text
         # Upgrade cluster version with control plane only
         version = "1.32.1-aliyun.1"
 
@@ -2483,7 +2499,7 @@ class NodePoolContainerdConfig(dict):
                  max_concurrent_downloads: Optional[_builtins.int] = None,
                  registry_mirrors: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str ignore_image_defined_volume: Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+        :param _builtins.str ignore_image_defined_volume: Whether to ignore volumes defined in the image. Valid values: `lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         :param Sequence[_builtins.str] insecure_registries: Allow the container runtime to skip TLS certificate verification when pulling images. Typically used in test environments with self-signed certificate registries. The format is domain name or IP address without protocol prefix (e.g., `registry.example.com`, `192.168.1.1:5000`).
         :param _builtins.str limit_core: The coredump size limit. Valid values: `""` or a canonical decimal integer string from `"0"` to `"9007199254740991"` (e.g. `"0"`, `"1024"`; forms like `"+10"` or `"010"` are not accepted). If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"0"`) writes the corresponding value. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         :param _builtins.str limit_mem_lock: The maximum locked memory limit. Valid values: `""` or a canonical decimal integer string from `"65536"` to `"9007199254740991"` (forms like `"+65536"` or `"065536"` are not accepted). If not set (or set to `""`), this option is not written to the node containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
@@ -2510,7 +2526,7 @@ class NodePoolContainerdConfig(dict):
     @pulumi.getter(name="ignoreImageDefinedVolume")
     def ignore_image_defined_volume(self) -> Optional[_builtins.str]:
         """
-        Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+        Whether to ignore volumes defined in the image. Valid values: `lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         """
         return pulumi.get(self, "ignore_image_defined_volume")
 
@@ -2614,18 +2630,18 @@ class NodePoolDataDisk(dict):
                  size: Optional[_builtins.int] = None,
                  snapshot_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str auto_format: Whether to automatically mount the data disk. Valid values: true and false.
+        :param _builtins.str auto_format: Whether to automatically mount the data disk. Valid values: `true` and `false`.
         :param _builtins.str auto_snapshot_policy_id: The ID of the automatic snapshot policy that you want to apply to the system disk.
-        :param _builtins.bool bursting_enabled: Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+        :param _builtins.bool bursting_enabled: Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
         :param _builtins.str category: The type of data disk. Default value: `cloud_efficiency`. Valid values:
         :param _builtins.str device: The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
-        :param _builtins.str encrypted: Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
-        :param _builtins.str file_system: The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
+        :param _builtins.str encrypted: Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
+        :param _builtins.str file_system: The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
         :param _builtins.str kms_key_id: The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
-        :param _builtins.str mount_target: The Mount path. Works when auto_format is true.
-        :param _builtins.str name: The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
+        :param _builtins.str mount_target: The Mount path. Works when `auto_format` is true.
+        :param _builtins.str name: The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
         :param _builtins.str performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param _builtins.int provisioned_iops: The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+        :param _builtins.int provisioned_iops: The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
         :param _builtins.int size: The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
         :param _builtins.str snapshot_id: The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
         """
@@ -2662,7 +2678,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter(name="autoFormat")
     def auto_format(self) -> Optional[_builtins.str]:
         """
-        Whether to automatically mount the data disk. Valid values: true and false.
+        Whether to automatically mount the data disk. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "auto_format")
 
@@ -2678,7 +2694,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter(name="burstingEnabled")
     def bursting_enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+        Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
         """
         return pulumi.get(self, "bursting_enabled")
 
@@ -2702,7 +2718,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.str]:
         """
-        Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+        Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -2710,7 +2726,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter(name="fileSystem")
     def file_system(self) -> Optional[_builtins.str]:
         """
-        The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
+        The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
         """
         return pulumi.get(self, "file_system")
 
@@ -2726,7 +2742,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter(name="mountTarget")
     def mount_target(self) -> Optional[_builtins.str]:
         """
-        The Mount path. Works when auto_format is true.
+        The Mount path. Works when `auto_format` is true.
         """
         return pulumi.get(self, "mount_target")
 
@@ -2734,7 +2750,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
+        The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
         """
         return pulumi.get(self, "name")
 
@@ -2750,7 +2766,7 @@ class NodePoolDataDisk(dict):
     @pulumi.getter(name="provisionedIops")
     def provisioned_iops(self) -> Optional[_builtins.int]:
         """
-        The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+        The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
         """
         return pulumi.get(self, "provisioned_iops")
 
@@ -2844,13 +2860,6 @@ class NodePoolInstanceMetadataOptions(dict):
                  http_tokens: Optional[_builtins.str] = None):
         """
         :param _builtins.str http_tokens: ECS instance metadata access mode configuration. Value range:
-               
-               - 'optional': Compatible with both normal mode and reinforced mode.
-               - 'required': Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-               
-               Default value: 'optional '.
-               
-               This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
         """
         if http_tokens is not None:
             pulumi.set(__self__, "http_tokens", http_tokens)
@@ -2860,13 +2869,6 @@ class NodePoolInstanceMetadataOptions(dict):
     def http_tokens(self) -> Optional[_builtins.str]:
         """
         ECS instance metadata access mode configuration. Value range:
-
-        - 'optional': Compatible with both normal mode and reinforced mode.
-        - 'required': Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-
-        Default value: 'optional '.
-
-        This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -3713,16 +3715,16 @@ class NodePoolManagement(dict):
                  surge: Optional[_builtins.int] = None,
                  surge_percentage: Optional[_builtins.int] = None):
         """
-        :param _builtins.bool auto_repair: Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see cs_kubernetes_addon for installation.
+        :param _builtins.bool auto_repair: Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resource_ids` when it is queried. Turning `auto_repair` back on makes the retained policy take effect again. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `cs_kubernetes_addon` for installation.
         :param 'NodePoolManagementAutoRepairPolicyArgs' auto_repair_policy: Automatic repair node policy. See `auto_repair_policy` below.
         :param _builtins.bool auto_upgrade: Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
         :param 'NodePoolManagementAutoUpgradePolicyArgs' auto_upgrade_policy: The auto update policy. See `auto_upgrade_policy` below.
         :param _builtins.bool auto_vul_fix: Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
         :param 'NodePoolManagementAutoVulFixPolicyArgs' auto_vul_fix_policy: The auto CVE patching policy. See `auto_vul_fix_policy` below.
-        :param _builtins.bool enable: Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
-        :param _builtins.int max_unavailable: Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
-        :param _builtins.int surge: Number of additional nodes. You have to specify one of surge, surge_percentage.
-        :param _builtins.int surge_percentage: Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        :param _builtins.bool enable: Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
+        :param _builtins.int max_unavailable: Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
+        :param _builtins.int surge: Number of additional nodes. You have to specify one of surge, `surge_percentage`.
+        :param _builtins.int surge_percentage: Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         if auto_repair is not None:
             pulumi.set(__self__, "auto_repair", auto_repair)
@@ -3749,7 +3751,7 @@ class NodePoolManagement(dict):
     @pulumi.getter(name="autoRepair")
     def auto_repair(self) -> Optional[_builtins.bool]:
         """
-        Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see cs_kubernetes_addon for installation.
+        Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resource_ids` when it is queried. Turning `auto_repair` back on makes the retained policy take effect again. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `cs_kubernetes_addon` for installation.
         """
         return pulumi.get(self, "auto_repair")
 
@@ -3797,7 +3799,7 @@ class NodePoolManagement(dict):
     @pulumi.getter
     def enable(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+        Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -3805,7 +3807,7 @@ class NodePoolManagement(dict):
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> Optional[_builtins.int]:
         """
-        Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
+        Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -3814,7 +3816,7 @@ class NodePoolManagement(dict):
     @_utilities.deprecated("""Field 'surge' has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.""")
     def surge(self) -> Optional[_builtins.int]:
         """
-        Number of additional nodes. You have to specify one of surge, surge_percentage.
+        Number of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         return pulumi.get(self, "surge")
 
@@ -3823,7 +3825,7 @@ class NodePoolManagement(dict):
     @_utilities.deprecated("""Field 'surge_percentage' has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.""")
     def surge_percentage(self) -> Optional[_builtins.int]:
         """
-        Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         return pulumi.get(self, "surge_percentage")
 
@@ -3833,7 +3835,13 @@ class NodePoolManagementAutoRepairPolicy(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "restartNode":
+        if key == "autoRepairPolicyId":
+            suggest = "auto_repair_policy_id"
+        elif key == "maxParallelRepairingNodes":
+            suggest = "max_parallel_repairing_nodes"
+        elif key == "maxUnhealthyNodesThreshold":
+            suggest = "max_unhealthy_nodes_threshold"
+        elif key == "restartNode":
             suggest = "restart_node"
 
         if suggest:
@@ -3848,15 +3856,56 @@ class NodePoolManagementAutoRepairPolicy(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 auto_repair_policy_id: Optional[_builtins.str] = None,
+                 max_parallel_repairing_nodes: Optional[_builtins.str] = None,
+                 max_unhealthy_nodes_threshold: Optional[_builtins.str] = None,
                  restart_node: Optional[_builtins.bool] = None):
         """
+        :param _builtins.str auto_repair_policy_id: The ID of the auto repair policy bound to the node pool. It takes precedence over `restart_node`. The value is only sent when it is non-empty: Terraform treats an empty attribute value as unset, so to suspend automatic repair set `auto_repair` to `false` instead of clearing this field. The binding is retained while auto repair is off and takes effect again when `auto_repair` is turned back on. Once a policy ID has been bound explicitly, removing the argument from the configuration does not unbind the policy. You can use `cs.AutoRepairPolicy` to create a custom policy, or reference a builtin policy returned by the `cs_get_auto_repair_policies` data source. The builtin policies are `r-repair-sys-comp-failure` (repair, restarting the node when needed) and `r-repair-sys-comp-failure-without-reboots` (repair without restarting the node). They replace the deprecated `restart_node` switch: `r-repair-sys-comp-failure` is equivalent to `restart_node = true` and `r-repair-sys-comp-failure-without-reboots` to `restart_node = false`. The policy subtype must match the node pool type (`ess` or `lingjun`).
+        :param _builtins.str max_parallel_repairing_nodes: The maximum number of nodes that can be repaired simultaneously. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]` (decimals such as `2.5%` are accepted). Defaults to `1`. An empty value is treated as unset by Terraform and is not sent.
+        :param _builtins.str max_unhealthy_nodes_threshold: The circuit breaker threshold for auto repair. When the number of unhealthy nodes in the node pool reaches this threshold, the node pool stops starting new repair actions. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]`. It must be greater than or equal to `max_parallel_repairing_nodes` when both are given in the same form (both a count or both a percentage). Defaults to `100%`. An empty value is treated as unset by Terraform and is not sent.
+               
+               > **NOTE:** An auto repair policy can only be bound to a managed node pool of an ACK Pro cluster, and Auto mode node pools do not support auto repair policies. Binding a policy requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later; automatic fault diagnosis additionally requires `ack-node-problem-detector` at version `1.2.41` or later. The service validates the installed versions on every request and rejects requests whose add-on version is below the minimum, so install or upgrade the add-ons with cs_kubernetes_addon before enabling these features.
         :param _builtins.bool restart_node: Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
         """
+        if auto_repair_policy_id is not None:
+            pulumi.set(__self__, "auto_repair_policy_id", auto_repair_policy_id)
+        if max_parallel_repairing_nodes is not None:
+            pulumi.set(__self__, "max_parallel_repairing_nodes", max_parallel_repairing_nodes)
+        if max_unhealthy_nodes_threshold is not None:
+            pulumi.set(__self__, "max_unhealthy_nodes_threshold", max_unhealthy_nodes_threshold)
         if restart_node is not None:
             pulumi.set(__self__, "restart_node", restart_node)
 
     @_builtins.property
+    @pulumi.getter(name="autoRepairPolicyId")
+    def auto_repair_policy_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the auto repair policy bound to the node pool. It takes precedence over `restart_node`. The value is only sent when it is non-empty: Terraform treats an empty attribute value as unset, so to suspend automatic repair set `auto_repair` to `false` instead of clearing this field. The binding is retained while auto repair is off and takes effect again when `auto_repair` is turned back on. Once a policy ID has been bound explicitly, removing the argument from the configuration does not unbind the policy. You can use `cs.AutoRepairPolicy` to create a custom policy, or reference a builtin policy returned by the `cs_get_auto_repair_policies` data source. The builtin policies are `r-repair-sys-comp-failure` (repair, restarting the node when needed) and `r-repair-sys-comp-failure-without-reboots` (repair without restarting the node). They replace the deprecated `restart_node` switch: `r-repair-sys-comp-failure` is equivalent to `restart_node = true` and `r-repair-sys-comp-failure-without-reboots` to `restart_node = false`. The policy subtype must match the node pool type (`ess` or `lingjun`).
+        """
+        return pulumi.get(self, "auto_repair_policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="maxParallelRepairingNodes")
+    def max_parallel_repairing_nodes(self) -> Optional[_builtins.str]:
+        """
+        The maximum number of nodes that can be repaired simultaneously. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]` (decimals such as `2.5%` are accepted). Defaults to `1`. An empty value is treated as unset by Terraform and is not sent.
+        """
+        return pulumi.get(self, "max_parallel_repairing_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="maxUnhealthyNodesThreshold")
+    def max_unhealthy_nodes_threshold(self) -> Optional[_builtins.str]:
+        """
+        The circuit breaker threshold for auto repair. When the number of unhealthy nodes in the node pool reaches this threshold, the node pool stops starting new repair actions. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]`. It must be greater than or equal to `max_parallel_repairing_nodes` when both are given in the same form (both a count or both a percentage). Defaults to `100%`. An empty value is treated as unset by Terraform and is not sent.
+
+        > **NOTE:** An auto repair policy can only be bound to a managed node pool of an ACK Pro cluster, and Auto mode node pools do not support auto repair policies. Binding a policy requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later; automatic fault diagnosis additionally requires `ack-node-problem-detector` at version `1.2.41` or later. The service validates the installed versions on every request and rejects requests whose add-on version is below the minimum, so install or upgrade the add-ons with cs_kubernetes_addon before enabling these features.
+        """
+        return pulumi.get(self, "max_unhealthy_nodes_threshold")
+
+    @_builtins.property
     @pulumi.getter(name="restartNode")
+    @_utilities.deprecated("""Field 'management.auto_repair_policy.restart_node' has been deprecated from provider version 2.3.0. Use 'management.auto_repair_policy.auto_repair_policy_id' instead: set it to 'r-repair-sys-comp-failure' to replace restart_node = true, or to 'r-repair-sys-comp-failure-without-reboots' to replace restart_node = false. When both are set, auto_repair_policy_id takes precedence and restart_node is ignored.""")
     def restart_node(self) -> Optional[_builtins.bool]:
         """
         Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
@@ -4174,10 +4223,10 @@ class NodePoolScalingConfig(dict):
                  min_size: Optional[_builtins.int] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.int eip_bandwidth: Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
-        :param _builtins.str eip_internet_charge_type: EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+        :param _builtins.int eip_bandwidth: Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internet_charge_type`.
+        :param _builtins.str eip_internet_charge_type: EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param _builtins.bool enable: Whether to enable automatic scaling. Value:
-        :param _builtins.bool is_bond_eip: Whether to bind EIP for an instance. Default: `false`.
+        :param _builtins.bool is_bond_eip: Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internet_charge_type`.
         :param _builtins.int max_size: Max number of instances in a auto scaling group, its valid value range [0~1000]. `max_size` has to be greater than `min_size`.
         :param _builtins.int min_size: Min number of instances in a auto scaling group, its valid value range [0~1000].
         :param _builtins.str type: Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instance_types`.
@@ -4201,7 +4250,7 @@ class NodePoolScalingConfig(dict):
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> Optional[_builtins.int]:
         """
-        Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+        Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internet_charge_type`.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -4209,7 +4258,7 @@ class NodePoolScalingConfig(dict):
     @pulumi.getter(name="eipInternetChargeType")
     def eip_internet_charge_type(self) -> Optional[_builtins.str]:
         """
-        EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+        EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "eip_internet_charge_type")
 
@@ -4225,7 +4274,7 @@ class NodePoolScalingConfig(dict):
     @pulumi.getter(name="isBondEip")
     def is_bond_eip(self) -> Optional[_builtins.bool]:
         """
-        Whether to bind EIP for an instance. Default: `false`.
+        Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internet_charge_type`.
         """
         return pulumi.get(self, "is_bond_eip")
 
@@ -4480,37 +4529,10 @@ class ServerlessKubernetesAddon(dict):
                  name: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str config: The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        :param _builtins.str config: The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         :param _builtins.bool disabled: Disables the automatic installation of a component. Default is `false`.
                
                The following example is the definition of addons block, The type of this field is list:
-               
-               ```
-               # install nginx ingress, conflict with ALB ingress
-               addons {
-               name = "nginx-ingress-controller"
-               # use internet
-               config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               # if use intranet, detail below.
-               # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               }
-               # install ALB ingress, conflict with nginx ingress
-               addons {
-               name = "alb-ingress-controller"
-               }
-               # install metric server
-               addons {
-               name = "metrics-server"
-               }
-               # install knative
-               addons {
-               name = "knative"
-               }
-               # install prometheus
-               addons {
-               name = "arms-prometheus"
-               }
-               ```
         :param _builtins.str name: Name of the ACK add-on. The name must match one of the names returned by [DescribeAddons](https://help.aliyun.com/document_detail/171524.html).
         :param _builtins.str version: It specifies the version of the component.
         """
@@ -4527,7 +4549,7 @@ class ServerlessKubernetesAddon(dict):
     @pulumi.getter
     def config(self) -> Optional[_builtins.str]:
         """
-        The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -4538,33 +4560,6 @@ class ServerlessKubernetesAddon(dict):
         Disables the automatic installation of a component. Default is `false`.
 
         The following example is the definition of addons block, The type of this field is list:
-
-        ```
-        # install nginx ingress, conflict with ALB ingress
-        addons {
-        name = "nginx-ingress-controller"
-        # use internet
-        config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        # if use intranet, detail below.
-        # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        }
-        # install ALB ingress, conflict with nginx ingress
-        addons {
-        name = "alb-ingress-controller"
-        }
-        # install metric server
-        addons {
-        name = "metrics-server"
-        }
-        # install knative
-        addons {
-        name = "knative"
-        }
-        # install prometheus
-        addons {
-        name = "arms-prometheus"
-        }
-        ```
         """
         return pulumi.get(self, "disabled")
 
@@ -4617,35 +4612,6 @@ class ServerlessKubernetesDeleteOption(dict):
                - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
                - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
                - `PrivateZone`: PrivateZone resources created by the cluster, default behavior is to retain, option to delete is available.
-               ```
-               ...
-               // Specify delete_options as below when deleting cluster
-               // delete SLB resources created by the Nginx Ingress Service
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "SLB"
-               }
-               // delete ALB resources created by the ALB Ingress Controller
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "ALB"
-               }
-               // delete SLS Project used by the cluster logging feature
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "SLS_Data"
-               }
-               // delete SLS Project used for the managed cluster control plane logs
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "SLS_ControlPlane"
-               }
-               // delete PrivateZone resources created by the cluster
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "PrivateZone"
-               }
-               ```
         """
         if delete_mode is not None:
             pulumi.set(__self__, "delete_mode", delete_mode)
@@ -4670,35 +4636,6 @@ class ServerlessKubernetesDeleteOption(dict):
         - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
         - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
         - `PrivateZone`: PrivateZone resources created by the cluster, default behavior is to retain, option to delete is available.
-        ```
-        ...
-        // Specify delete_options as below when deleting cluster
-        // delete SLB resources created by the Nginx Ingress Service
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "SLB"
-        }
-        // delete ALB resources created by the ALB Ingress Controller
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "ALB"
-        }
-        // delete SLS Project used by the cluster logging feature
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "SLS_Data"
-        }
-        // delete SLS Project used for the managed cluster control plane logs
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "SLS_ControlPlane"
-        }
-        // delete PrivateZone resources created by the cluster
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "PrivateZone"
-        }
-        ```
         """
         return pulumi.get(self, "resource_type")
 
@@ -4736,14 +4673,6 @@ class ServerlessKubernetesMaintenanceWindow(dict):
         :param _builtins.str weekly_period: Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
                
                for example:
-               ```
-               maintenance_window {
-               enable            = true
-               maintenance_time  = "2024-10-15T12:31:00.000+08:00"
-               duration          = "3h"
-               weekly_period     = "Monday,Friday"
-               }
-               ```
         """
         if duration is not None:
             pulumi.set(__self__, "duration", duration)
@@ -4785,14 +4714,6 @@ class ServerlessKubernetesMaintenanceWindow(dict):
         Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
 
         for example:
-        ```
-        maintenance_window {
-        enable            = true
-        maintenance_time  = "2024-10-15T12:31:00.000+08:00"
-        duration          = "3h"
-        weekly_period     = "Monday,Friday"
-        }
-        ```
         """
         return pulumi.get(self, "weekly_period")
 
@@ -4842,15 +4763,7 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgrade(dict):
         :param _builtins.str channel: The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
                
                for example:
-               ```
-               operation_policy {
-               cluster_auto_upgrade {
-               enabled = true
-               channel = "stable"
-               }
-               }
-               ```
-        :param _builtins.bool enabled: Whether the RRSA feature has been enabled.
+        :param _builtins.bool enabled: (Bool) Whether the RRSA feature has been enabled.
         """
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
@@ -4864,14 +4777,6 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgrade(dict):
         The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
 
         for example:
-        ```
-        operation_policy {
-        cluster_auto_upgrade {
-        enabled = true
-        channel = "stable"
-        }
-        }
-        ```
         """
         return pulumi.get(self, "channel")
 
@@ -4879,7 +4784,7 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgrade(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -4913,10 +4818,10 @@ class ServerlessKubernetesRrsaMetadata(dict):
                  ram_oidc_provider_name: Optional[_builtins.str] = None,
                  rrsa_oidc_issuer_url: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Whether the RRSA feature has been enabled.
-        :param _builtins.str ram_oidc_provider_arn: The arn of OIDC provider that was registered in RAM.
-        :param _builtins.str ram_oidc_provider_name: The name of OIDC Provider that was registered in RAM.
-        :param _builtins.str rrsa_oidc_issuer_url: The issuer URL of RRSA OIDC Token.
+        :param _builtins.bool enabled: (Bool) Whether the RRSA feature has been enabled.
+        :param _builtins.str ram_oidc_provider_arn: (String) The arn of OIDC provider that was registered in RAM.
+        :param _builtins.str ram_oidc_provider_name: (String) The name of OIDC Provider that was registered in RAM.
+        :param _builtins.str rrsa_oidc_issuer_url: (String) The issuer URL of RRSA OIDC Token.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -4931,7 +4836,7 @@ class ServerlessKubernetesRrsaMetadata(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -4939,7 +4844,7 @@ class ServerlessKubernetesRrsaMetadata(dict):
     @pulumi.getter(name="ramOidcProviderArn")
     def ram_oidc_provider_arn(self) -> Optional[_builtins.str]:
         """
-        The arn of OIDC provider that was registered in RAM.
+        (String) The arn of OIDC provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_arn")
 
@@ -4947,7 +4852,7 @@ class ServerlessKubernetesRrsaMetadata(dict):
     @pulumi.getter(name="ramOidcProviderName")
     def ram_oidc_provider_name(self) -> Optional[_builtins.str]:
         """
-        The name of OIDC Provider that was registered in RAM.
+        (String) The name of OIDC Provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_name")
 
@@ -4955,9 +4860,104 @@ class ServerlessKubernetesRrsaMetadata(dict):
     @pulumi.getter(name="rrsaOidcIssuerUrl")
     def rrsa_oidc_issuer_url(self) -> Optional[_builtins.str]:
         """
-        The issuer URL of RRSA OIDC Token.
+        (String) The issuer URL of RRSA OIDC Token.
         """
         return pulumi.get(self, "rrsa_oidc_issuer_url")
+
+
+@pulumi.output_type
+class GetAutoRepairPoliciesPolicyResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 name: _builtins.str,
+                 policy_id: _builtins.str,
+                 resource_ids: Sequence[_builtins.str],
+                 resource_sub_type: _builtins.str,
+                 resource_type: _builtins.str,
+                 rules: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str id: (String) The ID of the auto repair policy, in the format of `<cluster_id>:<policy_id>`.
+        :param _builtins.str name: (String) The name of the auto repair policy.
+        :param _builtins.str policy_id: (String) The ID of the auto repair policy.
+        :param Sequence[_builtins.str] resource_ids: (List) The IDs of the node pools that the policy is bound to.
+        :param _builtins.str resource_sub_type: The subtype of the node pool that the policy applies to. Valid values: `ess`, `lingjun`. Builtin policies that cover several node pool types match every one of them.
+        :param _builtins.str resource_type: (String) The type of the resource that the policy applies to.
+        :param _builtins.str rules: (String) The repair rules of the policy, in JSON format.
+        :param _builtins.str type: The type of the auto repair policy. Valid values: `custom`, `builtin`.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "resource_ids", resource_ids)
+        pulumi.set(__self__, "resource_sub_type", resource_sub_type)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "rules", rules)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the auto repair policy, in the format of `<cluster_id>:<policy_id>`.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the auto repair policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> _builtins.str:
+        """
+        (String) The ID of the auto repair policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceIds")
+    def resource_ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) The IDs of the node pools that the policy is bound to.
+        """
+        return pulumi.get(self, "resource_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceSubType")
+    def resource_sub_type(self) -> _builtins.str:
+        """
+        The subtype of the node pool that the policy applies to. Valid values: `ess`, `lingjun`. Builtin policies that cover several node pool types match every one of them.
+        """
+        return pulumi.get(self, "resource_sub_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        (String) The type of the resource that the policy applies to.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> _builtins.str:
+        """
+        (String) The repair rules of the policy, in JSON format.
+        """
+        return pulumi.get(self, "rules")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of the auto repair policy. Valid values: `custom`, `builtin`.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -4967,9 +4967,9 @@ class GetClusterCredentialCertificateAuthorityResult(dict):
                  client_key: _builtins.str,
                  cluster_cert: _builtins.str):
         """
-        :param _builtins.str client_cert: The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
-        :param _builtins.str client_key: The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
-        :param _builtins.str cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
+        :param _builtins.str client_cert: (Sensitive, String) The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
+        :param _builtins.str client_key: (Sensitive, String) The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
+        :param _builtins.str cluster_cert: (Sensitive, String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
         """
         pulumi.set(__self__, "client_cert", client_cert)
         pulumi.set(__self__, "client_key", client_key)
@@ -4979,7 +4979,7 @@ class GetClusterCredentialCertificateAuthorityResult(dict):
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> _builtins.str:
         """
-        The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
+        (Sensitive, String) The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
         """
         return pulumi.get(self, "client_cert")
 
@@ -4987,7 +4987,7 @@ class GetClusterCredentialCertificateAuthorityResult(dict):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> _builtins.str:
         """
-        The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
+        (Sensitive, String) The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
         """
         return pulumi.get(self, "client_key")
 
@@ -4995,7 +4995,7 @@ class GetClusterCredentialCertificateAuthorityResult(dict):
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> _builtins.str:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
+        (Sensitive, String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -5009,6 +5009,7 @@ class GetClustersClusterResult(dict):
                  cluster_name: _builtins.str,
                  cluster_spec: _builtins.str,
                  cluster_type: _builtins.str,
+                 connections: Sequence['outputs.GetClustersClusterConnectionResult'],
                  current_version: _builtins.str,
                  deletion_protection: _builtins.bool,
                  id: _builtins.str,
@@ -5029,8 +5030,8 @@ class GetClustersClusterResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param 'GetClustersClusterAutoModeArgs' auto_mode: **NOTE:** This field is only available when `enable_details` is `true`. Intelligent managed mode configuration.
-        :param _builtins.str cluster_domain: The local domain name of the cluster.
+        :param 'GetClustersClusterAutoModeArgs' auto_mode: Intelligent managed mode configuration.
+        :param _builtins.str cluster_domain: (String) The local domain name of the cluster.
         :param _builtins.str cluster_id: The cluster ID.
         :param _builtins.str cluster_name: Custom cluster name.
         :param _builtins.str cluster_spec: The specification of the clusters to query. Valid values:
@@ -5045,29 +5046,30 @@ class GetClustersClusterResult(dict):
                - `Kubernetes`: ACK dedicated clusters.
                - `ManagedKubernetes`: ACK managed clusters. ACK managed clusters include ACK Basic clusters, ACK Pro clusters, ACK Serverless Basic clusters, ACK Serverless Pro clusters, ACK Edge Basic clusters, ACK Edge Pro clusters, and ACK Lingjun Pro clusters.
                - `ExternalKubernetes`: registered clusters.
-        :param _builtins.str current_version: The current version of the cluster.
-        :param _builtins.bool deletion_protection: Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str ip_stack: The IP protocol stack of the cluster.
-        :param 'GetClustersClusterMaintenanceWindowArgs' maintenance_window: **NOTE:** This field is only available when `enable_details` is `true`. Cluster maintenance window.
-        :param _builtins.str node_cidr_mask: **NOTE:** This field is only available when `enable_details` is `true`. The number of IP addresses per node, determined by specifying the CIDR block of the network.
-        :param 'GetClustersClusterOperationPolicyArgs' operation_policy: **NOTE:** This field is only available when `enable_details` is `true`. The automatic operations and maintenance policy for the cluster.
-        :param _builtins.str pod_cidr: The CIDR block for the pod network.
+        :param Sequence['GetClustersClusterConnectionArgs'] connections: (Available since v2.3.0)
+        :param _builtins.str current_version: (String) The current version of the cluster.
+        :param _builtins.bool deletion_protection: (Bool) Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str ip_stack: (String) The IP protocol stack of the cluster.
+        :param 'GetClustersClusterMaintenanceWindowArgs' maintenance_window: Cluster maintenance window.
+        :param _builtins.str node_cidr_mask: (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
+        :param 'GetClustersClusterOperationPolicyArgs' operation_policy: The automatic operations and maintenance policy for the cluster.
+        :param _builtins.str pod_cidr: (String) The CIDR block for the pod network.
         :param _builtins.str profile: The subtype of the clusters to query. Valid values:
                - `Default`: ACK managed clusters. ACK managed clusters include ACK Basic clusters and ACK Pro clusters.
                - `Edge`: ACK Edge clusters. ACK Edge clusters include ACK Edge Basic clusters and ACK Edge Pro clusters.
                - `Serverless`: ACK Serverless clusters. ACK Serverless clusters include ACK Serverless Basic clusters and ACK Serverless Pro clusters.
                - `Lingjun`: ACK Lingjun Pro clusters.
-        :param _builtins.str proxy_mode: kube-proxy proxy mode.
-        :param _builtins.str region_id: The region ID where the cluster is deployed.
-        :param _builtins.str resource_group_id: The resource group ID of the cluster.
-        :param _builtins.str security_group_id: The security group ID for the control plane.
-        :param _builtins.str service_cidr: The Service CIDR block.
-        :param _builtins.str state: Cluster operational status.
-        :param Mapping[str, _builtins.str] tags: Cluster resource tags.
-        :param _builtins.str timezone: Cluster time zone.
-        :param _builtins.str vpc_id: The Virtual Private Cloud (VPC) used by the cluster.
-        :param Sequence[_builtins.str] vswitch_ids: Virtual switches for the cluster control plane.
+        :param _builtins.str proxy_mode: (String) kube-proxy proxy mode.
+        :param _builtins.str region_id: (String) The region ID where the cluster is deployed.
+        :param _builtins.str resource_group_id: (String) The resource group ID of the cluster.
+        :param _builtins.str security_group_id: (String) The security group ID for the control plane.
+        :param _builtins.str service_cidr: (String) The Service CIDR block.
+        :param _builtins.str state: (String) Cluster operational status.
+        :param Mapping[str, _builtins.str] tags: (Map) Cluster resource tags.
+        :param _builtins.str timezone: (String) Cluster time zone.
+        :param _builtins.str vpc_id: (String) The Virtual Private Cloud (VPC) used by the cluster.
+        :param Sequence[_builtins.str] vswitch_ids: (List) Virtual switches for the cluster control plane.
         """
         pulumi.set(__self__, "auto_mode", auto_mode)
         pulumi.set(__self__, "cluster_domain", cluster_domain)
@@ -5075,6 +5077,7 @@ class GetClustersClusterResult(dict):
         pulumi.set(__self__, "cluster_name", cluster_name)
         pulumi.set(__self__, "cluster_spec", cluster_spec)
         pulumi.set(__self__, "cluster_type", cluster_type)
+        pulumi.set(__self__, "connections", connections)
         pulumi.set(__self__, "current_version", current_version)
         pulumi.set(__self__, "deletion_protection", deletion_protection)
         pulumi.set(__self__, "id", id)
@@ -5099,7 +5102,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="autoMode")
     def auto_mode(self) -> 'outputs.GetClustersClusterAutoModeResult':
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Intelligent managed mode configuration.
+        Intelligent managed mode configuration.
         """
         return pulumi.get(self, "auto_mode")
 
@@ -5107,7 +5110,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterDomain")
     def cluster_domain(self) -> _builtins.str:
         """
-        The local domain name of the cluster.
+        (String) The local domain name of the cluster.
         """
         return pulumi.get(self, "cluster_domain")
 
@@ -5154,10 +5157,18 @@ class GetClustersClusterResult(dict):
         return pulumi.get(self, "cluster_type")
 
     @_builtins.property
+    @pulumi.getter
+    def connections(self) -> Sequence['outputs.GetClustersClusterConnectionResult']:
+        """
+        (Available since v2.3.0)
+        """
+        return pulumi.get(self, "connections")
+
+    @_builtins.property
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> _builtins.str:
         """
-        The current version of the cluster.
+        (String) The current version of the cluster.
         """
         return pulumi.get(self, "current_version")
 
@@ -5165,7 +5176,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
+        (Bool) Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -5173,7 +5184,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -5181,7 +5192,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="ipStack")
     def ip_stack(self) -> _builtins.str:
         """
-        The IP protocol stack of the cluster.
+        (String) The IP protocol stack of the cluster.
         """
         return pulumi.get(self, "ip_stack")
 
@@ -5189,7 +5200,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="maintenanceWindow")
     def maintenance_window(self) -> 'outputs.GetClustersClusterMaintenanceWindowResult':
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Cluster maintenance window.
+        Cluster maintenance window.
         """
         return pulumi.get(self, "maintenance_window")
 
@@ -5197,7 +5208,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The number of IP addresses per node, determined by specifying the CIDR block of the network.
+        (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -5205,7 +5216,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="operationPolicy")
     def operation_policy(self) -> 'outputs.GetClustersClusterOperationPolicyResult':
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The automatic operations and maintenance policy for the cluster.
+        The automatic operations and maintenance policy for the cluster.
         """
         return pulumi.get(self, "operation_policy")
 
@@ -5213,7 +5224,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="podCidr")
     def pod_cidr(self) -> _builtins.str:
         """
-        The CIDR block for the pod network.
+        (String) The CIDR block for the pod network.
         """
         return pulumi.get(self, "pod_cidr")
 
@@ -5233,7 +5244,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="proxyMode")
     def proxy_mode(self) -> _builtins.str:
         """
-        kube-proxy proxy mode.
+        (String) kube-proxy proxy mode.
         """
         return pulumi.get(self, "proxy_mode")
 
@@ -5241,7 +5252,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID where the cluster is deployed.
+        (String) The region ID where the cluster is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -5249,7 +5260,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The resource group ID of the cluster.
+        (String) The resource group ID of the cluster.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -5257,7 +5268,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The security group ID for the control plane.
+        (String) The security group ID for the control plane.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -5265,7 +5276,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="serviceCidr")
     def service_cidr(self) -> _builtins.str:
         """
-        The Service CIDR block.
+        (String) The Service CIDR block.
         """
         return pulumi.get(self, "service_cidr")
 
@@ -5273,7 +5284,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        Cluster operational status.
+        (String) Cluster operational status.
         """
         return pulumi.get(self, "state")
 
@@ -5281,7 +5292,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        Cluster resource tags.
+        (Map) Cluster resource tags.
         """
         return pulumi.get(self, "tags")
 
@@ -5289,7 +5300,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def timezone(self) -> _builtins.str:
         """
-        Cluster time zone.
+        (String) Cluster time zone.
         """
         return pulumi.get(self, "timezone")
 
@@ -5297,7 +5308,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The Virtual Private Cloud (VPC) used by the cluster.
+        (String) The Virtual Private Cloud (VPC) used by the cluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -5305,7 +5316,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        Virtual switches for the cluster control plane.
+        (List) Virtual switches for the cluster control plane.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -5315,7 +5326,7 @@ class GetClustersClusterAutoModeResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: Whether to enable cluster automatic upgrade.
+        :param _builtins.bool enabled: (Bool) Whether to enable cluster automatic upgrade.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -5323,9 +5334,60 @@ class GetClustersClusterAutoModeResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable cluster automatic upgrade.
+        (Bool) Whether to enable cluster automatic upgrade.
         """
         return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetClustersClusterConnectionResult(dict):
+    def __init__(__self__, *,
+                 api_server_internet: _builtins.str,
+                 api_server_intranet: _builtins.str,
+                 master_public_ip: _builtins.str,
+                 service_domain: _builtins.str):
+        """
+        :param _builtins.str api_server_internet: (String) The public API Server endpoint of the cluster.
+        :param _builtins.str api_server_intranet: (String) The internal API Server endpoint of the cluster.
+        :param _builtins.str master_public_ip: (String) The public IP address of the master node.
+        :param _builtins.str service_domain: (String) The service domain of the cluster.
+        """
+        pulumi.set(__self__, "api_server_internet", api_server_internet)
+        pulumi.set(__self__, "api_server_intranet", api_server_intranet)
+        pulumi.set(__self__, "master_public_ip", master_public_ip)
+        pulumi.set(__self__, "service_domain", service_domain)
+
+    @_builtins.property
+    @pulumi.getter(name="apiServerInternet")
+    def api_server_internet(self) -> _builtins.str:
+        """
+        (String) The public API Server endpoint of the cluster.
+        """
+        return pulumi.get(self, "api_server_internet")
+
+    @_builtins.property
+    @pulumi.getter(name="apiServerIntranet")
+    def api_server_intranet(self) -> _builtins.str:
+        """
+        (String) The internal API Server endpoint of the cluster.
+        """
+        return pulumi.get(self, "api_server_intranet")
+
+    @_builtins.property
+    @pulumi.getter(name="masterPublicIp")
+    def master_public_ip(self) -> _builtins.str:
+        """
+        (String) The public IP address of the master node.
+        """
+        return pulumi.get(self, "master_public_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceDomain")
+    def service_domain(self) -> _builtins.str:
+        """
+        (String) The service domain of the cluster.
+        """
+        return pulumi.get(self, "service_domain")
 
 
 @pulumi.output_type
@@ -5337,11 +5399,11 @@ class GetClustersClusterMaintenanceWindowResult(dict):
                  recurrence: _builtins.str,
                  weekly_period: _builtins.str):
         """
-        :param _builtins.str duration: The duration of the maintenance window.
-        :param _builtins.bool enable: Indicates whether to enable the maintenance window.
-        :param _builtins.str maintenance_time: Maintenance start time.
-        :param _builtins.str recurrence: The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
-        :param _builtins.str weekly_period: The maintenance cycle.
+        :param _builtins.str duration: (String) The duration of the maintenance window.
+        :param _builtins.bool enable: (Bool) Indicates whether to enable the maintenance window.
+        :param _builtins.str maintenance_time: (String) Maintenance start time.
+        :param _builtins.str recurrence: (String) The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
+        :param _builtins.str weekly_period: (String) The maintenance cycle.
         """
         pulumi.set(__self__, "duration", duration)
         pulumi.set(__self__, "enable", enable)
@@ -5353,7 +5415,7 @@ class GetClustersClusterMaintenanceWindowResult(dict):
     @pulumi.getter
     def duration(self) -> _builtins.str:
         """
-        The duration of the maintenance window.
+        (String) The duration of the maintenance window.
         """
         return pulumi.get(self, "duration")
 
@@ -5361,7 +5423,7 @@ class GetClustersClusterMaintenanceWindowResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Indicates whether to enable the maintenance window.
+        (Bool) Indicates whether to enable the maintenance window.
         """
         return pulumi.get(self, "enable")
 
@@ -5369,7 +5431,7 @@ class GetClustersClusterMaintenanceWindowResult(dict):
     @pulumi.getter(name="maintenanceTime")
     def maintenance_time(self) -> _builtins.str:
         """
-        Maintenance start time.
+        (String) Maintenance start time.
         """
         return pulumi.get(self, "maintenance_time")
 
@@ -5377,7 +5439,7 @@ class GetClustersClusterMaintenanceWindowResult(dict):
     @pulumi.getter
     def recurrence(self) -> _builtins.str:
         """
-        The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
+        (String) The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
         """
         return pulumi.get(self, "recurrence")
 
@@ -5385,7 +5447,7 @@ class GetClustersClusterMaintenanceWindowResult(dict):
     @pulumi.getter(name="weeklyPeriod")
     def weekly_period(self) -> _builtins.str:
         """
-        The maintenance cycle.
+        (String) The maintenance cycle.
         """
         return pulumi.get(self, "weekly_period")
 
@@ -5414,8 +5476,8 @@ class GetClustersClusterOperationPolicyClusterAutoUpgradeResult(dict):
                  channel: _builtins.str,
                  enabled: _builtins.bool):
         """
-        :param _builtins.str channel: Cluster automatic upgrade frequency.
-        :param _builtins.bool enabled: Whether to enable cluster automatic upgrade.
+        :param _builtins.str channel: (String) Cluster automatic upgrade frequency.
+        :param _builtins.bool enabled: (Bool) Whether to enable cluster automatic upgrade.
         """
         pulumi.set(__self__, "channel", channel)
         pulumi.set(__self__, "enabled", enabled)
@@ -5424,7 +5486,7 @@ class GetClustersClusterOperationPolicyClusterAutoUpgradeResult(dict):
     @pulumi.getter
     def channel(self) -> _builtins.str:
         """
-        Cluster automatic upgrade frequency.
+        (String) Cluster automatic upgrade frequency.
         """
         return pulumi.get(self, "channel")
 
@@ -5432,7 +5494,7 @@ class GetClustersClusterOperationPolicyClusterAutoUpgradeResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable cluster automatic upgrade.
+        (Bool) Whether to enable cluster automatic upgrade.
         """
         return pulumi.get(self, "enabled")
 
@@ -5449,14 +5511,14 @@ class GetEdgeKubernetesClustersClusterResult(dict):
                  vpc_id: _builtins.str,
                  worker_nodes: Sequence['outputs.GetEdgeKubernetesClustersClusterWorkerNodeResult']):
         """
-        :param _builtins.str availability_zone: The ID of availability zone.
-        :param Sequence['GetEdgeKubernetesClustersClusterConnectionArgs'] connections: A list of kubernetes cluster connection information. It contains several attributes to `Block Connections`.
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str name: Node name.
-        :param _builtins.str nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param _builtins.str security_group_id: The ID of security group where the current cluster worker node is located.
-        :param _builtins.str vpc_id: The ID of VPC where the current cluster is located.
-        :param Sequence['GetEdgeKubernetesClustersClusterWorkerNodeArgs'] worker_nodes: List of cluster worker nodes. It contains several attributes to `Block Nodes`.
+        :param _builtins.str availability_zone: (String) The ID of availability zone.
+        :param Sequence['GetEdgeKubernetesClustersClusterConnectionArgs'] connections: A list of kubernetes cluster connection information.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param _builtins.str security_group_id: (String) The ID of security group where the current cluster worker node is located.
+        :param _builtins.str vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param Sequence['GetEdgeKubernetesClustersClusterWorkerNodeArgs'] worker_nodes: List of cluster worker nodes.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "connections", connections)
@@ -5471,7 +5533,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The ID of availability zone.
+        (String) The ID of availability zone.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -5479,7 +5541,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetEdgeKubernetesClustersClusterConnectionResult']:
         """
-        A list of kubernetes cluster connection information. It contains several attributes to `Block Connections`.
+        A list of kubernetes cluster connection information.
         """
         return pulumi.get(self, "connections")
 
@@ -5487,7 +5549,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -5495,7 +5557,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -5503,7 +5565,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -5511,7 +5573,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of security group where the current cluster worker node is located.
+        (String) The ID of security group where the current cluster worker node is located.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -5519,7 +5581,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -5527,7 +5589,7 @@ class GetEdgeKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerNodes")
     def worker_nodes(self) -> Sequence['outputs.GetEdgeKubernetesClustersClusterWorkerNodeResult']:
         """
-        List of cluster worker nodes. It contains several attributes to `Block Nodes`.
+        List of cluster worker nodes.
         """
         return pulumi.get(self, "worker_nodes")
 
@@ -5538,8 +5600,8 @@ class GetEdgeKubernetesClustersClusterConnectionResult(dict):
                  api_server_internet: _builtins.str,
                  api_server_intranet: _builtins.str):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
         """
         pulumi.set(__self__, "api_server_internet", api_server_internet)
         pulumi.set(__self__, "api_server_intranet", api_server_intranet)
@@ -5548,7 +5610,7 @@ class GetEdgeKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> _builtins.str:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -5556,7 +5618,7 @@ class GetEdgeKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> _builtins.str:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -5568,9 +5630,9 @@ class GetEdgeKubernetesClustersClusterWorkerNodeResult(dict):
                  name: _builtins.str,
                  private_ip: _builtins.str):
         """
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str name: Node name.
-        :param _builtins.str private_ip: The private IP address of node.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str private_ip: (String) The private IP address of node.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "name", name)
@@ -5580,7 +5642,7 @@ class GetEdgeKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -5588,7 +5650,7 @@ class GetEdgeKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -5596,7 +5658,7 @@ class GetEdgeKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of node.
+        (String) The private IP address of node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -5611,12 +5673,12 @@ class GetKubernetesAddonsAddonResult(dict):
                  required: _builtins.bool,
                  supported_actions: Sequence[_builtins.str]):
         """
-        :param _builtins.str current_config: The current custom configuration of the addon. **Note:** Available in v1.166.0+
-        :param _builtins.str current_version: The current version of addon, if this field is an empty string, it means that the addon is not installed.
-        :param _builtins.str name: The name of addon.
-        :param _builtins.str next_version: The next version of this addon can be upgraded to.
-        :param _builtins.bool required: Whether the addon is a system addon.
-        :param Sequence[_builtins.str] supported_actions: (Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
+        :param _builtins.str current_config: (String, Available since v1.166.0) The current custom configuration of the addon.
+        :param _builtins.str current_version: (String) The current version of addon, if this field is an empty string, it means that the addon is not installed.
+        :param _builtins.str name: (String) The name of addon.
+        :param _builtins.str next_version: (String) The next version of this addon can be upgraded to.
+        :param _builtins.bool required: (Bool) Whether the addon is a system addon.
+        :param Sequence[_builtins.str] supported_actions: (Set, Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
         """
         pulumi.set(__self__, "current_config", current_config)
         pulumi.set(__self__, "current_version", current_version)
@@ -5629,7 +5691,7 @@ class GetKubernetesAddonsAddonResult(dict):
     @pulumi.getter(name="currentConfig")
     def current_config(self) -> _builtins.str:
         """
-        The current custom configuration of the addon. **Note:** Available in v1.166.0+
+        (String, Available since v1.166.0) The current custom configuration of the addon.
         """
         return pulumi.get(self, "current_config")
 
@@ -5637,7 +5699,7 @@ class GetKubernetesAddonsAddonResult(dict):
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> _builtins.str:
         """
-        The current version of addon, if this field is an empty string, it means that the addon is not installed.
+        (String) The current version of addon, if this field is an empty string, it means that the addon is not installed.
         """
         return pulumi.get(self, "current_version")
 
@@ -5645,7 +5707,7 @@ class GetKubernetesAddonsAddonResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of addon.
+        (String) The name of addon.
         """
         return pulumi.get(self, "name")
 
@@ -5653,7 +5715,7 @@ class GetKubernetesAddonsAddonResult(dict):
     @pulumi.getter(name="nextVersion")
     def next_version(self) -> _builtins.str:
         """
-        The next version of this addon can be upgraded to.
+        (String) The next version of this addon can be upgraded to.
         """
         return pulumi.get(self, "next_version")
 
@@ -5661,7 +5723,7 @@ class GetKubernetesAddonsAddonResult(dict):
     @pulumi.getter
     def required(self) -> _builtins.bool:
         """
-        Whether the addon is a system addon.
+        (Bool) Whether the addon is a system addon.
         """
         return pulumi.get(self, "required")
 
@@ -5669,7 +5731,7 @@ class GetKubernetesAddonsAddonResult(dict):
     @pulumi.getter(name="supportedActions")
     def supported_actions(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
+        (Set, Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
         """
         return pulumi.get(self, "supported_actions")
 
@@ -5715,43 +5777,43 @@ class GetKubernetesClustersClusterResult(dict):
                  worker_period: _builtins.int,
                  worker_period_unit: _builtins.str):
         """
-        :param _builtins.str availability_zone: The ID of availability zone.
-        :param _builtins.str cluster_network_type: The cluster network type.
+        :param _builtins.str availability_zone: (String) The ID of availability zone.
+        :param _builtins.str cluster_network_type: (String) The cluster network type.
         :param Sequence['GetKubernetesClustersClusterConnectionArgs'] connections: A list of kubernetes cluster connection information.
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str image_id: The ID of node image.
-        :param _builtins.str key_name: The keypair of ssh login cluster node, you have to create it first.
-        :param Sequence['GetKubernetesClustersClusterLogConfigArgs'] log_configs: A list of one element containing information about the associated log store. It contains the following attributes:
-        :param _builtins.bool master_auto_renew: Whether to enable master payment auto-renew
-        :param _builtins.int master_auto_renew_period: Master payment auto-renew period.
-        :param _builtins.str master_disk_category: The system disk category of master node.
-        :param _builtins.int master_disk_size: The system disk size of master node.
-        :param _builtins.str master_instance_charge_type: Master payment type.
-        :param Sequence[_builtins.str] master_instance_types: The instance type of master node.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str image_id: (String) The ID of node image.
+        :param _builtins.str key_name: (String) The keypair of ssh login cluster node, you have to create it first.
+        :param Sequence['GetKubernetesClustersClusterLogConfigArgs'] log_configs: A list of one element containing information about the associated log store.
+        :param _builtins.bool master_auto_renew: (Bool) Whether to enable master payment auto-renew
+        :param _builtins.int master_auto_renew_period: (Int) Master payment auto-renew period.
+        :param _builtins.str master_disk_category: (String) The system disk category of master node.
+        :param _builtins.int master_disk_size: (Int) The system disk size of master node.
+        :param _builtins.str master_instance_charge_type: (String) Master payment type.
+        :param Sequence[_builtins.str] master_instance_types: (List) The instance type of master node.
         :param Sequence['GetKubernetesClustersClusterMasterNodeArgs'] master_nodes: List of cluster master nodes. It contains several attributes to `Block Nodes`.
-        :param _builtins.int master_period: Master payment period.
-        :param _builtins.str master_period_unit: Master payment period unit.
-        :param _builtins.str name: Node name.
-        :param _builtins.str nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param _builtins.int node_cidr_mask: The network mask used on pods for each node.
-        :param _builtins.str pod_cidr: The CIDR block for the pod network.
-        :param _builtins.str security_group_id: The ID of security group where the current cluster worker node is located.
-        :param _builtins.str service_cidr: The CIDR block for the service network.
-        :param _builtins.bool slb_internet_enabled: Whether internet load balancer for API Server is created
-        :param _builtins.str vpc_id: The ID of VPC where the current cluster is located.
-        :param Sequence[_builtins.str] vswitch_ids: The ID of VSwitches where the current cluster is located.
-        :param _builtins.bool worker_auto_renew: Whether to enable worker payment auto-renew.
-        :param _builtins.int worker_auto_renew_period: Worker payment auto-renew period
-        :param _builtins.str worker_data_disk_category: The data disk size of worker node.
-        :param _builtins.int worker_data_disk_size: The data disk category of worker node.
-        :param _builtins.str worker_disk_category: The system disk category of worker node.
-        :param _builtins.int worker_disk_size: The system disk size of worker node.
-        :param _builtins.str worker_instance_charge_type: Worker payment type
-        :param Sequence[_builtins.str] worker_instance_types: The instance type of worker node.
+        :param _builtins.int master_period: (Int) Master payment period.
+        :param _builtins.str master_period_unit: (String) Master payment period unit.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param _builtins.int node_cidr_mask: (Int) The network mask used on pods for each node.
+        :param _builtins.str pod_cidr: (String) The CIDR block for the pod network.
+        :param _builtins.str security_group_id: (String) The ID of security group where the current cluster worker node is located.
+        :param _builtins.str service_cidr: (String) The CIDR block for the service network.
+        :param _builtins.bool slb_internet_enabled: (Bool) Whether internet load balancer for API Server is created
+        :param _builtins.str vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param Sequence[_builtins.str] vswitch_ids: (List) The ID of VSwitches where the current cluster is located.
+        :param _builtins.bool worker_auto_renew: (Bool) Whether to enable worker payment auto-renew.
+        :param _builtins.int worker_auto_renew_period: (Int) Worker payment auto-renew period
+        :param _builtins.str worker_data_disk_category: (String) The data disk size of worker node.
+        :param _builtins.int worker_data_disk_size: (Int) The data disk category of worker node.
+        :param _builtins.str worker_disk_category: (String) The system disk category of worker node.
+        :param _builtins.int worker_disk_size: (Int) The system disk size of worker node.
+        :param _builtins.str worker_instance_charge_type: (String) Worker payment type
+        :param Sequence[_builtins.str] worker_instance_types: (List) The instance type of worker node.
         :param Sequence['GetKubernetesClustersClusterWorkerNodeArgs'] worker_nodes: List of cluster worker nodes. It contains several attributes to `Block Nodes`.
-        :param Sequence[_builtins.int] worker_numbers: The ECS instance node number in the current container cluster.
-        :param _builtins.int worker_period: Worker payment period.
-        :param _builtins.str worker_period_unit: Worker payment period unit.
+        :param Sequence[_builtins.int] worker_numbers: (List) The ECS instance node number in the current container cluster.
+        :param _builtins.int worker_period: (Int) Worker payment period.
+        :param _builtins.str worker_period_unit: (String) Worker payment period unit.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "cluster_network_type", cluster_network_type)
@@ -5795,7 +5857,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The ID of availability zone.
+        (String) The ID of availability zone.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -5803,7 +5865,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="clusterNetworkType")
     def cluster_network_type(self) -> _builtins.str:
         """
-        The cluster network type.
+        (String) The cluster network type.
         """
         return pulumi.get(self, "cluster_network_type")
 
@@ -5819,7 +5881,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -5827,7 +5889,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of node image.
+        (String) The ID of node image.
         """
         return pulumi.get(self, "image_id")
 
@@ -5835,7 +5897,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The keypair of ssh login cluster node, you have to create it first.
+        (String) The keypair of ssh login cluster node, you have to create it first.
         """
         return pulumi.get(self, "key_name")
 
@@ -5843,7 +5905,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="logConfigs")
     def log_configs(self) -> Sequence['outputs.GetKubernetesClustersClusterLogConfigResult']:
         """
-        A list of one element containing information about the associated log store. It contains the following attributes:
+        A list of one element containing information about the associated log store.
         """
         return pulumi.get(self, "log_configs")
 
@@ -5851,7 +5913,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterAutoRenew")
     def master_auto_renew(self) -> _builtins.bool:
         """
-        Whether to enable master payment auto-renew
+        (Bool) Whether to enable master payment auto-renew
         """
         return pulumi.get(self, "master_auto_renew")
 
@@ -5859,7 +5921,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterAutoRenewPeriod")
     def master_auto_renew_period(self) -> _builtins.int:
         """
-        Master payment auto-renew period.
+        (Int) Master payment auto-renew period.
         """
         return pulumi.get(self, "master_auto_renew_period")
 
@@ -5867,7 +5929,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterDiskCategory")
     def master_disk_category(self) -> _builtins.str:
         """
-        The system disk category of master node.
+        (String) The system disk category of master node.
         """
         return pulumi.get(self, "master_disk_category")
 
@@ -5875,7 +5937,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterDiskSize")
     def master_disk_size(self) -> _builtins.int:
         """
-        The system disk size of master node.
+        (Int) The system disk size of master node.
         """
         return pulumi.get(self, "master_disk_size")
 
@@ -5883,7 +5945,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterInstanceChargeType")
     def master_instance_charge_type(self) -> _builtins.str:
         """
-        Master payment type.
+        (String) Master payment type.
         """
         return pulumi.get(self, "master_instance_charge_type")
 
@@ -5891,7 +5953,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterInstanceTypes")
     def master_instance_types(self) -> Sequence[_builtins.str]:
         """
-        The instance type of master node.
+        (List) The instance type of master node.
         """
         return pulumi.get(self, "master_instance_types")
 
@@ -5907,7 +5969,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterPeriod")
     def master_period(self) -> _builtins.int:
         """
-        Master payment period.
+        (Int) Master payment period.
         """
         return pulumi.get(self, "master_period")
 
@@ -5915,7 +5977,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="masterPeriodUnit")
     def master_period_unit(self) -> _builtins.str:
         """
-        Master payment period unit.
+        (String) Master payment period unit.
         """
         return pulumi.get(self, "master_period_unit")
 
@@ -5923,7 +5985,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -5931,7 +5993,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -5939,7 +6001,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> _builtins.int:
         """
-        The network mask used on pods for each node.
+        (Int) The network mask used on pods for each node.
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -5947,7 +6009,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="podCidr")
     def pod_cidr(self) -> _builtins.str:
         """
-        The CIDR block for the pod network.
+        (String) The CIDR block for the pod network.
         """
         return pulumi.get(self, "pod_cidr")
 
@@ -5955,7 +6017,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of security group where the current cluster worker node is located.
+        (String) The ID of security group where the current cluster worker node is located.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -5963,7 +6025,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="serviceCidr")
     def service_cidr(self) -> _builtins.str:
         """
-        The CIDR block for the service network.
+        (String) The CIDR block for the service network.
         """
         return pulumi.get(self, "service_cidr")
 
@@ -5971,7 +6033,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> _builtins.bool:
         """
-        Whether internet load balancer for API Server is created
+        (Bool) Whether internet load balancer for API Server is created
         """
         return pulumi.get(self, "slb_internet_enabled")
 
@@ -5979,7 +6041,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -5987,7 +6049,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        The ID of VSwitches where the current cluster is located.
+        (List) The ID of VSwitches where the current cluster is located.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -5995,7 +6057,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerAutoRenew")
     def worker_auto_renew(self) -> _builtins.bool:
         """
-        Whether to enable worker payment auto-renew.
+        (Bool) Whether to enable worker payment auto-renew.
         """
         return pulumi.get(self, "worker_auto_renew")
 
@@ -6003,7 +6065,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerAutoRenewPeriod")
     def worker_auto_renew_period(self) -> _builtins.int:
         """
-        Worker payment auto-renew period
+        (Int) Worker payment auto-renew period
         """
         return pulumi.get(self, "worker_auto_renew_period")
 
@@ -6011,7 +6073,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerDataDiskCategory")
     def worker_data_disk_category(self) -> _builtins.str:
         """
-        The data disk size of worker node.
+        (String) The data disk size of worker node.
         """
         return pulumi.get(self, "worker_data_disk_category")
 
@@ -6019,7 +6081,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerDataDiskSize")
     def worker_data_disk_size(self) -> _builtins.int:
         """
-        The data disk category of worker node.
+        (Int) The data disk category of worker node.
         """
         return pulumi.get(self, "worker_data_disk_size")
 
@@ -6027,7 +6089,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerDiskCategory")
     def worker_disk_category(self) -> _builtins.str:
         """
-        The system disk category of worker node.
+        (String) The system disk category of worker node.
         """
         return pulumi.get(self, "worker_disk_category")
 
@@ -6035,7 +6097,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerDiskSize")
     def worker_disk_size(self) -> _builtins.int:
         """
-        The system disk size of worker node.
+        (Int) The system disk size of worker node.
         """
         return pulumi.get(self, "worker_disk_size")
 
@@ -6043,7 +6105,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerInstanceChargeType")
     def worker_instance_charge_type(self) -> _builtins.str:
         """
-        Worker payment type
+        (String) Worker payment type
         """
         return pulumi.get(self, "worker_instance_charge_type")
 
@@ -6051,7 +6113,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerInstanceTypes")
     def worker_instance_types(self) -> Sequence[_builtins.str]:
         """
-        The instance type of worker node.
+        (List) The instance type of worker node.
         """
         return pulumi.get(self, "worker_instance_types")
 
@@ -6067,7 +6129,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerNumbers")
     def worker_numbers(self) -> Sequence[_builtins.int]:
         """
-        The ECS instance node number in the current container cluster.
+        (List) The ECS instance node number in the current container cluster.
         """
         return pulumi.get(self, "worker_numbers")
 
@@ -6075,7 +6137,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerPeriod")
     def worker_period(self) -> _builtins.int:
         """
-        Worker payment period.
+        (Int) Worker payment period.
         """
         return pulumi.get(self, "worker_period")
 
@@ -6083,7 +6145,7 @@ class GetKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="workerPeriodUnit")
     def worker_period_unit(self) -> _builtins.str:
         """
-        Worker payment period unit.
+        (String) Worker payment period unit.
         """
         return pulumi.get(self, "worker_period_unit")
 
@@ -6096,10 +6158,10 @@ class GetKubernetesClustersClusterConnectionResult(dict):
                  master_public_ip: _builtins.str,
                  service_domain: _builtins.str):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
-        :param _builtins.str master_public_ip: Master node SSH IP address.
-        :param _builtins.str service_domain: Service Access Domain.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
+        :param _builtins.str master_public_ip: (String) Master node SSH IP address.
+        :param _builtins.str service_domain: (String) Service Access Domain.
         """
         pulumi.set(__self__, "api_server_internet", api_server_internet)
         pulumi.set(__self__, "api_server_intranet", api_server_intranet)
@@ -6110,7 +6172,7 @@ class GetKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> _builtins.str:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -6118,7 +6180,7 @@ class GetKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> _builtins.str:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -6126,7 +6188,7 @@ class GetKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> _builtins.str:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -6134,7 +6196,7 @@ class GetKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> _builtins.str:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -6145,8 +6207,8 @@ class GetKubernetesClustersClusterLogConfigResult(dict):
                  project: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str project: Log Service project name.
-        :param _builtins.str type: Type of collecting logs.
+        :param _builtins.str project: (String) Log Service project name.
+        :param _builtins.str type: (String) Type of collecting logs.
         """
         pulumi.set(__self__, "project", project)
         pulumi.set(__self__, "type", type)
@@ -6155,7 +6217,7 @@ class GetKubernetesClustersClusterLogConfigResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Log Service project name.
+        (String) Log Service project name.
         """
         return pulumi.get(self, "project")
 
@@ -6163,7 +6225,7 @@ class GetKubernetesClustersClusterLogConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of collecting logs.
+        (String) Type of collecting logs.
         """
         return pulumi.get(self, "type")
 
@@ -6175,9 +6237,9 @@ class GetKubernetesClustersClusterMasterNodeResult(dict):
                  name: _builtins.str,
                  private_ip: _builtins.str):
         """
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str name: Node name.
-        :param _builtins.str private_ip: The private IP address of node.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str private_ip: (String) The private IP address of node.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "name", name)
@@ -6187,7 +6249,7 @@ class GetKubernetesClustersClusterMasterNodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -6195,7 +6257,7 @@ class GetKubernetesClustersClusterMasterNodeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -6203,7 +6265,7 @@ class GetKubernetesClustersClusterMasterNodeResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of node.
+        (String) The private IP address of node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -6215,9 +6277,9 @@ class GetKubernetesClustersClusterWorkerNodeResult(dict):
                  name: _builtins.str,
                  private_ip: _builtins.str):
         """
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str name: Node name.
-        :param _builtins.str private_ip: The private IP address of node.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str private_ip: (String) The private IP address of node.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "name", name)
@@ -6227,7 +6289,7 @@ class GetKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -6235,7 +6297,7 @@ class GetKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -6243,7 +6305,7 @@ class GetKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of node.
+        (String) The private IP address of node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -6316,70 +6378,70 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
                  user_data: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.bool auto_renew: Whether to enable automatic renewal for nodes in the node pool takes effect only when `instance_charge_type` is set to `PrePaid`. Default value: `false`. Valid values:- `true`: Automatic renewal. - `false`: Do not renew automatically.
-        :param _builtins.int auto_renew_period: The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
-        :param _builtins.bool cis_enabled: Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `security_hardening_os` instead.
-        :param _builtins.bool compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multi_az_policy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
-        :param _builtins.str cpu_policy: Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
+        :param _builtins.bool auto_renew: (Bool) Whether to enable automatic renewal for nodes in the node pool takes effect only when `instance_charge_type` is set to `PrePaid`. Default value: `false`. Valid values: `true` (automatic renewal) and `false` (do not renew automatically).
+        :param _builtins.int auto_renew_period: (Int) The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
+        :param _builtins.bool cis_enabled: (Bool) Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `security_hardening_os` instead.
+        :param _builtins.bool compensate_with_on_demand: (Bool) Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multi_az_policy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
+        :param _builtins.str cpu_policy: (String) Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
         :param Sequence['GetKubernetesNodePoolsNodepoolDataDiskArgs'] data_disks: Configure the data disk of the node in the node pool.
-        :param _builtins.str deployment_set_id: The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
-        :param _builtins.str desired_size: Number of expected nodes in the node pool.
-        :param _builtins.str image_id: The custom image ID. The system-provided image is used by default.
-        :param _builtins.str image_type: The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
-        :param _builtins.bool install_cloud_monitor: Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:- `true` : install cloud monitoring on the ECS node.- `false` : does not install cloud monitoring on the ECS node.
-        :param _builtins.str instance_charge_type: Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `period_unit`, `auto_renew` and `auto_renew_period` are required.
-        :param Sequence[_builtins.str] instance_types: In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
-        :param _builtins.str internet_charge_type: The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eip_internet_charge_type`, EIP and public network IP can only choose one.
-        :param _builtins.int internet_max_bandwidth_out: The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\\[1,100\\]
-        :param _builtins.str key_name: The name of the key pair. When the node pool is a managed node pool, only `key_name` is supported.
-        :param 'GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs' kubelet_configuration: Kubelet configuration parameters for worker nodes. See `kubelet_configuration` below. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
+        :param _builtins.str deployment_set_id: (String) The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
+        :param _builtins.str desired_size: (String) Number of expected nodes in the node pool.
+        :param _builtins.str image_id: (String) The custom image ID. The system-provided image is used by default.
+        :param _builtins.str image_type: (String) The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
+        :param _builtins.bool install_cloud_monitor: (Bool) Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values: `true` (install cloud monitoring on the ECS node) and `false` (do not install cloud monitoring on the ECS node).
+        :param _builtins.str instance_charge_type: (String) Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `period_unit`, `auto_renew` and `auto_renew_period` are required.
+        :param Sequence[_builtins.str] instance_types: (List) In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
+        :param _builtins.str internet_charge_type: (String) The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eip_internet_charge_type`, EIP and public network IP can only choose one.
+        :param _builtins.int internet_max_bandwidth_out: (Int) The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\\[1,100\\]
+        :param _builtins.str key_name: (String) The name of the key pair. When the node pool is a managed node pool, only `key_name` is supported.
+        :param 'GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs' kubelet_configuration: Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
         :param Sequence['GetKubernetesNodePoolsNodepoolLabelArgs'] labels: A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
-        :param _builtins.bool login_as_non_root: Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
+        :param _builtins.bool login_as_non_root: (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
         :param 'GetKubernetesNodePoolsNodepoolManagementArgs' management: Managed node pool configuration.
-        :param _builtins.str multi_az_policy: The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
-        :param _builtins.str node_name_mode: Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where 'customized' and 'ip' are fixed strings, 'aliyun' is the prefix, and 'com' is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
-        :param _builtins.str node_pool_id: The first ID of the resource.
+        :param _builtins.str multi_az_policy: (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+        :param _builtins.str node_name_mode: (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+        :param _builtins.str node_pool_id: (String) The first ID of the resource.
         :param _builtins.str node_pool_name: The name of node pool.
-        :param _builtins.str on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
-        :param _builtins.str on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `on_demand_base_capacity`. Valid values: 0 to 100.
-        :param _builtins.str password: The password of ssh login. You have to specify one of `password` and `key_name` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
-        :param _builtins.int period: Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
-        :param _builtins.str period_unit: Node payment period unit, valid value: `Month`. Default is `Month`.
-        :param _builtins.str platform: Operating system release, using `image_type` instead.
-        :param _builtins.str pre_user_data: Node pre custom data, base64-encoded, the script executed before the node is initialized.
+        :param _builtins.str on_demand_base_capacity: (String) The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+        :param _builtins.str on_demand_percentage_above_base_capacity: (String) The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `on_demand_base_capacity`. Valid values: `0` to `100`.
+        :param _builtins.str password: (Sensitive, String) The password of ssh login. You have to specify one of `password` and `key_name` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+        :param _builtins.int period: (Int) Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
+        :param _builtins.str period_unit: (String) Node payment period unit, valid value: `Month`. Default is `Month`.
+        :param _builtins.str platform: (String) Operating system release, using `image_type` instead.
+        :param _builtins.str pre_user_data: (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
         :param 'GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs' private_pool_options: Private node pool configuration.
-        :param _builtins.str ram_role_name: The name of the Worker RAM role.* If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with 'KubernetesMasterRole-'or 'KubernetesWorkerRole.> **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
-        :param Sequence[_builtins.str] rds_instances: The list of RDS instances.
-        :param _builtins.str resource_group_id: The ID of the resource group
-        :param _builtins.str runtime_name: The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
-        :param _builtins.str runtime_version: The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
+        :param _builtins.str ram_role_name: (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
+        :param Sequence[_builtins.str] rds_instances: (List) The list of RDS instances.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group
+        :param _builtins.str runtime_name: (String) The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
+        :param _builtins.str runtime_version: (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
         :param 'GetKubernetesNodePoolsNodepoolScalingConfigArgs' scaling_config: Automatic scaling configuration.
-        :param _builtins.str scaling_group_id: The ID of the scaling group.
-        :param _builtins.str scaling_policy: Scaling group mode, default value: `release`. Valid values:- `release`: in the standard mode, scaling is performed by creating and releasing ECS instances based on the usage of the application resource value.- `recycle`: in the speed mode, scaling is performed through creation, shutdown, and startup to increase the speed of scaling again (computing resources are not charged during shutdown, only storage fees are charged, except for local disk models).
-        :param _builtins.str security_group_id: The security group ID of the node pool. This field has been replaced by `security_group_ids`, please use the `security_group_ids` field instead.
-        :param Sequence[_builtins.str] security_group_ids: Multiple security groups can be configured for a node pool. If both `security_group_ids` and `security_group_id` are configured, `security_group_ids` takes effect. This field cannot be modified.
-        :param _builtins.bool security_hardening_os: Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
-        :param _builtins.bool soc_enabled: Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).> It is forbidden to set both `security_hardening_os` and `soc_enabled` to `true` at the same time.
-        :param _builtins.int spot_instance_pools: The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
-        :param _builtins.bool spot_instance_remedy: Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
+        :param _builtins.str scaling_group_id: (String) The ID of the scaling group.
+        :param _builtins.str scaling_policy: (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
+        :param _builtins.str security_group_id: (String) The security group ID of the node pool. This field has been replaced by `security_group_ids`, please use the `security_group_ids` field instead.
+        :param Sequence[_builtins.str] security_group_ids: (List) Multiple security groups can be configured for a node pool. If both `security_group_ids` and `security_group_id` are configured, `security_group_ids` takes effect. This field cannot be modified.
+        :param _builtins.bool security_hardening_os: (Bool) Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
+        :param _builtins.bool soc_enabled: (Bool) Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).> It is forbidden to set both `security_hardening_os` and `soc_enabled` to `true` at the same time.
+        :param _builtins.int spot_instance_pools: (Int) The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
+        :param _builtins.bool spot_instance_remedy: (Bool) Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
         :param Sequence['GetKubernetesNodePoolsNodepoolSpotPriceLimitArgs'] spot_price_limits: The current single preemptible instance type market price range configuration.
-        :param _builtins.str spot_strategy: The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
-        :param _builtins.bool system_disk_bursting_enabled: Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
-        :param Sequence[_builtins.str] system_disk_categories: The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `system_disk_category`.
-        :param _builtins.str system_disk_category: The category of the system disk for nodes. Default value: `cloud_efficiency`. Valid values:- `cloud`: basic disk.- `cloud_efficiency`: ultra disk.- `cloud_ssd`: standard SSD.- `cloud_essd`: ESSD.- `cloud_auto`: ESSD AutoPL disk.- `cloud_essd_entry`: ESSD Entry disk.
-        :param _builtins.str system_disk_encrypt_algorithm: The encryption algorithm used by the system disk. Value range: aes-256.
-        :param _builtins.bool system_disk_encrypted: Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
-        :param _builtins.str system_disk_kms_key: The ID of the KMS key used by the system disk.
-        :param _builtins.str system_disk_performance_level: The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
-        :param _builtins.int system_disk_provisioned_iops: The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
-        :param _builtins.int system_disk_size: The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (cloud_auto): 1 to 2048.- Other disk categories: 20 to 2048.
-        :param _builtins.str system_disk_snapshot_policy_id: The ID of the automatic snapshot policy used by the system disk.
-        :param Mapping[str, _builtins.str] tags: Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
+        :param _builtins.str spot_strategy: (String) The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
+        :param _builtins.bool system_disk_bursting_enabled: (Bool) Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
+        :param Sequence[_builtins.str] system_disk_categories: (List) The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `system_disk_category`.
+        :param _builtins.str system_disk_category: (String) The category of the system disk for nodes. Default value: `cloud_efficiency`. Valid values: `cloud` (basic disk), `cloud_efficiency` (ultra disk), `cloud_ssd` (standard SSD), `cloud_essd` (ESSD), `cloud_auto` (ESSD AutoPL disk) and `cloud_essd_entry` (ESSD Entry disk).
+        :param _builtins.str system_disk_encrypt_algorithm: (String) The encryption algorithm used by the system disk. Value range: aes-256.
+        :param _builtins.bool system_disk_encrypted: (Bool) Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
+        :param _builtins.str system_disk_kms_key: (String) The ID of the KMS key used by the system disk.
+        :param _builtins.str system_disk_performance_level: (String) The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
+        :param _builtins.int system_disk_provisioned_iops: (Int) The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
+        :param _builtins.int system_disk_size: (Int) The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (`cloud_essd`): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (`cloud_auto`): 1 to 2048.- Other disk categories: 20 to 2048.
+        :param _builtins.str system_disk_snapshot_policy_id: (String) The ID of the automatic snapshot policy used by the system disk.
+        :param Mapping[str, _builtins.str] tags: (Map) Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
         :param Sequence['GetKubernetesNodePoolsNodepoolTaintArgs'] taints: A List of Kubernetes taints to assign to the nodes. Detailed below. More information in [Taints and Toleration](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
         :param 'GetKubernetesNodePoolsNodepoolTeeConfigArgs' tee_config: The configuration about confidential computing for the cluster.
-        :param _builtins.bool unschedulable: Whether the node after expansion can be scheduled.
-        :param _builtins.str user_data: Node custom data, base64-encoded.
-        :param Sequence[_builtins.str] vswitch_ids: The vswitches used by node pool workers.
+        :param _builtins.bool unschedulable: (Bool) Whether the node after expansion can be scheduled.
+        :param _builtins.str user_data: (String) Node custom data, base64-encoded.
+        :param Sequence[_builtins.str] vswitch_ids: (List) The vswitches used by node pool workers.
         """
         pulumi.set(__self__, "auto_renew", auto_renew)
         pulumi.set(__self__, "auto_renew_period", auto_renew_period)
@@ -6450,7 +6512,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> _builtins.bool:
         """
-        Whether to enable automatic renewal for nodes in the node pool takes effect only when `instance_charge_type` is set to `PrePaid`. Default value: `false`. Valid values:- `true`: Automatic renewal. - `false`: Do not renew automatically.
+        (Bool) Whether to enable automatic renewal for nodes in the node pool takes effect only when `instance_charge_type` is set to `PrePaid`. Default value: `false`. Valid values: `true` (automatic renewal) and `false` (do not renew automatically).
         """
         return pulumi.get(self, "auto_renew")
 
@@ -6458,7 +6520,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> _builtins.int:
         """
-        The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+        (Int) The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -6466,7 +6528,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="cisEnabled")
     def cis_enabled(self) -> _builtins.bool:
         """
-        Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `security_hardening_os` instead.
+        (Bool) Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `security_hardening_os` instead.
         """
         return pulumi.get(self, "cis_enabled")
 
@@ -6474,7 +6536,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="compensateWithOnDemand")
     def compensate_with_on_demand(self) -> _builtins.bool:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multi_az_policy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
+        (Bool) Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multi_az_policy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
         """
         return pulumi.get(self, "compensate_with_on_demand")
 
@@ -6482,7 +6544,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="cpuPolicy")
     def cpu_policy(self) -> _builtins.str:
         """
-        Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
+        (String) Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
         """
         return pulumi.get(self, "cpu_policy")
 
@@ -6498,7 +6560,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="deploymentSetId")
     def deployment_set_id(self) -> _builtins.str:
         """
-        The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
+        (String) The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
         """
         return pulumi.get(self, "deployment_set_id")
 
@@ -6506,7 +6568,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="desiredSize")
     def desired_size(self) -> _builtins.str:
         """
-        Number of expected nodes in the node pool.
+        (String) Number of expected nodes in the node pool.
         """
         return pulumi.get(self, "desired_size")
 
@@ -6514,7 +6576,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The custom image ID. The system-provided image is used by default.
+        (String) The custom image ID. The system-provided image is used by default.
         """
         return pulumi.get(self, "image_id")
 
@@ -6522,7 +6584,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="imageType")
     def image_type(self) -> _builtins.str:
         """
-        The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
+        (String) The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
         """
         return pulumi.get(self, "image_type")
 
@@ -6530,7 +6592,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="installCloudMonitor")
     def install_cloud_monitor(self) -> _builtins.bool:
         """
-        Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:- `true` : install cloud monitoring on the ECS node.- `false` : does not install cloud monitoring on the ECS node.
+        (Bool) Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values: `true` (install cloud monitoring on the ECS node) and `false` (do not install cloud monitoring on the ECS node).
         """
         return pulumi.get(self, "install_cloud_monitor")
 
@@ -6538,7 +6600,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `period_unit`, `auto_renew` and `auto_renew_period` are required.
+        (String) Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `period_unit`, `auto_renew` and `auto_renew_period` are required.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -6546,7 +6608,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> Sequence[_builtins.str]:
         """
-        In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
+        (List) In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
         """
         return pulumi.get(self, "instance_types")
 
@@ -6554,7 +6616,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eip_internet_charge_type`, EIP and public network IP can only choose one.
+        (String) The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eip_internet_charge_type`, EIP and public network IP can only choose one.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -6562,7 +6624,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> _builtins.int:
         """
-        The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\\[1,100\\]
+        (Int) The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\\[1,100\\]
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -6570,7 +6632,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The name of the key pair. When the node pool is a managed node pool, only `key_name` is supported.
+        (String) The name of the key pair. When the node pool is a managed node pool, only `key_name` is supported.
         """
         return pulumi.get(self, "key_name")
 
@@ -6578,7 +6640,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="kubeletConfiguration")
     def kubelet_configuration(self) -> 'outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult':
         """
-        Kubelet configuration parameters for worker nodes. See `kubelet_configuration` below. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
+        Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
         """
         return pulumi.get(self, "kubelet_configuration")
 
@@ -6594,7 +6656,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="loginAsNonRoot")
     def login_as_non_root(self) -> _builtins.bool:
         """
-        Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
+        (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
         """
         return pulumi.get(self, "login_as_non_root")
 
@@ -6610,7 +6672,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="multiAzPolicy")
     def multi_az_policy(self) -> _builtins.str:
         """
-        The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+        (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
         """
         return pulumi.get(self, "multi_az_policy")
 
@@ -6618,7 +6680,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="nodeNameMode")
     def node_name_mode(self) -> _builtins.str:
         """
-        Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where 'customized' and 'ip' are fixed strings, 'aliyun' is the prefix, and 'com' is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+        (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
         """
         return pulumi.get(self, "node_name_mode")
 
@@ -6626,7 +6688,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="nodePoolId")
     def node_pool_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "node_pool_id")
 
@@ -6642,7 +6704,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="onDemandBaseCapacity")
     def on_demand_base_capacity(self) -> _builtins.str:
         """
-        The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+        (String) The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
         """
         return pulumi.get(self, "on_demand_base_capacity")
 
@@ -6650,7 +6712,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="onDemandPercentageAboveBaseCapacity")
     def on_demand_percentage_above_base_capacity(self) -> _builtins.str:
         """
-        The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `on_demand_base_capacity`. Valid values: 0 to 100.
+        (String) The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `on_demand_base_capacity`. Valid values: `0` to `100`.
         """
         return pulumi.get(self, "on_demand_percentage_above_base_capacity")
 
@@ -6658,7 +6720,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter
     def password(self) -> _builtins.str:
         """
-        The password of ssh login. You have to specify one of `password` and `key_name` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+        (Sensitive, String) The password of ssh login. You have to specify one of `password` and `key_name` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
         """
         return pulumi.get(self, "password")
 
@@ -6666,7 +6728,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
+        (Int) Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
         """
         return pulumi.get(self, "period")
 
@@ -6674,7 +6736,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> _builtins.str:
         """
-        Node payment period unit, valid value: `Month`. Default is `Month`.
+        (String) Node payment period unit, valid value: `Month`. Default is `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -6682,7 +6744,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter
     def platform(self) -> _builtins.str:
         """
-        Operating system release, using `image_type` instead.
+        (String) Operating system release, using `image_type` instead.
         """
         return pulumi.get(self, "platform")
 
@@ -6690,7 +6752,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="preUserData")
     def pre_user_data(self) -> _builtins.str:
         """
-        Node pre custom data, base64-encoded, the script executed before the node is initialized.
+        (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
         """
         return pulumi.get(self, "pre_user_data")
 
@@ -6706,7 +6768,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> _builtins.str:
         """
-        The name of the Worker RAM role.* If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with 'KubernetesMasterRole-'or 'KubernetesWorkerRole.> **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
+        (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -6714,7 +6776,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="rdsInstances")
     def rds_instances(self) -> Sequence[_builtins.str]:
         """
-        The list of RDS instances.
+        (List) The list of RDS instances.
         """
         return pulumi.get(self, "rds_instances")
 
@@ -6722,7 +6784,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -6730,7 +6792,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="runtimeName")
     def runtime_name(self) -> _builtins.str:
         """
-        The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
+        (String) The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
         """
         return pulumi.get(self, "runtime_name")
 
@@ -6738,7 +6800,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="runtimeVersion")
     def runtime_version(self) -> _builtins.str:
         """
-        The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
+        (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
         """
         return pulumi.get(self, "runtime_version")
 
@@ -6754,7 +6816,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> _builtins.str:
         """
-        The ID of the scaling group.
+        (String) The ID of the scaling group.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -6762,7 +6824,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="scalingPolicy")
     def scaling_policy(self) -> _builtins.str:
         """
-        Scaling group mode, default value: `release`. Valid values:- `release`: in the standard mode, scaling is performed by creating and releasing ECS instances based on the usage of the application resource value.- `recycle`: in the speed mode, scaling is performed through creation, shutdown, and startup to increase the speed of scaling again (computing resources are not charged during shutdown, only storage fees are charged, except for local disk models).
+        (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
         """
         return pulumi.get(self, "scaling_policy")
 
@@ -6770,7 +6832,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The security group ID of the node pool. This field has been replaced by `security_group_ids`, please use the `security_group_ids` field instead.
+        (String) The security group ID of the node pool. This field has been replaced by `security_group_ids`, please use the `security_group_ids` field instead.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -6778,7 +6840,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        Multiple security groups can be configured for a node pool. If both `security_group_ids` and `security_group_id` are configured, `security_group_ids` takes effect. This field cannot be modified.
+        (List) Multiple security groups can be configured for a node pool. If both `security_group_ids` and `security_group_id` are configured, `security_group_ids` takes effect. This field cannot be modified.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -6786,7 +6848,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="securityHardeningOs")
     def security_hardening_os(self) -> _builtins.bool:
         """
-        Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
+        (Bool) Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
         """
         return pulumi.get(self, "security_hardening_os")
 
@@ -6794,7 +6856,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="socEnabled")
     def soc_enabled(self) -> _builtins.bool:
         """
-        Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).> It is forbidden to set both `security_hardening_os` and `soc_enabled` to `true` at the same time.
+        (Bool) Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).> It is forbidden to set both `security_hardening_os` and `soc_enabled` to `true` at the same time.
         """
         return pulumi.get(self, "soc_enabled")
 
@@ -6802,7 +6864,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="spotInstancePools")
     def spot_instance_pools(self) -> _builtins.int:
         """
-        The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+        (Int) The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
         """
         return pulumi.get(self, "spot_instance_pools")
 
@@ -6810,7 +6872,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="spotInstanceRemedy")
     def spot_instance_remedy(self) -> _builtins.bool:
         """
-        Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
+        (Bool) Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
         """
         return pulumi.get(self, "spot_instance_remedy")
 
@@ -6826,7 +6888,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> _builtins.str:
         """
-        The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
+        (String) The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -6834,7 +6896,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskBurstingEnabled")
     def system_disk_bursting_enabled(self) -> _builtins.bool:
         """
-        Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
+        (Bool) Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
         """
         return pulumi.get(self, "system_disk_bursting_enabled")
 
@@ -6842,7 +6904,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskCategories")
     def system_disk_categories(self) -> Sequence[_builtins.str]:
         """
-        The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `system_disk_category`.
+        (List) The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `system_disk_category`.
         """
         return pulumi.get(self, "system_disk_categories")
 
@@ -6850,7 +6912,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> _builtins.str:
         """
-        The category of the system disk for nodes. Default value: `cloud_efficiency`. Valid values:- `cloud`: basic disk.- `cloud_efficiency`: ultra disk.- `cloud_ssd`: standard SSD.- `cloud_essd`: ESSD.- `cloud_auto`: ESSD AutoPL disk.- `cloud_essd_entry`: ESSD Entry disk.
+        (String) The category of the system disk for nodes. Default value: `cloud_efficiency`. Valid values: `cloud` (basic disk), `cloud_efficiency` (ultra disk), `cloud_ssd` (standard SSD), `cloud_essd` (ESSD), `cloud_auto` (ESSD AutoPL disk) and `cloud_essd_entry` (ESSD Entry disk).
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -6858,7 +6920,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskEncryptAlgorithm")
     def system_disk_encrypt_algorithm(self) -> _builtins.str:
         """
-        The encryption algorithm used by the system disk. Value range: aes-256.
+        (String) The encryption algorithm used by the system disk. Value range: aes-256.
         """
         return pulumi.get(self, "system_disk_encrypt_algorithm")
 
@@ -6866,7 +6928,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskEncrypted")
     def system_disk_encrypted(self) -> _builtins.bool:
         """
-        Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
+        (Bool) Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
         """
         return pulumi.get(self, "system_disk_encrypted")
 
@@ -6874,7 +6936,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskKmsKey")
     def system_disk_kms_key(self) -> _builtins.str:
         """
-        The ID of the KMS key used by the system disk.
+        (String) The ID of the KMS key used by the system disk.
         """
         return pulumi.get(self, "system_disk_kms_key")
 
@@ -6882,7 +6944,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskPerformanceLevel")
     def system_disk_performance_level(self) -> _builtins.str:
         """
-        The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
+        (String) The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
         """
         return pulumi.get(self, "system_disk_performance_level")
 
@@ -6890,7 +6952,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskProvisionedIops")
     def system_disk_provisioned_iops(self) -> _builtins.int:
         """
-        The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
+        (Int) The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `system_disk_category` is set to `cloud_auto`.
         """
         return pulumi.get(self, "system_disk_provisioned_iops")
 
@@ -6898,7 +6960,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> _builtins.int:
         """
-        The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (cloud_auto): 1 to 2048.- Other disk categories: 20 to 2048.
+        (Int) The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (`cloud_essd`): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (`cloud_auto`): 1 to 2048.- Other disk categories: 20 to 2048.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -6906,7 +6968,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="systemDiskSnapshotPolicyId")
     def system_disk_snapshot_policy_id(self) -> _builtins.str:
         """
-        The ID of the automatic snapshot policy used by the system disk.
+        (String) The ID of the automatic snapshot policy used by the system disk.
         """
         return pulumi.get(self, "system_disk_snapshot_policy_id")
 
@@ -6914,7 +6976,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
+        (Map) Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
         """
         return pulumi.get(self, "tags")
 
@@ -6938,7 +7000,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter
     def unschedulable(self) -> _builtins.bool:
         """
-        Whether the node after expansion can be scheduled.
+        (Bool) Whether the node after expansion can be scheduled.
         """
         return pulumi.get(self, "unschedulable")
 
@@ -6946,7 +7008,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="userData")
     def user_data(self) -> _builtins.str:
         """
-        Node custom data, base64-encoded.
+        (String) Node custom data, base64-encoded.
         """
         return pulumi.get(self, "user_data")
 
@@ -6954,7 +7016,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        The vswitches used by node pool workers.
+        (List) The vswitches used by node pool workers.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -6977,20 +7039,20 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
                  size: _builtins.int,
                  snapshot_id: _builtins.str):
         """
-        :param _builtins.str auto_format: Whether to automatically mount the data disk. Valid values: true and false.
-        :param _builtins.str auto_snapshot_policy_id: The ID of the automatic snapshot policy that you want to apply to the system disk.
-        :param _builtins.bool bursting_enabled: Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
-        :param _builtins.str category: The type of data disk. Default value: `cloud_efficiency`. Valid values:- `cloud`: basic disk.- `cloud_efficiency`: ultra disk.- `cloud_ssd`: standard SSD.- `cloud_essd`: Enterprise SSD (ESSD).- `cloud_auto`: ESSD AutoPL disk.- `cloud_essd_entry`: ESSD Entry disk.- `elastic_ephemeral_disk_premium`: premium elastic ephemeral disk.- `elastic_ephemeral_disk_standard`: standard elastic ephemeral disk.
-        :param _builtins.str device: The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
-        :param _builtins.str encrypted: Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
-        :param _builtins.str file_system: The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
-        :param _builtins.str kms_key_id: The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
-        :param _builtins.str mount_target: The Mount path. Works when auto_format is true.
-        :param _builtins.str name: The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
-        :param _builtins.str performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param _builtins.int provisioned_iops: The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
-        :param _builtins.int size: The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
-        :param _builtins.str snapshot_id: The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
+        :param _builtins.str auto_format: (String) Whether to automatically mount the data disk. Valid values: `true` and `false`.
+        :param _builtins.str auto_snapshot_policy_id: (String) The ID of the automatic snapshot policy that you want to apply to the system disk.
+        :param _builtins.bool bursting_enabled: (Bool) Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
+        :param _builtins.str category: (String) The type of data disk. Default value: `cloud_efficiency`. Valid values: `cloud` (basic disk), `cloud_efficiency` (ultra disk), `cloud_ssd` (standard SSD), `cloud_essd` (Enterprise SSD), `cloud_auto` (ESSD AutoPL disk), `cloud_essd_entry` (ESSD Entry disk), `elastic_ephemeral_disk_premium` (premium elastic ephemeral disk) and `elastic_ephemeral_disk_standard` (standard elastic ephemeral disk).
+        :param _builtins.str device: (String) The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
+        :param _builtins.str encrypted: (String) Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
+        :param _builtins.str file_system: (String) The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
+        :param _builtins.str kms_key_id: (String) The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
+        :param _builtins.str mount_target: (String) The Mount path. Works when `auto_format` is true.
+        :param _builtins.str name: (String) The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
+        :param _builtins.str performance_level: (String) Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
+        :param _builtins.int provisioned_iops: (Int) The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
+        :param _builtins.int size: (Int) The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
+        :param _builtins.str snapshot_id: (String) The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
         """
         pulumi.set(__self__, "auto_format", auto_format)
         pulumi.set(__self__, "auto_snapshot_policy_id", auto_snapshot_policy_id)
@@ -7011,7 +7073,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="autoFormat")
     def auto_format(self) -> _builtins.str:
         """
-        Whether to automatically mount the data disk. Valid values: true and false.
+        (String) Whether to automatically mount the data disk. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "auto_format")
 
@@ -7019,7 +7081,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="autoSnapshotPolicyId")
     def auto_snapshot_policy_id(self) -> _builtins.str:
         """
-        The ID of the automatic snapshot policy that you want to apply to the system disk.
+        (String) The ID of the automatic snapshot policy that you want to apply to the system disk.
         """
         return pulumi.get(self, "auto_snapshot_policy_id")
 
@@ -7027,7 +7089,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="burstingEnabled")
     def bursting_enabled(self) -> _builtins.bool:
         """
-        Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+        (Bool) Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
         """
         return pulumi.get(self, "bursting_enabled")
 
@@ -7035,7 +7097,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of data disk. Default value: `cloud_efficiency`. Valid values:- `cloud`: basic disk.- `cloud_efficiency`: ultra disk.- `cloud_ssd`: standard SSD.- `cloud_essd`: Enterprise SSD (ESSD).- `cloud_auto`: ESSD AutoPL disk.- `cloud_essd_entry`: ESSD Entry disk.- `elastic_ephemeral_disk_premium`: premium elastic ephemeral disk.- `elastic_ephemeral_disk_standard`: standard elastic ephemeral disk.
+        (String) The type of data disk. Default value: `cloud_efficiency`. Valid values: `cloud` (basic disk), `cloud_efficiency` (ultra disk), `cloud_ssd` (standard SSD), `cloud_essd` (Enterprise SSD), `cloud_auto` (ESSD AutoPL disk), `cloud_essd_entry` (ESSD Entry disk), `elastic_ephemeral_disk_premium` (premium elastic ephemeral disk) and `elastic_ephemeral_disk_standard` (standard elastic ephemeral disk).
         """
         return pulumi.get(self, "category")
 
@@ -7043,7 +7105,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
+        (String) The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
         """
         return pulumi.get(self, "device")
 
@@ -7051,7 +7113,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter
     def encrypted(self) -> _builtins.str:
         """
-        Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+        (String) Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -7059,7 +7121,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="fileSystem")
     def file_system(self) -> _builtins.str:
         """
-        The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
+        (String) The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
         """
         return pulumi.get(self, "file_system")
 
@@ -7067,7 +7129,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> _builtins.str:
         """
-        The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
+        (String) The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -7075,7 +7137,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="mountTarget")
     def mount_target(self) -> _builtins.str:
         """
-        The Mount path. Works when auto_format is true.
+        (String) The Mount path. Works when `auto_format` is true.
         """
         return pulumi.get(self, "mount_target")
 
@@ -7083,7 +7145,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
+        (String) The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
         """
         return pulumi.get(self, "name")
 
@@ -7091,7 +7153,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
+        (String) Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
         """
         return pulumi.get(self, "performance_level")
 
@@ -7099,7 +7161,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="provisionedIops")
     def provisioned_iops(self) -> _builtins.int:
         """
-        The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+        (Int) The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
         """
         return pulumi.get(self, "provisioned_iops")
 
@@ -7107,7 +7169,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
+        (Int) The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
         """
         return pulumi.get(self, "size")
 
@@ -7115,7 +7177,7 @@ class GetKubernetesNodePoolsNodepoolDataDiskResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
+        (String) The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -7155,36 +7217,36 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
                  topology_manager_policy: _builtins.str,
                  tracing: 'outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult'):
         """
-        :param Sequence[_builtins.str] allowed_unsafe_sysctls: Allowed sysctl mode whitelist.
-        :param Sequence[_builtins.str] cluster_dns: The list of IP addresses of the cluster DNS servers.
-        :param _builtins.str container_log_max_files: The maximum number of log files that can exist in each container.
-        :param _builtins.str container_log_max_size: The maximum size that can be reached before a log file is rotated.
-        :param _builtins.str container_log_max_workers: Specifies the maximum number of concurrent workers required to perform log rotation operations.
-        :param _builtins.str container_log_monitor_interval: Specifies the duration for which container logs are monitored for log rotation.
-        :param _builtins.str cpu_cfs_quota: CPU CFS quota constraint switch.
-        :param _builtins.str cpu_cfs_quota_period: CPU CFS quota period value.
-        :param _builtins.str cpu_manager_policy: Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
-        :param _builtins.str event_burst: Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `event_record_qps`. It is only used when `event_record_qps` is greater than 0. Valid value is `[0-100]`.
-        :param _builtins.str event_record_qps: Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
-        :param Mapping[str, _builtins.str] eviction_hard: Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
-        :param Mapping[str, _builtins.str] eviction_soft: Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
-        :param Mapping[str, _builtins.str] eviction_soft_grace_period: Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{"memory.available" = "30s"}`.
-        :param Mapping[str, _builtins.str] feature_gates: Feature switch to enable configuration of experimental features.
-        :param _builtins.str image_gc_high_threshold_percent: If the image usage exceeds this threshold, image garbage collection will continue.
-        :param _builtins.str image_gc_low_threshold_percent: Image garbage collection is not performed when the image usage is below this threshold.
-        :param _builtins.str kube_api_burst: Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
-        :param _builtins.str kube_api_qps: Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
-        :param Mapping[str, _builtins.str] kube_reserved: Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
-        :param _builtins.str max_pods: The maximum number of running pods.
-        :param _builtins.str memory_manager_policy: The policy to be used by the memory manager.
-        :param _builtins.str pod_pids_limit: The maximum number of PIDs that can be used in a Pod.
-        :param _builtins.str read_only_port: Read-only port number.
-        :param _builtins.str registry_burst: Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registry_pull_qps`. Only used if `registry_pull_qps` is greater than 0. Valid value is `[0-100]`.
-        :param _builtins.str registry_pull_qps: Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
+        :param Sequence[_builtins.str] allowed_unsafe_sysctls: (List) Allowed sysctl mode whitelist.
+        :param Sequence[_builtins.str] cluster_dns: (List) The list of IP addresses of the cluster DNS servers.
+        :param _builtins.str container_log_max_files: (String) The maximum number of log files that can exist in each container.
+        :param _builtins.str container_log_max_size: (String) The maximum size that can be reached before a log file is rotated.
+        :param _builtins.str container_log_max_workers: (String) Specifies the maximum number of concurrent workers required to perform log rotation operations.
+        :param _builtins.str container_log_monitor_interval: (String) Specifies the duration for which container logs are monitored for log rotation.
+        :param _builtins.str cpu_cfs_quota: (String) CPU CFS quota constraint switch.
+        :param _builtins.str cpu_cfs_quota_period: (String) CPU CFS quota period value.
+        :param _builtins.str cpu_manager_policy: (String) Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
+        :param _builtins.str event_burst: (String) Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `event_record_qps`. It is only used when `event_record_qps` is greater than 0. Valid value is `[0-100]`.
+        :param _builtins.str event_record_qps: (String) Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
+        :param Mapping[str, _builtins.str] eviction_hard: (Map) Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
+        :param Mapping[str, _builtins.str] eviction_soft: (Map) Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
+        :param Mapping[str, _builtins.str] eviction_soft_grace_period: (Map) Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{"memory.available" = "30s"}`.
+        :param Mapping[str, _builtins.str] feature_gates: (Map) Feature switch to enable configuration of experimental features.
+        :param _builtins.str image_gc_high_threshold_percent: (String) If the image usage exceeds this threshold, image garbage collection will continue.
+        :param _builtins.str image_gc_low_threshold_percent: (String) Image garbage collection is not performed when the image usage is below this threshold.
+        :param _builtins.str kube_api_burst: (String) Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
+        :param _builtins.str kube_api_qps: (String) Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
+        :param Mapping[str, _builtins.str] kube_reserved: (Map) Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+        :param _builtins.str max_pods: (String) The maximum number of running pods.
+        :param _builtins.str memory_manager_policy: (String) The policy to be used by the memory manager.
+        :param _builtins.str pod_pids_limit: (String) The maximum number of PIDs that can be used in a Pod.
+        :param _builtins.str read_only_port: (String) Read-only port number.
+        :param _builtins.str registry_burst: (String) Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registry_pull_qps`. Only used if `registry_pull_qps` is greater than 0. Valid value is `[0-100]`.
+        :param _builtins.str registry_pull_qps: (String) Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
         :param Sequence['GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryArgs'] reserved_memories: Reserve memory for NUMA nodes.
-        :param _builtins.str serialize_image_pulls: Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version < 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
-        :param Mapping[str, _builtins.str] system_reserved: Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
-        :param _builtins.str topology_manager_policy: Name of the Topology Manager policy used.
+        :param _builtins.str serialize_image_pulls: (String) Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version < 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
+        :param Mapping[str, _builtins.str] system_reserved: (Map) Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+        :param _builtins.str topology_manager_policy: (String) Name of the Topology Manager policy used.
         :param 'GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArgs' tracing: OpenTelemetry tracks the configuration information for client settings versioning.
         """
         pulumi.set(__self__, "allowed_unsafe_sysctls", allowed_unsafe_sysctls)
@@ -7223,7 +7285,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="allowedUnsafeSysctls")
     def allowed_unsafe_sysctls(self) -> Sequence[_builtins.str]:
         """
-        Allowed sysctl mode whitelist.
+        (List) Allowed sysctl mode whitelist.
         """
         return pulumi.get(self, "allowed_unsafe_sysctls")
 
@@ -7231,7 +7293,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="clusterDns")
     def cluster_dns(self) -> Sequence[_builtins.str]:
         """
-        The list of IP addresses of the cluster DNS servers.
+        (List) The list of IP addresses of the cluster DNS servers.
         """
         return pulumi.get(self, "cluster_dns")
 
@@ -7239,7 +7301,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="containerLogMaxFiles")
     def container_log_max_files(self) -> _builtins.str:
         """
-        The maximum number of log files that can exist in each container.
+        (String) The maximum number of log files that can exist in each container.
         """
         return pulumi.get(self, "container_log_max_files")
 
@@ -7247,7 +7309,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="containerLogMaxSize")
     def container_log_max_size(self) -> _builtins.str:
         """
-        The maximum size that can be reached before a log file is rotated.
+        (String) The maximum size that can be reached before a log file is rotated.
         """
         return pulumi.get(self, "container_log_max_size")
 
@@ -7255,7 +7317,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="containerLogMaxWorkers")
     def container_log_max_workers(self) -> _builtins.str:
         """
-        Specifies the maximum number of concurrent workers required to perform log rotation operations.
+        (String) Specifies the maximum number of concurrent workers required to perform log rotation operations.
         """
         return pulumi.get(self, "container_log_max_workers")
 
@@ -7263,7 +7325,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="containerLogMonitorInterval")
     def container_log_monitor_interval(self) -> _builtins.str:
         """
-        Specifies the duration for which container logs are monitored for log rotation.
+        (String) Specifies the duration for which container logs are monitored for log rotation.
         """
         return pulumi.get(self, "container_log_monitor_interval")
 
@@ -7271,7 +7333,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="cpuCfsQuota")
     def cpu_cfs_quota(self) -> _builtins.str:
         """
-        CPU CFS quota constraint switch.
+        (String) CPU CFS quota constraint switch.
         """
         return pulumi.get(self, "cpu_cfs_quota")
 
@@ -7279,7 +7341,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="cpuCfsQuotaPeriod")
     def cpu_cfs_quota_period(self) -> _builtins.str:
         """
-        CPU CFS quota period value.
+        (String) CPU CFS quota period value.
         """
         return pulumi.get(self, "cpu_cfs_quota_period")
 
@@ -7287,7 +7349,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="cpuManagerPolicy")
     def cpu_manager_policy(self) -> _builtins.str:
         """
-        Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
+        (String) Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
         """
         return pulumi.get(self, "cpu_manager_policy")
 
@@ -7295,7 +7357,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="eventBurst")
     def event_burst(self) -> _builtins.str:
         """
-        Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `event_record_qps`. It is only used when `event_record_qps` is greater than 0. Valid value is `[0-100]`.
+        (String) Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `event_record_qps`. It is only used when `event_record_qps` is greater than 0. Valid value is `[0-100]`.
         """
         return pulumi.get(self, "event_burst")
 
@@ -7303,7 +7365,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="eventRecordQps")
     def event_record_qps(self) -> _builtins.str:
         """
-        Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
+        (String) Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
         """
         return pulumi.get(self, "event_record_qps")
 
@@ -7311,7 +7373,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="evictionHard")
     def eviction_hard(self) -> Mapping[str, _builtins.str]:
         """
-        Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
+        (Map) Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
         """
         return pulumi.get(self, "eviction_hard")
 
@@ -7319,7 +7381,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="evictionSoft")
     def eviction_soft(self) -> Mapping[str, _builtins.str]:
         """
-        Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
+        (Map) Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{"memory.available" = "300Mi"}`.
         """
         return pulumi.get(self, "eviction_soft")
 
@@ -7327,7 +7389,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="evictionSoftGracePeriod")
     def eviction_soft_grace_period(self) -> Mapping[str, _builtins.str]:
         """
-        Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{"memory.available" = "30s"}`.
+        (Map) Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{"memory.available" = "30s"}`.
         """
         return pulumi.get(self, "eviction_soft_grace_period")
 
@@ -7335,7 +7397,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="featureGates")
     def feature_gates(self) -> Mapping[str, _builtins.str]:
         """
-        Feature switch to enable configuration of experimental features.
+        (Map) Feature switch to enable configuration of experimental features.
         """
         return pulumi.get(self, "feature_gates")
 
@@ -7343,7 +7405,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="imageGcHighThresholdPercent")
     def image_gc_high_threshold_percent(self) -> _builtins.str:
         """
-        If the image usage exceeds this threshold, image garbage collection will continue.
+        (String) If the image usage exceeds this threshold, image garbage collection will continue.
         """
         return pulumi.get(self, "image_gc_high_threshold_percent")
 
@@ -7351,7 +7413,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="imageGcLowThresholdPercent")
     def image_gc_low_threshold_percent(self) -> _builtins.str:
         """
-        Image garbage collection is not performed when the image usage is below this threshold.
+        (String) Image garbage collection is not performed when the image usage is below this threshold.
         """
         return pulumi.get(self, "image_gc_low_threshold_percent")
 
@@ -7359,7 +7421,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="kubeApiBurst")
     def kube_api_burst(self) -> _builtins.str:
         """
-        Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
+        (String) Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
         """
         return pulumi.get(self, "kube_api_burst")
 
@@ -7367,7 +7429,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="kubeApiQps")
     def kube_api_qps(self) -> _builtins.str:
         """
-        Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
+        (String) Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
         """
         return pulumi.get(self, "kube_api_qps")
 
@@ -7375,7 +7437,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="kubeReserved")
     def kube_reserved(self) -> Mapping[str, _builtins.str]:
         """
-        Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+        (Map) Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
         """
         return pulumi.get(self, "kube_reserved")
 
@@ -7383,7 +7445,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="maxPods")
     def max_pods(self) -> _builtins.str:
         """
-        The maximum number of running pods.
+        (String) The maximum number of running pods.
         """
         return pulumi.get(self, "max_pods")
 
@@ -7391,7 +7453,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="memoryManagerPolicy")
     def memory_manager_policy(self) -> _builtins.str:
         """
-        The policy to be used by the memory manager.
+        (String) The policy to be used by the memory manager.
         """
         return pulumi.get(self, "memory_manager_policy")
 
@@ -7399,7 +7461,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="podPidsLimit")
     def pod_pids_limit(self) -> _builtins.str:
         """
-        The maximum number of PIDs that can be used in a Pod.
+        (String) The maximum number of PIDs that can be used in a Pod.
         """
         return pulumi.get(self, "pod_pids_limit")
 
@@ -7407,7 +7469,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="readOnlyPort")
     def read_only_port(self) -> _builtins.str:
         """
-        Read-only port number.
+        (String) Read-only port number.
         """
         return pulumi.get(self, "read_only_port")
 
@@ -7415,7 +7477,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="registryBurst")
     def registry_burst(self) -> _builtins.str:
         """
-        Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registry_pull_qps`. Only used if `registry_pull_qps` is greater than 0. Valid value is `[0-100]`.
+        (String) Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registry_pull_qps`. Only used if `registry_pull_qps` is greater than 0. Valid value is `[0-100]`.
         """
         return pulumi.get(self, "registry_burst")
 
@@ -7423,7 +7485,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="registryPullQps")
     def registry_pull_qps(self) -> _builtins.str:
         """
-        Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
+        (String) Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
         """
         return pulumi.get(self, "registry_pull_qps")
 
@@ -7439,7 +7501,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="serializeImagePulls")
     def serialize_image_pulls(self) -> _builtins.str:
         """
-        Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version < 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
+        (String) Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version < 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
         """
         return pulumi.get(self, "serialize_image_pulls")
 
@@ -7447,7 +7509,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="systemReserved")
     def system_reserved(self) -> Mapping[str, _builtins.str]:
         """
-        Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+        (Map) Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
         """
         return pulumi.get(self, "system_reserved")
 
@@ -7455,7 +7517,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
     @pulumi.getter(name="topologyManagerPolicy")
     def topology_manager_policy(self) -> _builtins.str:
         """
-        Name of the Topology Manager policy used.
+        (String) Name of the Topology Manager policy used.
         """
         return pulumi.get(self, "topology_manager_policy")
 
@@ -7474,8 +7536,8 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryResult(dic
                  limits: Mapping[str, _builtins.str],
                  numa_node: _builtins.int):
         """
-        :param Mapping[str, _builtins.str] limits: Memory resource limit.
-        :param _builtins.int numa_node: The NUMA node.
+        :param Mapping[str, _builtins.str] limits: (Map) Memory resource limit.
+        :param _builtins.int numa_node: (Int) The NUMA node.
         """
         pulumi.set(__self__, "limits", limits)
         pulumi.set(__self__, "numa_node", numa_node)
@@ -7484,7 +7546,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryResult(dic
     @pulumi.getter
     def limits(self) -> Mapping[str, _builtins.str]:
         """
-        Memory resource limit.
+        (Map) Memory resource limit.
         """
         return pulumi.get(self, "limits")
 
@@ -7492,7 +7554,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryResult(dic
     @pulumi.getter(name="numaNode")
     def numa_node(self) -> _builtins.int:
         """
-        The NUMA node.
+        (Int) The NUMA node.
         """
         return pulumi.get(self, "numa_node")
 
@@ -7503,8 +7565,8 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult(dict):
                  endpoint: _builtins.str,
                  sampling_rate_per_million: _builtins.str):
         """
-        :param _builtins.str endpoint: The endpoint of the collector.
-        :param _builtins.str sampling_rate_per_million: Number of samples to be collected per million span.
+        :param _builtins.str endpoint: (String) The endpoint of the collector.
+        :param _builtins.str sampling_rate_per_million: (String) Number of samples to be collected per million span.
         """
         pulumi.set(__self__, "endpoint", endpoint)
         pulumi.set(__self__, "sampling_rate_per_million", sampling_rate_per_million)
@@ -7513,7 +7575,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The endpoint of the collector.
+        (String) The endpoint of the collector.
         """
         return pulumi.get(self, "endpoint")
 
@@ -7521,7 +7583,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult(dict):
     @pulumi.getter(name="samplingRatePerMillion")
     def sampling_rate_per_million(self) -> _builtins.str:
         """
-        Number of samples to be collected per million span.
+        (String) Number of samples to be collected per million span.
         """
         return pulumi.get(self, "sampling_rate_per_million")
 
@@ -7532,8 +7594,8 @@ class GetKubernetesNodePoolsNodepoolLabelResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The key of a taint.
-        :param _builtins.str value: The value of a taint.
+        :param _builtins.str key: (String) The key of a taint.
+        :param _builtins.str value: (String) The value of a taint.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -7542,7 +7604,7 @@ class GetKubernetesNodePoolsNodepoolLabelResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of a taint.
+        (String) The key of a taint.
         """
         return pulumi.get(self, "key")
 
@@ -7550,7 +7612,7 @@ class GetKubernetesNodePoolsNodepoolLabelResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of a taint.
+        (String) The value of a taint.
         """
         return pulumi.get(self, "value")
 
@@ -7569,16 +7631,16 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
                  surge: _builtins.int,
                  surge_percentage: _builtins.int):
         """
-        :param _builtins.bool auto_repair: Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
+        :param _builtins.bool auto_repair: (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
         :param 'GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArgs' auto_repair_policy: Automatic repair node policy.
-        :param _builtins.bool auto_upgrade: Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
+        :param _builtins.bool auto_upgrade: (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
         :param 'GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArgs' auto_upgrade_policy: The auto update policy.
-        :param _builtins.bool auto_vul_fix: Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
+        :param _builtins.bool auto_vul_fix: (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
         :param 'GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArgs' auto_vul_fix_policy: The auto CVE patching policy.
-        :param _builtins.bool enable: Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
-        :param _builtins.int max_unavailable: Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
-        :param _builtins.int surge: Number of additional nodes. You have to specify one of surge, surge_percentage.
-        :param _builtins.int surge_percentage: Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        :param _builtins.bool enable: (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
+        :param _builtins.int max_unavailable: (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
+        :param _builtins.int surge: (Int) Number of additional nodes. You have to specify one of surge, `surge_percentage`.
+        :param _builtins.int surge_percentage: (Int) Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         pulumi.set(__self__, "auto_repair", auto_repair)
         pulumi.set(__self__, "auto_repair_policy", auto_repair_policy)
@@ -7595,7 +7657,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter(name="autoRepair")
     def auto_repair(self) -> _builtins.bool:
         """
-        Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
+        (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
         """
         return pulumi.get(self, "auto_repair")
 
@@ -7611,7 +7673,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter(name="autoUpgrade")
     def auto_upgrade(self) -> _builtins.bool:
         """
-        Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
+        (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
         """
         return pulumi.get(self, "auto_upgrade")
 
@@ -7627,7 +7689,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter(name="autoVulFix")
     def auto_vul_fix(self) -> _builtins.bool:
         """
-        Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
+        (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "auto_vul_fix")
 
@@ -7643,7 +7705,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
+        (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
         """
         return pulumi.get(self, "enable")
 
@@ -7651,7 +7713,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> _builtins.int:
         """
-        Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
+        (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -7659,7 +7721,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter
     def surge(self) -> _builtins.int:
         """
-        Number of additional nodes. You have to specify one of surge, surge_percentage.
+        (Int) Number of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         return pulumi.get(self, "surge")
 
@@ -7667,7 +7729,7 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     @pulumi.getter(name="surgePercentage")
     def surge_percentage(self) -> _builtins.int:
         """
-        Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        (Int) Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         return pulumi.get(self, "surge_percentage")
 
@@ -7677,7 +7739,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult(dict):
     def __init__(__self__, *,
                  restart_node: _builtins.bool):
         """
-        :param _builtins.bool restart_node: Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+        :param _builtins.bool restart_node: (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
         """
         pulumi.set(__self__, "restart_node", restart_node)
 
@@ -7685,7 +7747,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult(dict):
     @pulumi.getter(name="restartNode")
     def restart_node(self) -> _builtins.bool:
         """
-        Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+        (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "restart_node")
 
@@ -7695,7 +7757,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult(dict):
     def __init__(__self__, *,
                  auto_upgrade_kubelet: _builtins.bool):
         """
-        :param _builtins.bool auto_upgrade_kubelet: Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
+        :param _builtins.bool auto_upgrade_kubelet: (Bool) Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
         """
         pulumi.set(__self__, "auto_upgrade_kubelet", auto_upgrade_kubelet)
 
@@ -7703,7 +7765,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult(dict):
     @pulumi.getter(name="autoUpgradeKubelet")
     def auto_upgrade_kubelet(self) -> _builtins.bool:
         """
-        Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
+        (Bool) Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
         """
         return pulumi.get(self, "auto_upgrade_kubelet")
 
@@ -7714,8 +7776,8 @@ class GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult(dict):
                  restart_node: _builtins.bool,
                  vul_level: _builtins.str):
         """
-        :param _builtins.bool restart_node: Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
-        :param _builtins.str vul_level: The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
+        :param _builtins.bool restart_node: (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+        :param _builtins.str vul_level: (String) The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
         """
         pulumi.set(__self__, "restart_node", restart_node)
         pulumi.set(__self__, "vul_level", vul_level)
@@ -7724,7 +7786,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult(dict):
     @pulumi.getter(name="restartNode")
     def restart_node(self) -> _builtins.bool:
         """
-        Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+        (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "restart_node")
 
@@ -7732,7 +7794,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult(dict):
     @pulumi.getter(name="vulLevel")
     def vul_level(self) -> _builtins.str:
         """
-        The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
+        (String) The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
         """
         return pulumi.get(self, "vul_level")
 
@@ -7743,8 +7805,8 @@ class GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult(dict):
                  private_pool_options_id: _builtins.str,
                  private_pool_options_match_criteria: _builtins.str):
         """
-        :param _builtins.str private_pool_options_id: The ID of the private node pool.
-        :param _builtins.str private_pool_options_match_criteria: The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
+        :param _builtins.str private_pool_options_id: (String) The ID of the private node pool.
+        :param _builtins.str private_pool_options_match_criteria: (String) The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
         """
         pulumi.set(__self__, "private_pool_options_id", private_pool_options_id)
         pulumi.set(__self__, "private_pool_options_match_criteria", private_pool_options_match_criteria)
@@ -7753,7 +7815,7 @@ class GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult(dict):
     @pulumi.getter(name="privatePoolOptionsId")
     def private_pool_options_id(self) -> _builtins.str:
         """
-        The ID of the private node pool.
+        (String) The ID of the private node pool.
         """
         return pulumi.get(self, "private_pool_options_id")
 
@@ -7761,7 +7823,7 @@ class GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult(dict):
     @pulumi.getter(name="privatePoolOptionsMatchCriteria")
     def private_pool_options_match_criteria(self) -> _builtins.str:
         """
-        The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
+        (String) The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
         """
         return pulumi.get(self, "private_pool_options_match_criteria")
 
@@ -7777,13 +7839,13 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
                  min_size: _builtins.int,
                  type: _builtins.str):
         """
-        :param _builtins.int eip_bandwidth: Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
-        :param _builtins.str eip_internet_charge_type: EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
-        :param _builtins.bool enable: Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
-        :param _builtins.bool is_bond_eip: Whether to bind EIP for an instance. Default: `false`.
-        :param _builtins.int max_size: Max number of instances in a auto scaling group, its valid value range [0~1000]. `max_size` has to be greater than `min_size`.
-        :param _builtins.int min_size: Min number of instances in a auto scaling group, its valid value range [0~1000].
-        :param _builtins.str type: Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instance_types`.
+        :param _builtins.int eip_bandwidth: (Int) Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+        :param _builtins.str eip_internet_charge_type: (String) EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+        :param _builtins.bool enable: (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
+        :param _builtins.bool is_bond_eip: (Bool) Whether to bind EIP for an instance. Default: `false`.
+        :param _builtins.int max_size: (Int) Max number of instances in a auto scaling group, its valid value range [0~1000]. `max_size` has to be greater than `min_size`.
+        :param _builtins.int min_size: (Int) Min number of instances in a auto scaling group, its valid value range [0~1000].
+        :param _builtins.str type: (String) Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instance_types`.
         """
         pulumi.set(__self__, "eip_bandwidth", eip_bandwidth)
         pulumi.set(__self__, "eip_internet_charge_type", eip_internet_charge_type)
@@ -7797,7 +7859,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> _builtins.int:
         """
-        Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+        (Int) Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -7805,7 +7867,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter(name="eipInternetChargeType")
     def eip_internet_charge_type(self) -> _builtins.str:
         """
-        EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+        (String) EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
         """
         return pulumi.get(self, "eip_internet_charge_type")
 
@@ -7813,7 +7875,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
+        (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
         """
         return pulumi.get(self, "enable")
 
@@ -7821,7 +7883,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter(name="isBondEip")
     def is_bond_eip(self) -> _builtins.bool:
         """
-        Whether to bind EIP for an instance. Default: `false`.
+        (Bool) Whether to bind EIP for an instance. Default: `false`.
         """
         return pulumi.get(self, "is_bond_eip")
 
@@ -7829,7 +7891,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter(name="maxSize")
     def max_size(self) -> _builtins.int:
         """
-        Max number of instances in a auto scaling group, its valid value range [0~1000]. `max_size` has to be greater than `min_size`.
+        (Int) Max number of instances in a auto scaling group, its valid value range [0~1000]. `max_size` has to be greater than `min_size`.
         """
         return pulumi.get(self, "max_size")
 
@@ -7837,7 +7899,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter(name="minSize")
     def min_size(self) -> _builtins.int:
         """
-        Min number of instances in a auto scaling group, its valid value range [0~1000].
+        (Int) Min number of instances in a auto scaling group, its valid value range [0~1000].
         """
         return pulumi.get(self, "min_size")
 
@@ -7845,7 +7907,7 @@ class GetKubernetesNodePoolsNodepoolScalingConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instance_types`.
+        (String) Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instance_types`.
         """
         return pulumi.get(self, "type")
 
@@ -7856,8 +7918,8 @@ class GetKubernetesNodePoolsNodepoolSpotPriceLimitResult(dict):
                  instance_type: _builtins.str,
                  price_limit: _builtins.str):
         """
-        :param _builtins.str instance_type: The type of the preemptible instance.
-        :param _builtins.str price_limit: The maximum price of a single instance.
+        :param _builtins.str instance_type: (String) The type of the preemptible instance.
+        :param _builtins.str price_limit: (String) The maximum price of a single instance.
         """
         pulumi.set(__self__, "instance_type", instance_type)
         pulumi.set(__self__, "price_limit", price_limit)
@@ -7866,7 +7928,7 @@ class GetKubernetesNodePoolsNodepoolSpotPriceLimitResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the preemptible instance.
+        (String) The type of the preemptible instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -7874,7 +7936,7 @@ class GetKubernetesNodePoolsNodepoolSpotPriceLimitResult(dict):
     @pulumi.getter(name="priceLimit")
     def price_limit(self) -> _builtins.str:
         """
-        The maximum price of a single instance.
+        (String) The maximum price of a single instance.
         """
         return pulumi.get(self, "price_limit")
 
@@ -7886,9 +7948,9 @@ class GetKubernetesNodePoolsNodepoolTaintResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str effect: The scheduling policy.
-        :param _builtins.str key: The key of a taint.
-        :param _builtins.str value: The value of a taint.
+        :param _builtins.str effect: (String) The scheduling policy.
+        :param _builtins.str key: (String) The key of a taint.
+        :param _builtins.str value: (String) The value of a taint.
         """
         pulumi.set(__self__, "effect", effect)
         pulumi.set(__self__, "key", key)
@@ -7898,7 +7960,7 @@ class GetKubernetesNodePoolsNodepoolTaintResult(dict):
     @pulumi.getter
     def effect(self) -> _builtins.str:
         """
-        The scheduling policy.
+        (String) The scheduling policy.
         """
         return pulumi.get(self, "effect")
 
@@ -7906,7 +7968,7 @@ class GetKubernetesNodePoolsNodepoolTaintResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of a taint.
+        (String) The key of a taint.
         """
         return pulumi.get(self, "key")
 
@@ -7914,7 +7976,7 @@ class GetKubernetesNodePoolsNodepoolTaintResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of a taint.
+        (String) The value of a taint.
         """
         return pulumi.get(self, "value")
 
@@ -7924,7 +7986,7 @@ class GetKubernetesNodePoolsNodepoolTeeConfigResult(dict):
     def __init__(__self__, *,
                  tee_enable: _builtins.bool):
         """
-        :param _builtins.bool tee_enable: Specifies whether to enable confidential computing for the cluster.
+        :param _builtins.bool tee_enable: (Bool) Specifies whether to enable confidential computing for the cluster.
         """
         pulumi.set(__self__, "tee_enable", tee_enable)
 
@@ -7932,7 +7994,7 @@ class GetKubernetesNodePoolsNodepoolTeeConfigResult(dict):
     @pulumi.getter(name="teeEnable")
     def tee_enable(self) -> _builtins.bool:
         """
-        Specifies whether to enable confidential computing for the cluster.
+        (Bool) Specifies whether to enable confidential computing for the cluster.
         """
         return pulumi.get(self, "tee_enable")
 
@@ -7947,12 +8009,12 @@ class GetKubernetesPermissionPermissionResult(dict):
                  role_name: _builtins.str,
                  role_type: _builtins.str):
         """
-        :param _builtins.bool is_owner: Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
-        :param _builtins.bool is_ram_role: Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
-        :param _builtins.str resource_id: The permission settings to manage ACK clusters.
-        :param _builtins.str resource_type: The authorization type. Valid values `cluster`, `namespace` and `console`.
-        :param _builtins.str role_name: The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
-        :param _builtins.str role_type: The predefined role. Valid values `admin`,`ops`,`dev`,`restricted` and `custom`.
+        :param _builtins.bool is_owner: (Bool) Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
+        :param _builtins.bool is_ram_role: (Bool) Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
+        :param _builtins.str resource_id: (String) The permission settings to manage ACK clusters.
+        :param _builtins.str resource_type: (String) The authorization type. Valid values `cluster`, `namespace` and `console`.
+        :param _builtins.str role_name: (String) The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
+        :param _builtins.str role_type: (String) The predefined role. Valid values `all-clusters`, `cluster`, `namespace`.
         """
         pulumi.set(__self__, "is_owner", is_owner)
         pulumi.set(__self__, "is_ram_role", is_ram_role)
@@ -7965,7 +8027,7 @@ class GetKubernetesPermissionPermissionResult(dict):
     @pulumi.getter(name="isOwner")
     def is_owner(self) -> _builtins.bool:
         """
-        Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
+        (Bool) Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
         """
         return pulumi.get(self, "is_owner")
 
@@ -7973,7 +8035,7 @@ class GetKubernetesPermissionPermissionResult(dict):
     @pulumi.getter(name="isRamRole")
     def is_ram_role(self) -> _builtins.bool:
         """
-        Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
+        (Bool) Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
         """
         return pulumi.get(self, "is_ram_role")
 
@@ -7981,7 +8043,7 @@ class GetKubernetesPermissionPermissionResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The permission settings to manage ACK clusters.
+        (String) The permission settings to manage ACK clusters.
         """
         return pulumi.get(self, "resource_id")
 
@@ -7989,7 +8051,7 @@ class GetKubernetesPermissionPermissionResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The authorization type. Valid values `cluster`, `namespace` and `console`.
+        (String) The authorization type. Valid values `cluster`, `namespace` and `console`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -7997,7 +8059,7 @@ class GetKubernetesPermissionPermissionResult(dict):
     @pulumi.getter(name="roleName")
     def role_name(self) -> _builtins.str:
         """
-        The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
+        (String) The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
         """
         return pulumi.get(self, "role_name")
 
@@ -8005,7 +8067,7 @@ class GetKubernetesPermissionPermissionResult(dict):
     @pulumi.getter(name="roleType")
     def role_type(self) -> _builtins.str:
         """
-        The predefined role. Valid values `admin`,`ops`,`dev`,`restricted` and `custom`.
+        (String) The predefined role. Valid values `all-clusters`, `cluster`, `namespace`.
         """
         return pulumi.get(self, "role_type")
 
@@ -8014,12 +8076,15 @@ class GetKubernetesPermissionPermissionResult(dict):
 class GetKubernetesVersionMetadataResult(dict):
     def __init__(__self__, *,
                  runtimes: Sequence['outputs.GetKubernetesVersionMetadataRuntimeResult'],
+                 support_policy: _builtins.str,
                  version: _builtins.str):
         """
         :param Sequence['GetKubernetesVersionMetadataRuntimeArgs'] runtimes: The list of supported runtime.
-        :param _builtins.str version: The runtime version.
+        :param _builtins.str support_policy: Version support policy used to filter metadata. Valid values: `Standard` and `Extended`. When omitted, ACK uses the Standard view. Use `Extended` to query extended support versions for ACK Pro clusters using the Default profile. Independent ACS and Edge version lines are not controlled by this policy.
+        :param _builtins.str version: (String) The runtime version.
         """
         pulumi.set(__self__, "runtimes", runtimes)
+        pulumi.set(__self__, "support_policy", support_policy)
         pulumi.set(__self__, "version", version)
 
     @_builtins.property
@@ -8031,10 +8096,18 @@ class GetKubernetesVersionMetadataResult(dict):
         return pulumi.get(self, "runtimes")
 
     @_builtins.property
+    @pulumi.getter(name="supportPolicy")
+    def support_policy(self) -> _builtins.str:
+        """
+        Version support policy used to filter metadata. Valid values: `Standard` and `Extended`. When omitted, ACK uses the Standard view. Use `Extended` to query extended support versions for ACK Pro clusters using the Default profile. Independent ACS and Edge version lines are not controlled by this policy.
+        """
+        return pulumi.get(self, "support_policy")
+
+    @_builtins.property
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The runtime version.
+        (String) The runtime version.
         """
         return pulumi.get(self, "version")
 
@@ -8045,8 +8118,8 @@ class GetKubernetesVersionMetadataRuntimeResult(dict):
                  name: _builtins.str,
                  version: _builtins.str):
         """
-        :param _builtins.str name: The runtime name.
-        :param _builtins.str version: The runtime version.
+        :param _builtins.str name: (String) The runtime name.
+        :param _builtins.str version: (String) The runtime version.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "version", version)
@@ -8055,7 +8128,7 @@ class GetKubernetesVersionMetadataRuntimeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The runtime name.
+        (String) The runtime name.
         """
         return pulumi.get(self, "name")
 
@@ -8063,7 +8136,7 @@ class GetKubernetesVersionMetadataRuntimeResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The runtime version.
+        (String) The runtime version.
         """
         return pulumi.get(self, "version")
 
@@ -8082,15 +8155,15 @@ class GetManagedKubernetesClustersClusterResult(dict):
                  vpc_id: _builtins.str,
                  worker_nodes: Sequence['outputs.GetManagedKubernetesClustersClusterWorkerNodeResult']):
         """
-        :param _builtins.str availability_zone: The ID of availability zone.
+        :param _builtins.str availability_zone: (String) The ID of availability zone.
         :param Sequence['GetManagedKubernetesClustersClusterConnectionArgs'] connections: A list of kubernetes cluster connection information.
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str name: Node name.
-        :param _builtins.str nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
         :param 'GetManagedKubernetesClustersClusterRrsaConfigArgs' rrsa_config: (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
-        :param _builtins.str security_group_id: The ID of security group where the current cluster worker node is located.
-        :param _builtins.str state: (Available since v1.245.0) The state of cluster.
-        :param _builtins.str vpc_id: The ID of VPC where the current cluster is located.
+        :param _builtins.str security_group_id: (String) The ID of security group where the current cluster worker node is located.
+        :param _builtins.str state: (String, Available since v1.245.0) The state of cluster.
+        :param _builtins.str vpc_id: (String) The ID of VPC where the current cluster is located.
         :param Sequence['GetManagedKubernetesClustersClusterWorkerNodeArgs'] worker_nodes: List of cluster worker nodes.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
@@ -8108,7 +8181,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The ID of availability zone.
+        (String) The ID of availability zone.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -8124,7 +8197,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -8132,7 +8205,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -8140,7 +8213,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -8156,7 +8229,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of security group where the current cluster worker node is located.
+        (String) The ID of security group where the current cluster worker node is located.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -8164,7 +8237,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        (Available since v1.245.0) The state of cluster.
+        (String, Available since v1.245.0) The state of cluster.
         """
         return pulumi.get(self, "state")
 
@@ -8172,7 +8245,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -8193,10 +8266,10 @@ class GetManagedKubernetesClustersClusterConnectionResult(dict):
                  master_public_ip: _builtins.str,
                  service_domain: _builtins.str):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
-        :param _builtins.str master_public_ip: Master node SSH IP address.
-        :param _builtins.str service_domain: Service Access Domain.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
+        :param _builtins.str master_public_ip: (String) Master node SSH IP address.
+        :param _builtins.str service_domain: (String) Service Access Domain.
         """
         pulumi.set(__self__, "api_server_internet", api_server_internet)
         pulumi.set(__self__, "api_server_intranet", api_server_intranet)
@@ -8207,7 +8280,7 @@ class GetManagedKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> _builtins.str:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -8215,7 +8288,7 @@ class GetManagedKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> _builtins.str:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -8223,7 +8296,7 @@ class GetManagedKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> _builtins.str:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -8231,7 +8304,7 @@ class GetManagedKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> _builtins.str:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -8244,10 +8317,10 @@ class GetManagedKubernetesClustersClusterRrsaConfigResult(dict):
                  ram_oidc_provider_name: _builtins.str,
                  rrsa_oidc_issuer_url: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether the RRSA feature has been enabled.
-        :param _builtins.str ram_oidc_provider_arn: The arn of OIDC provider that was registered in RAM.
-        :param _builtins.str ram_oidc_provider_name: The name of OIDC Provider that was registered in RAM.
-        :param _builtins.str rrsa_oidc_issuer_url: The issuer URL of RRSA OIDC Token.
+        :param _builtins.bool enabled: (Bool) Whether the RRSA feature has been enabled.
+        :param _builtins.str ram_oidc_provider_arn: (String) The arn of OIDC provider that was registered in RAM.
+        :param _builtins.str ram_oidc_provider_name: (String) The name of OIDC Provider that was registered in RAM.
+        :param _builtins.str rrsa_oidc_issuer_url: (String) The issuer URL of RRSA OIDC Token.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "ram_oidc_provider_arn", ram_oidc_provider_arn)
@@ -8258,7 +8331,7 @@ class GetManagedKubernetesClustersClusterRrsaConfigResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -8266,7 +8339,7 @@ class GetManagedKubernetesClustersClusterRrsaConfigResult(dict):
     @pulumi.getter(name="ramOidcProviderArn")
     def ram_oidc_provider_arn(self) -> _builtins.str:
         """
-        The arn of OIDC provider that was registered in RAM.
+        (String) The arn of OIDC provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_arn")
 
@@ -8274,7 +8347,7 @@ class GetManagedKubernetesClustersClusterRrsaConfigResult(dict):
     @pulumi.getter(name="ramOidcProviderName")
     def ram_oidc_provider_name(self) -> _builtins.str:
         """
-        The name of OIDC Provider that was registered in RAM.
+        (String) The name of OIDC Provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_name")
 
@@ -8282,7 +8355,7 @@ class GetManagedKubernetesClustersClusterRrsaConfigResult(dict):
     @pulumi.getter(name="rrsaOidcIssuerUrl")
     def rrsa_oidc_issuer_url(self) -> _builtins.str:
         """
-        The issuer URL of RRSA OIDC Token.
+        (String) The issuer URL of RRSA OIDC Token.
         """
         return pulumi.get(self, "rrsa_oidc_issuer_url")
 
@@ -8294,9 +8367,9 @@ class GetManagedKubernetesClustersClusterWorkerNodeResult(dict):
                  name: _builtins.str,
                  private_ip: _builtins.str):
         """
-        :param _builtins.str id: ID of the node.
-        :param _builtins.str name: Node name.
-        :param _builtins.str private_ip: The private IP address of node.
+        :param _builtins.str id: (String) ID of the node.
+        :param _builtins.str name: (String) Node name.
+        :param _builtins.str private_ip: (String) The private IP address of node.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "name", name)
@@ -8306,7 +8379,7 @@ class GetManagedKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -8314,7 +8387,7 @@ class GetManagedKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Node name.
+        (String) Node name.
         """
         return pulumi.get(self, "name")
 
@@ -8322,7 +8395,7 @@ class GetManagedKubernetesClustersClusterWorkerNodeResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of node.
+        (String) The private IP address of node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -8344,19 +8417,19 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
                  temp_username: _builtins.str,
                  vpc_endpoints: Sequence[_builtins.str]):
         """
-        :param _builtins.str authorization_token: The password that was used to log on to the registry.
-        :param _builtins.str id: ID of Container Registry Enterprise Edition instance.
-        :param _builtins.str name: Name of Container Registry Enterprise Edition instance.
-        :param _builtins.str namespace_quota: The max number of namespaces that an instance can create.
-        :param _builtins.str namespace_usage: The number of namespaces already created.
-        :param Sequence[_builtins.str] public_endpoints: A list of domains for access on internet network.
-        :param _builtins.str region: Region of Container Registry Enterprise Edition instance.
-        :param _builtins.str repo_quota: The max number of repos that an instance can create.
-        :param _builtins.str repo_usage: The number of repos already created.
-        :param _builtins.str specification: Specification of Container Registry Enterprise Edition instance.
+        :param _builtins.str authorization_token: (String) The password that was used to log on to the registry.
+        :param _builtins.str id: (String) ID of Container Registry Enterprise Edition instance.
+        :param _builtins.str name: (String) Name of Container Registry Enterprise Edition instance.
+        :param _builtins.str namespace_quota: (String) The max number of namespaces that an instance can create.
+        :param _builtins.str namespace_usage: (String) The number of namespaces already created.
+        :param Sequence[_builtins.str] public_endpoints: (List) A list of domains for access on internet network.
+        :param _builtins.str region: (String) Region of Container Registry Enterprise Edition instance.
+        :param _builtins.str repo_quota: (String) The max number of repos that an instance can create.
+        :param _builtins.str repo_usage: (String) The number of repos already created.
+        :param _builtins.str specification: (String) Specification of Container Registry Enterprise Edition instance.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to filter results by. An instance is returned only when it carries every tag listed here with the same value.
-        :param _builtins.str temp_username: The username that was used to log on to the registry.
-        :param Sequence[_builtins.str] vpc_endpoints: A list of domains for access on vpc network.
+        :param _builtins.str temp_username: (String) The username that was used to log on to the registry.
+        :param Sequence[_builtins.str] vpc_endpoints: (List) A list of domains for access on vpc network.
         """
         pulumi.set(__self__, "authorization_token", authorization_token)
         pulumi.set(__self__, "id", id)
@@ -8376,7 +8449,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="authorizationToken")
     def authorization_token(self) -> _builtins.str:
         """
-        The password that was used to log on to the registry.
+        (String) The password that was used to log on to the registry.
         """
         return pulumi.get(self, "authorization_token")
 
@@ -8384,7 +8457,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of Container Registry Enterprise Edition instance.
+        (String) ID of Container Registry Enterprise Edition instance.
         """
         return pulumi.get(self, "id")
 
@@ -8392,7 +8465,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of Container Registry Enterprise Edition instance.
+        (String) Name of Container Registry Enterprise Edition instance.
         """
         return pulumi.get(self, "name")
 
@@ -8400,7 +8473,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="namespaceQuota")
     def namespace_quota(self) -> _builtins.str:
         """
-        The max number of namespaces that an instance can create.
+        (String) The max number of namespaces that an instance can create.
         """
         return pulumi.get(self, "namespace_quota")
 
@@ -8408,7 +8481,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="namespaceUsage")
     def namespace_usage(self) -> _builtins.str:
         """
-        The number of namespaces already created.
+        (String) The number of namespaces already created.
         """
         return pulumi.get(self, "namespace_usage")
 
@@ -8416,7 +8489,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="publicEndpoints")
     def public_endpoints(self) -> Sequence[_builtins.str]:
         """
-        A list of domains for access on internet network.
+        (List) A list of domains for access on internet network.
         """
         return pulumi.get(self, "public_endpoints")
 
@@ -8424,7 +8497,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        Region of Container Registry Enterprise Edition instance.
+        (String) Region of Container Registry Enterprise Edition instance.
         """
         return pulumi.get(self, "region")
 
@@ -8432,7 +8505,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="repoQuota")
     def repo_quota(self) -> _builtins.str:
         """
-        The max number of repos that an instance can create.
+        (String) The max number of repos that an instance can create.
         """
         return pulumi.get(self, "repo_quota")
 
@@ -8440,7 +8513,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="repoUsage")
     def repo_usage(self) -> _builtins.str:
         """
-        The number of repos already created.
+        (String) The number of repos already created.
         """
         return pulumi.get(self, "repo_usage")
 
@@ -8448,7 +8521,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def specification(self) -> _builtins.str:
         """
-        Specification of Container Registry Enterprise Edition instance.
+        (String) Specification of Container Registry Enterprise Edition instance.
         """
         return pulumi.get(self, "specification")
 
@@ -8464,7 +8537,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="tempUsername")
     def temp_username(self) -> _builtins.str:
         """
-        The username that was used to log on to the registry.
+        (String) The username that was used to log on to the registry.
         """
         return pulumi.get(self, "temp_username")
 
@@ -8472,7 +8545,7 @@ class GetRegistryEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcEndpoints")
     def vpc_endpoints(self) -> Sequence[_builtins.str]:
         """
-        A list of domains for access on vpc network.
+        (List) A list of domains for access on vpc network.
         """
         return pulumi.get(self, "vpc_endpoints")
 
@@ -8488,13 +8561,13 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
                  namespace_id: _builtins.str,
                  namespace_name: _builtins.str):
         """
-        :param _builtins.bool auto_create: Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
-        :param _builtins.str default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
-        :param _builtins.str id: ID of Container Registry Enterprise Edition namespace. It formats as `<instance_id>:<namespace_name>`. Before 1.161.0, it is a namespace uuid.
+        :param _builtins.bool auto_create: (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+        :param _builtins.str default_visibility: (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        :param _builtins.str id: (String) ID of Container Registry Enterprise Edition namespace. It formats as `<instance_id>:<namespace_name>`. Before 1.161.0, it is a namespace uuid.
         :param _builtins.str instance_id: ID of Container Registry Enterprise Edition instance.
-        :param _builtins.str name: Name of Container Registry Enterprise Edition namespace.
-        :param _builtins.str namespace_id: Container Registry Enterprise Edition namespace id. It is a uuid.
-        :param _builtins.str namespace_name: Name of Container Registry Enterprise Edition namespace.
+        :param _builtins.str name: (String) Name of Container Registry Enterprise Edition namespace.
+        :param _builtins.str namespace_id: (String) Container Registry Enterprise Edition namespace id. It is a uuid.
+        :param _builtins.str namespace_name: (String) Name of Container Registry Enterprise Edition namespace.
         """
         pulumi.set(__self__, "auto_create", auto_create)
         pulumi.set(__self__, "default_visibility", default_visibility)
@@ -8508,7 +8581,7 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
     @pulumi.getter(name="autoCreate")
     def auto_create(self) -> _builtins.bool:
         """
-        Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+        (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
         """
         return pulumi.get(self, "auto_create")
 
@@ -8516,7 +8589,7 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
     @pulumi.getter(name="defaultVisibility")
     def default_visibility(self) -> _builtins.str:
         """
-        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
         """
         return pulumi.get(self, "default_visibility")
 
@@ -8524,7 +8597,7 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of Container Registry Enterprise Edition namespace. It formats as `<instance_id>:<namespace_name>`. Before 1.161.0, it is a namespace uuid.
+        (String) ID of Container Registry Enterprise Edition namespace. It formats as `<instance_id>:<namespace_name>`. Before 1.161.0, it is a namespace uuid.
         """
         return pulumi.get(self, "id")
 
@@ -8540,7 +8613,7 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of Container Registry Enterprise Edition namespace.
+        (String) Name of Container Registry Enterprise Edition namespace.
         """
         return pulumi.get(self, "name")
 
@@ -8548,7 +8621,7 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        Container Registry Enterprise Edition namespace id. It is a uuid.
+        (String) Container Registry Enterprise Edition namespace id. It is a uuid.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -8556,7 +8629,7 @@ class GetRegistryEnterpriseNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
         """
-        Name of Container Registry Enterprise Edition namespace.
+        (String) Name of Container Registry Enterprise Edition namespace.
         """
         return pulumi.get(self, "namespace_name")
 
@@ -8572,13 +8645,13 @@ class GetRegistryEnterpriseReposRepoResult(dict):
                  summary: _builtins.str,
                  tags: Sequence['outputs.GetRegistryEnterpriseReposRepoTagResult']):
         """
-        :param _builtins.str id: The ID of the Repository.
+        :param _builtins.str id: (String) The ID of the Repository.
         :param _builtins.str instance_id: The ID of the Container Registry instance.
-        :param _builtins.str name: The name of the Repository.
+        :param _builtins.str name: (String) The name of the Repository.
         :param _builtins.str namespace: The name of the namespace to which the Repository belongs.
-        :param _builtins.str repo_type: The type of the Repository.
-        :param _builtins.str summary: The summary of the Repository.
-        :param Sequence['GetRegistryEnterpriseReposRepoTagArgs'] tags: A list of image tags belong to this Repository. **Note:** `tags` takes effect only if `enable_details` is set to `true`.
+        :param _builtins.str repo_type: (String) The type of the Repository.
+        :param _builtins.str summary: (String) The summary of the Repository.
+        :param Sequence['GetRegistryEnterpriseReposRepoTagArgs'] tags: A list of image tags belong to this Repository.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -8592,7 +8665,7 @@ class GetRegistryEnterpriseReposRepoResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Repository.
+        (String) The ID of the Repository.
         """
         return pulumi.get(self, "id")
 
@@ -8608,7 +8681,7 @@ class GetRegistryEnterpriseReposRepoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the Repository.
+        (String) The name of the Repository.
         """
         return pulumi.get(self, "name")
 
@@ -8624,7 +8697,7 @@ class GetRegistryEnterpriseReposRepoResult(dict):
     @pulumi.getter(name="repoType")
     def repo_type(self) -> _builtins.str:
         """
-        The type of the Repository.
+        (String) The type of the Repository.
         """
         return pulumi.get(self, "repo_type")
 
@@ -8632,7 +8705,7 @@ class GetRegistryEnterpriseReposRepoResult(dict):
     @pulumi.getter
     def summary(self) -> _builtins.str:
         """
-        The summary of the Repository.
+        (String) The summary of the Repository.
         """
         return pulumi.get(self, "summary")
 
@@ -8640,7 +8713,7 @@ class GetRegistryEnterpriseReposRepoResult(dict):
     @pulumi.getter
     def tags(self) -> Sequence['outputs.GetRegistryEnterpriseReposRepoTagResult']:
         """
-        A list of image tags belong to this Repository. **Note:** `tags` takes effect only if `enable_details` is set to `true`.
+        A list of image tags belong to this Repository.
         """
         return pulumi.get(self, "tags")
 
@@ -8656,13 +8729,13 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
                  status: _builtins.str,
                  tag: _builtins.str):
         """
-        :param _builtins.str digest: The digest of the image.
-        :param _builtins.str image_create: The time when the image was created.
-        :param _builtins.str image_id: The ID of the image.
-        :param _builtins.int image_size: The size of the image.
-        :param _builtins.str image_update: The time when the image was last updated.
-        :param _builtins.str status: The status of the image.
-        :param _builtins.str tag: The tag of the image.
+        :param _builtins.str digest: (String) The digest of the image.
+        :param _builtins.str image_create: (String) The time when the image was created.
+        :param _builtins.str image_id: (String) The ID of the image.
+        :param _builtins.int image_size: (Int) The size of the image.
+        :param _builtins.str image_update: (String) The time when the image was last updated.
+        :param _builtins.str status: (String) The status of the image.
+        :param _builtins.str tag: (String) The tag of the image.
         """
         pulumi.set(__self__, "digest", digest)
         pulumi.set(__self__, "image_create", image_create)
@@ -8676,7 +8749,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter
     def digest(self) -> _builtins.str:
         """
-        The digest of the image.
+        (String) The digest of the image.
         """
         return pulumi.get(self, "digest")
 
@@ -8684,7 +8757,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter(name="imageCreate")
     def image_create(self) -> _builtins.str:
         """
-        The time when the image was created.
+        (String) The time when the image was created.
         """
         return pulumi.get(self, "image_create")
 
@@ -8692,7 +8765,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of the image.
+        (String) The ID of the image.
         """
         return pulumi.get(self, "image_id")
 
@@ -8700,7 +8773,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter(name="imageSize")
     def image_size(self) -> _builtins.int:
         """
-        The size of the image.
+        (Int) The size of the image.
         """
         return pulumi.get(self, "image_size")
 
@@ -8708,7 +8781,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter(name="imageUpdate")
     def image_update(self) -> _builtins.str:
         """
-        The time when the image was last updated.
+        (String) The time when the image was last updated.
         """
         return pulumi.get(self, "image_update")
 
@@ -8716,7 +8789,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the image.
+        (String) The status of the image.
         """
         return pulumi.get(self, "status")
 
@@ -8724,7 +8797,7 @@ class GetRegistryEnterpriseReposRepoTagResult(dict):
     @pulumi.getter
     def tag(self) -> _builtins.str:
         """
-        The tag of the image.
+        (String) The tag of the image.
         """
         return pulumi.get(self, "tag")
 
@@ -8747,20 +8820,20 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
                  target_region_id: _builtins.str,
                  target_repo_name: _builtins.str):
         """
-        :param _builtins.str id: ID of Container Registry Enterprise Edition sync rule.
+        :param _builtins.str id: (String) ID of Container Registry Enterprise Edition sync rule.
         :param _builtins.str instance_id: ID of Container Registry Enterprise Edition local instance.
-        :param _builtins.str name: Name of Container Registry Enterprise Edition sync rule.
+        :param _builtins.str name: (String) Name of Container Registry Enterprise Edition sync rule.
         :param _builtins.str namespace_name: Name of Container Registry Enterprise Edition local namespace.
-        :param _builtins.str region_id: Region of Container Registry Enterprise Edition local instance.
+        :param _builtins.str region_id: (String) Region of Container Registry Enterprise Edition local instance.
         :param _builtins.str repo_name: Name of Container Registry Enterprise Edition local repo.
-        :param _builtins.str sync_direction: `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
-        :param _builtins.str sync_scope: `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
-        :param _builtins.str sync_trigger: `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
-        :param _builtins.str tag_filter: The regular expression used to filter image tags for synchronization in the source repository.
+        :param _builtins.str sync_direction: (String) `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
+        :param _builtins.str sync_scope: (String) `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
+        :param _builtins.str sync_trigger: (String) `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
+        :param _builtins.str tag_filter: (String) The regular expression used to filter image tags for synchronization in the source repository.
         :param _builtins.str target_instance_id: ID of Container Registry Enterprise Edition target instance.
-        :param _builtins.str target_namespace_name: Name of Container Registry Enterprise Edition target namespace.
-        :param _builtins.str target_region_id: Region of Container Registry Enterprise Edition target instance.
-        :param _builtins.str target_repo_name: Name of Container Registry Enterprise Edition target repo.
+        :param _builtins.str target_namespace_name: (String) Name of Container Registry Enterprise Edition target namespace.
+        :param _builtins.str target_region_id: (String) Region of Container Registry Enterprise Edition target instance.
+        :param _builtins.str target_repo_name: (String) Name of Container Registry Enterprise Edition target repo.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -8781,7 +8854,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of Container Registry Enterprise Edition sync rule.
+        (String) ID of Container Registry Enterprise Edition sync rule.
         """
         return pulumi.get(self, "id")
 
@@ -8797,7 +8870,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of Container Registry Enterprise Edition sync rule.
+        (String) Name of Container Registry Enterprise Edition sync rule.
         """
         return pulumi.get(self, "name")
 
@@ -8813,7 +8886,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region of Container Registry Enterprise Edition local instance.
+        (String) Region of Container Registry Enterprise Edition local instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -8829,7 +8902,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="syncDirection")
     def sync_direction(self) -> _builtins.str:
         """
-        `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
+        (String) `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
         """
         return pulumi.get(self, "sync_direction")
 
@@ -8837,7 +8910,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="syncScope")
     def sync_scope(self) -> _builtins.str:
         """
-        `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
+        (String) `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
         """
         return pulumi.get(self, "sync_scope")
 
@@ -8845,7 +8918,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="syncTrigger")
     def sync_trigger(self) -> _builtins.str:
         """
-        `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
+        (String) `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
         """
         return pulumi.get(self, "sync_trigger")
 
@@ -8853,7 +8926,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="tagFilter")
     def tag_filter(self) -> _builtins.str:
         """
-        The regular expression used to filter image tags for synchronization in the source repository.
+        (String) The regular expression used to filter image tags for synchronization in the source repository.
         """
         return pulumi.get(self, "tag_filter")
 
@@ -8869,7 +8942,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="targetNamespaceName")
     def target_namespace_name(self) -> _builtins.str:
         """
-        Name of Container Registry Enterprise Edition target namespace.
+        (String) Name of Container Registry Enterprise Edition target namespace.
         """
         return pulumi.get(self, "target_namespace_name")
 
@@ -8877,7 +8950,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="targetRegionId")
     def target_region_id(self) -> _builtins.str:
         """
-        Region of Container Registry Enterprise Edition target instance.
+        (String) Region of Container Registry Enterprise Edition target instance.
         """
         return pulumi.get(self, "target_region_id")
 
@@ -8885,7 +8958,7 @@ class GetRegistryEnterpriseSyncRulesRuleResult(dict):
     @pulumi.getter(name="targetRepoName")
     def target_repo_name(self) -> _builtins.str:
         """
-        Name of Container Registry Enterprise Edition target repo.
+        (String) Name of Container Registry Enterprise Edition target repo.
         """
         return pulumi.get(self, "target_repo_name")
 
@@ -8905,15 +8978,15 @@ class GetServerlessKubernetesClustersClusterResult(dict):
                  vswitch_id: _builtins.str):
         """
         :param Sequence['GetServerlessKubernetesClustersClusterConnectionArgs'] connections: A list of serverless cluster connection information.
-        :param _builtins.bool deletion_protection: Whether the cluster support delete protection.
-        :param _builtins.bool endpoint_public_access_enabled: Whether to create internet eip for API Server.
-        :param _builtins.str id: The ID of the container cluster.
-        :param _builtins.str name: The name of the container cluster.
-        :param _builtins.str nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param _builtins.str security_group_id: The ID of security group where the current cluster  is located.
-        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the kubernetes cluster.
-        :param _builtins.str vpc_id: The ID of VPC where the current cluster is located.
-        :param _builtins.str vswitch_id: The ID of vSwitch where the current cluster is located.
+        :param _builtins.bool deletion_protection: (Bool) Whether the cluster support delete protection.
+        :param _builtins.bool endpoint_public_access_enabled: (Bool) Whether to create internet eip for API Server.
+        :param _builtins.str id: (String) The ID of the container cluster.
+        :param _builtins.str name: (String) The name of the container cluster.
+        :param _builtins.str nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param _builtins.str security_group_id: (String) The ID of security group where the current cluster  is located.
+        :param Mapping[str, _builtins.str] tags: (Map) A map of tags assigned to the kubernetes cluster.
+        :param _builtins.str vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param _builtins.str vswitch_id: (String) The ID of vSwitch where the current cluster is located.
         """
         pulumi.set(__self__, "connections", connections)
         pulumi.set(__self__, "deletion_protection", deletion_protection)
@@ -8938,7 +9011,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Whether the cluster support delete protection.
+        (Bool) Whether the cluster support delete protection.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -8946,7 +9019,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="endpointPublicAccessEnabled")
     def endpoint_public_access_enabled(self) -> _builtins.bool:
         """
-        Whether to create internet eip for API Server.
+        (Bool) Whether to create internet eip for API Server.
         """
         return pulumi.get(self, "endpoint_public_access_enabled")
 
@@ -8954,7 +9027,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the container cluster.
+        (String) The ID of the container cluster.
         """
         return pulumi.get(self, "id")
 
@@ -8962,7 +9035,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the container cluster.
+        (String) The name of the container cluster.
         """
         return pulumi.get(self, "name")
 
@@ -8970,7 +9043,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -8978,7 +9051,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of security group where the current cluster  is located.
+        (String) The ID of security group where the current cluster  is located.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -8986,7 +9059,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags assigned to the kubernetes cluster.
+        (Map) A map of tags assigned to the kubernetes cluster.
         """
         return pulumi.get(self, "tags")
 
@@ -8994,7 +9067,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -9002,7 +9075,7 @@ class GetServerlessKubernetesClustersClusterResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of vSwitch where the current cluster is located.
+        (String) The ID of vSwitch where the current cluster is located.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -9014,9 +9087,9 @@ class GetServerlessKubernetesClustersClusterConnectionResult(dict):
                  api_server_intranet: _builtins.str,
                  master_public_ip: _builtins.str):
         """
-        :param _builtins.str api_server_internet: API Server Internet endpoint.
-        :param _builtins.str api_server_intranet: API Server Intranet endpoint.
-        :param _builtins.str master_public_ip: Master node SSH IP address.
+        :param _builtins.str api_server_internet: (String) API Server Internet endpoint.
+        :param _builtins.str api_server_intranet: (String) API Server Intranet endpoint.
+        :param _builtins.str master_public_ip: (String) Master node SSH IP address.
         """
         pulumi.set(__self__, "api_server_internet", api_server_internet)
         pulumi.set(__self__, "api_server_intranet", api_server_intranet)
@@ -9026,7 +9099,7 @@ class GetServerlessKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> _builtins.str:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -9034,7 +9107,7 @@ class GetServerlessKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> _builtins.str:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -9042,7 +9115,7 @@ class GetServerlessKubernetesClustersClusterConnectionResult(dict):
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> _builtins.str:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 

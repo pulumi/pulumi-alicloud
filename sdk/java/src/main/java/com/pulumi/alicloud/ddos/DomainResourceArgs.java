@@ -21,7 +21,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
     public static final DomainResourceArgs Empty = new DomainResourceArgs();
 
     /**
-     * the mode of the Intelligent Protection policy.
+     * the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      * 
@@ -30,7 +30,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> aiMode;
 
     /**
-     * @return the mode of the Intelligent Protection policy.
+     * @return the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      * 
@@ -40,7 +40,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * the level of the Intelligent Protection policy.
+     * the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -50,7 +50,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> aiTemplate;
 
     /**
-     * @return the level of the Intelligent Protection policy.
+     * @return the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -95,18 +95,14 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * CC safety protection switch. Valid values: `close`, `open`.
      * 
      */
     @Import(name="ccGlobalSwitch")
     private @Nullable Output<String> ccGlobalSwitch;
 
     /**
-     * @return CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * @return CC safety protection switch. Valid values: `close`, `open`.
      * 
      */
     public Optional<Output<String>> ccGlobalSwitch() {
@@ -508,7 +504,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param aiMode the mode of the Intelligent Protection policy.
+         * @param aiMode the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
          * - watch: the Warning mode
          * - defense: the Defense mode
          * 
@@ -521,7 +517,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param aiMode the mode of the Intelligent Protection policy.
+         * @param aiMode the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
          * - watch: the Warning mode
          * - defense: the Defense mode
          * 
@@ -533,7 +529,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param aiTemplate the level of the Intelligent Protection policy.
+         * @param aiTemplate the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
          * - level30: the Low level
          * - level60: the Normal level
          * - level90: the Strict level
@@ -547,7 +543,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param aiTemplate the level of the Intelligent Protection policy.
+         * @param aiTemplate the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
          * - level30: the Low level
          * - level60: the Normal level
          * - level90: the Strict level
@@ -616,9 +612,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ccGlobalSwitch CC safety protection switch.
-         * - 0: Disabled
-         * - 1: Enabled
+         * @param ccGlobalSwitch CC safety protection switch. Valid values: `close`, `open`.
          * 
          * @return builder
          * 
@@ -629,9 +623,7 @@ public final class DomainResourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ccGlobalSwitch CC safety protection switch.
-         * - 0: Disabled
-         * - 1: Enabled
+         * @param ccGlobalSwitch CC safety protection switch. Valid values: `close`, `open`.
          * 
          * @return builder
          * 

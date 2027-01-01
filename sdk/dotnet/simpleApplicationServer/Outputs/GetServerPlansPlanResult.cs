@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
         /// </summary>
         public readonly int Flow;
         /// <summary>
-        /// The ID of the Instance Plan.
+        /// (String) The ID of the Instance Plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// The ID of the Instance Plan.
+        /// (String) The ID of the Instance Plan.
         /// </summary>
         public readonly string PlanId;
         /// <summary>
-        /// The platform of Plan supported.
+        /// (String, Available in v1.161.0) The platform of Plan supported.
         /// </summary>
         public readonly string SupportPlatform;
 

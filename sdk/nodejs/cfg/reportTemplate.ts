@@ -90,7 +90,7 @@ export class ReportTemplate extends pulumi.CustomResource {
     }
 
     /**
-     * Report Format
+     * Report Format. Valid values: `excel`.
      */
     declare public readonly reportFileFormats: pulumi.Output<string | undefined>;
     /**
@@ -117,12 +117,14 @@ export class ReportTemplate extends pulumi.CustomResource {
      * Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
      *
      * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-     * - Execute at 0 o'clock every day: 0 0 0 * *?
+     *
+     * - Execute at 0 o'clock every day: 0 0 0 **?
      * - Every Monday at 15: 30: 0 30 15? * MON
      * - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
      *
      * Among them:
      * -"*" Indicates any value
+     *
      * - What-? Used for day and week fields, indicating that no specific value is specified
      * - MON means Monday
      *
@@ -177,7 +179,7 @@ export class ReportTemplate extends pulumi.CustomResource {
  */
 export interface ReportTemplateState {
     /**
-     * Report Format
+     * Report Format. Valid values: `excel`.
      */
     reportFileFormats?: pulumi.Input<string | undefined>;
     /**
@@ -204,12 +206,14 @@ export interface ReportTemplateState {
      * Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
      *
      * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-     * - Execute at 0 o'clock every day: 0 0 0 * *?
+     *
+     * - Execute at 0 o'clock every day: 0 0 0 **?
      * - Every Monday at 15: 30: 0 30 15? * MON
      * - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
      *
      * Among them:
      * -"*" Indicates any value
+     *
      * - What-? Used for day and week fields, indicating that no specific value is specified
      * - MON means Monday
      *
@@ -225,7 +229,7 @@ export interface ReportTemplateState {
  */
 export interface ReportTemplateArgs {
     /**
-     * Report Format
+     * Report Format. Valid values: `excel`.
      */
     reportFileFormats?: pulumi.Input<string | undefined>;
     /**
@@ -252,12 +256,14 @@ export interface ReportTemplateArgs {
      * Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
      *
      * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-     * - Execute at 0 o'clock every day: 0 0 0 * *?
+     *
+     * - Execute at 0 o'clock every day: 0 0 0 **?
      * - Every Monday at 15: 30: 0 30 15? * MON
      * - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
      *
      * Among them:
      * -"*" Indicates any value
+     *
      * - What-? Used for day and week fields, indicating that no specific value is specified
      * - MON means Monday
      *

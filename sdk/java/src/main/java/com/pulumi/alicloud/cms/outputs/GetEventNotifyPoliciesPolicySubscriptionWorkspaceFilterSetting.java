@@ -18,7 +18,7 @@ public final class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettin
      */
     private List<GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelector> tagSelectors;
     /**
-     * @return The list of workspace UUIDs.
+     * @return (List) The list of workspace UUIDs.
      * 
      */
     private List<String> workspaceUuids;
@@ -32,7 +32,7 @@ public final class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettin
         return this.tagSelectors;
     }
     /**
-     * @return The list of workspace UUIDs.
+     * @return (List) The list of workspace UUIDs.
      * 
      */
     public List<String> workspaceUuids() {

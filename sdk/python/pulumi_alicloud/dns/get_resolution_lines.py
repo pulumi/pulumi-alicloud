@@ -78,7 +78,7 @@ class GetResolutionLinesResult:
     @pulumi.getter(name="lineCodes")
     def line_codes(self) -> Sequence[_builtins.str]:
         """
-        Line code.
+        (List) A list of lines codes.
         """
         return pulumi.get(self, "line_codes")
 
@@ -86,7 +86,7 @@ class GetResolutionLinesResult:
     @pulumi.getter(name="lineDisplayNames")
     def line_display_names(self) -> Sequence[_builtins.str]:
         """
-        A list of line display names.
+        (List) A list of line display names.
         """
         return pulumi.get(self, "line_display_names")
 
@@ -99,7 +99,7 @@ class GetResolutionLinesResult:
     @pulumi.getter
     def lines(self) -> Sequence['outputs.GetResolutionLinesLineResult']:
         """
-        A list of cloud resolution line. Each element contains the following attributes:
+        A list of cloud resolution line.
         """
         return pulumi.get(self, "lines")
 
@@ -142,7 +142,7 @@ def get_resolution_lines(domain_name: Optional[_builtins.str] = None,
     """
     This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.60.0.
+    > **NOTE:** Available since v1.60.0+.
 
     ## Example Usage
 
@@ -160,6 +160,7 @@ def get_resolution_lines(domain_name: Optional[_builtins.str] = None,
     :param _builtins.str lang: language.
     :param Sequence[_builtins.str] line_codes: A list of lines codes.
     :param Sequence[_builtins.str] line_display_names: A list of line display names.
+    :param Sequence[_builtins.str] line_names: A list of line names.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str user_client_ip: The ip of user client.
     """
@@ -195,7 +196,7 @@ def get_resolution_lines_output(domain_name: pulumi.Input[Optional[_builtins.str
     """
     This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.60.0.
+    > **NOTE:** Available since v1.60.0+.
 
     ## Example Usage
 
@@ -213,6 +214,7 @@ def get_resolution_lines_output(domain_name: pulumi.Input[Optional[_builtins.str
     :param _builtins.str lang: language.
     :param Sequence[_builtins.str] line_codes: A list of lines codes.
     :param Sequence[_builtins.str] line_display_names: A list of line display names.
+    :param Sequence[_builtins.str] line_names: A list of line names.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str user_client_ip: The ip of user client.
     """

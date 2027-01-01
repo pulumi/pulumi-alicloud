@@ -157,7 +157,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.accessPointId);
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.263.0.
+     * . Field `name` has been deprecated from provider version 1.263.0.
      * 
      * @deprecated Field &#39;auto_pay&#39; has been deprecated since provider version 1.263.0.
      * 
@@ -167,7 +167,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Boolean> autoPay;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.263.0.
+     * @return . Field `name` has been deprecated from provider version 1.263.0.
      * 
      */
     public Output<Optional<Boolean>> autoPay() {
@@ -188,70 +188,70 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The bandwidth of the router interface
+     * (Int) The bandwidth of the router interface
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of the router interface
+     * @return (Int) The bandwidth of the router interface
      * 
      */
     public Output<Integer> bandwidth() {
         return this.bandwidth;
     }
     /**
-     * The service status of the router interface.
+     * (String) The service status of the router interface.
      * 
      */
     @Export(name="businessStatus", refs={String.class}, tree="[0]")
     private Output<String> businessStatus;
 
     /**
-     * @return The service status of the router interface.
+     * @return (String) The service status of the router interface.
      * 
      */
     public Output<String> businessStatus() {
         return this.businessStatus;
     }
     /**
-     * Time the connection was established
+     * (String) Time the connection was established
      * 
      */
     @Export(name="connectedTime", refs={String.class}, tree="[0]")
     private Output<String> connectedTime;
 
     /**
-     * @return Time the connection was established
+     * @return (String) Time the connection was established
      * 
      */
     public Output<String> connectedTime() {
         return this.connectedTime;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * CrossBorder
+     * (Bool) CrossBorder
      * 
      */
     @Export(name="crossBorder", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> crossBorder;
 
     /**
-     * @return CrossBorder
+     * @return (Bool) CrossBorder
      * 
      */
     public Output<Boolean> crossBorder() {
@@ -286,14 +286,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * End Time of Prepaid
+     * (String) End Time of Prepaid
      * 
      */
     @Export(name="endTime", refs={String.class}, tree="[0]")
     private Output<String> endTime;
 
     /**
-     * @return End Time of Prepaid
+     * @return (String) End Time of Prepaid
      * 
      */
     public Output<String> endTime() {
@@ -314,14 +314,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.fastLinkMode);
     }
     /**
-     * Whether there is renewal data
+     * (String) Whether there is renewal data
      * 
      */
     @Export(name="hasReservationData", refs={String.class}, tree="[0]")
     private Output<String> hasReservationData;
 
     /**
-     * @return Whether there is renewal data
+     * @return (String) Whether there is renewal data
      * 
      */
     public Output<String> hasReservationData() {
@@ -398,35 +398,35 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.oppositeAccessPointId);
     }
     /**
-     * opposite bandwidth
+     * (Int) opposite bandwidth
      * 
      */
     @Export(name="oppositeBandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> oppositeBandwidth;
 
     /**
-     * @return opposite bandwidth
+     * @return (Int) opposite bandwidth
      * 
      */
     public Output<Integer> oppositeBandwidth() {
         return this.oppositeBandwidth;
     }
     /**
-     * The service status of the router interface on the opposite end of the connection.
+     * (String) The service status of the router interface on the opposite end of the connection.
      * 
      */
     @Export(name="oppositeInterfaceBusinessStatus", refs={String.class}, tree="[0]")
     private Output<String> oppositeInterfaceBusinessStatus;
 
     /**
-     * @return The service status of the router interface on the opposite end of the connection.
+     * @return (String) The service status of the router interface on the opposite end of the connection.
      * 
      */
     public Output<String> oppositeInterfaceBusinessStatus() {
         return this.oppositeInterfaceBusinessStatus;
     }
     /**
-     * . Field &#39;router_table_id&#39; has been deprecated from provider version 1.263.0.
+     * . Field `routerTableId` has been deprecated from provider version 1.263.0.
      * 
      * @deprecated Field &#39;opposite_interface_id&#39; has been deprecated since provider version 1.263.0.
      * 
@@ -436,7 +436,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output<String> oppositeInterfaceId;
 
     /**
-     * @return . Field &#39;router_table_id&#39; has been deprecated from provider version 1.263.0.
+     * @return . Field `routerTableId` has been deprecated from provider version 1.263.0.
      * 
      */
     public Output<String> oppositeInterfaceId() {
@@ -457,28 +457,28 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.oppositeInterfaceOwnerId);
     }
     /**
-     * Specifications of the interface of the peer router.
+     * (String) Specifications of the interface of the peer router.
      * 
      */
     @Export(name="oppositeInterfaceSpec", refs={String.class}, tree="[0]")
     private Output<String> oppositeInterfaceSpec;
 
     /**
-     * @return Specifications of the interface of the peer router.
+     * @return (String) Specifications of the interface of the peer router.
      * 
      */
     public Output<String> oppositeInterfaceSpec() {
         return this.oppositeInterfaceSpec;
     }
     /**
-     * The status of the router interface on the peer of the connection.
+     * (String) The status of the router interface on the peer of the connection.
      * 
      */
     @Export(name="oppositeInterfaceStatus", refs={String.class}, tree="[0]")
     private Output<String> oppositeInterfaceStatus;
 
     /**
-     * @return The status of the router interface on the peer of the connection.
+     * @return (String) The status of the router interface on the peer of the connection.
      * 
      */
     public Output<String> oppositeInterfaceStatus() {
@@ -514,8 +514,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     }
     /**
      * The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      * 
      */
     @Export(name="oppositeRouterType", refs={String.class}, tree="[0]")
@@ -523,22 +523,22 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      * 
      */
     public Output<String> oppositeRouterType() {
         return this.oppositeRouterType;
     }
     /**
-     * The peer VPC ID
+     * (String) The peer VPC ID
      * 
      */
     @Export(name="oppositeVpcInstanceId", refs={String.class}, tree="[0]")
     private Output<String> oppositeVpcInstanceId;
 
     /**
-     * @return The peer VPC ID
+     * @return (String) The peer VPC ID
      * 
      */
     public Output<String> oppositeVpcInstanceId() {
@@ -546,8 +546,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     }
     /**
      * The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
@@ -555,17 +555,15 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      * 
      * &gt; **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      * 
@@ -576,9 +574,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * @return The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      * 
      * &gt; **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      * 
@@ -615,56 +611,56 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pricingCycle);
     }
     /**
-     * ReservationActiveTime
+     * (String) ReservationActiveTime
      * 
      */
     @Export(name="reservationActiveTime", refs={String.class}, tree="[0]")
     private Output<String> reservationActiveTime;
 
     /**
-     * @return ReservationActiveTime
+     * @return (String) ReservationActiveTime
      * 
      */
     public Output<String> reservationActiveTime() {
         return this.reservationActiveTime;
     }
     /**
-     * Renew Bandwidth
+     * (String) Renew Bandwidth
      * 
      */
     @Export(name="reservationBandwidth", refs={String.class}, tree="[0]")
     private Output<String> reservationBandwidth;
 
     /**
-     * @return Renew Bandwidth
+     * @return (String) Renew Bandwidth
      * 
      */
     public Output<String> reservationBandwidth() {
         return this.reservationBandwidth;
     }
     /**
-     * Payment Type for Renewal
+     * (String) Payment Type for Renewal
      * 
      */
     @Export(name="reservationInternetChargeType", refs={String.class}, tree="[0]")
     private Output<String> reservationInternetChargeType;
 
     /**
-     * @return Payment Type for Renewal
+     * @return (String) Payment Type for Renewal
      * 
      */
     public Output<String> reservationInternetChargeType() {
         return this.reservationInternetChargeType;
     }
     /**
-     * Renewal Order Type
+     * (String) Renewal Order Type
      * 
      */
     @Export(name="reservationOrderType", refs={String.class}, tree="[0]")
     private Output<String> reservationOrderType;
 
     /**
-     * @return Renewal Order Type
+     * @return (String) Renewal Order Type
      * 
      */
     public Output<String> reservationOrderType() {
@@ -686,8 +682,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     }
     /**
      * The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      * 
      */
     @Export(name="role", refs={String.class}, tree="[0]")
@@ -695,8 +691,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      * 
      */
     public Output<String> role() {
@@ -717,14 +713,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return this.routerId;
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="routerInterfaceId", refs={String.class}, tree="[0]")
     private Output<String> routerInterfaceId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> routerInterfaceId() {
@@ -746,8 +742,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     }
     /**
      * The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      * 
      */
     @Export(name="routerType", refs={String.class}, tree="[0]")
@@ -755,8 +751,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      * 
      */
     public Output<String> routerType() {
@@ -764,18 +760,19 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     }
     /**
      * The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      * 
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      * 
@@ -785,18 +782,19 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      * 
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      * 
@@ -806,16 +804,16 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     }
     /**
      * Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
@@ -823,16 +821,16 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      * 
      */
     public Output<String> status() {
@@ -857,14 +855,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * ID of the local VPC in the peering connection
+     * (String) ID of the local VPC in the peering connection
      * 
      */
     @Export(name="vpcInstanceId", refs={String.class}, tree="[0]")
     private Output<String> vpcInstanceId;
 
     /**
-     * @return ID of the local VPC in the peering connection
+     * @return (String) ID of the local VPC in the peering connection
      * 
      */
     public Output<String> vpcInstanceId() {

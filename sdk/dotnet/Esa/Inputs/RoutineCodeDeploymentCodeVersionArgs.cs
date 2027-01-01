@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<string> CodeVersion { get; set; } = null!;
 
         /// <summary>
-        /// The traffic percentage of this code version. Valid values: 1 to 100.
+        /// The traffic percentage of this code version. Valid values: `1` to `100`.
         /// </summary>
         [Input("percentage", required: true)]
         public Input<int> Percentage { get; set; } = null!;

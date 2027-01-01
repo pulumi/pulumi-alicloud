@@ -271,7 +271,7 @@ namespace Pulumi.AliCloud.Nlb
     public sealed class GetServerGroupsResult
     {
         /// <summary>
-        /// A list of Nlb Server Groups. Each element contains the following attributes:
+        /// A list of Nlb Server Groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsGroupResult> Groups;
         /// <summary>
@@ -281,25 +281,25 @@ namespace Pulumi.AliCloud.Nlb
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Server Group names.
+        /// (List) A list of Server Group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group to which the security group belongs.
+        /// (String) The ID of the resource group to which the security group belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly ImmutableArray<string> ServerGroupNames;
         /// <summary>
-        /// The type of the server group.
+        /// (String) The type of the server group.
         /// </summary>
         public readonly string? ServerGroupType;
         /// <summary>
-        /// The status of the server group.
+        /// (String) The status of the server group.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

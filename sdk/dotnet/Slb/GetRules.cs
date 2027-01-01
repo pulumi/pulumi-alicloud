@@ -14,6 +14,10 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the rules associated with a server load balancer listener.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
+        /// &gt; **NOTE:** The `ListenerProtocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -34,7 +38,7 @@ namespace Pulumi.AliCloud.Slb
         /// 
         ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
         ///     {
-        ///         Name = name,
+        ///         VpcName = name,
         ///         CidrBlock = "172.16.0.0/16",
         ///     });
         /// 
@@ -50,6 +54,7 @@ namespace Pulumi.AliCloud.Slb
         ///     {
         ///         LoadBalancerName = name,
         ///         VswitchId = defaultSwitch.Id,
+        ///         InstanceChargeType = "PayByCLCU",
         ///     });
         /// 
         ///     var defaultListener = new AliCloud.Slb.Listener("default", new()
@@ -79,8 +84,8 @@ namespace Pulumi.AliCloud.Slb
         /// 
         ///     var sampleDs = AliCloud.Slb.GetRules.Invoke(new()
         ///     {
-        ///         LoadBalancerId = defaultApplicationLoadBalancer.Id,
-        ///         FrontendPort = 22,
+        ///         LoadBalancerId = defaultRule.LoadBalancerId,
+        ///         FrontendPort = defaultRule.FrontendPort,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -96,6 +101,10 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the rules associated with a server load balancer listener.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
+        /// &gt; **NOTE:** The `ListenerProtocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -116,7 +125,7 @@ namespace Pulumi.AliCloud.Slb
         /// 
         ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
         ///     {
-        ///         Name = name,
+        ///         VpcName = name,
         ///         CidrBlock = "172.16.0.0/16",
         ///     });
         /// 
@@ -132,6 +141,7 @@ namespace Pulumi.AliCloud.Slb
         ///     {
         ///         LoadBalancerName = name,
         ///         VswitchId = defaultSwitch.Id,
+        ///         InstanceChargeType = "PayByCLCU",
         ///     });
         /// 
         ///     var defaultListener = new AliCloud.Slb.Listener("default", new()
@@ -161,8 +171,8 @@ namespace Pulumi.AliCloud.Slb
         /// 
         ///     var sampleDs = AliCloud.Slb.GetRules.Invoke(new()
         ///     {
-        ///         LoadBalancerId = defaultApplicationLoadBalancer.Id,
-        ///         FrontendPort = 22,
+        ///         LoadBalancerId = defaultRule.LoadBalancerId,
+        ///         FrontendPort = defaultRule.FrontendPort,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -178,6 +188,10 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the rules associated with a server load balancer listener.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
+        /// &gt; **NOTE:** The `ListenerProtocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -198,7 +212,7 @@ namespace Pulumi.AliCloud.Slb
         /// 
         ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
         ///     {
-        ///         Name = name,
+        ///         VpcName = name,
         ///         CidrBlock = "172.16.0.0/16",
         ///     });
         /// 
@@ -214,6 +228,7 @@ namespace Pulumi.AliCloud.Slb
         ///     {
         ///         LoadBalancerName = name,
         ///         VswitchId = defaultSwitch.Id,
+        ///         InstanceChargeType = "PayByCLCU",
         ///     });
         /// 
         ///     var defaultListener = new AliCloud.Slb.Listener("default", new()
@@ -243,8 +258,8 @@ namespace Pulumi.AliCloud.Slb
         /// 
         ///     var sampleDs = AliCloud.Slb.GetRules.Invoke(new()
         ///     {
-        ///         LoadBalancerId = defaultApplicationLoadBalancer.Id,
-        ///         FrontendPort = 22,
+        ///         LoadBalancerId = defaultRule.LoadBalancerId,
+        ///         FrontendPort = defaultRule.FrontendPort,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -278,6 +293,12 @@ namespace Pulumi.AliCloud.Slb
             get => _ids ?? (_ids = new List<string>());
             set => _ids = value;
         }
+
+        /// <summary>
+        /// The protocol of the listener whose rules are queried. Valid values: `Tcp`, `Udp`, `Http`, `Https`. This argument is required when the target listener cannot be uniquely selected by `LoadBalancerId` and `FrontendPort`, which can happen when listeners with different protocols use the same `FrontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `Tcp` or `Udp` returns no rules.
+        /// </summary>
+        [Input("listenerProtocol")]
+        public string? ListenerProtocol { get; set; }
 
         /// <summary>
         /// ID of the SLB with listener rules.
@@ -324,6 +345,12 @@ namespace Pulumi.AliCloud.Slb
         }
 
         /// <summary>
+        /// The protocol of the listener whose rules are queried. Valid values: `Tcp`, `Udp`, `Http`, `Https`. This argument is required when the target listener cannot be uniquely selected by `LoadBalancerId` and `FrontendPort`, which can happen when listeners with different protocols use the same `FrontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `Tcp` or `Udp` returns no rules.
+        /// </summary>
+        [Input("listenerProtocol")]
+        public Input<string>? ListenerProtocol { get; set; }
+
+        /// <summary>
         /// ID of the SLB with listener rules.
         /// </summary>
         [Input("loadBalancerId", required: true)]
@@ -357,18 +384,19 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SLB listener rules IDs.
+        /// (List) A list of SLB listener rules IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
+        public readonly string? ListenerProtocol;
         public readonly string LoadBalancerId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SLB listener rules names.
+        /// (List) A list of SLB listener rules names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of SLB listener rules. Each element contains the following attributes:
+        /// A list of SLB listener rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesSlbRuleResult> SlbRules;
 
@@ -379,6 +407,8 @@ namespace Pulumi.AliCloud.Slb
             string id,
 
             ImmutableArray<string> ids,
+
+            string? listenerProtocol,
 
             string loadBalancerId,
 
@@ -393,6 +423,7 @@ namespace Pulumi.AliCloud.Slb
             FrontendPort = frontendPort;
             Id = id;
             Ids = ids;
+            ListenerProtocol = listenerProtocol;
             LoadBalancerId = loadBalancerId;
             NameRegex = nameRegex;
             Names = names;

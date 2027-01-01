@@ -18,6 +18,14 @@ import com.pulumi.alicloud.threatdetection.inputs.GetCheckItemConfigsArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetCheckItemConfigsPlainArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetCheckStructuresArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetCheckStructuresPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetCustomCheckItemsArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetCustomCheckItemsPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesPlainArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetHoneyPotsArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetHoneyPotsPlainArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetHoneypotImagesArgs;
@@ -32,6 +40,14 @@ import com.pulumi.alicloud.threatdetection.inputs.GetInstancesArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetInstancesPlainArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetLogShipperArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetLogShipperPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesPlainArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsPlainArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetVulWhitelistsArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetVulWhitelistsPlainArgs;
 import com.pulumi.alicloud.threatdetection.inputs.GetWebLockConfigsArgs;
@@ -43,6 +59,11 @@ import com.pulumi.alicloud.threatdetection.outputs.GetBackupPoliciesResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetBaselineStrategiesResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetCheckItemConfigsResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetCheckStructuresResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetCustomCheckItemsResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetDataSetRecordsResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetDataSetsResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetDataStoragesResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetDetectionRulesResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetHoneyPotsResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetHoneypotImagesResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetHoneypotNodesResult;
@@ -50,7 +71,11 @@ import com.pulumi.alicloud.threatdetection.outputs.GetHoneypotPresetsResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetHoneypotProbesResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetInstancesResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetLogShipperResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetNormalizationRulesResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetPlaybooksResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetRdDefaultSyncListResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetResponseRulesResult;
+import com.pulumi.alicloud.threatdetection.outputs.GetScaDetailsResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetVulWhitelistsResult;
 import com.pulumi.alicloud.threatdetection.outputs.GetWebLockConfigsResult;
 import com.pulumi.core.Output;
@@ -1213,7 +1238,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1263,7 +1288,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1313,7 +1338,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1363,7 +1388,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1413,7 +1438,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1463,7 +1488,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1513,7 +1538,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1563,7 +1588,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1607,7 +1632,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -1620,7 +1645,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1664,7 +1689,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -1677,7 +1702,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1721,7 +1746,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -1734,7 +1759,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1778,7 +1803,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -1791,7 +1816,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1835,7 +1860,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -1848,7 +1873,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1892,7 +1917,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -1905,7 +1930,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Baseline Strategy available to the user.[What is Baseline Strategy](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describestrategy)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -1949,7 +1974,7 @@ public final class ThreatdetectionFunctions {
      *             .customType("custom")
      *             .build());
      * 
-     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", defaultAlicloudThreatDetectionBaselineStrategys.get("strategys")[0].get("id"));
+     *         ctx.export("alicloudThreatDetectionBaselineStrategyExampleId", default_.applyValue(_default_ -> _default_.strategies().get(0).id()));
      *     }
      * }
      * }
@@ -2590,6 +2615,1477 @@ public final class ThreatdetectionFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getCheckStructures:getCheckStructures", TypeShape.of(GetCheckStructuresResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static Output<GetCustomCheckItemsResult> getCustomCheckItems() {
+        return getCustomCheckItems(GetCustomCheckItemsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static CompletableFuture<GetCustomCheckItemsResult> getCustomCheckItemsPlain() {
+        return getCustomCheckItemsPlain(GetCustomCheckItemsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static Output<GetCustomCheckItemsResult> getCustomCheckItems(GetCustomCheckItemsArgs args) {
+        return getCustomCheckItems(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static CompletableFuture<GetCustomCheckItemsResult> getCustomCheckItemsPlain(GetCustomCheckItemsPlainArgs args) {
+        return getCustomCheckItemsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static Output<GetCustomCheckItemsResult> getCustomCheckItems(GetCustomCheckItemsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getCustomCheckItems:getCustomCheckItems", TypeShape.of(GetCustomCheckItemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static Output<GetCustomCheckItemsResult> getCustomCheckItems(GetCustomCheckItemsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getCustomCheckItems:getCustomCheckItems", TypeShape.of(GetCustomCheckItemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection custom check items of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     */
+    public static CompletableFuture<GetCustomCheckItemsResult> getCustomCheckItemsPlain(GetCustomCheckItemsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getCustomCheckItems:getCustomCheckItems", TypeShape.of(GetCustomCheckItemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Data Set Record available to the user.[What is Data Set Record](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasetrecords)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The example discovers the preset dataset through `alicloud.threatdetection.getDataSets`. This provider does not create datasets; create a custom dataset in the Threat Detection console and use its ID when needed.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * &gt; **NOTE:** When `dataSetRecordId` is set, the provider retries the exact query for up to five minutes while a newly created record becomes visible. If the record is still absent, the data source returns an empty result with a warning.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecord;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecordArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         var defaultDataSetRecord = new DataSetRecord("defaultDataSetRecord", DataSetRecordArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordValues(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty(default_.sets()[0].dataSetFieldKeyName(), "192.0.2.2")
+     *                 )))
+     *             .build());
+     * 
+     *         final var defaultGetDataSetRecords = ThreatdetectionFunctions.getDataSetRecords(GetDataSetRecordsArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordId(defaultDataSetRecord.dataSetRecordId())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetRecordExampleId", defaultGetDataSetRecords.applyValue(_defaultGetDataSetRecords -> _defaultGetDataSetRecords.records().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetRecordsResult> getDataSetRecords(GetDataSetRecordsArgs args) {
+        return getDataSetRecords(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Data Set Record available to the user.[What is Data Set Record](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasetrecords)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The example discovers the preset dataset through `alicloud.threatdetection.getDataSets`. This provider does not create datasets; create a custom dataset in the Threat Detection console and use its ID when needed.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * &gt; **NOTE:** When `dataSetRecordId` is set, the provider retries the exact query for up to five minutes while a newly created record becomes visible. If the record is still absent, the data source returns an empty result with a warning.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecord;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecordArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         var defaultDataSetRecord = new DataSetRecord("defaultDataSetRecord", DataSetRecordArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordValues(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty(default_.sets()[0].dataSetFieldKeyName(), "192.0.2.2")
+     *                 )))
+     *             .build());
+     * 
+     *         final var defaultGetDataSetRecords = ThreatdetectionFunctions.getDataSetRecords(GetDataSetRecordsArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordId(defaultDataSetRecord.dataSetRecordId())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetRecordExampleId", defaultGetDataSetRecords.applyValue(_defaultGetDataSetRecords -> _defaultGetDataSetRecords.records().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataSetRecordsResult> getDataSetRecordsPlain(GetDataSetRecordsPlainArgs args) {
+        return getDataSetRecordsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Data Set Record available to the user.[What is Data Set Record](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasetrecords)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The example discovers the preset dataset through `alicloud.threatdetection.getDataSets`. This provider does not create datasets; create a custom dataset in the Threat Detection console and use its ID when needed.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * &gt; **NOTE:** When `dataSetRecordId` is set, the provider retries the exact query for up to five minutes while a newly created record becomes visible. If the record is still absent, the data source returns an empty result with a warning.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecord;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecordArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         var defaultDataSetRecord = new DataSetRecord("defaultDataSetRecord", DataSetRecordArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordValues(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty(default_.sets()[0].dataSetFieldKeyName(), "192.0.2.2")
+     *                 )))
+     *             .build());
+     * 
+     *         final var defaultGetDataSetRecords = ThreatdetectionFunctions.getDataSetRecords(GetDataSetRecordsArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordId(defaultDataSetRecord.dataSetRecordId())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetRecordExampleId", defaultGetDataSetRecords.applyValue(_defaultGetDataSetRecords -> _defaultGetDataSetRecords.records().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetRecordsResult> getDataSetRecords(GetDataSetRecordsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDataSetRecords:getDataSetRecords", TypeShape.of(GetDataSetRecordsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Data Set Record available to the user.[What is Data Set Record](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasetrecords)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The example discovers the preset dataset through `alicloud.threatdetection.getDataSets`. This provider does not create datasets; create a custom dataset in the Threat Detection console and use its ID when needed.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * &gt; **NOTE:** When `dataSetRecordId` is set, the provider retries the exact query for up to five minutes while a newly created record becomes visible. If the record is still absent, the data source returns an empty result with a warning.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecord;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecordArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         var defaultDataSetRecord = new DataSetRecord("defaultDataSetRecord", DataSetRecordArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordValues(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty(default_.sets()[0].dataSetFieldKeyName(), "192.0.2.2")
+     *                 )))
+     *             .build());
+     * 
+     *         final var defaultGetDataSetRecords = ThreatdetectionFunctions.getDataSetRecords(GetDataSetRecordsArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordId(defaultDataSetRecord.dataSetRecordId())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetRecordExampleId", defaultGetDataSetRecords.applyValue(_defaultGetDataSetRecords -> _defaultGetDataSetRecords.records().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetRecordsResult> getDataSetRecords(GetDataSetRecordsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDataSetRecords:getDataSetRecords", TypeShape.of(GetDataSetRecordsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Data Set Record available to the user.[What is Data Set Record](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasetrecords)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The example discovers the preset dataset through `alicloud.threatdetection.getDataSets`. This provider does not create datasets; create a custom dataset in the Threat Detection console and use its ID when needed.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * &gt; **NOTE:** When `dataSetRecordId` is set, the provider retries the exact query for up to five minutes while a newly created record becomes visible. If the record is still absent, the data source returns an empty result with a warning.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecord;
+     * import com.pulumi.alicloud.threatdetection.DataSetRecordArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetRecordsArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         var defaultDataSetRecord = new DataSetRecord("defaultDataSetRecord", DataSetRecordArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordValues(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty(default_.sets()[0].dataSetFieldKeyName(), "192.0.2.2")
+     *                 )))
+     *             .build());
+     * 
+     *         final var defaultGetDataSetRecords = ThreatdetectionFunctions.getDataSetRecords(GetDataSetRecordsArgs.builder()
+     *             .dataSetId(default_.sets()[0].id())
+     *             .dataSetRecordId(defaultDataSetRecord.dataSetRecordId())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetRecordExampleId", defaultGetDataSetRecords.applyValue(_defaultGetDataSetRecords -> _defaultGetDataSetRecords.records().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataSetRecordsResult> getDataSetRecordsPlain(GetDataSetRecordsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getDataSetRecords:getDataSetRecords", TypeShape.of(GetDataSetRecordsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetsResult> getDataSets() {
+        return getDataSets(GetDataSetsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataSetsResult> getDataSetsPlain() {
+        return getDataSetsPlain(GetDataSetsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetsResult> getDataSets(GetDataSetsArgs args) {
+        return getDataSets(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataSetsResult> getDataSetsPlain(GetDataSetsPlainArgs args) {
+        return getDataSetsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetsResult> getDataSets(GetDataSetsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDataSets:getDataSets", TypeShape.of(GetDataSetsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataSetsResult> getDataSets(GetDataSetsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDataSets:getDataSets", TypeShape.of(GetDataSetsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Data Set available to the user.[What is Data Set](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-listdatasets)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The query uses the same threat analysis data management center as the `cloud-siem` endpoint, selected only from the provider `region`: mainland China regions use `cn-hangzhou`; `cn-hongkong` and other international regions use `ap-southeast-1`. The account type does not override this mapping.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDataSetsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataSets(GetDataSetsArgs.builder()
+     *             .dataSetName("global_ip_whitelist")
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionDataSetExampleId", default_.sets()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataSetsResult> getDataSetsPlain(GetDataSetsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getDataSets:getDataSets", TypeShape.of(GetDataSetsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataStoragesResult> getDataStorages() {
+        return getDataStorages(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataStoragesResult> getDataStoragesPlain() {
+        return getDataStoragesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataStoragesResult> getDataStorages(InvokeArgs args) {
+        return getDataStorages(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataStoragesResult> getDataStoragesPlain(InvokeArgs args) {
+        return getDataStoragesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataStoragesResult> getDataStorages(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDataStorages:getDataStorages", TypeShape.of(GetDataStoragesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDataStoragesResult> getDataStorages(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDataStorages:getDataStorages", TypeShape.of(GetDataStoragesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the Threat Detection Data Storage configurations of the current Alibaba Cloud account.
+     * 
+     * The log storage configuration is account-level and singleton, so the data source returns exactly one entry when the account has configured log storage. The data source calls `GetDataStorage` and is read-only. It returns an empty `dataStorages` list both when a successful response has an empty `DataStorageRegionId` and when the API reports `InvalidDataStorage.NotFound`; other API errors are returned.
+     * 
+     * For information about Threat Detection Data Storage and how to use it, see [What is Data Storage](https://next.api.aliyun.com/document/cloud-siem/2024-12-12/GetDataStorage).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Threat Detection (Security Center) must be activated for the account before the log storage configuration can be read. Configure the provider region as the Threat Detection data management center: `cn-hangzhou` for assets in mainland China or `ap-southeast-1` for overseas assets. This is distinct from the `dataStorageRegionId` where logs are stored.
+     * 
+     * &gt; **NOTE:** The multi-account delivery attributes (`multiAccountDeliveryEnabled`, `configurationVersion`, `targetProject`) are null when `GetDataStorage` does not return the `DeliverySettings` block; the remaining log storage attributes are still returned in that case.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getDataStorages(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("dataStorageRegionId", default_.dataStorages()[0].dataStorageRegionId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDataStoragesResult> getDataStoragesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getDataStorages:getDataStorages", TypeShape.of(GetDataStoragesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDetectionRulesResult> getDetectionRules() {
+        return getDetectionRules(GetDetectionRulesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDetectionRulesResult> getDetectionRulesPlain() {
+        return getDetectionRulesPlain(GetDetectionRulesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDetectionRulesResult> getDetectionRules(GetDetectionRulesArgs args) {
+        return getDetectionRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDetectionRulesResult> getDetectionRulesPlain(GetDetectionRulesPlainArgs args) {
+        return getDetectionRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDetectionRulesResult> getDetectionRules(GetDetectionRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDetectionRules:getDetectionRules", TypeShape.of(GetDetectionRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDetectionRulesResult> getDetectionRules(GetDetectionRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getDetectionRules:getDetectionRules", TypeShape.of(GetDetectionRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection detection rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.DetectionRule;
+     * import com.pulumi.alicloud.threatdetection.DetectionRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetDetectionRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultDetectionRule = new DetectionRule("defaultDetectionRule", DetectionRuleArgs.builder()
+     *             .detectionRuleName(name)
+     *             .detectionRuleTemplateId("apt_shell_execution")
+     *             .detectionRuleTemplateVersion("v1.0.0")
+     *             .detectionRuleStatus("disabled")
+     *             .alertThresholdPeriod("5m")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getDetectionRules(GetDetectionRulesArgs.builder()
+     *             .detectionRuleName(defaultDetectionRule.detectionRuleName())
+     *             .build());
+     * 
+     *         ctx.export("firstDetectionRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDetectionRulesResult> getDetectionRulesPlain(GetDetectionRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getDetectionRules:getDetectionRules", TypeShape.of(GetDetectionRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides Threat Detection Honey Pot available to the user.[What is Honey Pot](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypot)
      * 
      * &gt; **NOTE:** Available since v1.195.0.
@@ -2921,7 +4417,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -2965,7 +4461,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3009,7 +4505,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3053,7 +4549,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3097,7 +4593,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3141,7 +4637,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3185,7 +4681,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Image available to the user.[What is Honeypot Image](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-listavailablehoneypot)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3229,7 +4725,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3272,7 +4768,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3315,7 +4811,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3358,7 +4854,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3401,7 +4897,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3444,7 +4940,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3487,7 +4983,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3530,7 +5026,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3560,7 +5056,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3576,7 +5072,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3606,7 +5102,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3622,7 +5118,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3652,7 +5148,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3668,7 +5164,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3698,7 +5194,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3714,7 +5210,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3744,7 +5240,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3760,7 +5256,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3790,7 +5286,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3806,7 +5302,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Preset available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3836,7 +5332,7 @@ public final class ThreatdetectionFunctions {
      *             .ids(defaultAlicloudThreatDetectionHoneypotPreset.get("id"))
      *             .honeypotImageName("shiro")
      *             .nodeId("example_value")
-     *             .presetName("apiapec_test")
+     *             .presetName("apiapec_example")
      *             .build());
      * 
      *         ctx.export("alicloudThreatDetectionHoneypotPresetExampleId", default_.presets()[0].id());
@@ -3852,7 +5348,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3883,7 +5379,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -3920,7 +5416,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -3951,7 +5447,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -3988,7 +5484,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -4019,7 +5515,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -4056,7 +5552,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -4087,7 +5583,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -4124,7 +5620,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -4155,7 +5651,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -4192,7 +5688,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -4223,7 +5719,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -4260,7 +5756,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0.
      * 
      * ## Example Usage
      * 
@@ -4291,7 +5787,7 @@ public final class ThreatdetectionFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccThreatDetectionHoneypotProbe");
+     *         final var name = config.get("name").orElse("tf-exampleThreatDetectionHoneypotProbe");
      *         var defaultHoneypotProbe = new HoneypotProbe("defaultHoneypotProbe", HoneypotProbeArgs.builder()
      *             .uuid("e52c7872-29d1-4aa1-9908-0299abd53606")
      *             .probeType("host_probe")
@@ -4328,7 +5824,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4371,7 +5867,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4414,7 +5910,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4457,7 +5953,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4500,7 +5996,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4543,7 +6039,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4586,7 +6082,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0.
      * 
      * ## Example Usage
      * 
@@ -4631,7 +6127,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4677,7 +6173,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4723,7 +6219,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4769,7 +6265,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4815,7 +6311,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4861,7 +6357,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4907,7 +6403,7 @@ public final class ThreatdetectionFunctions {
      * 
      * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4947,6 +6443,1350 @@ public final class ThreatdetectionFunctions {
      */
     public static CompletableFuture<GetLogShipperResult> getLogShipperPlain(GetLogShipperPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getLogShipper:getLogShipper", TypeShape.of(GetLogShipperResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNormalizationRulesResult> getNormalizationRules() {
+        return getNormalizationRules(GetNormalizationRulesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNormalizationRulesResult> getNormalizationRulesPlain() {
+        return getNormalizationRulesPlain(GetNormalizationRulesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNormalizationRulesResult> getNormalizationRules(GetNormalizationRulesArgs args) {
+        return getNormalizationRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNormalizationRulesResult> getNormalizationRulesPlain(GetNormalizationRulesPlainArgs args) {
+        return getNormalizationRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNormalizationRulesResult> getNormalizationRules(GetNormalizationRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getNormalizationRules:getNormalizationRules", TypeShape.of(GetNormalizationRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNormalizationRulesResult> getNormalizationRules(GetNormalizationRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getNormalizationRules:getNormalizationRules", TypeShape.of(GetNormalizationRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection normalization rules of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The service serves the China mainland data management center `cn-hangzhou` and the international data management center `ap-southeast-1`. The provider selects the management center from the provider region: a region starting with `cn-` uses `cn-hangzhou`, any other region uses `ap-southeast-1`.
+     * 
+     * &gt; **NOTE:** Every configured filter is sent to the service and also applied locally as an exact string match, so a listed rule whose value differs from the filter is excluded.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRule;
+     * import com.pulumi.alicloud.threatdetection.NormalizationRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetNormalizationRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNormalizationRule = new NormalizationRule("defaultNormalizationRule", NormalizationRuleArgs.builder()
+     *             .normalizationRuleName(name)
+     *             .normalizationRuleFormat("spl")
+     *             .normalizationRuleExpression("* | pack-fields -include='[}&#92;&#92;{@code s}&#92;&#92;{@code S]+' as extend_content")
+     *             .normalizationCategoryId("NETWORK_CATEGORY")
+     *             .normalizationSchemaId("HTTP_ACTIVITY")
+     *             .vendorId("general")
+     *             .productId("general")
+     *             .normalizationRuleMode("both")
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getNormalizationRules(GetNormalizationRulesArgs.builder()
+     *             .normalizationRuleName(defaultNormalizationRule.normalizationRuleName())
+     *             .ids(defaultNormalizationRule.id())
+     *             .build());
+     * 
+     *         ctx.export("firstNormalizationRuleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNormalizationRulesResult> getNormalizationRulesPlain(GetNormalizationRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getNormalizationRules:getNormalizationRules", TypeShape.of(GetNormalizationRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlaybooksResult> getPlaybooks() {
+        return getPlaybooks(GetPlaybooksArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlaybooksResult> getPlaybooksPlain() {
+        return getPlaybooksPlain(GetPlaybooksPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlaybooksResult> getPlaybooks(GetPlaybooksArgs args) {
+        return getPlaybooks(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlaybooksResult> getPlaybooksPlain(GetPlaybooksPlainArgs args) {
+        return getPlaybooksPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlaybooksResult> getPlaybooks(GetPlaybooksArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getPlaybooks:getPlaybooks", TypeShape.of(GetPlaybooksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlaybooksResult> getPlaybooks(GetPlaybooksArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getPlaybooks:getPlaybooks", TypeShape.of(GetPlaybooksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection Playbooks of the current Alibaba Cloud user.
+     * 
+     * For information about Threat Detection Playbook and how to use it, see [What is Playbook](https://next.api.alibabacloud.com/document/sophonsoar/2025-09-03/ListPlaybooks).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The `nameRegex` filter and multi-value `ids` filters are applied on the provider side after all pages are read. A single `ids` entry and `paramTypes` are sent to the API and rechecked by the provider. The `totalCount` attribute reports the number returned by the API for the server-filtered query before provider-side filtering.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookInputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.PlaybookPlaybookOutputConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-playbooks");
+     *         var default_ = new Playbook("default", PlaybookArgs.builder()
+     *             .playbookName(name)
+     *             .playbookDescription("terraform example playbook")
+     *             .playbookParamType("custom")
+     *             .playbookInputConfigs(PlaybookPlaybookInputConfigArgs.builder()
+     *                 .fieldName("appName")
+     *                 .fieldType("String")
+     *                 .defaultValue("test")
+     *                 .required(false)
+     *                 .arrayed(false)
+     *                 .fieldPath("xx.appName")
+     *                 .fieldCheckRegex("^[a-zA-Z0-9_-]{2,128}$")
+     *                 .fieldExample("test")
+     *                 .fieldClass("normal")
+     *                 .fieldDescription("application name")
+     *                 .build())
+     *             .playbookOutputConfigs(PlaybookPlaybookOutputConfigArgs.builder()
+     *                 .fieldName("ip")
+     *                 .fieldType("String")
+     *                 .fieldDescription("Single IP")
+     *                 .defaultValue("1.1.1.1")
+     *                 .fieldExample("2.2.2.2")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var ids = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookId1", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookUuid()));
+     *         ctx.export("threatDetectionPlaybookInputRegex", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookInputConfigs().get(0).fieldCheckRegex()));
+     *         ctx.export("threatDetectionPlaybookOutputDefault", ids.applyValue(_ids -> _ids.playbooks().get(0).playbookOutputConfigs().get(0).defaultValue()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex and status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.Playbook;
+     * import com.pulumi.alicloud.threatdetection.PlaybookArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetPlaybooksArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var filterName = config.get("filterName").orElse("terraform-example-playbooks-filter");
+     *         var filteredPlaybook = new Playbook("filteredPlaybook", PlaybookArgs.builder()
+     *             .playbookName(filterName)
+     *             .playbookParamType("custom")
+     *             .build());
+     * 
+     *         final var filtered = ThreatdetectionFunctions.getPlaybooks(GetPlaybooksArgs.builder()
+     *             .ids(filteredPlaybook.id())
+     *             .nameRegex(filteredPlaybook.playbookName().applyValue(_playbookName -> String.format("^%s$", _playbookName)))
+     *             .status(0)
+     *             .playbookType("user")
+     *             .paramTypes("custom")
+     *             .build());
+     * 
+     *         ctx.export("threatDetectionPlaybookNames", filtered.applyValue(_filtered -> _filtered.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlaybooksResult> getPlaybooksPlain(GetPlaybooksPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getPlaybooks:getPlaybooks", TypeShape.of(GetPlaybooksResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides a Threat Detection Rd Default Sync List data source. The default synchronization list of resource directory folders for Threat Detection. The list is account-level (singleton): each Alibaba Cloud account holds at most one such list, and this data source reads the current account&#39;s list.
@@ -5271,9 +8111,870 @@ public final class ThreatdetectionFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getRdDefaultSyncList:getRdDefaultSyncList", TypeShape.of(GetRdDefaultSyncListResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetResponseRulesResult> getResponseRules() {
+        return getResponseRules(GetResponseRulesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetResponseRulesResult> getResponseRulesPlain() {
+        return getResponseRulesPlain(GetResponseRulesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetResponseRulesResult> getResponseRules(GetResponseRulesArgs args) {
+        return getResponseRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetResponseRulesResult> getResponseRulesPlain(GetResponseRulesPlainArgs args) {
+        return getResponseRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetResponseRulesResult> getResponseRules(GetResponseRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getResponseRules:getResponseRules", TypeShape.of(GetResponseRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetResponseRulesResult> getResponseRules(GetResponseRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getResponseRules:getResponseRules", TypeShape.of(GetResponseRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Threat Detection Response Rule available to the user.[What is Response Rule](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-cloud-siem-2024-12-12-createresponserule)
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ResponseRule;
+     * import com.pulumi.alicloud.threatdetection.ResponseRuleArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseExecutionConditionGroupConditionArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigArgs;
+     * import com.pulumi.alicloud.threatdetection.inputs.ResponseRuleResponseActionConfigDisposeParamArgs;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetResponseRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf_example");
+     *         var defaultResponseRule = new ResponseRule("defaultResponseRule", ResponseRuleArgs.builder()
+     *             .responseRuleName(name)
+     *             .responseRulePriority(1)
+     *             .responseTriggerType("event")
+     *             .responseActionType("doPlaybook")
+     *             .responseExecutionCondition(ResponseRuleResponseExecutionConditionArgs.builder()
+     *                 .logic("AND")
+     *                 .groups(ResponseRuleResponseExecutionConditionGroupArgs.builder()
+     *                     .logic("AND")
+     *                     .conditions(ResponseRuleResponseExecutionConditionGroupConditionArgs.builder()
+     *                         .leftValue("threat_level")
+     *                         .operator("equals")
+     *                         .rightValue("suspicious")
+     *                         .build())
+     *                     .build())
+     *                 .build())
+     *             .responseActionConfigs(ResponseRuleResponseActionConfigArgs.builder()
+     *                 .actionType("doPlaybook")
+     *                 .playbookName("block waf IP")
+     *                 .playbookUuid("system_aliyun_waf_whole_process_book")
+     *                 .disposeParam(ResponseRuleResponseActionConfigDisposeParamArgs.builder()
+     *                     .period("7d")
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var default = ThreatdetectionFunctions.getResponseRules(GetResponseRulesArgs.builder()
+     *             .ids(defaultResponseRule.id())
+     *             .nameRegex(defaultResponseRule.responseRuleName())
+     *             .build());
+     * 
+     *         ctx.export("alicloudThreatDetectionResponseRuleExampleId", default_.applyValue(_default_ -> _default_.rules().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetResponseRulesResult> getResponseRulesPlain(GetResponseRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getResponseRules:getResponseRules", TypeShape.of(GetResponseRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScaDetailsResult> getScaDetails() {
+        return getScaDetails(GetScaDetailsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetScaDetailsResult> getScaDetailsPlain() {
+        return getScaDetailsPlain(GetScaDetailsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScaDetailsResult> getScaDetails(GetScaDetailsArgs args) {
+        return getScaDetails(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetScaDetailsResult> getScaDetailsPlain(GetScaDetailsPlainArgs args) {
+        return getScaDetailsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScaDetailsResult> getScaDetails(GetScaDetailsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getScaDetails:getScaDetails", TypeShape.of(GetScaDetailsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScaDetailsResult> getScaDetails(GetScaDetailsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:threatdetection/getScaDetails:getScaDetails", TypeShape.of(GetScaDetailsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Threat Detection Sca Details of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.threatdetection.ThreatdetectionFunctions;
+     * import com.pulumi.alicloud.threatdetection.inputs.GetScaDetailsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ThreatdetectionFunctions.getScaDetails(GetScaDetailsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("scaDetails", default_.details());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetScaDetailsResult> getScaDetailsPlain(GetScaDetailsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:threatdetection/getScaDetails:getScaDetails", TypeShape.of(GetScaDetailsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5318,7 +9019,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5363,7 +9064,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5408,7 +9109,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5453,7 +9154,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5498,7 +9199,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5543,7 +9244,7 @@ public final class ThreatdetectionFunctions {
     /**
      * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 

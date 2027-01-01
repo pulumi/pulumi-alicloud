@@ -23,7 +23,7 @@ public final class GetServiceTopicsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Topic names.
+     * @return (List) A list of Topic names.
      * 
      */
     private List<String> names;
@@ -31,12 +31,12 @@ public final class GetServiceTopicsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     private @Nullable String topicName;
     /**
-     * @return A list of Topics. Each element contains the following attributes:
+     * @return A list of Topics.
      * 
      */
     private List<GetServiceTopicsTopic> topics;
@@ -56,7 +56,7 @@ public final class GetServiceTopicsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Topic names.
+     * @return (List) A list of Topic names.
      * 
      */
     public List<String> names() {
@@ -72,14 +72,14 @@ public final class GetServiceTopicsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     public Optional<String> topicName() {
         return Optional.ofNullable(this.topicName);
     }
     /**
-     * @return A list of Topics. Each element contains the following attributes:
+     * @return A list of Topics.
      * 
      */
     public List<GetServiceTopicsTopic> topics() {

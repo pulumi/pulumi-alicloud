@@ -123,14 +123,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/httpResponseHeaderModificationRule:HttpResponseHeaderModificationRule")
 public class HttpResponseHeaderModificationRule extends com.pulumi.resources.CustomResource {
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Output<Integer> configId() {
@@ -225,14 +225,14 @@ public class HttpResponseHeaderModificationRule extends com.pulumi.resources.Cus
         return this.siteId;
     }
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {

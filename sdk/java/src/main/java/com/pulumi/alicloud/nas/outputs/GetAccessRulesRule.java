@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessRulesRule {
     /**
-     * @return AccessRuleId of the AccessRule.
+     * @return (String) AccessRuleId of the AccessRule.
      * 
      */
     private String accessRuleId;
     /**
-     * @return Priority of the AccessRule.
+     * @return (Int) Priority of the AccessRule.
      * 
      */
     private Integer priority;
@@ -39,14 +39,14 @@ public final class GetAccessRulesRule {
 
     private GetAccessRulesRule() {}
     /**
-     * @return AccessRuleId of the AccessRule.
+     * @return (String) AccessRuleId of the AccessRule.
      * 
      */
     public String accessRuleId() {
         return this.accessRuleId;
     }
     /**
-     * @return Priority of the AccessRule.
+     * @return (Int) Priority of the AccessRule.
      * 
      */
     public Integer priority() {

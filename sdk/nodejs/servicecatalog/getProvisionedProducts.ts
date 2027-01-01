@@ -89,25 +89,25 @@ export interface GetProvisionedProductsResult {
      */
     readonly id: string;
     /**
-     * A list of Provisioned Product IDs.
+     * (List) A list of Provisioned Product IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Provisioned Products.
+     * (List) A list of name of Provisioned Products.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+     * (Deprecated since v1.197.0) A list of Provisioned Product Entries.
      *
      * @deprecated Field 'products' has been deprecated from provider version 1.197.0.
      */
     readonly products: outputs.servicecatalog.GetProvisionedProductsProduct[];
     /**
-     * (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+     * (Available since v1.197.0) A list of Provisioned Product Entries.
      */
     readonly provisionedProducts: outputs.servicecatalog.GetProvisionedProductsProvisionedProduct[];
     readonly sortBy?: string;

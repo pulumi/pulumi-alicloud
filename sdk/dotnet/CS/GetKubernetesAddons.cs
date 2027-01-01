@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.CS
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+        /// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
         /// </summary>
         public List<string> Ids
         {
@@ -288,7 +288,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+        /// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
         /// </summary>
         public InputList<string> Ids
         {
@@ -317,7 +317,7 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesAddonsAddonResult> Addons;
         /// <summary>
-        /// The id of kubernetes cluster.
+        /// (String) The id of kubernetes cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.CS
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of addon names.
+        /// (List) A list of addon names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
 

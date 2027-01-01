@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetInstanceAttachmentsAttachmentResult
     {
         /// <summary>
-        /// The domain of the instance attachment.
+        /// (String) The domain of the instance attachment.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The access endpoint of the instance attachment.
+        /// (String) The access endpoint of the instance attachment.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// The resource ID, the value is same as "InstanceName".
+        /// (String) The resource ID, the value is same as "`InstanceName`".
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The region of the instance attachment.
+        /// (String) The region of the instance attachment.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// The ID of attaching VPC to instance.
+        /// (String) The ID of attaching VPC to instance.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The name of attaching VPC to instance.
+        /// (String) The name of attaching VPC to instance.
         /// </summary>
         public readonly string VpcName;
 

@@ -82,7 +82,7 @@ export class MaliciousFileWhitelistConfig extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -157,7 +157,7 @@ export class MaliciousFileWhitelistConfig extends pulumi.CustomResource {
  */
 export interface MaliciousFileWhitelistConfigState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

@@ -137,14 +137,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:oss/bucketObject:BucketObject")
 public class BucketObject extends com.pulumi.resources.CustomResource {
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      * 
      */
     @Export(name="acl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> acl;
 
     /**
-     * @return The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * @return The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      * 
      */
     public Output<Optional<String>> acl() {
@@ -179,14 +179,14 @@ public class BucketObject extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cacheControl);
     }
     /**
-     * The literal content being uploaded to the bucket.
+     * The literal content being uploaded to the bucket. It conflicts with `source`.
      * 
      */
     @Export(name="content", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> content;
 
     /**
-     * @return The literal content being uploaded to the bucket.
+     * @return The literal content being uploaded to the bucket. It conflicts with `source`.
      * 
      */
     public Output<Optional<String>> content() {
@@ -221,14 +221,14 @@ public class BucketObject extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.contentEncoding);
     }
     /**
-     * the content length of request.
+     * (String) the content length of request.
      * 
      */
     @Export(name="contentLength", refs={String.class}, tree="[0]")
     private Output<String> contentLength;
 
     /**
-     * @return the content length of request.
+     * @return (String) the content length of request.
      * 
      */
     public Output<String> contentLength() {
@@ -263,14 +263,14 @@ public class BucketObject extends com.pulumi.resources.CustomResource {
         return this.contentType;
     }
     /**
-     * the ETag generated for the object (an MD5 sum of the object content).
+     * (String) the ETag generated for the object (an MD5 sum of the object content).
      * 
      */
     @Export(name="etag", refs={String.class}, tree="[0]")
     private Output<String> etag;
 
     /**
-     * @return the ETag generated for the object (an MD5 sum of the object content).
+     * @return (String) the ETag generated for the object (an MD5 sum of the object content).
      * 
      */
     public Output<String> etag() {
@@ -319,32 +319,28 @@ public class BucketObject extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsKeyId);
     }
     /**
-     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      * 
      */
     @Export(name="objectWormMode", refs={String.class}, tree="[0]")
     private Output<String> objectWormMode;
 
     /**
-     * @return The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * @return The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      * 
      */
     public Output<String> objectWormMode() {
         return this.objectWormMode;
     }
     /**
-     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     * 
-     * &gt; **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      * 
      */
     @Export(name="objectWormRetainUntilDate", refs={String.class}, tree="[0]")
     private Output<String> objectWormRetainUntilDate;
 
     /**
-     * @return The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     * 
-     * &gt; **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * @return The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      * 
      */
     public Output<String> objectWormRetainUntilDate() {
@@ -365,28 +361,28 @@ public class BucketObject extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serverSideEncryption);
     }
     /**
-     * The path to the source file being uploaded to the bucket.
+     * The path to the source file being uploaded to the bucket. It conflicts with `content`.
      * 
      */
     @Export(name="source", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> source;
 
     /**
-     * @return The path to the source file being uploaded to the bucket.
+     * @return The path to the source file being uploaded to the bucket. It conflicts with `content`.
      * 
      */
     public Output<Optional<String>> source() {
         return Codegen.optional(this.source);
     }
     /**
-     * A unique version ID value for the object, if bucket versioning is enabled.
+     * (String) A unique version ID value for the object, if bucket versioning is enabled.
      * 
      */
     @Export(name="versionId", refs={String.class}, tree="[0]")
     private Output<String> versionId;
 
     /**
-     * @return A unique version ID value for the object, if bucket versioning is enabled.
+     * @return (String) A unique version ID value for the object, if bucket versioning is enabled.
      * 
      */
     public Output<String> versionId() {

@@ -117,7 +117,7 @@ type GetEngineNamespacesArgs struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	//
-	// **NOTE:** You must set `clusterId` or `instanceId` or both.
+	// > **NOTE:** You must set `clusterId` or `instanceId` or both.
 	OutputFile *string `pulumi:"outputFile"`
 }
 
@@ -129,7 +129,7 @@ type GetEngineNamespacesResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	InstanceId *string  `pulumi:"instanceId"`
-	// A list of Mse Engine Namespaces. Each element contains the following attributes:
+	// A list of Mse Engine Namespaces.
 	Namespaces []GetEngineNamespacesNamespace `pulumi:"namespaces"`
 	OutputFile *string                        `pulumi:"outputFile"`
 }
@@ -151,7 +151,7 @@ type GetEngineNamespacesOutputArgs struct {
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	//
-	// **NOTE:** You must set `clusterId` or `instanceId` or both.
+	// > **NOTE:** You must set `clusterId` or `instanceId` or both.
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
@@ -195,7 +195,7 @@ func (o GetEngineNamespacesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEngineNamespacesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Mse Engine Namespaces. Each element contains the following attributes:
+// A list of Mse Engine Namespaces.
 func (o GetEngineNamespacesResultOutput) Namespaces() GetEngineNamespacesNamespaceArrayOutput {
 	return o.ApplyT(func(v GetEngineNamespacesResult) []GetEngineNamespacesNamespace { return v.Namespaces }).(GetEngineNamespacesNamespaceArrayOutput)
 }

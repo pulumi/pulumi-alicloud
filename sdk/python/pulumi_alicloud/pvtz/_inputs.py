@@ -17,6 +17,10 @@ from .. import _utilities
 __all__ = [
     'EndpointIpConfigArgs',
     'EndpointIpConfigArgsDict',
+    'InboundEndpointIpConfigArgs',
+    'InboundEndpointIpConfigArgsDict',
+    'InboundEndpointTimeoutsArgs',
+    'InboundEndpointTimeoutsArgsDict',
     'RuleAttachmentVpcArgs',
     'RuleAttachmentVpcArgsDict',
     'RuleForwardIpArgs',
@@ -113,6 +117,161 @@ class EndpointIpConfigArgs:
         pulumi.set(self, "ip", value)
 
 
+class InboundEndpointIpConfigArgsDict(TypedDict):
+    az_id: pulumi.Input[_builtins.str]
+    """
+    The availability zone ID of the VSwitch.
+    """
+    cidr_block: pulumi.Input[_builtins.str]
+    """
+    The subnet mask, in the CIDR format of the VSwitch.
+    """
+    vswitch_id: pulumi.Input[_builtins.str]
+    """
+    The VSwitch ID.
+    """
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ip_configs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+    """
+
+@pulumi.input_type
+class InboundEndpointIpConfigArgs:
+    def __init__(__self__, *,
+                 az_id: pulumi.Input[_builtins.str],
+                 cidr_block: pulumi.Input[_builtins.str],
+                 vswitch_id: pulumi.Input[_builtins.str],
+                 ip: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] az_id: The availability zone ID of the VSwitch.
+        :param pulumi.Input[_builtins.str] cidr_block: The subnet mask, in the CIDR format of the VSwitch.
+        :param pulumi.Input[_builtins.str] vswitch_id: The VSwitch ID.
+        :param pulumi.Input[_builtins.str] ip: The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ip_configs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+        """
+        pulumi.set(__self__, "az_id", az_id)
+        pulumi.set(__self__, "cidr_block", cidr_block)
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+
+    @_builtins.property
+    @pulumi.getter(name="azId")
+    def az_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The availability zone ID of the VSwitch.
+        """
+        return pulumi.get(self, "az_id")
+
+    @az_id.setter
+    def az_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "az_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cidrBlock")
+    def cidr_block(self) -> pulumi.Input[_builtins.str]:
+        """
+        The subnet mask, in the CIDR format of the VSwitch.
+        """
+        return pulumi.get(self, "cidr_block")
+
+    @cidr_block.setter
+    def cidr_block(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "cidr_block", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The VSwitch ID.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @vswitch_id.setter
+    def vswitch_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vswitch_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ip_configs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+
+class InboundEndpointTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class InboundEndpointTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class RuleAttachmentVpcArgsDict(TypedDict):
     region_id: pulumi.Input[_builtins.str]
     """
@@ -120,7 +279,9 @@ class RuleAttachmentVpcArgsDict(TypedDict):
     """
     vpc_id: pulumi.Input[_builtins.str]
     """
-    The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+    The ID of the VPC.
+
+    > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
     """
 
 @pulumi.input_type
@@ -130,7 +291,9 @@ class RuleAttachmentVpcArgs:
                  vpc_id: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] region_id: The region of the vpc. If not set, the current region will instead of.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
+               
+               > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
         """
         pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -151,7 +314,9 @@ class RuleAttachmentVpcArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+        The ID of the VPC.
+
+        > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
         """
         return pulumi.get(self, "vpc_id")
 

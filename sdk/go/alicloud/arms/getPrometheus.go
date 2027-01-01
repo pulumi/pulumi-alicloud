@@ -116,14 +116,14 @@ type LookupPrometheusResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Prometheus names.
+	// (List) A list of Prometheus names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Prometheus. Each element contains the following attributes:
+	// A list of Prometheus.
 	Prometheis []GetPrometheusPromethei `pulumi:"prometheis"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The tag of the Prometheus.
+	// (Map) The tag of the Prometheus.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -184,7 +184,7 @@ func (o LookupPrometheusResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupPrometheusResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Prometheus names.
+// (List) A list of Prometheus names.
 func (o LookupPrometheusResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupPrometheusResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -193,17 +193,17 @@ func (o LookupPrometheusResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupPrometheusResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Prometheus. Each element contains the following attributes:
+// A list of Prometheus.
 func (o LookupPrometheusResultOutput) Prometheis() GetPrometheusPrometheiArrayOutput {
 	return o.ApplyT(func(v LookupPrometheusResult) []GetPrometheusPromethei { return v.Prometheis }).(GetPrometheusPrometheiArrayOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o LookupPrometheusResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupPrometheusResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The tag of the Prometheus.
+// (Map) The tag of the Prometheus.
 func (o LookupPrometheusResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupPrometheusResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

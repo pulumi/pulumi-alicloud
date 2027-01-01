@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ots
         /// 
         /// For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
         /// 
-        /// &gt; **NOTE:** Available in v1.172.0+.
+        /// &gt; **NOTE:** Available since v1.172.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Ots
         /// 
         /// For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
         /// 
-        /// &gt; **NOTE:** Available in v1.172.0+.
+        /// &gt; **NOTE:** Available since v1.172.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Ots
         /// 
         /// For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
         /// 
-        /// &gt; **NOTE:** Available in v1.172.0+.
+        /// &gt; **NOTE:** Available since v1.172.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -215,25 +215,25 @@ namespace Pulumi.AliCloud.Ots
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of tunnel IDs.
+        /// (List) A list of tunnel IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The OTS instance name.
+        /// (String) The OTS instance name.
         /// </summary>
         public readonly string InstanceName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of tunnel names.
+        /// (List) A list of tunnel names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The table name of the OTS which could not be changed.
+        /// (String) The table name of the OTS which could not be changed.
         /// </summary>
         public readonly string TableName;
         /// <summary>
-        /// A list of tunnels. Each element contains the following attributes:
+        /// A list of tunnels.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTunnelsTunnelResult> Tunnels;
 

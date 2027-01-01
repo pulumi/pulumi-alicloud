@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetReposRepoTag {
     /**
-     * @return Digest of this image.
+     * @return (String) Digest of this image.
      * 
      */
     private String digest;
     /**
-     * @return Create time of this image, unix time in nanoseconds.
+     * @return (Int) Create time of this image, unix time in nanoseconds.
      * 
      */
     private Integer imageCreate;
     /**
-     * @return Id of this image.
+     * @return (String) Id of this image.
      * 
      */
     private String imageId;
     /**
-     * @return Status of this image, in bytes.
+     * @return (Int) Status of this image, in bytes.
      * 
      */
     private Integer imageSize;
     /**
-     * @return Last update time of this image, unix time in nanoseconds.
+     * @return (Int) Last update time of this image, unix time in nanoseconds.
      * 
      */
     private Integer imageUpdate;
     /**
-     * @return Status of this image.
+     * @return (String) Status of this image.
      * 
      */
     private String status;
     /**
-     * @return Tag of this image.
+     * @return (String) Tag of this image.
      * 
      */
     private String tag;
 
     private GetReposRepoTag() {}
     /**
-     * @return Digest of this image.
+     * @return (String) Digest of this image.
      * 
      */
     public String digest() {
         return this.digest;
     }
     /**
-     * @return Create time of this image, unix time in nanoseconds.
+     * @return (Int) Create time of this image, unix time in nanoseconds.
      * 
      */
     public Integer imageCreate() {
         return this.imageCreate;
     }
     /**
-     * @return Id of this image.
+     * @return (String) Id of this image.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return Status of this image, in bytes.
+     * @return (Int) Status of this image, in bytes.
      * 
      */
     public Integer imageSize() {
         return this.imageSize;
     }
     /**
-     * @return Last update time of this image, unix time in nanoseconds.
+     * @return (Int) Last update time of this image, unix time in nanoseconds.
      * 
      */
     public Integer imageUpdate() {
         return this.imageUpdate;
     }
     /**
-     * @return Status of this image.
+     * @return (String) Status of this image.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Tag of this image.
+     * @return (String) Tag of this image.
      * 
      */
     public String tag() {

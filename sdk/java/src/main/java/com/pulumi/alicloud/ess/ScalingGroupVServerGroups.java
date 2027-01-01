@@ -50,14 +50,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ess/scalingGroupVServerGroups:ScalingGroupVServerGroups")
 public class ScalingGroupVServerGroups extends com.pulumi.resources.CustomResource {
     /**
-     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      * 
      */
     @Export(name="force", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> force;
 
     /**
-     * @return If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * @return If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> force() {

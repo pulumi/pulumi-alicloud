@@ -119,7 +119,7 @@ class _RamDirectoryState:
         :param pulumi.Input[_builtins.bool] enable_admin_access: Whether to enable public network access.
         :param pulumi.Input[_builtins.bool] enable_internet_access: Whether to grant local administrator rights to users who use cloud desktops.
         :param pulumi.Input[_builtins.str] ram_directory_name: The name of the directory. The name must be 2 to 255 characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
-        :param pulumi.Input[_builtins.str] status: The status of directory.
+        :param pulumi.Input[_builtins.str] status: (String) The status of directory.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: List of VSwitch IDs in the directory.
         """
         if desktop_access_type is not None:
@@ -187,7 +187,7 @@ class _RamDirectoryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of directory.
+        (String) The status of directory.
         """
         return pulumi.get(self, "status")
 
@@ -396,7 +396,7 @@ class RamDirectory(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_admin_access: Whether to enable public network access.
         :param pulumi.Input[_builtins.bool] enable_internet_access: Whether to grant local administrator rights to users who use cloud desktops.
         :param pulumi.Input[_builtins.str] ram_directory_name: The name of the directory. The name must be 2 to 255 characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
-        :param pulumi.Input[_builtins.str] status: The status of directory.
+        :param pulumi.Input[_builtins.str] status: (String) The status of directory.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: List of VSwitch IDs in the directory.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -465,7 +465,7 @@ class RamDirectory(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of directory.
+        (String) The status of directory.
         """
         return pulumi.get(self, "status")
 

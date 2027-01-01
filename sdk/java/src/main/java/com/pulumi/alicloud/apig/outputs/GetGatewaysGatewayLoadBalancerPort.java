@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGatewayLoadBalancerPort {
     /**
-     * @return The port number of the load balancer listener.
+     * @return (Int) The port number of the load balancer listener.
      * 
      */
     private Integer port;
     /**
-     * @return The protocol used by the secondary domain name.
+     * @return (String) The protocol used by the secondary domain name.
      * 
      */
     private String protocol;
 
     private GetGatewaysGatewayLoadBalancerPort() {}
     /**
-     * @return The port number of the load balancer listener.
+     * @return (Int) The port number of the load balancer listener.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The protocol used by the secondary domain name.
+     * @return (String) The protocol used by the secondary domain name.
      * 
      */
     public String protocol() {

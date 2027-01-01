@@ -90,14 +90,18 @@ public class MscSubWebhook extends com.pulumi.resources.CustomResource {
         return this.serverUrl;
     }
     /**
-     * The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * The name of the Webhook.
+     * 
+     * &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      * 
      */
     @Export(name="webhookName", refs={String.class}, tree="[0]")
     private Output<String> webhookName;
 
     /**
-     * @return The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * @return The name of the Webhook.
+     * 
+     * &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      * 
      */
     public Output<String> webhookName() {

@@ -46,15 +46,16 @@ class AggregateConfigRuleArgs:
         :param pulumi.Input[_builtins.str] config_rule_trigger_types: The trigger type of the rule. Valid values:
                - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
                - `ScheduledNotification`: The rule is periodically triggered.
+               
                > **NOTE:** Separate multiple trigger types with commas (,).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         :param pulumi.Input[_builtins.int] risk_level: The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
         :param pulumi.Input[_builtins.str] source_identifier: The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
-        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         :param pulumi.Input[_builtins.str] description: The description of the rule.
         :param pulumi.Input[_builtins.str] exclude_resource_ids_scope: The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
-        :param pulumi.Input[Sequence[pulumi.Input['AggregateConfigRuleExcludeTagsScopeArgs']]] exclude_tags_scopes: The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The settings map of the input parameters for the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['AggregateConfigRuleExcludeTagsScopeArgs']]] exclude_tags_scopes: Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The input parameter names and values required by the selected rule template.
         :param pulumi.Input[_builtins.str] maximum_execution_frequency: The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `config_rule_trigger_types` is `ScheduledNotification`.
         :param pulumi.Input[_builtins.str] region_ids_scope: The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] resource_group_ids_scope: The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
@@ -121,6 +122,7 @@ class AggregateConfigRuleArgs:
         The trigger type of the rule. Valid values:
         - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
         - `ScheduledNotification`: The rule is periodically triggered.
+
         > **NOTE:** Separate multiple trigger types with commas (,).
         """
         return pulumi.get(self, "config_rule_trigger_types")
@@ -133,7 +135,7 @@ class AggregateConfigRuleArgs:
     @pulumi.getter(name="resourceTypesScopes")
     def resource_types_scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         """
         return pulumi.get(self, "resource_types_scopes")
 
@@ -169,7 +171,7 @@ class AggregateConfigRuleArgs:
     @pulumi.getter(name="sourceOwner")
     def source_owner(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         """
         return pulumi.get(self, "source_owner")
 
@@ -205,7 +207,7 @@ class AggregateConfigRuleArgs:
     @pulumi.getter(name="excludeTagsScopes")
     def exclude_tags_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregateConfigRuleExcludeTagsScopeArgs']]]]:
         """
-        The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
+        Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
         """
         return pulumi.get(self, "exclude_tags_scopes")
 
@@ -217,7 +219,7 @@ class AggregateConfigRuleArgs:
     @pulumi.getter(name="inputParameters")
     def input_parameters(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The settings map of the input parameters for the rule.
+        The input parameter names and values required by the selected rule template.
         """
         return pulumi.get(self, "input_parameters")
 
@@ -324,22 +326,23 @@ class _AggregateConfigRuleState:
 
         :param pulumi.Input[_builtins.str] aggregate_config_rule_name: The name of the rule.
         :param pulumi.Input[_builtins.str] aggregator_id: The Aggregator Id.
-        :param pulumi.Input[_builtins.str] config_rule_id: (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+        :param pulumi.Input[_builtins.str] config_rule_id: (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
         :param pulumi.Input[_builtins.str] config_rule_trigger_types: The trigger type of the rule. Valid values:
                - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
                - `ScheduledNotification`: The rule is periodically triggered.
+               
                > **NOTE:** Separate multiple trigger types with commas (,).
         :param pulumi.Input[_builtins.str] description: The description of the rule.
         :param pulumi.Input[_builtins.str] exclude_resource_ids_scope: The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
-        :param pulumi.Input[Sequence[pulumi.Input['AggregateConfigRuleExcludeTagsScopeArgs']]] exclude_tags_scopes: The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The settings map of the input parameters for the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['AggregateConfigRuleExcludeTagsScopeArgs']]] exclude_tags_scopes: Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The input parameter names and values required by the selected rule template.
         :param pulumi.Input[_builtins.str] maximum_execution_frequency: The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `config_rule_trigger_types` is `ScheduledNotification`.
         :param pulumi.Input[_builtins.str] region_ids_scope: The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] resource_group_ids_scope: The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         :param pulumi.Input[_builtins.int] risk_level: The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
         :param pulumi.Input[_builtins.str] source_identifier: The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
-        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         :param pulumi.Input[_builtins.str] status: The rule status. The valid values: `ACTIVE`, `INACTIVE`.
         :param pulumi.Input[_builtins.str] tag_key_scope: The rule monitors the tag key, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] tag_value_scope: The rule monitors the tag value, use with the `tag_key_scope` options. only applies to rules created based on managed rules.
@@ -409,7 +412,7 @@ class _AggregateConfigRuleState:
     @pulumi.getter(name="configRuleId")
     def config_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+        (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
         """
         return pulumi.get(self, "config_rule_id")
 
@@ -424,6 +427,7 @@ class _AggregateConfigRuleState:
         The trigger type of the rule. Valid values:
         - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
         - `ScheduledNotification`: The rule is periodically triggered.
+
         > **NOTE:** Separate multiple trigger types with commas (,).
         """
         return pulumi.get(self, "config_rule_trigger_types")
@@ -460,7 +464,7 @@ class _AggregateConfigRuleState:
     @pulumi.getter(name="excludeTagsScopes")
     def exclude_tags_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregateConfigRuleExcludeTagsScopeArgs']]]]:
         """
-        The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
+        Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
         """
         return pulumi.get(self, "exclude_tags_scopes")
 
@@ -472,7 +476,7 @@ class _AggregateConfigRuleState:
     @pulumi.getter(name="inputParameters")
     def input_parameters(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The settings map of the input parameters for the rule.
+        The input parameter names and values required by the selected rule template.
         """
         return pulumi.get(self, "input_parameters")
 
@@ -520,7 +524,7 @@ class _AggregateConfigRuleState:
     @pulumi.getter(name="resourceTypesScopes")
     def resource_types_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         """
         return pulumi.get(self, "resource_types_scopes")
 
@@ -556,7 +560,7 @@ class _AggregateConfigRuleState:
     @pulumi.getter(name="sourceOwner")
     def source_owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         """
         return pulumi.get(self, "source_owner")
 
@@ -632,45 +636,6 @@ class AggregateConfigRule(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.124.0.
 
-        ## Example Usage
-
-        Basic Usage
-
-        ```python
-        import pulumi
-        import pulumi_alicloud as alicloud
-
-        config = pulumi.Config()
-        name = config.get("name")
-        if name is None:
-            name = "tf-example"
-        default = alicloud.resourcemanager.get_accounts(status="CreateSuccess")
-        last = len(default.accounts) - 1
-        default_aggregator = alicloud.cfg.Aggregator("default",
-            aggregator_accounts=[{
-                "account_id": last.apply(lambda last: default.accounts[last]).account_id,
-                "account_name": last.apply(lambda last: default.accounts[last]).display_name,
-                "account_type": "ResourceDirectory",
-            }],
-            aggregator_name=name,
-            description=name,
-            aggregator_type="CUSTOM")
-        default_aggregate_config_rule = alicloud.cfg.AggregateConfigRule("default",
-            aggregate_config_rule_name="contains-tag",
-            aggregator_id=default_aggregator.id,
-            config_rule_trigger_types="ConfigurationItemChangeNotification",
-            source_owner="ALIYUN",
-            source_identifier="contains-tag",
-            risk_level=1,
-            resource_types_scopes=["ACS::ECS::Instance"],
-            input_parameters={
-                "key": "example",
-                "value": "example",
-            })
-        ```
-
-        📚 Need more examples? VIEW MORE EXAMPLES
-
         ## Import
 
         Cloud Config Aggregate Config Rule can be imported using the id, which consists of aggregator_id and config_rule_id, e.g.
@@ -687,18 +652,19 @@ class AggregateConfigRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] config_rule_trigger_types: The trigger type of the rule. Valid values:
                - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
                - `ScheduledNotification`: The rule is periodically triggered.
+               
                > **NOTE:** Separate multiple trigger types with commas (,).
         :param pulumi.Input[_builtins.str] description: The description of the rule.
         :param pulumi.Input[_builtins.str] exclude_resource_ids_scope: The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateConfigRuleExcludeTagsScopeArgs', 'AggregateConfigRuleExcludeTagsScopeArgsDict', 'outputs.AggregateConfigRuleExcludeTagsScope']]]] exclude_tags_scopes: The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The settings map of the input parameters for the rule.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateConfigRuleExcludeTagsScopeArgs', 'AggregateConfigRuleExcludeTagsScopeArgsDict', 'outputs.AggregateConfigRuleExcludeTagsScope']]]] exclude_tags_scopes: Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The input parameter names and values required by the selected rule template.
         :param pulumi.Input[_builtins.str] maximum_execution_frequency: The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `config_rule_trigger_types` is `ScheduledNotification`.
         :param pulumi.Input[_builtins.str] region_ids_scope: The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] resource_group_ids_scope: The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         :param pulumi.Input[_builtins.int] risk_level: The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
         :param pulumi.Input[_builtins.str] source_identifier: The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
-        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         :param pulumi.Input[_builtins.str] status: The rule status. The valid values: `ACTIVE`, `INACTIVE`.
         :param pulumi.Input[_builtins.str] tag_key_scope: The rule monitors the tag key, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] tag_value_scope: The rule monitors the tag value, use with the `tag_key_scope` options. only applies to rules created based on managed rules.
@@ -715,45 +681,6 @@ class AggregateConfigRule(pulumi.CustomResource):
         For information about Cloud Config Aggregate Config Rule and how to use it, see [What is Aggregate Config Rule](https://www.alibabacloud.com/help/en/cloud-config/latest/api-config-2020-09-07-createaggregateconfigrule).
 
         > **NOTE:** Available since v1.124.0.
-
-        ## Example Usage
-
-        Basic Usage
-
-        ```python
-        import pulumi
-        import pulumi_alicloud as alicloud
-
-        config = pulumi.Config()
-        name = config.get("name")
-        if name is None:
-            name = "tf-example"
-        default = alicloud.resourcemanager.get_accounts(status="CreateSuccess")
-        last = len(default.accounts) - 1
-        default_aggregator = alicloud.cfg.Aggregator("default",
-            aggregator_accounts=[{
-                "account_id": last.apply(lambda last: default.accounts[last]).account_id,
-                "account_name": last.apply(lambda last: default.accounts[last]).display_name,
-                "account_type": "ResourceDirectory",
-            }],
-            aggregator_name=name,
-            description=name,
-            aggregator_type="CUSTOM")
-        default_aggregate_config_rule = alicloud.cfg.AggregateConfigRule("default",
-            aggregate_config_rule_name="contains-tag",
-            aggregator_id=default_aggregator.id,
-            config_rule_trigger_types="ConfigurationItemChangeNotification",
-            source_owner="ALIYUN",
-            source_identifier="contains-tag",
-            risk_level=1,
-            resource_types_scopes=["ACS::ECS::Instance"],
-            input_parameters={
-                "key": "example",
-                "value": "example",
-            })
-        ```
-
-        📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
@@ -874,22 +801,23 @@ class AggregateConfigRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] aggregate_config_rule_name: The name of the rule.
         :param pulumi.Input[_builtins.str] aggregator_id: The Aggregator Id.
-        :param pulumi.Input[_builtins.str] config_rule_id: (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+        :param pulumi.Input[_builtins.str] config_rule_id: (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
         :param pulumi.Input[_builtins.str] config_rule_trigger_types: The trigger type of the rule. Valid values:
                - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
                - `ScheduledNotification`: The rule is periodically triggered.
+               
                > **NOTE:** Separate multiple trigger types with commas (,).
         :param pulumi.Input[_builtins.str] description: The description of the rule.
         :param pulumi.Input[_builtins.str] exclude_resource_ids_scope: The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateConfigRuleExcludeTagsScopeArgs', 'AggregateConfigRuleExcludeTagsScopeArgsDict', 'outputs.AggregateConfigRuleExcludeTagsScope']]]] exclude_tags_scopes: The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The settings map of the input parameters for the rule.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateConfigRuleExcludeTagsScopeArgs', 'AggregateConfigRuleExcludeTagsScopeArgsDict', 'outputs.AggregateConfigRuleExcludeTagsScope']]]] exclude_tags_scopes: Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_parameters: The input parameter names and values required by the selected rule template.
         :param pulumi.Input[_builtins.str] maximum_execution_frequency: The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `config_rule_trigger_types` is `ScheduledNotification`.
         :param pulumi.Input[_builtins.str] region_ids_scope: The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] resource_group_ids_scope: The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types_scopes: The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         :param pulumi.Input[_builtins.int] risk_level: The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
         :param pulumi.Input[_builtins.str] source_identifier: The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
-        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        :param pulumi.Input[_builtins.str] source_owner: Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         :param pulumi.Input[_builtins.str] status: The rule status. The valid values: `ACTIVE`, `INACTIVE`.
         :param pulumi.Input[_builtins.str] tag_key_scope: The rule monitors the tag key, only applies to rules created based on managed rules.
         :param pulumi.Input[_builtins.str] tag_value_scope: The rule monitors the tag value, use with the `tag_key_scope` options. only applies to rules created based on managed rules.
@@ -980,7 +908,7 @@ class AggregateConfigRule(pulumi.CustomResource):
     @pulumi.getter(name="configRuleId")
     def config_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+        (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
         """
         return pulumi.get(self, "config_rule_id")
 
@@ -991,6 +919,7 @@ class AggregateConfigRule(pulumi.CustomResource):
         The trigger type of the rule. Valid values:
         - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
         - `ScheduledNotification`: The rule is periodically triggered.
+
         > **NOTE:** Separate multiple trigger types with commas (,).
         """
         return pulumi.get(self, "config_rule_trigger_types")
@@ -1015,7 +944,7 @@ class AggregateConfigRule(pulumi.CustomResource):
     @pulumi.getter(name="excludeTagsScopes")
     def exclude_tags_scopes(self) -> pulumi.Output[Optional[Sequence['outputs.AggregateConfigRuleExcludeTagsScope']]]:
         """
-        The rule monitors excluded tags, only applies to rules created based on managed rules. See `exclude_tags_scope` below for details.
+        Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `exclude_tags_scope` below for details.
         """
         return pulumi.get(self, "exclude_tags_scopes")
 
@@ -1023,7 +952,7 @@ class AggregateConfigRule(pulumi.CustomResource):
     @pulumi.getter(name="inputParameters")
     def input_parameters(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        The settings map of the input parameters for the rule.
+        The input parameter names and values required by the selected rule template.
         """
         return pulumi.get(self, "input_parameters")
 
@@ -1055,7 +984,7 @@ class AggregateConfigRule(pulumi.CustomResource):
     @pulumi.getter(name="resourceTypesScopes")
     def resource_types_scopes(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         """
         return pulumi.get(self, "resource_types_scopes")
 
@@ -1079,7 +1008,7 @@ class AggregateConfigRule(pulumi.CustomResource):
     @pulumi.getter(name="sourceOwner")
     def source_owner(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         """
         return pulumi.get(self, "source_owner")
 

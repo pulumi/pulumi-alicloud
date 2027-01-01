@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetChildInstanceRouteEntryToAttachmentsResult {
     /**
-     * @return A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+     * @return A list of Child Instance Route Entry To Attachment Entries.
      * 
      */
     private List<GetChildInstanceRouteEntryToAttachmentsAttachment> attachments;
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private @Nullable String cenId;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String childInstanceRouteTableId;
@@ -35,39 +35,39 @@ public final class GetChildInstanceRouteEntryToAttachmentsResult {
      */
     private String id;
     /**
-     * @return Limit search to a list of specific IDs.The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
+     * @return (List) Limit search to a list of specific IDs.The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return ServiceType
+     * @return (String) ServiceType
      * 
      */
     private @Nullable String serviceType;
     /**
-     * @return TransitRouterAttachmentId
+     * @return (String) TransitRouterAttachmentId
      * 
      */
     private String transitRouterAttachmentId;
 
     private GetChildInstanceRouteEntryToAttachmentsResult() {}
     /**
-     * @return A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+     * @return A list of Child Instance Route Entry To Attachment Entries.
      * 
      */
     public List<GetChildInstanceRouteEntryToAttachmentsAttachment> attachments() {
         return this.attachments;
     }
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public Optional<String> cenId() {
         return Optional.ofNullable(this.cenId);
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String childInstanceRouteTableId() {
@@ -81,7 +81,7 @@ public final class GetChildInstanceRouteEntryToAttachmentsResult {
         return this.id;
     }
     /**
-     * @return Limit search to a list of specific IDs.The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
+     * @return (List) Limit search to a list of specific IDs.The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
      * 
      */
     public List<String> ids() {
@@ -91,14 +91,14 @@ public final class GetChildInstanceRouteEntryToAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ServiceType
+     * @return (String) ServiceType
      * 
      */
     public Optional<String> serviceType() {
         return Optional.ofNullable(this.serviceType);
     }
     /**
-     * @return TransitRouterAttachmentId
+     * @return (String) TransitRouterAttachmentId
      * 
      */
     public String transitRouterAttachmentId() {

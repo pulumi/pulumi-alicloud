@@ -28,19 +28,20 @@ import * as utilities from "../utilities";
  * });
  * const defaultGetSwitches = _default.then(_default => alicloud.vpc.getSwitches({
  *     vpcId: _default.ids?.[0],
- *     zoneId: "cn-hangzhou-i",
+ *     zoneId: "cn-hangzhou-j",
  * }));
- * const defaultGetSecurityGroups = _default.then(_default => alicloud.ecs.getSecurityGroups({
- *     vpcId: _default.ids?.[0],
- *     nameRegex: "default-NODELETING",
- * }));
+ * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
+ *     securityGroupName: name,
+ *     vpcId: _default.then(_default => _default.ids?.[0]),
+ * });
  * const defaultCustom = new alicloud.rds.Custom("default", {
- *     zoneId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.zoneId),
+ *     zoneId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.vswitches?.[0]?.zoneId),
  *     instanceChargeType: "PostPaid",
  *     vswitchId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.ids?.[0]),
  *     amount: 1,
- *     securityGroupIds: [defaultGetSecurityGroups.then(defaultGetSecurityGroups => defaultGetSecurityGroups.ids?.[0])],
+ *     securityGroupIds: [defaultSecurityGroup.id],
  *     systemDisk: {
+ *         category: "cloud_essd",
  *         size: "40",
  *     },
  *     force: true,
@@ -48,9 +49,9 @@ import * as utilities from "../utilities";
  *     spotStrategy: "NoSpot",
  * });
  * const defaultCustomDisk = new alicloud.rds.CustomDisk("default", {
- *     zoneId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.zoneId),
+ *     zoneId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.vswitches?.[0]?.zoneId),
  *     size: 40,
- *     diskCategory: "cloud_ssd",
+ *     diskCategory: "cloud_essd",
  *     autoPay: true,
  *     diskName: "ran_disk_attach",
  * });
@@ -120,7 +121,7 @@ export class CustomDiskAttachment extends pulumi.CustomResource {
      */
     declare public readonly deleteWithInstance: pulumi.Output<boolean>;
     /**
-     * The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+     * The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      */
     declare public readonly diskId: pulumi.Output<string>;
     /**
@@ -128,13 +129,17 @@ export class CustomDiskAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
+     * (String, Available since v2.8.0) The zone ID of the disk.
+     */
+    declare public /*out*/ readonly zoneId: pulumi.Output<string>;
 
     /**
      * Create a CustomDiskAttachment resource with the given unique name, arguments, and options.
@@ -154,6 +159,7 @@ export class CustomDiskAttachment extends pulumi.CustomResource {
             resourceInputs["instanceId"] = state?.instanceId;
             resourceInputs["regionId"] = state?.regionId;
             resourceInputs["status"] = state?.status;
+            resourceInputs["zoneId"] = state?.zoneId;
         } else {
             const args = argsOrState as CustomDiskAttachmentArgs | undefined;
             if (args?.diskId === undefined && !opts.urn) {
@@ -167,6 +173,7 @@ export class CustomDiskAttachment extends pulumi.CustomResource {
             resourceInputs["instanceId"] = args?.instanceId;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
+            resourceInputs["zoneId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(CustomDiskAttachment.__pulumiType, name, resourceInputs, opts);
@@ -188,7 +195,7 @@ export interface CustomDiskAttachmentState {
      */
     deleteWithInstance?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+     * The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      */
     diskId?: pulumi.Input<string | undefined>;
     /**
@@ -196,13 +203,17 @@ export interface CustomDiskAttachmentState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v2.8.0) The zone ID of the disk.
+     */
+    zoneId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -220,7 +231,7 @@ export interface CustomDiskAttachmentArgs {
      */
     deleteWithInstance?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+     * The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      */
     diskId: pulumi.Input<string>;
     /**

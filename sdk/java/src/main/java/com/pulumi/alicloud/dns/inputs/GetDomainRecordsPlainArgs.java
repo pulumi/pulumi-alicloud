@@ -17,65 +17,137 @@ public final class GetDomainRecordsPlainArgs extends com.pulumi.resources.Invoke
 
     public static final GetDomainRecordsPlainArgs Empty = new GetDomainRecordsPlainArgs();
 
+    /**
+     * The domain name associated with the records.
+     * 
+     */
     @Import(name="domainName", required=true)
     private String domainName;
 
+    /**
+     * @return The domain name associated with the records.
+     * 
+     */
     public String domainName() {
         return this.domainName;
     }
 
+    /**
+     * A regex string to filter results by host record.
+     * 
+     */
     @Import(name="hostRecordRegex")
     private @Nullable String hostRecordRegex;
 
+    /**
+     * @return A regex string to filter results by host record.
+     * 
+     */
     public Optional<String> hostRecordRegex() {
         return Optional.ofNullable(this.hostRecordRegex);
     }
 
+    /**
+     * A list of record IDs.
+     * 
+     */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
+    /**
+     * @return A list of record IDs.
+     * 
+     */
     public Optional<List<String>> ids() {
         return Optional.ofNullable(this.ids);
     }
 
+    /**
+     * Whether the record is locked.
+     * 
+     */
     @Import(name="isLocked")
     private @Nullable Boolean isLocked;
 
+    /**
+     * @return Whether the record is locked.
+     * 
+     */
     public Optional<Boolean> isLocked() {
         return Optional.ofNullable(this.isLocked);
     }
 
+    /**
+     * The ISP line of the record.
+     * 
+     */
     @Import(name="line")
     private @Nullable String line;
 
+    /**
+     * @return The ISP line of the record.
+     * 
+     */
     public Optional<String> line() {
         return Optional.ofNullable(this.line);
     }
 
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     @Import(name="outputFile")
     private @Nullable String outputFile;
 
+    /**
+     * @return File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The status of the record. Valid values: `enable` and `disable`.
+     * 
+     */
     @Import(name="status")
     private @Nullable String status;
 
+    /**
+     * @return The status of the record. Valid values: `enable` and `disable`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+     * 
+     */
     @Import(name="type")
     private @Nullable String type;
 
+    /**
+     * @return The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+     * 
+     */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
 
+    /**
+     * A regex string to filter results by record value.
+     * 
+     */
     @Import(name="valueRegex")
     private @Nullable String valueRegex;
 
+    /**
+     * @return A regex string to filter results by record value.
+     * 
+     */
     public Optional<String> valueRegex() {
         return Optional.ofNullable(this.valueRegex);
     }
@@ -112,50 +184,110 @@ public final class GetDomainRecordsPlainArgs extends com.pulumi.resources.Invoke
             $ = new GetDomainRecordsPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param domainName The domain name associated with the records.
+         * 
+         * @return builder
+         * 
+         */
         public Builder domainName(String domainName) {
             $.domainName = domainName;
             return this;
         }
 
+        /**
+         * @param hostRecordRegex A regex string to filter results by host record.
+         * 
+         * @return builder
+         * 
+         */
         public Builder hostRecordRegex(@Nullable String hostRecordRegex) {
             $.hostRecordRegex = hostRecordRegex;
             return this;
         }
 
+        /**
+         * @param ids A list of record IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(@Nullable List<String> ids) {
             $.ids = ids;
             return this;
         }
 
+        /**
+         * @param ids A list of record IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(String... ids) {
             return ids(List.of(ids));
         }
 
+        /**
+         * @param isLocked Whether the record is locked.
+         * 
+         * @return builder
+         * 
+         */
         public Builder isLocked(@Nullable Boolean isLocked) {
             $.isLocked = isLocked;
             return this;
         }
 
+        /**
+         * @param line The ISP line of the record.
+         * 
+         * @return builder
+         * 
+         */
         public Builder line(@Nullable String line) {
             $.line = line;
             return this;
         }
 
+        /**
+         * @param outputFile File name where to save data source results (after running `pulumi preview`).
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(@Nullable String outputFile) {
             $.outputFile = outputFile;
             return this;
         }
 
+        /**
+         * @param status The status of the record. Valid values: `enable` and `disable`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(@Nullable String status) {
             $.status = status;
             return this;
         }
 
+        /**
+         * @param type The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder type(@Nullable String type) {
             $.type = type;
             return this;
         }
 
+        /**
+         * @param valueRegex A regex string to filter results by record value.
+         * 
+         * @return builder
+         * 
+         */
         public Builder valueRegex(@Nullable String valueRegex) {
             $.valueRegex = valueRegex;
             return this;

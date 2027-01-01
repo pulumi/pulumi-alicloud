@@ -27,9 +27,9 @@ The account ID for some service API operations. You can retrieve this from the '
 
 accountType: Optional[str]
 
-assumeRole: Optional[str]
-
 assumeRoleWithOidc: Optional[str]
+
+assumeRoles: Optional[str]
 
 clientConnectTimeout: Optional[int]
 """

@@ -123,7 +123,7 @@ class _RouterGrantAssociationState:
         :param pulumi.Input[_builtins.str] instance_type: The type of the network instance. Value:
                - `VBR`: the VBR instance.
                - `VPC`: VPC instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if ecr_id is not None:
             pulumi.set(__self__, "ecr_id", ecr_id)
@@ -204,7 +204,7 @@ class _RouterGrantAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -420,7 +420,7 @@ class RouterGrantAssociation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_type: The type of the network instance. Value:
                - `VBR`: the VBR instance.
                - `VPC`: VPC instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -498,7 +498,7 @@ class RouterGrantAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

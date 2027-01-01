@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigGrayConfig {
     /**
-     * @return The percentage of traffic for which the canary release takes effect.
+     * @return (Int) The percentage of traffic for which the canary release takes effect.
      * 
      */
     private Integer grayRate;
     /**
-     * @return The sub-feature of the statistical object.
+     * @return (String) The sub-feature of the statistical object.
      * 
      */
     private String graySubKey;
     /**
-     * @return The type of the canary release object.
+     * @return (String) The type of the canary release object.
      * 
      */
     private String grayTarget;
 
     private GetDefenseRulesRuleConfigGrayConfig() {}
     /**
-     * @return The percentage of traffic for which the canary release takes effect.
+     * @return (Int) The percentage of traffic for which the canary release takes effect.
      * 
      */
     public Integer grayRate() {
         return this.grayRate;
     }
     /**
-     * @return The sub-feature of the statistical object.
+     * @return (String) The sub-feature of the statistical object.
      * 
      */
     public String graySubKey() {
         return this.graySubKey;
     }
     /**
-     * @return The type of the canary release object.
+     * @return (String) The type of the canary release object.
      * 
      */
     public String grayTarget() {

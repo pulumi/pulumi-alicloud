@@ -80,14 +80,60 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * Whitelist the whole account by ARN only, or every account with `*`:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+ * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+ * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+ * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new VpcEndpointService("example", VpcEndpointServiceArgs.builder()
+ *             .serviceDescription("tfexampleuser")
+ *             .connectBandwidth(103)
+ *             .autoAcceptConnection(false)
+ *             .build());
+ * 
+ *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+ *             .serviceId(example.id())
+ *             .userArn("*")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
  * ## Import
  * 
- * Private Link Vpc Endpoint Service User can be imported using the id, which consists of serviceId and user_id, e.g.
+ * Private Link Vpc Endpoint Service User can be imported using the id, which consists of serviceId and user_id, or service_id, userId and user_arn, e.g.
  * 
  * ```sh
  * $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example &lt;service_id&gt;:&lt;user_id&gt;
+ * ```
+ * 
+ * ```sh
+ * $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example &lt;service_id&gt;:&lt;user_id&gt;:&lt;user_arn&gt;
  * ```
  * 
  */
@@ -122,28 +168,32 @@ public class VpcEndpointServiceUser extends com.pulumi.resources.CustomResource 
         return this.serviceId;
     }
     /**
-     * The whitelist in the format of ARN.
+     * The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
      * 
      */
     @Export(name="userArn", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> userArn;
+    private Output<String> userArn;
 
     /**
-     * @return The whitelist in the format of ARN.
+     * @return The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
      * 
      */
-    public Output<Optional<String>> userArn() {
-        return Codegen.optional(this.userArn);
+    public Output<String> userArn() {
+        return this.userArn;
     }
     /**
-     * The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+     * The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+     * 
+     * &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
      * 
      */
     @Export(name="userId", refs={String.class}, tree="[0]")
     private Output<String> userId;
 
     /**
-     * @return The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+     * @return The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+     * 
+     * &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
      * 
      */
     public Output<String> userId() {

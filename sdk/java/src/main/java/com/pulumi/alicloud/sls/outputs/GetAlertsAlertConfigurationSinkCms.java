@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationSinkCms {
     /**
-     * @return Open.
+     * @return (Bool) Open.
      * 
      */
     private Boolean enabled;
 
     private GetAlertsAlertConfigurationSinkCms() {}
     /**
-     * @return Open.
+     * @return (Bool) Open.
      * 
      */
     public Boolean enabled() {

@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.Sddp
     /// <summary>
     /// Provides a Data Security Center Instance resource.
     /// 
-    /// For information about Data Security Center Instance and how to use it, see [What is Instance](https://help.aliyun.com/product/88674.html).
+    /// For information about Data Security Center Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/product/88674.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.136.0+.
+    /// &gt; **NOTE:** Available since v1.136.0.
     /// 
     /// &gt; **NOTE:** The Data Security Center Instance is not support in the international site.
     /// 
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Sddp
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the required RAM authorization is configured.
+        /// (Bool) Whether the required RAM authorization is configured.
         /// </summary>
         [Output("authed")]
         public Output<bool> Authed { get; private set; } = null!;
@@ -71,13 +71,13 @@ namespace Pulumi.AliCloud.Sddp
         public Output<string?> Dataphin { get; private set; } = null!;
 
         /// <summary>
-        /// The dataphin count. Valid values: 1 to 20.
+        /// The dataphin count. Valid values: `1` to `20`.
         /// </summary>
         [Output("dataphinCount")]
         public Output<string?> DataphinCount { get; private set; } = null!;
 
         /// <summary>
-        /// The number of instances.
+        /// (String) The number of instances.
         /// </summary>
         [Output("instanceNum")]
         public Output<string> InstanceNum { get; private set; } = null!;
@@ -89,19 +89,21 @@ namespace Pulumi.AliCloud.Sddp
         public Output<string?> Logistics { get; private set; } = null!;
 
         /// <summary>
-        /// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `ModifyType` is required when you execute a update operation.
+        /// The modify type. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute a update operation.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the authorized MaxCompute (ODPS) assets.
+        /// (Bool) Whether the authorized MaxCompute (ODPS) assets.
         /// </summary>
         [Output("odpsSet")]
         public Output<bool> OdpsSet { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the authorized oss assets.
+        /// (Bool) Whether the authorized oss assets.
         /// </summary>
         [Output("ossBucketSet")]
         public Output<bool> OssBucketSet { get; private set; } = null!;
@@ -125,19 +127,21 @@ namespace Pulumi.AliCloud.Sddp
         public Output<int> Period { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the authorized rds assets.
+        /// (Bool) Whether the authorized rds assets.
         /// </summary>
         [Output("rdsSet")]
         public Output<bool> RdsSet { get; private set; } = null!;
 
         /// <summary>
-        /// The remaining days of the protection period of the assets in the current login account.
+        /// (String) The remaining days of the protection period of the assets in the current login account.
         /// </summary>
         [Output("remainDays")]
         public Output<string> RemainDays { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal period. **NOTE:** The `RenewPeriod` is required under the condition that RenewalStatus is `AutoRenewal`,
+        /// Automatic renewal period. Valid values: `1` to `12`.
+        /// 
+        /// &gt; **NOTE:** The `RenewPeriod` is required under the condition that RenewalStatus is `AutoRenewal`,
         /// </summary>
         [Output("renewPeriod")]
         public Output<int?> RenewPeriod { get; private set; } = null!;
@@ -167,7 +171,7 @@ namespace Pulumi.AliCloud.Sddp
         public Output<string> SddpVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -237,7 +241,7 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? Dataphin { get; set; }
 
         /// <summary>
-        /// The dataphin count. Valid values: 1 to 20.
+        /// The dataphin count. Valid values: `1` to `20`.
         /// </summary>
         [Input("dataphinCount")]
         public Input<string>? DataphinCount { get; set; }
@@ -249,7 +253,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? Logistics { get; set; }
 
         /// <summary>
-        /// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `ModifyType` is required when you execute a update operation.
+        /// The modify type. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute a update operation.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
@@ -273,7 +279,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int> Period { get; set; } = null!;
 
         /// <summary>
-        /// Automatic renewal period. **NOTE:** The `RenewPeriod` is required under the condition that RenewalStatus is `AutoRenewal`,
+        /// Automatic renewal period. Valid values: `1` to `12`.
+        /// 
+        /// &gt; **NOTE:** The `RenewPeriod` is required under the condition that RenewalStatus is `AutoRenewal`,
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
@@ -323,7 +331,7 @@ namespace Pulumi.AliCloud.Sddp
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the required RAM authorization is configured.
+        /// (Bool) Whether the required RAM authorization is configured.
         /// </summary>
         [Input("authed")]
         public Input<bool>? Authed { get; set; }
@@ -335,13 +343,13 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? Dataphin { get; set; }
 
         /// <summary>
-        /// The dataphin count. Valid values: 1 to 20.
+        /// The dataphin count. Valid values: `1` to `20`.
         /// </summary>
         [Input("dataphinCount")]
         public Input<string>? DataphinCount { get; set; }
 
         /// <summary>
-        /// The number of instances.
+        /// (String) The number of instances.
         /// </summary>
         [Input("instanceNum")]
         public Input<string>? InstanceNum { get; set; }
@@ -353,19 +361,21 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? Logistics { get; set; }
 
         /// <summary>
-        /// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `ModifyType` is required when you execute a update operation.
+        /// The modify type. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute a update operation.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// Whether the authorized MaxCompute (ODPS) assets.
+        /// (Bool) Whether the authorized MaxCompute (ODPS) assets.
         /// </summary>
         [Input("odpsSet")]
         public Input<bool>? OdpsSet { get; set; }
 
         /// <summary>
-        /// Whether the authorized oss assets.
+        /// (Bool) Whether the authorized oss assets.
         /// </summary>
         [Input("ossBucketSet")]
         public Input<bool>? OssBucketSet { get; set; }
@@ -389,19 +399,21 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Whether the authorized rds assets.
+        /// (Bool) Whether the authorized rds assets.
         /// </summary>
         [Input("rdsSet")]
         public Input<bool>? RdsSet { get; set; }
 
         /// <summary>
-        /// The remaining days of the protection period of the assets in the current login account.
+        /// (String) The remaining days of the protection period of the assets in the current login account.
         /// </summary>
         [Input("remainDays")]
         public Input<string>? RemainDays { get; set; }
 
         /// <summary>
-        /// Automatic renewal period. **NOTE:** The `RenewPeriod` is required under the condition that RenewalStatus is `AutoRenewal`,
+        /// Automatic renewal period. Valid values: `1` to `12`.
+        /// 
+        /// &gt; **NOTE:** The `RenewPeriod` is required under the condition that RenewalStatus is `AutoRenewal`,
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
@@ -431,7 +443,7 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? SddpVersion { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

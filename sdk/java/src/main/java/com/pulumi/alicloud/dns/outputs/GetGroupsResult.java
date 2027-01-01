@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetGroupsResult {
     /**
-     * @return A list of groups. Each element contains the following attributes:
+     * @return A list of groups.
      * 
      */
     private List<GetGroupsGroup> groups;
@@ -25,13 +25,13 @@ public final class GetGroupsResult {
      */
     private String id;
     /**
-     * @return A list of group IDs.
+     * @return (List) A list of group IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of group names.
+     * @return (List) A list of group names.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetGroupsResult {
 
     private GetGroupsResult() {}
     /**
-     * @return A list of groups. Each element contains the following attributes:
+     * @return A list of groups.
      * 
      */
     public List<GetGroupsGroup> groups() {
@@ -53,7 +53,7 @@ public final class GetGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of group IDs.
+     * @return (List) A list of group IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of group names.
+     * @return (List) A list of group names.
      * 
      */
     public List<String> names() {

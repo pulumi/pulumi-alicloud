@@ -13,7 +13,7 @@ import (
 
 // This data source provides CEN Route Service available to the user.
 //
-// > **NOTE:** Available in v1.102.0+
+// > **NOTE:** Available since v1.102.0+
 //
 // ## Example Usage
 //
@@ -73,24 +73,24 @@ type GetRouteServicesArgs struct {
 
 // A collection of values returned by getRouteServices.
 type GetRouteServicesResult struct {
-	// The region of the network instances that access the cloud services.
+	// (String) The region of the network instances that access the cloud services.
 	AccessRegionId *string `pulumi:"accessRegionId"`
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The domain name or IP address of the cloud service.
+	// (String) The domain name or IP address of the cloud service.
 	Host *string `pulumi:"host"`
-	// The region of the cloud service.
+	// (String) The region of the cloud service.
 	HostRegionId *string `pulumi:"hostRegionId"`
-	// The VPC associated with the cloud service.
+	// (String) The VPC associated with the cloud service.
 	HostVpcId *string `pulumi:"hostVpcId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN Route Service IDs.
+	// (List) A list of CEN Route Service IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of CEN Route Services. Each element contains the following attributes:
+	// A list of CEN Route Services.
 	Services []GetRouteServicesService `pulumi:"services"`
-	// The status of the cloud service.
+	// (String) The status of the cloud service.
 	Status *string `pulumi:"status"`
 }
 
@@ -136,27 +136,27 @@ func (o GetRouteServicesResultOutput) ToGetRouteServicesResultOutputWithContext(
 	return o
 }
 
-// The region of the network instances that access the cloud services.
+// (String) The region of the network instances that access the cloud services.
 func (o GetRouteServicesResultOutput) AccessRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) *string { return v.AccessRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetRouteServicesResultOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The domain name or IP address of the cloud service.
+// (String) The domain name or IP address of the cloud service.
 func (o GetRouteServicesResultOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) *string { return v.Host }).(pulumi.StringPtrOutput)
 }
 
-// The region of the cloud service.
+// (String) The region of the cloud service.
 func (o GetRouteServicesResultOutput) HostRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) *string { return v.HostRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The VPC associated with the cloud service.
+// (String) The VPC associated with the cloud service.
 func (o GetRouteServicesResultOutput) HostVpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) *string { return v.HostVpcId }).(pulumi.StringPtrOutput)
 }
@@ -166,7 +166,7 @@ func (o GetRouteServicesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN Route Service IDs.
+// (List) A list of CEN Route Service IDs.
 func (o GetRouteServicesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -175,12 +175,12 @@ func (o GetRouteServicesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN Route Services. Each element contains the following attributes:
+// A list of CEN Route Services.
 func (o GetRouteServicesResultOutput) Services() GetRouteServicesServiceArrayOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) []GetRouteServicesService { return v.Services }).(GetRouteServicesServiceArrayOutput)
 }
 
-// The status of the cloud service.
+// (String) The status of the cloud service.
 func (o GetRouteServicesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteServicesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

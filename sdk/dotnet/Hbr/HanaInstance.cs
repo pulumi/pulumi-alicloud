@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Hbr
     public partial class HanaInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         /// </summary>
         [Output("alertSetting")]
         public Output<string> AlertSetting { get; private set; } = null!;
@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<ImmutableArray<string>> EcsInstanceIds { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the Hana Instance.
+        /// (String) The id of the Hana Instance.
         /// </summary>
         [Output("hanaInstanceId")]
         public Output<string> HanaInstanceId { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> Sid { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class HanaInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         /// </summary>
         [Input("alertSetting")]
         public Input<string>? AlertSetting { get; set; }
@@ -309,7 +309,7 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class HanaInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        /// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         /// </summary>
         [Input("alertSetting")]
         public Input<string>? AlertSetting { get; set; }
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.Hbr
         }
 
         /// <summary>
-        /// The id of the Hana Instance.
+        /// (String) The id of the Hana Instance.
         /// </summary>
         [Input("hanaInstanceId")]
         public Input<string>? HanaInstanceId { get; set; }
@@ -379,7 +379,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? Sid { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

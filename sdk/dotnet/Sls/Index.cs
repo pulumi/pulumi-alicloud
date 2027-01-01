@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Sls
     public partial class Index : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Field index
+        /// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `Keys` object accepted by the `CreateIndex` API.
         /// </summary>
         [Output("keys")]
         public Output<string?> Keys { get; private set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Sls
     public sealed class IndexArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Field index
+        /// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `Keys` object accepted by the `CreateIndex` API.
         /// </summary>
         [Input("keys")]
         public Input<string>? Keys { get; set; }
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Sls
     public sealed class IndexState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Field index
+        /// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `Keys` object accepted by the `CreateIndex` API.
         /// </summary>
         [Input("keys")]
         public Input<string>? Keys { get; set; }

@@ -15,22 +15,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBasicEndpointsResult {
     /**
-     * @return The ID of the Basic Endpoint Group.
+     * @return (String) The ID of the Basic Endpoint Group.
      * 
      */
     private String endpointGroupId;
     /**
-     * @return The ID of the Basic Endpoint.
+     * @return (String) The ID of the Basic Endpoint.
      * 
      */
     private @Nullable String endpointId;
     /**
-     * @return The type of the Basic Endpoint.
+     * @return (String) The type of the Basic Endpoint.
      * 
      */
     private @Nullable String endpointType;
     /**
-     * @return A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Endpoints.
      * 
      */
     private List<GetBasicEndpointsEndpoint> endpoints;
@@ -43,41 +43,41 @@ public final class GetBasicEndpointsResult {
     private @Nullable String name;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Global Accelerator Basic Endpoint names.
+     * @return (List) A list of Global Accelerator Basic Endpoint names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Basic Endpoint.
+     * @return (String) The status of the Basic Endpoint.
      * 
      */
     private @Nullable String status;
 
     private GetBasicEndpointsResult() {}
     /**
-     * @return The ID of the Basic Endpoint Group.
+     * @return (String) The ID of the Basic Endpoint Group.
      * 
      */
     public String endpointGroupId() {
         return this.endpointGroupId;
     }
     /**
-     * @return The ID of the Basic Endpoint.
+     * @return (String) The ID of the Basic Endpoint.
      * 
      */
     public Optional<String> endpointId() {
         return Optional.ofNullable(this.endpointId);
     }
     /**
-     * @return The type of the Basic Endpoint.
+     * @return (String) The type of the Basic Endpoint.
      * 
      */
     public Optional<String> endpointType() {
         return Optional.ofNullable(this.endpointType);
     }
     /**
-     * @return A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Endpoints.
      * 
      */
     public List<GetBasicEndpointsEndpoint> endpoints() {
@@ -100,7 +100,7 @@ public final class GetBasicEndpointsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Global Accelerator Basic Endpoint names.
+     * @return (List) A list of Global Accelerator Basic Endpoint names.
      * 
      */
     public List<String> names() {
@@ -110,7 +110,7 @@ public final class GetBasicEndpointsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Basic Endpoint.
+     * @return (String) The status of the Basic Endpoint.
      * 
      */
     public Optional<String> status() {

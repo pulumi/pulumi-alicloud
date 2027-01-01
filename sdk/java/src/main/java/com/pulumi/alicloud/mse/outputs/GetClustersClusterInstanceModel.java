@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterInstanceModel {
     /**
-     * @return The health status of the instance.
+     * @return (String) The health status of the instance.
      * 
      */
     private String healthStatus;
     /**
-     * @return (Deprecated from version 1.232.0)
+     * @return (String) The type of the instance node.
      * 
      */
     private String instanceType;
     /**
-     * @return The public IP address.
+     * @return (String) The public IP address.
      * 
      */
     private String internetIp;
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     private String ip;
     /**
-     * @return The name of the pod.
+     * @return (String) The name of the pod.
      * 
      */
     private String podName;
     /**
-     * @return The role.
+     * @return (String) The role.
      * 
      */
     private String role;
     /**
-     * @return The single-thread IP address.
+     * @return (String) The single-thread IP address.
      * 
      */
     private String singleTunnelVip;
     /**
-     * @return (Deprecated from version 1.232.0)
+     * @return (String) The virtual IP address of the instance node.
      * 
      */
     private String vip;
 
     private GetClustersClusterInstanceModel() {}
     /**
-     * @return The health status of the instance.
+     * @return (String) The health status of the instance.
      * 
      */
     public String healthStatus() {
         return this.healthStatus;
     }
     /**
-     * @return (Deprecated from version 1.232.0)
+     * @return (String) The type of the instance node.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The public IP address.
+     * @return (String) The public IP address.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public String ip() {
         return this.ip;
     }
     /**
-     * @return The name of the pod.
+     * @return (String) The name of the pod.
      * 
      */
     public String podName() {
         return this.podName;
     }
     /**
-     * @return The role.
+     * @return (String) The role.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The single-thread IP address.
+     * @return (String) The single-thread IP address.
      * 
      */
     public String singleTunnelVip() {
         return this.singleTunnelVip;
     }
     /**
-     * @return (Deprecated from version 1.232.0)
+     * @return (String) The virtual IP address of the instance node.
      * 
      */
     public String vip() {

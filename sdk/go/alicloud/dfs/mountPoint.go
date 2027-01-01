@@ -111,17 +111,17 @@ type MountPoint struct {
 	AccessGroupId pulumi.StringOutput `pulumi:"accessGroupId"`
 	// The mount point alias prefix, which specifies the mount point alias prefix.
 	AliasPrefix pulumi.StringPtrOutput `pulumi:"aliasPrefix"`
-	// The creation time of the Mount point resource.
+	// (String) The creation time of the Mount point resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the Mount point.  No more than 32 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Unique file system identifier, used to retrieve specified file system resources.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
-	// The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+	// (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
 	MountPointId pulumi.StringOutput `pulumi:"mountPointId"`
 	// The network type of the Mount point.  Only VPC (VPC) is supported.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
-	// (Available since v1.242.0) The region ID of the Mount Point.
+	// (String, Available since v1.242.0) The region ID of the Mount Point.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Mount point status. Value: Inactive: Disable mount points Active: Activate the mount point.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -180,17 +180,17 @@ type mountPointState struct {
 	AccessGroupId *string `pulumi:"accessGroupId"`
 	// The mount point alias prefix, which specifies the mount point alias prefix.
 	AliasPrefix *string `pulumi:"aliasPrefix"`
-	// The creation time of the Mount point resource.
+	// (String) The creation time of the Mount point resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the Mount point.  No more than 32 characters in length.
 	Description *string `pulumi:"description"`
 	// Unique file system identifier, used to retrieve specified file system resources.
 	FileSystemId *string `pulumi:"fileSystemId"`
-	// The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+	// (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
 	MountPointId *string `pulumi:"mountPointId"`
 	// The network type of the Mount point.  Only VPC (VPC) is supported.
 	NetworkType *string `pulumi:"networkType"`
-	// (Available since v1.242.0) The region ID of the Mount Point.
+	// (String, Available since v1.242.0) The region ID of the Mount Point.
 	RegionId *string `pulumi:"regionId"`
 	// Mount point status. Value: Inactive: Disable mount points Active: Activate the mount point.
 	Status *string `pulumi:"status"`
@@ -205,17 +205,17 @@ type MountPointState struct {
 	AccessGroupId pulumi.StringPtrInput
 	// The mount point alias prefix, which specifies the mount point alias prefix.
 	AliasPrefix pulumi.StringPtrInput
-	// The creation time of the Mount point resource.
+	// (String) The creation time of the Mount point resource.
 	CreateTime pulumi.StringPtrInput
 	// The description of the Mount point.  No more than 32 characters in length.
 	Description pulumi.StringPtrInput
 	// Unique file system identifier, used to retrieve specified file system resources.
 	FileSystemId pulumi.StringPtrInput
-	// The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+	// (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
 	MountPointId pulumi.StringPtrInput
 	// The network type of the Mount point.  Only VPC (VPC) is supported.
 	NetworkType pulumi.StringPtrInput
-	// (Available since v1.242.0) The region ID of the Mount Point.
+	// (String, Available since v1.242.0) The region ID of the Mount Point.
 	RegionId pulumi.StringPtrInput
 	// Mount point status. Value: Inactive: Disable mount points Active: Activate the mount point.
 	Status pulumi.StringPtrInput
@@ -371,7 +371,7 @@ func (o MountPointOutput) AliasPrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringPtrOutput { return v.AliasPrefix }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the Mount point resource.
+// (String) The creation time of the Mount point resource.
 func (o MountPointOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -386,7 +386,7 @@ func (o MountPointOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+// (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
 func (o MountPointOutput) MountPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.MountPointId }).(pulumi.StringOutput)
 }
@@ -396,7 +396,7 @@ func (o MountPointOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The region ID of the Mount Point.
+// (String, Available since v1.242.0) The region ID of the Mount Point.
 func (o MountPointOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

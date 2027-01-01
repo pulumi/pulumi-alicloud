@@ -32,14 +32,14 @@ public final class DefenseRuleConfigWafBaseConfigRuleDetailArgs extends com.pulu
     }
 
     /**
-     * The protection rule ID.
+     * (Int) The protection rule ID.
      * 
      */
     @Import(name="ruleId")
     private @Nullable Output<String> ruleId;
 
     /**
-     * @return The protection rule ID.
+     * @return (Int) The protection rule ID.
      * 
      */
     public Optional<Output<String>> ruleId() {
@@ -109,7 +109,7 @@ public final class DefenseRuleConfigWafBaseConfigRuleDetailArgs extends com.pulu
         }
 
         /**
-         * @param ruleId The protection rule ID.
+         * @param ruleId (Int) The protection rule ID.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class DefenseRuleConfigWafBaseConfigRuleDetailArgs extends com.pulu
         }
 
         /**
-         * @param ruleId The protection rule ID.
+         * @param ruleId (Int) The protection rule ID.
          * 
          * @return builder
          * 

@@ -14,52 +14,55 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetBandwidthPackagesPackageResult
     {
         /// <summary>
-        /// The bandwidth in Mbps of the CEN bandwidth package.
+        /// (Int) The bandwidth in Mbps of the CEN bandwidth package.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The billing method, including `POSTPAY` and `PREPAY`.
+        /// (String) The billing method, including `POSTPAY` and `PREPAY`.
         /// </summary>
         public readonly string BandwidthPackageChargeType;
         /// <summary>
-        /// Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+        /// (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// The ID of the bandwidth package.
+        /// (String) The ID of the bandwidth package.
         /// </summary>
         public readonly string CenBandwidthPackageId;
         /// <summary>
-        /// The name of the bandwidth package.
+        /// (String) The name of the bandwidth package.
         /// </summary>
         public readonly string CenBandwidthPackageName;
         /// <summary>
-        /// The list of CEN instances that are associated with the bandwidth package.
+        /// (List) The list of CEN instances that are associated with the bandwidth package.
         /// </summary>
         public readonly ImmutableArray<string> CenIds;
         /// <summary>
-        /// Description of the CEN Bandwidth Package.
+        /// (String) Description of the CEN Bandwidth Package.
         /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// (String) The expiration time of the CEN Bandwidth Package.
+        /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// Region ID of the interconnected regions.
+        /// (String) Region ID of the interconnected regions.
         /// </summary>
         public readonly string GeographicRegionAId;
         /// <summary>
-        /// Region ID of the interconnected regions.
+        /// (String) Region ID of the interconnected regions.
         /// </summary>
         public readonly string GeographicRegionBId;
         /// <summary>
-        /// The area ID of the cross-area connection.
+        /// (String) The area ID of the cross-area connection.
         /// </summary>
         public readonly string GeographicSpanId;
         /// <summary>
-        /// Indicates whether renewal data is involved.
+        /// (String) Indicates whether renewal data is involved.
         /// </summary>
         public readonly string HasReservationData;
         /// <summary>
-        /// ID of the CEN Bandwidth Package.
+        /// (String) ID of the CEN Bandwidth Package.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -67,35 +70,35 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Indicates whether the bandwidth package is a cross-border bandwidth package.
+        /// (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
         /// </summary>
         public readonly bool IsCrossBorder;
         /// <summary>
-        /// Name of the CEN Bandwidth Package.
+        /// (String) Name of the CEN Bandwidth Package.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The billing method of the bandwidth package.
+        /// (String) The billing method of the bandwidth package.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The expiration time of the temporary upgrade.
+        /// (String) The expiration time of the temporary upgrade.
         /// </summary>
         public readonly string ReservationActiveTime;
         /// <summary>
-        /// The restored bandwidth after the temporary upgrade.
+        /// (String) The restored bandwidth after the temporary upgrade.
         /// </summary>
         public readonly string ReservationBandwidth;
         /// <summary>
-        /// The billing method after the configuration change.
+        /// (String) The billing method after the configuration change.
         /// </summary>
         public readonly string ReservationInternetChargeType;
         /// <summary>
-        /// The type of the configuration change.
+        /// (String) The type of the configuration change.
         /// </summary>
         public readonly string ReservationOrderType;
         /// <summary>
-        /// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+        /// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
         /// </summary>
         public readonly string Status;
 

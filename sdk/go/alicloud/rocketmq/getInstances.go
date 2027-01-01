@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.52.0+
+// > **NOTE:** Available since v1.52.0.
 //
 // ## Example Usage
 //
@@ -88,17 +88,17 @@ type GetInstancesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance IDs.
+	// (List) A list of instance IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of instances. Each element contains the following attributes:
+	// A list of instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of instance names.
+	// (List) A list of instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+	// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 	Status *int `pulumi:"status"`
-	// A map of tags assigned to the Ons instance.
+	// (Map) A map of tags assigned to the Ons instance.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -151,12 +151,12 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance IDs.
+// (List) A list of instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of instances. Each element contains the following attributes:
+// A list of instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -165,7 +165,7 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of instance names.
+// (List) A list of instance names.
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -174,12 +174,12 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 func (o GetInstancesResultOutput) Status() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *int { return v.Status }).(pulumi.IntPtrOutput)
 }
 
-// A map of tags assigned to the Ons instance.
+// (Map) A map of tags assigned to the Ons instance.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

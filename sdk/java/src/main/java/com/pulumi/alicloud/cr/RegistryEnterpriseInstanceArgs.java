@@ -185,7 +185,8 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
 
     /**
      * Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      * 
      */
     @Import(name="paymentType", required=true)
@@ -193,7 +194,8 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
 
     /**
      * @return Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      * 
      */
     public Output<String> paymentType() {
@@ -224,18 +226,22 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Automatic renewal cycle, in months.
+     * Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      * 
      * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     * 
+     * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      * 
      */
     @Import(name="renewPeriod")
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal cycle, in months.
+     * @return Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      * 
      * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     * 
+     * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      * 
      */
     public Optional<Output<Integer>> renewPeriod() {
@@ -243,9 +249,9 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -254,9 +260,9 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
     private @Nullable Output<String> renewalStatus;
 
     /**
-     * @return Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * @return Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -598,7 +604,8 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
 
         /**
          * @param paymentType Payment type, value:
-         * - Subscription: Prepaid.
+         * - `Subscription`: Prepaid.
+         * - `PayAsYouGo`
          * 
          * @return builder
          * 
@@ -610,7 +617,8 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
 
         /**
          * @param paymentType Payment type, value:
-         * - Subscription: Prepaid.
+         * - `Subscription`: Prepaid.
+         * - `PayAsYouGo`
          * 
          * @return builder
          * 
@@ -649,9 +657,11 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param renewPeriod Automatic renewal cycle, in months.
+         * @param renewPeriod Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
          * 
          * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+         * 
+         * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
          * 
          * @return builder
          * 
@@ -662,9 +672,11 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param renewPeriod Automatic renewal cycle, in months.
+         * @param renewPeriod Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
          * 
          * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+         * 
+         * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
          * 
          * @return builder
          * 
@@ -674,9 +686,9 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * @param renewalStatus Automatic renewal status, updated in place via SetRenewal. Valid values:
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * Default ManualRenewal.
          * 
@@ -689,9 +701,9 @@ public final class RegistryEnterpriseInstanceArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * @param renewalStatus Automatic renewal status, updated in place via SetRenewal. Valid values:
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * Default ManualRenewal.
          * 

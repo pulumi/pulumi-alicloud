@@ -116,7 +116,7 @@ func GetKubernetesAddons(ctx *pulumi.Context, args *GetKubernetesAddonsArgs, opt
 type GetKubernetesAddonsArgs struct {
 	// The id of kubernetes cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure <cluster_ud>:<addon_name>.
+	// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `<cluster_ud>:<addon_name>`.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter results by addon name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -126,13 +126,13 @@ type GetKubernetesAddonsArgs struct {
 type GetKubernetesAddonsResult struct {
 	// A list of addons.
 	Addons []GetKubernetesAddonsAddon `pulumi:"addons"`
-	// The id of kubernetes cluster.
+	// (String) The id of kubernetes cluster.
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of addon names.
+	// (List) A list of addon names.
 	Names []string `pulumi:"names"`
 }
 
@@ -145,7 +145,7 @@ func GetKubernetesAddonsOutput(ctx *pulumi.Context, args GetKubernetesAddonsOutp
 type GetKubernetesAddonsOutputArgs struct {
 	// The id of kubernetes cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure <cluster_ud>:<addon_name>.
+	// A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `<cluster_ud>:<addon_name>`.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter results by addon name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -175,7 +175,7 @@ func (o GetKubernetesAddonsResultOutput) Addons() GetKubernetesAddonsAddonArrayO
 	return o.ApplyT(func(v GetKubernetesAddonsResult) []GetKubernetesAddonsAddon { return v.Addons }).(GetKubernetesAddonsAddonArrayOutput)
 }
 
-// The id of kubernetes cluster.
+// (String) The id of kubernetes cluster.
 func (o GetKubernetesAddonsResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesAddonsResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -193,7 +193,7 @@ func (o GetKubernetesAddonsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKubernetesAddonsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of addon names.
+// (List) A list of addon names.
 func (o GetKubernetesAddonsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetKubernetesAddonsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

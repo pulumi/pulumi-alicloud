@@ -46,14 +46,14 @@ public final class AccessConfigurationProvisioningState extends com.pulumi.resou
     }
 
     /**
-     * The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * The status of the resource. Valid values: `Provisioned`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * @return The status of the resource. Valid values: `Provisioned`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -161,7 +161,7 @@ public final class AccessConfigurationProvisioningState extends com.pulumi.resou
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+         * @param status The status of the resource. Valid values: `Provisioned`.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class AccessConfigurationProvisioningState extends com.pulumi.resou
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+         * @param status The status of the resource. Valid values: `Provisioned`.
          * 
          * @return builder
          * 

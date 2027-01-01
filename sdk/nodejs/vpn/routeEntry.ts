@@ -175,11 +175,11 @@ export class RouteEntry extends pulumi.CustomResource {
      */
     declare public readonly routeDest: pulumi.Output<string>;
     /**
-     * (Available since v1.161.0) The type of the vpn route entry.
+     * (String, Available since v1.161.0) The type of the vpn route entry.
      */
     declare public /*out*/ readonly routeEntryType: pulumi.Output<string>;
     /**
-     * (Available since v1.161.0) The status of the vpn route entry.
+     * (String, Available since v1.161.0) The status of the vpn route entry.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -258,11 +258,11 @@ export interface RouteEntryState {
      */
     routeDest?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.161.0) The type of the vpn route entry.
+     * (String, Available since v1.161.0) The type of the vpn route entry.
      */
     routeEntryType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.161.0) The status of the vpn route entry.
+     * (String, Available since v1.161.0) The status of the vpn route entry.
      */
     status?: pulumi.Input<string | undefined>;
     /**

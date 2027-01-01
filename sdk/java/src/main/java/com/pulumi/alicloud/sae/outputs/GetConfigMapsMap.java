@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetConfigMapsMap {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String configMapId;
     /**
-     * @return The Creation Time of the ConfigMap.
+     * @return (String) The Creation Time of the ConfigMap.
      * 
      */
     private String createTime;
     /**
-     * @return ConfigMap instance data. The value&#39;s format is a `json` string
+     * @return (String) ConfigMap instance data. The value&#39;s format is a `json` string
      * 
      */
     private String data;
     /**
-     * @return The Description of Config Map.
+     * @return (String) The Description of Config Map.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Config Map.
+     * @return (String) The ID of the Config Map.
      * 
      */
     private String id;
     /**
-     * @return ConfigMap instance name.
+     * @return (String) ConfigMap instance name.
      * 
      */
     private String name;
     /**
-     * @return The NamespaceId of Config Maps.
+     * @return The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
      * 
      */
     private String namespaceId;
 
     private GetConfigMapsMap() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String configMapId() {
         return this.configMapId;
     }
     /**
-     * @return The Creation Time of the ConfigMap.
+     * @return (String) The Creation Time of the ConfigMap.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return ConfigMap instance data. The value&#39;s format is a `json` string
+     * @return (String) ConfigMap instance data. The value&#39;s format is a `json` string
      * 
      */
     public String data() {
         return this.data;
     }
     /**
-     * @return The Description of Config Map.
+     * @return (String) The Description of Config Map.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Config Map.
+     * @return (String) The ID of the Config Map.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ConfigMap instance name.
+     * @return (String) ConfigMap instance name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The NamespaceId of Config Maps.
+     * @return The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
      * 
      */
     public String namespaceId() {

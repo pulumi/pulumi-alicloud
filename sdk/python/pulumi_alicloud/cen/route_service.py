@@ -141,7 +141,7 @@ class _RouteServiceState:
         :param pulumi.Input[_builtins.str] host_vpc_id: The VPC associated with the cloud service.
                
                > **NOTE:** The values of `host_region_id` and `access_region_id` must be consistent.
-        :param pulumi.Input[_builtins.str] status: The status of the cloud service.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the cloud service.
         """
         if access_region_id is not None:
             pulumi.set(__self__, "access_region_id", access_region_id)
@@ -236,7 +236,7 @@ class _RouteServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the cloud service.
+        (String) The status of the cloud service.
         """
         return pulumi.get(self, "status")
 
@@ -450,7 +450,7 @@ class RouteService(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] host_vpc_id: The VPC associated with the cloud service.
                
                > **NOTE:** The values of `host_region_id` and `access_region_id` must be consistent.
-        :param pulumi.Input[_builtins.str] status: The status of the cloud service.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the cloud service.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -539,7 +539,7 @@ class RouteService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the cloud service.
+        (String) The status of the cloud service.
         """
         return pulumi.get(self, "status")
 

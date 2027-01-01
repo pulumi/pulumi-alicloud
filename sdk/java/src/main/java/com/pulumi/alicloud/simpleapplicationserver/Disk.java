@@ -94,28 +94,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:simpleapplicationserver/disk:Disk")
 public class Disk extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Export(name="diskName", refs={String.class}, tree="[0]")
     private Output<String> diskName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Output<String> diskName() {
@@ -150,14 +150,14 @@ public class Disk extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {

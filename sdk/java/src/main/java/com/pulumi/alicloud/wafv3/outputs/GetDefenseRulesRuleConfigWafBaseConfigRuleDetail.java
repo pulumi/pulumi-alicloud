@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigWafBaseConfigRuleDetail {
     /**
-     * @return Web core protection rule action.
+     * @return (String) Web core protection rule action.
      * 
      */
     private String ruleAction;
     /**
-     * @return The protection rule ID.
+     * @return (String) The ID of the core Web protection rule.
      * 
      */
     private String ruleId;
     /**
-     * @return Protection rule status.
+     * @return (Int) The status of Web core protection rules.
      * 
      */
     private Integer ruleStatus;
 
     private GetDefenseRulesRuleConfigWafBaseConfigRuleDetail() {}
     /**
-     * @return Web core protection rule action.
+     * @return (String) Web core protection rule action.
      * 
      */
     public String ruleAction() {
         return this.ruleAction;
     }
     /**
-     * @return The protection rule ID.
+     * @return (String) The ID of the core Web protection rule.
      * 
      */
     public String ruleId() {
         return this.ruleId;
     }
     /**
-     * @return Protection rule status.
+     * @return (Int) The status of Web core protection rules.
      * 
      */
     public Integer ruleStatus() {

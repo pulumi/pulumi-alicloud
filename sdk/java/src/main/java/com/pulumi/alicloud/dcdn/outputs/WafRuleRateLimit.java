@@ -29,17 +29,17 @@ public final class WafRuleRateLimit {
      */
     private @Nullable String subKey;
     /**
-     * @return The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+     * @return The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
      * 
      */
     private @Nullable String target;
     /**
-     * @return The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+     * @return The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
      * 
      */
     private @Nullable Integer threshold;
     /**
-     * @return The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+     * @return The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
      * 
      */
     private @Nullable Integer ttl;
@@ -67,21 +67,21 @@ public final class WafRuleRateLimit {
         return Optional.ofNullable(this.subKey);
     }
     /**
-     * @return The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+     * @return The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
      * 
      */
     public Optional<String> target() {
         return Optional.ofNullable(this.target);
     }
     /**
-     * @return The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+     * @return The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
      * 
      */
     public Optional<Integer> threshold() {
         return Optional.ofNullable(this.threshold);
     }
     /**
-     * @return The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+     * @return The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
      * 
      */
     public Optional<Integer> ttl() {

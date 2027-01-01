@@ -98,7 +98,7 @@ export class ScanRule extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time
+     * (Int) Creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -126,11 +126,11 @@ export class ScanRule extends pulumi.CustomResource {
      */
     declare public readonly ruleName: pulumi.Output<string>;
     /**
-     * Rule ID
+     * (String) Rule ID
      */
     declare public /*out*/ readonly scanRuleId: pulumi.Output<string>;
     /**
-     * Scan scope
+     * Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      */
     declare public readonly scanScope: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export class ScanRule extends pulumi.CustomResource {
      */
     declare public readonly scanType: pulumi.Output<string>;
     /**
-     * Trigger type
+     * Trigger type. Valid values: `MANUAL`, `AUTO`.
      */
     declare public readonly triggerType: pulumi.Output<string>;
 
@@ -210,7 +210,7 @@ export class ScanRule extends pulumi.CustomResource {
  */
 export interface ScanRuleState {
     /**
-     * Creation time
+     * (Int) Creation time
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -238,11 +238,11 @@ export interface ScanRuleState {
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
-     * Rule ID
+     * (String) Rule ID
      */
     scanRuleId?: pulumi.Input<string | undefined>;
     /**
-     * Scan scope
+     * Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      */
     scanScope?: pulumi.Input<string | undefined>;
     /**
@@ -254,7 +254,7 @@ export interface ScanRuleState {
      */
     scanType?: pulumi.Input<string | undefined>;
     /**
-     * Trigger type
+     * Trigger type. Valid values: `MANUAL`, `AUTO`.
      */
     triggerType?: pulumi.Input<string | undefined>;
 }
@@ -288,7 +288,7 @@ export interface ScanRuleArgs {
      */
     ruleName: pulumi.Input<string>;
     /**
-     * Scan scope
+     * Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      */
     scanScope: pulumi.Input<string>;
     /**
@@ -300,7 +300,7 @@ export interface ScanRuleArgs {
      */
     scanType: pulumi.Input<string>;
     /**
-     * Trigger type
+     * Trigger type. Valid values: `MANUAL`, `AUTO`.
      */
     triggerType: pulumi.Input<string>;
 }

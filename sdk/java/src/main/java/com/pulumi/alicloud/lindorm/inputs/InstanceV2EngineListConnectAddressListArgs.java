@@ -16,14 +16,14 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
     public static final InstanceV2EngineListConnectAddressListArgs Empty = new InstanceV2EngineListConnectAddressListArgs();
 
     /**
-     * Connect Address
+     * (String) Connect Address
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return Connect Address
+     * @return (String) Connect Address
      * 
      */
     public Optional<Output<String>> address() {
@@ -31,14 +31,14 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
     }
 
     /**
-     * Connect Port
+     * (String) Connect Port
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Connect Port
+     * @return (String) Connect Port
      * 
      */
     public Optional<Output<String>> port() {
@@ -46,14 +46,14 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
     }
 
     /**
-     * Connect Type:
+     * (String) Connect Type:
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Connect Type:
+     * @return (String) Connect Type:
      * 
      */
     public Optional<Output<String>> type() {
@@ -87,7 +87,7 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
         }
 
         /**
-         * @param address Connect Address
+         * @param address (String) Connect Address
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
         }
 
         /**
-         * @param address Connect Address
+         * @param address (String) Connect Address
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
         }
 
         /**
-         * @param port Connect Port
+         * @param port (String) Connect Port
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
         }
 
         /**
-         * @param port Connect Port
+         * @param port (String) Connect Port
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
         }
 
         /**
-         * @param type Connect Type:
+         * @param type (String) Connect Type:
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class InstanceV2EngineListConnectAddressListArgs extends com.pulumi
         }
 
         /**
-         * @param type Connect Type:
+         * @param type (String) Connect Type:
          * 
          * @return builder
          * 

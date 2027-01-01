@@ -114,6 +114,9 @@ namespace Pulumi.AliCloud.Dcdn
             set => _ids = value;
         }
 
+        /// <summary>
+        /// A regex string to filter results by the name of the Waf Policy.
+        /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
@@ -124,7 +127,7 @@ namespace Pulumi.AliCloud.Dcdn
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the proteuleIds":"Thection policy","R range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"WafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
+        /// The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the protection policy","RuleIds":"The range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"WafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
         /// </summary>
         [Input("queryArgs")]
         public string? QueryArgs { get; set; }
@@ -155,6 +158,9 @@ namespace Pulumi.AliCloud.Dcdn
             set => _ids = value;
         }
 
+        /// <summary>
+        /// A regex string to filter results by the name of the Waf Policy.
+        /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 
@@ -165,7 +171,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the proteuleIds":"Thection policy","R range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"WafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
+        /// The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the protection policy","RuleIds":"The range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"WafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
         /// </summary>
         [Input("queryArgs")]
         public Input<string>? QueryArgs { get; set; }
@@ -190,17 +196,23 @@ namespace Pulumi.AliCloud.Dcdn
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of Waf Policy IDs.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Waf Policy names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Dcdn Waf Policies. Each element contains the following attributes:
+        /// A list of Dcdn Waf Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafPoliciesPolicyResult> Policies;
         public readonly string? QueryArgs;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
 

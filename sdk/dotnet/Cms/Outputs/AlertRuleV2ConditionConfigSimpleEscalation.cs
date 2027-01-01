@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfigSimpleEscalation
     {
         /// <summary>
-        /// Trigger Condition List See `Escalations` below.
+        /// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `Escalations` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigSimpleEscalationEscalation> Escalations;
         /// <summary>
-        /// Metric name
+        /// Metric name.
         /// </summary>
         public readonly string? MetricName;
         /// <summary>
-        /// Collection period (s)
+        /// Collection period in seconds.
         /// </summary>
         public readonly int? Period;
 

@@ -12,194 +12,194 @@ import java.util.Objects;
 @CustomType
 public final class GetDdosCooInstancesInstance {
     /**
-     * @return The instance&#39;s elastic defend bandwidth.
+     * @return (Int) The instance&#39;s elastic defend bandwidth.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The instance&#39;s base defend bandwidth.
+     * @return (Int) The instance&#39;s base defend bandwidth.
      * 
      */
     private Integer baseBandwidth;
     /**
-     * @return The creation time of the instance.
+     * @return (Int) The creation time of the instance.
      * 
      */
     private Integer createTime;
     /**
-     * @return The debt status of the instance.
+     * @return (Int) The debt status of the instance.
      * 
      */
     private Integer debtStatus;
     /**
-     * @return The instance&#39;s count of domain retransmission config.
+     * @return (Int) The instance&#39;s count of domain retransmission config.
      * 
      */
     private Integer domainCount;
     /**
-     * @return The edition of the instance.
+     * @return (Int) The edition of the instance.
      * 
      */
     private Integer edition;
     /**
-     * @return The enabled of the instance.
+     * @return (Int) The enabled of the instance.
      * 
      */
     private Integer enabled;
     /**
-     * @return The expiry time of the instance.
+     * @return (Int) The expiry time of the instance.
      * 
      */
     private Integer expireTime;
     /**
-     * @return The instance&#39;s id.
+     * @return (String) The instance&#39;s id.
      * 
      */
     private String id;
     /**
-     * @return The ip mode of the instance.
+     * @return (String) The ip mode of the instance.
      * 
      */
     private String ipMode;
     /**
-     * @return The ip version of the instance.
+     * @return (String) The ip version of the instance.
      * 
      */
     private String ipVersion;
     /**
-     * @return The instance&#39;s remark.
+     * @return (String) The instance&#39;s remark.
      * 
      */
     private String name;
     /**
-     * @return The instance&#39;s count of port retransmission config.
+     * @return (Int) The instance&#39;s count of port retransmission config.
      * 
      */
     private Integer portCount;
     /**
-     * @return The remark of the instance.
+     * @return (String) The remark of the instance.
      * 
      */
     private String remark;
     /**
-     * @return The instance&#39;s business bandwidth.
+     * @return (Int) The instance&#39;s business bandwidth.
      * 
      */
     private Integer serviceBandwidth;
     /**
-     * @return The status of the instance.
+     * @return (Int) The status of the instance.
      * 
      */
     private Integer status;
 
     private GetDdosCooInstancesInstance() {}
     /**
-     * @return The instance&#39;s elastic defend bandwidth.
+     * @return (Int) The instance&#39;s elastic defend bandwidth.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The instance&#39;s base defend bandwidth.
+     * @return (Int) The instance&#39;s base defend bandwidth.
      * 
      */
     public Integer baseBandwidth() {
         return this.baseBandwidth;
     }
     /**
-     * @return The creation time of the instance.
+     * @return (Int) The creation time of the instance.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The debt status of the instance.
+     * @return (Int) The debt status of the instance.
      * 
      */
     public Integer debtStatus() {
         return this.debtStatus;
     }
     /**
-     * @return The instance&#39;s count of domain retransmission config.
+     * @return (Int) The instance&#39;s count of domain retransmission config.
      * 
      */
     public Integer domainCount() {
         return this.domainCount;
     }
     /**
-     * @return The edition of the instance.
+     * @return (Int) The edition of the instance.
      * 
      */
     public Integer edition() {
         return this.edition;
     }
     /**
-     * @return The enabled of the instance.
+     * @return (Int) The enabled of the instance.
      * 
      */
     public Integer enabled() {
         return this.enabled;
     }
     /**
-     * @return The expiry time of the instance.
+     * @return (Int) The expiry time of the instance.
      * 
      */
     public Integer expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The instance&#39;s id.
+     * @return (String) The instance&#39;s id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ip mode of the instance.
+     * @return (String) The ip mode of the instance.
      * 
      */
     public String ipMode() {
         return this.ipMode;
     }
     /**
-     * @return The ip version of the instance.
+     * @return (String) The ip version of the instance.
      * 
      */
     public String ipVersion() {
         return this.ipVersion;
     }
     /**
-     * @return The instance&#39;s remark.
+     * @return (String) The instance&#39;s remark.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The instance&#39;s count of port retransmission config.
+     * @return (Int) The instance&#39;s count of port retransmission config.
      * 
      */
     public Integer portCount() {
         return this.portCount;
     }
     /**
-     * @return The remark of the instance.
+     * @return (String) The remark of the instance.
      * 
      */
     public String remark() {
         return this.remark;
     }
     /**
-     * @return The instance&#39;s business bandwidth.
+     * @return (Int) The instance&#39;s business bandwidth.
      * 
      */
     public Integer serviceBandwidth() {
         return this.serviceBandwidth;
     }
     /**
-     * @return The status of the instance.
+     * @return (Int) The status of the instance.
      * 
      */
     public Integer status() {

@@ -63,14 +63,14 @@ public final class GetIpamIpamPoolAllocationsArgs extends com.pulumi.resources.I
     }
 
     /**
-     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="ipamPoolAllocationName")
     private @Nullable Output<String> ipamPoolAllocationName;
 
     /**
-     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> ipamPoolAllocationName() {
@@ -226,7 +226,7 @@ public final class GetIpamIpamPoolAllocationsArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param ipamPoolAllocationName The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * @param ipamPoolAllocationName The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class GetIpamIpamPoolAllocationsArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param ipamPoolAllocationName The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * @param ipamPoolAllocationName The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 

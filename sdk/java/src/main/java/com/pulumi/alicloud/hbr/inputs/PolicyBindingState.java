@@ -34,14 +34,14 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -64,14 +64,14 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Cross-account type, supported
+     * Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      * 
      */
     @Import(name="crossAccountType")
     private @Nullable Output<String> crossAccountType;
 
     /**
-     * @return Cross-account type, supported
+     * @return Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      * 
      */
     public Optional<Output<String>> crossAccountType() {
@@ -94,14 +94,14 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The data source ID.
+     * The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      * 
      */
     @Import(name="dataSourceId")
     private @Nullable Output<String> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      * 
      */
     public Optional<Output<String>> dataSourceId() {
@@ -128,14 +128,14 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.log&#34;]`.
      * 
      */
     @Import(name="exclude")
     private @Nullable Output<String> exclude;
 
     /**
-     * @return This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * @return This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.log&#34;]`.
      * 
      */
     public Optional<Output<String>> exclude() {
@@ -143,14 +143,14 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.txt&#34;]`.
      * 
      */
     @Import(name="include")
     private @Nullable Output<String> include;
 
     /**
-     * @return This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * @return This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.txt&#34;]`.
      * 
      */
     public Optional<Output<String>> include() {
@@ -188,14 +188,14 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `[&#34;/&#34;]`.
      * 
      */
     @Import(name="source")
     private @Nullable Output<String> source;
 
     /**
-     * @return When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * @return The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `[&#34;/&#34;]`.
      * 
      */
     public Optional<Output<String>> source() {
@@ -210,6 +210,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      * 
      */
     @Import(name="sourceType")
@@ -223,6 +224,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -303,7 +305,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -314,7 +316,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -345,7 +347,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param crossAccountType Cross-account type, supported
+         * @param crossAccountType Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
          * 
          * @return builder
          * 
@@ -356,7 +358,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param crossAccountType Cross-account type, supported
+         * @param crossAccountType Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
          * 
          * @return builder
          * 
@@ -387,7 +389,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
          * 
          * @return builder
          * 
@@ -398,7 +400,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
          * 
          * @return builder
          * 
@@ -433,7 +435,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param exclude This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+         * @param exclude This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.log&#34;]`.
          * 
          * @return builder
          * 
@@ -444,7 +446,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param exclude This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+         * @param exclude This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.log&#34;]`.
          * 
          * @return builder
          * 
@@ -454,7 +456,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param include This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+         * @param include This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.txt&#34;]`.
          * 
          * @return builder
          * 
@@ -465,7 +467,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param include This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+         * @param include This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.txt&#34;]`.
          * 
          * @return builder
          * 
@@ -517,7 +519,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param source When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+         * @param source The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `[&#34;/&#34;]`.
          * 
          * @return builder
          * 
@@ -528,7 +530,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param source When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+         * @param source The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `[&#34;/&#34;]`.
          * 
          * @return builder
          * 
@@ -545,6 +547,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
          * - `ECS_FILE`: indicates that the ECS file is backed up.
          * - `File`: indicates a local File backup.
          * - `OTS`: indicates the Tablestore backup.
+         * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
          * 
          * @return builder
          * 
@@ -562,6 +565,7 @@ public final class PolicyBindingState extends com.pulumi.resources.ResourceArgs 
          * - `ECS_FILE`: indicates that the ECS file is backed up.
          * - `File`: indicates a local File backup.
          * - `OTS`: indicates the Tablestore backup.
+         * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
          * 
          * @return builder
          * 

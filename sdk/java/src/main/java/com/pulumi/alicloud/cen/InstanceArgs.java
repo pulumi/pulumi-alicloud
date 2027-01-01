@@ -47,7 +47,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.98.0. New field &#39;cen_instance_name&#39; instead.
      * 
@@ -57,7 +57,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.98.0. New field &#39;cen_instance_name&#39; instead.
      * 
@@ -68,14 +68,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      * 
      */
     @Import(name="protectionLevel")
     private @Nullable Output<String> protectionLevel;
 
     /**
-     * @return The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * @return The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      * 
      */
     public Optional<Output<String>> protectionLevel() {
@@ -188,7 +188,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protectionLevel The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+         * @param protectionLevel The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protectionLevel The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+         * @param protectionLevel The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
          * 
          * @return builder
          * 

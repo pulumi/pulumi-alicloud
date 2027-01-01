@@ -32,12 +32,15 @@ class AggregatorArgs:
         :param pulumi.Input[_builtins.str] aggregator_name: The name of the account group.
         :param pulumi.Input[_builtins.str] description: The description of the account group.
         :param pulumi.Input[Sequence[pulumi.Input['AggregatorAggregatorAccountArgs']]] aggregator_accounts: The member accounts of the account group. See `aggregator_accounts` below.
+               
                > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         :param pulumi.Input[_builtins.str] aggregator_type: The type of the account group. Default value: `CUSTOM`. Valid values:
                - `RD`: Global account group.
                - `FOLDER`: Folder account group.
                - `CUSTOM`: Custom account group.
-        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+               
+               > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
         """
         pulumi.set(__self__, "aggregator_name", aggregator_name)
         pulumi.set(__self__, "description", description)
@@ -77,6 +80,7 @@ class AggregatorArgs:
     def aggregator_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregatorAggregatorAccountArgs']]]]:
         """
         The member accounts of the account group. See `aggregator_accounts` below.
+
         > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         """
         return pulumi.get(self, "aggregator_accounts")
@@ -104,7 +108,9 @@ class AggregatorArgs:
     @pulumi.getter(name="folderId")
     def folder_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+
+        > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
         """
         return pulumi.get(self, "folder_id")
 
@@ -127,16 +133,19 @@ class _AggregatorState:
         Input properties used for looking up and filtering Aggregator resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['AggregatorAggregatorAccountArgs']]] aggregator_accounts: The member accounts of the account group. See `aggregator_accounts` below.
+               
                > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         :param pulumi.Input[_builtins.str] aggregator_name: The name of the account group.
         :param pulumi.Input[_builtins.str] aggregator_type: The type of the account group. Default value: `CUSTOM`. Valid values:
                - `RD`: Global account group.
                - `FOLDER`: Folder account group.
                - `CUSTOM`: Custom account group.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.262.0) The timestamp when the account group was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.262.0) The timestamp when the account group was created.
         :param pulumi.Input[_builtins.str] description: The description of the account group.
-        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
-        :param pulumi.Input[_builtins.str] status: The status of the account group.
+        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+               
+               > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the account group.
         """
         if aggregator_accounts is not None:
             pulumi.set(__self__, "aggregator_accounts", aggregator_accounts)
@@ -158,6 +167,7 @@ class _AggregatorState:
     def aggregator_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregatorAggregatorAccountArgs']]]]:
         """
         The member accounts of the account group. See `aggregator_accounts` below.
+
         > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         """
         return pulumi.get(self, "aggregator_accounts")
@@ -197,7 +207,7 @@ class _AggregatorState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.262.0) The timestamp when the account group was created.
+        (Int, Available since v1.262.0) The timestamp when the account group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -221,7 +231,9 @@ class _AggregatorState:
     @pulumi.getter(name="folderId")
     def folder_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+
+        > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
         """
         return pulumi.get(self, "folder_id")
 
@@ -233,7 +245,7 @@ class _AggregatorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the account group.
+        (String) The status of the account group.
         """
         return pulumi.get(self, "status")
 
@@ -300,6 +312,7 @@ class Aggregator(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AggregatorAggregatorAccountArgs', 'AggregatorAggregatorAccountArgsDict', 'outputs.AggregatorAggregatorAccount']]]] aggregator_accounts: The member accounts of the account group. See `aggregator_accounts` below.
+               
                > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         :param pulumi.Input[_builtins.str] aggregator_name: The name of the account group.
         :param pulumi.Input[_builtins.str] aggregator_type: The type of the account group. Default value: `CUSTOM`. Valid values:
@@ -307,7 +320,9 @@ class Aggregator(pulumi.CustomResource):
                - `FOLDER`: Folder account group.
                - `CUSTOM`: Custom account group.
         :param pulumi.Input[_builtins.str] description: The description of the account group.
-        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+               
+               > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
         """
         ...
     @overload
@@ -423,16 +438,19 @@ class Aggregator(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AggregatorAggregatorAccountArgs', 'AggregatorAggregatorAccountArgsDict', 'outputs.AggregatorAggregatorAccount']]]] aggregator_accounts: The member accounts of the account group. See `aggregator_accounts` below.
+               
                > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         :param pulumi.Input[_builtins.str] aggregator_name: The name of the account group.
         :param pulumi.Input[_builtins.str] aggregator_type: The type of the account group. Default value: `CUSTOM`. Valid values:
                - `RD`: Global account group.
                - `FOLDER`: Folder account group.
                - `CUSTOM`: Custom account group.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.262.0) The timestamp when the account group was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.262.0) The timestamp when the account group was created.
         :param pulumi.Input[_builtins.str] description: The description of the account group.
-        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
-        :param pulumi.Input[_builtins.str] status: The status of the account group.
+        :param pulumi.Input[_builtins.str] folder_id: The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+               
+               > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the account group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -472,6 +490,7 @@ class Aggregator(pulumi.CustomResource):
     def aggregator_accounts(self) -> pulumi.Output[Sequence['outputs.AggregatorAggregatorAccount']]:
         """
         The member accounts of the account group. See `aggregator_accounts` below.
+
         > **NOTE:** If `aggregator_type` is set to `CUSTOM`, `aggregator_accounts` is required.
         """
         return pulumi.get(self, "aggregator_accounts")
@@ -499,7 +518,7 @@ class Aggregator(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.262.0) The timestamp when the account group was created.
+        (Int, Available since v1.262.0) The timestamp when the account group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -515,7 +534,9 @@ class Aggregator(pulumi.CustomResource):
     @pulumi.getter(name="folderId")
     def folder_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
+        The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+
+        > **NOTE:** If `aggregator_type` is set to `FOLDER`, `folder_id` is required.
         """
         return pulumi.get(self, "folder_id")
 
@@ -523,7 +544,7 @@ class Aggregator(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the account group.
+        (String) The status of the account group.
         """
         return pulumi.get(self, "status")
 

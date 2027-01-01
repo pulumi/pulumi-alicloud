@@ -144,7 +144,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly active: pulumi.Output<boolean>;
     /**
-     * Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      */
     declare public readonly creditSpecification: pulumi.Output<string | undefined>;
     /**
@@ -160,7 +160,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly dedicatedHostClusterId: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
@@ -168,7 +168,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly enable: pulumi.Output<boolean | undefined>;
     /**
-     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      */
     declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
     /**
@@ -176,7 +176,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly hostName: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      */
     declare public readonly httpEndpoint: pulumi.Output<string | undefined>;
     /**
@@ -188,7 +188,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly imageName: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      */
     declare public readonly imageOptionsLoginAsNonRoot: pulumi.Output<boolean | undefined>;
     /**
@@ -202,7 +202,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly instanceIds: pulumi.Output<string[] | undefined>;
     /**
-     * Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+     * Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      */
     declare public readonly instanceName: pulumi.Output<string | undefined>;
     /**
@@ -210,19 +210,19 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly instancePatternInfos: pulumi.Output<outputs.ess.ScalingConfigurationInstancePatternInfo[] | undefined>;
     /**
-     * Resource type of an ECS instance.
+     * Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      */
     declare public readonly instanceType: pulumi.Output<string | undefined>;
     /**
-     * specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      */
     declare public readonly instanceTypeOverrides: pulumi.Output<outputs.ess.ScalingConfigurationInstanceTypeOverride[] | undefined>;
     /**
-     * Resource types of an ECS instance.
+     * Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      */
     declare public readonly instanceTypes: pulumi.Output<string[] | undefined>;
     /**
-     * Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      */
     declare public readonly internetChargeType: pulumi.Output<string>;
     /**
@@ -240,7 +240,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly ioOptimized: pulumi.Output<string | undefined>;
     /**
-     * Whether to use outdated instance type. Default to false.
+     * Whether to use outdated instance type. Default to `false`.
      */
     declare public readonly isOutdated: pulumi.Output<boolean | undefined>;
     /**
@@ -256,11 +256,11 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      */
     declare public readonly networkInterfaces: pulumi.Output<outputs.ess.ScalingConfigurationNetworkInterface[] | undefined>;
     /**
-     * Indicates whether to overwrite the existing data. Default to false.
+     * Indicates whether to overwrite the existing data. Default to `false`.
      */
     declare public readonly override: pulumi.Output<boolean | undefined>;
     /**
@@ -268,7 +268,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      */
     declare public readonly passwordInherit: pulumi.Output<boolean | undefined>;
     /**
@@ -276,11 +276,11 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      */
     declare public readonly resourcePoolOptionsPrivatePoolIds: pulumi.Output<string[] | undefined>;
     /**
-     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      */
     declare public readonly resourcePoolOptionsPrivatePoolTags: pulumi.Output<outputs.ess.ScalingConfigurationResourcePoolOptionsPrivatePoolTag[] | undefined>;
     /**
@@ -318,7 +318,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly scalingGroupId: pulumi.Output<string>;
     /**
-     * Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      */
     declare public readonly securityEnhancementStrategy: pulumi.Output<string | undefined>;
     /**
@@ -330,7 +330,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly securityGroupIds: pulumi.Output<string[] | undefined>;
     /**
-     * The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      */
     declare public readonly spotDuration: pulumi.Output<number | undefined>;
     /**
@@ -342,7 +342,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly spotStrategy: pulumi.Output<string | undefined>;
     /**
-     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      */
     declare public readonly substitute: pulumi.Output<string>;
     /**
@@ -350,7 +350,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly systemDiskAutoSnapshotPolicyId: pulumi.Output<string | undefined>;
     /**
-     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      */
     declare public readonly systemDiskCategory: pulumi.Output<string | undefined>;
     /**
@@ -358,7 +358,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly systemDiskDescription: pulumi.Output<string | undefined>;
     /**
-     * The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      */
     declare public readonly systemDiskEncryptAlgorithm: pulumi.Output<string | undefined>;
     /**
@@ -370,7 +370,7 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly systemDiskKmsKeyId: pulumi.Output<string | undefined>;
     /**
-     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      */
     declare public readonly systemDiskName: pulumi.Output<string | undefined>;
     /**
@@ -382,19 +382,23 @@ export class ScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly systemDiskProvisionedIops: pulumi.Output<number | undefined>;
     /**
-     * Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      */
     declare public readonly systemDiskSize: pulumi.Output<number | undefined>;
     /**
      * A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
      * - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+     *
+     * > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    declare public readonly tags: pulumi.Output<{[key: string]: string}>;
     /**
      * User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+     *
+     * > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
      */
-    declare public readonly userData: pulumi.Output<string | undefined>;
+    declare public readonly userData: pulumi.Output<string>;
 
     /**
      * Create a ScalingConfiguration resource with the given unique name, arguments, and options.
@@ -545,7 +549,7 @@ export interface ScalingConfigurationState {
      */
     active?: pulumi.Input<boolean | undefined>;
     /**
-     * Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      */
     creditSpecification?: pulumi.Input<string | undefined>;
     /**
@@ -561,7 +565,7 @@ export interface ScalingConfigurationState {
      */
     dedicatedHostClusterId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -569,7 +573,7 @@ export interface ScalingConfigurationState {
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**
-     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -577,7 +581,7 @@ export interface ScalingConfigurationState {
      */
     hostName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      */
     httpEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -589,7 +593,7 @@ export interface ScalingConfigurationState {
      */
     imageName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      */
     imageOptionsLoginAsNonRoot?: pulumi.Input<boolean | undefined>;
     /**
@@ -603,7 +607,7 @@ export interface ScalingConfigurationState {
      */
     instanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+     * Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
@@ -611,19 +615,19 @@ export interface ScalingConfigurationState {
      */
     instancePatternInfos?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationInstancePatternInfo>[] | undefined>;
     /**
-     * Resource type of an ECS instance.
+     * Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      */
     instanceTypeOverrides?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationInstanceTypeOverride>[] | undefined>;
     /**
-     * Resource types of an ECS instance.
+     * Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      */
     instanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -641,7 +645,7 @@ export interface ScalingConfigurationState {
      */
     ioOptimized?: pulumi.Input<string | undefined>;
     /**
-     * Whether to use outdated instance type. Default to false.
+     * Whether to use outdated instance type. Default to `false`.
      */
     isOutdated?: pulumi.Input<boolean | undefined>;
     /**
@@ -657,11 +661,11 @@ export interface ScalingConfigurationState {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      */
     networkInterfaces?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationNetworkInterface>[] | undefined>;
     /**
-     * Indicates whether to overwrite the existing data. Default to false.
+     * Indicates whether to overwrite the existing data. Default to `false`.
      */
     override?: pulumi.Input<boolean | undefined>;
     /**
@@ -669,7 +673,7 @@ export interface ScalingConfigurationState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      */
     passwordInherit?: pulumi.Input<boolean | undefined>;
     /**
@@ -677,11 +681,11 @@ export interface ScalingConfigurationState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      */
     resourcePoolOptionsPrivatePoolIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      */
     resourcePoolOptionsPrivatePoolTags?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationResourcePoolOptionsPrivatePoolTag>[] | undefined>;
     /**
@@ -719,7 +723,7 @@ export interface ScalingConfigurationState {
      */
     scalingGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      */
     securityEnhancementStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -731,7 +735,7 @@ export interface ScalingConfigurationState {
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      */
     spotDuration?: pulumi.Input<number | undefined>;
     /**
@@ -743,7 +747,7 @@ export interface ScalingConfigurationState {
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      */
     substitute?: pulumi.Input<string | undefined>;
     /**
@@ -751,7 +755,7 @@ export interface ScalingConfigurationState {
      */
     systemDiskAutoSnapshotPolicyId?: pulumi.Input<string | undefined>;
     /**
-     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      */
     systemDiskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -759,7 +763,7 @@ export interface ScalingConfigurationState {
      */
     systemDiskDescription?: pulumi.Input<string | undefined>;
     /**
-     * The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      */
     systemDiskEncryptAlgorithm?: pulumi.Input<string | undefined>;
     /**
@@ -771,7 +775,7 @@ export interface ScalingConfigurationState {
      */
     systemDiskKmsKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      */
     systemDiskName?: pulumi.Input<string | undefined>;
     /**
@@ -783,17 +787,21 @@ export interface ScalingConfigurationState {
      */
     systemDiskProvisionedIops?: pulumi.Input<number | undefined>;
     /**
-     * Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      */
     systemDiskSize?: pulumi.Input<number | undefined>;
     /**
      * A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
      * - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+     *
+     * > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+     *
+     * > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
      */
     userData?: pulumi.Input<string | undefined>;
 }
@@ -807,7 +815,7 @@ export interface ScalingConfigurationArgs {
      */
     active?: pulumi.Input<boolean | undefined>;
     /**
-     * Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      */
     creditSpecification?: pulumi.Input<string | undefined>;
     /**
@@ -823,7 +831,7 @@ export interface ScalingConfigurationArgs {
      */
     dedicatedHostClusterId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -831,7 +839,7 @@ export interface ScalingConfigurationArgs {
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**
-     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -839,7 +847,7 @@ export interface ScalingConfigurationArgs {
      */
     hostName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      */
     httpEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -851,7 +859,7 @@ export interface ScalingConfigurationArgs {
      */
     imageName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      */
     imageOptionsLoginAsNonRoot?: pulumi.Input<boolean | undefined>;
     /**
@@ -865,7 +873,7 @@ export interface ScalingConfigurationArgs {
      */
     instanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+     * Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
@@ -873,19 +881,19 @@ export interface ScalingConfigurationArgs {
      */
     instancePatternInfos?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationInstancePatternInfo>[] | undefined>;
     /**
-     * Resource type of an ECS instance.
+     * Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      */
     instanceTypeOverrides?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationInstanceTypeOverride>[] | undefined>;
     /**
-     * Resource types of an ECS instance.
+     * Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      */
     instanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -903,7 +911,7 @@ export interface ScalingConfigurationArgs {
      */
     ioOptimized?: pulumi.Input<string | undefined>;
     /**
-     * Whether to use outdated instance type. Default to false.
+     * Whether to use outdated instance type. Default to `false`.
      */
     isOutdated?: pulumi.Input<boolean | undefined>;
     /**
@@ -919,11 +927,11 @@ export interface ScalingConfigurationArgs {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      */
     networkInterfaces?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationNetworkInterface>[] | undefined>;
     /**
-     * Indicates whether to overwrite the existing data. Default to false.
+     * Indicates whether to overwrite the existing data. Default to `false`.
      */
     override?: pulumi.Input<boolean | undefined>;
     /**
@@ -931,7 +939,7 @@ export interface ScalingConfigurationArgs {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      */
     passwordInherit?: pulumi.Input<boolean | undefined>;
     /**
@@ -939,11 +947,11 @@ export interface ScalingConfigurationArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      */
     resourcePoolOptionsPrivatePoolIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      */
     resourcePoolOptionsPrivatePoolTags?: pulumi.Input<pulumi.Input<inputs.ess.ScalingConfigurationResourcePoolOptionsPrivatePoolTag>[] | undefined>;
     /**
@@ -981,7 +989,7 @@ export interface ScalingConfigurationArgs {
      */
     scalingGroupId: pulumi.Input<string>;
     /**
-     * Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      */
     securityEnhancementStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -993,7 +1001,7 @@ export interface ScalingConfigurationArgs {
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      */
     spotDuration?: pulumi.Input<number | undefined>;
     /**
@@ -1005,7 +1013,7 @@ export interface ScalingConfigurationArgs {
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      */
     substitute?: pulumi.Input<string | undefined>;
     /**
@@ -1013,7 +1021,7 @@ export interface ScalingConfigurationArgs {
      */
     systemDiskAutoSnapshotPolicyId?: pulumi.Input<string | undefined>;
     /**
-     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      */
     systemDiskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -1021,7 +1029,7 @@ export interface ScalingConfigurationArgs {
      */
     systemDiskDescription?: pulumi.Input<string | undefined>;
     /**
-     * The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      */
     systemDiskEncryptAlgorithm?: pulumi.Input<string | undefined>;
     /**
@@ -1033,7 +1041,7 @@ export interface ScalingConfigurationArgs {
      */
     systemDiskKmsKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      */
     systemDiskName?: pulumi.Input<string | undefined>;
     /**
@@ -1045,17 +1053,21 @@ export interface ScalingConfigurationArgs {
      */
     systemDiskProvisionedIops?: pulumi.Input<number | undefined>;
     /**
-     * Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      */
     systemDiskSize?: pulumi.Input<number | undefined>;
     /**
      * A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
      * - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+     *
+     * > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+     *
+     * > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
      */
     userData?: pulumi.Input<string | undefined>;
 }

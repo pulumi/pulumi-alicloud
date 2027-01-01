@@ -22,22 +22,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     public static final ReadOnlyInstanceArgs Empty = new ReadOnlyInstanceArgs();
 
     /**
-     * The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-     * - cert
-     * - perfer
-     * - verify-ca
-     * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+     * The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
-     * @return The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-     * - cert
-     * - perfer
-     * - verify-ca
-     * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+     * @return The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     public Optional<Output<String>> acl() {
@@ -45,14 +37,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+     * Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<Boolean> autoRenew;
 
     /**
-     * @return Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+     * @return Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> autoRenew() {
@@ -60,14 +52,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+     * Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+     * @return Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
      * 
      */
     public Optional<Output<Integer>> autoRenewPeriod() {
@@ -76,8 +68,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `sslEnabled  = 1`. Value range:
-     * - aliyun: a cloud certificate
-     * - custom: a custom certificate
      * 
      */
     @Import(name="caType")
@@ -85,8 +75,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `sslEnabled  = 1`. Value range:
-     * - aliyun: a cloud certificate
-     * - custom: a custom certificate
      * 
      */
     public Optional<Output<String>> caType() {
@@ -181,7 +169,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The name of the IP address whitelist. Default value: Default.
+     * The name of the IP address whitelist. Default value: `Default`.
      * 
      * &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      * 
@@ -190,7 +178,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> dbInstanceIpArrayName;
 
     /**
-     * @return The name of the IP address whitelist. Default value: Default.
+     * @return The name of the IP address whitelist. Default value: `Default`.
      * 
      * &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      * 
@@ -201,12 +189,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The storage type of the instance. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * - general_essd: general essd.
      * 
      */
     @Import(name="dbInstanceStorageType")
@@ -214,12 +196,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The storage type of the instance. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * - general_essd: general essd.
      * 
      */
     public Optional<Output<String>> dbInstanceStorageType() {
@@ -247,10 +223,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The instance configuration type. Valid values:
-     * - Up
-     * - Down
-     * - TempUpgrade
-     * - Serverless
+     * - `Up`
+     * - `Down`
+     * - `TempUpgrade`
+     * - `Serverless`
      * 
      */
     @Import(name="direction")
@@ -258,10 +234,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The instance configuration type. Valid values:
-     * - Up
-     * - Down
-     * - TempUpgrade
-     * - Serverless
+     * - `Up`
+     * - `Down`
+     * - `TempUpgrade`
+     * - `Serverless`
      * 
      */
     public Optional<Output<String>> direction() {
@@ -269,18 +245,18 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The method to change.  Default value: Immediate. Valid values:
+     * The method to change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      * 
      */
     @Import(name="effectiveTime")
     private @Nullable Output<String> effectiveTime;
 
     /**
-     * @return The method to change.  Default value: Immediate. Valid values:
+     * @return The method to change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      * 
      */
     public Optional<Output<String>> effectiveTime() {
@@ -303,14 +279,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      * 
      */
     @Import(name="forceRestart")
     private @Nullable Output<Boolean> forceRestart;
 
     /**
-     * @return Set it to true to make some parameter efficient when modifying them. Default to false.
+     * @return Set it to true to make some parameter efficient when modifying them. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> forceRestart() {
@@ -393,20 +369,20 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      * 
      */
     @Import(name="modifyMode")
     private @Nullable Output<String> modifyMode;
 
     /**
-     * @return The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * @return The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      * 
      */
     public Optional<Output<String>> modifyMode() {
@@ -414,14 +390,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
+     * Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `parameters` block that contains a `name` and a `value` field, and multiple blocks can be declared to set multiple parameters. See `parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
      * 
      */
     @Import(name="parameters")
     private @Nullable Output<List<ReadOnlyInstanceParameterArgs>> parameters;
 
     /**
-     * @return Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
+     * @return Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `parameters` block that contains a `name` and a `value` field, and multiple blocks can be declared to set multiple parameters. See `parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
      * 
      */
     public Optional<Output<List<ReadOnlyInstanceParameterArgs>>> parameters() {
@@ -429,14 +405,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -444,24 +420,14 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-     * - cert
-     * - perfer
-     * - verify-ca
-     * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-     * &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+     * The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     @Import(name="replicationAcl")
     private @Nullable Output<String> replicationAcl;
 
     /**
-     * @return The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-     * - cert
-     * - perfer
-     * - verify-ca
-     * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-     * &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+     * @return The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     public Optional<Output<String>> replicationAcl() {
@@ -651,20 +617,20 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+     * The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      * 
      */
     @Import(name="upgradeTime")
     private @Nullable Output<String> upgradeTime;
 
     /**
-     * @return The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+     * @return The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      * 
      */
     public Optional<Output<String>> upgradeTime() {
@@ -687,10 +653,11 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
+     * 
      * &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
      * 
      */
@@ -698,10 +665,11 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> whitelistNetworkType;
 
     /**
-     * @return The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * @return The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
+     * 
      * &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
      * 
      */
@@ -787,11 +755,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param acl The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-         * - cert
-         * - perfer
-         * - verify-ca
-         * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+         * @param acl The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -802,11 +766,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param acl The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-         * - cert
-         * - perfer
-         * - verify-ca
-         * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+         * @param acl The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -816,7 +776,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenew Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+         * @param autoRenew Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
          * 
          * @return builder
          * 
@@ -827,7 +787,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenew Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+         * @param autoRenew Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
          * 
          * @return builder
          * 
@@ -837,7 +797,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenewPeriod Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+         * @param autoRenewPeriod Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
          * 
          * @return builder
          * 
@@ -848,7 +808,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenewPeriod Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+         * @param autoRenewPeriod Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
          * 
          * @return builder
          * 
@@ -859,8 +819,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param caType The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `sslEnabled  = 1`. Value range:
-         * - aliyun: a cloud certificate
-         * - custom: a custom certificate
          * 
          * @return builder
          * 
@@ -872,8 +830,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param caType The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `sslEnabled  = 1`. Value range:
-         * - aliyun: a cloud certificate
-         * - custom: a custom certificate
          * 
          * @return builder
          * 
@@ -1000,7 +956,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbInstanceIpArrayName The name of the IP address whitelist. Default value: Default.
+         * @param dbInstanceIpArrayName The name of the IP address whitelist. Default value: `Default`.
          * 
          * &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
          * 
@@ -1013,7 +969,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbInstanceIpArrayName The name of the IP address whitelist. Default value: Default.
+         * @param dbInstanceIpArrayName The name of the IP address whitelist. Default value: `Default`.
          * 
          * &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
          * 
@@ -1026,12 +982,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param dbInstanceStorageType The storage type of the instance. Valid values:
-         * - local_ssd: specifies to use local SSDs. This value is recommended.
-         * - cloud_ssd: specifies to use standard SSDs.
-         * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-         * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-         * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-         * - general_essd: general essd.
          * 
          * @return builder
          * 
@@ -1043,12 +993,6 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param dbInstanceStorageType The storage type of the instance. Valid values:
-         * - local_ssd: specifies to use local SSDs. This value is recommended.
-         * - cloud_ssd: specifies to use standard SSDs.
-         * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-         * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-         * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-         * - general_essd: general essd.
          * 
          * @return builder
          * 
@@ -1084,10 +1028,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param direction The instance configuration type. Valid values:
-         * - Up
-         * - Down
-         * - TempUpgrade
-         * - Serverless
+         * - `Up`
+         * - `Down`
+         * - `TempUpgrade`
+         * - `Serverless`
          * 
          * @return builder
          * 
@@ -1099,10 +1043,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param direction The instance configuration type. Valid values:
-         * - Up
-         * - Down
-         * - TempUpgrade
-         * - Serverless
+         * - `Up`
+         * - `Down`
+         * - `TempUpgrade`
+         * - `Serverless`
          * 
          * @return builder
          * 
@@ -1112,9 +1056,9 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param effectiveTime The method to change.  Default value: Immediate. Valid values:
+         * @param effectiveTime The method to change.  Default value: `Immediate`. Valid values:
          * - Immediate: The change immediately takes effect.
-         * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+         * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
          * 
          * @return builder
          * 
@@ -1125,9 +1069,9 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param effectiveTime The method to change.  Default value: Immediate. Valid values:
+         * @param effectiveTime The method to change.  Default value: `Immediate`. Valid values:
          * - Immediate: The change immediately takes effect.
-         * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+         * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
          * 
          * @return builder
          * 
@@ -1158,7 +1102,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to false.
+         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to `false`.
          * 
          * @return builder
          * 
@@ -1169,7 +1113,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to false.
+         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to `false`.
          * 
          * @return builder
          * 
@@ -1284,10 +1228,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param modifyMode The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+         * @param modifyMode The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
          * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-         * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-         * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+         * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+         * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
          * 
          * @return builder
          * 
@@ -1298,10 +1242,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param modifyMode The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+         * @param modifyMode The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
          * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-         * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-         * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+         * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+         * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
          * 
          * @return builder
          * 
@@ -1311,7 +1255,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param parameters Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
+         * @param parameters Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `parameters` block that contains a `name` and a `value` field, and multiple blocks can be declared to set multiple parameters. See `parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
          * 
          * @return builder
          * 
@@ -1322,7 +1266,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param parameters Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
+         * @param parameters Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `parameters` block that contains a `name` and a `value` field, and multiple blocks can be declared to set multiple parameters. See `parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
          * 
          * @return builder
          * 
@@ -1332,7 +1276,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param parameters Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
+         * @param parameters Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `parameters` block that contains a `name` and a `value` field, and multiple blocks can be declared to set multiple parameters. See `parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
          * 
          * @return builder
          * 
@@ -1342,7 +1286,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+         * @param period The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -1353,7 +1297,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+         * @param period The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -1363,12 +1307,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param replicationAcl The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-         * - cert
-         * - perfer
-         * - verify-ca
-         * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-         * &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+         * @param replicationAcl The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -1379,12 +1318,7 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param replicationAcl The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values:
-         * - cert
-         * - perfer
-         * - verify-ca
-         * - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-         * &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+         * @param replicationAcl The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `sslEnabled  = 1`. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -1646,10 +1580,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param upgradeTime The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+         * @param upgradeTime The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
          * - Immediate: The minor engine version is immediately updated.
-         * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-         * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+         * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+         * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
          * 
          * @return builder
          * 
@@ -1660,10 +1594,10 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param upgradeTime The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+         * @param upgradeTime The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
          * - Immediate: The minor engine version is immediately updated.
-         * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-         * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+         * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+         * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
          * 
          * @return builder
          * 
@@ -1694,10 +1628,11 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param whitelistNetworkType The network type of the IP address whitelist. Default value: MIX. Valid values:
-         * - Classic: classic network in enhanced whitelist mode
-         * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+         * @param whitelistNetworkType The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+         * - `Classic`: classic network in enhanced whitelist mode
+         * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
          * - MIX: standard whitelist mode
+         * 
          * &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
          * 
          * @return builder
@@ -1709,10 +1644,11 @@ public final class ReadOnlyInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param whitelistNetworkType The network type of the IP address whitelist. Default value: MIX. Valid values:
-         * - Classic: classic network in enhanced whitelist mode
-         * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+         * @param whitelistNetworkType The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+         * - `Classic`: classic network in enhanced whitelist mode
+         * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
          * - MIX: standard whitelist mode
+         * 
          * &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
          * 
          * @return builder

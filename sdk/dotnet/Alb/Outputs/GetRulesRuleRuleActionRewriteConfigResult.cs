@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionRewriteConfigResult
     {
         /// <summary>
-        /// The host name of the destination to which requests are redirected within ALB.
+        /// (String) The host name of the destination to which requests are redirected within ALB.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// The path to which requests are to be redirected within ALB.
+        /// (String) The path to which requests are to be redirected within ALB.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// The query string of the request to be redirected within ALB.
+        /// (String) The query string of the request to be redirected within ALB.
         /// </summary>
         public readonly string Query;
 

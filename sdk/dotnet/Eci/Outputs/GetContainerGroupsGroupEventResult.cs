@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupEventResult
     {
         /// <summary>
-        /// The number of events.
+        /// (Int) The number of events.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// The time when the event started.
+        /// (String) The time when the event started.
         /// </summary>
         public readonly string FirstTimestamp;
         /// <summary>
-        /// The time when the event ended.
+        /// (String) The time when the event ended.
         /// </summary>
         public readonly string LastTimestamp;
         /// <summary>
-        /// The content of the event.
+        /// (String) The content of the event.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// The name of the object to which the event belongs.
+        /// (String) The name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The name of the event.
+        /// (String) The name of the event.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// The type of the event. Valid values: Normal and Warning.
+        /// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
         /// </summary>
         public readonly string Type;
 

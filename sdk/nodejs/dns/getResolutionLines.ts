@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.60.0.
+ * > **NOTE:** Available since v1.60.0+.
  *
  * ## Example Usage
  *
@@ -58,6 +58,9 @@ export interface GetResolutionLinesArgs {
      * A list of line display names.
      */
     lineDisplayNames?: string[];
+    /**
+     * A list of line names.
+     */
     lineNames?: string[];
     /**
      * File name where to save data source results (after running `pulumi preview`).
@@ -80,16 +83,16 @@ export interface GetResolutionLinesResult {
     readonly id: string;
     readonly lang?: string;
     /**
-     * Line code.
+     * (List) A list of lines codes.
      */
     readonly lineCodes: string[];
     /**
-     * A list of line display names.
+     * (List) A list of line display names.
      */
     readonly lineDisplayNames: string[];
     readonly lineNames?: string[];
     /**
-     * A list of cloud resolution line. Each element contains the following attributes:
+     * A list of cloud resolution line.
      */
     readonly lines: outputs.dns.GetResolutionLinesLine[];
     readonly outputFile?: string;
@@ -98,7 +101,7 @@ export interface GetResolutionLinesResult {
 /**
  * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.60.0.
+ * > **NOTE:** Available since v1.60.0+.
  *
  * ## Example Usage
  *
@@ -147,6 +150,9 @@ export interface GetResolutionLinesOutputArgs {
      * A list of line display names.
      */
     lineDisplayNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * A list of line names.
+     */
     lineNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).

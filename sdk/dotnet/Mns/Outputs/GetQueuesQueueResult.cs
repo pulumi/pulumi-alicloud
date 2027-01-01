@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Mns.Outputs
     public sealed class GetQueuesQueueResult
     {
         /// <summary>
-        /// This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
+        /// (Int) This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
         /// </summary>
         public readonly int DelaySeconds;
         /// <summary>
-        /// The id of the queue, The value is set to `Name`.
+        /// (String) The id of the queue, The value is set to `Name`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// This indicates the maximum length, in bytes, of any message body sent to the queue.
+        /// (Int) This indicates the maximum length, in bytes, of any message body sent to the queue.
         /// </summary>
         public readonly int MaximumMessageSize;
         /// <summary>
-        /// Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
+        /// (Int) Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
         /// </summary>
         public readonly int MessageRetentionPeriod;
         /// <summary>
-        /// The name of the queue
+        /// (String) The name of the queue
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
+        /// (Int) Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
         /// </summary>
         public readonly int PollingWaitSeconds;
         /// <summary>
-        /// Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
+        /// (Int) Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
         /// </summary>
         public readonly int VisibilityTimeouts;
 

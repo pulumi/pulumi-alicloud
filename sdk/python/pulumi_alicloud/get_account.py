@@ -53,6 +53,8 @@ def get_account(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAcco
     """
     This data source provides information about the current account.
 
+    > **NOTE:** Available since v1.15.0+.
+
     ## Example Usage
 
     ```python
@@ -72,6 +74,8 @@ def get_account(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAcco
 def get_account_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountResult]:
     """
     This data source provides information about the current account.
+
+    > **NOTE:** Available since v1.15.0+.
 
     ## Example Usage
 

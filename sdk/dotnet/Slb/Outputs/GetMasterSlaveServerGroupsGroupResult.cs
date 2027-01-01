@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetMasterSlaveServerGroupsGroupResult
     {
         /// <summary>
-        /// master slave server group ID.
+        /// (String) master slave server group ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// master slave server group name.
+        /// (String) master slave server group name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// ECS instances associated to the group. Each element contains the following attributes:
+        /// ECS instances associated to the group.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMasterSlaveServerGroupsGroupServerResult> Servers;
 

@@ -45,7 +45,7 @@ class GetShardingAuditFiltersResult:
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The ID of the sharding cluster instance.
+        (String) The ID of the sharding cluster instance.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -53,7 +53,7 @@ class GetShardingAuditFiltersResult:
     @pulumi.getter
     def filters(self) -> Sequence['outputs.GetShardingAuditFiltersFilterResult']:
         """
-        A list of Sharding Audit Filter. Each element contains the following attributes:
+        A list of Sharding Audit Filter.
         """
         return pulumi.get(self, "filters")
 

@@ -125,15 +125,15 @@ import javax.annotation.Nullable;
  *                 .operationStartTime("1681281179000")
  *                 .operationEndTime("1681367579000")
  *                 .resources(defaultInstance.id().applyValue(_id -> """
- *     }{{@code
- *       }&#92;{@code "Type}&#92;{@code ": }&#92;{@code "ResourceIds}&#92;{@code ",
- *       }&#92;{@code "RegionId}&#92;{@code ": }&#92;{@code "cn-hangzhou}&#92;{@code ",
- *       }&#92;{@code "ResourceIds}&#92;{@code ": }{{@code
- *       }&#92;{@code "ALIYUN::ECS::INSTANCE}&#92;{@code ": [
- *         }&#92;{@code "%s}&#92;{@code "
- *         ]
- *       }}{@code  
- *     }}{@code
+ * }{{@code
+ *   }&#92;{@code "Type}&#92;{@code ": }&#92;{@code "ResourceIds}&#92;{@code ",
+ *   }&#92;{@code "RegionId}&#92;{@code ": }&#92;{@code "cn-hangzhou}&#92;{@code ",
+ *   }&#92;{@code "ResourceIds}&#92;{@code ": }{{@code
+ *   }&#92;{@code "ALIYUN::ECS::INSTANCE}&#92;{@code ": [
+ *     }&#92;{@code "%s}&#92;{@code "
+ *     ]
+ *   }}{@code
+ * }}{@code
  * ", _id)))
  *                 .build())
  *             .tags(Map.ofEntries(
@@ -217,14 +217,14 @@ public class NestServiceInstance extends com.pulumi.resources.CustomResource {
         return this.operationMetadata;
     }
     /**
-     * The parameters entered by the deployment service instance.
+     * The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{&#34;RegionId&#34;:&#34;cn-hangzhou&#34;,&#34;ZoneId&#34;:&#34;cn-hangzhou-i&#34;,&#34;VpcId&#34;:&#34;vpc-xxx&#34;,&#34;VSwitchId&#34;:&#34;vsw-xxx&#34;,&#34;SecurityGroupId&#34;:&#34;sg-xxx&#34;,&#34;InstanceType&#34;:&#34;ecs.g6.large&#34;,&#34;SystemDiskSize&#34;:40,&#34;Count&#34;:2}`.
      * 
      */
     @Export(name="parameters", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> parameters;
 
     /**
-     * @return The parameters entered by the deployment service instance.
+     * @return The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{&#34;RegionId&#34;:&#34;cn-hangzhou&#34;,&#34;ZoneId&#34;:&#34;cn-hangzhou-i&#34;,&#34;VpcId&#34;:&#34;vpc-xxx&#34;,&#34;VSwitchId&#34;:&#34;vsw-xxx&#34;,&#34;SecurityGroupId&#34;:&#34;sg-xxx&#34;,&#34;InstanceType&#34;:&#34;ecs.g6.large&#34;,&#34;SystemDiskSize&#34;:40,&#34;Count&#34;:2}`.
      * 
      */
     public Output<Optional<String>> parameters() {
@@ -315,14 +315,14 @@ public class NestServiceInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.specificationName);
     }
     /**
-     * The status of the Service Instance.
+     * (String) The status of the Service Instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Service Instance.
+     * @return (String) The status of the Service Instance.
      * 
      */
     public Output<String> status() {

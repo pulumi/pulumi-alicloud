@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
     public sealed class RocketMQInstanceProductInfoGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// is open auto scaling.
+        /// is open auto scaling. If not specified, the value on the server side is retained.
         /// </summary>
         [Input("autoScaling")]
         public Input<bool>? AutoScaling { get; set; }
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
         public Input<string>? StorageSecretKey { get; set; }
 
         /// <summary>
-        /// is support auto scaling.
+        /// (Bool) is support auto scaling.
         /// </summary>
         [Input("supportAutoScaling")]
         public Input<bool>? SupportAutoScaling { get; set; }

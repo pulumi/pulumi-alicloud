@@ -5,6 +5,8 @@ package com.pulumi.alicloud.eds.inputs;
 
 import com.pulumi.alicloud.eds.inputs.EcdPolicyGroupAuthorizeAccessPolicyRuleArgs;
 import com.pulumi.alicloud.eds.inputs.EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs;
+import com.pulumi.alicloud.eds.inputs.EcdPolicyGroupClientTypeArgs;
+import com.pulumi.alicloud.eds.inputs.EcdPolicyGroupDomainResolveRuleArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
@@ -65,6 +67,21 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
+     * The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+     * 
+     */
+    @Import(name="clientTypes")
+    private @Nullable Output<List<EcdPolicyGroupClientTypeArgs>> clientTypes;
+
+    /**
+     * @return The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+     * 
+     */
+    public Optional<Output<List<EcdPolicyGroupClientTypeArgs>>> clientTypes() {
+        return Optional.ofNullable(this.clientTypes);
+    }
+
+    /**
      * The clipboard policy. Valid values: `off`, `read`, `readwrite`.
      * 
      */
@@ -80,18 +97,82 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The list of domain.
+     * The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+     * 
+     * &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = &#34;off&#34;` and drop the configured form), apply, then configure the other form.
      * 
      */
     @Import(name="domainList")
     private @Nullable Output<String> domainList;
 
     /**
-     * @return The list of domain.
+     * @return The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+     * 
+     * &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = &#34;off&#34;` and drop the configured form), apply, then configure the other form.
      * 
      */
     public Optional<Output<String>> domainList() {
         return Optional.ofNullable(this.domainList);
+    }
+
+    /**
+     * The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+     * 
+     */
+    @Import(name="domainResolveRuleType")
+    private @Nullable Output<String> domainResolveRuleType;
+
+    /**
+     * @return The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+     * 
+     */
+    public Optional<Output<String>> domainResolveRuleType() {
+        return Optional.ofNullable(this.domainResolveRuleType);
+    }
+
+    /**
+     * The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+     * 
+     */
+    @Import(name="domainResolveRules")
+    private @Nullable Output<List<EcdPolicyGroupDomainResolveRuleArgs>> domainResolveRules;
+
+    /**
+     * @return The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+     * 
+     */
+    public Optional<Output<List<EcdPolicyGroupDomainResolveRuleArgs>>> domainResolveRules() {
+        return Optional.ofNullable(this.domainResolveRules);
+    }
+
+    /**
+     * Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+     * 
+     */
+    @Import(name="endUserApplyAdminCoordinate")
+    private @Nullable Output<String> endUserApplyAdminCoordinate;
+
+    /**
+     * @return Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+     * 
+     */
+    public Optional<Output<String>> endUserApplyAdminCoordinate() {
+        return Optional.ofNullable(this.endUserApplyAdminCoordinate);
+    }
+
+    /**
+     * Whether to allow end users to join user groups. Valid values: `off`, `on`.
+     * 
+     */
+    @Import(name="endUserGroupCoordinate")
+    private @Nullable Output<String> endUserGroupCoordinate;
+
+    /**
+     * @return Whether to allow end users to join user groups. Valid values: `off`, `on`.
+     * 
+     */
+    public Optional<Output<String>> endUserGroupCoordinate() {
+        return Optional.ofNullable(this.endUserGroupCoordinate);
     }
 
     /**
@@ -125,14 +206,29 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+     * The network communication protocol. Valid values: `BOTH`, `TCP`.
+     * 
+     */
+    @Import(name="internetCommunicationProtocol")
+    private @Nullable Output<String> internetCommunicationProtocol;
+
+    /**
+     * @return The network communication protocol. Valid values: `BOTH`, `TCP`.
+     * 
+     */
+    public Optional<Output<String>> internetCommunicationProtocol() {
+        return Optional.ofNullable(this.internetCommunicationProtocol);
+    }
+
+    /**
+     * Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
      * 
      */
     @Import(name="localDrive")
     private @Nullable Output<String> localDrive;
 
     /**
-     * @return Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+     * @return Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
      * 
      */
     public Optional<Output<String>> localDrive() {
@@ -140,14 +236,14 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The name of policy group.
+     * The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
      * 
      */
     @Import(name="policyGroupName")
     private @Nullable Output<String> policyGroupName;
 
     /**
-     * @return The name of policy group.
+     * @return The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
      * 
      */
     public Optional<Output<String>> policyGroupName() {
@@ -155,18 +251,33 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+     * Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
      * 
      */
     @Import(name="recording")
     private @Nullable Output<String> recording;
 
     /**
-     * @return Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+     * @return Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
      * 
      */
     public Optional<Output<String>> recording() {
         return Optional.ofNullable(this.recording);
+    }
+
+    /**
+     * The recording duration. Valid values: `10`, `20`, `30`, `60`.
+     * 
+     */
+    @Import(name="recordingDuration")
+    private @Nullable Output<Integer> recordingDuration;
+
+    /**
+     * @return The recording duration. Valid values: `10`, `20`, `30`, `60`.
+     * 
+     */
+    public Optional<Output<Integer>> recordingDuration() {
+        return Optional.ofNullable(this.recordingDuration);
     }
 
     /**
@@ -185,14 +296,14 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+     * The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
      * 
      */
     @Import(name="recordingExpires")
     private @Nullable Output<Integer> recordingExpires;
 
     /**
-     * @return The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+     * @return The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
      * 
      */
     public Optional<Output<Integer>> recordingExpires() {
@@ -230,14 +341,14 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of policy.
+     * (String) The status of policy.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of policy.
+     * @return (String) The status of policy.
      * 
      */
     public Optional<Output<String>> status() {
@@ -325,13 +436,20 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         this.authorizeAccessPolicyRules = $.authorizeAccessPolicyRules;
         this.authorizeSecurityPolicyRules = $.authorizeSecurityPolicyRules;
         this.cameraRedirect = $.cameraRedirect;
+        this.clientTypes = $.clientTypes;
         this.clipboard = $.clipboard;
         this.domainList = $.domainList;
+        this.domainResolveRuleType = $.domainResolveRuleType;
+        this.domainResolveRules = $.domainResolveRules;
+        this.endUserApplyAdminCoordinate = $.endUserApplyAdminCoordinate;
+        this.endUserGroupCoordinate = $.endUserGroupCoordinate;
         this.htmlAccess = $.htmlAccess;
         this.htmlFileTransfer = $.htmlFileTransfer;
+        this.internetCommunicationProtocol = $.internetCommunicationProtocol;
         this.localDrive = $.localDrive;
         this.policyGroupName = $.policyGroupName;
         this.recording = $.recording;
+        this.recordingDuration = $.recordingDuration;
         this.recordingEndTime = $.recordingEndTime;
         this.recordingExpires = $.recordingExpires;
         this.recordingFps = $.recordingFps;
@@ -446,6 +564,37 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
+         * @param clientTypes The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientTypes(@Nullable Output<List<EcdPolicyGroupClientTypeArgs>> clientTypes) {
+            $.clientTypes = clientTypes;
+            return this;
+        }
+
+        /**
+         * @param clientTypes The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientTypes(List<EcdPolicyGroupClientTypeArgs> clientTypes) {
+            return clientTypes(Output.of(clientTypes));
+        }
+
+        /**
+         * @param clientTypes The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientTypes(EcdPolicyGroupClientTypeArgs... clientTypes) {
+            return clientTypes(List.of(clientTypes));
+        }
+
+        /**
          * @param clipboard The clipboard policy. Valid values: `off`, `read`, `readwrite`.
          * 
          * @return builder
@@ -467,7 +616,9 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param domainList The list of domain.
+         * @param domainList The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+         * 
+         * &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = &#34;off&#34;` and drop the configured form), apply, then configure the other form.
          * 
          * @return builder
          * 
@@ -478,13 +629,109 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param domainList The list of domain.
+         * @param domainList The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+         * 
+         * &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = &#34;off&#34;` and drop the configured form), apply, then configure the other form.
          * 
          * @return builder
          * 
          */
         public Builder domainList(String domainList) {
             return domainList(Output.of(domainList));
+        }
+
+        /**
+         * @param domainResolveRuleType The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainResolveRuleType(@Nullable Output<String> domainResolveRuleType) {
+            $.domainResolveRuleType = domainResolveRuleType;
+            return this;
+        }
+
+        /**
+         * @param domainResolveRuleType The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainResolveRuleType(String domainResolveRuleType) {
+            return domainResolveRuleType(Output.of(domainResolveRuleType));
+        }
+
+        /**
+         * @param domainResolveRules The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainResolveRules(@Nullable Output<List<EcdPolicyGroupDomainResolveRuleArgs>> domainResolveRules) {
+            $.domainResolveRules = domainResolveRules;
+            return this;
+        }
+
+        /**
+         * @param domainResolveRules The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainResolveRules(List<EcdPolicyGroupDomainResolveRuleArgs> domainResolveRules) {
+            return domainResolveRules(Output.of(domainResolveRules));
+        }
+
+        /**
+         * @param domainResolveRules The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainResolveRules(EcdPolicyGroupDomainResolveRuleArgs... domainResolveRules) {
+            return domainResolveRules(List.of(domainResolveRules));
+        }
+
+        /**
+         * @param endUserApplyAdminCoordinate Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endUserApplyAdminCoordinate(@Nullable Output<String> endUserApplyAdminCoordinate) {
+            $.endUserApplyAdminCoordinate = endUserApplyAdminCoordinate;
+            return this;
+        }
+
+        /**
+         * @param endUserApplyAdminCoordinate Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endUserApplyAdminCoordinate(String endUserApplyAdminCoordinate) {
+            return endUserApplyAdminCoordinate(Output.of(endUserApplyAdminCoordinate));
+        }
+
+        /**
+         * @param endUserGroupCoordinate Whether to allow end users to join user groups. Valid values: `off`, `on`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endUserGroupCoordinate(@Nullable Output<String> endUserGroupCoordinate) {
+            $.endUserGroupCoordinate = endUserGroupCoordinate;
+            return this;
+        }
+
+        /**
+         * @param endUserGroupCoordinate Whether to allow end users to join user groups. Valid values: `off`, `on`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endUserGroupCoordinate(String endUserGroupCoordinate) {
+            return endUserGroupCoordinate(Output.of(endUserGroupCoordinate));
         }
 
         /**
@@ -530,7 +777,28 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param localDrive Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+         * @param internetCommunicationProtocol The network communication protocol. Valid values: `BOTH`, `TCP`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder internetCommunicationProtocol(@Nullable Output<String> internetCommunicationProtocol) {
+            $.internetCommunicationProtocol = internetCommunicationProtocol;
+            return this;
+        }
+
+        /**
+         * @param internetCommunicationProtocol The network communication protocol. Valid values: `BOTH`, `TCP`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder internetCommunicationProtocol(String internetCommunicationProtocol) {
+            return internetCommunicationProtocol(Output.of(internetCommunicationProtocol));
+        }
+
+        /**
+         * @param localDrive Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
          * 
          * @return builder
          * 
@@ -541,7 +809,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param localDrive Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+         * @param localDrive Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
          * 
          * @return builder
          * 
@@ -551,7 +819,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param policyGroupName The name of policy group.
+         * @param policyGroupName The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
          * 
          * @return builder
          * 
@@ -562,7 +830,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param policyGroupName The name of policy group.
+         * @param policyGroupName The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
          * 
          * @return builder
          * 
@@ -572,7 +840,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param recording Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+         * @param recording Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
          * 
          * @return builder
          * 
@@ -583,13 +851,34 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param recording Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+         * @param recording Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
          * 
          * @return builder
          * 
          */
         public Builder recording(String recording) {
             return recording(Output.of(recording));
+        }
+
+        /**
+         * @param recordingDuration The recording duration. Valid values: `10`, `20`, `30`, `60`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recordingDuration(@Nullable Output<Integer> recordingDuration) {
+            $.recordingDuration = recordingDuration;
+            return this;
+        }
+
+        /**
+         * @param recordingDuration The recording duration. Valid values: `10`, `20`, `30`, `60`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recordingDuration(Integer recordingDuration) {
+            return recordingDuration(Output.of(recordingDuration));
         }
 
         /**
@@ -614,7 +903,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param recordingExpires The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+         * @param recordingExpires The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
          * 
          * @return builder
          * 
@@ -625,7 +914,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param recordingExpires The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+         * @param recordingExpires The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
          * 
          * @return builder
          * 
@@ -677,7 +966,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of policy.
+         * @param status (String) The status of policy.
          * 
          * @return builder
          * 
@@ -688,7 +977,7 @@ public final class EcdPolicyGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of policy.
+         * @param status (String) The status of policy.
          * 
          * @return builder
          * 

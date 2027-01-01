@@ -69,7 +69,7 @@ import (
 type ServiceQueue struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.223.2) The time when the queue was created.
+	// (Int, Available since v1.223.2) The time when the queue was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The period after which all messages sent to the queue are consumed. Default value: `0`. Valid values: `0` to `604800`. Unit: seconds.
 	DelaySeconds pulumi.IntOutput `pulumi:"delaySeconds"`
@@ -77,7 +77,7 @@ type ServiceQueue struct {
 	DlqPolicy ServiceQueueDlqPolicyOutput `pulumi:"dlqPolicy"`
 	// Specifies whether to enable server-side encryption (SSE) for the messages in the queue. Default value: `false`. Valid values:
 	EnableSse pulumi.BoolOutput `pulumi:"enableSse"`
-	// (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+	// (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
 	EncryptionEnabled pulumi.BoolOutput `pulumi:"encryptionEnabled"`
 	// The ID of the customer master key (CMK) in Key Management Service (KMS). This parameter is required when `sseType` is set to `KMS`.
 	KmsKeyId pulumi.StringOutput `pulumi:"kmsKeyId"`
@@ -93,7 +93,7 @@ type ServiceQueue struct {
 	QueueName pulumi.StringOutput `pulumi:"queueName"`
 	// The type of the queue. Default value: `normal`. Valid values:
 	QueueType pulumi.StringOutput `pulumi:"queueType"`
-	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
 	SseAlgorithm pulumi.StringOutput `pulumi:"sseAlgorithm"`
 	// The type of server-side encryption (SSE). Valid values:
 	// - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
@@ -142,7 +142,7 @@ func GetServiceQueue(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceQueue resources.
 type serviceQueueState struct {
-	// (Available since v1.223.2) The time when the queue was created.
+	// (Int, Available since v1.223.2) The time when the queue was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The period after which all messages sent to the queue are consumed. Default value: `0`. Valid values: `0` to `604800`. Unit: seconds.
 	DelaySeconds *int `pulumi:"delaySeconds"`
@@ -150,7 +150,7 @@ type serviceQueueState struct {
 	DlqPolicy *ServiceQueueDlqPolicy `pulumi:"dlqPolicy"`
 	// Specifies whether to enable server-side encryption (SSE) for the messages in the queue. Default value: `false`. Valid values:
 	EnableSse *bool `pulumi:"enableSse"`
-	// (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+	// (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
 	EncryptionEnabled *bool `pulumi:"encryptionEnabled"`
 	// The ID of the customer master key (CMK) in Key Management Service (KMS). This parameter is required when `sseType` is set to `KMS`.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
@@ -166,7 +166,7 @@ type serviceQueueState struct {
 	QueueName *string `pulumi:"queueName"`
 	// The type of the queue. Default value: `normal`. Valid values:
 	QueueType *string `pulumi:"queueType"`
-	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
 	SseAlgorithm *string `pulumi:"sseAlgorithm"`
 	// The type of server-side encryption (SSE). Valid values:
 	// - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
@@ -183,7 +183,7 @@ type serviceQueueState struct {
 }
 
 type ServiceQueueState struct {
-	// (Available since v1.223.2) The time when the queue was created.
+	// (Int, Available since v1.223.2) The time when the queue was created.
 	CreateTime pulumi.IntPtrInput
 	// The period after which all messages sent to the queue are consumed. Default value: `0`. Valid values: `0` to `604800`. Unit: seconds.
 	DelaySeconds pulumi.IntPtrInput
@@ -191,7 +191,7 @@ type ServiceQueueState struct {
 	DlqPolicy ServiceQueueDlqPolicyPtrInput
 	// Specifies whether to enable server-side encryption (SSE) for the messages in the queue. Default value: `false`. Valid values:
 	EnableSse pulumi.BoolPtrInput
-	// (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+	// (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
 	EncryptionEnabled pulumi.BoolPtrInput
 	// The ID of the customer master key (CMK) in Key Management Service (KMS). This parameter is required when `sseType` is set to `KMS`.
 	KmsKeyId pulumi.StringPtrInput
@@ -207,7 +207,7 @@ type ServiceQueueState struct {
 	QueueName pulumi.StringPtrInput
 	// The type of the queue. Default value: `normal`. Valid values:
 	QueueType pulumi.StringPtrInput
-	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
 	SseAlgorithm pulumi.StringPtrInput
 	// The type of server-side encryption (SSE). Valid values:
 	// - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
@@ -254,7 +254,7 @@ type serviceQueueArgs struct {
 	QueueName string `pulumi:"queueName"`
 	// The type of the queue. Default value: `normal`. Valid values:
 	QueueType *string `pulumi:"queueType"`
-	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
 	SseAlgorithm *string `pulumi:"sseAlgorithm"`
 	// The type of server-side encryption (SSE). Valid values:
 	// - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
@@ -292,7 +292,7 @@ type ServiceQueueArgs struct {
 	QueueName pulumi.StringInput
 	// The type of the queue. Default value: `normal`. Valid values:
 	QueueType pulumi.StringPtrInput
-	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+	// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
 	SseAlgorithm pulumi.StringPtrInput
 	// The type of server-side encryption (SSE). Valid values:
 	// - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
@@ -395,7 +395,7 @@ func (o ServiceQueueOutput) ToServiceQueueOutputWithContext(ctx context.Context)
 	return o
 }
 
-// (Available since v1.223.2) The time when the queue was created.
+// (Int, Available since v1.223.2) The time when the queue was created.
 func (o ServiceQueueOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ServiceQueue) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -415,7 +415,7 @@ func (o ServiceQueueOutput) EnableSse() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServiceQueue) pulumi.BoolOutput { return v.EnableSse }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+// (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
 func (o ServiceQueueOutput) EncryptionEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServiceQueue) pulumi.BoolOutput { return v.EncryptionEnabled }).(pulumi.BoolOutput)
 }
@@ -455,7 +455,7 @@ func (o ServiceQueueOutput) QueueType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceQueue) pulumi.StringOutput { return v.QueueType }).(pulumi.StringOutput)
 }
 
-// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
 func (o ServiceQueueOutput) SseAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceQueue) pulumi.StringOutput { return v.SseAlgorithm }).(pulumi.StringOutput)
 }

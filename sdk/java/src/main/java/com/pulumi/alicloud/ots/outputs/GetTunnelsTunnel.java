@@ -15,22 +15,22 @@ import java.util.Objects;
 @CustomType
 public final class GetTunnelsTunnel {
     /**
-     * @return The channels of OTS tunnel. Each element contains the following attributes:
+     * @return The channels of OTS tunnel.
      * 
      */
     private List<GetTunnelsTunnelChannel> channels;
     /**
-     * @return The creation time of the Tunnel.
+     * @return (Int) The creation time of the Tunnel.
      * 
      */
     private Integer createTime;
     /**
-     * @return Whether the tunnel has expired.
+     * @return (Bool) Whether the tunnel has expired.
      * 
      */
     private Boolean expired;
     /**
-     * @return The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;tunnel_name&gt;`.
+     * @return (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;tunnel_name&gt;`.
      * 
      */
     private String id;
@@ -45,55 +45,55 @@ public final class GetTunnelsTunnel {
      */
     private String tableName;
     /**
-     * @return The tunnel id of the OTS which could not be changed.
+     * @return (String) The tunnel id of the OTS which could not be changed.
      * 
      */
     private String tunnelId;
     /**
-     * @return The tunnel name of the OTS which could not be changed.
+     * @return (String) The tunnel name of the OTS which could not be changed.
      * 
      */
     private String tunnelName;
     /**
-     * @return The latest consumption time of the tunnel, unix time in nanosecond.
+     * @return (Int) The latest consumption time of the tunnel, unix time in nanosecond.
      * 
      */
     private Integer tunnelRpo;
     /**
-     * @return The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+     * @return (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
      * 
      */
     private String tunnelStage;
     /**
-     * @return The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+     * @return (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
      * 
      */
     private String tunnelType;
 
     private GetTunnelsTunnel() {}
     /**
-     * @return The channels of OTS tunnel. Each element contains the following attributes:
+     * @return The channels of OTS tunnel.
      * 
      */
     public List<GetTunnelsTunnelChannel> channels() {
         return this.channels;
     }
     /**
-     * @return The creation time of the Tunnel.
+     * @return (Int) The creation time of the Tunnel.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return Whether the tunnel has expired.
+     * @return (Bool) Whether the tunnel has expired.
      * 
      */
     public Boolean expired() {
         return this.expired;
     }
     /**
-     * @return The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;tunnel_name&gt;`.
+     * @return (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;tunnel_name&gt;`.
      * 
      */
     public String id() {
@@ -114,35 +114,35 @@ public final class GetTunnelsTunnel {
         return this.tableName;
     }
     /**
-     * @return The tunnel id of the OTS which could not be changed.
+     * @return (String) The tunnel id of the OTS which could not be changed.
      * 
      */
     public String tunnelId() {
         return this.tunnelId;
     }
     /**
-     * @return The tunnel name of the OTS which could not be changed.
+     * @return (String) The tunnel name of the OTS which could not be changed.
      * 
      */
     public String tunnelName() {
         return this.tunnelName;
     }
     /**
-     * @return The latest consumption time of the tunnel, unix time in nanosecond.
+     * @return (Int) The latest consumption time of the tunnel, unix time in nanosecond.
      * 
      */
     public Integer tunnelRpo() {
         return this.tunnelRpo;
     }
     /**
-     * @return The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+     * @return (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
      * 
      */
     public String tunnelStage() {
         return this.tunnelStage;
     }
     /**
-     * @return The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+     * @return (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
      * 
      */
     public String tunnelType() {

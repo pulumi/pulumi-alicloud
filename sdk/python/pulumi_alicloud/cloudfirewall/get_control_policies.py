@@ -72,7 +72,7 @@ class GetControlPoliciesResult:
     @pulumi.getter(name="aclAction")
     def acl_action(self) -> Optional[_builtins.str]:
         """
-        The action that Cloud Firewall performs on the traffic.
+        (String) The action that Cloud Firewall performs on the traffic.
         """
         return pulumi.get(self, "acl_action")
 
@@ -80,7 +80,7 @@ class GetControlPoliciesResult:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> Optional[_builtins.str]:
         """
-        The unique ID of the access control policy.
+        (String) The unique ID of the access control policy.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -88,7 +88,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        The description of the access control policy.
+        (String) The description of the access control policy.
         """
         return pulumi.get(self, "description")
 
@@ -96,7 +96,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def destination(self) -> Optional[_builtins.str]:
         """
-        The destination address in the access control policy.
+        (String) The destination address in the access control policy.
         """
         return pulumi.get(self, "destination")
 
@@ -104,7 +104,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        The direction of the traffic to which the access control policy applies.
+        (String) The direction of the traffic to which the access control policy applies.
         """
         return pulumi.get(self, "direction")
 
@@ -120,7 +120,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Control Policy IDs.
+        (List) A list of Control Policy IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -143,7 +143,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetControlPoliciesPolicyResult']:
         """
-        A list of Cloud Firewall Control Policies. Each element contains the following attributes:
+        A list of Cloud Firewall Control Policies.
         """
         return pulumi.get(self, "policies")
 
@@ -151,7 +151,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def proto(self) -> Optional[_builtins.str]:
         """
-        The type of the protocol in the access control policy.
+        (String) The type of the protocol in the access control policy.
         """
         return pulumi.get(self, "proto")
 
@@ -159,7 +159,7 @@ class GetControlPoliciesResult:
     @pulumi.getter
     def source(self) -> Optional[_builtins.str]:
         """
-        The source address in the access control policy.
+        (String) The source address in the access control policy.
         """
         return pulumi.get(self, "source")
 
@@ -221,7 +221,7 @@ def get_control_policies(acl_action: Optional[_builtins.str] = None,
     :param _builtins.str ip_version: The IP version of the address in the access control policy.
     :param _builtins.str lang: The language of the content within the response. Valid values: `en`, `zh`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str proto: The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+    :param _builtins.str proto: The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
     :param _builtins.str source: The source address in the access control policy.
     """
     __args__ = dict()
@@ -288,7 +288,7 @@ def get_control_policies_output(acl_action: pulumi.Input[Optional[_builtins.str]
     :param _builtins.str ip_version: The IP version of the address in the access control policy.
     :param _builtins.str lang: The language of the content within the response. Valid values: `en`, `zh`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str proto: The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+    :param _builtins.str proto: The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
     :param _builtins.str source: The source address in the access control policy.
     """
     __args__ = dict()

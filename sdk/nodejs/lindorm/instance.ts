@@ -110,15 +110,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly archVersion: pulumi.Output<string>;
     /**
-     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      */
     declare public readonly autoRenew: pulumi.Output<string | undefined>;
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      */
     declare public readonly autoRenewPeriod: pulumi.Output<string | undefined>;
     /**
-     * The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      */
     declare public readonly coldStorage: pulumi.Output<number>;
     /**
@@ -136,7 +136,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly deletionProection: pulumi.Output<boolean>;
     /**
-     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     *
+     * > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      */
     declare public readonly diskCategory: pulumi.Output<string>;
     /**
@@ -144,27 +146,27 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly duration: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.163.0) Whether to enable file engine.
+     * (Bool, Available since v1.163.0) Whether to enable file engine.
      */
     declare public /*out*/ readonly enabledFileEngine: pulumi.Output<boolean>;
     /**
-     * (Available since v1.163.0) Whether to enable lts engine.
+     * (Bool, Available since v1.163.0) Whether to enable lts engine.
      */
     declare public /*out*/ readonly enabledLtsEngine: pulumi.Output<boolean>;
     /**
-     * (Available since v1.163.0) Whether to enable search engine.
+     * (Bool, Available since v1.163.0) Whether to enable search engine.
      */
     declare public /*out*/ readonly enabledSearchEngine: pulumi.Output<boolean>;
     /**
-     * (Available since v1.211.0) Whether to enable streaming engine.
+     * (Bool, Available since v1.211.0) Whether to enable streaming engine.
      */
     declare public /*out*/ readonly enabledStreamEngine: pulumi.Output<boolean>;
     /**
-     * (Available since v1.163.0) Whether to enable table engine.
+     * (Bool, Available since v1.163.0) Whether to enable table engine.
      */
     declare public /*out*/ readonly enabledTableEngine: pulumi.Output<boolean>;
     /**
-     * (Available since v1.163.0) Whether to enable time serires engine.
+     * (Bool, Available since v1.163.0) Whether to enable time serires engine.
      */
     declare public /*out*/ readonly enabledTimeSeriresEngine: pulumi.Output<boolean>;
     /**
@@ -180,7 +182,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly instanceName: pulumi.Output<string | undefined>;
     /**
-     * The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      */
     declare public readonly instanceStorage: pulumi.Output<string>;
     /**
@@ -244,7 +246,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly searchEngineSpecification: pulumi.Output<string>;
     /**
-     * (Available since v1.196.0) The instance type.
+     * (String, Available since v1.196.0) The instance type.
      */
     declare public /*out*/ readonly serviceType: pulumi.Output<string>;
     /**
@@ -256,7 +258,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly standbyZoneId: pulumi.Output<string | undefined>;
     /**
-     * The status of Instance.
+     * (String) The status of Instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -284,11 +286,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly timeSeriesEngineNodeCount: pulumi.Output<number>;
     /**
-     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      */
     declare public readonly timeSeriesEngineSpecification: pulumi.Output<string>;
     /**
-     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      *
      * @deprecated Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
      */
@@ -455,15 +457,15 @@ export interface InstanceState {
      */
     archVersion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      */
     autoRenew?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      */
     autoRenewPeriod?: pulumi.Input<string | undefined>;
     /**
-     * The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      */
     coldStorage?: pulumi.Input<number | undefined>;
     /**
@@ -481,7 +483,9 @@ export interface InstanceState {
      */
     deletionProection?: pulumi.Input<boolean | undefined>;
     /**
-     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     *
+     * > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      */
     diskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -489,27 +493,27 @@ export interface InstanceState {
      */
     duration?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.163.0) Whether to enable file engine.
+     * (Bool, Available since v1.163.0) Whether to enable file engine.
      */
     enabledFileEngine?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.163.0) Whether to enable lts engine.
+     * (Bool, Available since v1.163.0) Whether to enable lts engine.
      */
     enabledLtsEngine?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.163.0) Whether to enable search engine.
+     * (Bool, Available since v1.163.0) Whether to enable search engine.
      */
     enabledSearchEngine?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.211.0) Whether to enable streaming engine.
+     * (Bool, Available since v1.211.0) Whether to enable streaming engine.
      */
     enabledStreamEngine?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.163.0) Whether to enable table engine.
+     * (Bool, Available since v1.163.0) Whether to enable table engine.
      */
     enabledTableEngine?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.163.0) Whether to enable time serires engine.
+     * (Bool, Available since v1.163.0) Whether to enable time serires engine.
      */
     enabledTimeSeriresEngine?: pulumi.Input<boolean | undefined>;
     /**
@@ -525,7 +529,7 @@ export interface InstanceState {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      */
     instanceStorage?: pulumi.Input<string | undefined>;
     /**
@@ -589,7 +593,7 @@ export interface InstanceState {
      */
     searchEngineSpecification?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.196.0) The instance type.
+     * (String, Available since v1.196.0) The instance type.
      */
     serviceType?: pulumi.Input<string | undefined>;
     /**
@@ -601,7 +605,7 @@ export interface InstanceState {
      */
     standbyZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The status of Instance.
+     * (String) The status of Instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -629,11 +633,11 @@ export interface InstanceState {
      */
     timeSeriesEngineNodeCount?: pulumi.Input<number | undefined>;
     /**
-     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      */
     timeSeriesEngineSpecification?: pulumi.Input<string | undefined>;
     /**
-     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      *
      * @deprecated Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
      */
@@ -669,15 +673,15 @@ export interface InstanceArgs {
      */
     archVersion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      */
     autoRenew?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      */
     autoRenewPeriod?: pulumi.Input<string | undefined>;
     /**
-     * The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      */
     coldStorage?: pulumi.Input<number | undefined>;
     /**
@@ -695,7 +699,9 @@ export interface InstanceArgs {
      */
     deletionProection?: pulumi.Input<boolean | undefined>;
     /**
-     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     *
+     * > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      */
     diskCategory: pulumi.Input<string>;
     /**
@@ -715,7 +721,7 @@ export interface InstanceArgs {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      */
     instanceStorage?: pulumi.Input<string | undefined>;
     /**
@@ -811,11 +817,11 @@ export interface InstanceArgs {
      */
     timeSeriesEngineNodeCount?: pulumi.Input<number | undefined>;
     /**
-     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      */
     timeSeriesEngineSpecification?: pulumi.Input<string | undefined>;
     /**
-     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      *
      * @deprecated Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
      */

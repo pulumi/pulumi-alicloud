@@ -29,8 +29,8 @@ class HAVipArgs:
         """
         The set of arguments for constructing a HAVip resource.
 
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch_id of the HaVip, the field can't be changed.
-        :param pulumi.Input[_builtins.str] description: The description of the HaVip instance.
+        :param pulumi.Input[_builtins.str] vswitch_id: The `vswitch_id` of the HaVip, the field can't be changed.
+        :param pulumi.Input[_builtins.str] description: The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] ha_vip_name: The name of the HAVIP.
         :param pulumi.Input[_builtins.str] havip_name: The name of the HaVip instance.
         :param pulumi.Input[_builtins.str] ip_address: The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
@@ -58,7 +58,7 @@ class HAVipArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The vswitch_id of the HaVip, the field can't be changed.
+        The `vswitch_id` of the HaVip, the field can't be changed.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -70,7 +70,7 @@ class HAVipArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the HaVip instance.
+        The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "description")
 
@@ -161,23 +161,23 @@ class _HAVipState:
         """
         Input properties used for looking up and filtering HAVip resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_eip_addresses: The elastic IP address (EIP) associated with the HAVIP.
-        :param pulumi.Input[_builtins.str] associated_instance_type: The type of the instance with which the HAVIP is associated. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_eip_addresses: (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
+        :param pulumi.Input[_builtins.str] associated_instance_type: (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
                - `EcsInstance`: an ECS instance.
                - `NetworkInterface`: an ENI.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_instances: The ID of the instance with which the HAVIP is associated.
-        :param pulumi.Input[_builtins.str] create_time: The time when the HAVIP was created.
-        :param pulumi.Input[_builtins.str] description: The description of the HaVip instance.
-        :param pulumi.Input[_builtins.str] ha_vip_id: The ID of the HAVIP.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_instances: (Computed, List) The ID of the instance with which the HAVIP is associated.
+        :param pulumi.Input[_builtins.str] create_time: (Computed, String) The time when the HAVIP was created.
+        :param pulumi.Input[_builtins.str] description: The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] ha_vip_id: (Computed, String) The ID of the HAVIP.
         :param pulumi.Input[_builtins.str] ha_vip_name: The name of the HAVIP.
         :param pulumi.Input[_builtins.str] havip_name: The name of the HaVip instance.
         :param pulumi.Input[_builtins.str] ip_address: The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
-        :param pulumi.Input[_builtins.str] master_instance_id: The ID of the active instance that is associated with the HAVIP.
+        :param pulumi.Input[_builtins.str] master_instance_id: (Computed, String) The ID of the active instance that is associated with the HAVIP.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the HAVIP belongs.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.120.0) The status of the HaVip instance.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.120.0) The status of the HaVip instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the HAVIP belongs.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch_id of the HaVip, the field can't be changed.
+        :param pulumi.Input[_builtins.str] vpc_id: (Computed, String) The ID of the VPC to which the HAVIP belongs.
+        :param pulumi.Input[_builtins.str] vswitch_id: The `vswitch_id` of the HaVip, the field can't be changed.
         """
         if associated_eip_addresses is not None:
             pulumi.set(__self__, "associated_eip_addresses", associated_eip_addresses)
@@ -217,7 +217,7 @@ class _HAVipState:
     @pulumi.getter(name="associatedEipAddresses")
     def associated_eip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The elastic IP address (EIP) associated with the HAVIP.
+        (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
         """
         return pulumi.get(self, "associated_eip_addresses")
 
@@ -229,7 +229,7 @@ class _HAVipState:
     @pulumi.getter(name="associatedInstanceType")
     def associated_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the instance with which the HAVIP is associated. Valid values:
+        (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
         - `EcsInstance`: an ECS instance.
         - `NetworkInterface`: an ENI.
         """
@@ -243,7 +243,7 @@ class _HAVipState:
     @pulumi.getter(name="associatedInstances")
     def associated_instances(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of the instance with which the HAVIP is associated.
+        (Computed, List) The ID of the instance with which the HAVIP is associated.
         """
         return pulumi.get(self, "associated_instances")
 
@@ -255,7 +255,7 @@ class _HAVipState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the HAVIP was created.
+        (Computed, String) The time when the HAVIP was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -267,7 +267,7 @@ class _HAVipState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the HaVip instance.
+        The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "description")
 
@@ -279,7 +279,7 @@ class _HAVipState:
     @pulumi.getter(name="haVipId")
     def ha_vip_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the HAVIP.
+        (Computed, String) The ID of the HAVIP.
         """
         return pulumi.get(self, "ha_vip_id")
 
@@ -328,7 +328,7 @@ class _HAVipState:
     @pulumi.getter(name="masterInstanceId")
     def master_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the active instance that is associated with the HAVIP.
+        (Computed, String) The ID of the active instance that is associated with the HAVIP.
         """
         return pulumi.get(self, "master_instance_id")
 
@@ -352,7 +352,7 @@ class _HAVipState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.120.0) The status of the HaVip instance.
+        (String, Available since v1.120.0) The status of the HaVip instance.
         """
         return pulumi.get(self, "status")
 
@@ -376,7 +376,7 @@ class _HAVipState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC to which the HAVIP belongs.
+        (Computed, String) The ID of the VPC to which the HAVIP belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -388,7 +388,7 @@ class _HAVipState:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The vswitch_id of the HaVip, the field can't be changed.
+        The `vswitch_id` of the HaVip, the field can't be changed.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -459,13 +459,13 @@ class HAVip(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of the HaVip instance.
+        :param pulumi.Input[_builtins.str] description: The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] ha_vip_name: The name of the HAVIP.
         :param pulumi.Input[_builtins.str] havip_name: The name of the HaVip instance.
         :param pulumi.Input[_builtins.str] ip_address: The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the HAVIP belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch_id of the HaVip, the field can't be changed.
+        :param pulumi.Input[_builtins.str] vswitch_id: The `vswitch_id` of the HaVip, the field can't be changed.
         """
         ...
     @overload
@@ -599,23 +599,23 @@ class HAVip(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_eip_addresses: The elastic IP address (EIP) associated with the HAVIP.
-        :param pulumi.Input[_builtins.str] associated_instance_type: The type of the instance with which the HAVIP is associated. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_eip_addresses: (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
+        :param pulumi.Input[_builtins.str] associated_instance_type: (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
                - `EcsInstance`: an ECS instance.
                - `NetworkInterface`: an ENI.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_instances: The ID of the instance with which the HAVIP is associated.
-        :param pulumi.Input[_builtins.str] create_time: The time when the HAVIP was created.
-        :param pulumi.Input[_builtins.str] description: The description of the HaVip instance.
-        :param pulumi.Input[_builtins.str] ha_vip_id: The ID of the HAVIP.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_instances: (Computed, List) The ID of the instance with which the HAVIP is associated.
+        :param pulumi.Input[_builtins.str] create_time: (Computed, String) The time when the HAVIP was created.
+        :param pulumi.Input[_builtins.str] description: The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] ha_vip_id: (Computed, String) The ID of the HAVIP.
         :param pulumi.Input[_builtins.str] ha_vip_name: The name of the HAVIP.
         :param pulumi.Input[_builtins.str] havip_name: The name of the HaVip instance.
         :param pulumi.Input[_builtins.str] ip_address: The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
-        :param pulumi.Input[_builtins.str] master_instance_id: The ID of the active instance that is associated with the HAVIP.
+        :param pulumi.Input[_builtins.str] master_instance_id: (Computed, String) The ID of the active instance that is associated with the HAVIP.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the HAVIP belongs.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.120.0) The status of the HaVip instance.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.120.0) The status of the HaVip instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the HAVIP belongs.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch_id of the HaVip, the field can't be changed.
+        :param pulumi.Input[_builtins.str] vpc_id: (Computed, String) The ID of the VPC to which the HAVIP belongs.
+        :param pulumi.Input[_builtins.str] vswitch_id: The `vswitch_id` of the HaVip, the field can't be changed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -678,7 +678,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="associatedEipAddresses")
     def associated_eip_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The elastic IP address (EIP) associated with the HAVIP.
+        (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
         """
         return pulumi.get(self, "associated_eip_addresses")
 
@@ -686,7 +686,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="associatedInstanceType")
     def associated_instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the instance with which the HAVIP is associated. Valid values:
+        (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
         - `EcsInstance`: an ECS instance.
         - `NetworkInterface`: an ENI.
         """
@@ -696,7 +696,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="associatedInstances")
     def associated_instances(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The ID of the instance with which the HAVIP is associated.
+        (Computed, List) The ID of the instance with which the HAVIP is associated.
         """
         return pulumi.get(self, "associated_instances")
 
@@ -704,7 +704,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the HAVIP was created.
+        (Computed, String) The time when the HAVIP was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -712,7 +712,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the HaVip instance.
+        The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "description")
 
@@ -720,7 +720,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="haVipId")
     def ha_vip_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the HAVIP.
+        (Computed, String) The ID of the HAVIP.
         """
         return pulumi.get(self, "ha_vip_id")
 
@@ -753,7 +753,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="masterInstanceId")
     def master_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the active instance that is associated with the HAVIP.
+        (Computed, String) The ID of the active instance that is associated with the HAVIP.
         """
         return pulumi.get(self, "master_instance_id")
 
@@ -769,7 +769,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.120.0) The status of the HaVip instance.
+        (String, Available since v1.120.0) The status of the HaVip instance.
         """
         return pulumi.get(self, "status")
 
@@ -785,7 +785,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the VPC to which the HAVIP belongs.
+        (Computed, String) The ID of the VPC to which the HAVIP belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -793,7 +793,7 @@ class HAVip(pulumi.CustomResource):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The vswitch_id of the HaVip, the field can't be changed.
+        The `vswitch_id` of the HaVip, the field can't be changed.
         """
         return pulumi.get(self, "vswitch_id")
 

@@ -93,15 +93,15 @@ namespace Pulumi.AliCloud.Compute
     ///         {
     ///             OperationStartTime = "1681281179000",
     ///             OperationEndTime = "1681367579000",
-    ///             Resources = defaultInstance.Id.Apply(id =&gt; @$"    {{
-    ///       \""Type\"": \""ResourceIds\"",
-    ///       \""RegionId\"": \""cn-hangzhou\"",
-    ///       \""ResourceIds\"": {{
-    ///       \""ALIYUN::ECS::INSTANCE\"": [
-    ///         \""{id}\""
-    ///         ]
-    ///       }} 
-    ///     }}
+    ///             Resources = defaultInstance.Id.Apply(id =&gt; @$"{{
+    ///   \""Type\"": \""ResourceIds\"",
+    ///   \""RegionId\"": \""cn-hangzhou\"",
+    ///   \""ResourceIds\"": {{
+    ///   \""ALIYUN::ECS::INSTANCE\"": [
+    ///     \""{id}\""
+    ///     ]
+    ///   }}
+    /// }}
     /// "),
     ///         },
     ///         Tags = 
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Compute
         public Output<Outputs.NestServiceInstanceOperationMetadata> OperationMetadata { get; private set; } = null!;
 
         /// <summary>
-        /// The parameters entered by the deployment service instance.
+        /// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         /// </summary>
         [Output("parameters")]
         public Output<string?> Parameters { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Compute
         public Output<string?> SpecificationName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Service Instance.
+        /// (String) The status of the Service Instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -282,7 +282,7 @@ namespace Pulumi.AliCloud.Compute
         public Input<Inputs.NestServiceInstanceOperationMetadataArgs>? OperationMetadata { get; set; }
 
         /// <summary>
-        /// The parameters entered by the deployment service instance.
+        /// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         /// </summary>
         [Input("parameters")]
         public Input<string>? Parameters { get; set; }
@@ -374,7 +374,7 @@ namespace Pulumi.AliCloud.Compute
         public Input<Inputs.NestServiceInstanceOperationMetadataGetArgs>? OperationMetadata { get; set; }
 
         /// <summary>
-        /// The parameters entered by the deployment service instance.
+        /// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         /// </summary>
         [Input("parameters")]
         public Input<string>? Parameters { get; set; }
@@ -416,7 +416,7 @@ namespace Pulumi.AliCloud.Compute
         public Input<string>? SpecificationName { get; set; }
 
         /// <summary>
-        /// The status of the Service Instance.
+        /// (String) The status of the Service Instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

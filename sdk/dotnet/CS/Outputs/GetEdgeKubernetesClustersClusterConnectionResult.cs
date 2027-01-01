@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetEdgeKubernetesClustersClusterConnectionResult
     {
         /// <summary>
-        /// API Server Internet endpoint.
+        /// (String) API Server Internet endpoint.
         /// </summary>
         public readonly string ApiServerInternet;
         /// <summary>
-        /// API Server Intranet endpoint.
+        /// (String) API Server Intranet endpoint.
         /// </summary>
         public readonly string ApiServerIntranet;
 

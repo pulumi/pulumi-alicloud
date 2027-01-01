@@ -29,7 +29,8 @@ namespace Pulumi.AliCloud.Sae.Inputs
         /// - SLB_RT: The average response time of public network SLB within 15 seconds.
         /// - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
         /// - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-        ///   **NOTE:** From version 1.206.0, `MetricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+        /// 
+        /// &gt; **NOTE:** From version 1.206.0, `MetricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetIpv6CidrBlocksBlock {
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The additional IPv6 CIDR block to be removed.
+     * @return (String) The additional IPv6 CIDR block to be removed.
      * 
      */
     private String ipv6CidrBlock;
 
     private GetIpv6CidrBlocksBlock() {}
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The additional IPv6 CIDR block to be removed.
+     * @return (String) The additional IPv6 CIDR block to be removed.
      * 
      */
     public String ipv6CidrBlock() {

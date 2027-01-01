@@ -178,7 +178,7 @@ type TrafficMirrorSession struct {
 	pulumi.CustomResourceState
 
 	// Whether to PreCheck only this request, value:
-	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
 	// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// Specifies whether to enable traffic mirror sessions. default to `false`.
@@ -189,7 +189,7 @@ type TrafficMirrorSession struct {
 	Priority pulumi.IntOutput `pulumi:"priority"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of this resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -255,7 +255,7 @@ func GetTrafficMirrorSession(ctx *pulumi.Context,
 // Input properties used for looking up and filtering TrafficMirrorSession resources.
 type trafficMirrorSessionState struct {
 	// Whether to PreCheck only this request, value:
-	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
 	// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
 	DryRun *bool `pulumi:"dryRun"`
 	// Specifies whether to enable traffic mirror sessions. default to `false`.
@@ -266,7 +266,7 @@ type trafficMirrorSessionState struct {
 	Priority *int `pulumi:"priority"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The tags of this resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -288,7 +288,7 @@ type trafficMirrorSessionState struct {
 
 type TrafficMirrorSessionState struct {
 	// Whether to PreCheck only this request, value:
-	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
 	// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
 	DryRun pulumi.BoolPtrInput
 	// Specifies whether to enable traffic mirror sessions. default to `false`.
@@ -299,7 +299,7 @@ type TrafficMirrorSessionState struct {
 	Priority pulumi.IntPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The tags of this resource.
 	Tags pulumi.StringMapInput
@@ -331,7 +331,7 @@ func TrafficMirrorSessionExists(ctx *pulumi.Context,
 
 type trafficMirrorSessionArgs struct {
 	// Whether to PreCheck only this request, value:
-	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
 	// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
 	DryRun *bool `pulumi:"dryRun"`
 	// Specifies whether to enable traffic mirror sessions. default to `false`.
@@ -363,7 +363,7 @@ type trafficMirrorSessionArgs struct {
 // The set of arguments for constructing a TrafficMirrorSession resource.
 type TrafficMirrorSessionArgs struct {
 	// Whether to PreCheck only this request, value:
-	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+	// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
 	// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
 	DryRun pulumi.BoolPtrInput
 	// Specifies whether to enable traffic mirror sessions. default to `false`.
@@ -480,7 +480,7 @@ func (o TrafficMirrorSessionOutput) ToTrafficMirrorSessionOutputWithContext(ctx 
 }
 
 // Whether to PreCheck only this request, value:
-// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
 // - **false** (default): Sends a normal request and directly creates a mirror session after checking.
 func (o TrafficMirrorSessionOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *TrafficMirrorSession) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
@@ -506,7 +506,7 @@ func (o TrafficMirrorSessionOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficMirrorSession) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o TrafficMirrorSessionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficMirrorSession) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

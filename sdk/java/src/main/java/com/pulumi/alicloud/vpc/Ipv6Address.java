@@ -124,14 +124,14 @@ public class Ipv6Address extends com.pulumi.resources.CustomResource {
         return this.addressType;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -194,14 +194,14 @@ public class Ipv6Address extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.  Available, Pending and Deleting.
+     * (String) The status of the resource.  Available, Pending and Deleting.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.  Available, Pending and Deleting.
+     * @return (String) The status of the resource.  Available, Pending and Deleting.
      * 
      */
     public Output<String> status() {

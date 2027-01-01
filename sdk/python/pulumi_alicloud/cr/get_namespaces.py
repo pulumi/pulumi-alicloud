@@ -59,7 +59,7 @@ class GetNamespacesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Container Registry namespaces. Its element is a namespace name.
+        (List) A list of matched Container Registry namespaces. Its element is a namespace name.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetNamespacesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of namespace names.
+        (List) A list of namespace names.
         """
         return pulumi.get(self, "names")
 
@@ -80,7 +80,7 @@ class GetNamespacesResult:
     @pulumi.getter
     def namespaces(self) -> Sequence['outputs.GetNamespacesNamespaceResult']:
         """
-        A list of matched Container Registry namespaces. Each element contains the following attributes:
+        A list of matched Container Registry namespaces.
         """
         return pulumi.get(self, "namespaces")
 
@@ -108,11 +108,11 @@ def get_namespaces(name_regex: Optional[_builtins.str] = None,
                    output_file: Optional[_builtins.str] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetNamespacesResult:
     """
-    > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+    > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
 
     This data source provides a list Container Registry namespaces on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.35.0+
+    > **NOTE:** Available since v1.35.0+
 
     ## Example Usage
 
@@ -147,11 +147,11 @@ def get_namespaces_output(name_regex: pulumi.Input[Optional[_builtins.str]] = No
                           output_file: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespacesResult]:
     """
-    > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+    > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
 
     This data source provides a list Container Registry namespaces on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.35.0+
+    > **NOTE:** Available since v1.35.0+
 
     ## Example Usage
 

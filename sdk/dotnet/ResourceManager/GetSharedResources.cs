@@ -340,15 +340,15 @@ namespace Pulumi.AliCloud.ResourceManager
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The resource share ID of resource manager.
+        /// (String) The resource share ID of resource manager.
         /// </summary>
         public readonly string? ResourceShareId;
         /// <summary>
-        /// A list of Resource Manager Shared Resources. Each element contains the following attributes:
+        /// A list of Resource Manager Shared Resources.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSharedResourcesResourceResult> Resources;
         /// <summary>
-        /// The status of shared resource.
+        /// (String) The status of shared resource.
         /// </summary>
         public readonly string? Status;
 

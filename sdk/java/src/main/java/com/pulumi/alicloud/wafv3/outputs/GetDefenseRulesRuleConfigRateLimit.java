@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigRateLimit {
     /**
-     * @return The statistical period, in seconds.
+     * @return (Int) The statistical period, in seconds.
      * 
      */
     private Integer interval;
@@ -24,29 +24,29 @@ public final class GetDefenseRulesRuleConfigRateLimit {
      */
     private List<GetDefenseRulesRuleConfigRateLimitStatus> statuses;
     /**
-     * @return The characteristics of the statistical object.
+     * @return (String) The characteristics of the statistical object.
      * 
      */
     private String subKey;
     /**
-     * @return The type of the statistical object.
+     * @return (String) The type of the statistical object.
      * 
      */
     private String target;
     /**
-     * @return The maximum number of requests that can be sent from a statistical object.
+     * @return (Int) The maximum number of requests that can be sent from a statistical object.
      * 
      */
     private Integer threshold;
     /**
-     * @return The period of time during which you want the specified action to be valid.
+     * @return (Int) The period of time during which you want the specified action to be valid.
      * 
      */
     private Integer ttl;
 
     private GetDefenseRulesRuleConfigRateLimit() {}
     /**
-     * @return The statistical period, in seconds.
+     * @return (Int) The statistical period, in seconds.
      * 
      */
     public Integer interval() {
@@ -60,28 +60,28 @@ public final class GetDefenseRulesRuleConfigRateLimit {
         return this.statuses;
     }
     /**
-     * @return The characteristics of the statistical object.
+     * @return (String) The characteristics of the statistical object.
      * 
      */
     public String subKey() {
         return this.subKey;
     }
     /**
-     * @return The type of the statistical object.
+     * @return (String) The type of the statistical object.
      * 
      */
     public String target() {
         return this.target;
     }
     /**
-     * @return The maximum number of requests that can be sent from a statistical object.
+     * @return (Int) The maximum number of requests that can be sent from a statistical object.
      * 
      */
     public Integer threshold() {
         return this.threshold;
     }
     /**
-     * @return The period of time during which you want the specified action to be valid.
+     * @return (Int) The period of time during which you want the specified action to be valid.
      * 
      */
     public Integer ttl() {

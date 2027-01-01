@@ -124,7 +124,7 @@ type ShardingNetworkPublicAddress struct {
 
 	// The ID of the instance.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddresses ShardingNetworkPublicAddressNetworkAddressArrayOutput `pulumi:"networkAddresses"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
@@ -168,7 +168,7 @@ func GetShardingNetworkPublicAddress(ctx *pulumi.Context,
 type shardingNetworkPublicAddressState struct {
 	// The ID of the instance.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddresses []ShardingNetworkPublicAddressNetworkAddress `pulumi:"networkAddresses"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId *string `pulumi:"nodeId"`
@@ -177,7 +177,7 @@ type shardingNetworkPublicAddressState struct {
 type ShardingNetworkPublicAddressState struct {
 	// The ID of the instance.
 	DbInstanceId pulumi.StringPtrInput
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddresses ShardingNetworkPublicAddressNetworkAddressArrayInput
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId pulumi.StringPtrInput
@@ -300,7 +300,7 @@ func (o ShardingNetworkPublicAddressOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingNetworkPublicAddress) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The endpoint of the instance.
+// (String) The endpoint of the instance.
 func (o ShardingNetworkPublicAddressOutput) NetworkAddresses() ShardingNetworkPublicAddressNetworkAddressArrayOutput {
 	return o.ApplyT(func(v *ShardingNetworkPublicAddress) ShardingNetworkPublicAddressNetworkAddressArrayOutput {
 		return v.NetworkAddresses

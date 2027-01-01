@@ -119,7 +119,7 @@ export class VbrHealthCheck extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string>;
     /**
-     * Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      */
     declare public readonly healthCheckInterval: pulumi.Output<number | undefined>;
     /**
@@ -131,7 +131,7 @@ export class VbrHealthCheck extends pulumi.CustomResource {
      */
     declare public readonly healthCheckTargetIp: pulumi.Output<string>;
     /**
-     * Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      */
     declare public readonly healthyThreshold: pulumi.Output<number | undefined>;
     /**
@@ -144,8 +144,6 @@ export class VbrHealthCheck extends pulumi.CustomResource {
     declare public readonly vbrInstanceOwnerId: pulumi.Output<number | undefined>;
     /**
      * The ID of the region to which the VBR belongs.
-     *
-     * ->**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
      */
     declare public readonly vbrInstanceRegionId: pulumi.Output<string>;
 
@@ -207,7 +205,7 @@ export interface VbrHealthCheckState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      */
     healthCheckInterval?: pulumi.Input<number | undefined>;
     /**
@@ -219,7 +217,7 @@ export interface VbrHealthCheckState {
      */
     healthCheckTargetIp?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      */
     healthyThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -232,8 +230,6 @@ export interface VbrHealthCheckState {
     vbrInstanceOwnerId?: pulumi.Input<number | undefined>;
     /**
      * The ID of the region to which the VBR belongs.
-     *
-     * ->**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
      */
     vbrInstanceRegionId?: pulumi.Input<string | undefined>;
 }
@@ -247,7 +243,7 @@ export interface VbrHealthCheckArgs {
      */
     cenId: pulumi.Input<string>;
     /**
-     * Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      */
     healthCheckInterval?: pulumi.Input<number | undefined>;
     /**
@@ -259,7 +255,7 @@ export interface VbrHealthCheckArgs {
      */
     healthCheckTargetIp: pulumi.Input<string>;
     /**
-     * Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      */
     healthyThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -272,8 +268,6 @@ export interface VbrHealthCheckArgs {
     vbrInstanceOwnerId?: pulumi.Input<number | undefined>;
     /**
      * The ID of the region to which the VBR belongs.
-     *
-     * ->**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
      */
     vbrInstanceRegionId: pulumi.Input<string>;
 }

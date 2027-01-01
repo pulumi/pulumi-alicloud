@@ -116,17 +116,17 @@ type GetApisArgs struct {
 
 // A collection of values returned by getApis.
 type GetApisResult struct {
-	// (Available since v1.224.0) The ID of the API.
+	// (String, Available since v1.224.0) The ID of the API.
 	ApiId *string `pulumi:"apiId"`
-	// A list of APIs. Each element contains the following attributes:
+	// A list of APIs.
 	Apis []GetApisApi `pulumi:"apis"`
-	// The ID of the API group.
+	// (String) The ID of the API group.
 	GroupId *string `pulumi:"groupId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of API names.
+	// (List) A list of API names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -169,17 +169,17 @@ func (o GetApisResultOutput) ToGetApisResultOutputWithContext(ctx context.Contex
 	return o
 }
 
-// (Available since v1.224.0) The ID of the API.
+// (String, Available since v1.224.0) The ID of the API.
 func (o GetApisResultOutput) ApiId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApisResult) *string { return v.ApiId }).(pulumi.StringPtrOutput)
 }
 
-// A list of APIs. Each element contains the following attributes:
+// A list of APIs.
 func (o GetApisResultOutput) Apis() GetApisApiArrayOutput {
 	return o.ApplyT(func(v GetApisResult) []GetApisApi { return v.Apis }).(GetApisApiArrayOutput)
 }
 
-// The ID of the API group.
+// (String) The ID of the API group.
 func (o GetApisResultOutput) GroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApisResult) *string { return v.GroupId }).(pulumi.StringPtrOutput)
 }
@@ -197,7 +197,7 @@ func (o GetApisResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApisResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of API names.
+// (List) A list of API names.
 func (o GetApisResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetApisResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

@@ -88,24 +88,24 @@ type GetRouterExpressConnectRoutersArgs struct {
 
 // A collection of values returned by getRouterExpressConnectRouters.
 type GetRouterExpressConnectRoutersResult struct {
-	// The ID of ECR.
+	// (String) The ID of ECR.
 	EcrId *string `pulumi:"ecrId"`
-	// The name of ECR.
+	// (String) The name of ECR.
 	EcrName *string `pulumi:"ecrName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Express Connect Router names.
+	// (List) A list of Express Connect Router names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group to which the ECR instance belongs.
+	// (String) The ID of the resource group to which the ECR instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// A list of Express Connect Routers. Each element contains the following attributes:
+	// A list of Express Connect Routers.
 	Routers []GetRouterExpressConnectRoutersRouter `pulumi:"routers"`
-	// The deployment status of the service instance.
+	// (String) The deployment status of the service instance.
 	Status *string `pulumi:"status"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -153,12 +153,12 @@ func (o GetRouterExpressConnectRoutersResultOutput) ToGetRouterExpressConnectRou
 	return o
 }
 
-// The ID of ECR.
+// (String) The ID of ECR.
 func (o GetRouterExpressConnectRoutersResultOutput) EcrId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) *string { return v.EcrId }).(pulumi.StringPtrOutput)
 }
 
-// The name of ECR.
+// (String) The name of ECR.
 func (o GetRouterExpressConnectRoutersResultOutput) EcrName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) *string { return v.EcrName }).(pulumi.StringPtrOutput)
 }
@@ -176,7 +176,7 @@ func (o GetRouterExpressConnectRoutersResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Express Connect Router names.
+// (List) A list of Express Connect Router names.
 func (o GetRouterExpressConnectRoutersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -185,22 +185,22 @@ func (o GetRouterExpressConnectRoutersResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the ECR instance belongs.
+// (String) The ID of the resource group to which the ECR instance belongs.
 func (o GetRouterExpressConnectRoutersResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Express Connect Routers. Each element contains the following attributes:
+// A list of Express Connect Routers.
 func (o GetRouterExpressConnectRoutersResultOutput) Routers() GetRouterExpressConnectRoutersRouterArrayOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) []GetRouterExpressConnectRoutersRouter { return v.Routers }).(GetRouterExpressConnectRoutersRouterArrayOutput)
 }
 
-// The deployment status of the service instance.
+// (String) The deployment status of the service instance.
 func (o GetRouterExpressConnectRoutersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetRouterExpressConnectRoutersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

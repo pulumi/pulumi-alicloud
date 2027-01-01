@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The ID of the Remote Write. It formats as `&lt;cluster_id&gt;:&lt;remote_write_name&gt;`.
+        /// (String) The ID of the Remote Write. It formats as `&lt;cluster_id&gt;:&lt;remote_write_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the Remote Write configuration item.
+        /// (String) The name of the Remote Write configuration item.
         /// </summary>
         public readonly string RemoteWriteName;
         /// <summary>
-        /// The details of the Remote Write configuration item. The value is in the YAML format.
+        /// (String) The details of the Remote Write configuration item. The value is in the YAML format.
         /// </summary>
         public readonly string RemoteWriteYaml;
 

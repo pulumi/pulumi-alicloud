@@ -121,7 +121,7 @@ type ForwardEntry struct {
 	// - If you want to query a port range, separate the first port and last port with a forward slash (/), such as 10/20.
 	// - If you set ExternalPort to a port range, you must also set InternalPort to a port range, and the number of ports specified by these parameters must be the same. For example, if you set ExternalPort to 10/20, you can set InternalPort to 80/90.
 	ExternalPort pulumi.StringOutput `pulumi:"externalPort"`
-	// (Available since v1.43.0) The id of the forward entry on the server.
+	// (String, Available since v1.43.0) The id of the forward entry on the server.
 	ForwardEntryId pulumi.StringOutput `pulumi:"forwardEntryId"`
 	// The name of the DNAT entry.
 	ForwardEntryName pulumi.StringOutput `pulumi:"forwardEntryName"`
@@ -142,7 +142,7 @@ type ForwardEntry struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Specifies whether to enable port break. Valid values:
 	PortBreak pulumi.BoolPtrOutput `pulumi:"portBreak"`
-	// (Available since v1.119.1) The status of forward entry.
+	// (String, Available since v1.119.1) The status of forward entry.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -201,7 +201,7 @@ type forwardEntryState struct {
 	// - If you want to query a port range, separate the first port and last port with a forward slash (/), such as 10/20.
 	// - If you set ExternalPort to a port range, you must also set InternalPort to a port range, and the number of ports specified by these parameters must be the same. For example, if you set ExternalPort to 10/20, you can set InternalPort to 80/90.
 	ExternalPort *string `pulumi:"externalPort"`
-	// (Available since v1.43.0) The id of the forward entry on the server.
+	// (String, Available since v1.43.0) The id of the forward entry on the server.
 	ForwardEntryId *string `pulumi:"forwardEntryId"`
 	// The name of the DNAT entry.
 	ForwardEntryName *string `pulumi:"forwardEntryName"`
@@ -222,7 +222,7 @@ type forwardEntryState struct {
 	Name *string `pulumi:"name"`
 	// Specifies whether to enable port break. Valid values:
 	PortBreak *bool `pulumi:"portBreak"`
-	// (Available since v1.119.1) The status of forward entry.
+	// (String, Available since v1.119.1) The status of forward entry.
 	Status *string `pulumi:"status"`
 }
 
@@ -234,7 +234,7 @@ type ForwardEntryState struct {
 	// - If you want to query a port range, separate the first port and last port with a forward slash (/), such as 10/20.
 	// - If you set ExternalPort to a port range, you must also set InternalPort to a port range, and the number of ports specified by these parameters must be the same. For example, if you set ExternalPort to 10/20, you can set InternalPort to 80/90.
 	ExternalPort pulumi.StringPtrInput
-	// (Available since v1.43.0) The id of the forward entry on the server.
+	// (String, Available since v1.43.0) The id of the forward entry on the server.
 	ForwardEntryId pulumi.StringPtrInput
 	// The name of the DNAT entry.
 	ForwardEntryName pulumi.StringPtrInput
@@ -255,7 +255,7 @@ type ForwardEntryState struct {
 	Name pulumi.StringPtrInput
 	// Specifies whether to enable port break. Valid values:
 	PortBreak pulumi.BoolPtrInput
-	// (Available since v1.119.1) The status of forward entry.
+	// (String, Available since v1.119.1) The status of forward entry.
 	Status pulumi.StringPtrInput
 }
 
@@ -428,7 +428,7 @@ func (o ForwardEntryOutput) ExternalPort() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardEntry) pulumi.StringOutput { return v.ExternalPort }).(pulumi.StringOutput)
 }
 
-// (Available since v1.43.0) The id of the forward entry on the server.
+// (String, Available since v1.43.0) The id of the forward entry on the server.
 func (o ForwardEntryOutput) ForwardEntryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardEntry) pulumi.StringOutput { return v.ForwardEntryId }).(pulumi.StringOutput)
 }
@@ -473,7 +473,7 @@ func (o ForwardEntryOutput) PortBreak() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ForwardEntry) pulumi.BoolPtrOutput { return v.PortBreak }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.119.1) The status of forward entry.
+// (String, Available since v1.119.1) The status of forward entry.
 func (o ForwardEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardEntry) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

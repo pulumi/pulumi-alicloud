@@ -125,14 +125,14 @@ class _UserState:
 
         :param pulumi.Input[_builtins.str] cluster_id: The cluster ID.
         :param pulumi.Input[_builtins.str] group: The user group. Valid values: `users`, `wheel`.
-        :param pulumi.Input[_builtins.str] group_id: The user group ID.
+        :param pulumi.Input[_builtins.str] group_id: (String) The user group ID.
         :param pulumi.Input[_builtins.str] key_pair_name: The SSH public-key content. This field is accepted only for create and is never returned. This parameter is mutually exclusive with the `password` parameter. This parameter takes effect when the cluster authentication method is set to key (not recommended).
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] password: The user password. This parameter is mutually exclusive with the `key_pair_name` parameter. This parameter takes effect when the cluster authentication method is set to password (recommended).
                
                > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
-        :param pulumi.Input[_builtins.str] user_id: The user ID.
+        :param pulumi.Input[_builtins.str] user_id: (String) The user ID.
         :param pulumi.Input[_builtins.str] user_name: The username.
         """
         if cluster_id is not None:
@@ -178,7 +178,7 @@ class _UserState:
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user group ID.
+        (String) The user group ID.
         """
         return pulumi.get(self, "group_id")
 
@@ -218,7 +218,7 @@ class _UserState:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -629,14 +629,14 @@ class User(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The cluster ID.
         :param pulumi.Input[_builtins.str] group: The user group. Valid values: `users`, `wheel`.
-        :param pulumi.Input[_builtins.str] group_id: The user group ID.
+        :param pulumi.Input[_builtins.str] group_id: (String) The user group ID.
         :param pulumi.Input[_builtins.str] key_pair_name: The SSH public-key content. This field is accepted only for create and is never returned. This parameter is mutually exclusive with the `password` parameter. This parameter takes effect when the cluster authentication method is set to key (not recommended).
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] password: The user password. This parameter is mutually exclusive with the `key_pair_name` parameter. This parameter takes effect when the cluster authentication method is set to password (recommended).
                
                > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
-        :param pulumi.Input[_builtins.str] user_id: The user ID.
+        :param pulumi.Input[_builtins.str] user_id: (String) The user ID.
         :param pulumi.Input[_builtins.str] user_name: The username.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -692,7 +692,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The user group ID.
+        (String) The user group ID.
         """
         return pulumi.get(self, "group_id")
 
@@ -720,7 +720,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 

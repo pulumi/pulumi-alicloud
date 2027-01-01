@@ -106,7 +106,7 @@ class _BgpIpState:
         :param pulumi.Input[_builtins.str] ip: The IP address that you want to add.
         :param pulumi.Input[_builtins.str] member_uid: The member to which the asset belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: Field `resource_group_id` has been deprecated from provider version 1.259.0.
-        :param pulumi.Input[_builtins.str] status: The status of the IP address.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the IP address.
         """
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
@@ -175,7 +175,7 @@ class _BgpIpState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the IP address.
+        (String) The status of the IP address.
         """
         return pulumi.get(self, "status")
 
@@ -363,7 +363,7 @@ class BgpIp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ip: The IP address that you want to add.
         :param pulumi.Input[_builtins.str] member_uid: The member to which the asset belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: Field `resource_group_id` has been deprecated from provider version 1.259.0.
-        :param pulumi.Input[_builtins.str] status: The status of the IP address.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the IP address.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -429,7 +429,7 @@ class BgpIp(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the IP address.
+        (String) The status of the IP address.
         """
         return pulumi.get(self, "status")
 

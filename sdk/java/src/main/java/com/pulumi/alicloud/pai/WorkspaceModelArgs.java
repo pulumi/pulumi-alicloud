@@ -175,6 +175,21 @@ public final class WorkspaceModelArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     * 
+     */
+    @Import(name="parameterSize")
+    private @Nullable Output<Integer> parameterSize;
+
+    /**
+     * @return The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     * 
+     */
+    public Optional<Output<Integer>> parameterSize() {
+        return Optional.ofNullable(this.parameterSize);
+    }
+
+    /**
      * The task of the model. Describes the specific problem that the model solves. Example: text-classification.
      * 
      */
@@ -217,6 +232,7 @@ public final class WorkspaceModelArgs extends com.pulumi.resources.ResourceArgs 
         this.modelType = $.modelType;
         this.orderNumber = $.orderNumber;
         this.origin = $.origin;
+        this.parameterSize = $.parameterSize;
         this.task = $.task;
         this.workspaceId = $.workspaceId;
     }
@@ -461,6 +477,27 @@ public final class WorkspaceModelArgs extends com.pulumi.resources.ResourceArgs 
          */
         public Builder origin(String origin) {
             return origin(Output.of(origin));
+        }
+
+        /**
+         * @param parameterSize The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder parameterSize(@Nullable Output<Integer> parameterSize) {
+            $.parameterSize = parameterSize;
+            return this;
+        }
+
+        /**
+         * @param parameterSize The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder parameterSize(Integer parameterSize) {
+            return parameterSize(Output.of(parameterSize));
         }
 
         /**

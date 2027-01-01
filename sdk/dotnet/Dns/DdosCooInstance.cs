@@ -20,6 +20,8 @@ namespace Pulumi.AliCloud.Dns
     /// 
     /// &gt; **NOTE:** From version 1.214.0, if `ProductType` is set to `Ddoscoo` or `DdoscooIntl`, the provider `Region` should be set to `cn-hangzhou`, and if `ProductType` is set to `ddosDip`, the provider `Region` should be set to `ap-southeast-1`.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -64,13 +66,17 @@ namespace Pulumi.AliCloud.Dns
     public partial class DdosCooInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `AddressType` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+        /// 
+        /// &gt; **NOTE:** `AddressType` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Output("addressType")]
         public Output<string> AddressType { get; private set; } = null!;
 
         /// <summary>
-        /// Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `Bandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `Bandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Output("bandwidth")]
         public Output<string> Bandwidth { get; private set; } = null!;
@@ -82,13 +88,15 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> BandwidthMode { get; private set; } = null!;
 
         /// <summary>
-        /// Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `BaseBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `BaseBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Output("baseBandwidth")]
         public Output<string> BaseBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.248.0) The time when the instance was created.
+        /// (Int, Available since v1.248.0) The time when the instance was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -112,7 +120,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<string> FunctionVersion { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.212.0) The IP address of the Instance.
+        /// (String, Available since v1.212.0) The IP address of the Instance.
         /// </summary>
         [Output("ip")]
         public Output<string> Ip { get; private set; } = null!;
@@ -130,19 +138,23 @@ namespace Pulumi.AliCloud.Dns
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The clean bandwidth provided by the instance. **NOTE:** `NormalBandwidth` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalBandwidth` can be modified.
+        /// The clean bandwidth provided by the instance.
+        /// 
+        /// &gt; **NOTE:** `NormalBandwidth` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalBandwidth` can be modified.
         /// </summary>
         [Output("normalBandwidth")]
         public Output<string> NormalBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The clean QPS provided by the instance. **NOTE:** `NormalQps` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalQps` can be modified.
+        /// The clean QPS provided by the instance.
+        /// 
+        /// &gt; **NOTE:** `NormalQps` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalQps` can be modified.
         /// </summary>
         [Output("normalQps")]
         public Output<string> NormalQps { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `Period`.
+        /// The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `Period`.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
@@ -166,13 +178,15 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> ProductType { get; private set; } = null!;
 
         /// <summary>
-        /// Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `ServiceBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `ServiceBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Output("serviceBandwidth")]
         public Output<string> ServiceBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.248.0) The status of the instance.
+        /// (Int, Available since v1.248.0) The status of the instance.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -230,13 +244,17 @@ namespace Pulumi.AliCloud.Dns
     public sealed class DdosCooInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `AddressType` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+        /// 
+        /// &gt; **NOTE:** `AddressType` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("addressType")]
         public Input<string>? AddressType { get; set; }
 
         /// <summary>
-        /// Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `Bandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `Bandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("bandwidth")]
         public Input<string>? Bandwidth { get; set; }
@@ -248,7 +266,9 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? BandwidthMode { get; set; }
 
         /// <summary>
-        /// Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `BaseBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `BaseBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("baseBandwidth")]
         public Input<string>? BaseBandwidth { get; set; }
@@ -284,19 +304,23 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The clean bandwidth provided by the instance. **NOTE:** `NormalBandwidth` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalBandwidth` can be modified.
+        /// The clean bandwidth provided by the instance.
+        /// 
+        /// &gt; **NOTE:** `NormalBandwidth` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalBandwidth` can be modified.
         /// </summary>
         [Input("normalBandwidth")]
         public Input<string>? NormalBandwidth { get; set; }
 
         /// <summary>
-        /// The clean QPS provided by the instance. **NOTE:** `NormalQps` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalQps` can be modified.
+        /// The clean QPS provided by the instance.
+        /// 
+        /// &gt; **NOTE:** `NormalQps` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalQps` can be modified.
         /// </summary>
         [Input("normalQps")]
         public Input<string>? NormalQps { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `Period`.
+        /// The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `Period`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -320,7 +344,9 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? ProductType { get; set; }
 
         /// <summary>
-        /// Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `ServiceBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `ServiceBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("serviceBandwidth")]
         public Input<string>? ServiceBandwidth { get; set; }
@@ -346,13 +372,17 @@ namespace Pulumi.AliCloud.Dns
     public sealed class DdosCooInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `AddressType` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+        /// 
+        /// &gt; **NOTE:** `AddressType` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("addressType")]
         public Input<string>? AddressType { get; set; }
 
         /// <summary>
-        /// Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `Bandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `Bandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("bandwidth")]
         public Input<string>? Bandwidth { get; set; }
@@ -364,13 +394,15 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? BandwidthMode { get; set; }
 
         /// <summary>
-        /// Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `BaseBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `BaseBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("baseBandwidth")]
         public Input<string>? BaseBandwidth { get; set; }
 
         /// <summary>
-        /// (Available since v1.248.0) The time when the instance was created.
+        /// (Int, Available since v1.248.0) The time when the instance was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -394,7 +426,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? FunctionVersion { get; set; }
 
         /// <summary>
-        /// (Available since v1.212.0) The IP address of the Instance.
+        /// (String, Available since v1.212.0) The IP address of the Instance.
         /// </summary>
         [Input("ip")]
         public Input<string>? Ip { get; set; }
@@ -412,19 +444,23 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The clean bandwidth provided by the instance. **NOTE:** `NormalBandwidth` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalBandwidth` can be modified.
+        /// The clean bandwidth provided by the instance.
+        /// 
+        /// &gt; **NOTE:** `NormalBandwidth` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalBandwidth` can be modified.
         /// </summary>
         [Input("normalBandwidth")]
         public Input<string>? NormalBandwidth { get; set; }
 
         /// <summary>
-        /// The clean QPS provided by the instance. **NOTE:** `NormalQps` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalQps` can be modified.
+        /// The clean QPS provided by the instance.
+        /// 
+        /// &gt; **NOTE:** `NormalQps` is valid only when `ProductType` is set to `ddosDip`. From version 1.248.0, `NormalQps` can be modified.
         /// </summary>
         [Input("normalQps")]
         public Input<string>? NormalQps { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `Period`.
+        /// The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `Period`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -448,13 +484,15 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? ProductType { get; set; }
 
         /// <summary>
-        /// Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `ServiceBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
+        /// Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+        /// 
+        /// &gt; **NOTE:** `ServiceBandwidth` is valid only when `ProductType` is set to `Ddoscoo` or `DdoscooIntl`.
         /// </summary>
         [Input("serviceBandwidth")]
         public Input<string>? ServiceBandwidth { get; set; }
 
         /// <summary>
-        /// (Available since v1.248.0) The status of the instance.
+        /// (Int, Available since v1.248.0) The status of the instance.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

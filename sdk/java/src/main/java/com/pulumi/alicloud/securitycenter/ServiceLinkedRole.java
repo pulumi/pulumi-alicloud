@@ -66,14 +66,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:securitycenter/serviceLinkedRole:ServiceLinkedRole")
 public class ServiceLinkedRole extends com.pulumi.resources.CustomResource {
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      * 
      */
     @Export(name="status", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> status;
 
     /**
-     * @return The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * @return (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      * 
      */
     public Output<Boolean> status() {

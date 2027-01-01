@@ -115,25 +115,13 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstanceClassesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
 
         /// <summary>
         /// The commodity code of the instance. Valid values:
-        /// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-        /// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-        /// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-        /// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-        /// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-        /// * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-        /// 
-        /// &gt; **NOTE**: The field `DbInstanceId` will be ignored when `CommodityCode` is not a read-only type.
         /// </summary>
         [Input("commodityCode")]
         public string? CommodityCode { get; set; }
@@ -147,19 +135,19 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// The ID of the instance.
         /// 
-        /// &gt; **NOTE**: The field `DbInstanceId` will be ignored when `CommodityCode` is not a read-only type.
+        /// &gt; **NOTE:** The field `DbInstanceId` will be ignored when `CommodityCode` is not a read-only type.
         /// </summary>
         [Input("dbInstanceId")]
         public string? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The DB instance storage space required by the user. Valid values: "CloudSsd", "LocalSsd", "CloudEssd", "CloudEssd2", "CloudEssd3", "GeneralEssd".
+        /// The DB instance storage space required by the user. Valid values: `CloudSsd`, `LocalSsd`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`, `GeneralEssd`.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public string? DbInstanceStorageType { get; set; }
 
         /// <summary>
-        /// Database type. Valid values:"MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        /// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         /// </summary>
         [Input("engine")]
         public string? Engine { get; set; }
@@ -189,13 +177,13 @@ namespace Pulumi.AliCloud.Rds
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Sort the results by specified fields. The supported value is' Price '. Modifying this field will trigger resource reconstruction.
+        /// Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
         /// </summary>
         [Input("sortedBy")]
         public string? SortedBy { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.134.0+ and using `DbInstanceStorageType` instead.
+        /// It has been deprecated from version 1.134.0+ and using `DbInstanceStorageType` instead. Valid values: `CloudSsd`, `LocalSsd`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`, `GeneralEssd`.
         /// </summary>
         [Input("storageType")]
         public string? StorageType { get; set; }
@@ -215,25 +203,13 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstanceClassesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
         /// The commodity code of the instance. Valid values:
-        /// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-        /// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-        /// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-        /// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-        /// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-        /// * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-        /// 
-        /// &gt; **NOTE**: The field `DbInstanceId` will be ignored when `CommodityCode` is not a read-only type.
         /// </summary>
         [Input("commodityCode")]
         public Input<string>? CommodityCode { get; set; }
@@ -247,19 +223,19 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// The ID of the instance.
         /// 
-        /// &gt; **NOTE**: The field `DbInstanceId` will be ignored when `CommodityCode` is not a read-only type.
+        /// &gt; **NOTE:** The field `DbInstanceId` will be ignored when `CommodityCode` is not a read-only type.
         /// </summary>
         [Input("dbInstanceId")]
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The DB instance storage space required by the user. Valid values: "CloudSsd", "LocalSsd", "CloudEssd", "CloudEssd2", "CloudEssd3", "GeneralEssd".
+        /// The DB instance storage space required by the user. Valid values: `CloudSsd`, `LocalSsd`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`, `GeneralEssd`.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public Input<string>? DbInstanceStorageType { get; set; }
 
         /// <summary>
-        /// Database type. Valid values:"MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        /// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -289,13 +265,13 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Sort the results by specified fields. The supported value is' Price '. Modifying this field will trigger resource reconstruction.
+        /// Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
         /// </summary>
         [Input("sortedBy")]
         public Input<string>? SortedBy { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.134.0+ and using `DbInstanceStorageType` instead.
+        /// It has been deprecated from version 1.134.0+ and using `DbInstanceStorageType` instead. Valid values: `CloudSsd`, `LocalSsd`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`, `GeneralEssd`.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }
@@ -328,12 +304,12 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available in 1.60.0+) A list of Rds instance class codes.
+        /// (List, Available in 1.60.0+) A list of Rds instance class codes.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;
         /// <summary>
-        /// A list of Rds available resource. Each element contains the following attributes:
+        /// A list of Rds available resource.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceClassesInstanceClassResult> InstanceClasses;
         public readonly bool? MultiZone;

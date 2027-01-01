@@ -124,28 +124,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ga/customRoutingEndpointGroupDestination:CustomRoutingEndpointGroupDestination")
 public class CustomRoutingEndpointGroupDestination extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      * 
      */
     @Export(name="acceleratorId", refs={String.class}, tree="[0]")
     private Output<String> acceleratorId;
 
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public Output<String> acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * The ID of the Custom Routing Endpoint Group Destination.
+     * (String) The ID of the Custom Routing Endpoint Group Destination.
      * 
      */
     @Export(name="customRoutingEndpointGroupDestinationId", refs={String.class}, tree="[0]")
     private Output<String> customRoutingEndpointGroupDestinationId;
 
     /**
-     * @return The ID of the Custom Routing Endpoint Group Destination.
+     * @return (String) The ID of the Custom Routing Endpoint Group Destination.
      * 
      */
     public Output<String> customRoutingEndpointGroupDestinationId() {
@@ -180,14 +180,14 @@ public class CustomRoutingEndpointGroupDestination extends com.pulumi.resources.
         return this.fromPort;
     }
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      * 
      */
     @Export(name="listenerId", refs={String.class}, tree="[0]")
     private Output<String> listenerId;
 
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public Output<String> listenerId() {
@@ -208,14 +208,14 @@ public class CustomRoutingEndpointGroupDestination extends com.pulumi.resources.
         return this.protocols;
     }
     /**
-     * The status of the Custom Routing Endpoint Group Destination.
+     * (String) The status of the Custom Routing Endpoint Group Destination.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint Group Destination.
+     * @return (String) The status of the Custom Routing Endpoint Group Destination.
      * 
      */
     public Output<String> status() {

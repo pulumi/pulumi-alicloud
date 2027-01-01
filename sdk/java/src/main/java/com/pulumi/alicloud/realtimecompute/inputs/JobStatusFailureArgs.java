@@ -17,14 +17,14 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
     public static final JobStatusFailureArgs Empty = new JobStatusFailureArgs();
 
     /**
-     * Job failure time
+     * (Int) Job failure time
      * 
      */
     @Import(name="failedAt")
     private @Nullable Output<Integer> failedAt;
 
     /**
-     * @return Job failure time
+     * @return (Int) Job failure time
      * 
      */
     public Optional<Output<Integer>> failedAt() {
@@ -32,14 +32,14 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Failure Information Details
+     * (String) Failure Information Details
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Failure Information Details
+     * @return (String) Failure Information Details
      * 
      */
     public Optional<Output<String>> message() {
@@ -47,14 +47,14 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Failure Reason
+     * (String) Failure Reason
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return Failure Reason
+     * @return (String) Failure Reason
      * 
      */
     public Optional<Output<String>> reason() {
@@ -88,7 +88,7 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param failedAt Job failure time
+         * @param failedAt (Int) Job failure time
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param failedAt Job failure time
+         * @param failedAt (Int) Job failure time
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param message Failure Information Details
+         * @param message (String) Failure Information Details
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param message Failure Information Details
+         * @param message (String) Failure Information Details
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param reason Failure Reason
+         * @param reason (String) Failure Reason
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class JobStatusFailureArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param reason Failure Reason
+         * @param reason (String) Failure Reason
          * 
          * @return builder
          * 

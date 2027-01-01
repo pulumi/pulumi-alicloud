@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Vpc.Inputs
     public sealed class DhcpOptionsSetAssociateVpcGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the VPC associated with the DHCP option set.
+        /// (String) The status of the VPC associated with the DHCP option set.
         /// </summary>
         [Input("associateStatus")]
         public Input<string>? AssociateStatus { get; set; }

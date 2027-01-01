@@ -181,7 +181,7 @@ namespace Pulumi.AliCloud.Dcdn
     public sealed class GetWafDomainsResult
     {
         /// <summary>
-        /// A list of Dcdn Waf Domains. Each element contains the following attributes:
+        /// A list of Dcdn Waf Domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;

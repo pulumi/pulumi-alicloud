@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Vpn
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Supported values:
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -306,7 +306,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Supported values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -335,7 +335,7 @@ namespace Pulumi.AliCloud.Vpn
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+        /// A list of Enhanced Vpn Gateway Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayEnhancedVpnGatewaysGatewayResult> Gateways;
         /// <summary>
@@ -343,20 +343,20 @@ namespace Pulumi.AliCloud.Vpn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Enhanced Vpn Gateway IDs.
+        /// (List) A list of Enhanced Vpn Gateway IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the VPC to which the VPN gateway belongs.
+        /// (String) The ID of the VPC to which the VPN gateway belongs.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// The ID of the VPN gateway.
+        /// (String) The ID of the VPN gateway.
         /// </summary>
         public readonly string? VpnInstanceId;
 

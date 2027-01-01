@@ -73,17 +73,17 @@ import (
 type PublicIpAddressPool struct {
 	pulumi.CustomResourceState
 
-	// The name of the VPC Public IP address pool.
+	// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
 	BizType pulumi.StringOutput `pulumi:"bizType"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Whether there is a free IP address.
+	// (Bool) Whether there is a free IP address.
 	IpAddressRemaining pulumi.BoolOutput `pulumi:"ipAddressRemaining"`
 	// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
 	Isp pulumi.StringOutput `pulumi:"isp"`
-	// The resource ID in terraform of VPC Public Ip Address Pool.
+	// (String) The resource ID in terraform of VPC Public Ip Address Pool.
 	PublicIpAddressPoolId pulumi.StringOutput `pulumi:"publicIpAddressPoolId"`
 	// The name of the VPC Public IP address pool.
 	PublicIpAddressPoolName pulumi.StringPtrOutput `pulumi:"publicIpAddressPoolName"`
@@ -93,13 +93,13 @@ type PublicIpAddressPool struct {
 	// - If the configuration is empty, the default value is DDoS protection (Basic edition).
 	// - `AntiDDoS_Enhanced` indicates DDoS protection (enhanced version).
 	SecurityProtectionTypes pulumi.StringArrayOutput `pulumi:"securityProtectionTypes"`
-	// The status of the VPC Public IP address pool.
+	// (String) The status of the VPC Public IP address pool.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of PrefixList.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The total number of public IP address pools.
+	// (Int) The total number of public IP address pools.
 	TotalIpNum pulumi.IntOutput `pulumi:"totalIpNum"`
-	// The number of used IP addresses in the public IP address pool.
+	// (Int) The number of used IP addresses in the public IP address pool.
 	UsedIpNum pulumi.IntOutput `pulumi:"usedIpNum"`
 }
 
@@ -133,17 +133,17 @@ func GetPublicIpAddressPool(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PublicIpAddressPool resources.
 type publicIpAddressPoolState struct {
-	// The name of the VPC Public IP address pool.
+	// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
 	BizType *string `pulumi:"bizType"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Description.
 	Description *string `pulumi:"description"`
-	// Whether there is a free IP address.
+	// (Bool) Whether there is a free IP address.
 	IpAddressRemaining *bool `pulumi:"ipAddressRemaining"`
 	// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
 	Isp *string `pulumi:"isp"`
-	// The resource ID in terraform of VPC Public Ip Address Pool.
+	// (String) The resource ID in terraform of VPC Public Ip Address Pool.
 	PublicIpAddressPoolId *string `pulumi:"publicIpAddressPoolId"`
 	// The name of the VPC Public IP address pool.
 	PublicIpAddressPoolName *string `pulumi:"publicIpAddressPoolName"`
@@ -153,28 +153,28 @@ type publicIpAddressPoolState struct {
 	// - If the configuration is empty, the default value is DDoS protection (Basic edition).
 	// - `AntiDDoS_Enhanced` indicates DDoS protection (enhanced version).
 	SecurityProtectionTypes []string `pulumi:"securityProtectionTypes"`
-	// The status of the VPC Public IP address pool.
+	// (String) The status of the VPC Public IP address pool.
 	Status *string `pulumi:"status"`
 	// The tags of PrefixList.
 	Tags map[string]string `pulumi:"tags"`
-	// The total number of public IP address pools.
+	// (Int) The total number of public IP address pools.
 	TotalIpNum *int `pulumi:"totalIpNum"`
-	// The number of used IP addresses in the public IP address pool.
+	// (Int) The number of used IP addresses in the public IP address pool.
 	UsedIpNum *int `pulumi:"usedIpNum"`
 }
 
 type PublicIpAddressPoolState struct {
-	// The name of the VPC Public IP address pool.
+	// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
 	BizType pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Description.
 	Description pulumi.StringPtrInput
-	// Whether there is a free IP address.
+	// (Bool) Whether there is a free IP address.
 	IpAddressRemaining pulumi.BoolPtrInput
 	// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
 	Isp pulumi.StringPtrInput
-	// The resource ID in terraform of VPC Public Ip Address Pool.
+	// (String) The resource ID in terraform of VPC Public Ip Address Pool.
 	PublicIpAddressPoolId pulumi.StringPtrInput
 	// The name of the VPC Public IP address pool.
 	PublicIpAddressPoolName pulumi.StringPtrInput
@@ -184,13 +184,13 @@ type PublicIpAddressPoolState struct {
 	// - If the configuration is empty, the default value is DDoS protection (Basic edition).
 	// - `AntiDDoS_Enhanced` indicates DDoS protection (enhanced version).
 	SecurityProtectionTypes pulumi.StringArrayInput
-	// The status of the VPC Public IP address pool.
+	// (String) The status of the VPC Public IP address pool.
 	Status pulumi.StringPtrInput
 	// The tags of PrefixList.
 	Tags pulumi.StringMapInput
-	// The total number of public IP address pools.
+	// (Int) The total number of public IP address pools.
 	TotalIpNum pulumi.IntPtrInput
-	// The number of used IP addresses in the public IP address pool.
+	// (Int) The number of used IP addresses in the public IP address pool.
 	UsedIpNum pulumi.IntPtrInput
 }
 
@@ -205,7 +205,7 @@ func PublicIpAddressPoolExists(ctx *pulumi.Context,
 }
 
 type publicIpAddressPoolArgs struct {
-	// The name of the VPC Public IP address pool.
+	// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
 	BizType *string `pulumi:"bizType"`
 	// Description.
 	Description *string `pulumi:"description"`
@@ -225,7 +225,7 @@ type publicIpAddressPoolArgs struct {
 
 // The set of arguments for constructing a PublicIpAddressPool resource.
 type PublicIpAddressPoolArgs struct {
-	// The name of the VPC Public IP address pool.
+	// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
 	BizType pulumi.StringPtrInput
 	// Description.
 	Description pulumi.StringPtrInput
@@ -330,12 +330,12 @@ func (o PublicIpAddressPoolOutput) ToPublicIpAddressPoolOutputWithContext(ctx co
 	return o
 }
 
-// The name of the VPC Public IP address pool.
+// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
 func (o PublicIpAddressPoolOutput) BizType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringOutput { return v.BizType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o PublicIpAddressPoolOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -345,7 +345,7 @@ func (o PublicIpAddressPoolOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether there is a free IP address.
+// (Bool) Whether there is a free IP address.
 func (o PublicIpAddressPoolOutput) IpAddressRemaining() pulumi.BoolOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.BoolOutput { return v.IpAddressRemaining }).(pulumi.BoolOutput)
 }
@@ -355,7 +355,7 @@ func (o PublicIpAddressPoolOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringOutput { return v.Isp }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of VPC Public Ip Address Pool.
+// (String) The resource ID in terraform of VPC Public Ip Address Pool.
 func (o PublicIpAddressPoolOutput) PublicIpAddressPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringOutput { return v.PublicIpAddressPoolId }).(pulumi.StringOutput)
 }
@@ -377,7 +377,7 @@ func (o PublicIpAddressPoolOutput) SecurityProtectionTypes() pulumi.StringArrayO
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringArrayOutput { return v.SecurityProtectionTypes }).(pulumi.StringArrayOutput)
 }
 
-// The status of the VPC Public IP address pool.
+// (String) The status of the VPC Public IP address pool.
 func (o PublicIpAddressPoolOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -387,12 +387,12 @@ func (o PublicIpAddressPoolOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The total number of public IP address pools.
+// (Int) The total number of public IP address pools.
 func (o PublicIpAddressPoolOutput) TotalIpNum() pulumi.IntOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.IntOutput { return v.TotalIpNum }).(pulumi.IntOutput)
 }
 
-// The number of used IP addresses in the public IP address pool.
+// (Int) The number of used IP addresses in the public IP address pool.
 func (o PublicIpAddressPoolOutput) UsedIpNum() pulumi.IntOutput {
 	return o.ApplyT(func(v *PublicIpAddressPool) pulumi.IntOutput { return v.UsedIpNum }).(pulumi.IntOutput)
 }

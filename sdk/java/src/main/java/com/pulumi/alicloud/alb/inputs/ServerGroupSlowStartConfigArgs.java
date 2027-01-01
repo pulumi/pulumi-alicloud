@@ -19,9 +19,9 @@ public final class ServerGroupSlowStartConfigArgs extends com.pulumi.resources.R
     /**
      * The duration of a slow start.
      * 
-     * Valid values: 30 to 900.
+     * Valid values: `30` to `900`.
      * 
-     * Default value: 30.
+     * Default value: `30`.
      * 
      */
     @Import(name="slowStartDuration")
@@ -30,9 +30,9 @@ public final class ServerGroupSlowStartConfigArgs extends com.pulumi.resources.R
     /**
      * @return The duration of a slow start.
      * 
-     * Valid values: 30 to 900.
+     * Valid values: `30` to `900`.
      * 
-     * Default value: 30.
+     * Default value: `30`.
      * 
      */
     public Optional<Output<Integer>> slowStartDuration() {
@@ -82,9 +82,9 @@ public final class ServerGroupSlowStartConfigArgs extends com.pulumi.resources.R
         /**
          * @param slowStartDuration The duration of a slow start.
          * 
-         * Valid values: 30 to 900.
+         * Valid values: `30` to `900`.
          * 
-         * Default value: 30.
+         * Default value: `30`.
          * 
          * @return builder
          * 
@@ -97,9 +97,9 @@ public final class ServerGroupSlowStartConfigArgs extends com.pulumi.resources.R
         /**
          * @param slowStartDuration The duration of a slow start.
          * 
-         * Valid values: 30 to 900.
+         * Valid values: `30` to `900`.
          * 
-         * Default value: 30.
+         * Default value: `30`.
          * 
          * @return builder
          * 

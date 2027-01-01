@@ -60,7 +60,7 @@ class GetAscriptsResult:
     @pulumi.getter(name="ascriptName")
     def ascript_name(self) -> Optional[_builtins.str]:
         """
-        Script name.
+        (String) Script name.
         """
         return pulumi.get(self, "ascript_name")
 
@@ -68,7 +68,7 @@ class GetAscriptsResult:
     @pulumi.getter
     def ascripts(self) -> Sequence['outputs.GetAscriptsAscriptResult']:
         """
-        A list of AScript Entries. Each element contains the following attributes:
+        A list of AScript Entries.
         """
         return pulumi.get(self, "ascripts")
 
@@ -89,7 +89,7 @@ class GetAscriptsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of AScript IDs.
+        (List) A list of AScript IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetAscriptsResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> Optional[_builtins.str]:
         """
-        Listener ID of script attribution.
+        (String) Listener ID of script attribution.
         """
         return pulumi.get(self, "listener_id")
 
@@ -110,7 +110,7 @@ class GetAscriptsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of AScripts.
+        (List) A list of name of AScripts.
         """
         return pulumi.get(self, "names")
 
@@ -147,7 +147,7 @@ def get_ascripts(ascript_name: Optional[_builtins.str] = None,
     """
     This data source provides Alb Ascript available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -157,13 +157,14 @@ def get_ascripts(ascript_name: Optional[_builtins.str] = None,
 
     default = alicloud.alb.get_ascripts(ids=[default_alicloud_alb_ascript["id"]],
         name_regex=default_alicloud_alb_ascript["name"],
-        ascript_name="test",
+        ascript_name="example",
         listener_id=listener_id)
     pulumi.export("alicloudAlbAscriptExampleId", default.ascripts[0].id)
     ```
 
 
     :param _builtins.str ascript_name: Script name.
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of AScript IDs.
     :param _builtins.str listener_id: Listener ID of script attribution
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
@@ -199,7 +200,7 @@ def get_ascripts_output(ascript_name: pulumi.Input[Optional[_builtins.str]] = No
     """
     This data source provides Alb Ascript available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -209,13 +210,14 @@ def get_ascripts_output(ascript_name: pulumi.Input[Optional[_builtins.str]] = No
 
     default = alicloud.alb.get_ascripts(ids=[default_alicloud_alb_ascript["id"]],
         name_regex=default_alicloud_alb_ascript["name"],
-        ascript_name="test",
+        ascript_name="example",
         listener_id=listener_id)
     pulumi.export("alicloudAlbAscriptExampleId", default.ascripts[0].id)
     ```
 
 
     :param _builtins.str ascript_name: Script name.
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of AScript IDs.
     :param _builtins.str listener_id: Listener ID of script attribution
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.

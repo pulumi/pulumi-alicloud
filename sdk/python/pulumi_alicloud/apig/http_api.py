@@ -53,7 +53,15 @@ class HttpApiArgs:
         :param pulumi.Input[_builtins.bool] enable_auth: Whether to enable authentication.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] model_category: AI model category
+        :param pulumi.Input[_builtins.str] model_category: The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+               - `Text`: Text generation.
+               - `Image`: Image generation.
+               - `Audio`: Audio processing.
+               - `Video`: Video generation.
+               - `MultiModal`: Multimodal.
+               - `Embedding`: Vector embedding.
+               - `Rerank`: Reranking.
+               - `Others`: Others.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. It can be modified to migrate the resource to another resource group.
@@ -189,7 +197,15 @@ class HttpApiArgs:
     @pulumi.getter(name="modelCategory")
     def model_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AI model category
+        The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+        - `Text`: Text generation.
+        - `Image`: Image generation.
+        - `Audio`: Audio processing.
+        - `Video`: Video generation.
+        - `MultiModal`: Multimodal.
+        - `Embedding`: Vector embedding.
+        - `Rerank`: Reranking.
+        - `Others`: Others.
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -242,7 +258,15 @@ class _HttpApiState:
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] http_api_name: Perform an exact search by name.
-        :param pulumi.Input[_builtins.str] model_category: AI model category
+        :param pulumi.Input[_builtins.str] model_category: The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+               - `Text`: Text generation.
+               - `Image`: Image generation.
+               - `Audio`: Audio processing.
+               - `Video`: Video generation.
+               - `MultiModal`: Multimodal.
+               - `Embedding`: Vector embedding.
+               - `Rerank`: Reranking.
+               - `Others`: Others.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocols: List of API access protocols. Valid values: `HTTP`, `HTTPS`.
@@ -359,7 +383,15 @@ class _HttpApiState:
     @pulumi.getter(name="modelCategory")
     def model_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AI model category
+        The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+        - `Text`: Text generation.
+        - `Image`: Image generation.
+        - `Audio`: Audio processing.
+        - `Video`: Video generation.
+        - `MultiModal`: Multimodal.
+        - `Embedding`: Vector embedding.
+        - `Rerank`: Reranking.
+        - `Others`: Others.
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -489,7 +521,15 @@ class HttpApi(pulumi.CustomResource):
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] http_api_name: Perform an exact search by name.
-        :param pulumi.Input[_builtins.str] model_category: AI model category
+        :param pulumi.Input[_builtins.str] model_category: The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+               - `Text`: Text generation.
+               - `Image`: Image generation.
+               - `Audio`: Audio processing.
+               - `Video`: Video generation.
+               - `MultiModal`: Multimodal.
+               - `Embedding`: Vector embedding.
+               - `Rerank`: Reranking.
+               - `Others`: Others.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocols: List of API access protocols. Valid values: `HTTP`, `HTTPS`.
@@ -643,7 +683,15 @@ class HttpApi(pulumi.CustomResource):
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] http_api_name: Perform an exact search by name.
-        :param pulumi.Input[_builtins.str] model_category: AI model category
+        :param pulumi.Input[_builtins.str] model_category: The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+               - `Text`: Text generation.
+               - `Image`: Image generation.
+               - `Audio`: Audio processing.
+               - `Video`: Video generation.
+               - `MultiModal`: Multimodal.
+               - `Embedding`: Vector embedding.
+               - `Rerank`: Reranking.
+               - `Others`: Others.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocols: List of API access protocols. Valid values: `HTTP`, `HTTPS`.
@@ -757,7 +805,15 @@ class HttpApi(pulumi.CustomResource):
     @pulumi.getter(name="modelCategory")
     def model_category(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        AI model category
+        The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+        - `Text`: Text generation.
+        - `Image`: Image generation.
+        - `Audio`: Audio processing.
+        - `Video`: Video generation.
+        - `MultiModal`: Multimodal.
+        - `Embedding`: Vector embedding.
+        - `Rerank`: Reranking.
+        - `Others`: Others.
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """

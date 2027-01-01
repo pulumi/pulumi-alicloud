@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetDataBackupsBackup {
     /**
-     * @return The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+     * @return (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
      * 
      */
     private String backupEndTime;
     /**
-     * @return The end time of the backup (local time).
+     * @return (String) The end time of the backup (local time).
      * 
      */
     private String backupEndTimeLocal;
     /**
-     * @return Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+     * @return (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
      * 
      */
     private String backupMethod;
@@ -32,32 +32,32 @@ public final class GetDataBackupsBackup {
      */
     private String backupMode;
     /**
-     * @return The ID of the backup set.
+     * @return (String) The ID of the backup set.
      * 
      */
     private String backupSetId;
     /**
-     * @return The size of the backup file. Unit: Byte.
+     * @return (Int) The size of the backup file. Unit: Byte.
      * 
      */
     private Integer backupSize;
     /**
-     * @return The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+     * @return (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
      * 
      */
     private String backupStartTime;
     /**
-     * @return The start time of the backup (local time).
+     * @return (String) The start time of the backup (local time).
      * 
      */
     private String backupStartTimeLocal;
     /**
-     * @return The name of the recovery point or full backup set.
+     * @return (String) The name of the recovery point or full backup set.
      * 
      */
     private String baksetName;
     /**
-     * @return -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+     * @return (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
      * 
      */
     private Integer consistentTime;
@@ -79,21 +79,21 @@ public final class GetDataBackupsBackup {
 
     private GetDataBackupsBackup() {}
     /**
-     * @return The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+     * @return (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
      * 
      */
     public String backupEndTime() {
         return this.backupEndTime;
     }
     /**
-     * @return The end time of the backup (local time).
+     * @return (String) The end time of the backup (local time).
      * 
      */
     public String backupEndTimeLocal() {
         return this.backupEndTimeLocal;
     }
     /**
-     * @return Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+     * @return (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
      * 
      */
     public String backupMethod() {
@@ -107,42 +107,42 @@ public final class GetDataBackupsBackup {
         return this.backupMode;
     }
     /**
-     * @return The ID of the backup set.
+     * @return (String) The ID of the backup set.
      * 
      */
     public String backupSetId() {
         return this.backupSetId;
     }
     /**
-     * @return The size of the backup file. Unit: Byte.
+     * @return (Int) The size of the backup file. Unit: Byte.
      * 
      */
     public Integer backupSize() {
         return this.backupSize;
     }
     /**
-     * @return The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+     * @return (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
      * 
      */
     public String backupStartTime() {
         return this.backupStartTime;
     }
     /**
-     * @return The start time of the backup (local time).
+     * @return (String) The start time of the backup (local time).
      * 
      */
     public String backupStartTimeLocal() {
         return this.backupStartTimeLocal;
     }
     /**
-     * @return The name of the recovery point or full backup set.
+     * @return (String) The name of the recovery point or full backup set.
      * 
      */
     public String baksetName() {
         return this.baksetName;
     }
     /**
-     * @return -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+     * @return (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
      * 
      */
     public Integer consistentTime() {

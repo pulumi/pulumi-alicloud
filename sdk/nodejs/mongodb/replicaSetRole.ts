@@ -111,7 +111,7 @@ export class ReplicaSetRole extends pulumi.CustomResource {
     }
 
     /**
-     * The connection address of the role.
+     * (String) The connection address of the role.
      */
     declare public /*out*/ readonly connectionDomain: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class ReplicaSetRole extends pulumi.CustomResource {
      */
     declare public readonly networkType: pulumi.Output<string>;
     /**
-     * The role of the related connection string.
+     * (String) The role of the related connection string.
      */
     declare public /*out*/ readonly replicaSetRole: pulumi.Output<string>;
     /**
@@ -190,7 +190,7 @@ export class ReplicaSetRole extends pulumi.CustomResource {
  */
 export interface ReplicaSetRoleState {
     /**
-     * The connection address of the role.
+     * (String) The connection address of the role.
      */
     connectionDomain?: pulumi.Input<string | undefined>;
     /**
@@ -212,7 +212,7 @@ export interface ReplicaSetRoleState {
      */
     networkType?: pulumi.Input<string | undefined>;
     /**
-     * The role of the related connection string.
+     * (String) The role of the related connection string.
      */
     replicaSetRole?: pulumi.Input<string | undefined>;
     /**

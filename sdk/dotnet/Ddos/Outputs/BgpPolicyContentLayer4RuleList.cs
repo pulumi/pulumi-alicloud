@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class BgpPolicyContentLayer4RuleList
     {
         /// <summary>
-        /// 1 for observation 2 for blocking.
+        /// The action of the layer 4 rule. Valid values: `Observe` and `Block`.
         /// </summary>
         public readonly string Action;
         /// <summary>

@@ -78,7 +78,7 @@ class GetTransitRouteTableAggregationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Transit Route Table Aggregation names.
+        (List) A list of Transit Route Table Aggregation names.
         """
         return pulumi.get(self, "names")
 
@@ -91,7 +91,7 @@ class GetTransitRouteTableAggregationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Transit Route Table Aggregation.
+        (String) The status of the Transit Route Table Aggregation.
         """
         return pulumi.get(self, "status")
 
@@ -99,7 +99,7 @@ class GetTransitRouteTableAggregationsResult:
     @pulumi.getter(name="transitRouteTableAggregationCidr")
     def transit_route_table_aggregation_cidr(self) -> Optional[_builtins.str]:
         """
-        The destination CIDR block of the aggregate route.
+        (String) The destination CIDR block of the aggregate route.
         """
         return pulumi.get(self, "transit_route_table_aggregation_cidr")
 
@@ -107,7 +107,7 @@ class GetTransitRouteTableAggregationsResult:
     @pulumi.getter(name="transitRouteTableAggregations")
     def transit_route_table_aggregations(self) -> Sequence['outputs.GetTransitRouteTableAggregationsTransitRouteTableAggregationResult']:
         """
-        A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+        A list of Cen Transit Route Table Aggregations.
         """
         return pulumi.get(self, "transit_route_table_aggregations")
 
@@ -115,7 +115,7 @@ class GetTransitRouteTableAggregationsResult:
     @pulumi.getter(name="transitRouteTableId")
     def transit_route_table_id(self) -> _builtins.str:
         """
-        The ID of the route table of the Enterprise Edition transit router.
+        (String) The ID of the route table of the Enterprise Edition transit router.
         """
         return pulumi.get(self, "transit_route_table_id")
 
@@ -147,7 +147,7 @@ def get_transit_route_table_aggregations(ids: Optional[Sequence[_builtins.str]] 
     """
     This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.202.0+.
+    > **NOTE:** Available since v1.202.0+.
 
     ## Example Usage
 
@@ -203,7 +203,7 @@ def get_transit_route_table_aggregations_output(ids: pulumi.Input[Optional[Seque
     """
     This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.202.0+.
+    > **NOTE:** Available since v1.202.0+.
 
     ## Example Usage
 

@@ -23,6 +23,12 @@ __all__ = [
     'DispatchRuleNotifyRule',
     'DispatchRuleNotifyRuleNotifyObject',
     'DispatchRuleNotifyTemplate',
+    'NotificationPolicyGroupRule',
+    'NotificationPolicyMatchingRule',
+    'NotificationPolicyMatchingRuleMatchingCondition',
+    'NotificationPolicyNotifyRule',
+    'NotificationPolicyNotifyRuleNotifyObject',
+    'NotificationPolicyNotifyTemplate',
     'PrometheusAlertRuleAnnotation',
     'PrometheusAlertRuleLabel',
     'SyntheticTaskAvailableAssertion',
@@ -105,7 +111,7 @@ class DispatchRuleGroupRule(dict):
         :param _builtins.int group_wait_time: The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
         :param Sequence[_builtins.str] grouping_fields: The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
         :param _builtins.int group_id: The ID of the group rule.
-        :param _builtins.int repeat_interval: The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        :param _builtins.int repeat_interval: The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         """
         pulumi.set(__self__, "group_interval", group_interval)
         pulumi.set(__self__, "group_wait_time", group_wait_time)
@@ -151,7 +157,7 @@ class DispatchRuleGroupRule(dict):
     @pulumi.getter(name="repeatInterval")
     def repeat_interval(self) -> Optional[_builtins.int]:
         """
-        The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         """
         return pulumi.get(self, "repeat_interval")
 
@@ -317,7 +323,7 @@ class DispatchRuleNotifyRule(dict):
                  notify_objects: Sequence['outputs.DispatchRuleNotifyRuleNotifyObject'],
                  notify_start_time: _builtins.str):
         """
-        :param Sequence[_builtins.str] notify_channels: The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+        :param Sequence[_builtins.str] notify_channels: The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
         :param _builtins.str notify_end_time: End time of notification.
         :param Sequence['DispatchRuleNotifyRuleNotifyObjectArgs'] notify_objects: Sets the notification object. See `notify_objects` below.
         :param _builtins.str notify_start_time: Start time of notification.
@@ -331,7 +337,7 @@ class DispatchRuleNotifyRule(dict):
     @pulumi.getter(name="notifyChannels")
     def notify_channels(self) -> Sequence[_builtins.str]:
         """
-        The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+        The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
         """
         return pulumi.get(self, "notify_channels")
 
@@ -388,7 +394,7 @@ class DispatchRuleNotifyRuleNotifyObject(dict):
         """
         :param _builtins.str name: The name of the contact or contact group.
         :param _builtins.str notify_object_id: The ID of the contact or contact group.
-        :param _builtins.str notify_type: The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+        :param _builtins.str notify_type: The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "notify_object_id", notify_object_id)
@@ -414,7 +420,7 @@ class DispatchRuleNotifyRuleNotifyObject(dict):
     @pulumi.getter(name="notifyType")
     def notify_type(self) -> _builtins.str:
         """
-        The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+        The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
         """
         return pulumi.get(self, "notify_type")
 
@@ -559,6 +565,449 @@ class DispatchRuleNotifyTemplate(dict):
 
 
 @pulumi.output_type
+class NotificationPolicyGroupRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupInterval":
+            suggest = "group_interval"
+        elif key == "groupWait":
+            suggest = "group_wait"
+        elif key == "groupingFields":
+            suggest = "grouping_fields"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotificationPolicyGroupRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotificationPolicyGroupRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotificationPolicyGroupRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group_interval: Optional[_builtins.int] = None,
+                 group_wait: Optional[_builtins.int] = None,
+                 grouping_fields: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.int group_interval: The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+        :param _builtins.int group_wait: The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+        :param Sequence[_builtins.str] grouping_fields: The grouping fields. An empty list is sent as an empty grouping array; omit the entire `group_rule` block to use the service's `alertname` grouping. Available since v2.2.0.
+        """
+        if group_interval is not None:
+            pulumi.set(__self__, "group_interval", group_interval)
+        if group_wait is not None:
+            pulumi.set(__self__, "group_wait", group_wait)
+        if grouping_fields is not None:
+            pulumi.set(__self__, "grouping_fields", grouping_fields)
+
+    @_builtins.property
+    @pulumi.getter(name="groupInterval")
+    def group_interval(self) -> Optional[_builtins.int]:
+        """
+        The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "group_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="groupWait")
+    def group_wait(self) -> Optional[_builtins.int]:
+        """
+        The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "group_wait")
+
+    @_builtins.property
+    @pulumi.getter(name="groupingFields")
+    def grouping_fields(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The grouping fields. An empty list is sent as an empty grouping array; omit the entire `group_rule` block to use the service's `alertname` grouping. Available since v2.2.0.
+        """
+        return pulumi.get(self, "grouping_fields")
+
+
+@pulumi.output_type
+class NotificationPolicyMatchingRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "matchingConditions":
+            suggest = "matching_conditions"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotificationPolicyMatchingRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotificationPolicyMatchingRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotificationPolicyMatchingRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 matching_conditions: Sequence['outputs.NotificationPolicyMatchingRuleMatchingCondition']):
+        """
+        :param Sequence['NotificationPolicyMatchingRuleMatchingConditionArgs'] matching_conditions: The matching conditions. See `matching_conditions` below. Available since v2.2.0.
+        """
+        pulumi.set(__self__, "matching_conditions", matching_conditions)
+
+    @_builtins.property
+    @pulumi.getter(name="matchingConditions")
+    def matching_conditions(self) -> Sequence['outputs.NotificationPolicyMatchingRuleMatchingCondition']:
+        """
+        The matching conditions. See `matching_conditions` below. Available since v2.2.0.
+        """
+        return pulumi.get(self, "matching_conditions")
+
+
+@pulumi.output_type
+class NotificationPolicyMatchingRuleMatchingCondition(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 operator: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: The key of the matching condition. Available since v2.2.0.
+        :param _builtins.str operator: The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+        :param _builtins.str value: The value of the matching condition. Available since v2.2.0.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        The key of the matching condition. Available since v2.2.0.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value of the matching condition. Available since v2.2.0.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class NotificationPolicyNotifyRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "notifyChannels":
+            suggest = "notify_channels"
+        elif key == "notifyEndTime":
+            suggest = "notify_end_time"
+        elif key == "notifyObjects":
+            suggest = "notify_objects"
+        elif key == "notifyStartTime":
+            suggest = "notify_start_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotificationPolicyNotifyRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotificationPolicyNotifyRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotificationPolicyNotifyRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 notify_channels: Optional[Sequence[_builtins.str]] = None,
+                 notify_end_time: Optional[_builtins.str] = None,
+                 notify_objects: Optional[Sequence['outputs.NotificationPolicyNotifyRuleNotifyObject']] = None,
+                 notify_start_time: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] notify_channels: The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+        :param _builtins.str notify_end_time: The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        :param Sequence['NotificationPolicyNotifyRuleNotifyObjectArgs'] notify_objects: The notification objects. See `notify_objects` below. Available since v2.2.0.
+        :param _builtins.str notify_start_time: The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        """
+        if notify_channels is not None:
+            pulumi.set(__self__, "notify_channels", notify_channels)
+        if notify_end_time is not None:
+            pulumi.set(__self__, "notify_end_time", notify_end_time)
+        if notify_objects is not None:
+            pulumi.set(__self__, "notify_objects", notify_objects)
+        if notify_start_time is not None:
+            pulumi.set(__self__, "notify_start_time", notify_start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyChannels")
+    def notify_channels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_channels")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyEndTime")
+    def notify_end_time(self) -> Optional[_builtins.str]:
+        """
+        The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_end_time")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjects")
+    def notify_objects(self) -> Optional[Sequence['outputs.NotificationPolicyNotifyRuleNotifyObject']]:
+        """
+        The notification objects. See `notify_objects` below. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_objects")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyStartTime")
+    def notify_start_time(self) -> Optional[_builtins.str]:
+        """
+        The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_start_time")
+
+
+@pulumi.output_type
+class NotificationPolicyNotifyRuleNotifyObject(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "notifyChannels":
+            suggest = "notify_channels"
+        elif key == "notifyObjectId":
+            suggest = "notify_object_id"
+        elif key == "notifyObjectName":
+            suggest = "notify_object_name"
+        elif key == "notifyObjectType":
+            suggest = "notify_object_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotificationPolicyNotifyRuleNotifyObject. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotificationPolicyNotifyRuleNotifyObject.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotificationPolicyNotifyRuleNotifyObject.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 notify_channels: Optional[Sequence[_builtins.str]] = None,
+                 notify_object_id: Optional[_builtins.int] = None,
+                 notify_object_name: Optional[_builtins.str] = None,
+                 notify_object_type: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] notify_channels: The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+        :param _builtins.int notify_object_id: The ID of the notification object. Available since v2.2.0.
+        :param _builtins.str notify_object_name: The name of the notification object. Available since v2.2.0.
+        :param _builtins.str notify_object_type: The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+        """
+        if notify_channels is not None:
+            pulumi.set(__self__, "notify_channels", notify_channels)
+        if notify_object_id is not None:
+            pulumi.set(__self__, "notify_object_id", notify_object_id)
+        if notify_object_name is not None:
+            pulumi.set(__self__, "notify_object_name", notify_object_name)
+        if notify_object_type is not None:
+            pulumi.set(__self__, "notify_object_type", notify_object_type)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyChannels")
+    def notify_channels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_channels")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjectId")
+    def notify_object_id(self) -> Optional[_builtins.int]:
+        """
+        The ID of the notification object. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_object_id")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjectName")
+    def notify_object_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the notification object. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_object_name")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjectType")
+    def notify_object_type(self) -> Optional[_builtins.str]:
+        """
+        The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_object_type")
+
+
+@pulumi.output_type
+class NotificationPolicyNotifyTemplate(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "emailContent":
+            suggest = "email_content"
+        elif key == "emailRecoverContent":
+            suggest = "email_recover_content"
+        elif key == "emailRecoverTitle":
+            suggest = "email_recover_title"
+        elif key == "emailTitle":
+            suggest = "email_title"
+        elif key == "robotContent":
+            suggest = "robot_content"
+        elif key == "smsContent":
+            suggest = "sms_content"
+        elif key == "smsRecoverContent":
+            suggest = "sms_recover_content"
+        elif key == "ttsContent":
+            suggest = "tts_content"
+        elif key == "ttsRecoverContent":
+            suggest = "tts_recover_content"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotificationPolicyNotifyTemplate. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotificationPolicyNotifyTemplate.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotificationPolicyNotifyTemplate.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 email_content: Optional[_builtins.str] = None,
+                 email_recover_content: Optional[_builtins.str] = None,
+                 email_recover_title: Optional[_builtins.str] = None,
+                 email_title: Optional[_builtins.str] = None,
+                 robot_content: Optional[_builtins.str] = None,
+                 sms_content: Optional[_builtins.str] = None,
+                 sms_recover_content: Optional[_builtins.str] = None,
+                 tts_content: Optional[_builtins.str] = None,
+                 tts_recover_content: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str email_content: The content of the email alert notification. Available since v2.2.0.
+        :param _builtins.str email_recover_content: The content of the email recovery notification. Available since v2.2.0.
+        :param _builtins.str email_recover_title: The title of the email recovery notification. Available since v2.2.0.
+        :param _builtins.str email_title: The title of the email alert notification. Available since v2.2.0.
+        :param _builtins.str robot_content: The content of the robot alert notification. Available since v2.2.0.
+        :param _builtins.str sms_content: The content of the SMS alert notification. Available since v2.2.0.
+        :param _builtins.str sms_recover_content: The content of the SMS recovery notification. Available since v2.2.0.
+        :param _builtins.str tts_content: The content of the TTS alert notification. Available since v2.2.0.
+        :param _builtins.str tts_recover_content: The content of the TTS recovery notification. Available since v2.2.0.
+        """
+        if email_content is not None:
+            pulumi.set(__self__, "email_content", email_content)
+        if email_recover_content is not None:
+            pulumi.set(__self__, "email_recover_content", email_recover_content)
+        if email_recover_title is not None:
+            pulumi.set(__self__, "email_recover_title", email_recover_title)
+        if email_title is not None:
+            pulumi.set(__self__, "email_title", email_title)
+        if robot_content is not None:
+            pulumi.set(__self__, "robot_content", robot_content)
+        if sms_content is not None:
+            pulumi.set(__self__, "sms_content", sms_content)
+        if sms_recover_content is not None:
+            pulumi.set(__self__, "sms_recover_content", sms_recover_content)
+        if tts_content is not None:
+            pulumi.set(__self__, "tts_content", tts_content)
+        if tts_recover_content is not None:
+            pulumi.set(__self__, "tts_recover_content", tts_recover_content)
+
+    @_builtins.property
+    @pulumi.getter(name="emailContent")
+    def email_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the email alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_content")
+
+    @_builtins.property
+    @pulumi.getter(name="emailRecoverContent")
+    def email_recover_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the email recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_recover_content")
+
+    @_builtins.property
+    @pulumi.getter(name="emailRecoverTitle")
+    def email_recover_title(self) -> Optional[_builtins.str]:
+        """
+        The title of the email recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_recover_title")
+
+    @_builtins.property
+    @pulumi.getter(name="emailTitle")
+    def email_title(self) -> Optional[_builtins.str]:
+        """
+        The title of the email alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_title")
+
+    @_builtins.property
+    @pulumi.getter(name="robotContent")
+    def robot_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the robot alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "robot_content")
+
+    @_builtins.property
+    @pulumi.getter(name="smsContent")
+    def sms_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the SMS alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "sms_content")
+
+    @_builtins.property
+    @pulumi.getter(name="smsRecoverContent")
+    def sms_recover_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the SMS recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "sms_recover_content")
+
+    @_builtins.property
+    @pulumi.getter(name="ttsContent")
+    def tts_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the TTS alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "tts_content")
+
+    @_builtins.property
+    @pulumi.getter(name="ttsRecoverContent")
+    def tts_recover_content(self) -> Optional[_builtins.str]:
+        """
+        The content of the TTS recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "tts_recover_content")
+
+
+@pulumi.output_type
 class PrometheusAlertRuleAnnotation(dict):
     def __init__(__self__, *,
                  name: Optional[_builtins.str] = None,
@@ -629,7 +1078,7 @@ class SyntheticTaskAvailableAssertion(dict):
                  target: Optional[_builtins.str] = None):
         """
         :param _builtins.str expect: Expected value.
-        :param _builtins.str operator: Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+        :param _builtins.str operator: Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `n_exist`: does not exist; belong: belongs to; `reg_match`: regular matching.
         :param _builtins.str type: Assertion type, including: httpresead, httpresead, HttpResBody, HttpResBodyJson, httpressetime, IcmpPackLoss (packet loss rate), IcmpPackMaxLatency (maximum packet delay ms), icmppackwebscreen, fmppackavglatency (average delay rendering), TraceRouteHops (number of hops), dnsarecname, websiteOnload (full load time), see the supplement below for specific use.
         :param _builtins.str target: Check the target. If the target is HttpResCode, HttpResBody, or httpressetime, you do not need to specify the target. If the target is HttpResHead, you need to specify the key in the header. If the target is HttpResHead, you need to use jsonPath.
         """
@@ -651,7 +1100,7 @@ class SyntheticTaskAvailableAssertion(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+        Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `n_exist`: does not exist; belong: belongs to; `reg_match`: regular matching.
         """
         return pulumi.get(self, "operator")
 
@@ -1348,7 +1797,7 @@ class SyntheticTaskMonitorConfFileDownload(dict):
                - 0: Do not validate
                - 1: Validation string
                - 2:MD5 validation.
-        :param _builtins.str white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        :param _builtins.str white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         pulumi.set(__self__, "target_url", target_url)
         if connection_timeout is not None:
@@ -1536,7 +1985,7 @@ class SyntheticTaskMonitorConfFileDownload(dict):
     @pulumi.getter(name="whiteList")
     def white_list(self) -> Optional[_builtins.str]:
         """
-        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         return pulumi.get(self, "white_list")
 
@@ -1948,7 +2397,7 @@ class SyntheticTaskMonitorConfStream(dict):
         :param _builtins.int stream_monitor_timeout: Monitoring duration, in seconds, up to 60s, not 60 by default.
         :param _builtins.int stream_type: Audio and video flags: 0-video, 1-audio.
         :param _builtins.str target_url: The target URL.
-        :param _builtins.str white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        :param _builtins.str white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         if custom_header_content is not None:
             pulumi.set(__self__, "custom_header_content", custom_header_content)
@@ -2021,7 +2470,7 @@ class SyntheticTaskMonitorConfStream(dict):
     @pulumi.getter(name="whiteList")
     def white_list(self) -> Optional[_builtins.str]:
         """
-        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         return pulumi.get(self, "white_list")
 
@@ -2113,14 +2562,14 @@ class SyntheticTaskMonitorConfWebsite(dict):
                - 0: not disabled
                - 1 (default): Disabled.
         :param _builtins.int disable_compression: The Accept-Encoding field is used to determine whether to Accept compressed files. 0-do not disable, 1-disable, the default is 0.
-        :param _builtins.str dns_hijack_whitelist: When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        :param _builtins.str dns_hijack_whitelist: When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         :param _builtins.str element_blacklist: If an element configured in the element blacklist appears during page loading, the element is not requested to be loaded.
         :param _builtins.int filter_invalid_ip: Whether to filter invalid IP parameters. 0: filter, 1: do not filter. The default value is 0.
         :param _builtins.int flow_hijack_jump_times: Identify elements: Set the total number of elements on the Browse page.
         :param _builtins.str flow_hijack_logo: Hijacking ID: Set the matching key information. Enter the hijacking keyword or key element, with an asterisk (*) allowed.
         :param _builtins.int ignore_certificate_error: Whether to ignore certificate errors during certificate verification in SSL Handshake and continue browsing. 0-do not ignore, 1-ignore. The default value is 1.
         :param _builtins.int monitor_timeout: Monitoring timeout, in ms. Not required, 20000 by default.
-        :param _builtins.str page_tamper: Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+        :param _builtins.str page_tamper: Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
         :param _builtins.int redirection: When redirection occurs, whether to continue browsing, 0-No, 1-Yes, the default is 1.
         :param _builtins.int slow_element_threshold: The slow element threshold, in ms, is 5000 by default and can be selected from 1 to 300000ms.
         :param _builtins.str verify_string_blacklist: The verification string is an arbitrary string in the source code of the monitoring page. If the source code returned by the client contains any of the blacklisted strings, 650 error is returned. Multiple strings are separated by a vertical bar (|).
@@ -2224,7 +2673,7 @@ class SyntheticTaskMonitorConfWebsite(dict):
     @pulumi.getter(name="dnsHijackWhitelist")
     def dns_hijack_whitelist(self) -> Optional[_builtins.str]:
         """
-        When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         return pulumi.get(self, "dns_hijack_whitelist")
 
@@ -2280,7 +2729,7 @@ class SyntheticTaskMonitorConfWebsite(dict):
     @pulumi.getter(name="pageTamper")
     def page_tamper(self) -> Optional[_builtins.str]:
         """
-        Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+        Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
         """
         return pulumi.get(self, "page_tamper")
 
@@ -2340,17 +2789,17 @@ class GetAddonReleasesReleaseResult(dict):
                  id: _builtins.str,
                  region_id: _builtins.str):
         """
-        :param _builtins.str addon_name: The name of the add-on.
-        :param _builtins.str addon_release_name: The name of the Addon Release.
-        :param _builtins.str addon_version: The version of the add-on.
-        :param _builtins.int alert_rule_count: The number of alert rules.
-        :param _builtins.str aliyun_lang: The language.
-        :param _builtins.str create_time: The time when the add-on was created.
-        :param _builtins.int dashboard_count: The number of dashboards.
+        :param _builtins.str addon_name: (String) The name of the add-on.
+        :param _builtins.str addon_release_name: (String) The name of the Addon Release.
+        :param _builtins.str addon_version: (String) The version of the add-on.
+        :param _builtins.int alert_rule_count: (Int) The number of alert rules.
+        :param _builtins.str aliyun_lang: (String) The language.
+        :param _builtins.str create_time: (String) The time when the add-on was created.
+        :param _builtins.int dashboard_count: (Int) The number of dashboards.
         :param _builtins.str environment_id: The environment ID.
-        :param _builtins.int exporter_count: The number of exporters.
-        :param _builtins.str id: The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
-        :param _builtins.str region_id: The region ID.
+        :param _builtins.int exporter_count: (Int) The number of exporters.
+        :param _builtins.str id: (String) The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
+        :param _builtins.str region_id: (String) The region ID.
         """
         pulumi.set(__self__, "addon_name", addon_name)
         pulumi.set(__self__, "addon_release_name", addon_release_name)
@@ -2368,7 +2817,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="addonName")
     def addon_name(self) -> _builtins.str:
         """
-        The name of the add-on.
+        (String) The name of the add-on.
         """
         return pulumi.get(self, "addon_name")
 
@@ -2376,7 +2825,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="addonReleaseName")
     def addon_release_name(self) -> _builtins.str:
         """
-        The name of the Addon Release.
+        (String) The name of the Addon Release.
         """
         return pulumi.get(self, "addon_release_name")
 
@@ -2384,7 +2833,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="addonVersion")
     def addon_version(self) -> _builtins.str:
         """
-        The version of the add-on.
+        (String) The version of the add-on.
         """
         return pulumi.get(self, "addon_version")
 
@@ -2392,7 +2841,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="alertRuleCount")
     def alert_rule_count(self) -> _builtins.int:
         """
-        The number of alert rules.
+        (Int) The number of alert rules.
         """
         return pulumi.get(self, "alert_rule_count")
 
@@ -2400,7 +2849,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="aliyunLang")
     def aliyun_lang(self) -> _builtins.str:
         """
-        The language.
+        (String) The language.
         """
         return pulumi.get(self, "aliyun_lang")
 
@@ -2408,7 +2857,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the add-on was created.
+        (String) The time when the add-on was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -2416,7 +2865,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="dashboardCount")
     def dashboard_count(self) -> _builtins.int:
         """
-        The number of dashboards.
+        (Int) The number of dashboards.
         """
         return pulumi.get(self, "dashboard_count")
 
@@ -2432,7 +2881,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="exporterCount")
     def exporter_count(self) -> _builtins.int:
         """
-        The number of exporters.
+        (Int) The number of exporters.
         """
         return pulumi.get(self, "exporter_count")
 
@@ -2440,7 +2889,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
+        (String) The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -2448,7 +2897,7 @@ class GetAddonReleasesReleaseResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -2462,11 +2911,11 @@ class GetAlertContactGroupsGroupResult(dict):
                  create_time: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str alert_contact_group_id: The first ID of the resource.
+        :param _builtins.str alert_contact_group_id: (String) The first ID of the resource.
         :param _builtins.str alert_contact_group_name: The name of the resource.
-        :param Sequence[_builtins.str] contact_ids: contact ids.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str id: The ID of the Alert Contact Group.
+        :param Sequence[_builtins.str] contact_ids: (List) contact ids.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str id: (String) The ID of the Alert Contact Group.
         """
         pulumi.set(__self__, "alert_contact_group_id", alert_contact_group_id)
         pulumi.set(__self__, "alert_contact_group_name", alert_contact_group_name)
@@ -2478,7 +2927,7 @@ class GetAlertContactGroupsGroupResult(dict):
     @pulumi.getter(name="alertContactGroupId")
     def alert_contact_group_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "alert_contact_group_id")
 
@@ -2494,7 +2943,7 @@ class GetAlertContactGroupsGroupResult(dict):
     @pulumi.getter(name="contactIds")
     def contact_ids(self) -> Sequence[_builtins.str]:
         """
-        contact ids.
+        (List) contact ids.
         """
         return pulumi.get(self, "contact_ids")
 
@@ -2502,7 +2951,7 @@ class GetAlertContactGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -2510,7 +2959,7 @@ class GetAlertContactGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Alert Contact Group.
+        (String) The ID of the Alert Contact Group.
         """
         return pulumi.get(self, "id")
 
@@ -2528,15 +2977,15 @@ class GetAlertContactsContactResult(dict):
                  system_noc: _builtins.bool,
                  webhook: _builtins.str):
         """
-        :param _builtins.str alert_contact_id: Contact ID.
+        :param _builtins.str alert_contact_id: (String) Contact ID.
         :param _builtins.str alert_contact_name: The name of the alert contact.
-        :param _builtins.str create_time: The Creation Time Timestamp.
-        :param _builtins.str ding_robot_webhook_url: The webhook URL of the DingTalk chatbot.
+        :param _builtins.str create_time: (String) The Creation Time Timestamp.
+        :param _builtins.str ding_robot_webhook_url: (String) The webhook URL of the DingTalk chatbot.
         :param _builtins.str email: The email address of the alert contact.
-        :param _builtins.str id: The ID of the Alert Contact.
+        :param _builtins.str id: (String) The ID of the Alert Contact.
         :param _builtins.str phone_num: The mobile number of the alert contact.
-        :param _builtins.bool system_noc: Specifies whether the alert contact receives system notifications.
-        :param _builtins.str webhook: Webhook Information.
+        :param _builtins.bool system_noc: (Bool) Specifies whether the alert contact receives system notifications.
+        :param _builtins.str webhook: (String) Webhook Information.
         """
         pulumi.set(__self__, "alert_contact_id", alert_contact_id)
         pulumi.set(__self__, "alert_contact_name", alert_contact_name)
@@ -2552,7 +3001,7 @@ class GetAlertContactsContactResult(dict):
     @pulumi.getter(name="alertContactId")
     def alert_contact_id(self) -> _builtins.str:
         """
-        Contact ID.
+        (String) Contact ID.
         """
         return pulumi.get(self, "alert_contact_id")
 
@@ -2568,7 +3017,7 @@ class GetAlertContactsContactResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Creation Time Timestamp.
+        (String) The Creation Time Timestamp.
         """
         return pulumi.get(self, "create_time")
 
@@ -2576,7 +3025,7 @@ class GetAlertContactsContactResult(dict):
     @pulumi.getter(name="dingRobotWebhookUrl")
     def ding_robot_webhook_url(self) -> _builtins.str:
         """
-        The webhook URL of the DingTalk chatbot.
+        (String) The webhook URL of the DingTalk chatbot.
         """
         return pulumi.get(self, "ding_robot_webhook_url")
 
@@ -2592,7 +3041,7 @@ class GetAlertContactsContactResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Alert Contact.
+        (String) The ID of the Alert Contact.
         """
         return pulumi.get(self, "id")
 
@@ -2608,7 +3057,7 @@ class GetAlertContactsContactResult(dict):
     @pulumi.getter(name="systemNoc")
     def system_noc(self) -> _builtins.bool:
         """
-        Specifies whether the alert contact receives system notifications.
+        (Bool) Specifies whether the alert contact receives system notifications.
         """
         return pulumi.get(self, "system_noc")
 
@@ -2616,7 +3065,7 @@ class GetAlertContactsContactResult(dict):
     @pulumi.getter
     def webhook(self) -> _builtins.str:
         """
-        Webhook Information.
+        (String) Webhook Information.
         """
         return pulumi.get(self, "webhook")
 
@@ -2633,14 +3082,14 @@ class GetAlertRobotsRobotResult(dict):
                  robot_name: _builtins.str,
                  robot_type: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str daily_noc: Specifies whether the alert robot receives daily notifications.
-        :param _builtins.str daily_noc_time: The time of the daily notification.
-        :param _builtins.str id: The ID of the Alert Robot.
-        :param _builtins.str robot_addr: The webhook url of the robot.
-        :param _builtins.str robot_id: The id of the robot.
-        :param _builtins.str robot_name: The name of the robot.
-        :param _builtins.str robot_type: The robot type.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str daily_noc: (String) Specifies whether the alert robot receives daily notifications.
+        :param _builtins.str daily_noc_time: (String) The time of the daily notification.
+        :param _builtins.str id: (String) The ID of the Alert Robot.
+        :param _builtins.str robot_addr: (String) The webhook url of the robot.
+        :param _builtins.str robot_id: (String) The id of the robot.
+        :param _builtins.str robot_name: (String) The name of the robot.
+        :param _builtins.str robot_type: The robot type. Supported values:
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "daily_noc", daily_noc)
@@ -2655,7 +3104,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -2663,7 +3112,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="dailyNoc")
     def daily_noc(self) -> _builtins.str:
         """
-        Specifies whether the alert robot receives daily notifications.
+        (String) Specifies whether the alert robot receives daily notifications.
         """
         return pulumi.get(self, "daily_noc")
 
@@ -2671,7 +3120,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="dailyNocTime")
     def daily_noc_time(self) -> _builtins.str:
         """
-        The time of the daily notification.
+        (String) The time of the daily notification.
         """
         return pulumi.get(self, "daily_noc_time")
 
@@ -2679,7 +3128,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Alert Robot.
+        (String) The ID of the Alert Robot.
         """
         return pulumi.get(self, "id")
 
@@ -2687,7 +3136,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="robotAddr")
     def robot_addr(self) -> _builtins.str:
         """
-        The webhook url of the robot.
+        (String) The webhook url of the robot.
         """
         return pulumi.get(self, "robot_addr")
 
@@ -2695,7 +3144,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="robotId")
     def robot_id(self) -> _builtins.str:
         """
-        The id of the robot.
+        (String) The id of the robot.
         """
         return pulumi.get(self, "robot_id")
 
@@ -2703,7 +3152,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="robotName")
     def robot_name(self) -> _builtins.str:
         """
-        The name of the robot.
+        (String) The name of the robot.
         """
         return pulumi.get(self, "robot_name")
 
@@ -2711,7 +3160,7 @@ class GetAlertRobotsRobotResult(dict):
     @pulumi.getter(name="robotType")
     def robot_type(self) -> _builtins.str:
         """
-        The robot type.
+        The robot type. Supported values:
         """
         return pulumi.get(self, "robot_type")
 
@@ -2728,14 +3177,14 @@ class GetDispatchRulesRuleResult(dict):
                  notify_templates: Sequence['outputs.GetDispatchRulesRuleNotifyTemplateResult'],
                  status: _builtins.str):
         """
-        :param _builtins.str dispatch_rule_id: Dispatch rule ID.
+        :param _builtins.str dispatch_rule_id: (String) Dispatch rule ID.
         :param _builtins.str dispatch_rule_name: The name of the dispatch rule.
         :param Sequence['GetDispatchRulesRuleGroupRuleArgs'] group_rules: Sets the event group.
-        :param _builtins.str id: The ID of the Dispatch Rule.
+        :param _builtins.str id: (String) The ID of the Dispatch Rule.
         :param Sequence['GetDispatchRulesRuleLabelMatchExpressionGridArgs'] label_match_expression_grids: Sets the dispatch rule.
         :param Sequence['GetDispatchRulesRuleNotifyRuleArgs'] notify_rules: Sets the notification rule.
         :param Sequence['GetDispatchRulesRuleNotifyTemplateArgs'] notify_templates: (Available since v1.238.0) The notification method.
-        :param _builtins.str status: The resource status of Alert Dispatch Rule.
+        :param _builtins.str status: (String) The resource status of Alert Dispatch Rule.
         """
         pulumi.set(__self__, "dispatch_rule_id", dispatch_rule_id)
         pulumi.set(__self__, "dispatch_rule_name", dispatch_rule_name)
@@ -2750,7 +3199,7 @@ class GetDispatchRulesRuleResult(dict):
     @pulumi.getter(name="dispatchRuleId")
     def dispatch_rule_id(self) -> _builtins.str:
         """
-        Dispatch rule ID.
+        (String) Dispatch rule ID.
         """
         return pulumi.get(self, "dispatch_rule_id")
 
@@ -2774,7 +3223,7 @@ class GetDispatchRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Dispatch Rule.
+        (String) The ID of the Dispatch Rule.
         """
         return pulumi.get(self, "id")
 
@@ -2806,7 +3255,7 @@ class GetDispatchRulesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The resource status of Alert Dispatch Rule.
+        (String) The resource status of Alert Dispatch Rule.
         """
         return pulumi.get(self, "status")
 
@@ -2819,10 +3268,10 @@ class GetDispatchRulesRuleGroupRuleResult(dict):
                  grouping_fields: Sequence[_builtins.str],
                  repeat_interval: _builtins.int):
         """
-        :param _builtins.int group_interval: The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
-        :param _builtins.int group_wait_time: The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
-        :param Sequence[_builtins.str] grouping_fields: The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
-        :param _builtins.int repeat_interval: The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        :param _builtins.int group_interval: (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+        :param _builtins.int group_wait_time: (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+        :param Sequence[_builtins.str] grouping_fields: (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+        :param _builtins.int repeat_interval: (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         """
         pulumi.set(__self__, "group_interval", group_interval)
         pulumi.set(__self__, "group_wait_time", group_wait_time)
@@ -2833,7 +3282,7 @@ class GetDispatchRulesRuleGroupRuleResult(dict):
     @pulumi.getter(name="groupInterval")
     def group_interval(self) -> _builtins.int:
         """
-        The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+        (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
         """
         return pulumi.get(self, "group_interval")
 
@@ -2841,7 +3290,7 @@ class GetDispatchRulesRuleGroupRuleResult(dict):
     @pulumi.getter(name="groupWaitTime")
     def group_wait_time(self) -> _builtins.int:
         """
-        The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+        (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
         """
         return pulumi.get(self, "group_wait_time")
 
@@ -2849,7 +3298,7 @@ class GetDispatchRulesRuleGroupRuleResult(dict):
     @pulumi.getter(name="groupingFields")
     def grouping_fields(self) -> Sequence[_builtins.str]:
         """
-        The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+        (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
         """
         return pulumi.get(self, "grouping_fields")
 
@@ -2857,7 +3306,7 @@ class GetDispatchRulesRuleGroupRuleResult(dict):
     @pulumi.getter(name="repeatInterval")
     def repeat_interval(self) -> _builtins.int:
         """
-        The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         """
         return pulumi.get(self, "repeat_interval")
 
@@ -2905,9 +3354,9 @@ class GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabel
                  operator: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The key of the tag of the dispatch rule.
-        :param _builtins.str operator: The operator used in the dispatch rule.
-        :param _builtins.str value: The value of the tag.
+        :param _builtins.str key: (String) The key of the tag of the dispatch rule.
+        :param _builtins.str operator: (String) The operator used in the dispatch rule.
+        :param _builtins.str value: (String) The value of the tag.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "operator", operator)
@@ -2917,7 +3366,7 @@ class GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabel
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of the tag of the dispatch rule.
+        (String) The key of the tag of the dispatch rule.
         """
         return pulumi.get(self, "key")
 
@@ -2925,7 +3374,7 @@ class GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabel
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        The operator used in the dispatch rule.
+        (String) The operator used in the dispatch rule.
         """
         return pulumi.get(self, "operator")
 
@@ -2933,7 +3382,7 @@ class GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabel
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the tag.
+        (String) The value of the tag.
         """
         return pulumi.get(self, "value")
 
@@ -2946,10 +3395,10 @@ class GetDispatchRulesRuleNotifyRuleResult(dict):
                  notify_objects: Sequence['outputs.GetDispatchRulesRuleNotifyRuleNotifyObjectResult'],
                  notify_start_time: _builtins.str):
         """
-        :param Sequence[_builtins.str] notify_channels: A list of notification methods.
-        :param _builtins.str notify_end_time: (Available since v1.237.0) End time of notification.
+        :param Sequence[_builtins.str] notify_channels: (List) A list of notification methods.
+        :param _builtins.str notify_end_time: (String, Available since v1.237.0) End time of notification.
         :param Sequence['GetDispatchRulesRuleNotifyRuleNotifyObjectArgs'] notify_objects: Sets the notification object.
-        :param _builtins.str notify_start_time: (Available since v1.237.0) Start time of notification.
+        :param _builtins.str notify_start_time: (String, Available since v1.237.0) Start time of notification.
         """
         pulumi.set(__self__, "notify_channels", notify_channels)
         pulumi.set(__self__, "notify_end_time", notify_end_time)
@@ -2960,7 +3409,7 @@ class GetDispatchRulesRuleNotifyRuleResult(dict):
     @pulumi.getter(name="notifyChannels")
     def notify_channels(self) -> Sequence[_builtins.str]:
         """
-        A list of notification methods.
+        (List) A list of notification methods.
         """
         return pulumi.get(self, "notify_channels")
 
@@ -2968,7 +3417,7 @@ class GetDispatchRulesRuleNotifyRuleResult(dict):
     @pulumi.getter(name="notifyEndTime")
     def notify_end_time(self) -> _builtins.str:
         """
-        (Available since v1.237.0) End time of notification.
+        (String, Available since v1.237.0) End time of notification.
         """
         return pulumi.get(self, "notify_end_time")
 
@@ -2984,7 +3433,7 @@ class GetDispatchRulesRuleNotifyRuleResult(dict):
     @pulumi.getter(name="notifyStartTime")
     def notify_start_time(self) -> _builtins.str:
         """
-        (Available since v1.237.0) Start time of notification.
+        (String, Available since v1.237.0) Start time of notification.
         """
         return pulumi.get(self, "notify_start_time")
 
@@ -2996,9 +3445,9 @@ class GetDispatchRulesRuleNotifyRuleNotifyObjectResult(dict):
                  notify_object_id: _builtins.str,
                  notify_type: _builtins.str):
         """
-        :param _builtins.str name: The name of the contact or contact group.
-        :param _builtins.str notify_object_id: The ID of the contact or contact group.
-        :param _builtins.str notify_type: The type of the alert contact.
+        :param _builtins.str name: (String) The name of the contact or contact group.
+        :param _builtins.str notify_object_id: (String) The ID of the contact or contact group.
+        :param _builtins.str notify_type: (String) The type of the alert contact.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "notify_object_id", notify_object_id)
@@ -3008,7 +3457,7 @@ class GetDispatchRulesRuleNotifyRuleNotifyObjectResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the contact or contact group.
+        (String) The name of the contact or contact group.
         """
         return pulumi.get(self, "name")
 
@@ -3016,7 +3465,7 @@ class GetDispatchRulesRuleNotifyRuleNotifyObjectResult(dict):
     @pulumi.getter(name="notifyObjectId")
     def notify_object_id(self) -> _builtins.str:
         """
-        The ID of the contact or contact group.
+        (String) The ID of the contact or contact group.
         """
         return pulumi.get(self, "notify_object_id")
 
@@ -3024,7 +3473,7 @@ class GetDispatchRulesRuleNotifyRuleNotifyObjectResult(dict):
     @pulumi.getter(name="notifyType")
     def notify_type(self) -> _builtins.str:
         """
-        The type of the alert contact.
+        (String) The type of the alert contact.
         """
         return pulumi.get(self, "notify_type")
 
@@ -3042,15 +3491,15 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
                  tts_content: _builtins.str,
                  tts_recover_content: _builtins.str):
         """
-        :param _builtins.str email_content: The content of the email.
-        :param _builtins.str email_recover_content: The content of the email.
-        :param _builtins.str email_recover_title: The title of the email.
-        :param _builtins.str email_title: The title of the email.
-        :param _builtins.str robot_content: The content of the robot.
-        :param _builtins.str sms_content: The content of the SMS.
-        :param _builtins.str sms_recover_content: The content of the SMS.
-        :param _builtins.str tts_content: The content of the TTS.
-        :param _builtins.str tts_recover_content: The content of the TTS.
+        :param _builtins.str email_content: (String) The content of the email.
+        :param _builtins.str email_recover_content: (String) The content of the email.
+        :param _builtins.str email_recover_title: (String) The title of the email.
+        :param _builtins.str email_title: (String) The title of the email.
+        :param _builtins.str robot_content: (String) The content of the robot.
+        :param _builtins.str sms_content: (String) The content of the SMS.
+        :param _builtins.str sms_recover_content: (String) The content of the SMS.
+        :param _builtins.str tts_content: (String) The content of the TTS.
+        :param _builtins.str tts_recover_content: (String) The content of the TTS.
         """
         pulumi.set(__self__, "email_content", email_content)
         pulumi.set(__self__, "email_recover_content", email_recover_content)
@@ -3066,7 +3515,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="emailContent")
     def email_content(self) -> _builtins.str:
         """
-        The content of the email.
+        (String) The content of the email.
         """
         return pulumi.get(self, "email_content")
 
@@ -3074,7 +3523,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="emailRecoverContent")
     def email_recover_content(self) -> _builtins.str:
         """
-        The content of the email.
+        (String) The content of the email.
         """
         return pulumi.get(self, "email_recover_content")
 
@@ -3082,7 +3531,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="emailRecoverTitle")
     def email_recover_title(self) -> _builtins.str:
         """
-        The title of the email.
+        (String) The title of the email.
         """
         return pulumi.get(self, "email_recover_title")
 
@@ -3090,7 +3539,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="emailTitle")
     def email_title(self) -> _builtins.str:
         """
-        The title of the email.
+        (String) The title of the email.
         """
         return pulumi.get(self, "email_title")
 
@@ -3098,7 +3547,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="robotContent")
     def robot_content(self) -> _builtins.str:
         """
-        The content of the robot.
+        (String) The content of the robot.
         """
         return pulumi.get(self, "robot_content")
 
@@ -3106,7 +3555,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="smsContent")
     def sms_content(self) -> _builtins.str:
         """
-        The content of the SMS.
+        (String) The content of the SMS.
         """
         return pulumi.get(self, "sms_content")
 
@@ -3114,7 +3563,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="smsRecoverContent")
     def sms_recover_content(self) -> _builtins.str:
         """
-        The content of the SMS.
+        (String) The content of the SMS.
         """
         return pulumi.get(self, "sms_recover_content")
 
@@ -3122,7 +3571,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="ttsContent")
     def tts_content(self) -> _builtins.str:
         """
-        The content of the TTS.
+        (String) The content of the TTS.
         """
         return pulumi.get(self, "tts_content")
 
@@ -3130,7 +3579,7 @@ class GetDispatchRulesRuleNotifyTemplateResult(dict):
     @pulumi.getter(name="ttsRecoverContent")
     def tts_recover_content(self) -> _builtins.str:
         """
-        The content of the TTS.
+        (String) The content of the TTS.
         """
         return pulumi.get(self, "tts_recover_content")
 
@@ -3145,12 +3594,12 @@ class GetEnvCustomJobsJobResult(dict):
                  region_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str config_yaml: The YAML configuration string.
-        :param _builtins.str env_custom_job_name: The name of the custom job.
+        :param _builtins.str config_yaml: (String) The YAML configuration string.
+        :param _builtins.str env_custom_job_name: (String) The name of the custom job.
         :param _builtins.str environment_id: The ID of the environment instance.
-        :param _builtins.str id: The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
-        :param _builtins.str region_id: The region ID.
-        :param _builtins.str status: The status of the custom job.
+        :param _builtins.str id: (String) The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.str status: (String) The status of the custom job.
         """
         pulumi.set(__self__, "config_yaml", config_yaml)
         pulumi.set(__self__, "env_custom_job_name", env_custom_job_name)
@@ -3163,7 +3612,7 @@ class GetEnvCustomJobsJobResult(dict):
     @pulumi.getter(name="configYaml")
     def config_yaml(self) -> _builtins.str:
         """
-        The YAML configuration string.
+        (String) The YAML configuration string.
         """
         return pulumi.get(self, "config_yaml")
 
@@ -3171,7 +3620,7 @@ class GetEnvCustomJobsJobResult(dict):
     @pulumi.getter(name="envCustomJobName")
     def env_custom_job_name(self) -> _builtins.str:
         """
-        The name of the custom job.
+        (String) The name of the custom job.
         """
         return pulumi.get(self, "env_custom_job_name")
 
@@ -3187,7 +3636,7 @@ class GetEnvCustomJobsJobResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
+        (String) The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -3195,7 +3644,7 @@ class GetEnvCustomJobsJobResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -3203,7 +3652,7 @@ class GetEnvCustomJobsJobResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the custom job.
+        (String) The status of the custom job.
         """
         return pulumi.get(self, "status")
 
@@ -3218,12 +3667,12 @@ class GetEnvFeaturesFeatureResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str aliyun_lang: The language.
-        :param _builtins.str env_feature_name: The name of the feature.
+        :param _builtins.str aliyun_lang: (String) The language.
+        :param _builtins.str env_feature_name: (String) The name of the feature.
         :param _builtins.str environment_id: The ID of the environment instance.
-        :param _builtins.str feature_version: The version of the feature.
-        :param _builtins.str id: The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
-        :param _builtins.str status: The status of the feature.
+        :param _builtins.str feature_version: (String) The version of the feature.
+        :param _builtins.str id: (String) The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
+        :param _builtins.str status: (String) The status of the feature.
         """
         pulumi.set(__self__, "aliyun_lang", aliyun_lang)
         pulumi.set(__self__, "env_feature_name", env_feature_name)
@@ -3236,7 +3685,7 @@ class GetEnvFeaturesFeatureResult(dict):
     @pulumi.getter(name="aliyunLang")
     def aliyun_lang(self) -> _builtins.str:
         """
-        The language.
+        (String) The language.
         """
         return pulumi.get(self, "aliyun_lang")
 
@@ -3244,7 +3693,7 @@ class GetEnvFeaturesFeatureResult(dict):
     @pulumi.getter(name="envFeatureName")
     def env_feature_name(self) -> _builtins.str:
         """
-        The name of the feature.
+        (String) The name of the feature.
         """
         return pulumi.get(self, "env_feature_name")
 
@@ -3260,7 +3709,7 @@ class GetEnvFeaturesFeatureResult(dict):
     @pulumi.getter(name="featureVersion")
     def feature_version(self) -> _builtins.str:
         """
-        The version of the feature.
+        (String) The version of the feature.
         """
         return pulumi.get(self, "feature_version")
 
@@ -3268,7 +3717,7 @@ class GetEnvFeaturesFeatureResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
+        (String) The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -3276,7 +3725,7 @@ class GetEnvFeaturesFeatureResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the feature.
+        (String) The status of the feature.
         """
         return pulumi.get(self, "status")
 
@@ -3292,13 +3741,13 @@ class GetEnvPodMonitorsMonitorResult(dict):
                  region_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str config_yaml: The YAML configuration string.
-        :param _builtins.str env_pod_monitor_name: The name of the PodMonitor.
+        :param _builtins.str config_yaml: (String) The YAML configuration string.
+        :param _builtins.str env_pod_monitor_name: (String) The name of the PodMonitor.
         :param _builtins.str environment_id: The environment ID.
-        :param _builtins.str id: The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
-        :param _builtins.str namespace: The namespace.
-        :param _builtins.str region_id: The region ID.
-        :param _builtins.str status: The status of the PodMonitor.
+        :param _builtins.str id: (String) The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
+        :param _builtins.str namespace: (String) The namespace.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.str status: (String) The status of the PodMonitor.
         """
         pulumi.set(__self__, "config_yaml", config_yaml)
         pulumi.set(__self__, "env_pod_monitor_name", env_pod_monitor_name)
@@ -3312,7 +3761,7 @@ class GetEnvPodMonitorsMonitorResult(dict):
     @pulumi.getter(name="configYaml")
     def config_yaml(self) -> _builtins.str:
         """
-        The YAML configuration string.
+        (String) The YAML configuration string.
         """
         return pulumi.get(self, "config_yaml")
 
@@ -3320,7 +3769,7 @@ class GetEnvPodMonitorsMonitorResult(dict):
     @pulumi.getter(name="envPodMonitorName")
     def env_pod_monitor_name(self) -> _builtins.str:
         """
-        The name of the PodMonitor.
+        (String) The name of the PodMonitor.
         """
         return pulumi.get(self, "env_pod_monitor_name")
 
@@ -3336,7 +3785,7 @@ class GetEnvPodMonitorsMonitorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
+        (String) The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -3344,7 +3793,7 @@ class GetEnvPodMonitorsMonitorResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The namespace.
+        (String) The namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -3352,7 +3801,7 @@ class GetEnvPodMonitorsMonitorResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -3360,7 +3809,7 @@ class GetEnvPodMonitorsMonitorResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the PodMonitor.
+        (String) The status of the PodMonitor.
         """
         return pulumi.get(self, "status")
 
@@ -3376,13 +3825,13 @@ class GetEnvServiceMonitorsMonitorResult(dict):
                  region_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str config_yaml: The YAML configuration string.
-        :param _builtins.str env_service_monitor_name: The name of the ServiceMonitor.
+        :param _builtins.str config_yaml: (String) The YAML configuration string.
+        :param _builtins.str env_service_monitor_name: (String) The name of the ServiceMonitor.
         :param _builtins.str environment_id: The environment ID.
-        :param _builtins.str id: The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
-        :param _builtins.str namespace: The namespace.
-        :param _builtins.str region_id: The region ID.
-        :param _builtins.str status: The status of the ServiceMonitor.
+        :param _builtins.str id: (String) The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
+        :param _builtins.str namespace: (String) The namespace.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.str status: (String) The status of the ServiceMonitor.
         """
         pulumi.set(__self__, "config_yaml", config_yaml)
         pulumi.set(__self__, "env_service_monitor_name", env_service_monitor_name)
@@ -3396,7 +3845,7 @@ class GetEnvServiceMonitorsMonitorResult(dict):
     @pulumi.getter(name="configYaml")
     def config_yaml(self) -> _builtins.str:
         """
-        The YAML configuration string.
+        (String) The YAML configuration string.
         """
         return pulumi.get(self, "config_yaml")
 
@@ -3404,7 +3853,7 @@ class GetEnvServiceMonitorsMonitorResult(dict):
     @pulumi.getter(name="envServiceMonitorName")
     def env_service_monitor_name(self) -> _builtins.str:
         """
-        The name of the ServiceMonitor.
+        (String) The name of the ServiceMonitor.
         """
         return pulumi.get(self, "env_service_monitor_name")
 
@@ -3420,7 +3869,7 @@ class GetEnvServiceMonitorsMonitorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
+        (String) The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -3428,7 +3877,7 @@ class GetEnvServiceMonitorsMonitorResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The namespace.
+        (String) The namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -3436,7 +3885,7 @@ class GetEnvServiceMonitorsMonitorResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -3444,7 +3893,7 @@ class GetEnvServiceMonitorsMonitorResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the ServiceMonitor.
+        (String) The status of the ServiceMonitor.
         """
         return pulumi.get(self, "status")
 
@@ -3468,21 +3917,21 @@ class GetEnvironmentsEnvironmentResult(dict):
                  tags: Mapping[str, _builtins.str],
                  user_id: _builtins.str):
         """
-        :param _builtins.str bind_resource_id: The ID of the resource bound to the environment instance.
-        :param _builtins.str bind_resource_type: The resource type.
-        :param _builtins.str bind_vpc_cidr: The CIDR block that is bound to the VPC.
-        :param _builtins.str environment_id: The ID of the environment instance.
-        :param _builtins.str environment_name: The name of the environment instance.
+        :param _builtins.str bind_resource_id: (String) The ID of the resource bound to the environment instance.
+        :param _builtins.str bind_resource_type: (String) The resource type.
+        :param _builtins.str bind_vpc_cidr: (String) The CIDR block that is bound to the VPC.
+        :param _builtins.str environment_id: (String) The ID of the environment instance.
+        :param _builtins.str environment_name: (String) The name of the environment instance.
         :param _builtins.str environment_type: The environment type. Valid values: `CS`, `ECS`, `Cloud`.
-        :param _builtins.str grafana_datasource_uid: The unique ID of the Grafana data source.
-        :param _builtins.str grafana_folder_uid: The unique ID of the Grafana directory.
-        :param _builtins.str id: The ID of the environment instance.
-        :param _builtins.str managed_type: Indicates whether agents or exporters are managed.
-        :param _builtins.str prometheus_instance_id: The ID of the Prometheus instance.
-        :param _builtins.str region_id: The region ID.
+        :param _builtins.str grafana_datasource_uid: (String) The unique ID of the Grafana data source.
+        :param _builtins.str grafana_folder_uid: (String) The unique ID of the Grafana directory.
+        :param _builtins.str id: (String) The ID of the environment instance.
+        :param _builtins.str managed_type: (String) Indicates whether agents or exporters are managed.
+        :param _builtins.str prometheus_instance_id: (String) The ID of the Prometheus instance.
+        :param _builtins.str region_id: (String) The region ID.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str user_id: The user ID.
+        :param _builtins.str user_id: (String) The user ID.
         """
         pulumi.set(__self__, "bind_resource_id", bind_resource_id)
         pulumi.set(__self__, "bind_resource_type", bind_resource_type)
@@ -3504,7 +3953,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="bindResourceId")
     def bind_resource_id(self) -> _builtins.str:
         """
-        The ID of the resource bound to the environment instance.
+        (String) The ID of the resource bound to the environment instance.
         """
         return pulumi.get(self, "bind_resource_id")
 
@@ -3512,7 +3961,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="bindResourceType")
     def bind_resource_type(self) -> _builtins.str:
         """
-        The resource type.
+        (String) The resource type.
         """
         return pulumi.get(self, "bind_resource_type")
 
@@ -3520,7 +3969,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="bindVpcCidr")
     def bind_vpc_cidr(self) -> _builtins.str:
         """
-        The CIDR block that is bound to the VPC.
+        (String) The CIDR block that is bound to the VPC.
         """
         return pulumi.get(self, "bind_vpc_cidr")
 
@@ -3528,7 +3977,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> _builtins.str:
         """
-        The ID of the environment instance.
+        (String) The ID of the environment instance.
         """
         return pulumi.get(self, "environment_id")
 
@@ -3536,7 +3985,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="environmentName")
     def environment_name(self) -> _builtins.str:
         """
-        The name of the environment instance.
+        (String) The name of the environment instance.
         """
         return pulumi.get(self, "environment_name")
 
@@ -3552,7 +4001,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="grafanaDatasourceUid")
     def grafana_datasource_uid(self) -> _builtins.str:
         """
-        The unique ID of the Grafana data source.
+        (String) The unique ID of the Grafana data source.
         """
         return pulumi.get(self, "grafana_datasource_uid")
 
@@ -3560,7 +4009,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="grafanaFolderUid")
     def grafana_folder_uid(self) -> _builtins.str:
         """
-        The unique ID of the Grafana directory.
+        (String) The unique ID of the Grafana directory.
         """
         return pulumi.get(self, "grafana_folder_uid")
 
@@ -3568,7 +4017,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the environment instance.
+        (String) The ID of the environment instance.
         """
         return pulumi.get(self, "id")
 
@@ -3576,7 +4025,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="managedType")
     def managed_type(self) -> _builtins.str:
         """
-        Indicates whether agents or exporters are managed.
+        (String) Indicates whether agents or exporters are managed.
         """
         return pulumi.get(self, "managed_type")
 
@@ -3584,7 +4033,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="prometheusInstanceId")
     def prometheus_instance_id(self) -> _builtins.str:
         """
-        The ID of the Prometheus instance.
+        (String) The ID of the Prometheus instance.
         """
         return pulumi.get(self, "prometheus_instance_id")
 
@@ -3592,7 +4041,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -3616,7 +4065,7 @@ class GetEnvironmentsEnvironmentResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -3635,14 +4084,14 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
                  version: _builtins.str):
         """
         :param _builtins.str cluster_id: The ID of the Prometheus instance.
-        :param _builtins.str exporter_type: Integration Exporter Type.
-        :param _builtins.str id: The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
-        :param _builtins.int instance_id: The ID of the Integration Exporter instance.
-        :param _builtins.str instance_name: The name of the instance.
-        :param _builtins.str integration_type: The type of prometheus integration.
-        :param _builtins.str param: Exporter configuration parameter json string.
-        :param _builtins.str target: Monitor the target address.
-        :param _builtins.str version: The version information.
+        :param _builtins.str exporter_type: (String) Integration Exporter Type.
+        :param _builtins.str id: (String) The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
+        :param _builtins.int instance_id: (Int) The ID of the Integration Exporter instance.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str integration_type: The type of prometheus integration. Supported values:
+        :param _builtins.str param: (String) Exporter configuration parameter json string.
+        :param _builtins.str target: (String) Monitor the target address.
+        :param _builtins.str version: (String) The version information.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "exporter_type", exporter_type)
@@ -3666,7 +4115,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter(name="exporterType")
     def exporter_type(self) -> _builtins.str:
         """
-        Integration Exporter Type.
+        (String) Integration Exporter Type.
         """
         return pulumi.get(self, "exporter_type")
 
@@ -3674,7 +4123,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
+        (String) The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -3682,7 +4131,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.int:
         """
-        The ID of the Integration Exporter instance.
+        (Int) The ID of the Integration Exporter instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -3690,7 +4139,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -3698,7 +4147,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter(name="integrationType")
     def integration_type(self) -> _builtins.str:
         """
-        The type of prometheus integration.
+        The type of prometheus integration. Supported values:
         """
         return pulumi.get(self, "integration_type")
 
@@ -3706,7 +4155,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter
     def param(self) -> _builtins.str:
         """
-        Exporter configuration parameter json string.
+        (String) Exporter configuration parameter json string.
         """
         return pulumi.get(self, "param")
 
@@ -3714,7 +4163,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        Monitor the target address.
+        (String) Monitor the target address.
         """
         return pulumi.get(self, "target")
 
@@ -3722,7 +4171,7 @@ class GetIntegrationExportersIntegrationExporterResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The version information.
+        (String) The version information.
         """
         return pulumi.get(self, "version")
 
@@ -3751,26 +4200,26 @@ class GetPrometheisPrometheiResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str auth_token: The token used to access the data source.
-        :param _builtins.str cluster_id: The ID of the cluster.
-        :param _builtins.str cluster_name: The name of the cluster.
-        :param _builtins.str cluster_type: The type of the cluster.
-        :param _builtins.str grafana_instance_id: The ID of the Grafana workspace.
-        :param _builtins.str http_api_inter_url: Http api public network address.
-        :param _builtins.str http_api_intra_url: Http api intranet address.
-        :param _builtins.str id: The ID of the Prometheus.
-        :param _builtins.str push_gate_way_inter_url: PushGateway public network Url.
-        :param _builtins.str push_gate_way_intra_url: PushGateway intranet Url.
-        :param _builtins.str remote_read_inter_url: Public Url of remoteRead.
-        :param _builtins.str remote_read_intra_url: RemoteRead intranet Url.
-        :param _builtins.str remote_write_inter_url: RemoteWrite public Url.
-        :param _builtins.str remote_write_intra_url: RemoteWrite Intranet Url.
+        :param _builtins.str auth_token: (String) The token used to access the data source.
+        :param _builtins.str cluster_id: (String) The ID of the cluster.
+        :param _builtins.str cluster_name: (String) The name of the cluster.
+        :param _builtins.str cluster_type: (String) The type of the cluster.
+        :param _builtins.str grafana_instance_id: (String) The ID of the Grafana workspace.
+        :param _builtins.str http_api_inter_url: (String) Http api public network address.
+        :param _builtins.str http_api_intra_url: (String) Http api intranet address.
+        :param _builtins.str id: (String) The ID of the Prometheus.
+        :param _builtins.str push_gate_way_inter_url: (String) PushGateway public network Url.
+        :param _builtins.str push_gate_way_intra_url: (String) PushGateway intranet Url.
+        :param _builtins.str remote_read_inter_url: (String) Public Url of remoteRead.
+        :param _builtins.str remote_read_intra_url: (String) RemoteRead intranet Url.
+        :param _builtins.str remote_write_inter_url: (String) RemoteWrite public Url.
+        :param _builtins.str remote_write_intra_url: (String) RemoteWrite Intranet Url.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str security_group_id: The ID of the security group.
-        :param _builtins.str sub_clusters_json: The child instance json string of the globalView instance.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
+        :param _builtins.str sub_clusters_json: (String) The child instance json string of the globalView instance.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
         """
         pulumi.set(__self__, "auth_token", auth_token)
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -3797,7 +4246,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="authToken")
     def auth_token(self) -> _builtins.str:
         """
-        The token used to access the data source.
+        (String) The token used to access the data source.
         """
         return pulumi.get(self, "auth_token")
 
@@ -3805,7 +4254,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the cluster.
+        (String) The ID of the cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -3813,7 +4262,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The name of the cluster.
+        (String) The name of the cluster.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -3821,7 +4270,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The type of the cluster.
+        (String) The type of the cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -3829,7 +4278,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="grafanaInstanceId")
     def grafana_instance_id(self) -> _builtins.str:
         """
-        The ID of the Grafana workspace.
+        (String) The ID of the Grafana workspace.
         """
         return pulumi.get(self, "grafana_instance_id")
 
@@ -3837,7 +4286,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="httpApiInterUrl")
     def http_api_inter_url(self) -> _builtins.str:
         """
-        Http api public network address.
+        (String) Http api public network address.
         """
         return pulumi.get(self, "http_api_inter_url")
 
@@ -3845,7 +4294,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="httpApiIntraUrl")
     def http_api_intra_url(self) -> _builtins.str:
         """
-        Http api intranet address.
+        (String) Http api intranet address.
         """
         return pulumi.get(self, "http_api_intra_url")
 
@@ -3853,7 +4302,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Prometheus.
+        (String) The ID of the Prometheus.
         """
         return pulumi.get(self, "id")
 
@@ -3861,7 +4310,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="pushGateWayInterUrl")
     def push_gate_way_inter_url(self) -> _builtins.str:
         """
-        PushGateway public network Url.
+        (String) PushGateway public network Url.
         """
         return pulumi.get(self, "push_gate_way_inter_url")
 
@@ -3869,7 +4318,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="pushGateWayIntraUrl")
     def push_gate_way_intra_url(self) -> _builtins.str:
         """
-        PushGateway intranet Url.
+        (String) PushGateway intranet Url.
         """
         return pulumi.get(self, "push_gate_way_intra_url")
 
@@ -3877,7 +4326,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="remoteReadInterUrl")
     def remote_read_inter_url(self) -> _builtins.str:
         """
-        Public Url of remoteRead.
+        (String) Public Url of remoteRead.
         """
         return pulumi.get(self, "remote_read_inter_url")
 
@@ -3885,7 +4334,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="remoteReadIntraUrl")
     def remote_read_intra_url(self) -> _builtins.str:
         """
-        RemoteRead intranet Url.
+        (String) RemoteRead intranet Url.
         """
         return pulumi.get(self, "remote_read_intra_url")
 
@@ -3893,7 +4342,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="remoteWriteInterUrl")
     def remote_write_inter_url(self) -> _builtins.str:
         """
-        RemoteWrite public Url.
+        (String) RemoteWrite public Url.
         """
         return pulumi.get(self, "remote_write_inter_url")
 
@@ -3901,7 +4350,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="remoteWriteIntraUrl")
     def remote_write_intra_url(self) -> _builtins.str:
         """
-        RemoteWrite Intranet Url.
+        (String) RemoteWrite Intranet Url.
         """
         return pulumi.get(self, "remote_write_intra_url")
 
@@ -3917,7 +4366,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -3925,7 +4374,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="subClustersJson")
     def sub_clusters_json(self) -> _builtins.str:
         """
-        The child instance json string of the globalView instance.
+        (String) The child instance json string of the globalView instance.
         """
         return pulumi.get(self, "sub_clusters_json")
 
@@ -3941,7 +4390,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -3949,7 +4398,7 @@ class GetPrometheisPrometheiResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -3973,15 +4422,15 @@ class GetPrometheusAlertRulesRuleResult(dict):
         """
         :param Sequence['GetPrometheusAlertRulesRuleAnnotationArgs'] annotations: The annotations of the alert rule.
         :param _builtins.str cluster_id: The ID of the cluster.
-        :param _builtins.str dispatch_rule_id: The ID of the notification policy. This parameter is required when the `notify_type` parameter is set to `DISPATCH_RULE`.
-        :param _builtins.str duration: The duration of the alert.
-        :param _builtins.str expression: The alert rule expression that follows the PromQL syntax..
-        :param _builtins.str id: The ID of the Prometheus Alert Rule.
+        :param _builtins.str dispatch_rule_id: (String) The ID of the notification policy. This parameter is required when the `notify_type` parameter is set to `DISPATCH_RULE`.
+        :param _builtins.str duration: (String) The duration of the alert.
+        :param _builtins.str expression: (String) The alert rule expression that follows the PromQL syntax..
+        :param _builtins.str id: (String) The ID of the Prometheus Alert Rule.
         :param Sequence['GetPrometheusAlertRulesRuleLabelArgs'] labels: The labels of the resource.
-        :param _builtins.str message: The message of the alert notification.
-        :param _builtins.str notify_type: The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
-        :param _builtins.str prometheus_alert_rule_id: The first ID of the resource.
-        :param _builtins.str prometheus_alert_rule_name: The name of the resource.
+        :param _builtins.str message: (String) The message of the alert notification.
+        :param _builtins.str notify_type: (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+        :param _builtins.str prometheus_alert_rule_id: (String) The first ID of the resource.
+        :param _builtins.str prometheus_alert_rule_name: (String) The name of the resource.
         :param _builtins.int status: The status of the resource. Valid values: `0`, `1`.
         :param _builtins.str type: The type of the alert rule.
         """
@@ -4019,7 +4468,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter(name="dispatchRuleId")
     def dispatch_rule_id(self) -> _builtins.str:
         """
-        The ID of the notification policy. This parameter is required when the `notify_type` parameter is set to `DISPATCH_RULE`.
+        (String) The ID of the notification policy. This parameter is required when the `notify_type` parameter is set to `DISPATCH_RULE`.
         """
         return pulumi.get(self, "dispatch_rule_id")
 
@@ -4027,7 +4476,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter
     def duration(self) -> _builtins.str:
         """
-        The duration of the alert.
+        (String) The duration of the alert.
         """
         return pulumi.get(self, "duration")
 
@@ -4035,7 +4484,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        The alert rule expression that follows the PromQL syntax..
+        (String) The alert rule expression that follows the PromQL syntax..
         """
         return pulumi.get(self, "expression")
 
@@ -4043,7 +4492,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Prometheus Alert Rule.
+        (String) The ID of the Prometheus Alert Rule.
         """
         return pulumi.get(self, "id")
 
@@ -4059,7 +4508,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        The message of the alert notification.
+        (String) The message of the alert notification.
         """
         return pulumi.get(self, "message")
 
@@ -4067,7 +4516,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter(name="notifyType")
     def notify_type(self) -> _builtins.str:
         """
-        The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+        (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
         """
         return pulumi.get(self, "notify_type")
 
@@ -4075,7 +4524,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter(name="prometheusAlertRuleId")
     def prometheus_alert_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "prometheus_alert_rule_id")
 
@@ -4083,7 +4532,7 @@ class GetPrometheusAlertRulesRuleResult(dict):
     @pulumi.getter(name="prometheusAlertRuleName")
     def prometheus_alert_rule_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "prometheus_alert_rule_name")
 
@@ -4110,8 +4559,8 @@ class GetPrometheusAlertRulesRuleAnnotationResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The value of the annotation.
-        :param _builtins.str value: The name of the annotation name.
+        :param _builtins.str name: (String) The name of the label.
+        :param _builtins.str value: (String) The value of the label.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -4120,7 +4569,7 @@ class GetPrometheusAlertRulesRuleAnnotationResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The value of the annotation.
+        (String) The name of the label.
         """
         return pulumi.get(self, "name")
 
@@ -4128,7 +4577,7 @@ class GetPrometheusAlertRulesRuleAnnotationResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The name of the annotation name.
+        (String) The value of the label.
         """
         return pulumi.get(self, "value")
 
@@ -4139,8 +4588,8 @@ class GetPrometheusAlertRulesRuleLabelResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The name of the label.
-        :param _builtins.str value: The value of the label.
+        :param _builtins.str name: (String) The name of the label.
+        :param _builtins.str value: (String) The value of the label.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -4149,7 +4598,7 @@ class GetPrometheusAlertRulesRuleLabelResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the label.
+        (String) The name of the label.
         """
         return pulumi.get(self, "name")
 
@@ -4157,7 +4606,7 @@ class GetPrometheusAlertRulesRuleLabelResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the label.
+        (String) The value of the label.
         """
         return pulumi.get(self, "value")
 
@@ -4173,9 +4622,9 @@ class GetPrometheusMonitoringsPrometheusMonitoringResult(dict):
                  type: _builtins.str):
         """
         :param _builtins.str cluster_id: The ID of the Prometheus instance.
-        :param _builtins.str config_yaml: The monitoring configuration. The value is a YAML string.
-        :param _builtins.str id: The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
-        :param _builtins.str monitoring_name: The name of the monitoring configuration.
+        :param _builtins.str config_yaml: (String) The monitoring configuration. The value is a YAML string.
+        :param _builtins.str id: (String) The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
+        :param _builtins.str monitoring_name: (String) The name of the monitoring configuration.
         :param _builtins.str status: The status of the monitoring configuration. Valid values: `run`, `stop`.
         :param _builtins.str type: The type of the monitoring configuration. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
@@ -4198,7 +4647,7 @@ class GetPrometheusMonitoringsPrometheusMonitoringResult(dict):
     @pulumi.getter(name="configYaml")
     def config_yaml(self) -> _builtins.str:
         """
-        The monitoring configuration. The value is a YAML string.
+        (String) The monitoring configuration. The value is a YAML string.
         """
         return pulumi.get(self, "config_yaml")
 
@@ -4206,7 +4655,7 @@ class GetPrometheusMonitoringsPrometheusMonitoringResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
+        (String) The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
         """
         return pulumi.get(self, "id")
 
@@ -4214,7 +4663,7 @@ class GetPrometheusMonitoringsPrometheusMonitoringResult(dict):
     @pulumi.getter(name="monitoringName")
     def monitoring_name(self) -> _builtins.str:
         """
-        The name of the monitoring configuration.
+        (String) The name of the monitoring configuration.
         """
         return pulumi.get(self, "monitoring_name")
 
@@ -4259,26 +4708,26 @@ class GetPrometheusPrometheiResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str auth_token: (Available since v1.214.0) The authorization token. **Note:** `auth_token` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str cluster_id: The ID of the cluster.
-        :param _builtins.str cluster_name: The name of the cluster.
-        :param _builtins.str cluster_type: The type of the cluster.
-        :param _builtins.str grafana_instance_id: The ID of the Grafana workspace.
-        :param _builtins.str http_api_inter_url: (Available since v1.214.0) The public URL for the HTTP API. **Note:** `http_api_inter_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str http_api_intra_url: (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `http_api_intra_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str id: The ID of the Prometheus.
-        :param _builtins.str push_gate_way_inter_url: (Available since v1.214.0) The public URL for Pushgateway. **Note:** `push_gate_way_inter_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str push_gate_way_intra_url: (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `push_gate_way_intra_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str remote_read_inter_url: (Available since v1.214.0) The public URL for remote read. **Note:** `remote_read_inter_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str remote_read_intra_url: (Available since v1.214.0) The internal URL for remote read. **Note:** `remote_read_intra_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str remote_write_inter_url: (Available since v1.214.0) The public URL for remote write. **Note:** `remote_write_inter_url` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str remote_write_intra_url: (Available since v1.214.0) The internal URL for remote write. **Note:** `remote_write_intra_url` takes effect only if `enable_details` is set to `true`.
+        :param _builtins.str auth_token: (String, Available since v1.214.0) The authorization token.
+        :param _builtins.str cluster_id: (String) The ID of the cluster.
+        :param _builtins.str cluster_name: (String) The name of the cluster.
+        :param _builtins.str cluster_type: (String) The type of the cluster.
+        :param _builtins.str grafana_instance_id: (String) The ID of the Grafana workspace.
+        :param _builtins.str http_api_inter_url: (String, Available since v1.214.0) The public URL for the HTTP API.
+        :param _builtins.str http_api_intra_url: (String, Available since v1.214.0) The internal URL for the HTTP API.
+        :param _builtins.str id: (String) The ID of the Prometheus.
+        :param _builtins.str push_gate_way_inter_url: (String, Available since v1.214.0) The public URL for Pushgateway.
+        :param _builtins.str push_gate_way_intra_url: (String, Available since v1.214.0) The internal URL for Pushgateway.
+        :param _builtins.str remote_read_inter_url: (String, Available since v1.214.0) The public URL for remote read.
+        :param _builtins.str remote_read_intra_url: (String, Available since v1.214.0) The internal URL for remote read.
+        :param _builtins.str remote_write_inter_url: (String, Available since v1.214.0) The public URL for remote write.
+        :param _builtins.str remote_write_intra_url: (String, Available since v1.214.0) The internal URL for remote write.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str security_group_id: The ID of the security group.
-        :param _builtins.str sub_clusters_json: The child instance json string of the globalView instance.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
+        :param _builtins.str sub_clusters_json: (String) The child instance json string of the globalView instance.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The ID of the VSwitch.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The ID of the VSwitch.
         """
         pulumi.set(__self__, "auth_token", auth_token)
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -4305,7 +4754,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="authToken")
     def auth_token(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The authorization token. **Note:** `auth_token` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The authorization token.
         """
         return pulumi.get(self, "auth_token")
 
@@ -4313,7 +4762,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the cluster.
+        (String) The ID of the cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -4321,7 +4770,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The name of the cluster.
+        (String) The name of the cluster.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -4329,7 +4778,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The type of the cluster.
+        (String) The type of the cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -4337,7 +4786,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="grafanaInstanceId")
     def grafana_instance_id(self) -> _builtins.str:
         """
-        The ID of the Grafana workspace.
+        (String) The ID of the Grafana workspace.
         """
         return pulumi.get(self, "grafana_instance_id")
 
@@ -4345,7 +4794,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="httpApiInterUrl")
     def http_api_inter_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The public URL for the HTTP API. **Note:** `http_api_inter_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The public URL for the HTTP API.
         """
         return pulumi.get(self, "http_api_inter_url")
 
@@ -4353,7 +4802,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="httpApiIntraUrl")
     def http_api_intra_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `http_api_intra_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The internal URL for the HTTP API.
         """
         return pulumi.get(self, "http_api_intra_url")
 
@@ -4361,7 +4810,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Prometheus.
+        (String) The ID of the Prometheus.
         """
         return pulumi.get(self, "id")
 
@@ -4369,7 +4818,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="pushGateWayInterUrl")
     def push_gate_way_inter_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The public URL for Pushgateway. **Note:** `push_gate_way_inter_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The public URL for Pushgateway.
         """
         return pulumi.get(self, "push_gate_way_inter_url")
 
@@ -4377,7 +4826,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="pushGateWayIntraUrl")
     def push_gate_way_intra_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `push_gate_way_intra_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The internal URL for Pushgateway.
         """
         return pulumi.get(self, "push_gate_way_intra_url")
 
@@ -4385,7 +4834,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="remoteReadInterUrl")
     def remote_read_inter_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The public URL for remote read. **Note:** `remote_read_inter_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The public URL for remote read.
         """
         return pulumi.get(self, "remote_read_inter_url")
 
@@ -4393,7 +4842,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="remoteReadIntraUrl")
     def remote_read_intra_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The internal URL for remote read. **Note:** `remote_read_intra_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The internal URL for remote read.
         """
         return pulumi.get(self, "remote_read_intra_url")
 
@@ -4401,7 +4850,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="remoteWriteInterUrl")
     def remote_write_inter_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The public URL for remote write. **Note:** `remote_write_inter_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The public URL for remote write.
         """
         return pulumi.get(self, "remote_write_inter_url")
 
@@ -4409,7 +4858,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="remoteWriteIntraUrl")
     def remote_write_intra_url(self) -> _builtins.str:
         """
-        (Available since v1.214.0) The internal URL for remote write. **Note:** `remote_write_intra_url` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.214.0) The internal URL for remote write.
         """
         return pulumi.get(self, "remote_write_intra_url")
 
@@ -4425,7 +4874,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -4433,7 +4882,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="subClustersJson")
     def sub_clusters_json(self) -> _builtins.str:
         """
-        The child instance json string of the globalView instance.
+        (String) The child instance json string of the globalView instance.
         """
         return pulumi.get(self, "sub_clusters_json")
 
@@ -4449,7 +4898,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -4457,7 +4906,7 @@ class GetPrometheusPrometheiResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the VSwitch.
+        (String) The ID of the VSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -4471,9 +4920,9 @@ class GetRemoteWritesRemoteWriteResult(dict):
                  remote_write_yaml: _builtins.str):
         """
         :param _builtins.str cluster_id: The ID of the Prometheus instance.
-        :param _builtins.str id: The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
-        :param _builtins.str remote_write_name: The name of the Remote Write configuration item.
-        :param _builtins.str remote_write_yaml: The details of the Remote Write configuration item. The value is in the YAML format.
+        :param _builtins.str id: (String) The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
+        :param _builtins.str remote_write_name: (String) The name of the Remote Write configuration item.
+        :param _builtins.str remote_write_yaml: (String) The details of the Remote Write configuration item. The value is in the YAML format.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "id", id)
@@ -4492,7 +4941,7 @@ class GetRemoteWritesRemoteWriteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
+        (String) The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -4500,7 +4949,7 @@ class GetRemoteWritesRemoteWriteResult(dict):
     @pulumi.getter(name="remoteWriteName")
     def remote_write_name(self) -> _builtins.str:
         """
-        The name of the Remote Write configuration item.
+        (String) The name of the Remote Write configuration item.
         """
         return pulumi.get(self, "remote_write_name")
 
@@ -4508,7 +4957,7 @@ class GetRemoteWritesRemoteWriteResult(dict):
     @pulumi.getter(name="remoteWriteYaml")
     def remote_write_yaml(self) -> _builtins.str:
         """
-        The details of the Remote Write configuration item. The value is in the YAML format.
+        (String) The details of the Remote Write configuration item. The value is in the YAML format.
         """
         return pulumi.get(self, "remote_write_yaml")
 

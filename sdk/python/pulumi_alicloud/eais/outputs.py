@@ -63,15 +63,15 @@ class GetInstancesInstanceResult(dict):
                  status: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str client_instance_id: The ID of the ECS instance to be bound.
-        :param _builtins.str client_instance_name: The name of the ECS instance bound to the EAIS instance.
-        :param _builtins.str client_instance_type: The type of the ECS instance bound to the EAIS instance.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str instance_id: The ID of the resource.
-        :param _builtins.str instance_name: The name of the resource.
-        :param _builtins.str instance_type: The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+        :param _builtins.str client_instance_id: (String) The ID of the ECS instance to be bound.
+        :param _builtins.str client_instance_name: (String) The name of the ECS instance bound to the EAIS instance.
+        :param _builtins.str client_instance_type: (String) The type of the ECS instance bound to the EAIS instance.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str instance_id: (String) The ID of the resource.
+        :param _builtins.str instance_name: (String) The name of the resource.
+        :param _builtins.str instance_type: EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
         :param _builtins.str status: The status of the resource. Valid values: `Attaching`, `Available`, `Detaching`, `InUse`, `Starting`, `Unavailable`.
-        :param _builtins.str zone_id: The ID of the region to which the EAIS instance belongs.
+        :param _builtins.str zone_id: (String) The ID of the region to which the EAIS instance belongs.
         """
         pulumi.set(__self__, "client_instance_id", client_instance_id)
         pulumi.set(__self__, "client_instance_name", client_instance_name)
@@ -87,7 +87,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clientInstanceId")
     def client_instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance to be bound.
+        (String) The ID of the ECS instance to be bound.
         """
         return pulumi.get(self, "client_instance_id")
 
@@ -95,7 +95,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clientInstanceName")
     def client_instance_name(self) -> _builtins.str:
         """
-        The name of the ECS instance bound to the EAIS instance.
+        (String) The name of the ECS instance bound to the EAIS instance.
         """
         return pulumi.get(self, "client_instance_name")
 
@@ -103,7 +103,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clientInstanceType")
     def client_instance_type(self) -> _builtins.str:
         """
-        The type of the ECS instance bound to the EAIS instance.
+        (String) The type of the ECS instance bound to the EAIS instance.
         """
         return pulumi.get(self, "client_instance_type")
 
@@ -111,7 +111,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -119,7 +119,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "instance_id")
 
@@ -127,7 +127,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "instance_name")
 
@@ -135,7 +135,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+        EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -151,7 +151,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the region to which the EAIS instance belongs.
+        (String) The ID of the region to which the EAIS instance belongs.
         """
         return pulumi.get(self, "zone_id")
 

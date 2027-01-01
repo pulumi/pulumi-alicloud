@@ -81,8 +81,8 @@ class _WorkspaceMemberState:
         """
         Input properties used for looking up and filtering WorkspaceMember resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
-        :param pulumi.Input[_builtins.str] member_id: The member ID.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+        :param pulumi.Input[_builtins.str] member_id: (String) The member ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] roles: The list of roles. see [how to use it](https://www.alibabacloud.com/help/en/pai/developer-reference/api-aiworkspace-2021-02-04-createmember).
         :param pulumi.Input[_builtins.str] user_id: The ID of the User.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the Workspace.
@@ -102,7 +102,7 @@ class _WorkspaceMemberState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+        (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
         """
         return pulumi.get(self, "create_time")
 
@@ -114,7 +114,7 @@ class _WorkspaceMemberState:
     @pulumi.getter(name="memberId")
     def member_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The member ID.
+        (String) The member ID.
         """
         return pulumi.get(self, "member_id")
 
@@ -341,8 +341,8 @@ class WorkspaceMember(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
-        :param pulumi.Input[_builtins.str] member_id: The member ID.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+        :param pulumi.Input[_builtins.str] member_id: (String) The member ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] roles: The list of roles. see [how to use it](https://www.alibabacloud.com/help/en/pai/developer-reference/api-aiworkspace-2021-02-04-createmember).
         :param pulumi.Input[_builtins.str] user_id: The ID of the User.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the Workspace.
@@ -378,7 +378,7 @@ class WorkspaceMember(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+        (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
         """
         return pulumi.get(self, "create_time")
 
@@ -386,7 +386,7 @@ class WorkspaceMember(pulumi.CustomResource):
     @pulumi.getter(name="memberId")
     def member_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The member ID.
+        (String) The member ID.
         """
         return pulumi.get(self, "member_id")
 

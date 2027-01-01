@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
         /// 
+        /// &gt; **NOTE:** Available since v1.2.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -43,6 +45,8 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
         /// 
+        /// &gt; **NOTE:** Available since v1.2.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -71,6 +75,8 @@ namespace Pulumi.AliCloud.Dns
 
         /// <summary>
         /// This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+        /// 
+        /// &gt; **NOTE:** Available since v1.2.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -169,7 +175,7 @@ namespace Pulumi.AliCloud.Dns
     public sealed class GetGroupsResult
     {
         /// <summary>
-        /// A list of groups. Each element contains the following attributes:
+        /// A list of groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupsGroupResult> Groups;
         /// <summary>
@@ -177,12 +183,12 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of group IDs.
+        /// (List) A list of group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of group names.
+        /// (List) A list of group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

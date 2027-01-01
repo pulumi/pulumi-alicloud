@@ -216,14 +216,14 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.loadBalancerId;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -244,14 +244,14 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.serverGroupId;
     }
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the listener.
+     * @return (String) The status of the listener.
      * 
      */
     public Output<String> status() {

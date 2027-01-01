@@ -28,7 +28,7 @@ class PrometheusMonitoringArgs:
 
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the prometheus instance.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration for monitoring.
-        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         :param pulumi.Input[_builtins.str] status: Valid values: `stop`, `run`.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -65,7 +65,7 @@ class PrometheusMonitoringArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
         return pulumi.get(self, "type")
 
@@ -99,9 +99,9 @@ class _PrometheusMonitoringState:
 
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the prometheus instance.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration for monitoring.
-        :param pulumi.Input[_builtins.str] monitoring_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] monitoring_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.str] status: Valid values: `stop`, `run`.
-        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
@@ -142,7 +142,7 @@ class _PrometheusMonitoringState:
     @pulumi.getter(name="monitoringName")
     def monitoring_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "monitoring_name")
 
@@ -166,7 +166,7 @@ class _PrometheusMonitoringState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
         return pulumi.get(self, "type")
 
@@ -304,7 +304,7 @@ class PrometheusMonitoring(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the prometheus instance.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration for monitoring.
         :param pulumi.Input[_builtins.str] status: Valid values: `stop`, `run`.
-        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
         ...
     @overload
@@ -488,9 +488,9 @@ class PrometheusMonitoring(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the prometheus instance.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration for monitoring.
-        :param pulumi.Input[_builtins.str] monitoring_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] monitoring_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.str] status: Valid values: `stop`, `run`.
-        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        :param pulumi.Input[_builtins.str] type: Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -539,7 +539,7 @@ class PrometheusMonitoring(pulumi.CustomResource):
     @pulumi.getter(name="monitoringName")
     def monitoring_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "monitoring_name")
 
@@ -555,7 +555,7 @@ class PrometheusMonitoring(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+        Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
         """
         return pulumi.get(self, "type")
 

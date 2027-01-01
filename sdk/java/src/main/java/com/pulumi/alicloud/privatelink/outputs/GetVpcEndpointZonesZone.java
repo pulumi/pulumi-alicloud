@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcEndpointZonesZone {
     /**
-     * @return Terminal node network card.
+     * @return (String) Terminal node network card.
      * 
      */
     private String eniId;
     /**
-     * @return IP address of the terminal node network card.
+     * @return (String) IP address of the terminal node network card.
      * 
      */
     private String eniIp;
     /**
-     * @return The ID of the Vpc Endpoint Zone.
+     * @return (String) The ID of the Vpc Endpoint Zone.
      * 
      */
     private String id;
@@ -31,38 +31,38 @@ public final class GetVpcEndpointZonesZone {
      */
     private String status;
     /**
-     * @return The vSwitch id.
+     * @return (String) The vSwitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The Zone Domain.
+     * @return (String) The Zone Domain.
      * 
      */
     private String zoneDomain;
     /**
-     * @return The Zone Id.
+     * @return (String) The Zone Id.
      * 
      */
     private String zoneId;
 
     private GetVpcEndpointZonesZone() {}
     /**
-     * @return Terminal node network card.
+     * @return (String) Terminal node network card.
      * 
      */
     public String eniId() {
         return this.eniId;
     }
     /**
-     * @return IP address of the terminal node network card.
+     * @return (String) IP address of the terminal node network card.
      * 
      */
     public String eniIp() {
         return this.eniIp;
     }
     /**
-     * @return The ID of the Vpc Endpoint Zone.
+     * @return (String) The ID of the Vpc Endpoint Zone.
      * 
      */
     public String id() {
@@ -76,21 +76,21 @@ public final class GetVpcEndpointZonesZone {
         return this.status;
     }
     /**
-     * @return The vSwitch id.
+     * @return (String) The vSwitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The Zone Domain.
+     * @return (String) The Zone Domain.
      * 
      */
     public String zoneDomain() {
         return this.zoneDomain;
     }
     /**
-     * @return The Zone Id.
+     * @return (String) The Zone Id.
      * 
      */
     public String zoneId() {

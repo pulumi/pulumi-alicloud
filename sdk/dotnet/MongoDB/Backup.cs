@@ -86,37 +86,37 @@ namespace Pulumi.AliCloud.MongoDB
     public partial class Backup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Backup DB Names.
+        /// (String) Backup DB Names.
         /// </summary>
         [Output("backupDbNames")]
         public Output<string> BackupDbNames { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Download URL.
+        /// (String) Backup Download URL.
         /// </summary>
         [Output("backupDownloadUrl")]
         public Output<string> BackupDownloadUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        /// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         /// </summary>
         [Output("backupEndTime")]
         public Output<string> BackupEndTime { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Id.
+        /// (String) Backup Id.
         /// </summary>
         [Output("backupId")]
         public Output<string> BackupId { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Intranet DownloadURL.
+        /// (String) Backup Intranet DownloadURL.
         /// </summary>
         [Output("backupIntranetDownloadUrl")]
         public Output<string> BackupIntranetDownloadUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The backup task ID.
+        /// (String) The backup task ID.
         /// </summary>
         [Output("backupJobId")]
         public Output<string> BackupJobId { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string?> BackupMethod { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Mode. Valid values: `Automated`, `Manual`.
+        /// (String) Backup Mode. Valid values: `Automated`, `Manual`.
         /// </summary>
         [Output("backupMode")]
         public Output<string> BackupMode { get; private set; } = null!;
@@ -140,19 +140,19 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<int?> BackupRetentionPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Size in Bytes.
+        /// (Int) Backup Size in Bytes.
         /// </summary>
         [Output("backupSize")]
         public Output<int> BackupSize { get; private set; } = null!;
 
         /// <summary>
-        /// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        /// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         /// </summary>
         [Output("backupStartTime")]
         public Output<string> BackupStartTime { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+        /// (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
         /// </summary>
         [Output("backupType")]
         public Output<string> BackupType { get; private set; } = null!;
@@ -164,7 +164,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `Success`, `Failed`.
+        /// (String) The status of the resource. Valid values: `Success`, `Failed`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -242,37 +242,37 @@ namespace Pulumi.AliCloud.MongoDB
     public sealed class BackupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backup DB Names.
+        /// (String) Backup DB Names.
         /// </summary>
         [Input("backupDbNames")]
         public Input<string>? BackupDbNames { get; set; }
 
         /// <summary>
-        /// Backup Download URL.
+        /// (String) Backup Download URL.
         /// </summary>
         [Input("backupDownloadUrl")]
         public Input<string>? BackupDownloadUrl { get; set; }
 
         /// <summary>
-        /// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        /// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         /// </summary>
         [Input("backupEndTime")]
         public Input<string>? BackupEndTime { get; set; }
 
         /// <summary>
-        /// Backup Id.
+        /// (String) Backup Id.
         /// </summary>
         [Input("backupId")]
         public Input<string>? BackupId { get; set; }
 
         /// <summary>
-        /// Backup Intranet DownloadURL.
+        /// (String) Backup Intranet DownloadURL.
         /// </summary>
         [Input("backupIntranetDownloadUrl")]
         public Input<string>? BackupIntranetDownloadUrl { get; set; }
 
         /// <summary>
-        /// The backup task ID.
+        /// (String) The backup task ID.
         /// </summary>
         [Input("backupJobId")]
         public Input<string>? BackupJobId { get; set; }
@@ -284,7 +284,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? BackupMethod { get; set; }
 
         /// <summary>
-        /// Backup Mode. Valid values: `Automated`, `Manual`.
+        /// (String) Backup Mode. Valid values: `Automated`, `Manual`.
         /// </summary>
         [Input("backupMode")]
         public Input<string>? BackupMode { get; set; }
@@ -296,19 +296,19 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<int>? BackupRetentionPeriod { get; set; }
 
         /// <summary>
-        /// Backup Size in Bytes.
+        /// (Int) Backup Size in Bytes.
         /// </summary>
         [Input("backupSize")]
         public Input<int>? BackupSize { get; set; }
 
         /// <summary>
-        /// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        /// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         /// </summary>
         [Input("backupStartTime")]
         public Input<string>? BackupStartTime { get; set; }
 
         /// <summary>
-        /// Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+        /// (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
         /// </summary>
         [Input("backupType")]
         public Input<string>? BackupType { get; set; }
@@ -320,7 +320,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Success`, `Failed`.
+        /// (String) The status of the resource. Valid values: `Success`, `Failed`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

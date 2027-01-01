@@ -12,12 +12,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SourceNacosSourceInfo {
     /**
-     * @return The access address of the Nacos instance.
+     * @return (String) The access address of the Nacos instance.
      * 
      */
     private @Nullable String address;
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     private @Nullable String clusterId;
@@ -29,14 +29,14 @@ public final class SourceNacosSourceInfo {
 
     private SourceNacosSourceInfo() {}
     /**
-     * @return The access address of the Nacos instance.
+     * @return (String) The access address of the Nacos instance.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     public Optional<String> clusterId() {

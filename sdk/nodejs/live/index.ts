@@ -15,6 +15,11 @@ export type Domain = import("./domain").Domain;
 export const Domain: typeof import("./domain").Domain = null as any;
 utilities.lazyLoad(exports, ["Domain"], () => require("./domain"));
 
+export { PrivateLineArgs, PrivateLineState } from "./privateLine";
+export type PrivateLine = import("./privateLine").PrivateLine;
+export const PrivateLine: typeof import("./privateLine").PrivateLine = null as any;
+utilities.lazyLoad(exports, ["PrivateLine"], () => require("./privateLine"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -24,6 +29,8 @@ const _module = {
                 return new Caster(name, <any>undefined, { urn })
             case "alicloud:live/domain:Domain":
                 return new Domain(name, <any>undefined, { urn })
+            case "alicloud:live/privateLine:PrivateLine":
+                return new PrivateLine(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -31,3 +38,4 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "live/caster", _module)
 pulumi.runtime.registerResourceModule("alicloud", "live/domain", _module)
+pulumi.runtime.registerResourceModule("alicloud", "live/privateLine", _module)

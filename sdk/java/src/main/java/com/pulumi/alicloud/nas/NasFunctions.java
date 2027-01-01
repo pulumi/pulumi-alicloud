@@ -369,7 +369,7 @@ public final class NasFunctions {
     /**
      * This data source provides AccessRule available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -396,7 +396,7 @@ public final class NasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var foo = NasFunctions.getAccessRules(GetAccessRulesArgs.builder()
-     *             .accessGroupName("tf-testAccAccessGroupsdatasource")
+     *             .accessGroupName("tf-example")
      *             .sourceCidrIp("168.1.1.0/16")
      *             .rwAccess("RDWR")
      *             .userAccess("no_squash")
@@ -415,7 +415,7 @@ public final class NasFunctions {
     /**
      * This data source provides AccessRule available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -442,7 +442,7 @@ public final class NasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var foo = NasFunctions.getAccessRules(GetAccessRulesArgs.builder()
-     *             .accessGroupName("tf-testAccAccessGroupsdatasource")
+     *             .accessGroupName("tf-example")
      *             .sourceCidrIp("168.1.1.0/16")
      *             .rwAccess("RDWR")
      *             .userAccess("no_squash")
@@ -461,7 +461,7 @@ public final class NasFunctions {
     /**
      * This data source provides AccessRule available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -488,7 +488,7 @@ public final class NasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var foo = NasFunctions.getAccessRules(GetAccessRulesArgs.builder()
-     *             .accessGroupName("tf-testAccAccessGroupsdatasource")
+     *             .accessGroupName("tf-example")
      *             .sourceCidrIp("168.1.1.0/16")
      *             .rwAccess("RDWR")
      *             .userAccess("no_squash")
@@ -507,7 +507,7 @@ public final class NasFunctions {
     /**
      * This data source provides AccessRule available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -534,7 +534,7 @@ public final class NasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var foo = NasFunctions.getAccessRules(GetAccessRulesArgs.builder()
-     *             .accessGroupName("tf-testAccAccessGroupsdatasource")
+     *             .accessGroupName("tf-example")
      *             .sourceCidrIp("168.1.1.0/16")
      *             .rwAccess("RDWR")
      *             .userAccess("no_squash")
@@ -553,7 +553,7 @@ public final class NasFunctions {
     /**
      * This data source provides AccessRule available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -580,7 +580,7 @@ public final class NasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var foo = NasFunctions.getAccessRules(GetAccessRulesArgs.builder()
-     *             .accessGroupName("tf-testAccAccessGroupsdatasource")
+     *             .accessGroupName("tf-example")
      *             .sourceCidrIp("168.1.1.0/16")
      *             .rwAccess("RDWR")
      *             .userAccess("no_squash")
@@ -599,7 +599,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -642,7 +642,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -685,7 +685,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -728,7 +728,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -771,7 +771,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -814,7 +814,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -857,7 +857,7 @@ public final class NasFunctions {
     /**
      * This data source provides Auto Snapshot Policies available to the user.
      * 
-     * &gt; **NOTE**: Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -900,7 +900,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Data Flows of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -954,7 +954,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Data Flows of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1008,7 +1008,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Data Flows of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1062,7 +1062,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Data Flows of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1116,7 +1116,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Data Flows of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1172,42 +1172,6 @@ public final class NasFunctions {
      * 
      * &gt; **NOTE:** Available since v1.35.0+
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetFileSystemsResult> getFileSystems() {
         return getFileSystems(GetFileSystemsArgs.Empty, InvokeOptions.Empty);
@@ -1216,42 +1180,6 @@ public final class NasFunctions {
      * This data source provides FileSystems available to the user.
      * 
      * &gt; **NOTE:** Available since v1.35.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static CompletableFuture<GetFileSystemsResult> getFileSystemsPlain() {
@@ -1262,42 +1190,6 @@ public final class NasFunctions {
      * 
      * &gt; **NOTE:** Available since v1.35.0+
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetFileSystemsResult> getFileSystems(GetFileSystemsArgs args) {
         return getFileSystems(args, InvokeOptions.Empty);
@@ -1306,42 +1198,6 @@ public final class NasFunctions {
      * This data source provides FileSystems available to the user.
      * 
      * &gt; **NOTE:** Available since v1.35.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static CompletableFuture<GetFileSystemsResult> getFileSystemsPlain(GetFileSystemsPlainArgs args) {
@@ -1352,42 +1208,6 @@ public final class NasFunctions {
      * 
      * &gt; **NOTE:** Available since v1.35.0+
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetFileSystemsResult> getFileSystems(GetFileSystemsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:nas/getFileSystems:getFileSystems", TypeShape.of(GetFileSystemsResult.class), args, Utilities.withVersion(options));
@@ -1396,42 +1216,6 @@ public final class NasFunctions {
      * This data source provides FileSystems available to the user.
      * 
      * &gt; **NOTE:** Available since v1.35.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static Output<GetFileSystemsResult> getFileSystems(GetFileSystemsArgs args, InvokeOutputOptions options) {
@@ -1442,42 +1226,6 @@ public final class NasFunctions {
      * 
      * &gt; **NOTE:** Available since v1.35.0+
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.nas.NasFunctions;
-     * import com.pulumi.alicloud.nas.inputs.GetFileSystemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var fs = NasFunctions.getFileSystems(GetFileSystemsArgs.builder()
-     *             .protocolType("NFS")
-     *             .fileSystemType("standard")
-     *             .descriptionRegex(foo.get("description"))
-     *             .build());
-     * 
-     *         ctx.export("alicloudNasFileSystemsId", fs.systems()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static CompletableFuture<GetFileSystemsResult> getFileSystemsPlain(GetFileSystemsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:nas/getFileSystems:getFileSystems", TypeShape.of(GetFileSystemsResult.class), args, Utilities.withVersion(options));
@@ -1485,7 +1233,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Filesets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1533,7 +1281,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Filesets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1581,7 +1329,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Filesets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1629,7 +1377,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Filesets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1677,7 +1425,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Filesets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1725,7 +1473,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Lifecycle Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1779,7 +1527,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Lifecycle Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1833,7 +1581,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Lifecycle Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1887,7 +1635,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Lifecycle Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -1941,7 +1689,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Lifecycle Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0+.
      * 
      * ## Example Usage
      * 
@@ -2387,7 +2135,7 @@ public final class NasFunctions {
     /**
      * This data source provides MountTargets available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -2399,6 +2147,17 @@ public final class NasFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.nas.NasFunctions;
+     * import com.pulumi.alicloud.nas.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.nas.FileSystem;
+     * import com.pulumi.alicloud.nas.FileSystemArgs;
+     * import com.pulumi.alicloud.nas.AccessGroup;
+     * import com.pulumi.alicloud.nas.AccessGroupArgs;
+     * import com.pulumi.alicloud.nas.MountTarget;
+     * import com.pulumi.alicloud.nas.MountTargetArgs;
      * import com.pulumi.alicloud.nas.inputs.GetMountTargetsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -2413,12 +2172,55 @@ public final class NasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
-     *             .fileSystemId("1a2sc4d")
-     *             .accessGroupName("tf-testAccNasConfig")
+     *         final var default = NasFunctions.getZones(GetZonesArgs.builder()
+     *             .fileSystemType("extreme")
      *             .build());
      * 
-     *         ctx.export("theFirstMountTargetDomain", example.targets()[0].id());
+     *         final var countSize = default_.zones().size();
+     * 
+     *         final var zoneId = default_.zones()[countSize - 1].applyValue(_obj -> _obj.zoneId());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.17.3.0/24")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vswitchName(exampleNetwork.vpcName())
+     *             .cidrBlock(exampleNetwork.cidrBlock())
+     *             .vpcId(exampleNetwork.id())
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleFileSystem = new FileSystem("exampleFileSystem", FileSystemArgs.builder()
+     *             .protocolType("NFS")
+     *             .storageType("advance")
+     *             .fileSystemType("extreme")
+     *             .capacity(100)
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleAccessGroup = new AccessGroup("exampleAccessGroup", AccessGroupArgs.builder()
+     *             .accessGroupName("access_group_xxx")
+     *             .accessGroupType("Vpc")
+     *             .description("test_access_group")
+     *             .fileSystemType("extreme")
+     *             .build());
+     * 
+     *         var exampleMountTarget = new MountTarget("exampleMountTarget", MountTargetArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleAccessGroup.accessGroupName())
+     *             .vswitchId(exampleSwitch.id())
+     *             .vpcId(exampleNetwork.id())
+     *             .networkType(exampleAccessGroup.accessGroupType())
+     *             .build());
+     * 
+     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleMountTarget.accessGroupName())
+     *             .build());
+     * 
+     *         ctx.export("theFirstMountTargetDomain", example.applyValue(_example -> _example.targets().get(0).id()));
      *     }
      * }
      * }
@@ -2431,7 +2233,7 @@ public final class NasFunctions {
     /**
      * This data source provides MountTargets available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -2443,6 +2245,17 @@ public final class NasFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.nas.NasFunctions;
+     * import com.pulumi.alicloud.nas.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.nas.FileSystem;
+     * import com.pulumi.alicloud.nas.FileSystemArgs;
+     * import com.pulumi.alicloud.nas.AccessGroup;
+     * import com.pulumi.alicloud.nas.AccessGroupArgs;
+     * import com.pulumi.alicloud.nas.MountTarget;
+     * import com.pulumi.alicloud.nas.MountTargetArgs;
      * import com.pulumi.alicloud.nas.inputs.GetMountTargetsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -2457,12 +2270,55 @@ public final class NasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
-     *             .fileSystemId("1a2sc4d")
-     *             .accessGroupName("tf-testAccNasConfig")
+     *         final var default = NasFunctions.getZones(GetZonesArgs.builder()
+     *             .fileSystemType("extreme")
      *             .build());
      * 
-     *         ctx.export("theFirstMountTargetDomain", example.targets()[0].id());
+     *         final var countSize = default_.zones().size();
+     * 
+     *         final var zoneId = default_.zones()[countSize - 1].applyValue(_obj -> _obj.zoneId());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.17.3.0/24")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vswitchName(exampleNetwork.vpcName())
+     *             .cidrBlock(exampleNetwork.cidrBlock())
+     *             .vpcId(exampleNetwork.id())
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleFileSystem = new FileSystem("exampleFileSystem", FileSystemArgs.builder()
+     *             .protocolType("NFS")
+     *             .storageType("advance")
+     *             .fileSystemType("extreme")
+     *             .capacity(100)
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleAccessGroup = new AccessGroup("exampleAccessGroup", AccessGroupArgs.builder()
+     *             .accessGroupName("access_group_xxx")
+     *             .accessGroupType("Vpc")
+     *             .description("test_access_group")
+     *             .fileSystemType("extreme")
+     *             .build());
+     * 
+     *         var exampleMountTarget = new MountTarget("exampleMountTarget", MountTargetArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleAccessGroup.accessGroupName())
+     *             .vswitchId(exampleSwitch.id())
+     *             .vpcId(exampleNetwork.id())
+     *             .networkType(exampleAccessGroup.accessGroupType())
+     *             .build());
+     * 
+     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleMountTarget.accessGroupName())
+     *             .build());
+     * 
+     *         ctx.export("theFirstMountTargetDomain", example.applyValue(_example -> _example.targets().get(0).id()));
      *     }
      * }
      * }
@@ -2475,7 +2331,7 @@ public final class NasFunctions {
     /**
      * This data source provides MountTargets available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -2487,6 +2343,17 @@ public final class NasFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.nas.NasFunctions;
+     * import com.pulumi.alicloud.nas.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.nas.FileSystem;
+     * import com.pulumi.alicloud.nas.FileSystemArgs;
+     * import com.pulumi.alicloud.nas.AccessGroup;
+     * import com.pulumi.alicloud.nas.AccessGroupArgs;
+     * import com.pulumi.alicloud.nas.MountTarget;
+     * import com.pulumi.alicloud.nas.MountTargetArgs;
      * import com.pulumi.alicloud.nas.inputs.GetMountTargetsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -2501,12 +2368,55 @@ public final class NasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
-     *             .fileSystemId("1a2sc4d")
-     *             .accessGroupName("tf-testAccNasConfig")
+     *         final var default = NasFunctions.getZones(GetZonesArgs.builder()
+     *             .fileSystemType("extreme")
      *             .build());
      * 
-     *         ctx.export("theFirstMountTargetDomain", example.targets()[0].id());
+     *         final var countSize = default_.zones().size();
+     * 
+     *         final var zoneId = default_.zones()[countSize - 1].applyValue(_obj -> _obj.zoneId());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.17.3.0/24")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vswitchName(exampleNetwork.vpcName())
+     *             .cidrBlock(exampleNetwork.cidrBlock())
+     *             .vpcId(exampleNetwork.id())
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleFileSystem = new FileSystem("exampleFileSystem", FileSystemArgs.builder()
+     *             .protocolType("NFS")
+     *             .storageType("advance")
+     *             .fileSystemType("extreme")
+     *             .capacity(100)
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleAccessGroup = new AccessGroup("exampleAccessGroup", AccessGroupArgs.builder()
+     *             .accessGroupName("access_group_xxx")
+     *             .accessGroupType("Vpc")
+     *             .description("test_access_group")
+     *             .fileSystemType("extreme")
+     *             .build());
+     * 
+     *         var exampleMountTarget = new MountTarget("exampleMountTarget", MountTargetArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleAccessGroup.accessGroupName())
+     *             .vswitchId(exampleSwitch.id())
+     *             .vpcId(exampleNetwork.id())
+     *             .networkType(exampleAccessGroup.accessGroupType())
+     *             .build());
+     * 
+     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleMountTarget.accessGroupName())
+     *             .build());
+     * 
+     *         ctx.export("theFirstMountTargetDomain", example.applyValue(_example -> _example.targets().get(0).id()));
      *     }
      * }
      * }
@@ -2519,7 +2429,7 @@ public final class NasFunctions {
     /**
      * This data source provides MountTargets available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -2531,6 +2441,17 @@ public final class NasFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.nas.NasFunctions;
+     * import com.pulumi.alicloud.nas.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.nas.FileSystem;
+     * import com.pulumi.alicloud.nas.FileSystemArgs;
+     * import com.pulumi.alicloud.nas.AccessGroup;
+     * import com.pulumi.alicloud.nas.AccessGroupArgs;
+     * import com.pulumi.alicloud.nas.MountTarget;
+     * import com.pulumi.alicloud.nas.MountTargetArgs;
      * import com.pulumi.alicloud.nas.inputs.GetMountTargetsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -2545,12 +2466,55 @@ public final class NasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
-     *             .fileSystemId("1a2sc4d")
-     *             .accessGroupName("tf-testAccNasConfig")
+     *         final var default = NasFunctions.getZones(GetZonesArgs.builder()
+     *             .fileSystemType("extreme")
      *             .build());
      * 
-     *         ctx.export("theFirstMountTargetDomain", example.targets()[0].id());
+     *         final var countSize = default_.zones().size();
+     * 
+     *         final var zoneId = default_.zones()[countSize - 1].applyValue(_obj -> _obj.zoneId());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.17.3.0/24")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vswitchName(exampleNetwork.vpcName())
+     *             .cidrBlock(exampleNetwork.cidrBlock())
+     *             .vpcId(exampleNetwork.id())
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleFileSystem = new FileSystem("exampleFileSystem", FileSystemArgs.builder()
+     *             .protocolType("NFS")
+     *             .storageType("advance")
+     *             .fileSystemType("extreme")
+     *             .capacity(100)
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleAccessGroup = new AccessGroup("exampleAccessGroup", AccessGroupArgs.builder()
+     *             .accessGroupName("access_group_xxx")
+     *             .accessGroupType("Vpc")
+     *             .description("test_access_group")
+     *             .fileSystemType("extreme")
+     *             .build());
+     * 
+     *         var exampleMountTarget = new MountTarget("exampleMountTarget", MountTargetArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleAccessGroup.accessGroupName())
+     *             .vswitchId(exampleSwitch.id())
+     *             .vpcId(exampleNetwork.id())
+     *             .networkType(exampleAccessGroup.accessGroupType())
+     *             .build());
+     * 
+     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleMountTarget.accessGroupName())
+     *             .build());
+     * 
+     *         ctx.export("theFirstMountTargetDomain", example.applyValue(_example -> _example.targets().get(0).id()));
      *     }
      * }
      * }
@@ -2563,7 +2527,7 @@ public final class NasFunctions {
     /**
      * This data source provides MountTargets available to the user.
      * 
-     * &gt; **NOTE**: Available in 1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -2575,6 +2539,17 @@ public final class NasFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.nas.NasFunctions;
+     * import com.pulumi.alicloud.nas.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.nas.FileSystem;
+     * import com.pulumi.alicloud.nas.FileSystemArgs;
+     * import com.pulumi.alicloud.nas.AccessGroup;
+     * import com.pulumi.alicloud.nas.AccessGroupArgs;
+     * import com.pulumi.alicloud.nas.MountTarget;
+     * import com.pulumi.alicloud.nas.MountTargetArgs;
      * import com.pulumi.alicloud.nas.inputs.GetMountTargetsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -2589,12 +2564,55 @@ public final class NasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
-     *             .fileSystemId("1a2sc4d")
-     *             .accessGroupName("tf-testAccNasConfig")
+     *         final var default = NasFunctions.getZones(GetZonesArgs.builder()
+     *             .fileSystemType("extreme")
      *             .build());
      * 
-     *         ctx.export("theFirstMountTargetDomain", example.targets()[0].id());
+     *         final var countSize = default_.zones().size();
+     * 
+     *         final var zoneId = default_.zones()[countSize - 1].applyValue(_obj -> _obj.zoneId());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.17.3.0/24")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vswitchName(exampleNetwork.vpcName())
+     *             .cidrBlock(exampleNetwork.cidrBlock())
+     *             .vpcId(exampleNetwork.id())
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleFileSystem = new FileSystem("exampleFileSystem", FileSystemArgs.builder()
+     *             .protocolType("NFS")
+     *             .storageType("advance")
+     *             .fileSystemType("extreme")
+     *             .capacity(100)
+     *             .zoneId(zoneId)
+     *             .build());
+     * 
+     *         var exampleAccessGroup = new AccessGroup("exampleAccessGroup", AccessGroupArgs.builder()
+     *             .accessGroupName("access_group_xxx")
+     *             .accessGroupType("Vpc")
+     *             .description("test_access_group")
+     *             .fileSystemType("extreme")
+     *             .build());
+     * 
+     *         var exampleMountTarget = new MountTarget("exampleMountTarget", MountTargetArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleAccessGroup.accessGroupName())
+     *             .vswitchId(exampleSwitch.id())
+     *             .vpcId(exampleNetwork.id())
+     *             .networkType(exampleAccessGroup.accessGroupType())
+     *             .build());
+     * 
+     *         final var example = NasFunctions.getMountTargets(GetMountTargetsArgs.builder()
+     *             .fileSystemId(exampleFileSystem.id())
+     *             .accessGroupName(exampleMountTarget.accessGroupName())
+     *             .build());
+     * 
+     *         ctx.export("theFirstMountTargetDomain", example.applyValue(_example -> _example.targets().get(0).id()));
      *     }
      * }
      * }
@@ -2607,7 +2625,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of protocol used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in 1.42.0
+     * &gt; **NOTE:** Available since v1.42.0.
      * 
      * ## Example Usage
      * 
@@ -2652,7 +2670,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of protocol used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in 1.42.0
+     * &gt; **NOTE:** Available since v1.42.0.
      * 
      * ## Example Usage
      * 
@@ -2697,7 +2715,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of protocol used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in 1.42.0
+     * &gt; **NOTE:** Available since v1.42.0.
      * 
      * ## Example Usage
      * 
@@ -2742,7 +2760,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of protocol used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in 1.42.0
+     * &gt; **NOTE:** Available since v1.42.0.
      * 
      * ## Example Usage
      * 
@@ -2787,7 +2805,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of protocol used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in 1.42.0
+     * &gt; **NOTE:** Available since v1.42.0.
      * 
      * ## Example Usage
      * 
@@ -2834,7 +2852,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -2878,7 +2896,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -2922,7 +2940,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -2966,7 +2984,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -3010,7 +3028,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -3054,7 +3072,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -3098,7 +3116,7 @@ public final class NasFunctions {
      * 
      * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -3140,7 +3158,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3189,7 +3207,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3238,7 +3256,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3287,7 +3305,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3336,7 +3354,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3385,7 +3403,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3434,7 +3452,7 @@ public final class NasFunctions {
     /**
      * This data source provides the Nas Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -3483,7 +3501,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 
@@ -3525,7 +3543,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 
@@ -3567,7 +3585,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 
@@ -3609,7 +3627,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 
@@ -3651,7 +3669,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 
@@ -3693,7 +3711,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 
@@ -3735,7 +3753,7 @@ public final class NasFunctions {
     /**
      * Provide  a data source to retrieve the type of zone used to create NAS file system.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0+.
      * 
      * ## Example Usage
      * 

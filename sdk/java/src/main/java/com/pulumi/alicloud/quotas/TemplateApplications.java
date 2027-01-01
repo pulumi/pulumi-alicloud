@@ -102,6 +102,7 @@ import javax.annotation.Nullable;
 public class TemplateApplications extends com.pulumi.resources.CustomResource {
     /**
      * The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.
+     * 
      * &gt; **NOTE:**  Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
      * 
      */
@@ -110,6 +111,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.
+     * 
      * &gt; **NOTE:**  Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
      * 
      */
@@ -118,6 +120,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
     }
     /**
      * The value of the quota request.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
@@ -126,6 +129,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The value of the quota request.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
@@ -148,6 +152,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
     }
     /**
      * The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).
+     * 
      * &gt; **NOTE:**  If the current account does not select the effective time, the default is the submission time.
      * 
      */
@@ -156,6 +161,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).
+     * 
      * &gt; **NOTE:**  If the current account does not select the effective time, the default is the submission time.
      * 
      */
@@ -182,6 +188,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
     }
     /**
      * The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).
+     * 
      * &gt; **NOTE:**  If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
      * 
      */
@@ -190,6 +197,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).
+     * 
      * &gt; **NOTE:**  If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
      * 
      */
@@ -197,18 +205,14 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.expireTime);
     }
     /**
-     * Whether to send notification of quota application result. Value:
-     * - 0 (default): No.
-     * - 3: Yes.
+     * Whether to send notification of the quota application result. Supported values:
      * 
      */
     @Export(name="noticeType", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> noticeType;
 
     /**
-     * @return Whether to send notification of quota application result. Value:
-     * - 0 (default): No.
-     * - 3: Yes.
+     * @return Whether to send notification of the quota application result. Supported values:
      * 
      */
     public Output<Optional<Integer>> noticeType() {
@@ -216,6 +220,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
     }
     /**
      * Cloud service name abbreviation.
+     * 
      * &gt; **NOTE:**  For more information about cloud services that support quota centers, see Cloud services that support quota centers.
      * 
      */
@@ -224,6 +229,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Cloud service name abbreviation.
+     * 
      * &gt; **NOTE:**  For more information about cloud services that support quota centers, see Cloud services that support quota centers.
      * 
      */
@@ -245,14 +251,14 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
         return this.quotaActionCode;
     }
     /**
-     * List of quota application details.
+     * List of quota application details. Each element contains the following attributes:
      * 
      */
     @Export(name="quotaApplicationDetails", refs={List.class,TemplateApplicationsQuotaApplicationDetail.class}, tree="[0,1]")
     private Output<List<TemplateApplicationsQuotaApplicationDetail>> quotaApplicationDetails;
 
     /**
-     * @return List of quota application details.
+     * @return List of quota application details. Each element contains the following attributes:
      * 
      */
     public Output<List<TemplateApplicationsQuotaApplicationDetail>> quotaApplicationDetails() {
@@ -260,9 +266,9 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
     }
     /**
      * The quota type. Value:
-     * - CommonQuota (default): Generic quota.
-     * - FlowControl:API rate quota.
-     * - WhiteListLabel: Equity quota.
+     * - `CommonQuota` (default): Generic quota.
+     * - `FlowControl`:API rate quota.
+     * - `WhiteListLabel`: Equity quota.
      * 
      */
     @Export(name="quotaCategory", refs={String.class}, tree="[0]")
@@ -270,9 +276,9 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The quota type. Value:
-     * - CommonQuota (default): Generic quota.
-     * - FlowControl:API rate quota.
-     * - WhiteListLabel: Equity quota.
+     * - `CommonQuota` (default): Generic quota.
+     * - `FlowControl`:API rate quota.
+     * - `WhiteListLabel`: Equity quota.
      * 
      */
     public Output<String> quotaCategory() {
@@ -280,6 +286,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
     }
     /**
      * Reason for quota application.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
@@ -288,6 +295,7 @@ public class TemplateApplications extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Reason for quota application.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */

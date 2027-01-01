@@ -32,14 +32,14 @@ public final class V3FunctionInvocationRestrictionArgs extends com.pulumi.resour
     }
 
     /**
-     * Last time the function was Updated
+     * (String) Last modified time of invocation restriction
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -109,7 +109,7 @@ public final class V3FunctionInvocationRestrictionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param lastModifiedTime Last time the function was Updated
+         * @param lastModifiedTime (String) Last modified time of invocation restriction
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class V3FunctionInvocationRestrictionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param lastModifiedTime Last time the function was Updated
+         * @param lastModifiedTime (String) Last modified time of invocation restriction
          * 
          * @return builder
          * 

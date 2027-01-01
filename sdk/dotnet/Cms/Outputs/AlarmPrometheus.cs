@@ -22,7 +22,9 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string? Level;
         /// <summary>
-        /// The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+        /// The PromQL query statement.
+        /// 
+        /// &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
         /// </summary>
         public readonly string? PromQl;
         /// <summary>

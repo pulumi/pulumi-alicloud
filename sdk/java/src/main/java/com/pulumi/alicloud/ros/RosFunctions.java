@@ -14,6 +14,8 @@ import com.pulumi.alicloud.ros.inputs.GetStackInstancesArgs;
 import com.pulumi.alicloud.ros.inputs.GetStackInstancesPlainArgs;
 import com.pulumi.alicloud.ros.inputs.GetStacksArgs;
 import com.pulumi.alicloud.ros.inputs.GetStacksPlainArgs;
+import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostPlainArgs;
 import com.pulumi.alicloud.ros.inputs.GetTemplateScratchesArgs;
 import com.pulumi.alicloud.ros.inputs.GetTemplateScratchesPlainArgs;
 import com.pulumi.alicloud.ros.inputs.GetTemplatesArgs;
@@ -23,6 +25,7 @@ import com.pulumi.alicloud.ros.outputs.GetRegionsResult;
 import com.pulumi.alicloud.ros.outputs.GetStackGroupsResult;
 import com.pulumi.alicloud.ros.outputs.GetStackInstancesResult;
 import com.pulumi.alicloud.ros.outputs.GetStacksResult;
+import com.pulumi.alicloud.ros.outputs.GetTemplateEstimateCostResult;
 import com.pulumi.alicloud.ros.outputs.GetTemplateScratchesResult;
 import com.pulumi.alicloud.ros.outputs.GetTemplatesResult;
 import com.pulumi.core.Output;
@@ -36,7 +39,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Change Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.105.0+.
+     * &gt; **NOTE:** Available since v1.105.0.
      * 
      * ## Example Usage
      * 
@@ -83,7 +86,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Change Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.105.0+.
+     * &gt; **NOTE:** Available since v1.105.0.
      * 
      * ## Example Usage
      * 
@@ -130,7 +133,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Change Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.105.0+.
+     * &gt; **NOTE:** Available since v1.105.0.
      * 
      * ## Example Usage
      * 
@@ -177,7 +180,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Change Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.105.0+.
+     * &gt; **NOTE:** Available since v1.105.0.
      * 
      * ## Example Usage
      * 
@@ -224,7 +227,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Change Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.105.0+.
+     * &gt; **NOTE:** Available since v1.105.0.
      * 
      * ## Example Usage
      * 
@@ -271,7 +274,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -315,7 +318,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -359,7 +362,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -403,7 +406,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -447,7 +450,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -491,7 +494,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -535,7 +538,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -579,7 +582,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -625,7 +628,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -671,7 +674,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -717,7 +720,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -763,7 +766,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -809,7 +812,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -855,7 +858,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.107.0+.
+     * &gt; **NOTE:** Available since v1.107.0.
      * 
      * ## Example Usage
      * 
@@ -901,7 +904,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -914,7 +917,15 @@ public final class RosFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.ros.StackGroup;
+     * import com.pulumi.alicloud.ros.StackGroupArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackGroupParameterArgs;
      * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.ros.StackInstance;
+     * import com.pulumi.alicloud.ros.StackInstanceArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackInstanceParameterOverrideArgs;
      * import com.pulumi.alicloud.ros.inputs.GetStackInstancesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -923,44 +934,74 @@ public final class RosFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf-example-ds");
+     *         final var this = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var defaultStackGroup = new StackGroup("defaultStackGroup", StackGroupArgs.builder()
+     *             .stackGroupName(name)
+     *             .templateBody("}{&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ":}&#92;{@code "2015-09-01}&#92;{@code ", }&#92;{@code "Parameters}&#92;{@code ": }{&#92;{@code "VpcName}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}{@code ,}&#92;{@code "InstanceType}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}}}{@code ")
+     *             .description("test for stack groups")
+     *             .parameters(            
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("VpcName")
+     *                     .parameterValue("VpcName")
+     *                     .build(),
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("InstanceType")
+     *                     .parameterValue("InstanceType")
+     *                     .build())
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getRegions(GetRegionsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultStackInstance = new StackInstance("defaultStackInstance", StackInstanceArgs.builder()
+     *             .stackInstanceAccountId(this_.id())
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .stackInstanceRegionId(default_.regions()[0].regionId())
+     *             .parameterOverrides(StackInstanceParameterOverrideArgs.builder()
+     *                 .parameterValue("VpcName")
+     *                 .parameterKey("VpcName")
+     *                 .build())
+     *             .build());
+     * 
      *         final var ids = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .ids(            
-     *                 "example_value-1",
-     *                 "example_value-2")
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .ids(defaultStackInstance.id())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId1", ids.instances()[0].id());
+     *         ctx.export("rosStackInstanceId1", ids.applyValue(_ids -> _ids.instances().get(0).id()));
      *         final var status = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
      *             .status("CURRENT")
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId2", status.instances()[0].id());
+     *         ctx.export("rosStackInstanceId2", status.applyValue(_status -> _status.instances().get(0).id()));
      *         final var regionId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceRegionId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceRegionId(defaultStackInstance.stackInstanceRegionId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId3", regionId.instances()[0].id());
+     *         ctx.export("rosStackInstanceId3", regionId.applyValue(_regionId -> _regionId.instances().get(0).id()));
      *         final var accountId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceAccountId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceAccountId(defaultStackInstance.stackInstanceAccountId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId4", accountId.instances()[0].id());
-     *     }
-     * }
+     *         ctx.export("rosStackInstanceId4", accountId.applyValue(_accountId -> _accountId.instances().get(0).id()));
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -971,7 +1012,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -984,7 +1025,15 @@ public final class RosFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.ros.StackGroup;
+     * import com.pulumi.alicloud.ros.StackGroupArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackGroupParameterArgs;
      * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.ros.StackInstance;
+     * import com.pulumi.alicloud.ros.StackInstanceArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackInstanceParameterOverrideArgs;
      * import com.pulumi.alicloud.ros.inputs.GetStackInstancesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -993,44 +1042,74 @@ public final class RosFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf-example-ds");
+     *         final var this = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var defaultStackGroup = new StackGroup("defaultStackGroup", StackGroupArgs.builder()
+     *             .stackGroupName(name)
+     *             .templateBody("}{&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ":}&#92;{@code "2015-09-01}&#92;{@code ", }&#92;{@code "Parameters}&#92;{@code ": }{&#92;{@code "VpcName}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}{@code ,}&#92;{@code "InstanceType}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}}}{@code ")
+     *             .description("test for stack groups")
+     *             .parameters(            
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("VpcName")
+     *                     .parameterValue("VpcName")
+     *                     .build(),
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("InstanceType")
+     *                     .parameterValue("InstanceType")
+     *                     .build())
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getRegions(GetRegionsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultStackInstance = new StackInstance("defaultStackInstance", StackInstanceArgs.builder()
+     *             .stackInstanceAccountId(this_.id())
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .stackInstanceRegionId(default_.regions()[0].regionId())
+     *             .parameterOverrides(StackInstanceParameterOverrideArgs.builder()
+     *                 .parameterValue("VpcName")
+     *                 .parameterKey("VpcName")
+     *                 .build())
+     *             .build());
+     * 
      *         final var ids = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .ids(            
-     *                 "example_value-1",
-     *                 "example_value-2")
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .ids(defaultStackInstance.id())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId1", ids.instances()[0].id());
+     *         ctx.export("rosStackInstanceId1", ids.applyValue(_ids -> _ids.instances().get(0).id()));
      *         final var status = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
      *             .status("CURRENT")
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId2", status.instances()[0].id());
+     *         ctx.export("rosStackInstanceId2", status.applyValue(_status -> _status.instances().get(0).id()));
      *         final var regionId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceRegionId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceRegionId(defaultStackInstance.stackInstanceRegionId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId3", regionId.instances()[0].id());
+     *         ctx.export("rosStackInstanceId3", regionId.applyValue(_regionId -> _regionId.instances().get(0).id()));
      *         final var accountId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceAccountId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceAccountId(defaultStackInstance.stackInstanceAccountId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId4", accountId.instances()[0].id());
-     *     }
-     * }
+     *         ctx.export("rosStackInstanceId4", accountId.applyValue(_accountId -> _accountId.instances().get(0).id()));
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -1041,7 +1120,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -1054,7 +1133,15 @@ public final class RosFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.ros.StackGroup;
+     * import com.pulumi.alicloud.ros.StackGroupArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackGroupParameterArgs;
      * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.ros.StackInstance;
+     * import com.pulumi.alicloud.ros.StackInstanceArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackInstanceParameterOverrideArgs;
      * import com.pulumi.alicloud.ros.inputs.GetStackInstancesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -1063,44 +1150,74 @@ public final class RosFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf-example-ds");
+     *         final var this = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var defaultStackGroup = new StackGroup("defaultStackGroup", StackGroupArgs.builder()
+     *             .stackGroupName(name)
+     *             .templateBody("}{&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ":}&#92;{@code "2015-09-01}&#92;{@code ", }&#92;{@code "Parameters}&#92;{@code ": }{&#92;{@code "VpcName}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}{@code ,}&#92;{@code "InstanceType}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}}}{@code ")
+     *             .description("test for stack groups")
+     *             .parameters(            
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("VpcName")
+     *                     .parameterValue("VpcName")
+     *                     .build(),
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("InstanceType")
+     *                     .parameterValue("InstanceType")
+     *                     .build())
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getRegions(GetRegionsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultStackInstance = new StackInstance("defaultStackInstance", StackInstanceArgs.builder()
+     *             .stackInstanceAccountId(this_.id())
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .stackInstanceRegionId(default_.regions()[0].regionId())
+     *             .parameterOverrides(StackInstanceParameterOverrideArgs.builder()
+     *                 .parameterValue("VpcName")
+     *                 .parameterKey("VpcName")
+     *                 .build())
+     *             .build());
+     * 
      *         final var ids = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .ids(            
-     *                 "example_value-1",
-     *                 "example_value-2")
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .ids(defaultStackInstance.id())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId1", ids.instances()[0].id());
+     *         ctx.export("rosStackInstanceId1", ids.applyValue(_ids -> _ids.instances().get(0).id()));
      *         final var status = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
      *             .status("CURRENT")
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId2", status.instances()[0].id());
+     *         ctx.export("rosStackInstanceId2", status.applyValue(_status -> _status.instances().get(0).id()));
      *         final var regionId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceRegionId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceRegionId(defaultStackInstance.stackInstanceRegionId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId3", regionId.instances()[0].id());
+     *         ctx.export("rosStackInstanceId3", regionId.applyValue(_regionId -> _regionId.instances().get(0).id()));
      *         final var accountId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceAccountId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceAccountId(defaultStackInstance.stackInstanceAccountId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId4", accountId.instances()[0].id());
-     *     }
-     * }
+     *         ctx.export("rosStackInstanceId4", accountId.applyValue(_accountId -> _accountId.instances().get(0).id()));
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -1111,7 +1228,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -1124,7 +1241,15 @@ public final class RosFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.ros.StackGroup;
+     * import com.pulumi.alicloud.ros.StackGroupArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackGroupParameterArgs;
      * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.ros.StackInstance;
+     * import com.pulumi.alicloud.ros.StackInstanceArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackInstanceParameterOverrideArgs;
      * import com.pulumi.alicloud.ros.inputs.GetStackInstancesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -1133,44 +1258,74 @@ public final class RosFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf-example-ds");
+     *         final var this = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var defaultStackGroup = new StackGroup("defaultStackGroup", StackGroupArgs.builder()
+     *             .stackGroupName(name)
+     *             .templateBody("}{&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ":}&#92;{@code "2015-09-01}&#92;{@code ", }&#92;{@code "Parameters}&#92;{@code ": }{&#92;{@code "VpcName}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}{@code ,}&#92;{@code "InstanceType}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}}}{@code ")
+     *             .description("test for stack groups")
+     *             .parameters(            
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("VpcName")
+     *                     .parameterValue("VpcName")
+     *                     .build(),
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("InstanceType")
+     *                     .parameterValue("InstanceType")
+     *                     .build())
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getRegions(GetRegionsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultStackInstance = new StackInstance("defaultStackInstance", StackInstanceArgs.builder()
+     *             .stackInstanceAccountId(this_.id())
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .stackInstanceRegionId(default_.regions()[0].regionId())
+     *             .parameterOverrides(StackInstanceParameterOverrideArgs.builder()
+     *                 .parameterValue("VpcName")
+     *                 .parameterKey("VpcName")
+     *                 .build())
+     *             .build());
+     * 
      *         final var ids = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .ids(            
-     *                 "example_value-1",
-     *                 "example_value-2")
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .ids(defaultStackInstance.id())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId1", ids.instances()[0].id());
+     *         ctx.export("rosStackInstanceId1", ids.applyValue(_ids -> _ids.instances().get(0).id()));
      *         final var status = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
      *             .status("CURRENT")
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId2", status.instances()[0].id());
+     *         ctx.export("rosStackInstanceId2", status.applyValue(_status -> _status.instances().get(0).id()));
      *         final var regionId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceRegionId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceRegionId(defaultStackInstance.stackInstanceRegionId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId3", regionId.instances()[0].id());
+     *         ctx.export("rosStackInstanceId3", regionId.applyValue(_regionId -> _regionId.instances().get(0).id()));
      *         final var accountId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceAccountId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceAccountId(defaultStackInstance.stackInstanceAccountId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId4", accountId.instances()[0].id());
-     *     }
-     * }
+     *         ctx.export("rosStackInstanceId4", accountId.applyValue(_accountId -> _accountId.instances().get(0).id()));
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -1181,7 +1336,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -1194,7 +1349,15 @@ public final class RosFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.ros.StackGroup;
+     * import com.pulumi.alicloud.ros.StackGroupArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackGroupParameterArgs;
      * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.ros.StackInstance;
+     * import com.pulumi.alicloud.ros.StackInstanceArgs;
+     * import com.pulumi.alicloud.ros.inputs.StackInstanceParameterOverrideArgs;
      * import com.pulumi.alicloud.ros.inputs.GetStackInstancesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -1203,44 +1366,74 @@ public final class RosFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tf-example-ds");
+     *         final var this = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var defaultStackGroup = new StackGroup("defaultStackGroup", StackGroupArgs.builder()
+     *             .stackGroupName(name)
+     *             .templateBody("}{&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ":}&#92;{@code "2015-09-01}&#92;{@code ", }&#92;{@code "Parameters}&#92;{@code ": }{&#92;{@code "VpcName}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}{@code ,}&#92;{@code "InstanceType}&#92;{@code ": }{&#92;{@code "Type}&#92;{@code ": }&#92;{@code "String}&#92;{@code "}}}}{@code ")
+     *             .description("test for stack groups")
+     *             .parameters(            
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("VpcName")
+     *                     .parameterValue("VpcName")
+     *                     .build(),
+     *                 StackGroupParameterArgs.builder()
+     *                     .parameterKey("InstanceType")
+     *                     .parameterValue("InstanceType")
+     *                     .build())
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getRegions(GetRegionsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultStackInstance = new StackInstance("defaultStackInstance", StackInstanceArgs.builder()
+     *             .stackInstanceAccountId(this_.id())
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .stackInstanceRegionId(default_.regions()[0].regionId())
+     *             .parameterOverrides(StackInstanceParameterOverrideArgs.builder()
+     *                 .parameterValue("VpcName")
+     *                 .parameterKey("VpcName")
+     *                 .build())
+     *             .build());
+     * 
      *         final var ids = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .ids(            
-     *                 "example_value-1",
-     *                 "example_value-2")
+     *             .stackGroupName(defaultStackGroup.stackGroupName())
+     *             .ids(defaultStackInstance.id())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId1", ids.instances()[0].id());
+     *         ctx.export("rosStackInstanceId1", ids.applyValue(_ids -> _ids.instances().get(0).id()));
      *         final var status = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
      *             .status("CURRENT")
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId2", status.instances()[0].id());
+     *         ctx.export("rosStackInstanceId2", status.applyValue(_status -> _status.instances().get(0).id()));
      *         final var regionId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceRegionId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceRegionId(defaultStackInstance.stackInstanceRegionId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId3", regionId.instances()[0].id());
+     *         ctx.export("rosStackInstanceId3", regionId.applyValue(_regionId -> _regionId.instances().get(0).id()));
      *         final var accountId = RosFunctions.getStackInstances(GetStackInstancesArgs.builder()
-     *             .stackGroupName("example_value")
-     *             .stackInstanceAccountId("example_value")
+     *             .stackGroupName(defaultStackInstance.stackGroupName())
+     *             .stackInstanceAccountId(defaultStackInstance.stackInstanceAccountId())
      *             .enableDetails(true)
      *             .build());
      * 
-     *         ctx.export("rosStackInstanceId4", accountId.instances()[0].id());
-     *     }
-     * }
+     *         ctx.export("rosStackInstanceId4", accountId.applyValue(_accountId -> _accountId.instances().get(0).id()));
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -1251,7 +1444,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1297,7 +1490,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1343,7 +1536,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1389,7 +1582,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1435,7 +1628,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1481,7 +1674,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1527,7 +1720,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Stacks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.106.0+.
+     * &gt; **NOTE:** Available since v1.106.0.
      * 
      * ## Example Usage
      * 
@@ -1571,9 +1764,1234 @@ public final class RosFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:ros/getStacks:getStacks", TypeShape.of(GetStacksResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static Output<GetTemplateEstimateCostResult> getTemplateEstimateCost() {
+        return getTemplateEstimateCost(GetTemplateEstimateCostArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static CompletableFuture<GetTemplateEstimateCostResult> getTemplateEstimateCostPlain() {
+        return getTemplateEstimateCostPlain(GetTemplateEstimateCostPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static Output<GetTemplateEstimateCostResult> getTemplateEstimateCost(GetTemplateEstimateCostArgs args) {
+        return getTemplateEstimateCost(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static CompletableFuture<GetTemplateEstimateCostResult> getTemplateEstimateCostPlain(GetTemplateEstimateCostPlainArgs args) {
+        return getTemplateEstimateCostPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static Output<GetTemplateEstimateCostResult> getTemplateEstimateCost(GetTemplateEstimateCostArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ros/getTemplateEstimateCost:getTemplateEstimateCost", TypeShape.of(GetTemplateEstimateCostResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static Output<GetTemplateEstimateCostResult> getTemplateEstimateCost(GetTemplateEstimateCostArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ros/getTemplateEstimateCost:getTemplateEstimateCost", TypeShape.of(GetTemplateEstimateCostResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source estimates the cost of the resources declared in a ROS template by calling the ROS `GetTemplateEstimateCost` API. The template can be specified by body, URL, ID or template scratch ID; when a stack ID is provided, the inquiry estimates the cost of the stack reconfiguration instead. This data source is read-only: it never creates, updates or destroys resources.
+     * 
+     * &gt; **NOTE:** Available since v1.295.0.
+     * 
+     * &gt; **NOTE:** Template scratches of the `ResourceImport` type are not supported by the inquiry API; use an `ArchitectureReplication` scratch instead. The inquiry of a template scratch takes more than ten seconds server-side.
+     * 
+     * &gt; **NOTE:** Free resources do not appear in the inquiry results, and a stack reconfiguration that does not change the price returns an empty `resources` list.
+     * 
+     * ## Example Usage
+     * 
+     * Estimate a template body:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Resources", jsonObject(
+     *                         jsonProperty("Eip", jsonObject(
+     *                             jsonProperty("Type", "ALIYUN::VPC::EIP"),
+     *                             jsonProperty("Properties", jsonObject(
+     *                                 jsonProperty("Bandwidth", 5)
+     *                             ))
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *         ctx.export("eipTradeAmount", default_.resources()[0].result().order().tradeAmount());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate a Terraform template wrapped in the `Aliyun::Terraform-v1.2` transform:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tf = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Transform", "Aliyun::Terraform-v1.2"),
+     *                     jsonProperty("Workspace", jsonObject(
+     *                         jsonProperty("main.tf", """
+     * provider "alicloud" { region = "cn-hangzhou" }
+     * resource "alicloud_eip" "default" { bandwidth = 5 }
+     *                         """)
+     *                     ))
+     *                 )))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Estimate the reconfiguration of an existing stack:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ros.Stack;
+     * import com.pulumi.alicloud.ros.StackArgs;
+     * import com.pulumi.alicloud.ros.RosFunctions;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostArgs;
+     * import com.pulumi.alicloud.ros.inputs.GetTemplateEstimateCostParameterArgs;
+     * import static com.pulumi.codegen.internal.Serialization.*;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultStack = new Stack("defaultStack", StackArgs.builder()
+     *             .stackName("tf-example-estimate")
+     *             .stackPolicyBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("Statement", jsonArray(jsonObject(
+     *                         jsonProperty("Action", "Update:Delete"),
+     *                         jsonProperty("Resource", "*"),
+     *                         jsonProperty("Effect", "Allow"),
+     *                         jsonProperty("Principal", "*")
+     *                     )))
+     *                 )))
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01")
+     *                 )))
+     *             .build());
+     * 
+     *         final var default = RosFunctions.getTemplateEstimateCost(GetTemplateEstimateCostArgs.builder()
+     *             .stackId(defaultStack.id())
+     *             .templateBody(serializeJson(
+     *                 jsonObject(
+     *                     jsonProperty("ROSTemplateFormatVersion", "2015-09-01"),
+     *                     jsonProperty("Parameters", jsonObject(
+     *                         jsonProperty("Bandwidth", jsonObject(
+     *                             jsonProperty("Type", "Number"),
+     *                             jsonProperty("Default", 5)
+     *                         ))
+     *                     ))
+     *                 )))
+     *             .parameters(GetTemplateEstimateCostParameterArgs.builder()
+     *                 .parameterKey("Bandwidth")
+     *                 .parameterValue("10")
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To estimate the cost of a template scratch, specify `templateScratchId` with `templateScratchRegionId` instead; a template is not required in that case.
+     * 
+     */
+    public static CompletableFuture<GetTemplateEstimateCostResult> getTemplateEstimateCostPlain(GetTemplateEstimateCostPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ros/getTemplateEstimateCost:getTemplateEstimateCost", TypeShape.of(GetTemplateEstimateCostResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1628,7 +3046,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1683,7 +3101,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1738,7 +3156,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1793,7 +3211,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1848,7 +3266,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1903,7 +3321,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Template Scratches of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0.
      * 
      * ## Example Usage
      * 
@@ -1958,7 +3376,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 
@@ -2004,7 +3422,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 
@@ -2050,7 +3468,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 
@@ -2096,7 +3514,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 
@@ -2142,7 +3560,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 
@@ -2188,7 +3606,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 
@@ -2234,7 +3652,7 @@ public final class RosFunctions {
     /**
      * This data source provides the Ros Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.108.0+.
+     * &gt; **NOTE:** Available since v1.108.0.
      * 
      * ## Example Usage
      * 

@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetSystemSecurityPoliciesPolicy {
     /**
-     * @return The supported cipher suites, which are determined by the TLS protocol version.
+     * @return (List) The supported cipher suites, which are determined by the TLS protocol version.
      * 
      */
     private List<String> ciphers;
     /**
-     * @return The ID of the Security Policy.
+     * @return (String) The ID of the Security Policy.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String securityPolicyId;
     /**
-     * @return The TLS protocol versions are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+     * @return (List) The TLS protocol versions are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
      * 
      */
     private List<String> tlsVersions;
 
     private GetSystemSecurityPoliciesPolicy() {}
     /**
-     * @return The supported cipher suites, which are determined by the TLS protocol version.
+     * @return (List) The supported cipher suites, which are determined by the TLS protocol version.
      * 
      */
     public List<String> ciphers() {
         return this.ciphers;
     }
     /**
-     * @return The ID of the Security Policy.
+     * @return (String) The ID of the Security Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * @return The TLS protocol versions are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+     * @return (List) The TLS protocol versions are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
      * 
      */
     public List<String> tlsVersions() {

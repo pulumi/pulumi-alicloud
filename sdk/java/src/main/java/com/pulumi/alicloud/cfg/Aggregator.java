@@ -92,6 +92,7 @@ import javax.annotation.Nullable;
 public class Aggregator extends com.pulumi.resources.CustomResource {
     /**
      * The member accounts of the account group. See `aggregatorAccounts` below.
+     * 
      * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      * 
      */
@@ -100,6 +101,7 @@ public class Aggregator extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The member accounts of the account group. See `aggregatorAccounts` below.
+     * 
      * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      * 
      */
@@ -141,14 +143,14 @@ public class Aggregator extends com.pulumi.resources.CustomResource {
         return this.aggregatorType;
     }
     /**
-     * (Available since v1.262.0) The timestamp when the account group was created.
+     * (Int, Available since v1.262.0) The timestamp when the account group was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.262.0) The timestamp when the account group was created.
+     * @return (Int, Available since v1.262.0) The timestamp when the account group was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -169,28 +171,32 @@ public class Aggregator extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     * 
+     * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      * 
      */
     @Export(name="folderId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> folderId;
 
     /**
-     * @return The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * @return The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     * 
+     * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      * 
      */
     public Output<Optional<String>> folderId() {
         return Codegen.optional(this.folderId);
     }
     /**
-     * The status of the account group.
+     * (String) The status of the account group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the account group.
+     * @return (String) The status of the account group.
      * 
      */
     public Output<String> status() {

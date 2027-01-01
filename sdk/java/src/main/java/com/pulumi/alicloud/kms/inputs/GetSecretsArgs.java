@@ -19,6 +19,21 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetSecretsArgs Empty = new GetSecretsArgs();
 
     /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * 
+     */
+    @Import(name="dkmsInstanceId")
+    private @Nullable Output<String> dkmsInstanceId;
+
+    /**
+     * @return Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * 
+     */
+    public Optional<Output<String>> dkmsInstanceId() {
+        return Optional.ofNullable(this.dkmsInstanceId);
+    }
+
+    /**
      * Default to `false`. Set it to true can output more details.
      * 
      */
@@ -51,6 +66,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * The secret filter. The filter consists of one or more key-value pairs.
      * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
      * 
      */
     @Import(name="filters")
@@ -59,6 +75,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * @return The secret filter. The filter consists of one or more key-value pairs.
      * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
      * 
      */
     public Optional<Output<String>> filters() {
@@ -66,14 +83,14 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A list of KMS Secret ids. The value is same as KMS secret_name.
+     * A list of KMS Secret ids. The value is same as KMS `secretName`.
      * 
      */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
     /**
-     * @return A list of KMS Secret ids. The value is same as KMS secret_name.
+     * @return A list of KMS Secret ids. The value is same as KMS `secretName`.
      * 
      */
     public Optional<Output<List<String>>> ids() {
@@ -81,14 +98,14 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A regex string to filter the results by the KMS secret_name.
+     * A regex string to filter the results by the KMS `secretName`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
     /**
-     * @return A regex string to filter the results by the KMS secret_name.
+     * @return A regex string to filter the results by the KMS `secretName`.
      * 
      */
     public Optional<Output<String>> nameRegex() {
@@ -111,6 +128,21 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+     * 
+     */
+    @Import(name="secretType")
+    private @Nullable Output<String> secretType;
+
+    /**
+     * @return Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+     * 
+     */
+    public Optional<Output<String>> secretType() {
+        return Optional.ofNullable(this.secretType);
+    }
+
+    /**
      * A mapping of tags to assign to the resource, and can be used to filter secrets.
      * 
      */
@@ -128,12 +160,14 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
     private GetSecretsArgs() {}
 
     private GetSecretsArgs(GetSecretsArgs $) {
+        this.dkmsInstanceId = $.dkmsInstanceId;
         this.enableDetails = $.enableDetails;
         this.fetchTags = $.fetchTags;
         this.filters = $.filters;
         this.ids = $.ids;
         this.nameRegex = $.nameRegex;
         this.outputFile = $.outputFile;
+        this.secretType = $.secretType;
         this.tags = $.tags;
     }
 
@@ -153,6 +187,27 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetSecretsArgs defaults) {
             $ = new GetSecretsArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param dkmsInstanceId Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dkmsInstanceId(@Nullable Output<String> dkmsInstanceId) {
+            $.dkmsInstanceId = dkmsInstanceId;
+            return this;
+        }
+
+        /**
+         * @param dkmsInstanceId Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dkmsInstanceId(String dkmsInstanceId) {
+            return dkmsInstanceId(Output.of(dkmsInstanceId));
         }
 
         /**
@@ -200,6 +255,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param filters The secret filter. The filter consists of one or more key-value pairs.
          * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+         * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
          * 
          * @return builder
          * 
@@ -212,6 +268,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param filters The secret filter. The filter consists of one or more key-value pairs.
          * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+         * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
          * 
          * @return builder
          * 
@@ -221,7 +278,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS Secret ids. The value is same as KMS secret_name.
+         * @param ids A list of KMS Secret ids. The value is same as KMS `secretName`.
          * 
          * @return builder
          * 
@@ -232,7 +289,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS Secret ids. The value is same as KMS secret_name.
+         * @param ids A list of KMS Secret ids. The value is same as KMS `secretName`.
          * 
          * @return builder
          * 
@@ -242,7 +299,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS Secret ids. The value is same as KMS secret_name.
+         * @param ids A list of KMS Secret ids. The value is same as KMS `secretName`.
          * 
          * @return builder
          * 
@@ -252,7 +309,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the KMS secret_name.
+         * @param nameRegex A regex string to filter the results by the KMS `secretName`.
          * 
          * @return builder
          * 
@@ -263,7 +320,7 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the KMS secret_name.
+         * @param nameRegex A regex string to filter the results by the KMS `secretName`.
          * 
          * @return builder
          * 
@@ -291,6 +348,27 @@ public final class GetSecretsArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder outputFile(String outputFile) {
             return outputFile(Output.of(outputFile));
+        }
+
+        /**
+         * @param secretType Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretType(@Nullable Output<String> secretType) {
+            $.secretType = secretType;
+            return this;
+        }
+
+        /**
+         * @param secretType Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretType(String secretType) {
+            return secretType(Output.of(secretType));
         }
 
         /**

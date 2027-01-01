@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The time interval at which probe packets are sent during the health check.
+        /// (Int) The time interval at which probe packets are sent during the health check.
         /// </summary>
         public readonly int HealthCheckInterval;
         /// <summary>
-        /// The source IP address of the health check.
+        /// (String) The source IP address of the health check.
         /// </summary>
         public readonly string HealthCheckSourceIp;
         /// <summary>
-        /// The destination IP address of the health check.
+        /// (String) The destination IP address of the health check.
         /// </summary>
         public readonly string HealthCheckTargetIp;
         /// <summary>
-        /// The number of probe packets that are sent during the health check.
+        /// (Int) The number of probe packets that are sent during the health check.
         /// </summary>
         public readonly int HealthyThreshold;
         /// <summary>
-        /// The ID of the CEN VBR Heath Check.
+        /// (String) The ID of the CEN VBR Heath Check.
         /// </summary>
         public readonly string Id;
         /// <summary>

@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Vod
         public Output<string> EditingProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// The Status of the resource.
+        /// (String) The Status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Vod
         public Input<string>? EditingProjectName { get; set; }
 
         /// <summary>
-        /// The Status of the resource.
+        /// (String) The Status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

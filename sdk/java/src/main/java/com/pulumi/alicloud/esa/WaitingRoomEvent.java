@@ -370,14 +370,14 @@ public class WaitingRoomEvent extends com.pulumi.resources.CustomResource {
         return this.totalActiveUsers;
     }
     /**
-     * The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+     * (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
      * 
      */
     @Export(name="waitingRoomEventId", refs={Integer.class}, tree="[0]")
     private Output<Integer> waitingRoomEventId;
 
     /**
-     * @return The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+     * @return (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
      * 
      */
     public Output<Integer> waitingRoomEventId() {

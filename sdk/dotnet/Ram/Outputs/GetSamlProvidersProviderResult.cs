@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetSamlProvidersProviderResult
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the IdP.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// The description of SAML Provider.
+        /// (String) The description of SAML Provider.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The encodedsaml metadata document.
+        /// (String) The encodedsaml metadata document.
         /// </summary>
         public readonly string EncodedsamlMetadataDocument;
         /// <summary>
-        /// The ID of the SAML Provider.
+        /// (String) The ID of the SAML Provider.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The saml provider name.
+        /// (String) The saml provider name.
         /// </summary>
         public readonly string SamlProviderName;
         /// <summary>
-        /// The update time.
+        /// (String) The update time.
         /// </summary>
         public readonly string UpdateDate;
 

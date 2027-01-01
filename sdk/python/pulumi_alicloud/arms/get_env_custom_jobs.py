@@ -54,7 +54,7 @@ class GetEnvCustomJobsResult:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> _builtins.str:
         """
-        The ID of the environment instance.
+        (String) The ID of the environment instance.
         """
         return pulumi.get(self, "environment_id")
 
@@ -75,7 +75,7 @@ class GetEnvCustomJobsResult:
     @pulumi.getter
     def jobs(self) -> Sequence['outputs.GetEnvCustomJobsJobResult']:
         """
-        A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+        A list of ARMS Env Custom Jobs.
         """
         return pulumi.get(self, "jobs")
 
@@ -88,7 +88,7 @@ class GetEnvCustomJobsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ARMS Env Custom Job names.
+        (List) A list of ARMS Env Custom Job names.
         """
         return pulumi.get(self, "names")
 

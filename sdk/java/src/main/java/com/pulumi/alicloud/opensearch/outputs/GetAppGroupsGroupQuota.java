@@ -11,52 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAppGroupsGroupQuota {
     /**
-     * @return Computing resources. Unit: LCU.
+     * @return (String) Computing resources. Unit: LCU.
      * 
      */
     private String computeResource;
     /**
-     * @return Storage Size. Unit: GB.
+     * @return (String) Storage Size. Unit: GB.
      * 
      */
     private String docSize;
     /**
-     * @return Specification. Valid values:
-     * * `opensearch.share.junior`: Entry-level.
-     * * `opensearch.share.common`: Shared universal.
-     * * `opensearch.share.compute`: Shared computing.
-     * * `opensearch.share.storage`: Shared storage type.
-     * * `opensearch.private.common`: Exclusive universal type.
-     * * `opensearch.private.compute`: Exclusive computing type.
-     * * `opensearch.private.storage`: Exclusive storage type
+     * @return (String) Specification.
      * 
      */
     private String spec;
 
     private GetAppGroupsGroupQuota() {}
     /**
-     * @return Computing resources. Unit: LCU.
+     * @return (String) Computing resources. Unit: LCU.
      * 
      */
     public String computeResource() {
         return this.computeResource;
     }
     /**
-     * @return Storage Size. Unit: GB.
+     * @return (String) Storage Size. Unit: GB.
      * 
      */
     public String docSize() {
         return this.docSize;
     }
     /**
-     * @return Specification. Valid values:
-     * * `opensearch.share.junior`: Entry-level.
-     * * `opensearch.share.common`: Shared universal.
-     * * `opensearch.share.compute`: Shared computing.
-     * * `opensearch.share.storage`: Shared storage type.
-     * * `opensearch.private.common`: Exclusive universal type.
-     * * `opensearch.private.compute`: Exclusive computing type.
-     * * `opensearch.private.storage`: Exclusive storage type
+     * @return (String) Specification.
      * 
      */
     public String spec() {

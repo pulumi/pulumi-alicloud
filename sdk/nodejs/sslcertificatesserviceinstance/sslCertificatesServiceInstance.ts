@@ -95,7 +95,7 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
     }
 
     /**
-     * Specifies whether to enable managed renewal.
+     * Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      *
@@ -103,19 +103,19 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly autoReissue: pulumi.Output<string>;
     /**
-     * Average waiting time for issuing a certificate of this specification, in seconds.
+     * (String) Average waiting time for issuing a certificate of this specification, in seconds.
      */
     declare public /*out*/ readonly averageWaitingTime: pulumi.Output<string>;
     /**
-     * The certificate brand.
+     * (String) The certificate brand.
      */
     declare public /*out*/ readonly brand: pulumi.Output<string>;
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      */
     declare public /*out*/ readonly certificateType: pulumi.Output<string>;
     /**
-     * The city of the address recorded on the instance.
+     * (String) The city of the address recorded on the instance.
      */
     declare public /*out*/ readonly city: pulumi.Output<string>;
     /**
@@ -152,17 +152,17 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * The number of single domain names included in the instance.
+     * (Int) The number of single domain names included in the instance.
      */
     declare public /*out*/ readonly fullDomainCount: pulumi.Output<number>;
     /**
-     * The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      */
     declare public readonly generateCsrMethod: pulumi.Output<string>;
     /**
-     * Instance expiration time, a UNIX timestamp in seconds.
+     * (Int) Instance expiration time, a UNIX timestamp in seconds.
      */
     declare public /*out*/ readonly instanceEndTime: pulumi.Output<number>;
     /**
@@ -170,15 +170,15 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly instanceName: pulumi.Output<string>;
     /**
-     * Instance start time, a UNIX timestamp in seconds.
+     * (Int) Instance start time, a UNIX timestamp in seconds.
      */
     declare public /*out*/ readonly instanceStartTime: pulumi.Output<number>;
     /**
-     * The instance type.
+     * (String) The instance type.
      */
     declare public /*out*/ readonly instanceType: pulumi.Output<string>;
     /**
-     * The certificate algorithm. Default value: RSA_2048.
+     * The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -187,11 +187,11 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly keyAlgorithm: pulumi.Output<string>;
     /**
-     * Order end time, a UNIX timestamp in seconds.
+     * (Int) Order end time, a UNIX timestamp in seconds.
      */
     declare public /*out*/ readonly orderEndTime: pulumi.Output<number>;
     /**
-     * Order start time, a UNIX timestamp in seconds.
+     * (Int) Order start time, a UNIX timestamp in seconds.
      */
     declare public /*out*/ readonly orderStartTime: pulumi.Output<number>;
     /**
@@ -212,7 +212,7 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      *
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      *
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      *
@@ -226,7 +226,7 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly productType: pulumi.Output<string>;
     /**
-     * The province or region of the address recorded on the instance.
+     * (String) The province or region of the address recorded on the instance.
      */
     declare public /*out*/ readonly province: pulumi.Output<string>;
     /**
@@ -234,11 +234,11 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The specification of the purchased instance.
+     * (String) The specification of the purchased instance.
      */
     declare public /*out*/ readonly spec: pulumi.Output<string>;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -246,17 +246,17 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The upgrade status of the instance.
+     * (String) The upgrade status of the instance.
      */
     declare public /*out*/ readonly upgradeStatus: pulumi.Output<string>;
     /**
-     * The verification method for the certificate application.
+     * The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      */
     declare public readonly validationMethod: pulumi.Output<string>;
     /**
-     * The number of wildcard domain names included in the instance.
+     * (Int) The number of wildcard domain names included in the instance.
      */
     declare public /*out*/ readonly wildcardDomainCount: pulumi.Output<number>;
 
@@ -348,7 +348,7 @@ export class SslCertificatesServiceInstance extends pulumi.CustomResource {
  */
 export interface SslCertificatesServiceInstanceState {
     /**
-     * Specifies whether to enable managed renewal.
+     * Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      *
@@ -356,19 +356,19 @@ export interface SslCertificatesServiceInstanceState {
      */
     autoReissue?: pulumi.Input<string | undefined>;
     /**
-     * Average waiting time for issuing a certificate of this specification, in seconds.
+     * (String) Average waiting time for issuing a certificate of this specification, in seconds.
      */
     averageWaitingTime?: pulumi.Input<string | undefined>;
     /**
-     * The certificate brand.
+     * (String) The certificate brand.
      */
     brand?: pulumi.Input<string | undefined>;
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      */
     certificateType?: pulumi.Input<string | undefined>;
     /**
-     * The city of the address recorded on the instance.
+     * (String) The city of the address recorded on the instance.
      */
     city?: pulumi.Input<string | undefined>;
     /**
@@ -405,17 +405,17 @@ export interface SslCertificatesServiceInstanceState {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The number of single domain names included in the instance.
+     * (Int) The number of single domain names included in the instance.
      */
     fullDomainCount?: pulumi.Input<number | undefined>;
     /**
-     * The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      */
     generateCsrMethod?: pulumi.Input<string | undefined>;
     /**
-     * Instance expiration time, a UNIX timestamp in seconds.
+     * (Int) Instance expiration time, a UNIX timestamp in seconds.
      */
     instanceEndTime?: pulumi.Input<number | undefined>;
     /**
@@ -423,15 +423,15 @@ export interface SslCertificatesServiceInstanceState {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * Instance start time, a UNIX timestamp in seconds.
+     * (Int) Instance start time, a UNIX timestamp in seconds.
      */
     instanceStartTime?: pulumi.Input<number | undefined>;
     /**
-     * The instance type.
+     * (String) The instance type.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The certificate algorithm. Default value: RSA_2048.
+     * The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -440,11 +440,11 @@ export interface SslCertificatesServiceInstanceState {
      */
     keyAlgorithm?: pulumi.Input<string | undefined>;
     /**
-     * Order end time, a UNIX timestamp in seconds.
+     * (Int) Order end time, a UNIX timestamp in seconds.
      */
     orderEndTime?: pulumi.Input<number | undefined>;
     /**
-     * Order start time, a UNIX timestamp in seconds.
+     * (Int) Order start time, a UNIX timestamp in seconds.
      */
     orderStartTime?: pulumi.Input<number | undefined>;
     /**
@@ -465,7 +465,7 @@ export interface SslCertificatesServiceInstanceState {
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      *
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      *
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      *
@@ -479,7 +479,7 @@ export interface SslCertificatesServiceInstanceState {
      */
     productType?: pulumi.Input<string | undefined>;
     /**
-     * The province or region of the address recorded on the instance.
+     * (String) The province or region of the address recorded on the instance.
      */
     province?: pulumi.Input<string | undefined>;
     /**
@@ -487,11 +487,11 @@ export interface SslCertificatesServiceInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The specification of the purchased instance.
+     * (String) The specification of the purchased instance.
      */
     spec?: pulumi.Input<string | undefined>;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -499,17 +499,17 @@ export interface SslCertificatesServiceInstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The upgrade status of the instance.
+     * (String) The upgrade status of the instance.
      */
     upgradeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The verification method for the certificate application.
+     * The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      */
     validationMethod?: pulumi.Input<string | undefined>;
     /**
-     * The number of wildcard domain names included in the instance.
+     * (Int) The number of wildcard domain names included in the instance.
      */
     wildcardDomainCount?: pulumi.Input<number | undefined>;
 }
@@ -519,7 +519,7 @@ export interface SslCertificatesServiceInstanceState {
  */
 export interface SslCertificatesServiceInstanceArgs {
     /**
-     * Specifies whether to enable managed renewal.
+     * Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      *
@@ -560,7 +560,7 @@ export interface SslCertificatesServiceInstanceArgs {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      */
@@ -570,7 +570,7 @@ export interface SslCertificatesServiceInstanceArgs {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The certificate algorithm. Default value: RSA_2048.
+     * The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -596,7 +596,7 @@ export interface SslCertificatesServiceInstanceArgs {
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      *
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      *
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      *
@@ -618,7 +618,7 @@ export interface SslCertificatesServiceInstanceArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The verification method for the certificate application.
+     * The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      */

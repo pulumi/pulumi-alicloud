@@ -78,7 +78,7 @@ export class Workspace extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the workspace.
+     * (String) The creation time of the workspace.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -90,7 +90,7 @@ export class Workspace extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string | undefined>;
     /**
-     * The region of the workspace.
+     * (String) The region of the workspace.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -146,7 +146,7 @@ export class Workspace extends pulumi.CustomResource {
  */
 export interface WorkspaceState {
     /**
-     * The creation time of the workspace.
+     * (String) The creation time of the workspace.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -158,7 +158,7 @@ export interface WorkspaceState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * The region of the workspace.
+     * (String) The region of the workspace.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
     public sealed class InstanceZoneInfoGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the node.
+        /// (String) The ID of the node.
         /// </summary>
         [Input("insName")]
         public Input<string>? InsName { get; set; }
 
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
 
         /// <summary>
-        /// The id of the role.
+        /// (String) The id of the role.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         [Input("roleType")]
         public Input<string>? RoleType { get; set; }

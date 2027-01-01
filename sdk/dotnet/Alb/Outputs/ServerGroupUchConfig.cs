@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class ServerGroupUchConfig
     {
         /// <summary>
-        /// The parameter type. Only QueryString can be filled.
+        /// The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
         /// </summary>
         public readonly string? Type;
         /// <summary>

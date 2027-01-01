@@ -72,14 +72,14 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+     * Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+     * @return Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -147,14 +147,14 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+     * Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
      * 
      */
     @Import(name="dryRun")
     private @Nullable Output<Boolean> dryRun;
 
     /**
-     * @return Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+     * @return Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
      * 
      */
     public Optional<Output<Boolean>> dryRun() {
@@ -416,7 +416,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+     * Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.122.0. New field &#39;disk_type&#39; instead.
      * 
@@ -426,7 +426,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
     private @Nullable Output<String> type;
 
     /**
-     * @return Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+     * @return Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.122.0. New field &#39;disk_type&#39; instead.
      * 
@@ -583,7 +583,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param category Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+         * @param category Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param category Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+         * @param category Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
          * 
          * @return builder
          * 
@@ -688,7 +688,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param dryRun Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+         * @param dryRun Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
          * 
          * @return builder
          * 
@@ -699,7 +699,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param dryRun Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+         * @param dryRun Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
          * 
          * @return builder
          * 
@@ -1083,7 +1083,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param type Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+         * @param type Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
          * 
          * @return builder
          * 
@@ -1097,7 +1097,7 @@ public final class GetEcsDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param type Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+         * @param type Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
          * 
          * @return builder
          * 

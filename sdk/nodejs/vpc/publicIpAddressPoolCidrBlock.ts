@@ -92,11 +92,12 @@ export class PublicIpAddressPoolCidrBlock extends pulumi.CustomResource {
     declare public readonly cidrBlock: pulumi.Output<string>;
     /**
      * IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     *
      * > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      */
     declare public readonly cidrMask: pulumi.Output<number | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -104,7 +105,7 @@ export class PublicIpAddressPoolCidrBlock extends pulumi.CustomResource {
      */
     declare public readonly publicIpAddressPoolId: pulumi.Output<string>;
     /**
-     * The status of the VPC Public Ip Address Pool Cidr Block.
+     * (String) The status of the VPC Public Ip Address Pool Cidr Block.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -152,11 +153,12 @@ export interface PublicIpAddressPoolCidrBlockState {
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
      * IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     *
      * > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      */
     cidrMask?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -164,7 +166,7 @@ export interface PublicIpAddressPoolCidrBlockState {
      */
     publicIpAddressPoolId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the VPC Public Ip Address Pool Cidr Block.
+     * (String) The status of the VPC Public Ip Address Pool Cidr Block.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -179,6 +181,7 @@ export interface PublicIpAddressPoolCidrBlockArgs {
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
      * IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     *
      * > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      */
     cidrMask?: pulumi.Input<number | undefined>;

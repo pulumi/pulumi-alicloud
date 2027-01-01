@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> CidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time, timestamp (MS).
+        /// (String) Creation time, timestamp (MS).
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> NetworkName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the network instance. Pending: Configuring, Available: Available.
+        /// (String) The status of the network instance. Pending: Configuring, Available: Available.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? CidrBlock { get; set; }
 
         /// <summary>
-        /// Creation time, timestamp (MS).
+        /// (String) Creation time, timestamp (MS).
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? NetworkName { get; set; }
 
         /// <summary>
-        /// The status of the network instance. Pending: Configuring, Available: Available.
+        /// (String) The status of the network instance. Pending: Configuring, Available: Available.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

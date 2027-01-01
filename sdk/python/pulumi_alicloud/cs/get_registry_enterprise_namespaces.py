@@ -62,7 +62,7 @@ class GetRegistryEnterpriseNamespacesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
+        (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
         """
         return pulumi.get(self, "ids")
 
@@ -70,7 +70,7 @@ class GetRegistryEnterpriseNamespacesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of Container Registry Enterprise Edition instance.
+        (String) ID of Container Registry Enterprise Edition instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -83,7 +83,7 @@ class GetRegistryEnterpriseNamespacesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of namespace names.
+        (List) A list of namespace names.
         """
         return pulumi.get(self, "names")
 
@@ -91,7 +91,7 @@ class GetRegistryEnterpriseNamespacesResult:
     @pulumi.getter
     def namespaces(self) -> Sequence['outputs.GetRegistryEnterpriseNamespacesNamespaceResult']:
         """
-        A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+        A list of matched Container Registry Enterprise Edition namespaces.
         """
         return pulumi.get(self, "namespaces")
 
@@ -124,7 +124,7 @@ def get_registry_enterprise_namespaces(ids: Optional[Sequence[_builtins.str]] = 
     """
     This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.86.0+
+    > **NOTE:** Available since v1.86.0+
 
     ## Example Usage
 
@@ -169,7 +169,7 @@ def get_registry_enterprise_namespaces_output(ids: pulumi.Input[Optional[Sequenc
     """
     This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.86.0+
+    > **NOTE:** Available since v1.86.0+
 
     ## Example Usage
 

@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetAdConnectorDirectoriesDirectoryAdConnectorResult
     {
         /// <summary>
-        /// The address of AD connector.
+        /// (String) The address of AD connector.
         /// </summary>
         public readonly string AdConnectorAddress;
         /// <summary>
-        /// The status of connector.
+        /// (String) The status of connector.
         /// </summary>
         public readonly string ConnectorStatus;
         /// <summary>
-        /// The ID of the network interface.
+        /// (String) The ID of the network interface.
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
-        /// The AD Connector specifications.
+        /// (String) The AD Connector specifications.
         /// </summary>
         public readonly string Specification;
         /// <summary>
-        /// The AD Connector control trust password.
+        /// (String) The AD Connector control trust password.
         /// </summary>
         public readonly string TrustKey;
         /// <summary>
-        /// The ID of vSwitch.
+        /// (String) The ID of vSwitch.
         /// </summary>
         public readonly string VswitchId;
 

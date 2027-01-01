@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetQuotaAlarmsAlarmQuotaDimension {
     /**
-     * @return The key of quota_dimensions.
+     * @return The key of `quotaDimensions`.
      * 
      */
     private String key;
     /**
-     * @return The value of quota_dimensions.
+     * @return The value of `quotaDimensions`.
      * 
      */
     private String value;
 
     private GetQuotaAlarmsAlarmQuotaDimension() {}
     /**
-     * @return The key of quota_dimensions.
+     * @return The key of `quotaDimensions`.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The value of quota_dimensions.
+     * @return The value of `quotaDimensions`.
      * 
      */
     public String value() {

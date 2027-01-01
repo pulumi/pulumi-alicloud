@@ -18,6 +18,10 @@ import (
 //
 // > **NOTE:** Available since v1.256.0.
 //
+// > **NOTE:** `autoConfirmIpList` and `originConverge` cannot both be set to `on`. The Provider rejects this combination with a `FunctionArgConflict.OriginProtection` diagnostic during planning when both values are known, and again before Create or Update requests when final values are available.
+//
+// > **NOTE:** After an ambiguous Create failure, the Provider reads the remote protection before retrying and adopts the SiteId when it observes `on`. An already dispatched Create request and any ambiguous outcome are reconciled for up to 30 seconds beyond the create deadline. If a delayed response or recovery read confirms the protection within that window, the Provider uses the remaining settlement budget to finish the configured trailing Update and Read before returning; it never starts another Create. The API does not provide an operation token, so if another actor concurrently changes the Site to `on` during this window, that change is indistinguishable from the Provider's own request and the SiteId is also adopted. Manage each Site with only one Terraform configuration, or use `pulumi import` to take ownership explicitly.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -26,6 +30,8 @@ import (
 // package main
 //
 // import (
+//
+//	"fmt"
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/esa"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -40,24 +46,34 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := esa.GetSites(ctx, &esa.GetSitesArgs{
-//				PlanSubscribeType: pulumi.StringRef("enterpriseplan"),
-//			}, nil)
+//			example, err := esa.NewRatePlanInstance(ctx, "example", &esa.RatePlanInstanceArgs{
+//				Type:        pulumi.String("NS"),
+//				AutoRenew:   pulumi.Bool(false),
+//				Period:      pulumi.Int(1),
+//				PaymentType: pulumi.String("Subscription"),
+//				Coverage:    pulumi.String("overseas"),
+//				PlanName:    pulumi.String("basic"),
+//				AutoPay:     pulumi.Bool(true),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			defaultSite, err := esa.NewSite(ctx, "default", &esa.SiteArgs{
-//				SiteName:   pulumi.String("chenxin0116.site"),
-//				InstanceId: pulumi.String(_default.Sites[0].InstanceId),
-//				Coverage:   pulumi.String("overseas"),
-//				AccessType: pulumi.String("NS"),
+//			_default, err := esa.NewSite(ctx, "default", &esa.SiteArgs{
+//				SiteName: example.ID().ApplyT(func(id pulumi.ID) (string, error) {
+//					return fmt.Sprintf("tf-example-%v.com", id), nil
+//				}).(pulumi.StringOutput),
+//				InstanceId:  example.ID(),
+//				Coverage:    pulumi.String("overseas"),
+//				AccessType:  pulumi.String("NS"),
+//				FlattenMode: pulumi.String("flatten_at_root"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = esa.NewOriginProtection(ctx, "default", &esa.OriginProtectionArgs{
-//				OriginConverge: pulumi.String("on"),
-//				SiteId:         defaultSite.ID(),
+//				OriginConverge:    pulumi.String("off"),
+//				AutoConfirmIpList: pulumi.String("on"),
+//				SiteId:            _default.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -80,12 +96,11 @@ import (
 type OriginProtection struct {
 	pulumi.CustomResourceState
 
-	// The IP convergence status.
-	//
-	// - on
-	// - off
-	OriginConverge pulumi.StringPtrOutput `pulumi:"originConverge"`
-	// Site Id
+	// Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+	AutoConfirmIpList pulumi.StringOutput `pulumi:"autoConfirmIpList"`
+	// The IP convergence status. Valid values:
+	OriginConverge pulumi.StringOutput `pulumi:"originConverge"`
+	// Site Id. Must be a positive integer (`>= 1`).
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
 }
 
@@ -122,22 +137,20 @@ func GetOriginProtection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering OriginProtection resources.
 type originProtectionState struct {
-	// The IP convergence status.
-	//
-	// - on
-	// - off
+	// Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+	AutoConfirmIpList *string `pulumi:"autoConfirmIpList"`
+	// The IP convergence status. Valid values:
 	OriginConverge *string `pulumi:"originConverge"`
-	// Site Id
+	// Site Id. Must be a positive integer (`>= 1`).
 	SiteId *string `pulumi:"siteId"`
 }
 
 type OriginProtectionState struct {
-	// The IP convergence status.
-	//
-	// - on
-	// - off
+	// Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+	AutoConfirmIpList pulumi.StringPtrInput
+	// The IP convergence status. Valid values:
 	OriginConverge pulumi.StringPtrInput
-	// Site Id
+	// Site Id. Must be a positive integer (`>= 1`).
 	SiteId pulumi.StringPtrInput
 }
 
@@ -152,23 +165,21 @@ func OriginProtectionExists(ctx *pulumi.Context,
 }
 
 type originProtectionArgs struct {
-	// The IP convergence status.
-	//
-	// - on
-	// - off
+	// Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+	AutoConfirmIpList *string `pulumi:"autoConfirmIpList"`
+	// The IP convergence status. Valid values:
 	OriginConverge *string `pulumi:"originConverge"`
-	// Site Id
+	// Site Id. Must be a positive integer (`>= 1`).
 	SiteId string `pulumi:"siteId"`
 }
 
 // The set of arguments for constructing a OriginProtection resource.
 type OriginProtectionArgs struct {
-	// The IP convergence status.
-	//
-	// - on
-	// - off
+	// Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+	AutoConfirmIpList pulumi.StringPtrInput
+	// The IP convergence status. Valid values:
 	OriginConverge pulumi.StringPtrInput
-	// Site Id
+	// Site Id. Must be a positive integer (`>= 1`).
 	SiteId pulumi.StringInput
 }
 
@@ -259,15 +270,17 @@ func (o OriginProtectionOutput) ToOriginProtectionOutputWithContext(ctx context.
 	return o
 }
 
-// The IP convergence status.
-//
-// - on
-// - off
-func (o OriginProtectionOutput) OriginConverge() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *OriginProtection) pulumi.StringPtrOutput { return v.OriginConverge }).(pulumi.StringPtrOutput)
+// Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+func (o OriginProtectionOutput) AutoConfirmIpList() pulumi.StringOutput {
+	return o.ApplyT(func(v *OriginProtection) pulumi.StringOutput { return v.AutoConfirmIpList }).(pulumi.StringOutput)
 }
 
-// Site Id
+// The IP convergence status. Valid values:
+func (o OriginProtectionOutput) OriginConverge() pulumi.StringOutput {
+	return o.ApplyT(func(v *OriginProtection) pulumi.StringOutput { return v.OriginConverge }).(pulumi.StringOutput)
+}
+
+// Site Id. Must be a positive integer (`>= 1`).
 func (o OriginProtectionOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginProtection) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }

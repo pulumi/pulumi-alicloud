@@ -6,6 +6,10 @@ package com.pulumi.alicloud.wafv3;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.wafv3.inputs.GetAddressBooksArgs;
 import com.pulumi.alicloud.wafv3.inputs.GetAddressBooksPlainArgs;
+import com.pulumi.alicloud.wafv3.inputs.GetDefenseResourceLogStatusesArgs;
+import com.pulumi.alicloud.wafv3.inputs.GetDefenseResourceLogStatusesPlainArgs;
+import com.pulumi.alicloud.wafv3.inputs.GetDefenseResourcesArgs;
+import com.pulumi.alicloud.wafv3.inputs.GetDefenseResourcesPlainArgs;
 import com.pulumi.alicloud.wafv3.inputs.GetDefenseRulesArgs;
 import com.pulumi.alicloud.wafv3.inputs.GetDefenseRulesPlainArgs;
 import com.pulumi.alicloud.wafv3.inputs.GetDomainsArgs;
@@ -13,6 +17,8 @@ import com.pulumi.alicloud.wafv3.inputs.GetDomainsPlainArgs;
 import com.pulumi.alicloud.wafv3.inputs.GetInstancesArgs;
 import com.pulumi.alicloud.wafv3.inputs.GetInstancesPlainArgs;
 import com.pulumi.alicloud.wafv3.outputs.GetAddressBooksResult;
+import com.pulumi.alicloud.wafv3.outputs.GetDefenseResourceLogStatusesResult;
+import com.pulumi.alicloud.wafv3.outputs.GetDefenseResourcesResult;
 import com.pulumi.alicloud.wafv3.outputs.GetDefenseRulesResult;
 import com.pulumi.alicloud.wafv3.outputs.GetDomainsResult;
 import com.pulumi.alicloud.wafv3.outputs.GetInstancesResult;
@@ -343,6 +349,176 @@ public final class Wafv3Functions {
      */
     public static CompletableFuture<GetAddressBooksResult> getAddressBooksPlain(GetAddressBooksPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:wafv3/getAddressBooks:getAddressBooks", TypeShape.of(GetAddressBooksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the log collection switches of the requested WAF 3.0 protection objects in one instance.
+     * 
+     * For information about WAF 3.0 protection object log status and how to use it, see [DescribeResourceLogStatus](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeResourceLogStatus).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** Log collection requires the WAF instance to have log service enabled. When log service is not enabled, the WAF API answers `Log.Control.LogServiceNotSupport`. Log service is a paid WAF capability and is enabled outside Terraform with `ModifyUserWafLogStatus`.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to query the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects selected with the `product` and `resourceLike` filters.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static Output<GetDefenseResourceLogStatusesResult> getDefenseResourceLogStatuses(GetDefenseResourceLogStatusesArgs args) {
+        return getDefenseResourceLogStatuses(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the log collection switches of the requested WAF 3.0 protection objects in one instance.
+     * 
+     * For information about WAF 3.0 protection object log status and how to use it, see [DescribeResourceLogStatus](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeResourceLogStatus).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** Log collection requires the WAF instance to have log service enabled. When log service is not enabled, the WAF API answers `Log.Control.LogServiceNotSupport`. Log service is a paid WAF capability and is enabled outside Terraform with `ModifyUserWafLogStatus`.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to query the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects selected with the `product` and `resourceLike` filters.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static CompletableFuture<GetDefenseResourceLogStatusesResult> getDefenseResourceLogStatusesPlain(GetDefenseResourceLogStatusesPlainArgs args) {
+        return getDefenseResourceLogStatusesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the log collection switches of the requested WAF 3.0 protection objects in one instance.
+     * 
+     * For information about WAF 3.0 protection object log status and how to use it, see [DescribeResourceLogStatus](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeResourceLogStatus).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** Log collection requires the WAF instance to have log service enabled. When log service is not enabled, the WAF API answers `Log.Control.LogServiceNotSupport`. Log service is a paid WAF capability and is enabled outside Terraform with `ModifyUserWafLogStatus`.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to query the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects selected with the `product` and `resourceLike` filters.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static Output<GetDefenseResourceLogStatusesResult> getDefenseResourceLogStatuses(GetDefenseResourceLogStatusesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:wafv3/getDefenseResourceLogStatuses:getDefenseResourceLogStatuses", TypeShape.of(GetDefenseResourceLogStatusesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the log collection switches of the requested WAF 3.0 protection objects in one instance.
+     * 
+     * For information about WAF 3.0 protection object log status and how to use it, see [DescribeResourceLogStatus](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeResourceLogStatus).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** Log collection requires the WAF instance to have log service enabled. When log service is not enabled, the WAF API answers `Log.Control.LogServiceNotSupport`. Log service is a paid WAF capability and is enabled outside Terraform with `ModifyUserWafLogStatus`.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to query the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects selected with the `product` and `resourceLike` filters.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static Output<GetDefenseResourceLogStatusesResult> getDefenseResourceLogStatuses(GetDefenseResourceLogStatusesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:wafv3/getDefenseResourceLogStatuses:getDefenseResourceLogStatuses", TypeShape.of(GetDefenseResourceLogStatusesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the log collection switches of the requested WAF 3.0 protection objects in one instance.
+     * 
+     * For information about WAF 3.0 protection object log status and how to use it, see [DescribeResourceLogStatus](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeResourceLogStatus).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** Log collection requires the WAF instance to have log service enabled. When log service is not enabled, the WAF API answers `Log.Control.LogServiceNotSupport`. Log service is a paid WAF capability and is enabled outside Terraform with `ModifyUserWafLogStatus`.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to query the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects selected with the `product` and `resourceLike` filters.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static CompletableFuture<GetDefenseResourceLogStatusesResult> getDefenseResourceLogStatusesPlain(GetDefenseResourceLogStatusesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:wafv3/getDefenseResourceLogStatuses:getDefenseResourceLogStatuses", TypeShape.of(GetDefenseResourceLogStatusesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the protection objects of a WAF 3.0 instance, optionally filtered by asset type and a fuzzy resource name. The returned `resources[].resource` values are the protection object names accepted by `alicloud.wafv3.DefenseResourceLogStatus` and `alicloud.wafv3.getDefenseResourceLogStatuses`.
+     * 
+     * For information about WAF 3.0 protection objects and how to query them, see [DescribeDefenseResources](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeDefenseResources).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The listing requires the `yundun-waf:DescribeDefenseResources` permission.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to list the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects of the instance.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static Output<GetDefenseResourcesResult> getDefenseResources(GetDefenseResourcesArgs args) {
+        return getDefenseResources(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the protection objects of a WAF 3.0 instance, optionally filtered by asset type and a fuzzy resource name. The returned `resources[].resource` values are the protection object names accepted by `alicloud.wafv3.DefenseResourceLogStatus` and `alicloud.wafv3.getDefenseResourceLogStatuses`.
+     * 
+     * For information about WAF 3.0 protection objects and how to query them, see [DescribeDefenseResources](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeDefenseResources).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The listing requires the `yundun-waf:DescribeDefenseResources` permission.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to list the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects of the instance.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static CompletableFuture<GetDefenseResourcesResult> getDefenseResourcesPlain(GetDefenseResourcesPlainArgs args) {
+        return getDefenseResourcesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the protection objects of a WAF 3.0 instance, optionally filtered by asset type and a fuzzy resource name. The returned `resources[].resource` values are the protection object names accepted by `alicloud.wafv3.DefenseResourceLogStatus` and `alicloud.wafv3.getDefenseResourceLogStatuses`.
+     * 
+     * For information about WAF 3.0 protection objects and how to query them, see [DescribeDefenseResources](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeDefenseResources).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The listing requires the `yundun-waf:DescribeDefenseResources` permission.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to list the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects of the instance.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static Output<GetDefenseResourcesResult> getDefenseResources(GetDefenseResourcesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:wafv3/getDefenseResources:getDefenseResources", TypeShape.of(GetDefenseResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the protection objects of a WAF 3.0 instance, optionally filtered by asset type and a fuzzy resource name. The returned `resources[].resource` values are the protection object names accepted by `alicloud.wafv3.DefenseResourceLogStatus` and `alicloud.wafv3.getDefenseResourceLogStatuses`.
+     * 
+     * For information about WAF 3.0 protection objects and how to query them, see [DescribeDefenseResources](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeDefenseResources).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The listing requires the `yundun-waf:DescribeDefenseResources` permission.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to list the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects of the instance.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static Output<GetDefenseResourcesResult> getDefenseResources(GetDefenseResourcesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:wafv3/getDefenseResources:getDefenseResources", TypeShape.of(GetDefenseResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the protection objects of a WAF 3.0 instance, optionally filtered by asset type and a fuzzy resource name. The returned `resources[].resource` values are the protection object names accepted by `alicloud.wafv3.DefenseResourceLogStatus` and `alicloud.wafv3.getDefenseResourceLogStatuses`.
+     * 
+     * For information about WAF 3.0 protection objects and how to query them, see [DescribeDefenseResources](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/DescribeDefenseResources).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The listing requires the `yundun-waf:DescribeDefenseResources` permission.
+     * 
+     * &gt; **NOTE:** The example creates a WAF-enhanced ALB (`loadBalancerEdition = &#34;StandardWithWaf&#34;`), which connects to the WAF 3.0 instance, then filters `alicloud.wafv3.getDefenseResources` by that ALB to list the protection object of the ALB. The example only runs when the configured region has a WAF 3.0 instance; otherwise it creates nothing. In production the data source is usually applied to existing protection objects of the instance.
+     * 
+     * &gt; **NOTE:** WAF registers the protection object of a new ALB asynchronously; listener creation time is not a registration guarantee. For a staged apply, first run `pulumi up -target=alicloud_alb_listener.default[0]` to create the ALB and its dependencies, then run the full `pulumi up` after the protection object becomes visible. The example does not substitute another protection object when the new ALB is not visible.
+     * 
+     */
+    public static CompletableFuture<GetDefenseResourcesResult> getDefenseResourcesPlain(GetDefenseResourcesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:wafv3/getDefenseResources:getDefenseResources", TypeShape.of(GetDefenseResourcesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides Wafv3 Defense Rule available to the user.[What is Defense Rule](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/CreateDefenseRule)

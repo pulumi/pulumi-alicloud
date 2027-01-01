@@ -22,10 +22,6 @@ import (
 //
 // # Basic Usage
 //
-// ### Additional Examples
-//
-// # Basic Usage
-//
 // ```go
 // package main
 //
@@ -73,17 +69,21 @@ type ClientCaCertificate struct {
 
 	// Certificate content.
 	Certificate pulumi.StringOutput `pulumi:"certificate"`
-	// ClientCaCertificate Id.
+	// (String) ClientCaCertificate Id.
 	ClientCaCertId pulumi.StringOutput `pulumi:"clientCaCertId"`
 	// The certificate name.
 	ClientCaCertName pulumi.StringPtrOutput `pulumi:"clientCaCertName"`
 	// Client Ca certificate bound domain list.
 	ClientCaCertificateHostnames pulumi.StringArrayOutput `pulumi:"clientCaCertificateHostnames"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
+	// (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+	FingerprintSha256 pulumi.StringOutput `pulumi:"fingerprintSha256"`
+	// (String, Available since v2.8.0) The serial number of the client CA certificate.
+	SerialNumber pulumi.StringOutput `pulumi:"serialNumber"`
 	// Site Id
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// Certificate status.
+	// (String) Certificate status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -125,34 +125,42 @@ func GetClientCaCertificate(ctx *pulumi.Context,
 type clientCaCertificateState struct {
 	// Certificate content.
 	Certificate *string `pulumi:"certificate"`
-	// ClientCaCertificate Id.
+	// (String) ClientCaCertificate Id.
 	ClientCaCertId *string `pulumi:"clientCaCertId"`
 	// The certificate name.
 	ClientCaCertName *string `pulumi:"clientCaCertName"`
 	// Client Ca certificate bound domain list.
 	ClientCaCertificateHostnames []string `pulumi:"clientCaCertificateHostnames"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
+	// (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+	FingerprintSha256 *string `pulumi:"fingerprintSha256"`
+	// (String, Available since v2.8.0) The serial number of the client CA certificate.
+	SerialNumber *string `pulumi:"serialNumber"`
 	// Site Id
 	SiteId *string `pulumi:"siteId"`
-	// Certificate status.
+	// (String) Certificate status.
 	Status *string `pulumi:"status"`
 }
 
 type ClientCaCertificateState struct {
 	// Certificate content.
 	Certificate pulumi.StringPtrInput
-	// ClientCaCertificate Id.
+	// (String) ClientCaCertificate Id.
 	ClientCaCertId pulumi.StringPtrInput
 	// The certificate name.
 	ClientCaCertName pulumi.StringPtrInput
 	// Client Ca certificate bound domain list.
 	ClientCaCertificateHostnames pulumi.StringArrayInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
+	// (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+	FingerprintSha256 pulumi.StringPtrInput
+	// (String, Available since v2.8.0) The serial number of the client CA certificate.
+	SerialNumber pulumi.StringPtrInput
 	// Site Id
 	SiteId pulumi.StringPtrInput
-	// Certificate status.
+	// (String) Certificate status.
 	Status pulumi.StringPtrInput
 }
 
@@ -281,7 +289,7 @@ func (o ClientCaCertificateOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.Certificate }).(pulumi.StringOutput)
 }
 
-// ClientCaCertificate Id.
+// (String) ClientCaCertificate Id.
 func (o ClientCaCertificateOutput) ClientCaCertId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.ClientCaCertId }).(pulumi.StringOutput)
 }
@@ -296,9 +304,19 @@ func (o ClientCaCertificateOutput) ClientCaCertificateHostnames() pulumi.StringA
 	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringArrayOutput { return v.ClientCaCertificateHostnames }).(pulumi.StringArrayOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o ClientCaCertificateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+func (o ClientCaCertificateOutput) FingerprintSha256() pulumi.StringOutput {
+	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.FingerprintSha256 }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.8.0) The serial number of the client CA certificate.
+func (o ClientCaCertificateOutput) SerialNumber() pulumi.StringOutput {
+	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.SerialNumber }).(pulumi.StringOutput)
 }
 
 // Site Id
@@ -306,7 +324,7 @@ func (o ClientCaCertificateOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// Certificate status.
+// (String) Certificate status.
 func (o ClientCaCertificateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCaCertificate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

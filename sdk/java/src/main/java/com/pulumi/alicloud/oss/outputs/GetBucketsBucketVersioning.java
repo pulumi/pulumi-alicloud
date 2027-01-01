@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketVersioning {
     /**
-     * @return A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+     * @return (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
      * 
      */
     private String status;
 
     private GetBucketsBucketVersioning() {}
     /**
-     * @return A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+     * @return (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
      * 
      */
     public String status() {

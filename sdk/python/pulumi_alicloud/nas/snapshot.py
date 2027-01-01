@@ -106,7 +106,7 @@ class _SnapshotState:
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Unit: days. Valid values:
                * `-1`: The default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
         :param pulumi.Input[_builtins.str] snapshot_name: SnapshotName. It must be `2` to `128` characters in length and must start with a letter, but cannot start with `https://` or `https://`.
-        :param pulumi.Input[_builtins.str] status: The status of the snapshot.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the snapshot.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -172,7 +172,7 @@ class _SnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the snapshot.
+        (String) The status of the snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -212,7 +212,7 @@ class Snapshot(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "testacc"
+            name = "terraform-example"
         default = alicloud.nas.get_zones(file_system_type="extreme")
         default_file_system = alicloud.nas.FileSystem("default",
             file_system_type="extreme",
@@ -272,7 +272,7 @@ class Snapshot(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "testacc"
+            name = "terraform-example"
         default = alicloud.nas.get_zones(file_system_type="extreme")
         default_file_system = alicloud.nas.FileSystem("default",
             file_system_type="extreme",
@@ -360,7 +360,7 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Unit: days. Valid values:
                * `-1`: The default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
         :param pulumi.Input[_builtins.str] snapshot_name: SnapshotName. It must be `2` to `128` characters in length and must start with a letter, but cannot start with `https://` or `https://`.
-        :param pulumi.Input[_builtins.str] status: The status of the snapshot.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the snapshot.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -426,7 +426,7 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the snapshot.
+        (String) The status of the snapshot.
         """
         return pulumi.get(self, "status")
 

@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /**
  * Provides a PolarDB account privilege resource and used to grant several database some access privilege. A database can be granted by multiple account.
  * 
- * &gt; **NOTE:** Available in v1.67.0+.
+ * &gt; **NOTE:** Available since v1.67.0+.
  * 
  * ## Example Usage
  * 
@@ -136,14 +136,14 @@ public class AccountPrivilege extends com.pulumi.resources.CustomResource {
         return this.accountName;
     }
     /**
-     * The privilege of one account access database. Valid values: [&#34;ReadOnly&#34;, &#34;ReadWrite&#34;], [&#34;DMLOnly&#34;, &#34;DDLOnly&#34;] added since version v1.101.0. Default to &#34;ReadOnly&#34;.
+     * The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      * 
      */
     @Export(name="accountPrivilege", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> accountPrivilege;
 
     /**
-     * @return The privilege of one account access database. Valid values: [&#34;ReadOnly&#34;, &#34;ReadWrite&#34;], [&#34;DMLOnly&#34;, &#34;DDLOnly&#34;] added since version v1.101.0. Default to &#34;ReadOnly&#34;.
+     * @return The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      * 
      */
     public Output<Optional<String>> accountPrivilege() {

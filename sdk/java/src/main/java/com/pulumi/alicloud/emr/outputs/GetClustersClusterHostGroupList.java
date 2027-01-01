@@ -14,67 +14,67 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterHostGroupList {
     /**
-     * @return Bandwidth.
+     * @return (String) Bandwidth.
      * 
      */
     private String bandWidth;
     /**
-     * @return Payment Type.
+     * @return (String) Payment Type.
      * 
      */
     private String chargeType;
     /**
-     * @return The number of CPU cores.
+     * @return (Int) The number of CPU cores.
      * 
      */
     private Integer cpuCore;
     /**
-     * @return Data disk capacity.
+     * @return (Int) Data disk capacity.
      * 
      */
     private Integer diskCapacity;
     /**
-     * @return The number of data disks.
+     * @return (Int) The number of data disks.
      * 
      */
     private Integer diskCount;
     /**
-     * @return System disk type:
+     * @return (String) System disk type.
      * 
      */
     private String diskType;
     /**
-     * @return The current operation type of the machine Group:
+     * @return (String) The current operation type of the machine Group.
      * 
      */
     private String hostGroupChangeType;
     /**
-     * @return The ID of the machine group.
+     * @return (String) The ID of the machine group.
      * 
      */
     private String hostGroupId;
     /**
-     * @return The name of the machine group.
+     * @return (String) The name of the machine group.
      * 
      */
     private String hostGroupName;
     /**
-     * @return Role of host in cluster:
+     * @return (String) Role of host in cluster.
      * 
      */
     private String hostGroupType;
     /**
-     * @return Machine Group instance.
+     * @return (String) Machine Group instance.
      * 
      */
     private String instanceType;
     /**
-     * @return Memory size.
+     * @return (Int) Memory size.
      * 
      */
     private Integer memoryCapacity;
     /**
-     * @return The number of machine group nodes.
+     * @return (Int) The number of machine group nodes.
      * 
      */
     private Integer nodeCount;
@@ -84,98 +84,98 @@ public final class GetClustersClusterHostGroupList {
      */
     private List<GetClustersClusterHostGroupListNode> nodes;
     /**
-     * @return Package year and month time (days).
+     * @return (String) Package year and month time (days).
      * 
      */
     private String period;
 
     private GetClustersClusterHostGroupList() {}
     /**
-     * @return Bandwidth.
+     * @return (String) Bandwidth.
      * 
      */
     public String bandWidth() {
         return this.bandWidth;
     }
     /**
-     * @return Payment Type.
+     * @return (String) Payment Type.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return The number of CPU cores.
+     * @return (Int) The number of CPU cores.
      * 
      */
     public Integer cpuCore() {
         return this.cpuCore;
     }
     /**
-     * @return Data disk capacity.
+     * @return (Int) Data disk capacity.
      * 
      */
     public Integer diskCapacity() {
         return this.diskCapacity;
     }
     /**
-     * @return The number of data disks.
+     * @return (Int) The number of data disks.
      * 
      */
     public Integer diskCount() {
         return this.diskCount;
     }
     /**
-     * @return System disk type:
+     * @return (String) System disk type.
      * 
      */
     public String diskType() {
         return this.diskType;
     }
     /**
-     * @return The current operation type of the machine Group:
+     * @return (String) The current operation type of the machine Group.
      * 
      */
     public String hostGroupChangeType() {
         return this.hostGroupChangeType;
     }
     /**
-     * @return The ID of the machine group.
+     * @return (String) The ID of the machine group.
      * 
      */
     public String hostGroupId() {
         return this.hostGroupId;
     }
     /**
-     * @return The name of the machine group.
+     * @return (String) The name of the machine group.
      * 
      */
     public String hostGroupName() {
         return this.hostGroupName;
     }
     /**
-     * @return Role of host in cluster:
+     * @return (String) Role of host in cluster.
      * 
      */
     public String hostGroupType() {
         return this.hostGroupType;
     }
     /**
-     * @return Machine Group instance.
+     * @return (String) Machine Group instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return Memory size.
+     * @return (Int) Memory size.
      * 
      */
     public Integer memoryCapacity() {
         return this.memoryCapacity;
     }
     /**
-     * @return The number of machine group nodes.
+     * @return (Int) The number of machine group nodes.
      * 
      */
     public Integer nodeCount() {
@@ -189,7 +189,7 @@ public final class GetClustersClusterHostGroupList {
         return this.nodes;
     }
     /**
-     * @return Package year and month time (days).
+     * @return (String) Package year and month time (days).
      * 
      */
     public String period() {

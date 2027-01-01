@@ -93,7 +93,7 @@ export class GlobalSecurityIpGroup extends pulumi.CustomResource {
      */
     declare public readonly globalIpList: pulumi.Output<string>;
     /**
-     * The region ID of the IP whitelist template.
+     * (String) The region ID of the IP whitelist template.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
 
@@ -149,7 +149,7 @@ export interface GlobalSecurityIpGroupState {
      */
     globalIpList?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the IP whitelist template.
+     * (String) The region ID of the IP whitelist template.
      */
     regionId?: pulumi.Input<string | undefined>;
 }

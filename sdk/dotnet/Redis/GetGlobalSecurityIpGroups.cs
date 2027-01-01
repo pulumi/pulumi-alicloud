@@ -224,11 +224,11 @@ namespace Pulumi.AliCloud.Redis
     {
         public readonly string? Engine;
         /// <summary>
-        /// The ID of the IP whitelist template.
+        /// (String) The ID of the IP whitelist template.
         /// </summary>
         public readonly string? GlobalSecurityGroupId;
         /// <summary>
-        /// A list of Global Security Ip Group Entries. Each element contains the following attributes:
+        /// A list of Global Security Ip Group Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGlobalSecurityIpGroupsGroupResult> Groups;
         /// <summary>
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.Redis
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Global Security Ip Group IDs.
+        /// (List) A list of Global Security Ip Group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

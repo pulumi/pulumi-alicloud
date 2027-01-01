@@ -19,15 +19,16 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * // Create a cen flowlog resource and use it to publish a route entry pointing to an ECS.
- * const _default = new alicloud.cen.Instance("default", {name: "my-cen"});
+ * // Create a flow log for a CEN Enterprise Edition transit router and store its logs in an SLS project and Logstore.
+ * const _default = new alicloud.cen.Instance("default", {cenInstanceName: "my-cen"});
+ * const defaultTransitRouter = new alicloud.cen.TransitRouter("default", {cenId: _default.id});
  * const defaultProject = new alicloud.log.Project("default", {
- *     name: "sls-for-flowlog",
+ *     projectName: "sls-for-flowlog",
  *     description: "create by terraform",
  * });
  * const defaultStore = new alicloud.log.Store("default", {
- *     project: defaultProject.name,
- *     name: "sls-for-flowlog",
+ *     projectName: defaultProject.projectName,
+ *     logstoreName: "sls-for-flowlog",
  *     retentionPeriod: 3650,
  *     shardCount: 3,
  *     autoSplit: true,
@@ -37,10 +38,15 @@ import * as utilities from "../utilities";
  * const defaultFlowLog = new alicloud.cen.FlowLog("default", {
  *     flowLogName: "my-flowlog",
  *     cenId: _default.id,
- *     projectName: defaultProject.name,
- *     logStoreName: defaultStore.name,
+ *     transitRouterId: defaultTransitRouter.transitRouterId,
+ *     projectName: defaultProject.projectName,
+ *     logStoreName: defaultStore.logstoreName,
+ *     interval: 600,
+ *     logFormatString: "${srcaddr}${dstaddr}${bytes}",
  * });
  * ```
+ *
+ * The example sets `logFormatString` to record only the `srcaddr`, `dstaddr` and `bytes` fields. If you set this argument, the value must start with `${srcaddr}${dstaddr}${bytes}`, and you can append more fields after this prefix. If you omit the argument, the flow log records all default fields, but the provider reads the server-side value back into state; because the argument is ForceNew, the resulting difference on a later plan would replace the flow log. Set the argument explicitly, as the example does, to avoid that. Each placeholder in this value must be written as `$${...}`.
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
@@ -96,7 +102,7 @@ export class FlowLog extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string>;
     /**
-     * CreateTime
+     * (String) CreateTime
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -108,7 +114,7 @@ export class FlowLog extends pulumi.CustomResource {
      */
     declare public readonly flowLogName: pulumi.Output<string | undefined>;
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      */
     declare public readonly interval: pulumi.Output<number | undefined>;
     /**
@@ -124,13 +130,13 @@ export class FlowLog extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
-     * region id
+     * (String) region id
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
      * The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -213,7 +219,7 @@ export interface FlowLogState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * CreateTime
+     * (String) CreateTime
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -225,7 +231,7 @@ export interface FlowLogState {
      */
     flowLogName?: pulumi.Input<string | undefined>;
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      */
     interval?: pulumi.Input<number | undefined>;
     /**
@@ -241,13 +247,13 @@ export interface FlowLogState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * region id
+     * (String) region id
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
      * The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -283,7 +289,7 @@ export interface FlowLogArgs {
      */
     flowLogName?: pulumi.Input<string | undefined>;
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      */
     interval?: pulumi.Input<number | undefined>;
     /**
@@ -301,7 +307,7 @@ export interface FlowLogArgs {
     /**
      * The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      */
     status?: pulumi.Input<string | undefined>;
     /**

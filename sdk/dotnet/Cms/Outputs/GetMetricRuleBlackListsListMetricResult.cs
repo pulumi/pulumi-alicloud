@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetMetricRuleBlackListsListMetricResult
     {
         /// <summary>
-        /// The name of the monitoring indicator.
+        /// (String) The name of the monitoring indicator.
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
+        /// (String) The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
         /// </summary>
         public readonly string Resource;
 

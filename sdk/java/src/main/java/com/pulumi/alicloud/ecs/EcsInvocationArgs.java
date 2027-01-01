@@ -86,14 +86,14 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeatMode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
+     * Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
      * 
      */
     @Import(name="repeatMode")
     private @Nullable Output<String> repeatMode;
 
     /**
-     * @return Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeatMode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
+     * @return Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
      * 
      */
     public Optional<Output<String>> repeatMode() {
@@ -101,7 +101,9 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+     * Specifies whether to periodically run the command. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
      * 
      * @deprecated Field `timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency`.
      * 
@@ -111,7 +113,9 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> timed;
 
     /**
-     * @return Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+     * @return Specifies whether to periodically run the command. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
      * 
      * @deprecated Field `timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency`.
      * 
@@ -289,7 +293,7 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repeatMode Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeatMode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
+         * @param repeatMode Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
          * 
          * @return builder
          * 
@@ -300,7 +304,7 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repeatMode Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeatMode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
+         * @param repeatMode Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
          * 
          * @return builder
          * 
@@ -310,7 +314,9 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timed Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+         * @param timed Specifies whether to periodically run the command. Default value: `false`.
+         * 
+         * &gt; **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
          * 
          * @return builder
          * 
@@ -324,7 +330,9 @@ public final class EcsInvocationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timed Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+         * @param timed Specifies whether to periodically run the command. Default value: `false`.
+         * 
+         * &gt; **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
          * 
          * @return builder
          * 

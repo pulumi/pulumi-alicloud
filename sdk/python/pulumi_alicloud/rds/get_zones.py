@@ -94,7 +94,7 @@ class GetZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone IDs.
+        (List) A list of zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -123,7 +123,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of availability zones. Each element contains the following attributes:
+        A list of availability zones.
         """
         return pulumi.get(self, "zones")
 
@@ -175,12 +175,12 @@ def get_zones(category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
-    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: "cloud_ssd", "local_ssd", "cloud_essd", "cloud_essd2", "cloud_essd3".
-    :param _builtins.str engine: Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`.
+    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: `cloud_auto`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`, `cloud_ssd`, `general_essd`, `local_ssd`.
+    :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
     :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
     :param _builtins.str instance_charge_type: Filter the results by a specific instance charge type. Valid values: `PrePaid` and `PostPaid` and `Serverless`. Default to `PostPaid`.
-    :param _builtins.bool multi: It has been deprecated from version 1.137.0 and using `multi_zone` instead.
+    :param _builtins.bool multi: It has been deprecated from version 1.137.0 and using `multi_zone` instead. Default Value: `false`.
     :param _builtins.bool multi_zone: Indicate whether the zones can be used in a multi AZ configuration. Default to `false`. Multi AZ is usually used to launch RDS instances.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
@@ -236,12 +236,12 @@ def get_zones_output(category: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
-    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: "cloud_ssd", "local_ssd", "cloud_essd", "cloud_essd2", "cloud_essd3".
-    :param _builtins.str engine: Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`.
+    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: `cloud_auto`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`, `cloud_ssd`, `general_essd`, `local_ssd`.
+    :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
     :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
     :param _builtins.str instance_charge_type: Filter the results by a specific instance charge type. Valid values: `PrePaid` and `PostPaid` and `Serverless`. Default to `PostPaid`.
-    :param _builtins.bool multi: It has been deprecated from version 1.137.0 and using `multi_zone` instead.
+    :param _builtins.bool multi: It has been deprecated from version 1.137.0 and using `multi_zone` instead. Default Value: `false`.
     :param _builtins.bool multi_zone: Indicate whether the zones can be used in a multi AZ configuration. Default to `false`. Multi AZ is usually used to launch RDS instances.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """

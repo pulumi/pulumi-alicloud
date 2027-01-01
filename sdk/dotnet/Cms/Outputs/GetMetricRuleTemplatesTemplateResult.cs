@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMetricRuleTemplatesTemplateAlertTemplateResult> AlertTemplates;
         /// <summary>
-        /// The description of the alert template.
+        /// (String) The description of the alert template.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// GroupId.
+        /// (String) GroupId.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The ID of the Metric Rule Template.
+        /// (String) The ID of the Metric Rule Template.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,9 +34,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string MetricRuleTemplateName;
         /// <summary>
-        /// The version of the alert template.
-        /// 
-        /// &gt; **NOTE:** The version changes with the number of times that the alert template is modified.
+        /// (String) The version of the alert template.
         /// </summary>
         public readonly string RestVersion;
         /// <summary>

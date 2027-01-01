@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketVersioningResult
     {
         /// <summary>
-        /// A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+        /// (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
         /// </summary>
         public readonly string Status;
 

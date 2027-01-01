@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAclsResult {
     /**
-     * @return A list of Sag Acls. Each element contains the following attributes:
+     * @return A list of Sag Acls.
      * 
      */
     private List<GetAclsAcl> acls;
@@ -25,13 +25,13 @@ public final class GetAclsResult {
      */
     private String id;
     /**
-     * @return A list of Sag Acl IDs.
+     * @return (List) A list of Sag Acl IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Sag Acls names.
+     * @return (List) A list of Sag Acls names.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetAclsResult {
 
     private GetAclsResult() {}
     /**
-     * @return A list of Sag Acls. Each element contains the following attributes:
+     * @return A list of Sag Acls.
      * 
      */
     public List<GetAclsAcl> acls() {
@@ -53,7 +53,7 @@ public final class GetAclsResult {
         return this.id;
     }
     /**
-     * @return A list of Sag Acl IDs.
+     * @return (List) A list of Sag Acl IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetAclsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Sag Acls names.
+     * @return (List) A list of Sag Acls names.
      * 
      */
     public List<String> names() {

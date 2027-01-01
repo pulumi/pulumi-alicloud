@@ -35,7 +35,7 @@ public final class DispatchRuleGroupRule {
      */
     private List<String> groupingFields;
     /**
-     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
      * 
      */
     private @Nullable Integer repeatInterval;
@@ -70,7 +70,7 @@ public final class DispatchRuleGroupRule {
         return this.groupingFields;
     }
     /**
-     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
      * 
      */
     public Optional<Integer> repeatInterval() {

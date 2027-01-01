@@ -44,7 +44,9 @@ class AccessConfigurationPermissionPolicyArgsDict(TypedDict):
     """
     permission_policy_document: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The configurations of the inline policy. **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
+    The configurations of the inline policy.
+
+    > **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
     """
 
 @pulumi.input_type
@@ -56,7 +58,9 @@ class AccessConfigurationPermissionPolicyArgs:
         """
         :param pulumi.Input[_builtins.str] permission_policy_name: The name of the policy.
         :param pulumi.Input[_builtins.str] permission_policy_type: The type of the policy. Valid values: `System`, `Inline`.
-        :param pulumi.Input[_builtins.str] permission_policy_document: The configurations of the inline policy. **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
+        :param pulumi.Input[_builtins.str] permission_policy_document: The configurations of the inline policy.
+               
+               > **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
         """
         pulumi.set(__self__, "permission_policy_name", permission_policy_name)
         pulumi.set(__self__, "permission_policy_type", permission_policy_type)
@@ -91,7 +95,9 @@ class AccessConfigurationPermissionPolicyArgs:
     @pulumi.getter(name="permissionPolicyDocument")
     def permission_policy_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configurations of the inline policy. **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
+        The configurations of the inline policy.
+
+        > **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
         """
         return pulumi.get(self, "permission_policy_document")
 
@@ -201,7 +207,7 @@ class DirectoryMfaAuthenticationSettingInfoArgs:
 class DirectoryPasswordPolicyArgsDict(TypedDict):
     hard_expire: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to restrict login after Password Expiration
+    (Bool) Whether to restrict login after Password Expiration
     """
     max_login_attempts: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -213,7 +219,7 @@ class DirectoryPasswordPolicyArgsDict(TypedDict):
     """
     max_password_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Maximum password length.
+    (Int) Maximum password length.
     """
     min_password_different_chars: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -233,19 +239,19 @@ class DirectoryPasswordPolicyArgsDict(TypedDict):
     """
     require_lower_case_chars: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether lowercase letters are required in the password.
+    (Bool) Whether lowercase letters are required in the password.
     """
     require_numbers: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether numbers are required in the password.
+    (Bool) Whether numbers are required in the password.
     """
     require_symbols: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether symbols are required in the password.
+    (Bool) Whether symbols are required in the password.
     """
     require_upper_case_chars: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether uppercase letters are required in the password.
+    (Bool) Whether uppercase letters are required in the password.
     """
 
 @pulumi.input_type
@@ -264,18 +270,18 @@ class DirectoryPasswordPolicyArgs:
                  require_symbols: pulumi.Input[Optional[_builtins.bool]] = None,
                  require_upper_case_chars: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.bool] hard_expire: Whether to restrict login after Password Expiration
+        :param pulumi.Input[_builtins.bool] hard_expire: (Bool) Whether to restrict login after Password Expiration
         :param pulumi.Input[_builtins.int] max_login_attempts: Number of password retries.
         :param pulumi.Input[_builtins.int] max_password_age: Password validity period.
-        :param pulumi.Input[_builtins.int] max_password_length: Maximum password length.
+        :param pulumi.Input[_builtins.int] max_password_length: (Int) Maximum password length.
         :param pulumi.Input[_builtins.int] min_password_different_chars: The minimum number of different characters in a password.
         :param pulumi.Input[_builtins.int] min_password_length: Minimum password length.
         :param pulumi.Input[_builtins.bool] password_not_contain_username: Whether the user name is not allowed in the password.
         :param pulumi.Input[_builtins.int] password_reuse_prevention: Historical password check policy.
-        :param pulumi.Input[_builtins.bool] require_lower_case_chars: Whether lowercase letters are required in the password.
-        :param pulumi.Input[_builtins.bool] require_numbers: Whether numbers are required in the password.
-        :param pulumi.Input[_builtins.bool] require_symbols: Whether symbols are required in the password.
-        :param pulumi.Input[_builtins.bool] require_upper_case_chars: Whether uppercase letters are required in the password.
+        :param pulumi.Input[_builtins.bool] require_lower_case_chars: (Bool) Whether lowercase letters are required in the password.
+        :param pulumi.Input[_builtins.bool] require_numbers: (Bool) Whether numbers are required in the password.
+        :param pulumi.Input[_builtins.bool] require_symbols: (Bool) Whether symbols are required in the password.
+        :param pulumi.Input[_builtins.bool] require_upper_case_chars: (Bool) Whether uppercase letters are required in the password.
         """
         if hard_expire is not None:
             pulumi.set(__self__, "hard_expire", hard_expire)
@@ -306,7 +312,7 @@ class DirectoryPasswordPolicyArgs:
     @pulumi.getter(name="hardExpire")
     def hard_expire(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to restrict login after Password Expiration
+        (Bool) Whether to restrict login after Password Expiration
         """
         return pulumi.get(self, "hard_expire")
 
@@ -342,7 +348,7 @@ class DirectoryPasswordPolicyArgs:
     @pulumi.getter(name="maxPasswordLength")
     def max_password_length(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum password length.
+        (Int) Maximum password length.
         """
         return pulumi.get(self, "max_password_length")
 
@@ -402,7 +408,7 @@ class DirectoryPasswordPolicyArgs:
     @pulumi.getter(name="requireLowerCaseChars")
     def require_lower_case_chars(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether lowercase letters are required in the password.
+        (Bool) Whether lowercase letters are required in the password.
         """
         return pulumi.get(self, "require_lower_case_chars")
 
@@ -414,7 +420,7 @@ class DirectoryPasswordPolicyArgs:
     @pulumi.getter(name="requireNumbers")
     def require_numbers(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether numbers are required in the password.
+        (Bool) Whether numbers are required in the password.
         """
         return pulumi.get(self, "require_numbers")
 
@@ -426,7 +432,7 @@ class DirectoryPasswordPolicyArgs:
     @pulumi.getter(name="requireSymbols")
     def require_symbols(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether symbols are required in the password.
+        (Bool) Whether symbols are required in the password.
         """
         return pulumi.get(self, "require_symbols")
 
@@ -438,7 +444,7 @@ class DirectoryPasswordPolicyArgs:
     @pulumi.getter(name="requireUpperCaseChars")
     def require_upper_case_chars(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether uppercase letters are required in the password.
+        (Bool) Whether uppercase letters are required in the password.
         """
         return pulumi.get(self, "require_upper_case_chars")
 
@@ -454,11 +460,11 @@ class DirectorySamlIdentityProviderConfigurationArgsDict(TypedDict):
     """
     certificate_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Certificate ID list
+    (List) Certificate ID list
     """
     create_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    CreateTime
+    (String) CreateTime
     """
     encoded_metadata_document: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -474,11 +480,11 @@ class DirectorySamlIdentityProviderConfigurationArgsDict(TypedDict):
     """
     sso_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    SSOStatus
+    SSOStatus. Valid values: `Disabled`, `Enabled`.
     """
     update_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    UpdateTime
+    (String) UpdateTime
     """
     want_request_signed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -499,13 +505,13 @@ class DirectorySamlIdentityProviderConfigurationArgs:
                  want_request_signed: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] binding_type: The Binding method for initiating a SAML request.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: Certificate ID list
-        :param pulumi.Input[_builtins.str] create_time: CreateTime
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: (List) Certificate ID list
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime
         :param pulumi.Input[_builtins.str] encoded_metadata_document: EncodedMetadataDocument
         :param pulumi.Input[_builtins.str] entity_id: EntityId
         :param pulumi.Input[_builtins.str] login_url: LoginUrl
-        :param pulumi.Input[_builtins.str] sso_status: SSOStatus
-        :param pulumi.Input[_builtins.str] update_time: UpdateTime
+        :param pulumi.Input[_builtins.str] sso_status: SSOStatus. Valid values: `Disabled`, `Enabled`.
+        :param pulumi.Input[_builtins.str] update_time: (String) UpdateTime
         :param pulumi.Input[_builtins.bool] want_request_signed: SP Request whether the signature is required
         """
         if binding_type is not None:
@@ -543,7 +549,7 @@ class DirectorySamlIdentityProviderConfigurationArgs:
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Certificate ID list
+        (List) Certificate ID list
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -555,7 +561,7 @@ class DirectorySamlIdentityProviderConfigurationArgs:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CreateTime
+        (String) CreateTime
         """
         return pulumi.get(self, "create_time")
 
@@ -603,7 +609,7 @@ class DirectorySamlIdentityProviderConfigurationArgs:
     @pulumi.getter(name="ssoStatus")
     def sso_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SSOStatus
+        SSOStatus. Valid values: `Disabled`, `Enabled`.
         """
         return pulumi.get(self, "sso_status")
 
@@ -615,7 +621,7 @@ class DirectorySamlIdentityProviderConfigurationArgs:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        UpdateTime
+        (String) UpdateTime
         """
         return pulumi.get(self, "update_time")
 
@@ -639,7 +645,7 @@ class DirectorySamlIdentityProviderConfigurationArgs:
 class DirectorySamlServiceProviderArgsDict(TypedDict):
     acs_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ACS URL of SP.
+    (String) ACS URL of SP.
     """
     authn_sign_algo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -651,11 +657,11 @@ class DirectorySamlServiceProviderArgsDict(TypedDict):
     """
     encoded_metadata_document: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    SP metadata document (Base64 encoding).
+    (String) SP metadata document (Base64 encoding).
     """
     entity_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    SP identity.
+    (String) SP identity.
     """
     support_encrypted_assertion: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -672,11 +678,11 @@ class DirectorySamlServiceProviderArgs:
                  entity_id: pulumi.Input[Optional[_builtins.str]] = None,
                  support_encrypted_assertion: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] acs_url: ACS URL of SP.
+        :param pulumi.Input[_builtins.str] acs_url: (String) ACS URL of SP.
         :param pulumi.Input[_builtins.str] authn_sign_algo: Signature algorithms supported by AuthNRequest
         :param pulumi.Input[_builtins.str] certificate_type: Type of certificate used for signing in the SSO process
-        :param pulumi.Input[_builtins.str] encoded_metadata_document: SP metadata document (Base64 encoding).
-        :param pulumi.Input[_builtins.str] entity_id: SP identity.
+        :param pulumi.Input[_builtins.str] encoded_metadata_document: (String) SP metadata document (Base64 encoding).
+        :param pulumi.Input[_builtins.str] entity_id: (String) SP identity.
         :param pulumi.Input[_builtins.bool] support_encrypted_assertion: Whether IdP-side encryption of Assertion is supported.
         """
         if acs_url is not None:
@@ -696,7 +702,7 @@ class DirectorySamlServiceProviderArgs:
     @pulumi.getter(name="acsUrl")
     def acs_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ACS URL of SP.
+        (String) ACS URL of SP.
         """
         return pulumi.get(self, "acs_url")
 
@@ -732,7 +738,7 @@ class DirectorySamlServiceProviderArgs:
     @pulumi.getter(name="encodedMetadataDocument")
     def encoded_metadata_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SP metadata document (Base64 encoding).
+        (String) SP metadata document (Base64 encoding).
         """
         return pulumi.get(self, "encoded_metadata_document")
 
@@ -744,7 +750,7 @@ class DirectorySamlServiceProviderArgs:
     @pulumi.getter(name="entityId")
     def entity_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SP identity.
+        (String) SP identity.
         """
         return pulumi.get(self, "entity_id")
 
@@ -817,11 +823,11 @@ class DirectoryUserProvisioningConfigurationArgs:
 class UserProvisioningUserProvisioningStatisticArgsDict(TypedDict):
     failed_event_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of failed events
+    (Int) Number of failed events
     """
     gmt_latest_sync: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last Provisioning time
+    (String) Last Provisioning time
     """
 
 @pulumi.input_type
@@ -830,8 +836,8 @@ class UserProvisioningUserProvisioningStatisticArgs:
                  failed_event_count: pulumi.Input[Optional[_builtins.int]] = None,
                  gmt_latest_sync: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] failed_event_count: Number of failed events
-        :param pulumi.Input[_builtins.str] gmt_latest_sync: Last Provisioning time
+        :param pulumi.Input[_builtins.int] failed_event_count: (Int) Number of failed events
+        :param pulumi.Input[_builtins.str] gmt_latest_sync: (String) Last Provisioning time
         """
         if failed_event_count is not None:
             pulumi.set(__self__, "failed_event_count", failed_event_count)
@@ -842,7 +848,7 @@ class UserProvisioningUserProvisioningStatisticArgs:
     @pulumi.getter(name="failedEventCount")
     def failed_event_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of failed events
+        (Int) Number of failed events
         """
         return pulumi.get(self, "failed_event_count")
 
@@ -854,7 +860,7 @@ class UserProvisioningUserProvisioningStatisticArgs:
     @pulumi.getter(name="gmtLatestSync")
     def gmt_latest_sync(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last Provisioning time
+        (String) Last Provisioning time
         """
         return pulumi.get(self, "gmt_latest_sync")
 

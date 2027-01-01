@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** Available since v1.196.0.
     /// 
+    /// &gt; **NOTE:** Read and Update API calls in this resource use the shared bounded retry policy: throttling errors are retried until the operation timeout, transient infrastructure errors up to `3` times, and generic server errors up to `2` times for reads or `1` time for writes before the service error is returned. Create and Delete retain their existing lifecycle retry behavior.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -38,6 +40,8 @@ namespace Pulumi.AliCloud.Ecs
     ///     var defaultGetInstanceTypes = AliCloud.Ecs.GetInstanceTypes.Invoke(new()
     ///     {
     ///         InstanceTypeFamily = "ecs.c6",
+    ///         CpuCoreCount = 2,
+    ///         MemorySize = 4.0,
     ///     });
     /// 
     ///     var defaultElasticityAssurance = new AliCloud.Ecs.ElasticityAssurance("default", new()
@@ -74,7 +78,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class ElasticityAssurance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+        /// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
         /// </summary>
         [Output("assuranceTimes")]
         public Output<string> AssuranceTimes { get; private set; } = null!;
@@ -90,7 +94,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+        /// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
         /// - Default value when `PeriodUnit` is set to Month: 1.
         /// - Default value when `PeriodUnit` is set to Year: 12.
         /// 
@@ -104,7 +108,7 @@ namespace Pulumi.AliCloud.Ecs
         /// - Month: Month
         /// - Year: Year
         /// 
-        /// Default value: Year
+        /// Default value: `Year`
         /// </summary>
         [Output("autoRenewPeriodUnit")]
         public Output<string> AutoRenewPeriodUnit { get; private set; } = null!;
@@ -116,25 +120,27 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("elasticityAssuranceId")]
         public Output<string> ElasticityAssuranceId { get; private set; } = null!;
 
         /// <summary>
-        /// Flexible guarantee service failure time.
+        /// (String) Flexible guarantee service failure time.
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
 
         /// <summary>
-        /// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `InstanceAmount` can be modified.
+        /// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.261.0, `InstanceAmount` can be modified.
         /// </summary>
         [Output("instanceAmount")]
         public Output<int> InstanceAmount { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+        /// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
         /// </summary>
         [Output("instanceChargeType")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
@@ -146,15 +152,25 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+        /// Length of purchase. The unit of duration is determined by the `PeriodUnit` parameter. Default value: `1`.
         /// - When the `PeriodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
         /// - When the `PeriodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+        /// - When creating a time-division assurance with `PeriodUnit` set to `Day`, `Period` is required and must be between `1` and `365` days.
+        /// - When importing an existing time-division assurance, the provider derives `Period` and `PeriodUnit` from the remote start and end times and sets `PeriodDerived` to `True`. Omitting `Period` or `PeriodUnit` from the post-import configuration retains the derived remote values; keep `RecurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `Period` unset instead of failing the import or refresh; the post-import plan still succeeds with `Period` and `PeriodUnit` omitted, and a configured `Period` can be added.
+        /// - A derived `Period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `Period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `Period` explicitly, even when it equals the derived value, clears `PeriodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+        /// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `Period` (`PeriodDerived` is `True`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `Period` is in state (`PeriodDerived` is `False`), changing `Period` plans a replacement that recreates the assurance with the new purchase duration. Changing `PeriodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `Period` and `PeriodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `Period` and `PeriodUnit` values keep the current state values (including a derived `Period`) for the replacement; keep `RecurrenceRules` in the configuration and set `Period` explicitly to purchase a different duration.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+        /// (Bool, Available since v2.8.0) Whether `Period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `Period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `Period` (even to the derived value) clears this flag and marks the period as configured.
+        /// </summary>
+        [Output("periodDerived")]
+        public Output<bool> PeriodDerived { get; private set; } = null!;
+
+        /// <summary>
+        /// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
@@ -172,7 +188,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> PrivatePoolOptionsName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.261.0) The region ID of the elasticity assurance.
+        /// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `PeriodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `RecurrenceRules` below.
+        /// </summary>
+        [Output("recurrenceRules")]
+        public Output<ImmutableArray<Outputs.ElasticityAssuranceRecurrenceRule>> RecurrenceRules { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v1.261.0) The region ID of the elasticity assurance.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -190,13 +212,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> StartTime { get; private set; } = null!;
 
         /// <summary>
-        /// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        /// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         /// </summary>
         [Output("startTimeType")]
         public Output<string> StartTimeType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+        /// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -208,7 +230,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is not yet available.
+        /// (Int) This parameter is not yet available.
         /// </summary>
         [Output("usedAssuranceTimes")]
         public Output<int> UsedAssuranceTimes { get; private set; } = null!;
@@ -266,7 +288,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ElasticityAssuranceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+        /// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
         /// </summary>
         [Input("assuranceTimes")]
         public Input<string>? AssuranceTimes { get; set; }
@@ -282,7 +304,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+        /// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
         /// - Default value when `PeriodUnit` is set to Month: 1.
         /// - Default value when `PeriodUnit` is set to Year: 12.
         /// 
@@ -296,7 +318,7 @@ namespace Pulumi.AliCloud.Ecs
         /// - Month: Month
         /// - Year: Year
         /// 
-        /// Default value: Year
+        /// Default value: `Year`
         /// </summary>
         [Input("autoRenewPeriodUnit")]
         public Input<string>? AutoRenewPeriodUnit { get; set; }
@@ -308,7 +330,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `InstanceAmount` can be modified.
+        /// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.261.0, `InstanceAmount` can be modified.
         /// </summary>
         [Input("instanceAmount", required: true)]
         public Input<int> InstanceAmount { get; set; } = null!;
@@ -320,15 +344,19 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string> InstanceType { get; set; } = null!;
 
         /// <summary>
-        /// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+        /// Length of purchase. The unit of duration is determined by the `PeriodUnit` parameter. Default value: `1`.
         /// - When the `PeriodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
         /// - When the `PeriodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+        /// - When creating a time-division assurance with `PeriodUnit` set to `Day`, `Period` is required and must be between `1` and `365` days.
+        /// - When importing an existing time-division assurance, the provider derives `Period` and `PeriodUnit` from the remote start and end times and sets `PeriodDerived` to `True`. Omitting `Period` or `PeriodUnit` from the post-import configuration retains the derived remote values; keep `RecurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `Period` unset instead of failing the import or refresh; the post-import plan still succeeds with `Period` and `PeriodUnit` omitted, and a configured `Period` can be added.
+        /// - A derived `Period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `Period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `Period` explicitly, even when it equals the derived value, clears `PeriodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+        /// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `Period` (`PeriodDerived` is `True`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `Period` is in state (`PeriodDerived` is `False`), changing `Period` plans a replacement that recreates the assurance with the new purchase duration. Changing `PeriodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `Period` and `PeriodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `Period` and `PeriodUnit` values keep the current state values (including a derived `Period`) for the replacement; keep `RecurrenceRules` in the configuration and set `Period` explicitly to purchase a different duration.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+        /// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -344,6 +372,18 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         [Input("privatePoolOptionsName")]
         public Input<string>? PrivatePoolOptionsName { get; set; }
+
+        [Input("recurrenceRules")]
+        private InputList<Inputs.ElasticityAssuranceRecurrenceRuleArgs>? _recurrenceRules;
+
+        /// <summary>
+        /// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `PeriodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `RecurrenceRules` below.
+        /// </summary>
+        public InputList<Inputs.ElasticityAssuranceRecurrenceRuleArgs> RecurrenceRules
+        {
+            get => _recurrenceRules ?? (_recurrenceRules = new InputList<Inputs.ElasticityAssuranceRecurrenceRuleArgs>());
+            set => _recurrenceRules = value;
+        }
 
         /// <summary>
         /// The ID of the resource group.
@@ -390,7 +430,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ElasticityAssuranceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+        /// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
         /// </summary>
         [Input("assuranceTimes")]
         public Input<string>? AssuranceTimes { get; set; }
@@ -406,7 +446,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+        /// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
         /// - Default value when `PeriodUnit` is set to Month: 1.
         /// - Default value when `PeriodUnit` is set to Year: 12.
         /// 
@@ -420,7 +460,7 @@ namespace Pulumi.AliCloud.Ecs
         /// - Month: Month
         /// - Year: Year
         /// 
-        /// Default value: Year
+        /// Default value: `Year`
         /// </summary>
         [Input("autoRenewPeriodUnit")]
         public Input<string>? AutoRenewPeriodUnit { get; set; }
@@ -432,25 +472,27 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("elasticityAssuranceId")]
         public Input<string>? ElasticityAssuranceId { get; set; }
 
         /// <summary>
-        /// Flexible guarantee service failure time.
+        /// (String) Flexible guarantee service failure time.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
 
         /// <summary>
-        /// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `InstanceAmount` can be modified.
+        /// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.261.0, `InstanceAmount` can be modified.
         /// </summary>
         [Input("instanceAmount")]
         public Input<int>? InstanceAmount { get; set; }
 
         /// <summary>
-        /// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+        /// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
@@ -462,15 +504,25 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+        /// Length of purchase. The unit of duration is determined by the `PeriodUnit` parameter. Default value: `1`.
         /// - When the `PeriodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
         /// - When the `PeriodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+        /// - When creating a time-division assurance with `PeriodUnit` set to `Day`, `Period` is required and must be between `1` and `365` days.
+        /// - When importing an existing time-division assurance, the provider derives `Period` and `PeriodUnit` from the remote start and end times and sets `PeriodDerived` to `True`. Omitting `Period` or `PeriodUnit` from the post-import configuration retains the derived remote values; keep `RecurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `Period` unset instead of failing the import or refresh; the post-import plan still succeeds with `Period` and `PeriodUnit` omitted, and a configured `Period` can be added.
+        /// - A derived `Period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `Period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `Period` explicitly, even when it equals the derived value, clears `PeriodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+        /// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `Period` (`PeriodDerived` is `True`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `Period` is in state (`PeriodDerived` is `False`), changing `Period` plans a replacement that recreates the assurance with the new purchase duration. Changing `PeriodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `Period` and `PeriodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `Period` and `PeriodUnit` values keep the current state values (including a derived `Period`) for the replacement; keep `RecurrenceRules` in the configuration and set `Period` explicitly to purchase a different duration.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+        /// (Bool, Available since v2.8.0) Whether `Period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `Period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `Period` (even to the derived value) clears this flag and marks the period as configured.
+        /// </summary>
+        [Input("periodDerived")]
+        public Input<bool>? PeriodDerived { get; set; }
+
+        /// <summary>
+        /// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -487,8 +539,20 @@ namespace Pulumi.AliCloud.Ecs
         [Input("privatePoolOptionsName")]
         public Input<string>? PrivatePoolOptionsName { get; set; }
 
+        [Input("recurrenceRules")]
+        private InputList<Inputs.ElasticityAssuranceRecurrenceRuleGetArgs>? _recurrenceRules;
+
         /// <summary>
-        /// (Available since v1.261.0) The region ID of the elasticity assurance.
+        /// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `PeriodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `RecurrenceRules` below.
+        /// </summary>
+        public InputList<Inputs.ElasticityAssuranceRecurrenceRuleGetArgs> RecurrenceRules
+        {
+            get => _recurrenceRules ?? (_recurrenceRules = new InputList<Inputs.ElasticityAssuranceRecurrenceRuleGetArgs>());
+            set => _recurrenceRules = value;
+        }
+
+        /// <summary>
+        /// (String, Available since v1.261.0) The region ID of the elasticity assurance.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -506,13 +570,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? StartTime { get; set; }
 
         /// <summary>
-        /// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        /// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         /// </summary>
         [Input("startTimeType")]
         public Input<string>? StartTimeType { get; set; }
 
         /// <summary>
-        /// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+        /// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -530,7 +594,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// This parameter is not yet available.
+        /// (Int) This parameter is not yet available.
         /// </summary>
         [Input("usedAssuranceTimes")]
         public Input<int>? UsedAssuranceTimes { get; set; }

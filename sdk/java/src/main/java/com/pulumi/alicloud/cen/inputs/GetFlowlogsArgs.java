@@ -108,14 +108,14 @@ public final class GetFlowlogsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<Integer> interval;
 
     /**
-     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     public Optional<Output<Integer>> interval() {
@@ -228,14 +228,14 @@ public final class GetFlowlogsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * @return The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      * 
      */
     public Optional<Output<String>> status() {
@@ -433,7 +433,7 @@ public final class GetFlowlogsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class GetFlowlogsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
          * 
          * @return builder
          * 
@@ -601,7 +601,7 @@ public final class GetFlowlogsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+         * @param status The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
          * 
          * @return builder
          * 
@@ -612,7 +612,7 @@ public final class GetFlowlogsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+         * @param status The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
          * 
          * @return builder
          * 

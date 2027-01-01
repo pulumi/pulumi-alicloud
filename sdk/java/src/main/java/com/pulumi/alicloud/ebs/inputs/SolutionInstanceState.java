@@ -19,14 +19,14 @@ public final class SolutionInstanceState extends com.pulumi.resources.ResourceAr
     public static final SolutionInstanceState Empty = new SolutionInstanceState();
 
     /**
-     * Solution Instance Creation Time.
+     * (String) Solution Instance Creation Time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Solution Instance Creation Time.
+     * @return (String) Solution Instance Creation Time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -109,14 +109,14 @@ public final class SolutionInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -170,7 +170,7 @@ public final class SolutionInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime Solution Instance Creation Time.
+         * @param createTime (String) Solution Instance Creation Time.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class SolutionInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime Solution Instance Creation Time.
+         * @param createTime (String) Solution Instance Creation Time.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class SolutionInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class SolutionInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

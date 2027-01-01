@@ -34,8 +34,6 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      * 
      */
     @Import(name="customType", required=true)
@@ -43,8 +41,6 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      * 
      */
     public Output<String> customType() {
@@ -136,8 +132,7 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      * 
      */
     @Import(name="targetType", required=true)
@@ -145,8 +140,7 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      * 
      */
     public Output<String> targetType() {
@@ -207,8 +201,6 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param customType The type of policy. Value:
-         * * **common**: standard policy
-         * * **custom**: custom policy
          * 
          * @return builder
          * 
@@ -220,8 +212,6 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param customType The type of policy. Value:
-         * * **common**: standard policy
-         * * **custom**: custom policy
          * 
          * @return builder
          * 
@@ -345,8 +335,7 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param targetType The method of adding assets that take effect from the policy. Value:
-         * * **groupId**: Added by asset group.
-         * * **uuid**: Add by single asset.
+         * * `groupId`: Added by asset group.
          * 
          * @return builder
          * 
@@ -358,8 +347,7 @@ public final class BaselineStrategyArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param targetType The method of adding assets that take effect from the policy. Value:
-         * * **groupId**: Added by asset group.
-         * * **uuid**: Add by single asset.
+         * * `groupId`: Added by asset group.
          * 
          * @return builder
          * 

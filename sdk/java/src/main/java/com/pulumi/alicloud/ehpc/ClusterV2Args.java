@@ -340,14 +340,14 @@ public final class ClusterV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      * 
      */
     @Import(name="maxCoreCount")
     private @Nullable Output<Integer> maxCoreCount;
 
     /**
-     * @return The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * @return The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      * 
      */
     public Optional<Output<Integer>> maxCoreCount() {
@@ -355,14 +355,14 @@ public final class ClusterV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      * 
      */
     @Import(name="maxCount")
     private @Nullable Output<Integer> maxCount;
 
     /**
-     * @return The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * @return The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      * 
      */
     public Optional<Output<Integer>> maxCount() {
@@ -965,7 +965,7 @@ public final class ClusterV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
          * 
          * @return builder
          * 
@@ -976,7 +976,7 @@ public final class ClusterV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
          * 
          * @return builder
          * 
@@ -986,7 +986,7 @@ public final class ClusterV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
          * 
          * @return builder
          * 
@@ -997,7 +997,7 @@ public final class ClusterV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
          * 
          * @return builder
          * 

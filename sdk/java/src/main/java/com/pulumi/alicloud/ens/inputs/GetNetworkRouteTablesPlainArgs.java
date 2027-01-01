@@ -15,14 +15,18 @@ public final class GetNetworkRouteTablesPlainArgs extends com.pulumi.resources.I
     public static final GetNetworkRouteTablesPlainArgs Empty = new GetNetworkRouteTablesPlainArgs();
 
     /**
-     * The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      * 
      */
     @Import(name="associateType")
     private @Nullable String associateType;
 
     /**
-     * @return The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * @return The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      * 
      */
     public Optional<String> associateType() {
@@ -90,14 +94,18 @@ public final class GetNetworkRouteTablesPlainArgs extends com.pulumi.resources.I
     }
 
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      * 
      */
     @Import(name="routeTableType")
     private @Nullable String routeTableType;
 
     /**
-     * @return The type of the routing table. Value: `Custom`, `System`.
+     * @return The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      * 
      */
     public Optional<String> routeTableType() {
@@ -134,7 +142,9 @@ public final class GetNetworkRouteTablesPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param associateType The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+         * @param associateType The binding type of the routing table. Supported values:
+         * - `VSwitch`: VSwitch.
+         * - `Gateway`: Gateway.
          * 
          * @return builder
          * 
@@ -189,7 +199,9 @@ public final class GetNetworkRouteTablesPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param routeTableType The type of the routing table. Value: `Custom`, `System`.
+         * @param routeTableType The type of the routing table. Supported values:
+         * - `Custom`: Custom.
+         * - `System`: System.
          * 
          * @return builder
          * 

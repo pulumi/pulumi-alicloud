@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Log.Outputs
     public sealed class StoreShard
     {
         /// <summary>
-        /// The begin value of the shard range(MD5), included in the shard range.
+        /// (String) The begin value of the shard range(MD5), included in the shard range.
         /// </summary>
         public readonly string? BeginKey;
         /// <summary>
-        /// The end value of the shard range(MD5), not included in shard range.
+        /// (String) The end value of the shard range(MD5), not included in shard range.
         /// </summary>
         public readonly string? EndKey;
         /// <summary>
-        /// The ID of the shard.
+        /// (Int) The ID of the shard.
         /// </summary>
         public readonly int? Id;
         /// <summary>
-        /// Shard status, only two status of `Readwrite` and `Readonly`.
+        /// (String) Shard status, only two status of `Readwrite` and `Readonly`.
         /// </summary>
         public readonly string? Status;
 

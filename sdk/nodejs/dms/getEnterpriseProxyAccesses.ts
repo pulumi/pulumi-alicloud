@@ -44,6 +44,9 @@ export function getEnterpriseProxyAccesses(args: GetEnterpriseProxyAccessesArgs,
  * A collection of arguments for invoking getEnterpriseProxyAccesses.
  */
 export interface GetEnterpriseProxyAccessesArgs {
+    /**
+     * Whether to retrieve the access details.
+     */
     enableDetails?: boolean;
     /**
      * A list of Proxy Access IDs.
@@ -64,7 +67,7 @@ export interface GetEnterpriseProxyAccessesArgs {
  */
 export interface GetEnterpriseProxyAccessesResult {
     /**
-     * A list of Proxy Access Entries. Each element contains the following attributes:
+     * A list of Proxy Access Entries.
      */
     readonly accesses: outputs.dms.GetEnterpriseProxyAccessesAccess[];
     readonly enableDetails?: boolean;
@@ -73,12 +76,12 @@ export interface GetEnterpriseProxyAccessesResult {
      */
     readonly id: string;
     /**
-     * A list of Proxy Access IDs.
+     * (List) A list of Proxy Access IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the security agent.
+     * (String) The ID of the security agent.
      */
     readonly proxyId: string;
 }
@@ -120,6 +123,9 @@ export function getEnterpriseProxyAccessesOutput(args: GetEnterpriseProxyAccesse
  * A collection of arguments for invoking getEnterpriseProxyAccesses.
  */
 export interface GetEnterpriseProxyAccessesOutputArgs {
+    /**
+     * Whether to retrieve the access details.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * A list of Proxy Access IDs.

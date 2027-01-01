@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetGroupMetricRulesRuleResult
     {
         /// <summary>
-        /// Alarm contact group.
+        /// (String) Alarm contact group.
         /// </summary>
         public readonly string ContactGroups;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string Dimensions;
         /// <summary>
-        /// The time period during which the alert rule is effective.
+        /// (String) The time period during which the alert rule is effective.
         /// </summary>
         public readonly string EffectiveInterval;
         /// <summary>
-        /// The subject of the alert notification email.
+        /// (String) The subject of the alert notification email.
         /// </summary>
         public readonly string EmailSubject;
         /// <summary>
-        /// Indicates whether the alert rule is enabled.
+        /// EnableState.
         /// </summary>
         public readonly bool EnableState;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string GroupMetricRuleName;
         /// <summary>
-        /// The ID of the Group Metric Rule.
+        /// (String) The ID of the Group Metric Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -58,35 +58,35 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The time period during which the alert rule is ineffective.
+        /// (String) The time period during which the alert rule is ineffective.
         /// </summary>
         public readonly string NoEffectiveInterval;
         /// <summary>
-        /// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        /// (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
         /// </summary>
         public readonly int Period;
         /// <summary>
-        /// The resources that are associated with the alert rule.
+        /// (String) The resources that are associated with the alert rule.
         /// </summary>
         public readonly string Resources;
         /// <summary>
-        /// The ID of the alert rule.
+        /// (String) The ID of the alert rule.
         /// </summary>
         public readonly string RuleId;
         /// <summary>
-        /// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+        /// (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
         /// </summary>
         public readonly int SilenceTime;
         /// <summary>
-        /// The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+        /// (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// The status of Group Metric Rule..
+        /// The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The callback URL.
+        /// (String) The callback URL.
         /// </summary>
         public readonly string Webhook;
 

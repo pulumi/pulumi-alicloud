@@ -140,17 +140,17 @@ import (
 type CustomRoutingEndpoint struct {
 	pulumi.CustomResourceState
 
-	// The ID of the GA instance with which the endpoint is associated.
+	// (String) The ID of the GA instance with which the endpoint is associated.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint.
+	// (String) The ID of the Custom Routing Endpoint.
 	CustomRoutingEndpointId pulumi.StringOutput `pulumi:"customRoutingEndpointId"`
 	// The ID of the endpoint (vSwitch).
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
 	// The ID of the endpoint group in which to create endpoints.
 	EndpointGroupId pulumi.StringOutput `pulumi:"endpointGroupId"`
-	// The ID of the listener with which the endpoint is associated.
+	// (String) The ID of the listener with which the endpoint is associated.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// The status of the Custom Routing Endpoint.
+	// (String) The status of the Custom Routing Endpoint.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The access policy of traffic to the endpoint. Default value: `DenyAll`. Valid values:
 	// - `DenyAll`: denies all traffic to the endpoint.
@@ -200,17 +200,17 @@ func GetCustomRoutingEndpoint(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CustomRoutingEndpoint resources.
 type customRoutingEndpointState struct {
-	// The ID of the GA instance with which the endpoint is associated.
+	// (String) The ID of the GA instance with which the endpoint is associated.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint.
+	// (String) The ID of the Custom Routing Endpoint.
 	CustomRoutingEndpointId *string `pulumi:"customRoutingEndpointId"`
 	// The ID of the endpoint (vSwitch).
 	Endpoint *string `pulumi:"endpoint"`
 	// The ID of the endpoint group in which to create endpoints.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
-	// The ID of the listener with which the endpoint is associated.
+	// (String) The ID of the listener with which the endpoint is associated.
 	ListenerId *string `pulumi:"listenerId"`
-	// The status of the Custom Routing Endpoint.
+	// (String) The status of the Custom Routing Endpoint.
 	Status *string `pulumi:"status"`
 	// The access policy of traffic to the endpoint. Default value: `DenyAll`. Valid values:
 	// - `DenyAll`: denies all traffic to the endpoint.
@@ -222,17 +222,17 @@ type customRoutingEndpointState struct {
 }
 
 type CustomRoutingEndpointState struct {
-	// The ID of the GA instance with which the endpoint is associated.
+	// (String) The ID of the GA instance with which the endpoint is associated.
 	AcceleratorId pulumi.StringPtrInput
-	// The ID of the Custom Routing Endpoint.
+	// (String) The ID of the Custom Routing Endpoint.
 	CustomRoutingEndpointId pulumi.StringPtrInput
 	// The ID of the endpoint (vSwitch).
 	Endpoint pulumi.StringPtrInput
 	// The ID of the endpoint group in which to create endpoints.
 	EndpointGroupId pulumi.StringPtrInput
-	// The ID of the listener with which the endpoint is associated.
+	// (String) The ID of the listener with which the endpoint is associated.
 	ListenerId pulumi.StringPtrInput
-	// The status of the Custom Routing Endpoint.
+	// (String) The status of the Custom Routing Endpoint.
 	Status pulumi.StringPtrInput
 	// The access policy of traffic to the endpoint. Default value: `DenyAll`. Valid values:
 	// - `DenyAll`: denies all traffic to the endpoint.
@@ -369,12 +369,12 @@ func (o CustomRoutingEndpointOutput) ToCustomRoutingEndpointOutputWithContext(ct
 	return o
 }
 
-// The ID of the GA instance with which the endpoint is associated.
+// (String) The ID of the GA instance with which the endpoint is associated.
 func (o CustomRoutingEndpointOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpoint) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint.
+// (String) The ID of the Custom Routing Endpoint.
 func (o CustomRoutingEndpointOutput) CustomRoutingEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpoint) pulumi.StringOutput { return v.CustomRoutingEndpointId }).(pulumi.StringOutput)
 }
@@ -389,12 +389,12 @@ func (o CustomRoutingEndpointOutput) EndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpoint) pulumi.StringOutput { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the listener with which the endpoint is associated.
+// (String) The ID of the listener with which the endpoint is associated.
 func (o CustomRoutingEndpointOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpoint) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The status of the Custom Routing Endpoint.
+// (String) The status of the Custom Routing Endpoint.
 func (o CustomRoutingEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

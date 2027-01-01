@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Vpn.Inputs
     public sealed class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether BGP function is turned on.
+        /// (String) Whether BGP function is turned on.
         /// </summary>
         [Input("bgpStatus")]
         public Input<string>? BgpStatus { get; set; }
@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<string>? LocalBgpIp { get; set; }
 
         /// <summary>
-        /// Peer asn.
+        /// (String) Peer asn.
         /// </summary>
         [Input("peerAsn")]
         public Input<string>? PeerAsn { get; set; }
 
         /// <summary>
-        /// Peer bgp ip.
+        /// (String) Peer bgp ip.
         /// </summary>
         [Input("peerBgpIp")]
         public Input<string>? PeerBgpIp { get; set; }

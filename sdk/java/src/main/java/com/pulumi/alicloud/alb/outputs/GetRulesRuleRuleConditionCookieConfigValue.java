@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleConditionCookieConfigValue {
     /**
-     * @return The key of the query string.
+     * @return (String) The key of the response header field.
      * 
      */
     private String key;
     /**
-     * @return The value of the query string.
+     * @return (String) The value of the query string.
      * 
      */
     private String value;
 
     private GetRulesRuleRuleConditionCookieConfigValue() {}
     /**
-     * @return The key of the query string.
+     * @return (String) The key of the response header field.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The value of the query string.
+     * @return (String) The value of the query string.
      * 
      */
     public String value() {

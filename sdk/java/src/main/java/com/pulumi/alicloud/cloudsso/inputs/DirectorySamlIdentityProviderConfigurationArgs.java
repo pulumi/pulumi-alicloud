@@ -33,14 +33,14 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
     }
 
     /**
-     * Certificate ID list
+     * (List) Certificate ID list
      * 
      */
     @Import(name="certificateIds")
     private @Nullable Output<List<String>> certificateIds;
 
     /**
-     * @return Certificate ID list
+     * @return (List) Certificate ID list
      * 
      */
     public Optional<Output<List<String>>> certificateIds() {
@@ -48,14 +48,14 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
     }
 
     /**
-     * CreateTime
+     * (String) CreateTime
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -108,14 +108,14 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
     }
 
     /**
-     * SSOStatus
+     * SSOStatus. Valid values: `Disabled`, `Enabled`.
      * 
      */
     @Import(name="ssoStatus")
     private @Nullable Output<String> ssoStatus;
 
     /**
-     * @return SSOStatus
+     * @return SSOStatus. Valid values: `Disabled`, `Enabled`.
      * 
      */
     public Optional<Output<String>> ssoStatus() {
@@ -123,14 +123,14 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
     }
 
     /**
-     * UpdateTime
+     * (String) UpdateTime
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return UpdateTime
+     * @return (String) UpdateTime
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -206,7 +206,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param certificateIds Certificate ID list
+         * @param certificateIds (List) Certificate ID list
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param certificateIds Certificate ID list
+         * @param certificateIds (List) Certificate ID list
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param certificateIds Certificate ID list
+         * @param certificateIds (List) Certificate ID list
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param createTime CreateTime
+         * @param createTime (String) CreateTime
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param createTime CreateTime
+         * @param createTime (String) CreateTime
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param ssoStatus SSOStatus
+         * @param ssoStatus SSOStatus. Valid values: `Disabled`, `Enabled`.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param ssoStatus SSOStatus
+         * @param ssoStatus SSOStatus. Valid values: `Disabled`, `Enabled`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param updateTime UpdateTime
+         * @param updateTime (String) UpdateTime
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class DirectorySamlIdentityProviderConfigurationArgs extends com.pu
         }
 
         /**
-         * @param updateTime UpdateTime
+         * @param updateTime (String) UpdateTime
          * 
          * @return builder
          * 

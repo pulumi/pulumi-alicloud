@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetAccountsAccountResult
     {
         /// <summary>
-        /// The Alibaba Cloud account ID of the member.
+        /// (String) The Alibaba Cloud account ID of the member.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `AccountName` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// (Available since v1.264.0) The deletion status of the member.
+        /// (String, Available since v1.264.0) The deletion status of the member.
         /// </summary>
         public readonly string DeletionStatus;
         /// <summary>
-        /// The display name of the member.
+        /// (String) The display name of the member.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// The ID of the folder.
+        /// (String) The ID of the folder.
         /// </summary>
         public readonly string FolderId;
         /// <summary>
-        /// The ID of the Account.
+        /// (String) The ID of the Account.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The way in which the member joins the resource directory.
+        /// (String) The way in which the member joins the resource directory.
         /// </summary>
         public readonly string JoinMethod;
         /// <summary>
-        /// The time when the member joined the resource directory.
+        /// (String) The time when the member joined the resource directory.
         /// </summary>
         public readonly string JoinTime;
         /// <summary>
-        /// The time when the member was modified.
+        /// (String) The time when the member was modified.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// (Available since v1.124.3) The ID of the settlement account. **Note:** `PayerAccountId` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.124.3) The ID of the settlement account.
         /// </summary>
         public readonly string PayerAccountId;
         /// <summary>
-        /// The ID of the resource directory.
+        /// (String) The ID of the resource directory.
         /// </summary>
         public readonly string ResourceDirectoryId;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The type of the member.
+        /// (String) The type of the member.
         /// </summary>
         public readonly string Type;
 

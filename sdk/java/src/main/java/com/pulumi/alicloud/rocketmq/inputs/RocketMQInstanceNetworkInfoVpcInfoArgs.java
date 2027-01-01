@@ -70,14 +70,14 @@ public final class RocketMQInstanceNetworkInfoVpcInfoArgs extends com.pulumi.res
     }
 
     /**
-     * Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+     * Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
      * 
      */
     @Import(name="vswitches")
     private @Nullable Output<List<RocketMQInstanceNetworkInfoVpcInfoVswitchArgs>> vswitches;
 
     /**
-     * @return Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+     * @return Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
      * 
      */
     public Optional<Output<List<RocketMQInstanceNetworkInfoVpcInfoVswitchArgs>>> vswitches() {
@@ -181,7 +181,7 @@ public final class RocketMQInstanceNetworkInfoVpcInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param vswitches Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+         * @param vswitches Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class RocketMQInstanceNetworkInfoVpcInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param vswitches Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+         * @param vswitches Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class RocketMQInstanceNetworkInfoVpcInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param vswitches Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+         * @param vswitches Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
          * 
          * @return builder
          * 

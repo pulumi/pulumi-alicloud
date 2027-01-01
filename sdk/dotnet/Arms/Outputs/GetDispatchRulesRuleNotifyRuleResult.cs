@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetDispatchRulesRuleNotifyRuleResult
     {
         /// <summary>
-        /// A list of notification methods.
+        /// (List) A list of notification methods.
         /// </summary>
         public readonly ImmutableArray<string> NotifyChannels;
         /// <summary>
-        /// (Available since v1.237.0) End time of notification.
+        /// (String, Available since v1.237.0) End time of notification.
         /// </summary>
         public readonly string NotifyEndTime;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDispatchRulesRuleNotifyRuleNotifyObjectResult> NotifyObjects;
         /// <summary>
-        /// (Available since v1.237.0) Start time of notification.
+        /// (String, Available since v1.237.0) Start time of notification.
         /// </summary>
         public readonly string NotifyStartTime;
 

@@ -19,52 +19,52 @@ public final class GetContainerGroupsGroupVolume {
      */
     private List<GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath> configFileVolumeConfigFileToPaths;
     /**
-     * @return The ID of DiskVolume.
+     * @return (String) The ID of DiskVolume.
      * 
      */
     private String diskVolumeDiskId;
     /**
-     * @return The type of DiskVolume.
+     * @return (String) The type of DiskVolume.
      * 
      */
     private String diskVolumeFsType;
     /**
-     * @return The name of the FlexVolume driver.
+     * @return (String) The name of the FlexVolume driver.
      * 
      */
     private String flexVolumeDriver;
     /**
-     * @return The type of the mounted file system. The default value is determined by the script of FlexVolume.
+     * @return (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
      * 
      */
     private String flexVolumeFsType;
     /**
-     * @return The list of FlexVolume objects.
+     * @return (String) The list of FlexVolume objects.
      * 
      */
     private String flexVolumeOptions;
     /**
-     * @return The name of the volume.
+     * @return (String) The name of the volume.
      * 
      */
     private String name;
     /**
-     * @return The path to the NFS volume.
+     * @return (String) The path to the NFS volume.
      * 
      */
     private String nfsVolumePath;
     /**
-     * @return Default value: `false`.
+     * @return (Bool) Default value: `false`.
      * 
      */
     private Boolean nfsVolumeReadOnly;
     /**
-     * @return The address of the NFS server.
+     * @return (String) The address of the NFS server.
      * 
      */
     private String nfsVolumeServer;
     /**
-     * @return The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+     * @return (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
      * 
      */
     private String type;
@@ -78,70 +78,70 @@ public final class GetContainerGroupsGroupVolume {
         return this.configFileVolumeConfigFileToPaths;
     }
     /**
-     * @return The ID of DiskVolume.
+     * @return (String) The ID of DiskVolume.
      * 
      */
     public String diskVolumeDiskId() {
         return this.diskVolumeDiskId;
     }
     /**
-     * @return The type of DiskVolume.
+     * @return (String) The type of DiskVolume.
      * 
      */
     public String diskVolumeFsType() {
         return this.diskVolumeFsType;
     }
     /**
-     * @return The name of the FlexVolume driver.
+     * @return (String) The name of the FlexVolume driver.
      * 
      */
     public String flexVolumeDriver() {
         return this.flexVolumeDriver;
     }
     /**
-     * @return The type of the mounted file system. The default value is determined by the script of FlexVolume.
+     * @return (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
      * 
      */
     public String flexVolumeFsType() {
         return this.flexVolumeFsType;
     }
     /**
-     * @return The list of FlexVolume objects.
+     * @return (String) The list of FlexVolume objects.
      * 
      */
     public String flexVolumeOptions() {
         return this.flexVolumeOptions;
     }
     /**
-     * @return The name of the volume.
+     * @return (String) The name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The path to the NFS volume.
+     * @return (String) The path to the NFS volume.
      * 
      */
     public String nfsVolumePath() {
         return this.nfsVolumePath;
     }
     /**
-     * @return Default value: `false`.
+     * @return (Bool) Default value: `false`.
      * 
      */
     public Boolean nfsVolumeReadOnly() {
         return this.nfsVolumeReadOnly;
     }
     /**
-     * @return The address of the NFS server.
+     * @return (String) The address of the NFS server.
      * 
      */
     public String nfsVolumeServer() {
         return this.nfsVolumeServer;
     }
     /**
-     * @return The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+     * @return (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
      * 
      */
     public String type() {

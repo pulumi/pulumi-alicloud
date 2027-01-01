@@ -35,8 +35,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
     /**
      * Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      * 
      */
     @Import(name="associationMode")
@@ -44,8 +44,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
     /**
      * @return Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      * 
      */
     public Optional<Output<String>> associationMode() {
@@ -84,8 +84,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
     /**
      * The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      * 
      */
     @Import(name="bindInstanceType", required=true)
@@ -93,8 +93,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
     /**
      * @return The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      * 
      */
     public Output<String> bindInstanceType() {
@@ -184,8 +184,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
         /**
          * @param associationMode Binding mode, value:
-         * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-         * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+         * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+         * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
          * 
          * @return builder
          * 
@@ -197,8 +197,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
         /**
          * @param associationMode Binding mode, value:
-         * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-         * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+         * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+         * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
          * 
          * @return builder
          * 
@@ -251,8 +251,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
         /**
          * @param bindInstanceType The type of the cloud resource instance to be bound. Value:
-         * - **SlbInstance**: a private network SLB instance.
-         * - **NetworkInterface**: ENI.
+         * - `SlbInstance`: a private network SLB instance.
+         * - `NetworkInterface`: ENI.
          * 
          * @return builder
          * 
@@ -264,8 +264,8 @@ public final class AnycastEipAddressAttachmentArgs extends com.pulumi.resources.
 
         /**
          * @param bindInstanceType The type of the cloud resource instance to be bound. Value:
-         * - **SlbInstance**: a private network SLB instance.
-         * - **NetworkInterface**: ENI.
+         * - `SlbInstance`: a private network SLB instance.
+         * - `NetworkInterface`: ENI.
          * 
          * @return builder
          * 

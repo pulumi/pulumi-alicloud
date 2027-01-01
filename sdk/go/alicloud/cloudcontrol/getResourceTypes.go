@@ -73,12 +73,12 @@ type GetResourceTypesArgs struct {
 type GetResourceTypesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Resource Type IDs.
+	// (List) A list of Resource Type IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Product Code.
+	// (String) Product Code.
 	Product string `pulumi:"product"`
-	// A list of Resource Type Entries. Each element contains the following attributes:
+	// A list of Resource Type Entries.
 	Types []GetResourceTypesType `pulumi:"types"`
 }
 
@@ -121,7 +121,7 @@ func (o GetResourceTypesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Resource Type IDs.
+// (List) A list of Resource Type IDs.
 func (o GetResourceTypesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -130,12 +130,12 @@ func (o GetResourceTypesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetResourceTypesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Product Code.
+// (String) Product Code.
 func (o GetResourceTypesResultOutput) Product() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesResult) string { return v.Product }).(pulumi.StringOutput)
 }
 
-// A list of Resource Type Entries. Each element contains the following attributes:
+// A list of Resource Type Entries.
 func (o GetResourceTypesResultOutput) Types() GetResourceTypesTypeArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesResult) []GetResourceTypesType { return v.Types }).(GetResourceTypesTypeArrayOutput)
 }

@@ -19,14 +19,14 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
     public static final FlowLogArgs Empty = new FlowLogArgs();
 
     /**
-     * The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      * 
      */
     @Import(name="aggregationInterval")
     private @Nullable Output<String> aggregationInterval;
 
     /**
-     * @return The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * @return The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      * 
      */
     public Optional<Output<String>> aggregationInterval() {
@@ -209,7 +209,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of traffic collected. Valid values:
+     * The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -219,7 +219,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> trafficType;
 
     /**
-     * @return The type of traffic collected. Valid values:
+     * @return The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -266,7 +266,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param trafficType The type of traffic collected. Valid values:
+         * @param trafficType The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
          * - *All**: All traffic.
          * - *Allow**: Access control allowedtraffic.
          * - *Drop**: Access control denied traffic.
@@ -554,7 +554,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param trafficType The type of traffic collected. Valid values:
+         * @param trafficType The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
          * - *All**: All traffic.
          * - *Allow**: Access control allowedtraffic.
          * - *Drop**: Access control denied traffic.

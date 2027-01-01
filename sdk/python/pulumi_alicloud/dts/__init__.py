@@ -6,7 +6,9 @@ import builtins as _builtins
 from .. import _utilities
 import typing
 # Export this package's modules as members:
+from .check_job import *
 from .consumer_channel import *
+from .gad_instance import *
 from .get_consumer_channels import *
 from .get_instances import *
 from .get_migration_jobs import *
@@ -19,4 +21,5 @@ from .migration_job import *
 from .subscription_job import *
 from .synchronization_instance import *
 from .synchronization_job import *
+from ._inputs import *
 from . import outputs

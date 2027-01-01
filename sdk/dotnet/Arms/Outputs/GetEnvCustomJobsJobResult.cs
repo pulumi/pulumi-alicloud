@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetEnvCustomJobsJobResult
     {
         /// <summary>
-        /// The YAML configuration string.
+        /// (String) The YAML configuration string.
         /// </summary>
         public readonly string ConfigYaml;
         /// <summary>
-        /// The name of the custom job.
+        /// (String) The name of the custom job.
         /// </summary>
         public readonly string EnvCustomJobName;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// The ID of the custom job. It formats as `&lt;environment_id&gt;:&lt;env_custom_job_name&gt;`.
+        /// (String) The ID of the custom job. It formats as `&lt;environment_id&gt;:&lt;env_custom_job_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the custom job.
+        /// (String) The status of the custom job.
         /// </summary>
         public readonly string Status;
 

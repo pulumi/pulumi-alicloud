@@ -284,7 +284,7 @@ class _ServerGroupState:
         Input properties used for looking up and filtering ServerGroup resources.
 
         :param pulumi.Input['ServerGroupConnectionDrainConfigArgs'] connection_drain_config: Connected graceful interrupt configuration. See `connection_drain_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         :param pulumi.Input[Sequence[pulumi.Input['ServerGroupDrainingServerArgs']]] draining_servers: (Set, Available since v1.290.0) The backend servers that are being removed (in the `Draining` or `Removing` status).
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input['ServerGroupHealthCheckConfigArgs'] health_check_config: Health check configurations. See `health_check_config` below.
@@ -313,7 +313,7 @@ class _ServerGroupState:
                > **NOTE:**  You can remove at most 200 backend servers in each call.
                
                > **NOTE:**  When connection draining is enabled, a removed backend server enters the `Draining` status before it is released. Servers in the `Draining` or `Removing` status are not kept in `servers`, because the removal has already happened and the drain process finishes it. They are exposed through the computed `draining_servers` attribute instead. If a removal request still contains such a server, the provider skips it. If such a server is added back to `servers`, Terraform re-adds it to the server group (rescuing it back to the `Available` status).
-        :param pulumi.Input[_builtins.str] status: Indicates the status of the backend server.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag keys.
                
                You can specify at most 20 tags in each call.
@@ -368,7 +368,7 @@ class _ServerGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -518,7 +518,7 @@ class _ServerGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates the status of the backend server.
+        (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         """
         return pulumi.get(self, "status")
 
@@ -899,7 +899,7 @@ class ServerGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ServerGroupConnectionDrainConfigArgs', 'ServerGroupConnectionDrainConfigArgsDict', 'outputs.ServerGroupConnectionDrainConfig']] connection_drain_config: Connected graceful interrupt configuration. See `connection_drain_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServerGroupDrainingServerArgs', 'ServerGroupDrainingServerArgsDict', 'outputs.ServerGroupDrainingServer']]]] draining_servers: (Set, Available since v1.290.0) The backend servers that are being removed (in the `Draining` or `Removing` status).
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[Union['ServerGroupHealthCheckConfigArgs', 'ServerGroupHealthCheckConfigArgsDict', 'outputs.ServerGroupHealthCheckConfig']] health_check_config: Health check configurations. See `health_check_config` below.
@@ -928,7 +928,7 @@ class ServerGroup(pulumi.CustomResource):
                > **NOTE:**  You can remove at most 200 backend servers in each call.
                
                > **NOTE:**  When connection draining is enabled, a removed backend server enters the `Draining` status before it is released. Servers in the `Draining` or `Removing` status are not kept in `servers`, because the removal has already happened and the drain process finishes it. They are exposed through the computed `draining_servers` attribute instead. If a removal request still contains such a server, the provider skips it. If such a server is added back to `servers`, Terraform re-adds it to the server group (rescuing it back to the `Available` status).
-        :param pulumi.Input[_builtins.str] status: Indicates the status of the backend server.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag keys.
                
                You can specify at most 20 tags in each call.
@@ -1005,7 +1005,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -1111,7 +1111,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Indicates the status of the backend server.
+        (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         """
         return pulumi.get(self, "status")
 

@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute functions of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -43,6 +45,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute functions of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -71,6 +75,8 @@ namespace Pulumi.AliCloud.FC
 
         /// <summary>
         /// This data source provides the Function Compute functions of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.17.0.
         /// 
         /// ## Example Usage
         /// 
@@ -181,7 +187,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class GetFunctionsResult
     {
         /// <summary>
-        /// A list of functions. Each element contains the following attributes:
+        /// A list of functions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFunctionsFunctionResult> Functions;
         /// <summary>
@@ -189,12 +195,12 @@ namespace Pulumi.AliCloud.FC
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of functions ids.
+        /// (List) A list of functions ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of functions names.
+        /// (List) A list of functions names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

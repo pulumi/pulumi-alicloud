@@ -37,44 +37,23 @@ class HttpsBasicConfigurationArgs:
         """
         The set of arguments for constructing a HttpsBasicConfiguration resource.
 
-        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the ListSites interface.
+        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         :param pulumi.Input[_builtins.str] ciphersuite: Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
         :param pulumi.Input[_builtins.str] ciphersuite_group: Cipher suite group. Default is all cipher suites. Possible values:
-               - all: All cipher suites.
-               - strict: Strong cipher suites.
-               - custom: Custom cipher suites.
         :param pulumi.Input[_builtins.str] http2: Indicates whether HTTP2 is enabled. Default is on. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] http3: Whether to enable HTTP3, which is enabled by default. The value can be:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] https: Whether to enable HTTPS. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] ocsp_stapling: Indicates whether OCSP is enabled. Default is off. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-               -  Match all incoming requests: value set to true
-               -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+               - Match all incoming requests: value set to true
+               - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-               - on: open.
-               - off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] tls10: Whether to enable TLS1.0. Default is disabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls11: Whether to enable TLS1.1. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls12: Whether to enable TLS1.2. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls13: Whether to enable TLS1.3. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         """
         pulumi.set(__self__, "site_id", site_id)
         if ciphersuite is not None:
@@ -110,7 +89,7 @@ class HttpsBasicConfigurationArgs:
     @pulumi.getter(name="siteId")
     def site_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Site ID, which can be obtained by calling the ListSites interface.
+        Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         """
         return pulumi.get(self, "site_id")
 
@@ -135,9 +114,6 @@ class HttpsBasicConfigurationArgs:
     def ciphersuite_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cipher suite group. Default is all cipher suites. Possible values:
-        - all: All cipher suites.
-        - strict: Strong cipher suites.
-        - custom: Custom cipher suites.
         """
         return pulumi.get(self, "ciphersuite_group")
 
@@ -150,8 +126,6 @@ class HttpsBasicConfigurationArgs:
     def http2(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Indicates whether HTTP2 is enabled. Default is on. Possible values:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "http2")
 
@@ -164,8 +138,6 @@ class HttpsBasicConfigurationArgs:
     def http3(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable HTTP3, which is enabled by default. The value can be:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "http3")
 
@@ -178,8 +150,6 @@ class HttpsBasicConfigurationArgs:
     def https(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable HTTPS. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "https")
 
@@ -192,8 +162,6 @@ class HttpsBasicConfigurationArgs:
     def ocsp_stapling(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Indicates whether OCSP is enabled. Default is off. Possible values:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "ocsp_stapling")
 
@@ -206,8 +174,8 @@ class HttpsBasicConfigurationArgs:
     def rule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-        -  Match all incoming requests: value set to true
-        -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+        - Match all incoming requests: value set to true
+        - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         """
         return pulumi.get(self, "rule")
 
@@ -220,8 +188,6 @@ class HttpsBasicConfigurationArgs:
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        - on: open.
-        - off: close.
         """
         return pulumi.get(self, "rule_enable")
 
@@ -258,8 +224,6 @@ class HttpsBasicConfigurationArgs:
     def tls10(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.0. Default is disabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls10")
 
@@ -272,8 +236,6 @@ class HttpsBasicConfigurationArgs:
     def tls11(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.1. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls11")
 
@@ -286,8 +248,6 @@ class HttpsBasicConfigurationArgs:
     def tls12(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.2. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls12")
 
@@ -300,8 +260,6 @@ class HttpsBasicConfigurationArgs:
     def tls13(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.3. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls13")
 
@@ -334,43 +292,22 @@ class _HttpsBasicConfigurationState:
 
         :param pulumi.Input[_builtins.str] ciphersuite: Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
         :param pulumi.Input[_builtins.str] ciphersuite_group: Cipher suite group. Default is all cipher suites. Possible values:
-               - all: All cipher suites.
-               - strict: Strong cipher suites.
-               - custom: Custom cipher suites.
-        :param pulumi.Input[_builtins.int] config_id: ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+        :param pulumi.Input[_builtins.int] config_id: (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
         :param pulumi.Input[_builtins.str] http2: Indicates whether HTTP2 is enabled. Default is on. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] http3: Whether to enable HTTP3, which is enabled by default. The value can be:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] https: Whether to enable HTTPS. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] ocsp_stapling: Indicates whether OCSP is enabled. Default is off. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-               -  Match all incoming requests: value set to true
-               -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+               - Match all incoming requests: value set to true
+               - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-               - on: open.
-               - off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the ListSites interface.
+        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         :param pulumi.Input[_builtins.str] tls10: Whether to enable TLS1.0. Default is disabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls11: Whether to enable TLS1.1. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls12: Whether to enable TLS1.2. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls13: Whether to enable TLS1.3. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         """
         if ciphersuite is not None:
             pulumi.set(__self__, "ciphersuite", ciphersuite)
@@ -422,9 +359,6 @@ class _HttpsBasicConfigurationState:
     def ciphersuite_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cipher suite group. Default is all cipher suites. Possible values:
-        - all: All cipher suites.
-        - strict: Strong cipher suites.
-        - custom: Custom cipher suites.
         """
         return pulumi.get(self, "ciphersuite_group")
 
@@ -436,7 +370,7 @@ class _HttpsBasicConfigurationState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+        (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
         """
         return pulumi.get(self, "config_id")
 
@@ -449,8 +383,6 @@ class _HttpsBasicConfigurationState:
     def http2(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Indicates whether HTTP2 is enabled. Default is on. Possible values:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "http2")
 
@@ -463,8 +395,6 @@ class _HttpsBasicConfigurationState:
     def http3(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable HTTP3, which is enabled by default. The value can be:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "http3")
 
@@ -477,8 +407,6 @@ class _HttpsBasicConfigurationState:
     def https(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable HTTPS. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "https")
 
@@ -491,8 +419,6 @@ class _HttpsBasicConfigurationState:
     def ocsp_stapling(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Indicates whether OCSP is enabled. Default is off. Possible values:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "ocsp_stapling")
 
@@ -505,8 +431,8 @@ class _HttpsBasicConfigurationState:
     def rule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-        -  Match all incoming requests: value set to true
-        -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+        - Match all incoming requests: value set to true
+        - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         """
         return pulumi.get(self, "rule")
 
@@ -519,8 +445,6 @@ class _HttpsBasicConfigurationState:
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        - on: open.
-        - off: close.
         """
         return pulumi.get(self, "rule_enable")
 
@@ -556,7 +480,7 @@ class _HttpsBasicConfigurationState:
     @pulumi.getter(name="siteId")
     def site_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Site ID, which can be obtained by calling the ListSites interface.
+        Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         """
         return pulumi.get(self, "site_id")
 
@@ -569,8 +493,6 @@ class _HttpsBasicConfigurationState:
     def tls10(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.0. Default is disabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls10")
 
@@ -583,8 +505,6 @@ class _HttpsBasicConfigurationState:
     def tls11(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.1. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls11")
 
@@ -597,8 +517,6 @@ class _HttpsBasicConfigurationState:
     def tls12(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.2. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls12")
 
@@ -611,8 +529,6 @@ class _HttpsBasicConfigurationState:
     def tls13(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.3. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls13")
 
@@ -702,42 +618,21 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ciphersuite: Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
         :param pulumi.Input[_builtins.str] ciphersuite_group: Cipher suite group. Default is all cipher suites. Possible values:
-               - all: All cipher suites.
-               - strict: Strong cipher suites.
-               - custom: Custom cipher suites.
         :param pulumi.Input[_builtins.str] http2: Indicates whether HTTP2 is enabled. Default is on. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] http3: Whether to enable HTTP3, which is enabled by default. The value can be:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] https: Whether to enable HTTPS. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] ocsp_stapling: Indicates whether OCSP is enabled. Default is off. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-               -  Match all incoming requests: value set to true
-               -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+               - Match all incoming requests: value set to true
+               - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-               - on: open.
-               - off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the ListSites interface.
+        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         :param pulumi.Input[_builtins.str] tls10: Whether to enable TLS1.0. Default is disabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls11: Whether to enable TLS1.1. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls12: Whether to enable TLS1.2. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls13: Whether to enable TLS1.3. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         """
         ...
     @overload
@@ -892,43 +787,22 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ciphersuite: Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
         :param pulumi.Input[_builtins.str] ciphersuite_group: Cipher suite group. Default is all cipher suites. Possible values:
-               - all: All cipher suites.
-               - strict: Strong cipher suites.
-               - custom: Custom cipher suites.
-        :param pulumi.Input[_builtins.int] config_id: ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+        :param pulumi.Input[_builtins.int] config_id: (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
         :param pulumi.Input[_builtins.str] http2: Indicates whether HTTP2 is enabled. Default is on. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] http3: Whether to enable HTTP3, which is enabled by default. The value can be:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] https: Whether to enable HTTPS. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] ocsp_stapling: Indicates whether OCSP is enabled. Default is off. Possible values:
-               - on: Enabled.
-               - off: Disabled.
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-               -  Match all incoming requests: value set to true
-               -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+               - Match all incoming requests: value set to true
+               - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-               - on: open.
-               - off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the ListSites interface.
+        :param pulumi.Input[_builtins.str] site_id: Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         :param pulumi.Input[_builtins.str] tls10: Whether to enable TLS1.0. Default is disabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls11: Whether to enable TLS1.1. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls12: Whether to enable TLS1.2. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         :param pulumi.Input[_builtins.str] tls13: Whether to enable TLS1.3. Default is enabled. Possible values:
-               - on: Enable.
-               - off: Disable.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1003,9 +877,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def ciphersuite_group(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Cipher suite group. Default is all cipher suites. Possible values:
-        - all: All cipher suites.
-        - strict: Strong cipher suites.
-        - custom: Custom cipher suites.
         """
         return pulumi.get(self, "ciphersuite_group")
 
@@ -1013,7 +884,7 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+        (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
         """
         return pulumi.get(self, "config_id")
 
@@ -1022,8 +893,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def http2(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Indicates whether HTTP2 is enabled. Default is on. Possible values:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "http2")
 
@@ -1032,8 +901,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def http3(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable HTTP3, which is enabled by default. The value can be:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "http3")
 
@@ -1042,8 +909,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def https(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable HTTPS. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "https")
 
@@ -1052,8 +917,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def ocsp_stapling(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Indicates whether OCSP is enabled. Default is off. Possible values:
-        - on: Enabled.
-        - off: Disabled.
         """
         return pulumi.get(self, "ocsp_stapling")
 
@@ -1062,8 +925,8 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def rule(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-        -  Match all incoming requests: value set to true
-        -  Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+        - Match all incoming requests: value set to true
+        - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
         """
         return pulumi.get(self, "rule")
 
@@ -1072,8 +935,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def rule_enable(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        - on: open.
-        - off: close.
         """
         return pulumi.get(self, "rule_enable")
 
@@ -1097,7 +958,7 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="siteId")
     def site_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Site ID, which can be obtained by calling the ListSites interface.
+        Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         """
         return pulumi.get(self, "site_id")
 
@@ -1106,8 +967,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def tls10(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.0. Default is disabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls10")
 
@@ -1116,8 +975,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def tls11(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.1. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls11")
 
@@ -1126,8 +983,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def tls12(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.2. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls12")
 
@@ -1136,8 +991,6 @@ class HttpsBasicConfiguration(pulumi.CustomResource):
     def tls13(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable TLS1.3. Default is enabled. Possible values:
-        - on: Enable.
-        - off: Disable.
         """
         return pulumi.get(self, "tls13")
 

@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class TransportLayerApplication : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Layer 4 application ID.
+        /// (Int) Layer 4 application ID.
         /// </summary>
         [Output("applicationId")]
         public Output<int> ApplicationId { get; private set; } = null!;
@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the transport layer application, modification and deletion are not allowed.
+        /// (String) Status of the transport layer application, modification and deletion are not allowed.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -227,7 +227,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class TransportLayerApplicationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Layer 4 application ID.
+        /// (Int) Layer 4 application ID.
         /// </summary>
         [Input("applicationId")]
         public Input<int>? ApplicationId { get; set; }
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// Status of the transport layer application, modification and deletion are not allowed.
+        /// (String) Status of the transport layer application, modification and deletion are not allowed.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

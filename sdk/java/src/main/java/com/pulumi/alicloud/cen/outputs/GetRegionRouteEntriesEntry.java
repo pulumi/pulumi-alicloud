@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetRegionRouteEntriesEntry {
     /**
-     * @return The destination CIDR block of the route entry.
+     * @return (String) The destination CIDR block of the route entry.
      * 
      */
     private String cidrBlock;
     /**
-     * @return ID of the next hop.
+     * @return (String) ID of the next hop.
      * 
      */
     private String nextHopId;
     /**
-     * @return ID of the region where the next hop is located.
+     * @return (String) ID of the region where the next hop is located.
      * 
      */
     private String nextHopRegionId;
     /**
-     * @return Type of the next hop.
+     * @return (String) Type of the next hop.
      * 
      */
     private String nextHopType;
     /**
-     * @return Type of the route entry.
+     * @return (String) Type of the route entry.
      * 
      */
     private String type;
 
     private GetRegionRouteEntriesEntry() {}
     /**
-     * @return The destination CIDR block of the route entry.
+     * @return (String) The destination CIDR block of the route entry.
      * 
      */
     public String cidrBlock() {
         return this.cidrBlock;
     }
     /**
-     * @return ID of the next hop.
+     * @return (String) ID of the next hop.
      * 
      */
     public String nextHopId() {
         return this.nextHopId;
     }
     /**
-     * @return ID of the region where the next hop is located.
+     * @return (String) ID of the region where the next hop is located.
      * 
      */
     public String nextHopRegionId() {
         return this.nextHopRegionId;
     }
     /**
-     * @return Type of the next hop.
+     * @return (String) Type of the next hop.
      * 
      */
     public String nextHopType() {
         return this.nextHopType;
     }
     /**
-     * @return Type of the route entry.
+     * @return (String) Type of the route entry.
      * 
      */
     public String type() {

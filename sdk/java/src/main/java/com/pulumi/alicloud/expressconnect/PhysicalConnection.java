@@ -171,14 +171,14 @@ public class PhysicalConnection extends com.pulumi.resources.CustomResource {
         return this.lineOperator;
     }
     /**
-     * The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+     * (String) The ID of the order that is placed.
      * 
      */
     @Export(name="orderId", refs={String.class}, tree="[0]")
     private Output<String> orderId;
 
     /**
-     * @return The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+     * @return (String) The ID of the order that is placed.
      * 
      */
     public Output<String> orderId() {
@@ -239,6 +239,7 @@ public class PhysicalConnection extends com.pulumi.resources.CustomResource {
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     * 
      * &gt; **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      * 
      */
@@ -254,6 +255,7 @@ public class PhysicalConnection extends com.pulumi.resources.CustomResource {
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     * 
      * &gt; **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      * 
      */
@@ -262,6 +264,7 @@ public class PhysicalConnection extends com.pulumi.resources.CustomResource {
     }
     /**
      * The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     * 
      * &gt; **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      * 
      */
@@ -270,6 +273,7 @@ public class PhysicalConnection extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     * 
      * &gt; **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      * 
      */
@@ -277,28 +281,36 @@ public class PhysicalConnection extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pricingCycle);
     }
     /**
-     * The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * The ID of the redundant Express Connect circuit.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      * 
      */
     @Export(name="redundantPhysicalConnectionId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> redundantPhysicalConnectionId;
 
     /**
-     * @return The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * @return The ID of the redundant Express Connect circuit.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      * 
      */
     public Output<Optional<String>> redundantPhysicalConnectionId() {
         return Codegen.optional(this.redundantPhysicalConnectionId);
     }
     /**
-     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * @return The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      * 
      */
     public Output<String> status() {

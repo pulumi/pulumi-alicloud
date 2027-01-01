@@ -15,11 +15,11 @@ namespace Pulumi.AliCloud.DataWorks.Outputs
     {
         public readonly string? Action;
         /// <summary>
-        /// Expression, such as mysql_table_1
+        /// Expression, such as `MysqlTable1`
         /// </summary>
         public readonly string? Expression;
         /// <summary>
-        /// Expression type, value range: Exact/Regex
+        /// Expression type. Valid values: `Exact`.
         /// </summary>
         public readonly string? ExpressionType;
         /// <summary>

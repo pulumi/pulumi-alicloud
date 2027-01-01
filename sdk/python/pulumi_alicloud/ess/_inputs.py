@@ -90,7 +90,7 @@ __all__ = [
 class AlarmExpressionArgsDict(TypedDict):
     comparison_operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+    The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
     """
     metric_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -98,11 +98,11 @@ class AlarmExpressionArgsDict(TypedDict):
     """
     period: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+    The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
     """
     statistics: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+    The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
     """
     threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
@@ -118,10 +118,10 @@ class AlarmExpressionArgs:
                  statistics: pulumi.Input[Optional[_builtins.str]] = None,
                  threshold: pulumi.Input[Optional[_builtins.float]] = None):
         """
-        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         :param pulumi.Input[_builtins.str] metric_name: The name for the alarm's associated metric. See `dimensions` below for details.
-        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
-        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
+        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         :param pulumi.Input[_builtins.float] threshold: The value against which the specified statistics is compared.
         """
         if comparison_operator is not None:
@@ -139,7 +139,7 @@ class AlarmExpressionArgs:
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -163,7 +163,7 @@ class AlarmExpressionArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -175,7 +175,7 @@ class AlarmExpressionArgs:
     @pulumi.getter
     def statistics(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         """
         return pulumi.get(self, "statistics")
 
@@ -337,7 +337,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     liveness_probe_failure_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+    The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
     """
     liveness_probe_http_get_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -349,7 +349,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     liveness_probe_http_get_scheme: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+    The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
     """
     liveness_probe_initial_delay_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -357,11 +357,11 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     liveness_probe_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+    The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
     """
     liveness_probe_success_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+    The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
     """
     liveness_probe_tcp_socket_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -369,7 +369,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     liveness_probe_timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+    The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
     """
     memory: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
@@ -389,7 +389,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     readiness_probe_failure_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+    The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
     """
     readiness_probe_http_get_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -401,7 +401,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     readiness_probe_http_get_scheme: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+    The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
     """
     readiness_probe_initial_delay_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -409,11 +409,11 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     readiness_probe_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+    The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
     """
     readiness_probe_success_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+    The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
     """
     readiness_probe_tcp_socket_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -421,7 +421,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     readiness_probe_timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+    The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
     """
     security_context_capability_adds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -443,7 +443,7 @@ class EciScalingConfigurationContainerArgsDict(TypedDict):
     """
     tty: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to enable the Interaction feature. Valid values: true, false.
+    Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
     """
     volume_mounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['EciScalingConfigurationContainerVolumeMountArgsDict']]]]]
     """
@@ -507,35 +507,35 @@ class EciScalingConfigurationContainerArgs:
         :param pulumi.Input[_builtins.str] image_pull_policy: The restart policy of the image.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] lifecycle_pre_stop_handler_execs: The commands to be executed in containers when you use the CLI to specify the preStop callback function.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] liveness_probe_exec_commands: Commands that you want to run in containers when you use the CLI to perform liveness probes.
-        :param pulumi.Input[_builtins.int] liveness_probe_failure_threshold: The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+        :param pulumi.Input[_builtins.int] liveness_probe_failure_threshold: The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
         :param pulumi.Input[_builtins.str] liveness_probe_http_get_path: The path to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
         :param pulumi.Input[_builtins.int] liveness_probe_http_get_port: The port to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
-        :param pulumi.Input[_builtins.str] liveness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+        :param pulumi.Input[_builtins.str] liveness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
         :param pulumi.Input[_builtins.int] liveness_probe_initial_delay_seconds: The number of seconds after container has started before liveness probes are initiated.
-        :param pulumi.Input[_builtins.int] liveness_probe_period_seconds: The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
-        :param pulumi.Input[_builtins.int] liveness_probe_success_threshold: The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        :param pulumi.Input[_builtins.int] liveness_probe_period_seconds: The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
+        :param pulumi.Input[_builtins.int] liveness_probe_success_threshold: The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         :param pulumi.Input[_builtins.int] liveness_probe_tcp_socket_port: The port detected by TCP sockets when you use TCP sockets to perform liveness probes.
-        :param pulumi.Input[_builtins.int] liveness_probe_timeout_seconds: The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        :param pulumi.Input[_builtins.int] liveness_probe_timeout_seconds: The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container.
         :param pulumi.Input[_builtins.str] name: The name of the mounted volume.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationContainerPortArgs']]] ports: The structure of port. See `ports` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] readiness_probe_exec_commands: Commands that you want to run in containers when you use the CLI to perform readiness probes.
-        :param pulumi.Input[_builtins.int] readiness_probe_failure_threshold: The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+        :param pulumi.Input[_builtins.int] readiness_probe_failure_threshold: The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
         :param pulumi.Input[_builtins.str] readiness_probe_http_get_path: The path to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
         :param pulumi.Input[_builtins.int] readiness_probe_http_get_port: The port to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
-        :param pulumi.Input[_builtins.str] readiness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+        :param pulumi.Input[_builtins.str] readiness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
         :param pulumi.Input[_builtins.int] readiness_probe_initial_delay_seconds: The number of seconds after container N has started before readiness probes are initiated.
-        :param pulumi.Input[_builtins.int] readiness_probe_period_seconds: The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
-        :param pulumi.Input[_builtins.int] readiness_probe_success_threshold: The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        :param pulumi.Input[_builtins.int] readiness_probe_period_seconds: The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
+        :param pulumi.Input[_builtins.int] readiness_probe_success_threshold: The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         :param pulumi.Input[_builtins.int] readiness_probe_tcp_socket_port: The port detected by Transmission Control Protocol (TCP) sockets when you use TCP sockets to perform readiness probes.
-        :param pulumi.Input[_builtins.int] readiness_probe_timeout_seconds: The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        :param pulumi.Input[_builtins.int] readiness_probe_timeout_seconds: The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_context_capability_adds: Grant certain permissions to processes within container. Optional values:
                - NET_ADMIN: Allow network management tasks to be performed.
                - NET_RAW: Allow raw sockets.
         :param pulumi.Input[_builtins.bool] security_context_read_only_root_file_system: Mounts the container's root filesystem as read-only.
         :param pulumi.Input[_builtins.int] security_context_run_as_user: Specifies user ID  under which all processes run.
         :param pulumi.Input[_builtins.bool] stdin: Specifies whether container N allocates buffer resources to standard input streams during its active runtime. If you do not specify this parameter, an end-of-file (EOF) error occurs.
-        :param pulumi.Input[_builtins.bool] tty: Specifies whether to enable the Interaction feature. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] tty: Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationContainerVolumeMountArgs']]] volume_mounts: The structure of volumeMounts.
                See `volume_mounts` below for details.
         :param pulumi.Input[_builtins.str] working_dir: The working directory of the container.
@@ -730,7 +730,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="livenessProbeFailureThreshold")
     def liveness_probe_failure_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+        The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
         """
         return pulumi.get(self, "liveness_probe_failure_threshold")
 
@@ -766,7 +766,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="livenessProbeHttpGetScheme")
     def liveness_probe_http_get_scheme(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+        The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
         """
         return pulumi.get(self, "liveness_probe_http_get_scheme")
 
@@ -790,7 +790,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="livenessProbePeriodSeconds")
     def liveness_probe_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         """
         return pulumi.get(self, "liveness_probe_period_seconds")
 
@@ -802,7 +802,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="livenessProbeSuccessThreshold")
     def liveness_probe_success_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         """
         return pulumi.get(self, "liveness_probe_success_threshold")
 
@@ -826,7 +826,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="livenessProbeTimeoutSeconds")
     def liveness_probe_timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         """
         return pulumi.get(self, "liveness_probe_timeout_seconds")
 
@@ -886,7 +886,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="readinessProbeFailureThreshold")
     def readiness_probe_failure_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+        The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
         """
         return pulumi.get(self, "readiness_probe_failure_threshold")
 
@@ -922,7 +922,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="readinessProbeHttpGetScheme")
     def readiness_probe_http_get_scheme(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+        The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
         """
         return pulumi.get(self, "readiness_probe_http_get_scheme")
 
@@ -946,7 +946,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="readinessProbePeriodSeconds")
     def readiness_probe_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         """
         return pulumi.get(self, "readiness_probe_period_seconds")
 
@@ -958,7 +958,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="readinessProbeSuccessThreshold")
     def readiness_probe_success_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         """
         return pulumi.get(self, "readiness_probe_success_threshold")
 
@@ -982,7 +982,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter(name="readinessProbeTimeoutSeconds")
     def readiness_probe_timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         """
         return pulumi.get(self, "readiness_probe_timeout_seconds")
 
@@ -1044,7 +1044,7 @@ class EciScalingConfigurationContainerArgs:
     @pulumi.getter
     def tty(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the Interaction feature. Valid values: true, false.
+        Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "tty")
 
@@ -2672,7 +2672,7 @@ class ScalingConfigurationDataDiskArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+    The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
     """
     performance_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2684,7 +2684,7 @@ class ScalingConfigurationDataDiskArgsDict(TypedDict):
     """
     size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeral_ssd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloud_essd disk.
+    Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeral_ssd` disk, [20,32768] for `cloud_efficiency`, `cloud_ssd`, `cloud_essd` disk.
     """
     snapshot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2714,10 +2714,10 @@ class ScalingConfigurationDataDiskArgs:
         :param pulumi.Input[_builtins.str] device: The mount point of data disk N. Valid values of N: 1 to 16. If this parameter is not specified, the system automatically allocates a mount point to created ECS instances. The name of the mount point ranges from /dev/xvdb to /dev/xvdz in alphabetical order.
         :param pulumi.Input[_builtins.bool] encrypted: Specifies whether data disk N is to be encrypted. Valid values of N: 1 to 16. Valid values: `true`: encrypted, `false`: not encrypted. Default value: `false`.
         :param pulumi.Input[_builtins.str] kms_key_id: The CMK ID for data disk N. Valid values of N: 1 to 16.
-        :param pulumi.Input[_builtins.str] name: The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        :param pulumi.Input[_builtins.str] name: The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         :param pulumi.Input[_builtins.str] performance_level: The performance level of the ESSD used as data disk.
         :param pulumi.Input[_builtins.int] provisioned_iops: IOPS measures the number of read and write operations that an Elastic Block Storage (EBS) device can process per second.
-        :param pulumi.Input[_builtins.int] size: Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeral_ssd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloud_essd disk.
+        :param pulumi.Input[_builtins.int] size: Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeral_ssd` disk, [20,32768] for `cloud_efficiency`, `cloud_ssd`, `cloud_essd` disk.
         :param pulumi.Input[_builtins.str] snapshot_id: Snapshot used for creating the data disk. If this parameter is specified, the size parameter is neglected, and the size of the created disk is the size of the snapshot.
         """
         if auto_snapshot_policy_id is not None:
@@ -2837,7 +2837,7 @@ class ScalingConfigurationDataDiskArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         """
         return pulumi.get(self, "name")
 
@@ -2873,7 +2873,7 @@ class ScalingConfigurationDataDiskArgs:
     @pulumi.getter
     def size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeral_ssd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloud_essd disk.
+        Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeral_ssd` disk, [20,32768] for `cloud_efficiency`, `cloud_ssd`, `cloud_essd` disk.
         """
         return pulumi.get(self, "size")
 
@@ -2897,11 +2897,11 @@ class ScalingConfigurationDataDiskArgs:
 class ScalingConfigurationInstancePatternInfoArgsDict(TypedDict):
     architectures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+    Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
     """
     burstable_performance: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+    Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
     """
     cores: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -2909,7 +2909,7 @@ class ScalingConfigurationInstancePatternInfoArgsDict(TypedDict):
     """
     cpu_architectures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    CPU architecture N of the instance types. Valid values: x86,Arm.
+    CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
     """
     excluded_instance_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -2921,11 +2921,11 @@ class ScalingConfigurationInstancePatternInfoArgsDict(TypedDict):
     """
     instance_categories: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+    Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
     """
     instance_family_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The instance family level in instancePatternInfo.
+    The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
     """
     instance_type_families: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -3015,14 +3015,14 @@ class ScalingConfigurationInstancePatternInfoArgs:
                  minimum_memory_size: pulumi.Input[Optional[_builtins.float]] = None,
                  physical_processor_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] architectures: Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
-        :param pulumi.Input[_builtins.str] burstable_performance: Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] architectures: Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
+        :param pulumi.Input[_builtins.str] burstable_performance: Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         :param pulumi.Input[_builtins.int] cores: The number of vCPUs that are specified for an instance type in instancePatternInfo.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cpu_architectures: CPU architecture N of the instance types. Valid values: x86,Arm.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cpu_architectures: CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_instance_types: Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gpu_specs: The GPU model.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_categories: Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
-        :param pulumi.Input[_builtins.str] instance_family_level: The instance family level in instancePatternInfo.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_categories: Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+        :param pulumi.Input[_builtins.str] instance_family_level: The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_type_families: Instance family N that is queried. Valid values of N: 1 to 10.
         :param pulumi.Input[_builtins.float] max_price: The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
         :param pulumi.Input[_builtins.int] maximum_cpu_core_count: The maximum number of vCPUs per instance type.
@@ -3090,7 +3090,7 @@ class ScalingConfigurationInstancePatternInfoArgs:
     @pulumi.getter
     def architectures(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+        Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
         """
         return pulumi.get(self, "architectures")
 
@@ -3102,7 +3102,7 @@ class ScalingConfigurationInstancePatternInfoArgs:
     @pulumi.getter(name="burstablePerformance")
     def burstable_performance(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         """
         return pulumi.get(self, "burstable_performance")
 
@@ -3126,7 +3126,7 @@ class ScalingConfigurationInstancePatternInfoArgs:
     @pulumi.getter(name="cpuArchitectures")
     def cpu_architectures(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        CPU architecture N of the instance types. Valid values: x86,Arm.
+        CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
         """
         return pulumi.get(self, "cpu_architectures")
 
@@ -3162,7 +3162,7 @@ class ScalingConfigurationInstancePatternInfoArgs:
     @pulumi.getter(name="instanceCategories")
     def instance_categories(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+        Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
         """
         return pulumi.get(self, "instance_categories")
 
@@ -3174,7 +3174,7 @@ class ScalingConfigurationInstancePatternInfoArgs:
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance family level in instancePatternInfo.
+        The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -3415,15 +3415,15 @@ class ScalingConfigurationInstanceTypeOverrideArgs:
 class ScalingConfigurationNetworkInterfaceArgsDict(TypedDict):
     instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+    The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
     """
     ipv6_address_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+    The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
     """
     network_interface_traffic_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The communication mode of the ENI. Valid values: Standard, HighPerformance.
+    The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
     """
     security_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -3438,9 +3438,9 @@ class ScalingConfigurationNetworkInterfaceArgs:
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] instance_type: The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
-        :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the ENI. Valid values: Standard, HighPerformance.
+        :param pulumi.Input[_builtins.str] instance_type: The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
+        :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N to which ENI N belongs.
         """
         if instance_type is not None:
@@ -3456,7 +3456,7 @@ class ScalingConfigurationNetworkInterfaceArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+        The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -3468,7 +3468,7 @@ class ScalingConfigurationNetworkInterfaceArgs:
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+        The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -3480,7 +3480,7 @@ class ScalingConfigurationNetworkInterfaceArgs:
     @pulumi.getter(name="networkInterfaceTrafficMode")
     def network_interface_traffic_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The communication mode of the ENI. Valid values: Standard, HighPerformance.
+        The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
         """
         return pulumi.get(self, "network_interface_traffic_mode")
 
@@ -3681,7 +3681,7 @@ class ScalingGroupLaunchTemplateOverrideArgsDict(TypedDict):
 
     > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
 
-    > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is 'COST_OPTIMIZED'.
+    > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is `COST_OPTIMIZED`.
     """
     weighted_capacity: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3702,7 +3702,7 @@ class ScalingGroupLaunchTemplateOverrideArgs:
                
                > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
                
-               > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is 'COST_OPTIMIZED'.
+               > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is `COST_OPTIMIZED`.
         :param pulumi.Input[_builtins.int] weighted_capacity: The weight of the instance type in launchTemplateOverride.
         """
         if instance_type is not None:
@@ -3734,7 +3734,7 @@ class ScalingGroupLaunchTemplateOverrideArgs:
 
         > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
 
-        > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is 'COST_OPTIMIZED'.
+        > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is `COST_OPTIMIZED`.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -3937,7 +3937,7 @@ class ScalingRuleHybridMetricArgsDict(TypedDict):
     """
     statistic: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+    The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
     """
 
 @pulumi.input_type
@@ -3954,7 +3954,7 @@ class ScalingRuleHybridMetricArgs:
         :param pulumi.Input[_builtins.str] expression: The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression must comply with the Reverse Polish Notation (RPN) specification, and the operators can only be + - × /.
         :param pulumi.Input[_builtins.str] id: The reference ID of the metric in the metric expression.
         :param pulumi.Input[_builtins.str] metric_name: The name of the Hybrid Cloud Monitoring metric.
-        :param pulumi.Input[_builtins.str] statistic: The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+        :param pulumi.Input[_builtins.str] statistic: The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
         """
         if dimensions is not None:
             pulumi.set(__self__, "dimensions", dimensions)
@@ -4020,7 +4020,7 @@ class ScalingRuleHybridMetricArgs:
     @pulumi.getter
     def statistic(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+        The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
         """
         return pulumi.get(self, "statistic")
 

@@ -24,6 +24,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     * 
      * &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      * 
      */
@@ -34,6 +35,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * @return Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     * 
      * &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      * 
      */
@@ -43,6 +45,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Instance low-frequency storage space. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      * 
      */
@@ -51,6 +54,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Instance low-frequency storage space. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      * 
      */
@@ -66,6 +70,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     * 
      * &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      * 
      */
@@ -80,6 +85,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     * 
      * &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      * 
      */
@@ -88,14 +94,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -194,11 +200,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      * 
      */
     @Import(name="instanceType")
@@ -206,11 +212,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -233,14 +239,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -249,8 +255,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     * 
      * &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      * 
      */
@@ -259,8 +266,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     * 
      * &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      * 
      */
@@ -269,14 +277,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.259.0) The region ID.
+     * (String, Available since v1.259.0) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.259.0) The region ID.
+     * @return (String, Available since v1.259.0) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -300,8 +308,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     * 
      * &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      * 
      */
@@ -310,8 +319,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     * 
      * &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      * 
      */
@@ -320,14 +330,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -336,6 +346,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The standard storage space of the instance. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      * 
      */
@@ -344,6 +355,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The standard storage space of the instance. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      * 
      */
@@ -429,6 +441,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param autoPay Whether to pay automatically. The default value is true. Value:
          * - true: automatic payment
          * - false: only generate orders, not pay
+         * 
          * &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
          * 
          * @return builder
@@ -443,6 +456,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param autoPay Whether to pay automatically. The default value is true. Value:
          * - true: automatic payment
          * - false: only generate orders, not pay
+         * 
          * &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
          * 
          * @return builder
@@ -454,6 +468,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param coldStorageSize Instance low-frequency storage space. Unit: GB.
+         * 
          * &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
          * 
          * @return builder
@@ -466,6 +481,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param coldStorageSize Instance low-frequency storage space. Unit: GB.
+         * 
          * &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
          * 
          * @return builder
@@ -483,6 +499,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - 64 core 256 GB (number of compute nodes: 4)
          * - 96 core 384 GB (number of computing nodes: 6)
          * - 128 core 512 GB (number of compute nodes: 8)
+         * 
          * &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
          * 
          * @return builder
@@ -501,6 +518,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - 64 core 256 GB (number of compute nodes: 4)
          * - 96 core 384 GB (number of computing nodes: 6)
          * - 128 core 512 GB (number of compute nodes: 8)
+         * 
          * &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
          * 
          * @return builder
@@ -511,7 +529,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -522,7 +540,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -669,11 +687,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param instanceType The instance type. Value:
-         * - Standard: Universal.
-         * - Follower: Read-only slave instance.
-         * - Warehouse: calculation group type.
-         * - Shared: Shared.
-         * - Serverless: (Available since v1.259.0) Serverless.
+         * - `Standard`: Universal.
+         * - `Follower`: Read-only slave instance.
+         * - `Warehouse`: calculation group type.
+         * - `Shared`: Shared.
+         * - `Serverless`: (Available since v1.259.0) Serverless.
          * 
          * @return builder
          * 
@@ -685,11 +703,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param instanceType The instance type. Value:
-         * - Standard: Universal.
-         * - Follower: Read-only slave instance.
-         * - Warehouse: calculation group type.
-         * - Shared: Shared.
-         * - Serverless: (Available since v1.259.0) Serverless.
+         * - `Standard`: Universal.
+         * - `Follower`: Read-only slave instance.
+         * - `Warehouse`: calculation group type.
+         * - `Shared`: Shared.
+         * - `Serverless`: (Available since v1.259.0) Serverless.
          * 
          * @return builder
          * 
@@ -720,7 +738,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -731,7 +749,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -742,8 +760,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param pricingCycle Billing cycle. Value:
-         * - Month: monthly billing
-         * - Hour: hourly billing
+         * - `Month`: monthly billing
+         * - `Hour`: hourly billing
+         * 
          * &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
          * 
          * @return builder
@@ -756,8 +775,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param pricingCycle Billing cycle. Value:
-         * - Month: monthly billing
-         * - Hour: hourly billing
+         * - `Month`: monthly billing
+         * - `Hour`: hourly billing
+         * 
          * &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
          * 
          * @return builder
@@ -768,7 +788,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.259.0) The region ID.
+         * @param regionId (String, Available since v1.259.0) The region ID.
          * 
          * @return builder
          * 
@@ -779,7 +799,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.259.0) The region ID.
+         * @param regionId (String, Available since v1.259.0) The region ID.
          * 
          * @return builder
          * 
@@ -811,8 +831,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param scaleType Change matching type. Value:
-         * - UPGRADE: UPGRADE
-         * - DOWNGRADE: Downgrading
+         * - `UPGRADE`: UPGRADE
+         * - `DOWNGRADE`: Downgrading
+         * 
          * &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
          * 
          * @return builder
@@ -825,8 +846,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param scaleType Change matching type. Value:
-         * - UPGRADE: UPGRADE
-         * - DOWNGRADE: Downgrading
+         * - `UPGRADE`: UPGRADE
+         * - `DOWNGRADE`: Downgrading
+         * 
          * &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
          * 
          * @return builder
@@ -837,7 +859,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
          * 
          * @return builder
          * 
@@ -848,7 +870,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
          * 
          * @return builder
          * 
@@ -859,6 +881,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param storageSize The standard storage space of the instance. Unit: GB.
+         * 
          * &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
          * 
          * @return builder
@@ -871,6 +894,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param storageSize The standard storage space of the instance. Unit: GB.
+         * 
          * &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
          * 
          * @return builder

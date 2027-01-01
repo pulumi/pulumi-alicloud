@@ -92,7 +92,7 @@ func GetDomains(ctx *pulumi.Context, args *GetDomainsArgs, opts ...pulumi.Invoke
 type GetDomainsArgs struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain *string `pulumi:"domain"`
 	// A list of Ga Domain IDs.
 	Ids []string `pulumi:"ids"`
@@ -106,11 +106,11 @@ type GetDomainsArgs struct {
 
 // A collection of values returned by getDomains.
 type GetDomainsResult struct {
-	// The ID of the global acceleration instance.
+	// (String) The ID of the global acceleration instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added.
+	// (String) The accelerated domain name to be added.
 	Domain *string `pulumi:"domain"`
-	// A list of Domain Entries. Each element contains the following attributes:
+	// A list of Domain Entries.
 	Domains []GetDomainsDomain `pulumi:"domains"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -118,7 +118,7 @@ type GetDomainsResult struct {
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -131,7 +131,7 @@ func GetDomainsOutput(ctx *pulumi.Context, args GetDomainsOutputArgs, opts ...pu
 type GetDomainsOutputArgs struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId pulumi.StringPtrInput `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain pulumi.StringPtrInput `pulumi:"domain"`
 	// A list of Ga Domain IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -162,17 +162,17 @@ func (o GetDomainsResultOutput) ToGetDomainsResultOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the global acceleration instance.
+// (String) The ID of the global acceleration instance.
 func (o GetDomainsResultOutput) AcceleratorId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.AcceleratorId }).(pulumi.StringPtrOutput)
 }
 
-// The accelerated domain name to be added.
+// (String) The accelerated domain name to be added.
 func (o GetDomainsResultOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// A list of Domain Entries. Each element contains the following attributes:
+// A list of Domain Entries.
 func (o GetDomainsResultOutput) Domains() GetDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []GetDomainsDomain { return v.Domains }).(GetDomainsDomainArrayOutput)
 }
@@ -198,7 +198,7 @@ func (o GetDomainsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetDomainsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

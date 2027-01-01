@@ -82,13 +82,13 @@ namespace Pulumi.AliCloud.Pai
     public partial class WorkspaceMember : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+        /// (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The member ID.
+        /// (String) The member ID.
         /// </summary>
         [Output("memberId")]
         public Output<string> MemberId { get; private set; } = null!;
@@ -190,13 +190,13 @@ namespace Pulumi.AliCloud.Pai
     public sealed class WorkspaceMemberState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+        /// (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The member ID.
+        /// (String) The member ID.
         /// </summary>
         [Input("memberId")]
         public Input<string>? MemberId { get; set; }

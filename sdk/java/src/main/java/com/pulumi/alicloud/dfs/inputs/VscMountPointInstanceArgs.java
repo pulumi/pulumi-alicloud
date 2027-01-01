@@ -18,14 +18,14 @@ public final class VscMountPointInstanceArgs extends com.pulumi.resources.Resour
     public static final VscMountPointInstanceArgs Empty = new VscMountPointInstanceArgs();
 
     /**
-     * The ID of the ECS instance to which the HDFS file system is mounted.
+     * (String) The ID of the ECS instance to which the HDFS file system is mounted.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The ID of the ECS instance to which the HDFS file system is mounted.
+     * @return (String) The ID of the ECS instance to which the HDFS file system is mounted.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -33,14 +33,14 @@ public final class VscMountPointInstanceArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the ECS instance on which the HDFS file system is mounted.
+     * (String) The status of the ECS instance on which the HDFS file system is mounted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the ECS instance on which the HDFS file system is mounted.
+     * @return (String) The status of the ECS instance on which the HDFS file system is mounted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -89,7 +89,7 @@ public final class VscMountPointInstanceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceId The ID of the ECS instance to which the HDFS file system is mounted.
+         * @param instanceId (String) The ID of the ECS instance to which the HDFS file system is mounted.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class VscMountPointInstanceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceId The ID of the ECS instance to which the HDFS file system is mounted.
+         * @param instanceId (String) The ID of the ECS instance to which the HDFS file system is mounted.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class VscMountPointInstanceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the ECS instance on which the HDFS file system is mounted.
+         * @param status (String) The status of the ECS instance on which the HDFS file system is mounted.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class VscMountPointInstanceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the ECS instance on which the HDFS file system is mounted.
+         * @param status (String) The status of the ECS instance on which the HDFS file system is mounted.
          * 
          * @return builder
          * 

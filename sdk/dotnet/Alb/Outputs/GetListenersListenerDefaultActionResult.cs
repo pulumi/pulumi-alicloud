@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerDefaultActionForwardGroupConfigResult> ForwardGroupConfigs;
         /// <summary>
-        /// Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
+        /// (String) Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
         /// </summary>
         public readonly string Type;
 

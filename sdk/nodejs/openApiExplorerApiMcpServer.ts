@@ -290,7 +290,7 @@ export class OpenApiExplorerApiMcpServer extends pulumi.CustomResource {
      */
     declare public readonly assumeRoleName: pulumi.Output<string | undefined>;
     /**
-     * MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+     * (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -298,7 +298,7 @@ export class OpenApiExplorerApiMcpServer extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
      */
     declare public readonly enableAssumeRole: pulumi.Output<boolean | undefined>;
     /**
@@ -310,7 +310,7 @@ export class OpenApiExplorerApiMcpServer extends pulumi.CustomResource {
      */
     declare public readonly instructions: pulumi.Output<string | undefined>;
     /**
-     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
      */
     declare public readonly language: pulumi.Output<string | undefined>;
     /**
@@ -318,8 +318,7 @@ export class OpenApiExplorerApiMcpServer extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The custom OAuth Client ID when selecting a custom OAuth configuration.
-     * `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+     * The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
      */
     declare public readonly oauthClientId: pulumi.Output<string | undefined>;
     /**
@@ -328,9 +327,6 @@ export class OpenApiExplorerApiMcpServer extends pulumi.CustomResource {
     declare public readonly prompts: pulumi.Output<outputs.OpenApiExplorerApiMcpServerPrompt[] | undefined>;
     /**
      * Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-     * - on: enables public network access;
-     * - off: disables public network access;
-     * - follow: inherits the account-level configuration.
      */
     declare public readonly publicAccess: pulumi.Output<string | undefined>;
     /**
@@ -430,7 +426,7 @@ export interface OpenApiExplorerApiMcpServerState {
      */
     assumeRoleName?: pulumi.Input<string | undefined>;
     /**
-     * MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+     * (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -438,7 +434,7 @@ export interface OpenApiExplorerApiMcpServerState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
      */
     enableAssumeRole?: pulumi.Input<boolean | undefined>;
     /**
@@ -450,7 +446,7 @@ export interface OpenApiExplorerApiMcpServerState {
      */
     instructions?: pulumi.Input<string | undefined>;
     /**
-     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
      */
     language?: pulumi.Input<string | undefined>;
     /**
@@ -458,8 +454,7 @@ export interface OpenApiExplorerApiMcpServerState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The custom OAuth Client ID when selecting a custom OAuth configuration.
-     * `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+     * The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
      */
     oauthClientId?: pulumi.Input<string | undefined>;
     /**
@@ -468,9 +463,6 @@ export interface OpenApiExplorerApiMcpServerState {
     prompts?: pulumi.Input<pulumi.Input<inputs.OpenApiExplorerApiMcpServerPrompt>[] | undefined>;
     /**
      * Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-     * - on: enables public network access;
-     * - off: disables public network access;
-     * - follow: inherits the account-level configuration.
      */
     publicAccess?: pulumi.Input<string | undefined>;
     /**
@@ -517,7 +509,7 @@ export interface OpenApiExplorerApiMcpServerArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
      */
     enableAssumeRole?: pulumi.Input<boolean | undefined>;
     /**
@@ -529,7 +521,7 @@ export interface OpenApiExplorerApiMcpServerArgs {
      */
     instructions?: pulumi.Input<string | undefined>;
     /**
-     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
      */
     language?: pulumi.Input<string | undefined>;
     /**
@@ -537,8 +529,7 @@ export interface OpenApiExplorerApiMcpServerArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The custom OAuth Client ID when selecting a custom OAuth configuration.
-     * `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+     * The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
      */
     oauthClientId?: pulumi.Input<string | undefined>;
     /**
@@ -547,9 +538,6 @@ export interface OpenApiExplorerApiMcpServerArgs {
     prompts?: pulumi.Input<pulumi.Input<inputs.OpenApiExplorerApiMcpServerPrompt>[] | undefined>;
     /**
      * Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-     * - on: enables public network access;
-     * - off: disables public network access;
-     * - follow: inherits the account-level configuration.
      */
     publicAccess?: pulumi.Input<string | undefined>;
     /**

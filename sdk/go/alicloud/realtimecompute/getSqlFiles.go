@@ -75,16 +75,16 @@ type GetSqlFilesArgs struct {
 
 // A collection of values returned by getSqlFiles.
 type GetSqlFilesResult struct {
-	// A list of Sql File Entries. Each element contains the following attributes:
+	// A list of Sql File Entries.
 	Files []GetSqlFilesFile `pulumi:"files"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Sql File IDs.
+	// (List) A list of Sql File IDs.
 	Ids []string `pulumi:"ids"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	Namespace  string  `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The ID of the workspace.
+	// (String) The ID of the workspace.
 	Workspace string `pulumi:"workspace"`
 }
 
@@ -124,7 +124,7 @@ func (o GetSqlFilesResultOutput) ToGetSqlFilesResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of Sql File Entries. Each element contains the following attributes:
+// A list of Sql File Entries.
 func (o GetSqlFilesResultOutput) Files() GetSqlFilesFileArrayOutput {
 	return o.ApplyT(func(v GetSqlFilesResult) []GetSqlFilesFile { return v.Files }).(GetSqlFilesFileArrayOutput)
 }
@@ -134,12 +134,12 @@ func (o GetSqlFilesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Sql File IDs.
+// (List) A list of Sql File IDs.
 func (o GetSqlFilesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSqlFilesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of the namespace.
+// (String) The name of the namespace.
 func (o GetSqlFilesResultOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesResult) string { return v.Namespace }).(pulumi.StringOutput)
 }
@@ -148,7 +148,7 @@ func (o GetSqlFilesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSqlFilesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the workspace.
+// (String) The ID of the workspace.
 func (o GetSqlFilesResultOutput) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesResult) string { return v.Workspace }).(pulumi.StringOutput)
 }

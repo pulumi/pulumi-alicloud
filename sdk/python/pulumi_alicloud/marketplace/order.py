@@ -32,12 +32,12 @@ class OrderArgs:
 
         :param pulumi.Input[_builtins.str] package_version: The package version of the market product.
         :param pulumi.Input[_builtins.str] pricing_cycle: The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
-        :param pulumi.Input[_builtins.str] product_code: The product_code of market place product.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components.
+        :param pulumi.Input[_builtins.str] product_code: The `product_code` of market place product.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components. Default Value: `{}`.
         :param pulumi.Input[_builtins.str] coupon_id: The coupon id of the market product.
-        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles.
+        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles. Default Value: `1`.
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`,System default to `PostPaid`.
-        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased.
+        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased. Default Value: `1`.
         """
         pulumi.set(__self__, "package_version", package_version)
         pulumi.set(__self__, "pricing_cycle", pricing_cycle)
@@ -81,7 +81,7 @@ class OrderArgs:
     @pulumi.getter(name="productCode")
     def product_code(self) -> pulumi.Input[_builtins.str]:
         """
-        The product_code of market place product.
+        The `product_code` of market place product.
         """
         return pulumi.get(self, "product_code")
 
@@ -93,7 +93,7 @@ class OrderArgs:
     @pulumi.getter
     def components(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Service providers customize additional components.
+        Service providers customize additional components. Default Value: `{}`.
         """
         return pulumi.get(self, "components")
 
@@ -117,7 +117,7 @@ class OrderArgs:
     @pulumi.getter
     def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of purchase cycles.
+        The number of purchase cycles. Default Value: `1`.
         """
         return pulumi.get(self, "duration")
 
@@ -141,7 +141,7 @@ class OrderArgs:
     @pulumi.getter
     def quantity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The quantity of the market product will be purchased.
+        The quantity of the market product will be purchased. Default Value: `1`.
         """
         return pulumi.get(self, "quantity")
 
@@ -164,14 +164,14 @@ class _OrderState:
         """
         Input properties used for looking up and filtering Order resources.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components. Default Value: `{}`.
         :param pulumi.Input[_builtins.str] coupon_id: The coupon id of the market product.
-        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles.
+        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles. Default Value: `1`.
         :param pulumi.Input[_builtins.str] package_version: The package version of the market product.
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`,System default to `PostPaid`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
-        :param pulumi.Input[_builtins.str] product_code: The product_code of market place product.
-        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased.
+        :param pulumi.Input[_builtins.str] product_code: The `product_code` of market place product.
+        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased. Default Value: `1`.
         """
         if components is not None:
             pulumi.set(__self__, "components", components)
@@ -194,7 +194,7 @@ class _OrderState:
     @pulumi.getter
     def components(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Service providers customize additional components.
+        Service providers customize additional components. Default Value: `{}`.
         """
         return pulumi.get(self, "components")
 
@@ -218,7 +218,7 @@ class _OrderState:
     @pulumi.getter
     def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of purchase cycles.
+        The number of purchase cycles. Default Value: `1`.
         """
         return pulumi.get(self, "duration")
 
@@ -266,7 +266,7 @@ class _OrderState:
     @pulumi.getter(name="productCode")
     def product_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The product_code of market place product.
+        The `product_code` of market place product.
         """
         return pulumi.get(self, "product_code")
 
@@ -278,7 +278,7 @@ class _OrderState:
     @pulumi.getter
     def quantity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The quantity of the market product will be purchased.
+        The quantity of the market product will be purchased. Default Value: `1`.
         """
         return pulumi.get(self, "quantity")
 
@@ -340,14 +340,14 @@ class Order(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components. Default Value: `{}`.
         :param pulumi.Input[_builtins.str] coupon_id: The coupon id of the market product.
-        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles.
+        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles. Default Value: `1`.
         :param pulumi.Input[_builtins.str] package_version: The package version of the market product.
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`,System default to `PostPaid`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
-        :param pulumi.Input[_builtins.str] product_code: The product_code of market place product.
-        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased.
+        :param pulumi.Input[_builtins.str] product_code: The `product_code` of market place product.
+        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased. Default Value: `1`.
         """
         ...
     @overload
@@ -462,14 +462,14 @@ class Order(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] components: Service providers customize additional components. Default Value: `{}`.
         :param pulumi.Input[_builtins.str] coupon_id: The coupon id of the market product.
-        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles.
+        :param pulumi.Input[_builtins.int] duration: The number of purchase cycles. Default Value: `1`.
         :param pulumi.Input[_builtins.str] package_version: The package version of the market product.
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`,System default to `PostPaid`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
-        :param pulumi.Input[_builtins.str] product_code: The product_code of market place product.
-        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased.
+        :param pulumi.Input[_builtins.str] product_code: The `product_code` of market place product.
+        :param pulumi.Input[_builtins.int] quantity: The quantity of the market product will be purchased. Default Value: `1`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -511,7 +511,7 @@ class Order(pulumi.CustomResource):
     @pulumi.getter
     def components(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Service providers customize additional components.
+        Service providers customize additional components. Default Value: `{}`.
         """
         return pulumi.get(self, "components")
 
@@ -527,7 +527,7 @@ class Order(pulumi.CustomResource):
     @pulumi.getter
     def duration(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of purchase cycles.
+        The number of purchase cycles. Default Value: `1`.
         """
         return pulumi.get(self, "duration")
 
@@ -559,7 +559,7 @@ class Order(pulumi.CustomResource):
     @pulumi.getter(name="productCode")
     def product_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The product_code of market place product.
+        The `product_code` of market place product.
         """
         return pulumi.get(self, "product_code")
 
@@ -567,7 +567,7 @@ class Order(pulumi.CustomResource):
     @pulumi.getter
     def quantity(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The quantity of the market product will be purchased.
+        The quantity of the market product will be purchased. Default Value: `1`.
         """
         return pulumi.get(self, "quantity")
 

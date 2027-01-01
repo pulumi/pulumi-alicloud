@@ -84,14 +84,16 @@ public final class GetMountTargetsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Filter results by a specific NetworkType.
+     * Filter results by a specific network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return Filter results by a specific NetworkType.
+     * @return Filter results by a specific network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -313,7 +315,8 @@ public final class GetMountTargetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param networkType Filter results by a specific NetworkType.
+         * @param networkType Filter results by a specific network type. Supported values:
+         * - `Vpc`: Virtual Private Cloud.
          * 
          * @return builder
          * 
@@ -324,7 +327,8 @@ public final class GetMountTargetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param networkType Filter results by a specific NetworkType.
+         * @param networkType Filter results by a specific network type. Supported values:
+         * - `Vpc`: Virtual Private Cloud.
          * 
          * @return builder
          * 

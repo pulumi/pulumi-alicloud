@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VPCRouteEntryNextHop {
     /**
-     * @return Whether the route is available.
+     * @return (Int) Whether the route is available.
      * 
      */
     private @Nullable Integer enabled;
     /**
-     * @return The region of the next instance.
+     * @return (String) The region of the next instance.
      * 
      */
     private @Nullable String nextHopRegionId;
@@ -46,14 +46,14 @@ public final class VPCRouteEntryNextHop {
 
     private VPCRouteEntryNextHop() {}
     /**
-     * @return Whether the route is available.
+     * @return (Int) Whether the route is available.
      * 
      */
     public Optional<Integer> enabled() {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return The region of the next instance.
+     * @return (String) The region of the next instance.
      * 
      */
     public Optional<String> nextHopRegionId() {

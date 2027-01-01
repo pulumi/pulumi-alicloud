@@ -122,14 +122,14 @@ public class InternetEndpoint extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The status of the Internet endpoint.
+     * (String) The status of the Internet endpoint.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Internet endpoint.
+     * @return (String) The status of the Internet endpoint.
      * 
      */
     public Output<String> status() {

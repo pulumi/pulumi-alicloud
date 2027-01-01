@@ -18,12 +18,12 @@ public final class QuotaPlanQuotaSubQuotaInfoListParameter {
      */
     private Integer elasticReservedCu;
     /**
-     * @return The value of maxCU in Reserved CUs.
+     * @return (Int) The value of maxCU in Reserved CUs.
      * 
      */
     private Integer maxCu;
     /**
-     * @return The value of minCU in Reserved CUs.
+     * @return (Int) The value of minCU in Reserved CUs.
      * 
      */
     private Integer minCu;
@@ -39,14 +39,14 @@ public final class QuotaPlanQuotaSubQuotaInfoListParameter {
         return this.elasticReservedCu;
     }
     /**
-     * @return The value of maxCU in Reserved CUs.
+     * @return (Int) The value of maxCU in Reserved CUs.
      * 
      */
     public Integer maxCu() {
         return this.maxCu;
     }
     /**
-     * @return The value of minCU in Reserved CUs.
+     * @return (Int) The value of minCU in Reserved CUs.
      * 
      */
     public Integer minCu() {

@@ -77,14 +77,18 @@ public final class GetResourceGroupsPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+     * The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+     * 
+     * &gt; **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+     * @return The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+     * 
+     * &gt; **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
      * 
      */
     public Optional<String> status() {
@@ -174,7 +178,9 @@ public final class GetResourceGroupsPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param status The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+         * @param status The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+         * 
+         * &gt; **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
          * 
          * @return builder
          * 

@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmResult> Ssekms;
         /// <summary>
-        /// The container that holds the SSE-OSS encryption method.
+        /// (String) The container that holds the SSE-OSS encryption method.
         /// </summary>
         public readonly string Sseoss;
 

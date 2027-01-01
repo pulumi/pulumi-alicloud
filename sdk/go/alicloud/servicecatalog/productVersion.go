@@ -82,7 +82,7 @@ type ProductVersion struct {
 
 	// Whether the version is activated
 	Active pulumi.BoolPtrOutput `pulumi:"active"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Version description
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -92,7 +92,9 @@ type ProductVersion struct {
 	ProductId pulumi.StringOutput `pulumi:"productId"`
 	// The name of the resource
 	ProductVersionName pulumi.StringOutput `pulumi:"productVersionName"`
-	// Template Type
+	// The template type. Supported values:
+	// - `RosTerraformTemplate`: Terraform template supported by ROS.
+	// - `RosStandardTemplate`: Standard ROS template.
 	TemplateType pulumi.StringOutput `pulumi:"templateType"`
 	// Template URL
 	TemplateUrl pulumi.StringOutput `pulumi:"templateUrl"`
@@ -142,7 +144,7 @@ func GetProductVersion(ctx *pulumi.Context,
 type productVersionState struct {
 	// Whether the version is activated
 	Active *bool `pulumi:"active"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Version description
 	Description *string `pulumi:"description"`
@@ -152,7 +154,9 @@ type productVersionState struct {
 	ProductId *string `pulumi:"productId"`
 	// The name of the resource
 	ProductVersionName *string `pulumi:"productVersionName"`
-	// Template Type
+	// The template type. Supported values:
+	// - `RosTerraformTemplate`: Terraform template supported by ROS.
+	// - `RosStandardTemplate`: Standard ROS template.
 	TemplateType *string `pulumi:"templateType"`
 	// Template URL
 	TemplateUrl *string `pulumi:"templateUrl"`
@@ -161,7 +165,7 @@ type productVersionState struct {
 type ProductVersionState struct {
 	// Whether the version is activated
 	Active pulumi.BoolPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Version description
 	Description pulumi.StringPtrInput
@@ -171,7 +175,9 @@ type ProductVersionState struct {
 	ProductId pulumi.StringPtrInput
 	// The name of the resource
 	ProductVersionName pulumi.StringPtrInput
-	// Template Type
+	// The template type. Supported values:
+	// - `RosTerraformTemplate`: Terraform template supported by ROS.
+	// - `RosStandardTemplate`: Standard ROS template.
 	TemplateType pulumi.StringPtrInput
 	// Template URL
 	TemplateUrl pulumi.StringPtrInput
@@ -198,7 +204,9 @@ type productVersionArgs struct {
 	ProductId string `pulumi:"productId"`
 	// The name of the resource
 	ProductVersionName string `pulumi:"productVersionName"`
-	// Template Type
+	// The template type. Supported values:
+	// - `RosTerraformTemplate`: Terraform template supported by ROS.
+	// - `RosStandardTemplate`: Standard ROS template.
 	TemplateType string `pulumi:"templateType"`
 	// Template URL
 	TemplateUrl string `pulumi:"templateUrl"`
@@ -216,7 +224,9 @@ type ProductVersionArgs struct {
 	ProductId pulumi.StringInput
 	// The name of the resource
 	ProductVersionName pulumi.StringInput
-	// Template Type
+	// The template type. Supported values:
+	// - `RosTerraformTemplate`: Terraform template supported by ROS.
+	// - `RosStandardTemplate`: Standard ROS template.
 	TemplateType pulumi.StringInput
 	// Template URL
 	TemplateUrl pulumi.StringInput
@@ -314,7 +324,7 @@ func (o ProductVersionOutput) Active() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ProductVersion) pulumi.BoolPtrOutput { return v.Active }).(pulumi.BoolPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ProductVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductVersion) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -339,7 +349,9 @@ func (o ProductVersionOutput) ProductVersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductVersion) pulumi.StringOutput { return v.ProductVersionName }).(pulumi.StringOutput)
 }
 
-// Template Type
+// The template type. Supported values:
+// - `RosTerraformTemplate`: Terraform template supported by ROS.
+// - `RosStandardTemplate`: Standard ROS template.
 func (o ProductVersionOutput) TemplateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductVersion) pulumi.StringOutput { return v.TemplateType }).(pulumi.StringOutput)
 }

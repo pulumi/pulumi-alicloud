@@ -119,20 +119,20 @@ type GetRouterVpcAssociationsArgs struct {
 
 // A collection of values returned by getRouterVpcAssociations.
 type GetRouterVpcAssociationsResult struct {
-	// The ID of the association between the Express Connect Router and the VPC.
+	// (String) The ID of the association between the Express Connect Router and the VPC.
 	AssociationId       *string `pulumi:"associationId"`
 	AssociationRegionId *string `pulumi:"associationRegionId"`
-	// A list of Vpc Associations. Each element contains the following attributes:
+	// A list of Vpc Associations.
 	Associations []GetRouterVpcAssociationsAssociation `pulumi:"associations"`
-	// The ID of the Express Connect Router instance.
+	// (String) The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the association.
+	// (String) The status of the association.
 	Status *string `pulumi:"status"`
-	// The ID of the VPC instance.
+	// (String) The ID of the VPC instance.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -178,7 +178,7 @@ func (o GetRouterVpcAssociationsResultOutput) ToGetRouterVpcAssociationsResultOu
 	return o
 }
 
-// The ID of the association between the Express Connect Router and the VPC.
+// (String) The ID of the association between the Express Connect Router and the VPC.
 func (o GetRouterVpcAssociationsResultOutput) AssociationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) *string { return v.AssociationId }).(pulumi.StringPtrOutput)
 }
@@ -187,12 +187,12 @@ func (o GetRouterVpcAssociationsResultOutput) AssociationRegionId() pulumi.Strin
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) *string { return v.AssociationRegionId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpc Associations. Each element contains the following attributes:
+// A list of Vpc Associations.
 func (o GetRouterVpcAssociationsResultOutput) Associations() GetRouterVpcAssociationsAssociationArrayOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) []GetRouterVpcAssociationsAssociation { return v.Associations }).(GetRouterVpcAssociationsAssociationArrayOutput)
 }
 
-// The ID of the Express Connect Router instance.
+// (String) The ID of the Express Connect Router instance.
 func (o GetRouterVpcAssociationsResultOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) string { return v.EcrId }).(pulumi.StringOutput)
 }
@@ -210,12 +210,12 @@ func (o GetRouterVpcAssociationsResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the association.
+// (String) The status of the association.
 func (o GetRouterVpcAssociationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC instance.
+// (String) The ID of the VPC instance.
 func (o GetRouterVpcAssociationsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

@@ -77,6 +77,9 @@ class GetTopicsResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) ID of the ONS Instance that owns the topic.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
@@ -88,7 +91,7 @@ class GetTopicsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of topic names.
+        (List) A list of topic names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +104,7 @@ class GetTopicsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the Ons instance.
+        (Map) A map of tags assigned to the Ons instance.
         """
         return pulumi.get(self, "tags")
 
@@ -109,7 +112,7 @@ class GetTopicsResult:
     @pulumi.getter
     def topics(self) -> Sequence['outputs.GetTopicsTopicResult']:
         """
-        A list of topics. Each element contains the following attributes:
+        A list of topics.
         """
         return pulumi.get(self, "topics")
 
@@ -141,7 +144,7 @@ def get_topics(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.53.0+
+    > **NOTE:** Available since v1.53.0.
 
     ## Example Usage
 
@@ -171,6 +174,7 @@ def get_topics(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
+    :param _builtins.bool enable_details: Default to `false`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list of topic IDs to filter results.
     :param _builtins.str instance_id: ID of the ONS Instance that owns the topics.
     :param _builtins.str name_regex: A regex string to filter results by the topic name.
@@ -207,7 +211,7 @@ def get_topics_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = N
     """
     This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.53.0+
+    > **NOTE:** Available since v1.53.0.
 
     ## Example Usage
 
@@ -237,6 +241,7 @@ def get_topics_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = N
     ```
 
 
+    :param _builtins.bool enable_details: Default to `false`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list of topic IDs to filter results.
     :param _builtins.str instance_id: ID of the ONS Instance that owns the topics.
     :param _builtins.str name_regex: A regex string to filter results by the topic name.

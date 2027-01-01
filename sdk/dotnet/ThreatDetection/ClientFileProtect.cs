@@ -49,6 +49,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     ///         AlertLevel = 0,
     ///         SwitchId = "FILE_PROTECT_RULE_SWITCH_TYPE_1693474122929",
     ///         RuleName = "rule_example",
+    ///         Platform = "linux",
     ///     });
     /// 
     /// });
@@ -68,7 +69,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class ClientFileProtect : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// 0 no alert 1 info 2 suspicious 3 critical.
+        /// The alert notification level. Supported values:
         /// </summary>
         [Output("alertLevel")]
         public Output<int?> AlertLevel { get; private set; } = null!;
@@ -86,13 +87,19 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<ImmutableArray<string>> FilePaths { get; private set; } = null!;
 
         /// <summary>
+        /// The type of the operating system. Valid values: `Windows`, `Linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        /// </summary>
+        [Output("platform")]
+        public Output<string> Platform { get; private set; } = null!;
+
+        /// <summary>
         /// process path.
         /// </summary>
         [Output("procPaths")]
         public Output<ImmutableArray<string>> ProcPaths { get; private set; } = null!;
 
         /// <summary>
-        /// rule action, pass or alert.
+        /// rule action, pass or alert. Valid values: `Pass`, `Alert`.
         /// </summary>
         [Output("ruleAction")]
         public Output<string> RuleAction { get; private set; } = null!;
@@ -104,7 +111,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string> RuleName { get; private set; } = null!;
 
         /// <summary>
-        /// rule status 0 is disable 1 is enable.
+        /// The rule status. Supported values:
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -162,7 +169,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class ClientFileProtectArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// 0 no alert 1 info 2 suspicious 3 critical.
+        /// The alert notification level. Supported values:
         /// </summary>
         [Input("alertLevel")]
         public Input<int>? AlertLevel { get; set; }
@@ -191,6 +198,12 @@ namespace Pulumi.AliCloud.ThreatDetection
             set => _filePaths = value;
         }
 
+        /// <summary>
+        /// The type of the operating system. Valid values: `Windows`, `Linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        /// </summary>
+        [Input("platform")]
+        public Input<string>? Platform { get; set; }
+
         [Input("procPaths", required: true)]
         private InputList<string>? _procPaths;
 
@@ -204,7 +217,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// rule action, pass or alert.
+        /// rule action, pass or alert. Valid values: `Pass`, `Alert`.
         /// </summary>
         [Input("ruleAction", required: true)]
         public Input<string> RuleAction { get; set; } = null!;
@@ -216,7 +229,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string> RuleName { get; set; } = null!;
 
         /// <summary>
-        /// rule status 0 is disable 1 is enable.
+        /// The rule status. Supported values:
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }
@@ -236,7 +249,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class ClientFileProtectState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// 0 no alert 1 info 2 suspicious 3 critical.
+        /// The alert notification level. Supported values:
         /// </summary>
         [Input("alertLevel")]
         public Input<int>? AlertLevel { get; set; }
@@ -265,6 +278,12 @@ namespace Pulumi.AliCloud.ThreatDetection
             set => _filePaths = value;
         }
 
+        /// <summary>
+        /// The type of the operating system. Valid values: `Windows`, `Linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        /// </summary>
+        [Input("platform")]
+        public Input<string>? Platform { get; set; }
+
         [Input("procPaths")]
         private InputList<string>? _procPaths;
 
@@ -278,7 +297,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// rule action, pass or alert.
+        /// rule action, pass or alert. Valid values: `Pass`, `Alert`.
         /// </summary>
         [Input("ruleAction")]
         public Input<string>? RuleAction { get; set; }
@@ -290,7 +309,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
-        /// rule status 0 is disable 1 is enable.
+        /// The rule status. Supported values:
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

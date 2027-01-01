@@ -118,13 +118,13 @@ type BgpGroup struct {
 	LocalAsn pulumi.IntOutput `pulumi:"localAsn"`
 	// The ASN of the gateway device in the data center.
 	PeerAsn pulumi.IntOutput `pulumi:"peerAsn"`
-	// The Region ID of the BGP group.
+	// (String) The Region ID of the BGP group.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The maximum number of routes supported by a BGP peer. Default value: 110.
+	// The maximum number of routes supported by a BGP peer. Default value: `110`.
 	RouteLimit pulumi.IntOutput `pulumi:"routeLimit"`
 	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId pulumi.StringOutput `pulumi:"routerId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -184,13 +184,13 @@ type bgpGroupState struct {
 	LocalAsn *int `pulumi:"localAsn"`
 	// The ASN of the gateway device in the data center.
 	PeerAsn *int `pulumi:"peerAsn"`
-	// The Region ID of the BGP group.
+	// (String) The Region ID of the BGP group.
 	RegionId *string `pulumi:"regionId"`
-	// The maximum number of routes supported by a BGP peer. Default value: 110.
+	// The maximum number of routes supported by a BGP peer. Default value: `110`.
 	RouteLimit *int `pulumi:"routeLimit"`
 	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId *string `pulumi:"routerId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -215,13 +215,13 @@ type BgpGroupState struct {
 	LocalAsn pulumi.IntPtrInput
 	// The ASN of the gateway device in the data center.
 	PeerAsn pulumi.IntPtrInput
-	// The Region ID of the BGP group.
+	// (String) The Region ID of the BGP group.
 	RegionId pulumi.StringPtrInput
-	// The maximum number of routes supported by a BGP peer. Default value: 110.
+	// The maximum number of routes supported by a BGP peer. Default value: `110`.
 	RouteLimit pulumi.IntPtrInput
 	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -256,7 +256,7 @@ type bgpGroupArgs struct {
 	LocalAsn *int `pulumi:"localAsn"`
 	// The ASN of the gateway device in the data center.
 	PeerAsn int `pulumi:"peerAsn"`
-	// The maximum number of routes supported by a BGP peer. Default value: 110.
+	// The maximum number of routes supported by a BGP peer. Default value: `110`.
 	RouteLimit *int `pulumi:"routeLimit"`
 	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId string `pulumi:"routerId"`
@@ -284,7 +284,7 @@ type BgpGroupArgs struct {
 	LocalAsn pulumi.IntPtrInput
 	// The ASN of the gateway device in the data center.
 	PeerAsn pulumi.IntInput
-	// The maximum number of routes supported by a BGP peer. Default value: 110.
+	// The maximum number of routes supported by a BGP peer. Default value: `110`.
 	RouteLimit pulumi.IntPtrInput
 	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId pulumi.StringInput
@@ -421,12 +421,12 @@ func (o BgpGroupOutput) PeerAsn() pulumi.IntOutput {
 	return o.ApplyT(func(v *BgpGroup) pulumi.IntOutput { return v.PeerAsn }).(pulumi.IntOutput)
 }
 
-// The Region ID of the BGP group.
+// (String) The Region ID of the BGP group.
 func (o BgpGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The maximum number of routes supported by a BGP peer. Default value: 110.
+// The maximum number of routes supported by a BGP peer. Default value: `110`.
 func (o BgpGroupOutput) RouteLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v *BgpGroup) pulumi.IntOutput { return v.RouteLimit }).(pulumi.IntOutput)
 }
@@ -436,7 +436,7 @@ func (o BgpGroupOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpGroup) pulumi.StringOutput { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o BgpGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

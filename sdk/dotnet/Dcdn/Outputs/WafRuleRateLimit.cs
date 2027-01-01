@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly string? SubKey;
         /// <summary>
-        /// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+        /// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
         /// </summary>
         public readonly string? Target;
         /// <summary>
-        /// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+        /// The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
         /// </summary>
         public readonly int? Threshold;
         /// <summary>
-        /// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        /// The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         /// </summary>
         public readonly int? Ttl;
 

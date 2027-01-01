@@ -129,70 +129,70 @@ public class ComputingGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.computingGroupDescription);
     }
     /**
-     * A list of computing group endpoint names.
+     * (List) A list of computing group endpoint names.
      * 
      */
     @Export(name="computingGroupEndpointNames", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> computingGroupEndpointNames;
 
     /**
-     * @return A list of computing group endpoint names.
+     * @return (List) A list of computing group endpoint names.
      * 
      */
     public Output<List<String>> computingGroupEndpointNames() {
         return this.computingGroupEndpointNames;
     }
     /**
-     * List of computing group endpoints.
+     * (List) List of computing group endpoints.
      * 
      */
     @Export(name="computingGroupEndpoints", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> computingGroupEndpoints;
 
     /**
-     * @return List of computing group endpoints.
+     * @return (List) List of computing group endpoints.
      * 
      */
     public Output<List<String>> computingGroupEndpoints() {
         return this.computingGroupEndpoints;
     }
     /**
-     * A resource property field representing the primary resource ID.
+     * (String) A resource property field representing the primary resource ID.
      * 
      */
     @Export(name="computingGroupId", refs={String.class}, tree="[0]")
     private Output<String> computingGroupId;
 
     /**
-     * @return A resource property field representing the primary resource ID.
+     * @return (String) A resource property field representing the primary resource ID.
      * 
      */
     public Output<String> computingGroupId() {
         return this.computingGroupId;
     }
     /**
-     * List of public endpoints for the computing group.
+     * (List) List of public endpoints for the computing group.
      * 
      */
     @Export(name="computingGroupPublicEndpoints", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> computingGroupPublicEndpoints;
 
     /**
-     * @return List of public endpoints for the computing group.
+     * @return (List) List of public endpoints for the computing group.
      * 
      */
     public Output<List<String>> computingGroupPublicEndpoints() {
         return this.computingGroupPublicEndpoints;
     }
     /**
-     * Computing group status.
+     * (String) Computing group status.
      * 
      */
     @Export(name="computingGroupStatus", refs={String.class}, tree="[0]")
     private Output<String> computingGroupStatus;
 
     /**
-     * @return Computing group status.
+     * @return (String) Computing group status.
      * 
      */
     public Output<String> computingGroupStatus() {

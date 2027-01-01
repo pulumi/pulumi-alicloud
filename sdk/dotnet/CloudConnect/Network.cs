@@ -32,12 +32,15 @@ namespace Pulumi.AliCloud.CloudConnect
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new AliCloud.CloudConnect.Network("default", new()
+    ///     var @default = AliCloud.ResourceManager.GetResourceGroups.Invoke();
+    /// 
+    ///     var defaultNetwork = new AliCloud.CloudConnect.Network("default", new()
     ///     {
     ///         Name = name,
     ///         Description = name,
     ///         CidrBlock = "192.168.0.0/24",
     ///         IsDefault = true,
+    ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[0])),
     ///     });
     /// 
     /// });
@@ -57,7 +60,7 @@ namespace Pulumi.AliCloud.CloudConnect
     public partial class Network : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The CidrBlock of the CCN instance. Defaults to null.
+        /// The CidrBlock of the CCN instance. Defaults to `Null`.
         /// </summary>
         [Output("cidrBlock")]
         public Output<string?> CidrBlock { get; private set; } = null!;
@@ -69,7 +72,7 @@ namespace Pulumi.AliCloud.CloudConnect
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        /// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         /// </summary>
         [Output("isDefault")]
         public Output<bool> IsDefault { get; private set; } = null!;
@@ -79,6 +82,12 @@ namespace Pulumi.AliCloud.CloudConnect
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+        /// </summary>
+        [Output("resourceGroupId")]
+        public Output<string> ResourceGroupId { get; private set; } = null!;
 
 
         /// <summary>
@@ -127,7 +136,7 @@ namespace Pulumi.AliCloud.CloudConnect
     public sealed class NetworkArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The CidrBlock of the CCN instance. Defaults to null.
+        /// The CidrBlock of the CCN instance. Defaults to `Null`.
         /// </summary>
         [Input("cidrBlock")]
         public Input<string>? CidrBlock { get; set; }
@@ -139,7 +148,7 @@ namespace Pulumi.AliCloud.CloudConnect
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        /// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         /// </summary>
         [Input("isDefault", required: true)]
         public Input<bool> IsDefault { get; set; } = null!;
@@ -150,6 +159,12 @@ namespace Pulumi.AliCloud.CloudConnect
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
+
         public NetworkArgs()
         {
         }
@@ -159,7 +174,7 @@ namespace Pulumi.AliCloud.CloudConnect
     public sealed class NetworkState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The CidrBlock of the CCN instance. Defaults to null.
+        /// The CidrBlock of the CCN instance. Defaults to `Null`.
         /// </summary>
         [Input("cidrBlock")]
         public Input<string>? CidrBlock { get; set; }
@@ -171,7 +186,7 @@ namespace Pulumi.AliCloud.CloudConnect
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        /// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         /// </summary>
         [Input("isDefault")]
         public Input<bool>? IsDefault { get; set; }
@@ -181,6 +196,12 @@ namespace Pulumi.AliCloud.CloudConnect
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
 
         public NetworkState()
         {

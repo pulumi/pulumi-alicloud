@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.SchedulerX.Outputs
     public sealed class GetNamespacesNamespaceResult
     {
         /// <summary>
-        /// The description of the resource.
+        /// (String) The description of the resource.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Namespace.
+        /// (String) The ID of the Namespace.
         /// </summary>
         public readonly string NamespaceId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string NamespaceName;
 

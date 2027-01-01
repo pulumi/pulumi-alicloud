@@ -18,31 +18,31 @@ namespace Pulumi.AliCloud.Dfs.Outputs
         /// </summary>
         public readonly string AccessGroupId;
         /// <summary>
-        /// The ID of the Access Rule.
+        /// (String) The ID of the Access Rule.
         /// </summary>
         public readonly string AccessRuleId;
         /// <summary>
-        /// The created time of the Access Rule.
+        /// (String) The created time of the Access Rule.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the Access Rule.
+        /// (String) The description of the Access Rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The resource ID of Access Rule.
+        /// (String) The resource ID of Access Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The NetworkSegment of the Access Rule.
+        /// (String) The NetworkSegment of the Access Rule.
         /// </summary>
         public readonly string NetworkSegment;
         /// <summary>
-        /// The priority of the Access Rule.
+        /// (Int) The priority of the Access Rule.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+        /// (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
         /// </summary>
         public readonly string RwAccessType;
 

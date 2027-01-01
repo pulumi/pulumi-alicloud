@@ -103,7 +103,15 @@ type HttpApi struct {
 	EnableAuth pulumi.BoolPtrOutput `pulumi:"enableAuth"`
 	// Perform an exact search by name.
 	HttpApiName pulumi.StringOutput `pulumi:"httpApiName"`
-	// AI model category
+	// The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+	// - `Text`: Text generation.
+	// - `Image`: Image generation.
+	// - `Audio`: Audio processing.
+	// - `Video`: Video generation.
+	// - `MultiModal`: Multimodal.
+	// - `Embedding`: Vector embedding.
+	// - `Rerank`: Reranking.
+	// - `Others`: Others.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ModelCategory pulumi.StringPtrOutput `pulumi:"modelCategory"`
@@ -179,7 +187,15 @@ type httpApiState struct {
 	EnableAuth *bool `pulumi:"enableAuth"`
 	// Perform an exact search by name.
 	HttpApiName *string `pulumi:"httpApiName"`
-	// AI model category
+	// The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+	// - `Text`: Text generation.
+	// - `Image`: Image generation.
+	// - `Audio`: Audio processing.
+	// - `Video`: Video generation.
+	// - `MultiModal`: Multimodal.
+	// - `Embedding`: Vector embedding.
+	// - `Rerank`: Reranking.
+	// - `Others`: Others.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ModelCategory *string `pulumi:"modelCategory"`
@@ -217,7 +233,15 @@ type HttpApiState struct {
 	EnableAuth pulumi.BoolPtrInput
 	// Perform an exact search by name.
 	HttpApiName pulumi.StringPtrInput
-	// AI model category
+	// The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+	// - `Text`: Text generation.
+	// - `Image`: Image generation.
+	// - `Audio`: Audio processing.
+	// - `Video`: Video generation.
+	// - `MultiModal`: Multimodal.
+	// - `Embedding`: Vector embedding.
+	// - `Rerank`: Reranking.
+	// - `Others`: Others.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ModelCategory pulumi.StringPtrInput
@@ -265,7 +289,15 @@ type httpApiArgs struct {
 	EnableAuth *bool `pulumi:"enableAuth"`
 	// Perform an exact search by name.
 	HttpApiName string `pulumi:"httpApiName"`
-	// AI model category
+	// The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+	// - `Text`: Text generation.
+	// - `Image`: Image generation.
+	// - `Audio`: Audio processing.
+	// - `Video`: Video generation.
+	// - `MultiModal`: Multimodal.
+	// - `Embedding`: Vector embedding.
+	// - `Rerank`: Reranking.
+	// - `Others`: Others.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ModelCategory *string `pulumi:"modelCategory"`
@@ -304,7 +336,15 @@ type HttpApiArgs struct {
 	EnableAuth pulumi.BoolPtrInput
 	// Perform an exact search by name.
 	HttpApiName pulumi.StringInput
-	// AI model category
+	// The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+	// - `Text`: Text generation.
+	// - `Image`: Image generation.
+	// - `Audio`: Audio processing.
+	// - `Video`: Video generation.
+	// - `MultiModal`: Multimodal.
+	// - `Embedding`: Vector embedding.
+	// - `Rerank`: Reranking.
+	// - `Others`: Others.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ModelCategory pulumi.StringPtrInput
@@ -446,7 +486,15 @@ func (o HttpApiOutput) HttpApiName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HttpApi) pulumi.StringOutput { return v.HttpApiName }).(pulumi.StringOutput)
 }
 
-// AI model category
+// The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+// - `Text`: Text generation.
+// - `Image`: Image generation.
+// - `Audio`: Audio processing.
+// - `Video`: Video generation.
+// - `MultiModal`: Multimodal.
+// - `Embedding`: Vector embedding.
+// - `Rerank`: Reranking.
+// - `Others`: Others.
 //
 // > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 func (o HttpApiOutput) ModelCategory() pulumi.StringPtrOutput {

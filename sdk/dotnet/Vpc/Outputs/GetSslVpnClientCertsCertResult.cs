@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetSslVpnClientCertsCertResult
     {
         /// <summary>
-        /// The time of creation.
+        /// (String) The time of creation.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The expiration time of the client certificate.
+        /// (Int) The expiration time of the client certificate.
         /// </summary>
         public readonly int EndTime;
         /// <summary>
-        /// ID of the SSL-VPN client certificate.
+        /// (String) ID of the SSL-VPN client certificate.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the SSL-VPN client certificate.
+        /// (String) The name of the SSL-VPN client certificate.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string SslVpnServerId;
         /// <summary>
-        /// The status of the client certificate. valid value:expiring-soon, normal, expired.
+        /// (String) The status of the client certificate. valid values: `expiring-soon`, `Normal` and `Expired`.
         /// </summary>
         public readonly string Status;
 

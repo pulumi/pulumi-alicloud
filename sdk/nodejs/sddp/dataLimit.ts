@@ -161,7 +161,9 @@ export class DataLimit extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+     * The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+     *
+     * > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
      */
     declare public readonly logStoreDay: pulumi.Output<number | undefined>;
     /**
@@ -250,7 +252,9 @@ export interface DataLimitState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+     * The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+     *
+     * > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
      */
     logStoreDay?: pulumi.Input<number | undefined>;
     /**
@@ -296,7 +300,9 @@ export interface DataLimitArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+     * The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+     *
+     * > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
      */
     logStoreDay?: pulumi.Input<number | undefined>;
     /**

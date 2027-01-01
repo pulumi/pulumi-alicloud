@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -58,11 +58,11 @@ export interface GetInstancesArgs {
      */
     outputFile?: string;
     /**
-     * The paymen type of the resource. Valid values: `Subscription`.
+     * The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
      */
     paymentType?: string;
     /**
-     * The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+     * The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
      */
     status?: string;
 }
@@ -76,17 +76,29 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * A list of Simple Application Server Instances.
+     */
     readonly instances: outputs.simpleapplicationserver.GetInstancesInstance[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Instance names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The billing method of the simple application server.
+     */
     readonly paymentType?: string;
+    /**
+     * (String) The status of the resource.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -135,11 +147,11 @@ export interface GetInstancesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The paymen type of the resource. Valid values: `Subscription`.
+     * The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+     * The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
      */
     status?: pulumi.Input<string | undefined>;
 }

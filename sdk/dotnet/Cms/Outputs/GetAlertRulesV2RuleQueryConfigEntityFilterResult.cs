@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleQueryConfigEntityFilterResult
     {
         /// <summary>
-        /// The entity filter field name.
+        /// (String) The entity filter field name.
         /// </summary>
         public readonly string Field;
         /// <summary>
-        /// Label filter operator.
+        /// (String, Available since 待发布) Label comparison operator.
         /// </summary>
         public readonly string Operator;
         /// <summary>
-        /// Label value.
+        /// (String, Available since 待发布) Label value.
         /// </summary>
         public readonly string Value;
 

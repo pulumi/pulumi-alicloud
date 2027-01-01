@@ -135,11 +135,11 @@ export interface GetInstanceTypesArgs {
      */
     instanceType?: string;
     /**
-     * Filter the results based on their family name. For example: 'ecs.n4'.
+     * Filter the results based on their family name. For example: `ecs.n4`.
      */
     instanceTypeFamily?: string;
     /**
-     * If true, outdated instance types are included in the results. Default to false.
+     * If true, outdated instance types are included in the results. Default to `false`.
      */
     isOutdated?: boolean;
     /**
@@ -152,11 +152,15 @@ export interface GetInstanceTypesArgs {
      */
     memorySize?: number;
     /**
-     * The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+     * The minimum number of IPv6 addresses per ENI.
+     *
+     * > **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
      */
     minimumEniIpv6AddressQuantity?: number;
     /**
-     * The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+     * The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+     *
+     * > **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
      */
     minimumEniPrivateIpAddressQuantity?: number;
     /**
@@ -177,7 +181,8 @@ export interface GetInstanceTypesArgs {
     spotStrategy?: string;
     /**
      * Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-     * **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+     *
+     * > **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
      */
     systemDiskCategory?: string;
 }
@@ -188,11 +193,11 @@ export interface GetInstanceTypesArgs {
 export interface GetInstanceTypesResult {
     readonly availabilityZone?: string;
     /**
-     * Number of CPU cores.
+     * (Int) Number of CPU cores.
      */
     readonly cpuCoreCount?: number;
     /**
-     * (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `eniQuantity`.
+     * (Int) The maximum number of ENIs per instance. It sames as `eniQuantity`.
      */
     readonly eniAmount?: number;
     readonly gpuAmount?: number;
@@ -202,7 +207,7 @@ export interface GetInstanceTypesResult {
      */
     readonly id: string;
     /**
-     * A list of instance type IDs.
+     * (List) A list of instance type IDs.
      */
     readonly ids: string[];
     readonly imageId?: string;
@@ -210,13 +215,13 @@ export interface GetInstanceTypesResult {
     readonly instanceType?: string;
     readonly instanceTypeFamily?: string;
     /**
-     * A list of image types. Each element contains the following attributes:
+     * A list of image types.
      */
     readonly instanceTypes: outputs.ecs.GetInstanceTypesInstanceType[];
     readonly isOutdated?: boolean;
     readonly kubernetesNodeRole?: string;
     /**
-     * Size of memory, measured in GB.
+     * (Float) Size of memory, measured in GB.
      */
     readonly memorySize?: number;
     readonly minimumEniIpv6AddressQuantity?: number;
@@ -356,11 +361,11 @@ export interface GetInstanceTypesOutputArgs {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * Filter the results based on their family name. For example: 'ecs.n4'.
+     * Filter the results based on their family name. For example: `ecs.n4`.
      */
     instanceTypeFamily?: pulumi.Input<string | undefined>;
     /**
-     * If true, outdated instance types are included in the results. Default to false.
+     * If true, outdated instance types are included in the results. Default to `false`.
      */
     isOutdated?: pulumi.Input<boolean | undefined>;
     /**
@@ -373,11 +378,15 @@ export interface GetInstanceTypesOutputArgs {
      */
     memorySize?: pulumi.Input<number | undefined>;
     /**
-     * The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+     * The minimum number of IPv6 addresses per ENI.
+     *
+     * > **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
      */
     minimumEniIpv6AddressQuantity?: pulumi.Input<number | undefined>;
     /**
-     * The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+     * The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+     *
+     * > **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
      */
     minimumEniPrivateIpAddressQuantity?: pulumi.Input<number | undefined>;
     /**
@@ -398,7 +407,8 @@ export interface GetInstanceTypesOutputArgs {
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
      * Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-     * **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+     *
+     * > **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
      */
     systemDiskCategory?: pulumi.Input<string | undefined>;
 }

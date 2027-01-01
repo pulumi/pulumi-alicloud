@@ -52,7 +52,7 @@ export interface GetAuditPoliciesArgs {
  */
 export interface GetAuditPoliciesResult {
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      */
     readonly dbInstanceId: string;
     /**
@@ -61,7 +61,7 @@ export interface GetAuditPoliciesResult {
     readonly id: string;
     readonly outputFile?: string;
     /**
-     * A list of Mongodb Audit Policies. Each element contains the following attributes:
+     * A list of Mongodb Audit Policies.
      */
     readonly policies: outputs.mongodb.GetAuditPoliciesPolicy[];
 }

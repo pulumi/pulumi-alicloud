@@ -47,7 +47,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] https_policy: Https policy.
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
         :param pulumi.Input[_builtins.str] instance_spec: Instance spec.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] delete_vpc_ip_block: Indicates whether to delete the IP block that the VPC can access, conflict with `to_connect_vpc_ip_block`.
         :param pulumi.Input[_builtins.int] duration: The time of the instance package. Valid values:
                - PricingCycle is **Month**, indicating monthly payment. The value range is **1** to **9**.
@@ -148,7 +148,7 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -385,8 +385,8 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.str] connect_cidr_blocks: (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] connect_cidr_blocks: (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] delete_vpc_ip_block: Indicates whether to delete the IP block that the VPC can access, conflict with `to_connect_vpc_ip_block`.
         :param pulumi.Input[_builtins.int] duration: The time of the instance package. Valid values:
                - PricingCycle is **Month**, indicating monthly payment. The value range is **1** to **9**.
@@ -405,11 +405,11 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] instance_spec: Instance spec.
         :param pulumi.Input[_builtins.str] instance_type: The type of the instance. Valid values are:
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Specifies whether IPv6 ingress capability is enabled.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
         :param pulumi.Input[_builtins.bool] skip_wait_switch: Specifies whether to skip the WAIT_SWITCH status of instance when modifying instance spec. Works only when instance spec change.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.bool] support_ipv6: Does ipv6 support.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.bool] support_ipv6: (Bool) Does ipv6 support.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceToConnectVpcIpBlockArgs']]] to_connect_vpc_ip_blocks: A list of additional IP block that the VPC integration instance can access, conflict with `delete_vpc_ip_block`. See `to_connect_vpc_ip_block` below.
         :param pulumi.Input[_builtins.str] user_vpc_id: User's VpcID.
         :param pulumi.Input[_builtins.bool] vpc_slb_intranet_enable: Whether the slb of the Vpc supports.
@@ -469,7 +469,7 @@ class _InstanceState:
     @pulumi.getter(name="connectCidrBlocks")
     def connect_cidr_blocks(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+        (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
         """
         return pulumi.get(self, "connect_cidr_blocks")
 
@@ -481,7 +481,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -643,7 +643,7 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -679,7 +679,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -691,7 +691,7 @@ class _InstanceState:
     @pulumi.getter(name="supportIpv6")
     def support_ipv6(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Does ipv6 support.
+        (Bool) Does ipv6 support.
         """
         return pulumi.get(self, "support_ipv6")
 
@@ -894,7 +894,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_spec: Instance spec.
         :param pulumi.Input[_builtins.str] instance_type: The type of the instance. Valid values are:
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Specifies whether IPv6 ingress capability is enabled.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
         :param pulumi.Input[_builtins.bool] skip_wait_switch: Specifies whether to skip the WAIT_SWITCH status of instance when modifying instance spec. Works only when instance spec change.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceToConnectVpcIpBlockArgs', 'InstanceToConnectVpcIpBlockArgsDict', 'outputs.InstanceToConnectVpcIpBlock']]]] to_connect_vpc_ip_blocks: A list of additional IP block that the VPC integration instance can access, conflict with `delete_vpc_ip_block`. See `to_connect_vpc_ip_block` below.
@@ -1113,8 +1113,8 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connect_cidr_blocks: (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] connect_cidr_blocks: (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] delete_vpc_ip_block: Indicates whether to delete the IP block that the VPC can access, conflict with `to_connect_vpc_ip_block`.
         :param pulumi.Input[_builtins.int] duration: The time of the instance package. Valid values:
                - PricingCycle is **Month**, indicating monthly payment. The value range is **1** to **9**.
@@ -1133,11 +1133,11 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_spec: Instance spec.
         :param pulumi.Input[_builtins.str] instance_type: The type of the instance. Valid values are:
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Specifies whether IPv6 ingress capability is enabled.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
         :param pulumi.Input[_builtins.bool] skip_wait_switch: Specifies whether to skip the WAIT_SWITCH status of instance when modifying instance spec. Works only when instance spec change.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.bool] support_ipv6: Does ipv6 support.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.bool] support_ipv6: (Bool) Does ipv6 support.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceToConnectVpcIpBlockArgs', 'InstanceToConnectVpcIpBlockArgsDict', 'outputs.InstanceToConnectVpcIpBlock']]]] to_connect_vpc_ip_blocks: A list of additional IP block that the VPC integration instance can access, conflict with `delete_vpc_ip_block`. See `to_connect_vpc_ip_block` below.
         :param pulumi.Input[_builtins.str] user_vpc_id: User's VpcID.
         :param pulumi.Input[_builtins.bool] vpc_slb_intranet_enable: Whether the slb of the Vpc supports.
@@ -1232,7 +1232,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="connectCidrBlocks")
     def connect_cidr_blocks(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+        (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
         """
         return pulumi.get(self, "connect_cidr_blocks")
 
@@ -1240,7 +1240,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1350,7 +1350,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1374,7 +1374,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1382,7 +1382,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="supportIpv6")
     def support_ipv6(self) -> pulumi.Output[_builtins.bool]:
         """
-        Does ipv6 support.
+        (Bool) Does ipv6 support.
         """
         return pulumi.get(self, "support_ipv6")
 

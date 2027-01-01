@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterHostGroup {
     /**
-     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     private @Nullable Boolean autoRenew;
     /**
-     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * @return Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
      * 
      */
     private @Nullable String chargeType;
@@ -39,15 +39,19 @@ public final class ClusterHostGroup {
      */
     private @Nullable String diskCount;
     /**
-     * @return Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+     * @return Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
      * 
      */
     private @Nullable String diskType;
     /**
-     * @return Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+     * @return Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     private @Nullable Boolean enableGracefulDecommission;
+    /**
+     * @return GPU driver.
+     * 
+     */
     private @Nullable String gpuDriver;
     /**
      * @return host group name.
@@ -55,12 +59,12 @@ public final class ClusterHostGroup {
      */
     private @Nullable String hostGroupName;
     /**
-     * @return host group type, supported value: MASTER, CORE or TASK, supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * @return host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
      * 
      */
     private @Nullable String hostGroupType;
     /**
-     * @return Instance list for cluster scale down. This value follows the json format, e.g. [&#34;instanceId1&#34;,&#34;instanceId2&#34;]. escape character for &#34; is &#92;&#34;.
+     * @return Instance list for cluster scale down. This value follows the json format, e.g. [&#34;`instanceId1`&#34;,&#34;`instanceId2`&#34;]. escape character for &#34; is &#92;&#34;.
      * 
      */
     private @Nullable String instanceList;
@@ -85,21 +89,21 @@ public final class ClusterHostGroup {
      */
     private @Nullable String sysDiskCapacity;
     /**
-     * @return System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+     * @return System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
      * 
      */
     private @Nullable String sysDiskType;
 
     private ClusterHostGroup() {}
     /**
-     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     public Optional<Boolean> autoRenew() {
         return Optional.ofNullable(this.autoRenew);
     }
     /**
-     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * @return Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
      * 
      */
     public Optional<String> chargeType() {
@@ -127,19 +131,23 @@ public final class ClusterHostGroup {
         return Optional.ofNullable(this.diskCount);
     }
     /**
-     * @return Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+     * @return Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
      * 
      */
     public Optional<String> diskType() {
         return Optional.ofNullable(this.diskType);
     }
     /**
-     * @return Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+     * @return Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     public Optional<Boolean> enableGracefulDecommission() {
         return Optional.ofNullable(this.enableGracefulDecommission);
     }
+    /**
+     * @return GPU driver.
+     * 
+     */
     public Optional<String> gpuDriver() {
         return Optional.ofNullable(this.gpuDriver);
     }
@@ -151,14 +159,14 @@ public final class ClusterHostGroup {
         return Optional.ofNullable(this.hostGroupName);
     }
     /**
-     * @return host group type, supported value: MASTER, CORE or TASK, supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * @return host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
      * 
      */
     public Optional<String> hostGroupType() {
         return Optional.ofNullable(this.hostGroupType);
     }
     /**
-     * @return Instance list for cluster scale down. This value follows the json format, e.g. [&#34;instanceId1&#34;,&#34;instanceId2&#34;]. escape character for &#34; is &#92;&#34;.
+     * @return Instance list for cluster scale down. This value follows the json format, e.g. [&#34;`instanceId1`&#34;,&#34;`instanceId2`&#34;]. escape character for &#34; is &#92;&#34;.
      * 
      */
     public Optional<String> instanceList() {
@@ -193,7 +201,7 @@ public final class ClusterHostGroup {
         return Optional.ofNullable(this.sysDiskCapacity);
     }
     /**
-     * @return System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+     * @return System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
      * 
      */
     public Optional<String> sysDiskType() {

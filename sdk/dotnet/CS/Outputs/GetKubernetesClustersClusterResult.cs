@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesClustersClusterResult
     {
         /// <summary>
-        /// The ID of availability zone.
+        /// (String) The ID of availability zone.
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
-        /// The cluster network type.
+        /// (String) The cluster network type.
         /// </summary>
         public readonly string ClusterNetworkType;
         /// <summary>
@@ -26,43 +26,43 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesClustersClusterConnectionResult> Connections;
         /// <summary>
-        /// ID of the node.
+        /// (String) ID of the node.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of node image.
+        /// (String) The ID of node image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The keypair of ssh login cluster node, you have to create it first.
+        /// (String) The keypair of ssh login cluster node, you have to create it first.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// A list of one element containing information about the associated log store. It contains the following attributes:
+        /// A list of one element containing information about the associated log store.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesClustersClusterLogConfigResult> LogConfigs;
         /// <summary>
-        /// Whether to enable master payment auto-renew
+        /// (Bool) Whether to enable master payment auto-renew
         /// </summary>
         public readonly bool MasterAutoRenew;
         /// <summary>
-        /// Master payment auto-renew period.
+        /// (Int) Master payment auto-renew period.
         /// </summary>
         public readonly int MasterAutoRenewPeriod;
         /// <summary>
-        /// The system disk category of master node.
+        /// (String) The system disk category of master node.
         /// </summary>
         public readonly string MasterDiskCategory;
         /// <summary>
-        /// The system disk size of master node.
+        /// (Int) The system disk size of master node.
         /// </summary>
         public readonly int MasterDiskSize;
         /// <summary>
-        /// Master payment type.
+        /// (String) Master payment type.
         /// </summary>
         public readonly string MasterInstanceChargeType;
         /// <summary>
-        /// The instance type of master node.
+        /// (List) The instance type of master node.
         /// </summary>
         public readonly ImmutableArray<string> MasterInstanceTypes;
         /// <summary>
@@ -70,79 +70,79 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesClustersClusterMasterNodeResult> MasterNodes;
         /// <summary>
-        /// Master payment period.
+        /// (Int) Master payment period.
         /// </summary>
         public readonly int MasterPeriod;
         /// <summary>
-        /// Master payment period unit.
+        /// (String) Master payment period unit.
         /// </summary>
         public readonly string MasterPeriodUnit;
         /// <summary>
-        /// Node name.
+        /// (String) Node name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of nat gateway used to launch kubernetes cluster.
+        /// (String) The ID of nat gateway used to launch kubernetes cluster.
         /// </summary>
         public readonly string NatGatewayId;
         /// <summary>
-        /// The network mask used on pods for each node.
+        /// (Int) The network mask used on pods for each node.
         /// </summary>
         public readonly int NodeCidrMask;
         /// <summary>
-        /// The CIDR block for the pod network.
+        /// (String) The CIDR block for the pod network.
         /// </summary>
         public readonly string PodCidr;
         /// <summary>
-        /// The ID of security group where the current cluster worker node is located.
+        /// (String) The ID of security group where the current cluster worker node is located.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The CIDR block for the service network.
+        /// (String) The CIDR block for the service network.
         /// </summary>
         public readonly string ServiceCidr;
         /// <summary>
-        /// Whether internet load balancer for API Server is created
+        /// (Bool) Whether internet load balancer for API Server is created
         /// </summary>
         public readonly bool SlbInternetEnabled;
         /// <summary>
-        /// The ID of VPC where the current cluster is located.
+        /// (String) The ID of VPC where the current cluster is located.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of VSwitches where the current cluster is located.
+        /// (List) The ID of VSwitches where the current cluster is located.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
         /// <summary>
-        /// Whether to enable worker payment auto-renew.
+        /// (Bool) Whether to enable worker payment auto-renew.
         /// </summary>
         public readonly bool WorkerAutoRenew;
         /// <summary>
-        /// Worker payment auto-renew period
+        /// (Int) Worker payment auto-renew period
         /// </summary>
         public readonly int WorkerAutoRenewPeriod;
         /// <summary>
-        /// The data disk size of worker node.
+        /// (String) The data disk size of worker node.
         /// </summary>
         public readonly string WorkerDataDiskCategory;
         /// <summary>
-        /// The data disk category of worker node.
+        /// (Int) The data disk category of worker node.
         /// </summary>
         public readonly int WorkerDataDiskSize;
         /// <summary>
-        /// The system disk category of worker node.
+        /// (String) The system disk category of worker node.
         /// </summary>
         public readonly string WorkerDiskCategory;
         /// <summary>
-        /// The system disk size of worker node.
+        /// (Int) The system disk size of worker node.
         /// </summary>
         public readonly int WorkerDiskSize;
         /// <summary>
-        /// Worker payment type
+        /// (String) Worker payment type
         /// </summary>
         public readonly string WorkerInstanceChargeType;
         /// <summary>
-        /// The instance type of worker node.
+        /// (List) The instance type of worker node.
         /// </summary>
         public readonly ImmutableArray<string> WorkerInstanceTypes;
         /// <summary>
@@ -150,15 +150,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesClustersClusterWorkerNodeResult> WorkerNodes;
         /// <summary>
-        /// The ECS instance node number in the current container cluster.
+        /// (List) The ECS instance node number in the current container cluster.
         /// </summary>
         public readonly ImmutableArray<int> WorkerNumbers;
         /// <summary>
-        /// Worker payment period.
+        /// (Int) Worker payment period.
         /// </summary>
         public readonly int WorkerPeriod;
         /// <summary>
-        /// Worker payment period unit.
+        /// (String) Worker payment period unit.
         /// </summary>
         public readonly string WorkerPeriodUnit;
 

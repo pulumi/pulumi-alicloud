@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetSslVpnServersServerResult
     {
         /// <summary>
-        /// The encryption algorithm used.
+        /// (String) The encryption algorithm used.
         /// </summary>
         public readonly string Cipher;
         /// <summary>
-        /// The IP address pool of the client.
+        /// (String) The IP address pool of the client.
         /// </summary>
         public readonly string ClientIpPool;
         /// <summary>
-        /// Whether to compress.
+        /// (Bool) Whether to compress.
         /// </summary>
         public readonly bool Compress;
         /// <summary>
-        /// The number of current connections.
+        /// (Int) The number of current connections.
         /// </summary>
         public readonly int Connections;
         /// <summary>
-        /// The time of creation.
+        /// (String) The time of creation.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the SSL-VPN server.
+        /// (String) The ID of the SSL-VPN server.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The public IP.
+        /// (String) The public IP.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The local subnet of the VPN connection.
+        /// (String) The local subnet of the VPN connection.
         /// </summary>
         public readonly string LocalSubnet;
         /// <summary>
-        /// The maximum number of connections.
+        /// (Int) The maximum number of connections.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// The name of the SSL-VPN server.
+        /// (String) The name of the SSL-VPN server.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The port used by the SSL-VPN server.
+        /// (Int) The port used by the SSL-VPN server.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The protocol used by the SSL-VPN server.
+        /// (String) The protocol used by the SSL-VPN server.
         /// </summary>
         public readonly string Proto;
         /// <summary>

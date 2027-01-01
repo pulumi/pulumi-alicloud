@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Inputs
         public Input<string>? ComparisonOperator { get; set; }
 
         /// <summary>
-        /// Precondition for triggering a Warn-level alert.
+        /// (String) Precondition for triggering a Warn-level alert.
         /// </summary>
         [Input("preCondition")]
         public Input<string>? PreCondition { get; set; }

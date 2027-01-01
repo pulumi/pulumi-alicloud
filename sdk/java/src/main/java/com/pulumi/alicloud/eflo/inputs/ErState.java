@@ -17,14 +17,14 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
     public static final ErState Empty = new ErState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -77,14 +77,14 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * region information
+     * (String) region information
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return region information
+     * @return (String) region information
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -107,14 +107,14 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status
+     * (String) Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status
+     * @return (String) Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -168,7 +168,7 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId region information
+         * @param regionId (String) region information
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId region information
+         * @param regionId (String) region information
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status
+         * @param status (String) Status
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class ErState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status
+         * @param status (String) Status
          * 
          * @return builder
          * 

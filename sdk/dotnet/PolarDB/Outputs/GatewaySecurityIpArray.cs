@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GatewaySecurityIpArray
     {
         /// <summary>
-        /// The IP addresses in the whitelist group.
+        /// (String) The IP addresses in the whitelist group.
         /// </summary>
         public readonly string? IpList;
         /// <summary>
-        /// The whitelist group name.
+        /// (String) The whitelist group name.
         /// </summary>
         public readonly string? Name;
 

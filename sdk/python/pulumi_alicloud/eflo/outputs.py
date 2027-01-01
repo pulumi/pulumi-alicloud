@@ -31,6 +31,7 @@ __all__ = [
     'ClusterNetworksVpdInfo',
     'ClusterNodeGroup',
     'ClusterNodeGroupNode',
+    'ClusterNodeGroupSystemDisk',
     'ExperimentPlanTemplateTemplatePipeline',
     'ExperimentPlanTemplateTemplatePipelineEnvParams',
     'HyperNodeDataDisk',
@@ -44,6 +45,7 @@ __all__ = [
     'NodeGroupIpAllocationPolicyNodePolicy',
     'NodeGroupIpAllocationPolicyNodePolicyBond',
     'NodeGroupNode',
+    'NodeGroupSystemDisk',
     'NodeIpAllocationPolicy',
     'NodeIpAllocationPolicyBondPolicy',
     'NodeIpAllocationPolicyBondPolicyBond',
@@ -821,16 +823,28 @@ class ClusterNodeGroup(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "imageId":
+        if key == "fileSystemMountEnabled":
+            suggest = "file_system_mount_enabled"
+        elif key == "imageId":
             suggest = "image_id"
+        elif key == "keyPairName":
+            suggest = "key_pair_name"
+        elif key == "loginPassword":
+            suggest = "login_password"
         elif key == "machineType":
             suggest = "machine_type"
         elif key == "nodeGroupDescription":
             suggest = "node_group_description"
         elif key == "nodeGroupName":
             suggest = "node_group_name"
+        elif key == "ramRoleName":
+            suggest = "ram_role_name"
+        elif key == "systemDisk":
+            suggest = "system_disk"
         elif key == "userData":
             suggest = "user_data"
+        elif key == "virtualGpuEnabled":
+            suggest = "virtual_gpu_enabled"
         elif key == "zoneId":
             suggest = "zone_id"
 
@@ -846,24 +860,42 @@ class ClusterNodeGroup(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 file_system_mount_enabled: Optional[_builtins.bool] = None,
                  image_id: Optional[_builtins.str] = None,
+                 key_pair_name: Optional[_builtins.str] = None,
+                 login_password: Optional[_builtins.str] = None,
                  machine_type: Optional[_builtins.str] = None,
                  node_group_description: Optional[_builtins.str] = None,
                  node_group_name: Optional[_builtins.str] = None,
                  nodes: Optional[Sequence['outputs.ClusterNodeGroupNode']] = None,
+                 ram_role_name: Optional[_builtins.str] = None,
+                 system_disk: Optional['outputs.ClusterNodeGroupSystemDisk'] = None,
                  user_data: Optional[_builtins.str] = None,
+                 virtual_gpu_enabled: Optional[_builtins.bool] = None,
                  zone_id: Optional[_builtins.str] = None):
         """
+        :param _builtins.bool file_system_mount_enabled: Whether to enable file system mounting.
         :param _builtins.str image_id: System Image ID
+        :param _builtins.str key_pair_name: The name of the key pair.
+        :param _builtins.str login_password: Login Password
         :param _builtins.str machine_type: Model
         :param _builtins.str node_group_description: Node Group Description
         :param _builtins.str node_group_name: Node Group Name
         :param Sequence['ClusterNodeGroupNodeArgs'] nodes: Node List See `nodes` below.
+        :param _builtins.str ram_role_name: The RAM role name of the node.
+        :param 'ClusterNodeGroupSystemDiskArgs' system_disk: System disk configuration. See `system_disk` below.
         :param _builtins.str user_data: Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
+        :param _builtins.bool virtual_gpu_enabled: Whether to enable GPU splitting.
         :param _builtins.str zone_id: Zone ID
         """
+        if file_system_mount_enabled is not None:
+            pulumi.set(__self__, "file_system_mount_enabled", file_system_mount_enabled)
         if image_id is not None:
             pulumi.set(__self__, "image_id", image_id)
+        if key_pair_name is not None:
+            pulumi.set(__self__, "key_pair_name", key_pair_name)
+        if login_password is not None:
+            pulumi.set(__self__, "login_password", login_password)
         if machine_type is not None:
             pulumi.set(__self__, "machine_type", machine_type)
         if node_group_description is not None:
@@ -872,10 +904,24 @@ class ClusterNodeGroup(dict):
             pulumi.set(__self__, "node_group_name", node_group_name)
         if nodes is not None:
             pulumi.set(__self__, "nodes", nodes)
+        if ram_role_name is not None:
+            pulumi.set(__self__, "ram_role_name", ram_role_name)
+        if system_disk is not None:
+            pulumi.set(__self__, "system_disk", system_disk)
         if user_data is not None:
             pulumi.set(__self__, "user_data", user_data)
+        if virtual_gpu_enabled is not None:
+            pulumi.set(__self__, "virtual_gpu_enabled", virtual_gpu_enabled)
         if zone_id is not None:
             pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="fileSystemMountEnabled")
+    def file_system_mount_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable file system mounting.
+        """
+        return pulumi.get(self, "file_system_mount_enabled")
 
     @_builtins.property
     @pulumi.getter(name="imageId")
@@ -884,6 +930,22 @@ class ClusterNodeGroup(dict):
         System Image ID
         """
         return pulumi.get(self, "image_id")
+
+    @_builtins.property
+    @pulumi.getter(name="keyPairName")
+    def key_pair_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the key pair.
+        """
+        return pulumi.get(self, "key_pair_name")
+
+    @_builtins.property
+    @pulumi.getter(name="loginPassword")
+    def login_password(self) -> Optional[_builtins.str]:
+        """
+        Login Password
+        """
+        return pulumi.get(self, "login_password")
 
     @_builtins.property
     @pulumi.getter(name="machineType")
@@ -918,12 +980,36 @@ class ClusterNodeGroup(dict):
         return pulumi.get(self, "nodes")
 
     @_builtins.property
+    @pulumi.getter(name="ramRoleName")
+    def ram_role_name(self) -> Optional[_builtins.str]:
+        """
+        The RAM role name of the node.
+        """
+        return pulumi.get(self, "ram_role_name")
+
+    @_builtins.property
+    @pulumi.getter(name="systemDisk")
+    def system_disk(self) -> Optional['outputs.ClusterNodeGroupSystemDisk']:
+        """
+        System disk configuration. See `system_disk` below.
+        """
+        return pulumi.get(self, "system_disk")
+
+    @_builtins.property
     @pulumi.getter(name="userData")
     def user_data(self) -> Optional[_builtins.str]:
         """
         Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
         """
         return pulumi.get(self, "user_data")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualGpuEnabled")
+    def virtual_gpu_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable GPU splitting.
+        """
+        return pulumi.get(self, "virtual_gpu_enabled")
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
@@ -1010,6 +1096,66 @@ class ClusterNodeGroupNode(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "vswitch_id")
+
+
+@pulumi.output_type
+class ClusterNodeGroupSystemDisk(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "performanceLevel":
+            suggest = "performance_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ClusterNodeGroupSystemDisk. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ClusterNodeGroupSystemDisk.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ClusterNodeGroupSystemDisk.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 category: Optional[_builtins.str] = None,
+                 performance_level: Optional[_builtins.str] = None,
+                 size: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str category: The category of the system disk. Valid values: `cloud_essd`.
+        :param _builtins.str performance_level: The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        :param _builtins.int size: The size of the system disk, in GB.
+        """
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if performance_level is not None:
+            pulumi.set(__self__, "performance_level", performance_level)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> Optional[_builtins.str]:
+        """
+        The category of the system disk. Valid values: `cloud_essd`.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> Optional[_builtins.str]:
+        """
+        The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        """
+        return pulumi.get(self, "performance_level")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional[_builtins.int]:
+        """
+        The size of the system disk, in GB.
+        """
+        return pulumi.get(self, "size")
 
 
 @pulumi.output_type
@@ -1886,6 +2032,66 @@ class NodeGroupNode(dict):
 
 
 @pulumi.output_type
+class NodeGroupSystemDisk(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "performanceLevel":
+            suggest = "performance_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NodeGroupSystemDisk. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NodeGroupSystemDisk.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NodeGroupSystemDisk.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 category: Optional[_builtins.str] = None,
+                 performance_level: Optional[_builtins.str] = None,
+                 size: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str category: The category of the system disk. Valid values: `cloud_essd`.
+        :param _builtins.str performance_level: The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        :param _builtins.int size: The size of the system disk, in GB.
+        """
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if performance_level is not None:
+            pulumi.set(__self__, "performance_level", performance_level)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> Optional[_builtins.str]:
+        """
+        The category of the system disk. Valid values: `cloud_essd`.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> Optional[_builtins.str]:
+        """
+        The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        """
+        return pulumi.get(self, "performance_level")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional[_builtins.int]:
+        """
+        The size of the system disk, in GB.
+        """
+        return pulumi.get(self, "size")
+
+
+@pulumi.output_type
 class NodeIpAllocationPolicy(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2442,19 +2648,19 @@ class GetSubnetsSubnetResult(dict):
                  vpd_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str cidr: Network segment
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str gmt_modified: Modification time
-        :param _builtins.str id: The ID of the resource.
-        :param _builtins.str message: Error message
+        :param _builtins.str cidr: (String) Network segment
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str gmt_modified: (String) Modification time
+        :param _builtins.str id: (String) The ID of the resource.
+        :param _builtins.str message: (String) Error message
         :param _builtins.str resource_group_id: Resource Group ID.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
         :param _builtins.str subnet_id: Primary key ID.
         :param _builtins.str subnet_name: The Subnet name.
         :param _builtins.str type: Eflo subnet usage type, optional value:
                - General type is not filled in
-               - OOB:OOB type
-               - LB: LB type
+               - `OOB`:OOB type
+               - `LB`: LB type
         :param _builtins.str vpd_id: The Eflo VPD ID.
         :param _builtins.str zone_id: The zone ID of the resource.
         """
@@ -2475,7 +2681,7 @@ class GetSubnetsSubnetResult(dict):
     @pulumi.getter
     def cidr(self) -> _builtins.str:
         """
-        Network segment
+        (String) Network segment
         """
         return pulumi.get(self, "cidr")
 
@@ -2483,7 +2689,7 @@ class GetSubnetsSubnetResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -2491,7 +2697,7 @@ class GetSubnetsSubnetResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        Modification time
+        (String) Modification time
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -2499,7 +2705,7 @@ class GetSubnetsSubnetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -2507,7 +2713,7 @@ class GetSubnetsSubnetResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        Error message
+        (String) Error message
         """
         return pulumi.get(self, "message")
 
@@ -2523,7 +2729,7 @@ class GetSubnetsSubnetResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -2549,8 +2755,8 @@ class GetSubnetsSubnetResult(dict):
         """
         Eflo subnet usage type, optional value:
         - General type is not filled in
-        - OOB:OOB type
-        - LB: LB type
+        - `OOB`:OOB type
+        - `LB`: LB type
         """
         return pulumi.get(self, "type")
 
@@ -2583,10 +2789,10 @@ class GetVpdsVpdResult(dict):
                  vpd_id: _builtins.str,
                  vpd_name: _builtins.str):
         """
-        :param _builtins.str cidr: CIDR network segment
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str gmt_modified: Modification time
-        :param _builtins.str id: The id of the vpd.
+        :param _builtins.str cidr: (String) CIDR network segment
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str gmt_modified: (String) Modification time
+        :param _builtins.str id: (String) The id of the vpd.
         :param _builtins.str resource_group_id: The Resource group id
         :param _builtins.str status: The Vpd status. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`,
         :param _builtins.str vpd_id: The id of the vpd.
@@ -2605,7 +2811,7 @@ class GetVpdsVpdResult(dict):
     @pulumi.getter
     def cidr(self) -> _builtins.str:
         """
-        CIDR network segment
+        (String) CIDR network segment
         """
         return pulumi.get(self, "cidr")
 
@@ -2613,7 +2819,7 @@ class GetVpdsVpdResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -2621,7 +2827,7 @@ class GetVpdsVpdResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        Modification time
+        (String) Modification time
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -2629,7 +2835,7 @@ class GetVpdsVpdResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the vpd.
+        (String) The id of the vpd.
         """
         return pulumi.get(self, "id")
 

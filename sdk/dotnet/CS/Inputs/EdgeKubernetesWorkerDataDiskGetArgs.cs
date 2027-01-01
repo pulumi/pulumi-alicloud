@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         public Input<string>? AutoSnapshotPolicyId { get; set; }
 
         /// <summary>
-        /// The type of the data disks. Valid values: `Cloud`, `CloudEfficiency`, `CloudSsd` and `CloudEssd`. Default to `CloudEfficiency`.
+        /// The type of the data disks. Valid values: `All`, `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `LocalDisk`. Default to `CloudEfficiency`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         public Input<string>? Device { get; set; }
 
         /// <summary>
-        /// Specifies whether to encrypt data disks. Valid values: true and false. Default is `False`.
+        /// Specifies whether to encrypt data disks. Valid values: `True` and `False`. Default is `False`.
         /// </summary>
         [Input("encrypted")]
         public Input<string>? Encrypted { get; set; }

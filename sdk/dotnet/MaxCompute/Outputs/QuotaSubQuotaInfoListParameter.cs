@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
     public sealed class QuotaSubQuotaInfoListParameter
     {
         /// <summary>
-        /// Enable priority. Valid values: true/false, default: false
+        /// Enable priority. Valid values: `True`/`False`, default: `False`
         /// </summary>
         public readonly bool? EnablePriority;
         /// <summary>
-        /// Exclusive or not. Valid values: true/false, default: false
+        /// Exclusive or not. Valid values: `True`/`False`, default: `False`
         /// </summary>
         public readonly bool? ForceReservedMin;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
         /// </summary>
         public readonly int MinCu;
         /// <summary>
-        /// Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+        /// Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
         /// </summary>
         public readonly string? SchedulerType;
         /// <summary>
-        /// Single job CU upper limit. Valid value: greater than or equal to 1
+        /// Single job CU upper limit. Valid value: `Greater` than or equal to 1
         /// 
         /// &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
         /// </summary>

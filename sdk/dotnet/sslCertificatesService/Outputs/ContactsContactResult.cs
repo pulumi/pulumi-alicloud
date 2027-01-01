@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
     public sealed class ContactsContactResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (Int) The first ID of the resource.
         /// </summary>
         public readonly int ContactId;
         /// <summary>
-        /// The email address of the contact. **NOTE:** This field is only available when `EnableDetails` is `True`.
+        /// (String) The email address of the contact.
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (Int) The ID of the resource supplied above.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// The mobile phone number of the contact. **NOTE:** This field is only available when `EnableDetails` is `True`.
+        /// (String) The mobile phone number of the contact.
         /// </summary>
         public readonly string Mobile;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The Webhook address used to receive notifications. **NOTE:** This field is only available when `EnableDetails` is `True`.
+        /// (String) The Webhook address used to receive notifications.
         /// </summary>
         public readonly string Webhooks;
 

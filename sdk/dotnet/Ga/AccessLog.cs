@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> SlsRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Whether access log is enabled.
+        /// (String) Whether access log is enabled.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? SlsRegionId { get; set; }
 
         /// <summary>
-        /// Whether access log is enabled.
+        /// (String) Whether access log is enabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

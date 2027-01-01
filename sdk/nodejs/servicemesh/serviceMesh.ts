@@ -65,23 +65,19 @@ export class ServiceMesh extends pulumi.CustomResource {
      */
     declare public readonly clusterIds: pulumi.Output<string[] | undefined>;
     /**
-     * Cluster specification
+     * Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      */
     declare public readonly clusterSpec: pulumi.Output<string>;
     /**
-     * Service grid creation time
+     * (String) Service grid creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * Whether to customize Prometheus. Value:
-     * -'true': custom Prometheus.
-     * -'false': Do not customize Prometheus.
-     *
-     * Default value: 'false '.
      */
     declare public readonly customizedPrometheus: pulumi.Output<boolean | undefined>;
     /**
-     * Grid instance version type (for example: the standard, the Pro version, etc.)
+     * Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      */
     declare public readonly edition: pulumi.Output<string | undefined>;
     /**
@@ -90,14 +86,10 @@ export class ServiceMesh extends pulumi.CustomResource {
     declare public readonly extraConfiguration: pulumi.Output<outputs.servicemesh.ServiceMeshExtraConfiguration>;
     /**
      * Whether to forcibly delete the ASM instance. Value:
-     * -'true': force deletion of ASM instance
-     * -'false': no forced deletion of ASM instance
-     *
-     * Default value: false
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
-     * Kubeconfig configuration content
+     * (String) Kubeconfig configuration content
      */
     declare public /*out*/ readonly kubeconfig: pulumi.Output<string>;
     /**
@@ -121,7 +113,7 @@ export class ServiceMesh extends pulumi.CustomResource {
      */
     declare public readonly serviceMeshName: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -198,23 +190,19 @@ export interface ServiceMeshState {
      */
     clusterIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Cluster specification
+     * Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      */
     clusterSpec?: pulumi.Input<string | undefined>;
     /**
-     * Service grid creation time
+     * (String) Service grid creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * Whether to customize Prometheus. Value:
-     * -'true': custom Prometheus.
-     * -'false': Do not customize Prometheus.
-     *
-     * Default value: 'false '.
      */
     customizedPrometheus?: pulumi.Input<boolean | undefined>;
     /**
-     * Grid instance version type (for example: the standard, the Pro version, etc.)
+     * Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      */
     edition?: pulumi.Input<string | undefined>;
     /**
@@ -223,14 +211,10 @@ export interface ServiceMeshState {
     extraConfiguration?: pulumi.Input<inputs.servicemesh.ServiceMeshExtraConfiguration | undefined>;
     /**
      * Whether to forcibly delete the ASM instance. Value:
-     * -'true': force deletion of ASM instance
-     * -'false': no forced deletion of ASM instance
-     *
-     * Default value: false
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
-     * Kubeconfig configuration content
+     * (String) Kubeconfig configuration content
      */
     kubeconfig?: pulumi.Input<string | undefined>;
     /**
@@ -254,7 +238,7 @@ export interface ServiceMeshState {
      */
     serviceMeshName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -276,19 +260,15 @@ export interface ServiceMeshArgs {
      */
     clusterIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Cluster specification
+     * Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      */
     clusterSpec?: pulumi.Input<string | undefined>;
     /**
      * Whether to customize Prometheus. Value:
-     * -'true': custom Prometheus.
-     * -'false': Do not customize Prometheus.
-     *
-     * Default value: 'false '.
      */
     customizedPrometheus?: pulumi.Input<boolean | undefined>;
     /**
-     * Grid instance version type (for example: the standard, the Pro version, etc.)
+     * Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      */
     edition?: pulumi.Input<string | undefined>;
     /**
@@ -297,10 +277,6 @@ export interface ServiceMeshArgs {
     extraConfiguration?: pulumi.Input<inputs.servicemesh.ServiceMeshExtraConfiguration | undefined>;
     /**
      * Whether to forcibly delete the ASM instance. Value:
-     * -'true': force deletion of ASM instance
-     * -'false': no forced deletion of ASM instance
-     *
-     * Default value: false
      */
     force?: pulumi.Input<boolean | undefined>;
     /**

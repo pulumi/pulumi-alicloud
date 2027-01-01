@@ -14,32 +14,32 @@ import java.util.Objects;
 @CustomType
 public final class GetDirectoriesDirectory {
     /**
-     * @return The CreateTime of the CloudSSO directory.
+     * @return (String) Saml identifies the creation time of the provider configuration.
      * 
      */
     private String createTime;
     /**
-     * @return The DirectoryId of the CloudSSO directory.
+     * @return (String) The DirectoryId of the CloudSSO directory.
      * 
      */
     private String directoryId;
     /**
-     * @return The name of the CloudSSO directory.
+     * @return (String) The name of the CloudSSO directory.
      * 
      */
     private String directoryName;
     /**
-     * @return The ID of the Directory.
+     * @return (String) The ID of the Directory.
      * 
      */
     private String id;
     /**
-     * @return The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+     * @return (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
      * 
      */
     private String mfaAuthenticationStatus;
     /**
-     * @return The Region of the CloudSSO directory.
+     * @return (String) The Region of the CloudSSO directory.
      * 
      */
     private String region;
@@ -49,7 +49,7 @@ public final class GetDirectoriesDirectory {
      */
     private List<GetDirectoriesDirectorySamlIdentityProviderConfiguration> samlIdentityProviderConfigurations;
     /**
-     * @return The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+     * @return (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
      * 
      */
     private String scimSynchronizationStatus;
@@ -61,42 +61,42 @@ public final class GetDirectoriesDirectory {
 
     private GetDirectoriesDirectory() {}
     /**
-     * @return The CreateTime of the CloudSSO directory.
+     * @return (String) Saml identifies the creation time of the provider configuration.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The DirectoryId of the CloudSSO directory.
+     * @return (String) The DirectoryId of the CloudSSO directory.
      * 
      */
     public String directoryId() {
         return this.directoryId;
     }
     /**
-     * @return The name of the CloudSSO directory.
+     * @return (String) The name of the CloudSSO directory.
      * 
      */
     public String directoryName() {
         return this.directoryName;
     }
     /**
-     * @return The ID of the Directory.
+     * @return (String) The ID of the Directory.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+     * @return (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
      * 
      */
     public String mfaAuthenticationStatus() {
         return this.mfaAuthenticationStatus;
     }
     /**
-     * @return The Region of the CloudSSO directory.
+     * @return (String) The Region of the CloudSSO directory.
      * 
      */
     public String region() {
@@ -110,7 +110,7 @@ public final class GetDirectoriesDirectory {
         return this.samlIdentityProviderConfigurations;
     }
     /**
-     * @return The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+     * @return (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
      * 
      */
     public String scimSynchronizationStatus() {

@@ -62,7 +62,9 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     * 
+     * &gt; **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      * 
      * @deprecated Field &#39;acl_config&#39; has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_listener_acl_attachment&#39;.
      * 
@@ -72,7 +74,9 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<ListenerAclConfigArgs> aclConfig;
 
     /**
-     * @return The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * @return The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     * 
+     * &gt; **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      * 
      * @deprecated Field &#39;acl_config&#39; has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_listener_acl_attachment&#39;.
      * 
@@ -158,14 +162,14 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     @Import(name="gzipEnabled")
     private @Nullable Output<Boolean> gzipEnabled;
 
     /**
-     * @return Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * @return Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     public Optional<Output<Boolean>> gzipEnabled() {
@@ -173,14 +177,14 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     @Import(name="http2Enabled")
     private @Nullable Output<Boolean> http2Enabled;
 
     /**
-     * @return Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * @return Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     public Optional<Output<Boolean>> http2Enabled() {
@@ -188,14 +192,14 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      * 
      */
     @Import(name="idleTimeout")
     private @Nullable Output<Integer> idleTimeout;
 
     /**
-     * @return Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * @return Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      * 
      */
     public Optional<Output<Integer>> idleTimeout() {
@@ -233,14 +237,14 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      * 
      */
     @Import(name="listenerProtocol", required=true)
     private Output<String> listenerProtocol;
 
     /**
-     * @return Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * @return Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      * 
      */
     public Output<String> listenerProtocol() {
@@ -278,14 +282,14 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      * 
      */
     @Import(name="requestTimeout")
     private @Nullable Output<Integer> requestTimeout;
 
     /**
-     * @return The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * @return The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      * 
      */
     public Optional<Output<Integer>> requestTimeout() {
@@ -308,14 +312,26 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Current IP Address of the Listened State
+     * The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The Current IP Address of the Listened State
+     * @return The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     public Optional<Output<String>> status() {
@@ -443,7 +459,9 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aclConfig The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+         * @param aclConfig The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+         * 
+         * &gt; **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
          * 
          * @return builder
          * 
@@ -457,7 +475,9 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aclConfig The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+         * @param aclConfig The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+         * 
+         * &gt; **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
          * 
          * @return builder
          * 
@@ -595,7 +615,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gzipEnabled Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+         * @param gzipEnabled Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
          * 
          * @return builder
          * 
@@ -606,7 +626,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gzipEnabled Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+         * @param gzipEnabled Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
          * 
          * @return builder
          * 
@@ -616,7 +636,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param http2Enabled Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+         * @param http2Enabled Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
          * 
          * @return builder
          * 
@@ -627,7 +647,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param http2Enabled Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+         * @param http2Enabled Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
          * 
          * @return builder
          * 
@@ -637,7 +657,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param idleTimeout Specify the Connection Idle Timeout Value: 0~600 Seconds.
+         * @param idleTimeout Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
          * 
          * @return builder
          * 
@@ -648,7 +668,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param idleTimeout Specify the Connection Idle Timeout Value: 0~600 Seconds.
+         * @param idleTimeout Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
          * 
          * @return builder
          * 
@@ -700,7 +720,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param listenerProtocol Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+         * @param listenerProtocol Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
          * 
          * @return builder
          * 
@@ -711,7 +731,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param listenerProtocol Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+         * @param listenerProtocol Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
          * 
          * @return builder
          * 
@@ -763,7 +783,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestTimeout The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+         * @param requestTimeout The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
          * 
          * @return builder
          * 
@@ -774,7 +794,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestTimeout The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+         * @param requestTimeout The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
          * 
          * @return builder
          * 
@@ -805,7 +825,13 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The Current IP Address of the Listened State
+         * @param status The current status of the listener. Supported values:
+         * - `Provisioning`: Provisioning.
+         * - `Running`: Running.
+         * - `Configuring`: Configuring.
+         * - `Stopped`: Stopped.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
          * 
          * @return builder
          * 
@@ -816,7 +842,13 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The Current IP Address of the Listened State
+         * @param status The current status of the listener. Supported values:
+         * - `Provisioning`: Provisioning.
+         * - `Running`: Running.
+         * - `Configuring`: Configuring.
+         * - `Stopped`: Stopped.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
          * 
          * @return builder
          * 

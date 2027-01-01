@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// 
         /// For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0+.
         /// 
         /// &gt; **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// 
         /// For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0+.
         /// 
         /// &gt; **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
         /// 
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// 
         /// For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0+.
         /// 
         /// &gt; **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
         /// 
@@ -154,12 +154,12 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class GetAccountDeletionCheckTaskResult
     {
         /// <summary>
-        /// The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+        /// The check items that you can choose to ignore for the member deletion.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccountDeletionCheckTaskAbandonAbleCheckResult> AbandonAbleChecks;
         public readonly string AccountId;
         /// <summary>
-        /// Indicates whether the member can be deleted.
+        /// (Bool) Indicates whether the member can be deleted.
         /// </summary>
         public readonly bool AllowDelete;
         /// <summary>
@@ -167,11 +167,11 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The reasons why the member cannot be deleted. Each element contains the following attributes:
+        /// The reasons why the member cannot be deleted.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccountDeletionCheckTaskNotAllowReasonResult> NotAllowReasons;
         /// <summary>
-        /// The status of the check.
+        /// (String) The status of the check.
         /// </summary>
         public readonly string Status;
 

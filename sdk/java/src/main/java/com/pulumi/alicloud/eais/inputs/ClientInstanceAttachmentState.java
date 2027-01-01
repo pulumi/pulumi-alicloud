@@ -46,14 +46,14 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -91,14 +91,14 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -106,14 +106,36 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
     }
 
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      * 
      */
     public Optional<Output<String>> status() {
@@ -193,7 +215,7 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -204,7 +226,7 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -256,7 +278,7 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -267,7 +289,7 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -277,7 +299,18 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the EAIS instance. Supported values:
+         * - `Attaching`: The instance is being attached.
+         * - `Available`: The instance is available.
+         * - `Bindable`: The instance is ready to be bound.
+         * - `Bound`: The instance is bound.
+         * - `Detaching`: The instance is being detached.
+         * - `InUse`: The instance is in use.
+         * - `Starting`: The instance is starting.
+         * - `Stopped`: The instance is stopped.
+         * - `Unavailable`: The instance is unavailable.
+         * 
+         * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
          * 
          * @return builder
          * 
@@ -288,7 +321,18 @@ public final class ClientInstanceAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the EAIS instance. Supported values:
+         * - `Attaching`: The instance is being attached.
+         * - `Available`: The instance is available.
+         * - `Bindable`: The instance is ready to be bound.
+         * - `Bound`: The instance is bound.
+         * - `Detaching`: The instance is being detached.
+         * - `InUse`: The instance is in use.
+         * - `Starting`: The instance is starting.
+         * - `Stopped`: The instance is stopped.
+         * - `Unavailable`: The instance is unavailable.
+         * 
+         * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
          * 
          * @return builder
          * 

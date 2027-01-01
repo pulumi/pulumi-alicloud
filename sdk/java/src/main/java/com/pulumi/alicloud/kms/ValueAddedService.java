@@ -81,35 +81,35 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:kms/valueAddedService:ValueAddedService")
 public class ValueAddedService extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * Prepaid cycle. Unit for year
+     * Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -118,7 +118,7 @@ public class ValueAddedService extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return Prepaid cycle. Unit for year
+     * @return Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -127,21 +127,21 @@ public class ValueAddedService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Automatic renewal period, in years.
+     * Automatic renewal period, in years. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -150,7 +150,7 @@ public class ValueAddedService extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period, in years.
+     * @return Automatic renewal period, in years. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -181,14 +181,14 @@ public class ValueAddedService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.renewStatus);
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

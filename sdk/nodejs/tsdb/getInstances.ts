@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.112.0+.
+ * > **NOTE:** Available since v1.112.0.
  *
  * ## Example Usage
  *
@@ -53,7 +53,7 @@ export interface GetInstancesArgs {
      */
     enableDetails?: boolean;
     /**
-     * The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      */
     engineType?: string;
     /**
@@ -69,7 +69,7 @@ export interface GetInstancesArgs {
      */
     queryStr?: string;
     /**
-     * Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+     * Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
      */
     status?: string;
     /**
@@ -84,22 +84,31 @@ export interface GetInstancesArgs {
 export interface GetInstancesResult {
     readonly appKey?: string;
     readonly enableDetails?: boolean;
+    /**
+     * (String) The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     */
     readonly engineType?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * A list of TSDB Instances.
+     */
     readonly instances: outputs.tsdb.GetInstancesInstance[];
     readonly outputFile?: string;
     readonly queryStr?: string;
+    /**
+     * (String) Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+     */
     readonly status?: string;
     readonly statusList?: string;
 }
 /**
  * This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.112.0+.
+ * > **NOTE:** Available since v1.112.0.
  *
  * ## Example Usage
  *
@@ -143,7 +152,7 @@ export interface GetInstancesOutputArgs {
      */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
-     * The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      */
     engineType?: pulumi.Input<string | undefined>;
     /**
@@ -159,7 +168,7 @@ export interface GetInstancesOutputArgs {
      */
     queryStr?: pulumi.Input<string | undefined>;
     /**
-     * Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+     * Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

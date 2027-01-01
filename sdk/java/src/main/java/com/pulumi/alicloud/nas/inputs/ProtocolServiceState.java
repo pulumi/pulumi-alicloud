@@ -18,14 +18,14 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
     public static final ProtocolServiceState Empty = new ProtocolServiceState();
 
     /**
-     * The time when the protocol server service was created. The UTC time.
+     * (String) The time when the protocol server service was created. The UTC time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the protocol server service was created. The UTC time.
+     * @return (String) The time when the protocol server service was created. The UTC time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -36,6 +36,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
      * Description of the agreement service.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -48,6 +49,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
      * @return Description of the agreement service.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -63,6 +65,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      * 
      * Value:
+     * 
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      * 
@@ -78,6 +81,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      * 
      * Value:
+     * 
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      * 
@@ -104,14 +108,14 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Protocol Service ID
+     * (String) Protocol Service ID
      * 
      */
     @Import(name="protocolServiceId")
     private @Nullable Output<String> protocolServiceId;
 
     /**
-     * @return Protocol Service ID
+     * @return (String) Protocol Service ID
      * 
      */
     public Optional<Output<String>> protocolServiceId() {
@@ -119,18 +123,18 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The specification of the protocol machine cluster.
+     * The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      * 
      */
     @Import(name="protocolSpec")
     private @Nullable Output<String> protocolSpec;
 
     /**
-     * @return The specification of the protocol machine cluster.
+     * @return The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      * 
      */
     public Optional<Output<String>> protocolSpec() {
@@ -153,9 +157,10 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The protocol type supported by the protocol service.
+     * The protocol type supported by the protocol service. Valid values: `NFS`.
      * 
      * Value range:
+     * 
      * - NFS: Protocol Service supports NFS protocol access.
      * 
      */
@@ -163,9 +168,10 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> protocolType;
 
     /**
-     * @return The protocol type supported by the protocol service.
+     * @return The protocol type supported by the protocol service. Valid values: `NFS`.
      * 
      * Value range:
+     * 
      * - NFS: Protocol Service supports NFS protocol access.
      * 
      */
@@ -174,14 +180,14 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Agreement service status.
+     * (String) Agreement service status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Agreement service status.
+     * @return (String) Agreement service status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -253,7 +259,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The time when the protocol server service was created. The UTC time.
+         * @param createTime (String) The time when the protocol server service was created. The UTC time.
          * 
          * @return builder
          * 
@@ -264,7 +270,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The time when the protocol server service was created. The UTC time.
+         * @param createTime (String) The time when the protocol server service was created. The UTC time.
          * 
          * @return builder
          * 
@@ -277,6 +283,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
          * @param description Description of the agreement service.
          * 
          * Limitations:
+         * 
          * - Length is 2~128 English or Chinese characters.
          * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -293,6 +300,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
          * @param description Description of the agreement service.
          * 
          * Limitations:
+         * 
          * - Length is 2~128 English or Chinese characters.
          * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -310,6 +318,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
          * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
          * 
          * Value:
+         * 
          * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
          * - false (default): Send a normal request and directly create an instance after passing the check.
          * 
@@ -329,6 +338,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
          * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
          * 
          * Value:
+         * 
          * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
          * - false (default): Send a normal request and directly create an instance after passing the check.
          * 
@@ -363,7 +373,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocolServiceId Protocol Service ID
+         * @param protocolServiceId (String) Protocol Service ID
          * 
          * @return builder
          * 
@@ -374,7 +384,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocolServiceId Protocol Service ID
+         * @param protocolServiceId (String) Protocol Service ID
          * 
          * @return builder
          * 
@@ -384,9 +394,9 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocolSpec The specification of the protocol machine cluster.
+         * @param protocolSpec The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
          * - Value range: General、CL1、CL2
-         * - Default value: General
+         * - Default value: `General`
          * 
          * @return builder
          * 
@@ -397,9 +407,9 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocolSpec The specification of the protocol machine cluster.
+         * @param protocolSpec The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
          * - Value range: General、CL1、CL2
-         * - Default value: General
+         * - Default value: `General`
          * 
          * @return builder
          * 
@@ -430,9 +440,10 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocolType The protocol type supported by the protocol service.
+         * @param protocolType The protocol type supported by the protocol service. Valid values: `NFS`.
          * 
          * Value range:
+         * 
          * - NFS: Protocol Service supports NFS protocol access.
          * 
          * @return builder
@@ -444,9 +455,10 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocolType The protocol type supported by the protocol service.
+         * @param protocolType The protocol type supported by the protocol service. Valid values: `NFS`.
          * 
          * Value range:
+         * 
          * - NFS: Protocol Service supports NFS protocol access.
          * 
          * @return builder
@@ -457,7 +469,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Agreement service status.
+         * @param status (String) Agreement service status.
          * 
          * @return builder
          * 
@@ -468,7 +480,7 @@ public final class ProtocolServiceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Agreement service status.
+         * @param status (String) Agreement service status.
          * 
          * @return builder
          * 

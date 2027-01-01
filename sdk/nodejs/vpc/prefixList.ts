@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.182.0.
  *
+ * > NOTE: The `entrys` field of this resource cannot be used together with `alicloud.vpc.PrefixListEntry` resources on the same prefix list. This resource reconciles `entrys` as a full set: its read records every cloud entry of the list, so even without `entrys` in the configuration its plans will propose removing entries added by `alicloud.vpc.PrefixListEntry` or out-of-band, and applying them will remove those entries. When the entries of this prefix list are managed by `alicloud.vpc.PrefixListEntry` resources in other modules or states, declare `lifecycle { ignoreChanges = [entrys] }` on this resource.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -22,13 +24,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testacc-example";
+ * const name = config.get("name") || "tf-prefixlist-example";
  * const defaultRg = new alicloud.resourcemanager.ResourceGroup("defaultRg", {
- *     displayName: "tf-testacc-chenyi",
+ *     displayName: "tf-prefixlist-default-rg",
  *     resourceGroupName: name,
  * });
  * const changeRg = new alicloud.resourcemanager.ResourceGroup("changeRg", {
- *     displayName: "tf-testacc-chenyi-change",
+ *     displayName: "tf-prefixlist-change-rg",
  *     resourceGroupName: `${name}1`,
  * });
  * const _default = new alicloud.vpc.PrefixList("default", {
@@ -94,15 +96,15 @@ export class PrefixList extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the prefix list was created.
+     * (String) The time when the prefix list was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * The CIDR address block list of the prefix list. See `entrys` below.
      */
     declare public readonly entrys: pulumi.Output<outputs.vpc.PrefixListEntry[] | undefined>;
     /**
-     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      */
     declare public readonly ipVersion: pulumi.Output<string>;
     /**
@@ -118,7 +120,7 @@ export class PrefixList extends pulumi.CustomResource {
      */
     declare public readonly prefixListDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the query Prefix List.
+     * (String) The instance ID of the prefix list.
      */
     declare public /*out*/ readonly prefixListId: pulumi.Output<string>;
     /**
@@ -130,11 +132,11 @@ export class PrefixList extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+     * (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
      */
     declare public /*out*/ readonly shareType: pulumi.Output<string>;
     /**
-     * Resource attribute fields that represent the status of the resource.
+     * (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -192,15 +194,15 @@ export class PrefixList extends pulumi.CustomResource {
  */
 export interface PrefixListState {
     /**
-     * The time when the prefix list was created.
+     * (String) The time when the prefix list was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * The CIDR address block list of the prefix list. See `entrys` below.
      */
     entrys?: pulumi.Input<pulumi.Input<inputs.vpc.PrefixListEntry>[] | undefined>;
     /**
-     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**
@@ -216,7 +218,7 @@ export interface PrefixListState {
      */
     prefixListDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the query Prefix List.
+     * (String) The instance ID of the prefix list.
      */
     prefixListId?: pulumi.Input<string | undefined>;
     /**
@@ -228,11 +230,11 @@ export interface PrefixListState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+     * (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
      */
     shareType?: pulumi.Input<string | undefined>;
     /**
-     * Resource attribute fields that represent the status of the resource.
+     * (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -246,11 +248,11 @@ export interface PrefixListState {
  */
 export interface PrefixListArgs {
     /**
-     * The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * The CIDR address block list of the prefix list. See `entrys` below.
      */
     entrys?: pulumi.Input<pulumi.Input<inputs.vpc.PrefixListEntry>[] | undefined>;
     /**
-     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**

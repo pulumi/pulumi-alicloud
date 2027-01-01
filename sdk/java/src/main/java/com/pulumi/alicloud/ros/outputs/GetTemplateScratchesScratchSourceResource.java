@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateScratchesScratchSourceResource {
     /**
-     * @return The ID of the Source Resource.
+     * @return (String) The ID of the Source Resource.
      * 
      */
     private String resourceId;
     /**
-     * @return The type of the Source resource.
+     * @return (String) The type of the Source Resource.
      * 
      */
     private String resourceType;
 
     private GetTemplateScratchesScratchSourceResource() {}
     /**
-     * @return The ID of the Source Resource.
+     * @return (String) The ID of the Source Resource.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return The type of the Source resource.
+     * @return (String) The type of the Source Resource.
      * 
      */
     public String resourceType() {

@@ -244,25 +244,29 @@ type Cluster struct {
 	BootstrapScripts ClusterBootstrapScriptArrayOutput `pulumi:"bootstrapScripts"`
 	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
 	ClusterName pulumi.StringOutput `pulumi:"clusterName"`
-	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
 	ClusterType pulumi.StringOutput `pulumi:"clusterType"`
 	// The deletion protection of EMR cluster.
 	DeletionProtection pulumi.BoolPtrOutput `pulumi:"deletionProtection"`
-	// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+	// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
 	DeployMode pulumi.StringOutput `pulumi:"deployMode"`
 	// The log collect strategy of EMR cluster.
 	LogCollectStrategy pulumi.StringOutput `pulumi:"logCollectStrategy"`
 	// The node attributes of ecs instances which the emr-cluster belongs. See `nodeAttributes` below.
 	NodeAttributes ClusterNodeAttributeArrayOutput `pulumi:"nodeAttributes"`
-	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+	//
+	// > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
 	NodeGroups ClusterNodeGroupArrayOutput `pulumi:"nodeGroups"`
-	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.227.0, `paymentType` can be modified.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// EMR Version, e.g. EMR-5.10.0. You can find the all valid EMR Version in emr web console.
 	ReleaseVersion pulumi.StringOutput `pulumi:"releaseVersion"`
 	// The Id of resource group which the emr-cluster belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
 	SecurityMode pulumi.StringOutput `pulumi:"securityMode"`
 	// The detail configuration of subscription payment type. See `subscriptionConfig` below.
 	SubscriptionConfig ClusterSubscriptionConfigPtrOutput `pulumi:"subscriptionConfig"`
@@ -326,25 +330,29 @@ type clusterState struct {
 	BootstrapScripts []ClusterBootstrapScript `pulumi:"bootstrapScripts"`
 	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
 	ClusterName *string `pulumi:"clusterName"`
-	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
 	ClusterType *string `pulumi:"clusterType"`
 	// The deletion protection of EMR cluster.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+	// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
 	DeployMode *string `pulumi:"deployMode"`
 	// The log collect strategy of EMR cluster.
 	LogCollectStrategy *string `pulumi:"logCollectStrategy"`
 	// The node attributes of ecs instances which the emr-cluster belongs. See `nodeAttributes` below.
 	NodeAttributes []ClusterNodeAttribute `pulumi:"nodeAttributes"`
-	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+	//
+	// > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
 	NodeGroups []ClusterNodeGroup `pulumi:"nodeGroups"`
-	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.227.0, `paymentType` can be modified.
 	PaymentType *string `pulumi:"paymentType"`
 	// EMR Version, e.g. EMR-5.10.0. You can find the all valid EMR Version in emr web console.
 	ReleaseVersion *string `pulumi:"releaseVersion"`
 	// The Id of resource group which the emr-cluster belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
 	SecurityMode *string `pulumi:"securityMode"`
 	// The detail configuration of subscription payment type. See `subscriptionConfig` below.
 	SubscriptionConfig *ClusterSubscriptionConfig `pulumi:"subscriptionConfig"`
@@ -361,25 +369,29 @@ type ClusterState struct {
 	BootstrapScripts ClusterBootstrapScriptArrayInput
 	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
 	ClusterName pulumi.StringPtrInput
-	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
 	ClusterType pulumi.StringPtrInput
 	// The deletion protection of EMR cluster.
 	DeletionProtection pulumi.BoolPtrInput
-	// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+	// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
 	DeployMode pulumi.StringPtrInput
 	// The log collect strategy of EMR cluster.
 	LogCollectStrategy pulumi.StringPtrInput
 	// The node attributes of ecs instances which the emr-cluster belongs. See `nodeAttributes` below.
 	NodeAttributes ClusterNodeAttributeArrayInput
-	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+	//
+	// > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
 	NodeGroups ClusterNodeGroupArrayInput
-	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.227.0, `paymentType` can be modified.
 	PaymentType pulumi.StringPtrInput
 	// EMR Version, e.g. EMR-5.10.0. You can find the all valid EMR Version in emr web console.
 	ReleaseVersion pulumi.StringPtrInput
 	// The Id of resource group which the emr-cluster belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
 	SecurityMode pulumi.StringPtrInput
 	// The detail configuration of subscription payment type. See `subscriptionConfig` below.
 	SubscriptionConfig ClusterSubscriptionConfigPtrInput
@@ -406,25 +418,29 @@ type clusterArgs struct {
 	BootstrapScripts []ClusterBootstrapScript `pulumi:"bootstrapScripts"`
 	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
 	ClusterName string `pulumi:"clusterName"`
-	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
 	ClusterType string `pulumi:"clusterType"`
 	// The deletion protection of EMR cluster.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+	// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
 	DeployMode *string `pulumi:"deployMode"`
 	// The log collect strategy of EMR cluster.
 	LogCollectStrategy *string `pulumi:"logCollectStrategy"`
 	// The node attributes of ecs instances which the emr-cluster belongs. See `nodeAttributes` below.
 	NodeAttributes []ClusterNodeAttribute `pulumi:"nodeAttributes"`
-	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+	//
+	// > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
 	NodeGroups []ClusterNodeGroup `pulumi:"nodeGroups"`
-	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.227.0, `paymentType` can be modified.
 	PaymentType *string `pulumi:"paymentType"`
 	// EMR Version, e.g. EMR-5.10.0. You can find the all valid EMR Version in emr web console.
 	ReleaseVersion string `pulumi:"releaseVersion"`
 	// The Id of resource group which the emr-cluster belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
 	SecurityMode *string `pulumi:"securityMode"`
 	// The detail configuration of subscription payment type. See `subscriptionConfig` below.
 	SubscriptionConfig *ClusterSubscriptionConfig `pulumi:"subscriptionConfig"`
@@ -442,25 +458,29 @@ type ClusterArgs struct {
 	BootstrapScripts ClusterBootstrapScriptArrayInput
 	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
 	ClusterName pulumi.StringInput
-	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+	// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
 	ClusterType pulumi.StringInput
 	// The deletion protection of EMR cluster.
 	DeletionProtection pulumi.BoolPtrInput
-	// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+	// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
 	DeployMode pulumi.StringPtrInput
 	// The log collect strategy of EMR cluster.
 	LogCollectStrategy pulumi.StringPtrInput
 	// The node attributes of ecs instances which the emr-cluster belongs. See `nodeAttributes` below.
 	NodeAttributes ClusterNodeAttributeArrayInput
-	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+	// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+	//
+	// > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
 	NodeGroups ClusterNodeGroupArrayInput
-	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.227.0, `paymentType` can be modified.
 	PaymentType pulumi.StringPtrInput
 	// EMR Version, e.g. EMR-5.10.0. You can find the all valid EMR Version in emr web console.
 	ReleaseVersion pulumi.StringInput
 	// The Id of resource group which the emr-cluster belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+	// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
 	SecurityMode pulumi.StringPtrInput
 	// The detail configuration of subscription payment type. See `subscriptionConfig` below.
 	SubscriptionConfig ClusterSubscriptionConfigPtrInput
@@ -575,7 +595,7 @@ func (o ClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
 func (o ClusterOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ClusterType }).(pulumi.StringOutput)
 }
@@ -585,7 +605,7 @@ func (o ClusterOutput) DeletionProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolPtrOutput { return v.DeletionProtection }).(pulumi.BoolPtrOutput)
 }
 
-// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
 func (o ClusterOutput) DeployMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.DeployMode }).(pulumi.StringOutput)
 }
@@ -600,12 +620,16 @@ func (o ClusterOutput) NodeAttributes() ClusterNodeAttributeArrayOutput {
 	return o.ApplyT(func(v *Cluster) ClusterNodeAttributeArrayOutput { return v.NodeAttributes }).(ClusterNodeAttributeArrayOutput)
 }
 
-// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+//
+// > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
 func (o ClusterOutput) NodeGroups() ClusterNodeGroupArrayOutput {
 	return o.ApplyT(func(v *Cluster) ClusterNodeGroupArrayOutput { return v.NodeGroups }).(ClusterNodeGroupArrayOutput)
 }
 
-// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+//
+// > **NOTE:** From version 1.227.0, `paymentType` can be modified.
 func (o ClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -620,7 +644,7 @@ func (o ClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
 func (o ClusterOutput) SecurityMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.SecurityMode }).(pulumi.StringOutput)
 }

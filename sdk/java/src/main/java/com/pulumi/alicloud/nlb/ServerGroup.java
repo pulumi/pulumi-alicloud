@@ -117,12 +117,18 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     /**
      * The protocol version. Valid values:
      * 
+     * - `Ipv4` (default): IPv4
+     * - `DualStack`: dual stack
+     * 
      */
     @Export(name="addressIpVersion", refs={String.class}, tree="[0]")
     private Output<String> addressIpVersion;
 
     /**
      * @return The protocol version. Valid values:
+     * 
+     * - `Ipv4` (default): IPv4
+     * - `DualStack`: dual stack
      * 
      */
     public Output<String> addressIpVersion() {
@@ -143,7 +149,7 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.anyPortEnabled;
     }
     /**
-     * . Field &#39;connection_drain&#39; has been deprecated from provider version 1.231.0. New field &#39;connection_drain_enabled&#39; instead.
+     * . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
      * 
      * @deprecated Field &#39;connection_drain&#39; has been deprecated since provider version 1.214.0. New field &#39;connection_drain_enabled&#39; instead.
      * 
@@ -153,35 +159,35 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     private Output<Boolean> connectionDrain;
 
     /**
-     * @return . Field &#39;connection_drain&#39; has been deprecated from provider version 1.231.0. New field &#39;connection_drain_enabled&#39; instead.
+     * @return . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
      * 
      */
     public Output<Boolean> connectionDrain() {
         return this.connectionDrain;
     }
     /**
-     * Specifies whether to enable connection draining. Valid values:
+     * Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
      * 
      */
     @Export(name="connectionDrainEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> connectionDrainEnabled;
 
     /**
-     * @return Specifies whether to enable connection draining. Valid values:
+     * @return Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
      * 
      */
     public Output<Boolean> connectionDrainEnabled() {
         return this.connectionDrainEnabled;
     }
     /**
-     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
      * 
      */
     @Export(name="connectionDrainTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> connectionDrainTimeout;
 
     /**
-     * @return The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+     * @return The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
      * 
      */
     public Output<Integer> connectionDrainTimeout() {
@@ -240,36 +246,36 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.preserveClientIpEnabled;
     }
     /**
-     * The protocol used to forward requests to the backend servers. Valid values:
+     * The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
      * 
      * - `TCP` (default)
      * - `UDP`
-     * - `TCPSSL`
+     * - `TCP_UDP`
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output<String> protocol;
 
     /**
-     * @return The protocol used to forward requests to the backend servers. Valid values:
+     * @return The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
      * 
      * - `TCP` (default)
      * - `UDP`
-     * - `TCPSSL`
+     * - `TCP_UDP`
      * 
      */
     public Output<String> protocol() {
         return this.protocol;
     }
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the NLB instance is deployed.
+     * @return (String) The ID of the region where the NLB instance is deployed.
      * 
      */
     public Output<String> regionId() {
@@ -292,12 +298,12 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
      * 
-     * - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-     * - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-     * - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-     * - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+     * - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+     * - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+     * - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+     * - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
      * - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
      * 
      */
@@ -305,12 +311,12 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     private Output<String> scheduler;
 
     /**
-     * @return The scheduling algorithm. Valid values:
+     * @return The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
      * 
-     * - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-     * - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-     * - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-     * - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+     * - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+     * - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+     * - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+     * - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
      * - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
      * 
      */
@@ -354,14 +360,14 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.serverGroupType;
     }
     /**
-     * Server group status. Value:
+     * (String) Server group status. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Server group status. Value:
+     * @return (String) Server group status. Value:
      * 
      */
     public Output<String> status() {

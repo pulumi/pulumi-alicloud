@@ -19,6 +19,8 @@ from .get_nas_backup_plans import *
 from .get_oss_backup_plans import *
 from .get_ots_backup_plans import *
 from .get_ots_snapshots import *
+from .get_protected_resource_snapshots import *
+from .get_protected_resources import *
 from .get_replication_vault_regions import *
 from .get_restore_jobs import *
 from .get_server_backup_plans import *

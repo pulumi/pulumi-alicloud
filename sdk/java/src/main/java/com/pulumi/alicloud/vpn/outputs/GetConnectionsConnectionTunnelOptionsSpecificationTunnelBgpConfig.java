@@ -10,67 +10,75 @@ import java.util.Objects;
 
 @CustomType
 public final class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig {
+    /**
+     * @return (String) The BGP status.
+     * 
+     */
     private String bgpStatus;
     /**
-     * @return Local asn.
+     * @return (String) Local asn.
      * 
      */
     private String localAsn;
     /**
-     * @return Local bgp IP.
+     * @return (String) Local bgp IP.
      * 
      */
     private String localBgpIp;
     /**
-     * @return The counterpart autonomous system number.
+     * @return (String) The peer ASN.
      * 
      */
     private String peerAsn;
     /**
-     * @return The BGP address on the other side.
+     * @return (String) The peer BGP IP.
      * 
      */
     private String peerBgpIp;
     /**
-     * @return BGP Tunnel CIDR.
+     * @return (String) BGP Tunnel CIDR.
      * 
      */
     private String tunnelCidr;
 
     private GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig() {}
+    /**
+     * @return (String) The BGP status.
+     * 
+     */
     public String bgpStatus() {
         return this.bgpStatus;
     }
     /**
-     * @return Local asn.
+     * @return (String) Local asn.
      * 
      */
     public String localAsn() {
         return this.localAsn;
     }
     /**
-     * @return Local bgp IP.
+     * @return (String) Local bgp IP.
      * 
      */
     public String localBgpIp() {
         return this.localBgpIp;
     }
     /**
-     * @return The counterpart autonomous system number.
+     * @return (String) The peer ASN.
      * 
      */
     public String peerAsn() {
         return this.peerAsn;
     }
     /**
-     * @return The BGP address on the other side.
+     * @return (String) The peer BGP IP.
      * 
      */
     public String peerBgpIp() {
         return this.peerBgpIp;
     }
     /**
-     * @return BGP Tunnel CIDR.
+     * @return (String) BGP Tunnel CIDR.
      * 
      */
     public String tunnelCidr() {

@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
         public Input<Inputs.DeploymentArtifactJarArtifactGetArgs>? JarArtifact { get; set; }
 
         /// <summary>
-        /// Artifact type
+        /// Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
         /// </summary>
         [Input("kind", required: true)]
         public Input<string> Kind { get; set; } = null!;

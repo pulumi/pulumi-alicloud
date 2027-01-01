@@ -12,32 +12,32 @@ import java.util.Objects;
 @CustomType
 public final class GetZoneRecordsRecord {
     /**
-     * @return The ID of the Private Zone Record.
+     * @return (String) The ID of the Private Zone Record.
      * 
      */
     private String id;
     /**
-     * @return The priority of the MX record.
+     * @return (Int) The priority of the MX record.
      * 
      */
     private Integer priority;
     /**
-     * @return The ID of the Record.
+     * @return (String) The ID of the Record.
      * 
      */
     private String recordId;
     /**
-     * @return The description of the Private Zone Record.
+     * @return (String) The description of the Private Zone Record.
      * 
      */
     private String remark;
     /**
-     * @return The hostname of the Private Zone Record.
+     * @return (String) The hostname of the Private Zone Record.
      * 
      */
     private String resourceRecord;
     /**
-     * @return The hostname of the Private Zone Record.
+     * @return (String) The hostname of the Private Zone Record.
      * 
      */
     private String rr;
@@ -49,59 +49,59 @@ public final class GetZoneRecordsRecord {
      */
     private String status;
     /**
-     * @return The time to live (TTL) of the Private Zone Record.
+     * @return (Int) The time to live (TTL) of the Private Zone Record.
      * 
      */
     private Integer ttl;
     /**
-     * @return The type of the Private Zone Record.
+     * @return (String) The type of the Private Zone Record.
      * 
      */
     private String type;
     /**
-     * @return The value of the Private Zone Record.
+     * @return (String) The value of the Private Zone Record.
      * 
      */
     private String value;
 
     private GetZoneRecordsRecord() {}
     /**
-     * @return The ID of the Private Zone Record.
+     * @return (String) The ID of the Private Zone Record.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The priority of the MX record.
+     * @return (Int) The priority of the MX record.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return The ID of the Record.
+     * @return (String) The ID of the Record.
      * 
      */
     public String recordId() {
         return this.recordId;
     }
     /**
-     * @return The description of the Private Zone Record.
+     * @return (String) The description of the Private Zone Record.
      * 
      */
     public String remark() {
         return this.remark;
     }
     /**
-     * @return The hostname of the Private Zone Record.
+     * @return (String) The hostname of the Private Zone Record.
      * 
      */
     public String resourceRecord() {
         return this.resourceRecord;
     }
     /**
-     * @return The hostname of the Private Zone Record.
+     * @return (String) The hostname of the Private Zone Record.
      * 
      */
     public String rr() {
@@ -117,21 +117,21 @@ public final class GetZoneRecordsRecord {
         return this.status;
     }
     /**
-     * @return The time to live (TTL) of the Private Zone Record.
+     * @return (Int) The time to live (TTL) of the Private Zone Record.
      * 
      */
     public Integer ttl() {
         return this.ttl;
     }
     /**
-     * @return The type of the Private Zone Record.
+     * @return (String) The type of the Private Zone Record.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The value of the Private Zone Record.
+     * @return (String) The value of the Private Zone Record.
      * 
      */
     public String value() {

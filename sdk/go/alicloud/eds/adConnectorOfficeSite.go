@@ -93,7 +93,7 @@ type AdConnectorOfficeSite struct {
 	AdConnectorOfficeSiteName pulumi.StringOutput `pulumi:"adConnectorOfficeSiteName"`
 	// The ad hostname.
 	AdHostname pulumi.StringPtrOutput `pulumi:"adHostname"`
-	// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+	// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
 	Bandwidth pulumi.IntPtrOutput `pulumi:"bandwidth"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringOutput `pulumi:"cenId"`
@@ -101,7 +101,10 @@ type AdConnectorOfficeSite struct {
 	CenOwnerId pulumi.StringPtrOutput `pulumi:"cenOwnerId"`
 	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock pulumi.StringOutput `pulumi:"cidrBlock"`
-	// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	// The method that you use to connect to cloud desktops.
+	//
+	// > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	//
 	// - `INTERNET`: connects clients to cloud desktops only over the Internet.
 	// - `VPC`: connects clients to cloud desktops only over a VPC.
 	// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -114,7 +117,7 @@ type AdConnectorOfficeSite struct {
 	DomainPassword pulumi.StringPtrOutput `pulumi:"domainPassword"`
 	// The username of the domain administrator. The username can be up to 64 characters in length.
 	DomainUserName pulumi.StringPtrOutput `pulumi:"domainUserName"`
-	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
 	EnableAdminAccess pulumi.BoolOutput `pulumi:"enableAdminAccess"`
 	// Specifies whether to enable Internet access.
 	EnableInternetAccess pulumi.BoolOutput `pulumi:"enableInternetAccess"`
@@ -124,7 +127,7 @@ type AdConnectorOfficeSite struct {
 	ProtocolType pulumi.StringPtrOutput `pulumi:"protocolType"`
 	// The AD Connector specifications. Valid values: `1`, `2`.
 	Specification pulumi.IntPtrOutput `pulumi:"specification"`
-	// The resource State.
+	// (String) The resource State.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The DNS address N of the enterprise AD subdomain. If you specify a value for the `subDomainName` parameter but you do not specify a value for this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
 	SubDomainDnsAddresses pulumi.StringArrayOutput `pulumi:"subDomainDnsAddresses"`
@@ -190,7 +193,7 @@ type adConnectorOfficeSiteState struct {
 	AdConnectorOfficeSiteName *string `pulumi:"adConnectorOfficeSiteName"`
 	// The ad hostname.
 	AdHostname *string `pulumi:"adHostname"`
-	// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+	// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
 	Bandwidth *int `pulumi:"bandwidth"`
 	// The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
@@ -198,7 +201,10 @@ type adConnectorOfficeSiteState struct {
 	CenOwnerId *string `pulumi:"cenOwnerId"`
 	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	// The method that you use to connect to cloud desktops.
+	//
+	// > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	//
 	// - `INTERNET`: connects clients to cloud desktops only over the Internet.
 	// - `VPC`: connects clients to cloud desktops only over a VPC.
 	// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -211,7 +217,7 @@ type adConnectorOfficeSiteState struct {
 	DomainPassword *string `pulumi:"domainPassword"`
 	// The username of the domain administrator. The username can be up to 64 characters in length.
 	DomainUserName *string `pulumi:"domainUserName"`
-	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
 	EnableAdminAccess *bool `pulumi:"enableAdminAccess"`
 	// Specifies whether to enable Internet access.
 	EnableInternetAccess *bool `pulumi:"enableInternetAccess"`
@@ -221,7 +227,7 @@ type adConnectorOfficeSiteState struct {
 	ProtocolType *string `pulumi:"protocolType"`
 	// The AD Connector specifications. Valid values: `1`, `2`.
 	Specification *int `pulumi:"specification"`
-	// The resource State.
+	// (String) The resource State.
 	Status *string `pulumi:"status"`
 	// The DNS address N of the enterprise AD subdomain. If you specify a value for the `subDomainName` parameter but you do not specify a value for this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
 	SubDomainDnsAddresses []string `pulumi:"subDomainDnsAddresses"`
@@ -236,7 +242,7 @@ type AdConnectorOfficeSiteState struct {
 	AdConnectorOfficeSiteName pulumi.StringPtrInput
 	// The ad hostname.
 	AdHostname pulumi.StringPtrInput
-	// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+	// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
 	Bandwidth pulumi.IntPtrInput
 	// The ID of the CEN instance.
 	CenId pulumi.StringPtrInput
@@ -244,7 +250,10 @@ type AdConnectorOfficeSiteState struct {
 	CenOwnerId pulumi.StringPtrInput
 	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock pulumi.StringPtrInput
-	// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	// The method that you use to connect to cloud desktops.
+	//
+	// > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	//
 	// - `INTERNET`: connects clients to cloud desktops only over the Internet.
 	// - `VPC`: connects clients to cloud desktops only over a VPC.
 	// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -257,7 +266,7 @@ type AdConnectorOfficeSiteState struct {
 	DomainPassword pulumi.StringPtrInput
 	// The username of the domain administrator. The username can be up to 64 characters in length.
 	DomainUserName pulumi.StringPtrInput
-	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
 	EnableAdminAccess pulumi.BoolPtrInput
 	// Specifies whether to enable Internet access.
 	EnableInternetAccess pulumi.BoolPtrInput
@@ -267,7 +276,7 @@ type AdConnectorOfficeSiteState struct {
 	ProtocolType pulumi.StringPtrInput
 	// The AD Connector specifications. Valid values: `1`, `2`.
 	Specification pulumi.IntPtrInput
-	// The resource State.
+	// (String) The resource State.
 	Status pulumi.StringPtrInput
 	// The DNS address N of the enterprise AD subdomain. If you specify a value for the `subDomainName` parameter but you do not specify a value for this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
 	SubDomainDnsAddresses pulumi.StringArrayInput
@@ -292,7 +301,7 @@ type adConnectorOfficeSiteArgs struct {
 	AdConnectorOfficeSiteName string `pulumi:"adConnectorOfficeSiteName"`
 	// The ad hostname.
 	AdHostname *string `pulumi:"adHostname"`
-	// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+	// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
 	Bandwidth *int `pulumi:"bandwidth"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
@@ -300,7 +309,10 @@ type adConnectorOfficeSiteArgs struct {
 	CenOwnerId *string `pulumi:"cenOwnerId"`
 	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	// The method that you use to connect to cloud desktops.
+	//
+	// > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	//
 	// - `INTERNET`: connects clients to cloud desktops only over the Internet.
 	// - `VPC`: connects clients to cloud desktops only over a VPC.
 	// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -313,7 +325,7 @@ type adConnectorOfficeSiteArgs struct {
 	DomainPassword *string `pulumi:"domainPassword"`
 	// The username of the domain administrator. The username can be up to 64 characters in length.
 	DomainUserName *string `pulumi:"domainUserName"`
-	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
 	EnableAdminAccess *bool `pulumi:"enableAdminAccess"`
 	// Specifies whether to enable Internet access.
 	EnableInternetAccess *bool `pulumi:"enableInternetAccess"`
@@ -337,7 +349,7 @@ type AdConnectorOfficeSiteArgs struct {
 	AdConnectorOfficeSiteName pulumi.StringInput
 	// The ad hostname.
 	AdHostname pulumi.StringPtrInput
-	// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+	// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
 	Bandwidth pulumi.IntPtrInput
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput
@@ -345,7 +357,10 @@ type AdConnectorOfficeSiteArgs struct {
 	CenOwnerId pulumi.StringPtrInput
 	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock pulumi.StringInput
-	// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	// The method that you use to connect to cloud desktops.
+	//
+	// > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+	//
 	// - `INTERNET`: connects clients to cloud desktops only over the Internet.
 	// - `VPC`: connects clients to cloud desktops only over a VPC.
 	// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -358,7 +373,7 @@ type AdConnectorOfficeSiteArgs struct {
 	DomainPassword pulumi.StringPtrInput
 	// The username of the domain administrator. The username can be up to 64 characters in length.
 	DomainUserName pulumi.StringPtrInput
-	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+	// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
 	EnableAdminAccess pulumi.BoolPtrInput
 	// Specifies whether to enable Internet access.
 	EnableInternetAccess pulumi.BoolPtrInput
@@ -473,7 +488,7 @@ func (o AdConnectorOfficeSiteOutput) AdHostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.StringPtrOutput { return v.AdHostname }).(pulumi.StringPtrOutput)
 }
 
-// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
 func (o AdConnectorOfficeSiteOutput) Bandwidth() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.IntPtrOutput { return v.Bandwidth }).(pulumi.IntPtrOutput)
 }
@@ -493,7 +508,10 @@ func (o AdConnectorOfficeSiteOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.StringOutput { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+// The method that you use to connect to cloud desktops.
+//
+// > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+//
 // - `INTERNET`: connects clients to cloud desktops only over the Internet.
 // - `VPC`: connects clients to cloud desktops only over a VPC.
 // - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -521,7 +539,7 @@ func (o AdConnectorOfficeSiteOutput) DomainUserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.StringPtrOutput { return v.DomainUserName }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
 func (o AdConnectorOfficeSiteOutput) EnableAdminAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.BoolOutput { return v.EnableAdminAccess }).(pulumi.BoolOutput)
 }
@@ -546,7 +564,7 @@ func (o AdConnectorOfficeSiteOutput) Specification() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.IntPtrOutput { return v.Specification }).(pulumi.IntPtrOutput)
 }
 
-// The resource State.
+// (String) The resource State.
 func (o AdConnectorOfficeSiteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AdConnectorOfficeSite) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -96,7 +96,7 @@ class ClusterApplicationConfigArgsDict(TypedDict):
     """
     config_scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+    The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
     """
     node_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -124,7 +124,7 @@ class ClusterApplicationConfigArgs:
         :param pulumi.Input[_builtins.str] config_item_key: The configuration item key of application installed.
         :param pulumi.Input[_builtins.str] config_item_value: The configuration item value of application installed.
         :param pulumi.Input[_builtins.str] config_description: The configuration description of application installed.
-        :param pulumi.Input[_builtins.str] config_scope: The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+        :param pulumi.Input[_builtins.str] config_scope: The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
         :param pulumi.Input[_builtins.str] node_group_id: The configuration effected which node group id of emr cluster.
         :param pulumi.Input[_builtins.str] node_group_name: The configuration effected which node group name of emr cluster.
         """
@@ -205,7 +205,7 @@ class ClusterApplicationConfigArgs:
     @pulumi.getter(name="configScope")
     def config_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+        The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
         """
         return pulumi.get(self, "config_scope")
 
@@ -241,11 +241,11 @@ class ClusterApplicationConfigArgs:
 class ClusterBootstrapScriptArgsDict(TypedDict):
     execution_fail_strategy: pulumi.Input[_builtins.str]
     """
-    The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+    The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
     """
     execution_moment: pulumi.Input[_builtins.str]
     """
-    The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+    The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
     """
     node_selector: pulumi.Input['ClusterBootstrapScriptNodeSelectorArgsDict']
     """
@@ -279,8 +279,8 @@ class ClusterBootstrapScriptArgs:
                  script_path: pulumi.Input[_builtins.str],
                  priority: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] execution_fail_strategy: The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
-        :param pulumi.Input[_builtins.str] execution_moment: The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+        :param pulumi.Input[_builtins.str] execution_fail_strategy: The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
+        :param pulumi.Input[_builtins.str] execution_moment: The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
         :param pulumi.Input['ClusterBootstrapScriptNodeSelectorArgs'] node_selector: The bootstrap scripts execution target. See `node_selector` below.
         :param pulumi.Input[_builtins.str] script_args: The bootstrap script args, e.g. "--a=b".
         :param pulumi.Input[_builtins.str] script_name: The bootstrap script name.
@@ -303,7 +303,7 @@ class ClusterBootstrapScriptArgs:
     @pulumi.getter(name="executionFailStrategy")
     def execution_fail_strategy(self) -> pulumi.Input[_builtins.str]:
         """
-        The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+        The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
         """
         return pulumi.get(self, "execution_fail_strategy")
 
@@ -315,7 +315,7 @@ class ClusterBootstrapScriptArgs:
     @pulumi.getter(name="executionMoment")
     def execution_moment(self) -> pulumi.Input[_builtins.str]:
         """
-        The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+        The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
         """
         return pulumi.get(self, "execution_moment")
 
@@ -388,7 +388,7 @@ class ClusterBootstrapScriptArgs:
 class ClusterBootstrapScriptNodeSelectorArgsDict(TypedDict):
     node_select_type: pulumi.Input[_builtins.str]
     """
-    The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+    The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
     """
     node_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     node_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
@@ -420,7 +420,7 @@ class ClusterBootstrapScriptNodeSelectorArgs:
                  node_group_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  node_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] node_select_type: The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+        :param pulumi.Input[_builtins.str] node_select_type: The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_group_ids: The bootstrap scripts execution target node group ids.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_group_names: The bootstrap scripts execution target node group names.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_group_types: The bootstrap scripts execution target node group types.
@@ -450,7 +450,7 @@ class ClusterBootstrapScriptNodeSelectorArgs:
     @pulumi.getter(name="nodeSelectType")
     def node_select_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+        The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
         """
         return pulumi.get(self, "node_select_type")
 
@@ -554,7 +554,7 @@ class ClusterNodeAttributeArgsDict(TypedDict):
     """
     data_disk_kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The kms key id used to encrypt the data disk. It takes effect when data_disk_encrypted is true.
+    The kms key id used to encrypt the data disk. It takes effect when `data_disk_encrypted` is true.
     """
     system_disk_encrypted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -562,7 +562,7 @@ class ClusterNodeAttributeArgsDict(TypedDict):
     """
     system_disk_kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The kms key id used to encrypt the system disk. It takes effect when system_disk_encrypted is true.
+    The kms key id used to encrypt the system disk. It takes effect when `system_disk_encrypted` is true.
     """
 
 @pulumi.input_type
@@ -584,9 +584,9 @@ class ClusterNodeAttributeArgs:
         :param pulumi.Input[_builtins.str] vpc_id: Used to retrieve instances belong to specified VPC.
         :param pulumi.Input[_builtins.str] zone_id: Zone ID, e.g. cn-hangzhou-i
         :param pulumi.Input[_builtins.bool] data_disk_encrypted: Whether to enable data disk encryption.
-        :param pulumi.Input[_builtins.str] data_disk_kms_key_id: The kms key id used to encrypt the data disk. It takes effect when data_disk_encrypted is true.
+        :param pulumi.Input[_builtins.str] data_disk_kms_key_id: The kms key id used to encrypt the data disk. It takes effect when `data_disk_encrypted` is true.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Whether to enable system disk encryption.
-        :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The kms key id used to encrypt the system disk. It takes effect when system_disk_encrypted is true.
+        :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The kms key id used to encrypt the system disk. It takes effect when `system_disk_encrypted` is true.
         """
         pulumi.set(__self__, "key_pair_name", key_pair_name)
         pulumi.set(__self__, "ram_role", ram_role)
@@ -678,7 +678,7 @@ class ClusterNodeAttributeArgs:
     @pulumi.getter(name="dataDiskKmsKeyId")
     def data_disk_kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The kms key id used to encrypt the data disk. It takes effect when data_disk_encrypted is true.
+        The kms key id used to encrypt the data disk. It takes effect when `data_disk_encrypted` is true.
         """
         return pulumi.get(self, "data_disk_kms_key_id")
 
@@ -702,7 +702,7 @@ class ClusterNodeAttributeArgs:
     @pulumi.getter(name="systemDiskKmsKeyId")
     def system_disk_kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The kms key id used to encrypt the system disk. It takes effect when system_disk_encrypted is true.
+        The kms key id used to encrypt the system disk. It takes effect when `system_disk_encrypted` is true.
         """
         return pulumi.get(self, "system_disk_kms_key_id")
 
@@ -718,7 +718,9 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     instance_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    Host Ecs instance types. **NOTE:** From version 1.236.0, `instance_types` can be modified.
+    Host Ecs instance types.
+
+    > **NOTE:** From version 1.236.0, `instance_types` can be modified.
     """
     node_count: pulumi.Input[_builtins.int]
     """
@@ -730,7 +732,7 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     node_group_type: pulumi.Input[_builtins.str]
     """
-    The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+    The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
     """
     system_disk: pulumi.Input['ClusterNodeGroupSystemDiskArgsDict']
     """
@@ -742,7 +744,9 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     additional_security_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
+    Additional security Group IDS for Cluster, you can also specify this key for each node group.
+
+    > **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
     """
     auto_scaling_policy: NotRequired[pulumi.Input[Optional['ClusterNodeGroupAutoScalingPolicyArgsDict']]]
     """
@@ -750,11 +754,15 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     cost_optimized_config: NotRequired[pulumi.Input[Optional['ClusterNodeGroupCostOptimizedConfigArgsDict']]]
     """
-    The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below. **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
+    The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below.
+
+    > **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
     """
     deployment_set_strategy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
+    Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+
+    > **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
     """
     graceful_shutdown: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -762,7 +770,7 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     node_resize_strategy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+    Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
     """
     payment_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -790,11 +798,15 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     vswitch_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
+    Global vSwitch ids, you can also specify it in node group.
+
+    > **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
     """
     with_public_ip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
+    Whether the node has a public IP address enabled.
+
+    > **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
     """
 
 @pulumi.input_type
@@ -823,26 +835,38 @@ class ClusterNodeGroupArgs:
                  with_public_ip: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupDataDiskArgs']]] data_disks: Host Ecs data disks information in this node group. See `data_disks` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Host Ecs instance types. **NOTE:** From version 1.236.0, `instance_types` can be modified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Host Ecs instance types.
+               
+               > **NOTE:** From version 1.236.0, `instance_types` can be modified.
         :param pulumi.Input[_builtins.int] node_count: Host Ecs number in this node group.
         :param pulumi.Input[_builtins.str] node_group_name: The node group name of emr cluster.
-        :param pulumi.Input[_builtins.str] node_group_type: The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+        :param pulumi.Input[_builtins.str] node_group_type: The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
         :param pulumi.Input['ClusterNodeGroupSystemDiskArgs'] system_disk: Host Ecs system disk information in this node group. See `system_disk` below.
         :param pulumi.Input['ClusterNodeGroupAckConfigArgs'] ack_config: The node group of ack configuration for emr cluster to deploying on kubernetes. See `ack_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_security_group_ids: Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_security_group_ids: Additional security Group IDS for Cluster, you can also specify this key for each node group.
+               
+               > **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
         :param pulumi.Input['ClusterNodeGroupAutoScalingPolicyArgs'] auto_scaling_policy: The node group auto scaling policy for emr cluster. See `auto_scaling_policy` below.
-        :param pulumi.Input['ClusterNodeGroupCostOptimizedConfigArgs'] cost_optimized_config: The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below. **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
-        :param pulumi.Input[_builtins.str] deployment_set_strategy: Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
+        :param pulumi.Input['ClusterNodeGroupCostOptimizedConfigArgs'] cost_optimized_config: The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below.
+               
+               > **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
+        :param pulumi.Input[_builtins.str] deployment_set_strategy: Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+               
+               > **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
         :param pulumi.Input[_builtins.bool] graceful_shutdown: Enable emr cluster of task node graceful decommission, ’true’ or ‘false’ .
-        :param pulumi.Input[_builtins.str] node_resize_strategy: Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+        :param pulumi.Input[_builtins.str] node_resize_strategy: Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
         :param pulumi.Input[_builtins.str] payment_type: Payment Type for this cluster. Supported value: PayAsYouGo or Subscription.
         :param pulumi.Input['ClusterNodeGroupPrivatePoolOptionsArgs'] private_pool_options: The node group specific private pool resources. See `private_pool_options` below.
         :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupSpotBidPriceArgs']]] spot_bid_prices: The spot bid prices of a PayAsYouGo instance. See `spot_bid_prices` below.
         :param pulumi.Input[_builtins.bool] spot_instance_remedy: Whether to replace spot instances with newly created spot/onDemand instance when receive a spot recycling message.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy configuration of emr cluster. Valid values: `NoSpot`, `SpotWithPriceLimit`, `SpotAsPriceGo`.
         :param pulumi.Input['ClusterNodeGroupSubscriptionConfigArgs'] subscription_config: The detail configuration of subscription payment type. See `subscription_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
-        :param pulumi.Input[_builtins.bool] with_public_ip: Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: Global vSwitch ids, you can also specify it in node group.
+               
+               > **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
+        :param pulumi.Input[_builtins.bool] with_public_ip: Whether the node has a public IP address enabled.
+               
+               > **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
         """
         pulumi.set(__self__, "data_disks", data_disks)
         pulumi.set(__self__, "instance_types", instance_types)
@@ -897,7 +921,9 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Host Ecs instance types. **NOTE:** From version 1.236.0, `instance_types` can be modified.
+        Host Ecs instance types.
+
+        > **NOTE:** From version 1.236.0, `instance_types` can be modified.
         """
         return pulumi.get(self, "instance_types")
 
@@ -933,7 +959,7 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="nodeGroupType")
     def node_group_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+        The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
         """
         return pulumi.get(self, "node_group_type")
 
@@ -969,7 +995,9 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="additionalSecurityGroupIds")
     def additional_security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
+        Additional security Group IDS for Cluster, you can also specify this key for each node group.
+
+        > **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
         """
         return pulumi.get(self, "additional_security_group_ids")
 
@@ -993,7 +1021,9 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="costOptimizedConfig")
     def cost_optimized_config(self) -> pulumi.Input[Optional['ClusterNodeGroupCostOptimizedConfigArgs']]:
         """
-        The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below. **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
+        The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below.
+
+        > **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
         """
         return pulumi.get(self, "cost_optimized_config")
 
@@ -1005,7 +1035,9 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="deploymentSetStrategy")
     def deployment_set_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
+        Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+
+        > **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
         """
         return pulumi.get(self, "deployment_set_strategy")
 
@@ -1029,7 +1061,7 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="nodeResizeStrategy")
     def node_resize_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+        Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
         """
         return pulumi.get(self, "node_resize_strategy")
 
@@ -1113,7 +1145,9 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
+        Global vSwitch ids, you can also specify it in node group.
+
+        > **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -1125,7 +1159,9 @@ class ClusterNodeGroupArgs:
     @pulumi.getter(name="withPublicIp")
     def with_public_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
+        Whether the node has a public IP address enabled.
+
+        > **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
         """
         return pulumi.get(self, "with_public_ip")
 
@@ -2309,7 +2345,7 @@ class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionArgsDic
     """
     statistics: pulumi.Input[_builtins.str]
     """
-    The statistics for this scaling rule specific metrics trigger.
+    The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
     """
     threshold: pulumi.Input[_builtins.float]
     """
@@ -2331,7 +2367,7 @@ class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionArgs:
         """
         :param pulumi.Input[_builtins.str] comparison_operator: The comparison operator for this scaling rule specific metrics trigger. Invalid values: `EQ`, `NE`, `GT`, `LT`, `GE`, `LE`.
         :param pulumi.Input[_builtins.str] metric_name: The metric name for this scaling rule specific metrics trigger.
-        :param pulumi.Input[_builtins.str] statistics: The statistics for this scaling rule specific metrics trigger.
+        :param pulumi.Input[_builtins.str] statistics: The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
         :param pulumi.Input[_builtins.float] threshold: The threshold for this scaling rule specific metrics trigger.
         :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionTagArgs']]] tags: A mapping of tags to assign to the resource.
         """
@@ -2370,7 +2406,7 @@ class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionArgs:
     @pulumi.getter
     def statistics(self) -> pulumi.Input[_builtins.str]:
         """
-        The statistics for this scaling rule specific metrics trigger.
+        The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
         """
         return pulumi.get(self, "statistics")
 
@@ -2697,7 +2733,9 @@ class ClusterNodeGroupCostOptimizedConfigArgs:
 class ClusterNodeGroupDataDiskArgsDict(TypedDict):
     category: pulumi.Input[_builtins.str]
     """
-    The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+    The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+
+    > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
     """
     size: pulumi.Input[_builtins.int]
     """
@@ -2720,7 +2758,9 @@ class ClusterNodeGroupDataDiskArgs:
                  count: pulumi.Input[Optional[_builtins.int]] = None,
                  performance_level: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] category: The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        :param pulumi.Input[_builtins.str] category: The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+               
+               > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         :param pulumi.Input[_builtins.int] size: The size of a data disk, at least 40. Unit: GiB.
         :param pulumi.Input[_builtins.int] count: The count of a data disk.
         :param pulumi.Input[_builtins.str] performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity.
@@ -2736,7 +2776,9 @@ class ClusterNodeGroupDataDiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+
+        > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         """
         return pulumi.get(self, "category")
 
@@ -2884,7 +2926,7 @@ class ClusterNodeGroupSubscriptionConfigArgsDict(TypedDict):
     """
     payment_duration_unit: pulumi.Input[_builtins.str]
     """
-    If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+    If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
     """
     auto_pay_order: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -2892,7 +2934,7 @@ class ClusterNodeGroupSubscriptionConfigArgsDict(TypedDict):
     """
     auto_renew: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+    Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
     """
     auto_renew_duration: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -2900,7 +2942,7 @@ class ClusterNodeGroupSubscriptionConfigArgsDict(TypedDict):
     """
     auto_renew_duration_unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+    If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
     """
 
 @pulumi.input_type
@@ -2914,11 +2956,11 @@ class ClusterNodeGroupSubscriptionConfigArgs:
                  auto_renew_duration_unit: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.int] payment_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param pulumi.Input[_builtins.str] payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param pulumi.Input[_builtins.str] payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.bool] auto_pay_order: Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
-        :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         :param pulumi.Input[_builtins.int] auto_renew_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param pulumi.Input[_builtins.str] auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param pulumi.Input[_builtins.str] auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         pulumi.set(__self__, "payment_duration", payment_duration)
         pulumi.set(__self__, "payment_duration_unit", payment_duration_unit)
@@ -2947,7 +2989,7 @@ class ClusterNodeGroupSubscriptionConfigArgs:
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> pulumi.Input[_builtins.str]:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -2971,7 +3013,7 @@ class ClusterNodeGroupSubscriptionConfigArgs:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -2995,7 +3037,7 @@ class ClusterNodeGroupSubscriptionConfigArgs:
     @pulumi.getter(name="autoRenewDurationUnit")
     def auto_renew_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "auto_renew_duration_unit")
 
@@ -3007,7 +3049,9 @@ class ClusterNodeGroupSubscriptionConfigArgs:
 class ClusterNodeGroupSystemDiskArgsDict(TypedDict):
     category: pulumi.Input[_builtins.str]
     """
-    The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+    The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+
+    > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
     """
     size: pulumi.Input[_builtins.int]
     """
@@ -3030,7 +3074,9 @@ class ClusterNodeGroupSystemDiskArgs:
                  count: pulumi.Input[Optional[_builtins.int]] = None,
                  performance_level: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] category: The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        :param pulumi.Input[_builtins.str] category: The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+               
+               > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         :param pulumi.Input[_builtins.int] size: The size of a data disk, at least 40. Unit: GiB.
         :param pulumi.Input[_builtins.int] count: The count of a data disk.
         :param pulumi.Input[_builtins.str] performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity.
@@ -3046,7 +3092,9 @@ class ClusterNodeGroupSystemDiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+
+        > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         """
         return pulumi.get(self, "category")
 
@@ -3098,7 +3146,7 @@ class ClusterSubscriptionConfigArgsDict(TypedDict):
     """
     payment_duration_unit: pulumi.Input[_builtins.str]
     """
-    If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+    If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
     """
     auto_pay_order: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -3106,7 +3154,7 @@ class ClusterSubscriptionConfigArgsDict(TypedDict):
     """
     auto_renew: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+    Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
     """
     auto_renew_duration: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3114,7 +3162,7 @@ class ClusterSubscriptionConfigArgsDict(TypedDict):
     """
     auto_renew_duration_unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+    If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
     """
 
 @pulumi.input_type
@@ -3128,11 +3176,11 @@ class ClusterSubscriptionConfigArgs:
                  auto_renew_duration_unit: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.int] payment_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param pulumi.Input[_builtins.str] payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param pulumi.Input[_builtins.str] payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.bool] auto_pay_order: Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
-        :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         :param pulumi.Input[_builtins.int] auto_renew_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param pulumi.Input[_builtins.str] auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param pulumi.Input[_builtins.str] auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         pulumi.set(__self__, "payment_duration", payment_duration)
         pulumi.set(__self__, "payment_duration_unit", payment_duration_unit)
@@ -3161,7 +3209,7 @@ class ClusterSubscriptionConfigArgs:
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> pulumi.Input[_builtins.str]:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -3185,7 +3233,7 @@ class ClusterSubscriptionConfigArgs:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -3209,7 +3257,7 @@ class ClusterSubscriptionConfigArgs:
     @pulumi.getter(name="autoRenewDurationUnit")
     def auto_renew_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "auto_renew_duration_unit")
 

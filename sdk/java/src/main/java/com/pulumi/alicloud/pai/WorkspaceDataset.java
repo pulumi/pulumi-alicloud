@@ -99,8 +99,8 @@ import javax.annotation.Nullable;
 public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
     /**
      * Workspace visibility. The following values are supported:
-     * - PRIVATE (default): indicates that the workspace is visible to itself and the administrator.
-     * - PUBLIC: The workspace is visible to all users.
+     * - `PRIVATE` (default): indicates that the workspace is visible to itself and the administrator.
+     * - `PUBLIC`: The workspace is visible to all users.
      * 
      */
     @Export(name="accessibility", refs={String.class}, tree="[0]")
@@ -108,22 +108,22 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Workspace visibility. The following values are supported:
-     * - PRIVATE (default): indicates that the workspace is visible to itself and the administrator.
-     * - PUBLIC: The workspace is visible to all users.
+     * - `PRIVATE` (default): indicates that the workspace is visible to itself and the administrator.
+     * - `PUBLIC`: The workspace is visible to all users.
      * 
      */
     public Output<String> accessibility() {
         return this.accessibility;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -131,8 +131,8 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
     }
     /**
      * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba cloud file storage (NAS).
      * 
      */
     @Export(name="dataSourceType", refs={String.class}, tree="[0]")
@@ -140,8 +140,8 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba cloud file storage (NAS).
      * 
      */
     public Output<String> dataSourceType() {
@@ -149,11 +149,9 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
     }
     /**
      * The dataset type. The default value is COMMON. The following values are supported:
-     * - COMMON: COMMON.
-     * - PIC: picture.
-     * - TEXT: TEXT.
-     * - VIDEO: VIDEO.
-     * - AUDIO: AUDIO.
+     * - `COMMON`: COMMON.
+     * - `PIC`: picture.
+     * - `TEXT`: TEXT.
      * 
      */
     @Export(name="dataType", refs={String.class}, tree="[0]")
@@ -161,11 +159,9 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The dataset type. The default value is COMMON. The following values are supported:
-     * - COMMON: COMMON.
-     * - PIC: picture.
-     * - TEXT: TEXT.
-     * - VIDEO: VIDEO.
-     * - AUDIO: AUDIO.
+     * - `COMMON`: COMMON.
+     * - `PIC`: picture.
+     * - `TEXT`: TEXT.
      * 
      */
     public Output<String> dataType() {
@@ -220,18 +216,14 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.labels);
     }
     /**
-     * The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/&#34;}`.
      * 
      */
     @Export(name="options", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> options;
 
     /**
-     * @return The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * @return The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/&#34;}`.
      * 
      */
     public Output<Optional<String>> options() {
@@ -239,8 +231,8 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
     }
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     @Export(name="property", refs={String.class}, tree="[0]")
@@ -248,8 +240,8 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     public Output<String> property() {
@@ -277,9 +269,8 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
     }
     /**
      * The data source type. The default value is USER. The following values are supported:
-     * - PAI-PUBLIC-DATASET:PAI public dataset.
-     * - ITAG: The dataset generated by the iTAG module annotation result.
-     * - USER: The data set registered by the USER.
+     * - `ITAG`: The dataset generated by the iTAG module annotation result.
+     * - `USER`: The data set registered by the USER.
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
@@ -287,9 +278,8 @@ public class WorkspaceDataset extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The data source type. The default value is USER. The following values are supported:
-     * - PAI-PUBLIC-DATASET:PAI public dataset.
-     * - ITAG: The dataset generated by the iTAG module annotation result.
-     * - USER: The data set registered by the USER.
+     * - `ITAG`: The dataset generated by the iTAG module annotation result.
+     * - `USER`: The data set registered by the USER.
      * 
      */
     public Output<String> sourceType() {

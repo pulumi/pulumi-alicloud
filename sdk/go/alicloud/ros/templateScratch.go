@@ -76,21 +76,21 @@ import (
 type TemplateScratch struct {
 	pulumi.CustomResourceState
 
-	// The Description of the Template Scratch.
+	// The Description of the Template Scratch. The description can be up to 256 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The execution mode. Valid Values: `Async` or `Sync`.
 	ExecutionMode pulumi.StringPtrOutput `pulumi:"executionMode"`
 	// Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
 	LogicalIdStrategy pulumi.StringOutput `pulumi:"logicalIdStrategy"`
-	// Priority parameter. See the following `Block preferenceParameters`.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters TemplateScratchPreferenceParameterArrayOutput `pulumi:"preferenceParameters"`
-	// Source resource grouping. See the following `Block sourceResourceGroup`.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroup TemplateScratchSourceResourceGroupPtrOutput `pulumi:"sourceResourceGroup"`
-	// Source resource. See the following `Block sourceResources`.
+	// Source Resource. See `sourceResources` below.
 	SourceResources TemplateScratchSourceResourceArrayOutput `pulumi:"sourceResources"`
-	// Source tag. See the following `Block sourceTag`.
+	// Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
 	SourceTag TemplateScratchSourceTagPtrOutput `pulumi:"sourceTag"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
 	TemplateScratchType pulumi.StringOutput `pulumi:"templateScratchType"`
@@ -129,42 +129,42 @@ func GetTemplateScratch(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TemplateScratch resources.
 type templateScratchState struct {
-	// The Description of the Template Scratch.
+	// The Description of the Template Scratch. The description can be up to 256 characters in length.
 	Description *string `pulumi:"description"`
 	// The execution mode. Valid Values: `Async` or `Sync`.
 	ExecutionMode *string `pulumi:"executionMode"`
 	// Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
 	LogicalIdStrategy *string `pulumi:"logicalIdStrategy"`
-	// Priority parameter. See the following `Block preferenceParameters`.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters []TemplateScratchPreferenceParameter `pulumi:"preferenceParameters"`
-	// Source resource grouping. See the following `Block sourceResourceGroup`.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroup *TemplateScratchSourceResourceGroup `pulumi:"sourceResourceGroup"`
-	// Source resource. See the following `Block sourceResources`.
+	// Source Resource. See `sourceResources` below.
 	SourceResources []TemplateScratchSourceResource `pulumi:"sourceResources"`
-	// Source tag. See the following `Block sourceTag`.
+	// Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
 	SourceTag *TemplateScratchSourceTag `pulumi:"sourceTag"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
 	TemplateScratchType *string `pulumi:"templateScratchType"`
 }
 
 type TemplateScratchState struct {
-	// The Description of the Template Scratch.
+	// The Description of the Template Scratch. The description can be up to 256 characters in length.
 	Description pulumi.StringPtrInput
 	// The execution mode. Valid Values: `Async` or `Sync`.
 	ExecutionMode pulumi.StringPtrInput
 	// Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
 	LogicalIdStrategy pulumi.StringPtrInput
-	// Priority parameter. See the following `Block preferenceParameters`.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters TemplateScratchPreferenceParameterArrayInput
-	// Source resource grouping. See the following `Block sourceResourceGroup`.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroup TemplateScratchSourceResourceGroupPtrInput
-	// Source resource. See the following `Block sourceResources`.
+	// Source Resource. See `sourceResources` below.
 	SourceResources TemplateScratchSourceResourceArrayInput
-	// Source tag. See the following `Block sourceTag`.
+	// Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
 	SourceTag TemplateScratchSourceTagPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
 	TemplateScratchType pulumi.StringPtrInput
@@ -181,19 +181,19 @@ func TemplateScratchExists(ctx *pulumi.Context,
 }
 
 type templateScratchArgs struct {
-	// The Description of the Template Scratch.
+	// The Description of the Template Scratch. The description can be up to 256 characters in length.
 	Description *string `pulumi:"description"`
 	// The execution mode. Valid Values: `Async` or `Sync`.
 	ExecutionMode *string `pulumi:"executionMode"`
 	// Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
 	LogicalIdStrategy *string `pulumi:"logicalIdStrategy"`
-	// Priority parameter. See the following `Block preferenceParameters`.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters []TemplateScratchPreferenceParameter `pulumi:"preferenceParameters"`
-	// Source resource grouping. See the following `Block sourceResourceGroup`.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroup *TemplateScratchSourceResourceGroup `pulumi:"sourceResourceGroup"`
-	// Source resource. See the following `Block sourceResources`.
+	// Source Resource. See `sourceResources` below.
 	SourceResources []TemplateScratchSourceResource `pulumi:"sourceResources"`
-	// Source tag. See the following `Block sourceTag`.
+	// Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
 	SourceTag *TemplateScratchSourceTag `pulumi:"sourceTag"`
 	// The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
 	TemplateScratchType string `pulumi:"templateScratchType"`
@@ -201,19 +201,19 @@ type templateScratchArgs struct {
 
 // The set of arguments for constructing a TemplateScratch resource.
 type TemplateScratchArgs struct {
-	// The Description of the Template Scratch.
+	// The Description of the Template Scratch. The description can be up to 256 characters in length.
 	Description pulumi.StringPtrInput
 	// The execution mode. Valid Values: `Async` or `Sync`.
 	ExecutionMode pulumi.StringPtrInput
 	// Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
 	LogicalIdStrategy pulumi.StringPtrInput
-	// Priority parameter. See the following `Block preferenceParameters`.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters TemplateScratchPreferenceParameterArrayInput
-	// Source resource grouping. See the following `Block sourceResourceGroup`.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroup TemplateScratchSourceResourceGroupPtrInput
-	// Source resource. See the following `Block sourceResources`.
+	// Source Resource. See `sourceResources` below.
 	SourceResources TemplateScratchSourceResourceArrayInput
-	// Source tag. See the following `Block sourceTag`.
+	// Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
 	SourceTag TemplateScratchSourceTagPtrInput
 	// The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
 	TemplateScratchType pulumi.StringInput
@@ -306,7 +306,7 @@ func (o TemplateScratchOutput) ToTemplateScratchOutputWithContext(ctx context.Co
 	return o
 }
 
-// The Description of the Template Scratch.
+// The Description of the Template Scratch. The description can be up to 256 characters in length.
 func (o TemplateScratchOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateScratch) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -321,27 +321,27 @@ func (o TemplateScratchOutput) LogicalIdStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v *TemplateScratch) pulumi.StringOutput { return v.LogicalIdStrategy }).(pulumi.StringOutput)
 }
 
-// Priority parameter. See the following `Block preferenceParameters`.
+// Priority parameter. See `preferenceParameters` below.
 func (o TemplateScratchOutput) PreferenceParameters() TemplateScratchPreferenceParameterArrayOutput {
 	return o.ApplyT(func(v *TemplateScratch) TemplateScratchPreferenceParameterArrayOutput { return v.PreferenceParameters }).(TemplateScratchPreferenceParameterArrayOutput)
 }
 
-// Source resource grouping. See the following `Block sourceResourceGroup`.
+// Source Resource grouping. See `sourceResourceGroup` below.
 func (o TemplateScratchOutput) SourceResourceGroup() TemplateScratchSourceResourceGroupPtrOutput {
 	return o.ApplyT(func(v *TemplateScratch) TemplateScratchSourceResourceGroupPtrOutput { return v.SourceResourceGroup }).(TemplateScratchSourceResourceGroupPtrOutput)
 }
 
-// Source resource. See the following `Block sourceResources`.
+// Source Resource. See `sourceResources` below.
 func (o TemplateScratchOutput) SourceResources() TemplateScratchSourceResourceArrayOutput {
 	return o.ApplyT(func(v *TemplateScratch) TemplateScratchSourceResourceArrayOutput { return v.SourceResources }).(TemplateScratchSourceResourceArrayOutput)
 }
 
-// Source tag. See the following `Block sourceTag`.
+// Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
 func (o TemplateScratchOutput) SourceTag() TemplateScratchSourceTagPtrOutput {
 	return o.ApplyT(func(v *TemplateScratch) TemplateScratchSourceTagPtrOutput { return v.SourceTag }).(TemplateScratchSourceTagPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o TemplateScratchOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TemplateScratch) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

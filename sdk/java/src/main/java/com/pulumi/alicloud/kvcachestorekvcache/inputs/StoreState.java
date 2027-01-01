@@ -32,14 +32,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the instance (ISO 8601).
+     * (String) The creation time of the instance (ISO 8601).
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the instance (ISO 8601).
+     * @return (String) The creation time of the instance (ISO 8601).
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -107,14 +107,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+     * (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+     * @return (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -189,7 +189,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the instance (ISO 8601).
+         * @param createTime (String) The creation time of the instance (ISO 8601).
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the instance (ISO 8601).
+         * @param createTime (String) The creation time of the instance (ISO 8601).
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+         * @param status (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+         * @param status (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
          * 
          * @return builder
          * 

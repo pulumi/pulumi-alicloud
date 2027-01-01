@@ -73,15 +73,13 @@ import (
 type ClientUserDefineRule struct {
 	pulumi.CustomResourceState
 
-	// The operation type. Value:
-	// - **0**: plus White
-	// - **1**: Plus Black.
+	// The operation type. Supported values:
 	ActionType pulumi.IntOutput `pulumi:"actionType"`
 	// The custom rule name.
 	ClientUserDefineRuleName pulumi.StringOutput `pulumi:"clientUserDefineRuleName"`
 	// Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
 	Cmdline pulumi.StringPtrOutput `pulumi:"cmdline"`
-	// The creation time of the resource.
+	// (Int) The creation time of the resource.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
 	FilePath pulumi.StringPtrOutput `pulumi:"filePath"`
@@ -96,9 +94,6 @@ type ClientUserDefineRule struct {
 	// Parent process path.
 	ParentProcPath pulumi.StringPtrOutput `pulumi:"parentProcPath"`
 	// The operating system type. Value:
-	// - **windows**:widows
-	// - **linux**:linux
-	// - **all**: all.
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
 	PortStr pulumi.StringOutput `pulumi:"portStr"`
@@ -108,14 +103,7 @@ type ClientUserDefineRule struct {
 	RegistryContent pulumi.StringPtrOutput `pulumi:"registryContent"`
 	// The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
 	RegistryKey pulumi.StringPtrOutput `pulumi:"registryKey"`
-	// The rule type. Value:
-	// - **1**: Process hash
-	// - **2**: command line
-	// - **3**: Process network
-	// - **4**: File reading and writing
-	// - **5**: Operate the registry
-	// - **6**: Load Dynamic Link Library
-	// - **7**: File Rename.
+	// The rule type. Supported values:
 	Type pulumi.IntOutput `pulumi:"type"`
 }
 
@@ -161,15 +149,13 @@ func GetClientUserDefineRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ClientUserDefineRule resources.
 type clientUserDefineRuleState struct {
-	// The operation type. Value:
-	// - **0**: plus White
-	// - **1**: Plus Black.
+	// The operation type. Supported values:
 	ActionType *int `pulumi:"actionType"`
 	// The custom rule name.
 	ClientUserDefineRuleName *string `pulumi:"clientUserDefineRuleName"`
 	// Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
 	Cmdline *string `pulumi:"cmdline"`
-	// The creation time of the resource.
+	// (Int) The creation time of the resource.
 	CreateTime *int `pulumi:"createTime"`
 	// The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
 	FilePath *string `pulumi:"filePath"`
@@ -184,9 +170,6 @@ type clientUserDefineRuleState struct {
 	// Parent process path.
 	ParentProcPath *string `pulumi:"parentProcPath"`
 	// The operating system type. Value:
-	// - **windows**:widows
-	// - **linux**:linux
-	// - **all**: all.
 	Platform *string `pulumi:"platform"`
 	// The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
 	PortStr *string `pulumi:"portStr"`
@@ -196,27 +179,18 @@ type clientUserDefineRuleState struct {
 	RegistryContent *string `pulumi:"registryContent"`
 	// The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
 	RegistryKey *string `pulumi:"registryKey"`
-	// The rule type. Value:
-	// - **1**: Process hash
-	// - **2**: command line
-	// - **3**: Process network
-	// - **4**: File reading and writing
-	// - **5**: Operate the registry
-	// - **6**: Load Dynamic Link Library
-	// - **7**: File Rename.
+	// The rule type. Supported values:
 	Type *int `pulumi:"type"`
 }
 
 type ClientUserDefineRuleState struct {
-	// The operation type. Value:
-	// - **0**: plus White
-	// - **1**: Plus Black.
+	// The operation type. Supported values:
 	ActionType pulumi.IntPtrInput
 	// The custom rule name.
 	ClientUserDefineRuleName pulumi.StringPtrInput
 	// Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
 	Cmdline pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (Int) The creation time of the resource.
 	CreateTime pulumi.IntPtrInput
 	// The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
 	FilePath pulumi.StringPtrInput
@@ -231,9 +205,6 @@ type ClientUserDefineRuleState struct {
 	// Parent process path.
 	ParentProcPath pulumi.StringPtrInput
 	// The operating system type. Value:
-	// - **windows**:widows
-	// - **linux**:linux
-	// - **all**: all.
 	Platform pulumi.StringPtrInput
 	// The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
 	PortStr pulumi.StringPtrInput
@@ -243,14 +214,7 @@ type ClientUserDefineRuleState struct {
 	RegistryContent pulumi.StringPtrInput
 	// The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
 	RegistryKey pulumi.StringPtrInput
-	// The rule type. Value:
-	// - **1**: Process hash
-	// - **2**: command line
-	// - **3**: Process network
-	// - **4**: File reading and writing
-	// - **5**: Operate the registry
-	// - **6**: Load Dynamic Link Library
-	// - **7**: File Rename.
+	// The rule type. Supported values:
 	Type pulumi.IntPtrInput
 }
 
@@ -265,9 +229,7 @@ func ClientUserDefineRuleExists(ctx *pulumi.Context,
 }
 
 type clientUserDefineRuleArgs struct {
-	// The operation type. Value:
-	// - **0**: plus White
-	// - **1**: Plus Black.
+	// The operation type. Supported values:
 	ActionType int `pulumi:"actionType"`
 	// The custom rule name.
 	ClientUserDefineRuleName string `pulumi:"clientUserDefineRuleName"`
@@ -286,9 +248,6 @@ type clientUserDefineRuleArgs struct {
 	// Parent process path.
 	ParentProcPath *string `pulumi:"parentProcPath"`
 	// The operating system type. Value:
-	// - **windows**:widows
-	// - **linux**:linux
-	// - **all**: all.
 	Platform string `pulumi:"platform"`
 	// The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
 	PortStr *string `pulumi:"portStr"`
@@ -298,22 +257,13 @@ type clientUserDefineRuleArgs struct {
 	RegistryContent *string `pulumi:"registryContent"`
 	// The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
 	RegistryKey *string `pulumi:"registryKey"`
-	// The rule type. Value:
-	// - **1**: Process hash
-	// - **2**: command line
-	// - **3**: Process network
-	// - **4**: File reading and writing
-	// - **5**: Operate the registry
-	// - **6**: Load Dynamic Link Library
-	// - **7**: File Rename.
+	// The rule type. Supported values:
 	Type int `pulumi:"type"`
 }
 
 // The set of arguments for constructing a ClientUserDefineRule resource.
 type ClientUserDefineRuleArgs struct {
-	// The operation type. Value:
-	// - **0**: plus White
-	// - **1**: Plus Black.
+	// The operation type. Supported values:
 	ActionType pulumi.IntInput
 	// The custom rule name.
 	ClientUserDefineRuleName pulumi.StringInput
@@ -332,9 +282,6 @@ type ClientUserDefineRuleArgs struct {
 	// Parent process path.
 	ParentProcPath pulumi.StringPtrInput
 	// The operating system type. Value:
-	// - **windows**:widows
-	// - **linux**:linux
-	// - **all**: all.
 	Platform pulumi.StringInput
 	// The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
 	PortStr pulumi.StringPtrInput
@@ -344,14 +291,7 @@ type ClientUserDefineRuleArgs struct {
 	RegistryContent pulumi.StringPtrInput
 	// The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
 	RegistryKey pulumi.StringPtrInput
-	// The rule type. Value:
-	// - **1**: Process hash
-	// - **2**: command line
-	// - **3**: Process network
-	// - **4**: File reading and writing
-	// - **5**: Operate the registry
-	// - **6**: Load Dynamic Link Library
-	// - **7**: File Rename.
+	// The rule type. Supported values:
 	Type pulumi.IntInput
 }
 
@@ -442,9 +382,7 @@ func (o ClientUserDefineRuleOutput) ToClientUserDefineRuleOutputWithContext(ctx 
 	return o
 }
 
-// The operation type. Value:
-// - **0**: plus White
-// - **1**: Plus Black.
+// The operation type. Supported values:
 func (o ClientUserDefineRuleOutput) ActionType() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClientUserDefineRule) pulumi.IntOutput { return v.ActionType }).(pulumi.IntOutput)
 }
@@ -459,7 +397,7 @@ func (o ClientUserDefineRuleOutput) Cmdline() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClientUserDefineRule) pulumi.StringPtrOutput { return v.Cmdline }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource.
+// (Int) The creation time of the resource.
 func (o ClientUserDefineRuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClientUserDefineRule) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -495,9 +433,6 @@ func (o ClientUserDefineRuleOutput) ParentProcPath() pulumi.StringPtrOutput {
 }
 
 // The operating system type. Value:
-// - **windows**:widows
-// - **linux**:linux
-// - **all**: all.
 func (o ClientUserDefineRuleOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientUserDefineRule) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
@@ -522,14 +457,7 @@ func (o ClientUserDefineRuleOutput) RegistryKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClientUserDefineRule) pulumi.StringPtrOutput { return v.RegistryKey }).(pulumi.StringPtrOutput)
 }
 
-// The rule type. Value:
-// - **1**: Process hash
-// - **2**: command line
-// - **3**: Process network
-// - **4**: File reading and writing
-// - **5**: Operate the registry
-// - **6**: Load Dynamic Link Library
-// - **7**: File Rename.
+// The rule type. Supported values:
 func (o ClientUserDefineRuleOutput) Type() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClientUserDefineRule) pulumi.IntOutput { return v.Type }).(pulumi.IntOutput)
 }

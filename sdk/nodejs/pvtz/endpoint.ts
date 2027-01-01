@@ -124,7 +124,9 @@ export class Endpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointName: pulumi.Output<string>;
     /**
-     * The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * The Ip Configs. See `ipConfigs` below.
+     *
+     * > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      */
     declare public readonly ipConfigs: pulumi.Output<outputs.pvtz.EndpointIpConfig[]>;
     /**
@@ -132,7 +134,7 @@ export class Endpoint extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+     * (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -201,7 +203,9 @@ export interface EndpointState {
      */
     endpointName?: pulumi.Input<string | undefined>;
     /**
-     * The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * The Ip Configs. See `ipConfigs` below.
+     *
+     * > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      */
     ipConfigs?: pulumi.Input<pulumi.Input<inputs.pvtz.EndpointIpConfig>[] | undefined>;
     /**
@@ -209,7 +213,7 @@ export interface EndpointState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+     * (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -231,7 +235,9 @@ export interface EndpointArgs {
      */
     endpointName: pulumi.Input<string>;
     /**
-     * The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * The Ip Configs. See `ipConfigs` below.
+     *
+     * > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      */
     ipConfigs: pulumi.Input<pulumi.Input<inputs.pvtz.EndpointIpConfig>[]>;
     /**

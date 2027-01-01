@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class ServiceMeshNetwork
     {
         /// <summary>
-        /// Security group ID
+        /// (String) Security group ID
         /// </summary>
         public readonly string? SecurityGroupId;
         /// <summary>

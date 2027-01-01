@@ -76,9 +76,9 @@ type GetIndustrialPidOrganizationsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Pid Organization names.
+	// (List) A list of Pid Organization names.
 	Names []string `pulumi:"names"`
-	// A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+	// A list of Brain Industrial Pid Organizations.
 	Organizations        []GetIndustrialPidOrganizationsOrganization `pulumi:"organizations"`
 	OutputFile           *string                                     `pulumi:"outputFile"`
 	ParentOrganizationId *string                                     `pulumi:"parentOrganizationId"`
@@ -133,12 +133,12 @@ func (o GetIndustrialPidOrganizationsResultOutput) NameRegex() pulumi.StringPtrO
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Pid Organization names.
+// (List) A list of Pid Organization names.
 func (o GetIndustrialPidOrganizationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+// A list of Brain Industrial Pid Organizations.
 func (o GetIndustrialPidOrganizationsResultOutput) Organizations() GetIndustrialPidOrganizationsOrganizationArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsResult) []GetIndustrialPidOrganizationsOrganization {
 		return v.Organizations

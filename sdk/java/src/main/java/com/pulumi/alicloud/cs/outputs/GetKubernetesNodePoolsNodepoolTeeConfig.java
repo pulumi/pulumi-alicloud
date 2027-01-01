@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolTeeConfig {
     /**
-     * @return Specifies whether to enable confidential computing for the cluster.
+     * @return (Bool) Specifies whether to enable confidential computing for the cluster.
      * 
      */
     private Boolean teeEnable;
 
     private GetKubernetesNodePoolsNodepoolTeeConfig() {}
     /**
-     * @return Specifies whether to enable confidential computing for the cluster.
+     * @return (Bool) Specifies whether to enable confidential computing for the cluster.
      * 
      */
     public Boolean teeEnable() {

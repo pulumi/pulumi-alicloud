@@ -18,14 +18,14 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetGatewaysArgs Empty = new GetGatewaysArgs();
 
     /**
-     * Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;.
+     * Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;. Valid values: `Normal`, `FinancialLocked`.
      * 
      */
     @Import(name="businessStatus")
     private @Nullable Output<String> businessStatus;
 
     /**
-     * @return Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;.
+     * @return Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;. Valid values: `Normal`, `FinancialLocked`.
      * 
      */
     public Optional<Output<String>> businessStatus() {
@@ -129,14 +129,14 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+     * Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
      * 
      */
     @Import(name="sslVpn")
     private @Nullable Output<String> sslVpn;
 
     /**
-     * @return Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+     * @return Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
      * 
      */
     public Optional<Output<String>> sslVpn() {
@@ -144,14 +144,14 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;.
+     * Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;. Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;.
+     * @return Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;. Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -207,7 +207,7 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param businessStatus Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;.
+         * @param businessStatus Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;. Valid values: `Normal`, `FinancialLocked`.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param businessStatus Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;.
+         * @param businessStatus Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;. Valid values: `Normal`, `FinancialLocked`.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sslVpn Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+         * @param sslVpn Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sslVpn Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+         * @param sslVpn Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;.
+         * @param status Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;. Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
          * 
          * @return builder
          * 
@@ -402,7 +402,7 @@ public final class GetGatewaysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;.
+         * @param status Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;. Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
          * 
          * @return builder
          * 

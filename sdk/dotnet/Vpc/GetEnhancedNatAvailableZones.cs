@@ -131,12 +131,12 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of available zones IDs by the enhanced NAT gateway.
+        /// (List) A list of available zones IDs by the enhanced NAT gateway.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of available zones. Each element contains the following attributes:
+        /// A list of available zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnhancedNatAvailableZonesZoneResult> Zones;
 

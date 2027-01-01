@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
     public sealed class ShardingNetworkPrivateAddressNetworkAddressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The remaining duration of the classic network endpoint.
+        /// (String) The remaining duration of the classic network endpoint.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
 
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The connection string of the instance.
         /// </summary>
         [Input("networkAddress")]
         public Input<string>? NetworkAddress { get; set; }
 
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The network type of the instance.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
@@ -43,31 +43,31 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
         public Input<string>? NodeId { get; set; }
 
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
 
         /// <summary>
-        /// The port that is used to connect to the instance.
+        /// (String) The port that is used to connect to the instance.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The ID of the vSwitch in the VPC.
+        /// (String) The ID of the vSwitch in the VPC.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

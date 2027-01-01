@@ -113,7 +113,7 @@ import (
 type PrivateDns struct {
 	pulumi.CustomResourceState
 
-	// The id of Private DNS instance
+	// (String) The id of Private DNS instance
 	AccessInstanceId pulumi.StringOutput `pulumi:"accessInstanceId"`
 	// The name of Private DNS instance
 	AccessInstanceName pulumi.StringOutput `pulumi:"accessInstanceName"`
@@ -121,7 +121,9 @@ type PrivateDns struct {
 	DomainNameLists pulumi.StringArrayOutput `pulumi:"domainNameLists"`
 	// The type of firewall
 	FirewallTypes pulumi.StringArrayOutput `pulumi:"firewallTypes"`
-	// IP protocol
+	// The IP protocol. Supported values:
+	// - `TCP`: TCP protocol.
+	// - `UDP`: UDP protocol.
 	IpProtocol pulumi.StringPtrOutput `pulumi:"ipProtocol"`
 	// The member Uid
 	MemberUid pulumi.IntPtrOutput `pulumi:"memberUid"`
@@ -133,7 +135,9 @@ type PrivateDns struct {
 	PrimaryVswitchId pulumi.StringPtrOutput `pulumi:"primaryVswitchId"`
 	// Primary zone switch IP
 	PrimaryVswitchIp pulumi.StringPtrOutput `pulumi:"primaryVswitchIp"`
-	// The type of Private DNS instance
+	// The type of the private DNS instance. Supported values:
+	// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+	// - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
 	PrivateDnsType pulumi.StringOutput `pulumi:"privateDnsType"`
 	// The region ID of Private DNS instance
 	RegionNo pulumi.StringOutput `pulumi:"regionNo"`
@@ -143,7 +147,7 @@ type PrivateDns struct {
 	StandbyVswitchId pulumi.StringPtrOutput `pulumi:"standbyVswitchId"`
 	// Standby zone switch IP address
 	StandbyVswitchIp pulumi.StringPtrOutput `pulumi:"standbyVswitchIp"`
-	// status
+	// (String) status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -194,7 +198,7 @@ func GetPrivateDns(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PrivateDns resources.
 type privateDnsState struct {
-	// The id of Private DNS instance
+	// (String) The id of Private DNS instance
 	AccessInstanceId *string `pulumi:"accessInstanceId"`
 	// The name of Private DNS instance
 	AccessInstanceName *string `pulumi:"accessInstanceName"`
@@ -202,7 +206,9 @@ type privateDnsState struct {
 	DomainNameLists []string `pulumi:"domainNameLists"`
 	// The type of firewall
 	FirewallTypes []string `pulumi:"firewallTypes"`
-	// IP protocol
+	// The IP protocol. Supported values:
+	// - `TCP`: TCP protocol.
+	// - `UDP`: UDP protocol.
 	IpProtocol *string `pulumi:"ipProtocol"`
 	// The member Uid
 	MemberUid *int `pulumi:"memberUid"`
@@ -214,7 +220,9 @@ type privateDnsState struct {
 	PrimaryVswitchId *string `pulumi:"primaryVswitchId"`
 	// Primary zone switch IP
 	PrimaryVswitchIp *string `pulumi:"primaryVswitchIp"`
-	// The type of Private DNS instance
+	// The type of the private DNS instance. Supported values:
+	// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+	// - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
 	PrivateDnsType *string `pulumi:"privateDnsType"`
 	// The region ID of Private DNS instance
 	RegionNo *string `pulumi:"regionNo"`
@@ -224,14 +232,14 @@ type privateDnsState struct {
 	StandbyVswitchId *string `pulumi:"standbyVswitchId"`
 	// Standby zone switch IP address
 	StandbyVswitchIp *string `pulumi:"standbyVswitchIp"`
-	// status
+	// (String) status
 	Status *string `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 type PrivateDnsState struct {
-	// The id of Private DNS instance
+	// (String) The id of Private DNS instance
 	AccessInstanceId pulumi.StringPtrInput
 	// The name of Private DNS instance
 	AccessInstanceName pulumi.StringPtrInput
@@ -239,7 +247,9 @@ type PrivateDnsState struct {
 	DomainNameLists pulumi.StringArrayInput
 	// The type of firewall
 	FirewallTypes pulumi.StringArrayInput
-	// IP protocol
+	// The IP protocol. Supported values:
+	// - `TCP`: TCP protocol.
+	// - `UDP`: UDP protocol.
 	IpProtocol pulumi.StringPtrInput
 	// The member Uid
 	MemberUid pulumi.IntPtrInput
@@ -251,7 +261,9 @@ type PrivateDnsState struct {
 	PrimaryVswitchId pulumi.StringPtrInput
 	// Primary zone switch IP
 	PrimaryVswitchIp pulumi.StringPtrInput
-	// The type of Private DNS instance
+	// The type of the private DNS instance. Supported values:
+	// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+	// - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
 	PrivateDnsType pulumi.StringPtrInput
 	// The region ID of Private DNS instance
 	RegionNo pulumi.StringPtrInput
@@ -261,7 +273,7 @@ type PrivateDnsState struct {
 	StandbyVswitchId pulumi.StringPtrInput
 	// Standby zone switch IP address
 	StandbyVswitchIp pulumi.StringPtrInput
-	// status
+	// (String) status
 	Status pulumi.StringPtrInput
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -284,7 +296,9 @@ type privateDnsArgs struct {
 	DomainNameLists []string `pulumi:"domainNameLists"`
 	// The type of firewall
 	FirewallTypes []string `pulumi:"firewallTypes"`
-	// IP protocol
+	// The IP protocol. Supported values:
+	// - `TCP`: TCP protocol.
+	// - `UDP`: UDP protocol.
 	IpProtocol *string `pulumi:"ipProtocol"`
 	// The member Uid
 	MemberUid *int `pulumi:"memberUid"`
@@ -296,7 +310,9 @@ type privateDnsArgs struct {
 	PrimaryVswitchId *string `pulumi:"primaryVswitchId"`
 	// Primary zone switch IP
 	PrimaryVswitchIp *string `pulumi:"primaryVswitchIp"`
-	// The type of Private DNS instance
+	// The type of the private DNS instance. Supported values:
+	// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+	// - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
 	PrivateDnsType string `pulumi:"privateDnsType"`
 	// The region ID of Private DNS instance
 	RegionNo string `pulumi:"regionNo"`
@@ -318,7 +334,9 @@ type PrivateDnsArgs struct {
 	DomainNameLists pulumi.StringArrayInput
 	// The type of firewall
 	FirewallTypes pulumi.StringArrayInput
-	// IP protocol
+	// The IP protocol. Supported values:
+	// - `TCP`: TCP protocol.
+	// - `UDP`: UDP protocol.
 	IpProtocol pulumi.StringPtrInput
 	// The member Uid
 	MemberUid pulumi.IntPtrInput
@@ -330,7 +348,9 @@ type PrivateDnsArgs struct {
 	PrimaryVswitchId pulumi.StringPtrInput
 	// Primary zone switch IP
 	PrimaryVswitchIp pulumi.StringPtrInput
-	// The type of Private DNS instance
+	// The type of the private DNS instance. Supported values:
+	// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+	// - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
 	PrivateDnsType pulumi.StringInput
 	// The region ID of Private DNS instance
 	RegionNo pulumi.StringInput
@@ -431,7 +451,7 @@ func (o PrivateDnsOutput) ToPrivateDnsOutputWithContext(ctx context.Context) Pri
 	return o
 }
 
-// The id of Private DNS instance
+// (String) The id of Private DNS instance
 func (o PrivateDnsOutput) AccessInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringOutput { return v.AccessInstanceId }).(pulumi.StringOutput)
 }
@@ -451,7 +471,9 @@ func (o PrivateDnsOutput) FirewallTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringArrayOutput { return v.FirewallTypes }).(pulumi.StringArrayOutput)
 }
 
-// IP protocol
+// The IP protocol. Supported values:
+// - `TCP`: TCP protocol.
+// - `UDP`: UDP protocol.
 func (o PrivateDnsOutput) IpProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringPtrOutput { return v.IpProtocol }).(pulumi.StringPtrOutput)
 }
@@ -481,7 +503,9 @@ func (o PrivateDnsOutput) PrimaryVswitchIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringPtrOutput { return v.PrimaryVswitchIp }).(pulumi.StringPtrOutput)
 }
 
-// The type of Private DNS instance
+// The type of the private DNS instance. Supported values:
+// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+// - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
 func (o PrivateDnsOutput) PrivateDnsType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringOutput { return v.PrivateDnsType }).(pulumi.StringOutput)
 }
@@ -506,7 +530,7 @@ func (o PrivateDnsOutput) StandbyVswitchIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringPtrOutput { return v.StandbyVswitchIp }).(pulumi.StringPtrOutput)
 }
 
-// status
+// (String) status
 func (o PrivateDnsOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateDns) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

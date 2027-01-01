@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetSwitchesVswitch {
     /**
-     * @return The available ip address count of the vSwitch.
+     * @return (Int) The available ip address count of the vSwitch.
      * 
      */
     private Integer availableIpAddressCount;
@@ -24,27 +24,27 @@ public final class GetSwitchesVswitch {
      */
     private String cidrBlock;
     /**
-     * @return Time of creation.
+     * @return (String) Time of creation.
      * 
      */
     private String creationTime;
     /**
-     * @return Description of the vSwitch.
+     * @return (String) Description of the vSwitch.
      * 
      */
     private String description;
     /**
-     * @return Whether the IPv6 function is enabled in the vSwitch.
+     * @return (Bool) Whether the IPv6 function is enabled in the vSwitch.
      * 
      */
     private Boolean enableIpv6;
     /**
-     * @return ID of the vSwitch.
+     * @return (String) ID of the vSwitch.
      * 
      */
     private String id;
     /**
-     * @return The IPv6 CIDR block of the switch.
+     * @return (String) The IPv6 CIDR block of the switch.
      * 
      */
     private String ipv6CidrBlock;
@@ -54,7 +54,7 @@ public final class GetSwitchesVswitch {
      */
     private Boolean isDefault;
     /**
-     * @return Name of the vSwitch.
+     * @return (String) Name of the vSwitch.
      * 
      */
     private String name;
@@ -84,7 +84,7 @@ public final class GetSwitchesVswitch {
      */
     private String vpcId;
     /**
-     * @return ID of the vSwitch.
+     * @return (String) ID of the vSwitch.
      * 
      */
     private String vswitchId;
@@ -101,7 +101,7 @@ public final class GetSwitchesVswitch {
 
     private GetSwitchesVswitch() {}
     /**
-     * @return The available ip address count of the vSwitch.
+     * @return (Int) The available ip address count of the vSwitch.
      * 
      */
     public Integer availableIpAddressCount() {
@@ -115,35 +115,35 @@ public final class GetSwitchesVswitch {
         return this.cidrBlock;
     }
     /**
-     * @return Time of creation.
+     * @return (String) Time of creation.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Description of the vSwitch.
+     * @return (String) Description of the vSwitch.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Whether the IPv6 function is enabled in the vSwitch.
+     * @return (Bool) Whether the IPv6 function is enabled in the vSwitch.
      * 
      */
     public Boolean enableIpv6() {
         return this.enableIpv6;
     }
     /**
-     * @return ID of the vSwitch.
+     * @return (String) ID of the vSwitch.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IPv6 CIDR block of the switch.
+     * @return (String) The IPv6 CIDR block of the switch.
      * 
      */
     public String ipv6CidrBlock() {
@@ -157,7 +157,7 @@ public final class GetSwitchesVswitch {
         return this.isDefault;
     }
     /**
-     * @return Name of the vSwitch.
+     * @return (String) Name of the vSwitch.
      * 
      */
     public String name() {
@@ -199,7 +199,7 @@ public final class GetSwitchesVswitch {
         return this.vpcId;
     }
     /**
-     * @return ID of the vSwitch.
+     * @return (String) ID of the vSwitch.
      * 
      */
     public String vswitchId() {

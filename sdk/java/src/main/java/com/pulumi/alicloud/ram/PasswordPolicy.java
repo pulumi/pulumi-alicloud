@@ -109,7 +109,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
      * Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
      * Value range: 0~32.
-     * Default value: 0, which means that the password retry constraint is not enabled.
+     * Default value: `0`, which means that the password retry constraint is not enabled.
      * 
      */
     @Export(name="maxLoginAttemps", refs={Integer.class}, tree="[0]")
@@ -118,7 +118,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
      * @return Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
      * Value range: 0~32.
-     * Default value: 0, which means that the password retry constraint is not enabled.
+     * Default value: `0`, which means that the password retry constraint is not enabled.
      * 
      */
     public Output<Optional<Integer>> maxLoginAttemps() {
@@ -127,7 +127,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
      * Password validity period.
      * Value range: 0~1095. Unit: days.
-     * Default value: 0, which means never expires.
+     * Default value: `0`, which means never expires.
      * 
      */
     @Export(name="maxPasswordAge", refs={Integer.class}, tree="[0]")
@@ -136,7 +136,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
      * @return Password validity period.
      * Value range: 0~1095. Unit: days.
-     * Default value: 0, which means never expires.
+     * Default value: `0`, which means never expires.
      * 
      */
     public Output<Optional<Integer>> maxPasswordAge() {
@@ -144,7 +144,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The minimum number of unique characters in the password.
-     * Valid values: 0 to 8.
+     * Valid values: `0` to `8`.
      * The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
      * 
      */
@@ -153,7 +153,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The minimum number of unique characters in the password.
-     * Valid values: 0 to 8.
+     * Valid values: `0` to `8`.
      * The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
      * 
      */
@@ -162,7 +162,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The minimum number of characters in the password.
-     * Valid values: 8 to 32. Default value: 8.
+     * Valid values: `8` to `32`. Default value: `8`.
      * 
      */
     @Export(name="minimumPasswordLength", refs={Integer.class}, tree="[0]")
@@ -170,7 +170,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The minimum number of characters in the password.
-     * Valid values: 8 to 32. Default value: 8.
+     * Valid values: `8` to `32`. Default value: `8`.
      * 
      */
     public Output<Integer> minimumPasswordLength() {
@@ -197,7 +197,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
      * Historical password check policy.
      * Do not use the previous N Passwords. The value range of N is 0 to 24.
-     * Default value: 0, indicating that the historical password check policy is not enabled.
+     * Default value: `0`, indicating that the historical password check policy is not enabled.
      * 
      */
     @Export(name="passwordReusePrevention", refs={Integer.class}, tree="[0]")
@@ -206,7 +206,7 @@ public class PasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
      * @return Historical password check policy.
      * Do not use the previous N Passwords. The value range of N is 0 to 24.
-     * Default value: 0, indicating that the historical password check policy is not enabled.
+     * Default value: `0`, indicating that the historical password check policy is not enabled.
      * 
      */
     public Output<Optional<Integer>> passwordReusePrevention() {

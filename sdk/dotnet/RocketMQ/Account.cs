@@ -59,10 +59,6 @@ namespace Pulumi.AliCloud.RocketMQ
     ///         InstanceName = name,
     ///         SubSeriesCode = "cluster_ha",
     ///         Remark = "example",
-    ///         Software = new AliCloud.RocketMQ.Inputs.RocketMQInstanceSoftwareArgs
-    ///         {
-    ///             MaintainTime = "02:00-06:00",
-    ///         },
     ///         Tags = 
     ///         {
     ///             { "Created", "TF" },
@@ -105,6 +101,7 @@ namespace Pulumi.AliCloud.RocketMQ
     ///         InstanceId = default9hAb83.Id,
     ///         Username = "tfexample",
     ///         Password = "1741835136",
+    ///         Remark = "remark-example",
     ///     });
     /// 
     /// });
@@ -140,6 +137,12 @@ namespace Pulumi.AliCloud.RocketMQ
         /// </summary>
         [Output("password")]
         public Output<string> Password { get; private set; } = null!;
+
+        /// <summary>
+        /// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+        /// </summary>
+        [Output("remark")]
+        public Output<string> Remark { get; private set; } = null!;
 
         /// <summary>
         /// The username of the account.
@@ -212,6 +215,12 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string> Password { get; set; } = null!;
 
         /// <summary>
+        /// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+        /// </summary>
+        [Input("remark")]
+        public Input<string>? Remark { get; set; }
+
+        /// <summary>
         /// The username of the account.
         /// </summary>
         [Input("username", required: true)]
@@ -242,6 +251,12 @@ namespace Pulumi.AliCloud.RocketMQ
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
+
+        /// <summary>
+        /// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+        /// </summary>
+        [Input("remark")]
+        public Input<string>? Remark { get; set; }
 
         /// <summary>
         /// The username of the account.

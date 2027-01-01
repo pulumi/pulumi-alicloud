@@ -36,7 +36,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "tf-testAccServiceCatalogProvisionedProduct"
+//			name := "tf-accServiceCatalogProvisionedProduct"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -77,47 +77,47 @@ import (
 type ProvisionedProduct struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The ID of the last instance operation task
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId pulumi.StringOutput `pulumi:"lastProvisioningTaskId"`
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId pulumi.StringOutput `pulumi:"lastSuccessfulProvisioningTaskId"`
-	// The ID of the last task
+	// (String) The ID of the last task
 	LastTaskId pulumi.StringOutput `pulumi:"lastTaskId"`
 	// The output value of the template.
 	Outputs ProvisionedProductOutputTypeArrayOutput `pulumi:"outputs"`
-	// The RAM entity ID of the owner
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId pulumi.StringOutput `pulumi:"ownerPrincipalId"`
-	// The RAM entity type of the owner
+	// (String) The RAM entity type of the owner
 	OwnerPrincipalType pulumi.StringOutput `pulumi:"ownerPrincipalType"`
-	// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+	// Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
 	Parameters ProvisionedProductParameterArrayOutput `pulumi:"parameters"`
 	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
 	PortfolioId pulumi.StringPtrOutput `pulumi:"portfolioId"`
 	// Product ID.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
-	// The name of the product
+	// (String) The name of the product
 	ProductName pulumi.StringOutput `pulumi:"productName"`
 	// Product version ID.
 	ProductVersionId pulumi.StringOutput `pulumi:"productVersionId"`
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName pulumi.StringOutput `pulumi:"productVersionName"`
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn pulumi.StringOutput `pulumi:"provisionedProductArn"`
 	// The ID of the instance.
 	ProvisionedProductId pulumi.StringOutput `pulumi:"provisionedProductId"`
 	// The name of the instance.The length is 1~128 characters.
 	ProvisionedProductName pulumi.StringOutput `pulumi:"provisionedProductName"`
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
 	ProvisionedProductType pulumi.StringOutput `pulumi:"provisionedProductType"`
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId pulumi.StringOutput `pulumi:"stackId"`
 	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
 	StackRegionId pulumi.StringOutput `pulumi:"stackRegionId"`
-	// Instance status
+	// (String) Instance status
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The status message of the product instance
+	// (String) The status message of the product instance
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -165,94 +165,94 @@ func GetProvisionedProduct(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ProvisionedProduct resources.
 type provisionedProductState struct {
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime *string `pulumi:"createTime"`
-	// The ID of the last instance operation task
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId *string `pulumi:"lastProvisioningTaskId"`
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId *string `pulumi:"lastSuccessfulProvisioningTaskId"`
-	// The ID of the last task
+	// (String) The ID of the last task
 	LastTaskId *string `pulumi:"lastTaskId"`
 	// The output value of the template.
 	Outputs []ProvisionedProductOutputType `pulumi:"outputs"`
-	// The RAM entity ID of the owner
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId *string `pulumi:"ownerPrincipalId"`
-	// The RAM entity type of the owner
+	// (String) The RAM entity type of the owner
 	OwnerPrincipalType *string `pulumi:"ownerPrincipalType"`
-	// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+	// Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
 	Parameters []ProvisionedProductParameter `pulumi:"parameters"`
 	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
 	PortfolioId *string `pulumi:"portfolioId"`
 	// Product ID.
 	ProductId *string `pulumi:"productId"`
-	// The name of the product
+	// (String) The name of the product
 	ProductName *string `pulumi:"productName"`
 	// Product version ID.
 	ProductVersionId *string `pulumi:"productVersionId"`
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName *string `pulumi:"productVersionName"`
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn *string `pulumi:"provisionedProductArn"`
 	// The ID of the instance.
 	ProvisionedProductId *string `pulumi:"provisionedProductId"`
 	// The name of the instance.The length is 1~128 characters.
 	ProvisionedProductName *string `pulumi:"provisionedProductName"`
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
 	ProvisionedProductType *string `pulumi:"provisionedProductType"`
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId *string `pulumi:"stackId"`
 	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
 	StackRegionId *string `pulumi:"stackRegionId"`
-	// Instance status
+	// (String) Instance status
 	Status *string `pulumi:"status"`
-	// The status message of the product instance
+	// (String) The status message of the product instance
 	StatusMessage *string `pulumi:"statusMessage"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type ProvisionedProductState struct {
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime pulumi.StringPtrInput
-	// The ID of the last instance operation task
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId pulumi.StringPtrInput
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId pulumi.StringPtrInput
-	// The ID of the last task
+	// (String) The ID of the last task
 	LastTaskId pulumi.StringPtrInput
 	// The output value of the template.
 	Outputs ProvisionedProductOutputTypeArrayInput
-	// The RAM entity ID of the owner
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId pulumi.StringPtrInput
-	// The RAM entity type of the owner
+	// (String) The RAM entity type of the owner
 	OwnerPrincipalType pulumi.StringPtrInput
-	// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+	// Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
 	Parameters ProvisionedProductParameterArrayInput
 	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
 	PortfolioId pulumi.StringPtrInput
 	// Product ID.
 	ProductId pulumi.StringPtrInput
-	// The name of the product
+	// (String) The name of the product
 	ProductName pulumi.StringPtrInput
 	// Product version ID.
 	ProductVersionId pulumi.StringPtrInput
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName pulumi.StringPtrInput
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn pulumi.StringPtrInput
 	// The ID of the instance.
 	ProvisionedProductId pulumi.StringPtrInput
 	// The name of the instance.The length is 1~128 characters.
 	ProvisionedProductName pulumi.StringPtrInput
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
 	ProvisionedProductType pulumi.StringPtrInput
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId pulumi.StringPtrInput
 	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
 	StackRegionId pulumi.StringPtrInput
-	// Instance status
+	// (String) Instance status
 	Status pulumi.StringPtrInput
-	// The status message of the product instance
+	// (String) The status message of the product instance
 	StatusMessage pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -269,7 +269,7 @@ func ProvisionedProductExists(ctx *pulumi.Context,
 }
 
 type provisionedProductArgs struct {
-	// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+	// Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
 	Parameters []ProvisionedProductParameter `pulumi:"parameters"`
 	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
 	PortfolioId *string `pulumi:"portfolioId"`
@@ -289,7 +289,7 @@ type provisionedProductArgs struct {
 
 // The set of arguments for constructing a ProvisionedProduct resource.
 type ProvisionedProductArgs struct {
-	// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+	// Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
 	Parameters ProvisionedProductParameterArrayInput
 	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
 	PortfolioId pulumi.StringPtrInput
@@ -394,22 +394,22 @@ func (o ProvisionedProductOutput) ToProvisionedProductOutputWithContext(ctx cont
 	return o
 }
 
-// The creation time of the product instance
+// (String) The creation time of the product instance
 func (o ProvisionedProductOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the last instance operation task
+// (String) The ID of the last instance operation task
 func (o ProvisionedProductOutput) LastProvisioningTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.LastProvisioningTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the last successful instance operation task
+// (String) The ID of the last successful instance operation task
 func (o ProvisionedProductOutput) LastSuccessfulProvisioningTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.LastSuccessfulProvisioningTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the last task
+// (String) The ID of the last task
 func (o ProvisionedProductOutput) LastTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.LastTaskId }).(pulumi.StringOutput)
 }
@@ -419,17 +419,17 @@ func (o ProvisionedProductOutput) Outputs() ProvisionedProductOutputTypeArrayOut
 	return o.ApplyT(func(v *ProvisionedProduct) ProvisionedProductOutputTypeArrayOutput { return v.Outputs }).(ProvisionedProductOutputTypeArrayOutput)
 }
 
-// The RAM entity ID of the owner
+// (String) The RAM entity ID of the owner
 func (o ProvisionedProductOutput) OwnerPrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.OwnerPrincipalId }).(pulumi.StringOutput)
 }
 
-// The RAM entity type of the owner
+// (String) The RAM entity type of the owner
 func (o ProvisionedProductOutput) OwnerPrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.OwnerPrincipalType }).(pulumi.StringOutput)
 }
 
-// Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+// Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
 func (o ProvisionedProductOutput) Parameters() ProvisionedProductParameterArrayOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) ProvisionedProductParameterArrayOutput { return v.Parameters }).(ProvisionedProductParameterArrayOutput)
 }
@@ -444,7 +444,7 @@ func (o ProvisionedProductOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The name of the product
+// (String) The name of the product
 func (o ProvisionedProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProductName }).(pulumi.StringOutput)
 }
@@ -454,12 +454,12 @@ func (o ProvisionedProductOutput) ProductVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProductVersionId }).(pulumi.StringOutput)
 }
 
-// The name of the product version
+// (String) The name of the product version
 func (o ProvisionedProductOutput) ProductVersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProductVersionName }).(pulumi.StringOutput)
 }
 
-// The ARN of the product instance
+// (String) The ARN of the product instance
 func (o ProvisionedProductOutput) ProvisionedProductArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProvisionedProductArn }).(pulumi.StringOutput)
 }
@@ -474,12 +474,12 @@ func (o ProvisionedProductOutput) ProvisionedProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProvisionedProductName }).(pulumi.StringOutput)
 }
 
-// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+// (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
 func (o ProvisionedProductOutput) ProvisionedProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.ProvisionedProductType }).(pulumi.StringOutput)
 }
 
-// The ID of the ROS stack
+// (String) The ID of the ROS stack
 func (o ProvisionedProductOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.StackId }).(pulumi.StringOutput)
 }
@@ -489,12 +489,12 @@ func (o ProvisionedProductOutput) StackRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.StackRegionId }).(pulumi.StringOutput)
 }
 
-// Instance status
+// (String) Instance status
 func (o ProvisionedProductOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The status message of the product instance
+// (String) The status message of the product instance
 func (o ProvisionedProductOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProvisionedProduct) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }

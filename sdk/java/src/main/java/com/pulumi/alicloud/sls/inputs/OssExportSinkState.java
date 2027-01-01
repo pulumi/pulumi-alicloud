@@ -33,14 +33,14 @@ public final class OssExportSinkState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Creation time. Example value: 1718787534
+     * (Int) Creation time. Example value: 1718787534
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Creation time. Example value: 1718787534
+     * @return (Int) Creation time. Example value: 1718787534
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -108,14 +108,14 @@ public final class OssExportSinkState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the post task. Example value: RUNNING
+     * (String) The status of the post task. Example value: RUNNING
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the post task. Example value: RUNNING
+     * @return (String) The status of the post task. Example value: RUNNING
      * 
      */
     public Optional<Output<String>> status() {
@@ -174,7 +174,7 @@ public final class OssExportSinkState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime Creation time. Example value: 1718787534
+         * @param createTime (Int) Creation time. Example value: 1718787534
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class OssExportSinkState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime Creation time. Example value: 1718787534
+         * @param createTime (Int) Creation time. Example value: 1718787534
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class OssExportSinkState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the post task. Example value: RUNNING
+         * @param status (String) The status of the post task. Example value: RUNNING
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class OssExportSinkState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the post task. Example value: RUNNING
+         * @param status (String) The status of the post task. Example value: RUNNING
          * 
          * @return builder
          * 

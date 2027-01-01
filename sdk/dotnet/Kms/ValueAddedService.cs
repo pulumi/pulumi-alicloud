@@ -60,19 +60,19 @@ namespace Pulumi.AliCloud.Kms
     public partial class ValueAddedService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// Prepaid cycle. Unit for year
+        /// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -80,13 +80,13 @@ namespace Pulumi.AliCloud.Kms
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal period, in years.
+        /// Automatic renewal period, in years. Valid values: `0` to `3`.
         /// 
         /// &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         /// </summary>
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<string?> RenewStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -162,13 +162,13 @@ namespace Pulumi.AliCloud.Kms
     public sealed class ValueAddedServiceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// Prepaid cycle. Unit for year
+        /// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Automatic renewal period, in years.
+        /// Automatic renewal period, in years. Valid values: `0` to `3`.
         /// 
         /// &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         /// </summary>
@@ -208,19 +208,19 @@ namespace Pulumi.AliCloud.Kms
     public sealed class ValueAddedServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Prepaid cycle. Unit for year
+        /// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -228,13 +228,13 @@ namespace Pulumi.AliCloud.Kms
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Automatic renewal period, in years.
+        /// Automatic renewal period, in years. Valid values: `0` to `3`.
         /// 
         /// &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         /// </summary>
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? RenewStatus { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

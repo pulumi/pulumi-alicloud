@@ -16,14 +16,14 @@ public final class ServerGroupUchConfigArgs extends com.pulumi.resources.Resourc
     public static final ServerGroupUchConfigArgs Empty = new ServerGroupUchConfigArgs();
 
     /**
-     * The parameter type. Only QueryString can be filled.
+     * The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The parameter type. Only QueryString can be filled.
+     * @return The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -71,7 +71,7 @@ public final class ServerGroupUchConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The parameter type. Only QueryString can be filled.
+         * @param type The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ServerGroupUchConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The parameter type. Only QueryString can be filled.
+         * @param type The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
          * 
          * @return builder
          * 

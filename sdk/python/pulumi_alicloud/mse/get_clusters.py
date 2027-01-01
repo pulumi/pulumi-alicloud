@@ -68,7 +68,7 @@ class GetClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         """
-        A list of MSE Clusters. Each element contains the following attributes:
+        A list of MSE Clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -89,7 +89,7 @@ class GetClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of MSE Cluster ids.
+        (List) A list of MSE Cluster ids.
         """
         return pulumi.get(self, "ids")
 
@@ -102,7 +102,7 @@ class GetClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of MSE Cluster names.
+        (List) A list of MSE Cluster names.
         """
         return pulumi.get(self, "names")
 
@@ -120,7 +120,7 @@ class GetClustersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of MSE Cluster.
+        (String) The status of MSE Cluster.
         """
         return pulumi.get(self, "status")
 
@@ -199,7 +199,7 @@ def get_clusters(cluster_alias_name: Optional[_builtins.str] = None,
     :param _builtins.str name_regex: A regex string to filter the results by the cluster alias name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str request_pars: The extended request parameters. The JSON format is supported.
-    :param _builtins.str status: The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+    :param _builtins.str status: The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
     """
     __args__ = dict()
     __args__['clusterAliasName'] = cluster_alias_name
@@ -279,7 +279,7 @@ def get_clusters_output(cluster_alias_name: pulumi.Input[Optional[_builtins.str]
     :param _builtins.str name_regex: A regex string to filter the results by the cluster alias name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str request_pars: The extended request parameters. The JSON format is supported.
-    :param _builtins.str status: The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+    :param _builtins.str status: The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
     """
     __args__ = dict()
     __args__['clusterAliasName'] = cluster_alias_name

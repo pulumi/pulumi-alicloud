@@ -5,6 +5,7 @@ package com.pulumi.alicloud.expressconnect.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -33,14 +34,29 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The first ID of the resource.
+     * The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     * 
+     */
+    @Import(name="allowedPrefixesMode")
+    private @Nullable Output<String> allowedPrefixesMode;
+
+    /**
+     * @return The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     * 
+     */
+    public Optional<Output<String>> allowedPrefixesMode() {
+        return Optional.ofNullable(this.allowedPrefixesMode);
+    }
+
+    /**
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="associationId")
     private @Nullable Output<String> associationId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> associationId() {
@@ -78,18 +94,48 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The creation time of the resource.
+     * Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     * 
+     */
+    @Import(name="createAttachment")
+    private @Nullable Output<Boolean> createAttachment;
+
+    /**
+     * @return Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     * 
+     */
+    public Optional<Output<Boolean>> createAttachment() {
+        return Optional.ofNullable(this.createAttachment);
+    }
+
+    /**
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
         return Optional.ofNullable(this.createTime);
+    }
+
+    /**
+     * The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     * 
+     */
+    @Import(name="description")
+    private @Nullable Output<String> description;
+
+    /**
+     * @return The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     * 
+     */
+    public Optional<Output<String>> description() {
+        return Optional.ofNullable(this.description);
     }
 
     /**
@@ -108,14 +154,14 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -156,10 +202,13 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
 
     private RouterTrAssociationState(RouterTrAssociationState $) {
         this.allowedPrefixes = $.allowedPrefixes;
+        this.allowedPrefixesMode = $.allowedPrefixesMode;
         this.associationId = $.associationId;
         this.associationRegionId = $.associationRegionId;
         this.cenId = $.cenId;
+        this.createAttachment = $.createAttachment;
         this.createTime = $.createTime;
+        this.description = $.description;
         this.ecrId = $.ecrId;
         this.status = $.status;
         this.transitRouterId = $.transitRouterId;
@@ -216,7 +265,28 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param associationId The first ID of the resource.
+         * @param allowedPrefixesMode The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedPrefixesMode(@Nullable Output<String> allowedPrefixesMode) {
+            $.allowedPrefixesMode = allowedPrefixesMode;
+            return this;
+        }
+
+        /**
+         * @param allowedPrefixesMode The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedPrefixesMode(String allowedPrefixesMode) {
+            return allowedPrefixesMode(Output.of(allowedPrefixesMode));
+        }
+
+        /**
+         * @param associationId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -227,7 +297,7 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param associationId The first ID of the resource.
+         * @param associationId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -279,7 +349,28 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createAttachment Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createAttachment(@Nullable Output<Boolean> createAttachment) {
+            $.createAttachment = createAttachment;
+            return this;
+        }
+
+        /**
+         * @param createAttachment Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createAttachment(Boolean createAttachment) {
+            return createAttachment(Output.of(createAttachment));
+        }
+
+        /**
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -290,13 +381,34 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
          */
         public Builder createTime(String createTime) {
             return createTime(Output.of(createTime));
+        }
+
+        /**
+         * @param description The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(@Nullable Output<String> description) {
+            $.description = description;
+            return this;
+        }
+
+        /**
+         * @param description The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(String description) {
+            return description(Output.of(description));
         }
 
         /**
@@ -321,7 +433,7 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -332,7 +444,7 @@ public final class RouterTrAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

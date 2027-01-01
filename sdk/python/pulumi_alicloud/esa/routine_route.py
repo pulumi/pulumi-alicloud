@@ -35,7 +35,7 @@ class RoutineRouteArgs:
                - off: off
         :param pulumi.Input[_builtins.str] route_name: The route name.
         :param pulumi.Input[_builtins.str] routine_name: The edge function Routine name.
-        :param pulumi.Input[_builtins.str] rule: The rule content.
+        :param pulumi.Input[_builtins.str] rule: The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         :param pulumi.Input[_builtins.str] site_id: Site Id
         :param pulumi.Input[_builtins.str] bypass: Bypass mode. Value range:
                - on: Open
@@ -97,7 +97,7 @@ class RoutineRouteArgs:
     @pulumi.getter
     def rule(self) -> pulumi.Input[_builtins.str]:
         """
-        The rule content.
+        The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         """
         return pulumi.get(self, "rule")
 
@@ -174,14 +174,14 @@ class _RoutineRouteState:
         :param pulumi.Input[_builtins.str] bypass: Bypass mode. Value range:
                - on: Open
                - off: off
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] fallback: Spare
         :param pulumi.Input[_builtins.str] route_enable: Routing switch. Value range:
                - on: Open
                - off: off
         :param pulumi.Input[_builtins.str] route_name: The route name.
         :param pulumi.Input[_builtins.str] routine_name: The edge function Routine name.
-        :param pulumi.Input[_builtins.str] rule: The rule content.
+        :param pulumi.Input[_builtins.str] rule: The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         :param pulumi.Input[_builtins.int] sequence: Rule execution order.
         :param pulumi.Input[_builtins.str] site_id: Site Id
         """
@@ -222,7 +222,7 @@ class _RoutineRouteState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -284,7 +284,7 @@ class _RoutineRouteState:
     @pulumi.getter
     def rule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The rule content.
+        The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         """
         return pulumi.get(self, "rule")
 
@@ -392,7 +392,7 @@ class RoutineRoute(pulumi.CustomResource):
                - off: off
         :param pulumi.Input[_builtins.str] route_name: The route name.
         :param pulumi.Input[_builtins.str] routine_name: The edge function Routine name.
-        :param pulumi.Input[_builtins.str] rule: The rule content.
+        :param pulumi.Input[_builtins.str] rule: The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         :param pulumi.Input[_builtins.int] sequence: Rule execution order.
         :param pulumi.Input[_builtins.str] site_id: Site Id
         """
@@ -531,14 +531,14 @@ class RoutineRoute(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bypass: Bypass mode. Value range:
                - on: Open
                - off: off
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] fallback: Spare
         :param pulumi.Input[_builtins.str] route_enable: Routing switch. Value range:
                - on: Open
                - off: off
         :param pulumi.Input[_builtins.str] route_name: The route name.
         :param pulumi.Input[_builtins.str] routine_name: The edge function Routine name.
-        :param pulumi.Input[_builtins.str] rule: The rule content.
+        :param pulumi.Input[_builtins.str] rule: The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         :param pulumi.Input[_builtins.int] sequence: Rule execution order.
         :param pulumi.Input[_builtins.str] site_id: Site Id
         """
@@ -595,7 +595,7 @@ class RoutineRoute(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -637,7 +637,7 @@ class RoutineRoute(pulumi.CustomResource):
     @pulumi.getter
     def rule(self) -> pulumi.Output[_builtins.str]:
         """
-        The rule content.
+        The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         """
         return pulumi.get(self, "rule")
 

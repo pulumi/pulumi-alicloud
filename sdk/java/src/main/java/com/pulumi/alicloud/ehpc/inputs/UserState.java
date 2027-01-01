@@ -46,14 +46,14 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user group ID.
+     * (String) The user group ID.
      * 
      */
     @Import(name="groupId")
     private @Nullable Output<String> groupId;
 
     /**
-     * @return The user group ID.
+     * @return (String) The user group ID.
      * 
      */
     public Optional<Output<String>> groupId() {
@@ -99,14 +99,14 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user ID.
+     * (String) The user ID.
      * 
      */
     @Import(name="userId")
     private @Nullable Output<String> userId;
 
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public Optional<Output<String>> userId() {
@@ -201,7 +201,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupId The user group ID.
+         * @param groupId (String) The user group ID.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupId The user group ID.
+         * @param groupId (String) The user group ID.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userId The user ID.
+         * @param userId (String) The user ID.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userId The user ID.
+         * @param userId (String) The user ID.
          * 
          * @return builder
          * 

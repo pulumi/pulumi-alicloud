@@ -85,7 +85,7 @@ export interface GetDatabasesArgs {
  */
 export interface GetDatabasesResult {
     /**
-     * A list of PolarDB cluster databases. Each element contains the following attributes:
+     * A list of PolarDB cluster databases.
      */
     readonly databases: outputs.polardb.GetDatabasesDatabase[];
     readonly dbClusterId: string;
@@ -95,7 +95,7 @@ export interface GetDatabasesResult {
     readonly id: string;
     readonly nameRegex?: string;
     /**
-     * database name of the cluster.
+     * (List) database name of the cluster.
      */
     readonly names: string[];
 }

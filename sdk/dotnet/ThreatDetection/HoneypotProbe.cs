@@ -88,13 +88,13 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// Configure the service.See the following `Block HoneypotBindList`.
+        /// Configure the service.See the following `HoneypotBindList` below.
         /// </summary>
         [Output("honeypotBindLists")]
         public Output<ImmutableArray<Outputs.HoneypotProbeHoneypotBindList>> HoneypotBindLists { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("honeypotProbeId")]
         public Output<string> HoneypotProbeId { get; private set; } = null!;
@@ -130,19 +130,19 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<ImmutableArray<string>> ServiceIpLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Machine uuid, **probe_type** is `HostProbe`. This value cannot be empty.
+        /// Machine uuid, `ProbeType` is `HostProbe`. This value cannot be empty. It conflicts with `VpcId`.
         /// </summary>
         [Output("uuid")]
         public Output<string?> Uuid { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC. **probe_type** is `VpcBlackHoleProbe`. This value cannot be empty.
+        /// The ID of the VPC. `ProbeType` is `VpcBlackHoleProbe`. This value cannot be empty. It conflicts with `Uuid`.
         /// </summary>
         [Output("vpcId")]
         public Output<string?> VpcId { get; private set; } = null!;
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         private InputList<Inputs.HoneypotProbeHoneypotBindListArgs>? _honeypotBindLists;
 
         /// <summary>
-        /// Configure the service.See the following `Block HoneypotBindList`.
+        /// Configure the service.See the following `HoneypotBindList` below.
         /// </summary>
         public InputList<Inputs.HoneypotProbeHoneypotBindListArgs> HoneypotBindLists
         {
@@ -260,13 +260,13 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// Machine uuid, **probe_type** is `HostProbe`. This value cannot be empty.
+        /// Machine uuid, `ProbeType` is `HostProbe`. This value cannot be empty. It conflicts with `VpcId`.
         /// </summary>
         [Input("uuid")]
         public Input<string>? Uuid { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. **probe_type** is `VpcBlackHoleProbe`. This value cannot be empty.
+        /// The ID of the VPC. `ProbeType` is `VpcBlackHoleProbe`. This value cannot be empty. It conflicts with `Uuid`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -301,7 +301,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         private InputList<Inputs.HoneypotProbeHoneypotBindListGetArgs>? _honeypotBindLists;
 
         /// <summary>
-        /// Configure the service.See the following `Block HoneypotBindList`.
+        /// Configure the service.See the following `HoneypotBindList` below.
         /// </summary>
         public InputList<Inputs.HoneypotProbeHoneypotBindListGetArgs> HoneypotBindLists
         {
@@ -310,7 +310,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("honeypotProbeId")]
         public Input<string>? HoneypotProbeId { get; set; }
@@ -352,19 +352,19 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Machine uuid, **probe_type** is `HostProbe`. This value cannot be empty.
+        /// Machine uuid, `ProbeType` is `HostProbe`. This value cannot be empty. It conflicts with `VpcId`.
         /// </summary>
         [Input("uuid")]
         public Input<string>? Uuid { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. **probe_type** is `VpcBlackHoleProbe`. This value cannot be empty.
+        /// The ID of the VPC. `ProbeType` is `VpcBlackHoleProbe`. This value cannot be empty. It conflicts with `Uuid`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

@@ -133,7 +133,7 @@ export class ShardingAuditFilter extends pulumi.CustomResource {
      */
     declare public readonly hotStoragePeriod: pulumi.Output<number>;
     /**
-     * The region ID of the sharding cluster instance.
+     * (String) The region ID of the sharding cluster instance.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -218,7 +218,7 @@ export interface ShardingAuditFilterState {
      */
     hotStoragePeriod?: pulumi.Input<number | undefined>;
     /**
-     * The region ID of the sharding cluster instance.
+     * (String) The region ID of the sharding cluster instance.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

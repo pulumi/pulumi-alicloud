@@ -183,28 +183,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/flowPipeline:FlowPipeline")
 public class FlowPipeline extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The pipeline definition. For more information, see the sample pipeline definition).
+     * The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      * 
      */
     @Export(name="manifest", refs={String.class}, tree="[0]")
     private Output<String> manifest;
 
     /**
-     * @return The pipeline definition. For more information, see the sample pipeline definition).
+     * @return The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      * 
      */
     public Output<String> manifest() {

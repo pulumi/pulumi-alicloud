@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
  *
- * > NOTE: Available in v1.85.0+
+ * > **NOTE:** Available since v1.85.0+
  *
  * ## Example Usage
  *
@@ -61,23 +61,23 @@ export interface GetKeyVersionsResult {
      */
     readonly id: string;
     /**
-     * A list of KMS KeyVersion IDs.
+     * (List) A list of KMS KeyVersion IDs.
      */
     readonly ids: string[];
     /**
-     * ID of the key.
+     * (String) ID of the key.
      */
     readonly keyId: string;
     readonly outputFile?: string;
     /**
-     * A list of KMS KeyVersions. Each element contains the following attributes:
+     * A list of KMS KeyVersions.
      */
     readonly versions: outputs.kms.GetKeyVersionsVersion[];
 }
 /**
  * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
  *
- * > NOTE: Available in v1.85.0+
+ * > **NOTE:** Available since v1.85.0+
  *
  * ## Example Usage
  *

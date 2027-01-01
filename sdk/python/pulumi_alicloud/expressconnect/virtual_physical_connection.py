@@ -32,16 +32,20 @@ class VirtualPhysicalConnectionArgs:
         """
         The set of arguments for constructing a VirtualPhysicalConnection resource.
 
-        :param pulumi.Input[_builtins.str] order_mode: The payment method of shared dedicated line. Value:
-               - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-               - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        :param pulumi.Input[_builtins.str] order_mode: The payment method of the shared dedicated line. Supported values:
+               - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+               - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         :param pulumi.Input[_builtins.str] parent_physical_connection_id: The ID of the instance of the physical connection.
-        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         :param pulumi.Input[_builtins.int] vlan_id: The VLAN ID of the shared leased line. Valid values: `0` to `2999`.
         :param pulumi.Input[_builtins.str] vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
         :param pulumi.Input[_builtins.str] description: The description of the physical connection.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] virtual_physical_connection_name: The name of the physical connection.
         """
@@ -65,9 +69,9 @@ class VirtualPhysicalConnectionArgs:
     @pulumi.getter(name="orderMode")
     def order_mode(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment method of shared dedicated line. Value:
-        - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-        - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        The payment method of the shared dedicated line. Supported values:
+        - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+        - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         """
         return pulumi.get(self, "order_mode")
 
@@ -91,7 +95,9 @@ class VirtualPhysicalConnectionArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[_builtins.str]:
         """
-        The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+
+        > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         """
         return pulumi.get(self, "spec")
 
@@ -151,7 +157,9 @@ class VirtualPhysicalConnectionArgs:
     @pulumi.getter(name="expectSpec")
     def expect_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+
+        > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         """
         return pulumi.get(self, "expect_spec")
 
@@ -217,33 +225,37 @@ class _VirtualPhysicalConnectionState:
         """
         Input properties used for looking up and filtering VirtualPhysicalConnection resources.
 
-        :param pulumi.Input[_builtins.str] access_point_id: The ID of the access point of the physical connection.
-        :param pulumi.Input[_builtins.str] ad_location: The physical location where the physical connection access device is located.
-        :param pulumi.Input[_builtins.str] bandwidth: The bandwidth of the physical connection. Unit: Mbps.
-        :param pulumi.Input[_builtins.str] business_status: The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
-        :param pulumi.Input[_builtins.str] circuit_code: The circuit code provided by the operator for the physical connection.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] access_point_id: (String) The ID of the access point of the physical connection.
+        :param pulumi.Input[_builtins.str] ad_location: (String) The physical location where the physical connection access device is located.
+        :param pulumi.Input[_builtins.str] bandwidth: (String) The bandwidth of the physical connection. Unit: Mbps.
+        :param pulumi.Input[_builtins.str] business_status: (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        :param pulumi.Input[_builtins.str] circuit_code: (String) The circuit code provided by the operator for the physical connection.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: The description of the physical connection.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] enabled_time: The opening time of the physical connection.
-        :param pulumi.Input[_builtins.str] end_time: The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
-        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
-        :param pulumi.Input[_builtins.str] line_operator: Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
-        :param pulumi.Input[_builtins.str] loa_status: The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
-        :param pulumi.Input[_builtins.str] order_mode: The payment method of shared dedicated line. Value:
-               - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-               - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
-        :param pulumi.Input[_builtins.str] parent_physical_connection_ali_uid: The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        :param pulumi.Input[_builtins.str] enabled_time: (String) The opening time of the physical connection.
+        :param pulumi.Input[_builtins.str] end_time: (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] line_operator: (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        :param pulumi.Input[_builtins.str] loa_status: (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        :param pulumi.Input[_builtins.str] order_mode: The payment method of the shared dedicated line. Supported values:
+               - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+               - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
+        :param pulumi.Input[_builtins.str] parent_physical_connection_ali_uid: (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         :param pulumi.Input[_builtins.str] parent_physical_connection_id: The ID of the instance of the physical connection.
-        :param pulumi.Input[_builtins.str] peer_location: The geographic location of the local data center.
-        :param pulumi.Input[_builtins.str] port_number: The port number of the physical connection device.
-        :param pulumi.Input[_builtins.str] port_type: Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
-        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant physical connection.
+        :param pulumi.Input[_builtins.str] peer_location: (String) The geographic location of the local data center.
+        :param pulumi.Input[_builtins.str] port_number: (String) The port number of the physical connection device.
+        :param pulumi.Input[_builtins.str] port_type: (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: (String) The ID of the redundant physical connection.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] virtual_physical_connection_name: The name of the physical connection.
-        :param pulumi.Input[_builtins.str] virtual_physical_connection_status: The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        :param pulumi.Input[_builtins.str] virtual_physical_connection_status: (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         :param pulumi.Input[_builtins.int] vlan_id: The VLAN ID of the shared leased line. Valid values: `0` to `2999`.
         :param pulumi.Input[_builtins.str] vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
         """
@@ -306,7 +318,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the access point of the physical connection.
+        (String) The ID of the access point of the physical connection.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -318,7 +330,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="adLocation")
     def ad_location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The physical location where the physical connection access device is located.
+        (String) The physical location where the physical connection access device is located.
         """
         return pulumi.get(self, "ad_location")
 
@@ -330,7 +342,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bandwidth of the physical connection. Unit: Mbps.
+        (String) The bandwidth of the physical connection. Unit: Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -342,7 +354,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
         """
         return pulumi.get(self, "business_status")
 
@@ -354,7 +366,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The circuit code provided by the operator for the physical connection.
+        (String) The circuit code provided by the operator for the physical connection.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -366,7 +378,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -402,7 +414,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The opening time of the physical connection.
+        (String) The opening time of the physical connection.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -414,7 +426,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "end_time")
 
@@ -426,7 +438,9 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="expectSpec")
     def expect_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+
+        > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         """
         return pulumi.get(self, "expect_spec")
 
@@ -438,7 +452,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="lineOperator")
     def line_operator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
         """
         return pulumi.get(self, "line_operator")
 
@@ -450,7 +464,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="loaStatus")
     def loa_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
         """
         return pulumi.get(self, "loa_status")
 
@@ -462,9 +476,9 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="orderMode")
     def order_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment method of shared dedicated line. Value:
-        - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-        - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        The payment method of the shared dedicated line. Supported values:
+        - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+        - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         """
         return pulumi.get(self, "order_mode")
 
@@ -476,7 +490,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="parentPhysicalConnectionAliUid")
     def parent_physical_connection_ali_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         """
         return pulumi.get(self, "parent_physical_connection_ali_uid")
 
@@ -500,7 +514,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="peerLocation")
     def peer_location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The geographic location of the local data center.
+        (String) The geographic location of the local data center.
         """
         return pulumi.get(self, "peer_location")
 
@@ -512,7 +526,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="portNumber")
     def port_number(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port number of the physical connection device.
+        (String) The port number of the physical connection device.
         """
         return pulumi.get(self, "port_number")
 
@@ -524,7 +538,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="portType")
     def port_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
         """
         return pulumi.get(self, "port_type")
 
@@ -536,7 +550,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the redundant physical connection.
+        (String) The ID of the redundant physical connection.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -560,7 +574,9 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+
+        > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         """
         return pulumi.get(self, "spec")
 
@@ -572,7 +588,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -596,7 +612,7 @@ class _VirtualPhysicalConnectionState:
     @pulumi.getter(name="virtualPhysicalConnectionStatus")
     def virtual_physical_connection_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         """
         return pulumi.get(self, "virtual_physical_connection_status")
 
@@ -696,13 +712,17 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the physical connection.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
-        :param pulumi.Input[_builtins.str] order_mode: The payment method of shared dedicated line. Value:
-               - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-               - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] order_mode: The payment method of the shared dedicated line. Supported values:
+               - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+               - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         :param pulumi.Input[_builtins.str] parent_physical_connection_id: The ID of the instance of the physical connection.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         :param pulumi.Input[_builtins.str] virtual_physical_connection_name: The name of the physical connection.
         :param pulumi.Input[_builtins.int] vlan_id: The VLAN ID of the shared leased line. Valid values: `0` to `2999`.
         :param pulumi.Input[_builtins.str] vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
@@ -874,33 +894,37 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_point_id: The ID of the access point of the physical connection.
-        :param pulumi.Input[_builtins.str] ad_location: The physical location where the physical connection access device is located.
-        :param pulumi.Input[_builtins.str] bandwidth: The bandwidth of the physical connection. Unit: Mbps.
-        :param pulumi.Input[_builtins.str] business_status: The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
-        :param pulumi.Input[_builtins.str] circuit_code: The circuit code provided by the operator for the physical connection.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] access_point_id: (String) The ID of the access point of the physical connection.
+        :param pulumi.Input[_builtins.str] ad_location: (String) The physical location where the physical connection access device is located.
+        :param pulumi.Input[_builtins.str] bandwidth: (String) The bandwidth of the physical connection. Unit: Mbps.
+        :param pulumi.Input[_builtins.str] business_status: (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        :param pulumi.Input[_builtins.str] circuit_code: (String) The circuit code provided by the operator for the physical connection.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: The description of the physical connection.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] enabled_time: The opening time of the physical connection.
-        :param pulumi.Input[_builtins.str] end_time: The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
-        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
-        :param pulumi.Input[_builtins.str] line_operator: Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
-        :param pulumi.Input[_builtins.str] loa_status: The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
-        :param pulumi.Input[_builtins.str] order_mode: The payment method of shared dedicated line. Value:
-               - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-               - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
-        :param pulumi.Input[_builtins.str] parent_physical_connection_ali_uid: The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        :param pulumi.Input[_builtins.str] enabled_time: (String) The opening time of the physical connection.
+        :param pulumi.Input[_builtins.str] end_time: (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        :param pulumi.Input[_builtins.str] expect_spec: The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] line_operator: (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        :param pulumi.Input[_builtins.str] loa_status: (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        :param pulumi.Input[_builtins.str] order_mode: The payment method of the shared dedicated line. Supported values:
+               - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+               - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
+        :param pulumi.Input[_builtins.str] parent_physical_connection_ali_uid: (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         :param pulumi.Input[_builtins.str] parent_physical_connection_id: The ID of the instance of the physical connection.
-        :param pulumi.Input[_builtins.str] peer_location: The geographic location of the local data center.
-        :param pulumi.Input[_builtins.str] port_number: The port number of the physical connection device.
-        :param pulumi.Input[_builtins.str] port_type: Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
-        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant physical connection.
+        :param pulumi.Input[_builtins.str] peer_location: (String) The geographic location of the local data center.
+        :param pulumi.Input[_builtins.str] port_number: (String) The port number of the physical connection device.
+        :param pulumi.Input[_builtins.str] port_type: (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: (String) The ID of the redundant physical connection.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] spec: The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+               
+               > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] virtual_physical_connection_name: The name of the physical connection.
-        :param pulumi.Input[_builtins.str] virtual_physical_connection_status: The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        :param pulumi.Input[_builtins.str] virtual_physical_connection_status: (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         :param pulumi.Input[_builtins.int] vlan_id: The VLAN ID of the shared leased line. Valid values: `0` to `2999`.
         :param pulumi.Input[_builtins.str] vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
         """
@@ -1001,7 +1025,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the access point of the physical connection.
+        (String) The ID of the access point of the physical connection.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -1009,7 +1033,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="adLocation")
     def ad_location(self) -> pulumi.Output[_builtins.str]:
         """
-        The physical location where the physical connection access device is located.
+        (String) The physical location where the physical connection access device is located.
         """
         return pulumi.get(self, "ad_location")
 
@@ -1017,7 +1041,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        The bandwidth of the physical connection. Unit: Mbps.
+        (String) The bandwidth of the physical connection. Unit: Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1025,7 +1049,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
         """
         return pulumi.get(self, "business_status")
 
@@ -1033,7 +1057,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The circuit code provided by the operator for the physical connection.
+        (String) The circuit code provided by the operator for the physical connection.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -1041,7 +1065,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1065,7 +1089,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The opening time of the physical connection.
+        (String) The opening time of the physical connection.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -1073,7 +1097,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "end_time")
 
@@ -1081,7 +1105,9 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="expectSpec")
     def expect_spec(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+
+        > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         """
         return pulumi.get(self, "expect_spec")
 
@@ -1089,7 +1115,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="lineOperator")
     def line_operator(self) -> pulumi.Output[_builtins.str]:
         """
-        Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
         """
         return pulumi.get(self, "line_operator")
 
@@ -1097,7 +1123,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="loaStatus")
     def loa_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
         """
         return pulumi.get(self, "loa_status")
 
@@ -1105,9 +1131,9 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="orderMode")
     def order_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment method of shared dedicated line. Value:
-        - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-        - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        The payment method of the shared dedicated line. Supported values:
+        - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+        - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         """
         return pulumi.get(self, "order_mode")
 
@@ -1115,7 +1141,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="parentPhysicalConnectionAliUid")
     def parent_physical_connection_ali_uid(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         """
         return pulumi.get(self, "parent_physical_connection_ali_uid")
 
@@ -1131,7 +1157,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="peerLocation")
     def peer_location(self) -> pulumi.Output[_builtins.str]:
         """
-        The geographic location of the local data center.
+        (String) The geographic location of the local data center.
         """
         return pulumi.get(self, "peer_location")
 
@@ -1139,7 +1165,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="portNumber")
     def port_number(self) -> pulumi.Output[_builtins.str]:
         """
-        The port number of the physical connection device.
+        (String) The port number of the physical connection device.
         """
         return pulumi.get(self, "port_number")
 
@@ -1147,7 +1173,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="portType")
     def port_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
         """
         return pulumi.get(self, "port_type")
 
@@ -1155,7 +1181,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the redundant physical connection.
+        (String) The ID of the redundant physical connection.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -1171,7 +1197,9 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+
+        > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         """
         return pulumi.get(self, "spec")
 
@@ -1179,7 +1207,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -1195,7 +1223,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="virtualPhysicalConnectionStatus")
     def virtual_physical_connection_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         """
         return pulumi.get(self, "virtual_physical_connection_status")
 

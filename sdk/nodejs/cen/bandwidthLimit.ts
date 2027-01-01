@@ -78,7 +78,7 @@ import * as utilities from "../utilities";
  * $ pulumi import alicloud:cen/bandwidthLimit:BandwidthLimit example cen-abc123456:cn-beijing:eu-west-1
  * ```
  *
- * ->**NOTE:** The sequence of the regionId1 and regionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
+ * > **NOTE:** The sequence of the regionId1 and regionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
  */
 export class BandwidthLimit extends pulumi.CustomResource {
     /**
@@ -121,8 +121,6 @@ export class BandwidthLimit extends pulumi.CustomResource {
 
     /**
      * The bandwidth configured for the interconnected regions communication.
-     *
-     * ->**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related "alicloud.cen.BandwidthPackageAttachment" resource and "alicloud.cen.InstanceAttachment" resource.
      */
     declare public readonly bandwidthLimit: pulumi.Output<number>;
     /**
@@ -176,8 +174,6 @@ export class BandwidthLimit extends pulumi.CustomResource {
 export interface BandwidthLimitState {
     /**
      * The bandwidth configured for the interconnected regions communication.
-     *
-     * ->**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related "alicloud.cen.BandwidthPackageAttachment" resource and "alicloud.cen.InstanceAttachment" resource.
      */
     bandwidthLimit?: pulumi.Input<number | undefined>;
     /**
@@ -196,8 +192,6 @@ export interface BandwidthLimitState {
 export interface BandwidthLimitArgs {
     /**
      * The bandwidth configured for the interconnected regions communication.
-     *
-     * ->**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related "alicloud.cen.BandwidthPackageAttachment" resource and "alicloud.cen.InstanceAttachment" resource.
      */
     bandwidthLimit: pulumi.Input<number>;
     /**

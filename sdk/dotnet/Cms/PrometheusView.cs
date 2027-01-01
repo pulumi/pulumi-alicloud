@@ -89,13 +89,15 @@ namespace Pulumi.AliCloud.Cms
     public partial class PrometheusView : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Read password-free address whitelist policy.
+        /// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         /// </summary>
         [Output("authFreeReadPolicy")]
         public Output<string?> AuthFreeReadPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the instance was created.
+        /// (String) The time when the instance was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -119,7 +121,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> PrometheusViewName { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -183,7 +185,9 @@ namespace Pulumi.AliCloud.Cms
     public sealed class PrometheusViewArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Read password-free address whitelist policy.
+        /// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         /// </summary>
         [Input("authFreeReadPolicy")]
         public Input<string>? AuthFreeReadPolicy { get; set; }
@@ -233,13 +237,15 @@ namespace Pulumi.AliCloud.Cms
     public sealed class PrometheusViewState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Read password-free address whitelist policy.
+        /// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         /// </summary>
         [Input("authFreeReadPolicy")]
         public Input<string>? AuthFreeReadPolicy { get; set; }
 
         /// <summary>
-        /// The time when the instance was created.
+        /// (String) The time when the instance was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -269,7 +275,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? PrometheusViewName { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

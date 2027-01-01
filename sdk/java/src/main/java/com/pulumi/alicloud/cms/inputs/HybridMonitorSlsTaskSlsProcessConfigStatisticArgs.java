@@ -65,14 +65,18 @@ public final class HybridMonitorSlsTaskSlsProcessConfigStatisticArgs extends com
     }
 
     /**
-     * The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+     * The value of the function that is used to aggregate logs imported from Log Service.
+     * 
+     * &gt; **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
      * 
      */
     @Import(name="parameterTwo")
     private @Nullable Output<String> parameterTwo;
 
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * 
+     * &gt; **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
      * 
      */
     public Optional<Output<String>> parameterTwo() {
@@ -190,7 +194,9 @@ public final class HybridMonitorSlsTaskSlsProcessConfigStatisticArgs extends com
         }
 
         /**
-         * @param parameterTwo The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+         * @param parameterTwo The value of the function that is used to aggregate logs imported from Log Service.
+         * 
+         * &gt; **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
          * 
          * @return builder
          * 
@@ -201,7 +207,9 @@ public final class HybridMonitorSlsTaskSlsProcessConfigStatisticArgs extends com
         }
 
         /**
-         * @param parameterTwo The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+         * @param parameterTwo The value of the function that is used to aggregate logs imported from Log Service.
+         * 
+         * &gt; **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
          * 
          * @return builder
          * 

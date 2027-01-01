@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     public sealed class GetProductVersionsVersionResult
     {
         /// <summary>
-        /// Whether the version is activated
+        /// (Bool) Whether the version is activated
         /// </summary>
         public readonly bool Active;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Version description
+        /// (String) Version description
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Administrator guidance
+        /// (String) Administrator guidance
         /// </summary>
         public readonly string Guidance;
         /// <summary>
-        /// ID of product version.
+        /// (String) ID of product version.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,19 +38,19 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
         /// </summary>
         public readonly string ProductId;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string ProductVersionId;
         /// <summary>
-        /// The name of the resource
+        /// (String) The name of the resource
         /// </summary>
         public readonly string ProductVersionName;
         /// <summary>
-        /// Template Type
+        /// (String) Template Type
         /// </summary>
         public readonly string TemplateType;
         /// <summary>
-        /// Template URL
+        /// (String) Template URL
         /// </summary>
         public readonly string TemplateUrl;
 

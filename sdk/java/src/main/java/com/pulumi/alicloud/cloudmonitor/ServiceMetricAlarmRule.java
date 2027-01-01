@@ -144,14 +144,14 @@ public class ServiceMetricAlarmRule extends com.pulumi.resources.CustomResource 
         return this.contactGroups;
     }
     /**
-     * The monitoring dimensions for the specified resource.
+     * (String) The monitoring dimensions for the specified resource.
      * 
      */
     @Export(name="dimensions", refs={String.class}, tree="[0]")
     private Output<String> dimensions;
 
     /**
-     * @return The monitoring dimensions for the specified resource.
+     * @return (String) The monitoring dimensions for the specified resource.
      * 
      */
     public Output<String> dimensions() {
@@ -300,20 +300,20 @@ public class ServiceMetricAlarmRule extends com.pulumi.resources.CustomResource 
         return this.namespace;
     }
     /**
-     * The policy to apply when no monitoring data is available. Valid values:
+     * The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-     * - OK: The alert status is set to &#34;OK.&#34;
+     * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+     * - `OK`: The alert status is set to &#34;OK.&#34;
      * 
      */
     @Export(name="noDataPolicy", refs={String.class}, tree="[0]")
     private Output<String> noDataPolicy;
 
     /**
-     * @return The policy to apply when no monitoring data is available. Valid values:
+     * @return The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-     * - OK: The alert status is set to &#34;OK.&#34;
+     * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+     * - `OK`: The alert status is set to &#34;OK.&#34;
      * 
      */
     public Output<String> noDataPolicy() {
@@ -424,7 +424,7 @@ public class ServiceMetricAlarmRule extends com.pulumi.resources.CustomResource 
         return this.sendOk;
     }
     /**
-     * Channel silence period. Unit: seconds. Default value: 86400.
+     * Channel silence period. Unit: seconds. Default value: `86400`.
      * 
      * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      * 
@@ -433,7 +433,7 @@ public class ServiceMetricAlarmRule extends com.pulumi.resources.CustomResource 
     private Output<String> silenceTime;
 
     /**
-     * @return Channel silence period. Unit: seconds. Default value: 86400.
+     * @return Channel silence period. Unit: seconds. Default value: `86400`.
      * 
      * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      * 
@@ -442,14 +442,14 @@ public class ServiceMetricAlarmRule extends com.pulumi.resources.CustomResource 
         return this.silenceTime;
     }
     /**
-     * The type of the alarm rule.
+     * (String) The type of the alarm rule.
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
     private Output<String> sourceType;
 
     /**
-     * @return The type of the alarm rule.
+     * @return (String) The type of the alarm rule.
      * 
      */
     public Output<String> sourceType() {

@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public partial class VpcEndpointService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The IP address version.
+        /// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         /// </summary>
         [Output("addressIpVersion")]
         public Output<string> AddressIpVersion { get; private set; } = null!;
@@ -66,13 +66,13 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<bool?> AutoAcceptConnection { get; private set; } = null!;
 
         /// <summary>
-        /// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `ServiceResourceType` is `Slb`, this field can be read from the remote API. When `ServiceResourceType` is `Nlb`, `Alb`, or `Gwlb`, this field can be configured but is not returned by the remote API.
+        /// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `ServiceResourceType` is `Slb`, this field can be read from the remote API. When `ServiceResourceType` is `Nlb`, `Alb`, or `Gwlb`, this field can be configured but is not returned by the remote API.
         /// </summary>
         [Output("connectBandwidth")]
         public Output<int> ConnectBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the endpoint service was created.
+        /// (String) The time when the endpoint service was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string> Payer { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region to which the endpoint service belongs.
+        /// (String) The ID of the region to which the endpoint service belongs.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<ImmutableArray<Outputs.VpcEndpointServiceResource>> Resources { get; private set; } = null!;
 
         /// <summary>
-        /// The service state of the endpoint service.
+        /// (String) The service state of the endpoint service.
         /// </summary>
         [Output("serviceBusinessStatus")]
         public Output<string> ServiceBusinessStatus { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string?> ServiceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The domain name of the endpoint service.
+        /// (String) The domain name of the endpoint service.
         /// </summary>
         [Output("serviceDomain")]
         public Output<string> ServiceDomain { get; private set; } = null!;
@@ -140,7 +140,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<bool> ServiceSupportIpv6 { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the endpoint service.
+        /// (String) The state of the endpoint service.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the endpoint service.
+        /// (String) The name of the endpoint service.
         /// </summary>
         [Output("vpcEndpointServiceName")]
         public Output<string> VpcEndpointServiceName { get; private set; } = null!;
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointServiceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP address version.
+        /// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<bool>? AutoAcceptConnection { get; set; }
 
         /// <summary>
-        /// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `ServiceResourceType` is `Slb`, this field can be read from the remote API. When `ServiceResourceType` is `Nlb`, `Alb`, or `Gwlb`, this field can be configured but is not returned by the remote API.
+        /// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `ServiceResourceType` is `Slb`, this field can be read from the remote API. When `ServiceResourceType` is `Nlb`, `Alb`, or `Gwlb`, this field can be configured but is not returned by the remote API.
         /// </summary>
         [Input("connectBandwidth")]
         public Input<int>? ConnectBandwidth { get; set; }
@@ -322,7 +322,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP address version.
+        /// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
@@ -334,13 +334,13 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<bool>? AutoAcceptConnection { get; set; }
 
         /// <summary>
-        /// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `ServiceResourceType` is `Slb`, this field can be read from the remote API. When `ServiceResourceType` is `Nlb`, `Alb`, or `Gwlb`, this field can be configured but is not returned by the remote API.
+        /// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `ServiceResourceType` is `Slb`, this field can be read from the remote API. When `ServiceResourceType` is `Nlb`, `Alb`, or `Gwlb`, this field can be configured but is not returned by the remote API.
         /// </summary>
         [Input("connectBandwidth")]
         public Input<int>? ConnectBandwidth { get; set; }
 
         /// <summary>
-        /// The time when the endpoint service was created.
+        /// (String) The time when the endpoint service was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -360,7 +360,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? Payer { get; set; }
 
         /// <summary>
-        /// The ID of the region to which the endpoint service belongs.
+        /// (String) The ID of the region to which the endpoint service belongs.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -384,7 +384,7 @@ namespace Pulumi.AliCloud.PrivateLink
         }
 
         /// <summary>
-        /// The service state of the endpoint service.
+        /// (String) The service state of the endpoint service.
         /// </summary>
         [Input("serviceBusinessStatus")]
         public Input<string>? ServiceBusinessStatus { get; set; }
@@ -396,7 +396,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? ServiceDescription { get; set; }
 
         /// <summary>
-        /// The domain name of the endpoint service.
+        /// (String) The domain name of the endpoint service.
         /// </summary>
         [Input("serviceDomain")]
         public Input<string>? ServiceDomain { get; set; }
@@ -414,7 +414,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<bool>? ServiceSupportIpv6 { get; set; }
 
         /// <summary>
-        /// The state of the endpoint service.
+        /// (String) The state of the endpoint service.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -444,7 +444,7 @@ namespace Pulumi.AliCloud.PrivateLink
         }
 
         /// <summary>
-        /// The name of the endpoint service.
+        /// (String) The name of the endpoint service.
         /// </summary>
         [Input("vpcEndpointServiceName")]
         public Input<string>? VpcEndpointServiceName { get; set; }

@@ -259,13 +259,13 @@ type GetClusterInstancesResult struct {
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Cluster ecs instance IDS.
+	// (List) A list of Cluster ecs instance IDS.
 	Ids            []string `pulumi:"ids"`
 	InstanceStates []string `pulumi:"instanceStates"`
-	// A list of Emr Cluster ecs instances. Each element contains the following attributes:
+	// A list of Emr Cluster ecs instances.
 	Instances  []GetClusterInstancesInstance `pulumi:"instances"`
 	MaxResults *int                          `pulumi:"maxResults"`
-	// A list of Cluster ecs instance names.
+	// (List) A list of Cluster ecs instance names.
 	Names          []string          `pulumi:"names"`
 	NextToken      string            `pulumi:"nextToken"`
 	NodeGroupIds   []string          `pulumi:"nodeGroupIds"`
@@ -331,7 +331,7 @@ func (o GetClusterInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Cluster ecs instance IDS.
+// (List) A list of Cluster ecs instance IDS.
 func (o GetClusterInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClusterInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -340,7 +340,7 @@ func (o GetClusterInstancesResultOutput) InstanceStates() pulumi.StringArrayOutp
 	return o.ApplyT(func(v GetClusterInstancesResult) []string { return v.InstanceStates }).(pulumi.StringArrayOutput)
 }
 
-// A list of Emr Cluster ecs instances. Each element contains the following attributes:
+// A list of Emr Cluster ecs instances.
 func (o GetClusterInstancesResultOutput) Instances() GetClusterInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetClusterInstancesResult) []GetClusterInstancesInstance { return v.Instances }).(GetClusterInstancesInstanceArrayOutput)
 }
@@ -349,7 +349,7 @@ func (o GetClusterInstancesResultOutput) MaxResults() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetClusterInstancesResult) *int { return v.MaxResults }).(pulumi.IntPtrOutput)
 }
 
-// A list of Cluster ecs instance names.
+// (List) A list of Cluster ecs instance names.
 func (o GetClusterInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClusterInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

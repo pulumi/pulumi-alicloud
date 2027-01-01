@@ -80,7 +80,7 @@ class _LoadBalancerAccessLogConfigAttachmentState:
         """
         Input properties used for looking up and filtering LoadBalancerAccessLogConfigAttachment resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancing instance.
         :param pulumi.Input[_builtins.str] log_project: The log items shipped by the access log.
         :param pulumi.Input[_builtins.str] log_store: Logstore for log delivery.
@@ -98,7 +98,7 @@ class _LoadBalancerAccessLogConfigAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -399,7 +399,7 @@ class LoadBalancerAccessLogConfigAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancing instance.
         :param pulumi.Input[_builtins.str] log_project: The log items shipped by the access log.
         :param pulumi.Input[_builtins.str] log_store: Logstore for log delivery.
@@ -432,7 +432,7 @@ class LoadBalancerAccessLogConfigAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 

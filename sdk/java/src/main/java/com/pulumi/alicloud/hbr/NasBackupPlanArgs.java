@@ -35,7 +35,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      * @deprecated Field &#39;create_time&#39; has been deprecated from provider version 1.153.0.
      * 
@@ -45,7 +47,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> createTime;
 
     /**
-     * @return This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * @return This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      * @deprecated Field &#39;create_time&#39; has been deprecated from provider version 1.153.0.
      * 
@@ -58,16 +62,12 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The role name created in the original account RAM backup by the cross account managed by the current account.
      * 
-     * &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
-     * 
      */
     @Import(name="crossAccountRoleName")
     private @Nullable Output<String> crossAccountRoleName;
 
     /**
      * @return The role name created in the original account RAM backup by the cross account managed by the current account.
-     * 
-     * &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
      * 
      */
     public Optional<Output<String>> crossAccountRoleName() {
@@ -165,14 +165,18 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+     * 
+     * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
      * 
      */
     @Import(name="paths", required=true)
     private Output<List<String>> paths;
 
     /**
-     * @return List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * @return List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+     * 
+     * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
      * 
      */
     public Output<List<String>> paths() {
@@ -284,7 +288,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+         * @param createTime This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+         * 
+         * &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
          * 
          * @return builder
          * 
@@ -298,7 +304,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+         * @param createTime This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+         * 
+         * &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
          * 
          * @return builder
          * 
@@ -313,8 +321,6 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param crossAccountRoleName The role name created in the original account RAM backup by the cross account managed by the current account.
          * 
-         * &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
-         * 
          * @return builder
          * 
          */
@@ -325,8 +331,6 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param crossAccountRoleName The role name created in the original account RAM backup by the cross account managed by the current account.
-         * 
-         * &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
          * 
          * @return builder
          * 
@@ -462,7 +466,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paths List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+         * @param paths List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+         * 
+         * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
          * 
          * @return builder
          * 
@@ -473,7 +479,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paths List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+         * @param paths List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+         * 
+         * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
          * 
          * @return builder
          * 
@@ -483,7 +491,9 @@ public final class NasBackupPlanArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paths List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+         * @param paths List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+         * 
+         * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
          * 
          * @return builder
          * 

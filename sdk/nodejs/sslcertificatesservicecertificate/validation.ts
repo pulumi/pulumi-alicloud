@@ -133,15 +133,15 @@ export class Validation extends pulumi.CustomResource {
     }
 
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      */
     declare public /*out*/ readonly certIdentifier: pulumi.Output<string>;
     /**
-     * The ID of the issued certificate.
+     * (Int) The ID of the issued certificate.
      */
     declare public /*out*/ readonly certificateId: pulumi.Output<number>;
     /**
-     * The status of the issued certificate.
+     * (String) The status of the issued certificate.
      */
     declare public /*out*/ readonly certificateStatus: pulumi.Output<string>;
     /**
@@ -192,15 +192,15 @@ export class Validation extends pulumi.CustomResource {
  */
 export interface ValidationState {
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      */
     certIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the issued certificate.
+     * (Int) The ID of the issued certificate.
      */
     certificateId?: pulumi.Input<number | undefined>;
     /**
-     * The status of the issued certificate.
+     * (String) The status of the issued certificate.
      */
     certificateStatus?: pulumi.Input<string | undefined>;
     /**

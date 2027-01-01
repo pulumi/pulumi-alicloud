@@ -14,13 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AlarmExpression struct {
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName *string `pulumi:"metricName"`
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period *int `pulumi:"period"`
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics *string `pulumi:"statistics"`
 	// The value against which the specified statistics is compared.
 	Threshold *float64 `pulumi:"threshold"`
@@ -38,13 +38,13 @@ type AlarmExpressionInput interface {
 }
 
 type AlarmExpressionArgs struct {
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName pulumi.StringPtrInput `pulumi:"metricName"`
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period pulumi.IntPtrInput `pulumi:"period"`
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics pulumi.StringPtrInput `pulumi:"statistics"`
 	// The value against which the specified statistics is compared.
 	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
@@ -101,7 +101,7 @@ func (o AlarmExpressionOutput) ToAlarmExpressionOutputWithContext(ctx context.Co
 	return o
 }
 
-// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 func (o AlarmExpressionOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmExpression) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
@@ -111,12 +111,12 @@ func (o AlarmExpressionOutput) MetricName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmExpression) *string { return v.MetricName }).(pulumi.StringPtrOutput)
 }
 
-// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 func (o AlarmExpressionOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlarmExpression) *int { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 func (o AlarmExpressionOutput) Statistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmExpression) *string { return v.Statistics }).(pulumi.StringPtrOutput)
 }
@@ -302,23 +302,23 @@ type EciScalingConfigurationContainer struct {
 	LifecyclePreStopHandlerExecs []string `pulumi:"lifecyclePreStopHandlerExecs"`
 	// Commands that you want to run in containers when you use the CLI to perform liveness probes.
 	LivenessProbeExecCommands []string `pulumi:"livenessProbeExecCommands"`
-	// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+	// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
 	LivenessProbeFailureThreshold *int `pulumi:"livenessProbeFailureThreshold"`
 	// The path to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
 	LivenessProbeHttpGetPath *string `pulumi:"livenessProbeHttpGetPath"`
 	// The port to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
 	LivenessProbeHttpGetPort *int `pulumi:"livenessProbeHttpGetPort"`
-	// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+	// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
 	LivenessProbeHttpGetScheme *string `pulumi:"livenessProbeHttpGetScheme"`
 	// The number of seconds after container has started before liveness probes are initiated.
 	LivenessProbeInitialDelaySeconds *int `pulumi:"livenessProbeInitialDelaySeconds"`
-	// The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+	// The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
 	LivenessProbePeriodSeconds *int `pulumi:"livenessProbePeriodSeconds"`
-	// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+	// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
 	LivenessProbeSuccessThreshold *int `pulumi:"livenessProbeSuccessThreshold"`
 	// The port detected by TCP sockets when you use TCP sockets to perform liveness probes.
 	LivenessProbeTcpSocketPort *int `pulumi:"livenessProbeTcpSocketPort"`
-	// The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+	// The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
 	LivenessProbeTimeoutSeconds *int `pulumi:"livenessProbeTimeoutSeconds"`
 	// The amount of memory resources allocated to the container.
 	Memory *float64 `pulumi:"memory"`
@@ -328,23 +328,23 @@ type EciScalingConfigurationContainer struct {
 	Ports []EciScalingConfigurationContainerPort `pulumi:"ports"`
 	// Commands that you want to run in containers when you use the CLI to perform readiness probes.
 	ReadinessProbeExecCommands []string `pulumi:"readinessProbeExecCommands"`
-	// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+	// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
 	ReadinessProbeFailureThreshold *int `pulumi:"readinessProbeFailureThreshold"`
 	// The path to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
 	ReadinessProbeHttpGetPath *string `pulumi:"readinessProbeHttpGetPath"`
 	// The port to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
 	ReadinessProbeHttpGetPort *int `pulumi:"readinessProbeHttpGetPort"`
-	// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+	// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
 	ReadinessProbeHttpGetScheme *string `pulumi:"readinessProbeHttpGetScheme"`
 	// The number of seconds after container N has started before readiness probes are initiated.
 	ReadinessProbeInitialDelaySeconds *int `pulumi:"readinessProbeInitialDelaySeconds"`
-	// The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+	// The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
 	ReadinessProbePeriodSeconds *int `pulumi:"readinessProbePeriodSeconds"`
-	// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+	// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
 	ReadinessProbeSuccessThreshold *int `pulumi:"readinessProbeSuccessThreshold"`
 	// The port detected by Transmission Control Protocol (TCP) sockets when you use TCP sockets to perform readiness probes.
 	ReadinessProbeTcpSocketPort *int `pulumi:"readinessProbeTcpSocketPort"`
-	// The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+	// The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
 	ReadinessProbeTimeoutSeconds *int `pulumi:"readinessProbeTimeoutSeconds"`
 	// Grant certain permissions to processes within container. Optional values:
 	// - NET_ADMIN: Allow network management tasks to be performed.
@@ -356,7 +356,7 @@ type EciScalingConfigurationContainer struct {
 	SecurityContextRunAsUser *int `pulumi:"securityContextRunAsUser"`
 	// Specifies whether container N allocates buffer resources to standard input streams during its active runtime. If you do not specify this parameter, an end-of-file (EOF) error occurs.
 	Stdin *bool `pulumi:"stdin"`
-	// Specifies whether to enable the Interaction feature. Valid values: true, false.
+	// Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
 	Tty *bool `pulumi:"tty"`
 	// The structure of volumeMounts.
 	// See `volumeMounts` below for details.
@@ -396,23 +396,23 @@ type EciScalingConfigurationContainerArgs struct {
 	LifecyclePreStopHandlerExecs pulumi.StringArrayInput `pulumi:"lifecyclePreStopHandlerExecs"`
 	// Commands that you want to run in containers when you use the CLI to perform liveness probes.
 	LivenessProbeExecCommands pulumi.StringArrayInput `pulumi:"livenessProbeExecCommands"`
-	// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+	// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
 	LivenessProbeFailureThreshold pulumi.IntPtrInput `pulumi:"livenessProbeFailureThreshold"`
 	// The path to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
 	LivenessProbeHttpGetPath pulumi.StringPtrInput `pulumi:"livenessProbeHttpGetPath"`
 	// The port to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
 	LivenessProbeHttpGetPort pulumi.IntPtrInput `pulumi:"livenessProbeHttpGetPort"`
-	// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+	// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
 	LivenessProbeHttpGetScheme pulumi.StringPtrInput `pulumi:"livenessProbeHttpGetScheme"`
 	// The number of seconds after container has started before liveness probes are initiated.
 	LivenessProbeInitialDelaySeconds pulumi.IntPtrInput `pulumi:"livenessProbeInitialDelaySeconds"`
-	// The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+	// The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
 	LivenessProbePeriodSeconds pulumi.IntPtrInput `pulumi:"livenessProbePeriodSeconds"`
-	// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+	// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
 	LivenessProbeSuccessThreshold pulumi.IntPtrInput `pulumi:"livenessProbeSuccessThreshold"`
 	// The port detected by TCP sockets when you use TCP sockets to perform liveness probes.
 	LivenessProbeTcpSocketPort pulumi.IntPtrInput `pulumi:"livenessProbeTcpSocketPort"`
-	// The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+	// The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
 	LivenessProbeTimeoutSeconds pulumi.IntPtrInput `pulumi:"livenessProbeTimeoutSeconds"`
 	// The amount of memory resources allocated to the container.
 	Memory pulumi.Float64PtrInput `pulumi:"memory"`
@@ -422,23 +422,23 @@ type EciScalingConfigurationContainerArgs struct {
 	Ports EciScalingConfigurationContainerPortArrayInput `pulumi:"ports"`
 	// Commands that you want to run in containers when you use the CLI to perform readiness probes.
 	ReadinessProbeExecCommands pulumi.StringArrayInput `pulumi:"readinessProbeExecCommands"`
-	// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+	// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
 	ReadinessProbeFailureThreshold pulumi.IntPtrInput `pulumi:"readinessProbeFailureThreshold"`
 	// The path to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
 	ReadinessProbeHttpGetPath pulumi.StringPtrInput `pulumi:"readinessProbeHttpGetPath"`
 	// The port to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
 	ReadinessProbeHttpGetPort pulumi.IntPtrInput `pulumi:"readinessProbeHttpGetPort"`
-	// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+	// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
 	ReadinessProbeHttpGetScheme pulumi.StringPtrInput `pulumi:"readinessProbeHttpGetScheme"`
 	// The number of seconds after container N has started before readiness probes are initiated.
 	ReadinessProbeInitialDelaySeconds pulumi.IntPtrInput `pulumi:"readinessProbeInitialDelaySeconds"`
-	// The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+	// The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
 	ReadinessProbePeriodSeconds pulumi.IntPtrInput `pulumi:"readinessProbePeriodSeconds"`
-	// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+	// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
 	ReadinessProbeSuccessThreshold pulumi.IntPtrInput `pulumi:"readinessProbeSuccessThreshold"`
 	// The port detected by Transmission Control Protocol (TCP) sockets when you use TCP sockets to perform readiness probes.
 	ReadinessProbeTcpSocketPort pulumi.IntPtrInput `pulumi:"readinessProbeTcpSocketPort"`
-	// The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+	// The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
 	ReadinessProbeTimeoutSeconds pulumi.IntPtrInput `pulumi:"readinessProbeTimeoutSeconds"`
 	// Grant certain permissions to processes within container. Optional values:
 	// - NET_ADMIN: Allow network management tasks to be performed.
@@ -450,7 +450,7 @@ type EciScalingConfigurationContainerArgs struct {
 	SecurityContextRunAsUser pulumi.IntPtrInput `pulumi:"securityContextRunAsUser"`
 	// Specifies whether container N allocates buffer resources to standard input streams during its active runtime. If you do not specify this parameter, an end-of-file (EOF) error occurs.
 	Stdin pulumi.BoolPtrInput `pulumi:"stdin"`
-	// Specifies whether to enable the Interaction feature. Valid values: true, false.
+	// Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
 	Tty pulumi.BoolPtrInput `pulumi:"tty"`
 	// The structure of volumeMounts.
 	// See `volumeMounts` below for details.
@@ -558,7 +558,7 @@ func (o EciScalingConfigurationContainerOutput) LivenessProbeExecCommands() pulu
 	return o.ApplyT(func(v EciScalingConfigurationContainer) []string { return v.LivenessProbeExecCommands }).(pulumi.StringArrayOutput)
 }
 
-// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
 func (o EciScalingConfigurationContainerOutput) LivenessProbeFailureThreshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbeFailureThreshold }).(pulumi.IntPtrOutput)
 }
@@ -573,7 +573,7 @@ func (o EciScalingConfigurationContainerOutput) LivenessProbeHttpGetPort() pulum
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbeHttpGetPort }).(pulumi.IntPtrOutput)
 }
 
-// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
 func (o EciScalingConfigurationContainerOutput) LivenessProbeHttpGetScheme() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *string { return v.LivenessProbeHttpGetScheme }).(pulumi.StringPtrOutput)
 }
@@ -583,12 +583,12 @@ func (o EciScalingConfigurationContainerOutput) LivenessProbeInitialDelaySeconds
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbeInitialDelaySeconds }).(pulumi.IntPtrOutput)
 }
 
-// The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+// The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
 func (o EciScalingConfigurationContainerOutput) LivenessProbePeriodSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbePeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
-// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
 func (o EciScalingConfigurationContainerOutput) LivenessProbeSuccessThreshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbeSuccessThreshold }).(pulumi.IntPtrOutput)
 }
@@ -598,7 +598,7 @@ func (o EciScalingConfigurationContainerOutput) LivenessProbeTcpSocketPort() pul
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbeTcpSocketPort }).(pulumi.IntPtrOutput)
 }
 
-// The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+// The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
 func (o EciScalingConfigurationContainerOutput) LivenessProbeTimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.LivenessProbeTimeoutSeconds }).(pulumi.IntPtrOutput)
 }
@@ -623,7 +623,7 @@ func (o EciScalingConfigurationContainerOutput) ReadinessProbeExecCommands() pul
 	return o.ApplyT(func(v EciScalingConfigurationContainer) []string { return v.ReadinessProbeExecCommands }).(pulumi.StringArrayOutput)
 }
 
-// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
 func (o EciScalingConfigurationContainerOutput) ReadinessProbeFailureThreshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbeFailureThreshold }).(pulumi.IntPtrOutput)
 }
@@ -638,7 +638,7 @@ func (o EciScalingConfigurationContainerOutput) ReadinessProbeHttpGetPort() pulu
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbeHttpGetPort }).(pulumi.IntPtrOutput)
 }
 
-// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
 func (o EciScalingConfigurationContainerOutput) ReadinessProbeHttpGetScheme() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *string { return v.ReadinessProbeHttpGetScheme }).(pulumi.StringPtrOutput)
 }
@@ -648,12 +648,12 @@ func (o EciScalingConfigurationContainerOutput) ReadinessProbeInitialDelaySecond
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbeInitialDelaySeconds }).(pulumi.IntPtrOutput)
 }
 
-// The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+// The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
 func (o EciScalingConfigurationContainerOutput) ReadinessProbePeriodSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbePeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
-// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
 func (o EciScalingConfigurationContainerOutput) ReadinessProbeSuccessThreshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbeSuccessThreshold }).(pulumi.IntPtrOutput)
 }
@@ -663,7 +663,7 @@ func (o EciScalingConfigurationContainerOutput) ReadinessProbeTcpSocketPort() pu
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbeTcpSocketPort }).(pulumi.IntPtrOutput)
 }
 
-// The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+// The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
 func (o EciScalingConfigurationContainerOutput) ReadinessProbeTimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *int { return v.ReadinessProbeTimeoutSeconds }).(pulumi.IntPtrOutput)
 }
@@ -690,7 +690,7 @@ func (o EciScalingConfigurationContainerOutput) Stdin() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *bool { return v.Stdin }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether to enable the Interaction feature. Valid values: true, false.
+// Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
 func (o EciScalingConfigurationContainerOutput) Tty() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v EciScalingConfigurationContainer) *bool { return v.Tty }).(pulumi.BoolPtrOutput)
 }
@@ -2996,13 +2996,13 @@ type ScalingConfigurationDataDisk struct {
 	Encrypted *bool `pulumi:"encrypted"`
 	// The CMK ID for data disk N. Valid values of N: 1 to 16.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	Name *string `pulumi:"name"`
 	// The performance level of the ESSD used as data disk.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
 	// IOPS measures the number of read and write operations that an Elastic Block Storage (EBS) device can process per second.
 	ProvisionedIops *int `pulumi:"provisionedIops"`
-	// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+	// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
 	Size *int `pulumi:"size"`
 	// Snapshot used for creating the data disk. If this parameter is specified, the size parameter is neglected, and the size of the created disk is the size of the snapshot.
 	SnapshotId *string `pulumi:"snapshotId"`
@@ -3036,13 +3036,13 @@ type ScalingConfigurationDataDiskArgs struct {
 	Encrypted pulumi.BoolPtrInput `pulumi:"encrypted"`
 	// The CMK ID for data disk N. Valid values of N: 1 to 16.
 	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
-	// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The performance level of the ESSD used as data disk.
 	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
 	// IOPS measures the number of read and write operations that an Elastic Block Storage (EBS) device can process per second.
 	ProvisionedIops pulumi.IntPtrInput `pulumi:"provisionedIops"`
-	// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+	// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
 	Size pulumi.IntPtrInput `pulumi:"size"`
 	// Snapshot used for creating the data disk. If this parameter is specified, the size parameter is neglected, and the size of the created disk is the size of the snapshot.
 	SnapshotId pulumi.StringPtrInput `pulumi:"snapshotId"`
@@ -3136,7 +3136,7 @@ func (o ScalingConfigurationDataDiskOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationDataDisk) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 func (o ScalingConfigurationDataDiskOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationDataDisk) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -3151,7 +3151,7 @@ func (o ScalingConfigurationDataDiskOutput) ProvisionedIops() pulumi.IntPtrOutpu
 	return o.ApplyT(func(v ScalingConfigurationDataDisk) *int { return v.ProvisionedIops }).(pulumi.IntPtrOutput)
 }
 
-// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
 func (o ScalingConfigurationDataDiskOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationDataDisk) *int { return v.Size }).(pulumi.IntPtrOutput)
 }
@@ -3182,21 +3182,21 @@ func (o ScalingConfigurationDataDiskArrayOutput) Index(i pulumi.IntInput) Scalin
 }
 
 type ScalingConfigurationInstancePatternInfo struct {
-	// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+	// Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
 	Architectures []string `pulumi:"architectures"`
-	// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+	// Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
 	BurstablePerformance *string `pulumi:"burstablePerformance"`
 	// The number of vCPUs that are specified for an instance type in instancePatternInfo.
 	Cores *int `pulumi:"cores"`
-	// CPU architecture N of the instance types. Valid values: x86,Arm.
+	// CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
 	CpuArchitectures []string `pulumi:"cpuArchitectures"`
 	// Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
 	ExcludedInstanceTypes []string `pulumi:"excludedInstanceTypes"`
 	// The GPU model.
 	GpuSpecs []string `pulumi:"gpuSpecs"`
-	// Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+	// Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
 	InstanceCategories []string `pulumi:"instanceCategories"`
-	// The instance family level in instancePatternInfo.
+	// The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel *string `pulumi:"instanceFamilyLevel"`
 	// Instance family N that is queried. Valid values of N: 1 to 10.
 	InstanceTypeFamilies []string `pulumi:"instanceTypeFamilies"`
@@ -3242,21 +3242,21 @@ type ScalingConfigurationInstancePatternInfoInput interface {
 }
 
 type ScalingConfigurationInstancePatternInfoArgs struct {
-	// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+	// Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
 	Architectures pulumi.StringArrayInput `pulumi:"architectures"`
-	// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+	// Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
 	BurstablePerformance pulumi.StringPtrInput `pulumi:"burstablePerformance"`
 	// The number of vCPUs that are specified for an instance type in instancePatternInfo.
 	Cores pulumi.IntPtrInput `pulumi:"cores"`
-	// CPU architecture N of the instance types. Valid values: x86,Arm.
+	// CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
 	CpuArchitectures pulumi.StringArrayInput `pulumi:"cpuArchitectures"`
 	// Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
 	ExcludedInstanceTypes pulumi.StringArrayInput `pulumi:"excludedInstanceTypes"`
 	// The GPU model.
 	GpuSpecs pulumi.StringArrayInput `pulumi:"gpuSpecs"`
-	// Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+	// Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
 	InstanceCategories pulumi.StringArrayInput `pulumi:"instanceCategories"`
-	// The instance family level in instancePatternInfo.
+	// The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel pulumi.StringPtrInput `pulumi:"instanceFamilyLevel"`
 	// Instance family N that is queried. Valid values of N: 1 to 10.
 	InstanceTypeFamilies pulumi.StringArrayInput `pulumi:"instanceTypeFamilies"`
@@ -3341,12 +3341,12 @@ func (o ScalingConfigurationInstancePatternInfoOutput) ToScalingConfigurationIns
 	return o
 }
 
-// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+// Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
 func (o ScalingConfigurationInstancePatternInfoOutput) Architectures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) []string { return v.Architectures }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+// Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
 func (o ScalingConfigurationInstancePatternInfoOutput) BurstablePerformance() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) *string { return v.BurstablePerformance }).(pulumi.StringPtrOutput)
 }
@@ -3356,7 +3356,7 @@ func (o ScalingConfigurationInstancePatternInfoOutput) Cores() pulumi.IntPtrOutp
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) *int { return v.Cores }).(pulumi.IntPtrOutput)
 }
 
-// CPU architecture N of the instance types. Valid values: x86,Arm.
+// CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
 func (o ScalingConfigurationInstancePatternInfoOutput) CpuArchitectures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) []string { return v.CpuArchitectures }).(pulumi.StringArrayOutput)
 }
@@ -3371,12 +3371,12 @@ func (o ScalingConfigurationInstancePatternInfoOutput) GpuSpecs() pulumi.StringA
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) []string { return v.GpuSpecs }).(pulumi.StringArrayOutput)
 }
 
-// Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+// Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
 func (o ScalingConfigurationInstancePatternInfoOutput) InstanceCategories() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) []string { return v.InstanceCategories }).(pulumi.StringArrayOutput)
 }
 
-// The instance family level in instancePatternInfo.
+// The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 func (o ScalingConfigurationInstancePatternInfoOutput) InstanceFamilyLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationInstancePatternInfo) *string { return v.InstanceFamilyLevel }).(pulumi.StringPtrOutput)
 }
@@ -3583,11 +3583,11 @@ func (o ScalingConfigurationInstanceTypeOverrideArrayOutput) Index(i pulumi.IntI
 }
 
 type ScalingConfigurationNetworkInterface struct {
-	// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+	// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
 	InstanceType *string `pulumi:"instanceType"`
-	// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+	// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
 	Ipv6AddressCount *int `pulumi:"ipv6AddressCount"`
-	// The communication mode of the ENI. Valid values: Standard, HighPerformance.
+	// The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
 	NetworkInterfaceTrafficMode *string `pulumi:"networkInterfaceTrafficMode"`
 	// The ID of security group N to which ENI N belongs.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
@@ -3605,11 +3605,11 @@ type ScalingConfigurationNetworkInterfaceInput interface {
 }
 
 type ScalingConfigurationNetworkInterfaceArgs struct {
-	// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+	// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
-	// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+	// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
 	Ipv6AddressCount pulumi.IntPtrInput `pulumi:"ipv6AddressCount"`
-	// The communication mode of the ENI. Valid values: Standard, HighPerformance.
+	// The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
 	NetworkInterfaceTrafficMode pulumi.StringPtrInput `pulumi:"networkInterfaceTrafficMode"`
 	// The ID of security group N to which ENI N belongs.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
@@ -3666,17 +3666,17 @@ func (o ScalingConfigurationNetworkInterfaceOutput) ToScalingConfigurationNetwor
 	return o
 }
 
-// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
 func (o ScalingConfigurationNetworkInterfaceOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationNetworkInterface) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
 func (o ScalingConfigurationNetworkInterfaceOutput) Ipv6AddressCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationNetworkInterface) *int { return v.Ipv6AddressCount }).(pulumi.IntPtrOutput)
 }
 
-// The communication mode of the ENI. Valid values: Standard, HighPerformance.
+// The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
 func (o ScalingConfigurationNetworkInterfaceOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingConfigurationNetworkInterface) *string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringPtrOutput)
 }
@@ -4042,7 +4042,7 @@ type ScalingGroupLaunchTemplateOverride struct {
 	//
 	// > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
 	//
-	// > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is 'COST_OPTIMIZED'.
+	// > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is `COST_OPTIMIZED`.
 	SpotPriceLimit *float64 `pulumi:"spotPriceLimit"`
 	// The weight of the instance type in launchTemplateOverride.
 	WeightedCapacity *int `pulumi:"weightedCapacity"`
@@ -4068,7 +4068,7 @@ type ScalingGroupLaunchTemplateOverrideArgs struct {
 	//
 	// > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
 	//
-	// > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is 'COST_OPTIMIZED'.
+	// > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is `COST_OPTIMIZED`.
 	SpotPriceLimit pulumi.Float64PtrInput `pulumi:"spotPriceLimit"`
 	// The weight of the instance type in launchTemplateOverride.
 	WeightedCapacity pulumi.IntPtrInput `pulumi:"weightedCapacity"`
@@ -4136,7 +4136,7 @@ func (o ScalingGroupLaunchTemplateOverrideOutput) InstanceType() pulumi.StringPt
 //
 // > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
 //
-// > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is 'COST_OPTIMIZED'.
+// > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is `COST_OPTIMIZED`.
 func (o ScalingGroupLaunchTemplateOverrideOutput) SpotPriceLimit() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v ScalingGroupLaunchTemplateOverride) *float64 { return v.SpotPriceLimit }).(pulumi.Float64PtrOutput)
 }
@@ -4555,7 +4555,7 @@ type ScalingRuleHybridMetric struct {
 	Id *string `pulumi:"id"`
 	// The name of the Hybrid Cloud Monitoring metric.
 	MetricName *string `pulumi:"metricName"`
-	// The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+	// The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
 	Statistic *string `pulumi:"statistic"`
 }
 
@@ -4580,7 +4580,7 @@ type ScalingRuleHybridMetricArgs struct {
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The name of the Hybrid Cloud Monitoring metric.
 	MetricName pulumi.StringPtrInput `pulumi:"metricName"`
-	// The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+	// The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
 	Statistic pulumi.StringPtrInput `pulumi:"statistic"`
 }
 
@@ -4656,7 +4656,7 @@ func (o ScalingRuleHybridMetricOutput) MetricName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingRuleHybridMetric) *string { return v.MetricName }).(pulumi.StringPtrOutput)
 }
 
-// The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+// The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
 func (o ScalingRuleHybridMetricOutput) Statistic() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScalingRuleHybridMetric) *string { return v.Statistic }).(pulumi.StringPtrOutput)
 }
@@ -4897,37 +4897,37 @@ func (o ScalingRuleStepAdjustmentArrayOutput) Index(i pulumi.IntInput) ScalingRu
 }
 
 type GetAlarmsAlarm struct {
-	// The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+	// (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
 	AlarmActions []string `pulumi:"alarmActions"`
-	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+	// (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId int `pulumi:"cloudMonitorGroupId"`
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+	// (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The description for the alarm.
+	// (String) The description for the alarm.
 	Description string `pulumi:"description"`
-	// The dimension map for the alarm's associated metric.
+	// (Map) The dimension map for the alarm's associated metric.
 	Dimensions map[string]string `pulumi:"dimensions"`
-	// Whether to enable specific ess alarm.
+	// (Bool) Whether to enable specific ess alarm.
 	Enable bool `pulumi:"enable"`
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state.
+	// (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
 	EvaluationCount int `pulumi:"evaluationCount"`
-	// The id of alarm.
+	// (String) The id of alarm.
 	Id string `pulumi:"id"`
-	// The name for the alarm's associated metric.
+	// (String) The name for the alarm's associated metric.
 	MetricName string `pulumi:"metricName"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType string `pulumi:"metricType"`
-	// The name for ess alarm.
+	// (String) The name for ess alarm.
 	Name string `pulumi:"name"`
-	// The period in seconds over which the specified statistic is applied.
+	// (Int) The period in seconds over which the specified statistic is applied.
 	Period int `pulumi:"period"`
 	// Scaling group id the alarms belong to.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
-	// The state of alarm task.
+	// (String) The state of alarm task.
 	State string `pulumi:"state"`
-	// The statistic to apply to the alarm's associated metric.
+	// (String) The statistic to apply to the alarm's associated metric.
 	Statistics string `pulumi:"statistics"`
-	// The value against which the specified statistics is compared.
+	// (String) The value against which the specified statistics is compared.
 	Threshold string `pulumi:"threshold"`
 }
 
@@ -4943,37 +4943,37 @@ type GetAlarmsAlarmInput interface {
 }
 
 type GetAlarmsAlarmArgs struct {
-	// The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+	// (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
 	AlarmActions pulumi.StringArrayInput `pulumi:"alarmActions"`
-	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+	// (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId pulumi.IntInput `pulumi:"cloudMonitorGroupId"`
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+	// (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The description for the alarm.
+	// (String) The description for the alarm.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The dimension map for the alarm's associated metric.
+	// (Map) The dimension map for the alarm's associated metric.
 	Dimensions pulumi.StringMapInput `pulumi:"dimensions"`
-	// Whether to enable specific ess alarm.
+	// (Bool) Whether to enable specific ess alarm.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state.
+	// (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
 	EvaluationCount pulumi.IntInput `pulumi:"evaluationCount"`
-	// The id of alarm.
+	// (String) The id of alarm.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name for the alarm's associated metric.
+	// (String) The name for the alarm's associated metric.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType pulumi.StringInput `pulumi:"metricType"`
-	// The name for ess alarm.
+	// (String) The name for ess alarm.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The period in seconds over which the specified statistic is applied.
+	// (Int) The period in seconds over which the specified statistic is applied.
 	Period pulumi.IntInput `pulumi:"period"`
 	// Scaling group id the alarms belong to.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
-	// The state of alarm task.
+	// (String) The state of alarm task.
 	State pulumi.StringInput `pulumi:"state"`
-	// The statistic to apply to the alarm's associated metric.
+	// (String) The statistic to apply to the alarm's associated metric.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The value against which the specified statistics is compared.
+	// (String) The value against which the specified statistics is compared.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
 }
 
@@ -5028,62 +5028,62 @@ func (o GetAlarmsAlarmOutput) ToGetAlarmsAlarmOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+// (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
 func (o GetAlarmsAlarmOutput) AlarmActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) []string { return v.AlarmActions }).(pulumi.StringArrayOutput)
 }
 
-// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+// (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 func (o GetAlarmsAlarmOutput) CloudMonitorGroupId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) int { return v.CloudMonitorGroupId }).(pulumi.IntOutput)
 }
 
-// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+// (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
 func (o GetAlarmsAlarmOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// The description for the alarm.
+// (String) The description for the alarm.
 func (o GetAlarmsAlarmOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The dimension map for the alarm's associated metric.
+// (Map) The dimension map for the alarm's associated metric.
 func (o GetAlarmsAlarmOutput) Dimensions() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) map[string]string { return v.Dimensions }).(pulumi.StringMapOutput)
 }
 
-// Whether to enable specific ess alarm.
+// (Bool) Whether to enable specific ess alarm.
 func (o GetAlarmsAlarmOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// The number of times that needs to satisfies comparison condition before transition into ALARM state.
+// (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
 func (o GetAlarmsAlarmOutput) EvaluationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) int { return v.EvaluationCount }).(pulumi.IntOutput)
 }
 
-// The id of alarm.
+// (String) The id of alarm.
 func (o GetAlarmsAlarmOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name for the alarm's associated metric.
+// (String) The name for the alarm's associated metric.
 func (o GetAlarmsAlarmOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 func (o GetAlarmsAlarmOutput) MetricType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.MetricType }).(pulumi.StringOutput)
 }
 
-// The name for ess alarm.
+// (String) The name for ess alarm.
 func (o GetAlarmsAlarmOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The period in seconds over which the specified statistic is applied.
+// (Int) The period in seconds over which the specified statistic is applied.
 func (o GetAlarmsAlarmOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) int { return v.Period }).(pulumi.IntOutput)
 }
@@ -5093,17 +5093,17 @@ func (o GetAlarmsAlarmOutput) ScalingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.ScalingGroupId }).(pulumi.StringOutput)
 }
 
-// The state of alarm task.
+// (String) The state of alarm task.
 func (o GetAlarmsAlarmOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.State }).(pulumi.StringOutput)
 }
 
-// The statistic to apply to the alarm's associated metric.
+// (String) The statistic to apply to the alarm's associated metric.
 func (o GetAlarmsAlarmOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The value against which the specified statistics is compared.
+// (String) The value against which the specified statistics is compared.
 func (o GetAlarmsAlarmOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsAlarm) string { return v.Threshold }).(pulumi.StringOutput)
 }
@@ -5131,87 +5131,87 @@ func (o GetAlarmsAlarmArrayOutput) Index(i pulumi.IntInput) GetAlarmsAlarmOutput
 type GetEciScalingConfigurationsConfiguration struct {
 	// ACR registry information.
 	AcrRegistryInfos []GetEciScalingConfigurationsConfigurationAcrRegistryInfo `pulumi:"acrRegistryInfos"`
-	// Maximum running time of the container group.
+	// (Int) Maximum running time of the container group.
 	ActiveDeadlineSeconds int `pulumi:"activeDeadlineSeconds"`
-	// Whether to automatically create an EIP.
+	// (Bool) Whether to automatically create an EIP.
 	AutoCreateEip bool `pulumi:"autoCreateEip"`
-	// Whether to automatically match image caches.
+	// (Bool) Whether to automatically match image caches.
 	AutoMatchImageCache bool `pulumi:"autoMatchImageCache"`
-	// Name of the container group.
+	// (String) Name of the container group.
 	ContainerGroupName string `pulumi:"containerGroupName"`
 	// Containers in the container group.
 	Containers []GetEciScalingConfigurationsConfigurationContainer `pulumi:"containers"`
-	// Whether cost optimization is enabled.
+	// (Bool) Whether cost optimization is enabled.
 	CostOptimization bool `pulumi:"costOptimization"`
-	// CPU size.
+	// (Float) CPU size.
 	Cpu float64 `pulumi:"cpu"`
-	// Number of CPU cores.
+	// (Int) Number of CPU cores.
 	CpuOptionsCore int `pulumi:"cpuOptionsCore"`
-	// Number of threads per CPU core.
+	// (Int) Number of threads per CPU core.
 	CpuOptionsThreadsPerCore int `pulumi:"cpuOptionsThreadsPerCore"`
-	// Creation time of the scaling configuration.
+	// (String) Creation time of the scaling configuration.
 	CreationTime string `pulumi:"creationTime"`
-	// Description of the scaling configuration.
+	// (String) Description of the scaling configuration.
 	Description string `pulumi:"description"`
 	// DNS configuration options.
 	DnsConfigOptions []GetEciScalingConfigurationsConfigurationDnsConfigOption `pulumi:"dnsConfigOptions"`
-	// DNS policy of the container group.
+	// (String) DNS policy of the container group.
 	DnsPolicy string `pulumi:"dnsPolicy"`
-	// Egress bandwidth.
+	// (Int) Egress bandwidth.
 	EgressBandwidth int `pulumi:"egressBandwidth"`
-	// EIP bandwidth.
+	// (Int) EIP bandwidth.
 	EipBandwidth int `pulumi:"eipBandwidth"`
-	// Whether Simple Log Service is enabled.
+	// (Bool) Whether Simple Log Service is enabled.
 	EnableSls bool `pulumi:"enableSls"`
-	// Ephemeral storage size.
+	// (Int) Ephemeral storage size.
 	EphemeralStorage int `pulumi:"ephemeralStorage"`
 	// Host aliases.
 	HostAliases []GetEciScalingConfigurationsConfigurationHostAlias `pulumi:"hostAliases"`
-	// Hostname of the container group.
+	// (String) Hostname of the container group.
 	HostName string `pulumi:"hostName"`
-	// ID of the scaling configuration.
+	// (String) ID of the scaling configuration.
 	Id string `pulumi:"id"`
 	// Image registry credentials.
 	ImageRegistryCredentials []GetEciScalingConfigurationsConfigurationImageRegistryCredential `pulumi:"imageRegistryCredentials"`
-	// ID of the image cache.
+	// (String) ID of the image cache.
 	ImageSnapshotId string `pulumi:"imageSnapshotId"`
-	// Ingress bandwidth.
+	// (Int) Ingress bandwidth.
 	IngressBandwidth int `pulumi:"ingressBandwidth"`
 	// Init containers in the container group.
 	InitContainers []GetEciScalingConfigurationsConfigurationInitContainer `pulumi:"initContainers"`
-	// Instance family level.
+	// (String) Instance family level.
 	InstanceFamilyLevel string `pulumi:"instanceFamilyLevel"`
-	// Instance types.
+	// (List) Instance types.
 	InstanceTypes []string `pulumi:"instanceTypes"`
-	// Number of IPv6 addresses.
+	// (Int) Number of IPv6 addresses.
 	Ipv6AddressCount int `pulumi:"ipv6AddressCount"`
-	// Lifecycle state of the scaling configuration.
+	// (String) Lifecycle state of the scaling configuration.
 	LifecycleState string `pulumi:"lifecycleState"`
-	// Weight of the container group in a load balancer.
+	// (Int) Weight of the container group in a load balancer.
 	LoadBalancerWeight int `pulumi:"loadBalancerWeight"`
-	// Memory size.
+	// (Float) Memory size.
 	Memory float64 `pulumi:"memory"`
-	// Name of the RAM role.
+	// (String) Name of the RAM role.
 	RamRoleName string `pulumi:"ramRoleName"`
-	// ID of the resource group.
+	// (String) ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Restart policy for containers.
+	// (String) Restart policy for containers.
 	RestartPolicy string `pulumi:"restartPolicy"`
-	// Name of the scaling configuration.
+	// (String) Name of the scaling configuration.
 	ScalingConfigurationName string `pulumi:"scalingConfigurationName"`
 	// ID of the scaling group to which the scaling configurations belong.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
 	// Security context sysctls.
 	SecurityContextSysctls []GetEciScalingConfigurationsConfigurationSecurityContextSysctl `pulumi:"securityContextSysctls"`
-	// ID of the security group.
+	// (String) ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// Maximum hourly spot price.
+	// (Float) Maximum hourly spot price.
 	SpotPriceLimit float64 `pulumi:"spotPriceLimit"`
-	// Spot strategy.
+	// (String) Spot strategy.
 	SpotStrategy string `pulumi:"spotStrategy"`
-	// Tags of the scaling configuration.
+	// (Optional, Map) Tags of the scaling configuration.
 	Tags map[string]string `pulumi:"tags"`
-	// Grace period before container termination.
+	// (Int) Grace period before container termination.
 	TerminationGracePeriodSeconds int `pulumi:"terminationGracePeriodSeconds"`
 	// Volumes in the container group.
 	Volumes []GetEciScalingConfigurationsConfigurationVolume `pulumi:"volumes"`
@@ -5231,87 +5231,87 @@ type GetEciScalingConfigurationsConfigurationInput interface {
 type GetEciScalingConfigurationsConfigurationArgs struct {
 	// ACR registry information.
 	AcrRegistryInfos GetEciScalingConfigurationsConfigurationAcrRegistryInfoArrayInput `pulumi:"acrRegistryInfos"`
-	// Maximum running time of the container group.
+	// (Int) Maximum running time of the container group.
 	ActiveDeadlineSeconds pulumi.IntInput `pulumi:"activeDeadlineSeconds"`
-	// Whether to automatically create an EIP.
+	// (Bool) Whether to automatically create an EIP.
 	AutoCreateEip pulumi.BoolInput `pulumi:"autoCreateEip"`
-	// Whether to automatically match image caches.
+	// (Bool) Whether to automatically match image caches.
 	AutoMatchImageCache pulumi.BoolInput `pulumi:"autoMatchImageCache"`
-	// Name of the container group.
+	// (String) Name of the container group.
 	ContainerGroupName pulumi.StringInput `pulumi:"containerGroupName"`
 	// Containers in the container group.
 	Containers GetEciScalingConfigurationsConfigurationContainerArrayInput `pulumi:"containers"`
-	// Whether cost optimization is enabled.
+	// (Bool) Whether cost optimization is enabled.
 	CostOptimization pulumi.BoolInput `pulumi:"costOptimization"`
-	// CPU size.
+	// (Float) CPU size.
 	Cpu pulumi.Float64Input `pulumi:"cpu"`
-	// Number of CPU cores.
+	// (Int) Number of CPU cores.
 	CpuOptionsCore pulumi.IntInput `pulumi:"cpuOptionsCore"`
-	// Number of threads per CPU core.
+	// (Int) Number of threads per CPU core.
 	CpuOptionsThreadsPerCore pulumi.IntInput `pulumi:"cpuOptionsThreadsPerCore"`
-	// Creation time of the scaling configuration.
+	// (String) Creation time of the scaling configuration.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Description of the scaling configuration.
+	// (String) Description of the scaling configuration.
 	Description pulumi.StringInput `pulumi:"description"`
 	// DNS configuration options.
 	DnsConfigOptions GetEciScalingConfigurationsConfigurationDnsConfigOptionArrayInput `pulumi:"dnsConfigOptions"`
-	// DNS policy of the container group.
+	// (String) DNS policy of the container group.
 	DnsPolicy pulumi.StringInput `pulumi:"dnsPolicy"`
-	// Egress bandwidth.
+	// (Int) Egress bandwidth.
 	EgressBandwidth pulumi.IntInput `pulumi:"egressBandwidth"`
-	// EIP bandwidth.
+	// (Int) EIP bandwidth.
 	EipBandwidth pulumi.IntInput `pulumi:"eipBandwidth"`
-	// Whether Simple Log Service is enabled.
+	// (Bool) Whether Simple Log Service is enabled.
 	EnableSls pulumi.BoolInput `pulumi:"enableSls"`
-	// Ephemeral storage size.
+	// (Int) Ephemeral storage size.
 	EphemeralStorage pulumi.IntInput `pulumi:"ephemeralStorage"`
 	// Host aliases.
 	HostAliases GetEciScalingConfigurationsConfigurationHostAliasArrayInput `pulumi:"hostAliases"`
-	// Hostname of the container group.
+	// (String) Hostname of the container group.
 	HostName pulumi.StringInput `pulumi:"hostName"`
-	// ID of the scaling configuration.
+	// (String) ID of the scaling configuration.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Image registry credentials.
 	ImageRegistryCredentials GetEciScalingConfigurationsConfigurationImageRegistryCredentialArrayInput `pulumi:"imageRegistryCredentials"`
-	// ID of the image cache.
+	// (String) ID of the image cache.
 	ImageSnapshotId pulumi.StringInput `pulumi:"imageSnapshotId"`
-	// Ingress bandwidth.
+	// (Int) Ingress bandwidth.
 	IngressBandwidth pulumi.IntInput `pulumi:"ingressBandwidth"`
 	// Init containers in the container group.
 	InitContainers GetEciScalingConfigurationsConfigurationInitContainerArrayInput `pulumi:"initContainers"`
-	// Instance family level.
+	// (String) Instance family level.
 	InstanceFamilyLevel pulumi.StringInput `pulumi:"instanceFamilyLevel"`
-	// Instance types.
+	// (List) Instance types.
 	InstanceTypes pulumi.StringArrayInput `pulumi:"instanceTypes"`
-	// Number of IPv6 addresses.
+	// (Int) Number of IPv6 addresses.
 	Ipv6AddressCount pulumi.IntInput `pulumi:"ipv6AddressCount"`
-	// Lifecycle state of the scaling configuration.
+	// (String) Lifecycle state of the scaling configuration.
 	LifecycleState pulumi.StringInput `pulumi:"lifecycleState"`
-	// Weight of the container group in a load balancer.
+	// (Int) Weight of the container group in a load balancer.
 	LoadBalancerWeight pulumi.IntInput `pulumi:"loadBalancerWeight"`
-	// Memory size.
+	// (Float) Memory size.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// Name of the RAM role.
+	// (String) Name of the RAM role.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
-	// ID of the resource group.
+	// (String) ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Restart policy for containers.
+	// (String) Restart policy for containers.
 	RestartPolicy pulumi.StringInput `pulumi:"restartPolicy"`
-	// Name of the scaling configuration.
+	// (String) Name of the scaling configuration.
 	ScalingConfigurationName pulumi.StringInput `pulumi:"scalingConfigurationName"`
 	// ID of the scaling group to which the scaling configurations belong.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
 	// Security context sysctls.
 	SecurityContextSysctls GetEciScalingConfigurationsConfigurationSecurityContextSysctlArrayInput `pulumi:"securityContextSysctls"`
-	// ID of the security group.
+	// (String) ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// Maximum hourly spot price.
+	// (Float) Maximum hourly spot price.
 	SpotPriceLimit pulumi.Float64Input `pulumi:"spotPriceLimit"`
-	// Spot strategy.
+	// (String) Spot strategy.
 	SpotStrategy pulumi.StringInput `pulumi:"spotStrategy"`
-	// Tags of the scaling configuration.
+	// (Optional, Map) Tags of the scaling configuration.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Grace period before container termination.
+	// (Int) Grace period before container termination.
 	TerminationGracePeriodSeconds pulumi.IntInput `pulumi:"terminationGracePeriodSeconds"`
 	// Volumes in the container group.
 	Volumes GetEciScalingConfigurationsConfigurationVolumeArrayInput `pulumi:"volumes"`
@@ -5375,22 +5375,22 @@ func (o GetEciScalingConfigurationsConfigurationOutput) AcrRegistryInfos() GetEc
 	}).(GetEciScalingConfigurationsConfigurationAcrRegistryInfoArrayOutput)
 }
 
-// Maximum running time of the container group.
+// (Int) Maximum running time of the container group.
 func (o GetEciScalingConfigurationsConfigurationOutput) ActiveDeadlineSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.ActiveDeadlineSeconds }).(pulumi.IntOutput)
 }
 
-// Whether to automatically create an EIP.
+// (Bool) Whether to automatically create an EIP.
 func (o GetEciScalingConfigurationsConfigurationOutput) AutoCreateEip() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) bool { return v.AutoCreateEip }).(pulumi.BoolOutput)
 }
 
-// Whether to automatically match image caches.
+// (Bool) Whether to automatically match image caches.
 func (o GetEciScalingConfigurationsConfigurationOutput) AutoMatchImageCache() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) bool { return v.AutoMatchImageCache }).(pulumi.BoolOutput)
 }
 
-// Name of the container group.
+// (String) Name of the container group.
 func (o GetEciScalingConfigurationsConfigurationOutput) ContainerGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.ContainerGroupName }).(pulumi.StringOutput)
 }
@@ -5402,32 +5402,32 @@ func (o GetEciScalingConfigurationsConfigurationOutput) Containers() GetEciScali
 	}).(GetEciScalingConfigurationsConfigurationContainerArrayOutput)
 }
 
-// Whether cost optimization is enabled.
+// (Bool) Whether cost optimization is enabled.
 func (o GetEciScalingConfigurationsConfigurationOutput) CostOptimization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) bool { return v.CostOptimization }).(pulumi.BoolOutput)
 }
 
-// CPU size.
+// (Float) CPU size.
 func (o GetEciScalingConfigurationsConfigurationOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
 
-// Number of CPU cores.
+// (Int) Number of CPU cores.
 func (o GetEciScalingConfigurationsConfigurationOutput) CpuOptionsCore() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.CpuOptionsCore }).(pulumi.IntOutput)
 }
 
-// Number of threads per CPU core.
+// (Int) Number of threads per CPU core.
 func (o GetEciScalingConfigurationsConfigurationOutput) CpuOptionsThreadsPerCore() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.CpuOptionsThreadsPerCore }).(pulumi.IntOutput)
 }
 
-// Creation time of the scaling configuration.
+// (String) Creation time of the scaling configuration.
 func (o GetEciScalingConfigurationsConfigurationOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Description of the scaling configuration.
+// (String) Description of the scaling configuration.
 func (o GetEciScalingConfigurationsConfigurationOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -5439,27 +5439,27 @@ func (o GetEciScalingConfigurationsConfigurationOutput) DnsConfigOptions() GetEc
 	}).(GetEciScalingConfigurationsConfigurationDnsConfigOptionArrayOutput)
 }
 
-// DNS policy of the container group.
+// (String) DNS policy of the container group.
 func (o GetEciScalingConfigurationsConfigurationOutput) DnsPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.DnsPolicy }).(pulumi.StringOutput)
 }
 
-// Egress bandwidth.
+// (Int) Egress bandwidth.
 func (o GetEciScalingConfigurationsConfigurationOutput) EgressBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.EgressBandwidth }).(pulumi.IntOutput)
 }
 
-// EIP bandwidth.
+// (Int) EIP bandwidth.
 func (o GetEciScalingConfigurationsConfigurationOutput) EipBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.EipBandwidth }).(pulumi.IntOutput)
 }
 
-// Whether Simple Log Service is enabled.
+// (Bool) Whether Simple Log Service is enabled.
 func (o GetEciScalingConfigurationsConfigurationOutput) EnableSls() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) bool { return v.EnableSls }).(pulumi.BoolOutput)
 }
 
-// Ephemeral storage size.
+// (Int) Ephemeral storage size.
 func (o GetEciScalingConfigurationsConfigurationOutput) EphemeralStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.EphemeralStorage }).(pulumi.IntOutput)
 }
@@ -5471,12 +5471,12 @@ func (o GetEciScalingConfigurationsConfigurationOutput) HostAliases() GetEciScal
 	}).(GetEciScalingConfigurationsConfigurationHostAliasArrayOutput)
 }
 
-// Hostname of the container group.
+// (String) Hostname of the container group.
 func (o GetEciScalingConfigurationsConfigurationOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.HostName }).(pulumi.StringOutput)
 }
 
-// ID of the scaling configuration.
+// (String) ID of the scaling configuration.
 func (o GetEciScalingConfigurationsConfigurationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5488,12 +5488,12 @@ func (o GetEciScalingConfigurationsConfigurationOutput) ImageRegistryCredentials
 	}).(GetEciScalingConfigurationsConfigurationImageRegistryCredentialArrayOutput)
 }
 
-// ID of the image cache.
+// (String) ID of the image cache.
 func (o GetEciScalingConfigurationsConfigurationOutput) ImageSnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.ImageSnapshotId }).(pulumi.StringOutput)
 }
 
-// Ingress bandwidth.
+// (Int) Ingress bandwidth.
 func (o GetEciScalingConfigurationsConfigurationOutput) IngressBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.IngressBandwidth }).(pulumi.IntOutput)
 }
@@ -5505,52 +5505,52 @@ func (o GetEciScalingConfigurationsConfigurationOutput) InitContainers() GetEciS
 	}).(GetEciScalingConfigurationsConfigurationInitContainerArrayOutput)
 }
 
-// Instance family level.
+// (String) Instance family level.
 func (o GetEciScalingConfigurationsConfigurationOutput) InstanceFamilyLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.InstanceFamilyLevel }).(pulumi.StringOutput)
 }
 
-// Instance types.
+// (List) Instance types.
 func (o GetEciScalingConfigurationsConfigurationOutput) InstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) []string { return v.InstanceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Number of IPv6 addresses.
+// (Int) Number of IPv6 addresses.
 func (o GetEciScalingConfigurationsConfigurationOutput) Ipv6AddressCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.Ipv6AddressCount }).(pulumi.IntOutput)
 }
 
-// Lifecycle state of the scaling configuration.
+// (String) Lifecycle state of the scaling configuration.
 func (o GetEciScalingConfigurationsConfigurationOutput) LifecycleState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.LifecycleState }).(pulumi.StringOutput)
 }
 
-// Weight of the container group in a load balancer.
+// (Int) Weight of the container group in a load balancer.
 func (o GetEciScalingConfigurationsConfigurationOutput) LoadBalancerWeight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.LoadBalancerWeight }).(pulumi.IntOutput)
 }
 
-// Memory size.
+// (Float) Memory size.
 func (o GetEciScalingConfigurationsConfigurationOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// Name of the RAM role.
+// (String) Name of the RAM role.
 func (o GetEciScalingConfigurationsConfigurationOutput) RamRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.RamRoleName }).(pulumi.StringOutput)
 }
 
-// ID of the resource group.
+// (String) ID of the resource group.
 func (o GetEciScalingConfigurationsConfigurationOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Restart policy for containers.
+// (String) Restart policy for containers.
 func (o GetEciScalingConfigurationsConfigurationOutput) RestartPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.RestartPolicy }).(pulumi.StringOutput)
 }
 
-// Name of the scaling configuration.
+// (String) Name of the scaling configuration.
 func (o GetEciScalingConfigurationsConfigurationOutput) ScalingConfigurationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.ScalingConfigurationName }).(pulumi.StringOutput)
 }
@@ -5567,27 +5567,27 @@ func (o GetEciScalingConfigurationsConfigurationOutput) SecurityContextSysctls()
 	}).(GetEciScalingConfigurationsConfigurationSecurityContextSysctlArrayOutput)
 }
 
-// ID of the security group.
+// (String) ID of the security group.
 func (o GetEciScalingConfigurationsConfigurationOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// Maximum hourly spot price.
+// (Float) Maximum hourly spot price.
 func (o GetEciScalingConfigurationsConfigurationOutput) SpotPriceLimit() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) float64 { return v.SpotPriceLimit }).(pulumi.Float64Output)
 }
 
-// Spot strategy.
+// (String) Spot strategy.
 func (o GetEciScalingConfigurationsConfigurationOutput) SpotStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) string { return v.SpotStrategy }).(pulumi.StringOutput)
 }
 
-// Tags of the scaling configuration.
+// (Optional, Map) Tags of the scaling configuration.
 func (o GetEciScalingConfigurationsConfigurationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Grace period before container termination.
+// (Int) Grace period before container termination.
 func (o GetEciScalingConfigurationsConfigurationOutput) TerminationGracePeriodSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfiguration) int { return v.TerminationGracePeriodSeconds }).(pulumi.IntOutput)
 }
@@ -5620,13 +5620,13 @@ func (o GetEciScalingConfigurationsConfigurationArrayOutput) Index(i pulumi.IntI
 }
 
 type GetEciScalingConfigurationsConfigurationAcrRegistryInfo struct {
-	// Domains of the ACR registry.
+	// (List) Domains of the ACR registry.
 	Domains []string `pulumi:"domains"`
-	// ID of the ACR instance.
+	// (String) ID of the ACR instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Name of the ACR instance.
+	// (String) Name of the ACR instance.
 	InstanceName string `pulumi:"instanceName"`
-	// Region ID of the ACR instance.
+	// (String) Region ID of the ACR instance.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -5642,13 +5642,13 @@ type GetEciScalingConfigurationsConfigurationAcrRegistryInfoInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationAcrRegistryInfoArgs struct {
-	// Domains of the ACR registry.
+	// (List) Domains of the ACR registry.
 	Domains pulumi.StringArrayInput `pulumi:"domains"`
-	// ID of the ACR instance.
+	// (String) ID of the ACR instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Name of the ACR instance.
+	// (String) Name of the ACR instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// Region ID of the ACR instance.
+	// (String) Region ID of the ACR instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -5703,22 +5703,22 @@ func (o GetEciScalingConfigurationsConfigurationAcrRegistryInfoOutput) ToGetEciS
 	return o
 }
 
-// Domains of the ACR registry.
+// (List) Domains of the ACR registry.
 func (o GetEciScalingConfigurationsConfigurationAcrRegistryInfoOutput) Domains() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationAcrRegistryInfo) []string { return v.Domains }).(pulumi.StringArrayOutput)
 }
 
-// ID of the ACR instance.
+// (String) ID of the ACR instance.
 func (o GetEciScalingConfigurationsConfigurationAcrRegistryInfoOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationAcrRegistryInfo) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Name of the ACR instance.
+// (String) Name of the ACR instance.
 func (o GetEciScalingConfigurationsConfigurationAcrRegistryInfoOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationAcrRegistryInfo) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// Region ID of the ACR instance.
+// (String) Region ID of the ACR instance.
 func (o GetEciScalingConfigurationsConfigurationAcrRegistryInfoOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationAcrRegistryInfo) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -5744,81 +5744,81 @@ func (o GetEciScalingConfigurationsConfigurationAcrRegistryInfoArrayOutput) Inde
 }
 
 type GetEciScalingConfigurationsConfigurationContainer struct {
-	// Arguments passed to the init container.
+	// (List) Arguments passed to the init container.
 	Args []string `pulumi:"args"`
-	// Commands run by the init container.
+	// (List) Commands run by the init container.
 	Commands []string `pulumi:"commands"`
-	// CPU size.
+	// (Float) CPU size.
 	Cpu float64 `pulumi:"cpu"`
 	// Environment variables.
 	EnvironmentVars []GetEciScalingConfigurationsConfigurationContainerEnvironmentVar `pulumi:"environmentVars"`
-	// Number of GPUs.
+	// (Int) Number of GPUs.
 	Gpu int `pulumi:"gpu"`
-	// Init container image.
+	// (String) Init container image.
 	Image string `pulumi:"image"`
-	// Image pull policy.
+	// (String) Image pull policy.
 	ImagePullPolicy string `pulumi:"imagePullPolicy"`
-	// Commands run before the container stops.
+	// (List) Commands run before the container stops.
 	LifecyclePreStopHandlerExecs []string `pulumi:"lifecyclePreStopHandlerExecs"`
-	// Commands in the liveness probe.
+	// (List) Commands in the liveness probe.
 	LivenessProbeExecCommands []string `pulumi:"livenessProbeExecCommands"`
-	// Liveness probe failure threshold.
+	// (Int) Liveness probe failure threshold.
 	LivenessProbeFailureThreshold int `pulumi:"livenessProbeFailureThreshold"`
-	// HTTP path in the liveness probe.
+	// (String) HTTP path in the liveness probe.
 	LivenessProbeHttpGetPath string `pulumi:"livenessProbeHttpGetPath"`
-	// HTTP port in the liveness probe.
+	// (Int) HTTP port in the liveness probe.
 	LivenessProbeHttpGetPort int `pulumi:"livenessProbeHttpGetPort"`
-	// HTTP scheme in the liveness probe.
+	// (String) HTTP scheme in the liveness probe.
 	LivenessProbeHttpGetScheme string `pulumi:"livenessProbeHttpGetScheme"`
-	// Liveness probe initial delay.
+	// (Int) Liveness probe initial delay.
 	LivenessProbeInitialDelaySeconds int `pulumi:"livenessProbeInitialDelaySeconds"`
-	// Liveness probe period.
+	// (Int) Liveness probe period.
 	LivenessProbePeriodSeconds int `pulumi:"livenessProbePeriodSeconds"`
-	// Liveness probe success threshold.
+	// (Int) Liveness probe success threshold.
 	LivenessProbeSuccessThreshold int `pulumi:"livenessProbeSuccessThreshold"`
-	// TCP socket port in the liveness probe.
+	// (Int) TCP socket port in the liveness probe.
 	LivenessProbeTcpSocketPort int `pulumi:"livenessProbeTcpSocketPort"`
-	// Liveness probe timeout.
+	// (Int) Liveness probe timeout.
 	LivenessProbeTimeoutSeconds int `pulumi:"livenessProbeTimeoutSeconds"`
-	// Memory size.
+	// (Float) Memory size.
 	Memory float64 `pulumi:"memory"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
 	// Ports exposed by the init container.
 	Ports []GetEciScalingConfigurationsConfigurationContainerPort `pulumi:"ports"`
-	// Commands in the readiness probe.
+	// (List) Commands in the readiness probe.
 	ReadinessProbeExecCommands []string `pulumi:"readinessProbeExecCommands"`
-	// Readiness probe failure threshold.
+	// (Int) Readiness probe failure threshold.
 	ReadinessProbeFailureThreshold int `pulumi:"readinessProbeFailureThreshold"`
-	// HTTP path in the readiness probe.
+	// (String) HTTP path in the readiness probe.
 	ReadinessProbeHttpGetPath string `pulumi:"readinessProbeHttpGetPath"`
-	// HTTP port in the readiness probe.
+	// (Int) HTTP port in the readiness probe.
 	ReadinessProbeHttpGetPort int `pulumi:"readinessProbeHttpGetPort"`
-	// HTTP scheme in the readiness probe.
+	// (String) HTTP scheme in the readiness probe.
 	ReadinessProbeHttpGetScheme string `pulumi:"readinessProbeHttpGetScheme"`
-	// Readiness probe initial delay.
+	// (Int) Readiness probe initial delay.
 	ReadinessProbeInitialDelaySeconds int `pulumi:"readinessProbeInitialDelaySeconds"`
-	// Readiness probe period.
+	// (Int) Readiness probe period.
 	ReadinessProbePeriodSeconds int `pulumi:"readinessProbePeriodSeconds"`
-	// Readiness probe success threshold.
+	// (Int) Readiness probe success threshold.
 	ReadinessProbeSuccessThreshold int `pulumi:"readinessProbeSuccessThreshold"`
-	// TCP socket port in the readiness probe.
+	// (Int) TCP socket port in the readiness probe.
 	ReadinessProbeTcpSocketPort int `pulumi:"readinessProbeTcpSocketPort"`
-	// Readiness probe timeout.
+	// (Int) Readiness probe timeout.
 	ReadinessProbeTimeoutSeconds int `pulumi:"readinessProbeTimeoutSeconds"`
-	// Linux capabilities to add.
+	// (List) Linux capabilities to add.
 	SecurityContextCapabilityAdds []string `pulumi:"securityContextCapabilityAdds"`
-	// Whether the root file system is read-only.
+	// (Bool) Whether the root file system is read-only.
 	SecurityContextReadOnlyRootFileSystem bool `pulumi:"securityContextReadOnlyRootFileSystem"`
-	// UID to run the container as.
+	// (Int) UID to run the container as.
 	SecurityContextRunAsUser int `pulumi:"securityContextRunAsUser"`
-	// Whether to allocate stdin.
+	// (Bool) Whether to allocate stdin.
 	Stdin bool `pulumi:"stdin"`
-	// Whether to allocate a TTY.
+	// (Bool) Whether to allocate a TTY.
 	Tty bool `pulumi:"tty"`
 	// Volume mounts.
 	VolumeMounts []GetEciScalingConfigurationsConfigurationContainerVolumeMount `pulumi:"volumeMounts"`
-	// Working directory.
+	// (String) Working directory.
 	WorkingDir string `pulumi:"workingDir"`
 }
 
@@ -5834,81 +5834,81 @@ type GetEciScalingConfigurationsConfigurationContainerInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationContainerArgs struct {
-	// Arguments passed to the init container.
+	// (List) Arguments passed to the init container.
 	Args pulumi.StringArrayInput `pulumi:"args"`
-	// Commands run by the init container.
+	// (List) Commands run by the init container.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
-	// CPU size.
+	// (Float) CPU size.
 	Cpu pulumi.Float64Input `pulumi:"cpu"`
 	// Environment variables.
 	EnvironmentVars GetEciScalingConfigurationsConfigurationContainerEnvironmentVarArrayInput `pulumi:"environmentVars"`
-	// Number of GPUs.
+	// (Int) Number of GPUs.
 	Gpu pulumi.IntInput `pulumi:"gpu"`
-	// Init container image.
+	// (String) Init container image.
 	Image pulumi.StringInput `pulumi:"image"`
-	// Image pull policy.
+	// (String) Image pull policy.
 	ImagePullPolicy pulumi.StringInput `pulumi:"imagePullPolicy"`
-	// Commands run before the container stops.
+	// (List) Commands run before the container stops.
 	LifecyclePreStopHandlerExecs pulumi.StringArrayInput `pulumi:"lifecyclePreStopHandlerExecs"`
-	// Commands in the liveness probe.
+	// (List) Commands in the liveness probe.
 	LivenessProbeExecCommands pulumi.StringArrayInput `pulumi:"livenessProbeExecCommands"`
-	// Liveness probe failure threshold.
+	// (Int) Liveness probe failure threshold.
 	LivenessProbeFailureThreshold pulumi.IntInput `pulumi:"livenessProbeFailureThreshold"`
-	// HTTP path in the liveness probe.
+	// (String) HTTP path in the liveness probe.
 	LivenessProbeHttpGetPath pulumi.StringInput `pulumi:"livenessProbeHttpGetPath"`
-	// HTTP port in the liveness probe.
+	// (Int) HTTP port in the liveness probe.
 	LivenessProbeHttpGetPort pulumi.IntInput `pulumi:"livenessProbeHttpGetPort"`
-	// HTTP scheme in the liveness probe.
+	// (String) HTTP scheme in the liveness probe.
 	LivenessProbeHttpGetScheme pulumi.StringInput `pulumi:"livenessProbeHttpGetScheme"`
-	// Liveness probe initial delay.
+	// (Int) Liveness probe initial delay.
 	LivenessProbeInitialDelaySeconds pulumi.IntInput `pulumi:"livenessProbeInitialDelaySeconds"`
-	// Liveness probe period.
+	// (Int) Liveness probe period.
 	LivenessProbePeriodSeconds pulumi.IntInput `pulumi:"livenessProbePeriodSeconds"`
-	// Liveness probe success threshold.
+	// (Int) Liveness probe success threshold.
 	LivenessProbeSuccessThreshold pulumi.IntInput `pulumi:"livenessProbeSuccessThreshold"`
-	// TCP socket port in the liveness probe.
+	// (Int) TCP socket port in the liveness probe.
 	LivenessProbeTcpSocketPort pulumi.IntInput `pulumi:"livenessProbeTcpSocketPort"`
-	// Liveness probe timeout.
+	// (Int) Liveness probe timeout.
 	LivenessProbeTimeoutSeconds pulumi.IntInput `pulumi:"livenessProbeTimeoutSeconds"`
-	// Memory size.
+	// (Float) Memory size.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Ports exposed by the init container.
 	Ports GetEciScalingConfigurationsConfigurationContainerPortArrayInput `pulumi:"ports"`
-	// Commands in the readiness probe.
+	// (List) Commands in the readiness probe.
 	ReadinessProbeExecCommands pulumi.StringArrayInput `pulumi:"readinessProbeExecCommands"`
-	// Readiness probe failure threshold.
+	// (Int) Readiness probe failure threshold.
 	ReadinessProbeFailureThreshold pulumi.IntInput `pulumi:"readinessProbeFailureThreshold"`
-	// HTTP path in the readiness probe.
+	// (String) HTTP path in the readiness probe.
 	ReadinessProbeHttpGetPath pulumi.StringInput `pulumi:"readinessProbeHttpGetPath"`
-	// HTTP port in the readiness probe.
+	// (Int) HTTP port in the readiness probe.
 	ReadinessProbeHttpGetPort pulumi.IntInput `pulumi:"readinessProbeHttpGetPort"`
-	// HTTP scheme in the readiness probe.
+	// (String) HTTP scheme in the readiness probe.
 	ReadinessProbeHttpGetScheme pulumi.StringInput `pulumi:"readinessProbeHttpGetScheme"`
-	// Readiness probe initial delay.
+	// (Int) Readiness probe initial delay.
 	ReadinessProbeInitialDelaySeconds pulumi.IntInput `pulumi:"readinessProbeInitialDelaySeconds"`
-	// Readiness probe period.
+	// (Int) Readiness probe period.
 	ReadinessProbePeriodSeconds pulumi.IntInput `pulumi:"readinessProbePeriodSeconds"`
-	// Readiness probe success threshold.
+	// (Int) Readiness probe success threshold.
 	ReadinessProbeSuccessThreshold pulumi.IntInput `pulumi:"readinessProbeSuccessThreshold"`
-	// TCP socket port in the readiness probe.
+	// (Int) TCP socket port in the readiness probe.
 	ReadinessProbeTcpSocketPort pulumi.IntInput `pulumi:"readinessProbeTcpSocketPort"`
-	// Readiness probe timeout.
+	// (Int) Readiness probe timeout.
 	ReadinessProbeTimeoutSeconds pulumi.IntInput `pulumi:"readinessProbeTimeoutSeconds"`
-	// Linux capabilities to add.
+	// (List) Linux capabilities to add.
 	SecurityContextCapabilityAdds pulumi.StringArrayInput `pulumi:"securityContextCapabilityAdds"`
-	// Whether the root file system is read-only.
+	// (Bool) Whether the root file system is read-only.
 	SecurityContextReadOnlyRootFileSystem pulumi.BoolInput `pulumi:"securityContextReadOnlyRootFileSystem"`
-	// UID to run the container as.
+	// (Int) UID to run the container as.
 	SecurityContextRunAsUser pulumi.IntInput `pulumi:"securityContextRunAsUser"`
-	// Whether to allocate stdin.
+	// (Bool) Whether to allocate stdin.
 	Stdin pulumi.BoolInput `pulumi:"stdin"`
-	// Whether to allocate a TTY.
+	// (Bool) Whether to allocate a TTY.
 	Tty pulumi.BoolInput `pulumi:"tty"`
 	// Volume mounts.
 	VolumeMounts GetEciScalingConfigurationsConfigurationContainerVolumeMountArrayInput `pulumi:"volumeMounts"`
-	// Working directory.
+	// (String) Working directory.
 	WorkingDir pulumi.StringInput `pulumi:"workingDir"`
 }
 
@@ -5963,17 +5963,17 @@ func (o GetEciScalingConfigurationsConfigurationContainerOutput) ToGetEciScaling
 	return o
 }
 
-// Arguments passed to the init container.
+// (List) Arguments passed to the init container.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) []string { return v.Args }).(pulumi.StringArrayOutput)
 }
 
-// Commands run by the init container.
+// (List) Commands run by the init container.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
-// CPU size.
+// (Float) CPU size.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
@@ -5985,86 +5985,86 @@ func (o GetEciScalingConfigurationsConfigurationContainerOutput) EnvironmentVars
 	}).(GetEciScalingConfigurationsConfigurationContainerEnvironmentVarArrayOutput)
 }
 
-// Number of GPUs.
+// (Int) Number of GPUs.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Gpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.Gpu }).(pulumi.IntOutput)
 }
 
-// Init container image.
+// (String) Init container image.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.Image }).(pulumi.StringOutput)
 }
 
-// Image pull policy.
+// (String) Image pull policy.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ImagePullPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.ImagePullPolicy }).(pulumi.StringOutput)
 }
 
-// Commands run before the container stops.
+// (List) Commands run before the container stops.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LifecyclePreStopHandlerExecs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) []string {
 		return v.LifecyclePreStopHandlerExecs
 	}).(pulumi.StringArrayOutput)
 }
 
-// Commands in the liveness probe.
+// (List) Commands in the liveness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeExecCommands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) []string { return v.LivenessProbeExecCommands }).(pulumi.StringArrayOutput)
 }
 
-// Liveness probe failure threshold.
+// (Int) Liveness probe failure threshold.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeFailureThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.LivenessProbeFailureThreshold }).(pulumi.IntOutput)
 }
 
-// HTTP path in the liveness probe.
+// (String) HTTP path in the liveness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeHttpGetPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.LivenessProbeHttpGetPath }).(pulumi.StringOutput)
 }
 
-// HTTP port in the liveness probe.
+// (Int) HTTP port in the liveness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeHttpGetPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.LivenessProbeHttpGetPort }).(pulumi.IntOutput)
 }
 
-// HTTP scheme in the liveness probe.
+// (String) HTTP scheme in the liveness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeHttpGetScheme() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.LivenessProbeHttpGetScheme }).(pulumi.StringOutput)
 }
 
-// Liveness probe initial delay.
+// (Int) Liveness probe initial delay.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeInitialDelaySeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int {
 		return v.LivenessProbeInitialDelaySeconds
 	}).(pulumi.IntOutput)
 }
 
-// Liveness probe period.
+// (Int) Liveness probe period.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbePeriodSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.LivenessProbePeriodSeconds }).(pulumi.IntOutput)
 }
 
-// Liveness probe success threshold.
+// (Int) Liveness probe success threshold.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeSuccessThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.LivenessProbeSuccessThreshold }).(pulumi.IntOutput)
 }
 
-// TCP socket port in the liveness probe.
+// (Int) TCP socket port in the liveness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeTcpSocketPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.LivenessProbeTcpSocketPort }).(pulumi.IntOutput)
 }
 
-// Liveness probe timeout.
+// (Int) Liveness probe timeout.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) LivenessProbeTimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.LivenessProbeTimeoutSeconds }).(pulumi.IntOutput)
 }
 
-// Memory size.
+// (Float) Memory size.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -6076,85 +6076,85 @@ func (o GetEciScalingConfigurationsConfigurationContainerOutput) Ports() GetEciS
 	}).(GetEciScalingConfigurationsConfigurationContainerPortArrayOutput)
 }
 
-// Commands in the readiness probe.
+// (List) Commands in the readiness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeExecCommands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) []string {
 		return v.ReadinessProbeExecCommands
 	}).(pulumi.StringArrayOutput)
 }
 
-// Readiness probe failure threshold.
+// (Int) Readiness probe failure threshold.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeFailureThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.ReadinessProbeFailureThreshold }).(pulumi.IntOutput)
 }
 
-// HTTP path in the readiness probe.
+// (String) HTTP path in the readiness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeHttpGetPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.ReadinessProbeHttpGetPath }).(pulumi.StringOutput)
 }
 
-// HTTP port in the readiness probe.
+// (Int) HTTP port in the readiness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeHttpGetPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.ReadinessProbeHttpGetPort }).(pulumi.IntOutput)
 }
 
-// HTTP scheme in the readiness probe.
+// (String) HTTP scheme in the readiness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeHttpGetScheme() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.ReadinessProbeHttpGetScheme }).(pulumi.StringOutput)
 }
 
-// Readiness probe initial delay.
+// (Int) Readiness probe initial delay.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeInitialDelaySeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int {
 		return v.ReadinessProbeInitialDelaySeconds
 	}).(pulumi.IntOutput)
 }
 
-// Readiness probe period.
+// (Int) Readiness probe period.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbePeriodSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.ReadinessProbePeriodSeconds }).(pulumi.IntOutput)
 }
 
-// Readiness probe success threshold.
+// (Int) Readiness probe success threshold.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeSuccessThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.ReadinessProbeSuccessThreshold }).(pulumi.IntOutput)
 }
 
-// TCP socket port in the readiness probe.
+// (Int) TCP socket port in the readiness probe.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeTcpSocketPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.ReadinessProbeTcpSocketPort }).(pulumi.IntOutput)
 }
 
-// Readiness probe timeout.
+// (Int) Readiness probe timeout.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) ReadinessProbeTimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.ReadinessProbeTimeoutSeconds }).(pulumi.IntOutput)
 }
 
-// Linux capabilities to add.
+// (List) Linux capabilities to add.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) SecurityContextCapabilityAdds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) []string {
 		return v.SecurityContextCapabilityAdds
 	}).(pulumi.StringArrayOutput)
 }
 
-// Whether the root file system is read-only.
+// (Bool) Whether the root file system is read-only.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) SecurityContextReadOnlyRootFileSystem() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) bool {
 		return v.SecurityContextReadOnlyRootFileSystem
 	}).(pulumi.BoolOutput)
 }
 
-// UID to run the container as.
+// (Int) UID to run the container as.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) SecurityContextRunAsUser() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) int { return v.SecurityContextRunAsUser }).(pulumi.IntOutput)
 }
 
-// Whether to allocate stdin.
+// (Bool) Whether to allocate stdin.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Stdin() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) bool { return v.Stdin }).(pulumi.BoolOutput)
 }
 
-// Whether to allocate a TTY.
+// (Bool) Whether to allocate a TTY.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) Tty() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) bool { return v.Tty }).(pulumi.BoolOutput)
 }
@@ -6166,7 +6166,7 @@ func (o GetEciScalingConfigurationsConfigurationContainerOutput) VolumeMounts() 
 	}).(GetEciScalingConfigurationsConfigurationContainerVolumeMountArrayOutput)
 }
 
-// Working directory.
+// (String) Working directory.
 func (o GetEciScalingConfigurationsConfigurationContainerOutput) WorkingDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainer) string { return v.WorkingDir }).(pulumi.StringOutput)
 }
@@ -6192,11 +6192,11 @@ func (o GetEciScalingConfigurationsConfigurationContainerArrayOutput) Index(i pu
 }
 
 type GetEciScalingConfigurationsConfigurationContainerEnvironmentVar struct {
-	// Field reference path.
+	// (String) Field reference path.
 	FieldRefFieldPath string `pulumi:"fieldRefFieldPath"`
-	// Name of the environment variable.
+	// (String) Name of the environment variable.
 	Key string `pulumi:"key"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value string `pulumi:"value"`
 }
 
@@ -6212,11 +6212,11 @@ type GetEciScalingConfigurationsConfigurationContainerEnvironmentVarInput interf
 }
 
 type GetEciScalingConfigurationsConfigurationContainerEnvironmentVarArgs struct {
-	// Field reference path.
+	// (String) Field reference path.
 	FieldRefFieldPath pulumi.StringInput `pulumi:"fieldRefFieldPath"`
-	// Name of the environment variable.
+	// (String) Name of the environment variable.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6271,19 +6271,19 @@ func (o GetEciScalingConfigurationsConfigurationContainerEnvironmentVarOutput) T
 	return o
 }
 
-// Field reference path.
+// (String) Field reference path.
 func (o GetEciScalingConfigurationsConfigurationContainerEnvironmentVarOutput) FieldRefFieldPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerEnvironmentVar) string {
 		return v.FieldRefFieldPath
 	}).(pulumi.StringOutput)
 }
 
-// Name of the environment variable.
+// (String) Name of the environment variable.
 func (o GetEciScalingConfigurationsConfigurationContainerEnvironmentVarOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerEnvironmentVar) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Value of the environment variable.
+// (String) Value of the environment variable.
 func (o GetEciScalingConfigurationsConfigurationContainerEnvironmentVarOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerEnvironmentVar) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -6309,9 +6309,9 @@ func (o GetEciScalingConfigurationsConfigurationContainerEnvironmentVarArrayOutp
 }
 
 type GetEciScalingConfigurationsConfigurationContainerPort struct {
-	// Port number.
+	// (Int) Port number.
 	Port int `pulumi:"port"`
-	// Protocol of the port.
+	// (String) Protocol of the port.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -6327,9 +6327,9 @@ type GetEciScalingConfigurationsConfigurationContainerPortInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationContainerPortArgs struct {
-	// Port number.
+	// (Int) Port number.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Protocol of the port.
+	// (String) Protocol of the port.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -6384,12 +6384,12 @@ func (o GetEciScalingConfigurationsConfigurationContainerPortOutput) ToGetEciSca
 	return o
 }
 
-// Port number.
+// (Int) Port number.
 func (o GetEciScalingConfigurationsConfigurationContainerPortOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerPort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Protocol of the port.
+// (String) Protocol of the port.
 func (o GetEciScalingConfigurationsConfigurationContainerPortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerPort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -6415,15 +6415,15 @@ func (o GetEciScalingConfigurationsConfigurationContainerPortArrayOutput) Index(
 }
 
 type GetEciScalingConfigurationsConfigurationContainerVolumeMount struct {
-	// Path where the volume is mounted.
+	// (String) Path where the volume is mounted.
 	MountPath string `pulumi:"mountPath"`
-	// Mount propagation mode.
+	// (String) Mount propagation mode.
 	MountPropagation string `pulumi:"mountPropagation"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
-	// Whether the mount is read-only.
+	// (Bool) Whether the mount is read-only.
 	ReadOnly bool `pulumi:"readOnly"`
-	// Subpath within the volume.
+	// (String) Subpath within the volume.
 	SubPath string `pulumi:"subPath"`
 }
 
@@ -6439,15 +6439,15 @@ type GetEciScalingConfigurationsConfigurationContainerVolumeMountInput interface
 }
 
 type GetEciScalingConfigurationsConfigurationContainerVolumeMountArgs struct {
-	// Path where the volume is mounted.
+	// (String) Path where the volume is mounted.
 	MountPath pulumi.StringInput `pulumi:"mountPath"`
-	// Mount propagation mode.
+	// (String) Mount propagation mode.
 	MountPropagation pulumi.StringInput `pulumi:"mountPropagation"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Whether the mount is read-only.
+	// (Bool) Whether the mount is read-only.
 	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
-	// Subpath within the volume.
+	// (String) Subpath within the volume.
 	SubPath pulumi.StringInput `pulumi:"subPath"`
 }
 
@@ -6502,27 +6502,27 @@ func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountOutput) ToGe
 	return o
 }
 
-// Path where the volume is mounted.
+// (String) Path where the volume is mounted.
 func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountOutput) MountPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerVolumeMount) string { return v.MountPath }).(pulumi.StringOutput)
 }
 
-// Mount propagation mode.
+// (String) Mount propagation mode.
 func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountOutput) MountPropagation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerVolumeMount) string { return v.MountPropagation }).(pulumi.StringOutput)
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerVolumeMount) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether the mount is read-only.
+// (Bool) Whether the mount is read-only.
 func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerVolumeMount) bool { return v.ReadOnly }).(pulumi.BoolOutput)
 }
 
-// Subpath within the volume.
+// (String) Subpath within the volume.
 func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountOutput) SubPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationContainerVolumeMount) string { return v.SubPath }).(pulumi.StringOutput)
 }
@@ -6548,9 +6548,9 @@ func (o GetEciScalingConfigurationsConfigurationContainerVolumeMountArrayOutput)
 }
 
 type GetEciScalingConfigurationsConfigurationDnsConfigOption struct {
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value string `pulumi:"value"`
 }
 
@@ -6566,9 +6566,9 @@ type GetEciScalingConfigurationsConfigurationDnsConfigOptionInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationDnsConfigOptionArgs struct {
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6623,12 +6623,12 @@ func (o GetEciScalingConfigurationsConfigurationDnsConfigOptionOutput) ToGetEciS
 	return o
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationDnsConfigOptionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationDnsConfigOption) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Value of the environment variable.
+// (String) Value of the environment variable.
 func (o GetEciScalingConfigurationsConfigurationDnsConfigOptionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationDnsConfigOption) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -6654,9 +6654,9 @@ func (o GetEciScalingConfigurationsConfigurationDnsConfigOptionArrayOutput) Inde
 }
 
 type GetEciScalingConfigurationsConfigurationHostAlias struct {
-	// Hostnames for the alias.
+	// (List) Hostnames for the alias.
 	Hostnames []string `pulumi:"hostnames"`
-	// IP address for the alias.
+	// (String) IP address for the alias.
 	Ip string `pulumi:"ip"`
 }
 
@@ -6672,9 +6672,9 @@ type GetEciScalingConfigurationsConfigurationHostAliasInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationHostAliasArgs struct {
-	// Hostnames for the alias.
+	// (List) Hostnames for the alias.
 	Hostnames pulumi.StringArrayInput `pulumi:"hostnames"`
-	// IP address for the alias.
+	// (String) IP address for the alias.
 	Ip pulumi.StringInput `pulumi:"ip"`
 }
 
@@ -6729,12 +6729,12 @@ func (o GetEciScalingConfigurationsConfigurationHostAliasOutput) ToGetEciScaling
 	return o
 }
 
-// Hostnames for the alias.
+// (List) Hostnames for the alias.
 func (o GetEciScalingConfigurationsConfigurationHostAliasOutput) Hostnames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationHostAlias) []string { return v.Hostnames }).(pulumi.StringArrayOutput)
 }
 
-// IP address for the alias.
+// (String) IP address for the alias.
 func (o GetEciScalingConfigurationsConfigurationHostAliasOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationHostAlias) string { return v.Ip }).(pulumi.StringOutput)
 }
@@ -6760,11 +6760,11 @@ func (o GetEciScalingConfigurationsConfigurationHostAliasArrayOutput) Index(i pu
 }
 
 type GetEciScalingConfigurationsConfigurationImageRegistryCredential struct {
-	// Password of the image registry.
+	// (Sensitive, String) Password of the image registry.
 	Password string `pulumi:"password"`
-	// Server address of the image registry.
+	// (String) Server address of the image registry.
 	Server string `pulumi:"server"`
-	// Username of the image registry.
+	// (String) Username of the image registry.
 	Username string `pulumi:"username"`
 }
 
@@ -6780,11 +6780,11 @@ type GetEciScalingConfigurationsConfigurationImageRegistryCredentialInput interf
 }
 
 type GetEciScalingConfigurationsConfigurationImageRegistryCredentialArgs struct {
-	// Password of the image registry.
+	// (Sensitive, String) Password of the image registry.
 	Password pulumi.StringInput `pulumi:"password"`
-	// Server address of the image registry.
+	// (String) Server address of the image registry.
 	Server pulumi.StringInput `pulumi:"server"`
-	// Username of the image registry.
+	// (String) Username of the image registry.
 	Username pulumi.StringInput `pulumi:"username"`
 }
 
@@ -6839,17 +6839,17 @@ func (o GetEciScalingConfigurationsConfigurationImageRegistryCredentialOutput) T
 	return o
 }
 
-// Password of the image registry.
+// (Sensitive, String) Password of the image registry.
 func (o GetEciScalingConfigurationsConfigurationImageRegistryCredentialOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationImageRegistryCredential) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// Server address of the image registry.
+// (String) Server address of the image registry.
 func (o GetEciScalingConfigurationsConfigurationImageRegistryCredentialOutput) Server() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationImageRegistryCredential) string { return v.Server }).(pulumi.StringOutput)
 }
 
-// Username of the image registry.
+// (String) Username of the image registry.
 func (o GetEciScalingConfigurationsConfigurationImageRegistryCredentialOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationImageRegistryCredential) string { return v.Username }).(pulumi.StringOutput)
 }
@@ -6875,35 +6875,35 @@ func (o GetEciScalingConfigurationsConfigurationImageRegistryCredentialArrayOutp
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainer struct {
-	// Arguments passed to the init container.
+	// (List) Arguments passed to the init container.
 	Args []string `pulumi:"args"`
-	// Commands run by the init container.
+	// (List) Commands run by the init container.
 	Commands []string `pulumi:"commands"`
-	// CPU size.
+	// (Float) CPU size.
 	Cpu float64 `pulumi:"cpu"`
 	// Environment variables.
 	EnvironmentVars []GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar `pulumi:"environmentVars"`
-	// Number of GPUs.
+	// (Int) Number of GPUs.
 	Gpu int `pulumi:"gpu"`
-	// Init container image.
+	// (String) Init container image.
 	Image string `pulumi:"image"`
-	// Image pull policy.
+	// (String) Image pull policy.
 	ImagePullPolicy string `pulumi:"imagePullPolicy"`
-	// Memory size.
+	// (Float) Memory size.
 	Memory float64 `pulumi:"memory"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
 	// Ports exposed by the init container.
 	Ports []GetEciScalingConfigurationsConfigurationInitContainerPort `pulumi:"ports"`
-	// Linux capabilities to add.
+	// (List) Linux capabilities to add.
 	SecurityContextCapabilityAdds []string `pulumi:"securityContextCapabilityAdds"`
-	// Whether the root file system is read-only.
+	// (Bool) Whether the root file system is read-only.
 	SecurityContextReadOnlyRootFileSystem bool `pulumi:"securityContextReadOnlyRootFileSystem"`
-	// UID to run the container as.
+	// (Int) UID to run the container as.
 	SecurityContextRunAsUser int `pulumi:"securityContextRunAsUser"`
 	// Volume mounts.
 	VolumeMounts []GetEciScalingConfigurationsConfigurationInitContainerVolumeMount `pulumi:"volumeMounts"`
-	// Working directory.
+	// (String) Working directory.
 	WorkingDir string `pulumi:"workingDir"`
 }
 
@@ -6919,35 +6919,35 @@ type GetEciScalingConfigurationsConfigurationInitContainerInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerArgs struct {
-	// Arguments passed to the init container.
+	// (List) Arguments passed to the init container.
 	Args pulumi.StringArrayInput `pulumi:"args"`
-	// Commands run by the init container.
+	// (List) Commands run by the init container.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
-	// CPU size.
+	// (Float) CPU size.
 	Cpu pulumi.Float64Input `pulumi:"cpu"`
 	// Environment variables.
 	EnvironmentVars GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarArrayInput `pulumi:"environmentVars"`
-	// Number of GPUs.
+	// (Int) Number of GPUs.
 	Gpu pulumi.IntInput `pulumi:"gpu"`
-	// Init container image.
+	// (String) Init container image.
 	Image pulumi.StringInput `pulumi:"image"`
-	// Image pull policy.
+	// (String) Image pull policy.
 	ImagePullPolicy pulumi.StringInput `pulumi:"imagePullPolicy"`
-	// Memory size.
+	// (Float) Memory size.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Ports exposed by the init container.
 	Ports GetEciScalingConfigurationsConfigurationInitContainerPortArrayInput `pulumi:"ports"`
-	// Linux capabilities to add.
+	// (List) Linux capabilities to add.
 	SecurityContextCapabilityAdds pulumi.StringArrayInput `pulumi:"securityContextCapabilityAdds"`
-	// Whether the root file system is read-only.
+	// (Bool) Whether the root file system is read-only.
 	SecurityContextReadOnlyRootFileSystem pulumi.BoolInput `pulumi:"securityContextReadOnlyRootFileSystem"`
-	// UID to run the container as.
+	// (Int) UID to run the container as.
 	SecurityContextRunAsUser pulumi.IntInput `pulumi:"securityContextRunAsUser"`
 	// Volume mounts.
 	VolumeMounts GetEciScalingConfigurationsConfigurationInitContainerVolumeMountArrayInput `pulumi:"volumeMounts"`
-	// Working directory.
+	// (String) Working directory.
 	WorkingDir pulumi.StringInput `pulumi:"workingDir"`
 }
 
@@ -7002,17 +7002,17 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) ToGetEciSca
 	return o
 }
 
-// Arguments passed to the init container.
+// (List) Arguments passed to the init container.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) []string { return v.Args }).(pulumi.StringArrayOutput)
 }
 
-// Commands run by the init container.
+// (List) Commands run by the init container.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
-// CPU size.
+// (Float) CPU size.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
@@ -7024,27 +7024,27 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Environment
 	}).(GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarArrayOutput)
 }
 
-// Number of GPUs.
+// (Int) Number of GPUs.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Gpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) int { return v.Gpu }).(pulumi.IntOutput)
 }
 
-// Init container image.
+// (String) Init container image.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) string { return v.Image }).(pulumi.StringOutput)
 }
 
-// Image pull policy.
+// (String) Image pull policy.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) ImagePullPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) string { return v.ImagePullPolicy }).(pulumi.StringOutput)
 }
 
-// Memory size.
+// (Float) Memory size.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -7056,21 +7056,21 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) Ports() Get
 	}).(GetEciScalingConfigurationsConfigurationInitContainerPortArrayOutput)
 }
 
-// Linux capabilities to add.
+// (List) Linux capabilities to add.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) SecurityContextCapabilityAdds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) []string {
 		return v.SecurityContextCapabilityAdds
 	}).(pulumi.StringArrayOutput)
 }
 
-// Whether the root file system is read-only.
+// (Bool) Whether the root file system is read-only.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) SecurityContextReadOnlyRootFileSystem() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) bool {
 		return v.SecurityContextReadOnlyRootFileSystem
 	}).(pulumi.BoolOutput)
 }
 
-// UID to run the container as.
+// (Int) UID to run the container as.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) SecurityContextRunAsUser() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) int { return v.SecurityContextRunAsUser }).(pulumi.IntOutput)
 }
@@ -7082,7 +7082,7 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) VolumeMount
 	}).(GetEciScalingConfigurationsConfigurationInitContainerVolumeMountArrayOutput)
 }
 
-// Working directory.
+// (String) Working directory.
 func (o GetEciScalingConfigurationsConfigurationInitContainerOutput) WorkingDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainer) string { return v.WorkingDir }).(pulumi.StringOutput)
 }
@@ -7108,11 +7108,11 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerArrayOutput) Index(
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar struct {
-	// Field reference path.
+	// (String) Field reference path.
 	FieldRefFieldPath string `pulumi:"fieldRefFieldPath"`
-	// Name of the environment variable.
+	// (String) Name of the environment variable.
 	Key string `pulumi:"key"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value string `pulumi:"value"`
 }
 
@@ -7128,11 +7128,11 @@ type GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarInput in
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarArgs struct {
-	// Field reference path.
+	// (String) Field reference path.
 	FieldRefFieldPath pulumi.StringInput `pulumi:"fieldRefFieldPath"`
-	// Name of the environment variable.
+	// (String) Name of the environment variable.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -7187,19 +7187,19 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarOutpu
 	return o
 }
 
-// Field reference path.
+// (String) Field reference path.
 func (o GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarOutput) FieldRefFieldPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar) string {
 		return v.FieldRefFieldPath
 	}).(pulumi.StringOutput)
 }
 
-// Name of the environment variable.
+// (String) Name of the environment variable.
 func (o GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Value of the environment variable.
+// (String) Value of the environment variable.
 func (o GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -7225,9 +7225,9 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarArray
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerPort struct {
-	// Port number.
+	// (Int) Port number.
 	Port int `pulumi:"port"`
-	// Protocol of the port.
+	// (String) Protocol of the port.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -7243,9 +7243,9 @@ type GetEciScalingConfigurationsConfigurationInitContainerPortInput interface {
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerPortArgs struct {
-	// Port number.
+	// (Int) Port number.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Protocol of the port.
+	// (String) Protocol of the port.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -7300,12 +7300,12 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerPortOutput) ToGetEc
 	return o
 }
 
-// Port number.
+// (Int) Port number.
 func (o GetEciScalingConfigurationsConfigurationInitContainerPortOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerPort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Protocol of the port.
+// (String) Protocol of the port.
 func (o GetEciScalingConfigurationsConfigurationInitContainerPortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerPort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -7331,15 +7331,15 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerPortArrayOutput) In
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerVolumeMount struct {
-	// Path where the volume is mounted.
+	// (String) Path where the volume is mounted.
 	MountPath string `pulumi:"mountPath"`
-	// Mount propagation mode.
+	// (String) Mount propagation mode.
 	MountPropagation string `pulumi:"mountPropagation"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
-	// Whether the mount is read-only.
+	// (Bool) Whether the mount is read-only.
 	ReadOnly bool `pulumi:"readOnly"`
-	// Subpath within the volume.
+	// (String) Subpath within the volume.
 	SubPath string `pulumi:"subPath"`
 }
 
@@ -7355,15 +7355,15 @@ type GetEciScalingConfigurationsConfigurationInitContainerVolumeMountInput inter
 }
 
 type GetEciScalingConfigurationsConfigurationInitContainerVolumeMountArgs struct {
-	// Path where the volume is mounted.
+	// (String) Path where the volume is mounted.
 	MountPath pulumi.StringInput `pulumi:"mountPath"`
-	// Mount propagation mode.
+	// (String) Mount propagation mode.
 	MountPropagation pulumi.StringInput `pulumi:"mountPropagation"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Whether the mount is read-only.
+	// (Bool) Whether the mount is read-only.
 	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
-	// Subpath within the volume.
+	// (String) Subpath within the volume.
 	SubPath pulumi.StringInput `pulumi:"subPath"`
 }
 
@@ -7418,29 +7418,29 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountOutput) 
 	return o
 }
 
-// Path where the volume is mounted.
+// (String) Path where the volume is mounted.
 func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountOutput) MountPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerVolumeMount) string { return v.MountPath }).(pulumi.StringOutput)
 }
 
-// Mount propagation mode.
+// (String) Mount propagation mode.
 func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountOutput) MountPropagation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerVolumeMount) string {
 		return v.MountPropagation
 	}).(pulumi.StringOutput)
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerVolumeMount) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether the mount is read-only.
+// (Bool) Whether the mount is read-only.
 func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerVolumeMount) bool { return v.ReadOnly }).(pulumi.BoolOutput)
 }
 
-// Subpath within the volume.
+// (String) Subpath within the volume.
 func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountOutput) SubPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationInitContainerVolumeMount) string { return v.SubPath }).(pulumi.StringOutput)
 }
@@ -7466,9 +7466,9 @@ func (o GetEciScalingConfigurationsConfigurationInitContainerVolumeMountArrayOut
 }
 
 type GetEciScalingConfigurationsConfigurationSecurityContextSysctl struct {
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value string `pulumi:"value"`
 }
 
@@ -7484,9 +7484,9 @@ type GetEciScalingConfigurationsConfigurationSecurityContextSysctlInput interfac
 }
 
 type GetEciScalingConfigurationsConfigurationSecurityContextSysctlArgs struct {
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Value of the environment variable.
+	// (String) Value of the environment variable.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -7541,12 +7541,12 @@ func (o GetEciScalingConfigurationsConfigurationSecurityContextSysctlOutput) ToG
 	return o
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationSecurityContextSysctlOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationSecurityContextSysctl) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Value of the environment variable.
+// (String) Value of the environment variable.
 func (o GetEciScalingConfigurationsConfigurationSecurityContextSysctlOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationSecurityContextSysctl) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -7574,37 +7574,37 @@ func (o GetEciScalingConfigurationsConfigurationSecurityContextSysctlArrayOutput
 type GetEciScalingConfigurationsConfigurationVolume struct {
 	// Files mounted from a config file volume.
 	ConfigFileVolumeConfigFileToPaths []GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath `pulumi:"configFileVolumeConfigFileToPaths"`
-	// Default mode of config file volume files.
+	// (Int) Default mode of config file volume files.
 	ConfigFileVolumeDefaultMode int `pulumi:"configFileVolumeDefaultMode"`
-	// ID of the disk volume.
+	// (String) ID of the disk volume.
 	DiskVolumeDiskId string `pulumi:"diskVolumeDiskId"`
-	// Size of the disk volume.
+	// (Int) Size of the disk volume.
 	DiskVolumeDiskSize int `pulumi:"diskVolumeDiskSize"`
-	// File system type of the disk volume.
+	// (String) File system type of the disk volume.
 	DiskVolumeFsType string `pulumi:"diskVolumeFsType"`
-	// Storage medium for the empty directory volume.
+	// (String) Storage medium for the empty directory volume.
 	EmptyDirVolumeMedium string `pulumi:"emptyDirVolumeMedium"`
-	// Size limit of the empty directory volume.
+	// (String) Size limit of the empty directory volume.
 	EmptyDirVolumeSizeLimit string `pulumi:"emptyDirVolumeSizeLimit"`
-	// Driver of the FlexVolume.
+	// (String) Driver of the FlexVolume.
 	FlexVolumeDriver string `pulumi:"flexVolumeDriver"`
-	// File system type of the FlexVolume.
+	// (String) File system type of the FlexVolume.
 	FlexVolumeFsType string `pulumi:"flexVolumeFsType"`
-	// Options of the FlexVolume.
+	// (String) Options of the FlexVolume.
 	FlexVolumeOptions string `pulumi:"flexVolumeOptions"`
-	// Path of the host path volume.
+	// (String) Path of the host path volume.
 	HostPathVolumePath string `pulumi:"hostPathVolumePath"`
-	// Type of the host path volume.
+	// (String) Type of the host path volume.
 	HostPathVolumeType string `pulumi:"hostPathVolumeType"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name string `pulumi:"name"`
-	// Path of the NFS volume.
+	// (String) Path of the NFS volume.
 	NfsVolumePath string `pulumi:"nfsVolumePath"`
-	// Whether the NFS volume is read-only.
+	// (Bool) Whether the NFS volume is read-only.
 	NfsVolumeReadOnly bool `pulumi:"nfsVolumeReadOnly"`
-	// Server of the NFS volume.
+	// (String) Server of the NFS volume.
 	NfsVolumeServer string `pulumi:"nfsVolumeServer"`
-	// Type of the volume.
+	// (String) Type of the volume.
 	Type string `pulumi:"type"`
 }
 
@@ -7622,37 +7622,37 @@ type GetEciScalingConfigurationsConfigurationVolumeInput interface {
 type GetEciScalingConfigurationsConfigurationVolumeArgs struct {
 	// Files mounted from a config file volume.
 	ConfigFileVolumeConfigFileToPaths GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathArrayInput `pulumi:"configFileVolumeConfigFileToPaths"`
-	// Default mode of config file volume files.
+	// (Int) Default mode of config file volume files.
 	ConfigFileVolumeDefaultMode pulumi.IntInput `pulumi:"configFileVolumeDefaultMode"`
-	// ID of the disk volume.
+	// (String) ID of the disk volume.
 	DiskVolumeDiskId pulumi.StringInput `pulumi:"diskVolumeDiskId"`
-	// Size of the disk volume.
+	// (Int) Size of the disk volume.
 	DiskVolumeDiskSize pulumi.IntInput `pulumi:"diskVolumeDiskSize"`
-	// File system type of the disk volume.
+	// (String) File system type of the disk volume.
 	DiskVolumeFsType pulumi.StringInput `pulumi:"diskVolumeFsType"`
-	// Storage medium for the empty directory volume.
+	// (String) Storage medium for the empty directory volume.
 	EmptyDirVolumeMedium pulumi.StringInput `pulumi:"emptyDirVolumeMedium"`
-	// Size limit of the empty directory volume.
+	// (String) Size limit of the empty directory volume.
 	EmptyDirVolumeSizeLimit pulumi.StringInput `pulumi:"emptyDirVolumeSizeLimit"`
-	// Driver of the FlexVolume.
+	// (String) Driver of the FlexVolume.
 	FlexVolumeDriver pulumi.StringInput `pulumi:"flexVolumeDriver"`
-	// File system type of the FlexVolume.
+	// (String) File system type of the FlexVolume.
 	FlexVolumeFsType pulumi.StringInput `pulumi:"flexVolumeFsType"`
-	// Options of the FlexVolume.
+	// (String) Options of the FlexVolume.
 	FlexVolumeOptions pulumi.StringInput `pulumi:"flexVolumeOptions"`
-	// Path of the host path volume.
+	// (String) Path of the host path volume.
 	HostPathVolumePath pulumi.StringInput `pulumi:"hostPathVolumePath"`
-	// Type of the host path volume.
+	// (String) Type of the host path volume.
 	HostPathVolumeType pulumi.StringInput `pulumi:"hostPathVolumeType"`
-	// Name of the volume.
+	// (String) Name of the volume.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Path of the NFS volume.
+	// (String) Path of the NFS volume.
 	NfsVolumePath pulumi.StringInput `pulumi:"nfsVolumePath"`
-	// Whether the NFS volume is read-only.
+	// (Bool) Whether the NFS volume is read-only.
 	NfsVolumeReadOnly pulumi.BoolInput `pulumi:"nfsVolumeReadOnly"`
-	// Server of the NFS volume.
+	// (String) Server of the NFS volume.
 	NfsVolumeServer pulumi.StringInput `pulumi:"nfsVolumeServer"`
-	// Type of the volume.
+	// (String) Type of the volume.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -7714,82 +7714,82 @@ func (o GetEciScalingConfigurationsConfigurationVolumeOutput) ConfigFileVolumeCo
 	}).(GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathArrayOutput)
 }
 
-// Default mode of config file volume files.
+// (Int) Default mode of config file volume files.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) ConfigFileVolumeDefaultMode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) int { return v.ConfigFileVolumeDefaultMode }).(pulumi.IntOutput)
 }
 
-// ID of the disk volume.
+// (String) ID of the disk volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) DiskVolumeDiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.DiskVolumeDiskId }).(pulumi.StringOutput)
 }
 
-// Size of the disk volume.
+// (Int) Size of the disk volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) DiskVolumeDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) int { return v.DiskVolumeDiskSize }).(pulumi.IntOutput)
 }
 
-// File system type of the disk volume.
+// (String) File system type of the disk volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) DiskVolumeFsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.DiskVolumeFsType }).(pulumi.StringOutput)
 }
 
-// Storage medium for the empty directory volume.
+// (String) Storage medium for the empty directory volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) EmptyDirVolumeMedium() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.EmptyDirVolumeMedium }).(pulumi.StringOutput)
 }
 
-// Size limit of the empty directory volume.
+// (String) Size limit of the empty directory volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) EmptyDirVolumeSizeLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.EmptyDirVolumeSizeLimit }).(pulumi.StringOutput)
 }
 
-// Driver of the FlexVolume.
+// (String) Driver of the FlexVolume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) FlexVolumeDriver() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.FlexVolumeDriver }).(pulumi.StringOutput)
 }
 
-// File system type of the FlexVolume.
+// (String) File system type of the FlexVolume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) FlexVolumeFsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.FlexVolumeFsType }).(pulumi.StringOutput)
 }
 
-// Options of the FlexVolume.
+// (String) Options of the FlexVolume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) FlexVolumeOptions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.FlexVolumeOptions }).(pulumi.StringOutput)
 }
 
-// Path of the host path volume.
+// (String) Path of the host path volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) HostPathVolumePath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.HostPathVolumePath }).(pulumi.StringOutput)
 }
 
-// Type of the host path volume.
+// (String) Type of the host path volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) HostPathVolumeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.HostPathVolumeType }).(pulumi.StringOutput)
 }
 
-// Name of the volume.
+// (String) Name of the volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Path of the NFS volume.
+// (String) Path of the NFS volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) NfsVolumePath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.NfsVolumePath }).(pulumi.StringOutput)
 }
 
-// Whether the NFS volume is read-only.
+// (Bool) Whether the NFS volume is read-only.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) NfsVolumeReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) bool { return v.NfsVolumeReadOnly }).(pulumi.BoolOutput)
 }
 
-// Server of the NFS volume.
+// (String) Server of the NFS volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) NfsVolumeServer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.NfsVolumeServer }).(pulumi.StringOutput)
 }
 
-// Type of the volume.
+// (String) Type of the volume.
 func (o GetEciScalingConfigurationsConfigurationVolumeOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolume) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -7815,11 +7815,11 @@ func (o GetEciScalingConfigurationsConfigurationVolumeArrayOutput) Index(i pulum
 }
 
 type GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath struct {
-	// File content.
+	// (String) File content.
 	Content string `pulumi:"content"`
-	// File mode.
+	// (Int) File mode.
 	Mode int `pulumi:"mode"`
-	// Destination path.
+	// (String) Destination path.
 	Path string `pulumi:"path"`
 }
 
@@ -7835,11 +7835,11 @@ type GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToP
 }
 
 type GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathArgs struct {
-	// File content.
+	// (String) File content.
 	Content pulumi.StringInput `pulumi:"content"`
-	// File mode.
+	// (Int) File mode.
 	Mode pulumi.IntInput `pulumi:"mode"`
-	// Destination path.
+	// (String) Destination path.
 	Path pulumi.StringInput `pulumi:"path"`
 }
 
@@ -7894,21 +7894,21 @@ func (o GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFile
 	return o
 }
 
-// File content.
+// (String) File content.
 func (o GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath) string {
 		return v.Content
 	}).(pulumi.StringOutput)
 }
 
-// File mode.
+// (Int) File mode.
 func (o GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathOutput) Mode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath) int {
 		return v.Mode
 	}).(pulumi.IntOutput)
 }
 
-// Destination path.
+// (String) Destination path.
 func (o GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath) string {
 		return v.Path
@@ -7936,19 +7936,19 @@ func (o GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFile
 }
 
 type GetLifecycleHooksHook struct {
-	// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+	// (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
 	DefaultResult string `pulumi:"defaultResult"`
-	// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter.
+	// (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter.
 	HeartbeatTimeout int `pulumi:"heartbeatTimeout"`
-	// ID of the lifecycle hook.
+	// (String) ID of the lifecycle hook.
 	Id string `pulumi:"id"`
-	// Type of Scaling activity attached to lifecycle hook.
+	// (String) Type of Scaling activity attached to lifecycle hook.
 	LifecycleTransition string `pulumi:"lifecycleTransition"`
-	// Name of the lifecycle hook.
+	// (String) Name of the lifecycle hook.
 	Name string `pulumi:"name"`
-	// The Arn of notification target.
+	// (String) The Arn of notification target.
 	NotificationArn string `pulumi:"notificationArn"`
-	// Additional information that you want to include when Auto Scaling sends a message to the notification target.
+	// (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
 	NotificationMetadata string `pulumi:"notificationMetadata"`
 	// Scaling group id the lifecycle hooks belong to.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
@@ -7966,19 +7966,19 @@ type GetLifecycleHooksHookInput interface {
 }
 
 type GetLifecycleHooksHookArgs struct {
-	// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+	// (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
 	DefaultResult pulumi.StringInput `pulumi:"defaultResult"`
-	// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter.
+	// (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter.
 	HeartbeatTimeout pulumi.IntInput `pulumi:"heartbeatTimeout"`
-	// ID of the lifecycle hook.
+	// (String) ID of the lifecycle hook.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Type of Scaling activity attached to lifecycle hook.
+	// (String) Type of Scaling activity attached to lifecycle hook.
 	LifecycleTransition pulumi.StringInput `pulumi:"lifecycleTransition"`
-	// Name of the lifecycle hook.
+	// (String) Name of the lifecycle hook.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The Arn of notification target.
+	// (String) The Arn of notification target.
 	NotificationArn pulumi.StringInput `pulumi:"notificationArn"`
-	// Additional information that you want to include when Auto Scaling sends a message to the notification target.
+	// (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
 	NotificationMetadata pulumi.StringInput `pulumi:"notificationMetadata"`
 	// Scaling group id the lifecycle hooks belong to.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
@@ -8035,37 +8035,37 @@ func (o GetLifecycleHooksHookOutput) ToGetLifecycleHooksHookOutputWithContext(ct
 	return o
 }
 
-// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+// (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
 func (o GetLifecycleHooksHookOutput) DefaultResult() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) string { return v.DefaultResult }).(pulumi.StringOutput)
 }
 
-// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter.
+// (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter.
 func (o GetLifecycleHooksHookOutput) HeartbeatTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) int { return v.HeartbeatTimeout }).(pulumi.IntOutput)
 }
 
-// ID of the lifecycle hook.
+// (String) ID of the lifecycle hook.
 func (o GetLifecycleHooksHookOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Type of Scaling activity attached to lifecycle hook.
+// (String) Type of Scaling activity attached to lifecycle hook.
 func (o GetLifecycleHooksHookOutput) LifecycleTransition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) string { return v.LifecycleTransition }).(pulumi.StringOutput)
 }
 
-// Name of the lifecycle hook.
+// (String) Name of the lifecycle hook.
 func (o GetLifecycleHooksHookOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Arn of notification target.
+// (String) The Arn of notification target.
 func (o GetLifecycleHooksHookOutput) NotificationArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) string { return v.NotificationArn }).(pulumi.StringOutput)
 }
 
-// Additional information that you want to include when Auto Scaling sends a message to the notification target.
+// (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
 func (o GetLifecycleHooksHookOutput) NotificationMetadata() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksHook) string { return v.NotificationMetadata }).(pulumi.StringOutput)
 }
@@ -8096,19 +8096,19 @@ func (o GetLifecycleHooksHookArrayOutput) Index(i pulumi.IntInput) GetLifecycleH
 }
 
 type GetNotificationsNotification struct {
-	// ID of the notification.
+	// (String) ID of the notification.
 	Id string `pulumi:"id"`
-	// (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+	// (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
 	// - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
 	// - `Base64`: The content is Base64-encoded.
 	MessageEncoding string `pulumi:"messageEncoding"`
-	// The Alibaba Cloud Resource Name (ARN) for the notification object.
+	// (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
 	NotificationArn string `pulumi:"notificationArn"`
-	// The notification types of Auto Scaling events and resource changes.
+	// (Set) The notification types of Auto Scaling events and resource changes.
 	NotificationTypes []string `pulumi:"notificationTypes"`
 	// Scaling group id the notifications belong to.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
-	// (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+	// (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
 	TimeZone string `pulumi:"timeZone"`
 }
 
@@ -8124,19 +8124,19 @@ type GetNotificationsNotificationInput interface {
 }
 
 type GetNotificationsNotificationArgs struct {
-	// ID of the notification.
+	// (String) ID of the notification.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+	// (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
 	// - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
 	// - `Base64`: The content is Base64-encoded.
 	MessageEncoding pulumi.StringInput `pulumi:"messageEncoding"`
-	// The Alibaba Cloud Resource Name (ARN) for the notification object.
+	// (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
 	NotificationArn pulumi.StringInput `pulumi:"notificationArn"`
-	// The notification types of Auto Scaling events and resource changes.
+	// (Set) The notification types of Auto Scaling events and resource changes.
 	NotificationTypes pulumi.StringArrayInput `pulumi:"notificationTypes"`
 	// Scaling group id the notifications belong to.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
-	// (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+	// (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
 	TimeZone pulumi.StringInput `pulumi:"timeZone"`
 }
 
@@ -8191,24 +8191,24 @@ func (o GetNotificationsNotificationOutput) ToGetNotificationsNotificationOutput
 	return o
 }
 
-// ID of the notification.
+// (String) ID of the notification.
 func (o GetNotificationsNotificationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationsNotification) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+// (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
 // - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
 // - `Base64`: The content is Base64-encoded.
 func (o GetNotificationsNotificationOutput) MessageEncoding() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationsNotification) string { return v.MessageEncoding }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud Resource Name (ARN) for the notification object.
+// (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
 func (o GetNotificationsNotificationOutput) NotificationArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationsNotification) string { return v.NotificationArn }).(pulumi.StringOutput)
 }
 
-// The notification types of Auto Scaling events and resource changes.
+// (Set) The notification types of Auto Scaling events and resource changes.
 func (o GetNotificationsNotificationOutput) NotificationTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationsNotification) []string { return v.NotificationTypes }).(pulumi.StringArrayOutput)
 }
@@ -8218,7 +8218,7 @@ func (o GetNotificationsNotificationOutput) ScalingGroupId() pulumi.StringOutput
 	return o.ApplyT(func(v GetNotificationsNotification) string { return v.ScalingGroupId }).(pulumi.StringOutput)
 }
 
-// (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+// (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
 func (o GetNotificationsNotificationOutput) TimeZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationsNotification) string { return v.TimeZone }).(pulumi.StringOutput)
 }
@@ -8244,47 +8244,47 @@ func (o GetNotificationsNotificationArrayOutput) Index(i pulumi.IntInput) GetNot
 }
 
 type GetScalingConfigurationsConfiguration struct {
-	// Creation time of the scaling configuration.
+	// (String) Creation time of the scaling configuration.
 	CreationTime string `pulumi:"creationTime"`
-	// Performance mode of the t5 burstable instance.
+	// (String) Performance mode of the t5 burstable instance.
 	CreditSpecification string `pulumi:"creditSpecification"`
 	// Data disks of the scaling configuration.
 	DataDisks []GetScalingConfigurationsConfigurationDataDisk `pulumi:"dataDisks"`
-	// (Optional,Available since v1.143.0) Hostname of an ECS instance.
+	// (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
 	HostName string `pulumi:"hostName"`
-	// ID of the scaling rule.
+	// (String) ID of the scaling rule.
 	Id string `pulumi:"id"`
-	// Image ID of the scaling configuration.
+	// (String) Image ID of the scaling configuration.
 	ImageId string `pulumi:"imageId"`
-	// (Optional,Available since v1.143.0) InstanceName of an ECS instance.
+	// (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+	// (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
 	InstancePatternInfos []GetScalingConfigurationsConfigurationInstancePatternInfo `pulumi:"instancePatternInfos"`
-	// Resource type of an ECS instance.
+	// (String) Resource type of an ECS instance.
 	InstanceType string `pulumi:"instanceType"`
-	// Internet charge type of the scaling configuration.
+	// (String) Internet charge type of the scaling configuration.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// Internet max bandwidth in of the scaling configuration.
+	// (Int) Internet max bandwidth in of the scaling configuration.
 	InternetMaxBandwidthIn int `pulumi:"internetMaxBandwidthIn"`
-	// Internet max bandwidth of the scaling configuration.
+	// (Int) Internet max bandwidth of the scaling configuration.
 	InternetMaxBandwidthOut int `pulumi:"internetMaxBandwidthOut"`
-	// Lifecycle state of the scaling configuration.
+	// (String) Lifecycle state of the scaling configuration.
 	LifecycleState string `pulumi:"lifecycleState"`
-	// Name of the scaling configuration.
+	// (String) Name of the scaling configuration.
 	Name string `pulumi:"name"`
 	// Scaling group id the scaling configurations belong to.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
-	// Security group ID of the scaling configuration.
+	// (String) Security group ID of the scaling configuration.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// (Optional, Available since v1.151.0) The maximum price hourly for instance types.
+	// (Computed, Available since v1.151.0) The maximum price hourly for instance types.
 	SpotPriceLimits []GetScalingConfigurationsConfigurationSpotPriceLimit `pulumi:"spotPriceLimits"`
-	// (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+	// (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
 	SpotStrategy string `pulumi:"spotStrategy"`
-	// System disk category of the scaling configuration.
+	// (String) System disk category of the scaling configuration.
 	SystemDiskCategory string `pulumi:"systemDiskCategory"`
-	// The performance level of the ESSD used as the system disk.
+	// (String) The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel string `pulumi:"systemDiskPerformanceLevel"`
-	// System disk size of the scaling configuration.
+	// (Int) System disk size of the scaling configuration.
 	SystemDiskSize int `pulumi:"systemDiskSize"`
 }
 
@@ -8300,47 +8300,47 @@ type GetScalingConfigurationsConfigurationInput interface {
 }
 
 type GetScalingConfigurationsConfigurationArgs struct {
-	// Creation time of the scaling configuration.
+	// (String) Creation time of the scaling configuration.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Performance mode of the t5 burstable instance.
+	// (String) Performance mode of the t5 burstable instance.
 	CreditSpecification pulumi.StringInput `pulumi:"creditSpecification"`
 	// Data disks of the scaling configuration.
 	DataDisks GetScalingConfigurationsConfigurationDataDiskArrayInput `pulumi:"dataDisks"`
-	// (Optional,Available since v1.143.0) Hostname of an ECS instance.
+	// (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
 	HostName pulumi.StringInput `pulumi:"hostName"`
-	// ID of the scaling rule.
+	// (String) ID of the scaling rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Image ID of the scaling configuration.
+	// (String) Image ID of the scaling configuration.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// (Optional,Available since v1.143.0) InstanceName of an ECS instance.
+	// (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+	// (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
 	InstancePatternInfos GetScalingConfigurationsConfigurationInstancePatternInfoArrayInput `pulumi:"instancePatternInfos"`
-	// Resource type of an ECS instance.
+	// (String) Resource type of an ECS instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Internet charge type of the scaling configuration.
+	// (String) Internet charge type of the scaling configuration.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// Internet max bandwidth in of the scaling configuration.
+	// (Int) Internet max bandwidth in of the scaling configuration.
 	InternetMaxBandwidthIn pulumi.IntInput `pulumi:"internetMaxBandwidthIn"`
-	// Internet max bandwidth of the scaling configuration.
+	// (Int) Internet max bandwidth of the scaling configuration.
 	InternetMaxBandwidthOut pulumi.IntInput `pulumi:"internetMaxBandwidthOut"`
-	// Lifecycle state of the scaling configuration.
+	// (String) Lifecycle state of the scaling configuration.
 	LifecycleState pulumi.StringInput `pulumi:"lifecycleState"`
-	// Name of the scaling configuration.
+	// (String) Name of the scaling configuration.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Scaling group id the scaling configurations belong to.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
-	// Security group ID of the scaling configuration.
+	// (String) Security group ID of the scaling configuration.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// (Optional, Available since v1.151.0) The maximum price hourly for instance types.
+	// (Computed, Available since v1.151.0) The maximum price hourly for instance types.
 	SpotPriceLimits GetScalingConfigurationsConfigurationSpotPriceLimitArrayInput `pulumi:"spotPriceLimits"`
-	// (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+	// (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
 	SpotStrategy pulumi.StringInput `pulumi:"spotStrategy"`
-	// System disk category of the scaling configuration.
+	// (String) System disk category of the scaling configuration.
 	SystemDiskCategory pulumi.StringInput `pulumi:"systemDiskCategory"`
-	// The performance level of the ESSD used as the system disk.
+	// (String) The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel pulumi.StringInput `pulumi:"systemDiskPerformanceLevel"`
-	// System disk size of the scaling configuration.
+	// (Int) System disk size of the scaling configuration.
 	SystemDiskSize pulumi.IntInput `pulumi:"systemDiskSize"`
 }
 
@@ -8395,12 +8395,12 @@ func (o GetScalingConfigurationsConfigurationOutput) ToGetScalingConfigurationsC
 	return o
 }
 
-// Creation time of the scaling configuration.
+// (String) Creation time of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Performance mode of the t5 burstable instance.
+// (String) Performance mode of the t5 burstable instance.
 func (o GetScalingConfigurationsConfigurationOutput) CreditSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.CreditSpecification }).(pulumi.StringOutput)
 }
@@ -8412,59 +8412,59 @@ func (o GetScalingConfigurationsConfigurationOutput) DataDisks() GetScalingConfi
 	}).(GetScalingConfigurationsConfigurationDataDiskArrayOutput)
 }
 
-// (Optional,Available since v1.143.0) Hostname of an ECS instance.
+// (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
 func (o GetScalingConfigurationsConfigurationOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.HostName }).(pulumi.StringOutput)
 }
 
-// ID of the scaling rule.
+// (String) ID of the scaling rule.
 func (o GetScalingConfigurationsConfigurationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Image ID of the scaling configuration.
+// (String) Image ID of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// (Optional,Available since v1.143.0) InstanceName of an ECS instance.
+// (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
 func (o GetScalingConfigurationsConfigurationOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+// (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
 func (o GetScalingConfigurationsConfigurationOutput) InstancePatternInfos() GetScalingConfigurationsConfigurationInstancePatternInfoArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) []GetScalingConfigurationsConfigurationInstancePatternInfo {
 		return v.InstancePatternInfos
 	}).(GetScalingConfigurationsConfigurationInstancePatternInfoArrayOutput)
 }
 
-// Resource type of an ECS instance.
+// (String) Resource type of an ECS instance.
 func (o GetScalingConfigurationsConfigurationOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Internet charge type of the scaling configuration.
+// (String) Internet charge type of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// Internet max bandwidth in of the scaling configuration.
+// (Int) Internet max bandwidth in of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) InternetMaxBandwidthIn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) int { return v.InternetMaxBandwidthIn }).(pulumi.IntOutput)
 }
 
-// Internet max bandwidth of the scaling configuration.
+// (Int) Internet max bandwidth of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) InternetMaxBandwidthOut() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) int { return v.InternetMaxBandwidthOut }).(pulumi.IntOutput)
 }
 
-// Lifecycle state of the scaling configuration.
+// (String) Lifecycle state of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) LifecycleState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.LifecycleState }).(pulumi.StringOutput)
 }
 
-// Name of the scaling configuration.
+// (String) Name of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -8474,34 +8474,34 @@ func (o GetScalingConfigurationsConfigurationOutput) ScalingGroupId() pulumi.Str
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.ScalingGroupId }).(pulumi.StringOutput)
 }
 
-// Security group ID of the scaling configuration.
+// (String) Security group ID of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// (Optional, Available since v1.151.0) The maximum price hourly for instance types.
+// (Computed, Available since v1.151.0) The maximum price hourly for instance types.
 func (o GetScalingConfigurationsConfigurationOutput) SpotPriceLimits() GetScalingConfigurationsConfigurationSpotPriceLimitArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) []GetScalingConfigurationsConfigurationSpotPriceLimit {
 		return v.SpotPriceLimits
 	}).(GetScalingConfigurationsConfigurationSpotPriceLimitArrayOutput)
 }
 
-// (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+// (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
 func (o GetScalingConfigurationsConfigurationOutput) SpotStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.SpotStrategy }).(pulumi.StringOutput)
 }
 
-// System disk category of the scaling configuration.
+// (String) System disk category of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) SystemDiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.SystemDiskCategory }).(pulumi.StringOutput)
 }
 
-// The performance level of the ESSD used as the system disk.
+// (String) The performance level of the ESSD used as the system disk.
 func (o GetScalingConfigurationsConfigurationOutput) SystemDiskPerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) string { return v.SystemDiskPerformanceLevel }).(pulumi.StringOutput)
 }
 
-// System disk size of the scaling configuration.
+// (Int) System disk size of the scaling configuration.
 func (o GetScalingConfigurationsConfigurationOutput) SystemDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfiguration) int { return v.SystemDiskSize }).(pulumi.IntOutput)
 }
@@ -8527,17 +8527,17 @@ func (o GetScalingConfigurationsConfigurationArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetScalingConfigurationsConfigurationDataDisk struct {
-	// Category of data disk.
+	// (String) Category of data disk.
 	Category string `pulumi:"category"`
-	// Delete_with_instance attribute of data disk.
+	// (Bool) `deleteWithInstance` attribute of data disk.
 	DeleteWithInstance bool `pulumi:"deleteWithInstance"`
-	// Device attribute of data disk.
+	// (String) Device attribute of data disk.
 	Device string `pulumi:"device"`
-	// The performance level of the ESSD used as data disk.
+	// (String) The performance level of the ESSD used as data disk.
 	PerformanceLevel string `pulumi:"performanceLevel"`
-	// Size of data disk.
+	// (Int) Size of data disk.
 	Size int `pulumi:"size"`
-	// Size of data disk.
+	// (String) Size of data disk.
 	SnapshotId string `pulumi:"snapshotId"`
 }
 
@@ -8553,17 +8553,17 @@ type GetScalingConfigurationsConfigurationDataDiskInput interface {
 }
 
 type GetScalingConfigurationsConfigurationDataDiskArgs struct {
-	// Category of data disk.
+	// (String) Category of data disk.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Delete_with_instance attribute of data disk.
+	// (Bool) `deleteWithInstance` attribute of data disk.
 	DeleteWithInstance pulumi.BoolInput `pulumi:"deleteWithInstance"`
-	// Device attribute of data disk.
+	// (String) Device attribute of data disk.
 	Device pulumi.StringInput `pulumi:"device"`
-	// The performance level of the ESSD used as data disk.
+	// (String) The performance level of the ESSD used as data disk.
 	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
-	// Size of data disk.
+	// (Int) Size of data disk.
 	Size pulumi.IntInput `pulumi:"size"`
-	// Size of data disk.
+	// (String) Size of data disk.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
 }
 
@@ -8618,32 +8618,32 @@ func (o GetScalingConfigurationsConfigurationDataDiskOutput) ToGetScalingConfigu
 	return o
 }
 
-// Category of data disk.
+// (String) Category of data disk.
 func (o GetScalingConfigurationsConfigurationDataDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationDataDisk) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Delete_with_instance attribute of data disk.
+// (Bool) `deleteWithInstance` attribute of data disk.
 func (o GetScalingConfigurationsConfigurationDataDiskOutput) DeleteWithInstance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationDataDisk) bool { return v.DeleteWithInstance }).(pulumi.BoolOutput)
 }
 
-// Device attribute of data disk.
+// (String) Device attribute of data disk.
 func (o GetScalingConfigurationsConfigurationDataDiskOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationDataDisk) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// The performance level of the ESSD used as data disk.
+// (String) The performance level of the ESSD used as data disk.
 func (o GetScalingConfigurationsConfigurationDataDiskOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationDataDisk) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// Size of data disk.
+// (Int) Size of data disk.
 func (o GetScalingConfigurationsConfigurationDataDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationDataDisk) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// Size of data disk.
+// (String) Size of data disk.
 func (o GetScalingConfigurationsConfigurationDataDiskOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationDataDisk) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
@@ -8669,19 +8669,19 @@ func (o GetScalingConfigurationsConfigurationDataDiskArrayOutput) Index(i pulumi
 }
 
 type GetScalingConfigurationsConfigurationInstancePatternInfo struct {
-	// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+	// (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
 	Architectures []string `pulumi:"architectures"`
-	// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+	// (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
 	BurstablePerformance string `pulumi:"burstablePerformance"`
-	// The number of vCPUs that are specified for an instance type in instancePatternInfo.
+	// (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
 	Cores int `pulumi:"cores"`
-	// Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+	// (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
 	ExcludedInstanceTypes []string `pulumi:"excludedInstanceTypes"`
-	// The instance family level in instancePatternInfo.
+	// (String) The instance family level in instancePatternInfo.
 	InstanceFamilyLevel string `pulumi:"instanceFamilyLevel"`
-	// The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+	// (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
 	MaxPrice float64 `pulumi:"maxPrice"`
-	// The memory size that is specified for an instance type in instancePatternInfo.
+	// (Float) The memory size that is specified for an instance type in instancePatternInfo.
 	Memory float64 `pulumi:"memory"`
 }
 
@@ -8697,19 +8697,19 @@ type GetScalingConfigurationsConfigurationInstancePatternInfoInput interface {
 }
 
 type GetScalingConfigurationsConfigurationInstancePatternInfoArgs struct {
-	// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+	// (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
 	Architectures pulumi.StringArrayInput `pulumi:"architectures"`
-	// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+	// (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
 	BurstablePerformance pulumi.StringInput `pulumi:"burstablePerformance"`
-	// The number of vCPUs that are specified for an instance type in instancePatternInfo.
+	// (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
 	Cores pulumi.IntInput `pulumi:"cores"`
-	// Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+	// (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
 	ExcludedInstanceTypes pulumi.StringArrayInput `pulumi:"excludedInstanceTypes"`
-	// The instance family level in instancePatternInfo.
+	// (String) The instance family level in instancePatternInfo.
 	InstanceFamilyLevel pulumi.StringInput `pulumi:"instanceFamilyLevel"`
-	// The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+	// (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
 	MaxPrice pulumi.Float64Input `pulumi:"maxPrice"`
-	// The memory size that is specified for an instance type in instancePatternInfo.
+	// (Float) The memory size that is specified for an instance type in instancePatternInfo.
 	Memory pulumi.Float64Input `pulumi:"memory"`
 }
 
@@ -8764,39 +8764,39 @@ func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) ToGetSca
 	return o
 }
 
-// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+// (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) Architectures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) []string { return v.Architectures }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+// (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) BurstablePerformance() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) string { return v.BurstablePerformance }).(pulumi.StringOutput)
 }
 
-// The number of vCPUs that are specified for an instance type in instancePatternInfo.
+// (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) Cores() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) int { return v.Cores }).(pulumi.IntOutput)
 }
 
-// Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+// (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) ExcludedInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) []string {
 		return v.ExcludedInstanceTypes
 	}).(pulumi.StringArrayOutput)
 }
 
-// The instance family level in instancePatternInfo.
+// (String) The instance family level in instancePatternInfo.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) InstanceFamilyLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) string { return v.InstanceFamilyLevel }).(pulumi.StringOutput)
 }
 
-// The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+// (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) MaxPrice() pulumi.Float64Output {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) float64 { return v.MaxPrice }).(pulumi.Float64Output)
 }
 
-// The memory size that is specified for an instance type in instancePatternInfo.
+// (Float) The memory size that is specified for an instance type in instancePatternInfo.
 func (o GetScalingConfigurationsConfigurationInstancePatternInfoOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationInstancePatternInfo) float64 { return v.Memory }).(pulumi.Float64Output)
 }
@@ -8822,9 +8822,9 @@ func (o GetScalingConfigurationsConfigurationInstancePatternInfoArrayOutput) Ind
 }
 
 type GetScalingConfigurationsConfigurationSpotPriceLimit struct {
-	// Resource type of an ECS instance.
+	// (String) Resource type of an ECS instance.
 	InstanceType string `pulumi:"instanceType"`
-	// Price limit hourly of instance type.
+	// (Float) Price limit hourly of instance type.
 	PriceLimit float64 `pulumi:"priceLimit"`
 }
 
@@ -8840,9 +8840,9 @@ type GetScalingConfigurationsConfigurationSpotPriceLimitInput interface {
 }
 
 type GetScalingConfigurationsConfigurationSpotPriceLimitArgs struct {
-	// Resource type of an ECS instance.
+	// (String) Resource type of an ECS instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Price limit hourly of instance type.
+	// (Float) Price limit hourly of instance type.
 	PriceLimit pulumi.Float64Input `pulumi:"priceLimit"`
 }
 
@@ -8897,12 +8897,12 @@ func (o GetScalingConfigurationsConfigurationSpotPriceLimitOutput) ToGetScalingC
 	return o
 }
 
-// Resource type of an ECS instance.
+// (String) Resource type of an ECS instance.
 func (o GetScalingConfigurationsConfigurationSpotPriceLimitOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationSpotPriceLimit) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Price limit hourly of instance type.
+// (Float) Price limit hourly of instance type.
 func (o GetScalingConfigurationsConfigurationSpotPriceLimitOutput) PriceLimit() pulumi.Float64Output {
 	return o.ApplyT(func(v GetScalingConfigurationsConfigurationSpotPriceLimit) float64 { return v.PriceLimit }).(pulumi.Float64Output)
 }
@@ -8928,119 +8928,119 @@ func (o GetScalingConfigurationsConfigurationSpotPriceLimitArrayOutput) Index(i 
 }
 
 type GetScalingGroupsGroup struct {
-	// Number of active instances in scaling group.
+	// (Int) Number of active instances in scaling group.
 	ActiveCapacity int `pulumi:"activeCapacity"`
-	// Active scaling configuration for scaling group.
+	// (String) Active scaling configuration for scaling group.
 	ActiveScalingConfiguration string `pulumi:"activeScalingConfiguration"`
-	// (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+	// (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
 	AllocationStrategy string `pulumi:"allocationStrategy"`
-	// (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+	// (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
 	AzBalance bool `pulumi:"azBalance"`
-	// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+	// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
 	CapacityOptionsCompensateWithOnDemand bool `pulumi:"capacityOptionsCompensateWithOnDemand"`
-	// (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+	// (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
 	CapacityOptionsOnDemandBaseCapacity int `pulumi:"capacityOptionsOnDemandBaseCapacity"`
-	// (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+	// (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
 	CapacityOptionsOnDemandPercentageAboveBaseCapacity int `pulumi:"capacityOptionsOnDemandPercentageAboveBaseCapacity"`
-	// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+	// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
 	CapacityOptionsSpotAutoReplaceOnDemand bool `pulumi:"capacityOptionsSpotAutoReplaceOnDemand"`
-	// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+	// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
 	CompensateWithOnDemand bool `pulumi:"compensateWithOnDemand"`
-	// Default cooldown time of scaling group.
+	// (Int) Default cooldown time of scaling group.
 	CooldownTime int `pulumi:"cooldownTime"`
-	// Creation time of scaling group.
+	// (String) Creation time of scaling group.
 	CreationTime string `pulumi:"creationTime"`
-	// Db instances id which the ECS instance attached to.
+	// (List) Db instances id which the ECS instance attached to.
 	DbInstanceIds []string `pulumi:"dbInstanceIds"`
-	// (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+	// (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
 	DesiredCapacity int `pulumi:"desiredCapacity"`
-	// (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+	// (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
 	EnableDesiredCapacity bool `pulumi:"enableDesiredCapacity"`
-	// Whether the scaling group deletion protection is enabled.
+	// (Bool) Whether the scaling group deletion protection is enabled.
 	GroupDeletionProtection bool `pulumi:"groupDeletionProtection"`
-	// (Available since v1.242.0) The type of the instances in the scaling group.
+	// (String, Available since v1.242.0) The type of the instances in the scaling group.
 	GroupType string `pulumi:"groupType"`
-	// The health check method of the scaling group.
+	// (String) The health check method of the scaling group.
 	HealthCheckType string `pulumi:"healthCheckType"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	Id string `pulumi:"id"`
-	// (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+	// (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
 	InitCapacity int `pulumi:"initCapacity"`
-	// Active launch template ID for scaling group.
+	// (String) Active launch template ID for scaling group.
 	LaunchTemplateId string `pulumi:"launchTemplateId"`
 	// (Available since v1.249.0) The instance types that are specified by using the Extend Launch Template feature.
 	LaunchTemplateOverrides []GetScalingGroupsGroupLaunchTemplateOverride `pulumi:"launchTemplateOverrides"`
-	// Version of active launch template.
+	// (String) Version of active launch template.
 	LaunchTemplateVersion string `pulumi:"launchTemplateVersion"`
-	// Lifecycle state of scaling group.
+	// (String) Lifecycle state of scaling group.
 	LifecycleState string `pulumi:"lifecycleState"`
-	// Slb instances id which the ECS instance attached to.
+	// (List) Slb instances id which the ECS instance attached to.
 	LoadBalancerIds []string `pulumi:"loadBalancerIds"`
-	// (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+	// (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
 	MaxInstanceLifetime int `pulumi:"maxInstanceLifetime"`
-	// The maximum number of ECS instances.
+	// (Int) The maximum number of ECS instances.
 	MaxSize int `pulumi:"maxSize"`
-	// The minimum number of ECS instances.
+	// (Int) The minimum number of ECS instances.
 	MinSize int `pulumi:"minSize"`
-	// The modification time.
+	// (String) The modification time.
 	ModificationTime string `pulumi:"modificationTime"`
-	// (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+	// (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
 	MonitorGroupId string `pulumi:"monitorGroupId"`
-	// (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+	// (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
 	MultiAzPolicy string `pulumi:"multiAzPolicy"`
-	// Name of the scaling group.
+	// (String) Name of the scaling group.
 	Name string `pulumi:"name"`
-	// (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+	// (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
 	OnDemandBaseCapacity int `pulumi:"onDemandBaseCapacity"`
-	// (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+	// (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
 	OnDemandPercentageAboveBaseCapacity int `pulumi:"onDemandPercentageAboveBaseCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+	// (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
 	PendingCapacity int `pulumi:"pendingCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
 	PendingWaitCapacity int `pulumi:"pendingWaitCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
 	ProtectedCapacity int `pulumi:"protectedCapacity"`
-	// Region ID the scaling group belongs to.
+	// (String) Region ID the scaling group belongs to.
 	RegionId string `pulumi:"regionId"`
-	// Removal policy used to select the ECS instance to remove from the scaling group.
+	// (List) Removal policy used to select the ECS instance to remove from the scaling group.
 	RemovalPolicies []string `pulumi:"removalPolicies"`
-	// (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
 	RemovingCapacity int `pulumi:"removingCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
 	RemovingWaitCapacity int `pulumi:"removingWaitCapacity"`
-	// (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+	// (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// (Available since v1.242.0) The reclaim mode of the scaling group.
+	// (String, Available since v1.242.0) The reclaim mode of the scaling group.
 	ScalingPolicy string `pulumi:"scalingPolicy"`
-	// (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multiAzPolicy to COMPOSABLE.
+	// (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multiAzPolicy` to COMPOSABLE.
 	SpotAllocationStrategy string `pulumi:"spotAllocationStrategy"`
-	// (Available since v1.242.0) The number of preemptible instances in the scaling group.
+	// (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
 	SpotCapacity int `pulumi:"spotCapacity"`
-	// (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+	// (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
 	SpotInstancePools int `pulumi:"spotInstancePools"`
-	// (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+	// (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
 	SpotInstanceRemedy bool `pulumi:"spotInstanceRemedy"`
-	// (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+	// (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
 	StandbyCapacity int `pulumi:"standbyCapacity"`
-	// (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+	// (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
 	StopInstanceTimeout int `pulumi:"stopInstanceTimeout"`
-	// (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+	// (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
 	StoppedCapacity int `pulumi:"stoppedCapacity"`
-	// The Process in suspension.
+	// (List) The Process in suspension.
 	SuspendedProcesses []string `pulumi:"suspendedProcesses"`
-	// (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+	// (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
 	SystemSuspended bool `pulumi:"systemSuspended"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Number of instances in scaling group.
+	// (Int) Number of instances in scaling group.
 	TotalCapacity int `pulumi:"totalCapacity"`
-	// The number of all ECS instances in the scaling group.
+	// (Int) The number of all ECS instances in the scaling group.
 	TotalInstanceCount int `pulumi:"totalInstanceCount"`
-	// The ID of the VPC to which the scaling group belongs.
+	// (String) The ID of the VPC to which the scaling group belongs.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vSwitch to which the scaling group belongs.
+	// (String) The ID of the vSwitch to which the scaling group belongs.
 	VswitchId string `pulumi:"vswitchId"`
-	// Vswitches id in which the ECS instance launched.
+	// (List) Vswitches id in which the ECS instance launched.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -9056,119 +9056,119 @@ type GetScalingGroupsGroupInput interface {
 }
 
 type GetScalingGroupsGroupArgs struct {
-	// Number of active instances in scaling group.
+	// (Int) Number of active instances in scaling group.
 	ActiveCapacity pulumi.IntInput `pulumi:"activeCapacity"`
-	// Active scaling configuration for scaling group.
+	// (String) Active scaling configuration for scaling group.
 	ActiveScalingConfiguration pulumi.StringInput `pulumi:"activeScalingConfiguration"`
-	// (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+	// (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
 	AllocationStrategy pulumi.StringInput `pulumi:"allocationStrategy"`
-	// (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+	// (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
 	AzBalance pulumi.BoolInput `pulumi:"azBalance"`
-	// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+	// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
 	CapacityOptionsCompensateWithOnDemand pulumi.BoolInput `pulumi:"capacityOptionsCompensateWithOnDemand"`
-	// (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+	// (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
 	CapacityOptionsOnDemandBaseCapacity pulumi.IntInput `pulumi:"capacityOptionsOnDemandBaseCapacity"`
-	// (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+	// (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
 	CapacityOptionsOnDemandPercentageAboveBaseCapacity pulumi.IntInput `pulumi:"capacityOptionsOnDemandPercentageAboveBaseCapacity"`
-	// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+	// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
 	CapacityOptionsSpotAutoReplaceOnDemand pulumi.BoolInput `pulumi:"capacityOptionsSpotAutoReplaceOnDemand"`
-	// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+	// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
 	CompensateWithOnDemand pulumi.BoolInput `pulumi:"compensateWithOnDemand"`
-	// Default cooldown time of scaling group.
+	// (Int) Default cooldown time of scaling group.
 	CooldownTime pulumi.IntInput `pulumi:"cooldownTime"`
-	// Creation time of scaling group.
+	// (String) Creation time of scaling group.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Db instances id which the ECS instance attached to.
+	// (List) Db instances id which the ECS instance attached to.
 	DbInstanceIds pulumi.StringArrayInput `pulumi:"dbInstanceIds"`
-	// (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+	// (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
 	DesiredCapacity pulumi.IntInput `pulumi:"desiredCapacity"`
-	// (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+	// (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
 	EnableDesiredCapacity pulumi.BoolInput `pulumi:"enableDesiredCapacity"`
-	// Whether the scaling group deletion protection is enabled.
+	// (Bool) Whether the scaling group deletion protection is enabled.
 	GroupDeletionProtection pulumi.BoolInput `pulumi:"groupDeletionProtection"`
-	// (Available since v1.242.0) The type of the instances in the scaling group.
+	// (String, Available since v1.242.0) The type of the instances in the scaling group.
 	GroupType pulumi.StringInput `pulumi:"groupType"`
-	// The health check method of the scaling group.
+	// (String) The health check method of the scaling group.
 	HealthCheckType pulumi.StringInput `pulumi:"healthCheckType"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+	// (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
 	InitCapacity pulumi.IntInput `pulumi:"initCapacity"`
-	// Active launch template ID for scaling group.
+	// (String) Active launch template ID for scaling group.
 	LaunchTemplateId pulumi.StringInput `pulumi:"launchTemplateId"`
 	// (Available since v1.249.0) The instance types that are specified by using the Extend Launch Template feature.
 	LaunchTemplateOverrides GetScalingGroupsGroupLaunchTemplateOverrideArrayInput `pulumi:"launchTemplateOverrides"`
-	// Version of active launch template.
+	// (String) Version of active launch template.
 	LaunchTemplateVersion pulumi.StringInput `pulumi:"launchTemplateVersion"`
-	// Lifecycle state of scaling group.
+	// (String) Lifecycle state of scaling group.
 	LifecycleState pulumi.StringInput `pulumi:"lifecycleState"`
-	// Slb instances id which the ECS instance attached to.
+	// (List) Slb instances id which the ECS instance attached to.
 	LoadBalancerIds pulumi.StringArrayInput `pulumi:"loadBalancerIds"`
-	// (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+	// (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
 	MaxInstanceLifetime pulumi.IntInput `pulumi:"maxInstanceLifetime"`
-	// The maximum number of ECS instances.
+	// (Int) The maximum number of ECS instances.
 	MaxSize pulumi.IntInput `pulumi:"maxSize"`
-	// The minimum number of ECS instances.
+	// (Int) The minimum number of ECS instances.
 	MinSize pulumi.IntInput `pulumi:"minSize"`
-	// The modification time.
+	// (String) The modification time.
 	ModificationTime pulumi.StringInput `pulumi:"modificationTime"`
-	// (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+	// (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
 	MonitorGroupId pulumi.StringInput `pulumi:"monitorGroupId"`
-	// (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+	// (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
 	MultiAzPolicy pulumi.StringInput `pulumi:"multiAzPolicy"`
-	// Name of the scaling group.
+	// (String) Name of the scaling group.
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+	// (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
 	OnDemandBaseCapacity pulumi.IntInput `pulumi:"onDemandBaseCapacity"`
-	// (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+	// (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
 	OnDemandPercentageAboveBaseCapacity pulumi.IntInput `pulumi:"onDemandPercentageAboveBaseCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+	// (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
 	PendingCapacity pulumi.IntInput `pulumi:"pendingCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
 	PendingWaitCapacity pulumi.IntInput `pulumi:"pendingWaitCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
 	ProtectedCapacity pulumi.IntInput `pulumi:"protectedCapacity"`
-	// Region ID the scaling group belongs to.
+	// (String) Region ID the scaling group belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// Removal policy used to select the ECS instance to remove from the scaling group.
+	// (List) Removal policy used to select the ECS instance to remove from the scaling group.
 	RemovalPolicies pulumi.StringArrayInput `pulumi:"removalPolicies"`
-	// (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
 	RemovingCapacity pulumi.IntInput `pulumi:"removingCapacity"`
-	// (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+	// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
 	RemovingWaitCapacity pulumi.IntInput `pulumi:"removingWaitCapacity"`
-	// (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+	// (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// (Available since v1.242.0) The reclaim mode of the scaling group.
+	// (String, Available since v1.242.0) The reclaim mode of the scaling group.
 	ScalingPolicy pulumi.StringInput `pulumi:"scalingPolicy"`
-	// (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multiAzPolicy to COMPOSABLE.
+	// (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multiAzPolicy` to COMPOSABLE.
 	SpotAllocationStrategy pulumi.StringInput `pulumi:"spotAllocationStrategy"`
-	// (Available since v1.242.0) The number of preemptible instances in the scaling group.
+	// (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
 	SpotCapacity pulumi.IntInput `pulumi:"spotCapacity"`
-	// (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+	// (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
 	SpotInstancePools pulumi.IntInput `pulumi:"spotInstancePools"`
-	// (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+	// (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
 	SpotInstanceRemedy pulumi.BoolInput `pulumi:"spotInstanceRemedy"`
-	// (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+	// (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
 	StandbyCapacity pulumi.IntInput `pulumi:"standbyCapacity"`
-	// (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+	// (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
 	StopInstanceTimeout pulumi.IntInput `pulumi:"stopInstanceTimeout"`
-	// (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+	// (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
 	StoppedCapacity pulumi.IntInput `pulumi:"stoppedCapacity"`
-	// The Process in suspension.
+	// (List) The Process in suspension.
 	SuspendedProcesses pulumi.StringArrayInput `pulumi:"suspendedProcesses"`
-	// (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+	// (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
 	SystemSuspended pulumi.BoolInput `pulumi:"systemSuspended"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Number of instances in scaling group.
+	// (Int) Number of instances in scaling group.
 	TotalCapacity pulumi.IntInput `pulumi:"totalCapacity"`
-	// The number of all ECS instances in the scaling group.
+	// (Int) The number of all ECS instances in the scaling group.
 	TotalInstanceCount pulumi.IntInput `pulumi:"totalInstanceCount"`
-	// The ID of the VPC to which the scaling group belongs.
+	// (String) The ID of the VPC to which the scaling group belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vSwitch to which the scaling group belongs.
+	// (String) The ID of the vSwitch to which the scaling group belongs.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// Vswitches id in which the ECS instance launched.
+	// (List) Vswitches id in which the ECS instance launched.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -9223,102 +9223,102 @@ func (o GetScalingGroupsGroupOutput) ToGetScalingGroupsGroupOutputWithContext(ct
 	return o
 }
 
-// Number of active instances in scaling group.
+// (Int) Number of active instances in scaling group.
 func (o GetScalingGroupsGroupOutput) ActiveCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.ActiveCapacity }).(pulumi.IntOutput)
 }
 
-// Active scaling configuration for scaling group.
+// (String) Active scaling configuration for scaling group.
 func (o GetScalingGroupsGroupOutput) ActiveScalingConfiguration() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.ActiveScalingConfiguration }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+// (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
 func (o GetScalingGroupsGroupOutput) AllocationStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.AllocationStrategy }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+// (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
 func (o GetScalingGroupsGroupOutput) AzBalance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.AzBalance }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
 func (o GetScalingGroupsGroupOutput) CapacityOptionsCompensateWithOnDemand() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.CapacityOptionsCompensateWithOnDemand }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+// (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
 func (o GetScalingGroupsGroupOutput) CapacityOptionsOnDemandBaseCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.CapacityOptionsOnDemandBaseCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+// (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
 func (o GetScalingGroupsGroupOutput) CapacityOptionsOnDemandPercentageAboveBaseCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.CapacityOptionsOnDemandPercentageAboveBaseCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
 func (o GetScalingGroupsGroupOutput) CapacityOptionsSpotAutoReplaceOnDemand() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.CapacityOptionsSpotAutoReplaceOnDemand }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
 func (o GetScalingGroupsGroupOutput) CompensateWithOnDemand() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.CompensateWithOnDemand }).(pulumi.BoolOutput)
 }
 
-// Default cooldown time of scaling group.
+// (Int) Default cooldown time of scaling group.
 func (o GetScalingGroupsGroupOutput) CooldownTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.CooldownTime }).(pulumi.IntOutput)
 }
 
-// Creation time of scaling group.
+// (String) Creation time of scaling group.
 func (o GetScalingGroupsGroupOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Db instances id which the ECS instance attached to.
+// (List) Db instances id which the ECS instance attached to.
 func (o GetScalingGroupsGroupOutput) DbInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) []string { return v.DbInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+// (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
 func (o GetScalingGroupsGroupOutput) DesiredCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.DesiredCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+// (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
 func (o GetScalingGroupsGroupOutput) EnableDesiredCapacity() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.EnableDesiredCapacity }).(pulumi.BoolOutput)
 }
 
-// Whether the scaling group deletion protection is enabled.
+// (Bool) Whether the scaling group deletion protection is enabled.
 func (o GetScalingGroupsGroupOutput) GroupDeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.GroupDeletionProtection }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.242.0) The type of the instances in the scaling group.
+// (String, Available since v1.242.0) The type of the instances in the scaling group.
 func (o GetScalingGroupsGroupOutput) GroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.GroupType }).(pulumi.StringOutput)
 }
 
-// The health check method of the scaling group.
+// (String) The health check method of the scaling group.
 func (o GetScalingGroupsGroupOutput) HealthCheckType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.HealthCheckType }).(pulumi.StringOutput)
 }
 
-// ID of the scaling group.
+// (String) ID of the scaling group.
 func (o GetScalingGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+// (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
 func (o GetScalingGroupsGroupOutput) InitCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.InitCapacity }).(pulumi.IntOutput)
 }
 
-// Active launch template ID for scaling group.
+// (String) Active launch template ID for scaling group.
 func (o GetScalingGroupsGroupOutput) LaunchTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.LaunchTemplateId }).(pulumi.StringOutput)
 }
@@ -9330,182 +9330,182 @@ func (o GetScalingGroupsGroupOutput) LaunchTemplateOverrides() GetScalingGroupsG
 	}).(GetScalingGroupsGroupLaunchTemplateOverrideArrayOutput)
 }
 
-// Version of active launch template.
+// (String) Version of active launch template.
 func (o GetScalingGroupsGroupOutput) LaunchTemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.LaunchTemplateVersion }).(pulumi.StringOutput)
 }
 
-// Lifecycle state of scaling group.
+// (String) Lifecycle state of scaling group.
 func (o GetScalingGroupsGroupOutput) LifecycleState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.LifecycleState }).(pulumi.StringOutput)
 }
 
-// Slb instances id which the ECS instance attached to.
+// (List) Slb instances id which the ECS instance attached to.
 func (o GetScalingGroupsGroupOutput) LoadBalancerIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) []string { return v.LoadBalancerIds }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+// (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
 func (o GetScalingGroupsGroupOutput) MaxInstanceLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.MaxInstanceLifetime }).(pulumi.IntOutput)
 }
 
-// The maximum number of ECS instances.
+// (Int) The maximum number of ECS instances.
 func (o GetScalingGroupsGroupOutput) MaxSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.MaxSize }).(pulumi.IntOutput)
 }
 
-// The minimum number of ECS instances.
+// (Int) The minimum number of ECS instances.
 func (o GetScalingGroupsGroupOutput) MinSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.MinSize }).(pulumi.IntOutput)
 }
 
-// The modification time.
+// (String) The modification time.
 func (o GetScalingGroupsGroupOutput) ModificationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.ModificationTime }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+// (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
 func (o GetScalingGroupsGroupOutput) MonitorGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.MonitorGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+// (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
 func (o GetScalingGroupsGroupOutput) MultiAzPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.MultiAzPolicy }).(pulumi.StringOutput)
 }
 
-// Name of the scaling group.
+// (String) Name of the scaling group.
 func (o GetScalingGroupsGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+// (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
 func (o GetScalingGroupsGroupOutput) OnDemandBaseCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.OnDemandBaseCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+// (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
 func (o GetScalingGroupsGroupOutput) OnDemandPercentageAboveBaseCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.OnDemandPercentageAboveBaseCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+// (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
 func (o GetScalingGroupsGroupOutput) PendingCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.PendingCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
 func (o GetScalingGroupsGroupOutput) PendingWaitCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.PendingWaitCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+// (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
 func (o GetScalingGroupsGroupOutput) ProtectedCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.ProtectedCapacity }).(pulumi.IntOutput)
 }
 
-// Region ID the scaling group belongs to.
+// (String) Region ID the scaling group belongs to.
 func (o GetScalingGroupsGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Removal policy used to select the ECS instance to remove from the scaling group.
+// (List) Removal policy used to select the ECS instance to remove from the scaling group.
 func (o GetScalingGroupsGroupOutput) RemovalPolicies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) []string { return v.RemovalPolicies }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+// (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
 func (o GetScalingGroupsGroupOutput) RemovingCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.RemovingCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
 func (o GetScalingGroupsGroupOutput) RemovingWaitCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.RemovingWaitCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+// (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
 func (o GetScalingGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The reclaim mode of the scaling group.
+// (String, Available since v1.242.0) The reclaim mode of the scaling group.
 func (o GetScalingGroupsGroupOutput) ScalingPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.ScalingPolicy }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multiAzPolicy to COMPOSABLE.
+// (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multiAzPolicy` to COMPOSABLE.
 func (o GetScalingGroupsGroupOutput) SpotAllocationStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.SpotAllocationStrategy }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The number of preemptible instances in the scaling group.
+// (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
 func (o GetScalingGroupsGroupOutput) SpotCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.SpotCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+// (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
 func (o GetScalingGroupsGroupOutput) SpotInstancePools() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.SpotInstancePools }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+// (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
 func (o GetScalingGroupsGroupOutput) SpotInstanceRemedy() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.SpotInstanceRemedy }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+// (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
 func (o GetScalingGroupsGroupOutput) StandbyCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.StandbyCapacity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+// (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
 func (o GetScalingGroupsGroupOutput) StopInstanceTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.StopInstanceTimeout }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+// (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
 func (o GetScalingGroupsGroupOutput) StoppedCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.StoppedCapacity }).(pulumi.IntOutput)
 }
 
-// The Process in suspension.
+// (List) The Process in suspension.
 func (o GetScalingGroupsGroupOutput) SuspendedProcesses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) []string { return v.SuspendedProcesses }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+// (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
 func (o GetScalingGroupsGroupOutput) SystemSuspended() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) bool { return v.SystemSuspended }).(pulumi.BoolOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetScalingGroupsGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Number of instances in scaling group.
+// (Int) Number of instances in scaling group.
 func (o GetScalingGroupsGroupOutput) TotalCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.TotalCapacity }).(pulumi.IntOutput)
 }
 
-// The number of all ECS instances in the scaling group.
+// (Int) The number of all ECS instances in the scaling group.
 func (o GetScalingGroupsGroupOutput) TotalInstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) int { return v.TotalInstanceCount }).(pulumi.IntOutput)
 }
 
-// The ID of the VPC to which the scaling group belongs.
+// (String) The ID of the VPC to which the scaling group belongs.
 func (o GetScalingGroupsGroupOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch to which the scaling group belongs.
+// (String) The ID of the vSwitch to which the scaling group belongs.
 func (o GetScalingGroupsGroupOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// Vswitches id in which the ECS instance launched.
+// (List) Vswitches id in which the ECS instance launched.
 func (o GetScalingGroupsGroupOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroup) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -9531,11 +9531,11 @@ func (o GetScalingGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetScalingGro
 }
 
 type GetScalingGroupsGroupLaunchTemplateOverride struct {
-	// (Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
+	// (String, Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
 	InstanceType string `pulumi:"instanceType"`
-	// (Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
+	// (Float, Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
 	SpotPriceLimit float64 `pulumi:"spotPriceLimit"`
-	// (Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
+	// (Int, Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
 	WeightedCapacity int `pulumi:"weightedCapacity"`
 }
 
@@ -9551,11 +9551,11 @@ type GetScalingGroupsGroupLaunchTemplateOverrideInput interface {
 }
 
 type GetScalingGroupsGroupLaunchTemplateOverrideArgs struct {
-	// (Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
+	// (String, Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// (Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
+	// (Float, Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
 	SpotPriceLimit pulumi.Float64Input `pulumi:"spotPriceLimit"`
-	// (Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
+	// (Int, Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
 	WeightedCapacity pulumi.IntInput `pulumi:"weightedCapacity"`
 }
 
@@ -9610,17 +9610,17 @@ func (o GetScalingGroupsGroupLaunchTemplateOverrideOutput) ToGetScalingGroupsGro
 	return o
 }
 
-// (Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
+// (String, Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
 func (o GetScalingGroupsGroupLaunchTemplateOverrideOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroupLaunchTemplateOverride) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
+// (Float, Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
 func (o GetScalingGroupsGroupLaunchTemplateOverrideOutput) SpotPriceLimit() pulumi.Float64Output {
 	return o.ApplyT(func(v GetScalingGroupsGroupLaunchTemplateOverride) float64 { return v.SpotPriceLimit }).(pulumi.Float64Output)
 }
 
-// (Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
+// (Int, Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
 func (o GetScalingGroupsGroupLaunchTemplateOverrideOutput) WeightedCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingGroupsGroupLaunchTemplateOverride) int { return v.WeightedCapacity }).(pulumi.IntOutput)
 }
@@ -9646,53 +9646,57 @@ func (o GetScalingGroupsGroupLaunchTemplateOverrideArrayOutput) Index(i pulumi.I
 }
 
 type GetScalingRulesRule struct {
-	// Adjustment type of the scaling rule.
+	// (String) Adjustment type of the scaling rule.
 	AdjustmentType string `pulumi:"adjustmentType"`
-	// Adjustment value of the scaling rule.
+	// (Int) Adjustment value of the scaling rule.
 	AdjustmentValue int `pulumi:"adjustmentValue"`
-	// Cooldown time of the scaling rule.
+	// (Int) Cooldown time of the scaling rule.
 	Cooldown int `pulumi:"cooldown"`
-	// (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+	// (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
 	DisableScaleIn bool `pulumi:"disableScaleIn"`
-	// (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+	// (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
 	EstimatedInstanceWarmup int `pulumi:"estimatedInstanceWarmup"`
 	// (Available since v1.250.0) The Hybrid Cloud Monitoring metrics.
 	HybridMetrics []GetScalingRulesRuleHybridMetric `pulumi:"hybridMetrics"`
-	// (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+	// (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
 	HybridMonitorNamespace string `pulumi:"hybridMonitorNamespace"`
-	// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+	// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
 	Id string `pulumi:"id"`
-	// (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+	// (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
 	InitialMaxSize int `pulumi:"initialMaxSize"`
-	// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+	// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
 	MetricName string `pulumi:"metricName"`
-	// (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+	// (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
 	MetricType string `pulumi:"metricType"`
-	// Min adjustment magnitude of scaling rule.
+	// (Int) Min adjustment magnitude of scaling rule.
 	MinAdjustmentMagnitude int `pulumi:"minAdjustmentMagnitude"`
-	// Name of the scaling rule.
+	// (String) Name of the scaling rule.
 	Name string `pulumi:"name"`
-	// (Available since v1.242.0) The mode of the predictive scaling rule.
+	// (String, Available since v1.242.0) The mode of the predictive scaling rule.
 	PredictiveScalingMode string `pulumi:"predictiveScalingMode"`
-	// (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+	// (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
 	PredictiveTaskBufferTime int `pulumi:"predictiveTaskBufferTime"`
-	// (Available since v1.242.0) The action on the predicted maximum value.
+	// (String, Available since v1.242.0) The action on the predicted maximum value.
 	PredictiveValueBehavior string `pulumi:"predictiveValueBehavior"`
-	// (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+	// (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictiveValueBehavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
 	PredictiveValueBuffer int `pulumi:"predictiveValueBuffer"`
-	// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+	// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
 	ScaleInEvaluationCount int `pulumi:"scaleInEvaluationCount"`
-	// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+	// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
 	ScaleOutEvaluationCount int `pulumi:"scaleOutEvaluationCount"`
 	// Scaling group id the scaling rules belong to.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
-	// Ari of scaling rule.
+	// (String) Ari of scaling rule.
 	ScalingRuleAri string `pulumi:"scalingRuleAri"`
 	// (Available since v1.250.0) The step adjustments of the step scaling rule.
 	StepAdjustments []GetScalingRulesRuleStepAdjustment `pulumi:"stepAdjustments"`
-	// (Available since v1.242.0) The target value of the metric.
+	// (Float, Available since v1.242.0) The target value of the metric.
 	TargetValue float64 `pulumi:"targetValue"`
-	// Type of scaling rule.
+	// The type of the scaling rule. Supported values:
+	// - `SimpleScalingRule`: Simple scaling rule.
+	// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+	// - `StepScalingRule`: Step scaling rule.
+	// - `PredictiveScalingRule`: Predictive scaling rule.
 	Type string `pulumi:"type"`
 }
 
@@ -9708,53 +9712,57 @@ type GetScalingRulesRuleInput interface {
 }
 
 type GetScalingRulesRuleArgs struct {
-	// Adjustment type of the scaling rule.
+	// (String) Adjustment type of the scaling rule.
 	AdjustmentType pulumi.StringInput `pulumi:"adjustmentType"`
-	// Adjustment value of the scaling rule.
+	// (Int) Adjustment value of the scaling rule.
 	AdjustmentValue pulumi.IntInput `pulumi:"adjustmentValue"`
-	// Cooldown time of the scaling rule.
+	// (Int) Cooldown time of the scaling rule.
 	Cooldown pulumi.IntInput `pulumi:"cooldown"`
-	// (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+	// (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
 	DisableScaleIn pulumi.BoolInput `pulumi:"disableScaleIn"`
-	// (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+	// (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
 	EstimatedInstanceWarmup pulumi.IntInput `pulumi:"estimatedInstanceWarmup"`
 	// (Available since v1.250.0) The Hybrid Cloud Monitoring metrics.
 	HybridMetrics GetScalingRulesRuleHybridMetricArrayInput `pulumi:"hybridMetrics"`
-	// (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+	// (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
 	HybridMonitorNamespace pulumi.StringInput `pulumi:"hybridMonitorNamespace"`
-	// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+	// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+	// (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
 	InitialMaxSize pulumi.IntInput `pulumi:"initialMaxSize"`
-	// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+	// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+	// (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
 	MetricType pulumi.StringInput `pulumi:"metricType"`
-	// Min adjustment magnitude of scaling rule.
+	// (Int) Min adjustment magnitude of scaling rule.
 	MinAdjustmentMagnitude pulumi.IntInput `pulumi:"minAdjustmentMagnitude"`
-	// Name of the scaling rule.
+	// (String) Name of the scaling rule.
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Available since v1.242.0) The mode of the predictive scaling rule.
+	// (String, Available since v1.242.0) The mode of the predictive scaling rule.
 	PredictiveScalingMode pulumi.StringInput `pulumi:"predictiveScalingMode"`
-	// (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+	// (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
 	PredictiveTaskBufferTime pulumi.IntInput `pulumi:"predictiveTaskBufferTime"`
-	// (Available since v1.242.0) The action on the predicted maximum value.
+	// (String, Available since v1.242.0) The action on the predicted maximum value.
 	PredictiveValueBehavior pulumi.StringInput `pulumi:"predictiveValueBehavior"`
-	// (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+	// (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictiveValueBehavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
 	PredictiveValueBuffer pulumi.IntInput `pulumi:"predictiveValueBuffer"`
-	// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+	// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
 	ScaleInEvaluationCount pulumi.IntInput `pulumi:"scaleInEvaluationCount"`
-	// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+	// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
 	ScaleOutEvaluationCount pulumi.IntInput `pulumi:"scaleOutEvaluationCount"`
 	// Scaling group id the scaling rules belong to.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
-	// Ari of scaling rule.
+	// (String) Ari of scaling rule.
 	ScalingRuleAri pulumi.StringInput `pulumi:"scalingRuleAri"`
 	// (Available since v1.250.0) The step adjustments of the step scaling rule.
 	StepAdjustments GetScalingRulesRuleStepAdjustmentArrayInput `pulumi:"stepAdjustments"`
-	// (Available since v1.242.0) The target value of the metric.
+	// (Float, Available since v1.242.0) The target value of the metric.
 	TargetValue pulumi.Float64Input `pulumi:"targetValue"`
-	// Type of scaling rule.
+	// The type of the scaling rule. Supported values:
+	// - `SimpleScalingRule`: Simple scaling rule.
+	// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+	// - `StepScalingRule`: Step scaling rule.
+	// - `PredictiveScalingRule`: Predictive scaling rule.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -9809,27 +9817,27 @@ func (o GetScalingRulesRuleOutput) ToGetScalingRulesRuleOutputWithContext(ctx co
 	return o
 }
 
-// Adjustment type of the scaling rule.
+// (String) Adjustment type of the scaling rule.
 func (o GetScalingRulesRuleOutput) AdjustmentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.AdjustmentType }).(pulumi.StringOutput)
 }
 
-// Adjustment value of the scaling rule.
+// (Int) Adjustment value of the scaling rule.
 func (o GetScalingRulesRuleOutput) AdjustmentValue() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.AdjustmentValue }).(pulumi.IntOutput)
 }
 
-// Cooldown time of the scaling rule.
+// (Int) Cooldown time of the scaling rule.
 func (o GetScalingRulesRuleOutput) Cooldown() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.Cooldown }).(pulumi.IntOutput)
 }
 
-// (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+// (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
 func (o GetScalingRulesRuleOutput) DisableScaleIn() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) bool { return v.DisableScaleIn }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+// (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
 func (o GetScalingRulesRuleOutput) EstimatedInstanceWarmup() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.EstimatedInstanceWarmup }).(pulumi.IntOutput)
 }
@@ -9839,67 +9847,67 @@ func (o GetScalingRulesRuleOutput) HybridMetrics() GetScalingRulesRuleHybridMetr
 	return o.ApplyT(func(v GetScalingRulesRule) []GetScalingRulesRuleHybridMetric { return v.HybridMetrics }).(GetScalingRulesRuleHybridMetricArrayOutput)
 }
 
-// (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+// (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
 func (o GetScalingRulesRuleOutput) HybridMonitorNamespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.HybridMonitorNamespace }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
 func (o GetScalingRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+// (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
 func (o GetScalingRulesRuleOutput) InitialMaxSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.InitialMaxSize }).(pulumi.IntOutput)
 }
 
-// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
 func (o GetScalingRulesRuleOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+// (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
 func (o GetScalingRulesRuleOutput) MetricType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.MetricType }).(pulumi.StringOutput)
 }
 
-// Min adjustment magnitude of scaling rule.
+// (Int) Min adjustment magnitude of scaling rule.
 func (o GetScalingRulesRuleOutput) MinAdjustmentMagnitude() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.MinAdjustmentMagnitude }).(pulumi.IntOutput)
 }
 
-// Name of the scaling rule.
+// (String) Name of the scaling rule.
 func (o GetScalingRulesRuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The mode of the predictive scaling rule.
+// (String, Available since v1.242.0) The mode of the predictive scaling rule.
 func (o GetScalingRulesRuleOutput) PredictiveScalingMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.PredictiveScalingMode }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+// (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
 func (o GetScalingRulesRuleOutput) PredictiveTaskBufferTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.PredictiveTaskBufferTime }).(pulumi.IntOutput)
 }
 
-// (Available since v1.242.0) The action on the predicted maximum value.
+// (String, Available since v1.242.0) The action on the predicted maximum value.
 func (o GetScalingRulesRuleOutput) PredictiveValueBehavior() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.PredictiveValueBehavior }).(pulumi.StringOutput)
 }
 
-// (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+// (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictiveValueBehavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
 func (o GetScalingRulesRuleOutput) PredictiveValueBuffer() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.PredictiveValueBuffer }).(pulumi.IntOutput)
 }
 
-// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
 func (o GetScalingRulesRuleOutput) ScaleInEvaluationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.ScaleInEvaluationCount }).(pulumi.IntOutput)
 }
 
-// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
 func (o GetScalingRulesRuleOutput) ScaleOutEvaluationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) int { return v.ScaleOutEvaluationCount }).(pulumi.IntOutput)
 }
@@ -9909,7 +9917,7 @@ func (o GetScalingRulesRuleOutput) ScalingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.ScalingGroupId }).(pulumi.StringOutput)
 }
 
-// Ari of scaling rule.
+// (String) Ari of scaling rule.
 func (o GetScalingRulesRuleOutput) ScalingRuleAri() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.ScalingRuleAri }).(pulumi.StringOutput)
 }
@@ -9919,12 +9927,16 @@ func (o GetScalingRulesRuleOutput) StepAdjustments() GetScalingRulesRuleStepAdju
 	return o.ApplyT(func(v GetScalingRulesRule) []GetScalingRulesRuleStepAdjustment { return v.StepAdjustments }).(GetScalingRulesRuleStepAdjustmentArrayOutput)
 }
 
-// (Available since v1.242.0) The target value of the metric.
+// (Float, Available since v1.242.0) The target value of the metric.
 func (o GetScalingRulesRuleOutput) TargetValue() pulumi.Float64Output {
 	return o.ApplyT(func(v GetScalingRulesRule) float64 { return v.TargetValue }).(pulumi.Float64Output)
 }
 
-// Type of scaling rule.
+// The type of the scaling rule. Supported values:
+// - `SimpleScalingRule`: Simple scaling rule.
+// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+// - `StepScalingRule`: Step scaling rule.
+// - `PredictiveScalingRule`: Predictive scaling rule.
 func (o GetScalingRulesRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRule) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -9952,13 +9964,13 @@ func (o GetScalingRulesRuleArrayOutput) Index(i pulumi.IntInput) GetScalingRules
 type GetScalingRulesRuleHybridMetric struct {
 	// (Available since v1.250.0) The metric dimensions. You can use this parameter to specify the monitored resources.
 	Dimensions []GetScalingRulesRuleHybridMetricDimension `pulumi:"dimensions"`
-	// (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+	// (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
 	Expression string `pulumi:"expression"`
-	// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+	// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
 	Id string `pulumi:"id"`
-	// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+	// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
 	MetricName string `pulumi:"metricName"`
-	// (Available since v1.250.0) The statistical method of the metric data.
+	// (String, Available since v1.250.0) The statistical method of the metric data.
 	Statistic string `pulumi:"statistic"`
 }
 
@@ -9976,13 +9988,13 @@ type GetScalingRulesRuleHybridMetricInput interface {
 type GetScalingRulesRuleHybridMetricArgs struct {
 	// (Available since v1.250.0) The metric dimensions. You can use this parameter to specify the monitored resources.
 	Dimensions GetScalingRulesRuleHybridMetricDimensionArrayInput `pulumi:"dimensions"`
-	// (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+	// (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
 	Expression pulumi.StringInput `pulumi:"expression"`
-	// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+	// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+	// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// (Available since v1.250.0) The statistical method of the metric data.
+	// (String, Available since v1.250.0) The statistical method of the metric data.
 	Statistic pulumi.StringInput `pulumi:"statistic"`
 }
 
@@ -10044,22 +10056,22 @@ func (o GetScalingRulesRuleHybridMetricOutput) Dimensions() GetScalingRulesRuleH
 	}).(GetScalingRulesRuleHybridMetricDimensionArrayOutput)
 }
 
-// (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+// (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
 func (o GetScalingRulesRuleHybridMetricOutput) Expression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleHybridMetric) string { return v.Expression }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
 func (o GetScalingRulesRuleHybridMetricOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleHybridMetric) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
 func (o GetScalingRulesRuleHybridMetricOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleHybridMetric) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The statistical method of the metric data.
+// (String, Available since v1.250.0) The statistical method of the metric data.
 func (o GetScalingRulesRuleHybridMetricOutput) Statistic() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleHybridMetric) string { return v.Statistic }).(pulumi.StringOutput)
 }
@@ -10085,9 +10097,9 @@ func (o GetScalingRulesRuleHybridMetricArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetScalingRulesRuleHybridMetricDimension struct {
-	// (Available since v1.250.0) The dimension key of the metric.
+	// (String, Available since v1.250.0) The dimension key of the metric.
 	DimensionKey string `pulumi:"dimensionKey"`
-	// (Available since v1.250.0) The dimension value of the metric.
+	// (String, Available since v1.250.0) The dimension value of the metric.
 	DimensionValue string `pulumi:"dimensionValue"`
 }
 
@@ -10103,9 +10115,9 @@ type GetScalingRulesRuleHybridMetricDimensionInput interface {
 }
 
 type GetScalingRulesRuleHybridMetricDimensionArgs struct {
-	// (Available since v1.250.0) The dimension key of the metric.
+	// (String, Available since v1.250.0) The dimension key of the metric.
 	DimensionKey pulumi.StringInput `pulumi:"dimensionKey"`
-	// (Available since v1.250.0) The dimension value of the metric.
+	// (String, Available since v1.250.0) The dimension value of the metric.
 	DimensionValue pulumi.StringInput `pulumi:"dimensionValue"`
 }
 
@@ -10160,12 +10172,12 @@ func (o GetScalingRulesRuleHybridMetricDimensionOutput) ToGetScalingRulesRuleHyb
 	return o
 }
 
-// (Available since v1.250.0) The dimension key of the metric.
+// (String, Available since v1.250.0) The dimension key of the metric.
 func (o GetScalingRulesRuleHybridMetricDimensionOutput) DimensionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleHybridMetricDimension) string { return v.DimensionKey }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The dimension value of the metric.
+// (String, Available since v1.250.0) The dimension value of the metric.
 func (o GetScalingRulesRuleHybridMetricDimensionOutput) DimensionValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleHybridMetricDimension) string { return v.DimensionValue }).(pulumi.StringOutput)
 }
@@ -10191,11 +10203,11 @@ func (o GetScalingRulesRuleHybridMetricDimensionArrayOutput) Index(i pulumi.IntI
 }
 
 type GetScalingRulesRuleStepAdjustment struct {
-	// (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+	// (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
 	MetricIntervalLowerBound string `pulumi:"metricIntervalLowerBound"`
-	// (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+	// (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
 	MetricIntervalUpperBound string `pulumi:"metricIntervalUpperBound"`
-	// (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+	// (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
 	ScalingAdjustment int `pulumi:"scalingAdjustment"`
 }
 
@@ -10211,11 +10223,11 @@ type GetScalingRulesRuleStepAdjustmentInput interface {
 }
 
 type GetScalingRulesRuleStepAdjustmentArgs struct {
-	// (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+	// (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
 	MetricIntervalLowerBound pulumi.StringInput `pulumi:"metricIntervalLowerBound"`
-	// (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+	// (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
 	MetricIntervalUpperBound pulumi.StringInput `pulumi:"metricIntervalUpperBound"`
-	// (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+	// (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
 	ScalingAdjustment pulumi.IntInput `pulumi:"scalingAdjustment"`
 }
 
@@ -10270,17 +10282,17 @@ func (o GetScalingRulesRuleStepAdjustmentOutput) ToGetScalingRulesRuleStepAdjust
 	return o
 }
 
-// (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+// (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
 func (o GetScalingRulesRuleStepAdjustmentOutput) MetricIntervalLowerBound() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleStepAdjustment) string { return v.MetricIntervalLowerBound }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+// (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
 func (o GetScalingRulesRuleStepAdjustmentOutput) MetricIntervalUpperBound() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleStepAdjustment) string { return v.MetricIntervalUpperBound }).(pulumi.StringOutput)
 }
 
-// (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+// (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
 func (o GetScalingRulesRuleStepAdjustmentOutput) ScalingAdjustment() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScalingRulesRuleStepAdjustment) int { return v.ScalingAdjustment }).(pulumi.IntOutput)
 }
@@ -10306,31 +10318,31 @@ func (o GetScalingRulesRuleStepAdjustmentArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetScheduledTasksTask struct {
-	// Description of the scheduled task.
+	// (String) Description of the scheduled task.
 	Description string `pulumi:"description"`
-	// ID of the scheduled task id.
+	// (String) ID of the scheduled task id.
 	Id string `pulumi:"id"`
-	// The time period during which a failed scheduled task is retried.
+	// (Int) The time period during which a failed scheduled task is retried.
 	LaunchExpirationTime int `pulumi:"launchExpirationTime"`
-	// The time at which the scheduled task is triggered.
+	// (String) The time at which the scheduled task is triggered.
 	LaunchTime string `pulumi:"launchTime"`
-	// The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+	// (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
 	MaxValue int `pulumi:"maxValue"`
-	// The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+	// (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
 	MinValue int `pulumi:"minValue"`
-	// Name of the scheduled task name.
+	// (String) Name of the scheduled task name.
 	Name string `pulumi:"name"`
-	// Specifies the end time after which the scheduled task is no longer repeated.
+	// (String) Specifies the end time after which the scheduled task is no longer repeated.
 	RecurrenceEndTime string `pulumi:"recurrenceEndTime"`
-	// Specifies the recurrence type of the scheduled task.
+	// (String) Specifies the recurrence type of the scheduled task.
 	RecurrenceType string `pulumi:"recurrenceType"`
-	// Specifies how often a scheduled task recurs.
+	// (String) Specifies how often a scheduled task recurs.
 	RecurrenceValue string `pulumi:"recurrenceValue"`
 	// The id of the scaling group to which the scheduled task belongs.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
 	// The operation to be performed when a scheduled task is triggered.
 	ScheduledAction string `pulumi:"scheduledAction"`
-	// Whether to start the scheduled task.
+	// (Bool) Whether to start the scheduled task.
 	TaskEnabled bool `pulumi:"taskEnabled"`
 }
 
@@ -10346,31 +10358,31 @@ type GetScheduledTasksTaskInput interface {
 }
 
 type GetScheduledTasksTaskArgs struct {
-	// Description of the scheduled task.
+	// (String) Description of the scheduled task.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the scheduled task id.
+	// (String) ID of the scheduled task id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time period during which a failed scheduled task is retried.
+	// (Int) The time period during which a failed scheduled task is retried.
 	LaunchExpirationTime pulumi.IntInput `pulumi:"launchExpirationTime"`
-	// The time at which the scheduled task is triggered.
+	// (String) The time at which the scheduled task is triggered.
 	LaunchTime pulumi.StringInput `pulumi:"launchTime"`
-	// The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+	// (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
 	MaxValue pulumi.IntInput `pulumi:"maxValue"`
-	// The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+	// (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
 	MinValue pulumi.IntInput `pulumi:"minValue"`
-	// Name of the scheduled task name.
+	// (String) Name of the scheduled task name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Specifies the end time after which the scheduled task is no longer repeated.
+	// (String) Specifies the end time after which the scheduled task is no longer repeated.
 	RecurrenceEndTime pulumi.StringInput `pulumi:"recurrenceEndTime"`
-	// Specifies the recurrence type of the scheduled task.
+	// (String) Specifies the recurrence type of the scheduled task.
 	RecurrenceType pulumi.StringInput `pulumi:"recurrenceType"`
-	// Specifies how often a scheduled task recurs.
+	// (String) Specifies how often a scheduled task recurs.
 	RecurrenceValue pulumi.StringInput `pulumi:"recurrenceValue"`
 	// The id of the scaling group to which the scheduled task belongs.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
 	// The operation to be performed when a scheduled task is triggered.
 	ScheduledAction pulumi.StringInput `pulumi:"scheduledAction"`
-	// Whether to start the scheduled task.
+	// (Bool) Whether to start the scheduled task.
 	TaskEnabled pulumi.BoolInput `pulumi:"taskEnabled"`
 }
 
@@ -10425,52 +10437,52 @@ func (o GetScheduledTasksTaskOutput) ToGetScheduledTasksTaskOutputWithContext(ct
 	return o
 }
 
-// Description of the scheduled task.
+// (String) Description of the scheduled task.
 func (o GetScheduledTasksTaskOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the scheduled task id.
+// (String) ID of the scheduled task id.
 func (o GetScheduledTasksTaskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time period during which a failed scheduled task is retried.
+// (Int) The time period during which a failed scheduled task is retried.
 func (o GetScheduledTasksTaskOutput) LaunchExpirationTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) int { return v.LaunchExpirationTime }).(pulumi.IntOutput)
 }
 
-// The time at which the scheduled task is triggered.
+// (String) The time at which the scheduled task is triggered.
 func (o GetScheduledTasksTaskOutput) LaunchTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.LaunchTime }).(pulumi.StringOutput)
 }
 
-// The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+// (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
 func (o GetScheduledTasksTaskOutput) MaxValue() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) int { return v.MaxValue }).(pulumi.IntOutput)
 }
 
-// The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+// (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
 func (o GetScheduledTasksTaskOutput) MinValue() pulumi.IntOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) int { return v.MinValue }).(pulumi.IntOutput)
 }
 
-// Name of the scheduled task name.
+// (String) Name of the scheduled task name.
 func (o GetScheduledTasksTaskOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Specifies the end time after which the scheduled task is no longer repeated.
+// (String) Specifies the end time after which the scheduled task is no longer repeated.
 func (o GetScheduledTasksTaskOutput) RecurrenceEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.RecurrenceEndTime }).(pulumi.StringOutput)
 }
 
-// Specifies the recurrence type of the scheduled task.
+// (String) Specifies the recurrence type of the scheduled task.
 func (o GetScheduledTasksTaskOutput) RecurrenceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.RecurrenceType }).(pulumi.StringOutput)
 }
 
-// Specifies how often a scheduled task recurs.
+// (String) Specifies how often a scheduled task recurs.
 func (o GetScheduledTasksTaskOutput) RecurrenceValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.RecurrenceValue }).(pulumi.StringOutput)
 }
@@ -10485,7 +10497,7 @@ func (o GetScheduledTasksTaskOutput) ScheduledAction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) string { return v.ScheduledAction }).(pulumi.StringOutput)
 }
 
-// Whether to start the scheduled task.
+// (Bool) Whether to start the scheduled task.
 func (o GetScheduledTasksTaskOutput) TaskEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetScheduledTasksTask) bool { return v.TaskEnabled }).(pulumi.BoolOutput)
 }

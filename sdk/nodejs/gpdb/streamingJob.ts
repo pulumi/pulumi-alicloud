@@ -192,7 +192,7 @@ export class StreamingJob extends pulumi.CustomResource {
      */
     declare public readonly consistency: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -212,7 +212,7 @@ export class StreamingJob extends pulumi.CustomResource {
      */
     declare public readonly destDatabase: pulumi.Output<string | undefined>;
     /**
-     * Target Schema
+     * Target schema name, for example `public`.
      */
     declare public readonly destSchema: pulumi.Output<string | undefined>;
     /**
@@ -240,7 +240,7 @@ export class StreamingJob extends pulumi.CustomResource {
      */
     declare public readonly jobDescription: pulumi.Output<string | undefined>;
     /**
-     * The job ID.
+     * (String) The job ID.
      */
     declare public /*out*/ readonly jobId: pulumi.Output<string>;
     /**
@@ -254,9 +254,9 @@ export class StreamingJob extends pulumi.CustomResource {
     /**
      * The configuration mode. Valid values:
      *
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      *
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      */
     declare public readonly mode: pulumi.Output<string | undefined>;
     /**
@@ -268,7 +268,7 @@ export class StreamingJob extends pulumi.CustomResource {
      */
     declare public readonly srcColumns: pulumi.Output<string[] | undefined>;
     /**
-     * Service status, value:
+     * (String) Service status, value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -277,7 +277,7 @@ export class StreamingJob extends pulumi.CustomResource {
      * - true
      * - false
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     declare public readonly tryRun: pulumi.Output<boolean | undefined>;
     /**
@@ -391,7 +391,7 @@ export interface StreamingJobState {
      */
     consistency?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -411,7 +411,7 @@ export interface StreamingJobState {
      */
     destDatabase?: pulumi.Input<string | undefined>;
     /**
-     * Target Schema
+     * Target schema name, for example `public`.
      */
     destSchema?: pulumi.Input<string | undefined>;
     /**
@@ -439,7 +439,7 @@ export interface StreamingJobState {
      */
     jobDescription?: pulumi.Input<string | undefined>;
     /**
-     * The job ID.
+     * (String) The job ID.
      */
     jobId?: pulumi.Input<string | undefined>;
     /**
@@ -453,9 +453,9 @@ export interface StreamingJobState {
     /**
      * The configuration mode. Valid values:
      *
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      *
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
@@ -467,7 +467,7 @@ export interface StreamingJobState {
      */
     srcColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Service status, value:
+     * (String) Service status, value:
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -476,7 +476,7 @@ export interface StreamingJobState {
      * - true
      * - false
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     tryRun?: pulumi.Input<boolean | undefined>;
     /**
@@ -529,7 +529,7 @@ export interface StreamingJobArgs {
      */
     destDatabase?: pulumi.Input<string | undefined>;
     /**
-     * Target Schema
+     * Target schema name, for example `public`.
      */
     destSchema?: pulumi.Input<string | undefined>;
     /**
@@ -567,9 +567,9 @@ export interface StreamingJobArgs {
     /**
      * The configuration mode. Valid values:
      *
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      *
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
@@ -586,7 +586,7 @@ export interface StreamingJobArgs {
      * - true
      * - false
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     tryRun?: pulumi.Input<boolean | undefined>;
     /**

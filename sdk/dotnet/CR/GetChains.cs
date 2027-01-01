@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.CR
         /// 
         /// For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.161.0+.
+        /// &gt; **NOTE:** Available since v1.161.0.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.CR
         /// 
         /// For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.161.0+.
+        /// &gt; **NOTE:** Available since v1.161.0.
         /// 
         /// ## Example Usage
         /// 
@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.CR
         /// 
         /// For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.161.0+.
+        /// &gt; **NOTE:** Available since v1.161.0.
         /// 
         /// ## Example Usage
         /// 
@@ -153,6 +153,9 @@ namespace Pulumi.AliCloud.CR
 
     public sealed class GetChainsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -160,7 +163,7 @@ namespace Pulumi.AliCloud.CR
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of Chain IDs.
+        /// (Optional, List) A list of Chain IDs.
         /// </summary>
         public List<string> Ids
         {
@@ -206,6 +209,9 @@ namespace Pulumi.AliCloud.CR
 
     public sealed class GetChainsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -213,7 +219,7 @@ namespace Pulumi.AliCloud.CR
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of Chain IDs.
+        /// (Optional, List) A list of Chain IDs.
         /// </summary>
         public InputList<string> Ids
         {
@@ -262,7 +268,7 @@ namespace Pulumi.AliCloud.CR
     public sealed class GetChainsResult
     {
         /// <summary>
-        /// A list of Cr Chains. Each element contains the following attributes:
+        /// A list of Cr Chains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetChainsChainResult> Chains;
         public readonly bool? EnableDetails;
@@ -271,16 +277,16 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Chain IDs.
+        /// (Optional, List) A list of Chain IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of CR Enterprise Edition instance.
+        /// (String) The ID of CR Enterprise Edition instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Chain names.
+        /// (List) A list of Chain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

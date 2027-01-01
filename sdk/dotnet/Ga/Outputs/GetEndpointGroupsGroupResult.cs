@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetEndpointGroupsGroupResult
     {
         /// <summary>
-        /// The description of the endpoint group.
+        /// (String) The description of the endpoint group.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,35 +22,35 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointGroupsGroupEndpointConfigurationResult> EndpointConfigurations;
         /// <summary>
-        /// The EndpointGroupId of the Endpoint Group.
+        /// (String) The `EndpointGroupId` of the Endpoint Group.
         /// </summary>
         public readonly string EndpointGroupId;
         /// <summary>
-        /// (Available since v1.213.1) The list of endpoint group IP addresses.
+        /// (List, Available since v1.213.1) The list of endpoint group IP addresses.
         /// </summary>
         public readonly ImmutableArray<string> EndpointGroupIpLists;
         /// <summary>
-        /// The ID of the region where the endpoint group is deployed.
+        /// (String) The ID of the region where the endpoint group is deployed.
         /// </summary>
         public readonly string EndpointGroupRegion;
         /// <summary>
-        /// The interval between two consecutive health checks. Unit: seconds.
+        /// (Int) The interval between two consecutive health checks. Unit: seconds.
         /// </summary>
         public readonly int HealthCheckIntervalSeconds;
         /// <summary>
-        /// The path specified as the destination of the targets for health checks.
+        /// (String) The path specified as the destination of the targets for health checks.
         /// </summary>
         public readonly string HealthCheckPath;
         /// <summary>
-        /// The port that is used for health checks.
+        /// (Int) The port that is used for health checks.
         /// </summary>
         public readonly int HealthCheckPort;
         /// <summary>
-        /// The protocol that is used to connect to the targets for health checks.
+        /// (String) The protocol that is used to connect to the targets for health checks.
         /// </summary>
         public readonly string HealthCheckProtocol;
         /// <summary>
-        /// The ID of the Endpoint Group.
+        /// (String) The ID of the Endpoint Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// The name of the endpoint group.
+        /// (String) The name of the endpoint group.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -70,11 +70,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+        /// (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
         /// </summary>
         public readonly int ThresholdCount;
         /// <summary>
-        /// The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+        /// (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
         /// </summary>
         public readonly int TrafficPercentage;
 

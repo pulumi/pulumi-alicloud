@@ -17,14 +17,18 @@ public final class TransitRouterPrefixListAssociationState extends com.pulumi.re
     public static final TransitRouterPrefixListAssociationState Empty = new TransitRouterPrefixListAssociationState();
 
     /**
-     * The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * The ID of the next hop.
+     * 
+     * &gt; **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      * 
      */
     @Import(name="nextHop")
     private @Nullable Output<String> nextHop;
 
     /**
-     * @return The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * @return The ID of the next hop.
+     * 
+     * &gt; **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      * 
      */
     public Optional<Output<String>> nextHop() {
@@ -85,14 +89,14 @@ public final class TransitRouterPrefixListAssociationState extends com.pulumi.re
     }
 
     /**
-     * The status of the prefix list.
+     * (String) The status of the prefix list.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the prefix list.
+     * @return (String) The status of the prefix list.
      * 
      */
     public Optional<Output<String>> status() {
@@ -160,7 +164,9 @@ public final class TransitRouterPrefixListAssociationState extends com.pulumi.re
         }
 
         /**
-         * @param nextHop The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+         * @param nextHop The ID of the next hop.
+         * 
+         * &gt; **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
          * 
          * @return builder
          * 
@@ -171,7 +177,9 @@ public final class TransitRouterPrefixListAssociationState extends com.pulumi.re
         }
 
         /**
-         * @param nextHop The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+         * @param nextHop The ID of the next hop.
+         * 
+         * &gt; **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
          * 
          * @return builder
          * 
@@ -252,7 +260,7 @@ public final class TransitRouterPrefixListAssociationState extends com.pulumi.re
         }
 
         /**
-         * @param status The status of the prefix list.
+         * @param status (String) The status of the prefix list.
          * 
          * @return builder
          * 
@@ -263,7 +271,7 @@ public final class TransitRouterPrefixListAssociationState extends com.pulumi.re
         }
 
         /**
-         * @param status The status of the prefix list.
+         * @param status (String) The status of the prefix list.
          * 
          * @return builder
          * 

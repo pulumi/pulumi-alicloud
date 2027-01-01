@@ -22,12 +22,12 @@ public final class GetOrganizationsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Organization names.
+     * @return (List) A list of Organization names.
      * 
      */
     private List<String> names;
     /**
-     * @return A list of Rdc Organizations. Each element contains the following attributes:
+     * @return A list of Rdc Organizations.
      * 
      */
     private List<GetOrganizationsOrganization> organizations;
@@ -49,14 +49,14 @@ public final class GetOrganizationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Organization names.
+     * @return (List) A list of Organization names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return A list of Rdc Organizations. Each element contains the following attributes:
+     * @return A list of Rdc Organizations.
      * 
      */
     public List<GetOrganizationsOrganization> organizations() {

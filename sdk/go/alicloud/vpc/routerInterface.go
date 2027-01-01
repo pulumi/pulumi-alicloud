@@ -35,7 +35,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			foo, err := vpc.NewNetwork(ctx, "foo", &vpc.NetworkArgs{
-//				VpcName:   pulumi.String("tf_test_foo12345"),
+//				VpcName:   pulumi.String("tf_foo12345"),
 //				CidrBlock: pulumi.String("172.16.0.0/12"),
 //			})
 //			if err != nil {
@@ -47,8 +47,8 @@ import (
 //				RouterId:       foo.RouterId,
 //				Role:           pulumi.String("InitiatingSide"),
 //				Specification:  pulumi.String("Large.2"),
-//				Name:           pulumi.String("test1"),
-//				Description:    pulumi.String("test1"),
+//				Name:           pulumi.String("example1"),
+//				Description:    pulumi.String("example1"),
 //			})
 //			if err != nil {
 //				return err
@@ -81,34 +81,35 @@ type RouterInterface struct {
 	HealthCheckSourceIp pulumi.StringPtrOutput `pulumi:"healthCheckSourceIp"`
 	// Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `routerType` is `VBR`. The IP must be an unused IP in the local VPC. It and `healthCheckSourceIp` must be specified at the same time.
 	HealthCheckTargetIp pulumi.StringPtrOutput `pulumi:"healthCheckTargetIp"`
-	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and oppositeRegion are the same.
+	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `oppositeRegion` are the same.
 	InstanceChargeType pulumi.StringPtrOutput `pulumi:"instanceChargeType"`
-	// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+	// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
 	// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// It has been deprecated from version 1.11.0.
 	//
 	// Deprecated: Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.
 	OppositeAccessPointId pulumi.StringPtrOutput `pulumi:"oppositeAccessPointId"`
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
 	OppositeInterfaceId pulumi.StringOutput `pulumi:"oppositeInterfaceId"`
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeInterfaceId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.
 	OppositeInterfaceOwnerId pulumi.StringOutput `pulumi:"oppositeInterfaceOwnerId"`
 	// The Region of peer side.
 	OppositeRegion pulumi.StringOutput `pulumi:"oppositeRegion"`
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
 	OppositeRouterId pulumi.StringOutput `pulumi:"oppositeRouterId"`
-	// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterType` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.
 	OppositeRouterType pulumi.StringOutput `pulumi:"oppositeRouterType"`
-	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
@@ -117,7 +118,7 @@ type RouterInterface struct {
 	RouterId pulumi.StringOutput `pulumi:"routerId"`
 	// Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
 	RouterType pulumi.StringOutput `pulumi:"routerType"`
-	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
 	Specification pulumi.StringPtrOutput `pulumi:"specification"`
 }
 
@@ -173,34 +174,35 @@ type routerInterfaceState struct {
 	HealthCheckSourceIp *string `pulumi:"healthCheckSourceIp"`
 	// Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `routerType` is `VBR`. The IP must be an unused IP in the local VPC. It and `healthCheckSourceIp` must be specified at the same time.
 	HealthCheckTargetIp *string `pulumi:"healthCheckTargetIp"`
-	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and oppositeRegion are the same.
+	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `oppositeRegion` are the same.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+	// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
 	// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
 	Name *string `pulumi:"name"`
 	// It has been deprecated from version 1.11.0.
 	//
 	// Deprecated: Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.
 	OppositeAccessPointId *string `pulumi:"oppositeAccessPointId"`
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
 	OppositeInterfaceId *string `pulumi:"oppositeInterfaceId"`
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeInterfaceId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.
 	OppositeInterfaceOwnerId *string `pulumi:"oppositeInterfaceOwnerId"`
 	// The Region of peer side.
 	OppositeRegion *string `pulumi:"oppositeRegion"`
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
 	OppositeRouterId *string `pulumi:"oppositeRouterId"`
-	// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterType` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.
 	OppositeRouterType *string `pulumi:"oppositeRouterType"`
-	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
@@ -209,7 +211,7 @@ type routerInterfaceState struct {
 	RouterId *string `pulumi:"routerId"`
 	// Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
 	RouterType *string `pulumi:"routerType"`
-	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
 	Specification *string `pulumi:"specification"`
 }
 
@@ -224,34 +226,35 @@ type RouterInterfaceState struct {
 	HealthCheckSourceIp pulumi.StringPtrInput
 	// Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `routerType` is `VBR`. The IP must be an unused IP in the local VPC. It and `healthCheckSourceIp` must be specified at the same time.
 	HealthCheckTargetIp pulumi.StringPtrInput
-	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and oppositeRegion are the same.
+	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `oppositeRegion` are the same.
 	InstanceChargeType pulumi.StringPtrInput
-	// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+	// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
 	// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
 	Name pulumi.StringPtrInput
 	// It has been deprecated from version 1.11.0.
 	//
 	// Deprecated: Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.
 	OppositeAccessPointId pulumi.StringPtrInput
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
 	OppositeInterfaceId pulumi.StringPtrInput
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeInterfaceId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.
 	OppositeInterfaceOwnerId pulumi.StringPtrInput
 	// The Region of peer side.
 	OppositeRegion pulumi.StringPtrInput
-	// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
 	OppositeRouterId pulumi.StringPtrInput
-	// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+	// It has been deprecated from version 1.11.0. Use the `oppositeRouterType` of the `vpc.RouterInterfaceConnection` resource instead.
 	//
 	// Deprecated: Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.
 	OppositeRouterType pulumi.StringPtrInput
-	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
@@ -260,7 +263,7 @@ type RouterInterfaceState struct {
 	RouterId pulumi.StringPtrInput
 	// Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
 	RouterType pulumi.StringPtrInput
-	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
 	Specification pulumi.StringPtrInput
 }
 
@@ -281,9 +284,9 @@ type routerInterfaceArgs struct {
 	HealthCheckSourceIp *string `pulumi:"healthCheckSourceIp"`
 	// Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `routerType` is `VBR`. The IP must be an unused IP in the local VPC. It and `healthCheckSourceIp` must be specified at the same time.
 	HealthCheckTargetIp *string `pulumi:"healthCheckTargetIp"`
-	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and oppositeRegion are the same.
+	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `oppositeRegion` are the same.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+	// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
 	// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
 	Name *string `pulumi:"name"`
 	// It has been deprecated from version 1.11.0.
@@ -292,7 +295,8 @@ type routerInterfaceArgs struct {
 	OppositeAccessPointId *string `pulumi:"oppositeAccessPointId"`
 	// The Region of peer side.
 	OppositeRegion string `pulumi:"oppositeRegion"`
-	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
@@ -301,7 +305,7 @@ type routerInterfaceArgs struct {
 	RouterId string `pulumi:"routerId"`
 	// Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
 	RouterType string `pulumi:"routerType"`
-	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
 	Specification *string `pulumi:"specification"`
 }
 
@@ -313,9 +317,9 @@ type RouterInterfaceArgs struct {
 	HealthCheckSourceIp pulumi.StringPtrInput
 	// Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `routerType` is `VBR`. The IP must be an unused IP in the local VPC. It and `healthCheckSourceIp` must be specified at the same time.
 	HealthCheckTargetIp pulumi.StringPtrInput
-	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and oppositeRegion are the same.
+	// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `oppositeRegion` are the same.
 	InstanceChargeType pulumi.StringPtrInput
-	// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+	// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
 	// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
 	Name pulumi.StringPtrInput
 	// It has been deprecated from version 1.11.0.
@@ -324,7 +328,8 @@ type RouterInterfaceArgs struct {
 	OppositeAccessPointId pulumi.StringPtrInput
 	// The Region of peer side.
 	OppositeRegion pulumi.StringInput
-	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+	// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
@@ -333,7 +338,7 @@ type RouterInterfaceArgs struct {
 	RouterId pulumi.StringInput
 	// Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
 	RouterType pulumi.StringInput
-	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+	// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
 	Specification pulumi.StringPtrInput
 }
 
@@ -446,12 +451,12 @@ func (o RouterInterfaceOutput) HealthCheckTargetIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringPtrOutput { return v.HealthCheckTargetIp }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and oppositeRegion are the same.
+// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `oppositeRegion` are the same.
 func (o RouterInterfaceOutput) InstanceChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringPtrOutput { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
 // If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
 func (o RouterInterfaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -464,14 +469,14 @@ func (o RouterInterfaceOutput) OppositeAccessPointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringPtrOutput { return v.OppositeAccessPointId }).(pulumi.StringPtrOutput)
 }
 
-// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 //
 // Deprecated: Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
 func (o RouterInterfaceOutput) OppositeInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringOutput { return v.OppositeInterfaceId }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+// It has been deprecated from version 1.11.0. Use the `oppositeInterfaceId` of the `vpc.RouterInterfaceConnection` resource instead.
 //
 // Deprecated: Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.
 func (o RouterInterfaceOutput) OppositeInterfaceOwnerId() pulumi.StringOutput {
@@ -483,21 +488,22 @@ func (o RouterInterfaceOutput) OppositeRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringOutput { return v.OppositeRegion }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+// It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `vpc.RouterInterfaceConnection` resource instead.
 //
 // Deprecated: Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
 func (o RouterInterfaceOutput) OppositeRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringOutput { return v.OppositeRouterId }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+// It has been deprecated from version 1.11.0. Use the `oppositeRouterType` of the `vpc.RouterInterfaceConnection` resource instead.
 //
 // Deprecated: Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.
 func (o RouterInterfaceOutput) OppositeRouterType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringOutput { return v.OppositeRouterType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+// The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 func (o RouterInterfaceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
@@ -518,7 +524,7 @@ func (o RouterInterfaceOutput) RouterType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringOutput { return v.RouterType }).(pulumi.StringOutput)
 }
 
-// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+// Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
 func (o RouterInterfaceOutput) Specification() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouterInterface) pulumi.StringPtrOutput { return v.Specification }).(pulumi.StringPtrOutput)
 }

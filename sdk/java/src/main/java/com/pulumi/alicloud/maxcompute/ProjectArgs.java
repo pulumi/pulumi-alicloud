@@ -36,7 +36,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
@@ -44,7 +44,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> defaultQuota;
 
     /**
-     * @return Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * @return Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
@@ -68,7 +68,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to logically delete. Default value: true. Value: (ture/false),
+     * Whether to logically delete. Default value: `true`. Value: (ture/false),
      * 
      * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      * 
@@ -77,7 +77,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> isLogical;
 
     /**
-     * @return Whether to logically delete. Default value: true. Value: (ture/false),
+     * @return Whether to logically delete. Default value: `true`. Value: (ture/false),
      * 
      * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      * 
@@ -86,9 +86,17 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.isLogical);
     }
 
+    /**
+     * The product type of the MaxCompute project.
+     * 
+     */
     @Import(name="productType")
     private @Nullable Output<String> productType;
 
+    /**
+     * @return The product type of the MaxCompute project.
+     * 
+     */
     public Optional<Output<String>> productType() {
         return Optional.ofNullable(this.productType);
     }
@@ -139,14 +147,14 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -239,7 +247,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultQuota Used to implement computing resource allocation. Valid values: subQuota Nickname
+         * @param defaultQuota Used to implement computing resource allocation. Valid values: `subQuota` Nickname
          * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
          * 
          * @return builder
@@ -251,7 +259,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultQuota Used to implement computing resource allocation. Valid values: subQuota Nickname
+         * @param defaultQuota Used to implement computing resource allocation. Valid values: `subQuota` Nickname
          * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
          * 
          * @return builder
@@ -283,7 +291,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isLogical Whether to logically delete. Default value: true. Value: (ture/false),
+         * @param isLogical Whether to logically delete. Default value: `true`. Value: (ture/false),
          * 
          * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
          * 
@@ -296,7 +304,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isLogical Whether to logically delete. Default value: true. Value: (ture/false),
+         * @param isLogical Whether to logically delete. Default value: `true`. Value: (ture/false),
          * 
          * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
          * 
@@ -307,11 +315,23 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
             return isLogical(Output.of(isLogical));
         }
 
+        /**
+         * @param productType The product type of the MaxCompute project.
+         * 
+         * @return builder
+         * 
+         */
         public Builder productType(@Nullable Output<String> productType) {
             $.productType = productType;
             return this;
         }
 
+        /**
+         * @param productType The product type of the MaxCompute project.
+         * 
+         * @return builder
+         * 
+         */
         public Builder productType(String productType) {
             return productType(Output.of(productType));
         }
@@ -380,7 +400,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+         * @param status The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
          * 
          * @return builder
          * 
@@ -391,7 +411,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+         * @param status The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
          * 
          * @return builder
          * 

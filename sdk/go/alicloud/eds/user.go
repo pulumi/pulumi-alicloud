@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.142.0.
 //
+// > **NOTE:** The arguments `password`, `autoLockTime`, `businessChannel`, `isLocalAdmin`, `logoutSession` and `userPassword` are write-only: the API never returns them, so the provider cannot detect changes made outside Terraform even when they are configured. In addition, `password`, `userPassword` and `isLocalAdmin` are ForceNew: configuring them for an imported existing user plans a destroy and recreate of that user.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -38,7 +40,6 @@ import (
 //				EndUserId: pulumi.String("terraform_example123"),
 //				Email:     pulumi.String("tf.example@abc.com"),
 //				Phone:     pulumi.String("18888888888"),
-//				Password:  pulumi.String("Example_123"),
 //			})
 //			if err != nil {
 //				return err
@@ -61,16 +62,38 @@ import (
 type User struct {
 	pulumi.CustomResourceState
 
+	// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+	AutoLockTime pulumi.StringPtrOutput `pulumi:"autoLockTime"`
+	// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+	BusinessChannel pulumi.StringPtrOutput `pulumi:"businessChannel"`
 	// The email of the user email.
 	Email pulumi.StringOutput `pulumi:"email"`
 	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId pulumi.StringOutput `pulumi:"endUserId"`
+	// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+	GroupIdLists pulumi.StringArrayOutput `pulumi:"groupIdLists"`
+	// Whether the account is a local administrator. Changing this argument recreates the user.
+	IsLocalAdmin pulumi.BoolPtrOutput `pulumi:"isLocalAdmin"`
+	// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+	LogoutSession pulumi.BoolPtrOutput `pulumi:"logoutSession"`
+	// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OrgId pulumi.StringOutput `pulumi:"orgId"`
+	// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OwnerType pulumi.StringOutput `pulumi:"ownerType"`
 	// The password of the user password.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
+	// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	PasswordExpireDays pulumi.IntOutput `pulumi:"passwordExpireDays"`
 	// The phone of the mobile phone number.
 	Phone pulumi.StringPtrOutput `pulumi:"phone"`
+	// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	RealNickName pulumi.StringOutput `pulumi:"realNickName"`
+	// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	Remark pulumi.StringOutput `pulumi:"remark"`
 	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status pulumi.StringOutput `pulumi:"status"`
+	// The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+	UserPassword pulumi.StringPtrOutput `pulumi:"userPassword"`
 }
 
 // NewUser registers a new resource with the given unique name, arguments, and options.
@@ -89,8 +112,12 @@ func NewUser(ctx *pulumi.Context,
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringPtrInput)
 	}
+	if args.UserPassword != nil {
+		args.UserPassword = pulumi.ToSecret(args.UserPassword).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"password",
+		"userPassword",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -116,29 +143,73 @@ func GetUser(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering User resources.
 type userState struct {
+	// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+	AutoLockTime *string `pulumi:"autoLockTime"`
+	// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+	BusinessChannel *string `pulumi:"businessChannel"`
 	// The email of the user email.
 	Email *string `pulumi:"email"`
 	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId *string `pulumi:"endUserId"`
+	// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+	GroupIdLists []string `pulumi:"groupIdLists"`
+	// Whether the account is a local administrator. Changing this argument recreates the user.
+	IsLocalAdmin *bool `pulumi:"isLocalAdmin"`
+	// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+	LogoutSession *bool `pulumi:"logoutSession"`
+	// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OrgId *string `pulumi:"orgId"`
+	// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OwnerType *string `pulumi:"ownerType"`
 	// The password of the user password.
 	Password *string `pulumi:"password"`
+	// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	PasswordExpireDays *int `pulumi:"passwordExpireDays"`
 	// The phone of the mobile phone number.
 	Phone *string `pulumi:"phone"`
+	// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	RealNickName *string `pulumi:"realNickName"`
+	// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	Remark *string `pulumi:"remark"`
 	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status *string `pulumi:"status"`
+	// The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+	UserPassword *string `pulumi:"userPassword"`
 }
 
 type UserState struct {
+	// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+	AutoLockTime pulumi.StringPtrInput
+	// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+	BusinessChannel pulumi.StringPtrInput
 	// The email of the user email.
 	Email pulumi.StringPtrInput
 	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId pulumi.StringPtrInput
+	// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+	GroupIdLists pulumi.StringArrayInput
+	// Whether the account is a local administrator. Changing this argument recreates the user.
+	IsLocalAdmin pulumi.BoolPtrInput
+	// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+	LogoutSession pulumi.BoolPtrInput
+	// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OrgId pulumi.StringPtrInput
+	// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OwnerType pulumi.StringPtrInput
 	// The password of the user password.
 	Password pulumi.StringPtrInput
+	// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	PasswordExpireDays pulumi.IntPtrInput
 	// The phone of the mobile phone number.
 	Phone pulumi.StringPtrInput
+	// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	RealNickName pulumi.StringPtrInput
+	// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	Remark pulumi.StringPtrInput
 	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status pulumi.StringPtrInput
+	// The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+	UserPassword pulumi.StringPtrInput
 }
 
 func (UserState) ElementType() reflect.Type {
@@ -152,30 +223,74 @@ func UserExists(ctx *pulumi.Context,
 }
 
 type userArgs struct {
+	// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+	AutoLockTime *string `pulumi:"autoLockTime"`
+	// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+	BusinessChannel *string `pulumi:"businessChannel"`
 	// The email of the user email.
 	Email string `pulumi:"email"`
 	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId string `pulumi:"endUserId"`
+	// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+	GroupIdLists []string `pulumi:"groupIdLists"`
+	// Whether the account is a local administrator. Changing this argument recreates the user.
+	IsLocalAdmin *bool `pulumi:"isLocalAdmin"`
+	// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+	LogoutSession *bool `pulumi:"logoutSession"`
+	// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OrgId *string `pulumi:"orgId"`
+	// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OwnerType *string `pulumi:"ownerType"`
 	// The password of the user password.
 	Password *string `pulumi:"password"`
+	// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	PasswordExpireDays *int `pulumi:"passwordExpireDays"`
 	// The phone of the mobile phone number.
 	Phone *string `pulumi:"phone"`
+	// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	RealNickName *string `pulumi:"realNickName"`
+	// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	Remark *string `pulumi:"remark"`
 	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status *string `pulumi:"status"`
+	// The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+	UserPassword *string `pulumi:"userPassword"`
 }
 
 // The set of arguments for constructing a User resource.
 type UserArgs struct {
+	// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+	AutoLockTime pulumi.StringPtrInput
+	// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+	BusinessChannel pulumi.StringPtrInput
 	// The email of the user email.
 	Email pulumi.StringInput
 	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId pulumi.StringInput
+	// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+	GroupIdLists pulumi.StringArrayInput
+	// Whether the account is a local administrator. Changing this argument recreates the user.
+	IsLocalAdmin pulumi.BoolPtrInput
+	// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+	LogoutSession pulumi.BoolPtrInput
+	// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OrgId pulumi.StringPtrInput
+	// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	OwnerType pulumi.StringPtrInput
 	// The password of the user password.
 	Password pulumi.StringPtrInput
+	// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	PasswordExpireDays pulumi.IntPtrInput
 	// The phone of the mobile phone number.
 	Phone pulumi.StringPtrInput
+	// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	RealNickName pulumi.StringPtrInput
+	// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+	Remark pulumi.StringPtrInput
 	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status pulumi.StringPtrInput
+	// The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+	UserPassword pulumi.StringPtrInput
 }
 
 func (UserArgs) ElementType() reflect.Type {
@@ -265,6 +380,16 @@ func (o UserOutput) ToUserOutputWithContext(ctx context.Context) UserOutput {
 	return o
 }
 
+// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+func (o UserOutput) AutoLockTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.AutoLockTime }).(pulumi.StringPtrOutput)
+}
+
+// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+func (o UserOutput) BusinessChannel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.BusinessChannel }).(pulumi.StringPtrOutput)
+}
+
 // The email of the user email.
 func (o UserOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Email }).(pulumi.StringOutput)
@@ -275,9 +400,39 @@ func (o UserOutput) EndUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.EndUserId }).(pulumi.StringOutput)
 }
 
+// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+func (o UserOutput) GroupIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *User) pulumi.StringArrayOutput { return v.GroupIdLists }).(pulumi.StringArrayOutput)
+}
+
+// Whether the account is a local administrator. Changing this argument recreates the user.
+func (o UserOutput) IsLocalAdmin() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.BoolPtrOutput { return v.IsLocalAdmin }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+func (o UserOutput) LogoutSession() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.BoolPtrOutput { return v.LogoutSession }).(pulumi.BoolPtrOutput)
+}
+
+// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+func (o UserOutput) OrgId() pulumi.StringOutput {
+	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.OrgId }).(pulumi.StringOutput)
+}
+
+// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+func (o UserOutput) OwnerType() pulumi.StringOutput {
+	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.OwnerType }).(pulumi.StringOutput)
+}
+
 // The password of the user password.
 func (o UserOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+func (o UserOutput) PasswordExpireDays() pulumi.IntOutput {
+	return o.ApplyT(func(v *User) pulumi.IntOutput { return v.PasswordExpireDays }).(pulumi.IntOutput)
 }
 
 // The phone of the mobile phone number.
@@ -285,9 +440,24 @@ func (o UserOutput) Phone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.Phone }).(pulumi.StringPtrOutput)
 }
 
+// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+func (o UserOutput) RealNickName() pulumi.StringOutput {
+	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.RealNickName }).(pulumi.StringOutput)
+}
+
+// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+func (o UserOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Remark }).(pulumi.StringOutput)
+}
+
 // The status of the resource. Valid values: `Unlocked`, `Locked`.
 func (o UserOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+func (o UserOutput) UserPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.UserPassword }).(pulumi.StringPtrOutput)
 }
 
 type UserArrayOutput struct{ *pulumi.OutputState }

@@ -65,12 +65,12 @@ type GetNotificationsArgs struct {
 type GetNotificationsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of notification ids.
+	// (List) A list of notification ids.
 	Ids []string `pulumi:"ids"`
-	// A list of notifications. Each element contains the following attributes:
+	// A list of notifications.
 	Notifications []GetNotificationsNotification `pulumi:"notifications"`
 	OutputFile    *string                        `pulumi:"outputFile"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
 }
 
@@ -113,12 +113,12 @@ func (o GetNotificationsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of notification ids.
+// (List) A list of notification ids.
 func (o GetNotificationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of notifications. Each element contains the following attributes:
+// A list of notifications.
 func (o GetNotificationsResultOutput) Notifications() GetNotificationsNotificationArrayOutput {
 	return o.ApplyT(func(v GetNotificationsResult) []GetNotificationsNotification { return v.Notifications }).(GetNotificationsNotificationArrayOutput)
 }
@@ -127,7 +127,7 @@ func (o GetNotificationsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNotificationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the scaling group.
+// (String) ID of the scaling group.
 func (o GetNotificationsResultOutput) ScalingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationsResult) string { return v.ScalingGroupId }).(pulumi.StringOutput)
 }

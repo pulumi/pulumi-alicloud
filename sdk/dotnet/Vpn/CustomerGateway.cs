@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string?> Asn { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the customer gateway was created.
+        /// (Int) The time when the customer gateway was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -87,11 +87,17 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `CustomerGatewayName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+        /// </summary>
+        [Output("resourceGroupId")]
+        public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
         /// tag.
@@ -172,11 +178,17 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string> IpAddress { get; set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `CustomerGatewayName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
@@ -207,7 +219,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? Asn { get; set; }
 
         /// <summary>
-        /// The time when the customer gateway was created.
+        /// (Int) The time when the customer gateway was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -231,11 +243,17 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `CustomerGatewayName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;

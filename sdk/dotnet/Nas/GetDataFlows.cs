@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides the Nas Data Flows of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.153.0+.
+        /// &gt; **NOTE:** Available since v1.153.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides the Nas Data Flows of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.153.0+.
+        /// &gt; **NOTE:** Available since v1.153.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides the Nas Data Flows of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.153.0+.
+        /// &gt; **NOTE:** Available since v1.153.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Nas
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`.
+        /// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`.
+        /// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -225,7 +225,13 @@ namespace Pulumi.AliCloud.Nas
     [OutputType]
     public sealed class GetDataFlowsResult
     {
+        /// <summary>
+        /// (String) The ID of the file system.
+        /// </summary>
         public readonly string FileSystemId;
+        /// <summary>
+        /// A list of Nas Data Flows.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDataFlowsFlowResult> Flows;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -233,6 +239,9 @@ namespace Pulumi.AliCloud.Nas
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The status of the Data flow.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

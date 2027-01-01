@@ -32,12 +32,19 @@ class DbClusterArgs:
         The set of arguments for constructing a DbCluster resource.
 
         :param pulumi.Input[_builtins.int] cache_size: The desired cache size on creating cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. Supported values:
+               - `selectdb.xlarge`: 4 vCPU and 32 GB.
+               - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+               - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+               - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+               - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+               - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+               - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
         :param pulumi.Input[_builtins.str] db_instance_id: The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterDesiredParamArgs']]] desired_params: The modified parameter in DBCluster. See `desired_params` below.
-        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         """
         pulumi.set(__self__, "cache_size", cache_size)
         pulumi.set(__self__, "db_cluster_class", db_cluster_class)
@@ -65,7 +72,14 @@ class DbClusterArgs:
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        The DBCluster class. Supported values:
+        - `selectdb.xlarge`: 4 vCPU and 32 GB.
+        - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+        - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+        - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+        - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+        - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+        - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -125,7 +139,7 @@ class DbClusterArgs:
     @pulumi.getter(name="desiredStatus")
     def desired_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         """
         return pulumi.get(self, "desired_status")
 
@@ -159,23 +173,30 @@ class _DbClusterState:
         Input properties used for looking up and filtering DbCluster resources.
 
         :param pulumi.Input[_builtins.int] cache_size: The desired cache size on creating cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.int] cpu: The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
-        :param pulumi.Input[_builtins.str] create_time: The time when DBCluster is created.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.int] cpu: (Int) The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when DBCluster is created.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. Supported values:
+               - `selectdb.xlarge`: 4 vCPU and 32 GB.
+               - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+               - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+               - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+               - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+               - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+               - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
-        :param pulumi.Input[_builtins.str] db_cluster_id: The id of the cluster.
+        :param pulumi.Input[_builtins.str] db_cluster_id: (String) The id of the cluster.
         :param pulumi.Input[_builtins.str] db_instance_id: The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterDesiredParamArgs']]] desired_params: The modified parameter in DBCluster. See `desired_params` below.
-        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
-        :param pulumi.Input[_builtins.str] engine: The engine of DBCluster. Always `selectdb`.
-        :param pulumi.Input[_builtins.str] engine_version: The version of DBCluster.
-        :param pulumi.Input[_builtins.int] memory: The memory resource amount of DBCluster. Depends on `db_cluster_class`.
+        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
+        :param pulumi.Input[_builtins.str] engine: (String) The engine of DBCluster. Always `selectdb`.
+        :param pulumi.Input[_builtins.str] engine_version: (String) The version of DBCluster.
+        :param pulumi.Input[_builtins.int] memory: (Int) The memory resource amount of DBCluster. Depends on `db_cluster_class`.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterParamChangeLogArgs']]] param_change_logs: The details about parameter changelogs in DBCluster returned.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] region_id: The ID of region for the cluster.
-        :param pulumi.Input[_builtins.str] status: The current status of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC for the cluster.
-        :param pulumi.Input[_builtins.str] zone_id: The ID of zone for the cluster.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of region for the cluster.
+        :param pulumi.Input[_builtins.str] status: (String) The current status of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the VPC for the cluster.
+        :param pulumi.Input[_builtins.str] zone_id: (String) The ID of zone for the cluster.
         """
         if cache_size is not None:
             pulumi.set(__self__, "cache_size", cache_size)
@@ -230,7 +251,7 @@ class _DbClusterState:
     @pulumi.getter
     def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
+        (Int) The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
         """
         return pulumi.get(self, "cpu")
 
@@ -242,7 +263,7 @@ class _DbClusterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when DBCluster is created.
+        (String) The time when DBCluster is created.
         """
         return pulumi.get(self, "create_time")
 
@@ -254,7 +275,14 @@ class _DbClusterState:
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        The DBCluster class. Supported values:
+        - `selectdb.xlarge`: 4 vCPU and 32 GB.
+        - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+        - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+        - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+        - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+        - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+        - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -278,7 +306,7 @@ class _DbClusterState:
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the cluster.
+        (String) The id of the cluster.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -314,7 +342,7 @@ class _DbClusterState:
     @pulumi.getter(name="desiredStatus")
     def desired_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         """
         return pulumi.get(self, "desired_status")
 
@@ -326,7 +354,7 @@ class _DbClusterState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine of DBCluster. Always `selectdb`.
+        (String) The engine of DBCluster. Always `selectdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -338,7 +366,7 @@ class _DbClusterState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of DBCluster.
+        (String) The version of DBCluster.
         """
         return pulumi.get(self, "engine_version")
 
@@ -350,7 +378,7 @@ class _DbClusterState:
     @pulumi.getter
     def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The memory resource amount of DBCluster. Depends on `db_cluster_class`.
+        (Int) The memory resource amount of DBCluster. Depends on `db_cluster_class`.
         """
         return pulumi.get(self, "memory")
 
@@ -386,7 +414,7 @@ class _DbClusterState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of region for the cluster.
+        (String) The ID of region for the cluster.
         """
         return pulumi.get(self, "region_id")
 
@@ -398,7 +426,7 @@ class _DbClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The current status of the resource.
+        (String) The current status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -410,7 +438,7 @@ class _DbClusterState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC for the cluster.
+        (String) The ID of the VPC for the cluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -422,7 +450,7 @@ class _DbClusterState:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of zone for the cluster.
+        (String) The ID of zone for the cluster.
         """
         return pulumi.get(self, "zone_id")
 
@@ -499,11 +527,18 @@ class DbCluster(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] cache_size: The desired cache size on creating cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. Supported values:
+               - `selectdb.xlarge`: 4 vCPU and 32 GB.
+               - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+               - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+               - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+               - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+               - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+               - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
         :param pulumi.Input[_builtins.str] db_instance_id: The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterDesiredParamArgs', 'DbClusterDesiredParamArgsDict', 'outputs.DbClusterDesiredParam']]]] desired_params: The modified parameter in DBCluster. See `desired_params` below.
-        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         """
         ...
@@ -658,23 +693,30 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] cache_size: The desired cache size on creating cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.int] cpu: The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
-        :param pulumi.Input[_builtins.str] create_time: The time when DBCluster is created.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.int] cpu: (Int) The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when DBCluster is created.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. Supported values:
+               - `selectdb.xlarge`: 4 vCPU and 32 GB.
+               - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+               - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+               - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+               - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+               - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+               - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
-        :param pulumi.Input[_builtins.str] db_cluster_id: The id of the cluster.
+        :param pulumi.Input[_builtins.str] db_cluster_id: (String) The id of the cluster.
         :param pulumi.Input[_builtins.str] db_instance_id: The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterDesiredParamArgs', 'DbClusterDesiredParamArgsDict', 'outputs.DbClusterDesiredParam']]]] desired_params: The modified parameter in DBCluster. See `desired_params` below.
-        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
-        :param pulumi.Input[_builtins.str] engine: The engine of DBCluster. Always `selectdb`.
-        :param pulumi.Input[_builtins.str] engine_version: The version of DBCluster.
-        :param pulumi.Input[_builtins.int] memory: The memory resource amount of DBCluster. Depends on `db_cluster_class`.
+        :param pulumi.Input[_builtins.str] desired_status: The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
+        :param pulumi.Input[_builtins.str] engine: (String) The engine of DBCluster. Always `selectdb`.
+        :param pulumi.Input[_builtins.str] engine_version: (String) The version of DBCluster.
+        :param pulumi.Input[_builtins.int] memory: (Int) The memory resource amount of DBCluster. Depends on `db_cluster_class`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterParamChangeLogArgs', 'DbClusterParamChangeLogArgsDict', 'outputs.DbClusterParamChangeLog']]]] param_change_logs: The details about parameter changelogs in DBCluster returned.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] region_id: The ID of region for the cluster.
-        :param pulumi.Input[_builtins.str] status: The current status of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC for the cluster.
-        :param pulumi.Input[_builtins.str] zone_id: The ID of zone for the cluster.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of region for the cluster.
+        :param pulumi.Input[_builtins.str] status: (String) The current status of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the VPC for the cluster.
+        :param pulumi.Input[_builtins.str] zone_id: (String) The ID of zone for the cluster.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -754,7 +796,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter
     def cpu(self) -> pulumi.Output[_builtins.int]:
         """
-        The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
+        (Int) The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
         """
         return pulumi.get(self, "cpu")
 
@@ -762,7 +804,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when DBCluster is created.
+        (String) The time when DBCluster is created.
         """
         return pulumi.get(self, "create_time")
 
@@ -770,7 +812,14 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        The DBCluster class. Supported values:
+        - `selectdb.xlarge`: 4 vCPU and 32 GB.
+        - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+        - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+        - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+        - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+        - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+        - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -786,7 +835,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the cluster.
+        (String) The id of the cluster.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -810,7 +859,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="desiredStatus")
     def desired_status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         """
         return pulumi.get(self, "desired_status")
 
@@ -818,7 +867,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        The engine of DBCluster. Always `selectdb`.
+        (String) The engine of DBCluster. Always `selectdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -826,7 +875,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of DBCluster.
+        (String) The version of DBCluster.
         """
         return pulumi.get(self, "engine_version")
 
@@ -834,7 +883,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter
     def memory(self) -> pulumi.Output[_builtins.int]:
         """
-        The memory resource amount of DBCluster. Depends on `db_cluster_class`.
+        (Int) The memory resource amount of DBCluster. Depends on `db_cluster_class`.
         """
         return pulumi.get(self, "memory")
 
@@ -858,7 +907,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of region for the cluster.
+        (String) The ID of region for the cluster.
         """
         return pulumi.get(self, "region_id")
 
@@ -866,7 +915,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The current status of the resource.
+        (String) The current status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -874,7 +923,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the VPC for the cluster.
+        (String) The ID of the VPC for the cluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -882,7 +931,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of zone for the cluster.
+        (String) The ID of zone for the cluster.
         """
         return pulumi.get(self, "zone_id")
 

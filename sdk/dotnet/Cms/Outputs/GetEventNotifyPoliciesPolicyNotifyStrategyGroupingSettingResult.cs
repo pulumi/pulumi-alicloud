@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult
     {
         /// <summary>
-        /// The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+        /// (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
         /// </summary>
         public readonly ImmutableArray<string> GroupingKeys;
         /// <summary>
-        /// The check period in minutes. This parameter does not take effect on this API.
+        /// (Int) The check period in minutes. This parameter does not take effect on this API.
         /// </summary>
         public readonly int PeriodMin;
         /// <summary>
-        /// The silence duration in seconds. This parameter does not take effect on this API.
+        /// (Int) The silence duration in seconds. This parameter does not take effect on this API.
         /// </summary>
         public readonly int SilenceSec;
         /// <summary>
-        /// The number of triggers. This parameter does not take effect on this API.
+        /// (Int) The number of triggers. This parameter does not take effect on this API.
         /// </summary>
         public readonly int Times;
 

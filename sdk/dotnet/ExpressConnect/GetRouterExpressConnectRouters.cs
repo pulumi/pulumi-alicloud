@@ -280,11 +280,11 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetRouterExpressConnectRoutersResult
     {
         /// <summary>
-        /// The ID of ECR.
+        /// (String) The ID of ECR.
         /// </summary>
         public readonly string? EcrId;
         /// <summary>
-        /// The name of ECR.
+        /// (String) The name of ECR.
         /// </summary>
         public readonly string? EcrName;
         /// <summary>
@@ -294,24 +294,24 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Express Connect Router names.
+        /// (List) A list of Express Connect Router names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group to which the ECR instance belongs.
+        /// (String) The ID of the resource group to which the ECR instance belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// A list of Express Connect Routers. Each element contains the following attributes:
+        /// A list of Express Connect Routers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouterExpressConnectRoutersRouterResult> Routers;
         /// <summary>
-        /// The deployment status of the service instance.
+        /// (String) The deployment status of the service instance.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

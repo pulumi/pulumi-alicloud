@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetChangeSetsSetParameterResult
     {
         /// <summary>
-        /// The parameters.
+        /// (String) The parameters.
         /// </summary>
         public readonly string ParameterKey;
         /// <summary>
-        /// The parameters.
+        /// (String) The parameters.
         /// </summary>
         public readonly string ParameterValue;
 

@@ -31,14 +31,14 @@ public final class ReplicaPairDrillState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="replicaPairDrillId")
     private @Nullable Output<String> replicaPairDrillId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> replicaPairDrillId() {
@@ -46,14 +46,14 @@ public final class ReplicaPairDrillState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+     * (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+     * @return (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
      * 
      */
     public Optional<Output<String>> status() {
@@ -108,7 +108,7 @@ public final class ReplicaPairDrillState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param replicaPairDrillId The first ID of the resource.
+         * @param replicaPairDrillId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class ReplicaPairDrillState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param replicaPairDrillId The first ID of the resource.
+         * @param replicaPairDrillId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class ReplicaPairDrillState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+         * @param status (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ReplicaPairDrillState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+         * @param status (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
          * 
          * @return builder
          * 

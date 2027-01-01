@@ -67,49 +67,49 @@ namespace Pulumi.AliCloud.Dms
         public Output<ImmutableArray<string>> DatabaseIds { get; private set; } = null!;
 
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         [Output("dbType")]
         public Output<string> DbType { get; private set; } = null!;
 
         /// <summary>
-        /// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        /// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
         /// </summary>
         [Output("envType")]
         public Output<string> EnvType { get; private set; } = null!;
 
         /// <summary>
-        /// Whether it is a logical Library, the return value is true.
+        /// (Bool) Whether it is a logical Library, the return value is true.
         /// </summary>
         [Output("logic")]
         public Output<bool> Logic { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the logical Library.
+        /// (Optional, String) The ID of the logical Library.
         /// </summary>
         [Output("logicDatabaseId")]
         public Output<string> LogicDatabaseId { get; private set; } = null!;
 
         /// <summary>
-        /// The user ID list of the logical library Owner.
+        /// (List) The user ID list of the logical library Owner.
         /// </summary>
         [Output("ownerIdLists")]
         public Output<ImmutableArray<string>> OwnerIdLists { get; private set; } = null!;
 
         /// <summary>
-        /// The nickname list of the logical library Owner.
+        /// (List) The nickname list of the logical library Owner.
         /// </summary>
         [Output("ownerNameLists")]
         public Output<ImmutableArray<string>> OwnerNameLists { get; private set; } = null!;
 
         /// <summary>
-        /// Logical Library name.
+        /// (String) Logical Library name.
         /// </summary>
         [Output("schemaName")]
         public Output<string> SchemaName { get; private set; } = null!;
 
         /// <summary>
-        /// Logical library search name.
+        /// (String) Logical library search name.
         /// </summary>
         [Output("searchName")]
         public Output<string> SearchName { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// The ID of the logical Library.
+        /// (Optional, String) The ID of the logical Library.
         /// </summary>
         [Input("logicDatabaseId")]
         public Input<string>? LogicDatabaseId { get; set; }
@@ -211,25 +211,25 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
 
         /// <summary>
-        /// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        /// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
         /// </summary>
         [Input("envType")]
         public Input<string>? EnvType { get; set; }
 
         /// <summary>
-        /// Whether it is a logical Library, the return value is true.
+        /// (Bool) Whether it is a logical Library, the return value is true.
         /// </summary>
         [Input("logic")]
         public Input<bool>? Logic { get; set; }
 
         /// <summary>
-        /// The ID of the logical Library.
+        /// (Optional, String) The ID of the logical Library.
         /// </summary>
         [Input("logicDatabaseId")]
         public Input<string>? LogicDatabaseId { get; set; }
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Dms
         private InputList<string>? _ownerIdLists;
 
         /// <summary>
-        /// The user ID list of the logical library Owner.
+        /// (List) The user ID list of the logical library Owner.
         /// </summary>
         public InputList<string> OwnerIdLists
         {
@@ -250,7 +250,7 @@ namespace Pulumi.AliCloud.Dms
         private InputList<string>? _ownerNameLists;
 
         /// <summary>
-        /// The nickname list of the logical library Owner.
+        /// (List) The nickname list of the logical library Owner.
         /// </summary>
         public InputList<string> OwnerNameLists
         {
@@ -259,13 +259,13 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// Logical Library name.
+        /// (String) Logical Library name.
         /// </summary>
         [Input("schemaName")]
         public Input<string>? SchemaName { get; set; }
 
         /// <summary>
-        /// Logical library search name.
+        /// (String) Logical library search name.
         /// </summary>
         [Input("searchName")]
         public Input<string>? SearchName { get; set; }

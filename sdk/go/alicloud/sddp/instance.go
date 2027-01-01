@@ -14,9 +14,9 @@ import (
 
 // Provides a Data Security Center Instance resource.
 //
-// For information about Data Security Center Instance and how to use it, see [What is Instance](https://help.aliyun.com/product/88674.html).
+// For information about Data Security Center Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/product/88674.html).
 //
-// > **NOTE:** Available in v1.136.0+.
+// > **NOTE:** Available since v1.136.0.
 //
 // > **NOTE:** The Data Security Center Instance is not support in the international site.
 //
@@ -67,21 +67,23 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// Whether the required RAM authorization is configured.
+	// (Bool) Whether the required RAM authorization is configured.
 	Authed pulumi.BoolOutput `pulumi:"authed"`
 	// The dataphin. Valid values: `yes`,`no`.
 	Dataphin pulumi.StringPtrOutput `pulumi:"dataphin"`
-	// The dataphin count. Valid values: 1 to 20.
+	// The dataphin count. Valid values: `1` to `20`.
 	DataphinCount pulumi.StringPtrOutput `pulumi:"dataphinCount"`
-	// The number of instances.
+	// (String) The number of instances.
 	InstanceNum pulumi.StringOutput `pulumi:"instanceNum"`
 	// The logistics.
 	Logistics pulumi.StringPtrOutput `pulumi:"logistics"`
-	// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+	// The modify type. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute a update operation.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
-	// Whether the authorized MaxCompute (ODPS) assets.
+	// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 	OdpsSet pulumi.BoolOutput `pulumi:"odpsSet"`
-	// Whether the authorized oss assets.
+	// (Bool) Whether the authorized oss assets.
 	OssBucketSet pulumi.BoolOutput `pulumi:"ossBucketSet"`
 	// The OSS storage capacity.
 	OssSize pulumi.StringOutput `pulumi:"ossSize"`
@@ -89,11 +91,13 @@ type Instance struct {
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
 	Period pulumi.IntOutput `pulumi:"period"`
-	// Whether the authorized rds assets.
+	// (Bool) Whether the authorized rds assets.
 	RdsSet pulumi.BoolOutput `pulumi:"rdsSet"`
-	// The remaining days of the protection period of the assets in the current login account.
+	// (String) The remaining days of the protection period of the assets in the current login account.
 	RemainDays pulumi.StringOutput `pulumi:"remainDays"`
-	// Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+	// Automatic renewal period. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
 	RenewPeriod pulumi.IntPtrOutput `pulumi:"renewPeriod"`
 	// Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
@@ -103,7 +107,7 @@ type Instance struct {
 	Sdc pulumi.StringOutput `pulumi:"sdc"`
 	// The sddp version. Valid values: `versionAudit`,`versionCompany`,`versionDlp`.
 	SddpVersion pulumi.StringOutput `pulumi:"sddpVersion"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Whether to use OSS. Valid values: `yes`,`no`.
 	UdCbool pulumi.StringOutput `pulumi:"udCbool"`
@@ -162,21 +166,23 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// Whether the required RAM authorization is configured.
+	// (Bool) Whether the required RAM authorization is configured.
 	Authed *bool `pulumi:"authed"`
 	// The dataphin. Valid values: `yes`,`no`.
 	Dataphin *string `pulumi:"dataphin"`
-	// The dataphin count. Valid values: 1 to 20.
+	// The dataphin count. Valid values: `1` to `20`.
 	DataphinCount *string `pulumi:"dataphinCount"`
-	// The number of instances.
+	// (String) The number of instances.
 	InstanceNum *string `pulumi:"instanceNum"`
 	// The logistics.
 	Logistics *string `pulumi:"logistics"`
-	// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+	// The modify type. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute a update operation.
 	ModifyType *string `pulumi:"modifyType"`
-	// Whether the authorized MaxCompute (ODPS) assets.
+	// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 	OdpsSet *bool `pulumi:"odpsSet"`
-	// Whether the authorized oss assets.
+	// (Bool) Whether the authorized oss assets.
 	OssBucketSet *bool `pulumi:"ossBucketSet"`
 	// The OSS storage capacity.
 	OssSize *string `pulumi:"ossSize"`
@@ -184,11 +190,13 @@ type instanceState struct {
 	PaymentType *string `pulumi:"paymentType"`
 	// The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
 	Period *int `pulumi:"period"`
-	// Whether the authorized rds assets.
+	// (Bool) Whether the authorized rds assets.
 	RdsSet *bool `pulumi:"rdsSet"`
-	// The remaining days of the protection period of the assets in the current login account.
+	// (String) The remaining days of the protection period of the assets in the current login account.
 	RemainDays *string `pulumi:"remainDays"`
-	// Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+	// Automatic renewal period. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -198,7 +206,7 @@ type instanceState struct {
 	Sdc *string `pulumi:"sdc"`
 	// The sddp version. Valid values: `versionAudit`,`versionCompany`,`versionDlp`.
 	SddpVersion *string `pulumi:"sddpVersion"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// Whether to use OSS. Valid values: `yes`,`no`.
 	UdCbool *string `pulumi:"udCbool"`
@@ -207,21 +215,23 @@ type instanceState struct {
 }
 
 type InstanceState struct {
-	// Whether the required RAM authorization is configured.
+	// (Bool) Whether the required RAM authorization is configured.
 	Authed pulumi.BoolPtrInput
 	// The dataphin. Valid values: `yes`,`no`.
 	Dataphin pulumi.StringPtrInput
-	// The dataphin count. Valid values: 1 to 20.
+	// The dataphin count. Valid values: `1` to `20`.
 	DataphinCount pulumi.StringPtrInput
-	// The number of instances.
+	// (String) The number of instances.
 	InstanceNum pulumi.StringPtrInput
 	// The logistics.
 	Logistics pulumi.StringPtrInput
-	// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+	// The modify type. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute a update operation.
 	ModifyType pulumi.StringPtrInput
-	// Whether the authorized MaxCompute (ODPS) assets.
+	// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 	OdpsSet pulumi.BoolPtrInput
-	// Whether the authorized oss assets.
+	// (Bool) Whether the authorized oss assets.
 	OssBucketSet pulumi.BoolPtrInput
 	// The OSS storage capacity.
 	OssSize pulumi.StringPtrInput
@@ -229,11 +239,13 @@ type InstanceState struct {
 	PaymentType pulumi.StringPtrInput
 	// The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
 	Period pulumi.IntPtrInput
-	// Whether the authorized rds assets.
+	// (Bool) Whether the authorized rds assets.
 	RdsSet pulumi.BoolPtrInput
-	// The remaining days of the protection period of the assets in the current login account.
+	// (String) The remaining days of the protection period of the assets in the current login account.
 	RemainDays pulumi.StringPtrInput
-	// Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+	// Automatic renewal period. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
 	RenewPeriod pulumi.IntPtrInput
 	// Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
 	RenewalStatus pulumi.StringPtrInput
@@ -243,7 +255,7 @@ type InstanceState struct {
 	Sdc pulumi.StringPtrInput
 	// The sddp version. Valid values: `versionAudit`,`versionCompany`,`versionDlp`.
 	SddpVersion pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// Whether to use OSS. Valid values: `yes`,`no`.
 	UdCbool pulumi.StringPtrInput
@@ -264,11 +276,13 @@ func InstanceExists(ctx *pulumi.Context,
 type instanceArgs struct {
 	// The dataphin. Valid values: `yes`,`no`.
 	Dataphin *string `pulumi:"dataphin"`
-	// The dataphin count. Valid values: 1 to 20.
+	// The dataphin count. Valid values: `1` to `20`.
 	DataphinCount *string `pulumi:"dataphinCount"`
 	// The logistics.
 	Logistics *string `pulumi:"logistics"`
-	// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+	// The modify type. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute a update operation.
 	ModifyType *string `pulumi:"modifyType"`
 	// The OSS storage capacity.
 	OssSize *string `pulumi:"ossSize"`
@@ -276,7 +290,9 @@ type instanceArgs struct {
 	PaymentType string `pulumi:"paymentType"`
 	// The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
 	Period int `pulumi:"period"`
-	// Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+	// Automatic renewal period. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -296,11 +312,13 @@ type instanceArgs struct {
 type InstanceArgs struct {
 	// The dataphin. Valid values: `yes`,`no`.
 	Dataphin pulumi.StringPtrInput
-	// The dataphin count. Valid values: 1 to 20.
+	// The dataphin count. Valid values: `1` to `20`.
 	DataphinCount pulumi.StringPtrInput
 	// The logistics.
 	Logistics pulumi.StringPtrInput
-	// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+	// The modify type. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute a update operation.
 	ModifyType pulumi.StringPtrInput
 	// The OSS storage capacity.
 	OssSize pulumi.StringPtrInput
@@ -308,7 +326,9 @@ type InstanceArgs struct {
 	PaymentType pulumi.StringInput
 	// The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
 	Period pulumi.IntInput
-	// Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+	// Automatic renewal period. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
 	RenewPeriod pulumi.IntPtrInput
 	// Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
 	RenewalStatus pulumi.StringPtrInput
@@ -411,7 +431,7 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// Whether the required RAM authorization is configured.
+// (Bool) Whether the required RAM authorization is configured.
 func (o InstanceOutput) Authed() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.Authed }).(pulumi.BoolOutput)
 }
@@ -421,12 +441,12 @@ func (o InstanceOutput) Dataphin() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Dataphin }).(pulumi.StringPtrOutput)
 }
 
-// The dataphin count. Valid values: 1 to 20.
+// The dataphin count. Valid values: `1` to `20`.
 func (o InstanceOutput) DataphinCount() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.DataphinCount }).(pulumi.StringPtrOutput)
 }
 
-// The number of instances.
+// (String) The number of instances.
 func (o InstanceOutput) InstanceNum() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceNum }).(pulumi.StringOutput)
 }
@@ -436,17 +456,19 @@ func (o InstanceOutput) Logistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Logistics }).(pulumi.StringPtrOutput)
 }
 
-// The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+// The modify type. Valid values: `Upgrade`, `Downgrade`.
+//
+// > **NOTE:** The `modifyType` is required when you execute a update operation.
 func (o InstanceOutput) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
-// Whether the authorized MaxCompute (ODPS) assets.
+// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 func (o InstanceOutput) OdpsSet() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.OdpsSet }).(pulumi.BoolOutput)
 }
 
-// Whether the authorized oss assets.
+// (Bool) Whether the authorized oss assets.
 func (o InstanceOutput) OssBucketSet() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.OssBucketSet }).(pulumi.BoolOutput)
 }
@@ -466,17 +488,19 @@ func (o InstanceOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Period }).(pulumi.IntOutput)
 }
 
-// Whether the authorized rds assets.
+// (Bool) Whether the authorized rds assets.
 func (o InstanceOutput) RdsSet() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.RdsSet }).(pulumi.BoolOutput)
 }
 
-// The remaining days of the protection period of the assets in the current login account.
+// (String) The remaining days of the protection period of the assets in the current login account.
 func (o InstanceOutput) RemainDays() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RemainDays }).(pulumi.StringOutput)
 }
 
-// Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+// Automatic renewal period. Valid values: `1` to `12`.
+//
+// > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
 func (o InstanceOutput) RenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.RenewPeriod }).(pulumi.IntPtrOutput)
 }
@@ -501,7 +525,7 @@ func (o InstanceOutput) SddpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SddpVersion }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

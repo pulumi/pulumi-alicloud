@@ -19,7 +19,7 @@ public final class GetEcsKeyPairsKeyPair {
      */
     private String fingerPrint;
     /**
-     * @return The ID of the Key Pair.
+     * @return (String) The ID of the Key Pair.
      * 
      */
     private String id;
@@ -29,12 +29,12 @@ public final class GetEcsKeyPairsKeyPair {
      */
     private List<GetEcsKeyPairsKeyPairInstance> instances;
     /**
-     * @return The name of the key pair.
+     * @return (String) The name of the key pair.
      * 
      */
     private String keyName;
     /**
-     * @return The name of the Key Pair.
+     * @return (String) The name of the Key Pair.
      * 
      */
     private String keyPairName;
@@ -58,7 +58,7 @@ public final class GetEcsKeyPairsKeyPair {
         return this.fingerPrint;
     }
     /**
-     * @return The ID of the Key Pair.
+     * @return (String) The ID of the Key Pair.
      * 
      */
     public String id() {
@@ -72,14 +72,14 @@ public final class GetEcsKeyPairsKeyPair {
         return this.instances;
     }
     /**
-     * @return The name of the key pair.
+     * @return (String) The name of the key pair.
      * 
      */
     public String keyName() {
         return this.keyName;
     }
     /**
-     * @return The name of the Key Pair.
+     * @return (String) The name of the Key Pair.
      * 
      */
     public String keyPairName() {

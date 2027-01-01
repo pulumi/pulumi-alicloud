@@ -235,21 +235,21 @@ namespace Pulumi.AliCloud.Ens
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Security Group IDs.
+        /// (List) A list of Security Group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Security Group names.
+        /// (List) A list of Security Group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the Security Group.
+        /// (String) The ID of the Security Group.
         /// </summary>
         public readonly string? SecurityGroupId;
         /// <summary>
-        /// Security group name.
+        /// (String) Security group name.
         /// </summary>
         public readonly string? SecurityGroupName;
 

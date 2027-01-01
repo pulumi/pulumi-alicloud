@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetShardingAuditFiltersFilter {
     /**
-     * @return Audit state. Valid values: `enable`, `disabled`.
+     * @return (String) Audit state. Valid values: `enable`, `disabled`.
      * 
      */
     private String auditStatus;
@@ -22,44 +22,44 @@ public final class GetShardingAuditFiltersFilter {
      */
     private String dbInstanceId;
     /**
-     * @return The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API&#39;s per-role merged view (for example `mongos{@literal @}admin,slow-db{@literal @}admin`).
+     * @return (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API&#39;s per-role merged view (for example `mongos{@literal @}admin,slow-db{@literal @}admin`).
      * 
      */
     private String filter;
     /**
-     * @return The hot storage duration of the audit log, in days.
+     * @return (Int) The hot storage duration of the audit log, in days.
      * 
      */
     private Integer hotStoragePeriod;
     /**
-     * @return The ID of the Sharding Audit Filter, same as `dbInstanceId`.
+     * @return (String) The ID of the Sharding Audit Filter, same as `dbInstanceId`.
      * 
      */
     private String id;
     /**
-     * @return The region ID of the sharding cluster instance.
+     * @return (String) The region ID of the sharding cluster instance.
      * 
      */
     private String regionId;
     /**
-     * @return The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+     * @return (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
      * 
      */
     private String roleType;
     /**
-     * @return The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+     * @return (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
      * 
      */
     private String serviceType;
     /**
-     * @return Audit log retention duration, in days.
+     * @return (Int) Audit log retention duration, in days.
      * 
      */
     private Integer storagePeriod;
 
     private GetShardingAuditFiltersFilter() {}
     /**
-     * @return Audit state. Valid values: `enable`, `disabled`.
+     * @return (String) Audit state. Valid values: `enable`, `disabled`.
      * 
      */
     public String auditStatus() {
@@ -73,49 +73,49 @@ public final class GetShardingAuditFiltersFilter {
         return this.dbInstanceId;
     }
     /**
-     * @return The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API&#39;s per-role merged view (for example `mongos{@literal @}admin,slow-db{@literal @}admin`).
+     * @return (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API&#39;s per-role merged view (for example `mongos{@literal @}admin,slow-db{@literal @}admin`).
      * 
      */
     public String filter() {
         return this.filter;
     }
     /**
-     * @return The hot storage duration of the audit log, in days.
+     * @return (Int) The hot storage duration of the audit log, in days.
      * 
      */
     public Integer hotStoragePeriod() {
         return this.hotStoragePeriod;
     }
     /**
-     * @return The ID of the Sharding Audit Filter, same as `dbInstanceId`.
+     * @return (String) The ID of the Sharding Audit Filter, same as `dbInstanceId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The region ID of the sharding cluster instance.
+     * @return (String) The region ID of the sharding cluster instance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+     * @return (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
      * 
      */
     public String roleType() {
         return this.roleType;
     }
     /**
-     * @return The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+     * @return (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
      * 
      */
     public String serviceType() {
         return this.serviceType;
     }
     /**
-     * @return Audit log retention duration, in days.
+     * @return (Int) Audit log retention duration, in days.
      * 
      */
     public Integer storagePeriod() {

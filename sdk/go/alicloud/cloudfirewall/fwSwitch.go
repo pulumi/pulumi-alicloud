@@ -49,6 +49,8 @@ import (
 //
 // ```
 //
+// 📚 Need more examples? VIEW MORE EXAMPLES
+//
 // ## Import
 //
 // Cloud Firewall Fw Switch can be imported using the id, e.g.
@@ -59,11 +61,11 @@ import (
 type FwSwitch struct {
 	pulumi.CustomResourceState
 
-	// AliUid.
+	// (Int) AliUid.
 	AliUid pulumi.IntOutput `pulumi:"aliUid"`
-	// BindInstanceId.
+	// (String) BindInstanceId.
 	BindInstanceId pulumi.StringOutput `pulumi:"bindInstanceId"`
-	// BindInstanceName.
+	// (String) BindInstanceName.
 	BindInstanceName pulumi.StringOutput `pulumi:"bindInstanceName"`
 	// Specifies whether to precheck the request only. Valid values: `true`, `false`.
 	//
@@ -71,7 +73,7 @@ type FwSwitch struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The public IP address of the internet boundary firewall asset for which to enable or disable protection. It is also the unique ID of the resource.
 	InternetAddress pulumi.StringOutput `pulumi:"internetAddress"`
-	// IntranetAddress.
+	// (String) IntranetAddress.
 	IntranetAddress pulumi.StringOutput `pulumi:"intranetAddress"`
 	// The IP version. Valid values: `4` (IPv4) and `6` (IPv6).
 	IpVersion pulumi.StringOutput `pulumi:"ipVersion"`
@@ -79,27 +81,27 @@ type FwSwitch struct {
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
 	// The UID of the Cloud Firewall member account.
 	MemberUid pulumi.IntOutput `pulumi:"memberUid"`
-	// Name.
+	// (String) Name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Note.
+	// (String) Note.
 	Note pulumi.StringOutput `pulumi:"note"`
-	// The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+	// (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
 	ProtectStatus pulumi.StringOutput `pulumi:"protectStatus"`
-	// RegionId.
+	// (String) RegionId.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// RegionStatus.
+	// (String) RegionStatus.
 	RegionStatus pulumi.StringOutput `pulumi:"regionStatus"`
-	// ResourceInstanceId.
+	// (String) ResourceInstanceId.
 	ResourceInstanceId pulumi.StringOutput `pulumi:"resourceInstanceId"`
-	// The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+	// (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
-	// SgStatus.
+	// (String) SgStatus.
 	SgStatus pulumi.StringOutput `pulumi:"sgStatus"`
-	// SgStatusTime.
+	// (Int) SgStatusTime.
 	SgStatusTime pulumi.IntOutput `pulumi:"sgStatusTime"`
-	// SyncStatus.
+	// (String) SyncStatus.
 	SyncStatus pulumi.StringOutput `pulumi:"syncStatus"`
-	// Type.
+	// (String) Type.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -136,11 +138,11 @@ func GetFwSwitch(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FwSwitch resources.
 type fwSwitchState struct {
-	// AliUid.
+	// (Int) AliUid.
 	AliUid *int `pulumi:"aliUid"`
-	// BindInstanceId.
+	// (String) BindInstanceId.
 	BindInstanceId *string `pulumi:"bindInstanceId"`
-	// BindInstanceName.
+	// (String) BindInstanceName.
 	BindInstanceName *string `pulumi:"bindInstanceName"`
 	// Specifies whether to precheck the request only. Valid values: `true`, `false`.
 	//
@@ -148,7 +150,7 @@ type fwSwitchState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The public IP address of the internet boundary firewall asset for which to enable or disable protection. It is also the unique ID of the resource.
 	InternetAddress *string `pulumi:"internetAddress"`
-	// IntranetAddress.
+	// (String) IntranetAddress.
 	IntranetAddress *string `pulumi:"intranetAddress"`
 	// The IP version. Valid values: `4` (IPv4) and `6` (IPv6).
 	IpVersion *string `pulumi:"ipVersion"`
@@ -156,36 +158,36 @@ type fwSwitchState struct {
 	Lang *string `pulumi:"lang"`
 	// The UID of the Cloud Firewall member account.
 	MemberUid *int `pulumi:"memberUid"`
-	// Name.
+	// (String) Name.
 	Name *string `pulumi:"name"`
-	// Note.
+	// (String) Note.
 	Note *string `pulumi:"note"`
-	// The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+	// (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
 	ProtectStatus *string `pulumi:"protectStatus"`
-	// RegionId.
+	// (String) RegionId.
 	RegionId *string `pulumi:"regionId"`
-	// RegionStatus.
+	// (String) RegionStatus.
 	RegionStatus *string `pulumi:"regionStatus"`
-	// ResourceInstanceId.
+	// (String) ResourceInstanceId.
 	ResourceInstanceId *string `pulumi:"resourceInstanceId"`
-	// The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+	// (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
 	ResourceType *string `pulumi:"resourceType"`
-	// SgStatus.
+	// (String) SgStatus.
 	SgStatus *string `pulumi:"sgStatus"`
-	// SgStatusTime.
+	// (Int) SgStatusTime.
 	SgStatusTime *int `pulumi:"sgStatusTime"`
-	// SyncStatus.
+	// (String) SyncStatus.
 	SyncStatus *string `pulumi:"syncStatus"`
-	// Type.
+	// (String) Type.
 	Type *string `pulumi:"type"`
 }
 
 type FwSwitchState struct {
-	// AliUid.
+	// (Int) AliUid.
 	AliUid pulumi.IntPtrInput
-	// BindInstanceId.
+	// (String) BindInstanceId.
 	BindInstanceId pulumi.StringPtrInput
-	// BindInstanceName.
+	// (String) BindInstanceName.
 	BindInstanceName pulumi.StringPtrInput
 	// Specifies whether to precheck the request only. Valid values: `true`, `false`.
 	//
@@ -193,7 +195,7 @@ type FwSwitchState struct {
 	DryRun pulumi.BoolPtrInput
 	// The public IP address of the internet boundary firewall asset for which to enable or disable protection. It is also the unique ID of the resource.
 	InternetAddress pulumi.StringPtrInput
-	// IntranetAddress.
+	// (String) IntranetAddress.
 	IntranetAddress pulumi.StringPtrInput
 	// The IP version. Valid values: `4` (IPv4) and `6` (IPv6).
 	IpVersion pulumi.StringPtrInput
@@ -201,27 +203,27 @@ type FwSwitchState struct {
 	Lang pulumi.StringPtrInput
 	// The UID of the Cloud Firewall member account.
 	MemberUid pulumi.IntPtrInput
-	// Name.
+	// (String) Name.
 	Name pulumi.StringPtrInput
-	// Note.
+	// (String) Note.
 	Note pulumi.StringPtrInput
-	// The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+	// (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
 	ProtectStatus pulumi.StringPtrInput
-	// RegionId.
+	// (String) RegionId.
 	RegionId pulumi.StringPtrInput
-	// RegionStatus.
+	// (String) RegionStatus.
 	RegionStatus pulumi.StringPtrInput
-	// ResourceInstanceId.
+	// (String) ResourceInstanceId.
 	ResourceInstanceId pulumi.StringPtrInput
-	// The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+	// (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
 	ResourceType pulumi.StringPtrInput
-	// SgStatus.
+	// (String) SgStatus.
 	SgStatus pulumi.StringPtrInput
-	// SgStatusTime.
+	// (Int) SgStatusTime.
 	SgStatusTime pulumi.IntPtrInput
-	// SyncStatus.
+	// (String) SyncStatus.
 	SyncStatus pulumi.StringPtrInput
-	// Type.
+	// (String) Type.
 	Type pulumi.StringPtrInput
 }
 
@@ -353,17 +355,17 @@ func (o FwSwitchOutput) ToFwSwitchOutputWithContext(ctx context.Context) FwSwitc
 	return o
 }
 
-// AliUid.
+// (Int) AliUid.
 func (o FwSwitchOutput) AliUid() pulumi.IntOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.IntOutput { return v.AliUid }).(pulumi.IntOutput)
 }
 
-// BindInstanceId.
+// (String) BindInstanceId.
 func (o FwSwitchOutput) BindInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.BindInstanceId }).(pulumi.StringOutput)
 }
 
-// BindInstanceName.
+// (String) BindInstanceName.
 func (o FwSwitchOutput) BindInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.BindInstanceName }).(pulumi.StringOutput)
 }
@@ -380,7 +382,7 @@ func (o FwSwitchOutput) InternetAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.InternetAddress }).(pulumi.StringOutput)
 }
 
-// IntranetAddress.
+// (String) IntranetAddress.
 func (o FwSwitchOutput) IntranetAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.IntranetAddress }).(pulumi.StringOutput)
 }
@@ -400,57 +402,57 @@ func (o FwSwitchOutput) MemberUid() pulumi.IntOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.IntOutput { return v.MemberUid }).(pulumi.IntOutput)
 }
 
-// Name.
+// (String) Name.
 func (o FwSwitchOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Note.
+// (String) Note.
 func (o FwSwitchOutput) Note() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.Note }).(pulumi.StringOutput)
 }
 
-// The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+// (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
 func (o FwSwitchOutput) ProtectStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.ProtectStatus }).(pulumi.StringOutput)
 }
 
-// RegionId.
+// (String) RegionId.
 func (o FwSwitchOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// RegionStatus.
+// (String) RegionStatus.
 func (o FwSwitchOutput) RegionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.RegionStatus }).(pulumi.StringOutput)
 }
 
-// ResourceInstanceId.
+// (String) ResourceInstanceId.
 func (o FwSwitchOutput) ResourceInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.ResourceInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+// (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
 func (o FwSwitchOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// SgStatus.
+// (String) SgStatus.
 func (o FwSwitchOutput) SgStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.SgStatus }).(pulumi.StringOutput)
 }
 
-// SgStatusTime.
+// (Int) SgStatusTime.
 func (o FwSwitchOutput) SgStatusTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.IntOutput { return v.SgStatusTime }).(pulumi.IntOutput)
 }
 
-// SyncStatus.
+// (String) SyncStatus.
 func (o FwSwitchOutput) SyncStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.SyncStatus }).(pulumi.StringOutput)
 }
 
-// Type.
+// (String) Type.
 func (o FwSwitchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *FwSwitch) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

@@ -34,7 +34,9 @@ class StorageCapacityUnitArgs:
                * When PeriodUnit is set to Month, Valid values: `1`, `2`, `3`, `6`.
                * When PeriodUnit is set to Year, Valid values: `1`, `3`, `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+               
+               > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         :param pulumi.Input[_builtins.str] storage_capacity_unit_name: The name of the Storage Capacity Unit.
         """
         pulumi.set(__self__, "capacity", capacity)
@@ -103,7 +105,9 @@ class StorageCapacityUnitArgs:
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+
+        > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         """
         return pulumi.get(self, "start_time")
 
@@ -143,8 +147,10 @@ class _StorageCapacityUnitState:
                * When PeriodUnit is set to Month, Valid values: `1`, `2`, `3`, `6`.
                * When PeriodUnit is set to Year, Valid values: `1`, `3`, `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
-        :param pulumi.Input[_builtins.str] status: The status of Storage Capacity Unit.
+        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+               
+               > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Storage Capacity Unit.
         :param pulumi.Input[_builtins.str] storage_capacity_unit_name: The name of the Storage Capacity Unit.
         """
         if capacity is not None:
@@ -216,7 +222,9 @@ class _StorageCapacityUnitState:
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+
+        > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         """
         return pulumi.get(self, "start_time")
 
@@ -228,7 +236,7 @@ class _StorageCapacityUnitState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Storage Capacity Unit.
+        (String) The status of Storage Capacity Unit.
         """
         return pulumi.get(self, "status")
 
@@ -280,7 +288,7 @@ class StorageCapacityUnit(pulumi.CustomResource):
         default = alicloud.ecs.StorageCapacityUnit("default",
             capacity=20,
             description="tftestdescription",
-            storage_capacity_unit_name="tftestname")
+            storage_capacity_unit_name="tf-example-name")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -302,7 +310,9 @@ class StorageCapacityUnit(pulumi.CustomResource):
                * When PeriodUnit is set to Month, Valid values: `1`, `2`, `3`, `6`.
                * When PeriodUnit is set to Year, Valid values: `1`, `3`, `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+               
+               > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         :param pulumi.Input[_builtins.str] storage_capacity_unit_name: The name of the Storage Capacity Unit.
         """
         ...
@@ -329,7 +339,7 @@ class StorageCapacityUnit(pulumi.CustomResource):
         default = alicloud.ecs.StorageCapacityUnit("default",
             capacity=20,
             description="tftestdescription",
-            storage_capacity_unit_name="tftestname")
+            storage_capacity_unit_name="tf-example-name")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -412,8 +422,10 @@ class StorageCapacityUnit(pulumi.CustomResource):
                * When PeriodUnit is set to Month, Valid values: `1`, `2`, `3`, `6`.
                * When PeriodUnit is set to Year, Valid values: `1`, `3`, `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
-        :param pulumi.Input[_builtins.str] status: The status of Storage Capacity Unit.
+        :param pulumi.Input[_builtins.str] start_time: The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+               
+               > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Storage Capacity Unit.
         :param pulumi.Input[_builtins.str] storage_capacity_unit_name: The name of the Storage Capacity Unit.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -487,7 +499,9 @@ class StorageCapacityUnit(pulumi.CustomResource):
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+
+        > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         """
         return pulumi.get(self, "start_time")
 
@@ -495,7 +509,7 @@ class StorageCapacityUnit(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Storage Capacity Unit.
+        (String) The status of Storage Capacity Unit.
         """
         return pulumi.get(self, "status")
 

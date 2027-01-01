@@ -44,9 +44,6 @@ import * as utilities from "../utilities";
  *     instanceName: name,
  *     subSeriesCode: "cluster_ha",
  *     remark: "example",
- *     software: {
- *         maintainTime: "02:00-06:00",
- *     },
  *     tags: {
  *         Created: "TF",
  *         For: "example",
@@ -77,6 +74,7 @@ import * as utilities from "../utilities";
  *     instanceId: default9hAb83.id,
  *     username: "tfexample",
  *     password: "1741835136",
+ *     remark: "remark-example",
  * });
  * ```
  *
@@ -142,6 +140,10 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string>;
     /**
+     * The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     */
+    declare public readonly remark: pulumi.Output<string>;
+    /**
      * The username of the account.
      */
     declare public readonly username: pulumi.Output<string>;
@@ -162,6 +164,7 @@ export class Account extends pulumi.CustomResource {
             resourceInputs["accountStatus"] = state?.accountStatus;
             resourceInputs["instanceId"] = state?.instanceId;
             resourceInputs["password"] = state?.password;
+            resourceInputs["remark"] = state?.remark;
             resourceInputs["username"] = state?.username;
         } else {
             const args = argsOrState as AccountArgs | undefined;
@@ -177,6 +180,7 @@ export class Account extends pulumi.CustomResource {
             resourceInputs["accountStatus"] = args?.accountStatus;
             resourceInputs["instanceId"] = args?.instanceId;
             resourceInputs["password"] = args?.password;
+            resourceInputs["remark"] = args?.remark;
             resourceInputs["username"] = args?.username;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -201,6 +205,10 @@ export interface AccountState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
+     * The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     */
+    remark?: pulumi.Input<string | undefined>;
+    /**
      * The username of the account.
      */
     username?: pulumi.Input<string | undefined>;
@@ -222,6 +230,10 @@ export interface AccountArgs {
      * The password of the account.
      */
     password: pulumi.Input<string>;
+    /**
+     * The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     */
+    remark?: pulumi.Input<string | undefined>;
     /**
      * The username of the account.
      */

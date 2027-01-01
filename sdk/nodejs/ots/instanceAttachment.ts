@@ -97,7 +97,7 @@ export class InstanceAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceName: pulumi.Output<string>;
     /**
-     * The ID of attaching VPC to instance.
+     * (String) The ID of attaching VPC to instance.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
     /**
@@ -156,7 +156,7 @@ export interface InstanceAttachmentState {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of attaching VPC to instance.
+     * (String) The ID of attaching VPC to instance.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**

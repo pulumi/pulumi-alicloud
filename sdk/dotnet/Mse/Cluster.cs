@@ -85,13 +85,15 @@ namespace Pulumi.AliCloud.Mse
     public partial class Cluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The whitelist. **NOTE:** This attribute is invalid when the value of `PubNetworkFlow` is `0` and the value of `NetType` is `Privatenet`.
+        /// The whitelist.
+        /// 
+        /// &gt; **NOTE:** This attribute is invalid when the value of `PubNetworkFlow` is `0` and the value of `NetType` is `Privatenet`.
         /// </summary>
         [Output("aclEntryLists")]
         public Output<ImmutableArray<string>> AclEntryLists { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.205.0) The application version.
+        /// (String, Available since v1.205.0) The application version.
         /// </summary>
         [Output("appVersion")]
         public Output<string> AppVersion { get; private set; } = null!;
@@ -103,13 +105,16 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> ClusterAliasName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.162.0) The cluster id of Cluster.
+        /// (String, Available since v1.162.0) The cluster id of Cluster.
         /// </summary>
         [Output("clusterId")]
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `ClusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        /// The engine specification of MSE Cluster.
+        /// 
+        /// &gt; **NOTE:** From version 1.188.0, `ClusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        /// 
         /// - Professional Edition
         /// - `MSE_SC_1_2_60_c`: 1C2G
         /// - `MSE_SC_2_4_60_c`: 2C4G
@@ -133,7 +138,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> ClusterSpecification { get; private set; } = null!;
 
         /// <summary>
-        /// The type of MSE Cluster.
+        /// The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         /// </summary>
         [Output("clusterType")]
         public Output<string> ClusterType { get; private set; } = null!;
@@ -145,7 +150,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> ClusterVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The connection type. Valid values: `Slb`,`SingleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's MseVersion is `MseDev`,please use `SingleEni`.
+        /// The connection type. Valid values: `Slb`,`SingleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `MseVersion` is `MseDev`,please use `SingleEni`.
         /// </summary>
         [Output("connectionType")]
         public Output<string> ConnectionType { get; private set; } = null!;
@@ -157,13 +162,15 @@ namespace Pulumi.AliCloud.Mse
         public Output<string?> DiskType { get; private set; } = null!;
 
         /// <summary>
-        /// The count of instance. **NOTE:** From version 1.188.0, `InstanceCount` can be modified.
+        /// The count of instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.188.0, `InstanceCount` can be modified.
         /// </summary>
         [Output("instanceCount")]
         public Output<int> InstanceCount { get; private set; } = null!;
 
         /// <summary>
-        /// The version of MSE. Valid values: `MseDev` or `MsePro` or `MseServerless`(Available since v1.232.0).
+        /// The version of MSE. Valid values: `MseBasic`, `MseDev`, `MsePro`, `MseServerless`(Available since v1.232.0).
         /// </summary>
         [Output("mseVersion")]
         public Output<string> MseVersion { get; private set; } = null!;
@@ -175,7 +182,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> NetType { get; private set; } = null!;
 
         /// <summary>
-        /// Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        /// Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -211,7 +218,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of MSE Cluster.
+        /// (String) The status of MSE Cluster.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -290,7 +297,9 @@ namespace Pulumi.AliCloud.Mse
         private InputList<string>? _aclEntryLists;
 
         /// <summary>
-        /// The whitelist. **NOTE:** This attribute is invalid when the value of `PubNetworkFlow` is `0` and the value of `NetType` is `Privatenet`.
+        /// The whitelist.
+        /// 
+        /// &gt; **NOTE:** This attribute is invalid when the value of `PubNetworkFlow` is `0` and the value of `NetType` is `Privatenet`.
         /// </summary>
         public InputList<string> AclEntryLists
         {
@@ -305,7 +314,10 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? ClusterAliasName { get; set; }
 
         /// <summary>
-        /// The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `ClusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        /// The engine specification of MSE Cluster.
+        /// 
+        /// &gt; **NOTE:** From version 1.188.0, `ClusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        /// 
         /// - Professional Edition
         /// - `MSE_SC_1_2_60_c`: 1C2G
         /// - `MSE_SC_2_4_60_c`: 2C4G
@@ -329,7 +341,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string> ClusterSpecification { get; set; } = null!;
 
         /// <summary>
-        /// The type of MSE Cluster.
+        /// The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         /// </summary>
         [Input("clusterType", required: true)]
         public Input<string> ClusterType { get; set; } = null!;
@@ -341,7 +353,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string> ClusterVersion { get; set; } = null!;
 
         /// <summary>
-        /// The connection type. Valid values: `Slb`,`SingleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's MseVersion is `MseDev`,please use `SingleEni`.
+        /// The connection type. Valid values: `Slb`,`SingleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `MseVersion` is `MseDev`,please use `SingleEni`.
         /// </summary>
         [Input("connectionType")]
         public Input<string>? ConnectionType { get; set; }
@@ -353,13 +365,15 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// The count of instance. **NOTE:** From version 1.188.0, `InstanceCount` can be modified.
+        /// The count of instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.188.0, `InstanceCount` can be modified.
         /// </summary>
         [Input("instanceCount", required: true)]
         public Input<int> InstanceCount { get; set; } = null!;
 
         /// <summary>
-        /// The version of MSE. Valid values: `MseDev` or `MsePro` or `MseServerless`(Available since v1.232.0).
+        /// The version of MSE. Valid values: `MseBasic`, `MseDev`, `MsePro`, `MseServerless`(Available since v1.232.0).
         /// </summary>
         [Input("mseVersion")]
         public Input<string>? MseVersion { get; set; }
@@ -371,7 +385,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string> NetType { get; set; } = null!;
 
         /// <summary>
-        /// Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        /// Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -448,7 +462,9 @@ namespace Pulumi.AliCloud.Mse
         private InputList<string>? _aclEntryLists;
 
         /// <summary>
-        /// The whitelist. **NOTE:** This attribute is invalid when the value of `PubNetworkFlow` is `0` and the value of `NetType` is `Privatenet`.
+        /// The whitelist.
+        /// 
+        /// &gt; **NOTE:** This attribute is invalid when the value of `PubNetworkFlow` is `0` and the value of `NetType` is `Privatenet`.
         /// </summary>
         public InputList<string> AclEntryLists
         {
@@ -457,7 +473,7 @@ namespace Pulumi.AliCloud.Mse
         }
 
         /// <summary>
-        /// (Available since v1.205.0) The application version.
+        /// (String, Available since v1.205.0) The application version.
         /// </summary>
         [Input("appVersion")]
         public Input<string>? AppVersion { get; set; }
@@ -469,13 +485,16 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? ClusterAliasName { get; set; }
 
         /// <summary>
-        /// (Available since v1.162.0) The cluster id of Cluster.
+        /// (String, Available since v1.162.0) The cluster id of Cluster.
         /// </summary>
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `ClusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        /// The engine specification of MSE Cluster.
+        /// 
+        /// &gt; **NOTE:** From version 1.188.0, `ClusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        /// 
         /// - Professional Edition
         /// - `MSE_SC_1_2_60_c`: 1C2G
         /// - `MSE_SC_2_4_60_c`: 2C4G
@@ -499,7 +518,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? ClusterSpecification { get; set; }
 
         /// <summary>
-        /// The type of MSE Cluster.
+        /// The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         /// </summary>
         [Input("clusterType")]
         public Input<string>? ClusterType { get; set; }
@@ -511,7 +530,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? ClusterVersion { get; set; }
 
         /// <summary>
-        /// The connection type. Valid values: `Slb`,`SingleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's MseVersion is `MseDev`,please use `SingleEni`.
+        /// The connection type. Valid values: `Slb`,`SingleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `MseVersion` is `MseDev`,please use `SingleEni`.
         /// </summary>
         [Input("connectionType")]
         public Input<string>? ConnectionType { get; set; }
@@ -523,13 +542,15 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// The count of instance. **NOTE:** From version 1.188.0, `InstanceCount` can be modified.
+        /// The count of instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.188.0, `InstanceCount` can be modified.
         /// </summary>
         [Input("instanceCount")]
         public Input<int>? InstanceCount { get; set; }
 
         /// <summary>
-        /// The version of MSE. Valid values: `MseDev` or `MsePro` or `MseServerless`(Available since v1.232.0).
+        /// The version of MSE. Valid values: `MseBasic`, `MseDev`, `MsePro`, `MseServerless`(Available since v1.232.0).
         /// </summary>
         [Input("mseVersion")]
         public Input<string>? MseVersion { get; set; }
@@ -541,7 +562,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? NetType { get; set; }
 
         /// <summary>
-        /// Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        /// Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -577,7 +598,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of MSE Cluster.
+        /// (String) The status of MSE Cluster.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

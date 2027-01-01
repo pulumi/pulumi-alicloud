@@ -72,37 +72,37 @@ namespace Pulumi.AliCloud.ExpressConnect
     public partial class VirtualPhysicalConnection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the access point of the physical connection.
+        /// (String) The ID of the access point of the physical connection.
         /// </summary>
         [Output("accessPointId")]
         public Output<string> AccessPointId { get; private set; } = null!;
 
         /// <summary>
-        /// The physical location where the physical connection access device is located.
+        /// (String) The physical location where the physical connection access device is located.
         /// </summary>
         [Output("adLocation")]
         public Output<string> AdLocation { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth of the physical connection. Unit: Mbps.
+        /// (String) The bandwidth of the physical connection. Unit: Mbps.
         /// </summary>
         [Output("bandwidth")]
         public Output<string> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        /// (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
         /// </summary>
         [Output("businessStatus")]
         public Output<string> BusinessStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The circuit code provided by the operator for the physical connection.
+        /// (String) The circuit code provided by the operator for the physical connection.
         /// </summary>
         [Output("circuitCode")]
         public Output<string> CircuitCode { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -120,45 +120,47 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The opening time of the physical connection.
+        /// (String) The opening time of the physical connection.
         /// </summary>
         [Output("enabledTime")]
         public Output<string> EnabledTime { get; private set; } = null!;
 
         /// <summary>
-        /// The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        /// (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
 
         /// <summary>
-        /// The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        /// The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+        /// 
+        /// &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         /// </summary>
         [Output("expectSpec")]
         public Output<string?> ExpectSpec { get; private set; } = null!;
 
         /// <summary>
-        /// Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        /// (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
         /// </summary>
         [Output("lineOperator")]
         public Output<string> LineOperator { get; private set; } = null!;
 
         /// <summary>
-        /// The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        /// (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
         /// </summary>
         [Output("loaStatus")]
         public Output<string> LoaStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The payment method of shared dedicated line. Value:
-        /// - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-        /// - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        /// The payment method of the shared dedicated line. Supported values:
+        /// - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+        /// - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         /// </summary>
         [Output("orderMode")]
         public Output<string> OrderMode { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        /// (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         /// </summary>
         [Output("parentPhysicalConnectionAliUid")]
         public Output<string> ParentPhysicalConnectionAliUid { get; private set; } = null!;
@@ -170,25 +172,25 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> ParentPhysicalConnectionId { get; private set; } = null!;
 
         /// <summary>
-        /// The geographic location of the local data center.
+        /// (String) The geographic location of the local data center.
         /// </summary>
         [Output("peerLocation")]
         public Output<string> PeerLocation { get; private set; } = null!;
 
         /// <summary>
-        /// The port number of the physical connection device.
+        /// (String) The port number of the physical connection device.
         /// </summary>
         [Output("portNumber")]
         public Output<string> PortNumber { get; private set; } = null!;
 
         /// <summary>
-        /// Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        /// (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
         /// </summary>
         [Output("portType")]
         public Output<string> PortType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the redundant physical connection.
+        /// (String) The ID of the redundant physical connection.
         /// </summary>
         [Output("redundantPhysicalConnectionId")]
         public Output<string> RedundantPhysicalConnectionId { get; private set; } = null!;
@@ -200,13 +202,15 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        /// The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+        /// 
+        /// &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         /// </summary>
         [Output("spec")]
         public Output<string> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -218,7 +222,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> VirtualPhysicalConnectionName { get; private set; } = null!;
 
         /// <summary>
-        /// The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        /// (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         /// </summary>
         [Output("virtualPhysicalConnectionStatus")]
         public Output<string> VirtualPhysicalConnectionStatus { get; private set; } = null!;
@@ -294,15 +298,17 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        /// The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+        /// 
+        /// &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         /// </summary>
         [Input("expectSpec")]
         public Input<string>? ExpectSpec { get; set; }
 
         /// <summary>
-        /// The payment method of shared dedicated line. Value:
-        /// - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-        /// - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        /// The payment method of the shared dedicated line. Supported values:
+        /// - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+        /// - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         /// </summary>
         [Input("orderMode", required: true)]
         public Input<string> OrderMode { get; set; } = null!;
@@ -320,7 +326,9 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        /// The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+        /// 
+        /// &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         /// </summary>
         [Input("spec", required: true)]
         public Input<string> Spec { get; set; } = null!;
@@ -352,37 +360,37 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class VirtualPhysicalConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the access point of the physical connection.
+        /// (String) The ID of the access point of the physical connection.
         /// </summary>
         [Input("accessPointId")]
         public Input<string>? AccessPointId { get; set; }
 
         /// <summary>
-        /// The physical location where the physical connection access device is located.
+        /// (String) The physical location where the physical connection access device is located.
         /// </summary>
         [Input("adLocation")]
         public Input<string>? AdLocation { get; set; }
 
         /// <summary>
-        /// The bandwidth of the physical connection. Unit: Mbps.
+        /// (String) The bandwidth of the physical connection. Unit: Mbps.
         /// </summary>
         [Input("bandwidth")]
         public Input<string>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        /// (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
         /// </summary>
         [Input("businessStatus")]
         public Input<string>? BusinessStatus { get; set; }
 
         /// <summary>
-        /// The circuit code provided by the operator for the physical connection.
+        /// (String) The circuit code provided by the operator for the physical connection.
         /// </summary>
         [Input("circuitCode")]
         public Input<string>? CircuitCode { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -400,45 +408,47 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The opening time of the physical connection.
+        /// (String) The opening time of the physical connection.
         /// </summary>
         [Input("enabledTime")]
         public Input<string>? EnabledTime { get; set; }
 
         /// <summary>
-        /// The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        /// (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
 
         /// <summary>
-        /// The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        /// The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+        /// 
+        /// &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         /// </summary>
         [Input("expectSpec")]
         public Input<string>? ExpectSpec { get; set; }
 
         /// <summary>
-        /// Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        /// (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
         /// </summary>
         [Input("lineOperator")]
         public Input<string>? LineOperator { get; set; }
 
         /// <summary>
-        /// The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        /// (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
         /// </summary>
         [Input("loaStatus")]
         public Input<string>? LoaStatus { get; set; }
 
         /// <summary>
-        /// The payment method of shared dedicated line. Value:
-        /// - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-        /// - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        /// The payment method of the shared dedicated line. Supported values:
+        /// - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+        /// - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
         /// </summary>
         [Input("orderMode")]
         public Input<string>? OrderMode { get; set; }
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        /// (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         /// </summary>
         [Input("parentPhysicalConnectionAliUid")]
         public Input<string>? ParentPhysicalConnectionAliUid { get; set; }
@@ -450,25 +460,25 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? ParentPhysicalConnectionId { get; set; }
 
         /// <summary>
-        /// The geographic location of the local data center.
+        /// (String) The geographic location of the local data center.
         /// </summary>
         [Input("peerLocation")]
         public Input<string>? PeerLocation { get; set; }
 
         /// <summary>
-        /// The port number of the physical connection device.
+        /// (String) The port number of the physical connection device.
         /// </summary>
         [Input("portNumber")]
         public Input<string>? PortNumber { get; set; }
 
         /// <summary>
-        /// Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        /// (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
         /// </summary>
         [Input("portType")]
         public Input<string>? PortType { get; set; }
 
         /// <summary>
-        /// The ID of the redundant physical connection.
+        /// (String) The ID of the redundant physical connection.
         /// </summary>
         [Input("redundantPhysicalConnectionId")]
         public Input<string>? RedundantPhysicalConnectionId { get; set; }
@@ -480,13 +490,15 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+        /// The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+        /// 
+        /// &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -498,7 +510,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? VirtualPhysicalConnectionName { get; set; }
 
         /// <summary>
-        /// The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        /// (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         /// </summary>
         [Input("virtualPhysicalConnectionStatus")]
         public Input<string>? VirtualPhysicalConnectionStatus { get; set; }

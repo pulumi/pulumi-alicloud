@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.CS
     public partial class RegistryEnterpriseSyncRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.240.0) The time when the synchronization rule was created.
+        /// (String, Available since v1.240.0) The time when the synchronization rule was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.CS
         public Output<string> NamespaceName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.240.0) The region ID of the source instance.
+        /// (String, Available since v1.240.0) The region ID of the source instance.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -165,20 +165,20 @@ namespace Pulumi.AliCloud.CS
         public Output<string?> RepoName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.240.0) The ID of the synchronization rule.
+        /// (String, Available since v1.240.0) The ID of the synchronization rule.
         /// </summary>
         [Output("repoSyncRuleId")]
         public Output<string> RepoSyncRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// (Deprecated since v1.240.0) Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.
+        /// (Deprecated since v1.240.0, String) Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.
         /// </summary>
         [Output("ruleId")]
         [Obsolete(@"Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.")]
         public Output<string> RuleId { get; private set; } = null!;
 
         /// <summary>
-        /// The synchronization direction.
+        /// (String) The synchronization direction.
         /// </summary>
         [Output("syncDirection")]
         public Output<string> SyncDirection { get; private set; } = null!;
@@ -193,6 +193,7 @@ namespace Pulumi.AliCloud.CS
         /// The synchronization scope. Valid values:
         /// - `REPO`: Encrypts or decrypts data.
         /// - `NAMESPACE`: Generates or verifies a digital signature.
+        /// 
         /// &gt; **NOTE:** From version 1.240.0, `SyncScope` can be set.
         /// </summary>
         [Output("syncScope")]
@@ -323,6 +324,7 @@ namespace Pulumi.AliCloud.CS
         /// The synchronization scope. Valid values:
         /// - `REPO`: Encrypts or decrypts data.
         /// - `NAMESPACE`: Generates or verifies a digital signature.
+        /// 
         /// &gt; **NOTE:** From version 1.240.0, `SyncScope` can be set.
         /// </summary>
         [Input("syncScope")]
@@ -381,7 +383,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class RegistryEnterpriseSyncRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.240.0) The time when the synchronization rule was created.
+        /// (String, Available since v1.240.0) The time when the synchronization rule was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -406,7 +408,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? NamespaceName { get; set; }
 
         /// <summary>
-        /// (Available since v1.240.0) The region ID of the source instance.
+        /// (String, Available since v1.240.0) The region ID of the source instance.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -418,20 +420,20 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? RepoName { get; set; }
 
         /// <summary>
-        /// (Available since v1.240.0) The ID of the synchronization rule.
+        /// (String, Available since v1.240.0) The ID of the synchronization rule.
         /// </summary>
         [Input("repoSyncRuleId")]
         public Input<string>? RepoSyncRuleId { get; set; }
 
         /// <summary>
-        /// (Deprecated since v1.240.0) Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.
+        /// (Deprecated since v1.240.0, String) Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.
         /// </summary>
         [Input("ruleId")]
         [Obsolete(@"Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.")]
         public Input<string>? RuleId { get; set; }
 
         /// <summary>
-        /// The synchronization direction.
+        /// (String) The synchronization direction.
         /// </summary>
         [Input("syncDirection")]
         public Input<string>? SyncDirection { get; set; }
@@ -446,6 +448,7 @@ namespace Pulumi.AliCloud.CS
         /// The synchronization scope. Valid values:
         /// - `REPO`: Encrypts or decrypts data.
         /// - `NAMESPACE`: Generates or verifies a digital signature.
+        /// 
         /// &gt; **NOTE:** From version 1.240.0, `SyncScope` can be set.
         /// </summary>
         [Input("syncScope")]

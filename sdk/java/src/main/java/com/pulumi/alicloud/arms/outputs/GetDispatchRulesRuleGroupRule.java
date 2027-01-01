@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetDispatchRulesRuleGroupRule {
     /**
-     * @return The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+     * @return (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
      * 
      */
     private Integer groupInterval;
     /**
-     * @return The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+     * @return (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
      * 
      */
     private Integer groupWaitTime;
     /**
-     * @return The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+     * @return (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
      * 
      */
     private List<String> groupingFields;
     /**
-     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+     * @return (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
      * 
      */
     private Integer repeatInterval;
 
     private GetDispatchRulesRuleGroupRule() {}
     /**
-     * @return The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+     * @return (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
      * 
      */
     public Integer groupInterval() {
         return this.groupInterval;
     }
     /**
-     * @return The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+     * @return (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
      * 
      */
     public Integer groupWaitTime() {
         return this.groupWaitTime;
     }
     /**
-     * @return The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+     * @return (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
      * 
      */
     public List<String> groupingFields() {
         return this.groupingFields;
     }
     /**
-     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+     * @return (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
      * 
      */
     public Integer repeatInterval() {

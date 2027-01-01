@@ -34,8 +34,8 @@ class AScriptArgs:
 
         :param pulumi.Input[_builtins.str] ascript_name: AScript name.
         :param pulumi.Input[_builtins.str] listener_id: Listener ID of script attribution
-        :param pulumi.Input[_builtins.str] position: Script execution location.
-        :param pulumi.Input[_builtins.str] script_content: AScript script content.
+        :param pulumi.Input[_builtins.str] position: Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
+        :param pulumi.Input[_builtins.str] script_content: The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request
         :param pulumi.Input[_builtins.bool] enabled: Whether AScript is enabled.
         :param pulumi.Input[_builtins.bool] ext_attribute_enabled: Whether extension parameters are enabled. When ExtAttributeEnabled is true, ExtAttributes must be set.
@@ -82,7 +82,7 @@ class AScriptArgs:
     @pulumi.getter
     def position(self) -> pulumi.Input[_builtins.str]:
         """
-        Script execution location.
+        Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
         """
         return pulumi.get(self, "position")
 
@@ -94,7 +94,7 @@ class AScriptArgs:
     @pulumi.getter(name="scriptContent")
     def script_content(self) -> pulumi.Input[_builtins.str]:
         """
-        AScript script content.
+        The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         """
         return pulumi.get(self, "script_content")
 
@@ -172,9 +172,9 @@ class _AScriptState:
         :param pulumi.Input[_builtins.bool] ext_attribute_enabled: Whether extension parameters are enabled. When ExtAttributeEnabled is true, ExtAttributes must be set.
         :param pulumi.Input[Sequence[pulumi.Input['AScriptExtAttributeArgs']]] ext_attributes: Expand the list of attributes. When ExtAttributeEnabled is true, ExtAttributes must be set. See `ext_attributes` below.
         :param pulumi.Input[_builtins.str] listener_id: Listener ID of script attribution
-        :param pulumi.Input[_builtins.str] position: Script execution location.
-        :param pulumi.Input[_builtins.str] script_content: AScript script content.
-        :param pulumi.Input[_builtins.str] status: Script status
+        :param pulumi.Input[_builtins.str] position: Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
+        :param pulumi.Input[_builtins.str] script_content: The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
+        :param pulumi.Input[_builtins.str] status: (String) Script status
         """
         if ascript_name is not None:
             pulumi.set(__self__, "ascript_name", ascript_name)
@@ -271,7 +271,7 @@ class _AScriptState:
     @pulumi.getter
     def position(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Script execution location.
+        Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
         """
         return pulumi.get(self, "position")
 
@@ -283,7 +283,7 @@ class _AScriptState:
     @pulumi.getter(name="scriptContent")
     def script_content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AScript script content.
+        The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         """
         return pulumi.get(self, "script_content")
 
@@ -295,7 +295,7 @@ class _AScriptState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Script status
+        (String) Script status
         """
         return pulumi.get(self, "status")
 
@@ -431,8 +431,8 @@ class AScript(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ext_attribute_enabled: Whether extension parameters are enabled. When ExtAttributeEnabled is true, ExtAttributes must be set.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AScriptExtAttributeArgs', 'AScriptExtAttributeArgsDict', 'outputs.AScriptExtAttribute']]]] ext_attributes: Expand the list of attributes. When ExtAttributeEnabled is true, ExtAttributes must be set. See `ext_attributes` below.
         :param pulumi.Input[_builtins.str] listener_id: Listener ID of script attribution
-        :param pulumi.Input[_builtins.str] position: Script execution location.
-        :param pulumi.Input[_builtins.str] script_content: AScript script content.
+        :param pulumi.Input[_builtins.str] position: Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
+        :param pulumi.Input[_builtins.str] script_content: The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         """
         ...
     @overload
@@ -625,9 +625,9 @@ class AScript(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ext_attribute_enabled: Whether extension parameters are enabled. When ExtAttributeEnabled is true, ExtAttributes must be set.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AScriptExtAttributeArgs', 'AScriptExtAttributeArgsDict', 'outputs.AScriptExtAttribute']]]] ext_attributes: Expand the list of attributes. When ExtAttributeEnabled is true, ExtAttributes must be set. See `ext_attributes` below.
         :param pulumi.Input[_builtins.str] listener_id: Listener ID of script attribution
-        :param pulumi.Input[_builtins.str] position: Script execution location.
-        :param pulumi.Input[_builtins.str] script_content: AScript script content.
-        :param pulumi.Input[_builtins.str] status: Script status
+        :param pulumi.Input[_builtins.str] position: Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
+        :param pulumi.Input[_builtins.str] script_content: The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
+        :param pulumi.Input[_builtins.str] status: (String) Script status
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -720,7 +720,7 @@ class AScript(pulumi.CustomResource):
     @pulumi.getter
     def position(self) -> pulumi.Output[_builtins.str]:
         """
-        Script execution location.
+        Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
         """
         return pulumi.get(self, "position")
 
@@ -728,7 +728,7 @@ class AScript(pulumi.CustomResource):
     @pulumi.getter(name="scriptContent")
     def script_content(self) -> pulumi.Output[_builtins.str]:
         """
-        AScript script content.
+        The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         """
         return pulumi.get(self, "script_content")
 
@@ -736,7 +736,7 @@ class AScript(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Script status
+        (String) Script status
         """
         return pulumi.get(self, "status")
 

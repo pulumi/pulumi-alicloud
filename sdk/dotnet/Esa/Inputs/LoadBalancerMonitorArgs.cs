@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<string>? Method { get; set; }
 
         /// <summary>
-        /// Probe Point Region, default to Global
+        /// Probe Point Region, default to `Global`
         /// - `Global`: Global.
         /// - `ChineseMainland`: Chinese mainland.
         /// - `OutsideChineseMainland`: Global (excluding the Chinese mainland).

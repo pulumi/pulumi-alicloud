@@ -32,14 +32,14 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtectionArgs extends com.p
     }
 
     /**
-     * Rule ID.
+     * (Int) Rule ID.
      * 
      */
     @Import(name="id")
     private @Nullable Output<Integer> id;
 
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     public Optional<Output<Integer>> id() {
@@ -47,14 +47,14 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtectionArgs extends com.p
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -109,7 +109,7 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtectionArgs extends com.p
         }
 
         /**
-         * @param id Rule ID.
+         * @param id (Int) Rule ID.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtectionArgs extends com.p
         }
 
         /**
-         * @param id Rule ID.
+         * @param id (Int) Rule ID.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtectionArgs extends com.p
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtectionArgs extends com.p
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

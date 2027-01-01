@@ -13,6 +13,8 @@ import (
 
 // This data source provides the listeners related to a server load balancer of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.15.0
+//
 // ## Example Usage
 //
 // ```go
@@ -28,12 +30,15 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_default, err := slb.NewApplicationLoadBalancer(ctx, "default", &slb.ApplicationLoadBalancerArgs{
-//				LoadBalancerName: pulumi.String("tf-testAccSlbListenertcp"),
+//				LoadBalancerName:   pulumi.String("terraform-exampleSlbListenerAclDs"),
+//				InternetChargeType: pulumi.String("PayByTraffic"),
+//				AddressType:        pulumi.String("internet"),
+//				LoadBalancerSpec:   pulumi.String("slb.s1.small"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = slb.NewListener(ctx, "tcp", &slb.ListenerArgs{
+//			tcp, err := slb.NewListener(ctx, "tcp", &slb.ListenerArgs{
 //				LoadBalancerId:         _default.ID(),
 //				BackendPort:            pulumi.Int(22),
 //				FrontendPort:           pulumi.Int(22),
@@ -54,10 +59,13 @@ import (
 //				return err
 //			}
 //			sampleDs := slb.GetListenersOutput(ctx, slb.GetListenersOutputArgs{
-//				LoadBalancerId: _default.ID(),
+//				LoadBalancerId: tcp.LoadBalancerId,
 //			}, nil)
 //			ctx.Export("firstSlbListenerProtocol", sampleDs.ApplyT(func(sampleDs slb.GetListenersResult) (*string, error) {
 //				return sampleDs.SlbListeners[0].Protocol, nil
+//			}).(pulumi.StringPtrOutput))
+//			ctx.Export("firstSlbListenerId", sampleDs.ApplyT(func(sampleDs slb.GetListenersResult) (*string, error) {
+//				return sampleDs.SlbListeners[0].Id, nil
 //			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
@@ -91,15 +99,15 @@ type GetListenersArgs struct {
 // A collection of values returned by getListeners.
 type GetListenersResult struct {
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
-	// Frontend port used to receive incoming traffic and distribute it to the backend servers.
+	// (Int) Frontend port used to receive incoming traffic and distribute it to the backend servers.
 	FrontendPort *int `pulumi:"frontendPort"`
 	// The provider-assigned unique ID for this managed resource.
 	Id             string  `pulumi:"id"`
 	LoadBalancerId string  `pulumi:"loadBalancerId"`
 	OutputFile     *string `pulumi:"outputFile"`
-	// Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
+	// (String) Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
 	Protocol *string `pulumi:"protocol"`
-	// A list of SLB listeners. Each element contains the following attributes:
+	// A list of SLB listeners.
 	SlbListeners []GetListenersSlbListener `pulumi:"slbListeners"`
 }
 
@@ -145,7 +153,7 @@ func (o GetListenersResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
-// Frontend port used to receive incoming traffic and distribute it to the backend servers.
+// (Int) Frontend port used to receive incoming traffic and distribute it to the backend servers.
 func (o GetListenersResultOutput) FrontendPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *int { return v.FrontendPort }).(pulumi.IntPtrOutput)
 }
@@ -163,12 +171,12 @@ func (o GetListenersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
+// (String) Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
 func (o GetListenersResultOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB listeners. Each element contains the following attributes:
+// A list of SLB listeners.
 func (o GetListenersResultOutput) SlbListeners() GetListenersSlbListenerArrayOutput {
 	return o.ApplyT(func(v GetListenersResult) []GetListenersSlbListener { return v.SlbListeners }).(GetListenersSlbListenerArrayOutput)
 }

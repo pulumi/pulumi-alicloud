@@ -123,14 +123,14 @@ public class GatewayEnhancedVpnGateway extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.autoPropagate);
     }
     /**
-     * The time when the VPN gateway was created.
+     * (Int) The time when the VPN gateway was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the VPN gateway was created.
+     * @return (Int) The time when the VPN gateway was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -165,42 +165,58 @@ public class GatewayEnhancedVpnGateway extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.disasterRecoveryVswitchId);
     }
     /**
-     * VPN gateway type
+     * The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      * 
      */
     @Export(name="gatewayType", refs={String.class}, tree="[0]")
     private Output<String> gatewayType;
 
     /**
-     * @return VPN gateway type
+     * @return The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      * 
      */
     public Output<String> gatewayType() {
         return this.gatewayType;
     }
     /**
-     * Type of Gateway
+     * The network type of the VPN gateway. Supported values:
      * 
      */
     @Export(name="networkType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> networkType;
 
     /**
-     * @return Type of Gateway
+     * @return The network type of the VPN gateway. Supported values:
      * 
      */
     public Output<Optional<String>> networkType() {
         return Codegen.optional(this.networkType);
     }
     /**
-     * The status of the resource.
+     * The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     * 
+     */
+    @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
+    private Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     * 
+     */
+    public Output<String> resourceGroupId() {
+        return this.resourceGroupId;
+    }
+    /**
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
@@ -249,14 +265,16 @@ public class GatewayEnhancedVpnGateway extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.vpnGatewayName);
     }
     /**
-     * The Type of Vpn
+     * The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      * 
      */
     @Export(name="vpnType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> vpnType;
 
     /**
-     * @return The Type of Vpn
+     * @return The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      * 
      */
     public Output<Optional<String>> vpnType() {

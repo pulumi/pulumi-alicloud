@@ -31,7 +31,7 @@ class DiskArgs:
         """
         The set of arguments for constructing a Disk resource.
 
-        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
+        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the edge node.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] disk_name: The name of the disk.
@@ -41,6 +41,7 @@ class DiskArgs:
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the cloud disk.
                
                The SnapshotId and Size parameters have the following limitations:
+               
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label to which the instance is bound.
@@ -65,7 +66,7 @@ class DiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[_builtins.str]:
         """
-        The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
+        The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
         """
         return pulumi.get(self, "category")
 
@@ -152,6 +153,7 @@ class DiskArgs:
         The ID of the snapshot used to create the cloud disk.
 
         The SnapshotId and Size parameters have the following limitations:
+
         - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
         - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
         """
@@ -191,8 +193,8 @@ class _DiskState:
         """
         Input properties used for looking up and filtering Disk resources.
 
-        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
-        :param pulumi.Input[_builtins.str] create_time: The time when the disk was created.
+        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the disk was created.
         :param pulumi.Input[_builtins.str] disk_name: The name of the disk.
         :param pulumi.Input[_builtins.bool] encrypted: Specifies whether to encrypt the new system disk. Valid values: `true`, `false`(default).
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the edge node.
@@ -202,9 +204,10 @@ class _DiskState:
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the cloud disk.
                
                The SnapshotId and Size parameters have the following limitations:
+               
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
-        :param pulumi.Input[_builtins.str] status: The status of the disk.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the disk.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label to which the instance is bound.
         """
         if category is not None:
@@ -234,7 +237,7 @@ class _DiskState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
+        The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
         """
         return pulumi.get(self, "category")
 
@@ -246,7 +249,7 @@ class _DiskState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the disk was created.
+        (String) The time when the disk was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -333,6 +336,7 @@ class _DiskState:
         The ID of the snapshot used to create the cloud disk.
 
         The SnapshotId and Size parameters have the following limitations:
+
         - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
         - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
         """
@@ -346,7 +350,7 @@ class _DiskState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the disk.
+        (String) The status of the disk.
         """
         return pulumi.get(self, "status")
 
@@ -424,7 +428,7 @@ class Disk(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
+        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
         :param pulumi.Input[_builtins.str] disk_name: The name of the disk.
         :param pulumi.Input[_builtins.bool] encrypted: Specifies whether to encrypt the new system disk. Valid values: `true`, `false`(default).
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the edge node.
@@ -434,6 +438,7 @@ class Disk(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the cloud disk.
                
                The SnapshotId and Size parameters have the following limitations:
+               
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label to which the instance is bound.
@@ -561,8 +566,8 @@ class Disk(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
-        :param pulumi.Input[_builtins.str] create_time: The time when the disk was created.
+        :param pulumi.Input[_builtins.str] category: The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the disk was created.
         :param pulumi.Input[_builtins.str] disk_name: The name of the disk.
         :param pulumi.Input[_builtins.bool] encrypted: Specifies whether to encrypt the new system disk. Valid values: `true`, `false`(default).
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the edge node.
@@ -572,9 +577,10 @@ class Disk(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the cloud disk.
                
                The SnapshotId and Size parameters have the following limitations:
+               
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
                - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
-        :param pulumi.Input[_builtins.str] status: The status of the disk.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the disk.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label to which the instance is bound.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -626,7 +632,7 @@ class Disk(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk), `local_hdd` (local HDD), `local_ssd` (local ssd).
+        The category of the disk. Valid values: `cloud_efficiency` (high-efficiency cloud disk), `cloud_ssd` (full Flash cloud disk).
         """
         return pulumi.get(self, "category")
 
@@ -634,7 +640,7 @@ class Disk(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the disk was created.
+        (String) The time when the disk was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -693,6 +699,7 @@ class Disk(pulumi.CustomResource):
         The ID of the snapshot used to create the cloud disk.
 
         The SnapshotId and Size parameters have the following limitations:
+
         - If the snapshot capacity corresponding to the `snapshot_id` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
         - If the snapshot capacity corresponding to the `snapshot_id` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
         """
@@ -702,7 +709,7 @@ class Disk(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the disk.
+        (String) The status of the disk.
         """
         return pulumi.get(self, "status")
 

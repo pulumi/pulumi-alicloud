@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetEdgeKubernetesClustersClusterResult
     {
         /// <summary>
-        /// The ID of availability zone.
+        /// (String) The ID of availability zone.
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
-        /// A list of kubernetes cluster connection information. It contains several attributes to `Block Connections`.
+        /// A list of kubernetes cluster connection information.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEdgeKubernetesClustersClusterConnectionResult> Connections;
         /// <summary>
-        /// ID of the node.
+        /// (String) ID of the node.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Node name.
+        /// (String) Node name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of nat gateway used to launch kubernetes cluster.
+        /// (String) The ID of nat gateway used to launch kubernetes cluster.
         /// </summary>
         public readonly string NatGatewayId;
         /// <summary>
-        /// The ID of security group where the current cluster worker node is located.
+        /// (String) The ID of security group where the current cluster worker node is located.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The ID of VPC where the current cluster is located.
+        /// (String) The ID of VPC where the current cluster is located.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// List of cluster worker nodes. It contains several attributes to `Block Nodes`.
+        /// List of cluster worker nodes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEdgeKubernetesClustersClusterWorkerNodeResult> WorkerNodes;
 

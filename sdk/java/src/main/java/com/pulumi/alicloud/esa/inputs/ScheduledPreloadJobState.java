@@ -16,14 +16,14 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
     public static final ScheduledPreloadJobState Empty = new ScheduledPreloadJobState();
 
     /**
-     * The time when the task was created.
+     * (String) The time when the task was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the task was created.
+     * @return (String) The time when the task was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The method to submit the URLs to be prefetched.
+     * The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      * 
      */
     @Import(name="insertWay")
     private @Nullable Output<String> insertWay;
 
     /**
-     * @return The method to submit the URLs to be prefetched.
+     * @return The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      * 
      */
     public Optional<Output<String>> insertWay() {
@@ -65,14 +65,14 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the prefetch task.
+     * (String) The ID of the prefetch task.
      * 
      */
     @Import(name="scheduledPreloadJobId")
     private @Nullable Output<String> scheduledPreloadJobId;
 
     /**
-     * @return The ID of the prefetch task.
+     * @return (String) The ID of the prefetch task.
      * 
      */
     public Optional<Output<String>> scheduledPreloadJobId() {
@@ -159,7 +159,7 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The time when the task was created.
+         * @param createTime (String) The time when the task was created.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The time when the task was created.
+         * @param createTime (String) The time when the task was created.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param insertWay The method to submit the URLs to be prefetched.
+         * @param insertWay The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param insertWay The method to submit the URLs to be prefetched.
+         * @param insertWay The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scheduledPreloadJobId The ID of the prefetch task.
+         * @param scheduledPreloadJobId (String) The ID of the prefetch task.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class ScheduledPreloadJobState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scheduledPreloadJobId The ID of the prefetch task.
+         * @param scheduledPreloadJobId (String) The ID of the prefetch task.
          * 
          * @return builder
          * 

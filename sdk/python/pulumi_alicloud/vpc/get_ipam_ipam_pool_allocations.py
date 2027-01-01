@@ -63,7 +63,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter
     def allocations(self) -> Sequence['outputs.GetIpamIpamPoolAllocationsAllocationResult']:
         """
-        A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+        A list of Ipam Pool Allocation Entries.
         """
         return pulumi.get(self, "allocations")
 
@@ -71,7 +71,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter
     def cidr(self) -> Optional[_builtins.str]:
         """
-        The allocated address segment.
+        (String) The allocated address segment.
         """
         return pulumi.get(self, "cidr")
 
@@ -87,7 +87,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Ipam Pool Allocation IDs.
+        (List) A list of Ipam Pool Allocation IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -95,7 +95,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter(name="ipamPoolAllocationId")
     def ipam_pool_allocation_id(self) -> Optional[_builtins.str]:
         """
-        The instance ID of the ipam pool allocation.
+        (String) The instance ID of the ipam pool allocation.
         """
         return pulumi.get(self, "ipam_pool_allocation_id")
 
@@ -103,7 +103,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter(name="ipamPoolAllocationName")
     def ipam_pool_allocation_name(self) -> Optional[_builtins.str]:
         """
-        The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "ipam_pool_allocation_name")
 
@@ -111,7 +111,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter(name="ipamPoolId")
     def ipam_pool_id(self) -> _builtins.str:
         """
-        The ID of the IPAM Pool.
+        (String) The ID of the IPAM Pool.
         """
         return pulumi.get(self, "ipam_pool_id")
 
@@ -124,7 +124,7 @@ class GetIpamIpamPoolAllocationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Ipam Pool Allocations.
+        (List) A list of name of Ipam Pool Allocations.
         """
         return pulumi.get(self, "names")
 
@@ -196,7 +196,7 @@ def get_ipam_ipam_pool_allocations(cidr: Optional[_builtins.str] = None,
     :param _builtins.str cidr: The allocated address segment.
     :param Sequence[_builtins.str] ids: A list of Ipam Pool Allocation IDs.
     :param _builtins.str ipam_pool_allocation_id: The instance ID of the ipam pool allocation.
-    :param _builtins.str ipam_pool_allocation_name: The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+    :param _builtins.str ipam_pool_allocation_name: The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
     :param _builtins.str ipam_pool_id: The ID of the IPAM Pool.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -267,7 +267,7 @@ def get_ipam_ipam_pool_allocations_output(cidr: pulumi.Input[Optional[_builtins.
     :param _builtins.str cidr: The allocated address segment.
     :param Sequence[_builtins.str] ids: A list of Ipam Pool Allocation IDs.
     :param _builtins.str ipam_pool_allocation_id: The instance ID of the ipam pool allocation.
-    :param _builtins.str ipam_pool_allocation_name: The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+    :param _builtins.str ipam_pool_allocation_name: The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
     :param _builtins.str ipam_pool_id: The ID of the IPAM Pool.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

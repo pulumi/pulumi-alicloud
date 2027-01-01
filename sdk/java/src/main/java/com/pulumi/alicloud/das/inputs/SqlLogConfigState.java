@@ -18,14 +18,14 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
     public static final SqlLogConfigState Empty = new SqlLogConfigState();
 
     /**
-     * The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      * 
      */
     @Import(name="coldRetention")
     private @Nullable Output<Integer> coldRetention;
 
     /**
-     * @return The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * @return (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      * 
      */
     public Optional<Output<Integer>> coldRetention() {
@@ -78,14 +78,14 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configuration of log filters.
+     * (String) The configuration of log filters.
      * 
      */
     @Import(name="logFilter")
     private @Nullable Output<String> logFilter;
 
     /**
-     * @return The configuration of log filters.
+     * @return (String) The configuration of log filters.
      * 
      */
     public Optional<Output<String>> logFilter() {
@@ -123,14 +123,14 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The visible start time of SQL audit logs.
+     * (Int) The visible start time of SQL audit logs.
      * 
      */
     @Import(name="sqlLogVisibleTime")
     private @Nullable Output<Integer> sqlLogVisibleTime;
 
     /**
-     * @return The visible start time of SQL audit logs.
+     * @return (Int) The visible start time of SQL audit logs.
      * 
      */
     public Optional<Output<Integer>> sqlLogVisibleTime() {
@@ -138,14 +138,14 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The current version of SQL audit logs.
+     * (String) The current version of SQL audit logs.
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return The current version of SQL audit logs.
+     * @return (String) The current version of SQL audit logs.
      * 
      */
     public Optional<Output<String>> version() {
@@ -185,7 +185,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coldRetention The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+         * @param coldRetention (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coldRetention The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+         * @param coldRetention (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logFilter The configuration of log filters.
+         * @param logFilter (String) The configuration of log filters.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logFilter The configuration of log filters.
+         * @param logFilter (String) The configuration of log filters.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlLogVisibleTime The visible start time of SQL audit logs.
+         * @param sqlLogVisibleTime (Int) The visible start time of SQL audit logs.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlLogVisibleTime The visible start time of SQL audit logs.
+         * @param sqlLogVisibleTime (Int) The visible start time of SQL audit logs.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version The current version of SQL audit logs.
+         * @param version (String) The current version of SQL audit logs.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class SqlLogConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version The current version of SQL audit logs.
+         * @param version (String) The current version of SQL audit logs.
          * 
          * @return builder
          * 

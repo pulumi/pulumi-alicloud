@@ -117,13 +117,13 @@ class _ErState:
         """
         Input properties used for looking up and filtering Er resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] er_name: Lingjun HUB name
         :param pulumi.Input[_builtins.str] master_zone_id: Primary zone
-        :param pulumi.Input[_builtins.str] region_id: region information
+        :param pulumi.Input[_builtins.str] region_id: (String) region information
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group instance.
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: (String) Status
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Label List
         """
         if create_time is not None:
@@ -147,7 +147,7 @@ class _ErState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -195,7 +195,7 @@ class _ErState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        region information
+        (String) region information
         """
         return pulumi.get(self, "region_id")
 
@@ -219,7 +219,7 @@ class _ErState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status
+        (String) Status
         """
         return pulumi.get(self, "status")
 
@@ -406,13 +406,13 @@ class Er(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] er_name: Lingjun HUB name
         :param pulumi.Input[_builtins.str] master_zone_id: Primary zone
-        :param pulumi.Input[_builtins.str] region_id: region information
+        :param pulumi.Input[_builtins.str] region_id: (String) region information
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group instance.
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: (String) Status
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Label List
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -455,7 +455,7 @@ class Er(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -487,7 +487,7 @@ class Er(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        region information
+        (String) region information
         """
         return pulumi.get(self, "region_id")
 
@@ -503,7 +503,7 @@ class Er(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status
+        (String) Status
         """
         return pulumi.get(self, "status")
 

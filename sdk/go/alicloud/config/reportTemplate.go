@@ -80,7 +80,7 @@ import (
 type ReportTemplate struct {
 	pulumi.CustomResourceState
 
-	// Report Format
+	// Report Format. Valid values: `excel`.
 	ReportFileFormats pulumi.StringPtrOutput `pulumi:"reportFileFormats"`
 	// Report Aggregation Granularity
 	ReportGranularity pulumi.StringPtrOutput `pulumi:"reportGranularity"`
@@ -95,12 +95,14 @@ type ReportTemplate struct {
 	// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 	//
 	// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-	// - Execute at 0 o'clock every day: 0 0 0 * *?
+	//
+	// - Execute at 0 o'clock every day: 0 0 0 **?
 	// - Every Monday at 15: 30: 0 30 15? * MON
 	// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 	//
 	// Among them:
 	// -"*" Indicates any value
+	//
 	// - What-? Used for day and week fields, indicating that no specific value is specified
 	// - MON means Monday
 	//
@@ -143,7 +145,7 @@ func GetReportTemplate(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReportTemplate resources.
 type reportTemplateState struct {
-	// Report Format
+	// Report Format. Valid values: `excel`.
 	ReportFileFormats *string `pulumi:"reportFileFormats"`
 	// Report Aggregation Granularity
 	ReportGranularity *string `pulumi:"reportGranularity"`
@@ -158,12 +160,14 @@ type reportTemplateState struct {
 	// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 	//
 	// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-	// - Execute at 0 o'clock every day: 0 0 0 * *?
+	//
+	// - Execute at 0 o'clock every day: 0 0 0 **?
 	// - Every Monday at 15: 30: 0 30 15? * MON
 	// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 	//
 	// Among them:
 	// -"*" Indicates any value
+	//
 	// - What-? Used for day and week fields, indicating that no specific value is specified
 	// - MON means Monday
 	//
@@ -174,7 +178,7 @@ type reportTemplateState struct {
 }
 
 type ReportTemplateState struct {
-	// Report Format
+	// Report Format. Valid values: `excel`.
 	ReportFileFormats pulumi.StringPtrInput
 	// Report Aggregation Granularity
 	ReportGranularity pulumi.StringPtrInput
@@ -189,12 +193,14 @@ type ReportTemplateState struct {
 	// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 	//
 	// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-	// - Execute at 0 o'clock every day: 0 0 0 * *?
+	//
+	// - Execute at 0 o'clock every day: 0 0 0 **?
 	// - Every Monday at 15: 30: 0 30 15? * MON
 	// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 	//
 	// Among them:
 	// -"*" Indicates any value
+	//
 	// - What-? Used for day and week fields, indicating that no specific value is specified
 	// - MON means Monday
 	//
@@ -215,7 +221,7 @@ func ReportTemplateExists(ctx *pulumi.Context,
 }
 
 type reportTemplateArgs struct {
-	// Report Format
+	// Report Format. Valid values: `excel`.
 	ReportFileFormats *string `pulumi:"reportFileFormats"`
 	// Report Aggregation Granularity
 	ReportGranularity *string `pulumi:"reportGranularity"`
@@ -230,12 +236,14 @@ type reportTemplateArgs struct {
 	// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 	//
 	// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-	// - Execute at 0 o'clock every day: 0 0 0 * *?
+	//
+	// - Execute at 0 o'clock every day: 0 0 0 **?
 	// - Every Monday at 15: 30: 0 30 15? * MON
 	// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 	//
 	// Among them:
 	// -"*" Indicates any value
+	//
 	// - What-? Used for day and week fields, indicating that no specific value is specified
 	// - MON means Monday
 	//
@@ -247,7 +255,7 @@ type reportTemplateArgs struct {
 
 // The set of arguments for constructing a ReportTemplate resource.
 type ReportTemplateArgs struct {
-	// Report Format
+	// Report Format. Valid values: `excel`.
 	ReportFileFormats pulumi.StringPtrInput
 	// Report Aggregation Granularity
 	ReportGranularity pulumi.StringPtrInput
@@ -262,12 +270,14 @@ type ReportTemplateArgs struct {
 	// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 	//
 	// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-	// - Execute at 0 o'clock every day: 0 0 0 * *?
+	//
+	// - Execute at 0 o'clock every day: 0 0 0 **?
 	// - Every Monday at 15: 30: 0 30 15? * MON
 	// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 	//
 	// Among them:
 	// -"*" Indicates any value
+	//
 	// - What-? Used for day and week fields, indicating that no specific value is specified
 	// - MON means Monday
 	//
@@ -364,7 +374,7 @@ func (o ReportTemplateOutput) ToReportTemplateOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Report Format
+// Report Format. Valid values: `excel`.
 func (o ReportTemplateOutput) ReportFileFormats() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReportTemplate) pulumi.StringPtrOutput { return v.ReportFileFormats }).(pulumi.StringPtrOutput)
 }
@@ -397,12 +407,14 @@ func (o ReportTemplateOutput) ReportTemplateName() pulumi.StringOutput {
 // Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 //
 // The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-// - Execute at 0 o'clock every day: 0 0 0 * *?
+//
+// - Execute at 0 o'clock every day: 0 0 0 **?
 // - Every Monday at 15: 30: 0 30 15? * MON
 // - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 //
 // Among them:
 // -"*" Indicates any value
+//
 // - What-? Used for day and week fields, indicating that no specific value is specified
 // - MON means Monday
 //

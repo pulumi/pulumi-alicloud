@@ -258,7 +258,7 @@ type OssStockTask struct {
 	AutoFreezeType pulumi.StringPtrOutput `pulumi:"autoFreezeType"`
 	// Business scenarios used by the oss stock scan task
 	BizType pulumi.StringPtrOutput `pulumi:"bizType"`
-	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
 	Buckets pulumi.StringPtrOutput `pulumi:"buckets"`
 	// The ID of the primary key of the notification message bound to the oss stock scan task.
 	CallbackId pulumi.IntPtrOutput `pulumi:"callbackId"`
@@ -365,7 +365,7 @@ type ossStockTaskState struct {
 	AutoFreezeType *string `pulumi:"autoFreezeType"`
 	// Business scenarios used by the oss stock scan task
 	BizType *string `pulumi:"bizType"`
-	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
 	Buckets *string `pulumi:"buckets"`
 	// The ID of the primary key of the notification message bound to the oss stock scan task.
 	CallbackId *int `pulumi:"callbackId"`
@@ -443,7 +443,7 @@ type OssStockTaskState struct {
 	AutoFreezeType pulumi.StringPtrInput
 	// Business scenarios used by the oss stock scan task
 	BizType pulumi.StringPtrInput
-	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
 	Buckets pulumi.StringPtrInput
 	// The ID of the primary key of the notification message bound to the oss stock scan task.
 	CallbackId pulumi.IntPtrInput
@@ -531,7 +531,7 @@ type ossStockTaskArgs struct {
 	AutoFreezeType *string `pulumi:"autoFreezeType"`
 	// Business scenarios used by the oss stock scan task
 	BizType *string `pulumi:"bizType"`
-	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
 	Buckets *string `pulumi:"buckets"`
 	// The ID of the primary key of the notification message bound to the oss stock scan task.
 	CallbackId *int `pulumi:"callbackId"`
@@ -610,7 +610,7 @@ type OssStockTaskArgs struct {
 	AutoFreezeType pulumi.StringPtrInput
 	// Business scenarios used by the oss stock scan task
 	BizType pulumi.StringPtrInput
-	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+	// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
 	Buckets pulumi.StringPtrInput
 	// The ID of the primary key of the notification message bound to the oss stock scan task.
 	CallbackId pulumi.IntPtrInput
@@ -798,7 +798,7 @@ func (o OssStockTaskOutput) BizType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssStockTask) pulumi.StringPtrOutput { return v.BizType }).(pulumi.StringPtrOutput)
 }
 
-// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+// The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
 func (o OssStockTaskOutput) Buckets() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssStockTask) pulumi.StringPtrOutput { return v.Buckets }).(pulumi.StringPtrOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ebs
         /// <summary>
         /// This data source provides Ebs Disk Replica Pair available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Ebs
         /// <summary>
         /// This data source provides Ebs Disk Replica Pair available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Ebs
         /// <summary>
         /// This data source provides Ebs Disk Replica Pair available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -197,12 +197,12 @@ namespace Pulumi.AliCloud.Ebs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Disk Replica Pair IDs.
+        /// (List) A list of Disk Replica Pair IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Disk Replica Pair Entries. Each element contains the following attributes:
+        /// A list of Disk Replica Pair Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDiskReplicaPairsPairResult> Pairs;
         public readonly string? ReplicaGroupId;

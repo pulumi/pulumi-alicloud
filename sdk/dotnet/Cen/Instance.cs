@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> CenInstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the CEN instance was created.
+        /// (String) The time when the CEN instance was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -71,14 +71,14 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.246.0. New field `CenInstanceName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        /// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         /// </summary>
         [Output("protectionLevel")]
         public Output<string> ProtectionLevel { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+        /// (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -162,14 +162,14 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.246.0. New field `CenInstanceName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        /// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         /// </summary>
         [Input("protectionLevel")]
         public Input<string>? ProtectionLevel { get; set; }
@@ -209,7 +209,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenInstanceName { get; set; }
 
         /// <summary>
-        /// The time when the CEN instance was created.
+        /// (String) The time when the CEN instance was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -221,14 +221,14 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.246.0. New field `CenInstanceName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        /// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         /// </summary>
         [Input("protectionLevel")]
         public Input<string>? ProtectionLevel { get; set; }
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+        /// (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -15,14 +15,14 @@ public final class ApiSystemParameterArgs extends com.pulumi.resources.ResourceA
     public static final ApiSystemParameterArgs Empty = new ApiSystemParameterArgs();
 
     /**
-     * System parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * System parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     @Import(name="in", required=true)
     private Output<String> in;
 
     /**
-     * @return System parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * @return System parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     public Output<String> in() {
@@ -86,7 +86,7 @@ public final class ApiSystemParameterArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param in System parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+         * @param in System parameter location; values: `HEAD` and `QUERY`.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class ApiSystemParameterArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param in System parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+         * @param in System parameter location; values: `HEAD` and `QUERY`.
          * 
          * @return builder
          * 

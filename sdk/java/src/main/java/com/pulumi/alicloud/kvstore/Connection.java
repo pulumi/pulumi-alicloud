@@ -119,14 +119,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:kvstore/connection:Connection")
 public class Connection extends com.pulumi.resources.CustomResource {
     /**
-     * The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * @return (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      * 
      */
     public Output<String> connectionString() {

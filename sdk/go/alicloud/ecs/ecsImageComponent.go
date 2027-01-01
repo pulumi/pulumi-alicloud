@@ -73,39 +73,39 @@ import (
 type EcsImageComponent struct {
 	pulumi.CustomResourceState
 
-	// The component type. Supports mirrored build components and test components.
+	// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 	//
 	// Value range:
 	// - Build
 	// - Test
 	//
-	// Default value: Build.
+	// Default value: `Build`.
 	//
 	// > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
 	ComponentType pulumi.StringOutput `pulumi:"componentType"`
 	// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 	//
-	// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+	// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
 	ComponentVersion pulumi.StringOutput `pulumi:"componentVersion"`
 	// Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
 	Content pulumi.StringOutput `pulumi:"content"`
-	// Component creation time.
+	// (String) Component creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 	//
-	// > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+	// > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
 	ImageComponentName pulumi.StringOutput `pulumi:"imageComponentName"`
 	// The ID of the enterprise resource group to which the created image component belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The operating system supported by the component.
+	// The operating system supported by the component. Valid values: `Linux`, `Windows`.
 	//
 	// Value range:
 	// - Linux
 	// - Windows
 	//
-	// Default value: Linux.
+	// Default value: `Linux`.
 	SystemType pulumi.StringOutput `pulumi:"systemType"`
 	// List of label key-value pairs.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -144,78 +144,78 @@ func GetEcsImageComponent(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EcsImageComponent resources.
 type ecsImageComponentState struct {
-	// The component type. Supports mirrored build components and test components.
+	// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 	//
 	// Value range:
 	// - Build
 	// - Test
 	//
-	// Default value: Build.
+	// Default value: `Build`.
 	//
 	// > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
 	ComponentType *string `pulumi:"componentType"`
 	// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 	//
-	// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+	// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
 	ComponentVersion *string `pulumi:"componentVersion"`
 	// Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
 	Content *string `pulumi:"content"`
-	// Component creation time.
+	// (String) Component creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
 	Description *string `pulumi:"description"`
 	// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 	//
-	// > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+	// > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
 	ImageComponentName *string `pulumi:"imageComponentName"`
 	// The ID of the enterprise resource group to which the created image component belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The operating system supported by the component.
+	// The operating system supported by the component. Valid values: `Linux`, `Windows`.
 	//
 	// Value range:
 	// - Linux
 	// - Windows
 	//
-	// Default value: Linux.
+	// Default value: `Linux`.
 	SystemType *string `pulumi:"systemType"`
 	// List of label key-value pairs.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type EcsImageComponentState struct {
-	// The component type. Supports mirrored build components and test components.
+	// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 	//
 	// Value range:
 	// - Build
 	// - Test
 	//
-	// Default value: Build.
+	// Default value: `Build`.
 	//
 	// > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
 	ComponentType pulumi.StringPtrInput
 	// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 	//
-	// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+	// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
 	ComponentVersion pulumi.StringPtrInput
 	// Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
 	Content pulumi.StringPtrInput
-	// Component creation time.
+	// (String) Component creation time.
 	CreateTime pulumi.StringPtrInput
 	// Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
 	Description pulumi.StringPtrInput
 	// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 	//
-	// > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+	// > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
 	ImageComponentName pulumi.StringPtrInput
 	// The ID of the enterprise resource group to which the created image component belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The operating system supported by the component.
+	// The operating system supported by the component. Valid values: `Linux`, `Windows`.
 	//
 	// Value range:
 	// - Linux
 	// - Windows
 	//
-	// Default value: Linux.
+	// Default value: `Linux`.
 	SystemType pulumi.StringPtrInput
 	// List of label key-value pairs.
 	Tags pulumi.StringMapInput
@@ -232,19 +232,19 @@ func EcsImageComponentExists(ctx *pulumi.Context,
 }
 
 type ecsImageComponentArgs struct {
-	// The component type. Supports mirrored build components and test components.
+	// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 	//
 	// Value range:
 	// - Build
 	// - Test
 	//
-	// Default value: Build.
+	// Default value: `Build`.
 	//
 	// > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
 	ComponentType *string `pulumi:"componentType"`
 	// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 	//
-	// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+	// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
 	ComponentVersion *string `pulumi:"componentVersion"`
 	// Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
 	Content string `pulumi:"content"`
@@ -252,17 +252,17 @@ type ecsImageComponentArgs struct {
 	Description *string `pulumi:"description"`
 	// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 	//
-	// > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+	// > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
 	ImageComponentName *string `pulumi:"imageComponentName"`
 	// The ID of the enterprise resource group to which the created image component belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The operating system supported by the component.
+	// The operating system supported by the component. Valid values: `Linux`, `Windows`.
 	//
 	// Value range:
 	// - Linux
 	// - Windows
 	//
-	// Default value: Linux.
+	// Default value: `Linux`.
 	SystemType *string `pulumi:"systemType"`
 	// List of label key-value pairs.
 	Tags map[string]string `pulumi:"tags"`
@@ -270,19 +270,19 @@ type ecsImageComponentArgs struct {
 
 // The set of arguments for constructing a EcsImageComponent resource.
 type EcsImageComponentArgs struct {
-	// The component type. Supports mirrored build components and test components.
+	// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 	//
 	// Value range:
 	// - Build
 	// - Test
 	//
-	// Default value: Build.
+	// Default value: `Build`.
 	//
 	// > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
 	ComponentType pulumi.StringPtrInput
 	// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 	//
-	// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+	// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
 	ComponentVersion pulumi.StringPtrInput
 	// Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
 	Content pulumi.StringInput
@@ -290,17 +290,17 @@ type EcsImageComponentArgs struct {
 	Description pulumi.StringPtrInput
 	// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 	//
-	// > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+	// > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
 	ImageComponentName pulumi.StringPtrInput
 	// The ID of the enterprise resource group to which the created image component belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The operating system supported by the component.
+	// The operating system supported by the component. Valid values: `Linux`, `Windows`.
 	//
 	// Value range:
 	// - Linux
 	// - Windows
 	//
-	// Default value: Linux.
+	// Default value: `Linux`.
 	SystemType pulumi.StringPtrInput
 	// List of label key-value pairs.
 	Tags pulumi.StringMapInput
@@ -393,13 +393,13 @@ func (o EcsImageComponentOutput) ToEcsImageComponentOutputWithContext(ctx contex
 	return o
 }
 
-// The component type. Supports mirrored build components and test components.
+// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 //
 // Value range:
 // - Build
 // - Test
 //
-// Default value: Build.
+// Default value: `Build`.
 //
 // > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
 func (o EcsImageComponentOutput) ComponentType() pulumi.StringOutput {
@@ -408,7 +408,7 @@ func (o EcsImageComponentOutput) ComponentType() pulumi.StringOutput {
 
 // The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 //
-// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
 func (o EcsImageComponentOutput) ComponentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsImageComponent) pulumi.StringOutput { return v.ComponentVersion }).(pulumi.StringOutput)
 }
@@ -418,7 +418,7 @@ func (o EcsImageComponentOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsImageComponent) pulumi.StringOutput { return v.Content }).(pulumi.StringOutput)
 }
 
-// Component creation time.
+// (String) Component creation time.
 func (o EcsImageComponentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsImageComponent) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -430,7 +430,7 @@ func (o EcsImageComponentOutput) Description() pulumi.StringPtrOutput {
 
 // The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 //
-// > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+// > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
 func (o EcsImageComponentOutput) ImageComponentName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsImageComponent) pulumi.StringOutput { return v.ImageComponentName }).(pulumi.StringOutput)
 }
@@ -440,13 +440,13 @@ func (o EcsImageComponentOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsImageComponent) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The operating system supported by the component.
+// The operating system supported by the component. Valid values: `Linux`, `Windows`.
 //
 // Value range:
 // - Linux
 // - Windows
 //
-// Default value: Linux.
+// Default value: `Linux`.
 func (o EcsImageComponentOutput) SystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsImageComponent) pulumi.StringOutput { return v.SystemType }).(pulumi.StringOutput)
 }

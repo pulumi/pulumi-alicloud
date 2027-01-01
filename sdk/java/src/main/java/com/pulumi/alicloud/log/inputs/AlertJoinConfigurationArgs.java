@@ -30,14 +30,14 @@ public final class AlertJoinConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+     * Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+     * @return Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
      * 
      */
     public Output<String> type() {
@@ -91,7 +91,7 @@ public final class AlertJoinConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+         * @param type Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class AlertJoinConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+         * @param type Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
          * 
          * @return builder
          * 

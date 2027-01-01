@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
  *
- * > **NOTE:** Available in v1.97.0+
+ * > **NOTE:** Available since v1.97.0+
  *
  * ## Example Usage
  *
@@ -35,9 +35,11 @@ export function getService(args?: GetServiceArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetServiceArgs {
     /**
-     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      *
      * > **NOTE:** Setting `enable = "On"` to open the NAS service that means you have read and agreed the [NAS Terms of Service](https://www.alibabacloud.com/help/en/scu/latest/overview-of-scu). The service can not closed once it is opened.
+     *
+     * > **NOTE:** With legacy signing, `OpenNASService` uses the public activation endpoint even if a regional NAS endpoint is configured. When NAS uses V4 signing, set `endpoints.nas` to your EO activation endpoint.
      */
     enable?: string;
 }
@@ -52,7 +54,7 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -61,7 +63,7 @@ export interface GetServiceResult {
  *
  * For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
  *
- * > **NOTE:** Available in v1.97.0+
+ * > **NOTE:** Available since v1.97.0+
  *
  * ## Example Usage
  *
@@ -87,9 +89,11 @@ export function getServiceOutput(args?: GetServiceOutputArgs, opts?: pulumi.Invo
  */
 export interface GetServiceOutputArgs {
     /**
-     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      *
      * > **NOTE:** Setting `enable = "On"` to open the NAS service that means you have read and agreed the [NAS Terms of Service](https://www.alibabacloud.com/help/en/scu/latest/overview-of-scu). The service can not closed once it is opened.
+     *
+     * > **NOTE:** With legacy signing, `OpenNASService` uses the public activation endpoint even if a regional NAS endpoint is configured. When NAS uses V4 signing, set `endpoints.nas` to your EO activation endpoint.
      */
     enable?: pulumi.Input<string | undefined>;
 }

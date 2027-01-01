@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Internet endpoint.
+        /// (String) The status of the Internet endpoint.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The status of the Internet endpoint.
+        /// (String) The status of the Internet endpoint.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -124,28 +124,28 @@ public class CacheReserveInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.crRegion);
     }
     /**
-     * Instance purchase time.
+     * (String) Instance purchase time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Instance purchase time.
+     * @return (String) Instance purchase time.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Specifies whether to enable auto payment.
+     * Specifies whether to enable auto payment. Valid values: `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Specifies whether to enable auto payment.
+     * @return Specifies whether to enable auto payment. Valid values: `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -180,14 +180,14 @@ public class CacheReserveInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.quotaGb);
     }
     /**
-     * The status of the cache reserve instance. , it is unavailable.
+     * (String) The status of the cache reserve instance. , it is unavailable.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the cache reserve instance. , it is unavailable.
+     * @return (String) The status of the cache reserve instance. , it is unavailable.
      * 
      */
     public Output<String> status() {

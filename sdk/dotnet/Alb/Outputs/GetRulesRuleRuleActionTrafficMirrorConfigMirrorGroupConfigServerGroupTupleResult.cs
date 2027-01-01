@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigServerGroupTupleResult
     {
         /// <summary>
-        /// The ID of the destination server group to which requests are forwarded.
+        /// (String) The ID of the destination server group to which requests are forwarded.
         /// </summary>
         public readonly string ServerGroupId;
 

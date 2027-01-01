@@ -78,7 +78,7 @@ class GetServiceTopicsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Topic names.
+        (List) A list of Topic names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetServiceTopicsResult:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> Optional[_builtins.str]:
         """
-        The name of the topic.
+        (String) The name of the topic.
         """
         return pulumi.get(self, "topic_name")
 
@@ -109,7 +109,7 @@ class GetServiceTopicsResult:
     @pulumi.getter
     def topics(self) -> Sequence['outputs.GetServiceTopicsTopicResult']:
         """
-        A list of Topics. Each element contains the following attributes:
+        A list of Topics.
         """
         return pulumi.get(self, "topics")
 
@@ -141,7 +141,7 @@ def get_service_topics(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 
@@ -191,7 +191,7 @@ def get_service_topics_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
     """
     This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 

@@ -94,14 +94,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * @return Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
@@ -269,7 +269,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 

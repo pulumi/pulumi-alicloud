@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Transit Router peer attachments available to the user.
  *
- * > **NOTE:** Available in 1.128.0+
+ * > **NOTE:** Available since v1.128.0+
  *
  * ## Example Usage
  *
@@ -74,6 +74,9 @@ export interface GetTransitRouterPeerAttachmentsArgs {
  * A collection of values returned by getTransitRouterPeerAttachments.
  */
 export interface GetTransitRouterPeerAttachmentsResult {
+    /**
+     * A list of CEN Transit Router peer Attachments.
+     */
     readonly attachments: outputs.cen.GetTransitRouterPeerAttachmentsAttachment[];
     readonly cenId: string;
     /**
@@ -81,32 +84,32 @@ export interface GetTransitRouterPeerAttachmentsResult {
      */
     readonly id: string;
     /**
-     * A list of CEN Transit Router peer attachments IDs.
+     * (List) A list of CEN Transit Router peer attachments IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of CEN Transit Router peer attachments names.
+     * (List) A list of CEN Transit Router peer attachments names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the transit router attachment.
+     * (String) The status of the transit router attachment.
      */
     readonly status?: string;
     /**
-     * ID of the transit router attachment.
+     * (String) ID of the transit router attachment.
      */
     readonly transitRouterAttachmentId?: string;
     /**
-     * ID of the transit router.
+     * (String) ID of the transit router.
      */
     readonly transitRouterId?: string;
 }
 /**
  * This data source provides CEN Transit Router peer attachments available to the user.
  *
- * > **NOTE:** Available in 1.128.0+
+ * > **NOTE:** Available since v1.128.0+
  *
  * ## Example Usage
  *

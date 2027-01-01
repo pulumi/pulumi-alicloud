@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The acceleration port.
+        /// (Int) The acceleration port.
         /// </summary>
         public readonly int AcceleratorPort;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointGroupId;
         /// <summary>
-        /// The ID of the region in which the endpoint group resides.
+        /// (String) The ID of the region in which the endpoint group resides.
         /// </summary>
         public readonly string EndpointGroupRegion;
         /// <summary>
-        /// The ID of the endpoint.
+        /// (String) The ID of the endpoint.
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// The protocol of the backend service.
+        /// (List) The protocol of the backend service.
         /// </summary>
         public readonly ImmutableArray<string> Protocols;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the endpoint (vSwitch).
+        /// (String) The ID of the endpoint (vSwitch).
         /// </summary>
         public readonly string Vswitch;
 

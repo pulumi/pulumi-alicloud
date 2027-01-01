@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Outputs
     public sealed class GetMscSubWebhooksWebhookResult
     {
         /// <summary>
-        /// The ID of the Webhook.
+        /// (String) The ID of the Webhook.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The serverUrl of the Subscription.
+        /// (String) The serverUrl of the Subscription.
         /// </summary>
         public readonly string ServerUrl;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string WebhookId;
         /// <summary>
-        /// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        /// (String) The name of the Webhook.
         /// </summary>
         public readonly string WebhookName;
 

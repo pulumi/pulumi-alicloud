@@ -69,7 +69,7 @@ class GetRecordsResult:
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Name of the domain the record belongs to.
+        (String) Name of the domain the record belongs to.
         """
         return pulumi.get(self, "domain_name")
 
@@ -90,7 +90,7 @@ class GetRecordsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of record IDs.
+        (List) A list of record IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -103,7 +103,7 @@ class GetRecordsResult:
     @pulumi.getter
     def line(self) -> Optional[_builtins.str]:
         """
-        ISP line of the record.
+        (String) ISP line of the record.
         """
         return pulumi.get(self, "line")
 
@@ -116,7 +116,7 @@ class GetRecordsResult:
     @pulumi.getter
     def records(self) -> Sequence['outputs.GetRecordsRecordResult']:
         """
-        A list of records. Each element contains the following attributes:
+        A list of records.
         """
         return pulumi.get(self, "records")
 
@@ -124,7 +124,7 @@ class GetRecordsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the record.
+        (String) Status of the record.
         """
         return pulumi.get(self, "status")
 
@@ -132,7 +132,7 @@ class GetRecordsResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Type of the record.
+        (String) Type of the record.
         """
         return pulumi.get(self, "type")
 
@@ -140,7 +140,7 @@ class GetRecordsResult:
     @pulumi.getter
     def urls(self) -> Sequence[_builtins.str]:
         """
-        A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
+        (List) A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
         """
         return pulumi.get(self, "urls")
 
@@ -206,8 +206,8 @@ def get_records(domain_name: Optional[_builtins.str] = None,
     :param _builtins.bool is_locked: Whether the record is locked or not.
     :param _builtins.str line: ISP line. Valid items are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Record status. Valid items are `ENABLE` and `DISABLE`.
-    :param _builtins.str type: Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+    :param _builtins.str status: Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
+    :param _builtins.str type: Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
     :param _builtins.str value_regex: Host record value regex.
     """
     __args__ = dict()
@@ -272,8 +272,8 @@ def get_records_output(domain_name: pulumi.Input[Optional[_builtins.str]] = None
     :param _builtins.bool is_locked: Whether the record is locked or not.
     :param _builtins.str line: ISP line. Valid items are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Record status. Valid items are `ENABLE` and `DISABLE`.
-    :param _builtins.str type: Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+    :param _builtins.str status: Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
+    :param _builtins.str type: Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
     :param _builtins.str value_regex: Host record value regex.
     """
     __args__ = dict()

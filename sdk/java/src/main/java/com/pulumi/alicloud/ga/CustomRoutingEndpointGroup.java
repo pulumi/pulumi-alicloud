@@ -184,14 +184,14 @@ public class CustomRoutingEndpointGroup extends com.pulumi.resources.CustomResou
         return this.listenerId;
     }
     /**
-     * The status of the Custom Routing Endpoint Group.
+     * (String) The status of the Custom Routing Endpoint Group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint Group.
+     * @return (String) The status of the Custom Routing Endpoint Group.
      * 
      */
     public Output<String> status() {

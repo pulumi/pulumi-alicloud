@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetKeyPairsResult {
     /**
-     * @return Finger print of the key pair.
+     * @return (String) Finger print of the key pair.
      * 
      */
     private @Nullable String fingerPrint;
@@ -28,7 +28,7 @@ public final class GetKeyPairsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of key pairs. Each element contains the following attributes:
+     * @return (Deprecated) A list of key pairs.
      * 
      * @deprecated Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
      * 
@@ -37,26 +37,30 @@ public final class GetKeyPairsResult {
     private List<GetKeyPairsKeyPair> keyPairs;
     private @Nullable String nameRegex;
     /**
-     * @return A list of key pair names.
+     * @return (List) A list of key pair names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of key pairs.
+     * 
+     */
     private List<GetKeyPairsPair> pairs;
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return (Optional, Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * @return (Map) A map of tags assigned to the key pair.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetKeyPairsResult() {}
     /**
-     * @return Finger print of the key pair.
+     * @return (String) Finger print of the key pair.
      * 
      */
     public Optional<String> fingerPrint() {
@@ -73,7 +77,7 @@ public final class GetKeyPairsResult {
         return this.ids;
     }
     /**
-     * @return A list of key pairs. Each element contains the following attributes:
+     * @return (Deprecated) A list of key pairs.
      * 
      * @deprecated Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
      * 
@@ -86,7 +90,7 @@ public final class GetKeyPairsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of key pair names.
+     * @return (List) A list of key pair names.
      * 
      */
     public List<String> names() {
@@ -95,18 +99,22 @@ public final class GetKeyPairsResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of key pairs.
+     * 
+     */
     public List<GetKeyPairsPair> pairs() {
         return this.pairs;
     }
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return (Optional, Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * @return (Map) A map of tags assigned to the key pair.
      * 
      */
     public Map<String,String> tags() {

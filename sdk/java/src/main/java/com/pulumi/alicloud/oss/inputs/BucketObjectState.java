@@ -16,14 +16,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     public static final BucketObjectState Empty = new BucketObjectState();
 
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      * 
      */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
-     * @return The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * @return The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      * 
      */
     public Optional<Output<String>> acl() {
@@ -61,14 +61,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The literal content being uploaded to the bucket.
+     * The literal content being uploaded to the bucket. It conflicts with `source`.
      * 
      */
     @Import(name="content")
     private @Nullable Output<String> content;
 
     /**
-     * @return The literal content being uploaded to the bucket.
+     * @return The literal content being uploaded to the bucket. It conflicts with `source`.
      * 
      */
     public Optional<Output<String>> content() {
@@ -106,14 +106,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * the content length of request.
+     * (String) the content length of request.
      * 
      */
     @Import(name="contentLength")
     private @Nullable Output<String> contentLength;
 
     /**
-     * @return the content length of request.
+     * @return (String) the content length of request.
      * 
      */
     public Optional<Output<String>> contentLength() {
@@ -151,14 +151,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * the ETag generated for the object (an MD5 sum of the object content).
+     * (String) the ETag generated for the object (an MD5 sum of the object content).
      * 
      */
     @Import(name="etag")
     private @Nullable Output<String> etag;
 
     /**
-     * @return the ETag generated for the object (an MD5 sum of the object content).
+     * @return (String) the ETag generated for the object (an MD5 sum of the object content).
      * 
      */
     public Optional<Output<String>> etag() {
@@ -211,14 +211,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      * 
      */
     @Import(name="objectWormMode")
     private @Nullable Output<String> objectWormMode;
 
     /**
-     * @return The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * @return The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      * 
      */
     public Optional<Output<String>> objectWormMode() {
@@ -226,18 +226,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     * 
-     * &gt; **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      * 
      */
     @Import(name="objectWormRetainUntilDate")
     private @Nullable Output<String> objectWormRetainUntilDate;
 
     /**
-     * @return The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     * 
-     * &gt; **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * @return The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      * 
      */
     public Optional<Output<String>> objectWormRetainUntilDate() {
@@ -260,14 +256,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The path to the source file being uploaded to the bucket.
+     * The path to the source file being uploaded to the bucket. It conflicts with `content`.
      * 
      */
     @Import(name="source")
     private @Nullable Output<String> source;
 
     /**
-     * @return The path to the source file being uploaded to the bucket.
+     * @return The path to the source file being uploaded to the bucket. It conflicts with `content`.
      * 
      */
     public Optional<Output<String>> source() {
@@ -275,14 +271,14 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A unique version ID value for the object, if bucket versioning is enabled.
+     * (String) A unique version ID value for the object, if bucket versioning is enabled.
      * 
      */
     @Import(name="versionId")
     private @Nullable Output<String> versionId;
 
     /**
-     * @return A unique version ID value for the object, if bucket versioning is enabled.
+     * @return (String) A unique version ID value for the object, if bucket versioning is enabled.
      * 
      */
     public Optional<Output<String>> versionId() {
@@ -331,7 +327,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acl The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+         * @param acl The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
          * 
          * @return builder
          * 
@@ -342,7 +338,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acl The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+         * @param acl The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
          * 
          * @return builder
          * 
@@ -394,7 +390,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The literal content being uploaded to the bucket.
+         * @param content The literal content being uploaded to the bucket. It conflicts with `source`.
          * 
          * @return builder
          * 
@@ -405,7 +401,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The literal content being uploaded to the bucket.
+         * @param content The literal content being uploaded to the bucket. It conflicts with `source`.
          * 
          * @return builder
          * 
@@ -457,7 +453,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentLength the content length of request.
+         * @param contentLength (String) the content length of request.
          * 
          * @return builder
          * 
@@ -468,7 +464,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentLength the content length of request.
+         * @param contentLength (String) the content length of request.
          * 
          * @return builder
          * 
@@ -520,7 +516,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param etag the ETag generated for the object (an MD5 sum of the object content).
+         * @param etag (String) the ETag generated for the object (an MD5 sum of the object content).
          * 
          * @return builder
          * 
@@ -531,7 +527,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param etag the ETag generated for the object (an MD5 sum of the object content).
+         * @param etag (String) the ETag generated for the object (an MD5 sum of the object content).
          * 
          * @return builder
          * 
@@ -604,7 +600,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param objectWormMode The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+         * @param objectWormMode The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
          * 
          * @return builder
          * 
@@ -615,7 +611,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param objectWormMode The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+         * @param objectWormMode The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
          * 
          * @return builder
          * 
@@ -625,9 +621,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param objectWormRetainUntilDate The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-         * 
-         * &gt; **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+         * @param objectWormRetainUntilDate The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
          * 
          * @return builder
          * 
@@ -638,9 +632,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param objectWormRetainUntilDate The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-         * 
-         * &gt; **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+         * @param objectWormRetainUntilDate The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
          * 
          * @return builder
          * 
@@ -671,7 +663,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param source The path to the source file being uploaded to the bucket.
+         * @param source The path to the source file being uploaded to the bucket. It conflicts with `content`.
          * 
          * @return builder
          * 
@@ -682,7 +674,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param source The path to the source file being uploaded to the bucket.
+         * @param source The path to the source file being uploaded to the bucket. It conflicts with `content`.
          * 
          * @return builder
          * 
@@ -692,7 +684,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param versionId A unique version ID value for the object, if bucket versioning is enabled.
+         * @param versionId (String) A unique version ID value for the object, if bucket versioning is enabled.
          * 
          * @return builder
          * 
@@ -703,7 +695,7 @@ public final class BucketObjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param versionId A unique version ID value for the object, if bucket versioning is enabled.
+         * @param versionId (String) A unique version ID value for the object, if bucket versioning is enabled.
          * 
          * @return builder
          * 

@@ -101,7 +101,7 @@ export class CustomDisk extends pulumi.CustomResource {
      */
     declare public readonly burstingEnabled: pulumi.Output<boolean>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -109,7 +109,7 @@ export class CustomDisk extends pulumi.CustomResource {
      */
     declare public readonly deleteWithInstance: pulumi.Output<boolean>;
     /**
-     * The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+     * The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
      *
      * > **NOTE:** From version 1.281.0, `description` can be modified.
      */
@@ -163,7 +163,7 @@ export class CustomDisk extends pulumi.CustomResource {
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
-     * The region ID. You can view the region ID through the DescribeRegions interface.
+     * (String) The region ID. You can view the region ID through the DescribeRegions interface.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -175,14 +175,14 @@ export class CustomDisk extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<number>;
     /**
-     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-     * - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-     * - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
      * - Snapshots are not supported for creating elastic temporary disks.
      */
     declare public readonly snapshotId: pulumi.Output<string | undefined>;
     /**
-     * Disk status.
+     * (String) Disk status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -190,9 +190,7 @@ export class CustomDisk extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The method of expanding the disk. Value range:
-     * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-     * online: online expansion, which can be completed without restarting the instance.
+     * The method of expanding the disk. Supported values:
      */
     declare public readonly type: pulumi.Output<string | undefined>;
     /**
@@ -291,7 +289,7 @@ export interface CustomDiskState {
      */
     burstingEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -299,7 +297,7 @@ export interface CustomDiskState {
      */
     deleteWithInstance?: pulumi.Input<boolean | undefined>;
     /**
-     * The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+     * The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
      *
      * > **NOTE:** From version 1.281.0, `description` can be modified.
      */
@@ -353,7 +351,7 @@ export interface CustomDiskState {
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The region ID. You can view the region ID through the DescribeRegions interface.
+     * (String) The region ID. You can view the region ID through the DescribeRegions interface.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -365,14 +363,14 @@ export interface CustomDiskState {
      */
     size?: pulumi.Input<number | undefined>;
     /**
-     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-     * - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-     * - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
      * - Snapshots are not supported for creating elastic temporary disks.
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * Disk status.
+     * (String) Disk status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -380,9 +378,7 @@ export interface CustomDiskState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The method of expanding the disk. Value range:
-     * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-     * online: online expansion, which can be completed without restarting the instance.
+     * The method of expanding the disk. Supported values:
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -412,7 +408,7 @@ export interface CustomDiskArgs {
      */
     deleteWithInstance?: pulumi.Input<boolean | undefined>;
     /**
-     * The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+     * The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
      *
      * > **NOTE:** From version 1.281.0, `description` can be modified.
      */
@@ -474,9 +470,9 @@ export interface CustomDiskArgs {
      */
     size: pulumi.Input<number>;
     /**
-     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-     * - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-     * - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
      * - Snapshots are not supported for creating elastic temporary disks.
      */
     snapshotId?: pulumi.Input<string | undefined>;
@@ -485,9 +481,7 @@ export interface CustomDiskArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The method of expanding the disk. Value range:
-     * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-     * online: online expansion, which can be completed without restarting the instance.
+     * The method of expanding the disk. Supported values:
      */
     type?: pulumi.Input<string | undefined>;
     /**

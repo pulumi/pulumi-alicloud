@@ -81,7 +81,7 @@ export interface GetLogBackupsArgs {
  */
 export interface GetLogBackupsResult {
     /**
-     * The ID of the Master node of the instance.
+     * (String) The ID of the Master node of the instance.
      */
     readonly dbInstanceId: string;
     readonly endTime?: string;
@@ -90,11 +90,11 @@ export interface GetLogBackupsResult {
      */
     readonly id: string;
     /**
-     * A list of Logbackup IDs.
+     * (List) A list of Logbackup IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Logbackup Entries. Each element contains the following attributes:
+     * A list of Logbackup Entries.
      */
     readonly logbackups: outputs.gpdb.GetLogBackupsLogbackup[];
     readonly outputFile?: string;

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.142.0+.
+ * > **NOTE:** Available since v1.142.0+.
  *
  * ## Example Usage
  *
@@ -58,6 +58,9 @@ export interface GetIpv6AddressesArgs {
      * The ID of the instance that is assigned the IPv6 address.
      */
     associatedInstanceId?: string;
+    /**
+     * A list of Ipv6 Address IDs.
+     */
     ids?: string[];
     /**
      * File name where to save data source results (after running `pulumi preview`).
@@ -83,23 +86,41 @@ export interface GetIpv6AddressesArgs {
  * A collection of values returned by getIpv6Addresses.
  */
 export interface GetIpv6AddressesResult {
+    /**
+     * A list of Vpc Ipv6 Addresses.
+     */
     readonly addresses: outputs.vpc.GetIpv6AddressesAddress[];
+    /**
+     * (String) The ID of the instance that is assigned the IPv6 address.
+     */
     readonly associatedInstanceId?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (List) A list of Ipv6 Address names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
+     */
     readonly status?: string;
+    /**
+     * (String) The ID of the VPC to which the IPv6 address belongs.
+     */
     readonly vpcId?: string;
+    /**
+     * (String) The ID of the vSwitch to which the IPv6 address belongs.
+     */
     readonly vswitchId?: string;
 }
 /**
  * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.142.0+.
+ * > **NOTE:** Available since v1.142.0+.
  *
  * ## Example Usage
  *
@@ -148,6 +169,9 @@ export interface GetIpv6AddressesOutputArgs {
      * The ID of the instance that is assigned the IPv6 address.
      */
     associatedInstanceId?: pulumi.Input<string | undefined>;
+    /**
+     * A list of Ipv6 Address IDs.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).

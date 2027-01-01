@@ -63,7 +63,7 @@ export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOption
  */
 export interface GetInstancesArgs {
     /**
-     * The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+     * The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
      */
     brand?: string;
     /**
@@ -71,7 +71,7 @@ export interface GetInstancesArgs {
      */
     certificateStatus?: string;
     /**
-     * The type of the certificate. Valid values: DV, OV, and EV.
+     * The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
      */
     certificateType?: string;
     /**
@@ -83,7 +83,7 @@ export interface GetInstancesArgs {
      */
     ids?: string[];
     /**
-     * The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+     * The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
      */
     instanceType?: string;
     /**
@@ -109,12 +109,12 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The certificate brand.
+     * (String) The certificate brand.
      */
     readonly brand?: string;
     readonly certificateStatus?: string;
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The type of the certificate.
+     * (String) The type of the certificate.
      */
     readonly certificateType?: string;
     readonly enableDetails?: boolean;
@@ -123,25 +123,25 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of Instance IDs.
+     * (List) A list of Instance IDs.
      */
     readonly ids: string[];
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The instance type.
+     * (String) The instance type.
      */
     readonly instanceType?: string;
     /**
-     * A list of Instance Entries. Each element contains the following attributes:
+     * A list of Instance Entries.
      */
     readonly instances: outputs.sslcertificatesservice.GetInstancesInstance[];
     readonly keyword?: string;
     readonly outputFile?: string;
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The instance status.
+     * (String) The instance status.
      */
     readonly status?: string;
 }
@@ -202,7 +202,7 @@ export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.
  */
 export interface GetInstancesOutputArgs {
     /**
-     * The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+     * The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
      */
     brand?: pulumi.Input<string | undefined>;
     /**
@@ -210,7 +210,7 @@ export interface GetInstancesOutputArgs {
      */
     certificateStatus?: pulumi.Input<string | undefined>;
     /**
-     * The type of the certificate. Valid values: DV, OV, and EV.
+     * The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
      */
     certificateType?: pulumi.Input<string | undefined>;
     /**
@@ -222,7 +222,7 @@ export interface GetInstancesOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+     * The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**

@@ -16,14 +16,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     public static final StackInstancesStackInstanceArgs Empty = new StackInstancesStackInstanceArgs();
 
     /**
-     * The Alibaba Cloud account ID where the stack instance is deployed.
+     * (String) The Alibaba Cloud account ID where the stack instance is deployed.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return The Alibaba Cloud account ID where the stack instance is deployed.
+     * @return (String) The Alibaba Cloud account ID where the stack instance is deployed.
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -31,14 +31,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The timestamp when drift detection was last performed.
+     * (String) The timestamp when drift detection was last performed.
      * 
      */
     @Import(name="driftDetectionTime")
     private @Nullable Output<String> driftDetectionTime;
 
     /**
-     * @return The timestamp when drift detection was last performed.
+     * @return (String) The timestamp when drift detection was last performed.
      * 
      */
     public Optional<Output<String>> driftDetectionTime() {
@@ -46,14 +46,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The ID of the last operation performed on this stack instance.
+     * (String) The ID of the last operation performed on this stack instance.
      * 
      */
     @Import(name="lastOperationId")
     private @Nullable Output<String> lastOperationId;
 
     /**
-     * @return The ID of the last operation performed on this stack instance.
+     * @return (String) The ID of the last operation performed on this stack instance.
      * 
      */
     public Optional<Output<String>> lastOperationId() {
@@ -61,14 +61,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The Resource Directory folder ID (if applicable).
+     * (String) The Resource Directory folder ID (if applicable).
      * 
      */
     @Import(name="rdFolderId")
     private @Nullable Output<String> rdFolderId;
 
     /**
-     * @return The Resource Directory folder ID (if applicable).
+     * @return (String) The Resource Directory folder ID (if applicable).
      * 
      */
     public Optional<Output<String>> rdFolderId() {
@@ -76,14 +76,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The region ID where the stack instance is deployed.
+     * (String) The region ID where the stack instance is deployed.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID where the stack instance is deployed.
+     * @return (String) The region ID where the stack instance is deployed.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -91,14 +91,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+     * (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
      * 
      */
     @Import(name="stackDriftStatus")
     private @Nullable Output<String> stackDriftStatus;
 
     /**
-     * @return The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+     * @return (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
      * 
      */
     public Optional<Output<String>> stackDriftStatus() {
@@ -106,14 +106,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The ID of the stack group to which this instance belongs.
+     * (String) The ID of the stack group to which this instance belongs.
      * 
      */
     @Import(name="stackGroupId")
     private @Nullable Output<String> stackGroupId;
 
     /**
-     * @return The ID of the stack group to which this instance belongs.
+     * @return (String) The ID of the stack group to which this instance belongs.
      * 
      */
     public Optional<Output<String>> stackGroupId() {
@@ -121,14 +121,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     @Import(name="stackGroupName")
     private @Nullable Output<String> stackGroupName;
 
     /**
-     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public Optional<Output<String>> stackGroupName() {
@@ -136,14 +136,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The ID of the underlying stack.
+     * (String) The ID of the underlying stack.
      * 
      */
     @Import(name="stackId")
     private @Nullable Output<String> stackId;
 
     /**
-     * @return The ID of the underlying stack.
+     * @return (String) The ID of the underlying stack.
      * 
      */
     public Optional<Output<String>> stackId() {
@@ -151,14 +151,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+     * (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+     * @return (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
      * 
      */
     public Optional<Output<String>> status() {
@@ -166,14 +166,14 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
     }
 
     /**
-     * The reason for the current status of the stack instance.
+     * (String) The reason for the current status of the stack instance.
      * 
      */
     @Import(name="statusReason")
     private @Nullable Output<String> statusReason;
 
     /**
-     * @return The reason for the current status of the stack instance.
+     * @return (String) The reason for the current status of the stack instance.
      * 
      */
     public Optional<Output<String>> statusReason() {
@@ -215,7 +215,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param accountId The Alibaba Cloud account ID where the stack instance is deployed.
+         * @param accountId (String) The Alibaba Cloud account ID where the stack instance is deployed.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param accountId The Alibaba Cloud account ID where the stack instance is deployed.
+         * @param accountId (String) The Alibaba Cloud account ID where the stack instance is deployed.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param driftDetectionTime The timestamp when drift detection was last performed.
+         * @param driftDetectionTime (String) The timestamp when drift detection was last performed.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param driftDetectionTime The timestamp when drift detection was last performed.
+         * @param driftDetectionTime (String) The timestamp when drift detection was last performed.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param lastOperationId The ID of the last operation performed on this stack instance.
+         * @param lastOperationId (String) The ID of the last operation performed on this stack instance.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param lastOperationId The ID of the last operation performed on this stack instance.
+         * @param lastOperationId (String) The ID of the last operation performed on this stack instance.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param rdFolderId The Resource Directory folder ID (if applicable).
+         * @param rdFolderId (String) The Resource Directory folder ID (if applicable).
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param rdFolderId The Resource Directory folder ID (if applicable).
+         * @param rdFolderId (String) The Resource Directory folder ID (if applicable).
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId The region ID where the stack instance is deployed.
+         * @param regionId (String) The region ID where the stack instance is deployed.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId The region ID where the stack instance is deployed.
+         * @param regionId (String) The region ID where the stack instance is deployed.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackDriftStatus The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+         * @param stackDriftStatus (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackDriftStatus The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+         * @param stackDriftStatus (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackGroupId The ID of the stack group to which this instance belongs.
+         * @param stackGroupId (String) The ID of the stack group to which this instance belongs.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackGroupId The ID of the stack group to which this instance belongs.
+         * @param stackGroupId (String) The ID of the stack group to which this instance belongs.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackId The ID of the underlying stack.
+         * @param stackId (String) The ID of the underlying stack.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param stackId The ID of the underlying stack.
+         * @param stackId (String) The ID of the underlying stack.
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+         * @param status (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
          * 
          * @return builder
          * 
@@ -415,7 +415,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+         * @param status (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param statusReason The reason for the current status of the stack instance.
+         * @param statusReason (String) The reason for the current status of the stack instance.
          * 
          * @return builder
          * 
@@ -436,7 +436,7 @@ public final class StackInstancesStackInstanceArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param statusReason The reason for the current status of the stack instance.
+         * @param statusReason (String) The reason for the current status of the stack instance.
          * 
          * @return builder
          * 

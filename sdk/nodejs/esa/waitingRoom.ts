@@ -170,8 +170,6 @@ export class WaitingRoom extends pulumi.CustomResource {
     declare public readonly siteId: pulumi.Output<string>;
     /**
      * Waiting room enabled status. Value:
-     * - 'on': Enable waiting room
-     * - 'off': Disabled waiting room
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -179,7 +177,7 @@ export class WaitingRoom extends pulumi.CustomResource {
      */
     declare public readonly totalActiveUsers: pulumi.Output<string>;
     /**
-     * The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+     * (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      */
     declare public /*out*/ readonly waitingRoomId: pulumi.Output<string>;
     /**
@@ -339,8 +337,6 @@ export interface WaitingRoomState {
     siteId?: pulumi.Input<string | undefined>;
     /**
      * Waiting room enabled status. Value:
-     * - 'on': Enable waiting room
-     * - 'off': Disabled waiting room
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -348,7 +344,7 @@ export interface WaitingRoomState {
      */
     totalActiveUsers?: pulumi.Input<string | undefined>;
     /**
-     * The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+     * (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      */
     waitingRoomId?: pulumi.Input<string | undefined>;
     /**
@@ -419,8 +415,6 @@ export interface WaitingRoomArgs {
     siteId: pulumi.Input<string>;
     /**
      * Waiting room enabled status. Value:
-     * - 'on': Enable waiting room
-     * - 'off': Disabled waiting room
      */
     status: pulumi.Input<string>;
     /**

@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.SelectDB.Inputs
     public sealed class DbInstanceInstanceNetInfoArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The connection string of the instance.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         [Input("dbIp")]
         public Input<string>? DbIp { get; set; }
 
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The network type of the instance.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.SelectDB.Inputs
         }
 
         /// <summary>
-        /// The VPC ID.
+        /// (String) The VPC ID.
         /// </summary>
         [Input("vpcInstanceId")]
         public Input<string>? VpcInstanceId { get; set; }

@@ -84,7 +84,7 @@ class GetSitesResult:
     @pulumi.getter(name="accessType")
     def access_type(self) -> Optional[_builtins.str]:
         """
-        Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+        (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
         """
         return pulumi.get(self, "access_type")
 
@@ -92,7 +92,7 @@ class GetSitesResult:
     @pulumi.getter
     def coverage(self) -> Optional[_builtins.str]:
         """
-        Acceleration area
+        (String) Acceleration area
         """
         return pulumi.get(self, "coverage")
 
@@ -108,7 +108,7 @@ class GetSitesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Site IDs.
+        (List) A list of Site IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -121,7 +121,7 @@ class GetSitesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Sites.
+        (List) A list of name of Sites.
         """
         return pulumi.get(self, "names")
 
@@ -154,7 +154,7 @@ class GetSitesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -162,7 +162,7 @@ class GetSitesResult:
     @pulumi.getter(name="siteName")
     def site_name(self) -> Optional[_builtins.str]:
         """
-        Site Name
+        (String) Site Name
         """
         return pulumi.get(self, "site_name")
 
@@ -175,7 +175,7 @@ class GetSitesResult:
     @pulumi.getter
     def sites(self) -> Sequence['outputs.GetSitesSiteResult']:
         """
-        A list of Site Entries. Each element contains the following attributes:
+        A list of Site Entries.
         """
         return pulumi.get(self, "sites")
 
@@ -183,7 +183,7 @@ class GetSitesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -279,8 +279,8 @@ def get_sites(access_type: Optional[_builtins.str] = None,
     :param _builtins.str plan_subscribe_type: Package subscription type. Value:-**basicplan**: Basic version.-**standardplan**: Standard version.-**advancedplan**: Advanced version.-**enterpriseplan**: Enterprise Edition.
     :param _builtins.str resource_group_id: The ID of the resource group
     :param _builtins.str site_name: Site Name
-    :param _builtins.str site_search_type: The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str site_search_type: The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
+    :param _builtins.str status: The status of the site. Supported values:
     :param Mapping[str, _builtins.str] tags: Resource tags
     """
     __args__ = dict()
@@ -380,8 +380,8 @@ def get_sites_output(access_type: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.str plan_subscribe_type: Package subscription type. Value:-**basicplan**: Basic version.-**standardplan**: Standard version.-**advancedplan**: Advanced version.-**enterpriseplan**: Enterprise Edition.
     :param _builtins.str resource_group_id: The ID of the resource group
     :param _builtins.str site_name: Site Name
-    :param _builtins.str site_search_type: The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str site_search_type: The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
+    :param _builtins.str status: The status of the site. Supported values:
     :param Mapping[str, _builtins.str] tags: Resource tags
     """
     __args__ = dict()

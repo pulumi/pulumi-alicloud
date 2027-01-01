@@ -74,14 +74,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/resourceDirectorySharing:ResourceDirectorySharing")
 public class ResourceDirectorySharing extends com.pulumi.resources.CustomResource {
     /**
-     * Indicates whether sharing with the resource directory is enabled.
+     * (Bool) Indicates whether sharing with the resource directory is enabled.
      * 
      */
     @Export(name="enableSharingWithRd", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enableSharingWithRd;
 
     /**
-     * @return Indicates whether sharing with the resource directory is enabled.
+     * @return (Bool) Indicates whether sharing with the resource directory is enabled.
      * 
      */
     public Output<Boolean> enableSharingWithRd() {

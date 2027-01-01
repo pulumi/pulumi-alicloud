@@ -95,7 +95,7 @@ export class Namespace extends pulumi.CustomResource {
      */
     declare public readonly namespaceDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
      */
     declare public readonly namespaceId: pulumi.Output<string>;
     /**
@@ -154,7 +154,7 @@ export interface NamespaceState {
      */
     namespaceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
      */
     namespaceId?: pulumi.Input<string | undefined>;
     /**
@@ -180,7 +180,7 @@ export interface NamespaceArgs {
      */
     namespaceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
      */
     namespaceId?: pulumi.Input<string | undefined>;
     /**

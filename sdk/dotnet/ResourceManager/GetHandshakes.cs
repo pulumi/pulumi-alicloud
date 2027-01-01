@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.ResourceManager
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Resource Manager Handshakes. Each element contains the following attributes:
+        /// A list of Resource Manager Handshakes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHandshakesHandshakeResult> Handshakes;
         /// <summary>
@@ -184,12 +184,12 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Resource Manager Handshake IDs.
+        /// (List) A list of Resource Manager Handshake IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the invitation.
+        /// (String) The status of the invitation.
         /// </summary>
         public readonly string? Status;
 

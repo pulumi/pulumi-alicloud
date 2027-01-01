@@ -21,6 +21,7 @@ __all__ = ['InstanceArgs', 'Instance']
 @pulumi.input_type
 class InstanceArgs:
     def __init__(__self__, *,
+                 additional_bandwidths: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_use_coupon: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -29,6 +30,7 @@ class InstanceArgs:
                  backup_periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 bandwidth_burst: pulumi.Input[Optional[_builtins.bool]] = None,
                  business_info: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -46,6 +48,7 @@ class InstanceArgs:
                  force_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_security_group_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -60,6 +63,8 @@ class InstanceArgs:
                  order_type: pulumi.Input[Optional[_builtins.str]] = None,
                  parameters: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -89,36 +94,57 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]] additional_bandwidths: The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+               
+               > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Specifies whether to use a coupon. Default value: `false`.
-        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup file of the source instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup period.
         :param pulumi.Input[_builtins.str] backup_time: Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
-        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance.
+               
+               > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.bool] bandwidth_burst: Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+               
+               > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
         :param pulumi.Input[_builtins.str] business_info: The ID of the event or the business information.
         :param pulumi.Input[_builtins.int] capacity: The storage capacity of the KVStore DBInstance. Unit: MB.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
         :param pulumi.Input[_builtins.str] connection_string_prefix: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
-        :param pulumi.Input[_builtins.str] coupon_no: The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        :param pulumi.Input[_builtins.str] coupon_no: The coupon code.
+               
+               > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         :param pulumi.Input[_builtins.str] db_instance_name: The name of KVStore DBInstance. It is a string of 2 to 256 characters.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster. This parameter is required when you create a Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance in a dedicated cluster.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request. Valid values:
         :param pulumi.Input[_builtins.str] effective_time: The time when the database is switched after the instance is migrated, or when the major version is upgraded, or when the instance class is upgraded. Valid values:
                - `Immediately` (Default): The configurations are immediately changed.
                - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintain_start_time` and `maintain_end_time` to change the maintenance window.
-        :param pulumi.Input[_builtins.int] enable_backup_log: Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        :param pulumi.Input[_builtins.int] enable_backup_log: Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+               - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
         :param pulumi.Input[_builtins.bool] enable_public: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
         :param pulumi.Input[_builtins.str] encryption_key: The Custom key ID, which you can get by calling DescribeEncryptionKeyList.If this parameter is not passed, the key is automatically generated by the key management service. To create a custom key, you can call the CreateKey interface of the key management service.
         :param pulumi.Input[_builtins.str] encryption_name: The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
-        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-               **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+               
+               > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
         :param pulumi.Input[_builtins.bool] force_upgrade: Specifies whether to forcibly change the type. Default value: `true`.
         :param pulumi.Input[_builtins.bool] global_instance: Whether to create a distributed cache. Default value: `false`.
         :param pulumi.Input[_builtins.str] global_instance_id: The ID of distributed cache.
-        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead.
-        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
+               
+               > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+               
+               > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
+               
+               > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+               
+               > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
+        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
                or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         :param pulumi.Input[_builtins.str] instance_name: It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
         :param pulumi.Input[_builtins.bool] instance_release_protection: Whether to open the release protection.
@@ -132,13 +158,16 @@ class InstanceArgs:
                - `MASTER_SLAVE`: High availability (master-replica)
                - `STAND_ALONE`: Standalone
         :param pulumi.Input[_builtins.str] order_type: Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         :param pulumi.Input[_builtins.str] password: The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
-        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         :param pulumi.Input[_builtins.int] port: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
         :param pulumi.Input[_builtins.str] private_connection_port: Private network connection port, used to modify the private network connection port.
-        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         :param pulumi.Input[_builtins.str] private_ip: The internal IP address of the instance.
         :param pulumi.Input[_builtins.int] read_only_count: The number of read replicas in the primary zone. Valid values: `1` to `9`.
         :param pulumi.Input[_builtins.int] replica_count: The number of replica nodes in the primary zone. If not specified, the value is assigned by the system based on the instance architecture.
@@ -146,27 +175,38 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] restore_time: The point in time of a backup file.
         :param pulumi.Input[_builtins.str] role_arn: The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
         :param pulumi.Input[_builtins.str] secondary_zone_id: The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+               
                > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
         :param pulumi.Input[_builtins.str] security_ip_group_attribute: The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
         :param pulumi.Input[_builtins.str] security_ip_group_name: The name of the whitelist group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
-        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
-        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+               
+               > **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone.
+               
                > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+               
+               > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         :param pulumi.Input[_builtins.int] slave_replica_count: The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+               
                > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         :param pulumi.Input[_builtins.str] srcdb_instance_id: The ID of the source instance.
         :param pulumi.Input[_builtins.str] ssl_enable: Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-               **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+               
+               > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled`.
-               **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+               
+               > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
                your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
-        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of VSwitch.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
         """
+        if additional_bandwidths is not None:
+            pulumi.set(__self__, "additional_bandwidths", additional_bandwidths)
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
         if auto_renew_period is not None:
@@ -186,6 +226,8 @@ class InstanceArgs:
             pulumi.set(__self__, "backup_time", backup_time)
         if bandwidth is not None:
             pulumi.set(__self__, "bandwidth", bandwidth)
+        if bandwidth_burst is not None:
+            pulumi.set(__self__, "bandwidth_burst", bandwidth_burst)
         if business_info is not None:
             pulumi.set(__self__, "business_info", business_info)
         if capacity is not None:
@@ -226,6 +268,8 @@ class InstanceArgs:
             pulumi.set(__self__, "global_instance", global_instance)
         if global_instance_id is not None:
             pulumi.set(__self__, "global_instance_id", global_instance_id)
+        if global_security_group_lists is not None:
+            pulumi.set(__self__, "global_security_group_lists", global_security_group_lists)
         if instance_charge_type is not None:
             warnings.warn("""Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""", DeprecationWarning)
             pulumi.log.warn("""instance_charge_type is deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""")
@@ -263,6 +307,10 @@ class InstanceArgs:
             pulumi.set(__self__, "parameters", parameters)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if payment_type is not None:
             pulumi.set(__self__, "payment_type", payment_type)
         if period is not None:
@@ -317,10 +365,24 @@ class InstanceArgs:
             pulumi.set(__self__, "zone_id", zone_id)
 
     @_builtins.property
+    @pulumi.getter(name="additionalBandwidths")
+    def additional_bandwidths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]]]:
+        """
+        The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+
+        > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        """
+        return pulumi.get(self, "additional_bandwidths")
+
+    @additional_bandwidths.setter
+    def additional_bandwidths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]]]):
+        pulumi.set(self, "additional_bandwidths", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
+        Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -332,7 +394,7 @@ class InstanceArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -357,7 +419,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.""")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -405,13 +467,29 @@ class InstanceArgs:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        The total bandwidth of the instance.
+
+        > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
         """
         return pulumi.get(self, "bandwidth")
 
     @bandwidth.setter
     def bandwidth(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "bandwidth", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthBurst")
+    def bandwidth_burst(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+
+        > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+        """
+        return pulumi.get(self, "bandwidth_burst")
+
+    @bandwidth_burst.setter
+    def bandwidth_burst(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "bandwidth_burst", value)
 
     @_builtins.property
     @pulumi.getter(name="businessInfo")
@@ -441,7 +519,7 @@ class InstanceArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
         """
         return pulumi.get(self, "config")
 
@@ -466,7 +544,9 @@ class InstanceArgs:
     @pulumi.getter(name="couponNo")
     def coupon_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        The coupon code.
+
+        > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         """
         return pulumi.get(self, "coupon_no")
 
@@ -528,7 +608,8 @@ class InstanceArgs:
     @pulumi.getter(name="enableBackupLog")
     def enable_backup_log(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+        - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
         """
         return pulumi.get(self, "enable_backup_log")
 
@@ -577,8 +658,9 @@ class InstanceArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-        **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+
+        > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
         """
         return pulumi.get(self, "engine_version")
 
@@ -623,11 +705,31 @@ class InstanceArgs:
         pulumi.set(self, "global_instance_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="globalSecurityGroupLists")
+    def global_security_group_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of Global Security Group Ids.
+
+        > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+
+        > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
+
+        > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+
+        > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
+        """
+        return pulumi.get(self, "global_security_group_lists")
+
+    @global_security_group_lists.setter
+    def global_security_group_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "global_security_group_lists", value)
+
+    @_builtins.property
     @pulumi.getter(name="instanceChargeType")
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from provider version 1.101.0 and `payment_type` instead.
+        It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -639,7 +741,7 @@ class InstanceArgs:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
         or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         """
         return pulumi.get(self, "instance_class")
@@ -776,7 +878,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.""")
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]]:
         """
-        It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         """
         return pulumi.get(self, "parameters")
 
@@ -797,10 +899,35 @@ class InstanceArgs:
         pulumi.set(self, "password", value)
 
     @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+        The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -812,7 +939,7 @@ class InstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         """
         return pulumi.get(self, "period")
 
@@ -848,7 +975,7 @@ class InstanceArgs:
     @pulumi.getter(name="privateConnectionPrefix")
     def private_connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         """
         return pulumi.get(self, "private_connection_prefix")
 
@@ -933,6 +1060,7 @@ class InstanceArgs:
     def secondary_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+
         > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         """
         return pulumi.get(self, "secondary_zone_id")
@@ -993,7 +1121,9 @@ class InstanceArgs:
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+
+        > **NOTE:** From version 1.216.0, `shard_count` can be modified.
         """
         return pulumi.get(self, "shard_count")
 
@@ -1005,8 +1135,11 @@ class InstanceArgs:
     @pulumi.getter(name="slaveReadOnlyCount")
     def slave_read_only_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        The number of read replicas in the secondary zone.
+
         > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+
+        > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         """
         return pulumi.get(self, "slave_read_only_count")
 
@@ -1019,6 +1152,7 @@ class InstanceArgs:
     def slave_replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+
         > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         """
         return pulumi.get(self, "slave_replica_count")
@@ -1044,7 +1178,8 @@ class InstanceArgs:
     def ssl_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-        **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+
+        > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         """
         return pulumi.get(self, "ssl_enable")
 
@@ -1069,7 +1204,8 @@ class InstanceArgs:
     def tde_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies whether to enable TDE. Valid values: `Enabled`.
-        **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+
+        > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
         your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
         """
         return pulumi.get(self, "tde_status")
@@ -1082,7 +1218,7 @@ class InstanceArgs:
     @pulumi.getter(name="vpcAuthMode")
     def vpc_auth_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         """
         return pulumi.get(self, "vpc_auth_mode")
 
@@ -1118,6 +1254,7 @@ class InstanceArgs:
 @pulumi.input_type
 class _InstanceState:
     def __init__(__self__, *,
+                 additional_bandwidths: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_use_coupon: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1126,7 +1263,10 @@ class _InstanceState:
                  backup_periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 bandwidth_burst: pulumi.Input[Optional[_builtins.bool]] = None,
                  business_info: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_cert_common_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_cert_download_url: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  connection_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1146,6 +1286,7 @@ class _InstanceState:
                  force_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_security_group_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1160,6 +1301,8 @@ class _InstanceState:
                  order_type: pulumi.Input[Optional[_builtins.str]] = None,
                  parameters: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1182,6 +1325,7 @@ class _InstanceState:
                  slave_replica_count: pulumi.Input[Optional[_builtins.int]] = None,
                  srcdb_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enable: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_expired_time: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tde_status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1191,19 +1335,52 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]] additional_bandwidths: The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+               
+               > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Specifies whether to use a coupon. Default value: `false`.
-        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup file of the source instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup period.
         :param pulumi.Input[_builtins.str] backup_time: Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
-        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance.
+               
+               > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.bool] bandwidth_burst: Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+               
+               > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
         :param pulumi.Input[_builtins.str] business_info: The ID of the event or the business information.
+        :param pulumi.Input[_builtins.str] ca_cert_common_name: (String) The common name of the CA certificate.
+        :param pulumi.Input[_builtins.str] ca_cert_download_url: (String) The download URL of the CA certificate. This attribute is populated when `ssl_enable` is set to `Enable`.
         :param pulumi.Input[_builtins.int] capacity: The storage capacity of the KVStore DBInstance. Unit: MB.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
-        :param pulumi.Input[_builtins.str] connection_domain: Intranet connection address of the KVStore instance.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
+        :param pulumi.Input[_builtins.str] connection_domain: (String) Intranet connection address of the KVStore instance.
         :param pulumi.Input[_builtins.str] connection_string: Indicates whether the address is a private endpoint.
+        :param pulumi.Input[_builtins.str] connection_string_prefix: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
+        :param pulumi.Input[_builtins.str] coupon_no: The coupon code.
+               
+               > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        :param pulumi.Input[_builtins.str] db_instance_name: The name of KVStore DBInstance. It is a string of 2 to 256 characters.
+        :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster. This parameter is required when you create a Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance in a dedicated cluster.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request. Valid values:
+        :param pulumi.Input[_builtins.str] effective_time: The time when the database is switched after the instance is migrated, or when the major version is upgraded, or when the instance class is upgraded. Valid values:
+               - `Immediately` (Default): The configurations are immediately changed.
+               - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintain_start_time` and `maintain_end_time` to change the maintenance window.
+        :param pulumi.Input[_builtins.int] enable_backup_log: Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+               - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
+        :param pulumi.Input[_builtins.bool] enable_public: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
+        :param pulumi.Input[_builtins.str] encryption_key: The Custom key ID, which you can get by calling DescribeEncryptionKeyList.If this parameter is not passed, the key is automatically generated by the key management service. To create a custom key, you can call the CreateKey interface of the key management service.
+        :param pulumi.Input[_builtins.str] encryption_name: The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
+        :param pulumi.Input[_builtins.str] end_time: (String) The expiration time of the prepaid instance.
+        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+               
+               > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        :param pulumi.Input[_builtins.bool] force_upgrade: Specifies whether to forcibly change the type. Default value: `true`.
+        :param pulumi.Input[_builtins.bool] global_instance: Whether to create a distributed cache. Default value: `false`.
+        :param pulumi.Input[_builtins.str] global_instance_id: The ID of distributed cache.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
                
                > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
                
@@ -1212,26 +1389,8 @@ class _InstanceState:
                > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
                
                > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
-        :param pulumi.Input[_builtins.str] connection_string_prefix: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
-        :param pulumi.Input[_builtins.str] coupon_no: The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
-        :param pulumi.Input[_builtins.str] db_instance_name: The name of KVStore DBInstance. It is a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster. This parameter is required when you create a Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance in a dedicated cluster.
-        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request. Valid values:
-        :param pulumi.Input[_builtins.str] effective_time: The time when the database is switched after the instance is migrated, or when the major version is upgraded, or when the instance class is upgraded. Valid values:
-               - `Immediately` (Default): The configurations are immediately changed.
-               - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintain_start_time` and `maintain_end_time` to change the maintenance window.
-        :param pulumi.Input[_builtins.int] enable_backup_log: Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
-        :param pulumi.Input[_builtins.bool] enable_public: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
-        :param pulumi.Input[_builtins.str] encryption_key: The Custom key ID, which you can get by calling DescribeEncryptionKeyList.If this parameter is not passed, the key is automatically generated by the key management service. To create a custom key, you can call the CreateKey interface of the key management service.
-        :param pulumi.Input[_builtins.str] encryption_name: The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
-        :param pulumi.Input[_builtins.str] end_time: The expiration time of the prepaid instance.
-        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-               **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
-        :param pulumi.Input[_builtins.bool] force_upgrade: Specifies whether to forcibly change the type. Default value: `true`.
-        :param pulumi.Input[_builtins.bool] global_instance: Whether to create a distributed cache. Default value: `false`.
-        :param pulumi.Input[_builtins.str] global_instance_id: The ID of distributed cache.
-        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead.
-        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
                or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         :param pulumi.Input[_builtins.str] instance_name: It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
         :param pulumi.Input[_builtins.bool] instance_release_protection: Whether to open the release protection.
@@ -1245,43 +1404,58 @@ class _InstanceState:
                - `MASTER_SLAVE`: High availability (master-replica)
                - `STAND_ALONE`: Standalone
         :param pulumi.Input[_builtins.str] order_type: Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         :param pulumi.Input[_builtins.str] password: The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
-        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         :param pulumi.Input[_builtins.int] port: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
         :param pulumi.Input[_builtins.str] private_connection_port: Private network connection port, used to modify the private network connection port.
-        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         :param pulumi.Input[_builtins.str] private_ip: The internal IP address of the instance.
-        :param pulumi.Input[_builtins.int] qps: Theoretical maximum QPS value.
+        :param pulumi.Input[_builtins.int] qps: (Int) Theoretical maximum QPS value.
         :param pulumi.Input[_builtins.int] read_only_count: The number of read replicas in the primary zone. Valid values: `1` to `9`.
         :param pulumi.Input[_builtins.int] replica_count: The number of replica nodes in the primary zone. If not specified, the value is assigned by the system based on the instance architecture.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the resource belongs.
         :param pulumi.Input[_builtins.str] restore_time: The point in time of a backup file.
         :param pulumi.Input[_builtins.str] role_arn: The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
         :param pulumi.Input[_builtins.str] secondary_zone_id: The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+               
                > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
         :param pulumi.Input[_builtins.str] security_ip_group_attribute: The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
         :param pulumi.Input[_builtins.str] security_ip_group_name: The name of the whitelist group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
-        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
-        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+               
+               > **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone.
+               
                > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+               
+               > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         :param pulumi.Input[_builtins.int] slave_replica_count: The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+               
                > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         :param pulumi.Input[_builtins.str] srcdb_instance_id: The ID of the source instance.
         :param pulumi.Input[_builtins.str] ssl_enable: Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-               **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
-        :param pulumi.Input[_builtins.str] status: The status of KVStore DBInstance.
+               
+               > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+        :param pulumi.Input[_builtins.str] ssl_expired_time: (String) The expiration time of the SSL certificate.
+        :param pulumi.Input[_builtins.str] status: (String) The status of KVStore DBInstance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled`.
-               **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+               
+               > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
                your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
-        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of VSwitch.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
         """
+        if additional_bandwidths is not None:
+            pulumi.set(__self__, "additional_bandwidths", additional_bandwidths)
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
         if auto_renew_period is not None:
@@ -1301,8 +1475,14 @@ class _InstanceState:
             pulumi.set(__self__, "backup_time", backup_time)
         if bandwidth is not None:
             pulumi.set(__self__, "bandwidth", bandwidth)
+        if bandwidth_burst is not None:
+            pulumi.set(__self__, "bandwidth_burst", bandwidth_burst)
         if business_info is not None:
             pulumi.set(__self__, "business_info", business_info)
+        if ca_cert_common_name is not None:
+            pulumi.set(__self__, "ca_cert_common_name", ca_cert_common_name)
+        if ca_cert_download_url is not None:
+            pulumi.set(__self__, "ca_cert_download_url", ca_cert_download_url)
         if capacity is not None:
             pulumi.set(__self__, "capacity", capacity)
         if config is not None:
@@ -1350,6 +1530,8 @@ class _InstanceState:
             pulumi.set(__self__, "global_instance", global_instance)
         if global_instance_id is not None:
             pulumi.set(__self__, "global_instance_id", global_instance_id)
+        if global_security_group_lists is not None:
+            pulumi.set(__self__, "global_security_group_lists", global_security_group_lists)
         if instance_charge_type is not None:
             warnings.warn("""Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""", DeprecationWarning)
             pulumi.log.warn("""instance_charge_type is deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""")
@@ -1387,6 +1569,10 @@ class _InstanceState:
             pulumi.set(__self__, "parameters", parameters)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if payment_type is not None:
             pulumi.set(__self__, "payment_type", payment_type)
         if period is not None:
@@ -1431,6 +1617,8 @@ class _InstanceState:
             pulumi.set(__self__, "srcdb_instance_id", srcdb_instance_id)
         if ssl_enable is not None:
             pulumi.set(__self__, "ssl_enable", ssl_enable)
+        if ssl_expired_time is not None:
+            pulumi.set(__self__, "ssl_expired_time", ssl_expired_time)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -1445,10 +1633,24 @@ class _InstanceState:
             pulumi.set(__self__, "zone_id", zone_id)
 
     @_builtins.property
+    @pulumi.getter(name="additionalBandwidths")
+    def additional_bandwidths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]]]:
+        """
+        The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+
+        > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        """
+        return pulumi.get(self, "additional_bandwidths")
+
+    @additional_bandwidths.setter
+    def additional_bandwidths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceAdditionalBandwidthArgs']]]]):
+        pulumi.set(self, "additional_bandwidths", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
+        Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -1460,7 +1662,7 @@ class _InstanceState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -1485,7 +1687,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.""")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -1533,13 +1735,29 @@ class _InstanceState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        The total bandwidth of the instance.
+
+        > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
         """
         return pulumi.get(self, "bandwidth")
 
     @bandwidth.setter
     def bandwidth(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "bandwidth", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthBurst")
+    def bandwidth_burst(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+
+        > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+        """
+        return pulumi.get(self, "bandwidth_burst")
+
+    @bandwidth_burst.setter
+    def bandwidth_burst(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "bandwidth_burst", value)
 
     @_builtins.property
     @pulumi.getter(name="businessInfo")
@@ -1552,6 +1770,30 @@ class _InstanceState:
     @business_info.setter
     def business_info(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "business_info", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caCertCommonName")
+    def ca_cert_common_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The common name of the CA certificate.
+        """
+        return pulumi.get(self, "ca_cert_common_name")
+
+    @ca_cert_common_name.setter
+    def ca_cert_common_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_cert_common_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caCertDownloadUrl")
+    def ca_cert_download_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The download URL of the CA certificate. This attribute is populated when `ssl_enable` is set to `Enable`.
+        """
+        return pulumi.get(self, "ca_cert_download_url")
+
+    @ca_cert_download_url.setter
+    def ca_cert_download_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_cert_download_url", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1569,7 +1811,7 @@ class _InstanceState:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
         """
         return pulumi.get(self, "config")
 
@@ -1581,7 +1823,7 @@ class _InstanceState:
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Intranet connection address of the KVStore instance.
+        (String) Intranet connection address of the KVStore instance.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -1595,14 +1837,6 @@ class _InstanceState:
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Indicates whether the address is a private endpoint.
-
-        > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-
-        > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
-
-        > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-
-        > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1627,7 +1861,9 @@ class _InstanceState:
     @pulumi.getter(name="couponNo")
     def coupon_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        The coupon code.
+
+        > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         """
         return pulumi.get(self, "coupon_no")
 
@@ -1689,7 +1925,8 @@ class _InstanceState:
     @pulumi.getter(name="enableBackupLog")
     def enable_backup_log(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+        - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
         """
         return pulumi.get(self, "enable_backup_log")
 
@@ -1738,7 +1975,7 @@ class _InstanceState:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The expiration time of the prepaid instance.
+        (String) The expiration time of the prepaid instance.
         """
         return pulumi.get(self, "end_time")
 
@@ -1750,8 +1987,9 @@ class _InstanceState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-        **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+
+        > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
         """
         return pulumi.get(self, "engine_version")
 
@@ -1796,11 +2034,31 @@ class _InstanceState:
         pulumi.set(self, "global_instance_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="globalSecurityGroupLists")
+    def global_security_group_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of Global Security Group Ids.
+
+        > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+
+        > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
+
+        > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+
+        > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
+        """
+        return pulumi.get(self, "global_security_group_lists")
+
+    @global_security_group_lists.setter
+    def global_security_group_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "global_security_group_lists", value)
+
+    @_builtins.property
     @pulumi.getter(name="instanceChargeType")
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from provider version 1.101.0 and `payment_type` instead.
+        It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1812,7 +2070,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
         or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         """
         return pulumi.get(self, "instance_class")
@@ -1949,7 +2207,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.""")
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]]:
         """
-        It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         """
         return pulumi.get(self, "parameters")
 
@@ -1970,10 +2228,35 @@ class _InstanceState:
         pulumi.set(self, "password", value)
 
     @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+        The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1985,7 +2268,7 @@ class _InstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         """
         return pulumi.get(self, "period")
 
@@ -2021,7 +2304,7 @@ class _InstanceState:
     @pulumi.getter(name="privateConnectionPrefix")
     def private_connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         """
         return pulumi.get(self, "private_connection_prefix")
 
@@ -2045,7 +2328,7 @@ class _InstanceState:
     @pulumi.getter
     def qps(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Theoretical maximum QPS value.
+        (Int) Theoretical maximum QPS value.
         """
         return pulumi.get(self, "qps")
 
@@ -2118,6 +2401,7 @@ class _InstanceState:
     def secondary_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+
         > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         """
         return pulumi.get(self, "secondary_zone_id")
@@ -2178,7 +2462,9 @@ class _InstanceState:
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+
+        > **NOTE:** From version 1.216.0, `shard_count` can be modified.
         """
         return pulumi.get(self, "shard_count")
 
@@ -2190,8 +2476,11 @@ class _InstanceState:
     @pulumi.getter(name="slaveReadOnlyCount")
     def slave_read_only_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        The number of read replicas in the secondary zone.
+
         > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+
+        > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         """
         return pulumi.get(self, "slave_read_only_count")
 
@@ -2204,6 +2493,7 @@ class _InstanceState:
     def slave_replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+
         > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         """
         return pulumi.get(self, "slave_replica_count")
@@ -2229,7 +2519,8 @@ class _InstanceState:
     def ssl_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-        **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+
+        > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         """
         return pulumi.get(self, "ssl_enable")
 
@@ -2238,10 +2529,22 @@ class _InstanceState:
         pulumi.set(self, "ssl_enable", value)
 
     @_builtins.property
+    @pulumi.getter(name="sslExpiredTime")
+    def ssl_expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The expiration time of the SSL certificate.
+        """
+        return pulumi.get(self, "ssl_expired_time")
+
+    @ssl_expired_time.setter
+    def ssl_expired_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ssl_expired_time", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of KVStore DBInstance.
+        (String) The status of KVStore DBInstance.
         """
         return pulumi.get(self, "status")
 
@@ -2266,7 +2569,8 @@ class _InstanceState:
     def tde_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies whether to enable TDE. Valid values: `Enabled`.
-        **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+
+        > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
         your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
         """
         return pulumi.get(self, "tde_status")
@@ -2279,7 +2583,7 @@ class _InstanceState:
     @pulumi.getter(name="vpcAuthMode")
     def vpc_auth_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         """
         return pulumi.get(self, "vpc_auth_mode")
 
@@ -2318,6 +2622,7 @@ class Instance(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_bandwidths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceAdditionalBandwidthArgs', 'InstanceAdditionalBandwidthArgsDict', 'outputs.InstanceAdditionalBandwidth']]]]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_use_coupon: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2326,6 +2631,7 @@ class Instance(pulumi.CustomResource):
                  backup_periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 bandwidth_burst: pulumi.Input[Optional[_builtins.bool]] = None,
                  business_info: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -2343,6 +2649,7 @@ class Instance(pulumi.CustomResource):
                  force_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_security_group_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2357,6 +2664,8 @@ class Instance(pulumi.CustomResource):
                  order_type: pulumi.Input[Optional[_builtins.str]] = None,
                  parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2391,6 +2700,8 @@ class Instance(pulumi.CustomResource):
 
         > **NOTE:** Destroying a `PrePaid` instance fails with an error since v1.294.0. To destroy it, convert the instance to `PostPaid` by setting `payment_type = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
 
+        > **NOTE:** Refreshing a `Redis` type instance calls the `DescribeRoleZoneInfo` operation to read the additional bandwidth purchased for its data shards, so the RAM policy used by Terraform must allow `kvstore:DescribeRoleZoneInfo` in addition to the instance query permissions.
+
         ## Example Usage
 
         Basic Usage
@@ -2444,26 +2755,31 @@ class Instance(pulumi.CustomResource):
             name = "tf-example-prepaid"
         default = alicloud.resourcemanager.get_resource_groups(status="OK")
         default_get_zones = alicloud.kvstore.get_zones(instance_charge_type="PrePaid")
-        # PrePaid instance can not deleted and there suggests using an existing vpc and vswitch, like default vpc.
-        default_get_networks = alicloud.vpc.get_networks(is_default=True)
-        default_get_switches = alicloud.vpc.get_switches(zone_id=default_get_zones.zones[0].id,
-            vpc_id=default_get_networks.ids[0])
+        # Pulumi cannot destroy a PrePaid instance (see the NOTE at the top of this page), so payment_type and
+        # period are commented out below to keep this example runnable. The example creates its own VPC and
+        # vswitch instead of looking up a default one, so it works in accounts and regions without a default VPC.
+        default_network = alicloud.vpc.Network("default",
+            vpc_name=name,
+            cidr_block="192.168.0.0/16")
+        default_switch = alicloud.vpc.Switch("default",
+            vswitch_name=name,
+            cidr_block="192.168.0.0/24",
+            zone_id=default_get_zones.zones[0].id,
+            vpc_id=default_network.id)
         default_instance = alicloud.kvstore.Instance("default",
             db_instance_name=name,
-            vswitch_id=default_get_switches.ids[0],
+            vswitch_id=default_switch.id,
             resource_group_id=default.ids[0],
             zone_id=default_get_zones.zones[0].id,
             secondary_zone_id=default_get_zones.zones[1].id,
             instance_class="redis.master.large.default",
             instance_type="Redis",
             engine_version="5.0",
-            payment_type="PrePaid",
-            period="12",
             security_ips=["10.23.12.24"],
             config={
                 "appendonly": "no",
                 "lazyfree-lazy-eviction": "no",
-                "EvictionPolicy": "volatile-lru",
+                "maxmemory-policy": "volatile-lru",
             },
             tags={
                 "Created": "TF",
@@ -2510,7 +2826,7 @@ class Instance(pulumi.CustomResource):
             config={
                 "appendonly": "yes",
                 "lazyfree-lazy-eviction": "yes",
-                "EvictionPolicy": "volatile-lru",
+                "maxmemory-policy": "volatile-lru",
             },
             tags={
                 "Created": "TF",
@@ -2531,36 +2847,57 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceAdditionalBandwidthArgs', 'InstanceAdditionalBandwidthArgsDict', 'outputs.InstanceAdditionalBandwidth']]]] additional_bandwidths: The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+               
+               > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Specifies whether to use a coupon. Default value: `false`.
-        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup file of the source instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup period.
         :param pulumi.Input[_builtins.str] backup_time: Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
-        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance.
+               
+               > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.bool] bandwidth_burst: Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+               
+               > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
         :param pulumi.Input[_builtins.str] business_info: The ID of the event or the business information.
         :param pulumi.Input[_builtins.int] capacity: The storage capacity of the KVStore DBInstance. Unit: MB.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
         :param pulumi.Input[_builtins.str] connection_string_prefix: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
-        :param pulumi.Input[_builtins.str] coupon_no: The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        :param pulumi.Input[_builtins.str] coupon_no: The coupon code.
+               
+               > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         :param pulumi.Input[_builtins.str] db_instance_name: The name of KVStore DBInstance. It is a string of 2 to 256 characters.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster. This parameter is required when you create a Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance in a dedicated cluster.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request. Valid values:
         :param pulumi.Input[_builtins.str] effective_time: The time when the database is switched after the instance is migrated, or when the major version is upgraded, or when the instance class is upgraded. Valid values:
                - `Immediately` (Default): The configurations are immediately changed.
                - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintain_start_time` and `maintain_end_time` to change the maintenance window.
-        :param pulumi.Input[_builtins.int] enable_backup_log: Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        :param pulumi.Input[_builtins.int] enable_backup_log: Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+               - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
         :param pulumi.Input[_builtins.bool] enable_public: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
         :param pulumi.Input[_builtins.str] encryption_key: The Custom key ID, which you can get by calling DescribeEncryptionKeyList.If this parameter is not passed, the key is automatically generated by the key management service. To create a custom key, you can call the CreateKey interface of the key management service.
         :param pulumi.Input[_builtins.str] encryption_name: The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
-        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-               **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+               
+               > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
         :param pulumi.Input[_builtins.bool] force_upgrade: Specifies whether to forcibly change the type. Default value: `true`.
         :param pulumi.Input[_builtins.bool] global_instance: Whether to create a distributed cache. Default value: `false`.
         :param pulumi.Input[_builtins.str] global_instance_id: The ID of distributed cache.
-        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead.
-        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
+               
+               > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+               
+               > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
+               
+               > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+               
+               > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
+        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
                or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         :param pulumi.Input[_builtins.str] instance_name: It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
         :param pulumi.Input[_builtins.bool] instance_release_protection: Whether to open the release protection.
@@ -2574,13 +2911,16 @@ class Instance(pulumi.CustomResource):
                - `MASTER_SLAVE`: High availability (master-replica)
                - `STAND_ALONE`: Standalone
         :param pulumi.Input[_builtins.str] order_type: Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         :param pulumi.Input[_builtins.str] password: The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
-        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         :param pulumi.Input[_builtins.int] port: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
         :param pulumi.Input[_builtins.str] private_connection_port: Private network connection port, used to modify the private network connection port.
-        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         :param pulumi.Input[_builtins.str] private_ip: The internal IP address of the instance.
         :param pulumi.Input[_builtins.int] read_only_count: The number of read replicas in the primary zone. Valid values: `1` to `9`.
         :param pulumi.Input[_builtins.int] replica_count: The number of replica nodes in the primary zone. If not specified, the value is assigned by the system based on the instance architecture.
@@ -2588,24 +2928,33 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] restore_time: The point in time of a backup file.
         :param pulumi.Input[_builtins.str] role_arn: The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
         :param pulumi.Input[_builtins.str] secondary_zone_id: The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+               
                > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
         :param pulumi.Input[_builtins.str] security_ip_group_attribute: The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
         :param pulumi.Input[_builtins.str] security_ip_group_name: The name of the whitelist group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
-        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
-        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+               
+               > **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone.
+               
                > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+               
+               > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         :param pulumi.Input[_builtins.int] slave_replica_count: The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+               
                > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         :param pulumi.Input[_builtins.str] srcdb_instance_id: The ID of the source instance.
         :param pulumi.Input[_builtins.str] ssl_enable: Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-               **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+               
+               > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled`.
-               **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+               
+               > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
                your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
-        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of VSwitch.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
         """
@@ -2621,6 +2970,8 @@ class Instance(pulumi.CustomResource):
         > **NOTE:** Available since v1.14.0.
 
         > **NOTE:** Destroying a `PrePaid` instance fails with an error since v1.294.0. To destroy it, convert the instance to `PostPaid` by setting `payment_type = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+
+        > **NOTE:** Refreshing a `Redis` type instance calls the `DescribeRoleZoneInfo` operation to read the additional bandwidth purchased for its data shards, so the RAM policy used by Terraform must allow `kvstore:DescribeRoleZoneInfo` in addition to the instance query permissions.
 
         ## Example Usage
 
@@ -2675,26 +3026,31 @@ class Instance(pulumi.CustomResource):
             name = "tf-example-prepaid"
         default = alicloud.resourcemanager.get_resource_groups(status="OK")
         default_get_zones = alicloud.kvstore.get_zones(instance_charge_type="PrePaid")
-        # PrePaid instance can not deleted and there suggests using an existing vpc and vswitch, like default vpc.
-        default_get_networks = alicloud.vpc.get_networks(is_default=True)
-        default_get_switches = alicloud.vpc.get_switches(zone_id=default_get_zones.zones[0].id,
-            vpc_id=default_get_networks.ids[0])
+        # Pulumi cannot destroy a PrePaid instance (see the NOTE at the top of this page), so payment_type and
+        # period are commented out below to keep this example runnable. The example creates its own VPC and
+        # vswitch instead of looking up a default one, so it works in accounts and regions without a default VPC.
+        default_network = alicloud.vpc.Network("default",
+            vpc_name=name,
+            cidr_block="192.168.0.0/16")
+        default_switch = alicloud.vpc.Switch("default",
+            vswitch_name=name,
+            cidr_block="192.168.0.0/24",
+            zone_id=default_get_zones.zones[0].id,
+            vpc_id=default_network.id)
         default_instance = alicloud.kvstore.Instance("default",
             db_instance_name=name,
-            vswitch_id=default_get_switches.ids[0],
+            vswitch_id=default_switch.id,
             resource_group_id=default.ids[0],
             zone_id=default_get_zones.zones[0].id,
             secondary_zone_id=default_get_zones.zones[1].id,
             instance_class="redis.master.large.default",
             instance_type="Redis",
             engine_version="5.0",
-            payment_type="PrePaid",
-            period="12",
             security_ips=["10.23.12.24"],
             config={
                 "appendonly": "no",
                 "lazyfree-lazy-eviction": "no",
-                "EvictionPolicy": "volatile-lru",
+                "maxmemory-policy": "volatile-lru",
             },
             tags={
                 "Created": "TF",
@@ -2741,7 +3097,7 @@ class Instance(pulumi.CustomResource):
             config={
                 "appendonly": "yes",
                 "lazyfree-lazy-eviction": "yes",
-                "EvictionPolicy": "volatile-lru",
+                "maxmemory-policy": "volatile-lru",
             },
             tags={
                 "Created": "TF",
@@ -2775,6 +3131,7 @@ class Instance(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_bandwidths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceAdditionalBandwidthArgs', 'InstanceAdditionalBandwidthArgsDict', 'outputs.InstanceAdditionalBandwidth']]]]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_use_coupon: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2783,6 +3140,7 @@ class Instance(pulumi.CustomResource):
                  backup_periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 bandwidth_burst: pulumi.Input[Optional[_builtins.bool]] = None,
                  business_info: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -2800,6 +3158,7 @@ class Instance(pulumi.CustomResource):
                  force_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_security_group_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2814,6 +3173,8 @@ class Instance(pulumi.CustomResource):
                  order_type: pulumi.Input[Optional[_builtins.str]] = None,
                  parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2849,6 +3210,7 @@ class Instance(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = InstanceArgs.__new__(InstanceArgs)
 
+            __props__.__dict__["additional_bandwidths"] = additional_bandwidths
             __props__.__dict__["auto_renew"] = auto_renew
             __props__.__dict__["auto_renew_period"] = auto_renew_period
             __props__.__dict__["auto_use_coupon"] = auto_use_coupon
@@ -2857,6 +3219,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["backup_periods"] = backup_periods
             __props__.__dict__["backup_time"] = backup_time
             __props__.__dict__["bandwidth"] = bandwidth
+            __props__.__dict__["bandwidth_burst"] = bandwidth_burst
             __props__.__dict__["business_info"] = business_info
             __props__.__dict__["capacity"] = capacity
             __props__.__dict__["config"] = config
@@ -2874,6 +3237,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["force_upgrade"] = force_upgrade
             __props__.__dict__["global_instance"] = global_instance
             __props__.__dict__["global_instance_id"] = global_instance_id
+            __props__.__dict__["global_security_group_lists"] = global_security_group_lists
             __props__.__dict__["instance_charge_type"] = instance_charge_type
             __props__.__dict__["instance_class"] = instance_class
             __props__.__dict__["instance_name"] = instance_name
@@ -2888,6 +3252,8 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["order_type"] = order_type
             __props__.__dict__["parameters"] = parameters
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
+            __props__.__dict__["password_wo"] = None if password_wo is None else pulumi.Output.secret(password_wo)
+            __props__.__dict__["password_wo_version"] = password_wo_version
             __props__.__dict__["payment_type"] = payment_type
             __props__.__dict__["period"] = period
             __props__.__dict__["port"] = port
@@ -2914,12 +3280,15 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["vpc_auth_mode"] = vpc_auth_mode
             __props__.__dict__["vswitch_id"] = vswitch_id
             __props__.__dict__["zone_id"] = zone_id
+            __props__.__dict__["ca_cert_common_name"] = None
+            __props__.__dict__["ca_cert_download_url"] = None
             __props__.__dict__["connection_domain"] = None
             __props__.__dict__["connection_string"] = None
             __props__.__dict__["end_time"] = None
             __props__.__dict__["qps"] = None
+            __props__.__dict__["ssl_expired_time"] = None
             __props__.__dict__["status"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Instance, __self__).__init__(
             'alicloud:kvstore/instance:Instance',
@@ -2931,6 +3300,7 @@ class Instance(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_bandwidths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceAdditionalBandwidthArgs', 'InstanceAdditionalBandwidthArgsDict', 'outputs.InstanceAdditionalBandwidth']]]]] = None,
             auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
             auto_use_coupon: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2939,7 +3309,10 @@ class Instance(pulumi.CustomResource):
             backup_periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             backup_time: pulumi.Input[Optional[_builtins.str]] = None,
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+            bandwidth_burst: pulumi.Input[Optional[_builtins.bool]] = None,
             business_info: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_cert_common_name: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_cert_download_url: pulumi.Input[Optional[_builtins.str]] = None,
             capacity: pulumi.Input[Optional[_builtins.int]] = None,
             config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             connection_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2959,6 +3332,7 @@ class Instance(pulumi.CustomResource):
             force_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
             global_instance: pulumi.Input[Optional[_builtins.bool]] = None,
             global_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            global_security_group_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
             instance_class: pulumi.Input[Optional[_builtins.str]] = None,
             instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2973,6 +3347,8 @@ class Instance(pulumi.CustomResource):
             order_type: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.str]] = None,
             port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2995,6 +3371,7 @@ class Instance(pulumi.CustomResource):
             slave_replica_count: pulumi.Input[Optional[_builtins.int]] = None,
             srcdb_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_enable: pulumi.Input[Optional[_builtins.str]] = None,
+            ssl_expired_time: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tde_status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3008,19 +3385,52 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceAdditionalBandwidthArgs', 'InstanceAdditionalBandwidthArgsDict', 'outputs.InstanceAdditionalBandwidth']]]] additional_bandwidths: The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+               
+               > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Specifies whether to use a coupon. Default value: `false`.
-        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup file of the source instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup period.
         :param pulumi.Input[_builtins.str] backup_time: Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
-        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.int] bandwidth: The total bandwidth of the instance.
+               
+               > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        :param pulumi.Input[_builtins.bool] bandwidth_burst: Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+               
+               > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
         :param pulumi.Input[_builtins.str] business_info: The ID of the event or the business information.
+        :param pulumi.Input[_builtins.str] ca_cert_common_name: (String) The common name of the CA certificate.
+        :param pulumi.Input[_builtins.str] ca_cert_download_url: (String) The download URL of the CA certificate. This attribute is populated when `ssl_enable` is set to `Enable`.
         :param pulumi.Input[_builtins.int] capacity: The storage capacity of the KVStore DBInstance. Unit: MB.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
-        :param pulumi.Input[_builtins.str] connection_domain: Intranet connection address of the KVStore instance.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
+        :param pulumi.Input[_builtins.str] connection_domain: (String) Intranet connection address of the KVStore instance.
         :param pulumi.Input[_builtins.str] connection_string: Indicates whether the address is a private endpoint.
+        :param pulumi.Input[_builtins.str] connection_string_prefix: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
+        :param pulumi.Input[_builtins.str] coupon_no: The coupon code.
+               
+               > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        :param pulumi.Input[_builtins.str] db_instance_name: The name of KVStore DBInstance. It is a string of 2 to 256 characters.
+        :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster. This parameter is required when you create a Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance in a dedicated cluster.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request. Valid values:
+        :param pulumi.Input[_builtins.str] effective_time: The time when the database is switched after the instance is migrated, or when the major version is upgraded, or when the instance class is upgraded. Valid values:
+               - `Immediately` (Default): The configurations are immediately changed.
+               - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintain_start_time` and `maintain_end_time` to change the maintenance window.
+        :param pulumi.Input[_builtins.int] enable_backup_log: Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+               - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
+        :param pulumi.Input[_builtins.bool] enable_public: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
+        :param pulumi.Input[_builtins.str] encryption_key: The Custom key ID, which you can get by calling DescribeEncryptionKeyList.If this parameter is not passed, the key is automatically generated by the key management service. To create a custom key, you can call the CreateKey interface of the key management service.
+        :param pulumi.Input[_builtins.str] encryption_name: The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
+        :param pulumi.Input[_builtins.str] end_time: (String) The expiration time of the prepaid instance.
+        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+               
+               > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        :param pulumi.Input[_builtins.bool] force_upgrade: Specifies whether to forcibly change the type. Default value: `true`.
+        :param pulumi.Input[_builtins.bool] global_instance: Whether to create a distributed cache. Default value: `false`.
+        :param pulumi.Input[_builtins.str] global_instance_id: The ID of distributed cache.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
                
                > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
                
@@ -3029,26 +3439,8 @@ class Instance(pulumi.CustomResource):
                > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
                
                > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
-        :param pulumi.Input[_builtins.str] connection_string_prefix: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
-        :param pulumi.Input[_builtins.str] coupon_no: The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
-        :param pulumi.Input[_builtins.str] db_instance_name: The name of KVStore DBInstance. It is a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster. This parameter is required when you create a Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance in a dedicated cluster.
-        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request. Valid values:
-        :param pulumi.Input[_builtins.str] effective_time: The time when the database is switched after the instance is migrated, or when the major version is upgraded, or when the instance class is upgraded. Valid values:
-               - `Immediately` (Default): The configurations are immediately changed.
-               - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintain_start_time` and `maintain_end_time` to change the maintenance window.
-        :param pulumi.Input[_builtins.int] enable_backup_log: Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
-        :param pulumi.Input[_builtins.bool] enable_public: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
-        :param pulumi.Input[_builtins.str] encryption_key: The Custom key ID, which you can get by calling DescribeEncryptionKeyList.If this parameter is not passed, the key is automatically generated by the key management service. To create a custom key, you can call the CreateKey interface of the key management service.
-        :param pulumi.Input[_builtins.str] encryption_name: The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
-        :param pulumi.Input[_builtins.str] end_time: The expiration time of the prepaid instance.
-        :param pulumi.Input[_builtins.str] engine_version: The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-               **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
-        :param pulumi.Input[_builtins.bool] force_upgrade: Specifies whether to forcibly change the type. Default value: `true`.
-        :param pulumi.Input[_builtins.bool] global_instance: Whether to create a distributed cache. Default value: `false`.
-        :param pulumi.Input[_builtins.str] global_instance_id: The ID of distributed cache.
-        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead.
-        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        :param pulumi.Input[_builtins.str] instance_charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
                or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         :param pulumi.Input[_builtins.str] instance_name: It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
         :param pulumi.Input[_builtins.bool] instance_release_protection: Whether to open the release protection.
@@ -3062,40 +3454,53 @@ class Instance(pulumi.CustomResource):
                - `MASTER_SLAVE`: High availability (master-replica)
                - `STAND_ALONE`: Standalone
         :param pulumi.Input[_builtins.str] order_type: Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]] parameters: It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         :param pulumi.Input[_builtins.str] password: The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
-        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.str] period: The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         :param pulumi.Input[_builtins.int] port: It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
         :param pulumi.Input[_builtins.str] private_connection_port: Private network connection port, used to modify the private network connection port.
-        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        :param pulumi.Input[_builtins.str] private_connection_prefix: Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         :param pulumi.Input[_builtins.str] private_ip: The internal IP address of the instance.
-        :param pulumi.Input[_builtins.int] qps: Theoretical maximum QPS value.
+        :param pulumi.Input[_builtins.int] qps: (Int) Theoretical maximum QPS value.
         :param pulumi.Input[_builtins.int] read_only_count: The number of read replicas in the primary zone. Valid values: `1` to `9`.
         :param pulumi.Input[_builtins.int] replica_count: The number of replica nodes in the primary zone. If not specified, the value is assigned by the system based on the instance architecture.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the resource belongs.
         :param pulumi.Input[_builtins.str] restore_time: The point in time of a backup file.
         :param pulumi.Input[_builtins.str] role_arn: The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
         :param pulumi.Input[_builtins.str] secondary_zone_id: The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+               
                > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
         :param pulumi.Input[_builtins.str] security_ip_group_attribute: The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
         :param pulumi.Input[_builtins.str] security_ip_group_name: The name of the whitelist group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
-        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
-        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        :param pulumi.Input[_builtins.int] shard_count: The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+               
+               > **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        :param pulumi.Input[_builtins.int] slave_read_only_count: The number of read replicas in the secondary zone.
+               
                > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+               
+               > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         :param pulumi.Input[_builtins.int] slave_replica_count: The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+               
                > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         :param pulumi.Input[_builtins.str] srcdb_instance_id: The ID of the source instance.
         :param pulumi.Input[_builtins.str] ssl_enable: Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-               **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
-        :param pulumi.Input[_builtins.str] status: The status of KVStore DBInstance.
+               
+               > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+        :param pulumi.Input[_builtins.str] ssl_expired_time: (String) The expiration time of the SSL certificate.
+        :param pulumi.Input[_builtins.str] status: (String) The status of KVStore DBInstance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled`.
-               **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+               
+               > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
                your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
-        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        :param pulumi.Input[_builtins.str] vpc_auth_mode: Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of VSwitch.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
         """
@@ -3103,6 +3508,7 @@ class Instance(pulumi.CustomResource):
 
         __props__ = _InstanceState.__new__(_InstanceState)
 
+        __props__.__dict__["additional_bandwidths"] = additional_bandwidths
         __props__.__dict__["auto_renew"] = auto_renew
         __props__.__dict__["auto_renew_period"] = auto_renew_period
         __props__.__dict__["auto_use_coupon"] = auto_use_coupon
@@ -3111,7 +3517,10 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["backup_periods"] = backup_periods
         __props__.__dict__["backup_time"] = backup_time
         __props__.__dict__["bandwidth"] = bandwidth
+        __props__.__dict__["bandwidth_burst"] = bandwidth_burst
         __props__.__dict__["business_info"] = business_info
+        __props__.__dict__["ca_cert_common_name"] = ca_cert_common_name
+        __props__.__dict__["ca_cert_download_url"] = ca_cert_download_url
         __props__.__dict__["capacity"] = capacity
         __props__.__dict__["config"] = config
         __props__.__dict__["connection_domain"] = connection_domain
@@ -3131,6 +3540,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["force_upgrade"] = force_upgrade
         __props__.__dict__["global_instance"] = global_instance
         __props__.__dict__["global_instance_id"] = global_instance_id
+        __props__.__dict__["global_security_group_lists"] = global_security_group_lists
         __props__.__dict__["instance_charge_type"] = instance_charge_type
         __props__.__dict__["instance_class"] = instance_class
         __props__.__dict__["instance_name"] = instance_name
@@ -3145,6 +3555,8 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["order_type"] = order_type
         __props__.__dict__["parameters"] = parameters
         __props__.__dict__["password"] = password
+        __props__.__dict__["password_wo"] = password_wo
+        __props__.__dict__["password_wo_version"] = password_wo_version
         __props__.__dict__["payment_type"] = payment_type
         __props__.__dict__["period"] = period
         __props__.__dict__["port"] = port
@@ -3167,6 +3579,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["slave_replica_count"] = slave_replica_count
         __props__.__dict__["srcdb_instance_id"] = srcdb_instance_id
         __props__.__dict__["ssl_enable"] = ssl_enable
+        __props__.__dict__["ssl_expired_time"] = ssl_expired_time
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["tde_status"] = tde_status
@@ -3178,6 +3591,7 @@ class Instance(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_bandwidths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceAdditionalBandwidthArgs', 'InstanceAdditionalBandwidthArgsDict', 'outputs.InstanceAdditionalBandwidth']]]]] = None,
             auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
             auto_use_coupon: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3186,7 +3600,10 @@ class Instance(pulumi.CustomResource):
             backup_periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             backup_time: pulumi.Input[Optional[_builtins.str]] = None,
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+            bandwidth_burst: pulumi.Input[Optional[_builtins.bool]] = None,
             business_info: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_cert_common_name: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_cert_download_url: pulumi.Input[Optional[_builtins.str]] = None,
             capacity: pulumi.Input[Optional[_builtins.int]] = None,
             config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             connection_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3206,6 +3623,7 @@ class Instance(pulumi.CustomResource):
             force_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
             global_instance: pulumi.Input[Optional[_builtins.bool]] = None,
             global_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            global_security_group_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
             instance_class: pulumi.Input[Optional[_builtins.str]] = None,
             instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3220,6 +3638,8 @@ class Instance(pulumi.CustomResource):
             order_type: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.str]] = None,
             port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -3242,6 +3662,7 @@ class Instance(pulumi.CustomResource):
             slave_replica_count: pulumi.Input[Optional[_builtins.int]] = None,
             srcdb_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_enable: pulumi.Input[Optional[_builtins.str]] = None,
+            ssl_expired_time: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tde_status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3249,6 +3670,7 @@ class Instance(pulumi.CustomResource):
             vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["additionalBandwidths"] = additional_bandwidths
         __props__["autoRenew"] = auto_renew
         __props__["autoRenewPeriod"] = auto_renew_period
         __props__["autoUseCoupon"] = auto_use_coupon
@@ -3257,7 +3679,10 @@ class Instance(pulumi.CustomResource):
         __props__["backupPeriods"] = backup_periods
         __props__["backupTime"] = backup_time
         __props__["bandwidth"] = bandwidth
+        __props__["bandwidthBurst"] = bandwidth_burst
         __props__["businessInfo"] = business_info
+        __props__["caCertCommonName"] = ca_cert_common_name
+        __props__["caCertDownloadUrl"] = ca_cert_download_url
         __props__["capacity"] = capacity
         __props__["config"] = config
         __props__["connectionDomain"] = connection_domain
@@ -3277,6 +3702,7 @@ class Instance(pulumi.CustomResource):
         __props__["forceUpgrade"] = force_upgrade
         __props__["globalInstance"] = global_instance
         __props__["globalInstanceId"] = global_instance_id
+        __props__["globalSecurityGroupLists"] = global_security_group_lists
         __props__["instanceChargeType"] = instance_charge_type
         __props__["instanceClass"] = instance_class
         __props__["instanceName"] = instance_name
@@ -3291,6 +3717,8 @@ class Instance(pulumi.CustomResource):
         __props__["orderType"] = order_type
         __props__["parameters"] = parameters
         __props__["password"] = password
+        __props__["passwordWo"] = password_wo
+        __props__["passwordWoVersion"] = password_wo_version
         __props__["paymentType"] = payment_type
         __props__["period"] = period
         __props__["port"] = port
@@ -3313,6 +3741,7 @@ class Instance(pulumi.CustomResource):
         __props__["slaveReplicaCount"] = slave_replica_count
         __props__["srcdbInstanceId"] = srcdb_instance_id
         __props__["sslEnable"] = ssl_enable
+        __props__["sslExpiredTime"] = ssl_expired_time
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["tdeStatus"] = tde_status
@@ -3322,10 +3751,20 @@ class Instance(pulumi.CustomResource):
         return pulumi.runtime.exists_resource(None, 'alicloud:kvstore/instance:Instance', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="additionalBandwidths")
+    def additional_bandwidths(self) -> pulumi.Output[Sequence['outputs.InstanceAdditionalBandwidth']]:
+        """
+        The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additional_bandwidth` below.
+
+        > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        """
+        return pulumi.get(self, "additional_bandwidths")
+
+    @_builtins.property
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to renewal a KVStore DBInstance automatically or not. It is valid when payment_type is `PrePaid`. Default value: `false`.
+        Whether to renewal a KVStore DBInstance automatically or not. It is valid when `payment_type` is `PrePaid`. Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -3333,7 +3772,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when payment_type is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `payment_type` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -3350,7 +3789,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.""")
     def availability_zone(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        It has been deprecated from provider version 1.101.0 and `zone_id` instead. This parameter conflicts with `zone_id`.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -3382,9 +3821,21 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+        The total bandwidth of the instance.
+
+        > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shard_count` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
         """
         return pulumi.get(self, "bandwidth")
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthBurst")
+    def bandwidth_burst(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+
+        > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+        """
+        return pulumi.get(self, "bandwidth_burst")
 
     @_builtins.property
     @pulumi.getter(name="businessInfo")
@@ -3393,6 +3844,22 @@ class Instance(pulumi.CustomResource):
         The ID of the event or the business information.
         """
         return pulumi.get(self, "business_info")
+
+    @_builtins.property
+    @pulumi.getter(name="caCertCommonName")
+    def ca_cert_common_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String) The common name of the CA certificate.
+        """
+        return pulumi.get(self, "ca_cert_common_name")
+
+    @_builtins.property
+    @pulumi.getter(name="caCertDownloadUrl")
+    def ca_cert_download_url(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String) The download URL of the CA certificate. This attribute is populated when `ssl_enable` is set to `Enable`.
+        """
+        return pulumi.get(self, "ca_cert_download_url")
 
     @_builtins.property
     @pulumi.getter
@@ -3406,7 +3873,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def config(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
         """
         return pulumi.get(self, "config")
 
@@ -3414,7 +3881,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        Intranet connection address of the KVStore instance.
+        (String) Intranet connection address of the KVStore instance.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -3424,14 +3891,6 @@ class Instance(pulumi.CustomResource):
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
         Indicates whether the address is a private endpoint.
-
-        > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-
-        > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
-
-        > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-
-        > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
         """
         return pulumi.get(self, "connection_string")
 
@@ -3448,7 +3907,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="couponNo")
     def coupon_no(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The coupon code. **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        The coupon code.
+
+        > **NOTE:** The default value `youhuiquan_promotion_option_id_for_blank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         """
         return pulumi.get(self, "coupon_no")
 
@@ -3488,9 +3949,10 @@ class Instance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="enableBackupLog")
-    def enable_backup_log(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def enable_backup_log(self) -> pulumi.Output[_builtins.int]:
         """
-        Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+        - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backup_period` and `backup_time`.
         """
         return pulumi.get(self, "enable_backup_log")
 
@@ -3523,7 +3985,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The expiration time of the prepaid instance.
+        (String) The expiration time of the prepaid instance.
         """
         return pulumi.get(self, "end_time")
 
@@ -3531,8 +3993,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-        **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
+        The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+
+        > **NOTE:** When `instance_type = Memcache`, the `engine_version` only supports "4.0".
         """
         return pulumi.get(self, "engine_version")
 
@@ -3561,11 +4024,27 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "global_instance_id")
 
     @_builtins.property
+    @pulumi.getter(name="globalSecurityGroupLists")
+    def global_security_group_lists(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        The list of Global Security Group Ids.
+
+        > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+
+        > **NOTE:** You must specify at least one of the `capacity` and `instance_class` parameters when you call create instance operation.
+
+        > **NOTE:** The `private_ip` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+
+        > **NOTE:** If you specify the `srcdb_instance_id` parameter, you must specify the `backup_id` or `restore_time` parameter.
+        """
+        return pulumi.get(self, "global_security_group_lists")
+
+    @_builtins.property
     @pulumi.getter(name="instanceChargeType")
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from provider version 1.101.0 and `payment_type` instead.
+        It has been deprecated from provider version 1.101.0 and `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -3573,7 +4052,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore_get_instance_classes
+        Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore_get_instance_classes`
         or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         """
         return pulumi.get(self, "instance_class")
@@ -3666,7 +4145,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.""")
     def parameters(self) -> pulumi.Output[Sequence['outputs.InstanceParameter']]:
         """
-        It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+        It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
         """
         return pulumi.get(self, "parameters")
 
@@ -3679,10 +4158,27 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "password")
 
     @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It conflicts with `password` and `kms_encrypted_password`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+        The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -3690,7 +4186,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The duration that you will buy KVStore DBInstance (in month). It is valid when payment_type is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        The duration that you will buy KVStore DBInstance (in month). It is valid when `payment_type` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         """
         return pulumi.get(self, "period")
 
@@ -3712,9 +4208,9 @@ class Instance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="privateConnectionPrefix")
-    def private_connection_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def private_connection_prefix(self) -> pulumi.Output[_builtins.str]:
         """
-        Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         """
         return pulumi.get(self, "private_connection_prefix")
 
@@ -3730,7 +4226,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def qps(self) -> pulumi.Output[_builtins.int]:
         """
-        Theoretical maximum QPS value.
+        (Int) Theoretical maximum QPS value.
         """
         return pulumi.get(self, "qps")
 
@@ -3779,6 +4275,7 @@ class Instance(pulumi.CustomResource):
     def secondary_zone_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+
         > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         """
         return pulumi.get(self, "secondary_zone_id")
@@ -3819,7 +4316,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shard_count` can be modified.
+        The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+
+        > **NOTE:** From version 1.216.0, `shard_count` can be modified.
         """
         return pulumi.get(self, "shard_count")
 
@@ -3827,8 +4326,11 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="slaveReadOnlyCount")
     def slave_read_only_count(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
+        The number of read replicas in the secondary zone.
+
         > **NOTE:** The sum of `read_only_count` and `slave_read_only_count` cannot be greater than `9`.
+
+        > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondary_zone_id` and `slave_read_only_count`.
         """
         return pulumi.get(self, "slave_read_only_count")
 
@@ -3837,6 +4339,7 @@ class Instance(pulumi.CustomResource):
     def slave_replica_count(self) -> pulumi.Output[_builtins.int]:
         """
         The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+
         > **NOTE:** `replica_count`/`slave_replica_count` (replica nodes) and `read_only_count`/`slave_read_only_count` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         """
         return pulumi.get(self, "slave_replica_count")
@@ -3854,15 +4357,24 @@ class Instance(pulumi.CustomResource):
     def ssl_enable(self) -> pulumi.Output[_builtins.str]:
         """
         Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-        **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+
+        > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         """
         return pulumi.get(self, "ssl_enable")
+
+    @_builtins.property
+    @pulumi.getter(name="sslExpiredTime")
+    def ssl_expired_time(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String) The expiration time of the SSL certificate.
+        """
+        return pulumi.get(self, "ssl_expired_time")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of KVStore DBInstance.
+        (String) The status of KVStore DBInstance.
         """
         return pulumi.get(self, "status")
 
@@ -3879,7 +4391,8 @@ class Instance(pulumi.CustomResource):
     def tde_status(self) -> pulumi.Output[_builtins.str]:
         """
         Specifies whether to enable TDE. Valid values: `Enabled`.
-        **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+
+        > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
         your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
         """
         return pulumi.get(self, "tde_status")
@@ -3888,7 +4401,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="vpcAuthMode")
     def vpc_auth_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Only meaningful if instance_type is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        Only meaningful if `instance_type` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         """
         return pulumi.get(self, "vpc_auth_mode")
 

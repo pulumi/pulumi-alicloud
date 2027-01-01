@@ -18,7 +18,9 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly int? Priority;
         /// <summary>
-        /// The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+        /// The region where the interaction resource that is used in the scheduling rule is deployed.
+        /// 
+        /// &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
         /// </summary>
         public readonly string? RegionId;
         /// <summary>

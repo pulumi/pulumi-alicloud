@@ -21,7 +21,7 @@ public final class EtlConfiguration {
      */
     private Integer fromTime;
     /**
-     * @return The syntax type used for data transformation.
+     * @return The syntax type used for data transformation. Valid values: `SPL`.
      * 
      */
     private String lang;
@@ -65,7 +65,7 @@ public final class EtlConfiguration {
         return this.fromTime;
     }
     /**
-     * @return The syntax type used for data transformation.
+     * @return The syntax type used for data transformation. Valid values: `SPL`.
      * 
      */
     public String lang() {

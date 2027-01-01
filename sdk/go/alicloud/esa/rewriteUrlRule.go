@@ -101,7 +101,7 @@ import (
 type RewriteUrlRule struct {
 	pulumi.CustomResourceState
 
-	// ConfigId
+	// (Int) ConfigId
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// The desired query string to which you want to rewrite the query string in the original request.
 	QueryString pulumi.StringPtrOutput `pulumi:"queryString"`
@@ -111,7 +111,7 @@ type RewriteUrlRule struct {
 	RewriteUriType pulumi.StringPtrOutput `pulumi:"rewriteUriType"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Rule pulumi.StringPtrOutput `pulumi:"rule"`
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
 	// ‒ on: open.
 	// ‒ off: close.
 	RuleEnable pulumi.StringPtrOutput `pulumi:"ruleEnable"`
@@ -160,7 +160,7 @@ func GetRewriteUrlRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RewriteUrlRule resources.
 type rewriteUrlRuleState struct {
-	// ConfigId
+	// (Int) ConfigId
 	ConfigId *int `pulumi:"configId"`
 	// The desired query string to which you want to rewrite the query string in the original request.
 	QueryString *string `pulumi:"queryString"`
@@ -170,7 +170,7 @@ type rewriteUrlRuleState struct {
 	RewriteUriType *string `pulumi:"rewriteUriType"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Rule *string `pulumi:"rule"`
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
 	// ‒ on: open.
 	// ‒ off: close.
 	RuleEnable *string `pulumi:"ruleEnable"`
@@ -187,7 +187,7 @@ type rewriteUrlRuleState struct {
 }
 
 type RewriteUrlRuleState struct {
-	// ConfigId
+	// (Int) ConfigId
 	ConfigId pulumi.IntPtrInput
 	// The desired query string to which you want to rewrite the query string in the original request.
 	QueryString pulumi.StringPtrInput
@@ -197,7 +197,7 @@ type RewriteUrlRuleState struct {
 	RewriteUriType pulumi.StringPtrInput
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Rule pulumi.StringPtrInput
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
 	// ‒ on: open.
 	// ‒ off: close.
 	RuleEnable pulumi.StringPtrInput
@@ -232,7 +232,7 @@ type rewriteUrlRuleArgs struct {
 	RewriteUriType *string `pulumi:"rewriteUriType"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Rule *string `pulumi:"rule"`
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
 	// ‒ on: open.
 	// ‒ off: close.
 	RuleEnable *string `pulumi:"ruleEnable"`
@@ -258,7 +258,7 @@ type RewriteUrlRuleArgs struct {
 	RewriteUriType pulumi.StringPtrInput
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Rule pulumi.StringPtrInput
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
 	// ‒ on: open.
 	// ‒ off: close.
 	RuleEnable pulumi.StringPtrInput
@@ -361,7 +361,7 @@ func (o RewriteUrlRuleOutput) ToRewriteUrlRuleOutputWithContext(ctx context.Cont
 	return o
 }
 
-// ConfigId
+// (Int) ConfigId
 func (o RewriteUrlRuleOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *RewriteUrlRule) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -386,7 +386,7 @@ func (o RewriteUrlRuleOutput) Rule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RewriteUrlRule) pulumi.StringPtrOutput { return v.Rule }).(pulumi.StringPtrOutput)
 }
 
-// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
 // ‒ on: open.
 // ‒ off: close.
 func (o RewriteUrlRuleOutput) RuleEnable() pulumi.StringPtrOutput {

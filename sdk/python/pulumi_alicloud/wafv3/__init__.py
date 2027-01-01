@@ -8,10 +8,13 @@ import typing
 # Export this package's modules as members:
 from .address_book import *
 from .defense_resource_group import *
+from .defense_resource_log_status import *
 from .defense_rule import *
 from .defense_template import *
 from .domain import *
 from .get_address_books import *
+from .get_defense_resource_log_statuses import *
+from .get_defense_resources import *
 from .get_defense_rules import *
 from .get_domains import *
 from .get_instances import *

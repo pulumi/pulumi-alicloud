@@ -146,56 +146,56 @@ public class PrimaryEndpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbEndpointDescription);
     }
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      * 
      */
     @Export(name="dbEndpointId", refs={String.class}, tree="[0]")
     private Output<String> dbEndpointId;
 
     /**
-     * @return The ID of the cluster endpoint.
+     * @return (String) The ID of the cluster endpoint.
      * 
      */
     public Output<String> dbEndpointId() {
         return this.dbEndpointId;
     }
     /**
-     * Type of endpoint.
+     * (String) Type of endpoint.
      * 
      */
     @Export(name="endpointType", refs={String.class}, tree="[0]")
     private Output<String> endpointType;
 
     /**
-     * @return Type of endpoint.
+     * @return (String) Type of endpoint.
      * 
      */
     public Output<String> endpointType() {
         return this.endpointType;
     }
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     public Output<Optional<String>> netType() {
         return Codegen.optional(this.netType);
     }
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Output<String> port() {
@@ -203,7 +203,8 @@ public class PrimaryEndpoint extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
@@ -212,7 +213,8 @@ public class PrimaryEndpoint extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
@@ -220,28 +222,28 @@ public class PrimaryEndpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sslAutoRotate);
     }
     /**
-     * The specifies SSL certificate download link.
+     * (String) The specifies SSL certificate download link.
      * 
      */
     @Export(name="sslCertificateUrl", refs={String.class}, tree="[0]")
     private Output<String> sslCertificateUrl;
 
     /**
-     * @return The specifies SSL certificate download link.
+     * @return (String) The specifies SSL certificate download link.
      * 
      */
     public Output<String> sslCertificateUrl() {
         return this.sslCertificateUrl;
     }
     /**
-     * The SSL connection string.
+     * (String) The SSL connection string.
      * 
      */
     @Export(name="sslConnectionString", refs={String.class}, tree="[0]")
     private Output<String> sslConnectionString;
 
     /**
-     * @return The SSL connection string.
+     * @return (String) The SSL connection string.
      * 
      */
     public Output<String> sslConnectionString() {
@@ -262,14 +264,14 @@ public class PrimaryEndpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sslEnabled);
     }
     /**
-     * The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="sslExpireTime", refs={String.class}, tree="[0]")
     private Output<String> sslExpireTime;
 
     /**
-     * @return The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> sslExpireTime() {

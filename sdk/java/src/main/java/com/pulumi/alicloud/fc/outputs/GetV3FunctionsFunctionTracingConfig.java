@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionTracingConfig {
     /**
-     * @return Tracing parameters.
+     * @return (Map) Tracing parameters.
      * 
      */
     private Map<String,String> params;
     /**
-     * @return The tracing protocol type. Currently, only Jaeger is supported.
+     * @return (String) The tracing protocol type. Currently, only Jaeger is supported.
      * 
      */
     private String type;
 
     private GetV3FunctionsFunctionTracingConfig() {}
     /**
-     * @return Tracing parameters.
+     * @return (Map) Tracing parameters.
      * 
      */
     public Map<String,String> params() {
         return this.params;
     }
     /**
-     * @return The tracing protocol type. Currently, only Jaeger is supported.
+     * @return (String) The tracing protocol type. Currently, only Jaeger is supported.
      * 
      */
     public String type() {

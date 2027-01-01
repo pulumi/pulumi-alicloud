@@ -19,14 +19,14 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
     public static final HanaInstanceState Empty = new HanaInstanceState();
 
     /**
-     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      * 
      */
     @Import(name="alertSetting")
     private @Nullable Output<String> alertSetting;
 
     /**
-     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      * 
      */
     public Optional<Output<String>> alertSetting() {
@@ -49,14 +49,14 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of the Hana Instance.
+     * (String) The id of the Hana Instance.
      * 
      */
     @Import(name="hanaInstanceId")
     private @Nullable Output<String> hanaInstanceId;
 
     /**
-     * @return The id of the Hana Instance.
+     * @return (String) The id of the Hana Instance.
      * 
      */
     public Optional<Output<String>> hanaInstanceId() {
@@ -154,14 +154,14 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -266,7 +266,7 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hanaInstanceId The id of the Hana Instance.
+         * @param hanaInstanceId (String) The id of the Hana Instance.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hanaInstanceId The id of the Hana Instance.
+         * @param hanaInstanceId (String) The id of the Hana Instance.
          * 
          * @return builder
          * 
@@ -465,7 +465,7 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -476,7 +476,7 @@ public final class HanaInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

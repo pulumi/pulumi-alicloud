@@ -14,29 +14,32 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
     public sealed class GetEventSourcesSourceResult
     {
         /// <summary>
-        /// The detail describe of event source.
+        /// (String) The detail describe of event source.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The code name of event source.
+        /// (String) The code name of event source.
         /// </summary>
         public readonly string EventSourceName;
         /// <summary>
-        /// The config of external data source.
+        /// (Map) The config of external data source.
         /// </summary>
         public readonly ImmutableDictionary<string, string> ExternalSourceConfig;
         /// <summary>
-        /// The type of external data source.
+        /// (String) The type of external data source.
         /// </summary>
         public readonly string ExternalSourceType;
         /// <summary>
-        /// The ID of the Event Source.
+        /// (String) The ID of the Event Source.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to connect to an external data source.
+        /// (Bool) Whether to connect to an external data source.
         /// </summary>
         public readonly bool LinkedExternalSource;
+        /// <summary>
+        /// (String) The type of the event source.
+        /// </summary>
         public readonly string Type;
 
         [OutputConstructor]

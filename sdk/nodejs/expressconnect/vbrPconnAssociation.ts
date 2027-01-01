@@ -105,7 +105,7 @@ export class VbrPconnAssociation extends pulumi.CustomResource {
     }
 
     /**
-     * (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+     * (Computed, String) The circuit code provided by the operator for the physical connection.
      */
     declare public /*out*/ readonly circuitCode: pulumi.Output<string>;
     /**
@@ -147,7 +147,7 @@ export class VbrPconnAssociation extends pulumi.CustomResource {
      */
     declare public readonly physicalConnectionId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -155,7 +155,7 @@ export class VbrPconnAssociation extends pulumi.CustomResource {
      */
     declare public readonly vbrId: pulumi.Output<string>;
     /**
-     * VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * VLAN ID of the VBR. Valid values: `0` to `2999`.
      *
      * > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      */
@@ -220,7 +220,7 @@ export class VbrPconnAssociation extends pulumi.CustomResource {
  */
 export interface VbrPconnAssociationState {
     /**
-     * (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+     * (Computed, String) The circuit code provided by the operator for the physical connection.
      */
     circuitCode?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +262,7 @@ export interface VbrPconnAssociationState {
      */
     physicalConnectionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -270,7 +270,7 @@ export interface VbrPconnAssociationState {
      */
     vbrId?: pulumi.Input<string | undefined>;
     /**
-     * VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * VLAN ID of the VBR. Valid values: `0` to `2999`.
      *
      * > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      */
@@ -324,7 +324,7 @@ export interface VbrPconnAssociationArgs {
      */
     vbrId: pulumi.Input<string>;
     /**
-     * VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * VLAN ID of the VBR. Valid values: `0` to `2999`.
      *
      * > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      */

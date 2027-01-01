@@ -18,11 +18,14 @@ from . import outputs
 __all__ = [
     'SearchIndexSchema',
     'SearchIndexSchemaFieldSchema',
+    'SearchIndexSchemaFieldSchemaSubFieldSchema',
+    'SearchIndexSchemaFieldSchemaVectorOptions',
     'SearchIndexSchemaIndexSetting',
     'SearchIndexSchemaIndexSort',
     'SearchIndexSchemaIndexSortSorter',
     'TableDefinedColumn',
     'TablePrimaryKey',
+    'TableStreamSpecification',
     'TunnelChannel',
     'GetInstanceAttachmentsAttachmentResult',
     'GetInstancesInstanceResult',
@@ -63,7 +66,7 @@ class SearchIndexSchema(dict):
                  index_settings: Optional[Sequence['outputs.SearchIndexSchemaIndexSetting']] = None,
                  index_sorts: Optional[Sequence['outputs.SearchIndexSchemaIndexSort']] = None):
         """
-        :param Sequence['SearchIndexSchemaFieldSchemaArgs'] field_schemas: A list of field schemas. See `field_schema` below.
+        :param Sequence['SearchIndexSchemaFieldSchemaArgs'] field_schemas: A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `field_schema` below.
         :param Sequence['SearchIndexSchemaIndexSettingArgs'] index_settings: The settings of the search index, including routingFields. See `index_setting` below.
         :param Sequence['SearchIndexSchemaIndexSortArgs'] index_sorts: The presorting settings of the search index, including sorters. If no value is specified for the indexSort parameter, field values are sorted by primary key by default. See `index_sort` below.
         """
@@ -77,7 +80,7 @@ class SearchIndexSchema(dict):
     @pulumi.getter(name="fieldSchemas")
     def field_schemas(self) -> Sequence['outputs.SearchIndexSchemaFieldSchema']:
         """
-        A list of field schemas. See `field_schema` below.
+        A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `field_schema` below.
         """
         return pulumi.get(self, "field_schemas")
 
@@ -107,10 +110,20 @@ class SearchIndexSchemaFieldSchema(dict):
             suggest = "field_name"
         elif key == "fieldType":
             suggest = "field_type"
+        elif key == "dateFormatLists":
+            suggest = "date_format_lists"
         elif key == "enableSortAndAgg":
             suggest = "enable_sort_and_agg"
         elif key == "isArray":
             suggest = "is_array"
+        elif key == "isVirtualField":
+            suggest = "is_virtual_field"
+        elif key == "sourceFieldName":
+            suggest = "source_field_name"
+        elif key == "subFieldSchemas":
+            suggest = "sub_field_schemas"
+        elif key == "vectorOptions":
+            suggest = "vector_options"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in SearchIndexSchemaFieldSchema. Access the value via the '{suggest}' property getter instead.")
@@ -127,37 +140,59 @@ class SearchIndexSchemaFieldSchema(dict):
                  field_name: _builtins.str,
                  field_type: _builtins.str,
                  analyzer: Optional[_builtins.str] = None,
+                 date_format_lists: Optional[Sequence[_builtins.str]] = None,
                  enable_sort_and_agg: Optional[_builtins.bool] = None,
                  index: Optional[_builtins.bool] = None,
                  is_array: Optional[_builtins.bool] = None,
-                 store: Optional[_builtins.bool] = None):
+                 is_virtual_field: Optional[_builtins.bool] = None,
+                 source_field_name: Optional[_builtins.str] = None,
+                 store: Optional[_builtins.bool] = None,
+                 sub_field_schemas: Optional[Sequence['outputs.SearchIndexSchemaFieldSchemaSubFieldSchema']] = None,
+                 vector_options: Optional['outputs.SearchIndexSchemaFieldSchemaVectorOptions'] = None):
         """
-        :param _builtins.str field_name: The name of the field that is used to sort data. only required if sorter_type is FieldSort.
-        :param _builtins.str field_type: Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
-        :param _builtins.str analyzer: Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
-        :param _builtins.bool enable_sort_and_agg: Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enable_sort_and_agg is set to true.
-        :param _builtins.bool index: Specifies whether to enable indexing for the column. Type: Boolean.
-        :param _builtins.bool is_array: Specifies whether the value is an array. Type: Boolean.
-        :param _builtins.bool store: Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+        :param _builtins.str field_name: The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        :param _builtins.str field_type: Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+        :param _builtins.str analyzer: Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+        :param Sequence[_builtins.str] date_format_lists: Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        :param _builtins.bool enable_sort_and_agg: Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+        :param _builtins.bool index: Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+        :param _builtins.bool is_array: Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+        :param _builtins.bool is_virtual_field: Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        :param _builtins.str source_field_name: Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        :param _builtins.bool store: Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+        :param Sequence['SearchIndexSchemaFieldSchemaSubFieldSchemaArgs'] sub_field_schemas: The sub-fields of a top-level field whose `field_type` is `Nested`; required in that case. Only one nesting level is supported. See `sub_field_schemas` below. Available since v2.4.0.
+               
+               > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `is_array = true`, `store = true`, a non-empty `analyzer`, `enable_sort_and_agg = true` and `is_virtual_field = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+        :param 'SearchIndexSchemaFieldSchemaVectorOptionsArgs' vector_options: The vector settings of a field whose `field_type` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vector_options` below. Available since v2.4.0.
         """
         pulumi.set(__self__, "field_name", field_name)
         pulumi.set(__self__, "field_type", field_type)
         if analyzer is not None:
             pulumi.set(__self__, "analyzer", analyzer)
+        if date_format_lists is not None:
+            pulumi.set(__self__, "date_format_lists", date_format_lists)
         if enable_sort_and_agg is not None:
             pulumi.set(__self__, "enable_sort_and_agg", enable_sort_and_agg)
         if index is not None:
             pulumi.set(__self__, "index", index)
         if is_array is not None:
             pulumi.set(__self__, "is_array", is_array)
+        if is_virtual_field is not None:
+            pulumi.set(__self__, "is_virtual_field", is_virtual_field)
+        if source_field_name is not None:
+            pulumi.set(__self__, "source_field_name", source_field_name)
         if store is not None:
             pulumi.set(__self__, "store", store)
+        if sub_field_schemas is not None:
+            pulumi.set(__self__, "sub_field_schemas", sub_field_schemas)
+        if vector_options is not None:
+            pulumi.set(__self__, "vector_options", vector_options)
 
     @_builtins.property
     @pulumi.getter(name="fieldName")
     def field_name(self) -> _builtins.str:
         """
-        The name of the field that is used to sort data. only required if sorter_type is FieldSort.
+        The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
         """
         return pulumi.get(self, "field_name")
 
@@ -165,7 +200,7 @@ class SearchIndexSchemaFieldSchema(dict):
     @pulumi.getter(name="fieldType")
     def field_type(self) -> _builtins.str:
         """
-        Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+        Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
         """
         return pulumi.get(self, "field_type")
 
@@ -173,15 +208,23 @@ class SearchIndexSchemaFieldSchema(dict):
     @pulumi.getter
     def analyzer(self) -> Optional[_builtins.str]:
         """
-        Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+        Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
         """
         return pulumi.get(self, "analyzer")
+
+    @_builtins.property
+    @pulumi.getter(name="dateFormatLists")
+    def date_format_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        """
+        return pulumi.get(self, "date_format_lists")
 
     @_builtins.property
     @pulumi.getter(name="enableSortAndAgg")
     def enable_sort_and_agg(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enable_sort_and_agg is set to true.
+        Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
         """
         return pulumi.get(self, "enable_sort_and_agg")
 
@@ -189,7 +232,7 @@ class SearchIndexSchemaFieldSchema(dict):
     @pulumi.getter
     def index(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to enable indexing for the column. Type: Boolean.
+        Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
         """
         return pulumi.get(self, "index")
 
@@ -197,17 +240,267 @@ class SearchIndexSchemaFieldSchema(dict):
     @pulumi.getter(name="isArray")
     def is_array(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether the value is an array. Type: Boolean.
+        Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
         """
         return pulumi.get(self, "is_array")
+
+    @_builtins.property
+    @pulumi.getter(name="isVirtualField")
+    def is_virtual_field(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "is_virtual_field")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceFieldName")
+    def source_field_name(self) -> Optional[_builtins.str]:
+        """
+        Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        """
+        return pulumi.get(self, "source_field_name")
 
     @_builtins.property
     @pulumi.getter
     def store(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+        Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
         """
         return pulumi.get(self, "store")
+
+    @_builtins.property
+    @pulumi.getter(name="subFieldSchemas")
+    def sub_field_schemas(self) -> Optional[Sequence['outputs.SearchIndexSchemaFieldSchemaSubFieldSchema']]:
+        """
+        The sub-fields of a top-level field whose `field_type` is `Nested`; required in that case. Only one nesting level is supported. See `sub_field_schemas` below. Available since v2.4.0.
+
+        > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `is_array = true`, `store = true`, a non-empty `analyzer`, `enable_sort_and_agg = true` and `is_virtual_field = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+        """
+        return pulumi.get(self, "sub_field_schemas")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorOptions")
+    def vector_options(self) -> Optional['outputs.SearchIndexSchemaFieldSchemaVectorOptions']:
+        """
+        The vector settings of a field whose `field_type` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vector_options` below. Available since v2.4.0.
+        """
+        return pulumi.get(self, "vector_options")
+
+
+@pulumi.output_type
+class SearchIndexSchemaFieldSchemaSubFieldSchema(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fieldName":
+            suggest = "field_name"
+        elif key == "fieldType":
+            suggest = "field_type"
+        elif key == "dateFormatLists":
+            suggest = "date_format_lists"
+        elif key == "enableSortAndAgg":
+            suggest = "enable_sort_and_agg"
+        elif key == "isArray":
+            suggest = "is_array"
+        elif key == "isVirtualField":
+            suggest = "is_virtual_field"
+        elif key == "sourceFieldName":
+            suggest = "source_field_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SearchIndexSchemaFieldSchemaSubFieldSchema. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SearchIndexSchemaFieldSchemaSubFieldSchema.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SearchIndexSchemaFieldSchemaSubFieldSchema.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 field_name: _builtins.str,
+                 field_type: _builtins.str,
+                 analyzer: Optional[_builtins.str] = None,
+                 date_format_lists: Optional[Sequence[_builtins.str]] = None,
+                 enable_sort_and_agg: Optional[_builtins.bool] = None,
+                 index: Optional[_builtins.bool] = None,
+                 is_array: Optional[_builtins.bool] = None,
+                 is_virtual_field: Optional[_builtins.bool] = None,
+                 source_field_name: Optional[_builtins.str] = None,
+                 store: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str field_name: The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        :param _builtins.str field_type: Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+        :param _builtins.str analyzer: Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+        :param Sequence[_builtins.str] date_format_lists: Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        :param _builtins.bool enable_sort_and_agg: Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+        :param _builtins.bool index: Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+        :param _builtins.bool is_array: Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+        :param _builtins.bool is_virtual_field: Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        :param _builtins.str source_field_name: Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        :param _builtins.bool store: Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+        """
+        pulumi.set(__self__, "field_name", field_name)
+        pulumi.set(__self__, "field_type", field_type)
+        if analyzer is not None:
+            pulumi.set(__self__, "analyzer", analyzer)
+        if date_format_lists is not None:
+            pulumi.set(__self__, "date_format_lists", date_format_lists)
+        if enable_sort_and_agg is not None:
+            pulumi.set(__self__, "enable_sort_and_agg", enable_sort_and_agg)
+        if index is not None:
+            pulumi.set(__self__, "index", index)
+        if is_array is not None:
+            pulumi.set(__self__, "is_array", is_array)
+        if is_virtual_field is not None:
+            pulumi.set(__self__, "is_virtual_field", is_virtual_field)
+        if source_field_name is not None:
+            pulumi.set(__self__, "source_field_name", source_field_name)
+        if store is not None:
+            pulumi.set(__self__, "store", store)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> _builtins.str:
+        """
+        The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        """
+        return pulumi.get(self, "field_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> _builtins.str:
+        """
+        Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+        """
+        return pulumi.get(self, "field_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def analyzer(self) -> Optional[_builtins.str]:
+        """
+        Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "analyzer")
+
+    @_builtins.property
+    @pulumi.getter(name="dateFormatLists")
+    def date_format_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        """
+        return pulumi.get(self, "date_format_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="enableSortAndAgg")
+    def enable_sort_and_agg(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+        """
+        return pulumi.get(self, "enable_sort_and_agg")
+
+    @_builtins.property
+    @pulumi.getter
+    def index(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "index")
+
+    @_builtins.property
+    @pulumi.getter(name="isArray")
+    def is_array(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+        """
+        return pulumi.get(self, "is_array")
+
+    @_builtins.property
+    @pulumi.getter(name="isVirtualField")
+    def is_virtual_field(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "is_virtual_field")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceFieldName")
+    def source_field_name(self) -> Optional[_builtins.str]:
+        """
+        Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        """
+        return pulumi.get(self, "source_field_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def store(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+        """
+        return pulumi.get(self, "store")
+
+
+@pulumi.output_type
+class SearchIndexSchemaFieldSchemaVectorOptions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dataType":
+            suggest = "data_type"
+        elif key == "metricType":
+            suggest = "metric_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SearchIndexSchemaFieldSchemaVectorOptions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SearchIndexSchemaFieldSchemaVectorOptions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SearchIndexSchemaFieldSchemaVectorOptions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 data_type: Optional[_builtins.str] = None,
+                 dimension: Optional[_builtins.int] = None,
+                 metric_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str data_type: The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+        :param _builtins.int dimension: The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+        :param _builtins.str metric_type: The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dot_product`. Required by the service. Available since v2.4.0.
+        """
+        if data_type is not None:
+            pulumi.set(__self__, "data_type", data_type)
+        if dimension is not None:
+            pulumi.set(__self__, "dimension", dimension)
+        if metric_type is not None:
+            pulumi.set(__self__, "metric_type", metric_type)
+
+    @_builtins.property
+    @pulumi.getter(name="dataType")
+    def data_type(self) -> Optional[_builtins.str]:
+        """
+        The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+        """
+        return pulumi.get(self, "data_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def dimension(self) -> Optional[_builtins.int]:
+        """
+        The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+        """
+        return pulumi.get(self, "dimension")
+
+    @_builtins.property
+    @pulumi.getter(name="metricType")
+    def metric_type(self) -> Optional[_builtins.str]:
+        """
+        The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dot_product`. Required by the service. Available since v2.4.0.
+        """
+        return pulumi.get(self, "metric_type")
 
 
 @pulumi.output_type
@@ -291,10 +584,10 @@ class SearchIndexSchemaIndexSortSorter(dict):
                  order: Optional[_builtins.str] = None,
                  sorter_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str field_name: The name of the field that is used to sort data. only required if sorter_type is FieldSort.
-        :param _builtins.str mode: The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorter_type is FieldSort.
+        :param _builtins.str field_name: The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        :param _builtins.str mode: The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorter_type` is FieldSort.
         :param _builtins.str order: The sort order. Data can be sorted in ascending(`Asc`) or descending(`Desc`) order. Default value: `Asc`.
-        :param _builtins.str sorter_type: Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+        :param _builtins.str sorter_type: Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
         """
         if field_name is not None:
             pulumi.set(__self__, "field_name", field_name)
@@ -309,7 +602,7 @@ class SearchIndexSchemaIndexSortSorter(dict):
     @pulumi.getter(name="fieldName")
     def field_name(self) -> Optional[_builtins.str]:
         """
-        The name of the field that is used to sort data. only required if sorter_type is FieldSort.
+        The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
         """
         return pulumi.get(self, "field_name")
 
@@ -317,7 +610,7 @@ class SearchIndexSchemaIndexSortSorter(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorter_type is FieldSort.
+        The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorter_type` is FieldSort.
         """
         return pulumi.get(self, "mode")
 
@@ -333,7 +626,7 @@ class SearchIndexSchemaIndexSortSorter(dict):
     @pulumi.getter(name="sorterType")
     def sorter_type(self) -> Optional[_builtins.str]:
         """
-        Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+        Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
         """
         return pulumi.get(self, "sorter_type")
 
@@ -369,15 +662,36 @@ class TableDefinedColumn(dict):
 
 @pulumi.output_type
 class TablePrimaryKey(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoIncrement":
+            suggest = "auto_increment"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TablePrimaryKey. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TablePrimaryKey.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TablePrimaryKey.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  name: _builtins.str,
-                 type: _builtins.str):
+                 type: _builtins.str,
+                 auto_increment: Optional[_builtins.bool] = None):
         """
         :param _builtins.str name: Name for primary key.
         :param _builtins.str type: Type for primary key. Only `Integer`, `String` or `Binary` is allowed.
+        :param _builtins.bool auto_increment: Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `auto_increment`. Changing this field forces a new resource.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
+        if auto_increment is not None:
+            pulumi.set(__self__, "auto_increment", auto_increment)
 
     @_builtins.property
     @pulumi.getter
@@ -394,6 +708,64 @@ class TablePrimaryKey(dict):
         Type for primary key. Only `Integer`, `String` or `Binary` is allowed.
         """
         return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="autoIncrement")
+    def auto_increment(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `auto_increment`. Changing this field forces a new resource.
+        """
+        return pulumi.get(self, "auto_increment")
+
+
+@pulumi.output_type
+class TableStreamSpecification(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enableStream":
+            suggest = "enable_stream"
+        elif key == "expirationTime":
+            suggest = "expiration_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TableStreamSpecification. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TableStreamSpecification.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TableStreamSpecification.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable_stream: Optional[_builtins.bool] = None,
+                 expiration_time: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enable_stream: Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `stream_specification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+        :param _builtins.int expiration_time: The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enable_stream` is `true` and only takes effect with it; when `enable_stream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+        """
+        if enable_stream is not None:
+            pulumi.set(__self__, "enable_stream", enable_stream)
+        if expiration_time is not None:
+            pulumi.set(__self__, "expiration_time", expiration_time)
+
+    @_builtins.property
+    @pulumi.getter(name="enableStream")
+    def enable_stream(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `stream_specification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+        """
+        return pulumi.get(self, "enable_stream")
+
+    @_builtins.property
+    @pulumi.getter(name="expirationTime")
+    def expiration_time(self) -> Optional[_builtins.int]:
+        """
+        The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enable_stream` is `true` and only takes effect with it; when `enable_stream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+        """
+        return pulumi.get(self, "expiration_time")
 
 
 @pulumi.output_type
@@ -430,11 +802,11 @@ class TunnelChannel(dict):
                  channel_type: Optional[_builtins.str] = None,
                  client_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str channel_id: The id of the channel.
-        :param _builtins.int channel_rpo: The latest consumption time of the channel, unix time in nanosecond.
-        :param _builtins.str channel_status: The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
-        :param _builtins.str channel_type: The type of the channel, valid values: `BaseData`, `Stream`.
-        :param _builtins.str client_id: The client id of the channel.
+        :param _builtins.str channel_id: (String) The id of the channel.
+        :param _builtins.int channel_rpo: (Int) The latest consumption time of the channel, unix time in nanosecond.
+        :param _builtins.str channel_status: (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        :param _builtins.str channel_type: (String) The type of the channel, valid values: `BaseData`, `Stream`.
+        :param _builtins.str client_id: (String) The client id of the channel.
         """
         if channel_id is not None:
             pulumi.set(__self__, "channel_id", channel_id)
@@ -451,7 +823,7 @@ class TunnelChannel(dict):
     @pulumi.getter(name="channelId")
     def channel_id(self) -> Optional[_builtins.str]:
         """
-        The id of the channel.
+        (String) The id of the channel.
         """
         return pulumi.get(self, "channel_id")
 
@@ -459,7 +831,7 @@ class TunnelChannel(dict):
     @pulumi.getter(name="channelRpo")
     def channel_rpo(self) -> Optional[_builtins.int]:
         """
-        The latest consumption time of the channel, unix time in nanosecond.
+        (Int) The latest consumption time of the channel, unix time in nanosecond.
         """
         return pulumi.get(self, "channel_rpo")
 
@@ -467,7 +839,7 @@ class TunnelChannel(dict):
     @pulumi.getter(name="channelStatus")
     def channel_status(self) -> Optional[_builtins.str]:
         """
-        The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
         """
         return pulumi.get(self, "channel_status")
 
@@ -475,7 +847,7 @@ class TunnelChannel(dict):
     @pulumi.getter(name="channelType")
     def channel_type(self) -> Optional[_builtins.str]:
         """
-        The type of the channel, valid values: `BaseData`, `Stream`.
+        (String) The type of the channel, valid values: `BaseData`, `Stream`.
         """
         return pulumi.get(self, "channel_type")
 
@@ -483,7 +855,7 @@ class TunnelChannel(dict):
     @pulumi.getter(name="clientId")
     def client_id(self) -> Optional[_builtins.str]:
         """
-        The client id of the channel.
+        (String) The client id of the channel.
         """
         return pulumi.get(self, "client_id")
 
@@ -499,13 +871,13 @@ class GetInstanceAttachmentsAttachmentResult(dict):
                  vpc_id: _builtins.str,
                  vpc_name: _builtins.str):
         """
-        :param _builtins.str domain: The domain of the instance attachment.
-        :param _builtins.str endpoint: The access endpoint of the instance attachment.
-        :param _builtins.str id: The resource ID, the value is same as "instance_name".
+        :param _builtins.str domain: (String) The domain of the instance attachment.
+        :param _builtins.str endpoint: (String) The access endpoint of the instance attachment.
+        :param _builtins.str id: (String) The resource ID, the value is same as "`instance_name`".
         :param _builtins.str instance_name: The name of OTS instance.
-        :param _builtins.str region: The region of the instance attachment.
-        :param _builtins.str vpc_id: The ID of attaching VPC to instance.
-        :param _builtins.str vpc_name: The name of attaching VPC to instance.
+        :param _builtins.str region: (String) The region of the instance attachment.
+        :param _builtins.str vpc_id: (String) The ID of attaching VPC to instance.
+        :param _builtins.str vpc_name: (String) The name of attaching VPC to instance.
         """
         pulumi.set(__self__, "domain", domain)
         pulumi.set(__self__, "endpoint", endpoint)
@@ -519,7 +891,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The domain of the instance attachment.
+        (String) The domain of the instance attachment.
         """
         return pulumi.get(self, "domain")
 
@@ -527,7 +899,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The access endpoint of the instance attachment.
+        (String) The access endpoint of the instance attachment.
         """
         return pulumi.get(self, "endpoint")
 
@@ -535,7 +907,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID, the value is same as "instance_name".
+        (String) The resource ID, the value is same as "`instance_name`".
         """
         return pulumi.get(self, "id")
 
@@ -551,7 +923,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The region of the instance attachment.
+        (String) The region of the instance attachment.
         """
         return pulumi.get(self, "region")
 
@@ -559,7 +931,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of attaching VPC to instance.
+        (String) The ID of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -567,7 +939,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> _builtins.str:
         """
-        The name of attaching VPC to instance.
+        (String) The name of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -590,19 +962,20 @@ class GetInstancesInstanceResult(dict):
                  tags: Mapping[str, _builtins.str],
                  user_id: _builtins.str):
         """
-        :param _builtins.str cluster_type: The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
-        :param _builtins.str create_time: The create time of the instance.
-        :param _builtins.str description: The description of the instance.
-        :param _builtins.str id: ID of the instance.
-        :param _builtins.str name: Instance name.
-        :param Sequence[_builtins.str] network_source_acls: (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
-        :param Sequence[_builtins.str] network_type_acls: (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
-        :param _builtins.str policy: (Available since v1.221.0) instance policy, json string.
-        :param _builtins.int policy_version: (Available since v1.221.0) instance policy version.
-        :param _builtins.str resource_group_id: (Available since v1.221.0) The resource group the instance belongs to.
-        :param _builtins.str status: Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
-        :param _builtins.int table_quota: (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+        :param _builtins.str cluster_type: (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+        :param _builtins.str create_time: (String) The create time of the instance.
+        :param _builtins.str description: (String) The description of the instance.
+        :param _builtins.str id: (String) ID of the instance.
+        :param _builtins.str name: (String) Instance name.
+        :param Sequence[_builtins.str] network_source_acls: (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+        :param Sequence[_builtins.str] network_type_acls: (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+        :param _builtins.str policy: (String, Available since v1.221.0) instance policy, json string.
+        :param _builtins.int policy_version: (Int, Available since v1.221.0) instance policy version.
+        :param _builtins.str resource_group_id: (String, Available since v1.221.0) The resource group the instance belongs to.
+        :param _builtins.str status: (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+        :param _builtins.int table_quota: (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the instance. It must be in the format:
+               
                ```python
                import pulumi
                import pulumi_alicloud as alicloud
@@ -612,7 +985,7 @@ class GetInstancesInstanceResult(dict):
                    "tagKey2": "tagValue2",
                })
                ```
-        :param _builtins.str user_id: The user id of the instance.
+        :param _builtins.str user_id: (String) The user id of the instance.
         """
         pulumi.set(__self__, "cluster_type", cluster_type)
         pulumi.set(__self__, "create_time", create_time)
@@ -633,7 +1006,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+        (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -641,7 +1014,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of the instance.
+        (String) The create time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -649,7 +1022,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the instance.
+        (String) The description of the instance.
         """
         return pulumi.get(self, "description")
 
@@ -657,7 +1030,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -665,7 +1038,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Instance name.
+        (String) Instance name.
         """
         return pulumi.get(self, "name")
 
@@ -673,7 +1046,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkSourceAcls")
     def network_source_acls(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+        (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
         """
         return pulumi.get(self, "network_source_acls")
 
@@ -681,7 +1054,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkTypeAcls")
     def network_type_acls(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+        (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
         """
         return pulumi.get(self, "network_type_acls")
 
@@ -689,7 +1062,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        (Available since v1.221.0) instance policy, json string.
+        (String, Available since v1.221.0) instance policy, json string.
         """
         return pulumi.get(self, "policy")
 
@@ -697,7 +1070,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="policyVersion")
     def policy_version(self) -> _builtins.int:
         """
-        (Available since v1.221.0) instance policy version.
+        (Int, Available since v1.221.0) instance policy version.
         """
         return pulumi.get(self, "policy_version")
 
@@ -705,7 +1078,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        (Available since v1.221.0) The resource group the instance belongs to.
+        (String, Available since v1.221.0) The resource group the instance belongs to.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -713,7 +1086,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+        (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -721,7 +1094,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="tableQuota")
     def table_quota(self) -> _builtins.int:
         """
-        (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+        (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
         """
         return pulumi.get(self, "table_quota")
 
@@ -730,6 +1103,7 @@ class GetInstancesInstanceResult(dict):
     def tags(self) -> Mapping[str, _builtins.str]:
         """
         A map of tags assigned to the instance. It must be in the format:
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -746,7 +1120,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user id of the instance.
+        (String) The user id of the instance.
         """
         return pulumi.get(self, "user_id")
 
@@ -768,19 +1142,19 @@ class GetSearchIndexesIndexResult(dict):
                  table_name: _builtins.str,
                  time_to_live: _builtins.int):
         """
-        :param _builtins.int create_time: The creation time of the index.
-        :param _builtins.int current_sync_timestamp: Timestamp for sync phase.
-        :param _builtins.str id: The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
-        :param _builtins.str index_name: The index name of the OTS Table which could not be changed.
+        :param _builtins.int create_time: (Int) The creation time of the index.
+        :param _builtins.int current_sync_timestamp: (Int) Timestamp for sync phase.
+        :param _builtins.str id: (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+        :param _builtins.str index_name: (String) The index name of the OTS Table which could not be changed.
         :param _builtins.str instance_name: The name of OTS instance.
-        :param _builtins.int metering_last_update_time: Last update time for metering data..
-        :param _builtins.int reserved_read_cu: Reserve related resources for the index.
-        :param _builtins.int row_count: The number of rows of data for index.
-        :param _builtins.str schema: JSON representation of the schema of index.
-        :param _builtins.int storage_size: Storage space occupied by index.
-        :param _builtins.str sync_phase: The synchronization state of the index.
+        :param _builtins.int metering_last_update_time: (Int) Last update time for metering data.
+        :param _builtins.int reserved_read_cu: (Int) Reserve related resources for the index.
+        :param _builtins.int row_count: (Int) The number of rows of data for index.
+        :param _builtins.str schema: (String) JSON representation of the schema of index.
+        :param _builtins.int storage_size: (Int) Storage space occupied by index.
+        :param _builtins.str sync_phase: (String) The synchronization state of the index.
         :param _builtins.str table_name: The name of OTS table.
-        :param _builtins.int time_to_live: TTL of index.
+        :param _builtins.int time_to_live: (Int) TTL of index.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "current_sync_timestamp", current_sync_timestamp)
@@ -800,7 +1174,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The creation time of the index.
+        (Int) The creation time of the index.
         """
         return pulumi.get(self, "create_time")
 
@@ -808,7 +1182,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="currentSyncTimestamp")
     def current_sync_timestamp(self) -> _builtins.int:
         """
-        Timestamp for sync phase.
+        (Int) Timestamp for sync phase.
         """
         return pulumi.get(self, "current_sync_timestamp")
 
@@ -816,7 +1190,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+        (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
         """
         return pulumi.get(self, "id")
 
@@ -824,7 +1198,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="indexName")
     def index_name(self) -> _builtins.str:
         """
-        The index name of the OTS Table which could not be changed.
+        (String) The index name of the OTS Table which could not be changed.
         """
         return pulumi.get(self, "index_name")
 
@@ -840,7 +1214,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="meteringLastUpdateTime")
     def metering_last_update_time(self) -> _builtins.int:
         """
-        Last update time for metering data..
+        (Int) Last update time for metering data.
         """
         return pulumi.get(self, "metering_last_update_time")
 
@@ -848,7 +1222,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="reservedReadCu")
     def reserved_read_cu(self) -> _builtins.int:
         """
-        Reserve related resources for the index.
+        (Int) Reserve related resources for the index.
         """
         return pulumi.get(self, "reserved_read_cu")
 
@@ -856,7 +1230,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="rowCount")
     def row_count(self) -> _builtins.int:
         """
-        The number of rows of data for index.
+        (Int) The number of rows of data for index.
         """
         return pulumi.get(self, "row_count")
 
@@ -864,7 +1238,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter
     def schema(self) -> _builtins.str:
         """
-        JSON representation of the schema of index.
+        (String) JSON representation of the schema of index.
         """
         return pulumi.get(self, "schema")
 
@@ -872,7 +1246,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="storageSize")
     def storage_size(self) -> _builtins.int:
         """
-        Storage space occupied by index.
+        (Int) Storage space occupied by index.
         """
         return pulumi.get(self, "storage_size")
 
@@ -880,7 +1254,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="syncPhase")
     def sync_phase(self) -> _builtins.str:
         """
-        The synchronization state of the index.
+        (String) The synchronization state of the index.
         """
         return pulumi.get(self, "sync_phase")
 
@@ -896,7 +1270,7 @@ class GetSearchIndexesIndexResult(dict):
     @pulumi.getter(name="timeToLive")
     def time_to_live(self) -> _builtins.int:
         """
-        TTL of index.
+        (Int) TTL of index.
         """
         return pulumi.get(self, "time_to_live")
 
@@ -913,11 +1287,11 @@ class GetSecondaryIndexesIndexResult(dict):
                  table_name: _builtins.str):
         """
         :param Sequence[_builtins.str] defined_columns: A list of defined column for index, referenced from Table's primary keys or predefined columns.
-        :param _builtins.str id: The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
-        :param _builtins.str index_name: The index name of the OTS Table which could not be changed.
-        :param _builtins.str index_type: The index type of the OTS Table which could not be changed.
+        :param _builtins.str id: (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+        :param _builtins.str index_name: (String) The index name of the OTS Table which could not be changed.
+        :param _builtins.str index_type: (String) The index type of the OTS Table which could not be changed.
         :param _builtins.str instance_name: The name of OTS instance.
-        :param Sequence[_builtins.str] primary_keys: A list of primary keys for index, referenced from Table's primary keys or predefined columns.
+        :param Sequence[_builtins.str] primary_keys: (List) A list of primary keys for index, referenced from Table's primary keys or predefined columns.
         :param _builtins.str table_name: The name of OTS table.
         """
         pulumi.set(__self__, "defined_columns", defined_columns)
@@ -940,7 +1314,7 @@ class GetSecondaryIndexesIndexResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+        (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
         """
         return pulumi.get(self, "id")
 
@@ -948,7 +1322,7 @@ class GetSecondaryIndexesIndexResult(dict):
     @pulumi.getter(name="indexName")
     def index_name(self) -> _builtins.str:
         """
-        The index name of the OTS Table which could not be changed.
+        (String) The index name of the OTS Table which could not be changed.
         """
         return pulumi.get(self, "index_name")
 
@@ -956,7 +1330,7 @@ class GetSecondaryIndexesIndexResult(dict):
     @pulumi.getter(name="indexType")
     def index_type(self) -> _builtins.str:
         """
-        The index type of the OTS Table which could not be changed.
+        (String) The index type of the OTS Table which could not be changed.
         """
         return pulumi.get(self, "index_type")
 
@@ -972,7 +1346,7 @@ class GetSecondaryIndexesIndexResult(dict):
     @pulumi.getter(name="primaryKeys")
     def primary_keys(self) -> Sequence[_builtins.str]:
         """
-        A list of primary keys for index, referenced from Table's primary keys or predefined columns.
+        (List) A list of primary keys for index, referenced from Table's primary keys or predefined columns.
         """
         return pulumi.get(self, "primary_keys")
 
@@ -996,12 +1370,13 @@ class GetTablesTableResult(dict):
                  table_name: _builtins.str,
                  time_to_live: _builtins.int):
         """
-        :param _builtins.str id: ID of the table. The value is `<instance_name>:<table_name>`.
+        :param Sequence['GetTablesTableDefinedColumnArgs'] defined_columns: The property of `TableMeta` which indicates the structure information of a table.
+        :param _builtins.str id: (String) ID of the table. The value is `<instance_name>:<table_name>`.
         :param _builtins.str instance_name: The name of OTS instance.
-        :param _builtins.int max_version: The maximum number of versions stored in this table.
+        :param _builtins.int max_version: (Int) The maximum number of versions stored in this table.
         :param Sequence['GetTablesTablePrimaryKeyArgs'] primary_keys: The property of `TableMeta` which indicates the structure information of a table.
-        :param _builtins.str table_name: The table name of the OTS which could not be changed.
-        :param _builtins.int time_to_live: The retention time of data stored in this table.
+        :param _builtins.str table_name: (String) The table name of the OTS which could not be changed.
+        :param _builtins.int time_to_live: (Int) The retention time of data stored in this table.
         """
         pulumi.set(__self__, "defined_columns", defined_columns)
         pulumi.set(__self__, "id", id)
@@ -1014,13 +1389,16 @@ class GetTablesTableResult(dict):
     @_builtins.property
     @pulumi.getter(name="definedColumns")
     def defined_columns(self) -> Sequence['outputs.GetTablesTableDefinedColumnResult']:
+        """
+        The property of `TableMeta` which indicates the structure information of a table.
+        """
         return pulumi.get(self, "defined_columns")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the table. The value is `<instance_name>:<table_name>`.
+        (String) ID of the table. The value is `<instance_name>:<table_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -1036,7 +1414,7 @@ class GetTablesTableResult(dict):
     @pulumi.getter(name="maxVersion")
     def max_version(self) -> _builtins.int:
         """
-        The maximum number of versions stored in this table.
+        (Int) The maximum number of versions stored in this table.
         """
         return pulumi.get(self, "max_version")
 
@@ -1052,7 +1430,7 @@ class GetTablesTableResult(dict):
     @pulumi.getter(name="tableName")
     def table_name(self) -> _builtins.str:
         """
-        The table name of the OTS which could not be changed.
+        (String) The table name of the OTS which could not be changed.
         """
         return pulumi.get(self, "table_name")
 
@@ -1060,7 +1438,7 @@ class GetTablesTableResult(dict):
     @pulumi.getter(name="timeToLive")
     def time_to_live(self) -> _builtins.int:
         """
-        The retention time of data stored in this table.
+        (Int) The retention time of data stored in this table.
         """
         return pulumi.get(self, "time_to_live")
 
@@ -1070,17 +1448,27 @@ class GetTablesTableDefinedColumnResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  type: _builtins.str):
+        """
+        :param _builtins.str name: (String) Name for defined column.
+        :param _builtins.str type: (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        (String) Name for defined column.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         return pulumi.get(self, "type")
 
 
@@ -1089,17 +1477,27 @@ class GetTablesTablePrimaryKeyResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  type: _builtins.str):
+        """
+        :param _builtins.str name: (String) Name for defined column.
+        :param _builtins.str type: (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        (String) Name for defined column.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         return pulumi.get(self, "type")
 
 
@@ -1118,17 +1516,17 @@ class GetTunnelsTunnelResult(dict):
                  tunnel_stage: _builtins.str,
                  tunnel_type: _builtins.str):
         """
-        :param Sequence['GetTunnelsTunnelChannelArgs'] channels: The channels of OTS tunnel. Each element contains the following attributes:
-        :param _builtins.int create_time: The creation time of the Tunnel.
-        :param _builtins.bool expired: Whether the tunnel has expired.
-        :param _builtins.str id: The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
+        :param Sequence['GetTunnelsTunnelChannelArgs'] channels: The channels of OTS tunnel.
+        :param _builtins.int create_time: (Int) The creation time of the Tunnel.
+        :param _builtins.bool expired: (Bool) Whether the tunnel has expired.
+        :param _builtins.str id: (String) The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
         :param _builtins.str instance_name: The name of OTS instance.
         :param _builtins.str table_name: The name of OTS table.
-        :param _builtins.str tunnel_id: The tunnel id of the OTS which could not be changed.
-        :param _builtins.str tunnel_name: The tunnel name of the OTS which could not be changed.
-        :param _builtins.int tunnel_rpo: The latest consumption time of the tunnel, unix time in nanosecond.
-        :param _builtins.str tunnel_stage: The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
-        :param _builtins.str tunnel_type: The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+        :param _builtins.str tunnel_id: (String) The tunnel id of the OTS which could not be changed.
+        :param _builtins.str tunnel_name: (String) The tunnel name of the OTS which could not be changed.
+        :param _builtins.int tunnel_rpo: (Int) The latest consumption time of the tunnel, unix time in nanosecond.
+        :param _builtins.str tunnel_stage: (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+        :param _builtins.str tunnel_type: (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
         """
         pulumi.set(__self__, "channels", channels)
         pulumi.set(__self__, "create_time", create_time)
@@ -1146,7 +1544,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter
     def channels(self) -> Sequence['outputs.GetTunnelsTunnelChannelResult']:
         """
-        The channels of OTS tunnel. Each element contains the following attributes:
+        The channels of OTS tunnel.
         """
         return pulumi.get(self, "channels")
 
@@ -1154,7 +1552,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The creation time of the Tunnel.
+        (Int) The creation time of the Tunnel.
         """
         return pulumi.get(self, "create_time")
 
@@ -1162,7 +1560,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.bool:
         """
-        Whether the tunnel has expired.
+        (Bool) Whether the tunnel has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -1170,7 +1568,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
+        (String) The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -1194,7 +1592,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> _builtins.str:
         """
-        The tunnel id of the OTS which could not be changed.
+        (String) The tunnel id of the OTS which could not be changed.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -1202,7 +1600,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter(name="tunnelName")
     def tunnel_name(self) -> _builtins.str:
         """
-        The tunnel name of the OTS which could not be changed.
+        (String) The tunnel name of the OTS which could not be changed.
         """
         return pulumi.get(self, "tunnel_name")
 
@@ -1210,7 +1608,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter(name="tunnelRpo")
     def tunnel_rpo(self) -> _builtins.int:
         """
-        The latest consumption time of the tunnel, unix time in nanosecond.
+        (Int) The latest consumption time of the tunnel, unix time in nanosecond.
         """
         return pulumi.get(self, "tunnel_rpo")
 
@@ -1218,7 +1616,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter(name="tunnelStage")
     def tunnel_stage(self) -> _builtins.str:
         """
-        The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+        (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
         """
         return pulumi.get(self, "tunnel_stage")
 
@@ -1226,7 +1624,7 @@ class GetTunnelsTunnelResult(dict):
     @pulumi.getter(name="tunnelType")
     def tunnel_type(self) -> _builtins.str:
         """
-        The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+        (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
         """
         return pulumi.get(self, "tunnel_type")
 
@@ -1240,11 +1638,11 @@ class GetTunnelsTunnelChannelResult(dict):
                  channel_type: _builtins.str,
                  client_id: _builtins.str):
         """
-        :param _builtins.str channel_id: The id of the channel.
-        :param _builtins.int channel_rpo: The latest consumption time of the channel, unix time in nanosecond
-        :param _builtins.str channel_status: The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
-        :param _builtins.str channel_type: The type of the channel, valid values: `BaseData`, `Stream`.
-        :param _builtins.str client_id: The client id of the channel.
+        :param _builtins.str channel_id: (String) The id of the channel.
+        :param _builtins.int channel_rpo: (Int) The latest consumption time of the channel, unix time in nanosecond
+        :param _builtins.str channel_status: (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        :param _builtins.str channel_type: (String) The type of the channel, valid values: `BaseData`, `Stream`.
+        :param _builtins.str client_id: (String) The client id of the channel.
         """
         pulumi.set(__self__, "channel_id", channel_id)
         pulumi.set(__self__, "channel_rpo", channel_rpo)
@@ -1256,7 +1654,7 @@ class GetTunnelsTunnelChannelResult(dict):
     @pulumi.getter(name="channelId")
     def channel_id(self) -> _builtins.str:
         """
-        The id of the channel.
+        (String) The id of the channel.
         """
         return pulumi.get(self, "channel_id")
 
@@ -1264,7 +1662,7 @@ class GetTunnelsTunnelChannelResult(dict):
     @pulumi.getter(name="channelRpo")
     def channel_rpo(self) -> _builtins.int:
         """
-        The latest consumption time of the channel, unix time in nanosecond
+        (Int) The latest consumption time of the channel, unix time in nanosecond
         """
         return pulumi.get(self, "channel_rpo")
 
@@ -1272,7 +1670,7 @@ class GetTunnelsTunnelChannelResult(dict):
     @pulumi.getter(name="channelStatus")
     def channel_status(self) -> _builtins.str:
         """
-        The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
         """
         return pulumi.get(self, "channel_status")
 
@@ -1280,7 +1678,7 @@ class GetTunnelsTunnelChannelResult(dict):
     @pulumi.getter(name="channelType")
     def channel_type(self) -> _builtins.str:
         """
-        The type of the channel, valid values: `BaseData`, `Stream`.
+        (String) The type of the channel, valid values: `BaseData`, `Stream`.
         """
         return pulumi.get(self, "channel_type")
 
@@ -1288,7 +1686,7 @@ class GetTunnelsTunnelChannelResult(dict):
     @pulumi.getter(name="clientId")
     def client_id(self) -> _builtins.str:
         """
-        The client id of the channel.
+        (String) The client id of the channel.
         """
         return pulumi.get(self, "client_id")
 

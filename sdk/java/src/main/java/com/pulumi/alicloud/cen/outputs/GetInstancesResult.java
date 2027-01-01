@@ -21,29 +21,29 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of CEN instances IDs.
+     * @return (List) A list of CEN instances IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of CEN instances. Each element contains the following attributes:
+     * @return A list of CEN instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of CEN instances names.
+     * @return (List) A list of CEN instances names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return Status of the CEN instance, including &#34;Creating&#34;, &#34;Active&#34; and &#34;Deleting&#34;.
+     * @return (String) Status of the CEN instance, including &#34;Creating&#34;, &#34;Active&#34; and &#34;Deleting&#34;.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A map of tags assigned to the Cen Instance.
+     * @return (Map) A map of tags assigned to the Cen Instance.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -57,14 +57,14 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of CEN instances IDs.
+     * @return (List) A list of CEN instances IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of CEN instances. Each element contains the following attributes:
+     * @return A list of CEN instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -74,7 +74,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of CEN instances names.
+     * @return (List) A list of CEN instances names.
      * 
      */
     public List<String> names() {
@@ -84,14 +84,14 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Status of the CEN instance, including &#34;Creating&#34;, &#34;Active&#34; and &#34;Deleting&#34;.
+     * @return (String) Status of the CEN instance, including &#34;Creating&#34;, &#34;Active&#34; and &#34;Deleting&#34;.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the Cen Instance.
+     * @return (Map) A map of tags assigned to the Cen Instance.
      * 
      */
     public Map<String,String> tags() {

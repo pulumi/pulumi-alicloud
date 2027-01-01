@@ -15,6 +15,8 @@ import (
 // Each collection item represents a single `ingress` or `egress` permission rule.
 // The ID of the security group can be provided via a variable or the result from the other data source `ecs.getSecurityGroups`.
 //
+// > **NOTE:** Available since v1.9.1+.
+//
 // ## Example Usage
 //
 // The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -81,35 +83,35 @@ type GetSecurityGroupRulesArgs struct {
 	Direction *string `pulumi:"direction"`
 	// The ID of the security group that owns the rules.
 	GroupId string `pulumi:"groupId"`
-	// The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+	// The IP protocol. Supported values:
 	IpProtocol *string `pulumi:"ipProtocol"`
-	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
 	NicType *string `pulumi:"nicType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
 	Policy *string `pulumi:"policy"`
 }
 
 // A collection of values returned by getSecurityGroupRules.
 type GetSecurityGroupRulesResult struct {
-	// Authorization direction, `ingress` or `egress`.
+	// (String) Authorization direction, `ingress` or `egress`.
 	Direction *string `pulumi:"direction"`
-	// The description of the security group that owns the rules.
+	// (String) The description of the security group that owns the rules.
 	GroupDesc string `pulumi:"groupDesc"`
 	GroupId   string `pulumi:"groupId"`
-	// The name of the security group that owns the rules.
+	// (String) The name of the security group that owns the rules.
 	GroupName string `pulumi:"groupName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
+	// (String) The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
 	IpProtocol *string `pulumi:"ipProtocol"`
-	// Network type, `internet` or `intranet`.
+	// (String) Network type, `internet` or `intranet`.
 	NicType    *string `pulumi:"nicType"`
 	OutputFile *string `pulumi:"outputFile"`
-	// Authorization policy. Can be either `accept` or `drop`.
+	// (String) Authorization policy. Can be either `accept` or `drop`.
 	Policy *string `pulumi:"policy"`
-	// A list of security group rules. Each element contains the following attributes:
+	// A list of security group rules.
 	Rules []GetSecurityGroupRulesRule `pulumi:"rules"`
 }
 
@@ -124,13 +126,13 @@ type GetSecurityGroupRulesOutputArgs struct {
 	Direction pulumi.StringPtrInput `pulumi:"direction"`
 	// The ID of the security group that owns the rules.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+	// The IP protocol. Supported values:
 	IpProtocol pulumi.StringPtrInput `pulumi:"ipProtocol"`
-	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
 	NicType pulumi.StringPtrInput `pulumi:"nicType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
 	Policy pulumi.StringPtrInput `pulumi:"policy"`
 }
 
@@ -153,12 +155,12 @@ func (o GetSecurityGroupRulesResultOutput) ToGetSecurityGroupRulesResultOutputWi
 	return o
 }
 
-// Authorization direction, `ingress` or `egress`.
+// (String) Authorization direction, `ingress` or `egress`.
 func (o GetSecurityGroupRulesResultOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) *string { return v.Direction }).(pulumi.StringPtrOutput)
 }
 
-// The description of the security group that owns the rules.
+// (String) The description of the security group that owns the rules.
 func (o GetSecurityGroupRulesResultOutput) GroupDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) string { return v.GroupDesc }).(pulumi.StringOutput)
 }
@@ -167,7 +169,7 @@ func (o GetSecurityGroupRulesResultOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of the security group that owns the rules.
+// (String) The name of the security group that owns the rules.
 func (o GetSecurityGroupRulesResultOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) string { return v.GroupName }).(pulumi.StringOutput)
 }
@@ -177,12 +179,12 @@ func (o GetSecurityGroupRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
+// (String) The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
 func (o GetSecurityGroupRulesResultOutput) IpProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) *string { return v.IpProtocol }).(pulumi.StringPtrOutput)
 }
 
-// Network type, `internet` or `intranet`.
+// (String) Network type, `internet` or `intranet`.
 func (o GetSecurityGroupRulesResultOutput) NicType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) *string { return v.NicType }).(pulumi.StringPtrOutput)
 }
@@ -191,12 +193,12 @@ func (o GetSecurityGroupRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Authorization policy. Can be either `accept` or `drop`.
+// (String) Authorization policy. Can be either `accept` or `drop`.
 func (o GetSecurityGroupRulesResultOutput) Policy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) *string { return v.Policy }).(pulumi.StringPtrOutput)
 }
 
-// A list of security group rules. Each element contains the following attributes:
+// A list of security group rules.
 func (o GetSecurityGroupRulesResultOutput) Rules() GetSecurityGroupRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesResult) []GetSecurityGroupRulesRule { return v.Rules }).(GetSecurityGroupRulesRuleArrayOutput)
 }

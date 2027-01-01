@@ -19,14 +19,14 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
     public static final CommandArgs Empty = new CommandArgs();
 
     /**
-     * The Base64-encoded content of the command.
+     * The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
      * 
      */
     @Import(name="commandContent", required=true)
     private Output<String> commandContent;
 
     /**
-     * @return The Base64-encoded content of the command.
+     * @return The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
      * 
      */
     public Output<String> commandContent() {
@@ -49,14 +49,14 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to use custom parameters in the command to be created. Default to: false.
+     * Specifies whether to use custom parameters in the command to be created. Default value: `false`.
      * 
      */
     @Import(name="enableParameter")
     private @Nullable Output<Boolean> enableParameter;
 
     /**
-     * @return Specifies whether to use custom parameters in the command to be created. Default to: false.
+     * @return Specifies whether to use custom parameters in the command to be created. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> enableParameter() {
@@ -79,14 +79,14 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+     * The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
      * 
      */
     @Import(name="timeout")
     private @Nullable Output<Integer> timeout;
 
     /**
-     * @return The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+     * @return The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
      * 
      */
     public Optional<Output<Integer>> timeout() {
@@ -109,14 +109,14 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The execution path of the command in the ECS instance.
+     * The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:&#92;Windows&#92;System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
      * 
      */
     @Import(name="workingDir")
     private @Nullable Output<String> workingDir;
 
     /**
-     * @return The execution path of the command in the ECS instance.
+     * @return The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:&#92;Windows&#92;System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
      * 
      */
     public Optional<Output<String>> workingDir() {
@@ -154,7 +154,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandContent The Base64-encoded content of the command.
+         * @param commandContent The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandContent The Base64-encoded content of the command.
+         * @param commandContent The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableParameter Specifies whether to use custom parameters in the command to be created. Default to: false.
+         * @param enableParameter Specifies whether to use custom parameters in the command to be created. Default value: `false`.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableParameter Specifies whether to use custom parameters in the command to be created. Default to: false.
+         * @param enableParameter Specifies whether to use custom parameters in the command to be created. Default value: `false`.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeout The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+         * @param timeout The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeout The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+         * @param timeout The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workingDir The execution path of the command in the ECS instance.
+         * @param workingDir The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:&#92;Windows&#92;System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workingDir The execution path of the command in the ECS instance.
+         * @param workingDir The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:&#92;Windows&#92;System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
          * 
          * @return builder
          * 

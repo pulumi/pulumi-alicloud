@@ -19,14 +19,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
     public static final AlertRuleV2ConditionConfigSimpleEscalationArgs Empty = new AlertRuleV2ConditionConfigSimpleEscalationArgs();
 
     /**
-     * Trigger Condition List See `escalations` below.
+     * Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     @Import(name="escalations")
     private @Nullable Output<List<AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs>> escalations;
 
     /**
-     * @return Trigger Condition List See `escalations` below.
+     * @return Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs>>> escalations() {
@@ -34,14 +34,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
     }
 
     /**
-     * Metric name
+     * Metric name.
      * 
      */
     @Import(name="metricName")
     private @Nullable Output<String> metricName;
 
     /**
-     * @return Metric name
+     * @return Metric name.
      * 
      */
     public Optional<Output<String>> metricName() {
@@ -49,14 +49,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
     }
 
     /**
-     * Collection period (s)
+     * Collection period in seconds.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Collection period (s)
+     * @return Collection period in seconds.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -90,7 +90,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param escalations Trigger Condition List See `escalations` below.
+         * @param escalations Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          * 
          * @return builder
          * 
@@ -101,7 +101,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param escalations Trigger Condition List See `escalations` below.
+         * @param escalations Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          * 
          * @return builder
          * 
@@ -111,7 +111,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param escalations Trigger Condition List See `escalations` below.
+         * @param escalations Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param metricName Metric name
+         * @param metricName Metric name.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param metricName Metric name
+         * @param metricName Metric name.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param period Collection period (s)
+         * @param period Collection period in seconds.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationArgs extends com.pu
         }
 
         /**
-         * @param period Collection period (s)
+         * @param period Collection period in seconds.
          * 
          * @return builder
          * 

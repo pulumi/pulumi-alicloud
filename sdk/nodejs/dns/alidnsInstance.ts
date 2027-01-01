@@ -105,7 +105,7 @@ export class AlidnsInstance extends pulumi.CustomResource {
      */
     declare public readonly versionCode: pulumi.Output<string>;
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      */
     declare public /*out*/ readonly versionName: pulumi.Output<string>;
 
@@ -188,7 +188,7 @@ export interface AlidnsInstanceState {
      */
     versionCode?: pulumi.Input<string | undefined>;
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      */
     versionName?: pulumi.Input<string | undefined>;
 }

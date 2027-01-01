@@ -15,7 +15,7 @@ import (
 //
 // > **NOTE:** Available since v1.123.1.
 //
-// > **NOTE:** Destroying a `Subscription` instance fails with an error since v1.295.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.0.0-beta5. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 //
 // > **NOTE:** At present, to avoid some unnecessary regulation confusion, SLB can not support alicloud international account to create `PayByBandwidth` instance.
 //
@@ -69,6 +69,7 @@ import (
 //				LoadBalancerName: pulumi.String(slbLoadBalancerName),
 //				AddressType:      pulumi.String("intranet"),
 //				LoadBalancerSpec: pulumi.String("slb.s2.small"),
+//				VpcId:            loadBalancerNetwork.ID(),
 //				VswitchId:        loadBalancerSwitch.ID(),
 //				Tags: pulumi.StringMap{
 //					"info": pulumi.String("create for internet"),
@@ -86,9 +87,7 @@ import (
 //
 // ### Deleting `slb.ApplicationLoadBalancer` or removing it from your configuration
 //
-// The `slb.ApplicationLoadBalancer` resource allows you to manage `paymentType = "Subscription"` load balancer, but Terraform cannot destroy it.
-// Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Load Balancer.
-// You can resume managing the subscription load balancer via the AlibabaCloud Console.
+// The `slb.ApplicationLoadBalancer` resource can manage a `paymentType = "Subscription"` load balancer, but Terraform cannot destroy it. Running `terraform destroy` fails with an error and the instance remains in the state. To release the instance, unsubscribe it in the Alibaba Cloud console or wait for it to expire; to remove it from the state only, run `terraform state rm`.
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
@@ -104,17 +103,19 @@ type ApplicationLoadBalancer struct {
 
 	// Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
 	Address pulumi.StringOutput `pulumi:"address"`
-	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address.
+	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address. Valid values: `ipv4`, `ipv6`.
 	AddressIpVersion pulumi.StringPtrOutput `pulumi:"addressIpVersion"`
-	// The network type of the SLB instance. Valid values: ["internet", "intranet"]. If load balancer launched in VPC, this value must be `intranet`.
+	// The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be `intranet`.
 	// - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
 	// - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
 	AddressType pulumi.StringOutput `pulumi:"addressType"`
-	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored.
+	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
 	Bandwidth pulumi.IntPtrOutput `pulumi:"bandwidth"`
-	// Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+	// Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
 	DeleteProtection pulumi.StringPtrOutput `pulumi:"deleteProtection"`
-	// Support `PayBySpec` (default) and `PayByCLCU`, This parameter takes effect when the value of **payment_type** (instance payment mode) is **PayAsYouGo** (pay-as-you-go).
+	// Support `PayBySpec` and `PayByCLCU`. This parameter takes effect when the value of `paymentType` (instance payment mode) is `PayAsYouGo` (pay-as-you-go). Valid values: `PayBySpec`, `PayByCLCU`.
+	//
+	// > **NOTE:** This parameter `instanceChargeType` takes effect only if the `paymentType` value is `PayAsYouGo`. Only `PayByCLCU` is available on international sites. `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites); see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
 	// Valid values are `PayByBandwidth`, `PayByTraffic`. If this value is `PayByBandwidth`, then argument `addressType` must be `internet`. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`. Before version 1.10.1, the valid values are `paybybandwidth` and `paybytraffic`.
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
@@ -122,9 +123,11 @@ type ApplicationLoadBalancer struct {
 	// must contain only alphanumeric characters or hyphens, such as "-","/",".","_", and must not begin or end with a hyphen. If not specified,
 	// Terraform will autogenerate a name beginning with `tf-lb`.
 	LoadBalancerName pulumi.StringOutput `pulumi:"loadBalancerName"`
-	// The specification of the Server Load Balancer instance. Default to empty string indicating it is "Shared-Performance" instance.
-	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`,
-	// `slb.s3.small`, `slb.s3.medium`, `slb.s3.large` and `slb.s4.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`.
+	// The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance.
+	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.lcu.elastic`,
+	// `slb.s3.small`, `slb.s3.medium` and `slb.s3.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`. This parameter conflicts with `specification`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	LoadBalancerSpec pulumi.StringOutput `pulumi:"loadBalancerSpec"`
 	// The primary zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the [DescribeZone](https://help.aliyun.com/document_detail/27585.htm) API.
 	MasterZoneId pulumi.StringOutput `pulumi:"masterZoneId"`
@@ -138,13 +141,15 @@ type ApplicationLoadBalancer struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The billing method of the load balancer. Valid values are `PayAsYouGo` and `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Default to 1. Valid values: [1-9, 12, 24, 36]. This attribute is only used to create `Subscription` instance or modify the `PayAsYouGo` instance to `Subscription`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`. This attribute applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The id of resource group which the SLB belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The standby zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the DescribeZone API.
 	SlaveZoneId pulumi.StringOutput `pulumi:"slaveZoneId"`
-	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead.
+	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`. This parameter conflicts with `loadBalancerSpec`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	//
 	// > **NOTE:** A "Shared-Performance" instance can be changed to "Performance-guaranteed", but the change is irreversible.
 	//
@@ -152,15 +157,17 @@ type ApplicationLoadBalancer struct {
 	//
 	// > **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
 	//
-	// > **NOTE:** This parameter `instanceChargeType` is only valid for China sites and only if the `paymentType` value is `PayAsYouGo`.
-	//
 	// Deprecated: Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead
 	Specification pulumi.StringOutput `pulumi:"specification"`
-	// The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+	// The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource. The `tags` can have a maximum of 10 tag for every load balancer instance. This filed mark as `Computed` since v1.217.1.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The VSwitch ID to launch in. **Note:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
+	// The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+	VpcId pulumi.StringOutput `pulumi:"vpcId"`
+	// The VSwitch ID to launch in.
+	//
+	// > **NOTE:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
 }
 
@@ -196,17 +203,19 @@ func GetApplicationLoadBalancer(ctx *pulumi.Context,
 type applicationLoadBalancerState struct {
 	// Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
 	Address *string `pulumi:"address"`
-	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address.
+	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address. Valid values: `ipv4`, `ipv6`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The network type of the SLB instance. Valid values: ["internet", "intranet"]. If load balancer launched in VPC, this value must be `intranet`.
+	// The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be `intranet`.
 	// - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
 	// - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
 	AddressType *string `pulumi:"addressType"`
-	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored.
+	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+	// Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
 	DeleteProtection *string `pulumi:"deleteProtection"`
-	// Support `PayBySpec` (default) and `PayByCLCU`, This parameter takes effect when the value of **payment_type** (instance payment mode) is **PayAsYouGo** (pay-as-you-go).
+	// Support `PayBySpec` and `PayByCLCU`. This parameter takes effect when the value of `paymentType` (instance payment mode) is `PayAsYouGo` (pay-as-you-go). Valid values: `PayBySpec`, `PayByCLCU`.
+	//
+	// > **NOTE:** This parameter `instanceChargeType` takes effect only if the `paymentType` value is `PayAsYouGo`. Only `PayByCLCU` is available on international sites. `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites); see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// Valid values are `PayByBandwidth`, `PayByTraffic`. If this value is `PayByBandwidth`, then argument `addressType` must be `internet`. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`. Before version 1.10.1, the valid values are `paybybandwidth` and `paybytraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
@@ -214,9 +223,11 @@ type applicationLoadBalancerState struct {
 	// must contain only alphanumeric characters or hyphens, such as "-","/",".","_", and must not begin or end with a hyphen. If not specified,
 	// Terraform will autogenerate a name beginning with `tf-lb`.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
-	// The specification of the Server Load Balancer instance. Default to empty string indicating it is "Shared-Performance" instance.
-	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`,
-	// `slb.s3.small`, `slb.s3.medium`, `slb.s3.large` and `slb.s4.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`.
+	// The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance.
+	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.lcu.elastic`,
+	// `slb.s3.small`, `slb.s3.medium` and `slb.s3.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`. This parameter conflicts with `specification`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	LoadBalancerSpec *string `pulumi:"loadBalancerSpec"`
 	// The primary zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the [DescribeZone](https://help.aliyun.com/document_detail/27585.htm) API.
 	MasterZoneId *string `pulumi:"masterZoneId"`
@@ -230,13 +241,15 @@ type applicationLoadBalancerState struct {
 	Name *string `pulumi:"name"`
 	// The billing method of the load balancer. Valid values are `PayAsYouGo` and `Subscription`. Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Default to 1. Valid values: [1-9, 12, 24, 36]. This attribute is only used to create `Subscription` instance or modify the `PayAsYouGo` instance to `Subscription`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`. This attribute applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
 	Period *int `pulumi:"period"`
 	// The id of resource group which the SLB belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The standby zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the DescribeZone API.
 	SlaveZoneId *string `pulumi:"slaveZoneId"`
-	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead.
+	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`. This parameter conflicts with `loadBalancerSpec`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	//
 	// > **NOTE:** A "Shared-Performance" instance can be changed to "Performance-guaranteed", but the change is irreversible.
 	//
@@ -244,32 +257,36 @@ type applicationLoadBalancerState struct {
 	//
 	// > **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
 	//
-	// > **NOTE:** This parameter `instanceChargeType` is only valid for China sites and only if the `paymentType` value is `PayAsYouGo`.
-	//
 	// Deprecated: Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead
 	Specification *string `pulumi:"specification"`
-	// The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+	// The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource. The `tags` can have a maximum of 10 tag for every load balancer instance. This filed mark as `Computed` since v1.217.1.
 	Tags map[string]string `pulumi:"tags"`
-	// The VSwitch ID to launch in. **Note:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
+	// The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+	VpcId *string `pulumi:"vpcId"`
+	// The VSwitch ID to launch in.
+	//
+	// > **NOTE:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
 type ApplicationLoadBalancerState struct {
 	// Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
 	Address pulumi.StringPtrInput
-	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address.
+	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address. Valid values: `ipv4`, `ipv6`.
 	AddressIpVersion pulumi.StringPtrInput
-	// The network type of the SLB instance. Valid values: ["internet", "intranet"]. If load balancer launched in VPC, this value must be `intranet`.
+	// The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be `intranet`.
 	// - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
 	// - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
 	AddressType pulumi.StringPtrInput
-	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored.
+	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
 	Bandwidth pulumi.IntPtrInput
-	// Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+	// Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
 	DeleteProtection pulumi.StringPtrInput
-	// Support `PayBySpec` (default) and `PayByCLCU`, This parameter takes effect when the value of **payment_type** (instance payment mode) is **PayAsYouGo** (pay-as-you-go).
+	// Support `PayBySpec` and `PayByCLCU`. This parameter takes effect when the value of `paymentType` (instance payment mode) is `PayAsYouGo` (pay-as-you-go). Valid values: `PayBySpec`, `PayByCLCU`.
+	//
+	// > **NOTE:** This parameter `instanceChargeType` takes effect only if the `paymentType` value is `PayAsYouGo`. Only `PayByCLCU` is available on international sites. `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites); see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
 	InstanceChargeType pulumi.StringPtrInput
 	// Valid values are `PayByBandwidth`, `PayByTraffic`. If this value is `PayByBandwidth`, then argument `addressType` must be `internet`. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`. Before version 1.10.1, the valid values are `paybybandwidth` and `paybytraffic`.
 	InternetChargeType pulumi.StringPtrInput
@@ -277,9 +294,11 @@ type ApplicationLoadBalancerState struct {
 	// must contain only alphanumeric characters or hyphens, such as "-","/",".","_", and must not begin or end with a hyphen. If not specified,
 	// Terraform will autogenerate a name beginning with `tf-lb`.
 	LoadBalancerName pulumi.StringPtrInput
-	// The specification of the Server Load Balancer instance. Default to empty string indicating it is "Shared-Performance" instance.
-	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`,
-	// `slb.s3.small`, `slb.s3.medium`, `slb.s3.large` and `slb.s4.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`.
+	// The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance.
+	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.lcu.elastic`,
+	// `slb.s3.small`, `slb.s3.medium` and `slb.s3.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`. This parameter conflicts with `specification`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	LoadBalancerSpec pulumi.StringPtrInput
 	// The primary zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the [DescribeZone](https://help.aliyun.com/document_detail/27585.htm) API.
 	MasterZoneId pulumi.StringPtrInput
@@ -293,13 +312,15 @@ type ApplicationLoadBalancerState struct {
 	Name pulumi.StringPtrInput
 	// The billing method of the load balancer. Valid values are `PayAsYouGo` and `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Default to 1. Valid values: [1-9, 12, 24, 36]. This attribute is only used to create `Subscription` instance or modify the `PayAsYouGo` instance to `Subscription`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`. This attribute applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
 	Period pulumi.IntPtrInput
 	// The id of resource group which the SLB belongs.
 	ResourceGroupId pulumi.StringPtrInput
 	// The standby zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the DescribeZone API.
 	SlaveZoneId pulumi.StringPtrInput
-	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead.
+	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`. This parameter conflicts with `loadBalancerSpec`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	//
 	// > **NOTE:** A "Shared-Performance" instance can be changed to "Performance-guaranteed", but the change is irreversible.
 	//
@@ -307,15 +328,17 @@ type ApplicationLoadBalancerState struct {
 	//
 	// > **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
 	//
-	// > **NOTE:** This parameter `instanceChargeType` is only valid for China sites and only if the `paymentType` value is `PayAsYouGo`.
-	//
 	// Deprecated: Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead
 	Specification pulumi.StringPtrInput
-	// The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+	// The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource. The `tags` can have a maximum of 10 tag for every load balancer instance. This filed mark as `Computed` since v1.217.1.
 	Tags pulumi.StringMapInput
-	// The VSwitch ID to launch in. **Note:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
+	// The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+	VpcId pulumi.StringPtrInput
+	// The VSwitch ID to launch in.
+	//
+	// > **NOTE:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -332,17 +355,19 @@ func ApplicationLoadBalancerExists(ctx *pulumi.Context,
 type applicationLoadBalancerArgs struct {
 	// Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
 	Address *string `pulumi:"address"`
-	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address.
+	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address. Valid values: `ipv4`, `ipv6`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The network type of the SLB instance. Valid values: ["internet", "intranet"]. If load balancer launched in VPC, this value must be `intranet`.
+	// The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be `intranet`.
 	// - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
 	// - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
 	AddressType *string `pulumi:"addressType"`
-	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored.
+	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+	// Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
 	DeleteProtection *string `pulumi:"deleteProtection"`
-	// Support `PayBySpec` (default) and `PayByCLCU`, This parameter takes effect when the value of **payment_type** (instance payment mode) is **PayAsYouGo** (pay-as-you-go).
+	// Support `PayBySpec` and `PayByCLCU`. This parameter takes effect when the value of `paymentType` (instance payment mode) is `PayAsYouGo` (pay-as-you-go). Valid values: `PayBySpec`, `PayByCLCU`.
+	//
+	// > **NOTE:** This parameter `instanceChargeType` takes effect only if the `paymentType` value is `PayAsYouGo`. Only `PayByCLCU` is available on international sites. `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites); see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// Valid values are `PayByBandwidth`, `PayByTraffic`. If this value is `PayByBandwidth`, then argument `addressType` must be `internet`. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`. Before version 1.10.1, the valid values are `paybybandwidth` and `paybytraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
@@ -350,9 +375,11 @@ type applicationLoadBalancerArgs struct {
 	// must contain only alphanumeric characters or hyphens, such as "-","/",".","_", and must not begin or end with a hyphen. If not specified,
 	// Terraform will autogenerate a name beginning with `tf-lb`.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
-	// The specification of the Server Load Balancer instance. Default to empty string indicating it is "Shared-Performance" instance.
-	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`,
-	// `slb.s3.small`, `slb.s3.medium`, `slb.s3.large` and `slb.s4.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`.
+	// The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance.
+	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.lcu.elastic`,
+	// `slb.s3.small`, `slb.s3.medium` and `slb.s3.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`. This parameter conflicts with `specification`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	LoadBalancerSpec *string `pulumi:"loadBalancerSpec"`
 	// The primary zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the [DescribeZone](https://help.aliyun.com/document_detail/27585.htm) API.
 	MasterZoneId *string `pulumi:"masterZoneId"`
@@ -366,13 +393,15 @@ type applicationLoadBalancerArgs struct {
 	Name *string `pulumi:"name"`
 	// The billing method of the load balancer. Valid values are `PayAsYouGo` and `Subscription`. Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Default to 1. Valid values: [1-9, 12, 24, 36]. This attribute is only used to create `Subscription` instance or modify the `PayAsYouGo` instance to `Subscription`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`. This attribute applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
 	Period *int `pulumi:"period"`
 	// The id of resource group which the SLB belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The standby zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the DescribeZone API.
 	SlaveZoneId *string `pulumi:"slaveZoneId"`
-	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead.
+	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`. This parameter conflicts with `loadBalancerSpec`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	//
 	// > **NOTE:** A "Shared-Performance" instance can be changed to "Performance-guaranteed", but the change is irreversible.
 	//
@@ -380,15 +409,17 @@ type applicationLoadBalancerArgs struct {
 	//
 	// > **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
 	//
-	// > **NOTE:** This parameter `instanceChargeType` is only valid for China sites and only if the `paymentType` value is `PayAsYouGo`.
-	//
 	// Deprecated: Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead
 	Specification *string `pulumi:"specification"`
-	// The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+	// The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource. The `tags` can have a maximum of 10 tag for every load balancer instance. This filed mark as `Computed` since v1.217.1.
 	Tags map[string]string `pulumi:"tags"`
-	// The VSwitch ID to launch in. **Note:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
+	// The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+	VpcId *string `pulumi:"vpcId"`
+	// The VSwitch ID to launch in.
+	//
+	// > **NOTE:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -396,17 +427,19 @@ type applicationLoadBalancerArgs struct {
 type ApplicationLoadBalancerArgs struct {
 	// Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
 	Address pulumi.StringPtrInput
-	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address.
+	// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address. Valid values: `ipv4`, `ipv6`.
 	AddressIpVersion pulumi.StringPtrInput
-	// The network type of the SLB instance. Valid values: ["internet", "intranet"]. If load balancer launched in VPC, this value must be `intranet`.
+	// The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be `intranet`.
 	// - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
 	// - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
 	AddressType pulumi.StringPtrInput
-	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored.
+	// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
 	Bandwidth pulumi.IntPtrInput
-	// Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+	// Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
 	DeleteProtection pulumi.StringPtrInput
-	// Support `PayBySpec` (default) and `PayByCLCU`, This parameter takes effect when the value of **payment_type** (instance payment mode) is **PayAsYouGo** (pay-as-you-go).
+	// Support `PayBySpec` and `PayByCLCU`. This parameter takes effect when the value of `paymentType` (instance payment mode) is `PayAsYouGo` (pay-as-you-go). Valid values: `PayBySpec`, `PayByCLCU`.
+	//
+	// > **NOTE:** This parameter `instanceChargeType` takes effect only if the `paymentType` value is `PayAsYouGo`. Only `PayByCLCU` is available on international sites. `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites); see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
 	InstanceChargeType pulumi.StringPtrInput
 	// Valid values are `PayByBandwidth`, `PayByTraffic`. If this value is `PayByBandwidth`, then argument `addressType` must be `internet`. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`. Before version 1.10.1, the valid values are `paybybandwidth` and `paybytraffic`.
 	InternetChargeType pulumi.StringPtrInput
@@ -414,9 +447,11 @@ type ApplicationLoadBalancerArgs struct {
 	// must contain only alphanumeric characters or hyphens, such as "-","/",".","_", and must not begin or end with a hyphen. If not specified,
 	// Terraform will autogenerate a name beginning with `tf-lb`.
 	LoadBalancerName pulumi.StringPtrInput
-	// The specification of the Server Load Balancer instance. Default to empty string indicating it is "Shared-Performance" instance.
-	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`,
-	// `slb.s3.small`, `slb.s3.medium`, `slb.s3.large` and `slb.s4.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`.
+	// The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance.
+	// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.lcu.elastic`,
+	// `slb.s3.small`, `slb.s3.medium` and `slb.s3.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`. This parameter conflicts with `specification`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	LoadBalancerSpec pulumi.StringPtrInput
 	// The primary zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the [DescribeZone](https://help.aliyun.com/document_detail/27585.htm) API.
 	MasterZoneId pulumi.StringPtrInput
@@ -430,13 +465,15 @@ type ApplicationLoadBalancerArgs struct {
 	Name pulumi.StringPtrInput
 	// The billing method of the load balancer. Valid values are `PayAsYouGo` and `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Default to 1. Valid values: [1-9, 12, 24, 36]. This attribute is only used to create `Subscription` instance or modify the `PayAsYouGo` instance to `Subscription`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`. This attribute applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
 	Period pulumi.IntPtrInput
 	// The id of resource group which the SLB belongs.
 	ResourceGroupId pulumi.StringPtrInput
 	// The standby zone ID of the SLB instance. If not specified, the system will be randomly assigned. You can query the primary and standby zones in a region by calling the DescribeZone API.
 	SlaveZoneId pulumi.StringPtrInput
-	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead.
+	// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`. This parameter conflicts with `loadBalancerSpec`.
+	//
+	// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 	//
 	// > **NOTE:** A "Shared-Performance" instance can be changed to "Performance-guaranteed", but the change is irreversible.
 	//
@@ -444,15 +481,17 @@ type ApplicationLoadBalancerArgs struct {
 	//
 	// > **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
 	//
-	// > **NOTE:** This parameter `instanceChargeType` is only valid for China sites and only if the `paymentType` value is `PayAsYouGo`.
-	//
 	// Deprecated: Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead
 	Specification pulumi.StringPtrInput
-	// The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+	// The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource. The `tags` can have a maximum of 10 tag for every load balancer instance. This filed mark as `Computed` since v1.217.1.
 	Tags pulumi.StringMapInput
-	// The VSwitch ID to launch in. **Note:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
+	// The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+	VpcId pulumi.StringPtrInput
+	// The VSwitch ID to launch in.
+	//
+	// > **NOTE:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -548,29 +587,31 @@ func (o ApplicationLoadBalancerOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
 }
 
-// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address.
+// The IP version of the SLB instance to be created, which can be set to `ipv4` or `ipv6` . Default to `ipv4`. Now, only internet instance support `ipv6` address. Valid values: `ipv4`, `ipv6`.
 func (o ApplicationLoadBalancerOutput) AddressIpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringPtrOutput { return v.AddressIpVersion }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the SLB instance. Valid values: ["internet", "intranet"]. If load balancer launched in VPC, this value must be `intranet`.
+// The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be `intranet`.
 // - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
 // - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
 func (o ApplicationLoadBalancerOutput) AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.AddressType }).(pulumi.StringOutput)
 }
 
-// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored.
+// Valid value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
 func (o ApplicationLoadBalancerOutput) Bandwidth() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.IntPtrOutput { return v.Bandwidth }).(pulumi.IntPtrOutput)
 }
 
-// Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+// Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
 func (o ApplicationLoadBalancerOutput) DeleteProtection() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringPtrOutput { return v.DeleteProtection }).(pulumi.StringPtrOutput)
 }
 
-// Support `PayBySpec` (default) and `PayByCLCU`, This parameter takes effect when the value of **payment_type** (instance payment mode) is **PayAsYouGo** (pay-as-you-go).
+// Support `PayBySpec` and `PayByCLCU`. This parameter takes effect when the value of `paymentType` (instance payment mode) is `PayAsYouGo` (pay-as-you-go). Valid values: `PayBySpec`, `PayByCLCU`.
+//
+// > **NOTE:** This parameter `instanceChargeType` takes effect only if the `paymentType` value is `PayAsYouGo`. Only `PayByCLCU` is available on international sites. `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites); see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
 func (o ApplicationLoadBalancerOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
@@ -587,9 +628,11 @@ func (o ApplicationLoadBalancerOutput) LoadBalancerName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.LoadBalancerName }).(pulumi.StringOutput)
 }
 
-// The specification of the Server Load Balancer instance. Default to empty string indicating it is "Shared-Performance" instance.
-// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`,
-// `slb.s3.small`, `slb.s3.medium`, `slb.s3.large` and `slb.s4.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`.
+// The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance.
+// Launching "Performance-guaranteed" instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.lcu.elastic`,
+// `slb.s3.small`, `slb.s3.medium` and `slb.s3.large`. It will be ignored when `instanceChargeType = "PayByCLCU"`. This parameter conflicts with `specification`.
+//
+// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 func (o ApplicationLoadBalancerOutput) LoadBalancerSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.LoadBalancerSpec }).(pulumi.StringOutput)
 }
@@ -621,7 +664,7 @@ func (o ApplicationLoadBalancerOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Default to 1. Valid values: [1-9, 12, 24, 36]. This attribute is only used to create `Subscription` instance or modify the `PayAsYouGo` instance to `Subscription`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
+// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`. This attribute applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
 func (o ApplicationLoadBalancerOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
@@ -636,7 +679,9 @@ func (o ApplicationLoadBalancerOutput) SlaveZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.SlaveZoneId }).(pulumi.StringOutput)
 }
 
-// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead.
+// Field `specification` has been deprecated from provider version 1.123.1 New field `loadBalancerSpec` instead. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`. This parameter conflicts with `loadBalancerSpec`.
+//
+// > **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = "PayByCLCU"` instead.
 //
 // > **NOTE:** A "Shared-Performance" instance can be changed to "Performance-guaranteed", but the change is irreversible.
 //
@@ -644,14 +689,12 @@ func (o ApplicationLoadBalancerOutput) SlaveZoneId() pulumi.StringOutput {
 //
 // > **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
 //
-// > **NOTE:** This parameter `instanceChargeType` is only valid for China sites and only if the `paymentType` value is `PayAsYouGo`.
-//
 // Deprecated: Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead
 func (o ApplicationLoadBalancerOutput) Specification() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.Specification }).(pulumi.StringOutput)
 }
 
-// The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+// The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
 func (o ApplicationLoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -661,7 +704,14 @@ func (o ApplicationLoadBalancerOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The VSwitch ID to launch in. **Note:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
+// The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+func (o ApplicationLoadBalancerOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// The VSwitch ID to launch in.
+//
+// > **NOTE:** Required for a VPC SLB. If `addressType` is internet, it will be ignored.
 func (o ApplicationLoadBalancerOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationLoadBalancer) pulumi.StringPtrOutput { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

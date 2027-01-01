@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about IOT and how to use it, see [What is IOT](https://www.alibabacloud.com/help/en/product/30520.htm).
  *
- * > **NOTE:** Available in v1.115.0+
+ * > **NOTE:** Available since v1.115.0+
  *
  * ## Example Usage
  *
@@ -52,7 +52,7 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -61,7 +61,7 @@ export interface GetServiceResult {
  *
  * For information about IOT and how to use it, see [What is IOT](https://www.alibabacloud.com/help/en/product/30520.htm).
  *
- * > **NOTE:** Available in v1.115.0+
+ * > **NOTE:** Available since v1.115.0+
  *
  * ## Example Usage
  *

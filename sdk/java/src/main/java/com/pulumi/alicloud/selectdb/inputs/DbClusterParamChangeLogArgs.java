@@ -18,14 +18,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     public static final DbClusterParamChangeLogArgs Empty = new DbClusterParamChangeLogArgs();
 
     /**
-     * The id of parameter change.
+     * (Int) The id of parameter change.
      * 
      */
     @Import(name="configId")
     private @Nullable Output<Integer> configId;
 
     /**
-     * @return The id of parameter change.
+     * @return (Int) The id of parameter change.
      * 
      */
     public Optional<Output<Integer>> configId() {
@@ -33,14 +33,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * When the parameter change is created.
+     * (String) When the parameter change is created.
      * 
      */
     @Import(name="gmtCreated")
     private @Nullable Output<String> gmtCreated;
 
     /**
-     * @return When the parameter change is created.
+     * @return (String) When the parameter change is created.
      * 
      */
     public Optional<Output<String>> gmtCreated() {
@@ -48,14 +48,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * When the parameter change is modified.
+     * (String) When the parameter change is modified.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return When the parameter change is modified.
+     * @return (String) When the parameter change is modified.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -63,14 +63,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether the parameter changing is applied.
+     * (Bool) Whether the parameter changing is applied.
      * 
      */
     @Import(name="isApplied")
     private @Nullable Output<Boolean> isApplied;
 
     /**
-     * @return Whether the parameter changing is applied.
+     * @return (Bool) Whether the parameter changing is applied.
      * 
      */
     public Optional<Output<Boolean>> isApplied() {
@@ -78,14 +78,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Changed parameter name.
+     * (String) Changed parameter name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -93,14 +93,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The new value of parameter.
+     * (String) The new value of parameter.
      * 
      */
     @Import(name="newValue")
     private @Nullable Output<String> newValue;
 
     /**
-     * @return The new value of parameter.
+     * @return (String) The new value of parameter.
      * 
      */
     public Optional<Output<String>> newValue() {
@@ -108,14 +108,14 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The old value of parameter.
+     * (String) The old value of parameter.
      * 
      */
     @Import(name="oldValue")
     private @Nullable Output<String> oldValue;
 
     /**
-     * @return The old value of parameter.
+     * @return (String) The old value of parameter.
      * 
      */
     public Optional<Output<String>> oldValue() {
@@ -153,7 +153,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param configId The id of parameter change.
+         * @param configId (Int) The id of parameter change.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param configId The id of parameter change.
+         * @param configId (Int) The id of parameter change.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param gmtCreated When the parameter change is created.
+         * @param gmtCreated (String) When the parameter change is created.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param gmtCreated When the parameter change is created.
+         * @param gmtCreated (String) When the parameter change is created.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param gmtModified When the parameter change is modified.
+         * @param gmtModified (String) When the parameter change is modified.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param gmtModified When the parameter change is modified.
+         * @param gmtModified (String) When the parameter change is modified.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param isApplied Whether the parameter changing is applied.
+         * @param isApplied (Bool) Whether the parameter changing is applied.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param isApplied Whether the parameter changing is applied.
+         * @param isApplied (Bool) Whether the parameter changing is applied.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Changed parameter name.
+         * @param name (String) Changed parameter name.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Changed parameter name.
+         * @param name (String) Changed parameter name.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param newValue The new value of parameter.
+         * @param newValue (String) The new value of parameter.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param newValue The new value of parameter.
+         * @param newValue (String) The new value of parameter.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param oldValue The old value of parameter.
+         * @param oldValue (String) The old value of parameter.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class DbClusterParamChangeLogArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param oldValue The old value of parameter.
+         * @param oldValue (String) The old value of parameter.
          * 
          * @return builder
          * 

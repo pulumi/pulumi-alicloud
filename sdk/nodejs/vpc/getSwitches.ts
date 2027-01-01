@@ -123,7 +123,7 @@ export interface GetSwitchesArgs {
  */
 export interface GetSwitchesResult {
     /**
-     * CIDR block of the vSwitch.
+     * (String) CIDR block of the vSwitch.
      */
     readonly cidrBlock?: string;
     readonly dryRun?: boolean;
@@ -132,50 +132,50 @@ export interface GetSwitchesResult {
      */
     readonly id: string;
     /**
-     * A list of vSwitch IDs.
+     * (List) A list of vSwitch IDs.
      */
     readonly ids: string[];
     /**
-     * Whether the vSwitch is the default one in the region.
+     * (Bool) Whether the vSwitch is the default one in the region.
      */
     readonly isDefault?: boolean;
     readonly nameRegex?: string;
     /**
-     * A list of vSwitch names.
+     * (List) A list of vSwitch names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The resource group ID of the vSwitch.
+     * (String) The resource group ID of the vSwitch.
      */
     readonly resourceGroupId?: string;
     /**
-     * The route table ID of the vSwitch.
+     * (String) The route table ID of the vSwitch.
      */
     readonly routeTableId?: string;
     /**
-     * The status of the vSwitch.
+     * (String) The status of the vSwitch.
      */
     readonly status?: string;
     /**
-     * The Tags of the vSwitch.
+     * (Map) The Tags of the vSwitch.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * ID of the VPC that owns the vSwitch.
+     * (String) ID of the VPC that owns the vSwitch.
      */
     readonly vpcId?: string;
     /**
-     * Name of the vSwitch.
+     * (String) Name of the vSwitch.
      */
     readonly vswitchName?: string;
     readonly vswitchOwnerId?: number;
     /**
-     * A list of VSwitches. Each element contains the following attributes:
+     * A list of VSwitches.
      */
     readonly vswitches: outputs.vpc.GetSwitchesVswitch[];
     /**
-     * ID of the availability zone where the vSwitch is located.
+     * (String) ID of the availability zone where the vSwitch is located.
      */
     readonly zoneId?: string;
 }

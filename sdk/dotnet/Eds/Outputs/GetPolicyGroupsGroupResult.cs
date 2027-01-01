@@ -22,87 +22,87 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult> AuthorizeSecurityPolicyRules;
         /// <summary>
-        /// Whether to enable local camera redirection. Valid values: `On`, `Off`.
+        /// (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `On`, `Off`.
         /// </summary>
         public readonly string CameraRedirect;
         /// <summary>
-        /// The clipboard policy.
+        /// (String) The clipboard policy.
         /// </summary>
         public readonly string Clipboard;
         /// <summary>
-        /// The list of domain.
+        /// (String) The list of domain.
         /// </summary>
         public readonly string DomainList;
         /// <summary>
-        /// The count of eds.
+        /// (Int) The count of eds.
         /// </summary>
         public readonly int EdsCount;
         /// <summary>
-        /// The access of html5.
+        /// (String) The access of html5.
         /// </summary>
         public readonly string HtmlAccess;
         /// <summary>
-        /// The html5 file transfer.
+        /// (String) The html5 file transfer.
         /// </summary>
         public readonly string HtmlFileTransfer;
         /// <summary>
-        /// The ID of the Policy Group.
+        /// (String) The ID of the Policy Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Local drive redirect policy.
+        /// (String) Local drive redirect policy.
         /// </summary>
         public readonly string LocalDrive;
         /// <summary>
-        /// The policy group id.
+        /// (String) The policy group id.
         /// </summary>
         public readonly string PolicyGroupId;
         /// <summary>
-        /// The name of policy group.
+        /// (String) The name of policy group.
         /// </summary>
         public readonly string PolicyGroupName;
         /// <summary>
-        /// The type of policy group.
+        /// (String) The type of policy group.
         /// </summary>
         public readonly string PolicyGroupType;
         /// <summary>
-        /// Whether to enable screen recording. Valid values: `Off`, `Alltime`, `Period`.
+        /// (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `Off`, `Alltime`, `Period`.
         /// </summary>
         public readonly string Recording;
         /// <summary>
-        /// The end time of recording.
+        /// (String, Available in 1.171.0+) The end time of recording.
         /// </summary>
         public readonly string RecordingEndTime;
         /// <summary>
-        /// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+        /// (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
         /// </summary>
         public readonly int RecordingFps;
         /// <summary>
-        /// The start time of recording.
+        /// (String, Available in 1.171.0+) The start time of recording.
         /// </summary>
         public readonly string RecordingStartTime;
         /// <summary>
-        /// The status of policy.
+        /// The status of policy. Valid values: `AVAILABLE`, `CREATING`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The usb redirect policy.
+        /// (String) The usb redirect policy.
         /// </summary>
         public readonly string UsbRedirect;
         /// <summary>
-        /// The quality of visual.sae_ecdsae_nameecd_po
+        /// (String) The quality of the visual display.
         /// </summary>
         public readonly string VisualQuality;
         /// <summary>
-        /// The watermark policy.
+        /// (String) The watermark policy.
         /// </summary>
         public readonly string Watermark;
         /// <summary>
-        /// The watermark transparency.
+        /// (String) The watermark transparency.
         /// </summary>
         public readonly string WatermarkTransparency;
         /// <summary>
-        /// The type of watemark.
+        /// (String) The type of watemark.
         /// </summary>
         public readonly string WatermarkType;
 

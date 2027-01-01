@@ -67,7 +67,9 @@ class AccessConfigurationPermissionPolicy(dict):
         """
         :param _builtins.str permission_policy_name: The name of the policy.
         :param _builtins.str permission_policy_type: The type of the policy. Valid values: `System`, `Inline`.
-        :param _builtins.str permission_policy_document: The configurations of the inline policy. **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
+        :param _builtins.str permission_policy_document: The configurations of the inline policy.
+               
+               > **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
         """
         pulumi.set(__self__, "permission_policy_name", permission_policy_name)
         pulumi.set(__self__, "permission_policy_type", permission_policy_type)
@@ -94,7 +96,9 @@ class AccessConfigurationPermissionPolicy(dict):
     @pulumi.getter(name="permissionPolicyDocument")
     def permission_policy_document(self) -> Optional[_builtins.str]:
         """
-        The configurations of the inline policy. **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
+        The configurations of the inline policy.
+
+        > **NOTE:** If `permission_policy_type` is set to `Inline`, `permission_policy_document` is required.
         """
         return pulumi.get(self, "permission_policy_document")
 
@@ -254,18 +258,18 @@ class DirectoryPasswordPolicy(dict):
                  require_symbols: Optional[_builtins.bool] = None,
                  require_upper_case_chars: Optional[_builtins.bool] = None):
         """
-        :param _builtins.bool hard_expire: Whether to restrict login after Password Expiration
+        :param _builtins.bool hard_expire: (Bool) Whether to restrict login after Password Expiration
         :param _builtins.int max_login_attempts: Number of password retries.
         :param _builtins.int max_password_age: Password validity period.
-        :param _builtins.int max_password_length: Maximum password length.
+        :param _builtins.int max_password_length: (Int) Maximum password length.
         :param _builtins.int min_password_different_chars: The minimum number of different characters in a password.
         :param _builtins.int min_password_length: Minimum password length.
         :param _builtins.bool password_not_contain_username: Whether the user name is not allowed in the password.
         :param _builtins.int password_reuse_prevention: Historical password check policy.
-        :param _builtins.bool require_lower_case_chars: Whether lowercase letters are required in the password.
-        :param _builtins.bool require_numbers: Whether numbers are required in the password.
-        :param _builtins.bool require_symbols: Whether symbols are required in the password.
-        :param _builtins.bool require_upper_case_chars: Whether uppercase letters are required in the password.
+        :param _builtins.bool require_lower_case_chars: (Bool) Whether lowercase letters are required in the password.
+        :param _builtins.bool require_numbers: (Bool) Whether numbers are required in the password.
+        :param _builtins.bool require_symbols: (Bool) Whether symbols are required in the password.
+        :param _builtins.bool require_upper_case_chars: (Bool) Whether uppercase letters are required in the password.
         """
         if hard_expire is not None:
             pulumi.set(__self__, "hard_expire", hard_expire)
@@ -296,7 +300,7 @@ class DirectoryPasswordPolicy(dict):
     @pulumi.getter(name="hardExpire")
     def hard_expire(self) -> Optional[_builtins.bool]:
         """
-        Whether to restrict login after Password Expiration
+        (Bool) Whether to restrict login after Password Expiration
         """
         return pulumi.get(self, "hard_expire")
 
@@ -320,7 +324,7 @@ class DirectoryPasswordPolicy(dict):
     @pulumi.getter(name="maxPasswordLength")
     def max_password_length(self) -> Optional[_builtins.int]:
         """
-        Maximum password length.
+        (Int) Maximum password length.
         """
         return pulumi.get(self, "max_password_length")
 
@@ -360,7 +364,7 @@ class DirectoryPasswordPolicy(dict):
     @pulumi.getter(name="requireLowerCaseChars")
     def require_lower_case_chars(self) -> Optional[_builtins.bool]:
         """
-        Whether lowercase letters are required in the password.
+        (Bool) Whether lowercase letters are required in the password.
         """
         return pulumi.get(self, "require_lower_case_chars")
 
@@ -368,7 +372,7 @@ class DirectoryPasswordPolicy(dict):
     @pulumi.getter(name="requireNumbers")
     def require_numbers(self) -> Optional[_builtins.bool]:
         """
-        Whether numbers are required in the password.
+        (Bool) Whether numbers are required in the password.
         """
         return pulumi.get(self, "require_numbers")
 
@@ -376,7 +380,7 @@ class DirectoryPasswordPolicy(dict):
     @pulumi.getter(name="requireSymbols")
     def require_symbols(self) -> Optional[_builtins.bool]:
         """
-        Whether symbols are required in the password.
+        (Bool) Whether symbols are required in the password.
         """
         return pulumi.get(self, "require_symbols")
 
@@ -384,7 +388,7 @@ class DirectoryPasswordPolicy(dict):
     @pulumi.getter(name="requireUpperCaseChars")
     def require_upper_case_chars(self) -> Optional[_builtins.bool]:
         """
-        Whether uppercase letters are required in the password.
+        (Bool) Whether uppercase letters are required in the password.
         """
         return pulumi.get(self, "require_upper_case_chars")
 
@@ -436,13 +440,13 @@ class DirectorySamlIdentityProviderConfiguration(dict):
                  want_request_signed: Optional[_builtins.bool] = None):
         """
         :param _builtins.str binding_type: The Binding method for initiating a SAML request.
-        :param Sequence[_builtins.str] certificate_ids: Certificate ID list
-        :param _builtins.str create_time: CreateTime
+        :param Sequence[_builtins.str] certificate_ids: (List) Certificate ID list
+        :param _builtins.str create_time: (String) CreateTime
         :param _builtins.str encoded_metadata_document: EncodedMetadataDocument
         :param _builtins.str entity_id: EntityId
         :param _builtins.str login_url: LoginUrl
-        :param _builtins.str sso_status: SSOStatus
-        :param _builtins.str update_time: UpdateTime
+        :param _builtins.str sso_status: SSOStatus. Valid values: `Disabled`, `Enabled`.
+        :param _builtins.str update_time: (String) UpdateTime
         :param _builtins.bool want_request_signed: SP Request whether the signature is required
         """
         if binding_type is not None:
@@ -476,7 +480,7 @@ class DirectorySamlIdentityProviderConfiguration(dict):
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Certificate ID list
+        (List) Certificate ID list
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -484,7 +488,7 @@ class DirectorySamlIdentityProviderConfiguration(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> Optional[_builtins.str]:
         """
-        CreateTime
+        (String) CreateTime
         """
         return pulumi.get(self, "create_time")
 
@@ -516,7 +520,7 @@ class DirectorySamlIdentityProviderConfiguration(dict):
     @pulumi.getter(name="ssoStatus")
     def sso_status(self) -> Optional[_builtins.str]:
         """
-        SSOStatus
+        SSOStatus. Valid values: `Disabled`, `Enabled`.
         """
         return pulumi.get(self, "sso_status")
 
@@ -524,7 +528,7 @@ class DirectorySamlIdentityProviderConfiguration(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> Optional[_builtins.str]:
         """
-        UpdateTime
+        (String) UpdateTime
         """
         return pulumi.get(self, "update_time")
 
@@ -574,11 +578,11 @@ class DirectorySamlServiceProvider(dict):
                  entity_id: Optional[_builtins.str] = None,
                  support_encrypted_assertion: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str acs_url: ACS URL of SP.
+        :param _builtins.str acs_url: (String) ACS URL of SP.
         :param _builtins.str authn_sign_algo: Signature algorithms supported by AuthNRequest
         :param _builtins.str certificate_type: Type of certificate used for signing in the SSO process
-        :param _builtins.str encoded_metadata_document: SP metadata document (Base64 encoding).
-        :param _builtins.str entity_id: SP identity.
+        :param _builtins.str encoded_metadata_document: (String) SP metadata document (Base64 encoding).
+        :param _builtins.str entity_id: (String) SP identity.
         :param _builtins.bool support_encrypted_assertion: Whether IdP-side encryption of Assertion is supported.
         """
         if acs_url is not None:
@@ -598,7 +602,7 @@ class DirectorySamlServiceProvider(dict):
     @pulumi.getter(name="acsUrl")
     def acs_url(self) -> Optional[_builtins.str]:
         """
-        ACS URL of SP.
+        (String) ACS URL of SP.
         """
         return pulumi.get(self, "acs_url")
 
@@ -622,7 +626,7 @@ class DirectorySamlServiceProvider(dict):
     @pulumi.getter(name="encodedMetadataDocument")
     def encoded_metadata_document(self) -> Optional[_builtins.str]:
         """
-        SP metadata document (Base64 encoding).
+        (String) SP metadata document (Base64 encoding).
         """
         return pulumi.get(self, "encoded_metadata_document")
 
@@ -630,7 +634,7 @@ class DirectorySamlServiceProvider(dict):
     @pulumi.getter(name="entityId")
     def entity_id(self) -> Optional[_builtins.str]:
         """
-        SP identity.
+        (String) SP identity.
         """
         return pulumi.get(self, "entity_id")
 
@@ -718,8 +722,8 @@ class UserProvisioningUserProvisioningStatistic(dict):
                  failed_event_count: Optional[_builtins.int] = None,
                  gmt_latest_sync: Optional[_builtins.str] = None):
         """
-        :param _builtins.int failed_event_count: Number of failed events
-        :param _builtins.str gmt_latest_sync: Last Provisioning time
+        :param _builtins.int failed_event_count: (Int) Number of failed events
+        :param _builtins.str gmt_latest_sync: (String) Last Provisioning time
         """
         if failed_event_count is not None:
             pulumi.set(__self__, "failed_event_count", failed_event_count)
@@ -730,7 +734,7 @@ class UserProvisioningUserProvisioningStatistic(dict):
     @pulumi.getter(name="failedEventCount")
     def failed_event_count(self) -> Optional[_builtins.int]:
         """
-        Number of failed events
+        (Int) Number of failed events
         """
         return pulumi.get(self, "failed_event_count")
 
@@ -738,7 +742,7 @@ class UserProvisioningUserProvisioningStatistic(dict):
     @pulumi.getter(name="gmtLatestSync")
     def gmt_latest_sync(self) -> Optional[_builtins.str]:
         """
-        Last Provisioning time
+        (String) Last Provisioning time
         """
         return pulumi.get(self, "gmt_latest_sync")
 
@@ -759,16 +763,16 @@ class GetAccessAssignmentsAssignmentResult(dict):
                  target_type: _builtins.str):
         """
         :param _builtins.str access_configuration_id: Access configuration ID.
-        :param _builtins.str access_configuration_name: The name of the access configuration.
+        :param _builtins.str access_configuration_name: (String) The name of the access configuration.
         :param _builtins.str directory_id: Directory ID.
-        :param _builtins.str id: The ID of the Access Assignment.
-        :param _builtins.str principal_id: The ID of the access assignment.
-        :param _builtins.str principal_name: Cloud SSO identity name.
-        :param _builtins.str principal_type: Create the identity type of the access assignment, which can be a user or a user group.
+        :param _builtins.str id: (String) The ID of the Access Assignment.
+        :param _builtins.str principal_id: (String) The ID of the access assignment.
+        :param _builtins.str principal_name: (String) Cloud SSO identity name.
+        :param _builtins.str principal_type: Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
         :param _builtins.str target_id: The ID of the target to create the resource range.
-        :param _builtins.str target_name: Task target name.
-        :param _builtins.str target_path_name: The path name of the task target in the resource directory.
-        :param _builtins.str target_type: The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+        :param _builtins.str target_name: (String) Task target name.
+        :param _builtins.str target_path_name: (String) The path name of the task target in the resource directory.
+        :param _builtins.str target_type: The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
         """
         pulumi.set(__self__, "access_configuration_id", access_configuration_id)
         pulumi.set(__self__, "access_configuration_name", access_configuration_name)
@@ -794,7 +798,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="accessConfigurationName")
     def access_configuration_name(self) -> _builtins.str:
         """
-        The name of the access configuration.
+        (String) The name of the access configuration.
         """
         return pulumi.get(self, "access_configuration_name")
 
@@ -810,7 +814,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Access Assignment.
+        (String) The ID of the Access Assignment.
         """
         return pulumi.get(self, "id")
 
@@ -818,7 +822,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="principalId")
     def principal_id(self) -> _builtins.str:
         """
-        The ID of the access assignment.
+        (String) The ID of the access assignment.
         """
         return pulumi.get(self, "principal_id")
 
@@ -826,7 +830,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="principalName")
     def principal_name(self) -> _builtins.str:
         """
-        Cloud SSO identity name.
+        (String) Cloud SSO identity name.
         """
         return pulumi.get(self, "principal_name")
 
@@ -834,7 +838,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="principalType")
     def principal_type(self) -> _builtins.str:
         """
-        Create the identity type of the access assignment, which can be a user or a user group.
+        Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
         """
         return pulumi.get(self, "principal_type")
 
@@ -850,7 +854,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="targetName")
     def target_name(self) -> _builtins.str:
         """
-        Task target name.
+        (String) Task target name.
         """
         return pulumi.get(self, "target_name")
 
@@ -858,7 +862,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="targetPathName")
     def target_path_name(self) -> _builtins.str:
         """
-        The path name of the task target in the resource directory.
+        (String) The path name of the task target in the resource directory.
         """
         return pulumi.get(self, "target_path_name")
 
@@ -866,7 +870,7 @@ class GetAccessAssignmentsAssignmentResult(dict):
     @pulumi.getter(name="targetType")
     def target_type(self) -> _builtins.str:
         """
-        The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+        The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
         """
         return pulumi.get(self, "target_type")
 
@@ -885,16 +889,16 @@ class GetAccessConfigurationsConfigurationResult(dict):
                  session_duration: _builtins.int,
                  status_notifications: Sequence[_builtins.str]):
         """
-        :param _builtins.str access_configuration_id: The AccessConfigurationId of the Access Configuration.
-        :param _builtins.str access_configuration_name: The AccessConfigurationName of the Access Configuration.
-        :param _builtins.str create_time: The Created Time of the Directory.
-        :param _builtins.str description: The Description of the Directory.
+        :param _builtins.str access_configuration_id: (String) The AccessConfigurationId of the Access Configuration.
+        :param _builtins.str access_configuration_name: (String) The AccessConfigurationName of the Access Configuration.
+        :param _builtins.str create_time: (String) The Created Time of the Directory.
+        :param _builtins.str description: (String) The Description of the Directory.
         :param _builtins.str directory_id: The ID of the Directory.
-        :param _builtins.str id: The ID of the Access Configuration.
+        :param _builtins.str id: (String) The ID of the Access Configuration.
         :param Sequence['GetAccessConfigurationsConfigurationPermissionPolicyArgs'] permission_policies: The Policy List.
-        :param _builtins.str relay_state: The RelayState of the Access Configuration.
-        :param _builtins.int session_duration: The SessionDuration of the Access Configuration.
-        :param Sequence[_builtins.str] status_notifications: The StatusNotifications of the Access Configuration.
+        :param _builtins.str relay_state: (String) The RelayState of the Access Configuration.
+        :param _builtins.int session_duration: (Int) The SessionDuration of the Access Configuration.
+        :param Sequence[_builtins.str] status_notifications: (List) The StatusNotifications of the Access Configuration.
         """
         pulumi.set(__self__, "access_configuration_id", access_configuration_id)
         pulumi.set(__self__, "access_configuration_name", access_configuration_name)
@@ -911,7 +915,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="accessConfigurationId")
     def access_configuration_id(self) -> _builtins.str:
         """
-        The AccessConfigurationId of the Access Configuration.
+        (String) The AccessConfigurationId of the Access Configuration.
         """
         return pulumi.get(self, "access_configuration_id")
 
@@ -919,7 +923,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="accessConfigurationName")
     def access_configuration_name(self) -> _builtins.str:
         """
-        The AccessConfigurationName of the Access Configuration.
+        (String) The AccessConfigurationName of the Access Configuration.
         """
         return pulumi.get(self, "access_configuration_name")
 
@@ -927,7 +931,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Created Time of the Directory.
+        (String) The Created Time of the Directory.
         """
         return pulumi.get(self, "create_time")
 
@@ -935,7 +939,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Description of the Directory.
+        (String) The Description of the Directory.
         """
         return pulumi.get(self, "description")
 
@@ -951,7 +955,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Access Configuration.
+        (String) The ID of the Access Configuration.
         """
         return pulumi.get(self, "id")
 
@@ -967,7 +971,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="relayState")
     def relay_state(self) -> _builtins.str:
         """
-        The RelayState of the Access Configuration.
+        (String) The RelayState of the Access Configuration.
         """
         return pulumi.get(self, "relay_state")
 
@@ -975,7 +979,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="sessionDuration")
     def session_duration(self) -> _builtins.int:
         """
-        The SessionDuration of the Access Configuration.
+        (Int) The SessionDuration of the Access Configuration.
         """
         return pulumi.get(self, "session_duration")
 
@@ -983,7 +987,7 @@ class GetAccessConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="statusNotifications")
     def status_notifications(self) -> Sequence[_builtins.str]:
         """
-        The StatusNotifications of the Access Configuration.
+        (List) The StatusNotifications of the Access Configuration.
         """
         return pulumi.get(self, "status_notifications")
 
@@ -996,10 +1000,10 @@ class GetAccessConfigurationsConfigurationPermissionPolicyResult(dict):
                  permission_policy_name: _builtins.str,
                  permission_policy_type: _builtins.str):
         """
-        :param _builtins.str add_time: The Creation time of policy.
-        :param _builtins.str permission_policy_document: The Content of Policy.
-        :param _builtins.str permission_policy_name: The Policy Name of policy.
-        :param _builtins.str permission_policy_type: The Policy Type of policy. Valid values: `System`, `Inline`.
+        :param _builtins.str add_time: (String) The Creation time of policy.
+        :param _builtins.str permission_policy_document: (String) The Content of Policy.
+        :param _builtins.str permission_policy_name: (String) The Policy Name of policy.
+        :param _builtins.str permission_policy_type: (String) The Policy Type of policy. Valid values: `System`, `Inline`.
         """
         pulumi.set(__self__, "add_time", add_time)
         pulumi.set(__self__, "permission_policy_document", permission_policy_document)
@@ -1010,7 +1014,7 @@ class GetAccessConfigurationsConfigurationPermissionPolicyResult(dict):
     @pulumi.getter(name="addTime")
     def add_time(self) -> _builtins.str:
         """
-        The Creation time of policy.
+        (String) The Creation time of policy.
         """
         return pulumi.get(self, "add_time")
 
@@ -1018,7 +1022,7 @@ class GetAccessConfigurationsConfigurationPermissionPolicyResult(dict):
     @pulumi.getter(name="permissionPolicyDocument")
     def permission_policy_document(self) -> _builtins.str:
         """
-        The Content of Policy.
+        (String) The Content of Policy.
         """
         return pulumi.get(self, "permission_policy_document")
 
@@ -1026,7 +1030,7 @@ class GetAccessConfigurationsConfigurationPermissionPolicyResult(dict):
     @pulumi.getter(name="permissionPolicyName")
     def permission_policy_name(self) -> _builtins.str:
         """
-        The Policy Name of policy.
+        (String) The Policy Name of policy.
         """
         return pulumi.get(self, "permission_policy_name")
 
@@ -1034,7 +1038,7 @@ class GetAccessConfigurationsConfigurationPermissionPolicyResult(dict):
     @pulumi.getter(name="permissionPolicyType")
     def permission_policy_type(self) -> _builtins.str:
         """
-        The Policy Type of policy. Valid values: `System`, `Inline`.
+        (String) The Policy Type of policy. Valid values: `System`, `Inline`.
         """
         return pulumi.get(self, "permission_policy_type")
 
@@ -1052,14 +1056,14 @@ class GetDirectoriesDirectoryResult(dict):
                  scim_synchronization_status: _builtins.str,
                  tasks: Sequence['outputs.GetDirectoriesDirectoryTaskResult']):
         """
-        :param _builtins.str create_time: The CreateTime of the CloudSSO directory.
-        :param _builtins.str directory_id: The DirectoryId of the CloudSSO directory.
-        :param _builtins.str directory_name: The name of the CloudSSO directory.
-        :param _builtins.str id: The ID of the Directory.
-        :param _builtins.str mfa_authentication_status: The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
-        :param _builtins.str region: The Region of the CloudSSO directory.
+        :param _builtins.str create_time: (String) Saml identifies the creation time of the provider configuration.
+        :param _builtins.str directory_id: (String) The DirectoryId of the CloudSSO directory.
+        :param _builtins.str directory_name: (String) The name of the CloudSSO directory.
+        :param _builtins.str id: (String) The ID of the Directory.
+        :param _builtins.str mfa_authentication_status: (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        :param _builtins.str region: (String) The Region of the CloudSSO directory.
         :param Sequence['GetDirectoriesDirectorySamlIdentityProviderConfigurationArgs'] saml_identity_provider_configurations: The saml identity provider configuration.
-        :param _builtins.str scim_synchronization_status: The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        :param _builtins.str scim_synchronization_status: (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         :param Sequence['GetDirectoriesDirectoryTaskArgs'] tasks: Asynchronous Task Information Array.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -1076,7 +1080,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the CloudSSO directory.
+        (String) Saml identifies the creation time of the provider configuration.
         """
         return pulumi.get(self, "create_time")
 
@@ -1084,7 +1088,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> _builtins.str:
         """
-        The DirectoryId of the CloudSSO directory.
+        (String) The DirectoryId of the CloudSSO directory.
         """
         return pulumi.get(self, "directory_id")
 
@@ -1092,7 +1096,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="directoryName")
     def directory_name(self) -> _builtins.str:
         """
-        The name of the CloudSSO directory.
+        (String) The name of the CloudSSO directory.
         """
         return pulumi.get(self, "directory_name")
 
@@ -1100,7 +1104,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Directory.
+        (String) The ID of the Directory.
         """
         return pulumi.get(self, "id")
 
@@ -1108,7 +1112,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="mfaAuthenticationStatus")
     def mfa_authentication_status(self) -> _builtins.str:
         """
-        The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         """
         return pulumi.get(self, "mfa_authentication_status")
 
@@ -1116,7 +1120,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The Region of the CloudSSO directory.
+        (String) The Region of the CloudSSO directory.
         """
         return pulumi.get(self, "region")
 
@@ -1132,7 +1136,7 @@ class GetDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="scimSynchronizationStatus")
     def scim_synchronization_status(self) -> _builtins.str:
         """
-        The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         """
         return pulumi.get(self, "scim_synchronization_status")
 
@@ -1154,11 +1158,11 @@ class GetDirectoriesDirectorySamlIdentityProviderConfigurationResult(dict):
                  login_url: _builtins.str,
                  sso_status: _builtins.str):
         """
-        :param _builtins.str create_time: Saml identifies the creation time of the provider configuration.
-        :param _builtins.str encoded_metadata_document: Base64 encoded IdP metadata document.
-        :param _builtins.str entity_id: SAML IdPEntityID.
-        :param _builtins.str login_url: SAML IdP http-post Binding address.
-        :param _builtins.str sso_status: SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        :param _builtins.str create_time: (String) Saml identifies the creation time of the provider configuration.
+        :param _builtins.str encoded_metadata_document: (String) Base64 encoded IdP metadata document.
+        :param _builtins.str entity_id: (String) SAML IdPEntityID.
+        :param _builtins.str login_url: (String) SAML IdP http-post Binding address.
+        :param _builtins.str sso_status: (String) SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "encoded_metadata_document", encoded_metadata_document)
@@ -1170,7 +1174,7 @@ class GetDirectoriesDirectorySamlIdentityProviderConfigurationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Saml identifies the creation time of the provider configuration.
+        (String) Saml identifies the creation time of the provider configuration.
         """
         return pulumi.get(self, "create_time")
 
@@ -1178,7 +1182,7 @@ class GetDirectoriesDirectorySamlIdentityProviderConfigurationResult(dict):
     @pulumi.getter(name="encodedMetadataDocument")
     def encoded_metadata_document(self) -> _builtins.str:
         """
-        Base64 encoded IdP metadata document.
+        (String) Base64 encoded IdP metadata document.
         """
         return pulumi.get(self, "encoded_metadata_document")
 
@@ -1186,7 +1190,7 @@ class GetDirectoriesDirectorySamlIdentityProviderConfigurationResult(dict):
     @pulumi.getter(name="entityId")
     def entity_id(self) -> _builtins.str:
         """
-        SAML IdPEntityID.
+        (String) SAML IdPEntityID.
         """
         return pulumi.get(self, "entity_id")
 
@@ -1194,7 +1198,7 @@ class GetDirectoriesDirectorySamlIdentityProviderConfigurationResult(dict):
     @pulumi.getter(name="loginUrl")
     def login_url(self) -> _builtins.str:
         """
-        SAML IdP http-post Binding address.
+        (String) SAML IdP http-post Binding address.
         """
         return pulumi.get(self, "login_url")
 
@@ -1202,7 +1206,7 @@ class GetDirectoriesDirectorySamlIdentityProviderConfigurationResult(dict):
     @pulumi.getter(name="ssoStatus")
     def sso_status(self) -> _builtins.str:
         """
-        SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        (String) SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         """
         return pulumi.get(self, "sso_status")
 
@@ -1226,21 +1230,21 @@ class GetDirectoriesDirectoryTaskResult(dict):
                  task_id: _builtins.str,
                  task_type: _builtins.str):
         """
-        :param _builtins.str access_configuration_id: The ID of Access Configuration.
-        :param _builtins.str access_configuration_name: The Name of Access Configuration.
-        :param _builtins.str end_time: The End Time of Task.
-        :param _builtins.str failure_reason: the Reason for the Failure of  the task.
-        :param _builtins.str principal_id: The ID of Cloud SSO Identity.
-        :param _builtins.str principal_name: The Name of Cloud SSO Identity.
-        :param _builtins.str principal_type: The Type of Cloud SSO Identity.
-        :param _builtins.str start_time: The Start Time of Task.
-        :param _builtins.str status: The Task Status.
-        :param _builtins.str target_id: The Id of deploy target.
-        :param _builtins.str target_name: The Name of Deploy Target.
-        :param _builtins.str target_path: The Path in RD of Deploy Target.
-        :param _builtins.str target_type: The Type of Deploy Target.
-        :param _builtins.str task_id: The ID of the Task.
-        :param _builtins.str task_type: The Type of the Task.
+        :param _builtins.str access_configuration_id: (String) The ID of Access Configuration.
+        :param _builtins.str access_configuration_name: (String) The Name of Access Configuration.
+        :param _builtins.str end_time: (String) The End Time of Task.
+        :param _builtins.str failure_reason: (String) the Reason for the Failure of  the task.
+        :param _builtins.str principal_id: (String) The ID of Cloud SSO Identity.
+        :param _builtins.str principal_name: (String) The Name of Cloud SSO Identity.
+        :param _builtins.str principal_type: (String) The Type of Cloud SSO Identity.
+        :param _builtins.str start_time: (String) The Start Time of Task.
+        :param _builtins.str status: (String) The Task Status.
+        :param _builtins.str target_id: (String) The Id of deploy target.
+        :param _builtins.str target_name: (String) The Name of Deploy Target.
+        :param _builtins.str target_path: (String) The Path in RD of Deploy Target.
+        :param _builtins.str target_type: (String) The Type of Deploy Target.
+        :param _builtins.str task_id: (String) The ID of the Task.
+        :param _builtins.str task_type: (String) The Type of the Task.
         """
         pulumi.set(__self__, "access_configuration_id", access_configuration_id)
         pulumi.set(__self__, "access_configuration_name", access_configuration_name)
@@ -1262,7 +1266,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="accessConfigurationId")
     def access_configuration_id(self) -> _builtins.str:
         """
-        The ID of Access Configuration.
+        (String) The ID of Access Configuration.
         """
         return pulumi.get(self, "access_configuration_id")
 
@@ -1270,7 +1274,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="accessConfigurationName")
     def access_configuration_name(self) -> _builtins.str:
         """
-        The Name of Access Configuration.
+        (String) The Name of Access Configuration.
         """
         return pulumi.get(self, "access_configuration_name")
 
@@ -1278,7 +1282,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The End Time of Task.
+        (String) The End Time of Task.
         """
         return pulumi.get(self, "end_time")
 
@@ -1286,7 +1290,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="failureReason")
     def failure_reason(self) -> _builtins.str:
         """
-        the Reason for the Failure of  the task.
+        (String) the Reason for the Failure of  the task.
         """
         return pulumi.get(self, "failure_reason")
 
@@ -1294,7 +1298,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="principalId")
     def principal_id(self) -> _builtins.str:
         """
-        The ID of Cloud SSO Identity.
+        (String) The ID of Cloud SSO Identity.
         """
         return pulumi.get(self, "principal_id")
 
@@ -1302,7 +1306,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="principalName")
     def principal_name(self) -> _builtins.str:
         """
-        The Name of Cloud SSO Identity.
+        (String) The Name of Cloud SSO Identity.
         """
         return pulumi.get(self, "principal_name")
 
@@ -1310,7 +1314,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="principalType")
     def principal_type(self) -> _builtins.str:
         """
-        The Type of Cloud SSO Identity.
+        (String) The Type of Cloud SSO Identity.
         """
         return pulumi.get(self, "principal_type")
 
@@ -1318,7 +1322,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The Start Time of Task.
+        (String) The Start Time of Task.
         """
         return pulumi.get(self, "start_time")
 
@@ -1326,7 +1330,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The Task Status.
+        (String) The Task Status.
         """
         return pulumi.get(self, "status")
 
@@ -1334,7 +1338,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="targetId")
     def target_id(self) -> _builtins.str:
         """
-        The Id of deploy target.
+        (String) The Id of deploy target.
         """
         return pulumi.get(self, "target_id")
 
@@ -1342,7 +1346,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="targetName")
     def target_name(self) -> _builtins.str:
         """
-        The Name of Deploy Target.
+        (String) The Name of Deploy Target.
         """
         return pulumi.get(self, "target_name")
 
@@ -1350,7 +1354,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="targetPath")
     def target_path(self) -> _builtins.str:
         """
-        The Path in RD of Deploy Target.
+        (String) The Path in RD of Deploy Target.
         """
         return pulumi.get(self, "target_path")
 
@@ -1358,7 +1362,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="targetType")
     def target_type(self) -> _builtins.str:
         """
-        The Type of Deploy Target.
+        (String) The Type of Deploy Target.
         """
         return pulumi.get(self, "target_type")
 
@@ -1366,7 +1370,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="taskId")
     def task_id(self) -> _builtins.str:
         """
-        The ID of the Task.
+        (String) The ID of the Task.
         """
         return pulumi.get(self, "task_id")
 
@@ -1374,7 +1378,7 @@ class GetDirectoriesDirectoryTaskResult(dict):
     @pulumi.getter(name="taskType")
     def task_type(self) -> _builtins.str:
         """
-        The Type of the Task.
+        (String) The Type of the Task.
         """
         return pulumi.get(self, "task_type")
 
@@ -1390,13 +1394,13 @@ class GetGroupsGroupResult(dict):
                  id: _builtins.str,
                  provision_type: _builtins.str):
         """
-        :param _builtins.str create_time: The Created Time of the Directory.
-        :param _builtins.str description: The Description of the Directory.
+        :param _builtins.str create_time: (String) The Created Time of the Directory.
+        :param _builtins.str description: (String) The Description of the Directory.
         :param _builtins.str directory_id: The ID of the Directory.
-        :param _builtins.str group_id: The Group ID of the group.
-        :param _builtins.str group_name: The Name of the group.
-        :param _builtins.str id: The ID of the Group.
-        :param _builtins.str provision_type: The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+        :param _builtins.str group_id: (String) The Group ID of the group.
+        :param _builtins.str group_name: (String) The Name of the group.
+        :param _builtins.str id: (String) The ID of the Group.
+        :param _builtins.str provision_type: The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1410,7 +1414,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Created Time of the Directory.
+        (String) The Created Time of the Directory.
         """
         return pulumi.get(self, "create_time")
 
@@ -1418,7 +1422,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Description of the Directory.
+        (String) The Description of the Directory.
         """
         return pulumi.get(self, "description")
 
@@ -1434,7 +1438,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The Group ID of the group.
+        (String) The Group ID of the group.
         """
         return pulumi.get(self, "group_id")
 
@@ -1442,7 +1446,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The Name of the group.
+        (String) The Name of the group.
         """
         return pulumi.get(self, "group_name")
 
@@ -1450,7 +1454,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Group.
+        (String) The ID of the Group.
         """
         return pulumi.get(self, "id")
 
@@ -1458,7 +1462,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="provisionType")
     def provision_type(self) -> _builtins.str:
         """
-        The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+        The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
         """
         return pulumi.get(self, "provision_type")
 
@@ -1475,13 +1479,13 @@ class GetScimServerCredentialsCredentialResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The CreateTime of the resource.
-        :param _builtins.str credential_id: The CredentialId of the resource.
-        :param _builtins.str credential_secret: The CredentialSecret of the resource.
-        :param _builtins.str credential_type: The CredentialType of the resource.
+        :param _builtins.str create_time: (String) The CreateTime of the resource.
+        :param _builtins.str credential_id: (String) The CredentialId of the resource.
+        :param _builtins.str credential_secret: (String) The CredentialSecret of the resource.
+        :param _builtins.str credential_type: (String) The CredentialType of the resource.
         :param _builtins.str directory_id: The ID of the Directory.
-        :param _builtins.str expire_time: The ExpireTime of the resource.
-        :param _builtins.str id: The ID of the SCIM Server Credential.
+        :param _builtins.str expire_time: (String) The ExpireTime of the resource.
+        :param _builtins.str id: (String) The ID of the SCIM Server Credential.
         :param _builtins.str status: The Status of the resource. Valid values: `Disabled`, `Enabled`.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -1497,7 +1501,7 @@ class GetScimServerCredentialsCredentialResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the resource.
+        (String) The CreateTime of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1505,7 +1509,7 @@ class GetScimServerCredentialsCredentialResult(dict):
     @pulumi.getter(name="credentialId")
     def credential_id(self) -> _builtins.str:
         """
-        The CredentialId of the resource.
+        (String) The CredentialId of the resource.
         """
         return pulumi.get(self, "credential_id")
 
@@ -1513,7 +1517,7 @@ class GetScimServerCredentialsCredentialResult(dict):
     @pulumi.getter(name="credentialSecret")
     def credential_secret(self) -> _builtins.str:
         """
-        The CredentialSecret of the resource.
+        (String) The CredentialSecret of the resource.
         """
         return pulumi.get(self, "credential_secret")
 
@@ -1521,7 +1525,7 @@ class GetScimServerCredentialsCredentialResult(dict):
     @pulumi.getter(name="credentialType")
     def credential_type(self) -> _builtins.str:
         """
-        The CredentialType of the resource.
+        (String) The CredentialType of the resource.
         """
         return pulumi.get(self, "credential_type")
 
@@ -1537,7 +1541,7 @@ class GetScimServerCredentialsCredentialResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The ExpireTime of the resource.
+        (String) The ExpireTime of the resource.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1545,7 +1549,7 @@ class GetScimServerCredentialsCredentialResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the SCIM Server Credential.
+        (String) The ID of the SCIM Server Credential.
         """
         return pulumi.get(self, "id")
 
@@ -1582,25 +1586,25 @@ class GetUserProvisioningEventsEventResult(dict):
                  update_time: _builtins.str,
                  user_provisioning_id: _builtins.str):
         """
-        :param _builtins.str content: Event content
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str deletion_strategy: Processing policy when you delete a RAM user
+        :param _builtins.str content: (String) Event content
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str deletion_strategy: (String) Processing policy when you delete a RAM user
         :param _builtins.str directory_id: Directory ID
-        :param _builtins.str duplication_strategy: Conflict strategy
-        :param _builtins.float error_count: Number of manual retry failures
-        :param _builtins.str error_info: Error message for last failure
-        :param _builtins.str event_id: Dead letter event ID
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str last_sync_time: Last synchronization time
-        :param _builtins.str principal_id: User Provisioning body ID
-        :param _builtins.str principal_name: User Provisioning body name
-        :param _builtins.str principal_type: User Provisioning body type
-        :param _builtins.str source_type: The type of the source action that triggered the event.
-        :param _builtins.str target_id: User Provisioning target ID
-        :param _builtins.str target_name: User Provisioning target name
-        :param _builtins.str target_path: RD path of User Provisioning target
-        :param _builtins.str target_type: User Provisioning target type
-        :param _builtins.str update_time: Event update time
+        :param _builtins.str duplication_strategy: (String) Conflict strategy
+        :param _builtins.float error_count: (Float) Number of manual retry failures
+        :param _builtins.str error_info: (String) Error message for last failure
+        :param _builtins.str event_id: (String) Dead letter event ID
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str last_sync_time: (String) Last synchronization time
+        :param _builtins.str principal_id: (String) User Provisioning body ID
+        :param _builtins.str principal_name: (String) User Provisioning body name
+        :param _builtins.str principal_type: (String) User Provisioning body type
+        :param _builtins.str source_type: (String) The type of the source action that triggered the event.
+        :param _builtins.str target_id: (String) User Provisioning target ID
+        :param _builtins.str target_name: (String) User Provisioning target name
+        :param _builtins.str target_path: (String) RD path of User Provisioning target
+        :param _builtins.str target_type: (String) User Provisioning target type
+        :param _builtins.str update_time: (String) Event update time
         :param _builtins.str user_provisioning_id: The ID of the User Provisioning.
         """
         pulumi.set(__self__, "content", content)
@@ -1628,7 +1632,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        Event content
+        (String) Event content
         """
         return pulumi.get(self, "content")
 
@@ -1636,7 +1640,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1644,7 +1648,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="deletionStrategy")
     def deletion_strategy(self) -> _builtins.str:
         """
-        Processing policy when you delete a RAM user
+        (String) Processing policy when you delete a RAM user
         """
         return pulumi.get(self, "deletion_strategy")
 
@@ -1660,7 +1664,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="duplicationStrategy")
     def duplication_strategy(self) -> _builtins.str:
         """
-        Conflict strategy
+        (String) Conflict strategy
         """
         return pulumi.get(self, "duplication_strategy")
 
@@ -1668,7 +1672,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="errorCount")
     def error_count(self) -> _builtins.float:
         """
-        Number of manual retry failures
+        (Float) Number of manual retry failures
         """
         return pulumi.get(self, "error_count")
 
@@ -1676,7 +1680,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="errorInfo")
     def error_info(self) -> _builtins.str:
         """
-        Error message for last failure
+        (String) Error message for last failure
         """
         return pulumi.get(self, "error_info")
 
@@ -1684,7 +1688,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="eventId")
     def event_id(self) -> _builtins.str:
         """
-        Dead letter event ID
+        (String) Dead letter event ID
         """
         return pulumi.get(self, "event_id")
 
@@ -1692,7 +1696,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -1700,7 +1704,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="lastSyncTime")
     def last_sync_time(self) -> _builtins.str:
         """
-        Last synchronization time
+        (String) Last synchronization time
         """
         return pulumi.get(self, "last_sync_time")
 
@@ -1708,7 +1712,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="principalId")
     def principal_id(self) -> _builtins.str:
         """
-        User Provisioning body ID
+        (String) User Provisioning body ID
         """
         return pulumi.get(self, "principal_id")
 
@@ -1716,7 +1720,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="principalName")
     def principal_name(self) -> _builtins.str:
         """
-        User Provisioning body name
+        (String) User Provisioning body name
         """
         return pulumi.get(self, "principal_name")
 
@@ -1724,7 +1728,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="principalType")
     def principal_type(self) -> _builtins.str:
         """
-        User Provisioning body type
+        (String) User Provisioning body type
         """
         return pulumi.get(self, "principal_type")
 
@@ -1732,7 +1736,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of the source action that triggered the event.
+        (String) The type of the source action that triggered the event.
         """
         return pulumi.get(self, "source_type")
 
@@ -1740,7 +1744,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="targetId")
     def target_id(self) -> _builtins.str:
         """
-        User Provisioning target ID
+        (String) User Provisioning target ID
         """
         return pulumi.get(self, "target_id")
 
@@ -1748,7 +1752,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="targetName")
     def target_name(self) -> _builtins.str:
         """
-        User Provisioning target name
+        (String) User Provisioning target name
         """
         return pulumi.get(self, "target_name")
 
@@ -1756,7 +1760,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="targetPath")
     def target_path(self) -> _builtins.str:
         """
-        RD path of User Provisioning target
+        (String) RD path of User Provisioning target
         """
         return pulumi.get(self, "target_path")
 
@@ -1764,7 +1768,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="targetType")
     def target_type(self) -> _builtins.str:
         """
-        User Provisioning target type
+        (String) User Provisioning target type
         """
         return pulumi.get(self, "target_type")
 
@@ -1772,7 +1776,7 @@ class GetUserProvisioningEventsEventResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        Event update time
+        (String) Event update time
         """
         return pulumi.get(self, "update_time")
 
@@ -1802,19 +1806,19 @@ class GetUsersUserResult(dict):
                  user_id: _builtins.str,
                  user_name: _builtins.str):
         """
-        :param _builtins.str create_time: The create time of the user.
-        :param _builtins.str description: The description of user.
+        :param _builtins.str create_time: (String) The create time of the user.
+        :param _builtins.str description: (String) The description of user.
         :param _builtins.str directory_id: The ID of the Directory.
-        :param _builtins.str display_name: The display name of user.
-        :param _builtins.str email: The User's Contact Email Address.
-        :param _builtins.str first_name: The first name of user.
-        :param _builtins.str id: The ID of the User.
-        :param _builtins.str last_name: The last name of user.
+        :param _builtins.str display_name: (String) The display name of user.
+        :param _builtins.str email: (String) The User's Contact Email Address.
+        :param _builtins.str first_name: (String) The first name of user.
+        :param _builtins.str id: (String) The ID of the User.
+        :param _builtins.str last_name: (String) The last name of user.
         :param Sequence['GetUsersUserMfaDeviceArgs'] mfa_devices: The List of MFA Device for User.
-        :param _builtins.str provision_type: ProvisionType.
-        :param _builtins.str status: User status. Valid values: `Enabled` and `Disabled`.
-        :param _builtins.str user_id: The User ID of the group.
-        :param _builtins.str user_name: The name of user.
+        :param _builtins.str provision_type: ProvisionType. Valid values: `Manual`, `Synchronized`.
+        :param _builtins.str status: The status of user. Valid values: `Disabled`, `Enabled`.
+        :param _builtins.str user_id: (String) The User ID of the group.
+        :param _builtins.str user_name: (String) The name of user.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1834,7 +1838,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of the user.
+        (String) The create time of the user.
         """
         return pulumi.get(self, "create_time")
 
@@ -1842,7 +1846,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of user.
+        (String) The description of user.
         """
         return pulumi.get(self, "description")
 
@@ -1858,7 +1862,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The display name of user.
+        (String) The display name of user.
         """
         return pulumi.get(self, "display_name")
 
@@ -1866,7 +1870,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The User's Contact Email Address.
+        (String) The User's Contact Email Address.
         """
         return pulumi.get(self, "email")
 
@@ -1874,7 +1878,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="firstName")
     def first_name(self) -> _builtins.str:
         """
-        The first name of user.
+        (String) The first name of user.
         """
         return pulumi.get(self, "first_name")
 
@@ -1882,7 +1886,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the User.
+        (String) The ID of the User.
         """
         return pulumi.get(self, "id")
 
@@ -1890,7 +1894,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="lastName")
     def last_name(self) -> _builtins.str:
         """
-        The last name of user.
+        (String) The last name of user.
         """
         return pulumi.get(self, "last_name")
 
@@ -1906,7 +1910,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="provisionType")
     def provision_type(self) -> _builtins.str:
         """
-        ProvisionType.
+        ProvisionType. Valid values: `Manual`, `Synchronized`.
         """
         return pulumi.get(self, "provision_type")
 
@@ -1914,7 +1918,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        User status. Valid values: `Enabled` and `Disabled`.
+        The status of user. Valid values: `Disabled`, `Enabled`.
         """
         return pulumi.get(self, "status")
 
@@ -1922,7 +1926,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The User ID of the group.
+        (String) The User ID of the group.
         """
         return pulumi.get(self, "user_id")
 
@@ -1930,7 +1934,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        The name of user.
+        (String) The name of user.
         """
         return pulumi.get(self, "user_name")
 
@@ -1943,10 +1947,10 @@ class GetUsersUserMfaDeviceResult(dict):
                  device_type: _builtins.str,
                  effective_time: _builtins.str):
         """
-        :param _builtins.str device_id: The MFA Device ID.
-        :param _builtins.str device_name: The MFA Device Name.
-        :param _builtins.str device_type: The MFA Device Type.
-        :param _builtins.str effective_time: The Effective Time of MFA Device.
+        :param _builtins.str device_id: (String) The MFA Device ID.
+        :param _builtins.str device_name: (String) The MFA Device Name.
+        :param _builtins.str device_type: (String) The MFA Device Type.
+        :param _builtins.str effective_time: (String) The Effective Time of MFA Device.
         """
         pulumi.set(__self__, "device_id", device_id)
         pulumi.set(__self__, "device_name", device_name)
@@ -1957,7 +1961,7 @@ class GetUsersUserMfaDeviceResult(dict):
     @pulumi.getter(name="deviceId")
     def device_id(self) -> _builtins.str:
         """
-        The MFA Device ID.
+        (String) The MFA Device ID.
         """
         return pulumi.get(self, "device_id")
 
@@ -1965,7 +1969,7 @@ class GetUsersUserMfaDeviceResult(dict):
     @pulumi.getter(name="deviceName")
     def device_name(self) -> _builtins.str:
         """
-        The MFA Device Name.
+        (String) The MFA Device Name.
         """
         return pulumi.get(self, "device_name")
 
@@ -1973,7 +1977,7 @@ class GetUsersUserMfaDeviceResult(dict):
     @pulumi.getter(name="deviceType")
     def device_type(self) -> _builtins.str:
         """
-        The MFA Device Type.
+        (String) The MFA Device Type.
         """
         return pulumi.get(self, "device_type")
 
@@ -1981,7 +1985,7 @@ class GetUsersUserMfaDeviceResult(dict):
     @pulumi.getter(name="effectiveTime")
     def effective_time(self) -> _builtins.str:
         """
-        The Effective Time of MFA Device.
+        (String) The Effective Time of MFA Device.
         """
         return pulumi.get(self, "effective_time")
 

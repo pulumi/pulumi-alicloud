@@ -181,7 +181,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> GatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        /// The name of the GatewayFileShare.
+        /// 
+        /// &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         /// </summary>
         [Output("shareName")]
         public Output<string> ShareName { get; private set; } = null!;
@@ -245,7 +247,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> GatewayId { get; set; } = null!;
 
         /// <summary>
-        /// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        /// The name of the GatewayFileShare.
+        /// 
+        /// &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         /// </summary>
         [Input("shareName", required: true)]
         public Input<string> ShareName { get; set; } = null!;
@@ -271,7 +275,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? GatewayId { get; set; }
 
         /// <summary>
-        /// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        /// The name of the GatewayFileShare.
+        /// 
+        /// &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         /// </summary>
         [Input("shareName")]
         public Input<string>? ShareName { get; set; }

@@ -9,6 +9,8 @@ import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionHostConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionMethodConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionPathConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionQueryStringConfig;
+import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionResponseHeaderConfig;
+import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionResponseStatusCodeConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleConditionSourceIpConfig;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -49,12 +51,22 @@ public final class GetRulesRuleRuleCondition {
      */
     private List<GetRulesRuleRuleConditionQueryStringConfig> queryStringConfigs;
     /**
+     * @return (List, Available since v2.7.0) The configuration of the response header field. See `responseHeaderConfig` below.
+     * 
+     */
+    private List<GetRulesRuleRuleConditionResponseHeaderConfig> responseHeaderConfigs;
+    /**
+     * @return (List, Available since v2.7.0) The configuration of the response status code. See `responseStatusCodeConfig` below.
+     * 
+     */
+    private List<GetRulesRuleRuleConditionResponseStatusCodeConfig> responseStatusCodeConfigs;
+    /**
      * @return The Based on source IP traffic matching.
      * 
      */
     private List<GetRulesRuleRuleConditionSourceIpConfig> sourceIpConfigs;
     /**
-     * @return The type of the forwarding rule.
+     * @return (String) The type of the forwarding rule.
      * 
      */
     private String type;
@@ -103,6 +115,20 @@ public final class GetRulesRuleRuleCondition {
         return this.queryStringConfigs;
     }
     /**
+     * @return (List, Available since v2.7.0) The configuration of the response header field. See `responseHeaderConfig` below.
+     * 
+     */
+    public List<GetRulesRuleRuleConditionResponseHeaderConfig> responseHeaderConfigs() {
+        return this.responseHeaderConfigs;
+    }
+    /**
+     * @return (List, Available since v2.7.0) The configuration of the response status code. See `responseStatusCodeConfig` below.
+     * 
+     */
+    public List<GetRulesRuleRuleConditionResponseStatusCodeConfig> responseStatusCodeConfigs() {
+        return this.responseStatusCodeConfigs;
+    }
+    /**
      * @return The Based on source IP traffic matching.
      * 
      */
@@ -110,7 +136,7 @@ public final class GetRulesRuleRuleCondition {
         return this.sourceIpConfigs;
     }
     /**
-     * @return The type of the forwarding rule.
+     * @return (String) The type of the forwarding rule.
      * 
      */
     public String type() {
@@ -132,6 +158,8 @@ public final class GetRulesRuleRuleCondition {
         private List<GetRulesRuleRuleConditionMethodConfig> methodConfigs;
         private List<GetRulesRuleRuleConditionPathConfig> pathConfigs;
         private List<GetRulesRuleRuleConditionQueryStringConfig> queryStringConfigs;
+        private List<GetRulesRuleRuleConditionResponseHeaderConfig> responseHeaderConfigs;
+        private List<GetRulesRuleRuleConditionResponseStatusCodeConfig> responseStatusCodeConfigs;
         private List<GetRulesRuleRuleConditionSourceIpConfig> sourceIpConfigs;
         private String type;
         public Builder() {}
@@ -143,6 +171,8 @@ public final class GetRulesRuleRuleCondition {
     	      this.methodConfigs = defaults.methodConfigs;
     	      this.pathConfigs = defaults.pathConfigs;
     	      this.queryStringConfigs = defaults.queryStringConfigs;
+    	      this.responseHeaderConfigs = defaults.responseHeaderConfigs;
+    	      this.responseStatusCodeConfigs = defaults.responseStatusCodeConfigs;
     	      this.sourceIpConfigs = defaults.sourceIpConfigs;
     	      this.type = defaults.type;
         }
@@ -214,6 +244,28 @@ public final class GetRulesRuleRuleCondition {
             return queryStringConfigs(List.of(queryStringConfigs));
         }
         @CustomType.Setter
+        public Builder responseHeaderConfigs(List<GetRulesRuleRuleConditionResponseHeaderConfig> responseHeaderConfigs) {
+            if (responseHeaderConfigs == null) {
+              throw new MissingRequiredPropertyException("GetRulesRuleRuleCondition", "responseHeaderConfigs");
+            }
+            this.responseHeaderConfigs = responseHeaderConfigs;
+            return this;
+        }
+        public Builder responseHeaderConfigs(GetRulesRuleRuleConditionResponseHeaderConfig... responseHeaderConfigs) {
+            return responseHeaderConfigs(List.of(responseHeaderConfigs));
+        }
+        @CustomType.Setter
+        public Builder responseStatusCodeConfigs(List<GetRulesRuleRuleConditionResponseStatusCodeConfig> responseStatusCodeConfigs) {
+            if (responseStatusCodeConfigs == null) {
+              throw new MissingRequiredPropertyException("GetRulesRuleRuleCondition", "responseStatusCodeConfigs");
+            }
+            this.responseStatusCodeConfigs = responseStatusCodeConfigs;
+            return this;
+        }
+        public Builder responseStatusCodeConfigs(GetRulesRuleRuleConditionResponseStatusCodeConfig... responseStatusCodeConfigs) {
+            return responseStatusCodeConfigs(List.of(responseStatusCodeConfigs));
+        }
+        @CustomType.Setter
         public Builder sourceIpConfigs(List<GetRulesRuleRuleConditionSourceIpConfig> sourceIpConfigs) {
             if (sourceIpConfigs == null) {
               throw new MissingRequiredPropertyException("GetRulesRuleRuleCondition", "sourceIpConfigs");
@@ -240,6 +292,8 @@ public final class GetRulesRuleRuleCondition {
             _resultValue.methodConfigs = methodConfigs;
             _resultValue.pathConfigs = pathConfigs;
             _resultValue.queryStringConfigs = queryStringConfigs;
+            _resultValue.responseHeaderConfigs = responseHeaderConfigs;
+            _resultValue.responseStatusCodeConfigs = responseStatusCodeConfigs;
             _resultValue.sourceIpConfigs = sourceIpConfigs;
             _resultValue.type = type;
             return _resultValue;

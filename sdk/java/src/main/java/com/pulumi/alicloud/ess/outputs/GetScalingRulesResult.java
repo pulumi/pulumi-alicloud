@@ -20,29 +20,29 @@ public final class GetScalingRulesResult {
      */
     private String id;
     /**
-     * @return A list of scaling rule ids.
+     * @return (List) A list of scaling rule ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of scaling rule names.
+     * @return (List) A list of scaling rule names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of scaling rules. Each element contains the following attributes:
+     * @return A list of scaling rules.
      * 
      */
     private List<GetScalingRulesRule> rules;
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     private @Nullable String scalingGroupId;
     /**
-     * @return Type of the scaling rule.
+     * @return (String) Type of the scaling rule.
      * 
      */
     private @Nullable String type;
@@ -56,7 +56,7 @@ public final class GetScalingRulesResult {
         return this.id;
     }
     /**
-     * @return A list of scaling rule ids.
+     * @return (List) A list of scaling rule ids.
      * 
      */
     public List<String> ids() {
@@ -66,7 +66,7 @@ public final class GetScalingRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of scaling rule names.
+     * @return (List) A list of scaling rule names.
      * 
      */
     public List<String> names() {
@@ -76,21 +76,21 @@ public final class GetScalingRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of scaling rules. Each element contains the following attributes:
+     * @return A list of scaling rules.
      * 
      */
     public List<GetScalingRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     public Optional<String> scalingGroupId() {
         return Optional.ofNullable(this.scalingGroupId);
     }
     /**
-     * @return Type of the scaling rule.
+     * @return (String) Type of the scaling rule.
      * 
      */
     public Optional<String> type() {

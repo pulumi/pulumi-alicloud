@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceMongo {
     /**
-     * @return The instance type of the shard node.
+     * @return (String) The instance type of the shard node.
      * 
      */
     private String class_;
     /**
-     * @return The description of the shard node.
+     * @return (String) The description of the shard node.
      * 
      */
     private String description;
     /**
-     * @return The ID of the shard node.
+     * @return (String) The ID of the shard node.
      * 
      */
     private String nodeId;
 
     private GetInstancesInstanceMongo() {}
     /**
-     * @return The instance type of the shard node.
+     * @return (String) The instance type of the shard node.
      * 
      */
     public String class_() {
         return this.class_;
     }
     /**
-     * @return The description of the shard node.
+     * @return (String) The description of the shard node.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the shard node.
+     * @return (String) The ID of the shard node.
      * 
      */
     public String nodeId() {

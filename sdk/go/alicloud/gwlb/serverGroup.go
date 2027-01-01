@@ -166,7 +166,7 @@ type ServerGroup struct {
 
 	// Connected graceful interrupt configuration. See `connectionDrainConfig` below.
 	ConnectionDrainConfig ServerGroupConnectionDrainConfigOutput `pulumi:"connectionDrainConfig"`
-	// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+	// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// (Set, Available since v1.290.0) The backend servers that are being removed (in the `Draining` or `Removing` status).
 	DrainingServers ServerGroupDrainingServerArrayOutput `pulumi:"drainingServers"`
@@ -206,7 +206,7 @@ type ServerGroup struct {
 	//
 	// > **NOTE:**  When connection draining is enabled, a removed backend server enters the `Draining` status before it is released. Servers in the `Draining` or `Removing` status are not kept in `servers`, because the removal has already happened and the drain process finishes it. They are exposed through the computed `drainingServers` attribute instead. If a removal request still contains such a server, the provider skips it. If such a server is added back to `servers`, Terraform re-adds it to the server group (rescuing it back to the `Available` status).
 	Servers ServerGroupServerArrayOutput `pulumi:"servers"`
-	// Indicates the status of the backend server.
+	// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag keys.
 	//
@@ -253,7 +253,7 @@ func GetServerGroup(ctx *pulumi.Context,
 type serverGroupState struct {
 	// Connected graceful interrupt configuration. See `connectionDrainConfig` below.
 	ConnectionDrainConfig *ServerGroupConnectionDrainConfig `pulumi:"connectionDrainConfig"`
-	// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+	// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
 	// (Set, Available since v1.290.0) The backend servers that are being removed (in the `Draining` or `Removing` status).
 	DrainingServers []ServerGroupDrainingServer `pulumi:"drainingServers"`
@@ -293,7 +293,7 @@ type serverGroupState struct {
 	//
 	// > **NOTE:**  When connection draining is enabled, a removed backend server enters the `Draining` status before it is released. Servers in the `Draining` or `Removing` status are not kept in `servers`, because the removal has already happened and the drain process finishes it. They are exposed through the computed `drainingServers` attribute instead. If a removal request still contains such a server, the provider skips it. If such a server is added back to `servers`, Terraform re-adds it to the server group (rescuing it back to the `Available` status).
 	Servers []ServerGroupServer `pulumi:"servers"`
-	// Indicates the status of the backend server.
+	// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 	Status *string `pulumi:"status"`
 	// The tag keys.
 	//
@@ -308,7 +308,7 @@ type serverGroupState struct {
 type ServerGroupState struct {
 	// Connected graceful interrupt configuration. See `connectionDrainConfig` below.
 	ConnectionDrainConfig ServerGroupConnectionDrainConfigPtrInput
-	// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+	// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
 	// (Set, Available since v1.290.0) The backend servers that are being removed (in the `Draining` or `Removing` status).
 	DrainingServers ServerGroupDrainingServerArrayInput
@@ -348,7 +348,7 @@ type ServerGroupState struct {
 	//
 	// > **NOTE:**  When connection draining is enabled, a removed backend server enters the `Draining` status before it is released. Servers in the `Draining` or `Removing` status are not kept in `servers`, because the removal has already happened and the drain process finishes it. They are exposed through the computed `drainingServers` attribute instead. If a removal request still contains such a server, the provider skips it. If such a server is added back to `servers`, Terraform re-adds it to the server group (rescuing it back to the `Available` status).
 	Servers ServerGroupServerArrayInput
-	// Indicates the status of the backend server.
+	// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 	Status pulumi.StringPtrInput
 	// The tag keys.
 	//
@@ -561,7 +561,7 @@ func (o ServerGroupOutput) ConnectionDrainConfig() ServerGroupConnectionDrainCon
 	return o.ApplyT(func(v *ServerGroup) ServerGroupConnectionDrainConfigOutput { return v.ConnectionDrainConfig }).(ServerGroupConnectionDrainConfigOutput)
 }
 
-// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 func (o ServerGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -634,7 +634,7 @@ func (o ServerGroupOutput) Servers() ServerGroupServerArrayOutput {
 	return o.ApplyT(func(v *ServerGroup) ServerGroupServerArrayOutput { return v.Servers }).(ServerGroupServerArrayOutput)
 }
 
-// Indicates the status of the backend server.
+// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 func (o ServerGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

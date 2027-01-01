@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceDataNodeConfiguration {
     /**
-     * @return Number of data nodes. Valid values: 2 to 50.
+     * @return Number of data nodes. Valid values: `2` to `50`.
      * 
      */
     private @Nullable Integer amount;
@@ -39,19 +39,19 @@ public final class InstanceDataNodeConfiguration {
      */
     private @Nullable String diskType;
     /**
-     * @return Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+     * @return Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
      * 
      */
     private @Nullable String performanceLevel;
     /**
-     * @return Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+     * @return Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
      * 
      */
     private String spec;
 
     private InstanceDataNodeConfiguration() {}
     /**
-     * @return Number of data nodes. Valid values: 2 to 50.
+     * @return Number of data nodes. Valid values: `2` to `50`.
      * 
      */
     public Optional<Integer> amount() {
@@ -83,14 +83,14 @@ public final class InstanceDataNodeConfiguration {
         return Optional.ofNullable(this.diskType);
     }
     /**
-     * @return Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+     * @return Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
      * 
      */
     public Optional<String> performanceLevel() {
         return Optional.ofNullable(this.performanceLevel);
     }
     /**
-     * @return Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+     * @return Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
      * 
      */
     public String spec() {

@@ -23,21 +23,25 @@ public final class GetTopicsResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) ID of the ONS Instance that owns the topic.
+     * 
+     */
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of topic names.
+     * @return (List) A list of topic names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A map of tags assigned to the Ons instance.
+     * @return (Map) A map of tags assigned to the Ons instance.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return A list of topics. Each element contains the following attributes:
+     * @return A list of topics.
      * 
      */
     private List<GetTopicsTopic> topics;
@@ -56,6 +60,10 @@ public final class GetTopicsResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) ID of the ONS Instance that owns the topic.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
@@ -63,7 +71,7 @@ public final class GetTopicsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of topic names.
+     * @return (List) A list of topic names.
      * 
      */
     public List<String> names() {
@@ -73,14 +81,14 @@ public final class GetTopicsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A map of tags assigned to the Ons instance.
+     * @return (Map) A map of tags assigned to the Ons instance.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return A list of topics. Each element contains the following attributes:
+     * @return A list of topics.
      * 
      */
     public List<GetTopicsTopic> topics() {

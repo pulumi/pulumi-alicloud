@@ -213,7 +213,7 @@ class _CertificateState:
         :param pulumi.Input[_builtins.str] cert_id: The certificate Id.
         :param pulumi.Input[_builtins.str] cert_name: The certificate name.
         :param pulumi.Input[_builtins.str] certificate: Certificate content.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] created_type: The certificate type.
         :param pulumi.Input[_builtins.str] domains: A list of domain names. Multiple domain names are separated by commas.
         :param pulumi.Input[_builtins.str] private_key: The certificate private key.
@@ -223,7 +223,7 @@ class _CertificateState:
                For accounts on the Chinese site, this parameter value is: cn-hangzhou
                For accounts on the international site, this parameter value is: ap-southeast-1
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites interface.
-        :param pulumi.Input[_builtins.str] status: Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+        :param pulumi.Input[_builtins.str] status: (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
         :param pulumi.Input[_builtins.str] type: The certificate type. Valid values:
         """
         if cas_id is not None:
@@ -303,7 +303,7 @@ class _CertificateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -379,7 +379,7 @@ class _CertificateState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+        (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
         """
         return pulumi.get(self, "status")
 
@@ -593,7 +593,7 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cert_id: The certificate Id.
         :param pulumi.Input[_builtins.str] cert_name: The certificate name.
         :param pulumi.Input[_builtins.str] certificate: Certificate content.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] created_type: The certificate type.
         :param pulumi.Input[_builtins.str] domains: A list of domain names. Multiple domain names are separated by commas.
         :param pulumi.Input[_builtins.str] private_key: The certificate private key.
@@ -603,7 +603,7 @@ class Certificate(pulumi.CustomResource):
                For accounts on the Chinese site, this parameter value is: cn-hangzhou
                For accounts on the international site, this parameter value is: ap-southeast-1
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites interface.
-        :param pulumi.Input[_builtins.str] status: Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+        :param pulumi.Input[_builtins.str] status: (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
         :param pulumi.Input[_builtins.str] type: The certificate type. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -690,7 +690,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -742,7 +742,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+        (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
         """
         return pulumi.get(self, "status")
 

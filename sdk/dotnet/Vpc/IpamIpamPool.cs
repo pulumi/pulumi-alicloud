@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> ClearAllocationDefaultCidrMask { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the IPAM address pool.
-        /// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Output("ipamPoolDescription")]
         public Output<string?> IpamPoolDescription { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> PoolRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the IPAM hosting region.
+        /// (String) The ID of the IPAM hosting region.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> SourceIpamPoolId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the IPAM address pool.
-        /// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Input("ipamPoolDescription")]
         public Input<string>? IpamPoolDescription { get; set; }
@@ -372,7 +372,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? ClearAllocationDefaultCidrMask { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -385,7 +385,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the IPAM address pool.
-        /// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Input("ipamPoolDescription")]
         public Input<string>? IpamPoolDescription { get; set; }
@@ -415,7 +415,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PoolRegionId { get; set; }
 
         /// <summary>
-        /// The ID of the IPAM hosting region.
+        /// (String) The ID of the IPAM hosting region.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -435,7 +435,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? SourceIpamPoolId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -120,8 +120,6 @@ import * as utilities from "../utilities";
  *             zoneId: zone[1],
  *         },
  *     ],
- * }, {
- *     dependsOn: [_default],
  * });
  * ```
  *
@@ -175,10 +173,12 @@ export class LoadBalancer extends pulumi.CustomResource {
     }
 
     /**
-     * The protocol version. Valid values:
+     * The protocol version. Default value: `Ipv4`. Valid values:
      *
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     *
+     * > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      */
     declare public readonly addressIpVersion: pulumi.Output<string>;
     /**
@@ -200,7 +200,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly cps: pulumi.Output<number | undefined>;
     /**
-     * Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+     * (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -220,7 +220,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly deletionProtectionReason: pulumi.Output<string>;
     /**
-     * The domain name of the NLB instance.
+     * (String) The domain name of the NLB instance.
      */
     declare public /*out*/ readonly dnsName: pulumi.Output<string>;
     /**
@@ -230,7 +230,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly ipv6AddressType: pulumi.Output<string>;
     /**
-     * The business status of the NLB instance.
+     * (String) The business status of the NLB instance.
      */
     declare public /*out*/ readonly loadBalancerBusinessStatus: pulumi.Output<string>;
     /**
@@ -239,7 +239,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly loadBalancerName: pulumi.Output<string | undefined>;
     /**
-     * The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      */
     declare public readonly loadBalancerType: pulumi.Output<string>;
     /**
@@ -257,11 +257,11 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly modificationProtectionStatus: pulumi.Output<string>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -274,7 +274,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly securityGroupIds: pulumi.Output<string[]>;
     /**
-     * Zone Status
+     * (String) Zone Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -375,10 +375,12 @@ export class LoadBalancer extends pulumi.CustomResource {
  */
 export interface LoadBalancerState {
     /**
-     * The protocol version. Valid values:
+     * The protocol version. Default value: `Ipv4`. Valid values:
      *
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     *
+     * > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
@@ -400,7 +402,7 @@ export interface LoadBalancerState {
      */
     cps?: pulumi.Input<number | undefined>;
     /**
-     * Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+     * (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -420,7 +422,7 @@ export interface LoadBalancerState {
      */
     deletionProtectionReason?: pulumi.Input<string | undefined>;
     /**
-     * The domain name of the NLB instance.
+     * (String) The domain name of the NLB instance.
      */
     dnsName?: pulumi.Input<string | undefined>;
     /**
@@ -430,7 +432,7 @@ export interface LoadBalancerState {
      */
     ipv6AddressType?: pulumi.Input<string | undefined>;
     /**
-     * The business status of the NLB instance.
+     * (String) The business status of the NLB instance.
      */
     loadBalancerBusinessStatus?: pulumi.Input<string | undefined>;
     /**
@@ -439,7 +441,7 @@ export interface LoadBalancerState {
      */
     loadBalancerName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      */
     loadBalancerType?: pulumi.Input<string | undefined>;
     /**
@@ -457,11 +459,11 @@ export interface LoadBalancerState {
      */
     modificationProtectionStatus?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -474,7 +476,7 @@ export interface LoadBalancerState {
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Zone Status
+     * (String) Zone Status
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -496,10 +498,12 @@ export interface LoadBalancerState {
  */
 export interface LoadBalancerArgs {
     /**
-     * The protocol version. Valid values:
+     * The protocol version. Default value: `Ipv4`. Valid values:
      *
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     *
+     * > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
@@ -548,7 +552,7 @@ export interface LoadBalancerArgs {
      */
     loadBalancerName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      */
     loadBalancerType?: pulumi.Input<string | undefined>;
     /**
@@ -566,7 +570,7 @@ export interface LoadBalancerArgs {
      */
     modificationProtectionStatus?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**

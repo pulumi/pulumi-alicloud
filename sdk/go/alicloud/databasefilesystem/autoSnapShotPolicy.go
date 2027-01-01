@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+// > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 //
 // Provides a Dbfs Auto Snap Shot Policy resource.
 //
@@ -67,13 +67,13 @@ import (
 type AutoSnapShotPolicy struct {
 	pulumi.CustomResourceState
 
-	// The number of database file systems set by the automatic snapshot policy.
+	// (Int) The number of database file systems set by the automatic snapshot policy.
 	AppliedDbfsNumber pulumi.IntOutput `pulumi:"appliedDbfsNumber"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Last modification time of automatic snapshot policy
+	// (String) Last modification time of automatic snapshot policy
 	LastModified pulumi.StringOutput `pulumi:"lastModified"`
-	// Automatic snapshot policy ID
+	// (String) Automatic snapshot policy ID
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
 	// Automatic snapshot policy name
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
@@ -81,9 +81,9 @@ type AutoSnapShotPolicy struct {
 	RepeatWeekdays pulumi.StringArrayOutput `pulumi:"repeatWeekdays"`
 	// Automatic snapshot retention days.
 	RetentionDays pulumi.IntOutput `pulumi:"retentionDays"`
-	// Automatic snapshot policy status
+	// (String) Automatic snapshot policy status
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Automatic snapshot policy status details
+	// (String) Automatic snapshot policy status details
 	StatusDetail pulumi.StringOutput `pulumi:"statusDetail"`
 	// The set of times at which the snapshot is taken on the day the automatic snapshot is executed. Value range: `00` to `23`, representing 24 time points from 00:00 to 23:00, for example, `01` indicates 01:00.
 	TimePoints pulumi.StringArrayOutput `pulumi:"timePoints"`
@@ -131,13 +131,13 @@ func GetAutoSnapShotPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AutoSnapShotPolicy resources.
 type autoSnapShotPolicyState struct {
-	// The number of database file systems set by the automatic snapshot policy.
+	// (Int) The number of database file systems set by the automatic snapshot policy.
 	AppliedDbfsNumber *int `pulumi:"appliedDbfsNumber"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// Last modification time of automatic snapshot policy
+	// (String) Last modification time of automatic snapshot policy
 	LastModified *string `pulumi:"lastModified"`
-	// Automatic snapshot policy ID
+	// (String) Automatic snapshot policy ID
 	PolicyId *string `pulumi:"policyId"`
 	// Automatic snapshot policy name
 	PolicyName *string `pulumi:"policyName"`
@@ -145,22 +145,22 @@ type autoSnapShotPolicyState struct {
 	RepeatWeekdays []string `pulumi:"repeatWeekdays"`
 	// Automatic snapshot retention days.
 	RetentionDays *int `pulumi:"retentionDays"`
-	// Automatic snapshot policy status
+	// (String) Automatic snapshot policy status
 	Status *string `pulumi:"status"`
-	// Automatic snapshot policy status details
+	// (String) Automatic snapshot policy status details
 	StatusDetail *string `pulumi:"statusDetail"`
 	// The set of times at which the snapshot is taken on the day the automatic snapshot is executed. Value range: `00` to `23`, representing 24 time points from 00:00 to 23:00, for example, `01` indicates 01:00.
 	TimePoints []string `pulumi:"timePoints"`
 }
 
 type AutoSnapShotPolicyState struct {
-	// The number of database file systems set by the automatic snapshot policy.
+	// (Int) The number of database file systems set by the automatic snapshot policy.
 	AppliedDbfsNumber pulumi.IntPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// Last modification time of automatic snapshot policy
+	// (String) Last modification time of automatic snapshot policy
 	LastModified pulumi.StringPtrInput
-	// Automatic snapshot policy ID
+	// (String) Automatic snapshot policy ID
 	PolicyId pulumi.StringPtrInput
 	// Automatic snapshot policy name
 	PolicyName pulumi.StringPtrInput
@@ -168,9 +168,9 @@ type AutoSnapShotPolicyState struct {
 	RepeatWeekdays pulumi.StringArrayInput
 	// Automatic snapshot retention days.
 	RetentionDays pulumi.IntPtrInput
-	// Automatic snapshot policy status
+	// (String) Automatic snapshot policy status
 	Status pulumi.StringPtrInput
-	// Automatic snapshot policy status details
+	// (String) Automatic snapshot policy status details
 	StatusDetail pulumi.StringPtrInput
 	// The set of times at which the snapshot is taken on the day the automatic snapshot is executed. Value range: `00` to `23`, representing 24 time points from 00:00 to 23:00, for example, `01` indicates 01:00.
 	TimePoints pulumi.StringArrayInput
@@ -296,22 +296,22 @@ func (o AutoSnapShotPolicyOutput) ToAutoSnapShotPolicyOutputWithContext(ctx cont
 	return o
 }
 
-// The number of database file systems set by the automatic snapshot policy.
+// (Int) The number of database file systems set by the automatic snapshot policy.
 func (o AutoSnapShotPolicyOutput) AppliedDbfsNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.IntOutput { return v.AppliedDbfsNumber }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o AutoSnapShotPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Last modification time of automatic snapshot policy
+// (String) Last modification time of automatic snapshot policy
 func (o AutoSnapShotPolicyOutput) LastModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.StringOutput { return v.LastModified }).(pulumi.StringOutput)
 }
 
-// Automatic snapshot policy ID
+// (String) Automatic snapshot policy ID
 func (o AutoSnapShotPolicyOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.StringOutput { return v.PolicyId }).(pulumi.StringOutput)
 }
@@ -331,12 +331,12 @@ func (o AutoSnapShotPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.IntOutput { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// Automatic snapshot policy status
+// (String) Automatic snapshot policy status
 func (o AutoSnapShotPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Automatic snapshot policy status details
+// (String) Automatic snapshot policy status details
 func (o AutoSnapShotPolicyOutput) StatusDetail() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapShotPolicy) pulumi.StringOutput { return v.StatusDetail }).(pulumi.StringOutput)
 }

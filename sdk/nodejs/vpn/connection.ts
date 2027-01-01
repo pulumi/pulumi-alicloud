@@ -200,7 +200,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly bgpConfig: pulumi.Output<outputs.vpn.ConnectionBgpConfig>;
     /**
-     * The time when the IPsec-VPN connection was created.
+     * (Int) The time when the IPsec-VPN connection was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -240,15 +240,13 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly localSubnets: pulumi.Output<string[]>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * The network type of the IPsec connection. Supported values:
      */
     declare public readonly networkType: pulumi.Output<string | undefined>;
     /**
@@ -256,11 +254,11 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly remoteSubnets: pulumi.Output<string[]>;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     declare public /*out*/ readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -367,7 +365,7 @@ export interface ConnectionState {
      */
     bgpConfig?: pulumi.Input<inputs.vpn.ConnectionBgpConfig | undefined>;
     /**
-     * The time when the IPsec-VPN connection was created.
+     * (Int) The time when the IPsec-VPN connection was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -407,15 +405,13 @@ export interface ConnectionState {
      */
     localSubnets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * The network type of the IPsec connection. Supported values:
      */
     networkType?: pulumi.Input<string | undefined>;
     /**
@@ -423,11 +419,11 @@ export interface ConnectionState {
      */
     remoteSubnets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -499,15 +495,13 @@ export interface ConnectionArgs {
      */
     localSubnets: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * The network type of the IPsec connection. Supported values:
      */
     networkType?: pulumi.Input<string | undefined>;
     /**

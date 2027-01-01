@@ -147,14 +147,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ess/suspendProcess:SuspendProcess")
 public class SuspendProcess extends com.pulumi.resources.CustomResource {
     /**
-     * Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      * 
      */
     @Export(name="process", refs={String.class}, tree="[0]")
     private Output<String> process;
 
     /**
-     * @return Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * @return Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      * 
      */
     public Output<String> process() {

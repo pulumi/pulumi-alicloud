@@ -127,50 +127,52 @@ import (
 type ZonalDbCluster struct {
 	pulumi.CustomResourceState
 
-	// Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+	// Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
 	AutoRenewPeriod pulumi.IntPtrOutput `pulumi:"autoRenewPeriod"`
-	// PolarDB zonal cluster latest version.
+	// (String) PolarDB zonal cluster latest version.
 	ClusterLatestVersion pulumi.StringOutput `pulumi:"clusterLatestVersion"`
 	// current DB Cluster revision Version.
 	ClusterVersion pulumi.StringOutput `pulumi:"clusterVersion"`
-	// PolarDB zonal cluster creation time.
+	// (String) PolarDB zonal cluster creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The edition of the PolarDB service. Valid values are `SENormal`.
 	CreationCategory pulumi.StringOutput `pulumi:"creationCategory"`
-	// Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+	// (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
 	DbClusterNodesAttributes pulumi.StringMapOutput `pulumi:"dbClusterNodesAttributes"`
 	// Map of node needs to be created after DB cluster was launched.
 	DbClusterNodesConfigs pulumi.StringMapOutput `pulumi:"dbClusterNodesConfigs"`
-	// Cache of node ID for PolarDB zonal Cluster
+	// (Map) Cache of node ID for PolarDB zonal Cluster
 	DbClusterNodesIds pulumi.StringMapOutput `pulumi:"dbClusterNodesIds"`
-	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
 	DbMinorVersion pulumi.StringPtrOutput `pulumi:"dbMinorVersion"`
-	// The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+	// The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
 	DbNodeClass pulumi.StringOutput `pulumi:"dbNodeClass"`
-	// Database type. Value options: MySQL, Oracle, PostgreSQL.
+	// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
 	DbType pulumi.StringPtrOutput `pulumi:"dbType"`
-	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
 	DbVersion pulumi.StringPtrOutput `pulumi:"dbVersion"`
 	// The description of cluster.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The Zone to launch the DB cluster.
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
-	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+	// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
 	PayType pulumi.StringPtrOutput `pulumi:"payType"`
-	// PolarDB zonal cluster region
+	// (String) PolarDB zonal cluster region
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus pulumi.StringPtrOutput `pulumi:"renewalStatus"`
-	// The billing method of the storage. Valid values `Prepaid`.
+	// (String) The billing method of the storage. Valid values `Prepaid`.
 	StoragePayType pulumi.StringOutput `pulumi:"storagePayType"`
-	// Storage space charged by space (monthly package). Unit: GB.
+	// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+	//
 	// > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
 	StorageSpace pulumi.IntPtrOutput `pulumi:"storageSpace"`
-	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
 	StorageType pulumi.StringPtrOutput `pulumi:"storageType"`
 	// The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
 	TargetMinorVersion pulumi.StringPtrOutput `pulumi:"targetMinorVersion"`
-	// The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	UsedTime pulumi.IntPtrOutput `pulumi:"usedTime"`
 	// The id of the ENS VPC.
@@ -224,50 +226,52 @@ func GetZonalDbCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ZonalDbCluster resources.
 type zonalDbClusterState struct {
-	// Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+	// Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
-	// PolarDB zonal cluster latest version.
+	// (String) PolarDB zonal cluster latest version.
 	ClusterLatestVersion *string `pulumi:"clusterLatestVersion"`
 	// current DB Cluster revision Version.
 	ClusterVersion *string `pulumi:"clusterVersion"`
-	// PolarDB zonal cluster creation time.
+	// (String) PolarDB zonal cluster creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// The edition of the PolarDB service. Valid values are `SENormal`.
 	CreationCategory *string `pulumi:"creationCategory"`
-	// Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+	// (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
 	DbClusterNodesAttributes map[string]string `pulumi:"dbClusterNodesAttributes"`
 	// Map of node needs to be created after DB cluster was launched.
 	DbClusterNodesConfigs map[string]string `pulumi:"dbClusterNodesConfigs"`
-	// Cache of node ID for PolarDB zonal Cluster
+	// (Map) Cache of node ID for PolarDB zonal Cluster
 	DbClusterNodesIds map[string]string `pulumi:"dbClusterNodesIds"`
-	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
 	DbMinorVersion *string `pulumi:"dbMinorVersion"`
-	// The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+	// The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
 	DbNodeClass *string `pulumi:"dbNodeClass"`
-	// Database type. Value options: MySQL, Oracle, PostgreSQL.
+	// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
 	DbType *string `pulumi:"dbType"`
-	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
 	DbVersion *string `pulumi:"dbVersion"`
 	// The description of cluster.
 	Description *string `pulumi:"description"`
 	// The Zone to launch the DB cluster.
 	EnsRegionId *string `pulumi:"ensRegionId"`
-	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+	// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
 	PayType *string `pulumi:"payType"`
-	// PolarDB zonal cluster region
+	// (String) PolarDB zonal cluster region
 	RegionId *string `pulumi:"regionId"`
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The billing method of the storage. Valid values `Prepaid`.
+	// (String) The billing method of the storage. Valid values `Prepaid`.
 	StoragePayType *string `pulumi:"storagePayType"`
-	// Storage space charged by space (monthly package). Unit: GB.
+	// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+	//
 	// > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
 	StorageSpace *int `pulumi:"storageSpace"`
-	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
 	StorageType *string `pulumi:"storageType"`
 	// The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
 	TargetMinorVersion *string `pulumi:"targetMinorVersion"`
-	// The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	UsedTime *int `pulumi:"usedTime"`
 	// The id of the ENS VPC.
@@ -277,50 +281,52 @@ type zonalDbClusterState struct {
 }
 
 type ZonalDbClusterState struct {
-	// Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+	// Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
-	// PolarDB zonal cluster latest version.
+	// (String) PolarDB zonal cluster latest version.
 	ClusterLatestVersion pulumi.StringPtrInput
 	// current DB Cluster revision Version.
 	ClusterVersion pulumi.StringPtrInput
-	// PolarDB zonal cluster creation time.
+	// (String) PolarDB zonal cluster creation time.
 	CreateTime pulumi.StringPtrInput
 	// The edition of the PolarDB service. Valid values are `SENormal`.
 	CreationCategory pulumi.StringPtrInput
-	// Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+	// (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
 	DbClusterNodesAttributes pulumi.StringMapInput
 	// Map of node needs to be created after DB cluster was launched.
 	DbClusterNodesConfigs pulumi.StringMapInput
-	// Cache of node ID for PolarDB zonal Cluster
+	// (Map) Cache of node ID for PolarDB zonal Cluster
 	DbClusterNodesIds pulumi.StringMapInput
-	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
 	DbMinorVersion pulumi.StringPtrInput
-	// The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+	// The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
 	DbNodeClass pulumi.StringPtrInput
-	// Database type. Value options: MySQL, Oracle, PostgreSQL.
+	// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
 	DbType pulumi.StringPtrInput
-	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
 	DbVersion pulumi.StringPtrInput
 	// The description of cluster.
 	Description pulumi.StringPtrInput
 	// The Zone to launch the DB cluster.
 	EnsRegionId pulumi.StringPtrInput
-	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+	// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
 	PayType pulumi.StringPtrInput
-	// PolarDB zonal cluster region
+	// (String) PolarDB zonal cluster region
 	RegionId pulumi.StringPtrInput
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus pulumi.StringPtrInput
-	// The billing method of the storage. Valid values `Prepaid`.
+	// (String) The billing method of the storage. Valid values `Prepaid`.
 	StoragePayType pulumi.StringPtrInput
-	// Storage space charged by space (monthly package). Unit: GB.
+	// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+	//
 	// > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
 	StorageSpace pulumi.IntPtrInput
-	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
 	StorageType pulumi.StringPtrInput
 	// The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
 	TargetMinorVersion pulumi.StringPtrInput
-	// The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	UsedTime pulumi.IntPtrInput
 	// The id of the ENS VPC.
@@ -340,7 +346,7 @@ func ZonalDbClusterExists(ctx *pulumi.Context,
 }
 
 type zonalDbClusterArgs struct {
-	// Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+	// Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// current DB Cluster revision Version.
 	ClusterVersion *string `pulumi:"clusterVersion"`
@@ -348,30 +354,32 @@ type zonalDbClusterArgs struct {
 	CreationCategory *string `pulumi:"creationCategory"`
 	// Map of node needs to be created after DB cluster was launched.
 	DbClusterNodesConfigs map[string]string `pulumi:"dbClusterNodesConfigs"`
-	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
 	DbMinorVersion *string `pulumi:"dbMinorVersion"`
-	// The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+	// The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// Database type. Value options: MySQL, Oracle, PostgreSQL.
+	// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
 	DbType *string `pulumi:"dbType"`
-	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
 	DbVersion *string `pulumi:"dbVersion"`
 	// The description of cluster.
 	Description *string `pulumi:"description"`
 	// The Zone to launch the DB cluster.
 	EnsRegionId string `pulumi:"ensRegionId"`
-	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+	// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
 	PayType *string `pulumi:"payType"`
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// Storage space charged by space (monthly package). Unit: GB.
+	// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+	//
 	// > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
 	StorageSpace *int `pulumi:"storageSpace"`
-	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
 	StorageType *string `pulumi:"storageType"`
 	// The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
 	TargetMinorVersion *string `pulumi:"targetMinorVersion"`
-	// The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	UsedTime *int `pulumi:"usedTime"`
 	// The id of the ENS VPC.
@@ -382,7 +390,7 @@ type zonalDbClusterArgs struct {
 
 // The set of arguments for constructing a ZonalDbCluster resource.
 type ZonalDbClusterArgs struct {
-	// Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+	// Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// current DB Cluster revision Version.
 	ClusterVersion pulumi.StringPtrInput
@@ -390,30 +398,32 @@ type ZonalDbClusterArgs struct {
 	CreationCategory pulumi.StringPtrInput
 	// Map of node needs to be created after DB cluster was launched.
 	DbClusterNodesConfigs pulumi.StringMapInput
-	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+	// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
 	DbMinorVersion pulumi.StringPtrInput
-	// The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+	// The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
 	DbNodeClass pulumi.StringInput
-	// Database type. Value options: MySQL, Oracle, PostgreSQL.
+	// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
 	DbType pulumi.StringPtrInput
-	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+	// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
 	DbVersion pulumi.StringPtrInput
 	// The description of cluster.
 	Description pulumi.StringPtrInput
 	// The Zone to launch the DB cluster.
 	EnsRegionId pulumi.StringInput
-	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+	// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
 	PayType pulumi.StringPtrInput
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus pulumi.StringPtrInput
-	// Storage space charged by space (monthly package). Unit: GB.
+	// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+	//
 	// > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
 	StorageSpace pulumi.IntPtrInput
-	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+	// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
 	StorageType pulumi.StringPtrInput
 	// The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
 	TargetMinorVersion pulumi.StringPtrInput
-	// The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	UsedTime pulumi.IntPtrInput
 	// The id of the ENS VPC.
@@ -509,12 +519,12 @@ func (o ZonalDbClusterOutput) ToZonalDbClusterOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+// Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
 func (o ZonalDbClusterOutput) AutoRenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.IntPtrOutput { return v.AutoRenewPeriod }).(pulumi.IntPtrOutput)
 }
 
-// PolarDB zonal cluster latest version.
+// (String) PolarDB zonal cluster latest version.
 func (o ZonalDbClusterOutput) ClusterLatestVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.ClusterLatestVersion }).(pulumi.StringOutput)
 }
@@ -524,7 +534,7 @@ func (o ZonalDbClusterOutput) ClusterVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.ClusterVersion }).(pulumi.StringOutput)
 }
 
-// PolarDB zonal cluster creation time.
+// (String) PolarDB zonal cluster creation time.
 func (o ZonalDbClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -534,7 +544,7 @@ func (o ZonalDbClusterOutput) CreationCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.CreationCategory }).(pulumi.StringOutput)
 }
 
-// Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+// (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
 func (o ZonalDbClusterOutput) DbClusterNodesAttributes() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringMapOutput { return v.DbClusterNodesAttributes }).(pulumi.StringMapOutput)
 }
@@ -544,27 +554,27 @@ func (o ZonalDbClusterOutput) DbClusterNodesConfigs() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringMapOutput { return v.DbClusterNodesConfigs }).(pulumi.StringMapOutput)
 }
 
-// Cache of node ID for PolarDB zonal Cluster
+// (Map) Cache of node ID for PolarDB zonal Cluster
 func (o ZonalDbClusterOutput) DbClusterNodesIds() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringMapOutput { return v.DbClusterNodesIds }).(pulumi.StringMapOutput)
 }
 
-// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
 func (o ZonalDbClusterOutput) DbMinorVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.DbMinorVersion }).(pulumi.StringPtrOutput)
 }
 
-// The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+// The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
 func (o ZonalDbClusterOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// Database type. Value options: MySQL, Oracle, PostgreSQL.
+// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
 func (o ZonalDbClusterOutput) DbType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.DbType }).(pulumi.StringPtrOutput)
 }
 
-// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
 func (o ZonalDbClusterOutput) DbVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.DbVersion }).(pulumi.StringPtrOutput)
 }
@@ -579,12 +589,12 @@ func (o ZonalDbClusterOutput) EnsRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.EnsRegionId }).(pulumi.StringOutput)
 }
 
-// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
 func (o ZonalDbClusterOutput) PayType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.PayType }).(pulumi.StringPtrOutput)
 }
 
-// PolarDB zonal cluster region
+// (String) PolarDB zonal cluster region
 func (o ZonalDbClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -594,18 +604,19 @@ func (o ZonalDbClusterOutput) RenewalStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.RenewalStatus }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of the storage. Valid values `Prepaid`.
+// (String) The billing method of the storage. Valid values `Prepaid`.
 func (o ZonalDbClusterOutput) StoragePayType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringOutput { return v.StoragePayType }).(pulumi.StringOutput)
 }
 
-// Storage space charged by space (monthly package). Unit: GB.
+// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+//
 // > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
 func (o ZonalDbClusterOutput) StorageSpace() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.IntPtrOutput { return v.StorageSpace }).(pulumi.IntPtrOutput)
 }
 
-// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
 func (o ZonalDbClusterOutput) StorageType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.StorageType }).(pulumi.StringPtrOutput)
 }
@@ -615,7 +626,8 @@ func (o ZonalDbClusterOutput) TargetMinorVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.StringPtrOutput { return v.TargetMinorVersion }).(pulumi.StringPtrOutput)
 }
 
-// The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+// The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 func (o ZonalDbClusterOutput) UsedTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ZonalDbCluster) pulumi.IntPtrOutput { return v.UsedTime }).(pulumi.IntPtrOutput)

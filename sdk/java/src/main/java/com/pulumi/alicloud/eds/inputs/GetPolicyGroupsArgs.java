@@ -62,14 +62,14 @@ public final class GetPolicyGroupsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of policy.
+     * The status of policy. Valid values: `AVAILABLE`, `CREATING`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of policy.
+     * @return The status of policy. Valid values: `AVAILABLE`, `CREATING`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -177,7 +177,7 @@ public final class GetPolicyGroupsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of policy.
+         * @param status The status of policy. Valid values: `AVAILABLE`, `CREATING`.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class GetPolicyGroupsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of policy.
+         * @param status The status of policy. Valid values: `AVAILABLE`, `CREATING`.
          * 
          * @return builder
          * 

@@ -87,7 +87,7 @@ class GetTransitRouterRouteTablesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Transit Router Route Table names.
+        (List) A list of Transit Router Route Table names.
         """
         return pulumi.get(self, "names")
 
@@ -100,7 +100,7 @@ class GetTransitRouterRouteTablesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the route table.
+        (String) The status of the route table.
         """
         return pulumi.get(self, "status")
 
@@ -108,7 +108,7 @@ class GetTransitRouterRouteTablesResult:
     @pulumi.getter
     def tables(self) -> Sequence['outputs.GetTransitRouterRouteTablesTableResult']:
         """
-        A list of Transit Router Route Tables. Each element contains the following attributes:
+        A list of Transit Router Route Tables.
         """
         return pulumi.get(self, "tables")
 
@@ -136,7 +136,7 @@ class GetTransitRouterRouteTablesResult:
     @pulumi.getter(name="transitRouterRouteTableType")
     def transit_router_route_table_type(self) -> Optional[_builtins.str]:
         """
-        The type of the route table.
+        (String) The type of the route table.
         """
         return pulumi.get(self, "transit_router_route_table_type")
 
@@ -207,11 +207,11 @@ def get_transit_router_route_tables(ids: Optional[Sequence[_builtins.str]] = Non
     :param Sequence[_builtins.str] ids: A list of Transit Router Route Table IDs.
     :param _builtins.str name_regex: A regex string to filter results by Transit Router Route Table name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+    :param _builtins.str status: The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
     :param _builtins.str transit_router_id: The ID of the Enterprise Edition transit router.
     :param Sequence[_builtins.str] transit_router_route_table_ids: A list of ID of the CEN Transit Router Route Table.
     :param Sequence[_builtins.str] transit_router_route_table_names: A list of name of the CEN Transit Router Route Table.
-    :param _builtins.str transit_router_route_table_status: The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+    :param _builtins.str transit_router_route_table_status: The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
     :param _builtins.str transit_router_route_table_type: The type of the route table. Valid values: `System`, `Custom`.
     """
     __args__ = dict()
@@ -286,11 +286,11 @@ def get_transit_router_route_tables_output(ids: pulumi.Input[Optional[Sequence[p
     :param Sequence[_builtins.str] ids: A list of Transit Router Route Table IDs.
     :param _builtins.str name_regex: A regex string to filter results by Transit Router Route Table name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+    :param _builtins.str status: The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
     :param _builtins.str transit_router_id: The ID of the Enterprise Edition transit router.
     :param Sequence[_builtins.str] transit_router_route_table_ids: A list of ID of the CEN Transit Router Route Table.
     :param Sequence[_builtins.str] transit_router_route_table_names: A list of name of the CEN Transit Router Route Table.
-    :param _builtins.str transit_router_route_table_status: The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+    :param _builtins.str transit_router_route_table_status: The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
     :param _builtins.str transit_router_route_table_type: The type of the route table. Valid values: `System`, `Custom`.
     """
     __args__ = dict()

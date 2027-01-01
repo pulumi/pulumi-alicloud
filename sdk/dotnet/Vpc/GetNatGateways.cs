@@ -381,7 +381,7 @@ namespace Pulumi.AliCloud.Vpc
         public readonly bool? DryRun;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Nat gateways. Each element contains the following attributes:
+        /// A list of Nat gateways.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNatGatewaysGatewayResult> Gateways;
         /// <summary>
@@ -389,48 +389,48 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional) A list of Nat gateways IDs.
+        /// (Optional, List) A list of Nat gateways IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Nat gateways names.
+        /// (List) A list of Nat gateways names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The name of the NAT gateway.
+        /// (String) The name of the NAT gateway.
         /// </summary>
         public readonly string? NatGatewayName;
         /// <summary>
-        /// The type of the NAT gateway.
+        /// (String) The type of the NAT gateway.
         /// </summary>
         public readonly string? NatType;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The billing method of the NAT gateway.
+        /// (String) The billing method of the NAT gateway.
         /// </summary>
         public readonly string? PaymentType;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The specification of the NAT gateway.
+        /// (String) The specification of the NAT gateway.
         /// </summary>
         public readonly string? Specification;
         /// <summary>
-        /// The status of the NAT gateway.
+        /// (String) The status of the NAT gateway.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of NAT gateway.
+        /// (Map) The tags of NAT gateway.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string? VpcId;
 

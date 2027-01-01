@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN VBR Health Checks available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0.
         /// </summary>
         public static Task<GetVbrHealthChecksResult> InvokeAsync(GetVbrHealthChecksArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetVbrHealthChecksResult>("alicloud:cen/getVbrHealthChecks:getVbrHealthChecks", args ?? new GetVbrHealthChecksArgs(), options.WithDefaults());
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN VBR Health Checks available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0.
         /// </summary>
         public static Output<GetVbrHealthChecksResult> Invoke(GetVbrHealthChecksInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetVbrHealthChecksResult>("alicloud:cen/getVbrHealthChecks:getVbrHealthChecks", args ?? new GetVbrHealthChecksInvokeArgs(), options.WithDefaults());
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN VBR Health Checks available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0.
         /// </summary>
         public static Output<GetVbrHealthChecksResult> Invoke(GetVbrHealthChecksInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetVbrHealthChecksResult>("alicloud:cen/getVbrHealthChecks:getVbrHealthChecks", args ?? new GetVbrHealthChecksInvokeArgs(), options.WithDefaults());
@@ -118,11 +118,11 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetVbrHealthChecksResult
     {
         /// <summary>
-        /// The ID of the Cloud Enterprise Network (CEN) instance.
+        /// (String) The ID of the Cloud Enterprise Network (CEN) instance.
         /// </summary>
         public readonly string? CenId;
         /// <summary>
-        /// A list of CEN VBR Heath Checks. Each element contains the following attributes:
+        /// A list of CEN VBR Heath Checks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVbrHealthChecksCheckResult> Checks;
         /// <summary>
@@ -130,17 +130,17 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of the CEN VBR Heath Check IDs.
+        /// (List) A list of the CEN VBR Heath Check IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the VBR instance.
+        /// (String) The ID of the VBR instance.
         /// </summary>
         public readonly string? VbrInstanceId;
         public readonly int? VbrInstanceOwnerId;
         /// <summary>
-        /// The ID of the region where the VBR instance is deployed.
+        /// (String) The ID of the region where the VBR instance is deployed.
         /// </summary>
         public readonly string VbrInstanceRegionId;
 

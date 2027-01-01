@@ -64,14 +64,14 @@ public final class AnycastEipAddressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic.
+     * @return The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -79,14 +79,14 @@ public final class AnycastEipAddressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode
+     * The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode
+     * @return The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -233,7 +233,7 @@ public final class AnycastEipAddressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param internetChargeType The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic.
+         * @param internetChargeType The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class AnycastEipAddressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param internetChargeType The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic.
+         * @param internetChargeType The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class AnycastEipAddressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param paymentType The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode
+         * @param paymentType The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class AnycastEipAddressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param paymentType The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode
+         * @param paymentType The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 

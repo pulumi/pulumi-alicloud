@@ -31,45 +31,8 @@ namespace Pulumi.AliCloud.Quotas
         ///         Status = "CreateSuccess",
         ///     });
         /// 
-        ///     var defaultTemplateApplications = new AliCloud.Quotas.TemplateApplications("default", new()
-        ///     {
-        ///         QuotaActionCode = "vpc_whitelist/ha_vip_whitelist",
-        ///         ProductCode = "vpc",
-        ///         QuotaCategory = "FlowControl",
-        ///         AliyunUids = new[]
-        ///         {
-        ///             @default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Ids[0])),
-        ///         },
-        ///         DesireValue = 6.0,
-        ///         NoticeType = 0,
-        ///         EnvLanguage = "zh",
-        ///         Reason = "example",
-        ///         Dimensions = new[]
-        ///         {
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "apiName",
-        ///                 Value = "GetProductQuotaDimension",
-        ///             },
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "apiVersion",
-        ///                 Value = "2020-05-10",
-        ///             },
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "regionId",
-        ///                 Value = "cn-hangzhou",
-        ///             },
-        ///         },
-        ///     });
-        /// 
         ///     var defaultGetTemplateApplications = AliCloud.Quotas.GetTemplateApplications.Invoke(new()
         ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             defaultTemplateApplications.Id,
-        ///         },
         ///         ProductCode = "vpc",
         ///         QuotaActionCode = "vpc_whitelist/ha_vip_whitelist",
         ///         QuotaCategory = "FlowControl",
@@ -105,45 +68,8 @@ namespace Pulumi.AliCloud.Quotas
         ///         Status = "CreateSuccess",
         ///     });
         /// 
-        ///     var defaultTemplateApplications = new AliCloud.Quotas.TemplateApplications("default", new()
-        ///     {
-        ///         QuotaActionCode = "vpc_whitelist/ha_vip_whitelist",
-        ///         ProductCode = "vpc",
-        ///         QuotaCategory = "FlowControl",
-        ///         AliyunUids = new[]
-        ///         {
-        ///             @default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Ids[0])),
-        ///         },
-        ///         DesireValue = 6.0,
-        ///         NoticeType = 0,
-        ///         EnvLanguage = "zh",
-        ///         Reason = "example",
-        ///         Dimensions = new[]
-        ///         {
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "apiName",
-        ///                 Value = "GetProductQuotaDimension",
-        ///             },
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "apiVersion",
-        ///                 Value = "2020-05-10",
-        ///             },
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "regionId",
-        ///                 Value = "cn-hangzhou",
-        ///             },
-        ///         },
-        ///     });
-        /// 
         ///     var defaultGetTemplateApplications = AliCloud.Quotas.GetTemplateApplications.Invoke(new()
         ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             defaultTemplateApplications.Id,
-        ///         },
         ///         ProductCode = "vpc",
         ///         QuotaActionCode = "vpc_whitelist/ha_vip_whitelist",
         ///         QuotaCategory = "FlowControl",
@@ -179,45 +105,8 @@ namespace Pulumi.AliCloud.Quotas
         ///         Status = "CreateSuccess",
         ///     });
         /// 
-        ///     var defaultTemplateApplications = new AliCloud.Quotas.TemplateApplications("default", new()
-        ///     {
-        ///         QuotaActionCode = "vpc_whitelist/ha_vip_whitelist",
-        ///         ProductCode = "vpc",
-        ///         QuotaCategory = "FlowControl",
-        ///         AliyunUids = new[]
-        ///         {
-        ///             @default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Ids[0])),
-        ///         },
-        ///         DesireValue = 6.0,
-        ///         NoticeType = 0,
-        ///         EnvLanguage = "zh",
-        ///         Reason = "example",
-        ///         Dimensions = new[]
-        ///         {
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "apiName",
-        ///                 Value = "GetProductQuotaDimension",
-        ///             },
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "apiVersion",
-        ///                 Value = "2020-05-10",
-        ///             },
-        ///             new AliCloud.Quotas.Inputs.TemplateApplicationsDimensionArgs
-        ///             {
-        ///                 Key = "regionId",
-        ///                 Value = "cn-hangzhou",
-        ///             },
-        ///         },
-        ///     });
-        /// 
         ///     var defaultGetTemplateApplications = AliCloud.Quotas.GetTemplateApplications.Invoke(new()
         ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             defaultTemplateApplications.Id,
-        ///         },
         ///         ProductCode = "vpc",
         ///         QuotaActionCode = "vpc_whitelist/ha_vip_whitelist",
         ///         QuotaCategory = "FlowControl",
@@ -274,7 +163,10 @@ namespace Pulumi.AliCloud.Quotas
         public string? QuotaActionCode { get; set; }
 
         /// <summary>
-        /// The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+        /// The quota type. Supported values:
+        /// - `CommonQuota`: Common quota.
+        /// - `FlowControl`: Flow control.
+        /// - `WhiteListLabel`: Whitelist label.
         /// </summary>
         [Input("quotaCategory")]
         public string? QuotaCategory { get; set; }
@@ -324,7 +216,10 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string>? QuotaActionCode { get; set; }
 
         /// <summary>
-        /// The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+        /// The quota type. Supported values:
+        /// - `CommonQuota`: Common quota.
+        /// - `FlowControl`: Flow control.
+        /// - `WhiteListLabel`: Whitelist label.
         /// </summary>
         [Input("quotaCategory")]
         public Input<string>? QuotaCategory { get; set; }
@@ -340,11 +235,11 @@ namespace Pulumi.AliCloud.Quotas
     public sealed class GetTemplateApplicationsResult
     {
         /// <summary>
-        /// A list of Template Applications Entries. Each element contains the following attributes:
+        /// A list of Template Applications Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTemplateApplicationsApplicationResult> Applications;
         /// <summary>
-        /// The ID of the quota application batch.
+        /// (String) The ID of the quota application batch.
         /// </summary>
         public readonly string? BatchQuotaApplicationId;
         /// <summary>
@@ -352,20 +247,20 @@ namespace Pulumi.AliCloud.Quotas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Template Applications IDs.
+        /// (List) A list of Template Applications IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// Cloud service name abbreviation.&gt; For more information about cloud services that support quota centers, see Cloud services that support quota centers.
+        /// (String) Cloud service name abbreviation.&gt; For more information about cloud services that support quota centers, see Cloud services that support quota centers.
         /// </summary>
         public readonly string? ProductCode;
         /// <summary>
-        /// The quota ID.
+        /// (String) The quota ID.
         /// </summary>
         public readonly string? QuotaActionCode;
         /// <summary>
-        /// The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
+        /// (String) The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
         /// </summary>
         public readonly string? QuotaCategory;
 

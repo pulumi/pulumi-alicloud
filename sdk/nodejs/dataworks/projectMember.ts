@@ -111,7 +111,7 @@ export class ProjectMember extends pulumi.CustomResource {
      */
     declare public readonly roles: pulumi.Output<outputs.dataworks.ProjectMemberRole[] | undefined>;
     /**
-     * The status of the user in project
+     * (String) The status of the user in project
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export interface ProjectMemberState {
      */
     roles?: pulumi.Input<pulumi.Input<inputs.dataworks.ProjectMemberRole>[] | undefined>;
     /**
-     * The status of the user in project
+     * (String) The status of the user in project
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -100,19 +100,19 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string> ArchVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable auto-renewal for the instance. Valid when the `PaymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+        /// Specifies whether to enable auto-renewal for the instance. Valid when the `PaymentType` is `Subscription`. Default value: `False`. Valid values: `True`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `False`. Since v2.7.0, changes to this argument are applied in place.
         /// </summary>
         [Output("autoRenew")]
         public Output<string?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+        /// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<string?> AutoRenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        /// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         /// </summary>
         [Output("coldStorage")]
         public Output<int> ColdStorage { get; private set; } = null!;
@@ -138,7 +138,9 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<bool> DeletionProection { get; private set; } = null!;
 
         /// <summary>
-        /// The disk type of instance. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `CloudEssdPl0`, `CapacityCloudStorage`, `LocalSsdPro`, `LocalHddPro`. **NOTE:** From version 1.207.0, `DiskCategory` can be set to `CloudEssdPl0`.
+        /// The disk type of instance. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `CloudEssdPl0`, `CapacityCloudStorage`, `LocalSsdPro`, `LocalHddPro`.
+        /// 
+        /// &gt; **NOTE:** From version 1.207.0, `DiskCategory` can be set to `CloudEssdPl0`.
         /// </summary>
         [Output("diskCategory")]
         public Output<string> DiskCategory { get; private set; } = null!;
@@ -150,37 +152,37 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string?> Duration { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable file engine.
+        /// (Bool, Available since v1.163.0) Whether to enable file engine.
         /// </summary>
         [Output("enabledFileEngine")]
         public Output<bool> EnabledFileEngine { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable lts engine.
+        /// (Bool, Available since v1.163.0) Whether to enable lts engine.
         /// </summary>
         [Output("enabledLtsEngine")]
         public Output<bool> EnabledLtsEngine { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable search engine.
+        /// (Bool, Available since v1.163.0) Whether to enable search engine.
         /// </summary>
         [Output("enabledSearchEngine")]
         public Output<bool> EnabledSearchEngine { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.211.0) Whether to enable streaming engine.
+        /// (Bool, Available since v1.211.0) Whether to enable streaming engine.
         /// </summary>
         [Output("enabledStreamEngine")]
         public Output<bool> EnabledStreamEngine { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable table engine.
+        /// (Bool, Available since v1.163.0) Whether to enable table engine.
         /// </summary>
         [Output("enabledTableEngine")]
         public Output<bool> EnabledTableEngine { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable time serires engine.
+        /// (Bool, Available since v1.163.0) Whether to enable time serires engine.
         /// </summary>
         [Output("enabledTimeSeriresEngine")]
         public Output<bool> EnabledTimeSeriresEngine { get; private set; } = null!;
@@ -204,7 +206,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string?> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        /// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         /// </summary>
         [Output("instanceStorage")]
         public Output<string> InstanceStorage { get; private set; } = null!;
@@ -300,7 +302,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string> SearchEngineSpecification { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.196.0) The instance type.
+        /// (String, Available since v1.196.0) The instance type.
         /// </summary>
         [Output("serviceType")]
         public Output<string> ServiceType { get; private set; } = null!;
@@ -318,7 +320,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string?> StandbyZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Instance.
+        /// (String) The status of Instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -360,13 +362,13 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<int> TimeSeriesEngineNodeCount { get; private set; } = null!;
 
         /// <summary>
-        /// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+        /// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `TimeSeriresEngineSpecification`.
         /// </summary>
         [Output("timeSeriesEngineSpecification")]
         public Output<string> TimeSeriesEngineSpecification { get; private set; } = null!;
 
         /// <summary>
-        /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.
+        /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead. This parameter conflicts with `TimeSeriesEngineSpecification`.
         /// </summary>
         [Output("timeSeriresEngineSpecification")]
         [Obsolete(@"Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.")]
@@ -455,19 +457,19 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? ArchVersion { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable auto-renewal for the instance. Valid when the `PaymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+        /// Specifies whether to enable auto-renewal for the instance. Valid when the `PaymentType` is `Subscription`. Default value: `False`. Valid values: `True`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `False`. Since v2.7.0, changes to this argument are applied in place.
         /// </summary>
         [Input("autoRenew")]
         public Input<string>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+        /// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<string>? AutoRenewPeriod { get; set; }
 
         /// <summary>
-        /// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        /// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         /// </summary>
         [Input("coldStorage")]
         public Input<int>? ColdStorage { get; set; }
@@ -493,7 +495,9 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<bool>? DeletionProection { get; set; }
 
         /// <summary>
-        /// The disk type of instance. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `CloudEssdPl0`, `CapacityCloudStorage`, `LocalSsdPro`, `LocalHddPro`. **NOTE:** From version 1.207.0, `DiskCategory` can be set to `CloudEssdPl0`.
+        /// The disk type of instance. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `CloudEssdPl0`, `CapacityCloudStorage`, `LocalSsdPro`, `LocalHddPro`.
+        /// 
+        /// &gt; **NOTE:** From version 1.207.0, `DiskCategory` can be set to `CloudEssdPl0`.
         /// </summary>
         [Input("diskCategory", required: true)]
         public Input<string> DiskCategory { get; set; } = null!;
@@ -523,7 +527,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        /// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         /// </summary>
         [Input("instanceStorage")]
         public Input<string>? InstanceStorage { get; set; }
@@ -679,13 +683,13 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<int>? TimeSeriesEngineNodeCount { get; set; }
 
         /// <summary>
-        /// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+        /// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `TimeSeriresEngineSpecification`.
         /// </summary>
         [Input("timeSeriesEngineSpecification")]
         public Input<string>? TimeSeriesEngineSpecification { get; set; }
 
         /// <summary>
-        /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.
+        /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead. This parameter conflicts with `TimeSeriesEngineSpecification`.
         /// </summary>
         [Input("timeSeriresEngineSpecification")]
         [Obsolete(@"Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.")]
@@ -736,19 +740,19 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? ArchVersion { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable auto-renewal for the instance. Valid when the `PaymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+        /// Specifies whether to enable auto-renewal for the instance. Valid when the `PaymentType` is `Subscription`. Default value: `False`. Valid values: `True`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `False`. Since v2.7.0, changes to this argument are applied in place.
         /// </summary>
         [Input("autoRenew")]
         public Input<string>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+        /// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<string>? AutoRenewPeriod { get; set; }
 
         /// <summary>
-        /// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        /// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         /// </summary>
         [Input("coldStorage")]
         public Input<int>? ColdStorage { get; set; }
@@ -774,7 +778,9 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<bool>? DeletionProection { get; set; }
 
         /// <summary>
-        /// The disk type of instance. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `CloudEssdPl0`, `CapacityCloudStorage`, `LocalSsdPro`, `LocalHddPro`. **NOTE:** From version 1.207.0, `DiskCategory` can be set to `CloudEssdPl0`.
+        /// The disk type of instance. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `CloudEssdPl0`, `CapacityCloudStorage`, `LocalSsdPro`, `LocalHddPro`.
+        /// 
+        /// &gt; **NOTE:** From version 1.207.0, `DiskCategory` can be set to `CloudEssdPl0`.
         /// </summary>
         [Input("diskCategory")]
         public Input<string>? DiskCategory { get; set; }
@@ -786,37 +792,37 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? Duration { get; set; }
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable file engine.
+        /// (Bool, Available since v1.163.0) Whether to enable file engine.
         /// </summary>
         [Input("enabledFileEngine")]
         public Input<bool>? EnabledFileEngine { get; set; }
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable lts engine.
+        /// (Bool, Available since v1.163.0) Whether to enable lts engine.
         /// </summary>
         [Input("enabledLtsEngine")]
         public Input<bool>? EnabledLtsEngine { get; set; }
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable search engine.
+        /// (Bool, Available since v1.163.0) Whether to enable search engine.
         /// </summary>
         [Input("enabledSearchEngine")]
         public Input<bool>? EnabledSearchEngine { get; set; }
 
         /// <summary>
-        /// (Available since v1.211.0) Whether to enable streaming engine.
+        /// (Bool, Available since v1.211.0) Whether to enable streaming engine.
         /// </summary>
         [Input("enabledStreamEngine")]
         public Input<bool>? EnabledStreamEngine { get; set; }
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable table engine.
+        /// (Bool, Available since v1.163.0) Whether to enable table engine.
         /// </summary>
         [Input("enabledTableEngine")]
         public Input<bool>? EnabledTableEngine { get; set; }
 
         /// <summary>
-        /// (Available since v1.163.0) Whether to enable time serires engine.
+        /// (Bool, Available since v1.163.0) Whether to enable time serires engine.
         /// </summary>
         [Input("enabledTimeSeriresEngine")]
         public Input<bool>? EnabledTimeSeriresEngine { get; set; }
@@ -840,7 +846,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        /// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         /// </summary>
         [Input("instanceStorage")]
         public Input<string>? InstanceStorage { get; set; }
@@ -942,7 +948,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? SearchEngineSpecification { get; set; }
 
         /// <summary>
-        /// (Available since v1.196.0) The instance type.
+        /// (String, Available since v1.196.0) The instance type.
         /// </summary>
         [Input("serviceType")]
         public Input<string>? ServiceType { get; set; }
@@ -960,7 +966,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? StandbyZoneId { get; set; }
 
         /// <summary>
-        /// The status of Instance.
+        /// (String) The status of Instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1008,13 +1014,13 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<int>? TimeSeriesEngineNodeCount { get; set; }
 
         /// <summary>
-        /// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+        /// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `TimeSeriresEngineSpecification`.
         /// </summary>
         [Input("timeSeriesEngineSpecification")]
         public Input<string>? TimeSeriesEngineSpecification { get; set; }
 
         /// <summary>
-        /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.
+        /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead. This parameter conflicts with `TimeSeriesEngineSpecification`.
         /// </summary>
         [Input("timeSeriresEngineSpecification")]
         [Obsolete(@"Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.")]

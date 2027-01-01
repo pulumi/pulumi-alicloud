@@ -105,14 +105,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:clickhouseenterprisedbcluster/backupPolicy:BackupPolicy")
 public class BackupPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * Backup retention time.
+     * Backup retention period in `days` (`BackupRetentionPeriod`).
      * 
      */
     @Export(name="backupRetentionPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> backupRetentionPeriod;
 
     /**
-     * @return Backup retention time.
+     * @return Backup retention period in `days` (`BackupRetentionPeriod`).
      * 
      */
     public Output<Integer> backupRetentionPeriod() {
@@ -133,14 +133,28 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * Backup period.
+     * The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     @Export(name="preferredBackupPeriod", refs={String.class}, tree="[0]")
     private Output<String> preferredBackupPeriod;
 
     /**
-     * @return Backup period.
+     * @return The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     public Output<String> preferredBackupPeriod() {

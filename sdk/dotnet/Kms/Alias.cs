@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Kms
     /// 
     /// Basic Usage
     /// 
+    /// This example creates both a key and its alias and requires an available default customer-managed key slot in the provider region. To add only an alias to a key you already manage, omit the key resource and set `KeyId` to that key's ID.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -54,7 +56,7 @@ namespace Pulumi.AliCloud.Kms
     public partial class Alias : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        /// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         /// </summary>
         [Output("aliasName")]
         public Output<string> AliasName { get; private set; } = null!;
@@ -118,7 +120,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class AliasArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        /// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         /// </summary>
         [Input("aliasName", required: true)]
         public Input<string> AliasName { get; set; } = null!;
@@ -144,7 +146,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class AliasState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        /// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         /// </summary>
         [Input("aliasName")]
         public Input<string>? AliasName { get; set; }

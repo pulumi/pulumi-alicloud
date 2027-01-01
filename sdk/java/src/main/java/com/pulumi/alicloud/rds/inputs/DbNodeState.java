@@ -46,14 +46,14 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the node.
+     * (String) The ID of the node.
      * 
      */
     @Import(name="nodeId")
     private @Nullable Output<String> nodeId;
 
     /**
-     * @return The ID of the node.
+     * @return (String) The ID of the node.
      * 
      */
     public Optional<Output<String>> nodeId() {
@@ -61,14 +61,14 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the node.
+     * (String) The region ID of the node.
      * 
      */
     @Import(name="nodeRegionId")
     private @Nullable Output<String> nodeRegionId;
 
     /**
-     * @return The region ID of the node.
+     * @return (String) The region ID of the node.
      * 
      */
     public Optional<Output<String>> nodeRegionId() {
@@ -76,14 +76,14 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The role of node.
+     * (String) The role of node.
      * 
      */
     @Import(name="nodeRole")
     private @Nullable Output<String> nodeRole;
 
     /**
-     * @return The role of node.
+     * @return (String) The role of node.
      * 
      */
     public Optional<Output<String>> nodeRole() {
@@ -177,7 +177,7 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeId The ID of the node.
+         * @param nodeId (String) The ID of the node.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeId The ID of the node.
+         * @param nodeId (String) The ID of the node.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeRegionId The region ID of the node.
+         * @param nodeRegionId (String) The region ID of the node.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeRegionId The region ID of the node.
+         * @param nodeRegionId (String) The region ID of the node.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeRole The role of node.
+         * @param nodeRole (String) The role of node.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class DbNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeRole The role of node.
+         * @param nodeRole (String) The role of node.
          * 
          * @return builder
          * 

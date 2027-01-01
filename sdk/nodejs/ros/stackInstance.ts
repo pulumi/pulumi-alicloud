@@ -47,7 +47,6 @@ import * as utilities from "../utilities";
  *     operationPreferences: "{\"FailureToleranceCount\": 1, \"MaxConcurrentCount\": 2}",
  *     timeoutInMinutes: "60",
  *     operationDescription: "tf-example",
- *     retainStacks: true,
  *     parameterOverrides: [{
  *         parameterValue: "VpcName",
  *         parameterKey: "VpcName",
@@ -117,11 +116,13 @@ export class StackInstance extends pulumi.CustomResource {
      */
     declare public readonly operationPreferences: pulumi.Output<string | undefined>;
     /**
-     * ParameterOverrides. See the following `Block parameterOverrides`.
+     * ParameterOverrides. See `parameterOverrides` below.
      */
     declare public readonly parameterOverrides: pulumi.Output<outputs.ros.StackInstanceParameterOverride[] | undefined>;
     /**
-     * Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     *
+     * > **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      */
     declare public readonly retainStacks: pulumi.Output<boolean | undefined>;
     /**
@@ -137,12 +138,7 @@ export class StackInstance extends pulumi.CustomResource {
      */
     declare public readonly stackInstanceRegionId: pulumi.Output<string>;
     /**
-     * The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-     * * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-     * * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-     * * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-     * * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-     * * The create or update operation is not complete.
+     * (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -217,11 +213,13 @@ export interface StackInstanceState {
      */
     operationPreferences?: pulumi.Input<string | undefined>;
     /**
-     * ParameterOverrides. See the following `Block parameterOverrides`.
+     * ParameterOverrides. See `parameterOverrides` below.
      */
     parameterOverrides?: pulumi.Input<pulumi.Input<inputs.ros.StackInstanceParameterOverride>[] | undefined>;
     /**
-     * Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     *
+     * > **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      */
     retainStacks?: pulumi.Input<boolean | undefined>;
     /**
@@ -237,12 +235,7 @@ export interface StackInstanceState {
      */
     stackInstanceRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-     * * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-     * * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-     * * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-     * * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-     * * The create or update operation is not complete.
+     * (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -268,11 +261,13 @@ export interface StackInstanceArgs {
      */
     operationPreferences?: pulumi.Input<string | undefined>;
     /**
-     * ParameterOverrides. See the following `Block parameterOverrides`.
+     * ParameterOverrides. See `parameterOverrides` below.
      */
     parameterOverrides?: pulumi.Input<pulumi.Input<inputs.ros.StackInstanceParameterOverride>[] | undefined>;
     /**
-     * Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     *
+     * > **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      */
     retainStacks?: pulumi.Input<boolean | undefined>;
     /**

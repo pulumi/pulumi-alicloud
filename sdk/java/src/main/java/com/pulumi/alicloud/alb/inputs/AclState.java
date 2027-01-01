@@ -21,7 +21,8 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+     * 
+     * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
      * 
      * @deprecated Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.
      * 
@@ -32,7 +33,8 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+     * 
+     * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
      * 
      * @deprecated Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.
      * 
@@ -88,14 +90,14 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * @return (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     public Optional<Output<String>> status() {
@@ -148,7 +150,8 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aclEntries The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-         * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+         * 
+         * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
          * 
          * @return builder
          * 
@@ -163,7 +166,8 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aclEntries The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-         * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+         * 
+         * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
          * 
          * @return builder
          * 
@@ -177,7 +181,8 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aclEntries The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-         * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+         * 
+         * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
          * 
          * @return builder
          * 
@@ -253,7 +258,7 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+         * @param status (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
          * 
          * @return builder
          * 
@@ -264,7 +269,7 @@ public final class AclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+         * @param status (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
          * 
          * @return builder
          * 

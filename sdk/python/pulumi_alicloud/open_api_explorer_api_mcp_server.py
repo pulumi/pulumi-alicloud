@@ -50,18 +50,14 @@ class OpenApiExplorerApiMcpServerArgs:
         :param pulumi.Input[_builtins.str] assume_role_extra_policy: When multi-account access is enabled, this field defines an additional policy for role assumption. If specified, this policy overrides the original permissions defined for the role, and the assumed role’s permissions are determined solely by this policy.
         :param pulumi.Input[_builtins.str] assume_role_name: The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
         :param pulumi.Input[_builtins.str] description: Description of the API MCP service.
-        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         :param pulumi.Input[_builtins.bool] enable_custom_vpc_whitelist: Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
         :param pulumi.Input[_builtins.str] instructions: MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
-        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         :param pulumi.Input[_builtins.str] name: Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
-        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration.
-               `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerPromptArgs']]] prompts: List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
         :param pulumi.Input[_builtins.str] public_access: Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-               - on: enables public network access;
-               - off: disables public network access;
-               - follow: inherits the account-level configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] system_tools: Enabled system services.
         :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerTerraformToolArgs']]] terraform_tools: A list of Terraform Tools. The MCP Server allows using Terraform HCL code as a complete tool to improve the determinism of orchestration. See `terraform_tools` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_whitelists: When public network access is disabled, this field specifies the VPC whitelist that restricts source VPCs. If not set or left empty, no restriction is applied to the source.
@@ -167,7 +163,7 @@ class OpenApiExplorerApiMcpServerArgs:
     @pulumi.getter(name="enableAssumeRole")
     def enable_assume_role(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         """
         return pulumi.get(self, "enable_assume_role")
 
@@ -203,7 +199,7 @@ class OpenApiExplorerApiMcpServerArgs:
     @pulumi.getter
     def language(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         """
         return pulumi.get(self, "language")
 
@@ -227,8 +223,7 @@ class OpenApiExplorerApiMcpServerArgs:
     @pulumi.getter(name="oauthClientId")
     def oauth_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The custom OAuth Client ID when selecting a custom OAuth configuration.
-        `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         """
         return pulumi.get(self, "oauth_client_id")
 
@@ -253,9 +248,6 @@ class OpenApiExplorerApiMcpServerArgs:
     def public_access(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-        - on: enables public network access;
-        - off: disables public network access;
-        - follow: inherits the account-level configuration.
         """
         return pulumi.get(self, "public_access")
 
@@ -332,20 +324,16 @@ class _OpenApiExplorerApiMcpServerState:
         :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerApiArgs']]] apis: The list of APIs to be included in the API MCP Server. See `apis` below.
         :param pulumi.Input[_builtins.str] assume_role_extra_policy: When multi-account access is enabled, this field defines an additional policy for role assumption. If specified, this policy overrides the original permissions defined for the role, and the assumed role’s permissions are determined solely by this policy.
         :param pulumi.Input[_builtins.str] assume_role_name: The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
-        :param pulumi.Input[_builtins.str] create_time: MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+        :param pulumi.Input[_builtins.str] create_time: (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
         :param pulumi.Input[_builtins.str] description: Description of the API MCP service.
-        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         :param pulumi.Input[_builtins.bool] enable_custom_vpc_whitelist: Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
         :param pulumi.Input[_builtins.str] instructions: MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
-        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         :param pulumi.Input[_builtins.str] name: Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
-        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration.
-               `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerPromptArgs']]] prompts: List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
         :param pulumi.Input[_builtins.str] public_access: Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-               - on: enables public network access;
-               - off: disables public network access;
-               - follow: inherits the account-level configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] system_tools: Enabled system services.
         :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerTerraformToolArgs']]] terraform_tools: A list of Terraform Tools. The MCP Server allows using Terraform HCL code as a complete tool to improve the determinism of orchestration. See `terraform_tools` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_whitelists: When public network access is disabled, this field specifies the VPC whitelist that restricts source VPCs. If not set or left empty, no restriction is applied to the source.
@@ -442,7 +430,7 @@ class _OpenApiExplorerApiMcpServerState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+        (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
         """
         return pulumi.get(self, "create_time")
 
@@ -466,7 +454,7 @@ class _OpenApiExplorerApiMcpServerState:
     @pulumi.getter(name="enableAssumeRole")
     def enable_assume_role(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         """
         return pulumi.get(self, "enable_assume_role")
 
@@ -502,7 +490,7 @@ class _OpenApiExplorerApiMcpServerState:
     @pulumi.getter
     def language(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         """
         return pulumi.get(self, "language")
 
@@ -526,8 +514,7 @@ class _OpenApiExplorerApiMcpServerState:
     @pulumi.getter(name="oauthClientId")
     def oauth_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The custom OAuth Client ID when selecting a custom OAuth configuration.
-        `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         """
         return pulumi.get(self, "oauth_client_id")
 
@@ -552,9 +539,6 @@ class _OpenApiExplorerApiMcpServerState:
     def public_access(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-        - on: enables public network access;
-        - off: disables public network access;
-        - follow: inherits the account-level configuration.
         """
         return pulumi.get(self, "public_access")
 
@@ -860,18 +844,14 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] assume_role_extra_policy: When multi-account access is enabled, this field defines an additional policy for role assumption. If specified, this policy overrides the original permissions defined for the role, and the assumed role’s permissions are determined solely by this policy.
         :param pulumi.Input[_builtins.str] assume_role_name: The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
         :param pulumi.Input[_builtins.str] description: Description of the API MCP service.
-        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         :param pulumi.Input[_builtins.bool] enable_custom_vpc_whitelist: Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
         :param pulumi.Input[_builtins.str] instructions: MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
-        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         :param pulumi.Input[_builtins.str] name: Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
-        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration.
-               `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenApiExplorerApiMcpServerPromptArgs', 'OpenApiExplorerApiMcpServerPromptArgsDict', 'outputs.OpenApiExplorerApiMcpServerPrompt']]]] prompts: List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
         :param pulumi.Input[_builtins.str] public_access: Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-               - on: enables public network access;
-               - off: disables public network access;
-               - follow: inherits the account-level configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] system_tools: Enabled system services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenApiExplorerApiMcpServerTerraformToolArgs', 'OpenApiExplorerApiMcpServerTerraformToolArgsDict', 'outputs.OpenApiExplorerApiMcpServerTerraformTool']]]] terraform_tools: A list of Terraform Tools. The MCP Server allows using Terraform HCL code as a complete tool to improve the determinism of orchestration. See `terraform_tools` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_whitelists: When public network access is disabled, this field specifies the VPC whitelist that restricts source VPCs. If not set or left empty, no restriction is applied to the source.
@@ -1210,20 +1190,16 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenApiExplorerApiMcpServerApiArgs', 'OpenApiExplorerApiMcpServerApiArgsDict', 'outputs.OpenApiExplorerApiMcpServerApi']]]] apis: The list of APIs to be included in the API MCP Server. See `apis` below.
         :param pulumi.Input[_builtins.str] assume_role_extra_policy: When multi-account access is enabled, this field defines an additional policy for role assumption. If specified, this policy overrides the original permissions defined for the role, and the assumed role’s permissions are determined solely by this policy.
         :param pulumi.Input[_builtins.str] assume_role_name: The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
-        :param pulumi.Input[_builtins.str] create_time: MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+        :param pulumi.Input[_builtins.str] create_time: (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
         :param pulumi.Input[_builtins.str] description: Description of the API MCP service.
-        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        :param pulumi.Input[_builtins.bool] enable_assume_role: Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         :param pulumi.Input[_builtins.bool] enable_custom_vpc_whitelist: Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
         :param pulumi.Input[_builtins.str] instructions: MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
-        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        :param pulumi.Input[_builtins.str] language: Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         :param pulumi.Input[_builtins.str] name: Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
-        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration.
-               `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        :param pulumi.Input[_builtins.str] oauth_client_id: The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenApiExplorerApiMcpServerPromptArgs', 'OpenApiExplorerApiMcpServerPromptArgsDict', 'outputs.OpenApiExplorerApiMcpServerPrompt']]]] prompts: List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
         :param pulumi.Input[_builtins.str] public_access: Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-               - on: enables public network access;
-               - off: disables public network access;
-               - follow: inherits the account-level configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] system_tools: Enabled system services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenApiExplorerApiMcpServerTerraformToolArgs', 'OpenApiExplorerApiMcpServerTerraformToolArgsDict', 'outputs.OpenApiExplorerApiMcpServerTerraformTool']]]] terraform_tools: A list of Terraform Tools. The MCP Server allows using Terraform HCL code as a complete tool to improve the determinism of orchestration. See `terraform_tools` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_whitelists: When public network access is disabled, this field specifies the VPC whitelist that restricts source VPCs. If not set or left empty, no restriction is applied to the source.
@@ -1332,7 +1308,7 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+        (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
         """
         return pulumi.get(self, "create_time")
 
@@ -1348,7 +1324,7 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
     @pulumi.getter(name="enableAssumeRole")
     def enable_assume_role(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the x_assume_account_id parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `x_assume_account_id` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         """
         return pulumi.get(self, "enable_assume_role")
 
@@ -1372,7 +1348,7 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
     @pulumi.getter
     def language(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         """
         return pulumi.get(self, "language")
 
@@ -1388,8 +1364,7 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
     @pulumi.getter(name="oauthClientId")
     def oauth_client_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The custom OAuth Client ID when selecting a custom OAuth configuration.
-        `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         """
         return pulumi.get(self, "oauth_client_id")
 
@@ -1406,9 +1381,6 @@ class OpenApiExplorerApiMcpServer(pulumi.CustomResource):
     def public_access(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-        - on: enables public network access;
-        - off: disables public network access;
-        - follow: inherits the account-level configuration.
         """
         return pulumi.get(self, "public_access")
 

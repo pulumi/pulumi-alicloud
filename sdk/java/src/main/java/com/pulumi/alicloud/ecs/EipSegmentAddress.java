@@ -100,14 +100,14 @@ public class EipSegmentAddress extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bandwidth);
     }
     /**
-     * The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
@@ -188,14 +188,14 @@ public class EipSegmentAddress extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.isp);
     }
     /**
-     * The network type. Set the value to `public`, which specifies the public network type.
+     * The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     @Export(name="netmode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> netmode;
 
     /**
-     * @return The network type. Set the value to `public`, which specifies the public network type.
+     * @return The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     public Output<Optional<String>> netmode() {
@@ -216,28 +216,28 @@ public class EipSegmentAddress extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resourceGroupId);
     }
     /**
-     * The name of the contiguous Elastic IP address group.
+     * (String) The name of the contiguous Elastic IP address group.
      * 
      */
     @Export(name="segmentAddressName", refs={String.class}, tree="[0]")
     private Output<String> segmentAddressName;
 
     /**
-     * @return The name of the contiguous Elastic IP address group.
+     * @return (String) The name of the contiguous Elastic IP address group.
      * 
      */
     public Output<String> segmentAddressName() {
         return this.segmentAddressName;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

@@ -66,7 +66,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter
     def dimensions(self) -> Optional[_builtins.str]:
         """
-        The monitoring dimensions for the specified resource.
+        (String) The monitoring dimensions for the specified resource.
         """
         return pulumi.get(self, "dimensions")
 
@@ -87,7 +87,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Metric Alarm Rule IDs.
+        (List) A list of Metric Alarm Rule IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -95,7 +95,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter(name="metricAlarmRuleId")
     def metric_alarm_rule_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the alarm rule.
+        (String) The ID of the alarm rule.
         """
         return pulumi.get(self, "metric_alarm_rule_id")
 
@@ -103,7 +103,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> Optional[_builtins.str]:
         """
-        The name of the metric.
+        (String) The name of the cloud service metric.
         """
         return pulumi.get(self, "metric_name")
 
@@ -111,7 +111,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        The namespace of the cloud service metric data.
+        (String) The namespace of the cloud service metric data.
         """
         return pulumi.get(self, "namespace")
 
@@ -124,7 +124,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> Optional[_builtins.str]:
         """
-        Alert rule name.
+        (String) Alert rule name.
         """
         return pulumi.get(self, "rule_name")
 
@@ -132,7 +132,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRuleResult']:
         """
-        A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+        A list of Metric Alarm Rule Entries.
         """
         return pulumi.get(self, "rules")
 
@@ -140,7 +140,7 @@ class GetServiceMetricAlarmRulesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.bool]:
         """
-        The enabled status of the alarm rule.
+        (Bool) The enabled status of the alarm rule.
         """
         return pulumi.get(self, "status")
 

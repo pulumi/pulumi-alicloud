@@ -21,7 +21,7 @@ public final class GetConfigurationRecordersResult {
     private String id;
     private @Nullable String outputFile;
     /**
-     * @return A list of Config Configuration Recorders. Each element contains the following attributes:
+     * @return A list of Config Configuration Recorders.
      * 
      */
     private List<GetConfigurationRecordersRecorder> recorders;
@@ -38,7 +38,7 @@ public final class GetConfigurationRecordersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Config Configuration Recorders. Each element contains the following attributes:
+     * @return A list of Config Configuration Recorders.
      * 
      */
     public List<GetConfigurationRecordersRecorder> recorders() {

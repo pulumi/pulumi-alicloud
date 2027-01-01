@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.Oss.Inputs
         private InputList<string>? _allowedMethods;
 
         /// <summary>
-        /// The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+        /// The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
         /// </summary>
         public InputList<string> AllowedMethods
         {

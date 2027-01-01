@@ -176,14 +176,14 @@ public class DedicatedHost extends com.pulumi.resources.CustomResource {
         return this.dedicatedHostGroupId;
     }
     /**
-     * The ID of the host.
+     * (String) The ID of the host.
      * 
      */
     @Export(name="dedicatedHostId", refs={String.class}, tree="[0]")
     private Output<String> dedicatedHostId;
 
     /**
-     * @return The ID of the host.
+     * @return (String) The ID of the host.
      * 
      */
     public Output<String> dedicatedHostId() {
@@ -232,14 +232,18 @@ public class DedicatedHost extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.imageCategory);
     }
     /**
-     * Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * Host password.
+     * 
+     * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      * 
      */
     @Export(name="osPassword", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> osPassword;
 
     /**
-     * @return Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * @return Host password.
+     * 
+     * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      * 
      */
     public Output<Optional<String>> osPassword() {
@@ -274,14 +278,14 @@ public class DedicatedHost extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+     * (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+     * @return (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
      * 
      */
     public Output<String> status() {

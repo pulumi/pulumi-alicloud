@@ -287,11 +287,11 @@ type ListenerAdditionalCertificateAttachment struct {
 
 	// The Certificate ID.
 	CertificateId pulumi.StringOutput `pulumi:"certificateId"`
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType pulumi.StringOutput `pulumi:"certificateType"`
 	// The ID of the ALB listener.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -333,22 +333,22 @@ func GetListenerAdditionalCertificateAttachment(ctx *pulumi.Context,
 type listenerAdditionalCertificateAttachmentState struct {
 	// The Certificate ID.
 	CertificateId *string `pulumi:"certificateId"`
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType *string `pulumi:"certificateType"`
 	// The ID of the ALB listener.
 	ListenerId *string `pulumi:"listenerId"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status *string `pulumi:"status"`
 }
 
 type ListenerAdditionalCertificateAttachmentState struct {
 	// The Certificate ID.
 	CertificateId pulumi.StringPtrInput
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType pulumi.StringPtrInput
 	// The ID of the ALB listener.
 	ListenerId pulumi.StringPtrInput
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status pulumi.StringPtrInput
 }
 
@@ -469,7 +469,7 @@ func (o ListenerAdditionalCertificateAttachmentOutput) CertificateId() pulumi.St
 	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachment) pulumi.StringOutput { return v.CertificateId }).(pulumi.StringOutput)
 }
 
-// The type of the certificate.
+// (String) The type of the certificate.
 func (o ListenerAdditionalCertificateAttachmentOutput) CertificateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachment) pulumi.StringOutput { return v.CertificateType }).(pulumi.StringOutput)
 }
@@ -479,7 +479,7 @@ func (o ListenerAdditionalCertificateAttachmentOutput) ListenerId() pulumi.Strin
 	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachment) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The status of the certificate.
+// (String) The status of the certificate.
 func (o ListenerAdditionalCertificateAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

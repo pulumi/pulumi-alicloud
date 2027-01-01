@@ -7,6 +7,7 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .access_point import *
+from .access_point_policy import *
 from .account_public_access_block import *
 from .bucket import *
 from .bucket_access_monitor import *

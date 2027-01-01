@@ -19,7 +19,7 @@ public final class GetEventNotifyPoliciesPolicySubscription {
      */
     private List<GetEventNotifyPoliciesPolicySubscriptionFilterSetting> filterSettings;
     /**
-     * @return Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+     * @return (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
      * 
      */
     private Boolean subscribeLegacyEvent;
@@ -38,7 +38,7 @@ public final class GetEventNotifyPoliciesPolicySubscription {
         return this.filterSettings;
     }
     /**
-     * @return Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+     * @return (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
      * 
      */
     public Boolean subscribeLegacyEvent() {

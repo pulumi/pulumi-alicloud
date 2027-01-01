@@ -48,7 +48,7 @@ class ServiceQueueArgs:
         :param pulumi.Input[_builtins.int] message_retention_period: The maximum duration for which a message is retained in the queue. After the specified retention period ends, the message is deleted regardless of whether the message is received. Valid values: `60` to `604800`. Unit: seconds. Default value: `345600`.
         :param pulumi.Input[_builtins.int] polling_wait_seconds: The maximum duration for which long polling requests are held after the ReceiveMessage operation is called. Valid values: `0` to `30`. Unit: seconds. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue_type: The type of the queue. Default value: `normal`. Valid values:
-        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         :param pulumi.Input[_builtins.str] sse_type: The type of server-side encryption (SSE). Valid values:
                - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
                - `KMS`: The customer master key (CMK) that is managed by Key Management Service (KMS) is used to encrypt and decrypt messages.
@@ -211,7 +211,7 @@ class ServiceQueueArgs:
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         """
         return pulumi.get(self, "sse_algorithm")
 
@@ -284,11 +284,11 @@ class _ServiceQueueState:
         """
         Input properties used for looking up and filtering ServiceQueue resources.
 
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.223.2) The time when the queue was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.223.2) The time when the queue was created.
         :param pulumi.Input[_builtins.int] delay_seconds: The period after which all messages sent to the queue are consumed. Default value: `0`. Valid values: `0` to `604800`. Unit: seconds.
         :param pulumi.Input['ServiceQueueDlqPolicyArgs'] dlq_policy: The dead-letter queue policy. See `dlq_policy` below.
         :param pulumi.Input[_builtins.bool] enable_sse: Specifies whether to enable server-side encryption (SSE) for the messages in the queue. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.bool] encryption_enabled: (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+        :param pulumi.Input[_builtins.bool] encryption_enabled: (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the customer master key (CMK) in Key Management Service (KMS). This parameter is required when `sse_type` is set to `KMS`.
         :param pulumi.Input[_builtins.bool] logging_enabled: Specifies whether to enable the logging feature. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.int] maximum_message_size: The maximum length of the message that is sent to the queue. Valid values: `1024` to `65536`. Unit: bytes. Default value: `65536`.
@@ -296,7 +296,7 @@ class _ServiceQueueState:
         :param pulumi.Input[_builtins.int] polling_wait_seconds: The maximum duration for which long polling requests are held after the ReceiveMessage operation is called. Valid values: `0` to `30`. Unit: seconds. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue_name: The name of the queue.
         :param pulumi.Input[_builtins.str] queue_type: The type of the queue. Default value: `normal`. Valid values:
-        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         :param pulumi.Input[_builtins.str] sse_type: The type of server-side encryption (SSE). Valid values:
                - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
                - `KMS`: The customer master key (CMK) that is managed by Key Management Service (KMS) is used to encrypt and decrypt messages.
@@ -344,7 +344,7 @@ class _ServiceQueueState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.223.2) The time when the queue was created.
+        (Int, Available since v1.223.2) The time when the queue was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -392,7 +392,7 @@ class _ServiceQueueState:
     @pulumi.getter(name="encryptionEnabled")
     def encryption_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+        (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
         """
         return pulumi.get(self, "encryption_enabled")
 
@@ -488,7 +488,7 @@ class _ServiceQueueState:
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         """
         return pulumi.get(self, "sse_algorithm")
 
@@ -611,7 +611,7 @@ class ServiceQueue(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] polling_wait_seconds: The maximum duration for which long polling requests are held after the ReceiveMessage operation is called. Valid values: `0` to `30`. Unit: seconds. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue_name: The name of the queue.
         :param pulumi.Input[_builtins.str] queue_type: The type of the queue. Default value: `normal`. Valid values:
-        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         :param pulumi.Input[_builtins.str] sse_type: The type of server-side encryption (SSE). Valid values:
                - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
                - `KMS`: The customer master key (CMK) that is managed by Key Management Service (KMS) is used to encrypt and decrypt messages.
@@ -756,11 +756,11 @@ class ServiceQueue(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.223.2) The time when the queue was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.223.2) The time when the queue was created.
         :param pulumi.Input[_builtins.int] delay_seconds: The period after which all messages sent to the queue are consumed. Default value: `0`. Valid values: `0` to `604800`. Unit: seconds.
         :param pulumi.Input[Union['ServiceQueueDlqPolicyArgs', 'ServiceQueueDlqPolicyArgsDict', 'outputs.ServiceQueueDlqPolicy']] dlq_policy: The dead-letter queue policy. See `dlq_policy` below.
         :param pulumi.Input[_builtins.bool] enable_sse: Specifies whether to enable server-side encryption (SSE) for the messages in the queue. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.bool] encryption_enabled: (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+        :param pulumi.Input[_builtins.bool] encryption_enabled: (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the customer master key (CMK) in Key Management Service (KMS). This parameter is required when `sse_type` is set to `KMS`.
         :param pulumi.Input[_builtins.bool] logging_enabled: Specifies whether to enable the logging feature. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.int] maximum_message_size: The maximum length of the message that is sent to the queue. Valid values: `1024` to `65536`. Unit: bytes. Default value: `65536`.
@@ -768,7 +768,7 @@ class ServiceQueue(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] polling_wait_seconds: The maximum duration for which long polling requests are held after the ReceiveMessage operation is called. Valid values: `0` to `30`. Unit: seconds. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue_name: The name of the queue.
         :param pulumi.Input[_builtins.str] queue_type: The type of the queue. Default value: `normal`. Valid values:
-        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         :param pulumi.Input[_builtins.str] sse_type: The type of server-side encryption (SSE). Valid values:
                - `SMQ`: The keys that are managed by Message Service are used to encrypt and decrypt messages.
                - `KMS`: The customer master key (CMK) that is managed by Key Management Service (KMS) is used to encrypt and decrypt messages.
@@ -843,7 +843,7 @@ class ServiceQueue(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.223.2) The time when the queue was created.
+        (Int, Available since v1.223.2) The time when the queue was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -875,7 +875,7 @@ class ServiceQueue(pulumi.CustomResource):
     @pulumi.getter(name="encryptionEnabled")
     def encryption_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+        (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
         """
         return pulumi.get(self, "encryption_enabled")
 
@@ -939,7 +939,7 @@ class ServiceQueue(pulumi.CustomResource):
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> pulumi.Output[_builtins.str]:
         """
-        The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         """
         return pulumi.get(self, "sse_algorithm")
 

@@ -86,30 +86,34 @@ export class BandwidthPackage extends pulumi.CustomResource {
      * Whether to enable auto-renewal for the bandwidth package. Only applicable when `paymentType` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-     *
-     * ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    /**
+     * The duration of each auto-renewal period, in months. Only applicable when `autoRenew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+     *
+     * > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+     */
+    declare public readonly autoRenewDuration: pulumi.Output<number | undefined>;
     /**
      * The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
      */
     declare public readonly bandwidth: pulumi.Output<number>;
     /**
-     * The name of the bandwidth package. Defaults to null.
+     * The name of the bandwidth package. Defaults to `null`.
      */
     declare public readonly cenBandwidthPackageName: pulumi.Output<string>;
     /**
-     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead.
+     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      *
      * @deprecated Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.
      */
     declare public readonly chargeType: pulumi.Output<string>;
     /**
-     * The description of the bandwidth package. Default to null.
+     * The description of the bandwidth package. Default to `null`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The time of the bandwidth package to expire.
+     * (String) The time of the bandwidth package to expire.
      */
     declare public /*out*/ readonly expiredTime: pulumi.Output<string>;
     /**
@@ -121,7 +125,7 @@ export class BandwidthPackage extends pulumi.CustomResource {
      */
     declare public readonly geographicRegionBId: pulumi.Output<string>;
     /**
-     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead.
+     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead. This parameter conflicts with `geographicRegionAId`, `geographicRegionBId`.
      *
      * @deprecated Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.
      */
@@ -133,18 +137,23 @@ export class BandwidthPackage extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `chargeType`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
      * The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The association status of the bandwidth package.
+     * (String) The association status of the bandwidth package.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
+     * The tags of the resource.
+     */
+    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a BandwidthPackage resource with the given unique name, arguments, and options.
@@ -160,6 +169,7 @@ export class BandwidthPackage extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as BandwidthPackageState | undefined;
             resourceInputs["autoRenew"] = state?.autoRenew;
+            resourceInputs["autoRenewDuration"] = state?.autoRenewDuration;
             resourceInputs["bandwidth"] = state?.bandwidth;
             resourceInputs["cenBandwidthPackageName"] = state?.cenBandwidthPackageName;
             resourceInputs["chargeType"] = state?.chargeType;
@@ -172,12 +182,14 @@ export class BandwidthPackage extends pulumi.CustomResource {
             resourceInputs["paymentType"] = state?.paymentType;
             resourceInputs["period"] = state?.period;
             resourceInputs["status"] = state?.status;
+            resourceInputs["tags"] = state?.tags;
         } else {
             const args = argsOrState as BandwidthPackageArgs | undefined;
             if (args?.bandwidth === undefined && !opts.urn) {
                 throw new Error("Missing required property 'bandwidth'");
             }
             resourceInputs["autoRenew"] = args?.autoRenew;
+            resourceInputs["autoRenewDuration"] = args?.autoRenewDuration;
             resourceInputs["bandwidth"] = args?.bandwidth;
             resourceInputs["cenBandwidthPackageName"] = args?.cenBandwidthPackageName;
             resourceInputs["chargeType"] = args?.chargeType;
@@ -188,6 +200,7 @@ export class BandwidthPackage extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["paymentType"] = args?.paymentType;
             resourceInputs["period"] = args?.period;
+            resourceInputs["tags"] = args?.tags;
             resourceInputs["expiredTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }
@@ -204,30 +217,34 @@ export interface BandwidthPackageState {
      * Whether to enable auto-renewal for the bandwidth package. Only applicable when `paymentType` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-     *
-     * ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
+    /**
+     * The duration of each auto-renewal period, in months. Only applicable when `autoRenew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+     *
+     * > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+     */
+    autoRenewDuration?: pulumi.Input<number | undefined>;
     /**
      * The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The name of the bandwidth package. Defaults to null.
+     * The name of the bandwidth package. Defaults to `null`.
      */
     cenBandwidthPackageName?: pulumi.Input<string | undefined>;
     /**
-     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead.
+     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      *
      * @deprecated Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * The description of the bandwidth package. Default to null.
+     * The description of the bandwidth package. Default to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The time of the bandwidth package to expire.
+     * (String) The time of the bandwidth package to expire.
      */
     expiredTime?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +256,7 @@ export interface BandwidthPackageState {
      */
     geographicRegionBId?: pulumi.Input<string | undefined>;
     /**
-     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead.
+     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead. This parameter conflicts with `geographicRegionAId`, `geographicRegionBId`.
      *
      * @deprecated Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.
      */
@@ -251,18 +268,23 @@ export interface BandwidthPackageState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `chargeType`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
      * The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The association status of the bandwidth package.
+     * (String) The association status of the bandwidth package.
      */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * The tags of the resource.
+     */
+    tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 
 /**
@@ -273,26 +295,30 @@ export interface BandwidthPackageArgs {
      * Whether to enable auto-renewal for the bandwidth package. Only applicable when `paymentType` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-     *
-     * ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
+    /**
+     * The duration of each auto-renewal period, in months. Only applicable when `autoRenew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+     *
+     * > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+     */
+    autoRenewDuration?: pulumi.Input<number | undefined>;
     /**
      * The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
      */
     bandwidth: pulumi.Input<number>;
     /**
-     * The name of the bandwidth package. Defaults to null.
+     * The name of the bandwidth package. Defaults to `null`.
      */
     cenBandwidthPackageName?: pulumi.Input<string | undefined>;
     /**
-     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead.
+     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      *
      * @deprecated Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * The description of the bandwidth package. Default to null.
+     * The description of the bandwidth package. Default to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -304,7 +330,7 @@ export interface BandwidthPackageArgs {
      */
     geographicRegionBId?: pulumi.Input<string | undefined>;
     /**
-     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead.
+     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead. This parameter conflicts with `geographicRegionAId`, `geographicRegionBId`.
      *
      * @deprecated Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.
      */
@@ -316,12 +342,17 @@ export interface BandwidthPackageArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `chargeType`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
      * The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
+    /**
+     * The tags of the resource.
+     */
+    tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

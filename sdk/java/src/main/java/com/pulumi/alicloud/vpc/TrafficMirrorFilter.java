@@ -37,12 +37,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.resourcemanager.ResourceGroup;
- * import com.pulumi.alicloud.resourcemanager.ResourceGroupArgs;
+ * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+ * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
  * import com.pulumi.alicloud.vpc.TrafficMirrorFilter;
  * import com.pulumi.alicloud.vpc.TrafficMirrorFilterArgs;
- * import com.pulumi.alicloud.vpc.inputs.TrafficMirrorFilterEgressRuleArgs;
  * import com.pulumi.alicloud.vpc.inputs.TrafficMirrorFilterIngressRuleArgs;
+ * import com.pulumi.alicloud.vpc.inputs.TrafficMirrorFilterEgressRuleArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -58,29 +58,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default3iXhoa = new ResourceGroup("default3iXhoa", ResourceGroupArgs.builder()
- *             .displayName("testname03")
- *             .resourceGroupName(name)
+ *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
  *             .build());
  * 
- *         var defaultdNz2qk = new ResourceGroup("defaultdNz2qk", ResourceGroupArgs.builder()
- *             .displayName("testname04")
- *             .resourceGroupName(String.format("%s1", name))
- *             .build());
- * 
- *         var default_ = new TrafficMirrorFilter("default", TrafficMirrorFilterArgs.builder()
- *             .trafficMirrorFilterDescription("test")
+ *         var defaultTrafficMirrorFilter = new TrafficMirrorFilter("defaultTrafficMirrorFilter", TrafficMirrorFilterArgs.builder()
  *             .trafficMirrorFilterName(name)
- *             .resourceGroupId(default3iXhoa.id())
- *             .egressRules(TrafficMirrorFilterEgressRuleArgs.builder()
- *                 .priority(1)
- *                 .protocol("TCP")
- *                 .action("accept")
- *                 .destinationCidrBlock("32.0.0.0/4")
- *                 .destinationPortRange("80/80")
- *                 .sourceCidrBlock("16.0.0.0/4")
- *                 .sourcePortRange("80/80")
- *                 .build())
+ *             .trafficMirrorFilterDescription(name)
+ *             .resourceGroupId(default_.ids()[1])
  *             .ingressRules(TrafficMirrorFilterIngressRuleArgs.builder()
  *                 .priority(1)
  *                 .protocol("TCP")
@@ -88,6 +72,15 @@ import javax.annotation.Nullable;
  *                 .destinationCidrBlock("10.64.0.0/10")
  *                 .destinationPortRange("80/80")
  *                 .sourceCidrBlock("10.0.0.0/8")
+ *                 .sourcePortRange("80/80")
+ *                 .build())
+ *             .egressRules(TrafficMirrorFilterEgressRuleArgs.builder()
+ *                 .priority(1)
+ *                 .protocol("TCP")
+ *                 .action("accept")
+ *                 .destinationCidrBlock("32.0.0.0/4")
+ *                 .destinationPortRange("80/80")
+ *                 .sourceCidrBlock("16.0.0.0/4")
  *                 .sourcePortRange("80/80")
  *                 .build())
  *             .build());
@@ -111,46 +104,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/trafficMirrorFilter:TrafficMirrorFilter")
 public class TrafficMirrorFilter extends com.pulumi.resources.CustomResource {
     /**
-     * Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * Specifies whether to only perform a dry run for this request. Valid values:
      * 
      */
     @Export(name="dryRun", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> dryRun;
 
     /**
-     * @return Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * @return Specifies whether to only perform a dry run for this request. Valid values:
      * 
      */
     public Output<Optional<Boolean>> dryRun() {
         return Codegen.optional(this.dryRun);
     }
     /**
-     * Information about the outbound rule. See the following `Block EgressRules`.
+     * The information about the outbound rules. See `egressRules` below.
      * 
      */
     @Export(name="egressRules", refs={List.class,TrafficMirrorFilterEgressRule.class}, tree="[0,1]")
     private Output<List<TrafficMirrorFilterEgressRule>> egressRules;
 
     /**
-     * @return Information about the outbound rule. See the following `Block EgressRules`.
+     * @return The information about the outbound rules. See `egressRules` below.
      * 
      */
     public Output<List<TrafficMirrorFilterEgressRule>> egressRules() {
         return this.egressRules;
     }
     /**
-     * Inward direction rule information. See the following `Block IngressRules`.
+     * The information about the inbound rules. See `ingressRules` below.
      * 
      */
     @Export(name="ingressRules", refs={List.class,TrafficMirrorFilterIngressRule.class}, tree="[0,1]")
     private Output<List<TrafficMirrorFilterIngressRule>> ingressRules;
 
     /**
-     * @return Inward direction rule information. See the following `Block IngressRules`.
+     * @return The information about the inbound rules. See `ingressRules` below.
      * 
      */
     public Output<List<TrafficMirrorFilterIngressRule>> ingressRules() {
@@ -171,28 +160,28 @@ public class TrafficMirrorFilter extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the Traffic Mirror Filter.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the Traffic Mirror Filter.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The tags of this resource.
+     * A mapping of tags to assign to the resource.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return The tags of this resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {

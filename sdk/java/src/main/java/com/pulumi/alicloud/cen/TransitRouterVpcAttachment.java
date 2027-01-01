@@ -173,14 +173,14 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.cenId);
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -249,28 +249,28 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
         return this.orderType;
     }
     /**
-     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * @return The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The ID of the region where the VPC is deployed.
+     * (String) The ID of the region where the VPC is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the VPC is deployed.
+     * @return (String) The ID of the region where the VPC is deployed.
      * 
      */
     public Output<String> regionId() {
@@ -295,7 +295,9 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
         return this.resourceType;
     }
     /**
-     * Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+     * Whether to enabled route table association.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
      * 
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      * 
@@ -305,14 +307,18 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
     private Output</* @Nullable */ Boolean> routeTableAssociationEnabled;
 
     /**
-     * @return Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+     * @return Whether to enabled route table association.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
      * 
      */
     public Output<Optional<Boolean>> routeTableAssociationEnabled() {
         return Codegen.optional(this.routeTableAssociationEnabled);
     }
     /**
-     * Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+     * Whether to enabled route table propagation.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
      * 
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      * 
@@ -322,21 +328,23 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
     private Output</* @Nullable */ Boolean> routeTablePropagationEnabled;
 
     /**
-     * @return Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+     * @return Whether to enabled route table propagation.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
      * 
      */
     public Output<Optional<Boolean>> routeTablePropagationEnabled() {
         return Codegen.optional(this.routeTablePropagationEnabled);
     }
     /**
-     * Status.
+     * (String) Status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status.
+     * @return (String) Status.
      * 
      */
     public Output<String> status() {
@@ -358,7 +366,7 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
     }
     /**
      * The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      * 
      */
     @Export(name="transitRouterAttachmentDescription", refs={String.class}, tree="[0]")
@@ -366,28 +374,28 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
 
     /**
      * @return The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      * 
      */
     public Output<Optional<String>> transitRouterAttachmentDescription() {
         return Codegen.optional(this.transitRouterAttachmentDescription);
     }
     /**
-     * The ID of the VPC connection.
+     * (String) The ID of the VPC connection.
      * 
      */
     @Export(name="transitRouterAttachmentId", refs={String.class}, tree="[0]")
     private Output<String> transitRouterAttachmentId;
 
     /**
-     * @return The ID of the VPC connection.
+     * @return (String) The ID of the VPC connection.
      * 
      */
     public Output<String> transitRouterAttachmentId() {
         return this.transitRouterAttachmentId;
     }
     /**
-     * Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
+     * Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
      * 
@@ -397,7 +405,7 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
     private Output<String> transitRouterAttachmentName;
 
     /**
-     * @return Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
+     * @return Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      * 
      */
     public Output<String> transitRouterAttachmentName() {
@@ -419,7 +427,7 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
     }
     /**
      * The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
      * 
      */
     @Export(name="transitRouterVpcAttachmentName", refs={String.class}, tree="[0]")
@@ -427,7 +435,7 @@ public class TransitRouterVpcAttachment extends com.pulumi.resources.CustomResou
 
     /**
      * @return The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
      * 
      */
     public Output<String> transitRouterVpcAttachmentName() {

@@ -16,35 +16,6 @@ import (
 // For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 //
 // > **NOTE:** Available since v1.85.0.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/kms"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Declare the function
-//			kmsKeysDs, err := kms.GetKeys(ctx, &kms.GetKeysArgs{
-//				DescriptionRegex: pulumi.StringRef("Hello KMS"),
-//				OutputFile:       pulumi.StringRef("kms_keys.json"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("firstKeyId", kmsKeysDs.Keys[0].Id)
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetKeys(ctx *pulumi.Context, args *GetKeysArgs, opts ...pulumi.InvokeOption) (*GetKeysResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetKeysResult
@@ -59,10 +30,13 @@ func GetKeys(ctx *pulumi.Context, args *GetKeysArgs, opts ...pulumi.InvokeOption
 type GetKeysArgs struct {
 	// A regex string to filter the results by the KMS key description.
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	// Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+	DkmsInstanceId *string `pulumi:"dkmsInstanceId"`
 	// Default to `true`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The CMK filter. The filter consists of one or more key-value pairs.
 	// You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+	// A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
 	Filters *string `pulumi:"filters"`
 	// A list of KMS key IDs.
 	Ids []string `pulumi:"ids"`
@@ -75,16 +49,17 @@ type GetKeysArgs struct {
 // A collection of values returned by getKeys.
 type GetKeysResult struct {
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	DkmsInstanceId   *string `pulumi:"dkmsInstanceId"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
 	Filters          *string `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of KMS key IDs.
+	// (List) A list of KMS key IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of KMS keys. Each element contains the following attributes:
+	// A list of KMS keys.
 	Keys       []GetKeysKey `pulumi:"keys"`
 	OutputFile *string      `pulumi:"outputFile"`
-	// Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+	// (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
 	Status *string `pulumi:"status"`
 }
 
@@ -97,10 +72,13 @@ func GetKeysOutput(ctx *pulumi.Context, args GetKeysOutputArgs, opts ...pulumi.I
 type GetKeysOutputArgs struct {
 	// A regex string to filter the results by the KMS key description.
 	DescriptionRegex pulumi.StringPtrInput `pulumi:"descriptionRegex"`
+	// Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+	DkmsInstanceId pulumi.StringPtrInput `pulumi:"dkmsInstanceId"`
 	// Default to `true`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// The CMK filter. The filter consists of one or more key-value pairs.
 	// You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+	// A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
 	Filters pulumi.StringPtrInput `pulumi:"filters"`
 	// A list of KMS key IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -133,6 +111,10 @@ func (o GetKeysResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeysResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
+func (o GetKeysResultOutput) DkmsInstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetKeysResult) *string { return v.DkmsInstanceId }).(pulumi.StringPtrOutput)
+}
+
 func (o GetKeysResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetKeysResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
@@ -146,12 +128,12 @@ func (o GetKeysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of KMS key IDs.
+// (List) A list of KMS key IDs.
 func (o GetKeysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetKeysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of KMS keys. Each element contains the following attributes:
+// A list of KMS keys.
 func (o GetKeysResultOutput) Keys() GetKeysKeyArrayOutput {
 	return o.ApplyT(func(v GetKeysResult) []GetKeysKey { return v.Keys }).(GetKeysKeyArrayOutput)
 }
@@ -160,7 +142,7 @@ func (o GetKeysResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+// (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
 func (o GetKeysResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeysResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

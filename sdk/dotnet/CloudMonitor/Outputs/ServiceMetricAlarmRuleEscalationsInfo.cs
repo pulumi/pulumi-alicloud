@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
     {
         public readonly string? ComparisonOperator;
         /// <summary>
-        /// Precondition for triggering a Warn-level alert.
+        /// (String) Precondition for triggering a Warn-level alert.
         /// </summary>
         public readonly string? PreCondition;
         public readonly string? Statistics;

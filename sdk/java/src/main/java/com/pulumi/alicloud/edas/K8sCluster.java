@@ -143,7 +143,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:edas/k8sCluster:K8sCluster")
 public class K8sCluster extends com.pulumi.resources.CustomResource {
     /**
-     * The import status of cluster:
+     * (Int) The import status of cluster:
      * `1`: success.
      * `2`: failed.
      * `3`: importing.
@@ -154,7 +154,7 @@ public class K8sCluster extends com.pulumi.resources.CustomResource {
     private Output<Integer> clusterImportStatus;
 
     /**
-     * @return The import status of cluster:
+     * @return (Int) The import status of cluster:
      * `1`: success.
      * `2`: failed.
      * `3`: importing.
@@ -165,28 +165,28 @@ public class K8sCluster extends com.pulumi.resources.CustomResource {
         return this.clusterImportStatus;
     }
     /**
-     * The name of the cluster that you want to create.
+     * (String) The name of the cluster that you want to create.
      * 
      */
     @Export(name="clusterName", refs={String.class}, tree="[0]")
     private Output<String> clusterName;
 
     /**
-     * @return The name of the cluster that you want to create.
+     * @return (String) The name of the cluster that you want to create.
      * 
      */
     public Output<String> clusterName() {
         return this.clusterName;
     }
     /**
-     * The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+     * (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
      * 
      */
     @Export(name="clusterType", refs={Integer.class}, tree="[0]")
     private Output<Integer> clusterType;
 
     /**
-     * @return The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+     * @return (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
      * 
      */
     public Output<Integer> clusterType() {
@@ -221,28 +221,28 @@ public class K8sCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.namespaceId);
     }
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     @Export(name="networkMode", refs={Integer.class}, tree="[0]")
     private Output<Integer> networkMode;
 
     /**
-     * @return The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * @return (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     public Output<Integer> networkMode() {
         return this.networkMode;
     }
     /**
-     * The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * @return (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      * 
      */
     public Output<String> vpcId() {

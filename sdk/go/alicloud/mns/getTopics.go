@@ -64,10 +64,10 @@ type GetTopicsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	NamePrefix *string `pulumi:"namePrefix"`
-	// A list of topic names.
+	// (List) A list of topic names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of topics. Each element contains the following attributes:
+	// A list of topics.
 	Topics []GetTopicsTopic `pulumi:"topics"`
 }
 
@@ -112,7 +112,7 @@ func (o GetTopicsResultOutput) NamePrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTopicsResult) *string { return v.NamePrefix }).(pulumi.StringPtrOutput)
 }
 
-// A list of topic names.
+// (List) A list of topic names.
 func (o GetTopicsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTopicsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -121,7 +121,7 @@ func (o GetTopicsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTopicsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of topics. Each element contains the following attributes:
+// A list of topics.
 func (o GetTopicsResultOutput) Topics() GetTopicsTopicArrayOutput {
 	return o.ApplyT(func(v GetTopicsResult) []GetTopicsTopic { return v.Topics }).(GetTopicsTopicArrayOutput)
 }

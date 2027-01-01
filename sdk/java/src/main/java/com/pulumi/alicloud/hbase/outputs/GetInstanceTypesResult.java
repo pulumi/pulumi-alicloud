@@ -18,13 +18,13 @@ import javax.annotation.Nullable;
 public final class GetInstanceTypesResult {
     private @Nullable String chargeType;
     /**
-     * @return (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+     * @return (Available in 1.115.0+) A list of core instance types.
      * 
      */
     private List<GetInstanceTypesCoreInstanceType> coreInstanceTypes;
     private @Nullable String diskType;
     /**
-     * @return Name of the engine.
+     * @return (String) Name of the engine.
      * 
      */
     private @Nullable String engine;
@@ -34,29 +34,29 @@ public final class GetInstanceTypesResult {
      */
     private String id;
     /**
-     * @return A list of instance types type IDs.
+     * @return (List) A list of instance types type IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Name of the instance type.
+     * @return (String) Name of the instance type.
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+     * @return (Available in 1.115.0+) A list of master instance types.
      * 
      */
     private List<GetInstanceTypesMasterInstanceType> masterInstanceTypes;
     private @Nullable String outputFile;
     private @Nullable String regionId;
     /**
-     * @return (Deprecated) A list of instance types. Each element contains the following attributes:
+     * @return A list of instance types.
      * 
      */
     private List<GetInstanceTypesType> types;
     /**
-     * @return The version of the engine.
+     * @return (String) The version of the engine.
      * 
      */
     private @Nullable String version;
@@ -67,7 +67,7 @@ public final class GetInstanceTypesResult {
         return Optional.ofNullable(this.chargeType);
     }
     /**
-     * @return (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+     * @return (Available in 1.115.0+) A list of core instance types.
      * 
      */
     public List<GetInstanceTypesCoreInstanceType> coreInstanceTypes() {
@@ -77,7 +77,7 @@ public final class GetInstanceTypesResult {
         return Optional.ofNullable(this.diskType);
     }
     /**
-     * @return Name of the engine.
+     * @return (String) Name of the engine.
      * 
      */
     public Optional<String> engine() {
@@ -91,21 +91,21 @@ public final class GetInstanceTypesResult {
         return this.id;
     }
     /**
-     * @return A list of instance types type IDs.
+     * @return (List) A list of instance types type IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Name of the instance type.
+     * @return (String) Name of the instance type.
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+     * @return (Available in 1.115.0+) A list of master instance types.
      * 
      */
     public List<GetInstanceTypesMasterInstanceType> masterInstanceTypes() {
@@ -118,14 +118,14 @@ public final class GetInstanceTypesResult {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return (Deprecated) A list of instance types. Each element contains the following attributes:
+     * @return A list of instance types.
      * 
      */
     public List<GetInstanceTypesType> types() {
         return this.types;
     }
     /**
-     * @return The version of the engine.
+     * @return (String) The version of the engine.
      * 
      */
     public Optional<String> version() {

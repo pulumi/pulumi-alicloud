@@ -24,12 +24,12 @@ public final class LoadBalancerBackendServer {
      */
     private @Nullable Integer port;
     /**
-     * @return Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+     * @return Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
      * 
      */
     private String serverId;
     /**
-     * @return Backend server type  Example value: ens.
+     * @return Backend server type  Example value: ens. Valid values: `ens`.
      * 
      */
     private @Nullable String type;
@@ -55,14 +55,14 @@ public final class LoadBalancerBackendServer {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+     * @return Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
      * 
      */
     public String serverId() {
         return this.serverId;
     }
     /**
-     * @return Backend server type  Example value: ens.
+     * @return Backend server type  Example value: ens. Valid values: `ens`.
      * 
      */
     public Optional<String> type() {

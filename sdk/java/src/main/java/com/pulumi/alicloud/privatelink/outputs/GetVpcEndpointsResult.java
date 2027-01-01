@@ -17,13 +17,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVpcEndpointsResult {
     /**
-     * @return The status of Connection.
+     * @return (String) The status of Connection.
      * 
      */
     private @Nullable String connectionStatus;
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoints.
      * 
      */
     private List<GetVpcEndpointsEndpoint> endpoints;
@@ -35,40 +35,40 @@ public final class GetVpcEndpointsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Vpc Endpoint names.
+     * @return (List) A list of Vpc Endpoint names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of the terminal node service associated with the terminal node.
+     * @return (String) The name of the terminal node service associated with the terminal node.
      * 
      */
     private @Nullable String serviceName;
     /**
-     * @return The status of Vpc Endpoint.
+     * @return (String) The status of Vpc Endpoint.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Tag tags of Vpc Endpoint.
+     * @return (Map) Tag tags of Vpc Endpoint.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The name of Vpc Endpoint.
+     * @return (String) The name of Vpc Endpoint.
      * 
      */
     private @Nullable String vpcEndpointName;
     /**
-     * @return The private network to which the terminal node belongs.
+     * @return (String) The private network to which the terminal node belongs.
      * 
      */
     private @Nullable String vpcId;
 
     private GetVpcEndpointsResult() {}
     /**
-     * @return The status of Connection.
+     * @return (String) The status of Connection.
      * 
      */
     public Optional<String> connectionStatus() {
@@ -78,7 +78,7 @@ public final class GetVpcEndpointsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoints.
      * 
      */
     public List<GetVpcEndpointsEndpoint> endpoints() {
@@ -98,7 +98,7 @@ public final class GetVpcEndpointsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Vpc Endpoint names.
+     * @return (List) A list of Vpc Endpoint names.
      * 
      */
     public List<String> names() {
@@ -108,35 +108,35 @@ public final class GetVpcEndpointsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the terminal node service associated with the terminal node.
+     * @return (String) The name of the terminal node service associated with the terminal node.
      * 
      */
     public Optional<String> serviceName() {
         return Optional.ofNullable(this.serviceName);
     }
     /**
-     * @return The status of Vpc Endpoint.
+     * @return (String) The status of Vpc Endpoint.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Tag tags of Vpc Endpoint.
+     * @return (Map) Tag tags of Vpc Endpoint.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The name of Vpc Endpoint.
+     * @return (String) The name of Vpc Endpoint.
      * 
      */
     public Optional<String> vpcEndpointName() {
         return Optional.ofNullable(this.vpcEndpointName);
     }
     /**
-     * @return The private network to which the terminal node belongs.
+     * @return (String) The private network to which the terminal node belongs.
      * 
      */
     public Optional<String> vpcId() {

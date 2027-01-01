@@ -48,14 +48,14 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -123,14 +123,14 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Engine version, default 5.7
+     * Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return Engine version, default 5.7
+     * @return Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -187,14 +187,14 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -262,14 +262,14 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -471,7 +471,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -482,7 +482,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -576,7 +576,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param engineVersion Engine version, default 5.7
+         * @param engineVersion Engine version, default 5.7. Valid values: `5.7`, `8.0`.
          * 
          * @return builder
          * 
@@ -587,7 +587,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param engineVersion Engine version, default 5.7
+         * @param engineVersion Engine version, default 5.7. Valid values: `5.7`, `8.0`.
          * 
          * @return builder
          * 
@@ -664,7 +664,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -675,7 +675,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -769,7 +769,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -780,7 +780,7 @@ public final class PolardbxInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

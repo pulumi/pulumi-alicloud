@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.149.0+.
+// > **NOTE:** Available since v1.149.0+.
 func GetChartNamespaces(ctx *pulumi.Context, args *GetChartNamespacesArgs, opts ...pulumi.InvokeOption) (*GetChartNamespacesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetChartNamespacesResult
@@ -26,7 +26,7 @@ func GetChartNamespaces(ctx *pulumi.Context, args *GetChartNamespacesArgs, opts 
 
 // A collection of arguments for invoking getChartNamespaces.
 type GetChartNamespacesArgs struct {
-	// A list of matched Container Registry Enterprise Edition namespaces.
+	// A list of Chart Namespace IDs.
 	Ids []string `pulumi:"ids"`
 	// The ID of the Container Registry instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -39,11 +39,15 @@ type GetChartNamespacesArgs struct {
 // A collection of values returned by getChartNamespaces.
 type GetChartNamespacesResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                        `pulumi:"id"`
-	Ids        []string                      `pulumi:"ids"`
-	InstanceId string                        `pulumi:"instanceId"`
-	NameRegex  *string                       `pulumi:"nameRegex"`
-	Names      []string                      `pulumi:"names"`
+	Id string `pulumi:"id"`
+	// (List) A list of matched Container Registry Enterprise Edition namespaces.
+	Ids []string `pulumi:"ids"`
+	// (String) The ID of the namespace.
+	InstanceId string  `pulumi:"instanceId"`
+	NameRegex  *string `pulumi:"nameRegex"`
+	// (List) A list of namespace names.
+	Names []string `pulumi:"names"`
+	// A list of Cr Chart Namespaces.
 	Namespaces []GetChartNamespacesNamespace `pulumi:"namespaces"`
 	OutputFile *string                       `pulumi:"outputFile"`
 }
@@ -55,7 +59,7 @@ func GetChartNamespacesOutput(ctx *pulumi.Context, args GetChartNamespacesOutput
 
 // A collection of arguments for invoking getChartNamespaces.
 type GetChartNamespacesOutputArgs struct {
-	// A list of matched Container Registry Enterprise Edition namespaces.
+	// A list of Chart Namespace IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The ID of the Container Registry instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -89,10 +93,12 @@ func (o GetChartNamespacesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (List) A list of matched Container Registry Enterprise Edition namespaces.
 func (o GetChartNamespacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChartNamespacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of the namespace.
 func (o GetChartNamespacesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -101,10 +107,12 @@ func (o GetChartNamespacesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChartNamespacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of namespace names.
 func (o GetChartNamespacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChartNamespacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
+// A list of Cr Chart Namespaces.
 func (o GetChartNamespacesResultOutput) Namespaces() GetChartNamespacesNamespaceArrayOutput {
 	return o.ApplyT(func(v GetChartNamespacesResult) []GetChartNamespacesNamespace { return v.Namespaces }).(GetChartNamespacesNamespaceArrayOutput)
 }

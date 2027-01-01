@@ -55,7 +55,7 @@ class GetMscSubSubscriptionsResult:
     @pulumi.getter
     def subscriptions(self) -> Sequence['outputs.GetMscSubSubscriptionsSubscriptionResult']:
         """
-        A list of Msc Sub Subscriptions. Each element contains the following attributes:
+        A list of Msc Sub Subscriptions.
         """
         return pulumi.get(self, "subscriptions")
 

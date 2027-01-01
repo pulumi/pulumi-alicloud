@@ -64,13 +64,13 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> AcceleratorId { get; private set; } = null!;
 
         /// <summary>
-        /// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        /// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         /// </summary>
         [Output("domain")]
         public Output<string> AcceleratedDomain { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string> AcceleratorId { get; set; } = null!;
 
         /// <summary>
-        /// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        /// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         /// </summary>
         [Input("domain", required: true)]
         public Input<string> AcceleratedDomain { get; set; } = null!;
@@ -148,13 +148,13 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? AcceleratorId { get; set; }
 
         /// <summary>
-        /// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        /// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         /// </summary>
         [Input("domain")]
         public Input<string>? AcceleratedDomain { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

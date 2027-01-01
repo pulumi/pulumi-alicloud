@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVpcFirewallsResult {
     /**
-     * @return A list of Vpc Firewall Entries. Each element contains the following attributes:
+     * @return A list of Vpc Firewall Entries.
      * 
      */
     private List<GetVpcFirewallsFirewall> firewalls;
@@ -25,52 +25,48 @@ public final class GetVpcFirewallsResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Firewall IDs.
+     * @return (List) A list of Vpc Firewall IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String lang;
-    /**
-     * @return The UID of the Alibaba Cloud member account.
-     * 
-     */
     private @Nullable String memberUid;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Vpc Firewalls.
+     * @return (List) A list of name of Vpc Firewalls.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The region ID of the peer VPC.
+     * @return (String) The region ID of the peer VPC.
      * 
      */
     private @Nullable String regionNo;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the VPC firewall instance.
+     * @return (String) The ID of the VPC firewall instance.
      * 
      */
     private @Nullable String vpcFirewallId;
     /**
-     * @return The name of the VPC firewall instance.
+     * @return (String) The name of the VPC firewall instance.
      * 
      */
     private @Nullable String vpcFirewallName;
     /**
-     * @return The ID of the peer VPC instance.
+     * @return (String) The ID of the peer VPC instance.
      * 
      */
     private @Nullable String vpcId;
 
     private GetVpcFirewallsResult() {}
     /**
-     * @return A list of Vpc Firewall Entries. Each element contains the following attributes:
+     * @return A list of Vpc Firewall Entries.
      * 
      */
     public List<GetVpcFirewallsFirewall> firewalls() {
@@ -84,7 +80,7 @@ public final class GetVpcFirewallsResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Firewall IDs.
+     * @return (List) A list of Vpc Firewall IDs.
      * 
      */
     public List<String> ids() {
@@ -93,10 +89,6 @@ public final class GetVpcFirewallsResult {
     public Optional<String> lang() {
         return Optional.ofNullable(this.lang);
     }
-    /**
-     * @return The UID of the Alibaba Cloud member account.
-     * 
-     */
     public Optional<String> memberUid() {
         return Optional.ofNullable(this.memberUid);
     }
@@ -104,7 +96,7 @@ public final class GetVpcFirewallsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Vpc Firewalls.
+     * @return (List) A list of name of Vpc Firewalls.
      * 
      */
     public List<String> names() {
@@ -114,35 +106,35 @@ public final class GetVpcFirewallsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The region ID of the peer VPC.
+     * @return (String) The region ID of the peer VPC.
      * 
      */
     public Optional<String> regionNo() {
         return Optional.ofNullable(this.regionNo);
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the VPC firewall instance.
+     * @return (String) The ID of the VPC firewall instance.
      * 
      */
     public Optional<String> vpcFirewallId() {
         return Optional.ofNullable(this.vpcFirewallId);
     }
     /**
-     * @return The name of the VPC firewall instance.
+     * @return (String) The name of the VPC firewall instance.
      * 
      */
     public Optional<String> vpcFirewallName() {
         return Optional.ofNullable(this.vpcFirewallName);
     }
     /**
-     * @return The ID of the peer VPC instance.
+     * @return (String) The ID of the peer VPC instance.
      * 
      */
     public Optional<String> vpcId() {

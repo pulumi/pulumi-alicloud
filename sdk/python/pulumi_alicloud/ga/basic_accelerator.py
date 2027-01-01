@@ -38,8 +38,12 @@ class BasicAcceleratorArgs:
 
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable automatic payment. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
-        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+               
+               > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+               
+               > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
         :param pulumi.Input[_builtins.str] basic_accelerator_name: The name of the Global Accelerator Basic Accelerator instance.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
@@ -49,8 +53,12 @@ class BasicAcceleratorArgs:
                * If the `pricing_cycle` parameter is set to `Year`, the valid values for the `duration` parameter are `1` to `3`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if auto_pay is not None:
@@ -110,7 +118,9 @@ class BasicAcceleratorArgs:
     @pulumi.getter(name="autoRenewDuration")
     def auto_renew_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+
+        > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
         """
         return pulumi.get(self, "auto_renew_duration")
 
@@ -122,7 +132,9 @@ class BasicAcceleratorArgs:
     @pulumi.getter(name="autoUseCoupon")
     def auto_use_coupon(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+
+        > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         """
         return pulumi.get(self, "auto_use_coupon")
 
@@ -220,7 +232,9 @@ class BasicAcceleratorArgs:
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -232,7 +246,9 @@ class BasicAcceleratorArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -276,8 +292,12 @@ class _BasicAcceleratorState:
 
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable automatic payment. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
-        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+               
+               > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+               
+               > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
         :param pulumi.Input[_builtins.str] basic_accelerator_name: The name of the Global Accelerator Basic Accelerator instance.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
@@ -287,9 +307,13 @@ class _BasicAcceleratorState:
                * If the `pricing_cycle` parameter is set to `Year`, the valid values for the `duration` parameter are `1` to `3`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Accelerator instance.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Accelerator instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if auto_pay is not None:
@@ -351,7 +375,9 @@ class _BasicAcceleratorState:
     @pulumi.getter(name="autoRenewDuration")
     def auto_renew_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+
+        > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
         """
         return pulumi.get(self, "auto_renew_duration")
 
@@ -363,7 +389,9 @@ class _BasicAcceleratorState:
     @pulumi.getter(name="autoUseCoupon")
     def auto_use_coupon(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+
+        > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         """
         return pulumi.get(self, "auto_use_coupon")
 
@@ -461,7 +489,9 @@ class _BasicAcceleratorState:
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -473,7 +503,9 @@ class _BasicAcceleratorState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -485,7 +517,7 @@ class _BasicAcceleratorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Basic Accelerator instance.
+        (String) The status of the Basic Accelerator instance.
         """
         return pulumi.get(self, "status")
 
@@ -534,6 +566,8 @@ class BasicAccelerator(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.194.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -543,13 +577,10 @@ class BasicAccelerator(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         default = alicloud.ga.BasicAccelerator("default",
-            duration=1,
-            pricing_cycle="Month",
+            payment_type="PayAsYouGo",
             basic_accelerator_name="tf-example-value",
             description="tf-example-value",
-            bandwidth_billing_type="BandwidthPackage",
-            auto_pay=True,
-            auto_use_coupon="true")
+            bandwidth_billing_type="CDT")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -567,8 +598,12 @@ class BasicAccelerator(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable automatic payment. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
-        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+               
+               > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+               
+               > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
         :param pulumi.Input[_builtins.str] basic_accelerator_name: The name of the Global Accelerator Basic Accelerator instance.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
@@ -578,8 +613,12 @@ class BasicAccelerator(pulumi.CustomResource):
                * If the `pricing_cycle` parameter is set to `Year`, the valid values for the `duration` parameter are `1` to `3`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         ...
@@ -595,6 +634,8 @@ class BasicAccelerator(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.194.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -604,13 +645,10 @@ class BasicAccelerator(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         default = alicloud.ga.BasicAccelerator("default",
-            duration=1,
-            pricing_cycle="Month",
+            payment_type="PayAsYouGo",
             basic_accelerator_name="tf-example-value",
             description="tf-example-value",
-            bandwidth_billing_type="BandwidthPackage",
-            auto_pay=True,
-            auto_use_coupon="true")
+            bandwidth_billing_type="CDT")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -711,8 +749,12 @@ class BasicAccelerator(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable automatic payment. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
-        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+               
+               > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        :param pulumi.Input[_builtins.str] auto_use_coupon: Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+               
+               > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
         :param pulumi.Input[_builtins.str] basic_accelerator_name: The name of the Global Accelerator Basic Accelerator instance.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
@@ -722,9 +764,13 @@ class BasicAccelerator(pulumi.CustomResource):
                * If the `pricing_cycle` parameter is set to `Year`, the valid values for the `duration` parameter are `1` to `3`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Accelerator instance.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Accelerator instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -804,7 +850,9 @@ class BasicAccelerator(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewDuration")
     def auto_renew_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
+        The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+
+        > **NOTE:** This parameter is required only if `auto_renew` is set to `true`.
         """
         return pulumi.get(self, "auto_renew_duration")
 
@@ -812,7 +860,9 @@ class BasicAccelerator(pulumi.CustomResource):
     @pulumi.getter(name="autoUseCoupon")
     def auto_use_coupon(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
+        Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+
+        > **NOTE:** This parameter is required only if `auto_pay` is set to `true`.
         """
         return pulumi.get(self, "auto_use_coupon")
 
@@ -878,7 +928,9 @@ class BasicAccelerator(pulumi.CustomResource):
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -886,7 +938,9 @@ class BasicAccelerator(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -894,7 +948,7 @@ class BasicAccelerator(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Basic Accelerator instance.
+        (String) The status of the Basic Accelerator instance.
         """
         return pulumi.get(self, "status")
 

@@ -92,56 +92,56 @@ public class LogAnalysis extends com.pulumi.resources.CustomResource {
         return this.fileSystemId;
     }
     /**
-     * The name of the Logstore that receives NAS logs.
+     * (String) The name of the Logstore that receives NAS logs.
      * 
      */
     @Export(name="logstore", refs={String.class}, tree="[0]")
     private Output<String> logstore;
 
     /**
-     * @return The name of the Logstore that receives NAS logs.
+     * @return (String) The name of the Logstore that receives NAS logs.
      * 
      */
     public Output<String> logstore() {
         return this.logstore;
     }
     /**
-     * The name of the project that receives NAS logs.
+     * (String) The name of the project that receives NAS logs.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return The name of the project that receives NAS logs.
+     * @return (String) The name of the project that receives NAS logs.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
     /**
-     * The Simple Log Service region of the log project.
+     * (String) The Simple Log Service region of the log project.
      * 
      */
     @Export(name="region", refs={String.class}, tree="[0]")
     private Output<String> region;
 
     /**
-     * @return The Simple Log Service region of the log project.
+     * @return (String) The Simple Log Service region of the log project.
      * 
      */
     public Output<String> region() {
         return this.region;
     }
     /**
-     * The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      * 
      */
     @Export(name="roleArn", refs={String.class}, tree="[0]")
     private Output<String> roleArn;
 
     /**
-     * @return The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * @return (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      * 
      */
     public Output<String> roleArn() {

@@ -107,7 +107,8 @@ import (
 //
 // Microservice Engine (MSE) Nacos Config can be imported using the id, e.g.
 //
-// **Note**: If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\:", available since v1.243.0
+// > **NOTE:** If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\:", available since v1.243.0
+//
 // ```sh
 // $ pulumi import alicloud:mse/nacosConfig:NacosConfig example <instance_id>:<namespace_id>:<data_id>:<group>
 // ```
@@ -120,19 +121,19 @@ type NacosConfig struct {
 	AppName pulumi.StringPtrOutput `pulumi:"appName"`
 	// The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps pulumi.StringOutput `pulumi:"betaIps"`
-	// The content of the configuration.
+	// The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
 	Content pulumi.StringOutput `pulumi:"content"`
 	// The ID of the data.
 	DataId pulumi.StringOutput `pulumi:"dataId"`
 	// The description of the configuration.
 	Desc pulumi.StringPtrOutput `pulumi:"desc"`
-	// The encryption key.
+	// (String) The encryption key.
 	EncryptedDataKey pulumi.StringOutput `pulumi:"encryptedDataKey"`
 	// The ID of the group.
 	Group pulumi.StringOutput `pulumi:"group"`
 	// The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
 	NamespaceId pulumi.StringPtrOutput `pulumi:"namespaceId"`
 	// The tags of the configuration.
 	Tags pulumi.StringPtrOutput `pulumi:"tags"`
@@ -188,19 +189,19 @@ type nacosConfigState struct {
 	AppName *string `pulumi:"appName"`
 	// The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps *string `pulumi:"betaIps"`
-	// The content of the configuration.
+	// The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
 	Content *string `pulumi:"content"`
 	// The ID of the data.
 	DataId *string `pulumi:"dataId"`
 	// The description of the configuration.
 	Desc *string `pulumi:"desc"`
-	// The encryption key.
+	// (String) The encryption key.
 	EncryptedDataKey *string `pulumi:"encryptedDataKey"`
 	// The ID of the group.
 	Group *string `pulumi:"group"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
 	NamespaceId *string `pulumi:"namespaceId"`
 	// The tags of the configuration.
 	Tags *string `pulumi:"tags"`
@@ -215,19 +216,19 @@ type NacosConfigState struct {
 	AppName pulumi.StringPtrInput
 	// The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps pulumi.StringPtrInput
-	// The content of the configuration.
+	// The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
 	Content pulumi.StringPtrInput
 	// The ID of the data.
 	DataId pulumi.StringPtrInput
 	// The description of the configuration.
 	Desc pulumi.StringPtrInput
-	// The encryption key.
+	// (String) The encryption key.
 	EncryptedDataKey pulumi.StringPtrInput
 	// The ID of the group.
 	Group pulumi.StringPtrInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
 	NamespaceId pulumi.StringPtrInput
 	// The tags of the configuration.
 	Tags pulumi.StringPtrInput
@@ -252,7 +253,7 @@ type nacosConfigArgs struct {
 	AppName *string `pulumi:"appName"`
 	// The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps *string `pulumi:"betaIps"`
-	// The content of the configuration.
+	// The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
 	Content string `pulumi:"content"`
 	// The ID of the data.
 	DataId string `pulumi:"dataId"`
@@ -262,7 +263,7 @@ type nacosConfigArgs struct {
 	Group string `pulumi:"group"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
 	NamespaceId *string `pulumi:"namespaceId"`
 	// The tags of the configuration.
 	Tags *string `pulumi:"tags"`
@@ -278,7 +279,7 @@ type NacosConfigArgs struct {
 	AppName pulumi.StringPtrInput
 	// The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps pulumi.StringPtrInput
-	// The content of the configuration.
+	// The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
 	Content pulumi.StringInput
 	// The ID of the data.
 	DataId pulumi.StringInput
@@ -288,7 +289,7 @@ type NacosConfigArgs struct {
 	Group pulumi.StringInput
 	// The ID of the instance.
 	InstanceId pulumi.StringInput
-	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+	// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
 	NamespaceId pulumi.StringPtrInput
 	// The tags of the configuration.
 	Tags pulumi.StringPtrInput
@@ -398,7 +399,7 @@ func (o NacosConfigOutput) BetaIps() pulumi.StringOutput {
 	return o.ApplyT(func(v *NacosConfig) pulumi.StringOutput { return v.BetaIps }).(pulumi.StringOutput)
 }
 
-// The content of the configuration.
+// The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
 func (o NacosConfigOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v *NacosConfig) pulumi.StringOutput { return v.Content }).(pulumi.StringOutput)
 }
@@ -413,7 +414,7 @@ func (o NacosConfigOutput) Desc() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NacosConfig) pulumi.StringPtrOutput { return v.Desc }).(pulumi.StringPtrOutput)
 }
 
-// The encryption key.
+// (String) The encryption key.
 func (o NacosConfigOutput) EncryptedDataKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *NacosConfig) pulumi.StringOutput { return v.EncryptedDataKey }).(pulumi.StringOutput)
 }
@@ -428,7 +429,7 @@ func (o NacosConfigOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NacosConfig) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+// The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
 func (o NacosConfigOutput) NamespaceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NacosConfig) pulumi.StringPtrOutput { return v.NamespaceId }).(pulumi.StringPtrOutput)
 }

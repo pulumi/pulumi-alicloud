@@ -116,14 +116,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:bastionhost/host:Host")
 public class Host extends com.pulumi.resources.CustomResource {
     /**
-     * Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      * 
      */
     @Export(name="activeAddressType", refs={String.class}, tree="[0]")
     private Output<String> activeAddressType;
 
     /**
-     * @return Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * @return Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      * 
      */
     public Output<String> activeAddressType() {
@@ -144,14 +144,14 @@ public class Host extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * The host ID.
+     * (String) The host ID.
      * 
      */
     @Export(name="hostId", refs={String.class}, tree="[0]")
     private Output<String> hostId;
 
     /**
-     * @return The host ID.
+     * @return (String) The host ID.
      * 
      */
     public Output<String> hostId() {
@@ -172,14 +172,18 @@ public class Host extends com.pulumi.resources.CustomResource {
         return this.hostName;
     }
     /**
-     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      * 
      */
     @Export(name="hostPrivateAddress", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> hostPrivateAddress;
 
     /**
-     * @return Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * @return Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      * 
      */
     public Output<Optional<String>> hostPrivateAddress() {
@@ -262,14 +266,18 @@ public class Host extends com.pulumi.resources.CustomResource {
         return this.source;
     }
     /**
-     * Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * Specify the newly created ECS instance ID or dedicated cluster host ID.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      * 
      */
     @Export(name="sourceInstanceId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sourceInstanceId;
 
     /**
-     * @return Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * @return Specify the newly created ECS instance ID or dedicated cluster host ID.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      * 
      */
     public Output<Optional<String>> sourceInstanceId() {

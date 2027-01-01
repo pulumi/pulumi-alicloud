@@ -119,7 +119,7 @@ class _AddressBookState:
         """
         Input properties used for looking up and filtering AddressBook resources.
 
-        :param pulumi.Input[_builtins.str] address_book_id: The ID of the Address Book.
+        :param pulumi.Input[_builtins.str] address_book_id: (String) The ID of the Address Book.
         :param pulumi.Input[_builtins.str] address_book_name: The name of the Address Book.
         :param pulumi.Input[_builtins.str] address_book_type: The type of the Address Book. Valid values: `ip`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] address_lists: The address list of the Address Book. Each entry is a single IP address or a CIDR block, IPv4 or IPv6.
@@ -145,7 +145,7 @@ class _AddressBookState:
     @pulumi.getter(name="addressBookId")
     def address_book_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Address Book.
+        (String) The ID of the Address Book.
         """
         return pulumi.get(self, "address_book_id")
 
@@ -396,7 +396,7 @@ class AddressBook(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_book_id: The ID of the Address Book.
+        :param pulumi.Input[_builtins.str] address_book_id: (String) The ID of the Address Book.
         :param pulumi.Input[_builtins.str] address_book_name: The name of the Address Book.
         :param pulumi.Input[_builtins.str] address_book_type: The type of the Address Book. Valid values: `ip`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] address_lists: The address list of the Address Book. Each entry is a single IP address or a CIDR block, IPv4 or IPv6.
@@ -439,7 +439,7 @@ class AddressBook(pulumi.CustomResource):
     @pulumi.getter(name="addressBookId")
     def address_book_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Address Book.
+        (String) The ID of the Address Book.
         """
         return pulumi.get(self, "address_book_id")
 

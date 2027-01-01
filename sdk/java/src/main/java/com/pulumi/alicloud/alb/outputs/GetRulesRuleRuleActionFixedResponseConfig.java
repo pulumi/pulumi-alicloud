@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleActionFixedResponseConfig {
     /**
-     * @return The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
+     * @return (String) The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
      * 
      */
     private String content;
     /**
-     * @return The format of the fixed response.
+     * @return (String) The format of the fixed response.
      * 
      */
     private String contentType;
     /**
-     * @return The redirect method.
+     * @return (String) The redirect method.
      * 
      */
     private String httpCode;
 
     private GetRulesRuleRuleActionFixedResponseConfig() {}
     /**
-     * @return The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
+     * @return (String) The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The format of the fixed response.
+     * @return (String) The format of the fixed response.
      * 
      */
     public String contentType() {
         return this.contentType;
     }
     /**
-     * @return The redirect method.
+     * @return (String) The redirect method.
      * 
      */
     public String httpCode() {

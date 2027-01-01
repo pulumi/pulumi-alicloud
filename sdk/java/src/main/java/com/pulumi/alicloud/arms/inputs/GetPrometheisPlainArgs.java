@@ -18,14 +18,14 @@ public final class GetPrometheisPlainArgs extends com.pulumi.resources.InvokeArg
     public static final GetPrometheisPlainArgs Empty = new GetPrometheisPlainArgs();
 
     /**
-     * Whether to query details about the instance.
+     * Whether to query details about the instance. Default Value: `false`.
      * 
      */
     @Import(name="enableDetails")
     private @Nullable Boolean enableDetails;
 
     /**
-     * @return Whether to query details about the instance.
+     * @return Whether to query details about the instance. Default Value: `false`.
      * 
      */
     public Optional<Boolean> enableDetails() {
@@ -137,7 +137,7 @@ public final class GetPrometheisPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param enableDetails Whether to query details about the instance.
+         * @param enableDetails Whether to query details about the instance. Default Value: `false`.
          * 
          * @return builder
          * 

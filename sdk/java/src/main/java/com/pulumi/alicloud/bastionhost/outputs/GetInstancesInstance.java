@@ -14,52 +14,52 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The bandwidth of Cloud Bastionhost instance.
+     * @return (String) The bandwidth of Cloud Bastionhost instance.
      * 
      */
     private String bandwidth;
     /**
-     * @return The instance&#39;s remark.
+     * @return (String) The instance&#39;s remark.
      * 
      */
     private String description;
     /**
-     * @return The instance&#39;s id.
+     * @return (String) The instance&#39;s id.
      * 
      */
     private String id;
     /**
-     * @return The instance&#39;s status.
+     * @return (String) The instance&#39;s status.
      * 
      */
     private String instanceStatus;
     /**
-     * @return The instance&#39;s license code.
+     * @return (String) The instance&#39;s license code.
      * 
      */
     private String licenseCode;
     /**
-     * @return The instance&#39;s private domain name.
+     * @return (String) The instance&#39;s private domain name.
      * 
      */
     private String privateDomain;
     /**
-     * @return The instance&#39;s public domain name.
+     * @return (String) The instance&#39;s public domain name.
      * 
      */
     private String publicDomain;
     /**
-     * @return The instance&#39;s public network access configuration.
+     * @return (Bool) The instance&#39;s public network access configuration.
      * 
      */
     private Boolean publicNetworkAccess;
     /**
-     * @return The instance&#39;s security group configuration.
+     * @return (List) The instance&#39;s security group configuration.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return The storage of Cloud Bastionhost instance in TB.
+     * @return (String) The storage of Cloud Bastionhost instance in TB.
      * 
      */
     private String storage;
@@ -69,77 +69,77 @@ public final class GetInstancesInstance {
      */
     private Map<String,String> tags;
     /**
-     * @return The instance&#39;s vSwitch ID.
+     * @return (String) The instance&#39;s vSwitch ID.
      * 
      */
     private String userVswitchId;
 
     private GetInstancesInstance() {}
     /**
-     * @return The bandwidth of Cloud Bastionhost instance.
+     * @return (String) The bandwidth of Cloud Bastionhost instance.
      * 
      */
     public String bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The instance&#39;s remark.
+     * @return (String) The instance&#39;s remark.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The instance&#39;s id.
+     * @return (String) The instance&#39;s id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The instance&#39;s status.
+     * @return (String) The instance&#39;s status.
      * 
      */
     public String instanceStatus() {
         return this.instanceStatus;
     }
     /**
-     * @return The instance&#39;s license code.
+     * @return (String) The instance&#39;s license code.
      * 
      */
     public String licenseCode() {
         return this.licenseCode;
     }
     /**
-     * @return The instance&#39;s private domain name.
+     * @return (String) The instance&#39;s private domain name.
      * 
      */
     public String privateDomain() {
         return this.privateDomain;
     }
     /**
-     * @return The instance&#39;s public domain name.
+     * @return (String) The instance&#39;s public domain name.
      * 
      */
     public String publicDomain() {
         return this.publicDomain;
     }
     /**
-     * @return The instance&#39;s public network access configuration.
+     * @return (Bool) The instance&#39;s public network access configuration.
      * 
      */
     public Boolean publicNetworkAccess() {
         return this.publicNetworkAccess;
     }
     /**
-     * @return The instance&#39;s security group configuration.
+     * @return (List) The instance&#39;s security group configuration.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return The storage of Cloud Bastionhost instance in TB.
+     * @return (String) The storage of Cloud Bastionhost instance in TB.
      * 
      */
     public String storage() {
@@ -153,7 +153,7 @@ public final class GetInstancesInstance {
         return this.tags;
     }
     /**
-     * @return The instance&#39;s vSwitch ID.
+     * @return (String) The instance&#39;s vSwitch ID.
      * 
      */
     public String userVswitchId() {

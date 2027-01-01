@@ -38,7 +38,7 @@ class GetRdDefaultSyncListResult:
     @pulumi.getter(name="folderIds")
     def folder_ids(self) -> Sequence[_builtins.str]:
         """
-        The current list of synchronized resource directory folder ids.
+        (List) The current list of synchronized resource directory folder ids.
         """
         return pulumi.get(self, "folder_ids")
 

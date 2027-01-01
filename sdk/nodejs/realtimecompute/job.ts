@@ -143,7 +143,7 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly deploymentId: pulumi.Output<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly jobId: pulumi.Output<string>;
     /**
@@ -173,7 +173,7 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<outputs.realtimecompute.JobStatus>;
     /**
-     * Job Stop Policy
+     * Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      *
      * > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      */
@@ -233,7 +233,7 @@ export interface JobState {
      */
     deploymentId?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     jobId?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +263,7 @@ export interface JobState {
      */
     status?: pulumi.Input<inputs.realtimecompute.JobStatus | undefined>;
     /**
-     * Job Stop Policy
+     * Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      *
      * > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      */
@@ -305,7 +305,7 @@ export interface JobArgs {
      */
     status?: pulumi.Input<inputs.realtimecompute.JobStatus | undefined>;
     /**
-     * Job Stop Policy
+     * Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      *
      * > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      */

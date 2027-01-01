@@ -84,7 +84,7 @@ export class Account extends pulumi.CustomResource {
     }
 
     /**
-     * . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+     * . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      *
      * @deprecated Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
      */
@@ -114,15 +114,15 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
     /**
-     * Ways for members to join the resource directory.  invited, created
+     * (String) Ways for members to join the resource directory.  invited, created
      */
     declare public /*out*/ readonly joinMethod: pulumi.Output<string>;
     /**
-     * The time when the member joined the resource directory
+     * (String) The time when the member joined the resource directory
      */
     declare public /*out*/ readonly joinTime: pulumi.Output<string>;
     /**
-     * The modification time of the invitation
+     * (String) The modification time of the invitation
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<string>;
     /**
@@ -131,18 +131,14 @@ export class Account extends pulumi.CustomResource {
     declare public readonly payerAccountId: pulumi.Output<string | undefined>;
     /**
      * The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     *
-     * > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      */
     declare public readonly resellAccountType: pulumi.Output<string | undefined>;
     /**
-     * Resource directory ID
+     * (String) Resource directory ID
      */
     declare public /*out*/ readonly resourceDirectoryId: pulumi.Output<string>;
     /**
-     * Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+     * (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -215,7 +211,7 @@ export class Account extends pulumi.CustomResource {
  */
 export interface AccountState {
     /**
-     * . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+     * . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      *
      * @deprecated Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
      */
@@ -245,15 +241,15 @@ export interface AccountState {
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
-     * Ways for members to join the resource directory.  invited, created
+     * (String) Ways for members to join the resource directory.  invited, created
      */
     joinMethod?: pulumi.Input<string | undefined>;
     /**
-     * The time when the member joined the resource directory
+     * (String) The time when the member joined the resource directory
      */
     joinTime?: pulumi.Input<string | undefined>;
     /**
-     * The modification time of the invitation
+     * (String) The modification time of the invitation
      */
     modifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -262,18 +258,14 @@ export interface AccountState {
     payerAccountId?: pulumi.Input<string | undefined>;
     /**
      * The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     *
-     * > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      */
     resellAccountType?: pulumi.Input<string | undefined>;
     /**
-     * Resource directory ID
+     * (String) Resource directory ID
      */
     resourceDirectoryId?: pulumi.Input<string | undefined>;
     /**
-     * Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+     * (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -293,7 +285,7 @@ export interface AccountState {
  */
 export interface AccountArgs {
     /**
-     * . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+     * . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      *
      * @deprecated Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
      */
@@ -328,10 +320,6 @@ export interface AccountArgs {
     payerAccountId?: pulumi.Input<string | undefined>;
     /**
      * The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     *
-     * > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      */
     resellAccountType?: pulumi.Input<string | undefined>;
     /**

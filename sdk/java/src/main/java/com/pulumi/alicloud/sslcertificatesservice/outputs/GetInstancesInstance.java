@@ -14,112 +14,112 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+     * @return (String) Specifies whether to enable managed renewal.
      * 
      */
     private String autoReissue;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+     * @return (String) Average waiting time for issuing a certificate of this specification, in seconds.
      * 
      */
     private String averageWaitingTime;
     /**
-     * @return The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+     * @return The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
      * 
      */
     private String brand;
     /**
-     * @return The type of the certificate. Valid values: DV, OV, and EV.
+     * @return The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
      * 
      */
     private String certificateType;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+     * @return (String) The city where the company or organization to which the certificate purchaser belongs is located.
      * 
      */
     private String city;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+     * @return (String) The company information ID.
      * 
      */
     private String companyId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+     * @return (List) The list of contact IDs.
      * 
      */
     private List<Integer> contactIdLists;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+     * @return (String) The code of the country or region where the certificate organization is located.
      * 
      */
     private String countryCode;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+     * @return (String) The CSR content.
      * 
      */
     private String csr;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+     * @return (String) The domain names to be bound to the certificate.
      * 
      */
     private String domain;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+     * @return (Int) The number of single domain names included in the instance.
      * 
      */
     private Integer fullDomainCount;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+     * @return (String) The method used to generate the Certificate Signing Request (CSR).
      * 
      */
     private String generateCsrMethod;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+     * @return (Int) Instance expiration time, a UNIX timestamp in seconds.
      * 
      */
     private Integer instanceEndTime;
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     private String instanceId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private String instanceName;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+     * @return (Int) Instance start time, a UNIX timestamp in seconds.
      * 
      */
     private Integer instanceStartTime;
     /**
-     * @return The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+     * @return The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
      * 
      */
     private String instanceType;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+     * @return (String) The certificate algorithm.
      * 
      */
     private String keyAlgorithm;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+     * @return (Int) Order end time, a UNIX timestamp in seconds.
      * 
      */
     private Integer orderEndTime;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+     * @return (Int) Order start time, a UNIX timestamp in seconds.
      * 
      */
     private Integer orderStartTime;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+     * @return (String) The province or region where the company is located.
      * 
      */
     private String province;
@@ -129,7 +129,7 @@ public final class GetInstancesInstance {
      */
     private String resourceGroupId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+     * @return (String) The specification of the purchased instance.
      * 
      */
     private String spec;
@@ -139,176 +139,176 @@ public final class GetInstancesInstance {
      */
     private String status;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+     * @return (Map) The tags of the instance.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+     * @return (String) The upgrade status of the instance.
      * 
      */
     private String upgradeStatus;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+     * @return (String) The verification method for the certificate application.
      * 
      */
     private String validationMethod;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+     * @return (Int) The number of wildcard domain names included in the instance.
      * 
      */
     private Integer wildcardDomainCount;
 
     private GetInstancesInstance() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+     * @return (String) Specifies whether to enable managed renewal.
      * 
      */
     public String autoReissue() {
         return this.autoReissue;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+     * @return (String) Average waiting time for issuing a certificate of this specification, in seconds.
      * 
      */
     public String averageWaitingTime() {
         return this.averageWaitingTime;
     }
     /**
-     * @return The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+     * @return The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
      * 
      */
     public String brand() {
         return this.brand;
     }
     /**
-     * @return The type of the certificate. Valid values: DV, OV, and EV.
+     * @return The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
      * 
      */
     public String certificateType() {
         return this.certificateType;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+     * @return (String) The city where the company or organization to which the certificate purchaser belongs is located.
      * 
      */
     public String city() {
         return this.city;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+     * @return (String) The company information ID.
      * 
      */
     public String companyId() {
         return this.companyId;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+     * @return (List) The list of contact IDs.
      * 
      */
     public List<Integer> contactIdLists() {
         return this.contactIdLists;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+     * @return (String) The code of the country or region where the certificate organization is located.
      * 
      */
     public String countryCode() {
         return this.countryCode;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+     * @return (String) The CSR content.
      * 
      */
     public String csr() {
         return this.csr;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+     * @return (String) The domain names to be bound to the certificate.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+     * @return (Int) The number of single domain names included in the instance.
      * 
      */
     public Integer fullDomainCount() {
         return this.fullDomainCount;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+     * @return (String) The method used to generate the Certificate Signing Request (CSR).
      * 
      */
     public String generateCsrMethod() {
         return this.generateCsrMethod;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+     * @return (Int) Instance expiration time, a UNIX timestamp in seconds.
      * 
      */
     public Integer instanceEndTime() {
         return this.instanceEndTime;
     }
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+     * @return (Int) Instance start time, a UNIX timestamp in seconds.
      * 
      */
     public Integer instanceStartTime() {
         return this.instanceStartTime;
     }
     /**
-     * @return The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+     * @return The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+     * @return (String) The certificate algorithm.
      * 
      */
     public String keyAlgorithm() {
         return this.keyAlgorithm;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+     * @return (Int) Order end time, a UNIX timestamp in seconds.
      * 
      */
     public Integer orderEndTime() {
         return this.orderEndTime;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+     * @return (Int) Order start time, a UNIX timestamp in seconds.
      * 
      */
     public Integer orderStartTime() {
         return this.orderStartTime;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+     * @return (String) The province or region where the company is located.
      * 
      */
     public String province() {
@@ -322,7 +322,7 @@ public final class GetInstancesInstance {
         return this.resourceGroupId;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+     * @return (String) The specification of the purchased instance.
      * 
      */
     public String spec() {
@@ -336,28 +336,28 @@ public final class GetInstancesInstance {
         return this.status;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+     * @return (Map) The tags of the instance.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+     * @return (String) The upgrade status of the instance.
      * 
      */
     public String upgradeStatus() {
         return this.upgradeStatus;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+     * @return (String) The verification method for the certificate application.
      * 
      */
     public String validationMethod() {
         return this.validationMethod;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+     * @return (Int) The number of wildcard domain names included in the instance.
      * 
      */
     public Integer wildcardDomainCount() {

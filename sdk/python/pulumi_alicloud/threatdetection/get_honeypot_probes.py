@@ -60,7 +60,7 @@ class GetHoneypotProbesResult:
     @pulumi.getter(name="displayName")
     def display_name(self) -> Optional[_builtins.str]:
         """
-        Probe name.
+        (String) Probe name.
         """
         return pulumi.get(self, "display_name")
 
@@ -81,7 +81,7 @@ class GetHoneypotProbesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Honeypot Probe IDs.
+        (List) A list of Honeypot Probe IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -104,7 +104,7 @@ class GetHoneypotProbesResult:
     @pulumi.getter(name="probeType")
     def probe_type(self) -> Optional[_builtins.str]:
         """
-        Probe type, support `host_probe` and `vpc_black_hole_probe`.
+        (String) Probe type, support `host_probe` and `vpc_black_hole_probe`.
         """
         return pulumi.get(self, "probe_type")
 
@@ -112,7 +112,7 @@ class GetHoneypotProbesResult:
     @pulumi.getter
     def probes(self) -> Sequence['outputs.GetHoneypotProbesProbeResult']:
         """
-        A list of Honeypot Probe Entries. Each element contains the following attributes:
+        A list of Honeypot Probe Entries.
         """
         return pulumi.get(self, "probes")
 
@@ -145,7 +145,7 @@ def get_honeypot_probes(display_name: Optional[_builtins.str] = None,
     """
     This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -156,7 +156,7 @@ def get_honeypot_probes(display_name: Optional[_builtins.str] = None,
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "tf-testAccThreatDetectionHoneypotProbe"
+        name = "tf-exampleThreatDetectionHoneypotProbe"
     default_honeypot_probe = alicloud.threatdetection.HoneypotProbe("default",
         uuid="e52c7872-29d1-4aa1-9908-0299abd53606",
         probe_type="host_probe",
@@ -184,7 +184,8 @@ def get_honeypot_probes(display_name: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of Honeypot Probe IDs.
     :param _builtins.str name_regex: A regex string to filter results by display name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str probe_type: Probe type
+    :param _builtins.str probe_status: The status of the honeypot probe. Supported values:
+    :param _builtins.str probe_type: The probe type. Supported values:
     """
     __args__ = dict()
     __args__['displayName'] = display_name
@@ -218,7 +219,7 @@ def get_honeypot_probes_output(display_name: pulumi.Input[Optional[_builtins.str
     """
     This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -229,7 +230,7 @@ def get_honeypot_probes_output(display_name: pulumi.Input[Optional[_builtins.str
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "tf-testAccThreatDetectionHoneypotProbe"
+        name = "tf-exampleThreatDetectionHoneypotProbe"
     default_honeypot_probe = alicloud.threatdetection.HoneypotProbe("default",
         uuid="e52c7872-29d1-4aa1-9908-0299abd53606",
         probe_type="host_probe",
@@ -257,7 +258,8 @@ def get_honeypot_probes_output(display_name: pulumi.Input[Optional[_builtins.str
     :param Sequence[_builtins.str] ids: A list of Honeypot Probe IDs.
     :param _builtins.str name_regex: A regex string to filter results by display name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str probe_type: Probe type
+    :param _builtins.str probe_status: The status of the honeypot probe. Supported values:
+    :param _builtins.str probe_type: The probe type. Supported values:
     """
     __args__ = dict()
     __args__['displayName'] = display_name

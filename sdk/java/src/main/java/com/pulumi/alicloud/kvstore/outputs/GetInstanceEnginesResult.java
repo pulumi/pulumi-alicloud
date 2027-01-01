@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstanceEnginesResult {
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     private @Nullable String engine;
     /**
-     * @return Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+     * @return (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
      * 
      */
     private @Nullable String engineVersion;
@@ -31,27 +31,27 @@ public final class GetInstanceEnginesResult {
     private String id;
     private @Nullable String instanceChargeType;
     /**
-     * @return A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+     * @return A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
      * 
      */
     private List<GetInstanceEnginesInstanceEngine> instanceEngines;
     private @Nullable String outputFile;
     /**
-     * @return The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * @return (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      * 
      */
     private String zoneId;
 
     private GetInstanceEnginesResult() {}
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     public Optional<String> engine() {
         return Optional.ofNullable(this.engine);
     }
     /**
-     * @return Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+     * @return (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
      * 
      */
     public Optional<String> engineVersion() {
@@ -68,7 +68,7 @@ public final class GetInstanceEnginesResult {
         return Optional.ofNullable(this.instanceChargeType);
     }
     /**
-     * @return A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+     * @return A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
      * 
      */
     public List<GetInstanceEnginesInstanceEngine> instanceEngines() {
@@ -78,7 +78,7 @@ public final class GetInstanceEnginesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * @return (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      * 
      */
     public String zoneId() {

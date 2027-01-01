@@ -13,38 +13,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleQueryConfigMeasureList {
     /**
-     * @return Grouping dimension list.
+     * @return (List) Grouping dimension list.
      * 
      */
     private List<String> groupBies;
     /**
-     * @return APM metric code.
+     * @return (String) APM metric code.
      * 
      */
     private String measureCode;
     /**
-     * @return Query Time Window (Seconds).
+     * @return (Int) Query Time Window (Seconds).
      * 
      */
     private Integer windowSecs;
 
     private GetAlertRulesV2RuleQueryConfigMeasureList() {}
     /**
-     * @return Grouping dimension list.
+     * @return (List) Grouping dimension list.
      * 
      */
     public List<String> groupBies() {
         return this.groupBies;
     }
     /**
-     * @return APM metric code.
+     * @return (String) APM metric code.
      * 
      */
     public String measureCode() {
         return this.measureCode;
     }
     /**
-     * @return Query Time Window (Seconds).
+     * @return (Int) Query Time Window (Seconds).
      * 
      */
     public Integer windowSecs() {

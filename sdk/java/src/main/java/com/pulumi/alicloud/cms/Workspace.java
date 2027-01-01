@@ -79,14 +79,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/workspace:Workspace")
 public class Workspace extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the workspace.
+     * (String) The creation time of the workspace.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the workspace.
+     * @return (String) The creation time of the workspace.
      * 
      */
     public Output<String> createTime() {
@@ -121,14 +121,14 @@ public class Workspace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.displayName);
     }
     /**
-     * The region of the workspace.
+     * (String) The region of the workspace.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region of the workspace.
+     * @return (String) The region of the workspace.
      * 
      */
     public Output<String> regionId() {

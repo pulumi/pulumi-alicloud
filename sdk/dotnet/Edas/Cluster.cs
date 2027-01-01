@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> LogicalRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        /// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         /// </summary>
         [Output("networkMode")]
         public Output<int> NetworkMode { get; private set; } = null!;
@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? LogicalRegionId { get; set; }
 
         /// <summary>
-        /// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        /// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         /// </summary>
         [Input("networkMode", required: true)]
         public Input<int> NetworkMode { get; set; } = null!;
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? LogicalRegionId { get; set; }
 
         /// <summary>
-        /// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        /// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         /// </summary>
         [Input("networkMode")]
         public Input<int>? NetworkMode { get; set; }

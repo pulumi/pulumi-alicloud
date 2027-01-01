@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccountsResult {
     /**
-     * @return A list of PolarDB cluster accounts. Each element contains the following attributes:
+     * @return A list of PolarDB cluster accounts.
      * 
      */
     private List<GetAccountsAccount> accounts;
@@ -27,14 +27,14 @@ public final class GetAccountsResult {
     private String id;
     private @Nullable String nameRegex;
     /**
-     * @return Account name of the cluster.
+     * @return (List) Account name of the cluster.
      * 
      */
     private List<String> names;
 
     private GetAccountsResult() {}
     /**
-     * @return A list of PolarDB cluster accounts. Each element contains the following attributes:
+     * @return A list of PolarDB cluster accounts.
      * 
      */
     public List<GetAccountsAccount> accounts() {
@@ -54,7 +54,7 @@ public final class GetAccountsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return Account name of the cluster.
+     * @return (List) Account name of the cluster.
      * 
      */
     public List<String> names() {

@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.SelectDB
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of SelectDB DBInstance. Each element contains the following attributes:
+        /// A list of SelectDB DBInstance.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDbInstancesInstanceResult> Instances;
         public readonly string? OutputFile;

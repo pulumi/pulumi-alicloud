@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterRouteTablePropagationsPropagationResult
     {
         /// <summary>
-        /// The ID of the network instance connection.
+        /// (String) The ID of the network instance connection.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the network instance.
+        /// (String) The ID of the network instance.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The type of the network instance.
+        /// (String) The type of the network instance.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>

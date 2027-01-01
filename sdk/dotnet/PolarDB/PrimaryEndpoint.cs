@@ -98,45 +98,46 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> DbEndpointDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the cluster endpoint.
+        /// (String) The ID of the cluster endpoint.
         /// </summary>
         [Output("dbEndpointId")]
         public Output<string> DbEndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// Type of endpoint.
+        /// (String) Type of endpoint.
         /// </summary>
         [Output("endpointType")]
         public Output<string> EndpointType { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the endpoint address.
+        /// The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         /// </summary>
         [Output("netType")]
         public Output<string?> NetType { get; private set; } = null!;
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
         /// Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-        /// **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+        /// 
+        /// &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
         /// For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         /// </summary>
         [Output("sslAutoRotate")]
         public Output<string?> SslAutoRotate { get; private set; } = null!;
 
         /// <summary>
-        /// The specifies SSL certificate download link.
+        /// (String) The specifies SSL certificate download link.
         /// </summary>
         [Output("sslCertificateUrl")]
         public Output<string> SslCertificateUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The SSL connection string.
+        /// (String) The SSL connection string.
         /// </summary>
         [Output("sslConnectionString")]
         public Output<string> SslConnectionString { get; private set; } = null!;
@@ -148,7 +149,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> SslEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Output("sslExpireTime")]
         public Output<string> SslExpireTime { get; private set; } = null!;
@@ -218,20 +219,21 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbEndpointDescription { get; set; }
 
         /// <summary>
-        /// The network type of the endpoint address.
+        /// The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
         /// Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-        /// **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+        /// 
+        /// &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
         /// For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         /// </summary>
         [Input("sslAutoRotate")]
@@ -270,45 +272,46 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbEndpointDescription { get; set; }
 
         /// <summary>
-        /// The ID of the cluster endpoint.
+        /// (String) The ID of the cluster endpoint.
         /// </summary>
         [Input("dbEndpointId")]
         public Input<string>? DbEndpointId { get; set; }
 
         /// <summary>
-        /// Type of endpoint.
+        /// (String) Type of endpoint.
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }
 
         /// <summary>
-        /// The network type of the endpoint address.
+        /// The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
         /// Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-        /// **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+        /// 
+        /// &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
         /// For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         /// </summary>
         [Input("sslAutoRotate")]
         public Input<string>? SslAutoRotate { get; set; }
 
         /// <summary>
-        /// The specifies SSL certificate download link.
+        /// (String) The specifies SSL certificate download link.
         /// </summary>
         [Input("sslCertificateUrl")]
         public Input<string>? SslCertificateUrl { get; set; }
 
         /// <summary>
-        /// The SSL connection string.
+        /// (String) The SSL connection string.
         /// </summary>
         [Input("sslConnectionString")]
         public Input<string>? SslConnectionString { get; set; }
@@ -320,7 +323,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? SslEnabled { get; set; }
 
         /// <summary>
-        /// The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Input("sslExpireTime")]
         public Input<string>? SslExpireTime { get; set; }

@@ -15,30 +15,6 @@ namespace Pulumi.AliCloud.Nas
         /// This data source provides FileSystems available to the user.
         /// 
         /// &gt; **NOTE:** Available since v1.35.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var fs = AliCloud.Nas.GetFileSystems.Invoke(new()
-        ///     {
-        ///         ProtocolType = "NFS",
-        ///         FileSystemType = "standard",
-        ///         DescriptionRegex = foo.Description,
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["alicloudNasFileSystemsId"] = fs.Apply(getFileSystemsResult =&gt; getFileSystemsResult.Systems[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Task<GetFileSystemsResult> InvokeAsync(GetFileSystemsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFileSystemsResult>("alicloud:nas/getFileSystems:getFileSystems", args ?? new GetFileSystemsArgs(), options.WithDefaults());
@@ -47,30 +23,6 @@ namespace Pulumi.AliCloud.Nas
         /// This data source provides FileSystems available to the user.
         /// 
         /// &gt; **NOTE:** Available since v1.35.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var fs = AliCloud.Nas.GetFileSystems.Invoke(new()
-        ///     {
-        ///         ProtocolType = "NFS",
-        ///         FileSystemType = "standard",
-        ///         DescriptionRegex = foo.Description,
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["alicloudNasFileSystemsId"] = fs.Apply(getFileSystemsResult =&gt; getFileSystemsResult.Systems[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetFileSystemsResult> Invoke(GetFileSystemsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetFileSystemsResult>("alicloud:nas/getFileSystems:getFileSystems", args ?? new GetFileSystemsInvokeArgs(), options.WithDefaults());
@@ -79,30 +31,6 @@ namespace Pulumi.AliCloud.Nas
         /// This data source provides FileSystems available to the user.
         /// 
         /// &gt; **NOTE:** Available since v1.35.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var fs = AliCloud.Nas.GetFileSystems.Invoke(new()
-        ///     {
-        ///         ProtocolType = "NFS",
-        ///         FileSystemType = "standard",
-        ///         DescriptionRegex = foo.Description,
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["alicloudNasFileSystemsId"] = fs.Apply(getFileSystemsResult =&gt; getFileSystemsResult.Systems[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetFileSystemsResult> Invoke(GetFileSystemsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetFileSystemsResult>("alicloud:nas/getFileSystems:getFileSystems", args ?? new GetFileSystemsInvokeArgs(), options.WithDefaults());
@@ -237,11 +165,11 @@ namespace Pulumi.AliCloud.Nas
     {
         public readonly string? DescriptionRegex;
         /// <summary>
-        /// A list of FileSystem descriptions.
+        /// (List) A list of FileSystem descriptions.
         /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
-        /// (Optional, Available in v1.140.0+) The type of the file system.
+        /// (Computed, String, Available in v1.140.0+) The type of the file system.
         /// Valid values:
         /// `Standard`,
         /// `Extreme`,
@@ -254,20 +182,20 @@ namespace Pulumi.AliCloud.Nas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of FileSystem Id.
+        /// (List) A list of FileSystem Id.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// ProtocolType block of the FileSystem
+        /// (String) ProtocolType block of the FileSystem
         /// </summary>
         public readonly string? ProtocolType;
         /// <summary>
-        /// StorageType block of the FileSystem.
+        /// (String) StorageType block of the FileSystem.
         /// </summary>
         public readonly string? StorageType;
         /// <summary>
-        /// A list of VPCs. Each element contains the following attributes:
+        /// A list of VPCs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFileSystemsSystemResult> Systems;
 

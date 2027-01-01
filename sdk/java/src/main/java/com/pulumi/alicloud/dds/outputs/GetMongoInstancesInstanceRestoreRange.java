@@ -10,17 +10,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetMongoInstancesInstanceRestoreRange {
+    /**
+     * @return (String) The beginning of the recoverable time range.
+     * 
+     */
     private String restoreBeginTime;
+    /**
+     * @return (String) The end of the recoverable time range.
+     * 
+     */
     private String restoreEndTime;
+    /**
+     * @return (String) The restoration method.
+     * 
+     */
     private String restoreType;
 
     private GetMongoInstancesInstanceRestoreRange() {}
+    /**
+     * @return (String) The beginning of the recoverable time range.
+     * 
+     */
     public String restoreBeginTime() {
         return this.restoreBeginTime;
     }
+    /**
+     * @return (String) The end of the recoverable time range.
+     * 
+     */
     public String restoreEndTime() {
         return this.restoreEndTime;
     }
+    /**
+     * @return (String) The restoration method.
+     * 
+     */
     public String restoreType() {
         return this.restoreType;
     }

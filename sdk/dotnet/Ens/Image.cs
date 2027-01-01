@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Ens
     public partial class Image : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The image creation time.
+        /// (String) The image creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the image.
+        /// (String) The state of the image.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class ImageState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The image creation time.
+        /// (String) The image creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The state of the image.
+        /// (String) The state of the image.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

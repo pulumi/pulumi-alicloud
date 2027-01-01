@@ -52,29 +52,30 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] license_code: The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
         :param pulumi.Input[_builtins.str] plan_code: The plan code of Cloud Bastionhost instance. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: security group IDs configured to Bastionhost.
-               **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
                So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
         :param pulumi.Input[_builtins.str] storage: The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
                
-               ->**NOTE:** From version 1.251.0, `storage` can be modified.
+               > **NOTE:** From version 1.251.0, `storage` can be modified.
         :param pulumi.Input[_builtins.str] vswitch_id: VSwitch ID configured to Bastionhost.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceAdAuthServerArgs']]] ad_auth_servers: The AD auth server of the Instance. See `ad_auth_server` below.
         :param pulumi.Input[_builtins.bool] enable_public_access: Whether to Enable the public internet access to a specified Bastionhost instance. The valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceLdapAuthServerArgs']]] ldap_auth_servers: The LDAP auth server of the Instance. See `ldap_auth_server` below.
-        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_white_lists: The public IP address that you want to add to the whitelist.
                
                > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-               ```
-               # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-               lifecycle {
-               ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-               }
-               ```
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
-        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:
+               
+               > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+               
                - `M`: months.
                - `Y`: years.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`. From version 1.193.0, `renewal_status` can be modified.
@@ -170,7 +171,8 @@ class InstanceArgs:
     def security_group_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         security group IDs configured to Bastionhost.
-        **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+
+        > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
         So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
         and you can use tolist to convert it to a list.
         """
@@ -186,7 +188,7 @@ class InstanceArgs:
         """
         The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 
-        ->**NOTE:** From version 1.251.0, `storage` can be modified.
+        > **NOTE:** From version 1.251.0, `storage` can be modified.
         """
         return pulumi.get(self, "storage")
 
@@ -246,7 +248,8 @@ class InstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -262,12 +265,6 @@ class InstanceArgs:
         The public IP address that you want to add to the whitelist.
 
         > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-        ```
-        # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-        lifecycle {
-        ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-        }
-        ```
         """
         return pulumi.get(self, "public_white_lists")
 
@@ -279,7 +276,9 @@ class InstanceArgs:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+
+        > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
         """
         return pulumi.get(self, "renew_period")
 
@@ -291,7 +290,10 @@ class InstanceArgs:
     @pulumi.getter(name="renewalPeriodUnit")
     def renewal_period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        The unit of the auto-renewal period. Valid values:
+
+        > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+
         - `M`: months.
         - `Y`: years.
         """
@@ -385,32 +387,33 @@ class _InstanceState:
         :param pulumi.Input[_builtins.bool] enable_public_access: Whether to Enable the public internet access to a specified Bastionhost instance. The valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceLdapAuthServerArgs']]] ldap_auth_servers: The LDAP auth server of the Instance. See `ldap_auth_server` below.
         :param pulumi.Input[_builtins.str] license_code: The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
-        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] plan_code: The plan code of Cloud Bastionhost instance. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_white_lists: The public IP address that you want to add to the whitelist.
                
                > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-               ```
-               # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-               lifecycle {
-               ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-               }
-               ```
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
-        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:
+               
+               > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+               
                - `M`: months.
                - `Y`: years.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`. From version 1.193.0, `renewal_status` can be modified.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: security group IDs configured to Bastionhost.
-               **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
                So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
         :param pulumi.Input[_builtins.str] slave_vswitch_id: Slave VSwitch ID configured to Bastionhost.
         :param pulumi.Input[_builtins.str] storage: The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
                
-               ->**NOTE:** From version 1.251.0, `storage` can be modified.
+               > **NOTE:** From version 1.251.0, `storage` can be modified.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: VSwitch ID configured to Bastionhost.
         """
@@ -532,7 +535,8 @@ class _InstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -560,12 +564,6 @@ class _InstanceState:
         The public IP address that you want to add to the whitelist.
 
         > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-        ```
-        # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-        lifecycle {
-        ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-        }
-        ```
         """
         return pulumi.get(self, "public_white_lists")
 
@@ -577,7 +575,9 @@ class _InstanceState:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+
+        > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
         """
         return pulumi.get(self, "renew_period")
 
@@ -589,7 +589,10 @@ class _InstanceState:
     @pulumi.getter(name="renewalPeriodUnit")
     def renewal_period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        The unit of the auto-renewal period. Valid values:
+
+        > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+
         - `M`: months.
         - `Y`: years.
         """
@@ -628,7 +631,8 @@ class _InstanceState:
     def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         security group IDs configured to Bastionhost.
-        **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+
+        > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
         So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
         and you can use tolist to convert it to a list.
         """
@@ -656,7 +660,7 @@ class _InstanceState:
         """
         The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 
-        ->**NOTE:** From version 1.251.0, `storage` can be modified.
+        > **NOTE:** From version 1.251.0, `storage` can be modified.
         """
         return pulumi.get(self, "storage")
 
@@ -841,32 +845,33 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_public_access: Whether to Enable the public internet access to a specified Bastionhost instance. The valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceLdapAuthServerArgs', 'InstanceLdapAuthServerArgsDict', 'outputs.InstanceLdapAuthServer']]]] ldap_auth_servers: The LDAP auth server of the Instance. See `ldap_auth_server` below.
         :param pulumi.Input[_builtins.str] license_code: The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
-        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] plan_code: The plan code of Cloud Bastionhost instance. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_white_lists: The public IP address that you want to add to the whitelist.
                
                > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-               ```
-               # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-               lifecycle {
-               ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-               }
-               ```
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
-        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:
+               
+               > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+               
                - `M`: months.
                - `Y`: years.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`. From version 1.193.0, `renewal_status` can be modified.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: security group IDs configured to Bastionhost.
-               **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
                So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
         :param pulumi.Input[_builtins.str] slave_vswitch_id: Slave VSwitch ID configured to Bastionhost.
         :param pulumi.Input[_builtins.str] storage: The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
                
-               ->**NOTE:** From version 1.251.0, `storage` can be modified.
+               > **NOTE:** From version 1.251.0, `storage` can be modified.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: VSwitch ID configured to Bastionhost.
         """
@@ -1110,32 +1115,33 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_public_access: Whether to Enable the public internet access to a specified Bastionhost instance. The valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceLdapAuthServerArgs', 'InstanceLdapAuthServerArgsDict', 'outputs.InstanceLdapAuthServer']]]] ldap_auth_servers: The LDAP auth server of the Instance. See `ldap_auth_server` below.
         :param pulumi.Input[_builtins.str] license_code: The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
-        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] plan_code: The plan code of Cloud Bastionhost instance. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_white_lists: The public IP address that you want to add to the whitelist.
                
                > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-               ```
-               # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-               lifecycle {
-               ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-               }
-               ```
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
-        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        :param pulumi.Input[_builtins.str] renewal_period_unit: The unit of the auto-renewal period. Valid values:
+               
+               > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+               
                - `M`: months.
                - `Y`: years.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`. From version 1.193.0, `renewal_status` can be modified.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: security group IDs configured to Bastionhost.
-               **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
                So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
         :param pulumi.Input[_builtins.str] slave_vswitch_id: Slave VSwitch ID configured to Bastionhost.
         :param pulumi.Input[_builtins.str] storage: The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
                
-               ->**NOTE:** From version 1.251.0, `storage` can be modified.
+               > **NOTE:** From version 1.251.0, `storage` can be modified.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: VSwitch ID configured to Bastionhost.
         """
@@ -1262,7 +1268,8 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -1282,12 +1289,6 @@ class Instance(pulumi.CustomResource):
         The public IP address that you want to add to the whitelist.
 
         > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ad_auth_server` or `ldap_auth_server` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-        ```
-        # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-        lifecycle {
-        ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-        }
-        ```
         """
         return pulumi.get(self, "public_white_lists")
 
@@ -1295,7 +1296,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
+        Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+
+        > **NOTE:** The `renew_period` is required under the condition that `renewal_status` is `AutoRenewal`. From version 1.193.0, `renew_period` can be modified.
         """
         return pulumi.get(self, "renew_period")
 
@@ -1303,7 +1306,10 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewalPeriodUnit")
     def renewal_period_unit(self) -> pulumi.Output[_builtins.str]:
         """
-        The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+        The unit of the auto-renewal period. Valid values:
+
+        > **NOTE:** The `renewal_period_unit` is required under the condition that `renewal_status` is `AutoRenewal`.
+
         - `M`: months.
         - `Y`: years.
         """
@@ -1330,7 +1336,8 @@ class Instance(pulumi.CustomResource):
     def security_group_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         security group IDs configured to Bastionhost.
-        **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
+
+        > **NOTE:** There is a potential diff error because of the order of `security_group_ids` values indefinite.
         So, from version 1.160.0, `security_group_ids` type has been updated as `set` from `list`,
         and you can use tolist to convert it to a list.
         """
@@ -1350,7 +1357,7 @@ class Instance(pulumi.CustomResource):
         """
         The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 
-        ->**NOTE:** From version 1.251.0, `storage` can be modified.
+        > **NOTE:** From version 1.251.0, `storage` can be modified.
         """
         return pulumi.get(self, "storage")
 

@@ -60,7 +60,7 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] buy_number: Number of servers.
         :param pulumi.Input[_builtins.str] container_image_scan: Container Image security scan. Interval type, value interval:[0,200000].
                
@@ -72,11 +72,9 @@ class InstanceArgs:
                
                > **NOTE:**  This module can only be purchased when honeypot_switch = 1, starting with 20.
         :param pulumi.Input[_builtins.str] honeypot_switch: Cloud honeypot. Value:
-               - 1: Yes.
-               - 2: No.
         :param pulumi.Input[_builtins.str] modify_type: Change configuration type, value
-               - Upgrade: Upgrade.
-               - Downgrade: Downgrade.
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
@@ -96,6 +94,7 @@ class InstanceArgs:
                - `CTDR_STORAGE`: Log Management Module.
                - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
                - Value: `0` means off, `1` means on
+               
                > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         :param pulumi.Input['InstancePostPayModuleSwitchObjArgs'] post_pay_module_switch_obj: Pay-as-you-go module switch. See `post_pay_module_switch_obj` below.
         :param pulumi.Input[_builtins.str] rasp_count: Number of application protection licenses. Interval type, value interval:[1,100000000].
@@ -103,13 +102,13 @@ class InstanceArgs:
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_period_unit: Automatic renewal period unit, value:
-               - M: month.
-               - Y: years.
+               - `M`: month.
+               - `Y`: years.
                
                > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.str] sas_anti_ransomware: Anti-ransomware capacity. Unit: GB. Interval type, value interval:[0,9999999999].
@@ -119,27 +118,23 @@ class InstanceArgs:
                
                > **NOTE:**  You must have sas_cspm_switch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
         :param pulumi.Input[_builtins.str] sas_cspm_switch: Cloud platform configuration check switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.bool] sas_sc: Security screen. Value:
                - true: Yes.
                - false: No.
         :param pulumi.Input[_builtins.str] sas_sdk: Number of malicious file detections. Unit: 10,000 times. Interval type, value interval:[10,9999999999].
                
                > **NOTE:**  This module can only be purchased when sas_sdk_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
-        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK.
+        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] sas_sls_storage: Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
                
                > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
         :param pulumi.Input[_builtins.str] sas_webguard_boolean: Web tamper-proof switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] sas_webguard_order_num: Tamper-proof authorization number. Value:
                - 0: No
                  1: Yes.
         :param pulumi.Input[_builtins.str] subscription_type: The subscription type. Value:
-               - Subscription: Prepaid.
-               - PayAsYouGo: Post-paid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`: Post-paid.
         :param pulumi.Input[_builtins.str] threat_analysis: Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
                
                > **NOTE:**  This module can only be purchased when Threat_analysis_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
@@ -150,26 +145,13 @@ class InstanceArgs:
                
                > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
         :param pulumi.Input[_builtins.str] threat_analysis_switch: Threat analysis. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] threat_analysis_switch1: Threat analysis and response switch (new), values:
-               - 0: No
-               - 1: Yes
         :param pulumi.Input[_builtins.str] v_core: Number of cores.
         :param pulumi.Input[_builtins.str] version_code: Select the security center version. Value:
-               - level7: Antivirus Edition.
-               - level3: Premium version.
-               - level2: Enterprise Edition.
-               - level8: Ultimate.
-               - level10: Purchase value-added services only.
         :param pulumi.Input[_builtins.str] vul_count: Vulnerability repair times, interval type, value range:[20,100000000].
                
                > **NOTE:**  This module can only be purchased when vul_switch = 1. Only when the version_code value is level7 or level10. other versions do not need to be purchased separately.
         :param pulumi.Input[_builtins.str] vul_switch: Vulnerability fix switch. Value:
-               - 0: No.
-               - 1: Yes.
-               
-               > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         pulumi.set(__self__, "payment_type", payment_type)
         if buy_number is not None:
@@ -253,7 +235,7 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -321,8 +303,6 @@ class InstanceArgs:
     def honeypot_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cloud honeypot. Value:
-        - 1: Yes.
-        - 2: No.
         """
         return pulumi.get(self, "honeypot_switch")
 
@@ -335,8 +315,8 @@ class InstanceArgs:
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Change configuration type, value
-        - Upgrade: Upgrade.
-        - Downgrade: Downgrade.
+        - `Upgrade`: Upgrade.
+        - `Downgrade`: Downgrade.
         """
         return pulumi.get(self, "modify_type")
 
@@ -412,6 +392,7 @@ class InstanceArgs:
         - `CTDR_STORAGE`: Log Management Module.
         - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
         - Value: `0` means off, `1` means on
+
         > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         """
         return pulumi.get(self, "post_pay_module_switch")
@@ -463,8 +444,8 @@ class InstanceArgs:
     def renewal_period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Automatic renewal period unit, value:
-        - M: month.
-        - Y: years.
+        - `M`: month.
+        - `Y`: years.
 
         > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         """
@@ -479,8 +460,8 @@ class InstanceArgs:
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         Default ManualRenewal.
         """
@@ -523,8 +504,6 @@ class InstanceArgs:
     def sas_cspm_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cloud platform configuration check switch. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "sas_cspm_switch")
 
@@ -564,7 +543,7 @@ class InstanceArgs:
     @pulumi.getter(name="sasSdkSwitch")
     def sas_sdk_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Malicious file detection SDK.
+        Malicious file detection SDK. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "sas_sdk_switch")
 
@@ -591,8 +570,6 @@ class InstanceArgs:
     def sas_webguard_boolean(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Web tamper-proof switch. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "sas_webguard_boolean")
 
@@ -619,8 +596,8 @@ class InstanceArgs:
     def subscription_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The subscription type. Value:
-        - Subscription: Prepaid.
-        - PayAsYouGo: Post-paid.
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`: Post-paid.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -675,8 +652,6 @@ class InstanceArgs:
     def threat_analysis_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Threat analysis. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "threat_analysis_switch")
 
@@ -689,8 +664,6 @@ class InstanceArgs:
     def threat_analysis_switch1(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Threat analysis and response switch (new), values:
-        - 0: No
-        - 1: Yes
         """
         return pulumi.get(self, "threat_analysis_switch1")
 
@@ -715,11 +688,6 @@ class InstanceArgs:
     def version_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Select the security center version. Value:
-        - level7: Antivirus Edition.
-        - level3: Premium version.
-        - level2: Enterprise Edition.
-        - level8: Ultimate.
-        - level10: Purchase value-added services only.
         """
         return pulumi.get(self, "version_code")
 
@@ -746,10 +714,6 @@ class InstanceArgs:
     def vul_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Vulnerability fix switch. Value:
-        - 0: No.
-        - 1: Yes.
-
-        > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         return pulumi.get(self, "vul_switch")
 
@@ -809,17 +773,15 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] container_image_scan_new: Container Image security scan. Interval type, value interval:[0,200000].
                
                > **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] honeypot: Number of cloud honeypot licenses. Interval type, value interval:[20,500].
                
                > **NOTE:**  This module can only be purchased when honeypot_switch = 1, starting with 20.
         :param pulumi.Input[_builtins.str] honeypot_switch: Cloud honeypot. Value:
-               - 1: Yes.
-               - 2: No.
         :param pulumi.Input[_builtins.str] modify_type: Change configuration type, value
-               - Upgrade: Upgrade.
-               - Downgrade: Downgrade.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
@@ -839,6 +801,7 @@ class _InstanceState:
                - `CTDR_STORAGE`: Log Management Module.
                - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
                - Value: `0` means off, `1` means on
+               
                > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         :param pulumi.Input['InstancePostPayModuleSwitchObjArgs'] post_pay_module_switch_obj: Pay-as-you-go module switch. See `post_pay_module_switch_obj` below.
         :param pulumi.Input[_builtins.str] rasp_count: Number of application protection licenses. Interval type, value interval:[1,100000000].
@@ -846,13 +809,13 @@ class _InstanceState:
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_period_unit: Automatic renewal period unit, value:
-               - M: month.
-               - Y: years.
+               - `M`: month.
+               - `Y`: years.
                
                > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.str] sas_anti_ransomware: Anti-ransomware capacity. Unit: GB. Interval type, value interval:[0,9999999999].
@@ -862,28 +825,24 @@ class _InstanceState:
                
                > **NOTE:**  You must have sas_cspm_switch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
         :param pulumi.Input[_builtins.str] sas_cspm_switch: Cloud platform configuration check switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.bool] sas_sc: Security screen. Value:
                - true: Yes.
                - false: No.
         :param pulumi.Input[_builtins.str] sas_sdk: Number of malicious file detections. Unit: 10,000 times. Interval type, value interval:[10,9999999999].
                
                > **NOTE:**  This module can only be purchased when sas_sdk_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
-        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK.
+        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] sas_sls_storage: Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
                
                > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
         :param pulumi.Input[_builtins.str] sas_webguard_boolean: Web tamper-proof switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] sas_webguard_order_num: Tamper-proof authorization number. Value:
                - 0: No
                  1: Yes.
-        :param pulumi.Input[_builtins.str] status: The resource attribute field representing the resource status.
+        :param pulumi.Input[_builtins.str] status: (String) The resource attribute field representing the resource status.
         :param pulumi.Input[_builtins.str] subscription_type: The subscription type. Value:
-               - Subscription: Prepaid.
-               - PayAsYouGo: Post-paid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`: Post-paid.
         :param pulumi.Input[_builtins.str] threat_analysis: Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
                
                > **NOTE:**  This module can only be purchased when Threat_analysis_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
@@ -894,26 +853,13 @@ class _InstanceState:
                
                > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
         :param pulumi.Input[_builtins.str] threat_analysis_switch: Threat analysis. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] threat_analysis_switch1: Threat analysis and response switch (new), values:
-               - 0: No
-               - 1: Yes
         :param pulumi.Input[_builtins.str] v_core: Number of cores.
         :param pulumi.Input[_builtins.str] version_code: Select the security center version. Value:
-               - level7: Antivirus Edition.
-               - level3: Premium version.
-               - level2: Enterprise Edition.
-               - level8: Ultimate.
-               - level10: Purchase value-added services only.
         :param pulumi.Input[_builtins.str] vul_count: Vulnerability repair times, interval type, value range:[20,100000000].
                
                > **NOTE:**  This module can only be purchased when vul_switch = 1. Only when the version_code value is level7 or level10. other versions do not need to be purchased separately.
         :param pulumi.Input[_builtins.str] vul_switch: Vulnerability fix switch. Value:
-               - 0: No.
-               - 1: Yes.
-               
-               > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         if buy_number is not None:
             pulumi.set(__self__, "buy_number", buy_number)
@@ -1043,7 +989,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1070,8 +1016,6 @@ class _InstanceState:
     def honeypot_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cloud honeypot. Value:
-        - 1: Yes.
-        - 2: No.
         """
         return pulumi.get(self, "honeypot_switch")
 
@@ -1084,8 +1028,8 @@ class _InstanceState:
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Change configuration type, value
-        - Upgrade: Upgrade.
-        - Downgrade: Downgrade.
+        - `Upgrade`: Upgrade.
+        - `Downgrade`: Downgrade.
         """
         return pulumi.get(self, "modify_type")
 
@@ -1097,7 +1041,7 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1173,6 +1117,7 @@ class _InstanceState:
         - `CTDR_STORAGE`: Log Management Module.
         - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
         - Value: `0` means off, `1` means on
+
         > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         """
         return pulumi.get(self, "post_pay_module_switch")
@@ -1224,8 +1169,8 @@ class _InstanceState:
     def renewal_period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Automatic renewal period unit, value:
-        - M: month.
-        - Y: years.
+        - `M`: month.
+        - `Y`: years.
 
         > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         """
@@ -1240,8 +1185,8 @@ class _InstanceState:
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         Default ManualRenewal.
         """
@@ -1284,8 +1229,6 @@ class _InstanceState:
     def sas_cspm_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cloud platform configuration check switch. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "sas_cspm_switch")
 
@@ -1325,7 +1268,7 @@ class _InstanceState:
     @pulumi.getter(name="sasSdkSwitch")
     def sas_sdk_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Malicious file detection SDK.
+        Malicious file detection SDK. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "sas_sdk_switch")
 
@@ -1352,8 +1295,6 @@ class _InstanceState:
     def sas_webguard_boolean(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Web tamper-proof switch. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "sas_webguard_boolean")
 
@@ -1379,7 +1320,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource attribute field representing the resource status.
+        (String) The resource attribute field representing the resource status.
         """
         return pulumi.get(self, "status")
 
@@ -1392,8 +1333,8 @@ class _InstanceState:
     def subscription_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The subscription type. Value:
-        - Subscription: Prepaid.
-        - PayAsYouGo: Post-paid.
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`: Post-paid.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -1448,8 +1389,6 @@ class _InstanceState:
     def threat_analysis_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Threat analysis. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "threat_analysis_switch")
 
@@ -1462,8 +1401,6 @@ class _InstanceState:
     def threat_analysis_switch1(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Threat analysis and response switch (new), values:
-        - 0: No
-        - 1: Yes
         """
         return pulumi.get(self, "threat_analysis_switch1")
 
@@ -1488,11 +1425,6 @@ class _InstanceState:
     def version_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Select the security center version. Value:
-        - level7: Antivirus Edition.
-        - level3: Premium version.
-        - level2: Enterprise Edition.
-        - level8: Ultimate.
-        - level10: Purchase value-added services only.
         """
         return pulumi.get(self, "version_code")
 
@@ -1519,10 +1451,6 @@ class _InstanceState:
     def vul_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Vulnerability fix switch. Value:
-        - 0: No.
-        - 1: Yes.
-
-        > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         return pulumi.get(self, "vul_switch")
 
@@ -1645,12 +1573,10 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  This module can only be purchased when honeypot_switch = 1, starting with 20.
         :param pulumi.Input[_builtins.str] honeypot_switch: Cloud honeypot. Value:
-               - 1: Yes.
-               - 2: No.
         :param pulumi.Input[_builtins.str] modify_type: Change configuration type, value
-               - Upgrade: Upgrade.
-               - Downgrade: Downgrade.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
@@ -1670,6 +1596,7 @@ class Instance(pulumi.CustomResource):
                - `CTDR_STORAGE`: Log Management Module.
                - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
                - Value: `0` means off, `1` means on
+               
                > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         :param pulumi.Input[Union['InstancePostPayModuleSwitchObjArgs', 'InstancePostPayModuleSwitchObjArgsDict', 'outputs.InstancePostPayModuleSwitchObj']] post_pay_module_switch_obj: Pay-as-you-go module switch. See `post_pay_module_switch_obj` below.
         :param pulumi.Input[_builtins.str] rasp_count: Number of application protection licenses. Interval type, value interval:[1,100000000].
@@ -1677,13 +1604,13 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_period_unit: Automatic renewal period unit, value:
-               - M: month.
-               - Y: years.
+               - `M`: month.
+               - `Y`: years.
                
                > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.str] sas_anti_ransomware: Anti-ransomware capacity. Unit: GB. Interval type, value interval:[0,9999999999].
@@ -1693,27 +1620,23 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  You must have sas_cspm_switch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
         :param pulumi.Input[_builtins.str] sas_cspm_switch: Cloud platform configuration check switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.bool] sas_sc: Security screen. Value:
                - true: Yes.
                - false: No.
         :param pulumi.Input[_builtins.str] sas_sdk: Number of malicious file detections. Unit: 10,000 times. Interval type, value interval:[10,9999999999].
                
                > **NOTE:**  This module can only be purchased when sas_sdk_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
-        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK.
+        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] sas_sls_storage: Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
                
                > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
         :param pulumi.Input[_builtins.str] sas_webguard_boolean: Web tamper-proof switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] sas_webguard_order_num: Tamper-proof authorization number. Value:
                - 0: No
                  1: Yes.
         :param pulumi.Input[_builtins.str] subscription_type: The subscription type. Value:
-               - Subscription: Prepaid.
-               - PayAsYouGo: Post-paid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`: Post-paid.
         :param pulumi.Input[_builtins.str] threat_analysis: Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
                
                > **NOTE:**  This module can only be purchased when Threat_analysis_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
@@ -1724,26 +1647,13 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
         :param pulumi.Input[_builtins.str] threat_analysis_switch: Threat analysis. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] threat_analysis_switch1: Threat analysis and response switch (new), values:
-               - 0: No
-               - 1: Yes
         :param pulumi.Input[_builtins.str] v_core: Number of cores.
         :param pulumi.Input[_builtins.str] version_code: Select the security center version. Value:
-               - level7: Antivirus Edition.
-               - level3: Premium version.
-               - level2: Enterprise Edition.
-               - level8: Ultimate.
-               - level10: Purchase value-added services only.
         :param pulumi.Input[_builtins.str] vul_count: Vulnerability repair times, interval type, value range:[20,100000000].
                
                > **NOTE:**  This module can only be purchased when vul_switch = 1. Only when the version_code value is level7 or level10. other versions do not need to be purchased separately.
         :param pulumi.Input[_builtins.str] vul_switch: Vulnerability fix switch. Value:
-               - 0: No.
-               - 1: Yes.
-               
-               > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         ...
     @overload
@@ -1971,17 +1881,15 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] container_image_scan_new: Container Image security scan. Interval type, value interval:[0,200000].
                
                > **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] honeypot: Number of cloud honeypot licenses. Interval type, value interval:[20,500].
                
                > **NOTE:**  This module can only be purchased when honeypot_switch = 1, starting with 20.
         :param pulumi.Input[_builtins.str] honeypot_switch: Cloud honeypot. Value:
-               - 1: Yes.
-               - 2: No.
         :param pulumi.Input[_builtins.str] modify_type: Change configuration type, value
-               - Upgrade: Upgrade.
-               - Downgrade: Downgrade.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
@@ -2001,6 +1909,7 @@ class Instance(pulumi.CustomResource):
                - `CTDR_STORAGE`: Log Management Module.
                - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
                - Value: `0` means off, `1` means on
+               
                > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         :param pulumi.Input[Union['InstancePostPayModuleSwitchObjArgs', 'InstancePostPayModuleSwitchObjArgsDict', 'outputs.InstancePostPayModuleSwitchObj']] post_pay_module_switch_obj: Pay-as-you-go module switch. See `post_pay_module_switch_obj` below.
         :param pulumi.Input[_builtins.str] rasp_count: Number of application protection licenses. Interval type, value interval:[1,100000000].
@@ -2008,13 +1917,13 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_period_unit: Automatic renewal period unit, value:
-               - M: month.
-               - Y: years.
+               - `M`: month.
+               - `Y`: years.
                
                > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.str] sas_anti_ransomware: Anti-ransomware capacity. Unit: GB. Interval type, value interval:[0,9999999999].
@@ -2024,28 +1933,24 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  You must have sas_cspm_switch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
         :param pulumi.Input[_builtins.str] sas_cspm_switch: Cloud platform configuration check switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.bool] sas_sc: Security screen. Value:
                - true: Yes.
                - false: No.
         :param pulumi.Input[_builtins.str] sas_sdk: Number of malicious file detections. Unit: 10,000 times. Interval type, value interval:[10,9999999999].
                
                > **NOTE:**  This module can only be purchased when sas_sdk_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
-        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK.
+        :param pulumi.Input[_builtins.str] sas_sdk_switch: Malicious file detection SDK. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] sas_sls_storage: Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
                
                > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
         :param pulumi.Input[_builtins.str] sas_webguard_boolean: Web tamper-proof switch. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] sas_webguard_order_num: Tamper-proof authorization number. Value:
                - 0: No
                  1: Yes.
-        :param pulumi.Input[_builtins.str] status: The resource attribute field representing the resource status.
+        :param pulumi.Input[_builtins.str] status: (String) The resource attribute field representing the resource status.
         :param pulumi.Input[_builtins.str] subscription_type: The subscription type. Value:
-               - Subscription: Prepaid.
-               - PayAsYouGo: Post-paid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`: Post-paid.
         :param pulumi.Input[_builtins.str] threat_analysis: Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
                
                > **NOTE:**  This module can only be purchased when Threat_analysis_switch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
@@ -2056,26 +1961,13 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
         :param pulumi.Input[_builtins.str] threat_analysis_switch: Threat analysis. Value:
-               - 0: No.
-               - 1: Yes.
         :param pulumi.Input[_builtins.str] threat_analysis_switch1: Threat analysis and response switch (new), values:
-               - 0: No
-               - 1: Yes
         :param pulumi.Input[_builtins.str] v_core: Number of cores.
         :param pulumi.Input[_builtins.str] version_code: Select the security center version. Value:
-               - level7: Antivirus Edition.
-               - level3: Premium version.
-               - level2: Enterprise Edition.
-               - level8: Ultimate.
-               - level10: Purchase value-added services only.
         :param pulumi.Input[_builtins.str] vul_count: Vulnerability repair times, interval type, value range:[20,100000000].
                
                > **NOTE:**  This module can only be purchased when vul_switch = 1. Only when the version_code value is level7 or level10. other versions do not need to be purchased separately.
         :param pulumi.Input[_builtins.str] vul_switch: Vulnerability fix switch. Value:
-               - 0: No.
-               - 1: Yes.
-               
-               > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2236,7 +2128,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -2255,8 +2147,6 @@ class Instance(pulumi.CustomResource):
     def honeypot_switch(self) -> pulumi.Output[_builtins.str]:
         """
         Cloud honeypot. Value:
-        - 1: Yes.
-        - 2: No.
         """
         return pulumi.get(self, "honeypot_switch")
 
@@ -2265,8 +2155,8 @@ class Instance(pulumi.CustomResource):
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Change configuration type, value
-        - Upgrade: Upgrade.
-        - Downgrade: Downgrade.
+        - `Upgrade`: Upgrade.
+        - `Downgrade`: Downgrade.
         """
         return pulumi.get(self, "modify_type")
 
@@ -2274,7 +2164,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2330,6 +2220,7 @@ class Instance(pulumi.CustomResource):
         - `CTDR_STORAGE`: Log Management Module.
         - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
         - Value: `0` means off, `1` means on
+
         > **NOTE:** Field `post_pay_module_switch` has been deprecated from provider version 1.269.0. New field `post_pay_module_switch_obj` instead.
         """
         return pulumi.get(self, "post_pay_module_switch")
@@ -2365,8 +2256,8 @@ class Instance(pulumi.CustomResource):
     def renewal_period_unit(self) -> pulumi.Output[_builtins.str]:
         """
         Automatic renewal period unit, value:
-        - M: month.
-        - Y: years.
+        - `M`: month.
+        - `Y`: years.
 
         > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         """
@@ -2377,8 +2268,8 @@ class Instance(pulumi.CustomResource):
     def renewal_status(self) -> pulumi.Output[_builtins.str]:
         """
         Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         Default ManualRenewal.
         """
@@ -2409,8 +2300,6 @@ class Instance(pulumi.CustomResource):
     def sas_cspm_switch(self) -> pulumi.Output[_builtins.str]:
         """
         Cloud platform configuration check switch. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "sas_cspm_switch")
 
@@ -2438,7 +2327,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="sasSdkSwitch")
     def sas_sdk_switch(self) -> pulumi.Output[_builtins.str]:
         """
-        Malicious file detection SDK.
+        Malicious file detection SDK. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "sas_sdk_switch")
 
@@ -2457,8 +2346,6 @@ class Instance(pulumi.CustomResource):
     def sas_webguard_boolean(self) -> pulumi.Output[_builtins.str]:
         """
         Web tamper-proof switch. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "sas_webguard_boolean")
 
@@ -2476,7 +2363,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource attribute field representing the resource status.
+        (String) The resource attribute field representing the resource status.
         """
         return pulumi.get(self, "status")
 
@@ -2485,8 +2372,8 @@ class Instance(pulumi.CustomResource):
     def subscription_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The subscription type. Value:
-        - Subscription: Prepaid.
-        - PayAsYouGo: Post-paid.
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`: Post-paid.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -2525,8 +2412,6 @@ class Instance(pulumi.CustomResource):
     def threat_analysis_switch(self) -> pulumi.Output[_builtins.str]:
         """
         Threat analysis. Value:
-        - 0: No.
-        - 1: Yes.
         """
         return pulumi.get(self, "threat_analysis_switch")
 
@@ -2535,8 +2420,6 @@ class Instance(pulumi.CustomResource):
     def threat_analysis_switch1(self) -> pulumi.Output[_builtins.str]:
         """
         Threat analysis and response switch (new), values:
-        - 0: No
-        - 1: Yes
         """
         return pulumi.get(self, "threat_analysis_switch1")
 
@@ -2553,11 +2436,6 @@ class Instance(pulumi.CustomResource):
     def version_code(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Select the security center version. Value:
-        - level7: Antivirus Edition.
-        - level3: Premium version.
-        - level2: Enterprise Edition.
-        - level8: Ultimate.
-        - level10: Purchase value-added services only.
         """
         return pulumi.get(self, "version_code")
 
@@ -2576,10 +2454,6 @@ class Instance(pulumi.CustomResource):
     def vul_switch(self) -> pulumi.Output[_builtins.str]:
         """
         Vulnerability fix switch. Value:
-        - 0: No.
-        - 1: Yes.
-
-        > **NOTE:**  When the value of version_code is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         """
         return pulumi.get(self, "vul_switch")
 

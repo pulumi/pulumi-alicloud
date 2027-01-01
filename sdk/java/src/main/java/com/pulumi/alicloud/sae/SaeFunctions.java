@@ -4,6 +4,10 @@
 package com.pulumi.alicloud.sae;
 
 import com.pulumi.alicloud.Utilities;
+import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsPlainArgs;
+import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesArgs;
+import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesPlainArgs;
 import com.pulumi.alicloud.sae.inputs.GetApplicationScalingRulesArgs;
 import com.pulumi.alicloud.sae.inputs.GetApplicationScalingRulesPlainArgs;
 import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
@@ -16,16 +20,21 @@ import com.pulumi.alicloud.sae.inputs.GetIngressesArgs;
 import com.pulumi.alicloud.sae.inputs.GetIngressesPlainArgs;
 import com.pulumi.alicloud.sae.inputs.GetInstanceSpecificationsArgs;
 import com.pulumi.alicloud.sae.inputs.GetInstanceSpecificationsPlainArgs;
+import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbArgs;
+import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbPlainArgs;
 import com.pulumi.alicloud.sae.inputs.GetNamespacesArgs;
 import com.pulumi.alicloud.sae.inputs.GetNamespacesPlainArgs;
 import com.pulumi.alicloud.sae.inputs.GetServiceArgs;
 import com.pulumi.alicloud.sae.inputs.GetServicePlainArgs;
+import com.pulumi.alicloud.sae.outputs.GetApplicationGroupsResult;
+import com.pulumi.alicloud.sae.outputs.GetApplicationInstancesResult;
 import com.pulumi.alicloud.sae.outputs.GetApplicationScalingRulesResult;
 import com.pulumi.alicloud.sae.outputs.GetApplicationsResult;
 import com.pulumi.alicloud.sae.outputs.GetConfigMapsResult;
 import com.pulumi.alicloud.sae.outputs.GetGreyTagRoutesResult;
 import com.pulumi.alicloud.sae.outputs.GetIngressesResult;
 import com.pulumi.alicloud.sae.outputs.GetInstanceSpecificationsResult;
+import com.pulumi.alicloud.sae.outputs.GetLoadBalancerNlbResult;
 import com.pulumi.alicloud.sae.outputs.GetNamespacesResult;
 import com.pulumi.alicloud.sae.outputs.GetServiceResult;
 import com.pulumi.core.Output;
@@ -37,9 +46,559 @@ import java.util.concurrent.CompletableFuture;
 
 public final class SaeFunctions {
     /**
+     * This data source provides the Sae Application Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationGroupsId0", defaultGetApplicationGroups.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApplicationGroupsResult> getApplicationGroups(GetApplicationGroupsArgs args) {
+        return getApplicationGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Sae Application Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationGroupsId0", defaultGetApplicationGroups.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetApplicationGroupsResult> getApplicationGroupsPlain(GetApplicationGroupsPlainArgs args) {
+        return getApplicationGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Sae Application Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationGroupsId0", defaultGetApplicationGroups.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApplicationGroupsResult> getApplicationGroups(GetApplicationGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:sae/getApplicationGroups:getApplicationGroups", TypeShape.of(GetApplicationGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Sae Application Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationGroupsId0", defaultGetApplicationGroups.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApplicationGroupsResult> getApplicationGroups(GetApplicationGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:sae/getApplicationGroups:getApplicationGroups", TypeShape.of(GetApplicationGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Sae Application Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationGroupsId0", defaultGetApplicationGroups.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetApplicationGroupsResult> getApplicationGroupsPlain(GetApplicationGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:sae/getApplicationGroups:getApplicationGroups", TypeShape.of(GetApplicationGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Sae Application Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         final var defaultGetApplicationInstances = SaeFunctions.getApplicationInstances(GetApplicationInstancesArgs.builder()
+     *             .appId(defaultGetApplicationGroups.appId())
+     *             .groupId(defaultGetApplicationGroups.groups()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationInstancesId0", defaultGetApplicationInstances.instances()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApplicationInstancesResult> getApplicationInstances(GetApplicationInstancesArgs args) {
+        return getApplicationInstances(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Sae Application Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         final var defaultGetApplicationInstances = SaeFunctions.getApplicationInstances(GetApplicationInstancesArgs.builder()
+     *             .appId(defaultGetApplicationGroups.appId())
+     *             .groupId(defaultGetApplicationGroups.groups()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationInstancesId0", defaultGetApplicationInstances.instances()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetApplicationInstancesResult> getApplicationInstancesPlain(GetApplicationInstancesPlainArgs args) {
+        return getApplicationInstancesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Sae Application Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         final var defaultGetApplicationInstances = SaeFunctions.getApplicationInstances(GetApplicationInstancesArgs.builder()
+     *             .appId(defaultGetApplicationGroups.appId())
+     *             .groupId(defaultGetApplicationGroups.groups()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationInstancesId0", defaultGetApplicationInstances.instances()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApplicationInstancesResult> getApplicationInstances(GetApplicationInstancesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:sae/getApplicationInstances:getApplicationInstances", TypeShape.of(GetApplicationInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Sae Application Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         final var defaultGetApplicationInstances = SaeFunctions.getApplicationInstances(GetApplicationInstancesArgs.builder()
+     *             .appId(defaultGetApplicationGroups.appId())
+     *             .groupId(defaultGetApplicationGroups.groups()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationInstancesId0", defaultGetApplicationInstances.instances()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApplicationInstancesResult> getApplicationInstances(GetApplicationInstancesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:sae/getApplicationInstances:getApplicationInstances", TypeShape.of(GetApplicationInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Sae Application Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationGroupsArgs;
+     * import com.pulumi.alicloud.sae.inputs.GetApplicationInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = SaeFunctions.getApplications(GetApplicationsArgs.builder()
+     *             .appName("default-NODELETING-image")
+     *             .build());
+     * 
+     *         final var defaultGetApplicationGroups = SaeFunctions.getApplicationGroups(GetApplicationGroupsArgs.builder()
+     *             .appId(default_.applications()[0].id())
+     *             .build());
+     * 
+     *         final var defaultGetApplicationInstances = SaeFunctions.getApplicationInstances(GetApplicationInstancesArgs.builder()
+     *             .appId(defaultGetApplicationGroups.appId())
+     *             .groupId(defaultGetApplicationGroups.groups()[0].id())
+     *             .build());
+     * 
+     *         ctx.export("saeApplicationInstancesId0", defaultGetApplicationInstances.instances()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetApplicationInstancesResult> getApplicationInstancesPlain(GetApplicationInstancesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:sae/getApplicationInstances:getApplicationInstances", TypeShape.of(GetApplicationInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the Sae Application Scaling Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -87,7 +646,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Application Scaling Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -135,7 +694,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Application Scaling Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -183,7 +742,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Application Scaling Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -231,7 +790,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Application Scaling Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -279,7 +838,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -318,13 +877,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -343,7 +902,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -371,7 +930,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -410,13 +969,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -435,7 +994,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -463,7 +1022,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -502,13 +1061,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -527,7 +1086,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -555,7 +1114,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -594,13 +1153,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -619,7 +1178,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -647,7 +1206,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -686,13 +1245,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -711,7 +1270,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -739,7 +1298,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -778,13 +1337,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -803,7 +1362,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -831,7 +1390,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -870,13 +1429,13 @@ public final class SaeFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testacc");
+     *         final var name = config.get("name").orElse("tf-accapp");
      *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
      *             .availableResourceCreation("VSwitch")
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .vpcName("tf_testacc")
+     *             .vpcName("tf_accapp")
      *             .cidrBlock("172.16.0.0/12")
      *             .build());
      * 
@@ -895,7 +1454,7 @@ public final class SaeFunctions {
      * 
      *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
      *             .appDescription("tf-testaccDescription")
-     *             .appName("tf-testaccAppName131")
+     *             .appName("tf-accappName131")
      *             .namespaceId(defaultNamespace.id())
      *             .imageUrl("registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5")
      *             .packageType("Image")
@@ -923,7 +1482,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Config Maps of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.130.0+.
+     * &gt; **NOTE:** Available since v1.130.0.
      * 
      * ## Example Usage
      * 
@@ -992,7 +1551,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Config Maps of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.130.0+.
+     * &gt; **NOTE:** Available since v1.130.0.
      * 
      * ## Example Usage
      * 
@@ -1061,7 +1620,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Config Maps of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.130.0+.
+     * &gt; **NOTE:** Available since v1.130.0.
      * 
      * ## Example Usage
      * 
@@ -1130,7 +1689,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Config Maps of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.130.0+.
+     * &gt; **NOTE:** Available since v1.130.0.
      * 
      * ## Example Usage
      * 
@@ -1199,7 +1758,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Config Maps of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.130.0+.
+     * &gt; **NOTE:** Available since v1.130.0.
      * 
      * ## Example Usage
      * 
@@ -1268,7 +1827,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae GreyTagRoutes of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -1314,7 +1873,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae GreyTagRoutes of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -1360,7 +1919,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae GreyTagRoutes of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -1406,7 +1965,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae GreyTagRoutes of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -1452,7 +2011,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae GreyTagRoutes of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -1498,7 +2057,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Ingresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.137.0+.
+     * &gt; **NOTE:** Available since v1.137.0.
      * 
      * ## Example Usage
      * 
@@ -1616,7 +2175,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Ingresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.137.0+.
+     * &gt; **NOTE:** Available since v1.137.0.
      * 
      * ## Example Usage
      * 
@@ -1734,7 +2293,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Ingresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.137.0+.
+     * &gt; **NOTE:** Available since v1.137.0.
      * 
      * ## Example Usage
      * 
@@ -1852,7 +2411,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Ingresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.137.0+.
+     * &gt; **NOTE:** Available since v1.137.0.
      * 
      * ## Example Usage
      * 
@@ -1970,7 +2529,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Ingresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.137.0+.
+     * &gt; **NOTE:** Available since v1.137.0.
      * 
      * ## Example Usage
      * 
@@ -2088,7 +2647,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2132,7 +2691,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2176,7 +2735,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2220,7 +2779,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2264,7 +2823,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2308,7 +2867,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2352,7 +2911,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Instance Specifications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.139.0+.
+     * &gt; **NOTE:** Available since v1.139.0.
      * 
      * ## Example Usage
      * 
@@ -2394,9 +2953,759 @@ public final class SaeFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:sae/getInstanceSpecifications:getInstanceSpecifications", TypeShape.of(GetInstanceSpecificationsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides the NLB (Network Load Balancer) bindings of a Serverless App Engine (SAE) application.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.nlb.NlbFunctions;
+     * import com.pulumi.alicloud.nlb.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.nlb.LoadBalancer;
+     * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
+     * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.Namespace;
+     * import com.pulumi.alicloud.sae.NamespaceArgs;
+     * import com.pulumi.alicloud.sae.Application;
+     * import com.pulumi.alicloud.sae.ApplicationArgs;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlb;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlbArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbListenerArgs;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tfsaenlbdocds");
+     *         final var default = AlicloudFunctions.getRegions(GetRegionsArgs.builder()
+     *             .current(true)
+     *             .build());
+     * 
+     *         final var defaultGetZones = NlbFunctions.getZones(GetZonesArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vswitchName(String.format("%s-%s", name,range.value()))
+     *                 .vpcId(defaultNetwork.id())
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultNetwork.cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(range.value())
+     *                     .build()).applyValue(_invoke -> _invoke.result()))
+     *                 .zoneId(defaultGetZones.zones()[range.value()].id())
+     *                 .build());
+     * 
+     *         
+     * }
+     *         var defaultLoadBalancer = new LoadBalancer("defaultLoadBalancer", LoadBalancerArgs.builder()
+     *             .loadBalancerName(name)
+     *             .addressType("Intranet")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneMappings(            
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .build());
+     * 
+     *         var defaultNamespace = new Namespace("defaultNamespace", NamespaceArgs.builder()
+     *             .namespaceId(String.format("%s:%s", default_.regions()[0].id(),name))
+     *             .namespaceName(name)
+     *             .namespaceDescription(name)
+     *             .build());
+     * 
+     *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
+     *             .appName(name)
+     *             .appDescription(name)
+     *             .namespaceId(defaultNamespace.namespaceId())
+     *             .imageUrl(String.format("registry-vpc.%s.aliyuncs.com/lxepoo/apache-php5", default_.regions()[0].id()))
+     *             .packageType("Image")
+     *             .jdk("Open JDK 8")
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchId(defaultSwitch.get(0).id())
+     *             .timezone("Asia/Shanghai")
+     *             .replicas(1)
+     *             .cpu(500)
+     *             .memory(2048)
+     *             .build());
+     * 
+     *         var defaultLoadBalancerNlb = new LoadBalancerNlb("defaultLoadBalancerNlb", LoadBalancerNlbArgs.builder()
+     *             .appId(defaultApplication.id())
+     *             .nlbId(defaultLoadBalancer.id())
+     *             .addressType("Intranet")
+     *             .zoneMappings(            
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .listeners(LoadBalancerNlbListenerArgs.builder()
+     *                 .protocol("TCP")
+     *                 .port(80)
+     *                 .targetPort(8080)
+     *                 .certIds("")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetLoadBalancerNlb = SaeFunctions.getLoadBalancerNlb(GetLoadBalancerNlbArgs.builder()
+     *             .appId(defaultLoadBalancerNlb.appId())
+     *             .build());
+     * 
+     *         ctx.export("firstNlbId", defaultGetLoadBalancerNlb.applyValue(_defaultGetLoadBalancerNlb -> _defaultGetLoadBalancerNlb.instances().get(0).nlbId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerNlbResult> getLoadBalancerNlb(GetLoadBalancerNlbArgs args) {
+        return getLoadBalancerNlb(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the NLB (Network Load Balancer) bindings of a Serverless App Engine (SAE) application.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.nlb.NlbFunctions;
+     * import com.pulumi.alicloud.nlb.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.nlb.LoadBalancer;
+     * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
+     * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.Namespace;
+     * import com.pulumi.alicloud.sae.NamespaceArgs;
+     * import com.pulumi.alicloud.sae.Application;
+     * import com.pulumi.alicloud.sae.ApplicationArgs;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlb;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlbArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbListenerArgs;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tfsaenlbdocds");
+     *         final var default = AlicloudFunctions.getRegions(GetRegionsArgs.builder()
+     *             .current(true)
+     *             .build());
+     * 
+     *         final var defaultGetZones = NlbFunctions.getZones(GetZonesArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vswitchName(String.format("%s-%s", name,range.value()))
+     *                 .vpcId(defaultNetwork.id())
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultNetwork.cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(range.value())
+     *                     .build()).applyValue(_invoke -> _invoke.result()))
+     *                 .zoneId(defaultGetZones.zones()[range.value()].id())
+     *                 .build());
+     * 
+     *         
+     * }
+     *         var defaultLoadBalancer = new LoadBalancer("defaultLoadBalancer", LoadBalancerArgs.builder()
+     *             .loadBalancerName(name)
+     *             .addressType("Intranet")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneMappings(            
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .build());
+     * 
+     *         var defaultNamespace = new Namespace("defaultNamespace", NamespaceArgs.builder()
+     *             .namespaceId(String.format("%s:%s", default_.regions()[0].id(),name))
+     *             .namespaceName(name)
+     *             .namespaceDescription(name)
+     *             .build());
+     * 
+     *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
+     *             .appName(name)
+     *             .appDescription(name)
+     *             .namespaceId(defaultNamespace.namespaceId())
+     *             .imageUrl(String.format("registry-vpc.%s.aliyuncs.com/lxepoo/apache-php5", default_.regions()[0].id()))
+     *             .packageType("Image")
+     *             .jdk("Open JDK 8")
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchId(defaultSwitch.get(0).id())
+     *             .timezone("Asia/Shanghai")
+     *             .replicas(1)
+     *             .cpu(500)
+     *             .memory(2048)
+     *             .build());
+     * 
+     *         var defaultLoadBalancerNlb = new LoadBalancerNlb("defaultLoadBalancerNlb", LoadBalancerNlbArgs.builder()
+     *             .appId(defaultApplication.id())
+     *             .nlbId(defaultLoadBalancer.id())
+     *             .addressType("Intranet")
+     *             .zoneMappings(            
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .listeners(LoadBalancerNlbListenerArgs.builder()
+     *                 .protocol("TCP")
+     *                 .port(80)
+     *                 .targetPort(8080)
+     *                 .certIds("")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetLoadBalancerNlb = SaeFunctions.getLoadBalancerNlb(GetLoadBalancerNlbArgs.builder()
+     *             .appId(defaultLoadBalancerNlb.appId())
+     *             .build());
+     * 
+     *         ctx.export("firstNlbId", defaultGetLoadBalancerNlb.applyValue(_defaultGetLoadBalancerNlb -> _defaultGetLoadBalancerNlb.instances().get(0).nlbId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerNlbResult> getLoadBalancerNlbPlain(GetLoadBalancerNlbPlainArgs args) {
+        return getLoadBalancerNlbPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the NLB (Network Load Balancer) bindings of a Serverless App Engine (SAE) application.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.nlb.NlbFunctions;
+     * import com.pulumi.alicloud.nlb.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.nlb.LoadBalancer;
+     * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
+     * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.Namespace;
+     * import com.pulumi.alicloud.sae.NamespaceArgs;
+     * import com.pulumi.alicloud.sae.Application;
+     * import com.pulumi.alicloud.sae.ApplicationArgs;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlb;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlbArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbListenerArgs;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tfsaenlbdocds");
+     *         final var default = AlicloudFunctions.getRegions(GetRegionsArgs.builder()
+     *             .current(true)
+     *             .build());
+     * 
+     *         final var defaultGetZones = NlbFunctions.getZones(GetZonesArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vswitchName(String.format("%s-%s", name,range.value()))
+     *                 .vpcId(defaultNetwork.id())
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultNetwork.cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(range.value())
+     *                     .build()).applyValue(_invoke -> _invoke.result()))
+     *                 .zoneId(defaultGetZones.zones()[range.value()].id())
+     *                 .build());
+     * 
+     *         
+     * }
+     *         var defaultLoadBalancer = new LoadBalancer("defaultLoadBalancer", LoadBalancerArgs.builder()
+     *             .loadBalancerName(name)
+     *             .addressType("Intranet")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneMappings(            
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .build());
+     * 
+     *         var defaultNamespace = new Namespace("defaultNamespace", NamespaceArgs.builder()
+     *             .namespaceId(String.format("%s:%s", default_.regions()[0].id(),name))
+     *             .namespaceName(name)
+     *             .namespaceDescription(name)
+     *             .build());
+     * 
+     *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
+     *             .appName(name)
+     *             .appDescription(name)
+     *             .namespaceId(defaultNamespace.namespaceId())
+     *             .imageUrl(String.format("registry-vpc.%s.aliyuncs.com/lxepoo/apache-php5", default_.regions()[0].id()))
+     *             .packageType("Image")
+     *             .jdk("Open JDK 8")
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchId(defaultSwitch.get(0).id())
+     *             .timezone("Asia/Shanghai")
+     *             .replicas(1)
+     *             .cpu(500)
+     *             .memory(2048)
+     *             .build());
+     * 
+     *         var defaultLoadBalancerNlb = new LoadBalancerNlb("defaultLoadBalancerNlb", LoadBalancerNlbArgs.builder()
+     *             .appId(defaultApplication.id())
+     *             .nlbId(defaultLoadBalancer.id())
+     *             .addressType("Intranet")
+     *             .zoneMappings(            
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .listeners(LoadBalancerNlbListenerArgs.builder()
+     *                 .protocol("TCP")
+     *                 .port(80)
+     *                 .targetPort(8080)
+     *                 .certIds("")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetLoadBalancerNlb = SaeFunctions.getLoadBalancerNlb(GetLoadBalancerNlbArgs.builder()
+     *             .appId(defaultLoadBalancerNlb.appId())
+     *             .build());
+     * 
+     *         ctx.export("firstNlbId", defaultGetLoadBalancerNlb.applyValue(_defaultGetLoadBalancerNlb -> _defaultGetLoadBalancerNlb.instances().get(0).nlbId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerNlbResult> getLoadBalancerNlb(GetLoadBalancerNlbArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:sae/getLoadBalancerNlb:getLoadBalancerNlb", TypeShape.of(GetLoadBalancerNlbResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the NLB (Network Load Balancer) bindings of a Serverless App Engine (SAE) application.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.nlb.NlbFunctions;
+     * import com.pulumi.alicloud.nlb.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.nlb.LoadBalancer;
+     * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
+     * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.Namespace;
+     * import com.pulumi.alicloud.sae.NamespaceArgs;
+     * import com.pulumi.alicloud.sae.Application;
+     * import com.pulumi.alicloud.sae.ApplicationArgs;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlb;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlbArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbListenerArgs;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tfsaenlbdocds");
+     *         final var default = AlicloudFunctions.getRegions(GetRegionsArgs.builder()
+     *             .current(true)
+     *             .build());
+     * 
+     *         final var defaultGetZones = NlbFunctions.getZones(GetZonesArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vswitchName(String.format("%s-%s", name,range.value()))
+     *                 .vpcId(defaultNetwork.id())
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultNetwork.cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(range.value())
+     *                     .build()).applyValue(_invoke -> _invoke.result()))
+     *                 .zoneId(defaultGetZones.zones()[range.value()].id())
+     *                 .build());
+     * 
+     *         
+     * }
+     *         var defaultLoadBalancer = new LoadBalancer("defaultLoadBalancer", LoadBalancerArgs.builder()
+     *             .loadBalancerName(name)
+     *             .addressType("Intranet")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneMappings(            
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .build());
+     * 
+     *         var defaultNamespace = new Namespace("defaultNamespace", NamespaceArgs.builder()
+     *             .namespaceId(String.format("%s:%s", default_.regions()[0].id(),name))
+     *             .namespaceName(name)
+     *             .namespaceDescription(name)
+     *             .build());
+     * 
+     *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
+     *             .appName(name)
+     *             .appDescription(name)
+     *             .namespaceId(defaultNamespace.namespaceId())
+     *             .imageUrl(String.format("registry-vpc.%s.aliyuncs.com/lxepoo/apache-php5", default_.regions()[0].id()))
+     *             .packageType("Image")
+     *             .jdk("Open JDK 8")
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchId(defaultSwitch.get(0).id())
+     *             .timezone("Asia/Shanghai")
+     *             .replicas(1)
+     *             .cpu(500)
+     *             .memory(2048)
+     *             .build());
+     * 
+     *         var defaultLoadBalancerNlb = new LoadBalancerNlb("defaultLoadBalancerNlb", LoadBalancerNlbArgs.builder()
+     *             .appId(defaultApplication.id())
+     *             .nlbId(defaultLoadBalancer.id())
+     *             .addressType("Intranet")
+     *             .zoneMappings(            
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .listeners(LoadBalancerNlbListenerArgs.builder()
+     *                 .protocol("TCP")
+     *                 .port(80)
+     *                 .targetPort(8080)
+     *                 .certIds("")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetLoadBalancerNlb = SaeFunctions.getLoadBalancerNlb(GetLoadBalancerNlbArgs.builder()
+     *             .appId(defaultLoadBalancerNlb.appId())
+     *             .build());
+     * 
+     *         ctx.export("firstNlbId", defaultGetLoadBalancerNlb.applyValue(_defaultGetLoadBalancerNlb -> _defaultGetLoadBalancerNlb.instances().get(0).nlbId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerNlbResult> getLoadBalancerNlb(GetLoadBalancerNlbArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:sae/getLoadBalancerNlb:getLoadBalancerNlb", TypeShape.of(GetLoadBalancerNlbResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the NLB (Network Load Balancer) bindings of a Serverless App Engine (SAE) application.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetRegionsArgs;
+     * import com.pulumi.alicloud.nlb.NlbFunctions;
+     * import com.pulumi.alicloud.nlb.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.nlb.LoadBalancer;
+     * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
+     * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.Namespace;
+     * import com.pulumi.alicloud.sae.NamespaceArgs;
+     * import com.pulumi.alicloud.sae.Application;
+     * import com.pulumi.alicloud.sae.ApplicationArgs;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlb;
+     * import com.pulumi.alicloud.sae.LoadBalancerNlbArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbZoneMappingArgs;
+     * import com.pulumi.alicloud.sae.inputs.LoadBalancerNlbListenerArgs;
+     * import com.pulumi.alicloud.sae.SaeFunctions;
+     * import com.pulumi.alicloud.sae.inputs.GetLoadBalancerNlbArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("tfsaenlbdocds");
+     *         final var default = AlicloudFunctions.getRegions(GetRegionsArgs.builder()
+     *             .current(true)
+     *             .build());
+     * 
+     *         final var defaultGetZones = NlbFunctions.getZones(GetZonesArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vswitchName(String.format("%s-%s", name,range.value()))
+     *                 .vpcId(defaultNetwork.id())
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultNetwork.cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(range.value())
+     *                     .build()).applyValue(_invoke -> _invoke.result()))
+     *                 .zoneId(defaultGetZones.zones()[range.value()].id())
+     *                 .build());
+     * 
+     *         
+     * }
+     *         var defaultLoadBalancer = new LoadBalancer("defaultLoadBalancer", LoadBalancerArgs.builder()
+     *             .loadBalancerName(name)
+     *             .addressType("Intranet")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneMappings(            
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .build());
+     * 
+     *         var defaultNamespace = new Namespace("defaultNamespace", NamespaceArgs.builder()
+     *             .namespaceId(String.format("%s:%s", default_.regions()[0].id(),name))
+     *             .namespaceName(name)
+     *             .namespaceDescription(name)
+     *             .build());
+     * 
+     *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
+     *             .appName(name)
+     *             .appDescription(name)
+     *             .namespaceId(defaultNamespace.namespaceId())
+     *             .imageUrl(String.format("registry-vpc.%s.aliyuncs.com/lxepoo/apache-php5", default_.regions()[0].id()))
+     *             .packageType("Image")
+     *             .jdk("Open JDK 8")
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchId(defaultSwitch.get(0).id())
+     *             .timezone("Asia/Shanghai")
+     *             .replicas(1)
+     *             .cpu(500)
+     *             .memory(2048)
+     *             .build());
+     * 
+     *         var defaultLoadBalancerNlb = new LoadBalancerNlb("defaultLoadBalancerNlb", LoadBalancerNlbArgs.builder()
+     *             .appId(defaultApplication.id())
+     *             .nlbId(defaultLoadBalancer.id())
+     *             .addressType("Intranet")
+     *             .zoneMappings(            
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(0).id())
+     *                     .zoneId(defaultGetZones.zones()[0].id())
+     *                     .build(),
+     *                 LoadBalancerNlbZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.get(1).id())
+     *                     .zoneId(defaultGetZones.zones()[1].id())
+     *                     .build())
+     *             .listeners(LoadBalancerNlbListenerArgs.builder()
+     *                 .protocol("TCP")
+     *                 .port(80)
+     *                 .targetPort(8080)
+     *                 .certIds("")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetLoadBalancerNlb = SaeFunctions.getLoadBalancerNlb(GetLoadBalancerNlbArgs.builder()
+     *             .appId(defaultLoadBalancerNlb.appId())
+     *             .build());
+     * 
+     *         ctx.export("firstNlbId", defaultGetLoadBalancerNlb.applyValue(_defaultGetLoadBalancerNlb -> _defaultGetLoadBalancerNlb.instances().get(0).nlbId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerNlbResult> getLoadBalancerNlbPlain(GetLoadBalancerNlbPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:sae/getLoadBalancerNlb:getLoadBalancerNlb", TypeShape.of(GetLoadBalancerNlbResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2441,7 +3750,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2486,7 +3795,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2531,7 +3840,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2576,7 +3885,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2621,7 +3930,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2666,7 +3975,7 @@ public final class SaeFunctions {
     /**
      * This data source provides the Sae Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -2711,11 +4020,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 
@@ -2757,11 +4066,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 
@@ -2803,11 +4112,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 
@@ -2849,11 +4158,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 
@@ -2895,11 +4204,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 
@@ -2941,11 +4250,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 
@@ -2987,11 +4296,11 @@ public final class SaeFunctions {
     /**
      * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-     * 
-     * &gt; **NOTE:** Available in v1.120.0+
+     * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
      * 
      * &gt; **NOTE:** The SAE service is not support in the international site.
+     * 
+     * &gt; **NOTE:** Available since v1.120.0+
      * 
      * ## Example Usage
      * 

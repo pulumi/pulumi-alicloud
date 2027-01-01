@@ -82,6 +82,8 @@ type SecurityPreference struct {
 	// - true (default): Allowed.
 	// - false: not allowed.
 	AllowUserToManagePersonalDingTalk pulumi.BoolOutput `pulumi:"allowUserToManagePersonalDingTalk"`
+	// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+	AllowUserToManageServiceCredentials pulumi.BoolOutput `pulumi:"allowUserToManageServiceCredentials"`
 	// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
 	// - true: Allow.
 	// - false (default): Not allowed.
@@ -100,8 +102,8 @@ type SecurityPreference struct {
 	// Configure a maximum of 40 logon masks, with a total length of 512 characters.
 	LoginNetworkMasks pulumi.StringPtrOutput `pulumi:"loginNetworkMasks"`
 	// The validity period of the logon session of RAM users.
-	// Valid values: 1 to 24. Unit: hours.
-	// Default value: 6.
+	// Valid values: `1` to `24`. Unit: hours.
+	// Default value: `6`.
 	LoginSessionDuration pulumi.IntOutput `pulumi:"loginSessionDuration"`
 	// The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
 	MaxIdleDaysForAccessKeys pulumi.IntOutput `pulumi:"maxIdleDaysForAccessKeys"`
@@ -174,6 +176,8 @@ type securityPreferenceState struct {
 	// - true (default): Allowed.
 	// - false: not allowed.
 	AllowUserToManagePersonalDingTalk *bool `pulumi:"allowUserToManagePersonalDingTalk"`
+	// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+	AllowUserToManageServiceCredentials *bool `pulumi:"allowUserToManageServiceCredentials"`
 	// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
 	// - true: Allow.
 	// - false (default): Not allowed.
@@ -192,8 +196,8 @@ type securityPreferenceState struct {
 	// Configure a maximum of 40 logon masks, with a total length of 512 characters.
 	LoginNetworkMasks *string `pulumi:"loginNetworkMasks"`
 	// The validity period of the logon session of RAM users.
-	// Valid values: 1 to 24. Unit: hours.
-	// Default value: 6.
+	// Valid values: `1` to `24`. Unit: hours.
+	// Default value: `6`.
 	LoginSessionDuration *int `pulumi:"loginSessionDuration"`
 	// The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
 	MaxIdleDaysForAccessKeys *int `pulumi:"maxIdleDaysForAccessKeys"`
@@ -237,6 +241,8 @@ type SecurityPreferenceState struct {
 	// - true (default): Allowed.
 	// - false: not allowed.
 	AllowUserToManagePersonalDingTalk pulumi.BoolPtrInput
+	// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+	AllowUserToManageServiceCredentials pulumi.BoolPtrInput
 	// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
 	// - true: Allow.
 	// - false (default): Not allowed.
@@ -255,8 +261,8 @@ type SecurityPreferenceState struct {
 	// Configure a maximum of 40 logon masks, with a total length of 512 characters.
 	LoginNetworkMasks pulumi.StringPtrInput
 	// The validity period of the logon session of RAM users.
-	// Valid values: 1 to 24. Unit: hours.
-	// Default value: 6.
+	// Valid values: `1` to `24`. Unit: hours.
+	// Default value: `6`.
 	LoginSessionDuration pulumi.IntPtrInput
 	// The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
 	MaxIdleDaysForAccessKeys pulumi.IntPtrInput
@@ -310,6 +316,8 @@ type securityPreferenceArgs struct {
 	// - true (default): Allowed.
 	// - false: not allowed.
 	AllowUserToManagePersonalDingTalk *bool `pulumi:"allowUserToManagePersonalDingTalk"`
+	// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+	AllowUserToManageServiceCredentials *bool `pulumi:"allowUserToManageServiceCredentials"`
 	// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
 	// - true: Allow.
 	// - false (default): Not allowed.
@@ -328,8 +336,8 @@ type securityPreferenceArgs struct {
 	// Configure a maximum of 40 logon masks, with a total length of 512 characters.
 	LoginNetworkMasks *string `pulumi:"loginNetworkMasks"`
 	// The validity period of the logon session of RAM users.
-	// Valid values: 1 to 24. Unit: hours.
-	// Default value: 6.
+	// Valid values: `1` to `24`. Unit: hours.
+	// Default value: `6`.
 	LoginSessionDuration *int `pulumi:"loginSessionDuration"`
 	// The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
 	MaxIdleDaysForAccessKeys *int `pulumi:"maxIdleDaysForAccessKeys"`
@@ -374,6 +382,8 @@ type SecurityPreferenceArgs struct {
 	// - true (default): Allowed.
 	// - false: not allowed.
 	AllowUserToManagePersonalDingTalk pulumi.BoolPtrInput
+	// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+	AllowUserToManageServiceCredentials pulumi.BoolPtrInput
 	// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
 	// - true: Allow.
 	// - false (default): Not allowed.
@@ -392,8 +402,8 @@ type SecurityPreferenceArgs struct {
 	// Configure a maximum of 40 logon masks, with a total length of 512 characters.
 	LoginNetworkMasks pulumi.StringPtrInput
 	// The validity period of the logon session of RAM users.
-	// Valid values: 1 to 24. Unit: hours.
-	// Default value: 6.
+	// Valid values: `1` to `24`. Unit: hours.
+	// Default value: `6`.
 	LoginSessionDuration pulumi.IntPtrInput
 	// The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
 	MaxIdleDaysForAccessKeys pulumi.IntPtrInput
@@ -538,6 +548,11 @@ func (o SecurityPreferenceOutput) AllowUserToManagePersonalDingTalk() pulumi.Boo
 	return o.ApplyT(func(v *SecurityPreference) pulumi.BoolOutput { return v.AllowUserToManagePersonalDingTalk }).(pulumi.BoolOutput)
 }
 
+// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+func (o SecurityPreferenceOutput) AllowUserToManageServiceCredentials() pulumi.BoolOutput {
+	return o.ApplyT(func(v *SecurityPreference) pulumi.BoolOutput { return v.AllowUserToManageServiceCredentials }).(pulumi.BoolOutput)
+}
+
 // Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
 // - true: Allow.
 // - false (default): Not allowed.
@@ -565,8 +580,8 @@ func (o SecurityPreferenceOutput) LoginNetworkMasks() pulumi.StringPtrOutput {
 }
 
 // The validity period of the logon session of RAM users.
-// Valid values: 1 to 24. Unit: hours.
-// Default value: 6.
+// Valid values: `1` to `24`. Unit: hours.
+// Default value: `6`.
 func (o SecurityPreferenceOutput) LoginSessionDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v *SecurityPreference) pulumi.IntOutput { return v.LoginSessionDuration }).(pulumi.IntOutput)
 }

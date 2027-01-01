@@ -108,14 +108,14 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
         return this.controlPolicyName;
     }
     /**
-     * The time when the access control policy was created.
+     * (String) The time when the access control policy was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the access control policy was created.
+     * @return (String) The time when the access control policy was created.
      * 
      */
     public Output<String> createTime() {

@@ -54,6 +54,7 @@ class SynchronizationJobArgs:
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  job_parameters: pulumi.Input[Optional[_builtins.str]] = None,
                  reserve: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_database_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
@@ -69,19 +70,22 @@ class SynchronizationJobArgs:
                  src_primary_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  src_secondary_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
-                 synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None):
+                 synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a SynchronizationJob resource.
 
         :param pulumi.Input[_builtins.bool] data_initialization: Whether to perform full data migration or full data initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] data_synchronization: Whether to perform incremental data migration or synchronization. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
-        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
-        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+               
+               > **NOTE:** From version 1.173.0, `db_list` can be modified.
+        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         :param pulumi.Input[_builtins.str] dts_instance_id: The ID of synchronization instance, it must be an ID of `dts.SynchronizationInstance`.
         :param pulumi.Input[_builtins.str] dts_job_name: The name of synchronization job.
         :param pulumi.Input[_builtins.str] source_endpoint_engine_name: The type of source database. The default value is `MySQL`. For the correspondence between supported source libraries and target libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the source instance is `MONGODB`, you also need to pass in some information in the reserved parameter `Reserve`, for the configuration method, see the description of Reserve parameters. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `TiDB`, `REDIS`.
-        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         :param pulumi.Input[_builtins.bool] structure_initialization: Whether to perform library table structure migration or initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] checkpoint: The start point or synchronization point of incremental data migration, the format is Unix timestamp, and the unit is seconds.
         :param pulumi.Input[_builtins.str] data_check_configure: The data verification task of the migration or synchronization instance, in the format of a JSON string, such as parameter limits or alarm configurations. For more information, see the DataCheckConfigure parameter description [datacheckconfigure-parameter](https://help.aliyun.com/zh/dts/developer-reference/datacheckconfigure-parameter).
@@ -91,11 +95,15 @@ class SynchronizationJobArgs:
         :param pulumi.Input[_builtins.str] delay_rule_time: The delay rule time. When `delay_notice` is set to `true`, this parameter must be passed in. The threshold for triggering the delay alarm. The unit is second and needs to be an integer. The threshold can be set according to business needs. It is recommended to set it above 10 seconds to avoid delay fluctuations caused by network and database load.
         :param pulumi.Input[_builtins.str] dest_primary_vswitch_id: The ID of the primary vSwitch on the destination side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] dest_secondary_vswitch_id: The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+               
+               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         :param pulumi.Input[_builtins.str] destination_endpoint_database_name: The name of the database to which the migration object belongs in the target instance. Note: when the target instance or target database type is PolarDB O engine, AnalyticDB PostgreSQL, PostgreSQL, MongoDB database, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_instance_id: The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         :param pulumi.Input[_builtins.str] destination_endpoint_ip: The IP of source endpoint. When `destination_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_oracle_sid: The SID of Oracle database. Note: when the value of DestinationEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_owner_id: The ID of the Alibaba Cloud account to which the target RDS MySQL instance belongs. can be configured only when the target instance is RDS MySQL. This parameter is used to migrate or synchronize data across Alibaba Cloud accounts. You also need to enter the **destinationendpointrle** parameter.
@@ -106,24 +114,23 @@ class SynchronizationJobArgs:
         :param pulumi.Input[_builtins.str] destination_endpoint_ssl: The connection method of the destination instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection), `3` (a connection using SCRAM-SHA-256, for a Kafka destination only). `1` is only supported when the destination endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS.
         :param pulumi.Input[_builtins.str] destination_endpoint_user_name: The username of database account. Note: in most cases, you need to pass in the database account of the source library. The permissions required for migrating or synchronizing different databases are different. For specific permission requirements, see [Preparing database accounts for data migration](https://help.aliyun.com/document_detail/175878.htm) and [Preparing database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.htm).
         :param pulumi.Input[_builtins.str] dts_bis_label: The environment label of the DTS instance. The value is: **normal**, **online**.
-               
-               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-               
-               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-               
-               > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         :param pulumi.Input[_builtins.bool] error_notice: The error notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] error_phone: The error phone. The mobile phone number of the contact who error the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+               
+               > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         :param pulumi.Input[_builtins.str] job_parameters: DTS modifiable runtime parameters, you can modify the parameters of a running DTS (Data Transmission Service) task by providing a JSON array. This allows for real-time adjustments to the task's behavior.Please note that you can only modify these parameters while the task is active; they are not available during the initial setup. For more information, please refer to the parameter [description of the Runtime parameter](https://help.aliyun.com/zh/dts/developer-reference/parameter-description).
         :param pulumi.Input[_builtins.str] reserve: DTS reserves parameters, the format is a JSON string, you can pass in this parameter to complete the source and target database information (such as the data storage format of the target Kafka database, the instance ID of the cloud enterprise network CEN). For more information, please refer to the parameter [description of the Reserve parameter](https://help.aliyun.com/document_detail/273111.html).
                
                > **NOTE:** The `srcSSL` and `destSSL` keys are managed by the properties `source_endpoint_ssl` and `destination_endpoint_ssl`. If either property is set, it overrides the corresponding key here.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
         :param pulumi.Input[_builtins.str] source_endpoint_database_name: The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         :param pulumi.Input[_builtins.str] source_endpoint_instance_id: The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         :param pulumi.Input[_builtins.str] source_endpoint_ip: The IP of source endpoint. When `source_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_oracle_sid: The SID of Oracle database. When the value of SourceEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_owner_id: The ID of Alibaba Cloud account to which the source instance belongs. Note: passing in this parameter means performing data migration or synchronization across Alibaba Cloud accounts, and you also need to pass in the `source_endpoint_role` parameter.
@@ -137,7 +144,12 @@ class SynchronizationJobArgs:
         :param pulumi.Input[_builtins.str] src_primary_vswitch_id: The ID of the primary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] src_secondary_vswitch_id: The ID of the secondary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+               
+               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         :param pulumi.Input[_builtins.str] synchronization_direction: Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+               
+               > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
         """
         pulumi.set(__self__, "data_initialization", data_initialization)
         pulumi.set(__self__, "data_synchronization", data_synchronization)
@@ -199,6 +211,8 @@ class SynchronizationJobArgs:
             pulumi.set(__self__, "job_parameters", job_parameters)
         if reserve is not None:
             pulumi.set(__self__, "reserve", reserve)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if source_endpoint_database_name is not None:
             pulumi.set(__self__, "source_endpoint_database_name", source_endpoint_database_name)
         if source_endpoint_instance_id is not None:
@@ -231,6 +245,8 @@ class SynchronizationJobArgs:
             pulumi.set(__self__, "status", status)
         if synchronization_direction is not None:
             pulumi.set(__self__, "synchronization_direction", synchronization_direction)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="dataInitialization")
@@ -260,7 +276,9 @@ class SynchronizationJobArgs:
     @pulumi.getter(name="dbList")
     def db_list(self) -> pulumi.Input[_builtins.str]:
         """
-        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
+        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+
+        > **NOTE:** From version 1.173.0, `db_list` can be modified.
         """
         return pulumi.get(self, "db_list")
 
@@ -272,7 +290,7 @@ class SynchronizationJobArgs:
     @pulumi.getter(name="destinationEndpointEngineName")
     def destination_endpoint_engine_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         """
         return pulumi.get(self, "destination_endpoint_engine_name")
 
@@ -284,7 +302,7 @@ class SynchronizationJobArgs:
     @pulumi.getter(name="destinationEndpointInstanceType")
     def destination_endpoint_instance_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         """
         return pulumi.get(self, "destination_endpoint_instance_type")
 
@@ -332,7 +350,7 @@ class SynchronizationJobArgs:
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -441,6 +459,8 @@ class SynchronizationJobArgs:
     def dest_secondary_vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+
+        > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         """
         return pulumi.get(self, "dest_secondary_vswitch_id")
 
@@ -467,7 +487,9 @@ class SynchronizationJobArgs:
         The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
         - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+
+        > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         """
         return pulumi.get(self, "destination_endpoint_instance_id")
 
@@ -588,12 +610,6 @@ class SynchronizationJobArgs:
     def dts_bis_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The environment label of the DTS instance. The value is: **normal**, **online**.
-
-        > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-
-        > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-
-        > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         """
         return pulumi.get(self, "dts_bis_label")
 
@@ -629,7 +645,9 @@ class SynchronizationJobArgs:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+
+        > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         """
         return pulumi.get(self, "instance_class")
 
@@ -664,6 +682,18 @@ class SynchronizationJobArgs:
         pulumi.set(self, "reserve", value)
 
     @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="sourceEndpointDatabaseName")
     def source_endpoint_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -682,7 +712,9 @@ class SynchronizationJobArgs:
         The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
         - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+
+        > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -839,6 +871,8 @@ class SynchronizationJobArgs:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+
+        > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         """
         return pulumi.get(self, "status")
 
@@ -857,6 +891,20 @@ class SynchronizationJobArgs:
     @synchronization_direction.setter
     def synchronization_direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "synchronization_direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+
+        > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
 
 
 @pulumi.input_type
@@ -894,6 +942,7 @@ class _SynchronizationJobState:
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  job_parameters: pulumi.Input[Optional[_builtins.str]] = None,
                  reserve: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_database_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_engine_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -912,7 +961,8 @@ class _SynchronizationJobState:
                  src_secondary_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  structure_initialization: pulumi.Input[Optional[_builtins.bool]] = None,
-                 synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None):
+                 synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering SynchronizationJob resources.
 
@@ -920,20 +970,26 @@ class _SynchronizationJobState:
         :param pulumi.Input[_builtins.str] data_check_configure: The data verification task of the migration or synchronization instance, in the format of a JSON string, such as parameter limits or alarm configurations. For more information, see the DataCheckConfigure parameter description [datacheckconfigure-parameter](https://help.aliyun.com/zh/dts/developer-reference/datacheckconfigure-parameter).
         :param pulumi.Input[_builtins.bool] data_initialization: Whether to perform full data migration or full data initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] data_synchronization: Whether to perform incremental data migration or synchronization. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
+        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+               
+               > **NOTE:** From version 1.173.0, `db_list` can be modified.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: When the ID of the dedicated cluster is input, the task is scheduled to the corresponding cluster.
         :param pulumi.Input[_builtins.bool] delay_notice: The delay notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] delay_phone: The delay phone. The mobile phone number of the contact who delayed the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
         :param pulumi.Input[_builtins.str] delay_rule_time: The delay rule time. When `delay_notice` is set to `true`, this parameter must be passed in. The threshold for triggering the delay alarm. The unit is second and needs to be an integer. The threshold can be set according to business needs. It is recommended to set it above 10 seconds to avoid delay fluctuations caused by network and database load.
         :param pulumi.Input[_builtins.str] dest_primary_vswitch_id: The ID of the primary vSwitch on the destination side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] dest_secondary_vswitch_id: The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+               
+               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         :param pulumi.Input[_builtins.str] destination_endpoint_database_name: The name of the database to which the migration object belongs in the target instance. Note: when the target instance or target database type is PolarDB O engine, AnalyticDB PostgreSQL, PostgreSQL, MongoDB database, this parameter is available and must be passed in.
-        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         :param pulumi.Input[_builtins.str] destination_endpoint_instance_id: The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
-        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         :param pulumi.Input[_builtins.str] destination_endpoint_ip: The IP of source endpoint. When `destination_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_oracle_sid: The SID of Oracle database. Note: when the value of DestinationEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_owner_id: The ID of the Alibaba Cloud account to which the target RDS MySQL instance belongs. can be configured only when the target instance is RDS MySQL. This parameter is used to migrate or synchronize data across Alibaba Cloud accounts. You also need to enter the **destinationendpointrle** parameter.
@@ -944,28 +1000,27 @@ class _SynchronizationJobState:
         :param pulumi.Input[_builtins.str] destination_endpoint_ssl: The connection method of the destination instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection), `3` (a connection using SCRAM-SHA-256, for a Kafka destination only). `1` is only supported when the destination endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS.
         :param pulumi.Input[_builtins.str] destination_endpoint_user_name: The username of database account. Note: in most cases, you need to pass in the database account of the source library. The permissions required for migrating or synchronizing different databases are different. For specific permission requirements, see [Preparing database accounts for data migration](https://help.aliyun.com/document_detail/175878.htm) and [Preparing database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.htm).
         :param pulumi.Input[_builtins.str] dts_bis_label: The environment label of the DTS instance. The value is: **normal**, **online**.
-               
-               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-               
-               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-               
-               > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         :param pulumi.Input[_builtins.str] dts_instance_id: The ID of synchronization instance, it must be an ID of `dts.SynchronizationInstance`.
         :param pulumi.Input[_builtins.str] dts_job_name: The name of synchronization job.
         :param pulumi.Input[_builtins.bool] error_notice: The error notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] error_phone: The error phone. The mobile phone number of the contact who error the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+               
+               > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         :param pulumi.Input[_builtins.str] job_parameters: DTS modifiable runtime parameters, you can modify the parameters of a running DTS (Data Transmission Service) task by providing a JSON array. This allows for real-time adjustments to the task's behavior.Please note that you can only modify these parameters while the task is active; they are not available during the initial setup. For more information, please refer to the parameter [description of the Runtime parameter](https://help.aliyun.com/zh/dts/developer-reference/parameter-description).
         :param pulumi.Input[_builtins.str] reserve: DTS reserves parameters, the format is a JSON string, you can pass in this parameter to complete the source and target database information (such as the data storage format of the target Kafka database, the instance ID of the cloud enterprise network CEN). For more information, please refer to the parameter [description of the Reserve parameter](https://help.aliyun.com/document_detail/273111.html).
                
                > **NOTE:** The `srcSSL` and `destSSL` keys are managed by the properties `source_endpoint_ssl` and `destination_endpoint_ssl`. If either property is set, it overrides the corresponding key here.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
         :param pulumi.Input[_builtins.str] source_endpoint_database_name: The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         :param pulumi.Input[_builtins.str] source_endpoint_engine_name: The type of source database. The default value is `MySQL`. For the correspondence between supported source libraries and target libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the source instance is `MONGODB`, you also need to pass in some information in the reserved parameter `Reserve`, for the configuration method, see the description of Reserve parameters. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `TiDB`, `REDIS`.
         :param pulumi.Input[_builtins.str] source_endpoint_instance_id: The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
-        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         :param pulumi.Input[_builtins.str] source_endpoint_ip: The IP of source endpoint. When `source_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_oracle_sid: The SID of Oracle database. When the value of SourceEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_owner_id: The ID of Alibaba Cloud account to which the source instance belongs. Note: passing in this parameter means performing data migration or synchronization across Alibaba Cloud accounts, and you also need to pass in the `source_endpoint_role` parameter.
@@ -979,8 +1034,13 @@ class _SynchronizationJobState:
         :param pulumi.Input[_builtins.str] src_primary_vswitch_id: The ID of the primary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] src_secondary_vswitch_id: The ID of the secondary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+               
+               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         :param pulumi.Input[_builtins.bool] structure_initialization: Whether to perform library table structure migration or initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] synchronization_direction: Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+               
+               > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
         """
         if checkpoint is not None:
             pulumi.set(__self__, "checkpoint", checkpoint)
@@ -1046,6 +1106,8 @@ class _SynchronizationJobState:
             pulumi.set(__self__, "job_parameters", job_parameters)
         if reserve is not None:
             pulumi.set(__self__, "reserve", reserve)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if source_endpoint_database_name is not None:
             pulumi.set(__self__, "source_endpoint_database_name", source_endpoint_database_name)
         if source_endpoint_engine_name is not None:
@@ -1084,6 +1146,8 @@ class _SynchronizationJobState:
             pulumi.set(__self__, "structure_initialization", structure_initialization)
         if synchronization_direction is not None:
             pulumi.set(__self__, "synchronization_direction", synchronization_direction)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter
@@ -1137,7 +1201,9 @@ class _SynchronizationJobState:
     @pulumi.getter(name="dbList")
     def db_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
+        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+
+        > **NOTE:** From version 1.173.0, `db_list` can be modified.
         """
         return pulumi.get(self, "db_list")
 
@@ -1210,6 +1276,8 @@ class _SynchronizationJobState:
     def dest_secondary_vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+
+        > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         """
         return pulumi.get(self, "dest_secondary_vswitch_id")
 
@@ -1233,7 +1301,7 @@ class _SynchronizationJobState:
     @pulumi.getter(name="destinationEndpointEngineName")
     def destination_endpoint_engine_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         """
         return pulumi.get(self, "destination_endpoint_engine_name")
 
@@ -1248,7 +1316,9 @@ class _SynchronizationJobState:
         The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
         - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+
+        > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         """
         return pulumi.get(self, "destination_endpoint_instance_id")
 
@@ -1260,7 +1330,7 @@ class _SynchronizationJobState:
     @pulumi.getter(name="destinationEndpointInstanceType")
     def destination_endpoint_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         """
         return pulumi.get(self, "destination_endpoint_instance_type")
 
@@ -1381,12 +1451,6 @@ class _SynchronizationJobState:
     def dts_bis_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The environment label of the DTS instance. The value is: **normal**, **online**.
-
-        > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-
-        > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-
-        > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         """
         return pulumi.get(self, "dts_bis_label")
 
@@ -1446,7 +1510,9 @@ class _SynchronizationJobState:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+
+        > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         """
         return pulumi.get(self, "instance_class")
 
@@ -1481,6 +1547,18 @@ class _SynchronizationJobState:
         pulumi.set(self, "reserve", value)
 
     @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="sourceEndpointDatabaseName")
     def source_endpoint_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1511,7 +1589,9 @@ class _SynchronizationJobState:
         The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
         - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+
+        > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -1523,7 +1603,7 @@ class _SynchronizationJobState:
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -1680,6 +1760,8 @@ class _SynchronizationJobState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+
+        > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         """
         return pulumi.get(self, "status")
 
@@ -1710,6 +1792,20 @@ class _SynchronizationJobState:
     @synchronization_direction.setter
     def synchronization_direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "synchronization_direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+
+        > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
 
 
 @pulumi.type_token("alicloud:dts/synchronizationJob:SynchronizationJob")
@@ -1750,6 +1846,7 @@ class SynchronizationJob(pulumi.CustomResource):
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  job_parameters: pulumi.Input[Optional[_builtins.str]] = None,
                  reserve: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_database_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_engine_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1769,6 +1866,7 @@ class SynchronizationJob(pulumi.CustomResource):
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  structure_initialization: pulumi.Input[Optional[_builtins.bool]] = None,
                  synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         Provides a DTS Synchronization Job resource.
@@ -1803,7 +1901,8 @@ class SynchronizationJob(pulumi.CustomResource):
             engine_version="8.0",
             instance_charge_type="PostPaid",
             category="Basic",
-            db_instance_storage_type="cloud_essd")
+            db_instance_storage_type="cloud_essd",
+            db_instance_class="mysql.n2.medium.1")
         example_network = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="172.16.0.0/16")
@@ -1821,7 +1920,7 @@ class SynchronizationJob(pulumi.CustomResource):
                 engine="MySQL",
                 engine_version="8.0",
                 instance_type=example_get_instance_classes.instance_classes[0].instance_class,
-                instance_storage=example_get_instance_classes.instance_classes[0].storage_ranges.min,
+                instance_storage=output(example_get_instance_classes.instance_classes[0].storage_ranges[0].min).apply(lambda x: int(x)),
                 instance_charge_type="Postpaid",
                 instance_name=std.format(input="%s_%d",
                     args=[
@@ -1844,7 +1943,7 @@ class SynchronizationJob(pulumi.CustomResource):
         for example_database_range in [{"value": i} for i in range(0, 2)]:
             example_database.append(alicloud.rds.Database(f"example-{example_database_range['value']}",
                 instance_id=example_instance[example_database_range["value"]].id,
-                name=std.format(input="%s_%d",
+                data_base_name=std.format(input="%s_%d",
                     args=[
                         name,
                         example_database_range["value"] + 1,
@@ -1855,7 +1954,7 @@ class SynchronizationJob(pulumi.CustomResource):
                 instance_id=example_instance[example_account_privilege_range["value"]].id,
                 account_name=example_rds_account[example_account_privilege_range["value"]].account_name,
                 privilege="ReadWrite",
-                db_names=[example_database[example_account_privilege_range["value"]].name]))
+                db_names=[example_database[example_account_privilege_range["value"]].data_base_name]))
         example_synchronization_instance = alicloud.dts.SynchronizationInstance("example",
             payment_type="PayAsYouGo",
             source_endpoint_engine_name="MySQL",
@@ -1880,19 +1979,18 @@ class SynchronizationJob(pulumi.CustomResource):
             destination_endpoint_user_name=example_rds_account[1].account_name,
             destination_endpoint_password=example_rds_account[1].account_password,
             db_list=pulumi.Output.json_dumps(pulumi.Output.all(
-                exampleDatabaseName=example_database[0].name,
-                exampleDatabaseName1=example_database[1].name
+                exampleDatabaseData_base_name=example_database[0].data_base_name,
+                exampleDatabaseData_base_name1=example_database[1].data_base_name
         ).apply(lambda resolved_outputs: {
-                resolved_outputs['exampleDatabaseName']: {
-                    "name": resolved_outputs['exampleDatabaseName1'],
+                resolved_outputs['exampleDatabaseData_base_name']: {
+                    "name": resolved_outputs['exampleDatabaseData_base_name1'],
                     "all": True,
                 },
             })
         ),
             structure_initialization=True,
             data_initialization=True,
-            data_synchronization=True,
-            status="Synchronizing")
+            data_synchronization=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -1908,11 +2006,15 @@ class SynchronizationJob(pulumi.CustomResource):
 
         ## Import
 
-        DTS Synchronization Job can be imported using the id, e.g.
+        DTS Synchronization Job can be imported using its canonical `DtsJobId`, e.g.
 
         ```sh
-        $ pulumi import alicloud:dts/synchronizationJob:SynchronizationJob example <id>
+        $ pulumi import alicloud:dts/synchronizationJob:SynchronizationJob example <DtsJobId>
         ```
+
+        The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+
+        If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
 
 
         :param str resource_name: The name of the resource.
@@ -1921,20 +2023,26 @@ class SynchronizationJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data_check_configure: The data verification task of the migration or synchronization instance, in the format of a JSON string, such as parameter limits or alarm configurations. For more information, see the DataCheckConfigure parameter description [datacheckconfigure-parameter](https://help.aliyun.com/zh/dts/developer-reference/datacheckconfigure-parameter).
         :param pulumi.Input[_builtins.bool] data_initialization: Whether to perform full data migration or full data initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] data_synchronization: Whether to perform incremental data migration or synchronization. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
+        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+               
+               > **NOTE:** From version 1.173.0, `db_list` can be modified.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: When the ID of the dedicated cluster is input, the task is scheduled to the corresponding cluster.
         :param pulumi.Input[_builtins.bool] delay_notice: The delay notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] delay_phone: The delay phone. The mobile phone number of the contact who delayed the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
         :param pulumi.Input[_builtins.str] delay_rule_time: The delay rule time. When `delay_notice` is set to `true`, this parameter must be passed in. The threshold for triggering the delay alarm. The unit is second and needs to be an integer. The threshold can be set according to business needs. It is recommended to set it above 10 seconds to avoid delay fluctuations caused by network and database load.
         :param pulumi.Input[_builtins.str] dest_primary_vswitch_id: The ID of the primary vSwitch on the destination side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] dest_secondary_vswitch_id: The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+               
+               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         :param pulumi.Input[_builtins.str] destination_endpoint_database_name: The name of the database to which the migration object belongs in the target instance. Note: when the target instance or target database type is PolarDB O engine, AnalyticDB PostgreSQL, PostgreSQL, MongoDB database, this parameter is available and must be passed in.
-        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         :param pulumi.Input[_builtins.str] destination_endpoint_instance_id: The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
-        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         :param pulumi.Input[_builtins.str] destination_endpoint_ip: The IP of source endpoint. When `destination_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_oracle_sid: The SID of Oracle database. Note: when the value of DestinationEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_owner_id: The ID of the Alibaba Cloud account to which the target RDS MySQL instance belongs. can be configured only when the target instance is RDS MySQL. This parameter is used to migrate or synchronize data across Alibaba Cloud accounts. You also need to enter the **destinationendpointrle** parameter.
@@ -1945,28 +2053,27 @@ class SynchronizationJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_endpoint_ssl: The connection method of the destination instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection), `3` (a connection using SCRAM-SHA-256, for a Kafka destination only). `1` is only supported when the destination endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS.
         :param pulumi.Input[_builtins.str] destination_endpoint_user_name: The username of database account. Note: in most cases, you need to pass in the database account of the source library. The permissions required for migrating or synchronizing different databases are different. For specific permission requirements, see [Preparing database accounts for data migration](https://help.aliyun.com/document_detail/175878.htm) and [Preparing database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.htm).
         :param pulumi.Input[_builtins.str] dts_bis_label: The environment label of the DTS instance. The value is: **normal**, **online**.
-               
-               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-               
-               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-               
-               > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         :param pulumi.Input[_builtins.str] dts_instance_id: The ID of synchronization instance, it must be an ID of `dts.SynchronizationInstance`.
         :param pulumi.Input[_builtins.str] dts_job_name: The name of synchronization job.
         :param pulumi.Input[_builtins.bool] error_notice: The error notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] error_phone: The error phone. The mobile phone number of the contact who error the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+               
+               > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         :param pulumi.Input[_builtins.str] job_parameters: DTS modifiable runtime parameters, you can modify the parameters of a running DTS (Data Transmission Service) task by providing a JSON array. This allows for real-time adjustments to the task's behavior.Please note that you can only modify these parameters while the task is active; they are not available during the initial setup. For more information, please refer to the parameter [description of the Runtime parameter](https://help.aliyun.com/zh/dts/developer-reference/parameter-description).
         :param pulumi.Input[_builtins.str] reserve: DTS reserves parameters, the format is a JSON string, you can pass in this parameter to complete the source and target database information (such as the data storage format of the target Kafka database, the instance ID of the cloud enterprise network CEN). For more information, please refer to the parameter [description of the Reserve parameter](https://help.aliyun.com/document_detail/273111.html).
                
                > **NOTE:** The `srcSSL` and `destSSL` keys are managed by the properties `source_endpoint_ssl` and `destination_endpoint_ssl`. If either property is set, it overrides the corresponding key here.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
         :param pulumi.Input[_builtins.str] source_endpoint_database_name: The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         :param pulumi.Input[_builtins.str] source_endpoint_engine_name: The type of source database. The default value is `MySQL`. For the correspondence between supported source libraries and target libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the source instance is `MONGODB`, you also need to pass in some information in the reserved parameter `Reserve`, for the configuration method, see the description of Reserve parameters. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `TiDB`, `REDIS`.
         :param pulumi.Input[_builtins.str] source_endpoint_instance_id: The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
-        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         :param pulumi.Input[_builtins.str] source_endpoint_ip: The IP of source endpoint. When `source_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_oracle_sid: The SID of Oracle database. When the value of SourceEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_owner_id: The ID of Alibaba Cloud account to which the source instance belongs. Note: passing in this parameter means performing data migration or synchronization across Alibaba Cloud accounts, and you also need to pass in the `source_endpoint_role` parameter.
@@ -1980,8 +2087,13 @@ class SynchronizationJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] src_primary_vswitch_id: The ID of the primary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] src_secondary_vswitch_id: The ID of the secondary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+               
+               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         :param pulumi.Input[_builtins.bool] structure_initialization: Whether to perform library table structure migration or initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] synchronization_direction: Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+               
+               > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
         """
         ...
     @overload
@@ -2022,7 +2134,8 @@ class SynchronizationJob(pulumi.CustomResource):
             engine_version="8.0",
             instance_charge_type="PostPaid",
             category="Basic",
-            db_instance_storage_type="cloud_essd")
+            db_instance_storage_type="cloud_essd",
+            db_instance_class="mysql.n2.medium.1")
         example_network = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="172.16.0.0/16")
@@ -2040,7 +2153,7 @@ class SynchronizationJob(pulumi.CustomResource):
                 engine="MySQL",
                 engine_version="8.0",
                 instance_type=example_get_instance_classes.instance_classes[0].instance_class,
-                instance_storage=example_get_instance_classes.instance_classes[0].storage_ranges.min,
+                instance_storage=output(example_get_instance_classes.instance_classes[0].storage_ranges[0].min).apply(lambda x: int(x)),
                 instance_charge_type="Postpaid",
                 instance_name=std.format(input="%s_%d",
                     args=[
@@ -2063,7 +2176,7 @@ class SynchronizationJob(pulumi.CustomResource):
         for example_database_range in [{"value": i} for i in range(0, 2)]:
             example_database.append(alicloud.rds.Database(f"example-{example_database_range['value']}",
                 instance_id=example_instance[example_database_range["value"]].id,
-                name=std.format(input="%s_%d",
+                data_base_name=std.format(input="%s_%d",
                     args=[
                         name,
                         example_database_range["value"] + 1,
@@ -2074,7 +2187,7 @@ class SynchronizationJob(pulumi.CustomResource):
                 instance_id=example_instance[example_account_privilege_range["value"]].id,
                 account_name=example_rds_account[example_account_privilege_range["value"]].account_name,
                 privilege="ReadWrite",
-                db_names=[example_database[example_account_privilege_range["value"]].name]))
+                db_names=[example_database[example_account_privilege_range["value"]].data_base_name]))
         example_synchronization_instance = alicloud.dts.SynchronizationInstance("example",
             payment_type="PayAsYouGo",
             source_endpoint_engine_name="MySQL",
@@ -2099,19 +2212,18 @@ class SynchronizationJob(pulumi.CustomResource):
             destination_endpoint_user_name=example_rds_account[1].account_name,
             destination_endpoint_password=example_rds_account[1].account_password,
             db_list=pulumi.Output.json_dumps(pulumi.Output.all(
-                exampleDatabaseName=example_database[0].name,
-                exampleDatabaseName1=example_database[1].name
+                exampleDatabaseData_base_name=example_database[0].data_base_name,
+                exampleDatabaseData_base_name1=example_database[1].data_base_name
         ).apply(lambda resolved_outputs: {
-                resolved_outputs['exampleDatabaseName']: {
-                    "name": resolved_outputs['exampleDatabaseName1'],
+                resolved_outputs['exampleDatabaseData_base_name']: {
+                    "name": resolved_outputs['exampleDatabaseData_base_name1'],
                     "all": True,
                 },
             })
         ),
             structure_initialization=True,
             data_initialization=True,
-            data_synchronization=True,
-            status="Synchronizing")
+            data_synchronization=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -2127,11 +2239,15 @@ class SynchronizationJob(pulumi.CustomResource):
 
         ## Import
 
-        DTS Synchronization Job can be imported using the id, e.g.
+        DTS Synchronization Job can be imported using its canonical `DtsJobId`, e.g.
 
         ```sh
-        $ pulumi import alicloud:dts/synchronizationJob:SynchronizationJob example <id>
+        $ pulumi import alicloud:dts/synchronizationJob:SynchronizationJob example <DtsJobId>
         ```
+
+        The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+
+        If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
 
 
         :param str resource_name: The name of the resource.
@@ -2181,6 +2297,7 @@ class SynchronizationJob(pulumi.CustomResource):
                  instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  job_parameters: pulumi.Input[Optional[_builtins.str]] = None,
                  reserve: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_database_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_engine_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_endpoint_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2200,6 +2317,7 @@ class SynchronizationJob(pulumi.CustomResource):
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  structure_initialization: pulumi.Input[Optional[_builtins.bool]] = None,
                  synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -2255,6 +2373,7 @@ class SynchronizationJob(pulumi.CustomResource):
             __props__.__dict__["instance_class"] = instance_class
             __props__.__dict__["job_parameters"] = job_parameters
             __props__.__dict__["reserve"] = reserve
+            __props__.__dict__["resource_group_id"] = resource_group_id
             __props__.__dict__["source_endpoint_database_name"] = source_endpoint_database_name
             if source_endpoint_engine_name is None and not opts.urn:
                 raise TypeError("Missing required property 'source_endpoint_engine_name'")
@@ -2280,6 +2399,7 @@ class SynchronizationJob(pulumi.CustomResource):
                 raise TypeError("Missing required property 'structure_initialization'")
             __props__.__dict__["structure_initialization"] = structure_initialization
             __props__.__dict__["synchronization_direction"] = synchronization_direction
+            __props__.__dict__["tags"] = tags
         super(SynchronizationJob, __self__).__init__(
             'alicloud:dts/synchronizationJob:SynchronizationJob',
             resource_name,
@@ -2322,6 +2442,7 @@ class SynchronizationJob(pulumi.CustomResource):
             instance_class: pulumi.Input[Optional[_builtins.str]] = None,
             job_parameters: pulumi.Input[Optional[_builtins.str]] = None,
             reserve: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             source_endpoint_database_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_endpoint_engine_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_endpoint_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2340,7 +2461,8 @@ class SynchronizationJob(pulumi.CustomResource):
             src_secondary_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             structure_initialization: pulumi.Input[Optional[_builtins.bool]] = None,
-            synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None) -> 'SynchronizationJob':
+            synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'SynchronizationJob':
         """
         Get an existing SynchronizationJob resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -2352,20 +2474,26 @@ class SynchronizationJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data_check_configure: The data verification task of the migration or synchronization instance, in the format of a JSON string, such as parameter limits or alarm configurations. For more information, see the DataCheckConfigure parameter description [datacheckconfigure-parameter](https://help.aliyun.com/zh/dts/developer-reference/datacheckconfigure-parameter).
         :param pulumi.Input[_builtins.bool] data_initialization: Whether to perform full data migration or full data initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] data_synchronization: Whether to perform incremental data migration or synchronization. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
+        :param pulumi.Input[_builtins.str] db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+               
+               > **NOTE:** From version 1.173.0, `db_list` can be modified.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: When the ID of the dedicated cluster is input, the task is scheduled to the corresponding cluster.
         :param pulumi.Input[_builtins.bool] delay_notice: The delay notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] delay_phone: The delay phone. The mobile phone number of the contact who delayed the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
         :param pulumi.Input[_builtins.str] delay_rule_time: The delay rule time. When `delay_notice` is set to `true`, this parameter must be passed in. The threshold for triggering the delay alarm. The unit is second and needs to be an integer. The threshold can be set according to business needs. It is recommended to set it above 10 seconds to avoid delay fluctuations caused by network and database load.
         :param pulumi.Input[_builtins.str] dest_primary_vswitch_id: The ID of the primary vSwitch on the destination side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] dest_secondary_vswitch_id: The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+               
+               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         :param pulumi.Input[_builtins.str] destination_endpoint_database_name: The name of the database to which the migration object belongs in the target instance. Note: when the target instance or target database type is PolarDB O engine, AnalyticDB PostgreSQL, PostgreSQL, MongoDB database, this parameter is available and must be passed in.
-        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_engine_name: The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         :param pulumi.Input[_builtins.str] destination_endpoint_instance_id: The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
-        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        :param pulumi.Input[_builtins.str] destination_endpoint_instance_type: The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         :param pulumi.Input[_builtins.str] destination_endpoint_ip: The IP of source endpoint. When `destination_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_oracle_sid: The SID of Oracle database. Note: when the value of DestinationEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] destination_endpoint_owner_id: The ID of the Alibaba Cloud account to which the target RDS MySQL instance belongs. can be configured only when the target instance is RDS MySQL. This parameter is used to migrate or synchronize data across Alibaba Cloud accounts. You also need to enter the **destinationendpointrle** parameter.
@@ -2376,28 +2504,27 @@ class SynchronizationJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_endpoint_ssl: The connection method of the destination instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection), `3` (a connection using SCRAM-SHA-256, for a Kafka destination only). `1` is only supported when the destination endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS.
         :param pulumi.Input[_builtins.str] destination_endpoint_user_name: The username of database account. Note: in most cases, you need to pass in the database account of the source library. The permissions required for migrating or synchronizing different databases are different. For specific permission requirements, see [Preparing database accounts for data migration](https://help.aliyun.com/document_detail/175878.htm) and [Preparing database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.htm).
         :param pulumi.Input[_builtins.str] dts_bis_label: The environment label of the DTS instance. The value is: **normal**, **online**.
-               
-               > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-               
-               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-               
-               > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         :param pulumi.Input[_builtins.str] dts_instance_id: The ID of synchronization instance, it must be an ID of `dts.SynchronizationInstance`.
         :param pulumi.Input[_builtins.str] dts_job_name: The name of synchronization job.
         :param pulumi.Input[_builtins.bool] error_notice: The error notice. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] error_phone: The error phone. The mobile phone number of the contact who error the alarm. Multiple mobile phone numbers separated by English commas `,`. This parameter currently only supports China stations, and only supports mainland mobile phone numbers, and up to 10 mobile phone numbers can be passed in.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        :param pulumi.Input[_builtins.str] instance_class: The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+               
+               > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         :param pulumi.Input[_builtins.str] job_parameters: DTS modifiable runtime parameters, you can modify the parameters of a running DTS (Data Transmission Service) task by providing a JSON array. This allows for real-time adjustments to the task's behavior.Please note that you can only modify these parameters while the task is active; they are not available during the initial setup. For more information, please refer to the parameter [description of the Runtime parameter](https://help.aliyun.com/zh/dts/developer-reference/parameter-description).
         :param pulumi.Input[_builtins.str] reserve: DTS reserves parameters, the format is a JSON string, you can pass in this parameter to complete the source and target database information (such as the data storage format of the target Kafka database, the instance ID of the cloud enterprise network CEN). For more information, please refer to the parameter [description of the Reserve parameter](https://help.aliyun.com/document_detail/273111.html).
                
                > **NOTE:** The `srcSSL` and `destSSL` keys are managed by the properties `source_endpoint_ssl` and `destination_endpoint_ssl`. If either property is set, it overrides the corresponding key here.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
         :param pulumi.Input[_builtins.str] source_endpoint_database_name: The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         :param pulumi.Input[_builtins.str] source_endpoint_engine_name: The type of source database. The default value is `MySQL`. For the correspondence between supported source libraries and target libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the source instance is `MONGODB`, you also need to pass in some information in the reserved parameter `Reserve`, for the configuration method, see the description of Reserve parameters. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `TiDB`, `REDIS`.
         :param pulumi.Input[_builtins.str] source_endpoint_instance_id: The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
                - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
                - `DG`, then this parameter needs to be passed into the ID of database gateway.
-               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
-        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+               - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+               
+               > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        :param pulumi.Input[_builtins.str] source_endpoint_instance_type: The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         :param pulumi.Input[_builtins.str] source_endpoint_ip: The IP of source endpoint. When `source_endpoint_instance_type` is `OTHER`, `EXPRESS`, `DG`, `CEN`, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_oracle_sid: The SID of Oracle database. When the value of SourceEndpointEngineName is Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         :param pulumi.Input[_builtins.str] source_endpoint_owner_id: The ID of Alibaba Cloud account to which the source instance belongs. Note: passing in this parameter means performing data migration or synchronization across Alibaba Cloud accounts, and you also need to pass in the `source_endpoint_role` parameter.
@@ -2411,8 +2538,13 @@ class SynchronizationJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] src_primary_vswitch_id: The ID of the primary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] src_secondary_vswitch_id: The ID of the secondary vSwitch on the source side of a VPC NAT connection.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+               
+               > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         :param pulumi.Input[_builtins.bool] structure_initialization: Whether to perform library table structure migration or initialization. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] synchronization_direction: Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+               
+               > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2450,6 +2582,7 @@ class SynchronizationJob(pulumi.CustomResource):
         __props__.__dict__["instance_class"] = instance_class
         __props__.__dict__["job_parameters"] = job_parameters
         __props__.__dict__["reserve"] = reserve
+        __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["source_endpoint_database_name"] = source_endpoint_database_name
         __props__.__dict__["source_endpoint_engine_name"] = source_endpoint_engine_name
         __props__.__dict__["source_endpoint_instance_id"] = source_endpoint_instance_id
@@ -2469,6 +2602,7 @@ class SynchronizationJob(pulumi.CustomResource):
         __props__.__dict__["status"] = status
         __props__.__dict__["structure_initialization"] = structure_initialization
         __props__.__dict__["synchronization_direction"] = synchronization_direction
+        __props__.__dict__["tags"] = tags
         return SynchronizationJob(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -2506,6 +2640,7 @@ class SynchronizationJob(pulumi.CustomResource):
             instance_class: pulumi.Input[Optional[_builtins.str]] = None,
             job_parameters: pulumi.Input[Optional[_builtins.str]] = None,
             reserve: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             source_endpoint_database_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_endpoint_engine_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_endpoint_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2524,7 +2659,8 @@ class SynchronizationJob(pulumi.CustomResource):
             src_secondary_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             structure_initialization: pulumi.Input[Optional[_builtins.bool]] = None,
-            synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            synchronization_direction: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["checkpoint"] = checkpoint
         __props__["dataCheckConfigure"] = data_check_configure
@@ -2558,6 +2694,7 @@ class SynchronizationJob(pulumi.CustomResource):
         __props__["instanceClass"] = instance_class
         __props__["jobParameters"] = job_parameters
         __props__["reserve"] = reserve
+        __props__["resourceGroupId"] = resource_group_id
         __props__["sourceEndpointDatabaseName"] = source_endpoint_database_name
         __props__["sourceEndpointEngineName"] = source_endpoint_engine_name
         __props__["sourceEndpointInstanceId"] = source_endpoint_instance_id
@@ -2577,6 +2714,7 @@ class SynchronizationJob(pulumi.CustomResource):
         __props__["status"] = status
         __props__["structureInitialization"] = structure_initialization
         __props__["synchronizationDirection"] = synchronization_direction
+        __props__["tags"] = tags
         return pulumi.runtime.exists_resource(None, 'alicloud:dts/synchronizationJob:SynchronizationJob', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -2615,7 +2753,9 @@ class SynchronizationJob(pulumi.CustomResource):
     @pulumi.getter(name="dbList")
     def db_list(self) -> pulumi.Output[_builtins.str]:
         """
-        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `db_list` can be modified.
+        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+
+        > **NOTE:** From version 1.173.0, `db_list` can be modified.
         """
         return pulumi.get(self, "db_list")
 
@@ -2664,6 +2804,8 @@ class SynchronizationJob(pulumi.CustomResource):
     def dest_secondary_vswitch_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+
+        > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         """
         return pulumi.get(self, "dest_secondary_vswitch_id")
 
@@ -2679,7 +2821,7 @@ class SynchronizationJob(pulumi.CustomResource):
     @pulumi.getter(name="destinationEndpointEngineName")
     def destination_endpoint_engine_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         """
         return pulumi.get(self, "destination_endpoint_engine_name")
 
@@ -2690,7 +2832,9 @@ class SynchronizationJob(pulumi.CustomResource):
         The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destination_endpoint_instance_type`. For example, the value of `destination_endpoint_instance_type` is:
         - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+
+        > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         """
         return pulumi.get(self, "destination_endpoint_instance_id")
 
@@ -2698,7 +2842,7 @@ class SynchronizationJob(pulumi.CustomResource):
     @pulumi.getter(name="destinationEndpointInstanceType")
     def destination_endpoint_instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
         """
         return pulumi.get(self, "destination_endpoint_instance_type")
 
@@ -2779,12 +2923,6 @@ class SynchronizationJob(pulumi.CustomResource):
     def dts_bis_label(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The environment label of the DTS instance. The value is: **normal**, **online**.
-
-        > **NOTE:** `src_primary_vswitch_id`, `src_secondary_vswitch_id`, `dest_primary_vswitch_id` and `dest_secondary_vswitch_id` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-
-        > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-
-        > **NOTE:** If you want to upgrade the synchronization job specifications by the property `instance_class`, you must also modify the property `instance_class` of it's instance to keep them consistent.
         """
         return pulumi.get(self, "dts_bis_label")
 
@@ -2824,7 +2962,9 @@ class SynchronizationJob(pulumi.CustomResource):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+
+        > **NOTE:** `instance_class` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         """
         return pulumi.get(self, "instance_class")
 
@@ -2845,6 +2985,14 @@ class SynchronizationJob(pulumi.CustomResource):
         > **NOTE:** The `srcSSL` and `destSSL` keys are managed by the properties `source_endpoint_ssl` and `destination_endpoint_ssl`. If either property is set, it overrides the corresponding key here.
         """
         return pulumi.get(self, "reserve")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+        """
+        return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter(name="sourceEndpointDatabaseName")
@@ -2869,7 +3017,9 @@ class SynchronizationJob(pulumi.CustomResource):
         The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `source_endpoint_instance_type`. For example, the value of `source_endpoint_instance_type` is:
         - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+        - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+
+        > **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -2877,7 +3027,7 @@ class SynchronizationJob(pulumi.CustomResource):
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -2982,6 +3132,8 @@ class SynchronizationJob(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+
+        > **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         """
         return pulumi.get(self, "status")
 
@@ -3000,4 +3152,14 @@ class SynchronizationJob(pulumi.CustomResource):
         Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
         """
         return pulumi.get(self, "synchronization_direction")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
+        """
+        A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dts_instance_id`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+
+        > **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `dts.Instance`, or with more than one `dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+        """
+        return pulumi.get(self, "tags")
 

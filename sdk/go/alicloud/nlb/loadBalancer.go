@@ -162,7 +162,7 @@ import (
 //				}
 //				vsw = append(vsw, __res)
 //			}
-//			_default, err := vpc.NewIpv6Gateway(ctx, "default", &vpc.Ipv6GatewayArgs{
+//			_, err = vpc.NewIpv6Gateway(ctx, "default", &vpc.Ipv6GatewayArgs{
 //				Ipv6GatewayName: pulumi.String(name),
 //				VpcId:           vpc2.ID(),
 //			})
@@ -191,9 +191,7 @@ import (
 //						ZoneId:    pulumi.Any(zone[1]),
 //					},
 //				},
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				_default,
-//			}))
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -215,10 +213,12 @@ import (
 type LoadBalancer struct {
 	pulumi.CustomResourceState
 
-	// The protocol version. Valid values:
+	// The protocol version. Default value: `Ipv4`. Valid values:
 	//
-	// - **ipv4:** IPv4. This is the default value.
-	// - **DualStack:** dual stack.
+	// - `Ipv4`: IPv4.
+	// - `DualStack`: dual stack.
+	//
+	// > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
 	// The type of IPv4 address used by the NLB instance. Valid values:
 	// - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
@@ -232,7 +232,7 @@ type LoadBalancer struct {
 	//
 	// - *0** means no speed limit.
 	Cps pulumi.IntPtrOutput `pulumi:"cps"`
-	// Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+	// (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable cross-zone load balancing for the NLB instance. Valid values:
 	CrossZoneEnabled pulumi.BoolOutput `pulumi:"crossZoneEnabled"`
@@ -242,18 +242,18 @@ type LoadBalancer struct {
 	DeletionProtectionEnabled pulumi.BoolOutput `pulumi:"deletionProtectionEnabled"`
 	// The reason why the deletion protection feature is enabled or disabled. The `deletionProtectionReason` takes effect only when `deletionProtectionEnabled` is set to `true`.
 	DeletionProtectionReason pulumi.StringOutput `pulumi:"deletionProtectionReason"`
-	// The domain name of the NLB instance.
+	// (String) The domain name of the NLB instance.
 	DnsName pulumi.StringOutput `pulumi:"dnsName"`
 	// The type of IPv6 address used by the NLB instance. Valid values:
 	// - `Internet`: a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
 	// - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
 	Ipv6AddressType pulumi.StringOutput `pulumi:"ipv6AddressType"`
-	// The business status of the NLB instance.
+	// (String) The business status of the NLB instance.
 	LoadBalancerBusinessStatus pulumi.StringOutput `pulumi:"loadBalancerBusinessStatus"`
 	// The name of the NLB instance.
 	// The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	LoadBalancerName pulumi.StringPtrOutput `pulumi:"loadBalancerName"`
-	// The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+	// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
 	LoadBalancerType pulumi.StringOutput `pulumi:"loadBalancerType"`
 	// Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modificationProtectionConfig` below.
 	ModificationProtectionConfig LoadBalancerModificationProtectionConfigOutput `pulumi:"modificationProtectionConfig"`
@@ -263,16 +263,16 @@ type LoadBalancer struct {
 	// - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modificationProtectionReason`. If the `modificationProtectionReason` is set, the value is cleared.
 	// - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modificationProtectionReason`.
 	ModificationProtectionStatus pulumi.StringOutput `pulumi:"modificationProtectionStatus"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The ID of the region where the NLB instance is deployed.
+	// (String) The ID of the region where the NLB instance is deployed.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The security group to which the network-based SLB instance belongs.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
-	// Zone Status
+	// (String) Zone Status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// List of labels.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -321,10 +321,12 @@ func GetLoadBalancer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering LoadBalancer resources.
 type loadBalancerState struct {
-	// The protocol version. Valid values:
+	// The protocol version. Default value: `Ipv4`. Valid values:
 	//
-	// - **ipv4:** IPv4. This is the default value.
-	// - **DualStack:** dual stack.
+	// - `Ipv4`: IPv4.
+	// - `DualStack`: dual stack.
+	//
+	// > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// The type of IPv4 address used by the NLB instance. Valid values:
 	// - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
@@ -338,7 +340,7 @@ type loadBalancerState struct {
 	//
 	// - *0** means no speed limit.
 	Cps *int `pulumi:"cps"`
-	// Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+	// (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable cross-zone load balancing for the NLB instance. Valid values:
 	CrossZoneEnabled *bool `pulumi:"crossZoneEnabled"`
@@ -348,18 +350,18 @@ type loadBalancerState struct {
 	DeletionProtectionEnabled *bool `pulumi:"deletionProtectionEnabled"`
 	// The reason why the deletion protection feature is enabled or disabled. The `deletionProtectionReason` takes effect only when `deletionProtectionEnabled` is set to `true`.
 	DeletionProtectionReason *string `pulumi:"deletionProtectionReason"`
-	// The domain name of the NLB instance.
+	// (String) The domain name of the NLB instance.
 	DnsName *string `pulumi:"dnsName"`
 	// The type of IPv6 address used by the NLB instance. Valid values:
 	// - `Internet`: a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
 	// - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
 	Ipv6AddressType *string `pulumi:"ipv6AddressType"`
-	// The business status of the NLB instance.
+	// (String) The business status of the NLB instance.
 	LoadBalancerBusinessStatus *string `pulumi:"loadBalancerBusinessStatus"`
 	// The name of the NLB instance.
 	// The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
-	// The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+	// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
 	LoadBalancerType *string `pulumi:"loadBalancerType"`
 	// Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modificationProtectionConfig` below.
 	ModificationProtectionConfig *LoadBalancerModificationProtectionConfig `pulumi:"modificationProtectionConfig"`
@@ -369,16 +371,16 @@ type loadBalancerState struct {
 	// - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modificationProtectionReason`. If the `modificationProtectionReason` is set, the value is cleared.
 	// - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modificationProtectionReason`.
 	ModificationProtectionStatus *string `pulumi:"modificationProtectionStatus"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The ID of the region where the NLB instance is deployed.
+	// (String) The ID of the region where the NLB instance is deployed.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The security group to which the network-based SLB instance belongs.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// Zone Status
+	// (String) Zone Status
 	Status *string `pulumi:"status"`
 	// List of labels.
 	Tags map[string]string `pulumi:"tags"`
@@ -389,10 +391,12 @@ type loadBalancerState struct {
 }
 
 type LoadBalancerState struct {
-	// The protocol version. Valid values:
+	// The protocol version. Default value: `Ipv4`. Valid values:
 	//
-	// - **ipv4:** IPv4. This is the default value.
-	// - **DualStack:** dual stack.
+	// - `Ipv4`: IPv4.
+	// - `DualStack`: dual stack.
+	//
+	// > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
 	AddressIpVersion pulumi.StringPtrInput
 	// The type of IPv4 address used by the NLB instance. Valid values:
 	// - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
@@ -406,7 +410,7 @@ type LoadBalancerState struct {
 	//
 	// - *0** means no speed limit.
 	Cps pulumi.IntPtrInput
-	// Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+	// (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable cross-zone load balancing for the NLB instance. Valid values:
 	CrossZoneEnabled pulumi.BoolPtrInput
@@ -416,18 +420,18 @@ type LoadBalancerState struct {
 	DeletionProtectionEnabled pulumi.BoolPtrInput
 	// The reason why the deletion protection feature is enabled or disabled. The `deletionProtectionReason` takes effect only when `deletionProtectionEnabled` is set to `true`.
 	DeletionProtectionReason pulumi.StringPtrInput
-	// The domain name of the NLB instance.
+	// (String) The domain name of the NLB instance.
 	DnsName pulumi.StringPtrInput
 	// The type of IPv6 address used by the NLB instance. Valid values:
 	// - `Internet`: a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
 	// - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
 	Ipv6AddressType pulumi.StringPtrInput
-	// The business status of the NLB instance.
+	// (String) The business status of the NLB instance.
 	LoadBalancerBusinessStatus pulumi.StringPtrInput
 	// The name of the NLB instance.
 	// The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	LoadBalancerName pulumi.StringPtrInput
-	// The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+	// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
 	LoadBalancerType pulumi.StringPtrInput
 	// Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modificationProtectionConfig` below.
 	ModificationProtectionConfig LoadBalancerModificationProtectionConfigPtrInput
@@ -437,16 +441,16 @@ type LoadBalancerState struct {
 	// - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modificationProtectionReason`. If the `modificationProtectionReason` is set, the value is cleared.
 	// - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modificationProtectionReason`.
 	ModificationProtectionStatus pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The ID of the region where the NLB instance is deployed.
+	// (String) The ID of the region where the NLB instance is deployed.
 	RegionId pulumi.StringPtrInput
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId pulumi.StringPtrInput
 	// The security group to which the network-based SLB instance belongs.
 	SecurityGroupIds pulumi.StringArrayInput
-	// Zone Status
+	// (String) Zone Status
 	Status pulumi.StringPtrInput
 	// List of labels.
 	Tags pulumi.StringMapInput
@@ -467,10 +471,12 @@ func LoadBalancerExists(ctx *pulumi.Context,
 }
 
 type loadBalancerArgs struct {
-	// The protocol version. Valid values:
+	// The protocol version. Default value: `Ipv4`. Valid values:
 	//
-	// - **ipv4:** IPv4. This is the default value.
-	// - **DualStack:** dual stack.
+	// - `Ipv4`: IPv4.
+	// - `DualStack`: dual stack.
+	//
+	// > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// The type of IPv4 address used by the NLB instance. Valid values:
 	// - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
@@ -499,7 +505,7 @@ type loadBalancerArgs struct {
 	// The name of the NLB instance.
 	// The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
-	// The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+	// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
 	LoadBalancerType *string `pulumi:"loadBalancerType"`
 	// Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modificationProtectionConfig` below.
 	ModificationProtectionConfig *LoadBalancerModificationProtectionConfig `pulumi:"modificationProtectionConfig"`
@@ -509,7 +515,7 @@ type loadBalancerArgs struct {
 	// - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modificationProtectionReason`. If the `modificationProtectionReason` is set, the value is cleared.
 	// - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modificationProtectionReason`.
 	ModificationProtectionStatus *string `pulumi:"modificationProtectionStatus"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
@@ -526,10 +532,12 @@ type loadBalancerArgs struct {
 
 // The set of arguments for constructing a LoadBalancer resource.
 type LoadBalancerArgs struct {
-	// The protocol version. Valid values:
+	// The protocol version. Default value: `Ipv4`. Valid values:
 	//
-	// - **ipv4:** IPv4. This is the default value.
-	// - **DualStack:** dual stack.
+	// - `Ipv4`: IPv4.
+	// - `DualStack`: dual stack.
+	//
+	// > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
 	AddressIpVersion pulumi.StringPtrInput
 	// The type of IPv4 address used by the NLB instance. Valid values:
 	// - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
@@ -558,7 +566,7 @@ type LoadBalancerArgs struct {
 	// The name of the NLB instance.
 	// The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	LoadBalancerName pulumi.StringPtrInput
-	// The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+	// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
 	LoadBalancerType pulumi.StringPtrInput
 	// Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modificationProtectionConfig` below.
 	ModificationProtectionConfig LoadBalancerModificationProtectionConfigPtrInput
@@ -568,7 +576,7 @@ type LoadBalancerArgs struct {
 	// - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modificationProtectionReason`. If the `modificationProtectionReason` is set, the value is cleared.
 	// - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modificationProtectionReason`.
 	ModificationProtectionStatus pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
@@ -670,10 +678,12 @@ func (o LoadBalancerOutput) ToLoadBalancerOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The protocol version. Valid values:
+// The protocol version. Default value: `Ipv4`. Valid values:
 //
-// - **ipv4:** IPv4. This is the default value.
-// - **DualStack:** dual stack.
+// - `Ipv4`: IPv4.
+// - `DualStack`: dual stack.
+//
+// > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
 func (o LoadBalancerOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
@@ -699,7 +709,7 @@ func (o LoadBalancerOutput) Cps() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.IntPtrOutput { return v.Cps }).(pulumi.IntPtrOutput)
 }
 
-// Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+// (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
 func (o LoadBalancerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -724,7 +734,7 @@ func (o LoadBalancerOutput) DeletionProtectionReason() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.DeletionProtectionReason }).(pulumi.StringOutput)
 }
 
-// The domain name of the NLB instance.
+// (String) The domain name of the NLB instance.
 func (o LoadBalancerOutput) DnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.DnsName }).(pulumi.StringOutput)
 }
@@ -736,7 +746,7 @@ func (o LoadBalancerOutput) Ipv6AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Ipv6AddressType }).(pulumi.StringOutput)
 }
 
-// The business status of the NLB instance.
+// (String) The business status of the NLB instance.
 func (o LoadBalancerOutput) LoadBalancerBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.LoadBalancerBusinessStatus }).(pulumi.StringOutput)
 }
@@ -747,7 +757,7 @@ func (o LoadBalancerOutput) LoadBalancerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.LoadBalancerName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
 func (o LoadBalancerOutput) LoadBalancerType() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.LoadBalancerType }).(pulumi.StringOutput)
 }
@@ -771,12 +781,12 @@ func (o LoadBalancerOutput) ModificationProtectionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.ModificationProtectionStatus }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource
+// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 func (o LoadBalancerOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of the region where the NLB instance is deployed.
+// (String) The ID of the region where the NLB instance is deployed.
 func (o LoadBalancerOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -792,7 +802,7 @@ func (o LoadBalancerOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// Zone Status
+// (String) Zone Status
 func (o LoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

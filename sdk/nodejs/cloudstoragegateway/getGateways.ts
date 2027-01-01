@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cloud Storage Gateway Gateways of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.132.0+.
+ * > **NOTE:** Available since v1.132.0.
  *
  * ## Example Usage
  *
@@ -59,7 +59,7 @@ export interface GetGatewaysArgs {
     pageNumber?: number;
     pageSize?: number;
     /**
-     * gateway status.
+     * gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
      */
     status?: string;
     /**
@@ -72,6 +72,9 @@ export interface GetGatewaysArgs {
  * A collection of values returned by getGateways.
  */
 export interface GetGatewaysResult {
+    /**
+     * A list of Cloud Storage Gateway Gateways.
+     */
     readonly gateways: outputs.cloudstoragegateway.GetGatewaysGateway[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -79,18 +82,27 @@ export interface GetGatewaysResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Gateway names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
+    /**
+     * (String) gateway status.
+     */
     readonly status?: string;
+    /**
+     * (String) storage bundle id.
+     */
     readonly storageBundleId: string;
     readonly totalCount: number;
 }
 /**
  * This data source provides the Cloud Storage Gateway Gateways of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.132.0+.
+ * > **NOTE:** Available since v1.132.0.
  *
  * ## Example Usage
  *
@@ -140,7 +152,7 @@ export interface GetGatewaysOutputArgs {
     pageNumber?: pulumi.Input<number | undefined>;
     pageSize?: pulumi.Input<number | undefined>;
     /**
-     * gateway status.
+     * gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

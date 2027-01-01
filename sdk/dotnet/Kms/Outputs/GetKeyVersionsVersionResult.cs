@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Kms.Outputs
     public sealed class GetKeyVersionsVersionResult
     {
         /// <summary>
-        /// Date and time when the key version was created (UTC time).
+        /// (String) Date and time when the key version was created (UTC time).
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// ID of the KMS KeyVersion resource.
+        /// (String) ID of the KMS KeyVersion resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Kms.Outputs
         /// </summary>
         public readonly string KeyId;
         /// <summary>
-        /// ID of the key version.
+        /// (String) ID of the key version.
         /// </summary>
         public readonly string KeyVersionId;
 

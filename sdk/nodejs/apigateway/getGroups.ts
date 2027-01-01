@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the api groups of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.19.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -54,7 +56,7 @@ export interface GetGroupsArgs {
  */
 export interface GetGroupsResult {
     /**
-     * A list of api groups. Each element contains the following attributes:
+     * A list of api groups.
      */
     readonly groups: outputs.apigateway.GetGroupsGroup[];
     /**
@@ -62,18 +64,20 @@ export interface GetGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of api group IDs.
+     * (List) A list of api group IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of api group names.
+     * (List) A list of api group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
  * This data source provides the api groups of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.19.0+.
  *
  * ## Example Usage
  *

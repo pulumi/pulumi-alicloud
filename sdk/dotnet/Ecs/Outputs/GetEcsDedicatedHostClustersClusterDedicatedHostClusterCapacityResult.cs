@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult
     {
         /// <summary>
-        /// The available memory size. Unit: `GiB`.
+        /// (Int) The available memory size. Unit: `GiB`.
         /// </summary>
         public readonly int AvailableMemory;
         /// <summary>
-        /// The number of available vCPUs.
+        /// (Int) The number of available vCPUs.
         /// </summary>
         public readonly int AvailableVcpus;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityResult> LocalStorageCapacities;
         /// <summary>
-        /// The total memory size. Unit: `GiB`.
+        /// (Int) The total memory size. Unit: `GiB`.
         /// </summary>
         public readonly int TotalMemory;
         /// <summary>
-        /// The total number of vCPUs.
+        /// (Int) The total number of vCPUs.
         /// </summary>
         public readonly int TotalVcpus;
 

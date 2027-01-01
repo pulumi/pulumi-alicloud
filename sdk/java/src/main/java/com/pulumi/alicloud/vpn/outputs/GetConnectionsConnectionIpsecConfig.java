@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConnectionsConnectionIpsecConfig {
     /**
-     * @return IPsec Auth algorithm.
+     * @return (String) IPsec Auth algorithm.
      * 
      */
     private @Nullable String ipsecAuthAlg;
     /**
-     * @return IPsec Encript algorithm.
+     * @return (String) IPsec Encript algorithm.
      * 
      */
     private @Nullable String ipsecEncAlg;
     /**
-     * @return IPsec lifetime.
+     * @return (Int) IPsec lifetime.
      * 
      */
     private @Nullable Integer ipsecLifetime;
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     private @Nullable String ipsecPfs;
 
     private GetConnectionsConnectionIpsecConfig() {}
     /**
-     * @return IPsec Auth algorithm.
+     * @return (String) IPsec Auth algorithm.
      * 
      */
     public Optional<String> ipsecAuthAlg() {
         return Optional.ofNullable(this.ipsecAuthAlg);
     }
     /**
-     * @return IPsec Encript algorithm.
+     * @return (String) IPsec Encript algorithm.
      * 
      */
     public Optional<String> ipsecEncAlg() {
         return Optional.ofNullable(this.ipsecEncAlg);
     }
     /**
-     * @return IPsec lifetime.
+     * @return (Int) IPsec lifetime.
      * 
      */
     public Optional<Integer> ipsecLifetime() {
         return Optional.ofNullable(this.ipsecLifetime);
     }
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     public Optional<String> ipsecPfs() {

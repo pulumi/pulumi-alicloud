@@ -15,158 +15,158 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainRedirect {
     /**
-     * @return The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+     * @return (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
      * 
      */
     private List<String> backends;
     /**
-     * @return Connection timeout, Unit: seconds, value range: 5~120.
+     * @return (Int) Connection timeout, Unit: seconds, value range: 5~120.
      * 
      */
     private Integer connectTimeout;
     /**
-     * @return Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private Boolean focusHttpBackend;
     /**
-     * @return Open long connection, default true.
+     * @return (Bool) Open long connection, default true.
      * 
      */
     private Boolean keepalive;
     /**
-     * @return Number of long connections, default: `60`. range :60-1000.
+     * @return (Int) Number of long connections, default: `60`. range :60-1000.
      * 
      */
     private Integer keepaliveRequests;
     /**
-     * @return Long connection over time, default: `15`. Range: 1-60.
+     * @return (Int) Long connection over time, default: `15`. Range: 1-60.
      * 
      */
     private Integer keepaliveTimeout;
     /**
-     * @return The load balancing algorithm used when returning to the source.
+     * @return (String) The load balancing algorithm used when returning to the source.
      * 
      */
     private String loadbalance;
     /**
-     * @return Read timeout duration. Unit: seconds, Value range: 5~1800.
+     * @return (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
      * 
      */
     private Integer readTimeout;
     /**
-     * @return The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{&#34; k &#34;:&#34;_key_&#34;,&#34; v &#34;:&#34;_value_&#34;}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+     * @return The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{&#34; k &#34;:&#34;_key_&#34;,&#34; v &#34;:&#34;_value_&#34;}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
      * 
      */
     private List<GetDomainsDomainRedirectRequestHeader> requestHeaders;
     /**
-     * @return Back to Source Retry. default `true`, retry 3 times by default.
+     * @return (Bool) Back to Source Retry. default `true`, retry 3 times by default.
      * 
      */
     private Boolean retry;
     /**
-     * @return Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private Boolean sniEnabled;
     /**
-     * @return Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).&gt; This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
+     * @return (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
      * 
      */
     private String sniHost;
     /**
-     * @return Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+     * @return (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
      * 
      */
     private Integer writeTimeout;
 
     private GetDomainsDomainRedirect() {}
     /**
-     * @return The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+     * @return (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
      * 
      */
     public List<String> backends() {
         return this.backends;
     }
     /**
-     * @return Connection timeout, Unit: seconds, value range: 5~120.
+     * @return (Int) Connection timeout, Unit: seconds, value range: 5~120.
      * 
      */
     public Integer connectTimeout() {
         return this.connectTimeout;
     }
     /**
-     * @return Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public Boolean focusHttpBackend() {
         return this.focusHttpBackend;
     }
     /**
-     * @return Open long connection, default true.
+     * @return (Bool) Open long connection, default true.
      * 
      */
     public Boolean keepalive() {
         return this.keepalive;
     }
     /**
-     * @return Number of long connections, default: `60`. range :60-1000.
+     * @return (Int) Number of long connections, default: `60`. range :60-1000.
      * 
      */
     public Integer keepaliveRequests() {
         return this.keepaliveRequests;
     }
     /**
-     * @return Long connection over time, default: `15`. Range: 1-60.
+     * @return (Int) Long connection over time, default: `15`. Range: 1-60.
      * 
      */
     public Integer keepaliveTimeout() {
         return this.keepaliveTimeout;
     }
     /**
-     * @return The load balancing algorithm used when returning to the source.
+     * @return (String) The load balancing algorithm used when returning to the source.
      * 
      */
     public String loadbalance() {
         return this.loadbalance;
     }
     /**
-     * @return Read timeout duration. Unit: seconds, Value range: 5~1800.
+     * @return (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
      * 
      */
     public Integer readTimeout() {
         return this.readTimeout;
     }
     /**
-     * @return The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{&#34; k &#34;:&#34;_key_&#34;,&#34; v &#34;:&#34;_value_&#34;}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+     * @return The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{&#34; k &#34;:&#34;_key_&#34;,&#34; v &#34;:&#34;_value_&#34;}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
      * 
      */
     public List<GetDomainsDomainRedirectRequestHeader> requestHeaders() {
         return this.requestHeaders;
     }
     /**
-     * @return Back to Source Retry. default `true`, retry 3 times by default.
+     * @return (Bool) Back to Source Retry. default `true`, retry 3 times by default.
      * 
      */
     public Boolean retry() {
         return this.retry;
     }
     /**
-     * @return Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public Boolean sniEnabled() {
         return this.sniEnabled;
     }
     /**
-     * @return Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).&gt; This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
+     * @return (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
      * 
      */
     public String sniHost() {
         return this.sniHost;
     }
     /**
-     * @return Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+     * @return (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
      * 
      */
     public Integer writeTimeout() {

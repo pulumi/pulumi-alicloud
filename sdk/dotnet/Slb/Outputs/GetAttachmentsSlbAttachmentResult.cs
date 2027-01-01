@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetAttachmentsSlbAttachmentResult
     {
         /// <summary>
-        /// ID of the attached ECS instance.
+        /// (String) ID of the attached ECS instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Weight associated to the ECS instance.
+        /// (Int) Weight associated to the ECS instance.
         /// </summary>
         public readonly int Weight;
 

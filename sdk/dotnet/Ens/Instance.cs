@@ -98,14 +98,14 @@ namespace Pulumi.AliCloud.Ens
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The number of instances created, with a minimum of 1 and a maximum of 100
+        /// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         /// </summary>
         [Output("amount")]
         public Output<int?> Amount { get; private set; } = null!;
 
         /// <summary>
         /// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-        /// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+        /// - If the second (`Ss`) value is not '00', it is automatically taken as the start of the current minute (`Mm`).
         /// - The minimum release time is one hour after the current time.
         /// </summary>
         [Output("autoReleaseTime")]
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> HostName { get; private set; } = null!;
 
         /// <summary>
-        /// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        /// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         /// </summary>
         [Output("imageId")]
         public Output<string?> ImageId { get; private set; } = null!;
@@ -218,10 +218,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<int> InternetMaxBandwidthOut { get; private set; } = null!;
 
         /// <summary>
-        /// The IP type. Value:
-        /// - ipv4 (default):IPv4
-        /// - ipv6:IPv6
-        /// - ipv4Andipv6:IPv4 and IPv6
+        /// The IP type. Supported values:
         /// </summary>
         [Output("ipType")]
         public Output<string?> IpType { get; private set; } = null!;
@@ -259,9 +256,9 @@ namespace Pulumi.AliCloud.Ens
         public Output<bool?> PasswordInherit { get; private set; } = null!;
 
         /// <summary>
-        /// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-        /// - Subscription: prepaid, annual and monthly
-        /// - PayAsYouGo: Pay by volume
+        /// Instance payment method. Since v1.230.0, you can modify `PaymentType`. Optional values:
+        /// - `Subscription`: prepaid, annual and monthly
+        /// - `PayAsYouGo`: Pay by volume
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -313,9 +310,9 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> SchedulingPriceStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// Scheduling policy. Optional values:
-        /// - Concentrate for node-level scheduling
-        /// - For regional scheduling, Concentrate, Disperse
+        /// Scheduling policy. Supported values:
+        /// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+        /// - `Disperse`: Disperse scheduling; supported for regional scheduling.
         /// </summary>
         [Output("schedulingStrategy")]
         public Output<string?> SchedulingStrategy { get; private set; } = null!;
@@ -327,7 +324,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> SecurityId { get; private set; } = null!;
 
         /// <summary>
-        /// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        /// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
         /// - NoSpot: normal pay-as-you-go instance (default)
         /// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
         /// </summary>
@@ -335,13 +332,16 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> SpotStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the instance
+        /// The status of the instance. Supported values:
+        /// - `Running`: Running.
+        /// - `Stopped`: Stopped.
+        /// - `Expired`: Expired.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `SystemDisk` below.
+        /// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `X86Pm`,`X86Bmi`,`X86Bm`,`PcBmi`, or `ArmBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `SystemDisk` below.
         /// </summary>
         [Output("systemDisk")]
         public Output<Outputs.InstanceSystemDisk?> SystemDisk { get; private set; } = null!;
@@ -421,14 +421,14 @@ namespace Pulumi.AliCloud.Ens
     public sealed class InstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The number of instances created, with a minimum of 1 and a maximum of 100
+        /// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         /// </summary>
         [Input("amount")]
         public Input<int>? Amount { get; set; }
 
         /// <summary>
         /// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-        /// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+        /// - If the second (`Ss`) value is not '00', it is automatically taken as the start of the current minute (`Mm`).
         /// - The minimum release time is one hour after the current time.
         /// </summary>
         [Input("autoReleaseTime")]
@@ -499,7 +499,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? HostName { get; set; }
 
         /// <summary>
-        /// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        /// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         /// </summary>
         [Input("imageId")]
         public Input<string>? ImageId { get; set; }
@@ -547,10 +547,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<int>? InternetMaxBandwidthOut { get; set; }
 
         /// <summary>
-        /// The IP type. Value:
-        /// - ipv4 (default):IPv4
-        /// - ipv6:IPv6
-        /// - ipv4Andipv6:IPv4 and IPv6
+        /// The IP type. Supported values:
         /// </summary>
         [Input("ipType")]
         public Input<string>? IpType { get; set; }
@@ -598,9 +595,9 @@ namespace Pulumi.AliCloud.Ens
         public Input<bool>? PasswordInherit { get; set; }
 
         /// <summary>
-        /// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-        /// - Subscription: prepaid, annual and monthly
-        /// - PayAsYouGo: Pay by volume
+        /// Instance payment method. Since v1.230.0, you can modify `PaymentType`. Optional values:
+        /// - `Subscription`: prepaid, annual and monthly
+        /// - `PayAsYouGo`: Pay by volume
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -652,9 +649,9 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SchedulingPriceStrategy { get; set; }
 
         /// <summary>
-        /// Scheduling policy. Optional values:
-        /// - Concentrate for node-level scheduling
-        /// - For regional scheduling, Concentrate, Disperse
+        /// Scheduling policy. Supported values:
+        /// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+        /// - `Disperse`: Disperse scheduling; supported for regional scheduling.
         /// </summary>
         [Input("schedulingStrategy")]
         public Input<string>? SchedulingStrategy { get; set; }
@@ -666,7 +663,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SecurityId { get; set; }
 
         /// <summary>
-        /// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        /// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
         /// - NoSpot: normal pay-as-you-go instance (default)
         /// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
         /// </summary>
@@ -674,13 +671,16 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SpotStrategy { get; set; }
 
         /// <summary>
-        /// Status of the instance
+        /// The status of the instance. Supported values:
+        /// - `Running`: Running.
+        /// - `Stopped`: Stopped.
+        /// - `Expired`: Expired.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `SystemDisk` below.
+        /// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `X86Pm`,`X86Bmi`,`X86Bm`,`PcBmi`, or `ArmBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `SystemDisk` below.
         /// </summary>
         [Input("systemDisk")]
         public Input<Inputs.InstanceSystemDiskArgs>? SystemDisk { get; set; }
@@ -724,14 +724,14 @@ namespace Pulumi.AliCloud.Ens
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The number of instances created, with a minimum of 1 and a maximum of 100
+        /// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         /// </summary>
         [Input("amount")]
         public Input<int>? Amount { get; set; }
 
         /// <summary>
         /// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-        /// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+        /// - If the second (`Ss`) value is not '00', it is automatically taken as the start of the current minute (`Mm`).
         /// - The minimum release time is one hour after the current time.
         /// </summary>
         [Input("autoReleaseTime")]
@@ -802,7 +802,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? HostName { get; set; }
 
         /// <summary>
-        /// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        /// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         /// </summary>
         [Input("imageId")]
         public Input<string>? ImageId { get; set; }
@@ -850,10 +850,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<int>? InternetMaxBandwidthOut { get; set; }
 
         /// <summary>
-        /// The IP type. Value:
-        /// - ipv4 (default):IPv4
-        /// - ipv6:IPv6
-        /// - ipv4Andipv6:IPv4 and IPv6
+        /// The IP type. Supported values:
         /// </summary>
         [Input("ipType")]
         public Input<string>? IpType { get; set; }
@@ -901,9 +898,9 @@ namespace Pulumi.AliCloud.Ens
         public Input<bool>? PasswordInherit { get; set; }
 
         /// <summary>
-        /// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-        /// - Subscription: prepaid, annual and monthly
-        /// - PayAsYouGo: Pay by volume
+        /// Instance payment method. Since v1.230.0, you can modify `PaymentType`. Optional values:
+        /// - `Subscription`: prepaid, annual and monthly
+        /// - `PayAsYouGo`: Pay by volume
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -955,9 +952,9 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SchedulingPriceStrategy { get; set; }
 
         /// <summary>
-        /// Scheduling policy. Optional values:
-        /// - Concentrate for node-level scheduling
-        /// - For regional scheduling, Concentrate, Disperse
+        /// Scheduling policy. Supported values:
+        /// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+        /// - `Disperse`: Disperse scheduling; supported for regional scheduling.
         /// </summary>
         [Input("schedulingStrategy")]
         public Input<string>? SchedulingStrategy { get; set; }
@@ -969,7 +966,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SecurityId { get; set; }
 
         /// <summary>
-        /// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        /// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
         /// - NoSpot: normal pay-as-you-go instance (default)
         /// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
         /// </summary>
@@ -977,13 +974,16 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SpotStrategy { get; set; }
 
         /// <summary>
-        /// Status of the instance
+        /// The status of the instance. Supported values:
+        /// - `Running`: Running.
+        /// - `Stopped`: Stopped.
+        /// - `Expired`: Expired.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `SystemDisk` below.
+        /// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `X86Pm`,`X86Bmi`,`X86Bm`,`PcBmi`, or `ArmBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `SystemDisk` below.
         /// </summary>
         [Input("systemDisk")]
         public Input<Inputs.InstanceSystemDiskGetArgs>? SystemDisk { get; set; }

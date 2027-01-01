@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.kvstore.inputs;
 
+import com.pulumi.alicloud.kvstore.inputs.InstanceAdditionalBandwidthArgs;
 import com.pulumi.alicloud.kvstore.inputs.InstanceParameterArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -21,14 +22,33 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     public static final InstanceState Empty = new InstanceState();
 
     /**
-     * Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+     * The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     * 
+     * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     * 
+     */
+    @Import(name="additionalBandwidths")
+    private @Nullable Output<List<InstanceAdditionalBandwidthArgs>> additionalBandwidths;
+
+    /**
+     * @return The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     * 
+     * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     * 
+     */
+    public Optional<Output<List<InstanceAdditionalBandwidthArgs>>> additionalBandwidths() {
+        return Optional.ofNullable(this.additionalBandwidths);
+    }
+
+    /**
+     * Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<Boolean> autoRenew;
 
     /**
-     * @return Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+     * @return Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> autoRenew() {
@@ -36,14 +56,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+     * Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+     * @return Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
      * 
      */
     public Optional<Output<Integer>> autoRenewPeriod() {
@@ -66,7 +86,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+     * It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
      * 
      * @deprecated Field &#39;availability_zone&#39; has been deprecated from version 1.101.0. Use &#39;zone_id&#39; instead.
      * 
@@ -76,7 +96,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> availabilityZone;
 
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+     * @return It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
      * 
      * @deprecated Field &#39;availability_zone&#39; has been deprecated from version 1.101.0. Use &#39;zone_id&#39; instead.
      * 
@@ -132,18 +152,41 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+     * The total bandwidth of the instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+     * @return The total bandwidth of the instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
         return Optional.ofNullable(this.bandwidth);
+    }
+
+    /**
+     * Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     * 
+     * &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+     * 
+     */
+    @Import(name="bandwidthBurst")
+    private @Nullable Output<Boolean> bandwidthBurst;
+
+    /**
+     * @return Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     * 
+     * &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+     * 
+     */
+    public Optional<Output<Boolean>> bandwidthBurst() {
+        return Optional.ofNullable(this.bandwidthBurst);
     }
 
     /**
@@ -162,6 +205,36 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (String) The common name of the CA certificate.
+     * 
+     */
+    @Import(name="caCertCommonName")
+    private @Nullable Output<String> caCertCommonName;
+
+    /**
+     * @return (String) The common name of the CA certificate.
+     * 
+     */
+    public Optional<Output<String>> caCertCommonName() {
+        return Optional.ofNullable(this.caCertCommonName);
+    }
+
+    /**
+     * (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+     * 
+     */
+    @Import(name="caCertDownloadUrl")
+    private @Nullable Output<String> caCertDownloadUrl;
+
+    /**
+     * @return (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+     * 
+     */
+    public Optional<Output<String>> caCertDownloadUrl() {
+        return Optional.ofNullable(this.caCertDownloadUrl);
+    }
+
+    /**
      * The storage capacity of the KVStore DBInstance. Unit: MB.
      * 
      */
@@ -177,14 +250,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+     * The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
      * 
      */
     @Import(name="config")
     private @Nullable Output<Map<String,String>> config;
 
     /**
-     * @return The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+     * @return The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
      * 
      */
     public Optional<Output<Map<String,String>>> config() {
@@ -192,14 +265,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Intranet connection address of the KVStore instance.
+     * (String) Intranet connection address of the KVStore instance.
      * 
      */
     @Import(name="connectionDomain")
     private @Nullable Output<String> connectionDomain;
 
     /**
-     * @return Intranet connection address of the KVStore instance.
+     * @return (String) Intranet connection address of the KVStore instance.
      * 
      */
     public Optional<Output<String>> connectionDomain() {
@@ -208,14 +281,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Indicates whether the address is a private endpoint.
-     * 
-     * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-     * 
-     * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-     * 
-     * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-     * 
-     * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
      * 
      * @deprecated Field &#39;connection_string&#39; has been deprecated from version 1.101.0. Please use resource &#39;alicloud_kvstore_connection&#39; instead.
      * 
@@ -226,14 +291,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Indicates whether the address is a private endpoint.
-     * 
-     * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-     * 
-     * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-     * 
-     * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-     * 
-     * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
      * 
      * @deprecated Field &#39;connection_string&#39; has been deprecated from version 1.101.0. Please use resource &#39;alicloud_kvstore_connection&#39; instead.
      * 
@@ -265,14 +322,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+     * The coupon code.
+     * 
+     * &gt; **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
      * 
      */
     @Import(name="couponNo")
     private @Nullable Output<String> couponNo;
 
     /**
-     * @return The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+     * @return The coupon code.
+     * 
+     * &gt; **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
      * 
      */
     public Optional<Output<String>> couponNo() {
@@ -344,14 +405,16 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+     * Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = &#34;yes&#34;` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+     * - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
      * 
      */
     @Import(name="enableBackupLog")
     private @Nullable Output<Integer> enableBackupLog;
 
     /**
-     * @return Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+     * @return Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = &#34;yes&#34;` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+     * - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
      * 
      */
     public Optional<Output<Integer>> enableBackupLog() {
@@ -410,14 +473,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The expiration time of the prepaid instance.
+     * (String) The expiration time of the prepaid instance.
      * 
      */
     @Import(name="endTime")
     private @Nullable Output<String> endTime;
 
     /**
-     * @return The expiration time of the prepaid instance.
+     * @return (String) The expiration time of the prepaid instance.
      * 
      */
     public Optional<Output<String>> endTime() {
@@ -425,16 +488,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The engine version of the KVStore DBInstance. Valid values: [&#34;2.8&#34;, &#34;4.0&#34;, &#34;5.0&#34;, &#34;6.0&#34;, &#34;7.0&#34;]. Default value: `5.0`.
-     * **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
+     * The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+     * 
+     * &gt; **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The engine version of the KVStore DBInstance. Valid values: [&#34;2.8&#34;, &#34;4.0&#34;, &#34;5.0&#34;, &#34;6.0&#34;, &#34;7.0&#34;]. Default value: `5.0`.
-     * **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
+     * @return The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+     * 
+     * &gt; **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -487,7 +552,38 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+     * The list of Global Security Group Ids.
+     * 
+     * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+     * 
+     * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+     * 
+     * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+     * 
+     * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+     * 
+     */
+    @Import(name="globalSecurityGroupLists")
+    private @Nullable Output<List<String>> globalSecurityGroupLists;
+
+    /**
+     * @return The list of Global Security Group Ids.
+     * 
+     * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+     * 
+     * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+     * 
+     * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+     * 
+     * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+     * 
+     */
+    public Optional<Output<List<String>>> globalSecurityGroupLists() {
+        return Optional.ofNullable(this.globalSecurityGroupLists);
+    }
+
+    /**
+     * It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated from version 1.101.0. Use &#39;payment_type&#39; instead.
      * 
@@ -497,7 +593,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+     * @return It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated from version 1.101.0. Use &#39;payment_type&#39; instead.
      * 
@@ -508,7 +604,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+     * Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
      * or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
      * 
      */
@@ -516,7 +612,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceClass;
 
     /**
-     * @return Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+     * @return Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
      * or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
      * 
      */
@@ -685,7 +781,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+     * It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
      * 
      * @deprecated Field &#39;parameters&#39; has been deprecated from version 1.101.0. Use &#39;config&#39; instead.
      * 
@@ -695,7 +791,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<InstanceParameterArgs>> parameters;
 
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+     * @return It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
      * 
      * @deprecated Field &#39;parameters&#39; has been deprecated from version 1.101.0. Use &#39;config&#39; instead.
      * 
@@ -721,14 +817,46 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+     * 
+     */
+    @Import(name="passwordWo")
+    private @Nullable Output<String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+     * 
+     */
+    public Optional<Output<String>> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    @Import(name="passwordWoVersion")
+    private @Nullable Output<Integer> passwordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    public Optional<Output<Integer>> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
+    }
+
+    /**
+     * The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+     * @return The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -736,14 +864,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+     * The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+     * @return The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
      * 
      */
     public Optional<Output<String>> period() {
@@ -781,14 +909,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+     * Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance&#39;s current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
      * 
      */
     @Import(name="privateConnectionPrefix")
     private @Nullable Output<String> privateConnectionPrefix;
 
     /**
-     * @return Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+     * @return Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance&#39;s current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
      * 
      */
     public Optional<Output<String>> privateConnectionPrefix() {
@@ -811,14 +939,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Theoretical maximum QPS value.
+     * (Int) Theoretical maximum QPS value.
      * 
      */
     @Import(name="qps")
     private @Nullable Output<Integer> qps;
 
     /**
-     * @return Theoretical maximum QPS value.
+     * @return (Int) Theoretical maximum QPS value.
      * 
      */
     public Optional<Output<Integer>> qps() {
@@ -902,6 +1030,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+     * 
      * &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
      * 
      */
@@ -910,6 +1039,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+     * 
      * &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
      * 
      */
@@ -978,14 +1108,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+     * The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+     * 
+     * &gt; **NOTE:** From version 1.216.0, `shardCount` can be modified.
      * 
      */
     @Import(name="shardCount")
     private @Nullable Output<Integer> shardCount;
 
     /**
-     * @return The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+     * @return The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+     * 
+     * &gt; **NOTE:** From version 1.216.0, `shardCount` can be modified.
      * 
      */
     public Optional<Output<Integer>> shardCount() {
@@ -993,16 +1127,22 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+     * The number of read replicas in the secondary zone.
+     * 
      * &gt; **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+     * 
+     * &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
      * 
      */
     @Import(name="slaveReadOnlyCount")
     private @Nullable Output<Integer> slaveReadOnlyCount;
 
     /**
-     * @return The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+     * @return The number of read replicas in the secondary zone.
+     * 
      * &gt; **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+     * 
+     * &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
      * 
      */
     public Optional<Output<Integer>> slaveReadOnlyCount() {
@@ -1011,6 +1151,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+     * 
      * &gt; **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
      * 
      */
@@ -1019,6 +1160,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+     * 
      * &gt; **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
      * 
      */
@@ -1043,7 +1185,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-     * **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+     * 
+     * &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
      * 
      */
     @Import(name="sslEnable")
@@ -1051,7 +1194,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-     * **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+     * 
+     * &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
      * 
      */
     public Optional<Output<String>> sslEnable() {
@@ -1059,14 +1203,29 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of KVStore DBInstance.
+     * (String) The expiration time of the SSL certificate.
+     * 
+     */
+    @Import(name="sslExpiredTime")
+    private @Nullable Output<String> sslExpiredTime;
+
+    /**
+     * @return (String) The expiration time of the SSL certificate.
+     * 
+     */
+    public Optional<Output<String>> sslExpiredTime() {
+        return Optional.ofNullable(this.sslExpiredTime);
+    }
+
+    /**
+     * (String) The status of KVStore DBInstance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of KVStore DBInstance.
+     * @return (String) The status of KVStore DBInstance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -1090,7 +1249,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Specifies whether to enable TDE. Valid values: `Enabled`.
-     * **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+     * 
+     * &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
      * your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
      * 
      */
@@ -1099,7 +1259,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Specifies whether to enable TDE. Valid values: `Enabled`.
-     * **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+     * 
+     * &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
      * your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
      * 
      */
@@ -1108,14 +1269,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+     * Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
      * 
      */
     @Import(name="vpcAuthMode")
     private @Nullable Output<String> vpcAuthMode;
 
     /**
-     * @return Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+     * @return Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
      * 
      */
     public Optional<Output<String>> vpcAuthMode() {
@@ -1155,6 +1316,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private InstanceState() {}
 
     private InstanceState(InstanceState $) {
+        this.additionalBandwidths = $.additionalBandwidths;
         this.autoRenew = $.autoRenew;
         this.autoRenewPeriod = $.autoRenewPeriod;
         this.autoUseCoupon = $.autoUseCoupon;
@@ -1163,7 +1325,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.backupPeriods = $.backupPeriods;
         this.backupTime = $.backupTime;
         this.bandwidth = $.bandwidth;
+        this.bandwidthBurst = $.bandwidthBurst;
         this.businessInfo = $.businessInfo;
+        this.caCertCommonName = $.caCertCommonName;
+        this.caCertDownloadUrl = $.caCertDownloadUrl;
         this.capacity = $.capacity;
         this.config = $.config;
         this.connectionDomain = $.connectionDomain;
@@ -1183,6 +1348,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.forceUpgrade = $.forceUpgrade;
         this.globalInstance = $.globalInstance;
         this.globalInstanceId = $.globalInstanceId;
+        this.globalSecurityGroupLists = $.globalSecurityGroupLists;
         this.instanceChargeType = $.instanceChargeType;
         this.instanceClass = $.instanceClass;
         this.instanceName = $.instanceName;
@@ -1197,6 +1363,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.orderType = $.orderType;
         this.parameters = $.parameters;
         this.password = $.password;
+        this.passwordWo = $.passwordWo;
+        this.passwordWoVersion = $.passwordWoVersion;
         this.paymentType = $.paymentType;
         this.period = $.period;
         this.port = $.port;
@@ -1219,6 +1387,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.slaveReplicaCount = $.slaveReplicaCount;
         this.srcdbInstanceId = $.srcdbInstanceId;
         this.sslEnable = $.sslEnable;
+        this.sslExpiredTime = $.sslExpiredTime;
         this.status = $.status;
         this.tags = $.tags;
         this.tdeStatus = $.tdeStatus;
@@ -1246,7 +1415,44 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+         * @param additionalBandwidths The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+         * 
+         * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalBandwidths(@Nullable Output<List<InstanceAdditionalBandwidthArgs>> additionalBandwidths) {
+            $.additionalBandwidths = additionalBandwidths;
+            return this;
+        }
+
+        /**
+         * @param additionalBandwidths The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+         * 
+         * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalBandwidths(List<InstanceAdditionalBandwidthArgs> additionalBandwidths) {
+            return additionalBandwidths(Output.of(additionalBandwidths));
+        }
+
+        /**
+         * @param additionalBandwidths The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+         * 
+         * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalBandwidths(InstanceAdditionalBandwidthArgs... additionalBandwidths) {
+            return additionalBandwidths(List.of(additionalBandwidths));
+        }
+
+        /**
+         * @param autoRenew Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -1257,7 +1463,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+         * @param autoRenew Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -1267,7 +1473,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+         * @param autoRenewPeriod Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
          * 
          * @return builder
          * 
@@ -1278,7 +1484,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+         * @param autoRenewPeriod Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
          * 
          * @return builder
          * 
@@ -1309,7 +1515,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availabilityZone It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+         * @param availabilityZone It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1323,7 +1529,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availabilityZone It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+         * @param availabilityZone It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1409,7 +1615,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidth The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+         * @param bandwidth The total bandwidth of the instance.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
          * 
          * @return builder
          * 
@@ -1420,13 +1628,40 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidth The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+         * @param bandwidth The total bandwidth of the instance.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
          * 
          * @return builder
          * 
          */
         public Builder bandwidth(Integer bandwidth) {
             return bandwidth(Output.of(bandwidth));
+        }
+
+        /**
+         * @param bandwidthBurst Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+         * 
+         * &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder bandwidthBurst(@Nullable Output<Boolean> bandwidthBurst) {
+            $.bandwidthBurst = bandwidthBurst;
+            return this;
+        }
+
+        /**
+         * @param bandwidthBurst Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+         * 
+         * &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder bandwidthBurst(Boolean bandwidthBurst) {
+            return bandwidthBurst(Output.of(bandwidthBurst));
         }
 
         /**
@@ -1451,6 +1686,48 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param caCertCommonName (String) The common name of the CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertCommonName(@Nullable Output<String> caCertCommonName) {
+            $.caCertCommonName = caCertCommonName;
+            return this;
+        }
+
+        /**
+         * @param caCertCommonName (String) The common name of the CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertCommonName(String caCertCommonName) {
+            return caCertCommonName(Output.of(caCertCommonName));
+        }
+
+        /**
+         * @param caCertDownloadUrl (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertDownloadUrl(@Nullable Output<String> caCertDownloadUrl) {
+            $.caCertDownloadUrl = caCertDownloadUrl;
+            return this;
+        }
+
+        /**
+         * @param caCertDownloadUrl (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertDownloadUrl(String caCertDownloadUrl) {
+            return caCertDownloadUrl(Output.of(caCertDownloadUrl));
+        }
+
+        /**
          * @param capacity The storage capacity of the KVStore DBInstance. Unit: MB.
          * 
          * @return builder
@@ -1472,7 +1749,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param config The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+         * @param config The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
          * 
          * @return builder
          * 
@@ -1483,7 +1760,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param config The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+         * @param config The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
          * 
          * @return builder
          * 
@@ -1493,7 +1770,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionDomain Intranet connection address of the KVStore instance.
+         * @param connectionDomain (String) Intranet connection address of the KVStore instance.
          * 
          * @return builder
          * 
@@ -1504,7 +1781,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionDomain Intranet connection address of the KVStore instance.
+         * @param connectionDomain (String) Intranet connection address of the KVStore instance.
          * 
          * @return builder
          * 
@@ -1515,14 +1792,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param connectionString Indicates whether the address is a private endpoint.
-         * 
-         * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-         * 
-         * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-         * 
-         * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-         * 
-         * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
          * 
          * @return builder
          * 
@@ -1537,14 +1806,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param connectionString Indicates whether the address is a private endpoint.
-         * 
-         * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-         * 
-         * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-         * 
-         * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-         * 
-         * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
          * 
          * @return builder
          * 
@@ -1584,7 +1845,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param couponNo The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+         * @param couponNo The coupon code.
+         * 
+         * &gt; **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
          * 
          * @return builder
          * 
@@ -1595,7 +1858,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param couponNo The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+         * @param couponNo The coupon code.
+         * 
+         * &gt; **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
          * 
          * @return builder
          * 
@@ -1693,7 +1958,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableBackupLog Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+         * @param enableBackupLog Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = &#34;yes&#34;` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+         * - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
          * 
          * @return builder
          * 
@@ -1704,7 +1970,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableBackupLog Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+         * @param enableBackupLog Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = &#34;yes&#34;` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+         * - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
          * 
          * @return builder
          * 
@@ -1783,7 +2050,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime The expiration time of the prepaid instance.
+         * @param endTime (String) The expiration time of the prepaid instance.
          * 
          * @return builder
          * 
@@ -1794,7 +2061,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime The expiration time of the prepaid instance.
+         * @param endTime (String) The expiration time of the prepaid instance.
          * 
          * @return builder
          * 
@@ -1804,8 +2071,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The engine version of the KVStore DBInstance. Valid values: [&#34;2.8&#34;, &#34;4.0&#34;, &#34;5.0&#34;, &#34;6.0&#34;, &#34;7.0&#34;]. Default value: `5.0`.
-         * **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
+         * @param engineVersion The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+         * 
+         * &gt; **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
          * 
          * @return builder
          * 
@@ -1816,8 +2084,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The engine version of the KVStore DBInstance. Valid values: [&#34;2.8&#34;, &#34;4.0&#34;, &#34;5.0&#34;, &#34;6.0&#34;, &#34;7.0&#34;]. Default value: `5.0`.
-         * **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
+         * @param engineVersion The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+         * 
+         * &gt; **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports &#34;4.0&#34;.
          * 
          * @return builder
          * 
@@ -1890,7 +2159,62 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+         * @param globalSecurityGroupLists The list of Global Security Group Ids.
+         * 
+         * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+         * 
+         * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+         * 
+         * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+         * 
+         * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder globalSecurityGroupLists(@Nullable Output<List<String>> globalSecurityGroupLists) {
+            $.globalSecurityGroupLists = globalSecurityGroupLists;
+            return this;
+        }
+
+        /**
+         * @param globalSecurityGroupLists The list of Global Security Group Ids.
+         * 
+         * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+         * 
+         * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+         * 
+         * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+         * 
+         * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder globalSecurityGroupLists(List<String> globalSecurityGroupLists) {
+            return globalSecurityGroupLists(Output.of(globalSecurityGroupLists));
+        }
+
+        /**
+         * @param globalSecurityGroupLists The list of Global Security Group Ids.
+         * 
+         * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+         * 
+         * &gt; **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+         * 
+         * &gt; **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+         * 
+         * &gt; **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder globalSecurityGroupLists(String... globalSecurityGroupLists) {
+            return globalSecurityGroupLists(List.of(globalSecurityGroupLists));
+        }
+
+        /**
+         * @param instanceChargeType It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
          * 
          * @return builder
          * 
@@ -1904,7 +2228,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+         * @param instanceChargeType It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
          * 
          * @return builder
          * 
@@ -1917,7 +2241,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceClass Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+         * @param instanceClass Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
          * or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
          * 
          * @return builder
@@ -1929,7 +2253,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceClass Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+         * @param instanceClass Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
          * or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
          * 
          * @return builder
@@ -2160,7 +2484,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+         * @param parameters It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
          * 
          * @return builder
          * 
@@ -2174,7 +2498,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+         * @param parameters It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
          * 
          * @return builder
          * 
@@ -2187,7 +2511,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+         * @param parameters It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
          * 
          * @return builder
          * 
@@ -2221,7 +2545,51 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(@Nullable Output<String> passwordWo) {
+            $.passwordWo = passwordWo;
+            return this;
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(String passwordWo) {
+            return passwordWo(Output.of(passwordWo));
+        }
+
+        /**
+         * @param passwordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(@Nullable Output<Integer> passwordWoVersion) {
+            $.passwordWoVersion = passwordWoVersion;
+            return this;
+        }
+
+        /**
+         * @param passwordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(Integer passwordWoVersion) {
+            return passwordWoVersion(Output.of(passwordWoVersion));
+        }
+
+        /**
+         * @param paymentType The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
          * 
          * @return builder
          * 
@@ -2232,7 +2600,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+         * @param paymentType The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
          * 
          * @return builder
          * 
@@ -2242,7 +2610,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+         * @param period The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
          * 
          * @return builder
          * 
@@ -2253,7 +2621,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+         * @param period The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
          * 
          * @return builder
          * 
@@ -2305,7 +2673,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateConnectionPrefix Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+         * @param privateConnectionPrefix Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance&#39;s current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
          * 
          * @return builder
          * 
@@ -2316,7 +2684,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateConnectionPrefix Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+         * @param privateConnectionPrefix Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance&#39;s current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
          * 
          * @return builder
          * 
@@ -2347,7 +2715,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param qps Theoretical maximum QPS value.
+         * @param qps (Int) Theoretical maximum QPS value.
          * 
          * @return builder
          * 
@@ -2358,7 +2726,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param qps Theoretical maximum QPS value.
+         * @param qps (Int) Theoretical maximum QPS value.
          * 
          * @return builder
          * 
@@ -2474,6 +2842,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param secondaryZoneId The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+         * 
          * &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
          * 
          * @return builder
@@ -2486,6 +2855,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param secondaryZoneId The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+         * 
          * &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
          * 
          * @return builder
@@ -2590,7 +2960,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shardCount The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+         * @param shardCount The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+         * 
+         * &gt; **NOTE:** From version 1.216.0, `shardCount` can be modified.
          * 
          * @return builder
          * 
@@ -2601,7 +2973,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shardCount The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+         * @param shardCount The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+         * 
+         * &gt; **NOTE:** From version 1.216.0, `shardCount` can be modified.
          * 
          * @return builder
          * 
@@ -2611,8 +2985,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slaveReadOnlyCount The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+         * @param slaveReadOnlyCount The number of read replicas in the secondary zone.
+         * 
          * &gt; **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+         * 
+         * &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
          * 
          * @return builder
          * 
@@ -2623,8 +3000,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slaveReadOnlyCount The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+         * @param slaveReadOnlyCount The number of read replicas in the secondary zone.
+         * 
          * &gt; **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+         * 
+         * &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
          * 
          * @return builder
          * 
@@ -2635,6 +3015,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param slaveReplicaCount The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+         * 
          * &gt; **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
          * 
          * @return builder
@@ -2647,6 +3028,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param slaveReplicaCount The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+         * 
          * &gt; **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
          * 
          * @return builder
@@ -2679,7 +3061,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param sslEnable Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-         * **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+         * 
+         * &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
          * 
          * @return builder
          * 
@@ -2691,7 +3074,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param sslEnable Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-         * **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+         * 
+         * &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
          * 
          * @return builder
          * 
@@ -2701,7 +3085,28 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of KVStore DBInstance.
+         * @param sslExpiredTime (String) The expiration time of the SSL certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sslExpiredTime(@Nullable Output<String> sslExpiredTime) {
+            $.sslExpiredTime = sslExpiredTime;
+            return this;
+        }
+
+        /**
+         * @param sslExpiredTime (String) The expiration time of the SSL certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sslExpiredTime(String sslExpiredTime) {
+            return sslExpiredTime(Output.of(sslExpiredTime));
+        }
+
+        /**
+         * @param status (String) The status of KVStore DBInstance.
          * 
          * @return builder
          * 
@@ -2712,7 +3117,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of KVStore DBInstance.
+         * @param status (String) The status of KVStore DBInstance.
          * 
          * @return builder
          * 
@@ -2744,7 +3149,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param tdeStatus Specifies whether to enable TDE. Valid values: `Enabled`.
-         * **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+         * 
+         * &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
          * your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
          * 
          * @return builder
@@ -2757,7 +3163,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param tdeStatus Specifies whether to enable TDE. Valid values: `Enabled`.
-         * **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+         * 
+         * &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
          * your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
          * 
          * @return builder
@@ -2768,7 +3175,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcAuthMode Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+         * @param vpcAuthMode Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
          * 
          * @return builder
          * 
@@ -2779,7 +3186,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcAuthMode Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+         * @param vpcAuthMode Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
          * 
          * @return builder
          * 

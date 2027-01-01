@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The associating status of the Transit Router.
+        /// (String) The associating status of the Transit Router.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> TransitRouterRouteTableDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the transit router route table.
+        /// (String) The id of the transit router route table.
         /// </summary>
         [Output("transitRouterRouteTableId")]
         public Output<string> TransitRouterRouteTableId { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> TransitRouterRouteTableName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the transit router route table. Valid values: `Custom`, `System`.
+        /// (String) The type of the transit router route table. Valid values: `Custom`, `System`.
         /// </summary>
         [Output("transitRouterRouteTableType")]
         public Output<string> TransitRouterRouteTableType { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The associating status of the Transit Router.
+        /// (String) The associating status of the Transit Router.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterRouteTableDescription { get; set; }
 
         /// <summary>
-        /// The id of the transit router route table.
+        /// (String) The id of the transit router route table.
         /// </summary>
         [Input("transitRouterRouteTableId")]
         public Input<string>? TransitRouterRouteTableId { get; set; }
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterRouteTableName { get; set; }
 
         /// <summary>
-        /// The type of the transit router route table. Valid values: `Custom`, `System`.
+        /// (String) The type of the transit router route table. Valid values: `Custom`, `System`.
         /// </summary>
         [Input("transitRouterRouteTableType")]
         public Input<string>? TransitRouterRouteTableType { get; set; }

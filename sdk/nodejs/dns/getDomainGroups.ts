@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+ * > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
  */
 export function getDomainGroups(args?: GetDomainGroupsArgs, opts?: pulumi.InvokeOptions): Promise<GetDomainGroupsResult> {
     args = args || {};
@@ -23,8 +23,17 @@ export function getDomainGroups(args?: GetDomainGroupsArgs, opts?: pulumi.Invoke
  * A collection of arguments for invoking getDomainGroups.
  */
 export interface GetDomainGroupsArgs {
+    /**
+     * A list of group IDs.
+     */
     ids?: string[];
+    /**
+     * A regex string to filter results by group name.
+     */
     nameRegex?: string;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: string;
 }
 
@@ -32,6 +41,9 @@ export interface GetDomainGroupsArgs {
  * A collection of values returned by getDomainGroups.
  */
 export interface GetDomainGroupsResult {
+    /**
+     * A list of groups.
+     */
     readonly groups: outputs.dns.GetDomainGroupsGroup[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -39,11 +51,14 @@ export interface GetDomainGroupsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of group names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
- * > **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+ * > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
  */
 export function getDomainGroupsOutput(args?: GetDomainGroupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDomainGroupsResult> {
     args = args || {};
@@ -59,7 +74,16 @@ export function getDomainGroupsOutput(args?: GetDomainGroupsOutputArgs, opts?: p
  * A collection of arguments for invoking getDomainGroups.
  */
 export interface GetDomainGroupsOutputArgs {
+    /**
+     * A list of group IDs.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * A regex string to filter results by group name.
+     */
     nameRegex?: pulumi.Input<string | undefined>;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: pulumi.Input<string | undefined>;
 }

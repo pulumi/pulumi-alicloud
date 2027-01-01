@@ -33,14 +33,14 @@ public final class EtlState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the task was created.
+     * (Int) The time when the task was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the task was created.
+     * @return (Int) The time when the task was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -116,14 +116,14 @@ public final class EtlState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Task status.
+     * (String) Task status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Task status.
+     * @return (String) Task status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -182,7 +182,7 @@ public final class EtlState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the task was created.
+         * @param createTime (Int) The time when the task was created.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class EtlState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the task was created.
+         * @param createTime (Int) The time when the task was created.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class EtlState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Task status.
+         * @param status (String) Task status.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class EtlState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Task status.
+         * @param status (String) Task status.
          * 
          * @return builder
          * 

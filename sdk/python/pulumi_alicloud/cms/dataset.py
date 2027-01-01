@@ -27,7 +27,7 @@ class DatasetArgs:
         The set of arguments for constructing a Dataset resource.
 
         :param pulumi.Input[_builtins.str] dataset_name: The name of the resource.
-        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format.
+        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
         :param pulumi.Input[_builtins.str] workspace: The name of the workspace to which the dataset belongs.
         :param pulumi.Input[_builtins.str] description: The description of the dataset.
         """
@@ -53,7 +53,7 @@ class DatasetArgs:
     @pulumi.getter
     def schema(self) -> pulumi.Input[_builtins.str]:
         """
-        The schema definition of the dataset, in JSON format.
+        The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
         """
         return pulumi.get(self, "schema")
 
@@ -99,12 +99,12 @@ class _DatasetState:
         """
         Input properties used for looking up and filtering Dataset resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] dataset_name: The name of the resource.
         :param pulumi.Input[_builtins.str] description: The description of the dataset.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
-        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format.
-        :param pulumi.Input[_builtins.str] update_time: The last modified time of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
+        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
+        :param pulumi.Input[_builtins.str] update_time: (String) The last modified time of the resource.
         :param pulumi.Input[_builtins.str] workspace: The name of the workspace to which the dataset belongs.
         """
         if create_time is not None:
@@ -126,7 +126,7 @@ class _DatasetState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -162,7 +162,7 @@ class _DatasetState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -174,7 +174,7 @@ class _DatasetState:
     @pulumi.getter
     def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The schema definition of the dataset, in JSON format.
+        The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
         """
         return pulumi.get(self, "schema")
 
@@ -186,7 +186,7 @@ class _DatasetState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The last modified time of the resource.
+        (String) The last modified time of the resource.
         """
         return pulumi.get(self, "update_time")
 
@@ -271,7 +271,7 @@ class Dataset(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dataset_name: The name of the resource.
         :param pulumi.Input[_builtins.str] description: The description of the dataset.
-        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format.
+        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
         :param pulumi.Input[_builtins.str] workspace: The name of the workspace to which the dataset belongs.
         """
         ...
@@ -394,12 +394,12 @@ class Dataset(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] dataset_name: The name of the resource.
         :param pulumi.Input[_builtins.str] description: The description of the dataset.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
-        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format.
-        :param pulumi.Input[_builtins.str] update_time: The last modified time of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
+        :param pulumi.Input[_builtins.str] schema: The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
+        :param pulumi.Input[_builtins.str] update_time: (String) The last modified time of the resource.
         :param pulumi.Input[_builtins.str] workspace: The name of the workspace to which the dataset belongs.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -439,7 +439,7 @@ class Dataset(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -463,7 +463,7 @@ class Dataset(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -471,7 +471,7 @@ class Dataset(pulumi.CustomResource):
     @pulumi.getter
     def schema(self) -> pulumi.Output[_builtins.str]:
         """
-        The schema definition of the dataset, in JSON format.
+        The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
         """
         return pulumi.get(self, "schema")
 
@@ -479,7 +479,7 @@ class Dataset(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The last modified time of the resource.
+        (String) The last modified time of the resource.
         """
         return pulumi.get(self, "update_time")
 

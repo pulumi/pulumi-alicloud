@@ -181,14 +181,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dts/consumerChannel:ConsumerChannel")
 public class ConsumerChannel extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the consumer group.
+     * (String) The ID of the consumer group.
      * 
      */
     @Export(name="consumerGroupId", refs={String.class}, tree="[0]")
     private Output<String> consumerGroupId;
 
     /**
-     * @return The ID of the consumer group.
+     * @return (String) The ID of the consumer group.
      * 
      */
     public Output<String> consumerGroupId() {

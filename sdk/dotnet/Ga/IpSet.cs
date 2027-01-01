@@ -90,19 +90,22 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The bandwidth allocated to the acceleration region.
+        /// 
         /// &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
         /// </summary>
         [Output("bandwidth")]
         public Output<int?> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The list of accelerated IP addresses in the acceleration region.
+        /// (List) The list of accelerated IP addresses in the acceleration region.
         /// </summary>
         [Output("ipAddressLists")]
         public Output<ImmutableArray<string>> IpAddressLists { get; private set; } = null!;
 
         /// <summary>
-        /// The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `IpVersion` can be set to `DUAL_STACK`.
+        /// The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+        /// 
+        /// &gt; **NOTE:** From version 1.220.0, `IpVersion` can be set to `DUAL_STACK`.
         /// </summary>
         [Output("ipVersion")]
         public Output<string> IpVersion { get; private set; } = null!;
@@ -114,7 +117,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> IspType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the acceleration region.
+        /// (String) The status of the acceleration region.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -179,13 +182,16 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The bandwidth allocated to the acceleration region.
+        /// 
         /// &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `IpVersion` can be set to `DUAL_STACK`.
+        /// The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+        /// 
+        /// &gt; **NOTE:** From version 1.220.0, `IpVersion` can be set to `DUAL_STACK`.
         /// </summary>
         [Input("ipVersion")]
         public Input<string>? IpVersion { get; set; }
@@ -218,6 +224,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The bandwidth allocated to the acceleration region.
+        /// 
         /// &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
         /// </summary>
         [Input("bandwidth")]
@@ -227,7 +234,7 @@ namespace Pulumi.AliCloud.Ga
         private InputList<string>? _ipAddressLists;
 
         /// <summary>
-        /// The list of accelerated IP addresses in the acceleration region.
+        /// (List) The list of accelerated IP addresses in the acceleration region.
         /// </summary>
         public InputList<string> IpAddressLists
         {
@@ -236,7 +243,9 @@ namespace Pulumi.AliCloud.Ga
         }
 
         /// <summary>
-        /// The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `IpVersion` can be set to `DUAL_STACK`.
+        /// The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+        /// 
+        /// &gt; **NOTE:** From version 1.220.0, `IpVersion` can be set to `DUAL_STACK`.
         /// </summary>
         [Input("ipVersion")]
         public Input<string>? IpVersion { get; set; }
@@ -248,7 +257,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? IspType { get; set; }
 
         /// <summary>
-        /// The status of the acceleration region.
+        /// (String) The status of the acceleration region.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

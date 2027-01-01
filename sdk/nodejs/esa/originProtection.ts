@@ -11,6 +11,10 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.256.0.
  *
+ * > **NOTE:** `autoConfirmIpList` and `originConverge` cannot both be set to `on`. The Provider rejects this combination with a `FunctionArgConflict.OriginProtection` diagnostic during planning when both values are known, and again before Create or Update requests when final values are available.
+ *
+ * > **NOTE:** After an ambiguous Create failure, the Provider reads the remote protection before retrying and adopts the SiteId when it observes `on`. An already dispatched Create request and any ambiguous outcome are reconciled for up to 30 seconds beyond the create deadline. If a delayed response or recovery read confirms the protection within that window, the Provider uses the remaining settlement budget to finish the configured trailing Update and Read before returning; it never starts another Create. The API does not provide an operation token, so if another actor concurrently changes the Site to `on` during this window, that change is indistinguishable from the Provider's own request and the SiteId is also adopted. Manage each Site with only one Terraform configuration, or use `pulumi import` to take ownership explicitly.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -21,18 +25,26 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = alicloud.esa.getSites({
- *     planSubscribeType: "enterpriseplan",
+ * const example = new alicloud.esa.RatePlanInstance("example", {
+ *     type: "NS",
+ *     autoRenew: false,
+ *     period: 1,
+ *     paymentType: "Subscription",
+ *     coverage: "overseas",
+ *     planName: "basic",
+ *     autoPay: true,
  * });
- * const defaultSite = new alicloud.esa.Site("default", {
- *     siteName: "chenxin0116.site",
- *     instanceId: _default.then(_default => _default.sites?.[0]?.instanceId),
+ * const _default = new alicloud.esa.Site("default", {
+ *     siteName: pulumi.interpolate`tf-example-${example.id}.com`,
+ *     instanceId: example.id,
  *     coverage: "overseas",
  *     accessType: "NS",
+ *     flattenMode: "flatten_at_root",
  * });
  * const defaultOriginProtection = new alicloud.esa.OriginProtection("default", {
- *     originConverge: "on",
- *     siteId: defaultSite.id,
+ *     originConverge: "off",
+ *     autoConfirmIpList: "on",
+ *     siteId: _default.id,
  * });
  * ```
  *
@@ -86,14 +98,15 @@ export class OriginProtection extends pulumi.CustomResource {
     }
 
     /**
-     * The IP convergence status.
-     *
-     * - on
-     * - off
+     * Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
      */
-    declare public readonly originConverge: pulumi.Output<string | undefined>;
+    declare public readonly autoConfirmIpList: pulumi.Output<string>;
     /**
-     * Site Id
+     * The IP convergence status. Valid values:
+     */
+    declare public readonly originConverge: pulumi.Output<string>;
+    /**
+     * Site Id. Must be a positive integer (`>= 1`).
      */
     declare public readonly siteId: pulumi.Output<string>;
 
@@ -110,6 +123,7 @@ export class OriginProtection extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OriginProtectionState | undefined;
+            resourceInputs["autoConfirmIpList"] = state?.autoConfirmIpList;
             resourceInputs["originConverge"] = state?.originConverge;
             resourceInputs["siteId"] = state?.siteId;
         } else {
@@ -117,6 +131,7 @@ export class OriginProtection extends pulumi.CustomResource {
             if (args?.siteId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
+            resourceInputs["autoConfirmIpList"] = args?.autoConfirmIpList;
             resourceInputs["originConverge"] = args?.originConverge;
             resourceInputs["siteId"] = args?.siteId;
         }
@@ -130,14 +145,15 @@ export class OriginProtection extends pulumi.CustomResource {
  */
 export interface OriginProtectionState {
     /**
-     * The IP convergence status.
-     *
-     * - on
-     * - off
+     * Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+     */
+    autoConfirmIpList?: pulumi.Input<string | undefined>;
+    /**
+     * The IP convergence status. Valid values:
      */
     originConverge?: pulumi.Input<string | undefined>;
     /**
-     * Site Id
+     * Site Id. Must be a positive integer (`>= 1`).
      */
     siteId?: pulumi.Input<string | undefined>;
 }
@@ -147,14 +163,15 @@ export interface OriginProtectionState {
  */
 export interface OriginProtectionArgs {
     /**
-     * The IP convergence status.
-     *
-     * - on
-     * - off
+     * Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+     */
+    autoConfirmIpList?: pulumi.Input<string | undefined>;
+    /**
+     * The IP convergence status. Valid values:
      */
     originConverge?: pulumi.Input<string | undefined>;
     /**
-     * Site Id
+     * Site Id. Must be a positive integer (`>= 1`).
      */
     siteId: pulumi.Input<string>;
 }

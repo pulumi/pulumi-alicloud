@@ -137,7 +137,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> SourceDiskType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the snapshot.
+        /// (String) The status of the snapshot.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -245,7 +245,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? SourceDiskType { get; set; }
 
         /// <summary>
-        /// The status of the snapshot.
+        /// (String) The status of the snapshot.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

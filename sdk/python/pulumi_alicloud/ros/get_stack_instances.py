@@ -77,6 +77,9 @@ class GetStackInstancesResult:
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetStackInstancesInstanceResult']:
+        """
+        A list of Ros Stack Instances.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -87,21 +90,33 @@ class GetStackInstancesResult:
     @_builtins.property
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> _builtins.str:
+        """
+        (String) The name of the stack group.
+        """
         return pulumi.get(self, "stack_group_name")
 
     @_builtins.property
     @pulumi.getter(name="stackInstanceAccountId")
     def stack_instance_account_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The account to which the stack instance belongs.
+        """
         return pulumi.get(self, "stack_instance_account_id")
 
     @_builtins.property
     @pulumi.getter(name="stackInstanceRegionId")
     def stack_instance_region_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The region of the stack instance.
+        """
         return pulumi.get(self, "stack_instance_region_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
+        """
         return pulumi.get(self, "status")
 
 
@@ -133,7 +148,7 @@ def get_stack_instances(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.145.0+.
+    > **NOTE:** Available since v1.145.0.
 
     ## Example Usage
 
@@ -143,23 +158,48 @@ def get_stack_instances(enable_details: Optional[_builtins.bool] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    ids = alicloud.ros.get_stack_instances(stack_group_name="example_value",
-        ids=[
-            "example_value-1",
-            "example_value-2",
-        ],
+    config = pulumi.Config()
+    name = config.get("name")
+    if name is None:
+        name = "tf-example-ds"
+    this = alicloud.get_account()
+    default_stack_group = alicloud.ros.StackGroup("default",
+        stack_group_name=name,
+        template_body="{\\"ROSTemplateFormatVersion\\":\\"2015-09-01\\", \\"Parameters\\": {\\"VpcName\\": {\\"Type\\": \\"String\\"},\\"InstanceType\\": {\\"Type\\": \\"String\\"}}}",
+        description="test for stack groups",
+        parameters=[
+            {
+                "parameter_key": "VpcName",
+                "parameter_value": "VpcName",
+            },
+            {
+                "parameter_key": "InstanceType",
+                "parameter_value": "InstanceType",
+            },
+        ])
+    default = alicloud.ros.get_regions()
+    default_stack_instance = alicloud.ros.StackInstance("default",
+        stack_instance_account_id=this.id,
+        stack_group_name=default_stack_group.stack_group_name,
+        stack_instance_region_id=default.regions[0].region_id,
+        parameter_overrides=[{
+            "parameter_value": "VpcName",
+            "parameter_key": "VpcName",
+        }])
+    ids = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_group.stack_group_name,
+        ids=[default_stack_instance.id],
         enable_details=True)
     pulumi.export("rosStackInstanceId1", ids.instances[0].id)
-    status = alicloud.ros.get_stack_instances(stack_group_name="example_value",
+    status = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_instance.stack_group_name,
         status="CURRENT",
         enable_details=True)
     pulumi.export("rosStackInstanceId2", status.instances[0].id)
-    region_id = alicloud.ros.get_stack_instances(stack_group_name="example_value",
-        stack_instance_region_id="example_value",
+    region_id = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_instance.stack_group_name,
+        stack_instance_region_id=default_stack_instance.stack_instance_region_id,
         enable_details=True)
     pulumi.export("rosStackInstanceId3", region_id.instances[0].id)
-    account_id = alicloud.ros.get_stack_instances(stack_group_name="example_value",
-        stack_instance_account_id="example_value",
+    account_id = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_instance.stack_group_name,
+        stack_instance_account_id=default_stack_instance.stack_instance_account_id,
         enable_details=True)
     pulumi.export("rosStackInstanceId4", account_id.instances[0].id)
     ```
@@ -168,7 +208,7 @@ def get_stack_instances(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Stack Instance IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str stack_group_name: The name of the stack group.
+    :param _builtins.str stack_group_name: The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
     :param _builtins.str stack_instance_account_id: The account to which the stack instance belongs.
     :param _builtins.str stack_instance_region_id: The region of the stack instance.
     :param _builtins.str status: The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
@@ -210,7 +250,7 @@ def get_stack_instances_output(enable_details: pulumi.Input[Optional[_builtins.b
     """
     This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.145.0+.
+    > **NOTE:** Available since v1.145.0.
 
     ## Example Usage
 
@@ -220,23 +260,48 @@ def get_stack_instances_output(enable_details: pulumi.Input[Optional[_builtins.b
     import pulumi
     import pulumi_alicloud as alicloud
 
-    ids = alicloud.ros.get_stack_instances(stack_group_name="example_value",
-        ids=[
-            "example_value-1",
-            "example_value-2",
-        ],
+    config = pulumi.Config()
+    name = config.get("name")
+    if name is None:
+        name = "tf-example-ds"
+    this = alicloud.get_account()
+    default_stack_group = alicloud.ros.StackGroup("default",
+        stack_group_name=name,
+        template_body="{\\"ROSTemplateFormatVersion\\":\\"2015-09-01\\", \\"Parameters\\": {\\"VpcName\\": {\\"Type\\": \\"String\\"},\\"InstanceType\\": {\\"Type\\": \\"String\\"}}}",
+        description="test for stack groups",
+        parameters=[
+            {
+                "parameter_key": "VpcName",
+                "parameter_value": "VpcName",
+            },
+            {
+                "parameter_key": "InstanceType",
+                "parameter_value": "InstanceType",
+            },
+        ])
+    default = alicloud.ros.get_regions()
+    default_stack_instance = alicloud.ros.StackInstance("default",
+        stack_instance_account_id=this.id,
+        stack_group_name=default_stack_group.stack_group_name,
+        stack_instance_region_id=default.regions[0].region_id,
+        parameter_overrides=[{
+            "parameter_value": "VpcName",
+            "parameter_key": "VpcName",
+        }])
+    ids = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_group.stack_group_name,
+        ids=[default_stack_instance.id],
         enable_details=True)
     pulumi.export("rosStackInstanceId1", ids.instances[0].id)
-    status = alicloud.ros.get_stack_instances(stack_group_name="example_value",
+    status = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_instance.stack_group_name,
         status="CURRENT",
         enable_details=True)
     pulumi.export("rosStackInstanceId2", status.instances[0].id)
-    region_id = alicloud.ros.get_stack_instances(stack_group_name="example_value",
-        stack_instance_region_id="example_value",
+    region_id = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_instance.stack_group_name,
+        stack_instance_region_id=default_stack_instance.stack_instance_region_id,
         enable_details=True)
     pulumi.export("rosStackInstanceId3", region_id.instances[0].id)
-    account_id = alicloud.ros.get_stack_instances(stack_group_name="example_value",
-        stack_instance_account_id="example_value",
+    account_id = alicloud.ros.get_stack_instances_output(stack_group_name=default_stack_instance.stack_group_name,
+        stack_instance_account_id=default_stack_instance.stack_instance_account_id,
         enable_details=True)
     pulumi.export("rosStackInstanceId4", account_id.instances[0].id)
     ```
@@ -245,7 +310,7 @@ def get_stack_instances_output(enable_details: pulumi.Input[Optional[_builtins.b
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Stack Instance IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str stack_group_name: The name of the stack group.
+    :param _builtins.str stack_group_name: The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
     :param _builtins.str stack_instance_account_id: The account to which the stack instance belongs.
     :param _builtins.str stack_instance_region_id: The region of the stack instance.
     :param _builtins.str status: The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.

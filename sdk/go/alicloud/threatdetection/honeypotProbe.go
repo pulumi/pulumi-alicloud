@@ -80,9 +80,9 @@ type HoneypotProbe struct {
 	ControlNodeId pulumi.StringOutput `pulumi:"controlNodeId"`
 	// Probe display name.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
-	// Configure the service.See the following `Block HoneypotBindList`.
+	// Configure the service.See the following `honeypotBindList` below.
 	HoneypotBindLists HoneypotProbeHoneypotBindListArrayOutput `pulumi:"honeypotBindLists"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	HoneypotProbeId pulumi.StringOutput `pulumi:"honeypotProbeId"`
 	// Ping scan detection. Value: **true**: Enable **false**: Disabled
 	Ping pulumi.BoolPtrOutput `pulumi:"ping"`
@@ -94,11 +94,11 @@ type HoneypotProbe struct {
 	ProxyIp pulumi.StringPtrOutput `pulumi:"proxyIp"`
 	// Listen to the IP address list.
 	ServiceIpLists pulumi.StringArrayOutput `pulumi:"serviceIpLists"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+	// Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
 	Uuid pulumi.StringPtrOutput `pulumi:"uuid"`
-	// The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+	// The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
 }
 
@@ -147,9 +147,9 @@ type honeypotProbeState struct {
 	ControlNodeId *string `pulumi:"controlNodeId"`
 	// Probe display name.
 	DisplayName *string `pulumi:"displayName"`
-	// Configure the service.See the following `Block HoneypotBindList`.
+	// Configure the service.See the following `honeypotBindList` below.
 	HoneypotBindLists []HoneypotProbeHoneypotBindList `pulumi:"honeypotBindLists"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	HoneypotProbeId *string `pulumi:"honeypotProbeId"`
 	// Ping scan detection. Value: **true**: Enable **false**: Disabled
 	Ping *bool `pulumi:"ping"`
@@ -161,11 +161,11 @@ type honeypotProbeState struct {
 	ProxyIp *string `pulumi:"proxyIp"`
 	// Listen to the IP address list.
 	ServiceIpLists []string `pulumi:"serviceIpLists"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
-	// Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+	// Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
 	Uuid *string `pulumi:"uuid"`
-	// The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+	// The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -176,9 +176,9 @@ type HoneypotProbeState struct {
 	ControlNodeId pulumi.StringPtrInput
 	// Probe display name.
 	DisplayName pulumi.StringPtrInput
-	// Configure the service.See the following `Block HoneypotBindList`.
+	// Configure the service.See the following `honeypotBindList` below.
 	HoneypotBindLists HoneypotProbeHoneypotBindListArrayInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	HoneypotProbeId pulumi.StringPtrInput
 	// Ping scan detection. Value: **true**: Enable **false**: Disabled
 	Ping pulumi.BoolPtrInput
@@ -190,11 +190,11 @@ type HoneypotProbeState struct {
 	ProxyIp pulumi.StringPtrInput
 	// Listen to the IP address list.
 	ServiceIpLists pulumi.StringArrayInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
-	// Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+	// Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
 	Uuid pulumi.StringPtrInput
-	// The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+	// The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -215,7 +215,7 @@ type honeypotProbeArgs struct {
 	ControlNodeId string `pulumi:"controlNodeId"`
 	// Probe display name.
 	DisplayName string `pulumi:"displayName"`
-	// Configure the service.See the following `Block HoneypotBindList`.
+	// Configure the service.See the following `honeypotBindList` below.
 	HoneypotBindLists []HoneypotProbeHoneypotBindList `pulumi:"honeypotBindLists"`
 	// Ping scan detection. Value: **true**: Enable **false**: Disabled
 	Ping *bool `pulumi:"ping"`
@@ -227,9 +227,9 @@ type honeypotProbeArgs struct {
 	ProxyIp *string `pulumi:"proxyIp"`
 	// Listen to the IP address list.
 	ServiceIpLists []string `pulumi:"serviceIpLists"`
-	// Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+	// Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
 	Uuid *string `pulumi:"uuid"`
-	// The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+	// The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -241,7 +241,7 @@ type HoneypotProbeArgs struct {
 	ControlNodeId pulumi.StringInput
 	// Probe display name.
 	DisplayName pulumi.StringInput
-	// Configure the service.See the following `Block HoneypotBindList`.
+	// Configure the service.See the following `honeypotBindList` below.
 	HoneypotBindLists HoneypotProbeHoneypotBindListArrayInput
 	// Ping scan detection. Value: **true**: Enable **false**: Disabled
 	Ping pulumi.BoolPtrInput
@@ -253,9 +253,9 @@ type HoneypotProbeArgs struct {
 	ProxyIp pulumi.StringPtrInput
 	// Listen to the IP address list.
 	ServiceIpLists pulumi.StringArrayInput
-	// Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+	// Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
 	Uuid pulumi.StringPtrInput
-	// The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+	// The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -361,12 +361,12 @@ func (o HoneypotProbeOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneypotProbe) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Configure the service.See the following `Block HoneypotBindList`.
+// Configure the service.See the following `honeypotBindList` below.
 func (o HoneypotProbeOutput) HoneypotBindLists() HoneypotProbeHoneypotBindListArrayOutput {
 	return o.ApplyT(func(v *HoneypotProbe) HoneypotProbeHoneypotBindListArrayOutput { return v.HoneypotBindLists }).(HoneypotProbeHoneypotBindListArrayOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o HoneypotProbeOutput) HoneypotProbeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneypotProbe) pulumi.StringOutput { return v.HoneypotProbeId }).(pulumi.StringOutput)
 }
@@ -396,17 +396,17 @@ func (o HoneypotProbeOutput) ServiceIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HoneypotProbe) pulumi.StringArrayOutput { return v.ServiceIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o HoneypotProbeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneypotProbe) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+// Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
 func (o HoneypotProbeOutput) Uuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HoneypotProbe) pulumi.StringPtrOutput { return v.Uuid }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+// The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
 func (o HoneypotProbeOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HoneypotProbe) pulumi.StringPtrOutput { return v.VpcId }).(pulumi.StringPtrOutput)
 }

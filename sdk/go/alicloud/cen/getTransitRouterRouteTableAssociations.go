@@ -11,36 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
 //
-// > **NOTE:** Available in 1.126.0+
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cen"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := cen.GetTransitRouterRouteTableAssociations(ctx, &cen.GetTransitRouterRouteTableAssociationsArgs{
-//				TransitRouterRouteTableId: pulumi.StringRef("rtb-id1"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", _default.Associations[0].ResourceType)
-//			return nil
-//		})
-//	}
-//
-// ```
+// > **NOTE:** Available since v1.126.0+
 func GetTransitRouterRouteTableAssociations(ctx *pulumi.Context, args *GetTransitRouterRouteTableAssociationsArgs, opts ...pulumi.InvokeOption) (*GetTransitRouterRouteTableAssociationsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTransitRouterRouteTableAssociationsResult
@@ -53,11 +26,11 @@ func GetTransitRouterRouteTableAssociations(ctx *pulumi.Context, args *GetTransi
 
 // A collection of arguments for invoking getTransitRouterRouteTableAssociations.
 type GetTransitRouterRouteTableAssociationsArgs struct {
-	// A list of CEN Transit Router Route Table Association IDs.
+	// A list of transit router attachment IDs.
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+	// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
 	Status *string `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -67,7 +40,7 @@ type GetTransitRouterRouteTableAssociationsArgs struct {
 	// * `VPC`: virtual private cloud (VPC)
 	// * `VBR`: virtual border router (VBR)
 	// * `TR`: transit router
-	// * `VPN`: VPN attachment
+	// * `VPN`: VPN connection
 	TransitRouterAttachmentResourceType *string `pulumi:"transitRouterAttachmentResourceType"`
 	// The ID of the route table of the Enterprise Edition transit router.
 	TransitRouterRouteTableId *string `pulumi:"transitRouterRouteTableId"`
@@ -75,20 +48,20 @@ type GetTransitRouterRouteTableAssociationsArgs struct {
 
 // A collection of values returned by getTransitRouterRouteTableAssociations.
 type GetTransitRouterRouteTableAssociationsResult struct {
-	// A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+	// (List) A list of CEN Transit Router Route Table Associations. See `associations` below.
 	Associations []GetTransitRouterRouteTableAssociationsAssociation `pulumi:"associations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN Transit Router Route Table Association IDs.
+	// (List) A list of transit router attachment IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the route table.
+	// (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
 	Status *string `pulumi:"status"`
-	// ID of the transit router attachment.
+	// (String) ID of the transit router attachment.
 	TransitRouterAttachmentId           *string `pulumi:"transitRouterAttachmentId"`
 	TransitRouterAttachmentResourceId   *string `pulumi:"transitRouterAttachmentResourceId"`
 	TransitRouterAttachmentResourceType *string `pulumi:"transitRouterAttachmentResourceType"`
-	// ID of the transit router route table.
+	// (String) ID of the transit router route table.
 	TransitRouterRouteTableId *string `pulumi:"transitRouterRouteTableId"`
 }
 
@@ -99,11 +72,11 @@ func GetTransitRouterRouteTableAssociationsOutput(ctx *pulumi.Context, args GetT
 
 // A collection of arguments for invoking getTransitRouterRouteTableAssociations.
 type GetTransitRouterRouteTableAssociationsOutputArgs struct {
-	// A list of CEN Transit Router Route Table Association IDs.
+	// A list of transit router attachment IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+	// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId pulumi.StringPtrInput `pulumi:"transitRouterAttachmentId"`
@@ -113,7 +86,7 @@ type GetTransitRouterRouteTableAssociationsOutputArgs struct {
 	// * `VPC`: virtual private cloud (VPC)
 	// * `VBR`: virtual border router (VBR)
 	// * `TR`: transit router
-	// * `VPN`: VPN attachment
+	// * `VPN`: VPN connection
 	TransitRouterAttachmentResourceType pulumi.StringPtrInput `pulumi:"transitRouterAttachmentResourceType"`
 	// The ID of the route table of the Enterprise Edition transit router.
 	TransitRouterRouteTableId pulumi.StringPtrInput `pulumi:"transitRouterRouteTableId"`
@@ -138,7 +111,7 @@ func (o GetTransitRouterRouteTableAssociationsResultOutput) ToGetTransitRouterRo
 	return o
 }
 
-// A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+// (List) A list of CEN Transit Router Route Table Associations. See `associations` below.
 func (o GetTransitRouterRouteTableAssociationsResultOutput) Associations() GetTransitRouterRouteTableAssociationsAssociationArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) []GetTransitRouterRouteTableAssociationsAssociation {
 		return v.Associations
@@ -150,7 +123,7 @@ func (o GetTransitRouterRouteTableAssociationsResultOutput) Id() pulumi.StringOu
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN Transit Router Route Table Association IDs.
+// (List) A list of transit router attachment IDs.
 func (o GetTransitRouterRouteTableAssociationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -159,12 +132,12 @@ func (o GetTransitRouterRouteTableAssociationsResultOutput) OutputFile() pulumi.
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the route table.
+// (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
 func (o GetTransitRouterRouteTableAssociationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// ID of the transit router attachment.
+// (String) ID of the transit router attachment.
 func (o GetTransitRouterRouteTableAssociationsResultOutput) TransitRouterAttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
@@ -181,7 +154,7 @@ func (o GetTransitRouterRouteTableAssociationsResultOutput) TransitRouterAttachm
 	}).(pulumi.StringPtrOutput)
 }
 
-// ID of the transit router route table.
+// (String) ID of the transit router route table.
 func (o GetTransitRouterRouteTableAssociationsResultOutput) TransitRouterRouteTableId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsResult) *string { return v.TransitRouterRouteTableId }).(pulumi.StringPtrOutput)
 }

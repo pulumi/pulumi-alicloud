@@ -54,7 +54,7 @@ class GetAddressBooksResult:
     @pulumi.getter
     def books(self) -> Sequence['outputs.GetAddressBooksBookResult']:
         """
-        A list of Cloud Firewall Address Books. Each element contains the following attributes:
+        A list of Cloud Firewall Address Books.
         """
         return pulumi.get(self, "books")
 
@@ -62,7 +62,7 @@ class GetAddressBooksResult:
     @pulumi.getter(name="groupType")
     def group_type(self) -> Optional[_builtins.str]:
         """
-        The type of the Address Book.
+        (String) The type of the Address Book.
         """
         return pulumi.get(self, "group_type")
 
@@ -88,7 +88,7 @@ class GetAddressBooksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Address Book names.
+        (List) A list of Address Book names.
         """
         return pulumi.get(self, "names")
 
@@ -150,7 +150,8 @@ def get_address_books(group_type: Optional[_builtins.str] = None,
 
 
     :param _builtins.str group_type: The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-           **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+           
+           > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
     :param Sequence[_builtins.str] ids: A list of Address Book IDs.
     :param _builtins.str name_regex: A regex string to filter results Address Book name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -208,7 +209,8 @@ def get_address_books_output(group_type: pulumi.Input[Optional[_builtins.str]] =
 
 
     :param _builtins.str group_type: The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-           **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+           
+           > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
     :param Sequence[_builtins.str] ids: A list of Address Book IDs.
     :param _builtins.str name_regex: A regex string to filter results Address Book name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

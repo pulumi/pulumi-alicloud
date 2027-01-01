@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate.Outputs
     public sealed class ApplyDomainValidationList
     {
         /// <summary>
-        /// The record value used when the domain is validated through a CNAME record.
+        /// (String) The record value used when the domain is validated through a CNAME record.
         /// </summary>
         public readonly string? Cname;
         /// <summary>
-        /// The host record used when the domain is validated through a CNAME record.
+        /// (String) The host record used when the domain is validated through a CNAME record.
         /// </summary>
         public readonly string? CnameKey;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate.Outputs
         /// </summary>
         public readonly string? Domain;
         /// <summary>
-        /// The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+        /// (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
         /// </summary>
         public readonly string? RootDomain;
         /// <summary>
-        /// The host record of the validation record.
+        /// (String) The host record of the validation record.
         /// </summary>
         public readonly string? ValidationKey;
         /// <summary>
-        /// The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+        /// (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
         /// </summary>
         public readonly string? ValidationType;
         /// <summary>
-        /// The value of the validation record.
+        /// (String) The value of the validation record.
         /// </summary>
         public readonly string? ValidationValue;
 

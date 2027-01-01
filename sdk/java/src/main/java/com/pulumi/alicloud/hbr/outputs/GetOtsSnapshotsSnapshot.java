@@ -11,254 +11,254 @@ import java.util.Objects;
 @CustomType
 public final class GetOtsSnapshotsSnapshot {
     /**
-     * @return The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+     * @return (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
      * 
      */
     private String actualBytes;
     /**
-     * @return The backup type. Valid value: `COMPLETE`, which indicates full backup.
+     * @return (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
      * 
      */
     private String backupType;
     /**
-     * @return The total amount of data. Unit: bytes.
+     * @return (String) The total amount of data. Unit: bytes.
      * 
      */
     private String bytesTotal;
     /**
-     * @return The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     private String completeTime;
     /**
-     * @return The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     private String createTime;
     /**
-     * @return The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     private String createdTime;
     /**
-     * @return The ID of the backup snapshot.
+     * @return (String) The ID of the backup snapshot.
      * 
      */
     private String id;
     /**
-     * @return The name of the Table store instance.
+     * @return (String) The name of the Table store instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The ID of the backup job.
+     * @return (String) The ID of the backup job.
      * 
      */
     private String jobId;
     /**
-     * @return The hash value of the parent backup snapshot.
+     * @return (String) The hash value of the parent backup snapshot.
      * 
      */
     private String parentSnapshotHash;
     /**
-     * @return The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+     * @return (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
      * 
      */
     private String rangeEnd;
     /**
-     * @return The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+     * @return (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
      * 
      */
     private String rangeStart;
     /**
-     * @return The retention period of the backup snapshot.
+     * @return (String) The retention period of the backup snapshot.
      * 
      */
     private String retention;
     /**
-     * @return The hash value of the backup snapshot.
+     * @return (String) The hash value of the backup snapshot.
      * 
      */
     private String snapshotHash;
     /**
-     * @return The ID of the backup snapshot.
+     * @return (String) The ID of the backup snapshot.
      * 
      */
     private String snapshotId;
     /**
-     * @return The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+     * @return (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
      * 
      */
     private String sourceType;
     /**
-     * @return The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+     * @return The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
      * 
      */
     private String startTime;
     /**
-     * @return The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+     * @return (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
      * 
      */
     private String status;
     /**
-     * @return The name of the table in the Table store instance.
+     * @return (String) The name of the table in the Table store instance.
      * 
      */
     private String tableName;
     /**
-     * @return The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of the backup vault that stores the backup snapshot.
+     * @return (String) The ID of the backup vault that stores the backup snapshot.
      * 
      */
     private String vaultId;
 
     private GetOtsSnapshotsSnapshot() {}
     /**
-     * @return The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+     * @return (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
      * 
      */
     public String actualBytes() {
         return this.actualBytes;
     }
     /**
-     * @return The backup type. Valid value: `COMPLETE`, which indicates full backup.
+     * @return (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return The total amount of data. Unit: bytes.
+     * @return (String) The total amount of data. Unit: bytes.
      * 
      */
     public String bytesTotal() {
         return this.bytesTotal;
     }
     /**
-     * @return The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     public String completeTime() {
         return this.completeTime;
     }
     /**
-     * @return The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return The ID of the backup snapshot.
+     * @return (String) The ID of the backup snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the Table store instance.
+     * @return (String) The name of the Table store instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The ID of the backup job.
+     * @return (String) The ID of the backup job.
      * 
      */
     public String jobId() {
         return this.jobId;
     }
     /**
-     * @return The hash value of the parent backup snapshot.
+     * @return (String) The hash value of the parent backup snapshot.
      * 
      */
     public String parentSnapshotHash() {
         return this.parentSnapshotHash;
     }
     /**
-     * @return The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+     * @return (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
      * 
      */
     public String rangeEnd() {
         return this.rangeEnd;
     }
     /**
-     * @return The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+     * @return (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
      * 
      */
     public String rangeStart() {
         return this.rangeStart;
     }
     /**
-     * @return The retention period of the backup snapshot.
+     * @return (String) The retention period of the backup snapshot.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return The hash value of the backup snapshot.
+     * @return (String) The hash value of the backup snapshot.
      * 
      */
     public String snapshotHash() {
         return this.snapshotHash;
     }
     /**
-     * @return The ID of the backup snapshot.
+     * @return (String) The ID of the backup snapshot.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+     * @return (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+     * @return The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+     * @return (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The name of the table in the Table store instance.
+     * @return (String) The name of the table in the Table store instance.
      * 
      */
     public String tableName() {
         return this.tableName;
     }
     /**
-     * @return The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+     * @return (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of the backup vault that stores the backup snapshot.
+     * @return (String) The ID of the backup vault that stores the backup snapshot.
      * 
      */
     public String vaultId() {

@@ -111,7 +111,7 @@ export class CustomImage extends pulumi.CustomResource {
     /**
      * The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      *
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * > **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      */
     declare public readonly status: pulumi.Output<string | undefined>;
     /**
@@ -178,7 +178,7 @@ export interface CustomImageState {
     /**
      * The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      *
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * > **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -206,7 +206,7 @@ export interface CustomImageArgs {
     /**
      * The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      *
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * > **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      */
     status?: pulumi.Input<string | undefined>;
     /**

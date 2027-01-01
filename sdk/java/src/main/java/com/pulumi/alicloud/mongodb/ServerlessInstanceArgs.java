@@ -131,14 +131,18 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      * 
      */
     @Import(name="maintainEndTime")
     private @Nullable Output<String> maintainEndTime;
 
     /**
-     * @return The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * @return The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      * 
      */
     public Optional<Output<String>> maintainEndTime() {
@@ -206,14 +210,14 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * An array that consists of the information of IP whitelists.
+     * An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      * 
      */
     @Import(name="securityIpGroups")
     private @Nullable Output<List<ServerlessInstanceSecurityIpGroupArgs>> securityIpGroups;
 
     /**
-     * @return An array that consists of the information of IP whitelists.
+     * @return An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      * 
      */
     public Optional<Output<List<ServerlessInstanceSecurityIpGroupArgs>>> securityIpGroups() {
@@ -488,7 +492,9 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param maintainEndTime The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+         * @param maintainEndTime The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+         * 
+         * &gt; **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
          * 
          * @return builder
          * 
@@ -499,7 +505,9 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param maintainEndTime The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+         * @param maintainEndTime The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+         * 
+         * &gt; **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
          * 
          * @return builder
          * 
@@ -593,7 +601,7 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityIpGroups An array that consists of the information of IP whitelists.
+         * @param securityIpGroups An array that consists of the information of IP whitelists. See `securityIpGroups` below.
          * 
          * @return builder
          * 
@@ -604,7 +612,7 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityIpGroups An array that consists of the information of IP whitelists.
+         * @param securityIpGroups An array that consists of the information of IP whitelists. See `securityIpGroups` below.
          * 
          * @return builder
          * 
@@ -614,7 +622,7 @@ public final class ServerlessInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityIpGroups An array that consists of the information of IP whitelists.
+         * @param securityIpGroups An array that consists of the information of IP whitelists. See `securityIpGroups` below.
          * 
          * @return builder
          * 

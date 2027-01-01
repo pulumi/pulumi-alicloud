@@ -114,14 +114,14 @@ public class GlobalSecurityIpGroup extends com.pulumi.resources.CustomResource {
         return this.globalIpList;
     }
     /**
-     * The region ID of the IP whitelist template.
+     * (String) The region ID of the IP whitelist template.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the IP whitelist template.
+     * @return (String) The region ID of the IP whitelist template.
      * 
      */
     public Output<String> regionId() {

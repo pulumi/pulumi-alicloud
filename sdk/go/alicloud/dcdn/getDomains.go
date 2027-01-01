@@ -13,7 +13,7 @@ import (
 
 // Provides a collection of DCDN Domains to the specified filters.
 //
-// > **NOTE:** Available since 1.94.0.
+// > **NOTE:** Available since v1.94.0.
 //
 // ## Example Usage
 //
@@ -59,7 +59,7 @@ type GetDomainsArgs struct {
 	ChangeEndTime *string `pulumi:"changeEndTime"`
 	// The start time of the update. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	ChangeStartTime *string `pulumi:"changeStartTime"`
-	// Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+	// Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
 	CheckDomainShow *bool `pulumi:"checkDomainShow"`
 	// The search method. Default value: `fuzzyMatch`. Valid values: `fuzzyMatch`, `preMatch`, `sufMatch`, `fullMatch`.
 	DomainSearchType *string `pulumi:"domainSearchType"`
@@ -73,8 +73,9 @@ type GetDomainsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	SecurityToken   *string `pulumi:"securityToken"`
-	// The status of DCDN Domain.
+	// The security token.
+	SecurityToken *string `pulumi:"securityToken"`
+	// The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status *string `pulumi:"status"`
 }
 
@@ -84,21 +85,21 @@ type GetDomainsResult struct {
 	ChangeStartTime  *string `pulumi:"changeStartTime"`
 	CheckDomainShow  *bool   `pulumi:"checkDomainShow"`
 	DomainSearchType *string `pulumi:"domainSearchType"`
-	// A list of domains. Each element contains the following attributes:
+	// A list of domains.
 	Domains       []GetDomainsDomain `pulumi:"domains"`
 	EnableDetails *bool              `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list ids of DCDN Domain.
+	// (List) A list ids of DCDN Domain.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of DCDN Domain names.
+	// (List) A list of DCDN Domain names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SecurityToken   *string `pulumi:"securityToken"`
-	// The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
+	// (String) The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
 	Status *string `pulumi:"status"`
 }
 
@@ -113,7 +114,7 @@ type GetDomainsOutputArgs struct {
 	ChangeEndTime pulumi.StringPtrInput `pulumi:"changeEndTime"`
 	// The start time of the update. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	ChangeStartTime pulumi.StringPtrInput `pulumi:"changeStartTime"`
-	// Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+	// Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
 	CheckDomainShow pulumi.BoolPtrInput `pulumi:"checkDomainShow"`
 	// The search method. Default value: `fuzzyMatch`. Valid values: `fuzzyMatch`, `preMatch`, `sufMatch`, `fullMatch`.
 	DomainSearchType pulumi.StringPtrInput `pulumi:"domainSearchType"`
@@ -127,8 +128,9 @@ type GetDomainsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	SecurityToken   pulumi.StringPtrInput `pulumi:"securityToken"`
-	// The status of DCDN Domain.
+	// The security token.
+	SecurityToken pulumi.StringPtrInput `pulumi:"securityToken"`
+	// The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -167,7 +169,7 @@ func (o GetDomainsResultOutput) DomainSearchType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.DomainSearchType }).(pulumi.StringPtrOutput)
 }
 
-// A list of domains. Each element contains the following attributes:
+// A list of domains.
 func (o GetDomainsResultOutput) Domains() GetDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []GetDomainsDomain { return v.Domains }).(GetDomainsDomainArrayOutput)
 }
@@ -181,7 +183,7 @@ func (o GetDomainsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list ids of DCDN Domain.
+// (List) A list ids of DCDN Domain.
 func (o GetDomainsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -190,7 +192,7 @@ func (o GetDomainsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of DCDN Domain names.
+// (List) A list of DCDN Domain names.
 func (o GetDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -199,7 +201,7 @@ func (o GetDomainsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetDomainsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -208,7 +210,7 @@ func (o GetDomainsResultOutput) SecurityToken() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.SecurityToken }).(pulumi.StringPtrOutput)
 }
 
-// The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
+// (String) The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
 func (o GetDomainsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

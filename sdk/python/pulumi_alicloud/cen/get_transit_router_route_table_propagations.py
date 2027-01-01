@@ -27,7 +27,7 @@ class GetTransitRouterRouteTablePropagationsResult:
     """
     A collection of values returned by getTransitRouterRouteTablePropagations.
     """
-    def __init__(__self__, id=None, ids=None, output_file=None, propagations=None, status=None, transit_router_attachment_id=None, transit_router_route_table_id=None):
+    def __init__(__self__, id=None, ids=None, output_file=None, propagations=None, status=None, transit_router_attachment_id=None, transit_router_attachment_resource_id=None, transit_router_attachment_resource_type=None, transit_router_route_table_id=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -46,6 +46,12 @@ class GetTransitRouterRouteTablePropagationsResult:
         if transit_router_attachment_id and not isinstance(transit_router_attachment_id, str):
             raise TypeError("Expected argument 'transit_router_attachment_id' to be a str")
         pulumi.set(__self__, "transit_router_attachment_id", transit_router_attachment_id)
+        if transit_router_attachment_resource_id and not isinstance(transit_router_attachment_resource_id, str):
+            raise TypeError("Expected argument 'transit_router_attachment_resource_id' to be a str")
+        pulumi.set(__self__, "transit_router_attachment_resource_id", transit_router_attachment_resource_id)
+        if transit_router_attachment_resource_type and not isinstance(transit_router_attachment_resource_type, str):
+            raise TypeError("Expected argument 'transit_router_attachment_resource_type' to be a str")
+        pulumi.set(__self__, "transit_router_attachment_resource_type", transit_router_attachment_resource_type)
         if transit_router_route_table_id and not isinstance(transit_router_route_table_id, str):
             raise TypeError("Expected argument 'transit_router_route_table_id' to be a str")
         pulumi.set(__self__, "transit_router_route_table_id", transit_router_route_table_id)
@@ -72,7 +78,7 @@ class GetTransitRouterRouteTablePropagationsResult:
     @pulumi.getter
     def propagations(self) -> Sequence['outputs.GetTransitRouterRouteTablePropagationsPropagationResult']:
         """
-        A list of Transit Router Route Table Propagations. Each element contains the following attributes:
+        A list of Transit Router Route Table Propagations.
         """
         return pulumi.get(self, "propagations")
 
@@ -80,7 +86,7 @@ class GetTransitRouterRouteTablePropagationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the route learning correlation.
+        (String) The status of the route learning correlation.
         """
         return pulumi.get(self, "status")
 
@@ -88,15 +94,25 @@ class GetTransitRouterRouteTablePropagationsResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the network instance connection.
+        (String) The ID of the network instance connection.
         """
         return pulumi.get(self, "transit_router_attachment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterAttachmentResourceId")
+    def transit_router_attachment_resource_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "transit_router_attachment_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterAttachmentResourceType")
+    def transit_router_attachment_resource_type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "transit_router_attachment_resource_type")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteTableId")
     def transit_router_route_table_id(self) -> _builtins.str:
         """
-        The ID of the route table of the Enterprise Edition transit router.
+        (String) The ID of the route table of the Enterprise Edition transit router.
         """
         return pulumi.get(self, "transit_router_route_table_id")
 
@@ -113,6 +129,8 @@ class AwaitableGetTransitRouterRouteTablePropagationsResult(GetTransitRouterRout
             propagations=self.propagations,
             status=self.status,
             transit_router_attachment_id=self.transit_router_attachment_id,
+            transit_router_attachment_resource_id=self.transit_router_attachment_resource_id,
+            transit_router_attachment_resource_type=self.transit_router_attachment_resource_type,
             transit_router_route_table_id=self.transit_router_route_table_id)
 
 
@@ -120,6 +138,8 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
                                                 output_file: Optional[_builtins.str] = None,
                                                 status: Optional[_builtins.str] = None,
                                                 transit_router_attachment_id: Optional[_builtins.str] = None,
+                                                transit_router_attachment_resource_id: Optional[_builtins.str] = None,
+                                                transit_router_attachment_resource_type: Optional[_builtins.str] = None,
                                                 transit_router_route_table_id: Optional[_builtins.str] = None,
                                                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTransitRouterRouteTablePropagationsResult:
     """
@@ -134,44 +154,56 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
-    import pulumi_random as random
 
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-    default_integer = random.Integer("default",
-        min=1,
-        max=2999)
+    default = alicloud.cen.get_transit_router_available_resources()
+    master_zone = default.resources[0].master_zones[0]
+    slave_zone = default.resources[0].slave_zones[1]
+    default_network = alicloud.vpc.Network("default",
+        vpc_name=name,
+        cidr_block="192.168.0.0/16")
+    default_master = alicloud.vpc.Switch("default_master",
+        vswitch_name=name,
+        cidr_block="192.168.1.0/24",
+        vpc_id=default_network.id,
+        zone_id=master_zone)
+    default_switch = alicloud.vpc.Switch("default",
+        vswitch_name=name,
+        cidr_block="192.168.2.0/24",
+        vpc_id=default_network.id,
+        zone_id=slave_zone)
     default_instance = alicloud.cen.Instance("default",
         cen_instance_name=name,
         protection_level="REDUCED")
     default_transit_router = alicloud.cen.TransitRouter("default", cen_id=default_instance.id)
-    default_virtual_border_router = alicloud.expressconnect.VirtualBorderRouter("default",
-        local_gateway_ip="10.0.0.1",
-        peer_gateway_ip="10.0.0.2",
-        peering_subnet_mask="255.255.255.252",
-        physical_connection_id=default.connections[0].id,
-        virtual_border_router_name=name,
-        vlan_id=default_integer["id"],
-        min_rx_interval=1000,
-        min_tx_interval=1000,
-        detect_multiplier=10)
-    default_transit_router_vbr_attachment = alicloud.cen.TransitRouterVbrAttachment("default",
+    default_transit_router_vpc_attachment = alicloud.cen.TransitRouterVpcAttachment("default",
         cen_id=default_instance.id,
+        vpc_id=default_network.id,
         transit_router_id=default_transit_router.transit_router_id,
-        vbr_id=default_virtual_border_router.id,
-        auto_publish_route_enabled=True,
         transit_router_attachment_name=name,
-        transit_router_attachment_description=name)
+        transit_router_attachment_description=name,
+        zone_mappings=[
+            {
+                "vswitch_id": default_master.id,
+                "zone_id": master_zone,
+            },
+            {
+                "vswitch_id": default_switch.id,
+                "zone_id": slave_zone,
+            },
+        ])
     default_transit_router_route_table = alicloud.cen.TransitRouterRouteTable("default",
         transit_router_id=default_transit_router.transit_router_id,
         transit_router_route_table_name=name)
     default_transit_router_route_table_propagation = alicloud.cen.TransitRouterRouteTablePropagation("default",
-        transit_router_attachment_id=default_transit_router_vbr_attachment.transit_router_attachment_id,
+        transit_router_attachment_id=default_transit_router_vpc_attachment.transit_router_attachment_id,
         transit_router_route_table_id=default_transit_router_route_table.transit_router_route_table_id)
     ids = alicloud.cen.get_transit_router_route_table_propagations_output(transit_router_route_table_id=default_transit_router_route_table_propagation.transit_router_route_table_id,
+        transit_router_attachment_resource_id=default_network.id,
+        transit_router_attachment_resource_type="VPC",
         ids=[default_transit_router_route_table_propagation.transit_router_attachment_id])
     pulumi.export("cenTransitRouterRouteTablePropagationId0", ids.propagations[0].id)
     ```
@@ -181,6 +213,8 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the route learning correlation. Valid values: `Active`, `Enabling`, `Disabling`.
     :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
+    :param _builtins.str transit_router_attachment_resource_id: The ID of the network instance.
+    :param _builtins.str transit_router_attachment_resource_type: The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
     :param _builtins.str transit_router_route_table_id: The ID of the route table of the Enterprise Edition transit router.
     """
     __args__ = dict()
@@ -188,6 +222,8 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
     __args__['outputFile'] = output_file
     __args__['status'] = status
     __args__['transitRouterAttachmentId'] = transit_router_attachment_id
+    __args__['transitRouterAttachmentResourceId'] = transit_router_attachment_resource_id
+    __args__['transitRouterAttachmentResourceType'] = transit_router_attachment_resource_type
     __args__['transitRouterRouteTableId'] = transit_router_route_table_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('alicloud:cen/getTransitRouterRouteTablePropagations:getTransitRouterRouteTablePropagations', __args__, opts=opts, typ=GetTransitRouterRouteTablePropagationsResult).value
@@ -199,11 +235,15 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
         propagations=pulumi.get(__ret__, 'propagations'),
         status=pulumi.get(__ret__, 'status'),
         transit_router_attachment_id=pulumi.get(__ret__, 'transit_router_attachment_id'),
+        transit_router_attachment_resource_id=pulumi.get(__ret__, 'transit_router_attachment_resource_id'),
+        transit_router_attachment_resource_type=pulumi.get(__ret__, 'transit_router_attachment_resource_type'),
         transit_router_route_table_id=pulumi.get(__ret__, 'transit_router_route_table_id'))
 def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                                        status: pulumi.Input[Optional[_builtins.str]] = None,
                                                        transit_router_attachment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       transit_router_attachment_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       transit_router_attachment_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                        transit_router_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterRouteTablePropagationsResult]:
     """
@@ -218,44 +258,56 @@ def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optiona
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
-    import pulumi_random as random
 
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-    default_integer = random.Integer("default",
-        min=1,
-        max=2999)
+    default = alicloud.cen.get_transit_router_available_resources()
+    master_zone = default.resources[0].master_zones[0]
+    slave_zone = default.resources[0].slave_zones[1]
+    default_network = alicloud.vpc.Network("default",
+        vpc_name=name,
+        cidr_block="192.168.0.0/16")
+    default_master = alicloud.vpc.Switch("default_master",
+        vswitch_name=name,
+        cidr_block="192.168.1.0/24",
+        vpc_id=default_network.id,
+        zone_id=master_zone)
+    default_switch = alicloud.vpc.Switch("default",
+        vswitch_name=name,
+        cidr_block="192.168.2.0/24",
+        vpc_id=default_network.id,
+        zone_id=slave_zone)
     default_instance = alicloud.cen.Instance("default",
         cen_instance_name=name,
         protection_level="REDUCED")
     default_transit_router = alicloud.cen.TransitRouter("default", cen_id=default_instance.id)
-    default_virtual_border_router = alicloud.expressconnect.VirtualBorderRouter("default",
-        local_gateway_ip="10.0.0.1",
-        peer_gateway_ip="10.0.0.2",
-        peering_subnet_mask="255.255.255.252",
-        physical_connection_id=default.connections[0].id,
-        virtual_border_router_name=name,
-        vlan_id=default_integer["id"],
-        min_rx_interval=1000,
-        min_tx_interval=1000,
-        detect_multiplier=10)
-    default_transit_router_vbr_attachment = alicloud.cen.TransitRouterVbrAttachment("default",
+    default_transit_router_vpc_attachment = alicloud.cen.TransitRouterVpcAttachment("default",
         cen_id=default_instance.id,
+        vpc_id=default_network.id,
         transit_router_id=default_transit_router.transit_router_id,
-        vbr_id=default_virtual_border_router.id,
-        auto_publish_route_enabled=True,
         transit_router_attachment_name=name,
-        transit_router_attachment_description=name)
+        transit_router_attachment_description=name,
+        zone_mappings=[
+            {
+                "vswitch_id": default_master.id,
+                "zone_id": master_zone,
+            },
+            {
+                "vswitch_id": default_switch.id,
+                "zone_id": slave_zone,
+            },
+        ])
     default_transit_router_route_table = alicloud.cen.TransitRouterRouteTable("default",
         transit_router_id=default_transit_router.transit_router_id,
         transit_router_route_table_name=name)
     default_transit_router_route_table_propagation = alicloud.cen.TransitRouterRouteTablePropagation("default",
-        transit_router_attachment_id=default_transit_router_vbr_attachment.transit_router_attachment_id,
+        transit_router_attachment_id=default_transit_router_vpc_attachment.transit_router_attachment_id,
         transit_router_route_table_id=default_transit_router_route_table.transit_router_route_table_id)
     ids = alicloud.cen.get_transit_router_route_table_propagations_output(transit_router_route_table_id=default_transit_router_route_table_propagation.transit_router_route_table_id,
+        transit_router_attachment_resource_id=default_network.id,
+        transit_router_attachment_resource_type="VPC",
         ids=[default_transit_router_route_table_propagation.transit_router_attachment_id])
     pulumi.export("cenTransitRouterRouteTablePropagationId0", ids.propagations[0].id)
     ```
@@ -265,6 +317,8 @@ def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optiona
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the route learning correlation. Valid values: `Active`, `Enabling`, `Disabling`.
     :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
+    :param _builtins.str transit_router_attachment_resource_id: The ID of the network instance.
+    :param _builtins.str transit_router_attachment_resource_type: The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
     :param _builtins.str transit_router_route_table_id: The ID of the route table of the Enterprise Edition transit router.
     """
     __args__ = dict()
@@ -272,6 +326,8 @@ def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optiona
     __args__['outputFile'] = output_file
     __args__['status'] = status
     __args__['transitRouterAttachmentId'] = transit_router_attachment_id
+    __args__['transitRouterAttachmentResourceId'] = transit_router_attachment_resource_id
+    __args__['transitRouterAttachmentResourceType'] = transit_router_attachment_resource_type
     __args__['transitRouterRouteTableId'] = transit_router_route_table_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('alicloud:cen/getTransitRouterRouteTablePropagations:getTransitRouterRouteTablePropagations', __args__, opts=opts, typ=GetTransitRouterRouteTablePropagationsResult)
@@ -282,4 +338,6 @@ def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optiona
         propagations=pulumi.get(__response__, 'propagations'),
         status=pulumi.get(__response__, 'status'),
         transit_router_attachment_id=pulumi.get(__response__, 'transit_router_attachment_id'),
+        transit_router_attachment_resource_id=pulumi.get(__response__, 'transit_router_attachment_resource_id'),
+        transit_router_attachment_resource_type=pulumi.get(__response__, 'transit_router_attachment_resource_type'),
         transit_router_route_table_id=pulumi.get(__response__, 'transit_router_route_table_id')))

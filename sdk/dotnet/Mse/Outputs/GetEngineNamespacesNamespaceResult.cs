@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Mse.Outputs
     public sealed class GetEngineNamespacesNamespaceResult
     {
         /// <summary>
-        /// The Number of Configuration of the Namespace.
+        /// (Int) The Number of Configuration of the Namespace.
         /// </summary>
         public readonly int ConfigCount;
         /// <summary>
-        /// The ID of the Engine Namespace. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;`.
+        /// (String) The ID of the Engine Namespace. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The description of the Namespace.
+        /// (String) The description of the Namespace.
         /// </summary>
         public readonly string NamespaceDesc;
         /// <summary>
-        /// The id of Namespace.
+        /// (String) The id of Namespace.
         /// </summary>
         public readonly string NamespaceId;
         /// <summary>
-        /// The name of the Namespace.
+        /// (String) The name of the Namespace.
         /// </summary>
         public readonly string NamespaceShowName;
         /// <summary>
-        /// The Quota of the Namespace.
+        /// (Int) The Quota of the Namespace.
         /// </summary>
         public readonly int Quota;
         /// <summary>
-        /// The number of active services.
+        /// (String) The number of active services.
         /// </summary>
         public readonly string ServiceCount;
         /// <summary>
-        /// The type of the Namespace, the value is as follows:
+        /// (Int) The type of the Namespace, the value is as follows:
         /// - '0': Global Configuration.
         /// - '1': default namespace.
         /// - '2': Custom Namespace.

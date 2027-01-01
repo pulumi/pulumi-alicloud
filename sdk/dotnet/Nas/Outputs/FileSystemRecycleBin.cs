@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class FileSystemRecycleBin
     {
         /// <summary>
-        /// Recycle Bin open time
+        /// (String) Recycle Bin open time
         /// </summary>
         public readonly string? EnableTime;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly int? ReservedDays;
         /// <summary>
-        /// Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+        /// (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
         /// </summary>
         public readonly int? SecondarySize;
         /// <summary>
-        /// The amount of files stored in the Recycle Bin. Unit: Byte.
+        /// (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
         /// </summary>
         public readonly int? Size;
         /// <summary>

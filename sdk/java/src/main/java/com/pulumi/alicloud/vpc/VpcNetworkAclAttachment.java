@@ -149,14 +149,14 @@ public class VpcNetworkAclAttachment extends com.pulumi.resources.CustomResource
         return this.resourceType;
     }
     /**
-     * The status of the Network Acl Attachment.
+     * (String) The status of the Network Acl Attachment.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Network Acl Attachment.
+     * @return (String) The status of the Network Acl Attachment.
      * 
      */
     public Output<String> status() {

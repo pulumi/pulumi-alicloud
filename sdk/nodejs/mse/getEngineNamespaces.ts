@@ -94,7 +94,7 @@ export interface GetEngineNamespacesArgs {
     /**
      * File name where to save data source results (after running `pulumi preview`).
      *
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * > **NOTE:** You must set `clusterId` or `instanceId` or both.
      */
     outputFile?: string;
 }
@@ -112,7 +112,7 @@ export interface GetEngineNamespacesResult {
     readonly ids: string[];
     readonly instanceId?: string;
     /**
-     * A list of Mse Engine Namespaces. Each element contains the following attributes:
+     * A list of Mse Engine Namespaces.
      */
     readonly namespaces: outputs.mse.GetEngineNamespacesNamespace[];
     readonly outputFile?: string;
@@ -205,7 +205,7 @@ export interface GetEngineNamespacesOutputArgs {
     /**
      * File name where to save data source results (after running `pulumi preview`).
      *
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * > **NOTE:** You must set `clusterId` or `instanceId` or both.
      */
     outputFile?: pulumi.Input<string | undefined>;
 }

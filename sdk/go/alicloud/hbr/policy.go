@@ -89,7 +89,7 @@ import (
 type Policy struct {
 	pulumi.CustomResourceState
 
-	// Policy creation time
+	// (String) Policy creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The policy description.
 	PolicyDescription pulumi.StringPtrOutput `pulumi:"policyDescription"`
@@ -131,7 +131,7 @@ func GetPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Policy resources.
 type policyState struct {
-	// Policy creation time
+	// (String) Policy creation time
 	CreateTime *string `pulumi:"createTime"`
 	// The policy description.
 	PolicyDescription *string `pulumi:"policyDescription"`
@@ -144,7 +144,7 @@ type policyState struct {
 }
 
 type PolicyState struct {
-	// Policy creation time
+	// (String) Policy creation time
 	CreateTime pulumi.StringPtrInput
 	// The policy description.
 	PolicyDescription pulumi.StringPtrInput
@@ -276,7 +276,7 @@ func (o PolicyOutput) ToPolicyOutputWithContext(ctx context.Context) PolicyOutpu
 	return o
 }
 
-// Policy creation time
+// (String) Policy creation time
 func (o PolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

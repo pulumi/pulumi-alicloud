@@ -26,7 +26,7 @@ public final class BgpPolicyContentSourceBlockList {
      */
     private Integer exceedLimitTimes;
     /**
-     * @return Type
+     * @return The type of the policy, for example `l4`.
      * 
      */
     private Integer type;
@@ -54,7 +54,7 @@ public final class BgpPolicyContentSourceBlockList {
         return this.exceedLimitTimes;
     }
     /**
-     * @return Type
+     * @return The type of the policy, for example `l4`.
      * 
      */
     public Integer type() {

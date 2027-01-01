@@ -198,14 +198,14 @@ public class AlidnsCloudGtmAddress extends com.pulumi.resources.CustomResource {
         return this.availableMode;
     }
     /**
-     * The creation time of the address.
+     * (String) The creation time of the address.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the address.
+     * @return (String) The creation time of the address.
      * 
      */
     public Output<String> createTime() {

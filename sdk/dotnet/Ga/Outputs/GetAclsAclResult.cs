@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAclsAclAclEntryResult> AclEntries;
         /// <summary>
-        /// The  ID of the Acl.
+        /// (String) The  ID of the Acl.
         /// </summary>
         public readonly string AclId;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AclName;
         /// <summary>
-        /// The address ip version.
+        /// (String) The address ip version.
         /// </summary>
         public readonly string AddressIpVersion;
         /// <summary>
-        /// The ID of the Acl. Its value is same as `AclId`.
+        /// (String) The ID of the Acl. Its value is same as `AclId`.
         /// </summary>
         public readonly string Id;
         /// <summary>

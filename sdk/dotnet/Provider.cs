@@ -164,11 +164,16 @@ namespace Pulumi.AliCloud
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
 
-        [Input("assumeRole", json: true)]
-        public Input<Inputs.ProviderAssumeRoleArgs>? AssumeRole { get; set; }
-
         [Input("assumeRoleWithOidc", json: true)]
         public Input<Inputs.ProviderAssumeRoleWithOidcArgs>? AssumeRoleWithOidc { get; set; }
+
+        [Input("assumeRoles", json: true)]
+        private InputList<Inputs.ProviderAssumeRoleArgs>? _assumeRoles;
+        public InputList<Inputs.ProviderAssumeRoleArgs> AssumeRoles
+        {
+            get => _assumeRoles ?? (_assumeRoles = new InputList<Inputs.ProviderAssumeRoleArgs>());
+            set => _assumeRoles = value;
+        }
 
         /// <summary>
         /// The maximum timeout of the client connection server.

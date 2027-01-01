@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig {
     /**
-     * @return The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+     * @return (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
      * 
      */
     private String ipsecAuthAlg;
     /**
-     * @return The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+     * @return (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
      * 
      */
     private String ipsecEncAlg;
     /**
-     * @return The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+     * @return (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
      * 
      */
     private Integer ipsecLifetime;
     /**
-     * @return The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+     * @return (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
      * 
      */
     private String ipsecPfs;
 
     private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig() {}
     /**
-     * @return The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+     * @return (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
      * 
      */
     public String ipsecAuthAlg() {
         return this.ipsecAuthAlg;
     }
     /**
-     * @return The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+     * @return (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
      * 
      */
     public String ipsecEncAlg() {
         return this.ipsecEncAlg;
     }
     /**
-     * @return The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+     * @return (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
      * 
      */
     public Integer ipsecLifetime() {
         return this.ipsecLifetime;
     }
     /**
-     * @return The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+     * @return (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
      * 
      */
     public String ipsecPfs() {

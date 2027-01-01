@@ -34,8 +34,14 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.random.Id;
+ * import com.pulumi.random.IdArgs;
  * import com.pulumi.alicloud.cms.MonitorGroup;
  * import com.pulumi.alicloud.cms.MonitorGroupArgs;
+ * import com.pulumi.alicloud.resourcemanager.ResourceGroup;
+ * import com.pulumi.alicloud.resourcemanager.ResourceGroupArgs;
+ * import com.pulumi.alicloud.cms.AlarmContactGroup;
+ * import com.pulumi.alicloud.cms.AlarmContactGroupArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -49,14 +55,27 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new MonitorGroup("example", MonitorGroupArgs.builder()
- *             .monitorGroupName("tf-example-accmonitorgroup")
+ *         var example = new Id("example", IdArgs.builder()
+ *             .byteLength(4)
  *             .build());
  * 
- *         var default2 = new MonitorGroup("default2", MonitorGroupArgs.builder()
- *             .contactGroups("your_contact_groups")
- *             .resourceGroupId("your_resource_group_id")
- *             .resourceGroupName("resource_group_name")
+ *         var exampleMonitorGroup = new MonitorGroup("exampleMonitorGroup", MonitorGroupArgs.builder()
+ *             .monitorGroupName(String.format("tf-example-monitor-%s", example.get("hex")))
+ *             .build());
+ * 
+ *         var exampleResourceGroup = new ResourceGroup("exampleResourceGroup", ResourceGroupArgs.builder()
+ *             .resourceGroupName(String.format("tf-example-cms-%s", example.get("hex")))
+ *             .displayName(String.format("CMS example %s", example.get("hex")))
+ *             .build());
+ * 
+ *         var exampleAlarmContactGroup = new AlarmContactGroup("exampleAlarmContactGroup", AlarmContactGroupArgs.builder()
+ *             .alarmContactGroupName(String.format("tf-example-cms-%s", example.get("hex")))
+ *             .build());
+ * 
+ *         var resourceGroup = new MonitorGroup("resourceGroup", MonitorGroupArgs.builder()
+ *             .contactGroups(exampleAlarmContactGroup.id())
+ *             .resourceGroupId(exampleResourceGroup.id())
+ *             .resourceGroupName(exampleResourceGroup.resourceGroupName())
  *             .tags(Map.ofEntries(
  *                 Map.entry("Created", "TF"),
  *                 Map.entry("For", "Acceptance-example")
@@ -82,14 +101,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/monitorGroup:MonitorGroup")
 public class MonitorGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The alert group to which alert notifications will be sent.
+     * A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      * 
      */
     @Export(name="contactGroups", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> contactGroups;
 
     /**
-     * @return The alert group to which alert notifications will be sent.
+     * @return A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      * 
      */
     public Output<Optional<List<String>>> contactGroups() {

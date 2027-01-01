@@ -26,10 +26,6 @@ import javax.annotation.Nullable;
  * 
  * Basic Usage
  * 
- * ### Additional Examples
- * 
- * Basic Usage
- * 
  * <pre>
  * {@code
  * package generated_program;
@@ -100,14 +96,14 @@ public class ClientCaCertificate extends com.pulumi.resources.CustomResource {
         return this.certificate;
     }
     /**
-     * ClientCaCertificate Id.
+     * (String) ClientCaCertificate Id.
      * 
      */
     @Export(name="clientCaCertId", refs={String.class}, tree="[0]")
     private Output<String> clientCaCertId;
 
     /**
-     * @return ClientCaCertificate Id.
+     * @return (String) ClientCaCertificate Id.
      * 
      */
     public Output<String> clientCaCertId() {
@@ -142,18 +138,46 @@ public class ClientCaCertificate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clientCaCertificateHostnames);
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
+    }
+    /**
+     * (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+     * 
+     */
+    @Export(name="fingerprintSha256", refs={String.class}, tree="[0]")
+    private Output<String> fingerprintSha256;
+
+    /**
+     * @return (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+     * 
+     */
+    public Output<String> fingerprintSha256() {
+        return this.fingerprintSha256;
+    }
+    /**
+     * (String, Available since v2.8.0) The serial number of the client CA certificate.
+     * 
+     */
+    @Export(name="serialNumber", refs={String.class}, tree="[0]")
+    private Output<String> serialNumber;
+
+    /**
+     * @return (String, Available since v2.8.0) The serial number of the client CA certificate.
+     * 
+     */
+    public Output<String> serialNumber() {
+        return this.serialNumber;
     }
     /**
      * Site Id
@@ -170,14 +194,14 @@ public class ClientCaCertificate extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * Certificate status.
+     * (String) Certificate status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Certificate status.
+     * @return (String) Certificate status.
      * 
      */
     public Output<String> status() {

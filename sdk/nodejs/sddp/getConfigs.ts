@@ -48,6 +48,9 @@ export interface GetConfigsArgs {
      * A list of Config IDs.
      */
     ids?: string[];
+    /**
+     * The Request and Receive the Language of the Message Type. Valid values: `zh`, `en`. Default Value: `zh`.
+     */
     lang?: string;
     /**
      * File name where to save data source results (after running `pulumi preview`).
@@ -60,7 +63,7 @@ export interface GetConfigsArgs {
  */
 export interface GetConfigsResult {
     /**
-     * A list of Sddp Configs. Each element contains the following attributes:
+     * A list of Sddp Configs.
      */
     readonly configs: outputs.sddp.GetConfigsConfig[];
     /**
@@ -113,6 +116,9 @@ export interface GetConfigsOutputArgs {
      * A list of Config IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The Request and Receive the Language of the Message Type. Valid values: `zh`, `en`. Default Value: `zh`.
+     */
     lang?: pulumi.Input<string | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).

@@ -25,9 +25,16 @@ class AssetSelectionConfigArgs:
         """
         The set of arguments for constructing a AssetSelectionConfig resource.
 
-        :param pulumi.Input[_builtins.str] business_type: The first ID of the resource
-        :param pulumi.Input[_builtins.str] target_type: Target object type.
-        :param pulumi.Input[_builtins.str] platform: The operating system type.
+        :param pulumi.Input[_builtins.str] business_type: The business type of the asset selection. Supported values:
+               - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+               - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+               - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+               - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+               - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+               
+               For the values ending with `[ID]`, replace `[ID]` with the rule ID.
+        :param pulumi.Input[_builtins.str] target_type: The target asset type. Supported values:
+        :param pulumi.Input[_builtins.str] platform: The operating system type. Valid values: `all`.
         """
         pulumi.set(__self__, "business_type", business_type)
         pulumi.set(__self__, "target_type", target_type)
@@ -38,7 +45,14 @@ class AssetSelectionConfigArgs:
     @pulumi.getter(name="businessType")
     def business_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The first ID of the resource
+        The business type of the asset selection. Supported values:
+        - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+        - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+        - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+        - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+        - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+
+        For the values ending with `[ID]`, replace `[ID]` with the rule ID.
         """
         return pulumi.get(self, "business_type")
 
@@ -50,7 +64,7 @@ class AssetSelectionConfigArgs:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Target object type.
+        The target asset type. Supported values:
         """
         return pulumi.get(self, "target_type")
 
@@ -62,7 +76,7 @@ class AssetSelectionConfigArgs:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system type.
+        The operating system type. Valid values: `all`.
         """
         return pulumi.get(self, "platform")
 
@@ -80,9 +94,16 @@ class _AssetSelectionConfigState:
         """
         Input properties used for looking up and filtering AssetSelectionConfig resources.
 
-        :param pulumi.Input[_builtins.str] business_type: The first ID of the resource
-        :param pulumi.Input[_builtins.str] platform: The operating system type.
-        :param pulumi.Input[_builtins.str] target_type: Target object type.
+        :param pulumi.Input[_builtins.str] business_type: The business type of the asset selection. Supported values:
+               - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+               - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+               - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+               - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+               - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+               
+               For the values ending with `[ID]`, replace `[ID]` with the rule ID.
+        :param pulumi.Input[_builtins.str] platform: The operating system type. Valid values: `all`.
+        :param pulumi.Input[_builtins.str] target_type: The target asset type. Supported values:
         """
         if business_type is not None:
             pulumi.set(__self__, "business_type", business_type)
@@ -95,7 +116,14 @@ class _AssetSelectionConfigState:
     @pulumi.getter(name="businessType")
     def business_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        The business type of the asset selection. Supported values:
+        - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+        - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+        - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+        - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+        - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+
+        For the values ending with `[ID]`, replace `[ID]` with the rule ID.
         """
         return pulumi.get(self, "business_type")
 
@@ -107,7 +135,7 @@ class _AssetSelectionConfigState:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system type.
+        The operating system type. Valid values: `all`.
         """
         return pulumi.get(self, "platform")
 
@@ -119,7 +147,7 @@ class _AssetSelectionConfigState:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Target object type.
+        The target asset type. Supported values:
         """
         return pulumi.get(self, "target_type")
 
@@ -182,9 +210,16 @@ class AssetSelectionConfig(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] business_type: The first ID of the resource
-        :param pulumi.Input[_builtins.str] platform: The operating system type.
-        :param pulumi.Input[_builtins.str] target_type: Target object type.
+        :param pulumi.Input[_builtins.str] business_type: The business type of the asset selection. Supported values:
+               - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+               - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+               - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+               - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+               - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+               
+               For the values ending with `[ID]`, replace `[ID]` with the rule ID.
+        :param pulumi.Input[_builtins.str] platform: The operating system type. Valid values: `all`.
+        :param pulumi.Input[_builtins.str] target_type: The target asset type. Supported values:
         """
         ...
     @overload
@@ -288,9 +323,16 @@ class AssetSelectionConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] business_type: The first ID of the resource
-        :param pulumi.Input[_builtins.str] platform: The operating system type.
-        :param pulumi.Input[_builtins.str] target_type: Target object type.
+        :param pulumi.Input[_builtins.str] business_type: The business type of the asset selection. Supported values:
+               - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+               - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+               - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+               - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+               - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+               
+               For the values ending with `[ID]`, replace `[ID]` with the rule ID.
+        :param pulumi.Input[_builtins.str] platform: The operating system type. Valid values: `all`.
+        :param pulumi.Input[_builtins.str] target_type: The target asset type. Supported values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -317,7 +359,14 @@ class AssetSelectionConfig(pulumi.CustomResource):
     @pulumi.getter(name="businessType")
     def business_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        The business type of the asset selection. Supported values:
+        - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+        - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+        - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+        - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+        - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+
+        For the values ending with `[ID]`, replace `[ID]` with the rule ID.
         """
         return pulumi.get(self, "business_type")
 
@@ -325,7 +374,7 @@ class AssetSelectionConfig(pulumi.CustomResource):
     @pulumi.getter
     def platform(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The operating system type.
+        The operating system type. Valid values: `all`.
         """
         return pulumi.get(self, "platform")
 
@@ -333,7 +382,7 @@ class AssetSelectionConfig(pulumi.CustomResource):
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Target object type.
+        The target asset type. Supported values:
         """
         return pulumi.get(self, "target_type")
 

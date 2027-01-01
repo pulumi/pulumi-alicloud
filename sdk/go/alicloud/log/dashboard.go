@@ -119,7 +119,8 @@ type Dashboard struct {
 	// Dashboard attribute.
 	Attribute pulumi.StringOutput `pulumi:"attribute"`
 	// Configuration of charts in the dashboard.
-	// **Note:** From version 1.164.0, `charList` can set parameter "action".
+	//
+	// > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
 	CharList pulumi.StringOutput `pulumi:"charList"`
 	// The name of the Log Dashboard.
 	DashboardName pulumi.StringOutput `pulumi:"dashboardName"`
@@ -171,7 +172,8 @@ type dashboardState struct {
 	// Dashboard attribute.
 	Attribute *string `pulumi:"attribute"`
 	// Configuration of charts in the dashboard.
-	// **Note:** From version 1.164.0, `charList` can set parameter "action".
+	//
+	// > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
 	CharList *string `pulumi:"charList"`
 	// The name of the Log Dashboard.
 	DashboardName *string `pulumi:"dashboardName"`
@@ -185,7 +187,8 @@ type DashboardState struct {
 	// Dashboard attribute.
 	Attribute pulumi.StringPtrInput
 	// Configuration of charts in the dashboard.
-	// **Note:** From version 1.164.0, `charList` can set parameter "action".
+	//
+	// > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
 	CharList pulumi.StringPtrInput
 	// The name of the Log Dashboard.
 	DashboardName pulumi.StringPtrInput
@@ -209,7 +212,8 @@ type dashboardArgs struct {
 	// Dashboard attribute.
 	Attribute *string `pulumi:"attribute"`
 	// Configuration of charts in the dashboard.
-	// **Note:** From version 1.164.0, `charList` can set parameter "action".
+	//
+	// > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
 	CharList string `pulumi:"charList"`
 	// The name of the Log Dashboard.
 	DashboardName string `pulumi:"dashboardName"`
@@ -224,7 +228,8 @@ type DashboardArgs struct {
 	// Dashboard attribute.
 	Attribute pulumi.StringPtrInput
 	// Configuration of charts in the dashboard.
-	// **Note:** From version 1.164.0, `charList` can set parameter "action".
+	//
+	// > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
 	CharList pulumi.StringInput
 	// The name of the Log Dashboard.
 	DashboardName pulumi.StringInput
@@ -327,7 +332,8 @@ func (o DashboardOutput) Attribute() pulumi.StringOutput {
 }
 
 // Configuration of charts in the dashboard.
-// **Note:** From version 1.164.0, `charList` can set parameter "action".
+//
+// > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
 func (o DashboardOutput) CharList() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringOutput { return v.CharList }).(pulumi.StringOutput)
 }

@@ -27,7 +27,9 @@ class UserPermissionArgs:
         The set of arguments for constructing a UserPermission resource.
 
         :param pulumi.Input[_builtins.str] sub_account_user_id: The configuration of the Load Balancer. See the following `Block load_balancer`.
-        :param pulumi.Input[Sequence[pulumi.Input['UserPermissionPermissionArgs']]] permissions: List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        :param pulumi.Input[Sequence[pulumi.Input['UserPermissionPermissionArgs']]] permissions: List of permissions.
+               
+               > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         """
         pulumi.set(__self__, "sub_account_user_id", sub_account_user_id)
         if permissions is not None:
@@ -49,7 +51,9 @@ class UserPermissionArgs:
     @pulumi.getter
     def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['UserPermissionPermissionArgs']]]]:
         """
-        List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        List of permissions.
+
+        > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         """
         return pulumi.get(self, "permissions")
 
@@ -66,7 +70,9 @@ class _UserPermissionState:
         """
         Input properties used for looking up and filtering UserPermission resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['UserPermissionPermissionArgs']]] permissions: List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        :param pulumi.Input[Sequence[pulumi.Input['UserPermissionPermissionArgs']]] permissions: List of permissions.
+               
+               > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         :param pulumi.Input[_builtins.str] sub_account_user_id: The configuration of the Load Balancer. See the following `Block load_balancer`.
         """
         if permissions is not None:
@@ -78,7 +84,9 @@ class _UserPermissionState:
     @pulumi.getter
     def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['UserPermissionPermissionArgs']]]]:
         """
-        List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        List of permissions.
+
+        > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         """
         return pulumi.get(self, "permissions")
 
@@ -173,7 +181,9 @@ class UserPermission(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['UserPermissionPermissionArgs', 'UserPermissionPermissionArgsDict', 'outputs.UserPermissionPermission']]]] permissions: List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['UserPermissionPermissionArgs', 'UserPermissionPermissionArgsDict', 'outputs.UserPermissionPermission']]]] permissions: List of permissions.
+               
+               > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         :param pulumi.Input[_builtins.str] sub_account_user_id: The configuration of the Load Balancer. See the following `Block load_balancer`.
         """
         ...
@@ -294,7 +304,9 @@ class UserPermission(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['UserPermissionPermissionArgs', 'UserPermissionPermissionArgsDict', 'outputs.UserPermissionPermission']]]] permissions: List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['UserPermissionPermissionArgs', 'UserPermissionPermissionArgsDict', 'outputs.UserPermissionPermission']]]] permissions: List of permissions.
+               
+               > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         :param pulumi.Input[_builtins.str] sub_account_user_id: The configuration of the Load Balancer. See the following `Block load_balancer`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -319,7 +331,9 @@ class UserPermission(pulumi.CustomResource):
     @pulumi.getter
     def permissions(self) -> pulumi.Output[Sequence['outputs.UserPermissionPermission']]:
         """
-        List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+        List of permissions.
+
+        > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
         """
         return pulumi.get(self, "permissions")
 

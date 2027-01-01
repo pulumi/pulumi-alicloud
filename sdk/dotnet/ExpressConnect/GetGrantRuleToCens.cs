@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+.
+        /// &gt; **NOTE:** Available since v1.196.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+.
+        /// &gt; **NOTE:** Available since v1.196.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+.
+        /// &gt; **NOTE:** Available since v1.196.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetGrantRuleToCensResult
     {
         /// <summary>
-        /// A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+        /// A list of Express Connect Grant Rule To Cens.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGrantRuleToCensCenResult> Cens;
         /// <summary>

@@ -97,11 +97,11 @@ export interface GetEnvironmentsArgs {
  */
 export interface GetEnvironmentsResult {
     /**
-     * The type of the environment instance.
+     * (String) The type of the environment instance.
      */
     readonly environmentType?: string;
     /**
-     * A list of ARMS Environments. Each element contains the following attributes:
+     * A list of ARMS Environments.
      */
     readonly environments: outputs.arms.GetEnvironmentsEnvironment[];
     /**
@@ -111,16 +111,16 @@ export interface GetEnvironmentsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of ARMS Environment names.
+     * (List) A list of ARMS Environment names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The tags of the environment resource.
+     * (Map) The tags of the environment resource.
      */
     readonly tags?: {[key: string]: string};
 }

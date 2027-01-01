@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetApplicationsApplicationMountDescResult
     {
         /// <summary>
-        /// Container mount path.
+        /// (String) The Container mount path.
         /// </summary>
         public readonly string MountPath;
         /// <summary>
-        /// NAS relative file directory.
+        /// (String) NAS relative file directory.
         /// </summary>
         public readonly string NasPath;
 

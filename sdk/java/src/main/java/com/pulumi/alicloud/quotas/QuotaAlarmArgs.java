@@ -95,14 +95,14 @@ public final class QuotaAlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The threshold percent of Quota Alarm.
+     * The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      * 
      */
     @Import(name="thresholdPercent")
     private @Nullable Output<Double> thresholdPercent;
 
     /**
-     * @return The threshold percent of Quota Alarm.
+     * @return The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      * 
      */
     public Optional<Output<Double>> thresholdPercent() {
@@ -110,18 +110,14 @@ public final class QuotaAlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * Quota alarm type. Supported values:
      * 
      */
     @Import(name="thresholdType")
     private @Nullable Output<String> thresholdType;
 
     /**
-     * @return Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * @return Quota alarm type. Supported values:
      * 
      */
     public Optional<Output<String>> thresholdType() {
@@ -290,7 +286,7 @@ public final class QuotaAlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thresholdPercent The threshold percent of Quota Alarm.
+         * @param thresholdPercent The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
          * 
          * @return builder
          * 
@@ -301,7 +297,7 @@ public final class QuotaAlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thresholdPercent The threshold percent of Quota Alarm.
+         * @param thresholdPercent The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
          * 
          * @return builder
          * 
@@ -311,9 +307,7 @@ public final class QuotaAlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thresholdType Quota alarm type. Value:
-         * - used: Quota used alarm.
-         * - usable: alarm for the remaining available quota.
+         * @param thresholdType Quota alarm type. Supported values:
          * 
          * @return builder
          * 
@@ -324,9 +318,7 @@ public final class QuotaAlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thresholdType Quota alarm type. Value:
-         * - used: Quota used alarm.
-         * - usable: alarm for the remaining available quota.
+         * @param thresholdType Quota alarm type. Supported values:
          * 
          * @return builder
          * 

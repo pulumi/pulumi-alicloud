@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.40.0.
  *
+ * > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * > **NOTE:**  The following regions don't support create Classic network MongoDB Sharding Instance.
  * [`cn-zhangjiakou`,`cn-huhehaote`,`ap-southeast-3`,`ap-southeast-5`,`me-east-1`,`ap-northeast-1`,`eu-west-1`]
  *
@@ -125,11 +127,21 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly accountPassword: pulumi.Output<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     */
+    declare public readonly accountPasswordWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     */
+    declare public readonly accountPasswordWoVersion: pulumi.Output<number | undefined>;
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     *
      * > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      */
     declare public readonly autoRenewDuration: pulumi.Output<number>;
@@ -138,7 +150,7 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly backupInterval: pulumi.Output<string>;
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
      */
     declare public readonly backupPeriods: pulumi.Output<string[]>;
     /**
@@ -174,15 +186,19 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly encrypted: pulumi.Output<boolean | undefined>;
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     declare public readonly encryptionKey: pulumi.Output<string>;
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     *
+     * > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
     declare public readonly encryptorName: pulumi.Output<string>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+     *
+     * > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -194,15 +210,19 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly globalSecurityGroupLists: pulumi.Output<string[] | undefined>;
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
      */
     declare public readonly hiddenZoneId: pulumi.Output<string | undefined>;
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     *
+     * > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
      */
     declare public readonly instanceChargeType: pulumi.Output<string>;
     /**
-     * (Available since v1.271.0) A list of instance keys.
+     * (List, Available since v1.271.0) A list of instance keys.
      */
     declare public /*out*/ readonly keyIds: pulumi.Output<string[]>;
     /**
@@ -214,7 +234,9 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     *
+     * > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
     declare public readonly logBackupRetentionPeriod: pulumi.Output<number>;
     /**
@@ -241,7 +263,8 @@ export class ShardingInstance extends pulumi.CustomResource {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
-     *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+     *
+     * > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
     declare public readonly orderType: pulumi.Output<string | undefined>;
     /**
@@ -249,7 +272,7 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly parameters: pulumi.Output<outputs.mongodb.ShardingInstanceParameter[]>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      */
     declare public readonly period: pulumi.Output<number>;
     /**
@@ -266,11 +289,12 @@ export class ShardingInstance extends pulumi.CustomResource {
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     *
      * > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      */
     declare public readonly restoreTime: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.42.0) Instance data backup retention days.
+     * (Int, Available since v1.42.0) Instance data backup retention days.
      */
     declare public /*out*/ readonly retentionPeriod: pulumi.Output<number>;
     /**
@@ -278,7 +302,9 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly roleArn: pulumi.Output<string>;
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
      */
     declare public readonly secondaryZoneId: pulumi.Output<string | undefined>;
     /**
@@ -312,11 +338,12 @@ export class ShardingInstance extends pulumi.CustomResource {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     *
      * > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
      */
     declare public readonly sslAction: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.259.0) The status of the SSL feature.
+     * (String, Available since v1.259.0) The status of the SSL feature.
      */
     declare public /*out*/ readonly sslStatus: pulumi.Output<string>;
     /**
@@ -324,7 +351,9 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly storageEngine: pulumi.Output<string>;
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     *
+     * > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
     declare public readonly storageType: pulumi.Output<string>;
     /**
@@ -332,11 +361,13 @@ export class ShardingInstance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     declare public readonly tdeStatus: pulumi.Output<string>;
     /**
-     * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. ->
+     *
+     * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
     declare public readonly vpcId: pulumi.Output<string>;
     /**
@@ -367,6 +398,8 @@ export class ShardingInstance extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ShardingInstanceState | undefined;
             resourceInputs["accountPassword"] = state?.accountPassword;
+            resourceInputs["accountPasswordWo"] = state?.accountPasswordWo;
+            resourceInputs["accountPasswordWoVersion"] = state?.accountPasswordWoVersion;
             resourceInputs["autoRenew"] = state?.autoRenew;
             resourceInputs["autoRenewDuration"] = state?.autoRenewDuration;
             resourceInputs["backupInterval"] = state?.backupInterval;
@@ -433,6 +466,8 @@ export class ShardingInstance extends pulumi.CustomResource {
                 throw new Error("Missing required property 'shardLists'");
             }
             resourceInputs["accountPassword"] = args?.accountPassword ? pulumi.secret(args.accountPassword) : undefined;
+            resourceInputs["accountPasswordWo"] = args?.accountPasswordWo ? pulumi.secret(args.accountPasswordWo) : undefined;
+            resourceInputs["accountPasswordWoVersion"] = args?.accountPasswordWoVersion;
             resourceInputs["autoRenew"] = args?.autoRenew;
             resourceInputs["autoRenewDuration"] = args?.autoRenewDuration;
             resourceInputs["backupInterval"] = args?.backupInterval;
@@ -489,7 +524,7 @@ export class ShardingInstance extends pulumi.CustomResource {
             resourceInputs["zoneInfos"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["accountPassword"] };
+        const secretOpts = { additionalSecretOutputs: ["accountPassword", "accountPasswordWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(ShardingInstance.__pulumiType, name, resourceInputs, opts);
     }
@@ -504,11 +539,21 @@ export interface ShardingInstanceState {
      */
     accountPassword?: pulumi.Input<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     */
+    accountPasswordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     */
+    accountPasswordWoVersion?: pulumi.Input<number | undefined>;
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     *
      * > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      */
     autoRenewDuration?: pulumi.Input<number | undefined>;
@@ -517,7 +562,7 @@ export interface ShardingInstanceState {
      */
     backupInterval?: pulumi.Input<string | undefined>;
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
      */
     backupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -553,15 +598,19 @@ export interface ShardingInstanceState {
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     *
+     * > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
     encryptorName?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+     *
+     * > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -573,15 +622,19 @@ export interface ShardingInstanceState {
      */
     globalSecurityGroupLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
      */
     hiddenZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     *
+     * > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.271.0) A list of instance keys.
+     * (List, Available since v1.271.0) A list of instance keys.
      */
     keyIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -593,7 +646,9 @@ export interface ShardingInstanceState {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     *
+     * > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
     logBackupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -620,7 +675,8 @@ export interface ShardingInstanceState {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
-     *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+     *
+     * > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
@@ -628,7 +684,7 @@ export interface ShardingInstanceState {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.mongodb.ShardingInstanceParameter>[] | undefined>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -645,11 +701,12 @@ export interface ShardingInstanceState {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     *
      * > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      */
     restoreTime?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.42.0) Instance data backup retention days.
+     * (Int, Available since v1.42.0) Instance data backup retention days.
      */
     retentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -657,7 +714,9 @@ export interface ShardingInstanceState {
      */
     roleArn?: pulumi.Input<string | undefined>;
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
      */
     secondaryZoneId?: pulumi.Input<string | undefined>;
     /**
@@ -691,11 +750,12 @@ export interface ShardingInstanceState {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     *
      * > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
      */
     sslAction?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.259.0) The status of the SSL feature.
+     * (String, Available since v1.259.0) The status of the SSL feature.
      */
     sslStatus?: pulumi.Input<string | undefined>;
     /**
@@ -703,7 +763,9 @@ export interface ShardingInstanceState {
      */
     storageEngine?: pulumi.Input<string | undefined>;
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     *
+     * > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -711,11 +773,13 @@ export interface ShardingInstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. ->
+     *
+     * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
@@ -742,11 +806,21 @@ export interface ShardingInstanceArgs {
      */
     accountPassword?: pulumi.Input<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     */
+    accountPasswordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     */
+    accountPasswordWoVersion?: pulumi.Input<number | undefined>;
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     *
      * > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      */
     autoRenewDuration?: pulumi.Input<number | undefined>;
@@ -755,7 +829,7 @@ export interface ShardingInstanceArgs {
      */
     backupInterval?: pulumi.Input<string | undefined>;
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
      */
     backupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -791,15 +865,19 @@ export interface ShardingInstanceArgs {
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     *
+     * > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
     encryptorName?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+     *
+     * > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
      */
     engineVersion: pulumi.Input<string>;
     /**
@@ -811,11 +889,15 @@ export interface ShardingInstanceArgs {
      */
     globalSecurityGroupLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
      */
     hiddenZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     *
+     * > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -827,7 +909,9 @@ export interface ShardingInstanceArgs {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     *
+     * > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
     logBackupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -854,7 +938,8 @@ export interface ShardingInstanceArgs {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
-     *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+     *
+     * > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
@@ -862,7 +947,7 @@ export interface ShardingInstanceArgs {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.mongodb.ShardingInstanceParameter>[] | undefined>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -879,6 +964,7 @@ export interface ShardingInstanceArgs {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     *
      * > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      */
     restoreTime?: pulumi.Input<string | undefined>;
@@ -887,7 +973,9 @@ export interface ShardingInstanceArgs {
      */
     roleArn?: pulumi.Input<string | undefined>;
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
      */
     secondaryZoneId?: pulumi.Input<string | undefined>;
     /**
@@ -921,6 +1009,7 @@ export interface ShardingInstanceArgs {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     *
      * > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
      */
     sslAction?: pulumi.Input<string | undefined>;
@@ -929,7 +1018,9 @@ export interface ShardingInstanceArgs {
      */
     storageEngine?: pulumi.Input<string | undefined>;
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     *
+     * > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -937,11 +1028,13 @@ export interface ShardingInstanceArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. ->
+     *
+     * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**

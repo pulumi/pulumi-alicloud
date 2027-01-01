@@ -271,7 +271,7 @@ class _DynamoTableState:
 
         :param pulumi.Input[_builtins.str] account_auth: The authentication password for PolarDB DynamoDB. Usually references the `dynamodb_auth_password` attribute of an `polardb.Account` with `account_type = "DynamoDB"`. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
         :param pulumi.Input[_builtins.str] account_name: The account name for PolarDB DynamoDB authentication. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the table, if returned by the endpoint.
+        :param pulumi.Input[_builtins.str] arn: (String) The ARN of the table, if returned by the endpoint.
         :param pulumi.Input[Sequence[pulumi.Input['DynamoTableAttributeArgs']]] attributes: List of attribute definitions for the table key schema and indexes. See `attribute` below.
         :param pulumi.Input[_builtins.str] billing_mode: The billing mode of the table. Valid values: `PROVISIONED`, `PAY_PER_REQUEST`. Default to `PROVISIONED`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the PolarDB cluster where DynamoDB is enabled.
@@ -344,7 +344,7 @@ class _DynamoTableState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the table, if returned by the endpoint.
+        (String) The ARN of the table, if returned by the endpoint.
         """
         return pulumi.get(self, "arn")
 
@@ -816,7 +816,7 @@ class DynamoTable(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_auth: The authentication password for PolarDB DynamoDB. Usually references the `dynamodb_auth_password` attribute of an `polardb.Account` with `account_type = "DynamoDB"`. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
         :param pulumi.Input[_builtins.str] account_name: The account name for PolarDB DynamoDB authentication. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the table, if returned by the endpoint.
+        :param pulumi.Input[_builtins.str] arn: (String) The ARN of the table, if returned by the endpoint.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DynamoTableAttributeArgs', 'DynamoTableAttributeArgsDict', 'outputs.DynamoTableAttribute']]]] attributes: List of attribute definitions for the table key schema and indexes. See `attribute` below.
         :param pulumi.Input[_builtins.str] billing_mode: The billing mode of the table. Valid values: `PROVISIONED`, `PAY_PER_REQUEST`. Default to `PROVISIONED`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the PolarDB cluster where DynamoDB is enabled.
@@ -907,7 +907,7 @@ class DynamoTable(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the table, if returned by the endpoint.
+        (String) The ARN of the table, if returned by the endpoint.
         """
         return pulumi.get(self, "arn")
 

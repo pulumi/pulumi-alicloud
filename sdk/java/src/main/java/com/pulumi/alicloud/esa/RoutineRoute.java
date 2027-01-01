@@ -118,14 +118,14 @@ public class RoutineRoute extends com.pulumi.resources.CustomResource {
         return this.bypass;
     }
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Output<Integer> configId() {
@@ -192,14 +192,14 @@ public class RoutineRoute extends com.pulumi.resources.CustomResource {
         return this.routineName;
     }
     /**
-     * The rule content.
+     * The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq &#34;video.example.com&#34;)` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq &#34;GET&#34; and http.host eq &#34;video.example.com&#34;)`.
      * 
      */
     @Export(name="rule", refs={String.class}, tree="[0]")
     private Output<String> rule;
 
     /**
-     * @return The rule content.
+     * @return The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq &#34;video.example.com&#34;)` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq &#34;GET&#34; and http.host eq &#34;video.example.com&#34;)`.
      * 
      */
     public Output<String> rule() {

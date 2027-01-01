@@ -18,14 +18,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     public static final ExecutionState Empty = new ExecutionState();
 
     /**
-     * The counters of OOS Execution.
+     * (String) The counters of OOS Execution.
      * 
      */
     @Import(name="counters")
     private @Nullable Output<String> counters;
 
     /**
-     * @return The counters of OOS Execution.
+     * @return (String) The counters of OOS Execution.
      * 
      */
     public Optional<Output<String>> counters() {
@@ -33,14 +33,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the execution was created.
+     * (String) The time when the execution was created.
      * 
      */
     @Import(name="createDate")
     private @Nullable Output<String> createDate;
 
     /**
-     * @return The time when the execution was created.
+     * @return (String) The time when the execution was created.
      * 
      */
     public Optional<Output<String>> createDate() {
@@ -63,14 +63,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the execution was ended.
+     * (String) The time when the execution was ended.
      * 
      */
     @Import(name="endDate")
     private @Nullable Output<String> endDate;
 
     /**
-     * @return The time when the execution was ended.
+     * @return (String) The time when the execution was ended.
      * 
      */
     public Optional<Output<String>> endDate() {
@@ -78,14 +78,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user who execute the template.
+     * (String) The user who execute the template.
      * 
      */
     @Import(name="executedBy")
     private @Nullable Output<String> executedBy;
 
     /**
-     * @return The user who execute the template.
+     * @return (String) The user who execute the template.
      * 
      */
     public Optional<Output<String>> executedBy() {
@@ -93,14 +93,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to include subtasks.
+     * (Bool) Whether to include subtasks.
      * 
      */
     @Import(name="isParent")
     private @Nullable Output<Boolean> isParent;
 
     /**
-     * @return Whether to include subtasks.
+     * @return (Bool) Whether to include subtasks.
      * 
      */
     public Optional<Output<Boolean>> isParent() {
@@ -108,14 +108,20 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The loop mode of OOS Execution.
+     * The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      * 
      */
     @Import(name="loopMode")
     private @Nullable Output<String> loopMode;
 
     /**
-     * @return The loop mode of OOS Execution.
+     * @return The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      * 
      */
     public Optional<Output<String>> loopMode() {
@@ -123,14 +129,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -138,14 +144,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The outputs of OOS Execution.
+     * (String) The outputs of OOS Execution.
      * 
      */
     @Import(name="outputs")
     private @Nullable Output<String> outputs;
 
     /**
-     * @return The outputs of OOS Execution.
+     * @return (String) The outputs of OOS Execution.
      * 
      */
     public Optional<Output<String>> outputs() {
@@ -183,14 +189,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The role that executes the current template.
+     * (String) The role that executes the current template.
      * 
      */
     @Import(name="ramRole")
     private @Nullable Output<String> ramRole;
 
     /**
-     * @return The role that executes the current template.
+     * @return (String) The role that executes the current template.
      * 
      */
     public Optional<Output<String>> ramRole() {
@@ -198,14 +204,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of safety check.
+     * The mode of safety check. If not specified, the mode returned by the server is used.
      * 
      */
     @Import(name="safetyCheck")
     private @Nullable Output<String> safetyCheck;
 
     /**
-     * @return The mode of safety check.
+     * @return The mode of safety check. If not specified, the mode returned by the server is used.
      * 
      */
     public Optional<Output<String>> safetyCheck() {
@@ -213,14 +219,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the execution was started.
+     * (String) The time when the execution was started.
      * 
      */
     @Import(name="startDate")
     private @Nullable Output<String> startDate;
 
     /**
-     * @return The time when the execution was started.
+     * @return (String) The time when the execution was started.
      * 
      */
     public Optional<Output<String>> startDate() {
@@ -228,14 +234,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of OOS Execution.
+     * (String) The status of OOS Execution.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of OOS Execution.
+     * @return (String) The status of OOS Execution.
      * 
      */
     public Optional<Output<String>> status() {
@@ -243,14 +249,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The message of status.
+     * (String) The message of status.
      * 
      */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
     /**
-     * @return The message of status.
+     * @return (String) The message of status.
      * 
      */
     public Optional<Output<String>> statusMessage() {
@@ -288,14 +294,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of template.
+     * (String) The id of template.
      * 
      */
     @Import(name="templateId")
     private @Nullable Output<String> templateId;
 
     /**
-     * @return The id of template.
+     * @return (String) The id of template.
      * 
      */
     public Optional<Output<String>> templateId() {
@@ -333,14 +339,14 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the execution was updated.
+     * (String) The time when the execution was updated.
      * 
      */
     @Import(name="updateDate")
     private @Nullable Output<String> updateDate;
 
     /**
-     * @return The time when the execution was updated.
+     * @return (String) The time when the execution was updated.
      * 
      */
     public Optional<Output<String>> updateDate() {
@@ -393,7 +399,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param counters The counters of OOS Execution.
+         * @param counters (String) The counters of OOS Execution.
          * 
          * @return builder
          * 
@@ -404,7 +410,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param counters The counters of OOS Execution.
+         * @param counters (String) The counters of OOS Execution.
          * 
          * @return builder
          * 
@@ -414,7 +420,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createDate The time when the execution was created.
+         * @param createDate (String) The time when the execution was created.
          * 
          * @return builder
          * 
@@ -425,7 +431,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createDate The time when the execution was created.
+         * @param createDate (String) The time when the execution was created.
          * 
          * @return builder
          * 
@@ -456,7 +462,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endDate The time when the execution was ended.
+         * @param endDate (String) The time when the execution was ended.
          * 
          * @return builder
          * 
@@ -467,7 +473,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endDate The time when the execution was ended.
+         * @param endDate (String) The time when the execution was ended.
          * 
          * @return builder
          * 
@@ -477,7 +483,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param executedBy The user who execute the template.
+         * @param executedBy (String) The user who execute the template.
          * 
          * @return builder
          * 
@@ -488,7 +494,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param executedBy The user who execute the template.
+         * @param executedBy (String) The user who execute the template.
          * 
          * @return builder
          * 
@@ -498,7 +504,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isParent Whether to include subtasks.
+         * @param isParent (Bool) Whether to include subtasks.
          * 
          * @return builder
          * 
@@ -509,7 +515,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isParent Whether to include subtasks.
+         * @param isParent (Bool) Whether to include subtasks.
          * 
          * @return builder
          * 
@@ -519,7 +525,10 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loopMode The loop mode of OOS Execution.
+         * @param loopMode The loop mode of OOS execution. Supported values:
+         * - `Automatic`: Do not pause (default).
+         * - `FirstBatchPause`: Pause after the first batch.
+         * - `EveryBatchPause`: Pause after each batch.
          * 
          * @return builder
          * 
@@ -530,7 +539,10 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loopMode The loop mode of OOS Execution.
+         * @param loopMode The loop mode of OOS execution. Supported values:
+         * - `Automatic`: Do not pause (default).
+         * - `FirstBatchPause`: Pause after the first batch.
+         * - `EveryBatchPause`: Pause after each batch.
          * 
          * @return builder
          * 
@@ -540,7 +552,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
          * 
          * @return builder
          * 
@@ -551,7 +563,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
          * 
          * @return builder
          * 
@@ -561,7 +573,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outputs The outputs of OOS Execution.
+         * @param outputs (String) The outputs of OOS Execution.
          * 
          * @return builder
          * 
@@ -572,7 +584,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outputs The outputs of OOS Execution.
+         * @param outputs (String) The outputs of OOS Execution.
          * 
          * @return builder
          * 
@@ -624,7 +636,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramRole The role that executes the current template.
+         * @param ramRole (String) The role that executes the current template.
          * 
          * @return builder
          * 
@@ -635,7 +647,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramRole The role that executes the current template.
+         * @param ramRole (String) The role that executes the current template.
          * 
          * @return builder
          * 
@@ -645,7 +657,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param safetyCheck The mode of safety check.
+         * @param safetyCheck The mode of safety check. If not specified, the mode returned by the server is used.
          * 
          * @return builder
          * 
@@ -656,7 +668,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param safetyCheck The mode of safety check.
+         * @param safetyCheck The mode of safety check. If not specified, the mode returned by the server is used.
          * 
          * @return builder
          * 
@@ -666,7 +678,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startDate The time when the execution was started.
+         * @param startDate (String) The time when the execution was started.
          * 
          * @return builder
          * 
@@ -677,7 +689,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startDate The time when the execution was started.
+         * @param startDate (String) The time when the execution was started.
          * 
          * @return builder
          * 
@@ -687,7 +699,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of OOS Execution.
+         * @param status (String) The status of OOS Execution.
          * 
          * @return builder
          * 
@@ -698,7 +710,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of OOS Execution.
+         * @param status (String) The status of OOS Execution.
          * 
          * @return builder
          * 
@@ -708,7 +720,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage The message of status.
+         * @param statusMessage (String) The message of status.
          * 
          * @return builder
          * 
@@ -719,7 +731,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage The message of status.
+         * @param statusMessage (String) The message of status.
          * 
          * @return builder
          * 
@@ -771,7 +783,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateId The id of template.
+         * @param templateId (String) The id of template.
          * 
          * @return builder
          * 
@@ -782,7 +794,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateId The id of template.
+         * @param templateId (String) The id of template.
          * 
          * @return builder
          * 
@@ -834,7 +846,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateDate The time when the execution was updated.
+         * @param updateDate (String) The time when the execution was updated.
          * 
          * @return builder
          * 
@@ -845,7 +857,7 @@ public final class ExecutionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateDate The time when the execution was updated.
+         * @param updateDate (String) The time when the execution was updated.
          * 
          * @return builder
          * 

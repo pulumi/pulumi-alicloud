@@ -31,19 +31,19 @@ namespace Pulumi.AliCloud.Dcdn.Inputs
         public Input<string>? SubKey { get; set; }
 
         /// <summary>
-        /// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+        /// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
         /// </summary>
         [Input("target")]
         public Input<string>? Target { get; set; }
 
         /// <summary>
-        /// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+        /// The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
         /// </summary>
         [Input("threshold")]
         public Input<int>? Threshold { get; set; }
 
         /// <summary>
-        /// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        /// The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         /// </summary>
         [Input("ttl")]
         public Input<int>? Ttl { get; set; }

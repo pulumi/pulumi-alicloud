@@ -54,7 +54,7 @@ class GetSaslAclsResult:
     @pulumi.getter(name="aclResourceName")
     def acl_resource_name(self) -> _builtins.str:
         """
-        The resource name of the sasl acl.
+        (String) The resource name of the sasl acl.
         """
         return pulumi.get(self, "acl_resource_name")
 
@@ -62,7 +62,7 @@ class GetSaslAclsResult:
     @pulumi.getter(name="aclResourceType")
     def acl_resource_type(self) -> _builtins.str:
         """
-        The resource type of the sasl acl.
+        (String) The resource type of the sasl acl.
         """
         return pulumi.get(self, "acl_resource_type")
 
@@ -70,7 +70,7 @@ class GetSaslAclsResult:
     @pulumi.getter
     def acls(self) -> Sequence['outputs.GetSaslAclsAclResult']:
         """
-        A list of sasl acls. Each element contains the following attributes:
+        A list of sasl acls.
         """
         return pulumi.get(self, "acls")
 
@@ -96,7 +96,7 @@ class GetSaslAclsResult:
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        The username of the sasl acl.
+        (String) The username of the sasl acl.
         """
         return pulumi.get(self, "username")
 
@@ -143,7 +143,7 @@ def get_sasl_acls(acl_resource_name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str acl_resource_name: Get results for the specified resource name.
-    :param _builtins.str acl_resource_type: Get results for the specified resource type.
+    :param _builtins.str acl_resource_type: Get results for the specified resource type. Valid values: `Group`, `Topic`.
     :param _builtins.str instance_id: ID of the ALIKAFKA Instance that owns the sasl acls.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str username: Get results for the specified username.
@@ -192,7 +192,7 @@ def get_sasl_acls_output(acl_resource_name: pulumi.Input[Optional[_builtins.str]
 
 
     :param _builtins.str acl_resource_name: Get results for the specified resource name.
-    :param _builtins.str acl_resource_type: Get results for the specified resource type.
+    :param _builtins.str acl_resource_type: Get results for the specified resource type. Valid values: `Group`, `Topic`.
     :param _builtins.str instance_id: ID of the ALIKAFKA Instance that owns the sasl acls.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str username: Get results for the specified username.

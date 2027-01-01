@@ -47,14 +47,14 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The permission group type. Only VPC (VPC) is supported.
+     * The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      * 
      */
     @Import(name="networkType", required=true)
     private Output<String> networkType;
 
     /**
-     * @return The permission group type. Only VPC (VPC) is supported.
+     * @return The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      * 
      */
     public Output<String> networkType() {
@@ -130,7 +130,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The permission group type. Only VPC (VPC) is supported.
+         * @param networkType The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The permission group type. Only VPC (VPC) is supported.
+         * @param networkType The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
          * 
          * @return builder
          * 

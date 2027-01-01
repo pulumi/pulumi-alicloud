@@ -26,24 +26,24 @@ public final class GetPoliciesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return (Available since v1.42.0) A list of Policy names.
+     * @return (List, Available since v1.42.0) A list of Policy names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Policy. Each element contains the following attributes:
+     * @return A list of Policy.
      * 
      */
     private List<GetPoliciesPolicy> policies;
     private @Nullable String roleName;
     /**
-     * @return (Available since v1.262.1) The tags of the Policy.
+     * @return (Map, Available since v1.262.1) The tags of the Policy.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     private @Nullable String type;
@@ -70,7 +70,7 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Available since v1.42.0) A list of Policy names.
+     * @return (List, Available since v1.42.0) A list of Policy names.
      * 
      */
     public List<String> names() {
@@ -80,7 +80,7 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Policy. Each element contains the following attributes:
+     * @return A list of Policy.
      * 
      */
     public List<GetPoliciesPolicy> policies() {
@@ -90,14 +90,14 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.roleName);
     }
     /**
-     * @return (Available since v1.262.1) The tags of the Policy.
+     * @return (Map, Available since v1.262.1) The tags of the Policy.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     public Optional<String> type() {

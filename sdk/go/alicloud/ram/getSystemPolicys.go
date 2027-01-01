@@ -71,13 +71,13 @@ type GetSystemPolicysArgs struct {
 type GetSystemPolicysResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of System Policy IDs.
+	// (List) A list of System Policy IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of System Policys.
+	// (List) A list of name of System Policys.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of System Policy Entries. Each element contains the following attributes:
+	// A list of System Policy Entries.
 	Policys []GetSystemPolicysPolicy `pulumi:"policys"`
 }
 
@@ -120,7 +120,7 @@ func (o GetSystemPolicysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of System Policy IDs.
+// (List) A list of System Policy IDs.
 func (o GetSystemPolicysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSystemPolicysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -129,7 +129,7 @@ func (o GetSystemPolicysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSystemPolicysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of System Policys.
+// (List) A list of name of System Policys.
 func (o GetSystemPolicysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSystemPolicysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -138,7 +138,7 @@ func (o GetSystemPolicysResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSystemPolicysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of System Policy Entries. Each element contains the following attributes:
+// A list of System Policy Entries.
 func (o GetSystemPolicysResultOutput) Policys() GetSystemPolicysPolicyArrayOutput {
 	return o.ApplyT(func(v GetSystemPolicysResult) []GetSystemPolicysPolicy { return v.Policys }).(GetSystemPolicysPolicyArrayOutput)
 }

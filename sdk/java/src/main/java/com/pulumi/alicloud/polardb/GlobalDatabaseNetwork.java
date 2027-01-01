@@ -10,6 +10,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
 import javax.annotation.Nullable;
 
@@ -23,74 +24,6 @@ import javax.annotation.Nullable;
  * ## Example Usage
  * 
  * Basic Usage
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.polardb.PolardbFunctions;
- * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
- * import com.pulumi.alicloud.vpc.Network;
- * import com.pulumi.alicloud.vpc.NetworkArgs;
- * import com.pulumi.alicloud.vpc.Switch;
- * import com.pulumi.alicloud.vpc.SwitchArgs;
- * import com.pulumi.alicloud.polardb.Cluster;
- * import com.pulumi.alicloud.polardb.ClusterArgs;
- * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
- * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         final var default = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
- *             .dbType("MySQL")
- *             .dbVersion("8.0")
- *             .category("Normal")
- *             .payType("PostPaid")
- *             .build());
- * 
- *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
- *             .vpcName("terraform-example")
- *             .cidrBlock("172.16.0.0/16")
- *             .build());
- * 
- *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
- *             .vpcId(defaultNetwork.id())
- *             .cidrBlock("172.16.0.0/24")
- *             .zoneId(default_.classes()[0].zoneId())
- *             .vswitchName("terraform-example")
- *             .build());
- * 
- *         var defaultCluster = new Cluster("defaultCluster", ClusterArgs.builder()
- *             .dbType("MySQL")
- *             .dbVersion("8.0")
- *             .dbNodeClass(default_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
- *             .payType("PostPaid")
- *             .vswitchId(defaultSwitch.id())
- *             .description("terraform-example")
- *             .build());
- * 
- *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
- *             .dbClusterId(defaultCluster.id())
- *             .description("terraform-example")
- *             .build());
- * 
- *     }
- * }
- * }
- * </pre>
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
@@ -134,14 +67,42 @@ public class GlobalDatabaseNetwork extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The status of the Global Database Network.
+     * Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+     * 
+     */
+    @Export(name="enableGlobalDomainName", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> enableGlobalDomainName;
+
+    /**
+     * @return Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+     * 
+     */
+    public Output<Boolean> enableGlobalDomainName() {
+        return this.enableGlobalDomainName;
+    }
+    /**
+     * The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource&#39;s response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+     * 
+     */
+    @Export(name="gdnVersion", refs={String.class}, tree="[0]")
+    private Output<String> gdnVersion;
+
+    /**
+     * @return The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource&#39;s response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+     * 
+     */
+    public Output<String> gdnVersion() {
+        return this.gdnVersion;
+    }
+    /**
+     * (String) The status of the Global Database Network.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Global Database Network.
+     * @return (String) The status of the Global Database Network.
      * 
      */
     public Output<String> status() {

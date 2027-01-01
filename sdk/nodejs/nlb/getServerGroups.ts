@@ -85,7 +85,7 @@ export interface GetServerGroupsArgs {
  */
 export interface GetServerGroupsResult {
     /**
-     * A list of Nlb Server Groups. Each element contains the following attributes:
+     * A list of Nlb Server Groups.
      */
     readonly groups: outputs.nlb.GetServerGroupsGroup[];
     /**
@@ -95,25 +95,25 @@ export interface GetServerGroupsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Server Group names.
+     * (List) A list of Server Group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group to which the security group belongs.
+     * (String) The ID of the resource group to which the security group belongs.
      */
     readonly resourceGroupId?: string;
     readonly serverGroupNames?: string[];
     /**
-     * The type of the server group.
+     * (String) The type of the server group.
      */
     readonly serverGroupType?: string;
     /**
-     * The status of the server group.
+     * (String) The status of the server group.
      */
     readonly status?: string;
     /**
-     * A mapping of tags to assign to the resource.
+     * (Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }

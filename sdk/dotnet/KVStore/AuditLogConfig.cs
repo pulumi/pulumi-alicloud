@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.KVStore
     public partial class AuditLogConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Instance Creation Time.
+        /// (String) Instance Creation Time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<int?> Retention { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class AuditLogConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Instance Creation Time.
+        /// (String) Instance Creation Time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.KVStore
         public Input<int>? Retention { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

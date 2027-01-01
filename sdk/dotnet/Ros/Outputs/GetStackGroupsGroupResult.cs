@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetStackGroupsGroupResult
     {
         /// <summary>
-        /// The name of the RAM administrator role assumed by ROS.
+        /// (String) The name of the RAM administrator role assumed by ROS.
         /// </summary>
         public readonly string AdministrationRoleName;
         /// <summary>
-        /// The description of the stack group.
+        /// (String) The description of the stack group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The name of the RAM execution role assumed by the administrator role.
+        /// (String) The name of the RAM execution role assumed by the administrator role.
         /// </summary>
         public readonly string ExecutionRoleName;
         /// <summary>
-        /// The ID of the Stack Group.
+        /// (String) The ID of the Stack Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The parameters.
+        /// The parameters. See `Parameters` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetStackGroupsGroupParameterResult> Parameters;
         /// <summary>
-        /// The id of Stack Group.
+        /// (String) The id of Stack Group.
         /// </summary>
         public readonly string StackGroupId;
         /// <summary>
-        /// The name of the stack group..
+        /// (String) The name of the stack group..
         /// </summary>
         public readonly string StackGroupName;
         /// <summary>
-        /// The status of Stack Group.
+        /// The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The structure that contains the template body.
+        /// (String) The structure that contains the template body.
         /// </summary>
         public readonly string TemplateBody;
 

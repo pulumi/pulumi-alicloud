@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigWafBaseConfig {
     /**
-     * @return The batch operation on rules.
+     * @return (String) The batch operation on rules.
      * 
      */
     private String ruleBatchOperationConfig;
@@ -30,7 +30,7 @@ public final class GetDefenseRulesRuleConfigWafBaseConfig {
 
     private GetDefenseRulesRuleConfigWafBaseConfig() {}
     /**
-     * @return The batch operation on rules.
+     * @return (String) The batch operation on rules.
      * 
      */
     public String ruleBatchOperationConfig() {

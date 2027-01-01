@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetPeerConnectionsConnectionResult
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
+        /// (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
         /// </summary>
         public readonly int AcceptingAliUid;
         /// <summary>
-        /// The region ID of the recipient of the VPC peering connection to be created.
+        /// (String) The region ID of the recipient of the VPC peering connection to be created.
         /// </summary>
         public readonly string AcceptingRegionId;
         /// <summary>
-        /// The VPC ID of the receiving end of the VPC peer connection.
+        /// (String) The VPC ID of the receiving end of the VPC peer connection.
         /// </summary>
         public readonly string AcceptingVpcId;
         /// <summary>
-        /// The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
+        /// (Int) The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the VPC peer connection to be created.
+        /// (String) The description of the VPC peer connection to be created.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the PeerConnection.
+        /// (String) The ID of the PeerConnection.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string PeerConnectionId;
         /// <summary>

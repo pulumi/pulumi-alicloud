@@ -120,14 +120,14 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Target Schema
+     * Target schema name, for example `public`.
      * 
      */
     @Import(name="destSchema")
     private @Nullable Output<String> destSchema;
 
     /**
-     * @return Target Schema
+     * @return Target schema name, for example `public`.
      * 
      */
     public Optional<Output<String>> destSchema() {
@@ -257,9 +257,9 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The configuration mode. Valid values:
      * 
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      * 
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      * 
      */
     @Import(name="mode")
@@ -268,9 +268,9 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The configuration mode. Valid values:
      * 
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      * 
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -313,7 +313,7 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
      * - true
      * - false
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Import(name="tryRun")
@@ -325,7 +325,7 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
      * - true
      * - false
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> tryRun() {
@@ -565,7 +565,7 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destSchema Target Schema
+         * @param destSchema Target schema name, for example `public`.
          * 
          * @return builder
          * 
@@ -576,7 +576,7 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destSchema Target Schema
+         * @param destSchema Target schema name, for example `public`.
          * 
          * @return builder
          * 
@@ -766,9 +766,9 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param mode The configuration mode. Valid values:
          * 
-         * 1.  basic: In basic mode, you must configure the configuration parameters.
+         * 1. basic: In basic mode, you must configure the configuration parameters.
          * 
-         * 2.  professional: In professional mode, you can submit a YAML configuration file.
+         * 2. professional: In professional mode, you can submit a YAML configuration file.
          * 
          * @return builder
          * 
@@ -781,9 +781,9 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param mode The configuration mode. Valid values:
          * 
-         * 1.  basic: In basic mode, you must configure the configuration parameters.
+         * 1. basic: In basic mode, you must configure the configuration parameters.
          * 
-         * 2.  professional: In professional mode, you can submit a YAML configuration file.
+         * 2. professional: In professional mode, you can submit a YAML configuration file.
          * 
          * @return builder
          * 
@@ -850,7 +850,7 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
          * - true
          * - false
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 
@@ -866,7 +866,7 @@ public final class StreamingJobArgs extends com.pulumi.resources.ResourceArgs {
          * - true
          * - false
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 

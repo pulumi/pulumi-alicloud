@@ -57,7 +57,7 @@ class GetAddressBooksResult:
     @pulumi.getter
     def books(self) -> Sequence['outputs.GetAddressBooksBookResult']:
         """
-        A list of Address Book Entries. Each element contains the following attributes:
+        A list of Address Book Entries.
         """
         return pulumi.get(self, "books")
 
@@ -78,7 +78,7 @@ class GetAddressBooksResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Address Book IDs.
+        (List) A list of Address Book IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -96,7 +96,7 @@ class GetAddressBooksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Address Books.
+        (List) A list of name of Address Books.
         """
         return pulumi.get(self, "names")
 

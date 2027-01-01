@@ -313,7 +313,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.licenseCode;
     }
     /**
-     * Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -321,7 +322,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * @return Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -361,21 +363,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.publicWhiteLists);
     }
     /**
-     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      * 
      */
     @Export(name="renewPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * @return Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      * 
      */
     public Output<Optional<Integer>> renewPeriod() {
         return Codegen.optional(this.renewPeriod);
     }
     /**
-     * The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * The unit of the auto-renewal period. Valid values:
+     * 
+     * &gt; **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * 
      * - `M`: months.
      * - `Y`: years.
      * 
@@ -384,7 +393,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> renewalPeriodUnit;
 
     /**
-     * @return The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * @return The unit of the auto-renewal period. Valid values:
+     * 
+     * &gt; **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * 
      * - `M`: months.
      * - `Y`: years.
      * 
@@ -422,7 +434,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -432,7 +445,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -457,7 +471,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      * 
-     * -&gt;**NOTE:** From version 1.251.0, `storage` can be modified.
+     * &gt; **NOTE:** From version 1.251.0, `storage` can be modified.
      * 
      */
     @Export(name="storage", refs={String.class}, tree="[0]")
@@ -466,7 +480,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * @return The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      * 
-     * -&gt;**NOTE:** From version 1.251.0, `storage` can be modified.
+     * &gt; **NOTE:** From version 1.251.0, `storage` can be modified.
      * 
      */
     public Output<String> storage() {

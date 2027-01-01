@@ -17,14 +17,14 @@ public final class V3FunctionGpuConfigArgs extends com.pulumi.resources.Resource
     public static final V3FunctionGpuConfigArgs Empty = new V3FunctionGpuConfigArgs();
 
     /**
-     * GPU memory specification, unit: MB, multiple of 1024MB
+     * GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
      * 
      */
     @Import(name="gpuMemorySize")
     private @Nullable Output<Integer> gpuMemorySize;
 
     /**
-     * @return GPU memory specification, unit: MB, multiple of 1024MB
+     * @return GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
      * 
      */
     public Optional<Output<Integer>> gpuMemorySize() {
@@ -32,20 +32,26 @@ public final class V3FunctionGpuConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * GPU card architecture.
+     * GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
      * - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
      * - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-     * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+     * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+     * - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+     * - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+     * - g1 is the same as fc.gpu.tesla.1.
      * 
      */
     @Import(name="gpuType")
     private @Nullable Output<String> gpuType;
 
     /**
-     * @return GPU card architecture.
+     * @return GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
      * - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
      * - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-     * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+     * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+     * - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+     * - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+     * - g1 is the same as fc.gpu.tesla.1.
      * 
      */
     public Optional<Output<String>> gpuType() {
@@ -78,7 +84,7 @@ public final class V3FunctionGpuConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param gpuMemorySize GPU memory specification, unit: MB, multiple of 1024MB
+         * @param gpuMemorySize GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
          * 
          * @return builder
          * 
@@ -89,7 +95,7 @@ public final class V3FunctionGpuConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param gpuMemorySize GPU memory specification, unit: MB, multiple of 1024MB
+         * @param gpuMemorySize GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
          * 
          * @return builder
          * 
@@ -99,10 +105,13 @@ public final class V3FunctionGpuConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param gpuType GPU card architecture.
+         * @param gpuType GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
          * - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
          * - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-         * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+         * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+         * - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+         * - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+         * - g1 is the same as fc.gpu.tesla.1.
          * 
          * @return builder
          * 
@@ -113,10 +122,13 @@ public final class V3FunctionGpuConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param gpuType GPU card architecture.
+         * @param gpuType GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
          * - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
          * - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-         * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+         * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+         * - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+         * - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+         * - g1 is the same as fc.gpu.tesla.1.
          * 
          * @return builder
          * 

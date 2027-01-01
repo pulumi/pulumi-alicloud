@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Ddos
     public partial class DomainResource : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// the mode of the Intelligent Protection policy.
+        /// the mode of the Intelligent Protection policy. Valid values: `Watch`, `Defense`.
         /// - watch: the Warning mode
         /// - defense: the Defense mode
         /// </summary>
@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string> AiMode { get; private set; } = null!;
 
         /// <summary>
-        /// the level of the Intelligent Protection policy.
+        /// the level of the Intelligent Protection policy. Valid values: `Level30`, `Level60`, `Level90`.
         /// - level30: the Low level
         /// - level60: the Normal level
         /// - level90: the Strict level
@@ -122,9 +122,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<int> BwListEnable { get; private set; } = null!;
 
         /// <summary>
-        /// CC safety protection switch.
-        /// - 0: Disabled
-        /// - 1: Enabled
+        /// CC safety protection switch. Valid values: `Close`, `Open`.
         /// </summary>
         [Output("ccGlobalSwitch")]
         public Output<string> CcGlobalSwitch { get; private set; } = null!;
@@ -160,7 +158,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string?> CertRegion { get; private set; } = null!;
 
         /// <summary>
-        /// The CNAME address to query.
+        /// (String) The CNAME address to query.
         /// </summary>
         [Output("cname")]
         public Output<string> Cname { get; private set; } = null!;
@@ -334,7 +332,7 @@ namespace Pulumi.AliCloud.Ddos
     public sealed class DomainResourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// the mode of the Intelligent Protection policy.
+        /// the mode of the Intelligent Protection policy. Valid values: `Watch`, `Defense`.
         /// - watch: the Warning mode
         /// - defense: the Defense mode
         /// </summary>
@@ -342,7 +340,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? AiMode { get; set; }
 
         /// <summary>
-        /// the level of the Intelligent Protection policy.
+        /// the level of the Intelligent Protection policy. Valid values: `Level30`, `Level60`, `Level90`.
         /// - level30: the Low level
         /// - level60: the Normal level
         /// - level90: the Strict level
@@ -371,9 +369,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<int>? BwListEnable { get; set; }
 
         /// <summary>
-        /// CC safety protection switch.
-        /// - 0: Disabled
-        /// - 1: Enabled
+        /// CC safety protection switch. Valid values: `Close`, `Open`.
         /// </summary>
         [Input("ccGlobalSwitch")]
         public Input<string>? CcGlobalSwitch { get; set; }
@@ -608,7 +604,7 @@ namespace Pulumi.AliCloud.Ddos
     public sealed class DomainResourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// the mode of the Intelligent Protection policy.
+        /// the mode of the Intelligent Protection policy. Valid values: `Watch`, `Defense`.
         /// - watch: the Warning mode
         /// - defense: the Defense mode
         /// </summary>
@@ -616,7 +612,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? AiMode { get; set; }
 
         /// <summary>
-        /// the level of the Intelligent Protection policy.
+        /// the level of the Intelligent Protection policy. Valid values: `Level30`, `Level60`, `Level90`.
         /// - level30: the Low level
         /// - level60: the Normal level
         /// - level90: the Strict level
@@ -645,9 +641,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<int>? BwListEnable { get; set; }
 
         /// <summary>
-        /// CC safety protection switch.
-        /// - 0: Disabled
-        /// - 1: Enabled
+        /// CC safety protection switch. Valid values: `Close`, `Open`.
         /// </summary>
         [Input("ccGlobalSwitch")]
         public Input<string>? CcGlobalSwitch { get; set; }
@@ -713,7 +707,7 @@ namespace Pulumi.AliCloud.Ddos
         }
 
         /// <summary>
-        /// The CNAME address to query.
+        /// (String) The CNAME address to query.
         /// </summary>
         [Input("cname")]
         public Input<string>? Cname { get; set; }

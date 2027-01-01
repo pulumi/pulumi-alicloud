@@ -62,14 +62,18 @@ public final class RepoArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+     * The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      * 
      */
     @Import(name="repoType", required=true)
     private Output<String> repoType;
 
     /**
-     * @return `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+     * @return The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      * 
      */
     public Output<String> repoType() {
@@ -183,7 +187,9 @@ public final class RepoArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoType `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+         * @param repoType The visibility of the repository. Supported values:
+         * - `PUBLIC`: Public repository.
+         * - `PRIVATE`: Private repository.
          * 
          * @return builder
          * 
@@ -194,7 +200,9 @@ public final class RepoArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoType `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+         * @param repoType The visibility of the repository. Supported values:
+         * - `PUBLIC`: Public repository.
+         * - `PRIVATE`: Private repository.
          * 
          * @return builder
          * 

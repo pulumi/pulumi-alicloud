@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.QuickBI
     /// 
     /// For information about Quick BI User and how to use it, see [What is User](https://www.alibabacloud.com/help/doc-detail/33813.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.136.0+.
+    /// &gt; **NOTE:** Available since v1.136.0+.
     /// 
     /// ## Example Usage
     /// 

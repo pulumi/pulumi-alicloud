@@ -103,7 +103,7 @@ export class BucketHttpsConfig extends pulumi.CustomResource {
      */
     declare public readonly cipherSuit: pulumi.Output<outputs.oss.BucketHttpsConfigCipherSuit>;
     /**
-     * Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      */
     declare public readonly enable: pulumi.Output<boolean>;
     /**
@@ -159,7 +159,7 @@ export interface BucketHttpsConfigState {
      */
     cipherSuit?: pulumi.Input<inputs.oss.BucketHttpsConfigCipherSuit | undefined>;
     /**
-     * Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**
@@ -181,7 +181,7 @@ export interface BucketHttpsConfigArgs {
      */
     cipherSuit?: pulumi.Input<inputs.oss.BucketHttpsConfigCipherSuit | undefined>;
     /**
-     * Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      */
     enable: pulumi.Input<boolean>;
     /**

@@ -18,14 +18,14 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
     public static final CrossAccountArgs Empty = new CrossAccountArgs();
 
     /**
-     * Backup account alias
+     * Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
     @Import(name="alias")
     private @Nullable Output<String> alias;
 
     /**
-     * @return Backup account alias
+     * @return Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
     public Optional<Output<String>> alias() {
@@ -33,18 +33,33 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of RAM role that the backup account authorizes the management account to manage its resources
+     * The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
-    @Import(name="crossAccountRoleName", required=true)
-    private Output<String> crossAccountRoleName;
+    @Import(name="crossAccountRoleName")
+    private @Nullable Output<String> crossAccountRoleName;
 
     /**
-     * @return The name of RAM role that the backup account authorizes the management account to manage its resources
+     * @return The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
-    public Output<String> crossAccountRoleName() {
-        return this.crossAccountRoleName;
+    public Optional<Output<String>> crossAccountRoleName() {
+        return Optional.ofNullable(this.crossAccountRoleName);
+    }
+
+    /**
+     * The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     * 
+     */
+    @Import(name="crossAccountType")
+    private @Nullable Output<String> crossAccountType;
+
+    /**
+     * @return The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     * 
+     */
+    public Optional<Output<String>> crossAccountType() {
+        return Optional.ofNullable(this.crossAccountType);
     }
 
     /**
@@ -67,6 +82,7 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
     private CrossAccountArgs(CrossAccountArgs $) {
         this.alias = $.alias;
         this.crossAccountRoleName = $.crossAccountRoleName;
+        this.crossAccountType = $.crossAccountType;
         this.crossAccountUserId = $.crossAccountUserId;
     }
 
@@ -89,7 +105,7 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alias Backup account alias
+         * @param alias Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
          * 
          * @return builder
          * 
@@ -100,7 +116,7 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alias Backup account alias
+         * @param alias Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
          * 
          * @return builder
          * 
@@ -110,24 +126,45 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param crossAccountRoleName The name of RAM role that the backup account authorizes the management account to manage its resources
+         * @param crossAccountRoleName The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
          * 
          * @return builder
          * 
          */
-        public Builder crossAccountRoleName(Output<String> crossAccountRoleName) {
+        public Builder crossAccountRoleName(@Nullable Output<String> crossAccountRoleName) {
             $.crossAccountRoleName = crossAccountRoleName;
             return this;
         }
 
         /**
-         * @param crossAccountRoleName The name of RAM role that the backup account authorizes the management account to manage its resources
+         * @param crossAccountRoleName The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
          * 
          * @return builder
          * 
          */
         public Builder crossAccountRoleName(String crossAccountRoleName) {
             return crossAccountRoleName(Output.of(crossAccountRoleName));
+        }
+
+        /**
+         * @param crossAccountType The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crossAccountType(@Nullable Output<String> crossAccountType) {
+            $.crossAccountType = crossAccountType;
+            return this;
+        }
+
+        /**
+         * @param crossAccountType The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crossAccountType(String crossAccountType) {
+            return crossAccountType(Output.of(crossAccountType));
         }
 
         /**
@@ -152,9 +189,6 @@ public final class CrossAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public CrossAccountArgs build() {
-            if ($.crossAccountRoleName == null) {
-                throw new MissingRequiredPropertyException("CrossAccountArgs", "crossAccountRoleName");
-            }
             if ($.crossAccountUserId == null) {
                 throw new MissingRequiredPropertyException("CrossAccountArgs", "crossAccountUserId");
             }

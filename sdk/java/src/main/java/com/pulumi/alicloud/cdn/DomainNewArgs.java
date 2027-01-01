@@ -8,6 +8,7 @@ import com.pulumi.alicloud.cdn.inputs.DomainNewSourceArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -21,14 +22,14 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
     public static final DomainNewArgs Empty = new DomainNewArgs();
 
     /**
-     * Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+     * Cdn type of the accelerated domain. Supported values:
      * 
      */
     @Import(name="cdnType", required=true)
     private Output<String> cdnType;
 
     /**
-     * @return Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+     * @return Cdn type of the accelerated domain. Supported values:
      * 
      */
     public Output<String> cdnType() {
@@ -81,16 +82,22 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+     * Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+     * 
+     * @deprecated Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
      * 
      */
+    @Deprecated
     @Import(name="env")
     private @Nullable Output<String> env;
 
     /**
-     * @return Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+     * @return Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+     * 
+     * @deprecated Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
      * 
      */
+    @Deprecated
     public Optional<Output<String>> env() {
         return Optional.ofNullable(this.env);
     }
@@ -126,14 +133,14 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The source address list of the accelerated domain. Defaults to null. See `sources` below.
+     * The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
      * 
      */
     @Import(name="sources", required=true)
     private Output<List<DomainNewSourceArgs>> sources;
 
     /**
-     * @return The source address list of the accelerated domain. Defaults to null. See `sources` below.
+     * @return The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
      * 
      */
     public Output<List<DomainNewSourceArgs>> sources() {
@@ -170,6 +177,124 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.tags);
     }
 
+    /**
+     * Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+     * 
+     */
+    @Import(name="verifyDomainOwner")
+    private @Nullable Output<Boolean> verifyDomainOwner;
+
+    /**
+     * @return Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+     * 
+     */
+    public Optional<Output<Boolean>> verifyDomainOwner() {
+        return Optional.ofNullable(this.verifyDomainOwner);
+    }
+
+    /**
+     * The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+     * 
+     * &gt; **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+     * - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+     * - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://&lt;root_domain&gt;/verification.html`.
+     * 
+     * The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName &lt;root_domain&gt;` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName &lt;root_domain&gt;` for the verification file).
+     * 
+     * The `dnsCheck` TXT record can be managed with the `alicloud.dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.dns.AlidnsRecord;
+     * import com.pulumi.alicloud.dns.AlidnsRecordArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var verify = new AlidnsRecord("verify", AlidnsRecordArgs.builder()
+     *             .domainName("example.com")
+     *             .rr("verification")
+     *             .type("TXT")
+     *             .value("verify_xxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * &gt; **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+     * 
+     */
+    @Import(name="verifyType")
+    private @Nullable Output<String> verifyType;
+
+    /**
+     * @return The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+     * 
+     * &gt; **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+     * - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+     * - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://&lt;root_domain&gt;/verification.html`.
+     * 
+     * The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName &lt;root_domain&gt;` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName &lt;root_domain&gt;` for the verification file).
+     * 
+     * The `dnsCheck` TXT record can be managed with the `alicloud.dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.dns.AlidnsRecord;
+     * import com.pulumi.alicloud.dns.AlidnsRecordArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var verify = new AlidnsRecord("verify", AlidnsRecordArgs.builder()
+     *             .domainName("example.com")
+     *             .rr("verification")
+     *             .type("TXT")
+     *             .value("verify_xxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * &gt; **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+     * 
+     */
+    public Optional<Output<String>> verifyType() {
+        return Optional.ofNullable(this.verifyType);
+    }
+
     private DomainNewArgs() {}
 
     private DomainNewArgs(DomainNewArgs $) {
@@ -183,6 +308,8 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         this.sources = $.sources;
         this.status = $.status;
         this.tags = $.tags;
+        this.verifyDomainOwner = $.verifyDomainOwner;
+        this.verifyType = $.verifyType;
     }
 
     public static Builder builder() {
@@ -204,7 +331,7 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cdnType Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+         * @param cdnType Cdn type of the accelerated domain. Supported values:
          * 
          * @return builder
          * 
@@ -215,7 +342,7 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cdnType Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+         * @param cdnType Cdn type of the accelerated domain. Supported values:
          * 
          * @return builder
          * 
@@ -288,22 +415,28 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param env Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+         * @param env Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
          * 
          * @return builder
          * 
+         * @deprecated Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
+         * 
          */
+        @Deprecated
         public Builder env(@Nullable Output<String> env) {
             $.env = env;
             return this;
         }
 
         /**
-         * @param env Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+         * @param env Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
          * 
          * @return builder
          * 
+         * @deprecated Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
+         * 
          */
+        @Deprecated
         public Builder env(String env) {
             return env(Output.of(env));
         }
@@ -351,7 +484,7 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sources The source address list of the accelerated domain. Defaults to null. See `sources` below.
+         * @param sources The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
          * 
          * @return builder
          * 
@@ -362,7 +495,7 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sources The source address list of the accelerated domain. Defaults to null. See `sources` below.
+         * @param sources The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
          * 
          * @return builder
          * 
@@ -372,7 +505,7 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sources The source address list of the accelerated domain. Defaults to null. See `sources` below.
+         * @param sources The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
          * 
          * @return builder
          * 
@@ -421,6 +554,136 @@ public final class DomainNewArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder tags(Map<String,String> tags) {
             return tags(Output.of(tags));
+        }
+
+        /**
+         * @param verifyDomainOwner Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder verifyDomainOwner(@Nullable Output<Boolean> verifyDomainOwner) {
+            $.verifyDomainOwner = verifyDomainOwner;
+            return this;
+        }
+
+        /**
+         * @param verifyDomainOwner Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder verifyDomainOwner(Boolean verifyDomainOwner) {
+            return verifyDomainOwner(Output.of(verifyDomainOwner));
+        }
+
+        /**
+         * @param verifyType The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+         * 
+         * &gt; **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+         * - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+         * - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://&lt;root_domain&gt;/verification.html`.
+         * 
+         * The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName &lt;root_domain&gt;` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName &lt;root_domain&gt;` for the verification file).
+         * 
+         * The `dnsCheck` TXT record can be managed with the `alicloud.dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+         * 
+         * <pre>
+         * {@code
+         * package generated_program;
+         * 
+         * import com.pulumi.Context;
+         * import com.pulumi.Pulumi;
+         * import com.pulumi.core.Output;
+         * import com.pulumi.alicloud.dns.AlidnsRecord;
+         * import com.pulumi.alicloud.dns.AlidnsRecordArgs;
+         * import java.util.ArrayList;
+         * import java.util.Arrays;
+         * import java.util.Map;
+         * import java.io.File;
+         * import java.nio.file.Files;
+         * import java.nio.file.Paths;
+         * 
+         * public class App {
+         *     public static void main(String[] args) {
+         *         Pulumi.run(App::stack);
+         *     }
+         * 
+         *     public static void stack(Context ctx) {
+         *         var verify = new AlidnsRecord("verify", AlidnsRecordArgs.builder()
+         *             .domainName("example.com")
+         *             .rr("verification")
+         *             .type("TXT")
+         *             .value("verify_xxx")
+         *             .build());
+         * 
+         *     }
+         * }
+         * }
+         * </pre>
+         * 
+         * &gt; **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder verifyType(@Nullable Output<String> verifyType) {
+            $.verifyType = verifyType;
+            return this;
+        }
+
+        /**
+         * @param verifyType The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+         * 
+         * &gt; **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+         * - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+         * - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://&lt;root_domain&gt;/verification.html`.
+         * 
+         * The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName &lt;root_domain&gt;` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName &lt;root_domain&gt;` for the verification file).
+         * 
+         * The `dnsCheck` TXT record can be managed with the `alicloud.dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+         * 
+         * <pre>
+         * {@code
+         * package generated_program;
+         * 
+         * import com.pulumi.Context;
+         * import com.pulumi.Pulumi;
+         * import com.pulumi.core.Output;
+         * import com.pulumi.alicloud.dns.AlidnsRecord;
+         * import com.pulumi.alicloud.dns.AlidnsRecordArgs;
+         * import java.util.ArrayList;
+         * import java.util.Arrays;
+         * import java.util.Map;
+         * import java.io.File;
+         * import java.nio.file.Files;
+         * import java.nio.file.Paths;
+         * 
+         * public class App {
+         *     public static void main(String[] args) {
+         *         Pulumi.run(App::stack);
+         *     }
+         * 
+         *     public static void stack(Context ctx) {
+         *         var verify = new AlidnsRecord("verify", AlidnsRecordArgs.builder()
+         *             .domainName("example.com")
+         *             .rr("verification")
+         *             .type("TXT")
+         *             .value("verify_xxx")
+         *             .build());
+         * 
+         *     }
+         * }
+         * }
+         * </pre>
+         * 
+         * &gt; **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder verifyType(String verifyType) {
+            return verifyType(Output.of(verifyType));
         }
 
         public DomainNewArgs build() {

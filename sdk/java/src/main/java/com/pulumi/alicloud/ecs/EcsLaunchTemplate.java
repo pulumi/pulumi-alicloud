@@ -9,6 +9,7 @@ import com.pulumi.alicloud.ecs.inputs.EcsLaunchTemplateState;
 import com.pulumi.alicloud.ecs.outputs.EcsLaunchTemplateDataDisk;
 import com.pulumi.alicloud.ecs.outputs.EcsLaunchTemplateImageOptions;
 import com.pulumi.alicloud.ecs.outputs.EcsLaunchTemplateNetworkInterfaces;
+import com.pulumi.alicloud.ecs.outputs.EcsLaunchTemplateSecurityOptions;
 import com.pulumi.alicloud.ecs.outputs.EcsLaunchTemplateSystemDisk;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -30,6 +31,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.120.0.
  * 
+ * &gt; **NOTE:** During ordinary refreshes, the `securityOptions` block is read back into state only when it is already present in state (for example after it was configured). Managing a template created without `securityOptions` does not add this block to state, so plans that do not update the template leave out-of-band `SecurityOptions` values untouched. Import restores the block and its public `trustedSystemMode` value when the remote object contains readable security options, but never restores the unreadable `enableSecureBoot` value. Creating a new version (for example by changing another versioned argument) is a full snapshot that does not carry out-of-band `SecurityOptions`, so those values are cleared by such an update. Declaring `securityOptions` for an imported template creates a new version, or replaces the template when `enableSecureBoot` changes.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -44,7 +47,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetZonesArgs;
  * import com.pulumi.alicloud.ecs.EcsFunctions;
- * import com.pulumi.alicloud.ecs.inputs.GetInstanceTypesArgs;
  * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
@@ -73,10 +75,6 @@ import javax.annotation.Nullable;
  *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
  *             .availableDiskCategory("cloud_efficiency")
  *             .availableResourceCreation("VSwitch")
- *             .build());
- * 
- *         final var defaultGetInstanceTypes = EcsFunctions.getInstanceTypes(GetInstanceTypesArgs.builder()
- *             .availabilityZone(default_.zones()[0].id())
  *             .build());
  * 
  *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
@@ -108,7 +106,7 @@ import javax.annotation.Nullable;
  *             .hostName("terraform-example")
  *             .instanceChargeType("PrePaid")
  *             .instanceName("terraform-example")
- *             .instanceType(defaultGetInstanceTypes.instanceTypes()[0].id())
+ *             .instanceType("ecs.s6-c1m1.small")
  *             .internetChargeType("PayByBandwidth")
  *             .internetMaxBandwidthIn(5)
  *             .internetMaxBandwidthOut(5)
@@ -210,14 +208,14 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return this.autoRenew;
     }
     /**
-     * The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+     * The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> autoRenewPeriod;
 
     /**
-     * @return The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+     * @return The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
      * 
      */
     public Output<Integer> autoRenewPeriod() {
@@ -238,14 +236,14 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataDisks);
     }
     /**
-     * The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+     * The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
      * 
      */
     @Export(name="defaultVersionNumber", refs={Integer.class}, tree="[0]")
     private Output<Integer> defaultVersionNumber;
 
     /**
-     * @return The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+     * @return The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
      * 
      */
     public Output<Integer> defaultVersionNumber() {
@@ -311,7 +309,8 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
      * Whether to enable access to instance metadata. Valid values:
      * - enabled: Enabled.
      * - disabled: Disabled.
-     *   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+     * 
+     * &gt; **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
      * 
      */
     @Export(name="httpEndpoint", refs={String.class}, tree="[0]")
@@ -321,7 +320,8 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
      * @return Whether to enable access to instance metadata. Valid values:
      * - enabled: Enabled.
      * - disabled: Disabled.
-     *   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+     * 
+     * &gt; **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
      * 
      */
     public Output<String> httpEndpoint() {
@@ -349,7 +349,8 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
      * Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
      * - optional: Not mandatory.
      * - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-     *   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+     * 
+     * &gt; **NOTE:** From version 1.260.0, `httpTokens` can be modified.
      * 
      */
     @Export(name="httpTokens", refs={String.class}, tree="[0]")
@@ -359,7 +360,8 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
      * @return Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
      * - optional: Not mandatory.
      * - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-     *   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+     * 
+     * &gt; **NOTE:** From version 1.260.0, `httpTokens` can be modified.
      * 
      */
     public Output<String> httpTokens() {
@@ -394,14 +396,14 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return this.imageOptions;
     }
     /**
-     * Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `&#34;&#34;`. Default to: `&#34;&#34;`.
+     * Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `&#34;&#34;`.
      * 
      */
     @Export(name="imageOwnerAlias", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> imageOwnerAlias;
 
     /**
-     * @return Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `&#34;&#34;`. Default to: `&#34;&#34;`.
+     * @return Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `&#34;&#34;`.
      * 
      */
     public Output<Optional<String>> imageOwnerAlias() {
@@ -436,14 +438,14 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceName);
     }
     /**
-     * Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+     * Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceType;
 
     /**
-     * @return Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+     * @return Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
      * 
      */
     public Output<Optional<String>> instanceType() {
@@ -524,14 +526,14 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.keyPairName);
     }
     /**
-     * The latest version number of the launch template.
+     * (Int) The latest version number of the launch template.
      * 
      */
     @Export(name="latestVersionNumber", refs={Integer.class}, tree="[0]")
     private Output<Integer> latestVersionNumber;
 
     /**
-     * @return The latest version number of the launch template.
+     * @return (Int) The latest version number of the launch template.
      * 
      */
     public Output<Integer> latestVersionNumber() {
@@ -727,6 +729,20 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupIds);
     }
     /**
+     * The security options of the instance. See `securityOptions` below.
+     * 
+     */
+    @Export(name="securityOptions", refs={EcsLaunchTemplateSecurityOptions.class}, tree="[0]")
+    private Output</* @Nullable */ EcsLaunchTemplateSecurityOptions> securityOptions;
+
+    /**
+     * @return The security options of the instance. See `securityOptions` below.
+     * 
+     */
+    public Output<Optional<EcsLaunchTemplateSecurityOptions>> securityOptions() {
+        return Codegen.optional(this.securityOptions);
+    }
+    /**
      * The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
      * 
      */
@@ -783,7 +799,7 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return this.systemDisk;
     }
     /**
-     * It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+     * It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
      * 
      * @deprecated Field &#39;system_disk_category&#39; has been deprecated from provider version 1.120.0. New field &#39;system_disk&#39; instead.
      * 
@@ -793,14 +809,14 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
     private Output<String> systemDiskCategory;
 
     /**
-     * @return It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+     * @return It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
      * 
      */
     public Output<String> systemDiskCategory() {
         return this.systemDiskCategory;
     }
     /**
-     * It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+     * It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
      * 
      * @deprecated Field &#39;system_disk_description&#39; has been deprecated from provider version 1.120.0. New field &#39;system_disk&#39; instead.
      * 
@@ -810,7 +826,7 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
     private Output<String> systemDiskDescription;
 
     /**
-     * @return It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+     * @return It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
      * 
      */
     public Output<String> systemDiskDescription() {
@@ -834,7 +850,7 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return this.systemDiskName;
     }
     /**
-     * It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+     * It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
      * 
      * @deprecated Field &#39;system_disk_size&#39; has been deprecated from provider version 1.120.0. New field &#39;system_disk&#39; instead.
      * 
@@ -844,7 +860,7 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
     private Output<Integer> systemDiskSize;
 
     /**
-     * @return It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+     * @return It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
      * 
      */
     public Output<Integer> systemDiskSize() {
@@ -911,21 +927,21 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.updateDefaultVersionNumber);
     }
     /**
-     * The User Data.
+     * The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
      * 
      */
     @Export(name="userData", refs={String.class}, tree="[0]")
     private Output<String> userData;
 
     /**
-     * @return The User Data.
+     * @return The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
      * 
      */
     public Output<String> userData() {
         return this.userData;
     }
     /**
-     * It has been deprecated from version 1.120.0, and use field `userData` instead.
+     * It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
      * 
      * @deprecated Field &#39;userdata&#39; has been deprecated from provider version 1.120.0. New field &#39;user_data&#39; instead.
      * 
@@ -935,7 +951,7 @@ public class EcsLaunchTemplate extends com.pulumi.resources.CustomResource {
     private Output<String> userdata;
 
     /**
-     * @return It has been deprecated from version 1.120.0, and use field `userData` instead.
+     * @return It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
      * 
      */
     public Output<String> userdata() {

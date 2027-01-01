@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigResult> ForwardGroupConfigs;
         /// <summary>
-        /// Forwarding priority.
+        /// (Int) Forwarding priority.
         /// </summary>
         public readonly int Order;
         /// <summary>
-        /// Forward action type.
+        /// (String) Forward action type.
         /// </summary>
         public readonly string RuleActionType;
 

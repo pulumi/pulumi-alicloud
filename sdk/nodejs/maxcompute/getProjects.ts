@@ -68,12 +68,12 @@ export interface GetProjectsResult {
      */
     readonly id: string;
     /**
-     * A list of Project IDs.
+     * (List) A list of Project IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Projects.
+     * (List) A list of name of Projects.
      */
     readonly names: string[];
     readonly outputFile?: string;

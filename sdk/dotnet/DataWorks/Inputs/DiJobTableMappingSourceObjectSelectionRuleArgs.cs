@@ -16,13 +16,13 @@ namespace Pulumi.AliCloud.DataWorks.Inputs
         public Input<string>? Action { get; set; }
 
         /// <summary>
-        /// Expression, such as mysql_table_1
+        /// Expression, such as `MysqlTable1`
         /// </summary>
         [Input("expression")]
         public Input<string>? Expression { get; set; }
 
         /// <summary>
-        /// Expression type, value range: Exact/Regex
+        /// Expression type. Valid values: `Exact`.
         /// </summary>
         [Input("expressionType")]
         public Input<string>? ExpressionType { get; set; }

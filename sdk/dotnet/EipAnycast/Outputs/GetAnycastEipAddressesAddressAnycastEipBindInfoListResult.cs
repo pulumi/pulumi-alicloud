@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.EipAnycast.Outputs
     public sealed class GetAnycastEipAddressesAddressAnycastEipBindInfoListResult
     {
         /// <summary>
-        /// The bound cloud resource instance ID.
+        /// (String) The bound cloud resource instance ID.
         /// </summary>
         public readonly string BindInstanceId;
         /// <summary>
-        /// The region ID of the bound cloud resource instance.
+        /// (String) The region ID of the bound cloud resource instance.
         /// </summary>
         public readonly string BindInstanceRegionId;
         /// <summary>
-        /// Bind the cloud resource instance type.
+        /// (String) Bind the cloud resource instance type.
         /// </summary>
         public readonly string BindInstanceType;
         /// <summary>
-        /// Binding time.
+        /// (String) Binding time.
         /// </summary>
         public readonly string BindTime;
 

@@ -95,15 +95,15 @@ export interface GetLoadBalancerUdpListenersResult {
      */
     readonly id: string;
     /**
-     * A list of Load Balancer Udp Listener IDs.
+     * (List) A list of Load Balancer Udp Listener IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+     * A list of Load Balancer Udp Listener Entries.
      */
     readonly listeners: outputs.ens.GetLoadBalancerUdpListenersListener[];
     /**
-     * The ID of the load balancer instance.
+     * (String) The ID of the load balancer instance.
      */
     readonly loadBalancerId: string;
     readonly outputFile?: string;

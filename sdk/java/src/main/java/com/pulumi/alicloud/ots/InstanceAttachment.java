@@ -116,14 +116,14 @@ public class InstanceAttachment extends com.pulumi.resources.CustomResource {
         return this.instanceName;
     }
     /**
-     * The ID of attaching VPC to instance.
+     * (String) The ID of attaching VPC to instance.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of attaching VPC to instance.
+     * @return (String) The ID of attaching VPC to instance.
      * 
      */
     public Output<String> vpcId() {

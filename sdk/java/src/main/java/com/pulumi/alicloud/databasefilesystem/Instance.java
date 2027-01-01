@@ -20,7 +20,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
  * 
  * Provides a DBFS Dbfs Instance resource. An instance of a database file system is equivalent to a file system and can store data of file types.
  * 
@@ -99,28 +99,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.advancedFeatures;
     }
     /**
-     * Category of database file system.
+     * Category of database file system. Valid values: `standard`, `enterprise`.
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return Category of database file system.
+     * @return Category of database file system. Valid values: `standard`, `enterprise`.
      * 
      */
     public Output<String> category() {
         return this.category;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -141,7 +141,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deleteSnapshot);
     }
     /**
-     * The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field &#39;ecs_list&#39; has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_dbfs_instance_attachment&#39; to attach ECS and DBFS. See `ecsList` below.
+     * The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+     * 
+     * &gt; **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `alicloud.databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
      * 
      * @deprecated Field &#39;ecs_list&#39; has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_dbfs_instance_attachment&#39; to attach ECS and DBFS.
      * 
@@ -151,35 +153,37 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ List<InstanceEcsList>> ecsLists;
 
     /**
-     * @return The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field &#39;ecs_list&#39; has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_dbfs_instance_attachment&#39; to attach ECS and DBFS. See `ecsList` below.
+     * @return The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+     * 
+     * &gt; **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `alicloud.databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
      * 
      */
     public Output<Optional<List<InstanceEcsList>>> ecsLists() {
         return Codegen.optional(this.ecsLists);
     }
     /**
-     * Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+     * Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
      * 
      */
     @Export(name="enableRaid", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableRaid;
 
     /**
-     * @return Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+     * @return Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> enableRaid() {
         return Codegen.optional(this.enableRaid);
     }
     /**
-     * Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+     * Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
      * 
      */
     @Export(name="encryption", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> encryption;
 
     /**
-     * @return Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+     * @return Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> encryption() {
@@ -200,7 +204,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.fsName;
     }
     /**
-     * . Field &#39;instance_name&#39; has been deprecated from provider version 1.212.0. New field &#39;fs_name&#39; instead.
+     * . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
      * 
      * @deprecated Field &#39;instance_name&#39; has been deprecated since provider version 1.212.0. New field &#39;fs_name&#39; instead.
      * 
@@ -210,7 +214,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> instanceName;
 
     /**
-     * @return . Field &#39;instance_name&#39; has been deprecated from provider version 1.212.0. New field &#39;fs_name&#39; instead.
+     * @return . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
      * 
      */
     public Output<String> instanceName() {
@@ -218,9 +222,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Instance type. Value range:
-     * - dbfs.small
-     * - dbfs.medium
-     * - dbfs.large (default)
+     * - `dbfs.small`
+     * - `dbfs.medium`
+     * - `dbfs.large` (default)
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
@@ -228,9 +232,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Instance type. Value range:
-     * - dbfs.small
-     * - dbfs.medium
-     * - dbfs.large (default)
+     * - `dbfs.small`
+     * - `dbfs.medium`
+     * - `dbfs.large` (default)
      * 
      */
     public Output<Optional<String>> instanceType() {
@@ -252,10 +256,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-     * - PL0: single disk maximum random read-write IOPS 10000
-     * - PL1: highest random read-write IOPS 50000 per disk (default)
-     * - PL2: single disk maximum random read-write IOPS 100000
-     * - PL3: single disk maximum random read-write IOPS 1 million.
+     * - `PL0`: single disk maximum random read-write IOPS 10000
+     * - `PL1`: highest random read-write IOPS 50000 per disk (default)
+     * - `PL2`: single disk maximum random read-write IOPS 100000
+     * - `PL3`: single disk maximum random read-write IOPS 1 million.
      * 
      */
     @Export(name="performanceLevel", refs={String.class}, tree="[0]")
@@ -263,10 +267,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-     * - PL0: single disk maximum random read-write IOPS 10000
-     * - PL1: highest random read-write IOPS 50000 per disk (default)
-     * - PL2: single disk maximum random read-write IOPS 100000
-     * - PL3: single disk maximum random read-write IOPS 1 million.
+     * - `PL0`: single disk maximum random read-write IOPS 10000
+     * - `PL1`: highest random read-write IOPS 50000 per disk (default)
+     * - `PL2`: single disk maximum random read-write IOPS 100000
+     * - `PL3`: single disk maximum random read-write IOPS 1 million.
      * 
      */
     public Output<String> performanceLevel() {
@@ -315,14 +319,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.snapshotId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
@@ -348,9 +352,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The usage scenario of DBFS. Value range:
-     * - MySQL 5.7
-     * - PostgreSQL
-     * - MongoDB.
+     * - `MySQL 5.7`
+     * - `PostgreSQL`
+     * - `MongoDB`.
+     * - `DataCube`
      * 
      */
     @Export(name="usedScene", refs={String.class}, tree="[0]")
@@ -358,9 +363,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The usage scenario of DBFS. Value range:
-     * - MySQL 5.7
-     * - PostgreSQL
-     * - MongoDB.
+     * - `MySQL 5.7`
+     * - `PostgreSQL`
+     * - `MongoDB`.
+     * - `DataCube`
      * 
      */
     public Output<Optional<String>> usedScene() {

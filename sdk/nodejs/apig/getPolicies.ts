@@ -84,20 +84,20 @@ export interface GetPoliciesArgs {
  */
 export interface GetPoliciesResult {
     /**
-     * The Mount point id list.
+     * (List) The Mount point id list.
      */
     readonly attachResourceIds?: string;
     /**
-     * The mount point type of the policy.
+     * (String) The mount point type of the policy.
      */
     readonly attachResourceType?: string;
     readonly enableDetails?: boolean;
     /**
-     * Environment id.
+     * (String) Environment id.
      */
     readonly environmentId?: string;
     /**
-     * Gateway id.
+     * (String) Gateway id.
      */
     readonly gatewayId?: string;
     /**
@@ -107,12 +107,12 @@ export interface GetPoliciesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Policy names.
+     * (List) A list of Policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Policy Entries. Each element contains the following attributes:
+     * A list of Policy Entries.
      */
     readonly policies: outputs.apig.GetPoliciesPolicy[];
 }

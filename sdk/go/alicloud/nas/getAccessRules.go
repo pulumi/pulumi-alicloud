@@ -13,7 +13,7 @@ import (
 
 // This data source provides AccessRule available to the user.
 //
-// > **NOTE**: Available in 1.35.0+
+// > **NOTE:** Available since v1.35.0+
 //
 // ## Example Usage
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			foo, err := nas.GetAccessRules(ctx, &nas.GetAccessRulesArgs{
-//				AccessGroupName: "tf-testAccAccessGroupsdatasource",
+//				AccessGroupName: "tf-example",
 //				SourceCidrIp:    pulumi.StringRef("168.1.1.0/16"),
 //				RwAccess:        pulumi.StringRef("RDWR"),
 //				UserAccess:      pulumi.StringRef("no_squash"),
@@ -75,16 +75,16 @@ type GetAccessRulesResult struct {
 	AccessGroupName string `pulumi:"accessGroupName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
+	// (List) A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of AccessRules. Each element contains the following attributes:
+	// A list of AccessRules.
 	Rules []GetAccessRulesRule `pulumi:"rules"`
-	// RWAccess of the AccessRule.
+	// (String) RWAccess of the AccessRule.
 	RwAccess *string `pulumi:"rwAccess"`
-	// SourceCidrIp of the AccessRule.
+	// (String) SourceCidrIp of the AccessRule.
 	SourceCidrIp *string `pulumi:"sourceCidrIp"`
-	// UserAccess of the AccessRule
+	// (String) UserAccess of the AccessRule
 	UserAccess *string `pulumi:"userAccess"`
 }
 
@@ -137,7 +137,7 @@ func (o GetAccessRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
+// (List) A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
 func (o GetAccessRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -146,22 +146,22 @@ func (o GetAccessRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of AccessRules. Each element contains the following attributes:
+// A list of AccessRules.
 func (o GetAccessRulesResultOutput) Rules() GetAccessRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) []GetAccessRulesRule { return v.Rules }).(GetAccessRulesRuleArrayOutput)
 }
 
-// RWAccess of the AccessRule.
+// (String) RWAccess of the AccessRule.
 func (o GetAccessRulesResultOutput) RwAccess() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) *string { return v.RwAccess }).(pulumi.StringPtrOutput)
 }
 
-// SourceCidrIp of the AccessRule.
+// (String) SourceCidrIp of the AccessRule.
 func (o GetAccessRulesResultOutput) SourceCidrIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) *string { return v.SourceCidrIp }).(pulumi.StringPtrOutput)
 }
 
-// UserAccess of the AccessRule
+// (String) UserAccess of the AccessRule
 func (o GetAccessRulesResultOutput) UserAccess() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessRulesResult) *string { return v.UserAccess }).(pulumi.StringPtrOutput)
 }

@@ -91,6 +91,8 @@ __all__ = [
     'BucketReplicationRtcArgsDict',
     'BucketReplicationSourceSelectionCriteriaArgs',
     'BucketReplicationSourceSelectionCriteriaArgsDict',
+    'BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs',
+    'BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgsDict',
     'BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs',
     'BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgsDict',
     'BucketResponseHeaderRuleArgs',
@@ -241,11 +243,11 @@ class BucketCnameCertificateArgsDict(TypedDict):
     """
     creation_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Certificate creation time
+    (String) Certificate creation time
     """
     fingerprint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Certificate Fingerprint
+    (String) Certificate Fingerprint
     """
     private_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -253,19 +255,19 @@ class BucketCnameCertificateArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Cname status
+    (String) Certificate Status
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Certificate Type
+    (String) Certificate Type
     """
     valid_end_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Certificate validity period end time
+    (String) Certificate validity period end time
     """
     valid_start_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Certificate validity period start time
+    (String) Certificate validity period start time
     """
 
 @pulumi.input_type
@@ -283,13 +285,13 @@ class BucketCnameCertificateArgs:
         """
         :param pulumi.Input[_builtins.str] cert_id: Certificate Identifier
         :param pulumi.Input[_builtins.str] certificate: The certificate public key.
-        :param pulumi.Input[_builtins.str] creation_date: Certificate creation time
-        :param pulumi.Input[_builtins.str] fingerprint: Certificate Fingerprint
+        :param pulumi.Input[_builtins.str] creation_date: (String) Certificate creation time
+        :param pulumi.Input[_builtins.str] fingerprint: (String) Certificate Fingerprint
         :param pulumi.Input[_builtins.str] private_key: The certificate private key.
-        :param pulumi.Input[_builtins.str] status: Cname status
-        :param pulumi.Input[_builtins.str] type: Certificate Type
-        :param pulumi.Input[_builtins.str] valid_end_date: Certificate validity period end time
-        :param pulumi.Input[_builtins.str] valid_start_date: Certificate validity period start time
+        :param pulumi.Input[_builtins.str] status: (String) Certificate Status
+        :param pulumi.Input[_builtins.str] type: (String) Certificate Type
+        :param pulumi.Input[_builtins.str] valid_end_date: (String) Certificate validity period end time
+        :param pulumi.Input[_builtins.str] valid_start_date: (String) Certificate validity period start time
         """
         if cert_id is not None:
             pulumi.set(__self__, "cert_id", cert_id)
@@ -338,7 +340,7 @@ class BucketCnameCertificateArgs:
     @pulumi.getter(name="creationDate")
     def creation_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate creation time
+        (String) Certificate creation time
         """
         return pulumi.get(self, "creation_date")
 
@@ -350,7 +352,7 @@ class BucketCnameCertificateArgs:
     @pulumi.getter
     def fingerprint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate Fingerprint
+        (String) Certificate Fingerprint
         """
         return pulumi.get(self, "fingerprint")
 
@@ -374,7 +376,7 @@ class BucketCnameCertificateArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cname status
+        (String) Certificate Status
         """
         return pulumi.get(self, "status")
 
@@ -386,7 +388,7 @@ class BucketCnameCertificateArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate Type
+        (String) Certificate Type
         """
         return pulumi.get(self, "type")
 
@@ -398,7 +400,7 @@ class BucketCnameCertificateArgs:
     @pulumi.getter(name="validEndDate")
     def valid_end_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate validity period end time
+        (String) Certificate validity period end time
         """
         return pulumi.get(self, "valid_end_date")
 
@@ -410,7 +412,7 @@ class BucketCnameCertificateArgs:
     @pulumi.getter(name="validStartDate")
     def valid_start_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate validity period start time
+        (String) Certificate validity period start time
         """
         return pulumi.get(self, "valid_start_date")
 
@@ -422,7 +424,7 @@ class BucketCnameCertificateArgs:
 class BucketCorsCorsRuleArgsDict(TypedDict):
     allowed_methods: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+    The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
     """
     allowed_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -450,7 +452,7 @@ class BucketCorsCorsRuleArgs:
                  expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  max_age_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_methods: The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_methods: The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_headers: Specifies whether the headers specified by Access-Control-Request-Headers in the OPTIONS preflight request are allowed. You can use only one asterisk (*) as the wildcard for allowed header. .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: The origins from which cross-origin requests are allowed. .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: The response headers for allowed access requests from applications, such as an XMLHttpRequest object in JavaScript. .
@@ -470,7 +472,7 @@ class BucketCorsCorsRuleArgs:
     @pulumi.getter(name="allowedMethods")
     def allowed_methods(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+        The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
         """
         return pulumi.get(self, "allowed_methods")
 
@@ -775,7 +777,7 @@ class BucketInventoryDestinationOssBucketDestinationArgsDict(TypedDict):
     """
     encryption: NotRequired[pulumi.Input[Optional['BucketInventoryDestinationOssBucketDestinationEncryptionArgsDict']]]
     """
-    The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+    The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
     """
     format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -799,7 +801,7 @@ class BucketInventoryDestinationOssBucketDestinationArgs:
         """
         :param pulumi.Input[_builtins.str] account_id: The account ID granted by the Bucket owner.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input['BucketInventoryDestinationOssBucketDestinationEncryptionArgs'] encryption: The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+        :param pulumi.Input['BucketInventoryDestinationOssBucketDestinationEncryptionArgs'] encryption: The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
         :param pulumi.Input[_builtins.str] format: The file format of the manifest file.
         :param pulumi.Input[_builtins.str] role_arn: The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket. The format is acs:ram::uid:role/rolename.
         """
@@ -844,7 +846,7 @@ class BucketInventoryDestinationOssBucketDestinationArgs:
     @pulumi.getter
     def encryption(self) -> pulumi.Input[Optional['BucketInventoryDestinationOssBucketDestinationEncryptionArgs']]:
         """
-        The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+        The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
         """
         return pulumi.get(self, "encryption")
 
@@ -1836,7 +1838,7 @@ class BucketLifecycleRuleNoncurrentVersionTransitionArgsDict(TypedDict):
     """
     storage_class: pulumi.Input[_builtins.str]
     """
-    The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+    The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
     """
     is_access_time: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -1844,7 +1846,8 @@ class BucketLifecycleRuleNoncurrentVersionTransitionArgsDict(TypedDict):
     """
     return_to_std_when_visit: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+    Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+    `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
     """
 
 @pulumi.input_type
@@ -1856,9 +1859,10 @@ class BucketLifecycleRuleNoncurrentVersionTransitionArgs:
                  return_to_std_when_visit: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.int] days: Specifies the number of days noncurrent object versions transition.
-        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param pulumi.Input[_builtins.bool] is_access_time: Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `access_monitor` first.
-        :param pulumi.Input[_builtins.bool] return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        :param pulumi.Input[_builtins.bool] return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+               `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         pulumi.set(__self__, "days", days)
         pulumi.set(__self__, "storage_class", storage_class)
@@ -1883,7 +1887,7 @@ class BucketLifecycleRuleNoncurrentVersionTransitionArgs:
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 
@@ -1907,7 +1911,8 @@ class BucketLifecycleRuleNoncurrentVersionTransitionArgs:
     @pulumi.getter(name="returnToStdWhenVisit")
     def return_to_std_when_visit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+        `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         return pulumi.get(self, "return_to_std_when_visit")
 
@@ -1919,7 +1924,7 @@ class BucketLifecycleRuleNoncurrentVersionTransitionArgs:
 class BucketLifecycleRuleTransitionArgsDict(TypedDict):
     storage_class: pulumi.Input[_builtins.str]
     """
-    The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+    The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
     """
     created_before_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1935,7 +1940,8 @@ class BucketLifecycleRuleTransitionArgsDict(TypedDict):
     """
     return_to_std_when_visit: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+    Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+    `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
     """
 
 @pulumi.input_type
@@ -1947,11 +1953,12 @@ class BucketLifecycleRuleTransitionArgs:
                  is_access_time: pulumi.Input[Optional[_builtins.bool]] = None,
                  return_to_std_when_visit: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param pulumi.Input[_builtins.str] created_before_date: Specifies the time before which the rules take effect. The date must conform to the ISO8601 format and always be UTC 00:00. For example: 2002-10-11T00:00:00.000Z indicates that parts created before 2002-10-11T00:00:00.000Z are deleted, and parts created after this time (including this time) are not deleted.
         :param pulumi.Input[_builtins.int] days: Specifies the number of days noncurrent object versions transition.
         :param pulumi.Input[_builtins.bool] is_access_time: Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `access_monitor` first.
-        :param pulumi.Input[_builtins.bool] return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        :param pulumi.Input[_builtins.bool] return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+               `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         pulumi.set(__self__, "storage_class", storage_class)
         if created_before_date is not None:
@@ -1967,7 +1974,7 @@ class BucketLifecycleRuleTransitionArgs:
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 
@@ -2015,7 +2022,8 @@ class BucketLifecycleRuleTransitionArgs:
     @pulumi.getter(name="returnToStdWhenVisit")
     def return_to_std_when_visit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+        `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         return pulumi.get(self, "return_to_std_when_visit")
 
@@ -2108,11 +2116,11 @@ class BucketObjectWormConfigurationRuleDefaultRetentionArgsDict(TypedDict):
     """
     mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Compliance retention mode.
+    Compliance retention mode. Valid values: `COMPLIANCE`.
     """
     years: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+    Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
     """
 
 @pulumi.input_type
@@ -2123,8 +2131,8 @@ class BucketObjectWormConfigurationRuleDefaultRetentionArgs:
                  years: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] days: The number of days for compliant retention. This parameter is mutually exclusive with the Years parameter; only one of them can be specified.
-        :param pulumi.Input[_builtins.str] mode: Compliance retention mode.
-        :param pulumi.Input[_builtins.int] years: Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+        :param pulumi.Input[_builtins.str] mode: Compliance retention mode. Valid values: `COMPLIANCE`.
+        :param pulumi.Input[_builtins.int] years: Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
         """
         if days is not None:
             pulumi.set(__self__, "days", days)
@@ -2149,7 +2157,7 @@ class BucketObjectWormConfigurationRuleDefaultRetentionArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Compliance retention mode.
+        Compliance retention mode. Valid values: `COMPLIANCE`.
         """
         return pulumi.get(self, "mode")
 
@@ -2161,7 +2169,7 @@ class BucketObjectWormConfigurationRuleDefaultRetentionArgs:
     @pulumi.getter
     def years(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+        Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
         """
         return pulumi.get(self, "years")
 
@@ -2500,11 +2508,11 @@ class BucketReplicationPrefixSetArgs:
 class BucketReplicationProgressArgsDict(TypedDict):
     historical_object: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The percentage of the replicated historical data. This element is valid only when historical_object_replication is set to enabled.
+    (String) The percentage of the replicated historical data. This element is valid only when `historical_object_replication` is set to enabled.
     """
     new_object: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+    (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
     """
 
 @pulumi.input_type
@@ -2513,8 +2521,8 @@ class BucketReplicationProgressArgs:
                  historical_object: pulumi.Input[Optional[_builtins.str]] = None,
                  new_object: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] historical_object: The percentage of the replicated historical data. This element is valid only when historical_object_replication is set to enabled.
-        :param pulumi.Input[_builtins.str] new_object: The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+        :param pulumi.Input[_builtins.str] historical_object: (String) The percentage of the replicated historical data. This element is valid only when `historical_object_replication` is set to enabled.
+        :param pulumi.Input[_builtins.str] new_object: (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
         """
         if historical_object is not None:
             pulumi.set(__self__, "historical_object", historical_object)
@@ -2525,7 +2533,7 @@ class BucketReplicationProgressArgs:
     @pulumi.getter(name="historicalObject")
     def historical_object(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The percentage of the replicated historical data. This element is valid only when historical_object_replication is set to enabled.
+        (String) The percentage of the replicated historical data. This element is valid only when `historical_object_replication` is set to enabled.
         """
         return pulumi.get(self, "historical_object")
 
@@ -2537,7 +2545,7 @@ class BucketReplicationProgressArgs:
     @pulumi.getter(name="newObject")
     def new_object(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+        (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
         """
         return pulumi.get(self, "new_object")
 
@@ -2595,6 +2603,10 @@ class BucketReplicationRtcArgs:
 
 
 class BucketReplicationSourceSelectionCriteriaArgsDict(TypedDict):
+    incremental_delete_marker: NotRequired[pulumi.Input[Optional['BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgsDict']]]
+    """
+    Specifies whether to replicate delete markers generated in the source bucket. See `incremental_delete_marker` below.
+    """
     sse_kms_encrypted_objects: NotRequired[pulumi.Input[Optional['BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgsDict']]]
     """
     Filter source objects encrypted by using SSE-KMS. See `sse_kms_encrypted_objects` below.
@@ -2603,12 +2615,28 @@ class BucketReplicationSourceSelectionCriteriaArgsDict(TypedDict):
 @pulumi.input_type
 class BucketReplicationSourceSelectionCriteriaArgs:
     def __init__(__self__, *,
+                 incremental_delete_marker: pulumi.Input[Optional['BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs']] = None,
                  sse_kms_encrypted_objects: pulumi.Input[Optional['BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs']] = None):
         """
+        :param pulumi.Input['BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs'] incremental_delete_marker: Specifies whether to replicate delete markers generated in the source bucket. See `incremental_delete_marker` below.
         :param pulumi.Input['BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs'] sse_kms_encrypted_objects: Filter source objects encrypted by using SSE-KMS. See `sse_kms_encrypted_objects` below.
         """
+        if incremental_delete_marker is not None:
+            pulumi.set(__self__, "incremental_delete_marker", incremental_delete_marker)
         if sse_kms_encrypted_objects is not None:
             pulumi.set(__self__, "sse_kms_encrypted_objects", sse_kms_encrypted_objects)
+
+    @_builtins.property
+    @pulumi.getter(name="incrementalDeleteMarker")
+    def incremental_delete_marker(self) -> pulumi.Input[Optional['BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs']]:
+        """
+        Specifies whether to replicate delete markers generated in the source bucket. See `incremental_delete_marker` below.
+        """
+        return pulumi.get(self, "incremental_delete_marker")
+
+    @incremental_delete_marker.setter
+    def incremental_delete_marker(self, value: pulumi.Input[Optional['BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs']]):
+        pulumi.set(self, "incremental_delete_marker", value)
 
     @_builtins.property
     @pulumi.getter(name="sseKmsEncryptedObjects")
@@ -2623,18 +2651,18 @@ class BucketReplicationSourceSelectionCriteriaArgs:
         pulumi.set(self, "sse_kms_encrypted_objects", value)
 
 
-class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgsDict(TypedDict):
+class BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgsDict(TypedDict):
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the data replication task. Can be starting, doing and closing.
+    (String) The status of the data replication task. Can be starting, doing and closing.
     """
 
 @pulumi.input_type
-class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs:
+class BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs:
     def __init__(__self__, *,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] status: The status of the data replication task. Can be starting, doing and closing.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the data replication task. Can be starting, doing and closing.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -2643,7 +2671,36 @@ class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the data replication task. Can be starting, doing and closing.
+        (String) The status of the data replication task. Can be starting, doing and closing.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgsDict(TypedDict):
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) The status of the data replication task. Can be starting, doing and closing.
+    """
+
+@pulumi.input_type
+class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs:
+    def __init__(__self__, *,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] status: (String) The status of the data replication task. Can be starting, doing and closing.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The status of the data replication task. Can be starting, doing and closing.
         """
         return pulumi.get(self, "status")
 
@@ -3450,7 +3507,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgsDict(TypedDict):
     """
     mirror_multi_alternates: NotRequired[pulumi.Input[Optional['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgsDict']]]
     """
-    Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
+    Mirror back-to-source multi-source station configuration container.
+
+    > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
     """
     mirror_pass_original_slashes: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -3466,7 +3525,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgsDict(TypedDict):
     """
     mirror_return_headers: NotRequired[pulumi.Input[Optional['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgsDict']]]
     """
-    The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
+    The container that saves the image back to the source and returns the response header rule.
+
+    > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
     """
     mirror_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3486,7 +3547,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgsDict(TypedDict):
     """
     mirror_taggings: NotRequired[pulumi.Input[Optional['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgsDict']]]
     """
-    Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
+    Save the label according to the parameters when saving the file from the mirror back to the source.
+
+    > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
     """
     mirror_tunnel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3593,16 +3656,22 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgs:
         :param pulumi.Input[_builtins.bool] mirror_follow_redirect: If the result of the image back-to-source acquisition is 3xx, whether to continue to jump to the specified Location to obtain data. It takes effect only when the RedirectType is set to Mirror.
         :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorHeadersArgs'] mirror_headers: Specifies the Header carried when the image returns to the source. It takes effect only when the RedirectType is set to Mirror. See `mirror_headers` below.
         :param pulumi.Input[_builtins.bool] mirror_is_express_tunnel: Whether it is a mirror back-to-source high-speed Channel
-        :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgs'] mirror_multi_alternates: Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
+        :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgs'] mirror_multi_alternates: Mirror back-to-source multi-source station configuration container.
+               
+               > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
         :param pulumi.Input[_builtins.bool] mirror_pass_original_slashes: Transparent transmission/to source Station
         :param pulumi.Input[_builtins.bool] mirror_pass_query_string: Same as PassQueryString and takes precedence over PassQueryString. It takes effect only when the RedirectType is set to Mirror.
         :param pulumi.Input[_builtins.bool] mirror_proxy_pass: Whether mirroring back to source does not save data
-        :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgs'] mirror_return_headers: The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
+        :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgs'] mirror_return_headers: The container that saves the image back to the source and returns the response header rule.
+               
+               > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
         :param pulumi.Input[_builtins.str] mirror_role: Roles used when mirroring back-to-source
         :param pulumi.Input[_builtins.bool] mirror_save_oss_meta: Mirror back-to-source back-to-source OSS automatically saves user metadata
         :param pulumi.Input[_builtins.bool] mirror_sni: Transparent transmission of SNI
         :param pulumi.Input[_builtins.bool] mirror_switch_all_errors: It is used to judge the status of active-standby switching. The judgment logic of active-standby switching is that the source station returns an error. If MirrorSwitchAllErrors is true, it is considered a failure except the following status code: 200,206,301,302,303,307,404; If false, only the source Station Returns 5xx or times out is considered a failure.
-        :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgs'] mirror_taggings: Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
+        :param pulumi.Input['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgs'] mirror_taggings: Save the label according to the parameters when saving the file from the mirror back to the source.
+               
+               > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
         :param pulumi.Input[_builtins.str] mirror_tunnel_id: Mirror back-to-source leased line back-to-source tunnel ID
         :param pulumi.Input[_builtins.str] mirror_url: The address of the origin of the image. It takes effect only when the RedirectType is set to Mirror. The origin address must start with http:// or https:// and end with a forward slash (/). OSS takes the Object name after the Origin address to form the origin URL.
         :param pulumi.Input[_builtins.str] mirror_url_probe: Mirror back-to-source Master-backup back-to-source switching decision URL
@@ -3875,7 +3944,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgs:
     @pulumi.getter(name="mirrorMultiAlternates")
     def mirror_multi_alternates(self) -> pulumi.Input[Optional['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgs']]:
         """
-        Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
+        Mirror back-to-source multi-source station configuration container.
+
+        > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
         """
         return pulumi.get(self, "mirror_multi_alternates")
 
@@ -3923,7 +3994,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgs:
     @pulumi.getter(name="mirrorReturnHeaders")
     def mirror_return_headers(self) -> pulumi.Input[Optional['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgs']]:
         """
-        The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
+        The container that saves the image back to the source and returns the response header rule.
+
+        > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
         """
         return pulumi.get(self, "mirror_return_headers")
 
@@ -3983,7 +4056,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirectArgs:
     @pulumi.getter(name="mirrorTaggings")
     def mirror_taggings(self) -> pulumi.Input[Optional['BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgs']]:
         """
-        Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
+        Save the label according to the parameters when saving the file from the mirror back to the source.
+
+        > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
         """
         return pulumi.get(self, "mirror_taggings")
 

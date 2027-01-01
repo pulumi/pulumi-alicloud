@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAlarmsResult {
     /**
-     * @return A list of alarms. Each element contains the following attributes:
+     * @return A list of alarms.
      * 
      */
     private List<GetAlarmsAlarm> alarms;
@@ -25,31 +25,31 @@ public final class GetAlarmsResult {
      */
     private String id;
     /**
-     * @return A list of alarm ids.
+     * @return (List) A list of alarm ids.
      * 
      */
     private List<String> ids;
     /**
-     * @return The type for the alarm&#39;s associated metric.
+     * @return (String) The type for the alarm&#39;s associated metric.
      * 
      */
     private @Nullable String metricType;
     private @Nullable String nameRegex;
     /**
-     * @return A list of alarm names.
+     * @return (List) A list of alarm names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The scaling group associated with this alarm.
+     * @return (String) The scaling group associated with this alarm.
      * 
      */
     private @Nullable String scalingGroupId;
 
     private GetAlarmsResult() {}
     /**
-     * @return A list of alarms. Each element contains the following attributes:
+     * @return A list of alarms.
      * 
      */
     public List<GetAlarmsAlarm> alarms() {
@@ -63,14 +63,14 @@ public final class GetAlarmsResult {
         return this.id;
     }
     /**
-     * @return A list of alarm ids.
+     * @return (List) A list of alarm ids.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The type for the alarm&#39;s associated metric.
+     * @return (String) The type for the alarm&#39;s associated metric.
      * 
      */
     public Optional<String> metricType() {
@@ -80,7 +80,7 @@ public final class GetAlarmsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of alarm names.
+     * @return (List) A list of alarm names.
      * 
      */
     public List<String> names() {
@@ -90,7 +90,7 @@ public final class GetAlarmsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The scaling group associated with this alarm.
+     * @return (String) The scaling group associated with this alarm.
      * 
      */
     public Optional<String> scalingGroupId() {

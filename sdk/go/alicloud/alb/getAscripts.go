@@ -13,7 +13,7 @@ import (
 
 // This data source provides Alb Ascript available to the user.
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0.
 //
 // ## Example Usage
 //
@@ -34,7 +34,7 @@ import (
 //					defaultAlicloudAlbAscript.Id,
 //				},
 //				NameRegex:   pulumi.StringRef(defaultAlicloudAlbAscript.Name),
-//				AscriptName: pulumi.StringRef("test"),
+//				AscriptName: pulumi.StringRef("example"),
 //				ListenerId:  pulumi.StringRef(listenerId),
 //			}, nil)
 //			if err != nil {
@@ -59,8 +59,9 @@ func GetAscripts(ctx *pulumi.Context, args *GetAscriptsArgs, opts ...pulumi.Invo
 // A collection of arguments for invoking getAscripts.
 type GetAscriptsArgs struct {
 	// Script name.
-	AscriptName   *string `pulumi:"ascriptName"`
-	EnableDetails *bool   `pulumi:"enableDetails"`
+	AscriptName *string `pulumi:"ascriptName"`
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
+	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of AScript IDs.
 	Ids []string `pulumi:"ids"`
 	// Listener ID of script attribution
@@ -73,19 +74,19 @@ type GetAscriptsArgs struct {
 
 // A collection of values returned by getAscripts.
 type GetAscriptsResult struct {
-	// Script name.
+	// (String) Script name.
 	AscriptName *string `pulumi:"ascriptName"`
-	// A list of AScript Entries. Each element contains the following attributes:
+	// A list of AScript Entries.
 	Ascripts      []GetAscriptsAscript `pulumi:"ascripts"`
 	EnableDetails *bool                `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of AScript IDs.
+	// (List) A list of AScript IDs.
 	Ids []string `pulumi:"ids"`
-	// Listener ID of script attribution.
+	// (String) Listener ID of script attribution.
 	ListenerId *string `pulumi:"listenerId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of name of AScripts.
+	// (List) A list of name of AScripts.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -98,8 +99,9 @@ func GetAscriptsOutput(ctx *pulumi.Context, args GetAscriptsOutputArgs, opts ...
 // A collection of arguments for invoking getAscripts.
 type GetAscriptsOutputArgs struct {
 	// Script name.
-	AscriptName   pulumi.StringPtrInput `pulumi:"ascriptName"`
-	EnableDetails pulumi.BoolPtrInput   `pulumi:"enableDetails"`
+	AscriptName pulumi.StringPtrInput `pulumi:"ascriptName"`
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
+	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of AScript IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// Listener ID of script attribution
@@ -129,12 +131,12 @@ func (o GetAscriptsResultOutput) ToGetAscriptsResultOutputWithContext(ctx contex
 	return o
 }
 
-// Script name.
+// (String) Script name.
 func (o GetAscriptsResultOutput) AscriptName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAscriptsResult) *string { return v.AscriptName }).(pulumi.StringPtrOutput)
 }
 
-// A list of AScript Entries. Each element contains the following attributes:
+// A list of AScript Entries.
 func (o GetAscriptsResultOutput) Ascripts() GetAscriptsAscriptArrayOutput {
 	return o.ApplyT(func(v GetAscriptsResult) []GetAscriptsAscript { return v.Ascripts }).(GetAscriptsAscriptArrayOutput)
 }
@@ -148,12 +150,12 @@ func (o GetAscriptsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAscriptsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of AScript IDs.
+// (List) A list of AScript IDs.
 func (o GetAscriptsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAscriptsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Listener ID of script attribution.
+// (String) Listener ID of script attribution.
 func (o GetAscriptsResultOutput) ListenerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAscriptsResult) *string { return v.ListenerId }).(pulumi.StringPtrOutput)
 }
@@ -162,7 +164,7 @@ func (o GetAscriptsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAscriptsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of AScripts.
+// (List) A list of name of AScripts.
 func (o GetAscriptsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAscriptsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

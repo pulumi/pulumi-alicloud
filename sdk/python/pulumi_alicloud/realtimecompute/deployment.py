@@ -41,7 +41,7 @@ class DeploymentArgs:
         :param pulumi.Input['DeploymentArtifactArgs'] artifact: Content of the deployment job See `artifact` below.
         :param pulumi.Input[_builtins.str] deployment_name: Name of the deployment
         :param pulumi.Input['DeploymentDeploymentTargetArgs'] deployment_target: Deployment target See `deployment_target` below.
-        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: STREAMING or BATCH.
+        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: `STREAMING` or `BATCH`.
         :param pulumi.Input[_builtins.str] namespace: Namespace name
         :param pulumi.Input['DeploymentBatchResourceSettingArgs'] batch_resource_setting: Batch job resource settings See `batch_resource_setting` below.
         :param pulumi.Input[_builtins.str] description: Description
@@ -117,7 +117,7 @@ class DeploymentArgs:
     @pulumi.getter(name="executionMode")
     def execution_mode(self) -> pulumi.Input[_builtins.str]:
         """
-        Execution mode. Valid values: STREAMING or BATCH.
+        Execution mode. Valid values: `STREAMING` or `BATCH`.
         """
         return pulumi.get(self, "execution_mode")
 
@@ -269,12 +269,12 @@ class _DeploymentState:
 
         :param pulumi.Input['DeploymentArtifactArgs'] artifact: Content of the deployment job See `artifact` below.
         :param pulumi.Input['DeploymentBatchResourceSettingArgs'] batch_resource_setting: Batch job resource settings See `batch_resource_setting` below.
-        :param pulumi.Input[_builtins.str] deployment_id: Resource property field representing the primary resource ID
+        :param pulumi.Input[_builtins.str] deployment_id: (String) Resource property field representing the primary resource ID
         :param pulumi.Input[_builtins.str] deployment_name: Name of the deployment
         :param pulumi.Input['DeploymentDeploymentTargetArgs'] deployment_target: Deployment target See `deployment_target` below.
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] engine_version: Engine version of the deployment instance
-        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: STREAMING or BATCH.
+        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: `STREAMING` or `BATCH`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flink_conf: Flink configuration
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Deployment labels
         :param pulumi.Input[Sequence[pulumi.Input['DeploymentLocalVariableArgs']]] local_variables: Job variables See `local_variables` below.
@@ -342,7 +342,7 @@ class _DeploymentState:
     @pulumi.getter(name="deploymentId")
     def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource property field representing the primary resource ID
+        (String) Resource property field representing the primary resource ID
         """
         return pulumi.get(self, "deployment_id")
 
@@ -402,7 +402,7 @@ class _DeploymentState:
     @pulumi.getter(name="executionMode")
     def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Execution mode. Valid values: STREAMING or BATCH.
+        Execution mode. Valid values: `STREAMING` or `BATCH`.
         """
         return pulumi.get(self, "execution_mode")
 
@@ -600,7 +600,7 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.Input[Union['DeploymentDeploymentTargetArgs', 'DeploymentDeploymentTargetArgsDict', 'outputs.DeploymentDeploymentTarget']] deployment_target: Deployment target See `deployment_target` below.
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] engine_version: Engine version of the deployment instance
-        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: STREAMING or BATCH.
+        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: `STREAMING` or `BATCH`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flink_conf: Flink configuration
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Deployment labels
         :param pulumi.Input[Sequence[pulumi.Input[Union['DeploymentLocalVariableArgs', 'DeploymentLocalVariableArgsDict', 'outputs.DeploymentLocalVariable']]]] local_variables: Job variables See `local_variables` below.
@@ -788,12 +788,12 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['DeploymentArtifactArgs', 'DeploymentArtifactArgsDict', 'outputs.DeploymentArtifact']] artifact: Content of the deployment job See `artifact` below.
         :param pulumi.Input[Union['DeploymentBatchResourceSettingArgs', 'DeploymentBatchResourceSettingArgsDict', 'outputs.DeploymentBatchResourceSetting']] batch_resource_setting: Batch job resource settings See `batch_resource_setting` below.
-        :param pulumi.Input[_builtins.str] deployment_id: Resource property field representing the primary resource ID
+        :param pulumi.Input[_builtins.str] deployment_id: (String) Resource property field representing the primary resource ID
         :param pulumi.Input[_builtins.str] deployment_name: Name of the deployment
         :param pulumi.Input[Union['DeploymentDeploymentTargetArgs', 'DeploymentDeploymentTargetArgsDict', 'outputs.DeploymentDeploymentTarget']] deployment_target: Deployment target See `deployment_target` below.
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] engine_version: Engine version of the deployment instance
-        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: STREAMING or BATCH.
+        :param pulumi.Input[_builtins.str] execution_mode: Execution mode. Valid values: `STREAMING` or `BATCH`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flink_conf: Flink configuration
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Deployment labels
         :param pulumi.Input[Sequence[pulumi.Input[Union['DeploymentLocalVariableArgs', 'DeploymentLocalVariableArgsDict', 'outputs.DeploymentLocalVariable']]]] local_variables: Job variables See `local_variables` below.
@@ -879,7 +879,7 @@ class Deployment(pulumi.CustomResource):
     @pulumi.getter(name="deploymentId")
     def deployment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource property field representing the primary resource ID
+        (String) Resource property field representing the primary resource ID
         """
         return pulumi.get(self, "deployment_id")
 
@@ -919,7 +919,7 @@ class Deployment(pulumi.CustomResource):
     @pulumi.getter(name="executionMode")
     def execution_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Execution mode. Valid values: STREAMING or BATCH.
+        Execution mode. Valid values: `STREAMING` or `BATCH`.
         """
         return pulumi.get(self, "execution_mode")
 

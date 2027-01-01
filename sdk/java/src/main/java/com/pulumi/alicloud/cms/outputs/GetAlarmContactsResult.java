@@ -17,7 +17,7 @@ public final class GetAlarmContactsResult {
     private @Nullable String chanelType;
     private @Nullable String chanelValue;
     /**
-     * @return A list of alarm contacts. Each element contains the following attributes:
+     * @return A list of alarm contacts.
      * 
      */
     private List<GetAlarmContactsContact> contacts;
@@ -27,13 +27,13 @@ public final class GetAlarmContactsResult {
      */
     private String id;
     /**
-     * @return A list of alarm contact IDs.
+     * @return (List) A list of alarm contact IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of alarm contact names.
+     * @return (List) A list of alarm contact names.
      * 
      */
     private List<String> names;
@@ -47,7 +47,7 @@ public final class GetAlarmContactsResult {
         return Optional.ofNullable(this.chanelValue);
     }
     /**
-     * @return A list of alarm contacts. Each element contains the following attributes:
+     * @return A list of alarm contacts.
      * 
      */
     public List<GetAlarmContactsContact> contacts() {
@@ -61,7 +61,7 @@ public final class GetAlarmContactsResult {
         return this.id;
     }
     /**
-     * @return A list of alarm contact IDs.
+     * @return (List) A list of alarm contact IDs.
      * 
      */
     public List<String> ids() {
@@ -71,7 +71,7 @@ public final class GetAlarmContactsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of alarm contact names.
+     * @return (List) A list of alarm contact names.
      * 
      */
     public List<String> names() {

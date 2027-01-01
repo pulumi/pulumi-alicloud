@@ -80,7 +80,7 @@ class SiteArgs:
                - `very weak`: indicates a very permissive setting.
         :param pulumi.Input[_builtins.str] ipv6_enable: Specifies whether to enable IPv6. Valid values:
         :param pulumi.Input[_builtins.str] ipv6_region: The region in which Ipv6 is enabled. The default value is x.x:
-               - 'x.x': Global.
+               - `x.x`: Global.
                - 'Cn.cn ': Mainland China.
         :param pulumi.Input[_builtins.bool] paused: Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
         :param pulumi.Input[_builtins.str] performance_data_collection_enable: Whether to enable the quality data collection switch.Valid values:
@@ -404,7 +404,7 @@ class SiteArgs:
     def ipv6_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The region in which Ipv6 is enabled. The default value is x.x:
-        - 'x.x': Global.
+        - `x.x`: Global.
         - 'Cn.cn ': Mainland China.
         """
         return pulumi.get(self, "ipv6_region")
@@ -601,7 +601,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.str] cache_reserve_instance_id: The ID of the cache instance.
         :param pulumi.Input[_builtins.str] case_insensitive: Whether the custom CacheTag name ignores case. Value range:
         :param pulumi.Input[_builtins.str] coverage: The service location. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] cross_border_optimization: Whether to enable mainland China network access optimization, the default is off. Value range:
         :param pulumi.Input[_builtins.str] development_mode: Development mode configuration function switch. Value range:
         :param pulumi.Input[_builtins.str] flatten_mode: CNAME flattening mode. Possible values:
@@ -610,7 +610,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated package instance.
         :param pulumi.Input[_builtins.str] ipv6_enable: Specifies whether to enable IPv6. Valid values:
         :param pulumi.Input[_builtins.str] ipv6_region: The region in which Ipv6 is enabled. The default value is x.x:
-               - 'x.x': Global.
+               - `x.x`: Global.
                - 'Cn.cn ': Mainland China.
         :param pulumi.Input[_builtins.bool] paused: Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
         :param pulumi.Input[_builtins.str] performance_data_collection_enable: Whether to enable the quality data collection switch.Valid values:
@@ -621,7 +621,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.str] site_name_exclusive: Specifies whether to enable site hold.After you enable site hold, other accounts cannot add your website domain or its subdomains to ESA. Valid values:
         :param pulumi.Input[_builtins.int] site_version: The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version for which the configuration will take effect, defaulting to version 0.
         :param pulumi.Input['SiteSiteWafSettingsArgs'] site_waf_settings: Site WAF Configuration Details. See `site_waf_settings` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] tag_name: Custom CacheTag name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags
         :param pulumi.Input[_builtins.bool] version_management: Version management enabled. When true, version management is turned on for the table site.
@@ -857,7 +857,7 @@ class _SiteState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -943,7 +943,7 @@ class _SiteState:
     def ipv6_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The region in which Ipv6 is enabled. The default value is x.x:
-        - 'x.x': Global.
+        - `x.x`: Global.
         - 'Cn.cn ': Mainland China.
         """
         return pulumi.get(self, "ipv6_region")
@@ -1064,7 +1064,7 @@ class _SiteState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -1224,7 +1224,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated package instance.
         :param pulumi.Input[_builtins.str] ipv6_enable: Specifies whether to enable IPv6. Valid values:
         :param pulumi.Input[_builtins.str] ipv6_region: The region in which Ipv6 is enabled. The default value is x.x:
-               - 'x.x': Global.
+               - `x.x`: Global.
                - 'Cn.cn ': Mainland China.
         :param pulumi.Input[_builtins.bool] paused: Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
         :param pulumi.Input[_builtins.str] performance_data_collection_enable: Whether to enable the quality data collection switch.Valid values:
@@ -1458,7 +1458,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cache_reserve_instance_id: The ID of the cache instance.
         :param pulumi.Input[_builtins.str] case_insensitive: Whether the custom CacheTag name ignores case. Value range:
         :param pulumi.Input[_builtins.str] coverage: The service location. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] cross_border_optimization: Whether to enable mainland China network access optimization, the default is off. Value range:
         :param pulumi.Input[_builtins.str] development_mode: Development mode configuration function switch. Value range:
         :param pulumi.Input[_builtins.str] flatten_mode: CNAME flattening mode. Possible values:
@@ -1467,7 +1467,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: The ID of the associated package instance.
         :param pulumi.Input[_builtins.str] ipv6_enable: Specifies whether to enable IPv6. Valid values:
         :param pulumi.Input[_builtins.str] ipv6_region: The region in which Ipv6 is enabled. The default value is x.x:
-               - 'x.x': Global.
+               - `x.x`: Global.
                - 'Cn.cn ': Mainland China.
         :param pulumi.Input[_builtins.bool] paused: Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
         :param pulumi.Input[_builtins.str] performance_data_collection_enable: Whether to enable the quality data collection switch.Valid values:
@@ -1478,7 +1478,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] site_name_exclusive: Specifies whether to enable site hold.After you enable site hold, other accounts cannot add your website domain or its subdomains to ESA. Valid values:
         :param pulumi.Input[_builtins.int] site_version: The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version for which the configuration will take effect, defaulting to version 0.
         :param pulumi.Input[Union['SiteSiteWafSettingsArgs', 'SiteSiteWafSettingsArgsDict', 'outputs.SiteSiteWafSettings']] site_waf_settings: Site WAF Configuration Details. See `site_waf_settings` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] tag_name: Custom CacheTag name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags
         :param pulumi.Input[_builtins.bool] version_management: Version management enabled. When true, version management is turned on for the table site.
@@ -1707,7 +1707,7 @@ class Site(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -1765,7 +1765,7 @@ class Site(pulumi.CustomResource):
     def ipv6_region(self) -> pulumi.Output[_builtins.str]:
         """
         The region in which Ipv6 is enabled. The default value is x.x:
-        - 'x.x': Global.
+        - `x.x`: Global.
         - 'Cn.cn ': Mainland China.
         """
         return pulumi.get(self, "ipv6_region")
@@ -1846,7 +1846,7 @@ class Site(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

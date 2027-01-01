@@ -75,7 +75,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Auto Snapshot Policy names.
+        (List) A list of Auto Snapshot Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -88,7 +88,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetAutoSnapshotPoliciesPolicyResult']:
         """
-        A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+        A list of Ecs Auto Snapshot Policies.
         """
         return pulumi.get(self, "policies")
 
@@ -96,7 +96,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of Auto Snapshot Policy.
+        (String) The status of Auto Snapshot Policy.
         """
         return pulumi.get(self, "status")
 
@@ -104,7 +104,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 

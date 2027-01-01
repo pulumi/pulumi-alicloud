@@ -14,28 +14,31 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetInterRegionTrafficQosQueuesQueueResult
     {
         /// <summary>
-        /// The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+        /// (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
         /// </summary>
         public readonly ImmutableArray<string> Dscps;
+        /// <summary>
+        /// (String) The ID of the Inter Region Traffic Qos Queue.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The description information of the traffic scheduling policy.
+        /// (String) The description information of the traffic scheduling policy.
         /// </summary>
         public readonly string InterRegionTrafficQosQueueDescription;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string InterRegionTrafficQosQueueId;
         /// <summary>
-        /// The name of the traffic scheduling policy.
+        /// (String) The name of the traffic scheduling policy.
         /// </summary>
         public readonly string InterRegionTrafficQosQueueName;
         /// <summary>
-        /// The percentage of cross-region bandwidth that the current queue can use.
+        /// (Int) The percentage of cross-region bandwidth that the current queue can use.
         /// </summary>
         public readonly int RemainBandwidthPercent;
         /// <summary>
-        /// The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+        /// (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
         /// </summary>
         public readonly string Status;
         /// <summary>

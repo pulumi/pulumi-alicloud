@@ -15,9 +15,9 @@ namespace Pulumi.AliCloud.Alb.Inputs
         /// <summary>
         /// The duration of a slow start.
         /// 
-        /// Valid values: 30 to 900.
+        /// Valid values: `30` to `900`.
         /// 
-        /// Default value: 30.
+        /// Default value: `30`.
         /// </summary>
         [Input("slowStartDuration")]
         public Input<int>? SlowStartDuration { get; set; }

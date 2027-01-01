@@ -20,14 +20,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     public static final TemplateApplicationsQuotaApplicationDetailArgs Empty = new TemplateApplicationsQuotaApplicationDetailArgs();
 
     /**
-     * Alibaba Cloud account (primary account).
+     * (String) Alibaba Cloud account (primary account).
      * 
      */
     @Import(name="aliyunUid")
     private @Nullable Output<String> aliyunUid;
 
     /**
-     * @return Alibaba Cloud account (primary account).
+     * @return (String) Alibaba Cloud account (primary account).
      * 
      */
     public Optional<Output<String>> aliyunUid() {
@@ -35,14 +35,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * The ID of the quota promotion request.
+     * (String) The ID of the quota promotion request.
      * 
      */
     @Import(name="applicationId")
     private @Nullable Output<String> applicationId;
 
     /**
-     * @return The ID of the quota promotion request.
+     * @return (String) The ID of the quota promotion request.
      * 
      */
     public Optional<Output<String>> applicationId() {
@@ -50,14 +50,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * The approved quota value of the quota increase request.
+     * (Float) The approved quota value of the quota increase request.
      * 
      */
     @Import(name="approveValue")
     private @Nullable Output<Double> approveValue;
 
     /**
-     * @return The approved quota value of the quota increase request.
+     * @return (Float) The approved quota value of the quota increase request.
      * 
      */
     public Optional<Output<Double>> approveValue() {
@@ -65,14 +65,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * Approval comments on quota increase applications.
+     * (String) Approval comments on quota increase applications.
      * 
      */
     @Import(name="auditReason")
     private @Nullable Output<String> auditReason;
 
     /**
-     * @return Approval comments on quota increase applications.
+     * @return (String) Approval comments on quota increase applications.
      * 
      */
     public Optional<Output<String>> auditReason() {
@@ -114,18 +114,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * Whether to send notification of quota application result. Value:
-     * - 0 (default): No.
-     * - 3: Yes.
+     * Whether to send notification of the quota application result. Supported values:
      * 
      */
     @Import(name="noticeType")
     private @Nullable Output<Integer> noticeType;
 
     /**
-     * @return Whether to send notification of quota application result. Value:
-     * - 0 (default): No.
-     * - 3: Yes.
+     * @return Whether to send notification of the quota application result. Supported values:
      * 
      */
     public Optional<Output<Integer>> noticeType() {
@@ -133,14 +129,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * Quota calculation period.
+     * Quota calculation period. See `period` below.
      * 
      */
     @Import(name="period")
     private @Nullable Output<TemplateApplicationsQuotaApplicationDetailPeriodArgs> period;
 
     /**
-     * @return Quota calculation period.
+     * @return Quota calculation period. See `period` below.
      * 
      */
     public Optional<Output<TemplateApplicationsQuotaApplicationDetailPeriodArgs>> period() {
@@ -148,14 +144,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * Quota ARN.
+     * (String) Quota ARN.
      * 
      */
     @Import(name="quotaArn")
     private @Nullable Output<String> quotaArn;
 
     /**
-     * @return Quota ARN.
+     * @return (String) Quota ARN.
      * 
      */
     public Optional<Output<String>> quotaArn() {
@@ -163,14 +159,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * The quota description.
+     * (String) The quota description.
      * 
      */
     @Import(name="quotaDescription")
     private @Nullable Output<String> quotaDescription;
 
     /**
-     * @return The quota description.
+     * @return (String) The quota description.
      * 
      */
     public Optional<Output<String>> quotaDescription() {
@@ -178,14 +174,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * The quota name.
+     * (String) The quota name.
      * 
      */
     @Import(name="quotaName")
     private @Nullable Output<String> quotaName;
 
     /**
-     * @return The quota name.
+     * @return (String) The quota name.
      * 
      */
     public Optional<Output<String>> quotaName() {
@@ -193,14 +189,14 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * Quota unit.
+     * (String) Quota unit.
      * 
      */
     @Import(name="quotaUnit")
     private @Nullable Output<String> quotaUnit;
 
     /**
-     * @return Quota unit.
+     * @return (String) Quota unit.
      * 
      */
     public Optional<Output<String>> quotaUnit() {
@@ -209,6 +205,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
 
     /**
      * Reason for quota application.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
@@ -217,6 +214,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
 
     /**
      * @return Reason for quota application.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
@@ -225,7 +223,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     }
 
     /**
-     * The approval status of the quota promotion application. Value:
+     * (String) The approval status of the quota promotion application. Value:
      * - Disagree: reject.
      * - Approve: approved.
      * - Process: under review.
@@ -236,7 +234,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
     private @Nullable Output<String> status;
 
     /**
-     * @return The approval status of the quota promotion application. Value:
+     * @return (String) The approval status of the quota promotion application. Value:
      * - Disagree: reject.
      * - Approve: approved.
      * - Process: under review.
@@ -285,7 +283,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param aliyunUid Alibaba Cloud account (primary account).
+         * @param aliyunUid (String) Alibaba Cloud account (primary account).
          * 
          * @return builder
          * 
@@ -296,7 +294,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param aliyunUid Alibaba Cloud account (primary account).
+         * @param aliyunUid (String) Alibaba Cloud account (primary account).
          * 
          * @return builder
          * 
@@ -306,7 +304,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param applicationId The ID of the quota promotion request.
+         * @param applicationId (String) The ID of the quota promotion request.
          * 
          * @return builder
          * 
@@ -317,7 +315,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param applicationId The ID of the quota promotion request.
+         * @param applicationId (String) The ID of the quota promotion request.
          * 
          * @return builder
          * 
@@ -327,7 +325,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param approveValue The approved quota value of the quota increase request.
+         * @param approveValue (Float) The approved quota value of the quota increase request.
          * 
          * @return builder
          * 
@@ -338,7 +336,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param approveValue The approved quota value of the quota increase request.
+         * @param approveValue (Float) The approved quota value of the quota increase request.
          * 
          * @return builder
          * 
@@ -348,7 +346,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param auditReason Approval comments on quota increase applications.
+         * @param auditReason (String) Approval comments on quota increase applications.
          * 
          * @return builder
          * 
@@ -359,7 +357,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param auditReason Approval comments on quota increase applications.
+         * @param auditReason (String) Approval comments on quota increase applications.
          * 
          * @return builder
          * 
@@ -415,9 +413,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param noticeType Whether to send notification of quota application result. Value:
-         * - 0 (default): No.
-         * - 3: Yes.
+         * @param noticeType Whether to send notification of the quota application result. Supported values:
          * 
          * @return builder
          * 
@@ -428,9 +424,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param noticeType Whether to send notification of quota application result. Value:
-         * - 0 (default): No.
-         * - 3: Yes.
+         * @param noticeType Whether to send notification of the quota application result. Supported values:
          * 
          * @return builder
          * 
@@ -440,7 +434,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param period Quota calculation period.
+         * @param period Quota calculation period. See `period` below.
          * 
          * @return builder
          * 
@@ -451,7 +445,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param period Quota calculation period.
+         * @param period Quota calculation period. See `period` below.
          * 
          * @return builder
          * 
@@ -461,7 +455,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaArn Quota ARN.
+         * @param quotaArn (String) Quota ARN.
          * 
          * @return builder
          * 
@@ -472,7 +466,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaArn Quota ARN.
+         * @param quotaArn (String) Quota ARN.
          * 
          * @return builder
          * 
@@ -482,7 +476,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaDescription The quota description.
+         * @param quotaDescription (String) The quota description.
          * 
          * @return builder
          * 
@@ -493,7 +487,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaDescription The quota description.
+         * @param quotaDescription (String) The quota description.
          * 
          * @return builder
          * 
@@ -503,7 +497,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaName The quota name.
+         * @param quotaName (String) The quota name.
          * 
          * @return builder
          * 
@@ -514,7 +508,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaName The quota name.
+         * @param quotaName (String) The quota name.
          * 
          * @return builder
          * 
@@ -524,7 +518,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaUnit Quota unit.
+         * @param quotaUnit (String) Quota unit.
          * 
          * @return builder
          * 
@@ -535,7 +529,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param quotaUnit Quota unit.
+         * @param quotaUnit (String) Quota unit.
          * 
          * @return builder
          * 
@@ -546,6 +540,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
 
         /**
          * @param reason Reason for quota application.
+         * 
          * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
          * 
          * @return builder
@@ -558,6 +553,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
 
         /**
          * @param reason Reason for quota application.
+         * 
          * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
          * 
          * @return builder
@@ -568,7 +564,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param status The approval status of the quota promotion application. Value:
+         * @param status (String) The approval status of the quota promotion application. Value:
          * - Disagree: reject.
          * - Approve: approved.
          * - Process: under review.
@@ -583,7 +579,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param status The approval status of the quota promotion application. Value:
+         * @param status (String) The approval status of the quota promotion application. Value:
          * - Disagree: reject.
          * - Approve: approved.
          * - Process: under review.

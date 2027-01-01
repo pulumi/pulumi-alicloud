@@ -24,7 +24,7 @@ class NetworkPackageArgs:
         """
         The set of arguments for constructing a NetworkPackage resource.
 
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -34,7 +34,7 @@ class NetworkPackageArgs:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[_builtins.int]:
         """
-        The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -65,10 +65,10 @@ class _NetworkPackageState:
         """
         Input properties used for looking up and filtering NetworkPackage resources.
 
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type  of  package.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
+        :param pulumi.Input[_builtins.str] internet_charge_type: (Computed, String) The internet charge type  of  package.
         :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
-        :param pulumi.Input[_builtins.str] status: The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         """
         if bandwidth is not None:
             pulumi.set(__self__, "bandwidth", bandwidth)
@@ -83,7 +83,7 @@ class _NetworkPackageState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -95,7 +95,7 @@ class _NetworkPackageState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internet charge type  of  package.
+        (Computed, String) The internet charge type  of  package.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -119,7 +119,7 @@ class _NetworkPackageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+        (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         """
         return pulumi.get(self, "status")
 
@@ -179,7 +179,7 @@ class NetworkPackage(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
         """
         ...
@@ -283,10 +283,10 @@ class NetworkPackage(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type  of  package.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
+        :param pulumi.Input[_builtins.str] internet_charge_type: (Computed, String) The internet charge type  of  package.
         :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
-        :param pulumi.Input[_builtins.str] status: The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -316,7 +316,7 @@ class NetworkPackage(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -324,7 +324,7 @@ class NetworkPackage(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The internet charge type  of  package.
+        (Computed, String) The internet charge type  of  package.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -340,7 +340,7 @@ class NetworkPackage(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+        (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         """
         return pulumi.get(self, "status")
 

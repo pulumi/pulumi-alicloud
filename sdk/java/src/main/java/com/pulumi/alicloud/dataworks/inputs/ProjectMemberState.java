@@ -49,14 +49,14 @@ public final class ProjectMemberState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the user in project
+     * (String) The status of the user in project
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the user in project
+     * @return (String) The status of the user in project
      * 
      */
     public Optional<Output<String>> status() {
@@ -158,7 +158,7 @@ public final class ProjectMemberState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the user in project
+         * @param status (String) The status of the user in project
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class ProjectMemberState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the user in project
+         * @param status (String) The status of the user in project
          * 
          * @return builder
          * 

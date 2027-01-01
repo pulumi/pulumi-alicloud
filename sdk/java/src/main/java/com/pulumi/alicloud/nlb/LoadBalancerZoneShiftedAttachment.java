@@ -132,14 +132,14 @@ public class LoadBalancerZoneShiftedAttachment extends com.pulumi.resources.Cust
         return this.loadBalancerId;
     }
     /**
-     * Status
+     * (String) Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status
+     * @return (String) Status
      * 
      */
     public Output<String> status() {

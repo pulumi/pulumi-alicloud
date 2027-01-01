@@ -104,7 +104,7 @@ export class BasicIpSet extends pulumi.CustomResource {
      */
     declare public readonly ispType: pulumi.Output<string>;
     /**
-     * The status of the Basic Ip Set instance.
+     * (String) The status of the Basic Ip Set instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -166,7 +166,7 @@ export interface BasicIpSetState {
      */
     ispType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Basic Ip Set instance.
+     * (String) The status of the Basic Ip Set instance.
      */
     status?: pulumi.Input<string | undefined>;
 }

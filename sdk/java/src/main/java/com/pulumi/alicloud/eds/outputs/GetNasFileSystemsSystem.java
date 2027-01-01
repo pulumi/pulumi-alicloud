@@ -12,52 +12,52 @@ import java.util.Objects;
 @CustomType
 public final class GetNasFileSystemsSystem {
     /**
-     * @return The capacity of nas file system.
+     * @return (String) The capacity of nas file system.
      * 
      */
     private String capacity;
     /**
-     * @return The create time of nas file system.
+     * @return (String) The create time of nas file system.
      * 
      */
     private String createTime;
     /**
-     * @return The description of nas file system.
+     * @return (String) The description of nas file system.
      * 
      */
     private String description;
     /**
-     * @return The filesystem id of nas file system.
+     * @return (String) The filesystem id of nas file system.
      * 
      */
     private String fileSystemId;
     /**
-     * @return The type of nas file system.
+     * @return (String) The type of nas file system.
      * 
      */
     private String fileSystemType;
     /**
-     * @return The ID of the Nas File System.
+     * @return (String) The ID of the Nas File System.
      * 
      */
     private String id;
     /**
-     * @return The size of metered.
+     * @return (String) The size of metered.
      * 
      */
     private String meteredSize;
     /**
-     * @return The domain of mount target.
+     * @return (String) The domain of mount target.
      * 
      */
     private String mountTargetDomain;
     /**
-     * @return The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+     * @return (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
      * 
      */
     private String mountTargetStatus;
     /**
-     * @return The name of nas file system.
+     * @return (String) The name of nas file system.
      * 
      */
     private String nasFileSystemName;
@@ -67,7 +67,7 @@ public final class GetNasFileSystemsSystem {
      */
     private String officeSiteId;
     /**
-     * @return The name of office site.
+     * @return (String) The name of office site.
      * 
      */
     private String officeSiteName;
@@ -77,87 +77,87 @@ public final class GetNasFileSystemsSystem {
      */
     private String status;
     /**
-     * @return The storage type of nas file system.
+     * @return (String) The storage type of nas file system.
      * 
      */
     private String storageType;
     /**
-     * @return Whether to support Acl.
+     * @return (Bool) Whether to support Acl.
      * 
      */
     private Boolean supportAcl;
     /**
-     * @return The zone id of nas file system.
+     * @return (String) The zone id of nas file system.
      * 
      */
     private String zoneId;
 
     private GetNasFileSystemsSystem() {}
     /**
-     * @return The capacity of nas file system.
+     * @return (String) The capacity of nas file system.
      * 
      */
     public String capacity() {
         return this.capacity;
     }
     /**
-     * @return The create time of nas file system.
+     * @return (String) The create time of nas file system.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of nas file system.
+     * @return (String) The description of nas file system.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The filesystem id of nas file system.
+     * @return (String) The filesystem id of nas file system.
      * 
      */
     public String fileSystemId() {
         return this.fileSystemId;
     }
     /**
-     * @return The type of nas file system.
+     * @return (String) The type of nas file system.
      * 
      */
     public String fileSystemType() {
         return this.fileSystemType;
     }
     /**
-     * @return The ID of the Nas File System.
+     * @return (String) The ID of the Nas File System.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The size of metered.
+     * @return (String) The size of metered.
      * 
      */
     public String meteredSize() {
         return this.meteredSize;
     }
     /**
-     * @return The domain of mount target.
+     * @return (String) The domain of mount target.
      * 
      */
     public String mountTargetDomain() {
         return this.mountTargetDomain;
     }
     /**
-     * @return The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+     * @return (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
      * 
      */
     public String mountTargetStatus() {
         return this.mountTargetStatus;
     }
     /**
-     * @return The name of nas file system.
+     * @return (String) The name of nas file system.
      * 
      */
     public String nasFileSystemName() {
@@ -171,7 +171,7 @@ public final class GetNasFileSystemsSystem {
         return this.officeSiteId;
     }
     /**
-     * @return The name of office site.
+     * @return (String) The name of office site.
      * 
      */
     public String officeSiteName() {
@@ -185,21 +185,21 @@ public final class GetNasFileSystemsSystem {
         return this.status;
     }
     /**
-     * @return The storage type of nas file system.
+     * @return (String) The storage type of nas file system.
      * 
      */
     public String storageType() {
         return this.storageType;
     }
     /**
-     * @return Whether to support Acl.
+     * @return (Bool) Whether to support Acl.
      * 
      */
     public Boolean supportAcl() {
         return this.supportAcl;
     }
     /**
-     * @return The zone id of nas file system.
+     * @return (String) The zone id of nas file system.
      * 
      */
     public String zoneId() {

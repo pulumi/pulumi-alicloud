@@ -5,10 +5,8 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.\
- * For more detail product introduction, see [here](https://www.alibabacloud.com/help/doc-detail/141368.htm).
- *
- * > **NOTE:** Deprecated since v1.147.0.
+ * Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.
+ * For more detail product introduction, see [AnalyticDB for PostgreSQL documentation](https://www.alibabacloud.com/help/doc-detail/141368.htm).
  *
  * > **DEPRECATED:**  This resource  has been deprecated from version `1.147.0`. Please use new resource alicloud_gpdb_instance.
  *
@@ -97,7 +95,7 @@ export class ElasticInstance extends pulumi.CustomResource {
     }
 
     /**
-     * ADB PG instance connection string.
+     * (String) ADB PG instance connection string.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -109,23 +107,27 @@ export class ElasticInstance extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * The ID of the encryption key.
+     *
+     * > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      */
     declare public readonly encryptionKey: pulumi.Output<string | undefined>;
     /**
-     * The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * The type of the encryption. Valid values: `CloudDisk`.
+     *
+     * > **NOTE:** Disk encryption cannot be disabled after it is enabled.
      */
     declare public readonly encryptionType: pulumi.Output<string | undefined>;
     /**
-     * Database engine: `gpdb`.
+     * Database engine: `gpdb`. Valid values: `gpdb`.
      */
     declare public readonly engine: pulumi.Output<string>;
     /**
-     * Database version. Valid value is `6.0`.
+     * Database version. Valid value is `6.0`. Valid values: `6.0`.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * The network type of ADB PG instance. Only `VPC` supported now.
+     * The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      */
     declare public readonly instanceNetworkType: pulumi.Output<string | undefined>;
     /**
@@ -135,13 +137,15 @@ export class ElasticInstance extends pulumi.CustomResource {
      */
     declare public readonly instanceSpec: pulumi.Output<string>;
     /**
-     * The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     *
+     * > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      */
     declare public readonly paymentDuration: pulumi.Output<number | undefined>;
     /**
-     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     *
+     * > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      */
     declare public readonly paymentDurationUnit: pulumi.Output<string | undefined>;
     /**
@@ -149,7 +153,7 @@ export class ElasticInstance extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the instance.
+     * (String, Available since v1.196.0) The connection port of the instance.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
@@ -165,7 +169,7 @@ export class ElasticInstance extends pulumi.CustomResource {
      */
     declare public readonly segStorageType: pulumi.Output<string>;
     /**
-     * Instance status.
+     * (String) Instance status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -274,7 +278,7 @@ export class ElasticInstance extends pulumi.CustomResource {
  */
 export interface ElasticInstanceState {
     /**
-     * ADB PG instance connection string.
+     * (String) ADB PG instance connection string.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -286,23 +290,27 @@ export interface ElasticInstanceState {
      */
     dbInstanceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * The ID of the encryption key.
+     *
+     * > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * The type of the encryption. Valid values: `CloudDisk`.
+     *
+     * > **NOTE:** Disk encryption cannot be disabled after it is enabled.
      */
     encryptionType?: pulumi.Input<string | undefined>;
     /**
-     * Database engine: `gpdb`.
+     * Database engine: `gpdb`. Valid values: `gpdb`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Valid value is `6.0`.
+     * Database version. Valid value is `6.0`. Valid values: `6.0`.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * The network type of ADB PG instance. Only `VPC` supported now.
+     * The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      */
     instanceNetworkType?: pulumi.Input<string | undefined>;
     /**
@@ -312,13 +320,15 @@ export interface ElasticInstanceState {
      */
     instanceSpec?: pulumi.Input<string | undefined>;
     /**
-     * The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     *
+     * > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      */
     paymentDuration?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     *
+     * > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      */
     paymentDurationUnit?: pulumi.Input<string | undefined>;
     /**
@@ -326,7 +336,7 @@ export interface ElasticInstanceState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the instance.
+     * (String, Available since v1.196.0) The connection port of the instance.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -342,7 +352,7 @@ export interface ElasticInstanceState {
      */
     segStorageType?: pulumi.Input<string | undefined>;
     /**
-     * Instance status.
+     * (String) Instance status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -376,23 +386,27 @@ export interface ElasticInstanceArgs {
      */
     dbInstanceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * The ID of the encryption key.
+     *
+     * > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * The type of the encryption. Valid values: `CloudDisk`.
+     *
+     * > **NOTE:** Disk encryption cannot be disabled after it is enabled.
      */
     encryptionType?: pulumi.Input<string | undefined>;
     /**
-     * Database engine: `gpdb`.
+     * Database engine: `gpdb`. Valid values: `gpdb`.
      */
     engine: pulumi.Input<string>;
     /**
-     * Database version. Valid value is `6.0`.
+     * Database version. Valid value is `6.0`. Valid values: `6.0`.
      */
     engineVersion: pulumi.Input<string>;
     /**
-     * The network type of ADB PG instance. Only `VPC` supported now.
+     * The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      */
     instanceNetworkType?: pulumi.Input<string | undefined>;
     /**
@@ -402,13 +416,15 @@ export interface ElasticInstanceArgs {
      */
     instanceSpec: pulumi.Input<string>;
     /**
-     * The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     *
+     * > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      */
     paymentDuration?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     *
+     * > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      */
     paymentDurationUnit?: pulumi.Input<string | undefined>;
     /**

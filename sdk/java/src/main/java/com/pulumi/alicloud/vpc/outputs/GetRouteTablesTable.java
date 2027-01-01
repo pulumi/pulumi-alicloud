@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetRouteTablesTable {
     /**
-     * @return The description of the route table instance.
+     * @return (String) The description of the route table instance.
      * 
      */
     private String description;
     /**
-     * @return ID of the Route Table.
+     * @return (String) ID of the Route Table.
      * 
      */
     private String id;
     /**
-     * @return Name of the route table.
+     * @return (String) Name of the route table.
      * 
      */
     private String name;
@@ -33,7 +33,7 @@ public final class GetRouteTablesTable {
      */
     private String resourceGroupId;
     /**
-     * @return The route table id.
+     * @return (String) The route table id.
      * 
      */
     private String routeTableId;
@@ -43,7 +43,7 @@ public final class GetRouteTablesTable {
      */
     private String routeTableName;
     /**
-     * @return The route table type.
+     * @return The route table type. Valid values: `System`, `Custom`.
      * 
      */
     private String routeTableType;
@@ -73,28 +73,28 @@ public final class GetRouteTablesTable {
      */
     private String vpcId;
     /**
-     * @return A list of vswitch id.
+     * @return (List) A list of vswitch id.
      * 
      */
     private List<String> vswitchIds;
 
     private GetRouteTablesTable() {}
     /**
-     * @return The description of the route table instance.
+     * @return (String) The description of the route table instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the Route Table.
+     * @return (String) ID of the Route Table.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Name of the route table.
+     * @return (String) Name of the route table.
      * 
      */
     public String name() {
@@ -108,7 +108,7 @@ public final class GetRouteTablesTable {
         return this.resourceGroupId;
     }
     /**
-     * @return The route table id.
+     * @return (String) The route table id.
      * 
      */
     public String routeTableId() {
@@ -122,7 +122,7 @@ public final class GetRouteTablesTable {
         return this.routeTableName;
     }
     /**
-     * @return The route table type.
+     * @return The route table type. Valid values: `System`, `Custom`.
      * 
      */
     public String routeTableType() {
@@ -164,7 +164,7 @@ public final class GetRouteTablesTable {
         return this.vpcId;
     }
     /**
-     * @return A list of vswitch id.
+     * @return (List) A list of vswitch id.
      * 
      */
     public List<String> vswitchIds() {

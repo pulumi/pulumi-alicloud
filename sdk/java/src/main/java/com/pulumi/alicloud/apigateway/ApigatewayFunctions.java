@@ -655,6 +655,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.23.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -695,6 +697,8 @@ public final class ApigatewayFunctions {
     }
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.23.0+.
      * 
      * ## Example Usage
      * 
@@ -737,6 +741,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.23.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -777,6 +783,8 @@ public final class ApigatewayFunctions {
     }
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.23.0+.
      * 
      * ## Example Usage
      * 
@@ -819,6 +827,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.23.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -859,6 +869,8 @@ public final class ApigatewayFunctions {
     }
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.23.0+.
      * 
      * ## Example Usage
      * 
@@ -901,6 +913,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the apps of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.23.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -942,7 +956,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -986,7 +1000,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -1030,7 +1044,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -1074,7 +1088,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -1118,7 +1132,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -1162,7 +1176,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -1206,7 +1220,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Backends of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0.
      * 
      * ## Example Usage
      * 
@@ -1250,6 +1264,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.19.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1290,6 +1306,8 @@ public final class ApigatewayFunctions {
     }
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      * ## Example Usage
      * 
@@ -1332,6 +1350,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.19.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1372,6 +1392,8 @@ public final class ApigatewayFunctions {
     }
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      * ## Example Usage
      * 
@@ -1414,6 +1436,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.19.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1454,6 +1478,8 @@ public final class ApigatewayFunctions {
     }
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      * ## Example Usage
      * 
@@ -1496,6 +1522,8 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the api groups of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.19.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1537,7 +1565,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1587,7 +1615,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1637,7 +1665,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1687,7 +1715,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1737,7 +1765,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1787,7 +1815,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1837,7 +1865,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Log Configs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.185.0+.
+     * &gt; **NOTE:** Available since v1.185.0.
      * 
      * ## Example Usage
      * 
@@ -1887,7 +1915,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1938,7 +1966,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1989,7 +2017,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2040,7 +2068,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2091,7 +2119,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2142,7 +2170,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2191,7 +2219,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2240,7 +2268,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2289,7 +2317,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2338,7 +2366,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2387,7 +2415,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2436,7 +2464,7 @@ public final class ApigatewayFunctions {
     /**
      * This data source provides the Api Gateway Plugins of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -2487,7 +2515,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 
@@ -2531,7 +2559,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 
@@ -2575,7 +2603,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 
@@ -2619,7 +2647,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 
@@ -2663,7 +2691,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 
@@ -2707,7 +2735,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 
@@ -2751,7 +2779,7 @@ public final class ApigatewayFunctions {
      * 
      * For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
      * 
-     * &gt; **NOTE:** Available in v1.96.0+
+     * &gt; **NOTE:** Available since v1.96.0+
      * 
      * ## Example Usage
      * 

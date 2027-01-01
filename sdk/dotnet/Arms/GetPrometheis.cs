@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetPrometheisArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Whether to query details about the instance.
+        /// Whether to query details about the instance. Default Value: `False`.
         /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
@@ -279,7 +279,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetPrometheisInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Whether to query details about the instance.
+        /// Whether to query details about the instance. Default Value: `False`.
         /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
@@ -344,20 +344,20 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Prometheus names.
+        /// (List) A list of Prometheus names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Prometheus. Each element contains the following attributes:
+        /// A list of Prometheus.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPrometheisPrometheiResult> Prometheis;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The tag of the Prometheus.
+        /// (Map) The tag of the Prometheus.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

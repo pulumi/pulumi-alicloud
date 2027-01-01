@@ -81,7 +81,7 @@ class _InstanceAttachmentState:
         Input properties used for looking up and filtering InstanceAttachment resources.
 
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of attaching VPC to instance.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of attaching VPC to instance.
         :param pulumi.Input[_builtins.str] vpc_name: The name of attaching VPC to instance. It can only contain letters and numbers, must start with a letter, and is limited to 3-16 characters in length.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching VSwitch to instance.
         """
@@ -110,7 +110,7 @@ class _InstanceAttachmentState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of attaching VPC to instance.
+        (String) The ID of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -314,7 +314,7 @@ class InstanceAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of attaching VPC to instance.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of attaching VPC to instance.
         :param pulumi.Input[_builtins.str] vpc_name: The name of attaching VPC to instance. It can only contain letters and numbers, must start with a letter, and is limited to 3-16 characters in length.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching VSwitch to instance.
         """
@@ -354,7 +354,7 @@ class InstanceAttachment(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of attaching VPC to instance.
+        (String) The ID of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_id")
 

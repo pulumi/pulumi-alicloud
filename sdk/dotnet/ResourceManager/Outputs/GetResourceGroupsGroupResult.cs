@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetResourceGroupsGroupResult
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the resource group belongs.
+        /// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The display name of the resource group.
+        /// (String) The display name of the resource group.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The unique identifier of the resource group.
+        /// (String) The unique identifier of the resource group.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -34,11 +34,13 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceGroupsGroupRegionStatusResult> RegionStatuses;
         /// <summary>
-        /// (Available since v1.114.0) The unique identifier of the resource group.
+        /// (String, Available since v1.114.0) The unique identifier of the resource group.
         /// </summary>
         public readonly string ResourceGroupName;
         /// <summary>
-        /// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `Status` can be set to `Deleting`.
+        /// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+        /// 
+        /// &gt; **NOTE:** From version 1.114.0, `Status` can be set to `Deleting`.
         /// </summary>
         public readonly string Status;
 

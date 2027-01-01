@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertSchedule {
     /**
-     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
      * 
      */
     private @Nullable String cronExpression;
@@ -46,7 +46,7 @@ public final class AlertSchedule {
 
     private AlertSchedule() {}
     /**
-     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
      * 
      */
     public Optional<String> cronExpression() {

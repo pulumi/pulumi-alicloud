@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return ID of the zone.
+     * @return (String) ID of the zone.
      * 
      */
     private String id;
     /**
-     * @return A list of zone ids in which the multi zone.
+     * @return (List) A list of zone ids in which the multi zone.
      * 
      */
     private List<String> multiZoneIds;
 
     private GetZonesZone() {}
     /**
-     * @return ID of the zone.
+     * @return (String) ID of the zone.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return A list of zone ids in which the multi zone.
+     * @return (List) A list of zone ids in which the multi zone.
      * 
      */
     public List<String> multiZoneIds() {

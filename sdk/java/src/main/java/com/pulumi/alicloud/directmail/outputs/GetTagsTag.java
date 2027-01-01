@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetTagsTag {
     /**
-     * @return The ID of the tag.
+     * @return (String) The ID of the tag.
      * 
      */
     private String id;
     /**
-     * @return The ID of the tag.
+     * @return (String) The ID of the tag.
      * 
      */
     private String tagId;
     /**
-     * @return The name of the tag.
+     * @return (String) The name of the tag.
      * 
      */
     private String tagName;
 
     private GetTagsTag() {}
     /**
-     * @return The ID of the tag.
+     * @return (String) The ID of the tag.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the tag.
+     * @return (String) The ID of the tag.
      * 
      */
     public String tagId() {
         return this.tagId;
     }
     /**
-     * @return The name of the tag.
+     * @return (String) The name of the tag.
      * 
      */
     public String tagName() {

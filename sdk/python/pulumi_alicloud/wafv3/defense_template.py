@@ -38,8 +38,6 @@ class DefenseTemplateArgs:
         :param pulumi.Input[_builtins.str] status: The status of the protection rule template. Valid values:
         :param pulumi.Input[_builtins.str] template_origin: The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
         :param pulumi.Input[_builtins.str] template_type: The type of the protection rule template. Valid values:
-               - **user_default:** default template.
-               - **user_custom:** custom template.
         :param pulumi.Input[_builtins.str] description: The description of the protection rule template.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_groups: The name of the protected object group. After a protection template resource is created, you can modify the bound protection object group.
         :param pulumi.Input[_builtins.str] resource_manager_resource_group_id: The ID of the Alibaba Cloud resource group.
@@ -127,8 +125,6 @@ class DefenseTemplateArgs:
     def template_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the protection rule template. Valid values:
-        - **user_default:** default template.
-        - **user_custom:** custom template.
         """
         return pulumi.get(self, "template_type")
 
@@ -205,7 +201,7 @@ class _DefenseTemplateState:
         Input properties used for looking up and filtering DefenseTemplate resources.
 
         :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created. Valid values:
-        :param pulumi.Input[_builtins.int] defense_template_id: Template ID
+        :param pulumi.Input[_builtins.int] defense_template_id: (Int) Template ID
         :param pulumi.Input[_builtins.str] defense_template_name: The name of the protection rule template.
         :param pulumi.Input[_builtins.str] description: The description of the protection rule template.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Web Application Firewall (WAF) instance.
@@ -217,8 +213,6 @@ class _DefenseTemplateState:
         :param pulumi.Input[_builtins.str] status: The status of the protection rule template. Valid values:
         :param pulumi.Input[_builtins.str] template_origin: The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
         :param pulumi.Input[_builtins.str] template_type: The type of the protection rule template. Valid values:
-               - **user_default:** default template.
-               - **user_custom:** custom template.
         """
         if defense_scene is not None:
             pulumi.set(__self__, "defense_scene", defense_scene)
@@ -259,7 +253,7 @@ class _DefenseTemplateState:
     @pulumi.getter(name="defenseTemplateId")
     def defense_template_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Template ID
+        (Int) Template ID
         """
         return pulumi.get(self, "defense_template_id")
 
@@ -370,8 +364,6 @@ class _DefenseTemplateState:
     def template_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the protection rule template. Valid values:
-        - **user_default:** default template.
-        - **user_custom:** custom template.
         """
         return pulumi.get(self, "template_type")
 
@@ -453,8 +445,6 @@ class DefenseTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] status: The status of the protection rule template. Valid values:
         :param pulumi.Input[_builtins.str] template_origin: The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
         :param pulumi.Input[_builtins.str] template_type: The type of the protection rule template. Valid values:
-               - **user_default:** default template.
-               - **user_custom:** custom template.
         """
         ...
     @overload
@@ -590,7 +580,7 @@ class DefenseTemplate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created. Valid values:
-        :param pulumi.Input[_builtins.int] defense_template_id: Template ID
+        :param pulumi.Input[_builtins.int] defense_template_id: (Int) Template ID
         :param pulumi.Input[_builtins.str] defense_template_name: The name of the protection rule template.
         :param pulumi.Input[_builtins.str] description: The description of the protection rule template.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Web Application Firewall (WAF) instance.
@@ -602,8 +592,6 @@ class DefenseTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] status: The status of the protection rule template. Valid values:
         :param pulumi.Input[_builtins.str] template_origin: The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
         :param pulumi.Input[_builtins.str] template_type: The type of the protection rule template. Valid values:
-               - **user_default:** default template.
-               - **user_custom:** custom template.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -662,7 +650,7 @@ class DefenseTemplate(pulumi.CustomResource):
     @pulumi.getter(name="defenseTemplateId")
     def defense_template_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Template ID
+        (Int) Template ID
         """
         return pulumi.get(self, "defense_template_id")
 
@@ -737,8 +725,6 @@ class DefenseTemplate(pulumi.CustomResource):
     def template_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of the protection rule template. Valid values:
-        - **user_default:** default template.
-        - **user_custom:** custom template.
         """
         return pulumi.get(self, "template_type")
 

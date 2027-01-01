@@ -93,7 +93,7 @@ export interface GetEcsDisksArgs {
      */
     availabilityZone?: string;
     /**
-     * Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+     * Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
      */
     category?: string;
     /**
@@ -113,7 +113,7 @@ export interface GetEcsDisksArgs {
      */
     diskType?: string;
     /**
-     * Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+     * Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
      */
     dryRun?: boolean;
     /**
@@ -183,7 +183,7 @@ export interface GetEcsDisksArgs {
      */
     tags?: {[key: string]: string};
     /**
-     * Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+     * Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
      *
      * @deprecated Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
      */
@@ -200,51 +200,51 @@ export interface GetEcsDisksArgs {
 export interface GetEcsDisksResult {
     readonly additionalAttributes?: string[];
     /**
-     * Query cloud disks based on the automatic snapshot policy ID.
+     * (String) Query cloud disks based on the automatic snapshot policy ID.
      */
     readonly autoSnapshotPolicyId?: string;
     /**
-     * Availability zone of the disk.
+     * (String) Availability zone of the disk.
      *
      * @deprecated Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead
      */
     readonly availabilityZone?: string;
     /**
-     * Disk category.
+     * (String) Disk category.
      */
     readonly category?: string;
     /**
-     * Indicates whether the automatic snapshot is deleted when the disk is released.
+     * (Bool) Indicates whether the automatic snapshot is deleted when the disk is released.
      */
     readonly deleteAutoSnapshot?: boolean;
     /**
-     * Indicates whether the disk is released together with the instance.
+     * (Bool) Indicates whether the disk is released together with the instance.
      */
     readonly deleteWithInstance?: boolean;
     /**
-     * The disk name.
+     * (String) The disk name.
      */
     readonly diskName?: string;
     /**
-     * The type of the disk.
+     * (String) The type of the disk.
      */
     readonly diskType?: string;
     /**
-     * A list of Ecs Disks. Each element contains the following attributes:
+     * A list of Ecs Disks.
      */
     readonly disks: outputs.ecs.GetEcsDisksDisk[];
     readonly dryRun?: boolean;
     /**
-     * Whether the disk implements an automatic snapshot policy.
+     * (Bool) Whether the disk implements an automatic snapshot policy.
      */
     readonly enableAutoSnapshot?: boolean;
     /**
-     * Whether the disk implements an automatic snapshot policy.
+     * (Bool) Whether the disk implements an automatic snapshot policy.
      */
     readonly enableAutomatedSnapshotPolicy?: boolean;
     readonly enableShared?: boolean;
     /**
-     * Indicate whether the disk is encrypted or not.
+     * (String) Indicate whether the disk is encrypted or not.
      */
     readonly encrypted?: string;
     /**
@@ -253,16 +253,16 @@ export interface GetEcsDisksResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The instance ID of the disk mount.
+     * (String) The instance ID of the disk mount.
      */
     readonly instanceId?: string;
     /**
-     * The ID of the KMS key that is used for the cloud disk.
+     * (String) The ID of the KMS key that is used for the cloud disk.
      */
     readonly kmsKeyId?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Disk names.
+     * (List) A list of Disk names.
      */
     readonly names: string[];
     /**
@@ -273,38 +273,38 @@ export interface GetEcsDisksResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * Payment method for disk.
+     * (String) Payment method for disk.
      */
     readonly paymentType?: string;
     /**
-     * Whether the disk is unmountable.
+     * (Bool) Whether the disk is unmountable.
      */
     readonly portable?: boolean;
     /**
-     * The Id of resource group.
+     * (String) The Id of resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+     * (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
      */
     readonly snapshotId?: string;
     /**
-     * Current status.
+     * (String) Current status.
      */
     readonly status?: string;
     /**
-     * A map of tags assigned to the disk.
+     * (Map) A map of tags assigned to the disk.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * The type of the disk.
+     * (String) The type of the disk.
      *
      * @deprecated Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
      */
     readonly type?: string;
     /**
-     * The zone id.
+     * (String) The zone id.
      */
     readonly zoneId?: string;
 }
@@ -395,7 +395,7 @@ export interface GetEcsDisksOutputArgs {
      */
     availabilityZone?: pulumi.Input<string | undefined>;
     /**
-     * Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+     * Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -415,7 +415,7 @@ export interface GetEcsDisksOutputArgs {
      */
     diskType?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+     * Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
@@ -485,7 +485,7 @@ export interface GetEcsDisksOutputArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+     * Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
      *
      * @deprecated Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
      */

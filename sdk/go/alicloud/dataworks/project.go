@@ -98,7 +98,7 @@ type Project struct {
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
 	// Aliyun Resource Group Id
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Workspace Status
+	// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Aliyun Resource Tag
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -157,7 +157,7 @@ type projectState struct {
 	ProjectName *string `pulumi:"projectName"`
 	// Aliyun Resource Group Id
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Workspace Status
+	// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
 	Status *string `pulumi:"status"`
 	// Aliyun Resource Tag
 	Tags map[string]string `pulumi:"tags"`
@@ -178,7 +178,7 @@ type ProjectState struct {
 	ProjectName pulumi.StringPtrInput
 	// Aliyun Resource Group Id
 	ResourceGroupId pulumi.StringPtrInput
-	// Workspace Status
+	// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
 	Status pulumi.StringPtrInput
 	// Aliyun Resource Tag
 	Tags pulumi.StringMapInput
@@ -209,7 +209,7 @@ type projectArgs struct {
 	ProjectName string `pulumi:"projectName"`
 	// Aliyun Resource Group Id
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Workspace Status
+	// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
 	Status *string `pulumi:"status"`
 	// Aliyun Resource Tag
 	Tags map[string]string `pulumi:"tags"`
@@ -231,7 +231,7 @@ type ProjectArgs struct {
 	ProjectName pulumi.StringInput
 	// Aliyun Resource Group Id
 	ResourceGroupId pulumi.StringPtrInput
-	// Workspace Status
+	// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
 	Status pulumi.StringPtrInput
 	// Aliyun Resource Tag
 	Tags pulumi.StringMapInput
@@ -359,7 +359,7 @@ func (o ProjectOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Workspace Status
+// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
 func (o ProjectOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

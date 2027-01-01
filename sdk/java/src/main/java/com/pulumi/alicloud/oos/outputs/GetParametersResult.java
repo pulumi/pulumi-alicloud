@@ -25,35 +25,35 @@ public final class GetParametersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Parameter names.
+     * @return (List) A list of Parameter names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of the common parameter.
+     * @return (String) The name of the common parameter.
      * 
      */
     private @Nullable String parameterName;
     /**
-     * @return A list of Oos Parameters. Each element contains the following attributes:
+     * @return A list of Oos Parameters.
      * 
      */
     private List<GetParametersParameter> parameters;
     /**
-     * @return The ID of the Resource Group.
+     * @return (String) The ID of the Resource Group.
      * 
      */
     private @Nullable String resourceGroupId;
     private @Nullable String sortField;
     private @Nullable String sortOrder;
     /**
-     * @return The tags added to the common parameter.
+     * @return (Map) The tags added to the common parameter.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The data type of the common parameter.
+     * @return (String) The data type of the common parameter.
      * 
      */
     private @Nullable String type;
@@ -76,7 +76,7 @@ public final class GetParametersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Parameter names.
+     * @return (List) A list of Parameter names.
      * 
      */
     public List<String> names() {
@@ -86,21 +86,21 @@ public final class GetParametersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the common parameter.
+     * @return (String) The name of the common parameter.
      * 
      */
     public Optional<String> parameterName() {
         return Optional.ofNullable(this.parameterName);
     }
     /**
-     * @return A list of Oos Parameters. Each element contains the following attributes:
+     * @return A list of Oos Parameters.
      * 
      */
     public List<GetParametersParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return The ID of the Resource Group.
+     * @return (String) The ID of the Resource Group.
      * 
      */
     public Optional<String> resourceGroupId() {
@@ -113,14 +113,14 @@ public final class GetParametersResult {
         return Optional.ofNullable(this.sortOrder);
     }
     /**
-     * @return The tags added to the common parameter.
+     * @return (Map) The tags added to the common parameter.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The data type of the common parameter.
+     * @return (String) The data type of the common parameter.
      * 
      */
     public Optional<String> type() {

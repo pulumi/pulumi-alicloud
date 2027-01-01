@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string CpuCount;
         /// <summary>
-        /// The size of the data disk. Unit: GiB.
+        /// (String) The size of the data disk. Unit: GiB.
         /// </summary>
         public readonly string DataDiskSize;
         /// <summary>
-        /// Specification ID.
+        /// (String) Specification ID.
         /// </summary>
         public readonly string DesktopTypeId;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly double GpuCount;
         /// <summary>
-        /// The GPU video memory.
+        /// (String) The GPU video memory.
         /// </summary>
         public readonly string GpuSpec;
         /// <summary>
-        /// The ID of the Desktop Type.
+        /// (String) The ID of the Desktop Type.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Specification family.
+        /// The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
         /// </summary>
         public readonly string InstanceTypeFamily;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string MemorySize;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `SUFFICIENT`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The size of the system disk. Unit: GiB.
+        /// (String) The size of the system disk. Unit: GiB.
         /// </summary>
         public readonly string SystemDiskSize;
 

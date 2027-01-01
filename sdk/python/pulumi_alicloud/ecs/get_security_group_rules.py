@@ -63,7 +63,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter
     def direction(self) -> Optional[_builtins.str]:
         """
-        Authorization direction, `ingress` or `egress`.
+        (String) Authorization direction, `ingress` or `egress`.
         """
         return pulumi.get(self, "direction")
 
@@ -71,7 +71,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter(name="groupDesc")
     def group_desc(self) -> _builtins.str:
         """
-        The description of the security group that owns the rules.
+        (String) The description of the security group that owns the rules.
         """
         return pulumi.get(self, "group_desc")
 
@@ -84,7 +84,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of the security group that owns the rules.
+        (String) The name of the security group that owns the rules.
         """
         return pulumi.get(self, "group_name")
 
@@ -100,7 +100,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> Optional[_builtins.str]:
         """
-        The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
+        (String) The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -108,7 +108,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter(name="nicType")
     def nic_type(self) -> Optional[_builtins.str]:
         """
-        Network type, `internet` or `intranet`.
+        (String) Network type, `internet` or `intranet`.
         """
         return pulumi.get(self, "nic_type")
 
@@ -121,7 +121,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter
     def policy(self) -> Optional[_builtins.str]:
         """
-        Authorization policy. Can be either `accept` or `drop`.
+        (String) Authorization policy. Can be either `accept` or `drop`.
         """
         return pulumi.get(self, "policy")
 
@@ -129,7 +129,7 @@ class GetSecurityGroupRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetSecurityGroupRulesRuleResult']:
         """
-        A list of security group rules. Each element contains the following attributes:
+        A list of security group rules.
         """
         return pulumi.get(self, "rules")
 
@@ -164,6 +164,8 @@ def get_security_group_rules(direction: Optional[_builtins.str] = None,
     Each collection item represents a single `ingress` or `egress` permission rule.
     The ID of the security group can be provided via a variable or the result from the other data source `ecs_get_security_groups`.
 
+    > **NOTE:** Available since v1.9.1+.
+
     ## Example Usage
 
     The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -189,10 +191,10 @@ def get_security_group_rules(direction: Optional[_builtins.str] = None,
 
     :param _builtins.str direction: Authorization direction. Valid values are: `ingress` or `egress`.
     :param _builtins.str group_id: The ID of the security group that owns the rules.
-    :param _builtins.str ip_protocol: The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
-    :param _builtins.str nic_type: Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+    :param _builtins.str ip_protocol: The IP protocol. Supported values:
+    :param _builtins.str nic_type: Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str policy: Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+    :param _builtins.str policy: Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
     """
     __args__ = dict()
     __args__['direction'] = direction
@@ -227,6 +229,8 @@ def get_security_group_rules_output(direction: pulumi.Input[Optional[_builtins.s
     Each collection item represents a single `ingress` or `egress` permission rule.
     The ID of the security group can be provided via a variable or the result from the other data source `ecs_get_security_groups`.
 
+    > **NOTE:** Available since v1.9.1+.
+
     ## Example Usage
 
     The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -252,10 +256,10 @@ def get_security_group_rules_output(direction: pulumi.Input[Optional[_builtins.s
 
     :param _builtins.str direction: Authorization direction. Valid values are: `ingress` or `egress`.
     :param _builtins.str group_id: The ID of the security group that owns the rules.
-    :param _builtins.str ip_protocol: The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
-    :param _builtins.str nic_type: Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+    :param _builtins.str ip_protocol: The IP protocol. Supported values:
+    :param _builtins.str nic_type: Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str policy: Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+    :param _builtins.str policy: Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
     """
     __args__ = dict()
     __args__['direction'] = direction

@@ -156,14 +156,14 @@ public class ForwardEntry extends com.pulumi.resources.CustomResource {
         return this.externalPort;
     }
     /**
-     * (Available since v1.43.0) The id of the forward entry on the server.
+     * (String, Available since v1.43.0) The id of the forward entry on the server.
      * 
      */
     @Export(name="forwardEntryId", refs={String.class}, tree="[0]")
     private Output<String> forwardEntryId;
 
     /**
-     * @return (Available since v1.43.0) The id of the forward entry on the server.
+     * @return (String, Available since v1.43.0) The id of the forward entry on the server.
      * 
      */
     public Output<String> forwardEntryId() {
@@ -277,14 +277,14 @@ public class ForwardEntry extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.portBreak);
     }
     /**
-     * (Available since v1.119.1) The status of forward entry.
+     * (String, Available since v1.119.1) The status of forward entry.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.119.1) The status of forward entry.
+     * @return (String, Available since v1.119.1) The status of forward entry.
      * 
      */
     public Output<String> status() {

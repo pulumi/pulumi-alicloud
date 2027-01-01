@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceSharesShare {
     /**
-     * @return The ID of the Resource Share.
+     * @return (String) The ID of the Resource Share.
      * 
      */
     private String id;
     /**
-     * @return The ID of the resource share.
+     * @return (String) The ID of the resource share.
      * 
      */
     private String resourceShareId;
@@ -26,26 +26,26 @@ public final class GetResourceSharesShare {
      */
     private String resourceShareName;
     /**
-     * @return The owner of resource share.
+     * @return The owner of resource share, Valid values: `Self` and `OtherAccounts`.
      * 
      */
     private String resourceShareOwner;
     /**
-     * @return The status of resource share.
+     * @return The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
      * 
      */
     private String status;
 
     private GetResourceSharesShare() {}
     /**
-     * @return The ID of the Resource Share.
+     * @return (String) The ID of the Resource Share.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the resource share.
+     * @return (String) The ID of the resource share.
      * 
      */
     public String resourceShareId() {
@@ -59,14 +59,14 @@ public final class GetResourceSharesShare {
         return this.resourceShareName;
     }
     /**
-     * @return The owner of resource share.
+     * @return The owner of resource share, Valid values: `Self` and `OtherAccounts`.
      * 
      */
     public String resourceShareOwner() {
         return this.resourceShareOwner;
     }
     /**
-     * @return The status of resource share.
+     * @return The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
      * 
      */
     public String status() {

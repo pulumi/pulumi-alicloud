@@ -56,14 +56,14 @@ namespace Pulumi.AliCloud.ExpressConnect
     {
         /// <summary>
         /// The description of the QoS policy.
-        /// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+        /// The length is `0` to `256` characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("qosDescription")]
         public Output<string?> QosDescription { get; private set; } = null!;
 
         /// <summary>
         /// The name of the QoS policy.
-        /// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+        /// The length is `0` to `128` characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("qosName")]
         public Output<string?> QosName { get; private set; } = null!;
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the QoS policy.
+        /// (String) The status of the QoS policy.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -134,14 +134,14 @@ namespace Pulumi.AliCloud.ExpressConnect
     {
         /// <summary>
         /// The description of the QoS policy.
-        /// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+        /// The length is `0` to `256` characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("qosDescription")]
         public Input<string>? QosDescription { get; set; }
 
         /// <summary>
         /// The name of the QoS policy.
-        /// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+        /// The length is `0` to `128` characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("qosName")]
         public Input<string>? QosName { get; set; }
@@ -174,14 +174,14 @@ namespace Pulumi.AliCloud.ExpressConnect
     {
         /// <summary>
         /// The description of the QoS policy.
-        /// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+        /// The length is `0` to `256` characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("qosDescription")]
         public Input<string>? QosDescription { get; set; }
 
         /// <summary>
         /// The name of the QoS policy.
-        /// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+        /// The length is `0` to `128` characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("qosName")]
         public Input<string>? QosName { get; set; }
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the QoS policy.
+        /// (String) The status of the QoS policy.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

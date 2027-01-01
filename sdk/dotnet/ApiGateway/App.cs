@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.ApiGateway
     /// 
     /// &gt; **NOTE:** Terraform will auto build api app while it uses `alicloud.apigateway.App` to build api app.
     /// 
+    /// &gt; **NOTE:** Reading `AppKey`, `AppSecret` and `AppCode` requires the `apigateway:DescribeAppSecurity` permission. Accounts that only grant the app CRUD actions will fail on `pulumi preview` or `pulumi up` for existing apps after upgrading.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -53,7 +55,25 @@ namespace Pulumi.AliCloud.ApiGateway
     public partial class App : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The description of the app. Defaults to null.
+        /// (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+        /// </summary>
+        [Output("appCode")]
+        public Output<string> AppCode { get; private set; } = null!;
+
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+        /// </summary>
+        [Output("appKey")]
+        public Output<string> AppKey { get; private set; } = null!;
+
+        /// <summary>
+        /// (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `AppKey` to call APIs.
+        /// </summary>
+        [Output("appSecret")]
+        public Output<string> AppSecret { get; private set; } = null!;
+
+        /// <summary>
+        /// The description of the app. Defaults to `Null`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -93,6 +113,11 @@ namespace Pulumi.AliCloud.ApiGateway
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "appCode",
+                    "appSecret",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -117,7 +142,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class AppArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the app. Defaults to null.
+        /// The description of the app. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -148,8 +173,46 @@ namespace Pulumi.AliCloud.ApiGateway
 
     public sealed class AppState : global::Pulumi.ResourceArgs
     {
+        [Input("appCode")]
+        private Input<string>? _appCode;
+
         /// <summary>
-        /// The description of the app. Defaults to null.
+        /// (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+        /// </summary>
+        public Input<string>? AppCode
+        {
+            get => _appCode;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _appCode = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+        /// </summary>
+        [Input("appKey")]
+        public Input<string>? AppKey { get; set; }
+
+        [Input("appSecret")]
+        private Input<string>? _appSecret;
+
+        /// <summary>
+        /// (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `AppKey` to call APIs.
+        /// </summary>
+        public Input<string>? AppSecret
+        {
+            get => _appSecret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _appSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The description of the app. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }

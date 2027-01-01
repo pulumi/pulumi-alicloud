@@ -81,7 +81,7 @@ export class EnterpriseAuthorityTemplate extends pulumi.CustomResource {
     }
 
     /**
-     * Permission template ID.
+     * (Int) Permission template ID.
      */
     declare public /*out*/ readonly authorityTemplateId: pulumi.Output<number>;
     /**
@@ -89,7 +89,7 @@ export class EnterpriseAuthorityTemplate extends pulumi.CustomResource {
      */
     declare public readonly authorityTemplateName: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -143,7 +143,7 @@ export class EnterpriseAuthorityTemplate extends pulumi.CustomResource {
  */
 export interface EnterpriseAuthorityTemplateState {
     /**
-     * Permission template ID.
+     * (Int) Permission template ID.
      */
     authorityTemplateId?: pulumi.Input<number | undefined>;
     /**
@@ -151,7 +151,7 @@ export interface EnterpriseAuthorityTemplateState {
      */
     authorityTemplateName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

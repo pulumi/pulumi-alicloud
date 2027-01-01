@@ -116,7 +116,7 @@ class _ClientKeyState:
         Input properties used for looking up and filtering ClientKey resources.
 
         :param pulumi.Input[_builtins.str] aap_name: ClientKey's parent Application Access Point name.
-        :param pulumi.Input[_builtins.str] create_time: Create timestamp, e.g. "2022-08-10T08:03:30Z".
+        :param pulumi.Input[_builtins.str] create_time: (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
         :param pulumi.Input[_builtins.str] not_after: The ClientKey expiration time. Example: "2027-08-10 T08:03:30Z".
         :param pulumi.Input[_builtins.str] not_before: The valid start time of the ClientKey. Example: "2022-08-10 T08:03:30Z".
         :param pulumi.Input[_builtins.str] password: To enhance security, set a password for the downloaded Client Key,When an application accesses KMS, you must use the ClientKey content and this password to initialize the SDK client.
@@ -151,7 +151,7 @@ class _ClientKeyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create timestamp, e.g. "2022-08-10T08:03:30Z".
+        (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
         """
         return pulumi.get(self, "create_time")
 
@@ -387,7 +387,7 @@ class ClientKey(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] aap_name: ClientKey's parent Application Access Point name.
-        :param pulumi.Input[_builtins.str] create_time: Create timestamp, e.g. "2022-08-10T08:03:30Z".
+        :param pulumi.Input[_builtins.str] create_time: (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
         :param pulumi.Input[_builtins.str] not_after: The ClientKey expiration time. Example: "2027-08-10 T08:03:30Z".
         :param pulumi.Input[_builtins.str] not_before: The valid start time of the ClientKey. Example: "2022-08-10 T08:03:30Z".
         :param pulumi.Input[_builtins.str] password: To enhance security, set a password for the downloaded Client Key,When an application accesses KMS, you must use the ClientKey content and this password to initialize the SDK client.
@@ -435,7 +435,7 @@ class ClientKey(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create timestamp, e.g. "2022-08-10T08:03:30Z".
+        (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
         """
         return pulumi.get(self, "create_time")
 

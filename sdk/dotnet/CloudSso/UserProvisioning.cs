@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.CloudSso
     public partial class UserProvisioning : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the synchronization
+        /// (String) The creation time of the synchronization
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -137,7 +137,9 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// Processing Policy for Synchronization Conflicts
+        /// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+        /// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+        /// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         /// </summary>
         [Output("duplicationStrategy")]
         public Output<string> DuplicationStrategy { get; private set; } = null!;
@@ -155,7 +157,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> PrincipalType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -167,13 +169,13 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> TargetId { get; private set; } = null!;
 
         /// <summary>
-        /// The target type associated with the synchronization
+        /// The target type associated with the synchronization. Valid values: `RD-Account`.
         /// </summary>
         [Output("targetType")]
         public Output<string> TargetType { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("userProvisioningId")]
         public Output<string> UserProvisioningId { get; private set; } = null!;
@@ -249,7 +251,9 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string> DirectoryId { get; set; } = null!;
 
         /// <summary>
-        /// Processing Policy for Synchronization Conflicts
+        /// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+        /// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+        /// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         /// </summary>
         [Input("duplicationStrategy", required: true)]
         public Input<string> DuplicationStrategy { get; set; } = null!;
@@ -273,7 +277,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string> TargetId { get; set; } = null!;
 
         /// <summary>
-        /// The target type associated with the synchronization
+        /// The target type associated with the synchronization. Valid values: `RD-Account`.
         /// </summary>
         [Input("targetType", required: true)]
         public Input<string> TargetType { get; set; } = null!;
@@ -287,7 +291,7 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class UserProvisioningState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the synchronization
+        /// (String) The creation time of the synchronization
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -311,7 +315,9 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// Processing Policy for Synchronization Conflicts
+        /// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+        /// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+        /// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         /// </summary>
         [Input("duplicationStrategy")]
         public Input<string>? DuplicationStrategy { get; set; }
@@ -329,7 +335,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? PrincipalType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -341,13 +347,13 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? TargetId { get; set; }
 
         /// <summary>
-        /// The target type associated with the synchronization
+        /// The target type associated with the synchronization. Valid values: `RD-Account`.
         /// </summary>
         [Input("targetType")]
         public Input<string>? TargetType { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("userProvisioningId")]
         public Input<string>? UserProvisioningId { get; set; }

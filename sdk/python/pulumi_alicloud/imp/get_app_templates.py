@@ -71,6 +71,9 @@ class GetAppTemplatesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of App Template names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -81,11 +84,17 @@ class GetAppTemplatesResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) Application template usage status.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
     def templates(self) -> Sequence['outputs.GetAppTemplatesTemplateResult']:
+        """
+        A list of Imp App Templates.
+        """
         return pulumi.get(self, "templates")
 
 
@@ -112,7 +121,7 @@ def get_app_templates(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Imp App Templates of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.137.0+.
+    > **NOTE:** Available since v1.137.0.
 
     ## Example Usage
 
@@ -132,7 +141,7 @@ def get_app_templates(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of App Template IDs.
     :param _builtins.str name_regex: A regex string to filter results by App Template name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Application template usage status. Valid values: ["attached", "unattached"].
+    :param _builtins.str status: Application template usage status. Valid values: `attached`, `unattached`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -158,7 +167,7 @@ def get_app_templates_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     """
     This data source provides the Imp App Templates of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.137.0+.
+    > **NOTE:** Available since v1.137.0.
 
     ## Example Usage
 
@@ -178,7 +187,7 @@ def get_app_templates_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     :param Sequence[_builtins.str] ids: A list of App Template IDs.
     :param _builtins.str name_regex: A regex string to filter results by App Template name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Application template usage status. Valid values: ["attached", "unattached"].
+    :param _builtins.str status: Application template usage status. Valid values: `attached`, `unattached`.
     """
     __args__ = dict()
     __args__['ids'] = ids

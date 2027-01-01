@@ -118,13 +118,13 @@ class _IpamIpamResourceDiscoveryState:
         """
         Input properties used for looking up and filtering IpamIpamResourceDiscovery resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource discovery was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource discovery was created.
         :param pulumi.Input[_builtins.str] ipam_resource_discovery_description: The description of resource discovery.
         :param pulumi.Input[_builtins.str] ipam_resource_discovery_name: The name of the resource
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operating_region_lists: The list of operating regions for resource discovery.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource discovery instance. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource discovery instance. Value:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Label list information.
         """
         if create_time is not None:
@@ -148,7 +148,7 @@ class _IpamIpamResourceDiscoveryState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the resource discovery was created.
+        (String) The time when the resource discovery was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -196,7 +196,7 @@ class _IpamIpamResourceDiscoveryState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -220,7 +220,7 @@ class _IpamIpamResourceDiscoveryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource discovery instance. Value:
+        (String) The status of the resource discovery instance. Value:
         """
         return pulumi.get(self, "status")
 
@@ -409,13 +409,13 @@ class IpamIpamResourceDiscovery(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource discovery was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource discovery was created.
         :param pulumi.Input[_builtins.str] ipam_resource_discovery_description: The description of resource discovery.
         :param pulumi.Input[_builtins.str] ipam_resource_discovery_name: The name of the resource
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operating_region_lists: The list of operating regions for resource discovery.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource discovery instance. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource discovery instance. Value:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Label list information.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -458,7 +458,7 @@ class IpamIpamResourceDiscovery(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the resource discovery was created.
+        (String) The time when the resource discovery was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -490,7 +490,7 @@ class IpamIpamResourceDiscovery(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -506,7 +506,7 @@ class IpamIpamResourceDiscovery(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource discovery instance. Value:
+        (String) The status of the resource discovery instance. Value:
         """
         return pulumi.get(self, "status")
 

@@ -27,10 +27,9 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
+//	"encoding/json"
+//
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/eventbridge"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/mns"
-//	"github.com/pulumi/pulumi-std/sdk/go/std"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -43,59 +42,59 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := alicloud.GetAccount(ctx, map[string]interface{}{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultEventBus, err := eventbridge.NewEventBus(ctx, "default", &eventbridge.EventBusArgs{
+//			_default, err := eventbridge.NewEventBus(ctx, "default", &eventbridge.EventBusArgs{
 //				EventBusName: pulumi.String(name),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			queue1, err := mns.NewQueue(ctx, "queue1", &mns.QueueArgs{
-//				Name: pulumi.String(name),
+//			tmpJSON0, err := json.Marshal(map[string][]string{
+//				"source": []string{
+//					"crmabc.newsletter",
+//				},
+//				"type": []string{
+//					"UserSignUp",
+//					"UserLogin",
+//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			mnsEndpointA := std.Format(ctx, &std.FormatArgs{
-//				Input: "acs:mns:cn-hangzhou:%s:queues/%s",
-//				Args: []interface{}{
-//					_default.Id,
-//					queue1.Name,
-//				},
-//			}, nil).Result
-//			_ := std.Format(ctx, &std.FormatArgs{
-//				Input: "acs:fnf:cn-hangzhou:%s:flow/${flow}",
-//				Args: []*string{
-//					_default.Id,
-//				},
-//			}, nil).Result
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]string{
+//				"v1": "$.source",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
 //			_, err = eventbridge.NewRule(ctx, "example", &eventbridge.RuleArgs{
-//				EventBusName:  defaultEventBus.EventBusName,
+//				EventBusName:  _default.EventBusName,
 //				RuleName:      pulumi.String(name),
 //				Description:   pulumi.String("example"),
-//				FilterPattern: pulumi.String("{\"source\":[\"crmabc.newsletter\"],\"type\":[\"UserSignUp\", \"UserLogin\"]}"),
+//				FilterPattern: pulumi.String(json0),
 //				Targets: eventbridge.RuleTargetArray{
 //					&eventbridge.RuleTargetArgs{
-//						TargetId: pulumi.String("tf-example1"),
-//						Endpoint: pulumi.String(mnsEndpointA),
-//						Type:     pulumi.String("acs.mns.queue"),
+//						TargetId:          pulumi.String("tf-example1"),
+//						Endpoint:          pulumi.String("http://www.aliyun.com"),
+//						Type:              pulumi.String("http"),
+//						PushRetryStrategy: pulumi.String("BACKOFF_RETRY"),
 //						ParamLists: eventbridge.RuleTargetParamListArray{
 //							&eventbridge.RuleTargetParamListArgs{
-//								ResourceKey: pulumi.String("queue"),
-//								Form:        pulumi.String("CONSTANT"),
-//								Value:       pulumi.String("tf-testaccEbRule"),
-//							},
-//							&eventbridge.RuleTargetParamListArgs{
 //								ResourceKey: pulumi.String("Body"),
-//								Form:        pulumi.String("ORIGINAL"),
+//								Form:        pulumi.String("TEMPLATE"),
+//								Template:    pulumi.String("This is ${v1}"),
+//								Value:       pulumi.String(json1),
 //							},
 //							&eventbridge.RuleTargetParamListArgs{
+//								ResourceKey: pulumi.String("url"),
 //								Form:        pulumi.String("CONSTANT"),
-//								ResourceKey: pulumi.String("IsBase64Encode"),
-//								Value:       pulumi.String("true"),
+//								Value:       pulumi.String("http://www.aliyun.com"),
+//							},
+//							&eventbridge.RuleTargetParamListArgs{
+//								ResourceKey: pulumi.String("Network"),
+//								Form:        pulumi.String("CONSTANT"),
+//								Value:       pulumi.String("PublicNetwork"),
 //							},
 //						},
 //					},

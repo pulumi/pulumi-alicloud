@@ -16,6 +16,7 @@ package alicloud
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"path"
 	"strings"
@@ -24,8 +25,11 @@ import (
 	// embed is used to store bridge-metadata.json in the compiled binary
 	_ "embed"
 
-	"github.com/aliyun/terraform-provider-alicloud/alicloud"
+	"github.com/aliyun/terraform-provider-alicloud/alicloud/provider/framework"
+	"github.com/aliyun/terraform-provider-alicloud/alicloud/provider/sdkv2"
+	"github.com/aliyun/terraform-provider-alicloud/alicloud/service/slb"
 	tfSchema "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	pftfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge/info"
@@ -360,11 +364,11 @@ func resource(mod string, res string) tokens.Type {
 // what the ValidateFunc asserts.
 func fixupSchemaDefaults(p *tfSchema.Provider) {
 	// alicloud_slb_rule's health_check_http_code sets Default using the named type
-	// alicloud.HealthCheckHttpCodeType, but its ValidateFunc (validateAllowedSplitStringValue)
+	// slb.HealthCheckHttpCodeType, but its ValidateFunc (validateAllowedSplitStringValue)
 	// asserts a plain string.
 	if r, ok := p.ResourcesMap["alicloud_slb_rule"]; ok {
 		if s, ok := r.Schema["health_check_http_code"]; ok {
-			if v, ok := s.Default.(alicloud.HealthCheckHttpCodeType); ok {
+			if v, ok := s.Default.(slb.HealthCheckHttpCodeType); ok {
 				s.Default = string(v)
 			}
 		}
@@ -373,9 +377,9 @@ func fixupSchemaDefaults(p *tfSchema.Provider) {
 
 // Provider returns additional overlaid schema and metadata associated with the alicloud package.
 func Provider() tfbridge.ProviderInfo {
-	tfProvider := alicloud.Provider()
+	tfProvider := sdkv2.Provider()
 	fixupSchemaDefaults(tfProvider)
-	p := shimv2.NewProvider(tfProvider)
+	p := pftfbridge.MuxShimWithPF(context.Background(), shimv2.NewProvider(tfProvider), framework.NewProvider(tfProvider))
 
 	prov := tfbridge.ProviderInfo{
 		P:            p,
@@ -532,7 +536,8 @@ func Provider() tfbridge.ProviderInfo {
 				Tok:                resource(casMod, "Certificate"),
 				DeprecationMessage: "This resource has been deprecated in favour of ServiceCertificate",
 			},
-			"alicloud_ssl_certificates_service_certificate": {Tok: resource(casMod, "ServiceCertificate")},
+			"alicloud_ssl_certificates_service_pca_certificate": {Tok: resource("sslcertificatesservice", "PcaCertificate")},
+			"alicloud_ssl_certificates_service_certificate":     {Tok: resource(casMod, "ServiceCertificate")},
 
 			// Cassandra
 			"alicloud_cassandra_cluster":     {Tok: resource(cassandraMod, "Cluster")},
@@ -2472,10 +2477,12 @@ func Provider() tfbridge.ProviderInfo {
 			},
 
 			// RocketMq
-			"alicloud_ons_groups":    {Tok: dataSource(rocketMqMod, "getGroups")},
-			"alicloud_ons_instances": {Tok: dataSource(rocketMqMod, "getInstances")},
-			"alicloud_ons_topics":    {Tok: dataSource(rocketMqMod, "getTopics")},
-			"alicloud_ons_service":   {Tok: dataSource(rocketMqMod, "getService")},
+			"alicloud_rocketmq_instances": {Tok: dataSource(rocketMqMod, "getRocketMQInstances")},
+			"alicloud_rocketmq_topics":    {Tok: dataSource(rocketMqMod, "getRocketMQTopics")},
+			"alicloud_ons_groups":         {Tok: dataSource(rocketMqMod, "getGroups")},
+			"alicloud_ons_instances":      {Tok: dataSource(rocketMqMod, "getInstances")},
+			"alicloud_ons_topics":         {Tok: dataSource(rocketMqMod, "getTopics")},
+			"alicloud_ons_service":        {Tok: dataSource(rocketMqMod, "getService")},
 
 			// Ros
 			"alicloud_ros_change_sets":        {Tok: dataSource(rosMod, "getChangeSets")},
@@ -2710,9 +2717,22 @@ func Provider() tfbridge.ProviderInfo {
 	}
 	prov.MustComputeTokens(strategy)
 
+	// C# properties cannot have the same name as their enclosing class.
+	prov.Resources["alicloud_agentloop_agent_space"].Fields = map[string]*tfbridge.SchemaInfo{
+		"agent_space": {CSharpName: "AgentSpaceName"},
+	}
+	prov.Resources["alicloud_agentloop_pipeline"].Fields = map[string]*tfbridge.SchemaInfo{
+		"pipeline": {CSharpName: "PipelineDefinition"},
+	}
+	prov.Resources["alicloud_agentloop_context_store_api_key"].Fields = map[string]*tfbridge.SchemaInfo{
+		"api_key": {CSharpName: "ApiKeyValue"},
+	}
+
 	prov.SetAutonaming(255, "-")
 
+	// Keep the existing unversioned alias history; the mux entry points require Version.
 	prov.MustApplyAutoAliases()
+	prov.Version = version.Version
 
 	return prov
 }

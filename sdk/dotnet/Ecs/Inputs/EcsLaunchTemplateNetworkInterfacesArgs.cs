@@ -25,13 +25,25 @@ namespace Pulumi.AliCloud.Ecs.Inputs
         public Input<string>? Description { get; set; }
 
         /// <summary>
+        /// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `SecurityGroupId` and `VswitchId` for the ENI and do not set top-level `SecurityGroupId`, `SecurityGroupIds`, or `VswitchId`.
+        /// </summary>
+        [Input("instanceType")]
+        public Input<string>? InstanceType { get; set; }
+
+        /// <summary>
         /// The ENI name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The primary private IP address of the ENI.
+        /// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        /// </summary>
+        [Input("networkInterfaceTrafficMode")]
+        public Input<string>? NetworkInterfaceTrafficMode { get; set; }
+
+        /// <summary>
+        /// The primary private IP address of the ENI. When `InstanceType` is `Primary`, this value conflicts with top-level `PrivateIpAddress`.
         /// </summary>
         [Input("primaryIp")]
         public Input<string>? PrimaryIp { get; set; }

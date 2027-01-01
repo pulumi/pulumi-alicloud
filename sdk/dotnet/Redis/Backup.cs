@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Redis
     public partial class Backup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Backup ID.
+        /// (Int) Backup ID.
         /// </summary>
         [Output("backupId")]
         public Output<int> BackupId { get; private set; } = null!;
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Redis
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Backup status.
+        /// (String) Backup status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.Redis
     public sealed class BackupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backup ID.
+        /// (Int) Backup ID.
         /// </summary>
         [Input("backupId")]
         public Input<int>? BackupId { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Redis
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Backup status.
+        /// (String) Backup status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -16,14 +16,14 @@ public final class RouteMatchQueryParamArgs extends com.pulumi.resources.Resourc
     public static final RouteMatchQueryParamArgs Empty = new RouteMatchQueryParamArgs();
 
     /**
-     * The name of the second-level domain name.
+     * (String) The name of the second-level domain name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -31,14 +31,14 @@ public final class RouteMatchQueryParamArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * @return The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     public Optional<Output<String>> type() {
@@ -87,7 +87,7 @@ public final class RouteMatchQueryParamArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class RouteMatchQueryParamArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class RouteMatchQueryParamArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * @param type The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class RouteMatchQueryParamArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * @param type The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          * 
          * @return builder
          * 

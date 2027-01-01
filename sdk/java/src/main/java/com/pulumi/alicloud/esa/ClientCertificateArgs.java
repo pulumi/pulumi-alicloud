@@ -36,7 +36,9 @@ public final class ClientCertificateArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The private key algorithm type.
+     * The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -45,7 +47,9 @@ public final class ClientCertificateArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> pkeyType;
 
     /**
-     * @return The private key algorithm type.
+     * @return The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -157,7 +161,9 @@ public final class ClientCertificateArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param pkeyType The private key algorithm type.
+         * @param pkeyType The private key algorithm type. Required when `csr` is not provided. Supported values:
+         * - `RSA`: RSA algorithm.
+         * - `ECC`: ECC algorithm.
          * 
          * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
@@ -170,7 +176,9 @@ public final class ClientCertificateArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param pkeyType The private key algorithm type.
+         * @param pkeyType The private key algorithm type. Required when `csr` is not provided. Supported values:
+         * - `RSA`: RSA algorithm.
+         * - `ECC`: ECC algorithm.
          * 
          * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 

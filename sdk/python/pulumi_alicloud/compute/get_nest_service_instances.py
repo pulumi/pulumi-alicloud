@@ -84,7 +84,7 @@ class GetNestServiceInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Service Instance names.
+        (List) A list of Service Instance names.
         """
         return pulumi.get(self, "names")
 
@@ -97,7 +97,7 @@ class GetNestServiceInstancesResult:
     @pulumi.getter(name="serviceInstances")
     def service_instances(self) -> Sequence['outputs.GetNestServiceInstancesServiceInstanceResult']:
         """
-        A list of Service Instances. Each element contains the following attributes:
+        A list of Service Instances.
         """
         return pulumi.get(self, "service_instances")
 
@@ -105,7 +105,7 @@ class GetNestServiceInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Service Instance.
+        (String) The status of the service.
         """
         return pulumi.get(self, "status")
 
@@ -113,7 +113,7 @@ class GetNestServiceInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the Service Instance.
+        (Map) The tag of the Service Instance.
         """
         return pulumi.get(self, "tags")
 
@@ -145,7 +145,7 @@ def get_nest_service_instances(filters: Optional[Sequence[Union['GetNestServiceI
     """
     This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.205.0+.
+    > **NOTE:** Available since v1.205.0.
 
     ## Example Usage
 
@@ -162,7 +162,7 @@ def get_nest_service_instances(filters: Optional[Sequence[Union['GetNestServiceI
     ```
 
 
-    :param Sequence[Union['GetNestServiceInstancesFilterArgs', 'GetNestServiceInstancesFilterArgsDict', 'outputs.GetNestServiceInstancesFilterResult']] filters: The conditions that are used to filter. See the following `Block filter`.
+    :param Sequence[Union['GetNestServiceInstancesFilterArgs', 'GetNestServiceInstancesFilterArgsDict', 'outputs.GetNestServiceInstancesFilterResult']] filters: The conditions that are used to filter. See `filter` below.
     :param Sequence[_builtins.str] ids: A list of Service Instance IDs.
     :param _builtins.str name_regex: A regex string to filter results by Service Instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -199,7 +199,7 @@ def get_nest_service_instances_output(filters: pulumi.Input[Optional[Sequence[pu
     """
     This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.205.0+.
+    > **NOTE:** Available since v1.205.0.
 
     ## Example Usage
 
@@ -216,7 +216,7 @@ def get_nest_service_instances_output(filters: pulumi.Input[Optional[Sequence[pu
     ```
 
 
-    :param Sequence[Union['GetNestServiceInstancesFilterArgs', 'GetNestServiceInstancesFilterArgsDict', 'outputs.GetNestServiceInstancesFilterResult']] filters: The conditions that are used to filter. See the following `Block filter`.
+    :param Sequence[Union['GetNestServiceInstancesFilterArgs', 'GetNestServiceInstancesFilterArgsDict', 'outputs.GetNestServiceInstancesFilterResult']] filters: The conditions that are used to filter. See `filter` below.
     :param Sequence[_builtins.str] ids: A list of Service Instance IDs.
     :param _builtins.str name_regex: A regex string to filter results by Service Instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

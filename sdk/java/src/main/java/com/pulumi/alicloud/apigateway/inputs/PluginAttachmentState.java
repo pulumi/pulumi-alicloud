@@ -16,14 +16,14 @@ public final class PluginAttachmentState extends com.pulumi.resources.ResourceAr
     public static final PluginAttachmentState Empty = new PluginAttachmentState();
 
     /**
-     * The apiId that plugin attaches to.
+     * The `apiId` that plugin attaches to.
      * 
      */
     @Import(name="apiId")
     private @Nullable Output<String> apiId;
 
     /**
-     * @return The apiId that plugin attaches to.
+     * @return The `apiId` that plugin attaches to.
      * 
      */
     public Optional<Output<String>> apiId() {
@@ -61,14 +61,14 @@ public final class PluginAttachmentState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Stage that the plugin attaches to.
+     * Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     @Import(name="stageName")
     private @Nullable Output<String> stageName;
 
     /**
-     * @return Stage that the plugin attaches to.
+     * @return Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     public Optional<Output<String>> stageName() {
@@ -103,7 +103,7 @@ public final class PluginAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param apiId The apiId that plugin attaches to.
+         * @param apiId The `apiId` that plugin attaches to.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class PluginAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param apiId The apiId that plugin attaches to.
+         * @param apiId The `apiId` that plugin attaches to.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class PluginAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param stageName Stage that the plugin attaches to.
+         * @param stageName Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class PluginAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param stageName Stage that the plugin attaches to.
+         * @param stageName Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
          * 
          * @return builder
          * 

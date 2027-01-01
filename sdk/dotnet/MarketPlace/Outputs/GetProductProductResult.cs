@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.MarketPlace.Outputs
     public sealed class GetProductProductResult
     {
         /// <summary>
-        /// The code of the product.
+        /// (String) The code of the product.
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// The description of the product.
+        /// (String) The description of the product.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The name of the product.
+        /// (String) The name of the product.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// A list of one element containing sku attributes of an object. Each element contains the following attributes:
+        /// A list of one element containing sku attributes of an object.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductProductSkusResult> Skuses;
 

@@ -142,14 +142,14 @@ public class Callback extends com.pulumi.resources.CustomResource {
         return this.callbackUrl;
     }
     /**
-     * The creation time of the Callback.
+     * (String) The creation time of the Callback.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the Callback.
+     * @return (String) The creation time of the Callback.
      * 
      */
     public Output<String> createTime() {

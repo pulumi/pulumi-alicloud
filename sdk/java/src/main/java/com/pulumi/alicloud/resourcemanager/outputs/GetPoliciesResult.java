@@ -20,24 +20,24 @@ public final class GetPoliciesResult {
      */
     private String id;
     /**
-     * @return A list of policy IDs.
+     * @return (List) A list of policy IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of policy names.
+     * @return (List) A list of policy names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of policies. Each element contains the following attributes:
+     * @return A list of policies.
      * 
      */
     private List<GetPoliciesPolicy> policies;
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     private @Nullable String policyType;
@@ -51,7 +51,7 @@ public final class GetPoliciesResult {
         return this.id;
     }
     /**
-     * @return A list of policy IDs.
+     * @return (List) A list of policy IDs.
      * 
      */
     public List<String> ids() {
@@ -61,7 +61,7 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of policy names.
+     * @return (List) A list of policy names.
      * 
      */
     public List<String> names() {
@@ -71,14 +71,14 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of policies. Each element contains the following attributes:
+     * @return A list of policies.
      * 
      */
     public List<GetPoliciesPolicy> policies() {
         return this.policies;
     }
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     public Optional<String> policyType() {

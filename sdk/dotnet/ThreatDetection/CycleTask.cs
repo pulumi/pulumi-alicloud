@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<int> FirstDateStr { get; private set; } = null!;
 
         /// <summary>
-        /// Interval period.
+        /// The interval between consecutive scan cycles. The unit is determined by `PeriodUnit` (`Day` or `Hour`).
         /// </summary>
         [Output("intervalPeriod")]
         public Output<int> IntervalPeriod { get; private set; } = null!;
@@ -130,18 +130,15 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The task name.
-        /// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        /// - **IMAGE_SCAN**: Image scan.
-        /// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
         /// </summary>
         [Output("taskName")]
         public Output<string> TaskName { get; private set; } = null!;
 
         /// <summary>
-        /// The task type.
-        /// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        /// - **IMAGE_SCAN**: Image scan.
-        /// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        /// The task type. Supported values:
+        /// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+        /// - `IMAGE_SCAN`: Image scan.
+        /// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         /// </summary>
         [Output("taskType")]
         public Output<string> TaskType { get; private set; } = null!;
@@ -205,7 +202,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<int> FirstDateStr { get; set; } = null!;
 
         /// <summary>
-        /// Interval period.
+        /// The interval between consecutive scan cycles. The unit is determined by `PeriodUnit` (`Day` or `Hour`).
         /// </summary>
         [Input("intervalPeriod", required: true)]
         public Input<int> IntervalPeriod { get; set; } = null!;
@@ -242,18 +239,15 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The task name.
-        /// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        /// - **IMAGE_SCAN**: Image scan.
-        /// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
         /// </summary>
         [Input("taskName", required: true)]
         public Input<string> TaskName { get; set; } = null!;
 
         /// <summary>
-        /// The task type.
-        /// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        /// - **IMAGE_SCAN**: Image scan.
-        /// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        /// The task type. Supported values:
+        /// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+        /// - `IMAGE_SCAN`: Image scan.
+        /// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         /// </summary>
         [Input("taskType", required: true)]
         public Input<string> TaskType { get; set; } = null!;
@@ -279,7 +273,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<int>? FirstDateStr { get; set; }
 
         /// <summary>
-        /// Interval period.
+        /// The interval between consecutive scan cycles. The unit is determined by `PeriodUnit` (`Day` or `Hour`).
         /// </summary>
         [Input("intervalPeriod")]
         public Input<int>? IntervalPeriod { get; set; }
@@ -316,18 +310,15 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The task name.
-        /// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        /// - **IMAGE_SCAN**: Image scan.
-        /// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
         /// </summary>
         [Input("taskName")]
         public Input<string>? TaskName { get; set; }
 
         /// <summary>
-        /// The task type.
-        /// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        /// - **IMAGE_SCAN**: Image scan.
-        /// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        /// The task type. Supported values:
+        /// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+        /// - `IMAGE_SCAN`: Image scan.
+        /// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         /// </summary>
         [Input("taskType")]
         public Input<string>? TaskType { get; set; }

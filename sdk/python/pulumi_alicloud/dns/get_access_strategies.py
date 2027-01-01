@@ -80,6 +80,9 @@ class GetAccessStrategiesResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The Id of the associated instance.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
@@ -95,6 +98,9 @@ class GetAccessStrategiesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Access Strategy names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -105,11 +111,17 @@ class GetAccessStrategiesResult:
     @_builtins.property
     @pulumi.getter
     def strategies(self) -> Sequence['outputs.GetAccessStrategiesStrategyResult']:
+        """
+        A list of Alidns Access Strategies.
+        """
         return pulumi.get(self, "strategies")
 
     @_builtins.property
     @pulumi.getter(name="strategyMode")
     def strategy_mode(self) -> _builtins.str:
+        """
+        (String) The type of the access policy.
+        """
         return pulumi.get(self, "strategy_mode")
 
 
@@ -142,7 +154,7 @@ def get_access_strategies(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.152.0+.
+    > **NOTE:** Available since v1.152.0+.
 
     ## Example Usage
 
@@ -206,7 +218,7 @@ def get_access_strategies_output(enable_details: pulumi.Input[Optional[_builtins
     """
     This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.152.0+.
+    > **NOTE:** Available since v1.152.0+.
 
     ## Example Usage
 

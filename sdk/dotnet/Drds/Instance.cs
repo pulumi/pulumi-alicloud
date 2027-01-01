@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Drds
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.196.0) The connection string of the DRDS instance.
+        /// (String, Available since v1.196.0) The connection string of the DRDS instance.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -94,7 +94,10 @@ namespace Pulumi.AliCloud.Drds
         public Output<string?> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        /// The parameter of the instance series.
+        /// 
+        /// &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        /// 
         /// - `drds.sn2.4c16g` Starter Edition.
         /// - `drds.sn2.8c32g` Standard Edition.
         /// - `drds.sn2.16c64g` Enterprise Edition.
@@ -109,7 +112,7 @@ namespace Pulumi.AliCloud.Drds
         public Output<int> MysqlVersion { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the DRDS instance.
+        /// (String, Available since v1.196.0) The connection port of the DRDS instance.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -205,7 +208,10 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        /// The parameter of the instance series.
+        /// 
+        /// &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        /// 
         /// - `drds.sn2.4c16g` Starter Edition.
         /// - `drds.sn2.8c32g` Standard Edition.
         /// - `drds.sn2.16c64g` Enterprise Edition.
@@ -260,7 +266,7 @@ namespace Pulumi.AliCloud.Drds
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.196.0) The connection string of the DRDS instance.
+        /// (String, Available since v1.196.0) The connection string of the DRDS instance.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -278,7 +284,10 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        /// The parameter of the instance series.
+        /// 
+        /// &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        /// 
         /// - `drds.sn2.4c16g` Starter Edition.
         /// - `drds.sn2.8c32g` Standard Edition.
         /// - `drds.sn2.16c64g` Enterprise Edition.
@@ -293,7 +302,7 @@ namespace Pulumi.AliCloud.Drds
         public Input<int>? MysqlVersion { get; set; }
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the DRDS instance.
+        /// (String, Available since v1.196.0) The connection port of the DRDS instance.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }

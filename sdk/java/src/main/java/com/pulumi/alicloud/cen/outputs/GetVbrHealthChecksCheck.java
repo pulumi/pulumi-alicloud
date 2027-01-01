@@ -17,27 +17,27 @@ public final class GetVbrHealthChecksCheck {
      */
     private String cenId;
     /**
-     * @return The time interval at which probe packets are sent during the health check.
+     * @return (Int) The time interval at which probe packets are sent during the health check.
      * 
      */
     private Integer healthCheckInterval;
     /**
-     * @return The source IP address of the health check.
+     * @return (String) The source IP address of the health check.
      * 
      */
     private String healthCheckSourceIp;
     /**
-     * @return The destination IP address of the health check.
+     * @return (String) The destination IP address of the health check.
      * 
      */
     private String healthCheckTargetIp;
     /**
-     * @return The number of probe packets that are sent during the health check.
+     * @return (Int) The number of probe packets that are sent during the health check.
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return The ID of the CEN VBR Heath Check.
+     * @return (String) The ID of the CEN VBR Heath Check.
      * 
      */
     private String id;
@@ -61,35 +61,35 @@ public final class GetVbrHealthChecksCheck {
         return this.cenId;
     }
     /**
-     * @return The time interval at which probe packets are sent during the health check.
+     * @return (Int) The time interval at which probe packets are sent during the health check.
      * 
      */
     public Integer healthCheckInterval() {
         return this.healthCheckInterval;
     }
     /**
-     * @return The source IP address of the health check.
+     * @return (String) The source IP address of the health check.
      * 
      */
     public String healthCheckSourceIp() {
         return this.healthCheckSourceIp;
     }
     /**
-     * @return The destination IP address of the health check.
+     * @return (String) The destination IP address of the health check.
      * 
      */
     public String healthCheckTargetIp() {
         return this.healthCheckTargetIp;
     }
     /**
-     * @return The number of probe packets that are sent during the health check.
+     * @return (Int) The number of probe packets that are sent during the health check.
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return The ID of the CEN VBR Heath Check.
+     * @return (String) The ID of the CEN VBR Heath Check.
      * 
      */
     public String id() {

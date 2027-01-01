@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetUsersUserResult
     {
         /// <summary>
-        /// Creation date of the user.
+        /// (String) Creation date of the user.
         /// </summary>
         public readonly string CreateDate;
         /// <summary>
-        /// The original id is user's name, but it is user id in 1.37.0+.
+        /// (String) The original id is user's name, but it is user id in 1.37.0+.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Name of the user.
+        /// (String) Name of the user.
         /// </summary>
         public readonly string Name;
 

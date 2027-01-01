@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetRoutesRouteBackendResult
     {
         /// <summary>
-        /// The backend service scenario.
+        /// (String) The backend service scenario.
         /// </summary>
         public readonly string Scene;
         /// <summary>

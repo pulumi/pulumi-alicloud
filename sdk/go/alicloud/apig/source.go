@@ -30,6 +30,8 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/apig"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cs"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
@@ -43,8 +45,6 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			// The ID of an existing ACK cluster used as the gateway service source
-//			clusterId := cfg.Require("clusterId")
 //			_default, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
 //				VpcName:   pulumi.String(name),
 //				CidrBlock: pulumi.String("10.0.0.0/8"),
@@ -57,6 +57,28 @@ import (
 //				VpcId:       _default.ID(),
 //				ZoneId:      pulumi.String("cn-hangzhou-i"),
 //				CidrBlock:   pulumi.String("10.0.0.0/24"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				SecurityGroupName: pulumi.String(name),
+//				VpcId:             _default.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultManagedKubernetes, err := cs.NewManagedKubernetes(ctx, "default", &cs.ManagedKubernetesArgs{
+//				Name:        pulumi.String(name),
+//				ClusterSpec: pulumi.String("ack.pro.small"),
+//				VswitchIds: pulumi.StringArray{
+//					defaultSwitch.ID(),
+//				},
+//				PodCidr:            pulumi.String("172.16.0.0/16"),
+//				ServiceCidr:        pulumi.String("172.23.0.0/16"),
+//				SlbInternetEnabled: pulumi.Bool(true),
+//				NewNatGateway:      pulumi.Bool(true),
+//				DeletionProtection: pulumi.Bool(false),
 //			})
 //			if err != nil {
 //				return err
@@ -92,7 +114,16 @@ import (
 //				Type:      pulumi.String("K8S"),
 //				GatewayId: defaultGateway.ID(),
 //				K8sSourceInfo: &apig.SourceK8sSourceInfoArgs{
-//					ClusterId: pulumi.String(clusterId),
+//					ClusterId: defaultManagedKubernetes.ID(),
+//					AuthorizeSecurityGroupRules: apig.SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray{
+//						&apig.SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs{
+//							SecurityGroupId: defaultSecurityGroup.ID(),
+//							PortRanges: pulumi.StringArray{
+//								pulumi.String("8080/8082"),
+//							},
+//							Description: pulumi.String("Allow gateway access"),
+//						},
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -110,17 +141,19 @@ import (
 //
 // APIG Source can be imported using the id, e.g.
 //
+// GetSource does not return `authorizeSecurityGroupRules`. If you add non-empty rules after import, the next plan proposes to destroy and replace the Source because the rules are `ForceNew`. Review the plan and arrange a replacement window before applying it.
+//
 // ```sh
 // $ pulumi import alicloud:apig/source:Source example <source_id>
 // ```
 type Source struct {
 	pulumi.CustomResourceState
 
-	// The reason for the association status.
+	// (String) The reason for the association status.
 	AssociationReason pulumi.StringOutput `pulumi:"associationReason"`
-	// The association status of the source.
+	// (String) The association status of the source.
 	AssociationStatus pulumi.StringOutput `pulumi:"associationStatus"`
-	// The creation timestamp of the source.
+	// (Int) The creation timestamp of the source.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The ID of the gateway instance.
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
@@ -130,11 +163,11 @@ type Source struct {
 	NacosSourceInfo SourceNacosSourceInfoPtrOutput `pulumi:"nacosSourceInfo"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The name of the source.
+	// (String) The name of the source.
 	SourceName pulumi.StringOutput `pulumi:"sourceName"`
 	// The type of the source. Valid values: `K8S` (Container Service for Kubernetes), `MSE_NACOS` (MSE Nacos).
 	Type pulumi.StringOutput `pulumi:"type"`
-	// The update timestamp of the source.
+	// (Int) The update timestamp of the source.
 	UpdateTime pulumi.IntOutput `pulumi:"updateTime"`
 }
 
@@ -174,11 +207,11 @@ func GetSource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Source resources.
 type sourceState struct {
-	// The reason for the association status.
+	// (String) The reason for the association status.
 	AssociationReason *string `pulumi:"associationReason"`
-	// The association status of the source.
+	// (String) The association status of the source.
 	AssociationStatus *string `pulumi:"associationStatus"`
-	// The creation timestamp of the source.
+	// (Int) The creation timestamp of the source.
 	CreateTime *int `pulumi:"createTime"`
 	// The ID of the gateway instance.
 	GatewayId *string `pulumi:"gatewayId"`
@@ -188,20 +221,20 @@ type sourceState struct {
 	NacosSourceInfo *SourceNacosSourceInfo `pulumi:"nacosSourceInfo"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The name of the source.
+	// (String) The name of the source.
 	SourceName *string `pulumi:"sourceName"`
 	// The type of the source. Valid values: `K8S` (Container Service for Kubernetes), `MSE_NACOS` (MSE Nacos).
 	Type *string `pulumi:"type"`
-	// The update timestamp of the source.
+	// (Int) The update timestamp of the source.
 	UpdateTime *int `pulumi:"updateTime"`
 }
 
 type SourceState struct {
-	// The reason for the association status.
+	// (String) The reason for the association status.
 	AssociationReason pulumi.StringPtrInput
-	// The association status of the source.
+	// (String) The association status of the source.
 	AssociationStatus pulumi.StringPtrInput
-	// The creation timestamp of the source.
+	// (Int) The creation timestamp of the source.
 	CreateTime pulumi.IntPtrInput
 	// The ID of the gateway instance.
 	GatewayId pulumi.StringPtrInput
@@ -211,11 +244,11 @@ type SourceState struct {
 	NacosSourceInfo SourceNacosSourceInfoPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The name of the source.
+	// (String) The name of the source.
 	SourceName pulumi.StringPtrInput
 	// The type of the source. Valid values: `K8S` (Container Service for Kubernetes), `MSE_NACOS` (MSE Nacos).
 	Type pulumi.StringPtrInput
-	// The update timestamp of the source.
+	// (Int) The update timestamp of the source.
 	UpdateTime pulumi.IntPtrInput
 }
 
@@ -343,17 +376,17 @@ func (o SourceOutput) ToSourceOutputWithContext(ctx context.Context) SourceOutpu
 	return o
 }
 
-// The reason for the association status.
+// (String) The reason for the association status.
 func (o SourceOutput) AssociationReason() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.AssociationReason }).(pulumi.StringOutput)
 }
 
-// The association status of the source.
+// (String) The association status of the source.
 func (o SourceOutput) AssociationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.AssociationStatus }).(pulumi.StringOutput)
 }
 
-// The creation timestamp of the source.
+// (Int) The creation timestamp of the source.
 func (o SourceOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Source) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -378,7 +411,7 @@ func (o SourceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the source.
+// (String) The name of the source.
 func (o SourceOutput) SourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.SourceName }).(pulumi.StringOutput)
 }
@@ -388,7 +421,7 @@ func (o SourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// The update timestamp of the source.
+// (Int) The update timestamp of the source.
 func (o SourceOutput) UpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Source) pulumi.IntOutput { return v.UpdateTime }).(pulumi.IntOutput)
 }

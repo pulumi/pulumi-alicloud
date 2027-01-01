@@ -19,19 +19,17 @@ public final class StoreIndexFieldSearchJsonKey {
      */
     private @Nullable String alias;
     /**
-     * @return Whether to enable statistics. default to true.
-     * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
+     * @return Whether to enable statistics. default to `true`.
      * 
      */
     private @Nullable Boolean docValue;
     /**
-     * @return When using the jsonKeys field, this field is required.
+     * @return When using the `jsonKeys` field, this field is required.
      * 
      */
     private String name;
     /**
-     * @return The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * @return The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     private @Nullable String type;
@@ -45,23 +43,21 @@ public final class StoreIndexFieldSearchJsonKey {
         return Optional.ofNullable(this.alias);
     }
     /**
-     * @return Whether to enable statistics. default to true.
-     * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
+     * @return Whether to enable statistics. default to `true`.
      * 
      */
     public Optional<Boolean> docValue() {
         return Optional.ofNullable(this.docValue);
     }
     /**
-     * @return When using the jsonKeys field, this field is required.
+     * @return When using the `jsonKeys` field, this field is required.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * @return The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     public Optional<String> type() {

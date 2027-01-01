@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDefenseRulesResult {
     /**
-     * @return The protection rule type.
+     * @return (String) The protection rule type.
      * 
      */
     private @Nullable String defenseType;
@@ -27,7 +27,7 @@ public final class GetDefenseRulesResult {
      */
     private String id;
     /**
-     * @return A list of Defense Rule IDs.
+     * @return (List) A list of Defense Rule IDs.
      * 
      */
     private List<String> ids;
@@ -35,19 +35,19 @@ public final class GetDefenseRulesResult {
     private @Nullable String outputFile;
     private @Nullable String query;
     /**
-     * @return The type of the rule.
+     * @return (String) The type of the rule.
      * 
      */
     private @Nullable String ruleType;
     /**
-     * @return A list of Defense Rule Entries. Each element contains the following attributes:
+     * @return A list of Defense Rule Entries.
      * 
      */
     private List<GetDefenseRulesRule> rules;
 
     private GetDefenseRulesResult() {}
     /**
-     * @return The protection rule type.
+     * @return (String) The protection rule type.
      * 
      */
     public Optional<String> defenseType() {
@@ -64,7 +64,7 @@ public final class GetDefenseRulesResult {
         return this.id;
     }
     /**
-     * @return A list of Defense Rule IDs.
+     * @return (List) A list of Defense Rule IDs.
      * 
      */
     public List<String> ids() {
@@ -80,14 +80,14 @@ public final class GetDefenseRulesResult {
         return Optional.ofNullable(this.query);
     }
     /**
-     * @return The type of the rule.
+     * @return (String) The type of the rule.
      * 
      */
     public Optional<String> ruleType() {
         return Optional.ofNullable(this.ruleType);
     }
     /**
-     * @return A list of Defense Rule Entries. Each element contains the following attributes:
+     * @return A list of Defense Rule Entries.
      * 
      */
     public List<GetDefenseRulesRule> rules() {

@@ -12,98 +12,98 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PrefixListPrefixListAssociation {
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
      * 
      */
     private @Nullable String ownerId;
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The instance ID of the prefix list.
      * 
      */
     private @Nullable String prefixListId;
     /**
-     * @return Reason when the association fails.
+     * @return (String) Reason when the association fails.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return The region ID of the prefix list to be queried.
+     * @return (String) The region ID of the prefix list to be queried.
      * 
      */
     private @Nullable String regionId;
     /**
-     * @return The ID of the associated resource.
+     * @return (String) The ID of the associated resource.
      * 
      */
     private @Nullable String resourceId;
     /**
-     * @return The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+     * @return (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
      * 
      */
     private @Nullable String resourceType;
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
      * 
      */
     private @Nullable String resourceUid;
     /**
-     * @return Resource attribute fields that represent the status of the resource.
+     * @return (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     private @Nullable String status;
 
     private PrefixListPrefixListAssociation() {}
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
      * 
      */
     public Optional<String> ownerId() {
         return Optional.ofNullable(this.ownerId);
     }
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The instance ID of the prefix list.
      * 
      */
     public Optional<String> prefixListId() {
         return Optional.ofNullable(this.prefixListId);
     }
     /**
-     * @return Reason when the association fails.
+     * @return (String) Reason when the association fails.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return The region ID of the prefix list to be queried.
+     * @return (String) The region ID of the prefix list to be queried.
      * 
      */
     public Optional<String> regionId() {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return The ID of the associated resource.
+     * @return (String) The ID of the associated resource.
      * 
      */
     public Optional<String> resourceId() {
         return Optional.ofNullable(this.resourceId);
     }
     /**
-     * @return The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+     * @return (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
      * 
      */
     public Optional<String> resourceType() {
         return Optional.ofNullable(this.resourceType);
     }
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
      * 
      */
     public Optional<String> resourceUid() {
         return Optional.ofNullable(this.resourceUid);
     }
     /**
-     * @return Resource attribute fields that represent the status of the resource.
+     * @return (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     public Optional<String> status() {

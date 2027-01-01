@@ -16,22 +16,22 @@ public final class GetShardingNetworkPrivateAddressesAddress {
      */
     private String dbInstanceId;
     /**
-     * @return The remaining duration of the classic network address. Unit: `seconds`.
+     * @return (String) The remaining duration of the classic network address. Unit: `seconds`.
      * 
      */
     private String expiredTime;
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     private String ipAddress;
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     private String networkAddress;
     /**
-     * @return The type of the network.
+     * @return (String) The type of the network.
      * 
      */
     private String networkType;
@@ -41,27 +41,27 @@ public final class GetShardingNetworkPrivateAddressesAddress {
      */
     private String nodeId;
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     private String nodeType;
     /**
-     * @return The port number.
+     * @return (String) The port number.
      * 
      */
     private String port;
     /**
-     * @return The role of the node.
+     * @return The role of the node. Valid values: `Primary` or `Secondary`.
      * 
      */
     private String role;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The vSwitch ID of the VPC.
+     * @return (String) The vSwitch ID of the VPC.
      * 
      */
     private String vswitchId;
@@ -75,28 +75,28 @@ public final class GetShardingNetworkPrivateAddressesAddress {
         return this.dbInstanceId;
     }
     /**
-     * @return The remaining duration of the classic network address. Unit: `seconds`.
+     * @return (String) The remaining duration of the classic network address. Unit: `seconds`.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public String networkAddress() {
         return this.networkAddress;
     }
     /**
-     * @return The type of the network.
+     * @return (String) The type of the network.
      * 
      */
     public String networkType() {
@@ -110,35 +110,35 @@ public final class GetShardingNetworkPrivateAddressesAddress {
         return this.nodeId;
     }
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public String nodeType() {
         return this.nodeType;
     }
     /**
-     * @return The port number.
+     * @return (String) The port number.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return The role of the node.
+     * @return The role of the node. Valid values: `Primary` or `Secondary`.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vSwitch ID of the VPC.
+     * @return (String) The vSwitch ID of the VPC.
      * 
      */
     public String vswitchId() {

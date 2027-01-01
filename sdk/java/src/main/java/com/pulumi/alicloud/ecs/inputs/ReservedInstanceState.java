@@ -20,14 +20,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     public static final ReservedInstanceState Empty = new ReservedInstanceState();
 
     /**
-     * Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+     * (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
      * 
      */
     @Import(name="allocationStatus")
     private @Nullable Output<String> allocationStatus;
 
     /**
-     * @return Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+     * @return (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
      * 
      */
     public Optional<Output<String>> allocationStatus() {
@@ -35,14 +35,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * @return The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      * 
      */
     public Optional<Output<Integer>> autoRenewPeriod() {
@@ -50,14 +50,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The time when the reserved instance was created.
+     * (String) The time when the reserved instance was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the reserved instance was created.
+     * @return (String) The time when the reserved instance was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -80,14 +80,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The time when the reserved instance expires.
+     * (String) The time when the reserved instance expires.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return The time when the reserved instance expires.
+     * @return (String) The time when the reserved instance expires.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -182,7 +182,9 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * The validity period of the reserved instance. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      * 
@@ -191,7 +193,9 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * @return The validity period of the reserved instance. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      * 
@@ -201,14 +205,18 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * @return The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -216,14 +224,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      * 
      */
     @Import(name="platform")
     private @Nullable Output<String> platform;
 
     /**
-     * @return The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * @return The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      * 
      */
     public Optional<Output<String>> platform() {
@@ -276,14 +284,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      * 
      */
     @Import(name="scope")
     private @Nullable Output<String> scope;
 
     /**
-     * @return Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * @return Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      * 
      */
     public Optional<Output<String>> scope() {
@@ -291,14 +299,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The time when the reserved instance took effect.
+     * (String) The time when the reserved instance took effect.
      * 
      */
     @Import(name="startTime")
     private @Nullable Output<String> startTime;
 
     /**
-     * @return The time when the reserved instance took effect.
+     * @return (String) The time when the reserved instance took effect.
      * 
      */
     public Optional<Output<String>> startTime() {
@@ -306,14 +314,14 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the reserved instance.
+     * (String) The status of the reserved instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the reserved instance.
+     * @return (String) The status of the reserved instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -395,7 +403,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param allocationStatus Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+         * @param allocationStatus (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
          * 
          * @return builder
          * 
@@ -406,7 +414,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param allocationStatus Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+         * @param allocationStatus (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
          * 
          * @return builder
          * 
@@ -416,7 +424,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param autoRenewPeriod The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+         * @param autoRenewPeriod The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
          * 
          * @return builder
          * 
@@ -427,7 +435,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param autoRenewPeriod The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+         * @param autoRenewPeriod The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
          * 
          * @return builder
          * 
@@ -437,7 +445,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the reserved instance was created.
+         * @param createTime (String) The time when the reserved instance was created.
          * 
          * @return builder
          * 
@@ -448,7 +456,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the reserved instance was created.
+         * @param createTime (String) The time when the reserved instance was created.
          * 
          * @return builder
          * 
@@ -479,7 +487,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param expiredTime The time when the reserved instance expires.
+         * @param expiredTime (String) The time when the reserved instance expires.
          * 
          * @return builder
          * 
@@ -490,7 +498,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param expiredTime The time when the reserved instance expires.
+         * @param expiredTime (String) The time when the reserved instance expires.
          * 
          * @return builder
          * 
@@ -627,7 +635,9 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param period The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+         * @param period The validity period of the reserved instance. Default value: `1`.
+         * 
+         * &gt; **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
          * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
          * - When `periodUnit` is `Month`, Valid values: `1`.
          * 
@@ -640,7 +650,9 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param period The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+         * @param period The validity period of the reserved instance. Default value: `1`.
+         * 
+         * &gt; **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
          * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
          * - When `periodUnit` is `Month`, Valid values: `1`.
          * 
@@ -652,7 +664,9 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param periodUnit The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+         * @param periodUnit The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+         * 
+         * &gt; **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
          * 
          * @return builder
          * 
@@ -663,7 +677,9 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param periodUnit The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+         * @param periodUnit The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+         * 
+         * &gt; **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
          * 
          * @return builder
          * 
@@ -673,7 +689,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param platform The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+         * @param platform The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
          * 
          * @return builder
          * 
@@ -684,7 +700,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param platform The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+         * @param platform The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
          * 
          * @return builder
          * 
@@ -757,7 +773,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param scope Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+         * @param scope Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
          * 
          * @return builder
          * 
@@ -768,7 +784,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param scope Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+         * @param scope Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
          * 
          * @return builder
          * 
@@ -778,7 +794,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param startTime The time when the reserved instance took effect.
+         * @param startTime (String) The time when the reserved instance took effect.
          * 
          * @return builder
          * 
@@ -789,7 +805,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param startTime The time when the reserved instance took effect.
+         * @param startTime (String) The time when the reserved instance took effect.
          * 
          * @return builder
          * 
@@ -799,7 +815,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the reserved instance.
+         * @param status (String) The status of the reserved instance.
          * 
          * @return builder
          * 
@@ -810,7 +826,7 @@ public final class ReservedInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the reserved instance.
+         * @param status (String) The status of the reserved instance.
          * 
          * @return builder
          * 

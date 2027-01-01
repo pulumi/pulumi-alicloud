@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetAccountsAccountResult
     {
         /// <summary>
-        /// Account description.
+        /// (String) Account description.
         /// </summary>
         public readonly string AccountDescription;
         /// <summary>
-        /// Account lock state, Valid values are `Lock`, `UnLock`.
+        /// (String) Account lock state, Valid values are `Lock`, `UnLock`.
         /// </summary>
         public readonly string AccountLockState;
         /// <summary>
-        /// Account name.
+        /// (String) Account name.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+        /// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
         /// </summary>
         public readonly string AccountStatus;
         /// <summary>
-        /// Account type, Valid values are `Normal`, `Super`.
+        /// (String) Account type, Valid values are `Normal`, `Super`.
         /// </summary>
         public readonly string AccountType;
         /// <summary>

@@ -72,7 +72,7 @@ export interface GetRoutineCodeVersionsResult {
     readonly routineName: string;
     readonly searchKeyWord?: string;
     /**
-     * A list of Routine Code Versions. Each element contains the following attributes:
+     * A list of Routine Code Versions.
      */
     readonly versions: outputs.esa.GetRoutineCodeVersionsVersion[];
 }

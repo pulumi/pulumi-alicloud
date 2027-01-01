@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShardingInstanceMongoList {
     /**
-     * @return The connection address of the Config Server node.
+     * @return (String) The connection address of the Config Server node.
      * 
      */
     private @Nullable String connectString;
@@ -24,19 +24,19 @@ public final class ShardingInstanceMongoList {
      */
     private String nodeClass;
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     private @Nullable String nodeId;
     /**
-     * @return The connection port of the Config Server node.
+     * @return (Int) The connection port of the Config Server node.
      * 
      */
     private @Nullable Integer port;
 
     private ShardingInstanceMongoList() {}
     /**
-     * @return The connection address of the Config Server node.
+     * @return (String) The connection address of the Config Server node.
      * 
      */
     public Optional<String> connectString() {
@@ -50,14 +50,14 @@ public final class ShardingInstanceMongoList {
         return this.nodeClass;
     }
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     public Optional<String> nodeId() {
         return Optional.ofNullable(this.nodeId);
     }
     /**
-     * @return The connection port of the Config Server node.
+     * @return (Int) The connection port of the Config Server node.
      * 
      */
     public Optional<Integer> port() {

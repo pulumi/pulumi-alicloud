@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string? Entry;
         /// <summary>
-        /// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+        /// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         /// </summary>
         public readonly string? EntryDescription;
 

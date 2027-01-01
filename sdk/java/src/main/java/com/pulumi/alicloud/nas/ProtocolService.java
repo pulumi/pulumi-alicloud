@@ -112,14 +112,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nas/protocolService:ProtocolService")
 public class ProtocolService extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the protocol server service was created. The UTC time.
+     * (String) The time when the protocol server service was created. The UTC time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the protocol server service was created. The UTC time.
+     * @return (String) The time when the protocol server service was created. The UTC time.
      * 
      */
     public Output<String> createTime() {
@@ -129,6 +129,7 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
      * Description of the agreement service.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -141,6 +142,7 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
      * @return Description of the agreement service.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -155,6 +157,7 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      * 
      * Value:
+     * 
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      * 
@@ -170,6 +173,7 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      * 
      * Value:
+     * 
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      * 
@@ -194,32 +198,32 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
         return this.fileSystemId;
     }
     /**
-     * Protocol Service ID
+     * (String) Protocol Service ID
      * 
      */
     @Export(name="protocolServiceId", refs={String.class}, tree="[0]")
     private Output<String> protocolServiceId;
 
     /**
-     * @return Protocol Service ID
+     * @return (String) Protocol Service ID
      * 
      */
     public Output<String> protocolServiceId() {
         return this.protocolServiceId;
     }
     /**
-     * The specification of the protocol machine cluster.
+     * The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      * 
      */
     @Export(name="protocolSpec", refs={String.class}, tree="[0]")
     private Output<String> protocolSpec;
 
     /**
-     * @return The specification of the protocol machine cluster.
+     * @return The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      * 
      */
     public Output<String> protocolSpec() {
@@ -240,9 +244,10 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
         return this.protocolThroughput;
     }
     /**
-     * The protocol type supported by the protocol service.
+     * The protocol type supported by the protocol service. Valid values: `NFS`.
      * 
      * Value range:
+     * 
      * - NFS: Protocol Service supports NFS protocol access.
      * 
      */
@@ -250,9 +255,10 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
     private Output<String> protocolType;
 
     /**
-     * @return The protocol type supported by the protocol service.
+     * @return The protocol type supported by the protocol service. Valid values: `NFS`.
      * 
      * Value range:
+     * 
      * - NFS: Protocol Service supports NFS protocol access.
      * 
      */
@@ -260,14 +266,14 @@ public class ProtocolService extends com.pulumi.resources.CustomResource {
         return this.protocolType;
     }
     /**
-     * Agreement service status.
+     * (String) Agreement service status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Agreement service status.
+     * @return (String) Agreement service status.
      * 
      */
     public Output<String> status() {

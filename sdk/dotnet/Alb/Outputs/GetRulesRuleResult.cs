@@ -14,19 +14,23 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleResult
     {
         /// <summary>
-        /// The ID of the Rule.
+        /// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+        /// </summary>
+        public readonly string Direction;
+        /// <summary>
+        /// (String) The ID of the Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the listener to which the forwarding rule belongs.
+        /// (String) The ID of the listener to which the forwarding rule belongs.
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
+        /// (String) The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// The priority of the rule.
+        /// (Int) The priority of the rule.
         /// </summary>
         public readonly int Priority;
         /// <summary>
@@ -38,11 +42,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleConditionResult> RuleConditions;
         /// <summary>
-        /// The ID of the Rule.
+        /// (String) The ID of the Rule.
         /// </summary>
         public readonly string RuleId;
         /// <summary>
-        /// The name of the forwarding rule.
+        /// (String) The name of the forwarding rule.
         /// </summary>
         public readonly string RuleName;
         /// <summary>
@@ -52,6 +56,8 @@ namespace Pulumi.AliCloud.Alb.Outputs
 
         [OutputConstructor]
         private GetRulesRuleResult(
+            string direction,
+
             string id,
 
             string listenerId,
@@ -70,6 +76,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
 
             string status)
         {
+            Direction = direction;
             Id = id;
             ListenerId = listenerId;
             LoadBalancerId = loadBalancerId;

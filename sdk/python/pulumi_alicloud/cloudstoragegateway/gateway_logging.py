@@ -29,7 +29,7 @@ class GatewayLoggingArgs:
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
         :param pulumi.Input[_builtins.str] sls_logstore: The name of the Log Store.
         :param pulumi.Input[_builtins.str] sls_project: The name of the Project.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disable`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         pulumi.set(__self__, "gateway_id", gateway_id)
         pulumi.set(__self__, "sls_logstore", sls_logstore)
@@ -77,7 +77,7 @@ class GatewayLoggingArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `Enabled`, `Disable`.
+        The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "status")
 
@@ -99,7 +99,7 @@ class _GatewayLoggingState:
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
         :param pulumi.Input[_builtins.str] sls_logstore: The name of the Log Store.
         :param pulumi.Input[_builtins.str] sls_project: The name of the Project.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disable`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         if gateway_id is not None:
             pulumi.set(__self__, "gateway_id", gateway_id)
@@ -150,7 +150,7 @@ class _GatewayLoggingState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `Enabled`, `Disable`.
+        The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "status")
 
@@ -253,7 +253,7 @@ class GatewayLogging(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
         :param pulumi.Input[_builtins.str] sls_logstore: The name of the Log Store.
         :param pulumi.Input[_builtins.str] sls_project: The name of the Project.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disable`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         ...
     @overload
@@ -401,7 +401,7 @@ class GatewayLogging(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
         :param pulumi.Input[_builtins.str] sls_logstore: The name of the Log Store.
         :param pulumi.Input[_builtins.str] sls_project: The name of the Project.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disable`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -455,7 +455,7 @@ class GatewayLogging(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Valid values: `Enabled`, `Disable`.
+        The status of the resource. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "status")
 

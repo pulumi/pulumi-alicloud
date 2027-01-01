@@ -100,17 +100,17 @@ export class IpamIpamPoolAllocation extends pulumi.CustomResource {
      */
     declare public readonly cidrMask: pulumi.Output<number | undefined>;
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     declare public readonly ipamPoolAllocationDescription: pulumi.Output<string | undefined>;
     /**
      * The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      */
     declare public readonly ipamPoolAllocationName: pulumi.Output<string | undefined>;
     /**
@@ -118,12 +118,12 @@ export class IpamIpamPoolAllocation extends pulumi.CustomResource {
      */
     declare public readonly ipamPoolId: pulumi.Output<string>;
     /**
-     * When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+     * (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
      * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The status of the instance. Value:
+     * (String) The status of the instance. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -182,17 +182,17 @@ export interface IpamIpamPoolAllocationState {
      */
     cidrMask?: pulumi.Input<number | undefined>;
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     ipamPoolAllocationDescription?: pulumi.Input<string | undefined>;
     /**
      * The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      */
     ipamPoolAllocationName?: pulumi.Input<string | undefined>;
     /**
@@ -200,12 +200,12 @@ export interface IpamIpamPoolAllocationState {
      */
     ipamPoolId?: pulumi.Input<string | undefined>;
     /**
-     * When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+     * (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
      * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the instance. Value:
+     * (String) The status of the instance. Value:
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -226,12 +226,12 @@ export interface IpamIpamPoolAllocationArgs {
     cidrMask?: pulumi.Input<number | undefined>;
     /**
      * The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     ipamPoolAllocationDescription?: pulumi.Input<string | undefined>;
     /**
      * The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      */
     ipamPoolAllocationName?: pulumi.Input<string | undefined>;
     /**

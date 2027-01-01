@@ -17,7 +17,7 @@ public final class RouterExpressConnectRouterRegion {
      */
     private @Nullable String regionId;
     /**
-     * @return Represents the forwarding mode of the current region.
+     * @return Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
      * 
      */
     private @Nullable String transitMode;
@@ -31,7 +31,7 @@ public final class RouterExpressConnectRouterRegion {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return Represents the forwarding mode of the current region.
+     * @return Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
      * 
      */
     public Optional<String> transitMode() {

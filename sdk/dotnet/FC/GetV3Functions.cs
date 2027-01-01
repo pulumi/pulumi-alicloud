@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class GetV3FunctionsResult
     {
         /// <summary>
-        /// A list of Function Entries. Each element contains the following attributes:
+        /// A list of Function Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionResult> Functions;
         /// <summary>
@@ -210,18 +210,18 @@ namespace Pulumi.AliCloud.FC
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Function IDs.
+        /// (List) A list of Function IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Functions.
+        /// (List) A list of name of Functions.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? Prefix;
         /// <summary>
-        /// Resource Group ID
+        /// (String) Resource Group ID
         /// </summary>
         public readonly string? ResourceGroupId;
 

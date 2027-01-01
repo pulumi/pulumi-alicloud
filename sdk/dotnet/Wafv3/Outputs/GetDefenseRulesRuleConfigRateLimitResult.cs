@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigRateLimitResult
     {
         /// <summary>
-        /// The statistical period, in seconds.
+        /// (Int) The statistical period, in seconds.
         /// </summary>
         public readonly int Interval;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigRateLimitStatusResult> Statuses;
         /// <summary>
-        /// The characteristics of the statistical object.
+        /// (String) The characteristics of the statistical object.
         /// </summary>
         public readonly string SubKey;
         /// <summary>
-        /// The type of the statistical object.
+        /// (String) The type of the statistical object.
         /// </summary>
         public readonly string Target;
         /// <summary>
-        /// The maximum number of requests that can be sent from a statistical object.
+        /// (Int) The maximum number of requests that can be sent from a statistical object.
         /// </summary>
         public readonly int Threshold;
         /// <summary>
-        /// The period of time during which you want the specified action to be valid.
+        /// (Int) The period of time during which you want the specified action to be valid.
         /// </summary>
         public readonly int Ttl;
 

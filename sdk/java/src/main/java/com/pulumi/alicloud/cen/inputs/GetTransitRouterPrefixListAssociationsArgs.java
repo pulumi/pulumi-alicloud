@@ -93,14 +93,14 @@ public final class GetTransitRouterPrefixListAssociationsArgs extends com.pulumi
     }
 
     /**
-     * The status of the prefix list. Valid Value: `Active`, `Updating`.
+     * The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the prefix list. Valid Value: `Active`, `Updating`.
+     * @return The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -282,7 +282,7 @@ public final class GetTransitRouterPrefixListAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param status The status of the prefix list. Valid Value: `Active`, `Updating`.
+         * @param status The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class GetTransitRouterPrefixListAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param status The status of the prefix list. Valid Value: `Active`, `Updating`.
+         * @param status The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
          * 
          * @return builder
          * 

@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetDedicatedHostsHostCapacityResult
     {
         /// <summary>
-        /// The remaining local disk capacity. Unit: GiB.
+        /// (Int) The remaining local disk capacity. Unit: GiB.
         /// </summary>
         public readonly int AvailableLocalStorage;
         /// <summary>
-        /// The remaining memory capacity, unit: GiB.
+        /// (Float) The remaining memory capacity, unit: GiB.
         /// </summary>
         public readonly double AvailableMemory;
         /// <summary>
-        /// The number of remaining vCPU cores.
+        /// (Int) The number of remaining vCPU cores.
         /// </summary>
         public readonly int AvailableVcpus;
         /// <summary>
-        /// The number of available virtual GPUs.
+        /// (Int) The number of available virtual GPUs.
         /// </summary>
         public readonly int AvailableVgpus;
         /// <summary>
-        /// Local disk type.
+        /// (String) Local disk type.
         /// </summary>
         public readonly string LocalStorageCategory;
         /// <summary>
-        /// The total capacity of the local disk, in GiB.
+        /// (Int) The total capacity of the local disk, in GiB.
         /// </summary>
         public readonly int TotalLocalStorage;
         /// <summary>
-        /// The total memory capacity, unit: GiB.
+        /// (Float) The total memory capacity, unit: GiB.
         /// </summary>
         public readonly double TotalMemory;
         /// <summary>
-        /// The total number of vCPU cores.
+        /// (Int) The total number of vCPU cores.
         /// </summary>
         public readonly int TotalVcpus;
         /// <summary>
-        /// The total number of virtual GPUs.
+        /// (Int) The total number of virtual GPUs.
         /// </summary>
         public readonly int TotalVgpus;
 

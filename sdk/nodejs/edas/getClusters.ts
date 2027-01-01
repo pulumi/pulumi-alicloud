@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.82.0+
+ * > **NOTE:** Available since v1.82.0+.
  *
  * ## Example Usage
  *
@@ -70,13 +70,13 @@ export interface GetClustersResult {
      */
     readonly id: string;
     /**
-     * A list of cluster IDs.
+     * (List) A list of cluster IDs.
      */
     readonly ids: string[];
     readonly logicalRegionId: string;
     readonly nameRegex?: string;
     /**
-     * A list of cluster names.
+     * (List) A list of cluster names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -84,7 +84,7 @@ export interface GetClustersResult {
 /**
  * This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.82.0+
+ * > **NOTE:** Available since v1.82.0+.
  *
  * ## Example Usage
  *

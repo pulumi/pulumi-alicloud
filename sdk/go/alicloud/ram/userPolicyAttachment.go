@@ -107,7 +107,7 @@ type UserPolicyAttachment struct {
 
 	// The name of the policy.
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
-	// Permission policy type.
+	// Permission policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringOutput `pulumi:"policyType"`
@@ -156,7 +156,7 @@ func GetUserPolicyAttachment(ctx *pulumi.Context,
 type userPolicyAttachmentState struct {
 	// The name of the policy.
 	PolicyName *string `pulumi:"policyName"`
-	// Permission policy type.
+	// Permission policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType *string `pulumi:"policyType"`
@@ -167,7 +167,7 @@ type userPolicyAttachmentState struct {
 type UserPolicyAttachmentState struct {
 	// The name of the policy.
 	PolicyName pulumi.StringPtrInput
-	// Permission policy type.
+	// Permission policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringPtrInput
@@ -188,7 +188,7 @@ func UserPolicyAttachmentExists(ctx *pulumi.Context,
 type userPolicyAttachmentArgs struct {
 	// The name of the policy.
 	PolicyName string `pulumi:"policyName"`
-	// Permission policy type.
+	// Permission policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType string `pulumi:"policyType"`
@@ -200,7 +200,7 @@ type userPolicyAttachmentArgs struct {
 type UserPolicyAttachmentArgs struct {
 	// The name of the policy.
 	PolicyName pulumi.StringInput
-	// Permission policy type.
+	// Permission policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringInput
@@ -300,7 +300,7 @@ func (o UserPolicyAttachmentOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserPolicyAttachment) pulumi.StringOutput { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Permission policy type.
+// Permission policy type. Valid values: `System`, `Custom`.
 // - Custom: Custom policy.
 // - System: System policy.
 func (o UserPolicyAttachmentOutput) PolicyType() pulumi.StringOutput {

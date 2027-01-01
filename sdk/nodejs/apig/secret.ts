@@ -119,7 +119,7 @@ export class Secret extends pulumi.CustomResource {
     }
 
     /**
-     * The creation timestamp of the secret.
+     * (Int) The creation timestamp of the secret.
      */
     declare public /*out*/ readonly createTimestamp: pulumi.Output<number>;
     /**
@@ -127,7 +127,9 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The gateway type.
+     * The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      */
     declare public readonly gatewayType: pulumi.Output<string>;
     /**
@@ -139,7 +141,7 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The reference count of the secret.
+     * (Int) The reference count of the secret.
      */
     declare public /*out*/ readonly referenceCount: pulumi.Output<number>;
     /**
@@ -151,11 +153,11 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly secretSource: pulumi.Output<string>;
     /**
-     * The status of the secret.
+     * (String) The status of the secret.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The update timestamp of the secret.
+     * (Int) The update timestamp of the secret.
      */
     declare public /*out*/ readonly updateTimestamp: pulumi.Output<number>;
 
@@ -219,7 +221,7 @@ export class Secret extends pulumi.CustomResource {
  */
 export interface SecretState {
     /**
-     * The creation timestamp of the secret.
+     * (Int) The creation timestamp of the secret.
      */
     createTimestamp?: pulumi.Input<number | undefined>;
     /**
@@ -227,7 +229,9 @@ export interface SecretState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The gateway type.
+     * The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      */
     gatewayType?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +243,7 @@ export interface SecretState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The reference count of the secret.
+     * (Int) The reference count of the secret.
      */
     referenceCount?: pulumi.Input<number | undefined>;
     /**
@@ -251,11 +255,11 @@ export interface SecretState {
      */
     secretSource?: pulumi.Input<string | undefined>;
     /**
-     * The status of the secret.
+     * (String) The status of the secret.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The update timestamp of the secret.
+     * (Int) The update timestamp of the secret.
      */
     updateTimestamp?: pulumi.Input<number | undefined>;
 }
@@ -269,7 +273,9 @@ export interface SecretArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The gateway type.
+     * The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      */
     gatewayType: pulumi.Input<string>;
     /**

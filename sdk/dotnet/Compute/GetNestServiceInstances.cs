@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Compute
         /// <summary>
         /// This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.205.0+.
+        /// &gt; **NOTE:** Available since v1.205.0.
         /// 
         /// ## Example Usage
         /// 
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Compute
         /// <summary>
         /// This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.205.0+.
+        /// &gt; **NOTE:** Available since v1.205.0.
         /// 
         /// ## Example Usage
         /// 
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Compute
         /// <summary>
         /// This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.205.0+.
+        /// &gt; **NOTE:** Available since v1.205.0.
         /// 
         /// ## Example Usage
         /// 
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Compute
         private List<Inputs.GetNestServiceInstancesFilterArgs>? _filters;
 
         /// <summary>
-        /// The conditions that are used to filter. See the following `Block filter`.
+        /// The conditions that are used to filter. See `Filter` below.
         /// </summary>
         public List<Inputs.GetNestServiceInstancesFilterArgs> Filters
         {
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Compute
         private InputList<Inputs.GetNestServiceInstancesFilterInputArgs>? _filters;
 
         /// <summary>
-        /// The conditions that are used to filter. See the following `Block filter`.
+        /// The conditions that are used to filter. See `Filter` below.
         /// </summary>
         public InputList<Inputs.GetNestServiceInstancesFilterInputArgs> Filters
         {
@@ -272,20 +272,20 @@ namespace Pulumi.AliCloud.Compute
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Service Instance names.
+        /// (List) A list of Service Instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Service Instances. Each element contains the following attributes:
+        /// A list of Service Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNestServiceInstancesServiceInstanceResult> ServiceInstances;
         /// <summary>
-        /// The status of the Service Instance.
+        /// (String) The status of the service.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tag of the Service Instance.
+        /// (Map) The tag of the Service Instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

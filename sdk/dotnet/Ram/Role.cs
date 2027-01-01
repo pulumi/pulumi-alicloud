@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ram
     /// 
     /// &gt; **NOTE:** Available since v1.0.0.
     /// 
-    /// &gt; **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `Force`  with `True` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+    /// &gt; **NOTE:** To have Terraform detach policies before deleting this role, set `force = true` and run `pulumi up` while the role is still in the configuration. The delete operation uses the value saved in state.
     /// 
     /// ## Example Usage
     /// 
@@ -76,19 +76,25 @@ namespace Pulumi.AliCloud.Ram
     public partial class Role : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        /// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `False` to disable console logon.
+        /// </summary>
+        [Output("allowConsoleLogin")]
+        public Output<bool> AllowConsoleLogin { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        /// The trust policy as a JSON string. Use `Jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `Document`, `RamUsers`, or `Services` arguments is provided. Conflicts with the deprecated `Document`, `Version`, `RamUsers`, and `Services` arguments.
         /// </summary>
         [Output("assumeRolePolicyDocument")]
         public Output<string> AssumeRolePolicyDocument { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.252.0) The time when the RAM role was created.
+        /// (String, Available since v1.252.0) The time when the RAM role was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -100,14 +106,14 @@ namespace Pulumi.AliCloud.Ram
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead.
+        /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Version`, `RamUsers`, `Services`.
         /// </summary>
         [Output("document")]
         [Obsolete(@"Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.")]
         public Output<string> Document { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to force delete the Role. Default value: `False`. Valid values:
+        /// Set to `True` to detach policies from the role before deletion. Defaults to `False`.
         /// </summary>
         [Output("force")]
         public Output<bool?> Force { get; private set; } = null!;
@@ -126,26 +132,26 @@ namespace Pulumi.AliCloud.Ram
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Output("ramUsers")]
         [Obsolete(@"Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public Output<ImmutableArray<string>> RamUsers { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the RAM role.
+        /// (String) The ID of the RAM role.
         /// </summary>
         [Output("roleId")]
         public Output<string> RoleId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the RAM role.
+        /// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `Name` argument. Changing the name replaces the role.
         /// </summary>
         [Output("roleName")]
         public Output<string> RoleName { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Output("services")]
         [Obsolete(@"Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
@@ -158,7 +164,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Output("version")]
         [Obsolete(@"Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
@@ -211,7 +217,13 @@ namespace Pulumi.AliCloud.Ram
     public sealed class RoleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        /// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `False` to disable console logon.
+        /// </summary>
+        [Input("allowConsoleLogin")]
+        public Input<bool>? AllowConsoleLogin { get; set; }
+
+        /// <summary>
+        /// The trust policy as a JSON string. Use `Jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `Document`, `RamUsers`, or `Services` arguments is provided. Conflicts with the deprecated `Document`, `Version`, `RamUsers`, and `Services` arguments.
         /// </summary>
         [Input("assumeRolePolicyDocument")]
         public Input<string>? AssumeRolePolicyDocument { get; set; }
@@ -223,14 +235,14 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead.
+        /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Version`, `RamUsers`, `Services`.
         /// </summary>
         [Input("document")]
         [Obsolete(@"Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
-        /// Specifies whether to force delete the Role. Default value: `False`. Valid values:
+        /// Set to `True` to detach policies from the role before deletion. Defaults to `False`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -252,7 +264,7 @@ namespace Pulumi.AliCloud.Ram
         private InputList<string>? _ramUsers;
 
         /// <summary>
-        /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Obsolete(@"Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public InputList<string> RamUsers
@@ -262,7 +274,7 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// The name of the RAM role.
+        /// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `Name` argument. Changing the name replaces the role.
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }
@@ -271,7 +283,7 @@ namespace Pulumi.AliCloud.Ram
         private InputList<string>? _services;
 
         /// <summary>
-        /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Obsolete(@"Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public InputList<string> Services
@@ -293,7 +305,7 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Input("version")]
         [Obsolete(@"Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
@@ -308,19 +320,25 @@ namespace Pulumi.AliCloud.Ram
     public sealed class RoleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        /// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `False` to disable console logon.
+        /// </summary>
+        [Input("allowConsoleLogin")]
+        public Input<bool>? AllowConsoleLogin { get; set; }
+
+        /// <summary>
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        /// The trust policy as a JSON string. Use `Jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `Document`, `RamUsers`, or `Services` arguments is provided. Conflicts with the deprecated `Document`, `Version`, `RamUsers`, and `Services` arguments.
         /// </summary>
         [Input("assumeRolePolicyDocument")]
         public Input<string>? AssumeRolePolicyDocument { get; set; }
 
         /// <summary>
-        /// (Available since v1.252.0) The time when the RAM role was created.
+        /// (String, Available since v1.252.0) The time when the RAM role was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -332,14 +350,14 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead.
+        /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Version`, `RamUsers`, `Services`.
         /// </summary>
         [Input("document")]
         [Obsolete(@"Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
-        /// Specifies whether to force delete the Role. Default value: `False`. Valid values:
+        /// Set to `True` to detach policies from the role before deletion. Defaults to `False`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -361,7 +379,7 @@ namespace Pulumi.AliCloud.Ram
         private InputList<string>? _ramUsers;
 
         /// <summary>
-        /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Obsolete(@"Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public InputList<string> RamUsers
@@ -371,13 +389,13 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// The ID of the RAM role.
+        /// (String) The ID of the RAM role.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
-        /// The name of the RAM role.
+        /// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `Name` argument. Changing the name replaces the role.
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }
@@ -386,7 +404,7 @@ namespace Pulumi.AliCloud.Ram
         private InputList<string>? _services;
 
         /// <summary>
-        /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Obsolete(@"Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public InputList<string> Services
@@ -408,7 +426,7 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `AssumeRolePolicyDocument`, `Document`.
         /// </summary>
         [Input("version")]
         [Obsolete(@"Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.")]

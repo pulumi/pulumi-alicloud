@@ -165,28 +165,36 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudstoragegateway/gatewayFileShare:GatewayFileShare")
 public class GatewayFileShare extends com.pulumi.resources.CustomResource {
     /**
-     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     @Export(name="accessBasedEnumeration", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> accessBasedEnumeration;
 
     /**
-     * @return Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * @return Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     public Output<Boolean> accessBasedEnumeration() {
         return this.accessBasedEnumeration;
     }
     /**
-     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     * 
+     * &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      * 
      */
     @Export(name="backendLimit", refs={Integer.class}, tree="[0]")
     private Output<Integer> backendLimit;
 
     /**
-     * @return The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * @return The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     * 
+     * &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      * 
      */
     public Output<Integer> backendLimit() {
@@ -249,28 +257,36 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.directIo;
     }
     /**
-     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     * 
+     * &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
      * 
      */
     @Export(name="downloadLimit", refs={Integer.class}, tree="[0]")
     private Output<Integer> downloadLimit;
 
     /**
-     * @return The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+     * @return The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     * 
+     * &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
      * 
      */
     public Output<Integer> downloadLimit() {
         return this.downloadLimit;
     }
     /**
-     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
      * 
      */
     @Export(name="fastReclaim", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> fastReclaim;
 
     /**
-     * @return The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+     * @return The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
      * 
      */
     public Output<Boolean> fastReclaim() {
@@ -319,14 +335,18 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.gatewayId;
     }
     /**
-     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     * 
+     * &gt; **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
      * 
      */
     @Export(name="ignoreDelete", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> ignoreDelete;
 
     /**
-     * @return The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+     * @return The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     * 
+     * &gt; **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
      * 
      */
     public Output<Boolean> ignoreDelete() {
@@ -347,28 +367,32 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.inPlace;
     }
     /**
-     * The ID of the file share.
+     * (String) The ID of the file share.
      * 
      */
     @Export(name="indexId", refs={String.class}, tree="[0]")
     private Output<String> indexId;
 
     /**
-     * @return The ID of the file share.
+     * @return (String) The ID of the file share.
      * 
      */
     public Output<String> indexId() {
         return this.indexId;
     }
     /**
-     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
      * 
      */
     @Export(name="lagPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> lagPeriod;
 
     /**
-     * @return The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * @return The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
      * 
      */
     public Output<Integer> lagPeriod() {
@@ -389,14 +413,18 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.localPath;
     }
     /**
-     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
      * 
      */
     @Export(name="nfsV4Optimization", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> nfsV4Optimization;
 
     /**
-     * @return The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+     * @return The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
      * 
      */
     public Output<Boolean> nfsV4Optimization() {
@@ -431,14 +459,18 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.ossBucketSsl;
     }
     /**
-     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     * 
+     * &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      * 
      */
     @Export(name="ossEndpoint", refs={String.class}, tree="[0]")
     private Output<String> ossEndpoint;
 
     /**
-     * @return The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * @return The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     * 
+     * &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      * 
      */
     public Output<String> ossEndpoint() {
@@ -473,14 +505,18 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pathPrefix);
     }
     /**
-     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     * 
+     * &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      * 
      */
     @Export(name="pollingInterval", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> pollingInterval;
 
     /**
-     * @return The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * @return The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     * 
+     * &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      * 
      */
     public Output<Optional<Integer>> pollingInterval() {
@@ -515,14 +551,18 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.remoteSync;
     }
     /**
-     * Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * Copy mode, whether to download the file data. Default value: `false`.
+     * 
+     * &gt; **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      * 
      */
     @Export(name="remoteSyncDownload", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> remoteSyncDownload;
 
     /**
-     * @return Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * @return Copy mode, whether to download the file data. Default value: `false`.
+     * 
+     * &gt; **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      * 
      */
     public Output<Boolean> remoteSyncDownload() {
@@ -585,14 +625,18 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rwUserList);
     }
     /**
-     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      * 
      */
     @Export(name="squash", refs={String.class}, tree="[0]")
     private Output<String> squash;
 
     /**
-     * @return The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * @return The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      * 
      */
     public Output<String> squash() {
@@ -613,28 +657,36 @@ public class GatewayFileShare extends com.pulumi.resources.CustomResource {
         return this.supportArchive;
     }
     /**
-     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
      * 
      */
     @Export(name="transferAcceleration", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> transferAcceleration;
 
     /**
-     * @return The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+     * @return The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
      * 
      */
     public Output<Boolean> transferAcceleration() {
         return this.transferAcceleration;
     }
     /**
-     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     @Export(name="windowsAcl", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> windowsAcl;
 
     /**
-     * @return Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * @return Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     public Output<Boolean> windowsAcl() {

@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** The `valueWo` and `valueWoVersion` arguments require Terraform v1.11.0 or later. When `valueWo` is in use, `value` reads back empty because it is not stored in the state or plan.
 //
+// > **NOTE:** The `value` and `constraints` arguments use different encodings. `value` is a plain string; when `type` is `StringList`, separate the elements with commas (for example, `cn-hangzhou,cn-beijing` contains two elements) instead of encoding them as a JSON array string. `constraints` is a JSON-encoded string object, which can be built with `jsonencode({...})` in HCL.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -61,6 +63,52 @@ import (
 //
 // ```
 //
+// ### StringList Usage With Constraints
+//
+// The following example creates a `StringList` parameter whose value contains two regions and sets `constraints` as a JSON-encoded string object.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/oos"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"AllowedValues": []string{
+//					"cn-hangzhou",
+//					"cn-beijing",
+//				},
+//				"AllowedPattern": "^cn-[a-z-]+(,cn-[a-z-]+)*$",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = oos.NewParameter(ctx, "string_list", &oos.ParameterArgs{
+//				ParameterName: pulumi.String("my-RegionList"),
+//				Type:          pulumi.String("StringList"),
+//				Value:         pulumi.String("cn-hangzhou,cn-beijing"),
+//				Constraints:   pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// In this example, `value` is the comma-separated string `cn-hangzhou,cn-beijing` (two elements), and `constraints` is a JSON string object validated by the OOS service. An invalid value is `value = "cn-hangzhou,invalid-region"`, which does not satisfy the configured `constraints`. Do not use `value = jsonencode(["cn-hangzhou", "cn-beijing"])`: `jsonencode` produces a JSON array string such as `["cn-hangzhou","cn-beijing"]`, which is not the comma-separated `StringList` encoding.
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
@@ -73,7 +121,7 @@ import (
 type Parameter struct {
 	pulumi.CustomResourceState
 
-	// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+	// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
 	// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
 	// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
 	// * `MinLength`: The minimum length of the common parameter.
@@ -89,12 +137,12 @@ type Parameter struct {
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The data type of the common parameter. Valid values: `String` and `StringList`.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+	// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
 	Value pulumi.StringOutput `pulumi:"value"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `valueWoVersion`. Exactly one of `value` and `valueWo` can be set.
 	ValueWo pulumi.StringPtrOutput `pulumi:"valueWo"`
-	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
 	ValueWoVersion pulumi.IntPtrOutput `pulumi:"valueWoVersion"`
 }
 
@@ -141,7 +189,7 @@ func GetParameter(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Parameter resources.
 type parameterState struct {
-	// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+	// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
 	// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
 	// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
 	// * `MinLength`: The minimum length of the common parameter.
@@ -157,17 +205,17 @@ type parameterState struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The data type of the common parameter. Valid values: `String` and `StringList`.
 	Type *string `pulumi:"type"`
-	// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+	// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
 	Value *string `pulumi:"value"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `valueWoVersion`. Exactly one of `value` and `valueWo` can be set.
 	ValueWo *string `pulumi:"valueWo"`
-	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
 	ValueWoVersion *int `pulumi:"valueWoVersion"`
 }
 
 type ParameterState struct {
-	// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+	// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
 	// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
 	// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
 	// * `MinLength`: The minimum length of the common parameter.
@@ -183,12 +231,12 @@ type ParameterState struct {
 	Tags pulumi.StringMapInput
 	// The data type of the common parameter. Valid values: `String` and `StringList`.
 	Type pulumi.StringPtrInput
-	// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+	// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
 	Value pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `valueWoVersion`. Exactly one of `value` and `valueWo` can be set.
 	ValueWo pulumi.StringPtrInput
-	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
 	ValueWoVersion pulumi.IntPtrInput
 }
 
@@ -203,7 +251,7 @@ func ParameterExists(ctx *pulumi.Context,
 }
 
 type parameterArgs struct {
-	// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+	// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
 	// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
 	// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
 	// * `MinLength`: The minimum length of the common parameter.
@@ -219,18 +267,18 @@ type parameterArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The data type of the common parameter. Valid values: `String` and `StringList`.
 	Type string `pulumi:"type"`
-	// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+	// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
 	Value *string `pulumi:"value"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `valueWoVersion`. Exactly one of `value` and `valueWo` can be set.
 	ValueWo *string `pulumi:"valueWo"`
-	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
 	ValueWoVersion *int `pulumi:"valueWoVersion"`
 }
 
 // The set of arguments for constructing a Parameter resource.
 type ParameterArgs struct {
-	// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+	// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
 	// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
 	// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
 	// * `MinLength`: The minimum length of the common parameter.
@@ -246,12 +294,12 @@ type ParameterArgs struct {
 	Tags pulumi.StringMapInput
 	// The data type of the common parameter. Valid values: `String` and `StringList`.
 	Type pulumi.StringInput
-	// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+	// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
 	Value pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `valueWoVersion`. Exactly one of `value` and `valueWo` can be set.
 	ValueWo pulumi.StringPtrInput
-	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+	// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
 	ValueWoVersion pulumi.IntPtrInput
 }
 
@@ -342,7 +390,7 @@ func (o ParameterOutput) ToParameterOutputWithContext(ctx context.Context) Param
 	return o
 }
 
-// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
 // * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
 // * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
 // * `MinLength`: The minimum length of the common parameter.
@@ -376,7 +424,7 @@ func (o ParameterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Parameter) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
 func (o ParameterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v *Parameter) pulumi.StringOutput { return v.Value }).(pulumi.StringOutput)
 }
@@ -387,7 +435,7 @@ func (o ParameterOutput) ValueWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Parameter) pulumi.StringPtrOutput { return v.ValueWo }).(pulumi.StringPtrOutput)
 }
 
-// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
 func (o ParameterOutput) ValueWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Parameter) pulumi.IntPtrOutput { return v.ValueWoVersion }).(pulumi.IntPtrOutput)
 }

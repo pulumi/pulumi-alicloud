@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafRulesWafRuleRateLimitStatusResult
     {
         /// <summary>
-        /// The HTTP status code returned.
+        /// (String) The HTTP status code returned.
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// The number of times that the HTTP status code that was returned.
+        /// (Int) The number of times that the HTTP status code that was returned.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// The percentage of HTTP status codes.
+        /// (Int) The percentage of HTTP status codes.
         /// </summary>
         public readonly int Ratio;
 

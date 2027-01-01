@@ -103,14 +103,14 @@ public class RouteTable extends com.pulumi.resources.CustomResource {
         return this.associateType;
     }
     /**
-     * The creation time of the routing table
+     * (String) The creation time of the routing table
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the routing table
+     * @return (String) The creation time of the routing table
      * 
      */
     public Output<String> createTime() {
@@ -131,7 +131,7 @@ public class RouteTable extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.1. New field &#39;route_table_name&#39; instead.
      * 
@@ -141,21 +141,21 @@ public class RouteTable extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Resource group ID.
+     * (String) Resource group ID.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return Resource group ID.
+     * @return (String) Resource group ID.
      * 
      */
     public Output<String> resourceGroupId() {
@@ -190,14 +190,14 @@ public class RouteTable extends com.pulumi.resources.CustomResource {
         return this.routeTableName;
     }
     /**
-     * Routing table state
+     * (String) Routing table state
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Routing table state
+     * @return (String) Routing table state
      * 
      */
     public Output<String> status() {

@@ -95,7 +95,7 @@ type HttpsApplicationConfiguration struct {
 	AltSvcMa pulumi.StringPtrOutput `pulumi:"altSvcMa"`
 	// Alt-Svc whether The header contains the persist parameter. This parameter is disabled by default. Value range:
 	AltSvcPersist pulumi.StringPtrOutput `pulumi:"altSvcPersist"`
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Whether to enable HSTS. It is disabled by default. Value range:
 	Hsts pulumi.StringPtrOutput `pulumi:"hsts"`
@@ -127,7 +127,7 @@ type HttpsApplicationConfiguration struct {
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 }
 
@@ -172,7 +172,7 @@ type httpsApplicationConfigurationState struct {
 	AltSvcMa *string `pulumi:"altSvcMa"`
 	// Alt-Svc whether The header contains the persist parameter. This parameter is disabled by default. Value range:
 	AltSvcPersist *string `pulumi:"altSvcPersist"`
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// Whether to enable HSTS. It is disabled by default. Value range:
 	Hsts *string `pulumi:"hsts"`
@@ -204,7 +204,7 @@ type httpsApplicationConfigurationState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -217,7 +217,7 @@ type HttpsApplicationConfigurationState struct {
 	AltSvcMa pulumi.StringPtrInput
 	// Alt-Svc whether The header contains the persist parameter. This parameter is disabled by default. Value range:
 	AltSvcPersist pulumi.StringPtrInput
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// Whether to enable HSTS. It is disabled by default. Value range:
 	Hsts pulumi.StringPtrInput
@@ -249,7 +249,7 @@ type HttpsApplicationConfigurationState struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -302,7 +302,7 @@ type httpsApplicationConfigurationArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -346,7 +346,7 @@ type HttpsApplicationConfigurationArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -457,7 +457,7 @@ func (o HttpsApplicationConfigurationOutput) AltSvcPersist() pulumi.StringPtrOut
 	return o.ApplyT(func(v *HttpsApplicationConfiguration) pulumi.StringPtrOutput { return v.AltSvcPersist }).(pulumi.StringPtrOutput)
 }
 
-// Config Id
+// (Int) Config Id
 func (o HttpsApplicationConfigurationOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *HttpsApplicationConfiguration) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -534,7 +534,7 @@ func (o HttpsApplicationConfigurationOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HttpsApplicationConfiguration) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o HttpsApplicationConfigurationOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *HttpsApplicationConfiguration) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

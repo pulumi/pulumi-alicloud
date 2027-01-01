@@ -67,7 +67,7 @@ class OriginRuleArgs:
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         pulumi.set(__self__, "site_id", site_id)
         if dns_record is not None:
@@ -371,7 +371,7 @@ class OriginRuleArgs:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -409,7 +409,7 @@ class _OriginRuleState:
         """
         Input properties used for looking up and filtering OriginRule resources.
 
-        :param pulumi.Input[_builtins.int] config_id: Back-to-source rule configuration ID
+        :param pulumi.Input[_builtins.int] config_id: (Int) Back-to-source rule configuration ID
         :param pulumi.Input[_builtins.str] dns_record: Overwrite the DNS resolution record of the origin request.
         :param pulumi.Input[_builtins.str] follow302_enable: Return Source 302 follow switch. Value range:
         :param pulumi.Input[_builtins.str] follow302_max_tries: 302 follows the upper limit of the number of times, with a value range of [1-5].
@@ -433,7 +433,7 @@ class _OriginRuleState:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         if config_id is not None:
             pulumi.set(__self__, "config_id", config_id)
@@ -486,7 +486,7 @@ class _OriginRuleState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Back-to-source rule configuration ID
+        (Int) Back-to-source rule configuration ID
         """
         return pulumi.get(self, "config_id")
 
@@ -752,7 +752,7 @@ class _OriginRuleState:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -857,7 +857,7 @@ class OriginRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         ...
     @overload
@@ -1018,7 +1018,7 @@ class OriginRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] config_id: Back-to-source rule configuration ID
+        :param pulumi.Input[_builtins.int] config_id: (Int) Back-to-source rule configuration ID
         :param pulumi.Input[_builtins.str] dns_record: Overwrite the DNS resolution record of the origin request.
         :param pulumi.Input[_builtins.str] follow302_enable: Return Source 302 follow switch. Value range:
         :param pulumi.Input[_builtins.str] follow302_max_tries: 302 follows the upper limit of the number of times, with a value range of [1-5].
@@ -1042,7 +1042,7 @@ class OriginRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1129,7 +1129,7 @@ class OriginRule(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Back-to-source rule configuration ID
+        (Int) Back-to-source rule configuration ID
         """
         return pulumi.get(self, "config_id")
 
@@ -1307,7 +1307,7 @@ class OriginRule(pulumi.CustomResource):
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 

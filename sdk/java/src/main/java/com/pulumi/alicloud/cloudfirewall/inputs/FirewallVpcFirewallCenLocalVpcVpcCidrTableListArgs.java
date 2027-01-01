@@ -33,14 +33,14 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs extends co
     }
 
     /**
-     * The ID of the route table of the VPC.
+     * (String) The ID of the route table of the VPC.
      * 
      */
     @Import(name="routeTableId")
     private @Nullable Output<String> routeTableId;
 
     /**
-     * @return The ID of the route table of the VPC.
+     * @return (String) The ID of the route table of the VPC.
      * 
      */
     public Optional<Output<String>> routeTableId() {
@@ -104,7 +104,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs extends co
         }
 
         /**
-         * @param routeTableId The ID of the route table of the VPC.
+         * @param routeTableId (String) The ID of the route table of the VPC.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs extends co
         }
 
         /**
-         * @param routeTableId The ID of the route table of the VPC.
+         * @param routeTableId (String) The ID of the route table of the VPC.
          * 
          * @return builder
          * 

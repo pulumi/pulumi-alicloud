@@ -223,7 +223,7 @@ public class Cert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.commonName);
     }
     /**
-     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      * 
      */
@@ -231,7 +231,7 @@ public class Cert extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> countryCode;
 
     /**
-     * @return Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+     * @return Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      * 
      */
@@ -256,10 +256,12 @@ public class Cert extends com.pulumi.resources.CustomResource {
      * Validity period of the client certificate, in days.
      * 
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     * 
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      * 
      * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     * 
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      * 
      */
@@ -270,10 +272,12 @@ public class Cert extends com.pulumi.resources.CustomResource {
      * @return Validity period of the client certificate, in days.
      * 
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     * 
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      * 
      * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     * 
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      * 
      */
@@ -357,14 +361,14 @@ public class Cert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.organization);
     }
     /**
-     * Department name. Default: Aliyun CDN.
+     * Department name. Default: `Aliyun` CDN.
      * 
      */
     @Export(name="organizationUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> organizationUnit;
 
     /**
-     * @return Department name. Default: Aliyun CDN.
+     * @return Department name. Default: `Aliyun` CDN.
      * 
      */
     public Output<Optional<String>> organizationUnit() {
@@ -447,8 +451,9 @@ public class Cert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.state);
     }
     /**
-     * The status of the certificate. Valid values:
+     * The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     * 
      * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      * 
      */
@@ -456,8 +461,9 @@ public class Cert extends com.pulumi.resources.CustomResource {
     private Output<String> status;
 
     /**
-     * @return The status of the certificate. Valid values:
+     * @return The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     * 
      * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      * 
      */

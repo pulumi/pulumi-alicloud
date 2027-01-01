@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Resource Manager Policies of the current Alibaba Cloud user.
 //
-// > **NOTE:**  Available in 1.86.0+.
+// > **NOTE:** Available since v1.86.0.
 //
 // ## Example Usage
 //
@@ -30,9 +30,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := resourcemanager.GetPolicies(ctx, &resourcemanager.GetPoliciesArgs{
-//				NameRegex:        pulumi.StringRef("tftest"),
-//				DescriptionRegex: "tftest_policy",
-//				PolicyType:       pulumi.StringRef("Custom"),
+//				NameRegex:  pulumi.StringRef("tftest"),
+//				PolicyType: pulumi.StringRef("Custom"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -69,15 +68,15 @@ type GetPoliciesArgs struct {
 type GetPoliciesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of policy IDs.
+	// (List) A list of policy IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of policy names.
+	// (List) A list of policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of policies. Each element contains the following attributes:
+	// A list of policies.
 	Policies []GetPoliciesPolicy `pulumi:"policies"`
-	// The type of the policy.
+	// (String) The type of the policy.
 	PolicyType *string `pulumi:"policyType"`
 }
 
@@ -122,7 +121,7 @@ func (o GetPoliciesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of policy IDs.
+// (List) A list of policy IDs.
 func (o GetPoliciesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -131,7 +130,7 @@ func (o GetPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of policy names.
+// (List) A list of policy names.
 func (o GetPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -140,12 +139,12 @@ func (o GetPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of policies. Each element contains the following attributes:
+// A list of policies.
 func (o GetPoliciesResultOutput) Policies() GetPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []GetPoliciesPolicy { return v.Policies }).(GetPoliciesPolicyArrayOutput)
 }
 
-// The type of the policy.
+// (String) The type of the policy.
 func (o GetPoliciesResultOutput) PolicyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.PolicyType }).(pulumi.StringPtrOutput)
 }

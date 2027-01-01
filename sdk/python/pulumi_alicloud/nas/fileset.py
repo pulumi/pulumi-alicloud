@@ -121,7 +121,7 @@ class _FilesetState:
         """
         Input properties used for looking up and filtering Fileset resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when Fileset was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when Fileset was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: The instance release protection attribute, which specifies whether the instance can be released through the console or API( DeleteFileset).
                - true: Enable instance release protection.
                - false (default): Turn off instance release protection
@@ -129,8 +129,8 @@ class _FilesetState:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[_builtins.str] file_system_path: The path of Fileset.
-        :param pulumi.Input[_builtins.str] fileset_id: Fileset ID
-        :param pulumi.Input[_builtins.str] status: The status of Fileset. Includes:
+        :param pulumi.Input[_builtins.str] fileset_id: (String) Fileset ID
+        :param pulumi.Input[_builtins.str] status: (String) The status of Fileset. Includes:
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -153,7 +153,7 @@ class _FilesetState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when Fileset was created.
+        (String) The time when Fileset was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -227,7 +227,7 @@ class _FilesetState:
     @pulumi.getter(name="filesetId")
     def fileset_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Fileset ID
+        (String) Fileset ID
         """
         return pulumi.get(self, "fileset_id")
 
@@ -239,7 +239,7 @@ class _FilesetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Fileset. Includes:
+        (String) The status of Fileset. Includes:
         """
         return pulumi.get(self, "status")
 
@@ -444,7 +444,7 @@ class Fileset(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when Fileset was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when Fileset was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: The instance release protection attribute, which specifies whether the instance can be released through the console or API( DeleteFileset).
                - true: Enable instance release protection.
                - false (default): Turn off instance release protection
@@ -452,8 +452,8 @@ class Fileset(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[_builtins.str] file_system_path: The path of Fileset.
-        :param pulumi.Input[_builtins.str] fileset_id: Fileset ID
-        :param pulumi.Input[_builtins.str] status: The status of Fileset. Includes:
+        :param pulumi.Input[_builtins.str] fileset_id: (String) Fileset ID
+        :param pulumi.Input[_builtins.str] status: (String) The status of Fileset. Includes:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -495,7 +495,7 @@ class Fileset(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when Fileset was created.
+        (String) The time when Fileset was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -545,7 +545,7 @@ class Fileset(pulumi.CustomResource):
     @pulumi.getter(name="filesetId")
     def fileset_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Fileset ID
+        (String) Fileset ID
         """
         return pulumi.get(self, "fileset_id")
 
@@ -553,7 +553,7 @@ class Fileset(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Fileset. Includes:
+        (String) The status of Fileset. Includes:
         """
         return pulumi.get(self, "status")
 

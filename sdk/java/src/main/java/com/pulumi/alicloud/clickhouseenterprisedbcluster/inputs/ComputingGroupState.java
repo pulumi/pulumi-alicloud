@@ -34,14 +34,14 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A list of computing group endpoint names.
+     * (List) A list of computing group endpoint names.
      * 
      */
     @Import(name="computingGroupEndpointNames")
     private @Nullable Output<List<String>> computingGroupEndpointNames;
 
     /**
-     * @return A list of computing group endpoint names.
+     * @return (List) A list of computing group endpoint names.
      * 
      */
     public Optional<Output<List<String>>> computingGroupEndpointNames() {
@@ -49,14 +49,14 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * List of computing group endpoints.
+     * (List) List of computing group endpoints.
      * 
      */
     @Import(name="computingGroupEndpoints")
     private @Nullable Output<List<String>> computingGroupEndpoints;
 
     /**
-     * @return List of computing group endpoints.
+     * @return (List) List of computing group endpoints.
      * 
      */
     public Optional<Output<List<String>>> computingGroupEndpoints() {
@@ -64,14 +64,14 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A resource property field representing the primary resource ID.
+     * (String) A resource property field representing the primary resource ID.
      * 
      */
     @Import(name="computingGroupId")
     private @Nullable Output<String> computingGroupId;
 
     /**
-     * @return A resource property field representing the primary resource ID.
+     * @return (String) A resource property field representing the primary resource ID.
      * 
      */
     public Optional<Output<String>> computingGroupId() {
@@ -79,14 +79,14 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * List of public endpoints for the computing group.
+     * (List) List of public endpoints for the computing group.
      * 
      */
     @Import(name="computingGroupPublicEndpoints")
     private @Nullable Output<List<String>> computingGroupPublicEndpoints;
 
     /**
-     * @return List of public endpoints for the computing group.
+     * @return (List) List of public endpoints for the computing group.
      * 
      */
     public Optional<Output<List<String>>> computingGroupPublicEndpoints() {
@@ -94,14 +94,14 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Computing group status.
+     * (String) Computing group status.
      * 
      */
     @Import(name="computingGroupStatus")
     private @Nullable Output<String> computingGroupStatus;
 
     /**
-     * @return Computing group status.
+     * @return (String) Computing group status.
      * 
      */
     public Optional<Output<String>> computingGroupStatus() {
@@ -239,7 +239,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupEndpointNames A list of computing group endpoint names.
+         * @param computingGroupEndpointNames (List) A list of computing group endpoint names.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupEndpointNames A list of computing group endpoint names.
+         * @param computingGroupEndpointNames (List) A list of computing group endpoint names.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupEndpointNames A list of computing group endpoint names.
+         * @param computingGroupEndpointNames (List) A list of computing group endpoint names.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupEndpoints List of computing group endpoints.
+         * @param computingGroupEndpoints (List) List of computing group endpoints.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupEndpoints List of computing group endpoints.
+         * @param computingGroupEndpoints (List) List of computing group endpoints.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupEndpoints List of computing group endpoints.
+         * @param computingGroupEndpoints (List) List of computing group endpoints.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupId A resource property field representing the primary resource ID.
+         * @param computingGroupId (String) A resource property field representing the primary resource ID.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupId A resource property field representing the primary resource ID.
+         * @param computingGroupId (String) A resource property field representing the primary resource ID.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupPublicEndpoints List of public endpoints for the computing group.
+         * @param computingGroupPublicEndpoints (List) List of public endpoints for the computing group.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupPublicEndpoints List of public endpoints for the computing group.
+         * @param computingGroupPublicEndpoints (List) List of public endpoints for the computing group.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupPublicEndpoints List of public endpoints for the computing group.
+         * @param computingGroupPublicEndpoints (List) List of public endpoints for the computing group.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupStatus Computing group status.
+         * @param computingGroupStatus (String) Computing group status.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class ComputingGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param computingGroupStatus Computing group status.
+         * @param computingGroupStatus (String) Computing group status.
          * 
          * @return builder
          * 

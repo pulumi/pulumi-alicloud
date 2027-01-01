@@ -245,17 +245,17 @@ namespace Pulumi.AliCloud.Ims
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Oidc Provider IDs.
+        /// (List) A list of Oidc Provider IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Oidc Providers.
+        /// (List) A list of name of Oidc Providers.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Oidc Provider Entries. Each element contains the following attributes:
+        /// A list of Oidc Provider Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOidcProvidersProviderResult> Providers;
 

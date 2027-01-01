@@ -13,67 +13,67 @@ namespace Pulumi.AliCloud.Ros.Inputs
     public sealed class StackInstancesStackInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Alibaba Cloud account ID where the stack instance is deployed.
+        /// (String) The Alibaba Cloud account ID where the stack instance is deployed.
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// The timestamp when drift detection was last performed.
+        /// (String) The timestamp when drift detection was last performed.
         /// </summary>
         [Input("driftDetectionTime")]
         public Input<string>? DriftDetectionTime { get; set; }
 
         /// <summary>
-        /// The ID of the last operation performed on this stack instance.
+        /// (String) The ID of the last operation performed on this stack instance.
         /// </summary>
         [Input("lastOperationId")]
         public Input<string>? LastOperationId { get; set; }
 
         /// <summary>
-        /// The Resource Directory folder ID (if applicable).
+        /// (String) The Resource Directory folder ID (if applicable).
         /// </summary>
         [Input("rdFolderId")]
         public Input<string>? RdFolderId { get; set; }
 
         /// <summary>
-        /// The region ID where the stack instance is deployed.
+        /// (String) The region ID where the stack instance is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+        /// (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
         /// </summary>
         [Input("stackDriftStatus")]
         public Input<string>? StackDriftStatus { get; set; }
 
         /// <summary>
-        /// The ID of the stack group to which this instance belongs.
+        /// (String) The ID of the stack group to which this instance belongs.
         /// </summary>
         [Input("stackGroupId")]
         public Input<string>? StackGroupId { get; set; }
 
         /// <summary>
-        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         [Input("stackGroupName")]
         public Input<string>? StackGroupName { get; set; }
 
         /// <summary>
-        /// The ID of the underlying stack.
+        /// (String) The ID of the underlying stack.
         /// </summary>
         [Input("stackId")]
         public Input<string>? StackId { get; set; }
 
         /// <summary>
-        /// The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+        /// (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The reason for the current status of the stack instance.
+        /// (String) The reason for the current status of the stack instance.
         /// </summary>
         [Input("statusReason")]
         public Input<string>? StatusReason { get; set; }

@@ -67,9 +67,9 @@ class _ValidationState:
         """
         Input properties used for looking up and filtering Validation resources.
 
-        :param pulumi.Input[_builtins.str] cert_identifier: The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
-        :param pulumi.Input[_builtins.int] certificate_id: The ID of the issued certificate.
-        :param pulumi.Input[_builtins.str] certificate_status: The status of the issued certificate.
+        :param pulumi.Input[_builtins.str] cert_identifier: (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        :param pulumi.Input[_builtins.int] certificate_id: (Int) The ID of the issued certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: (String) The status of the issued certificate.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the certificate instance whose application is being waited on.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] validation_record_ids: The IDs of the DNS records carrying the domain ownership validation information. The values themselves are never read; they exist so that Terraform creates the validation records before it starts waiting for issuance.
         """
@@ -88,7 +88,7 @@ class _ValidationState:
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -100,7 +100,7 @@ class _ValidationState:
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ID of the issued certificate.
+        (Int) The ID of the issued certificate.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -112,7 +112,7 @@ class _ValidationState:
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the issued certificate.
+        (String) The status of the issued certificate.
         """
         return pulumi.get(self, "certificate_status")
 
@@ -398,9 +398,9 @@ class Validation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cert_identifier: The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
-        :param pulumi.Input[_builtins.int] certificate_id: The ID of the issued certificate.
-        :param pulumi.Input[_builtins.str] certificate_status: The status of the issued certificate.
+        :param pulumi.Input[_builtins.str] cert_identifier: (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        :param pulumi.Input[_builtins.int] certificate_id: (Int) The ID of the issued certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: (String) The status of the issued certificate.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the certificate instance whose application is being waited on.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] validation_record_ids: The IDs of the DNS records carrying the domain ownership validation information. The values themselves are never read; they exist so that Terraform creates the validation records before it starts waiting for issuance.
         """
@@ -435,7 +435,7 @@ class Validation(pulumi.CustomResource):
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -443,7 +443,7 @@ class Validation(pulumi.CustomResource):
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The ID of the issued certificate.
+        (Int) The ID of the issued certificate.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -451,7 +451,7 @@ class Validation(pulumi.CustomResource):
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the issued certificate.
+        (String) The status of the issued certificate.
         """
         return pulumi.get(self, "certificate_status")
 

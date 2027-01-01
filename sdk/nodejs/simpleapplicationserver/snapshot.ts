@@ -107,7 +107,7 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public readonly snapshotName: pulumi.Output<string>;
     /**
-     * The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+     * (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -157,7 +157,7 @@ export interface SnapshotState {
      */
     snapshotName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+     * (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -33,7 +33,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      * 
@@ -43,7 +43,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * @return Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      * 
@@ -54,14 +54,14 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      * 
      */
     @Import(name="resourceGroupName")
     private @Nullable Output<String> resourceGroupName;
 
     /**
-     * @return The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * @return The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      * 
      */
     public Optional<Output<String>> resourceGroupName() {
@@ -132,7 +132,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+         * @param name Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+         * @param name Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupName The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+         * @param resourceGroupName The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupName The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+         * @param resourceGroupName The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
          * 
          * @return builder
          * 

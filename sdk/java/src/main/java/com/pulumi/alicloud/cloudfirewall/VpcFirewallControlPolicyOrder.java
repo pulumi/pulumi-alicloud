@@ -81,7 +81,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudfirewall/vpcFirewallControlPolicyOrder:VpcFirewallControlPolicyOrder")
 public class VpcFirewallControlPolicyOrder extends com.pulumi.resources.CustomResource {
     /**
-     * The unique identifier ID of the access control policy.&#92;
+     * The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      * 
      */
@@ -89,7 +89,7 @@ public class VpcFirewallControlPolicyOrder extends com.pulumi.resources.CustomRe
     private Output<String> aclUuid;
 
     /**
-     * @return The unique identifier ID of the access control policy.&#92;
+     * @return The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      * 
      */

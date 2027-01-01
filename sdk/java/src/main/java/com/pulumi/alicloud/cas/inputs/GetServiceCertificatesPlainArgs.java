@@ -62,7 +62,7 @@ public final class GetServiceCertificatesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+     * The language of the content within the request and response.
      * 
      * @deprecated Field `lang` has been deprecated from provider version 1.232.0.
      * 
@@ -72,7 +72,7 @@ public final class GetServiceCertificatesPlainArgs extends com.pulumi.resources.
     private @Nullable String lang;
 
     /**
-     * @return The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+     * @return The language of the content within the request and response.
      * 
      * @deprecated Field `lang` has been deprecated from provider version 1.232.0.
      * 
@@ -185,7 +185,7 @@ public final class GetServiceCertificatesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param lang The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+         * @param lang The language of the content within the request and response.
          * 
          * @return builder
          * 

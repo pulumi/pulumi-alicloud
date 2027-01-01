@@ -19,21 +19,19 @@ namespace Pulumi.AliCloud.Log.Inputs
         public Input<string>? Alias { get; set; }
 
         /// <summary>
-        /// Whether to enable statistics. default to true.
-        /// 
-        /// &gt; **Note:** At least one of the "FullText" and "FieldSearch" should be specified.
+        /// Whether to enable statistics. default to `True`.
         /// </summary>
         [Input("docValue")]
         public Input<bool>? DocValue { get; set; }
 
         /// <summary>
-        /// When using the JsonKeys field, this field is required.
+        /// When using the `JsonKeys` field, this field is required.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        /// The type of one field. Valid values: `Long`, `Text`, `Double`. Default to `Long`
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Waf.Outputs
     public sealed class GetCertificatesCertificateResult
     {
         /// <summary>
-        /// Certificate recording ID.
+        /// (String) Certificate recording ID.
         /// </summary>
         public readonly string CertificateId;
         /// <summary>
-        /// Your certificate name.
+        /// (String) Your certificate name.
         /// </summary>
         public readonly string CertificateName;
         /// <summary>
-        /// Certificate bound to the domain name.
+        /// (String) Certificate bound to the domain name.
         /// </summary>
         public readonly string CommonName;
         /// <summary>
@@ -30,14 +30,20 @@ namespace Pulumi.AliCloud.Waf.Outputs
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The ID of the Certificate.
+        /// (String) The ID of the Certificate.
         /// </summary>
         public readonly string Id;
         /// <summary>
         /// WAF instance ID.
         /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// (Bool) Indicates whether the certificate is in use.
+        /// </summary>
         public readonly bool IsUsing;
+        /// <summary>
+        /// (List) The Subject Alternative Names (SAN) of the certificate.
+        /// </summary>
         public readonly ImmutableArray<string> Sans;
 
         [OutputConstructor]

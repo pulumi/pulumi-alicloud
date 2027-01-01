@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketLifecycleRuleExpiration {
     /**
-     * @return Date after which the rule to take effect. The format is like 2017-03-09.
+     * @return (String) Date after which the rule to take effect. The format is like 2017-03-09.
      * 
      */
     private String date;
     /**
-     * @return Indicate the number of days after the last object update until the rules take effect.
+     * @return (Int) Indicate the number of days after the last object update until the rules take effect.
      * 
      */
     private Integer days;
 
     private GetBucketsBucketLifecycleRuleExpiration() {}
     /**
-     * @return Date after which the rule to take effect. The format is like 2017-03-09.
+     * @return (String) Date after which the rule to take effect. The format is like 2017-03-09.
      * 
      */
     public String date() {
         return this.date;
     }
     /**
-     * @return Indicate the number of days after the last object update until the rules take effect.
+     * @return (Int) Indicate the number of days after the last object update until the rules take effect.
      * 
      */
     public Integer days() {

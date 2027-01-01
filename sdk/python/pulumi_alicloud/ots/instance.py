@@ -35,22 +35,22 @@ class InstanceArgs:
                * `Vpc` - Only can the attached VPC allow to access the instance.
                * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
                
-               Default to "Any".
+               Default to `Any`.
         :param pulumi.Input[_builtins.str] description: The description of the instance. Currently, it does not support modifying.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         :param pulumi.Input[_builtins.str] name: The name of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_source_acls: The set of request sources that are allowed access. Valid optional values:
                * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
                
-               Default to ["TRUST_PROXY"].
+               Default to `TRUST_PROXY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_type_acls: The set of network types that are allowed access. Valid optional values:
                * `CLASSIC` - Classic network.
                * `VPC` - VPC network.
                * `INTERNET` - Public internet.
                
-               Default to ["VPC", "CLASSIC", "INTERNET"].
+               Default to `VPC`, `CLASSIC`, `INTERNET`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group the instance belongs to.
-               Default to Alibaba Cloud default resource group.
+               If not set, the Alibaba Cloud default resource group is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the instance.
         """
         if accessed_by is not None:
@@ -79,7 +79,7 @@ class InstanceArgs:
         * `Vpc` - Only can the attached VPC allow to access the instance.
         * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 
-        Default to "Any".
+        Default to `Any`.
         """
         return pulumi.get(self, "accessed_by")
 
@@ -103,7 +103,7 @@ class InstanceArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -130,7 +130,7 @@ class InstanceArgs:
         The set of request sources that are allowed access. Valid optional values:
         * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 
-        Default to ["TRUST_PROXY"].
+        Default to `TRUST_PROXY`.
         """
         return pulumi.get(self, "network_source_acls")
 
@@ -147,7 +147,7 @@ class InstanceArgs:
         * `VPC` - VPC network.
         * `INTERNET` - Public internet.
 
-        Default to ["VPC", "CLASSIC", "INTERNET"].
+        Default to `VPC`, `CLASSIC`, `INTERNET`.
         """
         return pulumi.get(self, "network_type_acls")
 
@@ -160,7 +160,7 @@ class InstanceArgs:
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The resource group the instance belongs to.
-        Default to Alibaba Cloud default resource group.
+        If not set, the Alibaba Cloud default resource group is used.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -200,22 +200,22 @@ class _InstanceState:
                * `Vpc` - Only can the attached VPC allow to access the instance.
                * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
                
-               Default to "Any".
+               Default to `Any`.
         :param pulumi.Input[_builtins.str] description: The description of the instance. Currently, it does not support modifying.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         :param pulumi.Input[_builtins.str] name: The name of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_source_acls: The set of request sources that are allowed access. Valid optional values:
                * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
                
-               Default to ["TRUST_PROXY"].
+               Default to `TRUST_PROXY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_type_acls: The set of network types that are allowed access. Valid optional values:
                * `CLASSIC` - Classic network.
                * `VPC` - VPC network.
                * `INTERNET` - Public internet.
                
-               Default to ["VPC", "CLASSIC", "INTERNET"].
+               Default to `VPC`, `CLASSIC`, `INTERNET`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group the instance belongs to.
-               Default to Alibaba Cloud default resource group.
+               If not set, the Alibaba Cloud default resource group is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the instance.
         """
         if accessed_by is not None:
@@ -244,7 +244,7 @@ class _InstanceState:
         * `Vpc` - Only can the attached VPC allow to access the instance.
         * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 
-        Default to "Any".
+        Default to `Any`.
         """
         return pulumi.get(self, "accessed_by")
 
@@ -268,7 +268,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -295,7 +295,7 @@ class _InstanceState:
         The set of request sources that are allowed access. Valid optional values:
         * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 
-        Default to ["TRUST_PROXY"].
+        Default to `TRUST_PROXY`.
         """
         return pulumi.get(self, "network_source_acls")
 
@@ -312,7 +312,7 @@ class _InstanceState:
         * `VPC` - VPC network.
         * `INTERNET` - Public internet.
 
-        Default to ["VPC", "CLASSIC", "INTERNET"].
+        Default to `VPC`, `CLASSIC`, `INTERNET`.
         """
         return pulumi.get(self, "network_type_acls")
 
@@ -325,7 +325,7 @@ class _InstanceState:
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The resource group the instance belongs to.
-        Default to Alibaba Cloud default resource group.
+        If not set, the Alibaba Cloud default resource group is used.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -409,22 +409,22 @@ class Instance(pulumi.CustomResource):
                * `Vpc` - Only can the attached VPC allow to access the instance.
                * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
                
-               Default to "Any".
+               Default to `Any`.
         :param pulumi.Input[_builtins.str] description: The description of the instance. Currently, it does not support modifying.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         :param pulumi.Input[_builtins.str] name: The name of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_source_acls: The set of request sources that are allowed access. Valid optional values:
                * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
                
-               Default to ["TRUST_PROXY"].
+               Default to `TRUST_PROXY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_type_acls: The set of network types that are allowed access. Valid optional values:
                * `CLASSIC` - Classic network.
                * `VPC` - VPC network.
                * `INTERNET` - Public internet.
                
-               Default to ["VPC", "CLASSIC", "INTERNET"].
+               Default to `VPC`, `CLASSIC`, `INTERNET`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group the instance belongs to.
-               Default to Alibaba Cloud default resource group.
+               If not set, the Alibaba Cloud default resource group is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the instance.
         """
         ...
@@ -544,22 +544,22 @@ class Instance(pulumi.CustomResource):
                * `Vpc` - Only can the attached VPC allow to access the instance.
                * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
                
-               Default to "Any".
+               Default to `Any`.
         :param pulumi.Input[_builtins.str] description: The description of the instance. Currently, it does not support modifying.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         :param pulumi.Input[_builtins.str] name: The name of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_source_acls: The set of request sources that are allowed access. Valid optional values:
                * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
                
-               Default to ["TRUST_PROXY"].
+               Default to `TRUST_PROXY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_type_acls: The set of network types that are allowed access. Valid optional values:
                * `CLASSIC` - Classic network.
                * `VPC` - VPC network.
                * `INTERNET` - Public internet.
                
-               Default to ["VPC", "CLASSIC", "INTERNET"].
+               Default to `VPC`, `CLASSIC`, `INTERNET`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group the instance belongs to.
-               Default to Alibaba Cloud default resource group.
+               If not set, the Alibaba Cloud default resource group is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -607,7 +607,7 @@ class Instance(pulumi.CustomResource):
         * `Vpc` - Only can the attached VPC allow to access the instance.
         * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 
-        Default to "Any".
+        Default to `Any`.
         """
         return pulumi.get(self, "accessed_by")
 
@@ -623,7 +623,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -642,7 +642,7 @@ class Instance(pulumi.CustomResource):
         The set of request sources that are allowed access. Valid optional values:
         * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 
-        Default to ["TRUST_PROXY"].
+        Default to `TRUST_PROXY`.
         """
         return pulumi.get(self, "network_source_acls")
 
@@ -655,7 +655,7 @@ class Instance(pulumi.CustomResource):
         * `VPC` - VPC network.
         * `INTERNET` - Public internet.
 
-        Default to ["VPC", "CLASSIC", "INTERNET"].
+        Default to `VPC`, `CLASSIC`, `INTERNET`.
         """
         return pulumi.get(self, "network_type_acls")
 
@@ -664,7 +664,7 @@ class Instance(pulumi.CustomResource):
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
         The resource group the instance belongs to.
-        Default to Alibaba Cloud default resource group.
+        If not set, the Alibaba Cloud default resource group is used.
         """
         return pulumi.get(self, "resource_group_id")
 

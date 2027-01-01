@@ -101,7 +101,7 @@ export class DBCluster extends pulumi.CustomResource {
      */
     declare public readonly computeResource: pulumi.Output<string | undefined>;
     /**
-     * The connection string of the cluster.
+     * (String) The connection string of the cluster.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -109,7 +109,7 @@ export class DBCluster extends pulumi.CustomResource {
      */
     declare public readonly dbClusterCategory: pulumi.Output<string>;
     /**
-     * It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+     * It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
      *
      * @deprecated It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
      */
@@ -174,26 +174,31 @@ export class DBCluster extends pulumi.CustomResource {
      */
     declare public readonly mode: pulumi.Output<string>;
     /**
-     * The modify type.
+     * The modification type. Supported values:
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      */
     declare public readonly modifyType: pulumi.Output<string | undefined>;
     /**
-     * Field `payType` has been deprecated. New field `paymentType` instead.
+     * Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      *
      * @deprecated Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
      */
     declare public readonly payType: pulumi.Output<string>;
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+     *
+     * > **NOTE:** The `paymentType` supports updating from v1.166.0+.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the ADB cluster.
+     * (String, Available since v1.196.0) The connection port of the ADB cluster.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
@@ -209,7 +214,7 @@ export class DBCluster extends pulumi.CustomResource {
      */
     declare public readonly securityIps: pulumi.Output<string[]>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -343,7 +348,7 @@ export interface DBClusterState {
      */
     computeResource?: pulumi.Input<string | undefined>;
     /**
-     * The connection string of the cluster.
+     * (String) The connection string of the cluster.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -351,7 +356,7 @@ export interface DBClusterState {
      */
     dbClusterCategory?: pulumi.Input<string | undefined>;
     /**
-     * It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+     * It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
      *
      * @deprecated It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
      */
@@ -416,26 +421,31 @@ export interface DBClusterState {
      */
     mode?: pulumi.Input<string | undefined>;
     /**
-     * The modify type.
+     * The modification type. Supported values:
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
-     * Field `payType` has been deprecated. New field `paymentType` instead.
+     * Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      *
      * @deprecated Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
      */
     payType?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+     *
+     * > **NOTE:** The `paymentType` supports updating from v1.166.0+.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the ADB cluster.
+     * (String, Available since v1.196.0) The connection port of the ADB cluster.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -451,7 +461,7 @@ export interface DBClusterState {
      */
     securityIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -497,7 +507,7 @@ export interface DBClusterArgs {
      */
     dbClusterCategory: pulumi.Input<string>;
     /**
-     * It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+     * It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
      *
      * @deprecated It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
      */
@@ -562,21 +572,26 @@ export interface DBClusterArgs {
      */
     mode: pulumi.Input<string>;
     /**
-     * The modify type.
+     * The modification type. Supported values:
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
-     * Field `payType` has been deprecated. New field `paymentType` instead.
+     * Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      *
      * @deprecated Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
      */
     payType?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+     *
+     * > **NOTE:** The `paymentType` supports updating from v1.166.0+.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      */
     period?: pulumi.Input<number | undefined>;

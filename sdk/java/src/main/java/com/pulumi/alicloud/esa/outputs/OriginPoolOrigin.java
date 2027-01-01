@@ -45,7 +45,7 @@ public final class OriginPoolOrigin {
      */
     private @Nullable String name;
     /**
-     * @return Origin ID.
+     * @return (String) Origin ID.
      * 
      */
     private @Nullable String originId;
@@ -104,7 +104,7 @@ public final class OriginPoolOrigin {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Origin ID.
+     * @return (String) Origin ID.
      * 
      */
     public Optional<String> originId() {

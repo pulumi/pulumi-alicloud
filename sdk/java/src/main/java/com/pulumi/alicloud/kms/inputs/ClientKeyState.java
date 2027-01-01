@@ -31,14 +31,14 @@ public final class ClientKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
+     * (String) Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
+     * @return (String) Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -156,7 +156,7 @@ public final class ClientKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
+         * @param createTime (String) Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ClientKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
+         * @param createTime (String) Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
          * 
          * @return builder
          * 

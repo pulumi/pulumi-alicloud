@@ -43,16 +43,16 @@ class AccountArgs:
         :param pulumi.Input[_builtins.str] account_lock_state: The lock status of the account. Valid values:
                - `UnLock`: The account is not locked.
                - `Lock`: The account is locked.
-        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
                - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
                - Be 8 to 32 characters in length.
                - Special characters include !@#$%^&*()_+-=.
         :param pulumi.Input[_builtins.str] account_password_valid_time: The time when the password for the database account expires.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
         """
         pulumi.set(__self__, "account_name", account_name)
@@ -134,7 +134,7 @@ class AccountArgs:
     @pulumi.getter(name="accountPassword")
     def account_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
         - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
         - Be 8 to 32 characters in length.
         - Special characters include !@#$%^&*()_+-=.
@@ -162,7 +162,7 @@ class AccountArgs:
     def account_password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "account_password_wo")
 
@@ -174,7 +174,7 @@ class AccountArgs:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -186,7 +186,7 @@ class AccountArgs:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+        The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         """
         return pulumi.get(self, "account_type")
 
@@ -198,7 +198,7 @@ class AccountArgs:
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -247,20 +247,20 @@ class _AccountState:
                - Consists of lowercase letters, numbers, or underscores.
                - The length is 2 to 16 characters.
                - You cannot use some reserved usernames, such as root and admin.
-        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
                - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
                - Be 8 to 32 characters in length.
                - Special characters include !@#$%^&*()_+-=.
         :param pulumi.Input[_builtins.str] account_password_valid_time: The time when the password for the database account expires.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The cluster ID.
-        :param pulumi.Input[_builtins.str] dynamodb_auth_password: (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        :param pulumi.Input[_builtins.str] dynamodb_auth_password: (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.265.0) The status of the database account.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.265.0) The status of the database account.
         """
         if account_description is not None:
             pulumi.set(__self__, "account_description", account_description)
@@ -335,7 +335,7 @@ class _AccountState:
     @pulumi.getter(name="accountPassword")
     def account_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
         - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
         - Be 8 to 32 characters in length.
         - Special characters include !@#$%^&*()_+-=.
@@ -363,7 +363,7 @@ class _AccountState:
     def account_password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "account_password_wo")
 
@@ -375,7 +375,7 @@ class _AccountState:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -387,7 +387,7 @@ class _AccountState:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+        The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         """
         return pulumi.get(self, "account_type")
 
@@ -411,7 +411,7 @@ class _AccountState:
     @pulumi.getter(name="dynamodbAuthPassword")
     def dynamodb_auth_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+        (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
         """
         return pulumi.get(self, "dynamodb_auth_password")
 
@@ -423,7 +423,7 @@ class _AccountState:
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -447,7 +447,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.265.0) The status of the database account.
+        (String, Available since v1.265.0) The status of the database account.
         """
         return pulumi.get(self, "status")
 
@@ -487,6 +487,8 @@ class Account(pulumi.CustomResource):
 
         > **NOTE:** The DynamoDB type account does not support deletion. When destroying the Terraform resource, the DynamoDB account will be removed from state but not deleted from the cloud.
 
+        > **NOTE:** The password source (`account_password`, `account_password_wo` or `kms_encrypted_password`) and the write-only companion `account_password_wo_version` are not returned by the API and must be manually configured after import.
+
         ## Example Usage
 
         ```python
@@ -529,6 +531,8 @@ class Account(pulumi.CustomResource):
         $ pulumi import alicloud:polardb/account:Account example <db_cluster_id>:<account_name>
         ```
 
+        After importing, configure a password source (`account_password`, `account_password_wo` or `kms_encrypted_password`) manually; for write-only passwords also configure the matching `account_password_wo_version`.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -541,17 +545,17 @@ class Account(pulumi.CustomResource):
                - Consists of lowercase letters, numbers, or underscores.
                - The length is 2 to 16 characters.
                - You cannot use some reserved usernames, such as root and admin.
-        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
                - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
                - Be 8 to 32 characters in length.
                - Special characters include !@#$%^&*()_+-=.
         :param pulumi.Input[_builtins.str] account_password_valid_time: The time when the password for the database account expires.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The cluster ID.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
         """
         ...
@@ -573,6 +577,8 @@ class Account(pulumi.CustomResource):
 
         > **NOTE:** The DynamoDB type account does not support deletion. When destroying the Terraform resource, the DynamoDB account will be removed from state but not deleted from the cloud.
 
+        > **NOTE:** The password source (`account_password`, `account_password_wo` or `kms_encrypted_password`) and the write-only companion `account_password_wo_version` are not returned by the API and must be manually configured after import.
+
         ## Example Usage
 
         ```python
@@ -614,6 +620,8 @@ class Account(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:polardb/account:Account example <db_cluster_id>:<account_name>
         ```
+
+        After importing, configure a password source (`account_password`, `account_password_wo` or `kms_encrypted_password`) manually; for write-only passwords also configure the matching `account_password_wo_version`.
 
 
         :param str resource_name: The name of the resource.
@@ -709,20 +717,20 @@ class Account(pulumi.CustomResource):
                - Consists of lowercase letters, numbers, or underscores.
                - The length is 2 to 16 characters.
                - You cannot use some reserved usernames, such as root and admin.
-        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        :param pulumi.Input[_builtins.str] account_password: The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
                - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
                - Be 8 to 32 characters in length.
                - Special characters include !@#$%^&*()_+-=.
         :param pulumi.Input[_builtins.str] account_password_valid_time: The time when the password for the database account expires.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[_builtins.str] account_type: The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The cluster ID.
-        :param pulumi.Input[_builtins.str] dynamodb_auth_password: (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        :param pulumi.Input[_builtins.str] dynamodb_auth_password: (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.265.0) The status of the database account.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.265.0) The status of the database account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -809,7 +817,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="accountPassword")
     def account_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. Must  meet the following requirements:
+        The account password. It conflicts with `kms_encrypted_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
         - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
         - Be 8 to 32 characters in length.
         - Special characters include !@#$%^&*()_+-=.
@@ -829,7 +837,7 @@ class Account(pulumi.CustomResource):
     def account_password_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "account_password_wo")
 
@@ -837,7 +845,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -845,7 +853,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+        The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         """
         return pulumi.get(self, "account_type")
 
@@ -861,7 +869,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="dynamodbAuthPassword")
     def dynamodb_auth_password(self) -> pulumi.Output[_builtins.str]:
         """
-        (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+        (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
         """
         return pulumi.get(self, "dynamodb_auth_password")
 
@@ -869,7 +877,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set.
+        An KMS encrypts password used to a db account. It conflicts with `account_password` and `account_password_wo`, and one of `account_password`, `kms_encrypted_password` and `account_password_wo` must be set. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -885,7 +893,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.265.0) The status of the database account.
+        (String, Available since v1.265.0) The status of the database account.
         """
         return pulumi.get(self, "status")
 

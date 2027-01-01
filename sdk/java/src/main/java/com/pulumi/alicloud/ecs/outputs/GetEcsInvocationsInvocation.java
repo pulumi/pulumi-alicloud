@@ -14,47 +14,47 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsInvocationsInvocation {
     /**
-     * @return The Base64-encoded command content.
+     * @return (String) The Base64-encoded command content.
      * 
      */
     private String commandContent;
     /**
-     * @return The ID of the command.
+     * @return The execution ID of the command.
      * 
      */
     private String commandId;
     /**
-     * @return The name of the command.
+     * @return (String) The name of the command.
      * 
      */
     private String commandName;
     /**
-     * @return The type of the command.
+     * @return (String) The type of the command.
      * 
      */
     private String commandType;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+     * @return (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
      * 
      */
     private String frequency;
     /**
-     * @return The ID of the Invocation.
+     * @return (String) The ID of the Invocation.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Invocation.
+     * @return (String) The ID of the Invocation.
      * 
      */
     private String invocationId;
     /**
-     * @return The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+     * @return (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
      * 
      */
     private String invocationStatus;
@@ -64,90 +64,90 @@ public final class GetEcsInvocationsInvocation {
      */
     private List<GetEcsInvocationsInvocationInvokeInstance> invokeInstances;
     /**
-     * @return The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+     * @return The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
      * 
      */
     private String invokeStatus;
     /**
-     * @return The custom parameters in the command.
+     * @return (String) The custom parameters in the command.
      * 
      */
     private String parameters;
     /**
-     * @return Indicates the execution mode of the command.
+     * @return (String) Indicates the execution mode of the command.
      * 
      */
     private String repeatMode;
     /**
-     * @return Indicates whether the commands are to be automatically run.
+     * @return (Bool) Indicates whether the commands are to be automatically run.
      * 
      */
     private Boolean timed;
     /**
-     * @return The username that was used to run the command on the instance.
+     * @return (String) The username that was used to run the command on the instance.
      * 
      */
     private String username;
 
     private GetEcsInvocationsInvocation() {}
     /**
-     * @return The Base64-encoded command content.
+     * @return (String) The Base64-encoded command content.
      * 
      */
     public String commandContent() {
         return this.commandContent;
     }
     /**
-     * @return The ID of the command.
+     * @return The execution ID of the command.
      * 
      */
     public String commandId() {
         return this.commandId;
     }
     /**
-     * @return The name of the command.
+     * @return (String) The name of the command.
      * 
      */
     public String commandName() {
         return this.commandName;
     }
     /**
-     * @return The type of the command.
+     * @return (String) The type of the command.
      * 
      */
     public String commandType() {
         return this.commandType;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+     * @return (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
      * 
      */
     public String frequency() {
         return this.frequency;
     }
     /**
-     * @return The ID of the Invocation.
+     * @return (String) The ID of the Invocation.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Invocation.
+     * @return (String) The ID of the Invocation.
      * 
      */
     public String invocationId() {
         return this.invocationId;
     }
     /**
-     * @return The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+     * @return (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
      * 
      */
     public String invocationStatus() {
@@ -161,35 +161,35 @@ public final class GetEcsInvocationsInvocation {
         return this.invokeInstances;
     }
     /**
-     * @return The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+     * @return The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
      * 
      */
     public String invokeStatus() {
         return this.invokeStatus;
     }
     /**
-     * @return The custom parameters in the command.
+     * @return (String) The custom parameters in the command.
      * 
      */
     public String parameters() {
         return this.parameters;
     }
     /**
-     * @return Indicates the execution mode of the command.
+     * @return (String) Indicates the execution mode of the command.
      * 
      */
     public String repeatMode() {
         return this.repeatMode;
     }
     /**
-     * @return Indicates whether the commands are to be automatically run.
+     * @return (Bool) Indicates whether the commands are to be automatically run.
      * 
      */
     public Boolean timed() {
         return this.timed;
     }
     /**
-     * @return The username that was used to run the command on the instance.
+     * @return (String) The username that was used to run the command on the instance.
      * 
      */
     public String username() {

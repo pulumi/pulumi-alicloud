@@ -40,7 +40,7 @@ class AiInstanceArgs:
         The set of arguments for constructing a AiInstance resource.
 
         :param pulumi.Input[_builtins.str] app_name: The name of the new AI application.
-        :param pulumi.Input[_builtins.str] app_type: Application type. Currently, only `supabase` is supported.
+        :param pulumi.Input[_builtins.str] app_type: Application type. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input['AiInstanceAuthConfigListArgs']]] auth_config_lists: Authentication information list. See `auth_config_list` below.
         :param pulumi.Input[_builtins.str] ca_type: The type of the certificate. Currently, only `custom` is supported. A custom certificate is used.
                
@@ -109,7 +109,7 @@ class AiInstanceArgs:
     @pulumi.getter(name="appType")
     def app_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Application type. Currently, only `supabase` is supported.
+        Application type. Supported values:
         """
         return pulumi.get(self, "app_type")
 
@@ -305,7 +305,7 @@ class _AiInstanceState:
         Input properties used for looking up and filtering AiInstance resources.
 
         :param pulumi.Input[_builtins.str] app_name: The name of the new AI application.
-        :param pulumi.Input[_builtins.str] app_type: Application type. Currently, only `supabase` is supported.
+        :param pulumi.Input[_builtins.str] app_type: Application type. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input['AiInstanceAuthConfigListArgs']]] auth_config_lists: Authentication information list. See `auth_config_list` below.
         :param pulumi.Input[_builtins.str] ca_type: The type of the certificate. Currently, only `custom` is supported. A custom certificate is used.
                
@@ -376,7 +376,7 @@ class _AiInstanceState:
     @pulumi.getter(name="appType")
     def app_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application type. Currently, only `supabase` is supported.
+        Application type. Supported values:
         """
         return pulumi.get(self, "app_type")
 
@@ -620,7 +620,7 @@ class AiInstance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_name: The name of the new AI application.
-        :param pulumi.Input[_builtins.str] app_type: Application type. Currently, only `supabase` is supported.
+        :param pulumi.Input[_builtins.str] app_type: Application type. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['AiInstanceAuthConfigListArgs', 'AiInstanceAuthConfigListArgsDict', 'outputs.AiInstanceAuthConfigList']]]] auth_config_lists: Authentication information list. See `auth_config_list` below.
         :param pulumi.Input[_builtins.str] ca_type: The type of the certificate. Currently, only `custom` is supported. A custom certificate is used.
                
@@ -788,7 +788,7 @@ class AiInstance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_name: The name of the new AI application.
-        :param pulumi.Input[_builtins.str] app_type: Application type. Currently, only `supabase` is supported.
+        :param pulumi.Input[_builtins.str] app_type: Application type. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['AiInstanceAuthConfigListArgs', 'AiInstanceAuthConfigListArgsDict', 'outputs.AiInstanceAuthConfigList']]]] auth_config_lists: Authentication information list. See `auth_config_list` below.
         :param pulumi.Input[_builtins.str] ca_type: The type of the certificate. Currently, only `custom` is supported. A custom certificate is used.
                
@@ -881,7 +881,7 @@ class AiInstance(pulumi.CustomResource):
     @pulumi.getter(name="appType")
     def app_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Application type. Currently, only `supabase` is supported.
+        Application type. Supported values:
         """
         return pulumi.get(self, "app_type")
 

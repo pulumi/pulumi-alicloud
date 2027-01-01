@@ -66,10 +66,10 @@ type GetDdosCooInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of apis. Each element contains the following attributes:
+	// A list of apis.
 	Instances []GetDdosCooInstancesInstance `pulumi:"instances"`
 	NameRegex *string                       `pulumi:"nameRegex"`
-	// A list of instance names.
+	// (List) A list of instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -117,7 +117,7 @@ func (o GetDdosCooInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of apis. Each element contains the following attributes:
+// A list of apis.
 func (o GetDdosCooInstancesResultOutput) Instances() GetDdosCooInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesResult) []GetDdosCooInstancesInstance { return v.Instances }).(GetDdosCooInstancesInstanceArrayOutput)
 }
@@ -126,7 +126,7 @@ func (o GetDdosCooInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of instance names.
+// (List) A list of instance names.
 func (o GetDdosCooInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

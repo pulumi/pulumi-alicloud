@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Click House Regions of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.138.0+.
+// > **NOTE:** Available since v1.138.0.
 //
 // ## Example Usage
 //
@@ -60,11 +60,11 @@ func GetRegions(ctx *pulumi.Context, args *GetRegionsArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getRegions.
 type GetRegionsArgs struct {
-	// Set to true to match only the region configured in the provider. Default value: `true`.
+	// Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
 	Current *bool `pulumi:"current"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// You can use specified regionId to find the region and available zones information that supports ClickHouse.
+	// You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
 	RegionId *string `pulumi:"regionId"`
 }
 
@@ -72,10 +72,12 @@ type GetRegionsArgs struct {
 type GetRegionsResult struct {
 	Current *bool `pulumi:"current"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string             `pulumi:"id"`
-	OutputFile *string            `pulumi:"outputFile"`
-	RegionId   *string            `pulumi:"regionId"`
-	Regions    []GetRegionsRegion `pulumi:"regions"`
+	Id         string  `pulumi:"id"`
+	OutputFile *string `pulumi:"outputFile"`
+	// (String) The Region ID.
+	RegionId *string `pulumi:"regionId"`
+	// A list of Click House Regions.
+	Regions []GetRegionsRegion `pulumi:"regions"`
 }
 
 func GetRegionsOutput(ctx *pulumi.Context, args GetRegionsOutputArgs, opts ...pulumi.InvokeOption) GetRegionsResultOutput {
@@ -85,11 +87,11 @@ func GetRegionsOutput(ctx *pulumi.Context, args GetRegionsOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getRegions.
 type GetRegionsOutputArgs struct {
-	// Set to true to match only the region configured in the provider. Default value: `true`.
+	// Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
 	Current pulumi.BoolPtrInput `pulumi:"current"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// You can use specified regionId to find the region and available zones information that supports ClickHouse.
+	// You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
 }
 
@@ -125,10 +127,12 @@ func (o GetRegionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The Region ID.
 func (o GetRegionsResultOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegionsResult) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
+// A list of Click House Regions.
 func (o GetRegionsResultOutput) Regions() GetRegionsRegionArrayOutput {
 	return o.ApplyT(func(v GetRegionsResult) []GetRegionsRegion { return v.Regions }).(GetRegionsRegionArrayOutput)
 }

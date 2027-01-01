@@ -150,7 +150,7 @@ import (
 type SuspendProcess struct {
 	pulumi.CustomResourceState
 
-	// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+	// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
 	Process pulumi.StringOutput `pulumi:"process"`
 	// ID of the scaling group.
 	ScalingGroupId pulumi.StringOutput `pulumi:"scalingGroupId"`
@@ -192,14 +192,14 @@ func GetSuspendProcess(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SuspendProcess resources.
 type suspendProcessState struct {
-	// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+	// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
 	Process *string `pulumi:"process"`
 	// ID of the scaling group.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 }
 
 type SuspendProcessState struct {
-	// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+	// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
 	Process pulumi.StringPtrInput
 	// ID of the scaling group.
 	ScalingGroupId pulumi.StringPtrInput
@@ -216,7 +216,7 @@ func SuspendProcessExists(ctx *pulumi.Context,
 }
 
 type suspendProcessArgs struct {
-	// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+	// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
 	Process string `pulumi:"process"`
 	// ID of the scaling group.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
@@ -224,7 +224,7 @@ type suspendProcessArgs struct {
 
 // The set of arguments for constructing a SuspendProcess resource.
 type SuspendProcessArgs struct {
-	// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+	// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
 	Process pulumi.StringInput
 	// ID of the scaling group.
 	ScalingGroupId pulumi.StringInput
@@ -317,7 +317,7 @@ func (o SuspendProcessOutput) ToSuspendProcessOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
 func (o SuspendProcessOutput) Process() pulumi.StringOutput {
 	return o.ApplyT(func(v *SuspendProcess) pulumi.StringOutput { return v.Process }).(pulumi.StringOutput)
 }

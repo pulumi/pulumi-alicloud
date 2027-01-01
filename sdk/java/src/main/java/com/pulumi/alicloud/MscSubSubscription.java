@@ -75,14 +75,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:index/mscSubSubscription:MscSubSubscription")
 public class MscSubSubscription extends com.pulumi.resources.CustomResource {
     /**
-     * The channel the Subscription.
+     * (String) The channel the Subscription.
      * 
      */
     @Export(name="channel", refs={String.class}, tree="[0]")
     private Output<String> channel;
 
     /**
-     * @return The channel the Subscription.
+     * @return (String) The channel the Subscription.
      * 
      */
     public Output<String> channel() {
@@ -90,7 +90,8 @@ public class MscSubSubscription extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -100,7 +101,8 @@ public class MscSubSubscription extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -109,14 +111,14 @@ public class MscSubSubscription extends com.pulumi.resources.CustomResource {
         return this.contactIds;
     }
     /**
-     * The description of the Subscription.
+     * (String) The description of the Subscription.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return The description of the Subscription.
+     * @return (String) The description of the Subscription.
      * 
      */
     public Output<String> description() {
@@ -137,14 +139,18 @@ public class MscSubSubscription extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.emailStatus);
     }
     /**
-     * The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * The name of the Subscription.
+     * 
+     * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      * 
      */
     @Export(name="itemName", refs={String.class}, tree="[0]")
     private Output<String> itemName;
 
     /**
-     * @return The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * @return The name of the Subscription.
+     * 
+     * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      * 
      */
     public Output<String> itemName() {

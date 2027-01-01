@@ -67,21 +67,21 @@ import javax.annotation.Nullable;
  * Vpc Ipam Service can be imported using the id, e.g.
  * 
  * ```sh
- * $ terraform import alicloud_vpc_ipam_service.example 
+ * $ terraform import alicloud_vpc_ipam_service.example
  * ```
  * 
  */
 @ResourceType(type="alicloud:vpc/ipamService:IpamService")
 public class IpamService extends com.pulumi.resources.CustomResource {
     /**
-     * Whether the IPAM service has been activated.
+     * (Bool) Whether the IPAM service has been activated.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the IPAM service has been activated.
+     * @return (Bool) Whether the IPAM service has been activated.
      * 
      */
     public Output<Boolean> enabled() {

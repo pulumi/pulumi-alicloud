@@ -119,10 +119,10 @@ class _V3AliasState:
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]] additional_version_weight: Grayscale version
         :param pulumi.Input[_builtins.str] alias_name: Function Alias
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] function_name: Function Name
-        :param pulumi.Input[_builtins.str] last_modified_time: (Available since v1.234.0) Last modification time
+        :param pulumi.Input[_builtins.str] last_modified_time: (String, Available since v1.234.0) Last modification time
         :param pulumi.Input[_builtins.str] version_id: The version that the alias points
         """
         if additional_version_weight is not None:
@@ -168,7 +168,7 @@ class _V3AliasState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -204,7 +204,7 @@ class _V3AliasState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Last modification time
+        (String, Available since v1.234.0) Last modification time
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -405,10 +405,10 @@ class V3Alias(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]] additional_version_weight: Grayscale version
         :param pulumi.Input[_builtins.str] alias_name: Function Alias
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] function_name: Function Name
-        :param pulumi.Input[_builtins.str] last_modified_time: (Available since v1.234.0) Last modification time
+        :param pulumi.Input[_builtins.str] last_modified_time: (String, Available since v1.234.0) Last modification time
         :param pulumi.Input[_builtins.str] version_id: The version that the alias points
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -464,7 +464,7 @@ class V3Alias(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -488,7 +488,7 @@ class V3Alias(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Last modification time
+        (String, Available since v1.234.0) Last modification time
         """
         return pulumi.get(self, "last_modified_time")
 

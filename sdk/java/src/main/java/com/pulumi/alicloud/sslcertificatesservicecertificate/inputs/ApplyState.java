@@ -19,14 +19,14 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
     public static final ApplyState Empty = new ApplyState();
 
     /**
-     * The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     @Import(name="certIdentifier")
     private @Nullable Output<String> certIdentifier;
 
     /**
-     * @return The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+     * @return (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     public Optional<Output<String>> certIdentifier() {
@@ -34,14 +34,14 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     @Import(name="certificateId")
     private @Nullable Output<Integer> certificateId;
 
     /**
-     * @return The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+     * @return (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     public Optional<Output<Integer>> certificateId() {
@@ -49,14 +49,14 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the certificate this application produces.
+     * (String) The status of the certificate this application produces.
      * 
      */
     @Import(name="certificateStatus")
     private @Nullable Output<String> certificateStatus;
 
     /**
-     * @return The status of the certificate this application produces.
+     * @return (String) The status of the certificate this application produces.
      * 
      */
     public Optional<Output<String>> certificateStatus() {
@@ -94,14 +94,14 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+     * The domain ownership validation records that have to be published before the certificate authority can validate the domains.
      * 
      */
     @Import(name="domainValidationLists")
     private @Nullable Output<List<ApplyDomainValidationListArgs>> domainValidationLists;
 
     /**
-     * @return The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+     * @return The domain ownership validation records that have to be published before the certificate authority can validate the domains.
      * 
      */
     public Optional<Output<List<ApplyDomainValidationListArgs>>> domainValidationLists() {
@@ -158,14 +158,14 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reason the application is pending, if the review has not passed.
+     * (String) The reason the application is pending, if the review has not passed.
      * 
      */
     @Import(name="pendingResult")
     private @Nullable Output<String> pendingResult;
 
     /**
-     * @return The reason the application is pending, if the review has not passed.
+     * @return (String) The reason the application is pending, if the review has not passed.
      * 
      */
     public Optional<Output<String>> pendingResult() {
@@ -222,7 +222,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certIdentifier The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+         * @param certIdentifier (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certIdentifier The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+         * @param certIdentifier (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+         * @param certificateId (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+         * @param certificateId (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateStatus The status of the certificate this application produces.
+         * @param certificateStatus (String) The status of the certificate this application produces.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateStatus The status of the certificate this application produces.
+         * @param certificateStatus (String) The status of the certificate this application produces.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainValidationLists The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+         * @param domainValidationLists The domain ownership validation records that have to be published before the certificate authority can validate the domains.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainValidationLists The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+         * @param domainValidationLists The domain ownership validation records that have to be published before the certificate authority can validate the domains.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainValidationLists The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+         * @param domainValidationLists The domain ownership validation records that have to be published before the certificate authority can validate the domains.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pendingResult The reason the application is pending, if the review has not passed.
+         * @param pendingResult (String) The reason the application is pending, if the review has not passed.
          * 
          * @return builder
          * 
@@ -436,7 +436,7 @@ public final class ApplyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pendingResult The reason the application is pending, if the review has not passed.
+         * @param pendingResult (String) The reason the application is pending, if the review has not passed.
          * 
          * @return builder
          * 

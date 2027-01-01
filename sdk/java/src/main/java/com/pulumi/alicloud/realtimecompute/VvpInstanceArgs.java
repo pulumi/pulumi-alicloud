@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.realtimecompute;
 
+import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceDefaultNamespaceResourceSpecArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceResourceSpecArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageArgs;
 import com.pulumi.core.Output;
@@ -37,6 +38,21 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The default namespace resource configuration. See `defaultNamespaceResourceSpec` below.
+     * 
+     */
+    @Import(name="defaultNamespaceResourceSpec")
+    private @Nullable Output<VvpInstanceDefaultNamespaceResourceSpecArgs> defaultNamespaceResourceSpec;
+
+    /**
+     * @return The default namespace resource configuration. See `defaultNamespaceResourceSpec` below.
+     * 
+     */
+    public Optional<Output<VvpInstanceDefaultNamespaceResourceSpecArgs>> defaultNamespaceResourceSpec() {
+        return Optional.ofNullable(this.defaultNamespaceResourceSpec);
+    }
+
+    /**
      * The number of subscription periods. If the payment type is PRE, this parameter is required.
      * 
      */
@@ -52,14 +68,14 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -67,14 +83,14 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription period. If the payment type is PRE, this parameter is required.
+     * The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
      * 
      */
     @Import(name="pricingCycle")
     private @Nullable Output<String> pricingCycle;
 
     /**
-     * @return The subscription period. If the payment type is PRE, this parameter is required.
+     * @return The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
      * 
      */
     public Optional<Output<String>> pricingCycle() {
@@ -217,24 +233,31 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zone ID of the resource.
+     * The zone ID of the resource. Field `zoneId` has been deprecated from version 2.3.0.
+     * 
+     * @deprecated Field `zoneId` has been deprecated from version 2.3.0.
      * 
      */
-    @Import(name="zoneId", required=true)
-    private Output<String> zoneId;
+    @Deprecated
+    @Import(name="zoneId")
+    private @Nullable Output<String> zoneId;
 
     /**
-     * @return The zone ID of the resource.
+     * @return The zone ID of the resource. Field `zoneId` has been deprecated from version 2.3.0.
+     * 
+     * @deprecated Field `zoneId` has been deprecated from version 2.3.0.
      * 
      */
-    public Output<String> zoneId() {
-        return this.zoneId;
+    @Deprecated
+    public Optional<Output<String>> zoneId() {
+        return Optional.ofNullable(this.zoneId);
     }
 
     private VvpInstanceArgs() {}
 
     private VvpInstanceArgs(VvpInstanceArgs $) {
         this.autoRenewDuration = $.autoRenewDuration;
+        this.defaultNamespaceResourceSpec = $.defaultNamespaceResourceSpec;
         this.duration = $.duration;
         this.paymentType = $.paymentType;
         this.pricingCycle = $.pricingCycle;
@@ -290,6 +313,27 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param defaultNamespaceResourceSpec The default namespace resource configuration. See `defaultNamespaceResourceSpec` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder defaultNamespaceResourceSpec(@Nullable Output<VvpInstanceDefaultNamespaceResourceSpecArgs> defaultNamespaceResourceSpec) {
+            $.defaultNamespaceResourceSpec = defaultNamespaceResourceSpec;
+            return this;
+        }
+
+        /**
+         * @param defaultNamespaceResourceSpec The default namespace resource configuration. See `defaultNamespaceResourceSpec` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder defaultNamespaceResourceSpec(VvpInstanceDefaultNamespaceResourceSpecArgs defaultNamespaceResourceSpec) {
+            return defaultNamespaceResourceSpec(Output.of(defaultNamespaceResourceSpec));
+        }
+
+        /**
          * @param duration The number of subscription periods. If the payment type is PRE, this parameter is required.
          * 
          * @return builder
@@ -311,7 +355,7 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -322,7 +366,7 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -332,7 +376,7 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pricingCycle The subscription period. If the payment type is PRE, this parameter is required.
+         * @param pricingCycle The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
          * 
          * @return builder
          * 
@@ -343,7 +387,7 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pricingCycle The subscription period. If the payment type is PRE, this parameter is required.
+         * @param pricingCycle The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
          * 
          * @return builder
          * 
@@ -552,22 +596,28 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the resource.
+         * @param zoneId The zone ID of the resource. Field `zoneId` has been deprecated from version 2.3.0.
          * 
          * @return builder
          * 
+         * @deprecated Field `zoneId` has been deprecated from version 2.3.0.
+         * 
          */
-        public Builder zoneId(Output<String> zoneId) {
+        @Deprecated
+        public Builder zoneId(@Nullable Output<String> zoneId) {
             $.zoneId = zoneId;
             return this;
         }
 
         /**
-         * @param zoneId The zone ID of the resource.
+         * @param zoneId The zone ID of the resource. Field `zoneId` has been deprecated from version 2.3.0.
          * 
          * @return builder
          * 
+         * @deprecated Field `zoneId` has been deprecated from version 2.3.0.
+         * 
          */
+        @Deprecated
         public Builder zoneId(String zoneId) {
             return zoneId(Output.of(zoneId));
         }
@@ -587,9 +637,6 @@ public final class VvpInstanceArgs extends com.pulumi.resources.ResourceArgs {
             }
             if ($.vvpInstanceName == null) {
                 throw new MissingRequiredPropertyException("VvpInstanceArgs", "vvpInstanceName");
-            }
-            if ($.zoneId == null) {
-                throw new MissingRequiredPropertyException("VvpInstanceArgs", "zoneId");
             }
             return $;
         }

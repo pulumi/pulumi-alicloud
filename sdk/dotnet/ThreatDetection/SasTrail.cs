@@ -42,20 +42,22 @@ namespace Pulumi.AliCloud.ThreatDetection
     /// Threat Detection Sas Trail can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_threat_detection_sas_trail.example 
+    /// $ terraform import alicloud_threat_detection_sas_trail.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:threatdetection/sasTrail:SasTrail")]
     public partial class SasTrail : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The service trace creation timestamp, in milliseconds.
+        /// (Int) The service trace creation timestamp, in milliseconds.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// Service trace configuration information.
+        /// - **on:** Open
+        /// - **off:** off.
         /// </summary>
         [Output("serviceTrail")]
         public Output<Outputs.SasTrailServiceTrail> ServiceTrail { get; private set; } = null!;
@@ -115,13 +117,15 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class SasTrailState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The service trace creation timestamp, in milliseconds.
+        /// (Int) The service trace creation timestamp, in milliseconds.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
 
         /// <summary>
         /// Service trace configuration information.
+        /// - **on:** Open
+        /// - **off:** off.
         /// </summary>
         [Input("serviceTrail")]
         public Input<Inputs.SasTrailServiceTrailGetArgs>? ServiceTrail { get; set; }

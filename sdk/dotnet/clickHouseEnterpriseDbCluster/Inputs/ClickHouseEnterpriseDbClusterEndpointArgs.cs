@@ -13,31 +13,31 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Inputs
     public sealed class ClickHouseEnterpriseDbClusterEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The computing group ID.
+        /// (String) The computing group ID.
         /// </summary>
         [Input("computingGroupId")]
         public Input<string>? ComputingGroupId { get; set; }
 
         /// <summary>
-        /// The instance connection string.
+        /// (String) The instance connection string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
-        /// The endpoint name.
+        /// (String) The endpoint name.
         /// </summary>
         [Input("endpointName")]
         public Input<string>? EndpointName { get; set; }
 
         /// <summary>
-        /// The IP address.
+        /// (String) The IP address.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The network type of the connection string.
+        /// (String) The network type of the connection string.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Inputs
         }
 
         /// <summary>
-        /// The instance status.
+        /// (String) Status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Inputs
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The VPC instance ID.
+        /// (String) The VPC instance ID.
         /// </summary>
         [Input("vpcInstanceId")]
         public Input<string>? VpcInstanceId { get; set; }

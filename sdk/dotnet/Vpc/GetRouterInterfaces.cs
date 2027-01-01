@@ -268,45 +268,45 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of router interface IDs.
+        /// (List) A list of router interface IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of router interfaces. Each element contains the following attributes:
+        /// A list of router interfaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouterInterfacesInterfaceResult> Interfaces;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of router interface names.
+        /// (List) A list of router interface names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// Peer router interface ID.
+        /// (String) Peer router interface ID.
         /// </summary>
         public readonly string? OppositeInterfaceId;
         /// <summary>
-        /// Account ID of the owner of the peer router interface.
+        /// (String) Account ID of the owner of the peer router interface.
         /// </summary>
         public readonly string? OppositeInterfaceOwnerId;
         public readonly string? OutputFile;
         /// <summary>
-        /// Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+        /// (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
         /// </summary>
         public readonly string? Role;
         /// <summary>
-        /// ID of the VRouter located in the local region.
+        /// (String) ID of the VRouter located in the local region.
         /// </summary>
         public readonly string? RouterId;
         /// <summary>
-        /// Router type in the local region. Possible values: `VRouter` and `VBR`.
+        /// (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
         /// </summary>
         public readonly string? RouterType;
         /// <summary>
-        /// Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+        /// (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
         /// </summary>
         public readonly string? Specification;
         /// <summary>
-        /// Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+        /// (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
         /// </summary>
         public readonly string? Status;
 

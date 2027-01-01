@@ -163,11 +163,10 @@ class MembershipAttachment(pulumi.CustomResource):
             desired_size="1")
         default_cluster = alicloud.ackone.Cluster("default",
             network={
-                "vpc_id": default.id,
+                "vpc_id": default_managed_kubernetes.vpc_id,
                 "vswitches": [default_switch.id],
             },
-            argocd_enabled=False,
-            opts = pulumi.ResourceOptions(depends_on=[default_managed_kubernetes]))
+            argocd_enabled=False)
         default_membership_attachment = alicloud.ackone.MembershipAttachment("default",
             cluster_id=default_cluster.id,
             sub_cluster_id=default_managed_kubernetes.id)
@@ -253,11 +252,10 @@ class MembershipAttachment(pulumi.CustomResource):
             desired_size="1")
         default_cluster = alicloud.ackone.Cluster("default",
             network={
-                "vpc_id": default.id,
+                "vpc_id": default_managed_kubernetes.vpc_id,
                 "vswitches": [default_switch.id],
             },
-            argocd_enabled=False,
-            opts = pulumi.ResourceOptions(depends_on=[default_managed_kubernetes]))
+            argocd_enabled=False)
         default_membership_attachment = alicloud.ackone.MembershipAttachment("default",
             cluster_id=default_cluster.id,
             sub_cluster_id=default_managed_kubernetes.id)

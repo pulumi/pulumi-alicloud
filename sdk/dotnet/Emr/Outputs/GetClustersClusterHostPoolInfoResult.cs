@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterHostPoolInfoResult
     {
         /// <summary>
-        /// Machine pool ID.
+        /// (String) Machine pool ID.
         /// </summary>
         public readonly string HpBizId;
         /// <summary>
-        /// The name of the machine pool.
+        /// (String) The name of the machine pool.
         /// </summary>
         public readonly string HpName;
 

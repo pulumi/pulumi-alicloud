@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<int> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Vpc Access.
+        /// (String) The ID of the Vpc Access.
         /// </summary>
         [Output("vpcAccessId")]
         public Output<string> VpcAccessId { get; private set; } = null!;
@@ -251,7 +251,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The ID of the Vpc Access.
+        /// (String) The ID of the Vpc Access.
         /// </summary>
         [Input("vpcAccessId")]
         public Input<string>? VpcAccessId { get; set; }

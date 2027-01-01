@@ -68,26 +68,29 @@ export interface GetVpcEndpointConnectionsArgs {
  */
 export interface GetVpcEndpointConnectionsResult {
     /**
-     * A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+     * A list of Privatelink Vpc Endpoint Connections.
      */
     readonly connections: outputs.privatelink.GetVpcEndpointConnectionsConnection[];
     /**
-     * The ID of the Vpc Endpoint.
+     * (String) The ID of the Vpc Endpoint.
      */
     readonly endpointId?: string;
+    /**
+     * (Int) The owner ID of the endpoint.
+     */
     readonly endpointOwnerId?: number;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     /**
-     * A list of Vpc Endpoint Connection IDs.
+     * (List) A list of Vpc Endpoint Connection IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     readonly serviceId: string;
     /**
-     * The status of Vpc Endpoint Connection.
+     * (String) The status of Vpc Endpoint Connection.
      */
     readonly status?: string;
 }

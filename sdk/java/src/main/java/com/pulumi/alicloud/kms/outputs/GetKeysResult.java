@@ -16,6 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetKeysResult {
     private @Nullable String descriptionRegex;
+    private @Nullable String dkmsInstanceId;
     private @Nullable Boolean enableDetails;
     private @Nullable String filters;
     /**
@@ -24,18 +25,18 @@ public final class GetKeysResult {
      */
     private String id;
     /**
-     * @return A list of KMS key IDs.
+     * @return (List) A list of KMS key IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of KMS keys. Each element contains the following attributes:
+     * @return A list of KMS keys.
      * 
      */
     private List<GetKeysKey> keys;
     private @Nullable String outputFile;
     /**
-     * @return Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+     * @return (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
      * 
      */
     private @Nullable String status;
@@ -43,6 +44,9 @@ public final class GetKeysResult {
     private GetKeysResult() {}
     public Optional<String> descriptionRegex() {
         return Optional.ofNullable(this.descriptionRegex);
+    }
+    public Optional<String> dkmsInstanceId() {
+        return Optional.ofNullable(this.dkmsInstanceId);
     }
     public Optional<Boolean> enableDetails() {
         return Optional.ofNullable(this.enableDetails);
@@ -58,14 +62,14 @@ public final class GetKeysResult {
         return this.id;
     }
     /**
-     * @return A list of KMS key IDs.
+     * @return (List) A list of KMS key IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of KMS keys. Each element contains the following attributes:
+     * @return A list of KMS keys.
      * 
      */
     public List<GetKeysKey> keys() {
@@ -75,7 +79,7 @@ public final class GetKeysResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+     * @return (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
      * 
      */
     public Optional<String> status() {
@@ -92,6 +96,7 @@ public final class GetKeysResult {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String descriptionRegex;
+        private @Nullable String dkmsInstanceId;
         private @Nullable Boolean enableDetails;
         private @Nullable String filters;
         private String id;
@@ -103,6 +108,7 @@ public final class GetKeysResult {
         public Builder(GetKeysResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.descriptionRegex = defaults.descriptionRegex;
+    	      this.dkmsInstanceId = defaults.dkmsInstanceId;
     	      this.enableDetails = defaults.enableDetails;
     	      this.filters = defaults.filters;
     	      this.id = defaults.id;
@@ -116,6 +122,12 @@ public final class GetKeysResult {
         public Builder descriptionRegex(@Nullable String descriptionRegex) {
 
             this.descriptionRegex = descriptionRegex;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder dkmsInstanceId(@Nullable String dkmsInstanceId) {
+
+            this.dkmsInstanceId = dkmsInstanceId;
             return this;
         }
         @CustomType.Setter
@@ -175,6 +187,7 @@ public final class GetKeysResult {
         public GetKeysResult build() {
             final var _resultValue = new GetKeysResult();
             _resultValue.descriptionRegex = descriptionRegex;
+            _resultValue.dkmsInstanceId = dkmsInstanceId;
             _resultValue.enableDetails = enableDetails;
             _resultValue.filters = filters;
             _resultValue.id = id;

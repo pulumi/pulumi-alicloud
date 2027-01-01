@@ -95,7 +95,7 @@ export class BucketCnameToken extends pulumi.CustomResource {
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * Token used to verify domain ownership
+     * (String) Token used to verify domain ownership
      */
     declare public /*out*/ readonly token: pulumi.Output<string>;
 
@@ -145,7 +145,7 @@ export interface BucketCnameTokenState {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * Token used to verify domain ownership
+     * (String) Token used to verify domain ownership
      */
     token?: pulumi.Input<string | undefined>;
 }

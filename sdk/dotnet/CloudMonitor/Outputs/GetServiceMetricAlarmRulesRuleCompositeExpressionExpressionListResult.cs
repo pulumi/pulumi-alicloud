@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
     public sealed class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult
     {
         /// <summary>
-        /// Comparison operator for the Warn-level threshold.
+        /// (String) Comparison operator for the Warn-level threshold.
         /// </summary>
         public readonly string ComparisonOperator;
         /// <summary>
@@ -24,15 +24,15 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// The statistical period of the metric.
+        /// (Int) Aggregation period of the metric.
         /// </summary>
         public readonly int Period;
         /// <summary>
-        /// Statistical method for Warn-level alerts.
+        /// (String) Statistical method for Warn-level alerts.
         /// </summary>
         public readonly string Statistics;
         /// <summary>
-        /// Threshold for Warn-level alerts.
+        /// (String) Threshold for Warn-level alerts.
         /// </summary>
         public readonly string Threshold;
 

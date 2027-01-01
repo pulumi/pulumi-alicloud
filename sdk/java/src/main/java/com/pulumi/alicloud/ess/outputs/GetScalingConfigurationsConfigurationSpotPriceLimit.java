@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingConfigurationsConfigurationSpotPriceLimit {
     /**
-     * @return Resource type of an ECS instance.
+     * @return (String) Resource type of an ECS instance.
      * 
      */
     private String instanceType;
     /**
-     * @return Price limit hourly of instance type.
+     * @return (Float) Price limit hourly of instance type.
      * 
      */
     private Double priceLimit;
 
     private GetScalingConfigurationsConfigurationSpotPriceLimit() {}
     /**
-     * @return Resource type of an ECS instance.
+     * @return (String) Resource type of an ECS instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return Price limit hourly of instance type.
+     * @return (Float) Price limit hourly of instance type.
      * 
      */
     public Double priceLimit() {

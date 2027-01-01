@@ -18,14 +18,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     public static final BackupPolicyState Empty = new BackupPolicyState();
 
     /**
-     * Data backup retention days.
+     * Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      * 
      */
     @Import(name="backupRetentionPeriod")
     private @Nullable Output<Integer> backupRetentionPeriod;
 
     /**
-     * @return Data backup retention days.
+     * @return Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      * 
      */
     public Optional<Output<Integer>> backupRetentionPeriod() {
@@ -34,6 +34,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The instance ID.
+     * 
      * &gt; **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      * 
      */
@@ -42,6 +43,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The instance ID.
+     * 
      * &gt; **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      * 
      */
@@ -69,28 +71,28 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     @Import(name="preferredBackupPeriod")
     private @Nullable Output<String> preferredBackupPeriod;
 
     /**
-     * @return Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * @return Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     public Optional<Output<String>> preferredBackupPeriod() {
@@ -113,22 +115,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * Recovery point frequency. Supported values:
      * 
      */
     @Import(name="recoveryPointPeriod")
     private @Nullable Output<String> recoveryPointPeriod;
 
     /**
-     * @return Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * @return Recovery point frequency. Supported values:
      * 
      */
     public Optional<Output<String>> recoveryPointPeriod() {
@@ -165,7 +159,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod Data backup retention days.
+         * @param backupRetentionPeriod Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
          * 
          * @return builder
          * 
@@ -176,7 +170,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod Data backup retention days.
+         * @param backupRetentionPeriod Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
          * 
          * @return builder
          * 
@@ -187,6 +181,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param dbInstanceId The instance ID.
+         * 
          * &gt; **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
          * 
          * @return builder
@@ -199,6 +194,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param dbInstanceId The instance ID.
+         * 
          * &gt; **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
          * 
          * @return builder
@@ -234,14 +230,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriod Data backup cycle. Separate multiple values with commas (,). Value Description:
-         * - **Monday**: Monday.
-         * - **Tuesday**: Tuesday.
-         * - **Wednesday**: Wednesday.
-         * - **Thursday**: Thursday.
-         * - **Friday**: Friday.
-         * - **Saturday**: Saturday.
-         * - **Sunday**: Sunday.
+         * @param preferredBackupPeriod Data backup cycle. Separate multiple values with commas (,). Supported values:
+         * - `Monday`: Monday.
+         * - `Tuesday`: Tuesday.
+         * - `Wednesday`: Wednesday.
+         * - `Thursday`: Thursday.
+         * - `Friday`: Friday.
+         * - `Saturday`: Saturday.
+         * - `Sunday`: Sunday.
          * 
          * @return builder
          * 
@@ -252,14 +248,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriod Data backup cycle. Separate multiple values with commas (,). Value Description:
-         * - **Monday**: Monday.
-         * - **Tuesday**: Tuesday.
-         * - **Wednesday**: Wednesday.
-         * - **Thursday**: Thursday.
-         * - **Friday**: Friday.
-         * - **Saturday**: Saturday.
-         * - **Sunday**: Sunday.
+         * @param preferredBackupPeriod Data backup cycle. Separate multiple values with commas (,). Supported values:
+         * - `Monday`: Monday.
+         * - `Tuesday`: Tuesday.
+         * - `Wednesday`: Wednesday.
+         * - `Thursday`: Thursday.
+         * - `Friday`: Friday.
+         * - `Saturday`: Saturday.
+         * - `Sunday`: Sunday.
          * 
          * @return builder
          * 
@@ -290,11 +286,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recoveryPointPeriod Recovery point frequency. Value Description:
-         * - **1**: Hourly.
-         * - **2**: Every two hours.
-         * - **4**: Every four hours.
-         * - **8**: Every eight hours.
+         * @param recoveryPointPeriod Recovery point frequency. Supported values:
          * 
          * @return builder
          * 
@@ -305,11 +297,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recoveryPointPeriod Recovery point frequency. Value Description:
-         * - **1**: Hourly.
-         * - **2**: Every two hours.
-         * - **4**: Every four hours.
-         * - **8**: Every eight hours.
+         * @param recoveryPointPeriod Recovery point frequency. Supported values:
          * 
          * @return builder
          * 

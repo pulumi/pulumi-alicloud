@@ -12,66 +12,126 @@ import java.util.Objects;
 @CustomType
 public final class GetBandwidthLimitsLimit {
     /**
-     * @return The bandwidth limit configured for the interconnected regions communication.
+     * @return (Int) The bandwidth limit configured for the interconnected regions communication.
      * 
      */
     private Integer bandwidthLimit;
     /**
-     * @return ID of the CEN instance.
+     * @return (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+     * 
+     */
+    private String bandwidthPackageId;
+    /**
+     * @return (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+     * 
+     */
+    private String bandwidthType;
+    /**
+     * @return (String) The ID of the CEN instance.
+     * 
+     */
+    private String cenId;
+    /**
+     * @return (String) The ID of the geographic span of the interconnected regions.
+     * 
+     */
+    private String geographicSpanId;
+    /**
+     * @return (String) ID of the CEN instance.
      * 
      */
     private String instanceId;
     /**
-     * @return ID of local region.
+     * @return (String) ID of local region.
      * 
      */
     private String localRegionId;
     /**
-     * @return ID of opposite region.
+     * @return (String) ID of opposite region.
      * 
      */
     private String oppositeRegionId;
     /**
-     * @return Status of the CEN Bandwidth Limit, including &#34;Active&#34; and &#34;Modifying&#34;.
+     * @return (String) Status of the CEN Bandwidth Limit, including &#34;Active&#34; and &#34;Modifying&#34;.
      * 
      */
     private String status;
+    /**
+     * @return (String) The ID of the transit router attachment associated with the bandwidth limit.
+     * 
+     */
+    private String transitRouterAttachmentId;
 
     private GetBandwidthLimitsLimit() {}
     /**
-     * @return The bandwidth limit configured for the interconnected regions communication.
+     * @return (Int) The bandwidth limit configured for the interconnected regions communication.
      * 
      */
     public Integer bandwidthLimit() {
         return this.bandwidthLimit;
     }
     /**
-     * @return ID of the CEN instance.
+     * @return (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+     * 
+     */
+    public String bandwidthPackageId() {
+        return this.bandwidthPackageId;
+    }
+    /**
+     * @return (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+     * 
+     */
+    public String bandwidthType() {
+        return this.bandwidthType;
+    }
+    /**
+     * @return (String) The ID of the CEN instance.
+     * 
+     */
+    public String cenId() {
+        return this.cenId;
+    }
+    /**
+     * @return (String) The ID of the geographic span of the interconnected regions.
+     * 
+     */
+    public String geographicSpanId() {
+        return this.geographicSpanId;
+    }
+    /**
+     * @return (String) ID of the CEN instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return ID of local region.
+     * @return (String) ID of local region.
      * 
      */
     public String localRegionId() {
         return this.localRegionId;
     }
     /**
-     * @return ID of opposite region.
+     * @return (String) ID of opposite region.
      * 
      */
     public String oppositeRegionId() {
         return this.oppositeRegionId;
     }
     /**
-     * @return Status of the CEN Bandwidth Limit, including &#34;Active&#34; and &#34;Modifying&#34;.
+     * @return (String) Status of the CEN Bandwidth Limit, including &#34;Active&#34; and &#34;Modifying&#34;.
      * 
      */
     public String status() {
         return this.status;
+    }
+    /**
+     * @return (String) The ID of the transit router attachment associated with the bandwidth limit.
+     * 
+     */
+    public String transitRouterAttachmentId() {
+        return this.transitRouterAttachmentId;
     }
 
     public static Builder builder() {
@@ -84,18 +144,28 @@ public final class GetBandwidthLimitsLimit {
     @CustomType.Builder
     public static final class Builder {
         private Integer bandwidthLimit;
+        private String bandwidthPackageId;
+        private String bandwidthType;
+        private String cenId;
+        private String geographicSpanId;
         private String instanceId;
         private String localRegionId;
         private String oppositeRegionId;
         private String status;
+        private String transitRouterAttachmentId;
         public Builder() {}
         public Builder(GetBandwidthLimitsLimit defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.bandwidthLimit = defaults.bandwidthLimit;
+    	      this.bandwidthPackageId = defaults.bandwidthPackageId;
+    	      this.bandwidthType = defaults.bandwidthType;
+    	      this.cenId = defaults.cenId;
+    	      this.geographicSpanId = defaults.geographicSpanId;
     	      this.instanceId = defaults.instanceId;
     	      this.localRegionId = defaults.localRegionId;
     	      this.oppositeRegionId = defaults.oppositeRegionId;
     	      this.status = defaults.status;
+    	      this.transitRouterAttachmentId = defaults.transitRouterAttachmentId;
         }
 
         @CustomType.Setter
@@ -104,6 +174,38 @@ public final class GetBandwidthLimitsLimit {
               throw new MissingRequiredPropertyException("GetBandwidthLimitsLimit", "bandwidthLimit");
             }
             this.bandwidthLimit = bandwidthLimit;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder bandwidthPackageId(String bandwidthPackageId) {
+            if (bandwidthPackageId == null) {
+              throw new MissingRequiredPropertyException("GetBandwidthLimitsLimit", "bandwidthPackageId");
+            }
+            this.bandwidthPackageId = bandwidthPackageId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder bandwidthType(String bandwidthType) {
+            if (bandwidthType == null) {
+              throw new MissingRequiredPropertyException("GetBandwidthLimitsLimit", "bandwidthType");
+            }
+            this.bandwidthType = bandwidthType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder cenId(String cenId) {
+            if (cenId == null) {
+              throw new MissingRequiredPropertyException("GetBandwidthLimitsLimit", "cenId");
+            }
+            this.cenId = cenId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder geographicSpanId(String geographicSpanId) {
+            if (geographicSpanId == null) {
+              throw new MissingRequiredPropertyException("GetBandwidthLimitsLimit", "geographicSpanId");
+            }
+            this.geographicSpanId = geographicSpanId;
             return this;
         }
         @CustomType.Setter
@@ -138,13 +240,26 @@ public final class GetBandwidthLimitsLimit {
             this.status = status;
             return this;
         }
+        @CustomType.Setter
+        public Builder transitRouterAttachmentId(String transitRouterAttachmentId) {
+            if (transitRouterAttachmentId == null) {
+              throw new MissingRequiredPropertyException("GetBandwidthLimitsLimit", "transitRouterAttachmentId");
+            }
+            this.transitRouterAttachmentId = transitRouterAttachmentId;
+            return this;
+        }
         public GetBandwidthLimitsLimit build() {
             final var _resultValue = new GetBandwidthLimitsLimit();
             _resultValue.bandwidthLimit = bandwidthLimit;
+            _resultValue.bandwidthPackageId = bandwidthPackageId;
+            _resultValue.bandwidthType = bandwidthType;
+            _resultValue.cenId = cenId;
+            _resultValue.geographicSpanId = geographicSpanId;
             _resultValue.instanceId = instanceId;
             _resultValue.localRegionId = localRegionId;
             _resultValue.oppositeRegionId = oppositeRegionId;
             _resultValue.status = status;
+            _resultValue.transitRouterAttachmentId = transitRouterAttachmentId;
             return _resultValue;
         }
     }

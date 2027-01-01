@@ -11,158 +11,158 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationQueryList {
     /**
-     * @return Chart Name.
+     * @return (String) Chart Name.
      * 
      */
     private String chartTitle;
     /**
-     * @return Dashboard ID.
+     * @return (String) Dashboard ID.
      * 
      */
     private String dashboardId;
     /**
-     * @return End time. When storeType is set to log or metric, end must be set.
+     * @return (String) End time. When storeType is set to log or metric, end must be set.
      * 
      */
     private String end;
     /**
-     * @return Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+     * @return (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
      * 
      */
     private String powerSqlMode;
     /**
-     * @return Project Name.
+     * @return (String) Project Name.
      * 
      */
     private String project;
     /**
-     * @return Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+     * @return (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
      * 
      */
     private String query;
     /**
-     * @return Region of the target Project.
+     * @return (String) Region of the target Project.
      * 
      */
     private String region;
     /**
-     * @return Roles used to write alarm data to the event Library.
+     * @return (String) Roles used to write alarm data to the event Library.
      * 
      */
     private String roleArn;
     /**
-     * @return Start time. When storeType is set to log or metric, start must be set.
+     * @return (String) Start time. When storeType is set to log or metric, start must be set.
      * 
      */
     private String start;
     /**
-     * @return Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+     * @return (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
      * 
      */
     private String store;
     /**
-     * @return Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+     * @return (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
      * 
      */
     private String storeType;
     /**
-     * @return Time Type.
+     * @return (String) Time Type.
      * 
      */
     private String timeSpanType;
     /**
-     * @return Use of specific scene alarm front end.
+     * @return (String) Use of specific scene alarm front end.
      * 
      */
     private String ui;
 
     private GetAlertsAlertConfigurationQueryList() {}
     /**
-     * @return Chart Name.
+     * @return (String) Chart Name.
      * 
      */
     public String chartTitle() {
         return this.chartTitle;
     }
     /**
-     * @return Dashboard ID.
+     * @return (String) Dashboard ID.
      * 
      */
     public String dashboardId() {
         return this.dashboardId;
     }
     /**
-     * @return End time. When storeType is set to log or metric, end must be set.
+     * @return (String) End time. When storeType is set to log or metric, end must be set.
      * 
      */
     public String end() {
         return this.end;
     }
     /**
-     * @return Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+     * @return (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
      * 
      */
     public String powerSqlMode() {
         return this.powerSqlMode;
     }
     /**
-     * @return Project Name.
+     * @return (String) Project Name.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+     * @return (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
      * 
      */
     public String query() {
         return this.query;
     }
     /**
-     * @return Region of the target Project.
+     * @return (String) Region of the target Project.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return Roles used to write alarm data to the event Library.
+     * @return (String) Roles used to write alarm data to the event Library.
      * 
      */
     public String roleArn() {
         return this.roleArn;
     }
     /**
-     * @return Start time. When storeType is set to log or metric, start must be set.
+     * @return (String) Start time. When storeType is set to log or metric, start must be set.
      * 
      */
     public String start() {
         return this.start;
     }
     /**
-     * @return Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+     * @return (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
      * 
      */
     public String store() {
         return this.store;
     }
     /**
-     * @return Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+     * @return (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
      * 
      */
     public String storeType() {
         return this.storeType;
     }
     /**
-     * @return Time Type.
+     * @return (String) Time Type.
      * 
      */
     public String timeSpanType() {
         return this.timeSpanType;
     }
     /**
-     * @return Use of specific scene alarm front end.
+     * @return (String) Use of specific scene alarm front end.
      * 
      */
     public String ui() {

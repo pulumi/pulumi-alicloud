@@ -174,14 +174,14 @@ public class IpamIpamPool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clearAllocationDefaultCidrMask);
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -203,7 +203,7 @@ public class IpamIpamPool extends com.pulumi.resources.CustomResource {
     }
     /**
      * The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Export(name="ipamPoolDescription", refs={String.class}, tree="[0]")
@@ -211,7 +211,7 @@ public class IpamIpamPool extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Output<Optional<String>> ipamPoolDescription() {
@@ -274,14 +274,14 @@ public class IpamIpamPool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.poolRegionId);
     }
     /**
-     * The ID of the IPAM hosting region.
+     * (String) The ID of the IPAM hosting region.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the IPAM hosting region.
+     * @return (String) The ID of the IPAM hosting region.
      * 
      */
     public Output<String> regionId() {
@@ -320,14 +320,14 @@ public class IpamIpamPool extends com.pulumi.resources.CustomResource {
         return this.sourceIpamPoolId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

@@ -97,7 +97,7 @@ export class NetworkOptimization extends pulumi.CustomResource {
     }
 
     /**
-     * ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+     * (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -131,7 +131,7 @@ export class NetworkOptimization extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
     /**
@@ -139,7 +139,7 @@ export class NetworkOptimization extends pulumi.CustomResource {
      */
     declare public readonly smartRouting: pulumi.Output<string | undefined>;
     /**
-     * Maximum upload file size, in MB, value range: 100～500.
+     * Maximum upload file size, in MB, value range: `100～500`.
      */
     declare public readonly uploadMaxFilesize: pulumi.Output<string | undefined>;
     /**
@@ -200,7 +200,7 @@ export class NetworkOptimization extends pulumi.CustomResource {
  */
 export interface NetworkOptimizationState {
     /**
-     * ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+     * (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface NetworkOptimizationState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface NetworkOptimizationState {
      */
     smartRouting?: pulumi.Input<string | undefined>;
     /**
-     * Maximum upload file size, in MB, value range: 100～500.
+     * Maximum upload file size, in MB, value range: `100～500`.
      */
     uploadMaxFilesize?: pulumi.Input<string | undefined>;
     /**
@@ -286,7 +286,7 @@ export interface NetworkOptimizationArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
@@ -294,7 +294,7 @@ export interface NetworkOptimizationArgs {
      */
     smartRouting?: pulumi.Input<string | undefined>;
     /**
-     * Maximum upload file size, in MB, value range: 100～500.
+     * Maximum upload file size, in MB, value range: `100～500`.
      */
     uploadMaxFilesize?: pulumi.Input<string | undefined>;
     /**

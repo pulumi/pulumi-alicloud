@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EdgeKubernetesAddon {
     /**
-     * @return The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+     * @return The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
      * 
      */
     private @Nullable String config;
@@ -37,7 +37,7 @@ public final class EdgeKubernetesAddon {
 
     private EdgeKubernetesAddon() {}
     /**
-     * @return The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+     * @return The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
      * 
      */
     public Optional<String> config() {

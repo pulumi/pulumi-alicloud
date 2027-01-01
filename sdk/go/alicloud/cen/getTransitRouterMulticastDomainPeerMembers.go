@@ -78,14 +78,14 @@ type GetTransitRouterMulticastDomainPeerMembersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Transit Router Multicast Domain Peer Member Entries. Each element contains the following attributes:
+	// A list of Transit Router Multicast Domain Peer Member Entries.
 	Members                           []GetTransitRouterMulticastDomainPeerMembersMember `pulumi:"members"`
 	OutputFile                        *string                                            `pulumi:"outputFile"`
 	PeerTransitRouterMulticastDomains []string                                           `pulumi:"peerTransitRouterMulticastDomains"`
 	ResourceId                        *string                                            `pulumi:"resourceId"`
 	ResourceType                      *string                                            `pulumi:"resourceType"`
 	TransitRouterAttachmentId         *string                                            `pulumi:"transitRouterAttachmentId"`
-	// The ID of the multicast domain to which the multicast member belongs.
+	// (String) The ID of the multicast domain to which the multicast member belongs.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
 }
 
@@ -142,7 +142,7 @@ func (o GetTransitRouterMulticastDomainPeerMembersResultOutput) Ids() pulumi.Str
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Transit Router Multicast Domain Peer Member Entries. Each element contains the following attributes:
+// A list of Transit Router Multicast Domain Peer Member Entries.
 func (o GetTransitRouterMulticastDomainPeerMembersResultOutput) Members() GetTransitRouterMulticastDomainPeerMembersMemberArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersResult) []GetTransitRouterMulticastDomainPeerMembersMember {
 		return v.Members
@@ -171,7 +171,7 @@ func (o GetTransitRouterMulticastDomainPeerMembersResultOutput) TransitRouterAtt
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the multicast domain to which the multicast member belongs.
+// (String) The ID of the multicast domain to which the multicast member belongs.
 func (o GetTransitRouterMulticastDomainPeerMembersResultOutput) TransitRouterMulticastDomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersResult) string {
 		return v.TransitRouterMulticastDomainId

@@ -29,7 +29,9 @@ class CustomDomainArgs:
         The set of arguments for constructing a CustomDomain resource.
 
         :param pulumi.Input[_builtins.str] domain_name: The custom domain name. For example, "example.com".
-        :param pulumi.Input[_builtins.str] protocol: The protocol, `HTTP` or `HTTP,HTTPS`.
+        :param pulumi.Input[_builtins.str] protocol: The protocol. Supported values:
+               - `HTTP`: HTTP protocol.
+               - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         :param pulumi.Input['CustomDomainCertConfigArgs'] cert_config: The configuration of HTTPS certificate.See `cert_config` below.
         :param pulumi.Input[Sequence[pulumi.Input['CustomDomainRouteConfigArgs']]] route_configs: The configuration of domain route, mapping the path and Function Compute function.See `route_config` below.
         """
@@ -56,7 +58,9 @@ class CustomDomainArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol, `HTTP` or `HTTP,HTTPS`.
+        The protocol. Supported values:
+        - `HTTP`: HTTP protocol.
+        - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         """
         return pulumi.get(self, "protocol")
 
@@ -103,13 +107,15 @@ class _CustomDomainState:
         """
         Input properties used for looking up and filtering CustomDomain resources.
 
-        :param pulumi.Input[_builtins.str] account_id: The account id.
-        :param pulumi.Input[_builtins.str] api_version: The api version of Function Compute.
+        :param pulumi.Input[_builtins.str] account_id: (String) The account id.
+        :param pulumi.Input[_builtins.str] api_version: (String) The api version of Function Compute.
         :param pulumi.Input['CustomDomainCertConfigArgs'] cert_config: The configuration of HTTPS certificate.See `cert_config` below.
-        :param pulumi.Input[_builtins.str] created_time: The date this resource was created.
+        :param pulumi.Input[_builtins.str] created_time: (String) The date this resource was created.
         :param pulumi.Input[_builtins.str] domain_name: The custom domain name. For example, "example.com".
-        :param pulumi.Input[_builtins.str] last_modified_time: The date this resource was last modified.
-        :param pulumi.Input[_builtins.str] protocol: The protocol, `HTTP` or `HTTP,HTTPS`.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The date this resource was last modified.
+        :param pulumi.Input[_builtins.str] protocol: The protocol. Supported values:
+               - `HTTP`: HTTP protocol.
+               - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         :param pulumi.Input[Sequence[pulumi.Input['CustomDomainRouteConfigArgs']]] route_configs: The configuration of domain route, mapping the path and Function Compute function.See `route_config` below.
         """
         if account_id is not None:
@@ -133,7 +139,7 @@ class _CustomDomainState:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account id.
+        (String) The account id.
         """
         return pulumi.get(self, "account_id")
 
@@ -145,7 +151,7 @@ class _CustomDomainState:
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The api version of Function Compute.
+        (String) The api version of Function Compute.
         """
         return pulumi.get(self, "api_version")
 
@@ -169,7 +175,7 @@ class _CustomDomainState:
     @pulumi.getter(name="createdTime")
     def created_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date this resource was created.
+        (String) The date this resource was created.
         """
         return pulumi.get(self, "created_time")
 
@@ -193,7 +199,7 @@ class _CustomDomainState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -205,7 +211,9 @@ class _CustomDomainState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol, `HTTP` or `HTTP,HTTPS`.
+        The protocol. Supported values:
+        - `HTTP`: HTTP protocol.
+        - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         """
         return pulumi.get(self, "protocol")
 
@@ -350,7 +358,9 @@ class CustomDomain(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['CustomDomainCertConfigArgs', 'CustomDomainCertConfigArgsDict', 'outputs.CustomDomainCertConfig']] cert_config: The configuration of HTTPS certificate.See `cert_config` below.
         :param pulumi.Input[_builtins.str] domain_name: The custom domain name. For example, "example.com".
-        :param pulumi.Input[_builtins.str] protocol: The protocol, `HTTP` or `HTTP,HTTPS`.
+        :param pulumi.Input[_builtins.str] protocol: The protocol. Supported values:
+               - `HTTP`: HTTP protocol.
+               - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CustomDomainRouteConfigArgs', 'CustomDomainRouteConfigArgsDict', 'outputs.CustomDomainRouteConfig']]]] route_configs: The configuration of domain route, mapping the path and Function Compute function.See `route_config` below.
         """
         ...
@@ -533,13 +543,15 @@ class CustomDomain(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: The account id.
-        :param pulumi.Input[_builtins.str] api_version: The api version of Function Compute.
+        :param pulumi.Input[_builtins.str] account_id: (String) The account id.
+        :param pulumi.Input[_builtins.str] api_version: (String) The api version of Function Compute.
         :param pulumi.Input[Union['CustomDomainCertConfigArgs', 'CustomDomainCertConfigArgsDict', 'outputs.CustomDomainCertConfig']] cert_config: The configuration of HTTPS certificate.See `cert_config` below.
-        :param pulumi.Input[_builtins.str] created_time: The date this resource was created.
+        :param pulumi.Input[_builtins.str] created_time: (String) The date this resource was created.
         :param pulumi.Input[_builtins.str] domain_name: The custom domain name. For example, "example.com".
-        :param pulumi.Input[_builtins.str] last_modified_time: The date this resource was last modified.
-        :param pulumi.Input[_builtins.str] protocol: The protocol, `HTTP` or `HTTP,HTTPS`.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The date this resource was last modified.
+        :param pulumi.Input[_builtins.str] protocol: The protocol. Supported values:
+               - `HTTP`: HTTP protocol.
+               - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CustomDomainRouteConfigArgs', 'CustomDomainRouteConfigArgsDict', 'outputs.CustomDomainRouteConfig']]]] route_configs: The configuration of domain route, mapping the path and Function Compute function.See `route_config` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -582,7 +594,7 @@ class CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The account id.
+        (String) The account id.
         """
         return pulumi.get(self, "account_id")
 
@@ -590,7 +602,7 @@ class CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The api version of Function Compute.
+        (String) The api version of Function Compute.
         """
         return pulumi.get(self, "api_version")
 
@@ -606,7 +618,7 @@ class CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The date this resource was created.
+        (String) The date this resource was created.
         """
         return pulumi.get(self, "created_time")
 
@@ -622,7 +634,7 @@ class CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -630,7 +642,9 @@ class CustomDomain(pulumi.CustomResource):
     @pulumi.getter
     def protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol, `HTTP` or `HTTP,HTTPS`.
+        The protocol. Supported values:
+        - `HTTP`: HTTP protocol.
+        - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         """
         return pulumi.get(self, "protocol")
 

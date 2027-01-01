@@ -60,7 +60,7 @@ class GetHoneyPotsResult:
     @pulumi.getter(name="honeypotId")
     def honeypot_id(self) -> Optional[_builtins.str]:
         """
-        Honeypot ID.
+        (String) Honeypot ID.
         """
         return pulumi.get(self, "honeypot_id")
 
@@ -68,7 +68,7 @@ class GetHoneyPotsResult:
     @pulumi.getter(name="honeypotName")
     def honeypot_name(self) -> Optional[_builtins.str]:
         """
-        Honeypot custom name.
+        (String) Honeypot custom name.
         """
         return pulumi.get(self, "honeypot_name")
 
@@ -84,7 +84,7 @@ class GetHoneyPotsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Honey Pot IDs.
+        (List) A list of Honey Pot IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetHoneyPotsResult:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the honeypot management node.
+        (String) The ID of the honeypot management node.
         """
         return pulumi.get(self, "node_id")
 
@@ -115,7 +115,7 @@ class GetHoneyPotsResult:
     @pulumi.getter
     def pots(self) -> Sequence['outputs.GetHoneyPotsPotResult']:
         """
-        A list of Honey Pot Entries. Each element contains the following attributes:
+        A list of Honey Pot Entries.
         """
         return pulumi.get(self, "pots")
 

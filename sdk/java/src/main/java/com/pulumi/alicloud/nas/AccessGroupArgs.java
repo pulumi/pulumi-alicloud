@@ -16,14 +16,14 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     public static final AccessGroupArgs Empty = new AccessGroupArgs();
 
     /**
-     * The name of the permission group.
+     * The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      */
     @Import(name="accessGroupName")
     private @Nullable Output<String> accessGroupName;
 
     /**
-     * @return The name of the permission group.
+     * @return The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      */
     public Optional<Output<String>> accessGroupName() {
@@ -31,14 +31,14 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Permission group types, including Vpc.
+     * Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      * 
      */
     @Import(name="accessGroupType")
     private @Nullable Output<String> accessGroupType;
 
     /**
-     * @return Permission group types, including Vpc.
+     * @return Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      * 
      */
     public Optional<Output<String>> accessGroupType() {
@@ -61,9 +61,10 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * File system type.
+     * File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      * 
      * Value:
+     * 
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      * 
@@ -74,9 +75,10 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> fileSystemType;
 
     /**
-     * @return File system type.
+     * @return File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      * 
      * Value:
+     * 
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      * 
@@ -88,7 +90,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;name&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_name&#39; instead.
+     * Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.218.0. New field &#39;access_group_name&#39; instead.
      * 
@@ -98,7 +100,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return Field &#39;name&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_name&#39; instead.
+     * @return Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.218.0. New field &#39;access_group_name&#39; instead.
      * 
@@ -109,7 +111,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;type&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_type&#39; instead.
+     * Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated since provider version 1.218.0. New field &#39;access_group_type&#39; instead.
      * 
@@ -119,7 +121,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> type;
 
     /**
-     * @return Field &#39;type&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_type&#39; instead.
+     * @return Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated since provider version 1.218.0. New field &#39;access_group_type&#39; instead.
      * 
@@ -159,7 +161,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessGroupName The name of the permission group.
+         * @param accessGroupName The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
          * 
          * @return builder
          * 
@@ -170,7 +172,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessGroupName The name of the permission group.
+         * @param accessGroupName The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
          * 
          * @return builder
          * 
@@ -180,7 +182,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessGroupType Permission group types, including Vpc.
+         * @param accessGroupType Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
          * 
          * @return builder
          * 
@@ -191,7 +193,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessGroupType Permission group types, including Vpc.
+         * @param accessGroupType Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
          * 
          * @return builder
          * 
@@ -222,9 +224,10 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fileSystemType File system type.
+         * @param fileSystemType File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
          * 
          * Value:
+         * 
          * - standard (default): Universal NAS
          * - extreme: extreme NAS
          * 
@@ -239,9 +242,10 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fileSystemType File system type.
+         * @param fileSystemType File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
          * 
          * Value:
+         * 
          * - standard (default): Universal NAS
          * - extreme: extreme NAS
          * 
@@ -255,7 +259,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Field &#39;name&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_name&#39; instead.
+         * @param name Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
          * 
          * @return builder
          * 
@@ -269,7 +273,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Field &#39;name&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_name&#39; instead.
+         * @param name Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
          * 
          * @return builder
          * 
@@ -282,7 +286,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Field &#39;type&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_type&#39; instead.
+         * @param type Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
          * 
          * @return builder
          * 
@@ -296,7 +300,7 @@ public final class AccessGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Field &#39;type&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_type&#39; instead.
+         * @param type Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
          * 
          * @return builder
          * 

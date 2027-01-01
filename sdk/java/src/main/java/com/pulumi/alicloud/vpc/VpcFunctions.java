@@ -150,7 +150,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -200,7 +200,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -250,7 +250,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -300,7 +300,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -350,7 +350,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -400,7 +400,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -450,7 +450,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -500,7 +500,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -555,7 +555,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -610,7 +610,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -665,7 +665,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -720,7 +720,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -775,7 +775,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -830,7 +830,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Networks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -885,7 +885,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -947,7 +947,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -1009,7 +1009,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -1071,7 +1071,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -1133,7 +1133,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -1195,7 +1195,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -1257,7 +1257,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Bgp Peers of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.153.0+.
+     * &gt; **NOTE:** Available since v1.153.0.
      * 
      * ## Example Usage
      * 
@@ -1319,7 +1319,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1349,12 +1349,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1362,14 +1362,6 @@ public final class VpcFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
      * 
      */
     public static Output<GetCommonBandwidthPackagesResult> getCommonBandwidthPackages() {
@@ -1378,7 +1370,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1408,12 +1400,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1421,14 +1413,6 @@ public final class VpcFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
      * 
      */
     public static CompletableFuture<GetCommonBandwidthPackagesResult> getCommonBandwidthPackagesPlain() {
@@ -1437,7 +1421,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1467,12 +1451,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1480,14 +1464,6 @@ public final class VpcFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
      * 
      */
     public static Output<GetCommonBandwidthPackagesResult> getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs args) {
@@ -1496,7 +1472,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1526,12 +1502,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1539,14 +1515,6 @@ public final class VpcFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
      * 
      */
     public static CompletableFuture<GetCommonBandwidthPackagesResult> getCommonBandwidthPackagesPlain(GetCommonBandwidthPackagesPlainArgs args) {
@@ -1555,7 +1523,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1585,12 +1553,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1598,14 +1566,6 @@ public final class VpcFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
      * 
      */
     public static Output<GetCommonBandwidthPackagesResult> getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs args, InvokeOptions options) {
@@ -1614,7 +1574,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1644,12 +1604,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1657,14 +1617,6 @@ public final class VpcFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
      * 
      */
     public static Output<GetCommonBandwidthPackagesResult> getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs args, InvokeOutputOptions options) {
@@ -1673,7 +1625,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.36.0+.
+     * &gt; **NOTE:** Available since v1.36.0+.
      * 
      * ## Example Usage
      * 
@@ -1703,12 +1655,12 @@ public final class VpcFunctions {
      *     public static void stack(Context ctx) {
      *         var fooCommonBandwithPackage = new CommonBandwithPackage("fooCommonBandwithPackage", CommonBandwithPackageArgs.builder()
      *             .bandwidth("2")
-     *             .name("tf-testAccCommonBandwidthPackage")
-     *             .description("tf-testAcc-CommonBandwidthPackage")
+     *             .name("tf-exampleCommonBandwidthPackage")
+     *             .description("tf-exampleCommonBandwidthPackage")
      *             .build());
      * 
      *         final var foo = VpcFunctions.getCommonBandwidthPackages(GetCommonBandwidthPackagesArgs.builder()
-     *             .nameRegex("^tf-testAcc.*")
+     *             .nameRegex("^tf-example.*")
      *             .ids(fooCommonBandwithPackage.id())
      *             .build());
      * 
@@ -1717,14 +1669,6 @@ public final class VpcFunctions {
      * }
      * </pre>
      * 
-     * ## Public ip addresses Block
-     * 
-     *   The public ip addresses mapping supports the following:
-     * 
-     *   * `ipAddress`   - The address of the EIP.
-     *   * `allocationId` - The ID of the EIP instance.
-     *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
-     * 
      */
     public static CompletableFuture<GetCommonBandwidthPackagesResult> getCommonBandwidthPackagesPlain(GetCommonBandwidthPackagesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:vpc/getCommonBandwidthPackages:getCommonBandwidthPackages", TypeShape.of(GetCommonBandwidthPackagesResult.class), args, Utilities.withVersion(options));
@@ -1732,7 +1676,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -1799,7 +1743,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -1866,7 +1810,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -1933,7 +1877,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -2000,7 +1944,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -2067,7 +2011,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -2134,7 +2078,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0+.
      * 
      * ## Example Usage
      * 
@@ -3317,7 +3261,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -3363,7 +3307,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -3409,7 +3353,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -3455,7 +3399,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -3501,7 +3445,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -3547,7 +3491,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -3593,7 +3537,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Havips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -6112,7 +6056,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6161,7 +6105,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6210,7 +6154,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6259,7 +6203,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6308,7 +6252,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6357,7 +6301,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6406,7 +6350,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.181.0+.
+     * &gt; **NOTE:** Available since v1.181.0+.
      * 
      * ## Example Usage
      * 
@@ -6455,7 +6399,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -6515,7 +6459,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -6575,7 +6519,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -6635,7 +6579,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -6695,7 +6639,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -6755,7 +6699,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -6815,7 +6759,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7285,7 +7229,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7351,7 +7295,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7417,7 +7361,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7483,7 +7427,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7549,7 +7493,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7615,7 +7559,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7677,7 +7621,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7739,7 +7683,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7801,7 +7745,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7863,7 +7807,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7925,7 +7869,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -7987,7 +7931,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -8049,7 +7993,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8109,7 +8053,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8169,7 +8113,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8229,7 +8173,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8289,7 +8233,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8349,7 +8293,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8409,7 +8353,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0+.
      * 
      * ## Example Usage
      * 
@@ -8938,7 +8882,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ip Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9011,7 +8955,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ip Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9084,7 +9028,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ip Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9157,7 +9101,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ip Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9230,7 +9174,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ip Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9303,7 +9247,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9385,7 +9329,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9467,7 +9411,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9549,7 +9493,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9631,7 +9575,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Nat Ips of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.136.0+.
+     * &gt; **NOTE:** Available since v1.136.0+.
      * 
      * ## Example Usage
      * 
@@ -9713,7 +9657,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -9759,7 +9703,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -9805,7 +9749,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -9851,7 +9795,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -9897,7 +9841,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -9943,7 +9887,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -9989,7 +9933,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Network Acls of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -10035,6 +9979,8 @@ public final class VpcFunctions {
     /**
      * This data source provides VPCs available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.2.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -10077,6 +10023,8 @@ public final class VpcFunctions {
     }
     /**
      * This data source provides VPCs available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.2.0.
      * 
      * ## Example Usage
      * 
@@ -10121,6 +10069,8 @@ public final class VpcFunctions {
     /**
      * This data source provides VPCs available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.2.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -10163,6 +10113,8 @@ public final class VpcFunctions {
     }
     /**
      * This data source provides VPCs available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.2.0.
      * 
      * ## Example Usage
      * 
@@ -10207,6 +10159,8 @@ public final class VpcFunctions {
     /**
      * This data source provides VPCs available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.2.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -10249,6 +10203,8 @@ public final class VpcFunctions {
     }
     /**
      * This data source provides VPCs available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.2.0.
      * 
      * ## Example Usage
      * 
@@ -10293,6 +10249,8 @@ public final class VpcFunctions {
     /**
      * This data source provides VPCs available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.2.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -10334,9 +10292,9 @@ public final class VpcFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:vpc/getNetworks:getNetworks", TypeShape.of(GetNetworksResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** Available in v1.162.0+.
-     * 
      * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.162.0+.
      * 
      * ## Example Usage
      * 
@@ -10378,9 +10336,9 @@ public final class VpcFunctions {
         return getPbrRouteEntries(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** Available in v1.162.0+.
-     * 
      * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.162.0+.
      * 
      * ## Example Usage
      * 
@@ -10422,9 +10380,9 @@ public final class VpcFunctions {
         return getPbrRouteEntriesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** Available in v1.162.0+.
-     * 
      * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.162.0+.
      * 
      * ## Example Usage
      * 
@@ -10466,9 +10424,9 @@ public final class VpcFunctions {
         return Deployment.getInstance().invoke("alicloud:vpc/getPbrRouteEntries:getPbrRouteEntries", TypeShape.of(GetPbrRouteEntriesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** Available in v1.162.0+.
-     * 
      * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.162.0+.
      * 
      * ## Example Usage
      * 
@@ -10510,9 +10468,9 @@ public final class VpcFunctions {
         return Deployment.getInstance().invoke("alicloud:vpc/getPbrRouteEntries:getPbrRouteEntries", TypeShape.of(GetPbrRouteEntriesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** Available in v1.162.0+.
-     * 
      * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.162.0+.
      * 
      * ## Example Usage
      * 
@@ -11242,7 +11200,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.189.0+.
+     * &gt; **NOTE:** Available since v1.189.0+.
      * 
      * &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
      * 
@@ -11296,7 +11254,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.189.0+.
+     * &gt; **NOTE:** Available since v1.189.0+.
      * 
      * &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
      * 
@@ -11350,7 +11308,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.189.0+.
+     * &gt; **NOTE:** Available since v1.189.0+.
      * 
      * &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
      * 
@@ -11404,7 +11362,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.189.0+.
+     * &gt; **NOTE:** Available since v1.189.0+.
      * 
      * &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
      * 
@@ -11458,7 +11416,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.189.0+.
+     * &gt; **NOTE:** Available since v1.189.0+.
      * 
      * &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
      * 
@@ -11512,7 +11470,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11562,7 +11520,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11612,7 +11570,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11662,7 +11620,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11712,7 +11670,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11762,7 +11720,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11812,7 +11770,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Public Ip Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.186.0+.
+     * &gt; **NOTE:** Available since v1.186.0.
      * 
      * ## Example Usage
      * 
@@ -11862,7 +11820,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0+.
      * 
      * ## Example Usage
      * 
@@ -11922,7 +11880,7 @@ public final class VpcFunctions {
      *             .owners("system")
      *             .build());
      * 
-     *         final var name = config.get("name").orElse("tf-testAccRouteEntryConfig");
+     *         final var name = config.get("name").orElse("tf-exampleAccRouteEntryConfig");
      *         var fooNetwork = new Network("fooNetwork", NetworkArgs.builder()
      *             .name(name)
      *             .cidrBlock("10.1.0.0/21")
@@ -11988,7 +11946,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0+.
      * 
      * ## Example Usage
      * 
@@ -12048,7 +12006,7 @@ public final class VpcFunctions {
      *             .owners("system")
      *             .build());
      * 
-     *         final var name = config.get("name").orElse("tf-testAccRouteEntryConfig");
+     *         final var name = config.get("name").orElse("tf-exampleAccRouteEntryConfig");
      *         var fooNetwork = new Network("fooNetwork", NetworkArgs.builder()
      *             .name(name)
      *             .cidrBlock("10.1.0.0/21")
@@ -12114,7 +12072,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0+.
      * 
      * ## Example Usage
      * 
@@ -12174,7 +12132,7 @@ public final class VpcFunctions {
      *             .owners("system")
      *             .build());
      * 
-     *         final var name = config.get("name").orElse("tf-testAccRouteEntryConfig");
+     *         final var name = config.get("name").orElse("tf-exampleAccRouteEntryConfig");
      *         var fooNetwork = new Network("fooNetwork", NetworkArgs.builder()
      *             .name(name)
      *             .cidrBlock("10.1.0.0/21")
@@ -12240,7 +12198,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0+.
      * 
      * ## Example Usage
      * 
@@ -12300,7 +12258,7 @@ public final class VpcFunctions {
      *             .owners("system")
      *             .build());
      * 
-     *         final var name = config.get("name").orElse("tf-testAccRouteEntryConfig");
+     *         final var name = config.get("name").orElse("tf-exampleAccRouteEntryConfig");
      *         var fooNetwork = new Network("fooNetwork", NetworkArgs.builder()
      *             .name(name)
      *             .cidrBlock("10.1.0.0/21")
@@ -12366,7 +12324,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0+.
      * 
      * ## Example Usage
      * 
@@ -12426,7 +12384,7 @@ public final class VpcFunctions {
      *             .owners("system")
      *             .build());
      * 
-     *         final var name = config.get("name").orElse("tf-testAccRouteEntryConfig");
+     *         final var name = config.get("name").orElse("tf-exampleAccRouteEntryConfig");
      *         var fooNetwork = new Network("fooNetwork", NetworkArgs.builder()
      *             .name(name)
      *             .cidrBlock("10.1.0.0/21")
@@ -14529,7 +14487,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available since 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0.
      * 
      * ## Example Usage
      * 
@@ -14624,7 +14582,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available since 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0.
      * 
      * ## Example Usage
      * 
@@ -14719,7 +14677,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available since 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0.
      * 
      * ## Example Usage
      * 
@@ -14814,7 +14772,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available since 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0.
      * 
      * ## Example Usage
      * 
@@ -14909,7 +14867,7 @@ public final class VpcFunctions {
     /**
      * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available since 1.37.0+.
+     * &gt; **NOTE:** Available since v1.37.0.
      * 
      * ## Example Usage
      * 
@@ -15004,6 +14962,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15046,6 +15006,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -15090,6 +15052,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15132,6 +15096,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -15176,6 +15142,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15218,6 +15186,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -15262,6 +15232,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15304,6 +15276,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -15348,6 +15322,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15390,6 +15366,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -15434,6 +15412,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15476,6 +15456,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -15520,6 +15502,8 @@ public final class VpcFunctions {
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -15562,6 +15546,8 @@ public final class VpcFunctions {
     }
     /**
      * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -16061,7 +16047,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -16114,7 +16100,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -16167,7 +16153,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -16220,7 +16206,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -16273,7 +16259,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -16326,7 +16312,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Ingress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.141.0+.
+     * &gt; **NOTE:** Available since v1.141.0.
      * 
      * ## Example Usage
      * 
@@ -16379,7 +16365,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Ingress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.141.0+.
+     * &gt; **NOTE:** Available since v1.141.0.
      * 
      * ## Example Usage
      * 
@@ -16432,7 +16418,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Ingress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.141.0+.
+     * &gt; **NOTE:** Available since v1.141.0.
      * 
      * ## Example Usage
      * 
@@ -16485,7 +16471,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Ingress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.141.0+.
+     * &gt; **NOTE:** Available since v1.141.0.
      * 
      * ## Example Usage
      * 
@@ -16538,7 +16524,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Filter Ingress Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.141.0+.
+     * &gt; **NOTE:** Available since v1.141.0.
      * 
      * ## Example Usage
      * 
@@ -17333,7 +17319,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17425,7 +17411,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17517,7 +17503,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17609,7 +17595,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17701,7 +17687,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17793,7 +17779,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17885,7 +17871,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Traffic Mirror Sessions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -17977,7 +17963,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -18023,7 +18009,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -18069,7 +18055,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -18115,7 +18101,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -18161,7 +18147,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -18207,7 +18193,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 
@@ -18253,7 +18239,7 @@ public final class VpcFunctions {
     /**
      * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.122.0+.
+     * &gt; **NOTE:** Available since v1.122.0+.
      * 
      * ## Example Usage
      * 

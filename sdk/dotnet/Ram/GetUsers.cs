@@ -54,22 +54,22 @@ namespace Pulumi.AliCloud.Ram
         ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
         ///     {
         ///         PolicyName = "ram-policy-example",
-        ///         PolicyDocument = @"\t\t\t{
-        /// \t\t\t\t\""Statement\"": [
-        /// \t\t\t\t {
-        /// \t\t\t\t\t\""Action\"": [
-        /// \t\t\t\t\t\""oss:ListObjects\"",
-        /// \t\t\t\t\t\""oss:ListObjects\""
-        /// \t\t\t  \t\t],
-        /// \t\t\t  \t\t\""Effect\"": \""Deny\"",
-        /// \t\t\t  \t\t\""Resource\"": [
-        /// \t\t\t\t\t\t\""acs:oss:*:*:mybucket\"",
-        /// \t\t\t\t\t\t\""acs:oss:*:*:mybucket/*\""
-        /// \t\t\t  \t\t]
-        /// \t\t\t\t }
-        /// \t\t  \t\t],
-        /// \t\t\t\t\""Version\"": \""1\""
-        /// \t\t\t}
+        ///         PolicyDocument = @"   {
+        ///     \""Statement\"": [
+        ///      {
+        ///      \""Action\"": [
+        ///      \""oss:ListObjects\"",
+        ///      \""oss:ListObjects\""
+        ///        ],
+        ///        \""Effect\"": \""Deny\"",
+        ///        \""Resource\"": [
+        ///       \""acs:oss:*:*:mybucket\"",
+        ///       \""acs:oss:*:*:mybucket/*\""
+        ///        ]
+        ///      }
+        ///       ],
+        ///     \""Version\"": \""1\""
+        ///    }
         /// ",
         ///         Description = "this is a policy example",
         ///         Force = true,
@@ -144,22 +144,22 @@ namespace Pulumi.AliCloud.Ram
         ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
         ///     {
         ///         PolicyName = "ram-policy-example",
-        ///         PolicyDocument = @"\t\t\t{
-        /// \t\t\t\t\""Statement\"": [
-        /// \t\t\t\t {
-        /// \t\t\t\t\t\""Action\"": [
-        /// \t\t\t\t\t\""oss:ListObjects\"",
-        /// \t\t\t\t\t\""oss:ListObjects\""
-        /// \t\t\t  \t\t],
-        /// \t\t\t  \t\t\""Effect\"": \""Deny\"",
-        /// \t\t\t  \t\t\""Resource\"": [
-        /// \t\t\t\t\t\t\""acs:oss:*:*:mybucket\"",
-        /// \t\t\t\t\t\t\""acs:oss:*:*:mybucket/*\""
-        /// \t\t\t  \t\t]
-        /// \t\t\t\t }
-        /// \t\t  \t\t],
-        /// \t\t\t\t\""Version\"": \""1\""
-        /// \t\t\t}
+        ///         PolicyDocument = @"   {
+        ///     \""Statement\"": [
+        ///      {
+        ///      \""Action\"": [
+        ///      \""oss:ListObjects\"",
+        ///      \""oss:ListObjects\""
+        ///        ],
+        ///        \""Effect\"": \""Deny\"",
+        ///        \""Resource\"": [
+        ///       \""acs:oss:*:*:mybucket\"",
+        ///       \""acs:oss:*:*:mybucket/*\""
+        ///        ]
+        ///      }
+        ///       ],
+        ///     \""Version\"": \""1\""
+        ///    }
         /// ",
         ///         Description = "this is a policy example",
         ///         Force = true,
@@ -234,22 +234,22 @@ namespace Pulumi.AliCloud.Ram
         ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
         ///     {
         ///         PolicyName = "ram-policy-example",
-        ///         PolicyDocument = @"\t\t\t{
-        /// \t\t\t\t\""Statement\"": [
-        /// \t\t\t\t {
-        /// \t\t\t\t\t\""Action\"": [
-        /// \t\t\t\t\t\""oss:ListObjects\"",
-        /// \t\t\t\t\t\""oss:ListObjects\""
-        /// \t\t\t  \t\t],
-        /// \t\t\t  \t\t\""Effect\"": \""Deny\"",
-        /// \t\t\t  \t\t\""Resource\"": [
-        /// \t\t\t\t\t\t\""acs:oss:*:*:mybucket\"",
-        /// \t\t\t\t\t\t\""acs:oss:*:*:mybucket/*\""
-        /// \t\t\t  \t\t]
-        /// \t\t\t\t }
-        /// \t\t  \t\t],
-        /// \t\t\t\t\""Version\"": \""1\""
-        /// \t\t\t}
+        ///         PolicyDocument = @"   {
+        ///     \""Statement\"": [
+        ///      {
+        ///      \""Action\"": [
+        ///      \""oss:ListObjects\"",
+        ///      \""oss:ListObjects\""
+        ///        ],
+        ///        \""Effect\"": \""Deny\"",
+        ///        \""Resource\"": [
+        ///       \""acs:oss:*:*:mybucket\"",
+        ///       \""acs:oss:*:*:mybucket/*\""
+        ///        ]
+        ///      }
+        ///       ],
+        ///     \""Version\"": \""1\""
+        ///    }
         /// ",
         ///         Description = "this is a policy example",
         ///         Force = true,
@@ -393,19 +393,19 @@ namespace Pulumi.AliCloud.Ram
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of ram user IDs.
+        /// (List) A list of ram user IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ram user's name.
+        /// (List) A list of ram user's name.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? PolicyName;
         public readonly string? PolicyType;
         /// <summary>
-        /// A list of users. Each element contains the following attributes:
+        /// A list of users.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUsersUserResult> Users;
 

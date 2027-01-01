@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetResourceGroupsResult {
     /**
-     * @return DB cluster id.
+     * @return (String) DB cluster id.
      * 
      */
     private String dbClusterId;
     /**
-     * @return The name of the resource pool.
+     * @return (String) The name of the resource pool.
      * 
      */
     private @Nullable String groupName;
     /**
-     * @return A list of Resource Group Entries. Each element contains the following attributes:
+     * @return A list of Resource Group Entries.
      * 
      */
     private List<GetResourceGroupsGroup> groups;
@@ -39,21 +39,21 @@ public final class GetResourceGroupsResult {
 
     private GetResourceGroupsResult() {}
     /**
-     * @return DB cluster id.
+     * @return (String) DB cluster id.
      * 
      */
     public String dbClusterId() {
         return this.dbClusterId;
     }
     /**
-     * @return The name of the resource pool.
+     * @return (String) The name of the resource pool.
      * 
      */
     public Optional<String> groupName() {
         return Optional.ofNullable(this.groupName);
     }
     /**
-     * @return A list of Resource Group Entries. Each element contains the following attributes:
+     * @return A list of Resource Group Entries.
      * 
      */
     public List<GetResourceGroupsGroup> groups() {

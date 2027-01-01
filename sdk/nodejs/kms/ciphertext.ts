@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** The `plaintextWo` and `plaintextWoVersion` arguments require Terraform v1.11.0 or later. When `plaintextWo` is in use, `plaintext` is empty in the state and plan.
  *
- * > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+ * > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
  *
  * ## Example Usage
  *
@@ -31,6 +31,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Kms Ciphertext can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:kms/ciphertext:Ciphertext example <id>
+ * ```
  */
 export class Ciphertext extends pulumi.CustomResource {
     /**
@@ -72,7 +80,7 @@ export class Ciphertext extends pulumi.CustomResource {
     }
 
     /**
-     * The ciphertext of the data key encrypted with the primary CMK version.
+     * (String) The ciphertext of the data key encrypted with the primary CMK version.
      */
     declare public /*out*/ readonly ciphertextBlob: pulumi.Output<string>;
     /**
@@ -93,7 +101,7 @@ export class Ciphertext extends pulumi.CustomResource {
      */
     declare public readonly plaintextWo: pulumi.Output<string | undefined>;
     /**
-     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      */
     declare public readonly plaintextWoVersion: pulumi.Output<number | undefined>;
 
@@ -140,7 +148,7 @@ export class Ciphertext extends pulumi.CustomResource {
  */
 export interface CiphertextState {
     /**
-     * The ciphertext of the data key encrypted with the primary CMK version.
+     * (String) The ciphertext of the data key encrypted with the primary CMK version.
      */
     ciphertextBlob?: pulumi.Input<string | undefined>;
     /**
@@ -161,7 +169,7 @@ export interface CiphertextState {
      */
     plaintextWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      */
     plaintextWoVersion?: pulumi.Input<number | undefined>;
 }
@@ -188,7 +196,7 @@ export interface CiphertextArgs {
      */
     plaintextWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      */
     plaintextWoVersion?: pulumi.Input<number | undefined>;
 }

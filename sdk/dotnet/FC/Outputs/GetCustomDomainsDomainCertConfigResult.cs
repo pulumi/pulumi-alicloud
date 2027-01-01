@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetCustomDomainsDomainCertConfigResult
     {
         /// <summary>
-        /// The name of the certificate.
+        /// (String) The name of the certificate.
         /// </summary>
         public readonly string CertName;
         /// <summary>
-        /// Certificate data of the HTTPS certificates, follow the 'pem'.
+        /// (String) Certificate data of the HTTPS certificates, follow the `Pem`.
         /// </summary>
         public readonly string Certificate;
 

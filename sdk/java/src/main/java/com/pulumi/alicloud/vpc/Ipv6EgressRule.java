@@ -203,14 +203,14 @@ public class Ipv6EgressRule extends com.pulumi.resources.CustomResource {
         return this.instanceType;
     }
     /**
-     * The ID of the IPv6 EgressRule.
+     * (String) The ID of the IPv6 EgressRule.
      * 
      */
     @Export(name="ipv6EgressRuleId", refs={String.class}, tree="[0]")
     private Output<String> ipv6EgressRuleId;
 
     /**
-     * @return The ID of the IPv6 EgressRule.
+     * @return (String) The ID of the IPv6 EgressRule.
      * 
      */
     public Output<String> ipv6EgressRuleId() {
@@ -245,14 +245,14 @@ public class Ipv6EgressRule extends com.pulumi.resources.CustomResource {
         return this.ipv6GatewayId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

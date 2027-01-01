@@ -84,9 +84,9 @@ class _DbNodeState:
 
         :param pulumi.Input[_builtins.str] class_code: The specification information of the node.
         :param pulumi.Input[_builtins.str] db_instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.str] node_id: The ID of the node.
-        :param pulumi.Input[_builtins.str] node_region_id: The region ID of the node.
-        :param pulumi.Input[_builtins.str] node_role: The role of node.
+        :param pulumi.Input[_builtins.str] node_id: (String) The ID of the node.
+        :param pulumi.Input[_builtins.str] node_region_id: (String) The region ID of the node.
+        :param pulumi.Input[_builtins.str] node_role: (String) The role of node.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the node.
         """
         if class_code is not None:
@@ -130,7 +130,7 @@ class _DbNodeState:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the node.
+        (String) The ID of the node.
         """
         return pulumi.get(self, "node_id")
 
@@ -142,7 +142,7 @@ class _DbNodeState:
     @pulumi.getter(name="nodeRegionId")
     def node_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the node.
+        (String) The region ID of the node.
         """
         return pulumi.get(self, "node_region_id")
 
@@ -154,7 +154,7 @@ class _DbNodeState:
     @pulumi.getter(name="nodeRole")
     def node_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of node.
+        (String) The role of node.
         """
         return pulumi.get(self, "node_role")
 
@@ -395,9 +395,9 @@ class DbNode(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] class_code: The specification information of the node.
         :param pulumi.Input[_builtins.str] db_instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.str] node_id: The ID of the node.
-        :param pulumi.Input[_builtins.str] node_region_id: The region ID of the node.
-        :param pulumi.Input[_builtins.str] node_role: The role of node.
+        :param pulumi.Input[_builtins.str] node_id: (String) The ID of the node.
+        :param pulumi.Input[_builtins.str] node_region_id: (String) The region ID of the node.
+        :param pulumi.Input[_builtins.str] node_role: (String) The role of node.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the node.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -450,7 +450,7 @@ class DbNode(pulumi.CustomResource):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the node.
+        (String) The ID of the node.
         """
         return pulumi.get(self, "node_id")
 
@@ -458,7 +458,7 @@ class DbNode(pulumi.CustomResource):
     @pulumi.getter(name="nodeRegionId")
     def node_region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the node.
+        (String) The region ID of the node.
         """
         return pulumi.get(self, "node_region_id")
 
@@ -466,7 +466,7 @@ class DbNode(pulumi.CustomResource):
     @pulumi.getter(name="nodeRole")
     def node_role(self) -> pulumi.Output[_builtins.str]:
         """
-        The role of node.
+        (String) The role of node.
         """
         return pulumi.get(self, "node_role")
 

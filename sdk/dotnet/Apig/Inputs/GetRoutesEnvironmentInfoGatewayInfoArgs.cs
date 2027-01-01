@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GetRoutesEnvironmentInfoGatewayInfoInputArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The edition of the gateway instance.
+        /// (String) The edition of the gateway instance.
         /// </summary>
         [Input("gatewayEdition", required: true)]
         public Input<string> GatewayEdition { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the Cloud-native API Gateway.
+        /// (String) The ID of the Cloud-native API Gateway.
         /// </summary>
         [Input("gatewayId", required: true)]
         public Input<string> GatewayId { get; set; } = null!;
 
         /// <summary>
-        /// The parameter name.
+        /// (String) The parameter name.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

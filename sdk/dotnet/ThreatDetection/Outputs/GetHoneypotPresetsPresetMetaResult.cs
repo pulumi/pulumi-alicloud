@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetHoneypotPresetsPresetMetaResult
     {
         /// <summary>
-        /// Burp counter.
+        /// (String) Burp counter.
         /// </summary>
         public readonly string Burp;
         /// <summary>
-        /// Social traceability.
+        /// (Bool) Social traceability.
         /// </summary>
         public readonly bool PortraitOption;
         /// <summary>
-        /// Git countered.
+        /// (String) Git countered.
         /// </summary>
         public readonly string TrojanGit;
 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetAlertContactsContactResult
     {
         /// <summary>
-        /// Contact ID.
+        /// (String) Contact ID.
         /// </summary>
         public readonly string AlertContactId;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string AlertContactName;
         /// <summary>
-        /// The Creation Time Timestamp.
+        /// (String) The Creation Time Timestamp.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The webhook URL of the DingTalk chatbot.
+        /// (String) The webhook URL of the DingTalk chatbot.
         /// </summary>
         public readonly string DingRobotWebhookUrl;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The ID of the Alert Contact.
+        /// (String) The ID of the Alert Contact.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,11 +42,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string PhoneNum;
         /// <summary>
-        /// Specifies whether the alert contact receives system notifications.
+        /// (Bool) Specifies whether the alert contact receives system notifications.
         /// </summary>
         public readonly bool SystemNoc;
         /// <summary>
-        /// Webhook Information.
+        /// (String) Webhook Information.
         /// </summary>
         public readonly string Webhook;
 

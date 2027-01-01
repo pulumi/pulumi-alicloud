@@ -77,7 +77,7 @@ type GetLogAnalysesArgs struct {
 
 // A collection of values returned by getLogAnalyses.
 type GetLogAnalysesResult struct {
-	// A list of Log Analysis. Each element contains the following attributes:
+	// A list of Log Analysis.
 	Analyses       []GetLogAnalysesAnalysis `pulumi:"analyses"`
 	FileSystemType *string                  `pulumi:"fileSystemType"`
 	// The provider-assigned unique ID for this managed resource.
@@ -120,7 +120,7 @@ func (o GetLogAnalysesResultOutput) ToGetLogAnalysesResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of Log Analysis. Each element contains the following attributes:
+// A list of Log Analysis.
 func (o GetLogAnalysesResultOutput) Analyses() GetLogAnalysesAnalysisArrayOutput {
 	return o.ApplyT(func(v GetLogAnalysesResult) []GetLogAnalysesAnalysis { return v.Analyses }).(GetLogAnalysesAnalysisArrayOutput)
 }

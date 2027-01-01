@@ -313,7 +313,7 @@ public final class SiteArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The region in which Ipv6 is enabled. The default value is x.x:
-     * - &#39;x.x&#39;: Global.
+     * - `x.x`: Global.
      * - &#39;Cn.cn &#39;: Mainland China.
      * 
      */
@@ -322,7 +322,7 @@ public final class SiteArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The region in which Ipv6 is enabled. The default value is x.x:
-     * - &#39;x.x&#39;: Global.
+     * - `x.x`: Global.
      * - &#39;Cn.cn &#39;: Mainland China.
      * 
      */
@@ -972,7 +972,7 @@ public final class SiteArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipv6Region The region in which Ipv6 is enabled. The default value is x.x:
-         * - &#39;x.x&#39;: Global.
+         * - `x.x`: Global.
          * - &#39;Cn.cn &#39;: Mainland China.
          * 
          * @return builder
@@ -985,7 +985,7 @@ public final class SiteArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipv6Region The region in which Ipv6 is enabled. The default value is x.x:
-         * - &#39;x.x&#39;: Global.
+         * - `x.x`: Global.
          * - &#39;Cn.cn &#39;: Mainland China.
          * 
          * @return builder

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetAccountsAccountDatabasePrivilegeResult
     {
         /// <summary>
-        /// The type of permission for the account.
+        /// (String) The type of permission for the account.
         /// </summary>
         public readonly string AccountPrivilege;
         /// <summary>
-        /// The specific permissions corresponding to the type of account permissions.
+        /// (String) The specific permissions corresponding to the type of account permissions.
         /// </summary>
         public readonly string AccountPrivilegeDetail;
         /// <summary>
-        /// Database name.
+        /// (String) Database name.
         /// </summary>
         public readonly string DbName;
 

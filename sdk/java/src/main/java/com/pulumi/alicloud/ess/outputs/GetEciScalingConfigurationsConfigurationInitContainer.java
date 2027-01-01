@@ -18,17 +18,17 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationInitContainer {
     /**
-     * @return Arguments passed to the init container.
+     * @return (List) Arguments passed to the init container.
      * 
      */
     private List<String> args;
     /**
-     * @return Commands run by the init container.
+     * @return (List) Commands run by the init container.
      * 
      */
     private List<String> commands;
     /**
-     * @return CPU size.
+     * @return (Float) CPU size.
      * 
      */
     private Double cpu;
@@ -38,27 +38,27 @@ public final class GetEciScalingConfigurationsConfigurationInitContainer {
      */
     private List<GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar> environmentVars;
     /**
-     * @return Number of GPUs.
+     * @return (Int) Number of GPUs.
      * 
      */
     private Integer gpu;
     /**
-     * @return Init container image.
+     * @return (String) Init container image.
      * 
      */
     private String image;
     /**
-     * @return Image pull policy.
+     * @return (String) Image pull policy.
      * 
      */
     private String imagePullPolicy;
     /**
-     * @return Memory size.
+     * @return (Float) Memory size.
      * 
      */
     private Double memory;
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     private String name;
@@ -68,17 +68,17 @@ public final class GetEciScalingConfigurationsConfigurationInitContainer {
      */
     private List<GetEciScalingConfigurationsConfigurationInitContainerPort> ports;
     /**
-     * @return Linux capabilities to add.
+     * @return (List) Linux capabilities to add.
      * 
      */
     private List<String> securityContextCapabilityAdds;
     /**
-     * @return Whether the root file system is read-only.
+     * @return (Bool) Whether the root file system is read-only.
      * 
      */
     private Boolean securityContextReadOnlyRootFileSystem;
     /**
-     * @return UID to run the container as.
+     * @return (Int) UID to run the container as.
      * 
      */
     private Integer securityContextRunAsUser;
@@ -88,28 +88,28 @@ public final class GetEciScalingConfigurationsConfigurationInitContainer {
      */
     private List<GetEciScalingConfigurationsConfigurationInitContainerVolumeMount> volumeMounts;
     /**
-     * @return Working directory.
+     * @return (String) Working directory.
      * 
      */
     private String workingDir;
 
     private GetEciScalingConfigurationsConfigurationInitContainer() {}
     /**
-     * @return Arguments passed to the init container.
+     * @return (List) Arguments passed to the init container.
      * 
      */
     public List<String> args() {
         return this.args;
     }
     /**
-     * @return Commands run by the init container.
+     * @return (List) Commands run by the init container.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return CPU size.
+     * @return (Float) CPU size.
      * 
      */
     public Double cpu() {
@@ -123,35 +123,35 @@ public final class GetEciScalingConfigurationsConfigurationInitContainer {
         return this.environmentVars;
     }
     /**
-     * @return Number of GPUs.
+     * @return (Int) Number of GPUs.
      * 
      */
     public Integer gpu() {
         return this.gpu;
     }
     /**
-     * @return Init container image.
+     * @return (String) Init container image.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return Image pull policy.
+     * @return (String) Image pull policy.
      * 
      */
     public String imagePullPolicy() {
         return this.imagePullPolicy;
     }
     /**
-     * @return Memory size.
+     * @return (Float) Memory size.
      * 
      */
     public Double memory() {
         return this.memory;
     }
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     public String name() {
@@ -165,21 +165,21 @@ public final class GetEciScalingConfigurationsConfigurationInitContainer {
         return this.ports;
     }
     /**
-     * @return Linux capabilities to add.
+     * @return (List) Linux capabilities to add.
      * 
      */
     public List<String> securityContextCapabilityAdds() {
         return this.securityContextCapabilityAdds;
     }
     /**
-     * @return Whether the root file system is read-only.
+     * @return (Bool) Whether the root file system is read-only.
      * 
      */
     public Boolean securityContextReadOnlyRootFileSystem() {
         return this.securityContextReadOnlyRootFileSystem;
     }
     /**
-     * @return UID to run the container as.
+     * @return (Int) UID to run the container as.
      * 
      */
     public Integer securityContextRunAsUser() {
@@ -193,7 +193,7 @@ public final class GetEciScalingConfigurationsConfigurationInitContainer {
         return this.volumeMounts;
     }
     /**
-     * @return Working directory.
+     * @return (String) Working directory.
      * 
      */
     public String workingDir() {

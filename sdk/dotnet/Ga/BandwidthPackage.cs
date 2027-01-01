@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Ga
     /// 
     /// &gt; **NOTE:** Available since v1.112.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -87,13 +89,16 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `Type` is set to `Basic`, this parameter is required.
+        /// 
         /// &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
         /// </summary>
         [Output("bandwidthType")]
         public Output<string?> BandwidthType { get; private set; } = null!;
 
         /// <summary>
-        /// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `BillingType` is valid only when `PaymentType` is set to `PayAsYouGo`.
+        /// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+        /// 
+        /// &gt; **NOTE:** `BillingType` is valid only when `PaymentType` is set to `PayAsYouGo`.
         /// </summary>
         [Output("billingType")]
         public Output<string?> BillingType { get; private set; } = null!;
@@ -117,7 +122,9 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `PaymentType` is set to `Subscription`, this parameter is required.
+        /// The subscription duration.
+        /// 
+        /// &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `PaymentType` is set to `Subscription`, this parameter is required.
         /// </summary>
         [Output("duration")]
         public Output<string?> Duration { get; private set; } = null!;
@@ -129,13 +136,17 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Output("promotionOptionNo")]
         public Output<string?> PromotionOptionNo { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `Ratio` is valid only when `BillingType` is set to `PayBy95`.
+        /// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+        /// 
+        /// &gt; **NOTE:** `Ratio` is valid only when `BillingType` is set to `PayBy95`.
         /// </summary>
         [Output("ratio")]
         public Output<int?> Ratio { get; private set; } = null!;
@@ -150,13 +161,15 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> RenewalStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Bandwidth Package.
+        /// (String) The status of the Bandwidth Package.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -251,13 +264,16 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `Type` is set to `Basic`, this parameter is required.
+        /// 
         /// &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
         /// </summary>
         [Input("bandwidthType")]
         public Input<string>? BandwidthType { get; set; }
 
         /// <summary>
-        /// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `BillingType` is valid only when `PaymentType` is set to `PayAsYouGo`.
+        /// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+        /// 
+        /// &gt; **NOTE:** `BillingType` is valid only when `PaymentType` is set to `PayAsYouGo`.
         /// </summary>
         [Input("billingType")]
         public Input<string>? BillingType { get; set; }
@@ -281,7 +297,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `PaymentType` is set to `Subscription`, this parameter is required.
+        /// The subscription duration.
+        /// 
+        /// &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `PaymentType` is set to `Subscription`, this parameter is required.
         /// </summary>
         [Input("duration")]
         public Input<string>? Duration { get; set; }
@@ -293,13 +311,17 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Input("promotionOptionNo")]
         public Input<string>? PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `Ratio` is valid only when `BillingType` is set to `PayBy95`.
+        /// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+        /// 
+        /// &gt; **NOTE:** `Ratio` is valid only when `BillingType` is set to `PayBy95`.
         /// </summary>
         [Input("ratio")]
         public Input<int>? Ratio { get; set; }
@@ -314,7 +336,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -377,13 +401,16 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `Type` is set to `Basic`, this parameter is required.
+        /// 
         /// &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
         /// </summary>
         [Input("bandwidthType")]
         public Input<string>? BandwidthType { get; set; }
 
         /// <summary>
-        /// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `BillingType` is valid only when `PaymentType` is set to `PayAsYouGo`.
+        /// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+        /// 
+        /// &gt; **NOTE:** `BillingType` is valid only when `PaymentType` is set to `PayAsYouGo`.
         /// </summary>
         [Input("billingType")]
         public Input<string>? BillingType { get; set; }
@@ -407,7 +434,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `PaymentType` is set to `Subscription`, this parameter is required.
+        /// The subscription duration.
+        /// 
+        /// &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `PaymentType` is set to `Subscription`, this parameter is required.
         /// </summary>
         [Input("duration")]
         public Input<string>? Duration { get; set; }
@@ -419,13 +448,17 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Input("promotionOptionNo")]
         public Input<string>? PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `Ratio` is valid only when `BillingType` is set to `PayBy95`.
+        /// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+        /// 
+        /// &gt; **NOTE:** `Ratio` is valid only when `BillingType` is set to `PayBy95`.
         /// </summary>
         [Input("ratio")]
         public Input<int>? Ratio { get; set; }
@@ -440,13 +473,15 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the Bandwidth Package.
+        /// (String) The status of the Bandwidth Package.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

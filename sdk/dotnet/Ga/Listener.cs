@@ -30,30 +30,13 @@ namespace Pulumi.AliCloud.Ga
     /// {
     ///     var @default = new AliCloud.Ga.Accelerator("default", new()
     ///     {
-    ///         Duration = 1,
-    ///         AutoUseCoupon = true,
-    ///         Spec = "1",
-    ///     });
-    /// 
-    ///     var defaultBandwidthPackage = new AliCloud.Ga.BandwidthPackage("default", new()
-    ///     {
-    ///         Bandwidth = 100,
-    ///         Type = "Basic",
-    ///         BandwidthType = "Basic",
+    ///         BandwidthBillingType = "CDT",
     ///         PaymentType = "PayAsYouGo",
-    ///         BillingType = "PayBy95",
-    ///         Ratio = 30,
-    ///     });
-    /// 
-    ///     var defaultBandwidthPackageAttachment = new AliCloud.Ga.BandwidthPackageAttachment("default", new()
-    ///     {
-    ///         AcceleratorId = @default.Id,
-    ///         BandwidthPackageId = defaultBandwidthPackage.Id,
     ///     });
     /// 
     ///     var defaultListener = new AliCloud.Ga.Listener("default", new()
     ///     {
-    ///         AcceleratorId = defaultBandwidthPackageAttachment.AcceleratorId,
+    ///         AcceleratorId = @default.Id,
     ///         PortRanges = new[]
     ///         {
     ///             new AliCloud.Ga.Inputs.ListenerPortRangeArgs
@@ -88,6 +71,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The certificates of the listener. See `Certificates` below.
+        /// 
         /// &gt; **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
         /// </summary>
         [Output("certificates")]
@@ -115,6 +99,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The maximum version of the HTTP protocol. Default Value: `Http2`. Valid values: `http1.1`, `Http2`, `Http3`.
+        /// 
         /// &gt; **NOTE:** `HttpVersion` is only valid when `Protocol` is `HTTPS`.
         /// </summary>
         [Output("httpVersion")]
@@ -145,6 +130,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The portRanges of the listener. See `PortRanges` below.
+        /// 
         /// &gt; **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
         /// </summary>
         [Output("portRanges")]
@@ -164,19 +150,22 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+        /// 
         /// &gt; **NOTE:** `RequestTimeout` is only valid when `Protocol` is `HTTP` or `HTTPS`.
         /// </summary>
         [Output("requestTimeout")]
         public Output<int> RequestTimeout { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+        /// The ID of the security policy.
+        /// 
+        /// &gt; **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
         /// </summary>
         [Output("securityPolicyId")]
         public Output<string> SecurityPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the listener.
+        /// (String) The status of the listener.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -238,6 +227,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The certificates of the listener. See `Certificates` below.
+        /// 
         /// &gt; **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
         /// </summary>
         public InputList<Inputs.ListenerCertificateArgs> Certificates
@@ -268,6 +258,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The maximum version of the HTTP protocol. Default Value: `Http2`. Valid values: `http1.1`, `Http2`, `Http3`.
+        /// 
         /// &gt; **NOTE:** `HttpVersion` is only valid when `Protocol` is `HTTPS`.
         /// </summary>
         [Input("httpVersion")]
@@ -301,6 +292,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The portRanges of the listener. See `PortRanges` below.
+        /// 
         /// &gt; **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
         /// </summary>
         public InputList<Inputs.ListenerPortRangeArgs> PortRanges
@@ -323,13 +315,16 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+        /// 
         /// &gt; **NOTE:** `RequestTimeout` is only valid when `Protocol` is `HTTP` or `HTTPS`.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
 
         /// <summary>
-        /// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+        /// The ID of the security policy.
+        /// 
+        /// &gt; **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
         /// </summary>
         [Input("securityPolicyId")]
         public Input<string>? SecurityPolicyId { get; set; }
@@ -353,6 +348,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The certificates of the listener. See `Certificates` below.
+        /// 
         /// &gt; **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
         /// </summary>
         public InputList<Inputs.ListenerCertificateGetArgs> Certificates
@@ -383,6 +379,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The maximum version of the HTTP protocol. Default Value: `Http2`. Valid values: `http1.1`, `Http2`, `Http3`.
+        /// 
         /// &gt; **NOTE:** `HttpVersion` is only valid when `Protocol` is `HTTPS`.
         /// </summary>
         [Input("httpVersion")]
@@ -416,6 +413,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The portRanges of the listener. See `PortRanges` below.
+        /// 
         /// &gt; **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
         /// </summary>
         public InputList<Inputs.ListenerPortRangeGetArgs> PortRanges
@@ -438,19 +436,22 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+        /// 
         /// &gt; **NOTE:** `RequestTimeout` is only valid when `Protocol` is `HTTP` or `HTTPS`.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
 
         /// <summary>
-        /// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+        /// The ID of the security policy.
+        /// 
+        /// &gt; **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
         /// </summary>
         [Input("securityPolicyId")]
         public Input<string>? SecurityPolicyId { get; set; }
 
         /// <summary>
-        /// The status of the listener.
+        /// (String) The status of the listener.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

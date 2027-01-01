@@ -37,10 +37,7 @@ class CustomResponseCodeRuleArgs:
                
                - Match all incoming requests: Set the value to true.
                - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
-        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-               
-               - on
-               - off
+        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         :param pulumi.Input[_builtins.str] rule_name: The rule name.
         :param pulumi.Input[_builtins.int] sequence: The order in which the rule is executed. A smaller value gives priority to the rule.
         :param pulumi.Input[_builtins.int] site_version: The version number of the website configurations. You can use this parameter to specify a version of your website to apply the feature settings. By default, version 0 is used.
@@ -114,10 +111,7 @@ class CustomResponseCodeRuleArgs:
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-
-        - on
-        - off
+        Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         """
         return pulumi.get(self, "rule_enable")
 
@@ -177,17 +171,14 @@ class _CustomResponseCodeRuleState:
         """
         Input properties used for looking up and filtering CustomResponseCodeRule resources.
 
-        :param pulumi.Input[_builtins.str] config_id: The ID of the configuration.
+        :param pulumi.Input[_builtins.str] config_id: (String) The ID of the configuration.
         :param pulumi.Input[_builtins.str] page_id: Response page.
         :param pulumi.Input[_builtins.str] return_code: The response code.
         :param pulumi.Input[_builtins.str] rule: The content of the rule. A conditional expression is used to match a user request. You do not need to set this parameter when you add global configurations. Use cases:
                
                - Match all incoming requests: Set the value to true.
                - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
-        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-               
-               - on
-               - off
+        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         :param pulumi.Input[_builtins.str] rule_name: The rule name.
         :param pulumi.Input[_builtins.int] sequence: The order in which the rule is executed. A smaller value gives priority to the rule.
         :param pulumi.Input[_builtins.str] site_id: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
@@ -216,7 +207,7 @@ class _CustomResponseCodeRuleState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the configuration.
+        (String) The ID of the configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -267,10 +258,7 @@ class _CustomResponseCodeRuleState:
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-
-        - on
-        - off
+        Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         """
         return pulumi.get(self, "rule_enable")
 
@@ -404,10 +392,7 @@ class CustomResponseCodeRule(pulumi.CustomResource):
                
                - Match all incoming requests: Set the value to true.
                - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
-        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-               
-               - on
-               - off
+        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         :param pulumi.Input[_builtins.str] rule_name: The rule name.
         :param pulumi.Input[_builtins.int] sequence: The order in which the rule is executed. A smaller value gives priority to the rule.
         :param pulumi.Input[_builtins.str] site_id: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
@@ -546,17 +531,14 @@ class CustomResponseCodeRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] config_id: The ID of the configuration.
+        :param pulumi.Input[_builtins.str] config_id: (String) The ID of the configuration.
         :param pulumi.Input[_builtins.str] page_id: Response page.
         :param pulumi.Input[_builtins.str] return_code: The response code.
         :param pulumi.Input[_builtins.str] rule: The content of the rule. A conditional expression is used to match a user request. You do not need to set this parameter when you add global configurations. Use cases:
                
                - Match all incoming requests: Set the value to true.
                - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
-        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-               
-               - on
-               - off
+        :param pulumi.Input[_builtins.str] rule_enable: Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         :param pulumi.Input[_builtins.str] rule_name: The rule name.
         :param pulumi.Input[_builtins.int] sequence: The order in which the rule is executed. A smaller value gives priority to the rule.
         :param pulumi.Input[_builtins.str] site_id: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
@@ -605,7 +587,7 @@ class CustomResponseCodeRule(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the configuration.
+        (String) The ID of the configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -640,10 +622,7 @@ class CustomResponseCodeRule(pulumi.CustomResource):
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-
-        - on
-        - off
+        Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         """
         return pulumi.get(self, "rule_enable")
 

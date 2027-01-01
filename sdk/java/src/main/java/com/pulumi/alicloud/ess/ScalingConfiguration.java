@@ -184,14 +184,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return this.active;
     }
     /**
-     * Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      * 
      */
     @Export(name="creditSpecification", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> creditSpecification;
 
     /**
-     * @return Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * @return Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      * 
      */
     public Output<Optional<String>> creditSpecification() {
@@ -240,14 +240,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dedicatedHostClusterId);
     }
     /**
-     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deletionProtection;
 
     /**
-     * @return Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * @return Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> deletionProtection() {
@@ -268,14 +268,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enable);
     }
     /**
-     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      * 
      */
     @Export(name="forceDelete", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> forceDelete;
 
     /**
-     * @return The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * @return The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> forceDelete() {
@@ -296,14 +296,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.hostName);
     }
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      * 
      */
     @Export(name="httpEndpoint", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> httpEndpoint;
 
     /**
-     * @return Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * @return Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      * 
      */
     public Output<Optional<String>> httpEndpoint() {
@@ -338,14 +338,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.imageName);
     }
     /**
-     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     @Export(name="imageOptionsLoginAsNonRoot", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> imageOptionsLoginAsNonRoot;
 
     /**
-     * @return Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * @return Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> imageOptionsLoginAsNonRoot() {
@@ -383,14 +383,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceIds);
     }
     /**
-     * Name of an ECS instance. Default to &#34;ESS-Instance&#34;. It is valid from version 1.7.1.
+     * Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      * 
      */
     @Export(name="instanceName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceName;
 
     /**
-     * @return Name of an ECS instance. Default to &#34;ESS-Instance&#34;. It is valid from version 1.7.1.
+     * @return Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      * 
      */
     public Output<Optional<String>> instanceName() {
@@ -411,56 +411,56 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instancePatternInfos);
     }
     /**
-     * Resource type of an ECS instance.
+     * Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceType;
 
     /**
-     * @return Resource type of an ECS instance.
+     * @return Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      * 
      */
     public Output<Optional<String>> instanceType() {
         return Codegen.optional(this.instanceType);
     }
     /**
-     * specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      * 
      */
     @Export(name="instanceTypeOverrides", refs={List.class,ScalingConfigurationInstanceTypeOverride.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ScalingConfigurationInstanceTypeOverride>> instanceTypeOverrides;
 
     /**
-     * @return specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * @return specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      * 
      */
     public Output<Optional<List<ScalingConfigurationInstanceTypeOverride>>> instanceTypeOverrides() {
         return Codegen.optional(this.instanceTypeOverrides);
     }
     /**
-     * Resource types of an ECS instance.
+     * Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      * 
      */
     @Export(name="instanceTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> instanceTypes;
 
     /**
-     * @return Resource types of an ECS instance.
+     * @return Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      * 
      */
     public Output<Optional<List<String>>> instanceTypes() {
         return Codegen.optional(this.instanceTypes);
     }
     /**
-     * Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     @Export(name="internetChargeType", refs={String.class}, tree="[0]")
     private Output<String> internetChargeType;
 
     /**
-     * @return Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * @return Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     public Output<String> internetChargeType() {
@@ -512,14 +512,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ioOptimized);
     }
     /**
-     * Whether to use outdated instance type. Default to false.
+     * Whether to use outdated instance type. Default to `false`.
      * 
      */
     @Export(name="isOutdated", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> isOutdated;
 
     /**
-     * @return Whether to use outdated instance type. Default to false.
+     * @return Whether to use outdated instance type. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> isOutdated() {
@@ -568,28 +568,28 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsEncryptionContext);
     }
     /**
-     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      * 
      */
     @Export(name="networkInterfaces", refs={List.class,ScalingConfigurationNetworkInterface.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ScalingConfigurationNetworkInterface>> networkInterfaces;
 
     /**
-     * @return Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * @return Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      * 
      */
     public Output<Optional<List<ScalingConfigurationNetworkInterface>>> networkInterfaces() {
         return Codegen.optional(this.networkInterfaces);
     }
     /**
-     * Indicates whether to overwrite the existing data. Default to false.
+     * Indicates whether to overwrite the existing data. Default to `false`.
      * 
      */
     @Export(name="override", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> override;
 
     /**
-     * @return Indicates whether to overwrite the existing data. Default to false.
+     * @return Indicates whether to overwrite the existing data. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> override() {
@@ -610,14 +610,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.password);
     }
     /**
-     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      * 
      */
     @Export(name="passwordInherit", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> passwordInherit;
 
     /**
-     * @return Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * @return Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> passwordInherit() {
@@ -638,28 +638,28 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resourceGroupId);
     }
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      * 
      */
     @Export(name="resourcePoolOptionsPrivatePoolIds", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> resourcePoolOptionsPrivatePoolIds;
 
     /**
-     * @return Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * @return Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      * 
      */
     public Output<Optional<List<String>>> resourcePoolOptionsPrivatePoolIds() {
         return Codegen.optional(this.resourcePoolOptionsPrivatePoolIds);
     }
     /**
-     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      * 
      */
     @Export(name="resourcePoolOptionsPrivatePoolTags", refs={List.class,ScalingConfigurationResourcePoolOptionsPrivatePoolTag.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ScalingConfigurationResourcePoolOptionsPrivatePoolTag>> resourcePoolOptionsPrivatePoolTags;
 
     /**
-     * @return Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * @return Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      * 
      */
     public Output<Optional<List<ScalingConfigurationResourcePoolOptionsPrivatePoolTag>>> resourcePoolOptionsPrivatePoolTags() {
@@ -758,14 +758,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return this.scalingGroupId;
     }
     /**
-     * Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      * 
      */
     @Export(name="securityEnhancementStrategy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> securityEnhancementStrategy;
 
     /**
-     * @return Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * @return Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      * 
      */
     public Output<Optional<String>> securityEnhancementStrategy() {
@@ -800,14 +800,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupIds);
     }
     /**
-     * The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      * 
      */
     @Export(name="spotDuration", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> spotDuration;
 
     /**
-     * @return The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * @return The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      * 
      */
     public Output<Optional<Integer>> spotDuration() {
@@ -842,14 +842,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.spotStrategy);
     }
     /**
-     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to &#39;false&#39;. It is invalid when `active` is &#39;true&#39;.
+     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      * 
      */
     @Export(name="substitute", refs={String.class}, tree="[0]")
     private Output<String> substitute;
 
     /**
-     * @return The another scaling configuration which will be active automatically and replace current configuration when setting `active` to &#39;false&#39;. It is invalid when `active` is &#39;true&#39;.
+     * @return The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      * 
      */
     public Output<String> substitute() {
@@ -870,14 +870,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDiskAutoSnapshotPolicyId);
     }
     /**
-     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      * 
      */
     @Export(name="systemDiskCategory", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> systemDiskCategory;
 
     /**
-     * @return Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * @return Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      * 
      */
     public Output<Optional<String>> systemDiskCategory() {
@@ -898,14 +898,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDiskDescription);
     }
     /**
-     * The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      * 
      */
     @Export(name="systemDiskEncryptAlgorithm", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> systemDiskEncryptAlgorithm;
 
     /**
-     * @return The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * @return The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      * 
      */
     public Output<Optional<String>> systemDiskEncryptAlgorithm() {
@@ -940,14 +940,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDiskKmsKeyId);
     }
     /**
-     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     @Export(name="systemDiskName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> systemDiskName;
 
     /**
-     * @return The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * @return The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     public Output<Optional<String>> systemDiskName() {
@@ -982,14 +982,14 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDiskProvisionedIops);
     }
     /**
-     * Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      * 
      */
     @Export(name="systemDiskSize", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> systemDiskSize;
 
     /**
-     * @return Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * @return Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      * 
      */
     public Output<Optional<Integer>> systemDiskSize() {
@@ -1000,32 +1000,40 @@ public class ScalingConfiguration extends com.pulumi.resources.CustomResource {
      * - Key: It can be up to 64 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34;. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34; It can be a null string.
      * 
+     * &gt; **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
+     * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
-    private Output</* @Nullable */ Map<String,String>> tags;
+    private Output<Map<String,String>> tags;
 
     /**
      * @return A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
      * - Key: It can be up to 64 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34;. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34; It can be a null string.
      * 
+     * &gt; **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
+     * 
      */
-    public Output<Optional<Map<String,String>>> tags() {
-        return Codegen.optional(this.tags);
+    public Output<Map<String,String>> tags() {
+        return this.tags;
     }
     /**
      * User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
      * 
+     * &gt; **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
+     * 
      */
     @Export(name="userData", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> userData;
+    private Output<String> userData;
 
     /**
      * @return User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
      * 
+     * &gt; **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
+     * 
      */
-    public Output<Optional<String>> userData() {
-        return Codegen.optional(this.userData);
+    public Output<String> userData() {
+        return this.userData;
     }
 
     /**

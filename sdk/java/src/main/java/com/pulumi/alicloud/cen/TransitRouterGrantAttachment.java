@@ -154,14 +154,14 @@ public class TransitRouterGrantAttachment extends com.pulumi.resources.CustomRes
         return this.instanceType;
     }
     /**
-     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
      * 
      */
     @Export(name="orderType", refs={String.class}, tree="[0]")
     private Output<String> orderType;
 
     /**
-     * @return Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+     * @return Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
      * 
      */
     public Output<String> orderType() {

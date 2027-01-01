@@ -71,7 +71,7 @@ class GetGatewaysResult:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        Cloud-native API gateway ID.
+        (String) Cloud-native API gateway ID.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -79,7 +79,7 @@ class GetGatewaysResult:
     @pulumi.getter(name="gatewayName")
     def gateway_name(self) -> Optional[_builtins.str]:
         """
-        Query by exact match of the gateway name.
+        (String) Query by exact match of the gateway name.
         """
         return pulumi.get(self, "gateway_name")
 
@@ -87,7 +87,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetGatewaysGatewayResult']:
         """
-        A list of Gateway Entries. Each element contains the following attributes:
+        A list of Gateway Entries.
         """
         return pulumi.get(self, "gateways")
 
@@ -103,7 +103,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Gateway IDs.
+        (List) A list of Gateway IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -116,7 +116,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Gateways.
+        (List) A list of name of Gateways.
         """
         return pulumi.get(self, "names")
 
@@ -129,7 +129,7 @@ class GetGatewaysResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the destination resource group.
+        (String) The ID of the destination resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -137,7 +137,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the resource.
+        (Map) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 

@@ -20,18 +20,18 @@ public final class GetNotificationsResult {
      */
     private String id;
     /**
-     * @return A list of notification ids.
+     * @return (List) A list of notification ids.
      * 
      */
     private @Nullable List<String> ids;
     /**
-     * @return A list of notifications. Each element contains the following attributes:
+     * @return A list of notifications.
      * 
      */
     private List<GetNotificationsNotification> notifications;
     private @Nullable String outputFile;
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     private String scalingGroupId;
@@ -45,14 +45,14 @@ public final class GetNotificationsResult {
         return this.id;
     }
     /**
-     * @return A list of notification ids.
+     * @return (List) A list of notification ids.
      * 
      */
     public List<String> ids() {
         return this.ids == null ? List.of() : this.ids;
     }
     /**
-     * @return A list of notifications. Each element contains the following attributes:
+     * @return A list of notifications.
      * 
      */
     public List<GetNotificationsNotification> notifications() {
@@ -62,7 +62,7 @@ public final class GetNotificationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     public String scalingGroupId() {

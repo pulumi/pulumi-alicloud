@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectsProject {
     /**
-     * @return Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+     * @return (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
      * 
      */
     private String comment;
     /**
-     * @return View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+     * @return (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
      * 
      */
     private String costStorage;
     /**
-     * @return Represents the creation time of the project
+     * @return (String) Represents the creation time of the project
      * 
      */
     private String createTime;
     /**
-     * @return Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+     * @return (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
     private String defaultQuota;
@@ -39,12 +39,12 @@ public final class GetProjectsProject {
      */
     private GetProjectsProjectIpWhiteList ipWhiteList;
     /**
-     * @return Project owner
+     * @return (String) Project owner
      * 
      */
     private String owner;
     /**
-     * @return The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+     * @return (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
      * 
      */
     private String projectName;
@@ -59,40 +59,40 @@ public final class GetProjectsProject {
      */
     private GetProjectsProjectSecurityProperties securityProperties;
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
      * 
      */
     private String status;
     /**
-     * @return Project type
+     * @return (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
      * 
      */
     private String type;
 
     private GetProjectsProject() {}
     /**
-     * @return Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+     * @return (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+     * @return (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
      * 
      */
     public String costStorage() {
         return this.costStorage;
     }
     /**
-     * @return Represents the creation time of the project
+     * @return (String) Represents the creation time of the project
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+     * @return (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
     public String defaultQuota() {
@@ -106,14 +106,14 @@ public final class GetProjectsProject {
         return this.ipWhiteList;
     }
     /**
-     * @return Project owner
+     * @return (String) Project owner
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+     * @return (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
      * 
      */
     public String projectName() {
@@ -134,14 +134,14 @@ public final class GetProjectsProject {
         return this.securityProperties;
     }
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Project type
+     * @return (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
      * 
      */
     public String type() {

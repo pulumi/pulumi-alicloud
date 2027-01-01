@@ -166,7 +166,7 @@ export interface GetEnvPodMonitorsArgs {
  */
 export interface GetEnvPodMonitorsResult {
     /**
-     * The environment ID.
+     * (String) The environment ID.
      */
     readonly environmentId: string;
     /**
@@ -175,12 +175,12 @@ export interface GetEnvPodMonitorsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of ARMS Env Pod Monitors. Each element contains the following attributes:
+     * A list of ARMS Env Pod Monitors.
      */
     readonly monitors: outputs.arms.GetEnvPodMonitorsMonitor[];
     readonly nameRegex?: string;
     /**
-     * A list of ARMS Env Pod Monitor names.
+     * (List) A list of ARMS Env Pod Monitor names.
      */
     readonly names: string[];
     readonly outputFile?: string;

@@ -30,18 +30,18 @@ namespace Pulumi.AliCloud.Ros
     /// {
     ///     var example = new AliCloud.Ros.Stack("example", new()
     ///     {
-    ///         StackName = "tf-testaccstack",
+    ///         StackName = "tfaccstack",
     ///         TemplateBody = @"    {
-    ///     \t\""ROSTemplateFormatVersion\"": \""2015-09-01\""
+    ///       \""ROSTemplateFormatVersion\"": \""2015-09-01\""
     ///     }
     /// ",
     ///         StackPolicyBody = @"    {
-    ///     \t\""Statement\"": [{
-    ///     \t\t\""Action\"": \""Update:Delete\"",
-    ///     \t\t\""Resource\"": \""*\"",
-    ///     \t\t\""Effect\"": \""Allow\"",
-    ///     \t\t\""Principal\"": \""*\""
-    ///     \t}]
+    ///       \""Statement\"": [{
+    ///         \""Action\"": \""Update:Delete\"",
+    ///         \""Resource\"": \""*\"",
+    ///         \""Effect\"": \""Allow\"",
+    ///         \""Principal\"": \""*\""
+    ///       }]
     ///     }
     /// ",
     ///     });
@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Ros
     public partial class Stack : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies whether to delete the stack after it is created.
+        /// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         /// </summary>
         [Output("createOption")]
         public Output<string?> CreateOption { get; private set; } = null!;
@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<ImmutableArray<string>> NotificationUrls { get; private set; } = null!;
 
         /// <summary>
-        /// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        /// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `Parameters` below.
         /// </summary>
         [Output("parameters")]
         public Output<ImmutableArray<Outputs.StackParameter>> Parameters { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<ImmutableArray<string>> RetainResources { get; private set; } = null!;
 
         /// <summary>
-        /// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         /// </summary>
         [Output("stackName")]
         public Output<string> StackName { get; private set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> StackPolicyUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Stack.
+        /// (String) The status of Stack.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.Ros
     public sealed class StackArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether to delete the stack after it is created.
+        /// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         /// </summary>
         [Input("createOption")]
         public Input<string>? CreateOption { get; set; }
@@ -268,7 +268,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.StackParameterArgs>? _parameters;
 
         /// <summary>
-        /// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        /// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `Parameters` below.
         /// </summary>
         public InputList<Inputs.StackParameterArgs> Parameters
         {
@@ -307,7 +307,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         /// </summary>
         [Input("stackName", required: true)]
         public Input<string> StackName { get; set; } = null!;
@@ -387,7 +387,7 @@ namespace Pulumi.AliCloud.Ros
     public sealed class StackState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether to delete the stack after it is created.
+        /// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         /// </summary>
         [Input("createOption")]
         public Input<string>? CreateOption { get; set; }
@@ -420,7 +420,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.StackParameterGetArgs>? _parameters;
 
         /// <summary>
-        /// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        /// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `Parameters` below.
         /// </summary>
         public InputList<Inputs.StackParameterGetArgs> Parameters
         {
@@ -459,7 +459,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         /// </summary>
         [Input("stackName")]
         public Input<string>? StackName { get; set; }
@@ -489,7 +489,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? StackPolicyUrl { get; set; }
 
         /// <summary>
-        /// The status of Stack.
+        /// (String) The status of Stack.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

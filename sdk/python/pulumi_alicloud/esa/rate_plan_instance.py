@@ -180,8 +180,8 @@ class _RatePlanInstanceState:
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.bool] auto_renew: Auto-renewal:
         :param pulumi.Input[_builtins.str] coverage: The service locations for the websites that can be associated with the plan. Multiple values are separated by commas (,). Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The time when the plan was purchased.
-        :param pulumi.Input[_builtins.str] instance_status: The instance status.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the plan was purchased.
+        :param pulumi.Input[_builtins.str] instance_status: (String) The instance status.
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values:
                - `Subscription`: subscription.
         :param pulumi.Input[_builtins.int] period: Subscription period (in months).
@@ -190,7 +190,7 @@ class _RatePlanInstanceState:
         :param pulumi.Input[_builtins.str] plan_name: Package name.
                
                For China site accounts:
-        :param pulumi.Input[_builtins.str] status: The plan status.
+        :param pulumi.Input[_builtins.str] status: (String) The plan status.
         :param pulumi.Input[_builtins.str] type: The DNS setup option for the website. Valid values:
                - `NS`
                - `CNAME`
@@ -260,7 +260,7 @@ class _RatePlanInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the plan was purchased.
+        (String) The time when the plan was purchased.
         """
         return pulumi.get(self, "create_time")
 
@@ -272,7 +272,7 @@ class _RatePlanInstanceState:
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "instance_status")
 
@@ -325,7 +325,7 @@ class _RatePlanInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The plan status.
+        (String) The plan status.
         """
         return pulumi.get(self, "status")
 
@@ -544,8 +544,8 @@ class RatePlanInstance(pulumi.CustomResource):
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.bool] auto_renew: Auto-renewal:
         :param pulumi.Input[_builtins.str] coverage: The service locations for the websites that can be associated with the plan. Multiple values are separated by commas (,). Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The time when the plan was purchased.
-        :param pulumi.Input[_builtins.str] instance_status: The instance status.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the plan was purchased.
+        :param pulumi.Input[_builtins.str] instance_status: (String) The instance status.
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values:
                - `Subscription`: subscription.
         :param pulumi.Input[_builtins.int] period: Subscription period (in months).
@@ -554,7 +554,7 @@ class RatePlanInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] plan_name: Package name.
                
                For China site accounts:
-        :param pulumi.Input[_builtins.str] status: The plan status.
+        :param pulumi.Input[_builtins.str] status: (String) The plan status.
         :param pulumi.Input[_builtins.str] type: The DNS setup option for the website. Valid values:
                - `NS`
                - `CNAME`
@@ -633,7 +633,7 @@ class RatePlanInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the plan was purchased.
+        (String) The time when the plan was purchased.
         """
         return pulumi.get(self, "create_time")
 
@@ -641,7 +641,7 @@ class RatePlanInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "instance_status")
 
@@ -678,7 +678,7 @@ class RatePlanInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The plan status.
+        (String) The plan status.
         """
         return pulumi.get(self, "status")
 

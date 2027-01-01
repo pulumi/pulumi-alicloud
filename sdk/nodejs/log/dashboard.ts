@@ -129,7 +129,8 @@ export class Dashboard extends pulumi.CustomResource {
     declare public readonly attribute: pulumi.Output<string>;
     /**
      * Configuration of charts in the dashboard.
-     * **Note:** From version 1.164.0, `charList` can set parameter "action".
+     *
+     * > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
      */
     declare public readonly charList: pulumi.Output<string>;
     /**
@@ -195,7 +196,8 @@ export interface DashboardState {
     attribute?: pulumi.Input<string | undefined>;
     /**
      * Configuration of charts in the dashboard.
-     * **Note:** From version 1.164.0, `charList` can set parameter "action".
+     *
+     * > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
      */
     charList?: pulumi.Input<string | undefined>;
     /**
@@ -222,7 +224,8 @@ export interface DashboardArgs {
     attribute?: pulumi.Input<string | undefined>;
     /**
      * Configuration of charts in the dashboard.
-     * **Note:** From version 1.164.0, `charList` can set parameter "action".
+     *
+     * > **NOTE:** From version 1.164.0, `charList` can set parameter "action".
      */
     charList: pulumi.Input<string>;
     /**

@@ -72,7 +72,7 @@ type Vsc struct {
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the Vsc.
+	// (String) The status of the Vsc.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -119,7 +119,7 @@ type vscState struct {
 	NodeId *string `pulumi:"nodeId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the Vsc.
+	// (String) The status of the Vsc.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -134,7 +134,7 @@ type VscState struct {
 	NodeId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the Vsc.
+	// (String) The status of the Vsc.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -278,7 +278,7 @@ func (o VscOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vsc) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the Vsc.
+// (String) The status of the Vsc.
 func (o VscOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vsc) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

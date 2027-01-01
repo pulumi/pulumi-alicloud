@@ -19,7 +19,7 @@ public final class GetDbExtensionsResult {
     private String dbInstanceId;
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Db Extension Entries. Each element contains the following attributes:
+     * @return A list of Db Extension Entries.
      * 
      */
     private List<GetDbExtensionsExtension> extensions;
@@ -29,7 +29,7 @@ public final class GetDbExtensionsResult {
      */
     private String id;
     /**
-     * @return A list of Db Extension IDs.
+     * @return (List) A list of Db Extension IDs.
      * 
      */
     private List<String> ids;
@@ -46,7 +46,7 @@ public final class GetDbExtensionsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Db Extension Entries. Each element contains the following attributes:
+     * @return A list of Db Extension Entries.
      * 
      */
     public List<GetDbExtensionsExtension> extensions() {
@@ -60,7 +60,7 @@ public final class GetDbExtensionsResult {
         return this.id;
     }
     /**
-     * @return A list of Db Extension IDs.
+     * @return (List) A list of Db Extension IDs.
      * 
      */
     public List<String> ids() {

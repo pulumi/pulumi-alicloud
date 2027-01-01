@@ -17,14 +17,14 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
     public static final GetKubernetesVersionArgs Empty = new GetKubernetesVersionArgs();
 
     /**
-     * The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`.
+     * The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`. Valid values: `Kubernetes`, `ManagedKubernetes`.
      * 
      */
     @Import(name="clusterType", required=true)
     private Output<String> clusterType;
 
     /**
-     * @return The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`.
+     * @return The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`. Valid values: `Kubernetes`, `ManagedKubernetes`.
      * 
      */
     public Output<String> clusterType() {
@@ -47,18 +47,33 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`.
+     * The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`. Valid values: `Default`, `Serverless`, `Edge`, `Acs`.
      * 
      */
     @Import(name="profile")
     private @Nullable Output<String> profile;
 
     /**
-     * @return The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`.
+     * @return The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`. Valid values: `Default`, `Serverless`, `Edge`, `Acs`.
      * 
      */
     public Optional<Output<String>> profile() {
         return Optional.ofNullable(this.profile);
+    }
+
+    /**
+     * Version support policy used to filter metadata. Valid values: `Standard` and `Extended`. When omitted, ACK uses the Standard view. Use `Extended` to query extended support versions for ACK Pro clusters using the Default profile. Independent ACS and Edge version lines are not controlled by this policy.
+     * 
+     */
+    @Import(name="supportPolicy")
+    private @Nullable Output<String> supportPolicy;
+
+    /**
+     * @return Version support policy used to filter metadata. Valid values: `Standard` and `Extended`. When omitted, ACK uses the Standard view. Use `Extended` to query extended support versions for ACK Pro clusters using the Default profile. Independent ACS and Edge version lines are not controlled by this policy.
+     * 
+     */
+    public Optional<Output<String>> supportPolicy() {
+        return Optional.ofNullable(this.supportPolicy);
     }
 
     private GetKubernetesVersionArgs() {}
@@ -67,6 +82,7 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
         this.clusterType = $.clusterType;
         this.kubernetesVersion = $.kubernetesVersion;
         this.profile = $.profile;
+        this.supportPolicy = $.supportPolicy;
     }
 
     public static Builder builder() {
@@ -88,7 +104,7 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param clusterType The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`.
+         * @param clusterType The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`. Valid values: `Kubernetes`, `ManagedKubernetes`.
          * 
          * @return builder
          * 
@@ -99,7 +115,7 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param clusterType The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`.
+         * @param clusterType The type of cluster. Its valid value are `Kubernetes` and `ManagedKubernetes`. Valid values: `Kubernetes`, `ManagedKubernetes`.
          * 
          * @return builder
          * 
@@ -130,7 +146,7 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param profile The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`.
+         * @param profile The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`. Valid values: `Default`, `Serverless`, `Edge`, `Acs`.
          * 
          * @return builder
          * 
@@ -141,13 +157,34 @@ public final class GetKubernetesVersionArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param profile The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`.
+         * @param profile The profile of cluster. Its valid value are `Default`, `Serverless`, `Edge` and `Acs`. Valid values: `Default`, `Serverless`, `Edge`, `Acs`.
          * 
          * @return builder
          * 
          */
         public Builder profile(String profile) {
             return profile(Output.of(profile));
+        }
+
+        /**
+         * @param supportPolicy Version support policy used to filter metadata. Valid values: `Standard` and `Extended`. When omitted, ACK uses the Standard view. Use `Extended` to query extended support versions for ACK Pro clusters using the Default profile. Independent ACS and Edge version lines are not controlled by this policy.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder supportPolicy(@Nullable Output<String> supportPolicy) {
+            $.supportPolicy = supportPolicy;
+            return this;
+        }
+
+        /**
+         * @param supportPolicy Version support policy used to filter metadata. Valid values: `Standard` and `Extended`. When omitted, ACK uses the Standard view. Use `Extended` to query extended support versions for ACK Pro clusters using the Default profile. Independent ACS and Edge version lines are not controlled by this policy.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder supportPolicy(String supportPolicy) {
+            return supportPolicy(Output.of(supportPolicy));
         }
 
         public GetKubernetesVersionArgs build() {

@@ -32,14 +32,91 @@ namespace Pulumi.AliCloud.Oss
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
+    ///     var current = AliCloud.GetAccount.Invoke();
+    /// 
     ///     var createBucket = new AliCloud.Oss.Bucket("CreateBucket", new()
     ///     {
     ///         StorageClass = "Standard",
     ///     });
     /// 
-    ///     var @default = new AliCloud.Oss.BucketInventory("default", new()
+    ///     var destinationBucket = new AliCloud.Oss.Bucket("DestinationBucket", new()
     ///     {
-    ///         Destination = new() { },
+    ///         StorageClass = "Standard",
+    ///     });
+    /// 
+    ///     var @default = new AliCloud.Ram.Role("default", new()
+    ///     {
+    ///         RoleName = $"{name}-inventory",
+    ///         Description = "The role that OSS assumes to export the inventory manifest.",
+    ///         Force = true,
+    ///         AssumeRolePolicyDocument = @"{
+    ///   \""Statement\"": [
+    ///     {
+    ///       \""Action\"": \""sts:AssumeRole\"",
+    ///       \""Effect\"": \""Allow\"",
+    ///       \""Principal\"": {
+    ///         \""Service\"": [
+    ///           \""oss.aliyuncs.com\""
+    ///         ]
+    ///       }
+    ///     }
+    ///   ],
+    ///   \""Version\"": \""1\""
+    /// }
+    /// ",
+    ///     });
+    /// 
+    ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
+    ///     {
+    ///         PolicyName = $"{name}-inventory",
+    ///         Force = true,
+    ///         PolicyDocument = Output.Tuple(createBucket.Id, destinationBucket.Id).Apply(values =&gt;
+    ///         {
+    ///             var createBucketId = values.Item1;
+    ///             var destinationBucketId = values.Item2;
+    ///             return @$"{{
+    ///   \""Statement\"": [
+    ///     {{
+    ///       \""Action\"": [\""oss:GetObject\"", \""oss:ListObjects\"", \""oss:PutObject\"", \""oss:AbortMultipartUpload\""],
+    ///       \""Effect\"": \""Allow\"",
+    ///       \""Resource\"": [
+    ///         \""acs:oss:*:*:{createBucketId}\"",
+    ///         \""acs:oss:*:*:{createBucketId}/*\"",
+    ///         \""acs:oss:*:*:{destinationBucketId}/*\""
+    ///       ]
+    ///     }}
+    ///   ],
+    ///   \""Version\"": \""1\""
+    /// }}
+    /// ";
+    ///         }),
+    ///     });
+    /// 
+    ///     var defaultRolePolicyAttachment = new AliCloud.Ram.RolePolicyAttachment("default", new()
+    ///     {
+    ///         PolicyName = defaultPolicy.PolicyName,
+    ///         PolicyType = defaultPolicy.Type,
+    ///         RoleName = @default.RoleName,
+    ///     });
+    /// 
+    ///     var defaultBucketInventory = new AliCloud.Oss.BucketInventory("default", new()
+    ///     {
+    ///         Destination = new AliCloud.Oss.Inputs.BucketInventoryDestinationArgs
+    ///         {
+    ///             OssBucketDestination = new AliCloud.Oss.Inputs.BucketInventoryDestinationOssBucketDestinationArgs
+    ///             {
+    ///                 Format = "CSV",
+    ///                 AccountId = current.Apply(getAccountResult =&gt; getAccountResult.Id),
+    ///                 RoleArn = Output.Tuple(current, defaultRolePolicyAttachment.RoleName).Apply(values =&gt;
+    ///                 {
+    ///                     var current = values.Item1;
+    ///                     var roleName = values.Item2;
+    ///                     return $"acs:ram::{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:role/{roleName}";
+    ///                 }),
+    ///                 Bucket = destinationBucket.Id.Apply(id =&gt; $"acs:oss:::{id}"),
+    ///                 Prefix = "inventory/",
+    ///             },
+    ///         },
     ///         OptionalFields = new AliCloud.Oss.Inputs.BucketInventoryOptionalFieldsArgs
     ///         {
     ///             Fields = new[]
@@ -50,20 +127,13 @@ namespace Pulumi.AliCloud.Oss
     ///             },
     ///         },
     ///         Bucket = createBucket.Id,
-    ///         Filter = new AliCloud.Oss.Inputs.BucketInventoryFilterArgs
-    ///         {
-    ///             Prefix = "Pics/",
-    ///             LowerSizeBound = 256,
-    ///             UpperSizeBound = 999999,
-    ///             StorageClass = "Standard",
-    ///         },
     ///         IncludedObjectVersions = "Current",
     ///         Schedule = new AliCloud.Oss.Inputs.BucketInventoryScheduleArgs
     ///         {
     ///             Frequency = "Daily",
     ///         },
     ///         InventoryId = "report01",
-    ///         IsEnabled = false,
+    ///         IsEnabled = true,
     ///     });
     /// 
     /// });
@@ -89,7 +159,11 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `Destination` below.
+        /// Holds the container that holds the location of the inventory results.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `Destination` below.
+        /// 
+        /// &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
         /// </summary>
         [Output("destination")]
         public Output<Outputs.BucketInventoryDestination?> Destination { get; private set; } = null!;
@@ -101,13 +175,15 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketInventoryFilter?> Filter { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+        /// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
         /// </summary>
         [Output("includedObjectVersions")]
         public Output<string?> IncludedObjectVersions { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `IncrementalInventory` below.
+        /// Configuration container for incremental inventory.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `IncrementalInventory` below.
         /// </summary>
         [Output("incrementalInventory")]
         public Output<Outputs.BucketInventoryIncrementalInventory?> IncrementalInventory { get; private set; } = null!;
@@ -119,7 +195,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> InventoryId { get; private set; } = null!;
 
         /// <summary>
-        /// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+        /// Identification of whether the manifest feature is enabled. Valid values: `True`: Enable the inventory feature. false: Do not enable the manifest feature.
         /// </summary>
         [Output("isEnabled")]
         public Output<bool?> IsEnabled { get; private set; } = null!;
@@ -189,7 +265,11 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `Destination` below.
+        /// Holds the container that holds the location of the inventory results.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `Destination` below.
+        /// 
+        /// &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
         /// </summary>
         [Input("destination")]
         public Input<Inputs.BucketInventoryDestinationArgs>? Destination { get; set; }
@@ -201,13 +281,15 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketInventoryFilterArgs>? Filter { get; set; }
 
         /// <summary>
-        /// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+        /// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
         /// </summary>
         [Input("includedObjectVersions")]
         public Input<string>? IncludedObjectVersions { get; set; }
 
         /// <summary>
-        /// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `IncrementalInventory` below.
+        /// Configuration container for incremental inventory.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `IncrementalInventory` below.
         /// </summary>
         [Input("incrementalInventory")]
         public Input<Inputs.BucketInventoryIncrementalInventoryArgs>? IncrementalInventory { get; set; }
@@ -219,7 +301,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> InventoryId { get; set; } = null!;
 
         /// <summary>
-        /// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+        /// Identification of whether the manifest feature is enabled. Valid values: `True`: Enable the inventory feature. false: Do not enable the manifest feature.
         /// </summary>
         [Input("isEnabled")]
         public Input<bool>? IsEnabled { get; set; }
@@ -251,7 +333,11 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `Destination` below.
+        /// Holds the container that holds the location of the inventory results.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `Destination` below.
+        /// 
+        /// &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
         /// </summary>
         [Input("destination")]
         public Input<Inputs.BucketInventoryDestinationGetArgs>? Destination { get; set; }
@@ -263,13 +349,15 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketInventoryFilterGetArgs>? Filter { get; set; }
 
         /// <summary>
-        /// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+        /// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
         /// </summary>
         [Input("includedObjectVersions")]
         public Input<string>? IncludedObjectVersions { get; set; }
 
         /// <summary>
-        /// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `IncrementalInventory` below.
+        /// Configuration container for incremental inventory.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `IncrementalInventory` below.
         /// </summary>
         [Input("incrementalInventory")]
         public Input<Inputs.BucketInventoryIncrementalInventoryGetArgs>? IncrementalInventory { get; set; }
@@ -281,7 +369,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? InventoryId { get; set; }
 
         /// <summary>
-        /// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+        /// Identification of whether the manifest feature is enabled. Valid values: `True`: Enable the inventory feature. false: Do not enable the manifest feature.
         /// </summary>
         [Input("isEnabled")]
         public Input<bool>? IsEnabled { get; set; }

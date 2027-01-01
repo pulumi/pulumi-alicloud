@@ -11,15 +11,91 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class SignVersion {
+    /**
+     * @return Overrides the default request signature version for CMS calls.
+     * 
+     */
+    private @Nullable String cms;
+    /**
+     * @return Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+     * 
+     */
+    private @Nullable String default_;
+    /**
+     * @return Overrides the default request signature version for ECS calls.
+     * 
+     */
+    private @Nullable String ecs;
+    /**
+     * @return MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+     * 
+     */
+    private @Nullable String mns;
+    /**
+     * @return Overrides the default request signature version for NAS calls.
+     * 
+     */
+    private @Nullable String nas;
     private @Nullable String oss;
+    private @Nullable String ots;
     private @Nullable String sls;
+    /**
+     * @return Overrides the default request signature version for the VPC calls made by the provider&#39;s own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+     * 
+     */
+    private @Nullable String vpc;
 
     private SignVersion() {}
+    /**
+     * @return Overrides the default request signature version for CMS calls.
+     * 
+     */
+    public Optional<String> cms() {
+        return Optional.ofNullable(this.cms);
+    }
+    /**
+     * @return Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+     * 
+     */
+    public Optional<String> default_() {
+        return Optional.ofNullable(this.default_);
+    }
+    /**
+     * @return Overrides the default request signature version for ECS calls.
+     * 
+     */
+    public Optional<String> ecs() {
+        return Optional.ofNullable(this.ecs);
+    }
+    /**
+     * @return MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+     * 
+     */
+    public Optional<String> mns() {
+        return Optional.ofNullable(this.mns);
+    }
+    /**
+     * @return Overrides the default request signature version for NAS calls.
+     * 
+     */
+    public Optional<String> nas() {
+        return Optional.ofNullable(this.nas);
+    }
     public Optional<String> oss() {
         return Optional.ofNullable(this.oss);
     }
+    public Optional<String> ots() {
+        return Optional.ofNullable(this.ots);
+    }
     public Optional<String> sls() {
         return Optional.ofNullable(this.sls);
+    }
+    /**
+     * @return Overrides the default request signature version for the VPC calls made by the provider&#39;s own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+     * 
+     */
+    public Optional<String> vpc() {
+        return Optional.ofNullable(this.vpc);
     }
 
     public static Builder builder() {
@@ -31,19 +107,69 @@ public final class SignVersion {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String cms;
+        private @Nullable String default_;
+        private @Nullable String ecs;
+        private @Nullable String mns;
+        private @Nullable String nas;
         private @Nullable String oss;
+        private @Nullable String ots;
         private @Nullable String sls;
+        private @Nullable String vpc;
         public Builder() {}
         public Builder(SignVersion defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.cms = defaults.cms;
+    	      this.default_ = defaults.default_;
+    	      this.ecs = defaults.ecs;
+    	      this.mns = defaults.mns;
+    	      this.nas = defaults.nas;
     	      this.oss = defaults.oss;
+    	      this.ots = defaults.ots;
     	      this.sls = defaults.sls;
+    	      this.vpc = defaults.vpc;
         }
 
+        @CustomType.Setter
+        public Builder cms(@Nullable String cms) {
+
+            this.cms = cms;
+            return this;
+        }
+        @CustomType.Setter("default")
+        public Builder default_(@Nullable String default_) {
+
+            this.default_ = default_;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder ecs(@Nullable String ecs) {
+
+            this.ecs = ecs;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mns(@Nullable String mns) {
+
+            this.mns = mns;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder nas(@Nullable String nas) {
+
+            this.nas = nas;
+            return this;
+        }
         @CustomType.Setter
         public Builder oss(@Nullable String oss) {
 
             this.oss = oss;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder ots(@Nullable String ots) {
+
+            this.ots = ots;
             return this;
         }
         @CustomType.Setter
@@ -52,10 +178,23 @@ public final class SignVersion {
             this.sls = sls;
             return this;
         }
+        @CustomType.Setter
+        public Builder vpc(@Nullable String vpc) {
+
+            this.vpc = vpc;
+            return this;
+        }
         public SignVersion build() {
             final var _resultValue = new SignVersion();
+            _resultValue.cms = cms;
+            _resultValue.default_ = default_;
+            _resultValue.ecs = ecs;
+            _resultValue.mns = mns;
+            _resultValue.nas = nas;
             _resultValue.oss = oss;
+            _resultValue.ots = ots;
             _resultValue.sls = sls;
+            _resultValue.vpc = vpc;
             return _resultValue;
         }
     }

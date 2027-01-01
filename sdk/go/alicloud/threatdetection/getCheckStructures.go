@@ -74,12 +74,12 @@ type GetCheckStructuresResult struct {
 	CurrentPage *int `pulumi:"currentPage"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Check Structure IDs.
+	// (List) A list of Check Structure IDs.
 	Ids        []string `pulumi:"ids"`
 	Lang       *string  `pulumi:"lang"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// A list of Check Structure Entries. Each element contains the following attributes:
+	// A list of Check Structure Entries.
 	Structures  []GetCheckStructuresStructure `pulumi:"structures"`
 	TaskSources []string                      `pulumi:"taskSources"`
 }
@@ -133,7 +133,7 @@ func (o GetCheckStructuresResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckStructuresResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Check Structure IDs.
+// (List) A list of Check Structure IDs.
 func (o GetCheckStructuresResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCheckStructuresResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -150,7 +150,7 @@ func (o GetCheckStructuresResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetCheckStructuresResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// A list of Check Structure Entries. Each element contains the following attributes:
+// A list of Check Structure Entries.
 func (o GetCheckStructuresResultOutput) Structures() GetCheckStructuresStructureArrayOutput {
 	return o.ApplyT(func(v GetCheckStructuresResult) []GetCheckStructuresStructure { return v.Structures }).(GetCheckStructuresStructureArrayOutput)
 }

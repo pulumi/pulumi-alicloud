@@ -38,7 +38,10 @@ class SecretArgs:
         """
         The set of arguments for constructing a Secret resource.
 
-        :param pulumi.Input[_builtins.str] secret_data: The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        :param pulumi.Input[_builtins.str] secret_data: The data of the secret.
+               
+               > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+               
                - `Generic`: any custom string.
                - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
                - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -47,13 +50,19 @@ class SecretArgs:
         :param pulumi.Input[_builtins.str] secret_name: The name of the secret. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
         :param pulumi.Input[_builtins.str] version_id: The version number of the initial version.
         :param pulumi.Input[_builtins.str] description: The description of the secret.
-        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.bool] enable_automatic_rotation: Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.str] extended_config: The extended configuration of the secret. This parameter is required when `secret_type` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
         :param pulumi.Input[_builtins.bool] force_delete_without_recovery: Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] policy: The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
-        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+               
+               > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         :param pulumi.Input[_builtins.str] rotation_interval: The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
         :param pulumi.Input[_builtins.str] secret_data_type: The type of the secret value. Default value: `text`. Valid values: `text`, `binary`.
         :param pulumi.Input[_builtins.str] secret_type: The type of the secret. Valid values:
@@ -100,7 +109,10 @@ class SecretArgs:
     @pulumi.getter(name="secretData")
     def secret_data(self) -> pulumi.Input[_builtins.str]:
         """
-        The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        The data of the secret.
+
+        > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+
         - `Generic`: any custom string.
         - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
         - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -153,7 +165,9 @@ class SecretArgs:
     @pulumi.getter(name="dkmsInstanceId")
     def dkms_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        The ID of the KMS instance.
+
+        > **NOTE:** In KMS 3.0, this parameter is required.
         """
         return pulumi.get(self, "dkms_instance_id")
 
@@ -177,7 +191,9 @@ class SecretArgs:
     @pulumi.getter(name="encryptionKeyId")
     def encryption_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+
+        > **NOTE:** In KMS 3.0, this parameter is required.
         """
         return pulumi.get(self, "encryption_key_id")
 
@@ -225,7 +241,9 @@ class SecretArgs:
     @pulumi.getter(name="recoveryWindowInDays")
     def recovery_window_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+
+        > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         """
         return pulumi.get(self, "recovery_window_in_days")
 
@@ -325,19 +343,28 @@ class _SecretState:
         """
         Input properties used for looking up and filtering Secret resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the secret.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.224.0) The time when the secret is created.
+        :param pulumi.Input[_builtins.str] arn: (String) The ARN of the secret.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.224.0) The time when the secret is created.
         :param pulumi.Input[_builtins.str] description: The description of the secret.
-        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.bool] enable_automatic_rotation: Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.str] extended_config: The extended configuration of the secret. This parameter is required when `secret_type` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
         :param pulumi.Input[_builtins.bool] force_delete_without_recovery: Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] planned_delete_time: The time when the secret is scheduled to be deleted.
+        :param pulumi.Input[_builtins.str] planned_delete_time: (String) The time when the secret is scheduled to be deleted.
         :param pulumi.Input[_builtins.str] policy: The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
-        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+               
+               > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         :param pulumi.Input[_builtins.str] rotation_interval: The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
-        :param pulumi.Input[_builtins.str] secret_data: The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        :param pulumi.Input[_builtins.str] secret_data: The data of the secret.
+               
+               > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+               
                - `Generic`: any custom string.
                - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
                - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -399,7 +426,7 @@ class _SecretState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the secret.
+        (String) The ARN of the secret.
         """
         return pulumi.get(self, "arn")
 
@@ -411,7 +438,7 @@ class _SecretState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.224.0) The time when the secret is created.
+        (String, Available since v1.224.0) The time when the secret is created.
         """
         return pulumi.get(self, "create_time")
 
@@ -435,7 +462,9 @@ class _SecretState:
     @pulumi.getter(name="dkmsInstanceId")
     def dkms_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        The ID of the KMS instance.
+
+        > **NOTE:** In KMS 3.0, this parameter is required.
         """
         return pulumi.get(self, "dkms_instance_id")
 
@@ -459,7 +488,9 @@ class _SecretState:
     @pulumi.getter(name="encryptionKeyId")
     def encryption_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+
+        > **NOTE:** In KMS 3.0, this parameter is required.
         """
         return pulumi.get(self, "encryption_key_id")
 
@@ -495,7 +526,7 @@ class _SecretState:
     @pulumi.getter(name="plannedDeleteTime")
     def planned_delete_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the secret is scheduled to be deleted.
+        (String) The time when the secret is scheduled to be deleted.
         """
         return pulumi.get(self, "planned_delete_time")
 
@@ -519,7 +550,9 @@ class _SecretState:
     @pulumi.getter(name="recoveryWindowInDays")
     def recovery_window_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+
+        > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         """
         return pulumi.get(self, "recovery_window_in_days")
 
@@ -543,7 +576,10 @@ class _SecretState:
     @pulumi.getter(name="secretData")
     def secret_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        The data of the secret.
+
+        > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+
         - `Generic`: any custom string.
         - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
         - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -888,15 +924,24 @@ class Secret(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the secret.
-        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.bool] enable_automatic_rotation: Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.str] extended_config: The extended configuration of the secret. This parameter is required when `secret_type` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
         :param pulumi.Input[_builtins.bool] force_delete_without_recovery: Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] policy: The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
-        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+               
+               > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         :param pulumi.Input[_builtins.str] rotation_interval: The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
-        :param pulumi.Input[_builtins.str] secret_data: The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        :param pulumi.Input[_builtins.str] secret_data: The data of the secret.
+               
+               > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+               
                - `Generic`: any custom string.
                - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
                - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -1251,19 +1296,28 @@ class Secret(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the secret.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.224.0) The time when the secret is created.
+        :param pulumi.Input[_builtins.str] arn: (String) The ARN of the secret.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.224.0) The time when the secret is created.
         :param pulumi.Input[_builtins.str] description: The description of the secret.
-        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.bool] enable_automatic_rotation: Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        :param pulumi.Input[_builtins.str] encryption_key_id: The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+               
+               > **NOTE:** In KMS 3.0, this parameter is required.
         :param pulumi.Input[_builtins.str] extended_config: The extended configuration of the secret. This parameter is required when `secret_type` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
         :param pulumi.Input[_builtins.bool] force_delete_without_recovery: Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] planned_delete_time: The time when the secret is scheduled to be deleted.
+        :param pulumi.Input[_builtins.str] planned_delete_time: (String) The time when the secret is scheduled to be deleted.
         :param pulumi.Input[_builtins.str] policy: The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
-        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        :param pulumi.Input[_builtins.int] recovery_window_in_days: Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+               
+               > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         :param pulumi.Input[_builtins.str] rotation_interval: The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
-        :param pulumi.Input[_builtins.str] secret_data: The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        :param pulumi.Input[_builtins.str] secret_data: The data of the secret.
+               
+               > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+               
                - `Generic`: any custom string.
                - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
                - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -1355,7 +1409,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the secret.
+        (String) The ARN of the secret.
         """
         return pulumi.get(self, "arn")
 
@@ -1363,7 +1417,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.224.0) The time when the secret is created.
+        (String, Available since v1.224.0) The time when the secret is created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1379,7 +1433,9 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="dkmsInstanceId")
     def dkms_instance_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        The ID of the KMS instance.
+
+        > **NOTE:** In KMS 3.0, this parameter is required.
         """
         return pulumi.get(self, "dkms_instance_id")
 
@@ -1395,7 +1451,9 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="encryptionKeyId")
     def encryption_key_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+
+        > **NOTE:** In KMS 3.0, this parameter is required.
         """
         return pulumi.get(self, "encryption_key_id")
 
@@ -1419,7 +1477,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="plannedDeleteTime")
     def planned_delete_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the secret is scheduled to be deleted.
+        (String) The time when the secret is scheduled to be deleted.
         """
         return pulumi.get(self, "planned_delete_time")
 
@@ -1435,7 +1493,9 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="recoveryWindowInDays")
     def recovery_window_in_days(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
+        Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+
+        > **NOTE:** If `force_delete_without_recovery` is set to `true`, `recovery_window_in_days` will be ignored.
         """
         return pulumi.get(self, "recovery_window_in_days")
 
@@ -1451,7 +1511,10 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="secretData")
     def secret_data(self) -> pulumi.Output[_builtins.str]:
         """
-        The data of the secret. **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+        The data of the secret.
+
+        > **NOTE:** From version 1.204.1, `secret_data` updating diff will be ignored when `secret_type` is not `Generic`. The expected format of `secret_data` depends on `secret_type`:
+
         - `Generic`: any custom string.
         - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
         - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.

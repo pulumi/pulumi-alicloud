@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.ElasticSearch.Inputs
     public sealed class InstanceDataNodeConfigurationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of data nodes. Valid values: 2 to 50.
+        /// Number of data nodes. Valid values: `2` to `50`.
         /// </summary>
         [Input("amount")]
         public Input<int>? Amount { get; set; }
@@ -41,13 +41,13 @@ namespace Pulumi.AliCloud.ElasticSearch.Inputs
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+        /// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `CloudEssd`. Supported values: PL1, PL2, PL3.
         /// </summary>
         [Input("performanceLevel")]
         public Input<string>? PerformanceLevel { get; set; }
 
         /// <summary>
-        /// Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+        /// Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
         /// </summary>
         [Input("spec", required: true)]
         public Input<string> Spec { get; set; } = null!;

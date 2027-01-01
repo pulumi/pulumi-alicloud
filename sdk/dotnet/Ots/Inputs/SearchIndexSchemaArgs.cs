@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ots.Inputs
         private InputList<Inputs.SearchIndexSchemaFieldSchemaArgs>? _fieldSchemas;
 
         /// <summary>
-        /// A list of field schemas. See `FieldSchema` below.
+        /// A list of field schemas. The Provider ignores field order when comparing the enclosing `Schema` block. See `FieldSchema` below.
         /// </summary>
         public InputList<Inputs.SearchIndexSchemaFieldSchemaArgs> FieldSchemas
         {

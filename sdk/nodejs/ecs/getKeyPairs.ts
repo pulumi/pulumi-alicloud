@@ -72,7 +72,7 @@ export interface GetKeyPairsArgs {
  */
 export interface GetKeyPairsResult {
     /**
-     * Finger print of the key pair.
+     * (String) Finger print of the key pair.
      */
     readonly fingerPrint?: string;
     /**
@@ -81,24 +81,27 @@ export interface GetKeyPairsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of key pairs. Each element contains the following attributes:
+     * (Deprecated) A list of key pairs.
      *
      * @deprecated Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
      */
     readonly keyPairs: outputs.ecs.GetKeyPairsKeyPair[];
     readonly nameRegex?: string;
     /**
-     * A list of key pair names.
+     * (List) A list of key pair names.
      */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of key pairs.
+     */
     readonly pairs: outputs.ecs.GetKeyPairsPair[];
     /**
-     * The Id of resource group.
+     * (String) The Id of resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * (Optional, Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * (Map) A map of tags assigned to the key pair.
      */
     readonly tags?: {[key: string]: string};
 }

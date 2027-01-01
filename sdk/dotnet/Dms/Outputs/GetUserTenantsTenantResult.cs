@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dms.Outputs
     public sealed class GetUserTenantsTenantResult
     {
         /// <summary>
-        /// The user tenant id.
+        /// (String) The user tenant id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the user tenant.
+        /// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The name of the user tenant.
+        /// (String) The name of the user tenant.
         /// </summary>
         public readonly string TenantName;
         /// <summary>
-        /// The user tenant id. Same as id.
+        /// (String) The user tenant id. Same as id.
         /// </summary>
         public readonly string Tid;
 

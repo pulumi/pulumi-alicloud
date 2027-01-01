@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateScratchesScratchStack {
     /**
-     * @return The ID of the Resource stack.
+     * @return (String) The ID of the Resource stack.
      * 
      */
     private String stackId;
 
     private GetTemplateScratchesScratchStack() {}
     /**
-     * @return The ID of the Resource stack.
+     * @return (String) The ID of the Resource stack.
      * 
      */
     public String stackId() {

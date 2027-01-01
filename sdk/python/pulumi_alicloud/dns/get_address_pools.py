@@ -74,6 +74,9 @@ class GetAddressPoolsResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The id of the instance.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
@@ -84,6 +87,9 @@ class GetAddressPoolsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Address Pool names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -94,6 +100,9 @@ class GetAddressPoolsResult:
     @_builtins.property
     @pulumi.getter
     def pools(self) -> Sequence['outputs.GetAddressPoolsPoolResult']:
+        """
+        A list of Alidns Address Pools.
+        """
         return pulumi.get(self, "pools")
 
 
@@ -122,7 +131,7 @@ def get_address_pools(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.152.0+.
+    > **NOTE:** Available since v1.152.0+.
 
     ## Example Usage
 
@@ -177,7 +186,7 @@ def get_address_pools_output(enable_details: pulumi.Input[Optional[_builtins.boo
     """
     This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.152.0+.
+    > **NOTE:** Available since v1.152.0+.
 
     ## Example Usage
 

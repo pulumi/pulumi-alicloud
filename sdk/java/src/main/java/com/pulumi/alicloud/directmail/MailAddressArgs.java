@@ -6,6 +6,7 @@ package com.pulumi.alicloud.directmail;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,18 +33,65 @@ public final class MailAddressArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * The ID of the associated configuration set.
+     * 
+     */
+    @Import(name="configSetId")
+    private @Nullable Output<String> configSetId;
+
+    /**
+     * @return The ID of the associated configuration set.
+     * 
+     */
+    public Optional<Output<String>> configSetId() {
+        return Optional.ofNullable(this.configSetId);
+    }
+
+    /**
+     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * @return Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      * 
      */
     public Optional<Output<String>> password() {
         return Optional.ofNullable(this.password);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     * 
+     */
+    @Import(name="passwordWo")
+    private @Nullable Output<String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     * 
+     */
+    public Optional<Output<String>> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    @Import(name="passwordWoVersion")
+    private @Nullable Output<Integer> passwordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    public Optional<Output<Integer>> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
     }
 
     /**
@@ -80,7 +128,10 @@ public final class MailAddressArgs extends com.pulumi.resources.ResourceArgs {
 
     private MailAddressArgs(MailAddressArgs $) {
         this.accountName = $.accountName;
+        this.configSetId = $.configSetId;
         this.password = $.password;
+        this.passwordWo = $.passwordWo;
+        this.passwordWoVersion = $.passwordWoVersion;
         this.replyAddress = $.replyAddress;
         this.sendtype = $.sendtype;
     }
@@ -125,7 +176,28 @@ public final class MailAddressArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+         * @param configSetId The ID of the associated configuration set.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configSetId(@Nullable Output<String> configSetId) {
+            $.configSetId = configSetId;
+            return this;
+        }
+
+        /**
+         * @param configSetId The ID of the associated configuration set.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configSetId(String configSetId) {
+            return configSetId(Output.of(configSetId));
+        }
+
+        /**
+         * @param password Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
          * 
          * @return builder
          * 
@@ -136,13 +208,57 @@ public final class MailAddressArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+         * @param password Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
          * 
          * @return builder
          * 
          */
         public Builder password(String password) {
             return password(Output.of(password));
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(@Nullable Output<String> passwordWo) {
+            $.passwordWo = passwordWo;
+            return this;
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(String passwordWo) {
+            return passwordWo(Output.of(passwordWo));
+        }
+
+        /**
+         * @param passwordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(@Nullable Output<Integer> passwordWoVersion) {
+            $.passwordWoVersion = passwordWoVersion;
+            return this;
+        }
+
+        /**
+         * @param passwordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(Integer passwordWoVersion) {
+            return passwordWoVersion(Output.of(passwordWoVersion));
         }
 
         /**

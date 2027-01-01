@@ -31,14 +31,14 @@ public final class EdgeContainerAppRecordState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+     * (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+     * @return (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -124,7 +124,7 @@ public final class EdgeContainerAppRecordState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+         * @param createTime (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class EdgeContainerAppRecordState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+         * @param createTime (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
          * 
          * @return builder
          * 

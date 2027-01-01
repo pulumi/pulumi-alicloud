@@ -48,14 +48,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * Database type.
+     * (String) Database type.
      * 
      */
     @Import(name="dbType")
     private @Nullable Output<String> dbType;
 
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     public Optional<Output<String>> dbType() {
@@ -63,14 +63,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      * 
      */
     @Import(name="envType")
     private @Nullable Output<String> envType;
 
     /**
-     * @return Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * @return (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      * 
      */
     public Optional<Output<String>> envType() {
@@ -78,14 +78,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * Whether it is a logical Library, the return value is true.
+     * (Bool) Whether it is a logical Library, the return value is true.
      * 
      */
     @Import(name="logic")
     private @Nullable Output<Boolean> logic;
 
     /**
-     * @return Whether it is a logical Library, the return value is true.
+     * @return (Bool) Whether it is a logical Library, the return value is true.
      * 
      */
     public Optional<Output<Boolean>> logic() {
@@ -93,14 +93,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * The ID of the logical Library.
+     * (Optional, String) The ID of the logical Library.
      * 
      */
     @Import(name="logicDatabaseId")
     private @Nullable Output<String> logicDatabaseId;
 
     /**
-     * @return The ID of the logical Library.
+     * @return (Optional, String) The ID of the logical Library.
      * 
      */
     public Optional<Output<String>> logicDatabaseId() {
@@ -108,14 +108,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * The user ID list of the logical library Owner.
+     * (List) The user ID list of the logical library Owner.
      * 
      */
     @Import(name="ownerIdLists")
     private @Nullable Output<List<String>> ownerIdLists;
 
     /**
-     * @return The user ID list of the logical library Owner.
+     * @return (List) The user ID list of the logical library Owner.
      * 
      */
     public Optional<Output<List<String>>> ownerIdLists() {
@@ -123,14 +123,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * The nickname list of the logical library Owner.
+     * (List) The nickname list of the logical library Owner.
      * 
      */
     @Import(name="ownerNameLists")
     private @Nullable Output<List<String>> ownerNameLists;
 
     /**
-     * @return The nickname list of the logical library Owner.
+     * @return (List) The nickname list of the logical library Owner.
      * 
      */
     public Optional<Output<List<String>>> ownerNameLists() {
@@ -138,14 +138,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * Logical Library name.
+     * (String) Logical Library name.
      * 
      */
     @Import(name="schemaName")
     private @Nullable Output<String> schemaName;
 
     /**
-     * @return Logical Library name.
+     * @return (String) Logical Library name.
      * 
      */
     public Optional<Output<String>> schemaName() {
@@ -153,14 +153,14 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
     }
 
     /**
-     * Logical library search name.
+     * (String) Logical library search name.
      * 
      */
     @Import(name="searchName")
     private @Nullable Output<String> searchName;
 
     /**
-     * @return Logical library search name.
+     * @return (String) Logical library search name.
      * 
      */
     public Optional<Output<String>> searchName() {
@@ -253,7 +253,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param dbType Database type.
+         * @param dbType (String) Database type.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param dbType Database type.
+         * @param dbType (String) Database type.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param envType Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+         * @param envType (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param envType Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+         * @param envType (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param logic Whether it is a logical Library, the return value is true.
+         * @param logic (Bool) Whether it is a logical Library, the return value is true.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param logic Whether it is a logical Library, the return value is true.
+         * @param logic (Bool) Whether it is a logical Library, the return value is true.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param logicDatabaseId The ID of the logical Library.
+         * @param logicDatabaseId (Optional, String) The ID of the logical Library.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param logicDatabaseId The ID of the logical Library.
+         * @param logicDatabaseId (Optional, String) The ID of the logical Library.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ownerIdLists The user ID list of the logical library Owner.
+         * @param ownerIdLists (List) The user ID list of the logical library Owner.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ownerIdLists The user ID list of the logical library Owner.
+         * @param ownerIdLists (List) The user ID list of the logical library Owner.
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ownerIdLists The user ID list of the logical library Owner.
+         * @param ownerIdLists (List) The user ID list of the logical library Owner.
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ownerNameLists The nickname list of the logical library Owner.
+         * @param ownerNameLists (List) The nickname list of the logical library Owner.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ownerNameLists The nickname list of the logical library Owner.
+         * @param ownerNameLists (List) The nickname list of the logical library Owner.
          * 
          * @return builder
          * 
@@ -389,7 +389,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ownerNameLists The nickname list of the logical library Owner.
+         * @param ownerNameLists (List) The nickname list of the logical library Owner.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param schemaName Logical Library name.
+         * @param schemaName (String) Logical Library name.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param schemaName Logical Library name.
+         * @param schemaName (String) Logical Library name.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param searchName Logical library search name.
+         * @param searchName (String) Logical library search name.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class EnterpriseLogicDatabaseState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param searchName Logical library search name.
+         * @param searchName (String) Logical library search name.
          * 
          * @return builder
          * 

@@ -289,7 +289,7 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetDatabasesResult
     {
         /// <summary>
-        /// A list of PolarDB cluster databases. Each element contains the following attributes:
+        /// A list of PolarDB cluster databases.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseResult> Databases;
         public readonly string DbClusterId;
@@ -299,7 +299,7 @@ namespace Pulumi.AliCloud.PolarDB
         public readonly string Id;
         public readonly string? NameRegex;
         /// <summary>
-        /// database name of the cluster.
+        /// (List) database name of the cluster.
         /// </summary>
         public readonly ImmutableArray<string> Names;
 

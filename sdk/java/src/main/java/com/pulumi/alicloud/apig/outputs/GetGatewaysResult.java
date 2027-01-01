@@ -18,17 +18,17 @@ import javax.annotation.Nullable;
 public final class GetGatewaysResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return Cloud-native API gateway ID.
+     * @return (String) Cloud-native API gateway ID.
      * 
      */
     private @Nullable String gatewayId;
     /**
-     * @return Query by exact match of the gateway name.
+     * @return (String) Query by exact match of the gateway name.
      * 
      */
     private @Nullable String gatewayName;
     /**
-     * @return A list of Gateway Entries. Each element contains the following attributes:
+     * @return A list of Gateway Entries.
      * 
      */
     private List<GetGatewaysGateway> gateways;
@@ -38,24 +38,24 @@ public final class GetGatewaysResult {
      */
     private String id;
     /**
-     * @return A list of Gateway IDs.
+     * @return (List) A list of Gateway IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Gateways.
+     * @return (List) A list of name of Gateways.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the destination resource group.
+     * @return (String) The ID of the destination resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -65,21 +65,21 @@ public final class GetGatewaysResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return Cloud-native API gateway ID.
+     * @return (String) Cloud-native API gateway ID.
      * 
      */
     public Optional<String> gatewayId() {
         return Optional.ofNullable(this.gatewayId);
     }
     /**
-     * @return Query by exact match of the gateway name.
+     * @return (String) Query by exact match of the gateway name.
      * 
      */
     public Optional<String> gatewayName() {
         return Optional.ofNullable(this.gatewayName);
     }
     /**
-     * @return A list of Gateway Entries. Each element contains the following attributes:
+     * @return A list of Gateway Entries.
      * 
      */
     public List<GetGatewaysGateway> gateways() {
@@ -93,7 +93,7 @@ public final class GetGatewaysResult {
         return this.id;
     }
     /**
-     * @return A list of Gateway IDs.
+     * @return (List) A list of Gateway IDs.
      * 
      */
     public List<String> ids() {
@@ -103,7 +103,7 @@ public final class GetGatewaysResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Gateways.
+     * @return (List) A list of name of Gateways.
      * 
      */
     public List<String> names() {
@@ -113,14 +113,14 @@ public final class GetGatewaysResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the destination resource group.
+     * @return (String) The ID of the destination resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     public Map<String,String> tags() {

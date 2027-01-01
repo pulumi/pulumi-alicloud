@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class V3FunctionTracingConfig {
     /**
-     * @return Tracing parameters
+     * @return (Map) Tracing parameters
      * 
      */
     private @Nullable Map<String,String> params;
     /**
-     * @return The tracing protocol type. Currently, only Jaeger is supported.
+     * @return (String) The tracing protocol type. Currently, only Jaeger is supported.
      * 
      */
     private @Nullable String type;
 
     private V3FunctionTracingConfig() {}
     /**
-     * @return Tracing parameters
+     * @return (Map) Tracing parameters
      * 
      */
     public Map<String,String> params() {
         return this.params == null ? Map.of() : this.params;
     }
     /**
-     * @return The tracing protocol type. Currently, only Jaeger is supported.
+     * @return (String) The tracing protocol type. Currently, only Jaeger is supported.
      * 
      */
     public Optional<String> type() {

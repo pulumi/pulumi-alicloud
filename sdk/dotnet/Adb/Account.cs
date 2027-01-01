@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<ImmutableDictionary<string, string>?> KmsEncryptionContext { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.273.0) The status of the account.
+        /// (String, Available since v1.273.0) The status of the account.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -339,7 +339,7 @@ namespace Pulumi.AliCloud.Adb
         }
 
         /// <summary>
-        /// (Available since v1.273.0) The status of the account.
+        /// (String, Available since v1.273.0) The status of the account.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -119,14 +119,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:kms/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * Network Rules in JSON struct.
+     * The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{&#34;NetworkRules&#34;:[&#34;&lt;network_rule_name&gt;&#34;]}`.
      * 
      */
     @Export(name="accessControlRules", refs={String.class}, tree="[0]")
     private Output<String> accessControlRules;
 
     /**
-     * @return Network Rules in JSON struct.
+     * @return The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{&#34;NetworkRules&#34;:[&#34;&lt;network_rule_name&gt;&#34;]}`.
      * 
      */
     public Output<String> accessControlRules() {

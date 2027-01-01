@@ -32,26 +32,20 @@ class SmbAclAttachmentArgs:
 
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[_builtins.str] keytab: The string that is generated after the system encodes the keytab file by using Base64.
-        :param pulumi.Input[_builtins.str] keytab_md5: RThe string that is generated after the system encodes the keytab file by using MD5.
+        :param pulumi.Input[_builtins.str] keytab_md5: The string that is generated after the system encodes the keytab file by using MD5.
         :param pulumi.Input[_builtins.bool] enable_anonymous_access: Specifies whether to allow anonymous access. Valid values:
-               true: The file system allows anonymous access.
-               false: The file system denies anonymous access. Default value: false.
         :param pulumi.Input[_builtins.bool] encrypt_data: Specifies whether to enable encryption in transit. Valid values:
-               true: enables encryption in transit.
-               false: disables encryption in transit. Default value: false.
-        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-               Each segment starts with a forward slash (/) or a backslash (\\).
-               Each segment does not contain the following special characters: <>":?*.
-               Each segment is 0 to 255 characters in length.
-               The total length is 0 to 32,767 characters.
-               For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:
+               - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+               - Each segment does not contain the following special characters: `<>":?*.`
+               - Each segment is 0 to 255 characters in length.
+               - The total length is 0 to 32,767 characters.
+               - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         :param pulumi.Input[_builtins.bool] reject_unencrypted_access: Specifies whether to deny access from non-encrypted clients. Valid values:
-               true: The file system denies access from non-encrypted clients.
-               false: The file system allows access from non-encrypted clients. Default value: false.
         :param pulumi.Input[_builtins.str] super_admin_sid: The ID of a super admin. The ID must meet the following requirements:
-               The ID starts with S and does not contain letters except S.
-               The ID contains at least three hyphens (-) as delimiters.
-               Example: S-1-5-22 and S-1-5-22-23.
+               - The ID starts with `S` and does not contain letters except `S`.
+               - The ID contains at least three hyphens (`-`) as delimiters.
+               - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         pulumi.set(__self__, "file_system_id", file_system_id)
         pulumi.set(__self__, "keytab", keytab)
@@ -95,7 +89,7 @@ class SmbAclAttachmentArgs:
     @pulumi.getter(name="keytabMd5")
     def keytab_md5(self) -> pulumi.Input[_builtins.str]:
         """
-        RThe string that is generated after the system encodes the keytab file by using MD5.
+        The string that is generated after the system encodes the keytab file by using MD5.
         """
         return pulumi.get(self, "keytab_md5")
 
@@ -108,8 +102,6 @@ class SmbAclAttachmentArgs:
     def enable_anonymous_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to allow anonymous access. Valid values:
-        true: The file system allows anonymous access.
-        false: The file system denies anonymous access. Default value: false.
         """
         return pulumi.get(self, "enable_anonymous_access")
 
@@ -122,8 +114,6 @@ class SmbAclAttachmentArgs:
     def encrypt_data(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to enable encryption in transit. Valid values:
-        true: enables encryption in transit.
-        false: disables encryption in transit. Default value: false.
         """
         return pulumi.get(self, "encrypt_data")
 
@@ -135,12 +125,12 @@ class SmbAclAttachmentArgs:
     @pulumi.getter(name="homeDirPath")
     def home_dir_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-        Each segment starts with a forward slash (/) or a backslash (\\).
-        Each segment does not contain the following special characters: <>":?*.
-        Each segment is 0 to 255 characters in length.
-        The total length is 0 to 32,767 characters.
-        For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        The home directory of each user. Each user-specific home directory must meet the following requirements:
+        - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+        - Each segment does not contain the following special characters: `<>":?*.`
+        - Each segment is 0 to 255 characters in length.
+        - The total length is 0 to 32,767 characters.
+        - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         """
         return pulumi.get(self, "home_dir_path")
 
@@ -153,8 +143,6 @@ class SmbAclAttachmentArgs:
     def reject_unencrypted_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to deny access from non-encrypted clients. Valid values:
-        true: The file system denies access from non-encrypted clients.
-        false: The file system allows access from non-encrypted clients. Default value: false.
         """
         return pulumi.get(self, "reject_unencrypted_access")
 
@@ -167,9 +155,9 @@ class SmbAclAttachmentArgs:
     def super_admin_sid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of a super admin. The ID must meet the following requirements:
-        The ID starts with S and does not contain letters except S.
-        The ID contains at least three hyphens (-) as delimiters.
-        Example: S-1-5-22 and S-1-5-22-23.
+        - The ID starts with `S` and does not contain letters except `S`.
+        - The ID contains at least three hyphens (`-`) as delimiters.
+        - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         return pulumi.get(self, "super_admin_sid")
 
@@ -194,32 +182,24 @@ class _SmbAclAttachmentState:
         """
         Input properties used for looking up and filtering SmbAclAttachment resources.
 
-        :param pulumi.Input[_builtins.str] auth_method: The method that is used to authenticate network identities.
+        :param pulumi.Input[_builtins.str] auth_method: (String) The method that is used to authenticate network identities.
         :param pulumi.Input[_builtins.bool] enable_anonymous_access: Specifies whether to allow anonymous access. Valid values:
-               true: The file system allows anonymous access.
-               false: The file system denies anonymous access. Default value: false.
-        :param pulumi.Input[_builtins.str] enabled: Specifies whether to enable the ACL feature.
-               true: enables the ACL feature.
-               false: disables the ACL feature.
+        :param pulumi.Input[_builtins.str] enabled: (String) Specifies whether to enable the ACL feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypt_data: Specifies whether to enable encryption in transit. Valid values:
-               true: enables encryption in transit.
-               false: disables encryption in transit. Default value: false.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-               Each segment starts with a forward slash (/) or a backslash (\\).
-               Each segment does not contain the following special characters: <>":?*.
-               Each segment is 0 to 255 characters in length.
-               The total length is 0 to 32,767 characters.
-               For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:
+               - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+               - Each segment does not contain the following special characters: `<>":?*.`
+               - Each segment is 0 to 255 characters in length.
+               - The total length is 0 to 32,767 characters.
+               - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         :param pulumi.Input[_builtins.str] keytab: The string that is generated after the system encodes the keytab file by using Base64.
-        :param pulumi.Input[_builtins.str] keytab_md5: RThe string that is generated after the system encodes the keytab file by using MD5.
+        :param pulumi.Input[_builtins.str] keytab_md5: The string that is generated after the system encodes the keytab file by using MD5.
         :param pulumi.Input[_builtins.bool] reject_unencrypted_access: Specifies whether to deny access from non-encrypted clients. Valid values:
-               true: The file system denies access from non-encrypted clients.
-               false: The file system allows access from non-encrypted clients. Default value: false.
         :param pulumi.Input[_builtins.str] super_admin_sid: The ID of a super admin. The ID must meet the following requirements:
-               The ID starts with S and does not contain letters except S.
-               The ID contains at least three hyphens (-) as delimiters.
-               Example: S-1-5-22 and S-1-5-22-23.
+               - The ID starts with `S` and does not contain letters except `S`.
+               - The ID contains at least three hyphens (`-`) as delimiters.
+               - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         if auth_method is not None:
             pulumi.set(__self__, "auth_method", auth_method)
@@ -246,7 +226,7 @@ class _SmbAclAttachmentState:
     @pulumi.getter(name="authMethod")
     def auth_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method that is used to authenticate network identities.
+        (String) The method that is used to authenticate network identities.
         """
         return pulumi.get(self, "auth_method")
 
@@ -259,8 +239,6 @@ class _SmbAclAttachmentState:
     def enable_anonymous_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to allow anonymous access. Valid values:
-        true: The file system allows anonymous access.
-        false: The file system denies anonymous access. Default value: false.
         """
         return pulumi.get(self, "enable_anonymous_access")
 
@@ -272,9 +250,7 @@ class _SmbAclAttachmentState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the ACL feature.
-        true: enables the ACL feature.
-        false: disables the ACL feature.
+        (String) Specifies whether to enable the ACL feature. Valid values:
         """
         return pulumi.get(self, "enabled")
 
@@ -287,8 +263,6 @@ class _SmbAclAttachmentState:
     def encrypt_data(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to enable encryption in transit. Valid values:
-        true: enables encryption in transit.
-        false: disables encryption in transit. Default value: false.
         """
         return pulumi.get(self, "encrypt_data")
 
@@ -312,12 +286,12 @@ class _SmbAclAttachmentState:
     @pulumi.getter(name="homeDirPath")
     def home_dir_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-        Each segment starts with a forward slash (/) or a backslash (\\).
-        Each segment does not contain the following special characters: <>":?*.
-        Each segment is 0 to 255 characters in length.
-        The total length is 0 to 32,767 characters.
-        For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        The home directory of each user. Each user-specific home directory must meet the following requirements:
+        - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+        - Each segment does not contain the following special characters: `<>":?*.`
+        - Each segment is 0 to 255 characters in length.
+        - The total length is 0 to 32,767 characters.
+        - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         """
         return pulumi.get(self, "home_dir_path")
 
@@ -341,7 +315,7 @@ class _SmbAclAttachmentState:
     @pulumi.getter(name="keytabMd5")
     def keytab_md5(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RThe string that is generated after the system encodes the keytab file by using MD5.
+        The string that is generated after the system encodes the keytab file by using MD5.
         """
         return pulumi.get(self, "keytab_md5")
 
@@ -354,8 +328,6 @@ class _SmbAclAttachmentState:
     def reject_unencrypted_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to deny access from non-encrypted clients. Valid values:
-        true: The file system denies access from non-encrypted clients.
-        false: The file system allows access from non-encrypted clients. Default value: false.
         """
         return pulumi.get(self, "reject_unencrypted_access")
 
@@ -368,9 +340,9 @@ class _SmbAclAttachmentState:
     def super_admin_sid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of a super admin. The ID must meet the following requirements:
-        The ID starts with S and does not contain letters except S.
-        The ID contains at least three hyphens (-) as delimiters.
-        Example: S-1-5-22 and S-1-5-22-23.
+        - The ID starts with `S` and does not contain letters except `S`.
+        - The ID contains at least three hyphens (`-`) as delimiters.
+        - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         return pulumi.get(self, "super_admin_sid")
 
@@ -398,7 +370,7 @@ class SmbAclAttachment(pulumi.CustomResource):
         Provides a Nas Smb Acl resource.
 
         Alibaba Cloud SMB protocol file storage service supports user authentication based on AD domain system and permission access control at the file system level. Connecting and accessing the SMB file system as a domain user can implement the requirements for access control at the file and directory level in the SMB protocol file system. The current Alibaba Cloud SMB protocol file storage service does not support multi-user file and directory-level permission access control, and only provides file system-level authentication and access based on the whitelist mechanism that supports cloud accounts and source IP permission groups control.
-        > **NOTE:** Available in 1.186.0+.
+        > **NOTE:** Available since v1.186.0.
 
         ## Example Usage
 
@@ -428,27 +400,21 @@ class SmbAclAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_anonymous_access: Specifies whether to allow anonymous access. Valid values:
-               true: The file system allows anonymous access.
-               false: The file system denies anonymous access. Default value: false.
         :param pulumi.Input[_builtins.bool] encrypt_data: Specifies whether to enable encryption in transit. Valid values:
-               true: enables encryption in transit.
-               false: disables encryption in transit. Default value: false.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-               Each segment starts with a forward slash (/) or a backslash (\\).
-               Each segment does not contain the following special characters: <>":?*.
-               Each segment is 0 to 255 characters in length.
-               The total length is 0 to 32,767 characters.
-               For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:
+               - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+               - Each segment does not contain the following special characters: `<>":?*.`
+               - Each segment is 0 to 255 characters in length.
+               - The total length is 0 to 32,767 characters.
+               - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         :param pulumi.Input[_builtins.str] keytab: The string that is generated after the system encodes the keytab file by using Base64.
-        :param pulumi.Input[_builtins.str] keytab_md5: RThe string that is generated after the system encodes the keytab file by using MD5.
+        :param pulumi.Input[_builtins.str] keytab_md5: The string that is generated after the system encodes the keytab file by using MD5.
         :param pulumi.Input[_builtins.bool] reject_unencrypted_access: Specifies whether to deny access from non-encrypted clients. Valid values:
-               true: The file system denies access from non-encrypted clients.
-               false: The file system allows access from non-encrypted clients. Default value: false.
         :param pulumi.Input[_builtins.str] super_admin_sid: The ID of a super admin. The ID must meet the following requirements:
-               The ID starts with S and does not contain letters except S.
-               The ID contains at least three hyphens (-) as delimiters.
-               Example: S-1-5-22 and S-1-5-22-23.
+               - The ID starts with `S` and does not contain letters except `S`.
+               - The ID contains at least three hyphens (`-`) as delimiters.
+               - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         ...
     @overload
@@ -460,7 +426,7 @@ class SmbAclAttachment(pulumi.CustomResource):
         Provides a Nas Smb Acl resource.
 
         Alibaba Cloud SMB protocol file storage service supports user authentication based on AD domain system and permission access control at the file system level. Connecting and accessing the SMB file system as a domain user can implement the requirements for access control at the file and directory level in the SMB protocol file system. The current Alibaba Cloud SMB protocol file storage service does not support multi-user file and directory-level permission access control, and only provides file system-level authentication and access based on the whitelist mechanism that supports cloud accounts and source IP permission groups control.
-        > **NOTE:** Available in 1.186.0+.
+        > **NOTE:** Available since v1.186.0.
 
         ## Example Usage
 
@@ -562,32 +528,24 @@ class SmbAclAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auth_method: The method that is used to authenticate network identities.
+        :param pulumi.Input[_builtins.str] auth_method: (String) The method that is used to authenticate network identities.
         :param pulumi.Input[_builtins.bool] enable_anonymous_access: Specifies whether to allow anonymous access. Valid values:
-               true: The file system allows anonymous access.
-               false: The file system denies anonymous access. Default value: false.
-        :param pulumi.Input[_builtins.str] enabled: Specifies whether to enable the ACL feature.
-               true: enables the ACL feature.
-               false: disables the ACL feature.
+        :param pulumi.Input[_builtins.str] enabled: (String) Specifies whether to enable the ACL feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypt_data: Specifies whether to enable encryption in transit. Valid values:
-               true: enables encryption in transit.
-               false: disables encryption in transit. Default value: false.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-               Each segment starts with a forward slash (/) or a backslash (\\).
-               Each segment does not contain the following special characters: <>":?*.
-               Each segment is 0 to 255 characters in length.
-               The total length is 0 to 32,767 characters.
-               For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        :param pulumi.Input[_builtins.str] home_dir_path: The home directory of each user. Each user-specific home directory must meet the following requirements:
+               - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+               - Each segment does not contain the following special characters: `<>":?*.`
+               - Each segment is 0 to 255 characters in length.
+               - The total length is 0 to 32,767 characters.
+               - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         :param pulumi.Input[_builtins.str] keytab: The string that is generated after the system encodes the keytab file by using Base64.
-        :param pulumi.Input[_builtins.str] keytab_md5: RThe string that is generated after the system encodes the keytab file by using MD5.
+        :param pulumi.Input[_builtins.str] keytab_md5: The string that is generated after the system encodes the keytab file by using MD5.
         :param pulumi.Input[_builtins.bool] reject_unencrypted_access: Specifies whether to deny access from non-encrypted clients. Valid values:
-               true: The file system denies access from non-encrypted clients.
-               false: The file system allows access from non-encrypted clients. Default value: false.
         :param pulumi.Input[_builtins.str] super_admin_sid: The ID of a super admin. The ID must meet the following requirements:
-               The ID starts with S and does not contain letters except S.
-               The ID contains at least three hyphens (-) as delimiters.
-               Example: S-1-5-22 and S-1-5-22-23.
+               - The ID starts with `S` and does not contain letters except `S`.
+               - The ID contains at least three hyphens (`-`) as delimiters.
+               - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -635,7 +593,7 @@ class SmbAclAttachment(pulumi.CustomResource):
     @pulumi.getter(name="authMethod")
     def auth_method(self) -> pulumi.Output[_builtins.str]:
         """
-        The method that is used to authenticate network identities.
+        (String) The method that is used to authenticate network identities.
         """
         return pulumi.get(self, "auth_method")
 
@@ -644,8 +602,6 @@ class SmbAclAttachment(pulumi.CustomResource):
     def enable_anonymous_access(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Specifies whether to allow anonymous access. Valid values:
-        true: The file system allows anonymous access.
-        false: The file system denies anonymous access. Default value: false.
         """
         return pulumi.get(self, "enable_anonymous_access")
 
@@ -653,9 +609,7 @@ class SmbAclAttachment(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to enable the ACL feature.
-        true: enables the ACL feature.
-        false: disables the ACL feature.
+        (String) Specifies whether to enable the ACL feature. Valid values:
         """
         return pulumi.get(self, "enabled")
 
@@ -664,8 +618,6 @@ class SmbAclAttachment(pulumi.CustomResource):
     def encrypt_data(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Specifies whether to enable encryption in transit. Valid values:
-        true: enables encryption in transit.
-        false: disables encryption in transit. Default value: false.
         """
         return pulumi.get(self, "encrypt_data")
 
@@ -681,12 +633,12 @@ class SmbAclAttachment(pulumi.CustomResource):
     @pulumi.getter(name="homeDirPath")
     def home_dir_path(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The home directory of each user. Each user-specific home directory must meet the following requirements:\\
-        Each segment starts with a forward slash (/) or a backslash (\\).
-        Each segment does not contain the following special characters: <>":?*.
-        Each segment is 0 to 255 characters in length.
-        The total length is 0 to 32,767 characters.
-        For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+        The home directory of each user. Each user-specific home directory must meet the following requirements:
+        - Each segment starts with a forward slash (`/`) or a backslash (`\\`).
+        - Each segment does not contain the following special characters: `<>":?*.`
+        - Each segment is 0 to 255 characters in length.
+        - The total length is 0 to 32,767 characters.
+        - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
         """
         return pulumi.get(self, "home_dir_path")
 
@@ -702,7 +654,7 @@ class SmbAclAttachment(pulumi.CustomResource):
     @pulumi.getter(name="keytabMd5")
     def keytab_md5(self) -> pulumi.Output[_builtins.str]:
         """
-        RThe string that is generated after the system encodes the keytab file by using MD5.
+        The string that is generated after the system encodes the keytab file by using MD5.
         """
         return pulumi.get(self, "keytab_md5")
 
@@ -711,8 +663,6 @@ class SmbAclAttachment(pulumi.CustomResource):
     def reject_unencrypted_access(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Specifies whether to deny access from non-encrypted clients. Valid values:
-        true: The file system denies access from non-encrypted clients.
-        false: The file system allows access from non-encrypted clients. Default value: false.
         """
         return pulumi.get(self, "reject_unencrypted_access")
 
@@ -721,9 +671,9 @@ class SmbAclAttachment(pulumi.CustomResource):
     def super_admin_sid(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The ID of a super admin. The ID must meet the following requirements:
-        The ID starts with S and does not contain letters except S.
-        The ID contains at least three hyphens (-) as delimiters.
-        Example: S-1-5-22 and S-1-5-22-23.
+        - The ID starts with `S` and does not contain letters except `S`.
+        - The ID contains at least three hyphens (`-`) as delimiters.
+        - Example: `S-1-5-22` and `S-1-5-22-23`.
         """
         return pulumi.get(self, "super_admin_sid")
 

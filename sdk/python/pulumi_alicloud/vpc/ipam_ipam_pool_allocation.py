@@ -33,9 +33,9 @@ class IpamIpamPoolAllocationArgs:
                
                > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_description: The description of the ipam pool alloctaion.
-               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_name: The name of the ipam pool allocation.
-               It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+               It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         """
         pulumi.set(__self__, "ipam_pool_id", ipam_pool_id)
         if cidr is not None:
@@ -90,7 +90,7 @@ class IpamIpamPoolAllocationArgs:
     def ipam_pool_allocation_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the ipam pool alloctaion.
-        It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_allocation_description")
 
@@ -103,7 +103,7 @@ class IpamIpamPoolAllocationArgs:
     def ipam_pool_allocation_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the ipam pool allocation.
-        It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "ipam_pool_allocation_name")
 
@@ -130,15 +130,15 @@ class _IpamIpamPoolAllocationState:
         :param pulumi.Input[_builtins.int] cidr_mask: Create a custom reserved network segment from The IPAM address pool by entering a mask.
                
                > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
-        :param pulumi.Input[_builtins.str] create_time: Instance creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation time.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_description: The description of the ipam pool alloctaion.
-               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_name: The name of the ipam pool allocation.
-               It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+               It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] ipam_pool_id: The ID of the IPAM Pool.
-        :param pulumi.Input[_builtins.str] region_id: When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+        :param pulumi.Input[_builtins.str] region_id: (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
                When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
-        :param pulumi.Input[_builtins.str] status: The status of the instance. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance. Value:
         """
         if cidr is not None:
             pulumi.set(__self__, "cidr", cidr)
@@ -187,7 +187,7 @@ class _IpamIpamPoolAllocationState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance creation time.
+        (String) Instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -200,7 +200,7 @@ class _IpamIpamPoolAllocationState:
     def ipam_pool_allocation_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the ipam pool alloctaion.
-        It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_allocation_description")
 
@@ -213,7 +213,7 @@ class _IpamIpamPoolAllocationState:
     def ipam_pool_allocation_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the ipam pool allocation.
-        It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "ipam_pool_allocation_name")
 
@@ -237,7 +237,7 @@ class _IpamIpamPoolAllocationState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+        (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
         When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
         """
         return pulumi.get(self, "region_id")
@@ -250,7 +250,7 @@ class _IpamIpamPoolAllocationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the instance. Value:
+        (String) The status of the instance. Value:
         """
         return pulumi.get(self, "status")
 
@@ -324,9 +324,9 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
                
                > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_description: The description of the ipam pool alloctaion.
-               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_name: The name of the ipam pool allocation.
-               It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+               It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] ipam_pool_id: The ID of the IPAM Pool.
         """
         ...
@@ -449,15 +449,15 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] cidr_mask: Create a custom reserved network segment from The IPAM address pool by entering a mask.
                
                > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
-        :param pulumi.Input[_builtins.str] create_time: Instance creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation time.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_description: The description of the ipam pool alloctaion.
-               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_allocation_name: The name of the ipam pool allocation.
-               It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+               It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] ipam_pool_id: The ID of the IPAM Pool.
-        :param pulumi.Input[_builtins.str] region_id: When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+        :param pulumi.Input[_builtins.str] region_id: (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
                When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
-        :param pulumi.Input[_builtins.str] status: The status of the instance. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance. Value:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -517,7 +517,7 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance creation time.
+        (String) Instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -526,7 +526,7 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
     def ipam_pool_allocation_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the ipam pool alloctaion.
-        It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_allocation_description")
 
@@ -535,7 +535,7 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
     def ipam_pool_allocation_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The name of the ipam pool allocation.
-        It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "ipam_pool_allocation_name")
 
@@ -551,7 +551,7 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+        (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
         When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
         """
         return pulumi.get(self, "region_id")
@@ -560,7 +560,7 @@ class IpamIpamPoolAllocation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the instance. Value:
+        (String) The status of the instance. Value:
         """
         return pulumi.get(self, "status")
 

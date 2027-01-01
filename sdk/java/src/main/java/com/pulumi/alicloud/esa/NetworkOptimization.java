@@ -102,14 +102,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/networkOptimization:NetworkOptimization")
 public class NetworkOptimization extends com.pulumi.resources.CustomResource {
     /**
-     * ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+     * (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+     * @return (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
      * 
      */
     public Output<Integer> configId() {
@@ -218,14 +218,14 @@ public class NetworkOptimization extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {
@@ -246,14 +246,14 @@ public class NetworkOptimization extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.smartRouting);
     }
     /**
-     * Maximum upload file size, in MB, value range: 100～500.
+     * Maximum upload file size, in MB, value range: `100～500`.
      * 
      */
     @Export(name="uploadMaxFilesize", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> uploadMaxFilesize;
 
     /**
-     * @return Maximum upload file size, in MB, value range: 100～500.
+     * @return Maximum upload file size, in MB, value range: `100～500`.
      * 
      */
     public Output<Optional<String>> uploadMaxFilesize() {

@@ -234,6 +234,470 @@ func (o ApplicationParameterArrayOutput) Index(i pulumi.IntInput) ApplicationPar
 	}).(ApplicationParameterOutput)
 }
 
+type BackupPolicyAdvancedDataPolicy struct {
+	// Whether the service generated the rule.
+	AutoCreated *bool `pulumi:"autoCreated"`
+	// Backup type supplied by the service.
+	BakType *string `pulumi:"bakType"`
+	// Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+	DestRegion *string `pulumi:"destRegion"`
+	// `level1`, `level2`, or `level2Cross`.
+	DestType string `pulumi:"destType"`
+	// `copy`.
+	DumpAction *string `pulumi:"dumpAction"`
+	// `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+	FilterKey *string `pulumi:"filterKey"`
+	// `crontab` or `event`.
+	FilterType string `pulumi:"filterType"`
+	// Filter expression corresponding to `filterKey`.
+	FilterValue *string `pulumi:"filterValue"`
+	// Whether to retain only one backup per day. If omitted, the service default is used.
+	OnlyPreserveOneEachDay *bool `pulumi:"onlyPreserveOneEachDay"`
+	// Hourly preservation setting supplied by the service.
+	OnlyPreserveOneEachHour *bool `pulumi:"onlyPreserveOneEachHour"`
+	// Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+	PolicyId *string `pulumi:"policyId"`
+	// `never` or `delay`.
+	RetentionType string `pulumi:"retentionType"`
+	// Retention duration in days; required when `retentionType` is `delay`.
+	RetentionValue *string `pulumi:"retentionValue"`
+	// Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+	SrcRegion *string `pulumi:"srcRegion"`
+	// `db`, `level1`, `level2`, or `level2Cross`.
+	SrcType string `pulumi:"srcType"`
+	// Destination storage class.
+	StorageClass *string `pulumi:"storageClass"`
+}
+
+// BackupPolicyAdvancedDataPolicyInput is an input type that accepts BackupPolicyAdvancedDataPolicyArgs and BackupPolicyAdvancedDataPolicyOutput values.
+// You can construct a concrete instance of `BackupPolicyAdvancedDataPolicyInput` via:
+//
+//	BackupPolicyAdvancedDataPolicyArgs{...}
+type BackupPolicyAdvancedDataPolicyInput interface {
+	pulumi.Input
+
+	ToBackupPolicyAdvancedDataPolicyOutput() BackupPolicyAdvancedDataPolicyOutput
+	ToBackupPolicyAdvancedDataPolicyOutputWithContext(context.Context) BackupPolicyAdvancedDataPolicyOutput
+}
+
+type BackupPolicyAdvancedDataPolicyArgs struct {
+	// Whether the service generated the rule.
+	AutoCreated pulumi.BoolPtrInput `pulumi:"autoCreated"`
+	// Backup type supplied by the service.
+	BakType pulumi.StringPtrInput `pulumi:"bakType"`
+	// Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+	DestRegion pulumi.StringPtrInput `pulumi:"destRegion"`
+	// `level1`, `level2`, or `level2Cross`.
+	DestType pulumi.StringInput `pulumi:"destType"`
+	// `copy`.
+	DumpAction pulumi.StringPtrInput `pulumi:"dumpAction"`
+	// `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+	FilterKey pulumi.StringPtrInput `pulumi:"filterKey"`
+	// `crontab` or `event`.
+	FilterType pulumi.StringInput `pulumi:"filterType"`
+	// Filter expression corresponding to `filterKey`.
+	FilterValue pulumi.StringPtrInput `pulumi:"filterValue"`
+	// Whether to retain only one backup per day. If omitted, the service default is used.
+	OnlyPreserveOneEachDay pulumi.BoolPtrInput `pulumi:"onlyPreserveOneEachDay"`
+	// Hourly preservation setting supplied by the service.
+	OnlyPreserveOneEachHour pulumi.BoolPtrInput `pulumi:"onlyPreserveOneEachHour"`
+	// Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+	PolicyId pulumi.StringPtrInput `pulumi:"policyId"`
+	// `never` or `delay`.
+	RetentionType pulumi.StringInput `pulumi:"retentionType"`
+	// Retention duration in days; required when `retentionType` is `delay`.
+	RetentionValue pulumi.StringPtrInput `pulumi:"retentionValue"`
+	// Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+	SrcRegion pulumi.StringPtrInput `pulumi:"srcRegion"`
+	// `db`, `level1`, `level2`, or `level2Cross`.
+	SrcType pulumi.StringInput `pulumi:"srcType"`
+	// Destination storage class.
+	StorageClass pulumi.StringPtrInput `pulumi:"storageClass"`
+}
+
+func (BackupPolicyAdvancedDataPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupPolicyAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (i BackupPolicyAdvancedDataPolicyArgs) ToBackupPolicyAdvancedDataPolicyOutput() BackupPolicyAdvancedDataPolicyOutput {
+	return i.ToBackupPolicyAdvancedDataPolicyOutputWithContext(context.Background())
+}
+
+func (i BackupPolicyAdvancedDataPolicyArgs) ToBackupPolicyAdvancedDataPolicyOutputWithContext(ctx context.Context) BackupPolicyAdvancedDataPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupPolicyAdvancedDataPolicyOutput)
+}
+
+// BackupPolicyAdvancedDataPolicyArrayInput is an input type that accepts BackupPolicyAdvancedDataPolicyArray and BackupPolicyAdvancedDataPolicyArrayOutput values.
+// You can construct a concrete instance of `BackupPolicyAdvancedDataPolicyArrayInput` via:
+//
+//	BackupPolicyAdvancedDataPolicyArray{ BackupPolicyAdvancedDataPolicyArgs{...} }
+type BackupPolicyAdvancedDataPolicyArrayInput interface {
+	pulumi.Input
+
+	ToBackupPolicyAdvancedDataPolicyArrayOutput() BackupPolicyAdvancedDataPolicyArrayOutput
+	ToBackupPolicyAdvancedDataPolicyArrayOutputWithContext(context.Context) BackupPolicyAdvancedDataPolicyArrayOutput
+}
+
+type BackupPolicyAdvancedDataPolicyArray []BackupPolicyAdvancedDataPolicyInput
+
+func (BackupPolicyAdvancedDataPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupPolicyAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (i BackupPolicyAdvancedDataPolicyArray) ToBackupPolicyAdvancedDataPolicyArrayOutput() BackupPolicyAdvancedDataPolicyArrayOutput {
+	return i.ToBackupPolicyAdvancedDataPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i BackupPolicyAdvancedDataPolicyArray) ToBackupPolicyAdvancedDataPolicyArrayOutputWithContext(ctx context.Context) BackupPolicyAdvancedDataPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupPolicyAdvancedDataPolicyArrayOutput)
+}
+
+type BackupPolicyAdvancedDataPolicyOutput struct{ *pulumi.OutputState }
+
+func (BackupPolicyAdvancedDataPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupPolicyAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (o BackupPolicyAdvancedDataPolicyOutput) ToBackupPolicyAdvancedDataPolicyOutput() BackupPolicyAdvancedDataPolicyOutput {
+	return o
+}
+
+func (o BackupPolicyAdvancedDataPolicyOutput) ToBackupPolicyAdvancedDataPolicyOutputWithContext(ctx context.Context) BackupPolicyAdvancedDataPolicyOutput {
+	return o
+}
+
+// Whether the service generated the rule.
+func (o BackupPolicyAdvancedDataPolicyOutput) AutoCreated() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *bool { return v.AutoCreated }).(pulumi.BoolPtrOutput)
+}
+
+// Backup type supplied by the service.
+func (o BackupPolicyAdvancedDataPolicyOutput) BakType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.BakType }).(pulumi.StringPtrOutput)
+}
+
+// Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+func (o BackupPolicyAdvancedDataPolicyOutput) DestRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.DestRegion }).(pulumi.StringPtrOutput)
+}
+
+// `level1`, `level2`, or `level2Cross`.
+func (o BackupPolicyAdvancedDataPolicyOutput) DestType() pulumi.StringOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) string { return v.DestType }).(pulumi.StringOutput)
+}
+
+// `copy`.
+func (o BackupPolicyAdvancedDataPolicyOutput) DumpAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.DumpAction }).(pulumi.StringPtrOutput)
+}
+
+// `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+func (o BackupPolicyAdvancedDataPolicyOutput) FilterKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.FilterKey }).(pulumi.StringPtrOutput)
+}
+
+// `crontab` or `event`.
+func (o BackupPolicyAdvancedDataPolicyOutput) FilterType() pulumi.StringOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) string { return v.FilterType }).(pulumi.StringOutput)
+}
+
+// Filter expression corresponding to `filterKey`.
+func (o BackupPolicyAdvancedDataPolicyOutput) FilterValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.FilterValue }).(pulumi.StringPtrOutput)
+}
+
+// Whether to retain only one backup per day. If omitted, the service default is used.
+func (o BackupPolicyAdvancedDataPolicyOutput) OnlyPreserveOneEachDay() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *bool { return v.OnlyPreserveOneEachDay }).(pulumi.BoolPtrOutput)
+}
+
+// Hourly preservation setting supplied by the service.
+func (o BackupPolicyAdvancedDataPolicyOutput) OnlyPreserveOneEachHour() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *bool { return v.OnlyPreserveOneEachHour }).(pulumi.BoolPtrOutput)
+}
+
+// Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+func (o BackupPolicyAdvancedDataPolicyOutput) PolicyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.PolicyId }).(pulumi.StringPtrOutput)
+}
+
+// `never` or `delay`.
+func (o BackupPolicyAdvancedDataPolicyOutput) RetentionType() pulumi.StringOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) string { return v.RetentionType }).(pulumi.StringOutput)
+}
+
+// Retention duration in days; required when `retentionType` is `delay`.
+func (o BackupPolicyAdvancedDataPolicyOutput) RetentionValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.RetentionValue }).(pulumi.StringPtrOutput)
+}
+
+// Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+func (o BackupPolicyAdvancedDataPolicyOutput) SrcRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.SrcRegion }).(pulumi.StringPtrOutput)
+}
+
+// `db`, `level1`, `level2`, or `level2Cross`.
+func (o BackupPolicyAdvancedDataPolicyOutput) SrcType() pulumi.StringOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) string { return v.SrcType }).(pulumi.StringOutput)
+}
+
+// Destination storage class.
+func (o BackupPolicyAdvancedDataPolicyOutput) StorageClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAdvancedDataPolicy) *string { return v.StorageClass }).(pulumi.StringPtrOutput)
+}
+
+type BackupPolicyAdvancedDataPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (BackupPolicyAdvancedDataPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupPolicyAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (o BackupPolicyAdvancedDataPolicyArrayOutput) ToBackupPolicyAdvancedDataPolicyArrayOutput() BackupPolicyAdvancedDataPolicyArrayOutput {
+	return o
+}
+
+func (o BackupPolicyAdvancedDataPolicyArrayOutput) ToBackupPolicyAdvancedDataPolicyArrayOutputWithContext(ctx context.Context) BackupPolicyAdvancedDataPolicyArrayOutput {
+	return o
+}
+
+func (o BackupPolicyAdvancedDataPolicyArrayOutput) Index(i pulumi.IntInput) BackupPolicyAdvancedDataPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BackupPolicyAdvancedDataPolicy {
+		return vs[0].([]BackupPolicyAdvancedDataPolicy)[vs[1].(int)]
+	}).(BackupPolicyAdvancedDataPolicyOutput)
+}
+
+type BackupPolicyAutoCreatedAdvancedDataPolicy struct {
+	// (Bool) Whether the service generated the rule.
+	AutoCreated *bool `pulumi:"autoCreated"`
+	// (String) Backup type.
+	BakType *string `pulumi:"bakType"`
+	// (String) Destination region.
+	DestRegion *string `pulumi:"destRegion"`
+	// (String) Destination type.
+	DestType *string `pulumi:"destType"`
+	// (String) Method for converting level-1 backups to level-2 backups.
+	DumpAction *string `pulumi:"dumpAction"`
+	// (String) Scheduling key.
+	FilterKey *string `pulumi:"filterKey"`
+	// (String) Scheduling type.
+	FilterType *string `pulumi:"filterType"`
+	// (String) Scheduling expression.
+	FilterValue *string `pulumi:"filterValue"`
+	// (Bool) Whether only one backup is retained per day.
+	OnlyPreserveOneEachDay *bool `pulumi:"onlyPreserveOneEachDay"`
+	// (Bool) Hourly preservation setting.
+	OnlyPreserveOneEachHour *bool `pulumi:"onlyPreserveOneEachHour"`
+	// (String) Service-assigned rule ID.
+	PolicyId *string `pulumi:"policyId"`
+	// (String) Retention period type.
+	RetentionType *string `pulumi:"retentionType"`
+	// (String) Retention duration in days.
+	RetentionValue *string `pulumi:"retentionValue"`
+	// (String) Source region.
+	SrcRegion *string `pulumi:"srcRegion"`
+	// (String) Source type.
+	SrcType *string `pulumi:"srcType"`
+	// (String) Destination storage class.
+	StorageClass *string `pulumi:"storageClass"`
+}
+
+// BackupPolicyAutoCreatedAdvancedDataPolicyInput is an input type that accepts BackupPolicyAutoCreatedAdvancedDataPolicyArgs and BackupPolicyAutoCreatedAdvancedDataPolicyOutput values.
+// You can construct a concrete instance of `BackupPolicyAutoCreatedAdvancedDataPolicyInput` via:
+//
+//	BackupPolicyAutoCreatedAdvancedDataPolicyArgs{...}
+type BackupPolicyAutoCreatedAdvancedDataPolicyInput interface {
+	pulumi.Input
+
+	ToBackupPolicyAutoCreatedAdvancedDataPolicyOutput() BackupPolicyAutoCreatedAdvancedDataPolicyOutput
+	ToBackupPolicyAutoCreatedAdvancedDataPolicyOutputWithContext(context.Context) BackupPolicyAutoCreatedAdvancedDataPolicyOutput
+}
+
+type BackupPolicyAutoCreatedAdvancedDataPolicyArgs struct {
+	// (Bool) Whether the service generated the rule.
+	AutoCreated pulumi.BoolPtrInput `pulumi:"autoCreated"`
+	// (String) Backup type.
+	BakType pulumi.StringPtrInput `pulumi:"bakType"`
+	// (String) Destination region.
+	DestRegion pulumi.StringPtrInput `pulumi:"destRegion"`
+	// (String) Destination type.
+	DestType pulumi.StringPtrInput `pulumi:"destType"`
+	// (String) Method for converting level-1 backups to level-2 backups.
+	DumpAction pulumi.StringPtrInput `pulumi:"dumpAction"`
+	// (String) Scheduling key.
+	FilterKey pulumi.StringPtrInput `pulumi:"filterKey"`
+	// (String) Scheduling type.
+	FilterType pulumi.StringPtrInput `pulumi:"filterType"`
+	// (String) Scheduling expression.
+	FilterValue pulumi.StringPtrInput `pulumi:"filterValue"`
+	// (Bool) Whether only one backup is retained per day.
+	OnlyPreserveOneEachDay pulumi.BoolPtrInput `pulumi:"onlyPreserveOneEachDay"`
+	// (Bool) Hourly preservation setting.
+	OnlyPreserveOneEachHour pulumi.BoolPtrInput `pulumi:"onlyPreserveOneEachHour"`
+	// (String) Service-assigned rule ID.
+	PolicyId pulumi.StringPtrInput `pulumi:"policyId"`
+	// (String) Retention period type.
+	RetentionType pulumi.StringPtrInput `pulumi:"retentionType"`
+	// (String) Retention duration in days.
+	RetentionValue pulumi.StringPtrInput `pulumi:"retentionValue"`
+	// (String) Source region.
+	SrcRegion pulumi.StringPtrInput `pulumi:"srcRegion"`
+	// (String) Source type.
+	SrcType pulumi.StringPtrInput `pulumi:"srcType"`
+	// (String) Destination storage class.
+	StorageClass pulumi.StringPtrInput `pulumi:"storageClass"`
+}
+
+func (BackupPolicyAutoCreatedAdvancedDataPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupPolicyAutoCreatedAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (i BackupPolicyAutoCreatedAdvancedDataPolicyArgs) ToBackupPolicyAutoCreatedAdvancedDataPolicyOutput() BackupPolicyAutoCreatedAdvancedDataPolicyOutput {
+	return i.ToBackupPolicyAutoCreatedAdvancedDataPolicyOutputWithContext(context.Background())
+}
+
+func (i BackupPolicyAutoCreatedAdvancedDataPolicyArgs) ToBackupPolicyAutoCreatedAdvancedDataPolicyOutputWithContext(ctx context.Context) BackupPolicyAutoCreatedAdvancedDataPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupPolicyAutoCreatedAdvancedDataPolicyOutput)
+}
+
+// BackupPolicyAutoCreatedAdvancedDataPolicyArrayInput is an input type that accepts BackupPolicyAutoCreatedAdvancedDataPolicyArray and BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput values.
+// You can construct a concrete instance of `BackupPolicyAutoCreatedAdvancedDataPolicyArrayInput` via:
+//
+//	BackupPolicyAutoCreatedAdvancedDataPolicyArray{ BackupPolicyAutoCreatedAdvancedDataPolicyArgs{...} }
+type BackupPolicyAutoCreatedAdvancedDataPolicyArrayInput interface {
+	pulumi.Input
+
+	ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput() BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput
+	ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutputWithContext(context.Context) BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput
+}
+
+type BackupPolicyAutoCreatedAdvancedDataPolicyArray []BackupPolicyAutoCreatedAdvancedDataPolicyInput
+
+func (BackupPolicyAutoCreatedAdvancedDataPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupPolicyAutoCreatedAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (i BackupPolicyAutoCreatedAdvancedDataPolicyArray) ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput() BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput {
+	return i.ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i BackupPolicyAutoCreatedAdvancedDataPolicyArray) ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutputWithContext(ctx context.Context) BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput)
+}
+
+type BackupPolicyAutoCreatedAdvancedDataPolicyOutput struct{ *pulumi.OutputState }
+
+func (BackupPolicyAutoCreatedAdvancedDataPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupPolicyAutoCreatedAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) ToBackupPolicyAutoCreatedAdvancedDataPolicyOutput() BackupPolicyAutoCreatedAdvancedDataPolicyOutput {
+	return o
+}
+
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) ToBackupPolicyAutoCreatedAdvancedDataPolicyOutputWithContext(ctx context.Context) BackupPolicyAutoCreatedAdvancedDataPolicyOutput {
+	return o
+}
+
+// (Bool) Whether the service generated the rule.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) AutoCreated() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *bool { return v.AutoCreated }).(pulumi.BoolPtrOutput)
+}
+
+// (String) Backup type.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) BakType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.BakType }).(pulumi.StringPtrOutput)
+}
+
+// (String) Destination region.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) DestRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.DestRegion }).(pulumi.StringPtrOutput)
+}
+
+// (String) Destination type.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) DestType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.DestType }).(pulumi.StringPtrOutput)
+}
+
+// (String) Method for converting level-1 backups to level-2 backups.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) DumpAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.DumpAction }).(pulumi.StringPtrOutput)
+}
+
+// (String) Scheduling key.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) FilterKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.FilterKey }).(pulumi.StringPtrOutput)
+}
+
+// (String) Scheduling type.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) FilterType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.FilterType }).(pulumi.StringPtrOutput)
+}
+
+// (String) Scheduling expression.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) FilterValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.FilterValue }).(pulumi.StringPtrOutput)
+}
+
+// (Bool) Whether only one backup is retained per day.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) OnlyPreserveOneEachDay() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *bool { return v.OnlyPreserveOneEachDay }).(pulumi.BoolPtrOutput)
+}
+
+// (Bool) Hourly preservation setting.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) OnlyPreserveOneEachHour() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *bool { return v.OnlyPreserveOneEachHour }).(pulumi.BoolPtrOutput)
+}
+
+// (String) Service-assigned rule ID.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) PolicyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.PolicyId }).(pulumi.StringPtrOutput)
+}
+
+// (String) Retention period type.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) RetentionType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.RetentionType }).(pulumi.StringPtrOutput)
+}
+
+// (String) Retention duration in days.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) RetentionValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.RetentionValue }).(pulumi.StringPtrOutput)
+}
+
+// (String) Source region.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) SrcRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.SrcRegion }).(pulumi.StringPtrOutput)
+}
+
+// (String) Source type.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) SrcType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.SrcType }).(pulumi.StringPtrOutput)
+}
+
+// (String) Destination storage class.
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyOutput) StorageClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupPolicyAutoCreatedAdvancedDataPolicy) *string { return v.StorageClass }).(pulumi.StringPtrOutput)
+}
+
+type BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupPolicyAutoCreatedAdvancedDataPolicy)(nil)).Elem()
+}
+
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput) ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput() BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput {
+	return o
+}
+
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput) ToBackupPolicyAutoCreatedAdvancedDataPolicyArrayOutputWithContext(ctx context.Context) BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput {
+	return o
+}
+
+func (o BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput) Index(i pulumi.IntInput) BackupPolicyAutoCreatedAdvancedDataPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BackupPolicyAutoCreatedAdvancedDataPolicy {
+		return vs[0].([]BackupPolicyAutoCreatedAdvancedDataPolicy)[vs[1].(int)]
+	}).(BackupPolicyAutoCreatedAdvancedDataPolicyOutput)
+}
+
 type BatchTaskTaskParam struct {
 	// The name of the skill to be installed or uninstalled. For example, `polarClaw`.
 	SkillName string `pulumi:"skillName"`
@@ -342,10 +806,15 @@ func (o BatchTaskTaskParamArrayOutput) Index(i pulumi.IntInput) BatchTaskTaskPar
 
 type ClusterDbClusterIpArray struct {
 	// The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-	// **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+	//
+	// > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
 	DbClusterIpArrayName *string `pulumi:"dbClusterIpArrayName"`
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-	// **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
+	//
+	// > **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
 	ModifyMode *string `pulumi:"modifyMode"`
 	// List of IP addresses allowed to access all databases of a cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps []string `pulumi:"securityIps"`
@@ -364,10 +833,15 @@ type ClusterDbClusterIpArrayInput interface {
 
 type ClusterDbClusterIpArrayArgs struct {
 	// The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-	// **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+	//
+	// > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
 	DbClusterIpArrayName pulumi.StringPtrInput `pulumi:"dbClusterIpArrayName"`
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-	// **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
+	//
+	// > **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
 	ModifyMode pulumi.StringPtrInput `pulumi:"modifyMode"`
 	// List of IP addresses allowed to access all databases of a cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps pulumi.StringArrayInput `pulumi:"securityIps"`
@@ -425,13 +899,18 @@ func (o ClusterDbClusterIpArrayOutput) ToClusterDbClusterIpArrayOutputWithContex
 }
 
 // The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-// **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+//
+// > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
 func (o ClusterDbClusterIpArrayOutput) DbClusterIpArrayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterDbClusterIpArray) *string { return v.DbClusterIpArrayName }).(pulumi.StringPtrOutput)
 }
 
-// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-// **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+// The method for modifying the IP whitelist. Supported values:
+// - `Cover`: Overwrites the original IP whitelist (default).
+// - `Append`: Appends IP addresses.
+// - `Delete`: Deletes IP addresses.
+//
+// > **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
 func (o ClusterDbClusterIpArrayOutput) ModifyMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterDbClusterIpArray) *string { return v.ModifyMode }).(pulumi.StringPtrOutput)
 }
@@ -462,13 +941,13 @@ func (o ClusterDbClusterIpArrayArrayOutput) Index(i pulumi.IntInput) ClusterDbCl
 }
 
 type ClusterDbRevisionVersionList struct {
-	// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+	// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
 	ReleaseNote *string `pulumi:"releaseNote"`
-	// (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+	// (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
 	ReleaseType *string `pulumi:"releaseType"`
-	// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+	// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
 	RevisionVersionCode *string `pulumi:"revisionVersionCode"`
-	// (Available since v1.216.0) The revision version number of the database engine.
+	// (String, Available since v1.216.0) The revision version number of the database engine.
 	RevisionVersionName *string `pulumi:"revisionVersionName"`
 }
 
@@ -484,13 +963,13 @@ type ClusterDbRevisionVersionListInput interface {
 }
 
 type ClusterDbRevisionVersionListArgs struct {
-	// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+	// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
 	ReleaseNote pulumi.StringPtrInput `pulumi:"releaseNote"`
-	// (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+	// (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
 	ReleaseType pulumi.StringPtrInput `pulumi:"releaseType"`
-	// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+	// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
 	RevisionVersionCode pulumi.StringPtrInput `pulumi:"revisionVersionCode"`
-	// (Available since v1.216.0) The revision version number of the database engine.
+	// (String, Available since v1.216.0) The revision version number of the database engine.
 	RevisionVersionName pulumi.StringPtrInput `pulumi:"revisionVersionName"`
 }
 
@@ -545,22 +1024,22 @@ func (o ClusterDbRevisionVersionListOutput) ToClusterDbRevisionVersionListOutput
 	return o
 }
 
-// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
 func (o ClusterDbRevisionVersionListOutput) ReleaseNote() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterDbRevisionVersionList) *string { return v.ReleaseNote }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+// (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
 func (o ClusterDbRevisionVersionListOutput) ReleaseType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterDbRevisionVersionList) *string { return v.ReleaseType }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
 func (o ClusterDbRevisionVersionListOutput) RevisionVersionCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterDbRevisionVersionList) *string { return v.RevisionVersionCode }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.216.0) The revision version number of the database engine.
+// (String, Available since v1.216.0) The revision version number of the database engine.
 func (o ClusterDbRevisionVersionListOutput) RevisionVersionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterDbRevisionVersionList) *string { return v.RevisionVersionName }).(pulumi.StringPtrOutput)
 }
@@ -689,6 +1168,143 @@ func (o ClusterParameterArrayOutput) Index(i pulumi.IntInput) ClusterParameterOu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterParameter {
 		return vs[0].([]ClusterParameter)[vs[1].(int)]
 	}).(ClusterParameterOutput)
+}
+
+type CrossCloudTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+}
+
+// CrossCloudTimeoutsInput is an input type that accepts CrossCloudTimeoutsArgs and CrossCloudTimeoutsOutput values.
+// You can construct a concrete instance of `CrossCloudTimeoutsInput` via:
+//
+//	CrossCloudTimeoutsArgs{...}
+type CrossCloudTimeoutsInput interface {
+	pulumi.Input
+
+	ToCrossCloudTimeoutsOutput() CrossCloudTimeoutsOutput
+	ToCrossCloudTimeoutsOutputWithContext(context.Context) CrossCloudTimeoutsOutput
+}
+
+type CrossCloudTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (CrossCloudTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CrossCloudTimeouts)(nil)).Elem()
+}
+
+func (i CrossCloudTimeoutsArgs) ToCrossCloudTimeoutsOutput() CrossCloudTimeoutsOutput {
+	return i.ToCrossCloudTimeoutsOutputWithContext(context.Background())
+}
+
+func (i CrossCloudTimeoutsArgs) ToCrossCloudTimeoutsOutputWithContext(ctx context.Context) CrossCloudTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CrossCloudTimeoutsOutput)
+}
+
+func (i CrossCloudTimeoutsArgs) ToCrossCloudTimeoutsPtrOutput() CrossCloudTimeoutsPtrOutput {
+	return i.ToCrossCloudTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i CrossCloudTimeoutsArgs) ToCrossCloudTimeoutsPtrOutputWithContext(ctx context.Context) CrossCloudTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CrossCloudTimeoutsOutput).ToCrossCloudTimeoutsPtrOutputWithContext(ctx)
+}
+
+// CrossCloudTimeoutsPtrInput is an input type that accepts CrossCloudTimeoutsArgs, CrossCloudTimeoutsPtr and CrossCloudTimeoutsPtrOutput values.
+// You can construct a concrete instance of `CrossCloudTimeoutsPtrInput` via:
+//
+//	        CrossCloudTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CrossCloudTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToCrossCloudTimeoutsPtrOutput() CrossCloudTimeoutsPtrOutput
+	ToCrossCloudTimeoutsPtrOutputWithContext(context.Context) CrossCloudTimeoutsPtrOutput
+}
+
+type crossCloudTimeoutsPtrType CrossCloudTimeoutsArgs
+
+func CrossCloudTimeoutsPtr(v *CrossCloudTimeoutsArgs) CrossCloudTimeoutsPtrInput {
+	return (*crossCloudTimeoutsPtrType)(v)
+}
+
+func (*crossCloudTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CrossCloudTimeouts)(nil)).Elem()
+}
+
+func (i *crossCloudTimeoutsPtrType) ToCrossCloudTimeoutsPtrOutput() CrossCloudTimeoutsPtrOutput {
+	return i.ToCrossCloudTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *crossCloudTimeoutsPtrType) ToCrossCloudTimeoutsPtrOutputWithContext(ctx context.Context) CrossCloudTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CrossCloudTimeoutsPtrOutput)
+}
+
+type CrossCloudTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (CrossCloudTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CrossCloudTimeouts)(nil)).Elem()
+}
+
+func (o CrossCloudTimeoutsOutput) ToCrossCloudTimeoutsOutput() CrossCloudTimeoutsOutput {
+	return o
+}
+
+func (o CrossCloudTimeoutsOutput) ToCrossCloudTimeoutsOutputWithContext(ctx context.Context) CrossCloudTimeoutsOutput {
+	return o
+}
+
+func (o CrossCloudTimeoutsOutput) ToCrossCloudTimeoutsPtrOutput() CrossCloudTimeoutsPtrOutput {
+	return o.ToCrossCloudTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o CrossCloudTimeoutsOutput) ToCrossCloudTimeoutsPtrOutputWithContext(ctx context.Context) CrossCloudTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CrossCloudTimeouts) *CrossCloudTimeouts {
+		return &v
+	}).(CrossCloudTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CrossCloudTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CrossCloudTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type CrossCloudTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (CrossCloudTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CrossCloudTimeouts)(nil)).Elem()
+}
+
+func (o CrossCloudTimeoutsPtrOutput) ToCrossCloudTimeoutsPtrOutput() CrossCloudTimeoutsPtrOutput {
+	return o
+}
+
+func (o CrossCloudTimeoutsPtrOutput) ToCrossCloudTimeoutsPtrOutputWithContext(ctx context.Context) CrossCloudTimeoutsPtrOutput {
+	return o
+}
+
+func (o CrossCloudTimeoutsPtrOutput) Elem() CrossCloudTimeoutsOutput {
+	return o.ApplyT(func(v *CrossCloudTimeouts) CrossCloudTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret CrossCloudTimeouts
+		return ret
+	}).(CrossCloudTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CrossCloudTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CrossCloudTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
 }
 
 type DynamoTableAttribute struct {
@@ -1229,17 +1845,17 @@ func (o DynamoTableTtlPtrOutput) Enabled() pulumi.BoolPtrOutput {
 }
 
 type GatewayEndpoint struct {
-	// The endpoint address.
+	// (String) The endpoint address.
 	Address *string `pulumi:"address"`
-	// The endpoint ID.
+	// (String) The endpoint ID.
 	EndpointId *string `pulumi:"endpointId"`
-	// The gateway ID.
+	// (String) The gateway ID.
 	GatewayId *string `pulumi:"gatewayId"`
-	// The network type. Valid values: `Private`, `Public`.
+	// (String) The network type. Valid values: `Private`, `Public`.
 	NetworkType *string `pulumi:"networkType"`
-	// The endpoint port.
+	// (Int) The endpoint port.
 	Port *int `pulumi:"port"`
-	// The tunnel ID.
+	// (String) The tunnel ID.
 	TunnelId *string `pulumi:"tunnelId"`
 	// The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -1257,17 +1873,17 @@ type GatewayEndpointInput interface {
 }
 
 type GatewayEndpointArgs struct {
-	// The endpoint address.
+	// (String) The endpoint address.
 	Address pulumi.StringPtrInput `pulumi:"address"`
-	// The endpoint ID.
+	// (String) The endpoint ID.
 	EndpointId pulumi.StringPtrInput `pulumi:"endpointId"`
-	// The gateway ID.
+	// (String) The gateway ID.
 	GatewayId pulumi.StringPtrInput `pulumi:"gatewayId"`
-	// The network type. Valid values: `Private`, `Public`.
+	// (String) The network type. Valid values: `Private`, `Public`.
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
-	// The endpoint port.
+	// (Int) The endpoint port.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The tunnel ID.
+	// (String) The tunnel ID.
 	TunnelId pulumi.StringPtrInput `pulumi:"tunnelId"`
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
@@ -1324,32 +1940,32 @@ func (o GatewayEndpointOutput) ToGatewayEndpointOutputWithContext(ctx context.Co
 	return o
 }
 
-// The endpoint address.
+// (String) The endpoint address.
 func (o GatewayEndpointOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEndpoint) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
 
-// The endpoint ID.
+// (String) The endpoint ID.
 func (o GatewayEndpointOutput) EndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEndpoint) *string { return v.EndpointId }).(pulumi.StringPtrOutput)
 }
 
-// The gateway ID.
+// (String) The gateway ID.
 func (o GatewayEndpointOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEndpoint) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
 
-// The network type. Valid values: `Private`, `Public`.
+// (String) The network type. Valid values: `Private`, `Public`.
 func (o GatewayEndpointOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEndpoint) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
 
-// The endpoint port.
+// (Int) The endpoint port.
 func (o GatewayEndpointOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GatewayEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The tunnel ID.
+// (String) The tunnel ID.
 func (o GatewayEndpointOutput) TunnelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEndpoint) *string { return v.TunnelId }).(pulumi.StringPtrOutput)
 }
@@ -1380,9 +1996,9 @@ func (o GatewayEndpointArrayOutput) Index(i pulumi.IntInput) GatewayEndpointOutp
 }
 
 type GatewaySecurityIpArray struct {
-	// The IP addresses in the whitelist group.
+	// (String) The IP addresses in the whitelist group.
 	IpList *string `pulumi:"ipList"`
-	// The whitelist group name.
+	// (String) The whitelist group name.
 	Name *string `pulumi:"name"`
 }
 
@@ -1398,9 +2014,9 @@ type GatewaySecurityIpArrayInput interface {
 }
 
 type GatewaySecurityIpArrayArgs struct {
-	// The IP addresses in the whitelist group.
+	// (String) The IP addresses in the whitelist group.
 	IpList pulumi.StringPtrInput `pulumi:"ipList"`
-	// The whitelist group name.
+	// (String) The whitelist group name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -1455,12 +2071,12 @@ func (o GatewaySecurityIpArrayOutput) ToGatewaySecurityIpArrayOutputWithContext(
 	return o
 }
 
-// The IP addresses in the whitelist group.
+// (String) The IP addresses in the whitelist group.
 func (o GatewaySecurityIpArrayOutput) IpList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySecurityIpArray) *string { return v.IpList }).(pulumi.StringPtrOutput)
 }
 
-// The whitelist group name.
+// (String) The whitelist group name.
 func (o GatewaySecurityIpArrayOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySecurityIpArray) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -1483,6 +2099,356 @@ func (o GatewaySecurityIpArrayArrayOutput) Index(i pulumi.IntInput) GatewaySecur
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GatewaySecurityIpArray {
 		return vs[0].([]GatewaySecurityIpArray)[vs[1].(int)]
 	}).(GatewaySecurityIpArrayOutput)
+}
+
+type KnowledgeBaseTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// KnowledgeBaseTimeoutsInput is an input type that accepts KnowledgeBaseTimeoutsArgs and KnowledgeBaseTimeoutsOutput values.
+// You can construct a concrete instance of `KnowledgeBaseTimeoutsInput` via:
+//
+//	KnowledgeBaseTimeoutsArgs{...}
+type KnowledgeBaseTimeoutsInput interface {
+	pulumi.Input
+
+	ToKnowledgeBaseTimeoutsOutput() KnowledgeBaseTimeoutsOutput
+	ToKnowledgeBaseTimeoutsOutputWithContext(context.Context) KnowledgeBaseTimeoutsOutput
+}
+
+type KnowledgeBaseTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (KnowledgeBaseTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KnowledgeBaseTimeouts)(nil)).Elem()
+}
+
+func (i KnowledgeBaseTimeoutsArgs) ToKnowledgeBaseTimeoutsOutput() KnowledgeBaseTimeoutsOutput {
+	return i.ToKnowledgeBaseTimeoutsOutputWithContext(context.Background())
+}
+
+func (i KnowledgeBaseTimeoutsArgs) ToKnowledgeBaseTimeoutsOutputWithContext(ctx context.Context) KnowledgeBaseTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KnowledgeBaseTimeoutsOutput)
+}
+
+func (i KnowledgeBaseTimeoutsArgs) ToKnowledgeBaseTimeoutsPtrOutput() KnowledgeBaseTimeoutsPtrOutput {
+	return i.ToKnowledgeBaseTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i KnowledgeBaseTimeoutsArgs) ToKnowledgeBaseTimeoutsPtrOutputWithContext(ctx context.Context) KnowledgeBaseTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KnowledgeBaseTimeoutsOutput).ToKnowledgeBaseTimeoutsPtrOutputWithContext(ctx)
+}
+
+// KnowledgeBaseTimeoutsPtrInput is an input type that accepts KnowledgeBaseTimeoutsArgs, KnowledgeBaseTimeoutsPtr and KnowledgeBaseTimeoutsPtrOutput values.
+// You can construct a concrete instance of `KnowledgeBaseTimeoutsPtrInput` via:
+//
+//	        KnowledgeBaseTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type KnowledgeBaseTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToKnowledgeBaseTimeoutsPtrOutput() KnowledgeBaseTimeoutsPtrOutput
+	ToKnowledgeBaseTimeoutsPtrOutputWithContext(context.Context) KnowledgeBaseTimeoutsPtrOutput
+}
+
+type knowledgeBaseTimeoutsPtrType KnowledgeBaseTimeoutsArgs
+
+func KnowledgeBaseTimeoutsPtr(v *KnowledgeBaseTimeoutsArgs) KnowledgeBaseTimeoutsPtrInput {
+	return (*knowledgeBaseTimeoutsPtrType)(v)
+}
+
+func (*knowledgeBaseTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KnowledgeBaseTimeouts)(nil)).Elem()
+}
+
+func (i *knowledgeBaseTimeoutsPtrType) ToKnowledgeBaseTimeoutsPtrOutput() KnowledgeBaseTimeoutsPtrOutput {
+	return i.ToKnowledgeBaseTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *knowledgeBaseTimeoutsPtrType) ToKnowledgeBaseTimeoutsPtrOutputWithContext(ctx context.Context) KnowledgeBaseTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KnowledgeBaseTimeoutsPtrOutput)
+}
+
+type KnowledgeBaseTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (KnowledgeBaseTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KnowledgeBaseTimeouts)(nil)).Elem()
+}
+
+func (o KnowledgeBaseTimeoutsOutput) ToKnowledgeBaseTimeoutsOutput() KnowledgeBaseTimeoutsOutput {
+	return o
+}
+
+func (o KnowledgeBaseTimeoutsOutput) ToKnowledgeBaseTimeoutsOutputWithContext(ctx context.Context) KnowledgeBaseTimeoutsOutput {
+	return o
+}
+
+func (o KnowledgeBaseTimeoutsOutput) ToKnowledgeBaseTimeoutsPtrOutput() KnowledgeBaseTimeoutsPtrOutput {
+	return o.ToKnowledgeBaseTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o KnowledgeBaseTimeoutsOutput) ToKnowledgeBaseTimeoutsPtrOutputWithContext(ctx context.Context) KnowledgeBaseTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KnowledgeBaseTimeouts) *KnowledgeBaseTimeouts {
+		return &v
+	}).(KnowledgeBaseTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o KnowledgeBaseTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KnowledgeBaseTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o KnowledgeBaseTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KnowledgeBaseTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o KnowledgeBaseTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KnowledgeBaseTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type KnowledgeBaseTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (KnowledgeBaseTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KnowledgeBaseTimeouts)(nil)).Elem()
+}
+
+func (o KnowledgeBaseTimeoutsPtrOutput) ToKnowledgeBaseTimeoutsPtrOutput() KnowledgeBaseTimeoutsPtrOutput {
+	return o
+}
+
+func (o KnowledgeBaseTimeoutsPtrOutput) ToKnowledgeBaseTimeoutsPtrOutputWithContext(ctx context.Context) KnowledgeBaseTimeoutsPtrOutput {
+	return o
+}
+
+func (o KnowledgeBaseTimeoutsPtrOutput) Elem() KnowledgeBaseTimeoutsOutput {
+	return o.ApplyT(func(v *KnowledgeBaseTimeouts) KnowledgeBaseTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret KnowledgeBaseTimeouts
+		return ret
+	}).(KnowledgeBaseTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o KnowledgeBaseTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KnowledgeBaseTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o KnowledgeBaseTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KnowledgeBaseTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o KnowledgeBaseTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KnowledgeBaseTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type NetworkChannelTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+}
+
+// NetworkChannelTimeoutsInput is an input type that accepts NetworkChannelTimeoutsArgs and NetworkChannelTimeoutsOutput values.
+// You can construct a concrete instance of `NetworkChannelTimeoutsInput` via:
+//
+//	NetworkChannelTimeoutsArgs{...}
+type NetworkChannelTimeoutsInput interface {
+	pulumi.Input
+
+	ToNetworkChannelTimeoutsOutput() NetworkChannelTimeoutsOutput
+	ToNetworkChannelTimeoutsOutputWithContext(context.Context) NetworkChannelTimeoutsOutput
+}
+
+type NetworkChannelTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (NetworkChannelTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkChannelTimeouts)(nil)).Elem()
+}
+
+func (i NetworkChannelTimeoutsArgs) ToNetworkChannelTimeoutsOutput() NetworkChannelTimeoutsOutput {
+	return i.ToNetworkChannelTimeoutsOutputWithContext(context.Background())
+}
+
+func (i NetworkChannelTimeoutsArgs) ToNetworkChannelTimeoutsOutputWithContext(ctx context.Context) NetworkChannelTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkChannelTimeoutsOutput)
+}
+
+func (i NetworkChannelTimeoutsArgs) ToNetworkChannelTimeoutsPtrOutput() NetworkChannelTimeoutsPtrOutput {
+	return i.ToNetworkChannelTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i NetworkChannelTimeoutsArgs) ToNetworkChannelTimeoutsPtrOutputWithContext(ctx context.Context) NetworkChannelTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkChannelTimeoutsOutput).ToNetworkChannelTimeoutsPtrOutputWithContext(ctx)
+}
+
+// NetworkChannelTimeoutsPtrInput is an input type that accepts NetworkChannelTimeoutsArgs, NetworkChannelTimeoutsPtr and NetworkChannelTimeoutsPtrOutput values.
+// You can construct a concrete instance of `NetworkChannelTimeoutsPtrInput` via:
+//
+//	        NetworkChannelTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NetworkChannelTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToNetworkChannelTimeoutsPtrOutput() NetworkChannelTimeoutsPtrOutput
+	ToNetworkChannelTimeoutsPtrOutputWithContext(context.Context) NetworkChannelTimeoutsPtrOutput
+}
+
+type networkChannelTimeoutsPtrType NetworkChannelTimeoutsArgs
+
+func NetworkChannelTimeoutsPtr(v *NetworkChannelTimeoutsArgs) NetworkChannelTimeoutsPtrInput {
+	return (*networkChannelTimeoutsPtrType)(v)
+}
+
+func (*networkChannelTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkChannelTimeouts)(nil)).Elem()
+}
+
+func (i *networkChannelTimeoutsPtrType) ToNetworkChannelTimeoutsPtrOutput() NetworkChannelTimeoutsPtrOutput {
+	return i.ToNetworkChannelTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *networkChannelTimeoutsPtrType) ToNetworkChannelTimeoutsPtrOutputWithContext(ctx context.Context) NetworkChannelTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkChannelTimeoutsPtrOutput)
+}
+
+type NetworkChannelTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (NetworkChannelTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkChannelTimeouts)(nil)).Elem()
+}
+
+func (o NetworkChannelTimeoutsOutput) ToNetworkChannelTimeoutsOutput() NetworkChannelTimeoutsOutput {
+	return o
+}
+
+func (o NetworkChannelTimeoutsOutput) ToNetworkChannelTimeoutsOutputWithContext(ctx context.Context) NetworkChannelTimeoutsOutput {
+	return o
+}
+
+func (o NetworkChannelTimeoutsOutput) ToNetworkChannelTimeoutsPtrOutput() NetworkChannelTimeoutsPtrOutput {
+	return o.ToNetworkChannelTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o NetworkChannelTimeoutsOutput) ToNetworkChannelTimeoutsPtrOutputWithContext(ctx context.Context) NetworkChannelTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NetworkChannelTimeouts) *NetworkChannelTimeouts {
+		return &v
+	}).(NetworkChannelTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o NetworkChannelTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworkChannelTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o NetworkChannelTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworkChannelTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o NetworkChannelTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworkChannelTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type NetworkChannelTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (NetworkChannelTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkChannelTimeouts)(nil)).Elem()
+}
+
+func (o NetworkChannelTimeoutsPtrOutput) ToNetworkChannelTimeoutsPtrOutput() NetworkChannelTimeoutsPtrOutput {
+	return o
+}
+
+func (o NetworkChannelTimeoutsPtrOutput) ToNetworkChannelTimeoutsPtrOutputWithContext(ctx context.Context) NetworkChannelTimeoutsPtrOutput {
+	return o
+}
+
+func (o NetworkChannelTimeoutsPtrOutput) Elem() NetworkChannelTimeoutsOutput {
+	return o.ApplyT(func(v *NetworkChannelTimeouts) NetworkChannelTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret NetworkChannelTimeouts
+		return ret
+	}).(NetworkChannelTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o NetworkChannelTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkChannelTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o NetworkChannelTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkChannelTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o NetworkChannelTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkChannelTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
 }
 
 type ParameterGroupParameter struct {
@@ -1591,16 +2557,342 @@ func (o ParameterGroupParameterArrayOutput) Index(i pulumi.IntInput) ParameterGr
 	}).(ParameterGroupParameterOutput)
 }
 
+type PolarFsEndpointAddressItem struct {
+	// (String, Available since v2.1.0) The connection string.
+	ConnectionString *string `pulumi:"connectionString"`
+	// (String, Available since v2.1.0) The IP address.
+	IpAddress *string `pulumi:"ipAddress"`
+	// (String, Available since v2.1.0) The network type.
+	NetType *string `pulumi:"netType"`
+	// (String, Available since v2.1.0) The port.
+	Port *string `pulumi:"port"`
+	// (String, Available since v2.1.0) The PrivateZone connection string.
+	PrivateZoneConnectionString *string `pulumi:"privateZoneConnectionString"`
+	// The VPC ID.
+	VpcId *string `pulumi:"vpcId"`
+	// The vSwitch ID.
+	VswitchId *string `pulumi:"vswitchId"`
+}
+
+// PolarFsEndpointAddressItemInput is an input type that accepts PolarFsEndpointAddressItemArgs and PolarFsEndpointAddressItemOutput values.
+// You can construct a concrete instance of `PolarFsEndpointAddressItemInput` via:
+//
+//	PolarFsEndpointAddressItemArgs{...}
+type PolarFsEndpointAddressItemInput interface {
+	pulumi.Input
+
+	ToPolarFsEndpointAddressItemOutput() PolarFsEndpointAddressItemOutput
+	ToPolarFsEndpointAddressItemOutputWithContext(context.Context) PolarFsEndpointAddressItemOutput
+}
+
+type PolarFsEndpointAddressItemArgs struct {
+	// (String, Available since v2.1.0) The connection string.
+	ConnectionString pulumi.StringPtrInput `pulumi:"connectionString"`
+	// (String, Available since v2.1.0) The IP address.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// (String, Available since v2.1.0) The network type.
+	NetType pulumi.StringPtrInput `pulumi:"netType"`
+	// (String, Available since v2.1.0) The port.
+	Port pulumi.StringPtrInput `pulumi:"port"`
+	// (String, Available since v2.1.0) The PrivateZone connection string.
+	PrivateZoneConnectionString pulumi.StringPtrInput `pulumi:"privateZoneConnectionString"`
+	// The VPC ID.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
+	// The vSwitch ID.
+	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
+}
+
+func (PolarFsEndpointAddressItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolarFsEndpointAddressItem)(nil)).Elem()
+}
+
+func (i PolarFsEndpointAddressItemArgs) ToPolarFsEndpointAddressItemOutput() PolarFsEndpointAddressItemOutput {
+	return i.ToPolarFsEndpointAddressItemOutputWithContext(context.Background())
+}
+
+func (i PolarFsEndpointAddressItemArgs) ToPolarFsEndpointAddressItemOutputWithContext(ctx context.Context) PolarFsEndpointAddressItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolarFsEndpointAddressItemOutput)
+}
+
+// PolarFsEndpointAddressItemArrayInput is an input type that accepts PolarFsEndpointAddressItemArray and PolarFsEndpointAddressItemArrayOutput values.
+// You can construct a concrete instance of `PolarFsEndpointAddressItemArrayInput` via:
+//
+//	PolarFsEndpointAddressItemArray{ PolarFsEndpointAddressItemArgs{...} }
+type PolarFsEndpointAddressItemArrayInput interface {
+	pulumi.Input
+
+	ToPolarFsEndpointAddressItemArrayOutput() PolarFsEndpointAddressItemArrayOutput
+	ToPolarFsEndpointAddressItemArrayOutputWithContext(context.Context) PolarFsEndpointAddressItemArrayOutput
+}
+
+type PolarFsEndpointAddressItemArray []PolarFsEndpointAddressItemInput
+
+func (PolarFsEndpointAddressItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolarFsEndpointAddressItem)(nil)).Elem()
+}
+
+func (i PolarFsEndpointAddressItemArray) ToPolarFsEndpointAddressItemArrayOutput() PolarFsEndpointAddressItemArrayOutput {
+	return i.ToPolarFsEndpointAddressItemArrayOutputWithContext(context.Background())
+}
+
+func (i PolarFsEndpointAddressItemArray) ToPolarFsEndpointAddressItemArrayOutputWithContext(ctx context.Context) PolarFsEndpointAddressItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolarFsEndpointAddressItemArrayOutput)
+}
+
+type PolarFsEndpointAddressItemOutput struct{ *pulumi.OutputState }
+
+func (PolarFsEndpointAddressItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolarFsEndpointAddressItem)(nil)).Elem()
+}
+
+func (o PolarFsEndpointAddressItemOutput) ToPolarFsEndpointAddressItemOutput() PolarFsEndpointAddressItemOutput {
+	return o
+}
+
+func (o PolarFsEndpointAddressItemOutput) ToPolarFsEndpointAddressItemOutputWithContext(ctx context.Context) PolarFsEndpointAddressItemOutput {
+	return o
+}
+
+// (String, Available since v2.1.0) The connection string.
+func (o PolarFsEndpointAddressItemOutput) ConnectionString() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.ConnectionString }).(pulumi.StringPtrOutput)
+}
+
+// (String, Available since v2.1.0) The IP address.
+func (o PolarFsEndpointAddressItemOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// (String, Available since v2.1.0) The network type.
+func (o PolarFsEndpointAddressItemOutput) NetType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.NetType }).(pulumi.StringPtrOutput)
+}
+
+// (String, Available since v2.1.0) The port.
+func (o PolarFsEndpointAddressItemOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.Port }).(pulumi.StringPtrOutput)
+}
+
+// (String, Available since v2.1.0) The PrivateZone connection string.
+func (o PolarFsEndpointAddressItemOutput) PrivateZoneConnectionString() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.PrivateZoneConnectionString }).(pulumi.StringPtrOutput)
+}
+
+// The VPC ID.
+func (o PolarFsEndpointAddressItemOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.VpcId }).(pulumi.StringPtrOutput)
+}
+
+// The vSwitch ID.
+func (o PolarFsEndpointAddressItemOutput) VswitchId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolarFsEndpointAddressItem) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
+}
+
+type PolarFsEndpointAddressItemArrayOutput struct{ *pulumi.OutputState }
+
+func (PolarFsEndpointAddressItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolarFsEndpointAddressItem)(nil)).Elem()
+}
+
+func (o PolarFsEndpointAddressItemArrayOutput) ToPolarFsEndpointAddressItemArrayOutput() PolarFsEndpointAddressItemArrayOutput {
+	return o
+}
+
+func (o PolarFsEndpointAddressItemArrayOutput) ToPolarFsEndpointAddressItemArrayOutputWithContext(ctx context.Context) PolarFsEndpointAddressItemArrayOutput {
+	return o
+}
+
+func (o PolarFsEndpointAddressItemArrayOutput) Index(i pulumi.IntInput) PolarFsEndpointAddressItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PolarFsEndpointAddressItem {
+		return vs[0].([]PolarFsEndpointAddressItem)[vs[1].(int)]
+	}).(PolarFsEndpointAddressItemOutput)
+}
+
+type SearchTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// SearchTimeoutsInput is an input type that accepts SearchTimeoutsArgs and SearchTimeoutsOutput values.
+// You can construct a concrete instance of `SearchTimeoutsInput` via:
+//
+//	SearchTimeoutsArgs{...}
+type SearchTimeoutsInput interface {
+	pulumi.Input
+
+	ToSearchTimeoutsOutput() SearchTimeoutsOutput
+	ToSearchTimeoutsOutputWithContext(context.Context) SearchTimeoutsOutput
+}
+
+type SearchTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (SearchTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SearchTimeouts)(nil)).Elem()
+}
+
+func (i SearchTimeoutsArgs) ToSearchTimeoutsOutput() SearchTimeoutsOutput {
+	return i.ToSearchTimeoutsOutputWithContext(context.Background())
+}
+
+func (i SearchTimeoutsArgs) ToSearchTimeoutsOutputWithContext(ctx context.Context) SearchTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchTimeoutsOutput)
+}
+
+func (i SearchTimeoutsArgs) ToSearchTimeoutsPtrOutput() SearchTimeoutsPtrOutput {
+	return i.ToSearchTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i SearchTimeoutsArgs) ToSearchTimeoutsPtrOutputWithContext(ctx context.Context) SearchTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchTimeoutsOutput).ToSearchTimeoutsPtrOutputWithContext(ctx)
+}
+
+// SearchTimeoutsPtrInput is an input type that accepts SearchTimeoutsArgs, SearchTimeoutsPtr and SearchTimeoutsPtrOutput values.
+// You can construct a concrete instance of `SearchTimeoutsPtrInput` via:
+//
+//	        SearchTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SearchTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToSearchTimeoutsPtrOutput() SearchTimeoutsPtrOutput
+	ToSearchTimeoutsPtrOutputWithContext(context.Context) SearchTimeoutsPtrOutput
+}
+
+type searchTimeoutsPtrType SearchTimeoutsArgs
+
+func SearchTimeoutsPtr(v *SearchTimeoutsArgs) SearchTimeoutsPtrInput {
+	return (*searchTimeoutsPtrType)(v)
+}
+
+func (*searchTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SearchTimeouts)(nil)).Elem()
+}
+
+func (i *searchTimeoutsPtrType) ToSearchTimeoutsPtrOutput() SearchTimeoutsPtrOutput {
+	return i.ToSearchTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *searchTimeoutsPtrType) ToSearchTimeoutsPtrOutputWithContext(ctx context.Context) SearchTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchTimeoutsPtrOutput)
+}
+
+type SearchTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (SearchTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SearchTimeouts)(nil)).Elem()
+}
+
+func (o SearchTimeoutsOutput) ToSearchTimeoutsOutput() SearchTimeoutsOutput {
+	return o
+}
+
+func (o SearchTimeoutsOutput) ToSearchTimeoutsOutputWithContext(ctx context.Context) SearchTimeoutsOutput {
+	return o
+}
+
+func (o SearchTimeoutsOutput) ToSearchTimeoutsPtrOutput() SearchTimeoutsPtrOutput {
+	return o.ToSearchTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o SearchTimeoutsOutput) ToSearchTimeoutsPtrOutputWithContext(ctx context.Context) SearchTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SearchTimeouts) *SearchTimeouts {
+		return &v
+	}).(SearchTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SearchTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o SearchTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SearchTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type SearchTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (SearchTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SearchTimeouts)(nil)).Elem()
+}
+
+func (o SearchTimeoutsPtrOutput) ToSearchTimeoutsPtrOutput() SearchTimeoutsPtrOutput {
+	return o
+}
+
+func (o SearchTimeoutsPtrOutput) ToSearchTimeoutsPtrOutputWithContext(ctx context.Context) SearchTimeoutsPtrOutput {
+	return o
+}
+
+func (o SearchTimeoutsPtrOutput) Elem() SearchTimeoutsOutput {
+	return o.ApplyT(func(v *SearchTimeouts) SearchTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret SearchTimeouts
+		return ret
+	}).(SearchTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SearchTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o SearchTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SearchTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetAccountsAccount struct {
-	// Account description.
+	// (String) Account description.
 	AccountDescription string `pulumi:"accountDescription"`
-	// Account lock state, Valid values are `Lock`, `UnLock`.
+	// (String) Account lock state, Valid values are `Lock`, `UnLock`.
 	AccountLockState string `pulumi:"accountLockState"`
-	// Account name.
+	// (String) Account name.
 	AccountName string `pulumi:"accountName"`
-	// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+	// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
 	AccountStatus string `pulumi:"accountStatus"`
-	// Account type, Valid values are `Normal`, `Super`.
+	// (String) Account type, Valid values are `Normal`, `Super`.
 	AccountType string `pulumi:"accountType"`
 	// A list of database privilege. Each element contains the following attributes.
 	DatabasePrivileges []GetAccountsAccountDatabasePrivilege `pulumi:"databasePrivileges"`
@@ -1618,15 +2910,15 @@ type GetAccountsAccountInput interface {
 }
 
 type GetAccountsAccountArgs struct {
-	// Account description.
+	// (String) Account description.
 	AccountDescription pulumi.StringInput `pulumi:"accountDescription"`
-	// Account lock state, Valid values are `Lock`, `UnLock`.
+	// (String) Account lock state, Valid values are `Lock`, `UnLock`.
 	AccountLockState pulumi.StringInput `pulumi:"accountLockState"`
-	// Account name.
+	// (String) Account name.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+	// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
 	AccountStatus pulumi.StringInput `pulumi:"accountStatus"`
-	// Account type, Valid values are `Normal`, `Super`.
+	// (String) Account type, Valid values are `Normal`, `Super`.
 	AccountType pulumi.StringInput `pulumi:"accountType"`
 	// A list of database privilege. Each element contains the following attributes.
 	DatabasePrivileges GetAccountsAccountDatabasePrivilegeArrayInput `pulumi:"databasePrivileges"`
@@ -1683,27 +2975,27 @@ func (o GetAccountsAccountOutput) ToGetAccountsAccountOutputWithContext(ctx cont
 	return o
 }
 
-// Account description.
+// (String) Account description.
 func (o GetAccountsAccountOutput) AccountDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountDescription }).(pulumi.StringOutput)
 }
 
-// Account lock state, Valid values are `Lock`, `UnLock`.
+// (String) Account lock state, Valid values are `Lock`, `UnLock`.
 func (o GetAccountsAccountOutput) AccountLockState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountLockState }).(pulumi.StringOutput)
 }
 
-// Account name.
+// (String) Account name.
 func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
 func (o GetAccountsAccountOutput) AccountStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountStatus }).(pulumi.StringOutput)
 }
 
-// Account type, Valid values are `Normal`, `Super`.
+// (String) Account type, Valid values are `Normal`, `Super`.
 func (o GetAccountsAccountOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountType }).(pulumi.StringOutput)
 }
@@ -1734,9 +3026,9 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetAccountsAccountDatabasePrivilege struct {
-	// Account privilege of database
+	// (String) Account privilege of database
 	AccountPrivilege string `pulumi:"accountPrivilege"`
-	// The account owned database name
+	// (String) The account owned database name
 	DbName string `pulumi:"dbName"`
 }
 
@@ -1752,9 +3044,9 @@ type GetAccountsAccountDatabasePrivilegeInput interface {
 }
 
 type GetAccountsAccountDatabasePrivilegeArgs struct {
-	// Account privilege of database
+	// (String) Account privilege of database
 	AccountPrivilege pulumi.StringInput `pulumi:"accountPrivilege"`
-	// The account owned database name
+	// (String) The account owned database name
 	DbName pulumi.StringInput `pulumi:"dbName"`
 }
 
@@ -1809,12 +3101,12 @@ func (o GetAccountsAccountDatabasePrivilegeOutput) ToGetAccountsAccountDatabaseP
 	return o
 }
 
-// Account privilege of database
+// (String) Account privilege of database
 func (o GetAccountsAccountDatabasePrivilegeOutput) AccountPrivilege() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccountDatabasePrivilege) string { return v.AccountPrivilege }).(pulumi.StringOutput)
 }
 
-// The account owned database name
+// (String) The account owned database name
 func (o GetAccountsAccountDatabasePrivilegeOutput) DbName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccountDatabasePrivilege) string { return v.DbName }).(pulumi.StringOutput)
 }
@@ -1840,49 +3132,52 @@ func (o GetAccountsAccountDatabasePrivilegeArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetClustersCluster struct {
-	// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+	// (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
 	ChargeType string `pulumi:"chargeType"`
-	// PolarDB cluster connection string.
+	// (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
 	ConnectionString string `pulumi:"connectionString"`
-	// The createTime of the db_nodes.
+	// (String) The `createTime` of the `dbNodes`.
 	CreateTime string `pulumi:"createTime"`
-	// The dbNodeClass of the db_nodes.
+	// (String) The `dbNodeClass` of the `dbNodes`.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// The DBNodeNumber of the PolarDB cluster.
+	// (Int) The DBNodeNumber of the PolarDB cluster.
 	DbNodeNumber int `pulumi:"dbNodeNumber"`
 	// The DBNodes of the PolarDB cluster.
 	DbNodes []GetClustersClusterDbNode `pulumi:"dbNodes"`
-	// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+	// Database type. If no value is specified, all types are returned. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType string `pulumi:"dbType"`
-	// The DBVersion of the PolarDB cluster.
+	// (String) The DBVersion of the PolarDB cluster.
 	DbVersion string `pulumi:"dbVersion"`
-	// The DeleteLock of the PolarDB cluster.
+	// (Int) The DeleteLock of the PolarDB cluster.
 	DeleteLock int `pulumi:"deleteLock"`
-	// The description of the PolarDB cluster.
+	// (String) The description of the PolarDB cluster.
 	Description string `pulumi:"description"`
-	// The database engine of the cluster, example: POLARDB.
+	// (String) The database engine of the cluster, example: POLARDB.
 	Engine string `pulumi:"engine"`
-	// Expiration time. Pay-As-You-Go clusters never expire.
+	// (String) Expiration time. Pay-As-You-Go clusters never expire.
 	ExpireTime string `pulumi:"expireTime"`
-	// The expired of the PolarDB cluster.
+	// (String) The expired of the PolarDB cluster.
 	Expired string `pulumi:"expired"`
-	// The ID of the PolarDB cluster.
+	// (String) The ID of the PolarDB cluster.
 	Id string `pulumi:"id"`
-	// The LockMode of the PolarDB cluster.
+	// (String) The LockMode of the PolarDB cluster.
 	LockMode string `pulumi:"lockMode"`
-	// The DBClusterNetworkType of the PolarDB cluster.
+	// (String) The DBClusterNetworkType of the PolarDB cluster.
 	NetworkType string `pulumi:"networkType"`
-	// PolarDB cluster connection port.
+	// (String) The port of the private connection string returned in `connectionString`.
 	Port string `pulumi:"port"`
-	// The regionId of the db_nodes.
+	// (String) The `regionId` of the `dbNodes`.
 	RegionId string `pulumi:"regionId"`
 	// status of the cluster.
 	Status string `pulumi:"status"`
-	// The StorageUsed of the PolarDB cluster.
+	// (Int) The StorageUsed of the PolarDB cluster.
 	StorageUsed int `pulumi:"storageUsed"`
-	// ID of the VPC the cluster belongs to.
+	// (String) ID of the VPC the cluster belongs to.
 	VpcId string `pulumi:"vpcId"`
-	// The zoneId of the db_nodes.
+	// (String) The `zoneId` of the `dbNodes`.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1898,49 +3193,52 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+	// (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// PolarDB cluster connection string.
+	// (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The createTime of the db_nodes.
+	// (String) The `createTime` of the `dbNodes`.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The dbNodeClass of the db_nodes.
+	// (String) The `dbNodeClass` of the `dbNodes`.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
-	// The DBNodeNumber of the PolarDB cluster.
+	// (Int) The DBNodeNumber of the PolarDB cluster.
 	DbNodeNumber pulumi.IntInput `pulumi:"dbNodeNumber"`
 	// The DBNodes of the PolarDB cluster.
 	DbNodes GetClustersClusterDbNodeArrayInput `pulumi:"dbNodes"`
-	// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+	// Database type. If no value is specified, all types are returned. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType pulumi.StringInput `pulumi:"dbType"`
-	// The DBVersion of the PolarDB cluster.
+	// (String) The DBVersion of the PolarDB cluster.
 	DbVersion pulumi.StringInput `pulumi:"dbVersion"`
-	// The DeleteLock of the PolarDB cluster.
+	// (Int) The DeleteLock of the PolarDB cluster.
 	DeleteLock pulumi.IntInput `pulumi:"deleteLock"`
-	// The description of the PolarDB cluster.
+	// (String) The description of the PolarDB cluster.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The database engine of the cluster, example: POLARDB.
+	// (String) The database engine of the cluster, example: POLARDB.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// Expiration time. Pay-As-You-Go clusters never expire.
+	// (String) Expiration time. Pay-As-You-Go clusters never expire.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The expired of the PolarDB cluster.
+	// (String) The expired of the PolarDB cluster.
 	Expired pulumi.StringInput `pulumi:"expired"`
-	// The ID of the PolarDB cluster.
+	// (String) The ID of the PolarDB cluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The LockMode of the PolarDB cluster.
+	// (String) The LockMode of the PolarDB cluster.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The DBClusterNetworkType of the PolarDB cluster.
+	// (String) The DBClusterNetworkType of the PolarDB cluster.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// PolarDB cluster connection port.
+	// (String) The port of the private connection string returned in `connectionString`.
 	Port pulumi.StringInput `pulumi:"port"`
-	// The regionId of the db_nodes.
+	// (String) The `regionId` of the `dbNodes`.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// status of the cluster.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The StorageUsed of the PolarDB cluster.
+	// (Int) The StorageUsed of the PolarDB cluster.
 	StorageUsed pulumi.IntInput `pulumi:"storageUsed"`
-	// ID of the VPC the cluster belongs to.
+	// (String) ID of the VPC the cluster belongs to.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The zoneId of the db_nodes.
+	// (String) The `zoneId` of the `dbNodes`.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1995,27 +3293,27 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
-// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+// (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
 func (o GetClustersClusterOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// PolarDB cluster connection string.
+// (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
 func (o GetClustersClusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The createTime of the db_nodes.
+// (String) The `createTime` of the `dbNodes`.
 func (o GetClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The dbNodeClass of the db_nodes.
+// (String) The `dbNodeClass` of the `dbNodes`.
 func (o GetClustersClusterOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// The DBNodeNumber of the PolarDB cluster.
+// (Int) The DBNodeNumber of the PolarDB cluster.
 func (o GetClustersClusterOutput) DbNodeNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.DbNodeNumber }).(pulumi.IntOutput)
 }
@@ -2025,62 +3323,65 @@ func (o GetClustersClusterOutput) DbNodes() GetClustersClusterDbNodeArrayOutput 
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterDbNode { return v.DbNodes }).(GetClustersClusterDbNodeArrayOutput)
 }
 
-// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+// Database type. If no value is specified, all types are returned. Supported values:
+// - `MySQL`: PolarDB for MySQL.
+// - `PostgreSQL`: PolarDB for PostgreSQL.
+// - `Oracle`: PolarDB for Oracle.
 func (o GetClustersClusterOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbType }).(pulumi.StringOutput)
 }
 
-// The DBVersion of the PolarDB cluster.
+// (String) The DBVersion of the PolarDB cluster.
 func (o GetClustersClusterOutput) DbVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbVersion }).(pulumi.StringOutput)
 }
 
-// The DeleteLock of the PolarDB cluster.
+// (Int) The DeleteLock of the PolarDB cluster.
 func (o GetClustersClusterOutput) DeleteLock() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.DeleteLock }).(pulumi.IntOutput)
 }
 
-// The description of the PolarDB cluster.
+// (String) The description of the PolarDB cluster.
 func (o GetClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The database engine of the cluster, example: POLARDB.
+// (String) The database engine of the cluster, example: POLARDB.
 func (o GetClustersClusterOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// Expiration time. Pay-As-You-Go clusters never expire.
+// (String) Expiration time. Pay-As-You-Go clusters never expire.
 func (o GetClustersClusterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The expired of the PolarDB cluster.
+// (String) The expired of the PolarDB cluster.
 func (o GetClustersClusterOutput) Expired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Expired }).(pulumi.StringOutput)
 }
 
-// The ID of the PolarDB cluster.
+// (String) The ID of the PolarDB cluster.
 func (o GetClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The LockMode of the PolarDB cluster.
+// (String) The LockMode of the PolarDB cluster.
 func (o GetClustersClusterOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The DBClusterNetworkType of the PolarDB cluster.
+// (String) The DBClusterNetworkType of the PolarDB cluster.
 func (o GetClustersClusterOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// PolarDB cluster connection port.
+// (String) The port of the private connection string returned in `connectionString`.
 func (o GetClustersClusterOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// The regionId of the db_nodes.
+// (String) The `regionId` of the `dbNodes`.
 func (o GetClustersClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -2090,17 +3391,17 @@ func (o GetClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The StorageUsed of the PolarDB cluster.
+// (Int) The StorageUsed of the PolarDB cluster.
 func (o GetClustersClusterOutput) StorageUsed() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.StorageUsed }).(pulumi.IntOutput)
 }
 
-// ID of the VPC the cluster belongs to.
+// (String) ID of the VPC the cluster belongs to.
 func (o GetClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The zoneId of the db_nodes.
+// (String) The `zoneId` of the `dbNodes`.
 func (o GetClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2126,23 +3427,23 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 }
 
 type GetClustersClusterDbNode struct {
-	// The createTime of the db_nodes.
+	// (String) The `createTime` of the `dbNodes`.
 	CreateTime string `pulumi:"createTime"`
-	// The dbNodeClass of the db_nodes.
+	// (String) The `dbNodeClass` of the `dbNodes`.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// The dbNodeId of the db_nodes.
+	// (String) The `dbNodeId` of the `dbNodes`.
 	DbNodeId string `pulumi:"dbNodeId"`
-	// The dbNodeRole of the db_nodes.
+	// (String) The `dbNodeRole` of the `dbNodes`.
 	DbNodeRole string `pulumi:"dbNodeRole"`
-	// The dbNodeStatus of the db_nodes.
+	// (String) The `dbNodeStatus` of the `dbNodes`.
 	DbNodeStatus string `pulumi:"dbNodeStatus"`
-	// The maxConnections of the db_nodes.
+	// (Int) The `maxConnections` of the `dbNodes`.
 	MaxConnections int `pulumi:"maxConnections"`
-	// The maxIops of the db_nodes.
+	// (Int) The `maxIops` of the `dbNodes`.
 	MaxIops int `pulumi:"maxIops"`
-	// The regionId of the db_nodes.
+	// (String) The `regionId` of the `dbNodes`.
 	RegionId string `pulumi:"regionId"`
-	// The zoneId of the db_nodes.
+	// (String) The `zoneId` of the `dbNodes`.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -2158,23 +3459,23 @@ type GetClustersClusterDbNodeInput interface {
 }
 
 type GetClustersClusterDbNodeArgs struct {
-	// The createTime of the db_nodes.
+	// (String) The `createTime` of the `dbNodes`.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The dbNodeClass of the db_nodes.
+	// (String) The `dbNodeClass` of the `dbNodes`.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
-	// The dbNodeId of the db_nodes.
+	// (String) The `dbNodeId` of the `dbNodes`.
 	DbNodeId pulumi.StringInput `pulumi:"dbNodeId"`
-	// The dbNodeRole of the db_nodes.
+	// (String) The `dbNodeRole` of the `dbNodes`.
 	DbNodeRole pulumi.StringInput `pulumi:"dbNodeRole"`
-	// The dbNodeStatus of the db_nodes.
+	// (String) The `dbNodeStatus` of the `dbNodes`.
 	DbNodeStatus pulumi.StringInput `pulumi:"dbNodeStatus"`
-	// The maxConnections of the db_nodes.
+	// (Int) The `maxConnections` of the `dbNodes`.
 	MaxConnections pulumi.IntInput `pulumi:"maxConnections"`
-	// The maxIops of the db_nodes.
+	// (Int) The `maxIops` of the `dbNodes`.
 	MaxIops pulumi.IntInput `pulumi:"maxIops"`
-	// The regionId of the db_nodes.
+	// (String) The `regionId` of the `dbNodes`.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The zoneId of the db_nodes.
+	// (String) The `zoneId` of the `dbNodes`.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -2229,47 +3530,47 @@ func (o GetClustersClusterDbNodeOutput) ToGetClustersClusterDbNodeOutputWithCont
 	return o
 }
 
-// The createTime of the db_nodes.
+// (String) The `createTime` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The dbNodeClass of the db_nodes.
+// (String) The `dbNodeClass` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// The dbNodeId of the db_nodes.
+// (String) The `dbNodeId` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) DbNodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.DbNodeId }).(pulumi.StringOutput)
 }
 
-// The dbNodeRole of the db_nodes.
+// (String) The `dbNodeRole` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) DbNodeRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.DbNodeRole }).(pulumi.StringOutput)
 }
 
-// The dbNodeStatus of the db_nodes.
+// (String) The `dbNodeStatus` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) DbNodeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.DbNodeStatus }).(pulumi.StringOutput)
 }
 
-// The maxConnections of the db_nodes.
+// (Int) The `maxConnections` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// The maxIops of the db_nodes.
+// (Int) The `maxIops` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) MaxIops() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) int { return v.MaxIops }).(pulumi.IntOutput)
 }
 
-// The regionId of the db_nodes.
+// (String) The `regionId` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The zoneId of the db_nodes.
+// (String) The `zoneId` of the `dbNodes`.
 func (o GetClustersClusterDbNodeOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterDbNode) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2294,18 +3595,480 @@ func (o GetClustersClusterDbNodeArrayOutput) Index(i pulumi.IntInput) GetCluster
 	}).(GetClustersClusterDbNodeOutput)
 }
 
+type GetCrossCloudLevelsLevel struct {
+	// The database engine type. Valid values: `MySQL`, `PostgreSQL`, `Oracle`.
+	DbType string `pulumi:"dbType"`
+	// (String) The code of the specification.
+	LevelCode string `pulumi:"levelCode"`
+	// (String) The name of the specification.
+	LevelName string `pulumi:"levelName"`
+}
+
+// GetCrossCloudLevelsLevelInput is an input type that accepts GetCrossCloudLevelsLevelArgs and GetCrossCloudLevelsLevelOutput values.
+// You can construct a concrete instance of `GetCrossCloudLevelsLevelInput` via:
+//
+//	GetCrossCloudLevelsLevelArgs{...}
+type GetCrossCloudLevelsLevelInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudLevelsLevelOutput() GetCrossCloudLevelsLevelOutput
+	ToGetCrossCloudLevelsLevelOutputWithContext(context.Context) GetCrossCloudLevelsLevelOutput
+}
+
+type GetCrossCloudLevelsLevelArgs struct {
+	// The database engine type. Valid values: `MySQL`, `PostgreSQL`, `Oracle`.
+	DbType pulumi.StringInput `pulumi:"dbType"`
+	// (String) The code of the specification.
+	LevelCode pulumi.StringInput `pulumi:"levelCode"`
+	// (String) The name of the specification.
+	LevelName pulumi.StringInput `pulumi:"levelName"`
+}
+
+func (GetCrossCloudLevelsLevelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudLevelsLevel)(nil)).Elem()
+}
+
+func (i GetCrossCloudLevelsLevelArgs) ToGetCrossCloudLevelsLevelOutput() GetCrossCloudLevelsLevelOutput {
+	return i.ToGetCrossCloudLevelsLevelOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudLevelsLevelArgs) ToGetCrossCloudLevelsLevelOutputWithContext(ctx context.Context) GetCrossCloudLevelsLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudLevelsLevelOutput)
+}
+
+// GetCrossCloudLevelsLevelArrayInput is an input type that accepts GetCrossCloudLevelsLevelArray and GetCrossCloudLevelsLevelArrayOutput values.
+// You can construct a concrete instance of `GetCrossCloudLevelsLevelArrayInput` via:
+//
+//	GetCrossCloudLevelsLevelArray{ GetCrossCloudLevelsLevelArgs{...} }
+type GetCrossCloudLevelsLevelArrayInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudLevelsLevelArrayOutput() GetCrossCloudLevelsLevelArrayOutput
+	ToGetCrossCloudLevelsLevelArrayOutputWithContext(context.Context) GetCrossCloudLevelsLevelArrayOutput
+}
+
+type GetCrossCloudLevelsLevelArray []GetCrossCloudLevelsLevelInput
+
+func (GetCrossCloudLevelsLevelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudLevelsLevel)(nil)).Elem()
+}
+
+func (i GetCrossCloudLevelsLevelArray) ToGetCrossCloudLevelsLevelArrayOutput() GetCrossCloudLevelsLevelArrayOutput {
+	return i.ToGetCrossCloudLevelsLevelArrayOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudLevelsLevelArray) ToGetCrossCloudLevelsLevelArrayOutputWithContext(ctx context.Context) GetCrossCloudLevelsLevelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudLevelsLevelArrayOutput)
+}
+
+type GetCrossCloudLevelsLevelOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudLevelsLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudLevelsLevel)(nil)).Elem()
+}
+
+func (o GetCrossCloudLevelsLevelOutput) ToGetCrossCloudLevelsLevelOutput() GetCrossCloudLevelsLevelOutput {
+	return o
+}
+
+func (o GetCrossCloudLevelsLevelOutput) ToGetCrossCloudLevelsLevelOutputWithContext(ctx context.Context) GetCrossCloudLevelsLevelOutput {
+	return o
+}
+
+// The database engine type. Valid values: `MySQL`, `PostgreSQL`, `Oracle`.
+func (o GetCrossCloudLevelsLevelOutput) DbType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudLevelsLevel) string { return v.DbType }).(pulumi.StringOutput)
+}
+
+// (String) The code of the specification.
+func (o GetCrossCloudLevelsLevelOutput) LevelCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudLevelsLevel) string { return v.LevelCode }).(pulumi.StringOutput)
+}
+
+// (String) The name of the specification.
+func (o GetCrossCloudLevelsLevelOutput) LevelName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudLevelsLevel) string { return v.LevelName }).(pulumi.StringOutput)
+}
+
+type GetCrossCloudLevelsLevelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudLevelsLevelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudLevelsLevel)(nil)).Elem()
+}
+
+func (o GetCrossCloudLevelsLevelArrayOutput) ToGetCrossCloudLevelsLevelArrayOutput() GetCrossCloudLevelsLevelArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudLevelsLevelArrayOutput) ToGetCrossCloudLevelsLevelArrayOutputWithContext(ctx context.Context) GetCrossCloudLevelsLevelArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudLevelsLevelArrayOutput) Index(i pulumi.IntInput) GetCrossCloudLevelsLevelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCrossCloudLevelsLevel {
+		return vs[0].([]GetCrossCloudLevelsLevel)[vs[1].(int)]
+	}).(GetCrossCloudLevelsLevelOutput)
+}
+
+type GetCrossCloudRegionMappingsMapping struct {
+	// The Alibaba Cloud region ID used to filter the results. It must not be an empty string.
+	AliyunRegionId string `pulumi:"aliyunRegionId"`
+	// The cloud provider. Valid values: `HuaweiCloud`, `Azure`. If omitted, mappings of all cloud providers are returned.
+	CloudProvider string `pulumi:"cloudProvider"`
+	// The third-party cloud region ID used to filter the results. It must not be an empty string.
+	CrossCloudRegionId string `pulumi:"crossCloudRegionId"`
+}
+
+// GetCrossCloudRegionMappingsMappingInput is an input type that accepts GetCrossCloudRegionMappingsMappingArgs and GetCrossCloudRegionMappingsMappingOutput values.
+// You can construct a concrete instance of `GetCrossCloudRegionMappingsMappingInput` via:
+//
+//	GetCrossCloudRegionMappingsMappingArgs{...}
+type GetCrossCloudRegionMappingsMappingInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudRegionMappingsMappingOutput() GetCrossCloudRegionMappingsMappingOutput
+	ToGetCrossCloudRegionMappingsMappingOutputWithContext(context.Context) GetCrossCloudRegionMappingsMappingOutput
+}
+
+type GetCrossCloudRegionMappingsMappingArgs struct {
+	// The Alibaba Cloud region ID used to filter the results. It must not be an empty string.
+	AliyunRegionId pulumi.StringInput `pulumi:"aliyunRegionId"`
+	// The cloud provider. Valid values: `HuaweiCloud`, `Azure`. If omitted, mappings of all cloud providers are returned.
+	CloudProvider pulumi.StringInput `pulumi:"cloudProvider"`
+	// The third-party cloud region ID used to filter the results. It must not be an empty string.
+	CrossCloudRegionId pulumi.StringInput `pulumi:"crossCloudRegionId"`
+}
+
+func (GetCrossCloudRegionMappingsMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudRegionMappingsMapping)(nil)).Elem()
+}
+
+func (i GetCrossCloudRegionMappingsMappingArgs) ToGetCrossCloudRegionMappingsMappingOutput() GetCrossCloudRegionMappingsMappingOutput {
+	return i.ToGetCrossCloudRegionMappingsMappingOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudRegionMappingsMappingArgs) ToGetCrossCloudRegionMappingsMappingOutputWithContext(ctx context.Context) GetCrossCloudRegionMappingsMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudRegionMappingsMappingOutput)
+}
+
+// GetCrossCloudRegionMappingsMappingArrayInput is an input type that accepts GetCrossCloudRegionMappingsMappingArray and GetCrossCloudRegionMappingsMappingArrayOutput values.
+// You can construct a concrete instance of `GetCrossCloudRegionMappingsMappingArrayInput` via:
+//
+//	GetCrossCloudRegionMappingsMappingArray{ GetCrossCloudRegionMappingsMappingArgs{...} }
+type GetCrossCloudRegionMappingsMappingArrayInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudRegionMappingsMappingArrayOutput() GetCrossCloudRegionMappingsMappingArrayOutput
+	ToGetCrossCloudRegionMappingsMappingArrayOutputWithContext(context.Context) GetCrossCloudRegionMappingsMappingArrayOutput
+}
+
+type GetCrossCloudRegionMappingsMappingArray []GetCrossCloudRegionMappingsMappingInput
+
+func (GetCrossCloudRegionMappingsMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudRegionMappingsMapping)(nil)).Elem()
+}
+
+func (i GetCrossCloudRegionMappingsMappingArray) ToGetCrossCloudRegionMappingsMappingArrayOutput() GetCrossCloudRegionMappingsMappingArrayOutput {
+	return i.ToGetCrossCloudRegionMappingsMappingArrayOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudRegionMappingsMappingArray) ToGetCrossCloudRegionMappingsMappingArrayOutputWithContext(ctx context.Context) GetCrossCloudRegionMappingsMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudRegionMappingsMappingArrayOutput)
+}
+
+type GetCrossCloudRegionMappingsMappingOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudRegionMappingsMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudRegionMappingsMapping)(nil)).Elem()
+}
+
+func (o GetCrossCloudRegionMappingsMappingOutput) ToGetCrossCloudRegionMappingsMappingOutput() GetCrossCloudRegionMappingsMappingOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionMappingsMappingOutput) ToGetCrossCloudRegionMappingsMappingOutputWithContext(ctx context.Context) GetCrossCloudRegionMappingsMappingOutput {
+	return o
+}
+
+// The Alibaba Cloud region ID used to filter the results. It must not be an empty string.
+func (o GetCrossCloudRegionMappingsMappingOutput) AliyunRegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionMappingsMapping) string { return v.AliyunRegionId }).(pulumi.StringOutput)
+}
+
+// The cloud provider. Valid values: `HuaweiCloud`, `Azure`. If omitted, mappings of all cloud providers are returned.
+func (o GetCrossCloudRegionMappingsMappingOutput) CloudProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionMappingsMapping) string { return v.CloudProvider }).(pulumi.StringOutput)
+}
+
+// The third-party cloud region ID used to filter the results. It must not be an empty string.
+func (o GetCrossCloudRegionMappingsMappingOutput) CrossCloudRegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionMappingsMapping) string { return v.CrossCloudRegionId }).(pulumi.StringOutput)
+}
+
+type GetCrossCloudRegionMappingsMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudRegionMappingsMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudRegionMappingsMapping)(nil)).Elem()
+}
+
+func (o GetCrossCloudRegionMappingsMappingArrayOutput) ToGetCrossCloudRegionMappingsMappingArrayOutput() GetCrossCloudRegionMappingsMappingArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionMappingsMappingArrayOutput) ToGetCrossCloudRegionMappingsMappingArrayOutputWithContext(ctx context.Context) GetCrossCloudRegionMappingsMappingArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionMappingsMappingArrayOutput) Index(i pulumi.IntInput) GetCrossCloudRegionMappingsMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCrossCloudRegionMappingsMapping {
+		return vs[0].([]GetCrossCloudRegionMappingsMapping)[vs[1].(int)]
+	}).(GetCrossCloudRegionMappingsMappingOutput)
+}
+
+type GetCrossCloudRegionsRegion struct {
+	// The region ID of the third-party cloud used to filter the results. It must not be an empty string.
+	CrossCloudRegionId string `pulumi:"crossCloudRegionId"`
+	// (String) The region name of the third-party cloud.
+	CrossCloudRegionName string `pulumi:"crossCloudRegionName"`
+	// (List) A list of zones in the region. See `crossCloudZoneList` below.
+	CrossCloudZoneLists []GetCrossCloudRegionsRegionCrossCloudZoneList `pulumi:"crossCloudZoneLists"`
+	// (String) The ID of the cross-cloud resource pool the region belongs to.
+	ProjectId string `pulumi:"projectId"`
+}
+
+// GetCrossCloudRegionsRegionInput is an input type that accepts GetCrossCloudRegionsRegionArgs and GetCrossCloudRegionsRegionOutput values.
+// You can construct a concrete instance of `GetCrossCloudRegionsRegionInput` via:
+//
+//	GetCrossCloudRegionsRegionArgs{...}
+type GetCrossCloudRegionsRegionInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudRegionsRegionOutput() GetCrossCloudRegionsRegionOutput
+	ToGetCrossCloudRegionsRegionOutputWithContext(context.Context) GetCrossCloudRegionsRegionOutput
+}
+
+type GetCrossCloudRegionsRegionArgs struct {
+	// The region ID of the third-party cloud used to filter the results. It must not be an empty string.
+	CrossCloudRegionId pulumi.StringInput `pulumi:"crossCloudRegionId"`
+	// (String) The region name of the third-party cloud.
+	CrossCloudRegionName pulumi.StringInput `pulumi:"crossCloudRegionName"`
+	// (List) A list of zones in the region. See `crossCloudZoneList` below.
+	CrossCloudZoneLists GetCrossCloudRegionsRegionCrossCloudZoneListArrayInput `pulumi:"crossCloudZoneLists"`
+	// (String) The ID of the cross-cloud resource pool the region belongs to.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+}
+
+func (GetCrossCloudRegionsRegionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudRegionsRegion)(nil)).Elem()
+}
+
+func (i GetCrossCloudRegionsRegionArgs) ToGetCrossCloudRegionsRegionOutput() GetCrossCloudRegionsRegionOutput {
+	return i.ToGetCrossCloudRegionsRegionOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudRegionsRegionArgs) ToGetCrossCloudRegionsRegionOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudRegionsRegionOutput)
+}
+
+// GetCrossCloudRegionsRegionArrayInput is an input type that accepts GetCrossCloudRegionsRegionArray and GetCrossCloudRegionsRegionArrayOutput values.
+// You can construct a concrete instance of `GetCrossCloudRegionsRegionArrayInput` via:
+//
+//	GetCrossCloudRegionsRegionArray{ GetCrossCloudRegionsRegionArgs{...} }
+type GetCrossCloudRegionsRegionArrayInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudRegionsRegionArrayOutput() GetCrossCloudRegionsRegionArrayOutput
+	ToGetCrossCloudRegionsRegionArrayOutputWithContext(context.Context) GetCrossCloudRegionsRegionArrayOutput
+}
+
+type GetCrossCloudRegionsRegionArray []GetCrossCloudRegionsRegionInput
+
+func (GetCrossCloudRegionsRegionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudRegionsRegion)(nil)).Elem()
+}
+
+func (i GetCrossCloudRegionsRegionArray) ToGetCrossCloudRegionsRegionArrayOutput() GetCrossCloudRegionsRegionArrayOutput {
+	return i.ToGetCrossCloudRegionsRegionArrayOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudRegionsRegionArray) ToGetCrossCloudRegionsRegionArrayOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudRegionsRegionArrayOutput)
+}
+
+type GetCrossCloudRegionsRegionOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudRegionsRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudRegionsRegion)(nil)).Elem()
+}
+
+func (o GetCrossCloudRegionsRegionOutput) ToGetCrossCloudRegionsRegionOutput() GetCrossCloudRegionsRegionOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionsRegionOutput) ToGetCrossCloudRegionsRegionOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionOutput {
+	return o
+}
+
+// The region ID of the third-party cloud used to filter the results. It must not be an empty string.
+func (o GetCrossCloudRegionsRegionOutput) CrossCloudRegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionsRegion) string { return v.CrossCloudRegionId }).(pulumi.StringOutput)
+}
+
+// (String) The region name of the third-party cloud.
+func (o GetCrossCloudRegionsRegionOutput) CrossCloudRegionName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionsRegion) string { return v.CrossCloudRegionName }).(pulumi.StringOutput)
+}
+
+// (List) A list of zones in the region. See `crossCloudZoneList` below.
+func (o GetCrossCloudRegionsRegionOutput) CrossCloudZoneLists() GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionsRegion) []GetCrossCloudRegionsRegionCrossCloudZoneList {
+		return v.CrossCloudZoneLists
+	}).(GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput)
+}
+
+// (String) The ID of the cross-cloud resource pool the region belongs to.
+func (o GetCrossCloudRegionsRegionOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionsRegion) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+type GetCrossCloudRegionsRegionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudRegionsRegionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudRegionsRegion)(nil)).Elem()
+}
+
+func (o GetCrossCloudRegionsRegionArrayOutput) ToGetCrossCloudRegionsRegionArrayOutput() GetCrossCloudRegionsRegionArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionsRegionArrayOutput) ToGetCrossCloudRegionsRegionArrayOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetCrossCloudRegionsRegionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCrossCloudRegionsRegion {
+		return vs[0].([]GetCrossCloudRegionsRegion)[vs[1].(int)]
+	}).(GetCrossCloudRegionsRegionOutput)
+}
+
+type GetCrossCloudRegionsRegionCrossCloudZoneList struct {
+	// (String) The zone ID of the third-party cloud.
+	CrossCloudZoneId string `pulumi:"crossCloudZoneId"`
+	// (String) The zone name of the third-party cloud.
+	CrossCloudZoneName string `pulumi:"crossCloudZoneName"`
+}
+
+// GetCrossCloudRegionsRegionCrossCloudZoneListInput is an input type that accepts GetCrossCloudRegionsRegionCrossCloudZoneListArgs and GetCrossCloudRegionsRegionCrossCloudZoneListOutput values.
+// You can construct a concrete instance of `GetCrossCloudRegionsRegionCrossCloudZoneListInput` via:
+//
+//	GetCrossCloudRegionsRegionCrossCloudZoneListArgs{...}
+type GetCrossCloudRegionsRegionCrossCloudZoneListInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudRegionsRegionCrossCloudZoneListOutput() GetCrossCloudRegionsRegionCrossCloudZoneListOutput
+	ToGetCrossCloudRegionsRegionCrossCloudZoneListOutputWithContext(context.Context) GetCrossCloudRegionsRegionCrossCloudZoneListOutput
+}
+
+type GetCrossCloudRegionsRegionCrossCloudZoneListArgs struct {
+	// (String) The zone ID of the third-party cloud.
+	CrossCloudZoneId pulumi.StringInput `pulumi:"crossCloudZoneId"`
+	// (String) The zone name of the third-party cloud.
+	CrossCloudZoneName pulumi.StringInput `pulumi:"crossCloudZoneName"`
+}
+
+func (GetCrossCloudRegionsRegionCrossCloudZoneListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudRegionsRegionCrossCloudZoneList)(nil)).Elem()
+}
+
+func (i GetCrossCloudRegionsRegionCrossCloudZoneListArgs) ToGetCrossCloudRegionsRegionCrossCloudZoneListOutput() GetCrossCloudRegionsRegionCrossCloudZoneListOutput {
+	return i.ToGetCrossCloudRegionsRegionCrossCloudZoneListOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudRegionsRegionCrossCloudZoneListArgs) ToGetCrossCloudRegionsRegionCrossCloudZoneListOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionCrossCloudZoneListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudRegionsRegionCrossCloudZoneListOutput)
+}
+
+// GetCrossCloudRegionsRegionCrossCloudZoneListArrayInput is an input type that accepts GetCrossCloudRegionsRegionCrossCloudZoneListArray and GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput values.
+// You can construct a concrete instance of `GetCrossCloudRegionsRegionCrossCloudZoneListArrayInput` via:
+//
+//	GetCrossCloudRegionsRegionCrossCloudZoneListArray{ GetCrossCloudRegionsRegionCrossCloudZoneListArgs{...} }
+type GetCrossCloudRegionsRegionCrossCloudZoneListArrayInput interface {
+	pulumi.Input
+
+	ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput() GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput
+	ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutputWithContext(context.Context) GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput
+}
+
+type GetCrossCloudRegionsRegionCrossCloudZoneListArray []GetCrossCloudRegionsRegionCrossCloudZoneListInput
+
+func (GetCrossCloudRegionsRegionCrossCloudZoneListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudRegionsRegionCrossCloudZoneList)(nil)).Elem()
+}
+
+func (i GetCrossCloudRegionsRegionCrossCloudZoneListArray) ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput() GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput {
+	return i.ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCrossCloudRegionsRegionCrossCloudZoneListArray) ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput)
+}
+
+type GetCrossCloudRegionsRegionCrossCloudZoneListOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudRegionsRegionCrossCloudZoneListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCrossCloudRegionsRegionCrossCloudZoneList)(nil)).Elem()
+}
+
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListOutput) ToGetCrossCloudRegionsRegionCrossCloudZoneListOutput() GetCrossCloudRegionsRegionCrossCloudZoneListOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListOutput) ToGetCrossCloudRegionsRegionCrossCloudZoneListOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionCrossCloudZoneListOutput {
+	return o
+}
+
+// (String) The zone ID of the third-party cloud.
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListOutput) CrossCloudZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionsRegionCrossCloudZoneList) string { return v.CrossCloudZoneId }).(pulumi.StringOutput)
+}
+
+// (String) The zone name of the third-party cloud.
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListOutput) CrossCloudZoneName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCrossCloudRegionsRegionCrossCloudZoneList) string { return v.CrossCloudZoneName }).(pulumi.StringOutput)
+}
+
+type GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCrossCloudRegionsRegionCrossCloudZoneList)(nil)).Elem()
+}
+
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput) ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput() GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput) ToGetCrossCloudRegionsRegionCrossCloudZoneListArrayOutputWithContext(ctx context.Context) GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput {
+	return o
+}
+
+func (o GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput) Index(i pulumi.IntInput) GetCrossCloudRegionsRegionCrossCloudZoneListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCrossCloudRegionsRegionCrossCloudZoneList {
+		return vs[0].([]GetCrossCloudRegionsRegionCrossCloudZoneList)[vs[1].(int)]
+	}).(GetCrossCloudRegionsRegionCrossCloudZoneListOutput)
+}
+
 type GetDatabasesDatabase struct {
 	// A list of accounts of database. Each element contains the following attributes.
 	Accounts []GetDatabasesDatabaseAccount `pulumi:"accounts"`
-	// The character set name of database.
+	// (String) The character set name of database.
 	CharacterSetName string `pulumi:"characterSetName"`
-	// Database description.
+	// (String) Database description.
 	DbDescription string `pulumi:"dbDescription"`
-	// Database name.
+	// (String) Database name.
 	DbName string `pulumi:"dbName"`
-	// The status of database.
+	// (String) The status of database.
 	DbStatus string `pulumi:"dbStatus"`
-	// The engine of database.
+	// (String) The engine of database.
 	Engine string `pulumi:"engine"`
 }
 
@@ -2323,15 +4086,15 @@ type GetDatabasesDatabaseInput interface {
 type GetDatabasesDatabaseArgs struct {
 	// A list of accounts of database. Each element contains the following attributes.
 	Accounts GetDatabasesDatabaseAccountArrayInput `pulumi:"accounts"`
-	// The character set name of database.
+	// (String) The character set name of database.
 	CharacterSetName pulumi.StringInput `pulumi:"characterSetName"`
-	// Database description.
+	// (String) Database description.
 	DbDescription pulumi.StringInput `pulumi:"dbDescription"`
-	// Database name.
+	// (String) Database name.
 	DbName pulumi.StringInput `pulumi:"dbName"`
-	// The status of database.
+	// (String) The status of database.
 	DbStatus pulumi.StringInput `pulumi:"dbStatus"`
-	// The engine of database.
+	// (String) The engine of database.
 	Engine pulumi.StringInput `pulumi:"engine"`
 }
 
@@ -2391,27 +4154,27 @@ func (o GetDatabasesDatabaseOutput) Accounts() GetDatabasesDatabaseAccountArrayO
 	return o.ApplyT(func(v GetDatabasesDatabase) []GetDatabasesDatabaseAccount { return v.Accounts }).(GetDatabasesDatabaseAccountArrayOutput)
 }
 
-// The character set name of database.
+// (String) The character set name of database.
 func (o GetDatabasesDatabaseOutput) CharacterSetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.CharacterSetName }).(pulumi.StringOutput)
 }
 
-// Database description.
+// (String) Database description.
 func (o GetDatabasesDatabaseOutput) DbDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.DbDescription }).(pulumi.StringOutput)
 }
 
-// Database name.
+// (String) Database name.
 func (o GetDatabasesDatabaseOutput) DbName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.DbName }).(pulumi.StringOutput)
 }
 
-// The status of database.
+// (String) The status of database.
 func (o GetDatabasesDatabaseOutput) DbStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.DbStatus }).(pulumi.StringOutput)
 }
 
-// The engine of database.
+// (String) The engine of database.
 func (o GetDatabasesDatabaseOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.Engine }).(pulumi.StringOutput)
 }
@@ -2437,11 +4200,11 @@ func (o GetDatabasesDatabaseArrayOutput) Index(i pulumi.IntInput) GetDatabasesDa
 }
 
 type GetDatabasesDatabaseAccount struct {
-	// Account name.
+	// (String) Account name.
 	AccountName string `pulumi:"accountName"`
-	// Account status.
+	// (String) Account status.
 	AccountStatus string `pulumi:"accountStatus"`
-	// The privilege status of account.
+	// (String) The privilege status of account.
 	PrivilegeStatus string `pulumi:"privilegeStatus"`
 }
 
@@ -2457,11 +4220,11 @@ type GetDatabasesDatabaseAccountInput interface {
 }
 
 type GetDatabasesDatabaseAccountArgs struct {
-	// Account name.
+	// (String) Account name.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// Account status.
+	// (String) Account status.
 	AccountStatus pulumi.StringInput `pulumi:"accountStatus"`
-	// The privilege status of account.
+	// (String) The privilege status of account.
 	PrivilegeStatus pulumi.StringInput `pulumi:"privilegeStatus"`
 }
 
@@ -2516,17 +4279,17 @@ func (o GetDatabasesDatabaseAccountOutput) ToGetDatabasesDatabaseAccountOutputWi
 	return o
 }
 
-// Account name.
+// (String) Account name.
 func (o GetDatabasesDatabaseAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabaseAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// Account status.
+// (String) Account status.
 func (o GetDatabasesDatabaseAccountOutput) AccountStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabaseAccount) string { return v.AccountStatus }).(pulumi.StringOutput)
 }
 
-// The privilege status of account.
+// (String) The privilege status of account.
 func (o GetDatabasesDatabaseAccountOutput) PrivilegeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatabasesDatabaseAccount) string { return v.PrivilegeStatus }).(pulumi.StringOutput)
 }
@@ -2554,17 +4317,17 @@ func (o GetDatabasesDatabaseAccountArrayOutput) Index(i pulumi.IntInput) GetData
 type GetEndpointsEndpoint struct {
 	// A list of endpoint addresses. Each element contains the following attributes.
 	AddressItems []GetEndpointsEndpointAddressItem `pulumi:"addressItems"`
-	// Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+	// (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
 	AutoAddNewNodes string `pulumi:"autoAddNewNodes"`
 	// endpoint of the cluster.
 	DbEndpointId string `pulumi:"dbEndpointId"`
-	// The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+	// (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
 	EndpointConfig string `pulumi:"endpointConfig"`
-	// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+	// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
 	EndpointType string `pulumi:"endpointType"`
-	// A list of nodes that connect to the address configuration.
+	// (String) A list of nodes that connect to the address configuration.
 	Nodes string `pulumi:"nodes"`
-	// Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+	// (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
 	ReadWriteMode string `pulumi:"readWriteMode"`
 }
 
@@ -2582,17 +4345,17 @@ type GetEndpointsEndpointInput interface {
 type GetEndpointsEndpointArgs struct {
 	// A list of endpoint addresses. Each element contains the following attributes.
 	AddressItems GetEndpointsEndpointAddressItemArrayInput `pulumi:"addressItems"`
-	// Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+	// (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
 	AutoAddNewNodes pulumi.StringInput `pulumi:"autoAddNewNodes"`
 	// endpoint of the cluster.
 	DbEndpointId pulumi.StringInput `pulumi:"dbEndpointId"`
-	// The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+	// (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
 	EndpointConfig pulumi.StringInput `pulumi:"endpointConfig"`
-	// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+	// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
 	EndpointType pulumi.StringInput `pulumi:"endpointType"`
-	// A list of nodes that connect to the address configuration.
+	// (String) A list of nodes that connect to the address configuration.
 	Nodes pulumi.StringInput `pulumi:"nodes"`
-	// Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+	// (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
 	ReadWriteMode pulumi.StringInput `pulumi:"readWriteMode"`
 }
 
@@ -2652,7 +4415,7 @@ func (o GetEndpointsEndpointOutput) AddressItems() GetEndpointsEndpointAddressIt
 	return o.ApplyT(func(v GetEndpointsEndpoint) []GetEndpointsEndpointAddressItem { return v.AddressItems }).(GetEndpointsEndpointAddressItemArrayOutput)
 }
 
-// Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+// (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
 func (o GetEndpointsEndpointOutput) AutoAddNewNodes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.AutoAddNewNodes }).(pulumi.StringOutput)
 }
@@ -2662,22 +4425,22 @@ func (o GetEndpointsEndpointOutput) DbEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.DbEndpointId }).(pulumi.StringOutput)
 }
 
-// The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+// (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
 func (o GetEndpointsEndpointOutput) EndpointConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointConfig }).(pulumi.StringOutput)
 }
 
-// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
 func (o GetEndpointsEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointType }).(pulumi.StringOutput)
 }
 
-// A list of nodes that connect to the address configuration.
+// (String) A list of nodes that connect to the address configuration.
 func (o GetEndpointsEndpointOutput) Nodes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.Nodes }).(pulumi.StringOutput)
 }
 
-// Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+// (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
 func (o GetEndpointsEndpointOutput) ReadWriteMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.ReadWriteMode }).(pulumi.StringOutput)
 }
@@ -2703,17 +4466,17 @@ func (o GetEndpointsEndpointArrayOutput) Index(i pulumi.IntInput) GetEndpointsEn
 }
 
 type GetEndpointsEndpointAddressItem struct {
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString string `pulumi:"connectionString"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress string `pulumi:"ipAddress"`
-	// IP network type:`Public` or `Private`.
+	// (String) IP network type:`Public` or `Private`.
 	NetType string `pulumi:"netType"`
-	// Intranet connection port.
+	// (String) Intranet connection port.
 	Port string `pulumi:"port"`
-	// ID of the VPC the instance belongs to.
+	// (String) ID of the VPC the instance belongs to.
 	VpcId string `pulumi:"vpcId"`
-	// ID of the vSwitch the cluster belongs to.
+	// (String) ID of the vSwitch the cluster belongs to.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -2729,17 +4492,17 @@ type GetEndpointsEndpointAddressItemInput interface {
 }
 
 type GetEndpointsEndpointAddressItemArgs struct {
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// IP network type:`Public` or `Private`.
+	// (String) IP network type:`Public` or `Private`.
 	NetType pulumi.StringInput `pulumi:"netType"`
-	// Intranet connection port.
+	// (String) Intranet connection port.
 	Port pulumi.StringInput `pulumi:"port"`
-	// ID of the VPC the instance belongs to.
+	// (String) ID of the VPC the instance belongs to.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// ID of the vSwitch the cluster belongs to.
+	// (String) ID of the vSwitch the cluster belongs to.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -2794,32 +4557,32 @@ func (o GetEndpointsEndpointAddressItemOutput) ToGetEndpointsEndpointAddressItem
 	return o
 }
 
-// Connection instance string.
+// (String) Connection instance string.
 func (o GetEndpointsEndpointAddressItemOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointAddressItem) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The ip address of connection string.
+// (String) The ip address of connection string.
 func (o GetEndpointsEndpointAddressItemOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointAddressItem) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// IP network type:`Public` or `Private`.
+// (String) IP network type:`Public` or `Private`.
 func (o GetEndpointsEndpointAddressItemOutput) NetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointAddressItem) string { return v.NetType }).(pulumi.StringOutput)
 }
 
-// Intranet connection port.
+// (String) Intranet connection port.
 func (o GetEndpointsEndpointAddressItemOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointAddressItem) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// ID of the VPC the instance belongs to.
+// (String) ID of the VPC the instance belongs to.
 func (o GetEndpointsEndpointAddressItemOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointAddressItem) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// ID of the vSwitch the cluster belongs to.
+// (String) ID of the vSwitch the cluster belongs to.
 func (o GetEndpointsEndpointAddressItemOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointAddressItem) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -2844,20 +4607,1286 @@ func (o GetEndpointsEndpointAddressItemArrayOutput) Index(i pulumi.IntInput) Get
 	}).(GetEndpointsEndpointAddressItemOutput)
 }
 
+type GetGatewayBudgetPoliciesPolicy struct {
+	// (Int) The alert threshold percentage.
+	AlertThresholdPct int `pulumi:"alertThresholdPct"`
+	// (Bool) Whether the alert was triggered.
+	AlertTriggered bool `pulumi:"alertTriggered"`
+	// The consumer group or consumer ID.
+	BudgetDimensionRefId string `pulumi:"budgetDimensionRefId"`
+	// The policy dimension. Valid values: `ConsumerGroup`, `Consumer`.
+	BudgetDimensionType string `pulumi:"budgetDimensionType"`
+	// (String) The budget amount in points.
+	BudgetPoints string `pulumi:"budgetPoints"`
+	// (String) The budget type.
+	BudgetType string `pulumi:"budgetType"`
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) Whether the budget was exceeded.
+	Exceeded string `pulumi:"exceeded"`
+	// (String) The budget policy ID.
+	Id string `pulumi:"id"`
+	// (String) The last modification time.
+	ModifyTime string `pulumi:"modifyTime"`
+	// (Int) The monthly reset day.
+	ResetDayOfMonth int `pulumi:"resetDayOfMonth"`
+	// The policy status. Valid values: `Enabled`, `Disabled`, `Disenabled`.
+	Status string `pulumi:"status"`
+	// (Int) The used points.
+	UsedPoints int `pulumi:"usedPoints"`
+}
+
+// GetGatewayBudgetPoliciesPolicyInput is an input type that accepts GetGatewayBudgetPoliciesPolicyArgs and GetGatewayBudgetPoliciesPolicyOutput values.
+// You can construct a concrete instance of `GetGatewayBudgetPoliciesPolicyInput` via:
+//
+//	GetGatewayBudgetPoliciesPolicyArgs{...}
+type GetGatewayBudgetPoliciesPolicyInput interface {
+	pulumi.Input
+
+	ToGetGatewayBudgetPoliciesPolicyOutput() GetGatewayBudgetPoliciesPolicyOutput
+	ToGetGatewayBudgetPoliciesPolicyOutputWithContext(context.Context) GetGatewayBudgetPoliciesPolicyOutput
+}
+
+type GetGatewayBudgetPoliciesPolicyArgs struct {
+	// (Int) The alert threshold percentage.
+	AlertThresholdPct pulumi.IntInput `pulumi:"alertThresholdPct"`
+	// (Bool) Whether the alert was triggered.
+	AlertTriggered pulumi.BoolInput `pulumi:"alertTriggered"`
+	// The consumer group or consumer ID.
+	BudgetDimensionRefId pulumi.StringInput `pulumi:"budgetDimensionRefId"`
+	// The policy dimension. Valid values: `ConsumerGroup`, `Consumer`.
+	BudgetDimensionType pulumi.StringInput `pulumi:"budgetDimensionType"`
+	// (String) The budget amount in points.
+	BudgetPoints pulumi.StringInput `pulumi:"budgetPoints"`
+	// (String) The budget type.
+	BudgetType pulumi.StringInput `pulumi:"budgetType"`
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) Whether the budget was exceeded.
+	Exceeded pulumi.StringInput `pulumi:"exceeded"`
+	// (String) The budget policy ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The last modification time.
+	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
+	// (Int) The monthly reset day.
+	ResetDayOfMonth pulumi.IntInput `pulumi:"resetDayOfMonth"`
+	// The policy status. Valid values: `Enabled`, `Disabled`, `Disenabled`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Int) The used points.
+	UsedPoints pulumi.IntInput `pulumi:"usedPoints"`
+}
+
+func (GetGatewayBudgetPoliciesPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayBudgetPoliciesPolicy)(nil)).Elem()
+}
+
+func (i GetGatewayBudgetPoliciesPolicyArgs) ToGetGatewayBudgetPoliciesPolicyOutput() GetGatewayBudgetPoliciesPolicyOutput {
+	return i.ToGetGatewayBudgetPoliciesPolicyOutputWithContext(context.Background())
+}
+
+func (i GetGatewayBudgetPoliciesPolicyArgs) ToGetGatewayBudgetPoliciesPolicyOutputWithContext(ctx context.Context) GetGatewayBudgetPoliciesPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayBudgetPoliciesPolicyOutput)
+}
+
+// GetGatewayBudgetPoliciesPolicyArrayInput is an input type that accepts GetGatewayBudgetPoliciesPolicyArray and GetGatewayBudgetPoliciesPolicyArrayOutput values.
+// You can construct a concrete instance of `GetGatewayBudgetPoliciesPolicyArrayInput` via:
+//
+//	GetGatewayBudgetPoliciesPolicyArray{ GetGatewayBudgetPoliciesPolicyArgs{...} }
+type GetGatewayBudgetPoliciesPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayBudgetPoliciesPolicyArrayOutput() GetGatewayBudgetPoliciesPolicyArrayOutput
+	ToGetGatewayBudgetPoliciesPolicyArrayOutputWithContext(context.Context) GetGatewayBudgetPoliciesPolicyArrayOutput
+}
+
+type GetGatewayBudgetPoliciesPolicyArray []GetGatewayBudgetPoliciesPolicyInput
+
+func (GetGatewayBudgetPoliciesPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayBudgetPoliciesPolicy)(nil)).Elem()
+}
+
+func (i GetGatewayBudgetPoliciesPolicyArray) ToGetGatewayBudgetPoliciesPolicyArrayOutput() GetGatewayBudgetPoliciesPolicyArrayOutput {
+	return i.ToGetGatewayBudgetPoliciesPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayBudgetPoliciesPolicyArray) ToGetGatewayBudgetPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetGatewayBudgetPoliciesPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayBudgetPoliciesPolicyArrayOutput)
+}
+
+type GetGatewayBudgetPoliciesPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayBudgetPoliciesPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayBudgetPoliciesPolicy)(nil)).Elem()
+}
+
+func (o GetGatewayBudgetPoliciesPolicyOutput) ToGetGatewayBudgetPoliciesPolicyOutput() GetGatewayBudgetPoliciesPolicyOutput {
+	return o
+}
+
+func (o GetGatewayBudgetPoliciesPolicyOutput) ToGetGatewayBudgetPoliciesPolicyOutputWithContext(ctx context.Context) GetGatewayBudgetPoliciesPolicyOutput {
+	return o
+}
+
+// (Int) The alert threshold percentage.
+func (o GetGatewayBudgetPoliciesPolicyOutput) AlertThresholdPct() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) int { return v.AlertThresholdPct }).(pulumi.IntOutput)
+}
+
+// (Bool) Whether the alert was triggered.
+func (o GetGatewayBudgetPoliciesPolicyOutput) AlertTriggered() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) bool { return v.AlertTriggered }).(pulumi.BoolOutput)
+}
+
+// The consumer group or consumer ID.
+func (o GetGatewayBudgetPoliciesPolicyOutput) BudgetDimensionRefId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.BudgetDimensionRefId }).(pulumi.StringOutput)
+}
+
+// The policy dimension. Valid values: `ConsumerGroup`, `Consumer`.
+func (o GetGatewayBudgetPoliciesPolicyOutput) BudgetDimensionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.BudgetDimensionType }).(pulumi.StringOutput)
+}
+
+// (String) The budget amount in points.
+func (o GetGatewayBudgetPoliciesPolicyOutput) BudgetPoints() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.BudgetPoints }).(pulumi.StringOutput)
+}
+
+// (String) The budget type.
+func (o GetGatewayBudgetPoliciesPolicyOutput) BudgetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.BudgetType }).(pulumi.StringOutput)
+}
+
+// (String) The creation time.
+func (o GetGatewayBudgetPoliciesPolicyOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) Whether the budget was exceeded.
+func (o GetGatewayBudgetPoliciesPolicyOutput) Exceeded() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.Exceeded }).(pulumi.StringOutput)
+}
+
+// (String) The budget policy ID.
+func (o GetGatewayBudgetPoliciesPolicyOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The last modification time.
+func (o GetGatewayBudgetPoliciesPolicyOutput) ModifyTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.ModifyTime }).(pulumi.StringOutput)
+}
+
+// (Int) The monthly reset day.
+func (o GetGatewayBudgetPoliciesPolicyOutput) ResetDayOfMonth() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) int { return v.ResetDayOfMonth }).(pulumi.IntOutput)
+}
+
+// The policy status. Valid values: `Enabled`, `Disabled`, `Disenabled`.
+func (o GetGatewayBudgetPoliciesPolicyOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (Int) The used points.
+func (o GetGatewayBudgetPoliciesPolicyOutput) UsedPoints() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayBudgetPoliciesPolicy) int { return v.UsedPoints }).(pulumi.IntOutput)
+}
+
+type GetGatewayBudgetPoliciesPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayBudgetPoliciesPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayBudgetPoliciesPolicy)(nil)).Elem()
+}
+
+func (o GetGatewayBudgetPoliciesPolicyArrayOutput) ToGetGatewayBudgetPoliciesPolicyArrayOutput() GetGatewayBudgetPoliciesPolicyArrayOutput {
+	return o
+}
+
+func (o GetGatewayBudgetPoliciesPolicyArrayOutput) ToGetGatewayBudgetPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetGatewayBudgetPoliciesPolicyArrayOutput {
+	return o
+}
+
+func (o GetGatewayBudgetPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetGatewayBudgetPoliciesPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayBudgetPoliciesPolicy {
+		return vs[0].([]GetGatewayBudgetPoliciesPolicy)[vs[1].(int)]
+	}).(GetGatewayBudgetPoliciesPolicyOutput)
+}
+
+type GetGatewayConsumerGroupsGroup struct {
+	// (String) The models the group is allowed to access.
+	AllowedModels string `pulumi:"allowedModels"`
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The consumer group ID.
+	Id string `pulumi:"id"`
+	// (String) Whether the group is the default group.
+	IsDefault string `pulumi:"isDefault"`
+	// (String) The last modification time.
+	ModifyTime string `pulumi:"modifyTime"`
+	// (String) The consumer group name.
+	Name string `pulumi:"name"`
+	// (String) The consumer group nickname.
+	Nickname string `pulumi:"nickname"`
+}
+
+// GetGatewayConsumerGroupsGroupInput is an input type that accepts GetGatewayConsumerGroupsGroupArgs and GetGatewayConsumerGroupsGroupOutput values.
+// You can construct a concrete instance of `GetGatewayConsumerGroupsGroupInput` via:
+//
+//	GetGatewayConsumerGroupsGroupArgs{...}
+type GetGatewayConsumerGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetGatewayConsumerGroupsGroupOutput() GetGatewayConsumerGroupsGroupOutput
+	ToGetGatewayConsumerGroupsGroupOutputWithContext(context.Context) GetGatewayConsumerGroupsGroupOutput
+}
+
+type GetGatewayConsumerGroupsGroupArgs struct {
+	// (String) The models the group is allowed to access.
+	AllowedModels pulumi.StringInput `pulumi:"allowedModels"`
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The consumer group ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) Whether the group is the default group.
+	IsDefault pulumi.StringInput `pulumi:"isDefault"`
+	// (String) The last modification time.
+	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
+	// (String) The consumer group name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The consumer group nickname.
+	Nickname pulumi.StringInput `pulumi:"nickname"`
+}
+
+func (GetGatewayConsumerGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (i GetGatewayConsumerGroupsGroupArgs) ToGetGatewayConsumerGroupsGroupOutput() GetGatewayConsumerGroupsGroupOutput {
+	return i.ToGetGatewayConsumerGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetGatewayConsumerGroupsGroupArgs) ToGetGatewayConsumerGroupsGroupOutputWithContext(ctx context.Context) GetGatewayConsumerGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayConsumerGroupsGroupOutput)
+}
+
+// GetGatewayConsumerGroupsGroupArrayInput is an input type that accepts GetGatewayConsumerGroupsGroupArray and GetGatewayConsumerGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetGatewayConsumerGroupsGroupArrayInput` via:
+//
+//	GetGatewayConsumerGroupsGroupArray{ GetGatewayConsumerGroupsGroupArgs{...} }
+type GetGatewayConsumerGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayConsumerGroupsGroupArrayOutput() GetGatewayConsumerGroupsGroupArrayOutput
+	ToGetGatewayConsumerGroupsGroupArrayOutputWithContext(context.Context) GetGatewayConsumerGroupsGroupArrayOutput
+}
+
+type GetGatewayConsumerGroupsGroupArray []GetGatewayConsumerGroupsGroupInput
+
+func (GetGatewayConsumerGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (i GetGatewayConsumerGroupsGroupArray) ToGetGatewayConsumerGroupsGroupArrayOutput() GetGatewayConsumerGroupsGroupArrayOutput {
+	return i.ToGetGatewayConsumerGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayConsumerGroupsGroupArray) ToGetGatewayConsumerGroupsGroupArrayOutputWithContext(ctx context.Context) GetGatewayConsumerGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayConsumerGroupsGroupArrayOutput)
+}
+
+type GetGatewayConsumerGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayConsumerGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (o GetGatewayConsumerGroupsGroupOutput) ToGetGatewayConsumerGroupsGroupOutput() GetGatewayConsumerGroupsGroupOutput {
+	return o
+}
+
+func (o GetGatewayConsumerGroupsGroupOutput) ToGetGatewayConsumerGroupsGroupOutputWithContext(ctx context.Context) GetGatewayConsumerGroupsGroupOutput {
+	return o
+}
+
+// (String) The models the group is allowed to access.
+func (o GetGatewayConsumerGroupsGroupOutput) AllowedModels() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.AllowedModels }).(pulumi.StringOutput)
+}
+
+// (String) The creation time.
+func (o GetGatewayConsumerGroupsGroupOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The consumer group ID.
+func (o GetGatewayConsumerGroupsGroupOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) Whether the group is the default group.
+func (o GetGatewayConsumerGroupsGroupOutput) IsDefault() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.IsDefault }).(pulumi.StringOutput)
+}
+
+// (String) The last modification time.
+func (o GetGatewayConsumerGroupsGroupOutput) ModifyTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.ModifyTime }).(pulumi.StringOutput)
+}
+
+// (String) The consumer group name.
+func (o GetGatewayConsumerGroupsGroupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The consumer group nickname.
+func (o GetGatewayConsumerGroupsGroupOutput) Nickname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumerGroupsGroup) string { return v.Nickname }).(pulumi.StringOutput)
+}
+
+type GetGatewayConsumerGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayConsumerGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (o GetGatewayConsumerGroupsGroupArrayOutput) ToGetGatewayConsumerGroupsGroupArrayOutput() GetGatewayConsumerGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetGatewayConsumerGroupsGroupArrayOutput) ToGetGatewayConsumerGroupsGroupArrayOutputWithContext(ctx context.Context) GetGatewayConsumerGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetGatewayConsumerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGatewayConsumerGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayConsumerGroupsGroup {
+		return vs[0].([]GetGatewayConsumerGroupsGroup)[vs[1].(int)]
+	}).(GetGatewayConsumerGroupsGroupOutput)
+}
+
+type GetGatewayConsumersConsumer struct {
+	// (String) The models the consumer is allowed to access.
+	AllowedModels string `pulumi:"allowedModels"`
+	// The consumer group ID used to filter results.
+	ConsumerGroupId string `pulumi:"consumerGroupId"`
+	// (String) The consumer group name.
+	ConsumerGroupName string `pulumi:"consumerGroupName"`
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The consumer ID.
+	Id string `pulumi:"id"`
+	// (Int) The lifetime cost count.
+	LifetimeCostCount int `pulumi:"lifetimeCostCount"`
+	// (Int) The lifetime token count.
+	LifetimeTokenCount int `pulumi:"lifetimeTokenCount"`
+	// (String) The last modification time.
+	ModifyTime string `pulumi:"modifyTime"`
+	// (Int) The month-to-date cost count.
+	MonthToDateCostCount int `pulumi:"monthToDateCostCount"`
+	// (Int) The month-to-date token count.
+	MonthToDateTokenCount int `pulumi:"monthToDateTokenCount"`
+	// (String) The consumer name.
+	Name string `pulumi:"name"`
+	// (String) The consumer nickname.
+	Nickname string `pulumi:"nickname"`
+}
+
+// GetGatewayConsumersConsumerInput is an input type that accepts GetGatewayConsumersConsumerArgs and GetGatewayConsumersConsumerOutput values.
+// You can construct a concrete instance of `GetGatewayConsumersConsumerInput` via:
+//
+//	GetGatewayConsumersConsumerArgs{...}
+type GetGatewayConsumersConsumerInput interface {
+	pulumi.Input
+
+	ToGetGatewayConsumersConsumerOutput() GetGatewayConsumersConsumerOutput
+	ToGetGatewayConsumersConsumerOutputWithContext(context.Context) GetGatewayConsumersConsumerOutput
+}
+
+type GetGatewayConsumersConsumerArgs struct {
+	// (String) The models the consumer is allowed to access.
+	AllowedModels pulumi.StringInput `pulumi:"allowedModels"`
+	// The consumer group ID used to filter results.
+	ConsumerGroupId pulumi.StringInput `pulumi:"consumerGroupId"`
+	// (String) The consumer group name.
+	ConsumerGroupName pulumi.StringInput `pulumi:"consumerGroupName"`
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The consumer ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) The lifetime cost count.
+	LifetimeCostCount pulumi.IntInput `pulumi:"lifetimeCostCount"`
+	// (Int) The lifetime token count.
+	LifetimeTokenCount pulumi.IntInput `pulumi:"lifetimeTokenCount"`
+	// (String) The last modification time.
+	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
+	// (Int) The month-to-date cost count.
+	MonthToDateCostCount pulumi.IntInput `pulumi:"monthToDateCostCount"`
+	// (Int) The month-to-date token count.
+	MonthToDateTokenCount pulumi.IntInput `pulumi:"monthToDateTokenCount"`
+	// (String) The consumer name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The consumer nickname.
+	Nickname pulumi.StringInput `pulumi:"nickname"`
+}
+
+func (GetGatewayConsumersConsumerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayConsumersConsumer)(nil)).Elem()
+}
+
+func (i GetGatewayConsumersConsumerArgs) ToGetGatewayConsumersConsumerOutput() GetGatewayConsumersConsumerOutput {
+	return i.ToGetGatewayConsumersConsumerOutputWithContext(context.Background())
+}
+
+func (i GetGatewayConsumersConsumerArgs) ToGetGatewayConsumersConsumerOutputWithContext(ctx context.Context) GetGatewayConsumersConsumerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayConsumersConsumerOutput)
+}
+
+// GetGatewayConsumersConsumerArrayInput is an input type that accepts GetGatewayConsumersConsumerArray and GetGatewayConsumersConsumerArrayOutput values.
+// You can construct a concrete instance of `GetGatewayConsumersConsumerArrayInput` via:
+//
+//	GetGatewayConsumersConsumerArray{ GetGatewayConsumersConsumerArgs{...} }
+type GetGatewayConsumersConsumerArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayConsumersConsumerArrayOutput() GetGatewayConsumersConsumerArrayOutput
+	ToGetGatewayConsumersConsumerArrayOutputWithContext(context.Context) GetGatewayConsumersConsumerArrayOutput
+}
+
+type GetGatewayConsumersConsumerArray []GetGatewayConsumersConsumerInput
+
+func (GetGatewayConsumersConsumerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayConsumersConsumer)(nil)).Elem()
+}
+
+func (i GetGatewayConsumersConsumerArray) ToGetGatewayConsumersConsumerArrayOutput() GetGatewayConsumersConsumerArrayOutput {
+	return i.ToGetGatewayConsumersConsumerArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayConsumersConsumerArray) ToGetGatewayConsumersConsumerArrayOutputWithContext(ctx context.Context) GetGatewayConsumersConsumerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayConsumersConsumerArrayOutput)
+}
+
+type GetGatewayConsumersConsumerOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayConsumersConsumerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayConsumersConsumer)(nil)).Elem()
+}
+
+func (o GetGatewayConsumersConsumerOutput) ToGetGatewayConsumersConsumerOutput() GetGatewayConsumersConsumerOutput {
+	return o
+}
+
+func (o GetGatewayConsumersConsumerOutput) ToGetGatewayConsumersConsumerOutputWithContext(ctx context.Context) GetGatewayConsumersConsumerOutput {
+	return o
+}
+
+// (String) The models the consumer is allowed to access.
+func (o GetGatewayConsumersConsumerOutput) AllowedModels() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.AllowedModels }).(pulumi.StringOutput)
+}
+
+// The consumer group ID used to filter results.
+func (o GetGatewayConsumersConsumerOutput) ConsumerGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.ConsumerGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The consumer group name.
+func (o GetGatewayConsumersConsumerOutput) ConsumerGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.ConsumerGroupName }).(pulumi.StringOutput)
+}
+
+// (String) The creation time.
+func (o GetGatewayConsumersConsumerOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The consumer ID.
+func (o GetGatewayConsumersConsumerOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Int) The lifetime cost count.
+func (o GetGatewayConsumersConsumerOutput) LifetimeCostCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) int { return v.LifetimeCostCount }).(pulumi.IntOutput)
+}
+
+// (Int) The lifetime token count.
+func (o GetGatewayConsumersConsumerOutput) LifetimeTokenCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) int { return v.LifetimeTokenCount }).(pulumi.IntOutput)
+}
+
+// (String) The last modification time.
+func (o GetGatewayConsumersConsumerOutput) ModifyTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.ModifyTime }).(pulumi.StringOutput)
+}
+
+// (Int) The month-to-date cost count.
+func (o GetGatewayConsumersConsumerOutput) MonthToDateCostCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) int { return v.MonthToDateCostCount }).(pulumi.IntOutput)
+}
+
+// (Int) The month-to-date token count.
+func (o GetGatewayConsumersConsumerOutput) MonthToDateTokenCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) int { return v.MonthToDateTokenCount }).(pulumi.IntOutput)
+}
+
+// (String) The consumer name.
+func (o GetGatewayConsumersConsumerOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The consumer nickname.
+func (o GetGatewayConsumersConsumerOutput) Nickname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayConsumersConsumer) string { return v.Nickname }).(pulumi.StringOutput)
+}
+
+type GetGatewayConsumersConsumerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayConsumersConsumerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayConsumersConsumer)(nil)).Elem()
+}
+
+func (o GetGatewayConsumersConsumerArrayOutput) ToGetGatewayConsumersConsumerArrayOutput() GetGatewayConsumersConsumerArrayOutput {
+	return o
+}
+
+func (o GetGatewayConsumersConsumerArrayOutput) ToGetGatewayConsumersConsumerArrayOutputWithContext(ctx context.Context) GetGatewayConsumersConsumerArrayOutput {
+	return o
+}
+
+func (o GetGatewayConsumersConsumerArrayOutput) Index(i pulumi.IntInput) GetGatewayConsumersConsumerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayConsumersConsumer {
+		return vs[0].([]GetGatewayConsumersConsumer)[vs[1].(int)]
+	}).(GetGatewayConsumersConsumerOutput)
+}
+
+type GetGatewayCostRulesRule struct {
+	// (String) The cached-token cost points.
+	CacheCostPointsPerMillion string `pulumi:"cacheCostPointsPerMillion"`
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The cost rule ID.
+	Id string `pulumi:"id"`
+	// (String) The input cost points.
+	InputCostPointsPerMillion string `pulumi:"inputCostPointsPerMillion"`
+	// The model name.
+	ModelName string `pulumi:"modelName"`
+	// The model service ID.
+	ModelServiceId string `pulumi:"modelServiceId"`
+	// (String) The last modification time.
+	ModifyTime string `pulumi:"modifyTime"`
+	// (String) The output cost points.
+	OutputCostPointsPerMillion string `pulumi:"outputCostPointsPerMillion"`
+}
+
+// GetGatewayCostRulesRuleInput is an input type that accepts GetGatewayCostRulesRuleArgs and GetGatewayCostRulesRuleOutput values.
+// You can construct a concrete instance of `GetGatewayCostRulesRuleInput` via:
+//
+//	GetGatewayCostRulesRuleArgs{...}
+type GetGatewayCostRulesRuleInput interface {
+	pulumi.Input
+
+	ToGetGatewayCostRulesRuleOutput() GetGatewayCostRulesRuleOutput
+	ToGetGatewayCostRulesRuleOutputWithContext(context.Context) GetGatewayCostRulesRuleOutput
+}
+
+type GetGatewayCostRulesRuleArgs struct {
+	// (String) The cached-token cost points.
+	CacheCostPointsPerMillion pulumi.StringInput `pulumi:"cacheCostPointsPerMillion"`
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The cost rule ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The input cost points.
+	InputCostPointsPerMillion pulumi.StringInput `pulumi:"inputCostPointsPerMillion"`
+	// The model name.
+	ModelName pulumi.StringInput `pulumi:"modelName"`
+	// The model service ID.
+	ModelServiceId pulumi.StringInput `pulumi:"modelServiceId"`
+	// (String) The last modification time.
+	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
+	// (String) The output cost points.
+	OutputCostPointsPerMillion pulumi.StringInput `pulumi:"outputCostPointsPerMillion"`
+}
+
+func (GetGatewayCostRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayCostRulesRule)(nil)).Elem()
+}
+
+func (i GetGatewayCostRulesRuleArgs) ToGetGatewayCostRulesRuleOutput() GetGatewayCostRulesRuleOutput {
+	return i.ToGetGatewayCostRulesRuleOutputWithContext(context.Background())
+}
+
+func (i GetGatewayCostRulesRuleArgs) ToGetGatewayCostRulesRuleOutputWithContext(ctx context.Context) GetGatewayCostRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayCostRulesRuleOutput)
+}
+
+// GetGatewayCostRulesRuleArrayInput is an input type that accepts GetGatewayCostRulesRuleArray and GetGatewayCostRulesRuleArrayOutput values.
+// You can construct a concrete instance of `GetGatewayCostRulesRuleArrayInput` via:
+//
+//	GetGatewayCostRulesRuleArray{ GetGatewayCostRulesRuleArgs{...} }
+type GetGatewayCostRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayCostRulesRuleArrayOutput() GetGatewayCostRulesRuleArrayOutput
+	ToGetGatewayCostRulesRuleArrayOutputWithContext(context.Context) GetGatewayCostRulesRuleArrayOutput
+}
+
+type GetGatewayCostRulesRuleArray []GetGatewayCostRulesRuleInput
+
+func (GetGatewayCostRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayCostRulesRule)(nil)).Elem()
+}
+
+func (i GetGatewayCostRulesRuleArray) ToGetGatewayCostRulesRuleArrayOutput() GetGatewayCostRulesRuleArrayOutput {
+	return i.ToGetGatewayCostRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayCostRulesRuleArray) ToGetGatewayCostRulesRuleArrayOutputWithContext(ctx context.Context) GetGatewayCostRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayCostRulesRuleArrayOutput)
+}
+
+type GetGatewayCostRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayCostRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayCostRulesRule)(nil)).Elem()
+}
+
+func (o GetGatewayCostRulesRuleOutput) ToGetGatewayCostRulesRuleOutput() GetGatewayCostRulesRuleOutput {
+	return o
+}
+
+func (o GetGatewayCostRulesRuleOutput) ToGetGatewayCostRulesRuleOutputWithContext(ctx context.Context) GetGatewayCostRulesRuleOutput {
+	return o
+}
+
+// (String) The cached-token cost points.
+func (o GetGatewayCostRulesRuleOutput) CacheCostPointsPerMillion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.CacheCostPointsPerMillion }).(pulumi.StringOutput)
+}
+
+// (String) The creation time.
+func (o GetGatewayCostRulesRuleOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The cost rule ID.
+func (o GetGatewayCostRulesRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The input cost points.
+func (o GetGatewayCostRulesRuleOutput) InputCostPointsPerMillion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.InputCostPointsPerMillion }).(pulumi.StringOutput)
+}
+
+// The model name.
+func (o GetGatewayCostRulesRuleOutput) ModelName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.ModelName }).(pulumi.StringOutput)
+}
+
+// The model service ID.
+func (o GetGatewayCostRulesRuleOutput) ModelServiceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.ModelServiceId }).(pulumi.StringOutput)
+}
+
+// (String) The last modification time.
+func (o GetGatewayCostRulesRuleOutput) ModifyTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.ModifyTime }).(pulumi.StringOutput)
+}
+
+// (String) The output cost points.
+func (o GetGatewayCostRulesRuleOutput) OutputCostPointsPerMillion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayCostRulesRule) string { return v.OutputCostPointsPerMillion }).(pulumi.StringOutput)
+}
+
+type GetGatewayCostRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayCostRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayCostRulesRule)(nil)).Elem()
+}
+
+func (o GetGatewayCostRulesRuleArrayOutput) ToGetGatewayCostRulesRuleArrayOutput() GetGatewayCostRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetGatewayCostRulesRuleArrayOutput) ToGetGatewayCostRulesRuleArrayOutputWithContext(ctx context.Context) GetGatewayCostRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetGatewayCostRulesRuleArrayOutput) Index(i pulumi.IntInput) GetGatewayCostRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayCostRulesRule {
+		return vs[0].([]GetGatewayCostRulesRule)[vs[1].(int)]
+	}).(GetGatewayCostRulesRuleOutput)
+}
+
+type GetGatewayModelApisApi struct {
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The forced model.
+	ForceModel string `pulumi:"forceModel"`
+	// (String) The model API ID.
+	Id string `pulumi:"id"`
+	// (String) The invocation endpoint.
+	InvokeEndpoint string `pulumi:"invokeEndpoint"`
+	// The model category. Valid values: `text`, `embedding`, `rerank`.
+	ModelCategory string `pulumi:"modelCategory"`
+	// The model API name.
+	Name string `pulumi:"name"`
+	// The path prefix.
+	PathPrefix string `pulumi:"pathPrefix"`
+	// The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+	Protocol string `pulumi:"protocol"`
+	// (String) The input recording configuration.
+	RecordInput string `pulumi:"recordInput"`
+	// (String) The output recording configuration.
+	RecordOutput string `pulumi:"recordOutput"`
+	// (String) The routing rules as JSON.
+	RouteRules string `pulumi:"routeRules"`
+	// The status.
+	Status string `pulumi:"status"`
+}
+
+// GetGatewayModelApisApiInput is an input type that accepts GetGatewayModelApisApiArgs and GetGatewayModelApisApiOutput values.
+// You can construct a concrete instance of `GetGatewayModelApisApiInput` via:
+//
+//	GetGatewayModelApisApiArgs{...}
+type GetGatewayModelApisApiInput interface {
+	pulumi.Input
+
+	ToGetGatewayModelApisApiOutput() GetGatewayModelApisApiOutput
+	ToGetGatewayModelApisApiOutputWithContext(context.Context) GetGatewayModelApisApiOutput
+}
+
+type GetGatewayModelApisApiArgs struct {
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The forced model.
+	ForceModel pulumi.StringInput `pulumi:"forceModel"`
+	// (String) The model API ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The invocation endpoint.
+	InvokeEndpoint pulumi.StringInput `pulumi:"invokeEndpoint"`
+	// The model category. Valid values: `text`, `embedding`, `rerank`.
+	ModelCategory pulumi.StringInput `pulumi:"modelCategory"`
+	// The model API name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The path prefix.
+	PathPrefix pulumi.StringInput `pulumi:"pathPrefix"`
+	// The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// (String) The input recording configuration.
+	RecordInput pulumi.StringInput `pulumi:"recordInput"`
+	// (String) The output recording configuration.
+	RecordOutput pulumi.StringInput `pulumi:"recordOutput"`
+	// (String) The routing rules as JSON.
+	RouteRules pulumi.StringInput `pulumi:"routeRules"`
+	// The status.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetGatewayModelApisApiArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayModelApisApi)(nil)).Elem()
+}
+
+func (i GetGatewayModelApisApiArgs) ToGetGatewayModelApisApiOutput() GetGatewayModelApisApiOutput {
+	return i.ToGetGatewayModelApisApiOutputWithContext(context.Background())
+}
+
+func (i GetGatewayModelApisApiArgs) ToGetGatewayModelApisApiOutputWithContext(ctx context.Context) GetGatewayModelApisApiOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayModelApisApiOutput)
+}
+
+// GetGatewayModelApisApiArrayInput is an input type that accepts GetGatewayModelApisApiArray and GetGatewayModelApisApiArrayOutput values.
+// You can construct a concrete instance of `GetGatewayModelApisApiArrayInput` via:
+//
+//	GetGatewayModelApisApiArray{ GetGatewayModelApisApiArgs{...} }
+type GetGatewayModelApisApiArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayModelApisApiArrayOutput() GetGatewayModelApisApiArrayOutput
+	ToGetGatewayModelApisApiArrayOutputWithContext(context.Context) GetGatewayModelApisApiArrayOutput
+}
+
+type GetGatewayModelApisApiArray []GetGatewayModelApisApiInput
+
+func (GetGatewayModelApisApiArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayModelApisApi)(nil)).Elem()
+}
+
+func (i GetGatewayModelApisApiArray) ToGetGatewayModelApisApiArrayOutput() GetGatewayModelApisApiArrayOutput {
+	return i.ToGetGatewayModelApisApiArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayModelApisApiArray) ToGetGatewayModelApisApiArrayOutputWithContext(ctx context.Context) GetGatewayModelApisApiArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayModelApisApiArrayOutput)
+}
+
+type GetGatewayModelApisApiOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayModelApisApiOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayModelApisApi)(nil)).Elem()
+}
+
+func (o GetGatewayModelApisApiOutput) ToGetGatewayModelApisApiOutput() GetGatewayModelApisApiOutput {
+	return o
+}
+
+func (o GetGatewayModelApisApiOutput) ToGetGatewayModelApisApiOutputWithContext(ctx context.Context) GetGatewayModelApisApiOutput {
+	return o
+}
+
+// (String) The creation time.
+func (o GetGatewayModelApisApiOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The forced model.
+func (o GetGatewayModelApisApiOutput) ForceModel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.ForceModel }).(pulumi.StringOutput)
+}
+
+// (String) The model API ID.
+func (o GetGatewayModelApisApiOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The invocation endpoint.
+func (o GetGatewayModelApisApiOutput) InvokeEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.InvokeEndpoint }).(pulumi.StringOutput)
+}
+
+// The model category. Valid values: `text`, `embedding`, `rerank`.
+func (o GetGatewayModelApisApiOutput) ModelCategory() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.ModelCategory }).(pulumi.StringOutput)
+}
+
+// The model API name.
+func (o GetGatewayModelApisApiOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The path prefix.
+func (o GetGatewayModelApisApiOutput) PathPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.PathPrefix }).(pulumi.StringOutput)
+}
+
+// The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+func (o GetGatewayModelApisApiOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// (String) The input recording configuration.
+func (o GetGatewayModelApisApiOutput) RecordInput() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.RecordInput }).(pulumi.StringOutput)
+}
+
+// (String) The output recording configuration.
+func (o GetGatewayModelApisApiOutput) RecordOutput() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.RecordOutput }).(pulumi.StringOutput)
+}
+
+// (String) The routing rules as JSON.
+func (o GetGatewayModelApisApiOutput) RouteRules() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.RouteRules }).(pulumi.StringOutput)
+}
+
+// The status.
+func (o GetGatewayModelApisApiOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelApisApi) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetGatewayModelApisApiArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayModelApisApiArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayModelApisApi)(nil)).Elem()
+}
+
+func (o GetGatewayModelApisApiArrayOutput) ToGetGatewayModelApisApiArrayOutput() GetGatewayModelApisApiArrayOutput {
+	return o
+}
+
+func (o GetGatewayModelApisApiArrayOutput) ToGetGatewayModelApisApiArrayOutputWithContext(ctx context.Context) GetGatewayModelApisApiArrayOutput {
+	return o
+}
+
+func (o GetGatewayModelApisApiArrayOutput) Index(i pulumi.IntInput) GetGatewayModelApisApiOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayModelApisApi {
+		return vs[0].([]GetGatewayModelApisApi)[vs[1].(int)]
+	}).(GetGatewayModelApisApiOutput)
+}
+
+type GetGatewayModelServicesService struct {
+	// (String) The upstream service URL.
+	BaseUrl string `pulumi:"baseUrl"`
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The model service ID.
+	Id string `pulumi:"id"`
+	// (String) The input cost points.
+	InputCostPointsPerMillion string `pulumi:"inputCostPointsPerMillion"`
+	// The model category. Valid values: `text`, `embedding`, `rerank`.
+	ModelCategory string `pulumi:"modelCategory"`
+	// The model service name.
+	Name string `pulumi:"name"`
+	// (String) The output cost points.
+	OutputCostPointsPerMillion string `pulumi:"outputCostPointsPerMillion"`
+	// The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+	Protocol string `pulumi:"protocol"`
+	// (String) The per-request cost points.
+	RequestCostPoints string `pulumi:"requestCostPoints"`
+	// The status.
+	Status string `pulumi:"status"`
+	// (String) The model service vendor.
+	Vendor string `pulumi:"vendor"`
+}
+
+// GetGatewayModelServicesServiceInput is an input type that accepts GetGatewayModelServicesServiceArgs and GetGatewayModelServicesServiceOutput values.
+// You can construct a concrete instance of `GetGatewayModelServicesServiceInput` via:
+//
+//	GetGatewayModelServicesServiceArgs{...}
+type GetGatewayModelServicesServiceInput interface {
+	pulumi.Input
+
+	ToGetGatewayModelServicesServiceOutput() GetGatewayModelServicesServiceOutput
+	ToGetGatewayModelServicesServiceOutputWithContext(context.Context) GetGatewayModelServicesServiceOutput
+}
+
+type GetGatewayModelServicesServiceArgs struct {
+	// (String) The upstream service URL.
+	BaseUrl pulumi.StringInput `pulumi:"baseUrl"`
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The model service ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The input cost points.
+	InputCostPointsPerMillion pulumi.StringInput `pulumi:"inputCostPointsPerMillion"`
+	// The model category. Valid values: `text`, `embedding`, `rerank`.
+	ModelCategory pulumi.StringInput `pulumi:"modelCategory"`
+	// The model service name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The output cost points.
+	OutputCostPointsPerMillion pulumi.StringInput `pulumi:"outputCostPointsPerMillion"`
+	// The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// (String) The per-request cost points.
+	RequestCostPoints pulumi.StringInput `pulumi:"requestCostPoints"`
+	// The status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The model service vendor.
+	Vendor pulumi.StringInput `pulumi:"vendor"`
+}
+
+func (GetGatewayModelServicesServiceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayModelServicesService)(nil)).Elem()
+}
+
+func (i GetGatewayModelServicesServiceArgs) ToGetGatewayModelServicesServiceOutput() GetGatewayModelServicesServiceOutput {
+	return i.ToGetGatewayModelServicesServiceOutputWithContext(context.Background())
+}
+
+func (i GetGatewayModelServicesServiceArgs) ToGetGatewayModelServicesServiceOutputWithContext(ctx context.Context) GetGatewayModelServicesServiceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayModelServicesServiceOutput)
+}
+
+// GetGatewayModelServicesServiceArrayInput is an input type that accepts GetGatewayModelServicesServiceArray and GetGatewayModelServicesServiceArrayOutput values.
+// You can construct a concrete instance of `GetGatewayModelServicesServiceArrayInput` via:
+//
+//	GetGatewayModelServicesServiceArray{ GetGatewayModelServicesServiceArgs{...} }
+type GetGatewayModelServicesServiceArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayModelServicesServiceArrayOutput() GetGatewayModelServicesServiceArrayOutput
+	ToGetGatewayModelServicesServiceArrayOutputWithContext(context.Context) GetGatewayModelServicesServiceArrayOutput
+}
+
+type GetGatewayModelServicesServiceArray []GetGatewayModelServicesServiceInput
+
+func (GetGatewayModelServicesServiceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayModelServicesService)(nil)).Elem()
+}
+
+func (i GetGatewayModelServicesServiceArray) ToGetGatewayModelServicesServiceArrayOutput() GetGatewayModelServicesServiceArrayOutput {
+	return i.ToGetGatewayModelServicesServiceArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayModelServicesServiceArray) ToGetGatewayModelServicesServiceArrayOutputWithContext(ctx context.Context) GetGatewayModelServicesServiceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayModelServicesServiceArrayOutput)
+}
+
+type GetGatewayModelServicesServiceOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayModelServicesServiceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayModelServicesService)(nil)).Elem()
+}
+
+func (o GetGatewayModelServicesServiceOutput) ToGetGatewayModelServicesServiceOutput() GetGatewayModelServicesServiceOutput {
+	return o
+}
+
+func (o GetGatewayModelServicesServiceOutput) ToGetGatewayModelServicesServiceOutputWithContext(ctx context.Context) GetGatewayModelServicesServiceOutput {
+	return o
+}
+
+// (String) The upstream service URL.
+func (o GetGatewayModelServicesServiceOutput) BaseUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.BaseUrl }).(pulumi.StringOutput)
+}
+
+// (String) The creation time.
+func (o GetGatewayModelServicesServiceOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The model service ID.
+func (o GetGatewayModelServicesServiceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The input cost points.
+func (o GetGatewayModelServicesServiceOutput) InputCostPointsPerMillion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.InputCostPointsPerMillion }).(pulumi.StringOutput)
+}
+
+// The model category. Valid values: `text`, `embedding`, `rerank`.
+func (o GetGatewayModelServicesServiceOutput) ModelCategory() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.ModelCategory }).(pulumi.StringOutput)
+}
+
+// The model service name.
+func (o GetGatewayModelServicesServiceOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The output cost points.
+func (o GetGatewayModelServicesServiceOutput) OutputCostPointsPerMillion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.OutputCostPointsPerMillion }).(pulumi.StringOutput)
+}
+
+// The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+func (o GetGatewayModelServicesServiceOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// (String) The per-request cost points.
+func (o GetGatewayModelServicesServiceOutput) RequestCostPoints() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.RequestCostPoints }).(pulumi.StringOutput)
+}
+
+// The status.
+func (o GetGatewayModelServicesServiceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The model service vendor.
+func (o GetGatewayModelServicesServiceOutput) Vendor() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayModelServicesService) string { return v.Vendor }).(pulumi.StringOutput)
+}
+
+type GetGatewayModelServicesServiceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayModelServicesServiceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayModelServicesService)(nil)).Elem()
+}
+
+func (o GetGatewayModelServicesServiceArrayOutput) ToGetGatewayModelServicesServiceArrayOutput() GetGatewayModelServicesServiceArrayOutput {
+	return o
+}
+
+func (o GetGatewayModelServicesServiceArrayOutput) ToGetGatewayModelServicesServiceArrayOutputWithContext(ctx context.Context) GetGatewayModelServicesServiceArrayOutput {
+	return o
+}
+
+func (o GetGatewayModelServicesServiceArrayOutput) Index(i pulumi.IntInput) GetGatewayModelServicesServiceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayModelServicesService {
+		return vs[0].([]GetGatewayModelServicesService)[vs[1].(int)]
+	}).(GetGatewayModelServicesServiceOutput)
+}
+
+type GetGatewayRateLimitPoliciesPolicy struct {
+	// (String) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The policy ID.
+	Id string `pulumi:"id"`
+	// (String) The last modification time.
+	ModifyTime string `pulumi:"modifyTime"`
+	// (String) The policy type.
+	PolicyType string `pulumi:"policyType"`
+	// (String) The maximum requests per minute.
+	RateLimitRpm string `pulumi:"rateLimitRpm"`
+	// (String) The maximum tokens per minute.
+	RateLimitTpm string `pulumi:"rateLimitTpm"`
+	// The consumer group or consumer ID.
+	ScopeRefId string `pulumi:"scopeRefId"`
+	// The rate limit dimension. Valid values: `ConsumerGroup`, `Consumer`.
+	ScopeType string `pulumi:"scopeType"`
+	// (String) The policy status.
+	Status string `pulumi:"status"`
+}
+
+// GetGatewayRateLimitPoliciesPolicyInput is an input type that accepts GetGatewayRateLimitPoliciesPolicyArgs and GetGatewayRateLimitPoliciesPolicyOutput values.
+// You can construct a concrete instance of `GetGatewayRateLimitPoliciesPolicyInput` via:
+//
+//	GetGatewayRateLimitPoliciesPolicyArgs{...}
+type GetGatewayRateLimitPoliciesPolicyInput interface {
+	pulumi.Input
+
+	ToGetGatewayRateLimitPoliciesPolicyOutput() GetGatewayRateLimitPoliciesPolicyOutput
+	ToGetGatewayRateLimitPoliciesPolicyOutputWithContext(context.Context) GetGatewayRateLimitPoliciesPolicyOutput
+}
+
+type GetGatewayRateLimitPoliciesPolicyArgs struct {
+	// (String) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The policy ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The last modification time.
+	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
+	// (String) The policy type.
+	PolicyType pulumi.StringInput `pulumi:"policyType"`
+	// (String) The maximum requests per minute.
+	RateLimitRpm pulumi.StringInput `pulumi:"rateLimitRpm"`
+	// (String) The maximum tokens per minute.
+	RateLimitTpm pulumi.StringInput `pulumi:"rateLimitTpm"`
+	// The consumer group or consumer ID.
+	ScopeRefId pulumi.StringInput `pulumi:"scopeRefId"`
+	// The rate limit dimension. Valid values: `ConsumerGroup`, `Consumer`.
+	ScopeType pulumi.StringInput `pulumi:"scopeType"`
+	// (String) The policy status.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetGatewayRateLimitPoliciesPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayRateLimitPoliciesPolicy)(nil)).Elem()
+}
+
+func (i GetGatewayRateLimitPoliciesPolicyArgs) ToGetGatewayRateLimitPoliciesPolicyOutput() GetGatewayRateLimitPoliciesPolicyOutput {
+	return i.ToGetGatewayRateLimitPoliciesPolicyOutputWithContext(context.Background())
+}
+
+func (i GetGatewayRateLimitPoliciesPolicyArgs) ToGetGatewayRateLimitPoliciesPolicyOutputWithContext(ctx context.Context) GetGatewayRateLimitPoliciesPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayRateLimitPoliciesPolicyOutput)
+}
+
+// GetGatewayRateLimitPoliciesPolicyArrayInput is an input type that accepts GetGatewayRateLimitPoliciesPolicyArray and GetGatewayRateLimitPoliciesPolicyArrayOutput values.
+// You can construct a concrete instance of `GetGatewayRateLimitPoliciesPolicyArrayInput` via:
+//
+//	GetGatewayRateLimitPoliciesPolicyArray{ GetGatewayRateLimitPoliciesPolicyArgs{...} }
+type GetGatewayRateLimitPoliciesPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetGatewayRateLimitPoliciesPolicyArrayOutput() GetGatewayRateLimitPoliciesPolicyArrayOutput
+	ToGetGatewayRateLimitPoliciesPolicyArrayOutputWithContext(context.Context) GetGatewayRateLimitPoliciesPolicyArrayOutput
+}
+
+type GetGatewayRateLimitPoliciesPolicyArray []GetGatewayRateLimitPoliciesPolicyInput
+
+func (GetGatewayRateLimitPoliciesPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayRateLimitPoliciesPolicy)(nil)).Elem()
+}
+
+func (i GetGatewayRateLimitPoliciesPolicyArray) ToGetGatewayRateLimitPoliciesPolicyArrayOutput() GetGatewayRateLimitPoliciesPolicyArrayOutput {
+	return i.ToGetGatewayRateLimitPoliciesPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetGatewayRateLimitPoliciesPolicyArray) ToGetGatewayRateLimitPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetGatewayRateLimitPoliciesPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayRateLimitPoliciesPolicyArrayOutput)
+}
+
+type GetGatewayRateLimitPoliciesPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayRateLimitPoliciesPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGatewayRateLimitPoliciesPolicy)(nil)).Elem()
+}
+
+func (o GetGatewayRateLimitPoliciesPolicyOutput) ToGetGatewayRateLimitPoliciesPolicyOutput() GetGatewayRateLimitPoliciesPolicyOutput {
+	return o
+}
+
+func (o GetGatewayRateLimitPoliciesPolicyOutput) ToGetGatewayRateLimitPoliciesPolicyOutputWithContext(ctx context.Context) GetGatewayRateLimitPoliciesPolicyOutput {
+	return o
+}
+
+// (String) The creation time.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The policy ID.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The last modification time.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) ModifyTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.ModifyTime }).(pulumi.StringOutput)
+}
+
+// (String) The policy type.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) PolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
+}
+
+// (String) The maximum requests per minute.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) RateLimitRpm() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.RateLimitRpm }).(pulumi.StringOutput)
+}
+
+// (String) The maximum tokens per minute.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) RateLimitTpm() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.RateLimitTpm }).(pulumi.StringOutput)
+}
+
+// The consumer group or consumer ID.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) ScopeRefId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.ScopeRefId }).(pulumi.StringOutput)
+}
+
+// The rate limit dimension. Valid values: `ConsumerGroup`, `Consumer`.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) ScopeType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.ScopeType }).(pulumi.StringOutput)
+}
+
+// (String) The policy status.
+func (o GetGatewayRateLimitPoliciesPolicyOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayRateLimitPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetGatewayRateLimitPoliciesPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGatewayRateLimitPoliciesPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGatewayRateLimitPoliciesPolicy)(nil)).Elem()
+}
+
+func (o GetGatewayRateLimitPoliciesPolicyArrayOutput) ToGetGatewayRateLimitPoliciesPolicyArrayOutput() GetGatewayRateLimitPoliciesPolicyArrayOutput {
+	return o
+}
+
+func (o GetGatewayRateLimitPoliciesPolicyArrayOutput) ToGetGatewayRateLimitPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetGatewayRateLimitPoliciesPolicyArrayOutput {
+	return o
+}
+
+func (o GetGatewayRateLimitPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetGatewayRateLimitPoliciesPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayRateLimitPoliciesPolicy {
+		return vs[0].([]GetGatewayRateLimitPoliciesPolicy)[vs[1].(int)]
+	}).(GetGatewayRateLimitPoliciesPolicyOutput)
+}
+
 type GetGlobalDatabaseNetworksNetwork struct {
-	// The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
 	CreateTime string `pulumi:"createTime"`
 	// The details of each cluster in the Global Database Network.
 	DbClusters []GetGlobalDatabaseNetworksNetworkDbCluster `pulumi:"dbClusters"`
-	// The type of the database engine. Only MySQL is supported.
+	// (String) The type of the database engine. Only MySQL is supported.
 	DbType string `pulumi:"dbType"`
-	// The version number of the database engine. Only the 8.0 version is supported.
+	// (String) The version number of the database engine. Only the 8.0 version is supported.
 	DbVersion string `pulumi:"dbVersion"`
 	// The description of the Global Database Network.
 	Description string `pulumi:"description"`
 	// The ID of the Global Database Network.
 	GdnId string `pulumi:"gdnId"`
-	// The ID of the Global Database Network.
+	// (String, Available since v2.8.0) The version of the Global Database Network.
+	GdnVersion string `pulumi:"gdnVersion"`
+	// (String) The ID of the Global Database Network.
 	Id string `pulumi:"id"`
 	// The status of the Global Database Network. Valid values:
 	Status string `pulumi:"status"`
@@ -2875,19 +5904,21 @@ type GetGlobalDatabaseNetworksNetworkInput interface {
 }
 
 type GetGlobalDatabaseNetworksNetworkArgs struct {
-	// The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The details of each cluster in the Global Database Network.
 	DbClusters GetGlobalDatabaseNetworksNetworkDbClusterArrayInput `pulumi:"dbClusters"`
-	// The type of the database engine. Only MySQL is supported.
+	// (String) The type of the database engine. Only MySQL is supported.
 	DbType pulumi.StringInput `pulumi:"dbType"`
-	// The version number of the database engine. Only the 8.0 version is supported.
+	// (String) The version number of the database engine. Only the 8.0 version is supported.
 	DbVersion pulumi.StringInput `pulumi:"dbVersion"`
 	// The description of the Global Database Network.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Global Database Network.
 	GdnId pulumi.StringInput `pulumi:"gdnId"`
-	// The ID of the Global Database Network.
+	// (String, Available since v2.8.0) The version of the Global Database Network.
+	GdnVersion pulumi.StringInput `pulumi:"gdnVersion"`
+	// (String) The ID of the Global Database Network.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of the Global Database Network. Valid values:
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2944,7 +5975,7 @@ func (o GetGlobalDatabaseNetworksNetworkOutput) ToGetGlobalDatabaseNetworksNetwo
 	return o
 }
 
-// The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
 func (o GetGlobalDatabaseNetworksNetworkOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetwork) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -2956,12 +5987,12 @@ func (o GetGlobalDatabaseNetworksNetworkOutput) DbClusters() GetGlobalDatabaseNe
 	}).(GetGlobalDatabaseNetworksNetworkDbClusterArrayOutput)
 }
 
-// The type of the database engine. Only MySQL is supported.
+// (String) The type of the database engine. Only MySQL is supported.
 func (o GetGlobalDatabaseNetworksNetworkOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetwork) string { return v.DbType }).(pulumi.StringOutput)
 }
 
-// The version number of the database engine. Only the 8.0 version is supported.
+// (String) The version number of the database engine. Only the 8.0 version is supported.
 func (o GetGlobalDatabaseNetworksNetworkOutput) DbVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetwork) string { return v.DbVersion }).(pulumi.StringOutput)
 }
@@ -2976,7 +6007,12 @@ func (o GetGlobalDatabaseNetworksNetworkOutput) GdnId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetwork) string { return v.GdnId }).(pulumi.StringOutput)
 }
 
-// The ID of the Global Database Network.
+// (String, Available since v2.8.0) The version of the Global Database Network.
+func (o GetGlobalDatabaseNetworksNetworkOutput) GdnVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetwork) string { return v.GdnVersion }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Global Database Network.
 func (o GetGlobalDatabaseNetworksNetworkOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetwork) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3009,9 +6045,9 @@ func (o GetGlobalDatabaseNetworksNetworkArrayOutput) Index(i pulumi.IntInput) Ge
 type GetGlobalDatabaseNetworksNetworkDbCluster struct {
 	// The ID of the cluster.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The region ID of the cluster.
+	// (String) The region ID of the cluster.
 	RegionId string `pulumi:"regionId"`
-	// The role of the cluster.
+	// (String) The role of the cluster.
 	Role string `pulumi:"role"`
 }
 
@@ -3029,9 +6065,9 @@ type GetGlobalDatabaseNetworksNetworkDbClusterInput interface {
 type GetGlobalDatabaseNetworksNetworkDbClusterArgs struct {
 	// The ID of the cluster.
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
-	// The region ID of the cluster.
+	// (String) The region ID of the cluster.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The role of the cluster.
+	// (String) The role of the cluster.
 	Role pulumi.StringInput `pulumi:"role"`
 }
 
@@ -3091,12 +6127,12 @@ func (o GetGlobalDatabaseNetworksNetworkDbClusterOutput) DbClusterId() pulumi.St
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetworkDbCluster) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The region ID of the cluster.
+// (String) The region ID of the cluster.
 func (o GetGlobalDatabaseNetworksNetworkDbClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetworkDbCluster) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The role of the cluster.
+// (String) The role of the cluster.
 func (o GetGlobalDatabaseNetworksNetworkDbClusterOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksNetworkDbCluster) string { return v.Role }).(pulumi.StringOutput)
 }
@@ -3119,6 +6155,365 @@ func (o GetGlobalDatabaseNetworksNetworkDbClusterArrayOutput) Index(i pulumi.Int
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGlobalDatabaseNetworksNetworkDbCluster {
 		return vs[0].([]GetGlobalDatabaseNetworksNetworkDbCluster)[vs[1].(int)]
 	}).(GetGlobalDatabaseNetworksNetworkDbClusterOutput)
+}
+
+type GetKnowledgeBasesBasis struct {
+	// (Int) The number of AI applications bound to the knowledge base.
+	BindingAppCount int `pulumi:"bindingAppCount"`
+	// (String) The creation time of the knowledge base.
+	CreationTime string `pulumi:"creationTime"`
+	// (String) The description of the knowledge base.
+	Description string `pulumi:"description"`
+	// (String) The ID of the knowledge base.
+	KnowledgeBaseId string `pulumi:"knowledgeBaseId"`
+	// (String) The type of the knowledge base.
+	KnowledgeBaseType string `pulumi:"knowledgeBaseType"`
+	// The ID of the knowledge space whose knowledge bases are queried.
+	KnowledgeSpaceId string `pulumi:"knowledgeSpaceId"`
+	// (String) The name of the knowledge base.
+	Name string `pulumi:"name"`
+	// The status of the knowledge bases to query. Valid values:
+	// - `Activation`
+	Status string `pulumi:"status"`
+	// (Int) The total number of documents in the knowledge base.
+	TotalDocs int `pulumi:"totalDocs"`
+	// (Int) The total size of the knowledge base documents, in bytes.
+	TotalSizeBytes int `pulumi:"totalSizeBytes"`
+}
+
+// GetKnowledgeBasesBasisInput is an input type that accepts GetKnowledgeBasesBasisArgs and GetKnowledgeBasesBasisOutput values.
+// You can construct a concrete instance of `GetKnowledgeBasesBasisInput` via:
+//
+//	GetKnowledgeBasesBasisArgs{...}
+type GetKnowledgeBasesBasisInput interface {
+	pulumi.Input
+
+	ToGetKnowledgeBasesBasisOutput() GetKnowledgeBasesBasisOutput
+	ToGetKnowledgeBasesBasisOutputWithContext(context.Context) GetKnowledgeBasesBasisOutput
+}
+
+type GetKnowledgeBasesBasisArgs struct {
+	// (Int) The number of AI applications bound to the knowledge base.
+	BindingAppCount pulumi.IntInput `pulumi:"bindingAppCount"`
+	// (String) The creation time of the knowledge base.
+	CreationTime pulumi.StringInput `pulumi:"creationTime"`
+	// (String) The description of the knowledge base.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The ID of the knowledge base.
+	KnowledgeBaseId pulumi.StringInput `pulumi:"knowledgeBaseId"`
+	// (String) The type of the knowledge base.
+	KnowledgeBaseType pulumi.StringInput `pulumi:"knowledgeBaseType"`
+	// The ID of the knowledge space whose knowledge bases are queried.
+	KnowledgeSpaceId pulumi.StringInput `pulumi:"knowledgeSpaceId"`
+	// (String) The name of the knowledge base.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The status of the knowledge bases to query. Valid values:
+	// - `Activation`
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Int) The total number of documents in the knowledge base.
+	TotalDocs pulumi.IntInput `pulumi:"totalDocs"`
+	// (Int) The total size of the knowledge base documents, in bytes.
+	TotalSizeBytes pulumi.IntInput `pulumi:"totalSizeBytes"`
+}
+
+func (GetKnowledgeBasesBasisArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKnowledgeBasesBasis)(nil)).Elem()
+}
+
+func (i GetKnowledgeBasesBasisArgs) ToGetKnowledgeBasesBasisOutput() GetKnowledgeBasesBasisOutput {
+	return i.ToGetKnowledgeBasesBasisOutputWithContext(context.Background())
+}
+
+func (i GetKnowledgeBasesBasisArgs) ToGetKnowledgeBasesBasisOutputWithContext(ctx context.Context) GetKnowledgeBasesBasisOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKnowledgeBasesBasisOutput)
+}
+
+// GetKnowledgeBasesBasisArrayInput is an input type that accepts GetKnowledgeBasesBasisArray and GetKnowledgeBasesBasisArrayOutput values.
+// You can construct a concrete instance of `GetKnowledgeBasesBasisArrayInput` via:
+//
+//	GetKnowledgeBasesBasisArray{ GetKnowledgeBasesBasisArgs{...} }
+type GetKnowledgeBasesBasisArrayInput interface {
+	pulumi.Input
+
+	ToGetKnowledgeBasesBasisArrayOutput() GetKnowledgeBasesBasisArrayOutput
+	ToGetKnowledgeBasesBasisArrayOutputWithContext(context.Context) GetKnowledgeBasesBasisArrayOutput
+}
+
+type GetKnowledgeBasesBasisArray []GetKnowledgeBasesBasisInput
+
+func (GetKnowledgeBasesBasisArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKnowledgeBasesBasis)(nil)).Elem()
+}
+
+func (i GetKnowledgeBasesBasisArray) ToGetKnowledgeBasesBasisArrayOutput() GetKnowledgeBasesBasisArrayOutput {
+	return i.ToGetKnowledgeBasesBasisArrayOutputWithContext(context.Background())
+}
+
+func (i GetKnowledgeBasesBasisArray) ToGetKnowledgeBasesBasisArrayOutputWithContext(ctx context.Context) GetKnowledgeBasesBasisArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKnowledgeBasesBasisArrayOutput)
+}
+
+type GetKnowledgeBasesBasisOutput struct{ *pulumi.OutputState }
+
+func (GetKnowledgeBasesBasisOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKnowledgeBasesBasis)(nil)).Elem()
+}
+
+func (o GetKnowledgeBasesBasisOutput) ToGetKnowledgeBasesBasisOutput() GetKnowledgeBasesBasisOutput {
+	return o
+}
+
+func (o GetKnowledgeBasesBasisOutput) ToGetKnowledgeBasesBasisOutputWithContext(ctx context.Context) GetKnowledgeBasesBasisOutput {
+	return o
+}
+
+// (Int) The number of AI applications bound to the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) BindingAppCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) int { return v.BindingAppCount }).(pulumi.IntOutput)
+}
+
+// (String) The creation time of the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) CreationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.CreationTime }).(pulumi.StringOutput)
+}
+
+// (String) The description of the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) KnowledgeBaseId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.KnowledgeBaseId }).(pulumi.StringOutput)
+}
+
+// (String) The type of the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) KnowledgeBaseType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.KnowledgeBaseType }).(pulumi.StringOutput)
+}
+
+// The ID of the knowledge space whose knowledge bases are queried.
+func (o GetKnowledgeBasesBasisOutput) KnowledgeSpaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.KnowledgeSpaceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The status of the knowledge bases to query. Valid values:
+// - `Activation`
+func (o GetKnowledgeBasesBasisOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (Int) The total number of documents in the knowledge base.
+func (o GetKnowledgeBasesBasisOutput) TotalDocs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) int { return v.TotalDocs }).(pulumi.IntOutput)
+}
+
+// (Int) The total size of the knowledge base documents, in bytes.
+func (o GetKnowledgeBasesBasisOutput) TotalSizeBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKnowledgeBasesBasis) int { return v.TotalSizeBytes }).(pulumi.IntOutput)
+}
+
+type GetKnowledgeBasesBasisArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKnowledgeBasesBasisArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKnowledgeBasesBasis)(nil)).Elem()
+}
+
+func (o GetKnowledgeBasesBasisArrayOutput) ToGetKnowledgeBasesBasisArrayOutput() GetKnowledgeBasesBasisArrayOutput {
+	return o
+}
+
+func (o GetKnowledgeBasesBasisArrayOutput) ToGetKnowledgeBasesBasisArrayOutputWithContext(ctx context.Context) GetKnowledgeBasesBasisArrayOutput {
+	return o
+}
+
+func (o GetKnowledgeBasesBasisArrayOutput) Index(i pulumi.IntInput) GetKnowledgeBasesBasisOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKnowledgeBasesBasis {
+		return vs[0].([]GetKnowledgeBasesBasis)[vs[1].(int)]
+	}).(GetKnowledgeBasesBasisOutput)
+}
+
+type GetNetworkChannelsChannel struct {
+	// Exact channel name. Sent to the API and also applied to returned channel names.
+	ChannelName string `pulumi:"channelName"`
+	// ID of the source PolarDB cluster.
+	DbClusterId string `pulumi:"dbClusterId"`
+	// (String, Available since v2.4.0) ID of the elastic network interface used by the channel's reverse-access link, if returned. This is read-only metadata; this data source does not manage the network interface. Empty if the API does not return it.
+	EniId string `pulumi:"eniId"`
+	// (String, Available since v2.4.0) Channel notes.
+	Notes string `pulumi:"notes"`
+	// (String, Available since v2.4.0) Region ID. When omitted in the response, the provider region is used.
+	RegionId string `pulumi:"regionId"`
+	// (String, Available since v2.4.0) Target cluster ID, if returned.
+	TargetDbClusterId string `pulumi:"targetDbClusterId"`
+	// (String, Available since v2.4.0) Target IP address, if returned.
+	TargetIp string `pulumi:"targetIp"`
+	// (String, Available since v2.4.0) Target port as a string, if returned.
+	TargetPort string `pulumi:"targetPort"`
+	// (String, Available since v2.4.0) Target database type, if returned.
+	TargetType string `pulumi:"targetType"`
+	// VPC ID sent to the API. This is a server-side filter; the provider does not discard channels based on an absent VPC field in the response.
+	VpcId string `pulumi:"vpcId"`
+}
+
+// GetNetworkChannelsChannelInput is an input type that accepts GetNetworkChannelsChannelArgs and GetNetworkChannelsChannelOutput values.
+// You can construct a concrete instance of `GetNetworkChannelsChannelInput` via:
+//
+//	GetNetworkChannelsChannelArgs{...}
+type GetNetworkChannelsChannelInput interface {
+	pulumi.Input
+
+	ToGetNetworkChannelsChannelOutput() GetNetworkChannelsChannelOutput
+	ToGetNetworkChannelsChannelOutputWithContext(context.Context) GetNetworkChannelsChannelOutput
+}
+
+type GetNetworkChannelsChannelArgs struct {
+	// Exact channel name. Sent to the API and also applied to returned channel names.
+	ChannelName pulumi.StringInput `pulumi:"channelName"`
+	// ID of the source PolarDB cluster.
+	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
+	// (String, Available since v2.4.0) ID of the elastic network interface used by the channel's reverse-access link, if returned. This is read-only metadata; this data source does not manage the network interface. Empty if the API does not return it.
+	EniId pulumi.StringInput `pulumi:"eniId"`
+	// (String, Available since v2.4.0) Channel notes.
+	Notes pulumi.StringInput `pulumi:"notes"`
+	// (String, Available since v2.4.0) Region ID. When omitted in the response, the provider region is used.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (String, Available since v2.4.0) Target cluster ID, if returned.
+	TargetDbClusterId pulumi.StringInput `pulumi:"targetDbClusterId"`
+	// (String, Available since v2.4.0) Target IP address, if returned.
+	TargetIp pulumi.StringInput `pulumi:"targetIp"`
+	// (String, Available since v2.4.0) Target port as a string, if returned.
+	TargetPort pulumi.StringInput `pulumi:"targetPort"`
+	// (String, Available since v2.4.0) Target database type, if returned.
+	TargetType pulumi.StringInput `pulumi:"targetType"`
+	// VPC ID sent to the API. This is a server-side filter; the provider does not discard channels based on an absent VPC field in the response.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+}
+
+func (GetNetworkChannelsChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkChannelsChannel)(nil)).Elem()
+}
+
+func (i GetNetworkChannelsChannelArgs) ToGetNetworkChannelsChannelOutput() GetNetworkChannelsChannelOutput {
+	return i.ToGetNetworkChannelsChannelOutputWithContext(context.Background())
+}
+
+func (i GetNetworkChannelsChannelArgs) ToGetNetworkChannelsChannelOutputWithContext(ctx context.Context) GetNetworkChannelsChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkChannelsChannelOutput)
+}
+
+// GetNetworkChannelsChannelArrayInput is an input type that accepts GetNetworkChannelsChannelArray and GetNetworkChannelsChannelArrayOutput values.
+// You can construct a concrete instance of `GetNetworkChannelsChannelArrayInput` via:
+//
+//	GetNetworkChannelsChannelArray{ GetNetworkChannelsChannelArgs{...} }
+type GetNetworkChannelsChannelArrayInput interface {
+	pulumi.Input
+
+	ToGetNetworkChannelsChannelArrayOutput() GetNetworkChannelsChannelArrayOutput
+	ToGetNetworkChannelsChannelArrayOutputWithContext(context.Context) GetNetworkChannelsChannelArrayOutput
+}
+
+type GetNetworkChannelsChannelArray []GetNetworkChannelsChannelInput
+
+func (GetNetworkChannelsChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkChannelsChannel)(nil)).Elem()
+}
+
+func (i GetNetworkChannelsChannelArray) ToGetNetworkChannelsChannelArrayOutput() GetNetworkChannelsChannelArrayOutput {
+	return i.ToGetNetworkChannelsChannelArrayOutputWithContext(context.Background())
+}
+
+func (i GetNetworkChannelsChannelArray) ToGetNetworkChannelsChannelArrayOutputWithContext(ctx context.Context) GetNetworkChannelsChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkChannelsChannelArrayOutput)
+}
+
+type GetNetworkChannelsChannelOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkChannelsChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkChannelsChannel)(nil)).Elem()
+}
+
+func (o GetNetworkChannelsChannelOutput) ToGetNetworkChannelsChannelOutput() GetNetworkChannelsChannelOutput {
+	return o
+}
+
+func (o GetNetworkChannelsChannelOutput) ToGetNetworkChannelsChannelOutputWithContext(ctx context.Context) GetNetworkChannelsChannelOutput {
+	return o
+}
+
+// Exact channel name. Sent to the API and also applied to returned channel names.
+func (o GetNetworkChannelsChannelOutput) ChannelName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.ChannelName }).(pulumi.StringOutput)
+}
+
+// ID of the source PolarDB cluster.
+func (o GetNetworkChannelsChannelOutput) DbClusterId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.DbClusterId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) ID of the elastic network interface used by the channel's reverse-access link, if returned. This is read-only metadata; this data source does not manage the network interface. Empty if the API does not return it.
+func (o GetNetworkChannelsChannelOutput) EniId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.EniId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) Channel notes.
+func (o GetNetworkChannelsChannelOutput) Notes() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.Notes }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) Region ID. When omitted in the response, the provider region is used.
+func (o GetNetworkChannelsChannelOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) Target cluster ID, if returned.
+func (o GetNetworkChannelsChannelOutput) TargetDbClusterId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.TargetDbClusterId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) Target IP address, if returned.
+func (o GetNetworkChannelsChannelOutput) TargetIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.TargetIp }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) Target port as a string, if returned.
+func (o GetNetworkChannelsChannelOutput) TargetPort() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.TargetPort }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) Target database type, if returned.
+func (o GetNetworkChannelsChannelOutput) TargetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.TargetType }).(pulumi.StringOutput)
+}
+
+// VPC ID sent to the API. This is a server-side filter; the provider does not discard channels based on an absent VPC field in the response.
+func (o GetNetworkChannelsChannelOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkChannelsChannel) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+type GetNetworkChannelsChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkChannelsChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkChannelsChannel)(nil)).Elem()
+}
+
+func (o GetNetworkChannelsChannelArrayOutput) ToGetNetworkChannelsChannelArrayOutput() GetNetworkChannelsChannelArrayOutput {
+	return o
+}
+
+func (o GetNetworkChannelsChannelArrayOutput) ToGetNetworkChannelsChannelArrayOutputWithContext(ctx context.Context) GetNetworkChannelsChannelArrayOutput {
+	return o
+}
+
+func (o GetNetworkChannelsChannelArrayOutput) Index(i pulumi.IntInput) GetNetworkChannelsChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkChannelsChannel {
+		return vs[0].([]GetNetworkChannelsChannel)[vs[1].(int)]
+	}).(GetNetworkChannelsChannelOutput)
 }
 
 type GetNodeClassesClass struct {
@@ -3230,7 +6625,7 @@ func (o GetNodeClassesClassArrayOutput) Index(i pulumi.IntInput) GetNodeClassesC
 type GetNodeClassesClassSupportedEngine struct {
 	// A list of PolarDB node available classes.
 	AvailableResources []GetNodeClassesClassSupportedEngineAvailableResource `pulumi:"availableResources"`
-	// In the zone, the database type supports classes in the following available_resources.
+	// (String) In the zone, the database type supports classes in the following `availableResources`.
 	Engine string `pulumi:"engine"`
 }
 
@@ -3248,7 +6643,7 @@ type GetNodeClassesClassSupportedEngineInput interface {
 type GetNodeClassesClassSupportedEngineArgs struct {
 	// A list of PolarDB node available classes.
 	AvailableResources GetNodeClassesClassSupportedEngineAvailableResourceArrayInput `pulumi:"availableResources"`
-	// In the zone, the database type supports classes in the following available_resources.
+	// (String) In the zone, the database type supports classes in the following `availableResources`.
 	Engine pulumi.StringInput `pulumi:"engine"`
 }
 
@@ -3310,7 +6705,7 @@ func (o GetNodeClassesClassSupportedEngineOutput) AvailableResources() GetNodeCl
 	}).(GetNodeClassesClassSupportedEngineAvailableResourceArrayOutput)
 }
 
-// In the zone, the database type supports classes in the following available_resources.
+// (String) In the zone, the database type supports classes in the following `availableResources`.
 func (o GetNodeClassesClassSupportedEngineOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNodeClassesClassSupportedEngine) string { return v.Engine }).(pulumi.StringOutput)
 }
@@ -3336,7 +6731,7 @@ func (o GetNodeClassesClassSupportedEngineArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetNodeClassesClassSupportedEngineAvailableResource struct {
-	// The PolarDB node class type by the user.
+	// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
 	DbNodeClass string `pulumi:"dbNodeClass"`
 }
 
@@ -3352,7 +6747,7 @@ type GetNodeClassesClassSupportedEngineAvailableResourceInput interface {
 }
 
 type GetNodeClassesClassSupportedEngineAvailableResourceArgs struct {
-	// The PolarDB node class type by the user.
+	// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
 }
 
@@ -3407,7 +6802,7 @@ func (o GetNodeClassesClassSupportedEngineAvailableResourceOutput) ToGetNodeClas
 	return o
 }
 
-// The PolarDB node class type by the user.
+// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
 func (o GetNodeClassesClassSupportedEngineAvailableResourceOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNodeClassesClassSupportedEngineAvailableResource) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
@@ -3433,25 +6828,25 @@ func (o GetNodeClassesClassSupportedEngineAvailableResourceArrayOutput) Index(i 
 }
 
 type GetParameterGroupsGroup struct {
-	// The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime string `pulumi:"createTime"`
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
 	DbType string `pulumi:"dbType"`
 	// The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
 	DbVersion string `pulumi:"dbVersion"`
-	// Indicates whether to restart the cluster when this parameter template is applied.
+	// (String) Indicates whether to restart the cluster when this parameter template is applied.
 	ForceRestart string `pulumi:"forceRestart"`
-	// The ID of the Parameter Group.
+	// (String) The ID of the Parameter Group.
 	Id string `pulumi:"id"`
-	// The number of parameters in the parameter template.
+	// (Int) The number of parameters in the parameter template.
 	ParameterCounts int `pulumi:"parameterCounts"`
-	// The description of the parameter template.
+	// (String) The description of the parameter template.
 	ParameterGroupDesc string `pulumi:"parameterGroupDesc"`
-	// The ID of the Parameter Group.
+	// (String) The ID of the Parameter Group.
 	ParameterGroupId string `pulumi:"parameterGroupId"`
-	// The name of the parameter template.
+	// (String) The name of the parameter template.
 	ParameterGroupName string `pulumi:"parameterGroupName"`
-	// The type of the parameter template.
+	// (String) The type of the parameter template.
 	ParameterGroupType string `pulumi:"parameterGroupType"`
 }
 
@@ -3467,25 +6862,25 @@ type GetParameterGroupsGroupInput interface {
 }
 
 type GetParameterGroupsGroupArgs struct {
-	// The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
 	DbType pulumi.StringInput `pulumi:"dbType"`
 	// The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
 	DbVersion pulumi.StringInput `pulumi:"dbVersion"`
-	// Indicates whether to restart the cluster when this parameter template is applied.
+	// (String) Indicates whether to restart the cluster when this parameter template is applied.
 	ForceRestart pulumi.StringInput `pulumi:"forceRestart"`
-	// The ID of the Parameter Group.
+	// (String) The ID of the Parameter Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The number of parameters in the parameter template.
+	// (Int) The number of parameters in the parameter template.
 	ParameterCounts pulumi.IntInput `pulumi:"parameterCounts"`
-	// The description of the parameter template.
+	// (String) The description of the parameter template.
 	ParameterGroupDesc pulumi.StringInput `pulumi:"parameterGroupDesc"`
-	// The ID of the Parameter Group.
+	// (String) The ID of the Parameter Group.
 	ParameterGroupId pulumi.StringInput `pulumi:"parameterGroupId"`
-	// The name of the parameter template.
+	// (String) The name of the parameter template.
 	ParameterGroupName pulumi.StringInput `pulumi:"parameterGroupName"`
-	// The type of the parameter template.
+	// (String) The type of the parameter template.
 	ParameterGroupType pulumi.StringInput `pulumi:"parameterGroupType"`
 }
 
@@ -3540,12 +6935,12 @@ func (o GetParameterGroupsGroupOutput) ToGetParameterGroupsGroupOutputWithContex
 	return o
 }
 
-// The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetParameterGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The type of the database engine. Only `MySQL` is supported.
+// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
 func (o GetParameterGroupsGroupOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.DbType }).(pulumi.StringOutput)
 }
@@ -3555,37 +6950,37 @@ func (o GetParameterGroupsGroupOutput) DbVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.DbVersion }).(pulumi.StringOutput)
 }
 
-// Indicates whether to restart the cluster when this parameter template is applied.
+// (String) Indicates whether to restart the cluster when this parameter template is applied.
 func (o GetParameterGroupsGroupOutput) ForceRestart() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.ForceRestart }).(pulumi.StringOutput)
 }
 
-// The ID of the Parameter Group.
+// (String) The ID of the Parameter Group.
 func (o GetParameterGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The number of parameters in the parameter template.
+// (Int) The number of parameters in the parameter template.
 func (o GetParameterGroupsGroupOutput) ParameterCounts() pulumi.IntOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) int { return v.ParameterCounts }).(pulumi.IntOutput)
 }
 
-// The description of the parameter template.
+// (String) The description of the parameter template.
 func (o GetParameterGroupsGroupOutput) ParameterGroupDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.ParameterGroupDesc }).(pulumi.StringOutput)
 }
 
-// The ID of the Parameter Group.
+// (String) The ID of the Parameter Group.
 func (o GetParameterGroupsGroupOutput) ParameterGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.ParameterGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the parameter template.
+// (String) The name of the parameter template.
 func (o GetParameterGroupsGroupOutput) ParameterGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.ParameterGroupName }).(pulumi.StringOutput)
 }
 
-// The type of the parameter template.
+// (String) The type of the parameter template.
 func (o GetParameterGroupsGroupOutput) ParameterGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParameterGroupsGroup) string { return v.ParameterGroupType }).(pulumi.StringOutput)
 }
@@ -3610,10 +7005,1075 @@ func (o GetParameterGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetParamete
 	}).(GetParameterGroupsGroupOutput)
 }
 
-type GetZonesZone struct {
-	// ID of the zone.
+type GetPolarFsInstancesPolarFsInstance struct {
+	// (String, Available since v2.1.0) The acceleration type.
+	AccelerateType string `pulumi:"accelerateType"`
+	// (String, Available since v2.1.0) The accelerated storage capacity.
+	AcceleratedStorageSpace string `pulumi:"acceleratedStorageSpace"`
+	// (String, Available since v2.1.0) Whether acceleration is enabled.
+	AcceleratingEnable string `pulumi:"acceleratingEnable"`
+	// (Int, Available since v2.1.0) The bandwidth.
+	Bandwidth int `pulumi:"bandwidth"`
+	// (String, Available since v2.1.0) The product category.
+	Category string `pulumi:"category"`
+	// (String, Available since v2.1.0) The creation time.
+	CreateTime string `pulumi:"createTime"`
+	// The instance description.
+	Description string `pulumi:"description"`
+	// (String, Available since v2.1.0) The expiration time.
+	ExpireTime string `pulumi:"expireTime"`
+	// (String, Available since v2.1.0) Whether the instance has expired.
+	Expired string `pulumi:"expired"`
+	// (String, Available since v2.1.0) The PolarFS instance ID.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (String, Available since v2.1.0) The PolarFS path.
+	Path string `pulumi:"path"`
+	// (String, Available since v2.1.0) The billing method.
+	PayType string `pulumi:"payType"`
+	// The PolarFS type filter. Supported values:
+	// - `PolarFS 2.0`: Matches PolarFS 2.0 instances.
+	// - `PolarFS 1.0`: Matches PolarFS 1.0 instances.
+	PolarFsType string `pulumi:"polarFsType"`
+	// (String, Available since v2.1.0) The region ID.
+	RegionId string `pulumi:"regionId"`
+	// The associated PolarDB cluster ID.
+	RelativeDbClusterId string `pulumi:"relativeDbClusterId"`
+	// (String, Available since v2.1.0) The security group ID.
+	SecurityGroupId string `pulumi:"securityGroupId"`
+	// (String, Available since v2.1.0) The instance status.
+	Status string `pulumi:"status"`
+	// (Int, Available since v2.1.0) The storage capacity.
+	StorageSpace int `pulumi:"storageSpace"`
+	// (String, Available since v2.1.0) The storage type.
+	StorageType string `pulumi:"storageType"`
+	// A mapping of tags to assign to the query.
+	Tags map[string]string `pulumi:"tags"`
+	// (String, Available since v2.1.0) The VPC ID.
+	VpcId string `pulumi:"vpcId"`
+	// (String, Available since v2.1.0) The vSwitch ID.
+	VswitchId string `pulumi:"vswitchId"`
+	// (String, Available since v2.1.0) The zone ID.
+	ZoneId string `pulumi:"zoneId"`
+}
+
+// GetPolarFsInstancesPolarFsInstanceInput is an input type that accepts GetPolarFsInstancesPolarFsInstanceArgs and GetPolarFsInstancesPolarFsInstanceOutput values.
+// You can construct a concrete instance of `GetPolarFsInstancesPolarFsInstanceInput` via:
+//
+//	GetPolarFsInstancesPolarFsInstanceArgs{...}
+type GetPolarFsInstancesPolarFsInstanceInput interface {
+	pulumi.Input
+
+	ToGetPolarFsInstancesPolarFsInstanceOutput() GetPolarFsInstancesPolarFsInstanceOutput
+	ToGetPolarFsInstancesPolarFsInstanceOutputWithContext(context.Context) GetPolarFsInstancesPolarFsInstanceOutput
+}
+
+type GetPolarFsInstancesPolarFsInstanceArgs struct {
+	// (String, Available since v2.1.0) The acceleration type.
+	AccelerateType pulumi.StringInput `pulumi:"accelerateType"`
+	// (String, Available since v2.1.0) The accelerated storage capacity.
+	AcceleratedStorageSpace pulumi.StringInput `pulumi:"acceleratedStorageSpace"`
+	// (String, Available since v2.1.0) Whether acceleration is enabled.
+	AcceleratingEnable pulumi.StringInput `pulumi:"acceleratingEnable"`
+	// (Int, Available since v2.1.0) The bandwidth.
+	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
+	// (String, Available since v2.1.0) The product category.
+	Category pulumi.StringInput `pulumi:"category"`
+	// (String, Available since v2.1.0) The creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// The instance description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String, Available since v2.1.0) The expiration time.
+	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
+	// (String, Available since v2.1.0) Whether the instance has expired.
+	Expired pulumi.StringInput `pulumi:"expired"`
+	// (String, Available since v2.1.0) The PolarFS instance ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String, Available since v2.1.0) The PolarFS path.
+	Path pulumi.StringInput `pulumi:"path"`
+	// (String, Available since v2.1.0) The billing method.
+	PayType pulumi.StringInput `pulumi:"payType"`
+	// The PolarFS type filter. Supported values:
+	// - `PolarFS 2.0`: Matches PolarFS 2.0 instances.
+	// - `PolarFS 1.0`: Matches PolarFS 1.0 instances.
+	PolarFsType pulumi.StringInput `pulumi:"polarFsType"`
+	// (String, Available since v2.1.0) The region ID.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The associated PolarDB cluster ID.
+	RelativeDbClusterId pulumi.StringInput `pulumi:"relativeDbClusterId"`
+	// (String, Available since v2.1.0) The security group ID.
+	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
+	// (String, Available since v2.1.0) The instance status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Int, Available since v2.1.0) The storage capacity.
+	StorageSpace pulumi.IntInput `pulumi:"storageSpace"`
+	// (String, Available since v2.1.0) The storage type.
+	StorageType pulumi.StringInput `pulumi:"storageType"`
+	// A mapping of tags to assign to the query.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// (String, Available since v2.1.0) The VPC ID.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// (String, Available since v2.1.0) The vSwitch ID.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
+	// (String, Available since v2.1.0) The zone ID.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (GetPolarFsInstancesPolarFsInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPolarFsInstancesPolarFsInstance)(nil)).Elem()
+}
+
+func (i GetPolarFsInstancesPolarFsInstanceArgs) ToGetPolarFsInstancesPolarFsInstanceOutput() GetPolarFsInstancesPolarFsInstanceOutput {
+	return i.ToGetPolarFsInstancesPolarFsInstanceOutputWithContext(context.Background())
+}
+
+func (i GetPolarFsInstancesPolarFsInstanceArgs) ToGetPolarFsInstancesPolarFsInstanceOutputWithContext(ctx context.Context) GetPolarFsInstancesPolarFsInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPolarFsInstancesPolarFsInstanceOutput)
+}
+
+// GetPolarFsInstancesPolarFsInstanceArrayInput is an input type that accepts GetPolarFsInstancesPolarFsInstanceArray and GetPolarFsInstancesPolarFsInstanceArrayOutput values.
+// You can construct a concrete instance of `GetPolarFsInstancesPolarFsInstanceArrayInput` via:
+//
+//	GetPolarFsInstancesPolarFsInstanceArray{ GetPolarFsInstancesPolarFsInstanceArgs{...} }
+type GetPolarFsInstancesPolarFsInstanceArrayInput interface {
+	pulumi.Input
+
+	ToGetPolarFsInstancesPolarFsInstanceArrayOutput() GetPolarFsInstancesPolarFsInstanceArrayOutput
+	ToGetPolarFsInstancesPolarFsInstanceArrayOutputWithContext(context.Context) GetPolarFsInstancesPolarFsInstanceArrayOutput
+}
+
+type GetPolarFsInstancesPolarFsInstanceArray []GetPolarFsInstancesPolarFsInstanceInput
+
+func (GetPolarFsInstancesPolarFsInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPolarFsInstancesPolarFsInstance)(nil)).Elem()
+}
+
+func (i GetPolarFsInstancesPolarFsInstanceArray) ToGetPolarFsInstancesPolarFsInstanceArrayOutput() GetPolarFsInstancesPolarFsInstanceArrayOutput {
+	return i.ToGetPolarFsInstancesPolarFsInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i GetPolarFsInstancesPolarFsInstanceArray) ToGetPolarFsInstancesPolarFsInstanceArrayOutputWithContext(ctx context.Context) GetPolarFsInstancesPolarFsInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPolarFsInstancesPolarFsInstanceArrayOutput)
+}
+
+type GetPolarFsInstancesPolarFsInstanceOutput struct{ *pulumi.OutputState }
+
+func (GetPolarFsInstancesPolarFsInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPolarFsInstancesPolarFsInstance)(nil)).Elem()
+}
+
+func (o GetPolarFsInstancesPolarFsInstanceOutput) ToGetPolarFsInstancesPolarFsInstanceOutput() GetPolarFsInstancesPolarFsInstanceOutput {
+	return o
+}
+
+func (o GetPolarFsInstancesPolarFsInstanceOutput) ToGetPolarFsInstancesPolarFsInstanceOutputWithContext(ctx context.Context) GetPolarFsInstancesPolarFsInstanceOutput {
+	return o
+}
+
+// (String, Available since v2.1.0) The acceleration type.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) AccelerateType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.AccelerateType }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The accelerated storage capacity.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) AcceleratedStorageSpace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.AcceleratedStorageSpace }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) Whether acceleration is enabled.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) AcceleratingEnable() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.AcceleratingEnable }).(pulumi.StringOutput)
+}
+
+// (Int, Available since v2.1.0) The bandwidth.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Bandwidth() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) int { return v.Bandwidth }).(pulumi.IntOutput)
+}
+
+// (String, Available since v2.1.0) The product category.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The creation time.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The instance description.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The expiration time.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) ExpireTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) Whether the instance has expired.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Expired() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.Expired }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The PolarFS instance ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The PolarFS path.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The billing method.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) PayType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.PayType }).(pulumi.StringOutput)
+}
+
+// The PolarFS type filter. Supported values:
+// - `PolarFS 2.0`: Matches PolarFS 2.0 instances.
+// - `PolarFS 1.0`: Matches PolarFS 1.0 instances.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) PolarFsType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.PolarFsType }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The region ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The associated PolarDB cluster ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) RelativeDbClusterId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.RelativeDbClusterId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The security group ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) SecurityGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.SecurityGroupId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The instance status.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (Int, Available since v2.1.0) The storage capacity.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) StorageSpace() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) int { return v.StorageSpace }).(pulumi.IntOutput)
+}
+
+// (String, Available since v2.1.0) The storage type.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) StorageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.StorageType }).(pulumi.StringOutput)
+}
+
+// A mapping of tags to assign to the query.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// (String, Available since v2.1.0) The VPC ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The vSwitch ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.VswitchId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.1.0) The zone ID.
+func (o GetPolarFsInstancesPolarFsInstanceOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolarFsInstancesPolarFsInstance) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type GetPolarFsInstancesPolarFsInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPolarFsInstancesPolarFsInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPolarFsInstancesPolarFsInstance)(nil)).Elem()
+}
+
+func (o GetPolarFsInstancesPolarFsInstanceArrayOutput) ToGetPolarFsInstancesPolarFsInstanceArrayOutput() GetPolarFsInstancesPolarFsInstanceArrayOutput {
+	return o
+}
+
+func (o GetPolarFsInstancesPolarFsInstanceArrayOutput) ToGetPolarFsInstancesPolarFsInstanceArrayOutputWithContext(ctx context.Context) GetPolarFsInstancesPolarFsInstanceArrayOutput {
+	return o
+}
+
+func (o GetPolarFsInstancesPolarFsInstanceArrayOutput) Index(i pulumi.IntInput) GetPolarFsInstancesPolarFsInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPolarFsInstancesPolarFsInstance {
+		return vs[0].([]GetPolarFsInstancesPolarFsInstance)[vs[1].(int)]
+	}).(GetPolarFsInstancesPolarFsInstanceOutput)
+}
+
+type GetSearchAutoEtlLink struct {
+	// The creation time of the AutoETL link.
+	CreateTime string `pulumi:"createTime"`
+	// The external instances of the AutoETL link, as returned.
+	ExternalInstances string `pulumi:"externalInstances"`
+	// The Flink SQL of the AutoETL link.
+	FlinkSql string `pulumi:"flinkSql"`
+	// The GDN cluster of the AutoETL link.
+	GdnCluster string `pulumi:"gdnCluster"`
+	// The message of the AutoETL link.
+	Message string `pulumi:"message"`
+	// Whether the AutoETL link spans multiple instances.
+	MultiInstance string `pulumi:"multiInstance"`
+	// The name of the AutoETL link.
+	Name string `pulumi:"name"`
+	// The sink tables of the AutoETL link, as returned.
+	SinkTables string `pulumi:"sinkTables"`
+	// The source tables of the AutoETL link, as returned.
+	SourceTables string `pulumi:"sourceTables"`
+	// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+	Status string `pulumi:"status"`
+	// The sync definition of the AutoETL link, as returned.
+	SyncDefinition string `pulumi:"syncDefinition"`
+	// The ID of the AutoETL link.
+	SyncId string `pulumi:"syncId"`
+	// The AutoETL link type filter sent to the status and link queries. Valid values: `view`, `sql`.
+	Type string `pulumi:"type"`
+	// The last update time of the AutoETL link.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetSearchAutoEtlLinkInput is an input type that accepts GetSearchAutoEtlLinkArgs and GetSearchAutoEtlLinkOutput values.
+// You can construct a concrete instance of `GetSearchAutoEtlLinkInput` via:
+//
+//	GetSearchAutoEtlLinkArgs{...}
+type GetSearchAutoEtlLinkInput interface {
+	pulumi.Input
+
+	ToGetSearchAutoEtlLinkOutput() GetSearchAutoEtlLinkOutput
+	ToGetSearchAutoEtlLinkOutputWithContext(context.Context) GetSearchAutoEtlLinkOutput
+}
+
+type GetSearchAutoEtlLinkArgs struct {
+	// The creation time of the AutoETL link.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// The external instances of the AutoETL link, as returned.
+	ExternalInstances pulumi.StringInput `pulumi:"externalInstances"`
+	// The Flink SQL of the AutoETL link.
+	FlinkSql pulumi.StringInput `pulumi:"flinkSql"`
+	// The GDN cluster of the AutoETL link.
+	GdnCluster pulumi.StringInput `pulumi:"gdnCluster"`
+	// The message of the AutoETL link.
+	Message pulumi.StringInput `pulumi:"message"`
+	// Whether the AutoETL link spans multiple instances.
+	MultiInstance pulumi.StringInput `pulumi:"multiInstance"`
+	// The name of the AutoETL link.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The sink tables of the AutoETL link, as returned.
+	SinkTables pulumi.StringInput `pulumi:"sinkTables"`
+	// The source tables of the AutoETL link, as returned.
+	SourceTables pulumi.StringInput `pulumi:"sourceTables"`
+	// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The sync definition of the AutoETL link, as returned.
+	SyncDefinition pulumi.StringInput `pulumi:"syncDefinition"`
+	// The ID of the AutoETL link.
+	SyncId pulumi.StringInput `pulumi:"syncId"`
+	// The AutoETL link type filter sent to the status and link queries. Valid values: `view`, `sql`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The last update time of the AutoETL link.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetSearchAutoEtlLinkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchAutoEtlLink)(nil)).Elem()
+}
+
+func (i GetSearchAutoEtlLinkArgs) ToGetSearchAutoEtlLinkOutput() GetSearchAutoEtlLinkOutput {
+	return i.ToGetSearchAutoEtlLinkOutputWithContext(context.Background())
+}
+
+func (i GetSearchAutoEtlLinkArgs) ToGetSearchAutoEtlLinkOutputWithContext(ctx context.Context) GetSearchAutoEtlLinkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchAutoEtlLinkOutput)
+}
+
+// GetSearchAutoEtlLinkArrayInput is an input type that accepts GetSearchAutoEtlLinkArray and GetSearchAutoEtlLinkArrayOutput values.
+// You can construct a concrete instance of `GetSearchAutoEtlLinkArrayInput` via:
+//
+//	GetSearchAutoEtlLinkArray{ GetSearchAutoEtlLinkArgs{...} }
+type GetSearchAutoEtlLinkArrayInput interface {
+	pulumi.Input
+
+	ToGetSearchAutoEtlLinkArrayOutput() GetSearchAutoEtlLinkArrayOutput
+	ToGetSearchAutoEtlLinkArrayOutputWithContext(context.Context) GetSearchAutoEtlLinkArrayOutput
+}
+
+type GetSearchAutoEtlLinkArray []GetSearchAutoEtlLinkInput
+
+func (GetSearchAutoEtlLinkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchAutoEtlLink)(nil)).Elem()
+}
+
+func (i GetSearchAutoEtlLinkArray) ToGetSearchAutoEtlLinkArrayOutput() GetSearchAutoEtlLinkArrayOutput {
+	return i.ToGetSearchAutoEtlLinkArrayOutputWithContext(context.Background())
+}
+
+func (i GetSearchAutoEtlLinkArray) ToGetSearchAutoEtlLinkArrayOutputWithContext(ctx context.Context) GetSearchAutoEtlLinkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchAutoEtlLinkArrayOutput)
+}
+
+type GetSearchAutoEtlLinkOutput struct{ *pulumi.OutputState }
+
+func (GetSearchAutoEtlLinkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchAutoEtlLink)(nil)).Elem()
+}
+
+func (o GetSearchAutoEtlLinkOutput) ToGetSearchAutoEtlLinkOutput() GetSearchAutoEtlLinkOutput {
+	return o
+}
+
+func (o GetSearchAutoEtlLinkOutput) ToGetSearchAutoEtlLinkOutputWithContext(ctx context.Context) GetSearchAutoEtlLinkOutput {
+	return o
+}
+
+// The creation time of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The external instances of the AutoETL link, as returned.
+func (o GetSearchAutoEtlLinkOutput) ExternalInstances() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.ExternalInstances }).(pulumi.StringOutput)
+}
+
+// The Flink SQL of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) FlinkSql() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.FlinkSql }).(pulumi.StringOutput)
+}
+
+// The GDN cluster of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) GdnCluster() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.GdnCluster }).(pulumi.StringOutput)
+}
+
+// The message of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) Message() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.Message }).(pulumi.StringOutput)
+}
+
+// Whether the AutoETL link spans multiple instances.
+func (o GetSearchAutoEtlLinkOutput) MultiInstance() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.MultiInstance }).(pulumi.StringOutput)
+}
+
+// The name of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The sink tables of the AutoETL link, as returned.
+func (o GetSearchAutoEtlLinkOutput) SinkTables() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.SinkTables }).(pulumi.StringOutput)
+}
+
+// The source tables of the AutoETL link, as returned.
+func (o GetSearchAutoEtlLinkOutput) SourceTables() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.SourceTables }).(pulumi.StringOutput)
+}
+
+// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+func (o GetSearchAutoEtlLinkOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The sync definition of the AutoETL link, as returned.
+func (o GetSearchAutoEtlLinkOutput) SyncDefinition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.SyncDefinition }).(pulumi.StringOutput)
+}
+
+// The ID of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) SyncId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.SyncId }).(pulumi.StringOutput)
+}
+
+// The AutoETL link type filter sent to the status and link queries. Valid values: `view`, `sql`.
+func (o GetSearchAutoEtlLinkOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The last update time of the AutoETL link.
+func (o GetSearchAutoEtlLinkOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchAutoEtlLink) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetSearchAutoEtlLinkArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSearchAutoEtlLinkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchAutoEtlLink)(nil)).Elem()
+}
+
+func (o GetSearchAutoEtlLinkArrayOutput) ToGetSearchAutoEtlLinkArrayOutput() GetSearchAutoEtlLinkArrayOutput {
+	return o
+}
+
+func (o GetSearchAutoEtlLinkArrayOutput) ToGetSearchAutoEtlLinkArrayOutputWithContext(ctx context.Context) GetSearchAutoEtlLinkArrayOutput {
+	return o
+}
+
+func (o GetSearchAutoEtlLinkArrayOutput) Index(i pulumi.IntInput) GetSearchAutoEtlLinkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSearchAutoEtlLink {
+		return vs[0].([]GetSearchAutoEtlLink)[vs[1].(int)]
+	}).(GetSearchAutoEtlLinkOutput)
+}
+
+type GetSearchDictionaryFile struct {
+	// The category of the dictionary file.
+	Category string `pulumi:"category"`
+	// The ID of the dictionary file.
+	FileId string `pulumi:"fileId"`
+	// The name of the dictionary file.
+	FileName string `pulumi:"fileName"`
+	// The creation time of the dictionary file.
+	GmtCreated string `pulumi:"gmtCreated"`
+	// The last modification time of the dictionary file.
+	GmtModified string `pulumi:"gmtModified"`
+	// The object key of the dictionary file.
+	ObjectKey string `pulumi:"objectKey"`
+	// The size of the dictionary file.
+	Size string `pulumi:"size"`
+	// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+	Status string `pulumi:"status"`
+}
+
+// GetSearchDictionaryFileInput is an input type that accepts GetSearchDictionaryFileArgs and GetSearchDictionaryFileOutput values.
+// You can construct a concrete instance of `GetSearchDictionaryFileInput` via:
+//
+//	GetSearchDictionaryFileArgs{...}
+type GetSearchDictionaryFileInput interface {
+	pulumi.Input
+
+	ToGetSearchDictionaryFileOutput() GetSearchDictionaryFileOutput
+	ToGetSearchDictionaryFileOutputWithContext(context.Context) GetSearchDictionaryFileOutput
+}
+
+type GetSearchDictionaryFileArgs struct {
+	// The category of the dictionary file.
+	Category pulumi.StringInput `pulumi:"category"`
+	// The ID of the dictionary file.
+	FileId pulumi.StringInput `pulumi:"fileId"`
+	// The name of the dictionary file.
+	FileName pulumi.StringInput `pulumi:"fileName"`
+	// The creation time of the dictionary file.
+	GmtCreated pulumi.StringInput `pulumi:"gmtCreated"`
+	// The last modification time of the dictionary file.
+	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
+	// The object key of the dictionary file.
+	ObjectKey pulumi.StringInput `pulumi:"objectKey"`
+	// The size of the dictionary file.
+	Size pulumi.StringInput `pulumi:"size"`
+	// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetSearchDictionaryFileArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchDictionaryFile)(nil)).Elem()
+}
+
+func (i GetSearchDictionaryFileArgs) ToGetSearchDictionaryFileOutput() GetSearchDictionaryFileOutput {
+	return i.ToGetSearchDictionaryFileOutputWithContext(context.Background())
+}
+
+func (i GetSearchDictionaryFileArgs) ToGetSearchDictionaryFileOutputWithContext(ctx context.Context) GetSearchDictionaryFileOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchDictionaryFileOutput)
+}
+
+// GetSearchDictionaryFileArrayInput is an input type that accepts GetSearchDictionaryFileArray and GetSearchDictionaryFileArrayOutput values.
+// You can construct a concrete instance of `GetSearchDictionaryFileArrayInput` via:
+//
+//	GetSearchDictionaryFileArray{ GetSearchDictionaryFileArgs{...} }
+type GetSearchDictionaryFileArrayInput interface {
+	pulumi.Input
+
+	ToGetSearchDictionaryFileArrayOutput() GetSearchDictionaryFileArrayOutput
+	ToGetSearchDictionaryFileArrayOutputWithContext(context.Context) GetSearchDictionaryFileArrayOutput
+}
+
+type GetSearchDictionaryFileArray []GetSearchDictionaryFileInput
+
+func (GetSearchDictionaryFileArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchDictionaryFile)(nil)).Elem()
+}
+
+func (i GetSearchDictionaryFileArray) ToGetSearchDictionaryFileArrayOutput() GetSearchDictionaryFileArrayOutput {
+	return i.ToGetSearchDictionaryFileArrayOutputWithContext(context.Background())
+}
+
+func (i GetSearchDictionaryFileArray) ToGetSearchDictionaryFileArrayOutputWithContext(ctx context.Context) GetSearchDictionaryFileArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchDictionaryFileArrayOutput)
+}
+
+type GetSearchDictionaryFileOutput struct{ *pulumi.OutputState }
+
+func (GetSearchDictionaryFileOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchDictionaryFile)(nil)).Elem()
+}
+
+func (o GetSearchDictionaryFileOutput) ToGetSearchDictionaryFileOutput() GetSearchDictionaryFileOutput {
+	return o
+}
+
+func (o GetSearchDictionaryFileOutput) ToGetSearchDictionaryFileOutputWithContext(ctx context.Context) GetSearchDictionaryFileOutput {
+	return o
+}
+
+// The category of the dictionary file.
+func (o GetSearchDictionaryFileOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// The ID of the dictionary file.
+func (o GetSearchDictionaryFileOutput) FileId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.FileId }).(pulumi.StringOutput)
+}
+
+// The name of the dictionary file.
+func (o GetSearchDictionaryFileOutput) FileName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.FileName }).(pulumi.StringOutput)
+}
+
+// The creation time of the dictionary file.
+func (o GetSearchDictionaryFileOutput) GmtCreated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.GmtCreated }).(pulumi.StringOutput)
+}
+
+// The last modification time of the dictionary file.
+func (o GetSearchDictionaryFileOutput) GmtModified() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.GmtModified }).(pulumi.StringOutput)
+}
+
+// The object key of the dictionary file.
+func (o GetSearchDictionaryFileOutput) ObjectKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.ObjectKey }).(pulumi.StringOutput)
+}
+
+// The size of the dictionary file.
+func (o GetSearchDictionaryFileOutput) Size() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.Size }).(pulumi.StringOutput)
+}
+
+// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+func (o GetSearchDictionaryFileOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchDictionaryFile) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetSearchDictionaryFileArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSearchDictionaryFileArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchDictionaryFile)(nil)).Elem()
+}
+
+func (o GetSearchDictionaryFileArrayOutput) ToGetSearchDictionaryFileArrayOutput() GetSearchDictionaryFileArrayOutput {
+	return o
+}
+
+func (o GetSearchDictionaryFileArrayOutput) ToGetSearchDictionaryFileArrayOutputWithContext(ctx context.Context) GetSearchDictionaryFileArrayOutput {
+	return o
+}
+
+func (o GetSearchDictionaryFileArrayOutput) Index(i pulumi.IntInput) GetSearchDictionaryFileOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSearchDictionaryFile {
+		return vs[0].([]GetSearchDictionaryFile)[vs[1].(int)]
+	}).(GetSearchDictionaryFileOutput)
+}
+
+type GetSearchGlobalSecurityIpGroupRelation struct {
+	// The IP list of the global security IP group.
+	GIpList string `pulumi:"gIpList"`
+	// The name of the global security IP group.
+	GlobalIgName string `pulumi:"globalIgName"`
+	// The ID of the global security IP group.
+	GlobalSecurityGroupId string `pulumi:"globalSecurityGroupId"`
+	// The network type of the relation.
+	NetType string `pulumi:"netType"`
+	// The region of the global security IP group.
+	RegionId string `pulumi:"regionId"`
+}
+
+// GetSearchGlobalSecurityIpGroupRelationInput is an input type that accepts GetSearchGlobalSecurityIpGroupRelationArgs and GetSearchGlobalSecurityIpGroupRelationOutput values.
+// You can construct a concrete instance of `GetSearchGlobalSecurityIpGroupRelationInput` via:
+//
+//	GetSearchGlobalSecurityIpGroupRelationArgs{...}
+type GetSearchGlobalSecurityIpGroupRelationInput interface {
+	pulumi.Input
+
+	ToGetSearchGlobalSecurityIpGroupRelationOutput() GetSearchGlobalSecurityIpGroupRelationOutput
+	ToGetSearchGlobalSecurityIpGroupRelationOutputWithContext(context.Context) GetSearchGlobalSecurityIpGroupRelationOutput
+}
+
+type GetSearchGlobalSecurityIpGroupRelationArgs struct {
+	// The IP list of the global security IP group.
+	GIpList pulumi.StringInput `pulumi:"gIpList"`
+	// The name of the global security IP group.
+	GlobalIgName pulumi.StringInput `pulumi:"globalIgName"`
+	// The ID of the global security IP group.
+	GlobalSecurityGroupId pulumi.StringInput `pulumi:"globalSecurityGroupId"`
+	// The network type of the relation.
+	NetType pulumi.StringInput `pulumi:"netType"`
+	// The region of the global security IP group.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+}
+
+func (GetSearchGlobalSecurityIpGroupRelationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchGlobalSecurityIpGroupRelation)(nil)).Elem()
+}
+
+func (i GetSearchGlobalSecurityIpGroupRelationArgs) ToGetSearchGlobalSecurityIpGroupRelationOutput() GetSearchGlobalSecurityIpGroupRelationOutput {
+	return i.ToGetSearchGlobalSecurityIpGroupRelationOutputWithContext(context.Background())
+}
+
+func (i GetSearchGlobalSecurityIpGroupRelationArgs) ToGetSearchGlobalSecurityIpGroupRelationOutputWithContext(ctx context.Context) GetSearchGlobalSecurityIpGroupRelationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchGlobalSecurityIpGroupRelationOutput)
+}
+
+// GetSearchGlobalSecurityIpGroupRelationArrayInput is an input type that accepts GetSearchGlobalSecurityIpGroupRelationArray and GetSearchGlobalSecurityIpGroupRelationArrayOutput values.
+// You can construct a concrete instance of `GetSearchGlobalSecurityIpGroupRelationArrayInput` via:
+//
+//	GetSearchGlobalSecurityIpGroupRelationArray{ GetSearchGlobalSecurityIpGroupRelationArgs{...} }
+type GetSearchGlobalSecurityIpGroupRelationArrayInput interface {
+	pulumi.Input
+
+	ToGetSearchGlobalSecurityIpGroupRelationArrayOutput() GetSearchGlobalSecurityIpGroupRelationArrayOutput
+	ToGetSearchGlobalSecurityIpGroupRelationArrayOutputWithContext(context.Context) GetSearchGlobalSecurityIpGroupRelationArrayOutput
+}
+
+type GetSearchGlobalSecurityIpGroupRelationArray []GetSearchGlobalSecurityIpGroupRelationInput
+
+func (GetSearchGlobalSecurityIpGroupRelationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchGlobalSecurityIpGroupRelation)(nil)).Elem()
+}
+
+func (i GetSearchGlobalSecurityIpGroupRelationArray) ToGetSearchGlobalSecurityIpGroupRelationArrayOutput() GetSearchGlobalSecurityIpGroupRelationArrayOutput {
+	return i.ToGetSearchGlobalSecurityIpGroupRelationArrayOutputWithContext(context.Background())
+}
+
+func (i GetSearchGlobalSecurityIpGroupRelationArray) ToGetSearchGlobalSecurityIpGroupRelationArrayOutputWithContext(ctx context.Context) GetSearchGlobalSecurityIpGroupRelationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchGlobalSecurityIpGroupRelationArrayOutput)
+}
+
+type GetSearchGlobalSecurityIpGroupRelationOutput struct{ *pulumi.OutputState }
+
+func (GetSearchGlobalSecurityIpGroupRelationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchGlobalSecurityIpGroupRelation)(nil)).Elem()
+}
+
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) ToGetSearchGlobalSecurityIpGroupRelationOutput() GetSearchGlobalSecurityIpGroupRelationOutput {
+	return o
+}
+
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) ToGetSearchGlobalSecurityIpGroupRelationOutputWithContext(ctx context.Context) GetSearchGlobalSecurityIpGroupRelationOutput {
+	return o
+}
+
+// The IP list of the global security IP group.
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) GIpList() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGlobalSecurityIpGroupRelation) string { return v.GIpList }).(pulumi.StringOutput)
+}
+
+// The name of the global security IP group.
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) GlobalIgName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGlobalSecurityIpGroupRelation) string { return v.GlobalIgName }).(pulumi.StringOutput)
+}
+
+// The ID of the global security IP group.
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) GlobalSecurityGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGlobalSecurityIpGroupRelation) string { return v.GlobalSecurityGroupId }).(pulumi.StringOutput)
+}
+
+// The network type of the relation.
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) NetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGlobalSecurityIpGroupRelation) string { return v.NetType }).(pulumi.StringOutput)
+}
+
+// The region of the global security IP group.
+func (o GetSearchGlobalSecurityIpGroupRelationOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGlobalSecurityIpGroupRelation) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+type GetSearchGlobalSecurityIpGroupRelationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSearchGlobalSecurityIpGroupRelationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchGlobalSecurityIpGroupRelation)(nil)).Elem()
+}
+
+func (o GetSearchGlobalSecurityIpGroupRelationArrayOutput) ToGetSearchGlobalSecurityIpGroupRelationArrayOutput() GetSearchGlobalSecurityIpGroupRelationArrayOutput {
+	return o
+}
+
+func (o GetSearchGlobalSecurityIpGroupRelationArrayOutput) ToGetSearchGlobalSecurityIpGroupRelationArrayOutputWithContext(ctx context.Context) GetSearchGlobalSecurityIpGroupRelationArrayOutput {
+	return o
+}
+
+func (o GetSearchGlobalSecurityIpGroupRelationArrayOutput) Index(i pulumi.IntInput) GetSearchGlobalSecurityIpGroupRelationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSearchGlobalSecurityIpGroupRelation {
+		return vs[0].([]GetSearchGlobalSecurityIpGroupRelation)[vs[1].(int)]
+	}).(GetSearchGlobalSecurityIpGroupRelationOutput)
+}
+
+type GetSearchGroupItem struct {
+	// The name of the whitelist group.
+	GroupName string `pulumi:"groupName"`
+	// The tag of the whitelist group.
+	GroupTag string `pulumi:"groupTag"`
+	// The IP list of the whitelist group.
+	SecurityIpList string `pulumi:"securityIpList"`
+}
+
+// GetSearchGroupItemInput is an input type that accepts GetSearchGroupItemArgs and GetSearchGroupItemOutput values.
+// You can construct a concrete instance of `GetSearchGroupItemInput` via:
+//
+//	GetSearchGroupItemArgs{...}
+type GetSearchGroupItemInput interface {
+	pulumi.Input
+
+	ToGetSearchGroupItemOutput() GetSearchGroupItemOutput
+	ToGetSearchGroupItemOutputWithContext(context.Context) GetSearchGroupItemOutput
+}
+
+type GetSearchGroupItemArgs struct {
+	// The name of the whitelist group.
+	GroupName pulumi.StringInput `pulumi:"groupName"`
+	// The tag of the whitelist group.
+	GroupTag pulumi.StringInput `pulumi:"groupTag"`
+	// The IP list of the whitelist group.
+	SecurityIpList pulumi.StringInput `pulumi:"securityIpList"`
+}
+
+func (GetSearchGroupItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchGroupItem)(nil)).Elem()
+}
+
+func (i GetSearchGroupItemArgs) ToGetSearchGroupItemOutput() GetSearchGroupItemOutput {
+	return i.ToGetSearchGroupItemOutputWithContext(context.Background())
+}
+
+func (i GetSearchGroupItemArgs) ToGetSearchGroupItemOutputWithContext(ctx context.Context) GetSearchGroupItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchGroupItemOutput)
+}
+
+// GetSearchGroupItemArrayInput is an input type that accepts GetSearchGroupItemArray and GetSearchGroupItemArrayOutput values.
+// You can construct a concrete instance of `GetSearchGroupItemArrayInput` via:
+//
+//	GetSearchGroupItemArray{ GetSearchGroupItemArgs{...} }
+type GetSearchGroupItemArrayInput interface {
+	pulumi.Input
+
+	ToGetSearchGroupItemArrayOutput() GetSearchGroupItemArrayOutput
+	ToGetSearchGroupItemArrayOutputWithContext(context.Context) GetSearchGroupItemArrayOutput
+}
+
+type GetSearchGroupItemArray []GetSearchGroupItemInput
+
+func (GetSearchGroupItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchGroupItem)(nil)).Elem()
+}
+
+func (i GetSearchGroupItemArray) ToGetSearchGroupItemArrayOutput() GetSearchGroupItemArrayOutput {
+	return i.ToGetSearchGroupItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetSearchGroupItemArray) ToGetSearchGroupItemArrayOutputWithContext(ctx context.Context) GetSearchGroupItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchGroupItemArrayOutput)
+}
+
+type GetSearchGroupItemOutput struct{ *pulumi.OutputState }
+
+func (GetSearchGroupItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchGroupItem)(nil)).Elem()
+}
+
+func (o GetSearchGroupItemOutput) ToGetSearchGroupItemOutput() GetSearchGroupItemOutput {
+	return o
+}
+
+func (o GetSearchGroupItemOutput) ToGetSearchGroupItemOutputWithContext(ctx context.Context) GetSearchGroupItemOutput {
+	return o
+}
+
+// The name of the whitelist group.
+func (o GetSearchGroupItemOutput) GroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGroupItem) string { return v.GroupName }).(pulumi.StringOutput)
+}
+
+// The tag of the whitelist group.
+func (o GetSearchGroupItemOutput) GroupTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGroupItem) string { return v.GroupTag }).(pulumi.StringOutput)
+}
+
+// The IP list of the whitelist group.
+func (o GetSearchGroupItemOutput) SecurityIpList() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchGroupItem) string { return v.SecurityIpList }).(pulumi.StringOutput)
+}
+
+type GetSearchGroupItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSearchGroupItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchGroupItem)(nil)).Elem()
+}
+
+func (o GetSearchGroupItemArrayOutput) ToGetSearchGroupItemArrayOutput() GetSearchGroupItemArrayOutput {
+	return o
+}
+
+func (o GetSearchGroupItemArrayOutput) ToGetSearchGroupItemArrayOutputWithContext(ctx context.Context) GetSearchGroupItemArrayOutput {
+	return o
+}
+
+func (o GetSearchGroupItemArrayOutput) Index(i pulumi.IntInput) GetSearchGroupItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSearchGroupItem {
+		return vs[0].([]GetSearchGroupItem)[vs[1].(int)]
+	}).(GetSearchGroupItemOutput)
+}
+
+type GetSearchPlugin struct {
+	// Whether the Search plugin accepts uploaded packages.
+	CanUploadPackage string `pulumi:"canUploadPackage"`
+	// The description of the Search plugin.
+	Description string `pulumi:"description"`
+	// The display name of the Search plugin.
+	DisplayName string `pulumi:"displayName"`
+	// The plugin filter of the dictionary file list.
+	PluginName string `pulumi:"pluginName"`
+	// The source type of the Search plugin.
+	SourceType string `pulumi:"sourceType"`
+	// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+	Status string `pulumi:"status"`
+}
+
+// GetSearchPluginInput is an input type that accepts GetSearchPluginArgs and GetSearchPluginOutput values.
+// You can construct a concrete instance of `GetSearchPluginInput` via:
+//
+//	GetSearchPluginArgs{...}
+type GetSearchPluginInput interface {
+	pulumi.Input
+
+	ToGetSearchPluginOutput() GetSearchPluginOutput
+	ToGetSearchPluginOutputWithContext(context.Context) GetSearchPluginOutput
+}
+
+type GetSearchPluginArgs struct {
+	// Whether the Search plugin accepts uploaded packages.
+	CanUploadPackage pulumi.StringInput `pulumi:"canUploadPackage"`
+	// The description of the Search plugin.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The display name of the Search plugin.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// The plugin filter of the dictionary file list.
+	PluginName pulumi.StringInput `pulumi:"pluginName"`
+	// The source type of the Search plugin.
+	SourceType pulumi.StringInput `pulumi:"sourceType"`
+	// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetSearchPluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchPlugin)(nil)).Elem()
+}
+
+func (i GetSearchPluginArgs) ToGetSearchPluginOutput() GetSearchPluginOutput {
+	return i.ToGetSearchPluginOutputWithContext(context.Background())
+}
+
+func (i GetSearchPluginArgs) ToGetSearchPluginOutputWithContext(ctx context.Context) GetSearchPluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchPluginOutput)
+}
+
+// GetSearchPluginArrayInput is an input type that accepts GetSearchPluginArray and GetSearchPluginArrayOutput values.
+// You can construct a concrete instance of `GetSearchPluginArrayInput` via:
+//
+//	GetSearchPluginArray{ GetSearchPluginArgs{...} }
+type GetSearchPluginArrayInput interface {
+	pulumi.Input
+
+	ToGetSearchPluginArrayOutput() GetSearchPluginArrayOutput
+	ToGetSearchPluginArrayOutputWithContext(context.Context) GetSearchPluginArrayOutput
+}
+
+type GetSearchPluginArray []GetSearchPluginInput
+
+func (GetSearchPluginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchPlugin)(nil)).Elem()
+}
+
+func (i GetSearchPluginArray) ToGetSearchPluginArrayOutput() GetSearchPluginArrayOutput {
+	return i.ToGetSearchPluginArrayOutputWithContext(context.Background())
+}
+
+func (i GetSearchPluginArray) ToGetSearchPluginArrayOutputWithContext(ctx context.Context) GetSearchPluginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSearchPluginArrayOutput)
+}
+
+type GetSearchPluginOutput struct{ *pulumi.OutputState }
+
+func (GetSearchPluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSearchPlugin)(nil)).Elem()
+}
+
+func (o GetSearchPluginOutput) ToGetSearchPluginOutput() GetSearchPluginOutput {
+	return o
+}
+
+func (o GetSearchPluginOutput) ToGetSearchPluginOutputWithContext(ctx context.Context) GetSearchPluginOutput {
+	return o
+}
+
+// Whether the Search plugin accepts uploaded packages.
+func (o GetSearchPluginOutput) CanUploadPackage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchPlugin) string { return v.CanUploadPackage }).(pulumi.StringOutput)
+}
+
+// The description of the Search plugin.
+func (o GetSearchPluginOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchPlugin) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The display name of the Search plugin.
+func (o GetSearchPluginOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchPlugin) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// The plugin filter of the dictionary file list.
+func (o GetSearchPluginOutput) PluginName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchPlugin) string { return v.PluginName }).(pulumi.StringOutput)
+}
+
+// The source type of the Search plugin.
+func (o GetSearchPluginOutput) SourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchPlugin) string { return v.SourceType }).(pulumi.StringOutput)
+}
+
+// The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+func (o GetSearchPluginOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSearchPlugin) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetSearchPluginArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSearchPluginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSearchPlugin)(nil)).Elem()
+}
+
+func (o GetSearchPluginArrayOutput) ToGetSearchPluginArrayOutput() GetSearchPluginArrayOutput {
+	return o
+}
+
+func (o GetSearchPluginArrayOutput) ToGetSearchPluginArrayOutputWithContext(ctx context.Context) GetSearchPluginArrayOutput {
+	return o
+}
+
+func (o GetSearchPluginArrayOutput) Index(i pulumi.IntInput) GetSearchPluginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSearchPlugin {
+		return vs[0].([]GetSearchPlugin)[vs[1].(int)]
+	}).(GetSearchPluginOutput)
+}
+
+type GetZonesZone struct {
+	// (String) ID of the zone.
+	Id string `pulumi:"id"`
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -3629,9 +8089,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -3686,12 +8146,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -3721,6 +8181,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationComponentArrayInput)(nil)).Elem(), ApplicationComponentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationParameterInput)(nil)).Elem(), ApplicationParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationParameterArrayInput)(nil)).Elem(), ApplicationParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicyAdvancedDataPolicyInput)(nil)).Elem(), BackupPolicyAdvancedDataPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicyAdvancedDataPolicyArrayInput)(nil)).Elem(), BackupPolicyAdvancedDataPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicyAutoCreatedAdvancedDataPolicyInput)(nil)).Elem(), BackupPolicyAutoCreatedAdvancedDataPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicyAutoCreatedAdvancedDataPolicyArrayInput)(nil)).Elem(), BackupPolicyAutoCreatedAdvancedDataPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BatchTaskTaskParamInput)(nil)).Elem(), BatchTaskTaskParamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BatchTaskTaskParamArrayInput)(nil)).Elem(), BatchTaskTaskParamArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDbClusterIpArrayInput)(nil)).Elem(), ClusterDbClusterIpArrayArgs{})
@@ -3729,6 +8193,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDbRevisionVersionListArrayInput)(nil)).Elem(), ClusterDbRevisionVersionListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterParameterInput)(nil)).Elem(), ClusterParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterParameterArrayInput)(nil)).Elem(), ClusterParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CrossCloudTimeoutsInput)(nil)).Elem(), CrossCloudTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CrossCloudTimeoutsPtrInput)(nil)).Elem(), CrossCloudTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamoTableAttributeInput)(nil)).Elem(), DynamoTableAttributeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamoTableAttributeArrayInput)(nil)).Elem(), DynamoTableAttributeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamoTableGlobalSecondaryIndexInput)(nil)).Elem(), DynamoTableGlobalSecondaryIndexArgs{})
@@ -3741,8 +8207,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayEndpointArrayInput)(nil)).Elem(), GatewayEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewaySecurityIpArrayInput)(nil)).Elem(), GatewaySecurityIpArrayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewaySecurityIpArrayArrayInput)(nil)).Elem(), GatewaySecurityIpArrayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KnowledgeBaseTimeoutsInput)(nil)).Elem(), KnowledgeBaseTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KnowledgeBaseTimeoutsPtrInput)(nil)).Elem(), KnowledgeBaseTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkChannelTimeoutsInput)(nil)).Elem(), NetworkChannelTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkChannelTimeoutsPtrInput)(nil)).Elem(), NetworkChannelTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ParameterGroupParameterInput)(nil)).Elem(), ParameterGroupParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ParameterGroupParameterArrayInput)(nil)).Elem(), ParameterGroupParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolarFsEndpointAddressItemInput)(nil)).Elem(), PolarFsEndpointAddressItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolarFsEndpointAddressItemArrayInput)(nil)).Elem(), PolarFsEndpointAddressItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SearchTimeoutsInput)(nil)).Elem(), SearchTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SearchTimeoutsPtrInput)(nil)).Elem(), SearchTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountsAccountInput)(nil)).Elem(), GetAccountsAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountsAccountArrayInput)(nil)).Elem(), GetAccountsAccountArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountsAccountDatabasePrivilegeInput)(nil)).Elem(), GetAccountsAccountDatabasePrivilegeArgs{})
@@ -3751,6 +8225,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterArrayInput)(nil)).Elem(), GetClustersClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterDbNodeInput)(nil)).Elem(), GetClustersClusterDbNodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterDbNodeArrayInput)(nil)).Elem(), GetClustersClusterDbNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudLevelsLevelInput)(nil)).Elem(), GetCrossCloudLevelsLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudLevelsLevelArrayInput)(nil)).Elem(), GetCrossCloudLevelsLevelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudRegionMappingsMappingInput)(nil)).Elem(), GetCrossCloudRegionMappingsMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudRegionMappingsMappingArrayInput)(nil)).Elem(), GetCrossCloudRegionMappingsMappingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudRegionsRegionInput)(nil)).Elem(), GetCrossCloudRegionsRegionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudRegionsRegionArrayInput)(nil)).Elem(), GetCrossCloudRegionsRegionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudRegionsRegionCrossCloudZoneListInput)(nil)).Elem(), GetCrossCloudRegionsRegionCrossCloudZoneListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossCloudRegionsRegionCrossCloudZoneListArrayInput)(nil)).Elem(), GetCrossCloudRegionsRegionCrossCloudZoneListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseInput)(nil)).Elem(), GetDatabasesDatabaseArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseArrayInput)(nil)).Elem(), GetDatabasesDatabaseArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseAccountInput)(nil)).Elem(), GetDatabasesDatabaseAccountArgs{})
@@ -3759,10 +8241,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEndpointsEndpointArrayInput)(nil)).Elem(), GetEndpointsEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEndpointsEndpointAddressItemInput)(nil)).Elem(), GetEndpointsEndpointAddressItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEndpointsEndpointAddressItemArrayInput)(nil)).Elem(), GetEndpointsEndpointAddressItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayBudgetPoliciesPolicyInput)(nil)).Elem(), GetGatewayBudgetPoliciesPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayBudgetPoliciesPolicyArrayInput)(nil)).Elem(), GetGatewayBudgetPoliciesPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayConsumerGroupsGroupInput)(nil)).Elem(), GetGatewayConsumerGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayConsumerGroupsGroupArrayInput)(nil)).Elem(), GetGatewayConsumerGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayConsumersConsumerInput)(nil)).Elem(), GetGatewayConsumersConsumerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayConsumersConsumerArrayInput)(nil)).Elem(), GetGatewayConsumersConsumerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayCostRulesRuleInput)(nil)).Elem(), GetGatewayCostRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayCostRulesRuleArrayInput)(nil)).Elem(), GetGatewayCostRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayModelApisApiInput)(nil)).Elem(), GetGatewayModelApisApiArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayModelApisApiArrayInput)(nil)).Elem(), GetGatewayModelApisApiArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayModelServicesServiceInput)(nil)).Elem(), GetGatewayModelServicesServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayModelServicesServiceArrayInput)(nil)).Elem(), GetGatewayModelServicesServiceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayRateLimitPoliciesPolicyInput)(nil)).Elem(), GetGatewayRateLimitPoliciesPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayRateLimitPoliciesPolicyArrayInput)(nil)).Elem(), GetGatewayRateLimitPoliciesPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGlobalDatabaseNetworksNetworkInput)(nil)).Elem(), GetGlobalDatabaseNetworksNetworkArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGlobalDatabaseNetworksNetworkArrayInput)(nil)).Elem(), GetGlobalDatabaseNetworksNetworkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGlobalDatabaseNetworksNetworkDbClusterInput)(nil)).Elem(), GetGlobalDatabaseNetworksNetworkDbClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGlobalDatabaseNetworksNetworkDbClusterArrayInput)(nil)).Elem(), GetGlobalDatabaseNetworksNetworkDbClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKnowledgeBasesBasisInput)(nil)).Elem(), GetKnowledgeBasesBasisArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKnowledgeBasesBasisArrayInput)(nil)).Elem(), GetKnowledgeBasesBasisArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkChannelsChannelInput)(nil)).Elem(), GetNetworkChannelsChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkChannelsChannelArrayInput)(nil)).Elem(), GetNetworkChannelsChannelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeClassesClassInput)(nil)).Elem(), GetNodeClassesClassArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeClassesClassArrayInput)(nil)).Elem(), GetNodeClassesClassArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeClassesClassSupportedEngineInput)(nil)).Elem(), GetNodeClassesClassSupportedEngineArgs{})
@@ -3771,12 +8271,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeClassesClassSupportedEngineAvailableResourceArrayInput)(nil)).Elem(), GetNodeClassesClassSupportedEngineAvailableResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetParameterGroupsGroupInput)(nil)).Elem(), GetParameterGroupsGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetParameterGroupsGroupArrayInput)(nil)).Elem(), GetParameterGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPolarFsInstancesPolarFsInstanceInput)(nil)).Elem(), GetPolarFsInstancesPolarFsInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPolarFsInstancesPolarFsInstanceArrayInput)(nil)).Elem(), GetPolarFsInstancesPolarFsInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchAutoEtlLinkInput)(nil)).Elem(), GetSearchAutoEtlLinkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchAutoEtlLinkArrayInput)(nil)).Elem(), GetSearchAutoEtlLinkArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchDictionaryFileInput)(nil)).Elem(), GetSearchDictionaryFileArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchDictionaryFileArrayInput)(nil)).Elem(), GetSearchDictionaryFileArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchGlobalSecurityIpGroupRelationInput)(nil)).Elem(), GetSearchGlobalSecurityIpGroupRelationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchGlobalSecurityIpGroupRelationArrayInput)(nil)).Elem(), GetSearchGlobalSecurityIpGroupRelationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchGroupItemInput)(nil)).Elem(), GetSearchGroupItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchGroupItemArrayInput)(nil)).Elem(), GetSearchGroupItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchPluginInput)(nil)).Elem(), GetSearchPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchPluginArrayInput)(nil)).Elem(), GetSearchPluginArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneInput)(nil)).Elem(), GetZonesZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneArrayInput)(nil)).Elem(), GetZonesZoneArray{})
 	pulumi.RegisterOutputType(ApplicationComponentOutput{})
 	pulumi.RegisterOutputType(ApplicationComponentArrayOutput{})
 	pulumi.RegisterOutputType(ApplicationParameterOutput{})
 	pulumi.RegisterOutputType(ApplicationParameterArrayOutput{})
+	pulumi.RegisterOutputType(BackupPolicyAdvancedDataPolicyOutput{})
+	pulumi.RegisterOutputType(BackupPolicyAdvancedDataPolicyArrayOutput{})
+	pulumi.RegisterOutputType(BackupPolicyAutoCreatedAdvancedDataPolicyOutput{})
+	pulumi.RegisterOutputType(BackupPolicyAutoCreatedAdvancedDataPolicyArrayOutput{})
 	pulumi.RegisterOutputType(BatchTaskTaskParamOutput{})
 	pulumi.RegisterOutputType(BatchTaskTaskParamArrayOutput{})
 	pulumi.RegisterOutputType(ClusterDbClusterIpArrayOutput{})
@@ -3785,6 +8301,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterDbRevisionVersionListArrayOutput{})
 	pulumi.RegisterOutputType(ClusterParameterOutput{})
 	pulumi.RegisterOutputType(ClusterParameterArrayOutput{})
+	pulumi.RegisterOutputType(CrossCloudTimeoutsOutput{})
+	pulumi.RegisterOutputType(CrossCloudTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DynamoTableAttributeOutput{})
 	pulumi.RegisterOutputType(DynamoTableAttributeArrayOutput{})
 	pulumi.RegisterOutputType(DynamoTableGlobalSecondaryIndexOutput{})
@@ -3797,8 +8315,16 @@ func init() {
 	pulumi.RegisterOutputType(GatewayEndpointArrayOutput{})
 	pulumi.RegisterOutputType(GatewaySecurityIpArrayOutput{})
 	pulumi.RegisterOutputType(GatewaySecurityIpArrayArrayOutput{})
+	pulumi.RegisterOutputType(KnowledgeBaseTimeoutsOutput{})
+	pulumi.RegisterOutputType(KnowledgeBaseTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(NetworkChannelTimeoutsOutput{})
+	pulumi.RegisterOutputType(NetworkChannelTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ParameterGroupParameterOutput{})
 	pulumi.RegisterOutputType(ParameterGroupParameterArrayOutput{})
+	pulumi.RegisterOutputType(PolarFsEndpointAddressItemOutput{})
+	pulumi.RegisterOutputType(PolarFsEndpointAddressItemArrayOutput{})
+	pulumi.RegisterOutputType(SearchTimeoutsOutput{})
+	pulumi.RegisterOutputType(SearchTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetAccountsAccountOutput{})
 	pulumi.RegisterOutputType(GetAccountsAccountArrayOutput{})
 	pulumi.RegisterOutputType(GetAccountsAccountDatabasePrivilegeOutput{})
@@ -3807,6 +8333,14 @@ func init() {
 	pulumi.RegisterOutputType(GetClustersClusterArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterDbNodeOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterDbNodeArrayOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudLevelsLevelOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudLevelsLevelArrayOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudRegionMappingsMappingOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudRegionMappingsMappingArrayOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudRegionsRegionOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudRegionsRegionArrayOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudRegionsRegionCrossCloudZoneListOutput{})
+	pulumi.RegisterOutputType(GetCrossCloudRegionsRegionCrossCloudZoneListArrayOutput{})
 	pulumi.RegisterOutputType(GetDatabasesDatabaseOutput{})
 	pulumi.RegisterOutputType(GetDatabasesDatabaseArrayOutput{})
 	pulumi.RegisterOutputType(GetDatabasesDatabaseAccountOutput{})
@@ -3815,10 +8349,28 @@ func init() {
 	pulumi.RegisterOutputType(GetEndpointsEndpointArrayOutput{})
 	pulumi.RegisterOutputType(GetEndpointsEndpointAddressItemOutput{})
 	pulumi.RegisterOutputType(GetEndpointsEndpointAddressItemArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayBudgetPoliciesPolicyOutput{})
+	pulumi.RegisterOutputType(GetGatewayBudgetPoliciesPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayConsumerGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetGatewayConsumerGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayConsumersConsumerOutput{})
+	pulumi.RegisterOutputType(GetGatewayConsumersConsumerArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayCostRulesRuleOutput{})
+	pulumi.RegisterOutputType(GetGatewayCostRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayModelApisApiOutput{})
+	pulumi.RegisterOutputType(GetGatewayModelApisApiArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayModelServicesServiceOutput{})
+	pulumi.RegisterOutputType(GetGatewayModelServicesServiceArrayOutput{})
+	pulumi.RegisterOutputType(GetGatewayRateLimitPoliciesPolicyOutput{})
+	pulumi.RegisterOutputType(GetGatewayRateLimitPoliciesPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetGlobalDatabaseNetworksNetworkOutput{})
 	pulumi.RegisterOutputType(GetGlobalDatabaseNetworksNetworkArrayOutput{})
 	pulumi.RegisterOutputType(GetGlobalDatabaseNetworksNetworkDbClusterOutput{})
 	pulumi.RegisterOutputType(GetGlobalDatabaseNetworksNetworkDbClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetKnowledgeBasesBasisOutput{})
+	pulumi.RegisterOutputType(GetKnowledgeBasesBasisArrayOutput{})
+	pulumi.RegisterOutputType(GetNetworkChannelsChannelOutput{})
+	pulumi.RegisterOutputType(GetNetworkChannelsChannelArrayOutput{})
 	pulumi.RegisterOutputType(GetNodeClassesClassOutput{})
 	pulumi.RegisterOutputType(GetNodeClassesClassArrayOutput{})
 	pulumi.RegisterOutputType(GetNodeClassesClassSupportedEngineOutput{})
@@ -3827,6 +8379,18 @@ func init() {
 	pulumi.RegisterOutputType(GetNodeClassesClassSupportedEngineAvailableResourceArrayOutput{})
 	pulumi.RegisterOutputType(GetParameterGroupsGroupOutput{})
 	pulumi.RegisterOutputType(GetParameterGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetPolarFsInstancesPolarFsInstanceOutput{})
+	pulumi.RegisterOutputType(GetPolarFsInstancesPolarFsInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetSearchAutoEtlLinkOutput{})
+	pulumi.RegisterOutputType(GetSearchAutoEtlLinkArrayOutput{})
+	pulumi.RegisterOutputType(GetSearchDictionaryFileOutput{})
+	pulumi.RegisterOutputType(GetSearchDictionaryFileArrayOutput{})
+	pulumi.RegisterOutputType(GetSearchGlobalSecurityIpGroupRelationOutput{})
+	pulumi.RegisterOutputType(GetSearchGlobalSecurityIpGroupRelationArrayOutput{})
+	pulumi.RegisterOutputType(GetSearchGroupItemOutput{})
+	pulumi.RegisterOutputType(GetSearchGroupItemArrayOutput{})
+	pulumi.RegisterOutputType(GetSearchPluginOutput{})
+	pulumi.RegisterOutputType(GetSearchPluginArrayOutput{})
 	pulumi.RegisterOutputType(GetZonesZoneOutput{})
 	pulumi.RegisterOutputType(GetZonesZoneArrayOutput{})
 }

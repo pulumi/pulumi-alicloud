@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceZkConnAddr {
     /**
-     * @return The Phoenix address.
+     * @return (Computed, String) The Phoenix address.
      * 
      */
     private @Nullable String connAddr;
     /**
-     * @return The number of the port over which Phoenix connects to the instance.
+     * @return (Computed, String) The number of the port over which Phoenix connects to the instance.
      * 
      */
     private @Nullable String connAddrPort;
     /**
-     * @return The type of the network. Valid values:
+     * @return (Computed, String) The type of the network. Valid values:
      * 
      */
     private @Nullable String netType;
 
     private InstanceZkConnAddr() {}
     /**
-     * @return The Phoenix address.
+     * @return (Computed, String) The Phoenix address.
      * 
      */
     public Optional<String> connAddr() {
         return Optional.ofNullable(this.connAddr);
     }
     /**
-     * @return The number of the port over which Phoenix connects to the instance.
+     * @return (Computed, String) The number of the port over which Phoenix connects to the instance.
      * 
      */
     public Optional<String> connAddrPort() {
         return Optional.ofNullable(this.connAddrPort);
     }
     /**
-     * @return The type of the network. Valid values:
+     * @return (Computed, String) The type of the network. Valid values:
      * 
      */
     public Optional<String> netType() {

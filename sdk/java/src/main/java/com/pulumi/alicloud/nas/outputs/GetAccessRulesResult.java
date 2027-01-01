@@ -21,28 +21,28 @@ public final class GetAccessRulesResult {
      */
     private String id;
     /**
-     * @return A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `&lt;access_group_name&gt;:&lt;access_rule_id&gt;` before 1.53.0).
+     * @return (List) A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `&lt;access_group_name&gt;:&lt;access_rule_id&gt;` before 1.53.0).
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of AccessRules. Each element contains the following attributes:
+     * @return A list of AccessRules.
      * 
      */
     private List<GetAccessRulesRule> rules;
     /**
-     * @return RWAccess of the AccessRule.
+     * @return (String) RWAccess of the AccessRule.
      * 
      */
     private @Nullable String rwAccess;
     /**
-     * @return SourceCidrIp of the AccessRule.
+     * @return (String) SourceCidrIp of the AccessRule.
      * 
      */
     private @Nullable String sourceCidrIp;
     /**
-     * @return UserAccess of the AccessRule
+     * @return (String) UserAccess of the AccessRule
      * 
      */
     private @Nullable String userAccess;
@@ -59,7 +59,7 @@ public final class GetAccessRulesResult {
         return this.id;
     }
     /**
-     * @return A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `&lt;access_group_name&gt;:&lt;access_rule_id&gt;` before 1.53.0).
+     * @return (List) A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `&lt;access_group_name&gt;:&lt;access_rule_id&gt;` before 1.53.0).
      * 
      */
     public List<String> ids() {
@@ -69,28 +69,28 @@ public final class GetAccessRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of AccessRules. Each element contains the following attributes:
+     * @return A list of AccessRules.
      * 
      */
     public List<GetAccessRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return RWAccess of the AccessRule.
+     * @return (String) RWAccess of the AccessRule.
      * 
      */
     public Optional<String> rwAccess() {
         return Optional.ofNullable(this.rwAccess);
     }
     /**
-     * @return SourceCidrIp of the AccessRule.
+     * @return (String) SourceCidrIp of the AccessRule.
      * 
      */
     public Optional<String> sourceCidrIp() {
         return Optional.ofNullable(this.sourceCidrIp);
     }
     /**
-     * @return UserAccess of the AccessRule
+     * @return (String) UserAccess of the AccessRule
      * 
      */
     public Optional<String> userAccess() {

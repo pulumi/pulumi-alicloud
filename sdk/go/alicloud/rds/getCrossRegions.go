@@ -13,7 +13,7 @@ import (
 
 // This data source provides an available area for remote disaster recovery for RDS.
 //
-// > **NOTE:** Available in v1.193.0+.
+// > **NOTE:** Available since v1.193.0+.
 //
 // ## Example Usage
 //
@@ -52,6 +52,7 @@ func GetCrossRegions(ctx *pulumi.Context, args *GetCrossRegionsArgs, opts ...pul
 
 // A collection of arguments for invoking getCrossRegions.
 type GetCrossRegionsArgs struct {
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
 
@@ -59,10 +60,10 @@ type GetCrossRegionsArgs struct {
 type GetCrossRegionsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of region IDs.
+	// (List) A list of region IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The list of destination regions that support cross-region backup. Each element contains the following attributes:
+	// The list of destination regions that support cross-region backup.
 	Regions []GetCrossRegionsRegion `pulumi:"regions"`
 }
 
@@ -73,6 +74,7 @@ func GetCrossRegionsOutput(ctx *pulumi.Context, args GetCrossRegionsOutputArgs, 
 
 // A collection of arguments for invoking getCrossRegions.
 type GetCrossRegionsOutputArgs struct {
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
@@ -100,7 +102,7 @@ func (o GetCrossRegionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of region IDs.
+// (List) A list of region IDs.
 func (o GetCrossRegionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCrossRegionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -109,7 +111,7 @@ func (o GetCrossRegionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCrossRegionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The list of destination regions that support cross-region backup. Each element contains the following attributes:
+// The list of destination regions that support cross-region backup.
 func (o GetCrossRegionsResultOutput) Regions() GetCrossRegionsRegionArrayOutput {
 	return o.ApplyT(func(v GetCrossRegionsResult) []GetCrossRegionsRegion { return v.Regions }).(GetCrossRegionsRegionArrayOutput)
 }

@@ -82,10 +82,10 @@ class ServiceMetricAlarmRuleArgs:
                
                > **NOTE:**  This feature is equivalent to the Label in Prometheus alerts.
                See `labels` below.
-        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values:
+        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
                - KEEP_LAST_STATE (default): No action is taken.
-               - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-               - OK: The alert status is set to "OK."
+               - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+               - `OK`: The alert status is set to "OK."
         :param pulumi.Input[_builtins.str] no_effective_interval: The time range during which the alarm rule is inactive.
         :param pulumi.Input[_builtins.str] period: The statistical period of the metric. Unit: seconds. By default, this is the original reporting period of the metric.
                
@@ -95,7 +95,7 @@ class ServiceMetricAlarmRuleArgs:
                > **NOTE:**  You must specify this parameter only when you create a Prometheus alert rule for Enterprise Cloud Monitor.
                See `prometheus` below.
         :param pulumi.Input[_builtins.bool] send_ok: Specifies whether to send recovery notifications.
-        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: 86400.
+        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: `86400`.
                
                > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         :param pulumi.Input[_builtins.bool] status: The enabled status of the alarm rule. Valid values:
@@ -314,10 +314,10 @@ class ServiceMetricAlarmRuleArgs:
     @pulumi.getter(name="noDataPolicy")
     def no_data_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy to apply when no monitoring data is available. Valid values:
+        The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
         - KEEP_LAST_STATE (default): No action is taken.
-        - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-        - OK: The alert status is set to "OK."
+        - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+        - `OK`: The alert status is set to "OK."
         """
         return pulumi.get(self, "no_data_policy")
 
@@ -382,7 +382,7 @@ class ServiceMetricAlarmRuleArgs:
     @pulumi.getter(name="silenceTime")
     def silence_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Channel silence period. Unit: seconds. Default value: 86400.
+        Channel silence period. Unit: seconds. Default value: `86400`.
 
         > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         """
@@ -467,7 +467,7 @@ class _ServiceMetricAlarmRuleState:
         :param pulumi.Input[_builtins.str] contact_groups: Alarm contact groups. Alarm notifications are sent to the contacts in these groups.
                
                > **NOTE:**  An alarm contact group is a collection of one or more alarm contacts. For information about how to create alarm contacts and alarm contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html).
-        :param pulumi.Input[_builtins.str] dimensions: The monitoring dimensions for the specified resource.
+        :param pulumi.Input[_builtins.str] dimensions: (String) The monitoring dimensions for the specified resource.
         :param pulumi.Input[_builtins.str] effective_interval: The time range during which the alert rule is effective.
         :param pulumi.Input[_builtins.str] email_subject: Subject of alert emails.
         :param pulumi.Input['ServiceMetricAlarmRuleEscalationsArgs'] escalations: The trigger conditions for alert levels. See `escalations` below.
@@ -491,10 +491,10 @@ class _ServiceMetricAlarmRuleState:
         :param pulumi.Input[_builtins.str] namespace: The namespace of the cloud service metric data. For information about how to query the namespace of a cloud service, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
                
                > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acs_prometheus`.
-        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values:
+        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
                - KEEP_LAST_STATE (default): No action is taken.
-               - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-               - OK: The alert status is set to "OK."
+               - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+               - `OK`: The alert status is set to "OK."
         :param pulumi.Input[_builtins.str] no_effective_interval: The time range during which the alarm rule is inactive.
         :param pulumi.Input[_builtins.str] period: The statistical period of the metric. Unit: seconds. By default, this is the original reporting period of the metric.
                
@@ -511,10 +511,10 @@ class _ServiceMetricAlarmRuleState:
                
                > **NOTE:**  Entering a new alert rule name creates a threshold-based alert rule.
         :param pulumi.Input[_builtins.bool] send_ok: Specifies whether to send recovery notifications.
-        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: 86400.
+        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: `86400`.
                
                > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
-        :param pulumi.Input[_builtins.str] source_type: The type of the alarm rule.
+        :param pulumi.Input[_builtins.str] source_type: (String) The type of the alarm rule.
         :param pulumi.Input[_builtins.bool] status: The enabled status of the alarm rule. Valid values:
                - true: enabled.
                - false: disabled.
@@ -601,7 +601,7 @@ class _ServiceMetricAlarmRuleState:
     @pulumi.getter
     def dimensions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The monitoring dimensions for the specified resource.
+        (String) The monitoring dimensions for the specified resource.
         """
         return pulumi.get(self, "dimensions")
 
@@ -724,10 +724,10 @@ class _ServiceMetricAlarmRuleState:
     @pulumi.getter(name="noDataPolicy")
     def no_data_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy to apply when no monitoring data is available. Valid values:
+        The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
         - KEEP_LAST_STATE (default): No action is taken.
-        - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-        - OK: The alert status is set to "OK."
+        - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+        - `OK`: The alert status is set to "OK."
         """
         return pulumi.get(self, "no_data_policy")
 
@@ -821,7 +821,7 @@ class _ServiceMetricAlarmRuleState:
     @pulumi.getter(name="silenceTime")
     def silence_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Channel silence period. Unit: seconds. Default value: 86400.
+        Channel silence period. Unit: seconds. Default value: `86400`.
 
         > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         """
@@ -835,7 +835,7 @@ class _ServiceMetricAlarmRuleState:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the alarm rule.
+        (String) The type of the alarm rule.
         """
         return pulumi.get(self, "source_type")
 
@@ -1000,10 +1000,10 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] namespace: The namespace of the cloud service metric data. For information about how to query the namespace of a cloud service, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
                
                > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acs_prometheus`.
-        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values:
+        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
                - KEEP_LAST_STATE (default): No action is taken.
-               - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-               - OK: The alert status is set to "OK."
+               - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+               - `OK`: The alert status is set to "OK."
         :param pulumi.Input[_builtins.str] no_effective_interval: The time range during which the alarm rule is inactive.
         :param pulumi.Input[_builtins.str] period: The statistical period of the metric. Unit: seconds. By default, this is the original reporting period of the metric.
                
@@ -1020,7 +1020,7 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
                
                > **NOTE:**  Entering a new alert rule name creates a threshold-based alert rule.
         :param pulumi.Input[_builtins.bool] send_ok: Specifies whether to send recovery notifications.
-        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: 86400.
+        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: `86400`.
                
                > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         :param pulumi.Input[_builtins.bool] status: The enabled status of the alarm rule. Valid values:
@@ -1220,7 +1220,7 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] contact_groups: Alarm contact groups. Alarm notifications are sent to the contacts in these groups.
                
                > **NOTE:**  An alarm contact group is a collection of one or more alarm contacts. For information about how to create alarm contacts and alarm contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html).
-        :param pulumi.Input[_builtins.str] dimensions: The monitoring dimensions for the specified resource.
+        :param pulumi.Input[_builtins.str] dimensions: (String) The monitoring dimensions for the specified resource.
         :param pulumi.Input[_builtins.str] effective_interval: The time range during which the alert rule is effective.
         :param pulumi.Input[_builtins.str] email_subject: Subject of alert emails.
         :param pulumi.Input[Union['ServiceMetricAlarmRuleEscalationsArgs', 'ServiceMetricAlarmRuleEscalationsArgsDict', 'outputs.ServiceMetricAlarmRuleEscalations']] escalations: The trigger conditions for alert levels. See `escalations` below.
@@ -1244,10 +1244,10 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] namespace: The namespace of the cloud service metric data. For information about how to query the namespace of a cloud service, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
                
                > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acs_prometheus`.
-        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values:
+        :param pulumi.Input[_builtins.str] no_data_policy: The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
                - KEEP_LAST_STATE (default): No action is taken.
-               - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-               - OK: The alert status is set to "OK."
+               - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+               - `OK`: The alert status is set to "OK."
         :param pulumi.Input[_builtins.str] no_effective_interval: The time range during which the alarm rule is inactive.
         :param pulumi.Input[_builtins.str] period: The statistical period of the metric. Unit: seconds. By default, this is the original reporting period of the metric.
                
@@ -1264,10 +1264,10 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
                
                > **NOTE:**  Entering a new alert rule name creates a threshold-based alert rule.
         :param pulumi.Input[_builtins.bool] send_ok: Specifies whether to send recovery notifications.
-        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: 86400.
+        :param pulumi.Input[_builtins.str] silence_time: Channel silence period. Unit: seconds. Default value: `86400`.
                
                > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
-        :param pulumi.Input[_builtins.str] source_type: The type of the alarm rule.
+        :param pulumi.Input[_builtins.str] source_type: (String) The type of the alarm rule.
         :param pulumi.Input[_builtins.bool] status: The enabled status of the alarm rule. Valid values:
                - true: enabled.
                - false: disabled.
@@ -1380,7 +1380,7 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
     @pulumi.getter
     def dimensions(self) -> pulumi.Output[_builtins.str]:
         """
-        The monitoring dimensions for the specified resource.
+        (String) The monitoring dimensions for the specified resource.
         """
         return pulumi.get(self, "dimensions")
 
@@ -1467,10 +1467,10 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
     @pulumi.getter(name="noDataPolicy")
     def no_data_policy(self) -> pulumi.Output[_builtins.str]:
         """
-        The policy to apply when no monitoring data is available. Valid values:
+        The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
         - KEEP_LAST_STATE (default): No action is taken.
-        - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-        - OK: The alert status is set to "OK."
+        - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+        - `OK`: The alert status is set to "OK."
         """
         return pulumi.get(self, "no_data_policy")
 
@@ -1536,7 +1536,7 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
     @pulumi.getter(name="silenceTime")
     def silence_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Channel silence period. Unit: seconds. Default value: 86400.
+        Channel silence period. Unit: seconds. Default value: `86400`.
 
         > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         """
@@ -1546,7 +1546,7 @@ class ServiceMetricAlarmRule(pulumi.CustomResource):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the alarm rule.
+        (String) The type of the alarm rule.
         """
         return pulumi.get(self, "source_type")
 

@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterCidrsCidr {
     /**
-     * @return The cidr of the transit router.
+     * @return (String) The cidr of the transit router.
      * 
      */
     private String cidr;
     /**
-     * @return The description of the transit router.
+     * @return (String) The description of the transit router.
      * 
      */
     private String description;
     /**
-     * @return The type of the transit router cidr.
+     * @return (String) The type of the transit router cidr.
      * 
      */
     private String family;
     /**
-     * @return The ID of the Cen Transit Router Cidr. It formats as `&lt;transit_router_id&gt;:&lt;transit_router_cidr_id&gt;`.
+     * @return (String) The ID of the Cen Transit Router Cidr. It formats as `&lt;transit_router_id&gt;:&lt;transit_router_cidr_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+     * @return (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
      * 
      */
     private Boolean publishCidrRoute;
@@ -42,7 +42,7 @@ public final class GetTransitRouterCidrsCidr {
      */
     private String transitRouterCidrId;
     /**
-     * @return The name of the transit router.
+     * @return (String) The name of the transit router.
      * 
      */
     private String transitRouterCidrName;
@@ -54,35 +54,35 @@ public final class GetTransitRouterCidrsCidr {
 
     private GetTransitRouterCidrsCidr() {}
     /**
-     * @return The cidr of the transit router.
+     * @return (String) The cidr of the transit router.
      * 
      */
     public String cidr() {
         return this.cidr;
     }
     /**
-     * @return The description of the transit router.
+     * @return (String) The description of the transit router.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The type of the transit router cidr.
+     * @return (String) The type of the transit router cidr.
      * 
      */
     public String family() {
         return this.family;
     }
     /**
-     * @return The ID of the Cen Transit Router Cidr. It formats as `&lt;transit_router_id&gt;:&lt;transit_router_cidr_id&gt;`.
+     * @return (String) The ID of the Cen Transit Router Cidr. It formats as `&lt;transit_router_id&gt;:&lt;transit_router_cidr_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+     * @return (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
      * 
      */
     public Boolean publishCidrRoute() {
@@ -96,7 +96,7 @@ public final class GetTransitRouterCidrsCidr {
         return this.transitRouterCidrId;
     }
     /**
-     * @return The name of the transit router.
+     * @return (String) The name of the transit router.
      * 
      */
     public String transitRouterCidrName() {

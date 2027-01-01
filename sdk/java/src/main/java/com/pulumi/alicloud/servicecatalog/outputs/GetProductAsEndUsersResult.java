@@ -20,7 +20,7 @@ public final class GetProductAsEndUsersResult {
      */
     private String id;
     /**
-     * @return A list of Product As End User IDs.
+     * @return (List) A list of Product As End User IDs.
      * 
      */
     private List<String> ids;
@@ -29,7 +29,7 @@ public final class GetProductAsEndUsersResult {
     private @Nullable String sortBy;
     private @Nullable String sortOrder;
     /**
-     * @return A list of Product As End User Entries. Each element contains the following attributes:
+     * @return A list of Product As End User Entries.
      * 
      */
     private List<GetProductAsEndUsersUser> users;
@@ -43,7 +43,7 @@ public final class GetProductAsEndUsersResult {
         return this.id;
     }
     /**
-     * @return A list of Product As End User IDs.
+     * @return (List) A list of Product As End User IDs.
      * 
      */
     public List<String> ids() {
@@ -62,7 +62,7 @@ public final class GetProductAsEndUsersResult {
         return Optional.ofNullable(this.sortOrder);
     }
     /**
-     * @return A list of Product As End User Entries. Each element contains the following attributes:
+     * @return A list of Product As End User Entries.
      * 
      */
     public List<GetProductAsEndUsersUser> users() {

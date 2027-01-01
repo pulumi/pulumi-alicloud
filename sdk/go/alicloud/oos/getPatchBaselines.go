@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.146.0+.
+// > **NOTE:** Available since v1.146.0.
 func GetPatchBaselines(ctx *pulumi.Context, args *GetPatchBaselinesArgs, opts ...pulumi.InvokeOption) (*GetPatchBaselinesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetPatchBaselinesResult
@@ -32,7 +32,7 @@ type GetPatchBaselinesArgs struct {
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter results by Patch Baseline name.
 	NameRegex *string `pulumi:"nameRegex"`
-	// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+	// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
 	OperationSystem *string `pulumi:"operationSystem"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -42,16 +42,20 @@ type GetPatchBaselinesArgs struct {
 
 // A collection of values returned by getPatchBaselines.
 type GetPatchBaselinesResult struct {
+	// A list of Oos Patch Baselines.
 	Baselines     []GetPatchBaselinesBaseline `pulumi:"baselines"`
 	EnableDetails *bool                       `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id              string   `pulumi:"id"`
-	Ids             []string `pulumi:"ids"`
-	NameRegex       *string  `pulumi:"nameRegex"`
-	Names           []string `pulumi:"names"`
-	OperationSystem *string  `pulumi:"operationSystem"`
-	OutputFile      *string  `pulumi:"outputFile"`
-	ShareType       *string  `pulumi:"shareType"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Patch Baseline names.
+	Names []string `pulumi:"names"`
+	// (String) Operating system type.
+	OperationSystem *string `pulumi:"operationSystem"`
+	OutputFile      *string `pulumi:"outputFile"`
+	// (String) Patch baseline sharing type.
+	ShareType *string `pulumi:"shareType"`
 }
 
 func GetPatchBaselinesOutput(ctx *pulumi.Context, args GetPatchBaselinesOutputArgs, opts ...pulumi.InvokeOption) GetPatchBaselinesResultOutput {
@@ -67,7 +71,7 @@ type GetPatchBaselinesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter results by Patch Baseline name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
-	// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+	// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
 	OperationSystem pulumi.StringPtrInput `pulumi:"operationSystem"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -94,6 +98,7 @@ func (o GetPatchBaselinesResultOutput) ToGetPatchBaselinesResultOutputWithContex
 	return o
 }
 
+// A list of Oos Patch Baselines.
 func (o GetPatchBaselinesResultOutput) Baselines() GetPatchBaselinesBaselineArrayOutput {
 	return o.ApplyT(func(v GetPatchBaselinesResult) []GetPatchBaselinesBaseline { return v.Baselines }).(GetPatchBaselinesBaselineArrayOutput)
 }
@@ -115,10 +120,12 @@ func (o GetPatchBaselinesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPatchBaselinesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Patch Baseline names.
 func (o GetPatchBaselinesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPatchBaselinesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
+// (String) Operating system type.
 func (o GetPatchBaselinesResultOutput) OperationSystem() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPatchBaselinesResult) *string { return v.OperationSystem }).(pulumi.StringPtrOutput)
 }
@@ -127,6 +134,7 @@ func (o GetPatchBaselinesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPatchBaselinesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) Patch baseline sharing type.
 func (o GetPatchBaselinesResultOutput) ShareType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPatchBaselinesResult) *string { return v.ShareType }).(pulumi.StringPtrOutput)
 }

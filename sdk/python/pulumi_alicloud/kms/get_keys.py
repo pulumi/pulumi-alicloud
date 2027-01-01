@@ -27,10 +27,13 @@ class GetKeysResult:
     """
     A collection of values returned by getKeys.
     """
-    def __init__(__self__, description_regex=None, enable_details=None, filters=None, id=None, ids=None, keys=None, output_file=None, status=None):
+    def __init__(__self__, description_regex=None, dkms_instance_id=None, enable_details=None, filters=None, id=None, ids=None, keys=None, output_file=None, status=None):
         if description_regex and not isinstance(description_regex, str):
             raise TypeError("Expected argument 'description_regex' to be a str")
         pulumi.set(__self__, "description_regex", description_regex)
+        if dkms_instance_id and not isinstance(dkms_instance_id, str):
+            raise TypeError("Expected argument 'dkms_instance_id' to be a str")
+        pulumi.set(__self__, "dkms_instance_id", dkms_instance_id)
         if enable_details and not isinstance(enable_details, bool):
             raise TypeError("Expected argument 'enable_details' to be a bool")
         pulumi.set(__self__, "enable_details", enable_details)
@@ -59,6 +62,11 @@ class GetKeysResult:
         return pulumi.get(self, "description_regex")
 
     @_builtins.property
+    @pulumi.getter(name="dkmsInstanceId")
+    def dkms_instance_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "dkms_instance_id")
+
+    @_builtins.property
     @pulumi.getter(name="enableDetails")
     def enable_details(self) -> Optional[_builtins.bool]:
         return pulumi.get(self, "enable_details")
@@ -80,7 +88,7 @@ class GetKeysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of KMS key IDs.
+        (List) A list of KMS key IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +96,7 @@ class GetKeysResult:
     @pulumi.getter
     def keys(self) -> Sequence['outputs.GetKeysKeyResult']:
         """
-        A list of KMS keys. Each element contains the following attributes:
+        A list of KMS keys.
         """
         return pulumi.get(self, "keys")
 
@@ -101,7 +109,7 @@ class GetKeysResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+        (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
         """
         return pulumi.get(self, "status")
 
@@ -113,6 +121,7 @@ class AwaitableGetKeysResult(GetKeysResult):
             yield self
         return GetKeysResult(
             description_regex=self.description_regex,
+            dkms_instance_id=self.dkms_instance_id,
             enable_details=self.enable_details,
             filters=self.filters,
             id=self.id,
@@ -123,6 +132,7 @@ class AwaitableGetKeysResult(GetKeysResult):
 
 
 def get_keys(description_regex: Optional[_builtins.str] = None,
+             dkms_instance_id: Optional[_builtins.str] = None,
              enable_details: Optional[_builtins.bool] = None,
              filters: Optional[_builtins.str] = None,
              ids: Optional[Sequence[_builtins.str]] = None,
@@ -136,29 +146,20 @@ def get_keys(description_regex: Optional[_builtins.str] = None,
 
     > **NOTE:** Available since v1.85.0.
 
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    # Declare the function
-    kms_keys_ds = alicloud.kms.get_keys(description_regex="Hello KMS",
-        output_file="kms_keys.json")
-    pulumi.export("firstKeyId", kms_keys_ds.keys[0].id)
-    ```
-
 
     :param _builtins.str description_regex: A regex string to filter the results by the KMS key description.
+    :param _builtins.str dkms_instance_id: Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
     :param _builtins.bool enable_details: Default to `true`. Set it to `true` can output more details about resource attributes.
     :param _builtins.str filters: The CMK filter. The filter consists of one or more key-value pairs.
            You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+           A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkms_instance_id` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
     :param Sequence[_builtins.str] ids: A list of KMS key IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: Filter the results by status of the KMS keys. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex
+    __args__['dkmsInstanceId'] = dkms_instance_id
     __args__['enableDetails'] = enable_details
     __args__['filters'] = filters
     __args__['ids'] = ids
@@ -169,6 +170,7 @@ def get_keys(description_regex: Optional[_builtins.str] = None,
 
     return AwaitableGetKeysResult(
         description_regex=pulumi.get(__ret__, 'description_regex'),
+        dkms_instance_id=pulumi.get(__ret__, 'dkms_instance_id'),
         enable_details=pulumi.get(__ret__, 'enable_details'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
@@ -177,6 +179,7 @@ def get_keys(description_regex: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'))
 def get_keys_output(description_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                    dkms_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                     enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
                     filters: pulumi.Input[Optional[_builtins.str]] = None,
                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -190,29 +193,20 @@ def get_keys_output(description_regex: pulumi.Input[Optional[_builtins.str]] = N
 
     > **NOTE:** Available since v1.85.0.
 
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    # Declare the function
-    kms_keys_ds = alicloud.kms.get_keys(description_regex="Hello KMS",
-        output_file="kms_keys.json")
-    pulumi.export("firstKeyId", kms_keys_ds.keys[0].id)
-    ```
-
 
     :param _builtins.str description_regex: A regex string to filter the results by the KMS key description.
+    :param _builtins.str dkms_instance_id: Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
     :param _builtins.bool enable_details: Default to `true`. Set it to `true` can output more details about resource attributes.
     :param _builtins.str filters: The CMK filter. The filter consists of one or more key-value pairs.
            You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+           A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkms_instance_id` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
     :param Sequence[_builtins.str] ids: A list of KMS key IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: Filter the results by status of the KMS keys. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex
+    __args__['dkmsInstanceId'] = dkms_instance_id
     __args__['enableDetails'] = enable_details
     __args__['filters'] = filters
     __args__['ids'] = ids
@@ -222,6 +216,7 @@ def get_keys_output(description_regex: pulumi.Input[Optional[_builtins.str]] = N
     __ret__ = pulumi.runtime.invoke_output('alicloud:kms/getKeys:getKeys', __args__, opts=opts, typ=GetKeysResult)
     return __ret__.apply(lambda __response__: GetKeysResult(
         description_regex=pulumi.get(__response__, 'description_regex'),
+        dkms_instance_id=pulumi.get(__response__, 'dkms_instance_id'),
         enable_details=pulumi.get(__response__, 'enable_details'),
         filters=pulumi.get(__response__, 'filters'),
         id=pulumi.get(__response__, 'id'),

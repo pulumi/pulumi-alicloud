@@ -49,14 +49,18 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     @Import(name="expectSpec")
     private @Nullable Output<String> expectSpec;
 
     /**
-     * @return The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * @return The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     public Optional<Output<String>> expectSpec() {
@@ -64,18 +68,18 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      * 
      */
     @Import(name="orderMode", required=true)
     private Output<String> orderMode;
 
     /**
-     * @return The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * @return The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      * 
      */
     public Output<String> orderMode() {
@@ -113,14 +117,18 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     @Import(name="spec", required=true)
     private Output<String> spec;
 
     /**
-     * @return The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * @return The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     public Output<String> spec() {
@@ -248,7 +256,9 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -259,7 +269,9 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -269,9 +281,9 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param orderMode The payment method of shared dedicated line. Value:
-         * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-         * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+         * @param orderMode The payment method of the shared dedicated line. Supported values:
+         * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+         * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
          * 
          * @return builder
          * 
@@ -282,9 +294,9 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param orderMode The payment method of shared dedicated line. Value:
-         * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-         * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+         * @param orderMode The payment method of the shared dedicated line. Supported values:
+         * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+         * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
          * 
          * @return builder
          * 
@@ -336,7 +348,9 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -347,7 +361,9 @@ public final class VirtualPhysicalConnectionArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 

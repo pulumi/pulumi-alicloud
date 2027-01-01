@@ -256,24 +256,24 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Provisioned Product IDs.
+        /// (List) A list of Provisioned Product IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Provisioned Products.
+        /// (List) A list of name of Provisioned Products.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+        /// (Deprecated since v1.197.0) A list of Provisioned Product Entries.
         /// </summary>
         [Obsolete(@"Field 'products' has been deprecated from provider version 1.197.0.")]
         public readonly ImmutableArray<Outputs.GetProvisionedProductsProductResult> Products;
         /// <summary>
-        /// (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+        /// (Available since v1.197.0) A list of Provisioned Product Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProvisionedProductsProvisionedProductResult> ProvisionedProducts;
         public readonly string? SortBy;

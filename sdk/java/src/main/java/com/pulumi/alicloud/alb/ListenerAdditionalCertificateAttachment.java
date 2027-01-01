@@ -278,14 +278,14 @@ public class ListenerAdditionalCertificateAttachment extends com.pulumi.resource
         return this.certificateId;
     }
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      * 
      */
     @Export(name="certificateType", refs={String.class}, tree="[0]")
     private Output<String> certificateType;
 
     /**
-     * @return The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     public Output<String> certificateType() {
@@ -306,14 +306,14 @@ public class ListenerAdditionalCertificateAttachment extends com.pulumi.resource
         return this.listenerId;
     }
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     public Output<String> status() {

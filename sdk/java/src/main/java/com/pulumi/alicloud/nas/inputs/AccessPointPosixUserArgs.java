@@ -32,14 +32,14 @@ public final class AccessPointPosixUserArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the second user group.
+     * (List) The ID of the second user group.
      * 
      */
     @Import(name="posixSecondaryGroupIds")
     private @Nullable Output<List<Integer>> posixSecondaryGroupIds;
 
     /**
-     * @return The ID of the second user group.
+     * @return (List) The ID of the second user group.
      * 
      */
     public Optional<Output<List<Integer>>> posixSecondaryGroupIds() {
@@ -109,7 +109,7 @@ public final class AccessPointPosixUserArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param posixSecondaryGroupIds The ID of the second user group.
+         * @param posixSecondaryGroupIds (List) The ID of the second user group.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class AccessPointPosixUserArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param posixSecondaryGroupIds The ID of the second user group.
+         * @param posixSecondaryGroupIds (List) The ID of the second user group.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class AccessPointPosixUserArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param posixSecondaryGroupIds The ID of the second user group.
+         * @param posixSecondaryGroupIds (List) The ID of the second user group.
          * 
          * @return builder
          * 

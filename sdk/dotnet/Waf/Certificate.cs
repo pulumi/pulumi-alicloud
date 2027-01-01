@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Waf
     /// 
     /// For information about WAF Certificate and how to use it, see [What is Certificate](https://www.alibabacloud.com/help/doc-detail/28517.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.135.0+.
+    /// &gt; **NOTE:** Available since v1.135.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -67,7 +67,9 @@ namespace Pulumi.AliCloud.Waf
         public Output<string?> CertificateContents { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        /// The certificate id is automatically generated when you upload your certificate content.
+        /// 
+        /// &gt; **NOTE:** you can also use Certificate ID saved in SSL.
         /// </summary>
         [Output("certificateId")]
         public Output<string> CertificateId { get; private set; } = null!;
@@ -149,7 +151,9 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? CertificateContents { get; set; }
 
         /// <summary>
-        /// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        /// The certificate id is automatically generated when you upload your certificate content.
+        /// 
+        /// &gt; **NOTE:** you can also use Certificate ID saved in SSL.
         /// </summary>
         [Input("certificateId")]
         public Input<string>? CertificateId { get; set; }
@@ -193,7 +197,9 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? CertificateContents { get; set; }
 
         /// <summary>
-        /// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        /// The certificate id is automatically generated when you upload your certificate content.
+        /// 
+        /// &gt; **NOTE:** you can also use Certificate ID saved in SSL.
         /// </summary>
         [Input("certificateId")]
         public Input<string>? CertificateId { get; set; }

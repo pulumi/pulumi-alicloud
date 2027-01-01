@@ -80,17 +80,17 @@ import (
 type InstanceMember struct {
 	pulumi.CustomResourceState
 
-	// When the cloud firewall member account was added.> use second-level timestamp format.
+	// (Int) When the cloud firewall member account was added.> use second-level timestamp format.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Remarks of cloud firewall member accounts.
 	MemberDesc pulumi.StringPtrOutput `pulumi:"memberDesc"`
-	// The name of the cloud firewall member account.
+	// (String) The name of the cloud firewall member account.
 	MemberDisplayName pulumi.StringOutput `pulumi:"memberDisplayName"`
 	// The UID of the cloud firewall member account.
 	MemberUid pulumi.StringOutput `pulumi:"memberUid"`
-	// The last modification time of the cloud firewall member account.> use second-level timestamp format.
+	// (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
 	ModifyTime pulumi.IntOutput `pulumi:"modifyTime"`
-	// The resource attribute field that represents the resource status.
+	// (String) The resource attribute field that represents the resource status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -127,32 +127,32 @@ func GetInstanceMember(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering InstanceMember resources.
 type instanceMemberState struct {
-	// When the cloud firewall member account was added.> use second-level timestamp format.
+	// (Int) When the cloud firewall member account was added.> use second-level timestamp format.
 	CreateTime *int `pulumi:"createTime"`
 	// Remarks of cloud firewall member accounts.
 	MemberDesc *string `pulumi:"memberDesc"`
-	// The name of the cloud firewall member account.
+	// (String) The name of the cloud firewall member account.
 	MemberDisplayName *string `pulumi:"memberDisplayName"`
 	// The UID of the cloud firewall member account.
 	MemberUid *string `pulumi:"memberUid"`
-	// The last modification time of the cloud firewall member account.> use second-level timestamp format.
+	// (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
 	ModifyTime *int `pulumi:"modifyTime"`
-	// The resource attribute field that represents the resource status.
+	// (String) The resource attribute field that represents the resource status.
 	Status *string `pulumi:"status"`
 }
 
 type InstanceMemberState struct {
-	// When the cloud firewall member account was added.> use second-level timestamp format.
+	// (Int) When the cloud firewall member account was added.> use second-level timestamp format.
 	CreateTime pulumi.IntPtrInput
 	// Remarks of cloud firewall member accounts.
 	MemberDesc pulumi.StringPtrInput
-	// The name of the cloud firewall member account.
+	// (String) The name of the cloud firewall member account.
 	MemberDisplayName pulumi.StringPtrInput
 	// The UID of the cloud firewall member account.
 	MemberUid pulumi.StringPtrInput
-	// The last modification time of the cloud firewall member account.> use second-level timestamp format.
+	// (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
 	ModifyTime pulumi.IntPtrInput
-	// The resource attribute field that represents the resource status.
+	// (String) The resource attribute field that represents the resource status.
 	Status pulumi.StringPtrInput
 }
 
@@ -268,7 +268,7 @@ func (o InstanceMemberOutput) ToInstanceMemberOutputWithContext(ctx context.Cont
 	return o
 }
 
-// When the cloud firewall member account was added.> use second-level timestamp format.
+// (Int) When the cloud firewall member account was added.> use second-level timestamp format.
 func (o InstanceMemberOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *InstanceMember) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -278,7 +278,7 @@ func (o InstanceMemberOutput) MemberDesc() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceMember) pulumi.StringPtrOutput { return v.MemberDesc }).(pulumi.StringPtrOutput)
 }
 
-// The name of the cloud firewall member account.
+// (String) The name of the cloud firewall member account.
 func (o InstanceMemberOutput) MemberDisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceMember) pulumi.StringOutput { return v.MemberDisplayName }).(pulumi.StringOutput)
 }
@@ -288,12 +288,12 @@ func (o InstanceMemberOutput) MemberUid() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceMember) pulumi.StringOutput { return v.MemberUid }).(pulumi.StringOutput)
 }
 
-// The last modification time of the cloud firewall member account.> use second-level timestamp format.
+// (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
 func (o InstanceMemberOutput) ModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *InstanceMember) pulumi.IntOutput { return v.ModifyTime }).(pulumi.IntOutput)
 }
 
-// The resource attribute field that represents the resource status.
+// (String) The resource attribute field that represents the resource status.
 func (o InstanceMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceMember) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -20,82 +20,82 @@ public final class GetEciScalingConfigurationsConfigurationVolume {
      */
     private List<GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath> configFileVolumeConfigFileToPaths;
     /**
-     * @return Default mode of config file volume files.
+     * @return (Int) Default mode of config file volume files.
      * 
      */
     private Integer configFileVolumeDefaultMode;
     /**
-     * @return ID of the disk volume.
+     * @return (String) ID of the disk volume.
      * 
      */
     private String diskVolumeDiskId;
     /**
-     * @return Size of the disk volume.
+     * @return (Int) Size of the disk volume.
      * 
      */
     private Integer diskVolumeDiskSize;
     /**
-     * @return File system type of the disk volume.
+     * @return (String) File system type of the disk volume.
      * 
      */
     private String diskVolumeFsType;
     /**
-     * @return Storage medium for the empty directory volume.
+     * @return (String) Storage medium for the empty directory volume.
      * 
      */
     private String emptyDirVolumeMedium;
     /**
-     * @return Size limit of the empty directory volume.
+     * @return (String) Size limit of the empty directory volume.
      * 
      */
     private String emptyDirVolumeSizeLimit;
     /**
-     * @return Driver of the FlexVolume.
+     * @return (String) Driver of the FlexVolume.
      * 
      */
     private String flexVolumeDriver;
     /**
-     * @return File system type of the FlexVolume.
+     * @return (String) File system type of the FlexVolume.
      * 
      */
     private String flexVolumeFsType;
     /**
-     * @return Options of the FlexVolume.
+     * @return (String) Options of the FlexVolume.
      * 
      */
     private String flexVolumeOptions;
     /**
-     * @return Path of the host path volume.
+     * @return (String) Path of the host path volume.
      * 
      */
     private String hostPathVolumePath;
     /**
-     * @return Type of the host path volume.
+     * @return (String) Type of the host path volume.
      * 
      */
     private String hostPathVolumeType;
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     private String name;
     /**
-     * @return Path of the NFS volume.
+     * @return (String) Path of the NFS volume.
      * 
      */
     private String nfsVolumePath;
     /**
-     * @return Whether the NFS volume is read-only.
+     * @return (Bool) Whether the NFS volume is read-only.
      * 
      */
     private Boolean nfsVolumeReadOnly;
     /**
-     * @return Server of the NFS volume.
+     * @return (String) Server of the NFS volume.
      * 
      */
     private String nfsVolumeServer;
     /**
-     * @return Type of the volume.
+     * @return (String) Type of the volume.
      * 
      */
     private String type;
@@ -109,112 +109,112 @@ public final class GetEciScalingConfigurationsConfigurationVolume {
         return this.configFileVolumeConfigFileToPaths;
     }
     /**
-     * @return Default mode of config file volume files.
+     * @return (Int) Default mode of config file volume files.
      * 
      */
     public Integer configFileVolumeDefaultMode() {
         return this.configFileVolumeDefaultMode;
     }
     /**
-     * @return ID of the disk volume.
+     * @return (String) ID of the disk volume.
      * 
      */
     public String diskVolumeDiskId() {
         return this.diskVolumeDiskId;
     }
     /**
-     * @return Size of the disk volume.
+     * @return (Int) Size of the disk volume.
      * 
      */
     public Integer diskVolumeDiskSize() {
         return this.diskVolumeDiskSize;
     }
     /**
-     * @return File system type of the disk volume.
+     * @return (String) File system type of the disk volume.
      * 
      */
     public String diskVolumeFsType() {
         return this.diskVolumeFsType;
     }
     /**
-     * @return Storage medium for the empty directory volume.
+     * @return (String) Storage medium for the empty directory volume.
      * 
      */
     public String emptyDirVolumeMedium() {
         return this.emptyDirVolumeMedium;
     }
     /**
-     * @return Size limit of the empty directory volume.
+     * @return (String) Size limit of the empty directory volume.
      * 
      */
     public String emptyDirVolumeSizeLimit() {
         return this.emptyDirVolumeSizeLimit;
     }
     /**
-     * @return Driver of the FlexVolume.
+     * @return (String) Driver of the FlexVolume.
      * 
      */
     public String flexVolumeDriver() {
         return this.flexVolumeDriver;
     }
     /**
-     * @return File system type of the FlexVolume.
+     * @return (String) File system type of the FlexVolume.
      * 
      */
     public String flexVolumeFsType() {
         return this.flexVolumeFsType;
     }
     /**
-     * @return Options of the FlexVolume.
+     * @return (String) Options of the FlexVolume.
      * 
      */
     public String flexVolumeOptions() {
         return this.flexVolumeOptions;
     }
     /**
-     * @return Path of the host path volume.
+     * @return (String) Path of the host path volume.
      * 
      */
     public String hostPathVolumePath() {
         return this.hostPathVolumePath;
     }
     /**
-     * @return Type of the host path volume.
+     * @return (String) Type of the host path volume.
      * 
      */
     public String hostPathVolumeType() {
         return this.hostPathVolumeType;
     }
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Path of the NFS volume.
+     * @return (String) Path of the NFS volume.
      * 
      */
     public String nfsVolumePath() {
         return this.nfsVolumePath;
     }
     /**
-     * @return Whether the NFS volume is read-only.
+     * @return (Bool) Whether the NFS volume is read-only.
      * 
      */
     public Boolean nfsVolumeReadOnly() {
         return this.nfsVolumeReadOnly;
     }
     /**
-     * @return Server of the NFS volume.
+     * @return (String) Server of the NFS volume.
      * 
      */
     public String nfsVolumeServer() {
         return this.nfsVolumeServer;
     }
     /**
-     * @return Type of the volume.
+     * @return (String) Type of the volume.
      * 
      */
     public String type() {

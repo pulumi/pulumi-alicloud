@@ -14,21 +14,21 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetExecutionsExecution struct {
-	// The name of the execution.
+	// (String) The name of the execution.
 	ExecutionName string `pulumi:"executionName"`
 	// The name of the flow.
 	FlowName string `pulumi:"flowName"`
-	// The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
+	// (String) The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
 	Id string `pulumi:"id"`
-	// The Input information for this execution.
+	// (String) The Input information for this execution.
 	Input string `pulumi:"input"`
-	// The output of the execution.
+	// (String) The output of the execution.
 	Output string `pulumi:"output"`
-	// The started time of the execution.
+	// (String) The started time of the execution.
 	StartedTime string `pulumi:"startedTime"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
 	Status string `pulumi:"status"`
-	// The stopped time of the execution.
+	// (String) The stopped time of the execution.
 	StoppedTime string `pulumi:"stoppedTime"`
 }
 
@@ -44,21 +44,21 @@ type GetExecutionsExecutionInput interface {
 }
 
 type GetExecutionsExecutionArgs struct {
-	// The name of the execution.
+	// (String) The name of the execution.
 	ExecutionName pulumi.StringInput `pulumi:"executionName"`
 	// The name of the flow.
 	FlowName pulumi.StringInput `pulumi:"flowName"`
-	// The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
+	// (String) The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Input information for this execution.
+	// (String) The Input information for this execution.
 	Input pulumi.StringInput `pulumi:"input"`
-	// The output of the execution.
+	// (String) The output of the execution.
 	Output pulumi.StringInput `pulumi:"output"`
-	// The started time of the execution.
+	// (String) The started time of the execution.
 	StartedTime pulumi.StringInput `pulumi:"startedTime"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The stopped time of the execution.
+	// (String) The stopped time of the execution.
 	StoppedTime pulumi.StringInput `pulumi:"stoppedTime"`
 }
 
@@ -113,7 +113,7 @@ func (o GetExecutionsExecutionOutput) ToGetExecutionsExecutionOutputWithContext(
 	return o
 }
 
-// The name of the execution.
+// (String) The name of the execution.
 func (o GetExecutionsExecutionOutput) ExecutionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.ExecutionName }).(pulumi.StringOutput)
 }
@@ -123,32 +123,32 @@ func (o GetExecutionsExecutionOutput) FlowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.FlowName }).(pulumi.StringOutput)
 }
 
-// The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
+// (String) The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
 func (o GetExecutionsExecutionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Input information for this execution.
+// (String) The Input information for this execution.
 func (o GetExecutionsExecutionOutput) Input() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Input }).(pulumi.StringOutput)
 }
 
-// The output of the execution.
+// (String) The output of the execution.
 func (o GetExecutionsExecutionOutput) Output() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Output }).(pulumi.StringOutput)
 }
 
-// The started time of the execution.
+// (String) The started time of the execution.
 func (o GetExecutionsExecutionOutput) StartedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.StartedTime }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
 func (o GetExecutionsExecutionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The stopped time of the execution.
+// (String) The stopped time of the execution.
 func (o GetExecutionsExecutionOutput) StoppedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.StoppedTime }).(pulumi.StringOutput)
 }
@@ -174,21 +174,21 @@ func (o GetExecutionsExecutionArrayOutput) Index(i pulumi.IntInput) GetExecution
 }
 
 type GetFlowsFlow struct {
-	// The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+	// (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
 	Definition string `pulumi:"definition"`
-	// The description of the flow.
+	// (String) The description of the flow.
 	Description string `pulumi:"description"`
-	// The unique ID of the flow.
+	// (String) The unique ID of the flow.
 	FlowId string `pulumi:"flowId"`
-	// The ID of the Flow.
+	// (String) The ID of the Flow.
 	Id string `pulumi:"id"`
-	// The time when the flow was last modified.
+	// (String) The time when the flow was last modified.
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// The name of the flow. The name must be unique in an Alibaba Cloud account.
+	// (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
 	Name string `pulumi:"name"`
-	// The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+	// (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
 	RoleArn string `pulumi:"roleArn"`
-	// The type of the flow. Set the value to `FDL`.
+	// (String) The type of the flow. Set the value to `FDL`.
 	Type string `pulumi:"type"`
 }
 
@@ -204,21 +204,21 @@ type GetFlowsFlowInput interface {
 }
 
 type GetFlowsFlowArgs struct {
-	// The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+	// (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
 	Definition pulumi.StringInput `pulumi:"definition"`
-	// The description of the flow.
+	// (String) The description of the flow.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The unique ID of the flow.
+	// (String) The unique ID of the flow.
 	FlowId pulumi.StringInput `pulumi:"flowId"`
-	// The ID of the Flow.
+	// (String) The ID of the Flow.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the flow was last modified.
+	// (String) The time when the flow was last modified.
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// The name of the flow. The name must be unique in an Alibaba Cloud account.
+	// (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+	// (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
-	// The type of the flow. Set the value to `FDL`.
+	// (String) The type of the flow. Set the value to `FDL`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -273,42 +273,42 @@ func (o GetFlowsFlowOutput) ToGetFlowsFlowOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+// (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
 func (o GetFlowsFlowOutput) Definition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.Definition }).(pulumi.StringOutput)
 }
 
-// The description of the flow.
+// (String) The description of the flow.
 func (o GetFlowsFlowOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The unique ID of the flow.
+// (String) The unique ID of the flow.
 func (o GetFlowsFlowOutput) FlowId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.FlowId }).(pulumi.StringOutput)
 }
 
-// The ID of the Flow.
+// (String) The ID of the Flow.
 func (o GetFlowsFlowOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the flow was last modified.
+// (String) The time when the flow was last modified.
 func (o GetFlowsFlowOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The name of the flow. The name must be unique in an Alibaba Cloud account.
+// (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
 func (o GetFlowsFlowOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+// (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
 func (o GetFlowsFlowOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.RoleArn }).(pulumi.StringOutput)
 }
 
-// The type of the flow. Set the value to `FDL`.
+// (String) The type of the flow. Set the value to `FDL`.
 func (o GetFlowsFlowOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowsFlow) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -334,21 +334,21 @@ func (o GetFlowsFlowArrayOutput) Index(i pulumi.IntInput) GetFlowsFlowOutput {
 }
 
 type GetSchedulesSchedule struct {
-	// The CRON expression of the time-based schedule to be created.
+	// (String) The CRON expression of the time-based schedule to be created.
 	CronExpression string `pulumi:"cronExpression"`
-	// The description of the time-based schedule to be created.
+	// (String) The description of the time-based schedule to be created.
 	Description string `pulumi:"description"`
-	// Specifies whether to enable the time-based schedule you want to create.
+	// (Bool) Specifies whether to enable the time-based schedule you want to create.
 	Enable bool `pulumi:"enable"`
-	// The ID of the Schedule.
+	// (String) The ID of the Schedule.
 	Id string `pulumi:"id"`
-	// The time when the time-based schedule was last updated.
+	// (String) The time when the time-based schedule was last updated.
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// The trigger message of the time-based schedule to be created. It must be in JSON object format.
+	// (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
 	Payload string `pulumi:"payload"`
-	// The ID of the time-based schedule.
+	// (String) The ID of the time-based schedule.
 	ScheduleId string `pulumi:"scheduleId"`
-	// The name of the time-based schedule to be created.
+	// (String) The name of the time-based schedule to be created.
 	ScheduleName string `pulumi:"scheduleName"`
 }
 
@@ -364,21 +364,21 @@ type GetSchedulesScheduleInput interface {
 }
 
 type GetSchedulesScheduleArgs struct {
-	// The CRON expression of the time-based schedule to be created.
+	// (String) The CRON expression of the time-based schedule to be created.
 	CronExpression pulumi.StringInput `pulumi:"cronExpression"`
-	// The description of the time-based schedule to be created.
+	// (String) The description of the time-based schedule to be created.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Specifies whether to enable the time-based schedule you want to create.
+	// (Bool) Specifies whether to enable the time-based schedule you want to create.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// The ID of the Schedule.
+	// (String) The ID of the Schedule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the time-based schedule was last updated.
+	// (String) The time when the time-based schedule was last updated.
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// The trigger message of the time-based schedule to be created. It must be in JSON object format.
+	// (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
 	Payload pulumi.StringInput `pulumi:"payload"`
-	// The ID of the time-based schedule.
+	// (String) The ID of the time-based schedule.
 	ScheduleId pulumi.StringInput `pulumi:"scheduleId"`
-	// The name of the time-based schedule to be created.
+	// (String) The name of the time-based schedule to be created.
 	ScheduleName pulumi.StringInput `pulumi:"scheduleName"`
 }
 
@@ -433,42 +433,42 @@ func (o GetSchedulesScheduleOutput) ToGetSchedulesScheduleOutputWithContext(ctx 
 	return o
 }
 
-// The CRON expression of the time-based schedule to be created.
+// (String) The CRON expression of the time-based schedule to be created.
 func (o GetSchedulesScheduleOutput) CronExpression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.CronExpression }).(pulumi.StringOutput)
 }
 
-// The description of the time-based schedule to be created.
+// (String) The description of the time-based schedule to be created.
 func (o GetSchedulesScheduleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the time-based schedule you want to create.
+// (Bool) Specifies whether to enable the time-based schedule you want to create.
 func (o GetSchedulesScheduleOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// The ID of the Schedule.
+// (String) The ID of the Schedule.
 func (o GetSchedulesScheduleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the time-based schedule was last updated.
+// (String) The time when the time-based schedule was last updated.
 func (o GetSchedulesScheduleOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The trigger message of the time-based schedule to be created. It must be in JSON object format.
+// (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
 func (o GetSchedulesScheduleOutput) Payload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.Payload }).(pulumi.StringOutput)
 }
 
-// The ID of the time-based schedule.
+// (String) The ID of the time-based schedule.
 func (o GetSchedulesScheduleOutput) ScheduleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.ScheduleId }).(pulumi.StringOutput)
 }
 
-// The name of the time-based schedule to be created.
+// (String) The name of the time-based schedule to be created.
 func (o GetSchedulesScheduleOutput) ScheduleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesSchedule) string { return v.ScheduleName }).(pulumi.StringOutput)
 }

@@ -14,15 +14,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleQueryConfigResult
     {
         /// <summary>
-        /// The dimension list (type=CLOUD_MONITORING_QUERY).
+        /// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+        /// </summary>
+        public readonly string Aggregate;
+        /// <summary>
+        /// (List) The dimension list (type=CLOUD_MONITORING_QUERY).
         /// </summary>
         public readonly ImmutableArray<ImmutableDictionary<string, string>> Dimensions;
         /// <summary>
-        /// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+        /// (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
         /// </summary>
         public readonly bool EnableDataCompleteCheck;
         /// <summary>
-        /// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+        /// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
         /// </summary>
         public readonly string EntityDomain;
         /// <summary>
@@ -34,11 +38,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigEntityFilterResult> EntityFilters;
         /// <summary>
-        /// Entity type (type=UMODEL_METRICSET_QUERY).
+        /// (String) Entity type (type=UMODEL_METRICSET_QUERY).
         /// </summary>
         public readonly string EntityType;
         /// <summary>
-        /// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+        /// (String, Available since 待发布) SLS or Prometheus multi-query expression.
         /// </summary>
         public readonly string Expr;
         /// <summary>
@@ -46,56 +50,86 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigFilterListResult> FilterLists;
         /// <summary>
-        /// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+        /// (List, Available since 待发布) Ordered SLS custom grouping field names returned when `GroupType = "custom"`.
+        /// </summary>
+        public readonly ImmutableArray<string> GroupFieldLists;
+        /// <summary>
+        /// (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+        /// (String, Available since 待发布) SLS query grouping type.
+        /// </summary>
+        public readonly string GroupType;
+        /// <summary>
+        /// (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `Joinings` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigJoiningResult> Joinings;
+        /// <summary>
+        /// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `LabelFilters` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigLabelFilterResult> LabelFilters;
         /// <summary>
-        /// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        /// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
         /// </summary>
         public readonly string LegacyRaw;
         /// <summary>
-        /// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        /// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
         /// </summary>
         public readonly string LegacyType;
+        /// <summary>
+        /// (String, Available since 待发布) UModel log-set name.
+        /// </summary>
+        public readonly string LogSet;
         /// <summary>
         /// APM measure configuration list (type=APM_MULTI_QUERY).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigMeasureListResult> MeasureLists;
         /// <summary>
-        /// Metric name (type=UMODEL_METRICSET_QUERY).
+        /// (String, Available since 待发布) UModel metric name for a multi query.
         /// </summary>
         public readonly string Metric;
         /// <summary>
-        /// Metric set name (type=UMODEL_METRICSET_QUERY).
+        /// (String, Available since 待发布) UModel metric-set name for a multi query.
         /// </summary>
         public readonly string MetricSet;
         /// <summary>
-        /// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+        /// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// [Deprecated] Legacy PromQL field.
+        /// (Int, Available since 待发布) UModel query window offset in seconds.
+        /// </summary>
+        public readonly int OffsetSecs;
+        /// <summary>
+        /// (String) [Deprecated] Legacy PromQL field.
         /// </summary>
         public readonly string PromQl;
         /// <summary>
-        /// Resource association type (type=CLOUD_MONITORING_QUERY).
+        /// (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `Queries` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigQueryResult> Queries;
+        /// <summary>
+        /// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
         /// </summary>
         public readonly string RelationType;
         /// <summary>
-        /// Application Service ID List (type=APM_MULTI_QUERY).
+        /// (List) Application Service ID List (type=APM_MULTI_QUERY).
         /// </summary>
         public readonly ImmutableArray<string> ServiceIdLists;
         /// <summary>
-        /// The scheduling type.
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// (Int) Query Time Window (Seconds).
+        /// </summary>
+        public readonly int WindowSecs;
 
         [OutputConstructor]
         private GetAlertRulesV2RuleQueryConfigResult(
+            string aggregate,
+
             ImmutableArray<ImmutableDictionary<string, string>> dimensions,
 
             bool enableDataCompleteCheck,
@@ -112,13 +146,21 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigFilterListResult> filterLists,
 
+            ImmutableArray<string> groupFieldLists,
+
             string groupId,
+
+            string groupType,
+
+            ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigJoiningResult> joinings,
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigLabelFilterResult> labelFilters,
 
             string legacyRaw,
 
             string legacyType,
+
+            string logSet,
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigMeasureListResult> measureLists,
 
@@ -128,14 +170,21 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string @namespace,
 
+            int offsetSecs,
+
             string promQl,
+
+            ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigQueryResult> queries,
 
             string relationType,
 
             ImmutableArray<string> serviceIdLists,
 
-            string type)
+            string type,
+
+            int windowSecs)
         {
+            Aggregate = aggregate;
             Dimensions = dimensions;
             EnableDataCompleteCheck = enableDataCompleteCheck;
             EntityDomain = entityDomain;
@@ -144,18 +193,25 @@ namespace Pulumi.AliCloud.Cms.Outputs
             EntityType = entityType;
             Expr = expr;
             FilterLists = filterLists;
+            GroupFieldLists = groupFieldLists;
             GroupId = groupId;
+            GroupType = groupType;
+            Joinings = joinings;
             LabelFilters = labelFilters;
             LegacyRaw = legacyRaw;
             LegacyType = legacyType;
+            LogSet = logSet;
             MeasureLists = measureLists;
             Metric = metric;
             MetricSet = metricSet;
             Namespace = @namespace;
+            OffsetSecs = offsetSecs;
             PromQl = promQl;
+            Queries = queries;
             RelationType = relationType;
             ServiceIdLists = serviceIdLists;
             Type = type;
+            WindowSecs = windowSecs;
         }
     }
 }

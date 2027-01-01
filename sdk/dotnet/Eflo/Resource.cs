@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<Outputs.ResourceMachineTypes> MachineTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Resource.
+        /// (String) The ID of the Resource.
         /// </summary>
         [Output("resourceId")]
         public Output<string> ResourceId { get; private set; } = null!;
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<Inputs.ResourceMachineTypesGetArgs>? MachineTypes { get; set; }
 
         /// <summary>
-        /// The ID of the Resource.
+        /// (String) The ID of the Resource.
         /// </summary>
         [Input("resourceId")]
         public Input<string>? ResourceId { get; set; }

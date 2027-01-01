@@ -99,14 +99,14 @@ public class Config extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The language of the request and response. Valid values: `zh`,`en`.
+     * The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      * 
      */
     @Export(name="lang", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> lang;
 
     /**
-     * @return The language of the request and response. Valid values: `zh`,`en`.
+     * @return The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      * 
      */
     public Output<Optional<String>> lang() {

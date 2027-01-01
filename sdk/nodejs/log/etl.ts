@@ -220,7 +220,7 @@ export class Etl extends pulumi.CustomResource {
      */
     declare public readonly schedule: pulumi.Output<string | undefined>;
     /**
-     * Processing operation grammar.
+     * The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
      */
     declare public readonly script: pulumi.Output<string>;
     /**
@@ -229,6 +229,8 @@ export class Etl extends pulumi.CustomResource {
     declare public readonly status: pulumi.Output<string>;
     /**
      * Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+     *
+     * > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
      */
     declare public readonly toTime: pulumi.Output<number | undefined>;
     /**
@@ -410,7 +412,7 @@ export interface EtlState {
      */
     schedule?: pulumi.Input<string | undefined>;
     /**
-     * Processing operation grammar.
+     * The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
      */
     script?: pulumi.Input<string | undefined>;
     /**
@@ -419,6 +421,8 @@ export interface EtlState {
     status?: pulumi.Input<string | undefined>;
     /**
      * Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+     *
+     * > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
      */
     toTime?: pulumi.Input<number | undefined>;
     /**
@@ -512,7 +516,7 @@ export interface EtlArgs {
      */
     schedule?: pulumi.Input<string | undefined>;
     /**
-     * Processing operation grammar.
+     * The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
      */
     script: pulumi.Input<string>;
     /**
@@ -521,6 +525,8 @@ export interface EtlArgs {
     status?: pulumi.Input<string | undefined>;
     /**
      * Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+     *
+     * > **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
      */
     toTime?: pulumi.Input<number | undefined>;
     /**

@@ -67,7 +67,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance IDs.
+        (List) A list of instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of instances. Each element contains the following attributes:
+        A list of instances.
         """
         return pulumi.get(self, "instances")
 
@@ -134,8 +134,11 @@ def get_instances(domain_type: Optional[_builtins.str] = None,
     ```
 
 
+    :param _builtins.str domain_type: The type of the domain name.
     :param Sequence[_builtins.str] ids: A list of instance IDs.
+    :param _builtins.str lang: The language of the user.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str user_client_ip: The IP address of the user client.
     """
     __args__ = dict()
     __args__['domainType'] = domain_type
@@ -178,8 +181,11 @@ def get_instances_output(domain_type: pulumi.Input[Optional[_builtins.str]] = No
     ```
 
 
+    :param _builtins.str domain_type: The type of the domain name.
     :param Sequence[_builtins.str] ids: A list of instance IDs.
+    :param _builtins.str lang: The language of the user.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str user_client_ip: The IP address of the user client.
     """
     __args__ = dict()
     __args__['domainType'] = domain_type

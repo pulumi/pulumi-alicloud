@@ -18,7 +18,7 @@ public final class SyntheticTaskAvailableAssertion {
      */
     private String expect;
     /**
-     * @return Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+     * @return Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
      * 
      */
     private String operator;
@@ -42,7 +42,7 @@ public final class SyntheticTaskAvailableAssertion {
         return this.expect;
     }
     /**
-     * @return Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+     * @return Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
      * 
      */
     public String operator() {

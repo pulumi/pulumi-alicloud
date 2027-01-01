@@ -57,7 +57,7 @@ class GetMscSubContactVerificationMessageResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The sending status of the message. Valid values : `Success`, `Failed`.
+        (String) The sending status of the message. Valid values : `Success`, `Failed`.
         """
         return pulumi.get(self, "status")
 

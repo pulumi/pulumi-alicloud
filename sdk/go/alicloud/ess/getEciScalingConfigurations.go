@@ -13,7 +13,7 @@ import (
 
 // This data source provides available ECI scaling configuration resources.
 //
-// > **NOTE:** Available since v1.294.0
+// > **NOTE:** Available since v1.294.0.
 //
 // ## Example Usage
 //
@@ -152,17 +152,17 @@ type GetEciScalingConfigurationsArgs struct {
 
 // A collection of values returned by getEciScalingConfigurations.
 type GetEciScalingConfigurationsResult struct {
-	// A list of ECI scaling configurations. Each element contains the following attributes:
+	// A list of ECI scaling configurations.
 	Configurations []GetEciScalingConfigurationsConfiguration `pulumi:"configurations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of scaling configuration IDs.
+	// (List) A list of scaling configuration IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of scaling configuration names.
+	// (List) A list of scaling configuration names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 }
 
@@ -202,7 +202,7 @@ func (o GetEciScalingConfigurationsResultOutput) ToGetEciScalingConfigurationsRe
 	return o
 }
 
-// A list of ECI scaling configurations. Each element contains the following attributes:
+// A list of ECI scaling configurations.
 func (o GetEciScalingConfigurationsResultOutput) Configurations() GetEciScalingConfigurationsConfigurationArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) []GetEciScalingConfigurationsConfiguration {
 		return v.Configurations
@@ -214,7 +214,7 @@ func (o GetEciScalingConfigurationsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of scaling configuration IDs.
+// (List) A list of scaling configuration IDs.
 func (o GetEciScalingConfigurationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -223,7 +223,7 @@ func (o GetEciScalingConfigurationsResultOutput) NameRegex() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of scaling configuration names.
+// (List) A list of scaling configuration names.
 func (o GetEciScalingConfigurationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -232,7 +232,7 @@ func (o GetEciScalingConfigurationsResultOutput) OutputFile() pulumi.StringPtrOu
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the scaling group.
+// (String) ID of the scaling group.
 func (o GetEciScalingConfigurationsResultOutput) ScalingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEciScalingConfigurationsResult) *string { return v.ScalingGroupId }).(pulumi.StringPtrOutput)
 }

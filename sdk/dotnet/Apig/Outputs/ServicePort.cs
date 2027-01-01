@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class ServicePort
     {
         /// <summary>
-        /// Port name.
+        /// (String) Port name.
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// Port number.
+        /// (Int) Port number.
         /// </summary>
         public readonly int? Port;
         /// <summary>

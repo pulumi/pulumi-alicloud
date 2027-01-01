@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Ens.Outputs
     public sealed class GetSecurityGroupsGroupPermissionResult
     {
         /// <summary>
-        /// Creation time, UTC time.
+        /// (String) Creation time, UTC time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Rule description information.
+        /// (String) Rule description information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Destination IP address segment for outbound authorization.
+        /// (String) Destination IP address segment for outbound authorization.
         /// </summary>
         public readonly string DestCidrIp;
         /// <summary>
-        /// Authorized direction.
+        /// (String) Authorized direction.
         /// </summary>
         public readonly string Direction;
         /// <summary>
-        /// IP protocol.
+        /// (String) IP protocol.
         /// </summary>
         public readonly string IpProtocol;
         /// <summary>
-        /// The target IPv6 address segment.
+        /// (String) The target IPv6 address segment.
         /// </summary>
         public readonly string Ipv6DestCidrIp;
         /// <summary>
-        /// The source IPv6 address segment.
+        /// (String) The source IPv6 address segment.
         /// </summary>
         public readonly string Ipv6SourceCidrIp;
         /// <summary>
-        /// Authorization Policy.
+        /// (String) Authorization Policy.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// Source end port range.
+        /// (String) Source end port range.
         /// </summary>
         public readonly string PortRange;
         /// <summary>
-        /// Rule Priority.
+        /// (Int) Rule Priority.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// Source IP address segment, used for inbound authorization.
+        /// (String) Source IP address segment, used for inbound authorization.
         /// </summary>
         public readonly string SourceCidrIp;
         /// <summary>
-        /// The port range of the source security group.
+        /// (String) The port range of the source security group.
         /// </summary>
         public readonly string SourcePortRange;
 

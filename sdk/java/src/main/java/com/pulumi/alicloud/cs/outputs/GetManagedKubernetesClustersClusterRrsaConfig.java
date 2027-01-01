@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetManagedKubernetesClustersClusterRrsaConfig {
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The arn of OIDC provider that was registered in RAM.
+     * @return (String) The arn of OIDC provider that was registered in RAM.
      * 
      */
     private String ramOidcProviderArn;
     /**
-     * @return The name of OIDC Provider that was registered in RAM.
+     * @return (String) The name of OIDC Provider that was registered in RAM.
      * 
      */
     private String ramOidcProviderName;
     /**
-     * @return The issuer URL of RRSA OIDC Token.
+     * @return (String) The issuer URL of RRSA OIDC Token.
      * 
      */
     private String rrsaOidcIssuerUrl;
 
     private GetManagedKubernetesClustersClusterRrsaConfig() {}
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The arn of OIDC provider that was registered in RAM.
+     * @return (String) The arn of OIDC provider that was registered in RAM.
      * 
      */
     public String ramOidcProviderArn() {
         return this.ramOidcProviderArn;
     }
     /**
-     * @return The name of OIDC Provider that was registered in RAM.
+     * @return (String) The name of OIDC Provider that was registered in RAM.
      * 
      */
     public String ramOidcProviderName() {
         return this.ramOidcProviderName;
     }
     /**
-     * @return The issuer URL of RRSA OIDC Token.
+     * @return (String) The issuer URL of RRSA OIDC Token.
      * 
      */
     public String rrsaOidcIssuerUrl() {

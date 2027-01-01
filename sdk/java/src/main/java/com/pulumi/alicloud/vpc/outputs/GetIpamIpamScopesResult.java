@@ -21,49 +21,49 @@ public final class GetIpamIpamScopesResult {
      */
     private String id;
     /**
-     * @return A list of Ipam Scope IDs.
+     * @return (List) A list of Ipam Scope IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The id of the Ipam instance.
+     * @return (String) The id of the Ipam instance.
      * 
      */
     private @Nullable String ipamId;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private @Nullable String ipamScopeId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private @Nullable String ipamScopeName;
     /**
-     * @return IPAM scope of action type:**private**.&gt; Currently, only the role scope of the private network is supported.
+     * @return (String) IPAM scope of action type:**private**.&gt; Currently, only the role scope of the private network is supported.
      * 
      */
     private @Nullable String ipamScopeType;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Ipam Scopes.
+     * @return (List) A list of name of Ipam Scopes.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return A list of Ipam Scope Entries. Each element contains the following attributes:
+     * @return A list of Ipam Scope Entries.
      * 
      */
     private List<GetIpamIpamScopesScope> scopes;
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -77,35 +77,35 @@ public final class GetIpamIpamScopesResult {
         return this.id;
     }
     /**
-     * @return A list of Ipam Scope IDs.
+     * @return (List) A list of Ipam Scope IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The id of the Ipam instance.
+     * @return (String) The id of the Ipam instance.
      * 
      */
     public Optional<String> ipamId() {
         return Optional.ofNullable(this.ipamId);
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<String> ipamScopeId() {
         return Optional.ofNullable(this.ipamScopeId);
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<String> ipamScopeName() {
         return Optional.ofNullable(this.ipamScopeName);
     }
     /**
-     * @return IPAM scope of action type:**private**.&gt; Currently, only the role scope of the private network is supported.
+     * @return (String) IPAM scope of action type:**private**.&gt; Currently, only the role scope of the private network is supported.
      * 
      */
     public Optional<String> ipamScopeType() {
@@ -115,7 +115,7 @@ public final class GetIpamIpamScopesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Ipam Scopes.
+     * @return (List) A list of name of Ipam Scopes.
      * 
      */
     public List<String> names() {
@@ -125,21 +125,21 @@ public final class GetIpamIpamScopesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A list of Ipam Scope Entries. Each element contains the following attributes:
+     * @return A list of Ipam Scope Entries.
      * 
      */
     public List<GetIpamIpamScopesScope> scopes() {
         return this.scopes;
     }
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     public Map<String,String> tags() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class V3FunctionCustomContainerConfigAccelerationInfo
     {
         /// <summary>
-        /// Image Acceleration Status (Deprecated)
+        /// (Deprecated, String) Image Acceleration Status (Deprecated)
         /// </summary>
         [Obsolete(@"Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)")]
         public readonly string? Status;

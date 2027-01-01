@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetHoneypotProbesProbe {
     /**
-     * @return ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
+     * @return (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
      * 
      */
     private Boolean arp;
     /**
-     * @return The ID of the management node.
+     * @return (String) The ID of the management node.
      * 
      */
     private String controlNodeId;
@@ -28,58 +28,62 @@ public final class GetHoneypotProbesProbe {
      * 
      */
     private String displayName;
+    /**
+     * @return A list of honeypot bind. Available when `enableDetails` is on.
+     * 
+     */
     private List<GetHoneypotProbesProbeHoneypotBindList> honeypotBindLists;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String honeypotProbeId;
     /**
-     * @return The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
+     * @return (String) The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
      * 
      */
     private String id;
     /**
-     * @return Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
+     * @return (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
      * 
      */
     private Boolean ping;
     /**
-     * @return Probe type
+     * @return The probe type. Supported values:
      * 
      */
     private String probeType;
     /**
-     * @return Listen to the IP address list. Available when `enableDetails` is on.
+     * @return (List) Listen to the IP address list. Available when `enableDetails` is on.
      * 
      */
     private List<String> serviceIpLists;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
     /**
-     * @return Machine uuid. Has a value when the type is `hostProbe`.
+     * @return (String) Machine uuid. Has a value when the type is `hostProbe`.
      * 
      */
     private String uuid;
     /**
-     * @return The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
+     * @return (String) The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
      * 
      */
     private String vpcId;
 
     private GetHoneypotProbesProbe() {}
     /**
-     * @return ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
+     * @return (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
      * 
      */
     public Boolean arp() {
         return this.arp;
     }
     /**
-     * @return The ID of the management node.
+     * @return (String) The ID of the management node.
      * 
      */
     public String controlNodeId() {
@@ -92,60 +96,64 @@ public final class GetHoneypotProbesProbe {
     public String displayName() {
         return this.displayName;
     }
+    /**
+     * @return A list of honeypot bind. Available when `enableDetails` is on.
+     * 
+     */
     public List<GetHoneypotProbesProbeHoneypotBindList> honeypotBindLists() {
         return this.honeypotBindLists;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String honeypotProbeId() {
         return this.honeypotProbeId;
     }
     /**
-     * @return The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
+     * @return (String) The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
+     * @return (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
      * 
      */
     public Boolean ping() {
         return this.ping;
     }
     /**
-     * @return Probe type
+     * @return The probe type. Supported values:
      * 
      */
     public String probeType() {
         return this.probeType;
     }
     /**
-     * @return Listen to the IP address list. Available when `enableDetails` is on.
+     * @return (List) Listen to the IP address list. Available when `enableDetails` is on.
      * 
      */
     public List<String> serviceIpLists() {
         return this.serviceIpLists;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Machine uuid. Has a value when the type is `hostProbe`.
+     * @return (String) Machine uuid. Has a value when the type is `hostProbe`.
      * 
      */
     public String uuid() {
         return this.uuid;
     }
     /**
-     * @return The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
+     * @return (String) The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
      * 
      */
     public String vpcId() {

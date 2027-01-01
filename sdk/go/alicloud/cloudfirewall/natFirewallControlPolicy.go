@@ -18,7 +18,7 @@ import (
 //
 // > **NOTE:** Available since v1.224.0.
 //
-// > **NOTE** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
+// > **NOTE:** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
 // If you want manged the policy order in parallel, **do not** set the `newOrder`, instead use `cloudfirewall.NatFirewallControlPolicyOrder` manage the policy order.
 //
 // ## Example Usage
@@ -245,11 +245,11 @@ type NatFirewallControlPolicy struct {
 
 	// The method (action) of access traffic passing through Cloud Firewall in the security access control policy. Valid values:
 	AclAction pulumi.StringOutput `pulumi:"aclAction"`
-	// The unique ID of the security access control policy.
+	// (String) The unique ID of the security access control policy.
 	AclUuid pulumi.StringOutput `pulumi:"aclUuid"`
 	// The list of application types supported by the access control policy.
 	ApplicationNameLists pulumi.StringArrayOutput `pulumi:"applicationNameLists"`
-	// The time when the policy was created.
+	// (Int) The time when the policy was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the access control policy.
 	Description pulumi.StringOutput `pulumi:"description"`
@@ -303,7 +303,7 @@ type NatFirewallControlPolicy struct {
 	// Collection of recurring dates for the policy validity period of the access control policy.
 	// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
 	// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-	// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+	// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
 	RepeatDays pulumi.IntArrayOutput `pulumi:"repeatDays"`
 	// The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
 	//
@@ -394,11 +394,11 @@ func GetNatFirewallControlPolicy(ctx *pulumi.Context,
 type natFirewallControlPolicyState struct {
 	// The method (action) of access traffic passing through Cloud Firewall in the security access control policy. Valid values:
 	AclAction *string `pulumi:"aclAction"`
-	// The unique ID of the security access control policy.
+	// (String) The unique ID of the security access control policy.
 	AclUuid *string `pulumi:"aclUuid"`
 	// The list of application types supported by the access control policy.
 	ApplicationNameLists []string `pulumi:"applicationNameLists"`
-	// The time when the policy was created.
+	// (Int) The time when the policy was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the access control policy.
 	Description *string `pulumi:"description"`
@@ -452,7 +452,7 @@ type natFirewallControlPolicyState struct {
 	// Collection of recurring dates for the policy validity period of the access control policy.
 	// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
 	// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-	// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+	// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
 	RepeatDays []int `pulumi:"repeatDays"`
 	// The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
 	//
@@ -484,11 +484,11 @@ type natFirewallControlPolicyState struct {
 type NatFirewallControlPolicyState struct {
 	// The method (action) of access traffic passing through Cloud Firewall in the security access control policy. Valid values:
 	AclAction pulumi.StringPtrInput
-	// The unique ID of the security access control policy.
+	// (String) The unique ID of the security access control policy.
 	AclUuid pulumi.StringPtrInput
 	// The list of application types supported by the access control policy.
 	ApplicationNameLists pulumi.StringArrayInput
-	// The time when the policy was created.
+	// (Int) The time when the policy was created.
 	CreateTime pulumi.IntPtrInput
 	// The description of the access control policy.
 	Description pulumi.StringPtrInput
@@ -542,7 +542,7 @@ type NatFirewallControlPolicyState struct {
 	// Collection of recurring dates for the policy validity period of the access control policy.
 	// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
 	// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-	// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+	// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
 	RepeatDays pulumi.IntArrayInput
 	// The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
 	//
@@ -638,7 +638,7 @@ type natFirewallControlPolicyArgs struct {
 	// Collection of recurring dates for the policy validity period of the access control policy.
 	// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
 	// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-	// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+	// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
 	RepeatDays []int `pulumi:"repeatDays"`
 	// The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
 	//
@@ -725,7 +725,7 @@ type NatFirewallControlPolicyArgs struct {
 	// Collection of recurring dates for the policy validity period of the access control policy.
 	// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
 	// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-	// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+	// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
 	RepeatDays pulumi.IntArrayInput
 	// The recurring end time of the policy validity period of the access control policy. For example: 23:30, it must be the whole point or half point time, and at least half an hour greater than the repeat start time.
 	//
@@ -846,7 +846,7 @@ func (o NatFirewallControlPolicyOutput) AclAction() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatFirewallControlPolicy) pulumi.StringOutput { return v.AclAction }).(pulumi.StringOutput)
 }
 
-// The unique ID of the security access control policy.
+// (String) The unique ID of the security access control policy.
 func (o NatFirewallControlPolicyOutput) AclUuid() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatFirewallControlPolicy) pulumi.StringOutput { return v.AclUuid }).(pulumi.StringOutput)
 }
@@ -856,7 +856,7 @@ func (o NatFirewallControlPolicyOutput) ApplicationNameLists() pulumi.StringArra
 	return o.ApplyT(func(v *NatFirewallControlPolicy) pulumi.StringArrayOutput { return v.ApplicationNameLists }).(pulumi.StringArrayOutput)
 }
 
-// The time when the policy was created.
+// (Int) The time when the policy was created.
 func (o NatFirewallControlPolicyOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *NatFirewallControlPolicy) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -955,7 +955,7 @@ func (o NatFirewallControlPolicyOutput) Release() pulumi.StringOutput {
 // Collection of recurring dates for the policy validity period of the access control policy.
 // - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
 // - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
 func (o NatFirewallControlPolicyOutput) RepeatDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *NatFirewallControlPolicy) pulumi.IntArrayOutput { return v.RepeatDays }).(pulumi.IntArrayOutput)
 }

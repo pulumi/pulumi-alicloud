@@ -127,16 +127,16 @@ type GetBackupsArgs struct {
 
 // A collection of values returned by getBackups.
 type GetBackupsResult struct {
-	// Backup Id.
+	// (String) Backup Id.
 	BackupId *string `pulumi:"backupId"`
-	// A list of Backup Entries. Each element contains the following attributes:
+	// A list of Backup Entries.
 	Backups       []GetBackupsBackup `pulumi:"backups"`
 	DbInstanceId  string             `pulumi:"dbInstanceId"`
 	EnableDetails *bool              `pulumi:"enableDetails"`
 	EndTime       *string            `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Backup IDs.
+	// (List) A list of Backup IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	StartTime  *string  `pulumi:"startTime"`
@@ -184,12 +184,12 @@ func (o GetBackupsResultOutput) ToGetBackupsResultOutputWithContext(ctx context.
 	return o
 }
 
-// Backup Id.
+// (String) Backup Id.
 func (o GetBackupsResultOutput) BackupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBackupsResult) *string { return v.BackupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Backup Entries. Each element contains the following attributes:
+// A list of Backup Entries.
 func (o GetBackupsResultOutput) Backups() GetBackupsBackupArrayOutput {
 	return o.ApplyT(func(v GetBackupsResult) []GetBackupsBackup { return v.Backups }).(GetBackupsBackupArrayOutput)
 }
@@ -211,7 +211,7 @@ func (o GetBackupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Backup IDs.
+// (List) A list of Backup IDs.
 func (o GetBackupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

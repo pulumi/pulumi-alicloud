@@ -113,7 +113,7 @@ type HanaBackupPlan struct {
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
 	// The name of the database.
 	DatabaseName pulumi.StringOutput `pulumi:"databaseName"`
-	// The id of the plan.
+	// (String) The id of the plan.
 	PlanId pulumi.StringOutput `pulumi:"planId"`
 	// The name of the backup plan.
 	PlanName pulumi.StringOutput `pulumi:"planName"`
@@ -186,7 +186,7 @@ type hanaBackupPlanState struct {
 	ClusterId *string `pulumi:"clusterId"`
 	// The name of the database.
 	DatabaseName *string `pulumi:"databaseName"`
-	// The id of the plan.
+	// (String) The id of the plan.
 	PlanId *string `pulumi:"planId"`
 	// The name of the backup plan.
 	PlanName *string `pulumi:"planName"`
@@ -212,7 +212,7 @@ type HanaBackupPlanState struct {
 	ClusterId pulumi.StringPtrInput
 	// The name of the database.
 	DatabaseName pulumi.StringPtrInput
-	// The id of the plan.
+	// (String) The id of the plan.
 	PlanId pulumi.StringPtrInput
 	// The name of the backup plan.
 	PlanName pulumi.StringPtrInput
@@ -395,7 +395,7 @@ func (o HanaBackupPlanOutput) DatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupPlan) pulumi.StringOutput { return v.DatabaseName }).(pulumi.StringOutput)
 }
 
-// The id of the plan.
+// (String) The id of the plan.
 func (o HanaBackupPlanOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupPlan) pulumi.StringOutput { return v.PlanId }).(pulumi.StringOutput)
 }

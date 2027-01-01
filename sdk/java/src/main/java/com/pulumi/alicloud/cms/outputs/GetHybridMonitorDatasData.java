@@ -19,7 +19,7 @@ public final class GetHybridMonitorDatasData {
      */
     private List<GetHybridMonitorDatasDataLabel> labels;
     /**
-     * @return The name of the monitoring indicator.
+     * @return (String) The name of the monitoring indicator.
      * 
      */
     private String metricName;
@@ -38,7 +38,7 @@ public final class GetHybridMonitorDatasData {
         return this.labels;
     }
     /**
-     * @return The name of the monitoring indicator.
+     * @return (String) The name of the monitoring indicator.
      * 
      */
     public String metricName() {

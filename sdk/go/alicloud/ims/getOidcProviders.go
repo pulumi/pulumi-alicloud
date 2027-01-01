@@ -92,13 +92,13 @@ type GetOidcProvidersArgs struct {
 type GetOidcProvidersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Oidc Provider IDs.
+	// (List) A list of Oidc Provider IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Oidc Providers.
+	// (List) A list of name of Oidc Providers.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Oidc Provider Entries. Each element contains the following attributes:
+	// A list of Oidc Provider Entries.
 	Providers []GetOidcProvidersProvider `pulumi:"providers"`
 }
 
@@ -141,7 +141,7 @@ func (o GetOidcProvidersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Oidc Provider IDs.
+// (List) A list of Oidc Provider IDs.
 func (o GetOidcProvidersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOidcProvidersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -150,7 +150,7 @@ func (o GetOidcProvidersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOidcProvidersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Oidc Providers.
+// (List) A list of name of Oidc Providers.
 func (o GetOidcProvidersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOidcProvidersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -159,7 +159,7 @@ func (o GetOidcProvidersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOidcProvidersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Oidc Provider Entries. Each element contains the following attributes:
+// A list of Oidc Provider Entries.
 func (o GetOidcProvidersResultOutput) Providers() GetOidcProvidersProviderArrayOutput {
 	return o.ApplyT(func(v GetOidcProvidersResult) []GetOidcProvidersProvider { return v.Providers }).(GetOidcProvidersProviderArrayOutput)
 }

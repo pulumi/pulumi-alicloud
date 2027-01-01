@@ -81,7 +81,7 @@ class GetSecurityGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Security Group IDs.
+        (List) A list of Security Group IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -94,7 +94,7 @@ class GetSecurityGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Security Group names.
+        (List) A list of Security Group names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetSecurityGroupsResult:
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Security Group.
+        (String) The ID of the Security Group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -115,7 +115,7 @@ class GetSecurityGroupsResult:
     @pulumi.getter(name="securityGroupName")
     def security_group_name(self) -> Optional[_builtins.str]:
         """
-        Security group name.
+        (String) Security group name.
         """
         return pulumi.get(self, "security_group_name")
 

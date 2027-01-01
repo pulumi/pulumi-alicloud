@@ -20,8 +20,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether to automatically renew the fee when it expires. Valid values:
-     * - **false**: No, the default value.
-     * - **true**: Yes.
      * 
      */
     @Import(name="autoPay")
@@ -29,8 +27,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Whether to automatically renew the fee when it expires. Valid values:
-     * - **false**: No, the default value.
-     * - **true**: Yes.
      * 
      */
     public Optional<Output<Boolean>> autoPay() {
@@ -39,8 +35,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether to start the task automatically after the purchase is completed. Value:
-     * - **false**: No, the default value.
-     * - **true**: Yes.
      * 
      */
     @Import(name="autoStart")
@@ -48,8 +42,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Whether to start the task automatically after the purchase is completed. Value:
-     * - **false**: No, the default value.
-     * - **true**: Yes.
      * 
      */
     public Optional<Output<Boolean>> autoStart() {
@@ -57,14 +49,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2. **NOTE:** Enter this parameter and enable ETL to clean and convert data.
+     * Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2.
+     * 
+     * &gt; **NOTE:** Enter this parameter and enable ETL to clean and convert data.
      * 
      */
     @Import(name="computeUnit")
     private @Nullable Output<Integer> computeUnit;
 
     /**
-     * @return Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2. **NOTE:** Enter this parameter and enable ETL to clean and convert data.
+     * @return Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2.
+     * 
+     * &gt; **NOTE:** Enter this parameter and enable ETL to clean and convert data.
      * 
      */
     public Optional<Output<Integer>> computeUnit() {
@@ -72,14 +68,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance creation time
+     * (String) Instance creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance creation time
+     * @return (String) Instance creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -87,14 +83,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of private custom RDS instances in the PolarDB-X. The default value is **1**. **NOTE:** This parameter is required only when **source_endpoint_engine_name** is **DRDS**.
+     * The number of private custom RDS instances in the PolarDB-X. The default value is `1`.
+     * 
+     * &gt; **NOTE:** This parameter is required only when `sourceEndpointEngineName` is `DRDS`.
      * 
      */
     @Import(name="databaseCount")
     private @Nullable Output<Integer> databaseCount;
 
     /**
-     * @return The number of private custom RDS instances in the PolarDB-X. The default value is **1**. **NOTE:** This parameter is required only when **source_endpoint_engine_name** is **DRDS**.
+     * @return The number of private custom RDS instances in the PolarDB-X. The default value is `1`.
+     * 
+     * &gt; **NOTE:** This parameter is required only when `sourceEndpointEngineName` is `DRDS`.
      * 
      */
     public Optional<Output<Integer>> databaseCount() {
@@ -102,64 +102,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The target database engine type.
-     * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-     * - **PolarDB**:PolarDB MySQL.
-     * - **polardb_o**:PolarDB O engine.
-     * - **polardb_pg**:PolarDB PostgreSQL.
-     * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-     * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-     * - **PostgreSQL**: User-created PostgreSQL.
-     * - **odps**: MaxCompute project.
-     * - **oracle**: self-built Oracle.
-     * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-     * - **tidb**:TiDB database.
-     * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-     * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-     * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-     * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-     * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-     * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-     * - **clickhouse**: ClickHouse.
-     * - **DB2**: self-built DB2 LUW.
-     * - **as400**:AS/400.
-     * - **Tablestore**: Tablestore.
-     * - **NOTE:**
-     * - The default value is **MySQL**.
-     * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-     * - This parameter or **job_id** must be passed in.
+     * The target database engine type. At least one of `destinationEndpointEngineName` and `jobId` must be specified.
+     * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+     * - `PolarDB`:PolarDB MySQL.
      * 
      */
     @Import(name="destinationEndpointEngineName")
     private @Nullable Output<String> destinationEndpointEngineName;
 
     /**
-     * @return The target database engine type.
-     * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-     * - **PolarDB**:PolarDB MySQL.
-     * - **polardb_o**:PolarDB O engine.
-     * - **polardb_pg**:PolarDB PostgreSQL.
-     * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-     * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-     * - **PostgreSQL**: User-created PostgreSQL.
-     * - **odps**: MaxCompute project.
-     * - **oracle**: self-built Oracle.
-     * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-     * - **tidb**:TiDB database.
-     * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-     * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-     * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-     * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-     * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-     * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-     * - **clickhouse**: ClickHouse.
-     * - **DB2**: self-built DB2 LUW.
-     * - **as400**:AS/400.
-     * - **Tablestore**: Tablestore.
-     * - **NOTE:**
-     * - The default value is **MySQL**.
-     * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-     * - This parameter or **job_id** must be passed in.
+     * @return The target database engine type. At least one of `destinationEndpointEngineName` and `jobId` must be specified.
+     * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+     * - `PolarDB`:PolarDB MySQL.
      * 
      */
     public Optional<Output<String>> destinationEndpointEngineName() {
@@ -167,14 +121,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+     * The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `destinationRegion` and `jobId` must be specified.
+     * 
+     * &gt; **NOTE:** This parameter or `jobId` must be passed in.
      * 
      */
     @Import(name="destinationRegion")
     private @Nullable Output<String> destinationRegion;
 
     /**
-     * @return The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+     * @return The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `destinationRegion` and `jobId` must be specified.
+     * 
+     * &gt; **NOTE:** This parameter or `jobId` must be passed in.
      * 
      */
     public Optional<Output<String>> destinationRegion() {
@@ -182,14 +140,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the subscription instance.
+     * (String) The ID of the subscription instance.
      * 
      */
     @Import(name="dtsInstanceId")
     private @Nullable Output<String> dtsInstanceId;
 
     /**
-     * @return The ID of the subscription instance.
+     * @return (String) The ID of the subscription instance.
      * 
      */
     public Optional<Output<String>> dtsInstanceId() {
@@ -197,14 +155,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: **1** ~ **100**. **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
+     * Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: `1` to `100`.
+     * 
+     * &gt; **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
      * 
      */
     @Import(name="du")
     private @Nullable Output<Integer> du;
 
     /**
-     * @return Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: **1** ~ **100**. **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
+     * @return Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: `1` to `100`.
+     * 
+     * &gt; **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
      * 
      */
     public Optional<Output<Integer>> du() {
@@ -227,20 +189,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the migration or synchronization instance.
-     * - The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.
-     * - The types of synchronization instances: **large**, **medium**, **small**, **micro**.
-     * - **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
+     * The type of the migration or synchronization instance. Valid values: `4xlarge`, `2xlarge`, `xlarge`, `large`, `medium`, `small`, `micro`.
+     * 
+     * &gt; **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
      * 
      */
     @Import(name="instanceClass")
     private @Nullable Output<String> instanceClass;
 
     /**
-     * @return The type of the migration or synchronization instance.
-     * - The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.
-     * - The types of synchronization instances: **large**, **medium**, **small**, **micro**.
-     * - **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
+     * @return The type of the migration or synchronization instance. Valid values: `4xlarge`, `2xlarge`, `xlarge`, `large`, `medium`, `small`, `micro`.
+     * 
+     * &gt; **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
      * 
      */
     public Optional<Output<String>> instanceClass() {
@@ -248,14 +208,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of Dts instance.
+     * (String) The name of Dts instance.
      * 
      */
     @Import(name="instanceName")
     private @Nullable Output<String> instanceName;
 
     /**
-     * @return The name of Dts instance.
+     * @return (String) The name of Dts instance.
      * 
      */
     public Optional<Output<String>> instanceName() {
@@ -263,14 +223,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the task obtained by calling the **ConfigureDtsJob** operation (**DtsJobId**).&gt; After you pass in this parameter, you do not need to pass the **source_region**, **destination_region**, **type**, **source_endpoint_engine_name**, or **destination_endpoint_engine_name** parameters. Even if the input is passed in, the configuration in **job_id** shall prevail.
+     * The ID of the task obtained by calling the `ConfigureDtsJob` operation (`DtsJobId`). After you pass in this parameter, you do not need to pass the `sourceRegion`, `destinationRegion`, `type`, `sourceEndpointEngineName`, or `destinationEndpointEngineName` parameters. Even if the input is passed in, the configuration in `jobId` shall prevail.
      * 
      */
     @Import(name="jobId")
     private @Nullable Output<String> jobId;
 
     /**
-     * @return The ID of the task obtained by calling the **ConfigureDtsJob** operation (**DtsJobId**).&gt; After you pass in this parameter, you do not need to pass the **source_region**, **destination_region**, **type**, **source_endpoint_engine_name**, or **destination_endpoint_engine_name** parameters. Even if the input is passed in, the configuration in **job_id** shall prevail.
+     * @return The ID of the task obtained by calling the `ConfigureDtsJob` operation (`DtsJobId`). After you pass in this parameter, you do not need to pass the `sourceRegion`, `destinationRegion`, `type`, `sourceEndpointEngineName`, or `destinationEndpointEngineName` parameters. Even if the input is passed in, the configuration in `jobId` shall prevail.
      * 
      */
     public Optional<Output<String>> jobId() {
@@ -293,14 +253,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the subscription instance. Value: `Year`, `Month`. **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
+     * The billing method of the subscription instance. Value: `Year`, `Month`. Valid values: `Month`, `Year`.
+     * 
+     * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return The billing method of the subscription instance. Value: `Year`, `Month`. **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
+     * @return The billing method of the subscription instance. Value: `Year`, `Month`. Valid values: `Month`, `Year`.
+     * 
+     * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
      * 
      */
     public Optional<Output<String>> period() {
@@ -323,64 +287,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Source instance database engine type.
-     * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-     * - **PolarDB**:PolarDB MySQL.
-     * - **polardb_o**:PolarDB O engine.
-     * - **polardb_pg**:PolarDB PostgreSQL.
-     * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-     * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-     * - **PostgreSQL**: User-created PostgreSQL.
-     * - **odps**: MaxCompute project.
-     * - **oracle**: self-built Oracle.
-     * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-     * - **tidb**:TiDB database.
-     * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-     * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-     * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-     * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-     * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-     * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-     * - **clickhouse**: ClickHouse.
-     * - **DB2**: self-built DB2 LUW.
-     * - **as400**:AS/400.
-     * - **Tablestore**: Tablestore.
-     * - **NOTE:**
-     * - The default value is **MySQL**.
-     * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-     * - This parameter or **job_id** must be passed in.
+     * Source instance database engine type. At least one of `sourceEndpointEngineName` and `jobId` must be specified.
+     * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+     * - `PolarDB`:PolarDB MySQL.
      * 
      */
     @Import(name="sourceEndpointEngineName")
     private @Nullable Output<String> sourceEndpointEngineName;
 
     /**
-     * @return Source instance database engine type.
-     * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-     * - **PolarDB**:PolarDB MySQL.
-     * - **polardb_o**:PolarDB O engine.
-     * - **polardb_pg**:PolarDB PostgreSQL.
-     * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-     * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-     * - **PostgreSQL**: User-created PostgreSQL.
-     * - **odps**: MaxCompute project.
-     * - **oracle**: self-built Oracle.
-     * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-     * - **tidb**:TiDB database.
-     * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-     * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-     * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-     * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-     * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-     * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-     * - **clickhouse**: ClickHouse.
-     * - **DB2**: self-built DB2 LUW.
-     * - **as400**:AS/400.
-     * - **Tablestore**: Tablestore.
-     * - **NOTE:**
-     * - The default value is **MySQL**.
-     * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-     * - This parameter or **job_id** must be passed in.
+     * @return Source instance database engine type. At least one of `sourceEndpointEngineName` and `jobId` must be specified.
+     * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+     * - `PolarDB`:PolarDB MySQL.
      * 
      */
     public Optional<Output<String>> sourceEndpointEngineName() {
@@ -388,14 +306,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+     * The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `sourceRegion` and `jobId` must be specified.
+     * 
+     * &gt; **NOTE:** This parameter or `jobId` must be passed in.
      * 
      */
     @Import(name="sourceRegion")
     private @Nullable Output<String> sourceRegion;
 
     /**
-     * @return The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+     * @return The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `sourceRegion` and `jobId` must be specified.
+     * 
+     * &gt; **NOTE:** This parameter or `jobId` must be passed in.
      * 
      */
     public Optional<Output<String>> sourceRegion() {
@@ -403,14 +325,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance status.
+     * (String) Instance status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -419,8 +341,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Synchronization topology, value:
-     * - **oneway**: one-way synchronization, the default value.
-     * - **bidirectional**: two-way synchronization.
      * 
      */
     @Import(name="syncArchitecture")
@@ -428,8 +348,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Synchronization topology, value:
-     * - **oneway**: one-way synchronization, the default value.
-     * - **bidirectional**: two-way synchronization.
      * 
      */
     public Optional<Output<String>> syncArchitecture() {
@@ -440,7 +358,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * The synchronization direction. Default value: `Forward`. Valid values:
      * - `Forward`: Data is synchronized from the source database to the destination database.
      * - `Reverse`: Data is synchronized from the destination database to the source database.
-     * - **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
+     * 
+     * &gt; **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
      * 
      */
     @Import(name="synchronizationDirection")
@@ -450,7 +369,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * @return The synchronization direction. Default value: `Forward`. Valid values:
      * - `Forward`: Data is synchronized from the source database to the destination database.
      * - `Reverse`: Data is synchronized from the destination database to the source database.
-     * - **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
+     * 
+     * &gt; **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
      * 
      */
     public Optional<Output<String>> synchronizationDirection() {
@@ -473,22 +393,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance type. Valid values:
-     * - **migration**: MIGRATION.
-     * - **sync**: synchronization.
-     * - **subscribe**: SUBSCRIBE.
-     * - **NOTE:** This parameter or **job_id** must be passed in.
+     * The instance type. At least one of `type` and `jobId` must be specified. Valid values:
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The instance type. Valid values:
-     * - **migration**: MIGRATION.
-     * - **sync**: synchronization.
-     * - **subscribe**: SUBSCRIBE.
-     * - **NOTE:** This parameter or **job_id** must be passed in.
+     * @return The instance type. At least one of `type` and `jobId` must be specified. Valid values:
      * 
      */
     public Optional<Output<String>> type() {
@@ -497,11 +409,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Prepaid instance purchase duration.
-     * - When **period** is **Month**, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
-     * - When **Period** is **Year**, the values are 1, 2, 3, and 5.
-     * - **NOTE:**
-     * - This parameter is valid and must be passed in only when **payment_type** is `Subscription`.
-     * - The billing method of the subscription instance. You can set the parameter `period`.
+     * - When `period` is `Month`, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
+     * - When `Period` is `Year`, the values are 1, 2, 3, and 5.
+     * 
+     * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`. The billing method of the subscription instance. You can set the parameter `period`.
      * 
      */
     @Import(name="usedTime")
@@ -509,11 +420,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Prepaid instance purchase duration.
-     * - When **period** is **Month**, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
-     * - When **Period** is **Year**, the values are 1, 2, 3, and 5.
-     * - **NOTE:**
-     * - This parameter is valid and must be passed in only when **payment_type** is `Subscription`.
-     * - The billing method of the subscription instance. You can set the parameter `period`.
+     * - When `period` is `Month`, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
+     * - When `Period` is `Year`, the values are 1, 2, 3, and 5.
+     * 
+     * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`. The billing method of the subscription instance. You can set the parameter `period`.
      * 
      */
     public Optional<Output<Integer>> usedTime() {
@@ -569,8 +479,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param autoPay Whether to automatically renew the fee when it expires. Valid values:
-         * - **false**: No, the default value.
-         * - **true**: Yes.
          * 
          * @return builder
          * 
@@ -582,8 +490,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param autoPay Whether to automatically renew the fee when it expires. Valid values:
-         * - **false**: No, the default value.
-         * - **true**: Yes.
          * 
          * @return builder
          * 
@@ -594,8 +500,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param autoStart Whether to start the task automatically after the purchase is completed. Value:
-         * - **false**: No, the default value.
-         * - **true**: Yes.
          * 
          * @return builder
          * 
@@ -607,8 +511,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param autoStart Whether to start the task automatically after the purchase is completed. Value:
-         * - **false**: No, the default value.
-         * - **true**: Yes.
          * 
          * @return builder
          * 
@@ -618,7 +520,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param computeUnit Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2. **NOTE:** Enter this parameter and enable ETL to clean and convert data.
+         * @param computeUnit Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2.
+         * 
+         * &gt; **NOTE:** Enter this parameter and enable ETL to clean and convert data.
          * 
          * @return builder
          * 
@@ -629,7 +533,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param computeUnit Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2. **NOTE:** Enter this parameter and enable ETL to clean and convert data.
+         * @param computeUnit Specifications of ETL. The unit is compute unit (CU),1CU = 1vCPU +4GB of memory. The value range is an integer greater than or equal to 2.
+         * 
+         * &gt; **NOTE:** Enter this parameter and enable ETL to clean and convert data.
          * 
          * @return builder
          * 
@@ -639,7 +545,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Instance creation time
+         * @param createTime (String) Instance creation time
          * 
          * @return builder
          * 
@@ -650,7 +556,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Instance creation time
+         * @param createTime (String) Instance creation time
          * 
          * @return builder
          * 
@@ -660,7 +566,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param databaseCount The number of private custom RDS instances in the PolarDB-X. The default value is **1**. **NOTE:** This parameter is required only when **source_endpoint_engine_name** is **DRDS**.
+         * @param databaseCount The number of private custom RDS instances in the PolarDB-X. The default value is `1`.
+         * 
+         * &gt; **NOTE:** This parameter is required only when `sourceEndpointEngineName` is `DRDS`.
          * 
          * @return builder
          * 
@@ -671,7 +579,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param databaseCount The number of private custom RDS instances in the PolarDB-X. The default value is **1**. **NOTE:** This parameter is required only when **source_endpoint_engine_name** is **DRDS**.
+         * @param databaseCount The number of private custom RDS instances in the PolarDB-X. The default value is `1`.
+         * 
+         * &gt; **NOTE:** This parameter is required only when `sourceEndpointEngineName` is `DRDS`.
          * 
          * @return builder
          * 
@@ -681,32 +591,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationEndpointEngineName The target database engine type.
-         * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-         * - **PolarDB**:PolarDB MySQL.
-         * - **polardb_o**:PolarDB O engine.
-         * - **polardb_pg**:PolarDB PostgreSQL.
-         * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-         * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-         * - **PostgreSQL**: User-created PostgreSQL.
-         * - **odps**: MaxCompute project.
-         * - **oracle**: self-built Oracle.
-         * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-         * - **tidb**:TiDB database.
-         * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-         * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-         * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-         * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-         * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-         * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-         * - **clickhouse**: ClickHouse.
-         * - **DB2**: self-built DB2 LUW.
-         * - **as400**:AS/400.
-         * - **Tablestore**: Tablestore.
-         * - **NOTE:**
-         * - The default value is **MySQL**.
-         * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-         * - This parameter or **job_id** must be passed in.
+         * @param destinationEndpointEngineName The target database engine type. At least one of `destinationEndpointEngineName` and `jobId` must be specified.
+         * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+         * - `PolarDB`:PolarDB MySQL.
          * 
          * @return builder
          * 
@@ -717,32 +604,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationEndpointEngineName The target database engine type.
-         * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-         * - **PolarDB**:PolarDB MySQL.
-         * - **polardb_o**:PolarDB O engine.
-         * - **polardb_pg**:PolarDB PostgreSQL.
-         * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-         * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-         * - **PostgreSQL**: User-created PostgreSQL.
-         * - **odps**: MaxCompute project.
-         * - **oracle**: self-built Oracle.
-         * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-         * - **tidb**:TiDB database.
-         * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-         * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-         * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-         * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-         * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-         * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-         * - **clickhouse**: ClickHouse.
-         * - **DB2**: self-built DB2 LUW.
-         * - **as400**:AS/400.
-         * - **Tablestore**: Tablestore.
-         * - **NOTE:**
-         * - The default value is **MySQL**.
-         * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-         * - This parameter or **job_id** must be passed in.
+         * @param destinationEndpointEngineName The target database engine type. At least one of `destinationEndpointEngineName` and `jobId` must be specified.
+         * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+         * - `PolarDB`:PolarDB MySQL.
          * 
          * @return builder
          * 
@@ -752,7 +616,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationRegion The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+         * @param destinationRegion The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `destinationRegion` and `jobId` must be specified.
+         * 
+         * &gt; **NOTE:** This parameter or `jobId` must be passed in.
          * 
          * @return builder
          * 
@@ -763,7 +629,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationRegion The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+         * @param destinationRegion The target instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `destinationRegion` and `jobId` must be specified.
+         * 
+         * &gt; **NOTE:** This parameter or `jobId` must be passed in.
          * 
          * @return builder
          * 
@@ -773,7 +641,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dtsInstanceId The ID of the subscription instance.
+         * @param dtsInstanceId (String) The ID of the subscription instance.
          * 
          * @return builder
          * 
@@ -784,7 +652,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dtsInstanceId The ID of the subscription instance.
+         * @param dtsInstanceId (String) The ID of the subscription instance.
          * 
          * @return builder
          * 
@@ -794,7 +662,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param du Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: **1** ~ **100**. **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
+         * @param du Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: `1` to `100`.
+         * 
+         * &gt; **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
          * 
          * @return builder
          * 
@@ -805,7 +675,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param du Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: **1** ~ **100**. **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
+         * @param du Assign a specified number of DU resources to DTS tasks in the DTS exclusive cluster. Valid values: `1` to `100`.
+         * 
+         * &gt; **NOTE:** The value of this parameter must be within the range of the number of DUs available for the DTS dedicated cluster.
          * 
          * @return builder
          * 
@@ -836,10 +708,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceClass The type of the migration or synchronization instance.
-         * - The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.
-         * - The types of synchronization instances: **large**, **medium**, **small**, **micro**.
-         * - **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
+         * @param instanceClass The type of the migration or synchronization instance. Valid values: `4xlarge`, `2xlarge`, `xlarge`, `large`, `medium`, `small`, `micro`.
+         * 
+         * &gt; **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
          * 
          * @return builder
          * 
@@ -850,10 +721,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceClass The type of the migration or synchronization instance.
-         * - The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.
-         * - The types of synchronization instances: **large**, **medium**, **small**, **micro**.
-         * - **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
+         * @param instanceClass The type of the migration or synchronization instance. Valid values: `4xlarge`, `2xlarge`, `xlarge`, `large`, `medium`, `small`, `micro`.
+         * 
+         * &gt; **NOTE:** For performance descriptions of different specifications, see [Data Migration Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/cd773b) and [Data Synchronization Link Specifications](https://www.alibabacloud.com/help/en/data-transmission-service/latest/6bce7c).
          * 
          * @return builder
          * 
@@ -863,7 +733,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceName The name of Dts instance.
+         * @param instanceName (String) The name of Dts instance.
          * 
          * @return builder
          * 
@@ -874,7 +744,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceName The name of Dts instance.
+         * @param instanceName (String) The name of Dts instance.
          * 
          * @return builder
          * 
@@ -884,7 +754,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobId The ID of the task obtained by calling the **ConfigureDtsJob** operation (**DtsJobId**).&gt; After you pass in this parameter, you do not need to pass the **source_region**, **destination_region**, **type**, **source_endpoint_engine_name**, or **destination_endpoint_engine_name** parameters. Even if the input is passed in, the configuration in **job_id** shall prevail.
+         * @param jobId The ID of the task obtained by calling the `ConfigureDtsJob` operation (`DtsJobId`). After you pass in this parameter, you do not need to pass the `sourceRegion`, `destinationRegion`, `type`, `sourceEndpointEngineName`, or `destinationEndpointEngineName` parameters. Even if the input is passed in, the configuration in `jobId` shall prevail.
          * 
          * @return builder
          * 
@@ -895,7 +765,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobId The ID of the task obtained by calling the **ConfigureDtsJob** operation (**DtsJobId**).&gt; After you pass in this parameter, you do not need to pass the **source_region**, **destination_region**, **type**, **source_endpoint_engine_name**, or **destination_endpoint_engine_name** parameters. Even if the input is passed in, the configuration in **job_id** shall prevail.
+         * @param jobId The ID of the task obtained by calling the `ConfigureDtsJob` operation (`DtsJobId`). After you pass in this parameter, you do not need to pass the `sourceRegion`, `destinationRegion`, `type`, `sourceEndpointEngineName`, or `destinationEndpointEngineName` parameters. Even if the input is passed in, the configuration in `jobId` shall prevail.
          * 
          * @return builder
          * 
@@ -926,7 +796,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The billing method of the subscription instance. Value: `Year`, `Month`. **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
+         * @param period The billing method of the subscription instance. Value: `Year`, `Month`. Valid values: `Month`, `Year`.
+         * 
+         * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -937,7 +809,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The billing method of the subscription instance. Value: `Year`, `Month`. **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
+         * @param period The billing method of the subscription instance. Value: `Year`, `Month`. Valid values: `Month`, `Year`.
+         * 
+         * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -968,32 +842,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceEndpointEngineName Source instance database engine type.
-         * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-         * - **PolarDB**:PolarDB MySQL.
-         * - **polardb_o**:PolarDB O engine.
-         * - **polardb_pg**:PolarDB PostgreSQL.
-         * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-         * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-         * - **PostgreSQL**: User-created PostgreSQL.
-         * - **odps**: MaxCompute project.
-         * - **oracle**: self-built Oracle.
-         * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-         * - **tidb**:TiDB database.
-         * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-         * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-         * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-         * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-         * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-         * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-         * - **clickhouse**: ClickHouse.
-         * - **DB2**: self-built DB2 LUW.
-         * - **as400**:AS/400.
-         * - **Tablestore**: Tablestore.
-         * - **NOTE:**
-         * - The default value is **MySQL**.
-         * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-         * - This parameter or **job_id** must be passed in.
+         * @param sourceEndpointEngineName Source instance database engine type. At least one of `sourceEndpointEngineName` and `jobId` must be specified.
+         * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+         * - `PolarDB`:PolarDB MySQL.
          * 
          * @return builder
          * 
@@ -1004,32 +855,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceEndpointEngineName Source instance database engine type.
-         * - **MySQL**:MySQL databases (including RDS MySQL and self-built MySQL).
-         * - **PolarDB**:PolarDB MySQL.
-         * - **polardb_o**:PolarDB O engine.
-         * - **polardb_pg**:PolarDB PostgreSQL.
-         * - **Redis**:Redis databases (including apsaradb for Redis and user-created Redis).
-         * - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
-         * - **PostgreSQL**: User-created PostgreSQL.
-         * - **odps**: MaxCompute project.
-         * - **oracle**: self-built Oracle.
-         * - **mongodb**:MongoDB databases (including apsaradb for MongoDB and user-created MongoDB).
-         * - **tidb**:TiDB database.
-         * - **ADS**: Cloud native data warehouse AnalyticDB MySQL 2.0.
-         * - **ADB30**: Cloud native data warehouse AnalyticDB MySQL 3.0.
-         * - **Greenplum**: Cloud native data warehouse AnalyticDB PostgreSQL.
-         * - **MSSQL**:SQL Server databases (including RDS SQL Server and self-built SQL Server).
-         * - **kafka**:Kafka databases (including Kafka and self-built Kafka).
-         * - **DataHub**: DataHub, an Alibaba cloud streaming data service.
-         * - **clickhouse**: ClickHouse.
-         * - **DB2**: self-built DB2 LUW.
-         * - **as400**:AS/400.
-         * - **Tablestore**: Tablestore.
-         * - **NOTE:**
-         * - The default value is **MySQL**.
-         * - For more information about the supported source and destination databases, see [Database, Synchronization Initialization Type, and Synchronization Topology](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-synchronization-scenarios-1) and [Supported Database and Migration Type](https://www.alibabacloud.com/help/en/data-transmission-service/latest/overview-of-data-migration-scenarios).
-         * - This parameter or **job_id** must be passed in.
+         * @param sourceEndpointEngineName Source instance database engine type. At least one of `sourceEndpointEngineName` and `jobId` must be specified.
+         * - `MySQL`:MySQL databases (including RDS MySQL and self-built MySQL).
+         * - `PolarDB`:PolarDB MySQL.
          * 
          * @return builder
          * 
@@ -1039,7 +867,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceRegion The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+         * @param sourceRegion The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `sourceRegion` and `jobId` must be specified.
+         * 
+         * &gt; **NOTE:** This parameter or `jobId` must be passed in.
          * 
          * @return builder
          * 
@@ -1050,7 +880,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceRegion The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). **NOTE:** This parameter or **job_id** must be passed in.
+         * @param sourceRegion The source instance region. For more information, see [List of supported regions](https://www.alibabacloud.com/help/en/data-transmission-service/latest/list-of-supported-regions). At least one of `sourceRegion` and `jobId` must be specified.
+         * 
+         * &gt; **NOTE:** This parameter or `jobId` must be passed in.
          * 
          * @return builder
          * 
@@ -1060,7 +892,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Instance status.
+         * @param status (String) Instance status.
          * 
          * @return builder
          * 
@@ -1071,7 +903,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Instance status.
+         * @param status (String) Instance status.
          * 
          * @return builder
          * 
@@ -1082,8 +914,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param syncArchitecture Synchronization topology, value:
-         * - **oneway**: one-way synchronization, the default value.
-         * - **bidirectional**: two-way synchronization.
          * 
          * @return builder
          * 
@@ -1095,8 +925,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param syncArchitecture Synchronization topology, value:
-         * - **oneway**: one-way synchronization, the default value.
-         * - **bidirectional**: two-way synchronization.
          * 
          * @return builder
          * 
@@ -1109,7 +937,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param synchronizationDirection The synchronization direction. Default value: `Forward`. Valid values:
          * - `Forward`: Data is synchronized from the source database to the destination database.
          * - `Reverse`: Data is synchronized from the destination database to the source database.
-         * - **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
+         * 
+         * &gt; **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
          * 
          * @return builder
          * 
@@ -1123,7 +952,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param synchronizationDirection The synchronization direction. Default value: `Forward`. Valid values:
          * - `Forward`: Data is synchronized from the source database to the destination database.
          * - `Reverse`: Data is synchronized from the destination database to the source database.
-         * - **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
+         * 
+         * &gt; **NOTE:** You can set this parameter to Reverse to delete the reverse synchronization task only if the topology is two-way synchronization.
          * 
          * @return builder
          * 
@@ -1154,11 +984,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The instance type. Valid values:
-         * - **migration**: MIGRATION.
-         * - **sync**: synchronization.
-         * - **subscribe**: SUBSCRIBE.
-         * - **NOTE:** This parameter or **job_id** must be passed in.
+         * @param type The instance type. At least one of `type` and `jobId` must be specified. Valid values:
          * 
          * @return builder
          * 
@@ -1169,11 +995,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The instance type. Valid values:
-         * - **migration**: MIGRATION.
-         * - **sync**: synchronization.
-         * - **subscribe**: SUBSCRIBE.
-         * - **NOTE:** This parameter or **job_id** must be passed in.
+         * @param type The instance type. At least one of `type` and `jobId` must be specified. Valid values:
          * 
          * @return builder
          * 
@@ -1184,11 +1006,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param usedTime Prepaid instance purchase duration.
-         * - When **period** is **Month**, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
-         * - When **Period** is **Year**, the values are 1, 2, 3, and 5.
-         * - **NOTE:**
-         * - This parameter is valid and must be passed in only when **payment_type** is `Subscription`.
-         * - The billing method of the subscription instance. You can set the parameter `period`.
+         * - When `period` is `Month`, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
+         * - When `Period` is `Year`, the values are 1, 2, 3, and 5.
+         * 
+         * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`. The billing method of the subscription instance. You can set the parameter `period`.
          * 
          * @return builder
          * 
@@ -1200,11 +1021,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param usedTime Prepaid instance purchase duration.
-         * - When **period** is **Month**, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
-         * - When **Period** is **Year**, the values are 1, 2, 3, and 5.
-         * - **NOTE:**
-         * - This parameter is valid and must be passed in only when **payment_type** is `Subscription`.
-         * - The billing method of the subscription instance. You can set the parameter `period`.
+         * - When `period` is `Month`, the values are: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
+         * - When `Period` is `Year`, the values are 1, 2, 3, and 5.
+         * 
+         * &gt; **NOTE:** This parameter is valid and must be passed in only when `paymentType` is `Subscription`. The billing method of the subscription instance. You can set the parameter `period`.
          * 
          * @return builder
          * 

@@ -113,11 +113,16 @@ import (
 type Airflow struct {
 	pulumi.CustomResourceState
 
-	// AirflowId
+	// (String) AirflowId
 	AirflowId pulumi.StringOutput `pulumi:"airflowId"`
 	// Name of the Airflow instance
 	AirflowName pulumi.StringOutput `pulumi:"airflowName"`
-	// Airflow instance specifications
+	// Airflow instance specifications. Supported values:
+	// - `SMALL`: Small specification.
+	// - `MEDIUM`: Medium specification.
+	// - `LARGE`: Large specification.
+	// - `XLARGE`: Extra large specification.
+	// - `X2LARGE`: Double extra large specification.
 	AppSpec pulumi.StringOutput `pulumi:"appSpec"`
 	// Dag scan path
 	DagsDir pulumi.StringPtrOutput `pulumi:"dagsDir"`
@@ -129,7 +134,7 @@ type Airflow struct {
 	OssPath pulumi.StringOutput `pulumi:"ossPath"`
 	// The path of the plugin scanned by the airflow instance.
 	PluginsDir pulumi.StringPtrOutput `pulumi:"pluginsDir"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Path to installable package
 	RequirementFile pulumi.StringPtrOutput `pulumi:"requirementFile"`
@@ -212,11 +217,16 @@ func GetAirflow(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Airflow resources.
 type airflowState struct {
-	// AirflowId
+	// (String) AirflowId
 	AirflowId *string `pulumi:"airflowId"`
 	// Name of the Airflow instance
 	AirflowName *string `pulumi:"airflowName"`
-	// Airflow instance specifications
+	// Airflow instance specifications. Supported values:
+	// - `SMALL`: Small specification.
+	// - `MEDIUM`: Medium specification.
+	// - `LARGE`: Large specification.
+	// - `XLARGE`: Extra large specification.
+	// - `X2LARGE`: Double extra large specification.
 	AppSpec *string `pulumi:"appSpec"`
 	// Dag scan path
 	DagsDir *string `pulumi:"dagsDir"`
@@ -228,7 +238,7 @@ type airflowState struct {
 	OssPath *string `pulumi:"ossPath"`
 	// The path of the plugin scanned by the airflow instance.
 	PluginsDir *string `pulumi:"pluginsDir"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// Path to installable package
 	RequirementFile *string `pulumi:"requirementFile"`
@@ -249,11 +259,16 @@ type airflowState struct {
 }
 
 type AirflowState struct {
-	// AirflowId
+	// (String) AirflowId
 	AirflowId pulumi.StringPtrInput
 	// Name of the Airflow instance
 	AirflowName pulumi.StringPtrInput
-	// Airflow instance specifications
+	// Airflow instance specifications. Supported values:
+	// - `SMALL`: Small specification.
+	// - `MEDIUM`: Medium specification.
+	// - `LARGE`: Large specification.
+	// - `XLARGE`: Extra large specification.
+	// - `X2LARGE`: Double extra large specification.
 	AppSpec pulumi.StringPtrInput
 	// Dag scan path
 	DagsDir pulumi.StringPtrInput
@@ -265,7 +280,7 @@ type AirflowState struct {
 	OssPath pulumi.StringPtrInput
 	// The path of the plugin scanned by the airflow instance.
 	PluginsDir pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// Path to installable package
 	RequirementFile pulumi.StringPtrInput
@@ -298,7 +313,12 @@ func AirflowExists(ctx *pulumi.Context,
 type airflowArgs struct {
 	// Name of the Airflow instance
 	AirflowName string `pulumi:"airflowName"`
-	// Airflow instance specifications
+	// Airflow instance specifications. Supported values:
+	// - `SMALL`: Small specification.
+	// - `MEDIUM`: Medium specification.
+	// - `LARGE`: Large specification.
+	// - `XLARGE`: Extra large specification.
+	// - `X2LARGE`: Double extra large specification.
 	AppSpec string `pulumi:"appSpec"`
 	// Dag scan path
 	DagsDir *string `pulumi:"dagsDir"`
@@ -332,7 +352,12 @@ type airflowArgs struct {
 type AirflowArgs struct {
 	// Name of the Airflow instance
 	AirflowName pulumi.StringInput
-	// Airflow instance specifications
+	// Airflow instance specifications. Supported values:
+	// - `SMALL`: Small specification.
+	// - `MEDIUM`: Medium specification.
+	// - `LARGE`: Large specification.
+	// - `XLARGE`: Extra large specification.
+	// - `X2LARGE`: Double extra large specification.
 	AppSpec pulumi.StringInput
 	// Dag scan path
 	DagsDir pulumi.StringPtrInput
@@ -449,7 +474,7 @@ func (o AirflowOutput) ToAirflowOutputWithContext(ctx context.Context) AirflowOu
 	return o
 }
 
-// AirflowId
+// (String) AirflowId
 func (o AirflowOutput) AirflowId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Airflow) pulumi.StringOutput { return v.AirflowId }).(pulumi.StringOutput)
 }
@@ -459,7 +484,12 @@ func (o AirflowOutput) AirflowName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Airflow) pulumi.StringOutput { return v.AirflowName }).(pulumi.StringOutput)
 }
 
-// Airflow instance specifications
+// Airflow instance specifications. Supported values:
+// - `SMALL`: Small specification.
+// - `MEDIUM`: Medium specification.
+// - `LARGE`: Large specification.
+// - `XLARGE`: Extra large specification.
+// - `X2LARGE`: Double extra large specification.
 func (o AirflowOutput) AppSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Airflow) pulumi.StringOutput { return v.AppSpec }).(pulumi.StringOutput)
 }
@@ -489,7 +519,7 @@ func (o AirflowOutput) PluginsDir() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Airflow) pulumi.StringPtrOutput { return v.PluginsDir }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o AirflowOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Airflow) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

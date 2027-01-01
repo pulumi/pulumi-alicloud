@@ -31,14 +31,14 @@ public final class BucketStyleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Style category, valid values: image, document, video.
+     * Style category, valid values: `image`, `document`, `video`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Style category, valid values: image, document, video.
+     * @return Style category, valid values: `image`, `document`, `video`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -61,14 +61,14 @@ public final class BucketStyleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Image Style Creation Time
+     * (String) Image Style Creation Time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Image Style Creation Time
+     * @return (String) Image Style Creation Time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -140,7 +140,7 @@ public final class BucketStyleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category Style category, valid values: image, document, video.
+         * @param category Style category, valid values: `image`, `document`, `video`.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class BucketStyleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category Style category, valid values: image, document, video.
+         * @param category Style category, valid values: `image`, `document`, `video`.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class BucketStyleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Image Style Creation Time
+         * @param createTime (String) Image Style Creation Time
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class BucketStyleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Image Style Creation Time
+         * @param createTime (String) Image Style Creation Time
          * 
          * @return builder
          * 

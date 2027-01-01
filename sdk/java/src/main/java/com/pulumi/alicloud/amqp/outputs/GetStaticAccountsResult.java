@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetStaticAccountsResult {
     /**
-     * @return A list of Static Account Entries. Each element contains the following attributes:
+     * @return A list of Static Account Entries.
      * 
      */
     private List<GetStaticAccountsAccount> accounts;
@@ -26,7 +26,7 @@ public final class GetStaticAccountsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return Amqp instance ID.
+     * @return (String) Amqp instance ID.
      * 
      */
     private @Nullable String instanceId;
@@ -34,7 +34,7 @@ public final class GetStaticAccountsResult {
 
     private GetStaticAccountsResult() {}
     /**
-     * @return A list of Static Account Entries. Each element contains the following attributes:
+     * @return A list of Static Account Entries.
      * 
      */
     public List<GetStaticAccountsAccount> accounts() {
@@ -51,7 +51,7 @@ public final class GetStaticAccountsResult {
         return this.ids;
     }
     /**
-     * @return Amqp instance ID.
+     * @return (String) Amqp instance ID.
      * 
      */
     public Optional<String> instanceId() {

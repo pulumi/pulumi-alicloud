@@ -125,42 +125,56 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.cacheSize;
     }
     /**
-     * The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     @Export(name="cpu", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpu;
 
     /**
-     * @return The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     public Output<Integer> cpu() {
         return this.cpu;
     }
     /**
-     * The time when DBCluster is created.
+     * (String) The time when DBCluster is created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when DBCluster is created.
+     * @return (String) The time when DBCluster is created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      * 
      */
     @Export(name="dbClusterClass", refs={String.class}, tree="[0]")
     private Output<String> dbClusterClass;
 
     /**
-     * @return The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      * 
      */
     public Output<String> dbClusterClass() {
@@ -181,14 +195,14 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.dbClusterDescription;
     }
     /**
-     * The id of the cluster.
+     * (String) The id of the cluster.
      * 
      */
     @Export(name="dbClusterId", refs={String.class}, tree="[0]")
     private Output<String> dbClusterId;
 
     /**
-     * @return The id of the cluster.
+     * @return (String) The id of the cluster.
      * 
      */
     public Output<String> dbClusterId() {
@@ -223,56 +237,56 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.desiredParams);
     }
     /**
-     * The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      * 
      */
     @Export(name="desiredStatus", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> desiredStatus;
 
     /**
-     * @return The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * @return The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      * 
      */
     public Output<Optional<String>> desiredStatus() {
         return Codegen.optional(this.desiredStatus);
     }
     /**
-     * The engine of DBCluster. Always `selectdb`.
+     * (String) The engine of DBCluster. Always `selectdb`.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output<String> engine;
 
     /**
-     * @return The engine of DBCluster. Always `selectdb`.
+     * @return (String) The engine of DBCluster. Always `selectdb`.
      * 
      */
     public Output<String> engine() {
         return this.engine;
     }
     /**
-     * The version of DBCluster.
+     * (String) The version of DBCluster.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The version of DBCluster.
+     * @return (String) The version of DBCluster.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     @Export(name="memory", refs={Integer.class}, tree="[0]")
     private Output<Integer> memory;
 
     /**
-     * @return The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     public Output<Integer> memory() {
@@ -307,56 +321,56 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * The ID of region for the cluster.
+     * (String) The ID of region for the cluster.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of region for the cluster.
+     * @return (String) The ID of region for the cluster.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The current status of the resource.
+     * (String) The current status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The current status of the resource.
+     * @return (String) The current status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The ID of the VPC for the cluster.
+     * (String) The ID of the VPC for the cluster.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC for the cluster.
+     * @return (String) The ID of the VPC for the cluster.
      * 
      */
     public Output<String> vpcId() {
         return this.vpcId;
     }
     /**
-     * The ID of zone for the cluster.
+     * (String) The ID of zone for the cluster.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output<String> zoneId;
 
     /**
-     * @return The ID of zone for the cluster.
+     * @return (String) The ID of zone for the cluster.
      * 
      */
     public Output<String> zoneId() {

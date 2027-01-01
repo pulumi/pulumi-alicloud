@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.203.0+.
+// > **NOTE:** Available since v1.203.0+.
 //
 // ## Example Usage
 //
@@ -63,7 +63,7 @@ type GetIntegrationExportersArgs struct {
 	ClusterId string `pulumi:"clusterId"`
 	// A list of Integration Exporter IDs.
 	Ids []string `pulumi:"ids"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType string `pulumi:"integrationType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -71,14 +71,14 @@ type GetIntegrationExportersArgs struct {
 
 // A collection of values returned by getIntegrationExporters.
 type GetIntegrationExportersResult struct {
-	// The ID of the Prometheus instance.
+	// (String) The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Integration Exporters. Each element contains the following attributes:
+	// A list of Integration Exporters.
 	IntegrationExporters []GetIntegrationExportersIntegrationExporter `pulumi:"integrationExporters"`
-	// The type of prometheus integration.
+	// (String) The type of prometheus integration.
 	IntegrationType string  `pulumi:"integrationType"`
 	OutputFile      *string `pulumi:"outputFile"`
 }
@@ -94,7 +94,7 @@ type GetIntegrationExportersOutputArgs struct {
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
 	// A list of Integration Exporter IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType pulumi.StringInput `pulumi:"integrationType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -119,7 +119,7 @@ func (o GetIntegrationExportersResultOutput) ToGetIntegrationExportersResultOutp
 	return o
 }
 
-// The ID of the Prometheus instance.
+// (String) The ID of the Prometheus instance.
 func (o GetIntegrationExportersResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -133,14 +133,14 @@ func (o GetIntegrationExportersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIntegrationExportersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Integration Exporters. Each element contains the following attributes:
+// A list of Integration Exporters.
 func (o GetIntegrationExportersResultOutput) IntegrationExporters() GetIntegrationExportersIntegrationExporterArrayOutput {
 	return o.ApplyT(func(v GetIntegrationExportersResult) []GetIntegrationExportersIntegrationExporter {
 		return v.IntegrationExporters
 	}).(GetIntegrationExportersIntegrationExporterArrayOutput)
 }
 
-// The type of prometheus integration.
+// (String) The type of prometheus integration.
 func (o GetIntegrationExportersResultOutput) IntegrationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersResult) string { return v.IntegrationType }).(pulumi.StringOutput)
 }

@@ -12,114 +12,122 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return Whether the required RAM authorization is configured.
+     * @return (Bool) Whether the required RAM authorization is configured.
      * 
      */
     private Boolean authed;
+    /**
+     * @return (String) The ID of the instance.
+     * 
+     */
     private String id;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The number of instances.
+     * @return (String) The number of instances.
      * 
      */
     private String instanceNum;
     /**
-     * @return Whether the authorized MaxCompute (ODPS) assets.
+     * @return (Bool) Whether the authorized MaxCompute (ODPS) assets.
      * 
      */
     private Boolean odpsSet;
     /**
-     * @return Whether the authorized oss assets.
+     * @return (Bool) Whether the authorized oss assets.
      * 
      */
     private Boolean ossBucketSet;
     /**
-     * @return The OSS size of the instance.
+     * @return (String) The OSS size of the instance.
      * 
      */
     private String ossSize;
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return Whether the authorized rds assets.
+     * @return (Bool) Whether the authorized rds assets.
      * 
      */
     private Boolean rdsSet;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
 
     private GetInstancesInstance() {}
     /**
-     * @return Whether the required RAM authorization is configured.
+     * @return (Bool) Whether the required RAM authorization is configured.
      * 
      */
     public Boolean authed() {
         return this.authed;
     }
+    /**
+     * @return (String) The ID of the instance.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The number of instances.
+     * @return (String) The number of instances.
      * 
      */
     public String instanceNum() {
         return this.instanceNum;
     }
     /**
-     * @return Whether the authorized MaxCompute (ODPS) assets.
+     * @return (Bool) Whether the authorized MaxCompute (ODPS) assets.
      * 
      */
     public Boolean odpsSet() {
         return this.odpsSet;
     }
     /**
-     * @return Whether the authorized oss assets.
+     * @return (Bool) Whether the authorized oss assets.
      * 
      */
     public Boolean ossBucketSet() {
         return this.ossBucketSet;
     }
     /**
-     * @return The OSS size of the instance.
+     * @return (String) The OSS size of the instance.
      * 
      */
     public String ossSize() {
         return this.ossSize;
     }
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Whether the authorized rds assets.
+     * @return (Bool) Whether the authorized rds assets.
      * 
      */
     public Boolean rdsSet() {
         return this.rdsSet;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

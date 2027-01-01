@@ -78,42 +78,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/resourceDirectory:ResourceDirectory")
 public class ResourceDirectory extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the resource directory was created
+     * (String) The time when the resource directory was created
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the resource directory was created
+     * @return (String) The time when the resource directory was created
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The ID of the master account
+     * (String) The ID of the master account
      * 
      */
     @Export(name="masterAccountId", refs={String.class}, tree="[0]")
     private Output<String> masterAccountId;
 
     /**
-     * @return The ID of the master account
+     * @return (String) The ID of the master account
      * 
      */
     public Output<String> masterAccountId() {
         return this.masterAccountId;
     }
     /**
-     * The name of the master account
+     * (String) The name of the master account
      * 
      */
     @Export(name="masterAccountName", refs={String.class}, tree="[0]")
     private Output<String> masterAccountName;
 
     /**
-     * @return The name of the master account
+     * @return (String) The name of the master account
      * 
      */
     public Output<String> masterAccountName() {
@@ -121,8 +121,8 @@ public class ResourceDirectory extends com.pulumi.resources.CustomResource {
     }
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      * 
      */
     @Export(name="memberAccountDisplayNameSyncStatus", refs={String.class}, tree="[0]")
@@ -130,8 +130,8 @@ public class ResourceDirectory extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      * 
      */
     public Output<String> memberAccountDisplayNameSyncStatus() {
@@ -139,8 +139,8 @@ public class ResourceDirectory extends com.pulumi.resources.CustomResource {
     }
     /**
      * The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      * 
      */
     @Export(name="memberDeletionStatus", refs={String.class}, tree="[0]")
@@ -148,36 +148,44 @@ public class ResourceDirectory extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      * 
      */
     public Output<String> memberDeletionStatus() {
         return this.memberDeletionStatus;
     }
     /**
-     * The ID of the root folder
+     * (String) The ID of the root folder
      * 
      */
     @Export(name="rootFolderId", refs={String.class}, tree="[0]")
     private Output<String> rootFolderId;
 
     /**
-     * @return The ID of the root folder
+     * @return (String) The ID of the root folder
      * 
      */
     public Output<String> rootFolderId() {
         return this.rootFolderId;
     }
     /**
-     * ScpStatus
+     * The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return ScpStatus
+     * @return The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      * 
      */
     public Output<String> status() {

@@ -55,10 +55,10 @@ class DomainResourceArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DomainResourceProxyTypeArgs']]] proxy_types: Protocol type and port number information. See `proxy_types` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] real_servers: Server address information of the source station.
         :param pulumi.Input[_builtins.int] rs_type: The address type of the origin server. Valid values:
-        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
                - watch: the Warning mode
                - defense: the Defense mode
-        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
                - level30: the Low level
                - level60: the Normal level
                - level90: the Strict level
@@ -66,9 +66,7 @@ class DomainResourceArgs:
         :param pulumi.Input[_builtins.int] bw_list_enable: The status of the blacklist and whitelist feature. Valid values:
                - 0: Disabled
                - 1: Enabled
-        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch.
-               - 0: Disabled
-               - 1: Enabled
+        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch. Valid values: `close`, `open`.
         :param pulumi.Input[_builtins.str] cert: The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
                
                > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
@@ -223,7 +221,7 @@ class DomainResourceArgs:
     @pulumi.getter(name="aiMode")
     def ai_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the mode of the Intelligent Protection policy.
+        the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
         - watch: the Warning mode
         - defense: the Defense mode
         """
@@ -237,7 +235,7 @@ class DomainResourceArgs:
     @pulumi.getter(name="aiTemplate")
     def ai_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the level of the Intelligent Protection policy.
+        the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
         - level30: the Low level
         - level60: the Normal level
         - level90: the Strict level
@@ -278,9 +276,7 @@ class DomainResourceArgs:
     @pulumi.getter(name="ccGlobalSwitch")
     def cc_global_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CC safety protection switch.
-        - 0: Disabled
-        - 1: Enabled
+        CC safety protection switch. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "cc_global_switch")
 
@@ -517,10 +513,10 @@ class _DomainResourceState:
         """
         Input properties used for looking up and filtering DomainResource resources.
 
-        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
                - watch: the Warning mode
                - defense: the Defense mode
-        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
                - level30: the Low level
                - level60: the Normal level
                - level90: the Strict level
@@ -528,9 +524,7 @@ class _DomainResourceState:
         :param pulumi.Input[_builtins.int] bw_list_enable: The status of the blacklist and whitelist feature. Valid values:
                - 0: Disabled
                - 1: Enabled
-        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch.
-               - 0: Disabled
-               - 1: Enabled
+        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch. Valid values: `close`, `open`.
         :param pulumi.Input[_builtins.str] cert: The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
                
                > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
@@ -541,7 +535,7 @@ class _DomainResourceState:
                
                > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
         :param pulumi.Input[_builtins.str] cert_region: The region of the certificate. `cn-hangzhou` and `ap-southeast-1` are supported. The default value is `cn-hangzhou`.
-        :param pulumi.Input[_builtins.str] cname: The CNAME address to query.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME address to query.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_ciphers: A custom list of cipher suites for TLS 1.2 and earlier versions.
         :param pulumi.Input[_builtins.str] custom_headers: The key-value pair of the custom header. The key specifies the header name, and the value specifies the header value. You can specify up to five key-value pairs. The key-value pairs can be up to 200 characters in length.
                Take note of the following items:
@@ -638,7 +632,7 @@ class _DomainResourceState:
     @pulumi.getter(name="aiMode")
     def ai_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the mode of the Intelligent Protection policy.
+        the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
         - watch: the Warning mode
         - defense: the Defense mode
         """
@@ -652,7 +646,7 @@ class _DomainResourceState:
     @pulumi.getter(name="aiTemplate")
     def ai_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the level of the Intelligent Protection policy.
+        the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
         - level30: the Low level
         - level60: the Normal level
         - level90: the Strict level
@@ -693,9 +687,7 @@ class _DomainResourceState:
     @pulumi.getter(name="ccGlobalSwitch")
     def cc_global_switch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CC safety protection switch.
-        - 0: Disabled
-        - 1: Enabled
+        CC safety protection switch. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "cc_global_switch")
 
@@ -761,7 +753,7 @@ class _DomainResourceState:
     @pulumi.getter
     def cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The CNAME address to query.
+        (String) The CNAME address to query.
         """
         return pulumi.get(self, "cname")
 
@@ -1067,10 +1059,10 @@ class DomainResource(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
                - watch: the Warning mode
                - defense: the Defense mode
-        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
                - level30: the Low level
                - level60: the Normal level
                - level90: the Strict level
@@ -1078,9 +1070,7 @@ class DomainResource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] bw_list_enable: The status of the blacklist and whitelist feature. Valid values:
                - 0: Disabled
                - 1: Enabled
-        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch.
-               - 0: Disabled
-               - 1: Enabled
+        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch. Valid values: `close`, `open`.
         :param pulumi.Input[_builtins.str] cert: The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
                
                > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
@@ -1324,10 +1314,10 @@ class DomainResource(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_mode: the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
                - watch: the Warning mode
                - defense: the Defense mode
-        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy.
+        :param pulumi.Input[_builtins.str] ai_template: the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
                - level30: the Low level
                - level60: the Normal level
                - level90: the Strict level
@@ -1335,9 +1325,7 @@ class DomainResource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] bw_list_enable: The status of the blacklist and whitelist feature. Valid values:
                - 0: Disabled
                - 1: Enabled
-        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch.
-               - 0: Disabled
-               - 1: Enabled
+        :param pulumi.Input[_builtins.str] cc_global_switch: CC safety protection switch. Valid values: `close`, `open`.
         :param pulumi.Input[_builtins.str] cert: The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
                
                > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
@@ -1348,7 +1336,7 @@ class DomainResource(pulumi.CustomResource):
                
                > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
         :param pulumi.Input[_builtins.str] cert_region: The region of the certificate. `cn-hangzhou` and `ap-southeast-1` are supported. The default value is `cn-hangzhou`.
-        :param pulumi.Input[_builtins.str] cname: The CNAME address to query.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME address to query.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_ciphers: A custom list of cipher suites for TLS 1.2 and earlier versions.
         :param pulumi.Input[_builtins.str] custom_headers: The key-value pair of the custom header. The key specifies the header name, and the value specifies the header value. You can specify up to five key-value pairs. The key-value pairs can be up to 200 characters in length.
                Take note of the following items:
@@ -1481,7 +1469,7 @@ class DomainResource(pulumi.CustomResource):
     @pulumi.getter(name="aiMode")
     def ai_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        the mode of the Intelligent Protection policy.
+        the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
         - watch: the Warning mode
         - defense: the Defense mode
         """
@@ -1491,7 +1479,7 @@ class DomainResource(pulumi.CustomResource):
     @pulumi.getter(name="aiTemplate")
     def ai_template(self) -> pulumi.Output[_builtins.str]:
         """
-        the level of the Intelligent Protection policy.
+        the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
         - level30: the Low level
         - level60: the Normal level
         - level90: the Strict level
@@ -1520,9 +1508,7 @@ class DomainResource(pulumi.CustomResource):
     @pulumi.getter(name="ccGlobalSwitch")
     def cc_global_switch(self) -> pulumi.Output[_builtins.str]:
         """
-        CC safety protection switch.
-        - 0: Disabled
-        - 1: Enabled
+        CC safety protection switch. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "cc_global_switch")
 
@@ -1568,7 +1554,7 @@ class DomainResource(pulumi.CustomResource):
     @pulumi.getter
     def cname(self) -> pulumi.Output[_builtins.str]:
         """
-        The CNAME address to query.
+        (String) The CNAME address to query.
         """
         return pulumi.get(self, "cname")
 

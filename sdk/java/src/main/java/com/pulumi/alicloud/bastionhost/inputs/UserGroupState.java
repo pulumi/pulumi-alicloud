@@ -46,14 +46,14 @@ public final class UserGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The User Group self ID.
+     * (String) The User Group self ID.
      * 
      */
     @Import(name="userGroupId")
     private @Nullable Output<String> userGroupId;
 
     /**
-     * @return The User Group self ID.
+     * @return (String) The User Group self ID.
      * 
      */
     public Optional<Output<String>> userGroupId() {
@@ -145,7 +145,7 @@ public final class UserGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userGroupId The User Group self ID.
+         * @param userGroupId (String) The User Group self ID.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class UserGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userGroupId The User Group self ID.
+         * @param userGroupId (String) The User Group self ID.
          * 
          * @return builder
          * 

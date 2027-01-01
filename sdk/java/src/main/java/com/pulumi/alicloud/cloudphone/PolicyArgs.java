@@ -18,14 +18,14 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     public static final PolicyArgs Empty = new PolicyArgs();
 
     /**
-     * Whether to turn on local camera redirection.
+     * Whether to turn on local camera redirection. Valid values: `on`, `off`.
      * 
      */
     @Import(name="cameraRedirect")
     private @Nullable Output<String> cameraRedirect;
 
     /**
-     * @return Whether to turn on local camera redirection.
+     * @return Whether to turn on local camera redirection. Valid values: `on`, `off`.
      * 
      */
     public Optional<Output<String>> cameraRedirect() {
@@ -33,14 +33,14 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Clipboard permissions.
+     * Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      * 
      */
     @Import(name="clipboard")
     private @Nullable Output<String> clipboard;
 
     /**
-     * @return Clipboard permissions.
+     * @return Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      * 
      */
     public Optional<Output<String>> clipboard() {
@@ -48,14 +48,14 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to lock the resolution.
+     * Whether to lock the resolution. Valid values: `on`, `off`.
      * 
      */
     @Import(name="lockResolution")
     private @Nullable Output<String> lockResolution;
 
     /**
-     * @return Whether to lock the resolution.
+     * @return Whether to lock the resolution. Valid values: `on`, `off`.
      * 
      */
     public Optional<Output<String>> lockResolution() {
@@ -153,7 +153,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cameraRedirect Whether to turn on local camera redirection.
+         * @param cameraRedirect Whether to turn on local camera redirection. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cameraRedirect Whether to turn on local camera redirection.
+         * @param cameraRedirect Whether to turn on local camera redirection. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clipboard Clipboard permissions.
+         * @param clipboard Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clipboard Clipboard permissions.
+         * @param clipboard Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lockResolution Whether to lock the resolution.
+         * @param lockResolution Whether to lock the resolution. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lockResolution Whether to lock the resolution.
+         * @param lockResolution Whether to lock the resolution. Valid values: `on`, `off`.
          * 
          * @return builder
          * 

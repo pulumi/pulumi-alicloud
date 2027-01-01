@@ -87,40 +87,30 @@ class RdsCloneDbInstanceArgs:
         The set of arguments for constructing a RdsCloneDbInstance resource.
 
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs
-               * **cloud_ssd**: standard SSDs
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-               * **cloud_essd2**: ESSDs of PL2
-               * **cloud_essd3**: ESSDs of PL3
-               * **general_essd**: general ESSDS Available since v1.258.0
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the new instance. Valid values: `PayAsYouGo` and `Subscription` and `Serverless`.
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the data backup file you want to use. You can call the DescribeBackups operation to query the most recent data backup file list.
                
                > **NOTE:** You must specify at least one of the BackupId and RestoreTime parameters. When `payment_type="Serverless"` and when modifying, do not perform `instance_storage` check. Otherwise, check.
         :param pulumi.Input[_builtins.str] backup_type: The type of backup that is used to restore the data of the original instance. Valid values:
-               * **FullBackup**: full backup
-               * **IncrementalBackup**: incremental backup
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `FullBackup`: full backup
+               * `IncrementalBackup`: incremental backup
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] category: Instance series. Valid values:
-               * **Basic**: Basic Edition
-               * **HighAvailability**: High availability
-               * **AlwaysOn**: Cluster Edition
-               * **Finance**: Three-node Enterprise Edition.
-               * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-               * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-               * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-               * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+               * `Basic`: Basic Edition
+               * `HighAvailability`: High availability
+               * `AlwaysOn`: Cluster Edition
+               * `Finance`: Three-node Enterprise Edition.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
@@ -143,19 +133,23 @@ class RdsCloneDbInstanceArgs:
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
+               - `MariaDB`: MariaDB.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL:**5.5/5.6/5.7/8.0**
                * SQL Server:**2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**
                * PostgreSQL:**9.4/10.0/11.0/12.0/13.0**
                * MariaDB:**10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network
-               * **VPC**: VPC.
+               * `Classic`: Classic Network
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input['RdsCloneDbInstanceParameterArgs']]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm).See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -168,8 +162,13 @@ class RdsCloneDbInstanceArgs:
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] restore_table: Specifies whether to restore only the databases and tables that you specify. The value 1 specifies to restore only the specified databases and tables. If you do not want to restore only the specified databases or tables, you can choose not to specify this parameter.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the data of the original instance. The point in time must fall within the specified log backup retention period. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
@@ -188,9 +187,9 @@ class RdsCloneDbInstanceArgs:
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization
-               * **Semi-sync**: Semi-synchronous
-               * **Async**: asynchronous
+               * `Sync`: strong synchronization
+               * `Semi-sync`: Semi-synchronous
+               * `Async`: asynchronous
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] table_meta: The information about the databases and tables that you want to restore. Format:
@@ -199,8 +198,8 @@ class RdsCloneDbInstanceArgs:
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values:
                * Enabled
                * Disabled
@@ -348,12 +347,6 @@ class RdsCloneDbInstanceArgs:
     def db_instance_storage_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of storage media that is used for the new instance. Valid values:
-        * **local_ssd**: local SSDs
-        * **cloud_ssd**: standard SSDs
-        * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-        * **cloud_essd2**: ESSDs of PL2
-        * **cloud_essd3**: ESSDs of PL3
-        * **general_essd**: general ESSDS Available since v1.258.0
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -389,7 +382,7 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "acl")
 
@@ -402,8 +395,8 @@ class RdsCloneDbInstanceArgs:
     def auto_upgrade_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How to upgrade the minor version of the instance. Valid values:
-        * **Auto**: automatically upgrade the minor version.
-        * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        * `Auto`: automatically upgrade the minor version.
+        * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         """
         return pulumi.get(self, "auto_upgrade_minor_version")
 
@@ -430,8 +423,8 @@ class RdsCloneDbInstanceArgs:
     def backup_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of backup that is used to restore the data of the original instance. Valid values:
-        * **FullBackup**: full backup
-        * **IncrementalBackup**: incremental backup
+        * `FullBackup`: full backup
+        * `IncrementalBackup`: incremental backup
         """
         return pulumi.get(self, "backup_type")
 
@@ -443,7 +436,7 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter(name="caType")
     def ca_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
         * **aliyun**: using cloud certificates
         * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         """
@@ -458,14 +451,10 @@ class RdsCloneDbInstanceArgs:
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance series. Valid values:
-        * **Basic**: Basic Edition
-        * **HighAvailability**: High availability
-        * **AlwaysOn**: Cluster Edition
-        * **Finance**: Three-node Enterprise Edition.
-        * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-        * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-        * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-        * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+        * `Basic`: Basic Edition
+        * `HighAvailability`: High availability
+        * `AlwaysOn`: Cluster Edition
+        * `Finance`: Three-node Enterprise Edition.
         """
         return pulumi.get(self, "category")
 
@@ -489,7 +478,7 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -513,7 +502,7 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -679,7 +668,11 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        Database type. Supported values:
+        - `MySQL`: MySQL.
+        - `SQLServer`: SQL Server.
+        - `PostgreSQL`: PostgreSQL.
+        - `MariaDB`: MariaDB.
         """
         return pulumi.get(self, "engine")
 
@@ -707,7 +700,7 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Set it to true to make some parameter efficient when modifying them. Default to false.
+        Set it to true to make some parameter efficient when modifying them. Default to `false`.
         """
         return pulumi.get(self, "force_restart")
 
@@ -720,8 +713,8 @@ class RdsCloneDbInstanceArgs:
     def ha_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The high availability mode. Valid values:
-        * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -734,8 +727,8 @@ class RdsCloneDbInstanceArgs:
     def instance_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The network type of the instance. Valid values:
-        * **Classic**: Classic Network
-        * **VPC**: VPC.
+        * `Classic`: Classic Network
+        * `VPC`: VPC.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -847,7 +840,12 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter(name="releasedKeepPolicy")
     def released_keep_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The released keep policy.
+        The retention policy for archived backups after the instance is released. Supported values:
+        - `None`: Does not retain any archived backup.
+        - `Lastest`: Retains the last archived backup.
+        - `All`: Retains all archived backups.
+
+        Only RDS MySQL instances that use high-performance local disks support this parameter.
         """
         return pulumi.get(self, "released_keep_policy")
 
@@ -859,7 +857,7 @@ class RdsCloneDbInstanceArgs:
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "replication_acl")
 
@@ -1010,9 +1008,9 @@ class RdsCloneDbInstanceArgs:
     def sync_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        * **Sync**: strong synchronization
-        * **Semi-sync**: Semi-synchronous
-        * **Async**: asynchronous
+        * `Sync`: strong synchronization
+        * `Semi-sync`: Semi-synchronous
+        * `Async`: asynchronous
 
         > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         """
@@ -1054,8 +1052,8 @@ class RdsCloneDbInstanceArgs:
     def tcp_connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The availability check method of the instance. Valid values:
-        - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         """
         return pulumi.get(self, "tcp_connection_type")
 
@@ -1229,34 +1227,30 @@ class _RdsCloneDbInstanceState:
         """
         Input properties used for looking up and filtering RdsCloneDbInstance resources.
 
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the data backup file you want to use. You can call the DescribeBackups operation to query the most recent data backup file list.
                
                > **NOTE:** You must specify at least one of the BackupId and RestoreTime parameters. When `payment_type="Serverless"` and when modifying, do not perform `instance_storage` check. Otherwise, check.
         :param pulumi.Input[_builtins.str] backup_type: The type of backup that is used to restore the data of the original instance. Valid values:
-               * **FullBackup**: full backup
-               * **IncrementalBackup**: incremental backup
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `FullBackup`: full backup
+               * `IncrementalBackup`: incremental backup
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] category: Instance series. Valid values:
-               * **Basic**: Basic Edition
-               * **HighAvailability**: High availability
-               * **AlwaysOn**: Cluster Edition
-               * **Finance**: Three-node Enterprise Edition.
-               * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-               * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-               * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-               * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+               * `Basic`: Basic Edition
+               * `HighAvailability`: High availability
+               * `AlwaysOn`: Cluster Edition
+               * `Finance`: Three-node Enterprise Edition.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
-        :param pulumi.Input[_builtins.str] connection_string: The database connection address.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The database connection address.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
@@ -1264,12 +1258,6 @@ class _RdsCloneDbInstanceState:
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs
-               * **cloud_ssd**: standard SSDs
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-               * **cloud_essd2**: ESSDs of PL2
-               * **cloud_essd3**: ESSDs of PL3
-               * **general_essd**: general ESSDS Available since v1.258.0
         :param pulumi.Input[_builtins.str] db_name: The name of the database for which you want to enable TDE. Up to 50 names can be entered in a single request. If you specify multiple names, separate these names with commas (,).
                
                > **NOTE:** This parameter is available and must be specified only when the instance runs SQL Server 2019 SE or an Enterprise Edition of SQL Server.
@@ -1285,19 +1273,23 @@ class _RdsCloneDbInstanceState:
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
+               - `MariaDB`: MariaDB.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL:**5.5/5.6/5.7/8.0**
                * SQL Server:**2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**
                * PostgreSQL:**9.4/10.0/11.0/12.0/13.0**
                * MariaDB:**10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network
-               * **VPC**: VPC.
+               * `Classic`: Classic Network
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input['RdsCloneDbInstanceParameterArgs']]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm).See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -1311,8 +1303,13 @@ class _RdsCloneDbInstanceState:
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] restore_table: Specifies whether to restore only the databases and tables that you specify. The value 1 specifies to restore only the specified databases and tables. If you do not want to restore only the specified databases or tables, you can choose not to specify this parameter.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the data of the original instance. The point in time must fall within the specified log backup retention period. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
@@ -1332,9 +1329,9 @@ class _RdsCloneDbInstanceState:
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization
-               * **Semi-sync**: Semi-synchronous
-               * **Async**: asynchronous
+               * `Sync`: strong synchronization
+               * `Semi-sync`: Semi-synchronous
+               * `Async`: asynchronous
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] table_meta: The information about the databases and tables that you want to restore. Format:
@@ -1343,8 +1340,8 @@ class _RdsCloneDbInstanceState:
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values:
                * Enabled
                * Disabled
@@ -1496,7 +1493,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "acl")
 
@@ -1509,8 +1506,8 @@ class _RdsCloneDbInstanceState:
     def auto_upgrade_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How to upgrade the minor version of the instance. Valid values:
-        * **Auto**: automatically upgrade the minor version.
-        * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        * `Auto`: automatically upgrade the minor version.
+        * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         """
         return pulumi.get(self, "auto_upgrade_minor_version")
 
@@ -1537,8 +1534,8 @@ class _RdsCloneDbInstanceState:
     def backup_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of backup that is used to restore the data of the original instance. Valid values:
-        * **FullBackup**: full backup
-        * **IncrementalBackup**: incremental backup
+        * `FullBackup`: full backup
+        * `IncrementalBackup`: incremental backup
         """
         return pulumi.get(self, "backup_type")
 
@@ -1550,7 +1547,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="caType")
     def ca_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
         * **aliyun**: using cloud certificates
         * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         """
@@ -1565,14 +1562,10 @@ class _RdsCloneDbInstanceState:
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance series. Valid values:
-        * **Basic**: Basic Edition
-        * **HighAvailability**: High availability
-        * **AlwaysOn**: Cluster Edition
-        * **Finance**: Three-node Enterprise Edition.
-        * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-        * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-        * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-        * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+        * `Basic`: Basic Edition
+        * `HighAvailability`: High availability
+        * `AlwaysOn`: Cluster Edition
+        * `Finance`: Three-node Enterprise Edition.
         """
         return pulumi.get(self, "category")
 
@@ -1596,7 +1589,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -1620,7 +1613,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -1644,7 +1637,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The database connection address.
+        (String) The database connection address.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1707,12 +1700,6 @@ class _RdsCloneDbInstanceState:
     def db_instance_storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of storage media that is used for the new instance. Valid values:
-        * **local_ssd**: local SSDs
-        * **cloud_ssd**: standard SSDs
-        * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-        * **cloud_essd2**: ESSDs of PL2
-        * **cloud_essd3**: ESSDs of PL3
-        * **general_essd**: general ESSDS Available since v1.258.0
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -1816,7 +1803,11 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        Database type. Supported values:
+        - `MySQL`: MySQL.
+        - `SQLServer`: SQL Server.
+        - `PostgreSQL`: PostgreSQL.
+        - `MariaDB`: MariaDB.
         """
         return pulumi.get(self, "engine")
 
@@ -1844,7 +1835,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Set it to true to make some parameter efficient when modifying them. Default to false.
+        Set it to true to make some parameter efficient when modifying them. Default to `false`.
         """
         return pulumi.get(self, "force_restart")
 
@@ -1857,8 +1848,8 @@ class _RdsCloneDbInstanceState:
     def ha_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The high availability mode. Valid values:
-        * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -1871,8 +1862,8 @@ class _RdsCloneDbInstanceState:
     def instance_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The network type of the instance. Valid values:
-        * **Classic**: Classic Network
-        * **VPC**: VPC.
+        * `Classic`: Classic Network
+        * `VPC`: VPC.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -1996,7 +1987,12 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="releasedKeepPolicy")
     def released_keep_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The released keep policy.
+        The retention policy for archived backups after the instance is released. Supported values:
+        - `None`: Does not retain any archived backup.
+        - `Lastest`: Retains the last archived backup.
+        - `All`: Retains all archived backups.
+
+        Only RDS MySQL instances that use high-performance local disks support this parameter.
         """
         return pulumi.get(self, "released_keep_policy")
 
@@ -2008,7 +2004,7 @@ class _RdsCloneDbInstanceState:
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "replication_acl")
 
@@ -2171,9 +2167,9 @@ class _RdsCloneDbInstanceState:
     def sync_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        * **Sync**: strong synchronization
-        * **Semi-sync**: Semi-synchronous
-        * **Async**: asynchronous
+        * `Sync`: strong synchronization
+        * `Semi-sync`: Semi-synchronous
+        * `Async`: asynchronous
 
         > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         """
@@ -2215,8 +2211,8 @@ class _RdsCloneDbInstanceState:
     def tcp_connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The availability check method of the instance. Valid values:
-        - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         """
         return pulumi.get(self, "tcp_connection_type")
 
@@ -2456,32 +2452,28 @@ class RdsCloneDbInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the data backup file you want to use. You can call the DescribeBackups operation to query the most recent data backup file list.
                
                > **NOTE:** You must specify at least one of the BackupId and RestoreTime parameters. When `payment_type="Serverless"` and when modifying, do not perform `instance_storage` check. Otherwise, check.
         :param pulumi.Input[_builtins.str] backup_type: The type of backup that is used to restore the data of the original instance. Valid values:
-               * **FullBackup**: full backup
-               * **IncrementalBackup**: incremental backup
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `FullBackup`: full backup
+               * `IncrementalBackup`: incremental backup
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] category: Instance series. Valid values:
-               * **Basic**: Basic Edition
-               * **HighAvailability**: High availability
-               * **AlwaysOn**: Cluster Edition
-               * **Finance**: Three-node Enterprise Edition.
-               * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-               * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-               * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-               * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+               * `Basic`: Basic Edition
+               * `HighAvailability`: High availability
+               * `AlwaysOn`: Cluster Edition
+               * `Finance`: Three-node Enterprise Edition.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
@@ -2490,12 +2482,6 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs
-               * **cloud_ssd**: standard SSDs
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-               * **cloud_essd2**: ESSDs of PL2
-               * **cloud_essd3**: ESSDs of PL3
-               * **general_essd**: general ESSDS Available since v1.258.0
         :param pulumi.Input[_builtins.str] db_name: The name of the database for which you want to enable TDE. Up to 50 names can be entered in a single request. If you specify multiple names, separate these names with commas (,).
                
                > **NOTE:** This parameter is available and must be specified only when the instance runs SQL Server 2019 SE or an Enterprise Edition of SQL Server.
@@ -2511,19 +2497,23 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
+               - `MariaDB`: MariaDB.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL:**5.5/5.6/5.7/8.0**
                * SQL Server:**2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**
                * PostgreSQL:**9.4/10.0/11.0/12.0/13.0**
                * MariaDB:**10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network
-               * **VPC**: VPC.
+               * `Classic`: Classic Network
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input[Union['RdsCloneDbInstanceParameterArgs', 'RdsCloneDbInstanceParameterArgsDict', 'outputs.RdsCloneDbInstanceParameter']]]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm).See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -2537,8 +2527,13 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] restore_table: Specifies whether to restore only the databases and tables that you specify. The value 1 specifies to restore only the specified databases and tables. If you do not want to restore only the specified databases or tables, you can choose not to specify this parameter.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the data of the original instance. The point in time must fall within the specified log backup retention period. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
@@ -2558,9 +2553,9 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization
-               * **Semi-sync**: Semi-synchronous
-               * **Async**: asynchronous
+               * `Sync`: strong synchronization
+               * `Semi-sync`: Semi-synchronous
+               * `Async`: asynchronous
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] table_meta: The information about the databases and tables that you want to restore. Format:
@@ -2569,8 +2564,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values:
                * Enabled
                * Disabled
@@ -2896,34 +2891,30 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the data backup file you want to use. You can call the DescribeBackups operation to query the most recent data backup file list.
                
                > **NOTE:** You must specify at least one of the BackupId and RestoreTime parameters. When `payment_type="Serverless"` and when modifying, do not perform `instance_storage` check. Otherwise, check.
         :param pulumi.Input[_builtins.str] backup_type: The type of backup that is used to restore the data of the original instance. Valid values:
-               * **FullBackup**: full backup
-               * **IncrementalBackup**: incremental backup
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `FullBackup`: full backup
+               * `IncrementalBackup`: incremental backup
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] category: Instance series. Valid values:
-               * **Basic**: Basic Edition
-               * **HighAvailability**: High availability
-               * **AlwaysOn**: Cluster Edition
-               * **Finance**: Three-node Enterprise Edition.
-               * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-               * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-               * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-               * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+               * `Basic`: Basic Edition
+               * `HighAvailability`: High availability
+               * `AlwaysOn`: Cluster Edition
+               * `Finance`: Three-node Enterprise Edition.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
-        :param pulumi.Input[_builtins.str] connection_string: The database connection address.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The database connection address.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
@@ -2931,12 +2922,6 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs
-               * **cloud_ssd**: standard SSDs
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-               * **cloud_essd2**: ESSDs of PL2
-               * **cloud_essd3**: ESSDs of PL3
-               * **general_essd**: general ESSDS Available since v1.258.0
         :param pulumi.Input[_builtins.str] db_name: The name of the database for which you want to enable TDE. Up to 50 names can be entered in a single request. If you specify multiple names, separate these names with commas (,).
                
                > **NOTE:** This parameter is available and must be specified only when the instance runs SQL Server 2019 SE or an Enterprise Edition of SQL Server.
@@ -2952,19 +2937,23 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
+               - `MariaDB`: MariaDB.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL:**5.5/5.6/5.7/8.0**
                * SQL Server:**2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**
                * PostgreSQL:**9.4/10.0/11.0/12.0/13.0**
                * MariaDB:**10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network
-               * **VPC**: VPC.
+               * `Classic`: Classic Network
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input[Union['RdsCloneDbInstanceParameterArgs', 'RdsCloneDbInstanceParameterArgsDict', 'outputs.RdsCloneDbInstanceParameter']]]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm).See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -2978,8 +2967,13 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] restore_table: Specifies whether to restore only the databases and tables that you specify. The value 1 specifies to restore only the specified databases and tables. If you do not want to restore only the specified databases or tables, you can choose not to specify this parameter.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the data of the original instance. The point in time must fall within the specified log backup retention period. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
@@ -2999,9 +2993,9 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization
-               * **Semi-sync**: Semi-synchronous
-               * **Async**: asynchronous
+               * `Sync`: strong synchronization
+               * `Semi-sync`: Semi-synchronous
+               * `Async`: asynchronous
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] table_meta: The information about the databases and tables that you want to restore. Format:
@@ -3010,8 +3004,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values:
                * Enabled
                * Disabled
@@ -3237,7 +3231,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter
     def acl(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "acl")
 
@@ -3246,8 +3240,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def auto_upgrade_minor_version(self) -> pulumi.Output[_builtins.str]:
         """
         How to upgrade the minor version of the instance. Valid values:
-        * **Auto**: automatically upgrade the minor version.
-        * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        * `Auto`: automatically upgrade the minor version.
+        * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         """
         return pulumi.get(self, "auto_upgrade_minor_version")
 
@@ -3266,8 +3260,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def backup_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The type of backup that is used to restore the data of the original instance. Valid values:
-        * **FullBackup**: full backup
-        * **IncrementalBackup**: incremental backup
+        * `FullBackup`: full backup
+        * `IncrementalBackup`: incremental backup
         """
         return pulumi.get(self, "backup_type")
 
@@ -3275,7 +3269,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="caType")
     def ca_type(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
         * **aliyun**: using cloud certificates
         * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         """
@@ -3286,14 +3280,10 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def category(self) -> pulumi.Output[_builtins.str]:
         """
         Instance series. Valid values:
-        * **Basic**: Basic Edition
-        * **HighAvailability**: High availability
-        * **AlwaysOn**: Cluster Edition
-        * **Finance**: Three-node Enterprise Edition.
-        * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-        * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-        * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-        * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+        * `Basic`: Basic Edition
+        * `HighAvailability`: High availability
+        * `AlwaysOn`: Cluster Edition
+        * `Finance`: Three-node Enterprise Edition.
         """
         return pulumi.get(self, "category")
 
@@ -3309,7 +3299,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -3325,7 +3315,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -3341,7 +3331,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The database connection address.
+        (String) The database connection address.
         """
         return pulumi.get(self, "connection_string")
 
@@ -3384,12 +3374,6 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def db_instance_storage_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of storage media that is used for the new instance. Valid values:
-        * **local_ssd**: local SSDs
-        * **cloud_ssd**: standard SSDs
-        * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-        * **cloud_essd2**: ESSDs of PL2
-        * **cloud_essd3**: ESSDs of PL3
-        * **general_essd**: general ESSDS Available since v1.258.0
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -3461,7 +3445,11 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        Database type. Supported values:
+        - `MySQL`: MySQL.
+        - `SQLServer`: SQL Server.
+        - `PostgreSQL`: PostgreSQL.
+        - `MariaDB`: MariaDB.
         """
         return pulumi.get(self, "engine")
 
@@ -3481,7 +3469,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Set it to true to make some parameter efficient when modifying them. Default to false.
+        Set it to true to make some parameter efficient when modifying them. Default to `false`.
         """
         return pulumi.get(self, "force_restart")
 
@@ -3490,8 +3478,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def ha_mode(self) -> pulumi.Output[_builtins.str]:
         """
         The high availability mode. Valid values:
-        * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -3500,8 +3488,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def instance_network_type(self) -> pulumi.Output[_builtins.str]:
         """
         The network type of the instance. Valid values:
-        * **Classic**: Classic Network
-        * **VPC**: VPC.
+        * `Classic`: Classic Network
+        * `VPC`: VPC.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -3585,7 +3573,12 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="releasedKeepPolicy")
     def released_keep_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The released keep policy.
+        The retention policy for archived backups after the instance is released. Supported values:
+        - `None`: Does not retain any archived backup.
+        - `Lastest`: Retains the last archived backup.
+        - `All`: Retains all archived backups.
+
+        Only RDS MySQL instances that use high-performance local disks support this parameter.
         """
         return pulumi.get(self, "released_keep_policy")
 
@@ -3593,7 +3586,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "replication_acl")
 
@@ -3704,9 +3697,9 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def sync_mode(self) -> pulumi.Output[_builtins.str]:
         """
         [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        * **Sync**: strong synchronization
-        * **Semi-sync**: Semi-synchronous
-        * **Async**: asynchronous
+        * `Sync`: strong synchronization
+        * `Semi-sync`: Semi-synchronous
+        * `Async`: asynchronous
 
         > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         """
@@ -3736,8 +3729,8 @@ class RdsCloneDbInstance(pulumi.CustomResource):
     def tcp_connection_type(self) -> pulumi.Output[_builtins.str]:
         """
         The availability check method of the instance. Valid values:
-        - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         """
         return pulumi.get(self, "tcp_connection_type")
 

@@ -93,7 +93,7 @@ export class ReplicationVault extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The encryption type of the backup vault.
+     * The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      */
     declare public readonly encryptType: pulumi.Output<string>;
     /**
@@ -101,7 +101,7 @@ export class ReplicationVault extends pulumi.CustomResource {
      */
     declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
     /**
-     * RegionId
+     * (String) RegionId
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -113,7 +113,7 @@ export class ReplicationVault extends pulumi.CustomResource {
      */
     declare public readonly replicationSourceVaultId: pulumi.Output<string>;
     /**
-     * The status of the mirror backup vault.
+     * (String) The status of the mirror backup vault.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -121,7 +121,10 @@ export class ReplicationVault extends pulumi.CustomResource {
      */
     declare public readonly vaultName: pulumi.Output<string>;
     /**
-     * Backup Vault Storage Class
+     * The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     *
+     * > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      */
     declare public readonly vaultStorageClass: pulumi.Output<string>;
 
@@ -182,7 +185,7 @@ export interface ReplicationVaultState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The encryption type of the backup vault.
+     * The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      */
     encryptType?: pulumi.Input<string | undefined>;
     /**
@@ -190,7 +193,7 @@ export interface ReplicationVaultState {
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
-     * RegionId
+     * (String) RegionId
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -202,7 +205,7 @@ export interface ReplicationVaultState {
      */
     replicationSourceVaultId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the mirror backup vault.
+     * (String) The status of the mirror backup vault.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -210,7 +213,10 @@ export interface ReplicationVaultState {
      */
     vaultName?: pulumi.Input<string | undefined>;
     /**
-     * Backup Vault Storage Class
+     * The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     *
+     * > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      */
     vaultStorageClass?: pulumi.Input<string | undefined>;
 }
@@ -224,7 +230,7 @@ export interface ReplicationVaultArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The encryption type of the backup vault.
+     * The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      */
     encryptType?: pulumi.Input<string | undefined>;
     /**
@@ -244,7 +250,10 @@ export interface ReplicationVaultArgs {
      */
     vaultName: pulumi.Input<string>;
     /**
-     * Backup Vault Storage Class
+     * The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     *
+     * > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      */
     vaultStorageClass?: pulumi.Input<string | undefined>;
 }

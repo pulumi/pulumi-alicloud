@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.FC
         public Output<bool?> AsyncTask { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3AsyncInvokeConfigDestinationConfig?> DestinationConfig { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Function resource identification
+        /// (String, Available since v1.234.0) Function resource identification
         /// </summary>
         [Output("functionArn")]
         public Output<string> FunctionArn { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> FunctionName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Last modification time
+        /// (String, Available since v1.234.0) Last modification time
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -302,7 +302,7 @@ namespace Pulumi.AliCloud.FC
         public Input<bool>? AsyncTask { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -314,7 +314,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3AsyncInvokeConfigDestinationConfigGetArgs>? DestinationConfig { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Function resource identification
+        /// (String, Available since v1.234.0) Function resource identification
         /// </summary>
         [Input("functionArn")]
         public Input<string>? FunctionArn { get; set; }
@@ -326,7 +326,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? FunctionName { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Last modification time
+        /// (String, Available since v1.234.0) Last modification time
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }

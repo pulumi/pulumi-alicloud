@@ -53,14 +53,15 @@ namespace Pulumi.AliCloud
     public partial class MscSubSubscription : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The channel the Subscription.
+        /// (String) The channel the Subscription.
         /// </summary>
         [Output("channel")]
         public Output<string> Channel { get; private set; } = null!;
 
         /// <summary>
         /// The ids of subscribed contacts.
-        /// **NOTE:** There is a potential diff error because of the order of `ContactIds` values indefinite.
+        /// 
+        /// &gt; **NOTE:** There is a potential diff error because of the order of `ContactIds` values indefinite.
         /// So, from version 1.161.0, `ContactIds` type has been updated as `Set` from `List`,
         /// and you can use tolist to convert it to a list.
         /// </summary>
@@ -68,7 +69,7 @@ namespace Pulumi.AliCloud
         public Output<ImmutableArray<string>> ContactIds { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the Subscription.
+        /// (String) The description of the Subscription.
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
@@ -80,7 +81,9 @@ namespace Pulumi.AliCloud
         public Output<int?> EmailStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+        /// The name of the Subscription.
+        /// 
+        /// &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
         /// </summary>
         [Output("itemName")]
         public Output<string> ItemName { get; private set; } = null!;
@@ -166,7 +169,8 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// The ids of subscribed contacts.
-        /// **NOTE:** There is a potential diff error because of the order of `ContactIds` values indefinite.
+        /// 
+        /// &gt; **NOTE:** There is a potential diff error because of the order of `ContactIds` values indefinite.
         /// So, from version 1.161.0, `ContactIds` type has been updated as `Set` from `List`,
         /// and you can use tolist to convert it to a list.
         /// </summary>
@@ -183,7 +187,9 @@ namespace Pulumi.AliCloud
         public Input<int>? EmailStatus { get; set; }
 
         /// <summary>
-        /// The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+        /// The name of the Subscription.
+        /// 
+        /// &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
         /// </summary>
         [Input("itemName", required: true)]
         public Input<string> ItemName { get; set; } = null!;
@@ -233,7 +239,7 @@ namespace Pulumi.AliCloud
     public sealed class MscSubSubscriptionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The channel the Subscription.
+        /// (String) The channel the Subscription.
         /// </summary>
         [Input("channel")]
         public Input<string>? Channel { get; set; }
@@ -243,7 +249,8 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// The ids of subscribed contacts.
-        /// **NOTE:** There is a potential diff error because of the order of `ContactIds` values indefinite.
+        /// 
+        /// &gt; **NOTE:** There is a potential diff error because of the order of `ContactIds` values indefinite.
         /// So, from version 1.161.0, `ContactIds` type has been updated as `Set` from `List`,
         /// and you can use tolist to convert it to a list.
         /// </summary>
@@ -254,7 +261,7 @@ namespace Pulumi.AliCloud
         }
 
         /// <summary>
-        /// The description of the Subscription.
+        /// (String) The description of the Subscription.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -266,7 +273,9 @@ namespace Pulumi.AliCloud
         public Input<int>? EmailStatus { get; set; }
 
         /// <summary>
-        /// The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+        /// The name of the Subscription.
+        /// 
+        /// &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
         /// </summary>
         [Input("itemName")]
         public Input<string>? ItemName { get; set; }

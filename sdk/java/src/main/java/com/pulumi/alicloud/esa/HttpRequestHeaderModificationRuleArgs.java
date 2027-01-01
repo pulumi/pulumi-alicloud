@@ -55,8 +55,6 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
 
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     @Import(name="ruleEnable")
@@ -64,8 +62,6 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
 
     /**
      * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     public Optional<Output<String>> ruleEnable() {
@@ -118,14 +114,14 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -220,8 +216,6 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
 
         /**
          * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-         * - on: open.
-         * - off: close.
          * 
          * @return builder
          * 
@@ -233,8 +227,6 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
 
         /**
          * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-         * - on: open.
-         * - off: close.
          * 
          * @return builder
          * 
@@ -307,7 +299,7 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -318,7 +310,7 @@ public final class HttpRequestHeaderModificationRuleArgs extends com.pulumi.reso
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 

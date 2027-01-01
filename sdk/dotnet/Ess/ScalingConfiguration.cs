@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<bool> Active { get; private set; } = null!;
 
         /// <summary>
-        /// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        /// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         /// </summary>
         [Output("creditSpecification")]
         public Output<string?> CreditSpecification { get; private set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> DedicatedHostClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        /// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `True`, `False`. Default value: `False`.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool?> DeletionProtection { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<bool?> Enable { get; private set; } = null!;
 
         /// <summary>
-        /// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        /// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `False`.
         /// </summary>
         [Output("forceDelete")]
         public Output<bool?> ForceDelete { get; private set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> HostName { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        /// Specifies whether to enable the access channel for instance metadata. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Output("httpEndpoint")]
         public Output<string?> HttpEndpoint { get; private set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> ImageName { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        /// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `True`, `False`. Default value: `False`.
         /// </summary>
         [Output("imageOptionsLoginAsNonRoot")]
         public Output<bool?> ImageOptionsLoginAsNonRoot { get; private set; } = null!;
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<string>> InstanceIds { get; private set; } = null!;
 
         /// <summary>
-        /// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        /// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         /// </summary>
         [Output("instanceName")]
         public Output<string?> InstanceName { get; private set; } = null!;
@@ -240,25 +240,25 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<Outputs.ScalingConfigurationInstancePatternInfo>> InstancePatternInfos { get; private set; } = null!;
 
         /// <summary>
-        /// Resource type of an ECS instance.
+        /// Resource type of an ECS instance. It conflicts with `InstanceTypes` and `InstanceTypeOverride`.
         /// </summary>
         [Output("instanceType")]
         public Output<string?> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// specify the weight of instance type.  See `InstanceTypeOverride` below for details.
+        /// specify the weight of instance type.  See `InstanceTypeOverride` below for details. It conflicts with `InstanceType` and `InstanceTypes`.
         /// </summary>
         [Output("instanceTypeOverrides")]
         public Output<ImmutableArray<Outputs.ScalingConfigurationInstanceTypeOverride>> InstanceTypeOverrides { get; private set; } = null!;
 
         /// <summary>
-        /// Resource types of an ECS instance.
+        /// Resource types of an ECS instance. It conflicts with `InstanceType` and `InstanceTypeOverride`.
         /// </summary>
         [Output("instanceTypes")]
         public Output<ImmutableArray<string>> InstanceTypes { get; private set; } = null!;
 
         /// <summary>
-        /// Network billing type, Values: PayByBandwidth or PayByTraffic.
+        /// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Output("internetChargeType")]
         public Output<string> InternetChargeType { get; private set; } = null!;
@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> IoOptimized { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to use outdated instance type. Default to false.
+        /// Whether to use outdated instance type. Default to `False`.
         /// </summary>
         [Output("isOutdated")]
         public Output<bool?> IsOutdated { get; private set; } = null!;
@@ -307,13 +307,13 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableDictionary<string, string>?> KmsEncryptionContext { get; private set; } = null!;
 
         /// <summary>
-        /// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `NetworkInterfaces` below for details.
+        /// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `NetworkInterfaces` below for details. This parameter conflicts with `SecurityGroupId`.
         /// </summary>
         [Output("networkInterfaces")]
         public Output<ImmutableArray<Outputs.ScalingConfigurationNetworkInterface>> NetworkInterfaces { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether to overwrite the existing data. Default to false.
+        /// Indicates whether to overwrite the existing data. Default to `False`.
         /// </summary>
         [Output("override")]
         public Output<bool?> Override { get; private set; } = null!;
@@ -325,7 +325,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `Password` and `KmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+        /// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `Password` and `KmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `False`.
         /// </summary>
         [Output("passwordInherit")]
         public Output<bool?> PasswordInherit { get; private set; } = null!;
@@ -337,13 +337,13 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        /// Specifies whether to enable the access channel for instance metadata. Valid values: `Enabled`, `Disabled`. It conflicts with `ResourcePoolOptionsPrivatePoolTags`.
         /// </summary>
         [Output("resourcePoolOptionsPrivatePoolIds")]
         public Output<ImmutableArray<string>> ResourcePoolOptionsPrivatePoolIds { get; private set; } = null!;
 
         /// <summary>
-        /// Sets private pool tags. See `ResourcePoolOptionsPrivatePoolTags` below for details.
+        /// Sets private pool tags. See `ResourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `ResourcePoolOptionsPrivatePoolIds`.
         /// </summary>
         [Output("resourcePoolOptionsPrivatePoolTags")]
         public Output<ImmutableArray<Outputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTag>> ResourcePoolOptionsPrivatePoolTags { get; private set; } = null!;
@@ -391,7 +391,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> ScalingGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        /// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         /// </summary>
         [Output("securityEnhancementStrategy")]
         public Output<string?> SecurityEnhancementStrategy { get; private set; } = null!;
@@ -409,7 +409,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        /// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         /// </summary>
         [Output("spotDuration")]
         public Output<int?> SpotDuration { get; private set; } = null!;
@@ -427,7 +427,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> SpotStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// The another scaling configuration which will be active automatically and replace current configuration when setting `Active` to 'false'. It is invalid when `Active` is 'true'.
+        /// The another scaling configuration which will be active automatically and replace current configuration when setting `Active` to `False`. It is invalid when `Active` is `True`.
         /// </summary>
         [Output("substitute")]
         public Output<string> Substitute { get; private set; } = null!;
@@ -439,7 +439,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> SystemDiskAutoSnapshotPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// Category of the system disk. The parameter value options are `EphemeralSsd`, `CloudEfficiency`, `CloudSsd`, `CloudEssd` and `Cloud`. `Cloud` only is used to some no I/O optimized instance. Default to `CloudEfficiency`.
+        /// Category of the system disk. The parameter value options are `EphemeralSsd`, `CloudEfficiency`, `CloudSsd`, `CloudEssd` and `Cloud`. `Cloud` only is used to some no I/O optimized instance. Default to `CloudEfficiency`. Valid values: `Cloud`, `EphemeralSsd`, `CloudSsd`, `CloudEssd`, `CloudEfficiency`, `CloudEssdXc1`.
         /// </summary>
         [Output("systemDiskCategory")]
         public Output<string?> SystemDiskCategory { get; private set; } = null!;
@@ -451,7 +451,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> SystemDiskDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        /// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         /// </summary>
         [Output("systemDiskEncryptAlgorithm")]
         public Output<string?> SystemDiskEncryptAlgorithm { get; private set; } = null!;
@@ -469,7 +469,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> SystemDiskKmsKeyId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        /// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `Null`.
         /// </summary>
         [Output("systemDiskName")]
         public Output<string?> SystemDiskName { get; private set; } = null!;
@@ -487,7 +487,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<int?> SystemDiskProvisionedIops { get; private set; } = null!;
 
         /// <summary>
-        /// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        /// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         /// </summary>
         [Output("systemDiskSize")]
         public Output<int?> SystemDiskSize { get; private set; } = null!;
@@ -496,15 +496,19 @@ namespace Pulumi.AliCloud.Ess
         /// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
         /// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
         /// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+        /// 
+        /// &gt; **NOTE:** When `Tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `Tags` does not recreate them, while one that sets `Tags` converges back to the declared set.
         /// </summary>
         [Output("tags")]
-        public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Tags { get; private set; } = null!;
 
         /// <summary>
         /// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+        /// 
+        /// &gt; **NOTE:** When `UserData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `UserData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         /// </summary>
         [Output("userData")]
-        public Output<string?> UserData { get; private set; } = null!;
+        public Output<string> UserData { get; private set; } = null!;
 
 
         /// <summary>
@@ -559,7 +563,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? Active { get; set; }
 
         /// <summary>
-        /// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        /// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         /// </summary>
         [Input("creditSpecification")]
         public Input<string>? CreditSpecification { get; set; }
@@ -595,7 +599,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? DedicatedHostClusterId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        /// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `True`, `False`. Default value: `False`.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -607,7 +611,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        /// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `False`.
         /// </summary>
         [Input("forceDelete")]
         public Input<bool>? ForceDelete { get; set; }
@@ -619,7 +623,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? HostName { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        /// Specifies whether to enable the access channel for instance metadata. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("httpEndpoint")]
         public Input<string>? HttpEndpoint { get; set; }
@@ -637,7 +641,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ImageName { get; set; }
 
         /// <summary>
-        /// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        /// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `True`, `False`. Default value: `False`.
         /// </summary>
         [Input("imageOptionsLoginAsNonRoot")]
         public Input<bool>? ImageOptionsLoginAsNonRoot { get; set; }
@@ -662,7 +666,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        /// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         /// </summary>
         [Input("instanceName")]
         public Input<string>? InstanceName { get; set; }
@@ -680,7 +684,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Resource type of an ECS instance.
+        /// Resource type of an ECS instance. It conflicts with `InstanceTypes` and `InstanceTypeOverride`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -689,7 +693,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<Inputs.ScalingConfigurationInstanceTypeOverrideArgs>? _instanceTypeOverrides;
 
         /// <summary>
-        /// specify the weight of instance type.  See `InstanceTypeOverride` below for details.
+        /// specify the weight of instance type.  See `InstanceTypeOverride` below for details. It conflicts with `InstanceType` and `InstanceTypes`.
         /// </summary>
         public InputList<Inputs.ScalingConfigurationInstanceTypeOverrideArgs> InstanceTypeOverrides
         {
@@ -701,7 +705,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<string>? _instanceTypes;
 
         /// <summary>
-        /// Resource types of an ECS instance.
+        /// Resource types of an ECS instance. It conflicts with `InstanceType` and `InstanceTypeOverride`.
         /// </summary>
         public InputList<string> InstanceTypes
         {
@@ -710,7 +714,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Network billing type, Values: PayByBandwidth or PayByTraffic.
+        /// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -735,7 +739,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? IoOptimized { get; set; }
 
         /// <summary>
-        /// Whether to use outdated instance type. Default to false.
+        /// Whether to use outdated instance type. Default to `False`.
         /// </summary>
         [Input("isOutdated")]
         public Input<bool>? IsOutdated { get; set; }
@@ -768,7 +772,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<Inputs.ScalingConfigurationNetworkInterfaceArgs>? _networkInterfaces;
 
         /// <summary>
-        /// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `NetworkInterfaces` below for details.
+        /// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `NetworkInterfaces` below for details. This parameter conflicts with `SecurityGroupId`.
         /// </summary>
         public InputList<Inputs.ScalingConfigurationNetworkInterfaceArgs> NetworkInterfaces
         {
@@ -777,7 +781,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Indicates whether to overwrite the existing data. Default to false.
+        /// Indicates whether to overwrite the existing data. Default to `False`.
         /// </summary>
         [Input("override")]
         public Input<bool>? Override { get; set; }
@@ -789,7 +793,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Password { get; set; }
 
         /// <summary>
-        /// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `Password` and `KmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+        /// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `Password` and `KmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `False`.
         /// </summary>
         [Input("passwordInherit")]
         public Input<bool>? PasswordInherit { get; set; }
@@ -804,7 +808,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<string>? _resourcePoolOptionsPrivatePoolIds;
 
         /// <summary>
-        /// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        /// Specifies whether to enable the access channel for instance metadata. Valid values: `Enabled`, `Disabled`. It conflicts with `ResourcePoolOptionsPrivatePoolTags`.
         /// </summary>
         public InputList<string> ResourcePoolOptionsPrivatePoolIds
         {
@@ -816,7 +820,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<Inputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs>? _resourcePoolOptionsPrivatePoolTags;
 
         /// <summary>
-        /// Sets private pool tags. See `ResourcePoolOptionsPrivatePoolTags` below for details.
+        /// Sets private pool tags. See `ResourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `ResourcePoolOptionsPrivatePoolIds`.
         /// </summary>
         public InputList<Inputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs> ResourcePoolOptionsPrivatePoolTags
         {
@@ -867,7 +871,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string> ScalingGroupId { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        /// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         /// </summary>
         [Input("securityEnhancementStrategy")]
         public Input<string>? SecurityEnhancementStrategy { get; set; }
@@ -891,7 +895,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        /// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         /// </summary>
         [Input("spotDuration")]
         public Input<int>? SpotDuration { get; set; }
@@ -915,7 +919,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SpotStrategy { get; set; }
 
         /// <summary>
-        /// The another scaling configuration which will be active automatically and replace current configuration when setting `Active` to 'false'. It is invalid when `Active` is 'true'.
+        /// The another scaling configuration which will be active automatically and replace current configuration when setting `Active` to `False`. It is invalid when `Active` is `True`.
         /// </summary>
         [Input("substitute")]
         public Input<string>? Substitute { get; set; }
@@ -927,7 +931,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SystemDiskAutoSnapshotPolicyId { get; set; }
 
         /// <summary>
-        /// Category of the system disk. The parameter value options are `EphemeralSsd`, `CloudEfficiency`, `CloudSsd`, `CloudEssd` and `Cloud`. `Cloud` only is used to some no I/O optimized instance. Default to `CloudEfficiency`.
+        /// Category of the system disk. The parameter value options are `EphemeralSsd`, `CloudEfficiency`, `CloudSsd`, `CloudEssd` and `Cloud`. `Cloud` only is used to some no I/O optimized instance. Default to `CloudEfficiency`. Valid values: `Cloud`, `EphemeralSsd`, `CloudSsd`, `CloudEssd`, `CloudEfficiency`, `CloudEssdXc1`.
         /// </summary>
         [Input("systemDiskCategory")]
         public Input<string>? SystemDiskCategory { get; set; }
@@ -939,7 +943,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SystemDiskDescription { get; set; }
 
         /// <summary>
-        /// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        /// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         /// </summary>
         [Input("systemDiskEncryptAlgorithm")]
         public Input<string>? SystemDiskEncryptAlgorithm { get; set; }
@@ -957,7 +961,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SystemDiskKmsKeyId { get; set; }
 
         /// <summary>
-        /// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        /// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `Null`.
         /// </summary>
         [Input("systemDiskName")]
         public Input<string>? SystemDiskName { get; set; }
@@ -975,7 +979,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? SystemDiskProvisionedIops { get; set; }
 
         /// <summary>
-        /// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        /// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         /// </summary>
         [Input("systemDiskSize")]
         public Input<int>? SystemDiskSize { get; set; }
@@ -987,6 +991,8 @@ namespace Pulumi.AliCloud.Ess
         /// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
         /// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
         /// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+        /// 
+        /// &gt; **NOTE:** When `Tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `Tags` does not recreate them, while one that sets `Tags` converges back to the declared set.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -996,6 +1002,8 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+        /// 
+        /// &gt; **NOTE:** When `UserData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `UserData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
@@ -1015,7 +1023,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? Active { get; set; }
 
         /// <summary>
-        /// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        /// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         /// </summary>
         [Input("creditSpecification")]
         public Input<string>? CreditSpecification { get; set; }
@@ -1051,7 +1059,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? DedicatedHostClusterId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        /// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `True`, `False`. Default value: `False`.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -1063,7 +1071,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        /// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `False`.
         /// </summary>
         [Input("forceDelete")]
         public Input<bool>? ForceDelete { get; set; }
@@ -1075,7 +1083,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? HostName { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        /// Specifies whether to enable the access channel for instance metadata. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("httpEndpoint")]
         public Input<string>? HttpEndpoint { get; set; }
@@ -1093,7 +1101,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ImageName { get; set; }
 
         /// <summary>
-        /// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        /// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `True`, `False`. Default value: `False`.
         /// </summary>
         [Input("imageOptionsLoginAsNonRoot")]
         public Input<bool>? ImageOptionsLoginAsNonRoot { get; set; }
@@ -1118,7 +1126,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        /// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         /// </summary>
         [Input("instanceName")]
         public Input<string>? InstanceName { get; set; }
@@ -1136,7 +1144,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Resource type of an ECS instance.
+        /// Resource type of an ECS instance. It conflicts with `InstanceTypes` and `InstanceTypeOverride`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -1145,7 +1153,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<Inputs.ScalingConfigurationInstanceTypeOverrideGetArgs>? _instanceTypeOverrides;
 
         /// <summary>
-        /// specify the weight of instance type.  See `InstanceTypeOverride` below for details.
+        /// specify the weight of instance type.  See `InstanceTypeOverride` below for details. It conflicts with `InstanceType` and `InstanceTypes`.
         /// </summary>
         public InputList<Inputs.ScalingConfigurationInstanceTypeOverrideGetArgs> InstanceTypeOverrides
         {
@@ -1157,7 +1165,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<string>? _instanceTypes;
 
         /// <summary>
-        /// Resource types of an ECS instance.
+        /// Resource types of an ECS instance. It conflicts with `InstanceType` and `InstanceTypeOverride`.
         /// </summary>
         public InputList<string> InstanceTypes
         {
@@ -1166,7 +1174,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Network billing type, Values: PayByBandwidth or PayByTraffic.
+        /// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -1191,7 +1199,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? IoOptimized { get; set; }
 
         /// <summary>
-        /// Whether to use outdated instance type. Default to false.
+        /// Whether to use outdated instance type. Default to `False`.
         /// </summary>
         [Input("isOutdated")]
         public Input<bool>? IsOutdated { get; set; }
@@ -1224,7 +1232,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<Inputs.ScalingConfigurationNetworkInterfaceGetArgs>? _networkInterfaces;
 
         /// <summary>
-        /// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `NetworkInterfaces` below for details.
+        /// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `NetworkInterfaces` below for details. This parameter conflicts with `SecurityGroupId`.
         /// </summary>
         public InputList<Inputs.ScalingConfigurationNetworkInterfaceGetArgs> NetworkInterfaces
         {
@@ -1233,7 +1241,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Indicates whether to overwrite the existing data. Default to false.
+        /// Indicates whether to overwrite the existing data. Default to `False`.
         /// </summary>
         [Input("override")]
         public Input<bool>? Override { get; set; }
@@ -1245,7 +1253,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Password { get; set; }
 
         /// <summary>
-        /// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `Password` and `KmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+        /// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `Password` and `KmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `False`.
         /// </summary>
         [Input("passwordInherit")]
         public Input<bool>? PasswordInherit { get; set; }
@@ -1260,7 +1268,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<string>? _resourcePoolOptionsPrivatePoolIds;
 
         /// <summary>
-        /// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        /// Specifies whether to enable the access channel for instance metadata. Valid values: `Enabled`, `Disabled`. It conflicts with `ResourcePoolOptionsPrivatePoolTags`.
         /// </summary>
         public InputList<string> ResourcePoolOptionsPrivatePoolIds
         {
@@ -1272,7 +1280,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<Inputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTagGetArgs>? _resourcePoolOptionsPrivatePoolTags;
 
         /// <summary>
-        /// Sets private pool tags. See `ResourcePoolOptionsPrivatePoolTags` below for details.
+        /// Sets private pool tags. See `ResourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `ResourcePoolOptionsPrivatePoolIds`.
         /// </summary>
         public InputList<Inputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTagGetArgs> ResourcePoolOptionsPrivatePoolTags
         {
@@ -1323,7 +1331,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScalingGroupId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        /// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         /// </summary>
         [Input("securityEnhancementStrategy")]
         public Input<string>? SecurityEnhancementStrategy { get; set; }
@@ -1347,7 +1355,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        /// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         /// </summary>
         [Input("spotDuration")]
         public Input<int>? SpotDuration { get; set; }
@@ -1371,7 +1379,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SpotStrategy { get; set; }
 
         /// <summary>
-        /// The another scaling configuration which will be active automatically and replace current configuration when setting `Active` to 'false'. It is invalid when `Active` is 'true'.
+        /// The another scaling configuration which will be active automatically and replace current configuration when setting `Active` to `False`. It is invalid when `Active` is `True`.
         /// </summary>
         [Input("substitute")]
         public Input<string>? Substitute { get; set; }
@@ -1383,7 +1391,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SystemDiskAutoSnapshotPolicyId { get; set; }
 
         /// <summary>
-        /// Category of the system disk. The parameter value options are `EphemeralSsd`, `CloudEfficiency`, `CloudSsd`, `CloudEssd` and `Cloud`. `Cloud` only is used to some no I/O optimized instance. Default to `CloudEfficiency`.
+        /// Category of the system disk. The parameter value options are `EphemeralSsd`, `CloudEfficiency`, `CloudSsd`, `CloudEssd` and `Cloud`. `Cloud` only is used to some no I/O optimized instance. Default to `CloudEfficiency`. Valid values: `Cloud`, `EphemeralSsd`, `CloudSsd`, `CloudEssd`, `CloudEfficiency`, `CloudEssdXc1`.
         /// </summary>
         [Input("systemDiskCategory")]
         public Input<string>? SystemDiskCategory { get; set; }
@@ -1395,7 +1403,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SystemDiskDescription { get; set; }
 
         /// <summary>
-        /// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        /// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         /// </summary>
         [Input("systemDiskEncryptAlgorithm")]
         public Input<string>? SystemDiskEncryptAlgorithm { get; set; }
@@ -1413,7 +1421,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? SystemDiskKmsKeyId { get; set; }
 
         /// <summary>
-        /// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        /// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `Null`.
         /// </summary>
         [Input("systemDiskName")]
         public Input<string>? SystemDiskName { get; set; }
@@ -1431,7 +1439,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? SystemDiskProvisionedIops { get; set; }
 
         /// <summary>
-        /// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        /// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         /// </summary>
         [Input("systemDiskSize")]
         public Input<int>? SystemDiskSize { get; set; }
@@ -1443,6 +1451,8 @@ namespace Pulumi.AliCloud.Ess
         /// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
         /// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
         /// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+        /// 
+        /// &gt; **NOTE:** When `Tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `Tags` does not recreate them, while one that sets `Tags` converges back to the declared set.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -1452,6 +1462,8 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+        /// 
+        /// &gt; **NOTE:** When `UserData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `UserData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }

@@ -14,7 +14,7 @@ import (
 // The `emr.getMainVersions` data source provides a collection of emr
 // main versions available in Alibaba Cloud account when create a emr cluster.
 //
-// > **NOTE:** Available in 1.59.0+
+// > **NOTE:** Available since v1.59.0+.
 //
 // ## Example Usage
 //
@@ -71,13 +71,13 @@ type GetMainVersionsArgs struct {
 // A collection of values returned by getMainVersions.
 type GetMainVersionsResult struct {
 	ClusterTypes []string `pulumi:"clusterTypes"`
-	// The version of the emr cluster instance.
+	// (String) The version of the emr cluster instance.
 	EmrVersion *string `pulumi:"emrVersion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of emr instance types IDs.
+	// (List) A list of emr instance types IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of versions of the emr cluster instance. Each element contains the following attributes:
+	// A list of versions of the emr cluster instance.
 	MainVersions []GetMainVersionsMainVersion `pulumi:"mainVersions"`
 	OutputFile   *string                      `pulumi:"outputFile"`
 }
@@ -121,7 +121,7 @@ func (o GetMainVersionsResultOutput) ClusterTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMainVersionsResult) []string { return v.ClusterTypes }).(pulumi.StringArrayOutput)
 }
 
-// The version of the emr cluster instance.
+// (String) The version of the emr cluster instance.
 func (o GetMainVersionsResultOutput) EmrVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMainVersionsResult) *string { return v.EmrVersion }).(pulumi.StringPtrOutput)
 }
@@ -131,12 +131,12 @@ func (o GetMainVersionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMainVersionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of emr instance types IDs.
+// (List) A list of emr instance types IDs.
 func (o GetMainVersionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMainVersionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of versions of the emr cluster instance. Each element contains the following attributes:
+// A list of versions of the emr cluster instance.
 func (o GetMainVersionsResultOutput) MainVersions() GetMainVersionsMainVersionArrayOutput {
 	return o.ApplyT(func(v GetMainVersionsResult) []GetMainVersionsMainVersion { return v.MainVersions }).(GetMainVersionsMainVersionArrayOutput)
 }

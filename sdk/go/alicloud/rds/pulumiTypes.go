@@ -535,7 +535,7 @@ func (o CustomSystemDiskPtrOutput) Size() pulumi.StringPtrOutput {
 type DbInstanceEndpointNodeItem struct {
 	// The ID of the node.
 	NodeId string `pulumi:"nodeId"`
-	// The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+	// The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
 	Weight int `pulumi:"weight"`
 }
 
@@ -553,7 +553,7 @@ type DbInstanceEndpointNodeItemInput interface {
 type DbInstanceEndpointNodeItemArgs struct {
 	// The ID of the node.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
-	// The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+	// The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -613,7 +613,7 @@ func (o DbInstanceEndpointNodeItemOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v DbInstanceEndpointNodeItem) string { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+// The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
 func (o DbInstanceEndpointNodeItemOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v DbInstanceEndpointNodeItem) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -636,6 +636,181 @@ func (o DbInstanceEndpointNodeItemArrayOutput) Index(i pulumi.IntInput) DbInstan
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbInstanceEndpointNodeItem {
 		return vs[0].([]DbInstanceEndpointNodeItem)[vs[1].(int)]
 	}).(DbInstanceEndpointNodeItemOutput)
+}
+
+type DbInstanceSecurityGroupRuleTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// DbInstanceSecurityGroupRuleTimeoutsInput is an input type that accepts DbInstanceSecurityGroupRuleTimeoutsArgs and DbInstanceSecurityGroupRuleTimeoutsOutput values.
+// You can construct a concrete instance of `DbInstanceSecurityGroupRuleTimeoutsInput` via:
+//
+//	DbInstanceSecurityGroupRuleTimeoutsArgs{...}
+type DbInstanceSecurityGroupRuleTimeoutsInput interface {
+	pulumi.Input
+
+	ToDbInstanceSecurityGroupRuleTimeoutsOutput() DbInstanceSecurityGroupRuleTimeoutsOutput
+	ToDbInstanceSecurityGroupRuleTimeoutsOutputWithContext(context.Context) DbInstanceSecurityGroupRuleTimeoutsOutput
+}
+
+type DbInstanceSecurityGroupRuleTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DbInstanceSecurityGroupRuleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbInstanceSecurityGroupRuleTimeouts)(nil)).Elem()
+}
+
+func (i DbInstanceSecurityGroupRuleTimeoutsArgs) ToDbInstanceSecurityGroupRuleTimeoutsOutput() DbInstanceSecurityGroupRuleTimeoutsOutput {
+	return i.ToDbInstanceSecurityGroupRuleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DbInstanceSecurityGroupRuleTimeoutsArgs) ToDbInstanceSecurityGroupRuleTimeoutsOutputWithContext(ctx context.Context) DbInstanceSecurityGroupRuleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceSecurityGroupRuleTimeoutsOutput)
+}
+
+func (i DbInstanceSecurityGroupRuleTimeoutsArgs) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutput() DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return i.ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DbInstanceSecurityGroupRuleTimeoutsArgs) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(ctx context.Context) DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceSecurityGroupRuleTimeoutsOutput).ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DbInstanceSecurityGroupRuleTimeoutsPtrInput is an input type that accepts DbInstanceSecurityGroupRuleTimeoutsArgs, DbInstanceSecurityGroupRuleTimeoutsPtr and DbInstanceSecurityGroupRuleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DbInstanceSecurityGroupRuleTimeoutsPtrInput` via:
+//
+//	        DbInstanceSecurityGroupRuleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbInstanceSecurityGroupRuleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDbInstanceSecurityGroupRuleTimeoutsPtrOutput() DbInstanceSecurityGroupRuleTimeoutsPtrOutput
+	ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(context.Context) DbInstanceSecurityGroupRuleTimeoutsPtrOutput
+}
+
+type dbInstanceSecurityGroupRuleTimeoutsPtrType DbInstanceSecurityGroupRuleTimeoutsArgs
+
+func DbInstanceSecurityGroupRuleTimeoutsPtr(v *DbInstanceSecurityGroupRuleTimeoutsArgs) DbInstanceSecurityGroupRuleTimeoutsPtrInput {
+	return (*dbInstanceSecurityGroupRuleTimeoutsPtrType)(v)
+}
+
+func (*dbInstanceSecurityGroupRuleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbInstanceSecurityGroupRuleTimeouts)(nil)).Elem()
+}
+
+func (i *dbInstanceSecurityGroupRuleTimeoutsPtrType) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutput() DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return i.ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dbInstanceSecurityGroupRuleTimeoutsPtrType) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(ctx context.Context) DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceSecurityGroupRuleTimeoutsPtrOutput)
+}
+
+type DbInstanceSecurityGroupRuleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DbInstanceSecurityGroupRuleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbInstanceSecurityGroupRuleTimeouts)(nil)).Elem()
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) ToDbInstanceSecurityGroupRuleTimeoutsOutput() DbInstanceSecurityGroupRuleTimeoutsOutput {
+	return o
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) ToDbInstanceSecurityGroupRuleTimeoutsOutputWithContext(ctx context.Context) DbInstanceSecurityGroupRuleTimeoutsOutput {
+	return o
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutput() DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return o.ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(ctx context.Context) DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbInstanceSecurityGroupRuleTimeouts) *DbInstanceSecurityGroupRuleTimeouts {
+		return &v
+	}).(DbInstanceSecurityGroupRuleTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbInstanceSecurityGroupRuleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbInstanceSecurityGroupRuleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DbInstanceSecurityGroupRuleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbInstanceSecurityGroupRuleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DbInstanceSecurityGroupRuleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DbInstanceSecurityGroupRuleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbInstanceSecurityGroupRuleTimeouts)(nil)).Elem()
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsPtrOutput) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutput() DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsPtrOutput) ToDbInstanceSecurityGroupRuleTimeoutsPtrOutputWithContext(ctx context.Context) DbInstanceSecurityGroupRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o DbInstanceSecurityGroupRuleTimeoutsPtrOutput) Elem() DbInstanceSecurityGroupRuleTimeoutsOutput {
+	return o.ApplyT(func(v *DbInstanceSecurityGroupRuleTimeouts) DbInstanceSecurityGroupRuleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DbInstanceSecurityGroupRuleTimeouts
+		return ret
+	}).(DbInstanceSecurityGroupRuleTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DbInstanceSecurityGroupRuleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbInstanceSecurityGroupRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DbInstanceSecurityGroupRuleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbInstanceSecurityGroupRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DbInstanceSecurityGroupRuleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbInstanceSecurityGroupRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
 }
 
 type DdrInstanceParameter struct {
@@ -755,7 +930,7 @@ type DdrInstancePgHbaConf struct {
 	Method string `pulumi:"method"`
 	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
 	Option *string `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId int `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -790,7 +965,7 @@ type DdrInstancePgHbaConfArgs struct {
 	Method pulumi.StringInput `pulumi:"method"`
 	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
 	Option pulumi.StringPtrInput `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId pulumi.IntInput `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -879,7 +1054,7 @@ func (o DdrInstancePgHbaConfOutput) Option() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DdrInstancePgHbaConf) *string { return v.Option }).(pulumi.StringPtrOutput)
 }
 
-// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 func (o DdrInstancePgHbaConfOutput) PriorityId() pulumi.IntOutput {
 	return o.ApplyT(func(v DdrInstancePgHbaConf) int { return v.PriorityId }).(pulumi.IntOutput)
 }
@@ -926,7 +1101,7 @@ type InstanceBabelfishConfig struct {
 	MasterUserPassword string `pulumi:"masterUserPassword"`
 	// The name of the administrator account. The name can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.
 	MasterUsername string `pulumi:"masterUsername"`
-	// The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+	// The migration mode of the instance. Valid values: `multi-db`, `single-db`.
 	MigrationMode string `pulumi:"migrationMode"`
 }
 
@@ -948,7 +1123,7 @@ type InstanceBabelfishConfigArgs struct {
 	MasterUserPassword pulumi.StringInput `pulumi:"masterUserPassword"`
 	// The name of the administrator account. The name can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.
 	MasterUsername pulumi.StringInput `pulumi:"masterUsername"`
-	// The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+	// The migration mode of the instance. Valid values: `multi-db`, `single-db`.
 	MigrationMode pulumi.StringInput `pulumi:"migrationMode"`
 }
 
@@ -1018,7 +1193,7 @@ func (o InstanceBabelfishConfigOutput) MasterUsername() pulumi.StringOutput {
 	return o.ApplyT(func(v InstanceBabelfishConfig) string { return v.MasterUsername }).(pulumi.StringOutput)
 }
 
-// The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+// The migration mode of the instance. Valid values: `multi-db`, `single-db`.
 func (o InstanceBabelfishConfigOutput) MigrationMode() pulumi.StringOutput {
 	return o.ApplyT(func(v InstanceBabelfishConfig) string { return v.MigrationMode }).(pulumi.StringOutput)
 }
@@ -1041,6 +1216,112 @@ func (o InstanceBabelfishConfigArrayOutput) Index(i pulumi.IntInput) InstanceBab
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceBabelfishConfig {
 		return vs[0].([]InstanceBabelfishConfig)[vs[1].(int)]
 	}).(InstanceBabelfishConfigOutput)
+}
+
+type InstanceDbInstanceIpArray struct {
+	// The name of the IP address whitelist group. When a `dbInstanceIpArrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+	Name *string `pulumi:"name"`
+	// A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `securityIps` attribute continues to accept comma-separated entries.
+	SecurityIps []string `pulumi:"securityIps"`
+}
+
+// InstanceDbInstanceIpArrayInput is an input type that accepts InstanceDbInstanceIpArray and InstanceDbInstanceIpArrayOutput values.
+// You can construct a concrete instance of `InstanceDbInstanceIpArrayInput` via:
+//
+//	InstanceDbInstanceIpArray{ InstanceDbInstanceIpArgs{...} }
+type InstanceDbInstanceIpArrayInput interface {
+	pulumi.Input
+
+	ToInstanceDbInstanceIpArrayOutput() InstanceDbInstanceIpArrayOutput
+	ToInstanceDbInstanceIpArrayOutputWithContext(context.Context) InstanceDbInstanceIpArrayOutput
+}
+
+type InstanceDbInstanceIpArrayArgs struct {
+	// The name of the IP address whitelist group. When a `dbInstanceIpArrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `securityIps` attribute continues to accept comma-separated entries.
+	SecurityIps pulumi.StringArrayInput `pulumi:"securityIps"`
+}
+
+func (InstanceDbInstanceIpArrayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceDbInstanceIpArray)(nil)).Elem()
+}
+
+func (i InstanceDbInstanceIpArrayArgs) ToInstanceDbInstanceIpArrayOutput() InstanceDbInstanceIpArrayOutput {
+	return i.ToInstanceDbInstanceIpArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceDbInstanceIpArrayArgs) ToInstanceDbInstanceIpArrayOutputWithContext(ctx context.Context) InstanceDbInstanceIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceDbInstanceIpArrayOutput)
+}
+
+// InstanceDbInstanceIpArrayArrayInput is an input type that accepts InstanceDbInstanceIpArrayArray and InstanceDbInstanceIpArrayArrayOutput values.
+// You can construct a concrete instance of `InstanceDbInstanceIpArrayArrayInput` via:
+//
+//	InstanceDbInstanceIpArrayArray{ InstanceDbInstanceIpArrayArgs{...} }
+type InstanceDbInstanceIpArrayArrayInput interface {
+	pulumi.Input
+
+	ToInstanceDbInstanceIpArrayArrayOutput() InstanceDbInstanceIpArrayArrayOutput
+	ToInstanceDbInstanceIpArrayArrayOutputWithContext(context.Context) InstanceDbInstanceIpArrayArrayOutput
+}
+
+type InstanceDbInstanceIpArrayArray []InstanceDbInstanceIpArrayInput
+
+func (InstanceDbInstanceIpArrayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceDbInstanceIpArray)(nil)).Elem()
+}
+
+func (i InstanceDbInstanceIpArrayArray) ToInstanceDbInstanceIpArrayArrayOutput() InstanceDbInstanceIpArrayArrayOutput {
+	return i.ToInstanceDbInstanceIpArrayArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceDbInstanceIpArrayArray) ToInstanceDbInstanceIpArrayArrayOutputWithContext(ctx context.Context) InstanceDbInstanceIpArrayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceDbInstanceIpArrayArrayOutput)
+}
+
+type InstanceDbInstanceIpArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceDbInstanceIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceDbInstanceIpArray)(nil)).Elem()
+}
+
+func (o InstanceDbInstanceIpArrayOutput) ToInstanceDbInstanceIpArrayOutput() InstanceDbInstanceIpArrayOutput {
+	return o
+}
+
+func (o InstanceDbInstanceIpArrayOutput) ToInstanceDbInstanceIpArrayOutputWithContext(ctx context.Context) InstanceDbInstanceIpArrayOutput {
+	return o
+}
+
+// The name of the IP address whitelist group. When a `dbInstanceIpArrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+func (o InstanceDbInstanceIpArrayOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceDbInstanceIpArray) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `securityIps` attribute continues to accept comma-separated entries.
+func (o InstanceDbInstanceIpArrayOutput) SecurityIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceDbInstanceIpArray) []string { return v.SecurityIps }).(pulumi.StringArrayOutput)
+}
+
+type InstanceDbInstanceIpArrayArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceDbInstanceIpArrayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceDbInstanceIpArray)(nil)).Elem()
+}
+
+func (o InstanceDbInstanceIpArrayArrayOutput) ToInstanceDbInstanceIpArrayArrayOutput() InstanceDbInstanceIpArrayArrayOutput {
+	return o
+}
+
+func (o InstanceDbInstanceIpArrayArrayOutput) ToInstanceDbInstanceIpArrayArrayOutputWithContext(ctx context.Context) InstanceDbInstanceIpArrayArrayOutput {
+	return o
+}
+
+func (o InstanceDbInstanceIpArrayArrayOutput) Index(i pulumi.IntInput) InstanceDbInstanceIpArrayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceDbInstanceIpArray {
+		return vs[0].([]InstanceDbInstanceIpArray)[vs[1].(int)]
+	}).(InstanceDbInstanceIpArrayOutput)
 }
 
 type InstanceParameter struct {
@@ -1154,13 +1435,13 @@ type InstancePgHbaConf struct {
 	Address string `pulumi:"address"`
 	// The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
 	Database string `pulumi:"database"`
-	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 	Mask *string `pulumi:"mask"`
 	// The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
 	Method string `pulumi:"method"`
-	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 	Option *string `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId int `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -1189,13 +1470,13 @@ type InstancePgHbaConfArgs struct {
 	Address pulumi.StringInput `pulumi:"address"`
 	// The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
 	Database pulumi.StringInput `pulumi:"database"`
-	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 	Mask pulumi.StringPtrInput `pulumi:"mask"`
 	// The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
 	Method pulumi.StringInput `pulumi:"method"`
-	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 	Option pulumi.StringPtrInput `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId pulumi.IntInput `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -1269,7 +1550,7 @@ func (o InstancePgHbaConfOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancePgHbaConf) string { return v.Database }).(pulumi.StringOutput)
 }
 
-// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 func (o InstancePgHbaConfOutput) Mask() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancePgHbaConf) *string { return v.Mask }).(pulumi.StringPtrOutput)
 }
@@ -1279,12 +1560,12 @@ func (o InstancePgHbaConfOutput) Method() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancePgHbaConf) string { return v.Method }).(pulumi.StringOutput)
 }
 
-// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 func (o InstancePgHbaConfOutput) Option() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancePgHbaConf) *string { return v.Option }).(pulumi.StringPtrOutput)
 }
 
-// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 func (o InstancePgHbaConfOutput) PriorityId() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancePgHbaConf) int { return v.PriorityId }).(pulumi.IntOutput)
 }
@@ -1490,6 +1771,200 @@ func (o InstanceServerlessConfigArrayOutput) Index(i pulumi.IntInput) InstanceSe
 	}).(InstanceServerlessConfigOutput)
 }
 
+type PostgresExtensionsTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// PostgresExtensionsTimeoutsInput is an input type that accepts PostgresExtensionsTimeoutsArgs and PostgresExtensionsTimeoutsOutput values.
+// You can construct a concrete instance of `PostgresExtensionsTimeoutsInput` via:
+//
+//	PostgresExtensionsTimeoutsArgs{...}
+type PostgresExtensionsTimeoutsInput interface {
+	pulumi.Input
+
+	ToPostgresExtensionsTimeoutsOutput() PostgresExtensionsTimeoutsOutput
+	ToPostgresExtensionsTimeoutsOutputWithContext(context.Context) PostgresExtensionsTimeoutsOutput
+}
+
+type PostgresExtensionsTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (PostgresExtensionsTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresExtensionsTimeouts)(nil)).Elem()
+}
+
+func (i PostgresExtensionsTimeoutsArgs) ToPostgresExtensionsTimeoutsOutput() PostgresExtensionsTimeoutsOutput {
+	return i.ToPostgresExtensionsTimeoutsOutputWithContext(context.Background())
+}
+
+func (i PostgresExtensionsTimeoutsArgs) ToPostgresExtensionsTimeoutsOutputWithContext(ctx context.Context) PostgresExtensionsTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresExtensionsTimeoutsOutput)
+}
+
+func (i PostgresExtensionsTimeoutsArgs) ToPostgresExtensionsTimeoutsPtrOutput() PostgresExtensionsTimeoutsPtrOutput {
+	return i.ToPostgresExtensionsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i PostgresExtensionsTimeoutsArgs) ToPostgresExtensionsTimeoutsPtrOutputWithContext(ctx context.Context) PostgresExtensionsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresExtensionsTimeoutsOutput).ToPostgresExtensionsTimeoutsPtrOutputWithContext(ctx)
+}
+
+// PostgresExtensionsTimeoutsPtrInput is an input type that accepts PostgresExtensionsTimeoutsArgs, PostgresExtensionsTimeoutsPtr and PostgresExtensionsTimeoutsPtrOutput values.
+// You can construct a concrete instance of `PostgresExtensionsTimeoutsPtrInput` via:
+//
+//	        PostgresExtensionsTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PostgresExtensionsTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToPostgresExtensionsTimeoutsPtrOutput() PostgresExtensionsTimeoutsPtrOutput
+	ToPostgresExtensionsTimeoutsPtrOutputWithContext(context.Context) PostgresExtensionsTimeoutsPtrOutput
+}
+
+type postgresExtensionsTimeoutsPtrType PostgresExtensionsTimeoutsArgs
+
+func PostgresExtensionsTimeoutsPtr(v *PostgresExtensionsTimeoutsArgs) PostgresExtensionsTimeoutsPtrInput {
+	return (*postgresExtensionsTimeoutsPtrType)(v)
+}
+
+func (*postgresExtensionsTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresExtensionsTimeouts)(nil)).Elem()
+}
+
+func (i *postgresExtensionsTimeoutsPtrType) ToPostgresExtensionsTimeoutsPtrOutput() PostgresExtensionsTimeoutsPtrOutput {
+	return i.ToPostgresExtensionsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *postgresExtensionsTimeoutsPtrType) ToPostgresExtensionsTimeoutsPtrOutputWithContext(ctx context.Context) PostgresExtensionsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresExtensionsTimeoutsPtrOutput)
+}
+
+type PostgresExtensionsTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (PostgresExtensionsTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresExtensionsTimeouts)(nil)).Elem()
+}
+
+func (o PostgresExtensionsTimeoutsOutput) ToPostgresExtensionsTimeoutsOutput() PostgresExtensionsTimeoutsOutput {
+	return o
+}
+
+func (o PostgresExtensionsTimeoutsOutput) ToPostgresExtensionsTimeoutsOutputWithContext(ctx context.Context) PostgresExtensionsTimeoutsOutput {
+	return o
+}
+
+func (o PostgresExtensionsTimeoutsOutput) ToPostgresExtensionsTimeoutsPtrOutput() PostgresExtensionsTimeoutsPtrOutput {
+	return o.ToPostgresExtensionsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresExtensionsTimeoutsOutput) ToPostgresExtensionsTimeoutsPtrOutputWithContext(ctx context.Context) PostgresExtensionsTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresExtensionsTimeouts) *PostgresExtensionsTimeouts {
+		return &v
+	}).(PostgresExtensionsTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PostgresExtensionsTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresExtensionsTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PostgresExtensionsTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresExtensionsTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o PostgresExtensionsTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresExtensionsTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PostgresExtensionsTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresExtensionsTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type PostgresExtensionsTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresExtensionsTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresExtensionsTimeouts)(nil)).Elem()
+}
+
+func (o PostgresExtensionsTimeoutsPtrOutput) ToPostgresExtensionsTimeoutsPtrOutput() PostgresExtensionsTimeoutsPtrOutput {
+	return o
+}
+
+func (o PostgresExtensionsTimeoutsPtrOutput) ToPostgresExtensionsTimeoutsPtrOutputWithContext(ctx context.Context) PostgresExtensionsTimeoutsPtrOutput {
+	return o
+}
+
+func (o PostgresExtensionsTimeoutsPtrOutput) Elem() PostgresExtensionsTimeoutsOutput {
+	return o.ApplyT(func(v *PostgresExtensionsTimeouts) PostgresExtensionsTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresExtensionsTimeouts
+		return ret
+	}).(PostgresExtensionsTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PostgresExtensionsTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresExtensionsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PostgresExtensionsTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresExtensionsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o PostgresExtensionsTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresExtensionsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PostgresExtensionsTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresExtensionsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type RdsCloneDbInstanceParameter struct {
 	// The parameters name.
 	Name string `pulumi:"name"`
@@ -1601,13 +2076,13 @@ type RdsCloneDbInstancePgHbaConf struct {
 	Address string `pulumi:"address"`
 	// The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
 	Database string `pulumi:"database"`
-	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 	Mask *string `pulumi:"mask"`
 	// The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
 	Method string `pulumi:"method"`
-	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 	Option *string `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId int `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -1636,13 +2111,13 @@ type RdsCloneDbInstancePgHbaConfArgs struct {
 	Address pulumi.StringInput `pulumi:"address"`
 	// The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
 	Database pulumi.StringInput `pulumi:"database"`
-	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 	Mask pulumi.StringPtrInput `pulumi:"mask"`
 	// The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
 	Method pulumi.StringInput `pulumi:"method"`
-	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 	Option pulumi.StringPtrInput `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId pulumi.IntInput `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -1716,7 +2191,7 @@ func (o RdsCloneDbInstancePgHbaConfOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v RdsCloneDbInstancePgHbaConf) string { return v.Database }).(pulumi.StringOutput)
 }
 
-// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 func (o RdsCloneDbInstancePgHbaConfOutput) Mask() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RdsCloneDbInstancePgHbaConf) *string { return v.Mask }).(pulumi.StringPtrOutput)
 }
@@ -1726,12 +2201,12 @@ func (o RdsCloneDbInstancePgHbaConfOutput) Method() pulumi.StringOutput {
 	return o.ApplyT(func(v RdsCloneDbInstancePgHbaConf) string { return v.Method }).(pulumi.StringOutput)
 }
 
-// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 func (o RdsCloneDbInstancePgHbaConfOutput) Option() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RdsCloneDbInstancePgHbaConf) *string { return v.Option }).(pulumi.StringPtrOutput)
 }
 
-// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 func (o RdsCloneDbInstancePgHbaConfOutput) PriorityId() pulumi.IntOutput {
 	return o.ApplyT(func(v RdsCloneDbInstancePgHbaConf) int { return v.PriorityId }).(pulumi.IntOutput)
 }
@@ -2257,13 +2732,13 @@ type RdsUpgradeDbInstancePgHbaConf struct {
 	Address string `pulumi:"address"`
 	// The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
 	Database string `pulumi:"database"`
-	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 	Mask *string `pulumi:"mask"`
 	// The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
 	Method string `pulumi:"method"`
-	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 	Option *string `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId int `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -2292,13 +2767,13 @@ type RdsUpgradeDbInstancePgHbaConfArgs struct {
 	Address pulumi.StringInput `pulumi:"address"`
 	// The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
 	Database pulumi.StringInput `pulumi:"database"`
-	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+	// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 	Mask pulumi.StringPtrInput `pulumi:"mask"`
 	// The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
 	Method pulumi.StringInput `pulumi:"method"`
-	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 	Option pulumi.StringPtrInput `pulumi:"option"`
-	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+	// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 	PriorityId pulumi.IntInput `pulumi:"priorityId"`
 	// The type of connection to the instance. Valid values:
 	// * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
@@ -2372,7 +2847,7 @@ func (o RdsUpgradeDbInstancePgHbaConfOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v RdsUpgradeDbInstancePgHbaConf) string { return v.Database }).(pulumi.StringOutput)
 }
 
-// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+// The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
 func (o RdsUpgradeDbInstancePgHbaConfOutput) Mask() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RdsUpgradeDbInstancePgHbaConf) *string { return v.Mask }).(pulumi.StringPtrOutput)
 }
@@ -2382,12 +2857,12 @@ func (o RdsUpgradeDbInstancePgHbaConfOutput) Method() pulumi.StringOutput {
 	return o.ApplyT(func(v RdsUpgradeDbInstancePgHbaConf) string { return v.Method }).(pulumi.StringOutput)
 }
 
-// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+// Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
 func (o RdsUpgradeDbInstancePgHbaConfOutput) Option() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RdsUpgradeDbInstancePgHbaConf) *string { return v.Option }).(pulumi.StringPtrOutput)
 }
 
-// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+// The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
 func (o RdsUpgradeDbInstancePgHbaConfOutput) PriorityId() pulumi.IntOutput {
 	return o.ApplyT(func(v RdsUpgradeDbInstancePgHbaConf) int { return v.PriorityId }).(pulumi.IntOutput)
 }
@@ -2431,6 +2906,8 @@ type ReadOnlyInstanceParameter struct {
 	// The parameter name.
 	Name string `pulumi:"name"`
 	// The parameter value.
+	//
+	// > **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
 	Value string `pulumi:"value"`
 }
 
@@ -2449,6 +2926,8 @@ type ReadOnlyInstanceParameterArgs struct {
 	// The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The parameter value.
+	//
+	// > **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2509,6 +2988,8 @@ func (o ReadOnlyInstanceParameterOutput) Name() pulumi.StringOutput {
 }
 
 // The parameter value.
+//
+// > **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
 func (o ReadOnlyInstanceParameterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v ReadOnlyInstanceParameter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -2534,19 +3015,19 @@ func (o ReadOnlyInstanceParameterArrayOutput) Index(i pulumi.IntInput) ReadOnlyI
 }
 
 type GetAccountsAccount struct {
-	// Database description.
+	// (String) Database description.
 	AccountDescription string `pulumi:"accountDescription"`
-	// Name of database account.
+	// (String) Name of database account.
 	AccountName string `pulumi:"accountName"`
-	// Privilege type of account.
+	// (String) Privilege type of account.
 	AccountType string `pulumi:"accountType"`
 	// A list of database permissions the account has.
 	DatabasePrivileges []GetAccountsAccountDatabasePrivilege `pulumi:"databasePrivileges"`
-	// The ID of the Account.
+	// (String) The ID of the Account.
 	Id string `pulumi:"id"`
-	// Whether the maximum number of databases managed by the account is exceeded.
+	// (String) Whether the maximum number of databases managed by the account is exceeded.
 	PrivExceeded string `pulumi:"privExceeded"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status string `pulumi:"status"`
 }
 
@@ -2562,19 +3043,19 @@ type GetAccountsAccountInput interface {
 }
 
 type GetAccountsAccountArgs struct {
-	// Database description.
+	// (String) Database description.
 	AccountDescription pulumi.StringInput `pulumi:"accountDescription"`
-	// Name of database account.
+	// (String) Name of database account.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// Privilege type of account.
+	// (String) Privilege type of account.
 	AccountType pulumi.StringInput `pulumi:"accountType"`
 	// A list of database permissions the account has.
 	DatabasePrivileges GetAccountsAccountDatabasePrivilegeArrayInput `pulumi:"databasePrivileges"`
-	// The ID of the Account.
+	// (String) The ID of the Account.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether the maximum number of databases managed by the account is exceeded.
+	// (String) Whether the maximum number of databases managed by the account is exceeded.
 	PrivExceeded pulumi.StringInput `pulumi:"privExceeded"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2629,17 +3110,17 @@ func (o GetAccountsAccountOutput) ToGetAccountsAccountOutputWithContext(ctx cont
 	return o
 }
 
-// Database description.
+// (String) Database description.
 func (o GetAccountsAccountOutput) AccountDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountDescription }).(pulumi.StringOutput)
 }
 
-// Name of database account.
+// (String) Name of database account.
 func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// Privilege type of account.
+// (String) Privilege type of account.
 func (o GetAccountsAccountOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountType }).(pulumi.StringOutput)
 }
@@ -2649,17 +3130,17 @@ func (o GetAccountsAccountOutput) DatabasePrivileges() GetAccountsAccountDatabas
 	return o.ApplyT(func(v GetAccountsAccount) []GetAccountsAccountDatabasePrivilege { return v.DatabasePrivileges }).(GetAccountsAccountDatabasePrivilegeArrayOutput)
 }
 
-// The ID of the Account.
+// (String) The ID of the Account.
 func (o GetAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether the maximum number of databases managed by the account is exceeded.
+// (String) Whether the maximum number of databases managed by the account is exceeded.
 func (o GetAccountsAccountOutput) PrivExceeded() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.PrivExceeded }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Available`, `Unavailable`.
 func (o GetAccountsAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2685,11 +3166,11 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetAccountsAccountDatabasePrivilege struct {
-	// The type of permission for the account.
+	// (String) The type of permission for the account.
 	AccountPrivilege string `pulumi:"accountPrivilege"`
-	// The specific permissions corresponding to the type of account permissions.
+	// (String) The specific permissions corresponding to the type of account permissions.
 	AccountPrivilegeDetail string `pulumi:"accountPrivilegeDetail"`
-	// Database name.
+	// (String) Database name.
 	DbName string `pulumi:"dbName"`
 }
 
@@ -2705,11 +3186,11 @@ type GetAccountsAccountDatabasePrivilegeInput interface {
 }
 
 type GetAccountsAccountDatabasePrivilegeArgs struct {
-	// The type of permission for the account.
+	// (String) The type of permission for the account.
 	AccountPrivilege pulumi.StringInput `pulumi:"accountPrivilege"`
-	// The specific permissions corresponding to the type of account permissions.
+	// (String) The specific permissions corresponding to the type of account permissions.
 	AccountPrivilegeDetail pulumi.StringInput `pulumi:"accountPrivilegeDetail"`
-	// Database name.
+	// (String) Database name.
 	DbName pulumi.StringInput `pulumi:"dbName"`
 }
 
@@ -2764,17 +3245,17 @@ func (o GetAccountsAccountDatabasePrivilegeOutput) ToGetAccountsAccountDatabaseP
 	return o
 }
 
-// The type of permission for the account.
+// (String) The type of permission for the account.
 func (o GetAccountsAccountDatabasePrivilegeOutput) AccountPrivilege() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccountDatabasePrivilege) string { return v.AccountPrivilege }).(pulumi.StringOutput)
 }
 
-// The specific permissions corresponding to the type of account permissions.
+// (String) The specific permissions corresponding to the type of account permissions.
 func (o GetAccountsAccountDatabasePrivilegeOutput) AccountPrivilegeDetail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccountDatabasePrivilege) string { return v.AccountPrivilegeDetail }).(pulumi.StringOutput)
 }
 
-// Database name.
+// (String) Database name.
 func (o GetAccountsAccountDatabasePrivilegeOutput) DbName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccountDatabasePrivilege) string { return v.DbName }).(pulumi.StringOutput)
 }
@@ -2800,11 +3281,11 @@ func (o GetAccountsAccountDatabasePrivilegeArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetCollationTimeZonesCollationTimeZone struct {
-	// The code of the instance type.
+	// The description.
 	Description *string `pulumi:"description"`
-	// The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+	// The offset of the UTC time.
 	StandardTimeOffset *string `pulumi:"standardTimeOffset"`
-	// The time zone that is available for use in ApsaraDB RDS.
+	// The time zone.
 	TimeZone *string `pulumi:"timeZone"`
 }
 
@@ -2820,11 +3301,11 @@ type GetCollationTimeZonesCollationTimeZoneInput interface {
 }
 
 type GetCollationTimeZonesCollationTimeZoneArgs struct {
-	// The code of the instance type.
+	// The description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+	// The offset of the UTC time.
 	StandardTimeOffset pulumi.StringPtrInput `pulumi:"standardTimeOffset"`
-	// The time zone that is available for use in ApsaraDB RDS.
+	// The time zone.
 	TimeZone pulumi.StringPtrInput `pulumi:"timeZone"`
 }
 
@@ -2879,17 +3360,17 @@ func (o GetCollationTimeZonesCollationTimeZoneOutput) ToGetCollationTimeZonesCol
 	return o
 }
 
-// The code of the instance type.
+// The description.
 func (o GetCollationTimeZonesCollationTimeZoneOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCollationTimeZonesCollationTimeZone) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+// The offset of the UTC time.
 func (o GetCollationTimeZonesCollationTimeZoneOutput) StandardTimeOffset() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCollationTimeZonesCollationTimeZone) *string { return v.StandardTimeOffset }).(pulumi.StringPtrOutput)
 }
 
-// The time zone that is available for use in ApsaraDB RDS.
+// The time zone.
 func (o GetCollationTimeZonesCollationTimeZoneOutput) TimeZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCollationTimeZonesCollationTimeZone) *string { return v.TimeZone }).(pulumi.StringPtrOutput)
 }
@@ -2915,60 +3396,62 @@ func (o GetCollationTimeZonesCollationTimeZoneArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetCrossRegionBackupsBackup struct {
-	// The time when the cross-region data backup file was generated.
+	// (String) The time when the cross-region data backup file was generated.
 	BackupEndTime string `pulumi:"backupEndTime"`
-	// The method that is used to generate the cross-region data backup file. Valid values:
+	// (String) The method that is used to generate the cross-region data backup file. Valid values:
 	// `L` - logical backup.
 	// `P` - physical backup.
 	BackupMethod string `pulumi:"backupMethod"`
-	// The level at which the cross-region data backup file is generated.
+	// (String) The level at which the cross-region data backup file is generated.
 	// `0` - instance-level backup.
 	// `1` - database-level backup.
 	BackupSetScale string `pulumi:"backupSetScale"`
-	// TThe status of the cross-region data backup. Valid values:
+	// (Int) TThe status of the cross-region data backup. Valid values:
 	// `0` - The cross-region data backup is successful.
 	// `1` - The cross-region data backup failed.
 	BackupSetStatus int `pulumi:"backupSetStatus"`
-	// The time when the cross-region data backup started.
+	// (String) The time when the cross-region data backup started.
 	BackupStartTime string `pulumi:"backupStartTime"`
-	// The type of the cross-region data backup. Valid values:F: full data backup
+	// (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
 	// `F` - full data backup.
 	// `I` - incremental data backup.
 	BackupType string `pulumi:"backupType"`
-	// The RDS edition of the instance. Valid values:
+	// (String) The RDS edition of the instance. Valid values:
 	// `Basic` - Basic Edition.
 	// `HighAvailability` - High-availability Edition.
 	// `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
 	Category string `pulumi:"category"`
-	// The point in time that is indicated by the data in the cross-region data backup file.
+	// (String) The point in time that is indicated by the data in the cross-region data backup file.
 	ConsistentTime string `pulumi:"consistentTime"`
-	// The external URL from which you can download the cross-region data backup file.
+	// (String) The external URL from which you can download the cross-region data backup file.
 	CrossBackupDownloadLink string `pulumi:"crossBackupDownloadLink"`
 	// The ID of the cross-region data backup file.
 	CrossBackupId string `pulumi:"crossBackupId"`
-	// The ID of the destination region where the cross-region data backup file of the instance is stored.
+	// The ID of the destination region where the cross-region data backup file is stored.
+	//
+	// > **NOTE:** Note You must specify the `crossBackupId` parameter. Alternatively, you must specify the `startTime` and `endTime` parameters.
 	CrossBackupRegion string `pulumi:"crossBackupRegion"`
-	// The name of the compressed package that contains the cross-region data backup file.
+	// (String) The name of the compressed package that contains the cross-region data backup file.
 	CrossBackupSetFile string `pulumi:"crossBackupSetFile"`
-	// The location where the cross-region data backup file is stored.
+	// (String) The location where the cross-region data backup file is stored.
 	CrossBackupSetLocation string `pulumi:"crossBackupSetLocation"`
-	// The size of the cross-region data backup file. Unit: bytes.
+	// (Int) The size of the cross-region data backup file. Unit: bytes.
 	CrossBackupSetSize int `pulumi:"crossBackupSetSize"`
-	// The storage type.
+	// (String) The storage type.
 	DbInstanceStorageType string `pulumi:"dbInstanceStorageType"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine string `pulumi:"engine"`
-	// The version of the database engine.
+	// (String) The version of the database engine.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The ID of the cross-region data backup file.
+	// (String) The ID of the cross-region data backup file.
 	Id string `pulumi:"id"`
-	// The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+	// (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
 	InstanceId int `pulumi:"instanceId"`
-	// The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	RecoveryBeginTime string `pulumi:"recoveryBeginTime"`
-	// The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	RecoveryEndTime string `pulumi:"recoveryEndTime"`
-	// An array that consists of the regions to which the cross-region data backup file can be restored.
+	// (List) An array that consists of the regions to which the cross-region data backup file can be restored.
 	RestoreRegions []string `pulumi:"restoreRegions"`
 }
 
@@ -2984,60 +3467,62 @@ type GetCrossRegionBackupsBackupInput interface {
 }
 
 type GetCrossRegionBackupsBackupArgs struct {
-	// The time when the cross-region data backup file was generated.
+	// (String) The time when the cross-region data backup file was generated.
 	BackupEndTime pulumi.StringInput `pulumi:"backupEndTime"`
-	// The method that is used to generate the cross-region data backup file. Valid values:
+	// (String) The method that is used to generate the cross-region data backup file. Valid values:
 	// `L` - logical backup.
 	// `P` - physical backup.
 	BackupMethod pulumi.StringInput `pulumi:"backupMethod"`
-	// The level at which the cross-region data backup file is generated.
+	// (String) The level at which the cross-region data backup file is generated.
 	// `0` - instance-level backup.
 	// `1` - database-level backup.
 	BackupSetScale pulumi.StringInput `pulumi:"backupSetScale"`
-	// TThe status of the cross-region data backup. Valid values:
+	// (Int) TThe status of the cross-region data backup. Valid values:
 	// `0` - The cross-region data backup is successful.
 	// `1` - The cross-region data backup failed.
 	BackupSetStatus pulumi.IntInput `pulumi:"backupSetStatus"`
-	// The time when the cross-region data backup started.
+	// (String) The time when the cross-region data backup started.
 	BackupStartTime pulumi.StringInput `pulumi:"backupStartTime"`
-	// The type of the cross-region data backup. Valid values:F: full data backup
+	// (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
 	// `F` - full data backup.
 	// `I` - incremental data backup.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The RDS edition of the instance. Valid values:
+	// (String) The RDS edition of the instance. Valid values:
 	// `Basic` - Basic Edition.
 	// `HighAvailability` - High-availability Edition.
 	// `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
 	Category pulumi.StringInput `pulumi:"category"`
-	// The point in time that is indicated by the data in the cross-region data backup file.
+	// (String) The point in time that is indicated by the data in the cross-region data backup file.
 	ConsistentTime pulumi.StringInput `pulumi:"consistentTime"`
-	// The external URL from which you can download the cross-region data backup file.
+	// (String) The external URL from which you can download the cross-region data backup file.
 	CrossBackupDownloadLink pulumi.StringInput `pulumi:"crossBackupDownloadLink"`
 	// The ID of the cross-region data backup file.
 	CrossBackupId pulumi.StringInput `pulumi:"crossBackupId"`
-	// The ID of the destination region where the cross-region data backup file of the instance is stored.
+	// The ID of the destination region where the cross-region data backup file is stored.
+	//
+	// > **NOTE:** Note You must specify the `crossBackupId` parameter. Alternatively, you must specify the `startTime` and `endTime` parameters.
 	CrossBackupRegion pulumi.StringInput `pulumi:"crossBackupRegion"`
-	// The name of the compressed package that contains the cross-region data backup file.
+	// (String) The name of the compressed package that contains the cross-region data backup file.
 	CrossBackupSetFile pulumi.StringInput `pulumi:"crossBackupSetFile"`
-	// The location where the cross-region data backup file is stored.
+	// (String) The location where the cross-region data backup file is stored.
 	CrossBackupSetLocation pulumi.StringInput `pulumi:"crossBackupSetLocation"`
-	// The size of the cross-region data backup file. Unit: bytes.
+	// (Int) The size of the cross-region data backup file. Unit: bytes.
 	CrossBackupSetSize pulumi.IntInput `pulumi:"crossBackupSetSize"`
-	// The storage type.
+	// (String) The storage type.
 	DbInstanceStorageType pulumi.StringInput `pulumi:"dbInstanceStorageType"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The version of the database engine.
+	// (String) The version of the database engine.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The ID of the cross-region data backup file.
+	// (String) The ID of the cross-region data backup file.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+	// (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
 	InstanceId pulumi.IntInput `pulumi:"instanceId"`
-	// The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	RecoveryBeginTime pulumi.StringInput `pulumi:"recoveryBeginTime"`
-	// The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	RecoveryEndTime pulumi.StringInput `pulumi:"recoveryEndTime"`
-	// An array that consists of the regions to which the cross-region data backup file can be restored.
+	// (List) An array that consists of the regions to which the cross-region data backup file can be restored.
 	RestoreRegions pulumi.StringArrayInput `pulumi:"restoreRegions"`
 }
 
@@ -3092,45 +3577,45 @@ func (o GetCrossRegionBackupsBackupOutput) ToGetCrossRegionBackupsBackupOutputWi
 	return o
 }
 
-// The time when the cross-region data backup file was generated.
+// (String) The time when the cross-region data backup file was generated.
 func (o GetCrossRegionBackupsBackupOutput) BackupEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.BackupEndTime }).(pulumi.StringOutput)
 }
 
-// The method that is used to generate the cross-region data backup file. Valid values:
+// (String) The method that is used to generate the cross-region data backup file. Valid values:
 // `L` - logical backup.
 // `P` - physical backup.
 func (o GetCrossRegionBackupsBackupOutput) BackupMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.BackupMethod }).(pulumi.StringOutput)
 }
 
-// The level at which the cross-region data backup file is generated.
+// (String) The level at which the cross-region data backup file is generated.
 // `0` - instance-level backup.
 // `1` - database-level backup.
 func (o GetCrossRegionBackupsBackupOutput) BackupSetScale() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.BackupSetScale }).(pulumi.StringOutput)
 }
 
-// TThe status of the cross-region data backup. Valid values:
+// (Int) TThe status of the cross-region data backup. Valid values:
 // `0` - The cross-region data backup is successful.
 // `1` - The cross-region data backup failed.
 func (o GetCrossRegionBackupsBackupOutput) BackupSetStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) int { return v.BackupSetStatus }).(pulumi.IntOutput)
 }
 
-// The time when the cross-region data backup started.
+// (String) The time when the cross-region data backup started.
 func (o GetCrossRegionBackupsBackupOutput) BackupStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.BackupStartTime }).(pulumi.StringOutput)
 }
 
-// The type of the cross-region data backup. Valid values:F: full data backup
+// (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
 // `F` - full data backup.
 // `I` - incremental data backup.
 func (o GetCrossRegionBackupsBackupOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The RDS edition of the instance. Valid values:
+// (String) The RDS edition of the instance. Valid values:
 // `Basic` - Basic Edition.
 // `HighAvailability` - High-availability Edition.
 // `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
@@ -3138,12 +3623,12 @@ func (o GetCrossRegionBackupsBackupOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The point in time that is indicated by the data in the cross-region data backup file.
+// (String) The point in time that is indicated by the data in the cross-region data backup file.
 func (o GetCrossRegionBackupsBackupOutput) ConsistentTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.ConsistentTime }).(pulumi.StringOutput)
 }
 
-// The external URL from which you can download the cross-region data backup file.
+// (String) The external URL from which you can download the cross-region data backup file.
 func (o GetCrossRegionBackupsBackupOutput) CrossBackupDownloadLink() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.CrossBackupDownloadLink }).(pulumi.StringOutput)
 }
@@ -3153,62 +3638,64 @@ func (o GetCrossRegionBackupsBackupOutput) CrossBackupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.CrossBackupId }).(pulumi.StringOutput)
 }
 
-// The ID of the destination region where the cross-region data backup file of the instance is stored.
+// The ID of the destination region where the cross-region data backup file is stored.
+//
+// > **NOTE:** Note You must specify the `crossBackupId` parameter. Alternatively, you must specify the `startTime` and `endTime` parameters.
 func (o GetCrossRegionBackupsBackupOutput) CrossBackupRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.CrossBackupRegion }).(pulumi.StringOutput)
 }
 
-// The name of the compressed package that contains the cross-region data backup file.
+// (String) The name of the compressed package that contains the cross-region data backup file.
 func (o GetCrossRegionBackupsBackupOutput) CrossBackupSetFile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.CrossBackupSetFile }).(pulumi.StringOutput)
 }
 
-// The location where the cross-region data backup file is stored.
+// (String) The location where the cross-region data backup file is stored.
 func (o GetCrossRegionBackupsBackupOutput) CrossBackupSetLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.CrossBackupSetLocation }).(pulumi.StringOutput)
 }
 
-// The size of the cross-region data backup file. Unit: bytes.
+// (Int) The size of the cross-region data backup file. Unit: bytes.
 func (o GetCrossRegionBackupsBackupOutput) CrossBackupSetSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) int { return v.CrossBackupSetSize }).(pulumi.IntOutput)
 }
 
-// The storage type.
+// (String) The storage type.
 func (o GetCrossRegionBackupsBackupOutput) DbInstanceStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.DbInstanceStorageType }).(pulumi.StringOutput)
 }
 
-// The engine of the database.
+// (String) The engine of the database.
 func (o GetCrossRegionBackupsBackupOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The version of the database engine.
+// (String) The version of the database engine.
 func (o GetCrossRegionBackupsBackupOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the cross-region data backup file.
+// (String) The ID of the cross-region data backup file.
 func (o GetCrossRegionBackupsBackupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+// (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
 func (o GetCrossRegionBackupsBackupOutput) InstanceId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) int { return v.InstanceId }).(pulumi.IntOutput)
 }
 
-// The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetCrossRegionBackupsBackupOutput) RecoveryBeginTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.RecoveryBeginTime }).(pulumi.StringOutput)
 }
 
-// The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetCrossRegionBackupsBackupOutput) RecoveryEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) string { return v.RecoveryEndTime }).(pulumi.StringOutput)
 }
 
-// An array that consists of the regions to which the cross-region data backup file can be restored.
+// (List) An array that consists of the regions to which the cross-region data backup file can be restored.
 func (o GetCrossRegionBackupsBackupOutput) RestoreRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCrossRegionBackupsBackup) []string { return v.RestoreRegions }).(pulumi.StringArrayOutput)
 }
@@ -3234,7 +3721,7 @@ func (o GetCrossRegionBackupsBackupArrayOutput) Index(i pulumi.IntInput) GetCros
 }
 
 type GetCrossRegionsRegion struct {
-	// ID of the region.
+	// (String) ID of the region.
 	Id string `pulumi:"id"`
 }
 
@@ -3250,7 +3737,7 @@ type GetCrossRegionsRegionInput interface {
 }
 
 type GetCrossRegionsRegionArgs struct {
-	// ID of the region.
+	// (String) ID of the region.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -3305,7 +3792,7 @@ func (o GetCrossRegionsRegionOutput) ToGetCrossRegionsRegionOutputWithContext(ct
 	return o
 }
 
-// ID of the region.
+// (String) ID of the region.
 func (o GetCrossRegionsRegionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCrossRegionsRegion) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3328,6 +3815,643 @@ func (o GetCrossRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetCrossRegio
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCrossRegionsRegion {
 		return vs[0].([]GetCrossRegionsRegion)[vs[1].(int)]
 	}).(GetCrossRegionsRegionOutput)
+}
+
+type GetDatabasesDatabase struct {
+	// (Read-Only, List) A list of accounts that have privileges on the database.
+	Accounts []GetDatabasesDatabaseAccount `pulumi:"accounts"`
+	// (Read-Only, String) The character set of the database.
+	CharacterSetName string `pulumi:"characterSetName"`
+	// (Read-Only, String) The description of the database.
+	DbDescription string `pulumi:"dbDescription"`
+	// The name of the database. The value is sent to the server as the `DBName` filter.
+	DbName string `pulumi:"dbName"`
+	// The status of the database to filter. Valid values: `Creating`, `Running` and `Deleting`. The value is sent to the server as the `DBStatus` filter and is also applied on the provider side.
+	DbStatus string `pulumi:"dbStatus"`
+	// (Read-Only, String) The database engine of the instance.
+	Engine string `pulumi:"engine"`
+	// The ID of the RDS instance.
+	InstanceId string `pulumi:"instanceId"`
+}
+
+// GetDatabasesDatabaseInput is an input type that accepts GetDatabasesDatabaseArgs and GetDatabasesDatabaseOutput values.
+// You can construct a concrete instance of `GetDatabasesDatabaseInput` via:
+//
+//	GetDatabasesDatabaseArgs{...}
+type GetDatabasesDatabaseInput interface {
+	pulumi.Input
+
+	ToGetDatabasesDatabaseOutput() GetDatabasesDatabaseOutput
+	ToGetDatabasesDatabaseOutputWithContext(context.Context) GetDatabasesDatabaseOutput
+}
+
+type GetDatabasesDatabaseArgs struct {
+	// (Read-Only, List) A list of accounts that have privileges on the database.
+	Accounts GetDatabasesDatabaseAccountArrayInput `pulumi:"accounts"`
+	// (Read-Only, String) The character set of the database.
+	CharacterSetName pulumi.StringInput `pulumi:"characterSetName"`
+	// (Read-Only, String) The description of the database.
+	DbDescription pulumi.StringInput `pulumi:"dbDescription"`
+	// The name of the database. The value is sent to the server as the `DBName` filter.
+	DbName pulumi.StringInput `pulumi:"dbName"`
+	// The status of the database to filter. Valid values: `Creating`, `Running` and `Deleting`. The value is sent to the server as the `DBStatus` filter and is also applied on the provider side.
+	DbStatus pulumi.StringInput `pulumi:"dbStatus"`
+	// (Read-Only, String) The database engine of the instance.
+	Engine pulumi.StringInput `pulumi:"engine"`
+	// The ID of the RDS instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+}
+
+func (GetDatabasesDatabaseArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesDatabase)(nil)).Elem()
+}
+
+func (i GetDatabasesDatabaseArgs) ToGetDatabasesDatabaseOutput() GetDatabasesDatabaseOutput {
+	return i.ToGetDatabasesDatabaseOutputWithContext(context.Background())
+}
+
+func (i GetDatabasesDatabaseArgs) ToGetDatabasesDatabaseOutputWithContext(ctx context.Context) GetDatabasesDatabaseOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesDatabaseOutput)
+}
+
+// GetDatabasesDatabaseArrayInput is an input type that accepts GetDatabasesDatabaseArray and GetDatabasesDatabaseArrayOutput values.
+// You can construct a concrete instance of `GetDatabasesDatabaseArrayInput` via:
+//
+//	GetDatabasesDatabaseArray{ GetDatabasesDatabaseArgs{...} }
+type GetDatabasesDatabaseArrayInput interface {
+	pulumi.Input
+
+	ToGetDatabasesDatabaseArrayOutput() GetDatabasesDatabaseArrayOutput
+	ToGetDatabasesDatabaseArrayOutputWithContext(context.Context) GetDatabasesDatabaseArrayOutput
+}
+
+type GetDatabasesDatabaseArray []GetDatabasesDatabaseInput
+
+func (GetDatabasesDatabaseArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDatabasesDatabase)(nil)).Elem()
+}
+
+func (i GetDatabasesDatabaseArray) ToGetDatabasesDatabaseArrayOutput() GetDatabasesDatabaseArrayOutput {
+	return i.ToGetDatabasesDatabaseArrayOutputWithContext(context.Background())
+}
+
+func (i GetDatabasesDatabaseArray) ToGetDatabasesDatabaseArrayOutputWithContext(ctx context.Context) GetDatabasesDatabaseArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesDatabaseArrayOutput)
+}
+
+type GetDatabasesDatabaseOutput struct{ *pulumi.OutputState }
+
+func (GetDatabasesDatabaseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesDatabase)(nil)).Elem()
+}
+
+func (o GetDatabasesDatabaseOutput) ToGetDatabasesDatabaseOutput() GetDatabasesDatabaseOutput {
+	return o
+}
+
+func (o GetDatabasesDatabaseOutput) ToGetDatabasesDatabaseOutputWithContext(ctx context.Context) GetDatabasesDatabaseOutput {
+	return o
+}
+
+// (Read-Only, List) A list of accounts that have privileges on the database.
+func (o GetDatabasesDatabaseOutput) Accounts() GetDatabasesDatabaseAccountArrayOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) []GetDatabasesDatabaseAccount { return v.Accounts }).(GetDatabasesDatabaseAccountArrayOutput)
+}
+
+// (Read-Only, String) The character set of the database.
+func (o GetDatabasesDatabaseOutput) CharacterSetName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.CharacterSetName }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String) The description of the database.
+func (o GetDatabasesDatabaseOutput) DbDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.DbDescription }).(pulumi.StringOutput)
+}
+
+// The name of the database. The value is sent to the server as the `DBName` filter.
+func (o GetDatabasesDatabaseOutput) DbName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.DbName }).(pulumi.StringOutput)
+}
+
+// The status of the database to filter. Valid values: `Creating`, `Running` and `Deleting`. The value is sent to the server as the `DBStatus` filter and is also applied on the provider side.
+func (o GetDatabasesDatabaseOutput) DbStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.DbStatus }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String) The database engine of the instance.
+func (o GetDatabasesDatabaseOutput) Engine() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.Engine }).(pulumi.StringOutput)
+}
+
+// The ID of the RDS instance.
+func (o GetDatabasesDatabaseOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabase) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+type GetDatabasesDatabaseArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDatabasesDatabaseArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDatabasesDatabase)(nil)).Elem()
+}
+
+func (o GetDatabasesDatabaseArrayOutput) ToGetDatabasesDatabaseArrayOutput() GetDatabasesDatabaseArrayOutput {
+	return o
+}
+
+func (o GetDatabasesDatabaseArrayOutput) ToGetDatabasesDatabaseArrayOutputWithContext(ctx context.Context) GetDatabasesDatabaseArrayOutput {
+	return o
+}
+
+func (o GetDatabasesDatabaseArrayOutput) Index(i pulumi.IntInput) GetDatabasesDatabaseOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDatabasesDatabase {
+		return vs[0].([]GetDatabasesDatabase)[vs[1].(int)]
+	}).(GetDatabasesDatabaseOutput)
+}
+
+type GetDatabasesDatabaseAccount struct {
+	// (Read-Only, String) The name of the account.
+	AccountName string `pulumi:"accountName"`
+	// (Read-Only, String) The privilege that the account has on the database. Valid values: `ReadWrite`, `ReadOnly`, `DMLOnly` and `DDLOnly`.
+	AccountPrivilege string `pulumi:"accountPrivilege"`
+	// (Read-Only, String) The detailed privilege that the account has on the database.
+	AccountPrivilegeDetail string `pulumi:"accountPrivilegeDetail"`
+}
+
+// GetDatabasesDatabaseAccountInput is an input type that accepts GetDatabasesDatabaseAccountArgs and GetDatabasesDatabaseAccountOutput values.
+// You can construct a concrete instance of `GetDatabasesDatabaseAccountInput` via:
+//
+//	GetDatabasesDatabaseAccountArgs{...}
+type GetDatabasesDatabaseAccountInput interface {
+	pulumi.Input
+
+	ToGetDatabasesDatabaseAccountOutput() GetDatabasesDatabaseAccountOutput
+	ToGetDatabasesDatabaseAccountOutputWithContext(context.Context) GetDatabasesDatabaseAccountOutput
+}
+
+type GetDatabasesDatabaseAccountArgs struct {
+	// (Read-Only, String) The name of the account.
+	AccountName pulumi.StringInput `pulumi:"accountName"`
+	// (Read-Only, String) The privilege that the account has on the database. Valid values: `ReadWrite`, `ReadOnly`, `DMLOnly` and `DDLOnly`.
+	AccountPrivilege pulumi.StringInput `pulumi:"accountPrivilege"`
+	// (Read-Only, String) The detailed privilege that the account has on the database.
+	AccountPrivilegeDetail pulumi.StringInput `pulumi:"accountPrivilegeDetail"`
+}
+
+func (GetDatabasesDatabaseAccountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesDatabaseAccount)(nil)).Elem()
+}
+
+func (i GetDatabasesDatabaseAccountArgs) ToGetDatabasesDatabaseAccountOutput() GetDatabasesDatabaseAccountOutput {
+	return i.ToGetDatabasesDatabaseAccountOutputWithContext(context.Background())
+}
+
+func (i GetDatabasesDatabaseAccountArgs) ToGetDatabasesDatabaseAccountOutputWithContext(ctx context.Context) GetDatabasesDatabaseAccountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesDatabaseAccountOutput)
+}
+
+// GetDatabasesDatabaseAccountArrayInput is an input type that accepts GetDatabasesDatabaseAccountArray and GetDatabasesDatabaseAccountArrayOutput values.
+// You can construct a concrete instance of `GetDatabasesDatabaseAccountArrayInput` via:
+//
+//	GetDatabasesDatabaseAccountArray{ GetDatabasesDatabaseAccountArgs{...} }
+type GetDatabasesDatabaseAccountArrayInput interface {
+	pulumi.Input
+
+	ToGetDatabasesDatabaseAccountArrayOutput() GetDatabasesDatabaseAccountArrayOutput
+	ToGetDatabasesDatabaseAccountArrayOutputWithContext(context.Context) GetDatabasesDatabaseAccountArrayOutput
+}
+
+type GetDatabasesDatabaseAccountArray []GetDatabasesDatabaseAccountInput
+
+func (GetDatabasesDatabaseAccountArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDatabasesDatabaseAccount)(nil)).Elem()
+}
+
+func (i GetDatabasesDatabaseAccountArray) ToGetDatabasesDatabaseAccountArrayOutput() GetDatabasesDatabaseAccountArrayOutput {
+	return i.ToGetDatabasesDatabaseAccountArrayOutputWithContext(context.Background())
+}
+
+func (i GetDatabasesDatabaseAccountArray) ToGetDatabasesDatabaseAccountArrayOutputWithContext(ctx context.Context) GetDatabasesDatabaseAccountArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesDatabaseAccountArrayOutput)
+}
+
+type GetDatabasesDatabaseAccountOutput struct{ *pulumi.OutputState }
+
+func (GetDatabasesDatabaseAccountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesDatabaseAccount)(nil)).Elem()
+}
+
+func (o GetDatabasesDatabaseAccountOutput) ToGetDatabasesDatabaseAccountOutput() GetDatabasesDatabaseAccountOutput {
+	return o
+}
+
+func (o GetDatabasesDatabaseAccountOutput) ToGetDatabasesDatabaseAccountOutputWithContext(ctx context.Context) GetDatabasesDatabaseAccountOutput {
+	return o
+}
+
+// (Read-Only, String) The name of the account.
+func (o GetDatabasesDatabaseAccountOutput) AccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabaseAccount) string { return v.AccountName }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String) The privilege that the account has on the database. Valid values: `ReadWrite`, `ReadOnly`, `DMLOnly` and `DDLOnly`.
+func (o GetDatabasesDatabaseAccountOutput) AccountPrivilege() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabaseAccount) string { return v.AccountPrivilege }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String) The detailed privilege that the account has on the database.
+func (o GetDatabasesDatabaseAccountOutput) AccountPrivilegeDetail() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDatabasesDatabaseAccount) string { return v.AccountPrivilegeDetail }).(pulumi.StringOutput)
+}
+
+type GetDatabasesDatabaseAccountArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDatabasesDatabaseAccountArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDatabasesDatabaseAccount)(nil)).Elem()
+}
+
+func (o GetDatabasesDatabaseAccountArrayOutput) ToGetDatabasesDatabaseAccountArrayOutput() GetDatabasesDatabaseAccountArrayOutput {
+	return o
+}
+
+func (o GetDatabasesDatabaseAccountArrayOutput) ToGetDatabasesDatabaseAccountArrayOutputWithContext(ctx context.Context) GetDatabasesDatabaseAccountArrayOutput {
+	return o
+}
+
+func (o GetDatabasesDatabaseAccountArrayOutput) Index(i pulumi.IntInput) GetDatabasesDatabaseAccountOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDatabasesDatabaseAccount {
+		return vs[0].([]GetDatabasesDatabaseAccount)[vs[1].(int)]
+	}).(GetDatabasesDatabaseAccountOutput)
+}
+
+type GetDbInstancePerformancePerformanceKey struct {
+	// The performance metrics that you want to query. Separate multiple metrics with commas (,). Whitespace around each metric is trimmed, empty entries are ignored and duplicate metrics are collapsed. You must provide at least one and at most 30 distinct metrics; otherwise the plan fails before any API call is sent. Valid values depend on the database engine of the instance, such as `MySQL_Sessions`, `MySQL_QPSTPS`, `MySQL_NetworkTraffic`, `MySQL_IOPS` and `MySQL_SpaceUsage` for MySQL instances. For more information, see [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+	//
+	// > **NOTE:** `MySQL_SpaceUsage` and `SQLServer_SpaceUsage` can be queried only for the last 1 day.
+	Key string `pulumi:"key"`
+	// (Read-Only, String, Available since v2.2.0) The unit of the metric.
+	Unit string `pulumi:"unit"`
+	// (Read-Only, String, Available since v2.2.0) The format of the metric value.
+	ValueFormat string `pulumi:"valueFormat"`
+	// (Read-Only, List, Available since v2.2.0) A list of monitoring data of the metric, empty when the metric has no samples in the specified time range. Each element contains the following attributes:
+	Values []GetDbInstancePerformancePerformanceKeyValue `pulumi:"values"`
+}
+
+// GetDbInstancePerformancePerformanceKeyInput is an input type that accepts GetDbInstancePerformancePerformanceKeyArgs and GetDbInstancePerformancePerformanceKeyOutput values.
+// You can construct a concrete instance of `GetDbInstancePerformancePerformanceKeyInput` via:
+//
+//	GetDbInstancePerformancePerformanceKeyArgs{...}
+type GetDbInstancePerformancePerformanceKeyInput interface {
+	pulumi.Input
+
+	ToGetDbInstancePerformancePerformanceKeyOutput() GetDbInstancePerformancePerformanceKeyOutput
+	ToGetDbInstancePerformancePerformanceKeyOutputWithContext(context.Context) GetDbInstancePerformancePerformanceKeyOutput
+}
+
+type GetDbInstancePerformancePerformanceKeyArgs struct {
+	// The performance metrics that you want to query. Separate multiple metrics with commas (,). Whitespace around each metric is trimmed, empty entries are ignored and duplicate metrics are collapsed. You must provide at least one and at most 30 distinct metrics; otherwise the plan fails before any API call is sent. Valid values depend on the database engine of the instance, such as `MySQL_Sessions`, `MySQL_QPSTPS`, `MySQL_NetworkTraffic`, `MySQL_IOPS` and `MySQL_SpaceUsage` for MySQL instances. For more information, see [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+	//
+	// > **NOTE:** `MySQL_SpaceUsage` and `SQLServer_SpaceUsage` can be queried only for the last 1 day.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (Read-Only, String, Available since v2.2.0) The unit of the metric.
+	Unit pulumi.StringInput `pulumi:"unit"`
+	// (Read-Only, String, Available since v2.2.0) The format of the metric value.
+	ValueFormat pulumi.StringInput `pulumi:"valueFormat"`
+	// (Read-Only, List, Available since v2.2.0) A list of monitoring data of the metric, empty when the metric has no samples in the specified time range. Each element contains the following attributes:
+	Values GetDbInstancePerformancePerformanceKeyValueArrayInput `pulumi:"values"`
+}
+
+func (GetDbInstancePerformancePerformanceKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbInstancePerformancePerformanceKey)(nil)).Elem()
+}
+
+func (i GetDbInstancePerformancePerformanceKeyArgs) ToGetDbInstancePerformancePerformanceKeyOutput() GetDbInstancePerformancePerformanceKeyOutput {
+	return i.ToGetDbInstancePerformancePerformanceKeyOutputWithContext(context.Background())
+}
+
+func (i GetDbInstancePerformancePerformanceKeyArgs) ToGetDbInstancePerformancePerformanceKeyOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbInstancePerformancePerformanceKeyOutput)
+}
+
+// GetDbInstancePerformancePerformanceKeyArrayInput is an input type that accepts GetDbInstancePerformancePerformanceKeyArray and GetDbInstancePerformancePerformanceKeyArrayOutput values.
+// You can construct a concrete instance of `GetDbInstancePerformancePerformanceKeyArrayInput` via:
+//
+//	GetDbInstancePerformancePerformanceKeyArray{ GetDbInstancePerformancePerformanceKeyArgs{...} }
+type GetDbInstancePerformancePerformanceKeyArrayInput interface {
+	pulumi.Input
+
+	ToGetDbInstancePerformancePerformanceKeyArrayOutput() GetDbInstancePerformancePerformanceKeyArrayOutput
+	ToGetDbInstancePerformancePerformanceKeyArrayOutputWithContext(context.Context) GetDbInstancePerformancePerformanceKeyArrayOutput
+}
+
+type GetDbInstancePerformancePerformanceKeyArray []GetDbInstancePerformancePerformanceKeyInput
+
+func (GetDbInstancePerformancePerformanceKeyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbInstancePerformancePerformanceKey)(nil)).Elem()
+}
+
+func (i GetDbInstancePerformancePerformanceKeyArray) ToGetDbInstancePerformancePerformanceKeyArrayOutput() GetDbInstancePerformancePerformanceKeyArrayOutput {
+	return i.ToGetDbInstancePerformancePerformanceKeyArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbInstancePerformancePerformanceKeyArray) ToGetDbInstancePerformancePerformanceKeyArrayOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbInstancePerformancePerformanceKeyArrayOutput)
+}
+
+type GetDbInstancePerformancePerformanceKeyOutput struct{ *pulumi.OutputState }
+
+func (GetDbInstancePerformancePerformanceKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbInstancePerformancePerformanceKey)(nil)).Elem()
+}
+
+func (o GetDbInstancePerformancePerformanceKeyOutput) ToGetDbInstancePerformancePerformanceKeyOutput() GetDbInstancePerformancePerformanceKeyOutput {
+	return o
+}
+
+func (o GetDbInstancePerformancePerformanceKeyOutput) ToGetDbInstancePerformancePerformanceKeyOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyOutput {
+	return o
+}
+
+// The performance metrics that you want to query. Separate multiple metrics with commas (,). Whitespace around each metric is trimmed, empty entries are ignored and duplicate metrics are collapsed. You must provide at least one and at most 30 distinct metrics; otherwise the plan fails before any API call is sent. Valid values depend on the database engine of the instance, such as `MySQL_Sessions`, `MySQL_QPSTPS`, `MySQL_NetworkTraffic`, `MySQL_IOPS` and `MySQL_SpaceUsage` for MySQL instances. For more information, see [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+//
+// > **NOTE:** `MySQL_SpaceUsage` and `SQLServer_SpaceUsage` can be queried only for the last 1 day.
+func (o GetDbInstancePerformancePerformanceKeyOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstancePerformancePerformanceKey) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String, Available since v2.2.0) The unit of the metric.
+func (o GetDbInstancePerformancePerformanceKeyOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstancePerformancePerformanceKey) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String, Available since v2.2.0) The format of the metric value.
+func (o GetDbInstancePerformancePerformanceKeyOutput) ValueFormat() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstancePerformancePerformanceKey) string { return v.ValueFormat }).(pulumi.StringOutput)
+}
+
+// (Read-Only, List, Available since v2.2.0) A list of monitoring data of the metric, empty when the metric has no samples in the specified time range. Each element contains the following attributes:
+func (o GetDbInstancePerformancePerformanceKeyOutput) Values() GetDbInstancePerformancePerformanceKeyValueArrayOutput {
+	return o.ApplyT(func(v GetDbInstancePerformancePerformanceKey) []GetDbInstancePerformancePerformanceKeyValue {
+		return v.Values
+	}).(GetDbInstancePerformancePerformanceKeyValueArrayOutput)
+}
+
+type GetDbInstancePerformancePerformanceKeyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbInstancePerformancePerformanceKeyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbInstancePerformancePerformanceKey)(nil)).Elem()
+}
+
+func (o GetDbInstancePerformancePerformanceKeyArrayOutput) ToGetDbInstancePerformancePerformanceKeyArrayOutput() GetDbInstancePerformancePerformanceKeyArrayOutput {
+	return o
+}
+
+func (o GetDbInstancePerformancePerformanceKeyArrayOutput) ToGetDbInstancePerformancePerformanceKeyArrayOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyArrayOutput {
+	return o
+}
+
+func (o GetDbInstancePerformancePerformanceKeyArrayOutput) Index(i pulumi.IntInput) GetDbInstancePerformancePerformanceKeyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbInstancePerformancePerformanceKey {
+		return vs[0].([]GetDbInstancePerformancePerformanceKey)[vs[1].(int)]
+	}).(GetDbInstancePerformancePerformanceKeyOutput)
+}
+
+type GetDbInstancePerformancePerformanceKeyValue struct {
+	// (Read-Only, String, Available since v2.2.0) The timestamp of the monitoring data. The time is in UTC.
+	Date string `pulumi:"date"`
+	// (Read-Only, String, Available since v2.2.0) The value of the metric at the specified time.
+	Value string `pulumi:"value"`
+}
+
+// GetDbInstancePerformancePerformanceKeyValueInput is an input type that accepts GetDbInstancePerformancePerformanceKeyValueArgs and GetDbInstancePerformancePerformanceKeyValueOutput values.
+// You can construct a concrete instance of `GetDbInstancePerformancePerformanceKeyValueInput` via:
+//
+//	GetDbInstancePerformancePerformanceKeyValueArgs{...}
+type GetDbInstancePerformancePerformanceKeyValueInput interface {
+	pulumi.Input
+
+	ToGetDbInstancePerformancePerformanceKeyValueOutput() GetDbInstancePerformancePerformanceKeyValueOutput
+	ToGetDbInstancePerformancePerformanceKeyValueOutputWithContext(context.Context) GetDbInstancePerformancePerformanceKeyValueOutput
+}
+
+type GetDbInstancePerformancePerformanceKeyValueArgs struct {
+	// (Read-Only, String, Available since v2.2.0) The timestamp of the monitoring data. The time is in UTC.
+	Date pulumi.StringInput `pulumi:"date"`
+	// (Read-Only, String, Available since v2.2.0) The value of the metric at the specified time.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetDbInstancePerformancePerformanceKeyValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbInstancePerformancePerformanceKeyValue)(nil)).Elem()
+}
+
+func (i GetDbInstancePerformancePerformanceKeyValueArgs) ToGetDbInstancePerformancePerformanceKeyValueOutput() GetDbInstancePerformancePerformanceKeyValueOutput {
+	return i.ToGetDbInstancePerformancePerformanceKeyValueOutputWithContext(context.Background())
+}
+
+func (i GetDbInstancePerformancePerformanceKeyValueArgs) ToGetDbInstancePerformancePerformanceKeyValueOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbInstancePerformancePerformanceKeyValueOutput)
+}
+
+// GetDbInstancePerformancePerformanceKeyValueArrayInput is an input type that accepts GetDbInstancePerformancePerformanceKeyValueArray and GetDbInstancePerformancePerformanceKeyValueArrayOutput values.
+// You can construct a concrete instance of `GetDbInstancePerformancePerformanceKeyValueArrayInput` via:
+//
+//	GetDbInstancePerformancePerformanceKeyValueArray{ GetDbInstancePerformancePerformanceKeyValueArgs{...} }
+type GetDbInstancePerformancePerformanceKeyValueArrayInput interface {
+	pulumi.Input
+
+	ToGetDbInstancePerformancePerformanceKeyValueArrayOutput() GetDbInstancePerformancePerformanceKeyValueArrayOutput
+	ToGetDbInstancePerformancePerformanceKeyValueArrayOutputWithContext(context.Context) GetDbInstancePerformancePerformanceKeyValueArrayOutput
+}
+
+type GetDbInstancePerformancePerformanceKeyValueArray []GetDbInstancePerformancePerformanceKeyValueInput
+
+func (GetDbInstancePerformancePerformanceKeyValueArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbInstancePerformancePerformanceKeyValue)(nil)).Elem()
+}
+
+func (i GetDbInstancePerformancePerformanceKeyValueArray) ToGetDbInstancePerformancePerformanceKeyValueArrayOutput() GetDbInstancePerformancePerformanceKeyValueArrayOutput {
+	return i.ToGetDbInstancePerformancePerformanceKeyValueArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbInstancePerformancePerformanceKeyValueArray) ToGetDbInstancePerformancePerformanceKeyValueArrayOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyValueArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbInstancePerformancePerformanceKeyValueArrayOutput)
+}
+
+type GetDbInstancePerformancePerformanceKeyValueOutput struct{ *pulumi.OutputState }
+
+func (GetDbInstancePerformancePerformanceKeyValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbInstancePerformancePerformanceKeyValue)(nil)).Elem()
+}
+
+func (o GetDbInstancePerformancePerformanceKeyValueOutput) ToGetDbInstancePerformancePerformanceKeyValueOutput() GetDbInstancePerformancePerformanceKeyValueOutput {
+	return o
+}
+
+func (o GetDbInstancePerformancePerformanceKeyValueOutput) ToGetDbInstancePerformancePerformanceKeyValueOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyValueOutput {
+	return o
+}
+
+// (Read-Only, String, Available since v2.2.0) The timestamp of the monitoring data. The time is in UTC.
+func (o GetDbInstancePerformancePerformanceKeyValueOutput) Date() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstancePerformancePerformanceKeyValue) string { return v.Date }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String, Available since v2.2.0) The value of the metric at the specified time.
+func (o GetDbInstancePerformancePerformanceKeyValueOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstancePerformancePerformanceKeyValue) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetDbInstancePerformancePerformanceKeyValueArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbInstancePerformancePerformanceKeyValueArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbInstancePerformancePerformanceKeyValue)(nil)).Elem()
+}
+
+func (o GetDbInstancePerformancePerformanceKeyValueArrayOutput) ToGetDbInstancePerformancePerformanceKeyValueArrayOutput() GetDbInstancePerformancePerformanceKeyValueArrayOutput {
+	return o
+}
+
+func (o GetDbInstancePerformancePerformanceKeyValueArrayOutput) ToGetDbInstancePerformancePerformanceKeyValueArrayOutputWithContext(ctx context.Context) GetDbInstancePerformancePerformanceKeyValueArrayOutput {
+	return o
+}
+
+func (o GetDbInstancePerformancePerformanceKeyValueArrayOutput) Index(i pulumi.IntInput) GetDbInstancePerformancePerformanceKeyValueOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbInstancePerformancePerformanceKeyValue {
+		return vs[0].([]GetDbInstancePerformancePerformanceKeyValue)[vs[1].(int)]
+	}).(GetDbInstancePerformancePerformanceKeyValueOutput)
+}
+
+type GetDbInstanceSecurityGroupRulesRule struct {
+	// (Read-Only, String) The description of the rule. The API materializes an unset description as the literal string `null`, which is reported as an empty string.
+	Description string `pulumi:"description"`
+	// A transport layer protocol (`TCP` or `UDP`) used to filter the rules on the provider side. The comparison is case-insensitive; any other value is rejected at plan time instead of silently matching no rule.
+	IpProtocol string `pulumi:"ipProtocol"`
+	// A port range in the format `startPort/endPort` used to filter the rules on the provider side. Each port must be between 1 and 65535 and written in canonical decimal form (a leading zero such as `02383` is rejected), and the start port must not exceed the end port. The filter compares the port values, so a rule whose echo carries leading zeros still matches the canonical filter form.
+	PortRange string `pulumi:"portRange"`
+	// (Read-Only, String) The ID of the security group rule, in the `sgr-xxx` format.
+	SecurityGroupRuleId string `pulumi:"securityGroupRuleId"`
+	// A source IP address range used to filter the rules on the provider side.
+	SourceCidrIp string `pulumi:"sourceCidrIp"`
+}
+
+// GetDbInstanceSecurityGroupRulesRuleInput is an input type that accepts GetDbInstanceSecurityGroupRulesRuleArgs and GetDbInstanceSecurityGroupRulesRuleOutput values.
+// You can construct a concrete instance of `GetDbInstanceSecurityGroupRulesRuleInput` via:
+//
+//	GetDbInstanceSecurityGroupRulesRuleArgs{...}
+type GetDbInstanceSecurityGroupRulesRuleInput interface {
+	pulumi.Input
+
+	ToGetDbInstanceSecurityGroupRulesRuleOutput() GetDbInstanceSecurityGroupRulesRuleOutput
+	ToGetDbInstanceSecurityGroupRulesRuleOutputWithContext(context.Context) GetDbInstanceSecurityGroupRulesRuleOutput
+}
+
+type GetDbInstanceSecurityGroupRulesRuleArgs struct {
+	// (Read-Only, String) The description of the rule. The API materializes an unset description as the literal string `null`, which is reported as an empty string.
+	Description pulumi.StringInput `pulumi:"description"`
+	// A transport layer protocol (`TCP` or `UDP`) used to filter the rules on the provider side. The comparison is case-insensitive; any other value is rejected at plan time instead of silently matching no rule.
+	IpProtocol pulumi.StringInput `pulumi:"ipProtocol"`
+	// A port range in the format `startPort/endPort` used to filter the rules on the provider side. Each port must be between 1 and 65535 and written in canonical decimal form (a leading zero such as `02383` is rejected), and the start port must not exceed the end port. The filter compares the port values, so a rule whose echo carries leading zeros still matches the canonical filter form.
+	PortRange pulumi.StringInput `pulumi:"portRange"`
+	// (Read-Only, String) The ID of the security group rule, in the `sgr-xxx` format.
+	SecurityGroupRuleId pulumi.StringInput `pulumi:"securityGroupRuleId"`
+	// A source IP address range used to filter the rules on the provider side.
+	SourceCidrIp pulumi.StringInput `pulumi:"sourceCidrIp"`
+}
+
+func (GetDbInstanceSecurityGroupRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbInstanceSecurityGroupRulesRule)(nil)).Elem()
+}
+
+func (i GetDbInstanceSecurityGroupRulesRuleArgs) ToGetDbInstanceSecurityGroupRulesRuleOutput() GetDbInstanceSecurityGroupRulesRuleOutput {
+	return i.ToGetDbInstanceSecurityGroupRulesRuleOutputWithContext(context.Background())
+}
+
+func (i GetDbInstanceSecurityGroupRulesRuleArgs) ToGetDbInstanceSecurityGroupRulesRuleOutputWithContext(ctx context.Context) GetDbInstanceSecurityGroupRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbInstanceSecurityGroupRulesRuleOutput)
+}
+
+// GetDbInstanceSecurityGroupRulesRuleArrayInput is an input type that accepts GetDbInstanceSecurityGroupRulesRuleArray and GetDbInstanceSecurityGroupRulesRuleArrayOutput values.
+// You can construct a concrete instance of `GetDbInstanceSecurityGroupRulesRuleArrayInput` via:
+//
+//	GetDbInstanceSecurityGroupRulesRuleArray{ GetDbInstanceSecurityGroupRulesRuleArgs{...} }
+type GetDbInstanceSecurityGroupRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetDbInstanceSecurityGroupRulesRuleArrayOutput() GetDbInstanceSecurityGroupRulesRuleArrayOutput
+	ToGetDbInstanceSecurityGroupRulesRuleArrayOutputWithContext(context.Context) GetDbInstanceSecurityGroupRulesRuleArrayOutput
+}
+
+type GetDbInstanceSecurityGroupRulesRuleArray []GetDbInstanceSecurityGroupRulesRuleInput
+
+func (GetDbInstanceSecurityGroupRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbInstanceSecurityGroupRulesRule)(nil)).Elem()
+}
+
+func (i GetDbInstanceSecurityGroupRulesRuleArray) ToGetDbInstanceSecurityGroupRulesRuleArrayOutput() GetDbInstanceSecurityGroupRulesRuleArrayOutput {
+	return i.ToGetDbInstanceSecurityGroupRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbInstanceSecurityGroupRulesRuleArray) ToGetDbInstanceSecurityGroupRulesRuleArrayOutputWithContext(ctx context.Context) GetDbInstanceSecurityGroupRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbInstanceSecurityGroupRulesRuleArrayOutput)
+}
+
+type GetDbInstanceSecurityGroupRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (GetDbInstanceSecurityGroupRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbInstanceSecurityGroupRulesRule)(nil)).Elem()
+}
+
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) ToGetDbInstanceSecurityGroupRulesRuleOutput() GetDbInstanceSecurityGroupRulesRuleOutput {
+	return o
+}
+
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) ToGetDbInstanceSecurityGroupRulesRuleOutputWithContext(ctx context.Context) GetDbInstanceSecurityGroupRulesRuleOutput {
+	return o
+}
+
+// (Read-Only, String) The description of the rule. The API materializes an unset description as the literal string `null`, which is reported as an empty string.
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstanceSecurityGroupRulesRule) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// A transport layer protocol (`TCP` or `UDP`) used to filter the rules on the provider side. The comparison is case-insensitive; any other value is rejected at plan time instead of silently matching no rule.
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) IpProtocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstanceSecurityGroupRulesRule) string { return v.IpProtocol }).(pulumi.StringOutput)
+}
+
+// A port range in the format `startPort/endPort` used to filter the rules on the provider side. Each port must be between 1 and 65535 and written in canonical decimal form (a leading zero such as `02383` is rejected), and the start port must not exceed the end port. The filter compares the port values, so a rule whose echo carries leading zeros still matches the canonical filter form.
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) PortRange() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstanceSecurityGroupRulesRule) string { return v.PortRange }).(pulumi.StringOutput)
+}
+
+// (Read-Only, String) The ID of the security group rule, in the `sgr-xxx` format.
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) SecurityGroupRuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstanceSecurityGroupRulesRule) string { return v.SecurityGroupRuleId }).(pulumi.StringOutput)
+}
+
+// A source IP address range used to filter the rules on the provider side.
+func (o GetDbInstanceSecurityGroupRulesRuleOutput) SourceCidrIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbInstanceSecurityGroupRulesRule) string { return v.SourceCidrIp }).(pulumi.StringOutput)
+}
+
+type GetDbInstanceSecurityGroupRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbInstanceSecurityGroupRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbInstanceSecurityGroupRulesRule)(nil)).Elem()
+}
+
+func (o GetDbInstanceSecurityGroupRulesRuleArrayOutput) ToGetDbInstanceSecurityGroupRulesRuleArrayOutput() GetDbInstanceSecurityGroupRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetDbInstanceSecurityGroupRulesRuleArrayOutput) ToGetDbInstanceSecurityGroupRulesRuleArrayOutputWithContext(ctx context.Context) GetDbInstanceSecurityGroupRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetDbInstanceSecurityGroupRulesRuleArrayOutput) Index(i pulumi.IntInput) GetDbInstanceSecurityGroupRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbInstanceSecurityGroupRulesRule {
+		return vs[0].([]GetDbInstanceSecurityGroupRulesRule)[vs[1].(int)]
+	}).(GetDbInstanceSecurityGroupRulesRuleOutput)
 }
 
 type GetInstanceClassInfosInfo struct {
@@ -3500,9 +4624,9 @@ func (o GetInstanceClassInfosInfoArrayOutput) Index(i pulumi.IntInput) GetInstan
 }
 
 type GetInstanceClassesInstanceClass struct {
-	// DB Instance available class.
+	// (String) DB Instance available class.
 	InstanceClass string `pulumi:"instanceClass"`
-	// Unit price of instance specifications.
+	// (String) Unit price of instance specifications.
 	Price string `pulumi:"price"`
 	// A list of DB Instance available storage range.
 	StorageRanges []GetInstanceClassesInstanceClassStorageRange `pulumi:"storageRanges"`
@@ -3522,9 +4646,9 @@ type GetInstanceClassesInstanceClassInput interface {
 }
 
 type GetInstanceClassesInstanceClassArgs struct {
-	// DB Instance available class.
+	// (String) DB Instance available class.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
-	// Unit price of instance specifications.
+	// (String) Unit price of instance specifications.
 	Price pulumi.StringInput `pulumi:"price"`
 	// A list of DB Instance available storage range.
 	StorageRanges GetInstanceClassesInstanceClassStorageRangeArrayInput `pulumi:"storageRanges"`
@@ -3583,12 +4707,12 @@ func (o GetInstanceClassesInstanceClassOutput) ToGetInstanceClassesInstanceClass
 	return o
 }
 
-// DB Instance available class.
+// (String) DB Instance available class.
 func (o GetInstanceClassesInstanceClassOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClass) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
-// Unit price of instance specifications.
+// (String) Unit price of instance specifications.
 func (o GetInstanceClassesInstanceClassOutput) Price() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClass) string { return v.Price }).(pulumi.StringOutput)
 }
@@ -3626,11 +4750,11 @@ func (o GetInstanceClassesInstanceClassArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetInstanceClassesInstanceClassStorageRange struct {
-	// DB Instance available storage max value.
+	// (String) DB Instance available storage max value.
 	Max string `pulumi:"max"`
-	// DB Instance available storage min value.
+	// (String) DB Instance available storage min value.
 	Min string `pulumi:"min"`
-	// DB Instance available storage increase step.
+	// (String) DB Instance available storage increase step.
 	Step string `pulumi:"step"`
 }
 
@@ -3646,11 +4770,11 @@ type GetInstanceClassesInstanceClassStorageRangeInput interface {
 }
 
 type GetInstanceClassesInstanceClassStorageRangeArgs struct {
-	// DB Instance available storage max value.
+	// (String) DB Instance available storage max value.
 	Max pulumi.StringInput `pulumi:"max"`
-	// DB Instance available storage min value.
+	// (String) DB Instance available storage min value.
 	Min pulumi.StringInput `pulumi:"min"`
-	// DB Instance available storage increase step.
+	// (String) DB Instance available storage increase step.
 	Step pulumi.StringInput `pulumi:"step"`
 }
 
@@ -3705,17 +4829,17 @@ func (o GetInstanceClassesInstanceClassStorageRangeOutput) ToGetInstanceClassesI
 	return o
 }
 
-// DB Instance available storage max value.
+// (String) DB Instance available storage max value.
 func (o GetInstanceClassesInstanceClassStorageRangeOutput) Max() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClassStorageRange) string { return v.Max }).(pulumi.StringOutput)
 }
 
-// DB Instance available storage min value.
+// (String) DB Instance available storage min value.
 func (o GetInstanceClassesInstanceClassStorageRangeOutput) Min() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClassStorageRange) string { return v.Min }).(pulumi.StringOutput)
 }
 
-// DB Instance available storage increase step.
+// (String) DB Instance available storage increase step.
 func (o GetInstanceClassesInstanceClassStorageRangeOutput) Step() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClassStorageRange) string { return v.Step }).(pulumi.StringOutput)
 }
@@ -3741,9 +4865,9 @@ func (o GetInstanceClassesInstanceClassStorageRangeArrayOutput) Index(i pulumi.I
 }
 
 type GetInstanceClassesInstanceClassZoneId struct {
-	// The Zone to launch the DB instance
+	// (String) The Zone to launch the DB instance
 	Id string `pulumi:"id"`
-	// A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+	// (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
 	SubZoneIds []string `pulumi:"subZoneIds"`
 }
 
@@ -3759,9 +4883,9 @@ type GetInstanceClassesInstanceClassZoneIdInput interface {
 }
 
 type GetInstanceClassesInstanceClassZoneIdArgs struct {
-	// The Zone to launch the DB instance
+	// (String) The Zone to launch the DB instance
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+	// (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
 	SubZoneIds pulumi.StringArrayInput `pulumi:"subZoneIds"`
 }
 
@@ -3816,12 +4940,12 @@ func (o GetInstanceClassesInstanceClassZoneIdOutput) ToGetInstanceClassesInstanc
 	return o
 }
 
-// The Zone to launch the DB instance
+// (String) The Zone to launch the DB instance
 func (o GetInstanceClassesInstanceClassZoneIdOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClassZoneId) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+// (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
 func (o GetInstanceClassesInstanceClassZoneIdOutput) SubZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceClassesInstanceClassZoneId) []string { return v.SubZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -3847,9 +4971,9 @@ func (o GetInstanceClassesInstanceClassZoneIdArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetInstanceEnginesInstanceEngine struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
 	Category string `pulumi:"category"`
-	// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine string `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion string `pulumi:"engineVersion"`
@@ -3869,9 +4993,9 @@ type GetInstanceEnginesInstanceEngineInput interface {
 }
 
 type GetInstanceEnginesInstanceEngineArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine pulumi.StringInput `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
@@ -3930,12 +5054,12 @@ func (o GetInstanceEnginesInstanceEngineOutput) ToGetInstanceEnginesInstanceEngi
 	return o
 }
 
-// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
 func (o GetInstanceEnginesInstanceEngineOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceEnginesInstanceEngine) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 func (o GetInstanceEnginesInstanceEngineOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceEnginesInstanceEngine) string { return v.Engine }).(pulumi.StringOutput)
 }
@@ -3971,9 +5095,9 @@ func (o GetInstanceEnginesInstanceEngineArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstanceEnginesInstanceEngineZoneId struct {
-	// The Zone to launch the DB instance
+	// (String) The Zone to launch the DB instance
 	Id string `pulumi:"id"`
-	// A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+	// (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
 	SubZoneIds []string `pulumi:"subZoneIds"`
 }
 
@@ -3989,9 +5113,9 @@ type GetInstanceEnginesInstanceEngineZoneIdInput interface {
 }
 
 type GetInstanceEnginesInstanceEngineZoneIdArgs struct {
-	// The Zone to launch the DB instance
+	// (String) The Zone to launch the DB instance
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+	// (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
 	SubZoneIds pulumi.StringArrayInput `pulumi:"subZoneIds"`
 }
 
@@ -4046,12 +5170,12 @@ func (o GetInstanceEnginesInstanceEngineZoneIdOutput) ToGetInstanceEnginesInstan
 	return o
 }
 
-// The Zone to launch the DB instance
+// (String) The Zone to launch the DB instance
 func (o GetInstanceEnginesInstanceEngineZoneIdOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceEnginesInstanceEngineZoneId) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+// (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `subZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
 func (o GetInstanceEnginesInstanceEngineZoneIdOutput) SubZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceEnginesInstanceEngineZoneId) []string { return v.SubZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -4077,108 +5201,108 @@ func (o GetInstanceEnginesInstanceEngineZoneIdArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetInstancesInstance struct {
-	// (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - cert
 	// - perfer
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl string `pulumi:"acl"`
-	// Availability zone.
+	// (String) Availability zone.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - aliyun: a cloud certificate
 	// - custom: a custom certificate
 	CaType string `pulumi:"caType"`
-	// Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+	// (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
 	ChargeType string `pulumi:"chargeType"`
-	// (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ClientCaCert string `pulumi:"clientCaCert"`
-	// (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+	// (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
 	ClientCaCertExpireTime string `pulumi:"clientCaCertExpireTime"`
-	// (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ClientCertRevocationList string `pulumi:"clientCertRevocationList"`
-	// `Standard` for standard access mode and `Safe` for high security access mode.
+	// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
 	ConnectionMode string `pulumi:"connectionMode"`
-	// (Available in 1.70.3+) RDS database connection string.
+	// (String, Available in 1.70.3+) RDS database connection string.
 	ConnectionString string `pulumi:"connectionString"`
-	// Creation time of the instance.
+	// (String) Creation time of the instance.
 	CreateTime string `pulumi:"createTime"`
-	// (Available in 1.124.3+) The creator of the encryption key.
+	// (String, Available in 1.124.3+) The creator of the encryption key.
 	Creator string `pulumi:"creator"`
-	// (Available in 1.70.3+) The storage type of the instance.
+	// (String, Available in 1.70.3+) The storage type of the instance.
 	DbInstanceStorageType string `pulumi:"dbInstanceStorageType"`
-	// (Available in 1.197.0+) The type of instance.
+	// (String, Available in 1.197.0+) The type of instance.
 	DbInstanceType string `pulumi:"dbInstanceType"`
-	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
 	DbType string `pulumi:"dbType"`
-	// (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	DeleteDate string `pulumi:"deleteDate"`
-	// (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+	// (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
 	// * **true**: The release protection feature is enabled.
 	// * **false**: The release protection feature is disabled.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// (Available in 1.124.3+) The description of the encryption key.
+	// (String, Available in 1.124.3+) The description of the encryption key.
 	Description string `pulumi:"description"`
-	// (Available in 1.124.3+) The ID of the encryption key.
+	// (String, Available in 1.124.3+) The ID of the encryption key.
 	EncryptionKey string `pulumi:"encryptionKey"`
-	// (Available in 1.124.3+) The status of the encryption key. Valid values:
+	// (String, Available in 1.124.3+) The status of the encryption key. Valid values:
 	// - Enabled
 	// - Disabled
 	EncryptionKeyStatus string `pulumi:"encryptionKeyStatus"`
 	// Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
 	Engine string `pulumi:"engine"`
-	// Database version.
+	// (String) Database version.
 	EngineVersion string `pulumi:"engineVersion"`
-	// Expiration time. Pay-As-You-Go instances never expire.
+	// (String) Expiration time. Pay-As-You-Go instances never expire.
 	ExpireTime string `pulumi:"expireTime"`
-	// If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+	// (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
 	GuardInstanceId string `pulumi:"guardInstanceId"`
-	// (Available since v1.209.1) The high availability mode of the instance.
+	// (String, Available since v1.209.1) The high availability mode of the instance.
 	HaMode string `pulumi:"haMode"`
 	// (Available since v1.209.1) An array that consists of the information of the primary and secondary instances.
 	HostInstanceInfos []GetInstancesInstanceHostInstanceInfo `pulumi:"hostInstanceInfos"`
-	// The ID of the RDS instance.
+	// (String) The ID of the RDS instance.
 	Id string `pulumi:"id"`
-	// (Available in 1.70.3+) User-defined DB instance storage space.
+	// (Int, Available in 1.70.3+) User-defined DB instance storage space.
 	InstanceStorage int `pulumi:"instanceStorage"`
-	// Sizing of the RDS instance.
+	// (String) Sizing of the RDS instance.
 	InstanceType string `pulumi:"instanceType"`
-	// (Available in 1.124.3+) The purpose of the encryption key.
+	// (String, Available in 1.124.3+) The purpose of the encryption key.
 	KeyUsage string `pulumi:"keyUsage"`
-	// (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - success
 	// - setting
 	// - failed
 	LastModifyStatus string `pulumi:"lastModifyStatus"`
-	// ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+	// (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
 	MasterInstanceId string `pulumi:"masterInstanceId"`
-	// (Available in 1.101.0+) The master zone of the instance.
+	// (String, Available in 1.101.0+) The master zone of the instance.
 	MasterZone string `pulumi:"masterZone"`
-	// (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	MaterialExpireTime string `pulumi:"materialExpireTime"`
-	// (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ModifyStatusReason string `pulumi:"modifyStatusReason"`
-	// The name of the RDS instance.
+	// (String) The name of the RDS instance.
 	Name string `pulumi:"name"`
-	// `Internet` for public network or `Intranet` for private network.
+	// (String) `Internet` for public network or `Intranet` for private network.
 	NetType string `pulumi:"netType"`
-	// (Available in 1.124.3+) The source of the encryption key.
+	// (String, Available in 1.124.3+) The source of the encryption key.
 	Origin string `pulumi:"origin"`
 	// (Available in 1.135.0+) Parameter list.
 	Parameters []GetInstancesInstanceParameter `pulumi:"parameters"`
-	// (Available in 1.70.3+) RDS database connection port.
+	// (String, Available in 1.70.3+) RDS database connection port.
 	Port string `pulumi:"port"`
-	// A list of IDs of read-only instances attached to the primary instance.
+	// (List) A list of IDs of read-only instances attached to the primary instance.
 	ReadonlyInstanceIds []string `pulumi:"readonlyInstanceIds"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId string `pulumi:"regionId"`
-	// (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - cert
 	// - perfer
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	ReplicationAcl string `pulumi:"replicationAcl"`
-	// (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+	// (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
 	// - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
 	// - No
 	// - Yes
@@ -4186,37 +5310,37 @@ type GetInstancesInstance struct {
 	// - 0: no
 	// - 1: yes
 	RequireUpdate string `pulumi:"requireUpdate"`
-	// (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	RequireUpdateItem string `pulumi:"requireUpdateItem"`
-	// (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	RequireUpdateReason string `pulumi:"requireUpdateReason"`
-	// (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ServerCaUrl string `pulumi:"serverCaUrl"`
-	// (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ServerCert string `pulumi:"serverCert"`
-	// (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ServerKey string `pulumi:"serverKey"`
-	// (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+	// (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
 	SslCreateTime string `pulumi:"sslCreateTime"`
-	// (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+	// (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
 	// - on: enabled
 	// - off: disabled
 	SslEnabled string `pulumi:"sslEnabled"`
-	// (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	SslExpireTime string `pulumi:"sslExpireTime"`
 	// Status of the instance.
 	Status string `pulumi:"status"`
-	// (Available since v1.209.1) The data replication mode of the instance.
+	// (String, Available since v1.209.1) The data replication mode of the instance.
 	SyncMode string `pulumi:"syncMode"`
-	// If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+	// (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
 	TempInstanceId string `pulumi:"tempInstanceId"`
 	// Used to retrieve instances belong to specified VPC.
 	VpcId string `pulumi:"vpcId"`
 	// Used to retrieve instances belong to specified `vswitch` resources.
 	VswitchId string `pulumi:"vswitchId"`
-	// (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+	// (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
 	ZoneIdSlaveA string `pulumi:"zoneIdSlaveA"`
-	// (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+	// (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
 	ZoneIdSlaveB string `pulumi:"zoneIdSlaveB"`
 }
 
@@ -4232,108 +5356,108 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - cert
 	// - perfer
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl pulumi.StringInput `pulumi:"acl"`
-	// Availability zone.
+	// (String) Availability zone.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - aliyun: a cloud certificate
 	// - custom: a custom certificate
 	CaType pulumi.StringInput `pulumi:"caType"`
-	// Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+	// (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ClientCaCert pulumi.StringInput `pulumi:"clientCaCert"`
-	// (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+	// (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
 	ClientCaCertExpireTime pulumi.StringInput `pulumi:"clientCaCertExpireTime"`
-	// (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ClientCertRevocationList pulumi.StringInput `pulumi:"clientCertRevocationList"`
-	// `Standard` for standard access mode and `Safe` for high security access mode.
+	// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
 	ConnectionMode pulumi.StringInput `pulumi:"connectionMode"`
-	// (Available in 1.70.3+) RDS database connection string.
+	// (String, Available in 1.70.3+) RDS database connection string.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// Creation time of the instance.
+	// (String) Creation time of the instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// (Available in 1.124.3+) The creator of the encryption key.
+	// (String, Available in 1.124.3+) The creator of the encryption key.
 	Creator pulumi.StringInput `pulumi:"creator"`
-	// (Available in 1.70.3+) The storage type of the instance.
+	// (String, Available in 1.70.3+) The storage type of the instance.
 	DbInstanceStorageType pulumi.StringInput `pulumi:"dbInstanceStorageType"`
-	// (Available in 1.197.0+) The type of instance.
+	// (String, Available in 1.197.0+) The type of instance.
 	DbInstanceType pulumi.StringInput `pulumi:"dbInstanceType"`
-	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
 	DbType pulumi.StringInput `pulumi:"dbType"`
-	// (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	DeleteDate pulumi.StringInput `pulumi:"deleteDate"`
-	// (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+	// (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
 	// * **true**: The release protection feature is enabled.
 	// * **false**: The release protection feature is disabled.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// (Available in 1.124.3+) The description of the encryption key.
+	// (String, Available in 1.124.3+) The description of the encryption key.
 	Description pulumi.StringInput `pulumi:"description"`
-	// (Available in 1.124.3+) The ID of the encryption key.
+	// (String, Available in 1.124.3+) The ID of the encryption key.
 	EncryptionKey pulumi.StringInput `pulumi:"encryptionKey"`
-	// (Available in 1.124.3+) The status of the encryption key. Valid values:
+	// (String, Available in 1.124.3+) The status of the encryption key. Valid values:
 	// - Enabled
 	// - Disabled
 	EncryptionKeyStatus pulumi.StringInput `pulumi:"encryptionKeyStatus"`
 	// Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// Database version.
+	// (String) Database version.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// Expiration time. Pay-As-You-Go instances never expire.
+	// (String) Expiration time. Pay-As-You-Go instances never expire.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+	// (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
 	GuardInstanceId pulumi.StringInput `pulumi:"guardInstanceId"`
-	// (Available since v1.209.1) The high availability mode of the instance.
+	// (String, Available since v1.209.1) The high availability mode of the instance.
 	HaMode pulumi.StringInput `pulumi:"haMode"`
 	// (Available since v1.209.1) An array that consists of the information of the primary and secondary instances.
 	HostInstanceInfos GetInstancesInstanceHostInstanceInfoArrayInput `pulumi:"hostInstanceInfos"`
-	// The ID of the RDS instance.
+	// (String) The ID of the RDS instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available in 1.70.3+) User-defined DB instance storage space.
+	// (Int, Available in 1.70.3+) User-defined DB instance storage space.
 	InstanceStorage pulumi.IntInput `pulumi:"instanceStorage"`
-	// Sizing of the RDS instance.
+	// (String) Sizing of the RDS instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// (Available in 1.124.3+) The purpose of the encryption key.
+	// (String, Available in 1.124.3+) The purpose of the encryption key.
 	KeyUsage pulumi.StringInput `pulumi:"keyUsage"`
-	// (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - success
 	// - setting
 	// - failed
 	LastModifyStatus pulumi.StringInput `pulumi:"lastModifyStatus"`
-	// ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+	// (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
 	MasterInstanceId pulumi.StringInput `pulumi:"masterInstanceId"`
-	// (Available in 1.101.0+) The master zone of the instance.
+	// (String, Available in 1.101.0+) The master zone of the instance.
 	MasterZone pulumi.StringInput `pulumi:"masterZone"`
-	// (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	MaterialExpireTime pulumi.StringInput `pulumi:"materialExpireTime"`
-	// (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ModifyStatusReason pulumi.StringInput `pulumi:"modifyStatusReason"`
-	// The name of the RDS instance.
+	// (String) The name of the RDS instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// `Internet` for public network or `Intranet` for private network.
+	// (String) `Internet` for public network or `Intranet` for private network.
 	NetType pulumi.StringInput `pulumi:"netType"`
-	// (Available in 1.124.3+) The source of the encryption key.
+	// (String, Available in 1.124.3+) The source of the encryption key.
 	Origin pulumi.StringInput `pulumi:"origin"`
 	// (Available in 1.135.0+) Parameter list.
 	Parameters GetInstancesInstanceParameterArrayInput `pulumi:"parameters"`
-	// (Available in 1.70.3+) RDS database connection port.
+	// (String, Available in 1.70.3+) RDS database connection port.
 	Port pulumi.StringInput `pulumi:"port"`
-	// A list of IDs of read-only instances attached to the primary instance.
+	// (List) A list of IDs of read-only instances attached to the primary instance.
 	ReadonlyInstanceIds pulumi.StringArrayInput `pulumi:"readonlyInstanceIds"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+	// (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 	// - cert
 	// - perfer
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	ReplicationAcl pulumi.StringInput `pulumi:"replicationAcl"`
-	// (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+	// (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
 	// - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
 	// - No
 	// - Yes
@@ -4341,37 +5465,37 @@ type GetInstancesInstanceArgs struct {
 	// - 0: no
 	// - 1: yes
 	RequireUpdate pulumi.StringInput `pulumi:"requireUpdate"`
-	// (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	RequireUpdateItem pulumi.StringInput `pulumi:"requireUpdateItem"`
-	// (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	RequireUpdateReason pulumi.StringInput `pulumi:"requireUpdateReason"`
-	// (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ServerCaUrl pulumi.StringInput `pulumi:"serverCaUrl"`
-	// (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ServerCert pulumi.StringInput `pulumi:"serverCert"`
-	// (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+	// (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 	ServerKey pulumi.StringInput `pulumi:"serverKey"`
-	// (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+	// (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
 	SslCreateTime pulumi.StringInput `pulumi:"sslCreateTime"`
-	// (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+	// (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
 	// - on: enabled
 	// - off: disabled
 	SslEnabled pulumi.StringInput `pulumi:"sslEnabled"`
-	// (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	SslExpireTime pulumi.StringInput `pulumi:"sslExpireTime"`
 	// Status of the instance.
 	Status pulumi.StringInput `pulumi:"status"`
-	// (Available since v1.209.1) The data replication mode of the instance.
+	// (String, Available since v1.209.1) The data replication mode of the instance.
 	SyncMode pulumi.StringInput `pulumi:"syncMode"`
-	// If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+	// (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
 	TempInstanceId pulumi.StringInput `pulumi:"tempInstanceId"`
 	// Used to retrieve instances belong to specified VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 	// Used to retrieve instances belong to specified `vswitch` resources.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+	// (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
 	ZoneIdSlaveA pulumi.StringInput `pulumi:"zoneIdSlaveA"`
-	// (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+	// (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
 	ZoneIdSlaveB pulumi.StringInput `pulumi:"zoneIdSlaveB"`
 }
 
@@ -4426,7 +5550,7 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+// (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 // - cert
 // - perfer
 // - verify-ca
@@ -4435,96 +5559,96 @@ func (o GetInstancesInstanceOutput) Acl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Acl }).(pulumi.StringOutput)
 }
 
-// Availability zone.
+// (String) Availability zone.
 func (o GetInstancesInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+// (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 // - aliyun: a cloud certificate
 // - custom: a custom certificate
 func (o GetInstancesInstanceOutput) CaType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CaType }).(pulumi.StringOutput)
 }
 
-// Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+// (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
 func (o GetInstancesInstanceOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) ClientCaCert() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClientCaCert }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+// (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
 func (o GetInstancesInstanceOutput) ClientCaCertExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClientCaCertExpireTime }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) ClientCertRevocationList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClientCertRevocationList }).(pulumi.StringOutput)
 }
 
-// `Standard` for standard access mode and `Safe` for high security access mode.
+// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
 func (o GetInstancesInstanceOutput) ConnectionMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ConnectionMode }).(pulumi.StringOutput)
 }
 
-// (Available in 1.70.3+) RDS database connection string.
+// (String, Available in 1.70.3+) RDS database connection string.
 func (o GetInstancesInstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// Creation time of the instance.
+// (String) Creation time of the instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The creator of the encryption key.
+// (String, Available in 1.124.3+) The creator of the encryption key.
 func (o GetInstancesInstanceOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Creator }).(pulumi.StringOutput)
 }
 
-// (Available in 1.70.3+) The storage type of the instance.
+// (String, Available in 1.70.3+) The storage type of the instance.
 func (o GetInstancesInstanceOutput) DbInstanceStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceStorageType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.197.0+) The type of instance.
+// (String, Available in 1.197.0+) The type of instance.
 func (o GetInstancesInstanceOutput) DbInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceType }).(pulumi.StringOutput)
 }
 
-// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
 func (o GetInstancesInstanceOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceOutput) DeleteDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DeleteDate }).(pulumi.StringOutput)
 }
 
-// (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+// (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
 // * **true**: The release protection feature is enabled.
 // * **false**: The release protection feature is disabled.
 func (o GetInstancesInstanceOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// (Available in 1.124.3+) The description of the encryption key.
+// (String, Available in 1.124.3+) The description of the encryption key.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The ID of the encryption key.
+// (String, Available in 1.124.3+) The ID of the encryption key.
 func (o GetInstancesInstanceOutput) EncryptionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EncryptionKey }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The status of the encryption key. Valid values:
+// (String, Available in 1.124.3+) The status of the encryption key. Valid values:
 // - Enabled
 // - Disabled
 func (o GetInstancesInstanceOutput) EncryptionKeyStatus() pulumi.StringOutput {
@@ -4536,22 +5660,22 @@ func (o GetInstancesInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// Database version.
+// (String) Database version.
 func (o GetInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// Expiration time. Pay-As-You-Go instances never expire.
+// (String) Expiration time. Pay-As-You-Go instances never expire.
 func (o GetInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+// (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
 func (o GetInstancesInstanceOutput) GuardInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.GuardInstanceId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.209.1) The high availability mode of the instance.
+// (String, Available since v1.209.1) The high availability mode of the instance.
 func (o GetInstancesInstanceOutput) HaMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.HaMode }).(pulumi.StringOutput)
 }
@@ -4561,27 +5685,27 @@ func (o GetInstancesInstanceOutput) HostInstanceInfos() GetInstancesInstanceHost
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceHostInstanceInfo { return v.HostInstanceInfos }).(GetInstancesInstanceHostInstanceInfoArrayOutput)
 }
 
-// The ID of the RDS instance.
+// (String) The ID of the RDS instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available in 1.70.3+) User-defined DB instance storage space.
+// (Int, Available in 1.70.3+) User-defined DB instance storage space.
 func (o GetInstancesInstanceOutput) InstanceStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InstanceStorage }).(pulumi.IntOutput)
 }
 
-// Sizing of the RDS instance.
+// (String) Sizing of the RDS instance.
 func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The purpose of the encryption key.
+// (String, Available in 1.124.3+) The purpose of the encryption key.
 func (o GetInstancesInstanceOutput) KeyUsage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.KeyUsage }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+// (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 // - success
 // - setting
 // - failed
@@ -4589,37 +5713,37 @@ func (o GetInstancesInstanceOutput) LastModifyStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.LastModifyStatus }).(pulumi.StringOutput)
 }
 
-// ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+// (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
 func (o GetInstancesInstanceOutput) MasterInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MasterInstanceId }).(pulumi.StringOutput)
 }
 
-// (Available in 1.101.0+) The master zone of the instance.
+// (String, Available in 1.101.0+) The master zone of the instance.
 func (o GetInstancesInstanceOutput) MasterZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MasterZone }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceOutput) MaterialExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MaterialExpireTime }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) ModifyStatusReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ModifyStatusReason }).(pulumi.StringOutput)
 }
 
-// The name of the RDS instance.
+// (String) The name of the RDS instance.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// `Internet` for public network or `Intranet` for private network.
+// (String) `Internet` for public network or `Intranet` for private network.
 func (o GetInstancesInstanceOutput) NetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.3+) The source of the encryption key.
+// (String, Available in 1.124.3+) The source of the encryption key.
 func (o GetInstancesInstanceOutput) Origin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Origin }).(pulumi.StringOutput)
 }
@@ -4629,22 +5753,22 @@ func (o GetInstancesInstanceOutput) Parameters() GetInstancesInstanceParameterAr
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceParameter { return v.Parameters }).(GetInstancesInstanceParameterArrayOutput)
 }
 
-// (Available in 1.70.3+) RDS database connection port.
+// (String, Available in 1.70.3+) RDS database connection port.
 func (o GetInstancesInstanceOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// A list of IDs of read-only instances attached to the primary instance.
+// (List) A list of IDs of read-only instances attached to the primary instance.
 func (o GetInstancesInstanceOutput) ReadonlyInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.ReadonlyInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+// (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
 // - cert
 // - perfer
 // - verify-ca
@@ -4653,7 +5777,7 @@ func (o GetInstancesInstanceOutput) ReplicationAcl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ReplicationAcl }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+// (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
 // - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
 // - No
 // - Yes
@@ -4664,44 +5788,44 @@ func (o GetInstancesInstanceOutput) RequireUpdate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RequireUpdate }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) RequireUpdateItem() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RequireUpdateItem }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) RequireUpdateReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RequireUpdateReason }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) ServerCaUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ServerCaUrl }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) ServerCert() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ServerCert }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+// (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
 func (o GetInstancesInstanceOutput) ServerKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ServerKey }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+// (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
 func (o GetInstancesInstanceOutput) SslCreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SslCreateTime }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+// (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
 // - on: enabled
 // - off: disabled
 func (o GetInstancesInstanceOutput) SslEnabled() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SslEnabled }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceOutput) SslExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SslExpireTime }).(pulumi.StringOutput)
 }
@@ -4711,12 +5835,12 @@ func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.209.1) The data replication mode of the instance.
+// (String, Available since v1.209.1) The data replication mode of the instance.
 func (o GetInstancesInstanceOutput) SyncMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SyncMode }).(pulumi.StringOutput)
 }
 
-// If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+// (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
 func (o GetInstancesInstanceOutput) TempInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.TempInstanceId }).(pulumi.StringOutput)
 }
@@ -4731,12 +5855,12 @@ func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+// (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
 func (o GetInstancesInstanceOutput) ZoneIdSlaveA() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneIdSlaveA }).(pulumi.StringOutput)
 }
 
-// (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+// (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
 func (o GetInstancesInstanceOutput) ZoneIdSlaveB() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneIdSlaveB }).(pulumi.StringOutput)
 }
@@ -4762,19 +5886,19 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInstancesInstanceHostInstanceInfo struct {
-	// The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	DataSyncTime string `pulumi:"dataSyncTime"`
-	// The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	LogSyncTime string `pulumi:"logSyncTime"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	NodeId string `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType string `pulumi:"nodeType"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId string `pulumi:"regionId"`
-	// The synchronization status.
+	// (String) The synchronization status.
 	SyncStatus string `pulumi:"syncStatus"`
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -4790,19 +5914,19 @@ type GetInstancesInstanceHostInstanceInfoInput interface {
 }
 
 type GetInstancesInstanceHostInstanceInfoArgs struct {
-	// The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	DataSyncTime pulumi.StringInput `pulumi:"dataSyncTime"`
-	// The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	LogSyncTime pulumi.StringInput `pulumi:"logSyncTime"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringInput `pulumi:"nodeType"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The synchronization status.
+	// (String) The synchronization status.
 	SyncStatus pulumi.StringInput `pulumi:"syncStatus"`
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -4857,37 +5981,37 @@ func (o GetInstancesInstanceHostInstanceInfoOutput) ToGetInstancesInstanceHostIn
 	return o
 }
 
-// The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceHostInstanceInfoOutput) DataSyncTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.DataSyncTime }).(pulumi.StringOutput)
 }
 
-// The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceHostInstanceInfoOutput) LogSyncTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.LogSyncTime }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceHostInstanceInfoOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o GetInstancesInstanceHostInstanceInfoOutput) NodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.NodeType }).(pulumi.StringOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o GetInstancesInstanceHostInstanceInfoOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The synchronization status.
+// (String) The synchronization status.
 func (o GetInstancesInstanceHostInstanceInfoOutput) SyncStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.SyncStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the zone.
+// (String) The ID of the zone.
 func (o GetInstancesInstanceHostInstanceInfoOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceHostInstanceInfo) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -4913,17 +6037,17 @@ func (o GetInstancesInstanceHostInstanceInfoArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetInstancesInstanceParameter struct {
-	// The value range of the parameter.
+	// (String) The value range of the parameter.
 	CheckingCode string `pulumi:"checkingCode"`
-	// Indicates whether the parameter can be modified. Valid values: true | false
+	// (String) Indicates whether the parameter can be modified. Valid values: `true` | false
 	ForceModify string `pulumi:"forceModify"`
-	// Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+	// (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
 	ForceRestart string `pulumi:"forceRestart"`
-	// The description of the parameter.
+	// (String) The description of the parameter.
 	ParameterDescription string `pulumi:"parameterDescription"`
-	// The name of the parameter.
+	// (String) The name of the parameter.
 	ParameterName string `pulumi:"parameterName"`
-	// The default value of the parameter.
+	// (String) The default value of the parameter.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -4939,17 +6063,17 @@ type GetInstancesInstanceParameterInput interface {
 }
 
 type GetInstancesInstanceParameterArgs struct {
-	// The value range of the parameter.
+	// (String) The value range of the parameter.
 	CheckingCode pulumi.StringInput `pulumi:"checkingCode"`
-	// Indicates whether the parameter can be modified. Valid values: true | false
+	// (String) Indicates whether the parameter can be modified. Valid values: `true` | false
 	ForceModify pulumi.StringInput `pulumi:"forceModify"`
-	// Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+	// (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
 	ForceRestart pulumi.StringInput `pulumi:"forceRestart"`
-	// The description of the parameter.
+	// (String) The description of the parameter.
 	ParameterDescription pulumi.StringInput `pulumi:"parameterDescription"`
-	// The name of the parameter.
+	// (String) The name of the parameter.
 	ParameterName pulumi.StringInput `pulumi:"parameterName"`
-	// The default value of the parameter.
+	// (String) The default value of the parameter.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -5004,32 +6128,32 @@ func (o GetInstancesInstanceParameterOutput) ToGetInstancesInstanceParameterOutp
 	return o
 }
 
-// The value range of the parameter.
+// (String) The value range of the parameter.
 func (o GetInstancesInstanceParameterOutput) CheckingCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceParameter) string { return v.CheckingCode }).(pulumi.StringOutput)
 }
 
-// Indicates whether the parameter can be modified. Valid values: true | false
+// (String) Indicates whether the parameter can be modified. Valid values: `true` | false
 func (o GetInstancesInstanceParameterOutput) ForceModify() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceParameter) string { return v.ForceModify }).(pulumi.StringOutput)
 }
 
-// Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+// (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
 func (o GetInstancesInstanceParameterOutput) ForceRestart() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceParameter) string { return v.ForceRestart }).(pulumi.StringOutput)
 }
 
-// The description of the parameter.
+// (String) The description of the parameter.
 func (o GetInstancesInstanceParameterOutput) ParameterDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceParameter) string { return v.ParameterDescription }).(pulumi.StringOutput)
 }
 
-// The name of the parameter.
+// (String) The name of the parameter.
 func (o GetInstancesInstanceParameterOutput) ParameterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceParameter) string { return v.ParameterName }).(pulumi.StringOutput)
 }
 
-// The default value of the parameter.
+// (String) The default value of the parameter.
 func (o GetInstancesInstanceParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -5055,15 +6179,15 @@ func (o GetInstancesInstanceParameterArrayOutput) Index(i pulumi.IntInput) GetIn
 }
 
 type GetModifyParameterLogsLog struct {
-	// The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
+	// (String) The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
 	ModifyTime string `pulumi:"modifyTime"`
-	// The new value of the parameter.
+	// (String) The new value of the parameter.
 	NewParameterValue string `pulumi:"newParameterValue"`
-	// The original value of the parameter.
+	// (String) The original value of the parameter.
 	OldParameterValue string `pulumi:"oldParameterValue"`
-	// The name of the parameter.
+	// (String) The name of the parameter.
 	ParameterName string `pulumi:"parameterName"`
-	// The status of the new value specified for the parameter. Valid values:
+	// (String) The status of the new value specified for the parameter. Valid values:
 	// * **Applied**: The new value has taken effect.
 	// * **Syncing**: The new value is being applied and has not taken effect.
 	Status string `pulumi:"status"`
@@ -5081,15 +6205,15 @@ type GetModifyParameterLogsLogInput interface {
 }
 
 type GetModifyParameterLogsLogArgs struct {
-	// The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
+	// (String) The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// The new value of the parameter.
+	// (String) The new value of the parameter.
 	NewParameterValue pulumi.StringInput `pulumi:"newParameterValue"`
-	// The original value of the parameter.
+	// (String) The original value of the parameter.
 	OldParameterValue pulumi.StringInput `pulumi:"oldParameterValue"`
-	// The name of the parameter.
+	// (String) The name of the parameter.
 	ParameterName pulumi.StringInput `pulumi:"parameterName"`
-	// The status of the new value specified for the parameter. Valid values:
+	// (String) The status of the new value specified for the parameter. Valid values:
 	// * **Applied**: The new value has taken effect.
 	// * **Syncing**: The new value is being applied and has not taken effect.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -5146,27 +6270,27 @@ func (o GetModifyParameterLogsLogOutput) ToGetModifyParameterLogsLogOutputWithCo
 	return o
 }
 
-// The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
+// (String) The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
 func (o GetModifyParameterLogsLogOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModifyParameterLogsLog) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// The new value of the parameter.
+// (String) The new value of the parameter.
 func (o GetModifyParameterLogsLogOutput) NewParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModifyParameterLogsLog) string { return v.NewParameterValue }).(pulumi.StringOutput)
 }
 
-// The original value of the parameter.
+// (String) The original value of the parameter.
 func (o GetModifyParameterLogsLogOutput) OldParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModifyParameterLogsLog) string { return v.OldParameterValue }).(pulumi.StringOutput)
 }
 
-// The name of the parameter.
+// (String) The name of the parameter.
 func (o GetModifyParameterLogsLogOutput) ParameterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModifyParameterLogsLog) string { return v.ParameterName }).(pulumi.StringOutput)
 }
 
-// The status of the new value specified for the parameter. Valid values:
+// (String) The status of the new value specified for the parameter. Valid values:
 // * **Applied**: The new value has taken effect.
 // * **Syncing**: The new value is being applied and has not taken effect.
 func (o GetModifyParameterLogsLogOutput) Status() pulumi.StringOutput {
@@ -5193,66 +6317,392 @@ func (o GetModifyParameterLogsLogArrayOutput) Index(i pulumi.IntInput) GetModify
 	}).(GetModifyParameterLogsLogOutput)
 }
 
+type GetPostgresExtensionsInstalledExtension struct {
+	// (String) The extension category.
+	Category string `pulumi:"category"`
+	// (String) The extension description.
+	Comment string `pulumi:"comment"`
+	// (String) The default extension version.
+	DefaultVersion string `pulumi:"defaultVersion"`
+	// (String) The currently installed extension version. It is null when the API does not return a value.
+	InstalledVersion string `pulumi:"installedVersion"`
+	// (String) The extension name.
+	Name string `pulumi:"name"`
+	// (String) The extension owner. It is null when the API does not return a value.
+	Owner string `pulumi:"owner"`
+	// (String) The extension display priority returned by RDS.
+	Priority string `pulumi:"priority"`
+	// (String) The extension dependencies returned by RDS.
+	Requires string `pulumi:"requires"`
+	// (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+	Uid string `pulumi:"uid"`
+}
+
+// GetPostgresExtensionsInstalledExtensionInput is an input type that accepts GetPostgresExtensionsInstalledExtensionArgs and GetPostgresExtensionsInstalledExtensionOutput values.
+// You can construct a concrete instance of `GetPostgresExtensionsInstalledExtensionInput` via:
+//
+//	GetPostgresExtensionsInstalledExtensionArgs{...}
+type GetPostgresExtensionsInstalledExtensionInput interface {
+	pulumi.Input
+
+	ToGetPostgresExtensionsInstalledExtensionOutput() GetPostgresExtensionsInstalledExtensionOutput
+	ToGetPostgresExtensionsInstalledExtensionOutputWithContext(context.Context) GetPostgresExtensionsInstalledExtensionOutput
+}
+
+type GetPostgresExtensionsInstalledExtensionArgs struct {
+	// (String) The extension category.
+	Category pulumi.StringInput `pulumi:"category"`
+	// (String) The extension description.
+	Comment pulumi.StringInput `pulumi:"comment"`
+	// (String) The default extension version.
+	DefaultVersion pulumi.StringInput `pulumi:"defaultVersion"`
+	// (String) The currently installed extension version. It is null when the API does not return a value.
+	InstalledVersion pulumi.StringInput `pulumi:"installedVersion"`
+	// (String) The extension name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The extension owner. It is null when the API does not return a value.
+	Owner pulumi.StringInput `pulumi:"owner"`
+	// (String) The extension display priority returned by RDS.
+	Priority pulumi.StringInput `pulumi:"priority"`
+	// (String) The extension dependencies returned by RDS.
+	Requires pulumi.StringInput `pulumi:"requires"`
+	// (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (GetPostgresExtensionsInstalledExtensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresExtensionsInstalledExtension)(nil)).Elem()
+}
+
+func (i GetPostgresExtensionsInstalledExtensionArgs) ToGetPostgresExtensionsInstalledExtensionOutput() GetPostgresExtensionsInstalledExtensionOutput {
+	return i.ToGetPostgresExtensionsInstalledExtensionOutputWithContext(context.Background())
+}
+
+func (i GetPostgresExtensionsInstalledExtensionArgs) ToGetPostgresExtensionsInstalledExtensionOutputWithContext(ctx context.Context) GetPostgresExtensionsInstalledExtensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresExtensionsInstalledExtensionOutput)
+}
+
+// GetPostgresExtensionsInstalledExtensionArrayInput is an input type that accepts GetPostgresExtensionsInstalledExtensionArray and GetPostgresExtensionsInstalledExtensionArrayOutput values.
+// You can construct a concrete instance of `GetPostgresExtensionsInstalledExtensionArrayInput` via:
+//
+//	GetPostgresExtensionsInstalledExtensionArray{ GetPostgresExtensionsInstalledExtensionArgs{...} }
+type GetPostgresExtensionsInstalledExtensionArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresExtensionsInstalledExtensionArrayOutput() GetPostgresExtensionsInstalledExtensionArrayOutput
+	ToGetPostgresExtensionsInstalledExtensionArrayOutputWithContext(context.Context) GetPostgresExtensionsInstalledExtensionArrayOutput
+}
+
+type GetPostgresExtensionsInstalledExtensionArray []GetPostgresExtensionsInstalledExtensionInput
+
+func (GetPostgresExtensionsInstalledExtensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresExtensionsInstalledExtension)(nil)).Elem()
+}
+
+func (i GetPostgresExtensionsInstalledExtensionArray) ToGetPostgresExtensionsInstalledExtensionArrayOutput() GetPostgresExtensionsInstalledExtensionArrayOutput {
+	return i.ToGetPostgresExtensionsInstalledExtensionArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresExtensionsInstalledExtensionArray) ToGetPostgresExtensionsInstalledExtensionArrayOutputWithContext(ctx context.Context) GetPostgresExtensionsInstalledExtensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresExtensionsInstalledExtensionArrayOutput)
+}
+
+type GetPostgresExtensionsInstalledExtensionOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresExtensionsInstalledExtensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresExtensionsInstalledExtension)(nil)).Elem()
+}
+
+func (o GetPostgresExtensionsInstalledExtensionOutput) ToGetPostgresExtensionsInstalledExtensionOutput() GetPostgresExtensionsInstalledExtensionOutput {
+	return o
+}
+
+func (o GetPostgresExtensionsInstalledExtensionOutput) ToGetPostgresExtensionsInstalledExtensionOutputWithContext(ctx context.Context) GetPostgresExtensionsInstalledExtensionOutput {
+	return o
+}
+
+// (String) The extension category.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// (String) The extension description.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Comment() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Comment }).(pulumi.StringOutput)
+}
+
+// (String) The default extension version.
+func (o GetPostgresExtensionsInstalledExtensionOutput) DefaultVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.DefaultVersion }).(pulumi.StringOutput)
+}
+
+// (String) The currently installed extension version. It is null when the API does not return a value.
+func (o GetPostgresExtensionsInstalledExtensionOutput) InstalledVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.InstalledVersion }).(pulumi.StringOutput)
+}
+
+// (String) The extension name.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The extension owner. It is null when the API does not return a value.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Owner() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Owner }).(pulumi.StringOutput)
+}
+
+// (String) The extension display priority returned by RDS.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Priority() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Priority }).(pulumi.StringOutput)
+}
+
+// (String) The extension dependencies returned by RDS.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Requires() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Requires }).(pulumi.StringOutput)
+}
+
+// (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+func (o GetPostgresExtensionsInstalledExtensionOutput) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsInstalledExtension) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type GetPostgresExtensionsInstalledExtensionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresExtensionsInstalledExtensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresExtensionsInstalledExtension)(nil)).Elem()
+}
+
+func (o GetPostgresExtensionsInstalledExtensionArrayOutput) ToGetPostgresExtensionsInstalledExtensionArrayOutput() GetPostgresExtensionsInstalledExtensionArrayOutput {
+	return o
+}
+
+func (o GetPostgresExtensionsInstalledExtensionArrayOutput) ToGetPostgresExtensionsInstalledExtensionArrayOutputWithContext(ctx context.Context) GetPostgresExtensionsInstalledExtensionArrayOutput {
+	return o
+}
+
+func (o GetPostgresExtensionsInstalledExtensionArrayOutput) Index(i pulumi.IntInput) GetPostgresExtensionsInstalledExtensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresExtensionsInstalledExtension {
+		return vs[0].([]GetPostgresExtensionsInstalledExtension)[vs[1].(int)]
+	}).(GetPostgresExtensionsInstalledExtensionOutput)
+}
+
+type GetPostgresExtensionsUninstalledExtension struct {
+	// (String) The extension category.
+	Category string `pulumi:"category"`
+	// (String) The extension description.
+	Comment string `pulumi:"comment"`
+	// (String) The default extension version.
+	DefaultVersion string `pulumi:"defaultVersion"`
+	// (String) The currently installed extension version. It is null when the API does not return a value.
+	InstalledVersion string `pulumi:"installedVersion"`
+	// (String) The extension name.
+	Name string `pulumi:"name"`
+	// (String) The extension owner. It is null when the API does not return a value.
+	Owner string `pulumi:"owner"`
+	// (String) The extension display priority returned by RDS.
+	Priority string `pulumi:"priority"`
+	// (String) The extension dependencies returned by RDS.
+	Requires string `pulumi:"requires"`
+	// (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+	Uid string `pulumi:"uid"`
+}
+
+// GetPostgresExtensionsUninstalledExtensionInput is an input type that accepts GetPostgresExtensionsUninstalledExtensionArgs and GetPostgresExtensionsUninstalledExtensionOutput values.
+// You can construct a concrete instance of `GetPostgresExtensionsUninstalledExtensionInput` via:
+//
+//	GetPostgresExtensionsUninstalledExtensionArgs{...}
+type GetPostgresExtensionsUninstalledExtensionInput interface {
+	pulumi.Input
+
+	ToGetPostgresExtensionsUninstalledExtensionOutput() GetPostgresExtensionsUninstalledExtensionOutput
+	ToGetPostgresExtensionsUninstalledExtensionOutputWithContext(context.Context) GetPostgresExtensionsUninstalledExtensionOutput
+}
+
+type GetPostgresExtensionsUninstalledExtensionArgs struct {
+	// (String) The extension category.
+	Category pulumi.StringInput `pulumi:"category"`
+	// (String) The extension description.
+	Comment pulumi.StringInput `pulumi:"comment"`
+	// (String) The default extension version.
+	DefaultVersion pulumi.StringInput `pulumi:"defaultVersion"`
+	// (String) The currently installed extension version. It is null when the API does not return a value.
+	InstalledVersion pulumi.StringInput `pulumi:"installedVersion"`
+	// (String) The extension name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The extension owner. It is null when the API does not return a value.
+	Owner pulumi.StringInput `pulumi:"owner"`
+	// (String) The extension display priority returned by RDS.
+	Priority pulumi.StringInput `pulumi:"priority"`
+	// (String) The extension dependencies returned by RDS.
+	Requires pulumi.StringInput `pulumi:"requires"`
+	// (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (GetPostgresExtensionsUninstalledExtensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresExtensionsUninstalledExtension)(nil)).Elem()
+}
+
+func (i GetPostgresExtensionsUninstalledExtensionArgs) ToGetPostgresExtensionsUninstalledExtensionOutput() GetPostgresExtensionsUninstalledExtensionOutput {
+	return i.ToGetPostgresExtensionsUninstalledExtensionOutputWithContext(context.Background())
+}
+
+func (i GetPostgresExtensionsUninstalledExtensionArgs) ToGetPostgresExtensionsUninstalledExtensionOutputWithContext(ctx context.Context) GetPostgresExtensionsUninstalledExtensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresExtensionsUninstalledExtensionOutput)
+}
+
+// GetPostgresExtensionsUninstalledExtensionArrayInput is an input type that accepts GetPostgresExtensionsUninstalledExtensionArray and GetPostgresExtensionsUninstalledExtensionArrayOutput values.
+// You can construct a concrete instance of `GetPostgresExtensionsUninstalledExtensionArrayInput` via:
+//
+//	GetPostgresExtensionsUninstalledExtensionArray{ GetPostgresExtensionsUninstalledExtensionArgs{...} }
+type GetPostgresExtensionsUninstalledExtensionArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresExtensionsUninstalledExtensionArrayOutput() GetPostgresExtensionsUninstalledExtensionArrayOutput
+	ToGetPostgresExtensionsUninstalledExtensionArrayOutputWithContext(context.Context) GetPostgresExtensionsUninstalledExtensionArrayOutput
+}
+
+type GetPostgresExtensionsUninstalledExtensionArray []GetPostgresExtensionsUninstalledExtensionInput
+
+func (GetPostgresExtensionsUninstalledExtensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresExtensionsUninstalledExtension)(nil)).Elem()
+}
+
+func (i GetPostgresExtensionsUninstalledExtensionArray) ToGetPostgresExtensionsUninstalledExtensionArrayOutput() GetPostgresExtensionsUninstalledExtensionArrayOutput {
+	return i.ToGetPostgresExtensionsUninstalledExtensionArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresExtensionsUninstalledExtensionArray) ToGetPostgresExtensionsUninstalledExtensionArrayOutputWithContext(ctx context.Context) GetPostgresExtensionsUninstalledExtensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresExtensionsUninstalledExtensionArrayOutput)
+}
+
+type GetPostgresExtensionsUninstalledExtensionOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresExtensionsUninstalledExtensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresExtensionsUninstalledExtension)(nil)).Elem()
+}
+
+func (o GetPostgresExtensionsUninstalledExtensionOutput) ToGetPostgresExtensionsUninstalledExtensionOutput() GetPostgresExtensionsUninstalledExtensionOutput {
+	return o
+}
+
+func (o GetPostgresExtensionsUninstalledExtensionOutput) ToGetPostgresExtensionsUninstalledExtensionOutputWithContext(ctx context.Context) GetPostgresExtensionsUninstalledExtensionOutput {
+	return o
+}
+
+// (String) The extension category.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// (String) The extension description.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Comment() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Comment }).(pulumi.StringOutput)
+}
+
+// (String) The default extension version.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) DefaultVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.DefaultVersion }).(pulumi.StringOutput)
+}
+
+// (String) The currently installed extension version. It is null when the API does not return a value.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) InstalledVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.InstalledVersion }).(pulumi.StringOutput)
+}
+
+// (String) The extension name.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The extension owner. It is null when the API does not return a value.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Owner() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Owner }).(pulumi.StringOutput)
+}
+
+// (String) The extension display priority returned by RDS.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Priority() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Priority }).(pulumi.StringOutput)
+}
+
+// (String) The extension dependencies returned by RDS.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Requires() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Requires }).(pulumi.StringOutput)
+}
+
+// (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+func (o GetPostgresExtensionsUninstalledExtensionOutput) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresExtensionsUninstalledExtension) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type GetPostgresExtensionsUninstalledExtensionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresExtensionsUninstalledExtensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresExtensionsUninstalledExtension)(nil)).Elem()
+}
+
+func (o GetPostgresExtensionsUninstalledExtensionArrayOutput) ToGetPostgresExtensionsUninstalledExtensionArrayOutput() GetPostgresExtensionsUninstalledExtensionArrayOutput {
+	return o
+}
+
+func (o GetPostgresExtensionsUninstalledExtensionArrayOutput) ToGetPostgresExtensionsUninstalledExtensionArrayOutputWithContext(ctx context.Context) GetPostgresExtensionsUninstalledExtensionArrayOutput {
+	return o
+}
+
+func (o GetPostgresExtensionsUninstalledExtensionArrayOutput) Index(i pulumi.IntInput) GetPostgresExtensionsUninstalledExtensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresExtensionsUninstalledExtension {
+		return vs[0].([]GetPostgresExtensionsUninstalledExtension)[vs[1].(int)]
+	}).(GetPostgresExtensionsUninstalledExtensionOutput)
+}
+
 type GetRdsBackupsBackup struct {
-	// The backup download url.
+	// (String) The backup download url.
 	BackupDownloadUrl string `pulumi:"backupDownloadUrl"`
-	// BackupEndTime.
+	// (String) BackupEndTime.
 	BackupEndTime string `pulumi:"backupEndTime"`
-	// BackupId.
+	// (String) BackupId.
 	BackupId string `pulumi:"backupId"`
-	// The initiator of the backup task. Value:
+	// (String) The initiator of the backup task. Value:
 	// * **System**: automatically initiated by the System
 	// * **User**: manually initiated by the User.
 	BackupInitiator string `pulumi:"backupInitiator"`
-	// The backup intranet download url.
+	// (String) The backup intranet download url.
 	BackupIntranetDownloadUrl string `pulumi:"backupIntranetDownloadUrl"`
-	// BackupMethod.
+	// (String) BackupMethod.
 	BackupMethod string `pulumi:"backupMethod"`
-	// BackupMode.
+	// BackupMode. Valid values: `Automated` and `Manual`.
 	BackupMode string `pulumi:"backupMode"`
-	// BackupSize.
+	// (String) BackupSize.
 	BackupSize string `pulumi:"backupSize"`
-	// BackupStartTime.
+	// (String) BackupStartTime.
 	BackupStartTime string `pulumi:"backupStartTime"`
-	// Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-	// * **NoStart**: Not started
-	// * **Checking**: check the backup
-	// * **Preparing**: Prepare a backup
-	// * **Waiting**: Waiting for backup
-	// * **Uploading**: Upload backup
-	// * **Finished**: Complete backup
-	// * **Failed**: backup Failed
+	// Backup task status. Valid values: `Success` and `Failed`.
 	BackupStatus string `pulumi:"backupStatus"`
-	// BackupType.
+	// (String) BackupType.
 	BackupType string `pulumi:"backupType"`
-	// The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+	// (String) The consistency point of the backup set. The return value is a timestamp.
 	ConsistentTime string `pulumi:"consistentTime"`
-	// The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-	// * **0**: General Backup Mode
-	// * **1**: Copy only mode
+	// (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
 	CopyOnlyBackup string `pulumi:"copyOnlyBackup"`
 	// The db instance id.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The encrypted information of the backup set.
+	// (String) The encrypted information of the backup set.
 	Encryption string `pulumi:"encryption"`
-	// HostInstanceID.
+	// (String) HostInstanceID.
 	HostInstanceId string `pulumi:"hostInstanceId"`
-	// The ID of the Backup.
+	// (String) The ID of the Backup.
 	Id string `pulumi:"id"`
-	// Whether the backup set is available, the value is:
+	// (Int) Whether the backup set is available, the value is:
 	// * **0**: Not available
 	// * **1**: Available.
 	IsAvail int `pulumi:"isAvail"`
-	// The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-	// * **OK**: normal.
-	// * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-	// * **EMPTY**: The backup set that failed to be backed up.
+	// (String) The backup set status of the database table.
 	MetaStatus string `pulumi:"metaStatus"`
-	// The storage medium for the backup set. Valid values:
+	// (String) The storage medium for the backup set. Valid values:
 	// * **0**: Regular storage
 	// * **1**: Archive storage.
 	StorageClass string `pulumi:"storageClass"`
-	// StoreStatus.
+	// (String) StoreStatus.
 	StoreStatus string `pulumi:"storeStatus"`
 }
 
@@ -5268,65 +6718,53 @@ type GetRdsBackupsBackupInput interface {
 }
 
 type GetRdsBackupsBackupArgs struct {
-	// The backup download url.
+	// (String) The backup download url.
 	BackupDownloadUrl pulumi.StringInput `pulumi:"backupDownloadUrl"`
-	// BackupEndTime.
+	// (String) BackupEndTime.
 	BackupEndTime pulumi.StringInput `pulumi:"backupEndTime"`
-	// BackupId.
+	// (String) BackupId.
 	BackupId pulumi.StringInput `pulumi:"backupId"`
-	// The initiator of the backup task. Value:
+	// (String) The initiator of the backup task. Value:
 	// * **System**: automatically initiated by the System
 	// * **User**: manually initiated by the User.
 	BackupInitiator pulumi.StringInput `pulumi:"backupInitiator"`
-	// The backup intranet download url.
+	// (String) The backup intranet download url.
 	BackupIntranetDownloadUrl pulumi.StringInput `pulumi:"backupIntranetDownloadUrl"`
-	// BackupMethod.
+	// (String) BackupMethod.
 	BackupMethod pulumi.StringInput `pulumi:"backupMethod"`
-	// BackupMode.
+	// BackupMode. Valid values: `Automated` and `Manual`.
 	BackupMode pulumi.StringInput `pulumi:"backupMode"`
-	// BackupSize.
+	// (String) BackupSize.
 	BackupSize pulumi.StringInput `pulumi:"backupSize"`
-	// BackupStartTime.
+	// (String) BackupStartTime.
 	BackupStartTime pulumi.StringInput `pulumi:"backupStartTime"`
-	// Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-	// * **NoStart**: Not started
-	// * **Checking**: check the backup
-	// * **Preparing**: Prepare a backup
-	// * **Waiting**: Waiting for backup
-	// * **Uploading**: Upload backup
-	// * **Finished**: Complete backup
-	// * **Failed**: backup Failed
+	// Backup task status. Valid values: `Success` and `Failed`.
 	BackupStatus pulumi.StringInput `pulumi:"backupStatus"`
-	// BackupType.
+	// (String) BackupType.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+	// (String) The consistency point of the backup set. The return value is a timestamp.
 	ConsistentTime pulumi.StringInput `pulumi:"consistentTime"`
-	// The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-	// * **0**: General Backup Mode
-	// * **1**: Copy only mode
+	// (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
 	CopyOnlyBackup pulumi.StringInput `pulumi:"copyOnlyBackup"`
 	// The db instance id.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The encrypted information of the backup set.
+	// (String) The encrypted information of the backup set.
 	Encryption pulumi.StringInput `pulumi:"encryption"`
-	// HostInstanceID.
+	// (String) HostInstanceID.
 	HostInstanceId pulumi.StringInput `pulumi:"hostInstanceId"`
-	// The ID of the Backup.
+	// (String) The ID of the Backup.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether the backup set is available, the value is:
+	// (Int) Whether the backup set is available, the value is:
 	// * **0**: Not available
 	// * **1**: Available.
 	IsAvail pulumi.IntInput `pulumi:"isAvail"`
-	// The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-	// * **OK**: normal.
-	// * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-	// * **EMPTY**: The backup set that failed to be backed up.
+	// (String) The backup set status of the database table.
 	MetaStatus pulumi.StringInput `pulumi:"metaStatus"`
-	// The storage medium for the backup set. Valid values:
+	// (String) The storage medium for the backup set. Valid values:
 	// * **0**: Regular storage
 	// * **1**: Archive storage.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
-	// StoreStatus.
+	// (String) StoreStatus.
 	StoreStatus pulumi.StringInput `pulumi:"storeStatus"`
 }
 
@@ -5381,78 +6819,69 @@ func (o GetRdsBackupsBackupOutput) ToGetRdsBackupsBackupOutputWithContext(ctx co
 	return o
 }
 
-// The backup download url.
+// (String) The backup download url.
 func (o GetRdsBackupsBackupOutput) BackupDownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupDownloadUrl }).(pulumi.StringOutput)
 }
 
-// BackupEndTime.
+// (String) BackupEndTime.
 func (o GetRdsBackupsBackupOutput) BackupEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupEndTime }).(pulumi.StringOutput)
 }
 
-// BackupId.
+// (String) BackupId.
 func (o GetRdsBackupsBackupOutput) BackupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupId }).(pulumi.StringOutput)
 }
 
-// The initiator of the backup task. Value:
+// (String) The initiator of the backup task. Value:
 // * **System**: automatically initiated by the System
 // * **User**: manually initiated by the User.
 func (o GetRdsBackupsBackupOutput) BackupInitiator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupInitiator }).(pulumi.StringOutput)
 }
 
-// The backup intranet download url.
+// (String) The backup intranet download url.
 func (o GetRdsBackupsBackupOutput) BackupIntranetDownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupIntranetDownloadUrl }).(pulumi.StringOutput)
 }
 
-// BackupMethod.
+// (String) BackupMethod.
 func (o GetRdsBackupsBackupOutput) BackupMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupMethod }).(pulumi.StringOutput)
 }
 
-// BackupMode.
+// BackupMode. Valid values: `Automated` and `Manual`.
 func (o GetRdsBackupsBackupOutput) BackupMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupMode }).(pulumi.StringOutput)
 }
 
-// BackupSize.
+// (String) BackupSize.
 func (o GetRdsBackupsBackupOutput) BackupSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupSize }).(pulumi.StringOutput)
 }
 
-// BackupStartTime.
+// (String) BackupStartTime.
 func (o GetRdsBackupsBackupOutput) BackupStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupStartTime }).(pulumi.StringOutput)
 }
 
-// Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-// * **NoStart**: Not started
-// * **Checking**: check the backup
-// * **Preparing**: Prepare a backup
-// * **Waiting**: Waiting for backup
-// * **Uploading**: Upload backup
-// * **Finished**: Complete backup
-// * **Failed**: backup Failed
+// Backup task status. Valid values: `Success` and `Failed`.
 func (o GetRdsBackupsBackupOutput) BackupStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupStatus }).(pulumi.StringOutput)
 }
 
-// BackupType.
+// (String) BackupType.
 func (o GetRdsBackupsBackupOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+// (String) The consistency point of the backup set. The return value is a timestamp.
 func (o GetRdsBackupsBackupOutput) ConsistentTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.ConsistentTime }).(pulumi.StringOutput)
 }
 
-// The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-// * **0**: General Backup Mode
-// * **1**: Copy only mode
+// (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
 func (o GetRdsBackupsBackupOutput) CopyOnlyBackup() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.CopyOnlyBackup }).(pulumi.StringOutput)
 }
@@ -5462,44 +6891,41 @@ func (o GetRdsBackupsBackupOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The encrypted information of the backup set.
+// (String) The encrypted information of the backup set.
 func (o GetRdsBackupsBackupOutput) Encryption() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.Encryption }).(pulumi.StringOutput)
 }
 
-// HostInstanceID.
+// (String) HostInstanceID.
 func (o GetRdsBackupsBackupOutput) HostInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.HostInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Backup.
+// (String) The ID of the Backup.
 func (o GetRdsBackupsBackupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether the backup set is available, the value is:
+// (Int) Whether the backup set is available, the value is:
 // * **0**: Not available
 // * **1**: Available.
 func (o GetRdsBackupsBackupOutput) IsAvail() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) int { return v.IsAvail }).(pulumi.IntOutput)
 }
 
-// The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-// * **OK**: normal.
-// * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-// * **EMPTY**: The backup set that failed to be backed up.
+// (String) The backup set status of the database table.
 func (o GetRdsBackupsBackupOutput) MetaStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.MetaStatus }).(pulumi.StringOutput)
 }
 
-// The storage medium for the backup set. Valid values:
+// (String) The storage medium for the backup set. Valid values:
 // * **0**: Regular storage
 // * **1**: Archive storage.
 func (o GetRdsBackupsBackupOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.StorageClass }).(pulumi.StringOutput)
 }
 
-// StoreStatus.
+// (String) StoreStatus.
 func (o GetRdsBackupsBackupOutput) StoreStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsBackup) string { return v.StoreStatus }).(pulumi.StringOutput)
 }
@@ -5525,16 +6951,29 @@ func (o GetRdsBackupsBackupArrayOutput) Index(i pulumi.IntInput) GetRdsBackupsBa
 }
 
 type GetRdsParameterGroupsGroup struct {
-	Engine             string                                  `pulumi:"engine"`
-	EngineVersion      string                                  `pulumi:"engineVersion"`
-	ForceRestart       int                                     `pulumi:"forceRestart"`
-	Id                 string                                  `pulumi:"id"`
-	ParamCounts        int                                     `pulumi:"paramCounts"`
-	ParamDetails       []GetRdsParameterGroupsGroupParamDetail `pulumi:"paramDetails"`
-	ParameterGroupDesc string                                  `pulumi:"parameterGroupDesc"`
-	ParameterGroupId   string                                  `pulumi:"parameterGroupId"`
-	ParameterGroupName string                                  `pulumi:"parameterGroupName"`
-	ParameterGroupType int                                     `pulumi:"parameterGroupType"`
+	// (String) The database engine.
+	Engine string `pulumi:"engine"`
+	// (String) The version of the database engine.
+	EngineVersion string `pulumi:"engineVersion"`
+	// (Int) Indicates whether applying the parameter template requires the instance to be restarted. Valid values: `0`: A restart is not required. `1`: A restart is required.
+	ForceRestart int `pulumi:"forceRestart"`
+	// (String) The ID of the Parameter Group.
+	Id string `pulumi:"id"`
+	// (Int) The number of parameters in the parameter template.
+	ParamCounts int `pulumi:"paramCounts"`
+	// Parameter list.
+	ParamDetails []GetRdsParameterGroupsGroupParamDetail `pulumi:"paramDetails"`
+	// (String) The description of the parameter template.
+	ParameterGroupDesc string `pulumi:"parameterGroupDesc"`
+	// (String) The ParameterGroupId of the Parameter Group.
+	ParameterGroupId string `pulumi:"parameterGroupId"`
+	// (String) The name of the parameter template.
+	ParameterGroupName string `pulumi:"parameterGroupName"`
+	// (Int) The type of the parameter template. Valid values:
+	// `0`: indicates a default parameter template.
+	// `1`: indicates a custom parameter template.
+	// `2`: an automatic backup parameter template. After you apply this type of template to an RDS instance, the system automatically backs up the parameter settings of that instance and saves the data backup as a template.
+	ParameterGroupType int `pulumi:"parameterGroupType"`
 }
 
 // GetRdsParameterGroupsGroupInput is an input type that accepts GetRdsParameterGroupsGroupArgs and GetRdsParameterGroupsGroupOutput values.
@@ -5549,16 +6988,29 @@ type GetRdsParameterGroupsGroupInput interface {
 }
 
 type GetRdsParameterGroupsGroupArgs struct {
-	Engine             pulumi.StringInput                              `pulumi:"engine"`
-	EngineVersion      pulumi.StringInput                              `pulumi:"engineVersion"`
-	ForceRestart       pulumi.IntInput                                 `pulumi:"forceRestart"`
-	Id                 pulumi.StringInput                              `pulumi:"id"`
-	ParamCounts        pulumi.IntInput                                 `pulumi:"paramCounts"`
-	ParamDetails       GetRdsParameterGroupsGroupParamDetailArrayInput `pulumi:"paramDetails"`
-	ParameterGroupDesc pulumi.StringInput                              `pulumi:"parameterGroupDesc"`
-	ParameterGroupId   pulumi.StringInput                              `pulumi:"parameterGroupId"`
-	ParameterGroupName pulumi.StringInput                              `pulumi:"parameterGroupName"`
-	ParameterGroupType pulumi.IntInput                                 `pulumi:"parameterGroupType"`
+	// (String) The database engine.
+	Engine pulumi.StringInput `pulumi:"engine"`
+	// (String) The version of the database engine.
+	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
+	// (Int) Indicates whether applying the parameter template requires the instance to be restarted. Valid values: `0`: A restart is not required. `1`: A restart is required.
+	ForceRestart pulumi.IntInput `pulumi:"forceRestart"`
+	// (String) The ID of the Parameter Group.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) The number of parameters in the parameter template.
+	ParamCounts pulumi.IntInput `pulumi:"paramCounts"`
+	// Parameter list.
+	ParamDetails GetRdsParameterGroupsGroupParamDetailArrayInput `pulumi:"paramDetails"`
+	// (String) The description of the parameter template.
+	ParameterGroupDesc pulumi.StringInput `pulumi:"parameterGroupDesc"`
+	// (String) The ParameterGroupId of the Parameter Group.
+	ParameterGroupId pulumi.StringInput `pulumi:"parameterGroupId"`
+	// (String) The name of the parameter template.
+	ParameterGroupName pulumi.StringInput `pulumi:"parameterGroupName"`
+	// (Int) The type of the parameter template. Valid values:
+	// `0`: indicates a default parameter template.
+	// `1`: indicates a custom parameter template.
+	// `2`: an automatic backup parameter template. After you apply this type of template to an RDS instance, the system automatically backs up the parameter settings of that instance and saves the data backup as a template.
+	ParameterGroupType pulumi.IntInput `pulumi:"parameterGroupType"`
 }
 
 func (GetRdsParameterGroupsGroupArgs) ElementType() reflect.Type {
@@ -5612,42 +7064,55 @@ func (o GetRdsParameterGroupsGroupOutput) ToGetRdsParameterGroupsGroupOutputWith
 	return o
 }
 
+// (String) The database engine.
 func (o GetRdsParameterGroupsGroupOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) string { return v.Engine }).(pulumi.StringOutput)
 }
 
+// (String) The version of the database engine.
 func (o GetRdsParameterGroupsGroupOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
+// (Int) Indicates whether applying the parameter template requires the instance to be restarted. Valid values: `0`: A restart is not required. `1`: A restart is required.
 func (o GetRdsParameterGroupsGroupOutput) ForceRestart() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) int { return v.ForceRestart }).(pulumi.IntOutput)
 }
 
+// (String) The ID of the Parameter Group.
 func (o GetRdsParameterGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Int) The number of parameters in the parameter template.
 func (o GetRdsParameterGroupsGroupOutput) ParamCounts() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) int { return v.ParamCounts }).(pulumi.IntOutput)
 }
 
+// Parameter list.
 func (o GetRdsParameterGroupsGroupOutput) ParamDetails() GetRdsParameterGroupsGroupParamDetailArrayOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) []GetRdsParameterGroupsGroupParamDetail { return v.ParamDetails }).(GetRdsParameterGroupsGroupParamDetailArrayOutput)
 }
 
+// (String) The description of the parameter template.
 func (o GetRdsParameterGroupsGroupOutput) ParameterGroupDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) string { return v.ParameterGroupDesc }).(pulumi.StringOutput)
 }
 
+// (String) The ParameterGroupId of the Parameter Group.
 func (o GetRdsParameterGroupsGroupOutput) ParameterGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) string { return v.ParameterGroupId }).(pulumi.StringOutput)
 }
 
+// (String) The name of the parameter template.
 func (o GetRdsParameterGroupsGroupOutput) ParameterGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) string { return v.ParameterGroupName }).(pulumi.StringOutput)
 }
 
+// (Int) The type of the parameter template. Valid values:
+// `0`: indicates a default parameter template.
+// `1`: indicates a custom parameter template.
+// `2`: an automatic backup parameter template. After you apply this type of template to an RDS instance, the system automatically backs up the parameter settings of that instance and saves the data backup as a template.
 func (o GetRdsParameterGroupsGroupOutput) ParameterGroupType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroup) int { return v.ParameterGroupType }).(pulumi.IntOutput)
 }
@@ -5673,7 +7138,9 @@ func (o GetRdsParameterGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetRdsPa
 }
 
 type GetRdsParameterGroupsGroupParamDetail struct {
-	ParamName  string `pulumi:"paramName"`
+	// (String) The value of a parameter.
+	ParamName string `pulumi:"paramName"`
+	// (String) The name of a parameter.
 	ParamValue string `pulumi:"paramValue"`
 }
 
@@ -5689,7 +7156,9 @@ type GetRdsParameterGroupsGroupParamDetailInput interface {
 }
 
 type GetRdsParameterGroupsGroupParamDetailArgs struct {
-	ParamName  pulumi.StringInput `pulumi:"paramName"`
+	// (String) The value of a parameter.
+	ParamName pulumi.StringInput `pulumi:"paramName"`
+	// (String) The name of a parameter.
 	ParamValue pulumi.StringInput `pulumi:"paramValue"`
 }
 
@@ -5744,10 +7213,12 @@ func (o GetRdsParameterGroupsGroupParamDetailOutput) ToGetRdsParameterGroupsGrou
 	return o
 }
 
+// (String) The value of a parameter.
 func (o GetRdsParameterGroupsGroupParamDetailOutput) ParamName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroupParamDetail) string { return v.ParamName }).(pulumi.StringOutput)
 }
 
+// (String) The name of a parameter.
 func (o GetRdsParameterGroupsGroupParamDetailOutput) ParamValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsParameterGroupsGroupParamDetail) string { return v.ParamValue }).(pulumi.StringOutput)
 }
@@ -5773,19 +7244,19 @@ func (o GetRdsParameterGroupsGroupParamDetailArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetSlotsSlot struct {
-	// The name of the database where Replication Slot is located.
+	// (String) The name of the database where Replication Slot is located.
 	Database string `pulumi:"database"`
-	// The plugin used by Replication Slot.
+	// (String) The plugin used by Replication Slot.
 	Plugin string `pulumi:"plugin"`
-	// The Replication Slot name.
+	// (String) The Replication Slot name.
 	SlotName string `pulumi:"slotName"`
-	// The Replication Slot status.
+	// (String) The Replication Slot status.
 	SlotStatus string `pulumi:"slotStatus"`
-	// The Replication Slot type.
+	// (String) The Replication Slot type.
 	SlotType string `pulumi:"slotType"`
-	// Is the Replication Slot temporary.
+	// (String) Is the Replication Slot temporary.
 	Temporary string `pulumi:"temporary"`
-	// The amount of logs accumulated by Replication Slot.
+	// (String) The amount of logs accumulated by Replication Slot.
 	WalDelay string `pulumi:"walDelay"`
 }
 
@@ -5801,19 +7272,19 @@ type GetSlotsSlotInput interface {
 }
 
 type GetSlotsSlotArgs struct {
-	// The name of the database where Replication Slot is located.
+	// (String) The name of the database where Replication Slot is located.
 	Database pulumi.StringInput `pulumi:"database"`
-	// The plugin used by Replication Slot.
+	// (String) The plugin used by Replication Slot.
 	Plugin pulumi.StringInput `pulumi:"plugin"`
-	// The Replication Slot name.
+	// (String) The Replication Slot name.
 	SlotName pulumi.StringInput `pulumi:"slotName"`
-	// The Replication Slot status.
+	// (String) The Replication Slot status.
 	SlotStatus pulumi.StringInput `pulumi:"slotStatus"`
-	// The Replication Slot type.
+	// (String) The Replication Slot type.
 	SlotType pulumi.StringInput `pulumi:"slotType"`
-	// Is the Replication Slot temporary.
+	// (String) Is the Replication Slot temporary.
 	Temporary pulumi.StringInput `pulumi:"temporary"`
-	// The amount of logs accumulated by Replication Slot.
+	// (String) The amount of logs accumulated by Replication Slot.
 	WalDelay pulumi.StringInput `pulumi:"walDelay"`
 }
 
@@ -5868,37 +7339,37 @@ func (o GetSlotsSlotOutput) ToGetSlotsSlotOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The name of the database where Replication Slot is located.
+// (String) The name of the database where Replication Slot is located.
 func (o GetSlotsSlotOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.Database }).(pulumi.StringOutput)
 }
 
-// The plugin used by Replication Slot.
+// (String) The plugin used by Replication Slot.
 func (o GetSlotsSlotOutput) Plugin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.Plugin }).(pulumi.StringOutput)
 }
 
-// The Replication Slot name.
+// (String) The Replication Slot name.
 func (o GetSlotsSlotOutput) SlotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.SlotName }).(pulumi.StringOutput)
 }
 
-// The Replication Slot status.
+// (String) The Replication Slot status.
 func (o GetSlotsSlotOutput) SlotStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.SlotStatus }).(pulumi.StringOutput)
 }
 
-// The Replication Slot type.
+// (String) The Replication Slot type.
 func (o GetSlotsSlotOutput) SlotType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.SlotType }).(pulumi.StringOutput)
 }
 
-// Is the Replication Slot temporary.
+// (String) Is the Replication Slot temporary.
 func (o GetSlotsSlotOutput) Temporary() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.Temporary }).(pulumi.StringOutput)
 }
 
-// The amount of logs accumulated by Replication Slot.
+// (String) The amount of logs accumulated by Replication Slot.
 func (o GetSlotsSlotOutput) WalDelay() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlotsSlot) string { return v.WalDelay }).(pulumi.StringOutput)
 }
@@ -5924,9 +7395,9 @@ func (o GetSlotsSlotArrayOutput) Index(i pulumi.IntInput) GetSlotsSlotOutput {
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -5942,9 +7413,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -5999,12 +7470,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -6040,18 +7511,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CustomSystemDiskPtrInput)(nil)).Elem(), CustomSystemDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceEndpointNodeItemInput)(nil)).Elem(), DbInstanceEndpointNodeItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceEndpointNodeItemArrayInput)(nil)).Elem(), DbInstanceEndpointNodeItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceSecurityGroupRuleTimeoutsInput)(nil)).Elem(), DbInstanceSecurityGroupRuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceSecurityGroupRuleTimeoutsPtrInput)(nil)).Elem(), DbInstanceSecurityGroupRuleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DdrInstanceParameterInput)(nil)).Elem(), DdrInstanceParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DdrInstanceParameterArrayInput)(nil)).Elem(), DdrInstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DdrInstancePgHbaConfInput)(nil)).Elem(), DdrInstancePgHbaConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DdrInstancePgHbaConfArrayInput)(nil)).Elem(), DdrInstancePgHbaConfArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceBabelfishConfigInput)(nil)).Elem(), InstanceBabelfishConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceBabelfishConfigArrayInput)(nil)).Elem(), InstanceBabelfishConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceDbInstanceIpArrayInput)(nil)).Elem(), InstanceDbInstanceIpArrayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceDbInstanceIpArrayArrayInput)(nil)).Elem(), InstanceDbInstanceIpArrayArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceParameterInput)(nil)).Elem(), InstanceParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceParameterArrayInput)(nil)).Elem(), InstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstancePgHbaConfInput)(nil)).Elem(), InstancePgHbaConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstancePgHbaConfArrayInput)(nil)).Elem(), InstancePgHbaConfArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceServerlessConfigInput)(nil)).Elem(), InstanceServerlessConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceServerlessConfigArrayInput)(nil)).Elem(), InstanceServerlessConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresExtensionsTimeoutsInput)(nil)).Elem(), PostgresExtensionsTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresExtensionsTimeoutsPtrInput)(nil)).Elem(), PostgresExtensionsTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstanceParameterInput)(nil)).Elem(), RdsCloneDbInstanceParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstanceParameterArrayInput)(nil)).Elem(), RdsCloneDbInstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstancePgHbaConfInput)(nil)).Elem(), RdsCloneDbInstancePgHbaConfArgs{})
@@ -6078,6 +7555,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossRegionBackupsBackupArrayInput)(nil)).Elem(), GetCrossRegionBackupsBackupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossRegionsRegionInput)(nil)).Elem(), GetCrossRegionsRegionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCrossRegionsRegionArrayInput)(nil)).Elem(), GetCrossRegionsRegionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseInput)(nil)).Elem(), GetDatabasesDatabaseArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseArrayInput)(nil)).Elem(), GetDatabasesDatabaseArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseAccountInput)(nil)).Elem(), GetDatabasesDatabaseAccountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesDatabaseAccountArrayInput)(nil)).Elem(), GetDatabasesDatabaseAccountArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbInstancePerformancePerformanceKeyInput)(nil)).Elem(), GetDbInstancePerformancePerformanceKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbInstancePerformancePerformanceKeyArrayInput)(nil)).Elem(), GetDbInstancePerformancePerformanceKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbInstancePerformancePerformanceKeyValueInput)(nil)).Elem(), GetDbInstancePerformancePerformanceKeyValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbInstancePerformancePerformanceKeyValueArrayInput)(nil)).Elem(), GetDbInstancePerformancePerformanceKeyValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbInstanceSecurityGroupRulesRuleInput)(nil)).Elem(), GetDbInstanceSecurityGroupRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbInstanceSecurityGroupRulesRuleArrayInput)(nil)).Elem(), GetDbInstanceSecurityGroupRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClassInfosInfoInput)(nil)).Elem(), GetInstanceClassInfosInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClassInfosInfoArrayInput)(nil)).Elem(), GetInstanceClassInfosInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClassesInstanceClassInput)(nil)).Elem(), GetInstanceClassesInstanceClassArgs{})
@@ -6098,6 +7585,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceParameterArrayInput)(nil)).Elem(), GetInstancesInstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModifyParameterLogsLogInput)(nil)).Elem(), GetModifyParameterLogsLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModifyParameterLogsLogArrayInput)(nil)).Elem(), GetModifyParameterLogsLogArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresExtensionsInstalledExtensionInput)(nil)).Elem(), GetPostgresExtensionsInstalledExtensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresExtensionsInstalledExtensionArrayInput)(nil)).Elem(), GetPostgresExtensionsInstalledExtensionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresExtensionsUninstalledExtensionInput)(nil)).Elem(), GetPostgresExtensionsUninstalledExtensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresExtensionsUninstalledExtensionArrayInput)(nil)).Elem(), GetPostgresExtensionsUninstalledExtensionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRdsBackupsBackupInput)(nil)).Elem(), GetRdsBackupsBackupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRdsBackupsBackupArrayInput)(nil)).Elem(), GetRdsBackupsBackupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRdsParameterGroupsGroupInput)(nil)).Elem(), GetRdsParameterGroupsGroupArgs{})
@@ -6118,18 +7609,24 @@ func init() {
 	pulumi.RegisterOutputType(CustomSystemDiskPtrOutput{})
 	pulumi.RegisterOutputType(DbInstanceEndpointNodeItemOutput{})
 	pulumi.RegisterOutputType(DbInstanceEndpointNodeItemArrayOutput{})
+	pulumi.RegisterOutputType(DbInstanceSecurityGroupRuleTimeoutsOutput{})
+	pulumi.RegisterOutputType(DbInstanceSecurityGroupRuleTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DdrInstanceParameterOutput{})
 	pulumi.RegisterOutputType(DdrInstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(DdrInstancePgHbaConfOutput{})
 	pulumi.RegisterOutputType(DdrInstancePgHbaConfArrayOutput{})
 	pulumi.RegisterOutputType(InstanceBabelfishConfigOutput{})
 	pulumi.RegisterOutputType(InstanceBabelfishConfigArrayOutput{})
+	pulumi.RegisterOutputType(InstanceDbInstanceIpArrayOutput{})
+	pulumi.RegisterOutputType(InstanceDbInstanceIpArrayArrayOutput{})
 	pulumi.RegisterOutputType(InstanceParameterOutput{})
 	pulumi.RegisterOutputType(InstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(InstancePgHbaConfOutput{})
 	pulumi.RegisterOutputType(InstancePgHbaConfArrayOutput{})
 	pulumi.RegisterOutputType(InstanceServerlessConfigOutput{})
 	pulumi.RegisterOutputType(InstanceServerlessConfigArrayOutput{})
+	pulumi.RegisterOutputType(PostgresExtensionsTimeoutsOutput{})
+	pulumi.RegisterOutputType(PostgresExtensionsTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(RdsCloneDbInstanceParameterOutput{})
 	pulumi.RegisterOutputType(RdsCloneDbInstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(RdsCloneDbInstancePgHbaConfOutput{})
@@ -6156,6 +7653,16 @@ func init() {
 	pulumi.RegisterOutputType(GetCrossRegionBackupsBackupArrayOutput{})
 	pulumi.RegisterOutputType(GetCrossRegionsRegionOutput{})
 	pulumi.RegisterOutputType(GetCrossRegionsRegionArrayOutput{})
+	pulumi.RegisterOutputType(GetDatabasesDatabaseOutput{})
+	pulumi.RegisterOutputType(GetDatabasesDatabaseArrayOutput{})
+	pulumi.RegisterOutputType(GetDatabasesDatabaseAccountOutput{})
+	pulumi.RegisterOutputType(GetDatabasesDatabaseAccountArrayOutput{})
+	pulumi.RegisterOutputType(GetDbInstancePerformancePerformanceKeyOutput{})
+	pulumi.RegisterOutputType(GetDbInstancePerformancePerformanceKeyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbInstancePerformancePerformanceKeyValueOutput{})
+	pulumi.RegisterOutputType(GetDbInstancePerformancePerformanceKeyValueArrayOutput{})
+	pulumi.RegisterOutputType(GetDbInstanceSecurityGroupRulesRuleOutput{})
+	pulumi.RegisterOutputType(GetDbInstanceSecurityGroupRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceClassInfosInfoOutput{})
 	pulumi.RegisterOutputType(GetInstanceClassInfosInfoArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceClassesInstanceClassOutput{})
@@ -6176,6 +7683,10 @@ func init() {
 	pulumi.RegisterOutputType(GetInstancesInstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetModifyParameterLogsLogOutput{})
 	pulumi.RegisterOutputType(GetModifyParameterLogsLogArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresExtensionsInstalledExtensionOutput{})
+	pulumi.RegisterOutputType(GetPostgresExtensionsInstalledExtensionArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresExtensionsUninstalledExtensionOutput{})
+	pulumi.RegisterOutputType(GetPostgresExtensionsUninstalledExtensionArrayOutput{})
 	pulumi.RegisterOutputType(GetRdsBackupsBackupOutput{})
 	pulumi.RegisterOutputType(GetRdsBackupsBackupArrayOutput{})
 	pulumi.RegisterOutputType(GetRdsParameterGroupsGroupOutput{})

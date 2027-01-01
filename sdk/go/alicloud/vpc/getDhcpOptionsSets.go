@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.134.0+.
+// > **NOTE:** Available since v1.134.0+.
 //
 // ## Example Usage
 //
@@ -107,16 +107,25 @@ type GetDhcpOptionsSetsArgs struct {
 
 // A collection of values returned by getDhcpOptionsSets.
 type GetDhcpOptionsSetsResult struct {
+	// (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+	// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+	// ECS instances in the VPC network.
 	DhcpOptionsSetName *string `pulumi:"dhcpOptionsSetName"`
-	DomainName         *string `pulumi:"domainName"`
+	// (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+	// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+	// instances in the VPC network.
+	DomainName *string `pulumi:"domainName"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                  `pulumi:"id"`
-	Ids        []string                `pulumi:"ids"`
-	NameRegex  *string                 `pulumi:"nameRegex"`
-	Names      []string                `pulumi:"names"`
-	OutputFile *string                 `pulumi:"outputFile"`
-	Sets       []GetDhcpOptionsSetsSet `pulumi:"sets"`
-	Status     *string                 `pulumi:"status"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Dhcp Options Set names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Vpc Dhcp Options Sets.
+	Sets []GetDhcpOptionsSetsSet `pulumi:"sets"`
+	// (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
+	Status *string `pulumi:"status"`
 }
 
 func GetDhcpOptionsSetsOutput(ctx *pulumi.Context, args GetDhcpOptionsSetsOutputArgs, opts ...pulumi.InvokeOption) GetDhcpOptionsSetsResultOutput {
@@ -159,10 +168,16 @@ func (o GetDhcpOptionsSetsResultOutput) ToGetDhcpOptionsSetsResultOutputWithCont
 	return o
 }
 
+// (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+// ECS instances in the VPC network.
 func (o GetDhcpOptionsSetsResultOutput) DhcpOptionsSetName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) *string { return v.DhcpOptionsSetName }).(pulumi.StringPtrOutput)
 }
 
+// (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+// instances in the VPC network.
 func (o GetDhcpOptionsSetsResultOutput) DomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) *string { return v.DomainName }).(pulumi.StringPtrOutput)
 }
@@ -180,6 +195,7 @@ func (o GetDhcpOptionsSetsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Dhcp Options Set names.
 func (o GetDhcpOptionsSetsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -188,10 +204,12 @@ func (o GetDhcpOptionsSetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Vpc Dhcp Options Sets.
 func (o GetDhcpOptionsSetsResultOutput) Sets() GetDhcpOptionsSetsSetArrayOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) []GetDhcpOptionsSetsSet { return v.Sets }).(GetDhcpOptionsSetsSetArrayOutput)
 }
 
+// (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
 func (o GetDhcpOptionsSetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

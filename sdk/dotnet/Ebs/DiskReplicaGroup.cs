@@ -94,13 +94,13 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> DiskReplicaGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable replication time control. Default value: false.
+        /// Whether to enable replication time control. Default value: `False`.
         /// </summary>
         [Output("enableRtc")]
         public Output<bool> EnableRtc { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        /// . Field `GroupName` has been deprecated from provider version 1.245.0. New field `DiskReplicaGroupName` instead.
         /// </summary>
         [Output("groupName")]
         [Obsolete(@"Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.")]
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Ebs
         /// - true: Start data synchronization immediately.
         /// - false: Data Synchronization starts after the RPO time period.
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Output("oneShot")]
         public Output<bool?> OneShot { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        /// Specifies whether to enable the reverse replication sub-feature. Valid values: `True` and `False`. Default value: `True`.
         /// </summary>
         [Output("reverseReplicate")]
         public Output<bool?> ReverseReplicate { get; private set; } = null!;
@@ -154,24 +154,6 @@ namespace Pulumi.AliCloud.Ebs
 
         /// <summary>
         /// The status of the consistent replication group. Possible values:
-        /// - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-        /// - creating: creating.
-        /// - created: created.
-        /// - create_failed: creation failed.
-        /// - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-        /// - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-        /// - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-        /// - stopping: stopping.
-        /// - stopped: stopped.
-        /// - stop_failed: Stop failed.
-        /// - Failover: failover.
-        /// - Failed: failover completed.
-        /// - failover_failed: failover failed.
-        /// - Reprotection: In reverse copy operation.
-        /// - reprotect_failed: reverse replication failed.
-        /// - deleting: deleting.
-        /// - delete_failed: delete failed.
-        /// - deleted: deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -255,13 +237,13 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? DiskReplicaGroupName { get; set; }
 
         /// <summary>
-        /// Whether to enable replication time control. Default value: false.
+        /// Whether to enable replication time control. Default value: `False`.
         /// </summary>
         [Input("enableRtc")]
         public Input<bool>? EnableRtc { get; set; }
 
         /// <summary>
-        /// . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        /// . Field `GroupName` has been deprecated from provider version 1.245.0. New field `DiskReplicaGroupName` instead.
         /// </summary>
         [Input("groupName")]
         [Obsolete(@"Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.")]
@@ -272,7 +254,7 @@ namespace Pulumi.AliCloud.Ebs
         /// - true: Start data synchronization immediately.
         /// - false: Data Synchronization starts after the RPO time period.
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Input("oneShot")]
         public Input<bool>? OneShot { get; set; }
@@ -296,7 +278,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        /// Specifies whether to enable the reverse replication sub-feature. Valid values: `True` and `False`. Default value: `True`.
         /// </summary>
         [Input("reverseReplicate")]
         public Input<bool>? ReverseReplicate { get; set; }
@@ -321,24 +303,6 @@ namespace Pulumi.AliCloud.Ebs
 
         /// <summary>
         /// The status of the consistent replication group. Possible values:
-        /// - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-        /// - creating: creating.
-        /// - created: created.
-        /// - create_failed: creation failed.
-        /// - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-        /// - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-        /// - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-        /// - stopping: stopping.
-        /// - stopped: stopped.
-        /// - stop_failed: Stop failed.
-        /// - Failover: failover.
-        /// - Failed: failover completed.
-        /// - failover_failed: failover failed.
-        /// - Reprotection: In reverse copy operation.
-        /// - reprotect_failed: reverse replication failed.
-        /// - deleting: deleting.
-        /// - delete_failed: delete failed.
-        /// - deleted: deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -390,13 +354,13 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? DiskReplicaGroupName { get; set; }
 
         /// <summary>
-        /// Whether to enable replication time control. Default value: false.
+        /// Whether to enable replication time control. Default value: `False`.
         /// </summary>
         [Input("enableRtc")]
         public Input<bool>? EnableRtc { get; set; }
 
         /// <summary>
-        /// . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+        /// . Field `GroupName` has been deprecated from provider version 1.245.0. New field `DiskReplicaGroupName` instead.
         /// </summary>
         [Input("groupName")]
         [Obsolete(@"Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.")]
@@ -407,7 +371,7 @@ namespace Pulumi.AliCloud.Ebs
         /// - true: Start data synchronization immediately.
         /// - false: Data Synchronization starts after the RPO time period.
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Input("oneShot")]
         public Input<bool>? OneShot { get; set; }
@@ -431,7 +395,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        /// Specifies whether to enable the reverse replication sub-feature. Valid values: `True` and `False`. Default value: `True`.
         /// </summary>
         [Input("reverseReplicate")]
         public Input<bool>? ReverseReplicate { get; set; }
@@ -456,24 +420,6 @@ namespace Pulumi.AliCloud.Ebs
 
         /// <summary>
         /// The status of the consistent replication group. Possible values:
-        /// - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-        /// - creating: creating.
-        /// - created: created.
-        /// - create_failed: creation failed.
-        /// - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-        /// - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-        /// - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-        /// - stopping: stopping.
-        /// - stopped: stopped.
-        /// - stop_failed: Stop failed.
-        /// - Failover: failover.
-        /// - Failed: failover completed.
-        /// - failover_failed: failover failed.
-        /// - Reprotection: In reverse copy operation.
-        /// - reprotect_failed: reverse replication failed.
-        /// - deleting: deleting.
-        /// - delete_failed: delete failed.
-        /// - deleted: deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

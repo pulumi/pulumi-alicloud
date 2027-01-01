@@ -108,7 +108,7 @@ type RegistryEnterpriseRepo struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The name of the namespace to which the image repository belongs.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// The ID of the repository.
+	// (String) The ID of the repository.
 	RepoId pulumi.StringOutput `pulumi:"repoId"`
 	// The type of the repository. Valid values:
 	// - `PUBLIC`: The repository is a public repository.
@@ -170,7 +170,7 @@ type registryEnterpriseRepoState struct {
 	Name *string `pulumi:"name"`
 	// The name of the namespace to which the image repository belongs.
 	Namespace *string `pulumi:"namespace"`
-	// The ID of the repository.
+	// (String) The ID of the repository.
 	RepoId *string `pulumi:"repoId"`
 	// The type of the repository. Valid values:
 	// - `PUBLIC`: The repository is a public repository.
@@ -191,7 +191,7 @@ type RegistryEnterpriseRepoState struct {
 	Name pulumi.StringPtrInput
 	// The name of the namespace to which the image repository belongs.
 	Namespace pulumi.StringPtrInput
-	// The ID of the repository.
+	// (String) The ID of the repository.
 	RepoId pulumi.StringPtrInput
 	// The type of the repository. Valid values:
 	// - `PUBLIC`: The repository is a public repository.
@@ -359,7 +359,7 @@ func (o RegistryEnterpriseRepoOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseRepo) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The ID of the repository.
+// (String) The ID of the repository.
 func (o RegistryEnterpriseRepoOutput) RepoId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseRepo) pulumi.StringOutput { return v.RepoId }).(pulumi.StringOutput)
 }

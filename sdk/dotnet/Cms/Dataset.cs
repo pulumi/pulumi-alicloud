@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Cms
     public partial class Dataset : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -97,19 +97,19 @@ namespace Pulumi.AliCloud.Cms
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The schema definition of the dataset, in JSON format.
+        /// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `Type`, for example `{"metric":{"type":"text"}}`.
         /// </summary>
         [Output("schema")]
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// The last modified time of the resource.
+        /// (String) The last modified time of the resource.
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The schema definition of the dataset, in JSON format.
+        /// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `Type`, for example `{"metric":{"type":"text"}}`.
         /// </summary>
         [Input("schema", required: true)]
         public Input<string> Schema { get; set; } = null!;
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class DatasetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -217,19 +217,19 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The schema definition of the dataset, in JSON format.
+        /// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `Type`, for example `{"metric":{"type":"text"}}`.
         /// </summary>
         [Input("schema")]
         public Input<string>? Schema { get; set; }
 
         /// <summary>
-        /// The last modified time of the resource.
+        /// (String) The last modified time of the resource.
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }

@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public partial class Portfolio : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the portfolio
+        /// (String) The creation time of the portfolio
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the portfolio
+        /// (String) The ARN of the portfolio
         /// </summary>
         [Output("portfolioArn")]
         public Output<string> PortfolioArn { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public sealed class PortfolioState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the portfolio
+        /// (String) The creation time of the portfolio
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ARN of the portfolio
+        /// (String) The ARN of the portfolio
         /// </summary>
         [Input("portfolioArn")]
         public Input<string>? PortfolioArn { get; set; }

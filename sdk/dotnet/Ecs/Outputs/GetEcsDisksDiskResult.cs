@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsDisksDiskResult
     {
         /// <summary>
-        /// A mount of time.
+        /// (String) A mount of time.
         /// </summary>
         public readonly string AttachedTime;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
-        /// Disk category. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `CloudAuto`, `CloudEssdEntry`.
+        /// Disk category. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `CloudAuto`, `CloudEssdEntry`, `CloudRegionalDiskAuto`.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// Disk creation time.
+        /// (String) Disk creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
@@ -42,19 +42,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly bool DeleteWithInstance;
         /// <summary>
-        /// Disk description.
+        /// (String) Disk description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Disk detachment time.
+        /// (String) Disk detachment time.
         /// </summary>
         public readonly string DetachedTime;
         /// <summary>
-        /// The mount point of the disk.
+        /// (String) The mount point of the disk.
         /// </summary>
         public readonly string Device;
         /// <summary>
-        /// ID of the disk.
+        /// (String) ID of the disk.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
@@ -78,19 +78,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Encrypted;
         /// <summary>
-        /// The time when the subscription disk expires.
+        /// (String) The time when the subscription disk expires.
         /// </summary>
         public readonly string ExpirationTime;
         /// <summary>
-        /// The time when the subscription disk expires.
+        /// (String) The time when the subscription disk expires.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// ID of the disk.
+        /// (String) ID of the disk.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+        /// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
@@ -98,15 +98,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The maximum number of read and write operations per second.
+        /// (Int) The maximum number of read and write operations per second.
         /// </summary>
         public readonly int Iops;
         /// <summary>
-        /// The maximum number of read operations per second.
+        /// (Int) The maximum number of read operations per second.
         /// </summary>
         public readonly int IopsRead;
         /// <summary>
-        /// The maximum number of write operations per second.
+        /// (Int) The maximum number of write operations per second.
         /// </summary>
         public readonly int IopsWrite;
         /// <summary>
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string KmsKeyId;
         /// <summary>
-        /// Number of instances mounted on shared storage.
+        /// (Int) Number of instances mounted on shared storage.
         /// </summary>
         public readonly int MountInstanceNum;
         /// <summary>
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsDisksDiskMountInstanceResult> MountInstances;
         /// <summary>
-        /// Disk name.
+        /// (String) Disk name.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Performance levels of ESSD cloud disk.
+        /// (String) Performance levels of ESSD cloud disk.
         /// </summary>
         public readonly string PerformanceLevel;
         /// <summary>
@@ -142,11 +142,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly bool Portable;
         /// <summary>
-        /// The product logo of the cloud market.
+        /// (String) The product logo of the cloud market.
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
-        /// Region ID the disk belongs to.
+        /// (String) Region ID the disk belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Disk size in GiB.
+        /// (Int) Disk size in GiB.
         /// </summary>
         public readonly int Size;
         /// <summary>
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Field `Type` has been deprecated from provider version 1.122.0. New field `DiskType` instead.
+        /// Field `Type` has been deprecated from provider version 1.122.0. New field `DiskType` instead. Valid values: `System`, `Data`, `All`.
         /// </summary>
         public readonly string Type;
         /// <summary>

@@ -128,20 +128,20 @@ export interface GetOpenSourcePermissionsResult {
      */
     readonly id: string;
     /**
-     * A list of Open Source Permission IDs.
+     * (List) A list of Open Source Permission IDs.
      */
     readonly ids: string[];
     /**
-     * Instance ID.
+     * (String) Instance ID.
      */
     readonly instanceId: string;
     readonly outputFile?: string;
     /**
-     * A list of Open Source Permission Entries. Each element contains the following attributes:
+     * A list of Open Source Permission Entries.
      */
     readonly permissions: outputs.amqp.GetOpenSourcePermissionsPermission[];
     /**
-     * Username.
+     * (String) Username.
      */
     readonly userName: string;
 }

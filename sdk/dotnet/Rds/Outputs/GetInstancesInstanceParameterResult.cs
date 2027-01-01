@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetInstancesInstanceParameterResult
     {
         /// <summary>
-        /// The value range of the parameter.
+        /// (String) The value range of the parameter.
         /// </summary>
         public readonly string CheckingCode;
         /// <summary>
-        /// Indicates whether the parameter can be modified. Valid values: true | false
+        /// (String) Indicates whether the parameter can be modified. Valid values: `True` | false
         /// </summary>
         public readonly string ForceModify;
         /// <summary>
-        /// Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+        /// (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `True` | false
         /// </summary>
         public readonly string ForceRestart;
         /// <summary>
-        /// The description of the parameter.
+        /// (String) The description of the parameter.
         /// </summary>
         public readonly string ParameterDescription;
         /// <summary>
-        /// The name of the parameter.
+        /// (String) The name of the parameter.
         /// </summary>
         public readonly string ParameterName;
         /// <summary>
-        /// The default value of the parameter.
+        /// (String) The default value of the parameter.
         /// </summary>
         public readonly string ParameterValue;
 

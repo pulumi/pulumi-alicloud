@@ -19,14 +19,14 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
     public static final MetricRuleBlackListState Empty = new MetricRuleBlackListState();
 
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -34,14 +34,14 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * @return (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -124,14 +124,14 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the blacklist policy.
+     * (String) The ID of the blacklist policy.
      * 
      */
     @Import(name="metricRuleBlackListId")
     private @Nullable Output<String> metricRuleBlackListId;
 
     /**
-     * @return The ID of the blacklist policy.
+     * @return (String) The ID of the blacklist policy.
      * 
      */
     public Optional<Output<String>> metricRuleBlackListId() {
@@ -199,14 +199,14 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     @Import(name="scopeValues")
     private @Nullable Output<List<String>> scopeValues;
 
     /**
-     * @return Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * @return Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     public Optional<Output<List<String>>> scopeValues() {
@@ -214,14 +214,14 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+     * (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+     * @return (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -266,7 +266,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+         * @param createTime (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+         * @param createTime (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param metricRuleBlackListId The ID of the blacklist policy.
+         * @param metricRuleBlackListId (String) The ID of the blacklist policy.
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param metricRuleBlackListId The ID of the blacklist policy.
+         * @param metricRuleBlackListId (String) The ID of the blacklist policy.
          * 
          * @return builder
          * 
@@ -538,7 +538,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scopeValues Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+         * @param scopeValues Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
          * 
          * @return builder
          * 
@@ -549,7 +549,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scopeValues Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+         * @param scopeValues Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
          * 
          * @return builder
          * 
@@ -559,7 +559,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scopeValues Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+         * @param scopeValues Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
          * 
          * @return builder
          * 
@@ -569,7 +569,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param updateTime Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+         * @param updateTime (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -580,7 +580,7 @@ public final class MetricRuleBlackListState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param updateTime Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+         * @param updateTime (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
          * 
          * @return builder
          * 

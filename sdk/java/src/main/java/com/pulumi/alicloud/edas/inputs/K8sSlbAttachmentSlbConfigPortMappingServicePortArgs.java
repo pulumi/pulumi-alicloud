@@ -31,14 +31,14 @@ public final class K8sSlbAttachmentSlbConfigPortMappingServicePortArgs extends c
     }
 
     /**
-     * The protocol of k8s service, values can be &#39;TCP&#39; or &#39;UDP&#39;.
+     * The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return The protocol of k8s service, values can be &#39;TCP&#39; or &#39;UDP&#39;.
+     * @return The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
      * 
      */
     public Output<String> protocol() {
@@ -108,7 +108,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingServicePortArgs extends c
         }
 
         /**
-         * @param protocol The protocol of k8s service, values can be &#39;TCP&#39; or &#39;UDP&#39;.
+         * @param protocol The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingServicePortArgs extends c
         }
 
         /**
-         * @param protocol The protocol of k8s service, values can be &#39;TCP&#39; or &#39;UDP&#39;.
+         * @param protocol The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
          * 
          * @return builder
          * 

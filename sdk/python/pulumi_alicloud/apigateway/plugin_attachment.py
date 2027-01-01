@@ -26,10 +26,10 @@ class PluginAttachmentArgs:
         """
         The set of arguments for constructing a PluginAttachment resource.
 
-        :param pulumi.Input[_builtins.str] api_id: The api_id that plugin attaches to.
+        :param pulumi.Input[_builtins.str] api_id: The `api_id` that plugin attaches to.
         :param pulumi.Input[_builtins.str] group_id: The group that the api belongs to.
         :param pulumi.Input[_builtins.str] plugin_id: The plugin that attaches to the api.
-        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to.
+        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         pulumi.set(__self__, "api_id", api_id)
         pulumi.set(__self__, "group_id", group_id)
@@ -40,7 +40,7 @@ class PluginAttachmentArgs:
     @pulumi.getter(name="apiId")
     def api_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The api_id that plugin attaches to.
+        The `api_id` that plugin attaches to.
         """
         return pulumi.get(self, "api_id")
 
@@ -76,7 +76,7 @@ class PluginAttachmentArgs:
     @pulumi.getter(name="stageName")
     def stage_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Stage that the plugin attaches to.
+        Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         return pulumi.get(self, "stage_name")
 
@@ -95,10 +95,10 @@ class _PluginAttachmentState:
         """
         Input properties used for looking up and filtering PluginAttachment resources.
 
-        :param pulumi.Input[_builtins.str] api_id: The api_id that plugin attaches to.
+        :param pulumi.Input[_builtins.str] api_id: The `api_id` that plugin attaches to.
         :param pulumi.Input[_builtins.str] group_id: The group that the api belongs to.
         :param pulumi.Input[_builtins.str] plugin_id: The plugin that attaches to the api.
-        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to.
+        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         if api_id is not None:
             pulumi.set(__self__, "api_id", api_id)
@@ -113,7 +113,7 @@ class _PluginAttachmentState:
     @pulumi.getter(name="apiId")
     def api_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The api_id that plugin attaches to.
+        The `api_id` that plugin attaches to.
         """
         return pulumi.get(self, "api_id")
 
@@ -149,7 +149,7 @@ class _PluginAttachmentState:
     @pulumi.getter(name="stageName")
     def stage_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Stage that the plugin attaches to.
+        Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         return pulumi.get(self, "stage_name")
 
@@ -247,13 +247,21 @@ class PluginAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Api Gateway Plugin Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:apigateway/pluginAttachment:PluginAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_id: The api_id that plugin attaches to.
+        :param pulumi.Input[_builtins.str] api_id: The `api_id` that plugin attaches to.
         :param pulumi.Input[_builtins.str] group_id: The group that the api belongs to.
         :param pulumi.Input[_builtins.str] plugin_id: The plugin that attaches to the api.
-        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to.
+        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         ...
     @overload
@@ -339,6 +347,14 @@ class PluginAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Api Gateway Plugin Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:apigateway/pluginAttachment:PluginAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PluginAttachmentArgs args: The arguments to use to populate this resource's properties.
@@ -401,10 +417,10 @@ class PluginAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_id: The api_id that plugin attaches to.
+        :param pulumi.Input[_builtins.str] api_id: The `api_id` that plugin attaches to.
         :param pulumi.Input[_builtins.str] group_id: The group that the api belongs to.
         :param pulumi.Input[_builtins.str] plugin_id: The plugin that attaches to the api.
-        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to.
+        :param pulumi.Input[_builtins.str] stage_name: Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -434,7 +450,7 @@ class PluginAttachment(pulumi.CustomResource):
     @pulumi.getter(name="apiId")
     def api_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The api_id that plugin attaches to.
+        The `api_id` that plugin attaches to.
         """
         return pulumi.get(self, "api_id")
 
@@ -458,7 +474,7 @@ class PluginAttachment(pulumi.CustomResource):
     @pulumi.getter(name="stageName")
     def stage_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Stage that the plugin attaches to.
+        Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         """
         return pulumi.get(self, "stage_name")
 

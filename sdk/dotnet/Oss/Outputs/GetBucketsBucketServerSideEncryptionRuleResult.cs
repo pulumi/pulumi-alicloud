@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketServerSideEncryptionRuleResult
     {
         /// <summary>
-        /// The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+        /// (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
         /// </summary>
         public readonly string KmsMasterKeyId;
         /// <summary>
-        /// The server-side encryption algorithm to use.
+        /// (String) The server-side encryption algorithm to use.
         /// </summary>
         public readonly string SseAlgorithm;
 

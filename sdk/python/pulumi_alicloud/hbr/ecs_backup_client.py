@@ -34,7 +34,9 @@ class EcsBackupClientArgs:
         The set of arguments for constructing a EcsBackupClient resource.
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance.
-        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+               
+               > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         :param pulumi.Input[_builtins.str] data_proxy_setting: The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
         :param pulumi.Input[_builtins.str] max_cpu_core: The number of CPU cores used by a single backup task, 0 means no restrictions.
         :param pulumi.Input[_builtins.str] max_worker: The number of concurrent jobs for a single backup task, 0 means no restrictions.
@@ -42,7 +44,7 @@ class EcsBackupClientArgs:
         :param pulumi.Input[_builtins.str] proxy_password: The password of custom data plane proxy server.
         :param pulumi.Input[_builtins.str] proxy_port: Custom data plane proxy server host port.
         :param pulumi.Input[_builtins.str] proxy_user: The username of custom data plane proxy server.
-        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         :param pulumi.Input[_builtins.bool] use_https: Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
         """
         pulumi.set(__self__, "instance_id", instance_id)
@@ -83,7 +85,9 @@ class EcsBackupClientArgs:
     @pulumi.getter(name="dataNetworkType")
     def data_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+
+        > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         """
         return pulumi.get(self, "data_network_type")
 
@@ -179,7 +183,7 @@ class EcsBackupClientArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         """
         return pulumi.get(self, "status")
 
@@ -217,7 +221,9 @@ class _EcsBackupClientState:
         """
         Input properties used for looking up and filtering EcsBackupClient resources.
 
-        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+               
+               > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         :param pulumi.Input[_builtins.str] data_proxy_setting: The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance.
         :param pulumi.Input[_builtins.str] max_cpu_core: The number of CPU cores used by a single backup task, 0 means no restrictions.
@@ -226,7 +232,7 @@ class _EcsBackupClientState:
         :param pulumi.Input[_builtins.str] proxy_password: The password of custom data plane proxy server.
         :param pulumi.Input[_builtins.str] proxy_port: Custom data plane proxy server host port.
         :param pulumi.Input[_builtins.str] proxy_user: The username of custom data plane proxy server.
-        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         :param pulumi.Input[_builtins.bool] use_https: Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
         """
         if data_network_type is not None:
@@ -256,7 +262,9 @@ class _EcsBackupClientState:
     @pulumi.getter(name="dataNetworkType")
     def data_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+
+        > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         """
         return pulumi.get(self, "data_network_type")
 
@@ -364,7 +372,7 @@ class _EcsBackupClientState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         """
         return pulumi.get(self, "status")
 
@@ -408,7 +416,7 @@ class EcsBackupClient(pulumi.CustomResource):
 
         For information about Hybrid Backup Recovery (HBR) Ecs Backup Client and how to use it, see [What is Ecs Backup Client](https://www.alibabacloud.com/help/doc-detail/186570.htm).
 
-        > **NOTE:** Available in v1.132.0+.
+        > **NOTE:** Available since v1.132.0+.
 
         ## Example Usage
 
@@ -460,7 +468,8 @@ class EcsBackupClient(pulumi.CustomResource):
 
         ## Notice
 
-        > **Note:** Please read the following precautions carefully before deleting a client:
+        > **NOTE:** Please read the following precautions carefully before deleting a client:
+
         1. You cannot delete active clients that have received heartbeat packets within one hour.
         2. You can make the client inactive by change the status of client to `STOPPED`.
         3. The resources bound to the client will be deleted in cascade, including:
@@ -479,7 +488,9 @@ class EcsBackupClient(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+               
+               > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         :param pulumi.Input[_builtins.str] data_proxy_setting: The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance.
         :param pulumi.Input[_builtins.str] max_cpu_core: The number of CPU cores used by a single backup task, 0 means no restrictions.
@@ -488,7 +499,7 @@ class EcsBackupClient(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] proxy_password: The password of custom data plane proxy server.
         :param pulumi.Input[_builtins.str] proxy_port: Custom data plane proxy server host port.
         :param pulumi.Input[_builtins.str] proxy_user: The username of custom data plane proxy server.
-        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         :param pulumi.Input[_builtins.bool] use_https: Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
         """
         ...
@@ -502,7 +513,7 @@ class EcsBackupClient(pulumi.CustomResource):
 
         For information about Hybrid Backup Recovery (HBR) Ecs Backup Client and how to use it, see [What is Ecs Backup Client](https://www.alibabacloud.com/help/doc-detail/186570.htm).
 
-        > **NOTE:** Available in v1.132.0+.
+        > **NOTE:** Available since v1.132.0+.
 
         ## Example Usage
 
@@ -554,7 +565,8 @@ class EcsBackupClient(pulumi.CustomResource):
 
         ## Notice
 
-        > **Note:** Please read the following precautions carefully before deleting a client:
+        > **NOTE:** Please read the following precautions carefully before deleting a client:
+
         1. You cannot delete active clients that have received heartbeat packets within one hour.
         2. You can make the client inactive by change the status of client to `STOPPED`.
         3. The resources bound to the client will be deleted in cascade, including:
@@ -647,7 +659,9 @@ class EcsBackupClient(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        :param pulumi.Input[_builtins.str] data_network_type: The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+               
+               > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         :param pulumi.Input[_builtins.str] data_proxy_setting: The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance.
         :param pulumi.Input[_builtins.str] max_cpu_core: The number of CPU cores used by a single backup task, 0 means no restrictions.
@@ -656,7 +670,7 @@ class EcsBackupClient(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] proxy_password: The password of custom data plane proxy server.
         :param pulumi.Input[_builtins.str] proxy_port: Custom data plane proxy server host port.
         :param pulumi.Input[_builtins.str] proxy_user: The username of custom data plane proxy server.
-        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        :param pulumi.Input[_builtins.str] status: Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         :param pulumi.Input[_builtins.bool] use_https: Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -708,7 +722,9 @@ class EcsBackupClient(pulumi.CustomResource):
     @pulumi.getter(name="dataNetworkType")
     def data_network_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+
+        > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         """
         return pulumi.get(self, "data_network_type")
 
@@ -780,7 +796,7 @@ class EcsBackupClient(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         """
         return pulumi.get(self, "status")
 

@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
     public sealed class JobStatusFailureArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Job failure time
+        /// (Int) Job failure time
         /// </summary>
         [Input("failedAt")]
         public Input<int>? FailedAt { get; set; }
 
         /// <summary>
-        /// Failure Information Details
+        /// (String) Failure Information Details
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// Failure Reason
+        /// (String) Failure Reason
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }

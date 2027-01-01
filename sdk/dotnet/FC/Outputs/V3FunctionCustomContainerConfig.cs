@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
         public readonly Outputs.V3FunctionCustomContainerConfigAccelerationInfo? AccelerationInfo;
         /// <summary>
-        /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        /// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         /// </summary>
         [Obsolete(@"Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)")]
         public readonly string? AccelerationType;
@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.V3FunctionCustomContainerConfigRegistryConfig? RegistryConfig;
         /// <summary>
-        /// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        /// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         /// </summary>
         public readonly string? ResolvedImageUri;
 

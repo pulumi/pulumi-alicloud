@@ -64,7 +64,7 @@ class GetDataLimitsResult:
     @pulumi.getter
     def limits(self) -> Sequence['outputs.GetDataLimitsLimitResult']:
         """
-        A list of Sddp Data Limits. Each element contains the following attributes:
+        A list of Sddp Data Limits.
         """
         return pulumi.get(self, "limits")
 
@@ -77,7 +77,7 @@ class GetDataLimitsResult:
     @pulumi.getter(name="parentId")
     def parent_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the data asset.
+        (String) The ID of the data asset.
         """
         return pulumi.get(self, "parent_id")
 
@@ -85,7 +85,7 @@ class GetDataLimitsResult:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> Optional[_builtins.str]:
         """
-        The type of the service to which the data asset belongs.
+        (String) The type of the service to which the data asset belongs.
         """
         return pulumi.get(self, "resource_type")
 

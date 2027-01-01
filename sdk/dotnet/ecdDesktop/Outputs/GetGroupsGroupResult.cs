@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.ecdDesktop.Outputs
     public sealed class GetGroupsGroupResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Whether cloud desktops can be automatically created for the subscription desktop group.
+        /// (Int) Whether cloud desktops can be automatically created for the subscription desktop group.
         /// </summary>
         public readonly int AllowAutoSetup;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The number of cloud desktops that are reserved in the desktop group.
+        /// (Int) The number of cloud desktops that are reserved in the desktop group.
         /// </summary>
         public readonly int AllowBufferCount;
         /// <summary>
-        /// The ID of the desktop template.
+        /// (String) The ID of the desktop template.
         /// </summary>
         public readonly string BundleId;
         /// <summary>
-        /// The remarks of the desktop group.
+        /// (String) The remarks of the desktop group.
         /// </summary>
         public readonly string Comments;
         /// <summary>
-        /// The number of vCPUs.
+        /// (Int) The number of vCPUs.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        /// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Alibaba Cloud account that created the desktop group.
+        /// (String) The ID of the Alibaba Cloud account that created the desktop group.
         /// </summary>
         public readonly string Creator;
         /// <summary>
-        /// The category of the data disk.
+        /// (String) The category of the data disk.
         /// </summary>
         public readonly string DataDiskCategory;
         /// <summary>
-        /// The size of the data disk. Unit: GiB.
+        /// (String) The size of the data disk. Unit: GiB.
         /// </summary>
         public readonly string DataDiskSize;
         /// <summary>
@@ -58,51 +58,51 @@ namespace Pulumi.AliCloud.ecdDesktop.Outputs
         /// </summary>
         public readonly string DesktopGroupName;
         /// <summary>
-        /// The ID of the directory.
+        /// (String) The ID of the directory.
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The type of the directory.
+        /// (String) The type of the directory.
         /// </summary>
         public readonly string DirectoryType;
         /// <summary>
-        /// The number of end users authorized to use the desktop group.
+        /// (Int) The number of end users authorized to use the desktop group.
         /// </summary>
         public readonly int EndUserCount;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The list of IDs of the end users authorized to use the desktop group.
+        /// (List) The list of IDs of the end users authorized to use the desktop group.
         /// </summary>
         public readonly ImmutableArray<string> EndUserIds;
         /// <summary>
-        /// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        /// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The number of GPUs.
+        /// (Float) The number of GPUs.
         /// </summary>
         public readonly double GpuCount;
         /// <summary>
-        /// The GPU specifications.
+        /// (String) The GPU specifications.
         /// </summary>
         public readonly string GpuSpec;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The retention duration of a session after it is disconnected. Unit: milliseconds.
+        /// (Int) The retention duration of a session after it is disconnected. Unit: milliseconds.
         /// </summary>
         public readonly int KeepDuration;
         /// <summary>
-        /// The maximum number of cloud desktops that the desktop group can contain.
+        /// (Int) The maximum number of cloud desktops that the desktop group can contain.
         /// </summary>
         public readonly int MaxDesktopsCount;
         /// <summary>
-        /// The memory size. Unit: MiB.
+        /// (Int) The memory size. Unit: MiB.
         /// </summary>
         public readonly int Memory;
         /// <summary>
-        /// The minimum number of cloud desktops that the desktop group automatically creates.
+        /// (Int) The minimum number of cloud desktops that the desktop group automatically creates.
         /// </summary>
         public readonly int MinDesktopsCount;
         /// <summary>
@@ -110,39 +110,39 @@ namespace Pulumi.AliCloud.ecdDesktop.Outputs
         /// </summary>
         public readonly string OfficeSiteId;
         /// <summary>
-        /// The name of the office network.
+        /// (String) The name of the office network.
         /// </summary>
         public readonly string OfficeSiteName;
         /// <summary>
-        /// The type of the account system of the office network.
+        /// (String) The type of the account system of the office network.
         /// </summary>
         public readonly string OfficeSiteType;
         /// <summary>
-        /// The name of the desktop template.
+        /// (String) The name of the desktop template.
         /// </summary>
         public readonly string OwnBundleName;
         /// <summary>
-        /// The billing method.
+        /// (String) The billing method.
         /// </summary>
         public readonly string PayType;
         /// <summary>
-        /// The ID of the policy group.
+        /// (String) The ID of the policy group.
         /// </summary>
         public readonly string PolicyGroupId;
         /// <summary>
-        /// The name of the policy group.
+        /// (String) The name of the policy group.
         /// </summary>
         public readonly string PolicyGroupName;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The type of the resource.
+        /// (Int) The type of the resource.
         /// </summary>
         public readonly int ResType;
         /// <summary>
-        /// The category of the system disk.
+        /// (String) The category of the system disk.
         /// </summary>
         public readonly string SystemDiskCategory;
         /// <summary>
-        /// The size of the system disk. Unit: GiB.
+        /// (Int) The size of the system disk. Unit: GiB.
         /// </summary>
         public readonly int SystemDiskSize;
 

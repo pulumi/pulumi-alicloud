@@ -10,35 +10,19 @@ import * as utilities from "../utilities";
  * This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
  *
  * > **NOTE:** Available since v1.86.0.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * // Declare the function
- * const kmsSecretsDs = alicloud.kms.getSecrets({
- *     fetchTags: true,
- *     nameRegex: "name_regex",
- *     tags: {
- *         "k-aa": "v-aa",
- *         "k-bb": "v-bb",
- *     },
- * });
- * export const firstSecretId = kmsSecretsDs.then(kmsSecretsDs => kmsSecretsDs.secrets?.[0]?.id);
- * ```
  */
 export function getSecrets(args?: GetSecretsArgs, opts?: pulumi.InvokeOptions): Promise<GetSecretsResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("alicloud:kms/getSecrets:getSecrets", {
+        "dkmsInstanceId": args.dkmsInstanceId,
         "enableDetails": args.enableDetails,
         "fetchTags": args.fetchTags,
         "filters": args.filters,
         "ids": args.ids,
         "nameRegex": args.nameRegex,
         "outputFile": args.outputFile,
+        "secretType": args.secretType,
         "tags": args.tags,
     }, opts);
 }
@@ -47,6 +31,10 @@ export function getSecrets(args?: GetSecretsArgs, opts?: pulumi.InvokeOptions): 
  * A collection of arguments for invoking getSecrets.
  */
 export interface GetSecretsArgs {
+    /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     */
+    dkmsInstanceId?: string;
     /**
      * Default to `false`. Set it to true can output more details.
      */
@@ -58,20 +46,25 @@ export interface GetSecretsArgs {
     /**
      * The secret filter. The filter consists of one or more key-value pairs.
      * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
      */
     filters?: string;
     /**
-     * A list of KMS Secret ids. The value is same as KMS secret_name.
+     * A list of KMS Secret ids. The value is same as KMS `secretName`.
      */
     ids?: string[];
     /**
-     * A regex string to filter the results by the KMS secret_name.
+     * A regex string to filter the results by the KMS `secretName`.
      */
     nameRegex?: string;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: string;
+    /**
+     * Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+     */
+    secretType?: string;
     /**
      * A mapping of tags to assign to the resource, and can be used to filter secrets.
      */
@@ -82,6 +75,7 @@ export interface GetSecretsArgs {
  * A collection of values returned by getSecrets.
  */
 export interface GetSecretsResult {
+    readonly dkmsInstanceId?: string;
     readonly enableDetails?: boolean;
     readonly fetchTags?: boolean;
     readonly filters?: string;
@@ -90,21 +84,25 @@ export interface GetSecretsResult {
      */
     readonly id: string;
     /**
-     * A list of Kms Secret ids. The value is same as KMS secret_name.
+     * (List) A list of Kms Secret ids. The value is same as KMS `secretName`.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of KMS Secret names.
+     * (List) A list of KMS Secret names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of KMS Secrets. Each element contains the following attributes:
+     * (String, Available since v1.124.0)  The type of the secret.
+     */
+    readonly secretType?: string;
+    /**
+     * A list of KMS Secrets.
      */
     readonly secrets: outputs.kms.GetSecretsSecret[];
     /**
-     * A mapping of tags to assign to the resource.
+     * (Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }
@@ -112,35 +110,19 @@ export interface GetSecretsResult {
  * This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
  *
  * > **NOTE:** Available since v1.86.0.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * // Declare the function
- * const kmsSecretsDs = alicloud.kms.getSecrets({
- *     fetchTags: true,
- *     nameRegex: "name_regex",
- *     tags: {
- *         "k-aa": "v-aa",
- *         "k-bb": "v-bb",
- *     },
- * });
- * export const firstSecretId = kmsSecretsDs.then(kmsSecretsDs => kmsSecretsDs.secrets?.[0]?.id);
- * ```
  */
 export function getSecretsOutput(args?: GetSecretsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSecretsResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("alicloud:kms/getSecrets:getSecrets", {
+        "dkmsInstanceId": args.dkmsInstanceId,
         "enableDetails": args.enableDetails,
         "fetchTags": args.fetchTags,
         "filters": args.filters,
         "ids": args.ids,
         "nameRegex": args.nameRegex,
         "outputFile": args.outputFile,
+        "secretType": args.secretType,
         "tags": args.tags,
     }, opts);
 }
@@ -149,6 +131,10 @@ export function getSecretsOutput(args?: GetSecretsOutputArgs, opts?: pulumi.Invo
  * A collection of arguments for invoking getSecrets.
  */
 export interface GetSecretsOutputArgs {
+    /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     */
+    dkmsInstanceId?: pulumi.Input<string | undefined>;
     /**
      * Default to `false`. Set it to true can output more details.
      */
@@ -160,20 +146,25 @@ export interface GetSecretsOutputArgs {
     /**
      * The secret filter. The filter consists of one or more key-value pairs.
      * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
      */
     filters?: pulumi.Input<string | undefined>;
     /**
-     * A list of KMS Secret ids. The value is same as KMS secret_name.
+     * A list of KMS Secret ids. The value is same as KMS `secretName`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A regex string to filter the results by the KMS secret_name.
+     * A regex string to filter the results by the KMS `secretName`.
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+     */
+    secretType?: pulumi.Input<string | undefined>;
     /**
      * A mapping of tags to assign to the resource, and can be used to filter secrets.
      */

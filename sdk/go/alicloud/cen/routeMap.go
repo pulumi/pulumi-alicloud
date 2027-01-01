@@ -105,6 +105,9 @@ import (
 //					exampleShInstanceAttachment.ChildInstanceId,
 //				},
 //				DestinationInstanceIdsReverseMatch: pulumi.Bool(false),
+//				DestinationRegionIds: pulumi.StringArray{
+//					pulumi.String(destinationRegion),
+//				},
 //				SourceRouteTableIds: pulumi.StringArray{
 //					exampleHz.RouteTableId,
 //				},
@@ -162,31 +165,33 @@ import (
 type RouteMap struct {
 	pulumi.CustomResourceState
 
-	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
 	AsPathMatchMode pulumi.StringPtrOutput `pulumi:"asPathMatchMode"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringOutput `pulumi:"cenId"`
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId pulumi.StringOutput `pulumi:"cenRegionId"`
-	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
 	CidrMatchMode pulumi.StringPtrOutput `pulumi:"cidrMatchMode"`
-	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
 	CommunityMatchMode pulumi.StringPtrOutput `pulumi:"communityMatchMode"`
-	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
 	CommunityOperateMode pulumi.StringPtrOutput `pulumi:"communityOperateMode"`
 	// The description of the route map.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+	// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
 	DestinationChildInstanceTypes pulumi.StringArrayOutput `pulumi:"destinationChildInstanceTypes"`
 	// A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
 	DestinationCidrBlocks pulumi.StringArrayOutput `pulumi:"destinationCidrBlocks"`
 	// A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds pulumi.StringArrayOutput `pulumi:"destinationInstanceIds"`
-	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	DestinationInstanceIdsReverseMatch pulumi.BoolPtrOutput `pulumi:"destinationInstanceIdsReverseMatch"`
+	// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+	DestinationRegionIds pulumi.StringArrayOutput `pulumi:"destinationRegionIds"`
 	// A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
 	DestinationRouteTableIds pulumi.StringArrayOutput `pulumi:"destinationRouteTableIds"`
-	// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+	// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
 	MapResult pulumi.StringOutput `pulumi:"mapResult"`
 	// A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
 	MatchAsns pulumi.StringArrayOutput `pulumi:"matchAsns"`
@@ -202,25 +207,25 @@ type RouteMap struct {
 	PrependAsPaths pulumi.StringArrayOutput `pulumi:"prependAsPaths"`
 	// The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
 	Priority pulumi.IntOutput `pulumi:"priority"`
-	// ID of the RouteMap. It is available in 1.161.0+.
+	// (String) ID of the RouteMap. It is available in 1.161.0+.
 	RouteMapId pulumi.StringOutput `pulumi:"routeMapId"`
-	// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+	// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
 	RouteTypes pulumi.StringArrayOutput `pulumi:"routeTypes"`
-	// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+	// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
 	SourceChildInstanceTypes pulumi.StringArrayOutput `pulumi:"sourceChildInstanceTypes"`
 	// A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds pulumi.StringArrayOutput `pulumi:"sourceInstanceIds"`
-	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	SourceInstanceIdsReverseMatch pulumi.BoolPtrOutput `pulumi:"sourceInstanceIdsReverseMatch"`
 	// A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
 	SourceRegionIds pulumi.StringArrayOutput `pulumi:"sourceRegionIds"`
 	// A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
 	SourceRouteTableIds pulumi.StringArrayOutput `pulumi:"sourceRouteTableIds"`
-	// (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+	// (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
 	TransitRouterRouteTableId pulumi.StringOutput `pulumi:"transitRouterRouteTableId"`
-	// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+	// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection pulumi.StringOutput `pulumi:"transmitDirection"`
 }
 
@@ -269,31 +274,33 @@ func GetRouteMap(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RouteMap resources.
 type routeMapState struct {
-	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
 	AsPathMatchMode *string `pulumi:"asPathMatchMode"`
 	// The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId *string `pulumi:"cenRegionId"`
-	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
 	CidrMatchMode *string `pulumi:"cidrMatchMode"`
-	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
 	CommunityMatchMode *string `pulumi:"communityMatchMode"`
-	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
 	CommunityOperateMode *string `pulumi:"communityOperateMode"`
 	// The description of the route map.
 	Description *string `pulumi:"description"`
-	// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+	// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
 	DestinationChildInstanceTypes []string `pulumi:"destinationChildInstanceTypes"`
 	// A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
 	DestinationCidrBlocks []string `pulumi:"destinationCidrBlocks"`
 	// A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds []string `pulumi:"destinationInstanceIds"`
-	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	DestinationInstanceIdsReverseMatch *bool `pulumi:"destinationInstanceIdsReverseMatch"`
+	// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+	DestinationRegionIds []string `pulumi:"destinationRegionIds"`
 	// A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
 	DestinationRouteTableIds []string `pulumi:"destinationRouteTableIds"`
-	// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+	// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
 	MapResult *string `pulumi:"mapResult"`
 	// A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
 	MatchAsns []string `pulumi:"matchAsns"`
@@ -309,54 +316,56 @@ type routeMapState struct {
 	PrependAsPaths []string `pulumi:"prependAsPaths"`
 	// The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
 	Priority *int `pulumi:"priority"`
-	// ID of the RouteMap. It is available in 1.161.0+.
+	// (String) ID of the RouteMap. It is available in 1.161.0+.
 	RouteMapId *string `pulumi:"routeMapId"`
-	// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+	// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
 	RouteTypes []string `pulumi:"routeTypes"`
-	// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+	// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
 	SourceChildInstanceTypes []string `pulumi:"sourceChildInstanceTypes"`
 	// A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds []string `pulumi:"sourceInstanceIds"`
-	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	SourceInstanceIdsReverseMatch *bool `pulumi:"sourceInstanceIdsReverseMatch"`
 	// A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
 	SourceRegionIds []string `pulumi:"sourceRegionIds"`
 	// A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
 	SourceRouteTableIds []string `pulumi:"sourceRouteTableIds"`
-	// (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+	// (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
 	Status *string `pulumi:"status"`
 	// The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
 	TransitRouterRouteTableId *string `pulumi:"transitRouterRouteTableId"`
-	// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+	// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection *string `pulumi:"transmitDirection"`
 }
 
 type RouteMapState struct {
-	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
 	AsPathMatchMode pulumi.StringPtrInput
 	// The ID of the CEN instance.
 	CenId pulumi.StringPtrInput
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId pulumi.StringPtrInput
-	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
 	CidrMatchMode pulumi.StringPtrInput
-	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
 	CommunityMatchMode pulumi.StringPtrInput
-	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
 	CommunityOperateMode pulumi.StringPtrInput
 	// The description of the route map.
 	Description pulumi.StringPtrInput
-	// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+	// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
 	DestinationChildInstanceTypes pulumi.StringArrayInput
 	// A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
 	DestinationCidrBlocks pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds pulumi.StringArrayInput
-	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	DestinationInstanceIdsReverseMatch pulumi.BoolPtrInput
+	// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+	DestinationRegionIds pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
 	DestinationRouteTableIds pulumi.StringArrayInput
-	// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+	// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
 	MapResult pulumi.StringPtrInput
 	// A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
 	MatchAsns pulumi.StringArrayInput
@@ -372,25 +381,25 @@ type RouteMapState struct {
 	PrependAsPaths pulumi.StringArrayInput
 	// The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
 	Priority pulumi.IntPtrInput
-	// ID of the RouteMap. It is available in 1.161.0+.
+	// (String) ID of the RouteMap. It is available in 1.161.0+.
 	RouteMapId pulumi.StringPtrInput
-	// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+	// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
 	RouteTypes pulumi.StringArrayInput
-	// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+	// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
 	SourceChildInstanceTypes pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds pulumi.StringArrayInput
-	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	SourceInstanceIdsReverseMatch pulumi.BoolPtrInput
 	// A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
 	SourceRegionIds pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
 	SourceRouteTableIds pulumi.StringArrayInput
-	// (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+	// (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
 	Status pulumi.StringPtrInput
 	// The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
 	TransitRouterRouteTableId pulumi.StringPtrInput
-	// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+	// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection pulumi.StringPtrInput
 }
 
@@ -405,31 +414,33 @@ func RouteMapExists(ctx *pulumi.Context,
 }
 
 type routeMapArgs struct {
-	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
 	AsPathMatchMode *string `pulumi:"asPathMatchMode"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId string `pulumi:"cenRegionId"`
-	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
 	CidrMatchMode *string `pulumi:"cidrMatchMode"`
-	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
 	CommunityMatchMode *string `pulumi:"communityMatchMode"`
-	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
 	CommunityOperateMode *string `pulumi:"communityOperateMode"`
 	// The description of the route map.
 	Description *string `pulumi:"description"`
-	// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+	// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
 	DestinationChildInstanceTypes []string `pulumi:"destinationChildInstanceTypes"`
 	// A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
 	DestinationCidrBlocks []string `pulumi:"destinationCidrBlocks"`
 	// A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds []string `pulumi:"destinationInstanceIds"`
-	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	DestinationInstanceIdsReverseMatch *bool `pulumi:"destinationInstanceIdsReverseMatch"`
+	// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+	DestinationRegionIds []string `pulumi:"destinationRegionIds"`
 	// A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
 	DestinationRouteTableIds []string `pulumi:"destinationRouteTableIds"`
-	// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+	// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
 	MapResult string `pulumi:"mapResult"`
 	// A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
 	MatchAsns []string `pulumi:"matchAsns"`
@@ -445,13 +456,13 @@ type routeMapArgs struct {
 	PrependAsPaths []string `pulumi:"prependAsPaths"`
 	// The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
 	Priority int `pulumi:"priority"`
-	// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+	// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
 	RouteTypes []string `pulumi:"routeTypes"`
-	// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+	// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
 	SourceChildInstanceTypes []string `pulumi:"sourceChildInstanceTypes"`
 	// A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds []string `pulumi:"sourceInstanceIds"`
-	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	SourceInstanceIdsReverseMatch *bool `pulumi:"sourceInstanceIdsReverseMatch"`
 	// A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
 	SourceRegionIds []string `pulumi:"sourceRegionIds"`
@@ -459,37 +470,39 @@ type routeMapArgs struct {
 	SourceRouteTableIds []string `pulumi:"sourceRouteTableIds"`
 	// The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
 	TransitRouterRouteTableId *string `pulumi:"transitRouterRouteTableId"`
-	// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+	// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection string `pulumi:"transmitDirection"`
 }
 
 // The set of arguments for constructing a RouteMap resource.
 type RouteMapArgs struct {
-	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
 	AsPathMatchMode pulumi.StringPtrInput
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId pulumi.StringInput
-	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
 	CidrMatchMode pulumi.StringPtrInput
-	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+	// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
 	CommunityMatchMode pulumi.StringPtrInput
-	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+	// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
 	CommunityOperateMode pulumi.StringPtrInput
 	// The description of the route map.
 	Description pulumi.StringPtrInput
-	// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+	// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
 	DestinationChildInstanceTypes pulumi.StringArrayInput
 	// A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
 	DestinationCidrBlocks pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds pulumi.StringArrayInput
-	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	DestinationInstanceIdsReverseMatch pulumi.BoolPtrInput
+	// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+	DestinationRegionIds pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
 	DestinationRouteTableIds pulumi.StringArrayInput
-	// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+	// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
 	MapResult pulumi.StringInput
 	// A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
 	MatchAsns pulumi.StringArrayInput
@@ -505,13 +518,13 @@ type RouteMapArgs struct {
 	PrependAsPaths pulumi.StringArrayInput
 	// The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
 	Priority pulumi.IntInput
-	// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+	// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
 	RouteTypes pulumi.StringArrayInput
-	// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+	// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
 	SourceChildInstanceTypes pulumi.StringArrayInput
 	// A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds pulumi.StringArrayInput
-	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+	// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 	SourceInstanceIdsReverseMatch pulumi.BoolPtrInput
 	// A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
 	SourceRegionIds pulumi.StringArrayInput
@@ -519,7 +532,7 @@ type RouteMapArgs struct {
 	SourceRouteTableIds pulumi.StringArrayInput
 	// The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
 	TransitRouterRouteTableId pulumi.StringPtrInput
-	// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+	// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection pulumi.StringInput
 }
 
@@ -610,7 +623,7 @@ func (o RouteMapOutput) ToRouteMapOutputWithContext(ctx context.Context) RouteMa
 	return o
 }
 
-// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
 func (o RouteMapOutput) AsPathMatchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringPtrOutput { return v.AsPathMatchMode }).(pulumi.StringPtrOutput)
 }
@@ -625,17 +638,17 @@ func (o RouteMapOutput) CenRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringOutput { return v.CenRegionId }).(pulumi.StringOutput)
 }
 
-// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
 func (o RouteMapOutput) CidrMatchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringPtrOutput { return v.CidrMatchMode }).(pulumi.StringPtrOutput)
 }
 
-// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
 func (o RouteMapOutput) CommunityMatchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringPtrOutput { return v.CommunityMatchMode }).(pulumi.StringPtrOutput)
 }
 
-// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
 func (o RouteMapOutput) CommunityOperateMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringPtrOutput { return v.CommunityOperateMode }).(pulumi.StringPtrOutput)
 }
@@ -645,7 +658,7 @@ func (o RouteMapOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
 func (o RouteMapOutput) DestinationChildInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.DestinationChildInstanceTypes }).(pulumi.StringArrayOutput)
 }
@@ -660,9 +673,14 @@ func (o RouteMapOutput) DestinationInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.DestinationInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 func (o RouteMapOutput) DestinationInstanceIdsReverseMatch() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.BoolPtrOutput { return v.DestinationInstanceIdsReverseMatch }).(pulumi.BoolPtrOutput)
+}
+
+// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+func (o RouteMapOutput) DestinationRegionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.DestinationRegionIds }).(pulumi.StringArrayOutput)
 }
 
 // A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
@@ -670,7 +688,7 @@ func (o RouteMapOutput) DestinationRouteTableIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.DestinationRouteTableIds }).(pulumi.StringArrayOutput)
 }
 
-// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
 func (o RouteMapOutput) MapResult() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringOutput { return v.MapResult }).(pulumi.StringOutput)
 }
@@ -710,17 +728,17 @@ func (o RouteMapOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }
 
-// ID of the RouteMap. It is available in 1.161.0+.
+// (String) ID of the RouteMap. It is available in 1.161.0+.
 func (o RouteMapOutput) RouteMapId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringOutput { return v.RouteMapId }).(pulumi.StringOutput)
 }
 
-// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
 func (o RouteMapOutput) RouteTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.RouteTypes }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
 func (o RouteMapOutput) SourceChildInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.SourceChildInstanceTypes }).(pulumi.StringArrayOutput)
 }
@@ -730,7 +748,7 @@ func (o RouteMapOutput) SourceInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.SourceInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
 func (o RouteMapOutput) SourceInstanceIdsReverseMatch() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.BoolPtrOutput { return v.SourceInstanceIdsReverseMatch }).(pulumi.BoolPtrOutput)
 }
@@ -745,7 +763,7 @@ func (o RouteMapOutput) SourceRouteTableIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringArrayOutput { return v.SourceRouteTableIds }).(pulumi.StringArrayOutput)
 }
 
-// (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+// (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
 func (o RouteMapOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -755,7 +773,7 @@ func (o RouteMapOutput) TransitRouterRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringOutput { return v.TransitRouterRouteTableId }).(pulumi.StringOutput)
 }
 
-// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
 func (o RouteMapOutput) TransmitDirection() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteMap) pulumi.StringOutput { return v.TransmitDirection }).(pulumi.StringOutput)
 }

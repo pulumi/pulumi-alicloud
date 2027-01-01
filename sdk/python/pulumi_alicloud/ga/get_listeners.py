@@ -75,7 +75,7 @@ class GetListenersResult:
     @pulumi.getter
     def listeners(self) -> Sequence['outputs.GetListenersListenerResult']:
         """
-        A list of Ga Listeners. Each element contains the following attributes:
+        A list of Ga Listeners.
         """
         return pulumi.get(self, "listeners")
 
@@ -88,7 +88,7 @@ class GetListenersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Listener names.
+        (List) A list of Listener names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetListenersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the listener.
+        (String) The status of the listener.
         """
         return pulumi.get(self, "status")
 

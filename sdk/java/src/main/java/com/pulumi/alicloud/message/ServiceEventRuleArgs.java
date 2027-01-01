@@ -20,16 +20,18 @@ public final class ServiceEventRuleArgs extends com.pulumi.resources.ResourceArg
     public static final ServiceEventRuleArgs Empty = new ServiceEventRuleArgs();
 
     /**
-     * DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      * 
      */
     @Import(name="deliveryMode")
     private @Nullable Output<String> deliveryMode;
 
     /**
-     * @return DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * @return The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      * 
      */
     public Optional<Output<String>> deliveryMode() {
@@ -125,8 +127,9 @@ public final class ServiceEventRuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param deliveryMode DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-         * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+         * @param deliveryMode The delivery mode of the event notification rule. Supported values:
+         * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+         * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
          * 
          * @return builder
          * 
@@ -137,8 +140,9 @@ public final class ServiceEventRuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param deliveryMode DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-         * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+         * @param deliveryMode The delivery mode of the event notification rule. Supported values:
+         * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+         * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
          * 
          * @return builder
          * 

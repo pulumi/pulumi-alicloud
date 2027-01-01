@@ -87,7 +87,7 @@ export interface GetDbInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of SelectDB DBInstance. Each element contains the following attributes:
+     * A list of SelectDB DBInstance.
      */
     readonly instances: outputs.selectdb.GetDbInstancesInstance[];
     readonly outputFile?: string;

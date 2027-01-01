@@ -61,10 +61,6 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
     {
         /// <summary>
         /// Load balancing strategy among addresses in the address pool:
-        /// - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-        /// - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-        /// - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-        /// - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
         /// </summary>
         [Output("addressLbStrategy")]
         public Output<string?> AddressLbStrategy { get; private set; } = null!;
@@ -77,34 +73,26 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
 
         /// <summary>
         /// Address pool type:
-        /// - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-        /// - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-        /// - domain: Indicates that the service address to be resolved is a domain name.
+        /// - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+        /// - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
         /// </summary>
         [Output("addressPoolType")]
         public Output<string> AddressPoolType { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time of the address pool.
+        /// (String) Creation time of the address pool.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// Enable status of the address pool:
-        /// - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-        /// - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
         /// </summary>
         [Output("enableStatus")]
         public Output<string> EnableStatus { get; private set; } = null!;
 
         /// <summary>
         /// Conditions for determining the health status of the address pool:
-        /// - any_ok: At least one address in the address pool is available.
-        /// - p30_ok: At least 30% of the addresses in the address pool are available.
-        /// - p50_ok: At least 50% of the addresses in the address pool are available.
-        /// - p70_ok: At least 70% of the addresses in the address pool are available.
-        /// - all_ok: All addresses in the address pool are available.
         /// </summary>
         [Output("healthJudgement")]
         public Output<string> HealthJudgement { get; private set; } = null!;
@@ -117,8 +105,6 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
 
         /// <summary>
         /// Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-        /// - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-        /// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
         /// </summary>
         [Output("sequenceLbStrategyMode")]
         public Output<string?> SequenceLbStrategyMode { get; private set; } = null!;
@@ -171,10 +157,6 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
     {
         /// <summary>
         /// Load balancing strategy among addresses in the address pool:
-        /// - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-        /// - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-        /// - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-        /// - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
         /// </summary>
         [Input("addressLbStrategy")]
         public Input<string>? AddressLbStrategy { get; set; }
@@ -187,28 +169,20 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
 
         /// <summary>
         /// Address pool type:
-        /// - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-        /// - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-        /// - domain: Indicates that the service address to be resolved is a domain name.
+        /// - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+        /// - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
         /// </summary>
         [Input("addressPoolType", required: true)]
         public Input<string> AddressPoolType { get; set; } = null!;
 
         /// <summary>
         /// Enable status of the address pool:
-        /// - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-        /// - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
         /// </summary>
         [Input("enableStatus", required: true)]
         public Input<string> EnableStatus { get; set; } = null!;
 
         /// <summary>
         /// Conditions for determining the health status of the address pool:
-        /// - any_ok: At least one address in the address pool is available.
-        /// - p30_ok: At least 30% of the addresses in the address pool are available.
-        /// - p50_ok: At least 50% of the addresses in the address pool are available.
-        /// - p70_ok: At least 70% of the addresses in the address pool are available.
-        /// - all_ok: All addresses in the address pool are available.
         /// </summary>
         [Input("healthJudgement", required: true)]
         public Input<string> HealthJudgement { get; set; } = null!;
@@ -221,8 +195,6 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
 
         /// <summary>
         /// Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-        /// - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-        /// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
         /// </summary>
         [Input("sequenceLbStrategyMode")]
         public Input<string>? SequenceLbStrategyMode { get; set; }
@@ -237,10 +209,6 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
     {
         /// <summary>
         /// Load balancing strategy among addresses in the address pool:
-        /// - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-        /// - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-        /// - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-        /// - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
         /// </summary>
         [Input("addressLbStrategy")]
         public Input<string>? AddressLbStrategy { get; set; }
@@ -253,34 +221,26 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
 
         /// <summary>
         /// Address pool type:
-        /// - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-        /// - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-        /// - domain: Indicates that the service address to be resolved is a domain name.
+        /// - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+        /// - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
         /// </summary>
         [Input("addressPoolType")]
         public Input<string>? AddressPoolType { get; set; }
 
         /// <summary>
-        /// Creation time of the address pool.
+        /// (String) Creation time of the address pool.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// Enable status of the address pool:
-        /// - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-        /// - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
         /// </summary>
         [Input("enableStatus")]
         public Input<string>? EnableStatus { get; set; }
 
         /// <summary>
         /// Conditions for determining the health status of the address pool:
-        /// - any_ok: At least one address in the address pool is available.
-        /// - p30_ok: At least 30% of the addresses in the address pool are available.
-        /// - p50_ok: At least 50% of the addresses in the address pool are available.
-        /// - p70_ok: At least 70% of the addresses in the address pool are available.
-        /// - all_ok: All addresses in the address pool are available.
         /// </summary>
         [Input("healthJudgement")]
         public Input<string>? HealthJudgement { get; set; }
@@ -293,8 +253,6 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
 
         /// <summary>
         /// Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-        /// - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-        /// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
         /// </summary>
         [Input("sequenceLbStrategyMode")]
         public Input<string>? SequenceLbStrategyMode { get; set; }

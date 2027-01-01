@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetNestServiceInstancesServiceInstanceService {
     /**
-     * @return The type of the deployment.
+     * @return (String) The type of the deployment.
      * 
      */
     private String deployType;
     /**
-     * @return The time of publish.
+     * @return (String) The time of publish.
      * 
      */
     private String publishTime;
     /**
-     * @return The id of the service.
+     * @return (String) The id of the service.
      * 
      */
     private String serviceId;
@@ -33,7 +33,7 @@ public final class GetNestServiceInstancesServiceInstanceService {
      */
     private List<GetNestServiceInstancesServiceInstanceServiceServiceInfo> serviceInfos;
     /**
-     * @return The type of the service.
+     * @return (String) The type of the service.
      * 
      */
     private String serviceType;
@@ -43,43 +43,43 @@ public final class GetNestServiceInstancesServiceInstanceService {
      */
     private String status;
     /**
-     * @return The name of the supplier.
+     * @return (String) The name of the supplier.
      * 
      */
     private String supplierName;
     /**
-     * @return The url of the supplier.
+     * @return (String) The url of the supplier.
      * 
      */
     private String supplierUrl;
     /**
-     * @return The version of the service.
+     * @return (String) The version of the service.
      * 
      */
     private String version;
     /**
-     * @return The version name of the service.
+     * @return (String) The version name of the service.
      * 
      */
     private String versionName;
 
     private GetNestServiceInstancesServiceInstanceService() {}
     /**
-     * @return The type of the deployment.
+     * @return (String) The type of the deployment.
      * 
      */
     public String deployType() {
         return this.deployType;
     }
     /**
-     * @return The time of publish.
+     * @return (String) The time of publish.
      * 
      */
     public String publishTime() {
         return this.publishTime;
     }
     /**
-     * @return The id of the service.
+     * @return (String) The id of the service.
      * 
      */
     public String serviceId() {
@@ -93,7 +93,7 @@ public final class GetNestServiceInstancesServiceInstanceService {
         return this.serviceInfos;
     }
     /**
-     * @return The type of the service.
+     * @return (String) The type of the service.
      * 
      */
     public String serviceType() {
@@ -107,28 +107,28 @@ public final class GetNestServiceInstancesServiceInstanceService {
         return this.status;
     }
     /**
-     * @return The name of the supplier.
+     * @return (String) The name of the supplier.
      * 
      */
     public String supplierName() {
         return this.supplierName;
     }
     /**
-     * @return The url of the supplier.
+     * @return (String) The url of the supplier.
      * 
      */
     public String supplierUrl() {
         return this.supplierUrl;
     }
     /**
-     * @return The version of the service.
+     * @return (String) The version of the service.
      * 
      */
     public String version() {
         return this.version;
     }
     /**
-     * @return The version name of the service.
+     * @return (String) The version name of the service.
      * 
      */
     public String versionName() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -113,14 +113,6 @@ namespace Pulumi.AliCloud.Rds
     {
         /// <summary>
         /// The commodity code of the instance. Valid values:
-        /// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-        /// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-        /// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-        /// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-        /// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
         /// </summary>
         [Input("commodityCode", required: true)]
         public string CommodityCode { get; set; } = null!;
@@ -135,7 +127,7 @@ namespace Pulumi.AliCloud.Rds
         private List<Inputs.GetInstanceClassInfosInfoArgs>? _infos;
 
         /// <summary>
-        /// A list of Rds available resource. Each element contains the following attributes:
+        /// A list of Rds available resource. See `Infos` below.
         /// </summary>
         public List<Inputs.GetInstanceClassInfosInfoArgs> Infos
         {
@@ -145,10 +137,10 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// FThe type of order that you want to query. Valid values:
-        /// * **BUY**: specifies the query orders that are used to purchase instances.
-        /// * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-        /// * **RENEW**: specifies the query orders that are used to renew instances.
-        /// * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+        /// * `BUY`: specifies the query orders that are used to purchase instances.
+        /// * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+        /// * `RENEW`: specifies the query orders that are used to renew instances.
+        /// * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
         /// </summary>
         [Input("orderType", required: true)]
         public string OrderType { get; set; } = null!;
@@ -156,7 +148,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// File name where to save data source results (after running `pulumi up`).
         /// 
-        /// &gt; **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+        /// &gt; **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
         /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
@@ -171,14 +163,6 @@ namespace Pulumi.AliCloud.Rds
     {
         /// <summary>
         /// The commodity code of the instance. Valid values:
-        /// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-        /// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-        /// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-        /// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-        /// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
         /// </summary>
         [Input("commodityCode", required: true)]
         public Input<string> CommodityCode { get; set; } = null!;
@@ -193,7 +177,7 @@ namespace Pulumi.AliCloud.Rds
         private InputList<Inputs.GetInstanceClassInfosInfoInputArgs>? _infos;
 
         /// <summary>
-        /// A list of Rds available resource. Each element contains the following attributes:
+        /// A list of Rds available resource. See `Infos` below.
         /// </summary>
         public InputList<Inputs.GetInstanceClassInfosInfoInputArgs> Infos
         {
@@ -203,10 +187,10 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// FThe type of order that you want to query. Valid values:
-        /// * **BUY**: specifies the query orders that are used to purchase instances.
-        /// * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-        /// * **RENEW**: specifies the query orders that are used to renew instances.
-        /// * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+        /// * `BUY`: specifies the query orders that are used to purchase instances.
+        /// * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+        /// * `RENEW`: specifies the query orders that are used to renew instances.
+        /// * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
         /// </summary>
         [Input("orderType", required: true)]
         public Input<string> OrderType { get; set; } = null!;
@@ -214,7 +198,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// File name where to save data source results (after running `pulumi up`).
         /// 
-        /// &gt; **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+        /// &gt; **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
         /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
@@ -236,11 +220,11 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Rds instance class codes.
+        /// (List) A list of Rds instance class codes.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Rds available resource. Each element contains the following attributes:
+        /// A list of Rds available resource.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceClassInfosInfoResult> Infos;
         public readonly string OrderType;

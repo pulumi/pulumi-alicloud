@@ -24,11 +24,31 @@ public final class GetTemplatesResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Template names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) Share Type.
+     * 
+     */
     private @Nullable String shareType;
+    /**
+     * @return (Map) Tags.
+     * 
+     */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+     * 
+     */
     private @Nullable String templateName;
+    /**
+     * @return A list of Ros Templates.
+     * 
+     */
     private List<GetTemplatesTemplate> templates;
 
     private GetTemplatesResult() {}
@@ -48,21 +68,41 @@ public final class GetTemplatesResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Template names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) Share Type.
+     * 
+     */
     public Optional<String> shareType() {
         return Optional.ofNullable(this.shareType);
     }
+    /**
+     * @return (Map) Tags.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+     * 
+     */
     public Optional<String> templateName() {
         return Optional.ofNullable(this.templateName);
     }
+    /**
+     * @return A list of Ros Templates.
+     * 
+     */
     public List<GetTemplatesTemplate> templates() {
         return this.templates;
     }

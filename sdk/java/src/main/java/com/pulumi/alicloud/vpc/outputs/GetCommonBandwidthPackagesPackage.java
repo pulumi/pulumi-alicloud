@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetCommonBandwidthPackagesPackage {
     /**
-     * @return The peak bandwidth of the Internet Shared Bandwidth instance.
+     * @return (String) The peak bandwidth of the Internet Shared Bandwidth instance.
      * 
      */
     private String bandwidth;
     /**
-     * @return The resource ID of bandwidth package.
+     * @return (String) The resource ID of bandwidth package.
      * 
      */
     private String bandwidthPackageId;
@@ -30,82 +30,82 @@ public final class GetCommonBandwidthPackagesPackage {
      */
     private String bandwidthPackageName;
     /**
-     * @return The business status of the Common Bandwidth Package instance.
+     * @return (String) The business status of the Common Bandwidth Package instance.
      * 
      */
     private String businessStatus;
     /**
-     * @return The deletion protection of bandwidth package.
+     * @return (Bool) The deletion protection of bandwidth package.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return The description of the Common Bandwidth Package instance.
+     * @return (String) The description of the Common Bandwidth Package instance.
      * 
      */
     private String description;
     /**
-     * @return The expired time of bandwidth package.
+     * @return (String) The expired time of bandwidth package.
      * 
      */
     private String expiredTime;
     /**
-     * @return Is has reservation data.
+     * @return (Bool) Is has reservation data.
      * 
      */
     private Boolean hasReservationData;
     /**
-     * @return ID of the Common Bandwidth Package.
+     * @return (String) ID of the Common Bandwidth Package.
      * 
      */
     private String id;
     /**
-     * @return The internet charge type of bandwidth package.
+     * @return (String) The internet charge type of bandwidth package.
      * 
      */
     private String internetChargeType;
     /**
-     * @return ISP of the Common Bandwidth Package.
+     * @return (String) ISP of the Common Bandwidth Package.
      * 
      */
     private String isp;
     /**
-     * @return Name of the Common Bandwidth Package.
+     * @return (String) Name of the Common Bandwidth Package.
      * 
      */
     private String name;
     /**
-     * @return The payment type of bandwidth package.
+     * @return (String) The payment type of bandwidth package.
      * 
      */
     private String paymentType;
     /**
-     * @return Public ip addresses that in the Common Bandwidth Pakcage.
+     * @return The `publicIpAddresses` mapping.
      * 
      */
     private List<GetCommonBandwidthPackagesPackagePublicIpAddress> publicIpAddresses;
     /**
-     * @return The ratio of bandwidth package.
+     * @return (Int) The ratio of bandwidth package.
      * 
      */
     private Integer ratio;
     /**
-     * @return The active time of reservation.
+     * @return (String) The active time of reservation.
      * 
      */
     private String reservationActiveTime;
     /**
-     * @return The bandwidth of reservation.
+     * @return (String) The bandwidth of reservation.
      * 
      */
     private String reservationBandwidth;
     /**
-     * @return The charge type of reservation internet.
+     * @return (String) The charge type of reservation internet.
      * 
      */
     private String reservationInternetChargeType;
     /**
-     * @return The type of reservation order.
+     * @return (String) The type of reservation order.
      * 
      */
     private String reservationOrderType;
@@ -115,7 +115,7 @@ public final class GetCommonBandwidthPackagesPackage {
      */
     private String resourceGroupId;
     /**
-     * @return The service managed.
+     * @return (Int) The service managed.
      * 
      */
     private Integer serviceManaged;
@@ -127,14 +127,14 @@ public final class GetCommonBandwidthPackagesPackage {
 
     private GetCommonBandwidthPackagesPackage() {}
     /**
-     * @return The peak bandwidth of the Internet Shared Bandwidth instance.
+     * @return (String) The peak bandwidth of the Internet Shared Bandwidth instance.
      * 
      */
     public String bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The resource ID of bandwidth package.
+     * @return (String) The resource ID of bandwidth package.
      * 
      */
     public String bandwidthPackageId() {
@@ -148,112 +148,112 @@ public final class GetCommonBandwidthPackagesPackage {
         return this.bandwidthPackageName;
     }
     /**
-     * @return The business status of the Common Bandwidth Package instance.
+     * @return (String) The business status of the Common Bandwidth Package instance.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The deletion protection of bandwidth package.
+     * @return (Bool) The deletion protection of bandwidth package.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The description of the Common Bandwidth Package instance.
+     * @return (String) The description of the Common Bandwidth Package instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The expired time of bandwidth package.
+     * @return (String) The expired time of bandwidth package.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return Is has reservation data.
+     * @return (Bool) Is has reservation data.
      * 
      */
     public Boolean hasReservationData() {
         return this.hasReservationData;
     }
     /**
-     * @return ID of the Common Bandwidth Package.
+     * @return (String) ID of the Common Bandwidth Package.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The internet charge type of bandwidth package.
+     * @return (String) The internet charge type of bandwidth package.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return ISP of the Common Bandwidth Package.
+     * @return (String) ISP of the Common Bandwidth Package.
      * 
      */
     public String isp() {
         return this.isp;
     }
     /**
-     * @return Name of the Common Bandwidth Package.
+     * @return (String) Name of the Common Bandwidth Package.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The payment type of bandwidth package.
+     * @return (String) The payment type of bandwidth package.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Public ip addresses that in the Common Bandwidth Pakcage.
+     * @return The `publicIpAddresses` mapping.
      * 
      */
     public List<GetCommonBandwidthPackagesPackagePublicIpAddress> publicIpAddresses() {
         return this.publicIpAddresses;
     }
     /**
-     * @return The ratio of bandwidth package.
+     * @return (Int) The ratio of bandwidth package.
      * 
      */
     public Integer ratio() {
         return this.ratio;
     }
     /**
-     * @return The active time of reservation.
+     * @return (String) The active time of reservation.
      * 
      */
     public String reservationActiveTime() {
         return this.reservationActiveTime;
     }
     /**
-     * @return The bandwidth of reservation.
+     * @return (String) The bandwidth of reservation.
      * 
      */
     public String reservationBandwidth() {
         return this.reservationBandwidth;
     }
     /**
-     * @return The charge type of reservation internet.
+     * @return (String) The charge type of reservation internet.
      * 
      */
     public String reservationInternetChargeType() {
         return this.reservationInternetChargeType;
     }
     /**
-     * @return The type of reservation order.
+     * @return (String) The type of reservation order.
      * 
      */
     public String reservationOrderType() {
@@ -267,7 +267,7 @@ public final class GetCommonBandwidthPackagesPackage {
         return this.resourceGroupId;
     }
     /**
-     * @return The service managed.
+     * @return (Int) The service managed.
      * 
      */
     public Integer serviceManaged() {

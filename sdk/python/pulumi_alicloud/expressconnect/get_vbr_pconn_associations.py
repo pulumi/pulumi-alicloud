@@ -54,7 +54,7 @@ class GetVbrPconnAssociationsResult:
     @pulumi.getter
     def associations(self) -> Sequence['outputs.GetVbrPconnAssociationsAssociationResult']:
         """
-        A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+        A list of Vbr Pconn Association Entries.
         """
         return pulumi.get(self, "associations")
 
@@ -90,7 +90,7 @@ class GetVbrPconnAssociationsResult:
     @pulumi.getter(name="vbrId")
     def vbr_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VBR instance.
+        (String) The ID of the VBR instance.
         """
         return pulumi.get(self, "vbr_id")
 
@@ -119,7 +119,7 @@ def get_vbr_pconn_associations(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Express Connect Vbr Pconn Association available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0.
 
     ## Example Usage
 
@@ -163,7 +163,7 @@ def get_vbr_pconn_associations_output(ids: pulumi.Input[Optional[Sequence[pulumi
     """
     This data source provides Express Connect Vbr Pconn Association available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0.
 
     ## Example Usage
 

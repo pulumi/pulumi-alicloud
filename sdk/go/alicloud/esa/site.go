@@ -121,7 +121,7 @@ type Site struct {
 	CaseInsensitive pulumi.StringPtrOutput `pulumi:"caseInsensitive"`
 	// The service location. Valid values:
 	Coverage pulumi.StringPtrOutput `pulumi:"coverage"`
-	// The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Whether to enable mainland China network access optimization, the default is off. Value range:
 	CrossBorderOptimization pulumi.StringPtrOutput `pulumi:"crossBorderOptimization"`
@@ -137,7 +137,7 @@ type Site struct {
 	// Specifies whether to enable IPv6. Valid values:
 	Ipv6Enable pulumi.StringOutput `pulumi:"ipv6Enable"`
 	// The region in which Ipv6 is enabled. The default value is x.x:
-	// - 'x.x': Global.
+	// - `x.x`: Global.
 	// - 'Cn.cn ': Mainland China.
 	Ipv6Region pulumi.StringOutput `pulumi:"ipv6Region"`
 	// Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
@@ -158,7 +158,7 @@ type Site struct {
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 	// Site WAF Configuration Details. See `siteWafSettings` below.
 	SiteWafSettings SiteSiteWafSettingsOutput `pulumi:"siteWafSettings"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Custom CacheTag name.
 	TagName pulumi.StringPtrOutput `pulumi:"tagName"`
@@ -235,7 +235,7 @@ type siteState struct {
 	CaseInsensitive *string `pulumi:"caseInsensitive"`
 	// The service location. Valid values:
 	Coverage *string `pulumi:"coverage"`
-	// The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
 	// Whether to enable mainland China network access optimization, the default is off. Value range:
 	CrossBorderOptimization *string `pulumi:"crossBorderOptimization"`
@@ -251,7 +251,7 @@ type siteState struct {
 	// Specifies whether to enable IPv6. Valid values:
 	Ipv6Enable *string `pulumi:"ipv6Enable"`
 	// The region in which Ipv6 is enabled. The default value is x.x:
-	// - 'x.x': Global.
+	// - `x.x`: Global.
 	// - 'Cn.cn ': Mainland China.
 	Ipv6Region *string `pulumi:"ipv6Region"`
 	// Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
@@ -272,7 +272,7 @@ type siteState struct {
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Site WAF Configuration Details. See `siteWafSettings` below.
 	SiteWafSettings *SiteSiteWafSettings `pulumi:"siteWafSettings"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// Custom CacheTag name.
 	TagName *string `pulumi:"tagName"`
@@ -311,7 +311,7 @@ type SiteState struct {
 	CaseInsensitive pulumi.StringPtrInput
 	// The service location. Valid values:
 	Coverage pulumi.StringPtrInput
-	// The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
 	// Whether to enable mainland China network access optimization, the default is off. Value range:
 	CrossBorderOptimization pulumi.StringPtrInput
@@ -327,7 +327,7 @@ type SiteState struct {
 	// Specifies whether to enable IPv6. Valid values:
 	Ipv6Enable pulumi.StringPtrInput
 	// The region in which Ipv6 is enabled. The default value is x.x:
-	// - 'x.x': Global.
+	// - `x.x`: Global.
 	// - 'Cn.cn ': Mainland China.
 	Ipv6Region pulumi.StringPtrInput
 	// Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
@@ -348,7 +348,7 @@ type SiteState struct {
 	SiteVersion pulumi.IntPtrInput
 	// Site WAF Configuration Details. See `siteWafSettings` below.
 	SiteWafSettings SiteSiteWafSettingsPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// Custom CacheTag name.
 	TagName pulumi.StringPtrInput
@@ -411,7 +411,7 @@ type siteArgs struct {
 	// Specifies whether to enable IPv6. Valid values:
 	Ipv6Enable *string `pulumi:"ipv6Enable"`
 	// The region in which Ipv6 is enabled. The default value is x.x:
-	// - 'x.x': Global.
+	// - `x.x`: Global.
 	// - 'Cn.cn ': Mainland China.
 	Ipv6Region *string `pulumi:"ipv6Region"`
 	// Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
@@ -484,7 +484,7 @@ type SiteArgs struct {
 	// Specifies whether to enable IPv6. Valid values:
 	Ipv6Enable pulumi.StringPtrInput
 	// The region in which Ipv6 is enabled. The default value is x.x:
-	// - 'x.x': Global.
+	// - `x.x`: Global.
 	// - 'Cn.cn ': Mainland China.
 	Ipv6Region pulumi.StringPtrInput
 	// Specifies whether to temporarily pause ESA on the website. If you set this parameter to true, all requests to the domains in your DNS records go directly to your origin server. Valid values:
@@ -667,7 +667,7 @@ func (o SiteOutput) Coverage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Site) pulumi.StringPtrOutput { return v.Coverage }).(pulumi.StringPtrOutput)
 }
 
-// The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o SiteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Site) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -704,7 +704,7 @@ func (o SiteOutput) Ipv6Enable() pulumi.StringOutput {
 }
 
 // The region in which Ipv6 is enabled. The default value is x.x:
-// - 'x.x': Global.
+// - `x.x`: Global.
 // - 'Cn.cn ': Mainland China.
 func (o SiteOutput) Ipv6Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Site) pulumi.StringOutput { return v.Ipv6Region }).(pulumi.StringOutput)
@@ -755,7 +755,7 @@ func (o SiteOutput) SiteWafSettings() SiteSiteWafSettingsOutput {
 	return o.ApplyT(func(v *Site) SiteSiteWafSettingsOutput { return v.SiteWafSettings }).(SiteSiteWafSettingsOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o SiteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Site) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

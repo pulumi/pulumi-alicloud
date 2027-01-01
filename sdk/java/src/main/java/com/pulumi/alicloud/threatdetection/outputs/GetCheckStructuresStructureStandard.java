@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCheckStructuresStructureStandard {
     /**
-     * @return The ID of the section for the check item.
+     * @return (Int) The ID of the section for the check item.
      * 
      */
     private Integer id;
@@ -24,19 +24,19 @@ public final class GetCheckStructuresStructureStandard {
      */
     private List<GetCheckStructuresStructureStandardRequirement> requirements;
     /**
-     * @return The display name of the section for the check item.
+     * @return (String) The display name of the section for the check item.
      * 
      */
     private String showName;
     /**
-     * @return The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+     * @return (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
      * 
      */
     private String type;
 
     private GetCheckStructuresStructureStandard() {}
     /**
-     * @return The ID of the section for the check item.
+     * @return (Int) The ID of the section for the check item.
      * 
      */
     public Integer id() {
@@ -50,14 +50,14 @@ public final class GetCheckStructuresStructureStandard {
         return this.requirements;
     }
     /**
-     * @return The display name of the section for the check item.
+     * @return (String) The display name of the section for the check item.
      * 
      */
     public String showName() {
         return this.showName;
     }
     /**
-     * @return The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+     * @return (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
      * 
      */
     public String type() {

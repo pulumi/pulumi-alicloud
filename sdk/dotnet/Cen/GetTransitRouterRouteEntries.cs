@@ -12,25 +12,25 @@ namespace Pulumi.AliCloud.Cen
     public static class GetTransitRouterRouteEntries
     {
         /// <summary>
-        /// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+        /// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Task<GetTransitRouterRouteEntriesResult> InvokeAsync(GetTransitRouterRouteEntriesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTransitRouterRouteEntriesResult>("alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries", args ?? new GetTransitRouterRouteEntriesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+        /// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Output<GetTransitRouterRouteEntriesResult> Invoke(GetTransitRouterRouteEntriesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTransitRouterRouteEntriesResult>("alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries", args ?? new GetTransitRouterRouteEntriesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+        /// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Output<GetTransitRouterRouteEntriesResult> Invoke(GetTransitRouterRouteEntriesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTransitRouterRouteEntriesResult>("alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries", args ?? new GetTransitRouterRouteEntriesInvokeArgs(), options.WithDefaults());
@@ -51,6 +51,9 @@ namespace Pulumi.AliCloud.Cen
             set => _ids = value;
         }
 
+        /// <summary>
+        /// A regex string to filter results by transit router route entry name.
+        /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
@@ -60,8 +63,37 @@ namespace Pulumi.AliCloud.Cen
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The ID of the prefix list.
+        /// </summary>
+        [Input("prefixListId")]
+        public string? PrefixListId { get; set; }
+
+        [Input("routeFilters")]
+        private List<Inputs.GetTransitRouterRouteEntriesRouteFilterArgs>? _routeFilters;
+
+        /// <summary>
+        /// A list of route filters, up to 10 items. See `RouteFilter` below.
+        /// </summary>
+        public List<Inputs.GetTransitRouterRouteEntriesRouteFilterArgs> RouteFilters
+        {
+            get => _routeFilters ?? (_routeFilters = new List<Inputs.GetTransitRouterRouteEntriesRouteFilterArgs>());
+            set => _routeFilters = value;
+        }
+
+        /// <summary>
+        /// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+        /// </summary>
         [Input("status")]
         public string? Status { get; set; }
+
+        /// <summary>
+        /// The destination CIDR block of the route entry.
+        /// 
+        /// &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `RouteFilter` instead.
+        /// </summary>
+        [Input("transitRouterRouteEntryDestinationCidrBlock")]
+        public string? TransitRouterRouteEntryDestinationCidrBlock { get; set; }
 
         [Input("transitRouterRouteEntryIds")]
         private List<string>? _transitRouterRouteEntryIds;
@@ -88,10 +120,52 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+        /// The ID of the next hop.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopId")]
+        public string? TransitRouterRouteEntryNextHopId { get; set; }
+
+        /// <summary>
+        /// The resource ID of the next hop.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopResourceId")]
+        public string? TransitRouterRouteEntryNextHopResourceId { get; set; }
+
+        /// <summary>
+        /// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopResourceType")]
+        public string? TransitRouterRouteEntryNextHopResourceType { get; set; }
+
+        /// <summary>
+        /// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopType")]
+        public string? TransitRouterRouteEntryNextHopType { get; set; }
+
+        /// <summary>
+        /// The origin resource ID of the route entry.
+        /// </summary>
+        [Input("transitRouterRouteEntryOriginResourceId")]
+        public string? TransitRouterRouteEntryOriginResourceId { get; set; }
+
+        /// <summary>
+        /// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        /// </summary>
+        [Input("transitRouterRouteEntryOriginResourceType")]
+        public string? TransitRouterRouteEntryOriginResourceType { get; set; }
+
+        /// <summary>
+        /// The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         [Input("transitRouterRouteEntryStatus")]
         public string? TransitRouterRouteEntryStatus { get; set; }
+
+        /// <summary>
+        /// The type of the route entry. Valid values: `Static`, `Propagated`.
+        /// </summary>
+        [Input("transitRouterRouteEntryType")]
+        public string? TransitRouterRouteEntryType { get; set; }
 
         /// <summary>
         /// ID of the CEN Transit Router Route Table.
@@ -119,6 +193,9 @@ namespace Pulumi.AliCloud.Cen
             set => _ids = value;
         }
 
+        /// <summary>
+        /// A regex string to filter results by transit router route entry name.
+        /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 
@@ -128,8 +205,37 @@ namespace Pulumi.AliCloud.Cen
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The ID of the prefix list.
+        /// </summary>
+        [Input("prefixListId")]
+        public Input<string>? PrefixListId { get; set; }
+
+        [Input("routeFilters")]
+        private InputList<Inputs.GetTransitRouterRouteEntriesRouteFilterInputArgs>? _routeFilters;
+
+        /// <summary>
+        /// A list of route filters, up to 10 items. See `RouteFilter` below.
+        /// </summary>
+        public InputList<Inputs.GetTransitRouterRouteEntriesRouteFilterInputArgs> RouteFilters
+        {
+            get => _routeFilters ?? (_routeFilters = new InputList<Inputs.GetTransitRouterRouteEntriesRouteFilterInputArgs>());
+            set => _routeFilters = value;
+        }
+
+        /// <summary>
+        /// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+        /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// The destination CIDR block of the route entry.
+        /// 
+        /// &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `RouteFilter` instead.
+        /// </summary>
+        [Input("transitRouterRouteEntryDestinationCidrBlock")]
+        public Input<string>? TransitRouterRouteEntryDestinationCidrBlock { get; set; }
 
         [Input("transitRouterRouteEntryIds")]
         private InputList<string>? _transitRouterRouteEntryIds;
@@ -156,10 +262,52 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+        /// The ID of the next hop.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopId")]
+        public Input<string>? TransitRouterRouteEntryNextHopId { get; set; }
+
+        /// <summary>
+        /// The resource ID of the next hop.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopResourceId")]
+        public Input<string>? TransitRouterRouteEntryNextHopResourceId { get; set; }
+
+        /// <summary>
+        /// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopResourceType")]
+        public Input<string>? TransitRouterRouteEntryNextHopResourceType { get; set; }
+
+        /// <summary>
+        /// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+        /// </summary>
+        [Input("transitRouterRouteEntryNextHopType")]
+        public Input<string>? TransitRouterRouteEntryNextHopType { get; set; }
+
+        /// <summary>
+        /// The origin resource ID of the route entry.
+        /// </summary>
+        [Input("transitRouterRouteEntryOriginResourceId")]
+        public Input<string>? TransitRouterRouteEntryOriginResourceId { get; set; }
+
+        /// <summary>
+        /// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        /// </summary>
+        [Input("transitRouterRouteEntryOriginResourceType")]
+        public Input<string>? TransitRouterRouteEntryOriginResourceType { get; set; }
+
+        /// <summary>
+        /// The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         [Input("transitRouterRouteEntryStatus")]
         public Input<string>? TransitRouterRouteEntryStatus { get; set; }
+
+        /// <summary>
+        /// The type of the route entry. Valid values: `Static`, `Propagated`.
+        /// </summary>
+        [Input("transitRouterRouteEntryType")]
+        public Input<string>? TransitRouterRouteEntryType { get; set; }
 
         /// <summary>
         /// ID of the CEN Transit Router Route Table.
@@ -178,7 +326,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRouterRouteEntriesResult
     {
         /// <summary>
-        /// A list of CEN Route Entries. Each element contains the following attributes:
+        /// A list of CEN Route Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterRouteEntriesEntryResult> Entries;
         /// <summary>
@@ -186,22 +334,56 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN Transit Router Route Entry IDs.
+        /// (List) A list of CEN Transit Router Route Entry IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of CEN Transit Router Route Entry Names.
+        /// (List) A list of CEN Transit Router Route Entry Names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        public readonly string? PrefixListId;
+        public readonly ImmutableArray<Outputs.GetTransitRouterRouteEntriesRouteFilterResult> RouteFilters;
+        /// <summary>
+        /// (String) The status of the route entry in CEN.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The destination CIDR block of the route entry.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryDestinationCidrBlock;
         public readonly ImmutableArray<string> TransitRouterRouteEntryIds;
         public readonly ImmutableArray<string> TransitRouterRouteEntryNames;
         /// <summary>
-        /// The status of the route entry in CEN.
+        /// (String) ID of the next hop.
         /// </summary>
+        public readonly string? TransitRouterRouteEntryNextHopId;
+        /// <summary>
+        /// (String) The resource ID of the next hop.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryNextHopResourceId;
+        /// <summary>
+        /// (String) The resource type of the next hop.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryNextHopResourceType;
+        /// <summary>
+        /// (String) Type of the next hop.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryNextHopType;
+        /// <summary>
+        /// (String) The origin resource ID of the route entry.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryOriginResourceId;
+        /// <summary>
+        /// (String) The origin resource type of the route entry.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryOriginResourceType;
         public readonly string? TransitRouterRouteEntryStatus;
+        /// <summary>
+        /// (String) Type of the route entry.
+        /// </summary>
+        public readonly string? TransitRouterRouteEntryType;
         public readonly string TransitRouterRouteTableId;
 
         [OutputConstructor]
@@ -218,13 +400,33 @@ namespace Pulumi.AliCloud.Cen
 
             string? outputFile,
 
+            string? prefixListId,
+
+            ImmutableArray<Outputs.GetTransitRouterRouteEntriesRouteFilterResult> routeFilters,
+
             string? status,
+
+            string? transitRouterRouteEntryDestinationCidrBlock,
 
             ImmutableArray<string> transitRouterRouteEntryIds,
 
             ImmutableArray<string> transitRouterRouteEntryNames,
 
+            string? transitRouterRouteEntryNextHopId,
+
+            string? transitRouterRouteEntryNextHopResourceId,
+
+            string? transitRouterRouteEntryNextHopResourceType,
+
+            string? transitRouterRouteEntryNextHopType,
+
+            string? transitRouterRouteEntryOriginResourceId,
+
+            string? transitRouterRouteEntryOriginResourceType,
+
             string? transitRouterRouteEntryStatus,
+
+            string? transitRouterRouteEntryType,
 
             string transitRouterRouteTableId)
         {
@@ -234,10 +436,20 @@ namespace Pulumi.AliCloud.Cen
             NameRegex = nameRegex;
             Names = names;
             OutputFile = outputFile;
+            PrefixListId = prefixListId;
+            RouteFilters = routeFilters;
             Status = status;
+            TransitRouterRouteEntryDestinationCidrBlock = transitRouterRouteEntryDestinationCidrBlock;
             TransitRouterRouteEntryIds = transitRouterRouteEntryIds;
             TransitRouterRouteEntryNames = transitRouterRouteEntryNames;
+            TransitRouterRouteEntryNextHopId = transitRouterRouteEntryNextHopId;
+            TransitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            TransitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
+            TransitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            TransitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            TransitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
             TransitRouterRouteEntryStatus = transitRouterRouteEntryStatus;
+            TransitRouterRouteEntryType = transitRouterRouteEntryType;
             TransitRouterRouteTableId = transitRouterRouteTableId;
         }
     }

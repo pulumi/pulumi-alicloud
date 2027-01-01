@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSqlFilesResult {
     /**
-     * @return A list of Sql File Entries. Each element contains the following attributes:
+     * @return A list of Sql File Entries.
      * 
      */
     private List<GetSqlFilesFile> files;
@@ -25,25 +25,25 @@ public final class GetSqlFilesResult {
      */
     private String id;
     /**
-     * @return A list of Sql File IDs.
+     * @return (List) A list of Sql File IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     private String namespace;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the workspace.
+     * @return (String) The ID of the workspace.
      * 
      */
     private String workspace;
 
     private GetSqlFilesResult() {}
     /**
-     * @return A list of Sql File Entries. Each element contains the following attributes:
+     * @return A list of Sql File Entries.
      * 
      */
     public List<GetSqlFilesFile> files() {
@@ -57,14 +57,14 @@ public final class GetSqlFilesResult {
         return this.id;
     }
     /**
-     * @return A list of Sql File IDs.
+     * @return (List) A list of Sql File IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     public String namespace() {
@@ -74,7 +74,7 @@ public final class GetSqlFilesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the workspace.
+     * @return (String) The ID of the workspace.
      * 
      */
     public String workspace() {

@@ -104,15 +104,18 @@ export class IntegrationPolicy extends pulumi.CustomResource {
      */
     declare public readonly integrationPolicyName: pulumi.Output<string>;
     /**
-     * The policy type.
+     * The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      */
     declare public readonly policyType: pulumi.Output<string>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The workspace.
+     * The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      */
     declare public readonly workspace: pulumi.Output<string>;
 
@@ -175,15 +178,18 @@ export interface IntegrationPolicyState {
      */
     integrationPolicyName?: pulumi.Input<string | undefined>;
     /**
-     * The policy type.
+     * The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      */
     policyType?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The workspace.
+     * The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      */
     workspace?: pulumi.Input<string | undefined>;
 }
@@ -205,11 +211,14 @@ export interface IntegrationPolicyArgs {
      */
     integrationPolicyName: pulumi.Input<string>;
     /**
-     * The policy type.
+     * The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      */
     policyType: pulumi.Input<string>;
     /**
-     * The workspace.
+     * The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      */
     workspace: pulumi.Input<string>;
 }

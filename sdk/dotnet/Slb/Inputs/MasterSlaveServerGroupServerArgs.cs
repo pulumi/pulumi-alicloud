@@ -13,31 +13,37 @@ namespace Pulumi.AliCloud.Slb.Inputs
     public sealed class MasterSlaveServerGroupServerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
+
+        /// <summary>
         /// The port used by the backend server. Valid value range: [1-65535].
         /// </summary>
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// A list backend server ID (ECS instance ID).
+        /// A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
         /// </summary>
         [Input("serverId", required: true)]
         public Input<string> ServerId { get; set; } = null!;
 
         /// <summary>
-        /// The server type of the backend server. Valid value Master, Slave.
+        /// The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// Type of the backend server. Valid value ecs, eni. Default to eni.
+        /// Type of the backend server. Valid value ecs, eni, eci. Default to `Ecs`. Valid values: `Eni`, `Ecs`, `Eci`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// Weight of the backend server. Valid value range: [0-100]. Default to 100.
+        /// Weight of the backend server. Valid value range: [0-100]. Default to `100`.
         /// </summary>
         [Input("weight")]
         public Input<int>? Weight { get; set; }

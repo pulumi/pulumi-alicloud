@@ -96,7 +96,7 @@ export class User extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.262.1) The time when the user was created.
+     * (String, Available since v1.262.1) The time when the user was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -120,6 +120,10 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly firstName: pulumi.Output<string | undefined>;
     /**
+     * Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+     */
+    declare public readonly generateRandomPassword: pulumi.Output<boolean | undefined>;
+    /**
      * The last name of the user. The last name can be up to 64 characters in length.
      */
     declare public readonly lastName: pulumi.Output<string | undefined>;
@@ -128,9 +132,13 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly mfaAuthenticationSettings: pulumi.Output<string>;
     /**
-     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
+    /**
+     * Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+     */
+    declare public readonly requirePasswordResetForNextLogin: pulumi.Output<boolean | undefined>;
     /**
      * The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
      */
@@ -140,7 +148,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The ID of the user.
+     * (String) The ID of the user.
      */
     declare public /*out*/ readonly userId: pulumi.Output<string>;
     /**
@@ -167,9 +175,11 @@ export class User extends pulumi.CustomResource {
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["email"] = state?.email;
             resourceInputs["firstName"] = state?.firstName;
+            resourceInputs["generateRandomPassword"] = state?.generateRandomPassword;
             resourceInputs["lastName"] = state?.lastName;
             resourceInputs["mfaAuthenticationSettings"] = state?.mfaAuthenticationSettings;
             resourceInputs["password"] = state?.password;
+            resourceInputs["requirePasswordResetForNextLogin"] = state?.requirePasswordResetForNextLogin;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["userId"] = state?.userId;
@@ -187,9 +197,11 @@ export class User extends pulumi.CustomResource {
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["email"] = args?.email;
             resourceInputs["firstName"] = args?.firstName;
+            resourceInputs["generateRandomPassword"] = args?.generateRandomPassword;
             resourceInputs["lastName"] = args?.lastName;
             resourceInputs["mfaAuthenticationSettings"] = args?.mfaAuthenticationSettings;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
+            resourceInputs["requirePasswordResetForNextLogin"] = args?.requirePasswordResetForNextLogin;
             resourceInputs["status"] = args?.status;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["userName"] = args?.userName;
@@ -208,7 +220,7 @@ export class User extends pulumi.CustomResource {
  */
 export interface UserState {
     /**
-     * (Available since v1.262.1) The time when the user was created.
+     * (String, Available since v1.262.1) The time when the user was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -232,6 +244,10 @@ export interface UserState {
      */
     firstName?: pulumi.Input<string | undefined>;
     /**
+     * Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+     */
+    generateRandomPassword?: pulumi.Input<boolean | undefined>;
+    /**
      * The last name of the user. The last name can be up to 64 characters in length.
      */
     lastName?: pulumi.Input<string | undefined>;
@@ -240,9 +256,13 @@ export interface UserState {
      */
     mfaAuthenticationSettings?: pulumi.Input<string | undefined>;
     /**
-     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+     */
+    requirePasswordResetForNextLogin?: pulumi.Input<boolean | undefined>;
     /**
      * The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
      */
@@ -252,7 +272,7 @@ export interface UserState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The ID of the user.
+     * (String) The ID of the user.
      */
     userId?: pulumi.Input<string | undefined>;
     /**
@@ -286,6 +306,10 @@ export interface UserArgs {
      */
     firstName?: pulumi.Input<string | undefined>;
     /**
+     * Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+     */
+    generateRandomPassword?: pulumi.Input<boolean | undefined>;
+    /**
      * The last name of the user. The last name can be up to 64 characters in length.
      */
     lastName?: pulumi.Input<string | undefined>;
@@ -294,9 +318,13 @@ export interface UserArgs {
      */
     mfaAuthenticationSettings?: pulumi.Input<string | undefined>;
     /**
-     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+     */
+    requirePasswordResetForNextLogin?: pulumi.Input<boolean | undefined>;
     /**
      * The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
      */

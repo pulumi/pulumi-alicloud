@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 /**
  * Provides a DNS Record resource.
  * 
- * &gt; **DEPRECATED:**  This resource  has been deprecated from version `1.85.0`. Please use new resource alicloud_alidns_record.
+ * &gt; **DEPRECATED:** This resource has been deprecated from version `1.85.0`. Please use new resource alicloud_alidns_record.
  * 
  * &gt; **NOTE:** When the site is an international site, the `type` neither supports `REDIRECT_URL` nor `REDIRECT_URL`
  * 
@@ -74,22 +74,30 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dns/record:Record")
 public class Record extends com.pulumi.resources.CustomResource {
     /**
-     * Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with &#34;.&#34; can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;*&#34;,&#34;{@literal @}&#34;,  and must not begin or end with &#34;-&#34;.
+     * Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with &#34;.&#34; can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;*&#34;,&#34;{@literal @}&#34;,  and must not begin or end with &#34;-&#34;.
      * 
      */
     @Export(name="hostRecord", refs={String.class}, tree="[0]")
     private Output<String> hostRecord;
 
     /**
-     * @return Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with &#34;.&#34; can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;*&#34;,&#34;{@literal @}&#34;,  and must not begin or end with &#34;-&#34;.
+     * @return Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with &#34;.&#34; can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;*&#34;,&#34;{@literal @}&#34;,  and must not begin or end with &#34;-&#34;.
      * 
      */
     public Output<String> hostRecord() {
         return this.hostRecord;
     }
+    /**
+     * (Bool) The record locked state. `true` or `false`.
+     * 
+     */
     @Export(name="locked", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> locked;
 
+    /**
+     * @return (Bool) The record locked state. `true` or `false`.
+     * 
+     */
     public Output<Boolean> locked() {
         return this.locked;
     }
@@ -122,44 +130,42 @@ public class Record extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.priority);
     }
     /**
-     * The resolution line of domain record. Valid values are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * The resolution line of domain record. Valid values are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value: `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      * 
      */
     @Export(name="routing", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> routing;
 
     /**
-     * @return The resolution line of domain record. Valid values are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * @return The resolution line of domain record. Valid values are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value: `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      * 
      */
     public Output<Optional<String>> routing() {
         return Codegen.optional(this.routing);
     }
     /**
-     * The record status. `Enable` or `Disable`.
-     * * `Locked` - The record locked state. `true` or `false`.
+     * (String) The record status. `Enable` or `Disable`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The record status. `Enable` or `Disable`.
-     * * `Locked` - The record locked state. `true` or `false`.
+     * @return (String) The record status. `Enable` or `Disable`.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
+     * The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value: `600`.
      * 
      */
     @Export(name="ttl", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> ttl;
 
     /**
-     * @return The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
+     * @return The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value: `600`.
      * 
      */
     public Output<Optional<Integer>> ttl() {

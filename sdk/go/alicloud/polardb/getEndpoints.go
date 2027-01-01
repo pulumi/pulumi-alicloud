@@ -105,9 +105,9 @@ type GetEndpointsArgs struct {
 // A collection of values returned by getEndpoints.
 type GetEndpointsResult struct {
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The endpoint ID.
+	// (String) The endpoint ID.
 	DbEndpointId *string `pulumi:"dbEndpointId"`
-	// A list of PolarDB cluster endpoints. Each element contains the following attributes:
+	// A list of PolarDB cluster endpoints.
 	Endpoints []GetEndpointsEndpoint `pulumi:"endpoints"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
@@ -149,12 +149,12 @@ func (o GetEndpointsResultOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsResult) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The endpoint ID.
+// (String) The endpoint ID.
 func (o GetEndpointsResultOutput) DbEndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEndpointsResult) *string { return v.DbEndpointId }).(pulumi.StringPtrOutput)
 }
 
-// A list of PolarDB cluster endpoints. Each element contains the following attributes:
+// A list of PolarDB cluster endpoints.
 func (o GetEndpointsResultOutput) Endpoints() GetEndpointsEndpointArrayOutput {
 	return o.ApplyT(func(v GetEndpointsResult) []GetEndpointsEndpoint { return v.Endpoints }).(GetEndpointsEndpointArrayOutput)
 }

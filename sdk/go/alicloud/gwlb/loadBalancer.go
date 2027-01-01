@@ -138,7 +138,7 @@ type LoadBalancer struct {
 	//
 	// - `Ipv4`: IPv4 (default)
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
-	// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+	// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to perform a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
@@ -148,7 +148,7 @@ type LoadBalancer struct {
 	LoadBalancerName pulumi.StringPtrOutput `pulumi:"loadBalancerName"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The GWLB instance status.
+	// (String) The GWLB instance status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag keys. You can specify at most 20 tags in each call.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -198,7 +198,7 @@ type loadBalancerState struct {
 	//
 	// - `Ipv4`: IPv4 (default)
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+	// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to perform a dry run, without performing the actual request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
@@ -208,7 +208,7 @@ type loadBalancerState struct {
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The GWLB instance status.
+	// (String) The GWLB instance status.
 	Status *string `pulumi:"status"`
 	// The tag keys. You can specify at most 20 tags in each call.
 	Tags map[string]string `pulumi:"tags"`
@@ -223,7 +223,7 @@ type LoadBalancerState struct {
 	//
 	// - `Ipv4`: IPv4 (default)
 	AddressIpVersion pulumi.StringPtrInput
-	// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+	// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to perform a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrInput
@@ -233,7 +233,7 @@ type LoadBalancerState struct {
 	LoadBalancerName pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The GWLB instance status.
+	// (String) The GWLB instance status.
 	Status pulumi.StringPtrInput
 	// The tag keys. You can specify at most 20 tags in each call.
 	Tags pulumi.StringMapInput
@@ -390,7 +390,7 @@ func (o LoadBalancerOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+// (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
 func (o LoadBalancerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -412,7 +412,7 @@ func (o LoadBalancerOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The GWLB instance status.
+// (String) The GWLB instance status.
 func (o LoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

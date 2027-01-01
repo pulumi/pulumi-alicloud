@@ -51,7 +51,7 @@ class GetEnterpriseProxyAccessesResult:
     @pulumi.getter
     def accesses(self) -> Sequence['outputs.GetEnterpriseProxyAccessesAccessResult']:
         """
-        A list of Proxy Access Entries. Each element contains the following attributes:
+        A list of Proxy Access Entries.
         """
         return pulumi.get(self, "accesses")
 
@@ -72,7 +72,7 @@ class GetEnterpriseProxyAccessesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Proxy Access IDs.
+        (List) A list of Proxy Access IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -85,7 +85,7 @@ class GetEnterpriseProxyAccessesResult:
     @pulumi.getter(name="proxyId")
     def proxy_id(self) -> _builtins.str:
         """
-        The ID of the security agent.
+        (String) The ID of the security agent.
         """
         return pulumi.get(self, "proxy_id")
 
@@ -131,6 +131,7 @@ def get_enterprise_proxy_accesses(enable_details: Optional[_builtins.bool] = Non
     ```
 
 
+    :param _builtins.bool enable_details: Whether to retrieve the access details.
     :param Sequence[_builtins.str] ids: A list of Proxy Access IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str proxy_id: The ID of the security agent.
@@ -177,6 +178,7 @@ def get_enterprise_proxy_accesses_output(enable_details: pulumi.Input[Optional[_
     ```
 
 
+    :param _builtins.bool enable_details: Whether to retrieve the access details.
     :param Sequence[_builtins.str] ids: A list of Proxy Access IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str proxy_id: The ID of the security agent.

@@ -78,14 +78,14 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     @Import(name="rwAccessType", required=true)
     private Output<String> rwAccessType;
 
     /**
-     * @return The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * @return The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     public Output<String> rwAccessType() {
@@ -205,7 +205,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
          * 
          * @return builder
          * 

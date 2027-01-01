@@ -60,16 +60,12 @@ type GetClassDetailsArgs struct {
 	// The code of the instance type.
 	ClassCode string `pulumi:"classCode"`
 	// The commodity code of the instance. Valid values:
-	// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-	// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-	// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-	// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-	// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
 	CommodityCode string `pulumi:"commodityCode"`
-	// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
+	// - `PostgreSQL`: PostgreSQL.
+	// - `MariaDB`: MariaDB.
 	Engine string `pulumi:"engine"`
 	// Database version. Value options:
 	// - MySQL: [ 5.5、5.6、5.7、8.0、8.4 ]
@@ -81,19 +77,19 @@ type GetClassDetailsArgs struct {
 
 // A collection of values returned by getClassDetails.
 type GetClassDetailsResult struct {
-	// The RDS edition of the instance. Valid values:
+	// (String) The RDS edition of the instance. Valid values:
 	// * **Basic**: Basic Edition.
 	// * **HighAvailability**: High-availability Edition.
 	// * **AlwaysOn**: Cluster Edition.
 	// * **Finance**: Enterprise Edition.
 	Category  string `pulumi:"category"`
 	ClassCode string `pulumi:"classCode"`
-	// The specification family.
+	// (String) The specification family.
 	ClassGroup    string `pulumi:"classGroup"`
 	CommodityCode string `pulumi:"commodityCode"`
-	// The number of CPU cores corresponding to the instance specification. Unit: pieces.
+	// (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
 	Cpu string `pulumi:"cpu"`
-	// The storage type of the instance. Valid values:
+	// (String) The storage type of the instance. Valid values:
 	// * **local_ssd**: specifies to use local SSDs.
 	// * **cloud_ssd**: specifies to use standard SSDs.
 	// * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -104,17 +100,17 @@ type GetClassDetailsResult struct {
 	EngineVersion         string `pulumi:"engineVersion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The architecture of the instance type.
+	// (String) The architecture of the instance type.
 	InstructionSetArch string `pulumi:"instructionSetArch"`
-	// The maximum number of connections.
+	// (String) The maximum number of connections.
 	MaxConnections string `pulumi:"maxConnections"`
-	// The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+	// (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
 	MaxIombps string `pulumi:"maxIombps"`
-	// The maximum IOPS of the instance.
+	// (String) The maximum IOPS of the instance.
 	MaxIops string `pulumi:"maxIops"`
-	// The memory capacity that is supported by the instance type. Unit: GB.
+	// (String) The memory capacity that is supported by the instance type. Unit: GB.
 	MemoryClass string `pulumi:"memoryClass"`
-	// The fee that you must pay for the instance type. Unit: cent (RMB).
+	// (String) The fee that you must pay for the instance type. Unit: cent (RMB).
 	ReferencePrice string `pulumi:"referencePrice"`
 }
 
@@ -128,16 +124,12 @@ type GetClassDetailsOutputArgs struct {
 	// The code of the instance type.
 	ClassCode pulumi.StringInput `pulumi:"classCode"`
 	// The commodity code of the instance. Valid values:
-	// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-	// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-	// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-	// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-	// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
 	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
-	// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
+	// - `PostgreSQL`: PostgreSQL.
+	// - `MariaDB`: MariaDB.
 	Engine pulumi.StringInput `pulumi:"engine"`
 	// Database version. Value options:
 	// - MySQL: [ 5.5、5.6、5.7、8.0、8.4 ]
@@ -166,7 +158,7 @@ func (o GetClassDetailsResultOutput) ToGetClassDetailsResultOutputWithContext(ct
 	return o
 }
 
-// The RDS edition of the instance. Valid values:
+// (String) The RDS edition of the instance. Valid values:
 // * **Basic**: Basic Edition.
 // * **HighAvailability**: High-availability Edition.
 // * **AlwaysOn**: Cluster Edition.
@@ -179,7 +171,7 @@ func (o GetClassDetailsResultOutput) ClassCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.ClassCode }).(pulumi.StringOutput)
 }
 
-// The specification family.
+// (String) The specification family.
 func (o GetClassDetailsResultOutput) ClassGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.ClassGroup }).(pulumi.StringOutput)
 }
@@ -188,12 +180,12 @@ func (o GetClassDetailsResultOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores corresponding to the instance specification. Unit: pieces.
+// (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
 func (o GetClassDetailsResultOutput) Cpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.Cpu }).(pulumi.StringOutput)
 }
 
-// The storage type of the instance. Valid values:
+// (String) The storage type of the instance. Valid values:
 // * **local_ssd**: specifies to use local SSDs.
 // * **cloud_ssd**: specifies to use standard SSDs.
 // * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -216,32 +208,32 @@ func (o GetClassDetailsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The architecture of the instance type.
+// (String) The architecture of the instance type.
 func (o GetClassDetailsResultOutput) InstructionSetArch() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.InstructionSetArch }).(pulumi.StringOutput)
 }
 
-// The maximum number of connections.
+// (String) The maximum number of connections.
 func (o GetClassDetailsResultOutput) MaxConnections() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.MaxConnections }).(pulumi.StringOutput)
 }
 
-// The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+// (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
 func (o GetClassDetailsResultOutput) MaxIombps() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.MaxIombps }).(pulumi.StringOutput)
 }
 
-// The maximum IOPS of the instance.
+// (String) The maximum IOPS of the instance.
 func (o GetClassDetailsResultOutput) MaxIops() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.MaxIops }).(pulumi.StringOutput)
 }
 
-// The memory capacity that is supported by the instance type. Unit: GB.
+// (String) The memory capacity that is supported by the instance type. Unit: GB.
 func (o GetClassDetailsResultOutput) MemoryClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.MemoryClass }).(pulumi.StringOutput)
 }
 
-// The fee that you must pay for the instance type. Unit: cent (RMB).
+// (String) The fee that you must pay for the instance type. Unit: cent (RMB).
 func (o GetClassDetailsResultOutput) ReferencePrice() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClassDetailsResult) string { return v.ReferencePrice }).(pulumi.StringOutput)
 }

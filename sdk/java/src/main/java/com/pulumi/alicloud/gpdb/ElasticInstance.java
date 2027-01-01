@@ -18,10 +18,8 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.&#92;
- * For more detail product introduction, see [here](https://www.alibabacloud.com/help/doc-detail/141368.htm).
- * 
- * &gt; **NOTE:** Deprecated since v1.147.0.
+ * Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.
+ * For more detail product introduction, see [AnalyticDB for PostgreSQL documentation](https://www.alibabacloud.com/help/doc-detail/141368.htm).
  * 
  * &gt; **DEPRECATED:**  This resource  has been deprecated from version `1.147.0`. Please use new resource alicloud_gpdb_instance.
  * 
@@ -105,14 +103,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/elasticInstance:ElasticInstance")
 public class ElasticInstance extends com.pulumi.resources.CustomResource {
     /**
-     * ADB PG instance connection string.
+     * (String) ADB PG instance connection string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return ADB PG instance connection string.
+     * @return (String) ADB PG instance connection string.
      * 
      */
     public Output<String> connectionString() {
@@ -147,70 +145,78 @@ public class ElasticInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbInstanceDescription);
     }
     /**
-     * The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * The ID of the encryption key.
+     * 
+     * &gt; **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      * 
      */
     @Export(name="encryptionKey", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> encryptionKey;
 
     /**
-     * @return The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * @return The ID of the encryption key.
+     * 
+     * &gt; **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      * 
      */
     public Output<Optional<String>> encryptionKey() {
         return Codegen.optional(this.encryptionKey);
     }
     /**
-     * The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * The type of the encryption. Valid values: `CloudDisk`.
+     * 
+     * &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
      * 
      */
     @Export(name="encryptionType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> encryptionType;
 
     /**
-     * @return The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * @return The type of the encryption. Valid values: `CloudDisk`.
+     * 
+     * &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
      * 
      */
     public Output<Optional<String>> encryptionType() {
         return Codegen.optional(this.encryptionType);
     }
     /**
-     * Database engine: `gpdb`.
+     * Database engine: `gpdb`. Valid values: `gpdb`.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output<String> engine;
 
     /**
-     * @return Database engine: `gpdb`.
+     * @return Database engine: `gpdb`. Valid values: `gpdb`.
      * 
      */
     public Output<String> engine() {
         return this.engine;
     }
     /**
-     * Database version. Valid value is `6.0`.
+     * Database version. Valid value is `6.0`. Valid values: `6.0`.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return Database version. Valid value is `6.0`.
+     * @return Database version. Valid value is `6.0`. Valid values: `6.0`.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The network type of ADB PG instance. Only `VPC` supported now.
+     * The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      * 
      */
     @Export(name="instanceNetworkType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceNetworkType;
 
     /**
-     * @return The network type of ADB PG instance. Only `VPC` supported now.
+     * @return The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      * 
      */
     public Output<Optional<String>> instanceNetworkType() {
@@ -235,32 +241,36 @@ public class ElasticInstance extends com.pulumi.resources.CustomResource {
         return this.instanceSpec;
     }
     /**
-     * The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     @Export(name="paymentDuration", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> paymentDuration;
 
     /**
-     * @return The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * @return The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     public Output<Optional<Integer>> paymentDuration() {
         return Codegen.optional(this.paymentDuration);
     }
     /**
-     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     @Export(name="paymentDurationUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> paymentDurationUnit;
 
     /**
-     * @return The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * @return The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     public Output<Optional<String>> paymentDurationUnit() {
@@ -281,14 +291,14 @@ public class ElasticInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.paymentType);
     }
     /**
-     * (Available since v1.196.0) The connection port of the instance.
+     * (String, Available since v1.196.0) The connection port of the instance.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the instance.
+     * @return (String, Available since v1.196.0) The connection port of the instance.
      * 
      */
     public Output<String> port() {
@@ -337,14 +347,14 @@ public class ElasticInstance extends com.pulumi.resources.CustomResource {
         return this.segStorageType;
     }
     /**
-     * Instance status.
+     * (String) Instance status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     public Output<String> status() {

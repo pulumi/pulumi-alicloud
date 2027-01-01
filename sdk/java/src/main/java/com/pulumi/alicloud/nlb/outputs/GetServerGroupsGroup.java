@@ -16,17 +16,17 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsGroup {
     /**
-     * @return The protocol version.
+     * @return (String) The protocol version.
      * 
      */
     private String addressIpVersion;
     /**
-     * @return Indicates whether connection draining is enabled.
+     * @return (Bool) Indicates whether connection draining is enabled.
      * 
      */
     private Boolean connectionDrain;
     /**
-     * @return The timeout period of connection draining. Unit: seconds.
+     * @return (Int) The timeout period of connection draining. Unit: seconds.
      * 
      */
     private Integer connectionDrainTimeout;
@@ -36,27 +36,27 @@ public final class GetServerGroupsGroup {
      */
     private List<GetServerGroupsGroupHealthCheck> healthChecks;
     /**
-     * @return The ID of the Server Group.
+     * @return (String) The ID of the Server Group.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+     * @return (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
      * 
      */
     private String ipVersionAffinityMode;
     /**
-     * @return Indicates whether client address retention is enabled.
+     * @return (Bool) Indicates whether client address retention is enabled.
      * 
      */
     private Boolean preserveClientIpEnabled;
     /**
-     * @return The protocol used to forward requests to the backend servers.
+     * @return (String) The protocol used to forward requests to the backend servers.
      * 
      */
     private String protocol;
     /**
-     * @return The NLB instance.
+     * @return (List) The NLB instance.
      * 
      */
     private List<String> relatedLoadBalancerIds;
@@ -66,17 +66,17 @@ public final class GetServerGroupsGroup {
      */
     private String resourceGroupId;
     /**
-     * @return The routing algorithm.
+     * @return (String) The routing algorithm.
      * 
      */
     private String scheduler;
     /**
-     * @return The number of server groups associated with the NLB instance.
+     * @return (Int) The number of server groups associated with the NLB instance.
      * 
      */
     private Integer serverCount;
     /**
-     * @return The name of the server group.
+     * @return (String) The name of the server group.
      * 
      */
     private String serverGroupName;
@@ -96,28 +96,28 @@ public final class GetServerGroupsGroup {
      */
     private Map<String,String> tags;
     /**
-     * @return The ID of the VPC to which the server group belongs.
+     * @return (String) The ID of the VPC to which the server group belongs.
      * 
      */
     private String vpcId;
 
     private GetServerGroupsGroup() {}
     /**
-     * @return The protocol version.
+     * @return (String) The protocol version.
      * 
      */
     public String addressIpVersion() {
         return this.addressIpVersion;
     }
     /**
-     * @return Indicates whether connection draining is enabled.
+     * @return (Bool) Indicates whether connection draining is enabled.
      * 
      */
     public Boolean connectionDrain() {
         return this.connectionDrain;
     }
     /**
-     * @return The timeout period of connection draining. Unit: seconds.
+     * @return (Int) The timeout period of connection draining. Unit: seconds.
      * 
      */
     public Integer connectionDrainTimeout() {
@@ -131,35 +131,35 @@ public final class GetServerGroupsGroup {
         return this.healthChecks;
     }
     /**
-     * @return The ID of the Server Group.
+     * @return (String) The ID of the Server Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+     * @return (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
      * 
      */
     public String ipVersionAffinityMode() {
         return this.ipVersionAffinityMode;
     }
     /**
-     * @return Indicates whether client address retention is enabled.
+     * @return (Bool) Indicates whether client address retention is enabled.
      * 
      */
     public Boolean preserveClientIpEnabled() {
         return this.preserveClientIpEnabled;
     }
     /**
-     * @return The protocol used to forward requests to the backend servers.
+     * @return (String) The protocol used to forward requests to the backend servers.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The NLB instance.
+     * @return (List) The NLB instance.
      * 
      */
     public List<String> relatedLoadBalancerIds() {
@@ -173,21 +173,21 @@ public final class GetServerGroupsGroup {
         return this.resourceGroupId;
     }
     /**
-     * @return The routing algorithm.
+     * @return (String) The routing algorithm.
      * 
      */
     public String scheduler() {
         return this.scheduler;
     }
     /**
-     * @return The number of server groups associated with the NLB instance.
+     * @return (Int) The number of server groups associated with the NLB instance.
      * 
      */
     public Integer serverCount() {
         return this.serverCount;
     }
     /**
-     * @return The name of the server group.
+     * @return (String) The name of the server group.
      * 
      */
     public String serverGroupName() {
@@ -215,7 +215,7 @@ public final class GetServerGroupsGroup {
         return this.tags;
     }
     /**
-     * @return The ID of the VPC to which the server group belongs.
+     * @return (String) The ID of the VPC to which the server group belongs.
      * 
      */
     public String vpcId() {

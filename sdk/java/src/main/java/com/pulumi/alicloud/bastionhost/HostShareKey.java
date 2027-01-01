@@ -129,14 +129,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:bastionhost/hostShareKey:HostShareKey")
 public class HostShareKey extends com.pulumi.resources.CustomResource {
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="hostShareKeyId", refs={String.class}, tree="[0]")
     private Output<String> hostShareKeyId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> hostShareKeyId() {
@@ -199,14 +199,14 @@ public class HostShareKey extends com.pulumi.resources.CustomResource {
         return this.privateKey;
     }
     /**
-     * The fingerprint of the private key.
+     * (String) The fingerprint of the private key.
      * 
      */
     @Export(name="privateKeyFingerPrint", refs={String.class}, tree="[0]")
     private Output<String> privateKeyFingerPrint;
 
     /**
-     * @return The fingerprint of the private key.
+     * @return (String) The fingerprint of the private key.
      * 
      */
     public Output<String> privateKeyFingerPrint() {

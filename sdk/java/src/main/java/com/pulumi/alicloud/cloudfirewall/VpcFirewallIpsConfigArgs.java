@@ -86,14 +86,14 @@ public final class VpcFirewallIpsConfigArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * IPS rule Group
+     * The IPS rule group. Supported values:
      * 
      */
     @Import(name="ruleClass")
     private @Nullable Output<String> ruleClass;
 
     /**
-     * @return IPS rule Group
+     * @return The IPS rule group. Supported values:
      * 
      */
     public Optional<Output<String>> ruleClass() {
@@ -257,7 +257,7 @@ public final class VpcFirewallIpsConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ruleClass IPS rule Group
+         * @param ruleClass The IPS rule group. Supported values:
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class VpcFirewallIpsConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ruleClass IPS rule Group
+         * @param ruleClass The IPS rule group. Supported values:
          * 
          * @return builder
          * 

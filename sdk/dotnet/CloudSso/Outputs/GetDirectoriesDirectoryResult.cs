@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetDirectoriesDirectoryResult
     {
         /// <summary>
-        /// The CreateTime of the CloudSSO directory.
+        /// (String) Saml identifies the creation time of the provider configuration.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The DirectoryId of the CloudSSO directory.
+        /// (String) The DirectoryId of the CloudSSO directory.
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The name of the CloudSSO directory.
+        /// (String) The name of the CloudSSO directory.
         /// </summary>
         public readonly string DirectoryName;
         /// <summary>
-        /// The ID of the Directory.
+        /// (String) The ID of the Directory.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        /// (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         /// </summary>
         public readonly string MfaAuthenticationStatus;
         /// <summary>
-        /// The Region of the CloudSSO directory.
+        /// (String) The Region of the CloudSSO directory.
         /// </summary>
         public readonly string Region;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDirectoriesDirectorySamlIdentityProviderConfigurationResult> SamlIdentityProviderConfigurations;
         /// <summary>
-        /// The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+        /// (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
         /// </summary>
         public readonly string ScimSynchronizationStatus;
         /// <summary>

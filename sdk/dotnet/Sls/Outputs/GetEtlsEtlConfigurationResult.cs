@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetEtlsEtlConfigurationResult
     {
         /// <summary>
-        /// Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+        /// (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
         /// </summary>
         public readonly int FromTime;
         /// <summary>
-        /// Data processing syntax type.
+        /// (String) Data processing syntax type.
         /// </summary>
         public readonly string Lang;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string Logstore;
         /// <summary>
-        /// Advanced parameter configuration.
+        /// (Map) Advanced parameter configuration.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Parameters;
         /// <summary>
-        /// The ARN role that authorizes writing to the target Logstore.
+        /// (String) The ARN role that authorizes writing to the target Logstore.
         /// </summary>
         public readonly string RoleArn;
         /// <summary>
-        /// Processing script.
+        /// (String) Processing script.
         /// </summary>
         public readonly string Script;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEtlsEtlConfigurationSinkResult> Sinks;
         /// <summary>
-        /// Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+        /// (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
         /// </summary>
         public readonly int ToTime;
 

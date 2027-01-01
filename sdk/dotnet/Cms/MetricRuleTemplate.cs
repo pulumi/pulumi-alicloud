@@ -78,9 +78,15 @@ namespace Pulumi.AliCloud.Cms
         public Output<ImmutableArray<Outputs.MetricRuleTemplateAlertTemplate>> AlertTemplates { get; private set; } = null!;
 
         /// <summary>
+        /// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+        /// </summary>
+        [Output("appendMode")]
+        public Output<string?> AppendMode { get; private set; } = null!;
+
+        /// <summary>
         /// The mode in which the alert template is applied. Valid values:
         /// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-        /// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+        /// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         /// </summary>
         [Output("applyMode")]
         public Output<string?> ApplyMode { get; private set; } = null!;
@@ -122,7 +128,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string?> NotifyLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the alert template.
+        /// (String) The version of the alert template.
         /// </summary>
         [Output("restVersion")]
         public Output<string> RestVersion { get; private set; } = null!;
@@ -198,9 +204,15 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
+        /// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+        /// </summary>
+        [Input("appendMode")]
+        public Input<string>? AppendMode { get; set; }
+
+        /// <summary>
         /// The mode in which the alert template is applied. Valid values:
         /// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-        /// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+        /// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         /// </summary>
         [Input("applyMode")]
         public Input<string>? ApplyMode { get; set; }
@@ -274,9 +286,15 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
+        /// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+        /// </summary>
+        [Input("appendMode")]
+        public Input<string>? AppendMode { get; set; }
+
+        /// <summary>
         /// The mode in which the alert template is applied. Valid values:
         /// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-        /// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+        /// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         /// </summary>
         [Input("applyMode")]
         public Input<string>? ApplyMode { get; set; }
@@ -318,7 +336,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? NotifyLevel { get; set; }
 
         /// <summary>
-        /// The version of the alert template.
+        /// (String) The version of the alert template.
         /// </summary>
         [Input("restVersion")]
         public Input<string>? RestVersion { get; set; }

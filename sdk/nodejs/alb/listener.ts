@@ -26,15 +26,6 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "tf_example";
  * const _default = alicloud.alb.getZones({});
  * const defaultGetResourceGroups = alicloud.resourcemanager.getResourceGroups({});
- * const defaultGetInstanceTypes = _default.then(_default => alicloud.ecs.getInstanceTypes({
- *     availabilityZone: _default.zones?.[0]?.id,
- *     cpuCoreCount: 1,
- *     memorySize: 2,
- * }));
- * const defaultGetImages = alicloud.ecs.getImages({
- *     nameRegex: "^ubuntu_18.*64",
- *     owners: "system",
- * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
  *     vpcName: name,
  *     cidrBlock: "10.4.0.0/16",
@@ -54,11 +45,6 @@ import * as utilities from "../utilities";
  *         }).then(invoke => invoke.result),
  *     }));
  * }
- * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
- *     securityGroupName: name,
- *     description: name,
- *     vpcId: defaultNetwork.id,
- * });
  * const defaultLoadBalancer = new alicloud.alb.LoadBalancer("default", {
  *     vpcId: defaultNetwork.id,
  *     addressType: "Internet",
@@ -86,16 +72,9 @@ import * as utilities from "../utilities";
  *         status: "NonProtection",
  *     },
  * });
- * const defaultInstance = new alicloud.ecs.Instance("default", {
- *     availabilityZone: _default.then(_default => _default.zones?.[0]?.id),
- *     instanceName: name,
- *     imageId: defaultGetImages.then(defaultGetImages => defaultGetImages.images?.[0]?.id),
- *     instanceType: defaultGetInstanceTypes.then(defaultGetInstanceTypes => defaultGetInstanceTypes.instanceTypes?.[0]?.id),
- *     securityGroups: [defaultSecurityGroup.id],
- *     vswitchId: defaultSwitch[0].id,
- * });
  * const defaultServerGroup = new alicloud.alb.ServerGroup("default", {
  *     protocol: "HTTP",
+ *     serverGroupType: "Ip",
  *     vpcId: defaultNetwork.id,
  *     serverGroupName: name,
  *     resourceGroupId: defaultGetResourceGroups.then(defaultGetResourceGroups => defaultGetResourceGroups.groups?.[0]?.id),
@@ -125,9 +104,15 @@ import * as utilities from "../utilities";
  *     servers: [{
  *         description: name,
  *         port: 80,
- *         serverId: defaultInstance.id,
- *         serverIp: defaultInstance.privateIp,
- *         serverType: "Ecs",
+ *         serverId: std.cidrhostOutput({
+ *             input: defaultSwitch[0].cidrBlock,
+ *             host: 2,
+ *         }).result,
+ *         serverIp: std.cidrhostOutput({
+ *             input: defaultSwitch[0].cidrBlock,
+ *             host: 2,
+ *         }).result,
+ *         serverType: "Ip",
  *         weight: 10,
  *     }],
  * });
@@ -207,7 +192,9 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly accessLogTracingConfig: pulumi.Output<outputs.alb.ListenerAccessLogTracingConfig | undefined>;
     /**
-     * The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     *
+     * > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      *
      * @deprecated Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
      */
@@ -233,15 +220,15 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      */
     declare public readonly gzipEnabled: pulumi.Output<boolean>;
     /**
-     * Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      */
     declare public readonly http2Enabled: pulumi.Output<boolean>;
     /**
-     * Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      */
     declare public readonly idleTimeout: pulumi.Output<number>;
     /**
@@ -253,7 +240,7 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly listenerPort: pulumi.Output<number>;
     /**
-     * Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      */
     declare public readonly listenerProtocol: pulumi.Output<string>;
     /**
@@ -265,7 +252,7 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly quicConfig: pulumi.Output<outputs.alb.ListenerQuicConfig>;
     /**
-     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      */
     declare public readonly requestTimeout: pulumi.Output<number>;
     /**
@@ -273,7 +260,13 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly securityPolicyId: pulumi.Output<string>;
     /**
-     * The Current IP Address of the Listened State
+     * The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     *
+     * > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -375,7 +368,9 @@ export interface ListenerState {
      */
     accessLogTracingConfig?: pulumi.Input<inputs.alb.ListenerAccessLogTracingConfig | undefined>;
     /**
-     * The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     *
+     * > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      *
      * @deprecated Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
      */
@@ -401,15 +396,15 @@ export interface ListenerState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      */
     gzipEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      */
     http2Enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      */
     idleTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -421,7 +416,7 @@ export interface ListenerState {
      */
     listenerPort?: pulumi.Input<number | undefined>;
     /**
-     * Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      */
     listenerProtocol?: pulumi.Input<string | undefined>;
     /**
@@ -433,7 +428,7 @@ export interface ListenerState {
      */
     quicConfig?: pulumi.Input<inputs.alb.ListenerQuicConfig | undefined>;
     /**
-     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      */
     requestTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -441,7 +436,13 @@ export interface ListenerState {
      */
     securityPolicyId?: pulumi.Input<string | undefined>;
     /**
-     * The Current IP Address of the Listened State
+     * The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     *
+     * > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -469,7 +470,9 @@ export interface ListenerArgs {
      */
     accessLogTracingConfig?: pulumi.Input<inputs.alb.ListenerAccessLogTracingConfig | undefined>;
     /**
-     * The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     *
+     * > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      *
      * @deprecated Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
      */
@@ -495,15 +498,15 @@ export interface ListenerArgs {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      */
     gzipEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      */
     http2Enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      */
     idleTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -515,7 +518,7 @@ export interface ListenerArgs {
      */
     listenerPort: pulumi.Input<number>;
     /**
-     * Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      */
     listenerProtocol: pulumi.Input<string>;
     /**
@@ -527,7 +530,7 @@ export interface ListenerArgs {
      */
     quicConfig?: pulumi.Input<inputs.alb.ListenerQuicConfig | undefined>;
     /**
-     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      */
     requestTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -535,7 +538,13 @@ export interface ListenerArgs {
      */
     securityPolicyId?: pulumi.Input<string | undefined>;
     /**
-     * The Current IP Address of the Listened State
+     * The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     *
+     * > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      */
     status?: pulumi.Input<string | undefined>;
     /**

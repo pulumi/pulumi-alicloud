@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Quotas
     /// Quotas Template Service can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_quotas_template_service.example 
+    /// $ terraform import alicloud_quotas_template_service.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:quotas/templateService:TemplateService")]

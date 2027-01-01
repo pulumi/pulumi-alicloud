@@ -90,7 +90,7 @@ export class Vswitch extends pulumi.CustomResource {
      */
     declare public readonly cidrBlock: pulumi.Output<string>;
     /**
-     * The time when the VPC was created.
+     * (String) The time when the VPC was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -106,7 +106,7 @@ export class Vswitch extends pulumi.CustomResource {
      */
     declare public readonly networkId: pulumi.Output<string>;
     /**
-     * The status of the vSwitch.
+     * (String) The status of the vSwitch.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -164,7 +164,7 @@ export interface VswitchState {
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The time when the VPC was created.
+     * (String) The time when the VPC was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -180,7 +180,7 @@ export interface VswitchState {
      */
     networkId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the vSwitch.
+     * (String) The status of the vSwitch.
      */
     status?: pulumi.Input<string | undefined>;
     /**

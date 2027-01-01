@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceTypesType {
     /**
-     * @return Cpu size of the instance type.
+     * @return (Int) Cpu size of the instance type.
      * 
      */
     private Integer cpuSize;
     /**
-     * @return Mem size of the instance type.
+     * @return (Int) Mem size of the instance type.
      * 
      */
     private Integer memSize;
     /**
-     * @return Name of the instance type.
+     * @return (String) Name of the instance type.
      * 
      */
     private String value;
 
     private GetInstanceTypesType() {}
     /**
-     * @return Cpu size of the instance type.
+     * @return (Int) Cpu size of the instance type.
      * 
      */
     public Integer cpuSize() {
         return this.cpuSize;
     }
     /**
-     * @return Mem size of the instance type.
+     * @return (Int) Mem size of the instance type.
      * 
      */
     public Integer memSize() {
         return this.memSize;
     }
     /**
-     * @return Name of the instance type.
+     * @return (String) Name of the instance type.
      * 
      */
     public String value() {

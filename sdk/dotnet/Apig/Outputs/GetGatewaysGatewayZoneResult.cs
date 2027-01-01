@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetGatewaysGatewayZoneResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of the virtual switch in the availability zone.
+        /// (String) The ID of the virtual switch in the availability zone.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The ID of the availability zone for the gateway.
+        /// (String) The ID of the availability zone for the gateway.
         /// </summary>
         public readonly string ZoneId;
 

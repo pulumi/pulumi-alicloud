@@ -68,6 +68,9 @@ class GetDomainRecordsResult:
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        (String) The domain name associated with the record.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
@@ -96,6 +99,9 @@ class GetDomainRecordsResult:
     @_builtins.property
     @pulumi.getter
     def line(self) -> Optional[_builtins.str]:
+        """
+        (String) The ISP line of the record.
+        """
         return pulumi.get(self, "line")
 
     @_builtins.property
@@ -106,21 +112,33 @@ class GetDomainRecordsResult:
     @_builtins.property
     @pulumi.getter
     def records(self) -> Sequence['outputs.GetDomainRecordsRecordResult']:
+        """
+        A list of records.
+        """
         return pulumi.get(self, "records")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the record.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
+        """
+        (String) The type of the record.
+        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def urls(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of record URLs.
+        """
         return pulumi.get(self, "urls")
 
     @_builtins.property
@@ -160,7 +178,18 @@ def get_domain_records(domain_name: Optional[_builtins.str] = None,
                        value_regex: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDomainRecordsResult:
     """
-    > **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `dns_get_records` instead.
+    > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `dns_get_records` instead.
+
+
+    :param _builtins.str domain_name: The domain name associated with the records.
+    :param _builtins.str host_record_regex: A regex string to filter results by host record.
+    :param Sequence[_builtins.str] ids: A list of record IDs.
+    :param _builtins.bool is_locked: Whether the record is locked.
+    :param _builtins.str line: The ISP line of the record.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str status: The status of the record. Valid values: `enable` and `disable`.
+    :param _builtins.str type: The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+    :param _builtins.str value_regex: A regex string to filter results by record value.
     """
     __args__ = dict()
     __args__['domainName'] = domain_name
@@ -199,7 +228,18 @@ def get_domain_records_output(domain_name: pulumi.Input[Optional[_builtins.str]]
                               value_regex: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainRecordsResult]:
     """
-    > **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `dns_get_records` instead.
+    > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `dns_get_records` instead.
+
+
+    :param _builtins.str domain_name: The domain name associated with the records.
+    :param _builtins.str host_record_regex: A regex string to filter results by host record.
+    :param Sequence[_builtins.str] ids: A list of record IDs.
+    :param _builtins.bool is_locked: Whether the record is locked.
+    :param _builtins.str line: The ISP line of the record.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str status: The status of the record. Valid values: `enable` and `disable`.
+    :param _builtins.str type: The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+    :param _builtins.str value_regex: A regex string to filter results by record value.
     """
     __args__ = dict()
     __args__['domainName'] = domain_name

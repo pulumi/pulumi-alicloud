@@ -138,15 +138,15 @@ export class AccessKey extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.246.0) The create time of the AccessKey.
+     * (String, Available since v1.246.0) The create time of the AccessKey.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+     * (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
      */
     declare public /*out*/ readonly encryptedSecret: pulumi.Output<string>;
     /**
-     * (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+     * (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
      */
     declare public /*out*/ readonly keyFingerprint: pulumi.Output<string>;
     /**
@@ -154,7 +154,7 @@ export class AccessKey extends pulumi.CustomResource {
      */
     declare public readonly pgpKey: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+     * (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
      * If you use this, please protect your backend state file judiciously.
      * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
      * at the cost of preventing the use of the secret key in automation.
@@ -166,8 +166,8 @@ export class AccessKey extends pulumi.CustomResource {
     declare public readonly secretFile: pulumi.Output<string | undefined>;
     /**
      * The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -219,15 +219,15 @@ export class AccessKey extends pulumi.CustomResource {
  */
 export interface AccessKeyState {
     /**
-     * (Available since v1.246.0) The create time of the AccessKey.
+     * (String, Available since v1.246.0) The create time of the AccessKey.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+     * (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
      */
     encryptedSecret?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+     * (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
      */
     keyFingerprint?: pulumi.Input<string | undefined>;
     /**
@@ -235,7 +235,7 @@ export interface AccessKeyState {
      */
     pgpKey?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+     * (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
      * If you use this, please protect your backend state file judiciously.
      * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
      * at the cost of preventing the use of the secret key in automation.
@@ -247,8 +247,8 @@ export interface AccessKeyState {
     secretFile?: pulumi.Input<string | undefined>;
     /**
      * The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -271,8 +271,8 @@ export interface AccessKeyArgs {
     secretFile?: pulumi.Input<string | undefined>;
     /**
      * The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      */
     status?: pulumi.Input<string | undefined>;
     /**

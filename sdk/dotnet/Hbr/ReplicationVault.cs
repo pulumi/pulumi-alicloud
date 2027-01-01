@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The encryption type of the backup vault.
+        /// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         /// </summary>
         [Output("encryptType")]
         public Output<string> EncryptType { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> KmsKeyId { get; private set; } = null!;
 
         /// <summary>
-        /// RegionId
+        /// (String) RegionId
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> ReplicationSourceVaultId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the mirror backup vault.
+        /// (String) The status of the mirror backup vault.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -120,7 +120,10 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> VaultName { get; private set; } = null!;
 
         /// <summary>
-        /// Backup Vault Storage Class
+        /// The storage class of the backup vault. Supported values:
+        /// - `STANDARD`: Standard storage.
+        /// 
+        /// &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         /// </summary>
         [Output("vaultStorageClass")]
         public Output<string> VaultStorageClass { get; private set; } = null!;
@@ -178,7 +181,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The encryption type of the backup vault.
+        /// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         /// </summary>
         [Input("encryptType")]
         public Input<string>? EncryptType { get; set; }
@@ -208,7 +211,10 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string> VaultName { get; set; } = null!;
 
         /// <summary>
-        /// Backup Vault Storage Class
+        /// The storage class of the backup vault. Supported values:
+        /// - `STANDARD`: Standard storage.
+        /// 
+        /// &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         /// </summary>
         [Input("vaultStorageClass")]
         public Input<string>? VaultStorageClass { get; set; }
@@ -228,7 +234,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The encryption type of the backup vault.
+        /// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         /// </summary>
         [Input("encryptType")]
         public Input<string>? EncryptType { get; set; }
@@ -240,7 +246,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? KmsKeyId { get; set; }
 
         /// <summary>
-        /// RegionId
+        /// (String) RegionId
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -258,7 +264,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? ReplicationSourceVaultId { get; set; }
 
         /// <summary>
-        /// The status of the mirror backup vault.
+        /// (String) The status of the mirror backup vault.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -270,7 +276,10 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? VaultName { get; set; }
 
         /// <summary>
-        /// Backup Vault Storage Class
+        /// The storage class of the backup vault. Supported values:
+        /// - `STANDARD`: Standard storage.
+        /// 
+        /// &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         /// </summary>
         [Input("vaultStorageClass")]
         public Input<string>? VaultStorageClass { get; set; }

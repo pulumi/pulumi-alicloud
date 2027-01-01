@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetEndpointAclPoliciesPolicyResult
     {
         /// <summary>
-        /// The description of the entry.
+        /// (String) The description of the entry.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string EndpointType;
         /// <summary>
-        /// The IP segment that allowed to access.
+        /// (String) The IP segment that allowed to access.
         /// </summary>
         public readonly string Entry;
         /// <summary>
-        /// The ID of the Endpoint Acl Policy.
+        /// (String) The ID of the Endpoint Acl Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>

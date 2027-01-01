@@ -265,7 +265,15 @@ namespace Pulumi.AliCloud.Cms
         public string? TaskId { get; set; }
 
         /// <summary>
-        /// Task Type.
+        /// The site monitoring task probe type. Supported values:
+        /// - `HTTP`: HTTP probe.
+        /// - `PING`: PING probe.
+        /// - `TCP`: TCP probe.
+        /// - `UDP`: UDP probe.
+        /// - `DNS`: DNS probe.
+        /// - `SMTP`: SMTP probe.
+        /// - `POP3`: POP3 probe.
+        /// - `FTP`: FTP probe.
         /// </summary>
         [Input("taskType")]
         public string? TaskType { get; set; }
@@ -303,7 +311,15 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? TaskId { get; set; }
 
         /// <summary>
-        /// Task Type.
+        /// The site monitoring task probe type. Supported values:
+        /// - `HTTP`: HTTP probe.
+        /// - `PING`: PING probe.
+        /// - `TCP`: TCP probe.
+        /// - `UDP`: UDP probe.
+        /// - `DNS`: DNS probe.
+        /// - `SMTP`: SMTP probe.
+        /// - `POP3`: POP3 probe.
+        /// - `FTP`: FTP probe.
         /// </summary>
         [Input("taskType")]
         public Input<string>? TaskType { get; set; }
@@ -323,20 +339,20 @@ namespace Pulumi.AliCloud.Cms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Site Monitor IDs.
+        /// (List) A list of Site Monitor IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Site Monitor Entries. Each element contains the following attributes:
+        /// A list of Site Monitor Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSiteMonitorsMonitorResult> Monitors;
         public readonly string? OutputFile;
         /// <summary>
-        /// Task Id.
+        /// (String) Task Id.
         /// </summary>
         public readonly string? TaskId;
         /// <summary>
-        /// Task Type.
+        /// (String) Task Type.
         /// </summary>
         public readonly string? TaskType;
 

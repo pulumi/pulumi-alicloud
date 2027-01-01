@@ -97,7 +97,7 @@ import (
 type Fileset struct {
 	pulumi.CustomResourceState
 
-	// The time when Fileset was created.
+	// (String) The time when Fileset was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The instance release protection attribute, which specifies whether the instance can be released through the console or API( DeleteFileset).
 	// - true: Enable instance release protection.
@@ -111,9 +111,9 @@ type Fileset struct {
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
 	// The path of Fileset.
 	FileSystemPath pulumi.StringOutput `pulumi:"fileSystemPath"`
-	// Fileset ID
+	// (String) Fileset ID
 	FilesetId pulumi.StringOutput `pulumi:"filesetId"`
-	// The status of Fileset. Includes:
+	// (String) The status of Fileset. Includes:
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -153,7 +153,7 @@ func GetFileset(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Fileset resources.
 type filesetState struct {
-	// The time when Fileset was created.
+	// (String) The time when Fileset was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The instance release protection attribute, which specifies whether the instance can be released through the console or API( DeleteFileset).
 	// - true: Enable instance release protection.
@@ -167,14 +167,14 @@ type filesetState struct {
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The path of Fileset.
 	FileSystemPath *string `pulumi:"fileSystemPath"`
-	// Fileset ID
+	// (String) Fileset ID
 	FilesetId *string `pulumi:"filesetId"`
-	// The status of Fileset. Includes:
+	// (String) The status of Fileset. Includes:
 	Status *string `pulumi:"status"`
 }
 
 type FilesetState struct {
-	// The time when Fileset was created.
+	// (String) The time when Fileset was created.
 	CreateTime pulumi.StringPtrInput
 	// The instance release protection attribute, which specifies whether the instance can be released through the console or API( DeleteFileset).
 	// - true: Enable instance release protection.
@@ -188,9 +188,9 @@ type FilesetState struct {
 	FileSystemId pulumi.StringPtrInput
 	// The path of Fileset.
 	FileSystemPath pulumi.StringPtrInput
-	// Fileset ID
+	// (String) Fileset ID
 	FilesetId pulumi.StringPtrInput
-	// The status of Fileset. Includes:
+	// (String) The status of Fileset. Includes:
 	Status pulumi.StringPtrInput
 }
 
@@ -322,7 +322,7 @@ func (o FilesetOutput) ToFilesetOutputWithContext(ctx context.Context) FilesetOu
 	return o
 }
 
-// The time when Fileset was created.
+// (String) The time when Fileset was created.
 func (o FilesetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Fileset) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -354,12 +354,12 @@ func (o FilesetOutput) FileSystemPath() pulumi.StringOutput {
 	return o.ApplyT(func(v *Fileset) pulumi.StringOutput { return v.FileSystemPath }).(pulumi.StringOutput)
 }
 
-// Fileset ID
+// (String) Fileset ID
 func (o FilesetOutput) FilesetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Fileset) pulumi.StringOutput { return v.FilesetId }).(pulumi.StringOutput)
 }
 
-// The status of Fileset. Includes:
+// (String) The status of Fileset. Includes:
 func (o FilesetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Fileset) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

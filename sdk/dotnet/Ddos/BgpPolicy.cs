@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Ddos
     ///                 {
     ///                     Method = "hex",
     ///                     Match = "1",
-    ///                     Action = "1",
+    ///                     Action = "block",
     ///                     Limited = 0,
     ///                     ConditionLists = new[]
     ///                     {
@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string> PolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// Type
+        /// The type of the policy, for example `L4`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string> PolicyName { get; set; } = null!;
 
         /// <summary>
-        /// Type
+        /// The type of the policy, for example `L4`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -183,7 +183,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// Type
+        /// The type of the policy, for example `L4`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

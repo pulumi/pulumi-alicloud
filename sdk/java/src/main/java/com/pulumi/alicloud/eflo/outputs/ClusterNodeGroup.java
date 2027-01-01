@@ -4,7 +4,9 @@
 package com.pulumi.alicloud.eflo.outputs;
 
 import com.pulumi.alicloud.eflo.outputs.ClusterNodeGroupNode;
+import com.pulumi.alicloud.eflo.outputs.ClusterNodeGroupSystemDisk;
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -14,10 +16,25 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterNodeGroup {
     /**
+     * @return Whether to enable file system mounting.
+     * 
+     */
+    private @Nullable Boolean fileSystemMountEnabled;
+    /**
      * @return System Image ID
      * 
      */
     private @Nullable String imageId;
+    /**
+     * @return The name of the key pair.
+     * 
+     */
+    private @Nullable String keyPairName;
+    /**
+     * @return Login Password
+     * 
+     */
+    private @Nullable String loginPassword;
     /**
      * @return Model
      * 
@@ -39,10 +56,25 @@ public final class ClusterNodeGroup {
      */
     private @Nullable List<ClusterNodeGroupNode> nodes;
     /**
+     * @return The RAM role name of the node.
+     * 
+     */
+    private @Nullable String ramRoleName;
+    /**
+     * @return System disk configuration. See `systemDisk` below.
+     * 
+     */
+    private @Nullable ClusterNodeGroupSystemDisk systemDisk;
+    /**
      * @return Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
      * 
      */
     private @Nullable String userData;
+    /**
+     * @return Whether to enable GPU splitting.
+     * 
+     */
+    private @Nullable Boolean virtualGpuEnabled;
     /**
      * @return Zone ID
      * 
@@ -51,11 +83,32 @@ public final class ClusterNodeGroup {
 
     private ClusterNodeGroup() {}
     /**
+     * @return Whether to enable file system mounting.
+     * 
+     */
+    public Optional<Boolean> fileSystemMountEnabled() {
+        return Optional.ofNullable(this.fileSystemMountEnabled);
+    }
+    /**
      * @return System Image ID
      * 
      */
     public Optional<String> imageId() {
         return Optional.ofNullable(this.imageId);
+    }
+    /**
+     * @return The name of the key pair.
+     * 
+     */
+    public Optional<String> keyPairName() {
+        return Optional.ofNullable(this.keyPairName);
+    }
+    /**
+     * @return Login Password
+     * 
+     */
+    public Optional<String> loginPassword() {
+        return Optional.ofNullable(this.loginPassword);
     }
     /**
      * @return Model
@@ -86,11 +139,32 @@ public final class ClusterNodeGroup {
         return this.nodes == null ? List.of() : this.nodes;
     }
     /**
+     * @return The RAM role name of the node.
+     * 
+     */
+    public Optional<String> ramRoleName() {
+        return Optional.ofNullable(this.ramRoleName);
+    }
+    /**
+     * @return System disk configuration. See `systemDisk` below.
+     * 
+     */
+    public Optional<ClusterNodeGroupSystemDisk> systemDisk() {
+        return Optional.ofNullable(this.systemDisk);
+    }
+    /**
      * @return Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
      * 
      */
     public Optional<String> userData() {
         return Optional.ofNullable(this.userData);
+    }
+    /**
+     * @return Whether to enable GPU splitting.
+     * 
+     */
+    public Optional<Boolean> virtualGpuEnabled() {
+        return Optional.ofNullable(this.virtualGpuEnabled);
     }
     /**
      * @return Zone ID
@@ -109,29 +183,59 @@ public final class ClusterNodeGroup {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean fileSystemMountEnabled;
         private @Nullable String imageId;
+        private @Nullable String keyPairName;
+        private @Nullable String loginPassword;
         private @Nullable String machineType;
         private @Nullable String nodeGroupDescription;
         private @Nullable String nodeGroupName;
         private @Nullable List<ClusterNodeGroupNode> nodes;
+        private @Nullable String ramRoleName;
+        private @Nullable ClusterNodeGroupSystemDisk systemDisk;
         private @Nullable String userData;
+        private @Nullable Boolean virtualGpuEnabled;
         private @Nullable String zoneId;
         public Builder() {}
         public Builder(ClusterNodeGroup defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.fileSystemMountEnabled = defaults.fileSystemMountEnabled;
     	      this.imageId = defaults.imageId;
+    	      this.keyPairName = defaults.keyPairName;
+    	      this.loginPassword = defaults.loginPassword;
     	      this.machineType = defaults.machineType;
     	      this.nodeGroupDescription = defaults.nodeGroupDescription;
     	      this.nodeGroupName = defaults.nodeGroupName;
     	      this.nodes = defaults.nodes;
+    	      this.ramRoleName = defaults.ramRoleName;
+    	      this.systemDisk = defaults.systemDisk;
     	      this.userData = defaults.userData;
+    	      this.virtualGpuEnabled = defaults.virtualGpuEnabled;
     	      this.zoneId = defaults.zoneId;
         }
 
         @CustomType.Setter
+        public Builder fileSystemMountEnabled(@Nullable Boolean fileSystemMountEnabled) {
+
+            this.fileSystemMountEnabled = fileSystemMountEnabled;
+            return this;
+        }
+        @CustomType.Setter
         public Builder imageId(@Nullable String imageId) {
 
             this.imageId = imageId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder keyPairName(@Nullable String keyPairName) {
+
+            this.keyPairName = keyPairName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder loginPassword(@Nullable String loginPassword) {
+
+            this.loginPassword = loginPassword;
             return this;
         }
         @CustomType.Setter
@@ -162,9 +266,27 @@ public final class ClusterNodeGroup {
             return nodes(List.of(nodes));
         }
         @CustomType.Setter
+        public Builder ramRoleName(@Nullable String ramRoleName) {
+
+            this.ramRoleName = ramRoleName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder systemDisk(@Nullable ClusterNodeGroupSystemDisk systemDisk) {
+
+            this.systemDisk = systemDisk;
+            return this;
+        }
+        @CustomType.Setter
         public Builder userData(@Nullable String userData) {
 
             this.userData = userData;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder virtualGpuEnabled(@Nullable Boolean virtualGpuEnabled) {
+
+            this.virtualGpuEnabled = virtualGpuEnabled;
             return this;
         }
         @CustomType.Setter
@@ -175,12 +297,18 @@ public final class ClusterNodeGroup {
         }
         public ClusterNodeGroup build() {
             final var _resultValue = new ClusterNodeGroup();
+            _resultValue.fileSystemMountEnabled = fileSystemMountEnabled;
             _resultValue.imageId = imageId;
+            _resultValue.keyPairName = keyPairName;
+            _resultValue.loginPassword = loginPassword;
             _resultValue.machineType = machineType;
             _resultValue.nodeGroupDescription = nodeGroupDescription;
             _resultValue.nodeGroupName = nodeGroupName;
             _resultValue.nodes = nodes;
+            _resultValue.ramRoleName = ramRoleName;
+            _resultValue.systemDisk = systemDisk;
             _resultValue.userData = userData;
+            _resultValue.virtualGpuEnabled = virtualGpuEnabled;
             _resultValue.zoneId = zoneId;
             return _resultValue;
         }

@@ -108,7 +108,7 @@ type Queue struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The maximum number of messages that can be stored in the queue.
 	MaxLength pulumi.StringPtrOutput `pulumi:"maxLength"`
-	// The priority of the queue.
+	// The priority of the queue. Valid values: `1` to `10` (recommended).
 	MaximumPriority pulumi.IntPtrOutput `pulumi:"maximumPriority"`
 	// The time to live (TTL) of a message in the queue.
 	MessageTtl pulumi.StringPtrOutput `pulumi:"messageTtl"`
@@ -169,7 +169,7 @@ type queueState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The maximum number of messages that can be stored in the queue.
 	MaxLength *string `pulumi:"maxLength"`
-	// The priority of the queue.
+	// The priority of the queue. Valid values: `1` to `10` (recommended).
 	MaximumPriority *int `pulumi:"maximumPriority"`
 	// The time to live (TTL) of a message in the queue.
 	MessageTtl *string `pulumi:"messageTtl"`
@@ -192,7 +192,7 @@ type QueueState struct {
 	InstanceId pulumi.StringPtrInput
 	// The maximum number of messages that can be stored in the queue.
 	MaxLength pulumi.StringPtrInput
-	// The priority of the queue.
+	// The priority of the queue. Valid values: `1` to `10` (recommended).
 	MaximumPriority pulumi.IntPtrInput
 	// The time to live (TTL) of a message in the queue.
 	MessageTtl pulumi.StringPtrInput
@@ -225,7 +225,7 @@ type queueArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// The maximum number of messages that can be stored in the queue.
 	MaxLength *string `pulumi:"maxLength"`
-	// The priority of the queue.
+	// The priority of the queue. Valid values: `1` to `10` (recommended).
 	MaximumPriority *int `pulumi:"maximumPriority"`
 	// The time to live (TTL) of a message in the queue.
 	MessageTtl *string `pulumi:"messageTtl"`
@@ -249,7 +249,7 @@ type QueueArgs struct {
 	InstanceId pulumi.StringInput
 	// The maximum number of messages that can be stored in the queue.
 	MaxLength pulumi.StringPtrInput
-	// The priority of the queue.
+	// The priority of the queue. Valid values: `1` to `10` (recommended).
 	MaximumPriority pulumi.IntPtrInput
 	// The time to live (TTL) of a message in the queue.
 	MessageTtl pulumi.StringPtrInput
@@ -376,7 +376,7 @@ func (o QueueOutput) MaxLength() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringPtrOutput { return v.MaxLength }).(pulumi.StringPtrOutput)
 }
 
-// The priority of the queue.
+// The priority of the queue. Valid values: `1` to `10` (recommended).
 func (o QueueOutput) MaximumPriority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Queue) pulumi.IntPtrOutput { return v.MaximumPriority }).(pulumi.IntPtrOutput)
 }

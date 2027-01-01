@@ -30,11 +30,10 @@ class RoleArgs:
         :param pulumi.Input[_builtins.str] role_name: Role Name
                
                > **NOTE:** At the beginning of a letter, it can contain letters and numbers and can be no more than 64 characters in length.
-        :param pulumi.Input[_builtins.str] type: Role type Valid values: admin/resource
+        :param pulumi.Input[_builtins.str] type: Role type Valid values: `admin`/`resource`
                
                > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
-        :param pulumi.Input[_builtins.str] policy: Policy Authorization
-               Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        :param pulumi.Input[_builtins.str] policy: Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         """
         pulumi.set(__self__, "project_name", project_name)
         pulumi.set(__self__, "role_name", role_name)
@@ -72,7 +71,7 @@ class RoleArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Role type Valid values: admin/resource
+        Role type Valid values: `admin`/`resource`
 
         > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         """
@@ -86,8 +85,7 @@ class RoleArgs:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Authorization
-        Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         """
         return pulumi.get(self, "policy")
 
@@ -106,13 +104,12 @@ class _RoleState:
         """
         Input properties used for looking up and filtering Role resources.
 
-        :param pulumi.Input[_builtins.str] policy: Policy Authorization
-               Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        :param pulumi.Input[_builtins.str] policy: Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         :param pulumi.Input[_builtins.str] project_name: Project name
         :param pulumi.Input[_builtins.str] role_name: Role Name
                
                > **NOTE:** At the beginning of a letter, it can contain letters and numbers and can be no more than 64 characters in length.
-        :param pulumi.Input[_builtins.str] type: Role type Valid values: admin/resource
+        :param pulumi.Input[_builtins.str] type: Role type Valid values: `admin`/`resource`
                
                > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         """
@@ -129,8 +126,7 @@ class _RoleState:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Authorization
-        Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         """
         return pulumi.get(self, "policy")
 
@@ -168,7 +164,7 @@ class _RoleState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Role type Valid values: admin/resource
+        Role type Valid values: `admin`/`resource`
 
         > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         """
@@ -245,13 +241,12 @@ class Role(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy: Policy Authorization
-               Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        :param pulumi.Input[_builtins.str] policy: Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         :param pulumi.Input[_builtins.str] project_name: Project name
         :param pulumi.Input[_builtins.str] role_name: Role Name
                
                > **NOTE:** At the beginning of a letter, it can contain letters and numbers and can be no more than 64 characters in length.
-        :param pulumi.Input[_builtins.str] type: Role type Valid values: admin/resource
+        :param pulumi.Input[_builtins.str] type: Role type Valid values: `admin`/`resource`
                
                > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         """
@@ -373,13 +368,12 @@ class Role(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy: Policy Authorization
-               Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        :param pulumi.Input[_builtins.str] policy: Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         :param pulumi.Input[_builtins.str] project_name: Project name
         :param pulumi.Input[_builtins.str] role_name: Role Name
                
                > **NOTE:** At the beginning of a letter, it can contain letters and numbers and can be no more than 64 characters in length.
-        :param pulumi.Input[_builtins.str] type: Role type Valid values: admin/resource
+        :param pulumi.Input[_builtins.str] type: Role type Valid values: `admin`/`resource`
                
                > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         """
@@ -411,8 +405,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter
     def policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Policy Authorization
-        Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/<project>/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         """
         return pulumi.get(self, "policy")
 
@@ -438,7 +431,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Role type Valid values: admin/resource
+        Role type Valid values: `admin`/`resource`
 
         > **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         """

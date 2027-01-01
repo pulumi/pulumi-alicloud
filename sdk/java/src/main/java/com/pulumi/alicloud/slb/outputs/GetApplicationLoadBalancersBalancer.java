@@ -32,7 +32,7 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private String addressType;
     /**
-     * @return The auto release time.
+     * @return (Int) The auto release time.
      * 
      */
     private Integer autoReleaseTime;
@@ -42,37 +42,37 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private List<GetApplicationLoadBalancersBalancerBackendServer> backendServers;
     /**
-     * @return The bandwidth of the SLB.
+     * @return (Int) The bandwidth of the SLB.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The creation time of the SLB, mapped from the API `CreateTime` field.
+     * @return (String) The creation time of the SLB, mapped from the API `CreateTime` field.
      * 
      */
     private String createTime;
     /**
-     * @return The create time stamp of the SLB.
+     * @return (Int) The create time stamp of the SLB.
      * 
      */
     private Integer createTimeStamp;
     /**
-     * @return Whether the SLB should delete protection.
+     * @return (String) Whether the SLB should delete protection.
      * 
      */
     private String deleteProtection;
     /**
-     * @return The end time of the SLB.
+     * @return (String) The end time of the SLB.
      * 
      */
     private String endTime;
     /**
-     * @return The end time stamp of the SLB.
+     * @return (Int) The end time stamp of the SLB.
      * 
      */
     private Integer endTimeStamp;
     /**
-     * @return ID of the SLB.
+     * @return (String) ID of the SLB.
      * 
      */
     private String id;
@@ -82,7 +82,7 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private String internetChargeType;
     /**
-     * @return The listener ports and protocal of the SLB.
+     * @return The listener ports and protocol of the SLB.
      * 
      */
     private List<GetApplicationLoadBalancersBalancerListenerPortsAndProtocal> listenerPortsAndProtocals;
@@ -92,7 +92,7 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private List<GetApplicationLoadBalancersBalancerListenerPortsAndProtocol> listenerPortsAndProtocols;
     /**
-     * @return Thd ID of the SLB.
+     * @return (String) Thd ID of the SLB.
      * 
      */
     private String loadBalancerId;
@@ -102,7 +102,7 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private String loadBalancerName;
     /**
-     * @return The specification of the SLB.
+     * @return (String) The specification of the SLB.
      * 
      */
     private String loadBalancerSpec;
@@ -112,12 +112,12 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private String masterZoneId;
     /**
-     * @return The reason of modification protection.
+     * @return (String) The reason of modification protection.
      * 
      */
     private String modificationProtectionReason;
     /**
-     * @return The status of modification protection.
+     * @return (String) The status of modification protection.
      * 
      */
     private String modificationProtectionStatus;
@@ -132,22 +132,22 @@ public final class GetApplicationLoadBalancersBalancer {
      */
     private String paymentType;
     /**
-     * @return Region ID the SLB belongs to.
+     * @return (String) Region ID the SLB belongs to.
      * 
      */
     private String regionIdAlias;
     /**
-     * @return The renewal cyc unit of the SLB.
+     * @return (String) The renewal cyc unit of the SLB.
      * 
      */
     private String renewalCycUnit;
     /**
-     * @return The renewal duration of the SLB.
+     * @return (Int) The renewal duration of the SLB.
      * 
      */
     private Integer renewalDuration;
     /**
-     * @return The renewal status of the SLB.
+     * @return (String) The renewal status of the SLB.
      * 
      */
     private String renewalStatus;
@@ -205,7 +205,7 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.addressType;
     }
     /**
-     * @return The auto release time.
+     * @return (Int) The auto release time.
      * 
      */
     public Integer autoReleaseTime() {
@@ -219,49 +219,49 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.backendServers;
     }
     /**
-     * @return The bandwidth of the SLB.
+     * @return (Int) The bandwidth of the SLB.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The creation time of the SLB, mapped from the API `CreateTime` field.
+     * @return (String) The creation time of the SLB, mapped from the API `CreateTime` field.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The create time stamp of the SLB.
+     * @return (Int) The create time stamp of the SLB.
      * 
      */
     public Integer createTimeStamp() {
         return this.createTimeStamp;
     }
     /**
-     * @return Whether the SLB should delete protection.
+     * @return (String) Whether the SLB should delete protection.
      * 
      */
     public String deleteProtection() {
         return this.deleteProtection;
     }
     /**
-     * @return The end time of the SLB.
+     * @return (String) The end time of the SLB.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The end time stamp of the SLB.
+     * @return (Int) The end time stamp of the SLB.
      * 
      */
     public Integer endTimeStamp() {
         return this.endTimeStamp;
     }
     /**
-     * @return ID of the SLB.
+     * @return (String) ID of the SLB.
      * 
      */
     public String id() {
@@ -275,7 +275,7 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.internetChargeType;
     }
     /**
-     * @return The listener ports and protocal of the SLB.
+     * @return The listener ports and protocol of the SLB.
      * 
      */
     public List<GetApplicationLoadBalancersBalancerListenerPortsAndProtocal> listenerPortsAndProtocals() {
@@ -289,7 +289,7 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.listenerPortsAndProtocols;
     }
     /**
-     * @return Thd ID of the SLB.
+     * @return (String) Thd ID of the SLB.
      * 
      */
     public String loadBalancerId() {
@@ -303,7 +303,7 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.loadBalancerName;
     }
     /**
-     * @return The specification of the SLB.
+     * @return (String) The specification of the SLB.
      * 
      */
     public String loadBalancerSpec() {
@@ -317,14 +317,14 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.masterZoneId;
     }
     /**
-     * @return The reason of modification protection.
+     * @return (String) The reason of modification protection.
      * 
      */
     public String modificationProtectionReason() {
         return this.modificationProtectionReason;
     }
     /**
-     * @return The status of modification protection.
+     * @return (String) The status of modification protection.
      * 
      */
     public String modificationProtectionStatus() {
@@ -345,28 +345,28 @@ public final class GetApplicationLoadBalancersBalancer {
         return this.paymentType;
     }
     /**
-     * @return Region ID the SLB belongs to.
+     * @return (String) Region ID the SLB belongs to.
      * 
      */
     public String regionIdAlias() {
         return this.regionIdAlias;
     }
     /**
-     * @return The renewal cyc unit of the SLB.
+     * @return (String) The renewal cyc unit of the SLB.
      * 
      */
     public String renewalCycUnit() {
         return this.renewalCycUnit;
     }
     /**
-     * @return The renewal duration of the SLB.
+     * @return (Int) The renewal duration of the SLB.
      * 
      */
     public Integer renewalDuration() {
         return this.renewalDuration;
     }
     /**
-     * @return The renewal status of the SLB.
+     * @return (String) The renewal status of the SLB.
      * 
      */
     public String renewalStatus() {

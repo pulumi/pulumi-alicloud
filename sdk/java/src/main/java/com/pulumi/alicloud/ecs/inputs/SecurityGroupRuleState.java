@@ -17,14 +17,18 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     public static final SecurityGroupRuleState Empty = new SecurityGroupRuleState();
 
     /**
-     * The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
+     * The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+     * 
+     * &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
      * 
      */
     @Import(name="cidrIp")
     private @Nullable Output<String> cidrIp;
 
     /**
-     * @return The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
+     * @return The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+     * 
+     * &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
      * 
      */
     public Optional<Output<String>> cidrIp() {
@@ -32,7 +36,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+     * The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
      * 
      * &gt; **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
      * 
@@ -41,7 +45,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+     * @return The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
      * 
      * &gt; **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
      * 
@@ -51,14 +55,18 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+     * The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+     * 
+     * &gt; **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
      * 
      */
     @Import(name="ipProtocol")
     private @Nullable Output<String> ipProtocol;
 
     /**
-     * @return The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+     * @return The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+     * 
+     * &gt; **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
      * 
      */
     public Optional<Output<String>> ipProtocol() {
@@ -66,14 +74,18 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+     * Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+     * 
+     * &gt; **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
      * 
      */
     @Import(name="ipv6CidrIp")
     private @Nullable Output<String> ipv6CidrIp;
 
     /**
-     * @return Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+     * @return Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+     * 
+     * &gt; **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
      * 
      */
     public Optional<Output<String>> ipv6CidrIp() {
@@ -81,14 +93,14 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Network type, can be either `internet` or `intranet`, the default value is `internet`.
+     * The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
      * 
      */
     @Import(name="nicType")
     private @Nullable Output<String> nicType;
 
     /**
-     * @return Network type, can be either `internet` or `intranet`, the default value is `internet`.
+     * @return The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
      * 
      */
     public Optional<Output<String>> nicType() {
@@ -111,16 +123,16 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The range of port numbers relevant to the IP protocol. Default to &#34;-1/-1&#34;. When the protocol is tcp or udp, each side port number range from 1 to 65535 and &#39;-1/-1&#39; will be invalid.
-     * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; &#39;port_range&#39; can only be &#34;-1/-1&#34;, and other values will be invalid.
+     * The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+     * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; `portRange` can only be &#34;-1/-1&#34;, and other values will be invalid.
      * 
      */
     @Import(name="portRange")
     private @Nullable Output<String> portRange;
 
     /**
-     * @return The range of port numbers relevant to the IP protocol. Default to &#34;-1/-1&#34;. When the protocol is tcp or udp, each side port number range from 1 to 65535 and &#39;-1/-1&#39; will be invalid.
-     * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; &#39;port_range&#39; can only be &#34;-1/-1&#34;, and other values will be invalid.
+     * @return The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+     * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; `portRange` can only be &#34;-1/-1&#34;, and other values will be invalid.
      * 
      */
     public Optional<Output<String>> portRange() {
@@ -128,14 +140,18 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+     * The ID of the source/destination prefix list to which you want to control access.
+     * 
+     * &gt; **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
      * 
      */
     @Import(name="prefixListId")
     private @Nullable Output<String> prefixListId;
 
     /**
-     * @return The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+     * @return The ID of the source/destination prefix list to which you want to control access.
+     * 
+     * &gt; **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
      * 
      */
     public Optional<Output<String>> prefixListId() {
@@ -173,14 +189,14 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the Security Group Rule.
+     * (String) The ID of the Security Group Rule.
      * 
      */
     @Import(name="securityGroupRuleId")
     private @Nullable Output<String> securityGroupRuleId;
 
     /**
-     * @return The ID of the Security Group Rule.
+     * @return (String) The ID of the Security Group Rule.
      * 
      */
     public Optional<Output<String>> securityGroupRuleId() {
@@ -224,14 +240,14 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+     * The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
      * 
      */
     @Import(name="sourceSecurityGroupId")
     private @Nullable Output<String> sourceSecurityGroupId;
 
     /**
-     * @return The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+     * @return The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
      * 
      */
     public Optional<Output<String>> sourceSecurityGroupId() {
@@ -292,7 +308,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param cidrIp The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
+         * @param cidrIp The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+         * 
+         * &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
          * 
          * @return builder
          * 
@@ -303,7 +321,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param cidrIp The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
+         * @param cidrIp The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+         * 
+         * &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = &#34;0.0.0.0/0&#34;` explicitly.
          * 
          * @return builder
          * 
@@ -313,7 +333,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param description The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+         * @param description The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
          * 
          * &gt; **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
          * 
@@ -326,7 +346,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param description The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+         * @param description The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
          * 
          * &gt; **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
          * 
@@ -338,7 +358,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ipProtocol The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+         * @param ipProtocol The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+         * 
+         * &gt; **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
          * 
          * @return builder
          * 
@@ -349,7 +371,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ipProtocol The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+         * @param ipProtocol The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+         * 
+         * &gt; **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
          * 
          * @return builder
          * 
@@ -359,7 +383,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ipv6CidrIp Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+         * @param ipv6CidrIp Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+         * 
+         * &gt; **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
          * 
          * @return builder
          * 
@@ -370,7 +396,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ipv6CidrIp Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+         * @param ipv6CidrIp Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+         * 
+         * &gt; **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
          * 
          * @return builder
          * 
@@ -380,7 +408,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nicType Network type, can be either `internet` or `intranet`, the default value is `internet`.
+         * @param nicType The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
          * 
          * @return builder
          * 
@@ -391,7 +419,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nicType Network type, can be either `internet` or `intranet`, the default value is `internet`.
+         * @param nicType The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
          * 
          * @return builder
          * 
@@ -422,8 +450,8 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param portRange The range of port numbers relevant to the IP protocol. Default to &#34;-1/-1&#34;. When the protocol is tcp or udp, each side port number range from 1 to 65535 and &#39;-1/-1&#39; will be invalid.
-         * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; &#39;port_range&#39; can only be &#34;-1/-1&#34;, and other values will be invalid.
+         * @param portRange The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+         * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; `portRange` can only be &#34;-1/-1&#34;, and other values will be invalid.
          * 
          * @return builder
          * 
@@ -434,8 +462,8 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param portRange The range of port numbers relevant to the IP protocol. Default to &#34;-1/-1&#34;. When the protocol is tcp or udp, each side port number range from 1 to 65535 and &#39;-1/-1&#39; will be invalid.
-         * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; &#39;port_range&#39; can only be &#34;-1/-1&#34;, and other values will be invalid.
+         * @param portRange The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+         * For example, `1/200` means that the range of the port numbers is 1-200. Other protocols&#39; `portRange` can only be &#34;-1/-1&#34;, and other values will be invalid.
          * 
          * @return builder
          * 
@@ -445,7 +473,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param prefixListId The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+         * @param prefixListId The ID of the source/destination prefix list to which you want to control access.
+         * 
+         * &gt; **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
          * 
          * @return builder
          * 
@@ -456,7 +486,9 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param prefixListId The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+         * @param prefixListId The ID of the source/destination prefix list to which you want to control access.
+         * 
+         * &gt; **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
          * 
          * @return builder
          * 
@@ -508,7 +540,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupRuleId The ID of the Security Group Rule.
+         * @param securityGroupRuleId (String) The ID of the Security Group Rule.
          * 
          * @return builder
          * 
@@ -519,7 +551,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupRuleId The ID of the Security Group Rule.
+         * @param securityGroupRuleId (String) The ID of the Security Group Rule.
          * 
          * @return builder
          * 
@@ -577,7 +609,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sourceSecurityGroupId The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+         * @param sourceSecurityGroupId The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
          * 
          * @return builder
          * 
@@ -588,7 +620,7 @@ public final class SecurityGroupRuleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sourceSecurityGroupId The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+         * @param sourceSecurityGroupId The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
          * 
          * @return builder
          * 

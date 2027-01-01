@@ -82,11 +82,11 @@ export class PublicIpAddressPool extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the VPC Public IP address pool.
+     * The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      */
     declare public readonly bizType: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -94,7 +94,7 @@ export class PublicIpAddressPool extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Whether there is a free IP address.
+     * (Bool) Whether there is a free IP address.
      */
     declare public /*out*/ readonly ipAddressRemaining: pulumi.Output<boolean>;
     /**
@@ -102,7 +102,7 @@ export class PublicIpAddressPool extends pulumi.CustomResource {
      */
     declare public readonly isp: pulumi.Output<string>;
     /**
-     * The resource ID in terraform of VPC Public Ip Address Pool.
+     * (String) The resource ID in terraform of VPC Public Ip Address Pool.
      */
     declare public /*out*/ readonly publicIpAddressPoolId: pulumi.Output<string>;
     /**
@@ -120,7 +120,7 @@ export class PublicIpAddressPool extends pulumi.CustomResource {
      */
     declare public readonly securityProtectionTypes: pulumi.Output<string[] | undefined>;
     /**
-     * The status of the VPC Public IP address pool.
+     * (String) The status of the VPC Public IP address pool.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -128,11 +128,11 @@ export class PublicIpAddressPool extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The total number of public IP address pools.
+     * (Int) The total number of public IP address pools.
      */
     declare public /*out*/ readonly totalIpNum: pulumi.Output<number>;
     /**
-     * The number of used IP addresses in the public IP address pool.
+     * (Int) The number of used IP addresses in the public IP address pool.
      */
     declare public /*out*/ readonly usedIpNum: pulumi.Output<number>;
 
@@ -188,11 +188,11 @@ export class PublicIpAddressPool extends pulumi.CustomResource {
  */
 export interface PublicIpAddressPoolState {
     /**
-     * The name of the VPC Public IP address pool.
+     * The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      */
     bizType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -200,7 +200,7 @@ export interface PublicIpAddressPoolState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Whether there is a free IP address.
+     * (Bool) Whether there is a free IP address.
      */
     ipAddressRemaining?: pulumi.Input<boolean | undefined>;
     /**
@@ -208,7 +208,7 @@ export interface PublicIpAddressPoolState {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * The resource ID in terraform of VPC Public Ip Address Pool.
+     * (String) The resource ID in terraform of VPC Public Ip Address Pool.
      */
     publicIpAddressPoolId?: pulumi.Input<string | undefined>;
     /**
@@ -226,7 +226,7 @@ export interface PublicIpAddressPoolState {
      */
     securityProtectionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the VPC Public IP address pool.
+     * (String) The status of the VPC Public IP address pool.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -234,11 +234,11 @@ export interface PublicIpAddressPoolState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The total number of public IP address pools.
+     * (Int) The total number of public IP address pools.
      */
     totalIpNum?: pulumi.Input<number | undefined>;
     /**
-     * The number of used IP addresses in the public IP address pool.
+     * (Int) The number of used IP addresses in the public IP address pool.
      */
     usedIpNum?: pulumi.Input<number | undefined>;
 }
@@ -248,7 +248,7 @@ export interface PublicIpAddressPoolState {
  */
 export interface PublicIpAddressPoolArgs {
     /**
-     * The name of the VPC Public IP address pool.
+     * The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      */
     bizType?: pulumi.Input<string | undefined>;
     /**

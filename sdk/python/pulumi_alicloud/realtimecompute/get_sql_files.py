@@ -51,7 +51,7 @@ class GetSqlFilesResult:
     @pulumi.getter
     def files(self) -> Sequence['outputs.GetSqlFilesFileResult']:
         """
-        A list of Sql File Entries. Each element contains the following attributes:
+        A list of Sql File Entries.
         """
         return pulumi.get(self, "files")
 
@@ -67,7 +67,7 @@ class GetSqlFilesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Sql File IDs.
+        (List) A list of Sql File IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetSqlFilesResult:
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The name of the namespace.
+        (String) The name of the namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -88,7 +88,7 @@ class GetSqlFilesResult:
     @pulumi.getter
     def workspace(self) -> _builtins.str:
         """
-        The ID of the workspace.
+        (String) The ID of the workspace.
         """
         return pulumi.get(self, "workspace")
 

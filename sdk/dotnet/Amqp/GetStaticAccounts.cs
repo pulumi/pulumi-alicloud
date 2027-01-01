@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.Amqp
     public static class GetStaticAccounts
     {
         /// <summary>
-        /// This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+        /// This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -42,9 +42,9 @@ namespace Pulumi.AliCloud.Amqp
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetStaticAccountsResult>("alicloud:amqp/getStaticAccounts:getStaticAccounts", args ?? new GetStaticAccountsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+        /// This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -72,9 +72,9 @@ namespace Pulumi.AliCloud.Amqp
             => global::Pulumi.Deployment.Instance.Invoke<GetStaticAccountsResult>("alicloud:amqp/getStaticAccounts:getStaticAccounts", args ?? new GetStaticAccountsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+        /// This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Amqp
     public sealed class GetStaticAccountsResult
     {
         /// <summary>
-        /// A list of Static Account Entries. Each element contains the following attributes:
+        /// A list of Static Account Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetStaticAccountsAccountResult> Accounts;
         /// <summary>
@@ -181,7 +181,7 @@ namespace Pulumi.AliCloud.Amqp
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Amqp instance ID.
+        /// (String) Amqp instance ID.
         /// </summary>
         public readonly string? InstanceId;
         public readonly string? OutputFile;

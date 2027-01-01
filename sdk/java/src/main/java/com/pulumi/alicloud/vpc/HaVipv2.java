@@ -116,21 +116,21 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/haVipv2:HaVipv2")
 public class HaVipv2 extends com.pulumi.resources.CustomResource {
     /**
-     * EIP bound to HaVip
+     * (List) EIP bound to HaVip
      * 
      */
     @Export(name="associatedEipAddresses", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> associatedEipAddresses;
 
     /**
-     * @return EIP bound to HaVip
+     * @return (List) EIP bound to HaVip
      * 
      */
     public Output<List<String>> associatedEipAddresses() {
         return this.associatedEipAddresses;
     }
     /**
-     * The type of the instance that is bound to the HaVip. Value:
+     * (Computed, String) The type of the instance that is bound to the HaVip. Value:
      * - `EcsInstance`: ECS instance.
      * - `NetworkInterface`: ENI instance.
      * 
@@ -139,7 +139,7 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
     private Output<String> associatedInstanceType;
 
     /**
-     * @return The type of the instance that is bound to the HaVip. Value:
+     * @return (Computed, String) The type of the instance that is bound to the HaVip. Value:
      * - `EcsInstance`: ECS instance.
      * - `NetworkInterface`: ENI instance.
      * 
@@ -148,28 +148,28 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
         return this.associatedInstanceType;
     }
     /**
-     * The ID of the ECS instance to be associated with the HAVIP.
+     * (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
      * 
      */
     @Export(name="associatedInstances", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> associatedInstances;
 
     /**
-     * @return The ID of the ECS instance to be associated with the HAVIP.
+     * @return (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
      * 
      */
     public Output<List<String>> associatedInstances() {
         return this.associatedInstances;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -190,14 +190,14 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The ID of the HaVip instance.
+     * (String) The ID of the HaVip instance.
      * 
      */
     @Export(name="haVipId", refs={String.class}, tree="[0]")
     private Output<String> haVipId;
 
     /**
-     * @return The ID of the HaVip instance.
+     * @return (String) The ID of the HaVip instance.
      * 
      */
     public Output<String> haVipId() {
@@ -218,7 +218,7 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
         return this.haVipName;
     }
     /**
-     * . Field &#39;havip_name&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_name&#39; instead.
+     * . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      * 
      * @deprecated Field &#39;havip_name&#39; has been deprecated from provider version 1.205.0. New field &#39;ha_vip_name&#39; instead.
      * 
@@ -228,7 +228,7 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
     private Output<String> havipName;
 
     /**
-     * @return . Field &#39;havip_name&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_name&#39; instead.
+     * @return . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      * 
      */
     public Output<String> havipName() {
@@ -249,14 +249,14 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
         return this.ipAddress;
     }
     /**
-     * The primary instance ID bound to HaVip
+     * (Computed, String) The primary instance ID bound to HaVip
      * 
      */
     @Export(name="masterInstanceId", refs={String.class}, tree="[0]")
     private Output<String> masterInstanceId;
 
     /**
-     * @return The primary instance ID bound to HaVip
+     * @return (Computed, String) The primary instance ID bound to HaVip
      * 
      */
     public Output<String> masterInstanceId() {
@@ -277,14 +277,14 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of this resource instance.
+     * (String) The status of this resource instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of this resource instance.
+     * @return (String) The status of this resource instance.
      * 
      */
     public Output<String> status() {
@@ -305,14 +305,14 @@ public class HaVipv2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The VPC ID to which the HaVip instance belongs
+     * (String) The VPC ID to which the HaVip instance belongs
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The VPC ID to which the HaVip instance belongs
+     * @return (String) The VPC ID to which the HaVip instance belongs
      * 
      */
     public Output<String> vpcId() {

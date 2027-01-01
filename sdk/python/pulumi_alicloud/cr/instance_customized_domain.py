@@ -117,12 +117,12 @@ class _InstanceCustomizedDomainState:
 
         :param pulumi.Input[_builtins.str] cert_id: The ID of the custom domain name certificate.
         :param pulumi.Input[_builtins.str] cert_region_id: The region to which the certificate belongs.
-        :param pulumi.Input[_builtins.int] create_time: The creation time.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time.
         :param pulumi.Input[_builtins.str] domain: The custom domain name.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
-        :param pulumi.Input[_builtins.int] modified_time: The modification time.
+        :param pulumi.Input[_builtins.int] modified_time: (Int) The modification time.
         :param pulumi.Input[_builtins.str] module_name: The custom module name.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         """
         if cert_id is not None:
             pulumi.set(__self__, "cert_id", cert_id)
@@ -169,7 +169,7 @@ class _InstanceCustomizedDomainState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time.
+        (Int) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -205,7 +205,7 @@ class _InstanceCustomizedDomainState:
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The modification time.
+        (Int) The modification time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -229,7 +229,7 @@ class _InstanceCustomizedDomainState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -428,12 +428,12 @@ class InstanceCustomizedDomain(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cert_id: The ID of the custom domain name certificate.
         :param pulumi.Input[_builtins.str] cert_region_id: The region to which the certificate belongs.
-        :param pulumi.Input[_builtins.int] create_time: The creation time.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time.
         :param pulumi.Input[_builtins.str] domain: The custom domain name.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
-        :param pulumi.Input[_builtins.int] modified_time: The modification time.
+        :param pulumi.Input[_builtins.int] modified_time: (Int) The modification time.
         :param pulumi.Input[_builtins.str] module_name: The custom module name.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -491,7 +491,7 @@ class InstanceCustomizedDomain(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time.
+        (Int) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -515,7 +515,7 @@ class InstanceCustomizedDomain(pulumi.CustomResource):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The modification time.
+        (Int) The modification time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -531,7 +531,7 @@ class InstanceCustomizedDomain(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 

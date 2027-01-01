@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** Available since v1.65.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. A reserved instance cannot be released and remains valid until it expires. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -46,6 +48,10 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
+    /// ## Removing alicloud.ecs.ReservedInstance from your configuration
+    /// 
+    /// The alicloud.ecs.ReservedInstance resource allows you to manage your ReservedInstance, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the ReservedInstance.
+    /// 
     /// ## Import
     /// 
     /// reservedInstance can be imported using id, e.g.
@@ -58,19 +64,19 @@ namespace Pulumi.AliCloud.Ecs
     public partial class ReservedInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `Allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+        /// (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `Allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
         /// </summary>
         [Output("allocationStatus")]
         public Output<string> AllocationStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `PeriodUnit` is set to Month: 1 Default value when `PeriodUnit` is set to Year: 12
+        /// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `PeriodUnit` is set to Month: 1 Default value when `PeriodUnit` is set to Year: 12
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int> AutoRenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the reserved instance was created.
+        /// (String) The time when the reserved instance was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -82,7 +88,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the reserved instance expires.
+        /// (String) The time when the reserved instance expires.
         /// </summary>
         [Output("expiredTime")]
         public Output<string> ExpiredTime { get; private set; } = null!;
@@ -122,7 +128,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableArray<Outputs.ReservedInstanceOperationLock>> OperationLocks { get; private set; } = null!;
 
         /// <summary>
-        /// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `Period` can be set to `5`, when `PeriodUnit` is `Year`.
+        /// The validity period of the reserved instance. Default value: `1`.
+        /// 
+        /// &gt; **NOTE:** From version 1.183.0, `Period` can be set to `5`, when `PeriodUnit` is `Year`.
         /// - When `PeriodUnit` is `Year`, Valid values: `1`, `3`, `5`.
         /// - When `PeriodUnit` is `Month`, Valid values: `1`.
         /// </summary>
@@ -130,13 +138,15 @@ namespace Pulumi.AliCloud.Ecs
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `PeriodUnit` can be set to `Month`.
+        /// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+        /// 
+        /// &gt; **NOTE:** From version 1.183.0, `PeriodUnit` can be set to `Month`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        /// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
@@ -160,19 +170,19 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        /// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         /// </summary>
         [Output("scope")]
         public Output<string> Scope { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the reserved instance took effect.
+        /// (String) The time when the reserved instance took effect.
         /// </summary>
         [Output("startTime")]
         public Output<string> StartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the reserved instance.
+        /// (String) The status of the reserved instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -236,7 +246,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ReservedInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `PeriodUnit` is set to Month: 1 Default value when `PeriodUnit` is set to Year: 12
+        /// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `PeriodUnit` is set to Month: 1 Default value when `PeriodUnit` is set to Year: 12
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -276,7 +286,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? OfferingType { get; set; }
 
         /// <summary>
-        /// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `Period` can be set to `5`, when `PeriodUnit` is `Year`.
+        /// The validity period of the reserved instance. Default value: `1`.
+        /// 
+        /// &gt; **NOTE:** From version 1.183.0, `Period` can be set to `5`, when `PeriodUnit` is `Year`.
         /// - When `PeriodUnit` is `Year`, Valid values: `1`, `3`, `5`.
         /// - When `PeriodUnit` is `Month`, Valid values: `1`.
         /// </summary>
@@ -284,13 +296,15 @@ namespace Pulumi.AliCloud.Ecs
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `PeriodUnit` can be set to `Month`.
+        /// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+        /// 
+        /// &gt; **NOTE:** From version 1.183.0, `PeriodUnit` can be set to `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        /// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
@@ -314,7 +328,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        /// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         /// </summary>
         [Input("scope")]
         public Input<string>? Scope { get; set; }
@@ -346,19 +360,19 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ReservedInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `Allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+        /// (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `Allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
         /// </summary>
         [Input("allocationStatus")]
         public Input<string>? AllocationStatus { get; set; }
 
         /// <summary>
-        /// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `PeriodUnit` is set to Month: 1 Default value when `PeriodUnit` is set to Year: 12
+        /// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `PeriodUnit` is set to Month: 1 Default value when `PeriodUnit` is set to Year: 12
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
 
         /// <summary>
-        /// The time when the reserved instance was created.
+        /// (String) The time when the reserved instance was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -370,7 +384,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The time when the reserved instance expires.
+        /// (String) The time when the reserved instance expires.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
@@ -416,7 +430,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `Period` can be set to `5`, when `PeriodUnit` is `Year`.
+        /// The validity period of the reserved instance. Default value: `1`.
+        /// 
+        /// &gt; **NOTE:** From version 1.183.0, `Period` can be set to `5`, when `PeriodUnit` is `Year`.
         /// - When `PeriodUnit` is `Year`, Valid values: `1`, `3`, `5`.
         /// - When `PeriodUnit` is `Month`, Valid values: `1`.
         /// </summary>
@@ -424,13 +440,15 @@ namespace Pulumi.AliCloud.Ecs
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `PeriodUnit` can be set to `Month`.
+        /// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+        /// 
+        /// &gt; **NOTE:** From version 1.183.0, `PeriodUnit` can be set to `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        /// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
@@ -454,19 +472,19 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        /// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         /// </summary>
         [Input("scope")]
         public Input<string>? Scope { get; set; }
 
         /// <summary>
-        /// The time when the reserved instance took effect.
+        /// (String) The time when the reserved instance took effect.
         /// </summary>
         [Input("startTime")]
         public Input<string>? StartTime { get; set; }
 
         /// <summary>
-        /// The status of the reserved instance.
+        /// (String) The status of the reserved instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

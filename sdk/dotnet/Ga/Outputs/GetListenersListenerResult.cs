@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerCertificateResult> Certificates;
         /// <summary>
-        /// The clientAffinity of the listener.
+        /// (String) The clientAffinity of the listener.
         /// </summary>
         public readonly string ClientAffinity;
         /// <summary>
-        /// The description of the listener.
+        /// (String) The description of the listener.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Listener.
+        /// (String) The id of the certificate.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The listenerId of the listener.
+        /// (String) The listenerId of the listener.
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+        /// (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerPortRangeResult> PortRanges;
         /// <summary>
-        /// Type of network transport protocol monitored.
+        /// (String) Type of network transport protocol monitored.
         /// </summary>
         public readonly string Protocol;
         /// <summary>

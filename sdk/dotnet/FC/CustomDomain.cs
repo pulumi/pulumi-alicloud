@@ -165,13 +165,13 @@ namespace Pulumi.AliCloud.FC
     public partial class CustomDomain : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The account id.
+        /// (String) The account id.
         /// </summary>
         [Output("accountId")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// The api version of Function Compute.
+        /// (String) The api version of Function Compute.
         /// </summary>
         [Output("apiVersion")]
         public Output<string> ApiVersion { get; private set; } = null!;
@@ -183,7 +183,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.CustomDomainCertConfig?> CertConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The date this resource was created.
+        /// (String) The date this resource was created.
         /// </summary>
         [Output("createdTime")]
         public Output<string> CreatedTime { get; private set; } = null!;
@@ -195,13 +195,15 @@ namespace Pulumi.AliCloud.FC
         public Output<string> DomainName { get; private set; } = null!;
 
         /// <summary>
-        /// The date this resource was last modified.
+        /// (String) The date this resource was last modified.
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol, `HTTP` or `HTTP,HTTPS`.
+        /// The protocol. Supported values:
+        /// - `HTTP`: HTTP protocol.
+        /// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
@@ -271,7 +273,9 @@ namespace Pulumi.AliCloud.FC
         public Input<string> DomainName { get; set; } = null!;
 
         /// <summary>
-        /// The protocol, `HTTP` or `HTTP,HTTPS`.
+        /// The protocol. Supported values:
+        /// - `HTTP`: HTTP protocol.
+        /// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;
@@ -297,13 +301,13 @@ namespace Pulumi.AliCloud.FC
     public sealed class CustomDomainState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The account id.
+        /// (String) The account id.
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// The api version of Function Compute.
+        /// (String) The api version of Function Compute.
         /// </summary>
         [Input("apiVersion")]
         public Input<string>? ApiVersion { get; set; }
@@ -315,7 +319,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.CustomDomainCertConfigGetArgs>? CertConfig { get; set; }
 
         /// <summary>
-        /// The date this resource was created.
+        /// (String) The date this resource was created.
         /// </summary>
         [Input("createdTime")]
         public Input<string>? CreatedTime { get; set; }
@@ -327,13 +331,15 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? DomainName { get; set; }
 
         /// <summary>
-        /// The date this resource was last modified.
+        /// (String) The date this resource was last modified.
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
 
         /// <summary>
-        /// The protocol, `HTTP` or `HTTP,HTTPS`.
+        /// The protocol. Supported values:
+        /// - `HTTP`: HTTP protocol.
+        /// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> AccountPasswordWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Output("accountPasswordWoVersion")]
         public Output<int?> AccountPasswordWoVersion { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -254,7 +254,7 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
@@ -338,7 +338,7 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
@@ -369,7 +369,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

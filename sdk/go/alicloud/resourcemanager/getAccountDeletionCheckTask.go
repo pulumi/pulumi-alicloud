@@ -15,7 +15,7 @@ import (
 //
 // For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
 //
-// > **NOTE:** Available in v1.187.0+.
+// > **NOTE:** Available since v1.187.0+.
 //
 // > **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
 //
@@ -63,16 +63,16 @@ type GetAccountDeletionCheckTaskArgs struct {
 
 // A collection of values returned by getAccountDeletionCheckTask.
 type GetAccountDeletionCheckTaskResult struct {
-	// The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+	// The check items that you can choose to ignore for the member deletion.
 	AbandonAbleChecks []GetAccountDeletionCheckTaskAbandonAbleCheck `pulumi:"abandonAbleChecks"`
 	AccountId         string                                        `pulumi:"accountId"`
-	// Indicates whether the member can be deleted.
+	// (Bool) Indicates whether the member can be deleted.
 	AllowDelete bool `pulumi:"allowDelete"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The reasons why the member cannot be deleted. Each element contains the following attributes:
+	// The reasons why the member cannot be deleted.
 	NotAllowReasons []GetAccountDeletionCheckTaskNotAllowReason `pulumi:"notAllowReasons"`
-	// The status of the check.
+	// (String) The status of the check.
 	Status string `pulumi:"status"`
 }
 
@@ -106,7 +106,7 @@ func (o GetAccountDeletionCheckTaskResultOutput) ToGetAccountDeletionCheckTaskRe
 	return o
 }
 
-// The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+// The check items that you can choose to ignore for the member deletion.
 func (o GetAccountDeletionCheckTaskResultOutput) AbandonAbleChecks() GetAccountDeletionCheckTaskAbandonAbleCheckArrayOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskResult) []GetAccountDeletionCheckTaskAbandonAbleCheck {
 		return v.AbandonAbleChecks
@@ -117,7 +117,7 @@ func (o GetAccountDeletionCheckTaskResultOutput) AccountId() pulumi.StringOutput
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskResult) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the member can be deleted.
+// (Bool) Indicates whether the member can be deleted.
 func (o GetAccountDeletionCheckTaskResultOutput) AllowDelete() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskResult) bool { return v.AllowDelete }).(pulumi.BoolOutput)
 }
@@ -127,14 +127,14 @@ func (o GetAccountDeletionCheckTaskResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The reasons why the member cannot be deleted. Each element contains the following attributes:
+// The reasons why the member cannot be deleted.
 func (o GetAccountDeletionCheckTaskResultOutput) NotAllowReasons() GetAccountDeletionCheckTaskNotAllowReasonArrayOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskResult) []GetAccountDeletionCheckTaskNotAllowReason {
 		return v.NotAllowReasons
 	}).(GetAccountDeletionCheckTaskNotAllowReasonArrayOutput)
 }
 
-// The status of the check.
+// (String) The status of the check.
 func (o GetAccountDeletionCheckTaskResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskResult) string { return v.Status }).(pulumi.StringOutput)
 }

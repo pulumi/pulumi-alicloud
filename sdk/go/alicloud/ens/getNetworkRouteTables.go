@@ -79,7 +79,9 @@ func GetNetworkRouteTables(ctx *pulumi.Context, args *GetNetworkRouteTablesArgs,
 
 // A collection of arguments for invoking getNetworkRouteTables.
 type GetNetworkRouteTablesArgs struct {
-	// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+	// The binding type of the routing table. Supported values:
+	// - `VSwitch`: VSwitch.
+	// - `Gateway`: Gateway.
 	AssociateType *string `pulumi:"associateType"`
 	// The network ID.
 	NetworkId *string `pulumi:"networkId"`
@@ -89,30 +91,32 @@ type GetNetworkRouteTablesArgs struct {
 	RouteTableId *string `pulumi:"routeTableId"`
 	// The name of the routing table.
 	RouteTableName *string `pulumi:"routeTableName"`
-	// The type of the routing table. Value: `Custom`, `System`.
+	// The type of the routing table. Supported values:
+	// - `Custom`: Custom.
+	// - `System`: System.
 	RouteTableType *string `pulumi:"routeTableType"`
 }
 
 // A collection of values returned by getNetworkRouteTables.
 type GetNetworkRouteTablesResult struct {
-	// The binding type of the routing table.
+	// (String) The binding type of the routing table.
 	AssociateType *string `pulumi:"associateType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of routing table IDs.
+	// (List) A list of routing table IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of routing table names.
+	// (List) A list of routing table names.
 	Names []string `pulumi:"names"`
-	// The network ID.
+	// (String) The network ID.
 	NetworkId  *string `pulumi:"networkId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The ID of the routing table.
+	// (String) The ID of the routing table.
 	RouteTableId *string `pulumi:"routeTableId"`
-	// The name of the routing table.
+	// (String) The name of the routing table.
 	RouteTableName *string `pulumi:"routeTableName"`
-	// The type of the routing table.
+	// (String) The type of the routing table.
 	RouteTableType *string `pulumi:"routeTableType"`
-	// A list of routing tables. Each element contains the following attributes:
+	// A list of routing tables.
 	Tables []GetNetworkRouteTablesTable `pulumi:"tables"`
 }
 
@@ -123,7 +127,9 @@ func GetNetworkRouteTablesOutput(ctx *pulumi.Context, args GetNetworkRouteTables
 
 // A collection of arguments for invoking getNetworkRouteTables.
 type GetNetworkRouteTablesOutputArgs struct {
-	// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+	// The binding type of the routing table. Supported values:
+	// - `VSwitch`: VSwitch.
+	// - `Gateway`: Gateway.
 	AssociateType pulumi.StringPtrInput `pulumi:"associateType"`
 	// The network ID.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
@@ -133,7 +139,9 @@ type GetNetworkRouteTablesOutputArgs struct {
 	RouteTableId pulumi.StringPtrInput `pulumi:"routeTableId"`
 	// The name of the routing table.
 	RouteTableName pulumi.StringPtrInput `pulumi:"routeTableName"`
-	// The type of the routing table. Value: `Custom`, `System`.
+	// The type of the routing table. Supported values:
+	// - `Custom`: Custom.
+	// - `System`: System.
 	RouteTableType pulumi.StringPtrInput `pulumi:"routeTableType"`
 }
 
@@ -156,7 +164,7 @@ func (o GetNetworkRouteTablesResultOutput) ToGetNetworkRouteTablesResultOutputWi
 	return o
 }
 
-// The binding type of the routing table.
+// (String) The binding type of the routing table.
 func (o GetNetworkRouteTablesResultOutput) AssociateType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) *string { return v.AssociateType }).(pulumi.StringPtrOutput)
 }
@@ -166,17 +174,17 @@ func (o GetNetworkRouteTablesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of routing table IDs.
+// (List) A list of routing table IDs.
 func (o GetNetworkRouteTablesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of routing table names.
+// (List) A list of routing table names.
 func (o GetNetworkRouteTablesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The network ID.
+// (String) The network ID.
 func (o GetNetworkRouteTablesResultOutput) NetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
 }
@@ -185,22 +193,22 @@ func (o GetNetworkRouteTablesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the routing table.
+// (String) The ID of the routing table.
 func (o GetNetworkRouteTablesResultOutput) RouteTableId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) *string { return v.RouteTableId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the routing table.
+// (String) The name of the routing table.
 func (o GetNetworkRouteTablesResultOutput) RouteTableName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) *string { return v.RouteTableName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the routing table.
+// (String) The type of the routing table.
 func (o GetNetworkRouteTablesResultOutput) RouteTableType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) *string { return v.RouteTableType }).(pulumi.StringPtrOutput)
 }
 
-// A list of routing tables. Each element contains the following attributes:
+// A list of routing tables.
 func (o GetNetworkRouteTablesResultOutput) Tables() GetNetworkRouteTablesTableArrayOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesResult) []GetNetworkRouteTablesTable { return v.Tables }).(GetNetworkRouteTablesTableArrayOutput)
 }

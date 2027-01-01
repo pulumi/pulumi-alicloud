@@ -30,6 +30,72 @@ namespace Pulumi.AliCloud.Apig
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
+    ///     var @default = new AliCloud.Vpc.Network("default", new()
+    ///     {
+    ///         CidrBlock = "172.16.0.0/12",
+    ///         VpcName = name,
+    ///     });
+    /// 
+    ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
+    ///     {
+    ///         VpcId = @default.Id,
+    ///         ZoneId = "cn-hangzhou-k",
+    ///         CidrBlock = "172.16.1.0/24",
+    ///     });
+    /// 
+    ///     var routeGatewayArr = new AliCloud.Apig.Gateway("route_gateway_arr", new()
+    ///     {
+    ///         NetworkAccessConfig = new AliCloud.Apig.Inputs.GatewayNetworkAccessConfigArgs
+    ///         {
+    ///             Type = "Internet",
+    ///         },
+    ///         ZoneConfig = new AliCloud.Apig.Inputs.GatewayZoneConfigArgs
+    ///         {
+    ///             SelectOption = "Auto",
+    ///         },
+    ///         Vpc = new AliCloud.Apig.Inputs.GatewayVpcArgs
+    ///         {
+    ///             VpcId = @default.Id,
+    ///         },
+    ///         Vswitch = new AliCloud.Apig.Inputs.GatewayVswitchArgs
+    ///         {
+    ///             VswitchId = defaultSwitch.Id,
+    ///         },
+    ///         GatewayType = "API",
+    ///         PaymentType = "PayAsYouGo",
+    ///         GatewayName = $"{name}gw",
+    ///         Spec = "apigw.small.x1",
+    ///         LogConfig = new AliCloud.Apig.Inputs.GatewayLogConfigArgs
+    ///         {
+    ///             Sls = new AliCloud.Apig.Inputs.GatewayLogConfigSlsArgs
+    ///             {
+    ///                 Enable = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var routeSvcArr1 = new AliCloud.Apig.Service("route_svc_arr_1", new()
+    ///     {
+    ///         ServiceName = $"{name}svc1",
+    ///         SourceType = "DNS",
+    ///         GatewayId = routeGatewayArr.Id,
+    ///         Addresses = new[]
+    ///         {
+    ///             "httpbin.org:80",
+    ///         },
+    ///     });
+    /// 
+    ///     var routeSvcArr2 = new AliCloud.Apig.Service("route_svc_arr_2", new()
+    ///     {
+    ///         ServiceName = $"{name}svc2",
+    ///         SourceType = "DNS",
+    ///         GatewayId = routeGatewayArr.Id,
+    ///         Addresses = new[]
+    ///         {
+    ///             "httpbin.org:80",
+    ///         },
+    ///     });
+    /// 
     ///     var routeHttpapiArr = new AliCloud.Apig.HttpApi("route_httpapi_arr", new()
     ///     {
     ///         HttpApiName = "cspec-route-arr-httpapi",
@@ -42,39 +108,36 @@ namespace Pulumi.AliCloud.Apig
     ///         BasePath = "/cspec-route-arr",
     ///     });
     /// 
-    ///     var @default = new AliCloud.Apig.Route("default", new()
+    ///     var defaultRoute = new AliCloud.Apig.Route("default", new()
     ///     {
-    ///         DomainInfos = new[]
-    ///         {
-    ///             null,
-    ///             null,
-    ///         },
     ///         Backend = new AliCloud.Apig.Inputs.RouteBackendArgs
     ///         {
     ///             Services = new[]
     ///             {
     ///                 new AliCloud.Apig.Inputs.RouteBackendServiceArgs
     ///                 {
-    ///                     Version = "v1.0",
     ///                     Port = 8080,
     ///                     Protocol = "HTTP",
     ///                     Weight = 70,
-    ///                     ServiceId = "svc-a",
+    ///                     ServiceId = routeSvcArr1.Id,
     ///                 },
     ///                 new AliCloud.Apig.Inputs.RouteBackendServiceArgs
     ///                 {
-    ///                     Version = "v1.0",
     ///                     Port = 8081,
     ///                     Protocol = "HTTP",
     ///                     Weight = 30,
-    ///                     ServiceId = "svc-b",
+    ///                     ServiceId = routeSvcArr2.Id,
     ///                 },
     ///             },
-    ///             Scene = "SingleService",
+    ///             Scene = "MultiServiceByRatio",
     ///         },
     ///         Description = "array route description",
     ///         RouteName = "cspec-arr-route",
     ///         HttpApiId = routeHttpapiArr.Id,
+    ///         EnvironmentInfo = new AliCloud.Apig.Inputs.RouteEnvironmentInfoArgs
+    ///         {
+    ///             EnvironmentId = routeGatewayArr.Environments.Apply(environments =&gt; environments[0].EnvironmentId),
+    ///         },
     ///         Match = new AliCloud.Apig.Inputs.RouteMatchArgs
     ///         {
     ///             Path = new AliCloud.Apig.Inputs.RouteMatchPathArgs
@@ -145,16 +208,30 @@ namespace Pulumi.AliCloud.Apig
         public Output<Outputs.RouteBackend?> Backend { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the route is a built-in route.
+        /// (String) Indicates whether the route is a built-in route.
         /// </summary>
         [Output("builtin")]
         public Output<string> Builtin { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `True`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+        /// 
+        /// &gt; **NOTE:** Available since v2.5.0.
+        /// 
+        /// &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `DomainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `DomainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `DomainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+        /// 
+        /// &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+        /// 
+        /// &gt; **NOTE:** This resource does not take a deployed route offline. Setting `Deploy` to `False` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+        /// </summary>
+        [Output("deploy")]
+        public Output<bool?> Deploy { get; private set; } = null!;
 
         /// <summary>
         /// The description of the route.
@@ -177,7 +254,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<Outputs.RouteEnvironmentInfo?> EnvironmentInfo { get; private set; } = null!;
 
         /// <summary>
-        /// The publishing status of the route on each gateway.
+        /// (Map) The publishing status of the route on each gateway.
         /// </summary>
         [Output("gatewayStatus")]
         public Output<ImmutableDictionary<string, string>> GatewayStatus { get; private set; } = null!;
@@ -195,7 +272,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<Outputs.RouteMatch?> Match { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the APIG HTTP API route generated by the service backend.
+        /// (String) The unique identifier of the APIG HTTP API route generated by the service backend.
         /// </summary>
         [Output("routeId")]
         public Output<string> RouteId { get; private set; } = null!;
@@ -209,13 +286,13 @@ namespace Pulumi.AliCloud.Apig
         public Output<string?> RouteName { get; private set; } = null!;
 
         /// <summary>
-        /// The deployment status of the route.
+        /// (String) The deployment status of the route.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The update time in Greenwich Mean Time (GMT).
+        /// (String) The update time in Greenwich Mean Time (GMT).
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
@@ -271,6 +348,20 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         [Input("backend")]
         public Input<Inputs.RouteBackendArgs>? Backend { get; set; }
+
+        /// <summary>
+        /// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `True`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+        /// 
+        /// &gt; **NOTE:** Available since v2.5.0.
+        /// 
+        /// &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `DomainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `DomainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `DomainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+        /// 
+        /// &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+        /// 
+        /// &gt; **NOTE:** This resource does not take a deployed route offline. Setting `Deploy` to `False` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+        /// </summary>
+        [Input("deploy")]
+        public Input<bool>? Deploy { get; set; }
 
         /// <summary>
         /// The description of the route.
@@ -333,16 +424,30 @@ namespace Pulumi.AliCloud.Apig
         public Input<Inputs.RouteBackendGetArgs>? Backend { get; set; }
 
         /// <summary>
-        /// Indicates whether the route is a built-in route.
+        /// (String) Indicates whether the route is a built-in route.
         /// </summary>
         [Input("builtin")]
         public Input<string>? Builtin { get; set; }
 
         /// <summary>
-        /// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `True`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+        /// 
+        /// &gt; **NOTE:** Available since v2.5.0.
+        /// 
+        /// &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `DomainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `DomainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `DomainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+        /// 
+        /// &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+        /// 
+        /// &gt; **NOTE:** This resource does not take a deployed route offline. Setting `Deploy` to `False` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+        /// </summary>
+        [Input("deploy")]
+        public Input<bool>? Deploy { get; set; }
 
         /// <summary>
         /// The description of the route.
@@ -374,7 +479,7 @@ namespace Pulumi.AliCloud.Apig
         private InputMap<string>? _gatewayStatus;
 
         /// <summary>
-        /// The publishing status of the route on each gateway.
+        /// (Map) The publishing status of the route on each gateway.
         /// </summary>
         public InputMap<string> GatewayStatus
         {
@@ -395,7 +500,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<Inputs.RouteMatchGetArgs>? Match { get; set; }
 
         /// <summary>
-        /// The unique identifier of the APIG HTTP API route generated by the service backend.
+        /// (String) The unique identifier of the APIG HTTP API route generated by the service backend.
         /// </summary>
         [Input("routeId")]
         public Input<string>? RouteId { get; set; }
@@ -409,13 +514,13 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? RouteName { get; set; }
 
         /// <summary>
-        /// The deployment status of the route.
+        /// (String) The deployment status of the route.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The update time in Greenwich Mean Time (GMT).
+        /// (String) The update time in Greenwich Mean Time (GMT).
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }

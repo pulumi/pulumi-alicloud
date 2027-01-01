@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.46.0+
+ * > **NOTE:** Available since v1.46.0+
  *
  * ## Example Usage
  *
@@ -46,15 +46,15 @@ export function getInstanceEngines(args?: GetInstanceEnginesArgs, opts?: pulumi.
  */
 export interface GetInstanceEnginesArgs {
     /**
-     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
      */
     category?: string;
     /**
-     * The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+     * The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
      */
     dbInstanceStorageType?: string;
     /**
-     * Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+     * Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      */
     engine?: string;
     /**
@@ -84,16 +84,16 @@ export interface GetInstanceEnginesArgs {
  */
 export interface GetInstanceEnginesResult {
     /**
-     * DB Instance category.
+     * (String) DB Instance category.
      */
     readonly category?: string;
     readonly dbInstanceStorageType?: string;
     /**
-     * Database type.
+     * (String) Database type.
      */
     readonly engine?: string;
     /**
-     * DB Instance version.
+     * (String) DB Instance version.
      */
     readonly engineVersion?: string;
     /**
@@ -101,12 +101,12 @@ export interface GetInstanceEnginesResult {
      */
     readonly id: string;
     /**
-     * A list of engines.
+     * (List) A list of engines.
      */
     readonly ids: string[];
     readonly instanceChargeType?: string;
     /**
-     * A list of Rds available resource. Each element contains the following attributes:
+     * A list of Rds available resource.
      */
     readonly instanceEngines: outputs.rds.GetInstanceEnginesInstanceEngine[];
     readonly multiZone?: boolean;
@@ -116,7 +116,7 @@ export interface GetInstanceEnginesResult {
 /**
  * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.46.0+
+ * > **NOTE:** Available since v1.46.0+
  *
  * ## Example Usage
  *
@@ -153,15 +153,15 @@ export function getInstanceEnginesOutput(args?: GetInstanceEnginesOutputArgs, op
  */
 export interface GetInstanceEnginesOutputArgs {
     /**
-     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+     * The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
      */
     dbInstanceStorageType?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+     * Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      */
     engine?: pulumi.Input<string | undefined>;
     /**

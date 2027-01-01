@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetRamDirectoriesDirectoryLogResult
     {
         /// <summary>
-        /// The level of log.
+        /// (String) The level of log.
         /// </summary>
         public readonly string Level;
         /// <summary>
-        /// The message of log.
+        /// (String) The message of log.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// The step of log.
+        /// (String) The step of log.
         /// </summary>
         public readonly string Step;
         /// <summary>
-        /// The time stamp of log.
+        /// (String) The time stamp of log.
         /// </summary>
         public readonly string TimeStamp;
 

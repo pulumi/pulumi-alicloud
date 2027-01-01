@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPeerConnectionsResult {
     /**
-     * @return A list of Vpc Peer Connections. Each element contains the following attributes:
+     * @return A list of Vpc Peer Connections.
      * 
      */
     private List<GetPeerConnectionsConnection> connections;
@@ -27,30 +27,30 @@ public final class GetPeerConnectionsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of PeerConnection names.
+     * @return (List) A list of PeerConnection names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private @Nullable String peerConnectionName;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the requester VPC.
+     * @return (String) The ID of the requester VPC.
      * 
      */
     private @Nullable String vpcId;
 
     private GetPeerConnectionsResult() {}
     /**
-     * @return A list of Vpc Peer Connections. Each element contains the following attributes:
+     * @return A list of Vpc Peer Connections.
      * 
      */
     public List<GetPeerConnectionsConnection> connections() {
@@ -70,7 +70,7 @@ public final class GetPeerConnectionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of PeerConnection names.
+     * @return (List) A list of PeerConnection names.
      * 
      */
     public List<String> names() {
@@ -80,21 +80,21 @@ public final class GetPeerConnectionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<String> peerConnectionName() {
         return Optional.ofNullable(this.peerConnectionName);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the requester VPC.
+     * @return (String) The ID of the requester VPC.
      * 
      */
     public Optional<String> vpcId() {

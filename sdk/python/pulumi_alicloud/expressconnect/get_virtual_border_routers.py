@@ -84,7 +84,7 @@ class GetVirtualBorderRoutersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Virtual Border Router names.
+        (List) A list of Virtual Border Router names.
         """
         return pulumi.get(self, "names")
 
@@ -97,7 +97,7 @@ class GetVirtualBorderRoutersResult:
     @pulumi.getter
     def routers(self) -> Sequence['outputs.GetVirtualBorderRoutersRouterResult']:
         """
-        A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+        A list of Express Connect Virtual Border Routers.
         """
         return pulumi.get(self, "routers")
 
@@ -105,7 +105,7 @@ class GetVirtualBorderRoutersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The VBR state.
+        (String) The VBR state.
         """
         return pulumi.get(self, "status")
 
@@ -113,7 +113,7 @@ class GetVirtualBorderRoutersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the Virtual Border Router.
+        (Map) The tags of the Virtual Border Router.
         """
         return pulumi.get(self, "tags")
 

@@ -58,7 +58,7 @@ func GetExecutions(ctx *pulumi.Context, args *GetExecutionsArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getExecutions.
 type GetExecutionsArgs struct {
-	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
 	Category *string `pulumi:"category"`
 	// The time when the execution was ended.
 	EndDate *string `pulumi:"endDate"`
@@ -70,7 +70,7 @@ type GetExecutionsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// Whether to include sub-execution.
 	IncludeChildExecution *bool `pulumi:"includeChildExecution"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode *string `pulumi:"mode"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -86,7 +86,7 @@ type GetExecutionsArgs struct {
 	StartDateAfter *string `pulumi:"startDateAfter"`
 	// The execution with start time less than or equal to the specified time.
 	StartDateBefore *string `pulumi:"startDateBefore"`
-	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -96,36 +96,36 @@ type GetExecutionsArgs struct {
 
 // A collection of values returned by getExecutions.
 type GetExecutionsResult struct {
-	// The category of OOS Execution.
+	// (String) The category of OOS Execution.
 	Category *string `pulumi:"category"`
-	// The time when the execution was ended.
+	// (String) The time when the execution was ended.
 	EndDate      *string `pulumi:"endDate"`
 	EndDateAfter *string `pulumi:"endDateAfter"`
-	// The user who execute the template.
+	// (String) The user who execute the template.
 	ExecutedBy *string `pulumi:"executedBy"`
-	// A list of OOS Executions. Each element contains the following attributes:
+	// A list of OOS Executions.
 	Executions []GetExecutionsExecution `pulumi:"executions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of OOS Execution ids.
+	// (List) A list of OOS Execution ids.
 	Ids                   []string `pulumi:"ids"`
 	IncludeChildExecution *bool    `pulumi:"includeChildExecution"`
-	// The mode of OOS Execution.
+	// (String) The mode of OOS Execution.
 	Mode       *string `pulumi:"mode"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The id of parent OOS Execution.
+	// (String) The id of parent OOS Execution.
 	ParentExecutionId *string `pulumi:"parentExecutionId"`
-	// The role that executes the current template.
+	// (String) The role that executes the current template.
 	RamRole         *string `pulumi:"ramRole"`
 	SortField       *string `pulumi:"sortField"`
 	SortOrder       *string `pulumi:"sortOrder"`
 	StartDateAfter  *string `pulumi:"startDateAfter"`
 	StartDateBefore *string `pulumi:"startDateBefore"`
-	// The status of OOS Execution.
+	// (String) The status of OOS Execution.
 	Status *string `pulumi:"status"`
-	// (Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
+	// (Map, Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of execution template.
+	// (String) The name of execution template.
 	TemplateName *string `pulumi:"templateName"`
 }
 
@@ -136,7 +136,7 @@ func GetExecutionsOutput(ctx *pulumi.Context, args GetExecutionsOutputArgs, opts
 
 // A collection of arguments for invoking getExecutions.
 type GetExecutionsOutputArgs struct {
-	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
 	// The time when the execution was ended.
 	EndDate pulumi.StringPtrInput `pulumi:"endDate"`
@@ -148,7 +148,7 @@ type GetExecutionsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// Whether to include sub-execution.
 	IncludeChildExecution pulumi.BoolPtrInput `pulumi:"includeChildExecution"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -164,7 +164,7 @@ type GetExecutionsOutputArgs struct {
 	StartDateAfter pulumi.StringPtrInput `pulumi:"startDateAfter"`
 	// The execution with start time less than or equal to the specified time.
 	StartDateBefore pulumi.StringPtrInput `pulumi:"startDateBefore"`
-	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -191,12 +191,12 @@ func (o GetExecutionsResultOutput) ToGetExecutionsResultOutputWithContext(ctx co
 	return o
 }
 
-// The category of OOS Execution.
+// (String) The category of OOS Execution.
 func (o GetExecutionsResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// The time when the execution was ended.
+// (String) The time when the execution was ended.
 func (o GetExecutionsResultOutput) EndDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.EndDate }).(pulumi.StringPtrOutput)
 }
@@ -205,12 +205,12 @@ func (o GetExecutionsResultOutput) EndDateAfter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.EndDateAfter }).(pulumi.StringPtrOutput)
 }
 
-// The user who execute the template.
+// (String) The user who execute the template.
 func (o GetExecutionsResultOutput) ExecutedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.ExecutedBy }).(pulumi.StringPtrOutput)
 }
 
-// A list of OOS Executions. Each element contains the following attributes:
+// A list of OOS Executions.
 func (o GetExecutionsResultOutput) Executions() GetExecutionsExecutionArrayOutput {
 	return o.ApplyT(func(v GetExecutionsResult) []GetExecutionsExecution { return v.Executions }).(GetExecutionsExecutionArrayOutput)
 }
@@ -220,7 +220,7 @@ func (o GetExecutionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of OOS Execution ids.
+// (List) A list of OOS Execution ids.
 func (o GetExecutionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExecutionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -229,7 +229,7 @@ func (o GetExecutionsResultOutput) IncludeChildExecution() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v GetExecutionsResult) *bool { return v.IncludeChildExecution }).(pulumi.BoolPtrOutput)
 }
 
-// The mode of OOS Execution.
+// (String) The mode of OOS Execution.
 func (o GetExecutionsResultOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
@@ -238,12 +238,12 @@ func (o GetExecutionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The id of parent OOS Execution.
+// (String) The id of parent OOS Execution.
 func (o GetExecutionsResultOutput) ParentExecutionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.ParentExecutionId }).(pulumi.StringPtrOutput)
 }
 
-// The role that executes the current template.
+// (String) The role that executes the current template.
 func (o GetExecutionsResultOutput) RamRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.RamRole }).(pulumi.StringPtrOutput)
 }
@@ -264,17 +264,17 @@ func (o GetExecutionsResultOutput) StartDateBefore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.StartDateBefore }).(pulumi.StringPtrOutput)
 }
 
-// The status of OOS Execution.
+// (String) The status of OOS Execution.
 func (o GetExecutionsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
+// (Map, Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
 func (o GetExecutionsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetExecutionsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The name of execution template.
+// (String) The name of execution template.
 func (o GetExecutionsResultOutput) TemplateName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExecutionsResult) *string { return v.TemplateName }).(pulumi.StringPtrOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertConfigurationSinkCmsResult
     {
         /// <summary>
-        /// Open.
+        /// (Bool) Open.
         /// </summary>
         public readonly bool Enabled;
 

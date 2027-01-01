@@ -34,7 +34,7 @@ class IndexArgs:
 
         :param pulumi.Input[_builtins.str] logstore_name: Logstore name
         :param pulumi.Input[_builtins.str] project_name: Project name
-        :param pulumi.Input[_builtins.str] keys: Field index
+        :param pulumi.Input[_builtins.str] keys: Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         :param pulumi.Input['IndexLineArgs'] line: Full-text index See `line` below.
         :param pulumi.Input[_builtins.bool] log_reduce: Whether log clustering is enabled
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
@@ -84,7 +84,7 @@ class IndexArgs:
     @pulumi.getter
     def keys(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field index
+        Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         """
         return pulumi.get(self, "keys")
 
@@ -167,7 +167,7 @@ class _IndexState:
         """
         Input properties used for looking up and filtering Index resources.
 
-        :param pulumi.Input[_builtins.str] keys: Field index
+        :param pulumi.Input[_builtins.str] keys: Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         :param pulumi.Input['IndexLineArgs'] line: Full-text index See `line` below.
         :param pulumi.Input[_builtins.bool] log_reduce: Whether log clustering is enabled
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
@@ -197,7 +197,7 @@ class _IndexState:
     @pulumi.getter
     def keys(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field index
+        Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         """
         return pulumi.get(self, "keys")
 
@@ -394,7 +394,7 @@ class Index(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] keys: Field index
+        :param pulumi.Input[_builtins.str] keys: Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         :param pulumi.Input[Union['IndexLineArgs', 'IndexLineArgsDict', 'outputs.IndexLine']] line: Full-text index See `line` below.
         :param pulumi.Input[_builtins.bool] log_reduce: Whether log clustering is enabled
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
@@ -565,7 +565,7 @@ class Index(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] keys: Field index
+        :param pulumi.Input[_builtins.str] keys: Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         :param pulumi.Input[Union['IndexLineArgs', 'IndexLineArgsDict', 'outputs.IndexLine']] line: Full-text index See `line` below.
         :param pulumi.Input[_builtins.bool] log_reduce: Whether log clustering is enabled
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
@@ -614,7 +614,7 @@ class Index(pulumi.CustomResource):
     @pulumi.getter
     def keys(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Field index
+        Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
         """
         return pulumi.get(self, "keys")
 

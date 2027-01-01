@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
     public sealed class RocketMQInstanceNetworkInfoEndpointGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Access point type.
+        /// (String) Access point type.
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }
 
         /// <summary>
-        /// Access point address.
+        /// (String) Access point address.
         /// </summary>
         [Input("endpointUrl")]
         public Input<string>? EndpointUrl { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
         private InputList<string>? _ipWhiteLists;
 
         /// <summary>
-        /// White list of access addresses.
+        /// (List) White list of access addresses.
         /// </summary>
         public InputList<string> IpWhiteLists
         {

@@ -36,7 +36,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -79,7 +79,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -122,7 +122,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -165,7 +165,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -208,7 +208,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -251,7 +251,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -294,7 +294,7 @@ public final class DcdnFunctions {
     /**
      * Provides a collection of DCDN Domains to the specified filters.
      * 
-     * &gt; **NOTE:** Available since 1.94.0.
+     * &gt; **NOTE:** Available since v1.94.0.
      * 
      * ## Example Usage
      * 
@@ -1002,9 +1002,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1046,9 +1046,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1090,9 +1090,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1134,9 +1134,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1178,9 +1178,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1222,9 +1222,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1266,9 +1266,9 @@ public final class DcdnFunctions {
     /**
      * Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+     * For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 

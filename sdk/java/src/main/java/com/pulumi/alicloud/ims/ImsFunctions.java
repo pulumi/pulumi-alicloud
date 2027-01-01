@@ -6,15 +6,304 @@ package com.pulumi.alicloud.ims;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.ims.inputs.GetOidcProvidersArgs;
 import com.pulumi.alicloud.ims.inputs.GetOidcProvidersPlainArgs;
+import com.pulumi.alicloud.ims.outputs.GetDefaultDomainResult;
 import com.pulumi.alicloud.ims.outputs.GetOidcProvidersResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
+import com.pulumi.resources.InvokeArgs;
 import java.util.concurrent.CompletableFuture;
 
 public final class ImsFunctions {
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDefaultDomainResult> getDefaultDomain() {
+        return getDefaultDomain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDefaultDomainResult> getDefaultDomainPlain() {
+        return getDefaultDomainPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDefaultDomainResult> getDefaultDomain(InvokeArgs args) {
+        return getDefaultDomain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDefaultDomainResult> getDefaultDomainPlain(InvokeArgs args) {
+        return getDefaultDomainPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDefaultDomainResult> getDefaultDomain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ims/getDefaultDomain:getDefaultDomain", TypeShape.of(GetDefaultDomainResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDefaultDomainResult> getDefaultDomain(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ims/getDefaultDomain:getDefaultDomain", TypeShape.of(GetDefaultDomainResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the default domain of the Alibaba Cloud account. Every RAM user&#39;s
+     * logon name is `&lt;user_principal_name&gt;{@literal @}&lt;default_domain&gt;`.
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ims.ImsFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ImsFunctions.getDefaultDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("defaultDomain", default_.defaultDomain());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDefaultDomainResult> getDefaultDomainPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ims/getDefaultDomain:getDefaultDomain", TypeShape.of(GetDefaultDomainResult.class), args, Utilities.withVersion(options));
+    }
     /**
      * This data source provides Ims Oidc Provider available to the user.[What is Oidc Provider](https://next.api.alibabacloud.com/document/Ims/2019-08-15/CreateOIDCProvider)
      * 

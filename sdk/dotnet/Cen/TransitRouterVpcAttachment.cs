@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -158,13 +158,13 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> OrderType { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        /// The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where the VPC is deployed.
+        /// (String) The ID of the region where the VPC is deployed.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -178,21 +178,25 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> ResourceType { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        /// Whether to enabled route table association.
+        /// 
+        /// &gt; **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Output("routeTableAssociationEnabled")]
         [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Output<bool?> RouteTableAssociationEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        /// Whether to enabled route table propagation.
+        /// 
+        /// &gt; **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Output("routeTablePropagationEnabled")]
         [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Output<bool?> RouteTablePropagationEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Status.
+        /// (String) Status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -205,19 +209,19 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The description of the VPC connection.
-        /// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        /// The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
         /// </summary>
         [Output("transitRouterAttachmentDescription")]
         public Output<string?> TransitRouterAttachmentDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC connection.
+        /// (String) The ID of the VPC connection.
         /// </summary>
         [Output("transitRouterAttachmentId")]
         public Output<string> TransitRouterAttachmentId { get; private set; } = null!;
 
         /// <summary>
-        /// Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+        /// Field `TransitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `TransitRouterVpcAttachmentName` instead.
         /// </summary>
         [Output("transitRouterAttachmentName")]
         [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.")]
@@ -231,7 +235,7 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The name of the VPC connection.
-        /// The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
+        /// The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
         /// </summary>
         [Output("transitRouterVpcAttachmentName")]
         public Output<string> TransitRouterVpcAttachmentName { get; private set; } = null!;
@@ -350,7 +354,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OrderType { get; set; }
 
         /// <summary>
-        /// The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        /// The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -364,14 +368,18 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        /// Whether to enabled route table association.
+        /// 
+        /// &gt; **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Input("routeTableAssociationEnabled")]
         [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
-        /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        /// Whether to enabled route table propagation.
+        /// 
+        /// &gt; **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Input("routeTablePropagationEnabled")]
         [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
@@ -391,13 +399,13 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The description of the VPC connection.
-        /// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        /// The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
         /// </summary>
         [Input("transitRouterAttachmentDescription")]
         public Input<string>? TransitRouterAttachmentDescription { get; set; }
 
         /// <summary>
-        /// Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+        /// Field `TransitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `TransitRouterVpcAttachmentName` instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
         [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.")]
@@ -411,7 +419,7 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The name of the VPC connection.
-        /// The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
+        /// The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
         /// </summary>
         [Input("transitRouterVpcAttachmentName")]
         public Input<string>? TransitRouterVpcAttachmentName { get; set; }
@@ -477,7 +485,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -510,13 +518,13 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OrderType { get; set; }
 
         /// <summary>
-        /// The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        /// The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The ID of the region where the VPC is deployed.
+        /// (String) The ID of the region where the VPC is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -530,21 +538,25 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        /// Whether to enabled route table association.
+        /// 
+        /// &gt; **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Input("routeTableAssociationEnabled")]
         [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
-        /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        /// Whether to enabled route table propagation.
+        /// 
+        /// &gt; **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Input("routeTablePropagationEnabled")]
         [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         /// <summary>
-        /// Status.
+        /// (String) Status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -563,19 +575,19 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The description of the VPC connection.
-        /// The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        /// The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
         /// </summary>
         [Input("transitRouterAttachmentDescription")]
         public Input<string>? TransitRouterAttachmentDescription { get; set; }
 
         /// <summary>
-        /// The ID of the VPC connection.
+        /// (String) The ID of the VPC connection.
         /// </summary>
         [Input("transitRouterAttachmentId")]
         public Input<string>? TransitRouterAttachmentId { get; set; }
 
         /// <summary>
-        /// Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+        /// Field `TransitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `TransitRouterVpcAttachmentName` instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
         [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.")]
@@ -589,7 +601,7 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The name of the VPC connection.
-        /// The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
+        /// The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
         /// </summary>
         [Input("transitRouterVpcAttachmentName")]
         public Input<string>? TransitRouterVpcAttachmentName { get; set; }

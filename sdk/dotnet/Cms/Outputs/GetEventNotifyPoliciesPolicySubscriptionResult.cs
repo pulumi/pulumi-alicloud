@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicySubscriptionFilterSettingResult> FilterSettings;
         /// <summary>
-        /// Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+        /// (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
         /// </summary>
         public readonly bool SubscribeLegacyEvent;
         /// <summary>

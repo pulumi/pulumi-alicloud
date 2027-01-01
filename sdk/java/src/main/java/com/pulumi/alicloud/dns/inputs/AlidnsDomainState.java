@@ -18,14 +18,14 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
     public static final AlidnsDomainState Empty = new AlidnsDomainState();
 
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      * 
      */
     @Import(name="dnsServers")
     private @Nullable Output<List<String>> dnsServers;
 
     /**
-     * @return A list of the dns server name.
+     * @return (Set) A list of the dns server name.
      * 
      */
     public Optional<Output<List<String>>> dnsServers() {
@@ -33,14 +33,14 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Import(name="domainId")
     private @Nullable Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Optional<Output<String>> domainId() {
@@ -78,14 +78,14 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Domain name group name.
+     * (String) Domain name group name.
      * 
      */
     @Import(name="groupName")
     private @Nullable Output<String> groupName;
 
     /**
-     * @return Domain name group name.
+     * @return (String) Domain name group name.
      * 
      */
     public Optional<Output<String>> groupName() {
@@ -108,14 +108,14 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Only return punycode codes for Chinese domain names.
+     * (String) Only return punycode codes for Chinese domain names.
      * 
      */
     @Import(name="punyCode")
     private @Nullable Output<String> punyCode;
 
     /**
-     * @return Only return punycode codes for Chinese domain names.
+     * @return (String) Only return punycode codes for Chinese domain names.
      * 
      */
     public Optional<Output<String>> punyCode() {
@@ -205,7 +205,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsServers A list of the dns server name.
+         * @param dnsServers (Set) A list of the dns server name.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsServers A list of the dns server name.
+         * @param dnsServers (Set) A list of the dns server name.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsServers A list of the dns server name.
+         * @param dnsServers (Set) A list of the dns server name.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupName Domain name group name.
+         * @param groupName (String) Domain name group name.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupName Domain name group name.
+         * @param groupName (String) Domain name group name.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param punyCode Only return punycode codes for Chinese domain names.
+         * @param punyCode (String) Only return punycode codes for Chinese domain names.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class AlidnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param punyCode Only return punycode codes for Chinese domain names.
+         * @param punyCode (String) Only return punycode codes for Chinese domain names.
          * 
          * @return builder
          * 

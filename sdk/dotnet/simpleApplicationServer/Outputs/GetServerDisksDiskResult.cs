@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
     public sealed class GetServerDisksDiskResult
     {
         /// <summary>
-        /// Disk type. Possible values: `ESSD`, `SSD`.
+        /// (String) Disk type. Possible values: `ESSD`, `SSD`.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        /// (String) The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The device name of the disk on the simple application server.
+        /// (String) The device name of the disk on the simple application server.
         /// </summary>
         public readonly string Device;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string DiskName;
         /// <summary>
@@ -38,23 +38,23 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
         /// </summary>
         public readonly string DiskType;
         /// <summary>
-        /// The ID of the Disk.
+        /// (String) The ID of the Disk.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Alibaba Cloud simple application server instance ID.
+        /// The ID of the simple application server to which the disk is attached.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// (String) The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The size of the disk. Unit: `GB`.
+        /// (Int) The size of the disk. Unit: `GB`.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+        /// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
         /// </summary>
         public readonly string Status;
 

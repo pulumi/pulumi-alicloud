@@ -14,61 +14,65 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketObjectsObjectResult
     {
         /// <summary>
-        /// Object access control list. Possible values: `Default`, `Private`, `public-read` and `public-read-write`.
+        /// (String) Object access control list. Possible values: `Default`, `Private`, `public-read` and `public-read-write`.
         /// </summary>
         public readonly string Acl;
         /// <summary>
-        /// Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        /// (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         /// </summary>
         public readonly string CacheControl;
         /// <summary>
-        /// Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        /// (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         /// </summary>
         public readonly string ContentDisposition;
         /// <summary>
-        /// Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        /// (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         /// </summary>
         public readonly string ContentEncoding;
         /// <summary>
-        /// Size of the object in bytes.
+        /// (String) Size of the object in bytes.
         /// </summary>
         public readonly string ContentLength;
         /// <summary>
-        /// MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+        /// (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
         /// </summary>
         public readonly string ContentMd5;
         /// <summary>
-        /// Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
+        /// (String) Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
         /// </summary>
         public readonly string ContentType;
         /// <summary>
-        /// ETag generated for the object (MD5 sum of the object content).
+        /// (String) ETag generated for the object (MD5 sum of the object content).
         /// </summary>
         public readonly string Etag;
         /// <summary>
-        /// Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        /// (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         /// </summary>
         public readonly string Expires;
         /// <summary>
-        /// Object key.
+        /// (String) Object key.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Last modification time of the object.
+        /// (String) Last modification time of the object.
         /// </summary>
         public readonly string LastModificationTime;
         /// <summary>
-        /// Server-side encryption of the object in OSS. It can be empty or `AES256`.
+        /// (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
         /// </summary>
         public readonly string ServerSideEncryption;
         /// <summary>
-        /// If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+        /// (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
         /// </summary>
         public readonly string SseKmsKeyId;
         /// <summary>
-        /// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        /// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
         /// </summary>
         public readonly string StorageClass;
+        /// <summary>
+        /// (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+        /// </summary>
+        public readonly string XOssHashCrc64ecma;
 
         [OutputConstructor]
         private GetBucketObjectsObjectResult(
@@ -98,7 +102,9 @@ namespace Pulumi.AliCloud.Oss.Outputs
 
             string sseKmsKeyId,
 
-            string storageClass)
+            string storageClass,
+
+            string xOssHashCrc64ecma)
         {
             Acl = acl;
             CacheControl = cacheControl;
@@ -114,6 +120,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
             ServerSideEncryption = serverSideEncryption;
             SseKmsKeyId = sseKmsKeyId;
             StorageClass = storageClass;
+            XOssHashCrc64ecma = xOssHashCrc64ecma;
         }
     }
 }

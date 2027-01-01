@@ -48,14 +48,14 @@ namespace Pulumi.AliCloud.Vpc
     /// Vpc Ipam Service can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_vpc_ipam_service.example 
+    /// $ terraform import alicloud_vpc_ipam_service.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:vpc/ipamService:IpamService")]
     public partial class IpamService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the IPAM service has been activated.
+        /// (Bool) Whether the IPAM service has been activated.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class IpamServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the IPAM service has been activated.
+        /// (Bool) Whether the IPAM service has been activated.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

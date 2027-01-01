@@ -81,14 +81,14 @@ public final class NestServiceInstanceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The parameters entered by the deployment service instance.
+     * The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{&#34;RegionId&#34;:&#34;cn-hangzhou&#34;,&#34;ZoneId&#34;:&#34;cn-hangzhou-i&#34;,&#34;VpcId&#34;:&#34;vpc-xxx&#34;,&#34;VSwitchId&#34;:&#34;vsw-xxx&#34;,&#34;SecurityGroupId&#34;:&#34;sg-xxx&#34;,&#34;InstanceType&#34;:&#34;ecs.g6.large&#34;,&#34;SystemDiskSize&#34;:40,&#34;Count&#34;:2}`.
      * 
      */
     @Import(name="parameters")
     private @Nullable Output<String> parameters;
 
     /**
-     * @return The parameters entered by the deployment service instance.
+     * @return The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{&#34;RegionId&#34;:&#34;cn-hangzhou&#34;,&#34;ZoneId&#34;:&#34;cn-hangzhou-i&#34;,&#34;VpcId&#34;:&#34;vpc-xxx&#34;,&#34;VSwitchId&#34;:&#34;vsw-xxx&#34;,&#34;SecurityGroupId&#34;:&#34;sg-xxx&#34;,&#34;InstanceType&#34;:&#34;ecs.g6.large&#34;,&#34;SystemDiskSize&#34;:40,&#34;Count&#34;:2}`.
      * 
      */
     public Optional<Output<String>> parameters() {
@@ -336,7 +336,7 @@ public final class NestServiceInstanceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param parameters The parameters entered by the deployment service instance.
+         * @param parameters The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{&#34;RegionId&#34;:&#34;cn-hangzhou&#34;,&#34;ZoneId&#34;:&#34;cn-hangzhou-i&#34;,&#34;VpcId&#34;:&#34;vpc-xxx&#34;,&#34;VSwitchId&#34;:&#34;vsw-xxx&#34;,&#34;SecurityGroupId&#34;:&#34;sg-xxx&#34;,&#34;InstanceType&#34;:&#34;ecs.g6.large&#34;,&#34;SystemDiskSize&#34;:40,&#34;Count&#34;:2}`.
          * 
          * @return builder
          * 
@@ -347,7 +347,7 @@ public final class NestServiceInstanceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param parameters The parameters entered by the deployment service instance.
+         * @param parameters The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{&#34;RegionId&#34;:&#34;cn-hangzhou&#34;,&#34;ZoneId&#34;:&#34;cn-hangzhou-i&#34;,&#34;VpcId&#34;:&#34;vpc-xxx&#34;,&#34;VSwitchId&#34;:&#34;vsw-xxx&#34;,&#34;SecurityGroupId&#34;:&#34;sg-xxx&#34;,&#34;InstanceType&#34;:&#34;ecs.g6.large&#34;,&#34;SystemDiskSize&#34;:40,&#34;Count&#34;:2}`.
          * 
          * @return builder
          * 

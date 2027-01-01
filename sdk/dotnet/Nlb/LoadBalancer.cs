@@ -159,12 +159,6 @@ namespace Pulumi.AliCloud.Nlb
     ///                 ZoneId = zone[1],
     ///             },
     ///         },
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             @default,
-    ///         },
     ///     });
     /// 
     /// });
@@ -184,10 +178,12 @@ namespace Pulumi.AliCloud.Nlb
     public partial class LoadBalancer : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The protocol version. Valid values:
+        /// The protocol version. Default value: `Ipv4`. Valid values:
         /// 
-        /// - **ipv4:** IPv4. This is the default value.
-        /// - **DualStack:** dual stack.
+        /// - `Ipv4`: IPv4.
+        /// - `DualStack`: dual stack.
+        /// 
+        /// &gt; **NOTE:** The value is case-insensitive, and lowercase `Ipv4` is normalized to `Ipv4`.
         /// </summary>
         [Output("addressIpVersion")]
         public Output<string> AddressIpVersion { get; private set; } = null!;
@@ -217,7 +213,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<int?> Cps { get; private set; } = null!;
 
         /// <summary>
-        /// Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+        /// (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -247,7 +243,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> DeletionProtectionReason { get; private set; } = null!;
 
         /// <summary>
-        /// The domain name of the NLB instance.
+        /// (String) The domain name of the NLB instance.
         /// </summary>
         [Output("dnsName")]
         public Output<string> DnsName { get; private set; } = null!;
@@ -261,7 +257,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> Ipv6AddressType { get; private set; } = null!;
 
         /// <summary>
-        /// The business status of the NLB instance.
+        /// (String) The business status of the NLB instance.
         /// </summary>
         [Output("loadBalancerBusinessStatus")]
         public Output<string> LoadBalancerBusinessStatus { get; private set; } = null!;
@@ -274,7 +270,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string?> LoadBalancerName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the Server Load Balancer (SLB) instance. Set the value to `Network`, which specifies NLB.
+        /// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         /// </summary>
         [Output("loadBalancerType")]
         public Output<string> LoadBalancerType { get; private set; } = null!;
@@ -300,13 +296,13 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> ModificationProtectionStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where the NLB instance is deployed.
+        /// (String) The ID of the region where the NLB instance is deployed.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -325,7 +321,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// Zone Status
+        /// (String) Zone Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -395,10 +391,12 @@ namespace Pulumi.AliCloud.Nlb
     public sealed class LoadBalancerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The protocol version. Valid values:
+        /// The protocol version. Default value: `Ipv4`. Valid values:
         /// 
-        /// - **ipv4:** IPv4. This is the default value.
-        /// - **DualStack:** dual stack.
+        /// - `Ipv4`: IPv4.
+        /// - `DualStack`: dual stack.
+        /// 
+        /// &gt; **NOTE:** The value is case-insensitive, and lowercase `Ipv4` is normalized to `Ipv4`.
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
@@ -467,7 +465,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? LoadBalancerName { get; set; }
 
         /// <summary>
-        /// The type of the Server Load Balancer (SLB) instance. Set the value to `Network`, which specifies NLB.
+        /// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         /// </summary>
         [Input("loadBalancerType")]
         public Input<string>? LoadBalancerType { get; set; }
@@ -493,7 +491,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? ModificationProtectionStatus { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -556,10 +554,12 @@ namespace Pulumi.AliCloud.Nlb
     public sealed class LoadBalancerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The protocol version. Valid values:
+        /// The protocol version. Default value: `Ipv4`. Valid values:
         /// 
-        /// - **ipv4:** IPv4. This is the default value.
-        /// - **DualStack:** dual stack.
+        /// - `Ipv4`: IPv4.
+        /// - `DualStack`: dual stack.
+        /// 
+        /// &gt; **NOTE:** The value is case-insensitive, and lowercase `Ipv4` is normalized to `Ipv4`.
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
@@ -589,7 +589,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<int>? Cps { get; set; }
 
         /// <summary>
-        /// Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+        /// (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -619,7 +619,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? DeletionProtectionReason { get; set; }
 
         /// <summary>
-        /// The domain name of the NLB instance.
+        /// (String) The domain name of the NLB instance.
         /// </summary>
         [Input("dnsName")]
         public Input<string>? DnsName { get; set; }
@@ -633,7 +633,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? Ipv6AddressType { get; set; }
 
         /// <summary>
-        /// The business status of the NLB instance.
+        /// (String) The business status of the NLB instance.
         /// </summary>
         [Input("loadBalancerBusinessStatus")]
         public Input<string>? LoadBalancerBusinessStatus { get; set; }
@@ -646,7 +646,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? LoadBalancerName { get; set; }
 
         /// <summary>
-        /// The type of the Server Load Balancer (SLB) instance. Set the value to `Network`, which specifies NLB.
+        /// The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         /// </summary>
         [Input("loadBalancerType")]
         public Input<string>? LoadBalancerType { get; set; }
@@ -672,13 +672,13 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? ModificationProtectionStatus { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The ID of the region where the NLB instance is deployed.
+        /// (String) The ID of the region where the NLB instance is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -703,7 +703,7 @@ namespace Pulumi.AliCloud.Nlb
         }
 
         /// <summary>
-        /// Zone Status
+        /// (String) Zone Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

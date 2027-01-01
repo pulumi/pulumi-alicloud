@@ -57,14 +57,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.accessType);
     }
     /**
-     * The CNAME assigned by WAF to the domain name.
+     * (String) The CNAME assigned by WAF to the domain name.
      * 
      */
     @Export(name="cname", refs={String.class}, tree="[0]")
     private Output<String> cname;
 
     /**
-     * @return The CNAME assigned by WAF to the domain name.
+     * @return (String) The CNAME assigned by WAF to the domain name.
      * 
      */
     public Output<String> cname() {
@@ -85,14 +85,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return this.domain;
     }
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Export(name="domainId", refs={String.class}, tree="[0]")
     private Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Output<String> domainId() {
@@ -155,14 +155,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return this.resourceManagerResourceGroupId;
     }
     /**
-     * The status of the domain name.
+     * (Int) The status of the domain name.
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the domain name.
+     * @return (Int) The status of the domain name.
      * 
      */
     public Output<Integer> status() {

@@ -139,11 +139,15 @@ export class GatewayFileShare extends pulumi.CustomResource {
     }
 
     /**
-     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
      */
     declare public readonly accessBasedEnumeration: pulumi.Output<boolean>;
     /**
-     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     *
+     * > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      */
     declare public readonly backendLimit: pulumi.Output<number>;
     /**
@@ -163,11 +167,15 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly directIo: pulumi.Output<boolean>;
     /**
-     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     *
+     * > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
      */
     declare public readonly downloadLimit: pulumi.Output<number>;
     /**
-     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     *
+     * > **NOTE:** Gateway version >= 1.0.39 above support.
      */
     declare public readonly fastReclaim: pulumi.Output<boolean>;
     /**
@@ -183,7 +191,9 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string>;
     /**
-     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     *
+     * > **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
      */
     declare public readonly ignoreDelete: pulumi.Output<boolean>;
     /**
@@ -191,11 +201,13 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly inPlace: pulumi.Output<boolean>;
     /**
-     * The ID of the file share.
+     * (String) The ID of the file share.
      */
     declare public /*out*/ readonly indexId: pulumi.Output<string>;
     /**
-     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     *
+     * > **NOTE:** Gateway version >= 1.0.40 above support.
      */
     declare public readonly lagPeriod: pulumi.Output<number>;
     /**
@@ -203,7 +215,9 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly localPath: pulumi.Output<string>;
     /**
-     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     *
+     * > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
      */
     declare public readonly nfsV4Optimization: pulumi.Output<boolean>;
     /**
@@ -215,7 +229,9 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly ossBucketSsl: pulumi.Output<boolean>;
     /**
-     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     *
+     * > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      */
     declare public readonly ossEndpoint: pulumi.Output<string>;
     /**
@@ -227,7 +243,9 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly pathPrefix: pulumi.Output<string | undefined>;
     /**
-     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     *
+     * > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      */
     declare public readonly pollingInterval: pulumi.Output<number | undefined>;
     /**
@@ -239,7 +257,9 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly remoteSync: pulumi.Output<boolean>;
     /**
-     * Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * Copy mode, whether to download the file data. Default value: `false`.
+     *
+     * > **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      */
     declare public readonly remoteSyncDownload: pulumi.Output<boolean>;
     /**
@@ -259,7 +279,9 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly rwUserList: pulumi.Output<string | undefined>;
     /**
-     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      */
     declare public readonly squash: pulumi.Output<string>;
     /**
@@ -267,11 +289,15 @@ export class GatewayFileShare extends pulumi.CustomResource {
      */
     declare public readonly supportArchive: pulumi.Output<boolean>;
     /**
-     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     *
+     * > **NOTE:** Gateway version >= 1.3.0 above support.
      */
     declare public readonly transferAcceleration: pulumi.Output<boolean>;
     /**
-     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
      */
     declare public readonly windowsAcl: pulumi.Output<boolean>;
 
@@ -387,11 +413,15 @@ export class GatewayFileShare extends pulumi.CustomResource {
  */
 export interface GatewayFileShareState {
     /**
-     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
      */
     accessBasedEnumeration?: pulumi.Input<boolean | undefined>;
     /**
-     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     *
+     * > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      */
     backendLimit?: pulumi.Input<number | undefined>;
     /**
@@ -411,11 +441,15 @@ export interface GatewayFileShareState {
      */
     directIo?: pulumi.Input<boolean | undefined>;
     /**
-     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     *
+     * > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
      */
     downloadLimit?: pulumi.Input<number | undefined>;
     /**
-     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     *
+     * > **NOTE:** Gateway version >= 1.0.39 above support.
      */
     fastReclaim?: pulumi.Input<boolean | undefined>;
     /**
@@ -431,7 +465,9 @@ export interface GatewayFileShareState {
      */
     gatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     *
+     * > **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
      */
     ignoreDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -439,11 +475,13 @@ export interface GatewayFileShareState {
      */
     inPlace?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the file share.
+     * (String) The ID of the file share.
      */
     indexId?: pulumi.Input<string | undefined>;
     /**
-     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     *
+     * > **NOTE:** Gateway version >= 1.0.40 above support.
      */
     lagPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -451,7 +489,9 @@ export interface GatewayFileShareState {
      */
     localPath?: pulumi.Input<string | undefined>;
     /**
-     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     *
+     * > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
      */
     nfsV4Optimization?: pulumi.Input<boolean | undefined>;
     /**
@@ -463,7 +503,9 @@ export interface GatewayFileShareState {
      */
     ossBucketSsl?: pulumi.Input<boolean | undefined>;
     /**
-     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     *
+     * > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      */
     ossEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -475,7 +517,9 @@ export interface GatewayFileShareState {
      */
     pathPrefix?: pulumi.Input<string | undefined>;
     /**
-     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     *
+     * > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      */
     pollingInterval?: pulumi.Input<number | undefined>;
     /**
@@ -487,7 +531,9 @@ export interface GatewayFileShareState {
      */
     remoteSync?: pulumi.Input<boolean | undefined>;
     /**
-     * Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * Copy mode, whether to download the file data. Default value: `false`.
+     *
+     * > **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      */
     remoteSyncDownload?: pulumi.Input<boolean | undefined>;
     /**
@@ -507,7 +553,9 @@ export interface GatewayFileShareState {
      */
     rwUserList?: pulumi.Input<string | undefined>;
     /**
-     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      */
     squash?: pulumi.Input<string | undefined>;
     /**
@@ -515,11 +563,15 @@ export interface GatewayFileShareState {
      */
     supportArchive?: pulumi.Input<boolean | undefined>;
     /**
-     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     *
+     * > **NOTE:** Gateway version >= 1.3.0 above support.
      */
     transferAcceleration?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
      */
     windowsAcl?: pulumi.Input<boolean | undefined>;
 }
@@ -529,11 +581,15 @@ export interface GatewayFileShareState {
  */
 export interface GatewayFileShareArgs {
     /**
-     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
      */
     accessBasedEnumeration?: pulumi.Input<boolean | undefined>;
     /**
-     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     *
+     * > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      */
     backendLimit?: pulumi.Input<number | undefined>;
     /**
@@ -553,11 +609,15 @@ export interface GatewayFileShareArgs {
      */
     directIo?: pulumi.Input<boolean | undefined>;
     /**
-     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     *
+     * > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
      */
     downloadLimit?: pulumi.Input<number | undefined>;
     /**
-     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     *
+     * > **NOTE:** Gateway version >= 1.0.39 above support.
      */
     fastReclaim?: pulumi.Input<boolean | undefined>;
     /**
@@ -573,7 +633,9 @@ export interface GatewayFileShareArgs {
      */
     gatewayId: pulumi.Input<string>;
     /**
-     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     *
+     * > **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
      */
     ignoreDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -581,7 +643,9 @@ export interface GatewayFileShareArgs {
      */
     inPlace?: pulumi.Input<boolean | undefined>;
     /**
-     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     *
+     * > **NOTE:** Gateway version >= 1.0.40 above support.
      */
     lagPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -589,7 +653,9 @@ export interface GatewayFileShareArgs {
      */
     localPath: pulumi.Input<string>;
     /**
-     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     *
+     * > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
      */
     nfsV4Optimization?: pulumi.Input<boolean | undefined>;
     /**
@@ -601,7 +667,9 @@ export interface GatewayFileShareArgs {
      */
     ossBucketSsl?: pulumi.Input<boolean | undefined>;
     /**
-     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     *
+     * > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      */
     ossEndpoint: pulumi.Input<string>;
     /**
@@ -613,7 +681,9 @@ export interface GatewayFileShareArgs {
      */
     pathPrefix?: pulumi.Input<string | undefined>;
     /**
-     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     *
+     * > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      */
     pollingInterval?: pulumi.Input<number | undefined>;
     /**
@@ -625,7 +695,9 @@ export interface GatewayFileShareArgs {
      */
     remoteSync?: pulumi.Input<boolean | undefined>;
     /**
-     * Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * Copy mode, whether to download the file data. Default value: `false`.
+     *
+     * > **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      */
     remoteSyncDownload?: pulumi.Input<boolean | undefined>;
     /**
@@ -645,7 +717,9 @@ export interface GatewayFileShareArgs {
      */
     rwUserList?: pulumi.Input<string | undefined>;
     /**
-     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      */
     squash?: pulumi.Input<string | undefined>;
     /**
@@ -653,11 +727,15 @@ export interface GatewayFileShareArgs {
      */
     supportArchive?: pulumi.Input<boolean | undefined>;
     /**
-     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     *
+     * > **NOTE:** Gateway version >= 1.3.0 above support.
      */
     transferAcceleration?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
      */
     windowsAcl?: pulumi.Input<boolean | undefined>;
 }

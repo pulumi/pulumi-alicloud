@@ -13,74 +13,74 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesAddonsAddon {
     /**
-     * @return The current custom configuration of the addon. **Note:** Available in v1.166.0+
+     * @return (String, Available since v1.166.0) The current custom configuration of the addon.
      * 
      */
     private String currentConfig;
     /**
-     * @return The current version of addon, if this field is an empty string, it means that the addon is not installed.
+     * @return (String) The current version of addon, if this field is an empty string, it means that the addon is not installed.
      * 
      */
     private String currentVersion;
     /**
-     * @return The name of addon.
+     * @return (String) The name of addon.
      * 
      */
     private String name;
     /**
-     * @return The next version of this addon can be upgraded to.
+     * @return (String) The next version of this addon can be upgraded to.
      * 
      */
     private String nextVersion;
     /**
-     * @return Whether the addon is a system addon.
+     * @return (Bool) Whether the addon is a system addon.
      * 
      */
     private Boolean required;
     /**
-     * @return (Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
+     * @return (Set, Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
      * 
      */
     private List<String> supportedActions;
 
     private GetKubernetesAddonsAddon() {}
     /**
-     * @return The current custom configuration of the addon. **Note:** Available in v1.166.0+
+     * @return (String, Available since v1.166.0) The current custom configuration of the addon.
      * 
      */
     public String currentConfig() {
         return this.currentConfig;
     }
     /**
-     * @return The current version of addon, if this field is an empty string, it means that the addon is not installed.
+     * @return (String) The current version of addon, if this field is an empty string, it means that the addon is not installed.
      * 
      */
     public String currentVersion() {
         return this.currentVersion;
     }
     /**
-     * @return The name of addon.
+     * @return (String) The name of addon.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The next version of this addon can be upgraded to.
+     * @return (String) The next version of this addon can be upgraded to.
      * 
      */
     public String nextVersion() {
         return this.nextVersion;
     }
     /**
-     * @return Whether the addon is a system addon.
+     * @return (Bool) Whether the addon is a system addon.
      * 
      */
     public Boolean required() {
         return this.required;
     }
     /**
-     * @return (Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
+     * @return (Set, Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
      * 
      */
     public List<String> supportedActions() {

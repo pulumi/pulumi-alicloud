@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafRulesWafRuleRateLimitResult
     {
         /// <summary>
-        /// The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+        /// (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
         /// </summary>
         public readonly int Interval;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafRulesWafRuleRateLimitStatusResult> Statuses;
         /// <summary>
-        /// The subfield of the target field.
+        /// (String) The subfield of the target field.
         /// </summary>
         public readonly string SubKey;
         /// <summary>
-        /// The statistical field for frequency control.
+        /// (String) The statistical field for frequency control.
         /// </summary>
         public readonly string Target;
         /// <summary>
-        /// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+        /// (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
         /// </summary>
         public readonly int Threshold;
         /// <summary>
-        /// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        /// (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         /// </summary>
         public readonly int Ttl;
 

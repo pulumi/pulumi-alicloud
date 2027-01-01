@@ -19,7 +19,7 @@ public final class GetAckServiceResult {
      */
     private String id;
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     private String status;
@@ -37,7 +37,7 @@ public final class GetAckServiceResult {
         return this.id;
     }
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     public String status() {

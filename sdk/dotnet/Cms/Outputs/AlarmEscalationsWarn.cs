@@ -14,7 +14,9 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlarmEscalationsWarn
     {
         /// <summary>
-        /// Warn level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `ComparisonOperator` can be set to `==`.
+        /// Warn level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        /// 
+        /// &gt; **NOTE:** From version 1.231.0, `ComparisonOperator` can be set to `==`.
         /// </summary>
         public readonly string? ComparisonOperator;
         /// <summary>

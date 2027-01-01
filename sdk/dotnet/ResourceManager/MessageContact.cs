@@ -61,14 +61,14 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class MessageContact : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the contact was created.
+        /// (String) The time when the contact was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// The email address of the contact.
-        /// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+        /// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         /// </summary>
         [Output("emailAddress")]
         public Output<string> EmailAddress { get; private set; } = null!;
@@ -94,25 +94,24 @@ namespace Pulumi.AliCloud.ResourceManager
         /// 
         /// &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
         /// 
-        /// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        /// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         /// </summary>
         [Output("phoneNumber")]
         public Output<string?> PhoneNumber { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the contact.
+        /// (String) The status of the contact.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
         /// The job title of the contact.Valid values:
-        /// - FinanceDirector
-        /// - TechnicalDirector
-        /// - MaintenanceDirector
-        /// - CEO
-        /// - ProjectDirector
-        /// - Other
+        /// - `TechnicalDirector`
+        /// - `MaintenanceDirector`
+        /// - `CEO`
+        /// - `ProjectDirector`
+        /// - `Other`
         /// </summary>
         [Output("title")]
         public Output<string> Title { get; private set; } = null!;
@@ -165,7 +164,7 @@ namespace Pulumi.AliCloud.ResourceManager
     {
         /// <summary>
         /// The email address of the contact.
-        /// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+        /// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         /// </summary>
         [Input("emailAddress", required: true)]
         public Input<string> EmailAddress { get; set; } = null!;
@@ -197,19 +196,18 @@ namespace Pulumi.AliCloud.ResourceManager
         /// 
         /// &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
         /// 
-        /// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        /// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         /// </summary>
         [Input("phoneNumber")]
         public Input<string>? PhoneNumber { get; set; }
 
         /// <summary>
         /// The job title of the contact.Valid values:
-        /// - FinanceDirector
-        /// - TechnicalDirector
-        /// - MaintenanceDirector
-        /// - CEO
-        /// - ProjectDirector
-        /// - Other
+        /// - `TechnicalDirector`
+        /// - `MaintenanceDirector`
+        /// - `CEO`
+        /// - `ProjectDirector`
+        /// - `Other`
         /// </summary>
         [Input("title", required: true)]
         public Input<string> Title { get; set; } = null!;
@@ -223,14 +221,14 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class MessageContactState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the contact was created.
+        /// (String) The time when the contact was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// The email address of the contact.
-        /// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+        /// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         /// </summary>
         [Input("emailAddress")]
         public Input<string>? EmailAddress { get; set; }
@@ -262,25 +260,24 @@ namespace Pulumi.AliCloud.ResourceManager
         /// 
         /// &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
         /// 
-        /// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        /// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         /// </summary>
         [Input("phoneNumber")]
         public Input<string>? PhoneNumber { get; set; }
 
         /// <summary>
-        /// The status of the contact.
+        /// (String) The status of the contact.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
         /// The job title of the contact.Valid values:
-        /// - FinanceDirector
-        /// - TechnicalDirector
-        /// - MaintenanceDirector
-        /// - CEO
-        /// - ProjectDirector
-        /// - Other
+        /// - `TechnicalDirector`
+        /// - `MaintenanceDirector`
+        /// - `CEO`
+        /// - `ProjectDirector`
+        /// - `Other`
         /// </summary>
         [Input("title")]
         public Input<string>? Title { get; set; }

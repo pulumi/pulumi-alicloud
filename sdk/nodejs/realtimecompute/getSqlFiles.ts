@@ -64,7 +64,7 @@ export interface GetSqlFilesArgs {
  */
 export interface GetSqlFilesResult {
     /**
-     * A list of Sql File Entries. Each element contains the following attributes:
+     * A list of Sql File Entries.
      */
     readonly files: outputs.realtimecompute.GetSqlFilesFile[];
     /**
@@ -72,16 +72,16 @@ export interface GetSqlFilesResult {
      */
     readonly id: string;
     /**
-     * A list of Sql File IDs.
+     * (List) A list of Sql File IDs.
      */
     readonly ids: string[];
     /**
-     * The name of the namespace.
+     * (String) The name of the namespace.
      */
     readonly namespace: string;
     readonly outputFile?: string;
     /**
-     * The ID of the workspace.
+     * (String) The ID of the workspace.
      */
     readonly workspace: string;
 }

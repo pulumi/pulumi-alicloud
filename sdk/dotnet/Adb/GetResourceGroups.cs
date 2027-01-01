@@ -187,15 +187,15 @@ namespace Pulumi.AliCloud.Adb
     public sealed class GetResourceGroupsResult
     {
         /// <summary>
-        /// DB cluster id.
+        /// (String) DB cluster id.
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The name of the resource pool.
+        /// (String) The name of the resource pool.
         /// </summary>
         public readonly string? GroupName;
         /// <summary>
-        /// A list of Resource Group Entries. Each element contains the following attributes:
+        /// A list of Resource Group Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceGroupsGroupResult> Groups;
         /// <summary>

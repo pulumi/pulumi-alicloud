@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
     public sealed class AlertRuleV2ConditionConfigThresholdListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         [Input("severity")]
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         [Input("threshold")]
         public Input<double>? Threshold { get; set; }

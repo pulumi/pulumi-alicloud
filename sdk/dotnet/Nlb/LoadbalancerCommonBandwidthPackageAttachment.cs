@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+        /// (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+        /// (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

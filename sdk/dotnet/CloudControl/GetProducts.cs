@@ -179,17 +179,17 @@ namespace Pulumi.AliCloud.CloudControl
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Product IDs.
+        /// (List) A list of Product IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Products.
+        /// (List) A list of name of Products.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Product Entries. Each element contains the following attributes:
+        /// A list of Product Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductsProductResult> Products;
 

@@ -20,13 +20,13 @@ public final class GetVpcEndpointServiceResourcesResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Endpoint Service Resource IDs.
+     * @return (List) A list of Vpc Endpoint Service Resource IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Service Resources.
      * 
      */
     private List<GetVpcEndpointServiceResourcesResource> resources;
@@ -41,7 +41,7 @@ public final class GetVpcEndpointServiceResourcesResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Endpoint Service Resource IDs.
+     * @return (List) A list of Vpc Endpoint Service Resource IDs.
      * 
      */
     public List<String> ids() {
@@ -51,7 +51,7 @@ public final class GetVpcEndpointServiceResourcesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Service Resources.
      * 
      */
     public List<GetVpcEndpointServiceResourcesResource> resources() {

@@ -50,9 +50,9 @@ class _RdsServiceLinkedRoleState:
         """
         Input properties used for looking up and filtering RdsServiceLinkedRole resources.
 
-        :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the role.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the role.
-        :param pulumi.Input[_builtins.str] role_name: The name of the role.
+        :param pulumi.Input[_builtins.str] arn: (String) The Alibaba Cloud Resource Name (ARN) of the role.
+        :param pulumi.Input[_builtins.str] role_id: (String) The ID of the role.
+        :param pulumi.Input[_builtins.str] role_name: (String) The name of the role.
         :param pulumi.Input[_builtins.str] service_name: The product name for SLR. RDS can automatically create the following service-linked roles: `AliyunServiceRoleForRdsPgsqlOnEcs`, `AliyunServiceRoleForRDSProxyOnEcs`.
         """
         if arn is not None:
@@ -68,7 +68,7 @@ class _RdsServiceLinkedRoleState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role.
         """
         return pulumi.get(self, "arn")
 
@@ -80,7 +80,7 @@ class _RdsServiceLinkedRoleState:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the role.
+        (String) The ID of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -92,7 +92,7 @@ class _RdsServiceLinkedRoleState:
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the role.
+        (String) The name of the role.
         """
         return pulumi.get(self, "role_name")
 
@@ -241,9 +241,9 @@ class RdsServiceLinkedRole(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the role.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the role.
-        :param pulumi.Input[_builtins.str] role_name: The name of the role.
+        :param pulumi.Input[_builtins.str] arn: (String) The Alibaba Cloud Resource Name (ARN) of the role.
+        :param pulumi.Input[_builtins.str] role_id: (String) The ID of the role.
+        :param pulumi.Input[_builtins.str] role_name: (String) The name of the role.
         :param pulumi.Input[_builtins.str] service_name: The product name for SLR. RDS can automatically create the following service-linked roles: `AliyunServiceRoleForRdsPgsqlOnEcs`, `AliyunServiceRoleForRDSProxyOnEcs`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -274,7 +274,7 @@ class RdsServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role.
         """
         return pulumi.get(self, "arn")
 
@@ -282,7 +282,7 @@ class RdsServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the role.
+        (String) The ID of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -290,7 +290,7 @@ class RdsServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the role.
+        (String) The name of the role.
         """
         return pulumi.get(self, "role_name")
 

@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetMainVersionsMainVersion {
     /**
-     * @return A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+     * @return (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
      * 
      */
     private List<String> clusterTypes;
@@ -22,14 +22,14 @@ public final class GetMainVersionsMainVersion {
      */
     private String emrVersion;
     /**
-     * @return The image id of the emr cluster instance.
+     * @return (String) The image id of the emr cluster instance.
      * 
      */
     private String imageId;
 
     private GetMainVersionsMainVersion() {}
     /**
-     * @return A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+     * @return (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
      * 
      */
     public List<String> clusterTypes() {
@@ -43,7 +43,7 @@ public final class GetMainVersionsMainVersion {
         return this.emrVersion;
     }
     /**
-     * @return The image id of the emr cluster instance.
+     * @return (String) The image id of the emr cluster instance.
      * 
      */
     public String imageId() {

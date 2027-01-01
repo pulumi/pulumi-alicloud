@@ -136,6 +136,8 @@ type WorkspaceModelVersion struct {
 	// - Approved: Allow to go online.
 	// - Rejected: Online is not allowed.
 	ApprovalStatus pulumi.StringOutput `pulumi:"approvalStatus"`
+	// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+	DistillationSpec pulumi.StringOutput `pulumi:"distillationSpec"`
 	// Other information.
 	ExtraInfo pulumi.StringMapOutput `pulumi:"extraInfo"`
 	// The format of the model. Valid values:
@@ -167,7 +169,7 @@ type WorkspaceModelVersion struct {
 	Metrics pulumi.StringMapOutput `pulumi:"metrics"`
 	// The model ID.
 	ModelId pulumi.StringOutput `pulumi:"modelId"`
-	// The extended field. This is a JSON string.
+	// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
 	Options pulumi.StringPtrOutput `pulumi:"options"`
 	// The source ID.
 	SourceId pulumi.StringPtrOutput `pulumi:"sourceId"`
@@ -227,6 +229,8 @@ type workspaceModelVersionState struct {
 	// - Approved: Allow to go online.
 	// - Rejected: Online is not allowed.
 	ApprovalStatus *string `pulumi:"approvalStatus"`
+	// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+	DistillationSpec *string `pulumi:"distillationSpec"`
 	// Other information.
 	ExtraInfo map[string]string `pulumi:"extraInfo"`
 	// The format of the model. Valid values:
@@ -258,7 +262,7 @@ type workspaceModelVersionState struct {
 	Metrics map[string]string `pulumi:"metrics"`
 	// The model ID.
 	ModelId *string `pulumi:"modelId"`
-	// The extended field. This is a JSON string.
+	// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
 	Options *string `pulumi:"options"`
 	// The source ID.
 	SourceId *string `pulumi:"sourceId"`
@@ -283,6 +287,8 @@ type WorkspaceModelVersionState struct {
 	// - Approved: Allow to go online.
 	// - Rejected: Online is not allowed.
 	ApprovalStatus pulumi.StringPtrInput
+	// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+	DistillationSpec pulumi.StringPtrInput
 	// Other information.
 	ExtraInfo pulumi.StringMapInput
 	// The format of the model. Valid values:
@@ -314,7 +320,7 @@ type WorkspaceModelVersionState struct {
 	Metrics pulumi.StringMapInput
 	// The model ID.
 	ModelId pulumi.StringPtrInput
-	// The extended field. This is a JSON string.
+	// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
 	Options pulumi.StringPtrInput
 	// The source ID.
 	SourceId pulumi.StringPtrInput
@@ -349,6 +355,8 @@ type workspaceModelVersionArgs struct {
 	// - Approved: Allow to go online.
 	// - Rejected: Online is not allowed.
 	ApprovalStatus *string `pulumi:"approvalStatus"`
+	// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+	DistillationSpec *string `pulumi:"distillationSpec"`
 	// Other information.
 	ExtraInfo map[string]string `pulumi:"extraInfo"`
 	// The format of the model. Valid values:
@@ -380,7 +388,7 @@ type workspaceModelVersionArgs struct {
 	Metrics map[string]string `pulumi:"metrics"`
 	// The model ID.
 	ModelId string `pulumi:"modelId"`
-	// The extended field. This is a JSON string.
+	// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
 	Options *string `pulumi:"options"`
 	// The source ID.
 	SourceId *string `pulumi:"sourceId"`
@@ -406,6 +414,8 @@ type WorkspaceModelVersionArgs struct {
 	// - Approved: Allow to go online.
 	// - Rejected: Online is not allowed.
 	ApprovalStatus pulumi.StringPtrInput
+	// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+	DistillationSpec pulumi.StringPtrInput
 	// Other information.
 	ExtraInfo pulumi.StringMapInput
 	// The format of the model. Valid values:
@@ -437,7 +447,7 @@ type WorkspaceModelVersionArgs struct {
 	Metrics pulumi.StringMapInput
 	// The model ID.
 	ModelId pulumi.StringInput
-	// The extended field. This is a JSON string.
+	// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
 	Options pulumi.StringPtrInput
 	// The source ID.
 	SourceId pulumi.StringPtrInput
@@ -551,6 +561,11 @@ func (o WorkspaceModelVersionOutput) ApprovalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceModelVersion) pulumi.StringOutput { return v.ApprovalStatus }).(pulumi.StringOutput)
 }
 
+// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+func (o WorkspaceModelVersionOutput) DistillationSpec() pulumi.StringOutput {
+	return o.ApplyT(func(v *WorkspaceModelVersion) pulumi.StringOutput { return v.DistillationSpec }).(pulumi.StringOutput)
+}
+
 // Other information.
 func (o WorkspaceModelVersionOutput) ExtraInfo() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *WorkspaceModelVersion) pulumi.StringMapOutput { return v.ExtraInfo }).(pulumi.StringMapOutput)
@@ -603,7 +618,7 @@ func (o WorkspaceModelVersionOutput) ModelId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceModelVersion) pulumi.StringOutput { return v.ModelId }).(pulumi.StringOutput)
 }
 
-// The extended field. This is a JSON string.
+// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
 func (o WorkspaceModelVersionOutput) Options() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceModelVersion) pulumi.StringPtrOutput { return v.Options }).(pulumi.StringPtrOutput)
 }

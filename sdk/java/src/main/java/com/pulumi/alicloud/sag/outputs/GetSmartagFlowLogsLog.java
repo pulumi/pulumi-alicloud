@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetSmartagFlowLogsLog {
     /**
-     * @return The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+     * @return (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
      * 
      */
     private Integer activeAging;
@@ -22,79 +22,79 @@ public final class GetSmartagFlowLogsLog {
      */
     private String description;
     /**
-     * @return The ID of the flow log.
+     * @return (String) The ID of the flow log.
      * 
      */
     private String flowLogId;
     /**
-     * @return The name of the flow log.
+     * @return (String) The name of the flow log.
      * 
      */
     private String flowLogName;
     /**
-     * @return The ID of the Flow Log.
+     * @return (String) The ID of the Flow Log.
      * 
      */
     private String id;
     /**
-     * @return The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+     * @return (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
      * 
      */
     private Integer inactiveAging;
     /**
-     * @return The name of the Log Service Logstore.
+     * @return (String) The name of the Log Service Logstore.
      * 
      */
     private String logstoreName;
     /**
-     * @return The IP address of the NetFlow collector where the flow log is stored.
+     * @return (String) The IP address of the NetFlow collector where the flow log is stored.
      * 
      */
     private String netflowServerIp;
     /**
-     * @return The port of the NetFlow collector. Default value: 9995.
+     * @return (Int) The port of the NetFlow collector. Default value: `9995`.
      * 
      */
     private Integer netflowServerPort;
     /**
-     * @return The NetFlow version. Default value: V9.
+     * @return (String) The NetFlow version. Default value: `V9`.
      * 
      */
     private String netflowVersion;
     /**
-     * @return The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+     * @return (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
      * 
      */
     private String outputType;
     /**
-     * @return The name of the Log Service project.
+     * @return (String) The name of the Log Service project.
      * 
      */
     private String projectName;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The ID of the region where Log Service is deployed.
+     * @return (String) The ID of the region where Log Service is deployed.
      * 
      */
     private String slsRegionId;
     /**
-     * @return The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * @return The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      * 
      */
     private String status;
     /**
-     * @return The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+     * @return (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
      * 
      */
     private Integer totalSagNum;
 
     private GetSmartagFlowLogsLog() {}
     /**
-     * @return The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+     * @return (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
      * 
      */
     public Integer activeAging() {
@@ -108,98 +108,98 @@ public final class GetSmartagFlowLogsLog {
         return this.description;
     }
     /**
-     * @return The ID of the flow log.
+     * @return (String) The ID of the flow log.
      * 
      */
     public String flowLogId() {
         return this.flowLogId;
     }
     /**
-     * @return The name of the flow log.
+     * @return (String) The name of the flow log.
      * 
      */
     public String flowLogName() {
         return this.flowLogName;
     }
     /**
-     * @return The ID of the Flow Log.
+     * @return (String) The ID of the Flow Log.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+     * @return (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
      * 
      */
     public Integer inactiveAging() {
         return this.inactiveAging;
     }
     /**
-     * @return The name of the Log Service Logstore.
+     * @return (String) The name of the Log Service Logstore.
      * 
      */
     public String logstoreName() {
         return this.logstoreName;
     }
     /**
-     * @return The IP address of the NetFlow collector where the flow log is stored.
+     * @return (String) The IP address of the NetFlow collector where the flow log is stored.
      * 
      */
     public String netflowServerIp() {
         return this.netflowServerIp;
     }
     /**
-     * @return The port of the NetFlow collector. Default value: 9995.
+     * @return (Int) The port of the NetFlow collector. Default value: `9995`.
      * 
      */
     public Integer netflowServerPort() {
         return this.netflowServerPort;
     }
     /**
-     * @return The NetFlow version. Default value: V9.
+     * @return (String) The NetFlow version. Default value: `V9`.
      * 
      */
     public String netflowVersion() {
         return this.netflowVersion;
     }
     /**
-     * @return The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+     * @return (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
      * 
      */
     public String outputType() {
         return this.outputType;
     }
     /**
-     * @return The name of the Log Service project.
+     * @return (String) The name of the Log Service project.
      * 
      */
     public String projectName() {
         return this.projectName;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The ID of the region where Log Service is deployed.
+     * @return (String) The ID of the region where Log Service is deployed.
      * 
      */
     public String slsRegionId() {
         return this.slsRegionId;
     }
     /**
-     * @return The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * @return The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+     * @return (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
      * 
      */
     public Integer totalSagNum() {

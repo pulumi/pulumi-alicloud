@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.199.0+.
+        /// &gt; **NOTE:** Available since v1.199.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.199.0+.
+        /// &gt; **NOTE:** Available since v1.199.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.199.0+.
+        /// &gt; **NOTE:** Available since v1.199.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -226,20 +226,20 @@ namespace Pulumi.AliCloud.CR
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the module that you want to access.
+        /// (String) The name of the module that you want to access.
         /// </summary>
         public readonly string ModuleName;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Vpc Endpoint Linked Vpc.
+        /// (String) The status of the Vpc Endpoint Linked Vpc.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+        /// A list of CR Vpc Endpoint Linked Vpcs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult> VpcEndpointLinkedVpcs;
 

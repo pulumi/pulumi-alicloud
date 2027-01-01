@@ -92,14 +92,14 @@ public final class RemoteAdbDataSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      * 
      */
     @Import(name="remoteAdbDataSourceId")
     private @Nullable Output<Integer> remoteAdbDataSourceId;
 
     /**
-     * @return The first ID of the resource
+     * @return (Int) The first ID of the resource
      * 
      */
     public Optional<Output<Integer>> remoteAdbDataSourceId() {
@@ -137,14 +137,14 @@ public final class RemoteAdbDataSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -321,7 +321,7 @@ public final class RemoteAdbDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param remoteAdbDataSourceId The first ID of the resource
+         * @param remoteAdbDataSourceId (Int) The first ID of the resource
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class RemoteAdbDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param remoteAdbDataSourceId The first ID of the resource
+         * @param remoteAdbDataSourceId (Int) The first ID of the resource
          * 
          * @return builder
          * 
@@ -384,7 +384,7 @@ public final class RemoteAdbDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class RemoteAdbDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

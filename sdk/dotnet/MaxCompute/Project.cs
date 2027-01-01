@@ -62,13 +62,13 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Represents the creation time of the project
+        /// (String) Represents the creation time of the project
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Used to implement computing resource allocation. Valid values: subQuota Nickname
+        /// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
         /// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         /// </summary>
         [Output("defaultQuota")]
@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<Outputs.ProjectIpWhiteList?> IpWhiteList { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to logically delete. Default value: true. Value: (ture/false),
+        /// Whether to logically delete. Default value: `True`. Value: (ture/false),
         /// 
         /// &gt; **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
         /// </summary>
@@ -89,11 +89,14 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<string?> IsLogical { get; private set; } = null!;
 
         /// <summary>
-        /// Project owner
+        /// (String) Project owner
         /// </summary>
         [Output("owner")]
         public Output<string> Owner { get; private set; } = null!;
 
+        /// <summary>
+        /// The product type of the MaxCompute project.
+        /// </summary>
         [Output("productType")]
         public Output<string?> ProductType { get; private set; } = null!;
 
@@ -110,7 +113,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<Outputs.ProjectProperties> Properties { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -122,7 +125,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<Outputs.ProjectSecurityProperties> SecurityProperties { get; private set; } = null!;
 
         /// <summary>
-        /// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        /// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -140,7 +143,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<bool> ThreeTierModel { get; private set; } = null!;
 
         /// <summary>
-        /// Project type
+        /// (String) Project type
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -198,7 +201,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// Used to implement computing resource allocation. Valid values: subQuota Nickname
+        /// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
         /// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         /// </summary>
         [Input("defaultQuota")]
@@ -211,13 +214,16 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<Inputs.ProjectIpWhiteListArgs>? IpWhiteList { get; set; }
 
         /// <summary>
-        /// Whether to logically delete. Default value: true. Value: (ture/false),
+        /// Whether to logically delete. Default value: `True`. Value: (ture/false),
         /// 
         /// &gt; **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
         /// </summary>
         [Input("isLogical")]
         public Input<string>? IsLogical { get; set; }
 
+        /// <summary>
+        /// The product type of the MaxCompute project.
+        /// </summary>
         [Input("productType")]
         public Input<string>? ProductType { get; set; }
 
@@ -240,7 +246,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<Inputs.ProjectSecurityPropertiesArgs>? SecurityProperties { get; set; }
 
         /// <summary>
-        /// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        /// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -278,13 +284,13 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// Represents the creation time of the project
+        /// (String) Represents the creation time of the project
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Used to implement computing resource allocation. Valid values: subQuota Nickname
+        /// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
         /// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         /// </summary>
         [Input("defaultQuota")]
@@ -297,7 +303,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<Inputs.ProjectIpWhiteListGetArgs>? IpWhiteList { get; set; }
 
         /// <summary>
-        /// Whether to logically delete. Default value: true. Value: (ture/false),
+        /// Whether to logically delete. Default value: `True`. Value: (ture/false),
         /// 
         /// &gt; **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
         /// </summary>
@@ -305,11 +311,14 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? IsLogical { get; set; }
 
         /// <summary>
-        /// Project owner
+        /// (String) Project owner
         /// </summary>
         [Input("owner")]
         public Input<string>? Owner { get; set; }
 
+        /// <summary>
+        /// The product type of the MaxCompute project.
+        /// </summary>
         [Input("productType")]
         public Input<string>? ProductType { get; set; }
 
@@ -326,7 +335,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<Inputs.ProjectPropertiesGetArgs>? Properties { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -338,7 +347,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<Inputs.ProjectSecurityPropertiesGetArgs>? SecurityProperties { get; set; }
 
         /// <summary>
-        /// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        /// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -362,7 +371,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<bool>? ThreeTierModel { get; set; }
 
         /// <summary>
-        /// Project type
+        /// (String) Project type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

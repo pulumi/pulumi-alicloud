@@ -18,14 +18,14 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
     public static final NodePoolScalingConfigArgs Empty = new NodePoolScalingConfigArgs();
 
     /**
-     * Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+     * Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
      * 
      */
     @Import(name="eipBandwidth")
     private @Nullable Output<Integer> eipBandwidth;
 
     /**
-     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
      * 
      */
     public Optional<Output<Integer>> eipBandwidth() {
@@ -33,14 +33,14 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+     * EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     @Import(name="eipInternetChargeType")
     private @Nullable Output<String> eipInternetChargeType;
 
     /**
-     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     public Optional<Output<String>> eipInternetChargeType() {
@@ -63,14 +63,14 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Whether to bind EIP for an instance. Default: `false`.
+     * Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
      * 
      */
     @Import(name="isBondEip")
     private @Nullable Output<Boolean> isBondEip;
 
     /**
-     * @return Whether to bind EIP for an instance. Default: `false`.
+     * @return Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
      * 
      */
     public Optional<Output<Boolean>> isBondEip() {
@@ -153,7 +153,7 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param eipBandwidth Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+         * @param eipBandwidth Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param eipBandwidth Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+         * @param eipBandwidth Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param eipInternetChargeType EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+         * @param eipInternetChargeType EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param eipInternetChargeType EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+         * @param eipInternetChargeType EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param isBondEip Whether to bind EIP for an instance. Default: `false`.
+         * @param isBondEip Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class NodePoolScalingConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param isBondEip Whether to bind EIP for an instance. Default: `false`.
+         * @param isBondEip Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
          * 
          * @return builder
          * 

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetCheckItemConfigsConfigCustomConfigResult
     {
         /// <summary>
-        /// The default value of the custom configuration item. The value is a string.
+        /// (String) The default value of the custom configuration item. The value is a string.
         /// </summary>
         public readonly string DefaultValue;
         /// <summary>
-        /// The name of the custom configuration item, which is unique in a check item.
+        /// (String) The name of the custom configuration item, which is unique in a check item.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The display name of the custom configuration item for internationalization.
+        /// (String) The display name of the custom configuration item for internationalization.
         /// </summary>
         public readonly string ShowName;
         /// <summary>
-        /// The type of the custom configuration item. The value is a JSON string.
+        /// (String) The type of the custom configuration item. The value is a JSON string.
         /// </summary>
         public readonly string TypeDefine;
         /// <summary>
-        /// The content of the description for the check item when the Type parameter is text.
+        /// (String) The content of the description for the check item when the Type parameter is text.
         /// </summary>
         public readonly string Value;
 

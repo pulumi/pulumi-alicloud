@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.191.0+.
+// > **NOTE:** Available since v1.191.0+.
 //
 // ## Example Usage
 //
@@ -86,14 +86,14 @@ type GetExtensionProvidersResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Extension Provider names.
+	// (List) A list of Extension Provider names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Service Mesh Extension Providers. Each element contains the following attributes:
+	// A list of Service Mesh Extension Providers.
 	Providers []GetExtensionProvidersProvider `pulumi:"providers"`
-	// The ID of the Service Mesh.
+	// (String) The ID of the Service Mesh.
 	ServiceMeshId string `pulumi:"serviceMeshId"`
-	// The type of the Service Mesh Extension Provider.
+	// (String) The type of the Service Mesh Extension Provider.
 	Type string `pulumi:"type"`
 }
 
@@ -148,7 +148,7 @@ func (o GetExtensionProvidersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExtensionProvidersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Extension Provider names.
+// (List) A list of Extension Provider names.
 func (o GetExtensionProvidersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExtensionProvidersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -157,17 +157,17 @@ func (o GetExtensionProvidersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetExtensionProvidersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Service Mesh Extension Providers. Each element contains the following attributes:
+// A list of Service Mesh Extension Providers.
 func (o GetExtensionProvidersResultOutput) Providers() GetExtensionProvidersProviderArrayOutput {
 	return o.ApplyT(func(v GetExtensionProvidersResult) []GetExtensionProvidersProvider { return v.Providers }).(GetExtensionProvidersProviderArrayOutput)
 }
 
-// The ID of the Service Mesh.
+// (String) The ID of the Service Mesh.
 func (o GetExtensionProvidersResultOutput) ServiceMeshId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExtensionProvidersResult) string { return v.ServiceMeshId }).(pulumi.StringOutput)
 }
 
-// The type of the Service Mesh Extension Provider.
+// (String) The type of the Service Mesh Extension Provider.
 func (o GetExtensionProvidersResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExtensionProvidersResult) string { return v.Type }).(pulumi.StringOutput)
 }

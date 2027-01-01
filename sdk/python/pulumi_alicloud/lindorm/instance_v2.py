@@ -48,6 +48,7 @@ class InstanceV2Args:
         :param pulumi.Input[_builtins.str] arch_version: Deployment Scenario
                
                Enumeration value:
+               
                - **1.0**: Single Zone
                - **2.0**: Multi-AZ Basic Edition
                - **3.0**: Multi-AZ High Availability Edition
@@ -58,6 +59,7 @@ class InstanceV2Args:
         :param pulumi.Input[_builtins.str] payment_type: Resource attribute fields representing payment types
                
                Enumeration value:
+               
                - `PREPAY`: Prepaid mode
                - `POSTPAY`: Postpay mode
         :param pulumi.Input[_builtins.str] vpc_id: VpcId
@@ -79,6 +81,7 @@ class InstanceV2Args:
         :param pulumi.Input[_builtins.str] cloud_storage_type: Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
                
                Enumeration value:
+               
                - `StandardStorage`: Standard cloud storage
                - **Performance storage**: Performance-based cloud storage
                - **Capacity Storage**: Capacity-based cloud storage
@@ -86,7 +89,9 @@ class InstanceV2Args:
         :param pulumi.Input[_builtins.int] duration: The specified duration when the resource is purchased. Only the subscription instances are valid.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit: Month, Year
+        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone VswitchId
@@ -138,6 +143,7 @@ class InstanceV2Args:
         Deployment Scenario
 
         Enumeration value:
+
         - **1.0**: Single Zone
         - **2.0**: Multi-AZ Basic Edition
         - **3.0**: Multi-AZ High Availability Edition
@@ -181,6 +187,7 @@ class InstanceV2Args:
         Resource attribute fields representing payment types
 
         Enumeration value:
+
         - `PREPAY`: Prepaid mode
         - `POSTPAY`: Postpay mode
         """
@@ -301,6 +308,7 @@ class InstanceV2Args:
         Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 
         Enumeration value:
+
         - `StandardStorage`: Standard cloud storage
         - **Performance storage**: Performance-based cloud storage
         - **Capacity Storage**: Capacity-based cloud storage
@@ -341,7 +349,9 @@ class InstanceV2Args:
     @pulumi.getter(name="pricingCycle")
     def pricing_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Purchase duration unit: Month, Year
+        Purchase duration unit. Supported values:
+        - `Month`: Month.
+        - `Year`: Year.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
@@ -445,6 +455,7 @@ class _InstanceV2State:
         :param pulumi.Input[_builtins.str] arch_version: Deployment Scenario
                
                Enumeration value:
+               
                - **1.0**: Single Zone
                - **2.0**: Multi-AZ Basic Edition
                - **3.0**: Multi-AZ High Availability Edition
@@ -464,6 +475,7 @@ class _InstanceV2State:
         :param pulumi.Input[_builtins.str] cloud_storage_type: Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
                
                Enumeration value:
+               
                - `StandardStorage`: Standard cloud storage
                - **Performance storage**: Performance-based cloud storage
                - **Capacity Storage**: Capacity-based cloud storage
@@ -476,14 +488,17 @@ class _InstanceV2State:
         :param pulumi.Input[_builtins.str] payment_type: Resource attribute fields representing payment types
                
                Enumeration value:
+               
                - `PREPAY`: Prepaid mode
                - `POSTPAY`: Postpay mode
-        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit: Month, Year
+        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone VswitchId
         :param pulumi.Input[_builtins.str] primary_zone_id: Primary zone ZoneID
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] standby_vswitch_id: Standby zone VswitchId
         :param pulumi.Input[_builtins.str] standby_zone_id: Standby zone ZoneID
         :param pulumi.Input[_builtins.str] vpc_id: VpcId
@@ -567,6 +582,7 @@ class _InstanceV2State:
         Deployment Scenario
 
         Enumeration value:
+
         - **1.0**: Single Zone
         - **2.0**: Multi-AZ Basic Edition
         - **3.0**: Multi-AZ High Availability Edition
@@ -630,6 +646,7 @@ class _InstanceV2State:
         Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 
         Enumeration value:
+
         - `StandardStorage`: Standard cloud storage
         - **Performance storage**: Performance-based cloud storage
         - **Capacity Storage**: Capacity-based cloud storage
@@ -697,6 +714,7 @@ class _InstanceV2State:
         Resource attribute fields representing payment types
 
         Enumeration value:
+
         - `PREPAY`: Prepaid mode
         - `POSTPAY`: Postpay mode
         """
@@ -710,7 +728,9 @@ class _InstanceV2State:
     @pulumi.getter(name="pricingCycle")
     def pricing_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Purchase duration unit: Month, Year
+        Purchase duration unit. Supported values:
+        - `Month`: Month.
+        - `Year`: Year.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
@@ -748,7 +768,7 @@ class _InstanceV2State:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -935,6 +955,7 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] arch_version: Deployment Scenario
                
                Enumeration value:
+               
                - **1.0**: Single Zone
                - **2.0**: Multi-AZ Basic Edition
                - **3.0**: Multi-AZ High Availability Edition
@@ -954,6 +975,7 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cloud_storage_type: Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
                
                Enumeration value:
+               
                - `StandardStorage`: Standard cloud storage
                - **Performance storage**: Performance-based cloud storage
                - **Capacity Storage**: Capacity-based cloud storage
@@ -966,9 +988,12 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] payment_type: Resource attribute fields representing payment types
                
                Enumeration value:
+               
                - `PREPAY`: Prepaid mode
                - `POSTPAY`: Postpay mode
-        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit: Month, Year
+        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone VswitchId
@@ -1182,6 +1207,7 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] arch_version: Deployment Scenario
                
                Enumeration value:
+               
                - **1.0**: Single Zone
                - **2.0**: Multi-AZ Basic Edition
                - **3.0**: Multi-AZ High Availability Edition
@@ -1201,6 +1227,7 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cloud_storage_type: Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
                
                Enumeration value:
+               
                - `StandardStorage`: Standard cloud storage
                - **Performance storage**: Performance-based cloud storage
                - **Capacity Storage**: Capacity-based cloud storage
@@ -1213,14 +1240,17 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] payment_type: Resource attribute fields representing payment types
                
                Enumeration value:
+               
                - `PREPAY`: Prepaid mode
                - `POSTPAY`: Postpay mode
-        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit: Month, Year
+        :param pulumi.Input[_builtins.str] pricing_cycle: Purchase duration unit. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone VswitchId
         :param pulumi.Input[_builtins.str] primary_zone_id: Primary zone ZoneID
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] standby_vswitch_id: Standby zone VswitchId
         :param pulumi.Input[_builtins.str] standby_zone_id: Standby zone ZoneID
         :param pulumi.Input[_builtins.str] vpc_id: VpcId
@@ -1329,6 +1359,7 @@ class InstanceV2(pulumi.CustomResource):
         Deployment Scenario
 
         Enumeration value:
+
         - **1.0**: Single Zone
         - **2.0**: Multi-AZ Basic Edition
         - **3.0**: Multi-AZ High Availability Edition
@@ -1376,6 +1407,7 @@ class InstanceV2(pulumi.CustomResource):
         Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 
         Enumeration value:
+
         - `StandardStorage`: Standard cloud storage
         - **Performance storage**: Performance-based cloud storage
         - **Capacity Storage**: Capacity-based cloud storage
@@ -1423,6 +1455,7 @@ class InstanceV2(pulumi.CustomResource):
         Resource attribute fields representing payment types
 
         Enumeration value:
+
         - `PREPAY`: Prepaid mode
         - `POSTPAY`: Postpay mode
         """
@@ -1432,7 +1465,9 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="pricingCycle")
     def pricing_cycle(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Purchase duration unit: Month, Year
+        Purchase duration unit. Supported values:
+        - `Month`: Month.
+        - `Year`: Year.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
@@ -1458,7 +1493,7 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 

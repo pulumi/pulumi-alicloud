@@ -127,7 +127,7 @@ type GetFlowlogsArgs struct {
 	FlowLogVersion *string `pulumi:"flowLogVersion"`
 	// A list of Flow Log IDs.
 	Ids []string `pulumi:"ids"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval *int `pulumi:"interval"`
 	// The LogStore that stores the flowlog.
 	LogStoreName *string `pulumi:"logStoreName"`
@@ -143,7 +143,7 @@ type GetFlowlogsArgs struct {
 	ProjectName *string `pulumi:"projectName"`
 	// Region id
 	RegionId *string `pulumi:"regionId"`
-	// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+	// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 	Status *string `pulumi:"status"`
 	// Transit Router ID
 	TransitRouterId *string `pulumi:"transitRouterId"`
@@ -151,39 +151,39 @@ type GetFlowlogsArgs struct {
 
 // A collection of values returned by getFlowlogs.
 type GetFlowlogsResult struct {
-	// The ID of Cen instance.
+	// (String) The ID of Cen instance.
 	CenId *string `pulumi:"cenId"`
-	// The description of the flowlog.
+	// (String) The description of the flowlog.
 	Description *string `pulumi:"description"`
-	// The ID of FlowLog.
+	// (String) The ID of FlowLog.
 	FlowLogId *string `pulumi:"flowLogId"`
-	// The name of the flowlog.
+	// (String) The name of the flowlog.
 	FlowLogName *string `pulumi:"flowLogName"`
-	// (Available since v1.236.0) Flowlog Version.
+	// (String, Available since v1.236.0) Flowlog Version.
 	FlowLogVersion *string `pulumi:"flowLogVersion"`
-	// A list of Flow Log Entries. Each element contains the following attributes:
+	// A list of Flow Log Entries.
 	Flowlogs []GetFlowlogsFlowlog `pulumi:"flowlogs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Flow Log IDs.
+	// (List) A list of Flow Log IDs.
 	Ids []string `pulumi:"ids"`
-	// (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+	// (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval *int `pulumi:"interval"`
-	// The LogStore that stores the flowlog.
+	// (String) The LogStore that stores the flowlog.
 	LogStoreName *string `pulumi:"logStoreName"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of name of Flow Logs.
+	// (List) A list of name of Flow Logs.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The Project that stores the flowlog.
+	// (String) The Project that stores the flowlog.
 	ProjectName *string `pulumi:"projectName"`
-	// (Available since v1.236.0) Region Id.
+	// (String, Available since v1.236.0) Region Id.
 	RegionId *string `pulumi:"regionId"`
-	// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+	// (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 	Status *string `pulumi:"status"`
-	// (Available since v1.236.0) Transit Router ID.
+	// (String, Available since v1.236.0) Transit Router ID.
 	TransitRouterId *string `pulumi:"transitRouterId"`
 }
 
@@ -206,7 +206,7 @@ type GetFlowlogsOutputArgs struct {
 	FlowLogVersion pulumi.StringPtrInput `pulumi:"flowLogVersion"`
 	// A list of Flow Log IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval pulumi.IntPtrInput `pulumi:"interval"`
 	// The LogStore that stores the flowlog.
 	LogStoreName pulumi.StringPtrInput `pulumi:"logStoreName"`
@@ -222,7 +222,7 @@ type GetFlowlogsOutputArgs struct {
 	ProjectName pulumi.StringPtrInput `pulumi:"projectName"`
 	// Region id
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
-	// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+	// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// Transit Router ID
 	TransitRouterId pulumi.StringPtrInput `pulumi:"transitRouterId"`
@@ -247,32 +247,32 @@ func (o GetFlowlogsResultOutput) ToGetFlowlogsResultOutputWithContext(ctx contex
 	return o
 }
 
-// The ID of Cen instance.
+// (String) The ID of Cen instance.
 func (o GetFlowlogsResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// The description of the flowlog.
+// (String) The description of the flowlog.
 func (o GetFlowlogsResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of FlowLog.
+// (String) The ID of FlowLog.
 func (o GetFlowlogsResultOutput) FlowLogId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.FlowLogId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the flowlog.
+// (String) The name of the flowlog.
 func (o GetFlowlogsResultOutput) FlowLogName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.FlowLogName }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.236.0) Flowlog Version.
+// (String, Available since v1.236.0) Flowlog Version.
 func (o GetFlowlogsResultOutput) FlowLogVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.FlowLogVersion }).(pulumi.StringPtrOutput)
 }
 
-// A list of Flow Log Entries. Each element contains the following attributes:
+// A list of Flow Log Entries.
 func (o GetFlowlogsResultOutput) Flowlogs() GetFlowlogsFlowlogArrayOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) []GetFlowlogsFlowlog { return v.Flowlogs }).(GetFlowlogsFlowlogArrayOutput)
 }
@@ -282,17 +282,17 @@ func (o GetFlowlogsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Flow Log IDs.
+// (List) A list of Flow Log IDs.
 func (o GetFlowlogsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+// (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 func (o GetFlowlogsResultOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *int { return v.Interval }).(pulumi.IntPtrOutput)
 }
 
-// The LogStore that stores the flowlog.
+// (String) The LogStore that stores the flowlog.
 func (o GetFlowlogsResultOutput) LogStoreName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.LogStoreName }).(pulumi.StringPtrOutput)
 }
@@ -301,7 +301,7 @@ func (o GetFlowlogsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Flow Logs.
+// (List) A list of name of Flow Logs.
 func (o GetFlowlogsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -318,22 +318,22 @@ func (o GetFlowlogsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The Project that stores the flowlog.
+// (String) The Project that stores the flowlog.
 func (o GetFlowlogsResultOutput) ProjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.ProjectName }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.236.0) Region Id.
+// (String, Available since v1.236.0) Region Id.
 func (o GetFlowlogsResultOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+// (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 func (o GetFlowlogsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.236.0) Transit Router ID.
+// (String, Available since v1.236.0) Transit Router ID.
 func (o GetFlowlogsResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFlowlogsResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }

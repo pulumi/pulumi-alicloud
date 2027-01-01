@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in 1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in 1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in 1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0
         /// 
         /// ## Example Usage
         /// 
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class GetCustomDomainsResult
     {
         /// <summary>
-        /// A list of custom domains, including the following attributes:
+        /// A list of custom domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCustomDomainsDomainResult> Domains;
         /// <summary>
@@ -180,12 +180,12 @@ namespace Pulumi.AliCloud.FC
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of custom domain ids.
+        /// (List) A list of custom domain ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of custom domain names.
+        /// (List) A list of custom domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

@@ -63,14 +63,20 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The policy type.
+     * The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      * 
      */
     @Import(name="policyType")
     private @Nullable Output<String> policyType;
 
     /**
-     * @return The policy type.
+     * @return The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      * 
      */
     public Optional<Output<String>> policyType() {
@@ -78,14 +84,14 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -93,14 +99,14 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The workspace.
+     * The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      * 
      */
     @Import(name="workspace")
     private @Nullable Output<String> workspace;
 
     /**
-     * @return The workspace.
+     * @return The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      * 
      */
     public Optional<Output<String>> workspace() {
@@ -200,7 +206,10 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param policyType The policy type.
+         * @param policyType The type of the integration policy. Valid values:
+         * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+         * - `ECS`: The Elastic Compute Service hosts.
+         * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
          * 
          * @return builder
          * 
@@ -211,7 +220,10 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param policyType The policy type.
+         * @param policyType The type of the integration policy. Valid values:
+         * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+         * - `ECS`: The Elastic Compute Service hosts.
+         * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
          * 
          * @return builder
          * 
@@ -221,7 +233,7 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -232,7 +244,7 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -242,7 +254,7 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param workspace The workspace.
+         * @param workspace The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
          * 
          * @return builder
          * 
@@ -253,7 +265,7 @@ public final class IntegrationPolicyState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param workspace The workspace.
+         * @param workspace The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
          * 
          * @return builder
          * 

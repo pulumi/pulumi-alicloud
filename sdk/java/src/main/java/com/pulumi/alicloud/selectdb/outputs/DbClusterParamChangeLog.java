@@ -14,86 +14,86 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DbClusterParamChangeLog {
     /**
-     * @return The id of parameter change.
+     * @return (Int) The id of parameter change.
      * 
      */
     private @Nullable Integer configId;
     /**
-     * @return When the parameter change is created.
+     * @return (String) When the parameter change is created.
      * 
      */
     private @Nullable String gmtCreated;
     /**
-     * @return When the parameter change is modified.
+     * @return (String) When the parameter change is modified.
      * 
      */
     private @Nullable String gmtModified;
     /**
-     * @return Whether the parameter changing is applied.
+     * @return (Bool) Whether the parameter changing is applied.
      * 
      */
     private @Nullable Boolean isApplied;
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The new value of parameter.
+     * @return (String) The new value of parameter.
      * 
      */
     private @Nullable String newValue;
     /**
-     * @return The old value of parameter.
+     * @return (String) The old value of parameter.
      * 
      */
     private @Nullable String oldValue;
 
     private DbClusterParamChangeLog() {}
     /**
-     * @return The id of parameter change.
+     * @return (Int) The id of parameter change.
      * 
      */
     public Optional<Integer> configId() {
         return Optional.ofNullable(this.configId);
     }
     /**
-     * @return When the parameter change is created.
+     * @return (String) When the parameter change is created.
      * 
      */
     public Optional<String> gmtCreated() {
         return Optional.ofNullable(this.gmtCreated);
     }
     /**
-     * @return When the parameter change is modified.
+     * @return (String) When the parameter change is modified.
      * 
      */
     public Optional<String> gmtModified() {
         return Optional.ofNullable(this.gmtModified);
     }
     /**
-     * @return Whether the parameter changing is applied.
+     * @return (Bool) Whether the parameter changing is applied.
      * 
      */
     public Optional<Boolean> isApplied() {
         return Optional.ofNullable(this.isApplied);
     }
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The new value of parameter.
+     * @return (String) The new value of parameter.
      * 
      */
     public Optional<String> newValue() {
         return Optional.ofNullable(this.newValue);
     }
     /**
-     * @return The old value of parameter.
+     * @return (String) The old value of parameter.
      * 
      */
     public Optional<String> oldValue() {

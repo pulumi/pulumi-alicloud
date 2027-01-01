@@ -443,7 +443,7 @@ class DomainNewSource(dict):
         :param _builtins.str content: The address of source. Valid values can be ip or doaminName. Each item's `content` can not be repeated.
         :param _builtins.int port: The port of source. Valid values are `443` and `80`. Default value is `80`.
         :param _builtins.int priority: Priority of the source. Valid values are `0` and `100`. Default value is `20`.
-        :param _builtins.str type: The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+        :param _builtins.str type: The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
         :param _builtins.int weight: Weight of the source. Valid values are from `0` to `100`. Default value is `10`, but if type is `ipaddr`, the value can only be `10`.
         """
         if content is not None:
@@ -485,7 +485,7 @@ class DomainNewSource(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+        The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
         """
         return pulumi.get(self, "type")
 
@@ -642,9 +642,9 @@ class GetBlockedRegionsRegionResult(dict):
                  countries_and_regions: _builtins.str,
                  countries_and_regions_name: _builtins.str):
         """
-        :param _builtins.str continent: The region to which the country belongs.
-        :param _builtins.str countries_and_regions: National region abbreviation.
-        :param _builtins.str countries_and_regions_name: The name of the country and region.
+        :param _builtins.str continent: (String) The region to which the country belongs.
+        :param _builtins.str countries_and_regions: (String) National region abbreviation.
+        :param _builtins.str countries_and_regions_name: (String) The name of the country and region.
         """
         pulumi.set(__self__, "continent", continent)
         pulumi.set(__self__, "countries_and_regions", countries_and_regions)
@@ -654,7 +654,7 @@ class GetBlockedRegionsRegionResult(dict):
     @pulumi.getter
     def continent(self) -> _builtins.str:
         """
-        The region to which the country belongs.
+        (String) The region to which the country belongs.
         """
         return pulumi.get(self, "continent")
 
@@ -662,7 +662,7 @@ class GetBlockedRegionsRegionResult(dict):
     @pulumi.getter(name="countriesAndRegions")
     def countries_and_regions(self) -> _builtins.str:
         """
-        National region abbreviation.
+        (String) National region abbreviation.
         """
         return pulumi.get(self, "countries_and_regions")
 
@@ -670,7 +670,7 @@ class GetBlockedRegionsRegionResult(dict):
     @pulumi.getter(name="countriesAndRegionsName")
     def countries_and_regions_name(self) -> _builtins.str:
         """
-        The name of the country and region.
+        (String) The name of the country and region.
         """
         return pulumi.get(self, "countries_and_regions_name")
 
@@ -688,8 +688,8 @@ class GetDomainConfigsConfigResult(dict):
         :param _builtins.str config_id: The ID of the feature configuration.
         :param Sequence['GetDomainConfigsConfigFunctionArgArgs'] function_args: The args of the domain config.
         :param _builtins.str function_name: The names of the features. Separate multiple feature names with commas (,).
-        :param _builtins.str id: The ID of the Domain Config.
-        :param _builtins.str parent_id: The ID of the rule condition.
+        :param _builtins.str id: (String) The ID of the Domain Config.
+        :param _builtins.str parent_id: (String) The ID of the rule condition.
         :param _builtins.str status: The status of the configuration. Valid values: `success`, `testing`, `failed`, `configuring`.
         """
         pulumi.set(__self__, "config_id", config_id)
@@ -727,7 +727,7 @@ class GetDomainConfigsConfigResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Domain Config.
+        (String) The ID of the Domain Config.
         """
         return pulumi.get(self, "id")
 
@@ -735,7 +735,7 @@ class GetDomainConfigsConfigResult(dict):
     @pulumi.getter(name="parentId")
     def parent_id(self) -> _builtins.str:
         """
-        The ID of the rule condition.
+        (String) The ID of the rule condition.
         """
         return pulumi.get(self, "parent_id")
 
@@ -754,8 +754,8 @@ class GetDomainConfigsConfigFunctionArgResult(dict):
                  arg_name: _builtins.str,
                  arg_value: _builtins.str):
         """
-        :param _builtins.str arg_name: The name of arg.
-        :param _builtins.str arg_value: The value of arg.
+        :param _builtins.str arg_name: (String) The name of arg.
+        :param _builtins.str arg_value: (String) The value of arg.
         """
         pulumi.set(__self__, "arg_name", arg_name)
         pulumi.set(__self__, "arg_value", arg_value)
@@ -764,7 +764,7 @@ class GetDomainConfigsConfigFunctionArgResult(dict):
     @pulumi.getter(name="argName")
     def arg_name(self) -> _builtins.str:
         """
-        The name of arg.
+        (String) The name of arg.
         """
         return pulumi.get(self, "arg_name")
 
@@ -772,7 +772,7 @@ class GetDomainConfigsConfigFunctionArgResult(dict):
     @pulumi.getter(name="argValue")
     def arg_value(self) -> _builtins.str:
         """
-        The value of arg.
+        (String) The value of arg.
         """
         return pulumi.get(self, "arg_value")
 
@@ -787,11 +787,11 @@ class GetRealTimeLogDeliveriesDeliveryResult(dict):
                  sls_region: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str domain: Real-Time Log Service Domain.
-        :param _builtins.str id: The ID of the Real Time Log Delivery.
-        :param _builtins.str logstore: The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
-        :param _builtins.str project: The name of the Log Service project that is used for real-time log delivery.
-        :param _builtins.str sls_region: The region where the Log Service project is deployed.
+        :param _builtins.str domain: The domain name.
+        :param _builtins.str id: (String) The ID of the Real Time Log Delivery.
+        :param _builtins.str logstore: (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+        :param _builtins.str project: (String) The name of the Log Service project that is used for real-time log delivery.
+        :param _builtins.str sls_region: (String) The region where the Log Service project is deployed.
         :param _builtins.str status: The status of the real-time log delivery feature. Valid Values: `online` and `offline`.
         """
         pulumi.set(__self__, "domain", domain)
@@ -805,7 +805,7 @@ class GetRealTimeLogDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        Real-Time Log Service Domain.
+        The domain name.
         """
         return pulumi.get(self, "domain")
 
@@ -813,7 +813,7 @@ class GetRealTimeLogDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Real Time Log Delivery.
+        (String) The ID of the Real Time Log Delivery.
         """
         return pulumi.get(self, "id")
 
@@ -821,7 +821,7 @@ class GetRealTimeLogDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def logstore(self) -> _builtins.str:
         """
-        The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+        (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
         """
         return pulumi.get(self, "logstore")
 
@@ -829,7 +829,7 @@ class GetRealTimeLogDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The name of the Log Service project that is used for real-time log delivery.
+        (String) The name of the Log Service project that is used for real-time log delivery.
         """
         return pulumi.get(self, "project")
 
@@ -837,7 +837,7 @@ class GetRealTimeLogDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="slsRegion")
     def sls_region(self) -> _builtins.str:
         """
-        The region where the Log Service project is deployed.
+        (String) The region where the Log Service project is deployed.
         """
         return pulumi.get(self, "sls_region")
 

@@ -80,13 +80,13 @@ type ImageLib struct {
 
 	// List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
 	BizTypes pulumi.StringArrayOutput `pulumi:"bizTypes"`
-	// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+	// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
 	Category pulumi.StringOutput `pulumi:"category"`
-	// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+	// Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
 	Enable pulumi.BoolOutput `pulumi:"enable"`
 	// The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
 	ImageLibName pulumi.StringOutput `pulumi:"imageLibName"`
-	// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+	// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
 	Scene pulumi.StringOutput `pulumi:"scene"`
 }
 
@@ -131,26 +131,26 @@ func GetImageLib(ctx *pulumi.Context,
 type imageLibState struct {
 	// List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
 	BizTypes []string `pulumi:"bizTypes"`
-	// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+	// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
 	Category *string `pulumi:"category"`
-	// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+	// Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
 	Enable *bool `pulumi:"enable"`
 	// The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
 	ImageLibName *string `pulumi:"imageLibName"`
-	// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+	// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
 	Scene *string `pulumi:"scene"`
 }
 
 type ImageLibState struct {
 	// List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
 	BizTypes pulumi.StringArrayInput
-	// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+	// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
 	Category pulumi.StringPtrInput
-	// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+	// Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
 	Enable pulumi.BoolPtrInput
 	// The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
 	ImageLibName pulumi.StringPtrInput
-	// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+	// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
 	Scene pulumi.StringPtrInput
 }
 
@@ -167,13 +167,13 @@ func ImageLibExists(ctx *pulumi.Context,
 type imageLibArgs struct {
 	// List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
 	BizTypes []string `pulumi:"bizTypes"`
-	// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+	// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
 	Category string `pulumi:"category"`
-	// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+	// Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
 	Enable *bool `pulumi:"enable"`
 	// The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
 	ImageLibName string `pulumi:"imageLibName"`
-	// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+	// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
 	Scene string `pulumi:"scene"`
 }
 
@@ -181,13 +181,13 @@ type imageLibArgs struct {
 type ImageLibArgs struct {
 	// List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
 	BizTypes pulumi.StringArrayInput
-	// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+	// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
 	Category pulumi.StringInput
-	// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+	// Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
 	Enable pulumi.BoolPtrInput
 	// The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
 	ImageLibName pulumi.StringInput
-	// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+	// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
 	Scene pulumi.StringInput
 }
 
@@ -283,12 +283,12 @@ func (o ImageLibOutput) BizTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ImageLib) pulumi.StringArrayOutput { return v.BizTypes }).(pulumi.StringArrayOutput)
 }
 
-// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
 func (o ImageLibOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImageLib) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+// Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
 func (o ImageLibOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ImageLib) pulumi.BoolOutput { return v.Enable }).(pulumi.BoolOutput)
 }
@@ -298,7 +298,7 @@ func (o ImageLibOutput) ImageLibName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImageLib) pulumi.StringOutput { return v.ImageLibName }).(pulumi.StringOutput)
 }
 
-// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
 func (o ImageLibOutput) Scene() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImageLib) pulumi.StringOutput { return v.Scene }).(pulumi.StringOutput)
 }

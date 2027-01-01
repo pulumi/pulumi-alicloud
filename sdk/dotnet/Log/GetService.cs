@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Log
     public sealed class GetServiceArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
         /// </summary>
         [Input("enable")]
         public string? Enable { get; set; }
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Log
     public sealed class GetServiceInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
         /// </summary>
         [Input("enable")]
         public Input<string>? Enable { get; set; }
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Log
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Returns `Opened` when `Enable` is `On`, or an empty string otherwise. This is a compatibility value, not the actual service status.
+        /// (String) Returns `Opened` when `Enable` is `On`, or an empty string otherwise. This is a compatibility value, not the actual service status.
         /// </summary>
         public readonly string Status;
 

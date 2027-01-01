@@ -21,20 +21,20 @@ public final class GetTriggersResult {
      */
     private String id;
     /**
-     * @return A list of FC triggers ids.
+     * @return (List) A list of FC triggers ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of FC triggers names.
+     * @return (List) A list of FC triggers names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private String serviceName;
     /**
-     * @return A list of FC triggers. Each element contains the following attributes:
+     * @return A list of FC triggers.
      * 
      */
     private List<GetTriggersTrigger> triggers;
@@ -51,7 +51,7 @@ public final class GetTriggersResult {
         return this.id;
     }
     /**
-     * @return A list of FC triggers ids.
+     * @return (List) A list of FC triggers ids.
      * 
      */
     public List<String> ids() {
@@ -61,7 +61,7 @@ public final class GetTriggersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of FC triggers names.
+     * @return (List) A list of FC triggers names.
      * 
      */
     public List<String> names() {
@@ -74,7 +74,7 @@ public final class GetTriggersResult {
         return this.serviceName;
     }
     /**
-     * @return A list of FC triggers. Each element contains the following attributes:
+     * @return A list of FC triggers.
      * 
      */
     public List<GetTriggersTrigger> triggers() {

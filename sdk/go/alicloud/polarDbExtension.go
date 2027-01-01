@@ -132,7 +132,7 @@ type PolarDbExtension struct {
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
 	// PolarDB cluster database name.
 	DbName pulumi.StringOutput `pulumi:"dbName"`
-	// Default version.
+	// (String) Default version.
 	DefaultVersion pulumi.StringOutput `pulumi:"defaultVersion"`
 	// Information about the installed plug-ins under the specified database.
 	ExtensionName pulumi.StringOutput `pulumi:"extensionName"`
@@ -188,7 +188,7 @@ type polarDbExtensionState struct {
 	DbClusterId *string `pulumi:"dbClusterId"`
 	// PolarDB cluster database name.
 	DbName *string `pulumi:"dbName"`
-	// Default version.
+	// (String) Default version.
 	DefaultVersion *string `pulumi:"defaultVersion"`
 	// Information about the installed plug-ins under the specified database.
 	ExtensionName *string `pulumi:"extensionName"`
@@ -203,7 +203,7 @@ type PolarDbExtensionState struct {
 	DbClusterId pulumi.StringPtrInput
 	// PolarDB cluster database name.
 	DbName pulumi.StringPtrInput
-	// Default version.
+	// (String) Default version.
 	DefaultVersion pulumi.StringPtrInput
 	// Information about the installed plug-ins under the specified database.
 	ExtensionName pulumi.StringPtrInput
@@ -350,7 +350,7 @@ func (o PolarDbExtensionOutput) DbName() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolarDbExtension) pulumi.StringOutput { return v.DbName }).(pulumi.StringOutput)
 }
 
-// Default version.
+// (String) Default version.
 func (o PolarDbExtensionOutput) DefaultVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolarDbExtension) pulumi.StringOutput { return v.DefaultVersion }).(pulumi.StringOutput)
 }

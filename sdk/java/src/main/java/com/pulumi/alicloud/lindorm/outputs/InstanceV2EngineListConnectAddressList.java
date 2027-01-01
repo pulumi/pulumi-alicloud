@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceV2EngineListConnectAddressList {
     /**
-     * @return Connect Address
+     * @return (String) Connect Address
      * 
      */
     private @Nullable String address;
     /**
-     * @return Connect Port
+     * @return (String) Connect Port
      * 
      */
     private @Nullable String port;
     /**
-     * @return Connect Type:
+     * @return (String) Connect Type:
      * 
      */
     private @Nullable String type;
 
     private InstanceV2EngineListConnectAddressList() {}
     /**
-     * @return Connect Address
+     * @return (String) Connect Address
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return Connect Port
+     * @return (String) Connect Port
      * 
      */
     public Optional<String> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return Connect Type:
+     * @return (String) Connect Type:
      * 
      */
     public Optional<String> type() {

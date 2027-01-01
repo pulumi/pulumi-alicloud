@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// Whether to PreCheck only this request, value:
-        /// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        /// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         /// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         /// </summary>
         [Output("dryRun")]
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// Whether to PreCheck only this request, value:
-        /// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        /// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         /// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         /// </summary>
         [Input("dryRun")]
@@ -383,7 +383,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// Whether to PreCheck only this request, value:
-        /// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        /// - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         /// - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         /// </summary>
         [Input("dryRun")]
@@ -414,7 +414,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

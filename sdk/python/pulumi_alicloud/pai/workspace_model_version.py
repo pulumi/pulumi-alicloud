@@ -24,6 +24,7 @@ class WorkspaceModelVersionArgs:
                  model_id: pulumi.Input[_builtins.str],
                  uri: pulumi.Input[_builtins.str],
                  approval_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 distillation_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  format_type: pulumi.Input[Optional[_builtins.str]] = None,
                  framework_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -45,6 +46,7 @@ class WorkspaceModelVersionArgs:
                - Pending: To be determined.
                - Approved: Allow to go online.
                - Rejected: Online is not allowed.
+        :param pulumi.Input[_builtins.str] distillation_spec: The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_info: Other information.
         :param pulumi.Input[_builtins.str] format_type: The format of the model. Valid values:
                - OfflineModel
@@ -68,7 +70,7 @@ class WorkspaceModelVersionArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] inference_spec: Describes how to apply to downstream inference services.
         :param pulumi.Input[Sequence[pulumi.Input['WorkspaceModelVersionLabelArgs']]] labels: List of model version labels. See `labels` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metrics: The metrics for the model. The serialized length is limited to 8192.
-        :param pulumi.Input[_builtins.str] options: The extended field. This is a JSON string.
+        :param pulumi.Input[_builtins.str] options: The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         :param pulumi.Input[_builtins.str] source_id: The source ID.
         :param pulumi.Input[_builtins.str] source_type: The type of the model source. Valid values:
                - Custom: Custom.
@@ -82,6 +84,8 @@ class WorkspaceModelVersionArgs:
         pulumi.set(__self__, "uri", uri)
         if approval_status is not None:
             pulumi.set(__self__, "approval_status", approval_status)
+        if distillation_spec is not None:
+            pulumi.set(__self__, "distillation_spec", distillation_spec)
         if extra_info is not None:
             pulumi.set(__self__, "extra_info", extra_info)
         if format_type is not None:
@@ -145,6 +149,18 @@ class WorkspaceModelVersionArgs:
     @approval_status.setter
     def approval_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "approval_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="distillationSpec")
+    def distillation_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+        """
+        return pulumi.get(self, "distillation_spec")
+
+    @distillation_spec.setter
+    def distillation_spec(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "distillation_spec", value)
 
     @_builtins.property
     @pulumi.getter(name="extraInfo")
@@ -239,7 +255,7 @@ class WorkspaceModelVersionArgs:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The extended field. This is a JSON string.
+        The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         """
         return pulumi.get(self, "options")
 
@@ -315,6 +331,7 @@ class WorkspaceModelVersionArgs:
 class _WorkspaceModelVersionState:
     def __init__(__self__, *,
                  approval_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 distillation_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  format_type: pulumi.Input[Optional[_builtins.str]] = None,
                  framework_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -336,6 +353,7 @@ class _WorkspaceModelVersionState:
                - Pending: To be determined.
                - Approved: Allow to go online.
                - Rejected: Online is not allowed.
+        :param pulumi.Input[_builtins.str] distillation_spec: The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_info: Other information.
         :param pulumi.Input[_builtins.str] format_type: The format of the model. Valid values:
                - OfflineModel
@@ -360,7 +378,7 @@ class _WorkspaceModelVersionState:
         :param pulumi.Input[Sequence[pulumi.Input['WorkspaceModelVersionLabelArgs']]] labels: List of model version labels. See `labels` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metrics: The metrics for the model. The serialized length is limited to 8192.
         :param pulumi.Input[_builtins.str] model_id: The model ID.
-        :param pulumi.Input[_builtins.str] options: The extended field. This is a JSON string.
+        :param pulumi.Input[_builtins.str] options: The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         :param pulumi.Input[_builtins.str] source_id: The source ID.
         :param pulumi.Input[_builtins.str] source_type: The type of the model source. Valid values:
                - Custom: Custom.
@@ -373,6 +391,8 @@ class _WorkspaceModelVersionState:
         """
         if approval_status is not None:
             pulumi.set(__self__, "approval_status", approval_status)
+        if distillation_spec is not None:
+            pulumi.set(__self__, "distillation_spec", distillation_spec)
         if extra_info is not None:
             pulumi.set(__self__, "extra_info", extra_info)
         if format_type is not None:
@@ -416,6 +436,18 @@ class _WorkspaceModelVersionState:
     @approval_status.setter
     def approval_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "approval_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="distillationSpec")
+    def distillation_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+        """
+        return pulumi.get(self, "distillation_spec")
+
+    @distillation_spec.setter
+    def distillation_spec(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "distillation_spec", value)
 
     @_builtins.property
     @pulumi.getter(name="extraInfo")
@@ -522,7 +554,7 @@ class _WorkspaceModelVersionState:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The extended field. This is a JSON string.
+        The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         """
         return pulumi.get(self, "options")
 
@@ -613,6 +645,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  approval_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 distillation_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  format_type: pulumi.Input[Optional[_builtins.str]] = None,
                  framework_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -717,6 +750,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
                - Pending: To be determined.
                - Approved: Allow to go online.
                - Rejected: Online is not allowed.
+        :param pulumi.Input[_builtins.str] distillation_spec: The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_info: Other information.
         :param pulumi.Input[_builtins.str] format_type: The format of the model. Valid values:
                - OfflineModel
@@ -741,7 +775,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkspaceModelVersionLabelArgs', 'WorkspaceModelVersionLabelArgsDict', 'outputs.WorkspaceModelVersionLabel']]]] labels: List of model version labels. See `labels` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metrics: The metrics for the model. The serialized length is limited to 8192.
         :param pulumi.Input[_builtins.str] model_id: The model ID.
-        :param pulumi.Input[_builtins.str] options: The extended field. This is a JSON string.
+        :param pulumi.Input[_builtins.str] options: The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         :param pulumi.Input[_builtins.str] source_id: The source ID.
         :param pulumi.Input[_builtins.str] source_type: The type of the model source. Valid values:
                - Custom: Custom.
@@ -857,6 +891,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  approval_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 distillation_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  format_type: pulumi.Input[Optional[_builtins.str]] = None,
                  framework_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -881,6 +916,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
             __props__ = WorkspaceModelVersionArgs.__new__(WorkspaceModelVersionArgs)
 
             __props__.__dict__["approval_status"] = approval_status
+            __props__.__dict__["distillation_spec"] = distillation_spec
             __props__.__dict__["extra_info"] = extra_info
             __props__.__dict__["format_type"] = format_type
             __props__.__dict__["framework_type"] = framework_type
@@ -910,6 +946,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             approval_status: pulumi.Input[Optional[_builtins.str]] = None,
+            distillation_spec: pulumi.Input[Optional[_builtins.str]] = None,
             extra_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             format_type: pulumi.Input[Optional[_builtins.str]] = None,
             framework_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -935,6 +972,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
                - Pending: To be determined.
                - Approved: Allow to go online.
                - Rejected: Online is not allowed.
+        :param pulumi.Input[_builtins.str] distillation_spec: The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_info: Other information.
         :param pulumi.Input[_builtins.str] format_type: The format of the model. Valid values:
                - OfflineModel
@@ -959,7 +997,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkspaceModelVersionLabelArgs', 'WorkspaceModelVersionLabelArgsDict', 'outputs.WorkspaceModelVersionLabel']]]] labels: List of model version labels. See `labels` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metrics: The metrics for the model. The serialized length is limited to 8192.
         :param pulumi.Input[_builtins.str] model_id: The model ID.
-        :param pulumi.Input[_builtins.str] options: The extended field. This is a JSON string.
+        :param pulumi.Input[_builtins.str] options: The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         :param pulumi.Input[_builtins.str] source_id: The source ID.
         :param pulumi.Input[_builtins.str] source_type: The type of the model source. Valid values:
                - Custom: Custom.
@@ -975,6 +1013,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
         __props__ = _WorkspaceModelVersionState.__new__(_WorkspaceModelVersionState)
 
         __props__.__dict__["approval_status"] = approval_status
+        __props__.__dict__["distillation_spec"] = distillation_spec
         __props__.__dict__["extra_info"] = extra_info
         __props__.__dict__["format_type"] = format_type
         __props__.__dict__["framework_type"] = framework_type
@@ -995,6 +1034,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             approval_status: pulumi.Input[Optional[_builtins.str]] = None,
+            distillation_spec: pulumi.Input[Optional[_builtins.str]] = None,
             extra_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             format_type: pulumi.Input[Optional[_builtins.str]] = None,
             framework_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1011,6 +1051,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
             version_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["approvalStatus"] = approval_status
+        __props__["distillationSpec"] = distillation_spec
         __props__["extraInfo"] = extra_info
         __props__["formatType"] = format_type
         __props__["frameworkType"] = framework_type
@@ -1037,6 +1078,14 @@ class WorkspaceModelVersion(pulumi.CustomResource):
         - Rejected: Online is not allowed.
         """
         return pulumi.get(self, "approval_status")
+
+    @_builtins.property
+    @pulumi.getter(name="distillationSpec")
+    def distillation_spec(self) -> pulumi.Output[_builtins.str]:
+        """
+        The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+        """
+        return pulumi.get(self, "distillation_spec")
 
     @_builtins.property
     @pulumi.getter(name="extraInfo")
@@ -1115,7 +1164,7 @@ class WorkspaceModelVersion(pulumi.CustomResource):
     @pulumi.getter
     def options(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The extended field. This is a JSON string.
+        The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
         """
         return pulumi.get(self, "options")
 

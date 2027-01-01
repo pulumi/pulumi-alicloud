@@ -25,7 +25,7 @@ class BucketRequestPaymentArgs:
         The set of arguments for constructing a BucketRequestPayment resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         pulumi.set(__self__, "bucket", bucket)
         if payer is not None:
@@ -47,7 +47,7 @@ class BucketRequestPaymentArgs:
     @pulumi.getter
     def payer(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         return pulumi.get(self, "payer")
 
@@ -65,7 +65,7 @@ class _BucketRequestPaymentState:
         Input properties used for looking up and filtering BucketRequestPayment resources.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -88,7 +88,7 @@ class _BucketRequestPaymentState:
     @pulumi.getter
     def payer(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         return pulumi.get(self, "payer")
 
@@ -155,7 +155,7 @@ class BucketRequestPayment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         ...
     @overload
@@ -259,7 +259,7 @@ class BucketRequestPayment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        :param pulumi.Input[_builtins.str] payer: The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -291,7 +291,7 @@ class BucketRequestPayment(pulumi.CustomResource):
     @pulumi.getter
     def payer(self) -> pulumi.Output[_builtins.str]:
         """
-        The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         """
         return pulumi.get(self, "payer")
 

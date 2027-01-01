@@ -55,7 +55,7 @@ class GetInstanceKeywordsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of keywords.
+        (List) A list of keywords.
         """
         return pulumi.get(self, "ids")
 
@@ -68,7 +68,7 @@ class GetInstanceKeywordsResult:
     @pulumi.getter
     def keywords(self) -> Sequence[_builtins.str]:
         """
-        An array that consists of reserved keywords.
+        (List) An array that consists of reserved keywords.
         """
         return pulumi.get(self, "keywords")
 
@@ -97,7 +97,7 @@ def get_instance_keywords(key: Optional[_builtins.str] = None,
     """
     Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
 
-    > **NOTE:** Available in v1.196.0+
+    > **NOTE:** Available since v1.196.0+
 
     ## Example Usage
 
@@ -132,7 +132,7 @@ def get_instance_keywords_output(key: pulumi.Input[Optional[_builtins.str]] = No
     """
     Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
 
-    > **NOTE:** Available in v1.196.0+
+    > **NOTE:** Available since v1.196.0+
 
     ## Example Usage
 

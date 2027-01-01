@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Pvtz
     /// 
     /// &gt; **NOTE:** Terraform will auto Create a Private Zone Record while it uses `alicloud.pvtz.ZoneRecord` to build a Private Zone Record resource.
     /// 
+    /// &gt; **NOTE:** Available since v1.13.0.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -28,7 +30,7 @@ namespace Pulumi.AliCloud.Pvtz
     /// {
     ///     var zone = new AliCloud.Pvtz.Zone("zone", new()
     ///     {
-    ///         ZoneName = "foo.test.com",
+    ///         ZoneName = "terraform-example.com",
     ///     });
     /// 
     ///     var foo = new AliCloud.Pvtz.ZoneRecord("foo", new()
@@ -37,6 +39,33 @@ namespace Pulumi.AliCloud.Pvtz
     ///         Rr = "www",
     ///         Type = "CNAME",
     ///         Value = "bbb.test.com",
+    ///         Ttl = 60,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// AAAA (IPv6) Record
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zone = new AliCloud.Pvtz.Zone("zone", new()
+    ///     {
+    ///         ZoneName = "terraform-example-aaaa.com",
+    ///     });
+    /// 
+    ///     var foo = new AliCloud.Pvtz.ZoneRecord("foo", new()
+    ///     {
+    ///         ZoneId = zone.Id,
+    ///         Rr = "www",
+    ///         Type = "AAAA",
+    ///         Value = "2001:db8::1",
     ///         Ttl = 60,
     ///     });
     /// 
@@ -63,13 +92,13 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        /// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         /// </summary>
         [Output("priority")]
         public Output<int?> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// The Private Zone Record ID.
+        /// (String) The Private Zone Record ID.
         /// </summary>
         [Output("recordId")]
         public Output<string> RecordId { get; private set; } = null!;
@@ -81,22 +110,22 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<string?> Remark { get; private set; } = null!;
 
         /// <summary>
-        /// The resource record of the Private Zone Record.
+        /// The resource record of the Private Zone Record. This parameter conflicts with `Rr`.
         /// </summary>
         [Output("resourceRecord")]
         [Obsolete(@"Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.")]
         public Output<string> ResourceRecord { get; private set; } = null!;
 
         /// <summary>
-        /// The rr of the Private Zone Record.
+        /// The rr of the Private Zone Record. This parameter conflicts with `ResourceRecord`.
         /// </summary>
         [Output("rr")]
         public Output<string> Rr { get; private set; } = null!;
 
         /// <summary>
-        /// Resolve record status. Value:
-        /// - ENABLE: enable resolution.
-        /// - DISABLE: pause parsing.
+        /// Resolve record status. Default value: `ENABLE`. Supported values:
+        /// - `ENABLE`: enable resolution.
+        /// - `DISABLE`: pause parsing.
         /// </summary>
         [Output("status")]
         public Output<string?> Status { get; private set; } = null!;
@@ -108,11 +137,14 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<int?> Ttl { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        /// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
 
+        /// <summary>
+        /// The user client ip of the Private Zone Record.
+        /// </summary>
         [Output("userClientIp")]
         public Output<string?> UserClientIp { get; private set; } = null!;
 
@@ -181,7 +213,7 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        /// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
@@ -193,22 +225,22 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// The resource record of the Private Zone Record.
+        /// The resource record of the Private Zone Record. This parameter conflicts with `Rr`.
         /// </summary>
         [Input("resourceRecord")]
         [Obsolete(@"Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.")]
         public Input<string>? ResourceRecord { get; set; }
 
         /// <summary>
-        /// The rr of the Private Zone Record.
+        /// The rr of the Private Zone Record. This parameter conflicts with `ResourceRecord`.
         /// </summary>
         [Input("rr")]
         public Input<string>? Rr { get; set; }
 
         /// <summary>
-        /// Resolve record status. Value:
-        /// - ENABLE: enable resolution.
-        /// - DISABLE: pause parsing.
+        /// Resolve record status. Default value: `ENABLE`. Supported values:
+        /// - `ENABLE`: enable resolution.
+        /// - `DISABLE`: pause parsing.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -220,11 +252,14 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<int>? Ttl { get; set; }
 
         /// <summary>
-        /// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        /// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
 
+        /// <summary>
+        /// The user client ip of the Private Zone Record.
+        /// </summary>
         [Input("userClientIp")]
         public Input<string>? UserClientIp { get; set; }
 
@@ -255,13 +290,13 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        /// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The Private Zone Record ID.
+        /// (String) The Private Zone Record ID.
         /// </summary>
         [Input("recordId")]
         public Input<string>? RecordId { get; set; }
@@ -273,22 +308,22 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// The resource record of the Private Zone Record.
+        /// The resource record of the Private Zone Record. This parameter conflicts with `Rr`.
         /// </summary>
         [Input("resourceRecord")]
         [Obsolete(@"Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.")]
         public Input<string>? ResourceRecord { get; set; }
 
         /// <summary>
-        /// The rr of the Private Zone Record.
+        /// The rr of the Private Zone Record. This parameter conflicts with `ResourceRecord`.
         /// </summary>
         [Input("rr")]
         public Input<string>? Rr { get; set; }
 
         /// <summary>
-        /// Resolve record status. Value:
-        /// - ENABLE: enable resolution.
-        /// - DISABLE: pause parsing.
+        /// Resolve record status. Default value: `ENABLE`. Supported values:
+        /// - `ENABLE`: enable resolution.
+        /// - `DISABLE`: pause parsing.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -300,11 +335,14 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<int>? Ttl { get; set; }
 
         /// <summary>
-        /// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        /// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
+        /// <summary>
+        /// The user client ip of the Private Zone Record.
+        /// </summary>
         [Input("userClientIp")]
         public Input<string>? UserClientIp { get; set; }
 

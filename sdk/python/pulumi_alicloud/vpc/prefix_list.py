@@ -31,8 +31,8 @@ class PrefixListArgs:
         """
         The set of arguments for constructing a PrefixList resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['PrefixListEntryArgs']]] entrys: The CIDR address block list of the prefix list.See the following `Block Entrys`.
-        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        :param pulumi.Input[Sequence[pulumi.Input['PrefixListEntryArgs']]] entrys: The CIDR address block list of the prefix list. See `entrys` below.
+        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         :param pulumi.Input[_builtins.int] max_entries: The maximum number of entries for CIDR address blocks in the prefix list.
         :param pulumi.Input[_builtins.str] prefix_list_description: The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] prefix_list_name: The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
@@ -58,7 +58,7 @@ class PrefixListArgs:
     @pulumi.getter
     def entrys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PrefixListEntryArgs']]]]:
         """
-        The CIDR address block list of the prefix list.See the following `Block Entrys`.
+        The CIDR address block list of the prefix list. See `entrys` below.
         """
         return pulumi.get(self, "entrys")
 
@@ -70,7 +70,7 @@ class PrefixListArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         """
         return pulumi.get(self, "ip_version")
 
@@ -157,17 +157,17 @@ class _PrefixListState:
         """
         Input properties used for looking up and filtering PrefixList resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the prefix list was created.
-        :param pulumi.Input[Sequence[pulumi.Input['PrefixListEntryArgs']]] entrys: The CIDR address block list of the prefix list.See the following `Block Entrys`.
-        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the prefix list was created.
+        :param pulumi.Input[Sequence[pulumi.Input['PrefixListEntryArgs']]] entrys: The CIDR address block list of the prefix list. See `entrys` below.
+        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         :param pulumi.Input[_builtins.int] max_entries: The maximum number of entries for CIDR address blocks in the prefix list.
         :param pulumi.Input[Sequence[pulumi.Input['PrefixListPrefixListAssociationArgs']]] prefix_list_associations: The association list information of the prefix list.
         :param pulumi.Input[_builtins.str] prefix_list_description: The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the query Prefix List.
+        :param pulumi.Input[_builtins.str] prefix_list_id: (String) The instance ID of the prefix list.
         :param pulumi.Input[_builtins.str] prefix_list_name: The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the PrefixList belongs.
-        :param pulumi.Input[_builtins.str] share_type: The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
-        :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource.
+        :param pulumi.Input[_builtins.str] share_type: (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+        :param pulumi.Input[_builtins.str] status: (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of PrefixList.
         """
         if create_time is not None:
@@ -199,7 +199,7 @@ class _PrefixListState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the prefix list was created.
+        (String) The time when the prefix list was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -211,7 +211,7 @@ class _PrefixListState:
     @pulumi.getter
     def entrys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PrefixListEntryArgs']]]]:
         """
-        The CIDR address block list of the prefix list.See the following `Block Entrys`.
+        The CIDR address block list of the prefix list. See `entrys` below.
         """
         return pulumi.get(self, "entrys")
 
@@ -223,7 +223,7 @@ class _PrefixListState:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         """
         return pulumi.get(self, "ip_version")
 
@@ -271,7 +271,7 @@ class _PrefixListState:
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the query Prefix List.
+        (String) The instance ID of the prefix list.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -307,7 +307,7 @@ class _PrefixListState:
     @pulumi.getter(name="shareType")
     def share_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+        (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
         """
         return pulumi.get(self, "share_type")
 
@@ -319,7 +319,7 @@ class _PrefixListState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute fields that represent the status of the resource.
+        (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -361,6 +361,8 @@ class PrefixList(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.182.0.
 
+        > NOTE: The `entrys` field of this resource cannot be used together with `vpc.PrefixListEntry` resources on the same prefix list. This resource reconciles `entrys` as a full set: its read records every cloud entry of the list, so even without `entrys` in the configuration its plans will propose removing entries added by `vpc.PrefixListEntry` or out-of-band, and applying them will remove those entries. When the entries of this prefix list are managed by `vpc.PrefixListEntry` resources in other modules or states, declare `lifecycle { ignore_changes = [entrys] }` on this resource.
+
         ## Example Usage
 
         Basic Usage
@@ -372,12 +374,12 @@ class PrefixList(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-testacc-example"
+            name = "tf-prefixlist-example"
         default_rg = alicloud.resourcemanager.ResourceGroup("defaultRg",
-            display_name="tf-testacc-chenyi",
+            display_name="tf-prefixlist-default-rg",
             resource_group_name=name)
         change_rg = alicloud.resourcemanager.ResourceGroup("changeRg",
-            display_name="tf-testacc-chenyi-change",
+            display_name="tf-prefixlist-change-rg",
             resource_group_name=f"{name}1")
         default = alicloud.vpc.PrefixList("default",
             max_entries=50,
@@ -404,8 +406,8 @@ class PrefixList(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PrefixListEntryArgs', 'PrefixListEntryArgsDict', 'outputs.PrefixListEntry']]]] entrys: The CIDR address block list of the prefix list.See the following `Block Entrys`.
-        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PrefixListEntryArgs', 'PrefixListEntryArgsDict', 'outputs.PrefixListEntry']]]] entrys: The CIDR address block list of the prefix list. See `entrys` below.
+        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         :param pulumi.Input[_builtins.int] max_entries: The maximum number of entries for CIDR address blocks in the prefix list.
         :param pulumi.Input[_builtins.str] prefix_list_description: The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] prefix_list_name: The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
@@ -425,6 +427,8 @@ class PrefixList(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.182.0.
 
+        > NOTE: The `entrys` field of this resource cannot be used together with `vpc.PrefixListEntry` resources on the same prefix list. This resource reconciles `entrys` as a full set: its read records every cloud entry of the list, so even without `entrys` in the configuration its plans will propose removing entries added by `vpc.PrefixListEntry` or out-of-band, and applying them will remove those entries. When the entries of this prefix list are managed by `vpc.PrefixListEntry` resources in other modules or states, declare `lifecycle { ignore_changes = [entrys] }` on this resource.
+
         ## Example Usage
 
         Basic Usage
@@ -436,12 +440,12 @@ class PrefixList(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-testacc-example"
+            name = "tf-prefixlist-example"
         default_rg = alicloud.resourcemanager.ResourceGroup("defaultRg",
-            display_name="tf-testacc-chenyi",
+            display_name="tf-prefixlist-default-rg",
             resource_group_name=name)
         change_rg = alicloud.resourcemanager.ResourceGroup("changeRg",
-            display_name="tf-testacc-chenyi-change",
+            display_name="tf-prefixlist-change-rg",
             resource_group_name=f"{name}1")
         default = alicloud.vpc.PrefixList("default",
             max_entries=50,
@@ -538,17 +542,17 @@ class PrefixList(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the prefix list was created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PrefixListEntryArgs', 'PrefixListEntryArgsDict', 'outputs.PrefixListEntry']]]] entrys: The CIDR address block list of the prefix list.See the following `Block Entrys`.
-        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the prefix list was created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PrefixListEntryArgs', 'PrefixListEntryArgsDict', 'outputs.PrefixListEntry']]]] entrys: The CIDR address block list of the prefix list. See `entrys` below.
+        :param pulumi.Input[_builtins.str] ip_version: The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         :param pulumi.Input[_builtins.int] max_entries: The maximum number of entries for CIDR address blocks in the prefix list.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PrefixListPrefixListAssociationArgs', 'PrefixListPrefixListAssociationArgsDict', 'outputs.PrefixListPrefixListAssociation']]]] prefix_list_associations: The association list information of the prefix list.
         :param pulumi.Input[_builtins.str] prefix_list_description: The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the query Prefix List.
+        :param pulumi.Input[_builtins.str] prefix_list_id: (String) The instance ID of the prefix list.
         :param pulumi.Input[_builtins.str] prefix_list_name: The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the PrefixList belongs.
-        :param pulumi.Input[_builtins.str] share_type: The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
-        :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource.
+        :param pulumi.Input[_builtins.str] share_type: (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+        :param pulumi.Input[_builtins.str] status: (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of PrefixList.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -603,7 +607,7 @@ class PrefixList(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the prefix list was created.
+        (String) The time when the prefix list was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -611,7 +615,7 @@ class PrefixList(pulumi.CustomResource):
     @pulumi.getter
     def entrys(self) -> pulumi.Output[Optional[Sequence['outputs.PrefixListEntry']]]:
         """
-        The CIDR address block list of the prefix list.See the following `Block Entrys`.
+        The CIDR address block list of the prefix list. See `entrys` below.
         """
         return pulumi.get(self, "entrys")
 
@@ -619,7 +623,7 @@ class PrefixList(pulumi.CustomResource):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         """
         return pulumi.get(self, "ip_version")
 
@@ -651,7 +655,7 @@ class PrefixList(pulumi.CustomResource):
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the query Prefix List.
+        (String) The instance ID of the prefix list.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -675,7 +679,7 @@ class PrefixList(pulumi.CustomResource):
     @pulumi.getter(name="shareType")
     def share_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+        (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
         """
         return pulumi.get(self, "share_type")
 
@@ -683,7 +687,7 @@ class PrefixList(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource attribute fields that represent the status of the resource.
+        (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         """
         return pulumi.get(self, "status")
 

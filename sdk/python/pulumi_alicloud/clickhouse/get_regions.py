@@ -65,11 +65,17 @@ class GetRegionsResult:
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The Region ID.
+        """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
     def regions(self) -> Sequence['outputs.GetRegionsRegionResult']:
+        """
+        A list of Click House Regions.
+        """
         return pulumi.get(self, "regions")
 
 
@@ -93,7 +99,7 @@ def get_regions(current: Optional[_builtins.bool] = None,
     """
     This data source provides the Click House Regions of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.138.0+.
+    > **NOTE:** Available since v1.138.0.
 
     ## Example Usage
 
@@ -108,9 +114,9 @@ def get_regions(current: Optional[_builtins.bool] = None,
     ```
 
 
-    :param _builtins.bool current: Set to true to match only the region configured in the provider. Default value: `true`.
+    :param _builtins.bool current: Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `region_id`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str region_id: You can use specified region_id to find the region and available zones information that supports ClickHouse.
+    :param _builtins.str region_id: You can use specified `region_id` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
     """
     __args__ = dict()
     __args__['current'] = current
@@ -132,7 +138,7 @@ def get_regions_output(current: pulumi.Input[Optional[_builtins.bool]] = None,
     """
     This data source provides the Click House Regions of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.138.0+.
+    > **NOTE:** Available since v1.138.0.
 
     ## Example Usage
 
@@ -147,9 +153,9 @@ def get_regions_output(current: pulumi.Input[Optional[_builtins.bool]] = None,
     ```
 
 
-    :param _builtins.bool current: Set to true to match only the region configured in the provider. Default value: `true`.
+    :param _builtins.bool current: Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `region_id`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str region_id: You can use specified region_id to find the region and available zones information that supports ClickHouse.
+    :param _builtins.str region_id: You can use specified `region_id` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
     """
     __args__ = dict()
     __args__['current'] = current

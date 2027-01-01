@@ -231,14 +231,14 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Check Structure IDs.
+        /// (List) A list of Check Structure IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;
         public readonly string? OutputFile;
         public readonly int? PageSize;
         /// <summary>
-        /// A list of Check Structure Entries. Each element contains the following attributes:
+        /// A list of Check Structure Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCheckStructuresStructureResult> Structures;
         public readonly ImmutableArray<string> TaskSources;

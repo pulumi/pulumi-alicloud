@@ -32,10 +32,11 @@ class RouteTargetGroupArgs:
         The set of arguments for constructing a RouteTargetGroup resource.
 
         :param pulumi.Input[_builtins.str] config_mode: The configuration mode of the route target group. Supported modes include:
-               - **Active-Standby**: active-standby mode.
+               - `Active-Standby`: active-standby mode.
         :param pulumi.Input[Sequence[pulumi.Input['RouteTargetGroupRouteTargetMemberListArgs']]] route_target_member_lists: The member list of the route target group.
                **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
                In active/standby mode, the following restrictions apply to route target group members:
+               
                1. The route target group must contain exactly two members.
                2. The route target group members must belong to different zones. See `route_target_member_list` below.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the route target group belongs.
@@ -63,7 +64,7 @@ class RouteTargetGroupArgs:
     def config_mode(self) -> pulumi.Input[_builtins.str]:
         """
         The configuration mode of the route target group. Supported modes include:
-        - **Active-Standby**: active-standby mode.
+        - `Active-Standby`: active-standby mode.
         """
         return pulumi.get(self, "config_mode")
 
@@ -78,6 +79,7 @@ class RouteTargetGroupArgs:
         The member list of the route target group.
         **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
         In active/standby mode, the following restrictions apply to route target group members:
+
         1. The route target group must contain exactly two members.
         2. The route target group members must belong to different zones. See `route_target_member_list` below.
         """
@@ -166,8 +168,8 @@ class _RouteTargetGroupState:
         Input properties used for looking up and filtering RouteTargetGroup resources.
 
         :param pulumi.Input[_builtins.str] config_mode: The configuration mode of the route target group. Supported modes include:
-               - **Active-Standby**: active-standby mode.
-        :param pulumi.Input[_builtins.str] create_time: The time when the route target group was created.
+               - `Active-Standby`: active-standby mode.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the route target group was created.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the route target group belongs.
         :param pulumi.Input[_builtins.str] route_target_group_description: The description of the route target group.
                The description must be 1 to 256 characters in length and cannot start with http:// or https://.
@@ -176,9 +178,10 @@ class _RouteTargetGroupState:
         :param pulumi.Input[Sequence[pulumi.Input['RouteTargetGroupRouteTargetMemberListArgs']]] route_target_member_lists: The member list of the route target group.
                **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
                In active/standby mode, the following restrictions apply to route target group members:
+               
                1. The route target group must contain exactly two members.
                2. The route target group members must belong to different zones. See `route_target_member_list` below.
-        :param pulumi.Input[_builtins.str] status: The status of the route target group. Valid values: `Pending`, `Available`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the route target group. Valid values: `Pending`, `Available`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the route target group.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the route target group belongs.
         """
@@ -206,7 +209,7 @@ class _RouteTargetGroupState:
     def config_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The configuration mode of the route target group. Supported modes include:
-        - **Active-Standby**: active-standby mode.
+        - `Active-Standby`: active-standby mode.
         """
         return pulumi.get(self, "config_mode")
 
@@ -218,7 +221,7 @@ class _RouteTargetGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the route target group was created.
+        (String) The time when the route target group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -271,6 +274,7 @@ class _RouteTargetGroupState:
         The member list of the route target group.
         **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
         In active/standby mode, the following restrictions apply to route target group members:
+
         1. The route target group must contain exactly two members.
         2. The route target group members must belong to different zones. See `route_target_member_list` below.
         """
@@ -284,7 +288,7 @@ class _RouteTargetGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the route target group. Valid values: `Pending`, `Available`.
+        (String) The status of the route target group. Valid values: `Pending`, `Available`.
         """
         return pulumi.get(self, "status")
 
@@ -470,7 +474,7 @@ class RouteTargetGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config_mode: The configuration mode of the route target group. Supported modes include:
-               - **Active-Standby**: active-standby mode.
+               - `Active-Standby`: active-standby mode.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the route target group belongs.
         :param pulumi.Input[_builtins.str] route_target_group_description: The description of the route target group.
                The description must be 1 to 256 characters in length and cannot start with http:// or https://.
@@ -479,6 +483,7 @@ class RouteTargetGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['RouteTargetGroupRouteTargetMemberListArgs', 'RouteTargetGroupRouteTargetMemberListArgsDict', 'outputs.RouteTargetGroupRouteTargetMemberList']]]] route_target_member_lists: The member list of the route target group.
                **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
                In active/standby mode, the following restrictions apply to route target group members:
+               
                1. The route target group must contain exactly two members.
                2. The route target group members must belong to different zones. See `route_target_member_list` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the route target group.
@@ -699,8 +704,8 @@ class RouteTargetGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config_mode: The configuration mode of the route target group. Supported modes include:
-               - **Active-Standby**: active-standby mode.
-        :param pulumi.Input[_builtins.str] create_time: The time when the route target group was created.
+               - `Active-Standby`: active-standby mode.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the route target group was created.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the route target group belongs.
         :param pulumi.Input[_builtins.str] route_target_group_description: The description of the route target group.
                The description must be 1 to 256 characters in length and cannot start with http:// or https://.
@@ -709,9 +714,10 @@ class RouteTargetGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['RouteTargetGroupRouteTargetMemberListArgs', 'RouteTargetGroupRouteTargetMemberListArgsDict', 'outputs.RouteTargetGroupRouteTargetMemberList']]]] route_target_member_lists: The member list of the route target group.
                **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
                In active/standby mode, the following restrictions apply to route target group members:
+               
                1. The route target group must contain exactly two members.
                2. The route target group members must belong to different zones. See `route_target_member_list` below.
-        :param pulumi.Input[_builtins.str] status: The status of the route target group. Valid values: `Pending`, `Available`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the route target group. Valid values: `Pending`, `Available`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the route target group.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the route target group belongs.
         """
@@ -759,7 +765,7 @@ class RouteTargetGroup(pulumi.CustomResource):
     def config_mode(self) -> pulumi.Output[_builtins.str]:
         """
         The configuration mode of the route target group. Supported modes include:
-        - **Active-Standby**: active-standby mode.
+        - `Active-Standby`: active-standby mode.
         """
         return pulumi.get(self, "config_mode")
 
@@ -767,7 +773,7 @@ class RouteTargetGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the route target group was created.
+        (String) The time when the route target group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -804,6 +810,7 @@ class RouteTargetGroup(pulumi.CustomResource):
         The member list of the route target group.
         **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
         In active/standby mode, the following restrictions apply to route target group members:
+
         1. The route target group must contain exactly two members.
         2. The route target group members must belong to different zones. See `route_target_member_list` below.
         """
@@ -813,7 +820,7 @@ class RouteTargetGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the route target group. Valid values: `Pending`, `Available`.
+        (String) The status of the route target group. Valid values: `Pending`, `Available`.
         """
         return pulumi.get(self, "status")
 

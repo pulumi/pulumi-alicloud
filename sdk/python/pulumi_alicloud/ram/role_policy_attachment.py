@@ -26,7 +26,7 @@ class RolePolicyAttachmentArgs:
         The set of arguments for constructing a RolePolicyAttachment resource.
 
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] role_name: The RAM role name.
@@ -51,7 +51,7 @@ class RolePolicyAttachmentArgs:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Policy type.
+        Policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """
@@ -84,7 +84,7 @@ class _RolePolicyAttachmentState:
         Input properties used for looking up and filtering RolePolicyAttachment resources.
 
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] role_name: The RAM role name.
@@ -112,7 +112,7 @@ class _RolePolicyAttachmentState:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy type.
+        Policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """
@@ -164,21 +164,21 @@ class RolePolicyAttachment(pulumi.CustomResource):
         # Create a RAM Role Policy attachment.
         role = alicloud.ram.Role("role",
             role_name="roleName",
-            assume_role_policy_document=\"\"\"    {
-              \\"Statement\\": [
-                {
-                  \\"Action\\": \\"sts:AssumeRole\\",
-                  \\"Effect\\": \\"Allow\\",
-                  \\"Principal\\": {
-                    \\"Service\\": [
-                      \\"apigateway.aliyuncs.com\\", 
-                      \\"ecs.aliyuncs.com\\"
-                    ]
-                  }
-                }
-              ],
-              \\"Version\\": \\"1\\"
+            assume_role_policy_document=\"\"\"{
+          \\"Statement\\": [
+            {
+              \\"Action\\": \\"sts:AssumeRole\\",
+              \\"Effect\\": \\"Allow\\",
+              \\"Principal\\": {
+                \\"Service\\": [
+                  \\"apigateway.aliyuncs.com\\",
+                  \\"ecs.aliyuncs.com\\"
+                ]
+              }
             }
+          ],
+          \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a role test.")
         default = random.Integer("default",
@@ -186,22 +186,22 @@ class RolePolicyAttachment(pulumi.CustomResource):
             max=99999)
         policy = alicloud.ram.Policy("policy",
             policy_name=f"tf-example-{default['result']}",
-            policy_document=\"\"\"  {
-            \\"Statement\\": [
-              {
-                \\"Action\\": [
-                  \\"oss:ListObjects\\",
-                  \\"oss:GetObject\\"
-                ],
-                \\"Effect\\": \\"Allow\\",
-                \\"Resource\\": [
-                  \\"acs:oss:*:*:mybucket\\",
-                  \\"acs:oss:*:*:mybucket/*\\"
-                ]
-              }
-            ],
-              \\"Version\\": \\"1\\"
-          }
+            policy_document=\"\"\"{
+          \\"Statement\\": [
+            {
+              \\"Action\\": [
+                \\"oss:ListObjects\\",
+                \\"oss:GetObject\\"
+              ],
+              \\"Effect\\": \\"Allow\\",
+              \\"Resource\\": [
+                \\"acs:oss:*:*:mybucket\\",
+                \\"acs:oss:*:*:mybucket/*\\"
+              ]
+            }
+          ],
+            \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a policy test")
         attach = alicloud.ram.RolePolicyAttachment("attach",
@@ -224,7 +224,7 @@ class RolePolicyAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] role_name: The RAM role name.
@@ -254,21 +254,21 @@ class RolePolicyAttachment(pulumi.CustomResource):
         # Create a RAM Role Policy attachment.
         role = alicloud.ram.Role("role",
             role_name="roleName",
-            assume_role_policy_document=\"\"\"    {
-              \\"Statement\\": [
-                {
-                  \\"Action\\": \\"sts:AssumeRole\\",
-                  \\"Effect\\": \\"Allow\\",
-                  \\"Principal\\": {
-                    \\"Service\\": [
-                      \\"apigateway.aliyuncs.com\\", 
-                      \\"ecs.aliyuncs.com\\"
-                    ]
-                  }
-                }
-              ],
-              \\"Version\\": \\"1\\"
+            assume_role_policy_document=\"\"\"{
+          \\"Statement\\": [
+            {
+              \\"Action\\": \\"sts:AssumeRole\\",
+              \\"Effect\\": \\"Allow\\",
+              \\"Principal\\": {
+                \\"Service\\": [
+                  \\"apigateway.aliyuncs.com\\",
+                  \\"ecs.aliyuncs.com\\"
+                ]
+              }
             }
+          ],
+          \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a role test.")
         default = random.Integer("default",
@@ -276,22 +276,22 @@ class RolePolicyAttachment(pulumi.CustomResource):
             max=99999)
         policy = alicloud.ram.Policy("policy",
             policy_name=f"tf-example-{default['result']}",
-            policy_document=\"\"\"  {
-            \\"Statement\\": [
-              {
-                \\"Action\\": [
-                  \\"oss:ListObjects\\",
-                  \\"oss:GetObject\\"
-                ],
-                \\"Effect\\": \\"Allow\\",
-                \\"Resource\\": [
-                  \\"acs:oss:*:*:mybucket\\",
-                  \\"acs:oss:*:*:mybucket/*\\"
-                ]
-              }
-            ],
-              \\"Version\\": \\"1\\"
-          }
+            policy_document=\"\"\"{
+          \\"Statement\\": [
+            {
+              \\"Action\\": [
+                \\"oss:ListObjects\\",
+                \\"oss:GetObject\\"
+              ],
+              \\"Effect\\": \\"Allow\\",
+              \\"Resource\\": [
+                \\"acs:oss:*:*:mybucket\\",
+                \\"acs:oss:*:*:mybucket/*\\"
+              ]
+            }
+          ],
+            \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a policy test")
         attach = alicloud.ram.RolePolicyAttachment("attach",
@@ -368,7 +368,7 @@ class RolePolicyAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] role_name: The RAM role name.
@@ -406,7 +406,7 @@ class RolePolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy type.
+        Policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """

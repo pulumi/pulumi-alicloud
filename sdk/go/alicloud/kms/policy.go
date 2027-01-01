@@ -140,7 +140,7 @@ import (
 type Policy struct {
 	pulumi.CustomResourceState
 
-	// Network Rules in JSON struct.
+	// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
 	AccessControlRules pulumi.StringOutput `pulumi:"accessControlRules"`
 	// Description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -199,7 +199,7 @@ func GetPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Policy resources.
 type policyState struct {
-	// Network Rules in JSON struct.
+	// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
 	AccessControlRules *string `pulumi:"accessControlRules"`
 	// Description.
 	Description *string `pulumi:"description"`
@@ -214,7 +214,7 @@ type policyState struct {
 }
 
 type PolicyState struct {
-	// Network Rules in JSON struct.
+	// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
 	AccessControlRules pulumi.StringPtrInput
 	// Description.
 	Description pulumi.StringPtrInput
@@ -239,7 +239,7 @@ func PolicyExists(ctx *pulumi.Context,
 }
 
 type policyArgs struct {
-	// Network Rules in JSON struct.
+	// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
 	AccessControlRules string `pulumi:"accessControlRules"`
 	// Description.
 	Description *string `pulumi:"description"`
@@ -255,7 +255,7 @@ type policyArgs struct {
 
 // The set of arguments for constructing a Policy resource.
 type PolicyArgs struct {
-	// Network Rules in JSON struct.
+	// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
 	AccessControlRules pulumi.StringInput
 	// Description.
 	Description pulumi.StringPtrInput
@@ -356,7 +356,7 @@ func (o PolicyOutput) ToPolicyOutputWithContext(ctx context.Context) PolicyOutpu
 	return o
 }
 
-// Network Rules in JSON struct.
+// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
 func (o PolicyOutput) AccessControlRules() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.AccessControlRules }).(pulumi.StringOutput)
 }

@@ -31,14 +31,14 @@ public final class DefenseRuleConfigRateLimitStatusArgs extends com.pulumi.resou
     }
 
     /**
-     * The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+     * The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
      * 
      */
     @Import(name="count")
     private @Nullable Output<Integer> count;
 
     /**
-     * @return The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+     * @return The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
      * 
      */
     public Optional<Output<Integer>> count() {
@@ -46,14 +46,14 @@ public final class DefenseRuleConfigRateLimitStatusArgs extends com.pulumi.resou
     }
 
     /**
-     * The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+     * The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
      * 
      */
     @Import(name="ratio")
     private @Nullable Output<Integer> ratio;
 
     /**
-     * @return The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+     * @return The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
      * 
      */
     public Optional<Output<Integer>> ratio() {
@@ -108,7 +108,7 @@ public final class DefenseRuleConfigRateLimitStatusArgs extends com.pulumi.resou
         }
 
         /**
-         * @param count The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+         * @param count The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class DefenseRuleConfigRateLimitStatusArgs extends com.pulumi.resou
         }
 
         /**
-         * @param count The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+         * @param count The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class DefenseRuleConfigRateLimitStatusArgs extends com.pulumi.resou
         }
 
         /**
-         * @param ratio The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+         * @param ratio The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class DefenseRuleConfigRateLimitStatusArgs extends com.pulumi.resou
         }
 
         /**
-         * @param ratio The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+         * @param ratio The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
          * 
          * @return builder
          * 

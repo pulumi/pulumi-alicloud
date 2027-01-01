@@ -199,15 +199,15 @@ type ForwardingRule struct {
 
 	// The ID of the Global Accelerator instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
-	// The ID of the Forwarding Rule.
+	// (String) The ID of the Forwarding Rule.
 	ForwardingRuleId pulumi.StringOutput `pulumi:"forwardingRuleId"`
 	// Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
 	ForwardingRuleName pulumi.StringPtrOutput `pulumi:"forwardingRuleName"`
-	// The status of the Forwarding Rule.
+	// (String) The status of the Forwarding Rule.
 	ForwardingRuleStatus pulumi.StringOutput `pulumi:"forwardingRuleStatus"`
 	// The ID of the listener.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// Forwarding policy priority.
+	// Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
 	Priority pulumi.IntOutput `pulumi:"priority"`
 	// Forward action. See `ruleActions` below.
 	RuleActions ForwardingRuleRuleActionArrayOutput `pulumi:"ruleActions"`
@@ -259,15 +259,15 @@ func GetForwardingRule(ctx *pulumi.Context,
 type forwardingRuleState struct {
 	// The ID of the Global Accelerator instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The ID of the Forwarding Rule.
+	// (String) The ID of the Forwarding Rule.
 	ForwardingRuleId *string `pulumi:"forwardingRuleId"`
 	// Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
 	ForwardingRuleName *string `pulumi:"forwardingRuleName"`
-	// The status of the Forwarding Rule.
+	// (String) The status of the Forwarding Rule.
 	ForwardingRuleStatus *string `pulumi:"forwardingRuleStatus"`
 	// The ID of the listener.
 	ListenerId *string `pulumi:"listenerId"`
-	// Forwarding policy priority.
+	// Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
 	Priority *int `pulumi:"priority"`
 	// Forward action. See `ruleActions` below.
 	RuleActions []ForwardingRuleRuleAction `pulumi:"ruleActions"`
@@ -278,15 +278,15 @@ type forwardingRuleState struct {
 type ForwardingRuleState struct {
 	// The ID of the Global Accelerator instance.
 	AcceleratorId pulumi.StringPtrInput
-	// The ID of the Forwarding Rule.
+	// (String) The ID of the Forwarding Rule.
 	ForwardingRuleId pulumi.StringPtrInput
 	// Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
 	ForwardingRuleName pulumi.StringPtrInput
-	// The status of the Forwarding Rule.
+	// (String) The status of the Forwarding Rule.
 	ForwardingRuleStatus pulumi.StringPtrInput
 	// The ID of the listener.
 	ListenerId pulumi.StringPtrInput
-	// Forwarding policy priority.
+	// Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
 	Priority pulumi.IntPtrInput
 	// Forward action. See `ruleActions` below.
 	RuleActions ForwardingRuleRuleActionArrayInput
@@ -311,7 +311,7 @@ type forwardingRuleArgs struct {
 	ForwardingRuleName *string `pulumi:"forwardingRuleName"`
 	// The ID of the listener.
 	ListenerId string `pulumi:"listenerId"`
-	// Forwarding policy priority.
+	// Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
 	Priority *int `pulumi:"priority"`
 	// Forward action. See `ruleActions` below.
 	RuleActions []ForwardingRuleRuleAction `pulumi:"ruleActions"`
@@ -327,7 +327,7 @@ type ForwardingRuleArgs struct {
 	ForwardingRuleName pulumi.StringPtrInput
 	// The ID of the listener.
 	ListenerId pulumi.StringInput
-	// Forwarding policy priority.
+	// Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
 	Priority pulumi.IntPtrInput
 	// Forward action. See `ruleActions` below.
 	RuleActions ForwardingRuleRuleActionArrayInput
@@ -427,7 +427,7 @@ func (o ForwardingRuleOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Forwarding Rule.
+// (String) The ID of the Forwarding Rule.
 func (o ForwardingRuleOutput) ForwardingRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringOutput { return v.ForwardingRuleId }).(pulumi.StringOutput)
 }
@@ -437,7 +437,7 @@ func (o ForwardingRuleOutput) ForwardingRuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringPtrOutput { return v.ForwardingRuleName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Forwarding Rule.
+// (String) The status of the Forwarding Rule.
 func (o ForwardingRuleOutput) ForwardingRuleStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringOutput { return v.ForwardingRuleStatus }).(pulumi.StringOutput)
 }
@@ -447,7 +447,7 @@ func (o ForwardingRuleOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// Forwarding policy priority.
+// Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
 func (o ForwardingRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetWebLockConfigsResult {
     /**
-     * @return A list of Web Lock Config Entries. Each element contains the following attributes:
+     * @return A list of Web Lock Config Entries.
      * 
      */
     private List<GetWebLockConfigsConfig> configs;
@@ -26,7 +26,7 @@ public final class GetWebLockConfigsResult {
      */
     private String id;
     /**
-     * @return A list of Web Lock Config IDs.
+     * @return (List) A list of Web Lock Config IDs.
      * 
      */
     private List<String> ids;
@@ -40,7 +40,7 @@ public final class GetWebLockConfigsResult {
 
     private GetWebLockConfigsResult() {}
     /**
-     * @return A list of Web Lock Config Entries. Each element contains the following attributes:
+     * @return A list of Web Lock Config Entries.
      * 
      */
     public List<GetWebLockConfigsConfig> configs() {
@@ -54,7 +54,7 @@ public final class GetWebLockConfigsResult {
         return this.id;
     }
     /**
-     * @return A list of Web Lock Config IDs.
+     * @return (List) A list of Web Lock Config IDs.
      * 
      */
     public List<String> ids() {

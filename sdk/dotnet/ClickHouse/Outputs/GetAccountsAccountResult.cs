@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetAccountsAccountResult
     {
         /// <summary>
-        /// In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+        /// (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
         /// </summary>
         public readonly string AccountDescription;
         /// <summary>
-        /// Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+        /// (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// The Valid Account type: `Normal`, `Super`.
+        /// (String) The Valid Account type: `Normal`, `Super`.
         /// </summary>
         public readonly string AccountType;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The ID of the Account. Its value is same as Queue Name.
+        /// (String) The ID of the Account. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
         /// </summary>
         public readonly string Status;
 

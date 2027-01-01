@@ -393,16 +393,16 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Members. Each element contains the following attributes:
+        /// A list of Members.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMembersMemberResult> Members;
         /// <summary>
-        /// The name of the namespace.
+        /// (String) The name of the namespace.
         /// </summary>
         public readonly string Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// The workspace ID.
+        /// (String) The workspace ID.
         /// </summary>
         public readonly string ResourceId;
 

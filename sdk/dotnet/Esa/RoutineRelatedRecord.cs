@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The record ID.
+        /// (Int) The record ID.
         /// </summary>
         [Output("recordId")]
         public Output<int> RecordId { get; private set; } = null!;
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.282.0) site name.
+        /// (String, Available since v1.282.0) site name.
         /// </summary>
         [Output("siteName")]
         public Output<string> SiteName { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The record ID.
+        /// (Int) The record ID.
         /// </summary>
         [Input("recordId")]
         public Input<int>? RecordId { get; set; }
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// (Available since v1.282.0) site name.
+        /// (String, Available since v1.282.0) site name.
         /// </summary>
         [Input("siteName")]
         public Input<string>? SiteName { get; set; }

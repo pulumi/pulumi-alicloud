@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsLaunchTemplatesTemplateNetworkInterface {
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     private String description;
     /**
-     * @return System disk name.
+     * @return (String) System disk name.
      * 
      */
     private String name;
     /**
-     * @return The primary private IP address of the ENI.
+     * @return (String) The primary private IP address of the ENI.
      * 
      */
     private String primaryIp;
     /**
-     * @return The security group ID must be one in the same VPC.
+     * @return (String) The security group ID must be one in the same VPC.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+     * @return (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
      * 
      */
     private String vswitchId;
 
     private GetEcsLaunchTemplatesTemplateNetworkInterface() {}
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return System disk name.
+     * @return (String) System disk name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The primary private IP address of the ENI.
+     * @return (String) The primary private IP address of the ENI.
      * 
      */
     public String primaryIp() {
         return this.primaryIp;
     }
     /**
-     * @return The security group ID must be one in the same VPC.
+     * @return (String) The security group ID must be one in the same VPC.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+     * @return (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
      * 
      */
     public String vswitchId() {

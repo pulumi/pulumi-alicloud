@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the retention policy.
+        /// (String) The ID of the retention policy.
         /// </summary>
         [Output("wormId")]
         public Output<string> WormId { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the retention policy.
+        /// (String) The ID of the retention policy.
         /// </summary>
         [Input("wormId")]
         public Input<string>? WormId { get; set; }

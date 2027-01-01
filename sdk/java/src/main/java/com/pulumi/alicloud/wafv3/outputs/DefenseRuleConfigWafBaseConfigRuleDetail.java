@@ -18,7 +18,7 @@ public final class DefenseRuleConfigWafBaseConfigRuleDetail {
      */
     private @Nullable String ruleAction;
     /**
-     * @return The protection rule ID.
+     * @return (Int) The protection rule ID.
      * 
      */
     private @Nullable String ruleId;
@@ -37,7 +37,7 @@ public final class DefenseRuleConfigWafBaseConfigRuleDetail {
         return Optional.ofNullable(this.ruleAction);
     }
     /**
-     * @return The protection rule ID.
+     * @return (Int) The protection rule ID.
      * 
      */
     public Optional<String> ruleId() {

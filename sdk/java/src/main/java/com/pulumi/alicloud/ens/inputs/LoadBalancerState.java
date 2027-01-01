@@ -33,14 +33,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation Time (UTC) of the load balancing instance.
+     * (String) The creation Time (UTC) of the load balancing instance.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation Time (UTC) of the load balancing instance.
+     * @return (String) The creation Time (UTC) of the load balancing instance.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -108,14 +108,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * @return Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -123,14 +123,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the SLB instance.
+     * (String) The status of the SLB instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the SLB instance.
+     * @return (String) The status of the SLB instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -216,7 +216,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation Time (UTC) of the load balancing instance.
+         * @param createTime (String) The creation Time (UTC) of the load balancing instance.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation Time (UTC) of the load balancing instance.
+         * @param createTime (String) The creation Time (UTC) of the load balancing instance.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+         * @param paymentType Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the SLB instance.
+         * @param status (String) The status of the SLB instance.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the SLB instance.
+         * @param status (String) The status of the SLB instance.
          * 
          * @return builder
          * 

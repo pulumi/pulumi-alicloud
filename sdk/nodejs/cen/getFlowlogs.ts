@@ -109,7 +109,7 @@ export interface GetFlowlogsArgs {
      */
     ids?: string[];
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      */
     interval?: number;
     /**
@@ -141,7 +141,7 @@ export interface GetFlowlogsArgs {
      */
     regionId?: string;
     /**
-     * The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      */
     status?: string;
     /**
@@ -155,27 +155,27 @@ export interface GetFlowlogsArgs {
  */
 export interface GetFlowlogsResult {
     /**
-     * The ID of Cen instance.
+     * (String) The ID of Cen instance.
      */
     readonly cenId?: string;
     /**
-     * The description of the flowlog.
+     * (String) The description of the flowlog.
      */
     readonly description?: string;
     /**
-     * The ID of FlowLog.
+     * (String) The ID of FlowLog.
      */
     readonly flowLogId?: string;
     /**
-     * The name of the flowlog.
+     * (String) The name of the flowlog.
      */
     readonly flowLogName?: string;
     /**
-     * (Available since v1.236.0) Flowlog Version.
+     * (String, Available since v1.236.0) Flowlog Version.
      */
     readonly flowLogVersion?: string;
     /**
-     * A list of Flow Log Entries. Each element contains the following attributes:
+     * A list of Flow Log Entries.
      */
     readonly flowlogs: outputs.cen.GetFlowlogsFlowlog[];
     /**
@@ -183,39 +183,39 @@ export interface GetFlowlogsResult {
      */
     readonly id: string;
     /**
-     * A list of Flow Log IDs.
+     * (List) A list of Flow Log IDs.
      */
     readonly ids: string[];
     /**
-     * (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      */
     readonly interval?: number;
     /**
-     * The LogStore that stores the flowlog.
+     * (String) The LogStore that stores the flowlog.
      */
     readonly logStoreName?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Flow Logs.
+     * (List) A list of name of Flow Logs.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The Project that stores the flowlog.
+     * (String) The Project that stores the flowlog.
      */
     readonly projectName?: string;
     /**
-     * (Available since v1.236.0) Region Id.
+     * (String, Available since v1.236.0) Region Id.
      */
     readonly regionId?: string;
     /**
-     * The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      */
     readonly status?: string;
     /**
-     * (Available since v1.236.0) Transit Router ID.
+     * (String, Available since v1.236.0) Transit Router ID.
      */
     readonly transitRouterId?: string;
 }
@@ -322,7 +322,7 @@ export interface GetFlowlogsOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      */
     interval?: pulumi.Input<number | undefined>;
     /**
@@ -354,7 +354,7 @@ export interface GetFlowlogsOutputArgs {
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      */
     status?: pulumi.Input<string | undefined>;
     /**

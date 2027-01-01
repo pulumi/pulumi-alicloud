@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.142.0+.
+// > **NOTE:** Available since v1.142.0+.
 //
 // ## Example Usage
 //
@@ -100,16 +100,21 @@ type GetIpv6GatewaysArgs struct {
 
 // A collection of values returned by getIpv6Gateways.
 type GetIpv6GatewaysResult struct {
+	// A list of Vpc Ipv6 Gateways.
 	Gateways []GetIpv6GatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
-	Id              string   `pulumi:"id"`
-	Ids             []string `pulumi:"ids"`
-	Ipv6GatewayName *string  `pulumi:"ipv6GatewayName"`
-	NameRegex       *string  `pulumi:"nameRegex"`
-	Names           []string `pulumi:"names"`
-	OutputFile      *string  `pulumi:"outputFile"`
-	Status          *string  `pulumi:"status"`
-	VpcId           *string  `pulumi:"vpcId"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The name of the IPv6 gateway.
+	Ipv6GatewayName *string `pulumi:"ipv6GatewayName"`
+	NameRegex       *string `pulumi:"nameRegex"`
+	// (List) A list of Ipv6 Gateway names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+	Status *string `pulumi:"status"`
+	// (String) The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 func GetIpv6GatewaysOutput(ctx *pulumi.Context, args GetIpv6GatewaysOutputArgs, opts ...pulumi.InvokeOption) GetIpv6GatewaysResultOutput {
@@ -152,6 +157,7 @@ func (o GetIpv6GatewaysResultOutput) ToGetIpv6GatewaysResultOutputWithContext(ct
 	return o
 }
 
+// A list of Vpc Ipv6 Gateways.
 func (o GetIpv6GatewaysResultOutput) Gateways() GetIpv6GatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) []GetIpv6GatewaysGateway { return v.Gateways }).(GetIpv6GatewaysGatewayArrayOutput)
 }
@@ -165,6 +171,7 @@ func (o GetIpv6GatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The name of the IPv6 gateway.
 func (o GetIpv6GatewaysResultOutput) Ipv6GatewayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) *string { return v.Ipv6GatewayName }).(pulumi.StringPtrOutput)
 }
@@ -173,6 +180,7 @@ func (o GetIpv6GatewaysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Ipv6 Gateway names.
 func (o GetIpv6GatewaysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -181,10 +189,12 @@ func (o GetIpv6GatewaysResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
 func (o GetIpv6GatewaysResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
 func (o GetIpv6GatewaysResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

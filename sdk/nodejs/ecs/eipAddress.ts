@@ -124,7 +124,7 @@ export class EipAddress extends pulumi.CustomResource {
      */
     declare public readonly bandwidth: pulumi.Output<string>;
     /**
-     * The time when the EIP was created.
+     * (String) The time when the EIP was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -146,7 +146,7 @@ export class EipAddress extends pulumi.CustomResource {
      */
     declare public readonly highDefinitionMonitorLogStatus: pulumi.Output<string>;
     /**
-     * . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      *
      * @deprecated Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.
      */
@@ -166,7 +166,7 @@ export class EipAddress extends pulumi.CustomResource {
      */
     declare public readonly ipAddress: pulumi.Output<string>;
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      *
@@ -199,17 +199,17 @@ export class EipAddress extends pulumi.CustomResource {
      */
     declare public readonly mode: pulumi.Output<string>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+     * . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The network type. By default, this value is set to `public`, which specifies the public network type.
+     * The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      */
     declare public readonly netmode: pulumi.Output<string>;
     /**
-     * The billing method of the EIP. Valid values:
+     * The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      *
@@ -245,7 +245,7 @@ export class EipAddress extends pulumi.CustomResource {
      */
     declare public readonly securityProtectionTypes: pulumi.Output<string[] | undefined>;
     /**
-     * The state of the EIP.
+     * (String) The state of the EIP.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -368,7 +368,7 @@ export interface EipAddressState {
      */
     bandwidth?: pulumi.Input<string | undefined>;
     /**
-     * The time when the EIP was created.
+     * (String) The time when the EIP was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -390,7 +390,7 @@ export interface EipAddressState {
      */
     highDefinitionMonitorLogStatus?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      *
      * @deprecated Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.
      */
@@ -410,7 +410,7 @@ export interface EipAddressState {
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      *
@@ -443,17 +443,17 @@ export interface EipAddressState {
      */
     mode?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+     * . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The network type. By default, this value is set to `public`, which specifies the public network type.
+     * The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      */
     netmode?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the EIP. Valid values:
+     * The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      *
@@ -489,7 +489,7 @@ export interface EipAddressState {
      */
     securityProtectionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The state of the EIP.
+     * (String) The state of the EIP.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -556,7 +556,7 @@ export interface EipAddressArgs {
      */
     highDefinitionMonitorLogStatus?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      *
      * @deprecated Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.
      */
@@ -576,7 +576,7 @@ export interface EipAddressArgs {
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      *
@@ -609,17 +609,17 @@ export interface EipAddressArgs {
      */
     mode?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+     * . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The network type. By default, this value is set to `public`, which specifies the public network type.
+     * The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      */
     netmode?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the EIP. Valid values:
+     * The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      *

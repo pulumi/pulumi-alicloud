@@ -105,6 +105,7 @@ public class PublicIpAddressPoolCidrBlock extends com.pulumi.resources.CustomRes
     }
     /**
      * IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     * 
      * &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      * 
      */
@@ -113,6 +114,7 @@ public class PublicIpAddressPoolCidrBlock extends com.pulumi.resources.CustomRes
 
     /**
      * @return IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     * 
      * &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      * 
      */
@@ -120,14 +122,14 @@ public class PublicIpAddressPoolCidrBlock extends com.pulumi.resources.CustomRes
         return Codegen.optional(this.cidrMask);
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -148,14 +150,14 @@ public class PublicIpAddressPoolCidrBlock extends com.pulumi.resources.CustomRes
         return this.publicIpAddressPoolId;
     }
     /**
-     * The status of the VPC Public Ip Address Pool Cidr Block.
+     * (String) The status of the VPC Public Ip Address Pool Cidr Block.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the VPC Public Ip Address Pool Cidr Block.
+     * @return (String) The status of the VPC Public Ip Address Pool Cidr Block.
      * 
      */
     public Output<String> status() {

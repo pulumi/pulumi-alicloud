@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetOpenSourceAccountsAccountResult
     {
         /// <summary>
-        /// Description.
+        /// (String) Description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// User password.
+        /// (Sensitive, String) User password.
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// User name.
+        /// (String) User name.
         /// </summary>
         public readonly string UserName;
 

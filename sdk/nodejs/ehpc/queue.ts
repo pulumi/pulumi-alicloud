@@ -200,8 +200,6 @@ import * as utilities from "../utilities";
  *             version: "1.0",
  *         },
  *     },
- * }, {
- *     dependsOn: [queueMinimalExampleAccessRule],
  * });
  * const _default = new alicloud.ehpc.Queue("default", {
  *     clusterId: queueMinimalClusterExample.id,
@@ -260,7 +258,7 @@ export class Queue extends pulumi.CustomResource {
 
     /**
      * The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
@@ -268,7 +266,7 @@ export class Queue extends pulumi.CustomResource {
      */
     declare public readonly computeNodes: pulumi.Output<outputs.ehpc.QueueComputeNode[]>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -371,7 +369,7 @@ export class Queue extends pulumi.CustomResource {
 export interface QueueState {
     /**
      * The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
@@ -379,7 +377,7 @@ export interface QueueState {
      */
     computeNodes?: pulumi.Input<pulumi.Input<inputs.ehpc.QueueComputeNode>[] | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -436,7 +434,7 @@ export interface QueueState {
 export interface QueueArgs {
     /**
      * The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**

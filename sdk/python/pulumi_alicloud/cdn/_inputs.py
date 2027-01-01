@@ -484,7 +484,7 @@ class DomainNewSourceArgsDict(TypedDict):
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+    The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
     """
     weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -503,7 +503,7 @@ class DomainNewSourceArgs:
         :param pulumi.Input[_builtins.str] content: The address of source. Valid values can be ip or doaminName. Each item's `content` can not be repeated.
         :param pulumi.Input[_builtins.int] port: The port of source. Valid values are `443` and `80`. Default value is `80`.
         :param pulumi.Input[_builtins.int] priority: Priority of the source. Valid values are `0` and `100`. Default value is `20`.
-        :param pulumi.Input[_builtins.str] type: The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+        :param pulumi.Input[_builtins.str] type: The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
         :param pulumi.Input[_builtins.int] weight: Weight of the source. Valid values are from `0` to `100`. Default value is `10`, but if type is `ipaddr`, the value can only be `10`.
         """
         if content is not None:
@@ -557,7 +557,7 @@ class DomainNewSourceArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+        The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
         """
         return pulumi.get(self, "type")
 

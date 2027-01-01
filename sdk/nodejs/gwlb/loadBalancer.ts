@@ -117,7 +117,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly addressIpVersion: pulumi.Output<string>;
     /**
-     * The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+     * (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -135,7 +135,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The GWLB instance status.
+     * (String) The GWLB instance status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -207,7 +207,7 @@ export interface LoadBalancerState {
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
-     * The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+     * (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -225,7 +225,7 @@ export interface LoadBalancerState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The GWLB instance status.
+     * (String) The GWLB instance status.
      */
     status?: pulumi.Input<string | undefined>;
     /**

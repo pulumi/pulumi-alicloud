@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> TotalActiveUsers { get; private set; } = null!;
 
         /// <summary>
-        /// The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+        /// (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
         /// </summary>
         [Output("waitingRoomEventId")]
         public Output<int> WaitingRoomEventId { get; private set; } = null!;
@@ -513,7 +513,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? TotalActiveUsers { get; set; }
 
         /// <summary>
-        /// The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+        /// (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
         /// </summary>
         [Input("waitingRoomEventId")]
         public Input<int>? WaitingRoomEventId { get; set; }

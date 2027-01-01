@@ -198,11 +198,11 @@ func (o DedicatedPropreHostEcsClassListArrayOutput) Index(i pulumi.IntInput) Ded
 }
 
 type GetDedicatedHostAccountsAccount struct {
-	// The name of the Dedicated host account.
+	// (String) The name of the Dedicated host account.
 	AccountName string `pulumi:"accountName"`
-	// The ID of the Dedicated host.
+	// The ID of the host.
 	DedicatedHostId string `pulumi:"dedicatedHostId"`
-	// The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
+	// (String) The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
 	Id string `pulumi:"id"`
 }
 
@@ -218,11 +218,11 @@ type GetDedicatedHostAccountsAccountInput interface {
 }
 
 type GetDedicatedHostAccountsAccountArgs struct {
-	// The name of the Dedicated host account.
+	// (String) The name of the Dedicated host account.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// The ID of the Dedicated host.
+	// The ID of the host.
 	DedicatedHostId pulumi.StringInput `pulumi:"dedicatedHostId"`
-	// The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
+	// (String) The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -277,17 +277,17 @@ func (o GetDedicatedHostAccountsAccountOutput) ToGetDedicatedHostAccountsAccount
 	return o
 }
 
-// The name of the Dedicated host account.
+// (String) The name of the Dedicated host account.
 func (o GetDedicatedHostAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The ID of the Dedicated host.
+// The ID of the host.
 func (o GetDedicatedHostAccountsAccountOutput) DedicatedHostId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostAccountsAccount) string { return v.DedicatedHostId }).(pulumi.StringOutput)
 }
 
-// The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
+// (String) The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
 func (o GetDedicatedHostAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -313,61 +313,61 @@ func (o GetDedicatedHostAccountsAccountArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetDedicatedHostGroupsGroup struct {
-	// The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+	// (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy string `pulumi:"allocationPolicy"`
-	// The Bastion Instance id of the Dedicated Host Group.
+	// (String) The Bastion Instance id of the Dedicated Host Group.
 	BastionInstanceId string `pulumi:"bastionInstanceId"`
-	// The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
+	// (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocateRation float64 `pulumi:"cpuAllocateRation"`
-	// The CPU Allocated Amount of the Dedicated Host Group.
+	// (Float) The CPU Allocated Amount of the Dedicated Host Group.
 	CpuAllocatedAmount float64 `pulumi:"cpuAllocatedAmount"`
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio int `pulumi:"cpuAllocationRatio"`
-	// The Created Time of the Dedicated Host Group.
+	// (String) The Created Time of the Dedicated Host Group.
 	CreateTime string `pulumi:"createTime"`
 	// The Dedicated Host Count Group by Host Type of the Dedicated Host Group.
 	DedicatedHostCountGroupByHostTypes []GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostType `pulumi:"dedicatedHostCountGroupByHostTypes"`
-	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+	// (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc string `pulumi:"dedicatedHostGroupDesc"`
-	// Dedicated Host Group ID.
+	// (String) Dedicated Host Group ID.
 	DedicatedHostGroupId string `pulumi:"dedicatedHostGroupId"`
-	// The Deployment Type of the Dedicated Host Group.
+	// (String) The Deployment Type of the Dedicated Host Group.
 	DeployType string `pulumi:"deployType"`
-	// The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	DiskAllocateRation float64 `pulumi:"diskAllocateRation"`
-	// The Disk Allocated Amount of the Dedicated Host Group.
+	// (Float) The Disk Allocated Amount of the Dedicated Host Group.
 	DiskAllocatedAmount float64 `pulumi:"diskAllocatedAmount"`
-	// The Disk Allocation Ratio of the Dedicated Host Group.
+	// (Int) The Disk Allocation Ratio of the Dedicated Host Group.
 	DiskAllocationRatio int `pulumi:"diskAllocationRatio"`
-	// The DiskUsedAmount of the Dedicated Host Group.
+	// (Float) The DiskUsedAmount of the Dedicated Host Group.
 	DiskUsedAmount float64 `pulumi:"diskUsedAmount"`
-	// The DiskUtility of the Dedicated Host Group.
+	// (Float) The DiskUtility of the Dedicated Host Group.
 	DiskUtility float64 `pulumi:"diskUtility"`
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+	// Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
 	Engine string `pulumi:"engine"`
-	// The Total Host Number  of the Dedicated Host Group.
+	// (Int) The Total Host Number  of the Dedicated Host Group.
 	HostNumber int `pulumi:"hostNumber"`
-	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+	// (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy string `pulumi:"hostReplacePolicy"`
-	// The ID of the Dedicated Host Group.
+	// (String) The ID of the Dedicated Host Group.
 	Id string `pulumi:"id"`
-	// The Total Instance Number of the Dedicated Host Group.
+	// (Int) The Total Instance Number of the Dedicated Host Group.
 	InstanceNumber int `pulumi:"instanceNumber"`
-	// The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
+	// (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
 	MemAllocateRation float64 `pulumi:"memAllocateRation"`
-	// The MemAllocatedAmount of the Dedicated Host Group.
+	// (Float) The MemAllocatedAmount of the Dedicated Host Group.
 	MemAllocatedAmount float64 `pulumi:"memAllocatedAmount"`
-	// The Memory Allocation Ratio of the Dedicated Host Group.
+	// (Int) The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio int `pulumi:"memAllocationRatio"`
-	// The MemUsedAmount of the Dedicated Host Group.
+	// (Float) The MemUsedAmount of the Dedicated Host Group.
 	MemUsedAmount float64 `pulumi:"memUsedAmount"`
-	// The Mem Utility of the Dedicated Host Group.
+	// (Float) The Mem Utility of the Dedicated Host Group.
 	MemUtility float64 `pulumi:"memUtility"`
-	// The Text of the Dedicated Host Group.
+	// (String) The Text of the Dedicated Host Group.
 	Text string `pulumi:"text"`
-	// The virtual private cloud (VPC) ID of the dedicated cluster.
+	// (String) The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId string `pulumi:"vpcId"`
-	// The ZoneIDList of the Dedicated Host Group.
+	// (List) The list of zone IDs of the Dedicated Host Group.
 	ZoneIdLists []GetDedicatedHostGroupsGroupZoneIdList `pulumi:"zoneIdLists"`
 }
 
@@ -383,61 +383,61 @@ type GetDedicatedHostGroupsGroupInput interface {
 }
 
 type GetDedicatedHostGroupsGroupArgs struct {
-	// The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+	// (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy pulumi.StringInput `pulumi:"allocationPolicy"`
-	// The Bastion Instance id of the Dedicated Host Group.
+	// (String) The Bastion Instance id of the Dedicated Host Group.
 	BastionInstanceId pulumi.StringInput `pulumi:"bastionInstanceId"`
-	// The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
+	// (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocateRation pulumi.Float64Input `pulumi:"cpuAllocateRation"`
-	// The CPU Allocated Amount of the Dedicated Host Group.
+	// (Float) The CPU Allocated Amount of the Dedicated Host Group.
 	CpuAllocatedAmount pulumi.Float64Input `pulumi:"cpuAllocatedAmount"`
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio pulumi.IntInput `pulumi:"cpuAllocationRatio"`
-	// The Created Time of the Dedicated Host Group.
+	// (String) The Created Time of the Dedicated Host Group.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The Dedicated Host Count Group by Host Type of the Dedicated Host Group.
 	DedicatedHostCountGroupByHostTypes GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeArrayInput `pulumi:"dedicatedHostCountGroupByHostTypes"`
-	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+	// (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc pulumi.StringInput `pulumi:"dedicatedHostGroupDesc"`
-	// Dedicated Host Group ID.
+	// (String) Dedicated Host Group ID.
 	DedicatedHostGroupId pulumi.StringInput `pulumi:"dedicatedHostGroupId"`
-	// The Deployment Type of the Dedicated Host Group.
+	// (String) The Deployment Type of the Dedicated Host Group.
 	DeployType pulumi.StringInput `pulumi:"deployType"`
-	// The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	DiskAllocateRation pulumi.Float64Input `pulumi:"diskAllocateRation"`
-	// The Disk Allocated Amount of the Dedicated Host Group.
+	// (Float) The Disk Allocated Amount of the Dedicated Host Group.
 	DiskAllocatedAmount pulumi.Float64Input `pulumi:"diskAllocatedAmount"`
-	// The Disk Allocation Ratio of the Dedicated Host Group.
+	// (Int) The Disk Allocation Ratio of the Dedicated Host Group.
 	DiskAllocationRatio pulumi.IntInput `pulumi:"diskAllocationRatio"`
-	// The DiskUsedAmount of the Dedicated Host Group.
+	// (Float) The DiskUsedAmount of the Dedicated Host Group.
 	DiskUsedAmount pulumi.Float64Input `pulumi:"diskUsedAmount"`
-	// The DiskUtility of the Dedicated Host Group.
+	// (Float) The DiskUtility of the Dedicated Host Group.
 	DiskUtility pulumi.Float64Input `pulumi:"diskUtility"`
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+	// Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The Total Host Number  of the Dedicated Host Group.
+	// (Int) The Total Host Number  of the Dedicated Host Group.
 	HostNumber pulumi.IntInput `pulumi:"hostNumber"`
-	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+	// (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy pulumi.StringInput `pulumi:"hostReplacePolicy"`
-	// The ID of the Dedicated Host Group.
+	// (String) The ID of the Dedicated Host Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Total Instance Number of the Dedicated Host Group.
+	// (Int) The Total Instance Number of the Dedicated Host Group.
 	InstanceNumber pulumi.IntInput `pulumi:"instanceNumber"`
-	// The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
+	// (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
 	MemAllocateRation pulumi.Float64Input `pulumi:"memAllocateRation"`
-	// The MemAllocatedAmount of the Dedicated Host Group.
+	// (Float) The MemAllocatedAmount of the Dedicated Host Group.
 	MemAllocatedAmount pulumi.Float64Input `pulumi:"memAllocatedAmount"`
-	// The Memory Allocation Ratio of the Dedicated Host Group.
+	// (Int) The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio pulumi.IntInput `pulumi:"memAllocationRatio"`
-	// The MemUsedAmount of the Dedicated Host Group.
+	// (Float) The MemUsedAmount of the Dedicated Host Group.
 	MemUsedAmount pulumi.Float64Input `pulumi:"memUsedAmount"`
-	// The Mem Utility of the Dedicated Host Group.
+	// (Float) The Mem Utility of the Dedicated Host Group.
 	MemUtility pulumi.Float64Input `pulumi:"memUtility"`
-	// The Text of the Dedicated Host Group.
+	// (String) The Text of the Dedicated Host Group.
 	Text pulumi.StringInput `pulumi:"text"`
-	// The virtual private cloud (VPC) ID of the dedicated cluster.
+	// (String) The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ZoneIDList of the Dedicated Host Group.
+	// (List) The list of zone IDs of the Dedicated Host Group.
 	ZoneIdLists GetDedicatedHostGroupsGroupZoneIdListArrayInput `pulumi:"zoneIdLists"`
 }
 
@@ -492,32 +492,32 @@ func (o GetDedicatedHostGroupsGroupOutput) ToGetDedicatedHostGroupsGroupOutputWi
 	return o
 }
 
-// The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+// (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 func (o GetDedicatedHostGroupsGroupOutput) AllocationPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.AllocationPolicy }).(pulumi.StringOutput)
 }
 
-// The Bastion Instance id of the Dedicated Host Group.
+// (String) The Bastion Instance id of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) BastionInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.BastionInstanceId }).(pulumi.StringOutput)
 }
 
-// The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
+// (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
 func (o GetDedicatedHostGroupsGroupOutput) CpuAllocateRation() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.CpuAllocateRation }).(pulumi.Float64Output)
 }
 
-// The CPU Allocated Amount of the Dedicated Host Group.
+// (Float) The CPU Allocated Amount of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) CpuAllocatedAmount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.CpuAllocatedAmount }).(pulumi.Float64Output)
 }
 
-// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+// (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 func (o GetDedicatedHostGroupsGroupOutput) CpuAllocationRatio() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) int { return v.CpuAllocationRatio }).(pulumi.IntOutput)
 }
 
-// The Created Time of the Dedicated Host Group.
+// (String) The Created Time of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -529,107 +529,107 @@ func (o GetDedicatedHostGroupsGroupOutput) DedicatedHostCountGroupByHostTypes() 
 	}).(GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeArrayOutput)
 }
 
-// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+// (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 func (o GetDedicatedHostGroupsGroupOutput) DedicatedHostGroupDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.DedicatedHostGroupDesc }).(pulumi.StringOutput)
 }
 
-// Dedicated Host Group ID.
+// (String) Dedicated Host Group ID.
 func (o GetDedicatedHostGroupsGroupOutput) DedicatedHostGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.DedicatedHostGroupId }).(pulumi.StringOutput)
 }
 
-// The Deployment Type of the Dedicated Host Group.
+// (String) The Deployment Type of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) DeployType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.DeployType }).(pulumi.StringOutput)
 }
 
-// The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+// (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 func (o GetDedicatedHostGroupsGroupOutput) DiskAllocateRation() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.DiskAllocateRation }).(pulumi.Float64Output)
 }
 
-// The Disk Allocated Amount of the Dedicated Host Group.
+// (Float) The Disk Allocated Amount of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) DiskAllocatedAmount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.DiskAllocatedAmount }).(pulumi.Float64Output)
 }
 
-// The Disk Allocation Ratio of the Dedicated Host Group.
+// (Int) The Disk Allocation Ratio of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) DiskAllocationRatio() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) int { return v.DiskAllocationRatio }).(pulumi.IntOutput)
 }
 
-// The DiskUsedAmount of the Dedicated Host Group.
+// (Float) The DiskUsedAmount of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) DiskUsedAmount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.DiskUsedAmount }).(pulumi.Float64Output)
 }
 
-// The DiskUtility of the Dedicated Host Group.
+// (Float) The DiskUtility of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) DiskUtility() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.DiskUtility }).(pulumi.Float64Output)
 }
 
-// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+// Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
 func (o GetDedicatedHostGroupsGroupOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The Total Host Number  of the Dedicated Host Group.
+// (Int) The Total Host Number  of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) HostNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) int { return v.HostNumber }).(pulumi.IntOutput)
 }
 
-// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+// (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 func (o GetDedicatedHostGroupsGroupOutput) HostReplacePolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.HostReplacePolicy }).(pulumi.StringOutput)
 }
 
-// The ID of the Dedicated Host Group.
+// (String) The ID of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Total Instance Number of the Dedicated Host Group.
+// (Int) The Total Instance Number of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) InstanceNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) int { return v.InstanceNumber }).(pulumi.IntOutput)
 }
 
-// The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
+// (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
 func (o GetDedicatedHostGroupsGroupOutput) MemAllocateRation() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.MemAllocateRation }).(pulumi.Float64Output)
 }
 
-// The MemAllocatedAmount of the Dedicated Host Group.
+// (Float) The MemAllocatedAmount of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) MemAllocatedAmount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.MemAllocatedAmount }).(pulumi.Float64Output)
 }
 
-// The Memory Allocation Ratio of the Dedicated Host Group.
+// (Int) The Memory Allocation Ratio of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) MemAllocationRatio() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) int { return v.MemAllocationRatio }).(pulumi.IntOutput)
 }
 
-// The MemUsedAmount of the Dedicated Host Group.
+// (Float) The MemUsedAmount of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) MemUsedAmount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.MemUsedAmount }).(pulumi.Float64Output)
 }
 
-// The Mem Utility of the Dedicated Host Group.
+// (Float) The Mem Utility of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) MemUtility() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) float64 { return v.MemUtility }).(pulumi.Float64Output)
 }
 
-// The Text of the Dedicated Host Group.
+// (String) The Text of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) Text() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.Text }).(pulumi.StringOutput)
 }
 
-// The virtual private cloud (VPC) ID of the dedicated cluster.
+// (String) The virtual private cloud (VPC) ID of the dedicated cluster.
 func (o GetDedicatedHostGroupsGroupOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ZoneIDList of the Dedicated Host Group.
+// (List) The list of zone IDs of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupOutput) ZoneIdLists() GetDedicatedHostGroupsGroupZoneIdListArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroup) []GetDedicatedHostGroupsGroupZoneIdList { return v.ZoneIdLists }).(GetDedicatedHostGroupsGroupZoneIdListArrayOutput)
 }
@@ -655,6 +655,7 @@ func (o GetDedicatedHostGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetDedi
 }
 
 type GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostType struct {
+	// (String) Internal placeholder attribute for the Dedicated Host Count Group by Host Type.
 	PlaceHolder string `pulumi:"placeHolder"`
 }
 
@@ -670,6 +671,7 @@ type GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeInput interface
 }
 
 type GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeArgs struct {
+	// (String) Internal placeholder attribute for the Dedicated Host Count Group by Host Type.
 	PlaceHolder pulumi.StringInput `pulumi:"placeHolder"`
 }
 
@@ -724,6 +726,7 @@ func (o GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeOutput) ToGe
 	return o
 }
 
+// (String) Internal placeholder attribute for the Dedicated Host Count Group by Host Type.
 func (o GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeOutput) PlaceHolder() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostType) string { return v.PlaceHolder }).(pulumi.StringOutput)
 }
@@ -749,7 +752,7 @@ func (o GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeArrayOutput)
 }
 
 type GetDedicatedHostGroupsGroupZoneIdList struct {
-	// The ZoneIDList of the Dedicated Host Group.
+	// (List) The list of zone IDs of the Dedicated Host Group.
 	ZoneIdLists []string `pulumi:"zoneIdLists"`
 }
 
@@ -765,7 +768,7 @@ type GetDedicatedHostGroupsGroupZoneIdListInput interface {
 }
 
 type GetDedicatedHostGroupsGroupZoneIdListArgs struct {
-	// The ZoneIDList of the Dedicated Host Group.
+	// (List) The list of zone IDs of the Dedicated Host Group.
 	ZoneIdLists pulumi.StringArrayInput `pulumi:"zoneIdLists"`
 }
 
@@ -820,7 +823,7 @@ func (o GetDedicatedHostGroupsGroupZoneIdListOutput) ToGetDedicatedHostGroupsGro
 	return o
 }
 
-// The ZoneIDList of the Dedicated Host Group.
+// (List) The list of zone IDs of the Dedicated Host Group.
 func (o GetDedicatedHostGroupsGroupZoneIdListOutput) ZoneIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostGroupsGroupZoneIdList) []string { return v.ZoneIdLists }).(pulumi.StringArrayOutput)
 }
@@ -846,65 +849,65 @@ func (o GetDedicatedHostGroupsGroupZoneIdListArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetDedicatedHostsHost struct {
-	// Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+	// Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
 	AllocationStatus string `pulumi:"allocationStatus"`
-	// The ID of the bastion host with which the host is associated.
+	// (String) The ID of the bastion host with which the host is associated.
 	BastionInstanceId string `pulumi:"bastionInstanceId"`
-	// The numeric value of the CPU over commit ratio of the dedicated cluster.
+	// (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
 	CpuAllocationRatio string `pulumi:"cpuAllocationRatio"`
-	// The number of CPU cores used by the host.
+	// (String) The number of CPU cores used by the host.
 	CpuUsed string `pulumi:"cpuUsed"`
-	// The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the dedicated cluster in which the host is created.
+	// The ID of the dedicated cluster.
 	DedicatedHostGroupId string `pulumi:"dedicatedHostGroupId"`
-	// The ID of the host.
+	// (String) The ID of the host.
 	DedicatedHostId string `pulumi:"dedicatedHostId"`
-	// The disk usage in percentage.
+	// (String) The disk usage in percentage.
 	DiskAllocationRatio string `pulumi:"diskAllocationRatio"`
-	// The Elastic Compute Service (ECS) instance type.
+	// (String) The Elastic Compute Service (ECS) instance type.
 	EcsClassCode string `pulumi:"ecsClassCode"`
-	// The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	EndTime string `pulumi:"endTime"`
-	// The type of the database engine that is used by the host.
+	// (String) The type of the database engine that is used by the host.
 	Engine string `pulumi:"engine"`
-	// The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The instance type of the host.
+	// (String) The instance type of the host.
 	HostClass string `pulumi:"hostClass"`
-	// The number of CPU cores specified for the host. Unit: `core`.
+	// (String) The number of CPU cores specified for the host. Unit: `core`.
 	HostCpu string `pulumi:"hostCpu"`
-	// The memory of the host. Unit: `GB`.
+	// (String) The memory of the host. Unit: `GB`.
 	HostMem string `pulumi:"hostMem"`
-	// The name of the host.
+	// (String) The name of the host.
 	HostName string `pulumi:"hostName"`
-	// The total storage capacity of the host. Unit: `GB`.
+	// (String) The total storage capacity of the host. Unit: `GB`.
 	HostStorage string `pulumi:"hostStorage"`
-	// The storage type of the host.
+	// The storage type of the host. Valid values: `dhgLocalSsd` or `dhgCloudSsd`. `dhgLocalSsd`: specifies that the host uses local SSDs. `dhgCloudSsd`: specifies that the host uses enhanced SSDs (ESSDs).
 	HostType string `pulumi:"hostType"`
-	// The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
+	// (String) The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
 	Id string `pulumi:"id"`
-	// The image type of the host.
+	// (String) The image type of the host.
 	ImageCategory string `pulumi:"imageCategory"`
-	// The IP address of the host.
+	// (String) The IP address of the host.
 	IpAddress string `pulumi:"ipAddress"`
-	// The memory usage in percentage.
+	// (String) The memory usage in percentage.
 	MemAllocationRatio string `pulumi:"memAllocationRatio"`
-	// The amount of memory used by the host. Unit: `GB`.
+	// (String) The amount of memory used by the host. Unit: `GB`.
 	MemoryUsed string `pulumi:"memoryUsed"`
-	// Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+	// (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
 	OpenPermission string `pulumi:"openPermission"`
-	// The state of the host.
+	// The state of the host. Supported values:
 	Status string `pulumi:"status"`
-	// The storage usage of the host. Unit: `GB`.
+	// (String) The storage usage of the host. Unit: `GB`.
 	StorageUsed string `pulumi:"storageUsed"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the virtual private cloud (VPC) to which the host is connected.
+	// (String) The ID of the virtual private cloud (VPC) to which the host is connected.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the host.
+	// The ID of the zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -920,65 +923,65 @@ type GetDedicatedHostsHostInput interface {
 }
 
 type GetDedicatedHostsHostArgs struct {
-	// Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+	// Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
 	AllocationStatus pulumi.StringInput `pulumi:"allocationStatus"`
-	// The ID of the bastion host with which the host is associated.
+	// (String) The ID of the bastion host with which the host is associated.
 	BastionInstanceId pulumi.StringInput `pulumi:"bastionInstanceId"`
-	// The numeric value of the CPU over commit ratio of the dedicated cluster.
+	// (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
 	CpuAllocationRatio pulumi.StringInput `pulumi:"cpuAllocationRatio"`
-	// The number of CPU cores used by the host.
+	// (String) The number of CPU cores used by the host.
 	CpuUsed pulumi.StringInput `pulumi:"cpuUsed"`
-	// The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the dedicated cluster in which the host is created.
+	// The ID of the dedicated cluster.
 	DedicatedHostGroupId pulumi.StringInput `pulumi:"dedicatedHostGroupId"`
-	// The ID of the host.
+	// (String) The ID of the host.
 	DedicatedHostId pulumi.StringInput `pulumi:"dedicatedHostId"`
-	// The disk usage in percentage.
+	// (String) The disk usage in percentage.
 	DiskAllocationRatio pulumi.StringInput `pulumi:"diskAllocationRatio"`
-	// The Elastic Compute Service (ECS) instance type.
+	// (String) The Elastic Compute Service (ECS) instance type.
 	EcsClassCode pulumi.StringInput `pulumi:"ecsClassCode"`
-	// The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// The type of the database engine that is used by the host.
+	// (String) The type of the database engine that is used by the host.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The instance type of the host.
+	// (String) The instance type of the host.
 	HostClass pulumi.StringInput `pulumi:"hostClass"`
-	// The number of CPU cores specified for the host. Unit: `core`.
+	// (String) The number of CPU cores specified for the host. Unit: `core`.
 	HostCpu pulumi.StringInput `pulumi:"hostCpu"`
-	// The memory of the host. Unit: `GB`.
+	// (String) The memory of the host. Unit: `GB`.
 	HostMem pulumi.StringInput `pulumi:"hostMem"`
-	// The name of the host.
+	// (String) The name of the host.
 	HostName pulumi.StringInput `pulumi:"hostName"`
-	// The total storage capacity of the host. Unit: `GB`.
+	// (String) The total storage capacity of the host. Unit: `GB`.
 	HostStorage pulumi.StringInput `pulumi:"hostStorage"`
-	// The storage type of the host.
+	// The storage type of the host. Valid values: `dhgLocalSsd` or `dhgCloudSsd`. `dhgLocalSsd`: specifies that the host uses local SSDs. `dhgCloudSsd`: specifies that the host uses enhanced SSDs (ESSDs).
 	HostType pulumi.StringInput `pulumi:"hostType"`
-	// The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
+	// (String) The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The image type of the host.
+	// (String) The image type of the host.
 	ImageCategory pulumi.StringInput `pulumi:"imageCategory"`
-	// The IP address of the host.
+	// (String) The IP address of the host.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The memory usage in percentage.
+	// (String) The memory usage in percentage.
 	MemAllocationRatio pulumi.StringInput `pulumi:"memAllocationRatio"`
-	// The amount of memory used by the host. Unit: `GB`.
+	// (String) The amount of memory used by the host. Unit: `GB`.
 	MemoryUsed pulumi.StringInput `pulumi:"memoryUsed"`
-	// Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+	// (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
 	OpenPermission pulumi.StringInput `pulumi:"openPermission"`
-	// The state of the host.
+	// The state of the host. Supported values:
 	Status pulumi.StringInput `pulumi:"status"`
-	// The storage usage of the host. Unit: `GB`.
+	// (String) The storage usage of the host. Unit: `GB`.
 	StorageUsed pulumi.StringInput `pulumi:"storageUsed"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The ID of the virtual private cloud (VPC) to which the host is connected.
+	// (String) The ID of the virtual private cloud (VPC) to which the host is connected.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID of the host.
+	// The ID of the zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1033,152 +1036,152 @@ func (o GetDedicatedHostsHostOutput) ToGetDedicatedHostsHostOutputWithContext(ct
 	return o
 }
 
-// Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+// Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
 func (o GetDedicatedHostsHostOutput) AllocationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.AllocationStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the bastion host with which the host is associated.
+// (String) The ID of the bastion host with which the host is associated.
 func (o GetDedicatedHostsHostOutput) BastionInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.BastionInstanceId }).(pulumi.StringOutput)
 }
 
-// The numeric value of the CPU over commit ratio of the dedicated cluster.
+// (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
 func (o GetDedicatedHostsHostOutput) CpuAllocationRatio() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.CpuAllocationRatio }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores used by the host.
+// (String) The number of CPU cores used by the host.
 func (o GetDedicatedHostsHostOutput) CpuUsed() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.CpuUsed }).(pulumi.StringOutput)
 }
 
-// The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+// (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 func (o GetDedicatedHostsHostOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the dedicated cluster in which the host is created.
+// The ID of the dedicated cluster.
 func (o GetDedicatedHostsHostOutput) DedicatedHostGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.DedicatedHostGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the host.
+// (String) The ID of the host.
 func (o GetDedicatedHostsHostOutput) DedicatedHostId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.DedicatedHostId }).(pulumi.StringOutput)
 }
 
-// The disk usage in percentage.
+// (String) The disk usage in percentage.
 func (o GetDedicatedHostsHostOutput) DiskAllocationRatio() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.DiskAllocationRatio }).(pulumi.StringOutput)
 }
 
-// The Elastic Compute Service (ECS) instance type.
+// (String) The Elastic Compute Service (ECS) instance type.
 func (o GetDedicatedHostsHostOutput) EcsClassCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.EcsClassCode }).(pulumi.StringOutput)
 }
 
-// The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+// (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 func (o GetDedicatedHostsHostOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The type of the database engine that is used by the host.
+// (String) The type of the database engine that is used by the host.
 func (o GetDedicatedHostsHostOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+// (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 func (o GetDedicatedHostsHostOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The instance type of the host.
+// (String) The instance type of the host.
 func (o GetDedicatedHostsHostOutput) HostClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.HostClass }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores specified for the host. Unit: `core`.
+// (String) The number of CPU cores specified for the host. Unit: `core`.
 func (o GetDedicatedHostsHostOutput) HostCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.HostCpu }).(pulumi.StringOutput)
 }
 
-// The memory of the host. Unit: `GB`.
+// (String) The memory of the host. Unit: `GB`.
 func (o GetDedicatedHostsHostOutput) HostMem() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.HostMem }).(pulumi.StringOutput)
 }
 
-// The name of the host.
+// (String) The name of the host.
 func (o GetDedicatedHostsHostOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.HostName }).(pulumi.StringOutput)
 }
 
-// The total storage capacity of the host. Unit: `GB`.
+// (String) The total storage capacity of the host. Unit: `GB`.
 func (o GetDedicatedHostsHostOutput) HostStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.HostStorage }).(pulumi.StringOutput)
 }
 
-// The storage type of the host.
+// The storage type of the host. Valid values: `dhgLocalSsd` or `dhgCloudSsd`. `dhgLocalSsd`: specifies that the host uses local SSDs. `dhgCloudSsd`: specifies that the host uses enhanced SSDs (ESSDs).
 func (o GetDedicatedHostsHostOutput) HostType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.HostType }).(pulumi.StringOutput)
 }
 
-// The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
+// (String) The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
 func (o GetDedicatedHostsHostOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The image type of the host.
+// (String) The image type of the host.
 func (o GetDedicatedHostsHostOutput) ImageCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.ImageCategory }).(pulumi.StringOutput)
 }
 
-// The IP address of the host.
+// (String) The IP address of the host.
 func (o GetDedicatedHostsHostOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The memory usage in percentage.
+// (String) The memory usage in percentage.
 func (o GetDedicatedHostsHostOutput) MemAllocationRatio() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.MemAllocationRatio }).(pulumi.StringOutput)
 }
 
-// The amount of memory used by the host. Unit: `GB`.
+// (String) The amount of memory used by the host. Unit: `GB`.
 func (o GetDedicatedHostsHostOutput) MemoryUsed() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.MemoryUsed }).(pulumi.StringOutput)
 }
 
-// Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+// (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
 func (o GetDedicatedHostsHostOutput) OpenPermission() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.OpenPermission }).(pulumi.StringOutput)
 }
 
-// The state of the host.
+// The state of the host. Supported values:
 func (o GetDedicatedHostsHostOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The storage usage of the host. Unit: `GB`.
+// (String) The storage usage of the host. Unit: `GB`.
 func (o GetDedicatedHostsHostOutput) StorageUsed() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.StorageUsed }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// A mapping of tags to assign to the resource.
 func (o GetDedicatedHostsHostOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the virtual private cloud (VPC) to which the host is connected.
+// (String) The ID of the virtual private cloud (VPC) to which the host is connected.
 func (o GetDedicatedHostsHostOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetDedicatedHostsHostOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the host.
+// The ID of the zone.
 func (o GetDedicatedHostsHostOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1204,13 +1207,13 @@ func (o GetDedicatedHostsHostArrayOutput) Index(i pulumi.IntInput) GetDedicatedH
 }
 
 type GetHostEcsLevelInfosInfo struct {
-	// The description of the host ecs level info.
+	// (String) The description of the host ecs level info.
 	Description string `pulumi:"description"`
-	// The instance family of the host ecs level info.
+	// (String) The instance family of the host ecs level info.
 	EcsClass string `pulumi:"ecsClass"`
-	// The Elastic Compute Service (ECS) instance type.
+	// (String) The Elastic Compute Service (ECS) instance type.
 	EcsClassCode string `pulumi:"ecsClassCode"`
-	// The ApsaraDB RDS instance type of the host ecs level info.
+	// (String) The ApsaraDB RDS instance type of the host ecs level info.
 	ResClassCode string `pulumi:"resClassCode"`
 }
 
@@ -1226,13 +1229,13 @@ type GetHostEcsLevelInfosInfoInput interface {
 }
 
 type GetHostEcsLevelInfosInfoArgs struct {
-	// The description of the host ecs level info.
+	// (String) The description of the host ecs level info.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The instance family of the host ecs level info.
+	// (String) The instance family of the host ecs level info.
 	EcsClass pulumi.StringInput `pulumi:"ecsClass"`
-	// The Elastic Compute Service (ECS) instance type.
+	// (String) The Elastic Compute Service (ECS) instance type.
 	EcsClassCode pulumi.StringInput `pulumi:"ecsClassCode"`
-	// The ApsaraDB RDS instance type of the host ecs level info.
+	// (String) The ApsaraDB RDS instance type of the host ecs level info.
 	ResClassCode pulumi.StringInput `pulumi:"resClassCode"`
 }
 
@@ -1287,22 +1290,22 @@ func (o GetHostEcsLevelInfosInfoOutput) ToGetHostEcsLevelInfosInfoOutputWithCont
 	return o
 }
 
-// The description of the host ecs level info.
+// (String) The description of the host ecs level info.
 func (o GetHostEcsLevelInfosInfoOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostEcsLevelInfosInfo) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The instance family of the host ecs level info.
+// (String) The instance family of the host ecs level info.
 func (o GetHostEcsLevelInfosInfoOutput) EcsClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostEcsLevelInfosInfo) string { return v.EcsClass }).(pulumi.StringOutput)
 }
 
-// The Elastic Compute Service (ECS) instance type.
+// (String) The Elastic Compute Service (ECS) instance type.
 func (o GetHostEcsLevelInfosInfoOutput) EcsClassCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostEcsLevelInfosInfo) string { return v.EcsClassCode }).(pulumi.StringOutput)
 }
 
-// The ApsaraDB RDS instance type of the host ecs level info.
+// (String) The ApsaraDB RDS instance type of the host ecs level info.
 func (o GetHostEcsLevelInfosInfoOutput) ResClassCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostEcsLevelInfosInfo) string { return v.ResClassCode }).(pulumi.StringOutput)
 }
@@ -1328,11 +1331,11 @@ func (o GetHostEcsLevelInfosInfoArrayOutput) Index(i pulumi.IntInput) GetHostEcs
 }
 
 type GetZonesZone struct {
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	Id string `pulumi:"id"`
-	// The ID of the region.
+	// (String) The ID of the region.
 	RegionId string `pulumi:"regionId"`
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1348,11 +1351,11 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the region.
+	// (String) The ID of the region.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1407,17 +1410,17 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of the zone.
+// (String) The ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the region.
+// (String) The ID of the region.
 func (o GetZonesZoneOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the zone.
+// (String) The ID of the zone.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }

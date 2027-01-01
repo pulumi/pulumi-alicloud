@@ -118,14 +118,14 @@ namespace Pulumi.AliCloud.Vpc
     public partial class VbrHa : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the VBR.
+        /// (String) The creation time of the VBR.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// The description of the VBR switching group.
-        /// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+        /// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `Https`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -145,13 +145,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> PeerVbrId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region to which the VBR belongs.
+        /// (String) The ID of the region to which the VBR belongs.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Status of VBR switching Group
+        /// (String) Status of VBR switching Group
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The description of the VBR switching group.
-        /// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+        /// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `Https`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -256,14 +256,14 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class VbrHaState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the VBR.
+        /// (String) The creation time of the VBR.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// The description of the VBR switching group.
-        /// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+        /// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `Https`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -283,13 +283,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PeerVbrId { get; set; }
 
         /// <summary>
-        /// The ID of the region to which the VBR belongs.
+        /// (String) The ID of the region to which the VBR belongs.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Status of VBR switching Group
+        /// (String) Status of VBR switching Group
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

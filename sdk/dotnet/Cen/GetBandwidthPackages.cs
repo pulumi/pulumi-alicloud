@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Bandwidth Packages available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.18.0+
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -43,6 +45,8 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Bandwidth Packages available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.18.0+
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -71,6 +75,8 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// This data source provides CEN Bandwidth Packages available to the user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.18.0+
         /// 
         /// ## Example Usage
         /// 
@@ -139,7 +145,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+        /// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -189,7 +195,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+        /// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -209,26 +215,26 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of specific CEN Bandwidth Package IDs.
+        /// (List) A list of specific CEN Bandwidth Package IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IncludeReservationData;
         /// <summary>
-        /// The ID of the CEN instance that are associated with the bandwidth package.
+        /// (String) The ID of the CEN instance that are associated with the bandwidth package.
         /// </summary>
         public readonly string? InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+        /// (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of CEN bandwidth package. Each element contains the following attributes:
+        /// A list of CEN bandwidth package.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBandwidthPackagesPackageResult> Packages;
         /// <summary>
-        /// Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+        /// (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
         /// </summary>
         public readonly string? Status;
 

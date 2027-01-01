@@ -117,14 +117,17 @@ class InstanceReplicaSet(dict):
                  vpc_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str connection_domain: The connection address of the node.
-        :param _builtins.str connection_port: The connection port of the node.
-        :param _builtins.str network_type: The network type of the instance. Valid values: `VPC`.
+        :param _builtins.str connection_domain: (String) The connection address of the node.
+        :param _builtins.str connection_port: (String) The connection port of the node.
+        :param _builtins.str network_type: The network type of the instance. Valid values: `Classic`, `VPC`.
+               
                > **NOTE:** From 2022.2.21, `network_type` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
-        :param _builtins.str replica_set_role: The role of the node.
-        :param _builtins.str role_id: The id of the role.
-        :param _builtins.str vpc_cloud_instance_id: VPC instance ID.
-        :param _builtins.str vpc_id: The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        :param _builtins.str replica_set_role: (String) The role of the node.
+        :param _builtins.str role_id: (String) The id of the role.
+        :param _builtins.str vpc_cloud_instance_id: (String) VPC instance ID.
+        :param _builtins.str vpc_id: The ID of the VPC. ->
+               
+               > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         :param _builtins.str vswitch_id: The virtual switch ID to launch DB instances in one VPC.
         """
         if connection_domain is not None:
@@ -148,7 +151,7 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> Optional[_builtins.str]:
         """
-        The connection address of the node.
+        (String) The connection address of the node.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -156,7 +159,7 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="connectionPort")
     def connection_port(self) -> Optional[_builtins.str]:
         """
-        The connection port of the node.
+        (String) The connection port of the node.
         """
         return pulumi.get(self, "connection_port")
 
@@ -164,7 +167,8 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The network type of the instance. Valid values: `VPC`.
+        The network type of the instance. Valid values: `Classic`, `VPC`.
+
         > **NOTE:** From 2022.2.21, `network_type` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         """
         return pulumi.get(self, "network_type")
@@ -173,7 +177,7 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="replicaSetRole")
     def replica_set_role(self) -> Optional[_builtins.str]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "replica_set_role")
 
@@ -181,7 +185,7 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="roleId")
     def role_id(self) -> Optional[_builtins.str]:
         """
-        The id of the role.
+        (String) The id of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -189,7 +193,7 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="vpcCloudInstanceId")
     def vpc_cloud_instance_id(self) -> Optional[_builtins.str]:
         """
-        VPC instance ID.
+        (String) VPC instance ID.
         """
         return pulumi.get(self, "vpc_cloud_instance_id")
 
@@ -197,7 +201,9 @@ class InstanceReplicaSet(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        The ID of the VPC. ->
+
+        > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -308,10 +314,10 @@ class InstanceZoneInfo(dict):
                  role_type: Optional[_builtins.str] = None,
                  zone_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ins_name: The ID of the node.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str role_id: The id of the role.
-        :param _builtins.str role_type: The role of the node.
+        :param _builtins.str ins_name: (String) The ID of the node.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str role_id: (String) The id of the role.
+        :param _builtins.str role_type: (String) The role of the node.
         :param _builtins.str zone_id: The Zone to launch the DB instance. it supports multiple zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
                The multiple zone ID can be retrieved by setting `multi` to "true" in the data source `get_zones`.
@@ -331,7 +337,7 @@ class InstanceZoneInfo(dict):
     @pulumi.getter(name="insName")
     def ins_name(self) -> Optional[_builtins.str]:
         """
-        The ID of the node.
+        (String) The ID of the node.
         """
         return pulumi.get(self, "ins_name")
 
@@ -339,7 +345,7 @@ class InstanceZoneInfo(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> Optional[_builtins.str]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -347,7 +353,7 @@ class InstanceZoneInfo(dict):
     @pulumi.getter(name="roleId")
     def role_id(self) -> Optional[_builtins.str]:
         """
-        The id of the role.
+        (String) The id of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -355,7 +361,7 @@ class InstanceZoneInfo(dict):
     @pulumi.getter(name="roleType")
     def role_type(self) -> Optional[_builtins.str]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role_type")
 
@@ -407,12 +413,12 @@ class PublicNetworkAddressReplicaSet(dict):
                  replica_set_role: Optional[_builtins.str] = None,
                  role_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str connection_domain: The connection address of the node.
-        :param _builtins.str connection_port: The connection port of the node.
-        :param _builtins.str connection_type: The connection type.
-        :param _builtins.str network_type: The network type, should be always "Public".
-        :param _builtins.str replica_set_role: The role of the node.
-        :param _builtins.str role_id: The id of the role.
+        :param _builtins.str connection_domain: (String) The connection address of the node.
+        :param _builtins.str connection_port: (String) The connection port of the node.
+        :param _builtins.str connection_type: (String) The connection type.
+        :param _builtins.str network_type: (String) The network type, should be always "Public".
+        :param _builtins.str replica_set_role: (String) The role of the node.
+        :param _builtins.str role_id: (String) The id of the role.
         """
         if connection_domain is not None:
             pulumi.set(__self__, "connection_domain", connection_domain)
@@ -431,7 +437,7 @@ class PublicNetworkAddressReplicaSet(dict):
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> Optional[_builtins.str]:
         """
-        The connection address of the node.
+        (String) The connection address of the node.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -439,7 +445,7 @@ class PublicNetworkAddressReplicaSet(dict):
     @pulumi.getter(name="connectionPort")
     def connection_port(self) -> Optional[_builtins.str]:
         """
-        The connection port of the node.
+        (String) The connection port of the node.
         """
         return pulumi.get(self, "connection_port")
 
@@ -447,7 +453,7 @@ class PublicNetworkAddressReplicaSet(dict):
     @pulumi.getter(name="connectionType")
     def connection_type(self) -> Optional[_builtins.str]:
         """
-        The connection type.
+        (String) The connection type.
         """
         return pulumi.get(self, "connection_type")
 
@@ -455,7 +461,7 @@ class PublicNetworkAddressReplicaSet(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The network type, should be always "Public".
+        (String) The network type, should be always "Public".
         """
         return pulumi.get(self, "network_type")
 
@@ -463,7 +469,7 @@ class PublicNetworkAddressReplicaSet(dict):
     @pulumi.getter(name="replicaSetRole")
     def replica_set_role(self) -> Optional[_builtins.str]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "replica_set_role")
 
@@ -471,7 +477,7 @@ class PublicNetworkAddressReplicaSet(dict):
     @pulumi.getter(name="roleId")
     def role_id(self) -> Optional[_builtins.str]:
         """
-        The id of the role.
+        (String) The id of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -581,14 +587,14 @@ class ShardingInstanceConfigServerList(dict):
                  node_storage: Optional[_builtins.int] = None,
                  port: Optional[_builtins.int] = None):
         """
-        :param _builtins.str connect_string: The connection address of the Config Server node.
-        :param _builtins.int max_connections: The max connections of the Config Server node.
-        :param _builtins.int max_iops: The maximum IOPS of the Config Server node.
+        :param _builtins.str connect_string: (String) The connection address of the Config Server node.
+        :param _builtins.int max_connections: (Int) The max connections of the Config Server node.
+        :param _builtins.int max_iops: (Int) The maximum IOPS of the Config Server node.
         :param _builtins.str node_class: The instance type of the ConfigServer node. Valid values: `mdb.shard.2x.xlarge.d`, `dds.cs.mid`.
-        :param _builtins.str node_description: The description of the Config Server node.
-        :param _builtins.str node_id: The ID of the Config Server node.
+        :param _builtins.str node_description: (String) The description of the Config Server node.
+        :param _builtins.str node_id: (String) The ID of the Config Server node.
         :param _builtins.int node_storage: The storage space of the ConfigServer node.
-        :param _builtins.int port: The connection port of the Config Server node.
+        :param _builtins.int port: (Int) The connection port of the Config Server node.
         """
         if connect_string is not None:
             pulumi.set(__self__, "connect_string", connect_string)
@@ -611,7 +617,7 @@ class ShardingInstanceConfigServerList(dict):
     @pulumi.getter(name="connectString")
     def connect_string(self) -> Optional[_builtins.str]:
         """
-        The connection address of the Config Server node.
+        (String) The connection address of the Config Server node.
         """
         return pulumi.get(self, "connect_string")
 
@@ -619,7 +625,7 @@ class ShardingInstanceConfigServerList(dict):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> Optional[_builtins.int]:
         """
-        The max connections of the Config Server node.
+        (Int) The max connections of the Config Server node.
         """
         return pulumi.get(self, "max_connections")
 
@@ -627,7 +633,7 @@ class ShardingInstanceConfigServerList(dict):
     @pulumi.getter(name="maxIops")
     def max_iops(self) -> Optional[_builtins.int]:
         """
-        The maximum IOPS of the Config Server node.
+        (Int) The maximum IOPS of the Config Server node.
         """
         return pulumi.get(self, "max_iops")
 
@@ -643,7 +649,7 @@ class ShardingInstanceConfigServerList(dict):
     @pulumi.getter(name="nodeDescription")
     def node_description(self) -> Optional[_builtins.str]:
         """
-        The description of the Config Server node.
+        (String) The description of the Config Server node.
         """
         return pulumi.get(self, "node_description")
 
@@ -651,7 +657,7 @@ class ShardingInstanceConfigServerList(dict):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Config Server node.
+        (String) The ID of the Config Server node.
         """
         return pulumi.get(self, "node_id")
 
@@ -667,7 +673,7 @@ class ShardingInstanceConfigServerList(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The connection port of the Config Server node.
+        (Int) The connection port of the Config Server node.
         """
         return pulumi.get(self, "port")
 
@@ -702,9 +708,9 @@ class ShardingInstanceMongoList(dict):
                  port: Optional[_builtins.int] = None):
         """
         :param _builtins.str node_class: The instance type of the mongo node. see [Instance specifications](https://www.alibabacloud.com/help/doc-detail/57141.htm).
-        :param _builtins.str connect_string: The connection address of the Config Server node.
-        :param _builtins.str node_id: The ID of the Config Server node.
-        :param _builtins.int port: The connection port of the Config Server node.
+        :param _builtins.str connect_string: (String) The connection address of the Config Server node.
+        :param _builtins.str node_id: (String) The ID of the Config Server node.
+        :param _builtins.int port: (Int) The connection port of the Config Server node.
         """
         pulumi.set(__self__, "node_class", node_class)
         if connect_string is not None:
@@ -726,7 +732,7 @@ class ShardingInstanceMongoList(dict):
     @pulumi.getter(name="connectString")
     def connect_string(self) -> Optional[_builtins.str]:
         """
-        The connection address of the Config Server node.
+        (String) The connection address of the Config Server node.
         """
         return pulumi.get(self, "connect_string")
 
@@ -734,7 +740,7 @@ class ShardingInstanceMongoList(dict):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Config Server node.
+        (String) The ID of the Config Server node.
         """
         return pulumi.get(self, "node_id")
 
@@ -742,7 +748,7 @@ class ShardingInstanceMongoList(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The connection port of the Config Server node.
+        (Int) The connection port of the Config Server node.
         """
         return pulumi.get(self, "port")
 
@@ -875,7 +881,7 @@ class ShardingInstanceShardList(dict):
         :param _builtins.int node_storage: The storage space of the shard node.
                - Custom storage space; value range: [10, 1,000]
                - 10-GB increments. Unit: GB.
-        :param _builtins.str node_id: The ID of the Config Server node.
+        :param _builtins.str node_id: (String) The ID of the Config Server node.
         :param _builtins.int readonly_replicas: The number of read-only nodes in shard node Default value: `0`. Valid values: `0` to `5`.
         """
         pulumi.set(__self__, "node_class", node_class)
@@ -907,7 +913,7 @@ class ShardingInstanceShardList(dict):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Config Server node.
+        (String) The ID of the Config Server node.
         """
         return pulumi.get(self, "node_id")
 
@@ -954,10 +960,10 @@ class ShardingInstanceZoneInfo(dict):
                  role_type: Optional[_builtins.str] = None,
                  zone_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ins_name: The ID of the node.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str role_id: The role ID.
-        :param _builtins.str role_type: The role of the node.
+        :param _builtins.str ins_name: (String) The ID of the node.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str role_id: (String) The role ID.
+        :param _builtins.str role_type: (String) The role of the node.
         :param _builtins.str zone_id: The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
         """
@@ -976,7 +982,7 @@ class ShardingInstanceZoneInfo(dict):
     @pulumi.getter(name="insName")
     def ins_name(self) -> Optional[_builtins.str]:
         """
-        The ID of the node.
+        (String) The ID of the node.
         """
         return pulumi.get(self, "ins_name")
 
@@ -984,7 +990,7 @@ class ShardingInstanceZoneInfo(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> Optional[_builtins.str]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -992,7 +998,7 @@ class ShardingInstanceZoneInfo(dict):
     @pulumi.getter(name="roleId")
     def role_id(self) -> Optional[_builtins.str]:
         """
-        The role ID.
+        (String) The role ID.
         """
         return pulumi.get(self, "role_id")
 
@@ -1000,7 +1006,7 @@ class ShardingInstanceZoneInfo(dict):
     @pulumi.getter(name="roleType")
     def role_type(self) -> Optional[_builtins.str]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role_type")
 
@@ -1059,16 +1065,16 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
                  vpc_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str expired_time: The remaining duration of the classic network endpoint.
-        :param _builtins.str ip_address: The IP address of the instance.
-        :param _builtins.str network_address: The connection string of the instance.
-        :param _builtins.str network_type: The network type of the instance.
+        :param _builtins.str expired_time: (String) The remaining duration of the classic network endpoint.
+        :param _builtins.str ip_address: (String) The IP address of the instance.
+        :param _builtins.str network_address: (String) The connection string of the instance.
+        :param _builtins.str network_type: (String) The network type of the instance.
         :param _builtins.str node_id: The ID of the Shard node or ConfigServer node.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str port: The port that is used to connect to the instance.
-        :param _builtins.str role: The role of the node.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The ID of the vSwitch in the VPC.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str port: (String) The port that is used to connect to the instance.
+        :param _builtins.str role: (String) The role of the node.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch in the VPC.
         """
         if expired_time is not None:
             pulumi.set(__self__, "expired_time", expired_time)
@@ -1095,7 +1101,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> Optional[_builtins.str]:
         """
-        The remaining duration of the classic network endpoint.
+        (String) The remaining duration of the classic network endpoint.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1103,7 +1109,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> Optional[_builtins.str]:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -1111,7 +1117,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="networkAddress")
     def network_address(self) -> Optional[_builtins.str]:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "network_address")
 
@@ -1119,7 +1125,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "network_type")
 
@@ -1135,7 +1141,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> Optional[_builtins.str]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -1143,7 +1149,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.str]:
         """
-        The port that is used to connect to the instance.
+        (String) The port that is used to connect to the instance.
         """
         return pulumi.get(self, "port")
 
@@ -1151,7 +1157,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter
     def role(self) -> Optional[_builtins.str]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role")
 
@@ -1159,7 +1165,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1167,7 +1173,7 @@ class ShardingNetworkPrivateAddressNetworkAddress(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the vSwitch in the VPC.
+        (String) The ID of the vSwitch in the VPC.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1217,16 +1223,16 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
                  vpc_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str expired_time: The remaining duration of the classic network address. Unit: `seconds`.
-        :param _builtins.str ip_address: The IP address of the instance.
-        :param _builtins.str network_address: The endpoint of the instance.
-        :param _builtins.str network_type: The network type.
+        :param _builtins.str expired_time: (String) The remaining duration of the classic network address. Unit: `seconds`.
+        :param _builtins.str ip_address: (String) The IP address of the instance.
+        :param _builtins.str network_address: (String) The endpoint of the instance.
+        :param _builtins.str network_type: (String) The network type.
         :param _builtins.str node_id: The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str port: The port number.
-        :param _builtins.str role: The role of the node.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The vSwitch ID of the VPC.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str port: (String) The port number.
+        :param _builtins.str role: (String) The role of the node.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID of the VPC.
         """
         if expired_time is not None:
             pulumi.set(__self__, "expired_time", expired_time)
@@ -1253,7 +1259,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> Optional[_builtins.str]:
         """
-        The remaining duration of the classic network address. Unit: `seconds`.
+        (String) The remaining duration of the classic network address. Unit: `seconds`.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1261,7 +1267,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> Optional[_builtins.str]:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -1269,7 +1275,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="networkAddress")
     def network_address(self) -> Optional[_builtins.str]:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "network_address")
 
@@ -1277,7 +1283,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The network type.
+        (String) The network type.
         """
         return pulumi.get(self, "network_type")
 
@@ -1293,7 +1299,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> Optional[_builtins.str]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -1301,7 +1307,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.str]:
         """
-        The port number.
+        (String) The port number.
         """
         return pulumi.get(self, "port")
 
@@ -1309,7 +1315,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter
     def role(self) -> Optional[_builtins.str]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role")
 
@@ -1317,7 +1323,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1325,7 +1331,7 @@ class ShardingNetworkPublicAddressNetworkAddress(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        The vSwitch ID of the VPC.
+        (String) The vSwitch ID of the VPC.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1340,12 +1346,12 @@ class GetAccountsAccountResult(dict):
                  instance_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_description: The description of the account.
-        :param _builtins.str account_name: The name of the account.
-        :param _builtins.str character_type: The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
-        :param _builtins.str id: The ID of the Account. The value formats as `<instance_id>:<account_name>`.
-        :param _builtins.str instance_id: The id of the instance to which the account belongs.
-        :param _builtins.str status: The status of the account. Valid values: `Unavailable`, `Available`.
+        :param _builtins.str account_description: (String) The description of the account.
+        :param _builtins.str account_name: The name of the account. Valid values: `root`.
+        :param _builtins.str character_type: (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+        :param _builtins.str id: (String) The ID of the Account. The value formats as `<instance_id>:<account_name>`.
+        :param _builtins.str instance_id: The ID of the instance.
+        :param _builtins.str status: (String) The status of the account. Valid values: `Unavailable`, `Available`.
         """
         pulumi.set(__self__, "account_description", account_description)
         pulumi.set(__self__, "account_name", account_name)
@@ -1358,7 +1364,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> _builtins.str:
         """
-        The description of the account.
+        (String) The description of the account.
         """
         return pulumi.get(self, "account_description")
 
@@ -1366,7 +1372,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        The name of the account.
+        The name of the account. Valid values: `root`.
         """
         return pulumi.get(self, "account_name")
 
@@ -1374,7 +1380,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="characterType")
     def character_type(self) -> _builtins.str:
         """
-        The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+        (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
         """
         return pulumi.get(self, "character_type")
 
@@ -1382,7 +1388,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Account. The value formats as `<instance_id>:<account_name>`.
+        (String) The ID of the Account. The value formats as `<instance_id>:<account_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -1390,7 +1396,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The id of the instance to which the account belongs.
+        The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1398,7 +1404,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the account. Valid values: `Unavailable`, `Available`.
+        (String) The status of the account. Valid values: `Unavailable`, `Available`.
         """
         return pulumi.get(self, "status")
 
@@ -1413,12 +1419,12 @@ class GetAuditPoliciesPolicyResult(dict):
                  service_type: _builtins.str,
                  storage_period: _builtins.int):
         """
-        :param _builtins.str audit_status: The status of the log audit feature.
+        :param _builtins.str audit_status: (String) The status of the log audit feature.
         :param _builtins.str db_instance_id: The id of the db instance.
-        :param _builtins.int hot_storage_period: (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
-        :param _builtins.str id: The ID of the Audit Policy.
-        :param _builtins.str service_type: (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
-        :param _builtins.int storage_period: (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+        :param _builtins.int hot_storage_period: (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+        :param _builtins.str id: (String) The ID of the Audit Policy.
+        :param _builtins.str service_type: (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+        :param _builtins.int storage_period: (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
         """
         pulumi.set(__self__, "audit_status", audit_status)
         pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -1431,7 +1437,7 @@ class GetAuditPoliciesPolicyResult(dict):
     @pulumi.getter(name="auditStatus")
     def audit_status(self) -> _builtins.str:
         """
-        The status of the log audit feature.
+        (String) The status of the log audit feature.
         """
         return pulumi.get(self, "audit_status")
 
@@ -1447,7 +1453,7 @@ class GetAuditPoliciesPolicyResult(dict):
     @pulumi.getter(name="hotStoragePeriod")
     def hot_storage_period(self) -> _builtins.int:
         """
-        (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+        (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
         """
         return pulumi.get(self, "hot_storage_period")
 
@@ -1455,7 +1461,7 @@ class GetAuditPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Audit Policy.
+        (String) The ID of the Audit Policy.
         """
         return pulumi.get(self, "id")
 
@@ -1463,7 +1469,7 @@ class GetAuditPoliciesPolicyResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+        (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
         """
         return pulumi.get(self, "service_type")
 
@@ -1471,7 +1477,7 @@ class GetAuditPoliciesPolicyResult(dict):
     @pulumi.getter(name="storagePeriod")
     def storage_period(self) -> _builtins.int:
         """
-        (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+        (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
         """
         return pulumi.get(self, "storage_period")
 
@@ -1493,19 +1499,19 @@ class GetBackupsBackupResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str backup_db_names: Backup DB Names.
-        :param _builtins.str backup_download_url: Backup Download URL.
-        :param _builtins.str backup_end_time: The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        :param _builtins.str backup_db_names: (String) Backup DB Names.
+        :param _builtins.str backup_download_url: (String) Backup Download URL.
+        :param _builtins.str backup_end_time: (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         :param _builtins.str backup_id: Backup Id.
-        :param _builtins.str backup_intranet_download_url: Backup Intranet DownloadURL.
-        :param _builtins.str backup_job_id: **NOTE:** This field is only available when `enable_details` is `true`. The backup task ID.
-        :param _builtins.str backup_method: Backup Method.
-        :param _builtins.str backup_mode: Backup Mode.
-        :param _builtins.int backup_size: Backup Size.
-        :param _builtins.str backup_start_time: The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
-        :param _builtins.str backup_type: Backup Type.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str backup_intranet_download_url: (String) Backup Intranet DownloadURL.
+        :param _builtins.str backup_job_id: (String) The backup task ID.
+        :param _builtins.str backup_method: (String) Backup Method.
+        :param _builtins.str backup_mode: (String) Backup Mode.
+        :param _builtins.int backup_size: (Int) Backup Size.
+        :param _builtins.str backup_start_time: (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        :param _builtins.str backup_type: (String) Backup Type.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "backup_db_names", backup_db_names)
         pulumi.set(__self__, "backup_download_url", backup_download_url)
@@ -1525,7 +1531,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupDbNames")
     def backup_db_names(self) -> _builtins.str:
         """
-        Backup DB Names.
+        (String) Backup DB Names.
         """
         return pulumi.get(self, "backup_db_names")
 
@@ -1533,7 +1539,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupDownloadUrl")
     def backup_download_url(self) -> _builtins.str:
         """
-        Backup Download URL.
+        (String) Backup Download URL.
         """
         return pulumi.get(self, "backup_download_url")
 
@@ -1541,7 +1547,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupEndTime")
     def backup_end_time(self) -> _builtins.str:
         """
-        The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         """
         return pulumi.get(self, "backup_end_time")
 
@@ -1557,7 +1563,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupIntranetDownloadUrl")
     def backup_intranet_download_url(self) -> _builtins.str:
         """
-        Backup Intranet DownloadURL.
+        (String) Backup Intranet DownloadURL.
         """
         return pulumi.get(self, "backup_intranet_download_url")
 
@@ -1565,7 +1571,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupJobId")
     def backup_job_id(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The backup task ID.
+        (String) The backup task ID.
         """
         return pulumi.get(self, "backup_job_id")
 
@@ -1573,7 +1579,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupMethod")
     def backup_method(self) -> _builtins.str:
         """
-        Backup Method.
+        (String) Backup Method.
         """
         return pulumi.get(self, "backup_method")
 
@@ -1581,7 +1587,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupMode")
     def backup_mode(self) -> _builtins.str:
         """
-        Backup Mode.
+        (String) Backup Mode.
         """
         return pulumi.get(self, "backup_mode")
 
@@ -1589,7 +1595,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupSize")
     def backup_size(self) -> _builtins.int:
         """
-        Backup Size.
+        (Int) Backup Size.
         """
         return pulumi.get(self, "backup_size")
 
@@ -1597,7 +1603,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> _builtins.str:
         """
-        The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -1605,7 +1611,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        Backup Type.
+        (String) Backup Type.
         """
         return pulumi.get(self, "backup_type")
 
@@ -1613,7 +1619,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -1621,7 +1627,7 @@ class GetBackupsBackupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1651,24 +1657,24 @@ class GetInstancesInstanceResult(dict):
                  tags: Mapping[str, _builtins.str]):
         """
         :param _builtins.str availability_zone: The zone ID.
-        :param _builtins.str charge_type: The billing method of the instance.
-        :param _builtins.str creation_time: The time when the instance was created.
-        :param _builtins.str engine: The database engine.
-        :param _builtins.str engine_version: The database engine version.
-        :param _builtins.str expiration_time: The time when the instance expires.
-        :param _builtins.str id: The instance ID.
+        :param _builtins.str charge_type: (String) The billing method of the instance.
+        :param _builtins.str creation_time: (String) The time when the instance was created.
+        :param _builtins.str engine: (String) The database engine.
+        :param _builtins.str engine_version: (String) The database engine version.
+        :param _builtins.str expiration_time: (String) The time when the instance expires.
+        :param _builtins.str id: (String) The instance ID.
         :param _builtins.str instance_class: The instance type.
         :param _builtins.str instance_type: The instance architecture. Default value: `replicate`. Valid values: `replicate`, `sharding`.
-        :param _builtins.str lock_mode: The lock status of the instance.
-        :param Sequence['GetInstancesInstanceMongoArgs'] mongos: The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instance_type` is set to `sharding`.
-        :param _builtins.str name: The name of the instance.
-        :param _builtins.str network_type: The network type of the instance.
-        :param _builtins.str region_id: The region ID of the instance.
-        :param _builtins.str replication: The number of nodes in the instance.
-        :param Sequence['GetInstancesInstanceRestoreRangeArgs'] restore_ranges: (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restore_ranges` takes effect only if `enable_details` is set to `true`.
-        :param Sequence['GetInstancesInstanceShardArgs'] shards: The information of the shard node. **Note:** `shards` takes effect only if `instance_type` is set to `sharding`.
+        :param _builtins.str lock_mode: (String) The lock status of the instance.
+        :param Sequence['GetInstancesInstanceMongoArgs'] mongos: The mongo nodes of the instance.
+        :param _builtins.str name: (String) The name of the instance.
+        :param _builtins.str network_type: (String) The network type of the instance.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str replication: (String) The number of nodes in the instance.
+        :param Sequence['GetInstancesInstanceRestoreRangeArgs'] restore_ranges: (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
+        :param Sequence['GetInstancesInstanceShardArgs'] shards: The information of the shard node.
         :param _builtins.str status: The instance status.
-        :param _builtins.int storage: The storage space of the shard node.
+        :param _builtins.int storage: (Int) The storage space of the shard node.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
@@ -1704,7 +1710,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        The billing method of the instance.
+        (String) The billing method of the instance.
         """
         return pulumi.get(self, "charge_type")
 
@@ -1712,7 +1718,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "creation_time")
 
@@ -1720,7 +1726,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The database engine.
+        (String) The database engine.
         """
         return pulumi.get(self, "engine")
 
@@ -1728,7 +1734,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The database engine version.
+        (String) The database engine version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1736,7 +1742,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expirationTime")
     def expiration_time(self) -> _builtins.str:
         """
-        The time when the instance expires.
+        (String) The time when the instance expires.
         """
         return pulumi.get(self, "expiration_time")
 
@@ -1744,7 +1750,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The instance ID.
+        (String) The instance ID.
         """
         return pulumi.get(self, "id")
 
@@ -1768,7 +1774,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock status of the instance.
+        (String) The lock status of the instance.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -1776,7 +1782,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def mongos(self) -> Sequence['outputs.GetInstancesInstanceMongoResult']:
         """
-        The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instance_type` is set to `sharding`.
+        The mongo nodes of the instance.
         """
         return pulumi.get(self, "mongos")
 
@@ -1784,7 +1790,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "name")
 
@@ -1792,7 +1798,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "network_type")
 
@@ -1800,7 +1806,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -1808,7 +1814,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def replication(self) -> _builtins.str:
         """
-        The number of nodes in the instance.
+        (String) The number of nodes in the instance.
         """
         return pulumi.get(self, "replication")
 
@@ -1816,7 +1822,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="restoreRanges")
     def restore_ranges(self) -> Sequence['outputs.GetInstancesInstanceRestoreRangeResult']:
         """
-        (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restore_ranges` takes effect only if `enable_details` is set to `true`.
+        (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
         """
         return pulumi.get(self, "restore_ranges")
 
@@ -1824,7 +1830,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def shards(self) -> Sequence['outputs.GetInstancesInstanceShardResult']:
         """
-        The information of the shard node. **Note:** `shards` takes effect only if `instance_type` is set to `sharding`.
+        The information of the shard node.
         """
         return pulumi.get(self, "shards")
 
@@ -1840,7 +1846,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def storage(self) -> _builtins.int:
         """
-        The storage space of the shard node.
+        (Int) The storage space of the shard node.
         """
         return pulumi.get(self, "storage")
 
@@ -1860,9 +1866,9 @@ class GetInstancesInstanceMongoResult(dict):
                  description: _builtins.str,
                  node_id: _builtins.str):
         """
-        :param _builtins.str class_: The instance type of the shard node.
-        :param _builtins.str description: The description of the shard node.
-        :param _builtins.str node_id: The ID of the shard node.
+        :param _builtins.str class_: (String) The instance type of the shard node.
+        :param _builtins.str description: (String) The description of the shard node.
+        :param _builtins.str node_id: (String) The ID of the shard node.
         """
         pulumi.set(__self__, "class_", class_)
         pulumi.set(__self__, "description", description)
@@ -1872,7 +1878,7 @@ class GetInstancesInstanceMongoResult(dict):
     @pulumi.getter(name="class")
     def class_(self) -> _builtins.str:
         """
-        The instance type of the shard node.
+        (String) The instance type of the shard node.
         """
         return pulumi.get(self, "class_")
 
@@ -1880,7 +1886,7 @@ class GetInstancesInstanceMongoResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the shard node.
+        (String) The description of the shard node.
         """
         return pulumi.get(self, "description")
 
@@ -1888,7 +1894,7 @@ class GetInstancesInstanceMongoResult(dict):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> _builtins.str:
         """
-        The ID of the shard node.
+        (String) The ID of the shard node.
         """
         return pulumi.get(self, "node_id")
 
@@ -1900,9 +1906,9 @@ class GetInstancesInstanceRestoreRangeResult(dict):
                  restore_end_time: _builtins.str,
                  restore_type: _builtins.str):
         """
-        :param _builtins.str restore_begin_time: The beginning of the recoverable time range.
-        :param _builtins.str restore_end_time: The end of the recoverable time range.
-        :param _builtins.str restore_type: The restoration method.
+        :param _builtins.str restore_begin_time: (String) The beginning of the recoverable time range.
+        :param _builtins.str restore_end_time: (String) The end of the recoverable time range.
+        :param _builtins.str restore_type: (String) The restoration method.
         """
         pulumi.set(__self__, "restore_begin_time", restore_begin_time)
         pulumi.set(__self__, "restore_end_time", restore_end_time)
@@ -1912,7 +1918,7 @@ class GetInstancesInstanceRestoreRangeResult(dict):
     @pulumi.getter(name="restoreBeginTime")
     def restore_begin_time(self) -> _builtins.str:
         """
-        The beginning of the recoverable time range.
+        (String) The beginning of the recoverable time range.
         """
         return pulumi.get(self, "restore_begin_time")
 
@@ -1920,7 +1926,7 @@ class GetInstancesInstanceRestoreRangeResult(dict):
     @pulumi.getter(name="restoreEndTime")
     def restore_end_time(self) -> _builtins.str:
         """
-        The end of the recoverable time range.
+        (String) The end of the recoverable time range.
         """
         return pulumi.get(self, "restore_end_time")
 
@@ -1928,7 +1934,7 @@ class GetInstancesInstanceRestoreRangeResult(dict):
     @pulumi.getter(name="restoreType")
     def restore_type(self) -> _builtins.str:
         """
-        The restoration method.
+        (String) The restoration method.
         """
         return pulumi.get(self, "restore_type")
 
@@ -1941,10 +1947,10 @@ class GetInstancesInstanceShardResult(dict):
                  node_id: _builtins.str,
                  storage: _builtins.int):
         """
-        :param _builtins.str class_: The instance type of the shard node.
-        :param _builtins.str description: The description of the shard node.
-        :param _builtins.str node_id: The ID of the shard node.
-        :param _builtins.int storage: The storage space of the shard node.
+        :param _builtins.str class_: (String) The instance type of the shard node.
+        :param _builtins.str description: (String) The description of the shard node.
+        :param _builtins.str node_id: (String) The ID of the shard node.
+        :param _builtins.int storage: (Int) The storage space of the shard node.
         """
         pulumi.set(__self__, "class_", class_)
         pulumi.set(__self__, "description", description)
@@ -1955,7 +1961,7 @@ class GetInstancesInstanceShardResult(dict):
     @pulumi.getter(name="class")
     def class_(self) -> _builtins.str:
         """
-        The instance type of the shard node.
+        (String) The instance type of the shard node.
         """
         return pulumi.get(self, "class_")
 
@@ -1963,7 +1969,7 @@ class GetInstancesInstanceShardResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the shard node.
+        (String) The description of the shard node.
         """
         return pulumi.get(self, "description")
 
@@ -1971,7 +1977,7 @@ class GetInstancesInstanceShardResult(dict):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> _builtins.str:
         """
-        The ID of the shard node.
+        (String) The ID of the shard node.
         """
         return pulumi.get(self, "node_id")
 
@@ -1979,7 +1985,7 @@ class GetInstancesInstanceShardResult(dict):
     @pulumi.getter
     def storage(self) -> _builtins.int:
         """
-        The storage space of the shard node.
+        (Int) The storage space of the shard node.
         """
         return pulumi.get(self, "storage")
 
@@ -2016,31 +2022,31 @@ class GetServerlessInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int capacity_unit: The read/write throughput consumed by the instance.
+        :param _builtins.int capacity_unit: (Int) The read/write throughput consumed by the instance.
         :param _builtins.str db_instance_class: The db instance class.
         :param _builtins.str db_instance_description: The db instance description.
-        :param _builtins.str db_instance_id: The db instance id.
-        :param _builtins.bool db_instance_release_protection: The db instance release protection.
-        :param _builtins.int db_instance_storage: The db instance storage.
-        :param _builtins.str engine: The database engine of the instance.
-        :param _builtins.str engine_version: The database version number. Valid values: `4.2`.
-        :param _builtins.str expire_time: The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
-        :param _builtins.str id: The ID of the Serverless Instance.
-        :param _builtins.str kind_code: Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
-        :param _builtins.str lock_mode: The locked status of the instance.
-        :param _builtins.str maintain_end_time: The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
-        :param _builtins.str maintain_start_time: The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
-        :param _builtins.int max_connections: Instance maximum connections.
-        :param _builtins.int max_iops: The maximum IOPS of the instance.
-        :param _builtins.str network_type: The network type of the instance.
-        :param _builtins.str payment_type: The Payment type of the instance.
-        :param _builtins.str protocol_type: The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+        :param _builtins.str db_instance_id: (String) The db instance id.
+        :param _builtins.bool db_instance_release_protection: (Bool) The db instance release protection.
+        :param _builtins.int db_instance_storage: (Int) The db instance storage.
+        :param _builtins.str engine: (String) The database engine of the instance.
+        :param _builtins.str engine_version: (String) The database version number. Valid values: `4.2`.
+        :param _builtins.str expire_time: (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+        :param _builtins.str id: (String) The ID of the Serverless Instance.
+        :param _builtins.str kind_code: (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+        :param _builtins.str lock_mode: (String) The locked status of the instance.
+        :param _builtins.str maintain_end_time: (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+        :param _builtins.str maintain_start_time: (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+        :param _builtins.int max_connections: (Int) Instance maximum connections.
+        :param _builtins.int max_iops: (Int) The maximum IOPS of the instance.
+        :param _builtins.str network_type: The network type of the instance. Valid values: `Classic` or `VPC`.
+        :param _builtins.str payment_type: (String) The Payment type of the instance.
+        :param _builtins.str protocol_type: (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param Sequence['GetServerlessInstancesInstanceSecurityIpGroupArgs'] security_ip_groups: The security ip list.
-        :param _builtins.str status: The status of the instance.
-        :param _builtins.str storage_engine: The storage engine used by the instance.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str vpc_auth_mode: Intranet secret free access mode.
+        :param _builtins.str status: The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
+        :param _builtins.str storage_engine: (String) The storage engine used by the instance.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
+        :param _builtins.str vpc_auth_mode: (String) Intranet secret free access mode.
         :param _builtins.str vpc_id: The ID of the VPC network.
         :param _builtins.str vswitch_id: The id of the vswitch.
         :param _builtins.str zone_id: The ID of the zone.
@@ -2078,7 +2084,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="capacityUnit")
     def capacity_unit(self) -> _builtins.int:
         """
-        The read/write throughput consumed by the instance.
+        (Int) The read/write throughput consumed by the instance.
         """
         return pulumi.get(self, "capacity_unit")
 
@@ -2102,7 +2108,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The db instance id.
+        (String) The db instance id.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -2110,7 +2116,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceReleaseProtection")
     def db_instance_release_protection(self) -> _builtins.bool:
         """
-        The db instance release protection.
+        (Bool) The db instance release protection.
         """
         return pulumi.get(self, "db_instance_release_protection")
 
@@ -2118,7 +2124,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceStorage")
     def db_instance_storage(self) -> _builtins.int:
         """
-        The db instance storage.
+        (Int) The db instance storage.
         """
         return pulumi.get(self, "db_instance_storage")
 
@@ -2126,7 +2132,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The database engine of the instance.
+        (String) The database engine of the instance.
         """
         return pulumi.get(self, "engine")
 
@@ -2134,7 +2140,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The database version number. Valid values: `4.2`.
+        (String) The database version number. Valid values: `4.2`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -2142,7 +2148,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+        (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2150,7 +2156,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Serverless Instance.
+        (String) The ID of the Serverless Instance.
         """
         return pulumi.get(self, "id")
 
@@ -2158,7 +2164,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="kindCode")
     def kind_code(self) -> _builtins.str:
         """
-        Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+        (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
         """
         return pulumi.get(self, "kind_code")
 
@@ -2166,7 +2172,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The locked status of the instance.
+        (String) The locked status of the instance.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -2174,7 +2180,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="maintainEndTime")
     def maintain_end_time(self) -> _builtins.str:
         """
-        The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+        (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "maintain_end_time")
 
@@ -2182,7 +2188,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="maintainStartTime")
     def maintain_start_time(self) -> _builtins.str:
         """
-        The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+        (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "maintain_start_time")
 
@@ -2190,7 +2196,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.int:
         """
-        Instance maximum connections.
+        (Int) Instance maximum connections.
         """
         return pulumi.get(self, "max_connections")
 
@@ -2198,7 +2204,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="maxIops")
     def max_iops(self) -> _builtins.int:
         """
-        The maximum IOPS of the instance.
+        (Int) The maximum IOPS of the instance.
         """
         return pulumi.get(self, "max_iops")
 
@@ -2206,7 +2212,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type of the instance.
+        The network type of the instance. Valid values: `Classic` or `VPC`.
         """
         return pulumi.get(self, "network_type")
 
@@ -2214,7 +2220,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The Payment type of the instance.
+        (String) The Payment type of the instance.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2222,7 +2228,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> _builtins.str:
         """
-        The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+        (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -2246,7 +2252,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the instance.
+        The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
         """
         return pulumi.get(self, "status")
 
@@ -2254,7 +2260,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="storageEngine")
     def storage_engine(self) -> _builtins.str:
         """
-        The storage engine used by the instance.
+        (String) The storage engine used by the instance.
         """
         return pulumi.get(self, "storage_engine")
 
@@ -2262,7 +2268,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -2270,7 +2276,7 @@ class GetServerlessInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcAuthMode")
     def vpc_auth_mode(self) -> _builtins.str:
         """
-        Intranet secret free access mode.
+        (String) Intranet secret free access mode.
         """
         return pulumi.get(self, "vpc_auth_mode")
 
@@ -2306,9 +2312,9 @@ class GetServerlessInstancesInstanceSecurityIpGroupResult(dict):
                  security_ip_group_name: _builtins.str,
                  security_ip_list: _builtins.str):
         """
-        :param _builtins.str security_ip_group_attribute: The attribute of the IP whitelist. This parameter is empty by default.
-        :param _builtins.str security_ip_group_name: The name of the IP whitelist.
-        :param _builtins.str security_ip_list: The IP addresses in the whitelist.
+        :param _builtins.str security_ip_group_attribute: (String) The attribute of the IP whitelist. This parameter is empty by default.
+        :param _builtins.str security_ip_group_name: (String) The name of the IP whitelist.
+        :param _builtins.str security_ip_list: (String) The IP addresses in the whitelist.
         """
         pulumi.set(__self__, "security_ip_group_attribute", security_ip_group_attribute)
         pulumi.set(__self__, "security_ip_group_name", security_ip_group_name)
@@ -2318,7 +2324,7 @@ class GetServerlessInstancesInstanceSecurityIpGroupResult(dict):
     @pulumi.getter(name="securityIpGroupAttribute")
     def security_ip_group_attribute(self) -> _builtins.str:
         """
-        The attribute of the IP whitelist. This parameter is empty by default.
+        (String) The attribute of the IP whitelist. This parameter is empty by default.
         """
         return pulumi.get(self, "security_ip_group_attribute")
 
@@ -2326,7 +2332,7 @@ class GetServerlessInstancesInstanceSecurityIpGroupResult(dict):
     @pulumi.getter(name="securityIpGroupName")
     def security_ip_group_name(self) -> _builtins.str:
         """
-        The name of the IP whitelist.
+        (String) The name of the IP whitelist.
         """
         return pulumi.get(self, "security_ip_group_name")
 
@@ -2334,7 +2340,7 @@ class GetServerlessInstancesInstanceSecurityIpGroupResult(dict):
     @pulumi.getter(name="securityIpList")
     def security_ip_list(self) -> _builtins.str:
         """
-        The IP addresses in the whitelist.
+        (String) The IP addresses in the whitelist.
         """
         return pulumi.get(self, "security_ip_list")
 
@@ -2352,15 +2358,15 @@ class GetShardingAuditFiltersFilterResult(dict):
                  service_type: _builtins.str,
                  storage_period: _builtins.int):
         """
-        :param _builtins.str audit_status: Audit state. Valid values: `enable`, `disabled`.
+        :param _builtins.str audit_status: (String) Audit state. Valid values: `enable`, `disabled`.
         :param _builtins.str db_instance_id: The ID of the sharding cluster instance.
-        :param _builtins.str filter: The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
-        :param _builtins.int hot_storage_period: The hot storage duration of the audit log, in days.
-        :param _builtins.str id: The ID of the Sharding Audit Filter, same as `db_instance_id`.
-        :param _builtins.str region_id: The region ID of the sharding cluster instance.
-        :param _builtins.str role_type: The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
-        :param _builtins.str service_type: The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
-        :param _builtins.int storage_period: Audit log retention duration, in days.
+        :param _builtins.str filter: (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
+        :param _builtins.int hot_storage_period: (Int) The hot storage duration of the audit log, in days.
+        :param _builtins.str id: (String) The ID of the Sharding Audit Filter, same as `db_instance_id`.
+        :param _builtins.str region_id: (String) The region ID of the sharding cluster instance.
+        :param _builtins.str role_type: (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+        :param _builtins.str service_type: (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+        :param _builtins.int storage_period: (Int) Audit log retention duration, in days.
         """
         pulumi.set(__self__, "audit_status", audit_status)
         pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -2376,7 +2382,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter(name="auditStatus")
     def audit_status(self) -> _builtins.str:
         """
-        Audit state. Valid values: `enable`, `disabled`.
+        (String) Audit state. Valid values: `enable`, `disabled`.
         """
         return pulumi.get(self, "audit_status")
 
@@ -2392,7 +2398,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter
     def filter(self) -> _builtins.str:
         """
-        The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
+        (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
         """
         return pulumi.get(self, "filter")
 
@@ -2400,7 +2406,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter(name="hotStoragePeriod")
     def hot_storage_period(self) -> _builtins.int:
         """
-        The hot storage duration of the audit log, in days.
+        (Int) The hot storage duration of the audit log, in days.
         """
         return pulumi.get(self, "hot_storage_period")
 
@@ -2408,7 +2414,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Sharding Audit Filter, same as `db_instance_id`.
+        (String) The ID of the Sharding Audit Filter, same as `db_instance_id`.
         """
         return pulumi.get(self, "id")
 
@@ -2416,7 +2422,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the sharding cluster instance.
+        (String) The region ID of the sharding cluster instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -2424,7 +2430,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter(name="roleType")
     def role_type(self) -> _builtins.str:
         """
-        The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+        (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
         """
         return pulumi.get(self, "role_type")
 
@@ -2432,7 +2438,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+        (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
         """
         return pulumi.get(self, "service_type")
 
@@ -2440,7 +2446,7 @@ class GetShardingAuditFiltersFilterResult(dict):
     @pulumi.getter(name="storagePeriod")
     def storage_period(self) -> _builtins.int:
         """
-        Audit log retention duration, in days.
+        (Int) Audit log retention duration, in days.
         """
         return pulumi.get(self, "storage_period")
 
@@ -2461,16 +2467,16 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
                  vswitch_id: _builtins.str):
         """
         :param _builtins.str db_instance_id: The db instance id.
-        :param _builtins.str expired_time: The remaining duration of the classic network address. Unit: `seconds`.
-        :param _builtins.str ip_address: The IP address of the instance.
-        :param _builtins.str network_address: The endpoint of the instance.
-        :param _builtins.str network_type: The type of the network.
+        :param _builtins.str expired_time: (String) The remaining duration of the classic network address. Unit: `seconds`.
+        :param _builtins.str ip_address: (String) The IP address of the instance.
+        :param _builtins.str network_address: (String) The endpoint of the instance.
+        :param _builtins.str network_type: (String) The type of the network.
         :param _builtins.str node_id: The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str port: The port number.
-        :param _builtins.str role: The role of the node.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The vSwitch ID of the VPC.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str port: (String) The port number.
+        :param _builtins.str role: The role of the node. Valid values: `Primary` or `Secondary`.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID of the VPC.
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
         pulumi.set(__self__, "expired_time", expired_time)
@@ -2496,7 +2502,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The remaining duration of the classic network address. Unit: `seconds`.
+        (String) The remaining duration of the classic network address. Unit: `seconds`.
         """
         return pulumi.get(self, "expired_time")
 
@@ -2504,7 +2510,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -2512,7 +2518,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="networkAddress")
     def network_address(self) -> _builtins.str:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "network_address")
 
@@ -2520,7 +2526,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The type of the network.
+        (String) The type of the network.
         """
         return pulumi.get(self, "network_type")
 
@@ -2536,7 +2542,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> _builtins.str:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -2544,7 +2550,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        The port number.
+        (String) The port number.
         """
         return pulumi.get(self, "port")
 
@@ -2552,7 +2558,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role of the node.
+        The role of the node. Valid values: `Primary` or `Secondary`.
         """
         return pulumi.get(self, "role")
 
@@ -2560,7 +2566,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2568,7 +2574,7 @@ class GetShardingNetworkPrivateAddressesAddressResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vSwitch ID of the VPC.
+        (String) The vSwitch ID of the VPC.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2589,16 +2595,16 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
                  vswitch_id: _builtins.str):
         """
         :param _builtins.str db_instance_id: The db instance id.
-        :param _builtins.str expired_time: The remaining duration of the classic network address. Unit: `seconds`.
-        :param _builtins.str ip_address: The IP address of the instance.
-        :param _builtins.str network_address: The endpoint of the instance.
-        :param _builtins.str network_type: The network type.
+        :param _builtins.str expired_time: (String) The remaining duration of the classic network address. Unit: `seconds`.
+        :param _builtins.str ip_address: (String) The IP address of the instance.
+        :param _builtins.str network_address: (String) The endpoint of the instance.
+        :param _builtins.str network_type: (String) The network type.
         :param _builtins.str node_id: The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str port: The port number.
-        :param _builtins.str role: The role of the node.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The vSwitch ID of the VPC.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str port: (String) The port number.
+        :param _builtins.str role: The role of the node. Valid values: `Primary` or `Secondary`.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID of the VPC.
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
         pulumi.set(__self__, "expired_time", expired_time)
@@ -2624,7 +2630,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The remaining duration of the classic network address. Unit: `seconds`.
+        (String) The remaining duration of the classic network address. Unit: `seconds`.
         """
         return pulumi.get(self, "expired_time")
 
@@ -2632,7 +2638,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -2640,7 +2646,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="networkAddress")
     def network_address(self) -> _builtins.str:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "network_address")
 
@@ -2648,7 +2654,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type.
+        (String) The network type.
         """
         return pulumi.get(self, "network_type")
 
@@ -2664,7 +2670,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> _builtins.str:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -2672,7 +2678,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        The port number.
+        (String) The port number.
         """
         return pulumi.get(self, "port")
 
@@ -2680,7 +2686,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role of the node.
+        The role of the node. Valid values: `Primary` or `Secondary`.
         """
         return pulumi.get(self, "role")
 
@@ -2688,7 +2694,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2696,7 +2702,7 @@ class GetShardingNetworkPublicAddressesAddressResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vSwitch ID of the VPC.
+        (String) The vSwitch ID of the VPC.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2707,8 +2713,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -2717,7 +2723,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -2725,7 +2731,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

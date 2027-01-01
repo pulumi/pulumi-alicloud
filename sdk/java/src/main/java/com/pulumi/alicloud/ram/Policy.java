@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.0.0.
  * 
- * &gt; **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+ * &gt; **NOTE:** To have Terraform detach this policy from RAM users, groups, and roles and delete its non-default versions before deletion, set `force = true` and run `pulumi up` while the policy is still in the configuration. The delete operation uses the value saved in state.
  * 
  * &gt; **NOTE:** Each strategy can have a maximum of five versions. When the number of versions reaches five, the oldest version is not automatically deleted by default. You need to explicitly set `rotateStrategy = DeleteOldestNonDefaultVersionWhenLimitExceeded` to automatically delete the oldest version.
  * 
@@ -69,22 +69,22 @@ import javax.annotation.Nullable;
  *         var policy = new Policy("policy", PolicyArgs.builder()
  *             .policyName(String.format("tf-example-%s", default_.get("result")))
  *             .policyDocument("""
- *   }{{@code
- *     }&#92;{@code "Statement}&#92;{@code ": [
- *       }{{@code
- *         }&#92;{@code "Action}&#92;{@code ": [
- *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
- *           }&#92;{@code "oss:GetObject}&#92;{@code "
- *         ],
- *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- *         }&#92;{@code "Resource}&#92;{@code ": [
- *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
- *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
- *         ]
- *       }}{@code
- *     ],
- *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- *   }}{@code
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *       }&#92;{@code "Action}&#92;{@code ": [
+ *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+ *         }&#92;{@code "oss:GetObject}&#92;{@code "
+ *       ],
+ *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *       }&#92;{@code "Resource}&#92;{@code ": [
+ *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+ *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+ *       ]
+ *     }}{@code
+ *   ],
+ *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
  *             """)
  *             .description("this is a policy test")
  *             .build());
@@ -108,42 +108,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ram/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * Number of attachments of the policy.
+     * (Int) Number of attachments of the policy.
      * 
      */
     @Export(name="attachmentCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> attachmentCount;
 
     /**
-     * @return Number of attachments of the policy.
+     * @return (Int) Number of attachments of the policy.
      * 
      */
     public Output<Integer> attachmentCount() {
         return this.attachmentCount;
     }
     /**
-     * (Available since v1.246.0) The create time of the policy.
+     * (String, Available since v1.246.0) The create time of the policy.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.246.0) The create time of the policy.
+     * @return (String, Available since v1.246.0) The create time of the policy.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The default version ID of the policy.
+     * (String) The default version ID of the policy.
      * 
      */
     @Export(name="defaultVersion", refs={String.class}, tree="[0]")
     private Output<String> defaultVersion;
 
     /**
-     * @return The default version ID of the policy.
+     * @return (String) The default version ID of the policy.
      * 
      */
     public Output<String> defaultVersion() {
@@ -164,7 +164,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      * 
      * @deprecated Field &#39;document&#39; has been deprecated from provider version 1.114.0. New field &#39;policy_document&#39; instead.
      * 
@@ -174,21 +174,21 @@ public class Policy extends com.pulumi.resources.CustomResource {
     private Output<String> document;
 
     /**
-     * @return Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * @return Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      * 
      */
     public Output<String> document() {
         return this.document;
     }
     /**
-     * Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      * 
      */
     @Export(name="force", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> force;
 
     /**
-     * @return Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * @return Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      * 
      */
     public Output<Optional<Boolean>> force() {
@@ -212,14 +212,14 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The content of the policy. The maximum length is 6144 bytes.
+     * The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      * 
      */
     @Export(name="policyDocument", refs={String.class}, tree="[0]")
     private Output<String> policyDocument;
 
     /**
-     * @return The content of the policy. The maximum length is 6144 bytes.
+     * @return The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      * 
      */
     public Output<String> policyDocument() {
@@ -258,7 +258,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rotateStrategy);
     }
     /**
-     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      * 
      * @deprecated Field &#39;statement&#39; has been deprecated from version 1.49.0, and use field &#39;document&#39; to replace.
      * 
@@ -268,7 +268,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
     private Output<List<PolicyStatement>> statements;
 
     /**
-     * @return Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * @return Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      * 
      */
     public Output<List<PolicyStatement>> statements() {
@@ -289,21 +289,21 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The type of the policy.
+     * (String) The type of the policy.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     public Output<String> type() {
         return this.type;
     }
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      * 
      * @deprecated Field &#39;version&#39; has been deprecated from version 1.49.0, and use field &#39;document&#39; to replace.
      * 
@@ -313,21 +313,21 @@ public class Policy extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> version;
 
     /**
-     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      * 
      */
     public Output<Optional<String>> version() {
         return Codegen.optional(this.version);
     }
     /**
-     * The ID of the default policy version.
+     * (String) The ID of the default policy version.
      * 
      */
     @Export(name="versionId", refs={String.class}, tree="[0]")
     private Output<String> versionId;
 
     /**
-     * @return The ID of the default policy version.
+     * @return (String) The ID of the default policy version.
      * 
      */
     public Output<String> versionId() {

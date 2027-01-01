@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PolicyNetRedirectPolicy {
     /**
-     * @return Whether to manually configure the transparent proxy.
+     * @return Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
      * 
      */
     private @Nullable String customProxy;
@@ -22,7 +22,7 @@ public final class PolicyNetRedirectPolicy {
      */
     private @Nullable String hostAddr;
     /**
-     * @return Whether to enable network redirection.
+     * @return Whether to enable network redirection. Valid values: `on`, `off`.
      * 
      */
     private @Nullable String netRedirect;
@@ -37,7 +37,7 @@ public final class PolicyNetRedirectPolicy {
      */
     private @Nullable String proxyPassword;
     /**
-     * @return Agent protocol type.
+     * @return Agent protocol type. Valid values: `socks5`.
      * 
      */
     private @Nullable String proxyType;
@@ -49,7 +49,7 @@ public final class PolicyNetRedirectPolicy {
 
     private PolicyNetRedirectPolicy() {}
     /**
-     * @return Whether to manually configure the transparent proxy.
+     * @return Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
      * 
      */
     public Optional<String> customProxy() {
@@ -63,7 +63,7 @@ public final class PolicyNetRedirectPolicy {
         return Optional.ofNullable(this.hostAddr);
     }
     /**
-     * @return Whether to enable network redirection.
+     * @return Whether to enable network redirection. Valid values: `on`, `off`.
      * 
      */
     public Optional<String> netRedirect() {
@@ -84,7 +84,7 @@ public final class PolicyNetRedirectPolicy {
         return Optional.ofNullable(this.proxyPassword);
     }
     /**
-     * @return Agent protocol type.
+     * @return Agent protocol type. Valid values: `socks5`.
      * 
      */
     public Optional<String> proxyType() {

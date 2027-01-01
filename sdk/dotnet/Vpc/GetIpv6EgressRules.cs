@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -308,13 +308,31 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The ID of the instance to which the egress-only rule is applied.
+        /// </summary>
         public readonly string? InstanceId;
+        /// <summary>
+        /// (String) The name of the resource.
+        /// </summary>
         public readonly string? Ipv6EgressRuleName;
+        /// <summary>
+        /// (String) The ID of the IPv6 gateway.
+        /// </summary>
         public readonly string Ipv6GatewayId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Ipv6 Egress Rule names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Vpc Ipv6 Egress Rules.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetIpv6EgressRulesRuleResult> Rules;
+        /// <summary>
+        /// (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

@@ -72,7 +72,7 @@ type TransitRouterRouteTable struct {
 
 	// The dry run.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// The associating status of the Transit Router.
+	// (String) The associating status of the Transit Router.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -80,11 +80,11 @@ type TransitRouterRouteTable struct {
 	TransitRouterId pulumi.StringOutput `pulumi:"transitRouterId"`
 	// The description of the transit router route table.
 	TransitRouterRouteTableDescription pulumi.StringOutput `pulumi:"transitRouterRouteTableDescription"`
-	// The id of the transit router route table.
+	// (String) The id of the transit router route table.
 	TransitRouterRouteTableId pulumi.StringOutput `pulumi:"transitRouterRouteTableId"`
 	// The name of the transit router route table.
 	TransitRouterRouteTableName pulumi.StringPtrOutput `pulumi:"transitRouterRouteTableName"`
-	// The type of the transit router route table. Valid values: `Custom`, `System`.
+	// (String) The type of the transit router route table. Valid values: `Custom`, `System`.
 	TransitRouterRouteTableType pulumi.StringOutput `pulumi:"transitRouterRouteTableType"`
 }
 
@@ -123,7 +123,7 @@ func GetTransitRouterRouteTable(ctx *pulumi.Context,
 type transitRouterRouteTableState struct {
 	// The dry run.
 	DryRun *bool `pulumi:"dryRun"`
-	// The associating status of the Transit Router.
+	// (String) The associating status of the Transit Router.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -131,18 +131,18 @@ type transitRouterRouteTableState struct {
 	TransitRouterId *string `pulumi:"transitRouterId"`
 	// The description of the transit router route table.
 	TransitRouterRouteTableDescription *string `pulumi:"transitRouterRouteTableDescription"`
-	// The id of the transit router route table.
+	// (String) The id of the transit router route table.
 	TransitRouterRouteTableId *string `pulumi:"transitRouterRouteTableId"`
 	// The name of the transit router route table.
 	TransitRouterRouteTableName *string `pulumi:"transitRouterRouteTableName"`
-	// The type of the transit router route table. Valid values: `Custom`, `System`.
+	// (String) The type of the transit router route table. Valid values: `Custom`, `System`.
 	TransitRouterRouteTableType *string `pulumi:"transitRouterRouteTableType"`
 }
 
 type TransitRouterRouteTableState struct {
 	// The dry run.
 	DryRun pulumi.BoolPtrInput
-	// The associating status of the Transit Router.
+	// (String) The associating status of the Transit Router.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -150,11 +150,11 @@ type TransitRouterRouteTableState struct {
 	TransitRouterId pulumi.StringPtrInput
 	// The description of the transit router route table.
 	TransitRouterRouteTableDescription pulumi.StringPtrInput
-	// The id of the transit router route table.
+	// (String) The id of the transit router route table.
 	TransitRouterRouteTableId pulumi.StringPtrInput
 	// The name of the transit router route table.
 	TransitRouterRouteTableName pulumi.StringPtrInput
-	// The type of the transit router route table. Valid values: `Custom`, `System`.
+	// (String) The type of the transit router route table. Valid values: `Custom`, `System`.
 	TransitRouterRouteTableType pulumi.StringPtrInput
 }
 
@@ -287,7 +287,7 @@ func (o TransitRouterRouteTableOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *TransitRouterRouteTable) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// The associating status of the Transit Router.
+// (String) The associating status of the Transit Router.
 func (o TransitRouterRouteTableOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteTable) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -307,7 +307,7 @@ func (o TransitRouterRouteTableOutput) TransitRouterRouteTableDescription() pulu
 	return o.ApplyT(func(v *TransitRouterRouteTable) pulumi.StringOutput { return v.TransitRouterRouteTableDescription }).(pulumi.StringOutput)
 }
 
-// The id of the transit router route table.
+// (String) The id of the transit router route table.
 func (o TransitRouterRouteTableOutput) TransitRouterRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteTable) pulumi.StringOutput { return v.TransitRouterRouteTableId }).(pulumi.StringOutput)
 }
@@ -317,7 +317,7 @@ func (o TransitRouterRouteTableOutput) TransitRouterRouteTableName() pulumi.Stri
 	return o.ApplyT(func(v *TransitRouterRouteTable) pulumi.StringPtrOutput { return v.TransitRouterRouteTableName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the transit router route table. Valid values: `Custom`, `System`.
+// (String) The type of the transit router route table. Valid values: `Custom`, `System`.
 func (o TransitRouterRouteTableOutput) TransitRouterRouteTableType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteTable) pulumi.StringOutput { return v.TransitRouterRouteTableType }).(pulumi.StringOutput)
 }

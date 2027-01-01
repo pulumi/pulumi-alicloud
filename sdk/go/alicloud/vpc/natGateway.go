@@ -16,7 +16,7 @@ import (
 //
 // > **NOTE:** Resource bandwidth packages will not be supported since 00:00 on November 4, 2017, and public IP can be replaced be elastic IPs.
 // If a Nat Gateway has already bought some bandwidth packages, it can not bind elastic IP and you have to submit the [work order](https://selfservice.console.aliyun.com/ticket/createIndex) to solve.
-// If you want to add public IP, you can use resource 'alicloud_eip_association' to bind several elastic IPs for one Nat Gateway.
+// If you want to add public IP, you can use resource `ecs.EipAssociation` to bind several elastic IPs for one Nat Gateway.
 //
 // > **NOTE:** When you create an enhanced NAT gateway for the first time, the system automatically creates the service-linked role AliyunServiceRoleForNatgw. Then, the system attaches the permission policy AliyunServiceRolePolicyForNatgw to the role. This allows the NAT gateway to access other resources on Alibaba Cloud. For more information, see Service-linked roles.
 //
@@ -24,11 +24,13 @@ import (
 //
 // > **NOTE:** Available since v1.37.0.
 //
+// > **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic usage
 //
-// - create enhanced nat gateway
+// * create enhanced nat gateway
 //
 // ```go
 // package main
@@ -84,7 +86,7 @@ import (
 //
 // ```
 //
-// - transform nat from Normal to Enhanced
+// * transform nat from Normal to Enhanced
 // > **NOTE:** You must set `natType` to `Enhanced` and set `vswitchId`.
 //
 // ```go
@@ -154,7 +156,10 @@ type NatGateway struct {
 
 	// The access mode for reverse access to the VPC NAT gateway. See `accessMode` below.
 	AccessMode NatGatewayAccessModeOutput `pulumi:"accessMode"`
-	// The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	// The disaster recovery mode of the NAT gateway.
+	//
+	// > **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	//
 	// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
 	// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
 	AvailabilityMode pulumi.StringOutput `pulumi:"availabilityMode"`
@@ -162,7 +167,7 @@ type NatGateway struct {
 	// - true: Enable deletion protection.
 	// - false: Disable deletion protection.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
@@ -172,11 +177,11 @@ type NatGateway struct {
 	EipBindMode pulumi.StringOutput `pulumi:"eipBindMode"`
 	// Specifies whether to forcefully delete the NAT gateway.
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
-	// The nat gateway will auto create a forward item.
+	// (String) The nat gateway will auto create a forward item.
 	ForwardTableIds pulumi.StringOutput `pulumi:"forwardTableIds"`
 	// Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
 	IcmpReplyEnabled pulumi.BoolOutput `pulumi:"icmpReplyEnabled"`
-	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// > **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 	//
@@ -184,36 +189,43 @@ type NatGateway struct {
 	//
 	// Deprecated: Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
-	// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+	// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+	//
+	// > **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
 	InternetChargeType pulumi.StringOutput `pulumi:"internetChargeType"`
 	// Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
 	NatGatewayName pulumi.StringOutput `pulumi:"natGatewayName"`
-	// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+	// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+	//
+	// > **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
 	NatType pulumi.StringOutput `pulumi:"natType"`
 	// Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
-	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+	//
+	// > **NOTE:** International station only supports `Subscription`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
 	PrivateLinkEnabled pulumi.BoolPtrOutput `pulumi:"privateLinkEnabled"`
-	// The nat gateway will auto create a snat item.
+	// (String) The nat gateway will auto create a snat item.
 	SnatTableIds pulumi.StringOutput `pulumi:"snatTableIds"`
-	// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+	// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
 	Specification pulumi.StringOutput `pulumi:"specification"`
-	// (Available since v1.121.0) The status of NAT gateway.
+	// (String, Available since v1.121.0) The status of NAT gateway.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of NAT gateway.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The VPC ID.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
-	// The id of VSwitch. The parameter is immutable after resource creation.
+	// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
 }
 
@@ -252,7 +264,10 @@ func GetNatGateway(ctx *pulumi.Context,
 type natGatewayState struct {
 	// The access mode for reverse access to the VPC NAT gateway. See `accessMode` below.
 	AccessMode *NatGatewayAccessMode `pulumi:"accessMode"`
-	// The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	// The disaster recovery mode of the NAT gateway.
+	//
+	// > **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	//
 	// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
 	// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
 	AvailabilityMode *string `pulumi:"availabilityMode"`
@@ -260,7 +275,7 @@ type natGatewayState struct {
 	// - true: Enable deletion protection.
 	// - false: Disable deletion protection.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
 	Description *string `pulumi:"description"`
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun *bool `pulumi:"dryRun"`
@@ -270,11 +285,11 @@ type natGatewayState struct {
 	EipBindMode *string `pulumi:"eipBindMode"`
 	// Specifies whether to forcefully delete the NAT gateway.
 	Force *bool `pulumi:"force"`
-	// The nat gateway will auto create a forward item.
+	// (String) The nat gateway will auto create a forward item.
 	ForwardTableIds *string `pulumi:"forwardTableIds"`
 	// Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
 	IcmpReplyEnabled *bool `pulumi:"icmpReplyEnabled"`
-	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// > **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 	//
@@ -282,43 +297,53 @@ type natGatewayState struct {
 	//
 	// Deprecated: Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+	// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+	//
+	// > **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	Name *string `pulumi:"name"`
-	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
 	NatGatewayName *string `pulumi:"natGatewayName"`
-	// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+	// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+	//
+	// > **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
 	NatType *string `pulumi:"natType"`
 	// Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
 	NetworkType *string `pulumi:"networkType"`
-	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+	//
+	// > **NOTE:** International station only supports `Subscription`.
 	Period *int `pulumi:"period"`
 	// Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
 	PrivateLinkEnabled *bool `pulumi:"privateLinkEnabled"`
-	// The nat gateway will auto create a snat item.
+	// (String) The nat gateway will auto create a snat item.
 	SnatTableIds *string `pulumi:"snatTableIds"`
-	// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+	// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
 	Specification *string `pulumi:"specification"`
-	// (Available since v1.121.0) The status of NAT gateway.
+	// (String, Available since v1.121.0) The status of NAT gateway.
 	Status *string `pulumi:"status"`
 	// The tags of NAT gateway.
 	Tags map[string]string `pulumi:"tags"`
 	// The VPC ID.
 	VpcId *string `pulumi:"vpcId"`
-	// The id of VSwitch. The parameter is immutable after resource creation.
+	// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
 type NatGatewayState struct {
 	// The access mode for reverse access to the VPC NAT gateway. See `accessMode` below.
 	AccessMode NatGatewayAccessModePtrInput
-	// The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	// The disaster recovery mode of the NAT gateway.
+	//
+	// > **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	//
 	// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
 	// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
 	AvailabilityMode pulumi.StringPtrInput
@@ -326,7 +351,7 @@ type NatGatewayState struct {
 	// - true: Enable deletion protection.
 	// - false: Disable deletion protection.
 	DeletionProtection pulumi.BoolPtrInput
-	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
 	Description pulumi.StringPtrInput
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun pulumi.BoolPtrInput
@@ -336,11 +361,11 @@ type NatGatewayState struct {
 	EipBindMode pulumi.StringPtrInput
 	// Specifies whether to forcefully delete the NAT gateway.
 	Force pulumi.BoolPtrInput
-	// The nat gateway will auto create a forward item.
+	// (String) The nat gateway will auto create a forward item.
 	ForwardTableIds pulumi.StringPtrInput
 	// Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
 	IcmpReplyEnabled pulumi.BoolPtrInput
-	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// > **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 	//
@@ -348,36 +373,43 @@ type NatGatewayState struct {
 	//
 	// Deprecated: Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
 	InstanceChargeType pulumi.StringPtrInput
-	// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+	// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+	//
+	// > **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
 	InternetChargeType pulumi.StringPtrInput
 	// Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	Name pulumi.StringPtrInput
-	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
 	NatGatewayName pulumi.StringPtrInput
-	// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+	// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+	//
+	// > **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
 	NatType pulumi.StringPtrInput
 	// Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
 	NetworkType pulumi.StringPtrInput
-	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+	//
+	// > **NOTE:** International station only supports `Subscription`.
 	Period pulumi.IntPtrInput
 	// Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
 	PrivateLinkEnabled pulumi.BoolPtrInput
-	// The nat gateway will auto create a snat item.
+	// (String) The nat gateway will auto create a snat item.
 	SnatTableIds pulumi.StringPtrInput
-	// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+	// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
 	Specification pulumi.StringPtrInput
-	// (Available since v1.121.0) The status of NAT gateway.
+	// (String, Available since v1.121.0) The status of NAT gateway.
 	Status pulumi.StringPtrInput
 	// The tags of NAT gateway.
 	Tags pulumi.StringMapInput
 	// The VPC ID.
 	VpcId pulumi.StringPtrInput
-	// The id of VSwitch. The parameter is immutable after resource creation.
+	// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -394,7 +426,10 @@ func NatGatewayExists(ctx *pulumi.Context,
 type natGatewayArgs struct {
 	// The access mode for reverse access to the VPC NAT gateway. See `accessMode` below.
 	AccessMode *NatGatewayAccessMode `pulumi:"accessMode"`
-	// The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	// The disaster recovery mode of the NAT gateway.
+	//
+	// > **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	//
 	// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
 	// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
 	AvailabilityMode *string `pulumi:"availabilityMode"`
@@ -402,7 +437,7 @@ type natGatewayArgs struct {
 	// - true: Enable deletion protection.
 	// - false: Disable deletion protection.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
 	Description *string `pulumi:"description"`
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun *bool `pulumi:"dryRun"`
@@ -414,7 +449,7 @@ type natGatewayArgs struct {
 	Force *bool `pulumi:"force"`
 	// Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
 	IcmpReplyEnabled *bool `pulumi:"icmpReplyEnabled"`
-	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// > **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 	//
@@ -422,32 +457,39 @@ type natGatewayArgs struct {
 	//
 	// Deprecated: Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+	// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+	//
+	// > **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	Name *string `pulumi:"name"`
-	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
 	NatGatewayName *string `pulumi:"natGatewayName"`
-	// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+	// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+	//
+	// > **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
 	NatType *string `pulumi:"natType"`
 	// Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
 	NetworkType *string `pulumi:"networkType"`
-	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+	//
+	// > **NOTE:** International station only supports `Subscription`.
 	Period *int `pulumi:"period"`
 	// Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
 	PrivateLinkEnabled *bool `pulumi:"privateLinkEnabled"`
-	// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+	// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
 	Specification *string `pulumi:"specification"`
 	// The tags of NAT gateway.
 	Tags map[string]string `pulumi:"tags"`
 	// The VPC ID.
 	VpcId string `pulumi:"vpcId"`
-	// The id of VSwitch. The parameter is immutable after resource creation.
+	// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -455,7 +497,10 @@ type natGatewayArgs struct {
 type NatGatewayArgs struct {
 	// The access mode for reverse access to the VPC NAT gateway. See `accessMode` below.
 	AccessMode NatGatewayAccessModePtrInput
-	// The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	// The disaster recovery mode of the NAT gateway.
+	//
+	// > **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+	//
 	// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
 	// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
 	AvailabilityMode pulumi.StringPtrInput
@@ -463,7 +508,7 @@ type NatGatewayArgs struct {
 	// - true: Enable deletion protection.
 	// - false: Disable deletion protection.
 	DeletionProtection pulumi.BoolPtrInput
-	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+	// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
 	Description pulumi.StringPtrInput
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun pulumi.BoolPtrInput
@@ -475,7 +520,7 @@ type NatGatewayArgs struct {
 	Force pulumi.BoolPtrInput
 	// Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
 	IcmpReplyEnabled pulumi.BoolPtrInput
-	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+	// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// > **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 	//
@@ -483,32 +528,39 @@ type NatGatewayArgs struct {
 	//
 	// Deprecated: Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
 	InstanceChargeType pulumi.StringPtrInput
-	// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+	// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+	//
+	// > **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
 	InternetChargeType pulumi.StringPtrInput
 	// Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.121.0. New field `natGatewayName` instead.
 	Name pulumi.StringPtrInput
-	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+	// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
 	NatGatewayName pulumi.StringPtrInput
-	// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+	// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+	//
+	// > **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
 	NatType pulumi.StringPtrInput
 	// Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
 	NetworkType pulumi.StringPtrInput
-	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+	// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+	// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+	//
+	// > **NOTE:** International station only supports `Subscription`.
 	Period pulumi.IntPtrInput
 	// Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
 	PrivateLinkEnabled pulumi.BoolPtrInput
-	// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+	// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
 	Specification pulumi.StringPtrInput
 	// The tags of NAT gateway.
 	Tags pulumi.StringMapInput
 	// The VPC ID.
 	VpcId pulumi.StringInput
-	// The id of VSwitch. The parameter is immutable after resource creation.
+	// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -604,7 +656,10 @@ func (o NatGatewayOutput) AccessMode() NatGatewayAccessModeOutput {
 	return o.ApplyT(func(v *NatGateway) NatGatewayAccessModeOutput { return v.AccessMode }).(NatGatewayAccessModeOutput)
 }
 
-// The disaster recovery mode of the NAT gateway. **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+// The disaster recovery mode of the NAT gateway.
+//
+// > **NOTE:** `availabilityMode` requires `natType` to be set to `Enhanced`. Valid values:
+//
 // - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
 // - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
 func (o NatGatewayOutput) AvailabilityMode() pulumi.StringOutput {
@@ -618,7 +673,7 @@ func (o NatGatewayOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
 func (o NatGatewayOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -640,7 +695,7 @@ func (o NatGatewayOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
 
-// The nat gateway will auto create a forward item.
+// (String) The nat gateway will auto create a forward item.
 func (o NatGatewayOutput) ForwardTableIds() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.ForwardTableIds }).(pulumi.StringOutput)
 }
@@ -650,7 +705,7 @@ func (o NatGatewayOutput) IcmpReplyEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.BoolOutput { return v.IcmpReplyEnabled }).(pulumi.BoolOutput)
 }
 
-// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead.
+// Field `instanceChargeType` has been deprecated from provider version 1.121.0. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 //
 // > **NOTE:** From version 1.194.0, `eipBindMode` can be modified. If the `eipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 //
@@ -661,7 +716,9 @@ func (o NatGatewayOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
+// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+//
+// > **NOTE:** From version 1.137.0, `internetChargeType` cannot be set to `PayBySpec`.
 func (o NatGatewayOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -673,12 +730,14 @@ func (o NatGatewayOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
 func (o NatGatewayOutput) NatGatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.NatGatewayName }).(pulumi.StringOutput)
 }
 
-// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+//
+// > **NOTE:** From version 1.137.0, `natType` cannot be set to `Normal`. The parameter is immutable after resource creation.
 func (o NatGatewayOutput) NatType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.NatType }).(pulumi.StringOutput)
 }
@@ -688,13 +747,16 @@ func (o NatGatewayOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instanceChargeType`.
 func (o NatGatewayOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+// The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+//
+// > **NOTE:** International station only supports `Subscription`.
 func (o NatGatewayOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
@@ -704,17 +766,17 @@ func (o NatGatewayOutput) PrivateLinkEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.BoolPtrOutput { return v.PrivateLinkEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The nat gateway will auto create a snat item.
+// (String) The nat gateway will auto create a snat item.
 func (o NatGatewayOutput) SnatTableIds() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.SnatTableIds }).(pulumi.StringOutput)
 }
 
-// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internetChargeType` is `PayBySpec` and `networkType` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
 func (o NatGatewayOutput) Specification() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.Specification }).(pulumi.StringOutput)
 }
 
-// (Available since v1.121.0) The status of NAT gateway.
+// (String, Available since v1.121.0) The status of NAT gateway.
 func (o NatGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -729,7 +791,7 @@ func (o NatGatewayOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The id of VSwitch. The parameter is immutable after resource creation.
+// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
 func (o NatGatewayOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringPtrOutput { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

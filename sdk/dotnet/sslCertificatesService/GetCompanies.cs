@@ -259,11 +259,11 @@ namespace Pulumi.AliCloud.sslCertificatesService
     public sealed class GetCompaniesResult
     {
         /// <summary>
-        /// A list of Company Entries. Each element contains the following attributes:
+        /// A list of Company Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCompaniesCompanyResult> Companies;
         /// <summary>
-        /// The ID of the company.
+        /// (Int) The ID of the company.
         /// </summary>
         public readonly int? CompanyId;
         /// <summary>
@@ -271,13 +271,13 @@ namespace Pulumi.AliCloud.sslCertificatesService
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Company IDs.
+        /// (List) A list of Company IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Keyword;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Companies.
+        /// (List) A list of name of Companies.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

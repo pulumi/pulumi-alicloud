@@ -9,12 +9,15 @@ import typing
 from .flow_pipeline import *
 from .service import *
 from .workspace_code_source import *
+from .workspace_config import *
 from .workspace_dataset import *
 from .workspace_datasetversion import *
+from .workspace_default_workspace import *
 from .workspace_experiment import *
 from .workspace_member import *
 from .workspace_model import *
 from .workspace_model_version import *
+from .workspace_product import *
 from .workspace_run import *
 from .workspace_user_config import *
 from .workspace_workspace import *

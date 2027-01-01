@@ -134,14 +134,14 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.backupPeriods;
     }
     /**
-     * Backup time, in the format of HH:mmZ- HH:mm Z.
+     * Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
      * 
      */
     @Export(name="backupTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> backupTime;
 
     /**
-     * @return Backup time, in the format of HH:mmZ- HH:mm Z.
+     * @return Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
      * 
      */
     public Output<Optional<String>> backupTime() {

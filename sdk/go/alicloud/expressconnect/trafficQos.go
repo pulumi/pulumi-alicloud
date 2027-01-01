@@ -67,14 +67,14 @@ type TrafficQos struct {
 	pulumi.CustomResourceState
 
 	// The description of the QoS policy.
-	// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `256` characters and cannot start with `http://` or `https`.
 	QosDescription pulumi.StringPtrOutput `pulumi:"qosDescription"`
 	// The name of the QoS policy.
-	// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `128` characters and cannot start with `http://` or `https`.
 	QosName pulumi.StringPtrOutput `pulumi:"qosName"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the QoS policy.
+	// (String) The status of the QoS policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -111,14 +111,14 @@ func GetTrafficQos(ctx *pulumi.Context,
 // Input properties used for looking up and filtering TrafficQos resources.
 type trafficQosState struct {
 	// The description of the QoS policy.
-	// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `256` characters and cannot start with `http://` or `https`.
 	QosDescription *string `pulumi:"qosDescription"`
 	// The name of the QoS policy.
-	// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `128` characters and cannot start with `http://` or `https`.
 	QosName *string `pulumi:"qosName"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the QoS policy.
+	// (String) The status of the QoS policy.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -126,14 +126,14 @@ type trafficQosState struct {
 
 type TrafficQosState struct {
 	// The description of the QoS policy.
-	// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `256` characters and cannot start with `http://` or `https`.
 	QosDescription pulumi.StringPtrInput
 	// The name of the QoS policy.
-	// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `128` characters and cannot start with `http://` or `https`.
 	QosName pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the QoS policy.
+	// (String) The status of the QoS policy.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -151,10 +151,10 @@ func TrafficQosExists(ctx *pulumi.Context,
 
 type trafficQosArgs struct {
 	// The description of the QoS policy.
-	// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `256` characters and cannot start with `http://` or `https`.
 	QosDescription *string `pulumi:"qosDescription"`
 	// The name of the QoS policy.
-	// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `128` characters and cannot start with `http://` or `https`.
 	QosName *string `pulumi:"qosName"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -165,10 +165,10 @@ type trafficQosArgs struct {
 // The set of arguments for constructing a TrafficQos resource.
 type TrafficQosArgs struct {
 	// The description of the QoS policy.
-	// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `256` characters and cannot start with `http://` or `https`.
 	QosDescription pulumi.StringPtrInput
 	// The name of the QoS policy.
-	// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+	// The length is `0` to `128` characters and cannot start with `http://` or `https`.
 	QosName pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -264,13 +264,13 @@ func (o TrafficQosOutput) ToTrafficQosOutputWithContext(ctx context.Context) Tra
 }
 
 // The description of the QoS policy.
-// The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+// The length is `0` to `256` characters and cannot start with `http://` or `https`.
 func (o TrafficQosOutput) QosDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQos) pulumi.StringPtrOutput { return v.QosDescription }).(pulumi.StringPtrOutput)
 }
 
 // The name of the QoS policy.
-// The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+// The length is `0` to `128` characters and cannot start with `http://` or `https`.
 func (o TrafficQosOutput) QosName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQos) pulumi.StringPtrOutput { return v.QosName }).(pulumi.StringPtrOutput)
 }
@@ -280,7 +280,7 @@ func (o TrafficQosOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQos) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the QoS policy.
+// (String) The status of the QoS policy.
 func (o TrafficQosOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQos) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

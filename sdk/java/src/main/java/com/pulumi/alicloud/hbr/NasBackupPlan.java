@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.132.0.
  * 
- * &gt; **NOTE:** Deprecated since v1.249.0.
+ * &gt; **DEPRECATED:** Deprecated since v1.249.0.
  * 
  * &gt; **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource alicloud.hbr.Policy and alicloud_hbr_policy_binding.
  * 
@@ -119,7 +119,9 @@ public class NasBackupPlan extends com.pulumi.resources.CustomResource {
         return this.backupType;
     }
     /**
-     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      * @deprecated Field &#39;create_time&#39; has been deprecated from provider version 1.153.0.
      * 
@@ -129,7 +131,9 @@ public class NasBackupPlan extends com.pulumi.resources.CustomResource {
     private Output<String> createTime;
 
     /**
-     * @return This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * @return This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
     public Output<String> createTime() {
@@ -138,16 +142,12 @@ public class NasBackupPlan extends com.pulumi.resources.CustomResource {
     /**
      * The role name created in the original account RAM backup by the cross account managed by the current account.
      * 
-     * &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
-     * 
      */
     @Export(name="crossAccountRoleName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> crossAccountRoleName;
 
     /**
      * @return The role name created in the original account RAM backup by the cross account managed by the current account.
-     * 
-     * &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
      * 
      */
     public Output<Optional<String>> crossAccountRoleName() {
@@ -238,14 +238,18 @@ public class NasBackupPlan extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.options);
     }
     /**
-     * List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+     * 
+     * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
      * 
      */
     @Export(name="paths", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> paths;
 
     /**
-     * @return List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * @return List of backup path. Up to 65536 characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`.
+     * 
+     * &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
      * 
      */
     public Output<List<String>> paths() {

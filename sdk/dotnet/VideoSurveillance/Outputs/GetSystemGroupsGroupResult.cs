@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.VideoSurveillance.Outputs
     public sealed class GetSystemGroupsGroupResult
     {
         /// <summary>
-        /// The App Name of Group.
+        /// (String) The App Name of Group.
         /// </summary>
         public readonly string App;
         /// <summary>
-        /// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+        /// (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
         /// </summary>
         public readonly string Callback;
         /// <summary>
-        /// The creation time of the Group.
+        /// (String) The creation time of the Group.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the Group.
+        /// (String) The description of the Group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Whether to open Group.
+        /// (Bool) Whether to open Group.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// Space of national standard ID. **NOTE:** Available only in the national standard access space.
+        /// (String) Space of national standard ID.
         /// </summary>
         public readonly string GbId;
         /// <summary>
-        /// Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+        /// (String) Space of national standard signaling server address.
         /// </summary>
         public readonly string GbIp;
         /// <summary>
-        /// The ID of Group.
+        /// (String) The ID of Group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The name of Group.
+        /// (String) The name of Group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The ID of the Group.
+        /// (String) The ID of the Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The use of the access protocol support `Gb28181`,`Rtmp`(Real Time Messaging Protocol).
+        /// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `Gb28181`, `Rtmp`.
         /// </summary>
         public readonly string InProtocol;
         /// <summary>
-        /// The use of space play Protocol multi-valued separate them with commas (,). Valid values: `Flv`,`Hls`, `Rtmp`(Real Time Messaging Protocol).
+        /// (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `Flv`,`Hls`, `Rtmp`(Real Time Messaging Protocol).
         /// </summary>
         public readonly string OutProtocol;
         /// <summary>
-        /// The domain name of plan streaming used by the group.
+        /// (String) The domain name of plan streaming used by the group.
         /// </summary>
         public readonly string PlayDomain;
         /// <summary>
-        /// The domain name of push streaming used by the group.
+        /// (String) The domain name of push streaming used by the group.
         /// </summary>
         public readonly string PushDomain;
         /// <summary>

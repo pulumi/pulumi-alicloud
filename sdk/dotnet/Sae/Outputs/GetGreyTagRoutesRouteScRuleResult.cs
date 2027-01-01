@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetGreyTagRoutesRouteScRuleResult
     {
         /// <summary>
-        /// The Conditional Patterns for Grayscale Rules.
+        /// (String) The Conditional Patterns for Grayscale Rules.
         /// </summary>
         public readonly string Condition;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGreyTagRoutesRouteScRuleItemResult> Items;
         /// <summary>
-        /// The path corresponding to the grayscale rule.
+        /// (String) The path corresponding to the grayscale rule.
         /// </summary>
         public readonly string Path;
 

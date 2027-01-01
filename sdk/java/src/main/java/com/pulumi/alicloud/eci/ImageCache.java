@@ -124,14 +124,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eci/imageCache:ImageCache")
 public class ImageCache extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the container group job that is used to create the image cache.
+     * (String) The ID of the container group job that is used to create the image cache.
      * 
      */
     @Export(name="containerGroupId", refs={String.class}, tree="[0]")
     private Output<String> containerGroupId;
 
     /**
-     * @return The ID of the container group job that is used to create the image cache.
+     * @return (String) The ID of the container group job that is used to create the image cache.
      * 
      */
     public Output<String> containerGroupId() {
@@ -250,14 +250,14 @@ public class ImageCache extends com.pulumi.resources.CustomResource {
         return this.securityGroupId;
     }
     /**
-     * The status of the image cache.
+     * (String) The status of the image cache.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the image cache.
+     * @return (String) The status of the image cache.
      * 
      */
     public Output<String> status() {

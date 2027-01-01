@@ -75,20 +75,20 @@ export interface GetAutoSnapshotPoliciesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Auto Snapshot Policy names.
+     * (List) A list of Auto Snapshot Policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+     * A list of Ecs Auto Snapshot Policies.
      */
     readonly policies: outputs.ecs.GetAutoSnapshotPoliciesPolicy[];
     /**
-     * The status of Auto Snapshot Policy.
+     * (String) The status of Auto Snapshot Policy.
      */
     readonly status?: string;
     /**
-     * A mapping of tags to assign to the resource.
+     * (Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }

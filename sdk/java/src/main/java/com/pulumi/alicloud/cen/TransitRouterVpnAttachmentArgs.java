@@ -51,16 +51,16 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      * 
      */
     @Import(name="chargeType")
     private @Nullable Output<String> chargeType;
 
     /**
-     * @return The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * @return The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      * 
      */
     public Optional<Output<String>> chargeType() {
@@ -121,7 +121,7 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
      * 
@@ -131,7 +131,7 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
     private @Nullable Output<String> transitRouterAttachmentName;
 
     /**
-     * @return . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
+     * @return . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
      * 
@@ -310,8 +310,8 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param chargeType The billing method.
-         * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+         * @param chargeType The billing method. Supported values:
+         * - `POSTPAY`: Pay-as-you-go billing method (default).
          * 
          * @return builder
          * 
@@ -322,8 +322,8 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param chargeType The billing method.
-         * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+         * @param chargeType The billing method. Supported values:
+         * - `POSTPAY`: Pay-as-you-go billing method (default).
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param transitRouterAttachmentName . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
+         * @param transitRouterAttachmentName . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
          * 
          * @return builder
          * 
@@ -418,7 +418,7 @@ public final class TransitRouterVpnAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param transitRouterAttachmentName . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
+         * @param transitRouterAttachmentName . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
          * 
          * @return builder
          * 

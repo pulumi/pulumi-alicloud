@@ -64,13 +64,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
     public partial class Certificate : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The encryption algorithm of the certificate.
+        /// (String) The encryption algorithm of the certificate.
         /// </summary>
         [Output("algorithm")]
         public Output<string> Algorithm { get; private set; } = null!;
 
         /// <summary>
-        /// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        /// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         /// </summary>
         [Output("certIdentifier")]
         public Output<string> CertIdentifier { get; private set; } = null!;
@@ -82,91 +82,91 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<int> CertificateId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the certificate.
+        /// (String) The name of the certificate.
         /// </summary>
         [Output("certificateName")]
         public Output<string> CertificateName { get; private set; } = null!;
 
         /// <summary>
-        /// The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+        /// (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
         /// </summary>
         [Output("certificateSource")]
         public Output<string> CertificateSource { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the certificate. Valid values: `Issued`, `Revoked`, `willExpire` and `Expired`.
+        /// (String) The status of the certificate. Valid values: `Issued`, `Revoked`, `willExpire` and `Expired`.
         /// </summary>
         [Output("certificateStatus")]
         public Output<string> CertificateStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The common name of the certificate.
+        /// (String) The common name of the certificate.
         /// </summary>
         [Output("commonName")]
         public Output<string> CommonName { get; private set; } = null!;
 
         /// <summary>
-        /// All domain names covered by the certificate, separated by commas.
+        /// (String) All domain names covered by the certificate, separated by commas.
         /// </summary>
         [Output("domain")]
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the private key of the certificate is held on the server side.
+        /// (Bool) Indicates whether the private key of the certificate is held on the server side.
         /// </summary>
         [Output("existPrivateKey")]
         public Output<bool> ExistPrivateKey { get; private set; } = null!;
 
         /// <summary>
-        /// The public key fingerprint of the certificate.
+        /// (String) The public key fingerprint of the certificate.
         /// </summary>
         [Output("fingerPrint")]
         public Output<string> FingerPrint { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the certificate instance that issued this certificate.
+        /// (String) The ID of the certificate instance that issued this certificate.
         /// </summary>
         [Output("instanceId")]
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate authority that issued the certificate.
+        /// (String) The certificate authority that issued the certificate.
         /// </summary>
         [Output("issuer")]
         public Output<string> Issuer { get; private set; } = null!;
 
         /// <summary>
-        /// The key length of the certificate algorithm.
+        /// (Int) The key length of the certificate algorithm.
         /// </summary>
         [Output("keySize")]
         public Output<int> KeySize { get; private set; } = null!;
 
         /// <summary>
-        /// The end of the certificate validity period.
+        /// (Int) The end of the certificate validity period.
         /// </summary>
         [Output("notAfter")]
         public Output<int> NotAfter { get; private set; } = null!;
 
         /// <summary>
-        /// The start of the certificate validity period.
+        /// (Int) The start of the certificate validity period.
         /// </summary>
         [Output("notBefore")]
         public Output<int> NotBefore { get; private set; } = null!;
 
         /// <summary>
-        /// The serial number of the certificate.
+        /// (String) The serial number of the certificate.
         /// </summary>
         [Output("serial")]
         public Output<string> Serial { get; private set; } = null!;
 
         /// <summary>
-        /// The subject alternative names of the certificate.
+        /// (List) The subject alternative names of the certificate.
         /// </summary>
         [Output("subjectAlternativeNames")]
         public Output<ImmutableArray<string>> SubjectAlternativeNames { get; private set; } = null!;
 
         /// <summary>
-        /// The Alibaba Cloud services the certificate is currently deployed to.
+        /// (List) The Alibaba Cloud services the certificate is currently deployed to.
         /// </summary>
         [Output("usingProductLists")]
         public Output<ImmutableArray<string>> UsingProductLists { get; private set; } = null!;
@@ -232,13 +232,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
     public sealed class CertificateState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The encryption algorithm of the certificate.
+        /// (String) The encryption algorithm of the certificate.
         /// </summary>
         [Input("algorithm")]
         public Input<string>? Algorithm { get; set; }
 
         /// <summary>
-        /// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        /// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         /// </summary>
         [Input("certIdentifier")]
         public Input<string>? CertIdentifier { get; set; }
@@ -250,79 +250,79 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<int>? CertificateId { get; set; }
 
         /// <summary>
-        /// The name of the certificate.
+        /// (String) The name of the certificate.
         /// </summary>
         [Input("certificateName")]
         public Input<string>? CertificateName { get; set; }
 
         /// <summary>
-        /// The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+        /// (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
         /// </summary>
         [Input("certificateSource")]
         public Input<string>? CertificateSource { get; set; }
 
         /// <summary>
-        /// The status of the certificate. Valid values: `Issued`, `Revoked`, `willExpire` and `Expired`.
+        /// (String) The status of the certificate. Valid values: `Issued`, `Revoked`, `willExpire` and `Expired`.
         /// </summary>
         [Input("certificateStatus")]
         public Input<string>? CertificateStatus { get; set; }
 
         /// <summary>
-        /// The common name of the certificate.
+        /// (String) The common name of the certificate.
         /// </summary>
         [Input("commonName")]
         public Input<string>? CommonName { get; set; }
 
         /// <summary>
-        /// All domain names covered by the certificate, separated by commas.
+        /// (String) All domain names covered by the certificate, separated by commas.
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// Indicates whether the private key of the certificate is held on the server side.
+        /// (Bool) Indicates whether the private key of the certificate is held on the server side.
         /// </summary>
         [Input("existPrivateKey")]
         public Input<bool>? ExistPrivateKey { get; set; }
 
         /// <summary>
-        /// The public key fingerprint of the certificate.
+        /// (String) The public key fingerprint of the certificate.
         /// </summary>
         [Input("fingerPrint")]
         public Input<string>? FingerPrint { get; set; }
 
         /// <summary>
-        /// The ID of the certificate instance that issued this certificate.
+        /// (String) The ID of the certificate instance that issued this certificate.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The certificate authority that issued the certificate.
+        /// (String) The certificate authority that issued the certificate.
         /// </summary>
         [Input("issuer")]
         public Input<string>? Issuer { get; set; }
 
         /// <summary>
-        /// The key length of the certificate algorithm.
+        /// (Int) The key length of the certificate algorithm.
         /// </summary>
         [Input("keySize")]
         public Input<int>? KeySize { get; set; }
 
         /// <summary>
-        /// The end of the certificate validity period.
+        /// (Int) The end of the certificate validity period.
         /// </summary>
         [Input("notAfter")]
         public Input<int>? NotAfter { get; set; }
 
         /// <summary>
-        /// The start of the certificate validity period.
+        /// (Int) The start of the certificate validity period.
         /// </summary>
         [Input("notBefore")]
         public Input<int>? NotBefore { get; set; }
 
         /// <summary>
-        /// The serial number of the certificate.
+        /// (String) The serial number of the certificate.
         /// </summary>
         [Input("serial")]
         public Input<string>? Serial { get; set; }
@@ -331,7 +331,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         private InputList<string>? _subjectAlternativeNames;
 
         /// <summary>
-        /// The subject alternative names of the certificate.
+        /// (List) The subject alternative names of the certificate.
         /// </summary>
         public InputList<string> SubjectAlternativeNames
         {
@@ -343,7 +343,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         private InputList<string>? _usingProductLists;
 
         /// <summary>
-        /// The Alibaba Cloud services the certificate is currently deployed to.
+        /// (List) The Alibaba Cloud services the certificate is currently deployed to.
         /// </summary>
         public InputList<string> UsingProductLists
         {

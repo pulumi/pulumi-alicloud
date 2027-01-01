@@ -41,11 +41,17 @@ class EcsSnapshotArgs:
         :param pulumi.Input[_builtins.bool] instant_access: Field `instant_access` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Field `instant_access_retention_days` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.120.0. New field `snapshot_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
-        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
+               
+               > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+               
+               > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         pulumi.set(__self__, "disk_id", disk_id)
         if category is not None:
@@ -171,7 +177,9 @@ class EcsSnapshotArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        The ID of the resource group.
+
+        > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -183,7 +191,9 @@ class EcsSnapshotArgs:
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        The retention period of the snapshot. Valid values: `1` to `65536`.
+
+        > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         """
         return pulumi.get(self, "retention_days")
 
@@ -219,7 +229,9 @@ class EcsSnapshotArgs:
     @pulumi.getter(name="waitUntil")
     def wait_until(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+
+        > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         return pulumi.get(self, "wait_until")
 
@@ -250,22 +262,28 @@ class _EcsSnapshotState:
         """
         Input properties used for looking up and filtering EcsSnapshot resources.
 
-        :param pulumi.Input[_builtins.bool] available: Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
+        :param pulumi.Input[_builtins.bool] available: (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
         :param pulumi.Input[_builtins.str] category: The category of the snapshot. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.239.0) The time when the snapshot was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.239.0) The time when the snapshot was created.
         :param pulumi.Input[_builtins.str] description: The description of the snapshot.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the disk.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot that has been used to create disks. Valid values:
         :param pulumi.Input[_builtins.bool] instant_access: Field `instant_access` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Field `instant_access_retention_days` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.120.0. New field `snapshot_name` instead.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.239.0) The region ID of the snapshot.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
-        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.239.0) The region ID of the snapshot.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
+               
+               > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot.
-        :param pulumi.Input[_builtins.str] status: The status of the Snapshot.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Snapshot.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+               
+               > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         if available is not None:
             pulumi.set(__self__, "available", available)
@@ -313,7 +331,7 @@ class _EcsSnapshotState:
     @pulumi.getter
     def available(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
+        (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
         """
         return pulumi.get(self, "available")
 
@@ -337,7 +355,7 @@ class _EcsSnapshotState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.239.0) The time when the snapshot was created.
+        (String, Available since v1.239.0) The time when the snapshot was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -424,7 +442,7 @@ class _EcsSnapshotState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.239.0) The region ID of the snapshot.
+        (String, Available since v1.239.0) The region ID of the snapshot.
         """
         return pulumi.get(self, "region_id")
 
@@ -436,7 +454,9 @@ class _EcsSnapshotState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        The ID of the resource group.
+
+        > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -448,7 +468,9 @@ class _EcsSnapshotState:
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        The retention period of the snapshot. Valid values: `1` to `65536`.
+
+        > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         """
         return pulumi.get(self, "retention_days")
 
@@ -472,7 +494,7 @@ class _EcsSnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Snapshot.
+        (String) The status of the Snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -496,7 +518,9 @@ class _EcsSnapshotState:
     @pulumi.getter(name="waitUntil")
     def wait_until(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+
+        > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         return pulumi.get(self, "wait_until")
 
@@ -614,11 +638,17 @@ class EcsSnapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] instant_access: Field `instant_access` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Field `instant_access_retention_days` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.120.0. New field `snapshot_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
-        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
+               
+               > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+               
+               > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         ...
     @overload
@@ -794,22 +824,28 @@ class EcsSnapshot(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] available: Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
+        :param pulumi.Input[_builtins.bool] available: (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
         :param pulumi.Input[_builtins.str] category: The category of the snapshot. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.239.0) The time when the snapshot was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.239.0) The time when the snapshot was created.
         :param pulumi.Input[_builtins.str] description: The description of the snapshot.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the disk.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot that has been used to create disks. Valid values:
         :param pulumi.Input[_builtins.bool] instant_access: Field `instant_access` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Field `instant_access_retention_days` has been deprecated from provider version 1.231.0.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.120.0. New field `snapshot_name` instead.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.239.0) The region ID of the snapshot.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
-        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.239.0) The region ID of the snapshot.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
+               
+               > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot.
-        :param pulumi.Input[_builtins.str] status: The status of the Snapshot.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Snapshot.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        :param pulumi.Input[_builtins.str] wait_until: Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+               
+               > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -875,7 +911,7 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter
     def available(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
+        (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `wait_until` policy.
         """
         return pulumi.get(self, "available")
 
@@ -891,7 +927,7 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.239.0) The time when the snapshot was created.
+        (String, Available since v1.239.0) The time when the snapshot was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -950,7 +986,7 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.239.0) The region ID of the snapshot.
+        (String, Available since v1.239.0) The region ID of the snapshot.
         """
         return pulumi.get(self, "region_id")
 
@@ -958,7 +994,9 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
+        The ID of the resource group.
+
+        > **NOTE:** From version 1.239.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -966,7 +1004,9 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retention_days` can be modified.
+        The retention period of the snapshot. Valid values: `1` to `65536`.
+
+        > **NOTE:** From version 1.231.0, `retention_days` can be modified.
         """
         return pulumi.get(self, "retention_days")
 
@@ -982,7 +1022,7 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Snapshot.
+        (String) The status of the Snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -998,7 +1038,9 @@ class EcsSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="waitUntil")
     def wait_until(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `wait_until` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `wait_until` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshot_name`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+
+        > **NOTE:** Independently of this policy, `retention_days` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         """
         return pulumi.get(self, "wait_until")
 

@@ -71,7 +71,7 @@ export interface GetIpamIpamPoolAllocationsArgs {
      */
     ipamPoolAllocationId?: string;
     /**
-     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      */
     ipamPoolAllocationName?: string;
     /**
@@ -93,11 +93,11 @@ export interface GetIpamIpamPoolAllocationsArgs {
  */
 export interface GetIpamIpamPoolAllocationsResult {
     /**
-     * A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+     * A list of Ipam Pool Allocation Entries.
      */
     readonly allocations: outputs.vpc.GetIpamIpamPoolAllocationsAllocation[];
     /**
-     * The allocated address segment.
+     * (String) The allocated address segment.
      */
     readonly cidr?: string;
     /**
@@ -105,24 +105,24 @@ export interface GetIpamIpamPoolAllocationsResult {
      */
     readonly id: string;
     /**
-     * A list of Ipam Pool Allocation IDs.
+     * (List) A list of Ipam Pool Allocation IDs.
      */
     readonly ids: string[];
     /**
-     * The instance ID of the ipam pool allocation.
+     * (String) The instance ID of the ipam pool allocation.
      */
     readonly ipamPoolAllocationId?: string;
     /**
-     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+     * (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      */
     readonly ipamPoolAllocationName?: string;
     /**
-     * The ID of the IPAM Pool.
+     * (String) The ID of the IPAM Pool.
      */
     readonly ipamPoolId: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Ipam Pool Allocations.
+     * (List) A list of name of Ipam Pool Allocations.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -192,7 +192,7 @@ export interface GetIpamIpamPoolAllocationsOutputArgs {
      */
     ipamPoolAllocationId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+     * The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      */
     ipamPoolAllocationName?: pulumi.Input<string | undefined>;
     /**

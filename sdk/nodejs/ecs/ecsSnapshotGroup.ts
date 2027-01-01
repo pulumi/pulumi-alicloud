@@ -134,11 +134,11 @@ export class EcsSnapshotGroup extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      */
     declare public readonly diskIds: pulumi.Output<string[] | undefined>;
     /**
-     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      */
     declare public readonly excludeDiskIds: pulumi.Output<string[] | undefined>;
     /**
@@ -162,7 +162,7 @@ export class EcsSnapshotGroup extends pulumi.CustomResource {
      */
     declare public readonly snapshotGroupName: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -220,11 +220,11 @@ export interface EcsSnapshotGroupState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      */
     diskIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      */
     excludeDiskIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface EcsSnapshotGroupState {
      */
     snapshotGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -266,11 +266,11 @@ export interface EcsSnapshotGroupArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      */
     diskIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      */
     excludeDiskIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

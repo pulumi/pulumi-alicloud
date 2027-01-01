@@ -69,9 +69,9 @@ type GetRecordsArgs struct {
 	Line *string `pulumi:"line"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Record status. Valid items are `ENABLE` and `DISABLE`.
+	// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
 	Status *string `pulumi:"status"`
-	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type *string `pulumi:"type"`
 	// Host record value regex.
 	ValueRegex *string `pulumi:"valueRegex"`
@@ -79,24 +79,24 @@ type GetRecordsArgs struct {
 
 // A collection of values returned by getRecords.
 type GetRecordsResult struct {
-	// Name of the domain the record belongs to.
+	// (String) Name of the domain the record belongs to.
 	DomainName      string  `pulumi:"domainName"`
 	HostRecordRegex *string `pulumi:"hostRecordRegex"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of record IDs.
+	// (List) A list of record IDs.
 	Ids      []string `pulumi:"ids"`
 	IsLocked *bool    `pulumi:"isLocked"`
-	// ISP line of the record.
+	// (String) ISP line of the record.
 	Line       *string `pulumi:"line"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of records. Each element contains the following attributes:
+	// A list of records.
 	Records []GetRecordsRecord `pulumi:"records"`
-	// Status of the record.
+	// (String) Status of the record.
 	Status *string `pulumi:"status"`
-	// Type of the record.
+	// (String) Type of the record.
 	Type *string `pulumi:"type"`
-	// A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
+	// (List) A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
 	Urls       []string `pulumi:"urls"`
 	ValueRegex *string  `pulumi:"valueRegex"`
 }
@@ -120,9 +120,9 @@ type GetRecordsOutputArgs struct {
 	Line pulumi.StringPtrInput `pulumi:"line"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Record status. Valid items are `ENABLE` and `DISABLE`.
+	// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Host record value regex.
 	ValueRegex pulumi.StringPtrInput `pulumi:"valueRegex"`
@@ -147,7 +147,7 @@ func (o GetRecordsResultOutput) ToGetRecordsResultOutputWithContext(ctx context.
 	return o
 }
 
-// Name of the domain the record belongs to.
+// (String) Name of the domain the record belongs to.
 func (o GetRecordsResultOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsResult) string { return v.DomainName }).(pulumi.StringOutput)
 }
@@ -161,7 +161,7 @@ func (o GetRecordsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of record IDs.
+// (List) A list of record IDs.
 func (o GetRecordsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRecordsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -170,7 +170,7 @@ func (o GetRecordsResultOutput) IsLocked() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetRecordsResult) *bool { return v.IsLocked }).(pulumi.BoolPtrOutput)
 }
 
-// ISP line of the record.
+// (String) ISP line of the record.
 func (o GetRecordsResultOutput) Line() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRecordsResult) *string { return v.Line }).(pulumi.StringPtrOutput)
 }
@@ -179,22 +179,22 @@ func (o GetRecordsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRecordsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of records. Each element contains the following attributes:
+// A list of records.
 func (o GetRecordsResultOutput) Records() GetRecordsRecordArrayOutput {
 	return o.ApplyT(func(v GetRecordsResult) []GetRecordsRecord { return v.Records }).(GetRecordsRecordArrayOutput)
 }
 
-// Status of the record.
+// (String) Status of the record.
 func (o GetRecordsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRecordsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of the record.
+// (String) Type of the record.
 func (o GetRecordsResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRecordsResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
+// (List) A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
 func (o GetRecordsResultOutput) Urls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRecordsResult) []string { return v.Urls }).(pulumi.StringArrayOutput)
 }

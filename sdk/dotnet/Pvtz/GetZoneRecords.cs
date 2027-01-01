@@ -332,12 +332,12 @@ namespace Pulumi.AliCloud.Pvtz
         public readonly string? Lang;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Zone Record. Each element contains the following attributes:
+        /// A list of Zone Record.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZoneRecordsRecordResult> Records;
         public readonly string? SearchMode;
         /// <summary>
-        /// The state of the Private Zone Record.
+        /// (String) The state of the Private Zone Record.
         /// </summary>
         public readonly string? Status;
         public readonly string? Tag;

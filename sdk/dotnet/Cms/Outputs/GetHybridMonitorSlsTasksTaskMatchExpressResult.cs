@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetHybridMonitorSlsTasksTaskMatchExpressResult
     {
         /// <summary>
-        /// The method that is used to match the instance name.
+        /// (String) The function that is used to aggregate log data within a statistical period.
         /// </summary>
         public readonly string Function;
         /// <summary>
-        /// The name of the instance.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The keyword that corresponds to the instance name.
+        /// (String) The value of the key that is used to filter logs imported from Log Service.
         /// </summary>
         public readonly string Value;
 

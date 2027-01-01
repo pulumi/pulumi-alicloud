@@ -47,14 +47,14 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * @return Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -77,14 +77,14 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the time-based schedule was last updated.
+     * (String) The time when the time-based schedule was last updated.
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return The time when the time-based schedule was last updated.
+     * @return (String) The time when the time-based schedule was last updated.
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -107,14 +107,14 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the time-based schedule.
+     * (String) The ID of the time-based schedule.
      * 
      */
     @Import(name="scheduleId")
     private @Nullable Output<String> scheduleId;
 
     /**
-     * @return The ID of the time-based schedule.
+     * @return (String) The ID of the time-based schedule.
      * 
      */
     public Optional<Output<String>> scheduleId() {
@@ -210,7 +210,7 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime The time when the time-based schedule was last updated.
+         * @param lastModifiedTime (String) The time when the time-based schedule was last updated.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime The time when the time-based schedule was last updated.
+         * @param lastModifiedTime (String) The time when the time-based schedule was last updated.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduleId The ID of the time-based schedule.
+         * @param scheduleId (String) The ID of the time-based schedule.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class ScheduleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduleId The ID of the time-based schedule.
+         * @param scheduleId (String) The ID of the time-based schedule.
          * 
          * @return builder
          * 

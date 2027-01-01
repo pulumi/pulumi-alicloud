@@ -17,14 +17,14 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
     public static final GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs Empty = new GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs();
 
     /**
-     * BGP status.
+     * (String) BGP status.
      * 
      */
     @Import(name="bgpStatus")
     private @Nullable Output<String> bgpStatus;
 
     /**
-     * @return BGP status.
+     * @return (String) BGP status.
      * 
      */
     public Optional<Output<String>> bgpStatus() {
@@ -46,14 +46,14 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
     }
 
     /**
-     * Peer asn.
+     * (String) Peer asn.
      * 
      */
     @Import(name="peerAsn")
     private @Nullable Output<String> peerAsn;
 
     /**
-     * @return Peer asn.
+     * @return (String) Peer asn.
      * 
      */
     public Optional<Output<String>> peerAsn() {
@@ -61,14 +61,14 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
     }
 
     /**
-     * Peer bgp ip.
+     * (String) Peer bgp ip.
      * 
      */
     @Import(name="peerBgpIp")
     private @Nullable Output<String> peerBgpIp;
 
     /**
-     * @return Peer bgp ip.
+     * @return (String) Peer bgp ip.
      * 
      */
     public Optional<Output<String>> peerBgpIp() {
@@ -112,7 +112,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
         }
 
         /**
-         * @param bgpStatus BGP status.
+         * @param bgpStatus (String) BGP status.
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
         }
 
         /**
-         * @param bgpStatus BGP status.
+         * @param bgpStatus (String) BGP status.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
         }
 
         /**
-         * @param peerAsn Peer asn.
+         * @param peerAsn (String) Peer asn.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
         }
 
         /**
-         * @param peerAsn Peer asn.
+         * @param peerAsn (String) Peer asn.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
         }
 
         /**
-         * @param peerBgpIp Peer bgp ip.
+         * @param peerBgpIp (String) Peer bgp ip.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig
         }
 
         /**
-         * @param peerBgpIp Peer bgp ip.
+         * @param peerBgpIp (String) Peer bgp ip.
          * 
          * @return builder
          * 

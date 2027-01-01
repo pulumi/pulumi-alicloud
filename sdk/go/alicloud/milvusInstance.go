@@ -131,9 +131,9 @@ type MilvusInstance struct {
 	//   2.5: proxy ,mix_coordinator,data,query,index
 	//   2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
 	Components MilvusInstanceComponentArrayOutput `pulumi:"components"`
-	// User-defined configuration
+	// The user-defined configuration of the instance, in YAML format. For example:
 	Configuration pulumi.StringPtrOutput `pulumi:"configuration"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// DB administrator password, which can be used to log in to attu.
 	DbAdminPassword pulumi.StringPtrOutput `pulumi:"dbAdminPassword"`
@@ -141,7 +141,7 @@ type MilvusInstance struct {
 	DbVersion pulumi.StringOutput `pulumi:"dbVersion"`
 	// Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
 	Encrypted pulumi.BoolPtrOutput `pulumi:"encrypted"`
-	// (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+	// (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
 	ExpireTime pulumi.StringOutput `pulumi:"expireTime"`
 	// Whether to enable multiple copies of data
 	Ha pulumi.BoolPtrOutput `pulumi:"ha"`
@@ -153,37 +153,33 @@ type MilvusInstance struct {
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
 	// The number of load replicas configured when the instance is created.
 	LoadReplicas pulumi.IntPtrOutput `pulumi:"loadReplicas"`
-	// Availability Zone mode. The default Single.
-	// - Single: Single zone.
-	// - Two: Dual Availability Zones.
+	// Availability zone mode. Supported values:
+	// - `Single`: Single zone (default).
+	// - `Two`: Dual availability zones.
 	MultiZoneMode pulumi.StringPtrOutput `pulumi:"multiZoneMode"`
-	// (Available since v1.294.0) Alibaba Cloud Order Number.
+	// (String, Available since v1.294.0) Alibaba Cloud Order Number.
 	OrderId pulumi.StringOutput `pulumi:"orderId"`
 	// Instance Payment Duration
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration pulumi.IntPtrOutput `pulumi:"paymentDuration"`
 	// Paid unit , Enumeration value:
-	// - Month: Month
-	// - Year: Year
-	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDurationUnit pulumi.StringPtrOutput `pulumi:"paymentDurationUnit"`
-	// Payment Type ,Enumeration value:
-	// - PayAsYouGo: Pay by volume
-	// - Subscription: Package year package month
+	// Payment type. Supported values:
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription (monthly or yearly).
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The promotion code used to create the instance.
 	PromotionNo pulumi.StringPtrOutput `pulumi:"promotionNo"`
-	// The regionId.
+	// (String) The regionId.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Resource Group ID
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// (Available since v1.294.0) Instance running time.
+	// (Int, Available since v1.294.0) Instance running time.
 	RunningTime pulumi.IntOutput `pulumi:"runningTime"`
-	// (Available since v1.294.0) Configured Security Group id.
+	// (List, Available since v1.294.0) Configured Security Group id.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
-	// Instance status.
+	// (String) Instance status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// User Defined Label
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -258,9 +254,9 @@ type milvusInstanceState struct {
 	//   2.5: proxy ,mix_coordinator,data,query,index
 	//   2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
 	Components []MilvusInstanceComponent `pulumi:"components"`
-	// User-defined configuration
+	// The user-defined configuration of the instance, in YAML format. For example:
 	Configuration *string `pulumi:"configuration"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// DB administrator password, which can be used to log in to attu.
 	DbAdminPassword *string `pulumi:"dbAdminPassword"`
@@ -268,7 +264,7 @@ type milvusInstanceState struct {
 	DbVersion *string `pulumi:"dbVersion"`
 	// Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
 	Encrypted *bool `pulumi:"encrypted"`
-	// (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+	// (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
 	ExpireTime *string `pulumi:"expireTime"`
 	// Whether to enable multiple copies of data
 	Ha *bool `pulumi:"ha"`
@@ -280,37 +276,33 @@ type milvusInstanceState struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The number of load replicas configured when the instance is created.
 	LoadReplicas *int `pulumi:"loadReplicas"`
-	// Availability Zone mode. The default Single.
-	// - Single: Single zone.
-	// - Two: Dual Availability Zones.
+	// Availability zone mode. Supported values:
+	// - `Single`: Single zone (default).
+	// - `Two`: Dual availability zones.
 	MultiZoneMode *string `pulumi:"multiZoneMode"`
-	// (Available since v1.294.0) Alibaba Cloud Order Number.
+	// (String, Available since v1.294.0) Alibaba Cloud Order Number.
 	OrderId *string `pulumi:"orderId"`
 	// Instance Payment Duration
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration *int `pulumi:"paymentDuration"`
 	// Paid unit , Enumeration value:
-	// - Month: Month
-	// - Year: Year
-	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDurationUnit *string `pulumi:"paymentDurationUnit"`
-	// Payment Type ,Enumeration value:
-	// - PayAsYouGo: Pay by volume
-	// - Subscription: Package year package month
+	// Payment type. Supported values:
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription (monthly or yearly).
 	PaymentType *string `pulumi:"paymentType"`
 	// The promotion code used to create the instance.
 	PromotionNo *string `pulumi:"promotionNo"`
-	// The regionId.
+	// (String) The regionId.
 	RegionId *string `pulumi:"regionId"`
 	// Resource Group ID
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available since v1.294.0) Instance running time.
+	// (Int, Available since v1.294.0) Instance running time.
 	RunningTime *int `pulumi:"runningTime"`
-	// (Available since v1.294.0) Configured Security Group id.
+	// (List, Available since v1.294.0) Configured Security Group id.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// Instance status.
+	// (String) Instance status.
 	Status *string `pulumi:"status"`
 	// User Defined Label
 	Tags map[string]string `pulumi:"tags"`
@@ -337,9 +329,9 @@ type MilvusInstanceState struct {
 	//   2.5: proxy ,mix_coordinator,data,query,index
 	//   2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
 	Components MilvusInstanceComponentArrayInput
-	// User-defined configuration
+	// The user-defined configuration of the instance, in YAML format. For example:
 	Configuration pulumi.StringPtrInput
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime pulumi.StringPtrInput
 	// DB administrator password, which can be used to log in to attu.
 	DbAdminPassword pulumi.StringPtrInput
@@ -347,7 +339,7 @@ type MilvusInstanceState struct {
 	DbVersion pulumi.StringPtrInput
 	// Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
 	Encrypted pulumi.BoolPtrInput
-	// (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+	// (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
 	ExpireTime pulumi.StringPtrInput
 	// Whether to enable multiple copies of data
 	Ha pulumi.BoolPtrInput
@@ -359,37 +351,33 @@ type MilvusInstanceState struct {
 	KmsKeyId pulumi.StringPtrInput
 	// The number of load replicas configured when the instance is created.
 	LoadReplicas pulumi.IntPtrInput
-	// Availability Zone mode. The default Single.
-	// - Single: Single zone.
-	// - Two: Dual Availability Zones.
+	// Availability zone mode. Supported values:
+	// - `Single`: Single zone (default).
+	// - `Two`: Dual availability zones.
 	MultiZoneMode pulumi.StringPtrInput
-	// (Available since v1.294.0) Alibaba Cloud Order Number.
+	// (String, Available since v1.294.0) Alibaba Cloud Order Number.
 	OrderId pulumi.StringPtrInput
 	// Instance Payment Duration
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration pulumi.IntPtrInput
 	// Paid unit , Enumeration value:
-	// - Month: Month
-	// - Year: Year
-	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDurationUnit pulumi.StringPtrInput
-	// Payment Type ,Enumeration value:
-	// - PayAsYouGo: Pay by volume
-	// - Subscription: Package year package month
+	// Payment type. Supported values:
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription (monthly or yearly).
 	PaymentType pulumi.StringPtrInput
 	// The promotion code used to create the instance.
 	PromotionNo pulumi.StringPtrInput
-	// The regionId.
+	// (String) The regionId.
 	RegionId pulumi.StringPtrInput
 	// Resource Group ID
 	ResourceGroupId pulumi.StringPtrInput
-	// (Available since v1.294.0) Instance running time.
+	// (Int, Available since v1.294.0) Instance running time.
 	RunningTime pulumi.IntPtrInput
-	// (Available since v1.294.0) Configured Security Group id.
+	// (List, Available since v1.294.0) Configured Security Group id.
 	SecurityGroupIds pulumi.StringArrayInput
-	// Instance status.
+	// (String) Instance status.
 	Status pulumi.StringPtrInput
 	// User Defined Label
 	Tags pulumi.StringMapInput
@@ -426,7 +414,7 @@ type milvusInstanceArgs struct {
 	//   2.5: proxy ,mix_coordinator,data,query,index
 	//   2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
 	Components []MilvusInstanceComponent `pulumi:"components"`
-	// User-defined configuration
+	// The user-defined configuration of the instance, in YAML format. For example:
 	Configuration *string `pulumi:"configuration"`
 	// DB administrator password, which can be used to log in to attu.
 	DbAdminPassword *string `pulumi:"dbAdminPassword"`
@@ -444,23 +432,19 @@ type milvusInstanceArgs struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The number of load replicas configured when the instance is created.
 	LoadReplicas *int `pulumi:"loadReplicas"`
-	// Availability Zone mode. The default Single.
-	// - Single: Single zone.
-	// - Two: Dual Availability Zones.
+	// Availability zone mode. Supported values:
+	// - `Single`: Single zone (default).
+	// - `Two`: Dual availability zones.
 	MultiZoneMode *string `pulumi:"multiZoneMode"`
 	// Instance Payment Duration
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration *int `pulumi:"paymentDuration"`
 	// Paid unit , Enumeration value:
-	// - Month: Month
-	// - Year: Year
-	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDurationUnit *string `pulumi:"paymentDurationUnit"`
-	// Payment Type ,Enumeration value:
-	// - PayAsYouGo: Pay by volume
-	// - Subscription: Package year package month
+	// Payment type. Supported values:
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription (monthly or yearly).
 	PaymentType string `pulumi:"paymentType"`
 	// The promotion code used to create the instance.
 	PromotionNo *string `pulumi:"promotionNo"`
@@ -492,7 +476,7 @@ type MilvusInstanceArgs struct {
 	//   2.5: proxy ,mix_coordinator,data,query,index
 	//   2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
 	Components MilvusInstanceComponentArrayInput
-	// User-defined configuration
+	// The user-defined configuration of the instance, in YAML format. For example:
 	Configuration pulumi.StringPtrInput
 	// DB administrator password, which can be used to log in to attu.
 	DbAdminPassword pulumi.StringPtrInput
@@ -510,23 +494,19 @@ type MilvusInstanceArgs struct {
 	KmsKeyId pulumi.StringPtrInput
 	// The number of load replicas configured when the instance is created.
 	LoadReplicas pulumi.IntPtrInput
-	// Availability Zone mode. The default Single.
-	// - Single: Single zone.
-	// - Two: Dual Availability Zones.
+	// Availability zone mode. Supported values:
+	// - `Single`: Single zone (default).
+	// - `Two`: Dual availability zones.
 	MultiZoneMode pulumi.StringPtrInput
 	// Instance Payment Duration
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration pulumi.IntPtrInput
 	// Paid unit , Enumeration value:
-	// - Month: Month
-	// - Year: Year
-	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDurationUnit pulumi.StringPtrInput
-	// Payment Type ,Enumeration value:
-	// - PayAsYouGo: Pay by volume
-	// - Subscription: Package year package month
+	// Payment type. Supported values:
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription (monthly or yearly).
 	PaymentType pulumi.StringInput
 	// The promotion code used to create the instance.
 	PromotionNo pulumi.StringPtrInput
@@ -655,12 +635,12 @@ func (o MilvusInstanceOutput) Components() MilvusInstanceComponentArrayOutput {
 	return o.ApplyT(func(v *MilvusInstance) MilvusInstanceComponentArrayOutput { return v.Components }).(MilvusInstanceComponentArrayOutput)
 }
 
-// User-defined configuration
+// The user-defined configuration of the instance, in YAML format. For example:
 func (o MilvusInstanceOutput) Configuration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringPtrOutput { return v.Configuration }).(pulumi.StringPtrOutput)
 }
 
-// Instance creation time.
+// (String) Instance creation time.
 func (o MilvusInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -680,7 +660,7 @@ func (o MilvusInstanceOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.BoolPtrOutput { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+// (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
 func (o MilvusInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.ExpireTime }).(pulumi.StringOutput)
 }
@@ -710,14 +690,14 @@ func (o MilvusInstanceOutput) LoadReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.IntPtrOutput { return v.LoadReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Availability Zone mode. The default Single.
-// - Single: Single zone.
-// - Two: Dual Availability Zones.
+// Availability zone mode. Supported values:
+// - `Single`: Single zone (default).
+// - `Two`: Dual availability zones.
 func (o MilvusInstanceOutput) MultiZoneMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringPtrOutput { return v.MultiZoneMode }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.294.0) Alibaba Cloud Order Number.
+// (String, Available since v1.294.0) Alibaba Cloud Order Number.
 func (o MilvusInstanceOutput) OrderId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.OrderId }).(pulumi.StringOutput)
 }
@@ -730,17 +710,13 @@ func (o MilvusInstanceOutput) PaymentDuration() pulumi.IntPtrOutput {
 }
 
 // Paid unit , Enumeration value:
-// - Month: Month
-// - Year: Year
-//
-// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 func (o MilvusInstanceOutput) PaymentDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringPtrOutput { return v.PaymentDurationUnit }).(pulumi.StringPtrOutput)
 }
 
-// Payment Type ,Enumeration value:
-// - PayAsYouGo: Pay by volume
-// - Subscription: Package year package month
+// Payment type. Supported values:
+// - `PayAsYouGo`: Pay-as-you-go.
+// - `Subscription`: Subscription (monthly or yearly).
 func (o MilvusInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -750,7 +726,7 @@ func (o MilvusInstanceOutput) PromotionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringPtrOutput { return v.PromotionNo }).(pulumi.StringPtrOutput)
 }
 
-// The regionId.
+// (String) The regionId.
 func (o MilvusInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -760,17 +736,17 @@ func (o MilvusInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.294.0) Instance running time.
+// (Int, Available since v1.294.0) Instance running time.
 func (o MilvusInstanceOutput) RunningTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.IntOutput { return v.RunningTime }).(pulumi.IntOutput)
 }
 
-// (Available since v1.294.0) Configured Security Group id.
+// (List, Available since v1.294.0) Configured Security Group id.
 func (o MilvusInstanceOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// Instance status.
+// (String) Instance status.
 func (o MilvusInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *MilvusInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

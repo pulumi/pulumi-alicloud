@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetUserProvisioningEventsEvent {
     /**
-     * @return Event content
+     * @return (String) Event content
      * 
      */
     private String content;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return Processing policy when you delete a RAM user
+     * @return (String) Processing policy when you delete a RAM user
      * 
      */
     private String deletionStrategy;
@@ -32,77 +32,77 @@ public final class GetUserProvisioningEventsEvent {
      */
     private String directoryId;
     /**
-     * @return Conflict strategy
+     * @return (String) Conflict strategy
      * 
      */
     private String duplicationStrategy;
     /**
-     * @return Number of manual retry failures
+     * @return (Float) Number of manual retry failures
      * 
      */
     private Double errorCount;
     /**
-     * @return Error message for last failure
+     * @return (String) Error message for last failure
      * 
      */
     private String errorInfo;
     /**
-     * @return Dead letter event ID
+     * @return (String) Dead letter event ID
      * 
      */
     private String eventId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Last synchronization time
+     * @return (String) Last synchronization time
      * 
      */
     private String lastSyncTime;
     /**
-     * @return User Provisioning body ID
+     * @return (String) User Provisioning body ID
      * 
      */
     private String principalId;
     /**
-     * @return User Provisioning body name
+     * @return (String) User Provisioning body name
      * 
      */
     private String principalName;
     /**
-     * @return User Provisioning body type
+     * @return (String) User Provisioning body type
      * 
      */
     private String principalType;
     /**
-     * @return The type of the source action that triggered the event.
+     * @return (String) The type of the source action that triggered the event.
      * 
      */
     private String sourceType;
     /**
-     * @return User Provisioning target ID
+     * @return (String) User Provisioning target ID
      * 
      */
     private String targetId;
     /**
-     * @return User Provisioning target name
+     * @return (String) User Provisioning target name
      * 
      */
     private String targetName;
     /**
-     * @return RD path of User Provisioning target
+     * @return (String) RD path of User Provisioning target
      * 
      */
     private String targetPath;
     /**
-     * @return User Provisioning target type
+     * @return (String) User Provisioning target type
      * 
      */
     private String targetType;
     /**
-     * @return Event update time
+     * @return (String) Event update time
      * 
      */
     private String updateTime;
@@ -114,21 +114,21 @@ public final class GetUserProvisioningEventsEvent {
 
     private GetUserProvisioningEventsEvent() {}
     /**
-     * @return Event content
+     * @return (String) Event content
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Processing policy when you delete a RAM user
+     * @return (String) Processing policy when you delete a RAM user
      * 
      */
     public String deletionStrategy() {
@@ -142,105 +142,105 @@ public final class GetUserProvisioningEventsEvent {
         return this.directoryId;
     }
     /**
-     * @return Conflict strategy
+     * @return (String) Conflict strategy
      * 
      */
     public String duplicationStrategy() {
         return this.duplicationStrategy;
     }
     /**
-     * @return Number of manual retry failures
+     * @return (Float) Number of manual retry failures
      * 
      */
     public Double errorCount() {
         return this.errorCount;
     }
     /**
-     * @return Error message for last failure
+     * @return (String) Error message for last failure
      * 
      */
     public String errorInfo() {
         return this.errorInfo;
     }
     /**
-     * @return Dead letter event ID
+     * @return (String) Dead letter event ID
      * 
      */
     public String eventId() {
         return this.eventId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Last synchronization time
+     * @return (String) Last synchronization time
      * 
      */
     public String lastSyncTime() {
         return this.lastSyncTime;
     }
     /**
-     * @return User Provisioning body ID
+     * @return (String) User Provisioning body ID
      * 
      */
     public String principalId() {
         return this.principalId;
     }
     /**
-     * @return User Provisioning body name
+     * @return (String) User Provisioning body name
      * 
      */
     public String principalName() {
         return this.principalName;
     }
     /**
-     * @return User Provisioning body type
+     * @return (String) User Provisioning body type
      * 
      */
     public String principalType() {
         return this.principalType;
     }
     /**
-     * @return The type of the source action that triggered the event.
+     * @return (String) The type of the source action that triggered the event.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return User Provisioning target ID
+     * @return (String) User Provisioning target ID
      * 
      */
     public String targetId() {
         return this.targetId;
     }
     /**
-     * @return User Provisioning target name
+     * @return (String) User Provisioning target name
      * 
      */
     public String targetName() {
         return this.targetName;
     }
     /**
-     * @return RD path of User Provisioning target
+     * @return (String) RD path of User Provisioning target
      * 
      */
     public String targetPath() {
         return this.targetPath;
     }
     /**
-     * @return User Provisioning target type
+     * @return (String) User Provisioning target type
      * 
      */
     public String targetType() {
         return this.targetType;
     }
     /**
-     * @return Event update time
+     * @return (String) Event update time
      * 
      */
     public String updateTime() {

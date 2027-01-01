@@ -13,6 +13,8 @@ import (
 
 // This data source provides the ots instance attachments of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.39.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -63,17 +65,17 @@ type GetInstanceAttachmentsArgs struct {
 
 // A collection of values returned by getInstanceAttachments.
 type GetInstanceAttachmentsResult struct {
-	// A list of instance attachments. Each element contains the following attributes:
+	// A list of instance attachments.
 	Attachments []GetInstanceAttachmentsAttachment `pulumi:"attachments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The instance name.
+	// (String) The instance name.
 	InstanceName string  `pulumi:"instanceName"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of vpc names.
+	// (List) A list of vpc names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of vpc ids.
+	// (List) A list of vpc ids.
 	VpcIds []string `pulumi:"vpcIds"`
 }
 
@@ -111,7 +113,7 @@ func (o GetInstanceAttachmentsResultOutput) ToGetInstanceAttachmentsResultOutput
 	return o
 }
 
-// A list of instance attachments. Each element contains the following attributes:
+// A list of instance attachments.
 func (o GetInstanceAttachmentsResultOutput) Attachments() GetInstanceAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) []GetInstanceAttachmentsAttachment { return v.Attachments }).(GetInstanceAttachmentsAttachmentArrayOutput)
 }
@@ -121,7 +123,7 @@ func (o GetInstanceAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The instance name.
+// (String) The instance name.
 func (o GetInstanceAttachmentsResultOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -130,7 +132,7 @@ func (o GetInstanceAttachmentsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of vpc names.
+// (List) A list of vpc names.
 func (o GetInstanceAttachmentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -139,7 +141,7 @@ func (o GetInstanceAttachmentsResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of vpc ids.
+// (List) A list of vpc ids.
 func (o GetInstanceAttachmentsResultOutput) VpcIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) []string { return v.VpcIds }).(pulumi.StringArrayOutput)
 }

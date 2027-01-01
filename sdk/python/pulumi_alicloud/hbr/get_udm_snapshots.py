@@ -63,7 +63,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter(name="diskId")
     def disk_id(self) -> Optional[_builtins.str]:
         """
-        Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+        (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
         """
         return pulumi.get(self, "disk_id")
 
@@ -84,7 +84,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Udm Snapshot IDs.
+        (List) A list of Udm Snapshot IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -92,7 +92,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ECS instance ID
+        (String) ECS instance ID
         """
         return pulumi.get(self, "instance_id")
 
@@ -100,7 +100,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter(name="jobId")
     def job_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the backup job that creates the snapshot.
+        (String) The ID of the backup job that creates the snapshot.
         """
         return pulumi.get(self, "job_id")
 
@@ -113,7 +113,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter
     def snapshots(self) -> Sequence['outputs.GetUdmSnapshotsSnapshotResult']:
         """
-        A list of Udm Snapshot Entries. Each element contains the following attributes:
+        A list of Udm Snapshot Entries.
         """
         return pulumi.get(self, "snapshots")
 
@@ -121,7 +121,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+        (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
         """
         return pulumi.get(self, "source_type")
 
@@ -129,7 +129,7 @@ class GetUdmSnapshotsResult:
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.int:
         """
-        Start Time
+        (Int) Start Time
         """
         return pulumi.get(self, "start_time")
 

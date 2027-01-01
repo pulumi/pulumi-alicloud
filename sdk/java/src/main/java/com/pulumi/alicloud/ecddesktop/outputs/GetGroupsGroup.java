@@ -14,47 +14,47 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupsGroup {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether cloud desktops can be automatically created for the subscription desktop group.
+     * @return (Int) Whether cloud desktops can be automatically created for the subscription desktop group.
      * 
      */
     private Integer allowAutoSetup;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of cloud desktops that are reserved in the desktop group.
+     * @return (Int) The number of cloud desktops that are reserved in the desktop group.
      * 
      */
     private Integer allowBufferCount;
     /**
-     * @return The ID of the desktop template.
+     * @return (String) The ID of the desktop template.
      * 
      */
     private String bundleId;
     /**
-     * @return The remarks of the desktop group.
+     * @return (String) The remarks of the desktop group.
      * 
      */
     private String comments;
     /**
-     * @return The number of vCPUs.
+     * @return (Int) The number of vCPUs.
      * 
      */
     private Integer cpu;
     /**
-     * @return The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Alibaba Cloud account that created the desktop group.
+     * @return (String) The ID of the Alibaba Cloud account that created the desktop group.
      * 
      */
     private String creator;
     /**
-     * @return The category of the data disk.
+     * @return (String) The category of the data disk.
      * 
      */
     private String dataDiskCategory;
     /**
-     * @return The size of the data disk. Unit: GiB.
+     * @return (String) The size of the data disk. Unit: GiB.
      * 
      */
     private String dataDiskSize;
@@ -69,62 +69,62 @@ public final class GetGroupsGroup {
      */
     private String desktopGroupName;
     /**
-     * @return The ID of the directory.
+     * @return (String) The ID of the directory.
      * 
      */
     private String directoryId;
     /**
-     * @return The type of the directory.
+     * @return (String) The type of the directory.
      * 
      */
     private String directoryType;
     /**
-     * @return The number of end users authorized to use the desktop group.
+     * @return (Int) The number of end users authorized to use the desktop group.
      * 
      */
     private Integer endUserCount;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of IDs of the end users authorized to use the desktop group.
+     * @return (List) The list of IDs of the end users authorized to use the desktop group.
      * 
      */
     private List<String> endUserIds;
     /**
-     * @return The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      * 
      */
     private String expiredTime;
     /**
-     * @return The number of GPUs.
+     * @return (Float) The number of GPUs.
      * 
      */
     private Double gpuCount;
     /**
-     * @return The GPU specifications.
+     * @return (String) The GPU specifications.
      * 
      */
     private String gpuSpec;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The retention duration of a session after it is disconnected. Unit: milliseconds.
+     * @return (Int) The retention duration of a session after it is disconnected. Unit: milliseconds.
      * 
      */
     private Integer keepDuration;
     /**
-     * @return The maximum number of cloud desktops that the desktop group can contain.
+     * @return (Int) The maximum number of cloud desktops that the desktop group can contain.
      * 
      */
     private Integer maxDesktopsCount;
     /**
-     * @return The memory size. Unit: MiB.
+     * @return (Int) The memory size. Unit: MiB.
      * 
      */
     private Integer memory;
     /**
-     * @return The minimum number of cloud desktops that the desktop group automatically creates.
+     * @return (Int) The minimum number of cloud desktops that the desktop group automatically creates.
      * 
      */
     private Integer minDesktopsCount;
@@ -134,110 +134,110 @@ public final class GetGroupsGroup {
      */
     private String officeSiteId;
     /**
-     * @return The name of the office network.
+     * @return (String) The name of the office network.
      * 
      */
     private String officeSiteName;
     /**
-     * @return The type of the account system of the office network.
+     * @return (String) The type of the account system of the office network.
      * 
      */
     private String officeSiteType;
     /**
-     * @return The name of the desktop template.
+     * @return (String) The name of the desktop template.
      * 
      */
     private String ownBundleName;
     /**
-     * @return The billing method.
+     * @return (String) The billing method.
      * 
      */
     private String payType;
     /**
-     * @return The ID of the policy group.
+     * @return (String) The ID of the policy group.
      * 
      */
     private String policyGroupId;
     /**
-     * @return The name of the policy group.
+     * @return (String) The name of the policy group.
      * 
      */
     private String policyGroupName;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The type of the resource.
+     * @return (Int) The type of the resource.
      * 
      */
     private Integer resType;
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     private String systemDiskCategory;
     /**
-     * @return The size of the system disk. Unit: GiB.
+     * @return (Int) The size of the system disk. Unit: GiB.
      * 
      */
     private Integer systemDiskSize;
 
     private GetGroupsGroup() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether cloud desktops can be automatically created for the subscription desktop group.
+     * @return (Int) Whether cloud desktops can be automatically created for the subscription desktop group.
      * 
      */
     public Integer allowAutoSetup() {
         return this.allowAutoSetup;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of cloud desktops that are reserved in the desktop group.
+     * @return (Int) The number of cloud desktops that are reserved in the desktop group.
      * 
      */
     public Integer allowBufferCount() {
         return this.allowBufferCount;
     }
     /**
-     * @return The ID of the desktop template.
+     * @return (String) The ID of the desktop template.
      * 
      */
     public String bundleId() {
         return this.bundleId;
     }
     /**
-     * @return The remarks of the desktop group.
+     * @return (String) The remarks of the desktop group.
      * 
      */
     public String comments() {
         return this.comments;
     }
     /**
-     * @return The number of vCPUs.
+     * @return (Int) The number of vCPUs.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Alibaba Cloud account that created the desktop group.
+     * @return (String) The ID of the Alibaba Cloud account that created the desktop group.
      * 
      */
     public String creator() {
         return this.creator;
     }
     /**
-     * @return The category of the data disk.
+     * @return (String) The category of the data disk.
      * 
      */
     public String dataDiskCategory() {
         return this.dataDiskCategory;
     }
     /**
-     * @return The size of the data disk. Unit: GiB.
+     * @return (String) The size of the data disk. Unit: GiB.
      * 
      */
     public String dataDiskSize() {
@@ -258,84 +258,84 @@ public final class GetGroupsGroup {
         return this.desktopGroupName;
     }
     /**
-     * @return The ID of the directory.
+     * @return (String) The ID of the directory.
      * 
      */
     public String directoryId() {
         return this.directoryId;
     }
     /**
-     * @return The type of the directory.
+     * @return (String) The type of the directory.
      * 
      */
     public String directoryType() {
         return this.directoryType;
     }
     /**
-     * @return The number of end users authorized to use the desktop group.
+     * @return (Int) The number of end users authorized to use the desktop group.
      * 
      */
     public Integer endUserCount() {
         return this.endUserCount;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of IDs of the end users authorized to use the desktop group.
+     * @return (List) The list of IDs of the end users authorized to use the desktop group.
      * 
      */
     public List<String> endUserIds() {
         return this.endUserIds;
     }
     /**
-     * @return The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The number of GPUs.
+     * @return (Float) The number of GPUs.
      * 
      */
     public Double gpuCount() {
         return this.gpuCount;
     }
     /**
-     * @return The GPU specifications.
+     * @return (String) The GPU specifications.
      * 
      */
     public String gpuSpec() {
         return this.gpuSpec;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The retention duration of a session after it is disconnected. Unit: milliseconds.
+     * @return (Int) The retention duration of a session after it is disconnected. Unit: milliseconds.
      * 
      */
     public Integer keepDuration() {
         return this.keepDuration;
     }
     /**
-     * @return The maximum number of cloud desktops that the desktop group can contain.
+     * @return (Int) The maximum number of cloud desktops that the desktop group can contain.
      * 
      */
     public Integer maxDesktopsCount() {
         return this.maxDesktopsCount;
     }
     /**
-     * @return The memory size. Unit: MiB.
+     * @return (Int) The memory size. Unit: MiB.
      * 
      */
     public Integer memory() {
         return this.memory;
     }
     /**
-     * @return The minimum number of cloud desktops that the desktop group automatically creates.
+     * @return (Int) The minimum number of cloud desktops that the desktop group automatically creates.
      * 
      */
     public Integer minDesktopsCount() {
@@ -349,63 +349,63 @@ public final class GetGroupsGroup {
         return this.officeSiteId;
     }
     /**
-     * @return The name of the office network.
+     * @return (String) The name of the office network.
      * 
      */
     public String officeSiteName() {
         return this.officeSiteName;
     }
     /**
-     * @return The type of the account system of the office network.
+     * @return (String) The type of the account system of the office network.
      * 
      */
     public String officeSiteType() {
         return this.officeSiteType;
     }
     /**
-     * @return The name of the desktop template.
+     * @return (String) The name of the desktop template.
      * 
      */
     public String ownBundleName() {
         return this.ownBundleName;
     }
     /**
-     * @return The billing method.
+     * @return (String) The billing method.
      * 
      */
     public String payType() {
         return this.payType;
     }
     /**
-     * @return The ID of the policy group.
+     * @return (String) The ID of the policy group.
      * 
      */
     public String policyGroupId() {
         return this.policyGroupId;
     }
     /**
-     * @return The name of the policy group.
+     * @return (String) The name of the policy group.
      * 
      */
     public String policyGroupName() {
         return this.policyGroupName;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The type of the resource.
+     * @return (Int) The type of the resource.
      * 
      */
     public Integer resType() {
         return this.resType;
     }
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     public String systemDiskCategory() {
         return this.systemDiskCategory;
     }
     /**
-     * @return The size of the system disk. Unit: GiB.
+     * @return (Int) The size of the system disk. Unit: GiB.
      * 
      */
     public Integer systemDiskSize() {

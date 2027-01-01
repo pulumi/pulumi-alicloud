@@ -127,14 +127,14 @@ public final class NetworkOptimizationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -157,14 +157,14 @@ public final class NetworkOptimizationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Maximum upload file size, in MB, value range: 100～500.
+     * Maximum upload file size, in MB, value range: `100～500`.
      * 
      */
     @Import(name="uploadMaxFilesize")
     private @Nullable Output<String> uploadMaxFilesize;
 
     /**
-     * @return Maximum upload file size, in MB, value range: 100～500.
+     * @return Maximum upload file size, in MB, value range: `100～500`.
      * 
      */
     public Optional<Output<String>> uploadMaxFilesize() {
@@ -372,7 +372,7 @@ public final class NetworkOptimizationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class NetworkOptimizationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
          * 
          * @return builder
          * 
@@ -414,7 +414,7 @@ public final class NetworkOptimizationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param uploadMaxFilesize Maximum upload file size, in MB, value range: 100～500.
+         * @param uploadMaxFilesize Maximum upload file size, in MB, value range: `100～500`.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class NetworkOptimizationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param uploadMaxFilesize Maximum upload file size, in MB, value range: 100～500.
+         * @param uploadMaxFilesize Maximum upload file size, in MB, value range: `100～500`.
          * 
          * @return builder
          * 

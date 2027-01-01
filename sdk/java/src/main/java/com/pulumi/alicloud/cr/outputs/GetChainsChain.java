@@ -18,27 +18,27 @@ public final class GetChainsChain {
      */
     private List<GetChainsChainChainConfig> chainConfigs;
     /**
-     * @return The ID of delivery chain.
+     * @return (String) The ID of delivery chain.
      * 
      */
     private String chainId;
     /**
-     * @return The name of delivery chain.
+     * @return (String) The name of delivery chain.
      * 
      */
     private String chainName;
     /**
-     * @return The creation time of delivery chain.
+     * @return (String) The creation time of delivery chain.
      * 
      */
     private String createTime;
     /**
-     * @return The description of delivery chain.
+     * @return (String) The description of delivery chain.
      * 
      */
     private String description;
     /**
-     * @return The resource ID of the delivery chain. The value formats as `&lt;instance_id&gt;:&lt;chain_id&gt;`.
+     * @return (String) The resource ID of the delivery chain. The value formats as `&lt;instance_id&gt;:&lt;chain_id&gt;`.
      * 
      */
     private String id;
@@ -48,17 +48,17 @@ public final class GetChainsChain {
      */
     private String instanceId;
     /**
-     * @return The modification time of delivery chain description.
+     * @return (String) The modification time of delivery chain description.
      * 
      */
     private String modifiedTime;
     /**
-     * @return Delivery chain scope ID.
+     * @return (String) Delivery chain scope ID.
      * 
      */
     private String scopeId;
     /**
-     * @return Delivery chain scope type.
+     * @return (String) Delivery chain scope type.
      * 
      */
     private String scopeType;
@@ -72,35 +72,35 @@ public final class GetChainsChain {
         return this.chainConfigs;
     }
     /**
-     * @return The ID of delivery chain.
+     * @return (String) The ID of delivery chain.
      * 
      */
     public String chainId() {
         return this.chainId;
     }
     /**
-     * @return The name of delivery chain.
+     * @return (String) The name of delivery chain.
      * 
      */
     public String chainName() {
         return this.chainName;
     }
     /**
-     * @return The creation time of delivery chain.
+     * @return (String) The creation time of delivery chain.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of delivery chain.
+     * @return (String) The description of delivery chain.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The resource ID of the delivery chain. The value formats as `&lt;instance_id&gt;:&lt;chain_id&gt;`.
+     * @return (String) The resource ID of the delivery chain. The value formats as `&lt;instance_id&gt;:&lt;chain_id&gt;`.
      * 
      */
     public String id() {
@@ -114,21 +114,21 @@ public final class GetChainsChain {
         return this.instanceId;
     }
     /**
-     * @return The modification time of delivery chain description.
+     * @return (String) The modification time of delivery chain description.
      * 
      */
     public String modifiedTime() {
         return this.modifiedTime;
     }
     /**
-     * @return Delivery chain scope ID.
+     * @return (String) Delivery chain scope ID.
      * 
      */
     public String scopeId() {
         return this.scopeId;
     }
     /**
-     * @return Delivery chain scope type.
+     * @return (String) Delivery chain scope type.
      * 
      */
     public String scopeType() {

@@ -85,6 +85,9 @@ class GetEventRulesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Event Rule names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -105,11 +108,17 @@ class GetEventRulesResult:
     @_builtins.property
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetEventRulesRuleResult']:
+        """
+        A list of Cms Event Rules.
+        """
         return pulumi.get(self, "rules")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource.
+        """
         return pulumi.get(self, "status")
 
 
@@ -142,21 +151,7 @@ def get_event_rules(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Cms Event Rules of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.182.0+.
-
-    ## Example Usage
-
-    Basic Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    ids = alicloud.cms.get_event_rules(ids=["example_id"])
-    pulumi.export("cmsEventRuleId1", ids.rules[0].id)
-    name_regex = alicloud.cms.get_event_rules(name_regex="^my-EventRule")
-    pulumi.export("cmsEventRuleId2", name_regex.rules[0].id)
-    ```
+    > **NOTE:** Available since v1.182.0+.
 
 
     :param Sequence[_builtins.str] ids: A list of Event Rule IDs. Its element value is same as Event Rule Name.
@@ -198,21 +193,7 @@ def get_event_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bui
     """
     This data source provides the Cms Event Rules of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.182.0+.
-
-    ## Example Usage
-
-    Basic Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    ids = alicloud.cms.get_event_rules(ids=["example_id"])
-    pulumi.export("cmsEventRuleId1", ids.rules[0].id)
-    name_regex = alicloud.cms.get_event_rules(name_regex="^my-EventRule")
-    pulumi.export("cmsEventRuleId2", name_regex.rules[0].id)
-    ```
+    > **NOTE:** Available since v1.182.0+.
 
 
     :param Sequence[_builtins.str] ids: A list of Event Rule IDs. Its element value is same as Event Rule Name.

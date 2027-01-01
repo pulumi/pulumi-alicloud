@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityResult
     {
         /// <summary>
-        /// The available capacity of the local disk. Unit: `GiB`.
+        /// (Int) The available capacity of the local disk. Unit: `GiB`.
         /// </summary>
         public readonly int AvailableDisk;
         /// <summary>
-        /// The category of the data disk. Valid values:`Cloud`, `CloudEfficiency`, `CloudSsd`, `EphemeralSsd`, `CloudEssd`.
+        /// (String) The category of the data disk. Valid values:`Cloud`, `CloudEfficiency`, `CloudSsd`, `EphemeralSsd`, `CloudEssd`.
         /// </summary>
         public readonly string DataDiskCategory;
         /// <summary>
-        /// The total capacity of the local disk. Unit: `GiB`.
+        /// (Int) The total capacity of the local disk. Unit: `GiB`.
         /// </summary>
         public readonly int TotalDisk;
 

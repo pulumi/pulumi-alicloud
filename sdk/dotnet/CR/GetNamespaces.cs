@@ -12,11 +12,11 @@ namespace Pulumi.AliCloud.CR
     public static class GetNamespaces
     {
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+        /// &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
         /// 
         /// This data source provides a list Container Registry namespaces on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+
         /// 
         /// ## Example Usage
         /// 
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.CR
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetNamespacesResult>("alicloud:cr/getNamespaces:getNamespaces", args ?? new GetNamespacesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+        /// &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
         /// 
         /// This data source provides a list Container Registry namespaces on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+
         /// 
         /// ## Example Usage
         /// 
@@ -80,11 +80,11 @@ namespace Pulumi.AliCloud.CR
             => global::Pulumi.Deployment.Instance.Invoke<GetNamespacesResult>("alicloud:cr/getNamespaces:getNamespaces", args ?? new GetNamespacesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+        /// &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
         /// 
         /// This data source provides a list Container Registry namespaces on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+
         /// 
         /// ## Example Usage
         /// 
@@ -164,16 +164,16 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of matched Container Registry namespaces. Its element is a namespace name.
+        /// (List) A list of matched Container Registry namespaces. Its element is a namespace name.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of namespace names.
+        /// (List) A list of namespace names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// A list of matched Container Registry namespaces. Each element contains the following attributes:
+        /// A list of matched Container Registry namespaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNamespacesNamespaceResult> Namespaces;
         public readonly string? OutputFile;

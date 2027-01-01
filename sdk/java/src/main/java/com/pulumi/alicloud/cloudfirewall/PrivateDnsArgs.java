@@ -64,14 +64,18 @@ public final class PrivateDnsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IP protocol
+     * The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      * 
      */
     @Import(name="ipProtocol")
     private @Nullable Output<String> ipProtocol;
 
     /**
-     * @return IP protocol
+     * @return The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      * 
      */
     public Optional<Output<String>> ipProtocol() {
@@ -154,14 +158,18 @@ public final class PrivateDnsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of Private DNS instance
+     * The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      * 
      */
     @Import(name="privateDnsType", required=true)
     private Output<String> privateDnsType;
 
     /**
-     * @return The type of Private DNS instance
+     * @return The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      * 
      */
     public Output<String> privateDnsType() {
@@ -365,7 +373,9 @@ public final class PrivateDnsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipProtocol IP protocol
+         * @param ipProtocol The IP protocol. Supported values:
+         * - `TCP`: TCP protocol.
+         * - `UDP`: UDP protocol.
          * 
          * @return builder
          * 
@@ -376,7 +386,9 @@ public final class PrivateDnsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipProtocol IP protocol
+         * @param ipProtocol The IP protocol. Supported values:
+         * - `TCP`: TCP protocol.
+         * - `UDP`: UDP protocol.
          * 
          * @return builder
          * 
@@ -491,7 +503,9 @@ public final class PrivateDnsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateDnsType The type of Private DNS instance
+         * @param privateDnsType The type of the private DNS instance. Supported values:
+         * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+         * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
          * 
          * @return builder
          * 
@@ -502,7 +516,9 @@ public final class PrivateDnsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateDnsType The type of Private DNS instance
+         * @param privateDnsType The type of the private DNS instance. Supported values:
+         * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+         * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
          * 
          * @return builder
          * 

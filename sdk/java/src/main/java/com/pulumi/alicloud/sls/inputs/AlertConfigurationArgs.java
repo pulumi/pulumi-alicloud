@@ -46,14 +46,14 @@ public final class AlertConfigurationArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+     * Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
      * 
      */
     @Import(name="autoAnnotation")
     private @Nullable Output<Boolean> autoAnnotation;
 
     /**
-     * @return Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+     * @return Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
      * 
      */
     public Optional<Output<Boolean>> autoAnnotation() {
@@ -437,7 +437,7 @@ public final class AlertConfigurationArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param autoAnnotation Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+         * @param autoAnnotation Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class AlertConfigurationArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param autoAnnotation Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+         * @param autoAnnotation Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
          * 
          * @return builder
          * 

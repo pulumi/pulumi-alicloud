@@ -351,6 +351,8 @@ public final class VpnFunctions {
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -394,6 +396,8 @@ public final class VpnFunctions {
     }
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+.
      * 
      * ## Example Usage
      * 
@@ -439,6 +443,8 @@ public final class VpnFunctions {
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -482,6 +488,8 @@ public final class VpnFunctions {
     }
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+.
      * 
      * ## Example Usage
      * 
@@ -527,6 +535,8 @@ public final class VpnFunctions {
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -571,6 +581,8 @@ public final class VpnFunctions {
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -614,6 +626,8 @@ public final class VpnFunctions {
     }
     /**
      * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+.
      * 
      * ## Example Usage
      * 

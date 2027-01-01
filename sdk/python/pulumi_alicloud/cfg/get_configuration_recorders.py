@@ -55,7 +55,7 @@ class GetConfigurationRecordersResult:
     @pulumi.getter
     def recorders(self) -> Sequence['outputs.GetConfigurationRecordersRecorderResult']:
         """
-        A list of Config Configuration Recorders. Each element contains the following attributes:
+        A list of Config Configuration Recorders.
         """
         return pulumi.get(self, "recorders")
 

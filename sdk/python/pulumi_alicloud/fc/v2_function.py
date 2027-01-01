@@ -75,6 +75,7 @@ class V2FunctionArgs:
                - **fc.gpu.ampere.1**: The Ampere series A10 card type of the GPU instance.
                - **g1**: Same as **fc.gpu.tesla.1**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of layers.
+               
                > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         :param pulumi.Input[_builtins.int] memory_size: memory size needed by function.
         :param pulumi.Input[_builtins.int] timeout: max running time of function.
@@ -386,6 +387,7 @@ class V2FunctionArgs:
     def layers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of layers.
+
         > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         """
         return pulumi.get(self, "layers")
@@ -455,7 +457,7 @@ class _V2FunctionState:
         :param pulumi.Input['V2FunctionCodeArgs'] code: Function Code ZIP package. code and customContainerConfig choose one. See `code` below.
         :param pulumi.Input[_builtins.str] code_checksum: crc64 of function code.
         :param pulumi.Input[_builtins.float] cpu: The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
-        :param pulumi.Input[_builtins.str] create_time: create time of function.
+        :param pulumi.Input[_builtins.str] create_time: (String) create time of function.
         :param pulumi.Input['V2FunctionCustomContainerConfigArgs'] custom_container_config: Custom-container runtime related function configuration. See `custom_container_config` below.
         :param pulumi.Input['V2FunctionCustomDnsArgs'] custom_dns: Function custom DNS configuration. See `custom_dns` below.
         :param pulumi.Input['V2FunctionCustomHealthCheckConfigArgs'] custom_health_check_config: Custom runtime/container Custom health check configuration. See `custom_health_check_config` below.
@@ -463,7 +465,7 @@ class _V2FunctionState:
         :param pulumi.Input[_builtins.str] description: description of function.
         :param pulumi.Input[_builtins.int] disk_size: The disk specification of the function. The unit is MB. The optional value is 512 MB or 10240MB.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: The environment variable set for the function can get the value of the environment variable in the function. For more information, see Environment Variables.
-        :param pulumi.Input[_builtins.str] function_arn: The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+        :param pulumi.Input[_builtins.str] function_arn: (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
         :param pulumi.Input[_builtins.str] function_name: function name.
         :param pulumi.Input[_builtins.int] gpu_memory_size: The GPU memory specification of the function, in MB, is a multiple of 1024MB.
         :param pulumi.Input[_builtins.str] handler: entry point of function.
@@ -478,6 +480,7 @@ class _V2FunctionState:
                - **fc.gpu.ampere.1**: The Ampere series A10 card type of the GPU instance.
                - **g1**: Same as **fc.gpu.tesla.1**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of layers.
+               
                > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         :param pulumi.Input[_builtins.int] memory_size: memory size needed by function.
         :param pulumi.Input[_builtins.str] runtime: runtime of function code.
@@ -589,7 +592,7 @@ class _V2FunctionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        create time of function.
+        (String) create time of function.
         """
         return pulumi.get(self, "create_time")
 
@@ -685,7 +688,7 @@ class _V2FunctionState:
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+        (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
         """
         return pulumi.get(self, "function_arn")
 
@@ -799,6 +802,7 @@ class _V2FunctionState:
     def layers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of layers.
+
         > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         """
         return pulumi.get(self, "layers")
@@ -932,6 +936,7 @@ class V2Function(pulumi.CustomResource):
                - **fc.gpu.ampere.1**: The Ampere series A10 card type of the GPU instance.
                - **g1**: Same as **fc.gpu.tesla.1**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of layers.
+               
                > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         :param pulumi.Input[_builtins.int] memory_size: memory size needed by function.
         :param pulumi.Input[_builtins.str] runtime: runtime of function code.
@@ -1091,7 +1096,7 @@ class V2Function(pulumi.CustomResource):
         :param pulumi.Input[Union['V2FunctionCodeArgs', 'V2FunctionCodeArgsDict', 'outputs.V2FunctionCode']] code: Function Code ZIP package. code and customContainerConfig choose one. See `code` below.
         :param pulumi.Input[_builtins.str] code_checksum: crc64 of function code.
         :param pulumi.Input[_builtins.float] cpu: The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
-        :param pulumi.Input[_builtins.str] create_time: create time of function.
+        :param pulumi.Input[_builtins.str] create_time: (String) create time of function.
         :param pulumi.Input[Union['V2FunctionCustomContainerConfigArgs', 'V2FunctionCustomContainerConfigArgsDict', 'outputs.V2FunctionCustomContainerConfig']] custom_container_config: Custom-container runtime related function configuration. See `custom_container_config` below.
         :param pulumi.Input[Union['V2FunctionCustomDnsArgs', 'V2FunctionCustomDnsArgsDict', 'outputs.V2FunctionCustomDns']] custom_dns: Function custom DNS configuration. See `custom_dns` below.
         :param pulumi.Input[Union['V2FunctionCustomHealthCheckConfigArgs', 'V2FunctionCustomHealthCheckConfigArgsDict', 'outputs.V2FunctionCustomHealthCheckConfig']] custom_health_check_config: Custom runtime/container Custom health check configuration. See `custom_health_check_config` below.
@@ -1099,7 +1104,7 @@ class V2Function(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: description of function.
         :param pulumi.Input[_builtins.int] disk_size: The disk specification of the function. The unit is MB. The optional value is 512 MB or 10240MB.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: The environment variable set for the function can get the value of the environment variable in the function. For more information, see Environment Variables.
-        :param pulumi.Input[_builtins.str] function_arn: The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+        :param pulumi.Input[_builtins.str] function_arn: (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
         :param pulumi.Input[_builtins.str] function_name: function name.
         :param pulumi.Input[_builtins.int] gpu_memory_size: The GPU memory specification of the function, in MB, is a multiple of 1024MB.
         :param pulumi.Input[_builtins.str] handler: entry point of function.
@@ -1114,6 +1119,7 @@ class V2Function(pulumi.CustomResource):
                - **fc.gpu.ampere.1**: The Ampere series A10 card type of the GPU instance.
                - **g1**: Same as **fc.gpu.tesla.1**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of layers.
+               
                > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         :param pulumi.Input[_builtins.int] memory_size: memory size needed by function.
         :param pulumi.Input[_builtins.str] runtime: runtime of function code.
@@ -1246,7 +1252,7 @@ class V2Function(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        create time of function.
+        (String) create time of function.
         """
         return pulumi.get(self, "create_time")
 
@@ -1310,7 +1316,7 @@ class V2Function(pulumi.CustomResource):
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+        (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
         """
         return pulumi.get(self, "function_arn")
 
@@ -1388,6 +1394,7 @@ class V2Function(pulumi.CustomResource):
     def layers(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
         List of layers.
+
         > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         """
         return pulumi.get(self, "layers")

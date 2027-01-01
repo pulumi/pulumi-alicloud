@@ -57,7 +57,7 @@ class GetElasticityAssurancesResult:
     @pulumi.getter
     def assurances(self) -> Sequence['outputs.GetElasticityAssurancesAssuranceResult']:
         """
-        A list of Elasticity Assurance Entries. Each element contains the following attributes:
+        A list of Elasticity Assurance Entries.
         """
         return pulumi.get(self, "assurances")
 
@@ -73,7 +73,7 @@ class GetElasticityAssurancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Elasticity Assurance IDs.
+        (List) A list of Elasticity Assurance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -91,7 +91,7 @@ class GetElasticityAssurancesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -99,7 +99,7 @@ class GetElasticityAssurancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+        (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
         """
         return pulumi.get(self, "status")
 
@@ -107,7 +107,7 @@ class GetElasticityAssurancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the Capacity Reservation.
+        (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
         """
         return pulumi.get(self, "tags")
 
@@ -138,7 +138,7 @@ def get_elasticity_assurances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Ecs Elasticity Assurance available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0
 
     ## Example Usage
 
@@ -187,7 +187,7 @@ def get_elasticity_assurances_output(ids: pulumi.Input[Optional[Sequence[pulumi.
     """
     This data source provides Ecs Elasticity Assurance available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0
 
     ## Example Usage
 

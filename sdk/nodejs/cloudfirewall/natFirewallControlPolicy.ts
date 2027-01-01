@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.224.0.
  *
- * > **NOTE** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
+ * > **NOTE:** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.<br>
  * If you want manged the policy order in parallel, **do not** set the `newOrder`, instead use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` manage the policy order.
  *
  * ## Example Usage
@@ -204,7 +204,7 @@ export class NatFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly aclAction: pulumi.Output<string>;
     /**
-     * The unique ID of the security access control policy.
+     * (String) The unique ID of the security access control policy.
      */
     declare public /*out*/ readonly aclUuid: pulumi.Output<string>;
     /**
@@ -212,7 +212,7 @@ export class NatFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly applicationNameLists: pulumi.Output<string[]>;
     /**
-     * The time when the policy was created.
+     * (Int) The time when the policy was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -296,7 +296,7 @@ export class NatFirewallControlPolicy extends pulumi.CustomResource {
      * Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      */
     declare public readonly repeatDays: pulumi.Output<number[] | undefined>;
     /**
@@ -447,7 +447,7 @@ export interface NatFirewallControlPolicyState {
      */
     aclAction?: pulumi.Input<string | undefined>;
     /**
-     * The unique ID of the security access control policy.
+     * (String) The unique ID of the security access control policy.
      */
     aclUuid?: pulumi.Input<string | undefined>;
     /**
@@ -455,7 +455,7 @@ export interface NatFirewallControlPolicyState {
      */
     applicationNameLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The time when the policy was created.
+     * (Int) The time when the policy was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -539,7 +539,7 @@ export interface NatFirewallControlPolicyState {
      * Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      */
     repeatDays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
@@ -674,7 +674,7 @@ export interface NatFirewallControlPolicyArgs {
      * Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      */
     repeatDays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**

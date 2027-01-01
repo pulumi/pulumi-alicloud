@@ -16,8 +16,11 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'MfaDeviceTimeouts',
     'PolicyStatement',
     'GetGroupsGroupResult',
+    'GetMfaDevicesMfaDeviceResult',
+    'GetMfaDevicesTimeoutsResult',
     'GetPoliciesPolicyResult',
     'GetPolicyDocumentStatementResult',
     'GetPolicyDocumentStatementConditionResult',
@@ -30,15 +33,58 @@ __all__ = [
 ]
 
 @pulumi.output_type
+class MfaDeviceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
 class PolicyStatement(dict):
     def __init__(__self__, *,
                  actions: Sequence[_builtins.str],
                  effect: _builtins.str,
                  resources: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] actions: (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
-        :param _builtins.str effect: (It has been deprecated since version 1.49.0, and use field `document` to replace.) This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
-        :param Sequence[_builtins.str] resources: (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone` s Alicloud account id or you can use  `*`to replace, the`${relative_id}`is the resource description section which related to the`${service}`.
+        :param Sequence[_builtins.str] actions: List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
+        :param _builtins.str effect: This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
+        :param Sequence[_builtins.str] resources: List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone's Alicloud account id or you can use `*` to replace, the `${relative_id}` is the resource description section which related to the `${service}`.
         """
         pulumi.set(__self__, "actions", actions)
         pulumi.set(__self__, "effect", effect)
@@ -48,7 +94,7 @@ class PolicyStatement(dict):
     @pulumi.getter
     def actions(self) -> Sequence[_builtins.str]:
         """
-        (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
+        List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
         """
         return pulumi.get(self, "actions")
 
@@ -56,7 +102,7 @@ class PolicyStatement(dict):
     @pulumi.getter
     def effect(self) -> _builtins.str:
         """
-        (It has been deprecated since version 1.49.0, and use field `document` to replace.) This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
+        This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
         """
         return pulumi.get(self, "effect")
 
@@ -64,7 +110,7 @@ class PolicyStatement(dict):
     @pulumi.getter
     def resources(self) -> Sequence[_builtins.str]:
         """
-        (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone` s Alicloud account id or you can use  `*`to replace, the`${relative_id}`is the resource description section which related to the`${service}`.
+        List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone's Alicloud account id or you can use `*` to replace, the `${relative_id}` is the resource description section which related to the `${service}`.
         """
         return pulumi.get(self, "resources")
 
@@ -75,8 +121,8 @@ class GetGroupsGroupResult(dict):
                  comments: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str comments: Comments of the group.
-        :param _builtins.str name: Name of the group.
+        :param _builtins.str comments: (String) Comments of the group.
+        :param _builtins.str name: (String) Name of the group.
         """
         pulumi.set(__self__, "comments", comments)
         pulumi.set(__self__, "name", name)
@@ -85,7 +131,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def comments(self) -> _builtins.str:
         """
-        Comments of the group.
+        (String) Comments of the group.
         """
         return pulumi.get(self, "comments")
 
@@ -93,9 +139,68 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the group.
+        (String) Name of the group.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetMfaDevicesMfaDeviceResult(dict):
+    def __init__(__self__, *,
+                 activate_date: _builtins.str,
+                 serial_number: _builtins.str,
+                 virtual_mfa_device_name: _builtins.str):
+        """
+        :param _builtins.str activate_date: (String) The activation time of the MFA device, in RFC 3339 format. It is empty while the device is not bound to a RAM user and activated.
+        :param _builtins.str serial_number: (String) The serial number of the MFA device.
+        :param _builtins.str virtual_mfa_device_name: (String) The name of the MFA device, derived from the serial number.
+        """
+        pulumi.set(__self__, "activate_date", activate_date)
+        pulumi.set(__self__, "serial_number", serial_number)
+        pulumi.set(__self__, "virtual_mfa_device_name", virtual_mfa_device_name)
+
+    @_builtins.property
+    @pulumi.getter(name="activateDate")
+    def activate_date(self) -> _builtins.str:
+        """
+        (String) The activation time of the MFA device, in RFC 3339 format. It is empty while the device is not bound to a RAM user and activated.
+        """
+        return pulumi.get(self, "activate_date")
+
+    @_builtins.property
+    @pulumi.getter(name="serialNumber")
+    def serial_number(self) -> _builtins.str:
+        """
+        (String) The serial number of the MFA device.
+        """
+        return pulumi.get(self, "serial_number")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualMfaDeviceName")
+    def virtual_mfa_device_name(self) -> _builtins.str:
+        """
+        (String) The name of the MFA device, derived from the serial number.
+        """
+        return pulumi.get(self, "virtual_mfa_device_name")
+
+
+@pulumi.output_type
+class GetMfaDevicesTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
 
 
 @pulumi.output_type
@@ -115,19 +220,19 @@ class GetPoliciesPolicyResult(dict):
                  update_date: _builtins.str,
                  version_id: _builtins.str):
         """
-        :param _builtins.int attachment_count: The number of references to the policy.
-        :param _builtins.str create_date: The time when the policy was created.
-        :param _builtins.str default_version: The default version of the policy.
-        :param _builtins.str description: The description of the policy.
-        :param _builtins.str document: The document of the policy. **Note:** `document` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str id: (Available since v1.114.0) The ID of the Policy.
-        :param _builtins.str name: The name of the policy.
-        :param _builtins.str policy_document: (Available since v1.114.0) The document of the policy. **Note:** `policy_document` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str policy_name: (Available since v1.114.0) The name of the policy.
+        :param _builtins.int attachment_count: (Int) The number of references to the policy.
+        :param _builtins.str create_date: (String) The time when the policy was created.
+        :param _builtins.str default_version: (String) The default version of the policy.
+        :param _builtins.str description: (String) The description of the policy.
+        :param _builtins.str document: (String) The document of the policy.
+        :param _builtins.str id: (String, Available since v1.114.0) The ID of the Policy.
+        :param _builtins.str name: (String) The name of the policy.
+        :param _builtins.str policy_document: (String, Available since v1.114.0) The document of the policy.
+        :param _builtins.str policy_name: (String, Available since v1.114.0) The name of the policy.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str type: The type of the policy. Valid values: `System` and `Custom`.
-        :param _builtins.str update_date: The time when the policy was updated.
-        :param _builtins.str version_id: (Available since v1.114.0) The ID of the default policy version. **Note:** `version_id` takes effect only if `enable_details` is set to `true`.
+        :param _builtins.str update_date: (String) The time when the policy was updated.
+        :param _builtins.str version_id: (String, Available since v1.114.0) The ID of the default policy version.
         """
         pulumi.set(__self__, "attachment_count", attachment_count)
         pulumi.set(__self__, "create_date", create_date)
@@ -147,7 +252,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="attachmentCount")
     def attachment_count(self) -> _builtins.int:
         """
-        The number of references to the policy.
+        (Int) The number of references to the policy.
         """
         return pulumi.get(self, "attachment_count")
 
@@ -155,7 +260,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="createDate")
     def create_date(self) -> _builtins.str:
         """
-        The time when the policy was created.
+        (String) The time when the policy was created.
         """
         return pulumi.get(self, "create_date")
 
@@ -163,7 +268,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="defaultVersion")
     def default_version(self) -> _builtins.str:
         """
-        The default version of the policy.
+        (String) The default version of the policy.
         """
         return pulumi.get(self, "default_version")
 
@@ -171,7 +276,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the policy.
+        (String) The description of the policy.
         """
         return pulumi.get(self, "description")
 
@@ -179,7 +284,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def document(self) -> _builtins.str:
         """
-        The document of the policy. **Note:** `document` takes effect only if `enable_details` is set to `true`.
+        (String) The document of the policy.
         """
         return pulumi.get(self, "document")
 
@@ -187,7 +292,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (Available since v1.114.0) The ID of the Policy.
+        (String, Available since v1.114.0) The ID of the Policy.
         """
         return pulumi.get(self, "id")
 
@@ -195,7 +300,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the policy.
+        (String) The name of the policy.
         """
         return pulumi.get(self, "name")
 
@@ -203,7 +308,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> _builtins.str:
         """
-        (Available since v1.114.0) The document of the policy. **Note:** `policy_document` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.114.0) The document of the policy.
         """
         return pulumi.get(self, "policy_document")
 
@@ -211,7 +316,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        (Available since v1.114.0) The name of the policy.
+        (String, Available since v1.114.0) The name of the policy.
         """
         return pulumi.get(self, "policy_name")
 
@@ -235,7 +340,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        The time when the policy was updated.
+        (String) The time when the policy was updated.
         """
         return pulumi.get(self, "update_date")
 
@@ -243,7 +348,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
         """
-        (Available since v1.114.0) The ID of the default policy version. **Note:** `version_id` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.114.0) The ID of the default policy version.
         """
         return pulumi.get(self, "version_id")
 
@@ -392,11 +497,11 @@ class GetRolePolicyAttachmentsAttachmentResult(dict):
                  policy_name: _builtins.str,
                  policy_type: _builtins.str):
         """
-        :param _builtins.str attach_date: The time when the role was attached to the policy.
-        :param _builtins.str description: The policy description.
-        :param _builtins.str id: The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
-        :param _builtins.str policy_name: The name of the policy.
-        :param _builtins.str policy_type: Policy type.- Custom: Custom policy.- System: System policy.
+        :param _builtins.str attach_date: (String) The time when the role was attached to the policy.
+        :param _builtins.str description: (String) The policy description.
+        :param _builtins.str id: (String) The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
+        :param _builtins.str policy_name: (String) The name of the policy.
+        :param _builtins.str policy_type: (String) Policy type.- Custom: Custom policy.- System: System policy.
         """
         pulumi.set(__self__, "attach_date", attach_date)
         pulumi.set(__self__, "description", description)
@@ -408,7 +513,7 @@ class GetRolePolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="attachDate")
     def attach_date(self) -> _builtins.str:
         """
-        The time when the role was attached to the policy.
+        (String) The time when the role was attached to the policy.
         """
         return pulumi.get(self, "attach_date")
 
@@ -416,7 +521,7 @@ class GetRolePolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The policy description.
+        (String) The policy description.
         """
         return pulumi.get(self, "description")
 
@@ -424,7 +529,7 @@ class GetRolePolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
+        (String) The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -432,7 +537,7 @@ class GetRolePolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        The name of the policy.
+        (String) The name of the policy.
         """
         return pulumi.get(self, "policy_name")
 
@@ -440,7 +545,7 @@ class GetRolePolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> _builtins.str:
         """
-        Policy type.- Custom: Custom policy.- System: System policy.
+        (String) Policy type.- Custom: Custom policy.- System: System policy.
         """
         return pulumi.get(self, "policy_type")
 
@@ -458,15 +563,15 @@ class GetRolesRoleResult(dict):
                  tags: Mapping[str, _builtins.str],
                  update_date: _builtins.str):
         """
-        :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the RAM role.
-        :param _builtins.str assume_role_policy_document: The policy that specifies the trusted entity to assume the RAM role.
-        :param _builtins.str create_date: The creation time.
-        :param _builtins.str description: The description of the RAM role.
-        :param _builtins.str document: The policy that specifies the trusted entity to assume the RAM role.
-        :param _builtins.str id: The ID of the RAM role.
-        :param _builtins.str name: The name of the RAM role.
+        :param _builtins.str arn: (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        :param _builtins.str assume_role_policy_document: (String) The policy that specifies the trusted entity to assume the RAM role.
+        :param _builtins.str create_date: (String) The creation time.
+        :param _builtins.str description: (String) The description of the RAM role.
+        :param _builtins.str document: (String) The policy that specifies the trusted entity to assume the RAM role.
+        :param _builtins.str id: (String) The ID of the RAM role.
+        :param _builtins.str name: (String) The name of the RAM role.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str update_date: The update time.
+        :param _builtins.str update_date: (String) The update time.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "assume_role_policy_document", assume_role_policy_document)
@@ -482,7 +587,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         """
         return pulumi.get(self, "arn")
 
@@ -490,7 +595,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="assumeRolePolicyDocument")
     def assume_role_policy_document(self) -> _builtins.str:
         """
-        The policy that specifies the trusted entity to assume the RAM role.
+        (String) The policy that specifies the trusted entity to assume the RAM role.
         """
         return pulumi.get(self, "assume_role_policy_document")
 
@@ -498,7 +603,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="createDate")
     def create_date(self) -> _builtins.str:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_date")
 
@@ -506,7 +611,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the RAM role.
+        (String) The description of the RAM role.
         """
         return pulumi.get(self, "description")
 
@@ -514,7 +619,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def document(self) -> _builtins.str:
         """
-        The policy that specifies the trusted entity to assume the RAM role.
+        (String) The policy that specifies the trusted entity to assume the RAM role.
         """
         return pulumi.get(self, "document")
 
@@ -522,7 +627,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the RAM role.
+        (String) The ID of the RAM role.
         """
         return pulumi.get(self, "id")
 
@@ -530,7 +635,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the RAM role.
+        (String) The name of the RAM role.
         """
         return pulumi.get(self, "name")
 
@@ -546,7 +651,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        The update time.
+        (String) The update time.
         """
         return pulumi.get(self, "update_date")
 
@@ -561,12 +666,12 @@ class GetSamlProvidersProviderResult(dict):
                  saml_provider_name: _builtins.str,
                  update_date: _builtins.str):
         """
-        :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the IdP.
-        :param _builtins.str description: The description of SAML Provider.
-        :param _builtins.str encodedsaml_metadata_document: The encodedsaml metadata document.
-        :param _builtins.str id: The ID of the SAML Provider.
-        :param _builtins.str saml_provider_name: The saml provider name.
-        :param _builtins.str update_date: The update time.
+        :param _builtins.str arn: (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
+        :param _builtins.str description: (String) The description of SAML Provider.
+        :param _builtins.str encodedsaml_metadata_document: (String) The encodedsaml metadata document.
+        :param _builtins.str id: (String) The ID of the SAML Provider.
+        :param _builtins.str saml_provider_name: (String) The saml provider name.
+        :param _builtins.str update_date: (String) The update time.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "description", description)
@@ -579,7 +684,7 @@ class GetSamlProvidersProviderResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the IdP.
+        (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
         """
         return pulumi.get(self, "arn")
 
@@ -587,7 +692,7 @@ class GetSamlProvidersProviderResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of SAML Provider.
+        (String) The description of SAML Provider.
         """
         return pulumi.get(self, "description")
 
@@ -595,7 +700,7 @@ class GetSamlProvidersProviderResult(dict):
     @pulumi.getter(name="encodedsamlMetadataDocument")
     def encodedsaml_metadata_document(self) -> _builtins.str:
         """
-        The encodedsaml metadata document.
+        (String) The encodedsaml metadata document.
         """
         return pulumi.get(self, "encodedsaml_metadata_document")
 
@@ -603,7 +708,7 @@ class GetSamlProvidersProviderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the SAML Provider.
+        (String) The ID of the SAML Provider.
         """
         return pulumi.get(self, "id")
 
@@ -611,7 +716,7 @@ class GetSamlProvidersProviderResult(dict):
     @pulumi.getter(name="samlProviderName")
     def saml_provider_name(self) -> _builtins.str:
         """
-        The saml provider name.
+        (String) The saml provider name.
         """
         return pulumi.get(self, "saml_provider_name")
 
@@ -619,7 +724,7 @@ class GetSamlProvidersProviderResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        The update time.
+        (String) The update time.
         """
         return pulumi.get(self, "update_date")
 
@@ -635,13 +740,13 @@ class GetSystemPolicysPolicyResult(dict):
                  policy_type: _builtins.str,
                  update_date: _builtins.str):
         """
-        :param _builtins.int attachment_count: Number of references.
-        :param _builtins.str create_time: Creation time.
-        :param _builtins.str description: The permission policy description.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str policy_name: The permission policy name.
-        :param _builtins.str policy_type: Permission policy type.
-        :param _builtins.str update_date: Modification time.
+        :param _builtins.int attachment_count: (Int) Number of references.
+        :param _builtins.str create_time: (String) Creation time.
+        :param _builtins.str description: (String) The permission policy description.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str policy_name: (String) The permission policy name.
+        :param _builtins.str policy_type: (String) Permission policy type.
+        :param _builtins.str update_date: (String) Modification time.
         """
         pulumi.set(__self__, "attachment_count", attachment_count)
         pulumi.set(__self__, "create_time", create_time)
@@ -655,7 +760,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter(name="attachmentCount")
     def attachment_count(self) -> _builtins.int:
         """
-        Number of references.
+        (Int) Number of references.
         """
         return pulumi.get(self, "attachment_count")
 
@@ -663,7 +768,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -671,7 +776,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The permission policy description.
+        (String) The permission policy description.
         """
         return pulumi.get(self, "description")
 
@@ -679,7 +784,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -687,7 +792,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        The permission policy name.
+        (String) The permission policy name.
         """
         return pulumi.get(self, "policy_name")
 
@@ -695,7 +800,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> _builtins.str:
         """
-        Permission policy type.
+        (String) Permission policy type.
         """
         return pulumi.get(self, "policy_type")
 
@@ -703,7 +808,7 @@ class GetSystemPolicysPolicyResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        Modification time.
+        (String) Modification time.
         """
         return pulumi.get(self, "update_date")
 
@@ -715,9 +820,9 @@ class GetUsersUserResult(dict):
                  id: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str create_date: Creation date of the user.
-        :param _builtins.str id: The original id is user's name, but it is user id in 1.37.0+.
-        :param _builtins.str name: Name of the user.
+        :param _builtins.str create_date: (String) Creation date of the user.
+        :param _builtins.str id: (String) The original id is user's name, but it is user id in 1.37.0+.
+        :param _builtins.str name: (String) Name of the user.
         """
         pulumi.set(__self__, "create_date", create_date)
         pulumi.set(__self__, "id", id)
@@ -727,7 +832,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="createDate")
     def create_date(self) -> _builtins.str:
         """
-        Creation date of the user.
+        (String) Creation date of the user.
         """
         return pulumi.get(self, "create_date")
 
@@ -735,7 +840,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The original id is user's name, but it is user id in 1.37.0+.
+        (String) The original id is user's name, but it is user id in 1.37.0+.
         """
         return pulumi.get(self, "id")
 
@@ -743,7 +848,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the user.
+        (String) Name of the user.
         """
         return pulumi.get(self, "name")
 

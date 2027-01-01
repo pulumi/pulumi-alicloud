@@ -34,14 +34,14 @@ public final class OriginPoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * OriginPool Id
+     * (String) OriginPool Id
      * 
      */
     @Import(name="originPoolId")
     private @Nullable Output<String> originPoolId;
 
     /**
-     * @return OriginPool Id
+     * @return (String) OriginPool Id
      * 
      */
     public Optional<Output<String>> originPoolId() {
@@ -143,7 +143,7 @@ public final class OriginPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param originPoolId OriginPool Id
+         * @param originPoolId (String) OriginPool Id
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class OriginPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param originPoolId OriginPool Id
+         * @param originPoolId (String) OriginPool Id
          * 
          * @return builder
          * 

@@ -72,11 +72,11 @@ export interface GetInstanceEnginesArgs {
  */
 export interface GetInstanceEnginesResult {
     /**
-     * Database type.
+     * (String) Database type.
      */
     readonly engine?: string;
     /**
-     * Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+     * (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
      */
     readonly engineVersion?: string;
     /**
@@ -85,12 +85,12 @@ export interface GetInstanceEnginesResult {
     readonly id: string;
     readonly instanceChargeType?: string;
     /**
-     * A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+     * A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
      */
     readonly instanceEngines: outputs.kvstore.GetInstanceEnginesInstanceEngine[];
     readonly outputFile?: string;
     /**
-     * The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      */
     readonly zoneId: string;
 }

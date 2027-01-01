@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKeyPairsPair {
     /**
-     * @return The ID of the Key Pair. Its value is same as Queue Name.
+     * @return (String) The ID of the Key Pair. Its value is same as Queue Name.
      * 
      */
     private String id;
@@ -21,14 +21,14 @@ public final class GetKeyPairsPair {
      */
     private String keyPairFingerPrint;
     /**
-     * @return The Key Name.
+     * @return (String) The Key Name.
      * 
      */
     private String keyPairName;
 
     private GetKeyPairsPair() {}
     /**
-     * @return The ID of the Key Pair. Its value is same as Queue Name.
+     * @return (String) The ID of the Key Pair. Its value is same as Queue Name.
      * 
      */
     public String id() {
@@ -42,7 +42,7 @@ public final class GetKeyPairsPair {
         return this.keyPairFingerPrint;
     }
     /**
-     * @return The Key Name.
+     * @return (String) The Key Name.
      * 
      */
     public String keyPairName() {

@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.205.0+.
+// > **NOTE:** Available since v1.205.0.
 //
 // ## Example Usage
 //
@@ -64,7 +64,7 @@ func GetNestServiceInstances(ctx *pulumi.Context, args *GetNestServiceInstancesA
 
 // A collection of arguments for invoking getNestServiceInstances.
 type GetNestServiceInstancesArgs struct {
-	// The conditions that are used to filter. See the following `Block filter`.
+	// The conditions that are used to filter. See `filter` below.
 	Filters []GetNestServiceInstancesFilter `pulumi:"filters"`
 	// A list of Service Instance IDs.
 	Ids []string `pulumi:"ids"`
@@ -85,14 +85,14 @@ type GetNestServiceInstancesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Service Instance names.
+	// (List) A list of Service Instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Service Instances. Each element contains the following attributes:
+	// A list of Service Instances.
 	ServiceInstances []GetNestServiceInstancesServiceInstance `pulumi:"serviceInstances"`
-	// The status of the Service Instance.
+	// (String) The status of the service.
 	Status *string `pulumi:"status"`
-	// The tag of the Service Instance.
+	// (Map) The tag of the Service Instance.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -103,7 +103,7 @@ func GetNestServiceInstancesOutput(ctx *pulumi.Context, args GetNestServiceInsta
 
 // A collection of arguments for invoking getNestServiceInstances.
 type GetNestServiceInstancesOutputArgs struct {
-	// The conditions that are used to filter. See the following `Block filter`.
+	// The conditions that are used to filter. See `filter` below.
 	Filters GetNestServiceInstancesFilterArrayInput `pulumi:"filters"`
 	// A list of Service Instance IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -153,7 +153,7 @@ func (o GetNestServiceInstancesResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetNestServiceInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Service Instance names.
+// (List) A list of Service Instance names.
 func (o GetNestServiceInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -162,19 +162,19 @@ func (o GetNestServiceInstancesResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetNestServiceInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Service Instances. Each element contains the following attributes:
+// A list of Service Instances.
 func (o GetNestServiceInstancesResultOutput) ServiceInstances() GetNestServiceInstancesServiceInstanceArrayOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesResult) []GetNestServiceInstancesServiceInstance {
 		return v.ServiceInstances
 	}).(GetNestServiceInstancesServiceInstanceArrayOutput)
 }
 
-// The status of the Service Instance.
+// (String) The status of the service.
 func (o GetNestServiceInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tag of the Service Instance.
+// (Map) The tag of the Service Instance.
 func (o GetNestServiceInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly string? Arg;
         /// <summary>
-        /// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+        /// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
         /// </summary>
         public readonly string? ExecutionFailStrategy;
         /// <summary>
-        /// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+        /// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
         /// </summary>
         public readonly string? ExecutionMoment;
         /// <summary>
-        /// bootstrap action execution target, you can specify the host group name, e.g. "CoreGroup". If this is not specified, the bootstrap action execution target is whole cluster.
+        /// bootstrap action execution target, you can specify the host group name, e.g. "`CoreGroup`". If this is not specified, the bootstrap action execution target is whole cluster.
         /// </summary>
         public readonly string? ExecutionTarget;
         /// <summary>
-        /// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+        /// bootstrap action name.
         /// </summary>
         public readonly string? Name;
         /// <summary>

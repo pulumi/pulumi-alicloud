@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// 
         /// For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// 
         /// For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// 
         /// For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -140,11 +140,11 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetLogShipperResult
     {
         /// <summary>
-        /// Log Analysis Service authorization status.
+        /// (String) Log Analysis Service authorization status.
         /// </summary>
         public readonly string AuthStatus;
         /// <summary>
-        /// Cloud Security Center purchase status.
+        /// (String) Cloud Security Center purchase status.
         /// </summary>
         public readonly string BuyStatus;
         public readonly string? Enable;
@@ -153,19 +153,19 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Log analysis shipping activation status.
+        /// (String) Log analysis shipping activation status.
         /// </summary>
         public readonly string OpenStatus;
         /// <summary>
-        /// Log analysis project status.
+        /// (String) Log analysis project status.
         /// </summary>
         public readonly string SlsProjectStatus;
         /// <summary>
-        /// Log Analysis Service is activated.
+        /// (String) Log Analysis Service is activated.
         /// </summary>
         public readonly string SlsServiceStatus;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

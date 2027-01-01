@@ -106,13 +106,13 @@ namespace Pulumi.AliCloud.Nas
     {
         /// <summary>
         /// The permission group name.
-        /// Default value: DEFAULT_VPC_GROUP_NAME
+        /// Default value: `DEFAULT_VPC_GROUP_NAME`
         /// </summary>
         [Output("accessGroupName")]
         public Output<string> AccessGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -121,6 +121,7 @@ namespace Pulumi.AliCloud.Nas
         /// Description of the protocol service mount target. Display as the export directory name in the console.
         /// 
         /// Limitations:
+        /// 
         /// - Length is 2~128 English or Chinese characters.
         /// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
         /// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -137,7 +138,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// Protocol Service Mount Target ID
+        /// (String) Protocol Service Mount Target ID
         /// </summary>
         [Output("exportId")]
         public Output<string> ExportId { get; private set; } = null!;
@@ -152,6 +153,7 @@ namespace Pulumi.AliCloud.Nas
         /// The ID of the Fileset to be mounted.
         /// 
         /// Limitations:
+        /// 
         /// - The Fileset must already exist.
         /// - A Fileset allows only one export directory to be created.
         /// - Fileset and Path can and must specify only one.
@@ -163,11 +165,13 @@ namespace Pulumi.AliCloud.Nas
         /// The path of the CPFS directory to be mounted.
         /// 
         /// Limitations:
+        /// 
         /// - The directory must be an existing directory on the CPFS.
         /// - Only one export is allowed for the same directory.
         /// - Fileset and Path can and must specify only one.
         /// 
         /// Format:
+        /// 
         /// - 1~1024 characters in length.
         /// - Use UTF-8 encoding.
         /// - Must start and end with a forward slash (/) and root directory is/.
@@ -182,7 +186,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> ProtocolServiceId { get; private set; } = null!;
 
         /// <summary>
-        /// Status
+        /// (String) Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -254,7 +258,7 @@ namespace Pulumi.AliCloud.Nas
     {
         /// <summary>
         /// The permission group name.
-        /// Default value: DEFAULT_VPC_GROUP_NAME
+        /// Default value: `DEFAULT_VPC_GROUP_NAME`
         /// </summary>
         [Input("accessGroupName")]
         public Input<string>? AccessGroupName { get; set; }
@@ -263,6 +267,7 @@ namespace Pulumi.AliCloud.Nas
         /// Description of the protocol service mount target. Display as the export directory name in the console.
         /// 
         /// Limitations:
+        /// 
         /// - Length is 2~128 English or Chinese characters.
         /// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
         /// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -288,6 +293,7 @@ namespace Pulumi.AliCloud.Nas
         /// The ID of the Fileset to be mounted.
         /// 
         /// Limitations:
+        /// 
         /// - The Fileset must already exist.
         /// - A Fileset allows only one export directory to be created.
         /// - Fileset and Path can and must specify only one.
@@ -299,11 +305,13 @@ namespace Pulumi.AliCloud.Nas
         /// The path of the CPFS directory to be mounted.
         /// 
         /// Limitations:
+        /// 
         /// - The directory must be an existing directory on the CPFS.
         /// - Only one export is allowed for the same directory.
         /// - Fileset and Path can and must specify only one.
         /// 
         /// Format:
+        /// 
         /// - 1~1024 characters in length.
         /// - Use UTF-8 encoding.
         /// - Must start and end with a forward slash (/) and root directory is/.
@@ -352,13 +360,13 @@ namespace Pulumi.AliCloud.Nas
     {
         /// <summary>
         /// The permission group name.
-        /// Default value: DEFAULT_VPC_GROUP_NAME
+        /// Default value: `DEFAULT_VPC_GROUP_NAME`
         /// </summary>
         [Input("accessGroupName")]
         public Input<string>? AccessGroupName { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -367,6 +375,7 @@ namespace Pulumi.AliCloud.Nas
         /// Description of the protocol service mount target. Display as the export directory name in the console.
         /// 
         /// Limitations:
+        /// 
         /// - Length is 2~128 English or Chinese characters.
         /// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
         /// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -383,7 +392,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// Protocol Service Mount Target ID
+        /// (String) Protocol Service Mount Target ID
         /// </summary>
         [Input("exportId")]
         public Input<string>? ExportId { get; set; }
@@ -398,6 +407,7 @@ namespace Pulumi.AliCloud.Nas
         /// The ID of the Fileset to be mounted.
         /// 
         /// Limitations:
+        /// 
         /// - The Fileset must already exist.
         /// - A Fileset allows only one export directory to be created.
         /// - Fileset and Path can and must specify only one.
@@ -409,11 +419,13 @@ namespace Pulumi.AliCloud.Nas
         /// The path of the CPFS directory to be mounted.
         /// 
         /// Limitations:
+        /// 
         /// - The directory must be an existing directory on the CPFS.
         /// - Only one export is allowed for the same directory.
         /// - Fileset and Path can and must specify only one.
         /// 
         /// Format:
+        /// 
         /// - 1~1024 characters in length.
         /// - Use UTF-8 encoding.
         /// - Must start and end with a forward slash (/) and root directory is/.
@@ -428,7 +440,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? ProtocolServiceId { get; set; }
 
         /// <summary>
-        /// Status
+        /// (String) Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

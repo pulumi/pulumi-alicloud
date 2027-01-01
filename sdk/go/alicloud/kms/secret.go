@@ -512,31 +512,40 @@ import (
 type Secret struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the secret.
+	// (String) The ARN of the secret.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// (Available since v1.224.0) The time when the secret is created.
+	// (String, Available since v1.224.0) The time when the secret is created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the secret.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS instance.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	DkmsInstanceId pulumi.StringPtrOutput `pulumi:"dkmsInstanceId"`
 	// Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
 	EnableAutomaticRotation pulumi.BoolPtrOutput `pulumi:"enableAutomaticRotation"`
-	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	EncryptionKeyId pulumi.StringPtrOutput `pulumi:"encryptionKeyId"`
 	// The extended configuration of the secret. This parameter is required when `secretType` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	ExtendedConfig pulumi.StringPtrOutput `pulumi:"extendedConfig"`
 	// Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
 	ForceDeleteWithoutRecovery pulumi.BoolPtrOutput `pulumi:"forceDeleteWithoutRecovery"`
-	// The time when the secret is scheduled to be deleted.
+	// (String) The time when the secret is scheduled to be deleted.
 	PlannedDeleteTime pulumi.StringOutput `pulumi:"plannedDeleteTime"`
 	// The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
 	Policy pulumi.StringOutput `pulumi:"policy"`
-	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+	//
+	// > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
 	RecoveryWindowInDays pulumi.IntPtrOutput `pulumi:"recoveryWindowInDays"`
 	// The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	RotationInterval pulumi.StringPtrOutput `pulumi:"rotationInterval"`
-	// The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	// The data of the secret.
+	//
+	// > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	//
 	// - `Generic`: any custom string.
 	// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
 	// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -609,31 +618,40 @@ func GetSecret(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Secret resources.
 type secretState struct {
-	// The ARN of the secret.
+	// (String) The ARN of the secret.
 	Arn *string `pulumi:"arn"`
-	// (Available since v1.224.0) The time when the secret is created.
+	// (String, Available since v1.224.0) The time when the secret is created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the secret.
 	Description *string `pulumi:"description"`
-	// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS instance.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	DkmsInstanceId *string `pulumi:"dkmsInstanceId"`
 	// Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
 	EnableAutomaticRotation *bool `pulumi:"enableAutomaticRotation"`
-	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	EncryptionKeyId *string `pulumi:"encryptionKeyId"`
 	// The extended configuration of the secret. This parameter is required when `secretType` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	ExtendedConfig *string `pulumi:"extendedConfig"`
 	// Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
 	ForceDeleteWithoutRecovery *bool `pulumi:"forceDeleteWithoutRecovery"`
-	// The time when the secret is scheduled to be deleted.
+	// (String) The time when the secret is scheduled to be deleted.
 	PlannedDeleteTime *string `pulumi:"plannedDeleteTime"`
 	// The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
 	Policy *string `pulumi:"policy"`
-	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+	//
+	// > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
 	RecoveryWindowInDays *int `pulumi:"recoveryWindowInDays"`
 	// The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	RotationInterval *string `pulumi:"rotationInterval"`
-	// The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	// The data of the secret.
+	//
+	// > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	//
 	// - `Generic`: any custom string.
 	// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
 	// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -661,31 +679,40 @@ type secretState struct {
 }
 
 type SecretState struct {
-	// The ARN of the secret.
+	// (String) The ARN of the secret.
 	Arn pulumi.StringPtrInput
-	// (Available since v1.224.0) The time when the secret is created.
+	// (String, Available since v1.224.0) The time when the secret is created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the secret.
 	Description pulumi.StringPtrInput
-	// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS instance.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	DkmsInstanceId pulumi.StringPtrInput
 	// Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
 	EnableAutomaticRotation pulumi.BoolPtrInput
-	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	EncryptionKeyId pulumi.StringPtrInput
 	// The extended configuration of the secret. This parameter is required when `secretType` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	ExtendedConfig pulumi.StringPtrInput
 	// Specifies whether to immediately delete a secret. Default value: `false`. Valid values: `true`, `false`.
 	ForceDeleteWithoutRecovery pulumi.BoolPtrInput
-	// The time when the secret is scheduled to be deleted.
+	// (String) The time when the secret is scheduled to be deleted.
 	PlannedDeleteTime pulumi.StringPtrInput
 	// The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
 	Policy pulumi.StringPtrInput
-	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+	//
+	// > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
 	RecoveryWindowInDays pulumi.IntPtrInput
 	// The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	RotationInterval pulumi.StringPtrInput
-	// The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	// The data of the secret.
+	//
+	// > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	//
 	// - `Generic`: any custom string.
 	// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
 	// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -725,11 +752,15 @@ func SecretExists(ctx *pulumi.Context,
 type secretArgs struct {
 	// The description of the secret.
 	Description *string `pulumi:"description"`
-	// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS instance.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	DkmsInstanceId *string `pulumi:"dkmsInstanceId"`
 	// Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
 	EnableAutomaticRotation *bool `pulumi:"enableAutomaticRotation"`
-	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	EncryptionKeyId *string `pulumi:"encryptionKeyId"`
 	// The extended configuration of the secret. This parameter is required when `secretType` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	ExtendedConfig *string `pulumi:"extendedConfig"`
@@ -737,11 +768,16 @@ type secretArgs struct {
 	ForceDeleteWithoutRecovery *bool `pulumi:"forceDeleteWithoutRecovery"`
 	// The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
 	Policy *string `pulumi:"policy"`
-	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+	//
+	// > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
 	RecoveryWindowInDays *int `pulumi:"recoveryWindowInDays"`
 	// The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	RotationInterval *string `pulumi:"rotationInterval"`
-	// The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	// The data of the secret.
+	//
+	// > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	//
 	// - `Generic`: any custom string.
 	// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
 	// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -772,11 +808,15 @@ type secretArgs struct {
 type SecretArgs struct {
 	// The description of the secret.
 	Description pulumi.StringPtrInput
-	// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS instance.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	DkmsInstanceId pulumi.StringPtrInput
 	// Specifies whether to enable automatic rotation. Default value: `false`. Valid values: `true`, `false`.
 	EnableAutomaticRotation pulumi.BoolPtrInput
-	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+	// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+	//
+	// > **NOTE:** In KMS 3.0, this parameter is required.
 	EncryptionKeyId pulumi.StringPtrInput
 	// The extended configuration of the secret. This parameter is required when `secretType` is `Rds`, `Redis`, `RAMCredentials`, `ECS` or `PolarDB`. The value is a JSON string. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	ExtendedConfig pulumi.StringPtrInput
@@ -784,11 +824,16 @@ type SecretArgs struct {
 	ForceDeleteWithoutRecovery pulumi.BoolPtrInput
 	// The content of the secret policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setsecretpolicy).
 	Policy pulumi.StringPtrInput
-	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+	// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+	//
+	// > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
 	RecoveryWindowInDays pulumi.IntPtrInput
 	// The interval for automatic rotation. For more information, see [How to use it](https://www.alibabacloud.com/help/en/key-management-service/latest/kms-createsecret).
 	RotationInterval pulumi.StringPtrInput
-	// The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	// The data of the secret.
+	//
+	// > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+	//
 	// - `Generic`: any custom string.
 	// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
 	// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -902,12 +947,12 @@ func (o SecretOutput) ToSecretOutputWithContext(ctx context.Context) SecretOutpu
 	return o
 }
 
-// The ARN of the secret.
+// (String) The ARN of the secret.
 func (o SecretOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// (Available since v1.224.0) The time when the secret is created.
+// (String, Available since v1.224.0) The time when the secret is created.
 func (o SecretOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -917,7 +962,9 @@ func (o SecretOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+// The ID of the KMS instance.
+//
+// > **NOTE:** In KMS 3.0, this parameter is required.
 func (o SecretOutput) DkmsInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringPtrOutput { return v.DkmsInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -927,7 +974,9 @@ func (o SecretOutput) EnableAutomaticRotation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.BoolPtrOutput { return v.EnableAutomaticRotation }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+//
+// > **NOTE:** In KMS 3.0, this parameter is required.
 func (o SecretOutput) EncryptionKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringPtrOutput { return v.EncryptionKeyId }).(pulumi.StringPtrOutput)
 }
@@ -942,7 +991,7 @@ func (o SecretOutput) ForceDeleteWithoutRecovery() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.BoolPtrOutput { return v.ForceDeleteWithoutRecovery }).(pulumi.BoolPtrOutput)
 }
 
-// The time when the secret is scheduled to be deleted.
+// (String) The time when the secret is scheduled to be deleted.
 func (o SecretOutput) PlannedDeleteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.PlannedDeleteTime }).(pulumi.StringOutput)
 }
@@ -952,7 +1001,9 @@ func (o SecretOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Policy }).(pulumi.StringOutput)
 }
 
-// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+//
+// > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
 func (o SecretOutput) RecoveryWindowInDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.IntPtrOutput { return v.RecoveryWindowInDays }).(pulumi.IntPtrOutput)
 }
@@ -962,7 +1013,10 @@ func (o SecretOutput) RotationInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringPtrOutput { return v.RotationInterval }).(pulumi.StringPtrOutput)
 }
 
-// The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+// The data of the secret.
+//
+// > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+//
 // - `Generic`: any custom string.
 // - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
 // - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.

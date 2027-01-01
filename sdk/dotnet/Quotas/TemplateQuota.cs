@@ -118,9 +118,9 @@ namespace Pulumi.AliCloud.Quotas
 
         /// <summary>
         /// Type of quota. Value:
-        /// - CommonQuota : Generic quota.
-        /// - WhiteListLabel: Equity quota.
-        /// - FlowControl:API rate quota.
+        /// - `CommonQuota` : Generic quota.
+        /// - `WhiteListLabel`: Equity quota.
+        /// - `FlowControl`:API rate quota.
         /// </summary>
         [Output("quotaCategory")]
         public Output<string?> QuotaCategory { get; private set; } = null!;
@@ -231,9 +231,9 @@ namespace Pulumi.AliCloud.Quotas
 
         /// <summary>
         /// Type of quota. Value:
-        /// - CommonQuota : Generic quota.
-        /// - WhiteListLabel: Equity quota.
-        /// - FlowControl:API rate quota.
+        /// - `CommonQuota` : Generic quota.
+        /// - `WhiteListLabel`: Equity quota.
+        /// - `FlowControl`:API rate quota.
         /// </summary>
         [Input("quotaCategory")]
         public Input<string>? QuotaCategory { get; set; }
@@ -306,9 +306,9 @@ namespace Pulumi.AliCloud.Quotas
 
         /// <summary>
         /// Type of quota. Value:
-        /// - CommonQuota : Generic quota.
-        /// - WhiteListLabel: Equity quota.
-        /// - FlowControl:API rate quota.
+        /// - `CommonQuota` : Generic quota.
+        /// - `WhiteListLabel`: Equity quota.
+        /// - `FlowControl`:API rate quota.
         /// </summary>
         [Input("quotaCategory")]
         public Input<string>? QuotaCategory { get; set; }

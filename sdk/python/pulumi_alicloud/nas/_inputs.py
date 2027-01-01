@@ -19,6 +19,8 @@ __all__ = [
     'AccessPointPosixUserArgsDict',
     'AccessPointRootPathPermissionArgs',
     'AccessPointRootPathPermissionArgsDict',
+    'FileSystemAutoUpgradeConfigArgs',
+    'FileSystemAutoUpgradeConfigArgsDict',
     'FileSystemNfsAclArgs',
     'FileSystemNfsAclArgsDict',
     'FileSystemOptionsArgs',
@@ -36,7 +38,7 @@ class AccessPointPosixUserArgsDict(TypedDict):
     """
     posix_secondary_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
-    The ID of the second user group.
+    (List) The ID of the second user group.
     """
     posix_user_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -51,7 +53,7 @@ class AccessPointPosixUserArgs:
                  posix_user_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] posix_group_id: The ID of the Posix user group.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] posix_secondary_group_ids: The ID of the second user group.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] posix_secondary_group_ids: (List) The ID of the second user group.
         :param pulumi.Input[_builtins.int] posix_user_id: The Posix user ID.
         """
         if posix_group_id is not None:
@@ -77,7 +79,7 @@ class AccessPointPosixUserArgs:
     @pulumi.getter(name="posixSecondaryGroupIds")
     def posix_secondary_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        The ID of the second user group.
+        (List) The ID of the second user group.
         """
         return pulumi.get(self, "posix_secondary_group_ids")
 
@@ -167,6 +169,107 @@ class AccessPointRootPathPermissionArgs:
         pulumi.set(self, "permission", value)
 
 
+class FileSystemAutoUpgradeConfigArgsDict(TypedDict):
+    capacity_used_ratio: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable automatic capacity expansion.
+    """
+    step: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The capacity expansion step. Unit: GiB.
+    """
+    time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The duration threshold. Unit: minutes.
+
+    > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+
+    > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacity_used_ratio`, `step`, `time`) become computed and are read back from the server.
+    """
+
+@pulumi.input_type
+class FileSystemAutoUpgradeConfigArgs:
+    def __init__(__self__, *,
+                 capacity_used_ratio: pulumi.Input[Optional[_builtins.int]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 step: pulumi.Input[Optional[_builtins.int]] = None,
+                 time: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] capacity_used_ratio: The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable automatic capacity expansion.
+        :param pulumi.Input[_builtins.int] step: The capacity expansion step. Unit: GiB.
+        :param pulumi.Input[_builtins.int] time: The duration threshold. Unit: minutes.
+               
+               > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+               
+               > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacity_used_ratio`, `step`, `time`) become computed and are read back from the server.
+        """
+        if capacity_used_ratio is not None:
+            pulumi.set(__self__, "capacity_used_ratio", capacity_used_ratio)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if step is not None:
+            pulumi.set(__self__, "step", step)
+        if time is not None:
+            pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityUsedRatio")
+    def capacity_used_ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+        """
+        return pulumi.get(self, "capacity_used_ratio")
+
+    @capacity_used_ratio.setter
+    def capacity_used_ratio(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "capacity_used_ratio", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic capacity expansion.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def step(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The capacity expansion step. Unit: GiB.
+        """
+        return pulumi.get(self, "step")
+
+    @step.setter
+    def step(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "step", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The duration threshold. Unit: minutes.
+
+        > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+
+        > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacity_used_ratio`, `step`, `time`) become computed and are read back from the server.
+        """
+        return pulumi.get(self, "time")
+
+    @time.setter
+    def time(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "time", value)
+
+
 class FileSystemNfsAclArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -240,7 +343,7 @@ class FileSystemOptionsArgs:
 class FileSystemRecycleBinArgsDict(TypedDict):
     enable_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Recycle Bin open time
+    (String) Recycle Bin open time
     """
     reserved_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -248,11 +351,11 @@ class FileSystemRecycleBinArgsDict(TypedDict):
     """
     secondary_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+    (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
     """
     size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The amount of files stored in the Recycle Bin. Unit: Byte.
+    (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -268,10 +371,10 @@ class FileSystemRecycleBinArgs:
                  size: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] enable_time: Recycle Bin open time
+        :param pulumi.Input[_builtins.str] enable_time: (String) Recycle Bin open time
         :param pulumi.Input[_builtins.int] reserved_days: Retention time of files in the Recycle Bin. Unit: days.
-        :param pulumi.Input[_builtins.int] secondary_size: Amount of low-frequency data stored in the recycle bin. Unit: Byte.
-        :param pulumi.Input[_builtins.int] size: The amount of files stored in the Recycle Bin. Unit: Byte.
+        :param pulumi.Input[_builtins.int] secondary_size: (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+        :param pulumi.Input[_builtins.int] size: (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
         :param pulumi.Input[_builtins.str] status: Recycle Bin Status
         """
         if enable_time is not None:
@@ -289,7 +392,7 @@ class FileSystemRecycleBinArgs:
     @pulumi.getter(name="enableTime")
     def enable_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Recycle Bin open time
+        (String) Recycle Bin open time
         """
         return pulumi.get(self, "enable_time")
 
@@ -313,7 +416,7 @@ class FileSystemRecycleBinArgs:
     @pulumi.getter(name="secondarySize")
     def secondary_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+        (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
         """
         return pulumi.get(self, "secondary_size")
 
@@ -325,7 +428,7 @@ class FileSystemRecycleBinArgs:
     @pulumi.getter
     def size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of files stored in the Recycle Bin. Unit: Byte.
+        (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
         """
         return pulumi.get(self, "size")
 

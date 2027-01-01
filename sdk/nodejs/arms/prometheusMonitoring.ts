@@ -176,7 +176,7 @@ export class PrometheusMonitoring extends pulumi.CustomResource {
      */
     declare public readonly configYaml: pulumi.Output<string>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     declare public /*out*/ readonly monitoringName: pulumi.Output<string>;
     /**
@@ -184,7 +184,7 @@ export class PrometheusMonitoring extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -241,7 +241,7 @@ export interface PrometheusMonitoringState {
      */
     configYaml?: pulumi.Input<string | undefined>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     monitoringName?: pulumi.Input<string | undefined>;
     /**
@@ -249,7 +249,7 @@ export interface PrometheusMonitoringState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -271,7 +271,7 @@ export interface PrometheusMonitoringArgs {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      */
     type: pulumi.Input<string>;
 }

@@ -19,12 +19,12 @@ public final class GetForwardingRulesForwardingRuleRuleAction {
      */
     private List<GetForwardingRulesForwardingRuleRuleActionForwardGroupConfig> forwardGroupConfigs;
     /**
-     * @return Forwarding priority.
+     * @return (Int) Forwarding priority.
      * 
      */
     private Integer order;
     /**
-     * @return Forward action type.
+     * @return (String) Forward action type.
      * 
      */
     private String ruleActionType;
@@ -38,14 +38,14 @@ public final class GetForwardingRulesForwardingRuleRuleAction {
         return this.forwardGroupConfigs;
     }
     /**
-     * @return Forwarding priority.
+     * @return (Int) Forwarding priority.
      * 
      */
     public Integer order() {
         return this.order;
     }
     /**
-     * @return Forward action type.
+     * @return (String) Forward action type.
      * 
      */
     public String ruleActionType() {

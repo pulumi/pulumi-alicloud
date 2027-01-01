@@ -17,22 +17,22 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicy {
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     private String description;
     /**
-     * @return Indicates whether the policy is enabled.
+     * @return (Bool) Indicates whether the policy is enabled.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -47,32 +47,32 @@ public final class GetEventNotifyPoliciesPolicy {
      */
     private List<GetEventNotifyPoliciesPolicyNotifyStrategy> notifyStrategies;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+     * @return Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
      * 
      */
     private List<GetEventNotifyPoliciesPolicyResponsePlan> responsePlans;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+     * @return Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
      * 
      */
     private List<GetEventNotifyPoliciesPolicySubscription> subscriptions;
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     private String updateTime;
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     private String userId;
     /**
-     * @return The unique identifier of the notification policy, which is returned by the creation API.
+     * @return (String) The unique identifier of the notification policy, which is returned by the creation API.
      * 
      */
     private String uuid;
     /**
-     * @return Private parameter for update operation.
+     * @return (Int) Private parameter for update operation.
      * 
      */
     private Integer version;
@@ -84,28 +84,28 @@ public final class GetEventNotifyPoliciesPolicy {
 
     private GetEventNotifyPoliciesPolicy() {}
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Indicates whether the policy is enabled.
+     * @return (Bool) Indicates whether the policy is enabled.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -126,42 +126,42 @@ public final class GetEventNotifyPoliciesPolicy {
         return this.notifyStrategies;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+     * @return Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
      * 
      */
     public List<GetEventNotifyPoliciesPolicyResponsePlan> responsePlans() {
         return this.responsePlans;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+     * @return Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
      * 
      */
     public List<GetEventNotifyPoliciesPolicySubscription> subscriptions() {
         return this.subscriptions;
     }
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     public String updateTime() {
         return this.updateTime;
     }
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public String userId() {
         return this.userId;
     }
     /**
-     * @return The unique identifier of the notification policy, which is returned by the creation API.
+     * @return (String) The unique identifier of the notification policy, which is returned by the creation API.
      * 
      */
     public String uuid() {
         return this.uuid;
     }
     /**
-     * @return Private parameter for update operation.
+     * @return (Int) Private parameter for update operation.
      * 
      */
     public Integer version() {

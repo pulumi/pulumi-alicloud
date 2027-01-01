@@ -155,7 +155,7 @@ class _RegistryEnterpriseRepoState:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry Enterprise Edition instance.
         :param pulumi.Input[_builtins.str] name: The name of the image repository.
         :param pulumi.Input[_builtins.str] namespace: The name of the namespace to which the image repository belongs.
-        :param pulumi.Input[_builtins.str] repo_id: The ID of the repository.
+        :param pulumi.Input[_builtins.str] repo_id: (String) The ID of the repository.
         :param pulumi.Input[_builtins.str] repo_type: The type of the repository. Valid values:
                - `PUBLIC`: The repository is a public repository.
                - `PRIVATE`: The repository is a private repository.
@@ -231,7 +231,7 @@ class _RegistryEnterpriseRepoState:
     @pulumi.getter(name="repoId")
     def repo_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the repository.
+        (String) The ID of the repository.
         """
         return pulumi.get(self, "repo_id")
 
@@ -500,7 +500,7 @@ class RegistryEnterpriseRepo(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry Enterprise Edition instance.
         :param pulumi.Input[_builtins.str] name: The name of the image repository.
         :param pulumi.Input[_builtins.str] namespace: The name of the namespace to which the image repository belongs.
-        :param pulumi.Input[_builtins.str] repo_id: The ID of the repository.
+        :param pulumi.Input[_builtins.str] repo_id: (String) The ID of the repository.
         :param pulumi.Input[_builtins.str] repo_type: The type of the repository. Valid values:
                - `PUBLIC`: The repository is a public repository.
                - `PRIVATE`: The repository is a private repository.
@@ -579,7 +579,7 @@ class RegistryEnterpriseRepo(pulumi.CustomResource):
     @pulumi.getter(name="repoId")
     def repo_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the repository.
+        (String) The ID of the repository.
         """
         return pulumi.get(self, "repo_id")
 

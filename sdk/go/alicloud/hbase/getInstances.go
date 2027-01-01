@@ -14,7 +14,7 @@ import (
 // The `hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
 // Filters support regular expression for the instance name, ids or availability_zone.
 //
-// > **NOTE:**  Available in 1.67.0+
+// > **NOTE:** Available since v1.67.0.
 //
 // ## Example Usage
 //
@@ -71,15 +71,15 @@ type GetInstancesResult struct {
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The ids list of HBase instances
+	// (List) The ids list of HBase instances
 	Ids []string `pulumi:"ids"`
-	// A list of HBase instances. Its every element contains the following attributes:
+	// A list of HBase instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// The names list of HBase instances
+	// (List) The names list of HBase instances
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A mapping of tags to assign to the resource.
+	// (Optional, Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -130,12 +130,12 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ids list of HBase instances
+// (List) The ids list of HBase instances
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of HBase instances. Its every element contains the following attributes:
+// A list of HBase instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// The names list of HBase instances
+// (List) The names list of HBase instances
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -153,7 +153,7 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Optional, Map) A mapping of tags to assign to the resource.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

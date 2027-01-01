@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public partial class AppAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ApiId that app apply to access.
+        /// The `ApiId` that app apply to access.
         /// </summary>
         [Output("apiId")]
         public Output<string> ApiId { get; private set; } = null!;
@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Stage that the app apply to access.
+        /// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
         /// </summary>
         [Output("stageName")]
         public Output<string> StageName { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class AppAttachmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ApiId that app apply to access.
+        /// The `ApiId` that app apply to access.
         /// </summary>
         [Input("apiId", required: true)]
         public Input<string> ApiId { get; set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string> GroupId { get; set; } = null!;
 
         /// <summary>
-        /// Stage that the app apply to access.
+        /// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
         /// </summary>
         [Input("stageName", required: true)]
         public Input<string> StageName { get; set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class AppAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ApiId that app apply to access.
+        /// The `ApiId` that app apply to access.
         /// </summary>
         [Input("apiId")]
         public Input<string>? ApiId { get; set; }
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// Stage that the app apply to access.
+        /// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
         /// </summary>
         [Input("stageName")]
         public Input<string>? StageName { get; set; }

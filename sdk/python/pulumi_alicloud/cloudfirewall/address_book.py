@@ -37,7 +37,8 @@ class AddressBookArgs:
         :param pulumi.Input[_builtins.str] description: The description of the Address Book.
         :param pulumi.Input[_builtins.str] group_name: The name of the Address Book.
         :param pulumi.Input[_builtins.str] group_type: The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-               **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+               
+               > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] address_lists: The list of addresses.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] asset_member_uids: The list of member account UIDs of the asset Address Book.
         :param pulumi.Input[Sequence[pulumi.Input['AddressBookAssetRegionResourceTypeArgs']]] asset_region_resource_types: The list of regions and asset types of the asset Address Book. See `asset_region_resource_types` below.
@@ -93,7 +94,8 @@ class AddressBookArgs:
     def group_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-        **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+
+        > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         """
         return pulumi.get(self, "group_type")
 
@@ -204,7 +206,7 @@ class _AddressBookState:
         """
         Input properties used for looking up and filtering AddressBook resources.
 
-        :param pulumi.Input[_builtins.int] address_list_count: (Available since v1.286.0) The number of addresses in the Address Book.
+        :param pulumi.Input[_builtins.int] address_list_count: (Int, Available since v1.286.0) The number of addresses in the Address Book.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] address_lists: The list of addresses.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] asset_member_uids: The list of member account UIDs of the asset Address Book.
         :param pulumi.Input[Sequence[pulumi.Input['AddressBookAssetRegionResourceTypeArgs']]] asset_region_resource_types: The list of regions and asset types of the asset Address Book. See `asset_region_resource_types` below.
@@ -213,9 +215,10 @@ class _AddressBookState:
         :param pulumi.Input[Sequence[pulumi.Input['AddressBookEcsTagArgs']]] ecs_tags: A list of ECS tags. See `ecs_tags` below.
         :param pulumi.Input[_builtins.str] group_name: The name of the Address Book.
         :param pulumi.Input[_builtins.str] group_type: The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-               **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+               
+               > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
-        :param pulumi.Input[_builtins.int] reference_count: (Available since v1.286.0) The number of times that the Address Book is referenced.
+        :param pulumi.Input[_builtins.int] reference_count: (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         :param pulumi.Input[_builtins.str] tag_relation: The logical relation among the ECS tags that to be matched. Default value: `and`. Valid values:
         """
         if address_list_count is not None:
@@ -247,7 +250,7 @@ class _AddressBookState:
     @pulumi.getter(name="addressListCount")
     def address_list_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.286.0) The number of addresses in the Address Book.
+        (Int, Available since v1.286.0) The number of addresses in the Address Book.
         """
         return pulumi.get(self, "address_list_count")
 
@@ -344,7 +347,8 @@ class _AddressBookState:
     def group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-        **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+
+        > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         """
         return pulumi.get(self, "group_type")
 
@@ -368,7 +372,7 @@ class _AddressBookState:
     @pulumi.getter(name="referenceCount")
     def reference_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.286.0) The number of times that the Address Book is referenced.
+        (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         """
         return pulumi.get(self, "reference_count")
 
@@ -454,7 +458,8 @@ class AddressBook(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AddressBookEcsTagArgs', 'AddressBookEcsTagArgsDict', 'outputs.AddressBookEcsTag']]]] ecs_tags: A list of ECS tags. See `ecs_tags` below.
         :param pulumi.Input[_builtins.str] group_name: The name of the Address Book.
         :param pulumi.Input[_builtins.str] group_type: The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-               **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+               
+               > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] tag_relation: The logical relation among the ECS tags that to be matched. Default value: `and`. Valid values:
         """
@@ -583,7 +588,7 @@ class AddressBook(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] address_list_count: (Available since v1.286.0) The number of addresses in the Address Book.
+        :param pulumi.Input[_builtins.int] address_list_count: (Int, Available since v1.286.0) The number of addresses in the Address Book.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] address_lists: The list of addresses.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] asset_member_uids: The list of member account UIDs of the asset Address Book.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AddressBookAssetRegionResourceTypeArgs', 'AddressBookAssetRegionResourceTypeArgsDict', 'outputs.AddressBookAssetRegionResourceType']]]] asset_region_resource_types: The list of regions and asset types of the asset Address Book. See `asset_region_resource_types` below.
@@ -592,9 +597,10 @@ class AddressBook(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AddressBookEcsTagArgs', 'AddressBookEcsTagArgsDict', 'outputs.AddressBookEcsTag']]]] ecs_tags: A list of ECS tags. See `ecs_tags` below.
         :param pulumi.Input[_builtins.str] group_name: The name of the Address Book.
         :param pulumi.Input[_builtins.str] group_type: The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-               **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+               
+               > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
-        :param pulumi.Input[_builtins.int] reference_count: (Available since v1.286.0) The number of times that the Address Book is referenced.
+        :param pulumi.Input[_builtins.int] reference_count: (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         :param pulumi.Input[_builtins.str] tag_relation: The logical relation among the ECS tags that to be matched. Default value: `and`. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -649,7 +655,7 @@ class AddressBook(pulumi.CustomResource):
     @pulumi.getter(name="addressListCount")
     def address_list_count(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.286.0) The number of addresses in the Address Book.
+        (Int, Available since v1.286.0) The number of addresses in the Address Book.
         """
         return pulumi.get(self, "address_list_count")
 
@@ -714,7 +720,8 @@ class AddressBook(pulumi.CustomResource):
     def group_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-        **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
+
+        > **NOTE:** From version 1.213.1, `group_type` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `group_type` can be set to `asset`, `assetIpv6`.
         """
         return pulumi.get(self, "group_type")
 
@@ -730,7 +737,7 @@ class AddressBook(pulumi.CustomResource):
     @pulumi.getter(name="referenceCount")
     def reference_count(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.286.0) The number of times that the Address Book is referenced.
+        (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         """
         return pulumi.get(self, "reference_count")
 

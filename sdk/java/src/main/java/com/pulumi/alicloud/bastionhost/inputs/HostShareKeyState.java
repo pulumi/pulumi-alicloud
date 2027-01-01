@@ -16,14 +16,14 @@ public final class HostShareKeyState extends com.pulumi.resources.ResourceArgs {
     public static final HostShareKeyState Empty = new HostShareKeyState();
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="hostShareKeyId")
     private @Nullable Output<String> hostShareKeyId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> hostShareKeyId() {
@@ -91,14 +91,14 @@ public final class HostShareKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The fingerprint of the private key.
+     * (String) The fingerprint of the private key.
      * 
      */
     @Import(name="privateKeyFingerPrint")
     private @Nullable Output<String> privateKeyFingerPrint;
 
     /**
-     * @return The fingerprint of the private key.
+     * @return (String) The fingerprint of the private key.
      * 
      */
     public Optional<Output<String>> privateKeyFingerPrint() {
@@ -135,7 +135,7 @@ public final class HostShareKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostShareKeyId The first ID of the resource.
+         * @param hostShareKeyId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class HostShareKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostShareKeyId The first ID of the resource.
+         * @param hostShareKeyId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class HostShareKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateKeyFingerPrint The fingerprint of the private key.
+         * @param privateKeyFingerPrint (String) The fingerprint of the private key.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class HostShareKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateKeyFingerPrint The fingerprint of the private key.
+         * @param privateKeyFingerPrint (String) The fingerprint of the private key.
          * 
          * @return builder
          * 

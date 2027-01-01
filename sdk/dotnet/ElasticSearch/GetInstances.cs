@@ -11,12 +11,87 @@ namespace Pulumi.AliCloud.ElasticSearch
 {
     public static class GetInstances
     {
+        /// <summary>
+        /// The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+        /// Filters support description regex, searches by tags, and other filters which are listed below.
+        /// 
+        /// &gt; **NOTE:** Available since v1.30.0.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instances = AliCloud.ElasticSearch.GetInstances.Invoke(new()
+        ///     {
+        ///         DescriptionRegex = "myes",
+        ///         Version = "5.5.3_with_X-Pack",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetInstancesResult> InvokeAsync(GetInstancesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInstancesResult>("alicloud:elasticsearch/getInstances:getInstances", args ?? new GetInstancesArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+        /// Filters support description regex, searches by tags, and other filters which are listed below.
+        /// 
+        /// &gt; **NOTE:** Available since v1.30.0.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instances = AliCloud.ElasticSearch.GetInstances.Invoke(new()
+        ///     {
+        ///         DescriptionRegex = "myes",
+        ///         Version = "5.5.3_with_X-Pack",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetInstancesResult> Invoke(GetInstancesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("alicloud:elasticsearch/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+        /// Filters support description regex, searches by tags, and other filters which are listed below.
+        /// 
+        /// &gt; **NOTE:** Available since v1.30.0.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instances = AliCloud.ElasticSearch.GetInstances.Invoke(new()
+        ///     {
+        ///         DescriptionRegex = "myes",
+        ///         Version = "5.5.3_with_X-Pack",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetInstancesResult> Invoke(GetInstancesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("alicloud:elasticsearch/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());
     }
@@ -24,28 +99,45 @@ namespace Pulumi.AliCloud.ElasticSearch
 
     public sealed class GetInstancesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// A regex string to apply to the instance description.
+        /// </summary>
         [Input("descriptionRegex")]
         public string? DescriptionRegex { get; set; }
 
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of Elasticsearch instance IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
             set => _ids = value;
         }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
         [Input("tags")]
         private Dictionary<string, string>? _tags;
+
+        /// <summary>
+        /// A map of tags assigned to instances.
+        /// </summary>
         public Dictionary<string, string> Tags
         {
             get => _tags ?? (_tags = new Dictionary<string, string>());
             set => _tags = value;
         }
 
+        /// <summary>
+        /// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+        /// </summary>
         [Input("version")]
         public string? Version { get; set; }
 
@@ -57,28 +149,45 @@ namespace Pulumi.AliCloud.ElasticSearch
 
     public sealed class GetInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// A regex string to apply to the instance description.
+        /// </summary>
         [Input("descriptionRegex")]
         public Input<string>? DescriptionRegex { get; set; }
 
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of Elasticsearch instance IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
             set => _ids = value;
         }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
+
+        /// <summary>
+        /// A map of tags assigned to instances.
+        /// </summary>
         public InputMap<string> Tags
         {
             get => _tags ?? (_tags = new InputMap<string>());
             set => _tags = value;
         }
 
+        /// <summary>
+        /// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+        /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
 
@@ -93,15 +202,30 @@ namespace Pulumi.AliCloud.ElasticSearch
     public sealed class GetInstancesResult
     {
         public readonly string? DescriptionRegex;
+        /// <summary>
+        /// (List) A list of Elasticsearch instance descriptions.
+        /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of Elasticsearch instance IDs.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of Elasticsearch instances.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (Map) A map of tags assigned to the instance.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
+        /// </summary>
         public readonly string? Version;
 
         [OutputConstructor]

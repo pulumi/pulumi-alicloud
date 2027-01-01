@@ -16,14 +16,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     public static final HandshakeAcceptanceState Empty = new HandshakeAcceptanceState();
 
     /**
-     * The time when the invitation was created. The time is displayed in UTC.
+     * (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the invitation was created. The time is displayed in UTC.
+     * @return (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The time when the invitation expires. The time is displayed in UTC.
+     * (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<String> expireTime;
 
     /**
-     * @return The time when the invitation expires. The time is displayed in UTC.
+     * @return (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> expireTime() {
@@ -61,14 +61,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The real-name verification information of the invited account.
+     * (String) The real-name verification information of the invited account.
      * 
      */
     @Import(name="invitedAccountRealName")
     private @Nullable Output<String> invitedAccountRealName;
 
     /**
-     * @return The real-name verification information of the invited account.
+     * @return (String) The real-name verification information of the invited account.
      * 
      */
     public Optional<Output<String>> invitedAccountRealName() {
@@ -76,14 +76,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the management account of the resource directory.
+     * (String) The ID of the management account of the resource directory.
      * 
      */
     @Import(name="masterAccountId")
     private @Nullable Output<String> masterAccountId;
 
     /**
-     * @return The ID of the management account of the resource directory.
+     * @return (String) The ID of the management account of the resource directory.
      * 
      */
     public Optional<Output<String>> masterAccountId() {
@@ -91,14 +91,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The name of the management account of the resource directory.
+     * (String) The name of the management account of the resource directory.
      * 
      */
     @Import(name="masterAccountName")
     private @Nullable Output<String> masterAccountName;
 
     /**
-     * @return The name of the management account of the resource directory.
+     * @return (String) The name of the management account of the resource directory.
      * 
      */
     public Optional<Output<String>> masterAccountName() {
@@ -106,14 +106,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The real-name verification information of the management account.
+     * (String) The real-name verification information of the management account.
      * 
      */
     @Import(name="masterAccountRealName")
     private @Nullable Output<String> masterAccountRealName;
 
     /**
-     * @return The real-name verification information of the management account.
+     * @return (String) The real-name verification information of the management account.
      * 
      */
     public Optional<Output<String>> masterAccountRealName() {
@@ -121,14 +121,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The time when the invitation was modified. The time is displayed in UTC.
+     * (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<String> modifyTime;
 
     /**
-     * @return The time when the invitation was modified. The time is displayed in UTC.
+     * @return (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> modifyTime() {
@@ -136,14 +136,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The note of the invitation.
+     * (String) The note of the invitation.
      * 
      */
     @Import(name="note")
     private @Nullable Output<String> note;
 
     /**
-     * @return The note of the invitation.
+     * @return (String) The note of the invitation.
      * 
      */
     public Optional<Output<String>> note() {
@@ -151,14 +151,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the resource directory.
+     * (String) The ID of the resource directory.
      * 
      */
     @Import(name="resourceDirectoryId")
     private @Nullable Output<String> resourceDirectoryId;
 
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public Optional<Output<String>> resourceDirectoryId() {
@@ -166,14 +166,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+     * (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+     * @return (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -181,14 +181,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+     * (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
      * 
      */
     @Import(name="targetEntity")
     private @Nullable Output<String> targetEntity;
 
     /**
-     * @return The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+     * @return (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
      * 
      */
     public Optional<Output<String>> targetEntity() {
@@ -196,14 +196,14 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The type of the invited account. Valid values: `Account` and `Email`.
+     * (String) The type of the invited account. Valid values: `Account` and `Email`.
      * 
      */
     @Import(name="targetType")
     private @Nullable Output<String> targetType;
 
     /**
-     * @return The type of the invited account. Valid values: `Account` and `Email`.
+     * @return (String) The type of the invited account. Valid values: `Account` and `Email`.
      * 
      */
     public Optional<Output<String>> targetType() {
@@ -247,7 +247,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The time when the invitation was created. The time is displayed in UTC.
+         * @param createTime (String) The time when the invitation was created. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The time when the invitation was created. The time is displayed in UTC.
+         * @param createTime (String) The time when the invitation was created. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param expireTime The time when the invitation expires. The time is displayed in UTC.
+         * @param expireTime (String) The time when the invitation expires. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param expireTime The time when the invitation expires. The time is displayed in UTC.
+         * @param expireTime (String) The time when the invitation expires. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param invitedAccountRealName The real-name verification information of the invited account.
+         * @param invitedAccountRealName (String) The real-name verification information of the invited account.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param invitedAccountRealName The real-name verification information of the invited account.
+         * @param invitedAccountRealName (String) The real-name verification information of the invited account.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param masterAccountId The ID of the management account of the resource directory.
+         * @param masterAccountId (String) The ID of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param masterAccountId The ID of the management account of the resource directory.
+         * @param masterAccountId (String) The ID of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param masterAccountName The name of the management account of the resource directory.
+         * @param masterAccountName (String) The name of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param masterAccountName The name of the management account of the resource directory.
+         * @param masterAccountName (String) The name of the management account of the resource directory.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param masterAccountRealName The real-name verification information of the management account.
+         * @param masterAccountRealName (String) The real-name verification information of the management account.
          * 
          * @return builder
          * 
@@ -384,7 +384,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param masterAccountRealName The real-name verification information of the management account.
+         * @param masterAccountRealName (String) The real-name verification information of the management account.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param modifyTime The time when the invitation was modified. The time is displayed in UTC.
+         * @param modifyTime (String) The time when the invitation was modified. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param modifyTime The time when the invitation was modified. The time is displayed in UTC.
+         * @param modifyTime (String) The time when the invitation was modified. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -415,7 +415,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param note The note of the invitation.
+         * @param note (String) The note of the invitation.
          * 
          * @return builder
          * 
@@ -426,7 +426,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param note The note of the invitation.
+         * @param note (String) The note of the invitation.
          * 
          * @return builder
          * 
@@ -436,7 +436,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param resourceDirectoryId The ID of the resource directory.
+         * @param resourceDirectoryId (String) The ID of the resource directory.
          * 
          * @return builder
          * 
@@ -447,7 +447,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param resourceDirectoryId The ID of the resource directory.
+         * @param resourceDirectoryId (String) The ID of the resource directory.
          * 
          * @return builder
          * 
@@ -457,7 +457,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+         * @param status (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+         * @param status (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
          * 
          * @return builder
          * 
@@ -478,7 +478,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetEntity The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+         * @param targetEntity (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
          * 
          * @return builder
          * 
@@ -489,7 +489,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetEntity The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+         * @param targetEntity (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetType The type of the invited account. Valid values: `Account` and `Email`.
+         * @param targetType (String) The type of the invited account. Valid values: `Account` and `Email`.
          * 
          * @return builder
          * 
@@ -510,7 +510,7 @@ public final class HandshakeAcceptanceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetType The type of the invited account. Valid values: `Account` and `Email`.
+         * @param targetType (String) The type of the invited account. Valid values: `Account` and `Email`.
          * 
          * @return builder
          * 

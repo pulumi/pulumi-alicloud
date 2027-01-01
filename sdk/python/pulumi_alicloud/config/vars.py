@@ -40,12 +40,12 @@ class _ExportableConfig(types.ModuleType):
         return __config__.get('accountType')
 
     @_builtins.property
-    def assume_role(self) -> Optional[str]:
-        return __config__.get('assumeRole')
-
-    @_builtins.property
     def assume_role_with_oidc(self) -> Optional[str]:
         return __config__.get('assumeRoleWithOidc')
+
+    @_builtins.property
+    def assume_roles(self) -> Optional[str]:
+        return __config__.get('assumeRoles')
 
     @_builtins.property
     def client_connect_timeout(self) -> Optional[int]:

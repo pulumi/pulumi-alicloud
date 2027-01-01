@@ -48,7 +48,7 @@ class GetRolePolicyAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetRolePolicyAttachmentsAttachmentResult']:
         """
-        A list of Role Policy Attachment Entries. Each element contains the following attributes:
+        A list of Role Policy Attachment Entries.
         """
         return pulumi.get(self, "attachments")
 
@@ -64,7 +64,7 @@ class GetRolePolicyAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Role Policy Attachment IDs.
+        (List) A list of Role Policy Attachment IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -114,21 +114,21 @@ def get_role_policy_attachments(ids: Optional[Sequence[_builtins.str]] = None,
         name = "terraform-example"
     role = alicloud.ram.Role("role",
         name="roleName",
-        document=\"\"\"    {
-          \\"Statement\\": [
-            {
-              \\"Action\\": \\"sts:AssumeRole\\",
-              \\"Effect\\": \\"Allow\\",
-              \\"Principal\\": {
-                \\"Service\\": [
-                  \\"apigateway.aliyuncs.com\\", 
-                  \\"ecs.aliyuncs.com\\"
-                ]
-              }
-            }
-          ],
-          \\"Version\\": \\"1\\"
+        document=\"\"\"{
+      \\"Statement\\": [
+        {
+          \\"Action\\": \\"sts:AssumeRole\\",
+          \\"Effect\\": \\"Allow\\",
+          \\"Principal\\": {
+            \\"Service\\": [
+              \\"apigateway.aliyuncs.com\\",
+              \\"ecs.aliyuncs.com\\"
+            ]
+          }
         }
+      ],
+      \\"Version\\": \\"1\\"
+    }
     \"\"\",
         description="this is a role test.")
     default_integer = random.Integer("default",
@@ -136,22 +136,22 @@ def get_role_policy_attachments(ids: Optional[Sequence[_builtins.str]] = None,
         max=99999)
     policy = alicloud.ram.Policy("policy",
         policy_name=f"tf-example-{default_integer['result']}",
-        policy_document=\"\"\"  {
-        \\"Statement\\": [
-          {
-            \\"Action\\": [
-              \\"oss:ListObjects\\",
-              \\"oss:GetObject\\"
-            ],
-            \\"Effect\\": \\"Allow\\",
-            \\"Resource\\": [
-              \\"acs:oss:*:*:mybucket\\",
-              \\"acs:oss:*:*:mybucket/*\\"
-            ]
-          }
-        ],
-          \\"Version\\": \\"1\\"
-      }
+        policy_document=\"\"\"{
+      \\"Statement\\": [
+        {
+          \\"Action\\": [
+            \\"oss:ListObjects\\",
+            \\"oss:GetObject\\"
+          ],
+          \\"Effect\\": \\"Allow\\",
+          \\"Resource\\": [
+            \\"acs:oss:*:*:mybucket\\",
+            \\"acs:oss:*:*:mybucket/*\\"
+          ]
+        }
+      ],
+        \\"Version\\": \\"1\\"
+    }
     \"\"\",
         description="this is a policy test")
     default_role_policy_attachment = alicloud.ram.RolePolicyAttachment("default",
@@ -203,21 +203,21 @@ def get_role_policy_attachments_output(ids: pulumi.Input[Optional[Sequence[pulum
         name = "terraform-example"
     role = alicloud.ram.Role("role",
         name="roleName",
-        document=\"\"\"    {
-          \\"Statement\\": [
-            {
-              \\"Action\\": \\"sts:AssumeRole\\",
-              \\"Effect\\": \\"Allow\\",
-              \\"Principal\\": {
-                \\"Service\\": [
-                  \\"apigateway.aliyuncs.com\\", 
-                  \\"ecs.aliyuncs.com\\"
-                ]
-              }
-            }
-          ],
-          \\"Version\\": \\"1\\"
+        document=\"\"\"{
+      \\"Statement\\": [
+        {
+          \\"Action\\": \\"sts:AssumeRole\\",
+          \\"Effect\\": \\"Allow\\",
+          \\"Principal\\": {
+            \\"Service\\": [
+              \\"apigateway.aliyuncs.com\\",
+              \\"ecs.aliyuncs.com\\"
+            ]
+          }
         }
+      ],
+      \\"Version\\": \\"1\\"
+    }
     \"\"\",
         description="this is a role test.")
     default_integer = random.Integer("default",
@@ -225,22 +225,22 @@ def get_role_policy_attachments_output(ids: pulumi.Input[Optional[Sequence[pulum
         max=99999)
     policy = alicloud.ram.Policy("policy",
         policy_name=f"tf-example-{default_integer['result']}",
-        policy_document=\"\"\"  {
-        \\"Statement\\": [
-          {
-            \\"Action\\": [
-              \\"oss:ListObjects\\",
-              \\"oss:GetObject\\"
-            ],
-            \\"Effect\\": \\"Allow\\",
-            \\"Resource\\": [
-              \\"acs:oss:*:*:mybucket\\",
-              \\"acs:oss:*:*:mybucket/*\\"
-            ]
-          }
-        ],
-          \\"Version\\": \\"1\\"
-      }
+        policy_document=\"\"\"{
+      \\"Statement\\": [
+        {
+          \\"Action\\": [
+            \\"oss:ListObjects\\",
+            \\"oss:GetObject\\"
+          ],
+          \\"Effect\\": \\"Allow\\",
+          \\"Resource\\": [
+            \\"acs:oss:*:*:mybucket\\",
+            \\"acs:oss:*:*:mybucket/*\\"
+          ]
+        }
+      ],
+        \\"Version\\": \\"1\\"
+    }
     \"\"\",
         description="this is a policy test")
     default_role_policy_attachment = alicloud.ram.RolePolicyAttachment("default",

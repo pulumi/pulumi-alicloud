@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+        /// (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
         /// </summary>
         public readonly string HttpInternalEndpoint;
         /// <summary>
-        /// The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+        /// (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
         /// </summary>
         public readonly string HttpInternetEndpoint;
         /// <summary>
-        /// The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+        /// (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
         /// </summary>
         public readonly string HttpInternetSecureEndpoint;
         /// <summary>
-        /// ID of the instance.
+        /// (String) ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+        /// (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
         /// </summary>
         public readonly bool IndependentNaming;
         /// <summary>
-        /// ID of the instance.
+        /// (String) ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Name of the instance.
+        /// (String) Name of the instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        /// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
         /// </summary>
         public readonly int InstanceStatus;
         /// <summary>
-        /// The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        /// (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
         /// </summary>
         public readonly int InstanceType;
         /// <summary>
-        /// The automatic release time of an Enterprise Platinum Edition instance.
+        /// (String) The automatic release time of an Enterprise Platinum Edition instance.
         /// </summary>
         public readonly string ReleaseTime;
         /// <summary>
-        /// This attribute is a concise description of instance.
+        /// (String) This attribute is a concise description of instance.
         /// </summary>
         public readonly string Remark;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+        /// (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
         /// </summary>
         public readonly string TcpEndpoint;
 

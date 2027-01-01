@@ -104,12 +104,12 @@ class _ExperimentPlanTemplateState:
         """
         Input properties used for looking up and filtering ExperimentPlanTemplate resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] privacy_level: Used to indicate the privacy level of the content or information. It can have the following optional parameters:
                - private: Indicates that the content is private and restricted to specific users or permission groups. Private content is usually not publicly displayed, and only authorized users can view or edit it.
                - public: Indicates that the content is public and can be accessed by anyone. Public content is usually viewable by all users and is suitable for sharing information or resources
         :param pulumi.Input[_builtins.str] template_description: Describe the purpose of this template.
-        :param pulumi.Input[_builtins.str] template_id: The ID of the template.
+        :param pulumi.Input[_builtins.str] template_id: (String) The ID of the template.
         :param pulumi.Input[_builtins.str] template_name: Help users identify and select specific templates.
         :param pulumi.Input[Sequence[pulumi.Input['ExperimentPlanTemplateTemplatePipelineArgs']]] template_pipelines: Representative Template Pipeline. See `template_pipeline` below.
         """
@@ -130,7 +130,7 @@ class _ExperimentPlanTemplateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -168,7 +168,7 @@ class _ExperimentPlanTemplateState:
     @pulumi.getter(name="templateId")
     def template_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the template.
+        (String) The ID of the template.
         """
         return pulumi.get(self, "template_id")
 
@@ -396,12 +396,12 @@ class ExperimentPlanTemplate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] privacy_level: Used to indicate the privacy level of the content or information. It can have the following optional parameters:
                - private: Indicates that the content is private and restricted to specific users or permission groups. Private content is usually not publicly displayed, and only authorized users can view or edit it.
                - public: Indicates that the content is public and can be accessed by anyone. Public content is usually viewable by all users and is suitable for sharing information or resources
         :param pulumi.Input[_builtins.str] template_description: Describe the purpose of this template.
-        :param pulumi.Input[_builtins.str] template_id: The ID of the template.
+        :param pulumi.Input[_builtins.str] template_id: (String) The ID of the template.
         :param pulumi.Input[_builtins.str] template_name: Help users identify and select specific templates.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ExperimentPlanTemplateTemplatePipelineArgs', 'ExperimentPlanTemplateTemplatePipelineArgsDict', 'outputs.ExperimentPlanTemplateTemplatePipeline']]]] template_pipelines: Representative Template Pipeline. See `template_pipeline` below.
         """
@@ -439,7 +439,7 @@ class ExperimentPlanTemplate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -465,7 +465,7 @@ class ExperimentPlanTemplate(pulumi.CustomResource):
     @pulumi.getter(name="templateId")
     def template_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the template.
+        (String) The ID of the template.
         """
         return pulumi.get(self, "template_id")
 

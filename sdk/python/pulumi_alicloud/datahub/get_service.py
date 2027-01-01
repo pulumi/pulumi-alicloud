@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -75,9 +75,9 @@ def get_service(enable: Optional[_builtins.str] = None,
     """
     Using this data source can open DataHub service automatically. If the service has been opened, it will return opened.
 
-    For information about DataHub and how to use it, see [What is DataHub](https://help.aliyun.com/product/53345.html).
+    For information about DataHub and how to use it, see [What is DataHub](https://www.alibabacloud.com/help/product/53345.html).
 
-    > **NOTE:** Available in v1.111.0+
+    > **NOTE:** Available since v1.111.0.
 
     > **NOTE:** The DataHub service is not support in the international site.
 
@@ -109,9 +109,9 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Using this data source can open DataHub service automatically. If the service has been opened, it will return opened.
 
-    For information about DataHub and how to use it, see [What is DataHub](https://help.aliyun.com/product/53345.html).
+    For information about DataHub and how to use it, see [What is DataHub](https://www.alibabacloud.com/help/product/53345.html).
 
-    > **NOTE:** Available in v1.111.0+
+    > **NOTE:** Available since v1.111.0.
 
     > **NOTE:** The DataHub service is not support in the international site.
 

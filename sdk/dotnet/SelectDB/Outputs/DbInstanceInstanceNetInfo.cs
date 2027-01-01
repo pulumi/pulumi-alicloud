@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
     public sealed class DbInstanceInstanceNetInfo
     {
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The connection string of the instance.
         /// </summary>
         public readonly string? ConnectionString;
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         public readonly string? DbIp;
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The network type of the instance.
         /// </summary>
         public readonly string? NetType;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.DbInstanceInstanceNetInfoPortList> PortLists;
         /// <summary>
-        /// The VPC ID.
+        /// (String) The VPC ID.
         /// </summary>
         public readonly string? VpcInstanceId;
         /// <summary>

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudAuth
         /// <summary>
         /// This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.137.0+.
+        /// &gt; **NOTE:** Available since v1.137.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.CloudAuth
         /// <summary>
         /// This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.137.0+.
+        /// &gt; **NOTE:** Available since v1.137.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.CloudAuth
         /// <summary>
         /// This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.137.0+.
+        /// &gt; **NOTE:** Available since v1.137.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.CloudAuth
         }
 
         /// <summary>
-        /// A regex string to filter results by biz_name.
+        /// A regex string to filter results by `BizName`.
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.CloudAuth
         }
 
         /// <summary>
-        /// A regex string to filter results by biz_name.
+        /// A regex string to filter results by `BizName`.
         /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
@@ -207,6 +207,9 @@ namespace Pulumi.AliCloud.CloudAuth
     [OutputType]
     public sealed class GetFaceConfigsResult
     {
+        /// <summary>
+        /// A list of Cloudauth Face Configs.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFaceConfigsConfigResult> Configs;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -214,6 +217,9 @@ namespace Pulumi.AliCloud.CloudAuth
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Face Config names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
 

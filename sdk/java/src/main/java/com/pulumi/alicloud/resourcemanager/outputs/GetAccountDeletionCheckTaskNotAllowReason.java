@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountDeletionCheckTaskNotAllowReason {
     /**
-     * @return The ID of the check item.
+     * @return (String) The ID of the check item.
      * 
      */
     private String checkId;
     /**
-     * @return The name of the cloud service to which the check item belongs.
+     * @return (String) The name of the cloud service to which the check item belongs.
      * 
      */
     private String checkName;
     /**
-     * @return The description of the check item.
+     * @return (String) The description of the check item.
      * 
      */
     private String description;
 
     private GetAccountDeletionCheckTaskNotAllowReason() {}
     /**
-     * @return The ID of the check item.
+     * @return (String) The ID of the check item.
      * 
      */
     public String checkId() {
         return this.checkId;
     }
     /**
-     * @return The name of the cloud service to which the check item belongs.
+     * @return (String) The name of the cloud service to which the check item belongs.
      * 
      */
     public String checkName() {
         return this.checkName;
     }
     /**
-     * @return The description of the check item.
+     * @return (String) The description of the check item.
      * 
      */
     public String description() {

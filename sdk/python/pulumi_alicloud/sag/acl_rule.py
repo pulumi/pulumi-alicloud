@@ -33,13 +33,13 @@ class AclRuleArgs:
         The set of arguments for constructing a AclRule resource.
 
         :param pulumi.Input[_builtins.str] acl_id: The ID of the ACL.
-        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: 80/80.
-        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: in|out.
+        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: `80/80`.
+        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: `in` or `out`
         :param pulumi.Input[_builtins.str] ip_protocol: The protocol used by the ACL rule. The value is not case sensitive.
-        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: accept|drop.
-        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: 80/80.
+        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: `accept` or `drop`
+        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: `80/80`.
         :param pulumi.Input[_builtins.str] description: The description of the ACL rule. It must be 1 to 512 characters in length.
         :param pulumi.Input[_builtins.int] priority: The priority of the ACL rule. Value range: 1 to 100.
         """
@@ -72,7 +72,7 @@ class AclRuleArgs:
     @pulumi.getter(name="destCidr")
     def dest_cidr(self) -> pulumi.Input[_builtins.str]:
         """
-        The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+        The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
         """
         return pulumi.get(self, "dest_cidr")
 
@@ -84,7 +84,7 @@ class AclRuleArgs:
     @pulumi.getter(name="destPortRange")
     def dest_port_range(self) -> pulumi.Input[_builtins.str]:
         """
-        The range of the destination port. Valid value: 80/80.
+        The range of the destination port. Valid value: `80/80`.
         """
         return pulumi.get(self, "dest_port_range")
 
@@ -96,7 +96,7 @@ class AclRuleArgs:
     @pulumi.getter
     def direction(self) -> pulumi.Input[_builtins.str]:
         """
-        The direction of the ACL rule. Valid values: in|out.
+        The direction of the ACL rule. Valid values: `in` or `out`
         """
         return pulumi.get(self, "direction")
 
@@ -120,7 +120,7 @@ class AclRuleArgs:
     @pulumi.getter
     def policy(self) -> pulumi.Input[_builtins.str]:
         """
-        The policy used by the ACL rule. Valid values: accept|drop.
+        The policy used by the ACL rule. Valid values: `accept` or `drop`
         """
         return pulumi.get(self, "policy")
 
@@ -132,7 +132,7 @@ class AclRuleArgs:
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Input[_builtins.str]:
         """
-        The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+        The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -144,7 +144,7 @@ class AclRuleArgs:
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Input[_builtins.str]:
         """
-        The range of the source port. Valid value: 80/80.
+        The range of the source port. Valid value: `80/80`.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -195,14 +195,14 @@ class _AclRuleState:
 
         :param pulumi.Input[_builtins.str] acl_id: The ID of the ACL.
         :param pulumi.Input[_builtins.str] description: The description of the ACL rule. It must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: 80/80.
-        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: in|out.
+        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: `80/80`.
+        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: `in` or `out`
         :param pulumi.Input[_builtins.str] ip_protocol: The protocol used by the ACL rule. The value is not case sensitive.
-        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: accept|drop.
+        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: `accept` or `drop`
         :param pulumi.Input[_builtins.int] priority: The priority of the ACL rule. Value range: 1 to 100.
-        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: 80/80.
+        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: `80/80`.
         """
         if acl_id is not None:
             pulumi.set(__self__, "acl_id", acl_id)
@@ -253,7 +253,7 @@ class _AclRuleState:
     @pulumi.getter(name="destCidr")
     def dest_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+        The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
         """
         return pulumi.get(self, "dest_cidr")
 
@@ -265,7 +265,7 @@ class _AclRuleState:
     @pulumi.getter(name="destPortRange")
     def dest_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The range of the destination port. Valid value: 80/80.
+        The range of the destination port. Valid value: `80/80`.
         """
         return pulumi.get(self, "dest_port_range")
 
@@ -277,7 +277,7 @@ class _AclRuleState:
     @pulumi.getter
     def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The direction of the ACL rule. Valid values: in|out.
+        The direction of the ACL rule. Valid values: `in` or `out`
         """
         return pulumi.get(self, "direction")
 
@@ -301,7 +301,7 @@ class _AclRuleState:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy used by the ACL rule. Valid values: accept|drop.
+        The policy used by the ACL rule. Valid values: `accept` or `drop`
         """
         return pulumi.get(self, "policy")
 
@@ -325,7 +325,7 @@ class _AclRuleState:
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+        The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -337,7 +337,7 @@ class _AclRuleState:
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The range of the source port. Valid value: 80/80.
+        The range of the source port. Valid value: `80/80`.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -413,14 +413,14 @@ class AclRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_id: The ID of the ACL.
         :param pulumi.Input[_builtins.str] description: The description of the ACL rule. It must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: 80/80.
-        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: in|out.
+        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: `80/80`.
+        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: `in` or `out`
         :param pulumi.Input[_builtins.str] ip_protocol: The protocol used by the ACL rule. The value is not case sensitive.
-        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: accept|drop.
+        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: `accept` or `drop`
         :param pulumi.Input[_builtins.int] priority: The priority of the ACL rule. Value range: 1 to 100.
-        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: 80/80.
+        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: `80/80`.
         """
         ...
     @overload
@@ -563,14 +563,14 @@ class AclRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_id: The ID of the ACL.
         :param pulumi.Input[_builtins.str] description: The description of the ACL rule. It must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: 80/80.
-        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: in|out.
+        :param pulumi.Input[_builtins.str] dest_cidr: The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] dest_port_range: The range of the destination port. Valid value: `80/80`.
+        :param pulumi.Input[_builtins.str] direction: The direction of the ACL rule. Valid values: `in` or `out`
         :param pulumi.Input[_builtins.str] ip_protocol: The protocol used by the ACL rule. The value is not case sensitive.
-        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: accept|drop.
+        :param pulumi.Input[_builtins.str] policy: The policy used by the ACL rule. Valid values: `accept` or `drop`
         :param pulumi.Input[_builtins.int] priority: The priority of the ACL rule. Value range: 1 to 100.
-        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
-        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: 80/80.
+        :param pulumi.Input[_builtins.str] source_cidr: The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
+        :param pulumi.Input[_builtins.str] source_port_range: The range of the source port. Valid value: `80/80`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -634,7 +634,7 @@ class AclRule(pulumi.CustomResource):
     @pulumi.getter(name="destCidr")
     def dest_cidr(self) -> pulumi.Output[_builtins.str]:
         """
-        The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+        The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
         """
         return pulumi.get(self, "dest_cidr")
 
@@ -642,7 +642,7 @@ class AclRule(pulumi.CustomResource):
     @pulumi.getter(name="destPortRange")
     def dest_port_range(self) -> pulumi.Output[_builtins.str]:
         """
-        The range of the destination port. Valid value: 80/80.
+        The range of the destination port. Valid value: `80/80`.
         """
         return pulumi.get(self, "dest_port_range")
 
@@ -650,7 +650,7 @@ class AclRule(pulumi.CustomResource):
     @pulumi.getter
     def direction(self) -> pulumi.Output[_builtins.str]:
         """
-        The direction of the ACL rule. Valid values: in|out.
+        The direction of the ACL rule. Valid values: `in` or `out`
         """
         return pulumi.get(self, "direction")
 
@@ -666,7 +666,7 @@ class AclRule(pulumi.CustomResource):
     @pulumi.getter
     def policy(self) -> pulumi.Output[_builtins.str]:
         """
-        The policy used by the ACL rule. Valid values: accept|drop.
+        The policy used by the ACL rule. Valid values: `accept` or `drop`
         """
         return pulumi.get(self, "policy")
 
@@ -682,7 +682,7 @@ class AclRule(pulumi.CustomResource):
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Output[_builtins.str]:
         """
-        The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+        The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -690,7 +690,7 @@ class AclRule(pulumi.CustomResource):
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Output[_builtins.str]:
         """
-        The range of the source port. Valid value: 80/80.
+        The range of the source port. Valid value: `80/80`.
         """
         return pulumi.get(self, "source_port_range")
 

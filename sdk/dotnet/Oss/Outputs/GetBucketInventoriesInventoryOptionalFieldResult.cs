@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketInventoriesInventoryOptionalFieldResult
     {
         /// <summary>
-        /// The configuration items contained in the manifest results.
+        /// (List) The configuration items contained in the manifest results.
         /// </summary>
         public readonly ImmutableArray<string> Fields;
 

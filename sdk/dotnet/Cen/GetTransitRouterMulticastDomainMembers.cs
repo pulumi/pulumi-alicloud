@@ -195,16 +195,16 @@ namespace Pulumi.AliCloud.Cen
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Transit Router Multicast Domain Member Entries. Each element contains the following attributes:
+        /// A list of Transit Router Multicast Domain Member Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterMulticastDomainMembersMemberResult> Members;
         /// <summary>
-        /// ENI ID of multicast member.
+        /// (String) ENI ID of multicast member.
         /// </summary>
         public readonly string? NetworkInterfaceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the multicast domain to which the multicast member belongs.
+        /// (String) The ID of the multicast domain to which the multicast member belongs.
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
 

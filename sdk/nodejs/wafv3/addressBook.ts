@@ -87,7 +87,7 @@ export class AddressBook extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the Address Book.
+     * (String) The ID of the Address Book.
      */
     declare public /*out*/ readonly addressBookId: pulumi.Output<string>;
     /**
@@ -157,7 +157,7 @@ export class AddressBook extends pulumi.CustomResource {
  */
 export interface AddressBookState {
     /**
-     * The ID of the Address Book.
+     * (String) The ID of the Address Book.
      */
     addressBookId?: pulumi.Input<string | undefined>;
     /**

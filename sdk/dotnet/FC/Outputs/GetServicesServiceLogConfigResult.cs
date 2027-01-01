@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetServicesServiceLogConfigResult
     {
         /// <summary>
-        /// Log Service store name.
+        /// (String) Log Service store name.
         /// </summary>
         public readonly string Logstore;
         /// <summary>
-        /// Log Service project name.
+        /// (String) Log Service project name.
         /// </summary>
         public readonly string Project;
 

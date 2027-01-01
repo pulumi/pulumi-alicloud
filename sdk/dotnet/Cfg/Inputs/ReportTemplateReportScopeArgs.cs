@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Cfg.Inputs
         public Input<string>? Key { get; set; }
 
         /// <summary>
-        /// The matching logic. Currently, only In is supported.
+        /// The matching logic. Currently, only In is supported. Valid values: `In`.
         /// </summary>
         [Input("matchType")]
         public Input<string>? MatchType { get; set; }

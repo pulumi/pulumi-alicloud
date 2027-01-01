@@ -19,19 +19,19 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<string>? Dip { get; set; }
 
         /// <summary>
-        /// specifies whether to enable health checks. Valid values: true and false. Default value: false.
+        /// specifies whether to enable health checks. Valid values: `True` and `False`. Default value: `False`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// the time interval of health check retries. Unit: seconds. Default value: 3.
+        /// the time interval of health check retries. Unit: seconds. Default value: `3`.
         /// </summary>
         [Input("interval")]
         public Input<int>? Interval { get; set; }
 
         /// <summary>
-        /// the maximum number of health check retries. Default value: 3.
+        /// the maximum number of health check retries. Default value: `3`.
         /// </summary>
         [Input("retry")]
         public Input<int>? Retry { get; set; }

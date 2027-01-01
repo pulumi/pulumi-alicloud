@@ -36,20 +36,20 @@ class GetBaseInstancesInstanceResult(dict):
                  status: _builtins.str,
                  zones: Sequence[_builtins.str]):
         """
-        :param _builtins.str commodity_code: The product code of the OceanBase cluster.
-        :param _builtins.int cpu: The number of CPU cores of the cluster.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str disk_size: The size of the storage space, in GB.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str instance_class: Cluster specification information.
+        :param _builtins.str commodity_code: (String) The product code of the OceanBase cluster.
+        :param _builtins.int cpu: (Int) The number of CPU cores of the cluster.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str disk_size: (String) The size of the storage space, in GB.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str instance_class: (String) Cluster specification information.
         :param _builtins.str instance_id: OceanBase cluster ID.
-        :param _builtins.str instance_name: OceanBase cluster name.
-        :param _builtins.str node_num: The number of nodes in the cluster.
-        :param _builtins.str payment_type: The payment method of the instance.
+        :param _builtins.str instance_name: OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
+        :param _builtins.str node_num: (String) The number of nodes in the cluster.
+        :param _builtins.str payment_type: (String) The payment method of the instance.
         :param _builtins.str resource_group_id: The ID of the enterprise resource group to which the instance resides.
-        :param _builtins.str series: Series of OceanBase clusters.
-        :param _builtins.str status: The status of the resource.
-        :param Sequence[_builtins.str] zones: Information about the zone where the cluster is deployed.
+        :param _builtins.str series: (String) Series of OceanBase clusters.
+        :param _builtins.str status: The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+        :param Sequence[_builtins.str] zones: (List) Information about the zone where the cluster is deployed.
         """
         pulumi.set(__self__, "commodity_code", commodity_code)
         pulumi.set(__self__, "cpu", cpu)
@@ -70,7 +70,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> _builtins.str:
         """
-        The product code of the OceanBase cluster.
+        (String) The product code of the OceanBase cluster.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -78,7 +78,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The number of CPU cores of the cluster.
+        (Int) The number of CPU cores of the cluster.
         """
         return pulumi.get(self, "cpu")
 
@@ -86,7 +86,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -94,7 +94,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="diskSize")
     def disk_size(self) -> _builtins.str:
         """
-        The size of the storage space, in GB.
+        (String) The size of the storage space, in GB.
         """
         return pulumi.get(self, "disk_size")
 
@@ -102,7 +102,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -110,7 +110,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> _builtins.str:
         """
-        Cluster specification information.
+        (String) Cluster specification information.
         """
         return pulumi.get(self, "instance_class")
 
@@ -126,7 +126,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        OceanBase cluster name.
+        OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
         """
         return pulumi.get(self, "instance_name")
 
@@ -134,7 +134,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="nodeNum")
     def node_num(self) -> _builtins.str:
         """
-        The number of nodes in the cluster.
+        (String) The number of nodes in the cluster.
         """
         return pulumi.get(self, "node_num")
 
@@ -142,7 +142,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment method of the instance.
+        (String) The payment method of the instance.
         """
         return pulumi.get(self, "payment_type")
 
@@ -158,7 +158,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter
     def series(self) -> _builtins.str:
         """
-        Series of OceanBase clusters.
+        (String) Series of OceanBase clusters.
         """
         return pulumi.get(self, "series")
 
@@ -166,7 +166,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
         """
         return pulumi.get(self, "status")
 
@@ -174,7 +174,7 @@ class GetBaseInstancesInstanceResult(dict):
     @pulumi.getter
     def zones(self) -> Sequence[_builtins.str]:
         """
-        Information about the zone where the cluster is deployed.
+        (List) Information about the zone where the cluster is deployed.
         """
         return pulumi.get(self, "zones")
 

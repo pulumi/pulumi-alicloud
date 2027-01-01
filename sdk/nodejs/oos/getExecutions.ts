@@ -55,7 +55,7 @@ export function getExecutions(args?: GetExecutionsArgs, opts?: pulumi.InvokeOpti
  */
 export interface GetExecutionsArgs {
     /**
-     * The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+     * The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
      */
     category?: string;
     /**
@@ -79,7 +79,7 @@ export interface GetExecutionsArgs {
      */
     includeChildExecution?: boolean;
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
      */
     mode?: string;
     /**
@@ -111,7 +111,7 @@ export interface GetExecutionsArgs {
      */
     startDateBefore?: string;
     /**
-     * The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+     * The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
      */
     status?: string;
     /**
@@ -129,20 +129,20 @@ export interface GetExecutionsArgs {
  */
 export interface GetExecutionsResult {
     /**
-     * The category of OOS Execution.
+     * (String) The category of OOS Execution.
      */
     readonly category?: string;
     /**
-     * The time when the execution was ended.
+     * (String) The time when the execution was ended.
      */
     readonly endDate?: string;
     readonly endDateAfter?: string;
     /**
-     * The user who execute the template.
+     * (String) The user who execute the template.
      */
     readonly executedBy?: string;
     /**
-     * A list of OOS Executions. Each element contains the following attributes:
+     * A list of OOS Executions.
      */
     readonly executions: outputs.oos.GetExecutionsExecution[];
     /**
@@ -150,21 +150,21 @@ export interface GetExecutionsResult {
      */
     readonly id: string;
     /**
-     * A list of OOS Execution ids.
+     * (List) A list of OOS Execution ids.
      */
     readonly ids: string[];
     readonly includeChildExecution?: boolean;
     /**
-     * The mode of OOS Execution.
+     * (String) The mode of OOS Execution.
      */
     readonly mode?: string;
     readonly outputFile?: string;
     /**
-     * The id of parent OOS Execution.
+     * (String) The id of parent OOS Execution.
      */
     readonly parentExecutionId?: string;
     /**
-     * The role that executes the current template.
+     * (String) The role that executes the current template.
      */
     readonly ramRole?: string;
     readonly sortField?: string;
@@ -172,15 +172,15 @@ export interface GetExecutionsResult {
     readonly startDateAfter?: string;
     readonly startDateBefore?: string;
     /**
-     * The status of OOS Execution.
+     * (String) The status of OOS Execution.
      */
     readonly status?: string;
     /**
-     * (Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
+     * (Map, Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The name of execution template.
+     * (String) The name of execution template.
      */
     readonly templateName?: string;
 }
@@ -233,7 +233,7 @@ export function getExecutionsOutput(args?: GetExecutionsOutputArgs, opts?: pulum
  */
 export interface GetExecutionsOutputArgs {
     /**
-     * The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+     * The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -257,7 +257,7 @@ export interface GetExecutionsOutputArgs {
      */
     includeChildExecution?: pulumi.Input<boolean | undefined>;
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
@@ -289,7 +289,7 @@ export interface GetExecutionsOutputArgs {
      */
     startDateBefore?: pulumi.Input<string | undefined>;
     /**
-     * The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+     * The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

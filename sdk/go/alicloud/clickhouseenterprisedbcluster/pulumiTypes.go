@@ -208,23 +208,23 @@ func (o AccountDmlAuthSettingPtrOutput) DmlAuthority() pulumi.IntPtrOutput {
 }
 
 type ClickHouseEnterpriseDbClusterEndpoint struct {
-	// The computing group ID.
+	// (String) The computing group ID.
 	ComputingGroupId *string `pulumi:"computingGroupId"`
-	// The instance connection string.
+	// (String) The instance connection string.
 	ConnectionString *string `pulumi:"connectionString"`
-	// The endpoint name.
+	// (String) The endpoint name.
 	EndpointName *string `pulumi:"endpointName"`
-	// The IP address.
+	// (String) The IP address.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The network type of the connection string.
+	// (String) The network type of the connection string.
 	NetType *string `pulumi:"netType"`
 	// A list of port details.
 	Ports []ClickHouseEnterpriseDbClusterEndpointPort `pulumi:"ports"`
-	// The instance status.
+	// (String) Status.
 	Status *string `pulumi:"status"`
 	// The VPC ID.
 	VpcId *string `pulumi:"vpcId"`
-	// The VPC instance ID.
+	// (String) The VPC instance ID.
 	VpcInstanceId *string `pulumi:"vpcInstanceId"`
 	// vSwitch ID.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -242,23 +242,23 @@ type ClickHouseEnterpriseDbClusterEndpointInput interface {
 }
 
 type ClickHouseEnterpriseDbClusterEndpointArgs struct {
-	// The computing group ID.
+	// (String) The computing group ID.
 	ComputingGroupId pulumi.StringPtrInput `pulumi:"computingGroupId"`
-	// The instance connection string.
+	// (String) The instance connection string.
 	ConnectionString pulumi.StringPtrInput `pulumi:"connectionString"`
-	// The endpoint name.
+	// (String) The endpoint name.
 	EndpointName pulumi.StringPtrInput `pulumi:"endpointName"`
-	// The IP address.
+	// (String) The IP address.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
-	// The network type of the connection string.
+	// (String) The network type of the connection string.
 	NetType pulumi.StringPtrInput `pulumi:"netType"`
 	// A list of port details.
 	Ports ClickHouseEnterpriseDbClusterEndpointPortArrayInput `pulumi:"ports"`
-	// The instance status.
+	// (String) Status.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The VPC ID.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
-	// The VPC instance ID.
+	// (String) The VPC instance ID.
 	VpcInstanceId pulumi.StringPtrInput `pulumi:"vpcInstanceId"`
 	// vSwitch ID.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
@@ -315,27 +315,27 @@ func (o ClickHouseEnterpriseDbClusterEndpointOutput) ToClickHouseEnterpriseDbClu
 	return o
 }
 
-// The computing group ID.
+// (String) The computing group ID.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) ComputingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.ComputingGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The instance connection string.
+// (String) The instance connection string.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) ConnectionString() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.ConnectionString }).(pulumi.StringPtrOutput)
 }
 
-// The endpoint name.
+// (String) The endpoint name.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) EndpointName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.EndpointName }).(pulumi.StringPtrOutput)
 }
 
-// The IP address.
+// (String) The IP address.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the connection string.
+// (String) The network type of the connection string.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) NetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.NetType }).(pulumi.StringPtrOutput)
 }
@@ -347,7 +347,7 @@ func (o ClickHouseEnterpriseDbClusterEndpointOutput) Ports() ClickHouseEnterpris
 	}).(ClickHouseEnterpriseDbClusterEndpointPortArrayOutput)
 }
 
-// The instance status.
+// (String) Status.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -357,7 +357,7 @@ func (o ClickHouseEnterpriseDbClusterEndpointOutput) VpcId() pulumi.StringPtrOut
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The VPC instance ID.
+// (String) The VPC instance ID.
 func (o ClickHouseEnterpriseDbClusterEndpointOutput) VpcInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpoint) *string { return v.VpcInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -388,9 +388,9 @@ func (o ClickHouseEnterpriseDbClusterEndpointArrayOutput) Index(i pulumi.IntInpu
 }
 
 type ClickHouseEnterpriseDbClusterEndpointPort struct {
-	// The access port.
+	// (Int) The access port.
 	Port *int `pulumi:"port"`
-	// The protocol type.
+	// (String) The protocol type.
 	Protocol *string `pulumi:"protocol"`
 }
 
@@ -406,9 +406,9 @@ type ClickHouseEnterpriseDbClusterEndpointPortInput interface {
 }
 
 type ClickHouseEnterpriseDbClusterEndpointPortArgs struct {
-	// The access port.
+	// (Int) The access port.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The protocol type.
+	// (String) The protocol type.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
 
@@ -463,12 +463,12 @@ func (o ClickHouseEnterpriseDbClusterEndpointPortOutput) ToClickHouseEnterpriseD
 	return o
 }
 
-// The access port.
+// (Int) The access port.
 func (o ClickHouseEnterpriseDbClusterEndpointPortOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpointPort) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The protocol type.
+// (String) The protocol type.
 func (o ClickHouseEnterpriseDbClusterEndpointPortOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseEnterpriseDbClusterEndpointPort) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }

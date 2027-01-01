@@ -53,7 +53,7 @@ public final class ListenerAccessLogTracingConfigArgs extends com.pulumi.resourc
     }
 
     /**
-     * Xtrace Type Value Is `Zipkin`.
+     * Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
      * 
      * &gt; **NOTE:**  `tracingenabled` valued True When Effective.
      * 
@@ -62,7 +62,7 @@ public final class ListenerAccessLogTracingConfigArgs extends com.pulumi.resourc
     private @Nullable Output<String> tracingType;
 
     /**
-     * @return Xtrace Type Value Is `Zipkin`.
+     * @return Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
      * 
      * &gt; **NOTE:**  `tracingenabled` valued True When Effective.
      * 
@@ -144,7 +144,7 @@ public final class ListenerAccessLogTracingConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param tracingType Xtrace Type Value Is `Zipkin`.
+         * @param tracingType Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
          * 
          * &gt; **NOTE:**  `tracingenabled` valued True When Effective.
          * 
@@ -157,7 +157,7 @@ public final class ListenerAccessLogTracingConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param tracingType Xtrace Type Value Is `Zipkin`.
+         * @param tracingType Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
          * 
          * &gt; **NOTE:**  `tracingenabled` valued True When Effective.
          * 

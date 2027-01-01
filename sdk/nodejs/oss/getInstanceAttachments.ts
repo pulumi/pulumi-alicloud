@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the ots instance attachments of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.39.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -57,7 +59,7 @@ export interface GetInstanceAttachmentsArgs {
  */
 export interface GetInstanceAttachmentsResult {
     /**
-     * A list of instance attachments. Each element contains the following attributes:
+     * A list of instance attachments.
      */
     readonly attachments: outputs.oss.GetInstanceAttachmentsAttachment[];
     /**
@@ -65,22 +67,24 @@ export interface GetInstanceAttachmentsResult {
      */
     readonly id: string;
     /**
-     * The instance name.
+     * (String) The instance name.
      */
     readonly instanceName: string;
     readonly nameRegex?: string;
     /**
-     * A list of vpc names.
+     * (List) A list of vpc names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of vpc ids.
+     * (List) A list of vpc ids.
      */
     readonly vpcIds: string[];
 }
 /**
  * This data source provides the ots instance attachments of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.39.0+.
  *
  * ## Example Usage
  *

@@ -19,7 +19,7 @@ public final class VbrHaArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      * 
      */
     @Import(name="description")
@@ -27,7 +27,7 @@ public final class VbrHaArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -128,7 +128,7 @@ public final class VbrHaArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param description The description of the VBR switching group.
-         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class VbrHaArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param description The description of the VBR switching group.
-         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
          * 
          * @return builder
          * 

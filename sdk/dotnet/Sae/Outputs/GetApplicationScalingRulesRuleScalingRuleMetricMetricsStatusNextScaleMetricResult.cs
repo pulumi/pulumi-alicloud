@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricResult
     {
         /// <summary>
-        /// The name of the trigger condition.
+        /// (String) The name of the trigger condition.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
+        /// (Int) The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
         /// </summary>
         public readonly int NextScaleInAverageUtilization;
         /// <summary>
-        /// The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
+        /// (Int) The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
         /// </summary>
         public readonly int NextScaleOutAverageUtilization;
 

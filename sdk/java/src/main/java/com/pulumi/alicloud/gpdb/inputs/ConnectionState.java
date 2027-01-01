@@ -16,14 +16,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     public static final ConnectionState Empty = new ConnectionState();
 
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
      * 
      */
     @Import(name="connectionPrefix")
     private @Nullable Output<String> connectionPrefix;
 
     /**
-     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
      * 
      */
     public Optional<Output<String>> connectionPrefix() {
@@ -31,14 +31,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Connection instance string.
+     * (Computed, String) Connection instance string.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return Connection instance string.
+     * @return (Computed, String) Connection instance string.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -61,14 +61,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ip address of connection string.
+     * (Computed, String) The ip address of connection string.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The ip address of connection string.
+     * @return (Computed, String) The ip address of connection string.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -76,14 +76,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Internet connection port. Valid value: [3200-3999]. Default to 3306.
+     * Internet connection port. Valid value: `3200-3999`. Default to `3306`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Internet connection port. Valid value: [3200-3999]. Default to 3306.
+     * @return Internet connection port. Valid value: `3200-3999`. Default to `3306`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -119,7 +119,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString Connection instance string.
+         * @param connectionString (Computed, String) Connection instance string.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString Connection instance string.
+         * @param connectionString (Computed, String) Connection instance string.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddress The ip address of connection string.
+         * @param ipAddress (Computed, String) The ip address of connection string.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddress The ip address of connection string.
+         * @param ipAddress (Computed, String) The ip address of connection string.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Internet connection port. Valid value: [3200-3999]. Default to 3306.
+         * @param port Internet connection port. Valid value: `3200-3999`. Default to `3306`.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Internet connection port. Valid value: [3200-3999]. Default to 3306.
+         * @param port Internet connection port. Valid value: `3200-3999`. Default to `3306`.
          * 
          * @return builder
          * 

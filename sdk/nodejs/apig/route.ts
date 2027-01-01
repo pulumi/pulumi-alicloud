@@ -23,6 +23,50 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
+ * const _default = new alicloud.vpc.Network("default", {
+ *     cidrBlock: "172.16.0.0/12",
+ *     vpcName: name,
+ * });
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vpcId: _default.id,
+ *     zoneId: "cn-hangzhou-k",
+ *     cidrBlock: "172.16.1.0/24",
+ * });
+ * const routeGatewayArr = new alicloud.apig.Gateway("route_gateway_arr", {
+ *     networkAccessConfig: {
+ *         type: "Internet",
+ *     },
+ *     zoneConfig: {
+ *         selectOption: "Auto",
+ *     },
+ *     vpc: {
+ *         vpcId: _default.id,
+ *     },
+ *     vswitch: {
+ *         vswitchId: defaultSwitch.id,
+ *     },
+ *     gatewayType: "API",
+ *     paymentType: "PayAsYouGo",
+ *     gatewayName: `${name}gw`,
+ *     spec: "apigw.small.x1",
+ *     logConfig: {
+ *         sls: {
+ *             enable: true,
+ *         },
+ *     },
+ * });
+ * const routeSvcArr1 = new alicloud.apig.Service("route_svc_arr_1", {
+ *     serviceName: `${name}svc1`,
+ *     sourceType: "DNS",
+ *     gatewayId: routeGatewayArr.id,
+ *     addresses: ["httpbin.org:80"],
+ * });
+ * const routeSvcArr2 = new alicloud.apig.Service("route_svc_arr_2", {
+ *     serviceName: `${name}svc2`,
+ *     sourceType: "DNS",
+ *     gatewayId: routeGatewayArr.id,
+ *     addresses: ["httpbin.org:80"],
+ * });
  * const routeHttpapiArr = new alicloud.apig.HttpApi("route_httpapi_arr", {
  *     httpApiName: "cspec-route-arr-httpapi",
  *     protocols: ["HTTP"],
@@ -30,33 +74,30 @@ import * as utilities from "../utilities";
  *     description: "array example httpapi",
  *     basePath: "/cspec-route-arr",
  * });
- * const _default = new alicloud.apig.Route("default", {
- *     domainInfos: [
- *         {},
- *         {},
- *     ],
+ * const defaultRoute = new alicloud.apig.Route("default", {
  *     backend: {
  *         services: [
  *             {
- *                 version: "v1.0",
  *                 port: 8080,
  *                 protocol: "HTTP",
  *                 weight: 70,
- *                 serviceId: "svc-a",
+ *                 serviceId: routeSvcArr1.id,
  *             },
  *             {
- *                 version: "v1.0",
  *                 port: 8081,
  *                 protocol: "HTTP",
  *                 weight: 30,
- *                 serviceId: "svc-b",
+ *                 serviceId: routeSvcArr2.id,
  *             },
  *         ],
- *         scene: "SingleService",
+ *         scene: "MultiServiceByRatio",
  *     },
  *     description: "array route description",
  *     routeName: "cspec-arr-route",
  *     httpApiId: routeHttpapiArr.id,
+ *     environmentInfo: {
+ *         environmentId: routeGatewayArr.environments[0].environmentId,
+ *     },
  *     match: {
  *         path: {
  *             type: "Prefix",
@@ -150,13 +191,25 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly backend: pulumi.Output<outputs.apig.RouteBackend | undefined>;
     /**
-     * Indicates whether the route is a built-in route.
+     * (String) Indicates whether the route is a built-in route.
      */
     declare public /*out*/ readonly builtin: pulumi.Output<string>;
     /**
-     * The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    /**
+     * Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     *
+     * > **NOTE:** Available since v2.5.0.
+     *
+     * > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+     *
+     * > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     *
+     * > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     */
+    declare public readonly deploy: pulumi.Output<boolean | undefined>;
     /**
      * The description of the route.
      */
@@ -172,7 +225,7 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly environmentInfo: pulumi.Output<outputs.apig.RouteEnvironmentInfo | undefined>;
     /**
-     * The publishing status of the route on each gateway.
+     * (Map) The publishing status of the route on each gateway.
      */
     declare public /*out*/ readonly gatewayStatus: pulumi.Output<{[key: string]: string}>;
     /**
@@ -184,7 +237,7 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly match: pulumi.Output<outputs.apig.RouteMatch | undefined>;
     /**
-     * The unique identifier of the APIG HTTP API route generated by the service backend.
+     * (String) The unique identifier of the APIG HTTP API route generated by the service backend.
      */
     declare public /*out*/ readonly routeId: pulumi.Output<string>;
     /**
@@ -194,11 +247,11 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly routeName: pulumi.Output<string | undefined>;
     /**
-     * The deployment status of the route.
+     * (String) The deployment status of the route.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The update time in Greenwich Mean Time (GMT).
+     * (String) The update time in Greenwich Mean Time (GMT).
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
 
@@ -218,6 +271,7 @@ export class Route extends pulumi.CustomResource {
             resourceInputs["backend"] = state?.backend;
             resourceInputs["builtin"] = state?.builtin;
             resourceInputs["createTime"] = state?.createTime;
+            resourceInputs["deploy"] = state?.deploy;
             resourceInputs["description"] = state?.description;
             resourceInputs["domainIds"] = state?.domainIds;
             resourceInputs["environmentInfo"] = state?.environmentInfo;
@@ -231,6 +285,7 @@ export class Route extends pulumi.CustomResource {
         } else {
             const args = argsOrState as RouteArgs | undefined;
             resourceInputs["backend"] = args?.backend;
+            resourceInputs["deploy"] = args?.deploy;
             resourceInputs["description"] = args?.description;
             resourceInputs["domainIds"] = args?.domainIds;
             resourceInputs["environmentInfo"] = args?.environmentInfo;
@@ -258,13 +313,25 @@ export interface RouteState {
      */
     backend?: pulumi.Input<inputs.apig.RouteBackend | undefined>;
     /**
-     * Indicates whether the route is a built-in route.
+     * (String) Indicates whether the route is a built-in route.
      */
     builtin?: pulumi.Input<string | undefined>;
     /**
-     * The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      */
     createTime?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     *
+     * > **NOTE:** Available since v2.5.0.
+     *
+     * > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+     *
+     * > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     *
+     * > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     */
+    deploy?: pulumi.Input<boolean | undefined>;
     /**
      * The description of the route.
      */
@@ -280,7 +347,7 @@ export interface RouteState {
      */
     environmentInfo?: pulumi.Input<inputs.apig.RouteEnvironmentInfo | undefined>;
     /**
-     * The publishing status of the route on each gateway.
+     * (Map) The publishing status of the route on each gateway.
      */
     gatewayStatus?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -292,7 +359,7 @@ export interface RouteState {
      */
     match?: pulumi.Input<inputs.apig.RouteMatch | undefined>;
     /**
-     * The unique identifier of the APIG HTTP API route generated by the service backend.
+     * (String) The unique identifier of the APIG HTTP API route generated by the service backend.
      */
     routeId?: pulumi.Input<string | undefined>;
     /**
@@ -302,11 +369,11 @@ export interface RouteState {
      */
     routeName?: pulumi.Input<string | undefined>;
     /**
-     * The deployment status of the route.
+     * (String) The deployment status of the route.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The update time in Greenwich Mean Time (GMT).
+     * (String) The update time in Greenwich Mean Time (GMT).
      */
     updateTime?: pulumi.Input<string | undefined>;
 }
@@ -319,6 +386,18 @@ export interface RouteArgs {
      * Backend service. See `backend` below.
      */
     backend?: pulumi.Input<inputs.apig.RouteBackend | undefined>;
+    /**
+     * Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     *
+     * > **NOTE:** Available since v2.5.0.
+     *
+     * > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+     *
+     * > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     *
+     * > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     */
+    deploy?: pulumi.Input<boolean | undefined>;
     /**
      * The description of the route.
      */

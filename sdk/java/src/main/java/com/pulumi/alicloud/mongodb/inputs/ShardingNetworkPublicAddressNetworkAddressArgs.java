@@ -16,14 +16,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     public static final ShardingNetworkPublicAddressNetworkAddressArgs Empty = new ShardingNetworkPublicAddressNetworkAddressArgs();
 
     /**
-     * The remaining duration of the classic network address. Unit: `seconds`.
+     * (String) The remaining duration of the classic network address. Unit: `seconds`.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return The remaining duration of the classic network address. Unit: `seconds`.
+     * @return (String) The remaining duration of the classic network address. Unit: `seconds`.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -31,14 +31,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The IP address of the instance.
+     * (String) The IP address of the instance.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -46,14 +46,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      * 
      */
     @Import(name="networkAddress")
     private @Nullable Output<String> networkAddress;
 
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public Optional<Output<String>> networkAddress() {
@@ -61,14 +61,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The network type.
+     * (String) The network type.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type.
+     * @return (String) The network type.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -91,14 +91,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The type of the node.
+     * (String) The type of the node.
      * 
      */
     @Import(name="nodeType")
     private @Nullable Output<String> nodeType;
 
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public Optional<Output<String>> nodeType() {
@@ -106,14 +106,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The port number.
+     * (String) The port number.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return The port number.
+     * @return (String) The port number.
      * 
      */
     public Optional<Output<String>> port() {
@@ -121,14 +121,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The role of the node.
+     * (String) The role of the node.
      * 
      */
     @Import(name="role")
     private @Nullable Output<String> role;
 
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<Output<String>> role() {
@@ -136,14 +136,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The ID of the VPC.
+     * (String) The ID of the VPC.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -151,14 +151,14 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
     }
 
     /**
-     * The vSwitch ID of the VPC.
+     * (String) The vSwitch ID of the VPC.
      * 
      */
     @Import(name="vswitchId")
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return The vSwitch ID of the VPC.
+     * @return (String) The vSwitch ID of the VPC.
      * 
      */
     public Optional<Output<String>> vswitchId() {
@@ -199,7 +199,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param expiredTime The remaining duration of the classic network address. Unit: `seconds`.
+         * @param expiredTime (String) The remaining duration of the classic network address. Unit: `seconds`.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param expiredTime The remaining duration of the classic network address. Unit: `seconds`.
+         * @param expiredTime (String) The remaining duration of the classic network address. Unit: `seconds`.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param ipAddress The IP address of the instance.
+         * @param ipAddress (String) The IP address of the instance.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param ipAddress The IP address of the instance.
+         * @param ipAddress (String) The IP address of the instance.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param networkAddress The endpoint of the instance.
+         * @param networkAddress (String) The endpoint of the instance.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param networkAddress The endpoint of the instance.
+         * @param networkAddress (String) The endpoint of the instance.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param networkType The network type.
+         * @param networkType (String) The network type.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param networkType The network type.
+         * @param networkType (String) The network type.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param nodeType The type of the node.
+         * @param nodeType (String) The type of the node.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param nodeType The type of the node.
+         * @param nodeType (String) The type of the node.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param port The port number.
+         * @param port (String) The port number.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param port The port number.
+         * @param port (String) The port number.
          * 
          * @return builder
          * 
@@ -346,7 +346,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param role The role of the node.
+         * @param role (String) The role of the node.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param role The role of the node.
+         * @param role (String) The role of the node.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param vpcId The ID of the VPC.
+         * @param vpcId (String) The ID of the VPC.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param vpcId The ID of the VPC.
+         * @param vpcId (String) The ID of the VPC.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param vswitchId The vSwitch ID of the VPC.
+         * @param vswitchId (String) The vSwitch ID of the VPC.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class ShardingNetworkPublicAddressNetworkAddressArgs extends com.pu
         }
 
         /**
-         * @param vswitchId The vSwitch ID of the VPC.
+         * @param vswitchId (String) The vSwitch ID of the VPC.
          * 
          * @return builder
          * 

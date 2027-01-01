@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> AccountName { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the table, if returned by the endpoint.
+        /// (String) The ARN of the table, if returned by the endpoint.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
@@ -442,7 +442,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The ARN of the table, if returned by the endpoint.
+        /// (String) The ARN of the table, if returned by the endpoint.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }

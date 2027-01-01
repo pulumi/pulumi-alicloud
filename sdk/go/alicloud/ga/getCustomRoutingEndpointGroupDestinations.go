@@ -80,25 +80,25 @@ type GetCustomRoutingEndpointGroupDestinationsArgs struct {
 
 // A collection of values returned by getCustomRoutingEndpointGroupDestinations.
 type GetCustomRoutingEndpointGroupDestinationsResult struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+	// A list of Custom Routing Endpoint Group Destinations.
 	CustomRoutingEndpointGroupDestinations []GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination `pulumi:"customRoutingEndpointGroupDestinations"`
-	// The ID of the Custom Routing Endpoint Group.
+	// (String) The ID of the Custom Routing Endpoint Group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
-	// The start port of the backend service port range of the endpoint group.
+	// (Int) The start port of the backend service port range of the endpoint group.
 	FromPort *int `pulumi:"fromPort"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId *string `pulumi:"listenerId"`
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The backend service protocol of the endpoint group.
+	// (List) The backend service protocol of the endpoint group.
 	Protocols []string `pulumi:"protocols"`
-	// The end port of the backend service port range of the endpoint group.
+	// (Int) The end port of the backend service port range of the endpoint group.
 	ToPort *int `pulumi:"toPort"`
 }
 
@@ -148,24 +148,24 @@ func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) ToGetCustomRoutin
 	return o
 }
 
-// The ID of the GA instance.
+// (String) The ID of the GA instance.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+// A list of Custom Routing Endpoint Group Destinations.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) CustomRoutingEndpointGroupDestinations() GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) []GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination {
 		return v.CustomRoutingEndpointGroupDestinations
 	}).(GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationArrayOutput)
 }
 
-// The ID of the Custom Routing Endpoint Group.
+// (String) The ID of the Custom Routing Endpoint Group.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) EndpointGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) *string { return v.EndpointGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The start port of the backend service port range of the endpoint group.
+// (Int) The start port of the backend service port range of the endpoint group.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) FromPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) *int { return v.FromPort }).(pulumi.IntPtrOutput)
 }
@@ -179,7 +179,7 @@ func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) Ids() pulumi.Stri
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the listener.
+// (String) The ID of the listener.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) ListenerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) *string { return v.ListenerId }).(pulumi.StringPtrOutput)
 }
@@ -196,12 +196,12 @@ func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) PageSize() pulumi
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The backend service protocol of the endpoint group.
+// (List) The backend service protocol of the endpoint group.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) Protocols() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) []string { return v.Protocols }).(pulumi.StringArrayOutput)
 }
 
-// The end port of the backend service port range of the endpoint group.
+// (Int) The end port of the backend service port range of the endpoint group.
 func (o GetCustomRoutingEndpointGroupDestinationsResultOutput) ToPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsResult) *int { return v.ToPort }).(pulumi.IntPtrOutput)
 }

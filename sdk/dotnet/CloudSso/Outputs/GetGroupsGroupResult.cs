@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetGroupsGroupResult
     {
         /// <summary>
-        /// The Created Time of the Directory.
+        /// (String) The Created Time of the Directory.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The Description of the Directory.
+        /// (String) The Description of the Directory.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The Group ID of the group.
+        /// (String) The Group ID of the group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The Name of the group.
+        /// (String) The Name of the group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The ID of the Group.
+        /// (String) The ID of the Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+        /// The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
         /// </summary>
         public readonly string ProvisionType;
 

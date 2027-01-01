@@ -26,7 +26,7 @@ class NetworkRouteTableArgs:
         """
         The set of arguments for constructing a NetworkRouteTable resource.
 
-        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`.
+        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
         :param pulumi.Input[_builtins.str] description: The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
@@ -42,7 +42,7 @@ class NetworkRouteTableArgs:
     @pulumi.getter(name="associateType")
     def associate_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The binding type of the created routing table. Value: `Gateway`.
+        The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         """
         return pulumi.get(self, "associate_type")
 
@@ -102,15 +102,15 @@ class _NetworkRouteTableState:
         """
         Input properties used for looking up and filtering NetworkRouteTable resources.
 
-        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the routing table.
+        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the routing table.
         :param pulumi.Input[_builtins.str] description: The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.bool] is_default_gateway_route_table: Whether it is the default gateway route table.
+        :param pulumi.Input[_builtins.bool] is_default_gateway_route_table: (Computed, Bool) Whether it is the default gateway route table.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
-        :param pulumi.Input[_builtins.str] route_table_id: The ID of the routing table.
+        :param pulumi.Input[_builtins.str] route_table_id: (String) The ID of the routing table.
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] route_table_type: The type of the routing table. Value: `Custom`, `System`.
-        :param pulumi.Input[_builtins.str] status: The status of the routing table.
+        :param pulumi.Input[_builtins.str] route_table_type: (String) The type of the routing table. Value: `Custom`, `System`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the routing table.
         """
         if associate_type is not None:
             pulumi.set(__self__, "associate_type", associate_type)
@@ -135,7 +135,7 @@ class _NetworkRouteTableState:
     @pulumi.getter(name="associateType")
     def associate_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The binding type of the created routing table. Value: `Gateway`.
+        The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         """
         return pulumi.get(self, "associate_type")
 
@@ -147,7 +147,7 @@ class _NetworkRouteTableState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the routing table.
+        (String) The creation time of the routing table.
         """
         return pulumi.get(self, "create_time")
 
@@ -171,7 +171,7 @@ class _NetworkRouteTableState:
     @pulumi.getter(name="isDefaultGatewayRouteTable")
     def is_default_gateway_route_table(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether it is the default gateway route table.
+        (Computed, Bool) Whether it is the default gateway route table.
         """
         return pulumi.get(self, "is_default_gateway_route_table")
 
@@ -195,7 +195,7 @@ class _NetworkRouteTableState:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the routing table.
+        (String) The ID of the routing table.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -219,7 +219,7 @@ class _NetworkRouteTableState:
     @pulumi.getter(name="routeTableType")
     def route_table_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the routing table. Value: `Custom`, `System`.
+        (String) The type of the routing table. Value: `Custom`, `System`.
         """
         return pulumi.get(self, "route_table_type")
 
@@ -231,7 +231,7 @@ class _NetworkRouteTableState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the routing table.
+        (String) The status of the routing table.
         """
         return pulumi.get(self, "status")
 
@@ -300,7 +300,7 @@ class NetworkRouteTable(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`.
+        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         :param pulumi.Input[_builtins.str] description: The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
@@ -425,15 +425,15 @@ class NetworkRouteTable(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the routing table.
+        :param pulumi.Input[_builtins.str] associate_type: The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the routing table.
         :param pulumi.Input[_builtins.str] description: The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.bool] is_default_gateway_route_table: Whether it is the default gateway route table.
+        :param pulumi.Input[_builtins.bool] is_default_gateway_route_table: (Computed, Bool) Whether it is the default gateway route table.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
-        :param pulumi.Input[_builtins.str] route_table_id: The ID of the routing table.
+        :param pulumi.Input[_builtins.str] route_table_id: (String) The ID of the routing table.
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] route_table_type: The type of the routing table. Value: `Custom`, `System`.
-        :param pulumi.Input[_builtins.str] status: The status of the routing table.
+        :param pulumi.Input[_builtins.str] route_table_type: (String) The type of the routing table. Value: `Custom`, `System`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the routing table.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -478,7 +478,7 @@ class NetworkRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="associateType")
     def associate_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The binding type of the created routing table. Value: `Gateway`.
+        The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         """
         return pulumi.get(self, "associate_type")
 
@@ -486,7 +486,7 @@ class NetworkRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the routing table.
+        (String) The creation time of the routing table.
         """
         return pulumi.get(self, "create_time")
 
@@ -502,7 +502,7 @@ class NetworkRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="isDefaultGatewayRouteTable")
     def is_default_gateway_route_table(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether it is the default gateway route table.
+        (Computed, Bool) Whether it is the default gateway route table.
         """
         return pulumi.get(self, "is_default_gateway_route_table")
 
@@ -518,7 +518,7 @@ class NetworkRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the routing table.
+        (String) The ID of the routing table.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -534,7 +534,7 @@ class NetworkRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="routeTableType")
     def route_table_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the routing table. Value: `Custom`, `System`.
+        (String) The type of the routing table. Value: `Custom`, `System`.
         """
         return pulumi.get(self, "route_table_type")
 
@@ -542,7 +542,7 @@ class NetworkRouteTable(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the routing table.
+        (String) The status of the routing table.
         """
         return pulumi.get(self, "status")
 

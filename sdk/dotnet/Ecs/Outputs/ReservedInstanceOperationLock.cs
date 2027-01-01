@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class ReservedInstanceOperationLock
     {
         /// <summary>
-        /// The reason why the reserved instance was locked.
+        /// (String) The reason why the reserved instance was locked.
         /// </summary>
         public readonly string? LockReason;
 

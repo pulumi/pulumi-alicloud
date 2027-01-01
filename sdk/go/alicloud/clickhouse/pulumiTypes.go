@@ -226,17 +226,17 @@ func (o DbClusterMultiZoneVswitchListArrayOutput) Index(i pulumi.IntInput) DbClu
 }
 
 type GetAccountsAccount struct {
-	// In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+	// (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
 	AccountDescription string `pulumi:"accountDescription"`
-	// Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+	// (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
 	AccountName string `pulumi:"accountName"`
-	// The Valid Account type: `Normal`, `Super`.
+	// (String) The Valid Account type: `Normal`, `Super`.
 	AccountType string `pulumi:"accountType"`
 	// The DBCluster id.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The ID of the Account. Its value is same as Queue Name.
+	// (String) The ID of the Account. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -252,17 +252,17 @@ type GetAccountsAccountInput interface {
 }
 
 type GetAccountsAccountArgs struct {
-	// In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+	// (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
 	AccountDescription pulumi.StringInput `pulumi:"accountDescription"`
-	// Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+	// (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// The Valid Account type: `Normal`, `Super`.
+	// (String) The Valid Account type: `Normal`, `Super`.
 	AccountType pulumi.StringInput `pulumi:"accountType"`
 	// The DBCluster id.
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
-	// The ID of the Account. Its value is same as Queue Name.
+	// (String) The ID of the Account. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -317,17 +317,17 @@ func (o GetAccountsAccountOutput) ToGetAccountsAccountOutputWithContext(ctx cont
 	return o
 }
 
-// In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+// (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
 func (o GetAccountsAccountOutput) AccountDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountDescription }).(pulumi.StringOutput)
 }
 
-// Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+// (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
 func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The Valid Account type: `Normal`, `Super`.
+// (String) The Valid Account type: `Normal`, `Super`.
 func (o GetAccountsAccountOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountType }).(pulumi.StringOutput)
 }
@@ -337,12 +337,12 @@ func (o GetAccountsAccountOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Account. Its value is same as Queue Name.
+// (String) The ID of the Account. Its value is same as Queue Name.
 func (o GetAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
 func (o GetAccountsAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -368,17 +368,17 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetBackupPoliciesPolicy struct {
-	// Data backup days. Valid values: `7` to `730`.
+	// (Int) Data backup days. Valid values: `7` to `730`.
 	BackupRetentionPeriod int `pulumi:"backupRetentionPeriod"`
 	// The db cluster id.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The ID of the Backup Policy.
+	// (String) The ID of the Backup Policy.
 	Id string `pulumi:"id"`
-	// DBCluster Backup period.
+	// (Set) DBCluster Backup period.
 	PreferredBackupPeriods []string `pulumi:"preferredBackupPeriods"`
-	// Backup Time, UTC time.
+	// (String) Backup Time, UTC time.
 	PreferredBackupTime string `pulumi:"preferredBackupTime"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -394,17 +394,17 @@ type GetBackupPoliciesPolicyInput interface {
 }
 
 type GetBackupPoliciesPolicyArgs struct {
-	// Data backup days. Valid values: `7` to `730`.
+	// (Int) Data backup days. Valid values: `7` to `730`.
 	BackupRetentionPeriod pulumi.IntInput `pulumi:"backupRetentionPeriod"`
 	// The db cluster id.
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
-	// The ID of the Backup Policy.
+	// (String) The ID of the Backup Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// DBCluster Backup period.
+	// (Set) DBCluster Backup period.
 	PreferredBackupPeriods pulumi.StringArrayInput `pulumi:"preferredBackupPeriods"`
-	// Backup Time, UTC time.
+	// (String) Backup Time, UTC time.
 	PreferredBackupTime pulumi.StringInput `pulumi:"preferredBackupTime"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -459,7 +459,7 @@ func (o GetBackupPoliciesPolicyOutput) ToGetBackupPoliciesPolicyOutputWithContex
 	return o
 }
 
-// Data backup days. Valid values: `7` to `730`.
+// (Int) Data backup days. Valid values: `7` to `730`.
 func (o GetBackupPoliciesPolicyOutput) BackupRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) int { return v.BackupRetentionPeriod }).(pulumi.IntOutput)
 }
@@ -469,22 +469,22 @@ func (o GetBackupPoliciesPolicyOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Backup Policy.
+// (String) The ID of the Backup Policy.
 func (o GetBackupPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// DBCluster Backup period.
+// (Set) DBCluster Backup period.
 func (o GetBackupPoliciesPolicyOutput) PreferredBackupPeriods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) []string { return v.PreferredBackupPeriods }).(pulumi.StringArrayOutput)
 }
 
-// Backup Time, UTC time.
+// (String) Backup Time, UTC time.
 func (o GetBackupPoliciesPolicyOutput) PreferredBackupTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.PreferredBackupTime }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetBackupPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -510,82 +510,83 @@ func (o GetBackupPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetBackupPo
 }
 
 type GetDbClustersCluster struct {
-	// Alibaba Cloud account Id.
+	// (String) Alibaba Cloud account Id.
 	AliUid string `pulumi:"aliUid"`
-	// The ID of the business process flow.
+	// (String) The ID of the business process flow.
 	Bid string `pulumi:"bid"`
-	// Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+	// (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
 	Category string `pulumi:"category"`
-	// The Commodity Code of the DBCluster.
+	// (String) The Commodity Code of the DBCluster.
 	CommodityCode string `pulumi:"commodityCode"`
-	// Connection string.
+	// (String) Connection string.
 	ConnectionString string `pulumi:"connectionString"`
-	// The control version of the DBCluster.
+	// (String) The control version of the DBCluster.
 	ControlVersion string `pulumi:"controlVersion"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
 	// The db cluster access white list.
 	DbClusterAccessWhiteLists []GetDbClustersClusterDbClusterAccessWhiteList `pulumi:"dbClusterAccessWhiteLists"`
 	// The DBCluster description.
 	DbClusterDescription string `pulumi:"dbClusterDescription"`
-	DbClusterId          string `pulumi:"dbClusterId"`
-	// The DBCluster network type.
+	// (String) The ID of the DBCluster.
+	DbClusterId string `pulumi:"dbClusterId"`
+	// (String) The DBCluster network type.
 	DbClusterNetworkType string `pulumi:"dbClusterNetworkType"`
-	// The DBCluster type.
+	// (String) The DBCluster type.
 	DbClusterType string `pulumi:"dbClusterType"`
-	// The node class of the DBCluster.
+	// (String) The node class of the DBCluster.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// The node count of the DBCluster.
+	// (String) The node count of the DBCluster.
 	DbNodeCount string `pulumi:"dbNodeCount"`
-	// The node storage of the DBCluster.
+	// (String) The node storage of the DBCluster.
 	DbNodeStorage string `pulumi:"dbNodeStorage"`
-	// Key management service KMS key ID.
+	// (String) Key management service KMS key ID.
 	EncryptionKey string `pulumi:"encryptionKey"`
-	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+	// (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType string `pulumi:"encryptionType"`
-	// The Engine of the DBCluster.
+	// (String) The Engine of the DBCluster.
 	Engine string `pulumi:"engine"`
-	// The engine version of the DBCluster.
+	// (String) The engine version of the DBCluster.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The expiration time of the DBCluster.
+	// (String) The expiration time of the DBCluster.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the DBCluster.
+	// (String) The DBCluster id.
 	Id string `pulumi:"id"`
-	// If the instance has expired.
+	// (String) If the instance has expired.
 	IsExpired string `pulumi:"isExpired"`
-	// The lock mode of the DBCluster.
+	// (String) The lock mode of the DBCluster.
 	LockMode string `pulumi:"lockMode"`
-	// Lock reason of the DBCluster.
+	// (String) Lock reason of the DBCluster.
 	LockReason string `pulumi:"lockReason"`
-	// Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+	// (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
 	MaintainTime string `pulumi:"maintainTime"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// Connection port.
+	// (Int) Connection port.
 	Port int `pulumi:"port"`
-	// A public IP address for the connection.
+	// (String) A public IP address for the connection.
 	PublicConnectionString string `pulumi:"publicConnectionString"`
-	// Public network port.
+	// (String) Public network port.
 	PublicPort string `pulumi:"publicPort"`
 	// Scale state.
 	ScaleOutStatuses []GetDbClustersClusterScaleOutStatus `pulumi:"scaleOutStatuses"`
-	// The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+	// The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
 	Status string `pulumi:"status"`
-	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
+	// (String) Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType string `pulumi:"storageType"`
-	// Support fallback scheme.
+	// (Int) Support fallback scheme.
 	SupportBackup int `pulumi:"supportBackup"`
-	// The system supports http port number.
+	// (Bool) The system supports http port number.
 	SupportHttpsPort bool `pulumi:"supportHttpsPort"`
-	// Supports Mysql, and those of the ports.
+	// (Bool) Supports Mysql, and those of the ports.
 	SupportMysqlPort bool `pulumi:"supportMysqlPort"`
-	// Virtual Private Cloud (VPC cloud instance ID.
+	// (String) Virtual Private Cloud (VPC cloud instance ID.
 	VpcCloudInstanceId string `pulumi:"vpcCloudInstanceId"`
-	// The VPC ID of the DBCluster.
+	// (String) The VPC ID of the DBCluster.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id of the DBCluster.
+	// (String) The vswitch id of the DBCluster.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the DBCluster.
+	// (String) The zone ID of the DBCluster.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -601,82 +602,83 @@ type GetDbClustersClusterInput interface {
 }
 
 type GetDbClustersClusterArgs struct {
-	// Alibaba Cloud account Id.
+	// (String) Alibaba Cloud account Id.
 	AliUid pulumi.StringInput `pulumi:"aliUid"`
-	// The ID of the business process flow.
+	// (String) The ID of the business process flow.
 	Bid pulumi.StringInput `pulumi:"bid"`
-	// Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+	// (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The Commodity Code of the DBCluster.
+	// (String) The Commodity Code of the DBCluster.
 	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
-	// Connection string.
+	// (String) Connection string.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The control version of the DBCluster.
+	// (String) The control version of the DBCluster.
 	ControlVersion pulumi.StringInput `pulumi:"controlVersion"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The db cluster access white list.
 	DbClusterAccessWhiteLists GetDbClustersClusterDbClusterAccessWhiteListArrayInput `pulumi:"dbClusterAccessWhiteLists"`
 	// The DBCluster description.
 	DbClusterDescription pulumi.StringInput `pulumi:"dbClusterDescription"`
-	DbClusterId          pulumi.StringInput `pulumi:"dbClusterId"`
-	// The DBCluster network type.
+	// (String) The ID of the DBCluster.
+	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
+	// (String) The DBCluster network type.
 	DbClusterNetworkType pulumi.StringInput `pulumi:"dbClusterNetworkType"`
-	// The DBCluster type.
+	// (String) The DBCluster type.
 	DbClusterType pulumi.StringInput `pulumi:"dbClusterType"`
-	// The node class of the DBCluster.
+	// (String) The node class of the DBCluster.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
-	// The node count of the DBCluster.
+	// (String) The node count of the DBCluster.
 	DbNodeCount pulumi.StringInput `pulumi:"dbNodeCount"`
-	// The node storage of the DBCluster.
+	// (String) The node storage of the DBCluster.
 	DbNodeStorage pulumi.StringInput `pulumi:"dbNodeStorage"`
-	// Key management service KMS key ID.
+	// (String) Key management service KMS key ID.
 	EncryptionKey pulumi.StringInput `pulumi:"encryptionKey"`
-	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+	// (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType pulumi.StringInput `pulumi:"encryptionType"`
-	// The Engine of the DBCluster.
+	// (String) The Engine of the DBCluster.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The engine version of the DBCluster.
+	// (String) The engine version of the DBCluster.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The expiration time of the DBCluster.
+	// (String) The expiration time of the DBCluster.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the DBCluster.
+	// (String) The DBCluster id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// If the instance has expired.
+	// (String) If the instance has expired.
 	IsExpired pulumi.StringInput `pulumi:"isExpired"`
-	// The lock mode of the DBCluster.
+	// (String) The lock mode of the DBCluster.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// Lock reason of the DBCluster.
+	// (String) Lock reason of the DBCluster.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+	// (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
 	MaintainTime pulumi.StringInput `pulumi:"maintainTime"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Connection port.
+	// (Int) Connection port.
 	Port pulumi.IntInput `pulumi:"port"`
-	// A public IP address for the connection.
+	// (String) A public IP address for the connection.
 	PublicConnectionString pulumi.StringInput `pulumi:"publicConnectionString"`
-	// Public network port.
+	// (String) Public network port.
 	PublicPort pulumi.StringInput `pulumi:"publicPort"`
 	// Scale state.
 	ScaleOutStatuses GetDbClustersClusterScaleOutStatusArrayInput `pulumi:"scaleOutStatuses"`
-	// The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+	// The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
+	// (String) Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
-	// Support fallback scheme.
+	// (Int) Support fallback scheme.
 	SupportBackup pulumi.IntInput `pulumi:"supportBackup"`
-	// The system supports http port number.
+	// (Bool) The system supports http port number.
 	SupportHttpsPort pulumi.BoolInput `pulumi:"supportHttpsPort"`
-	// Supports Mysql, and those of the ports.
+	// (Bool) Supports Mysql, and those of the ports.
 	SupportMysqlPort pulumi.BoolInput `pulumi:"supportMysqlPort"`
-	// Virtual Private Cloud (VPC cloud instance ID.
+	// (String) Virtual Private Cloud (VPC cloud instance ID.
 	VpcCloudInstanceId pulumi.StringInput `pulumi:"vpcCloudInstanceId"`
-	// The VPC ID of the DBCluster.
+	// (String) The VPC ID of the DBCluster.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id of the DBCluster.
+	// (String) The vswitch id of the DBCluster.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID of the DBCluster.
+	// (String) The zone ID of the DBCluster.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -731,37 +733,37 @@ func (o GetDbClustersClusterOutput) ToGetDbClustersClusterOutputWithContext(ctx 
 	return o
 }
 
-// Alibaba Cloud account Id.
+// (String) Alibaba Cloud account Id.
 func (o GetDbClustersClusterOutput) AliUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.AliUid }).(pulumi.StringOutput)
 }
 
-// The ID of the business process flow.
+// (String) The ID of the business process flow.
 func (o GetDbClustersClusterOutput) Bid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Bid }).(pulumi.StringOutput)
 }
 
-// Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+// (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
 func (o GetDbClustersClusterOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The Commodity Code of the DBCluster.
+// (String) The Commodity Code of the DBCluster.
 func (o GetDbClustersClusterOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// Connection string.
+// (String) Connection string.
 func (o GetDbClustersClusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The control version of the DBCluster.
+// (String) The control version of the DBCluster.
 func (o GetDbClustersClusterOutput) ControlVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.ControlVersion }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetDbClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -778,101 +780,102 @@ func (o GetDbClustersClusterOutput) DbClusterDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterDescription }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the DBCluster.
 func (o GetDbClustersClusterOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The DBCluster network type.
+// (String) The DBCluster network type.
 func (o GetDbClustersClusterOutput) DbClusterNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterNetworkType }).(pulumi.StringOutput)
 }
 
-// The DBCluster type.
+// (String) The DBCluster type.
 func (o GetDbClustersClusterOutput) DbClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterType }).(pulumi.StringOutput)
 }
 
-// The node class of the DBCluster.
+// (String) The node class of the DBCluster.
 func (o GetDbClustersClusterOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// The node count of the DBCluster.
+// (String) The node count of the DBCluster.
 func (o GetDbClustersClusterOutput) DbNodeCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbNodeCount }).(pulumi.StringOutput)
 }
 
-// The node storage of the DBCluster.
+// (String) The node storage of the DBCluster.
 func (o GetDbClustersClusterOutput) DbNodeStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbNodeStorage }).(pulumi.StringOutput)
 }
 
-// Key management service KMS key ID.
+// (String) Key management service KMS key ID.
 func (o GetDbClustersClusterOutput) EncryptionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.EncryptionKey }).(pulumi.StringOutput)
 }
 
-// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+// (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 func (o GetDbClustersClusterOutput) EncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.EncryptionType }).(pulumi.StringOutput)
 }
 
-// The Engine of the DBCluster.
+// (String) The Engine of the DBCluster.
 func (o GetDbClustersClusterOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engine version of the DBCluster.
+// (String) The engine version of the DBCluster.
 func (o GetDbClustersClusterOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The expiration time of the DBCluster.
+// (String) The expiration time of the DBCluster.
 func (o GetDbClustersClusterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the DBCluster.
+// (String) The DBCluster id.
 func (o GetDbClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// If the instance has expired.
+// (String) If the instance has expired.
 func (o GetDbClustersClusterOutput) IsExpired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.IsExpired }).(pulumi.StringOutput)
 }
 
-// The lock mode of the DBCluster.
+// (String) The lock mode of the DBCluster.
 func (o GetDbClustersClusterOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// Lock reason of the DBCluster.
+// (String) Lock reason of the DBCluster.
 func (o GetDbClustersClusterOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+// (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
 func (o GetDbClustersClusterOutput) MaintainTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.MaintainTime }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 func (o GetDbClustersClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Connection port.
+// (Int) Connection port.
 func (o GetDbClustersClusterOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// A public IP address for the connection.
+// (String) A public IP address for the connection.
 func (o GetDbClustersClusterOutput) PublicConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.PublicConnectionString }).(pulumi.StringOutput)
 }
 
-// Public network port.
+// (String) Public network port.
 func (o GetDbClustersClusterOutput) PublicPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.PublicPort }).(pulumi.StringOutput)
 }
@@ -882,47 +885,47 @@ func (o GetDbClustersClusterOutput) ScaleOutStatuses() GetDbClustersClusterScale
 	return o.ApplyT(func(v GetDbClustersCluster) []GetDbClustersClusterScaleOutStatus { return v.ScaleOutStatuses }).(GetDbClustersClusterScaleOutStatusArrayOutput)
 }
 
-// The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+// The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
 func (o GetDbClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
+// (String) Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 func (o GetDbClustersClusterOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// Support fallback scheme.
+// (Int) Support fallback scheme.
 func (o GetDbClustersClusterOutput) SupportBackup() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) int { return v.SupportBackup }).(pulumi.IntOutput)
 }
 
-// The system supports http port number.
+// (Bool) The system supports http port number.
 func (o GetDbClustersClusterOutput) SupportHttpsPort() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) bool { return v.SupportHttpsPort }).(pulumi.BoolOutput)
 }
 
-// Supports Mysql, and those of the ports.
+// (Bool) Supports Mysql, and those of the ports.
 func (o GetDbClustersClusterOutput) SupportMysqlPort() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) bool { return v.SupportMysqlPort }).(pulumi.BoolOutput)
 }
 
-// Virtual Private Cloud (VPC cloud instance ID.
+// (String) Virtual Private Cloud (VPC cloud instance ID.
 func (o GetDbClustersClusterOutput) VpcCloudInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.VpcCloudInstanceId }).(pulumi.StringOutput)
 }
 
-// The VPC ID of the DBCluster.
+// (String) The VPC ID of the DBCluster.
 func (o GetDbClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id of the DBCluster.
+// (String) The vswitch id of the DBCluster.
 func (o GetDbClustersClusterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the DBCluster.
+// (String) The zone ID of the DBCluster.
 func (o GetDbClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -948,9 +951,9 @@ func (o GetDbClustersClusterArrayOutput) Index(i pulumi.IntInput) GetDbClustersC
 }
 
 type GetDbClustersClusterDbClusterAccessWhiteList struct {
-	// Whitelist group name.
+	// (String) Whitelist group name.
 	DbClusterIpArrayName string `pulumi:"dbClusterIpArrayName"`
-	// The IP address list under the whitelist group.
+	// (String) The IP address list under the whitelist group.
 	SecurityIpList string `pulumi:"securityIpList"`
 }
 
@@ -966,9 +969,9 @@ type GetDbClustersClusterDbClusterAccessWhiteListInput interface {
 }
 
 type GetDbClustersClusterDbClusterAccessWhiteListArgs struct {
-	// Whitelist group name.
+	// (String) Whitelist group name.
 	DbClusterIpArrayName pulumi.StringInput `pulumi:"dbClusterIpArrayName"`
-	// The IP address list under the whitelist group.
+	// (String) The IP address list under the whitelist group.
 	SecurityIpList pulumi.StringInput `pulumi:"securityIpList"`
 }
 
@@ -1023,12 +1026,12 @@ func (o GetDbClustersClusterDbClusterAccessWhiteListOutput) ToGetDbClustersClust
 	return o
 }
 
-// Whitelist group name.
+// (String) Whitelist group name.
 func (o GetDbClustersClusterDbClusterAccessWhiteListOutput) DbClusterIpArrayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterDbClusterAccessWhiteList) string { return v.DbClusterIpArrayName }).(pulumi.StringOutput)
 }
 
-// The IP address list under the whitelist group.
+// (String) The IP address list under the whitelist group.
 func (o GetDbClustersClusterDbClusterAccessWhiteListOutput) SecurityIpList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterDbClusterAccessWhiteList) string { return v.SecurityIpList }).(pulumi.StringOutput)
 }
@@ -1054,9 +1057,9 @@ func (o GetDbClustersClusterDbClusterAccessWhiteListArrayOutput) Index(i pulumi.
 }
 
 type GetDbClustersClusterScaleOutStatus struct {
-	// Process.
+	// (String) Process.
 	Progress string `pulumi:"progress"`
-	// Efficiency.
+	// (String) Efficiency.
 	Ratio string `pulumi:"ratio"`
 }
 
@@ -1072,9 +1075,9 @@ type GetDbClustersClusterScaleOutStatusInput interface {
 }
 
 type GetDbClustersClusterScaleOutStatusArgs struct {
-	// Process.
+	// (String) Process.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// Efficiency.
+	// (String) Efficiency.
 	Ratio pulumi.StringInput `pulumi:"ratio"`
 }
 
@@ -1129,12 +1132,12 @@ func (o GetDbClustersClusterScaleOutStatusOutput) ToGetDbClustersClusterScaleOut
 	return o
 }
 
-// Process.
+// (String) Process.
 func (o GetDbClustersClusterScaleOutStatusOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterScaleOutStatus) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// Efficiency.
+// (String) Efficiency.
 func (o GetDbClustersClusterScaleOutStatusOutput) Ratio() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterScaleOutStatus) string { return v.Ratio }).(pulumi.StringOutput)
 }
@@ -1160,9 +1163,9 @@ func (o GetDbClustersClusterScaleOutStatusArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetRegionsRegion struct {
-	// The Region ID.
+	// You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
 	RegionId string `pulumi:"regionId"`
-	// A list of available zone ids in the region_id.
+	// A list of available zone ids in the `regionId`.
 	ZoneIds []GetRegionsRegionZoneId `pulumi:"zoneIds"`
 }
 
@@ -1178,9 +1181,9 @@ type GetRegionsRegionInput interface {
 }
 
 type GetRegionsRegionArgs struct {
-	// The Region ID.
+	// You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// A list of available zone ids in the region_id.
+	// A list of available zone ids in the `regionId`.
 	ZoneIds GetRegionsRegionZoneIdArrayInput `pulumi:"zoneIds"`
 }
 
@@ -1235,12 +1238,12 @@ func (o GetRegionsRegionOutput) ToGetRegionsRegionOutputWithContext(ctx context.
 	return o
 }
 
-// The Region ID.
+// You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
 func (o GetRegionsRegionOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// A list of available zone ids in the region_id.
+// A list of available zone ids in the `regionId`.
 func (o GetRegionsRegionOutput) ZoneIds() GetRegionsRegionZoneIdArrayOutput {
 	return o.ApplyT(func(v GetRegionsRegion) []GetRegionsRegionZoneId { return v.ZoneIds }).(GetRegionsRegionZoneIdArrayOutput)
 }
@@ -1266,9 +1269,9 @@ func (o GetRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetRegionsRegionOu
 }
 
 type GetRegionsRegionZoneId struct {
-	// Whether to support vpc network.
+	// (Bool) Whether to support vpc network.
 	VpcEnabled bool `pulumi:"vpcEnabled"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1284,9 +1287,9 @@ type GetRegionsRegionZoneIdInput interface {
 }
 
 type GetRegionsRegionZoneIdArgs struct {
-	// Whether to support vpc network.
+	// (Bool) Whether to support vpc network.
 	VpcEnabled pulumi.BoolInput `pulumi:"vpcEnabled"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1341,12 +1344,12 @@ func (o GetRegionsRegionZoneIdOutput) ToGetRegionsRegionZoneIdOutputWithContext(
 	return o
 }
 
-// Whether to support vpc network.
+// (Bool) Whether to support vpc network.
 func (o GetRegionsRegionZoneIdOutput) VpcEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRegionsRegionZoneId) bool { return v.VpcEnabled }).(pulumi.BoolOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetRegionsRegionZoneIdOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegionZoneId) string { return v.ZoneId }).(pulumi.StringOutput)
 }

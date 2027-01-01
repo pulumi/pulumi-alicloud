@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAcceleratorSpareIpAttachmentsResult {
     /**
-     * @return The ID of the global acceleration instance.
+     * @return (String) The ID of the global acceleration instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+     * @return A list of Ga Accelerator Spare Ip Attachments.
      * 
      */
     private List<GetAcceleratorSpareIpAttachmentsAttachment> attachments;
@@ -32,21 +32,21 @@ public final class GetAcceleratorSpareIpAttachmentsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
+     * @return (String) The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
      * 
      */
     private @Nullable String status;
 
     private GetAcceleratorSpareIpAttachmentsResult() {}
     /**
-     * @return The ID of the global acceleration instance.
+     * @return (String) The ID of the global acceleration instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+     * @return A list of Ga Accelerator Spare Ip Attachments.
      * 
      */
     public List<GetAcceleratorSpareIpAttachmentsAttachment> attachments() {
@@ -66,7 +66,7 @@ public final class GetAcceleratorSpareIpAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
+     * @return (String) The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
      * 
      */
     public Optional<String> status() {

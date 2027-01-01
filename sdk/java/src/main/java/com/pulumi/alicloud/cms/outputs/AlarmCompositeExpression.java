@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlarmCompositeExpression {
     /**
-     * @return The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+     * @return The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
      * 
      */
     private @Nullable String expressionListJoin;
@@ -42,7 +42,7 @@ public final class AlarmCompositeExpression {
 
     private AlarmCompositeExpression() {}
     /**
-     * @return The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+     * @return The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
      * 
      */
     public Optional<String> expressionListJoin() {

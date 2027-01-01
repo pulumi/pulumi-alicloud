@@ -34,14 +34,14 @@ public final class BucketCorsCorsRuleArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+     * The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
      * 
      */
     @Import(name="allowedMethods", required=true)
     private Output<List<String>> allowedMethods;
 
     /**
-     * @return The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+     * @return The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
      * 
      */
     public Output<List<String>> allowedMethods() {
@@ -153,7 +153,7 @@ public final class BucketCorsCorsRuleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param allowedMethods The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+         * @param allowedMethods The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class BucketCorsCorsRuleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param allowedMethods The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+         * @param allowedMethods The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class BucketCorsCorsRuleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param allowedMethods The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+         * @param allowedMethods The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
          * 
          * @return builder
          * 

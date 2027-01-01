@@ -14,7 +14,7 @@ import (
 
 // Provides a MHUB App resource.
 //
-// For information about MHUB App and how to use it, see [What is App](https://help.aliyun.com/product/65109.html).
+// For information about MHUB App and how to use it, see [What is App](https://www.alibabacloud.com/help).
 //
 // > **NOTE:** Available since v1.138.0+.
 //
@@ -77,13 +77,17 @@ type App struct {
 
 	// AppName.
 	AppName pulumi.StringOutput `pulumi:"appName"`
-	// The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// The app id of iOS. It conflicts with `packageName`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	BundleId pulumi.StringPtrOutput `pulumi:"bundleId"`
 	// Base64 string of picture.
 	EncodedIcon pulumi.StringPtrOutput `pulumi:"encodedIcon"`
 	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId pulumi.StringOutput `pulumi:"industryId"`
-	// Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// Android App package name. It conflicts with `bundleId`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	PackageName pulumi.StringPtrOutput `pulumi:"packageName"`
 	// The ID of the Product.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
@@ -132,13 +136,17 @@ func GetApp(ctx *pulumi.Context,
 type appState struct {
 	// AppName.
 	AppName *string `pulumi:"appName"`
-	// The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// The app id of iOS. It conflicts with `packageName`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	BundleId *string `pulumi:"bundleId"`
 	// Base64 string of picture.
 	EncodedIcon *string `pulumi:"encodedIcon"`
 	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId *string `pulumi:"industryId"`
-	// Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// Android App package name. It conflicts with `bundleId`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	PackageName *string `pulumi:"packageName"`
 	// The ID of the Product.
 	ProductId *string `pulumi:"productId"`
@@ -149,13 +157,17 @@ type appState struct {
 type AppState struct {
 	// AppName.
 	AppName pulumi.StringPtrInput
-	// The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// The app id of iOS. It conflicts with `packageName`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	BundleId pulumi.StringPtrInput
 	// Base64 string of picture.
 	EncodedIcon pulumi.StringPtrInput
 	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId pulumi.StringPtrInput
-	// Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// Android App package name. It conflicts with `bundleId`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	PackageName pulumi.StringPtrInput
 	// The ID of the Product.
 	ProductId pulumi.StringPtrInput
@@ -176,13 +188,17 @@ func AppExists(ctx *pulumi.Context,
 type appArgs struct {
 	// AppName.
 	AppName string `pulumi:"appName"`
-	// The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// The app id of iOS. It conflicts with `packageName`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	BundleId *string `pulumi:"bundleId"`
 	// Base64 string of picture.
 	EncodedIcon *string `pulumi:"encodedIcon"`
 	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId *string `pulumi:"industryId"`
-	// Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// Android App package name. It conflicts with `bundleId`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	PackageName *string `pulumi:"packageName"`
 	// The ID of the Product.
 	ProductId string `pulumi:"productId"`
@@ -194,13 +210,17 @@ type appArgs struct {
 type AppArgs struct {
 	// AppName.
 	AppName pulumi.StringInput
-	// The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// The app id of iOS. It conflicts with `packageName`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	BundleId pulumi.StringPtrInput
 	// Base64 string of picture.
 	EncodedIcon pulumi.StringPtrInput
 	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId pulumi.StringPtrInput
-	// Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// Android App package name. It conflicts with `bundleId`.
+	//
+	// > **NOTE:** Either `bundleId` or `packageName` must be set.
 	PackageName pulumi.StringPtrInput
 	// The ID of the Product.
 	ProductId pulumi.StringInput
@@ -300,7 +320,9 @@ func (o AppOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.AppName }).(pulumi.StringOutput)
 }
 
-// The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+// The app id of iOS. It conflicts with `packageName`.
+//
+// > **NOTE:** Either `bundleId` or `packageName` must be set.
 func (o AppOutput) BundleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *App) pulumi.StringPtrOutput { return v.BundleId }).(pulumi.StringPtrOutput)
 }
@@ -315,7 +337,9 @@ func (o AppOutput) IndustryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.IndustryId }).(pulumi.StringOutput)
 }
 
-// Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+// Android App package name. It conflicts with `bundleId`.
+//
+// > **NOTE:** Either `bundleId` or `packageName` must be set.
 func (o AppOutput) PackageName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *App) pulumi.StringPtrOutput { return v.PackageName }).(pulumi.StringPtrOutput)
 }

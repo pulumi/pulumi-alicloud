@@ -14,21 +14,27 @@ namespace Pulumi.AliCloud.Brain.Outputs
     public sealed class GetIndustrialPidLoopsLoopResult
     {
         /// <summary>
-        /// The ID of the Pid Loop.
+        /// (String) The ID of the Pid Loop.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) The configuration of Pid Loop.
+        /// </summary>
         public readonly string PidLoopConfiguration;
         /// <summary>
-        /// The dcs type of Pid Loop.
+        /// (String) The dcs type of Pid Loop.
         /// </summary>
         public readonly string PidLoopDcsType;
+        /// <summary>
+        /// (String) The description of Pid Loop.
+        /// </summary>
         public readonly string PidLoopDesc;
         /// <summary>
-        /// The ID of the Pid Loop.
+        /// (String) The ID of the Pid Loop.
         /// </summary>
         public readonly string PidLoopId;
         /// <summary>
-        /// Whether is crucial Pid Loop.
+        /// (Bool) Whether is crucial Pid Loop.
         /// </summary>
         public readonly bool PidLoopIsCrucial;
         /// <summary>
@@ -36,7 +42,7 @@ namespace Pulumi.AliCloud.Brain.Outputs
         /// </summary>
         public readonly string PidLoopName;
         /// <summary>
-        /// The type of Pid Loop.
+        /// (String) The type of Pid Loop.
         /// </summary>
         public readonly string PidLoopType;
         /// <summary>
@@ -44,7 +50,7 @@ namespace Pulumi.AliCloud.Brain.Outputs
         /// </summary>
         public readonly string PidProjectId;
         /// <summary>
-        /// The status of Pid Loop.
+        /// The status of Pid Loop. Valid values: `0`, `1`.
         /// </summary>
         public readonly string Status;
 

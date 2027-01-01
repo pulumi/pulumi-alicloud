@@ -91,11 +91,11 @@ import (
 type HanaInstance struct {
 	pulumi.CustomResourceState
 
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
 	AlertSetting pulumi.StringOutput `pulumi:"alertSetting"`
 	// The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
 	EcsInstanceIds pulumi.StringArrayOutput `pulumi:"ecsInstanceIds"`
-	// The id of the Hana Instance.
+	// (String) The id of the Hana Instance.
 	HanaInstanceId pulumi.StringOutput `pulumi:"hanaInstanceId"`
 	// The name of the SAP HANA instance.
 	HanaName pulumi.StringPtrOutput `pulumi:"hanaName"`
@@ -109,7 +109,7 @@ type HanaInstance struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The security identifier (SID) of the SAP HANA database.
 	Sid pulumi.StringPtrOutput `pulumi:"sid"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
 	UseSsl pulumi.BoolPtrOutput `pulumi:"useSsl"`
@@ -161,11 +161,11 @@ func GetHanaInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HanaInstance resources.
 type hanaInstanceState struct {
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
 	AlertSetting *string `pulumi:"alertSetting"`
 	// The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
 	EcsInstanceIds []string `pulumi:"ecsInstanceIds"`
-	// The id of the Hana Instance.
+	// (String) The id of the Hana Instance.
 	HanaInstanceId *string `pulumi:"hanaInstanceId"`
 	// The name of the SAP HANA instance.
 	HanaName *string `pulumi:"hanaName"`
@@ -179,7 +179,7 @@ type hanaInstanceState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The security identifier (SID) of the SAP HANA database.
 	Sid *string `pulumi:"sid"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
 	UseSsl *bool `pulumi:"useSsl"`
@@ -192,11 +192,11 @@ type hanaInstanceState struct {
 }
 
 type HanaInstanceState struct {
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
 	AlertSetting pulumi.StringPtrInput
 	// The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
 	EcsInstanceIds pulumi.StringArrayInput
-	// The id of the Hana Instance.
+	// (String) The id of the Hana Instance.
 	HanaInstanceId pulumi.StringPtrInput
 	// The name of the SAP HANA instance.
 	HanaName pulumi.StringPtrInput
@@ -210,7 +210,7 @@ type HanaInstanceState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The security identifier (SID) of the SAP HANA database.
 	Sid pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
 	UseSsl pulumi.BoolPtrInput
@@ -233,7 +233,7 @@ func HanaInstanceExists(ctx *pulumi.Context,
 }
 
 type hanaInstanceArgs struct {
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
 	AlertSetting *string `pulumi:"alertSetting"`
 	// The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
 	EcsInstanceIds []string `pulumi:"ecsInstanceIds"`
@@ -261,7 +261,7 @@ type hanaInstanceArgs struct {
 
 // The set of arguments for constructing a HanaInstance resource.
 type HanaInstanceArgs struct {
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
 	AlertSetting pulumi.StringPtrInput
 	// The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
 	EcsInstanceIds pulumi.StringArrayInput
@@ -374,7 +374,7 @@ func (o HanaInstanceOutput) ToHanaInstanceOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
 func (o HanaInstanceOutput) AlertSetting() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaInstance) pulumi.StringOutput { return v.AlertSetting }).(pulumi.StringOutput)
 }
@@ -384,7 +384,7 @@ func (o HanaInstanceOutput) EcsInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HanaInstance) pulumi.StringArrayOutput { return v.EcsInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// The id of the Hana Instance.
+// (String) The id of the Hana Instance.
 func (o HanaInstanceOutput) HanaInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaInstance) pulumi.StringOutput { return v.HanaInstanceId }).(pulumi.StringOutput)
 }
@@ -419,7 +419,7 @@ func (o HanaInstanceOutput) Sid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HanaInstance) pulumi.StringPtrOutput { return v.Sid }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o HanaInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

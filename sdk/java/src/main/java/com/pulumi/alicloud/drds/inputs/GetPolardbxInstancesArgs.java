@@ -63,14 +63,14 @@ public final class GetPolardbxInstancesArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+     * Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
      * 
      */
     @Import(name="pageNumber")
     private @Nullable Output<Integer> pageNumber;
 
     /**
-     * @return Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+     * @return Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
      * 
      */
     public Optional<Output<Integer>> pageNumber() {
@@ -78,14 +78,14 @@ public final class GetPolardbxInstancesArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+     * Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
      * 
      */
     @Import(name="pageSize")
     private @Nullable Output<Integer> pageSize;
 
     /**
-     * @return Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+     * @return Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
      * 
      */
     public Optional<Output<Integer>> pageSize() {
@@ -226,7 +226,7 @@ public final class GetPolardbxInstancesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param pageNumber Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+         * @param pageNumber Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class GetPolardbxInstancesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param pageNumber Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+         * @param pageNumber Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class GetPolardbxInstancesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param pageSize Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+         * @param pageSize Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class GetPolardbxInstancesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param pageSize Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+         * @param pageSize Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
          * 
          * @return builder
          * 

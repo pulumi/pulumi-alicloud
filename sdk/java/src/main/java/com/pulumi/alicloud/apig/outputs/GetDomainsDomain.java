@@ -14,57 +14,57 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomain {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. CA certificate identifier.
+     * @return (String) CA certificate identifier.
      * 
      */
     private String caCertIdentifier;
     /**
-     * @return tls cert identifier.
+     * @return (String) tls cert identifier.
      * 
      */
     private String certIdentifier;
     /**
-     * @return client CA certificate.
+     * @return (String) client CA certificate.
      * 
      */
     private String clientCaCert;
     /**
-     * @return domain id.
+     * @return (String) domain id.
      * 
      */
     private String domainId;
     /**
-     * @return domain name.
+     * @return (String) domain name.
      * 
      */
     private String domainName;
     /**
-     * @return domain scope.
+     * @return (String) domain scope.
      * 
      */
     private String domainScope;
     /**
-     * @return Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+     * @return (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
      * 
      */
     private Boolean forceHttps;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether to enable http2 settings.
+     * @return (String) Whether to enable http2 settings.
      * 
      */
     private String http2Option;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Whether to enable mTLS mutual authentication.
+     * @return (Bool) Whether to enable mTLS mutual authentication.
      * 
      */
     private Boolean mTlsEnabled;
     /**
-     * @return Protocol, HTTP/HTTPS.
+     * @return (String) Protocol, HTTP/HTTPS.
      * 
      */
     private String protocol;
@@ -74,94 +74,94 @@ public final class GetDomainsDomain {
      */
     private String resourceGroupId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. TlsCipherSuitesConfig.
+     * @return TlsCipherSuitesConfig.
      * 
      */
     private List<GetDomainsDomainTlsCipherSuitesConfig> tlsCipherSuitesConfigs;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The maximum version of the TLS protocol.
+     * @return (String) The maximum version of the TLS protocol.
      * 
      */
     private String tlsMax;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The minimum version of the TLS protocol.
+     * @return (String) The minimum version of the TLS protocol.
      * 
      */
     private String tlsMin;
 
     private GetDomainsDomain() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. CA certificate identifier.
+     * @return (String) CA certificate identifier.
      * 
      */
     public String caCertIdentifier() {
         return this.caCertIdentifier;
     }
     /**
-     * @return tls cert identifier.
+     * @return (String) tls cert identifier.
      * 
      */
     public String certIdentifier() {
         return this.certIdentifier;
     }
     /**
-     * @return client CA certificate.
+     * @return (String) client CA certificate.
      * 
      */
     public String clientCaCert() {
         return this.clientCaCert;
     }
     /**
-     * @return domain id.
+     * @return (String) domain id.
      * 
      */
     public String domainId() {
         return this.domainId;
     }
     /**
-     * @return domain name.
+     * @return (String) domain name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return domain scope.
+     * @return (String) domain scope.
      * 
      */
     public String domainScope() {
         return this.domainScope;
     }
     /**
-     * @return Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+     * @return (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
      * 
      */
     public Boolean forceHttps() {
         return this.forceHttps;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether to enable http2 settings.
+     * @return (String) Whether to enable http2 settings.
      * 
      */
     public String http2Option() {
         return this.http2Option;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to enable mTLS mutual authentication.
+     * @return (Bool) Whether to enable mTLS mutual authentication.
      * 
      */
     public Boolean mTlsEnabled() {
         return this.mTlsEnabled;
     }
     /**
-     * @return Protocol, HTTP/HTTPS.
+     * @return (String) Protocol, HTTP/HTTPS.
      * 
      */
     public String protocol() {
@@ -175,21 +175,21 @@ public final class GetDomainsDomain {
         return this.resourceGroupId;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. TlsCipherSuitesConfig.
+     * @return TlsCipherSuitesConfig.
      * 
      */
     public List<GetDomainsDomainTlsCipherSuitesConfig> tlsCipherSuitesConfigs() {
         return this.tlsCipherSuitesConfigs;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The maximum version of the TLS protocol.
+     * @return (String) The maximum version of the TLS protocol.
      * 
      */
     public String tlsMax() {
         return this.tlsMax;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The minimum version of the TLS protocol.
+     * @return (String) The minimum version of the TLS protocol.
      * 
      */
     public String tlsMin() {

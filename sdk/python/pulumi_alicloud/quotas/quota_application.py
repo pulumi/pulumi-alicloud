@@ -36,20 +36,18 @@ class QuotaApplicationArgs:
         The set of arguments for constructing a QuotaApplication resource.
 
         :param pulumi.Input[_builtins.float] desire_value: The desire value of the quota application.
-        :param pulumi.Input[_builtins.str] product_code: The product code.
+        :param pulumi.Input[_builtins.str] product_code: The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         :param pulumi.Input[_builtins.str] quota_action_code: The ID of quota action.
         :param pulumi.Input[_builtins.str] reason: The reason of the quota application.
         :param pulumi.Input[_builtins.str] audit_mode: This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-               - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-               - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+               - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+               - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         :param pulumi.Input[Sequence[pulumi.Input['QuotaApplicationDimensionArgs']]] dimensions: QuotaDimensions. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective_time: The effective time of the quota application.
         :param pulumi.Input[_builtins.str] env_language: The language of the quota alert notification. Value:
-               - zh (default): Chinese.
-               - en: English.
         :param pulumi.Input[_builtins.str] expire_time: The expired time of the quota application.
-        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
-        :param pulumi.Input[_builtins.str] quota_category: The quota type.
+        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
+        :param pulumi.Input[_builtins.str] quota_category: The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
                - CommonQuota (default): Generic quota.
                - FlowControl:API rate quota.
                - WhiteListLabel: Equity quota.
@@ -89,7 +87,7 @@ class QuotaApplicationArgs:
     @pulumi.getter(name="productCode")
     def product_code(self) -> pulumi.Input[_builtins.str]:
         """
-        The product code.
+        The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         """
         return pulumi.get(self, "product_code")
 
@@ -126,8 +124,8 @@ class QuotaApplicationArgs:
     def audit_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-        - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-        - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+        - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         """
         return pulumi.get(self, "audit_mode")
 
@@ -164,8 +162,6 @@ class QuotaApplicationArgs:
     def env_language(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The language of the quota alert notification. Value:
-        - zh (default): Chinese.
-        - en: English.
         """
         return pulumi.get(self, "env_language")
 
@@ -189,7 +185,7 @@ class QuotaApplicationArgs:
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+        Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
         """
         return pulumi.get(self, "notice_type")
 
@@ -201,7 +197,7 @@ class QuotaApplicationArgs:
     @pulumi.getter(name="quotaCategory")
     def quota_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The quota type.
+        The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
         - CommonQuota (default): Generic quota.
         - FlowControl:API rate quota.
         - WhiteListLabel: Equity quota.
@@ -237,31 +233,29 @@ class _QuotaApplicationState:
         """
         Input properties used for looking up and filtering QuotaApplication resources.
 
-        :param pulumi.Input[_builtins.str] approve_value: The approve value of the quota application.
+        :param pulumi.Input[_builtins.str] approve_value: (String) The approve value of the quota application.
         :param pulumi.Input[_builtins.str] audit_mode: This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-               - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-               - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
-        :param pulumi.Input[_builtins.str] audit_reason: The audit reason.
-        :param pulumi.Input[_builtins.str] create_time: Resource attribute field representing creation time.
+               - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+               - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        :param pulumi.Input[_builtins.str] audit_reason: (String) The audit reason.
+        :param pulumi.Input[_builtins.str] create_time: (String) Resource attribute field representing creation time.
         :param pulumi.Input[_builtins.float] desire_value: The desire value of the quota application.
         :param pulumi.Input[Sequence[pulumi.Input['QuotaApplicationDimensionArgs']]] dimensions: QuotaDimensions. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective_time: The effective time of the quota application.
         :param pulumi.Input[_builtins.str] env_language: The language of the quota alert notification. Value:
-               - zh (default): Chinese.
-               - en: English.
         :param pulumi.Input[_builtins.str] expire_time: The expired time of the quota application.
-        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
-        :param pulumi.Input[_builtins.str] product_code: The product code.
+        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
+        :param pulumi.Input[_builtins.str] product_code: The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         :param pulumi.Input[_builtins.str] quota_action_code: The ID of quota action.
-        :param pulumi.Input[_builtins.str] quota_category: The quota type.
+        :param pulumi.Input[_builtins.str] quota_category: The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
                - CommonQuota (default): Generic quota.
                - FlowControl:API rate quota.
                - WhiteListLabel: Equity quota.
-        :param pulumi.Input[_builtins.str] quota_description: The description of the quota application.
-        :param pulumi.Input[_builtins.str] quota_name: The name of the quota application.
-        :param pulumi.Input[_builtins.str] quota_unit: The unit of the quota application.
+        :param pulumi.Input[_builtins.str] quota_description: (String) The description of the quota application.
+        :param pulumi.Input[_builtins.str] quota_name: (String) The name of the quota application.
+        :param pulumi.Input[_builtins.str] quota_unit: (String) The unit of the quota application.
         :param pulumi.Input[_builtins.str] reason: The reason of the quota application.
-        :param pulumi.Input[_builtins.str] status: Application Status:
+        :param pulumi.Input[_builtins.str] status: (String) Application Status:
                - Disagree: reject.
                - Agree: Approved.
                - Process: under review.
@@ -308,7 +302,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="approveValue")
     def approve_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The approve value of the quota application.
+        (String) The approve value of the quota application.
         """
         return pulumi.get(self, "approve_value")
 
@@ -321,8 +315,8 @@ class _QuotaApplicationState:
     def audit_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-        - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-        - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+        - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         """
         return pulumi.get(self, "audit_mode")
 
@@ -334,7 +328,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="auditReason")
     def audit_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The audit reason.
+        (String) The audit reason.
         """
         return pulumi.get(self, "audit_reason")
 
@@ -346,7 +340,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute field representing creation time.
+        (String) Resource attribute field representing creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -395,8 +389,6 @@ class _QuotaApplicationState:
     def env_language(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The language of the quota alert notification. Value:
-        - zh (default): Chinese.
-        - en: English.
         """
         return pulumi.get(self, "env_language")
 
@@ -420,7 +412,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+        Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
         """
         return pulumi.get(self, "notice_type")
 
@@ -432,7 +424,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="productCode")
     def product_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The product code.
+        The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         """
         return pulumi.get(self, "product_code")
 
@@ -456,7 +448,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="quotaCategory")
     def quota_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The quota type.
+        The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
         - CommonQuota (default): Generic quota.
         - FlowControl:API rate quota.
         - WhiteListLabel: Equity quota.
@@ -471,7 +463,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the quota application.
+        (String) The description of the quota application.
         """
         return pulumi.get(self, "quota_description")
 
@@ -483,7 +475,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the quota application.
+        (String) The name of the quota application.
         """
         return pulumi.get(self, "quota_name")
 
@@ -495,7 +487,7 @@ class _QuotaApplicationState:
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the quota application.
+        (String) The unit of the quota application.
         """
         return pulumi.get(self, "quota_unit")
 
@@ -519,7 +511,7 @@ class _QuotaApplicationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application Status:
+        (String) Application Status:
         - Disagree: reject.
         - Agree: Approved.
         - Process: under review.
@@ -569,7 +561,9 @@ class QuotaApplication(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.quotas.QuotaApplication("default",
+        default = alicloud.quotas.get_quotas(product_code="gws",
+            quota_action_code="q_desktop-count")
+        default_quota_application = alicloud.quotas.QuotaApplication("default",
             quota_action_code="q_desktop-count",
             product_code="gws",
             quota_category="CommonQuota",
@@ -578,8 +572,8 @@ class QuotaApplication(pulumi.CustomResource):
                 "key": "regionId",
                 "value": "cn-hangzhou",
             }],
-            desire_value=float(1001),
-            reason="测试",
+            desire_value=output(default.quotas[0].applicable_ranges[0]).apply(lambda x: float(x)),
+            reason="test",
             env_language="zh")
         ```
 
@@ -601,19 +595,17 @@ class QuotaApplication(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] audit_mode: This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-               - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-               - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+               - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+               - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         :param pulumi.Input[_builtins.float] desire_value: The desire value of the quota application.
         :param pulumi.Input[Sequence[pulumi.Input[Union['QuotaApplicationDimensionArgs', 'QuotaApplicationDimensionArgsDict', 'outputs.QuotaApplicationDimension']]]] dimensions: QuotaDimensions. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective_time: The effective time of the quota application.
         :param pulumi.Input[_builtins.str] env_language: The language of the quota alert notification. Value:
-               - zh (default): Chinese.
-               - en: English.
         :param pulumi.Input[_builtins.str] expire_time: The expired time of the quota application.
-        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
-        :param pulumi.Input[_builtins.str] product_code: The product code.
+        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
+        :param pulumi.Input[_builtins.str] product_code: The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         :param pulumi.Input[_builtins.str] quota_action_code: The ID of quota action.
-        :param pulumi.Input[_builtins.str] quota_category: The quota type.
+        :param pulumi.Input[_builtins.str] quota_category: The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
                - CommonQuota (default): Generic quota.
                - FlowControl:API rate quota.
                - WhiteListLabel: Equity quota.
@@ -644,7 +636,9 @@ class QuotaApplication(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.quotas.QuotaApplication("default",
+        default = alicloud.quotas.get_quotas(product_code="gws",
+            quota_action_code="q_desktop-count")
+        default_quota_application = alicloud.quotas.QuotaApplication("default",
             quota_action_code="q_desktop-count",
             product_code="gws",
             quota_category="CommonQuota",
@@ -653,8 +647,8 @@ class QuotaApplication(pulumi.CustomResource):
                 "key": "regionId",
                 "value": "cn-hangzhou",
             }],
-            desire_value=float(1001),
-            reason="测试",
+            desire_value=output(default.quotas[0].applicable_ranges[0]).apply(lambda x: float(x)),
+            reason="test",
             env_language="zh")
         ```
 
@@ -769,31 +763,29 @@ class QuotaApplication(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] approve_value: The approve value of the quota application.
+        :param pulumi.Input[_builtins.str] approve_value: (String) The approve value of the quota application.
         :param pulumi.Input[_builtins.str] audit_mode: This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-               - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-               - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
-        :param pulumi.Input[_builtins.str] audit_reason: The audit reason.
-        :param pulumi.Input[_builtins.str] create_time: Resource attribute field representing creation time.
+               - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+               - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        :param pulumi.Input[_builtins.str] audit_reason: (String) The audit reason.
+        :param pulumi.Input[_builtins.str] create_time: (String) Resource attribute field representing creation time.
         :param pulumi.Input[_builtins.float] desire_value: The desire value of the quota application.
         :param pulumi.Input[Sequence[pulumi.Input[Union['QuotaApplicationDimensionArgs', 'QuotaApplicationDimensionArgsDict', 'outputs.QuotaApplicationDimension']]]] dimensions: QuotaDimensions. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective_time: The effective time of the quota application.
         :param pulumi.Input[_builtins.str] env_language: The language of the quota alert notification. Value:
-               - zh (default): Chinese.
-               - en: English.
         :param pulumi.Input[_builtins.str] expire_time: The expired time of the quota application.
-        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
-        :param pulumi.Input[_builtins.str] product_code: The product code.
+        :param pulumi.Input[_builtins.int] notice_type: Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
+        :param pulumi.Input[_builtins.str] product_code: The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         :param pulumi.Input[_builtins.str] quota_action_code: The ID of quota action.
-        :param pulumi.Input[_builtins.str] quota_category: The quota type.
+        :param pulumi.Input[_builtins.str] quota_category: The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
                - CommonQuota (default): Generic quota.
                - FlowControl:API rate quota.
                - WhiteListLabel: Equity quota.
-        :param pulumi.Input[_builtins.str] quota_description: The description of the quota application.
-        :param pulumi.Input[_builtins.str] quota_name: The name of the quota application.
-        :param pulumi.Input[_builtins.str] quota_unit: The unit of the quota application.
+        :param pulumi.Input[_builtins.str] quota_description: (String) The description of the quota application.
+        :param pulumi.Input[_builtins.str] quota_name: (String) The name of the quota application.
+        :param pulumi.Input[_builtins.str] quota_unit: (String) The unit of the quota application.
         :param pulumi.Input[_builtins.str] reason: The reason of the quota application.
-        :param pulumi.Input[_builtins.str] status: Application Status:
+        :param pulumi.Input[_builtins.str] status: (String) Application Status:
                - Disagree: reject.
                - Agree: Approved.
                - Process: under review.
@@ -869,7 +861,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="approveValue")
     def approve_value(self) -> pulumi.Output[_builtins.str]:
         """
-        The approve value of the quota application.
+        (String) The approve value of the quota application.
         """
         return pulumi.get(self, "approve_value")
 
@@ -878,8 +870,8 @@ class QuotaApplication(pulumi.CustomResource):
     def audit_mode(self) -> pulumi.Output[_builtins.str]:
         """
         This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-        - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-        - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+        - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         """
         return pulumi.get(self, "audit_mode")
 
@@ -887,7 +879,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="auditReason")
     def audit_reason(self) -> pulumi.Output[_builtins.str]:
         """
-        The audit reason.
+        (String) The audit reason.
         """
         return pulumi.get(self, "audit_reason")
 
@@ -895,7 +887,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource attribute field representing creation time.
+        (String) Resource attribute field representing creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -928,8 +920,6 @@ class QuotaApplication(pulumi.CustomResource):
     def env_language(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The language of the quota alert notification. Value:
-        - zh (default): Chinese.
-        - en: English.
         """
         return pulumi.get(self, "env_language")
 
@@ -945,7 +935,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> pulumi.Output[_builtins.int]:
         """
-        Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+        Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
         """
         return pulumi.get(self, "notice_type")
 
@@ -953,7 +943,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="productCode")
     def product_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The product code.
+        The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         """
         return pulumi.get(self, "product_code")
 
@@ -969,7 +959,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="quotaCategory")
     def quota_category(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The quota type.
+        The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
         - CommonQuota (default): Generic quota.
         - FlowControl:API rate quota.
         - WhiteListLabel: Equity quota.
@@ -980,7 +970,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> pulumi.Output[_builtins.str]:
         """
-        The description of the quota application.
+        (String) The description of the quota application.
         """
         return pulumi.get(self, "quota_description")
 
@@ -988,7 +978,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the quota application.
+        (String) The name of the quota application.
         """
         return pulumi.get(self, "quota_name")
 
@@ -996,7 +986,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> pulumi.Output[_builtins.str]:
         """
-        The unit of the quota application.
+        (String) The unit of the quota application.
         """
         return pulumi.get(self, "quota_unit")
 
@@ -1012,7 +1002,7 @@ class QuotaApplication(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Application Status:
+        (String) Application Status:
         - Disagree: reject.
         - Agree: Approved.
         - Process: under review.

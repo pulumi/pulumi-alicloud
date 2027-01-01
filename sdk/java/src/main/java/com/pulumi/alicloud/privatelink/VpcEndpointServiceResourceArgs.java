@@ -18,6 +18,21 @@ public final class VpcEndpointServiceResourceArgs extends com.pulumi.resources.R
     public static final VpcEndpointServiceResourceArgs Empty = new VpcEndpointServiceResourceArgs();
 
     /**
+     * Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     * 
+     */
+    @Import(name="autoAllocatedEnabled")
+    private @Nullable Output<Boolean> autoAllocatedEnabled;
+
+    /**
+     * @return Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     * 
+     */
+    public Optional<Output<Boolean>> autoAllocatedEnabled() {
+        return Optional.ofNullable(this.autoAllocatedEnabled);
+    }
+
+    /**
      * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
      * 
      */
@@ -95,6 +110,7 @@ public final class VpcEndpointServiceResourceArgs extends com.pulumi.resources.R
     private VpcEndpointServiceResourceArgs() {}
 
     private VpcEndpointServiceResourceArgs(VpcEndpointServiceResourceArgs $) {
+        this.autoAllocatedEnabled = $.autoAllocatedEnabled;
         this.dryRun = $.dryRun;
         this.resourceId = $.resourceId;
         this.resourceType = $.resourceType;
@@ -118,6 +134,27 @@ public final class VpcEndpointServiceResourceArgs extends com.pulumi.resources.R
 
         public Builder(VpcEndpointServiceResourceArgs defaults) {
             $ = new VpcEndpointServiceResourceArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param autoAllocatedEnabled Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoAllocatedEnabled(@Nullable Output<Boolean> autoAllocatedEnabled) {
+            $.autoAllocatedEnabled = autoAllocatedEnabled;
+            return this;
+        }
+
+        /**
+         * @param autoAllocatedEnabled Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoAllocatedEnabled(Boolean autoAllocatedEnabled) {
+            return autoAllocatedEnabled(Output.of(autoAllocatedEnabled));
         }
 
         /**

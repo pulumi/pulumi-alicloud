@@ -99,15 +99,15 @@ export interface GetDBClusterLakeVersionsResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
     /**
-     * A list of Adb Db Clusters. Each element contains the following attributes:
+     * A list of Adb Db Clusters.
      */
     readonly versions: outputs.adb.GetDBClusterLakeVersionsVersion[];
 }

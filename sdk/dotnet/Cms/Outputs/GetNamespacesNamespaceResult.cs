@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetNamespacesNamespaceResult
     {
         /// <summary>
-        /// Create the timestamp of the indicator warehouse.
+        /// (String) Create the timestamp of the indicator warehouse.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Description of indicator warehouse.
+        /// (String) Description of indicator warehouse.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Namespace.
+        /// (String) The ID of the Namespace.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The timestamp of the last modification indicator warehouse.
+        /// (String) The timestamp of the last modification indicator warehouse.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// Indicator warehouse name.
+        /// (String) Indicator warehouse name.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The ID of the Namespace.
+        /// (String) The ID of the Namespace.
         /// </summary>
         public readonly string NamespaceId;
         /// <summary>
-        /// Data storage duration.
+        /// (String) Data storage duration.
         /// </summary>
         public readonly string Specification;
 

@@ -108,7 +108,7 @@ export class AutoSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly copyEncryptionConfiguration: pulumi.Output<outputs.ecs.AutoSnapshotPolicyCopyEncryptionConfiguration | undefined>;
     /**
-     * (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+     * (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -122,7 +122,7 @@ export class AutoSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * (Available since v1.236.0) The region ID of the automatic snapshot policy.
+     * (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -139,7 +139,7 @@ export class AutoSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly retentionDays: pulumi.Output<number>;
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -253,7 +253,7 @@ export interface AutoSnapshotPolicyState {
      */
     copyEncryptionConfiguration?: pulumi.Input<inputs.ecs.AutoSnapshotPolicyCopyEncryptionConfiguration | undefined>;
     /**
-     * (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+     * (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface AutoSnapshotPolicyState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.236.0) The region ID of the automatic snapshot policy.
+     * (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -284,7 +284,7 @@ export interface AutoSnapshotPolicyState {
      */
     retentionDays?: pulumi.Input<number | undefined>;
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      */
     status?: pulumi.Input<string | undefined>;
     /**

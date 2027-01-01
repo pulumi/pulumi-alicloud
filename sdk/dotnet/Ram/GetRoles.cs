@@ -259,7 +259,9 @@ namespace Pulumi.AliCloud.Ram
         public string? PolicyName { get; set; }
 
         /// <summary>
-        /// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `PolicyType` takes effect only when `PolicyName` is set.
+        /// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+        /// 
+        /// &gt; **NOTE:** `PolicyType` takes effect only when `PolicyName` is set.
         /// </summary>
         [Input("policyType")]
         public string? PolicyType { get; set; }
@@ -315,7 +317,9 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `PolicyType` takes effect only when `PolicyName` is set.
+        /// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+        /// 
+        /// &gt; **NOTE:** `PolicyType` takes effect only when `PolicyName` is set.
         /// </summary>
         [Input("policyType")]
         public Input<string>? PolicyType { get; set; }
@@ -349,18 +353,18 @@ namespace Pulumi.AliCloud.Ram
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Available since v1.42.0) A list of Role names.
+        /// (List, Available since v1.42.0) A list of Role names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? PolicyName;
         public readonly string? PolicyType;
         /// <summary>
-        /// A list of Role. Each element contains the following attributes:
+        /// A list of Role.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRolesRoleResult> Roles;
         /// <summary>
-        /// (Available since v1.262.1) The tags of the RAM role.
+        /// (Map, Available since v1.262.1) The tags of the RAM role.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

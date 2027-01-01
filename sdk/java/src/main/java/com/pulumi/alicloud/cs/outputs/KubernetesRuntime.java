@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class KubernetesRuntime {
     /**
-     * @return The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+     * @return The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
      * 
      */
     private @Nullable String name;
@@ -26,7 +26,7 @@ public final class KubernetesRuntime {
 
     private KubernetesRuntime() {}
     /**
-     * @return The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+     * @return The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
      * 
      */
     public Optional<String> name() {

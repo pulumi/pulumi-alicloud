@@ -112,9 +112,11 @@ func GetPrices(ctx *pulumi.Context, args *GetPricesArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getPrices.
 type GetPricesArgs struct {
-	// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+	// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+	//
+	// Only flat string values are supported. It conflicts with `desireAttributesJson`.
 	DesireAttributes map[string]string `pulumi:"desireAttributes"`
-	// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloudEssd"}}
+	// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
 	DesireAttributesJson *string `pulumi:"desireAttributesJson"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -144,9 +146,11 @@ func GetPricesOutput(ctx *pulumi.Context, args GetPricesOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getPrices.
 type GetPricesOutputArgs struct {
-	// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+	// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+	//
+	// Only flat string values are supported. It conflicts with `desireAttributesJson`.
 	DesireAttributes pulumi.StringMapInput `pulumi:"desireAttributes"`
-	// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloudEssd"}}
+	// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
 	DesireAttributesJson pulumi.StringPtrInput `pulumi:"desireAttributesJson"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`

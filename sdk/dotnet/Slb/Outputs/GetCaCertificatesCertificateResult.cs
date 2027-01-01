@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetCaCertificatesCertificateResult
     {
         /// <summary>
-        /// (Available in v1.123.1+) CA certificate ID.
+        /// (String, Available in v1.123.1+) CA certificate ID.
         /// </summary>
         public readonly string CaCertificateId;
         /// <summary>
-        /// (Available in v1.123.1+) CA certificate name.
+        /// (String, Available in v1.123.1+) CA certificate name.
         /// </summary>
         public readonly string CaCertificateName;
         /// <summary>
-        /// CA certificate common name.
+        /// (String) CA certificate common name.
         /// </summary>
         public readonly string CommonName;
         /// <summary>
-        /// CA certificate created timestamp.
+        /// (Int) CA certificate created timestamp.
         /// </summary>
         public readonly int CreatedTimestamp;
         /// <summary>
-        /// CA certificate expired time.
+        /// (String) CA certificate expired time.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// CA certificate expired timestamp.
+        /// (Int) CA certificate expired timestamp.
         /// </summary>
         public readonly int ExpiredTimestamp;
         /// <summary>
-        /// CA certificate fingerprint.
+        /// (String) CA certificate fingerprint.
         /// </summary>
         public readonly string Fingerprint;
         /// <summary>
-        /// CA certificate ID.
+        /// (String) CA certificate ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Deprecated from v1.123.1) Deprecated and replace by `CaCertificateName`.
+        /// (String) The name of the CA certificate. It is the same as `CaCertificateName`.
         /// </summary>
         public readonly string Name;
         /// <summary>

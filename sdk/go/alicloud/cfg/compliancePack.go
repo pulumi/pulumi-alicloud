@@ -118,13 +118,15 @@ import (
 type CompliancePack struct {
 	pulumi.CustomResourceState
 
-	// The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+	// The Compliance Package Name.
+	//
+	// > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
 	CompliancePackName pulumi.StringOutput `pulumi:"compliancePackName"`
 	// Compliance Package Template Id.
 	CompliancePackTemplateId pulumi.StringPtrOutput `pulumi:"compliancePackTemplateId"`
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds CompliancePackConfigRuleIdArrayOutput `pulumi:"configRuleIds"`
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules CompliancePackConfigRuleArrayOutput `pulumi:"configRules"`
@@ -132,7 +134,7 @@ type CompliancePack struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The Risk Level. Valid values:
 	RiskLevel pulumi.IntOutput `pulumi:"riskLevel"`
-	// The status of the Compliance Pack.
+	// (String) The status of the Compliance Pack.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -175,13 +177,15 @@ func GetCompliancePack(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CompliancePack resources.
 type compliancePackState struct {
-	// The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+	// The Compliance Package Name.
+	//
+	// > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
 	CompliancePackName *string `pulumi:"compliancePackName"`
 	// Compliance Package Template Id.
 	CompliancePackTemplateId *string `pulumi:"compliancePackTemplateId"`
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds []CompliancePackConfigRuleId `pulumi:"configRuleIds"`
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules []CompliancePackConfigRule `pulumi:"configRules"`
@@ -189,18 +193,20 @@ type compliancePackState struct {
 	Description *string `pulumi:"description"`
 	// The Risk Level. Valid values:
 	RiskLevel *int `pulumi:"riskLevel"`
-	// The status of the Compliance Pack.
+	// (String) The status of the Compliance Pack.
 	Status *string `pulumi:"status"`
 }
 
 type CompliancePackState struct {
-	// The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+	// The Compliance Package Name.
+	//
+	// > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
 	CompliancePackName pulumi.StringPtrInput
 	// Compliance Package Template Id.
 	CompliancePackTemplateId pulumi.StringPtrInput
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds CompliancePackConfigRuleIdArrayInput
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules CompliancePackConfigRuleArrayInput
@@ -208,7 +214,7 @@ type CompliancePackState struct {
 	Description pulumi.StringPtrInput
 	// The Risk Level. Valid values:
 	RiskLevel pulumi.IntPtrInput
-	// The status of the Compliance Pack.
+	// (String) The status of the Compliance Pack.
 	Status pulumi.StringPtrInput
 }
 
@@ -223,13 +229,15 @@ func CompliancePackExists(ctx *pulumi.Context,
 }
 
 type compliancePackArgs struct {
-	// The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+	// The Compliance Package Name.
+	//
+	// > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
 	CompliancePackName string `pulumi:"compliancePackName"`
 	// Compliance Package Template Id.
 	CompliancePackTemplateId *string `pulumi:"compliancePackTemplateId"`
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds []CompliancePackConfigRuleId `pulumi:"configRuleIds"`
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules []CompliancePackConfigRule `pulumi:"configRules"`
@@ -241,13 +249,15 @@ type compliancePackArgs struct {
 
 // The set of arguments for constructing a CompliancePack resource.
 type CompliancePackArgs struct {
-	// The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+	// The Compliance Package Name.
+	//
+	// > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
 	CompliancePackName pulumi.StringInput
 	// Compliance Package Template Id.
 	CompliancePackTemplateId pulumi.StringPtrInput
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds CompliancePackConfigRuleIdArrayInput
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules CompliancePackConfigRuleArrayInput
@@ -344,7 +354,9 @@ func (o CompliancePackOutput) ToCompliancePackOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+// The Compliance Package Name.
+//
+// > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
 func (o CompliancePackOutput) CompliancePackName() pulumi.StringOutput {
 	return o.ApplyT(func(v *CompliancePack) pulumi.StringOutput { return v.CompliancePackName }).(pulumi.StringOutput)
 }
@@ -354,12 +366,12 @@ func (o CompliancePackOutput) CompliancePackTemplateId() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *CompliancePack) pulumi.StringPtrOutput { return v.CompliancePackTemplateId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Rule IDs. See `configRuleIds` below.
+// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 func (o CompliancePackOutput) ConfigRuleIds() CompliancePackConfigRuleIdArrayOutput {
 	return o.ApplyT(func(v *CompliancePack) CompliancePackConfigRuleIdArrayOutput { return v.ConfigRuleIds }).(CompliancePackConfigRuleIdArrayOutput)
 }
 
-// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 //
 // Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 func (o CompliancePackOutput) ConfigRules() CompliancePackConfigRuleArrayOutput {
@@ -376,7 +388,7 @@ func (o CompliancePackOutput) RiskLevel() pulumi.IntOutput {
 	return o.ApplyT(func(v *CompliancePack) pulumi.IntOutput { return v.RiskLevel }).(pulumi.IntOutput)
 }
 
-// The status of the Compliance Pack.
+// (String) The status of the Compliance Pack.
 func (o CompliancePackOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CompliancePack) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

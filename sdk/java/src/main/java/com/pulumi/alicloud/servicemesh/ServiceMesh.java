@@ -54,28 +54,28 @@ public class ServiceMesh extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clusterIds);
     }
     /**
-     * Cluster specification
+     * Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      * 
      */
     @Export(name="clusterSpec", refs={String.class}, tree="[0]")
     private Output<String> clusterSpec;
 
     /**
-     * @return Cluster specification
+     * @return Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      * 
      */
     public Output<String> clusterSpec() {
         return this.clusterSpec;
     }
     /**
-     * Service grid creation time
+     * (String) Service grid creation time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Service grid creation time
+     * @return (String) Service grid creation time
      * 
      */
     public Output<String> createTime() {
@@ -83,10 +83,6 @@ public class ServiceMesh extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether to customize Prometheus. Value:
-     * -&#39;true&#39;: custom Prometheus.
-     * -&#39;false&#39;: Do not customize Prometheus.
-     * 
-     * Default value: &#39;false &#39;.
      * 
      */
     @Export(name="customizedPrometheus", refs={Boolean.class}, tree="[0]")
@@ -94,24 +90,20 @@ public class ServiceMesh extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether to customize Prometheus. Value:
-     * -&#39;true&#39;: custom Prometheus.
-     * -&#39;false&#39;: Do not customize Prometheus.
-     * 
-     * Default value: &#39;false &#39;.
      * 
      */
     public Output<Optional<Boolean>> customizedPrometheus() {
         return Codegen.optional(this.customizedPrometheus);
     }
     /**
-     * Grid instance version type (for example: the standard, the Pro version, etc.)
+     * Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      * 
      */
     @Export(name="edition", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> edition;
 
     /**
-     * @return Grid instance version type (for example: the standard, the Pro version, etc.)
+     * @return Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      * 
      */
     public Output<Optional<String>> edition() {
@@ -133,10 +125,6 @@ public class ServiceMesh extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether to forcibly delete the ASM instance. Value:
-     * -&#39;true&#39;: force deletion of ASM instance
-     * -&#39;false&#39;: no forced deletion of ASM instance
-     * 
-     * Default value: false
      * 
      */
     @Export(name="force", refs={Boolean.class}, tree="[0]")
@@ -144,24 +132,20 @@ public class ServiceMesh extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether to forcibly delete the ASM instance. Value:
-     * -&#39;true&#39;: force deletion of ASM instance
-     * -&#39;false&#39;: no forced deletion of ASM instance
-     * 
-     * Default value: false
      * 
      */
     public Output<Optional<Boolean>> force() {
         return Codegen.optional(this.force);
     }
     /**
-     * Kubeconfig configuration content
+     * (String) Kubeconfig configuration content
      * 
      */
     @Export(name="kubeconfig", refs={String.class}, tree="[0]")
     private Output<String> kubeconfig;
 
     /**
-     * @return Kubeconfig configuration content
+     * @return (String) Kubeconfig configuration content
      * 
      */
     public Output<String> kubeconfig() {
@@ -238,14 +222,14 @@ public class ServiceMesh extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceMeshName);
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

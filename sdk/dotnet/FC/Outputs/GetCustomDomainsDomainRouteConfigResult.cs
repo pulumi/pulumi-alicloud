@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetCustomDomainsDomainRouteConfigResult
     {
         /// <summary>
-        /// The name of the Function Compute function that requests are routed to.
+        /// (String) The name of the Function Compute function that requests are routed to.
         /// </summary>
         public readonly string FunctionName;
         /// <summary>
-        /// The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
+        /// (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
         /// </summary>
         public readonly ImmutableArray<string> Methods;
         /// <summary>
-        /// The path that requests are routed from.
+        /// (String) The path that requests are routed from.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+        /// (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
         /// </summary>
         public readonly string Qualifier;
         /// <summary>
-        /// The name of the Function Compute service that requests are routed to.
+        /// (String) The name of the Function Compute service that requests are routed to.
         /// </summary>
         public readonly string ServiceName;
 

@@ -12,318 +12,318 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsBackupClientsClient {
     /**
-     * @return The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+     * @return (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
      * 
      */
     private String archType;
     /**
-     * @return Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+     * @return (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
      * 
      */
     private String backupStatus;
     /**
-     * @return The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+     * @return (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
      * 
      */
     private String clientType;
     /**
-     * @return The version of client.
+     * @return (String) The version of client.
      * 
      */
     private String clientVersion;
     /**
-     * @return The creation time of client. Unix time in seconds.
+     * @return (String) The creation time of client. Unix time in seconds.
      * 
      */
     private String createTime;
     /**
-     * @return The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+     * @return (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
      * 
      */
     private String dataNetworkType;
     /**
-     * @return The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-     * * `USE_CONTROL_PROXY` (Default, the same with control plane)
-     * * `CUSTOM` (Custom configuration items for the HTTP protocol).
+     * @return (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+     * - `USE_CONTROL_PROXY` (Default, the same with control plane)
+     * - `CUSTOM` (Custom configuration items for the HTTP protocol).
      * 
      */
     private String dataProxySetting;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String ecsBackupClientId;
     /**
-     * @return The hostname of ECS instance.
+     * @return (String) The hostname of ECS instance.
      * 
      */
     private String hostname;
     /**
-     * @return The ID of the Ecs Backup Client.
+     * @return (String) The ID of the Ecs Backup Client.
      * 
      */
     private String id;
     /**
-     * @return The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+     * @return (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of ECS instance.
+     * @return (String) The name of ECS instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The last heartbeat time of client. Unix Time Seconds.
+     * @return (String) The last heartbeat time of client. Unix Time Seconds.
      * 
      */
     private String lastHeartBeatTime;
     /**
-     * @return The latest version of client.
+     * @return (String) The latest version of client.
      * 
      */
     private String maxClientVersion;
     /**
-     * @return The number of CPU cores used by a single backup task, 0 means no restrictions.
+     * @return (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
      * 
      */
     private String maxCpuCore;
     /**
-     * @return The number of concurrent jobs for a single backup task, 0 means no restrictions.
+     * @return (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
      * 
      */
     private String maxWorker;
     /**
-     * @return The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+     * @return (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
      * 
      */
     private String osType;
     /**
-     * @return Intranet IP address of the instance, only available for ECS file backup client.
+     * @return (String) Intranet IP address of the instance, only available for ECS file backup client.
      * 
      */
     private String privateIpv4;
     /**
-     * @return Custom data plane proxy server host address.
+     * @return (String) Custom data plane proxy server host address.
      * 
      */
     private String proxyHost;
     /**
-     * @return The password of custom data plane proxy server.
+     * @return (String) The password of custom data plane proxy server.
      * 
      */
     private String proxyPassword;
     /**
-     * @return Custom data plane proxy server host port.
+     * @return (String) Custom data plane proxy server host port.
      * 
      */
     private String proxyPort;
     /**
-     * @return The username of custom data plane proxy server.
+     * @return (String) The username of custom data plane proxy server.
      * 
      */
     private String proxyUser;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
      * 
      */
     private String status;
     /**
-     * @return The update time of client. Unix Time Seconds.
+     * @return (String) The update time of client. Unix Time Seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+     * @return (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
      * 
      */
     private Boolean useHttps;
     /**
-     * @return The ID of Zone.
+     * @return (String) The ID of Zone.
      * 
      */
     private String zoneId;
 
     private GetEcsBackupClientsClient() {}
     /**
-     * @return The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+     * @return (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
      * 
      */
     public String archType() {
         return this.archType;
     }
     /**
-     * @return Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+     * @return (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
      * 
      */
     public String backupStatus() {
         return this.backupStatus;
     }
     /**
-     * @return The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+     * @return (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
      * 
      */
     public String clientType() {
         return this.clientType;
     }
     /**
-     * @return The version of client.
+     * @return (String) The version of client.
      * 
      */
     public String clientVersion() {
         return this.clientVersion;
     }
     /**
-     * @return The creation time of client. Unix time in seconds.
+     * @return (String) The creation time of client. Unix time in seconds.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+     * @return (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
      * 
      */
     public String dataNetworkType() {
         return this.dataNetworkType;
     }
     /**
-     * @return The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-     * * `USE_CONTROL_PROXY` (Default, the same with control plane)
-     * * `CUSTOM` (Custom configuration items for the HTTP protocol).
+     * @return (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+     * - `USE_CONTROL_PROXY` (Default, the same with control plane)
+     * - `CUSTOM` (Custom configuration items for the HTTP protocol).
      * 
      */
     public String dataProxySetting() {
         return this.dataProxySetting;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String ecsBackupClientId() {
         return this.ecsBackupClientId;
     }
     /**
-     * @return The hostname of ECS instance.
+     * @return (String) The hostname of ECS instance.
      * 
      */
     public String hostname() {
         return this.hostname;
     }
     /**
-     * @return The ID of the Ecs Backup Client.
+     * @return (String) The ID of the Ecs Backup Client.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+     * @return (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of ECS instance.
+     * @return (String) The name of ECS instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The last heartbeat time of client. Unix Time Seconds.
+     * @return (String) The last heartbeat time of client. Unix Time Seconds.
      * 
      */
     public String lastHeartBeatTime() {
         return this.lastHeartBeatTime;
     }
     /**
-     * @return The latest version of client.
+     * @return (String) The latest version of client.
      * 
      */
     public String maxClientVersion() {
         return this.maxClientVersion;
     }
     /**
-     * @return The number of CPU cores used by a single backup task, 0 means no restrictions.
+     * @return (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
      * 
      */
     public String maxCpuCore() {
         return this.maxCpuCore;
     }
     /**
-     * @return The number of concurrent jobs for a single backup task, 0 means no restrictions.
+     * @return (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
      * 
      */
     public String maxWorker() {
         return this.maxWorker;
     }
     /**
-     * @return The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+     * @return (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
      * 
      */
     public String osType() {
         return this.osType;
     }
     /**
-     * @return Intranet IP address of the instance, only available for ECS file backup client.
+     * @return (String) Intranet IP address of the instance, only available for ECS file backup client.
      * 
      */
     public String privateIpv4() {
         return this.privateIpv4;
     }
     /**
-     * @return Custom data plane proxy server host address.
+     * @return (String) Custom data plane proxy server host address.
      * 
      */
     public String proxyHost() {
         return this.proxyHost;
     }
     /**
-     * @return The password of custom data plane proxy server.
+     * @return (String) The password of custom data plane proxy server.
      * 
      */
     public String proxyPassword() {
         return this.proxyPassword;
     }
     /**
-     * @return Custom data plane proxy server host port.
+     * @return (String) Custom data plane proxy server host port.
      * 
      */
     public String proxyPort() {
         return this.proxyPort;
     }
     /**
-     * @return The username of custom data plane proxy server.
+     * @return (String) The username of custom data plane proxy server.
      * 
      */
     public String proxyUser() {
         return this.proxyUser;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The update time of client. Unix Time Seconds.
+     * @return (String) The update time of client. Unix Time Seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+     * @return (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
      * 
      */
     public Boolean useHttps() {
         return this.useHttps;
     }
     /**
-     * @return The ID of Zone.
+     * @return (String) The ID of Zone.
      * 
      */
     public String zoneId() {

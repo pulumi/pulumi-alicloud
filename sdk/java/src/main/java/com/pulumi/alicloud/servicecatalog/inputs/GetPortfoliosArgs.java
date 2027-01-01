@@ -107,14 +107,14 @@ public final class GetPortfoliosArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+     * The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
      * 
      */
     @Import(name="sortBy")
     private @Nullable Output<String> sortBy;
 
     /**
-     * @return The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+     * @return The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
      * 
      */
     public Optional<Output<String>> sortBy() {
@@ -302,7 +302,7 @@ public final class GetPortfoliosArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sortBy The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+         * @param sortBy The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class GetPortfoliosArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sortBy The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+         * @param sortBy The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
          * 
          * @return builder
          * 

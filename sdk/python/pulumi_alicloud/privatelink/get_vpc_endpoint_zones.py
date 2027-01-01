@@ -64,7 +64,7 @@ class GetVpcEndpointZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Endpoint Zone IDs.
+        (List) A list of Vpc Endpoint Zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -77,7 +77,7 @@ class GetVpcEndpointZonesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The Status of Vpc Endpoint Zone..
+        (String) The Status of Vpc Endpoint Zone..
         """
         return pulumi.get(self, "status")
 
@@ -85,7 +85,7 @@ class GetVpcEndpointZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetVpcEndpointZonesZoneResult']:
         """
-        A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+        A list of Privatelink Vpc Endpoint Zones.
         """
         return pulumi.get(self, "zones")
 

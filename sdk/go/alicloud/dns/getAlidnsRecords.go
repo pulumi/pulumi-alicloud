@@ -70,7 +70,7 @@ type GetAlidnsRecordsArgs struct {
 	KeyWord *string `pulumi:"keyWord"`
 	// User language.
 	Lang *string `pulumi:"lang"`
-	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
 	Line *string `pulumi:"line"`
 	// Sort by. Sort from newest to oldest according to the time added by resolution.
 	OrderBy *string `pulumi:"orderBy"`
@@ -82,9 +82,9 @@ type GetAlidnsRecordsArgs struct {
 	RrRegex *string `pulumi:"rrRegex"`
 	// Search mode, Valid values: `LIKE`, `EXACT`, `ADVANCED`, `LIKE` (fuzzy), `EXACT` (accurate) search supports KeyWord field, `ADVANCED` (advanced) mode supports other fields.
 	SearchMode *string `pulumi:"searchMode"`
-	// Record status. Valid values: `ENABLE` and `DISABLE`.
+	// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
 	Status *string `pulumi:"status"`
-	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type *string `pulumi:"type"`
 	// Analyze type keywords, search by full match, not case sensitive.
 	TypeKeyWord *string `pulumi:"typeKeyWord"`
@@ -97,27 +97,27 @@ type GetAlidnsRecordsArgs struct {
 // A collection of values returned by getAlidnsRecords.
 type GetAlidnsRecordsResult struct {
 	Direction *string `pulumi:"direction"`
-	// Name of the domain record belongs to.
+	// (String) Name of the domain record belongs to.
 	DomainName string `pulumi:"domainName"`
 	GroupId    *int   `pulumi:"groupId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of record IDs.
+	// (List) A list of record IDs.
 	Ids     []string `pulumi:"ids"`
 	KeyWord *string  `pulumi:"keyWord"`
 	Lang    *string  `pulumi:"lang"`
-	// ISP line of the record.
+	// (String) ISP line of the record.
 	Line       *string `pulumi:"line"`
 	OrderBy    *string `pulumi:"orderBy"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of records. Each element contains the following attributes:
+	// A list of records.
 	Records    []GetAlidnsRecordsRecord `pulumi:"records"`
 	RrKeyWord  *string                  `pulumi:"rrKeyWord"`
 	RrRegex    *string                  `pulumi:"rrRegex"`
 	SearchMode *string                  `pulumi:"searchMode"`
-	// Status of the record.
+	// (String) Status of the record.
 	Status *string `pulumi:"status"`
-	// Type of the record.
+	// (String) Type of the record.
 	Type         *string `pulumi:"type"`
 	TypeKeyWord  *string `pulumi:"typeKeyWord"`
 	ValueKeyWord *string `pulumi:"valueKeyWord"`
@@ -143,7 +143,7 @@ type GetAlidnsRecordsOutputArgs struct {
 	KeyWord pulumi.StringPtrInput `pulumi:"keyWord"`
 	// User language.
 	Lang pulumi.StringPtrInput `pulumi:"lang"`
-	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
 	Line pulumi.StringPtrInput `pulumi:"line"`
 	// Sort by. Sort from newest to oldest according to the time added by resolution.
 	OrderBy pulumi.StringPtrInput `pulumi:"orderBy"`
@@ -155,9 +155,9 @@ type GetAlidnsRecordsOutputArgs struct {
 	RrRegex pulumi.StringPtrInput `pulumi:"rrRegex"`
 	// Search mode, Valid values: `LIKE`, `EXACT`, `ADVANCED`, `LIKE` (fuzzy), `EXACT` (accurate) search supports KeyWord field, `ADVANCED` (advanced) mode supports other fields.
 	SearchMode pulumi.StringPtrInput `pulumi:"searchMode"`
-	// Record status. Valid values: `ENABLE` and `DISABLE`.
+	// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Analyze type keywords, search by full match, not case sensitive.
 	TypeKeyWord pulumi.StringPtrInput `pulumi:"typeKeyWord"`
@@ -190,7 +190,7 @@ func (o GetAlidnsRecordsResultOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.Direction }).(pulumi.StringPtrOutput)
 }
 
-// Name of the domain record belongs to.
+// (String) Name of the domain record belongs to.
 func (o GetAlidnsRecordsResultOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) string { return v.DomainName }).(pulumi.StringOutput)
 }
@@ -204,7 +204,7 @@ func (o GetAlidnsRecordsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of record IDs.
+// (List) A list of record IDs.
 func (o GetAlidnsRecordsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -217,7 +217,7 @@ func (o GetAlidnsRecordsResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// ISP line of the record.
+// (String) ISP line of the record.
 func (o GetAlidnsRecordsResultOutput) Line() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.Line }).(pulumi.StringPtrOutput)
 }
@@ -230,7 +230,7 @@ func (o GetAlidnsRecordsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of records. Each element contains the following attributes:
+// A list of records.
 func (o GetAlidnsRecordsResultOutput) Records() GetAlidnsRecordsRecordArrayOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) []GetAlidnsRecordsRecord { return v.Records }).(GetAlidnsRecordsRecordArrayOutput)
 }
@@ -247,12 +247,12 @@ func (o GetAlidnsRecordsResultOutput) SearchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.SearchMode }).(pulumi.StringPtrOutput)
 }
 
-// Status of the record.
+// (String) Status of the record.
 func (o GetAlidnsRecordsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of the record.
+// (String) Type of the record.
 func (o GetAlidnsRecordsResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

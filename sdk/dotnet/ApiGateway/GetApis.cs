@@ -343,15 +343,15 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class GetApisResult
     {
         /// <summary>
-        /// (Available since v1.224.0) The ID of the API.
+        /// (String, Available since v1.224.0) The ID of the API.
         /// </summary>
         public readonly string? ApiId;
         /// <summary>
-        /// A list of APIs. Each element contains the following attributes:
+        /// A list of APIs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApisApiResult> Apis;
         /// <summary>
-        /// The ID of the API group.
+        /// (String) The ID of the API group.
         /// </summary>
         public readonly string? GroupId;
         /// <summary>
@@ -361,7 +361,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of API names.
+        /// (List) A list of API names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

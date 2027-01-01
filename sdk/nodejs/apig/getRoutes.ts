@@ -141,7 +141,16 @@ export interface GetRoutesArgs {
      */
     routeName?: string;
     /**
-     * The deployment status of the route.
+     * The deployment status of the route. Supported values:
+     * - `Deploying`: Deploying.
+     * - `DeployedWithChanges`: Deployed with changes.
+     * - `Undeploying`: Undeploying.
+     * - `NotDeployed`: Not deployed.
+     * - `Deployed`: Deployed.
+     * - `UndeployFailed`: Undeploy failed.
+     * - `DeployFailed`: Deploy failed.
+     *
+     * > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
      */
     status?: string;
 }
@@ -160,25 +169,25 @@ export interface GetRoutesResult {
      */
     readonly id: string;
     /**
-     * A list of Route IDs.
+     * (List) A list of Route IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Routes.
+     * (List) A list of name of Routes.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of the route.
+     * (String) The name of the route.
      */
     readonly routeName?: string;
     /**
-     * A list of Route Entries. Each element contains the following attributes:
+     * A list of Route Entries.
      */
     readonly routes: outputs.apig.GetRoutesRoute[];
     /**
-     * The deployment status of the route.
+     * (String) The deployment status of the route.
      */
     readonly status?: string;
 }
@@ -317,7 +326,16 @@ export interface GetRoutesOutputArgs {
      */
     routeName?: pulumi.Input<string | undefined>;
     /**
-     * The deployment status of the route.
+     * The deployment status of the route. Supported values:
+     * - `Deploying`: Deploying.
+     * - `DeployedWithChanges`: Deployed with changes.
+     * - `Undeploying`: Undeploying.
+     * - `NotDeployed`: Not deployed.
+     * - `Deployed`: Deployed.
+     * - `UndeployFailed`: Undeploy failed.
+     * - `DeployFailed`: Deploy failed.
+     *
+     * > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -172,11 +172,11 @@ type GetGatewayVcoRoutesResult struct {
 	PageNumber     *int     `pulumi:"pageNumber"`
 	PageSize       *int     `pulumi:"pageSize"`
 	RouteEntryType *string  `pulumi:"routeEntryType"`
-	// A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+	// A list of Vpn Gateway Vco Routes.
 	Routes []GetGatewayVcoRoutesRoute `pulumi:"routes"`
-	// The status of the vpn route entry.
+	// (String) The status of the vpn route entry.
 	Status *string `pulumi:"status"`
-	// The id of the vpn connection.
+	// (String) The id of the vpn connection.
 	VpnConnectionId string `pulumi:"vpnConnectionId"`
 }
 
@@ -245,17 +245,17 @@ func (o GetGatewayVcoRoutesResultOutput) RouteEntryType() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetGatewayVcoRoutesResult) *string { return v.RouteEntryType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+// A list of Vpn Gateway Vco Routes.
 func (o GetGatewayVcoRoutesResultOutput) Routes() GetGatewayVcoRoutesRouteArrayOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesResult) []GetGatewayVcoRoutesRoute { return v.Routes }).(GetGatewayVcoRoutesRouteArrayOutput)
 }
 
-// The status of the vpn route entry.
+// (String) The status of the vpn route entry.
 func (o GetGatewayVcoRoutesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The id of the vpn connection.
+// (String) The id of the vpn connection.
 func (o GetGatewayVcoRoutesResultOutput) VpnConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesResult) string { return v.VpnConnectionId }).(pulumi.StringOutput)
 }

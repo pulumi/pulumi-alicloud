@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Kms
     public partial class Policy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Network Rules in JSON struct.
+        /// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["&lt;network_rule_name&gt;"]}`.
         /// </summary>
         [Output("accessControlRules")]
         public Output<string> AccessControlRules { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class PolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Network Rules in JSON struct.
+        /// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["&lt;network_rule_name&gt;"]}`.
         /// </summary>
         [Input("accessControlRules", required: true)]
         public Input<string> AccessControlRules { get; set; } = null!;
@@ -260,7 +260,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Network Rules in JSON struct.
+        /// The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["&lt;network_rule_name&gt;"]}`.
         /// </summary>
         [Input("accessControlRules")]
         public Input<string>? AccessControlRules { get; set; }

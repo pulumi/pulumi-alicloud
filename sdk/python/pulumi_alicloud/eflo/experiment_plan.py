@@ -132,7 +132,7 @@ class _ExperimentPlanState:
         """
         Input properties used for looking up and filtering ExperimentPlan resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] external_params: Additional operating parameters. You can include information about the specified node.
         :param pulumi.Input[_builtins.str] plan_name: Indicates the name of the experiment plan, which is used to distinguish different experiment plans.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -159,7 +159,7 @@ class _ExperimentPlanState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -499,7 +499,7 @@ class ExperimentPlan(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] external_params: Additional operating parameters. You can include information about the specified node.
         :param pulumi.Input[_builtins.str] plan_name: Indicates the name of the experiment plan, which is used to distinguish different experiment plans.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -544,7 +544,7 @@ class ExperimentPlan(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 

@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterMulticastDomainAssociationsAssociation {
     /**
-     * @return The ID of the Transit Router Multicast Domain Association. It formats as `&lt;transit_router_multicast_domain_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;vswitch_id&gt;`.
+     * @return (String) The ID of the Transit Router Multicast Domain Association. It formats as `&lt;transit_router_multicast_domain_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;vswitch_id&gt;`.
      * 
      */
     private String id;
@@ -22,17 +22,17 @@ public final class GetTransitRouterMulticastDomainAssociationsAssociation {
      */
     private String resourceId;
     /**
-     * @return The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+     * @return (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
      * 
      */
     private Integer resourceOwnerId;
     /**
-     * @return The type of resource associated with the multicast domain. Valid Value: `VPC`.
+     * @return The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
      * 
      */
     private String resourceType;
     /**
-     * @return The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+     * @return The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
      * 
      */
     private String status;
@@ -54,7 +54,7 @@ public final class GetTransitRouterMulticastDomainAssociationsAssociation {
 
     private GetTransitRouterMulticastDomainAssociationsAssociation() {}
     /**
-     * @return The ID of the Transit Router Multicast Domain Association. It formats as `&lt;transit_router_multicast_domain_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;vswitch_id&gt;`.
+     * @return (String) The ID of the Transit Router Multicast Domain Association. It formats as `&lt;transit_router_multicast_domain_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;vswitch_id&gt;`.
      * 
      */
     public String id() {
@@ -68,21 +68,21 @@ public final class GetTransitRouterMulticastDomainAssociationsAssociation {
         return this.resourceId;
     }
     /**
-     * @return The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+     * @return (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
      * 
      */
     public Integer resourceOwnerId() {
         return this.resourceOwnerId;
     }
     /**
-     * @return The type of resource associated with the multicast domain. Valid Value: `VPC`.
+     * @return The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+     * @return The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
      * 
      */
     public String status() {

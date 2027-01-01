@@ -41,7 +41,7 @@ class NodeGroupAttachmentArgs:
         :param pulumi.Input[_builtins.str] login_password: Node login password
         :param pulumi.Input[_builtins.str] node_group_id: Node group ID
         :param pulumi.Input[_builtins.str] node_id: Node ID
-        :param pulumi.Input[_builtins.str] user_data: User-defined data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -159,7 +159,7 @@ class NodeGroupAttachmentArgs:
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-defined data
+        The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -189,7 +189,7 @@ class _NodeGroupAttachmentState:
         :param pulumi.Input[_builtins.str] login_password: Node login password
         :param pulumi.Input[_builtins.str] node_group_id: Node group ID
         :param pulumi.Input[_builtins.str] node_id: Node ID
-        :param pulumi.Input[_builtins.str] user_data: User-defined data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: Vpc id
         :param pulumi.Input[_builtins.str] vswitch_id: vswitch id
         """
@@ -288,7 +288,7 @@ class _NodeGroupAttachmentState:
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-defined data
+        The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -387,7 +387,7 @@ class NodeGroupAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] login_password: Node login password
         :param pulumi.Input[_builtins.str] node_group_id: Node group ID
         :param pulumi.Input[_builtins.str] node_id: Node ID
-        :param pulumi.Input[_builtins.str] user_data: User-defined data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: Vpc id
         :param pulumi.Input[_builtins.str] vswitch_id: vswitch id
         """
@@ -519,7 +519,7 @@ class NodeGroupAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] login_password: Node login password
         :param pulumi.Input[_builtins.str] node_group_id: Node group ID
         :param pulumi.Input[_builtins.str] node_id: Node ID
-        :param pulumi.Input[_builtins.str] user_data: User-defined data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: Vpc id
         :param pulumi.Input[_builtins.str] vswitch_id: vswitch id
         """
@@ -614,7 +614,7 @@ class NodeGroupAttachment(pulumi.CustomResource):
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        User-defined data
+        The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 

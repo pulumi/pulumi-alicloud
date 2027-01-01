@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.Drds.Outputs
     public sealed class GetPolardbxInstancesInstanceResult
     {
         /// <summary>
-        /// Compute node specifications of the instance.
+        /// (String) Compute node specifications of the instance.
         /// </summary>
         public readonly string CnClass;
         /// <summary>
-        /// The number of compute nodes.
+        /// (Int) The number of compute nodes.
         /// </summary>
         public readonly int CnNodeCount;
         /// <summary>
-        /// The creation time of the instance.
+        /// (String) The creation time of the instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Instance remarks.
+        /// (String) Instance remarks.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Storage node specifications of the instance.
+        /// (String) Storage node specifications of the instance.
         /// </summary>
         public readonly string DnClass;
         /// <summary>
-        /// The number of storage nodes.
+        /// (Int) The number of storage nodes.
         /// </summary>
         public readonly int DnNodeCount;
         /// <summary>
-        /// Engine version of the instance.
+        /// (String) Engine version of the instance.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The ID of the PolarDB-X instance.
+        /// (String) The ID of the PolarDB-X instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The network type of the instance.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+        /// (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The ID of the PolarDB-X instance. Same as `Id`.
+        /// (String) The ID of the PolarDB-X instance. Same as `Id`.
         /// </summary>
         public readonly string PolardbxInstanceId;
         /// <summary>
-        /// Primary availability zone.
+        /// (String) Primary availability zone.
         /// </summary>
         public readonly string PrimaryZone;
         /// <summary>
-        /// Region ID of the instance.
+        /// (String) Region ID of the instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Drds.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Secondary availability zone.
+        /// (String) Secondary availability zone.
         /// </summary>
         public readonly string SecondaryZone;
         /// <summary>
@@ -78,23 +78,23 @@ namespace Pulumi.AliCloud.Drds.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Storage type of the instance. Valid values: `CustomLocalSsd`, `CloudAuto`.
+        /// (String) Storage type of the instance. Valid values: `CustomLocalSsd`, `CloudAuto`.
         /// </summary>
         public readonly string StorageType;
         /// <summary>
-        /// Third availability zone.
+        /// (String) Third availability zone.
         /// </summary>
         public readonly string TertiaryZone;
         /// <summary>
-        /// Topology type of the instance. Valid values: `1azone`, `3azones`.
+        /// (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
         /// </summary>
         public readonly string TopologyType;
         /// <summary>
-        /// VPC ID of the instance.
+        /// (String) VPC ID of the instance.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// Availability zone of the instance.
+        /// (String) Availability zone of the instance.
         /// </summary>
         public readonly string ZoneId;
 

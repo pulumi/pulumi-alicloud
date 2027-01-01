@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.82.0.
  *
+ * > **NOTE:** The default resource group cannot be deleted. Before deleting another resource group, move or delete its cloud resources; this resource does not clean them up automatically. Deletion is asynchronous, so a successful Terraform destroy does not mean the service has permanently removed the group. See [Delete a resource group](https://www.alibabacloud.com/help/en/resource-management/resource-group/user-guide/delete-a-resource-group).
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -79,7 +81,7 @@ export class ResourceGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the Alibaba Cloud account to which the resource group belongs.
+     * (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      */
     declare public /*out*/ readonly accountId: pulumi.Output<string>;
     /**
@@ -87,21 +89,21 @@ export class ResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
-     * Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The status of the resource group in all regions.
+     * The status of the resource group in all regions. See `regionStatuses` below.
      */
     declare public /*out*/ readonly regionStatuses: pulumi.Output<outputs.resourcemanager.ResourceGroupRegionStatus[]>;
     /**
-     * The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      */
     declare public readonly resourceGroupName: pulumi.Output<string>;
     /**
-     * The status of the resource group.
+     * (String) The status of the resource group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -152,7 +154,7 @@ export class ResourceGroup extends pulumi.CustomResource {
  */
 export interface ResourceGroupState {
     /**
-     * The ID of the Alibaba Cloud account to which the resource group belongs.
+     * (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
@@ -160,21 +162,21 @@ export interface ResourceGroupState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource group in all regions.
+     * The status of the resource group in all regions. See `regionStatuses` below.
      */
     regionStatuses?: pulumi.Input<pulumi.Input<inputs.resourcemanager.ResourceGroupRegionStatus>[] | undefined>;
     /**
-     * The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      */
     resourceGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource group.
+     * (String) The status of the resource group.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -192,13 +194,13 @@ export interface ResourceGroupArgs {
      */
     displayName: pulumi.Input<string>;
     /**
-     * Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      */
     resourceGroupName?: pulumi.Input<string | undefined>;
     /**

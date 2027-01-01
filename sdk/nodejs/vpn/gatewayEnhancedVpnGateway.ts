@@ -107,7 +107,7 @@ export class GatewayEnhancedVpnGateway extends pulumi.CustomResource {
      */
     declare public readonly autoPropagate: pulumi.Output<boolean | undefined>;
     /**
-     * The time when the VPN gateway was created.
+     * (Int) The time when the VPN gateway was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -119,15 +119,20 @@ export class GatewayEnhancedVpnGateway extends pulumi.CustomResource {
      */
     declare public readonly disasterRecoveryVswitchId: pulumi.Output<string | undefined>;
     /**
-     * VPN gateway type
+     * The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      */
     declare public readonly gatewayType: pulumi.Output<string>;
     /**
-     * Type of Gateway
+     * The network type of the VPN gateway. Supported values:
      */
     declare public readonly networkType: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     */
+    declare public readonly resourceGroupId: pulumi.Output<string>;
+    /**
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -143,7 +148,8 @@ export class GatewayEnhancedVpnGateway extends pulumi.CustomResource {
      */
     declare public readonly vpnGatewayName: pulumi.Output<string | undefined>;
     /**
-     * The Type of Vpn
+     * The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      */
     declare public readonly vpnType: pulumi.Output<string | undefined>;
     /**
@@ -170,6 +176,7 @@ export class GatewayEnhancedVpnGateway extends pulumi.CustomResource {
             resourceInputs["disasterRecoveryVswitchId"] = state?.disasterRecoveryVswitchId;
             resourceInputs["gatewayType"] = state?.gatewayType;
             resourceInputs["networkType"] = state?.networkType;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["vpcId"] = state?.vpcId;
@@ -189,6 +196,7 @@ export class GatewayEnhancedVpnGateway extends pulumi.CustomResource {
             resourceInputs["disasterRecoveryVswitchId"] = args?.disasterRecoveryVswitchId;
             resourceInputs["gatewayType"] = args?.gatewayType;
             resourceInputs["networkType"] = args?.networkType;
+            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["vpnGatewayName"] = args?.vpnGatewayName;
@@ -211,7 +219,7 @@ export interface GatewayEnhancedVpnGatewayState {
      */
     autoPropagate?: pulumi.Input<boolean | undefined>;
     /**
-     * The time when the VPN gateway was created.
+     * (Int) The time when the VPN gateway was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -223,15 +231,20 @@ export interface GatewayEnhancedVpnGatewayState {
      */
     disasterRecoveryVswitchId?: pulumi.Input<string | undefined>;
     /**
-     * VPN gateway type
+     * The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      */
     gatewayType?: pulumi.Input<string | undefined>;
     /**
-     * Type of Gateway
+     * The network type of the VPN gateway. Supported values:
      */
     networkType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -247,7 +260,8 @@ export interface GatewayEnhancedVpnGatewayState {
      */
     vpnGatewayName?: pulumi.Input<string | undefined>;
     /**
-     * The Type of Vpn
+     * The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      */
     vpnType?: pulumi.Input<string | undefined>;
     /**
@@ -273,13 +287,18 @@ export interface GatewayEnhancedVpnGatewayArgs {
      */
     disasterRecoveryVswitchId?: pulumi.Input<string | undefined>;
     /**
-     * VPN gateway type
+     * The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      */
     gatewayType: pulumi.Input<string>;
     /**
-     * Type of Gateway
+     * The network type of the VPN gateway. Supported values:
      */
     networkType?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The Tag of
      */
@@ -293,7 +312,8 @@ export interface GatewayEnhancedVpnGatewayArgs {
      */
     vpnGatewayName?: pulumi.Input<string | undefined>;
     /**
-     * The Type of Vpn
+     * The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      */
     vpnType?: pulumi.Input<string | undefined>;
     /**

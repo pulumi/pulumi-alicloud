@@ -89,24 +89,24 @@ type GetVpcEndpointServicesArgs struct {
 
 // A collection of values returned by getVpcEndpointServices.
 type GetVpcEndpointServicesResult struct {
-	// Indicates whether endpoint connection requests are automatically accepted.
+	// (Bool) Indicates whether endpoint connection requests are automatically accepted.
 	AutoAcceptConnection *bool `pulumi:"autoAcceptConnection"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Vpc Endpoint Service names.
+	// (List) A list of Vpc Endpoint Service names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The service state of the endpoint service.
+	// (String) The service state of the endpoint service.
 	ServiceBusinessStatus *string `pulumi:"serviceBusinessStatus"`
-	// A list of Vpc Endpoint Services. Each element contains the following attributes:
+	// A list of Vpc Endpoint Services.
 	Services []GetVpcEndpointServicesService `pulumi:"services"`
-	// The state of the endpoint service.
+	// (String) The state of the endpoint service.
 	Status *string `pulumi:"status"`
-	// The tags added to the resource.
+	// (Map) The tags added to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of the endpoint service.
+	// (String) The name of the endpoint service.
 	VpcEndpointServiceName *string `pulumi:"vpcEndpointServiceName"`
 }
 
@@ -154,7 +154,7 @@ func (o GetVpcEndpointServicesResultOutput) ToGetVpcEndpointServicesResultOutput
 	return o
 }
 
-// Indicates whether endpoint connection requests are automatically accepted.
+// (Bool) Indicates whether endpoint connection requests are automatically accepted.
 func (o GetVpcEndpointServicesResultOutput) AutoAcceptConnection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) *bool { return v.AutoAcceptConnection }).(pulumi.BoolPtrOutput)
 }
@@ -172,7 +172,7 @@ func (o GetVpcEndpointServicesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpc Endpoint Service names.
+// (List) A list of Vpc Endpoint Service names.
 func (o GetVpcEndpointServicesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -181,27 +181,27 @@ func (o GetVpcEndpointServicesResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The service state of the endpoint service.
+// (String) The service state of the endpoint service.
 func (o GetVpcEndpointServicesResultOutput) ServiceBusinessStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) *string { return v.ServiceBusinessStatus }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpc Endpoint Services. Each element contains the following attributes:
+// A list of Vpc Endpoint Services.
 func (o GetVpcEndpointServicesResultOutput) Services() GetVpcEndpointServicesServiceArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) []GetVpcEndpointServicesService { return v.Services }).(GetVpcEndpointServicesServiceArrayOutput)
 }
 
-// The state of the endpoint service.
+// (String) The state of the endpoint service.
 func (o GetVpcEndpointServicesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags added to the resource.
+// (Map) The tags added to the resource.
 func (o GetVpcEndpointServicesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The name of the endpoint service.
+// (String) The name of the endpoint service.
 func (o GetVpcEndpointServicesResultOutput) VpcEndpointServiceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesResult) *string { return v.VpcEndpointServiceName }).(pulumi.StringPtrOutput)
 }

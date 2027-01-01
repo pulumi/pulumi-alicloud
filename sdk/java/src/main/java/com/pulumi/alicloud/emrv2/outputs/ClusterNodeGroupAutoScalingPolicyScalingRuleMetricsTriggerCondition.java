@@ -25,7 +25,7 @@ public final class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCon
      */
     private String metricName;
     /**
-     * @return The statistics for this scaling rule specific metrics trigger.
+     * @return The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
      * 
      */
     private String statistics;
@@ -56,7 +56,7 @@ public final class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCon
         return this.metricName;
     }
     /**
-     * @return The statistics for this scaling rule specific metrics trigger.
+     * @return The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
      * 
      */
     public String statistics() {

@@ -114,11 +114,11 @@ export class QosCar extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      */
     declare public readonly percentSourceType: pulumi.Output<string | undefined>;
     /**
-     * The priority of the specified stream.
+     * The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
@@ -211,11 +211,11 @@ export interface QosCarState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      */
     percentSourceType?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the specified stream.
+     * The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -257,11 +257,11 @@ export interface QosCarArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      */
     percentSourceType?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the specified stream.
+     * The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      */
     priority: pulumi.Input<number>;
     /**

@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyResponsePlanPushingSetting {
     /**
-     * @return The list of alert action integration IDs triggered by alerts.
+     * @return (List) The list of alert action integration IDs triggered by alerts.
      * 
      */
     private List<String> alertActionIds;
     /**
-     * @return The list of action integration IDs triggered upon recovery.
+     * @return (List) The list of action integration IDs triggered upon recovery.
      * 
      */
     private List<String> restoreActionIds;
 
     private GetEventNotifyPoliciesPolicyResponsePlanPushingSetting() {}
     /**
-     * @return The list of alert action integration IDs triggered by alerts.
+     * @return (List) The list of alert action integration IDs triggered by alerts.
      * 
      */
     public List<String> alertActionIds() {
         return this.alertActionIds;
     }
     /**
-     * @return The list of action integration IDs triggered upon recovery.
+     * @return (List) The list of action integration IDs triggered upon recovery.
      * 
      */
     public List<String> restoreActionIds() {

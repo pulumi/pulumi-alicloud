@@ -93,20 +93,23 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.196.0) The connection string of the DRDS instance.
+	// (String, Available since v1.196.0) The connection string of the DRDS instance.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// Description of the DRDS instance, This description can have a string of 2 to 256 characters.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
 	InstanceChargeType pulumi.StringPtrOutput `pulumi:"instanceChargeType"`
-	// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	// The parameter of the instance series.
+	//
+	// > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	//
 	// - `drds.sn2.4c16g` Starter Edition.
 	// - `drds.sn2.8c32g` Standard Edition.
 	// - `drds.sn2.16c64g` Enterprise Edition.
 	InstanceSeries pulumi.StringOutput `pulumi:"instanceSeries"`
 	// The MySQL version supported by the instance, with the following range of values. `5`: Fully compatible with MySQL 5.x (default) `8`: Fully compatible with MySQL 8.0. This parameter takes effect when the primary instance is created, and the read-only instance has the same MySQL version as the primary instance by default.
 	MysqlVersion pulumi.IntOutput `pulumi:"mysqlVersion"`
-	// (Available since v1.196.0) The connection port of the DRDS instance.
+	// (String, Available since v1.196.0) The connection port of the DRDS instance.
 	Port pulumi.StringOutput `pulumi:"port"`
 	// User-defined DRDS instance specification. Value range:
 	// - `drds.sn1.4c8g` for DRDS instance Starter version;
@@ -171,20 +174,23 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// (Available since v1.196.0) The connection string of the DRDS instance.
+	// (String, Available since v1.196.0) The connection string of the DRDS instance.
 	ConnectionString *string `pulumi:"connectionString"`
 	// Description of the DRDS instance, This description can have a string of 2 to 256 characters.
 	Description *string `pulumi:"description"`
 	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	// The parameter of the instance series.
+	//
+	// > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	//
 	// - `drds.sn2.4c16g` Starter Edition.
 	// - `drds.sn2.8c32g` Standard Edition.
 	// - `drds.sn2.16c64g` Enterprise Edition.
 	InstanceSeries *string `pulumi:"instanceSeries"`
 	// The MySQL version supported by the instance, with the following range of values. `5`: Fully compatible with MySQL 5.x (default) `8`: Fully compatible with MySQL 8.0. This parameter takes effect when the primary instance is created, and the read-only instance has the same MySQL version as the primary instance by default.
 	MysqlVersion *int `pulumi:"mysqlVersion"`
-	// (Available since v1.196.0) The connection port of the DRDS instance.
+	// (String, Available since v1.196.0) The connection port of the DRDS instance.
 	Port *string `pulumi:"port"`
 	// User-defined DRDS instance specification. Value range:
 	// - `drds.sn1.4c8g` for DRDS instance Starter version;
@@ -205,20 +211,23 @@ type instanceState struct {
 }
 
 type InstanceState struct {
-	// (Available since v1.196.0) The connection string of the DRDS instance.
+	// (String, Available since v1.196.0) The connection string of the DRDS instance.
 	ConnectionString pulumi.StringPtrInput
 	// Description of the DRDS instance, This description can have a string of 2 to 256 characters.
 	Description pulumi.StringPtrInput
 	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
 	InstanceChargeType pulumi.StringPtrInput
-	// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	// The parameter of the instance series.
+	//
+	// > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	//
 	// - `drds.sn2.4c16g` Starter Edition.
 	// - `drds.sn2.8c32g` Standard Edition.
 	// - `drds.sn2.16c64g` Enterprise Edition.
 	InstanceSeries pulumi.StringPtrInput
 	// The MySQL version supported by the instance, with the following range of values. `5`: Fully compatible with MySQL 5.x (default) `8`: Fully compatible with MySQL 8.0. This parameter takes effect when the primary instance is created, and the read-only instance has the same MySQL version as the primary instance by default.
 	MysqlVersion pulumi.IntPtrInput
-	// (Available since v1.196.0) The connection port of the DRDS instance.
+	// (String, Available since v1.196.0) The connection port of the DRDS instance.
 	Port pulumi.StringPtrInput
 	// User-defined DRDS instance specification. Value range:
 	// - `drds.sn1.4c8g` for DRDS instance Starter version;
@@ -253,7 +262,10 @@ type instanceArgs struct {
 	Description string `pulumi:"description"`
 	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	// The parameter of the instance series.
+	//
+	// > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	//
 	// - `drds.sn2.4c16g` Starter Edition.
 	// - `drds.sn2.8c32g` Standard Edition.
 	// - `drds.sn2.16c64g` Enterprise Edition.
@@ -284,7 +296,10 @@ type InstanceArgs struct {
 	Description pulumi.StringInput
 	// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
 	InstanceChargeType pulumi.StringPtrInput
-	// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	// The parameter of the instance series.
+	//
+	// > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+	//
 	// - `drds.sn2.4c16g` Starter Edition.
 	// - `drds.sn2.8c32g` Standard Edition.
 	// - `drds.sn2.16c64g` Enterprise Edition.
@@ -396,7 +411,7 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// (Available since v1.196.0) The connection string of the DRDS instance.
+// (String, Available since v1.196.0) The connection string of the DRDS instance.
 func (o InstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -411,7 +426,10 @@ func (o InstanceOutput) InstanceChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+// The parameter of the instance series.
+//
+// > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+//
 // - `drds.sn2.4c16g` Starter Edition.
 // - `drds.sn2.8c32g` Standard Edition.
 // - `drds.sn2.16c64g` Enterprise Edition.
@@ -424,7 +442,7 @@ func (o InstanceOutput) MysqlVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.MysqlVersion }).(pulumi.IntOutput)
 }
 
-// (Available since v1.196.0) The connection port of the DRDS instance.
+// (String, Available since v1.196.0) The connection port of the DRDS instance.
 func (o InstanceOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }

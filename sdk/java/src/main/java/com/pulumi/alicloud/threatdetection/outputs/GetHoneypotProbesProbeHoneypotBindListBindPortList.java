@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetHoneypotProbesProbeHoneypotBindListBindPortList {
     /**
-     * @return Whether to bind the port.
+     * @return (Bool) Whether to bind the port.
      * 
      */
     private Boolean bindPort;
     /**
-     * @return End port.
+     * @return (Int) End port.
      * 
      */
     private Integer endPort;
     /**
-     * @return Whether the port is fixed.
+     * @return (Bool) Whether the port is fixed.
      * 
      */
     private Boolean fixed;
     /**
-     * @return Start port.
+     * @return (Int) Start port.
      * 
      */
     private Integer startPort;
     /**
-     * @return Destination port.
+     * @return (Int) Destination port.
      * 
      */
     private Integer targetPort;
 
     private GetHoneypotProbesProbeHoneypotBindListBindPortList() {}
     /**
-     * @return Whether to bind the port.
+     * @return (Bool) Whether to bind the port.
      * 
      */
     public Boolean bindPort() {
         return this.bindPort;
     }
     /**
-     * @return End port.
+     * @return (Int) End port.
      * 
      */
     public Integer endPort() {
         return this.endPort;
     }
     /**
-     * @return Whether the port is fixed.
+     * @return (Bool) Whether the port is fixed.
      * 
      */
     public Boolean fixed() {
         return this.fixed;
     }
     /**
-     * @return Start port.
+     * @return (Int) Start port.
      * 
      */
     public Integer startPort() {
         return this.startPort;
     }
     /**
-     * @return Destination port.
+     * @return (Int) Destination port.
      * 
      */
     public Integer targetPort() {

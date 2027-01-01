@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Ipv4IpamPoolId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where the VPC resides.
+        /// (String) The ID of the region where the VPC resides.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Ipv4IpamPoolId { get; set; }
 
         /// <summary>
-        /// The ID of the region where the VPC resides.
+        /// (String) The ID of the region where the VPC resides.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

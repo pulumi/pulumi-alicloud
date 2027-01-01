@@ -32,17 +32,19 @@ class VaultArgs:
         The set of arguments for constructing a Vault resource.
 
         :param pulumi.Input[_builtins.str] vault_name: The name of Vault.
-        :param pulumi.Input[_builtins.str] description: The description of Vault. Defaults to an empty string.
-        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        :param pulumi.Input[_builtins.str] description: The description of Vault. The default is an empty string.
+        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
                - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
                - `KMS`: Use Alibaba Cloud Kms to encryption.
-        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
+        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of Vault. Valid values: `STANDARD`.
         :param pulumi.Input[_builtins.str] vault_type: The type of Vault. Valid values:
                - `STANDARD`: Standard backup vault.
-               - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+               - `OTS_BACKUP`: Backup vault for Tablestore.
+               
+               > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         :param pulumi.Input[_builtins.bool] worm_enabled: Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
         """
         pulumi.set(__self__, "vault_name", vault_name)
@@ -79,7 +81,7 @@ class VaultArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of Vault. Defaults to an empty string.
+        The description of Vault. The default is an empty string.
         """
         return pulumi.get(self, "description")
 
@@ -91,7 +93,7 @@ class VaultArgs:
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
         - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
         - `KMS`: Use Alibaba Cloud Kms to encryption.
         """
@@ -105,7 +107,7 @@ class VaultArgs:
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
+        The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -155,7 +157,9 @@ class VaultArgs:
         """
         The type of Vault. Valid values:
         - `STANDARD`: Standard backup vault.
-        - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+        - `OTS_BACKUP`: Backup vault for Tablestore.
+
+        > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         """
         return pulumi.get(self, "vault_type")
 
@@ -194,21 +198,23 @@ class _VaultState:
         """
         Input properties used for looking up and filtering Vault resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.243.0) The time when the backup vault was created.
-        :param pulumi.Input[_builtins.str] description: The description of Vault. Defaults to an empty string.
-        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.243.0) The time when the backup vault was created.
+        :param pulumi.Input[_builtins.str] description: The description of Vault. The default is an empty string.
+        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
                - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
                - `KMS`: Use Alibaba Cloud Kms to encryption.
-        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.243.0) The ID of the region in which the backup vault resides.
+        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the Vault.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Vault.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vault_name: The name of Vault.
         :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of Vault. Valid values: `STANDARD`.
         :param pulumi.Input[_builtins.str] vault_type: The type of Vault. Valid values:
                - `STANDARD`: Standard backup vault.
-               - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+               - `OTS_BACKUP`: Backup vault for Tablestore.
+               
+               > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         :param pulumi.Input[_builtins.bool] worm_enabled: Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
         """
         if create_time is not None:
@@ -240,7 +246,7 @@ class _VaultState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.243.0) The time when the backup vault was created.
+        (String, Available since v1.243.0) The time when the backup vault was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -252,7 +258,7 @@ class _VaultState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of Vault. Defaults to an empty string.
+        The description of Vault. The default is an empty string.
         """
         return pulumi.get(self, "description")
 
@@ -264,7 +270,7 @@ class _VaultState:
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
         - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
         - `KMS`: Use Alibaba Cloud Kms to encryption.
         """
@@ -278,7 +284,7 @@ class _VaultState:
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
+        The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -290,7 +296,7 @@ class _VaultState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.243.0) The ID of the region in which the backup vault resides.
+        (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
         """
         return pulumi.get(self, "region_id")
 
@@ -314,7 +320,7 @@ class _VaultState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Vault.
+        (String) The status of the Vault.
         """
         return pulumi.get(self, "status")
 
@@ -364,7 +370,9 @@ class _VaultState:
         """
         The type of Vault. Valid values:
         - `STANDARD`: Standard backup vault.
-        - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+        - `OTS_BACKUP`: Backup vault for Tablestore.
+
+        > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         """
         return pulumi.get(self, "vault_type")
 
@@ -438,18 +446,20 @@ class Vault(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of Vault. Defaults to an empty string.
-        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        :param pulumi.Input[_builtins.str] description: The description of Vault. The default is an empty string.
+        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
                - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
                - `KMS`: Use Alibaba Cloud Kms to encryption.
-        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
+        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vault_name: The name of Vault.
         :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of Vault. Valid values: `STANDARD`.
         :param pulumi.Input[_builtins.str] vault_type: The type of Vault. Valid values:
                - `STANDARD`: Standard backup vault.
-               - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+               - `OTS_BACKUP`: Backup vault for Tablestore.
+               
+               > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         :param pulumi.Input[_builtins.bool] worm_enabled: Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
         """
         ...
@@ -569,21 +579,23 @@ class Vault(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.243.0) The time when the backup vault was created.
-        :param pulumi.Input[_builtins.str] description: The description of Vault. Defaults to an empty string.
-        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.243.0) The time when the backup vault was created.
+        :param pulumi.Input[_builtins.str] description: The description of Vault. The default is an empty string.
+        :param pulumi.Input[_builtins.str] encrypt_type: Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
                - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
                - `KMS`: Use Alibaba Cloud Kms to encryption.
-        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.243.0) The ID of the region in which the backup vault resides.
+        :param pulumi.Input[_builtins.str] kms_key_id: The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the Vault.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Vault.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vault_name: The name of Vault.
         :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of Vault. Valid values: `STANDARD`.
         :param pulumi.Input[_builtins.str] vault_type: The type of Vault. Valid values:
                - `STANDARD`: Standard backup vault.
-               - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+               - `OTS_BACKUP`: Backup vault for Tablestore.
+               
+               > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         :param pulumi.Input[_builtins.bool] worm_enabled: Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -638,7 +650,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.243.0) The time when the backup vault was created.
+        (String, Available since v1.243.0) The time when the backup vault was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -646,7 +658,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of Vault. Defaults to an empty string.
+        The description of Vault. The default is an empty string.
         """
         return pulumi.get(self, "description")
 
@@ -654,7 +666,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Source Encryption Type，It is valid only when vault_type is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+        Source Encryption Type，It is valid only when `vault_type` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
         - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
         - `KMS`: Use Alibaba Cloud Kms to encryption.
         """
@@ -664,7 +676,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encrypt_type is `KMS`.
+        The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encrypt_type` is `KMS`.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -672,7 +684,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.243.0) The ID of the region in which the backup vault resides.
+        (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
         """
         return pulumi.get(self, "region_id")
 
@@ -688,7 +700,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Vault.
+        (String) The status of the Vault.
         """
         return pulumi.get(self, "status")
 
@@ -722,7 +734,9 @@ class Vault(pulumi.CustomResource):
         """
         The type of Vault. Valid values:
         - `STANDARD`: Standard backup vault.
-        - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
+        - `OTS_BACKUP`: Backup vault for Tablestore.
+
+        > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vault_type` will be changed from `OTS_BACKUP` to `STANDARD`.
         """
         return pulumi.get(self, "vault_type")
 

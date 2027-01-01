@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Ga.Inputs
         public Input<string>? Entry { get; set; }
 
         /// <summary>
-        /// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+        /// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         /// </summary>
         [Input("entryDescription")]
         public Input<string>? EntryDescription { get; set; }

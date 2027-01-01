@@ -55,6 +55,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
      * Deployment Scenario
      * 
      * Enumeration value:
+     * 
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -69,6 +70,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
      * @return Deployment Scenario
      * 
      * Enumeration value:
+     * 
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -145,6 +147,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
      * Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      * 
      * Enumeration value:
+     * 
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -157,6 +160,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
      * @return Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      * 
      * Enumeration value:
+     * 
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -234,6 +238,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
      * Resource attribute fields representing payment types
      * 
      * Enumeration value:
+     * 
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      * 
@@ -245,6 +250,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
      * @return Resource attribute fields representing payment types
      * 
      * Enumeration value:
+     * 
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      * 
@@ -254,7 +260,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Purchase duration unit: Month, Year
+     * Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -263,7 +271,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> pricingCycle;
 
     /**
-     * @return Purchase duration unit: Month, Year
+     * @return Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -482,6 +492,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
          * @param archVersion Deployment Scenario
          * 
          * Enumeration value:
+         * 
          * - **1.0**: Single Zone
          * - **2.0**: Multi-AZ Basic Edition
          * - **3.0**: Multi-AZ High Availability Edition
@@ -500,6 +511,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
          * @param archVersion Deployment Scenario
          * 
          * Enumeration value:
+         * 
          * - **1.0**: Single Zone
          * - **2.0**: Multi-AZ Basic Edition
          * - **3.0**: Multi-AZ High Availability Edition
@@ -596,6 +608,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
          * @param cloudStorageType Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
          * 
          * Enumeration value:
+         * 
          * - `StandardStorage`: Standard cloud storage
          * - **Performance storage**: Performance-based cloud storage
          * - **Capacity Storage**: Capacity-based cloud storage
@@ -612,6 +625,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
          * @param cloudStorageType Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
          * 
          * Enumeration value:
+         * 
          * - `StandardStorage`: Standard cloud storage
          * - **Performance storage**: Performance-based cloud storage
          * - **Capacity Storage**: Capacity-based cloud storage
@@ -725,6 +739,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
          * @param paymentType Resource attribute fields representing payment types
          * 
          * Enumeration value:
+         * 
          * - `PREPAY`: Prepaid mode
          * - `POSTPAY`: Postpay mode
          * 
@@ -740,6 +755,7 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
          * @param paymentType Resource attribute fields representing payment types
          * 
          * Enumeration value:
+         * 
          * - `PREPAY`: Prepaid mode
          * - `POSTPAY`: Postpay mode
          * 
@@ -751,7 +767,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pricingCycle Purchase duration unit: Month, Year
+         * @param pricingCycle Purchase duration unit. Supported values:
+         * - `Month`: Month.
+         * - `Year`: Year.
          * 
          * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
@@ -764,7 +782,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pricingCycle Purchase duration unit: Month, Year
+         * @param pricingCycle Purchase duration unit. Supported values:
+         * - `Month`: Month.
+         * - `Year`: Year.
          * 
          * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 

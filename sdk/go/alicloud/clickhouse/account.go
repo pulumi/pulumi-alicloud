@@ -126,13 +126,13 @@ type Account struct {
 	DdlAuthority pulumi.BoolOutput `pulumi:"ddlAuthority"`
 	// Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
 	DmlAuthority pulumi.StringOutput `pulumi:"dmlAuthority"`
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+	// The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDatabases pulumi.StringOutput `pulumi:"totalDatabases"`
-	// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+	// The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDictionaries pulumi.StringOutput `pulumi:"totalDictionaries"`
@@ -195,13 +195,13 @@ type accountState struct {
 	DdlAuthority *bool `pulumi:"ddlAuthority"`
 	// Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
 	DmlAuthority *string `pulumi:"dmlAuthority"`
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
 	Status *string `pulumi:"status"`
-	// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+	// The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDatabases *string `pulumi:"totalDatabases"`
-	// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+	// The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDictionaries *string `pulumi:"totalDictionaries"`
@@ -226,13 +226,13 @@ type AccountState struct {
 	DdlAuthority pulumi.BoolPtrInput
 	// Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
 	DmlAuthority pulumi.StringPtrInput
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
 	Status pulumi.StringPtrInput
-	// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+	// The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDatabases pulumi.StringPtrInput
-	// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+	// The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDictionaries pulumi.StringPtrInput
@@ -267,11 +267,11 @@ type accountArgs struct {
 	DdlAuthority *bool `pulumi:"ddlAuthority"`
 	// Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
 	DmlAuthority *string `pulumi:"dmlAuthority"`
-	// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+	// The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDatabases *string `pulumi:"totalDatabases"`
-	// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+	// The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDictionaries *string `pulumi:"totalDictionaries"`
@@ -297,11 +297,11 @@ type AccountArgs struct {
 	DdlAuthority pulumi.BoolPtrInput
 	// Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
 	DmlAuthority pulumi.StringPtrInput
-	// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+	// The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDatabases pulumi.StringPtrInput
-	// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+	// The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
 	//
 	// Deprecated: Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
 	TotalDictionaries pulumi.StringPtrInput
@@ -436,19 +436,19 @@ func (o AccountOutput) DmlAuthority() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.DmlAuthority }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+// (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
 func (o AccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+// The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
 //
 // Deprecated: Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
 func (o AccountOutput) TotalDatabases() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.TotalDatabases }).(pulumi.StringOutput)
 }
 
-// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+// The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
 //
 // Deprecated: Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
 func (o AccountOutput) TotalDictionaries() pulumi.StringOutput {

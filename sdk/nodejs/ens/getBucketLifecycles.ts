@@ -57,7 +57,7 @@ export interface GetBucketLifecyclesArgs {
  */
 export interface GetBucketLifecyclesResult {
     /**
-     * The name of the ENS bucket.
+     * (String) The name of the ENS bucket.
      */
     readonly bucketName: string;
     /**
@@ -65,16 +65,16 @@ export interface GetBucketLifecyclesResult {
      */
     readonly id: string;
     /**
-     * A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
+     * (List) A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The unique ID of the rule.
+     * (String) The unique ID of the rule.
      */
     readonly ruleId?: string;
     /**
-     * A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+     * A list of ENS Bucket Lifecycle rules.
      */
     readonly rules: outputs.ens.GetBucketLifecyclesRule[];
 }

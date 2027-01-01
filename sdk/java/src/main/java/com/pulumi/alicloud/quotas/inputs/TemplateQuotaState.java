@@ -149,9 +149,9 @@ public final class TemplateQuotaState extends com.pulumi.resources.ResourceArgs 
 
     /**
      * Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      * 
      */
     @Import(name="quotaCategory")
@@ -159,9 +159,9 @@ public final class TemplateQuotaState extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      * 
      */
     public Optional<Output<String>> quotaCategory() {
@@ -388,9 +388,9 @@ public final class TemplateQuotaState extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param quotaCategory Type of quota. Value:
-         * - CommonQuota : Generic quota.
-         * - WhiteListLabel: Equity quota.
-         * - FlowControl:API rate quota.
+         * - `CommonQuota` : Generic quota.
+         * - `WhiteListLabel`: Equity quota.
+         * - `FlowControl`:API rate quota.
          * 
          * @return builder
          * 
@@ -402,9 +402,9 @@ public final class TemplateQuotaState extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param quotaCategory Type of quota. Value:
-         * - CommonQuota : Generic quota.
-         * - WhiteListLabel: Equity quota.
-         * - FlowControl:API rate quota.
+         * - `CommonQuota` : Generic quota.
+         * - `WhiteListLabel`: Equity quota.
+         * - `FlowControl`:API rate quota.
          * 
          * @return builder
          * 

@@ -99,11 +99,11 @@ class LoadBalancerZoneMappingArgs:
 class LoadBalancerZoneMappingLoadBalancerAddressArgsDict(TypedDict):
     eni_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the elastic network interface (ENI) used by the GWLB instance.
+    (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
     """
     private_ipv4_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private IPv4 address.
+    (String) The private IPv4 address.
     """
 
 @pulumi.input_type
@@ -112,8 +112,8 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
                  eni_id: pulumi.Input[Optional[_builtins.str]] = None,
                  private_ipv4_address: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] eni_id: The ID of the elastic network interface (ENI) used by the GWLB instance.
-        :param pulumi.Input[_builtins.str] private_ipv4_address: The private IPv4 address.
+        :param pulumi.Input[_builtins.str] eni_id: (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
+        :param pulumi.Input[_builtins.str] private_ipv4_address: (String) The private IPv4 address.
         """
         if eni_id is not None:
             pulumi.set(__self__, "eni_id", eni_id)
@@ -124,7 +124,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="eniId")
     def eni_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the elastic network interface (ENI) used by the GWLB instance.
+        (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
         """
         return pulumi.get(self, "eni_id")
 
@@ -136,7 +136,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="privateIpv4Address")
     def private_ipv4_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IPv4 address.
+        (String) The private IPv4 address.
         """
         return pulumi.get(self, "private_ipv4_address")
 
@@ -215,19 +215,19 @@ class ServerGroupConnectionDrainConfigArgs:
 class ServerGroupDrainingServerArgsDict(TypedDict):
     server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The backend server ID.
+    (String) The backend server ID.
     """
     server_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP address of the backend server.
+    (String) The IP address of the backend server.
     """
     server_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+    (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates the status of the backend server.
+    (String) The status of the backend server. Valid values: `Draining`, `Removing`.
     """
 
 @pulumi.input_type
@@ -238,10 +238,10 @@ class ServerGroupDrainingServerArgs:
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] server_id: The backend server ID.
-        :param pulumi.Input[_builtins.str] server_ip: The IP address of the backend server.
-        :param pulumi.Input[_builtins.str] server_type: The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
-        :param pulumi.Input[_builtins.str] status: Indicates the status of the backend server.
+        :param pulumi.Input[_builtins.str] server_id: (String) The backend server ID.
+        :param pulumi.Input[_builtins.str] server_ip: (String) The IP address of the backend server.
+        :param pulumi.Input[_builtins.str] server_type: (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         """
         if server_id is not None:
             pulumi.set(__self__, "server_id", server_id)
@@ -256,7 +256,7 @@ class ServerGroupDrainingServerArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The backend server ID.
+        (String) The backend server ID.
         """
         return pulumi.get(self, "server_id")
 
@@ -268,7 +268,7 @@ class ServerGroupDrainingServerArgs:
     @pulumi.getter(name="serverIp")
     def server_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the backend server.
+        (String) The IP address of the backend server.
         """
         return pulumi.get(self, "server_ip")
 
@@ -280,7 +280,7 @@ class ServerGroupDrainingServerArgs:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+        (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
         """
         return pulumi.get(self, "server_type")
 
@@ -292,7 +292,7 @@ class ServerGroupDrainingServerArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates the status of the backend server.
+        (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         """
         return pulumi.get(self, "status")
 
@@ -348,7 +348,7 @@ class ServerGroupHealthCheckConfigArgsDict(TypedDict):
     """
     The URL that is used for health checks.
 
-    The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \\_ ; ~ ! ( ) \\* \\[ ] @ $ ^ : ' , + =
+    The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 
     The URL must start with a forward slash (/).
 
@@ -418,7 +418,7 @@ class ServerGroupHealthCheckConfigArgs:
                Default value: `10`.
         :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.
                
-               The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \\_ ; ~ ! ( ) \\* \\[ ] @ $ ^ : ' , + =
+               The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
                
                The URL must start with a forward slash (/).
                
@@ -555,7 +555,7 @@ class ServerGroupHealthCheckConfigArgs:
         """
         The URL that is used for health checks.
 
-        The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \\_ ; ~ ! ( ) \\* \\[ ] @ $ ^ : ' , + =
+        The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 
         The URL must start with a forward slash (/).
 

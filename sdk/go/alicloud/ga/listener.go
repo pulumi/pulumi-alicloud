@@ -35,33 +35,14 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_default, err := ga.NewAccelerator(ctx, "default", &ga.AcceleratorArgs{
-//				Duration:      pulumi.Int(1),
-//				AutoUseCoupon: pulumi.Bool(true),
-//				Spec:          pulumi.String("1"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultBandwidthPackage, err := ga.NewBandwidthPackage(ctx, "default", &ga.BandwidthPackageArgs{
-//				Bandwidth:     pulumi.Int(100),
-//				Type:          pulumi.String("Basic"),
-//				BandwidthType: pulumi.String("Basic"),
-//				PaymentType:   pulumi.String("PayAsYouGo"),
-//				BillingType:   pulumi.String("PayBy95"),
-//				Ratio:         pulumi.Int(30),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultBandwidthPackageAttachment, err := ga.NewBandwidthPackageAttachment(ctx, "default", &ga.BandwidthPackageAttachmentArgs{
-//				AcceleratorId:      _default.ID(),
-//				BandwidthPackageId: defaultBandwidthPackage.ID(),
+//				BandwidthBillingType: pulumi.String("CDT"),
+//				PaymentType:          pulumi.String("PayAsYouGo"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = ga.NewListener(ctx, "default", &ga.ListenerArgs{
-//				AcceleratorId: defaultBandwidthPackageAttachment.AcceleratorId,
+//				AcceleratorId: _default.ID(),
 //				PortRanges: ga.ListenerPortRangeArray{
 //					&ga.ListenerPortRangeArgs{
 //						FromPort: pulumi.Int(80),
@@ -93,6 +74,7 @@ type Listener struct {
 	// The accelerator id.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
 	// The certificates of the listener. See `certificates` below.
+	//
 	// > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
 	Certificates ListenerCertificateArrayOutput `pulumi:"certificates"`
 	// The clientAffinity of the listener. Default value: `NONE`. Valid values:
@@ -104,6 +86,7 @@ type Listener struct {
 	// The XForward headers. See `forwardedForConfig` below.
 	ForwardedForConfig ListenerForwardedForConfigPtrOutput `pulumi:"forwardedForConfig"`
 	// The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+	//
 	// > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
 	HttpVersion pulumi.StringOutput `pulumi:"httpVersion"`
 	// The timeout period of idle connections. Unit: seconds. Valid values:
@@ -118,6 +101,7 @@ type Listener struct {
 	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The portRanges of the listener. See `portRanges` below.
+	//
 	// > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
 	PortRanges ListenerPortRangeArrayOutput `pulumi:"portRanges"`
 	// Type of network transport protocol monitored. Default value: `TCP`. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`.
@@ -125,11 +109,14 @@ type Listener struct {
 	// The proxy protocol of the listener. Default value: `false`. Valid values:
 	ProxyProtocol pulumi.BoolPtrOutput `pulumi:"proxyProtocol"`
 	// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+	//
 	// > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
 	RequestTimeout pulumi.IntOutput `pulumi:"requestTimeout"`
-	// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+	// The ID of the security policy.
+	//
+	// > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
 	SecurityPolicyId pulumi.StringOutput `pulumi:"securityPolicyId"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -172,6 +159,7 @@ type listenerState struct {
 	// The accelerator id.
 	AcceleratorId *string `pulumi:"acceleratorId"`
 	// The certificates of the listener. See `certificates` below.
+	//
 	// > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
 	Certificates []ListenerCertificate `pulumi:"certificates"`
 	// The clientAffinity of the listener. Default value: `NONE`. Valid values:
@@ -183,6 +171,7 @@ type listenerState struct {
 	// The XForward headers. See `forwardedForConfig` below.
 	ForwardedForConfig *ListenerForwardedForConfig `pulumi:"forwardedForConfig"`
 	// The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+	//
 	// > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
 	HttpVersion *string `pulumi:"httpVersion"`
 	// The timeout period of idle connections. Unit: seconds. Valid values:
@@ -197,6 +186,7 @@ type listenerState struct {
 	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name *string `pulumi:"name"`
 	// The portRanges of the listener. See `portRanges` below.
+	//
 	// > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
 	PortRanges []ListenerPortRange `pulumi:"portRanges"`
 	// Type of network transport protocol monitored. Default value: `TCP`. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`.
@@ -204,11 +194,14 @@ type listenerState struct {
 	// The proxy protocol of the listener. Default value: `false`. Valid values:
 	ProxyProtocol *bool `pulumi:"proxyProtocol"`
 	// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+	//
 	// > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
 	RequestTimeout *int `pulumi:"requestTimeout"`
-	// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+	// The ID of the security policy.
+	//
+	// > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
 	SecurityPolicyId *string `pulumi:"securityPolicyId"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status *string `pulumi:"status"`
 }
 
@@ -216,6 +209,7 @@ type ListenerState struct {
 	// The accelerator id.
 	AcceleratorId pulumi.StringPtrInput
 	// The certificates of the listener. See `certificates` below.
+	//
 	// > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
 	Certificates ListenerCertificateArrayInput
 	// The clientAffinity of the listener. Default value: `NONE`. Valid values:
@@ -227,6 +221,7 @@ type ListenerState struct {
 	// The XForward headers. See `forwardedForConfig` below.
 	ForwardedForConfig ListenerForwardedForConfigPtrInput
 	// The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+	//
 	// > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
 	HttpVersion pulumi.StringPtrInput
 	// The timeout period of idle connections. Unit: seconds. Valid values:
@@ -241,6 +236,7 @@ type ListenerState struct {
 	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name pulumi.StringPtrInput
 	// The portRanges of the listener. See `portRanges` below.
+	//
 	// > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
 	PortRanges ListenerPortRangeArrayInput
 	// Type of network transport protocol monitored. Default value: `TCP`. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`.
@@ -248,11 +244,14 @@ type ListenerState struct {
 	// The proxy protocol of the listener. Default value: `false`. Valid values:
 	ProxyProtocol pulumi.BoolPtrInput
 	// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+	//
 	// > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
 	RequestTimeout pulumi.IntPtrInput
-	// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+	// The ID of the security policy.
+	//
+	// > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
 	SecurityPolicyId pulumi.StringPtrInput
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status pulumi.StringPtrInput
 }
 
@@ -270,6 +269,7 @@ type listenerArgs struct {
 	// The accelerator id.
 	AcceleratorId string `pulumi:"acceleratorId"`
 	// The certificates of the listener. See `certificates` below.
+	//
 	// > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
 	Certificates []ListenerCertificate `pulumi:"certificates"`
 	// The clientAffinity of the listener. Default value: `NONE`. Valid values:
@@ -281,6 +281,7 @@ type listenerArgs struct {
 	// The XForward headers. See `forwardedForConfig` below.
 	ForwardedForConfig *ListenerForwardedForConfig `pulumi:"forwardedForConfig"`
 	// The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+	//
 	// > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
 	HttpVersion *string `pulumi:"httpVersion"`
 	// The timeout period of idle connections. Unit: seconds. Valid values:
@@ -295,6 +296,7 @@ type listenerArgs struct {
 	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name *string `pulumi:"name"`
 	// The portRanges of the listener. See `portRanges` below.
+	//
 	// > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
 	PortRanges []ListenerPortRange `pulumi:"portRanges"`
 	// Type of network transport protocol monitored. Default value: `TCP`. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`.
@@ -302,9 +304,12 @@ type listenerArgs struct {
 	// The proxy protocol of the listener. Default value: `false`. Valid values:
 	ProxyProtocol *bool `pulumi:"proxyProtocol"`
 	// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+	//
 	// > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
 	RequestTimeout *int `pulumi:"requestTimeout"`
-	// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+	// The ID of the security policy.
+	//
+	// > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
 	SecurityPolicyId *string `pulumi:"securityPolicyId"`
 }
 
@@ -313,6 +318,7 @@ type ListenerArgs struct {
 	// The accelerator id.
 	AcceleratorId pulumi.StringInput
 	// The certificates of the listener. See `certificates` below.
+	//
 	// > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
 	Certificates ListenerCertificateArrayInput
 	// The clientAffinity of the listener. Default value: `NONE`. Valid values:
@@ -324,6 +330,7 @@ type ListenerArgs struct {
 	// The XForward headers. See `forwardedForConfig` below.
 	ForwardedForConfig ListenerForwardedForConfigPtrInput
 	// The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+	//
 	// > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
 	HttpVersion pulumi.StringPtrInput
 	// The timeout period of idle connections. Unit: seconds. Valid values:
@@ -338,6 +345,7 @@ type ListenerArgs struct {
 	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name pulumi.StringPtrInput
 	// The portRanges of the listener. See `portRanges` below.
+	//
 	// > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
 	PortRanges ListenerPortRangeArrayInput
 	// Type of network transport protocol monitored. Default value: `TCP`. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`.
@@ -345,9 +353,12 @@ type ListenerArgs struct {
 	// The proxy protocol of the listener. Default value: `false`. Valid values:
 	ProxyProtocol pulumi.BoolPtrInput
 	// The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+	//
 	// > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
 	RequestTimeout pulumi.IntPtrInput
-	// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+	// The ID of the security policy.
+	//
+	// > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
 	SecurityPolicyId pulumi.StringPtrInput
 }
 
@@ -444,6 +455,7 @@ func (o ListenerOutput) AcceleratorId() pulumi.StringOutput {
 }
 
 // The certificates of the listener. See `certificates` below.
+//
 // > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
 func (o ListenerOutput) Certificates() ListenerCertificateArrayOutput {
 	return o.ApplyT(func(v *Listener) ListenerCertificateArrayOutput { return v.Certificates }).(ListenerCertificateArrayOutput)
@@ -467,6 +479,7 @@ func (o ListenerOutput) ForwardedForConfig() ListenerForwardedForConfigPtrOutput
 }
 
 // The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+//
 // > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
 func (o ListenerOutput) HttpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.HttpVersion }).(pulumi.StringOutput)
@@ -493,6 +506,7 @@ func (o ListenerOutput) Name() pulumi.StringOutput {
 }
 
 // The portRanges of the listener. See `portRanges` below.
+//
 // > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
 func (o ListenerOutput) PortRanges() ListenerPortRangeArrayOutput {
 	return o.ApplyT(func(v *Listener) ListenerPortRangeArrayOutput { return v.PortRanges }).(ListenerPortRangeArrayOutput)
@@ -509,17 +523,20 @@ func (o ListenerOutput) ProxyProtocol() pulumi.BoolPtrOutput {
 }
 
 // The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+//
 // > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
 func (o ListenerOutput) RequestTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Listener) pulumi.IntOutput { return v.RequestTimeout }).(pulumi.IntOutput)
 }
 
-// The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+// The ID of the security policy.
+//
+// > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
 func (o ListenerOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// The status of the listener.
+// (String) The status of the listener.
 func (o ListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

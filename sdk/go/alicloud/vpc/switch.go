@@ -183,15 +183,17 @@ type Switch struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.
 	AvailabilityZone pulumi.StringOutput `pulumi:"availabilityZone"`
-	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
 	CidrBlock pulumi.StringOutput `pulumi:"cidrBlock"`
-	// The creation time of the VSwitch.
+	// (String) The creation time of the VSwitch.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Whether the IPv6 function is enabled in the switch. Value:
 	EnableIpv6 pulumi.BoolOutput `pulumi:"enableIpv6"`
-	// The IPv6 CIDR block of the VSwitch.
+	// (String) The IPv6 CIDR block of the VSwitch.
 	Ipv6CidrBlock pulumi.StringOutput `pulumi:"ipv6CidrBlock"`
 	// The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enableIpv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
 	// - When the VPC IPv6 address mask is `52`: `0` to `4095`.
@@ -204,11 +206,13 @@ type Switch struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of VSwitch.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+	// The VPC ID.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
 	//
@@ -216,7 +220,9 @@ type Switch struct {
 	VpcIpv6CidrBlock pulumi.StringPtrOutput `pulumi:"vpcIpv6CidrBlock"`
 	// The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
 	VswitchName pulumi.StringOutput `pulumi:"vswitchName"`
-	// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+	// The AZ for the VSwitch.
+	//
+	// > **NOTE:** Required for a VPC VSwitch.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
@@ -254,15 +260,17 @@ type switchState struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// The creation time of the VSwitch.
+	// (String) The creation time of the VSwitch.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
 	// Whether the IPv6 function is enabled in the switch. Value:
 	EnableIpv6 *bool `pulumi:"enableIpv6"`
-	// The IPv6 CIDR block of the VSwitch.
+	// (String) The IPv6 CIDR block of the VSwitch.
 	Ipv6CidrBlock *string `pulumi:"ipv6CidrBlock"`
 	// The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enableIpv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
 	// - When the VPC IPv6 address mask is `52`: `0` to `4095`.
@@ -275,11 +283,13 @@ type switchState struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.
 	Name *string `pulumi:"name"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The tags of VSwitch.
 	Tags map[string]string `pulumi:"tags"`
-	// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+	// The VPC ID.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
 	VpcId *string `pulumi:"vpcId"`
 	// The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
 	//
@@ -287,7 +297,9 @@ type switchState struct {
 	VpcIpv6CidrBlock *string `pulumi:"vpcIpv6CidrBlock"`
 	// The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
 	VswitchName *string `pulumi:"vswitchName"`
-	// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+	// The AZ for the VSwitch.
+	//
+	// > **NOTE:** Required for a VPC VSwitch.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -296,15 +308,17 @@ type SwitchState struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.
 	AvailabilityZone pulumi.StringPtrInput
-	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
 	CidrBlock pulumi.StringPtrInput
-	// The creation time of the VSwitch.
+	// (String) The creation time of the VSwitch.
 	CreateTime pulumi.StringPtrInput
 	// The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
 	// Whether the IPv6 function is enabled in the switch. Value:
 	EnableIpv6 pulumi.BoolPtrInput
-	// The IPv6 CIDR block of the VSwitch.
+	// (String) The IPv6 CIDR block of the VSwitch.
 	Ipv6CidrBlock pulumi.StringPtrInput
 	// The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enableIpv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
 	// - When the VPC IPv6 address mask is `52`: `0` to `4095`.
@@ -317,11 +331,13 @@ type SwitchState struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.
 	Name pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The tags of VSwitch.
 	Tags pulumi.StringMapInput
-	// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+	// The VPC ID.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
 	VpcId pulumi.StringPtrInput
 	// The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
 	//
@@ -329,7 +345,9 @@ type SwitchState struct {
 	VpcIpv6CidrBlock pulumi.StringPtrInput
 	// The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
 	VswitchName pulumi.StringPtrInput
-	// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+	// The AZ for the VSwitch.
+	//
+	// > **NOTE:** Required for a VPC VSwitch.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -348,7 +366,9 @@ type switchArgs struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
@@ -367,7 +387,9 @@ type switchArgs struct {
 	Name *string `pulumi:"name"`
 	// The tags of VSwitch.
 	Tags map[string]string `pulumi:"tags"`
-	// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+	// The VPC ID.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
 	VpcId *string `pulumi:"vpcId"`
 	// The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
 	//
@@ -375,7 +397,9 @@ type switchArgs struct {
 	VpcIpv6CidrBlock *string `pulumi:"vpcIpv6CidrBlock"`
 	// The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
 	VswitchName *string `pulumi:"vswitchName"`
-	// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+	// The AZ for the VSwitch.
+	//
+	// > **NOTE:** Required for a VPC VSwitch.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -385,7 +409,9 @@ type SwitchArgs struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.
 	AvailabilityZone pulumi.StringPtrInput
-	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+	// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
 	CidrBlock pulumi.StringPtrInput
 	// The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
@@ -404,7 +430,9 @@ type SwitchArgs struct {
 	Name pulumi.StringPtrInput
 	// The tags of VSwitch.
 	Tags pulumi.StringMapInput
-	// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+	// The VPC ID.
+	//
+	// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
 	VpcId pulumi.StringPtrInput
 	// The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
 	//
@@ -412,7 +440,9 @@ type SwitchArgs struct {
 	VpcIpv6CidrBlock pulumi.StringPtrInput
 	// The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
 	VswitchName pulumi.StringPtrInput
-	// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+	// The AZ for the VSwitch.
+	//
+	// > **NOTE:** Required for a VPC VSwitch.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -510,12 +540,14 @@ func (o SwitchOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+// The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+//
+// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
 func (o SwitchOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// The creation time of the VSwitch.
+// (String) The creation time of the VSwitch.
 func (o SwitchOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -530,7 +562,7 @@ func (o SwitchOutput) EnableIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Switch) pulumi.BoolOutput { return v.EnableIpv6 }).(pulumi.BoolOutput)
 }
 
-// The IPv6 CIDR block of the VSwitch.
+// (String) The IPv6 CIDR block of the VSwitch.
 func (o SwitchOutput) Ipv6CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.Ipv6CidrBlock }).(pulumi.StringOutput)
 }
@@ -555,7 +587,7 @@ func (o SwitchOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o SwitchOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -565,7 +597,9 @@ func (o SwitchOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+// The VPC ID.
+//
+// > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
 func (o SwitchOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -582,7 +616,9 @@ func (o SwitchOutput) VswitchName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.VswitchName }).(pulumi.StringOutput)
 }
 
-// The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+// The AZ for the VSwitch.
+//
+// > **NOTE:** Required for a VPC VSwitch.
 func (o SwitchOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Switch) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }

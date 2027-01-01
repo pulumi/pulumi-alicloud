@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainCertInfo {
     /**
-     * @return If You Enable HTTPS Here Certificate Name.
+     * @return (String) If You Enable HTTPS Here Certificate Name.
      * 
      */
     private String certName;
     /**
-     * @return Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+     * @return (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
      * 
      */
     private String certType;
     /**
-     * @return Whether to Enable SSL Certificate. Valid Values: on, off.
+     * @return (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
      * 
      */
     private String sslProtocol;
     /**
-     * @return If You Enable HTTPS Here Key.
+     * @return (String) If You Enable HTTPS Here Key.
      * 
      */
     private String sslPub;
 
     private GetDomainsDomainCertInfo() {}
     /**
-     * @return If You Enable HTTPS Here Certificate Name.
+     * @return (String) If You Enable HTTPS Here Certificate Name.
      * 
      */
     public String certName() {
         return this.certName;
     }
     /**
-     * @return Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+     * @return (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
      * 
      */
     public String certType() {
         return this.certType;
     }
     /**
-     * @return Whether to Enable SSL Certificate. Valid Values: on, off.
+     * @return (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
      * 
      */
     public String sslProtocol() {
         return this.sslProtocol;
     }
     /**
-     * @return If You Enable HTTPS Here Key.
+     * @return (String) If You Enable HTTPS Here Key.
      * 
      */
     public String sslPub() {

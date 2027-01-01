@@ -16,14 +16,14 @@ public final class GetServiceArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetServiceArgs Empty = new GetServiceArgs();
 
     /**
-     * Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: &#34;On&#34; or &#34;Off&#34;. Default to &#34;Off&#34;.
+     * Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<String> enable;
 
     /**
-     * @return Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: &#34;On&#34; or &#34;Off&#34;. Default to &#34;Off&#34;.
+     * @return Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
      * 
      */
     public Optional<Output<String>> enable() {
@@ -55,7 +55,7 @@ public final class GetServiceArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param enable Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: &#34;On&#34; or &#34;Off&#34;. Default to &#34;Off&#34;.
+         * @param enable Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class GetServiceArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param enable Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: &#34;On&#34; or &#34;Off&#34;. Default to &#34;Off&#34;.
+         * @param enable Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
          * 
          * @return builder
          * 

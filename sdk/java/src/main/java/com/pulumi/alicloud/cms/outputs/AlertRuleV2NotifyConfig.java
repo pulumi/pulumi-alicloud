@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2NotifyConfig {
     /**
-     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
      * 
      */
     private @Nullable List<Integer> activeDays;
     /**
-     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
      * 
      */
     private @Nullable String activeEndTime;
     /**
-     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
      * 
      */
     private @Nullable String activeStartTime;
@@ -41,7 +41,7 @@ public final class AlertRuleV2NotifyConfig {
      */
     private @Nullable List<String> notifyStrategies;
     /**
-     * @return The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+     * @return The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
      * 
      */
     private @Nullable Integer silenceTimeSecs;
@@ -51,28 +51,28 @@ public final class AlertRuleV2NotifyConfig {
      */
     private String type;
     /**
-     * @return UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+     * @return UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
      * 
      */
     private @Nullable String utcOffset;
 
     private AlertRuleV2NotifyConfig() {}
     /**
-     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
      * 
      */
     public List<Integer> activeDays() {
         return this.activeDays == null ? List.of() : this.activeDays;
     }
     /**
-     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
      * 
      */
     public Optional<String> activeEndTime() {
         return Optional.ofNullable(this.activeEndTime);
     }
     /**
-     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
      * 
      */
     public Optional<String> activeStartTime() {
@@ -93,7 +93,7 @@ public final class AlertRuleV2NotifyConfig {
         return this.notifyStrategies == null ? List.of() : this.notifyStrategies;
     }
     /**
-     * @return The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+     * @return The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
      * 
      */
     public Optional<Integer> silenceTimeSecs() {
@@ -107,7 +107,7 @@ public final class AlertRuleV2NotifyConfig {
         return this.type;
     }
     /**
-     * @return UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+     * @return UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
      * 
      */
     public Optional<String> utcOffset() {

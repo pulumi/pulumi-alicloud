@@ -152,13 +152,13 @@ type GetOpenSourceAccountsArgs struct {
 
 // A collection of values returned by getOpenSourceAccounts.
 type GetOpenSourceAccountsResult struct {
-	// A list of Open Source Account Entries. Each element contains the following attributes:
+	// A list of Open Source Account Entries.
 	Accounts []GetOpenSourceAccountsAccount `pulumi:"accounts"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Open Source Account IDs.
+	// (List) A list of Open Source Account IDs.
 	Ids []string `pulumi:"ids"`
-	// Instance ID.
+	// (String) Instance ID.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -197,7 +197,7 @@ func (o GetOpenSourceAccountsResultOutput) ToGetOpenSourceAccountsResultOutputWi
 	return o
 }
 
-// A list of Open Source Account Entries. Each element contains the following attributes:
+// A list of Open Source Account Entries.
 func (o GetOpenSourceAccountsResultOutput) Accounts() GetOpenSourceAccountsAccountArrayOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsResult) []GetOpenSourceAccountsAccount { return v.Accounts }).(GetOpenSourceAccountsAccountArrayOutput)
 }
@@ -207,12 +207,12 @@ func (o GetOpenSourceAccountsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Open Source Account IDs.
+// (List) A list of Open Source Account IDs.
 func (o GetOpenSourceAccountsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Instance ID.
+// (String) Instance ID.
 func (o GetOpenSourceAccountsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }

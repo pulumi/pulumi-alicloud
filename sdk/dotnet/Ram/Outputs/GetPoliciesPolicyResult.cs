@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetPoliciesPolicyResult
     {
         /// <summary>
-        /// The number of references to the policy.
+        /// (Int) The number of references to the policy.
         /// </summary>
         public readonly int AttachmentCount;
         /// <summary>
-        /// The time when the policy was created.
+        /// (String) The time when the policy was created.
         /// </summary>
         public readonly string CreateDate;
         /// <summary>
-        /// The default version of the policy.
+        /// (String) The default version of the policy.
         /// </summary>
         public readonly string DefaultVersion;
         /// <summary>
-        /// The description of the policy.
+        /// (String) The description of the policy.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The document of the policy. **Note:** `Document` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The document of the policy.
         /// </summary>
         public readonly string Document;
         /// <summary>
-        /// (Available since v1.114.0) The ID of the Policy.
+        /// (String, Available since v1.114.0) The ID of the Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the policy.
+        /// (String) The name of the policy.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (Available since v1.114.0) The document of the policy. **Note:** `PolicyDocument` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.114.0) The document of the policy.
         /// </summary>
         public readonly string PolicyDocument;
         /// <summary>
-        /// (Available since v1.114.0) The name of the policy.
+        /// (String, Available since v1.114.0) The name of the policy.
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
@@ -58,11 +58,11 @@ namespace Pulumi.AliCloud.Ram.Outputs
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The time when the policy was updated.
+        /// (String) The time when the policy was updated.
         /// </summary>
         public readonly string UpdateDate;
         /// <summary>
-        /// (Available since v1.114.0) The ID of the default policy version. **Note:** `VersionId` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.114.0) The ID of the default policy version.
         /// </summary>
         public readonly string VersionId;
 

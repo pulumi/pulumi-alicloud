@@ -155,7 +155,7 @@ type DbProxyPublic struct {
 	ConnectionStringPrefix pulumi.StringOutput `pulumi:"connectionStringPrefix"`
 	// Instance ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The network type of the new database proxy connection address,This resource defaults to Public.
+	// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
 	DbProxyConnectionStringNetType pulumi.StringOutput `pulumi:"dbProxyConnectionStringNetType"`
 	// Database proxy connection address ID.
 	DbProxyEndpointId pulumi.StringOutput `pulumi:"dbProxyEndpointId"`
@@ -209,7 +209,7 @@ type dbProxyPublicState struct {
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
 	// Instance ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The network type of the new database proxy connection address,This resource defaults to Public.
+	// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
 	DbProxyConnectionStringNetType *string `pulumi:"dbProxyConnectionStringNetType"`
 	// Database proxy connection address ID.
 	DbProxyEndpointId *string `pulumi:"dbProxyEndpointId"`
@@ -222,7 +222,7 @@ type DbProxyPublicState struct {
 	ConnectionStringPrefix pulumi.StringPtrInput
 	// Instance ID.
 	DbInstanceId pulumi.StringPtrInput
-	// The network type of the new database proxy connection address,This resource defaults to Public.
+	// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
 	DbProxyConnectionStringNetType pulumi.StringPtrInput
 	// Database proxy connection address ID.
 	DbProxyEndpointId pulumi.StringPtrInput
@@ -245,7 +245,7 @@ type dbProxyPublicArgs struct {
 	ConnectionStringPrefix string `pulumi:"connectionStringPrefix"`
 	// Instance ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The network type of the new database proxy connection address,This resource defaults to Public.
+	// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
 	DbProxyConnectionStringNetType string `pulumi:"dbProxyConnectionStringNetType"`
 	// Database proxy connection address ID.
 	DbProxyEndpointId string `pulumi:"dbProxyEndpointId"`
@@ -259,7 +259,7 @@ type DbProxyPublicArgs struct {
 	ConnectionStringPrefix pulumi.StringInput
 	// Instance ID.
 	DbInstanceId pulumi.StringInput
-	// The network type of the new database proxy connection address,This resource defaults to Public.
+	// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
 	DbProxyConnectionStringNetType pulumi.StringInput
 	// Database proxy connection address ID.
 	DbProxyEndpointId pulumi.StringInput
@@ -364,7 +364,7 @@ func (o DbProxyPublicOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbProxyPublic) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The network type of the new database proxy connection address,This resource defaults to Public.
+// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
 func (o DbProxyPublicOutput) DbProxyConnectionStringNetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbProxyPublic) pulumi.StringOutput { return v.DbProxyConnectionStringNetType }).(pulumi.StringOutput)
 }

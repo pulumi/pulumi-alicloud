@@ -23,25 +23,29 @@ public final class GetIndustrialPidLoopsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+     * @return A list of Brain Industrial Pid Loops.
      * 
      */
     private List<GetIndustrialPidLoopsLoop> loops;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Pid Loop names.
+     * @return (List) A list of Pid Loop names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of Pid Loop.
+     * @return (String) The name of Pid Loop.
      * 
      */
     private @Nullable String pidLoopName;
+    /**
+     * @return (String) The pid project id of Pid Loop.
+     * 
+     */
     private String pidProjectId;
     /**
-     * @return The status of Pid Loop.
+     * @return (String) The status of Pid Loop.
      * 
      */
     private @Nullable String status;
@@ -61,7 +65,7 @@ public final class GetIndustrialPidLoopsResult {
         return this.ids;
     }
     /**
-     * @return A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+     * @return A list of Brain Industrial Pid Loops.
      * 
      */
     public List<GetIndustrialPidLoopsLoop> loops() {
@@ -71,7 +75,7 @@ public final class GetIndustrialPidLoopsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Pid Loop names.
+     * @return (List) A list of Pid Loop names.
      * 
      */
     public List<String> names() {
@@ -81,17 +85,21 @@ public final class GetIndustrialPidLoopsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of Pid Loop.
+     * @return (String) The name of Pid Loop.
      * 
      */
     public Optional<String> pidLoopName() {
         return Optional.ofNullable(this.pidLoopName);
     }
+    /**
+     * @return (String) The pid project id of Pid Loop.
+     * 
+     */
     public String pidProjectId() {
         return this.pidProjectId;
     }
     /**
-     * @return The status of Pid Loop.
+     * @return (String) The status of Pid Loop.
      * 
      */
     public Optional<String> status() {

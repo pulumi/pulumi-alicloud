@@ -77,14 +77,14 @@ public final class DnatEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      * 
      */
     @Import(name="ipProtocol", required=true)
     private Output<String> ipProtocol;
 
     /**
-     * @return The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * @return The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      * 
      */
     public Output<String> ipProtocol() {
@@ -107,14 +107,14 @@ public final class DnatEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * @return The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      * 
      */
     public Output<String> type() {
@@ -236,7 +236,7 @@ public final class DnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipProtocol The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+         * @param ipProtocol The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class DnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipProtocol The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+         * @param ipProtocol The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class DnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+         * @param type The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class DnatEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+         * @param type The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
          * 
          * @return builder
          * 

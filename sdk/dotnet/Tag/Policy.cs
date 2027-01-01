@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Tag
     /// 
     /// &gt; **NOTE:** Available since v1.203.0.
     /// 
+    /// &gt; **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -29,13 +31,13 @@ namespace Pulumi.AliCloud.Tag
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "terraform-example";
+    ///     var name = config.Get("name") ?? "terraform_example";
     ///     var example = new AliCloud.Tag.Policy("example", new()
     ///     {
     ///         PolicyName = name,
     ///         PolicyDesc = name,
     ///         UserType = "USER",
-    ///         PolicyContent = @"\t\t{\""tags\"":{\""CostCenter\"":{\""tag_value\"":{\""@@assign\"":[\""Beijing\"",\""Shanghai\""]},\""tag_key\"":{\""@@assign\"":\""CostCenter\""}}}}
+    ///         PolicyContent = @"{\""tags\"":{\""costcenter\"":{\""tag_value\"":{\""@@assign\"":[\""Beijing\"",\""Shanghai\""]},\""tag_key\"":{\""@@assign\"":\""CostCenter\""}}}}
     /// ",
     ///     });
     /// 
@@ -56,25 +58,29 @@ namespace Pulumi.AliCloud.Tag
     public partial class Policy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The document of the tag policy.
+        /// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `Jsonencode` or a JSON heredoc.
         /// </summary>
         [Output("policyContent")]
         public Output<string> PolicyContent { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the policy. The description must be 1 to 512 characters in length.
+        /// The description of the tag policy. The description must be 0 to 512 characters in length.
         /// </summary>
         [Output("policyDesc")]
         public Output<string?> PolicyDesc { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+        /// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
         /// </summary>
         [Output("policyName")]
         public Output<string> PolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        /// The mode of the Tag Policy feature. Valid values:
+        /// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+        /// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+        /// 
+        /// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         /// </summary>
         [Output("userType")]
         public Output<string> UserType { get; private set; } = null!;
@@ -126,25 +132,29 @@ namespace Pulumi.AliCloud.Tag
     public sealed class PolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The document of the tag policy.
+        /// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `Jsonencode` or a JSON heredoc.
         /// </summary>
         [Input("policyContent", required: true)]
         public Input<string> PolicyContent { get; set; } = null!;
 
         /// <summary>
-        /// The description of the policy. The description must be 1 to 512 characters in length.
+        /// The description of the tag policy. The description must be 0 to 512 characters in length.
         /// </summary>
         [Input("policyDesc")]
         public Input<string>? PolicyDesc { get; set; }
 
         /// <summary>
-        /// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+        /// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
         /// </summary>
         [Input("policyName", required: true)]
         public Input<string> PolicyName { get; set; } = null!;
 
         /// <summary>
-        /// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        /// The mode of the Tag Policy feature. Valid values:
+        /// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+        /// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+        /// 
+        /// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         /// </summary>
         [Input("userType")]
         public Input<string>? UserType { get; set; }
@@ -158,25 +168,29 @@ namespace Pulumi.AliCloud.Tag
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The document of the tag policy.
+        /// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `Jsonencode` or a JSON heredoc.
         /// </summary>
         [Input("policyContent")]
         public Input<string>? PolicyContent { get; set; }
 
         /// <summary>
-        /// The description of the policy. The description must be 1 to 512 characters in length.
+        /// The description of the tag policy. The description must be 0 to 512 characters in length.
         /// </summary>
         [Input("policyDesc")]
         public Input<string>? PolicyDesc { get; set; }
 
         /// <summary>
-        /// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+        /// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
         /// </summary>
         [Input("policyName")]
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        /// The mode of the Tag Policy feature. Valid values:
+        /// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+        /// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+        /// 
+        /// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         /// </summary>
         [Input("userType")]
         public Input<string>? UserType { get; set; }

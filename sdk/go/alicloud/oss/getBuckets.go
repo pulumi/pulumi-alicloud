@@ -74,12 +74,12 @@ type GetBucketsArgs struct {
 
 // A collection of values returned by getBuckets.
 type GetBucketsResult struct {
-	// A list of buckets. Each element contains the following attributes:
+	// A list of buckets.
 	Buckets []GetBucketsBucket `pulumi:"buckets"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string  `pulumi:"id"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of bucket names.
+	// (List) A list of bucket names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -116,7 +116,7 @@ func (o GetBucketsResultOutput) ToGetBucketsResultOutputWithContext(ctx context.
 	return o
 }
 
-// A list of buckets. Each element contains the following attributes:
+// A list of buckets.
 func (o GetBucketsResultOutput) Buckets() GetBucketsBucketArrayOutput {
 	return o.ApplyT(func(v GetBucketsResult) []GetBucketsBucket { return v.Buckets }).(GetBucketsBucketArrayOutput)
 }
@@ -130,7 +130,7 @@ func (o GetBucketsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBucketsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of bucket names.
+// (List) A list of bucket names.
 func (o GetBucketsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

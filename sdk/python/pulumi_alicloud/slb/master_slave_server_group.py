@@ -29,9 +29,11 @@ class MasterSlaveServerGroupArgs:
         The set of arguments for constructing a MasterSlaveServerGroup resource.
 
         :param pulumi.Input[_builtins.str] load_balancer_id: The Load Balancer ID which is used to launch a new master slave server group.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[_builtins.str] name: Name of the master slave server group.
-        :param pulumi.Input[Sequence[pulumi.Input['MasterSlaveServerGroupServerArgs']]] servers: A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        :param pulumi.Input[Sequence[pulumi.Input['MasterSlaveServerGroupServerArgs']]] servers: A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+               
+               > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         pulumi.set(__self__, "load_balancer_id", load_balancer_id)
         if delete_protection_validation is not None:
@@ -57,7 +59,7 @@ class MasterSlaveServerGroupArgs:
     @pulumi.getter(name="deleteProtectionValidation")
     def delete_protection_validation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         """
         return pulumi.get(self, "delete_protection_validation")
 
@@ -81,7 +83,9 @@ class MasterSlaveServerGroupArgs:
     @pulumi.getter
     def servers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MasterSlaveServerGroupServerArgs']]]]:
         """
-        A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+
+        > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         return pulumi.get(self, "servers")
 
@@ -100,10 +104,12 @@ class _MasterSlaveServerGroupState:
         """
         Input properties used for looking up and filtering MasterSlaveServerGroup resources.
 
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The Load Balancer ID which is used to launch a new master slave server group.
         :param pulumi.Input[_builtins.str] name: Name of the master slave server group.
-        :param pulumi.Input[Sequence[pulumi.Input['MasterSlaveServerGroupServerArgs']]] servers: A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        :param pulumi.Input[Sequence[pulumi.Input['MasterSlaveServerGroupServerArgs']]] servers: A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+               
+               > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         if delete_protection_validation is not None:
             pulumi.set(__self__, "delete_protection_validation", delete_protection_validation)
@@ -118,7 +124,7 @@ class _MasterSlaveServerGroupState:
     @pulumi.getter(name="deleteProtectionValidation")
     def delete_protection_validation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         """
         return pulumi.get(self, "delete_protection_validation")
 
@@ -154,7 +160,9 @@ class _MasterSlaveServerGroupState:
     @pulumi.getter
     def servers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MasterSlaveServerGroupServerArgs']]]]:
         """
-        A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+
+        > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         return pulumi.get(self, "servers")
 
@@ -198,13 +206,14 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
         from typing import Any
         import pulumi_alicloud as alicloud
 
-        ms_server_group = alicloud.get_zones(available_disk_category="cloud_efficiency",
+        ms_server_group = alicloud.get_zones(available_disk_category="cloud_essd",
             available_resource_creation="VSwitch")
         ms_server_group_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=ms_server_group.zones[0].id,
             cpu_core_count=2,
             memory_size=float(8),
-            instance_type_family="ecs.g6")
-        image = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
+            system_disk_category="cloud_essd")
+        image = alicloud.ecs.get_images(instance_type=ms_server_group_get_instance_types.instance_types[0].id,
+            name_regex="^ubuntu_18.*64",
             most_recent=True,
             owners="system")
         config = pulumi.Config()
@@ -233,7 +242,7 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
                 internet_max_bandwidth_out=10,
                 availability_zone=ms_server_group.zones[0].id,
                 instance_charge_type="PostPaid",
-                system_disk_category="cloud_efficiency",
+                system_disk_category="cloud_essd",
                 vswitch_id=main_switch.id))
         ms_server_group_application_load_balancer = alicloud.slb.ApplicationLoadBalancer("ms_server_group",
             load_balancer_name=slb_master_slave_server_group,
@@ -255,12 +264,14 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
                     "port": 100,
                     "weight": 100,
                     "server_type": "Master",
+                    "description": "master-server",
                 },
                 {
                     "server_id": ms_server_group_instance[1].id,
                     "port": 100,
                     "weight": 100,
                     "server_type": "Slave",
+                    "description": "slave-server",
                 },
             ])
         tcp = alicloud.slb.Listener("tcp",
@@ -294,10 +305,12 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The Load Balancer ID which is used to launch a new master slave server group.
         :param pulumi.Input[_builtins.str] name: Name of the master slave server group.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MasterSlaveServerGroupServerArgs', 'MasterSlaveServerGroupServerArgsDict', 'outputs.MasterSlaveServerGroupServer']]]] servers: A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MasterSlaveServerGroupServerArgs', 'MasterSlaveServerGroupServerArgsDict', 'outputs.MasterSlaveServerGroupServer']]]] servers: A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+               
+               > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         ...
     @overload
@@ -329,13 +342,14 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
         from typing import Any
         import pulumi_alicloud as alicloud
 
-        ms_server_group = alicloud.get_zones(available_disk_category="cloud_efficiency",
+        ms_server_group = alicloud.get_zones(available_disk_category="cloud_essd",
             available_resource_creation="VSwitch")
         ms_server_group_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=ms_server_group.zones[0].id,
             cpu_core_count=2,
             memory_size=float(8),
-            instance_type_family="ecs.g6")
-        image = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
+            system_disk_category="cloud_essd")
+        image = alicloud.ecs.get_images(instance_type=ms_server_group_get_instance_types.instance_types[0].id,
+            name_regex="^ubuntu_18.*64",
             most_recent=True,
             owners="system")
         config = pulumi.Config()
@@ -364,7 +378,7 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
                 internet_max_bandwidth_out=10,
                 availability_zone=ms_server_group.zones[0].id,
                 instance_charge_type="PostPaid",
-                system_disk_category="cloud_efficiency",
+                system_disk_category="cloud_essd",
                 vswitch_id=main_switch.id))
         ms_server_group_application_load_balancer = alicloud.slb.ApplicationLoadBalancer("ms_server_group",
             load_balancer_name=slb_master_slave_server_group,
@@ -386,12 +400,14 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
                     "port": 100,
                     "weight": 100,
                     "server_type": "Master",
+                    "description": "master-server",
                 },
                 {
                     "server_id": ms_server_group_instance[1].id,
                     "port": 100,
                     "weight": 100,
                     "server_type": "Slave",
+                    "description": "slave-server",
                 },
             ])
         tcp = alicloud.slb.Listener("tcp",
@@ -478,10 +494,12 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The Load Balancer ID which is used to launch a new master slave server group.
         :param pulumi.Input[_builtins.str] name: Name of the master slave server group.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MasterSlaveServerGroupServerArgs', 'MasterSlaveServerGroupServerArgsDict', 'outputs.MasterSlaveServerGroupServer']]]] servers: A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MasterSlaveServerGroupServerArgs', 'MasterSlaveServerGroupServerArgsDict', 'outputs.MasterSlaveServerGroupServer']]]] servers: A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+               
+               > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -511,7 +529,7 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
     @pulumi.getter(name="deleteProtectionValidation")
     def delete_protection_validation(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         """
         return pulumi.get(self, "delete_protection_validation")
 
@@ -535,7 +553,9 @@ class MasterSlaveServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def servers(self) -> pulumi.Output[Optional[Sequence['outputs.MasterSlaveServerGroupServer']]]:
         """
-        A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+        A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+
+        > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
         """
         return pulumi.get(self, "servers")
 

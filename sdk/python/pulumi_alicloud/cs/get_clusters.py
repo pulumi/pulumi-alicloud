@@ -69,7 +69,7 @@ class GetClustersResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> Optional[_builtins.str]:
         """
-        The cluster ID.
+        (String) The cluster ID.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -77,7 +77,7 @@ class GetClustersResult:
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> Optional[_builtins.str]:
         """
-        Custom cluster name.
+        (String) Custom cluster name.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -85,7 +85,7 @@ class GetClustersResult:
     @pulumi.getter(name="clusterSpec")
     def cluster_spec(self) -> Optional[_builtins.str]:
         """
-        The cluster specification.
+        (String) The cluster specification.
         """
         return pulumi.get(self, "cluster_spec")
 
@@ -93,7 +93,7 @@ class GetClustersResult:
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> Optional[_builtins.str]:
         """
-        The cluster type.
+        (String) The cluster type.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -101,7 +101,7 @@ class GetClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         """
-        A list of Cluster Entries. Each element contains the following attributes:
+        A list of Cluster Entries.
         """
         return pulumi.get(self, "clusters")
 
@@ -122,7 +122,7 @@ class GetClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Cluster IDs.
+        (List) A list of Cluster IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -135,7 +135,7 @@ class GetClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Clusters.
+        (List) A list of name of Clusters.
         """
         return pulumi.get(self, "names")
 
@@ -148,7 +148,7 @@ class GetClustersResult:
     @pulumi.getter
     def profile(self) -> Optional[_builtins.str]:
         """
-        ACK managed cluster profile.
+        (String) ACK managed cluster profile.
         """
         return pulumi.get(self, "profile")
 
@@ -239,8 +239,10 @@ def get_clusters(cluster_id: Optional[_builtins.str] = None,
         security_group_id=default_security_group.id,
         cluster_spec="ack.pro.small")
     default = alicloud.cs.get_clusters_output(ids=[default_managed_kubernetes.id],
-        name_regex=default_managed_kubernetes.name)
+        name_regex=default_managed_kubernetes.name,
+        enable_details=True)
     pulumi.export("alicloudCsManagedKubernetesExampleId", default.clusters[0].id)
+    pulumi.export("alicloudCsManagedKubernetesExampleApiServerInternet", default.clusters[0].connections[0].api_server_internet)
     ```
 
 
@@ -360,8 +362,10 @@ def get_clusters_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None
         security_group_id=default_security_group.id,
         cluster_spec="ack.pro.small")
     default = alicloud.cs.get_clusters_output(ids=[default_managed_kubernetes.id],
-        name_regex=default_managed_kubernetes.name)
+        name_regex=default_managed_kubernetes.name,
+        enable_details=True)
     pulumi.export("alicloudCsManagedKubernetesExampleId", default.clusters[0].id)
+    pulumi.export("alicloudCsManagedKubernetesExampleApiServerInternet", default.clusters[0].connections[0].api_server_internet)
     ```
 
 

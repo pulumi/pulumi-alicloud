@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ens.Outputs
     public sealed class GetSecurityGroupsGroupResult
     {
         /// <summary>
-        /// Creation time of the security group, UTC time.
+        /// (String) Creation time of the security group, UTC time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Rule description information.
+        /// (String) Rule description information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Security Group.
+        /// (String) The ID of the Security Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Number of instances associated with a security group.
+        /// (Int) Number of instances associated with a security group.
         /// </summary>
         public readonly int InstanceCount;
         /// <summary>

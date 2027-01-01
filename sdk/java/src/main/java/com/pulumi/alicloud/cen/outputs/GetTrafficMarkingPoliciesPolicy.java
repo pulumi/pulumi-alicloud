@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetTrafficMarkingPoliciesPolicy {
     /**
-     * @return The description of the Traffic Marking Policy.
+     * @return The traffic marking policy description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource. The value is formatted `&lt;transit_router_id&gt;:&lt;traffic_marking_policy_id&gt;`.
+     * @return (String) The ID of the resource. The value is formatted `&lt;transit_router_id&gt;:&lt;traffic_marking_policy_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+     * @return (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
      * 
      */
     private Integer markingDscp;
     /**
-     * @return The Priority of the Traffic Marking Policy.
+     * @return (Int) The Priority of the Traffic Marking Policy.
      * 
      */
     private Integer priority;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     private String status;
     /**
-     * @return The ID of the Traffic Marking Policy.
+     * @return (String) The ID of the Traffic Marking Policy.
      * 
      */
     private String trafficMarkingPolicyId;
     /**
-     * @return The name of the Traffic Marking Policy.
+     * @return (String) The name of the Traffic Marking Policy.
      * 
      */
     private String trafficMarkingPolicyName;
@@ -54,49 +54,49 @@ public final class GetTrafficMarkingPoliciesPolicy {
 
     private GetTrafficMarkingPoliciesPolicy() {}
     /**
-     * @return The description of the Traffic Marking Policy.
+     * @return The traffic marking policy description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource. The value is formatted `&lt;transit_router_id&gt;:&lt;traffic_marking_policy_id&gt;`.
+     * @return (String) The ID of the resource. The value is formatted `&lt;transit_router_id&gt;:&lt;traffic_marking_policy_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+     * @return (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
      * 
      */
     public Integer markingDscp() {
         return this.markingDscp;
     }
     /**
-     * @return The Priority of the Traffic Marking Policy.
+     * @return (Int) The Priority of the Traffic Marking Policy.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the Traffic Marking Policy.
+     * @return (String) The ID of the Traffic Marking Policy.
      * 
      */
     public String trafficMarkingPolicyId() {
         return this.trafficMarkingPolicyId;
     }
     /**
-     * @return The name of the Traffic Marking Policy.
+     * @return (String) The name of the Traffic Marking Policy.
      * 
      */
     public String trafficMarkingPolicyName() {

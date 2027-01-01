@@ -79,14 +79,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      * 
      */
     @Import(name="cpu")
     private @Nullable Output<Integer> cpu;
 
     /**
-     * @return The number of vCPUs.
+     * @return (Int) The number of vCPUs.
      * 
      */
     public Optional<Output<Integer>> cpu() {
@@ -94,14 +94,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -109,14 +109,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Alibaba Cloud account that created the desktop group.
+     * (String) The ID of the Alibaba Cloud account that created the desktop group.
      * 
      */
     @Import(name="creator")
     private @Nullable Output<String> creator;
 
     /**
-     * @return The ID of the Alibaba Cloud account that created the desktop group.
+     * @return (String) The ID of the Alibaba Cloud account that created the desktop group.
      * 
      */
     public Optional<Output<String>> creator() {
@@ -124,14 +124,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The category of the data disk.
+     * (String) The category of the data disk.
      * 
      */
     @Import(name="dataDiskCategory")
     private @Nullable Output<String> dataDiskCategory;
 
     /**
-     * @return The category of the data disk.
+     * @return (String) The category of the data disk.
      * 
      */
     public Optional<Output<String>> dataDiskCategory() {
@@ -139,14 +139,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the data disk. Unit: GiB.
+     * (String) The size of the data disk. Unit: GiB.
      * 
      */
     @Import(name="dataDiskSize")
     private @Nullable Output<String> dataDiskSize;
 
     /**
-     * @return The size of the data disk. Unit: GiB.
+     * @return (String) The size of the data disk. Unit: GiB.
      * 
      */
     public Optional<Output<String>> dataDiskSize() {
@@ -184,14 +184,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the directory.
+     * (String) The type of the directory.
      * 
      */
     @Import(name="directoryType")
     private @Nullable Output<String> directoryType;
 
     /**
-     * @return The type of the directory.
+     * @return (String) The type of the directory.
      * 
      */
     public Optional<Output<String>> directoryType() {
@@ -214,14 +214,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -229,14 +229,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of GPUs.
+     * (Float) The number of GPUs.
      * 
      */
     @Import(name="gpuCount")
     private @Nullable Output<Double> gpuCount;
 
     /**
-     * @return The number of GPUs.
+     * @return (Float) The number of GPUs.
      * 
      */
     public Optional<Output<Double>> gpuCount() {
@@ -244,14 +244,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The GPU specifications.
+     * (String) The GPU specifications.
      * 
      */
     @Import(name="gpuSpec")
     private @Nullable Output<String> gpuSpec;
 
     /**
-     * @return The GPU specifications.
+     * @return (String) The GPU specifications.
      * 
      */
     public Optional<Output<String>> gpuSpec() {
@@ -289,14 +289,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The memory size. Unit: MiB.
+     * (Int) The memory size. Unit: MiB.
      * 
      */
     @Import(name="memory")
     private @Nullable Output<Integer> memory;
 
     /**
-     * @return The memory size. Unit: MiB.
+     * @return (Int) The memory size. Unit: MiB.
      * 
      */
     public Optional<Output<Integer>> memory() {
@@ -334,14 +334,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the office network.
+     * (String) The name of the office network.
      * 
      */
     @Import(name="officeSiteName")
     private @Nullable Output<String> officeSiteName;
 
     /**
-     * @return The name of the office network.
+     * @return (String) The name of the office network.
      * 
      */
     public Optional<Output<String>> officeSiteName() {
@@ -349,14 +349,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the account system of the office network.
+     * (String) The type of the account system of the office network.
      * 
      */
     @Import(name="officeSiteType")
     private @Nullable Output<String> officeSiteType;
 
     /**
-     * @return The type of the account system of the office network.
+     * @return (String) The type of the account system of the office network.
      * 
      */
     public Optional<Output<String>> officeSiteType() {
@@ -364,14 +364,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the desktop template.
+     * (String) The name of the desktop template.
      * 
      */
     @Import(name="ownBundleName")
     private @Nullable Output<String> ownBundleName;
 
     /**
-     * @return The name of the desktop template.
+     * @return (String) The name of the desktop template.
      * 
      */
     public Optional<Output<String>> ownBundleName() {
@@ -409,14 +409,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the policy group.
+     * (String) The name of the policy group.
      * 
      */
     @Import(name="policyGroupName")
     private @Nullable Output<String> policyGroupName;
 
     /**
-     * @return The name of the policy group.
+     * @return (String) The name of the policy group.
      * 
      */
     public Optional<Output<String>> policyGroupName() {
@@ -424,14 +424,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the resource.
+     * (Int) The type of the resource.
      * 
      */
     @Import(name="resType")
     private @Nullable Output<Integer> resType;
 
     /**
-     * @return The type of the resource.
+     * @return (Int) The type of the resource.
      * 
      */
     public Optional<Output<Integer>> resType() {
@@ -454,14 +454,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The category of the system disk.
+     * (String) The category of the system disk.
      * 
      */
     @Import(name="systemDiskCategory")
     private @Nullable Output<String> systemDiskCategory;
 
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     public Optional<Output<String>> systemDiskCategory() {
@@ -469,14 +469,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the system disk. Unit: GiB.
+     * (Int) The size of the system disk. Unit: GiB.
      * 
      */
     @Import(name="systemDiskSize")
     private @Nullable Output<Integer> systemDiskSize;
 
     /**
-     * @return The size of the system disk. Unit: GiB.
+     * @return (Int) The size of the system disk. Unit: GiB.
      * 
      */
     public Optional<Output<Integer>> systemDiskSize() {
@@ -622,7 +622,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The number of vCPUs.
+         * @param cpu (Int) The number of vCPUs.
          * 
          * @return builder
          * 
@@ -633,7 +633,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The number of vCPUs.
+         * @param cpu (Int) The number of vCPUs.
          * 
          * @return builder
          * 
@@ -643,7 +643,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+         * @param createTime (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
          * 
          * @return builder
          * 
@@ -654,7 +654,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+         * @param createTime (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
          * 
          * @return builder
          * 
@@ -664,7 +664,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param creator The ID of the Alibaba Cloud account that created the desktop group.
+         * @param creator (String) The ID of the Alibaba Cloud account that created the desktop group.
          * 
          * @return builder
          * 
@@ -675,7 +675,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param creator The ID of the Alibaba Cloud account that created the desktop group.
+         * @param creator (String) The ID of the Alibaba Cloud account that created the desktop group.
          * 
          * @return builder
          * 
@@ -685,7 +685,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataDiskCategory The category of the data disk.
+         * @param dataDiskCategory (String) The category of the data disk.
          * 
          * @return builder
          * 
@@ -696,7 +696,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataDiskCategory The category of the data disk.
+         * @param dataDiskCategory (String) The category of the data disk.
          * 
          * @return builder
          * 
@@ -706,7 +706,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataDiskSize The size of the data disk. Unit: GiB.
+         * @param dataDiskSize (String) The size of the data disk. Unit: GiB.
          * 
          * @return builder
          * 
@@ -717,7 +717,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataDiskSize The size of the data disk. Unit: GiB.
+         * @param dataDiskSize (String) The size of the data disk. Unit: GiB.
          * 
          * @return builder
          * 
@@ -769,7 +769,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryType The type of the directory.
+         * @param directoryType (String) The type of the directory.
          * 
          * @return builder
          * 
@@ -780,7 +780,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryType The type of the directory.
+         * @param directoryType (String) The type of the directory.
          * 
          * @return builder
          * 
@@ -821,7 +821,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expiredTime The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+         * @param expiredTime (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
          * 
          * @return builder
          * 
@@ -832,7 +832,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expiredTime The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+         * @param expiredTime (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
          * 
          * @return builder
          * 
@@ -842,7 +842,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gpuCount The number of GPUs.
+         * @param gpuCount (Float) The number of GPUs.
          * 
          * @return builder
          * 
@@ -853,7 +853,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gpuCount The number of GPUs.
+         * @param gpuCount (Float) The number of GPUs.
          * 
          * @return builder
          * 
@@ -863,7 +863,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gpuSpec The GPU specifications.
+         * @param gpuSpec (String) The GPU specifications.
          * 
          * @return builder
          * 
@@ -874,7 +874,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gpuSpec The GPU specifications.
+         * @param gpuSpec (String) The GPU specifications.
          * 
          * @return builder
          * 
@@ -926,7 +926,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memory The memory size. Unit: MiB.
+         * @param memory (Int) The memory size. Unit: MiB.
          * 
          * @return builder
          * 
@@ -937,7 +937,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memory The memory size. Unit: MiB.
+         * @param memory (Int) The memory size. Unit: MiB.
          * 
          * @return builder
          * 
@@ -989,7 +989,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param officeSiteName The name of the office network.
+         * @param officeSiteName (String) The name of the office network.
          * 
          * @return builder
          * 
@@ -1000,7 +1000,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param officeSiteName The name of the office network.
+         * @param officeSiteName (String) The name of the office network.
          * 
          * @return builder
          * 
@@ -1010,7 +1010,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param officeSiteType The type of the account system of the office network.
+         * @param officeSiteType (String) The type of the account system of the office network.
          * 
          * @return builder
          * 
@@ -1021,7 +1021,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param officeSiteType The type of the account system of the office network.
+         * @param officeSiteType (String) The type of the account system of the office network.
          * 
          * @return builder
          * 
@@ -1031,7 +1031,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ownBundleName The name of the desktop template.
+         * @param ownBundleName (String) The name of the desktop template.
          * 
          * @return builder
          * 
@@ -1042,7 +1042,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ownBundleName The name of the desktop template.
+         * @param ownBundleName (String) The name of the desktop template.
          * 
          * @return builder
          * 
@@ -1094,7 +1094,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyGroupName The name of the policy group.
+         * @param policyGroupName (String) The name of the policy group.
          * 
          * @return builder
          * 
@@ -1105,7 +1105,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyGroupName The name of the policy group.
+         * @param policyGroupName (String) The name of the policy group.
          * 
          * @return builder
          * 
@@ -1115,7 +1115,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resType The type of the resource.
+         * @param resType (Int) The type of the resource.
          * 
          * @return builder
          * 
@@ -1126,7 +1126,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resType The type of the resource.
+         * @param resType (Int) The type of the resource.
          * 
          * @return builder
          * 
@@ -1157,7 +1157,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskCategory The category of the system disk.
+         * @param systemDiskCategory (String) The category of the system disk.
          * 
          * @return builder
          * 
@@ -1168,7 +1168,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskCategory The category of the system disk.
+         * @param systemDiskCategory (String) The category of the system disk.
          * 
          * @return builder
          * 
@@ -1178,7 +1178,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskSize The size of the system disk. Unit: GiB.
+         * @param systemDiskSize (Int) The size of the system disk. Unit: GiB.
          * 
          * @return builder
          * 
@@ -1189,7 +1189,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskSize The size of the system disk. Unit: GiB.
+         * @param systemDiskSize (Int) The size of the system disk. Unit: GiB.
          * 
          * @return builder
          * 

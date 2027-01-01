@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEnvServiceMonitorsMonitor {
     /**
-     * @return The YAML configuration string.
+     * @return (String) The YAML configuration string.
      * 
      */
     private String configYaml;
     /**
-     * @return The name of the ServiceMonitor.
+     * @return (String) The name of the ServiceMonitor.
      * 
      */
     private String envServiceMonitorName;
@@ -26,36 +26,36 @@ public final class GetEnvServiceMonitorsMonitor {
      */
     private String environmentId;
     /**
-     * @return The ID of the ServiceMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_service_monitor_name&gt;`.
+     * @return (String) The ID of the ServiceMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_service_monitor_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The namespace.
+     * @return (String) The namespace.
      * 
      */
     private String namespace;
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the ServiceMonitor.
+     * @return (String) The status of the ServiceMonitor.
      * 
      */
     private String status;
 
     private GetEnvServiceMonitorsMonitor() {}
     /**
-     * @return The YAML configuration string.
+     * @return (String) The YAML configuration string.
      * 
      */
     public String configYaml() {
         return this.configYaml;
     }
     /**
-     * @return The name of the ServiceMonitor.
+     * @return (String) The name of the ServiceMonitor.
      * 
      */
     public String envServiceMonitorName() {
@@ -69,28 +69,28 @@ public final class GetEnvServiceMonitorsMonitor {
         return this.environmentId;
     }
     /**
-     * @return The ID of the ServiceMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_service_monitor_name&gt;`.
+     * @return (String) The ID of the ServiceMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_service_monitor_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The namespace.
+     * @return (String) The namespace.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the ServiceMonitor.
+     * @return (String) The status of the ServiceMonitor.
      * 
      */
     public String status() {

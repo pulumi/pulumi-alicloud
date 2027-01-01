@@ -55,7 +55,7 @@ import javax.annotation.Nullable;
  *         var default_ = new PatchBaseline("default", PatchBaselineArgs.builder()
  *             .patchBaselineName(name)
  *             .operationSystem("Windows")
- *             .approvalRules("}{&#92;{@code "PatchRules}&#92;{@code ":[}{&#92;{@code "EnableNonSecurity}&#92;{@code ":true,}&#92;{@code "PatchFilterGroup}&#92;{@code ":[}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "*}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "Product}&#92;{@code "}}{@code ,}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Security}&#92;{@code ",}&#92;{@code "Bugfix}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "Classification}&#92;{@code "}}{@code ,}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Critical}&#92;{@code ",}&#92;{@code "Important}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "Severity}&#92;{@code "}}{@code ],}&#92;{@code "ApproveAfterDays}&#92;{@code ":7,}&#92;{@code "ComplianceLevel}&#92;{@code ":}&#92;{@code "Unspecified}&#92;{@code "}}{@code ]}}{@code ")
+ *             .approvalRules("}{&#92;{@code "PatchRules}&#92;{@code ":[}{&#92;{@code "EnableNonSecurity}&#92;{@code ":true,}&#92;{@code "PatchFilterGroup}&#92;{@code ":[}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "OS}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "PatchSet}&#92;{@code "}}{@code ,}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Windows}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "ProductFamily}&#92;{@code "}}{@code ,}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "*}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "Product}&#92;{@code "}}{@code ,}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Security}&#92;{@code ",}&#92;{@code "Bugfix}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "Classification}&#92;{@code "}}{@code ,}{&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Critical}&#92;{@code ",}&#92;{@code "Important}&#92;{@code "],}&#92;{@code "Key}&#92;{@code ":}&#92;{@code "Severity}&#92;{@code "}}{@code ],}&#92;{@code "ApproveAfterDays}&#92;{@code ":7,}&#92;{@code "ComplianceLevel}&#92;{@code ":}&#92;{@code "Unspecified}&#92;{@code "}}{@code ]}}{@code ")
  *             .build());
  * 
  *     }}{@code
@@ -119,14 +119,14 @@ public class PatchBaseline extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.approvedPatchesEnableNonSecurity);
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -148,17 +148,17 @@ public class PatchBaseline extends com.pulumi.resources.CustomResource {
     }
     /**
      * Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      * 
      */
     @Export(name="operationSystem", refs={String.class}, tree="[0]")
@@ -166,17 +166,17 @@ public class PatchBaseline extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      * 
      */
     public Output<String> operationSystem() {

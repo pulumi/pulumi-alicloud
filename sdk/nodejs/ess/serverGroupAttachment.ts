@@ -100,6 +100,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Ess Server Group Attachment can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:ess/serverGroupAttachment:ServerGroupAttachment example <id>
+ * ```
  */
 export class ServerGroupAttachment extends pulumi.CustomResource {
     /**
@@ -142,7 +150,7 @@ export class ServerGroupAttachment extends pulumi.CustomResource {
 
     /**
      * If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      */
     declare public readonly forceAttach: pulumi.Output<boolean | undefined>;
     /**
@@ -158,7 +166,8 @@ export class ServerGroupAttachment extends pulumi.CustomResource {
      */
     declare public readonly serverGroupId: pulumi.Output<string>;
     /**
-     * The type of server group N. Valid values: ALB, NLB, GWLB.
+     * The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     *
      * > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      */
     declare public readonly type: pulumi.Output<string>;
@@ -215,7 +224,7 @@ export class ServerGroupAttachment extends pulumi.CustomResource {
 export interface ServerGroupAttachmentState {
     /**
      * If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      */
     forceAttach?: pulumi.Input<boolean | undefined>;
     /**
@@ -231,7 +240,8 @@ export interface ServerGroupAttachmentState {
      */
     serverGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The type of server group N. Valid values: ALB, NLB, GWLB.
+     * The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     *
      * > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      */
     type?: pulumi.Input<string | undefined>;
@@ -247,7 +257,7 @@ export interface ServerGroupAttachmentState {
 export interface ServerGroupAttachmentArgs {
     /**
      * If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      */
     forceAttach?: pulumi.Input<boolean | undefined>;
     /**
@@ -263,7 +273,8 @@ export interface ServerGroupAttachmentArgs {
      */
     serverGroupId: pulumi.Input<string>;
     /**
-     * The type of server group N. Valid values: ALB, NLB, GWLB.
+     * The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     *
      * > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      */
     type: pulumi.Input<string>;

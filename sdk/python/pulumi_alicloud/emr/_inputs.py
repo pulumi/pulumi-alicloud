@@ -25,6 +25,8 @@ __all__ = [
     'ClusterMetaStoreConfArgsDict',
     'ClusterModifyClusterServiceConfigArgs',
     'ClusterModifyClusterServiceConfigArgsDict',
+    'ServerlessSparkWorkspaceTimeoutsArgs',
+    'ServerlessSparkWorkspaceTimeoutsArgsDict',
 ]
 
 class ClusterBootstrapActionArgsDict(TypedDict):
@@ -34,19 +36,19 @@ class ClusterBootstrapActionArgsDict(TypedDict):
     """
     execution_fail_strategy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+    bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
     """
     execution_moment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+    bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
     """
     execution_target: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    bootstrap action execution target, you can specify the host group name, e.g. "core_group". If this is not specified, the bootstrap action execution target is whole cluster.
+    bootstrap action execution target, you can specify the host group name, e.g. "`core_group`". If this is not specified, the bootstrap action execution target is whole cluster.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+    bootstrap action name.
     """
     path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -64,10 +66,10 @@ class ClusterBootstrapActionArgs:
                  path: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] arg: bootstrap action args, e.g. "--a=b".
-        :param pulumi.Input[_builtins.str] execution_fail_strategy: bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
-        :param pulumi.Input[_builtins.str] execution_moment: bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
-        :param pulumi.Input[_builtins.str] execution_target: bootstrap action execution target, you can specify the host group name, e.g. "core_group". If this is not specified, the bootstrap action execution target is whole cluster.
-        :param pulumi.Input[_builtins.str] name: The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+        :param pulumi.Input[_builtins.str] execution_fail_strategy: bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
+        :param pulumi.Input[_builtins.str] execution_moment: bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
+        :param pulumi.Input[_builtins.str] execution_target: bootstrap action execution target, you can specify the host group name, e.g. "`core_group`". If this is not specified, the bootstrap action execution target is whole cluster.
+        :param pulumi.Input[_builtins.str] name: bootstrap action name.
         :param pulumi.Input[_builtins.str] path: bootstrap action path, e.g. "oss://bucket/path".
         """
         if arg is not None:
@@ -99,7 +101,7 @@ class ClusterBootstrapActionArgs:
     @pulumi.getter(name="executionFailStrategy")
     def execution_fail_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+        bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
         """
         return pulumi.get(self, "execution_fail_strategy")
 
@@ -111,7 +113,7 @@ class ClusterBootstrapActionArgs:
     @pulumi.getter(name="executionMoment")
     def execution_moment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+        bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
         """
         return pulumi.get(self, "execution_moment")
 
@@ -123,7 +125,7 @@ class ClusterBootstrapActionArgs:
     @pulumi.getter(name="executionTarget")
     def execution_target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        bootstrap action execution target, you can specify the host group name, e.g. "core_group". If this is not specified, the bootstrap action execution target is whole cluster.
+        bootstrap action execution target, you can specify the host group name, e.g. "`core_group`". If this is not specified, the bootstrap action execution target is whole cluster.
         """
         return pulumi.get(self, "execution_target")
 
@@ -135,7 +137,7 @@ class ClusterBootstrapActionArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+        bootstrap action name.
         """
         return pulumi.get(self, "name")
 
@@ -170,6 +172,9 @@ class ClusterConfigArgsDict(TypedDict):
     Custom configuration service file name, e.g. ’hdfs-site’.
     """
     service_name: pulumi.Input[_builtins.str]
+    """
+    Custom configuration service name, e.g. ’HDFS’.
+    """
 
 @pulumi.input_type
 class ClusterConfigArgs:
@@ -182,6 +187,7 @@ class ClusterConfigArgs:
         :param pulumi.Input[_builtins.str] config_key: Custom configuration service config key, e.g. ’dfs.replication’.
         :param pulumi.Input[_builtins.str] config_value: Custom configuration service config value, e.g. ’3’.
         :param pulumi.Input[_builtins.str] file_name: Custom configuration service file name, e.g. ’hdfs-site’.
+        :param pulumi.Input[_builtins.str] service_name: Custom configuration service name, e.g. ’HDFS’.
         """
         pulumi.set(__self__, "config_key", config_key)
         pulumi.set(__self__, "config_value", config_value)
@@ -227,6 +233,9 @@ class ClusterConfigArgs:
     @_builtins.property
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Custom configuration service name, e.g. ’HDFS’.
+        """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
@@ -237,11 +246,11 @@ class ClusterConfigArgs:
 class ClusterHostGroupArgsDict(TypedDict):
     auto_renew: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+    Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
     """
     charge_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+    Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `charge_type` value.
     """
     decommission_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -257,24 +266,27 @@ class ClusterHostGroupArgsDict(TypedDict):
     """
     disk_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+    Data disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`local_disk`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `local_disk`.
     """
     enable_graceful_decommission: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+    Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
     """
     gpu_driver: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GPU driver.
+    """
     host_group_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     host group name.
     """
     host_group_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+    host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
     """
     instance_list: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Instance list for cluster scale down. This value follows the json format, e.g. ["instance_id1","instance_id2"]. escape character for " is \\".
+    Instance list for cluster scale down. This value follows the json format, e.g. ["`instance_id1`","`instance_id2`"]. escape character for " is \\".
     """
     instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -294,7 +306,7 @@ class ClusterHostGroupArgsDict(TypedDict):
     """
     sys_disk_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+    System disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
     """
 
 @pulumi.input_type
@@ -317,21 +329,22 @@ class ClusterHostGroupArgs:
                  sys_disk_capacity: pulumi.Input[Optional[_builtins.str]] = None,
                  sys_disk_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
-        :param pulumi.Input[_builtins.str] charge_type: Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
+        :param pulumi.Input[_builtins.str] charge_type: Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `charge_type` value.
         :param pulumi.Input[_builtins.int] decommission_timeout: Graceful decommission timeout, unit: seconds.
         :param pulumi.Input[_builtins.str] disk_capacity: Data disk capacity.
         :param pulumi.Input[_builtins.str] disk_count: Data disk count.
-        :param pulumi.Input[_builtins.str] disk_type: Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
-        :param pulumi.Input[_builtins.bool] enable_graceful_decommission: Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+        :param pulumi.Input[_builtins.str] disk_type: Data disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`local_disk`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `local_disk`.
+        :param pulumi.Input[_builtins.bool] enable_graceful_decommission: Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
+        :param pulumi.Input[_builtins.str] gpu_driver: GPU driver.
         :param pulumi.Input[_builtins.str] host_group_name: host group name.
-        :param pulumi.Input[_builtins.str] host_group_type: host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
-        :param pulumi.Input[_builtins.str] instance_list: Instance list for cluster scale down. This value follows the json format, e.g. ["instance_id1","instance_id2"]. escape character for " is \\".
+        :param pulumi.Input[_builtins.str] host_group_type: host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
+        :param pulumi.Input[_builtins.str] instance_list: Instance list for cluster scale down. This value follows the json format, e.g. ["`instance_id1`","`instance_id2`"]. escape character for " is \\".
         :param pulumi.Input[_builtins.str] instance_type: Host Ecs instance type.
         :param pulumi.Input[_builtins.str] node_count: Host number in this group.
         :param pulumi.Input[_builtins.int] period: If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
         :param pulumi.Input[_builtins.str] sys_disk_capacity: System disk capacity.
-        :param pulumi.Input[_builtins.str] sys_disk_type: System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+        :param pulumi.Input[_builtins.str] sys_disk_type: System disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
@@ -370,7 +383,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -382,7 +395,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `charge_type` value.
         """
         return pulumi.get(self, "charge_type")
 
@@ -430,7 +443,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="diskType")
     def disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+        Data disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`local_disk`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `local_disk`.
         """
         return pulumi.get(self, "disk_type")
 
@@ -442,7 +455,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="enableGracefulDecommission")
     def enable_graceful_decommission(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+        Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "enable_graceful_decommission")
 
@@ -453,6 +466,9 @@ class ClusterHostGroupArgs:
     @_builtins.property
     @pulumi.getter(name="gpuDriver")
     def gpu_driver(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GPU driver.
+        """
         return pulumi.get(self, "gpu_driver")
 
     @gpu_driver.setter
@@ -475,7 +491,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="hostGroupType")
     def host_group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+        host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
         """
         return pulumi.get(self, "host_group_type")
 
@@ -487,7 +503,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="instanceList")
     def instance_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance list for cluster scale down. This value follows the json format, e.g. ["instance_id1","instance_id2"]. escape character for " is \\".
+        Instance list for cluster scale down. This value follows the json format, e.g. ["`instance_id1`","`instance_id2`"]. escape character for " is \\".
         """
         return pulumi.get(self, "instance_list")
 
@@ -547,7 +563,7 @@ class ClusterHostGroupArgs:
     @pulumi.getter(name="sysDiskType")
     def sys_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+        System disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
         """
         return pulumi.get(self, "sys_disk_type")
 
@@ -628,6 +644,9 @@ class ClusterModifyClusterServiceConfigArgsDict(TypedDict):
     Cluster service configuration modification params, e.g. ’{"hdfs-site":{"dfs.replication":"3"}}’.
     """
     service_name: pulumi.Input[_builtins.str]
+    """
+    Cluster service configuration modification name, e.g. ’HDFS’.
+    """
     comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Cluster service configuration modification comment, e.g. "Modify tez configuration".
@@ -671,6 +690,7 @@ class ClusterModifyClusterServiceConfigArgs:
                  refresh_host_config: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] config_params: Cluster service configuration modification params, e.g. ’{"hdfs-site":{"dfs.replication":"3"}}’.
+        :param pulumi.Input[_builtins.str] service_name: Cluster service configuration modification name, e.g. ’HDFS’.
         :param pulumi.Input[_builtins.str] comment: Cluster service configuration modification comment, e.g. "Modify tez configuration".
         :param pulumi.Input[_builtins.str] config_type: Cluster service configuration modification type.
         :param pulumi.Input[_builtins.str] custom_config_params: Cluster service configuration modification custom params, e.g. ’{"tez-site":{"key":{"Value":"value"}}}’.
@@ -711,6 +731,9 @@ class ClusterModifyClusterServiceConfigArgs:
     @_builtins.property
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Cluster service configuration modification name, e.g. ’HDFS’.
+        """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
@@ -800,5 +823,74 @@ class ClusterModifyClusterServiceConfigArgs:
     @refresh_host_config.setter
     def refresh_host_config(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "refresh_host_config", value)
+
+
+class ServerlessSparkWorkspaceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class ServerlessSparkWorkspaceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 

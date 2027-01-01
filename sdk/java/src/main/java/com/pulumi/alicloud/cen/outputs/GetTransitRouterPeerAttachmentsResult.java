@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetTransitRouterPeerAttachmentsResult {
+    /**
+     * @return A list of CEN Transit Router peer Attachments.
+     * 
+     */
     private List<GetTransitRouterPeerAttachmentsAttachment> attachments;
     private String cenId;
     /**
@@ -22,34 +26,38 @@ public final class GetTransitRouterPeerAttachmentsResult {
      */
     private String id;
     /**
-     * @return A list of CEN Transit Router peer attachments IDs.
+     * @return (List) A list of CEN Transit Router peer attachments IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of CEN Transit Router peer attachments names.
+     * @return (List) A list of CEN Transit Router peer attachments names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the transit router attachment.
+     * @return (String) The status of the transit router attachment.
      * 
      */
     private @Nullable String status;
     /**
-     * @return ID of the transit router attachment.
+     * @return (String) ID of the transit router attachment.
      * 
      */
     private @Nullable String transitRouterAttachmentId;
     /**
-     * @return ID of the transit router.
+     * @return (String) ID of the transit router.
      * 
      */
     private @Nullable String transitRouterId;
 
     private GetTransitRouterPeerAttachmentsResult() {}
+    /**
+     * @return A list of CEN Transit Router peer Attachments.
+     * 
+     */
     public List<GetTransitRouterPeerAttachmentsAttachment> attachments() {
         return this.attachments;
     }
@@ -64,7 +72,7 @@ public final class GetTransitRouterPeerAttachmentsResult {
         return this.id;
     }
     /**
-     * @return A list of CEN Transit Router peer attachments IDs.
+     * @return (List) A list of CEN Transit Router peer attachments IDs.
      * 
      */
     public List<String> ids() {
@@ -74,7 +82,7 @@ public final class GetTransitRouterPeerAttachmentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of CEN Transit Router peer attachments names.
+     * @return (List) A list of CEN Transit Router peer attachments names.
      * 
      */
     public List<String> names() {
@@ -84,21 +92,21 @@ public final class GetTransitRouterPeerAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the transit router attachment.
+     * @return (String) The status of the transit router attachment.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return ID of the transit router attachment.
+     * @return (String) ID of the transit router attachment.
      * 
      */
     public Optional<String> transitRouterAttachmentId() {
         return Optional.ofNullable(this.transitRouterAttachmentId);
     }
     /**
-     * @return ID of the transit router.
+     * @return (String) ID of the transit router.
      * 
      */
     public Optional<String> transitRouterId() {

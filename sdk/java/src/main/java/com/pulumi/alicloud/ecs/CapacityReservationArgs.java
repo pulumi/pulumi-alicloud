@@ -66,14 +66,14 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      * 
      */
     @Import(name="endTime")
     private @Nullable Output<String> endTime;
 
     /**
-     * @return end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * @return The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      * 
      */
     public Optional<Output<String>> endTime() {
@@ -81,14 +81,14 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      * 
      */
     @Import(name="endTimeType")
     private @Nullable Output<String> endTimeType;
 
     /**
-     * @return Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * @return Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      * 
      */
     public Optional<Output<String>> endTimeType() {
@@ -126,14 +126,14 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      * 
      */
     @Import(name="matchCriteria")
     private @Nullable Output<String> matchCriteria;
 
     /**
-     * @return The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * @return The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      * 
      */
     public Optional<Output<String>> matchCriteria() {
@@ -141,14 +141,14 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * platform of the capacity reservation, value range `windows`, `linux`.
+     * platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      * 
      */
     @Import(name="platform")
     private @Nullable Output<String> platform;
 
     /**
-     * @return platform of the capacity reservation, value range `windows`, `linux`.
+     * @return platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      * 
      */
     public Optional<Output<String>> platform() {
@@ -299,7 +299,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param endTime end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+         * @param endTime The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param endTime end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+         * @param endTime The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param endTimeType Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+         * @param endTimeType Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param endTimeType Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+         * @param endTimeType Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param matchCriteria The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+         * @param matchCriteria The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param matchCriteria The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+         * @param matchCriteria The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param platform platform of the capacity reservation, value range `windows`, `linux`.
+         * @param platform platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
          * 
          * @return builder
          * 
@@ -415,7 +415,7 @@ public final class CapacityReservationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param platform platform of the capacity reservation, value range `windows`, `linux`.
+         * @param platform platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
          * 
          * @return builder
          * 

@@ -87,7 +87,7 @@ type AiInstance struct {
 
 	// The name of the new AI application.
 	AppName pulumi.StringOutput `pulumi:"appName"`
-	// Application type. Currently, only `supabase` is supported.
+	// Application type. Supported values:
 	AppType pulumi.StringOutput `pulumi:"appType"`
 	// Authentication information list. See `authConfigList` below.
 	AuthConfigLists AiInstanceAuthConfigListArrayOutput `pulumi:"authConfigLists"`
@@ -175,7 +175,7 @@ func GetAiInstance(ctx *pulumi.Context,
 type aiInstanceState struct {
 	// The name of the new AI application.
 	AppName *string `pulumi:"appName"`
-	// Application type. Currently, only `supabase` is supported.
+	// Application type. Supported values:
 	AppType *string `pulumi:"appType"`
 	// Authentication information list. See `authConfigList` below.
 	AuthConfigLists []AiInstanceAuthConfigList `pulumi:"authConfigLists"`
@@ -217,7 +217,7 @@ type aiInstanceState struct {
 type AiInstanceState struct {
 	// The name of the new AI application.
 	AppName pulumi.StringPtrInput
-	// Application type. Currently, only `supabase` is supported.
+	// Application type. Supported values:
 	AppType pulumi.StringPtrInput
 	// Authentication information list. See `authConfigList` below.
 	AuthConfigLists AiInstanceAuthConfigListArrayInput
@@ -269,7 +269,7 @@ func AiInstanceExists(ctx *pulumi.Context,
 type aiInstanceArgs struct {
 	// The name of the new AI application.
 	AppName string `pulumi:"appName"`
-	// Application type. Currently, only `supabase` is supported.
+	// Application type. Supported values:
 	AppType string `pulumi:"appType"`
 	// Authentication information list. See `authConfigList` below.
 	AuthConfigLists []AiInstanceAuthConfigList `pulumi:"authConfigLists"`
@@ -312,7 +312,7 @@ type aiInstanceArgs struct {
 type AiInstanceArgs struct {
 	// The name of the new AI application.
 	AppName pulumi.StringInput
-	// Application type. Currently, only `supabase` is supported.
+	// Application type. Supported values:
 	AppType pulumi.StringInput
 	// Authentication information list. See `authConfigList` below.
 	AuthConfigLists AiInstanceAuthConfigListArrayInput
@@ -443,7 +443,7 @@ func (o AiInstanceOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiInstance) pulumi.StringOutput { return v.AppName }).(pulumi.StringOutput)
 }
 
-// Application type. Currently, only `supabase` is supported.
+// Application type. Supported values:
 func (o AiInstanceOutput) AppType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiInstance) pulumi.StringOutput { return v.AppType }).(pulumi.StringOutput)
 }

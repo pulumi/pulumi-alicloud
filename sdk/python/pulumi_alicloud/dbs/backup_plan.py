@@ -70,7 +70,7 @@ class BackupPlanArgs:
         :param pulumi.Input[_builtins.str] backup_objects: The backup object.
         :param pulumi.Input[_builtins.str] backup_period: Full backup cycle, Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. supports the selection of multiple fetch values, separated by English commas (,).
         :param pulumi.Input[_builtins.str] backup_rate_limit: The backup rate limit.
-        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         :param pulumi.Input[_builtins.str] backup_speed_limit: The backup speed limit.
         :param pulumi.Input[_builtins.str] backup_start_time: The start time of full Backup. The format is `<I> HH:mm</I>` Z(UTC time).
         :param pulumi.Input[_builtins.str] backup_storage_type: Built-in storage type, Valid values: `system`.
@@ -295,7 +295,7 @@ class BackupPlanArgs:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -679,7 +679,7 @@ class _BackupPlanState:
         :param pulumi.Input[_builtins.str] backup_period: Full backup cycle, Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. supports the selection of multiple fetch values, separated by English commas (,).
         :param pulumi.Input[_builtins.str] backup_plan_name: The name of the resource.
         :param pulumi.Input[_builtins.str] backup_rate_limit: The backup rate limit.
-        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         :param pulumi.Input[_builtins.str] backup_speed_limit: The backup speed limit.
         :param pulumi.Input[_builtins.str] backup_start_time: The start time of full Backup. The format is `<I> HH:mm</I>` Z(UTC time).
         :param pulumi.Input[_builtins.str] backup_storage_type: Built-in storage type, Valid values: `system`.
@@ -876,7 +876,7 @@ class _BackupPlanState:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -1391,7 +1391,7 @@ class BackupPlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] backup_period: Full backup cycle, Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. supports the selection of multiple fetch values, separated by English commas (,).
         :param pulumi.Input[_builtins.str] backup_plan_name: The name of the resource.
         :param pulumi.Input[_builtins.str] backup_rate_limit: The backup rate limit.
-        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         :param pulumi.Input[_builtins.str] backup_speed_limit: The backup speed limit.
         :param pulumi.Input[_builtins.str] backup_start_time: The start time of full Backup. The format is `<I> HH:mm</I>` Z(UTC time).
         :param pulumi.Input[_builtins.str] backup_storage_type: Built-in storage type, Valid values: `system`.
@@ -1695,7 +1695,7 @@ class BackupPlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] backup_period: Full backup cycle, Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. supports the selection of multiple fetch values, separated by English commas (,).
         :param pulumi.Input[_builtins.str] backup_plan_name: The name of the resource.
         :param pulumi.Input[_builtins.str] backup_rate_limit: The backup rate limit.
-        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         :param pulumi.Input[_builtins.str] backup_speed_limit: The backup speed limit.
         :param pulumi.Input[_builtins.str] backup_start_time: The start time of full Backup. The format is `<I> HH:mm</I>` Z(UTC time).
         :param pulumi.Input[_builtins.str] backup_storage_type: Built-in storage type, Valid values: `system`.
@@ -1913,7 +1913,7 @@ class BackupPlan(pulumi.CustomResource):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         """
         return pulumi.get(self, "backup_retention_period")
 

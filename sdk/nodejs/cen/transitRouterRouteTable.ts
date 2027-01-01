@@ -82,7 +82,7 @@ export class TransitRouterRouteTable extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -98,7 +98,7 @@ export class TransitRouterRouteTable extends pulumi.CustomResource {
      */
     declare public readonly transitRouterRouteTableDescription: pulumi.Output<string>;
     /**
-     * The id of the transit router route table.
+     * (String) The id of the transit router route table.
      */
     declare public /*out*/ readonly transitRouterRouteTableId: pulumi.Output<string>;
     /**
@@ -106,7 +106,7 @@ export class TransitRouterRouteTable extends pulumi.CustomResource {
      */
     declare public readonly transitRouterRouteTableName: pulumi.Output<string | undefined>;
     /**
-     * The type of the transit router route table. Valid values: `Custom`, `System`.
+     * (String) The type of the transit router route table. Valid values: `Custom`, `System`.
      */
     declare public /*out*/ readonly transitRouterRouteTableType: pulumi.Output<string>;
 
@@ -159,7 +159,7 @@ export interface TransitRouterRouteTableState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -175,7 +175,7 @@ export interface TransitRouterRouteTableState {
      */
     transitRouterRouteTableDescription?: pulumi.Input<string | undefined>;
     /**
-     * The id of the transit router route table.
+     * (String) The id of the transit router route table.
      */
     transitRouterRouteTableId?: pulumi.Input<string | undefined>;
     /**
@@ -183,7 +183,7 @@ export interface TransitRouterRouteTableState {
      */
     transitRouterRouteTableName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the transit router route table. Valid values: `Custom`, `System`.
+     * (String) The type of the transit router route table. Valid values: `Custom`, `System`.
      */
     transitRouterRouteTableType?: pulumi.Input<string | undefined>;
 }

@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
         private InputList<Inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs>? _vswitches;
 
         /// <summary>
-        /// Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `Vswitches` below.
+        /// Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `Vswitches` below.
         /// </summary>
         public InputList<Inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs> Vswitches
         {

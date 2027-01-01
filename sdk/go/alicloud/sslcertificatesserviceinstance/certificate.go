@@ -73,41 +73,41 @@ import (
 type Certificate struct {
 	pulumi.CustomResourceState
 
-	// The encryption algorithm of the certificate.
+	// (String) The encryption algorithm of the certificate.
 	Algorithm pulumi.StringOutput `pulumi:"algorithm"`
-	// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+	// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 	CertIdentifier pulumi.StringOutput `pulumi:"certIdentifier"`
 	// The ID of the certificate.
 	CertificateId pulumi.IntOutput `pulumi:"certificateId"`
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertificateName pulumi.StringOutput `pulumi:"certificateName"`
-	// The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+	// (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
 	CertificateSource pulumi.StringOutput `pulumi:"certificateSource"`
-	// The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+	// (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
 	CertificateStatus pulumi.StringOutput `pulumi:"certificateStatus"`
-	// The common name of the certificate.
+	// (String) The common name of the certificate.
 	CommonName pulumi.StringOutput `pulumi:"commonName"`
-	// All domain names covered by the certificate, separated by commas.
+	// (String) All domain names covered by the certificate, separated by commas.
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// Indicates whether the private key of the certificate is held on the server side.
+	// (Bool) Indicates whether the private key of the certificate is held on the server side.
 	ExistPrivateKey pulumi.BoolOutput `pulumi:"existPrivateKey"`
-	// The public key fingerprint of the certificate.
+	// (String) The public key fingerprint of the certificate.
 	FingerPrint pulumi.StringOutput `pulumi:"fingerPrint"`
-	// The ID of the certificate instance that issued this certificate.
+	// (String) The ID of the certificate instance that issued this certificate.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The certificate authority that issued the certificate.
+	// (String) The certificate authority that issued the certificate.
 	Issuer pulumi.StringOutput `pulumi:"issuer"`
-	// The key length of the certificate algorithm.
+	// (Int) The key length of the certificate algorithm.
 	KeySize pulumi.IntOutput `pulumi:"keySize"`
-	// The end of the certificate validity period.
+	// (Int) The end of the certificate validity period.
 	NotAfter pulumi.IntOutput `pulumi:"notAfter"`
-	// The start of the certificate validity period.
+	// (Int) The start of the certificate validity period.
 	NotBefore pulumi.IntOutput `pulumi:"notBefore"`
-	// The serial number of the certificate.
+	// (String) The serial number of the certificate.
 	Serial pulumi.StringOutput `pulumi:"serial"`
-	// The subject alternative names of the certificate.
+	// (List) The subject alternative names of the certificate.
 	SubjectAlternativeNames pulumi.StringArrayOutput `pulumi:"subjectAlternativeNames"`
-	// The Alibaba Cloud services the certificate is currently deployed to.
+	// (List) The Alibaba Cloud services the certificate is currently deployed to.
 	UsingProductLists pulumi.StringArrayOutput `pulumi:"usingProductLists"`
 }
 
@@ -144,80 +144,80 @@ func GetCertificate(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Certificate resources.
 type certificateState struct {
-	// The encryption algorithm of the certificate.
+	// (String) The encryption algorithm of the certificate.
 	Algorithm *string `pulumi:"algorithm"`
-	// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+	// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 	CertIdentifier *string `pulumi:"certIdentifier"`
 	// The ID of the certificate.
 	CertificateId *int `pulumi:"certificateId"`
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertificateName *string `pulumi:"certificateName"`
-	// The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+	// (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
 	CertificateSource *string `pulumi:"certificateSource"`
-	// The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+	// (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
 	CertificateStatus *string `pulumi:"certificateStatus"`
-	// The common name of the certificate.
+	// (String) The common name of the certificate.
 	CommonName *string `pulumi:"commonName"`
-	// All domain names covered by the certificate, separated by commas.
+	// (String) All domain names covered by the certificate, separated by commas.
 	Domain *string `pulumi:"domain"`
-	// Indicates whether the private key of the certificate is held on the server side.
+	// (Bool) Indicates whether the private key of the certificate is held on the server side.
 	ExistPrivateKey *bool `pulumi:"existPrivateKey"`
-	// The public key fingerprint of the certificate.
+	// (String) The public key fingerprint of the certificate.
 	FingerPrint *string `pulumi:"fingerPrint"`
-	// The ID of the certificate instance that issued this certificate.
+	// (String) The ID of the certificate instance that issued this certificate.
 	InstanceId *string `pulumi:"instanceId"`
-	// The certificate authority that issued the certificate.
+	// (String) The certificate authority that issued the certificate.
 	Issuer *string `pulumi:"issuer"`
-	// The key length of the certificate algorithm.
+	// (Int) The key length of the certificate algorithm.
 	KeySize *int `pulumi:"keySize"`
-	// The end of the certificate validity period.
+	// (Int) The end of the certificate validity period.
 	NotAfter *int `pulumi:"notAfter"`
-	// The start of the certificate validity period.
+	// (Int) The start of the certificate validity period.
 	NotBefore *int `pulumi:"notBefore"`
-	// The serial number of the certificate.
+	// (String) The serial number of the certificate.
 	Serial *string `pulumi:"serial"`
-	// The subject alternative names of the certificate.
+	// (List) The subject alternative names of the certificate.
 	SubjectAlternativeNames []string `pulumi:"subjectAlternativeNames"`
-	// The Alibaba Cloud services the certificate is currently deployed to.
+	// (List) The Alibaba Cloud services the certificate is currently deployed to.
 	UsingProductLists []string `pulumi:"usingProductLists"`
 }
 
 type CertificateState struct {
-	// The encryption algorithm of the certificate.
+	// (String) The encryption algorithm of the certificate.
 	Algorithm pulumi.StringPtrInput
-	// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+	// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 	CertIdentifier pulumi.StringPtrInput
 	// The ID of the certificate.
 	CertificateId pulumi.IntPtrInput
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertificateName pulumi.StringPtrInput
-	// The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+	// (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
 	CertificateSource pulumi.StringPtrInput
-	// The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+	// (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
 	CertificateStatus pulumi.StringPtrInput
-	// The common name of the certificate.
+	// (String) The common name of the certificate.
 	CommonName pulumi.StringPtrInput
-	// All domain names covered by the certificate, separated by commas.
+	// (String) All domain names covered by the certificate, separated by commas.
 	Domain pulumi.StringPtrInput
-	// Indicates whether the private key of the certificate is held on the server side.
+	// (Bool) Indicates whether the private key of the certificate is held on the server side.
 	ExistPrivateKey pulumi.BoolPtrInput
-	// The public key fingerprint of the certificate.
+	// (String) The public key fingerprint of the certificate.
 	FingerPrint pulumi.StringPtrInput
-	// The ID of the certificate instance that issued this certificate.
+	// (String) The ID of the certificate instance that issued this certificate.
 	InstanceId pulumi.StringPtrInput
-	// The certificate authority that issued the certificate.
+	// (String) The certificate authority that issued the certificate.
 	Issuer pulumi.StringPtrInput
-	// The key length of the certificate algorithm.
+	// (Int) The key length of the certificate algorithm.
 	KeySize pulumi.IntPtrInput
-	// The end of the certificate validity period.
+	// (Int) The end of the certificate validity period.
 	NotAfter pulumi.IntPtrInput
-	// The start of the certificate validity period.
+	// (Int) The start of the certificate validity period.
 	NotBefore pulumi.IntPtrInput
-	// The serial number of the certificate.
+	// (String) The serial number of the certificate.
 	Serial pulumi.StringPtrInput
-	// The subject alternative names of the certificate.
+	// (List) The subject alternative names of the certificate.
 	SubjectAlternativeNames pulumi.StringArrayInput
-	// The Alibaba Cloud services the certificate is currently deployed to.
+	// (List) The Alibaba Cloud services the certificate is currently deployed to.
 	UsingProductLists pulumi.StringArrayInput
 }
 
@@ -329,12 +329,12 @@ func (o CertificateOutput) ToCertificateOutputWithContext(ctx context.Context) C
 	return o
 }
 
-// The encryption algorithm of the certificate.
+// (String) The encryption algorithm of the certificate.
 func (o CertificateOutput) Algorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Algorithm }).(pulumi.StringOutput)
 }
 
-// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 func (o CertificateOutput) CertIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CertIdentifier }).(pulumi.StringOutput)
 }
@@ -344,77 +344,77 @@ func (o CertificateOutput) CertificateId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.IntOutput { return v.CertificateId }).(pulumi.IntOutput)
 }
 
-// The name of the certificate.
+// (String) The name of the certificate.
 func (o CertificateOutput) CertificateName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CertificateName }).(pulumi.StringOutput)
 }
 
-// The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+// (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
 func (o CertificateOutput) CertificateSource() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CertificateSource }).(pulumi.StringOutput)
 }
 
-// The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+// (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
 func (o CertificateOutput) CertificateStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CertificateStatus }).(pulumi.StringOutput)
 }
 
-// The common name of the certificate.
+// (String) The common name of the certificate.
 func (o CertificateOutput) CommonName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CommonName }).(pulumi.StringOutput)
 }
 
-// All domain names covered by the certificate, separated by commas.
+// (String) All domain names covered by the certificate, separated by commas.
 func (o CertificateOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Indicates whether the private key of the certificate is held on the server side.
+// (Bool) Indicates whether the private key of the certificate is held on the server side.
 func (o CertificateOutput) ExistPrivateKey() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.BoolOutput { return v.ExistPrivateKey }).(pulumi.BoolOutput)
 }
 
-// The public key fingerprint of the certificate.
+// (String) The public key fingerprint of the certificate.
 func (o CertificateOutput) FingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.FingerPrint }).(pulumi.StringOutput)
 }
 
-// The ID of the certificate instance that issued this certificate.
+// (String) The ID of the certificate instance that issued this certificate.
 func (o CertificateOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The certificate authority that issued the certificate.
+// (String) The certificate authority that issued the certificate.
 func (o CertificateOutput) Issuer() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Issuer }).(pulumi.StringOutput)
 }
 
-// The key length of the certificate algorithm.
+// (Int) The key length of the certificate algorithm.
 func (o CertificateOutput) KeySize() pulumi.IntOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.IntOutput { return v.KeySize }).(pulumi.IntOutput)
 }
 
-// The end of the certificate validity period.
+// (Int) The end of the certificate validity period.
 func (o CertificateOutput) NotAfter() pulumi.IntOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.IntOutput { return v.NotAfter }).(pulumi.IntOutput)
 }
 
-// The start of the certificate validity period.
+// (Int) The start of the certificate validity period.
 func (o CertificateOutput) NotBefore() pulumi.IntOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.IntOutput { return v.NotBefore }).(pulumi.IntOutput)
 }
 
-// The serial number of the certificate.
+// (String) The serial number of the certificate.
 func (o CertificateOutput) Serial() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Serial }).(pulumi.StringOutput)
 }
 
-// The subject alternative names of the certificate.
+// (List) The subject alternative names of the certificate.
 func (o CertificateOutput) SubjectAlternativeNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringArrayOutput { return v.SubjectAlternativeNames }).(pulumi.StringArrayOutput)
 }
 
-// The Alibaba Cloud services the certificate is currently deployed to.
+// (List) The Alibaba Cloud services the certificate is currently deployed to.
 func (o CertificateOutput) UsingProductLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringArrayOutput { return v.UsingProductLists }).(pulumi.StringArrayOutput)
 }

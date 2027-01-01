@@ -30,12 +30,14 @@ class CompliancePackArgs:
         """
         The set of arguments for constructing a CompliancePack resource.
 
-        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name.
+               
+               > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         :param pulumi.Input[_builtins.str] description: The Description of compliance pack.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: Compliance Package Template Id.
-        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         pulumi.set(__self__, "compliance_pack_name", compliance_pack_name)
         pulumi.set(__self__, "description", description)
@@ -54,7 +56,9 @@ class CompliancePackArgs:
     @pulumi.getter(name="compliancePackName")
     def compliance_pack_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        The Compliance Package Name.
+
+        > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         """
         return pulumi.get(self, "compliance_pack_name")
 
@@ -102,7 +106,7 @@ class CompliancePackArgs:
     @pulumi.getter(name="configRuleIds")
     def config_rule_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CompliancePackConfigRuleIdArgs']]]]:
         """
-        A list of Config Rule IDs. See `config_rule_ids` below.
+        A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
         """
         return pulumi.get(self, "config_rule_ids")
 
@@ -115,7 +119,7 @@ class CompliancePackArgs:
     @_utilities.deprecated("""Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.""")
     def config_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CompliancePackConfigRuleArgs']]]]:
         """
-        A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         return pulumi.get(self, "config_rules")
 
@@ -137,13 +141,15 @@ class _CompliancePackState:
         """
         Input properties used for looking up and filtering CompliancePack resources.
 
-        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name.
+               
+               > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: Compliance Package Template Id.
-        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input['CompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         :param pulumi.Input[_builtins.str] description: The Description of compliance pack.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the Compliance Pack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Compliance Pack.
         """
         if compliance_pack_name is not None:
             pulumi.set(__self__, "compliance_pack_name", compliance_pack_name)
@@ -167,7 +173,9 @@ class _CompliancePackState:
     @pulumi.getter(name="compliancePackName")
     def compliance_pack_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        The Compliance Package Name.
+
+        > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         """
         return pulumi.get(self, "compliance_pack_name")
 
@@ -191,7 +199,7 @@ class _CompliancePackState:
     @pulumi.getter(name="configRuleIds")
     def config_rule_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CompliancePackConfigRuleIdArgs']]]]:
         """
-        A list of Config Rule IDs. See `config_rule_ids` below.
+        A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
         """
         return pulumi.get(self, "config_rule_ids")
 
@@ -204,7 +212,7 @@ class _CompliancePackState:
     @_utilities.deprecated("""Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.""")
     def config_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CompliancePackConfigRuleArgs']]]]:
         """
-        A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         return pulumi.get(self, "config_rules")
 
@@ -240,7 +248,7 @@ class _CompliancePackState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Compliance Pack.
+        (String) The status of the Compliance Pack.
         """
         return pulumi.get(self, "status")
 
@@ -334,10 +342,12 @@ class CompliancePack(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name.
+               
+               > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: Compliance Package Template Id.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleIdArgs', 'CompliancePackConfigRuleIdArgsDict', 'outputs.CompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleArgs', 'CompliancePackConfigRuleArgsDict', 'outputs.CompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleIdArgs', 'CompliancePackConfigRuleIdArgsDict', 'outputs.CompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleArgs', 'CompliancePackConfigRuleArgsDict', 'outputs.CompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         :param pulumi.Input[_builtins.str] description: The Description of compliance pack.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
         """
@@ -484,13 +494,15 @@ class CompliancePack(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] compliance_pack_name: The Compliance Package Name.
+               
+               > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: Compliance Package Template Id.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleIdArgs', 'CompliancePackConfigRuleIdArgsDict', 'outputs.CompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleArgs', 'CompliancePackConfigRuleArgsDict', 'outputs.CompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleIdArgs', 'CompliancePackConfigRuleIdArgsDict', 'outputs.CompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CompliancePackConfigRuleArgs', 'CompliancePackConfigRuleArgsDict', 'outputs.CompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         :param pulumi.Input[_builtins.str] description: The Description of compliance pack.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the Compliance Pack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Compliance Pack.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -529,7 +541,9 @@ class CompliancePack(pulumi.CustomResource):
     @pulumi.getter(name="compliancePackName")
     def compliance_pack_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The Compliance Package Name. **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
+        The Compliance Package Name.
+
+        > **NOTE:** From version 1.146.0, `compliance_pack_name` can be modified.
         """
         return pulumi.get(self, "compliance_pack_name")
 
@@ -545,7 +559,7 @@ class CompliancePack(pulumi.CustomResource):
     @pulumi.getter(name="configRuleIds")
     def config_rule_ids(self) -> pulumi.Output[Optional[Sequence['outputs.CompliancePackConfigRuleId']]]:
         """
-        A list of Config Rule IDs. See `config_rule_ids` below.
+        A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
         """
         return pulumi.get(self, "config_rule_ids")
 
@@ -554,7 +568,7 @@ class CompliancePack(pulumi.CustomResource):
     @_utilities.deprecated("""Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.""")
     def config_rules(self) -> pulumi.Output[Optional[Sequence['outputs.CompliancePackConfigRule']]]:
         """
-        A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         return pulumi.get(self, "config_rules")
 
@@ -578,7 +592,7 @@ class CompliancePack(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Compliance Pack.
+        (String) The status of the Compliance Pack.
         """
         return pulumi.get(self, "status")
 

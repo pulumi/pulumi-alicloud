@@ -133,12 +133,12 @@ class _StoreState:
         Input properties used for looking up and filtering Store resources.
 
         :param pulumi.Input[_builtins.int] capacity: The storage capacity of the instance. Unit: GiB. The minimum value is `307200` (300 TiB), and the value must be a multiple of `307200`.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the instance (ISO 8601).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the instance (ISO 8601).
         :param pulumi.Input[_builtins.str] description: The description of the instance.
         :param pulumi.Input[_builtins.str] hpn_zone: The cluster ID (HPN zone) of the instance.
         :param pulumi.Input[_builtins.str] name: The name of the instance.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the instance. Valid values: `PREPAY`, `POSTPAY`.
-        :param pulumi.Input[_builtins.str] status: The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
         if capacity is not None:
@@ -174,7 +174,7 @@ class _StoreState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the instance (ISO 8601).
+        (String) The creation time of the instance (ISO 8601).
         """
         return pulumi.get(self, "create_time")
 
@@ -234,7 +234,7 @@ class _StoreState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+        (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -429,12 +429,12 @@ class Store(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] capacity: The storage capacity of the instance. Unit: GiB. The minimum value is `307200` (300 TiB), and the value must be a multiple of `307200`.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the instance (ISO 8601).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the instance (ISO 8601).
         :param pulumi.Input[_builtins.str] description: The description of the instance.
         :param pulumi.Input[_builtins.str] hpn_zone: The cluster ID (HPN zone) of the instance.
         :param pulumi.Input[_builtins.str] name: The name of the instance.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the instance. Valid values: `PREPAY`, `POSTPAY`.
-        :param pulumi.Input[_builtins.str] status: The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -485,7 +485,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the instance (ISO 8601).
+        (String) The creation time of the instance (ISO 8601).
         """
         return pulumi.get(self, "create_time")
 
@@ -525,7 +525,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+        (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         """
         return pulumi.get(self, "status")
 

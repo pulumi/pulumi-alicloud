@@ -99,14 +99,14 @@ public class BucketArchiveDirectRead extends com.pulumi.resources.CustomResource
         return this.bucket;
     }
     /**
-     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * @return Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      * 
      */
     public Output<Boolean> enabled() {

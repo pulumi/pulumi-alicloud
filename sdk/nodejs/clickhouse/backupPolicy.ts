@@ -118,7 +118,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly dbClusterId: pulumi.Output<string>;
     /**
-     * DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+     * DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     declare public readonly preferredBackupPeriods: pulumi.Output<string[]>;
     /**
@@ -126,7 +126,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly preferredBackupTime: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -183,7 +183,7 @@ export interface BackupPolicyState {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+     * DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     preferredBackupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -191,7 +191,7 @@ export interface BackupPolicyState {
      */
     preferredBackupTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -209,7 +209,7 @@ export interface BackupPolicyArgs {
      */
     dbClusterId: pulumi.Input<string>;
     /**
-     * DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+     * DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     preferredBackupPeriods: pulumi.Input<pulumi.Input<string>[]>;
     /**

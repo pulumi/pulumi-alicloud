@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
-        /// Instance creation time.
+        /// (String) Instance creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Instance description.
+        /// (String) Instance description.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceDiskDeviceMappingResult> DiskDeviceMappings;
         /// <summary>
-        /// EIP address the VPC instance is using.
+        /// (String) EIP address the VPC instance is using.
         /// </summary>
         public readonly string Eip;
         /// <summary>
-        /// ID of the instance.
+        /// (String) ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,35 +42,35 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// Instance charge type.
+        /// (String) Instance charge type.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// Instance type.
+        /// (String) Instance type.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Instance network charge type.
+        /// (String) Instance network charge type.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// Max output bandwidth for internet.
+        /// (Int) Max output bandwidth for internet.
         /// </summary>
         public readonly int InternetMaxBandwidthOut;
         /// <summary>
-        /// Key pair the instance is using.
+        /// (String) Key pair the instance is using.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// Instance name.
+        /// (String) Instance name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Instance private IP address.
+        /// (String) Instance private IP address.
         /// </summary>
         public readonly string PrivateIp;
         /// <summary>
-        /// Instance public IP address.
+        /// (String) Instance public IP address.
         /// </summary>
         public readonly string PublicIp;
         /// <summary>
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
-        /// Region ID the instance belongs to.
+        /// (String) Region ID the instance belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -86,19 +86,20 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// List of security group IDs the instance belongs to.
+        /// (List) List of security group IDs the instance belongs to.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroups;
         /// <summary>
-        /// Spot strategy the instance is using.
+        /// (String) Spot strategy the instance is using.
         /// </summary>
         public readonly string SpotStrategy;
         /// <summary>
-        /// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+        /// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
         /// </summary>
         public readonly string Status;
         /// <summary>
         /// A map of tags assigned to the ECS instances. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;

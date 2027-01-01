@@ -90,6 +90,7 @@ export class Aggregator extends pulumi.CustomResource {
 
     /**
      * The member accounts of the account group. See `aggregatorAccounts` below.
+     *
      * > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      */
     declare public readonly aggregatorAccounts: pulumi.Output<outputs.cfg.AggregatorAggregatorAccount[]>;
@@ -105,7 +106,7 @@ export class Aggregator extends pulumi.CustomResource {
      */
     declare public readonly aggregatorType: pulumi.Output<string>;
     /**
-     * (Available since v1.262.0) The timestamp when the account group was created.
+     * (Int, Available since v1.262.0) The timestamp when the account group was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -113,11 +114,13 @@ export class Aggregator extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     *
+     * > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      */
     declare public readonly folderId: pulumi.Output<string | undefined>;
     /**
-     * The status of the account group.
+     * (String) The status of the account group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -168,6 +171,7 @@ export class Aggregator extends pulumi.CustomResource {
 export interface AggregatorState {
     /**
      * The member accounts of the account group. See `aggregatorAccounts` below.
+     *
      * > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      */
     aggregatorAccounts?: pulumi.Input<pulumi.Input<inputs.cfg.AggregatorAggregatorAccount>[] | undefined>;
@@ -183,7 +187,7 @@ export interface AggregatorState {
      */
     aggregatorType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.262.0) The timestamp when the account group was created.
+     * (Int, Available since v1.262.0) The timestamp when the account group was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -191,11 +195,13 @@ export interface AggregatorState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     *
+     * > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      */
     folderId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the account group.
+     * (String) The status of the account group.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -206,6 +212,7 @@ export interface AggregatorState {
 export interface AggregatorArgs {
     /**
      * The member accounts of the account group. See `aggregatorAccounts` below.
+     *
      * > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      */
     aggregatorAccounts?: pulumi.Input<pulumi.Input<inputs.cfg.AggregatorAggregatorAccount>[] | undefined>;
@@ -225,7 +232,9 @@ export interface AggregatorArgs {
      */
     description: pulumi.Input<string>;
     /**
-     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     *
+     * > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      */
     folderId?: pulumi.Input<string | undefined>;
 }

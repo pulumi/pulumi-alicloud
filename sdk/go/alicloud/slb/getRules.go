@@ -13,6 +13,10 @@ import (
 
 // This data source provides the rules associated with a server load balancer listener.
 //
+// > **NOTE:** Available since v1.15.0.
+//
+// > **NOTE:** The `listenerProtocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
+//
 // ## Example Usage
 //
 // ```go
@@ -43,7 +47,7 @@ import (
 //				return err
 //			}
 //			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-//				Name:      pulumi.String(name),
+//				VpcName:   pulumi.String(name),
 //				CidrBlock: pulumi.String("172.16.0.0/16"),
 //			})
 //			if err != nil {
@@ -59,8 +63,9 @@ import (
 //				return err
 //			}
 //			defaultApplicationLoadBalancer, err := slb.NewApplicationLoadBalancer(ctx, "default", &slb.ApplicationLoadBalancerArgs{
-//				LoadBalancerName: pulumi.String(name),
-//				VswitchId:        defaultSwitch.ID(),
+//				LoadBalancerName:   pulumi.String(name),
+//				VswitchId:          defaultSwitch.ID(),
+//				InstanceChargeType: pulumi.String("PayByCLCU"),
 //			})
 //			if err != nil {
 //				return err
@@ -82,7 +87,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = slb.NewRule(ctx, "default", &slb.RuleArgs{
+//			defaultRule, err := slb.NewRule(ctx, "default", &slb.RuleArgs{
 //				LoadBalancerId: defaultApplicationLoadBalancer.ID(),
 //				FrontendPort:   defaultListener.FrontendPort,
 //				Name:           pulumi.String(name),
@@ -94,8 +99,8 @@ import (
 //				return err
 //			}
 //			sampleDs := slb.GetRulesOutput(ctx, slb.GetRulesOutputArgs{
-//				LoadBalancerId: defaultApplicationLoadBalancer.ID(),
-//				FrontendPort:   pulumi.Int(22),
+//				LoadBalancerId: defaultRule.LoadBalancerId,
+//				FrontendPort:   defaultRule.FrontendPort,
 //			}, nil)
 //			ctx.Export("firstSlbRuleId", sampleDs.ApplyT(func(sampleDs slb.GetRulesResult) (*string, error) {
 //				return sampleDs.SlbRules[0].Id, nil
@@ -121,6 +126,8 @@ type GetRulesArgs struct {
 	FrontendPort int `pulumi:"frontendPort"`
 	// A list of rules IDs to filter results.
 	Ids []string `pulumi:"ids"`
+	// The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+	ListenerProtocol *string `pulumi:"listenerProtocol"`
 	// ID of the SLB with listener rules.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// A regex string to filter results by rule name.
@@ -134,14 +141,15 @@ type GetRulesResult struct {
 	FrontendPort int `pulumi:"frontendPort"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SLB listener rules IDs.
-	Ids            []string `pulumi:"ids"`
-	LoadBalancerId string   `pulumi:"loadBalancerId"`
-	NameRegex      *string  `pulumi:"nameRegex"`
-	// A list of SLB listener rules names.
+	// (List) A list of SLB listener rules IDs.
+	Ids              []string `pulumi:"ids"`
+	ListenerProtocol *string  `pulumi:"listenerProtocol"`
+	LoadBalancerId   string   `pulumi:"loadBalancerId"`
+	NameRegex        *string  `pulumi:"nameRegex"`
+	// (List) A list of SLB listener rules names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of SLB listener rules. Each element contains the following attributes:
+	// A list of SLB listener rules.
 	SlbRules []GetRulesSlbRule `pulumi:"slbRules"`
 }
 
@@ -156,6 +164,8 @@ type GetRulesOutputArgs struct {
 	FrontendPort pulumi.IntInput `pulumi:"frontendPort"`
 	// A list of rules IDs to filter results.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+	ListenerProtocol pulumi.StringPtrInput `pulumi:"listenerProtocol"`
 	// ID of the SLB with listener rules.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
 	// A regex string to filter results by rule name.
@@ -192,9 +202,13 @@ func (o GetRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SLB listener rules IDs.
+// (List) A list of SLB listener rules IDs.
 func (o GetRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
+}
+
+func (o GetRulesResultOutput) ListenerProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetRulesResult) *string { return v.ListenerProtocol }).(pulumi.StringPtrOutput)
 }
 
 func (o GetRulesResultOutput) LoadBalancerId() pulumi.StringOutput {
@@ -205,7 +219,7 @@ func (o GetRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB listener rules names.
+// (List) A list of SLB listener rules names.
 func (o GetRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -214,7 +228,7 @@ func (o GetRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB listener rules. Each element contains the following attributes:
+// A list of SLB listener rules.
 func (o GetRulesResultOutput) SlbRules() GetRulesSlbRuleArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []GetRulesSlbRule { return v.SlbRules }).(GetRulesSlbRuleArrayOutput)
 }

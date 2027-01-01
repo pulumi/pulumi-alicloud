@@ -430,20 +430,20 @@ namespace Pulumi.AliCloud.Mse
     {
         public readonly string? AcceptLanguage;
         /// <summary>
-        /// The name of the application.
+        /// (String) The name of the application.
         /// </summary>
         public readonly string? AppName;
         /// <summary>
-        /// A list of Mse Nacos Configs. Each element contains the following attributes:
+        /// A list of Mse Nacos Configs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNacosConfigsConfigResult> Configs;
         /// <summary>
-        /// The ID of the data.
+        /// (String) The ID of the data.
         /// </summary>
         public readonly string? DataId;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// The ID of the group.
+        /// (String) The ID of the group.
         /// </summary>
         public readonly string? Group;
         /// <summary>
@@ -456,7 +456,7 @@ namespace Pulumi.AliCloud.Mse
         public readonly string? OutputFile;
         public readonly string? RequestPars;
         /// <summary>
-        /// The tags of the configuration.
+        /// (String) The tags of the configuration.
         /// </summary>
         public readonly string? Tags;
 

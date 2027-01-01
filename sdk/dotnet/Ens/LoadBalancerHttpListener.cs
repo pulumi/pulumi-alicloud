@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> Scheduler { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the listener. Set it to `Running` to start the listener or `Stopped` to stop it. If not specified, the listener is created in the `Stopped` state.
+        /// The status of the listener. Set it to `Running` to start the listener or `Stopped` to stop it. If not specified, the listener is created in the `Stopped` state. Valid values: `Running`, `Stopped`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -364,7 +364,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? Scheduler { get; set; }
 
         /// <summary>
-        /// The status of the listener. Set it to `Running` to start the listener or `Stopped` to stop it. If not specified, the listener is created in the `Stopped` state.
+        /// The status of the listener. Set it to `Running` to start the listener or `Stopped` to stop it. If not specified, the listener is created in the `Stopped` state. Valid values: `Running`, `Stopped`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -498,7 +498,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? Scheduler { get; set; }
 
         /// <summary>
-        /// The status of the listener. Set it to `Running` to start the listener or `Stopped` to stop it. If not specified, the listener is created in the `Stopped` state.
+        /// The status of the listener. Set it to `Running` to start the listener or `Stopped` to stop it. If not specified, the listener is created in the `Stopped` state. Valid values: `Running`, `Stopped`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

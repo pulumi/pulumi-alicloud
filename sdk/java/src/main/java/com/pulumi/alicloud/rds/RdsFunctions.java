@@ -16,6 +16,12 @@ import com.pulumi.alicloud.rds.inputs.GetCrossRegionBackupsArgs;
 import com.pulumi.alicloud.rds.inputs.GetCrossRegionBackupsPlainArgs;
 import com.pulumi.alicloud.rds.inputs.GetCrossRegionsArgs;
 import com.pulumi.alicloud.rds.inputs.GetCrossRegionsPlainArgs;
+import com.pulumi.alicloud.rds.inputs.GetDatabasesArgs;
+import com.pulumi.alicloud.rds.inputs.GetDatabasesPlainArgs;
+import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformanceArgs;
+import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformancePlainArgs;
+import com.pulumi.alicloud.rds.inputs.GetDbInstanceSecurityGroupRulesArgs;
+import com.pulumi.alicloud.rds.inputs.GetDbInstanceSecurityGroupRulesPlainArgs;
 import com.pulumi.alicloud.rds.inputs.GetInstanceClassInfosArgs;
 import com.pulumi.alicloud.rds.inputs.GetInstanceClassInfosPlainArgs;
 import com.pulumi.alicloud.rds.inputs.GetInstanceClassesArgs;
@@ -26,6 +32,8 @@ import com.pulumi.alicloud.rds.inputs.GetInstancesArgs;
 import com.pulumi.alicloud.rds.inputs.GetInstancesPlainArgs;
 import com.pulumi.alicloud.rds.inputs.GetModifyParameterLogsArgs;
 import com.pulumi.alicloud.rds.inputs.GetModifyParameterLogsPlainArgs;
+import com.pulumi.alicloud.rds.inputs.GetPostgresExtensionsArgs;
+import com.pulumi.alicloud.rds.inputs.GetPostgresExtensionsPlainArgs;
 import com.pulumi.alicloud.rds.inputs.GetRdsBackupsArgs;
 import com.pulumi.alicloud.rds.inputs.GetRdsBackupsPlainArgs;
 import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
@@ -40,11 +48,15 @@ import com.pulumi.alicloud.rds.outputs.GetClassDetailsResult;
 import com.pulumi.alicloud.rds.outputs.GetCollationTimeZonesResult;
 import com.pulumi.alicloud.rds.outputs.GetCrossRegionBackupsResult;
 import com.pulumi.alicloud.rds.outputs.GetCrossRegionsResult;
+import com.pulumi.alicloud.rds.outputs.GetDatabasesResult;
+import com.pulumi.alicloud.rds.outputs.GetDbInstancePerformanceResult;
+import com.pulumi.alicloud.rds.outputs.GetDbInstanceSecurityGroupRulesResult;
 import com.pulumi.alicloud.rds.outputs.GetInstanceClassInfosResult;
 import com.pulumi.alicloud.rds.outputs.GetInstanceClassesResult;
 import com.pulumi.alicloud.rds.outputs.GetInstanceEnginesResult;
 import com.pulumi.alicloud.rds.outputs.GetInstancesResult;
 import com.pulumi.alicloud.rds.outputs.GetModifyParameterLogsResult;
+import com.pulumi.alicloud.rds.outputs.GetPostgresExtensionsResult;
 import com.pulumi.alicloud.rds.outputs.GetRdsBackupsResult;
 import com.pulumi.alicloud.rds.outputs.GetRdsParameterGroupsResult;
 import com.pulumi.alicloud.rds.outputs.GetSlotsResult;
@@ -60,7 +72,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Accounts of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -106,7 +118,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Accounts of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -152,7 +164,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Accounts of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -198,7 +210,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Accounts of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -244,7 +256,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Accounts of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.120.0+.
+     * &gt; **NOTE:** Available since v1.120.0+.
      * 
      * ## Example Usage
      * 
@@ -290,7 +302,7 @@ public final class RdsFunctions {
     /**
      * This data source is the character set supported by querying RDS instances.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -334,7 +346,7 @@ public final class RdsFunctions {
     /**
      * This data source is the character set supported by querying RDS instances.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -378,7 +390,7 @@ public final class RdsFunctions {
     /**
      * This data source is the character set supported by querying RDS instances.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -422,7 +434,7 @@ public final class RdsFunctions {
     /**
      * This data source is the character set supported by querying RDS instances.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -466,7 +478,7 @@ public final class RdsFunctions {
     /**
      * This data source is the character set supported by querying RDS instances.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -745,7 +757,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -790,7 +802,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -835,7 +847,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -880,7 +892,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -925,7 +937,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -970,7 +982,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -1015,7 +1027,7 @@ public final class RdsFunctions {
     /**
      * Operation to query the character set collations and time zones available for use in ApsaraDB RDS.
      * 
-     * &gt; **NOTE:** Available in v1.198.0+.
+     * &gt; **NOTE:** Available since v1.198.0+.
      * 
      * ## Example Usage
      * 
@@ -1060,7 +1072,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -1107,7 +1119,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -1154,7 +1166,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -1201,7 +1213,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -1248,7 +1260,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -1295,7 +1307,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1338,7 +1350,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1381,7 +1393,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1424,7 +1436,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1467,7 +1479,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1510,7 +1522,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1553,7 +1565,7 @@ public final class RdsFunctions {
     /**
      * This data source provides an available area for remote disaster recovery for RDS.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -1594,9 +1606,989 @@ public final class RdsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:rds/getCrossRegions:getCrossRegions", TypeShape.of(GetCrossRegionsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The `alicloud.rds.getDatabases` data source provides a collection of databases of an ApsaraDB RDS instance. You can filter the results by the database name and status on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribeDatabases](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedatabases).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeDatabases` before applying `nameRegex`, so the result is complete regardless of the number of databases on the instance. Engine-specific fields are not exported in this version: the SQL Server `AdvancedInfo`, `BasicInfo` and `RuntimeInfo`, the PostgreSQL `Collate`, `Ctype`, `ConnLimit` and `Tablespace`, and `DuckDBEnabled`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetInstanceClassesArgs;
+     * import com.pulumi.alicloud.vpc.VpcFunctions;
+     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
+     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.std.inputs.ConcatArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetDatabasesArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .instanceChargeType("PostPaid")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         final var defaultGetInstanceClasses = RdsFunctions.getInstanceClasses(GetInstanceClassesArgs.builder()
+     *             .zoneId(default_.zones()[0].id())
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceChargeType("PostPaid")
+     *             .build());
+     * 
+     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
+     *             .nameRegex("^default-NODELETING$")
+     *             .build());
+     * 
+     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
+     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .zoneId(default_.ids()[0])
+     *             .build());
+     * 
+     *         for (var i = 0; i < defaultGetSwitches.ids().size() > 0 ? 0 : 1; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vpcId(defaultGetNetworks.ids()[0])
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultGetNetworks.vpcs()[0].cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(8)
+     *                     .build()).result())
+     *                 .zoneId(default_.ids()[0])
+     *                 .vswitchName(name)
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var vswitchId = defaultGetSwitches.ids().size() > 0 ? defaultGetSwitches.ids()[0] : StdFunctions.concat(ConcatArgs.builder()
+     *             .input(            
+     *                 defaultSwitch.stream().map(element -> element.id()).collect(toList()),
+     *                 "")
+     *             .build()).result()[0];
+     * 
+     *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType(defaultGetInstanceClasses.instanceClasses()[0].instanceClass())
+     *             .instanceStorage(defaultGetInstanceClasses.instanceClasses()[0].storageRanges()[0].min())
+     *             .vswitchId(((String) vswitchId))
+     *             .instanceName(name)
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Database("defaultDatabase-" + i, DatabaseArgs.builder()
+     *                 .instanceId(defaultInstance.id())
+     *                 .dataBaseName(String.format("terraform_example_%s", range.value()))
+     *                 .characterSet("utf8")
+     *                 .description(String.format("terraform example database %s", range.value()))
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var defaultGetDatabases = RdsFunctions.getDatabases(GetDatabasesArgs.builder()
+     *             .instanceId(defaultDatabase.stream().map(element -> element.instanceId()).collect(toList())[0])
+     *             .nameRegex("^terraform_example_")
+     *             .build());
+     * 
+     *         ctx.export("databaseNames", defaultGetDatabases.applyValue(_defaultGetDatabases -> _defaultGetDatabases.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDatabasesResult> getDatabases(GetDatabasesArgs args) {
+        return getDatabases(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rds.getDatabases` data source provides a collection of databases of an ApsaraDB RDS instance. You can filter the results by the database name and status on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribeDatabases](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedatabases).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeDatabases` before applying `nameRegex`, so the result is complete regardless of the number of databases on the instance. Engine-specific fields are not exported in this version: the SQL Server `AdvancedInfo`, `BasicInfo` and `RuntimeInfo`, the PostgreSQL `Collate`, `Ctype`, `ConnLimit` and `Tablespace`, and `DuckDBEnabled`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetInstanceClassesArgs;
+     * import com.pulumi.alicloud.vpc.VpcFunctions;
+     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
+     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.std.inputs.ConcatArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetDatabasesArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .instanceChargeType("PostPaid")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         final var defaultGetInstanceClasses = RdsFunctions.getInstanceClasses(GetInstanceClassesArgs.builder()
+     *             .zoneId(default_.zones()[0].id())
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceChargeType("PostPaid")
+     *             .build());
+     * 
+     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
+     *             .nameRegex("^default-NODELETING$")
+     *             .build());
+     * 
+     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
+     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .zoneId(default_.ids()[0])
+     *             .build());
+     * 
+     *         for (var i = 0; i < defaultGetSwitches.ids().size() > 0 ? 0 : 1; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vpcId(defaultGetNetworks.ids()[0])
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultGetNetworks.vpcs()[0].cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(8)
+     *                     .build()).result())
+     *                 .zoneId(default_.ids()[0])
+     *                 .vswitchName(name)
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var vswitchId = defaultGetSwitches.ids().size() > 0 ? defaultGetSwitches.ids()[0] : StdFunctions.concat(ConcatArgs.builder()
+     *             .input(            
+     *                 defaultSwitch.stream().map(element -> element.id()).collect(toList()),
+     *                 "")
+     *             .build()).result()[0];
+     * 
+     *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType(defaultGetInstanceClasses.instanceClasses()[0].instanceClass())
+     *             .instanceStorage(defaultGetInstanceClasses.instanceClasses()[0].storageRanges()[0].min())
+     *             .vswitchId(((String) vswitchId))
+     *             .instanceName(name)
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Database("defaultDatabase-" + i, DatabaseArgs.builder()
+     *                 .instanceId(defaultInstance.id())
+     *                 .dataBaseName(String.format("terraform_example_%s", range.value()))
+     *                 .characterSet("utf8")
+     *                 .description(String.format("terraform example database %s", range.value()))
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var defaultGetDatabases = RdsFunctions.getDatabases(GetDatabasesArgs.builder()
+     *             .instanceId(defaultDatabase.stream().map(element -> element.instanceId()).collect(toList())[0])
+     *             .nameRegex("^terraform_example_")
+     *             .build());
+     * 
+     *         ctx.export("databaseNames", defaultGetDatabases.applyValue(_defaultGetDatabases -> _defaultGetDatabases.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDatabasesResult> getDatabasesPlain(GetDatabasesPlainArgs args) {
+        return getDatabasesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rds.getDatabases` data source provides a collection of databases of an ApsaraDB RDS instance. You can filter the results by the database name and status on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribeDatabases](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedatabases).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeDatabases` before applying `nameRegex`, so the result is complete regardless of the number of databases on the instance. Engine-specific fields are not exported in this version: the SQL Server `AdvancedInfo`, `BasicInfo` and `RuntimeInfo`, the PostgreSQL `Collate`, `Ctype`, `ConnLimit` and `Tablespace`, and `DuckDBEnabled`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetInstanceClassesArgs;
+     * import com.pulumi.alicloud.vpc.VpcFunctions;
+     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
+     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.std.inputs.ConcatArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetDatabasesArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .instanceChargeType("PostPaid")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         final var defaultGetInstanceClasses = RdsFunctions.getInstanceClasses(GetInstanceClassesArgs.builder()
+     *             .zoneId(default_.zones()[0].id())
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceChargeType("PostPaid")
+     *             .build());
+     * 
+     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
+     *             .nameRegex("^default-NODELETING$")
+     *             .build());
+     * 
+     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
+     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .zoneId(default_.ids()[0])
+     *             .build());
+     * 
+     *         for (var i = 0; i < defaultGetSwitches.ids().size() > 0 ? 0 : 1; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vpcId(defaultGetNetworks.ids()[0])
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultGetNetworks.vpcs()[0].cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(8)
+     *                     .build()).result())
+     *                 .zoneId(default_.ids()[0])
+     *                 .vswitchName(name)
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var vswitchId = defaultGetSwitches.ids().size() > 0 ? defaultGetSwitches.ids()[0] : StdFunctions.concat(ConcatArgs.builder()
+     *             .input(            
+     *                 defaultSwitch.stream().map(element -> element.id()).collect(toList()),
+     *                 "")
+     *             .build()).result()[0];
+     * 
+     *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType(defaultGetInstanceClasses.instanceClasses()[0].instanceClass())
+     *             .instanceStorage(defaultGetInstanceClasses.instanceClasses()[0].storageRanges()[0].min())
+     *             .vswitchId(((String) vswitchId))
+     *             .instanceName(name)
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Database("defaultDatabase-" + i, DatabaseArgs.builder()
+     *                 .instanceId(defaultInstance.id())
+     *                 .dataBaseName(String.format("terraform_example_%s", range.value()))
+     *                 .characterSet("utf8")
+     *                 .description(String.format("terraform example database %s", range.value()))
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var defaultGetDatabases = RdsFunctions.getDatabases(GetDatabasesArgs.builder()
+     *             .instanceId(defaultDatabase.stream().map(element -> element.instanceId()).collect(toList())[0])
+     *             .nameRegex("^terraform_example_")
+     *             .build());
+     * 
+     *         ctx.export("databaseNames", defaultGetDatabases.applyValue(_defaultGetDatabases -> _defaultGetDatabases.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDatabasesResult> getDatabases(GetDatabasesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getDatabases:getDatabases", TypeShape.of(GetDatabasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rds.getDatabases` data source provides a collection of databases of an ApsaraDB RDS instance. You can filter the results by the database name and status on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribeDatabases](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedatabases).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeDatabases` before applying `nameRegex`, so the result is complete regardless of the number of databases on the instance. Engine-specific fields are not exported in this version: the SQL Server `AdvancedInfo`, `BasicInfo` and `RuntimeInfo`, the PostgreSQL `Collate`, `Ctype`, `ConnLimit` and `Tablespace`, and `DuckDBEnabled`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetInstanceClassesArgs;
+     * import com.pulumi.alicloud.vpc.VpcFunctions;
+     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
+     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.std.inputs.ConcatArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetDatabasesArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .instanceChargeType("PostPaid")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         final var defaultGetInstanceClasses = RdsFunctions.getInstanceClasses(GetInstanceClassesArgs.builder()
+     *             .zoneId(default_.zones()[0].id())
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceChargeType("PostPaid")
+     *             .build());
+     * 
+     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
+     *             .nameRegex("^default-NODELETING$")
+     *             .build());
+     * 
+     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
+     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .zoneId(default_.ids()[0])
+     *             .build());
+     * 
+     *         for (var i = 0; i < defaultGetSwitches.ids().size() > 0 ? 0 : 1; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vpcId(defaultGetNetworks.ids()[0])
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultGetNetworks.vpcs()[0].cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(8)
+     *                     .build()).result())
+     *                 .zoneId(default_.ids()[0])
+     *                 .vswitchName(name)
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var vswitchId = defaultGetSwitches.ids().size() > 0 ? defaultGetSwitches.ids()[0] : StdFunctions.concat(ConcatArgs.builder()
+     *             .input(            
+     *                 defaultSwitch.stream().map(element -> element.id()).collect(toList()),
+     *                 "")
+     *             .build()).result()[0];
+     * 
+     *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType(defaultGetInstanceClasses.instanceClasses()[0].instanceClass())
+     *             .instanceStorage(defaultGetInstanceClasses.instanceClasses()[0].storageRanges()[0].min())
+     *             .vswitchId(((String) vswitchId))
+     *             .instanceName(name)
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Database("defaultDatabase-" + i, DatabaseArgs.builder()
+     *                 .instanceId(defaultInstance.id())
+     *                 .dataBaseName(String.format("terraform_example_%s", range.value()))
+     *                 .characterSet("utf8")
+     *                 .description(String.format("terraform example database %s", range.value()))
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var defaultGetDatabases = RdsFunctions.getDatabases(GetDatabasesArgs.builder()
+     *             .instanceId(defaultDatabase.stream().map(element -> element.instanceId()).collect(toList())[0])
+     *             .nameRegex("^terraform_example_")
+     *             .build());
+     * 
+     *         ctx.export("databaseNames", defaultGetDatabases.applyValue(_defaultGetDatabases -> _defaultGetDatabases.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDatabasesResult> getDatabases(GetDatabasesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getDatabases:getDatabases", TypeShape.of(GetDatabasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rds.getDatabases` data source provides a collection of databases of an ApsaraDB RDS instance. You can filter the results by the database name and status on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribeDatabases](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedatabases).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeDatabases` before applying `nameRegex`, so the result is complete regardless of the number of databases on the instance. Engine-specific fields are not exported in this version: the SQL Server `AdvancedInfo`, `BasicInfo` and `RuntimeInfo`, the PostgreSQL `Collate`, `Ctype`, `ConnLimit` and `Tablespace`, and `DuckDBEnabled`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetInstanceClassesArgs;
+     * import com.pulumi.alicloud.vpc.VpcFunctions;
+     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
+     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.std.inputs.ConcatArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.inputs.GetDatabasesArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .instanceChargeType("PostPaid")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         final var defaultGetInstanceClasses = RdsFunctions.getInstanceClasses(GetInstanceClassesArgs.builder()
+     *             .zoneId(default_.zones()[0].id())
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .category("HighAvailability")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceChargeType("PostPaid")
+     *             .build());
+     * 
+     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
+     *             .nameRegex("^default-NODELETING$")
+     *             .build());
+     * 
+     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
+     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .zoneId(default_.ids()[0])
+     *             .build());
+     * 
+     *         for (var i = 0; i < defaultGetSwitches.ids().size() > 0 ? 0 : 1; i++) {
+     *             new Switch("defaultSwitch-" + i, SwitchArgs.builder()
+     *                 .vpcId(defaultGetNetworks.ids()[0])
+     *                 .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                     .input(defaultGetNetworks.vpcs()[0].cidrBlock())
+     *                     .newbits(8)
+     *                     .netnum(8)
+     *                     .build()).result())
+     *                 .zoneId(default_.ids()[0])
+     *                 .vswitchName(name)
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var vswitchId = defaultGetSwitches.ids().size() > 0 ? defaultGetSwitches.ids()[0] : StdFunctions.concat(ConcatArgs.builder()
+     *             .input(            
+     *                 defaultSwitch.stream().map(element -> element.id()).collect(toList()),
+     *                 "")
+     *             .build()).result()[0];
+     * 
+     *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+     *             .engine("MySQL")
+     *             .engineVersion("8.0")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType(defaultGetInstanceClasses.instanceClasses()[0].instanceClass())
+     *             .instanceStorage(defaultGetInstanceClasses.instanceClasses()[0].storageRanges()[0].min())
+     *             .vswitchId(((String) vswitchId))
+     *             .instanceName(name)
+     *             .build());
+     * 
+     *         for (var i = 0; i < 2; i++) {
+     *             new Database("defaultDatabase-" + i, DatabaseArgs.builder()
+     *                 .instanceId(defaultInstance.id())
+     *                 .dataBaseName(String.format("terraform_example_%s", range.value()))
+     *                 .characterSet("utf8")
+     *                 .description(String.format("terraform example database %s", range.value()))
+     *                 .build());
+     * 
+     *         
+     * }
+     *         final var defaultGetDatabases = RdsFunctions.getDatabases(GetDatabasesArgs.builder()
+     *             .instanceId(defaultDatabase.stream().map(element -> element.instanceId()).collect(toList())[0])
+     *             .nameRegex("^terraform_example_")
+     *             .build());
+     * 
+     *         ctx.export("databaseNames", defaultGetDatabases.applyValue(_defaultGetDatabases -> _defaultGetDatabases.names()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDatabasesResult> getDatabasesPlain(GetDatabasesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rds/getDatabases:getDatabases", TypeShape.of(GetDatabasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the performance metrics of an ApsaraDB RDS instance.
+     * 
+     * For information on the performance metrics and how to use them, please refer to [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RdsFunctions.getDbInstancePerformance(GetDbInstancePerformanceArgs.builder()
+     *             .dbInstanceId("rm-xxxxxxxxxxxx")
+     *             .key("MySQL_Sessions,MySQL_QPSTPS")
+     *             .startTime("2026-10-12T10:00Z")
+     *             .endTime("2026-10-12T11:00Z")
+     *             .build());
+     * 
+     *         ctx.export("firstPerformanceKey", default_.performanceKeys()[0].key());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDbInstancePerformanceResult> getDbInstancePerformance(GetDbInstancePerformanceArgs args) {
+        return getDbInstancePerformance(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the performance metrics of an ApsaraDB RDS instance.
+     * 
+     * For information on the performance metrics and how to use them, please refer to [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RdsFunctions.getDbInstancePerformance(GetDbInstancePerformanceArgs.builder()
+     *             .dbInstanceId("rm-xxxxxxxxxxxx")
+     *             .key("MySQL_Sessions,MySQL_QPSTPS")
+     *             .startTime("2026-10-12T10:00Z")
+     *             .endTime("2026-10-12T11:00Z")
+     *             .build());
+     * 
+     *         ctx.export("firstPerformanceKey", default_.performanceKeys()[0].key());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDbInstancePerformanceResult> getDbInstancePerformancePlain(GetDbInstancePerformancePlainArgs args) {
+        return getDbInstancePerformancePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the performance metrics of an ApsaraDB RDS instance.
+     * 
+     * For information on the performance metrics and how to use them, please refer to [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RdsFunctions.getDbInstancePerformance(GetDbInstancePerformanceArgs.builder()
+     *             .dbInstanceId("rm-xxxxxxxxxxxx")
+     *             .key("MySQL_Sessions,MySQL_QPSTPS")
+     *             .startTime("2026-10-12T10:00Z")
+     *             .endTime("2026-10-12T11:00Z")
+     *             .build());
+     * 
+     *         ctx.export("firstPerformanceKey", default_.performanceKeys()[0].key());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDbInstancePerformanceResult> getDbInstancePerformance(GetDbInstancePerformanceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getDbInstancePerformance:getDbInstancePerformance", TypeShape.of(GetDbInstancePerformanceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the performance metrics of an ApsaraDB RDS instance.
+     * 
+     * For information on the performance metrics and how to use them, please refer to [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RdsFunctions.getDbInstancePerformance(GetDbInstancePerformanceArgs.builder()
+     *             .dbInstanceId("rm-xxxxxxxxxxxx")
+     *             .key("MySQL_Sessions,MySQL_QPSTPS")
+     *             .startTime("2026-10-12T10:00Z")
+     *             .endTime("2026-10-12T11:00Z")
+     *             .build());
+     * 
+     *         ctx.export("firstPerformanceKey", default_.performanceKeys()[0].key());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDbInstancePerformanceResult> getDbInstancePerformance(GetDbInstancePerformanceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getDbInstancePerformance:getDbInstancePerformance", TypeShape.of(GetDbInstancePerformanceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the performance metrics of an ApsaraDB RDS instance.
+     * 
+     * For information on the performance metrics and how to use them, please refer to [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetDbInstancePerformanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RdsFunctions.getDbInstancePerformance(GetDbInstancePerformanceArgs.builder()
+     *             .dbInstanceId("rm-xxxxxxxxxxxx")
+     *             .key("MySQL_Sessions,MySQL_QPSTPS")
+     *             .startTime("2026-10-12T10:00Z")
+     *             .endTime("2026-10-12T11:00Z")
+     *             .build());
+     * 
+     *         ctx.export("firstPerformanceKey", default_.performanceKeys()[0].key());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDbInstancePerformanceResult> getDbInstancePerformancePlain(GetDbInstancePerformancePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rds/getDbInstancePerformance:getDbInstancePerformance", TypeShape.of(GetDbInstancePerformanceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rds.getDbInstanceSecurityGroupRules` data source provides the collection of security group rules of an ApsaraDB RDS instance. The rule attributes are all filtered on the provider side after the whole rule list is read.
+     * 
+     * For information about RDS DB Instance Security Group Rule and how to use it, see [What is DBInstanceSecurityGroupRule.](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstancesecuritygrouprule).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The security group rule APIs only apply to RDS SQL Server instances. An instance without a security group attached returns an empty rule list. The rules are read from the VPC security group that RDS manages for the instance, so rules created on other instances of the same VPC may appear in the list while their instances exist; use the filters to select a specific rule.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDbInstanceSecurityGroupRulesResult> getDbInstanceSecurityGroupRules(GetDbInstanceSecurityGroupRulesArgs args) {
+        return getDbInstanceSecurityGroupRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rds.getDbInstanceSecurityGroupRules` data source provides the collection of security group rules of an ApsaraDB RDS instance. The rule attributes are all filtered on the provider side after the whole rule list is read.
+     * 
+     * For information about RDS DB Instance Security Group Rule and how to use it, see [What is DBInstanceSecurityGroupRule.](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstancesecuritygrouprule).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The security group rule APIs only apply to RDS SQL Server instances. An instance without a security group attached returns an empty rule list. The rules are read from the VPC security group that RDS manages for the instance, so rules created on other instances of the same VPC may appear in the list while their instances exist; use the filters to select a specific rule.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDbInstanceSecurityGroupRulesResult> getDbInstanceSecurityGroupRulesPlain(GetDbInstanceSecurityGroupRulesPlainArgs args) {
+        return getDbInstanceSecurityGroupRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rds.getDbInstanceSecurityGroupRules` data source provides the collection of security group rules of an ApsaraDB RDS instance. The rule attributes are all filtered on the provider side after the whole rule list is read.
+     * 
+     * For information about RDS DB Instance Security Group Rule and how to use it, see [What is DBInstanceSecurityGroupRule.](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstancesecuritygrouprule).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The security group rule APIs only apply to RDS SQL Server instances. An instance without a security group attached returns an empty rule list. The rules are read from the VPC security group that RDS manages for the instance, so rules created on other instances of the same VPC may appear in the list while their instances exist; use the filters to select a specific rule.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDbInstanceSecurityGroupRulesResult> getDbInstanceSecurityGroupRules(GetDbInstanceSecurityGroupRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getDbInstanceSecurityGroupRules:getDbInstanceSecurityGroupRules", TypeShape.of(GetDbInstanceSecurityGroupRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rds.getDbInstanceSecurityGroupRules` data source provides the collection of security group rules of an ApsaraDB RDS instance. The rule attributes are all filtered on the provider side after the whole rule list is read.
+     * 
+     * For information about RDS DB Instance Security Group Rule and how to use it, see [What is DBInstanceSecurityGroupRule.](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstancesecuritygrouprule).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The security group rule APIs only apply to RDS SQL Server instances. An instance without a security group attached returns an empty rule list. The rules are read from the VPC security group that RDS manages for the instance, so rules created on other instances of the same VPC may appear in the list while their instances exist; use the filters to select a specific rule.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDbInstanceSecurityGroupRulesResult> getDbInstanceSecurityGroupRules(GetDbInstanceSecurityGroupRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getDbInstanceSecurityGroupRules:getDbInstanceSecurityGroupRules", TypeShape.of(GetDbInstanceSecurityGroupRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rds.getDbInstanceSecurityGroupRules` data source provides the collection of security group rules of an ApsaraDB RDS instance. The rule attributes are all filtered on the provider side after the whole rule list is read.
+     * 
+     * For information about RDS DB Instance Security Group Rule and how to use it, see [What is DBInstanceSecurityGroupRule.](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstancesecuritygrouprule).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The security group rule APIs only apply to RDS SQL Server instances. An instance without a security group attached returns an empty rule list. The rules are read from the VPC security group that RDS manages for the instance, so rules created on other instances of the same VPC may appear in the list while their instances exist; use the filters to select a specific rule.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDbInstanceSecurityGroupRulesResult> getDbInstanceSecurityGroupRulesPlain(GetDbInstanceSecurityGroupRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rds/getDbInstanceSecurityGroupRules:getDbInstanceSecurityGroupRules", TypeShape.of(GetDbInstanceSecurityGroupRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -1641,7 +2633,7 @@ public final class RdsFunctions {
     /**
      * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -1686,7 +2678,7 @@ public final class RdsFunctions {
     /**
      * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -1731,7 +2723,7 @@ public final class RdsFunctions {
     /**
      * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -1776,7 +2768,7 @@ public final class RdsFunctions {
     /**
      * This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -2143,7 +3135,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2189,7 +3181,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2235,7 +3227,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2281,7 +3273,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2327,7 +3319,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2373,7 +3365,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2419,7 +3411,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the RDS instance engines resource available info of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.46.0+
+     * &gt; **NOTE:** Available since v1.46.0+
      * 
      * ## Example Usage
      * 
@@ -2808,7 +3800,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Modify Parameter Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.174.0+.
+     * &gt; **NOTE:** Available since v1.174.0+.
      * 
      * ## Example Usage
      * 
@@ -2854,7 +3846,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Modify Parameter Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.174.0+.
+     * &gt; **NOTE:** Available since v1.174.0+.
      * 
      * ## Example Usage
      * 
@@ -2900,7 +3892,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Modify Parameter Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.174.0+.
+     * &gt; **NOTE:** Available since v1.174.0+.
      * 
      * ## Example Usage
      * 
@@ -2946,7 +3938,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Modify Parameter Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.174.0+.
+     * &gt; **NOTE:** Available since v1.174.0+.
      * 
      * ## Example Usage
      * 
@@ -2992,7 +3984,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Modify Parameter Logs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.174.0+.
+     * &gt; **NOTE:** Available since v1.174.0+.
      * 
      * ## Example Usage
      * 
@@ -3036,9 +4028,64 @@ public final class RdsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:rds/getModifyParameterLogs:getModifyParameterLogs", TypeShape.of(GetModifyParameterLogsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Lists all installed and uninstalled extensions in one RDS PostgreSQL database by using [DescribePostgresExtensions](https://api.aliyun.com/api/Rds/2014-08-15/DescribePostgresExtensions). This data source only reads database extension information and does not modify instance parameters.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * The data source does not accept an extension name or other result filters. Use Terraform expressions or an external script to filter the returned lists.
+     * 
+     */
+    public static Output<GetPostgresExtensionsResult> getPostgresExtensions(GetPostgresExtensionsArgs args) {
+        return getPostgresExtensions(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all installed and uninstalled extensions in one RDS PostgreSQL database by using [DescribePostgresExtensions](https://api.aliyun.com/api/Rds/2014-08-15/DescribePostgresExtensions). This data source only reads database extension information and does not modify instance parameters.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * The data source does not accept an extension name or other result filters. Use Terraform expressions or an external script to filter the returned lists.
+     * 
+     */
+    public static CompletableFuture<GetPostgresExtensionsResult> getPostgresExtensionsPlain(GetPostgresExtensionsPlainArgs args) {
+        return getPostgresExtensionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all installed and uninstalled extensions in one RDS PostgreSQL database by using [DescribePostgresExtensions](https://api.aliyun.com/api/Rds/2014-08-15/DescribePostgresExtensions). This data source only reads database extension information and does not modify instance parameters.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * The data source does not accept an extension name or other result filters. Use Terraform expressions or an external script to filter the returned lists.
+     * 
+     */
+    public static Output<GetPostgresExtensionsResult> getPostgresExtensions(GetPostgresExtensionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getPostgresExtensions:getPostgresExtensions", TypeShape.of(GetPostgresExtensionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all installed and uninstalled extensions in one RDS PostgreSQL database by using [DescribePostgresExtensions](https://api.aliyun.com/api/Rds/2014-08-15/DescribePostgresExtensions). This data source only reads database extension information and does not modify instance parameters.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * The data source does not accept an extension name or other result filters. Use Terraform expressions or an external script to filter the returned lists.
+     * 
+     */
+    public static Output<GetPostgresExtensionsResult> getPostgresExtensions(GetPostgresExtensionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rds/getPostgresExtensions:getPostgresExtensions", TypeShape.of(GetPostgresExtensionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all installed and uninstalled extensions in one RDS PostgreSQL database by using [DescribePostgresExtensions](https://api.aliyun.com/api/Rds/2014-08-15/DescribePostgresExtensions). This data source only reads database extension information and does not modify instance parameters.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * The data source does not accept an extension name or other result filters. Use Terraform expressions or an external script to filter the returned lists.
+     * 
+     */
+    public static CompletableFuture<GetPostgresExtensionsResult> getPostgresExtensionsPlain(GetPostgresExtensionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rds/getPostgresExtensions:getPostgresExtensions", TypeShape.of(GetPostgresExtensionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the Rds Backups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -3083,7 +4130,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Backups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -3128,7 +4175,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Backups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -3173,7 +4220,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Backups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -3218,7 +4265,7 @@ public final class RdsFunctions {
     /**
      * This data source provides the Rds Backups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -3260,24 +4307,325 @@ public final class RdsFunctions {
     public static CompletableFuture<GetRdsBackupsResult> getRdsBackupsPlain(GetRdsBackupsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:rds/getRdsBackups:getRdsBackups", TypeShape.of(GetRdsBackupsResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetRdsParameterGroupsResult> getRdsParameterGroups() {
         return getRdsParameterGroups(GetRdsParameterGroupsArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetRdsParameterGroupsResult> getRdsParameterGroupsPlain() {
         return getRdsParameterGroupsPlain(GetRdsParameterGroupsPlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetRdsParameterGroupsResult> getRdsParameterGroups(GetRdsParameterGroupsArgs args) {
         return getRdsParameterGroups(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetRdsParameterGroupsResult> getRdsParameterGroupsPlain(GetRdsParameterGroupsPlainArgs args) {
         return getRdsParameterGroupsPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetRdsParameterGroupsResult> getRdsParameterGroups(GetRdsParameterGroupsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:rds/getRdsParameterGroups:getRdsParameterGroups", TypeShape.of(GetRdsParameterGroupsResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetRdsParameterGroupsResult> getRdsParameterGroups(GetRdsParameterGroupsArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:rds/getRdsParameterGroups:getRdsParameterGroups", TypeShape.of(GetRdsParameterGroupsResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Rds Parameter Groups of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.119.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetRdsParameterGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getRdsParameterGroups(GetRdsParameterGroupsArgs.builder()
+     *             .ids("example_value")
+     *             .nameRegex("the_resource_name")
+     *             .build());
+     * 
+     *         ctx.export("firstRdsParameterGroupId", example.groups()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetRdsParameterGroupsResult> getRdsParameterGroupsPlain(GetRdsParameterGroupsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:rds/getRdsParameterGroups:getRdsParameterGroups", TypeShape.of(GetRdsParameterGroupsResult.class), args, Utilities.withVersion(options));
     }

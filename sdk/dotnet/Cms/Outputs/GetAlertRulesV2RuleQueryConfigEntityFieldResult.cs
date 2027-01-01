@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleQueryConfigEntityFieldResult
     {
         /// <summary>
-        /// The entity filter field name.
+        /// (String) The entity filter field name.
         /// </summary>
         public readonly string Field;
         /// <summary>
-        /// Label value.
+        /// (String, Available since 待发布) Label value.
         /// </summary>
         public readonly string Value;
 

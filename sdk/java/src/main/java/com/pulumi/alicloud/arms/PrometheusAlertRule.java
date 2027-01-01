@@ -198,24 +198,24 @@ public class PrometheusAlertRule extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="notifyType", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> notifyType;
+    private Output<String> notifyType;
 
     /**
      * @return The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
      * 
      */
-    public Output<Optional<String>> notifyType() {
-        return Codegen.optional(this.notifyType);
+    public Output<String> notifyType() {
+        return this.notifyType;
     }
     /**
-     * The first ID of the resource.
+     * (Int) The first ID of the resource.
      * 
      */
     @Export(name="prometheusAlertRuleId", refs={Integer.class}, tree="[0]")
     private Output<Integer> prometheusAlertRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (Int) The first ID of the resource.
      * 
      */
     public Output<Integer> prometheusAlertRuleId() {
@@ -236,28 +236,28 @@ public class PrometheusAlertRule extends com.pulumi.resources.CustomResource {
         return this.prometheusAlertRuleName;
     }
     /**
-     * The status of the resource. Valid values: `0`, `1`.
+     * (Int) The status of the resource. Valid values: `0`, `1`.
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the resource. Valid values: `0`, `1`.
+     * @return (Int) The status of the resource. Valid values: `0`, `1`.
      * 
      */
     public Output<Integer> status() {
         return this.status;
     }
     /**
-     * The type of the alert rule.
+     * The type of the alert rule. Supported values:
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of the alert rule.
+     * @return The type of the alert rule. Supported values:
      * 
      */
     public Output<String> type() {

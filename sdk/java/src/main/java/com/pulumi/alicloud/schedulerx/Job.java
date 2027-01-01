@@ -275,14 +275,14 @@ public class Job extends com.pulumi.resources.CustomResource {
         return this.groupId;
     }
     /**
-     * JobId
+     * (Int) JobId
      * 
      */
     @Export(name="jobId", refs={Integer.class}, tree="[0]")
     private Output<Integer> jobId;
 
     /**
-     * @return JobId
+     * @return (Int) JobId
      * 
      */
     public Output<Integer> jobId() {
@@ -317,14 +317,14 @@ public class Job extends com.pulumi.resources.CustomResource {
         return this.jobName;
     }
     /**
-     * Job Type
+     * The job type. Supported values:
      * 
      */
     @Export(name="jobType", refs={String.class}, tree="[0]")
     private Output<String> jobType;
 
     /**
-     * @return Job Type
+     * @return The job type. Supported values:
      * 
      */
     public Output<String> jobType() {
@@ -401,14 +401,14 @@ public class Job extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.namespaceSource);
     }
     /**
-     * User-defined parameters, which can be obtained at runtime.
+     * User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
      * 
      */
     @Export(name="parameters", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> parameters;
 
     /**
-     * @return User-defined parameters, which can be obtained at runtime.
+     * @return User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
      * 
      */
     public Output<Optional<String>> parameters() {
@@ -416,6 +416,8 @@ public class Job extends com.pulumi.resources.CustomResource {
     }
     /**
      * Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
@@ -423,6 +425,8 @@ public class Job extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      * 
      */
     public Output<String> status() {
@@ -457,14 +461,17 @@ public class Job extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.taskDispatchMode);
     }
     /**
-     * K8s task type custom task template
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
      * 
      */
     @Export(name="template", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> template;
 
     /**
-     * @return K8s task type custom task template
+     * @return {{% examples %}}
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+     * 
+     * {{% /examples %}}
      * 
      */
     public Output<Optional<String>> template() {

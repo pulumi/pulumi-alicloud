@@ -56,14 +56,14 @@ public final class WafRuleConfigManagedRulesetArgs extends com.pulumi.resources.
     }
 
     /**
-     * Number of rules currently enabled.
+     * (Int) Number of rules currently enabled.
      * 
      */
     @Import(name="numberEnabled")
     private @Nullable Output<Integer> numberEnabled;
 
     /**
-     * @return Number of rules currently enabled.
+     * @return (Int) Number of rules currently enabled.
      * 
      */
     public Optional<Output<Integer>> numberEnabled() {
@@ -71,14 +71,14 @@ public final class WafRuleConfigManagedRulesetArgs extends com.pulumi.resources.
     }
 
     /**
-     * Total number of rules in this ruleset.
+     * (Int) Total number of rules in this ruleset.
      * 
      */
     @Import(name="numberTotal")
     private @Nullable Output<Integer> numberTotal;
 
     /**
-     * @return Total number of rules in this ruleset.
+     * @return (Int) Total number of rules in this ruleset.
      * 
      */
     public Optional<Output<Integer>> numberTotal() {
@@ -191,7 +191,7 @@ public final class WafRuleConfigManagedRulesetArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param numberEnabled Number of rules currently enabled.
+         * @param numberEnabled (Int) Number of rules currently enabled.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class WafRuleConfigManagedRulesetArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param numberEnabled Number of rules currently enabled.
+         * @param numberEnabled (Int) Number of rules currently enabled.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class WafRuleConfigManagedRulesetArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param numberTotal Total number of rules in this ruleset.
+         * @param numberTotal (Int) Total number of rules in this ruleset.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class WafRuleConfigManagedRulesetArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param numberTotal Total number of rules in this ruleset.
+         * @param numberTotal (Int) Total number of rules in this ruleset.
          * 
          * @return builder
          * 

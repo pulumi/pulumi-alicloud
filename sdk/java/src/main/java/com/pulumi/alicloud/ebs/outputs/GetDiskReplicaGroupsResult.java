@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDiskReplicaGroupsResult {
     /**
-     * @return A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+     * @return A list of Ebs Disk Replica Groups.
      * 
      */
     private List<GetDiskReplicaGroupsGroup> groups;
@@ -29,7 +29,7 @@ public final class GetDiskReplicaGroupsResult {
 
     private GetDiskReplicaGroupsResult() {}
     /**
-     * @return A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+     * @return A list of Ebs Disk Replica Groups.
      * 
      */
     public List<GetDiskReplicaGroupsGroup> groups() {

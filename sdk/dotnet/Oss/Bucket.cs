@@ -448,11 +448,12 @@ namespace Pulumi.AliCloud.Oss
     /// });
     /// ```
     /// 
-    /// Set bucket policy
+    /// Set a bucket policy that grants the current Alibaba Cloud account read access to objects under `reports/`.
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
+    /// using System.Text.Json;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
     /// using Random = Pulumi.Random;
@@ -465,17 +466,36 @@ namespace Pulumi.AliCloud.Oss
     ///         Min = 10000,
     ///     });
     /// 
+    ///     var current = AliCloud.GetAccount.Invoke();
+    /// 
+    ///     var bucketName = $"example-policy-{@default.Result}";
+    /// 
     ///     var bucket_policy = new AliCloud.Oss.Bucket("bucket-policy", new()
     ///     {
-    ///         BucketName = $"example-policy-{@default.Result}",
-    ///         Policy = @"  {\""Statement\"":
-    ///       [{\""Action\"":
-    ///           [\""oss:PutObject\"", \""oss:GetObject\"", \""oss:DeleteBucket\""],
-    ///         \""Effect\"":\""Allow\"",
-    ///         \""Resource\"":
-    ///             [\""acs:oss:*:*:*\""]}],
-    ///    \""Version\"":\""1\""}
-    /// ",
+    ///         BucketName = bucketName,
+    ///         Policy = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["Version"] = "1",
+    ///             ["Statement"] = new[]
+    ///             {
+    ///                 new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["Effect"] = "Allow",
+    ///                     ["Principal"] = new[]
+    ///                     {
+    ///                         current.Apply(getAccountResult =&gt; getAccountResult.Id),
+    ///                     },
+    ///                     ["Action"] = new[]
+    ///                     {
+    ///                         "oss:GetObject",
+    ///                     },
+    ///                     ["Resource"] = new[]
+    ///                     {
+    ///                         $"acs:oss:*:{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:{bucketName}/reports/*",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         }),
     ///     });
     /// 
     ///     var defaultBucketAcl = new AliCloud.Oss.BucketAcl("default", new()
@@ -820,7 +840,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketAccessMonitor> AccessMonitor { get; private set; } = null!;
 
         /// <summary>
-        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `Private`, `public-read`, `public-read-write`.
         /// </summary>
         [Output("acl")]
         [Obsolete(@"Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.")]
@@ -839,31 +859,31 @@ namespace Pulumi.AliCloud.Oss
         public Output<ImmutableArray<Outputs.BucketCorsRule>> CorsRules { get; private set; } = null!;
 
         /// <summary>
-        /// The creation date of the bucket.
+        /// (String) The creation date of the bucket.
         /// </summary>
         [Output("creationDate")]
         public Output<string> CreationDate { get; private set; } = null!;
 
         /// <summary>
-        /// The extranet access endpoint of the bucket.
+        /// (String) The extranet access endpoint of the bucket.
         /// </summary>
         [Output("extranetEndpoint")]
         public Output<string> ExtranetEndpoint { get; private set; } = null!;
 
         /// <summary>
-        /// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+        /// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `False`.
         /// </summary>
         [Output("forceDestroy")]
         public Output<bool?> ForceDestroy { get; private set; } = null!;
 
         /// <summary>
-        /// The intranet access endpoint of the bucket.
+        /// (String) The intranet access endpoint of the bucket.
         /// </summary>
         [Output("intranetEndpoint")]
         public Output<string> IntranetEndpoint { get; private set; } = null!;
 
         /// <summary>
-        /// A boolean that indicates lifecycle rules allow prefix overlap.
+        /// A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `False`.
         /// </summary>
         [Output("lifecycleRuleAllowSameActionOverlap")]
         public Output<bool?> LifecycleRuleAllowSameActionOverlap { get; private set; } = null!;
@@ -875,7 +895,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<ImmutableArray<Outputs.BucketLifecycleRule>> LifecycleRules { get; private set; } = null!;
 
         /// <summary>
-        /// The location of the bucket.
+        /// (String) The location of the bucket.
         /// </summary>
         [Output("location")]
         public Output<string> Location { get; private set; } = null!;
@@ -894,25 +914,25 @@ namespace Pulumi.AliCloud.Oss
         public Output<bool?> LoggingIsenable { get; private set; } = null!;
 
         /// <summary>
-        /// The bucket owner.
+        /// (String) The bucket owner.
         /// </summary>
         [Output("owner")]
         public Output<string> Owner { get; private set; } = null!;
 
         /// <summary>
-        /// Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+        /// Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
         /// </summary>
         [Output("policy")]
         public Output<string?> Policy { get; private set; } = null!;
 
         /// <summary>
-        /// The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+        /// The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
         /// </summary>
         [Output("redundancyType")]
         public Output<string?> RedundancyType { get; private set; } = null!;
 
         /// <summary>
-        /// The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `RefererConfig` below.
+        /// The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `RefererConfig` below.
         /// </summary>
         [Output("refererConfig")]
         public Output<Outputs.BucketRefererConfig?> RefererConfig { get; private set; } = null!;
@@ -930,7 +950,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketServerSideEncryptionRule?> ServerSideEncryptionRule { get; private set; } = null!;
 
         /// <summary>
-        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         /// </summary>
         [Output("storageClass")]
         public Output<string?> StorageClass { get; private set; } = null!;
@@ -1012,7 +1032,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketAccessMonitorArgs>? AccessMonitor { get; set; }
 
         /// <summary>
-        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `Private`, `public-read`, `public-read-write`.
         /// </summary>
         [Input("acl")]
         [Obsolete(@"Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.")]
@@ -1037,13 +1057,13 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+        /// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `False`.
         /// </summary>
         [Input("forceDestroy")]
         public Input<bool>? ForceDestroy { get; set; }
 
         /// <summary>
-        /// A boolean that indicates lifecycle rules allow prefix overlap.
+        /// A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `False`.
         /// </summary>
         [Input("lifecycleRuleAllowSameActionOverlap")]
         public Input<bool>? LifecycleRuleAllowSameActionOverlap { get; set; }
@@ -1074,19 +1094,19 @@ namespace Pulumi.AliCloud.Oss
         public Input<bool>? LoggingIsenable { get; set; }
 
         /// <summary>
-        /// Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+        /// Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+        /// The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
         /// </summary>
         [Input("redundancyType")]
         public Input<string>? RedundancyType { get; set; }
 
         /// <summary>
-        /// The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `RefererConfig` below.
+        /// The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `RefererConfig` below.
         /// </summary>
         [Input("refererConfig")]
         public Input<Inputs.BucketRefererConfigArgs>? RefererConfig { get; set; }
@@ -1104,7 +1124,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketServerSideEncryptionRuleArgs>? ServerSideEncryptionRule { get; set; }
 
         /// <summary>
-        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         /// </summary>
         [Input("storageClass")]
         public Input<string>? StorageClass { get; set; }
@@ -1154,7 +1174,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketAccessMonitorGetArgs>? AccessMonitor { get; set; }
 
         /// <summary>
-        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `Private`, `public-read`, `public-read-write`.
         /// </summary>
         [Input("acl")]
         [Obsolete(@"Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.")]
@@ -1179,31 +1199,31 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// The creation date of the bucket.
+        /// (String) The creation date of the bucket.
         /// </summary>
         [Input("creationDate")]
         public Input<string>? CreationDate { get; set; }
 
         /// <summary>
-        /// The extranet access endpoint of the bucket.
+        /// (String) The extranet access endpoint of the bucket.
         /// </summary>
         [Input("extranetEndpoint")]
         public Input<string>? ExtranetEndpoint { get; set; }
 
         /// <summary>
-        /// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+        /// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `False`.
         /// </summary>
         [Input("forceDestroy")]
         public Input<bool>? ForceDestroy { get; set; }
 
         /// <summary>
-        /// The intranet access endpoint of the bucket.
+        /// (String) The intranet access endpoint of the bucket.
         /// </summary>
         [Input("intranetEndpoint")]
         public Input<string>? IntranetEndpoint { get; set; }
 
         /// <summary>
-        /// A boolean that indicates lifecycle rules allow prefix overlap.
+        /// A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `False`.
         /// </summary>
         [Input("lifecycleRuleAllowSameActionOverlap")]
         public Input<bool>? LifecycleRuleAllowSameActionOverlap { get; set; }
@@ -1221,7 +1241,7 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// The location of the bucket.
+        /// (String) The location of the bucket.
         /// </summary>
         [Input("location")]
         public Input<string>? Location { get; set; }
@@ -1240,25 +1260,25 @@ namespace Pulumi.AliCloud.Oss
         public Input<bool>? LoggingIsenable { get; set; }
 
         /// <summary>
-        /// The bucket owner.
+        /// (String) The bucket owner.
         /// </summary>
         [Input("owner")]
         public Input<string>? Owner { get; set; }
 
         /// <summary>
-        /// Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+        /// Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+        /// The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
         /// </summary>
         [Input("redundancyType")]
         public Input<string>? RedundancyType { get; set; }
 
         /// <summary>
-        /// The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `RefererConfig` below.
+        /// The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `RefererConfig` below.
         /// </summary>
         [Input("refererConfig")]
         public Input<Inputs.BucketRefererConfigGetArgs>? RefererConfig { get; set; }
@@ -1276,7 +1296,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketServerSideEncryptionRuleGetArgs>? ServerSideEncryptionRule { get; set; }
 
         /// <summary>
-        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         /// </summary>
         [Input("storageClass")]
         public Input<string>? StorageClass { get; set; }

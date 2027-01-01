@@ -31,14 +31,14 @@ public final class BucketRequestPaymentState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      * 
      */
     @Import(name="payer")
     private @Nullable Output<String> payer;
 
     /**
-     * @return The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * @return The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      * 
      */
     public Optional<Output<String>> payer() {
@@ -92,7 +92,7 @@ public final class BucketRequestPaymentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param payer The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+         * @param payer The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class BucketRequestPaymentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param payer The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+         * @param payer The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
          * 
          * @return builder
          * 

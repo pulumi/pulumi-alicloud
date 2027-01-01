@@ -113,13 +113,13 @@ import (
 type AppAttachment struct {
 	pulumi.CustomResourceState
 
-	// The apiId that app apply to access.
+	// The `apiId` that app apply to access.
 	ApiId pulumi.StringOutput `pulumi:"apiId"`
 	// The app that apply to the authorization.
 	AppId pulumi.StringOutput `pulumi:"appId"`
 	// The group that the api belongs to.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
-	// Stage that the app apply to access.
+	// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName pulumi.StringOutput `pulumi:"stageName"`
 }
 
@@ -165,24 +165,24 @@ func GetAppAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AppAttachment resources.
 type appAttachmentState struct {
-	// The apiId that app apply to access.
+	// The `apiId` that app apply to access.
 	ApiId *string `pulumi:"apiId"`
 	// The app that apply to the authorization.
 	AppId *string `pulumi:"appId"`
 	// The group that the api belongs to.
 	GroupId *string `pulumi:"groupId"`
-	// Stage that the app apply to access.
+	// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName *string `pulumi:"stageName"`
 }
 
 type AppAttachmentState struct {
-	// The apiId that app apply to access.
+	// The `apiId` that app apply to access.
 	ApiId pulumi.StringPtrInput
 	// The app that apply to the authorization.
 	AppId pulumi.StringPtrInput
 	// The group that the api belongs to.
 	GroupId pulumi.StringPtrInput
-	// Stage that the app apply to access.
+	// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName pulumi.StringPtrInput
 }
 
@@ -197,25 +197,25 @@ func AppAttachmentExists(ctx *pulumi.Context,
 }
 
 type appAttachmentArgs struct {
-	// The apiId that app apply to access.
+	// The `apiId` that app apply to access.
 	ApiId string `pulumi:"apiId"`
 	// The app that apply to the authorization.
 	AppId string `pulumi:"appId"`
 	// The group that the api belongs to.
 	GroupId string `pulumi:"groupId"`
-	// Stage that the app apply to access.
+	// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName string `pulumi:"stageName"`
 }
 
 // The set of arguments for constructing a AppAttachment resource.
 type AppAttachmentArgs struct {
-	// The apiId that app apply to access.
+	// The `apiId` that app apply to access.
 	ApiId pulumi.StringInput
 	// The app that apply to the authorization.
 	AppId pulumi.StringInput
 	// The group that the api belongs to.
 	GroupId pulumi.StringInput
-	// Stage that the app apply to access.
+	// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName pulumi.StringInput
 }
 
@@ -306,7 +306,7 @@ func (o AppAttachmentOutput) ToAppAttachmentOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The apiId that app apply to access.
+// The `apiId` that app apply to access.
 func (o AppAttachmentOutput) ApiId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppAttachment) pulumi.StringOutput { return v.ApiId }).(pulumi.StringOutput)
 }
@@ -321,7 +321,7 @@ func (o AppAttachmentOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppAttachment) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// Stage that the app apply to access.
+// Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
 func (o AppAttachmentOutput) StageName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppAttachment) pulumi.StringOutput { return v.StageName }).(pulumi.StringOutput)
 }

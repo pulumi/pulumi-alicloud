@@ -54,7 +54,7 @@ class GetEnvFeaturesResult:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> _builtins.str:
         """
-        The ID of the environment instance.
+        (String) The ID of the environment instance.
         """
         return pulumi.get(self, "environment_id")
 
@@ -62,7 +62,7 @@ class GetEnvFeaturesResult:
     @pulumi.getter
     def features(self) -> Sequence['outputs.GetEnvFeaturesFeatureResult']:
         """
-        A list of ARMS Env Features. Each element contains the following attributes:
+        A list of ARMS Env Features.
         """
         return pulumi.get(self, "features")
 
@@ -88,7 +88,7 @@ class GetEnvFeaturesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ARMS Env Feature names.
+        (List) A list of ARMS Env Feature names.
         """
         return pulumi.get(self, "names")
 

@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetEnterpriseDatabasesDatabase {
     /**
-     * @return The name of the Database Directory.&gt; PG Series databases will display the database name.
+     * @return (String) The name of the Database Directory.&gt; PG Series databases will display the database name.
      * 
      */
     private String catalogName;
     /**
-     * @return The ID of the physical library.
+     * @return (String) The ID of the physical library.
      * 
      */
     private String databaseId;
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     private String dbType;
     /**
-     * @return The DBA user ID of the target database.
+     * @return (String) The DBA user ID of the target database.
      * 
      */
     private String dbaId;
     /**
-     * @return The DBA nickname of the target Library.
+     * @return (String) The DBA nickname of the target Library.
      * 
      */
     private String dbaName;
     /**
-     * @return Database encoding.
+     * @return (String) Database encoding.
      * 
      */
     private String encoding;
     /**
-     * @return The environment type of the database.
+     * @return (String) The environment type of the database.
      * 
      */
     private String envType;
     /**
-     * @return The database connection address.
+     * @return (String) The database connection address.
      * 
      */
     private String host;
     /**
-     * @return The Database ID, same value as `databaseId`.
+     * @return (String) The Database ID, same value as `databaseId`.
      * 
      */
     private String id;
@@ -63,100 +63,100 @@ public final class GetEnterpriseDatabasesDatabase {
      */
     private String instanceId;
     /**
-     * @return Library Owner User ID list.
+     * @return (List) Library Owner User ID list.
      * 
      */
     private List<String> ownerIdLists;
     /**
-     * @return Library Owner nickname list.
+     * @return (List) Library Owner nickname list.
      * 
      */
     private List<String> ownerNameLists;
     /**
-     * @return The connection port of the database.
+     * @return (Int) The connection port of the database.
      * 
      */
     private Integer port;
     /**
-     * @return The name of the database.&gt; PG Series databases will display schema names.
+     * @return (String) The name of the database.&gt; PG Series databases will display schema names.
      * 
      */
     private String schemaName;
     /**
-     * @return Library search name.
+     * @return (String) Library search name.
      * 
      */
     private String searchName;
     /**
-     * @return Database SID.&gt; only Oracle Database Display.
+     * @return (String) Database SID.&gt; only Oracle Database Display.
      * 
      */
     private String sid;
     /**
-     * @return Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+     * @return (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
      * 
      */
     private String state;
 
     private GetEnterpriseDatabasesDatabase() {}
     /**
-     * @return The name of the Database Directory.&gt; PG Series databases will display the database name.
+     * @return (String) The name of the Database Directory.&gt; PG Series databases will display the database name.
      * 
      */
     public String catalogName() {
         return this.catalogName;
     }
     /**
-     * @return The ID of the physical library.
+     * @return (String) The ID of the physical library.
      * 
      */
     public String databaseId() {
         return this.databaseId;
     }
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     public String dbType() {
         return this.dbType;
     }
     /**
-     * @return The DBA user ID of the target database.
+     * @return (String) The DBA user ID of the target database.
      * 
      */
     public String dbaId() {
         return this.dbaId;
     }
     /**
-     * @return The DBA nickname of the target Library.
+     * @return (String) The DBA nickname of the target Library.
      * 
      */
     public String dbaName() {
         return this.dbaName;
     }
     /**
-     * @return Database encoding.
+     * @return (String) Database encoding.
      * 
      */
     public String encoding() {
         return this.encoding;
     }
     /**
-     * @return The environment type of the database.
+     * @return (String) The environment type of the database.
      * 
      */
     public String envType() {
         return this.envType;
     }
     /**
-     * @return The database connection address.
+     * @return (String) The database connection address.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return The Database ID, same value as `databaseId`.
+     * @return (String) The Database ID, same value as `databaseId`.
      * 
      */
     public String id() {
@@ -170,49 +170,49 @@ public final class GetEnterpriseDatabasesDatabase {
         return this.instanceId;
     }
     /**
-     * @return Library Owner User ID list.
+     * @return (List) Library Owner User ID list.
      * 
      */
     public List<String> ownerIdLists() {
         return this.ownerIdLists;
     }
     /**
-     * @return Library Owner nickname list.
+     * @return (List) Library Owner nickname list.
      * 
      */
     public List<String> ownerNameLists() {
         return this.ownerNameLists;
     }
     /**
-     * @return The connection port of the database.
+     * @return (Int) The connection port of the database.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The name of the database.&gt; PG Series databases will display schema names.
+     * @return (String) The name of the database.&gt; PG Series databases will display schema names.
      * 
      */
     public String schemaName() {
         return this.schemaName;
     }
     /**
-     * @return Library search name.
+     * @return (String) Library search name.
      * 
      */
     public String searchName() {
         return this.searchName;
     }
     /**
-     * @return Database SID.&gt; only Oracle Database Display.
+     * @return (String) Database SID.&gt; only Oracle Database Display.
      * 
      */
     public String sid() {
         return this.sid;
     }
     /**
-     * @return Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+     * @return (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
      * 
      */
     public String state() {

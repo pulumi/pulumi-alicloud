@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.90.0+
+ * > **NOTE:** Available since v1.90.0+
  *
  * ## Example Usage
  *
@@ -20,8 +20,8 @@ import * as utilities from "../utilities";
  * // Declare the function
  * const mySyncRules = alicloud.cs.getRegistryEnterpriseSyncRules({
  *     instanceId: "cri-xxx",
- *     namespaceName: "test-namespace",
- *     repoName: "test-repo",
+ *     namespaceName: "example-namespace",
+ *     repoName: "example-repo",
  *     targetInstanceId: "cri-yyy",
  *     nameRegex: "test-rule",
  * });
@@ -84,40 +84,40 @@ export interface GetRegistryEnterpriseSyncRulesResult {
      */
     readonly id: string;
     /**
-     * A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+     * (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
      */
     readonly ids: string[];
     /**
-     * ID of Container Registry Enterprise Edition local instance.
+     * (String) ID of Container Registry Enterprise Edition local instance.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of sync rule names.
+     * (List) A list of sync rule names.
      */
     readonly names: string[];
     /**
-     * Name of Container Registry Enterprise Edition local namespace.
+     * (String) Name of Container Registry Enterprise Edition local namespace.
      */
     readonly namespaceName?: string;
     readonly outputFile?: string;
     /**
-     * Name of Container Registry Enterprise Edition local repo.
+     * (String) Name of Container Registry Enterprise Edition local repo.
      */
     readonly repoName?: string;
     /**
-     * A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+     * A list of matched Container Registry Enterprise Edition sync rules.
      */
     readonly rules: outputs.cs.GetRegistryEnterpriseSyncRulesRule[];
     /**
-     * ID of Container Registry Enterprise Edition target instance.
+     * (String) ID of Container Registry Enterprise Edition target instance.
      */
     readonly targetInstanceId?: string;
 }
 /**
  * This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.90.0+
+ * > **NOTE:** Available since v1.90.0+
  *
  * ## Example Usage
  *
@@ -128,8 +128,8 @@ export interface GetRegistryEnterpriseSyncRulesResult {
  * // Declare the function
  * const mySyncRules = alicloud.cs.getRegistryEnterpriseSyncRules({
  *     instanceId: "cri-xxx",
- *     namespaceName: "test-namespace",
- *     repoName: "test-repo",
+ *     namespaceName: "example-namespace",
+ *     repoName: "example-repo",
  *     targetInstanceId: "cri-yyy",
  *     nameRegex: "test-rule",
  * });

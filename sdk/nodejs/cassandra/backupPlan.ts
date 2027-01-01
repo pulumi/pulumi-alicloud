@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Cassandra Backup Plan and how to use it, see [What is Backup Plan](https://www.alibabacloud.com/help/doc-detail/157522.htm).
  *
- * > **NOTE:** Available in v1.128.0+.
+ * > **NOTE:** Available since v1.128.0.
  *
  * > **DEPRECATED:**  This resource has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *
@@ -81,7 +81,7 @@ export class BackupPlan extends pulumi.CustomResource {
      */
     declare public readonly dataCenterId: pulumi.Output<string>;
     /**
-     * The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      */
     declare public readonly retentionPeriod: pulumi.Output<number>;
 
@@ -152,7 +152,7 @@ export interface BackupPlanState {
      */
     dataCenterId?: pulumi.Input<string | undefined>;
     /**
-     * The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      */
     retentionPeriod?: pulumi.Input<number | undefined>;
 }
@@ -182,7 +182,7 @@ export interface BackupPlanArgs {
      */
     dataCenterId: pulumi.Input<string>;
     /**
-     * The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      */
     retentionPeriod?: pulumi.Input<number | undefined>;
 }

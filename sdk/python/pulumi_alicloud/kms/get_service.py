@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -75,9 +75,9 @@ def get_service(enable: Optional[_builtins.str] = None,
     """
     Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
 
-    For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+    For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
 
-    > **NOTE:** Available in v1.108.0+
+    > **NOTE:** Available since v1.108.0+
 
     ## Example Usage
 
@@ -89,7 +89,7 @@ def get_service(enable: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
            
            > **NOTE:** Setting `enable = "On"` to open the KMS service that means you have read and agreed the [KMS Terms of Service](https://help.aliyun.com/document_detail/125937.html). The service can not closed once it is opened.
     """
@@ -107,9 +107,9 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
 
-    For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+    For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
 
-    > **NOTE:** Available in v1.108.0+
+    > **NOTE:** Available since v1.108.0+
 
     ## Example Usage
 
@@ -121,7 +121,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
            
            > **NOTE:** Setting `enable = "On"` to open the KMS service that means you have read and agreed the [KMS Terms of Service](https://help.aliyun.com/document_detail/125937.html). The service can not closed once it is opened.
     """

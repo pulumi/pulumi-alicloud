@@ -131,14 +131,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudsso/userProvisioning:UserProvisioning")
 public class UserProvisioning extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the synchronization
+     * (String) The creation time of the synchronization
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the synchronization
+     * @return (String) The creation time of the synchronization
      * 
      */
     public Output<String> createTime() {
@@ -187,14 +187,18 @@ public class UserProvisioning extends com.pulumi.resources.CustomResource {
         return this.directoryId;
     }
     /**
-     * Processing Policy for Synchronization Conflicts
+     * The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      * 
      */
     @Export(name="duplicationStrategy", refs={String.class}, tree="[0]")
     private Output<String> duplicationStrategy;
 
     /**
-     * @return Processing Policy for Synchronization Conflicts
+     * @return The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      * 
      */
     public Output<String> duplicationStrategy() {
@@ -229,14 +233,14 @@ public class UserProvisioning extends com.pulumi.resources.CustomResource {
         return this.principalType;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
@@ -257,28 +261,28 @@ public class UserProvisioning extends com.pulumi.resources.CustomResource {
         return this.targetId;
     }
     /**
-     * The target type associated with the synchronization
+     * The target type associated with the synchronization. Valid values: `RD-Account`.
      * 
      */
     @Export(name="targetType", refs={String.class}, tree="[0]")
     private Output<String> targetType;
 
     /**
-     * @return The target type associated with the synchronization
+     * @return The target type associated with the synchronization. Valid values: `RD-Account`.
      * 
      */
     public Output<String> targetType() {
         return this.targetType;
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="userProvisioningId", refs={String.class}, tree="[0]")
     private Output<String> userProvisioningId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> userProvisioningId() {

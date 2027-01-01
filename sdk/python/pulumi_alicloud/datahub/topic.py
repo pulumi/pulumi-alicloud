@@ -30,7 +30,7 @@ class TopicArgs:
         The set of arguments for constructing a Topic resource.
 
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that this topic belongs to. It is case-insensitive.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
                
                **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
         :param pulumi.Input[_builtins.int] life_cycle: How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
@@ -41,7 +41,7 @@ class TopicArgs:
                - BOOLEAN
                - DOUBLE
                - TIMESTAMP
-        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         :param pulumi.Input[_builtins.int] shard_count: The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
         """
         pulumi.set(__self__, "project_name", project_name)
@@ -74,7 +74,7 @@ class TopicArgs:
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comment of the datahub topic. It cannot be longer than 255 characters.
+        Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 
         **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
         """
@@ -129,7 +129,7 @@ class TopicArgs:
     @pulumi.getter(name="recordType")
     def record_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         """
         return pulumi.get(self, "record_type")
 
@@ -165,11 +165,11 @@ class _TopicState:
         """
         Input properties used for looking up and filtering Topic resources.
 
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
                
                **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
-        :param pulumi.Input[_builtins.str] create_time: Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
-        :param pulumi.Input[_builtins.str] last_modify_time: Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] last_modify_time: (String) Last modify time of the datahub topic. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         :param pulumi.Input[_builtins.int] life_cycle: How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
         :param pulumi.Input[_builtins.str] name: The name of the datahub topic. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that this topic belongs to. It is case-insensitive.
@@ -179,7 +179,7 @@ class _TopicState:
                - BOOLEAN
                - DOUBLE
                - TIMESTAMP
-        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         :param pulumi.Input[_builtins.int] shard_count: The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
         """
         if comment is not None:
@@ -205,7 +205,7 @@ class _TopicState:
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comment of the datahub topic. It cannot be longer than 255 characters.
+        Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 
         **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
         """
@@ -219,7 +219,7 @@ class _TopicState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+        (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -231,7 +231,7 @@ class _TopicState:
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        (String) Last modify time of the datahub topic. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -296,7 +296,7 @@ class _TopicState:
     @pulumi.getter(name="recordType")
     def record_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         """
         return pulumi.get(self, "record_type")
 
@@ -387,7 +387,7 @@ class Topic(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
                
                **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
         :param pulumi.Input[_builtins.int] life_cycle: How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
@@ -399,7 +399,7 @@ class Topic(pulumi.CustomResource):
                - BOOLEAN
                - DOUBLE
                - TIMESTAMP
-        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         :param pulumi.Input[_builtins.int] shard_count: The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
         """
         ...
@@ -530,11 +530,11 @@ class Topic(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
                
                **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
-        :param pulumi.Input[_builtins.str] create_time: Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
-        :param pulumi.Input[_builtins.str] last_modify_time: Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] last_modify_time: (String) Last modify time of the datahub topic. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         :param pulumi.Input[_builtins.int] life_cycle: How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
         :param pulumi.Input[_builtins.str] name: The name of the datahub topic. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that this topic belongs to. It is case-insensitive.
@@ -544,7 +544,7 @@ class Topic(pulumi.CustomResource):
                - BOOLEAN
                - DOUBLE
                - TIMESTAMP
-        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        :param pulumi.Input[_builtins.str] record_type: The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         :param pulumi.Input[_builtins.int] shard_count: The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -590,7 +590,7 @@ class Topic(pulumi.CustomResource):
     @pulumi.getter
     def comment(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Comment of the datahub topic. It cannot be longer than 255 characters.
+        Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 
         **Notes:** Currently `life_cycle` can not be modified and it will be supported in the next future.
         """
@@ -600,7 +600,7 @@ class Topic(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+        (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -608,7 +608,7 @@ class Topic(pulumi.CustomResource):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        (String) Last modify time of the datahub topic. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -653,7 +653,7 @@ class Topic(pulumi.CustomResource):
     @pulumi.getter(name="recordType")
     def record_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+        The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
         """
         return pulumi.get(self, "record_type")
 

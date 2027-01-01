@@ -28,12 +28,12 @@ public final class GetDomainConfigsConfig {
      */
     private String functionName;
     /**
-     * @return The ID of the Domain Config.
+     * @return (String) The ID of the Domain Config.
      * 
      */
     private String id;
     /**
-     * @return The ID of the rule condition.
+     * @return (String) The ID of the rule condition.
      * 
      */
     private String parentId;
@@ -66,14 +66,14 @@ public final class GetDomainConfigsConfig {
         return this.functionName;
     }
     /**
-     * @return The ID of the Domain Config.
+     * @return (String) The ID of the Domain Config.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the rule condition.
+     * @return (String) The ID of the rule condition.
      * 
      */
     public String parentId() {

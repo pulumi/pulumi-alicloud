@@ -6,11 +6,14 @@ package com.pulumi.alicloud.cms.outputs;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigEntityField;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigEntityFilter;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigFilterList;
+import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigJoining;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigLabelFilter;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigMeasureList;
+import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfigQuery;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -21,37 +24,42 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2QueryConfig {
     /**
-     * @return The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+     * @return Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+     * 
+     */
+    private @Nullable String aggregate;
+    /**
+     * @return Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
      * 
      */
     private @Nullable List<Map<String,String>> dimensions;
     /**
-     * @return Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+     * @return Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
      * 
      */
     private @Nullable Boolean enableDataCompleteCheck;
     /**
-     * @return Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+     * @return Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     private @Nullable String entityDomain;
     /**
-     * @return List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+     * @return List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
      * 
      */
     private @Nullable List<AlertRuleV2QueryConfigEntityField> entityFields;
     /**
-     * @return The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+     * @return The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
      * 
      */
     private @Nullable List<AlertRuleV2QueryConfigEntityFilter> entityFilters;
     /**
-     * @return Entity type (type=UMODEL_METRICSET_QUERY)
+     * @return Entity type for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     private @Nullable String entityType;
     /**
-     * @return Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+     * @return SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
      * 
      */
     private @Nullable String expr;
@@ -61,12 +69,27 @@ public final class AlertRuleV2QueryConfig {
      */
     private @Nullable List<AlertRuleV2QueryConfigFilterList> filterLists;
     /**
-     * @return Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+     * @return Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+     * 
+     */
+    private @Nullable List<String> groupFieldLists;
+    /**
+     * @return Resource group ID. Used when `type = &#34;CLOUD_MONITORING_QUERY&#34;` and `relationType = &#34;GROUP&#34;`.
      * 
      */
     private @Nullable String groupId;
     /**
-     * @return List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+     * @return SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+     * 
+     */
+    private @Nullable String groupType;
+    /**
+     * @return Ordered SLS query joins. See `joinings` below.
+     * 
+     */
+    private @Nullable List<AlertRuleV2QueryConfigJoining> joinings;
+    /**
+     * @return Label filters for a UModel metric-set multi query. See `labelFilters` below.
      * 
      */
     private @Nullable List<AlertRuleV2QueryConfigLabelFilter> labelFilters;
@@ -81,32 +104,47 @@ public final class AlertRuleV2QueryConfig {
      */
     private @Nullable String legacyType;
     /**
+     * @return UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+     * 
+     */
+    private @Nullable String logSet;
+    /**
      * @return APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
      * 
      */
     private @Nullable List<AlertRuleV2QueryConfigMeasureList> measureLists;
     /**
-     * @return Metric name (type=UMODEL_METRICSET_QUERY)
+     * @return UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     private @Nullable String metric;
     /**
-     * @return Metric set name (type=UMODEL_METRICSET_QUERY)
+     * @return UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     private @Nullable String metricSet;
     /**
-     * @return CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+     * @return Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
      * 
      */
     private @Nullable String namespace;
+    /**
+     * @return Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+     * 
+     */
+    private @Nullable Integer offsetSecs;
     /**
      * @return [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
      * 
      */
     private @Nullable String promQl;
     /**
-     * @return Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+     * @return Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+     * 
+     */
+    private @Nullable List<AlertRuleV2QueryConfigQuery> queries;
+    /**
+     * @return Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
      * 
      */
     private @Nullable String relationType;
@@ -116,56 +154,68 @@ public final class AlertRuleV2QueryConfig {
      */
     private @Nullable List<String> serviceIdLists;
     /**
-     * @return The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+     * @return The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
      * 
      */
     private String type;
+    /**
+     * @return Query Time Window (Seconds)
+     * 
+     */
+    private @Nullable Integer windowSecs;
 
     private AlertRuleV2QueryConfig() {}
     /**
-     * @return The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+     * @return Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+     * 
+     */
+    public Optional<String> aggregate() {
+        return Optional.ofNullable(this.aggregate);
+    }
+    /**
+     * @return Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
      * 
      */
     public List<Map<String,String>> dimensions() {
         return this.dimensions == null ? List.of() : this.dimensions;
     }
     /**
-     * @return Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+     * @return Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
      * 
      */
     public Optional<Boolean> enableDataCompleteCheck() {
         return Optional.ofNullable(this.enableDataCompleteCheck);
     }
     /**
-     * @return Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+     * @return Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     public Optional<String> entityDomain() {
         return Optional.ofNullable(this.entityDomain);
     }
     /**
-     * @return List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+     * @return List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
      * 
      */
     public List<AlertRuleV2QueryConfigEntityField> entityFields() {
         return this.entityFields == null ? List.of() : this.entityFields;
     }
     /**
-     * @return The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+     * @return The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
      * 
      */
     public List<AlertRuleV2QueryConfigEntityFilter> entityFilters() {
         return this.entityFilters == null ? List.of() : this.entityFilters;
     }
     /**
-     * @return Entity type (type=UMODEL_METRICSET_QUERY)
+     * @return Entity type for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     public Optional<String> entityType() {
         return Optional.ofNullable(this.entityType);
     }
     /**
-     * @return Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+     * @return SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
      * 
      */
     public Optional<String> expr() {
@@ -179,14 +229,35 @@ public final class AlertRuleV2QueryConfig {
         return this.filterLists == null ? List.of() : this.filterLists;
     }
     /**
-     * @return Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+     * @return Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+     * 
+     */
+    public List<String> groupFieldLists() {
+        return this.groupFieldLists == null ? List.of() : this.groupFieldLists;
+    }
+    /**
+     * @return Resource group ID. Used when `type = &#34;CLOUD_MONITORING_QUERY&#34;` and `relationType = &#34;GROUP&#34;`.
      * 
      */
     public Optional<String> groupId() {
         return Optional.ofNullable(this.groupId);
     }
     /**
-     * @return List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+     * @return SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+     * 
+     */
+    public Optional<String> groupType() {
+        return Optional.ofNullable(this.groupType);
+    }
+    /**
+     * @return Ordered SLS query joins. See `joinings` below.
+     * 
+     */
+    public List<AlertRuleV2QueryConfigJoining> joinings() {
+        return this.joinings == null ? List.of() : this.joinings;
+    }
+    /**
+     * @return Label filters for a UModel metric-set multi query. See `labelFilters` below.
      * 
      */
     public List<AlertRuleV2QueryConfigLabelFilter> labelFilters() {
@@ -207,6 +278,13 @@ public final class AlertRuleV2QueryConfig {
         return Optional.ofNullable(this.legacyType);
     }
     /**
+     * @return UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+     * 
+     */
+    public Optional<String> logSet() {
+        return Optional.ofNullable(this.logSet);
+    }
+    /**
      * @return APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
      * 
      */
@@ -214,25 +292,32 @@ public final class AlertRuleV2QueryConfig {
         return this.measureLists == null ? List.of() : this.measureLists;
     }
     /**
-     * @return Metric name (type=UMODEL_METRICSET_QUERY)
+     * @return UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     public Optional<String> metric() {
         return Optional.ofNullable(this.metric);
     }
     /**
-     * @return Metric set name (type=UMODEL_METRICSET_QUERY)
+     * @return UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     public Optional<String> metricSet() {
         return Optional.ofNullable(this.metricSet);
     }
     /**
-     * @return CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+     * @return Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
      * 
      */
     public Optional<String> namespace() {
         return Optional.ofNullable(this.namespace);
+    }
+    /**
+     * @return Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+     * 
+     */
+    public Optional<Integer> offsetSecs() {
+        return Optional.ofNullable(this.offsetSecs);
     }
     /**
      * @return [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
@@ -242,7 +327,14 @@ public final class AlertRuleV2QueryConfig {
         return Optional.ofNullable(this.promQl);
     }
     /**
-     * @return Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+     * @return Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+     * 
+     */
+    public List<AlertRuleV2QueryConfigQuery> queries() {
+        return this.queries == null ? List.of() : this.queries;
+    }
+    /**
+     * @return Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
      * 
      */
     public Optional<String> relationType() {
@@ -256,11 +348,18 @@ public final class AlertRuleV2QueryConfig {
         return this.serviceIdLists == null ? List.of() : this.serviceIdLists;
     }
     /**
-     * @return The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+     * @return The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
      * 
      */
     public String type() {
         return this.type;
+    }
+    /**
+     * @return Query Time Window (Seconds)
+     * 
+     */
+    public Optional<Integer> windowSecs() {
+        return Optional.ofNullable(this.windowSecs);
     }
 
     public static Builder builder() {
@@ -272,6 +371,7 @@ public final class AlertRuleV2QueryConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String aggregate;
         private @Nullable List<Map<String,String>> dimensions;
         private @Nullable Boolean enableDataCompleteCheck;
         private @Nullable String entityDomain;
@@ -280,21 +380,29 @@ public final class AlertRuleV2QueryConfig {
         private @Nullable String entityType;
         private @Nullable String expr;
         private @Nullable List<AlertRuleV2QueryConfigFilterList> filterLists;
+        private @Nullable List<String> groupFieldLists;
         private @Nullable String groupId;
+        private @Nullable String groupType;
+        private @Nullable List<AlertRuleV2QueryConfigJoining> joinings;
         private @Nullable List<AlertRuleV2QueryConfigLabelFilter> labelFilters;
         private @Nullable String legacyRaw;
         private @Nullable String legacyType;
+        private @Nullable String logSet;
         private @Nullable List<AlertRuleV2QueryConfigMeasureList> measureLists;
         private @Nullable String metric;
         private @Nullable String metricSet;
         private @Nullable String namespace;
+        private @Nullable Integer offsetSecs;
         private @Nullable String promQl;
+        private @Nullable List<AlertRuleV2QueryConfigQuery> queries;
         private @Nullable String relationType;
         private @Nullable List<String> serviceIdLists;
         private String type;
+        private @Nullable Integer windowSecs;
         public Builder() {}
         public Builder(AlertRuleV2QueryConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.aggregate = defaults.aggregate;
     	      this.dimensions = defaults.dimensions;
     	      this.enableDataCompleteCheck = defaults.enableDataCompleteCheck;
     	      this.entityDomain = defaults.entityDomain;
@@ -303,20 +411,33 @@ public final class AlertRuleV2QueryConfig {
     	      this.entityType = defaults.entityType;
     	      this.expr = defaults.expr;
     	      this.filterLists = defaults.filterLists;
+    	      this.groupFieldLists = defaults.groupFieldLists;
     	      this.groupId = defaults.groupId;
+    	      this.groupType = defaults.groupType;
+    	      this.joinings = defaults.joinings;
     	      this.labelFilters = defaults.labelFilters;
     	      this.legacyRaw = defaults.legacyRaw;
     	      this.legacyType = defaults.legacyType;
+    	      this.logSet = defaults.logSet;
     	      this.measureLists = defaults.measureLists;
     	      this.metric = defaults.metric;
     	      this.metricSet = defaults.metricSet;
     	      this.namespace = defaults.namespace;
+    	      this.offsetSecs = defaults.offsetSecs;
     	      this.promQl = defaults.promQl;
+    	      this.queries = defaults.queries;
     	      this.relationType = defaults.relationType;
     	      this.serviceIdLists = defaults.serviceIdLists;
     	      this.type = defaults.type;
+    	      this.windowSecs = defaults.windowSecs;
         }
 
+        @CustomType.Setter
+        public Builder aggregate(@Nullable String aggregate) {
+
+            this.aggregate = aggregate;
+            return this;
+        }
         @CustomType.Setter
         public Builder dimensions(@Nullable List<Map<String,String>> dimensions) {
 
@@ -375,10 +496,34 @@ public final class AlertRuleV2QueryConfig {
             return filterLists(List.of(filterLists));
         }
         @CustomType.Setter
+        public Builder groupFieldLists(@Nullable List<String> groupFieldLists) {
+
+            this.groupFieldLists = groupFieldLists;
+            return this;
+        }
+        public Builder groupFieldLists(String... groupFieldLists) {
+            return groupFieldLists(List.of(groupFieldLists));
+        }
+        @CustomType.Setter
         public Builder groupId(@Nullable String groupId) {
 
             this.groupId = groupId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder groupType(@Nullable String groupType) {
+
+            this.groupType = groupType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder joinings(@Nullable List<AlertRuleV2QueryConfigJoining> joinings) {
+
+            this.joinings = joinings;
+            return this;
+        }
+        public Builder joinings(AlertRuleV2QueryConfigJoining... joinings) {
+            return joinings(List.of(joinings));
         }
         @CustomType.Setter
         public Builder labelFilters(@Nullable List<AlertRuleV2QueryConfigLabelFilter> labelFilters) {
@@ -399,6 +544,12 @@ public final class AlertRuleV2QueryConfig {
         public Builder legacyType(@Nullable String legacyType) {
 
             this.legacyType = legacyType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder logSet(@Nullable String logSet) {
+
+            this.logSet = logSet;
             return this;
         }
         @CustomType.Setter
@@ -429,10 +580,25 @@ public final class AlertRuleV2QueryConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder offsetSecs(@Nullable Integer offsetSecs) {
+
+            this.offsetSecs = offsetSecs;
+            return this;
+        }
+        @CustomType.Setter
         public Builder promQl(@Nullable String promQl) {
 
             this.promQl = promQl;
             return this;
+        }
+        @CustomType.Setter
+        public Builder queries(@Nullable List<AlertRuleV2QueryConfigQuery> queries) {
+
+            this.queries = queries;
+            return this;
+        }
+        public Builder queries(AlertRuleV2QueryConfigQuery... queries) {
+            return queries(List.of(queries));
         }
         @CustomType.Setter
         public Builder relationType(@Nullable String relationType) {
@@ -457,8 +623,15 @@ public final class AlertRuleV2QueryConfig {
             this.type = type;
             return this;
         }
+        @CustomType.Setter
+        public Builder windowSecs(@Nullable Integer windowSecs) {
+
+            this.windowSecs = windowSecs;
+            return this;
+        }
         public AlertRuleV2QueryConfig build() {
             final var _resultValue = new AlertRuleV2QueryConfig();
+            _resultValue.aggregate = aggregate;
             _resultValue.dimensions = dimensions;
             _resultValue.enableDataCompleteCheck = enableDataCompleteCheck;
             _resultValue.entityDomain = entityDomain;
@@ -467,18 +640,25 @@ public final class AlertRuleV2QueryConfig {
             _resultValue.entityType = entityType;
             _resultValue.expr = expr;
             _resultValue.filterLists = filterLists;
+            _resultValue.groupFieldLists = groupFieldLists;
             _resultValue.groupId = groupId;
+            _resultValue.groupType = groupType;
+            _resultValue.joinings = joinings;
             _resultValue.labelFilters = labelFilters;
             _resultValue.legacyRaw = legacyRaw;
             _resultValue.legacyType = legacyType;
+            _resultValue.logSet = logSet;
             _resultValue.measureLists = measureLists;
             _resultValue.metric = metric;
             _resultValue.metricSet = metricSet;
             _resultValue.namespace = namespace;
+            _resultValue.offsetSecs = offsetSecs;
             _resultValue.promQl = promQl;
+            _resultValue.queries = queries;
             _resultValue.relationType = relationType;
             _resultValue.serviceIdLists = serviceIdLists;
             _resultValue.type = type;
+            _resultValue.windowSecs = windowSecs;
             return _resultValue;
         }
     }

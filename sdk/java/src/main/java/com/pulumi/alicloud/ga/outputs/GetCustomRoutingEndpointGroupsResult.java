@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomRoutingEndpointGroupsResult {
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     private @Nullable String endpointGroupId;
     /**
-     * @return A list of Custom Routing Endpoint Groups. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoint Groups.
      * 
      */
     private List<GetCustomRoutingEndpointGroupsGroup> groups;
@@ -37,13 +37,13 @@ public final class GetCustomRoutingEndpointGroupsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the custom routing listener.
+     * @return (String) The ID of the custom routing listener.
      * 
      */
     private @Nullable String listenerId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Custom Routing Endpoint Group names.
+     * @return (List) A list of Custom Routing Endpoint Group names.
      * 
      */
     private List<String> names;
@@ -51,28 +51,28 @@ public final class GetCustomRoutingEndpointGroupsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The status of the endpoint group.
+     * @return (String) The status of the endpoint group.
      * 
      */
     private @Nullable String status;
 
     private GetCustomRoutingEndpointGroupsResult() {}
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     public Optional<String> endpointGroupId() {
         return Optional.ofNullable(this.endpointGroupId);
     }
     /**
-     * @return A list of Custom Routing Endpoint Groups. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoint Groups.
      * 
      */
     public List<GetCustomRoutingEndpointGroupsGroup> groups() {
@@ -89,7 +89,7 @@ public final class GetCustomRoutingEndpointGroupsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the custom routing listener.
+     * @return (String) The ID of the custom routing listener.
      * 
      */
     public Optional<String> listenerId() {
@@ -99,7 +99,7 @@ public final class GetCustomRoutingEndpointGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Custom Routing Endpoint Group names.
+     * @return (List) A list of Custom Routing Endpoint Group names.
      * 
      */
     public List<String> names() {
@@ -115,7 +115,7 @@ public final class GetCustomRoutingEndpointGroupsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The status of the endpoint group.
+     * @return (String) The status of the endpoint group.
      * 
      */
     public Optional<String> status() {

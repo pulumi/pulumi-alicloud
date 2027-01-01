@@ -115,8 +115,9 @@ export class MountTarget extends pulumi.CustomResource {
      * Whether to create an IPv6 mount point.
      *
      * Value:
-     * - true: create
-     * - false (default): not created
+     *
+     * * true: create
+     * * false (default): not created
      *
      * > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
      */
@@ -126,11 +127,12 @@ export class MountTarget extends pulumi.CustomResource {
      */
     declare public readonly fileSystemId: pulumi.Output<string>;
     /**
-     * The domain name of the Mount point.
+     * (String) The domain name of the Mount point.
      */
     declare public /*out*/ readonly mountTargetDomain: pulumi.Output<string>;
     /**
-     * Network type.
+     * Network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      */
     declare public readonly networkType: pulumi.Output<string>;
     /**
@@ -204,8 +206,9 @@ export interface MountTargetState {
      * Whether to create an IPv6 mount point.
      *
      * Value:
-     * - true: create
-     * - false (default): not created
+     *
+     * * true: create
+     * * false (default): not created
      *
      * > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
      */
@@ -215,11 +218,12 @@ export interface MountTargetState {
      */
     fileSystemId?: pulumi.Input<string | undefined>;
     /**
-     * The domain name of the Mount point.
+     * (String) The domain name of the Mount point.
      */
     mountTargetDomain?: pulumi.Input<string | undefined>;
     /**
-     * Network type.
+     * Network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      */
     networkType?: pulumi.Input<string | undefined>;
     /**
@@ -252,8 +256,9 @@ export interface MountTargetArgs {
      * Whether to create an IPv6 mount point.
      *
      * Value:
-     * - true: create
-     * - false (default): not created
+     *
+     * * true: create
+     * * false (default): not created
      *
      * > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
      */
@@ -263,7 +268,8 @@ export interface MountTargetArgs {
      */
     fileSystemId: pulumi.Input<string>;
     /**
-     * Network type.
+     * Network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      */
     networkType?: pulumi.Input<string | undefined>;
     /**

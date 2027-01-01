@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceAllowedList {
     /**
-     * @return The deployed type of the instance.
+     * @return (String) The deployed type of the instance.
      * 
      */
     private String deployType;
@@ -31,7 +31,7 @@ public final class GetInstancesInstanceAllowedList {
 
     private GetInstancesInstanceAllowedList() {}
     /**
-     * @return The deployed type of the instance.
+     * @return (String) The deployed type of the instance.
      * 
      */
     public String deployType() {

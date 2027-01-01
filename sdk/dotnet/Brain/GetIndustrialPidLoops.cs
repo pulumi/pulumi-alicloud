@@ -132,6 +132,9 @@ namespace Pulumi.AliCloud.Brain
 
     public sealed class GetIndustrialPidLoopsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Whether to detail the Pid Loops. Default to `False`. When it is set to `True`, the data source will query the Pid Loop details by `GetLoop`.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -172,7 +175,7 @@ namespace Pulumi.AliCloud.Brain
         public string PidProjectId { get; set; } = null!;
 
         /// <summary>
-        /// The status of Pid Loop.
+        /// The status of Pid Loop. Valid values: `0`, `1`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -185,6 +188,9 @@ namespace Pulumi.AliCloud.Brain
 
     public sealed class GetIndustrialPidLoopsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Whether to detail the Pid Loops. Default to `False`. When it is set to `True`, the data source will query the Pid Loop details by `GetLoop`.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -225,7 +231,7 @@ namespace Pulumi.AliCloud.Brain
         public Input<string> PidProjectId { get; set; } = null!;
 
         /// <summary>
-        /// The status of Pid Loop.
+        /// The status of Pid Loop. Valid values: `0`, `1`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -247,22 +253,25 @@ namespace Pulumi.AliCloud.Brain
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+        /// A list of Brain Industrial Pid Loops.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIndustrialPidLoopsLoopResult> Loops;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Pid Loop names.
+        /// (List) A list of Pid Loop names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of Pid Loop.
+        /// (String) The name of Pid Loop.
         /// </summary>
         public readonly string? PidLoopName;
+        /// <summary>
+        /// (String) The pid project id of Pid Loop.
+        /// </summary>
         public readonly string PidProjectId;
         /// <summary>
-        /// The status of Pid Loop.
+        /// (String) The status of Pid Loop.
         /// </summary>
         public readonly string? Status;
 

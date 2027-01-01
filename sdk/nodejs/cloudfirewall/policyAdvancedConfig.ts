@@ -37,7 +37,7 @@ import * as utilities from "../utilities";
  * Cloud Firewall Policy Advanced Config can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_cloud_firewall_policy_advanced_config.example 
+ * $ terraform import alicloud_cloud_firewall_policy_advanced_config.example
  * ```
  */
 export class PolicyAdvancedConfig extends pulumi.CustomResource {

@@ -81,7 +81,7 @@ export class Product extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the product
+     * (String) The creation time of the product
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -93,7 +93,8 @@ export class Product extends pulumi.CustomResource {
      */
     declare public readonly productName: pulumi.Output<string>;
     /**
-     * The type of the product
+     * The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      */
     declare public readonly productType: pulumi.Output<string>;
     /**
@@ -146,7 +147,7 @@ export class Product extends pulumi.CustomResource {
  */
 export interface ProductState {
     /**
-     * The creation time of the product
+     * (String) The creation time of the product
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -158,7 +159,8 @@ export interface ProductState {
      */
     productName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the product
+     * The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      */
     productType?: pulumi.Input<string | undefined>;
     /**
@@ -180,7 +182,8 @@ export interface ProductArgs {
      */
     productName: pulumi.Input<string>;
     /**
-     * The type of the product
+     * The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      */
     productType: pulumi.Input<string>;
     /**

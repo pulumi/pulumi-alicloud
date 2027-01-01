@@ -13,49 +13,49 @@ namespace Pulumi.AliCloud.Vpc.Inputs
     public sealed class PrefixListPrefixListAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+        /// (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
         /// </summary>
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }
 
         /// <summary>
-        /// The ID of the query Prefix List.
+        /// (String) The instance ID of the prefix list.
         /// </summary>
         [Input("prefixListId")]
         public Input<string>? PrefixListId { get; set; }
 
         /// <summary>
-        /// Reason when the association fails.
+        /// (String) Reason when the association fails.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// The region ID of the prefix list to be queried.
+        /// (String) The region ID of the prefix list to be queried.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The ID of the associated resource.
+        /// (String) The ID of the associated resource.
         /// </summary>
         [Input("resourceId")]
         public Input<string>? ResourceId { get; set; }
 
         /// <summary>
-        /// The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+        /// (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
         /// </summary>
         [Input("resourceType")]
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+        /// (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
         /// </summary>
         [Input("resourceUid")]
         public Input<string>? ResourceUid { get; set; }
 
         /// <summary>
-        /// Resource attribute fields that represent the status of the resource.
+        /// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

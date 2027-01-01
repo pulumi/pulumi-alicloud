@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketInventoriesInventoryFilter {
     /**
-     * @return The start timestamp of the last modification time of the filter file, in seconds.
+     * @return (Int) The start timestamp of the last modification time of the filter file, in seconds.
      * 
      */
     private Integer lastModifyBeginTimeStamp;
     /**
-     * @return The end timestamp of the last modification time of the filter file, in seconds.
+     * @return (Int) The end timestamp of the last modification time of the filter file, in seconds.
      * 
      */
     private Integer lastModifyEndTimeStamp;
     /**
-     * @return The minimum size of the filter file, in B.
+     * @return (Int) The minimum size of the filter file, in B.
      * 
      */
     private Integer lowerSizeBound;
     /**
-     * @return The match prefix of the filter rule.
+     * @return (String) The match prefix of the filter rule.
      * 
      */
     private String prefix;
     /**
-     * @return The storage type of the filter file.
+     * @return (String) The storage type of the filter file.
      * 
      */
     private String storageClass;
     /**
-     * @return The maximum size of the filter file, in B.
+     * @return (Int) The maximum size of the filter file, in B.
      * 
      */
     private Integer upperSizeBound;
 
     private GetBucketInventoriesInventoryFilter() {}
     /**
-     * @return The start timestamp of the last modification time of the filter file, in seconds.
+     * @return (Int) The start timestamp of the last modification time of the filter file, in seconds.
      * 
      */
     public Integer lastModifyBeginTimeStamp() {
         return this.lastModifyBeginTimeStamp;
     }
     /**
-     * @return The end timestamp of the last modification time of the filter file, in seconds.
+     * @return (Int) The end timestamp of the last modification time of the filter file, in seconds.
      * 
      */
     public Integer lastModifyEndTimeStamp() {
         return this.lastModifyEndTimeStamp;
     }
     /**
-     * @return The minimum size of the filter file, in B.
+     * @return (Int) The minimum size of the filter file, in B.
      * 
      */
     public Integer lowerSizeBound() {
         return this.lowerSizeBound;
     }
     /**
-     * @return The match prefix of the filter rule.
+     * @return (String) The match prefix of the filter rule.
      * 
      */
     public String prefix() {
         return this.prefix;
     }
     /**
-     * @return The storage type of the filter file.
+     * @return (String) The storage type of the filter file.
      * 
      */
     public String storageClass() {
         return this.storageClass;
     }
     /**
-     * @return The maximum size of the filter file, in B.
+     * @return (Int) The maximum size of the filter file, in B.
      * 
      */
     public Integer upperSizeBound() {

@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetWafRulesWafRuleRateLimitStatus {
     /**
-     * @return The HTTP status code returned.
+     * @return (String) The HTTP status code returned.
      * 
      */
     private String code;
     /**
-     * @return The number of times that the HTTP status code that was returned.
+     * @return (Int) The number of times that the HTTP status code that was returned.
      * 
      */
     private Integer count;
     /**
-     * @return The percentage of HTTP status codes.
+     * @return (Int) The percentage of HTTP status codes.
      * 
      */
     private Integer ratio;
 
     private GetWafRulesWafRuleRateLimitStatus() {}
     /**
-     * @return The HTTP status code returned.
+     * @return (String) The HTTP status code returned.
      * 
      */
     public String code() {
         return this.code;
     }
     /**
-     * @return The number of times that the HTTP status code that was returned.
+     * @return (Int) The number of times that the HTTP status code that was returned.
      * 
      */
     public Integer count() {
         return this.count;
     }
     /**
-     * @return The percentage of HTTP status codes.
+     * @return (Int) The percentage of HTTP status codes.
      * 
      */
     public Integer ratio() {

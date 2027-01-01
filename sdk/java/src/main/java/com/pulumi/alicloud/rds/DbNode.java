@@ -157,42 +157,42 @@ public class DbNode extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * The ID of the node.
+     * (String) The ID of the node.
      * 
      */
     @Export(name="nodeId", refs={String.class}, tree="[0]")
     private Output<String> nodeId;
 
     /**
-     * @return The ID of the node.
+     * @return (String) The ID of the node.
      * 
      */
     public Output<String> nodeId() {
         return this.nodeId;
     }
     /**
-     * The region ID of the node.
+     * (String) The region ID of the node.
      * 
      */
     @Export(name="nodeRegionId", refs={String.class}, tree="[0]")
     private Output<String> nodeRegionId;
 
     /**
-     * @return The region ID of the node.
+     * @return (String) The region ID of the node.
      * 
      */
     public Output<String> nodeRegionId() {
         return this.nodeRegionId;
     }
     /**
-     * The role of node.
+     * (String) The role of node.
      * 
      */
     @Export(name="nodeRole", refs={String.class}, tree="[0]")
     private Output<String> nodeRole;
 
     /**
-     * @return The role of node.
+     * @return (String) The role of node.
      * 
      */
     public Output<String> nodeRole() {

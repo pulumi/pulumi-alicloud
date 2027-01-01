@@ -16,23 +16,23 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDataBackupsResult {
     /**
-     * @return Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
+     * @return (String) Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
      * 
      */
     private @Nullable String backupMode;
     /**
-     * @return A list of Data Backup Entries. Each element contains the following attributes:
+     * @return A list of Data Backup Entries.
      * 
      */
     private List<GetDataBackupsBackup> backups;
     private @Nullable String dataBackupId;
     /**
-     * @return The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
+     * @return (String) The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
      * 
      */
     private @Nullable String dataType;
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     private String dbInstanceId;
@@ -43,7 +43,7 @@ public final class GetDataBackupsResult {
      */
     private String id;
     /**
-     * @return A list of Data Backup IDs.
+     * @return (List) A list of Data Backup IDs.
      * 
      */
     private List<String> ids;
@@ -52,21 +52,21 @@ public final class GetDataBackupsResult {
     private @Nullable Integer pageSize;
     private @Nullable String startTime;
     /**
-     * @return Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
+     * @return (String) Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
      * 
      */
     private @Nullable String status;
 
     private GetDataBackupsResult() {}
     /**
-     * @return Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
+     * @return (String) Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
      * 
      */
     public Optional<String> backupMode() {
         return Optional.ofNullable(this.backupMode);
     }
     /**
-     * @return A list of Data Backup Entries. Each element contains the following attributes:
+     * @return A list of Data Backup Entries.
      * 
      */
     public List<GetDataBackupsBackup> backups() {
@@ -76,14 +76,14 @@ public final class GetDataBackupsResult {
         return Optional.ofNullable(this.dataBackupId);
     }
     /**
-     * @return The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
+     * @return (String) The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
      * 
      */
     public Optional<String> dataType() {
         return Optional.ofNullable(this.dataType);
     }
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     public String dbInstanceId() {
@@ -100,7 +100,7 @@ public final class GetDataBackupsResult {
         return this.id;
     }
     /**
-     * @return A list of Data Backup IDs.
+     * @return (List) A list of Data Backup IDs.
      * 
      */
     public List<String> ids() {
@@ -119,7 +119,7 @@ public final class GetDataBackupsResult {
         return Optional.ofNullable(this.startTime);
     }
     /**
-     * @return Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
+     * @return (String) Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
      * 
      */
     public Optional<String> status() {

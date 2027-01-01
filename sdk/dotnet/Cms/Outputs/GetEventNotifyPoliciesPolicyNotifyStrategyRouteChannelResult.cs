@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelResult
     {
         /// <summary>
-        /// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+        /// (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
         /// </summary>
         public readonly string ChannelType;
         /// <summary>
-        /// The enabled notification methods. Applies only when `ChannelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+        /// (List) The enabled notification methods. Applies only when `ChannelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
         /// </summary>
         public readonly ImmutableArray<string> EnabledSubChannels;
         /// <summary>
-        /// The list of recipients for the channel.
+        /// (List) The list of recipients for the channel.
         /// </summary>
         public readonly ImmutableArray<string> Receivers;
 

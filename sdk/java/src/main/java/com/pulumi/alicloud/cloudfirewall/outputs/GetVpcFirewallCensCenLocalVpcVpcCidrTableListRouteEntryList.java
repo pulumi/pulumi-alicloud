@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcFirewallCensCenLocalVpcVpcCidrTableListRouteEntryList {
     /**
-     * @return The target network segment of the VPC.
+     * @return (String) The target network segment of the VPC.
      * 
      */
     private String destinationCidr;
     /**
-     * @return The ID of the next hop instance in the VPC.
+     * @return (String) The ID of the next hop instance in the VPC.
      * 
      */
     private String nextHopInstanceId;
 
     private GetVpcFirewallCensCenLocalVpcVpcCidrTableListRouteEntryList() {}
     /**
-     * @return The target network segment of the VPC.
+     * @return (String) The target network segment of the VPC.
      * 
      */
     public String destinationCidr() {
         return this.destinationCidr;
     }
     /**
-     * @return The ID of the next hop instance in the VPC.
+     * @return (String) The ID of the next hop instance in the VPC.
      * 
      */
     public String nextHopInstanceId() {

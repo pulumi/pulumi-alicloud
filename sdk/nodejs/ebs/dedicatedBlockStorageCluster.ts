@@ -24,7 +24,6 @@ import * as utilities from "../utilities";
  *     zoneId: "cn-heyuan-b",
  *     dedicatedBlockStorageClusterName: "dedicated_block_storage_cluster_name",
  *     totalCapacity: "61440",
- *     regionId: "cn-heyuan",
  * });
  * ```
  *
@@ -78,19 +77,19 @@ export class DedicatedBlockStorageCluster extends pulumi.CustomResource {
     }
 
     /**
-     * The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      */
     declare public /*out*/ readonly availableCapacity: pulumi.Output<string>;
     /**
-     * The type of cloud disk that can be created by a dedicated block storage cluster.
+     * (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      */
     declare public /*out*/ readonly category: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly dedicatedBlockStorageClusterId: pulumi.Output<string>;
     /**
@@ -98,7 +97,7 @@ export class DedicatedBlockStorageCluster extends pulumi.CustomResource {
      */
     declare public readonly dedicatedBlockStorageClusterName: pulumi.Output<string>;
     /**
-     * Capacity to be delivered in GB.
+     * (String) Capacity to be delivered in GB.
      */
     declare public /*out*/ readonly deliveryCapacity: pulumi.Output<string>;
     /**
@@ -106,23 +105,23 @@ export class DedicatedBlockStorageCluster extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      */
     declare public /*out*/ readonly expiredTime: pulumi.Output<string>;
     /**
-     * Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+     * (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      */
     declare public /*out*/ readonly performanceLevel: pulumi.Output<string>;
     /**
-     * The ID of the resource group
+     * (String) The ID of the resource group
      */
     declare public /*out*/ readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * This parameter is not supported.
+     * (String) This parameter is not supported.
      */
     declare public /*out*/ readonly supportedCategory: pulumi.Output<string>;
     /**
@@ -134,7 +133,7 @@ export class DedicatedBlockStorageCluster extends pulumi.CustomResource {
      */
     declare public readonly type: pulumi.Output<string>;
     /**
-     * The used (created disk) capacity of the current cluster, in GB
+     * (String) The used (created disk) capacity of the current cluster, in GB
      */
     declare public /*out*/ readonly usedCapacity: pulumi.Output<string>;
     /**
@@ -212,19 +211,19 @@ export class DedicatedBlockStorageCluster extends pulumi.CustomResource {
  */
 export interface DedicatedBlockStorageClusterState {
     /**
-     * The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      */
     availableCapacity?: pulumi.Input<string | undefined>;
     /**
-     * The type of cloud disk that can be created by a dedicated block storage cluster.
+     * (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     dedicatedBlockStorageClusterId?: pulumi.Input<string | undefined>;
     /**
@@ -232,7 +231,7 @@ export interface DedicatedBlockStorageClusterState {
      */
     dedicatedBlockStorageClusterName?: pulumi.Input<string | undefined>;
     /**
-     * Capacity to be delivered in GB.
+     * (String) Capacity to be delivered in GB.
      */
     deliveryCapacity?: pulumi.Input<string | undefined>;
     /**
@@ -240,23 +239,23 @@ export interface DedicatedBlockStorageClusterState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      */
     expiredTime?: pulumi.Input<string | undefined>;
     /**
-     * Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+     * (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      */
     performanceLevel?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group
+     * (String) The ID of the resource group
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is not supported.
+     * (String) This parameter is not supported.
      */
     supportedCategory?: pulumi.Input<string | undefined>;
     /**
@@ -268,7 +267,7 @@ export interface DedicatedBlockStorageClusterState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * The used (created disk) capacity of the current cluster, in GB
+     * (String) The used (created disk) capacity of the current cluster, in GB
      */
     usedCapacity?: pulumi.Input<string | undefined>;
     /**

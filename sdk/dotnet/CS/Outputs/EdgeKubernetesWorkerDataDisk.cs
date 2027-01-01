@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? AutoSnapshotPolicyId;
         /// <summary>
-        /// The type of the data disks. Valid values: `Cloud`, `CloudEfficiency`, `CloudSsd` and `CloudEssd`. Default to `CloudEfficiency`.
+        /// The type of the data disks. Valid values: `All`, `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `LocalDisk`. Default to `CloudEfficiency`.
         /// </summary>
         public readonly string? Category;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? Device;
         /// <summary>
-        /// Specifies whether to encrypt data disks. Valid values: true and false. Default is `False`.
+        /// Specifies whether to encrypt data disks. Valid values: `True` and `False`. Default is `False`.
         /// </summary>
         public readonly string? Encrypted;
         /// <summary>

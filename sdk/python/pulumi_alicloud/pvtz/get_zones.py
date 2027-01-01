@@ -105,7 +105,7 @@ class GetZonesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Zone names.
+        (List) A list of Zone names.
         """
         return pulumi.get(self, "names")
 
@@ -128,7 +128,7 @@ class GetZonesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the zone belongs.
+        (String) The ID of the resource group to which the zone belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -141,7 +141,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of Zone. Each element contains the following attributes:
+        A list of Zone.
         """
         return pulumi.get(self, "zones")
 
@@ -204,7 +204,7 @@ def get_zones(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.bool enable_details: Whether to query the detailed list of resource attributes. Default value: `false`.
     :param Sequence[_builtins.str] ids: A list of Zones IDs.
     :param _builtins.str keyword: The keyword of the zone name.
-    :param _builtins.str lang: The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+    :param _builtins.str lang: The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
     :param _builtins.str name_regex: A regex string to filter results by Zone name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str query_region_id: The region ID of the virtual private cloud (VPC) associated with the zone.
@@ -279,7 +279,7 @@ def get_zones_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = No
     :param _builtins.bool enable_details: Whether to query the detailed list of resource attributes. Default value: `false`.
     :param Sequence[_builtins.str] ids: A list of Zones IDs.
     :param _builtins.str keyword: The keyword of the zone name.
-    :param _builtins.str lang: The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+    :param _builtins.str lang: The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
     :param _builtins.str name_regex: A regex string to filter results by Zone name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str query_region_id: The region ID of the virtual private cloud (VPC) associated with the zone.

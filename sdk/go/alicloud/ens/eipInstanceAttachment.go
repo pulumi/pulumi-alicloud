@@ -120,7 +120,7 @@ type EipInstanceAttachment struct {
 	// - true: Spare.
 	// - false: not standby.
 	Standby pulumi.BoolPtrOutput `pulumi:"standby"`
-	// The status of the EIP.
+	// (String) The status of the EIP.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -174,7 +174,7 @@ type eipInstanceAttachmentState struct {
 	// - true: Spare.
 	// - false: not standby.
 	Standby *bool `pulumi:"standby"`
-	// The status of the EIP.
+	// (String) The status of the EIP.
 	Status *string `pulumi:"status"`
 }
 
@@ -193,7 +193,7 @@ type EipInstanceAttachmentState struct {
 	// - true: Spare.
 	// - false: not standby.
 	Standby pulumi.BoolPtrInput
-	// The status of the EIP.
+	// (String) The status of the EIP.
 	Status pulumi.StringPtrInput
 }
 
@@ -355,7 +355,7 @@ func (o EipInstanceAttachmentOutput) Standby() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EipInstanceAttachment) pulumi.BoolPtrOutput { return v.Standby }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the EIP.
+// (String) The status of the EIP.
 func (o EipInstanceAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EipInstanceAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

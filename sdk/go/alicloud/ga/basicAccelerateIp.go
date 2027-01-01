@@ -85,13 +85,13 @@ import (
 type BasicAccelerateIp struct {
 	pulumi.CustomResourceState
 
-	// The address of the Basic Accelerate IP.
+	// (String) The address of the Basic Accelerate IP.
 	AccelerateIpAddress pulumi.StringOutput `pulumi:"accelerateIpAddress"`
 	// The ID of the Basic GA instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
 	// The ID of the Basic Ip Set.
 	IpSetId pulumi.StringOutput `pulumi:"ipSetId"`
-	// The status of the Basic Accelerate IP instance.
+	// (String) The status of the Basic Accelerate IP instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -131,24 +131,24 @@ func GetBasicAccelerateIp(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BasicAccelerateIp resources.
 type basicAccelerateIpState struct {
-	// The address of the Basic Accelerate IP.
+	// (String) The address of the Basic Accelerate IP.
 	AccelerateIpAddress *string `pulumi:"accelerateIpAddress"`
 	// The ID of the Basic GA instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
 	// The ID of the Basic Ip Set.
 	IpSetId *string `pulumi:"ipSetId"`
-	// The status of the Basic Accelerate IP instance.
+	// (String) The status of the Basic Accelerate IP instance.
 	Status *string `pulumi:"status"`
 }
 
 type BasicAccelerateIpState struct {
-	// The address of the Basic Accelerate IP.
+	// (String) The address of the Basic Accelerate IP.
 	AccelerateIpAddress pulumi.StringPtrInput
 	// The ID of the Basic GA instance.
 	AcceleratorId pulumi.StringPtrInput
 	// The ID of the Basic Ip Set.
 	IpSetId pulumi.StringPtrInput
-	// The status of the Basic Accelerate IP instance.
+	// (String) The status of the Basic Accelerate IP instance.
 	Status pulumi.StringPtrInput
 }
 
@@ -264,7 +264,7 @@ func (o BasicAccelerateIpOutput) ToBasicAccelerateIpOutputWithContext(ctx contex
 	return o
 }
 
-// The address of the Basic Accelerate IP.
+// (String) The address of the Basic Accelerate IP.
 func (o BasicAccelerateIpOutput) AccelerateIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicAccelerateIp) pulumi.StringOutput { return v.AccelerateIpAddress }).(pulumi.StringOutput)
 }
@@ -279,7 +279,7 @@ func (o BasicAccelerateIpOutput) IpSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicAccelerateIp) pulumi.StringOutput { return v.IpSetId }).(pulumi.StringOutput)
 }
 
-// The status of the Basic Accelerate IP instance.
+// (String) The status of the Basic Accelerate IP instance.
 func (o BasicAccelerateIpOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicAccelerateIp) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

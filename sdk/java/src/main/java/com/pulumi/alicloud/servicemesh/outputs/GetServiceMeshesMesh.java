@@ -16,72 +16,72 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMesh {
     /**
-     * @return The Cluster List.
+     * @return (List) The Cluster List.
      * 
      */
     private List<String> clusters;
     /**
-     * @return The created time of the Service Mesh instance.
+     * @return (String) The created time of the Service Mesh instance.
      * 
      */
     private String createTime;
     /**
-     * @return Grid instance version type. **Note:** `edition` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Grid instance version type.
      * 
      */
     private String edition;
     /**
-     * @return The endpoint details. **Note:** `endpoints` takes effect only if `enableDetails` is set to `true`.
+     * @return The endpoint details.
      * 
      */
     private List<GetServiceMeshesMeshEndpoint> endpoints;
     /**
-     * @return The returned error message.
+     * @return (String) The returned error message.
      * 
      */
     private String errorMessage;
     /**
-     * @return The ID of the Service Mesh instance.
+     * @return (String) The ID of the Service Mesh instance.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.170.0) The Istio Operator Version. **Note:** `istioOperatorVersion` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.170.0) The Istio Operator Version.
      * 
      */
     private String istioOperatorVersion;
     /**
-     * @return The content of Kube config. **Note:** `kubeConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The content of Kube config.
      * 
      */
     private String kubeConfig;
     /**
-     * @return The configuration of the Load Balancer. **Note:** `loadBalancer` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the Load Balancer.
      * 
      */
     private List<GetServiceMeshesMeshLoadBalancer> loadBalancers;
     /**
-     * @return The configuration of the Service grid. **Note:** `meshConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the Service grid.
      * 
      */
     private List<GetServiceMeshesMeshMeshConfig> meshConfigs;
     /**
-     * @return The configuration of the Service grid network. **Note:** `network` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the Service grid network.
      * 
      */
     private List<GetServiceMeshesMeshNetwork> networks;
     /**
-     * @return The ID of the Service Mesh instance.
+     * @return (String) The ID of the Service Mesh instance.
      * 
      */
     private String serviceMeshId;
     /**
-     * @return The name of the Service Mesh instance.
+     * @return (String) The name of the Service Mesh instance.
      * 
      */
     private String serviceMeshName;
     /**
-     * @return (Available since v1.170.0) The SideCar Version. **Note:** `sidecarVersion` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.170.0) The SideCar Version.
      * 
      */
     private String sidecarVersion;
@@ -91,105 +91,105 @@ public final class GetServiceMeshesMesh {
      */
     private String status;
     /**
-     * @return The version of the Service Mesh instance.
+     * @return (String) The version of the Service Mesh instance.
      * 
      */
     private String version;
 
     private GetServiceMeshesMesh() {}
     /**
-     * @return The Cluster List.
+     * @return (List) The Cluster List.
      * 
      */
     public List<String> clusters() {
         return this.clusters;
     }
     /**
-     * @return The created time of the Service Mesh instance.
+     * @return (String) The created time of the Service Mesh instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Grid instance version type. **Note:** `edition` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Grid instance version type.
      * 
      */
     public String edition() {
         return this.edition;
     }
     /**
-     * @return The endpoint details. **Note:** `endpoints` takes effect only if `enableDetails` is set to `true`.
+     * @return The endpoint details.
      * 
      */
     public List<GetServiceMeshesMeshEndpoint> endpoints() {
         return this.endpoints;
     }
     /**
-     * @return The returned error message.
+     * @return (String) The returned error message.
      * 
      */
     public String errorMessage() {
         return this.errorMessage;
     }
     /**
-     * @return The ID of the Service Mesh instance.
+     * @return (String) The ID of the Service Mesh instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.170.0) The Istio Operator Version. **Note:** `istioOperatorVersion` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.170.0) The Istio Operator Version.
      * 
      */
     public String istioOperatorVersion() {
         return this.istioOperatorVersion;
     }
     /**
-     * @return The content of Kube config. **Note:** `kubeConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The content of Kube config.
      * 
      */
     public String kubeConfig() {
         return this.kubeConfig;
     }
     /**
-     * @return The configuration of the Load Balancer. **Note:** `loadBalancer` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the Load Balancer.
      * 
      */
     public List<GetServiceMeshesMeshLoadBalancer> loadBalancers() {
         return this.loadBalancers;
     }
     /**
-     * @return The configuration of the Service grid. **Note:** `meshConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the Service grid.
      * 
      */
     public List<GetServiceMeshesMeshMeshConfig> meshConfigs() {
         return this.meshConfigs;
     }
     /**
-     * @return The configuration of the Service grid network. **Note:** `network` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the Service grid network.
      * 
      */
     public List<GetServiceMeshesMeshNetwork> networks() {
         return this.networks;
     }
     /**
-     * @return The ID of the Service Mesh instance.
+     * @return (String) The ID of the Service Mesh instance.
      * 
      */
     public String serviceMeshId() {
         return this.serviceMeshId;
     }
     /**
-     * @return The name of the Service Mesh instance.
+     * @return (String) The name of the Service Mesh instance.
      * 
      */
     public String serviceMeshName() {
         return this.serviceMeshName;
     }
     /**
-     * @return (Available since v1.170.0) The SideCar Version. **Note:** `sidecarVersion` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.170.0) The SideCar Version.
      * 
      */
     public String sidecarVersion() {
@@ -203,7 +203,7 @@ public final class GetServiceMeshesMesh {
         return this.status;
     }
     /**
-     * @return The version of the Service Mesh instance.
+     * @return (String) The version of the Service Mesh instance.
      * 
      */
     public String version() {

@@ -177,7 +177,7 @@ export class BackupPlan extends pulumi.CustomResource {
      */
     declare public readonly backupRateLimit: pulumi.Output<string | undefined>;
     /**
-     * The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      */
     declare public readonly backupRetentionPeriod: pulumi.Output<number>;
     /**
@@ -448,7 +448,7 @@ export interface BackupPlanState {
      */
     backupRateLimit?: pulumi.Input<string | undefined>;
     /**
-     * The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      */
     backupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -606,7 +606,7 @@ export interface BackupPlanArgs {
      */
     backupRateLimit?: pulumi.Input<string | undefined>;
     /**
-     * The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      */
     backupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**

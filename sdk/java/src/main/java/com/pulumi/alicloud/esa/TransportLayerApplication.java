@@ -103,14 +103,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/transportLayerApplication:TransportLayerApplication")
 public class TransportLayerApplication extends com.pulumi.resources.CustomResource {
     /**
-     * Layer 4 application ID.
+     * (Int) Layer 4 application ID.
      * 
      */
     @Export(name="applicationId", refs={Integer.class}, tree="[0]")
     private Output<Integer> applicationId;
 
     /**
-     * @return Layer 4 application ID.
+     * @return (Int) Layer 4 application ID.
      * 
      */
     public Output<Integer> applicationId() {
@@ -201,14 +201,14 @@ public class TransportLayerApplication extends com.pulumi.resources.CustomResour
         return this.siteId;
     }
     /**
-     * Status of the transport layer application, modification and deletion are not allowed.
+     * (String) Status of the transport layer application, modification and deletion are not allowed.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of the transport layer application, modification and deletion are not allowed.
+     * @return (String) Status of the transport layer application, modification and deletion are not allowed.
      * 
      */
     public Output<String> status() {

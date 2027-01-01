@@ -63,7 +63,7 @@ class GetTransitRoutersResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -89,7 +89,7 @@ class GetTransitRoutersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of  CEN Transit Routers names.
+        (List) A list of  CEN Transit Routers names.
         """
         return pulumi.get(self, "names")
 
@@ -102,7 +102,7 @@ class GetTransitRoutersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the transit router attachment.
+        (String) The status of the transit router attachment.
         """
         return pulumi.get(self, "status")
 
@@ -110,7 +110,7 @@ class GetTransitRoutersResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the transit router.
+        (String) The ID of the transit router.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -123,7 +123,7 @@ class GetTransitRoutersResult:
     @pulumi.getter(name="transitRouters")
     def transit_routers(self) -> Sequence['outputs.GetTransitRoutersTransitRouterResult']:
         """
-        A list of CEN Transit Routers. Each element contains the following attributes:
+        A list of CEN Transit Routers.
         """
         return pulumi.get(self, "transit_routers")
 
@@ -155,23 +155,13 @@ def get_transit_routers(cen_id: Optional[_builtins.str] = None,
                         transit_router_ids: Optional[Sequence[_builtins.str]] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTransitRoutersResult:
     """
-    This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+    This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
 
-    > **NOTE:** Available in 1.126.0+
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    default = alicloud.cen.get_transit_routers(cen_id="cen-id1")
-    pulumi.export("firstTransitRoutersType", default.transit_routers[0].type)
-    ```
+    > **NOTE:** Available since v1.126.0+
 
 
     :param _builtins.str cen_id: The ID of the CEN instance.
-    :param Sequence[_builtins.str] ids: A list of resource id. The element value is same as <cen_id>:<transit_router_id>`.
+    :param Sequence[_builtins.str] ids: A list of resource id. The element value is same as `<cen_id>:<transit_router_id>`.
     :param _builtins.str name_regex: A regex string to filter CEN Transit Routers by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
@@ -209,23 +199,13 @@ def get_transit_routers_output(cen_id: pulumi.Input[Optional[_builtins.str]] = N
                                transit_router_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRoutersResult]:
     """
-    This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+    This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
 
-    > **NOTE:** Available in 1.126.0+
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    default = alicloud.cen.get_transit_routers(cen_id="cen-id1")
-    pulumi.export("firstTransitRoutersType", default.transit_routers[0].type)
-    ```
+    > **NOTE:** Available since v1.126.0+
 
 
     :param _builtins.str cen_id: The ID of the CEN instance.
-    :param Sequence[_builtins.str] ids: A list of resource id. The element value is same as <cen_id>:<transit_router_id>`.
+    :param Sequence[_builtins.str] ids: A list of resource id. The element value is same as `<cen_id>:<transit_router_id>`.
     :param _builtins.str name_regex: A regex string to filter CEN Transit Routers by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.

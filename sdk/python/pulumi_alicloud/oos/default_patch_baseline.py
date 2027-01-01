@@ -48,7 +48,7 @@ class _DefaultPatchBaselineState:
         """
         Input properties used for looking up and filtering DefaultPatchBaseline resources.
 
-        :param pulumi.Input[_builtins.str] patch_baseline_id: The ID of the patch baseline.
+        :param pulumi.Input[_builtins.str] patch_baseline_id: (String) The ID of the patch baseline.
         :param pulumi.Input[_builtins.str] patch_baseline_name: The name of the patch baseline.
         """
         if patch_baseline_id is not None:
@@ -60,7 +60,7 @@ class _DefaultPatchBaselineState:
     @pulumi.getter(name="patchBaselineId")
     def patch_baseline_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the patch baseline.
+        (String) The ID of the patch baseline.
         """
         return pulumi.get(self, "patch_baseline_id")
 
@@ -215,7 +215,7 @@ class DefaultPatchBaseline(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] patch_baseline_id: The ID of the patch baseline.
+        :param pulumi.Input[_builtins.str] patch_baseline_id: (String) The ID of the patch baseline.
         :param pulumi.Input[_builtins.str] patch_baseline_name: The name of the patch baseline.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -240,7 +240,7 @@ class DefaultPatchBaseline(pulumi.CustomResource):
     @pulumi.getter(name="patchBaselineId")
     def patch_baseline_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the patch baseline.
+        (String) The ID of the patch baseline.
         """
         return pulumi.get(self, "patch_baseline_id")
 

@@ -147,7 +147,7 @@ export interface GetAddonReleasesArgs {
  */
 export interface GetAddonReleasesResult {
     /**
-     * The environment ID.
+     * (String) The environment ID.
      */
     readonly environmentId: string;
     /**
@@ -157,12 +157,12 @@ export interface GetAddonReleasesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of ARMS Addon Release names.
+     * (List) A list of ARMS Addon Release names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of ARMS Addon Releases. Each element contains the following attributes:
+     * A list of ARMS Addon Releases.
      */
     readonly releases: outputs.arms.GetAddonReleasesRelease[];
 }

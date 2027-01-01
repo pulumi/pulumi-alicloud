@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetAgentsAgent {
     /**
-     * @return The agent id.
+     * @return (String) The agent id.
      * 
      */
     private String agentId;
     /**
-     * @return Service space signature, which is used when PAAS interface specifies the service space.
+     * @return (String) Service space signature, which is used when PAAS interface specifies the service space.
      * 
      */
     private String agentKey;
@@ -26,21 +26,21 @@ public final class GetAgentsAgent {
      */
     private String agentName;
     /**
-     * @return ID of the agent.
+     * @return (String) ID of the agent.
      * 
      */
     private String id;
 
     private GetAgentsAgent() {}
     /**
-     * @return The agent id.
+     * @return (String) The agent id.
      * 
      */
     public String agentId() {
         return this.agentId;
     }
     /**
-     * @return Service space signature, which is used when PAAS interface specifies the service space.
+     * @return (String) Service space signature, which is used when PAAS interface specifies the service space.
      * 
      */
     public String agentKey() {
@@ -54,7 +54,7 @@ public final class GetAgentsAgent {
         return this.agentName;
     }
     /**
-     * @return ID of the agent.
+     * @return (String) ID of the agent.
      * 
      */
     public String id() {

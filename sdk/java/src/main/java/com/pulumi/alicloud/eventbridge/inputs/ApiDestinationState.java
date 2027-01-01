@@ -48,14 +48,14 @@ public final class ApiDestinationState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The creation time of the Api Destination.
+     * (Int) The creation time of the Api Destination.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time of the Api Destination.
+     * @return (Int) The creation time of the Api Destination.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -163,7 +163,7 @@ public final class ApiDestinationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the Api Destination.
+         * @param createTime (Int) The creation time of the Api Destination.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ApiDestinationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the Api Destination.
+         * @param createTime (Int) The creation time of the Api Destination.
          * 
          * @return builder
          * 

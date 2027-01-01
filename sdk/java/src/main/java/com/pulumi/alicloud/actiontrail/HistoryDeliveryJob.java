@@ -119,28 +119,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:actiontrail/historyDeliveryJob:HistoryDeliveryJob")
 public class HistoryDeliveryJob extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the resource
+     * @return (Int) The status of the resource
      * 
      */
     public Output<Integer> status() {

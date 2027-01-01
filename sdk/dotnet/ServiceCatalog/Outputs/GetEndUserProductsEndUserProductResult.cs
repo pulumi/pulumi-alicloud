@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     public sealed class GetEndUserProductsEndUserProductResult
     {
         /// <summary>
-        /// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+        /// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Product description.
+        /// (String) Product description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.&gt; If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+        /// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.&gt; If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
         /// </summary>
         public readonly bool HasDefaultLaunchOption;
         /// <summary>
-        /// ID of product, Its value is the same as `ProductId`.
+        /// (String) ID of product, Its value is the same as `ProductId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Product ARN.
+        /// (String) Product ARN.
         /// </summary>
         public readonly string ProductArn;
         /// <summary>
-        /// Product ID.
+        /// (String) Product ID.
         /// </summary>
         public readonly string ProductId;
         /// <summary>
-        /// Product name.
+        /// (String) Product name.
         /// </summary>
         public readonly string ProductName;
         /// <summary>
-        /// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+        /// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
         /// </summary>
         public readonly string ProductType;
         /// <summary>
-        /// Product provider.
+        /// (String) Product provider.
         /// </summary>
         public readonly string ProviderName;
 

@@ -123,21 +123,21 @@ class _DedicatedBlockStorageClusterState:
         """
         Input properties used for looking up and filtering DedicatedBlockStorageCluster resources.
 
-        :param pulumi.Input[_builtins.str] available_capacity: The available capacity of the dedicated block storage cluster. Unit: GiB.
-        :param pulumi.Input[_builtins.str] category: The type of cloud disk that can be created by a dedicated block storage cluster.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] dedicated_block_storage_cluster_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] available_capacity: (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
+        :param pulumi.Input[_builtins.str] category: (String) The type of cloud disk that can be created by a dedicated block storage cluster.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] dedicated_block_storage_cluster_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] dedicated_block_storage_cluster_name: The name of the resource
-        :param pulumi.Input[_builtins.str] delivery_capacity: Capacity to be delivered in GB.
+        :param pulumi.Input[_builtins.str] delivery_capacity: (String) Capacity to be delivered in GB.
         :param pulumi.Input[_builtins.str] description: The description of the dedicated block storage cluster.
-        :param pulumi.Input[_builtins.str] expired_time: The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
-        :param pulumi.Input[_builtins.str] performance_level: Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] supported_category: This parameter is not supported.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        :param pulumi.Input[_builtins.str] performance_level: (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloud_essd`.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) The ID of the resource group
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] supported_category: (String) This parameter is not supported.
         :param pulumi.Input[_builtins.str] total_capacity: The total capacity of the dedicated block storage cluster. Unit: GiB.
         :param pulumi.Input[_builtins.str] type: The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
-        :param pulumi.Input[_builtins.str] used_capacity: The used (created disk) capacity of the current cluster, in GB
+        :param pulumi.Input[_builtins.str] used_capacity: (String) The used (created disk) capacity of the current cluster, in GB
         :param pulumi.Input[_builtins.str] zone_id: The zone ID  of the resource
         """
         if available_capacity is not None:
@@ -177,7 +177,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="availableCapacity")
     def available_capacity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The available capacity of the dedicated block storage cluster. Unit: GiB.
+        (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
         """
         return pulumi.get(self, "available_capacity")
 
@@ -189,7 +189,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of cloud disk that can be created by a dedicated block storage cluster.
+        (String) The type of cloud disk that can be created by a dedicated block storage cluster.
         """
         return pulumi.get(self, "category")
 
@@ -201,7 +201,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -213,7 +213,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="dedicatedBlockStorageClusterId")
     def dedicated_block_storage_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "dedicated_block_storage_cluster_id")
 
@@ -237,7 +237,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="deliveryCapacity")
     def delivery_capacity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Capacity to be delivered in GB.
+        (String) Capacity to be delivered in GB.
         """
         return pulumi.get(self, "delivery_capacity")
 
@@ -261,7 +261,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
         """
         return pulumi.get(self, "expired_time")
 
@@ -273,7 +273,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+        (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloud_essd`.
         """
         return pulumi.get(self, "performance_level")
 
@@ -285,7 +285,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -297,7 +297,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -309,7 +309,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="supportedCategory")
     def supported_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is not supported.
+        (String) This parameter is not supported.
         """
         return pulumi.get(self, "supported_category")
 
@@ -345,7 +345,7 @@ class _DedicatedBlockStorageClusterState:
     @pulumi.getter(name="usedCapacity")
     def used_capacity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The used (created disk) capacity of the current cluster, in GB
+        (String) The used (created disk) capacity of the current cluster, in GB
         """
         return pulumi.get(self, "used_capacity")
 
@@ -397,8 +397,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
             type="Premium",
             zone_id="cn-heyuan-b",
             dedicated_block_storage_cluster_name="dedicated_block_storage_cluster_name",
-            total_capacity="61440",
-            region_id="cn-heyuan")
+            total_capacity="61440")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -445,8 +444,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
             type="Premium",
             zone_id="cn-heyuan-b",
             dedicated_block_storage_cluster_name="dedicated_block_storage_cluster_name",
-            total_capacity="61440",
-            region_id="cn-heyuan")
+            total_capacity="61440")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -546,21 +544,21 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] available_capacity: The available capacity of the dedicated block storage cluster. Unit: GiB.
-        :param pulumi.Input[_builtins.str] category: The type of cloud disk that can be created by a dedicated block storage cluster.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] dedicated_block_storage_cluster_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] available_capacity: (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
+        :param pulumi.Input[_builtins.str] category: (String) The type of cloud disk that can be created by a dedicated block storage cluster.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] dedicated_block_storage_cluster_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] dedicated_block_storage_cluster_name: The name of the resource
-        :param pulumi.Input[_builtins.str] delivery_capacity: Capacity to be delivered in GB.
+        :param pulumi.Input[_builtins.str] delivery_capacity: (String) Capacity to be delivered in GB.
         :param pulumi.Input[_builtins.str] description: The description of the dedicated block storage cluster.
-        :param pulumi.Input[_builtins.str] expired_time: The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
-        :param pulumi.Input[_builtins.str] performance_level: Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] supported_category: This parameter is not supported.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        :param pulumi.Input[_builtins.str] performance_level: (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloud_essd`.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) The ID of the resource group
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] supported_category: (String) This parameter is not supported.
         :param pulumi.Input[_builtins.str] total_capacity: The total capacity of the dedicated block storage cluster. Unit: GiB.
         :param pulumi.Input[_builtins.str] type: The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
-        :param pulumi.Input[_builtins.str] used_capacity: The used (created disk) capacity of the current cluster, in GB
+        :param pulumi.Input[_builtins.str] used_capacity: (String) The used (created disk) capacity of the current cluster, in GB
         :param pulumi.Input[_builtins.str] zone_id: The zone ID  of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -627,7 +625,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="availableCapacity")
     def available_capacity(self) -> pulumi.Output[_builtins.str]:
         """
-        The available capacity of the dedicated block storage cluster. Unit: GiB.
+        (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
         """
         return pulumi.get(self, "available_capacity")
 
@@ -635,7 +633,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of cloud disk that can be created by a dedicated block storage cluster.
+        (String) The type of cloud disk that can be created by a dedicated block storage cluster.
         """
         return pulumi.get(self, "category")
 
@@ -643,7 +641,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -651,7 +649,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="dedicatedBlockStorageClusterId")
     def dedicated_block_storage_cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "dedicated_block_storage_cluster_id")
 
@@ -667,7 +665,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="deliveryCapacity")
     def delivery_capacity(self) -> pulumi.Output[_builtins.str]:
         """
-        Capacity to be delivered in GB.
+        (String) Capacity to be delivered in GB.
         """
         return pulumi.get(self, "delivery_capacity")
 
@@ -683,7 +681,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
         """
         return pulumi.get(self, "expired_time")
 
@@ -691,7 +689,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Output[_builtins.str]:
         """
-        Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+        (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloud_essd`.
         """
         return pulumi.get(self, "performance_level")
 
@@ -699,7 +697,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -707,7 +705,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -715,7 +713,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="supportedCategory")
     def supported_category(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is not supported.
+        (String) This parameter is not supported.
         """
         return pulumi.get(self, "supported_category")
 
@@ -739,7 +737,7 @@ class DedicatedBlockStorageCluster(pulumi.CustomResource):
     @pulumi.getter(name="usedCapacity")
     def used_capacity(self) -> pulumi.Output[_builtins.str]:
         """
-        The used (created disk) capacity of the current cluster, in GB
+        (String) The used (created disk) capacity of the current cluster, in GB
         """
         return pulumi.get(self, "used_capacity")
 

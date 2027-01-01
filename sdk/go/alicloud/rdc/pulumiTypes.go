@@ -14,11 +14,11 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetOrganizationsOrganization struct {
-	// The ID of the Organization.
+	// (String) The ID of the Organization.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	OrganizationId string `pulumi:"organizationId"`
-	// Company name.
+	// (String) Company name.
 	OrganizationName string `pulumi:"organizationName"`
 }
 
@@ -34,11 +34,11 @@ type GetOrganizationsOrganizationInput interface {
 }
 
 type GetOrganizationsOrganizationArgs struct {
-	// The ID of the Organization.
+	// (String) The ID of the Organization.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
-	// Company name.
+	// (String) Company name.
 	OrganizationName pulumi.StringInput `pulumi:"organizationName"`
 }
 
@@ -93,17 +93,17 @@ func (o GetOrganizationsOrganizationOutput) ToGetOrganizationsOrganizationOutput
 	return o
 }
 
-// The ID of the Organization.
+// (String) The ID of the Organization.
 func (o GetOrganizationsOrganizationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationsOrganization) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetOrganizationsOrganizationOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationsOrganization) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Company name.
+// (String) Company name.
 func (o GetOrganizationsOrganizationOutput) OrganizationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationsOrganization) string { return v.OrganizationName }).(pulumi.StringOutput)
 }

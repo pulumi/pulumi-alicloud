@@ -31,7 +31,7 @@ public final class UserPermissionPermission {
      */
     private @Nullable String roleName;
     /**
-     * @return The role type. Valid Value: `custom`.
+     * @return The role type. Valid Value: `custom`. Valid values: `custom`.
      * 
      */
     private @Nullable String roleType;
@@ -67,7 +67,7 @@ public final class UserPermissionPermission {
         return Optional.ofNullable(this.roleName);
     }
     /**
-     * @return The role type. Valid Value: `custom`.
+     * @return The role type. Valid Value: `custom`. Valid values: `custom`.
      * 
      */
     public Optional<String> roleType() {

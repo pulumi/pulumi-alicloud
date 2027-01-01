@@ -16,22 +16,22 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsNetworkInterfacesInterface {
     /**
-     * @return The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+     * @return (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
      * 
      */
     private List<GetEcsNetworkInterfacesInterfaceAssociatedPublicIp> associatedPublicIps;
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return The description of the ENI.
+     * @return (String) The description of the ENI.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Network Interface.
+     * @return (String) The ID of the Network Interface.
      * 
      */
     private String id;
@@ -41,12 +41,12 @@ public final class GetEcsNetworkInterfacesInterface {
      */
     private String instanceId;
     /**
-     * @return A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+     * @return (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
      * 
      */
     private List<String> ipv6Sets;
     /**
-     * @return The MAC address of the ENI.
+     * @return (String) The MAC address of the ENI.
      * 
      */
     private String mac;
@@ -56,7 +56,7 @@ public final class GetEcsNetworkInterfacesInterface {
      */
     private String name;
     /**
-     * @return The network interface id.
+     * @return (String) The network interface id.
      * 
      */
     private String networkInterfaceId;
@@ -66,12 +66,12 @@ public final class GetEcsNetworkInterfacesInterface {
      */
     private String networkInterfaceName;
     /**
-     * @return The communication mode of the elastic network card.
+     * @return (String) The communication mode of the elastic network card.
      * 
      */
     private String networkInterfaceTrafficMode;
     /**
-     * @return The ID of the account to which the ENIC belongs.
+     * @return (String) The ID of the account to which the ENIC belongs.
      * 
      */
     private String ownerId;
@@ -86,17 +86,17 @@ public final class GetEcsNetworkInterfacesInterface {
      */
     private String privateIp;
     /**
-     * @return A list of secondary private IP address that is assigned to the ENI.
+     * @return (List) A list of secondary private IP address that is assigned to the ENI.
      * 
      */
     private List<String> privateIpAddresses;
     /**
-     * @return A list of secondary private IP address that is assigned to the ENI.
+     * @return (List) A list of secondary private IP address that is assigned to the ENI.
      * 
      */
     private List<String> privateIps;
     /**
-     * @return Number of network card queues.
+     * @return (Int) Number of network card queues.
      * 
      */
     private Integer queueNumber;
@@ -106,17 +106,17 @@ public final class GetEcsNetworkInterfacesInterface {
      */
     private String resourceGroupId;
     /**
-     * @return The security group ids.
+     * @return (List) The security group ids.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return The security groups.
+     * @return (List) The security groups.
      * 
      */
     private List<String> securityGroups;
     /**
-     * @return The service id.
+     * @return (Int) The service id.
      * 
      */
     private Integer serviceId;
@@ -151,35 +151,35 @@ public final class GetEcsNetworkInterfacesInterface {
      */
     private String vswitchId;
     /**
-     * @return The zone id.
+     * @return (String) The zone id.
      * 
      */
     private String zoneId;
 
     private GetEcsNetworkInterfacesInterface() {}
     /**
-     * @return The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+     * @return (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
      * 
      */
     public List<GetEcsNetworkInterfacesInterfaceAssociatedPublicIp> associatedPublicIps() {
         return this.associatedPublicIps;
     }
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The description of the ENI.
+     * @return (String) The description of the ENI.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Network Interface.
+     * @return (String) The ID of the Network Interface.
      * 
      */
     public String id() {
@@ -193,14 +193,14 @@ public final class GetEcsNetworkInterfacesInterface {
         return this.instanceId;
     }
     /**
-     * @return A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+     * @return (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
      * 
      */
     public List<String> ipv6Sets() {
         return this.ipv6Sets;
     }
     /**
-     * @return The MAC address of the ENI.
+     * @return (String) The MAC address of the ENI.
      * 
      */
     public String mac() {
@@ -214,7 +214,7 @@ public final class GetEcsNetworkInterfacesInterface {
         return this.name;
     }
     /**
-     * @return The network interface id.
+     * @return (String) The network interface id.
      * 
      */
     public String networkInterfaceId() {
@@ -228,14 +228,14 @@ public final class GetEcsNetworkInterfacesInterface {
         return this.networkInterfaceName;
     }
     /**
-     * @return The communication mode of the elastic network card.
+     * @return (String) The communication mode of the elastic network card.
      * 
      */
     public String networkInterfaceTrafficMode() {
         return this.networkInterfaceTrafficMode;
     }
     /**
-     * @return The ID of the account to which the ENIC belongs.
+     * @return (String) The ID of the account to which the ENIC belongs.
      * 
      */
     public String ownerId() {
@@ -256,21 +256,21 @@ public final class GetEcsNetworkInterfacesInterface {
         return this.privateIp;
     }
     /**
-     * @return A list of secondary private IP address that is assigned to the ENI.
+     * @return (List) A list of secondary private IP address that is assigned to the ENI.
      * 
      */
     public List<String> privateIpAddresses() {
         return this.privateIpAddresses;
     }
     /**
-     * @return A list of secondary private IP address that is assigned to the ENI.
+     * @return (List) A list of secondary private IP address that is assigned to the ENI.
      * 
      */
     public List<String> privateIps() {
         return this.privateIps;
     }
     /**
-     * @return Number of network card queues.
+     * @return (Int) Number of network card queues.
      * 
      */
     public Integer queueNumber() {
@@ -284,21 +284,21 @@ public final class GetEcsNetworkInterfacesInterface {
         return this.resourceGroupId;
     }
     /**
-     * @return The security group ids.
+     * @return (List) The security group ids.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return The security groups.
+     * @return (List) The security groups.
      * 
      */
     public List<String> securityGroups() {
         return this.securityGroups;
     }
     /**
-     * @return The service id.
+     * @return (Int) The service id.
      * 
      */
     public Integer serviceId() {
@@ -347,7 +347,7 @@ public final class GetEcsNetworkInterfacesInterface {
         return this.vswitchId;
     }
     /**
-     * @return The zone id.
+     * @return (String) The zone id.
      * 
      */
     public String zoneId() {

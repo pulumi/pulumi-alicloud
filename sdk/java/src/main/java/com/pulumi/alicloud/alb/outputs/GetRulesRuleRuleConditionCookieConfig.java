@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleConditionCookieConfig {
     /**
-     * @return Add one or more IP addresses or IP address segments.
+     * @return (List) Add one or more IP addresses or IP address segments.
      * 
      */
     private List<GetRulesRuleRuleConditionCookieConfigValue> values;
 
     private GetRulesRuleRuleConditionCookieConfig() {}
     /**
-     * @return Add one or more IP addresses or IP address segments.
+     * @return (List) Add one or more IP addresses or IP address segments.
      * 
      */
     public List<GetRulesRuleRuleConditionCookieConfigValue> values() {

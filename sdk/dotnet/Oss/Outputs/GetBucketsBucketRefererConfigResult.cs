@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketRefererConfigResult
     {
         /// <summary>
-        /// Indicate whether the access request referer field can be empty.
+        /// (Bool) Indicate whether the access request referer field can be empty.
         /// </summary>
         public readonly bool AllowEmpty;
         /// <summary>
-        /// Referer access whitelist.
+        /// (List) Referer access whitelist.
         /// </summary>
         public readonly ImmutableArray<string> Referers;
 

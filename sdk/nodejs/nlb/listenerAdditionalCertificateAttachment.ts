@@ -248,7 +248,7 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
      */
     declare public readonly listenerId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -304,7 +304,7 @@ export interface ListenerAdditionalCertificateAttachmentState {
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }

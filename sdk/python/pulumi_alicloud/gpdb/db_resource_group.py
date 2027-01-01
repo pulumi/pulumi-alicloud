@@ -27,7 +27,7 @@ class DbResourceGroupArgs:
         The set of arguments for constructing a DbResourceGroup resource.
 
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
-        :param pulumi.Input[_builtins.str] resource_group_config: Resource group configuration.
+        :param pulumi.Input[_builtins.str] resource_group_config: The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_lists: Role List
         """
@@ -53,7 +53,7 @@ class DbResourceGroupArgs:
     @pulumi.getter(name="resourceGroupConfig")
     def resource_group_config(self) -> pulumi.Input[_builtins.str]:
         """
-        Resource group configuration.
+        The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         """
         return pulumi.get(self, "resource_group_config")
 
@@ -97,7 +97,7 @@ class _DbResourceGroupState:
         Input properties used for looking up and filtering DbResourceGroup resources.
 
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
-        :param pulumi.Input[_builtins.str] resource_group_config: Resource group configuration.
+        :param pulumi.Input[_builtins.str] resource_group_config: The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_lists: Role List
         """
@@ -126,7 +126,7 @@ class _DbResourceGroupState:
     @pulumi.getter(name="resourceGroupConfig")
     def resource_group_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource group configuration.
+        The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         """
         return pulumi.get(self, "resource_group_config")
 
@@ -239,7 +239,7 @@ class DbResourceGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
-        :param pulumi.Input[_builtins.str] resource_group_config: Resource group configuration.
+        :param pulumi.Input[_builtins.str] resource_group_config: The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_lists: Role List
         """
@@ -375,7 +375,7 @@ class DbResourceGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
-        :param pulumi.Input[_builtins.str] resource_group_config: Resource group configuration.
+        :param pulumi.Input[_builtins.str] resource_group_config: The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_lists: Role List
         """
@@ -415,7 +415,7 @@ class DbResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupConfig")
     def resource_group_config(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource group configuration.
+        The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
         """
         return pulumi.get(self, "resource_group_config")
 

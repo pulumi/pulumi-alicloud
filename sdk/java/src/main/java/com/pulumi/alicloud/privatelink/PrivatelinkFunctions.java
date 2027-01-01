@@ -12,6 +12,8 @@ import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceResourcesArgs
 import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceResourcesPlainArgs;
 import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
 import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersPlainArgs;
+import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesArgs;
+import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesPlainArgs;
 import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServicesArgs;
 import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServicesPlainArgs;
 import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointZonesArgs;
@@ -22,6 +24,7 @@ import com.pulumi.alicloud.privatelink.outputs.GetServiceResult;
 import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointConnectionsResult;
 import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointServiceResourcesResult;
 import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointServiceUsersResult;
+import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointServiceZonesResult;
 import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointServicesResult;
 import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointZonesResult;
 import com.pulumi.alicloud.privatelink.outputs.GetVpcEndpointsResult;
@@ -826,6 +829,11 @@ public final class PrivatelinkFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
      * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
      * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
      * import java.util.ArrayList;
@@ -841,11 +849,76 @@ public final class PrivatelinkFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
-     *             .serviceId("epsrv-gw81c6vxxxxxx")
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-users")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
      *             .build());
      * 
-     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.users()[0].id());
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(String.format("acs:ram:*:%s:*", current.id()))
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userId(exampleVpcEndpointServiceUser.userId())
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.applyValue(_example -> _example.users().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * List only the ARN-form whitelist entries of the endpoint service:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-user-arns")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
+     *             .build());
+     * 
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn("*")
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(exampleVpcEndpointServiceUser.userArn())
+     *             .userListType("UserARNs")
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserArn", example.applyValue(_example -> _example.users().get(0).userArn()));
      *     }
      * }
      * }
@@ -871,6 +944,11 @@ public final class PrivatelinkFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
      * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
      * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
      * import java.util.ArrayList;
@@ -886,11 +964,76 @@ public final class PrivatelinkFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
-     *             .serviceId("epsrv-gw81c6vxxxxxx")
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-users")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
      *             .build());
      * 
-     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.users()[0].id());
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(String.format("acs:ram:*:%s:*", current.id()))
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userId(exampleVpcEndpointServiceUser.userId())
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.applyValue(_example -> _example.users().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * List only the ARN-form whitelist entries of the endpoint service:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-user-arns")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
+     *             .build());
+     * 
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn("*")
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(exampleVpcEndpointServiceUser.userArn())
+     *             .userListType("UserARNs")
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserArn", example.applyValue(_example -> _example.users().get(0).userArn()));
      *     }
      * }
      * }
@@ -916,6 +1059,11 @@ public final class PrivatelinkFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
      * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
      * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
      * import java.util.ArrayList;
@@ -931,11 +1079,76 @@ public final class PrivatelinkFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
-     *             .serviceId("epsrv-gw81c6vxxxxxx")
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-users")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
      *             .build());
      * 
-     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.users()[0].id());
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(String.format("acs:ram:*:%s:*", current.id()))
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userId(exampleVpcEndpointServiceUser.userId())
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.applyValue(_example -> _example.users().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * List only the ARN-form whitelist entries of the endpoint service:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-user-arns")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
+     *             .build());
+     * 
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn("*")
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(exampleVpcEndpointServiceUser.userArn())
+     *             .userListType("UserARNs")
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserArn", example.applyValue(_example -> _example.users().get(0).userArn()));
      *     }
      * }
      * }
@@ -961,6 +1174,11 @@ public final class PrivatelinkFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
      * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
      * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
      * import java.util.ArrayList;
@@ -976,11 +1194,76 @@ public final class PrivatelinkFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
-     *             .serviceId("epsrv-gw81c6vxxxxxx")
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-users")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
      *             .build());
      * 
-     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.users()[0].id());
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(String.format("acs:ram:*:%s:*", current.id()))
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userId(exampleVpcEndpointServiceUser.userId())
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.applyValue(_example -> _example.users().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * List only the ARN-form whitelist entries of the endpoint service:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-user-arns")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
+     *             .build());
+     * 
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn("*")
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(exampleVpcEndpointServiceUser.userArn())
+     *             .userListType("UserARNs")
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserArn", example.applyValue(_example -> _example.users().get(0).userArn()));
      *     }
      * }
      * }
@@ -1006,6 +1289,11 @@ public final class PrivatelinkFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
      * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
      * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
      * import java.util.ArrayList;
@@ -1021,11 +1309,76 @@ public final class PrivatelinkFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
-     *             .serviceId("epsrv-gw81c6vxxxxxx")
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-users")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
      *             .build());
      * 
-     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.users()[0].id());
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(String.format("acs:ram:*:%s:*", current.id()))
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userId(exampleVpcEndpointServiceUser.userId())
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserId", example.applyValue(_example -> _example.users().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * List only the ARN-form whitelist entries of the endpoint service:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUser;
+     * import com.pulumi.alicloud.privatelink.VpcEndpointServiceUserArgs;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceUsersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+     *             .serviceDescription("tf-example-privatelink-user-arns")
+     *             .connectBandwidth(103)
+     *             .autoAcceptConnection(false)
+     *             .build());
+     * 
+     *         var exampleVpcEndpointServiceUser = new VpcEndpointServiceUser("exampleVpcEndpointServiceUser", VpcEndpointServiceUserArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn("*")
+     *             .build());
+     * 
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceUsers(GetVpcEndpointServiceUsersArgs.builder()
+     *             .serviceId(exampleVpcEndpointService.id())
+     *             .userArn(exampleVpcEndpointServiceUser.userArn())
+     *             .userListType("UserARNs")
+     *             .build());
+     * 
+     *         ctx.export("firstPrivatelinkVpcEndpointServiceUserArn", example.applyValue(_example -> _example.users().get(0).userArn()));
      *     }
      * }
      * }
@@ -1034,6 +1387,231 @@ public final class PrivatelinkFunctions {
      */
     public static CompletableFuture<GetVpcEndpointServiceUsersResult> getVpcEndpointServiceUsersPlain(GetVpcEndpointServiceUsersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:privatelink/getVpcEndpointServiceUsers:getVpcEndpointServiceUsers", TypeShape.of(GetVpcEndpointServiceUsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the availability zones of a PrivateLink VPC endpoint service, queried by the service ID.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs.builder()
+     *             .serviceId("epsrv-hp3vpxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("privatelinkVpcEndpointServiceZones", example.zones());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVpcEndpointServiceZonesResult> getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs args) {
+        return getVpcEndpointServiceZones(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the availability zones of a PrivateLink VPC endpoint service, queried by the service ID.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs.builder()
+     *             .serviceId("epsrv-hp3vpxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("privatelinkVpcEndpointServiceZones", example.zones());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVpcEndpointServiceZonesResult> getVpcEndpointServiceZonesPlain(GetVpcEndpointServiceZonesPlainArgs args) {
+        return getVpcEndpointServiceZonesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the availability zones of a PrivateLink VPC endpoint service, queried by the service ID.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs.builder()
+     *             .serviceId("epsrv-hp3vpxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("privatelinkVpcEndpointServiceZones", example.zones());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVpcEndpointServiceZonesResult> getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:privatelink/getVpcEndpointServiceZones:getVpcEndpointServiceZones", TypeShape.of(GetVpcEndpointServiceZonesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the availability zones of a PrivateLink VPC endpoint service, queried by the service ID.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs.builder()
+     *             .serviceId("epsrv-hp3vpxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("privatelinkVpcEndpointServiceZones", example.zones());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVpcEndpointServiceZonesResult> getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:privatelink/getVpcEndpointServiceZones:getVpcEndpointServiceZones", TypeShape.of(GetVpcEndpointServiceZonesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the availability zones of a PrivateLink VPC endpoint service, queried by the service ID.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.privatelink.PrivatelinkFunctions;
+     * import com.pulumi.alicloud.privatelink.inputs.GetVpcEndpointServiceZonesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PrivatelinkFunctions.getVpcEndpointServiceZones(GetVpcEndpointServiceZonesArgs.builder()
+     *             .serviceId("epsrv-hp3vpxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("privatelinkVpcEndpointServiceZones", example.zones());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVpcEndpointServiceZonesResult> getVpcEndpointServiceZonesPlain(GetVpcEndpointServiceZonesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:privatelink/getVpcEndpointServiceZones:getVpcEndpointServiceZones", TypeShape.of(GetVpcEndpointServiceZonesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Private Link Vpc Endpoint Services of the current Alibaba Cloud user.

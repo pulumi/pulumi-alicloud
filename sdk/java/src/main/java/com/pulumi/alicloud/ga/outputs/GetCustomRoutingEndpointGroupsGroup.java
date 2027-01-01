@@ -17,12 +17,12 @@ public final class GetCustomRoutingEndpointGroupsGroup {
      */
     private String acceleratorId;
     /**
-     * @return The name of the endpoint group.
+     * @return (String) The name of the endpoint group.
      * 
      */
     private String customRoutingEndpointGroupName;
     /**
-     * @return The description of the endpoint group.
+     * @return (String) The description of the endpoint group.
      * 
      */
     private String description;
@@ -32,22 +32,22 @@ public final class GetCustomRoutingEndpointGroupsGroup {
      */
     private String endpointGroupId;
     /**
-     * @return The list of endpoint group IP addresses.
+     * @return (List) The list of endpoint group IP addresses.
      * 
      */
     private List<String> endpointGroupIpLists;
     /**
-     * @return The ID of the region where the endpoint group is created.
+     * @return (String) The ID of the region where the endpoint group is created.
      * 
      */
     private String endpointGroupRegion;
     /**
-     * @return The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+     * @return (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
      * 
      */
     private List<String> endpointGroupUnconfirmedIpLists;
     /**
-     * @return The id of the Custom Routing Endpoint Group.
+     * @return (String) The id of the Custom Routing Endpoint Group.
      * 
      */
     private String id;
@@ -71,14 +71,14 @@ public final class GetCustomRoutingEndpointGroupsGroup {
         return this.acceleratorId;
     }
     /**
-     * @return The name of the endpoint group.
+     * @return (String) The name of the endpoint group.
      * 
      */
     public String customRoutingEndpointGroupName() {
         return this.customRoutingEndpointGroupName;
     }
     /**
-     * @return The description of the endpoint group.
+     * @return (String) The description of the endpoint group.
      * 
      */
     public String description() {
@@ -92,28 +92,28 @@ public final class GetCustomRoutingEndpointGroupsGroup {
         return this.endpointGroupId;
     }
     /**
-     * @return The list of endpoint group IP addresses.
+     * @return (List) The list of endpoint group IP addresses.
      * 
      */
     public List<String> endpointGroupIpLists() {
         return this.endpointGroupIpLists;
     }
     /**
-     * @return The ID of the region where the endpoint group is created.
+     * @return (String) The ID of the region where the endpoint group is created.
      * 
      */
     public String endpointGroupRegion() {
         return this.endpointGroupRegion;
     }
     /**
-     * @return The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+     * @return (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
      * 
      */
     public List<String> endpointGroupUnconfirmedIpLists() {
         return this.endpointGroupUnconfirmedIpLists;
     }
     /**
-     * @return The id of the Custom Routing Endpoint Group.
+     * @return (String) The id of the Custom Routing Endpoint Group.
      * 
      */
     public String id() {

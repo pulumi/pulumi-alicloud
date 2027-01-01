@@ -212,14 +212,14 @@ public class Environment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dropMetrics);
     }
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="environmentId", refs={String.class}, tree="[0]")
     private Output<String> environmentId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> environmentId() {
@@ -244,6 +244,13 @@ public class Environment extends com.pulumi.resources.CustomResource {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      * 
      */
     @Export(name="environmentSubType", refs={String.class}, tree="[0]")
@@ -254,20 +261,27 @@ public class Environment extends com.pulumi.resources.CustomResource {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      * 
      */
     public Output<String> environmentSubType() {
         return this.environmentSubType;
     }
     /**
-     * Type of environment.
+     * Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      * 
      */
     @Export(name="environmentType", refs={String.class}, tree="[0]")
     private Output<String> environmentType;
 
     /**
-     * @return Type of environment.
+     * @return Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      * 
      */
     public Output<String> environmentType() {
@@ -275,9 +289,6 @@ public class Environment extends com.pulumi.resources.CustomResource {
     }
     /**
      * Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      * 
      */
     @Export(name="managedType", refs={String.class}, tree="[0]")
@@ -285,9 +296,6 @@ public class Environment extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      * 
      */
     public Output<String> managedType() {

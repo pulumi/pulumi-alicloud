@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceAttachmentsAttachment {
     /**
-     * @return The domain of the instance attachment.
+     * @return (String) The domain of the instance attachment.
      * 
      */
     private String domain;
     /**
-     * @return The access endpoint of the instance attachment.
+     * @return (String) The access endpoint of the instance attachment.
      * 
      */
     private String endpoint;
     /**
-     * @return The resource ID, the value is same as &#34;instanceName&#34;.
+     * @return (String) The resource ID, the value is same as &#34;`instanceName`&#34;.
      * 
      */
     private String id;
@@ -31,38 +31,38 @@ public final class GetInstanceAttachmentsAttachment {
      */
     private String instanceName;
     /**
-     * @return The region of the instance attachment.
+     * @return (String) The region of the instance attachment.
      * 
      */
     private String region;
     /**
-     * @return The ID of attaching VPC to instance.
+     * @return (String) The ID of attaching VPC to instance.
      * 
      */
     private String vpcId;
     /**
-     * @return The name of attaching VPC to instance.
+     * @return (String) The name of attaching VPC to instance.
      * 
      */
     private String vpcName;
 
     private GetInstanceAttachmentsAttachment() {}
     /**
-     * @return The domain of the instance attachment.
+     * @return (String) The domain of the instance attachment.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return The access endpoint of the instance attachment.
+     * @return (String) The access endpoint of the instance attachment.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return The resource ID, the value is same as &#34;instanceName&#34;.
+     * @return (String) The resource ID, the value is same as &#34;`instanceName`&#34;.
      * 
      */
     public String id() {
@@ -76,21 +76,21 @@ public final class GetInstanceAttachmentsAttachment {
         return this.instanceName;
     }
     /**
-     * @return The region of the instance attachment.
+     * @return (String) The region of the instance attachment.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return The ID of attaching VPC to instance.
+     * @return (String) The ID of attaching VPC to instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The name of attaching VPC to instance.
+     * @return (String) The name of attaching VPC to instance.
      * 
      */
     public String vpcName() {

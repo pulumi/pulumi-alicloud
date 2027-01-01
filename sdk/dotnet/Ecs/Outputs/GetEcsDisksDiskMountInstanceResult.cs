@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsDisksDiskMountInstanceResult
     {
         /// <summary>
-        /// A mount of time.
+        /// (String) A mount of time.
         /// </summary>
         public readonly string AttachedTime;
         /// <summary>
-        /// The mount point of the disk.
+        /// (String) The mount point of the disk.
         /// </summary>
         public readonly string Device;
         /// <summary>

@@ -16,14 +16,14 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
     public static final ClusterDbRevisionVersionListArgs Empty = new ClusterDbRevisionVersionListArgs();
 
     /**
-     * (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     @Import(name="releaseNote")
     private @Nullable Output<String> releaseNote;
 
     /**
-     * @return (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * @return (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     public Optional<Output<String>> releaseNote() {
@@ -31,14 +31,14 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
     }
 
     /**
-     * (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+     * (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
      * 
      */
     @Import(name="releaseType")
     private @Nullable Output<String> releaseType;
 
     /**
-     * @return (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+     * @return (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
      * 
      */
     public Optional<Output<String>> releaseType() {
@@ -46,14 +46,14 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
     }
 
     /**
-     * (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     @Import(name="revisionVersionCode")
     private @Nullable Output<String> revisionVersionCode;
 
     /**
-     * @return (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * @return (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     public Optional<Output<String>> revisionVersionCode() {
@@ -61,14 +61,14 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
     }
 
     /**
-     * (Available since v1.216.0) The revision version number of the database engine.
+     * (String, Available since v1.216.0) The revision version number of the database engine.
      * 
      */
     @Import(name="revisionVersionName")
     private @Nullable Output<String> revisionVersionName;
 
     /**
-     * @return (Available since v1.216.0) The revision version number of the database engine.
+     * @return (String, Available since v1.216.0) The revision version number of the database engine.
      * 
      */
     public Optional<Output<String>> revisionVersionName() {
@@ -103,7 +103,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param releaseNote (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+         * @param releaseNote (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param releaseNote (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+         * @param releaseNote (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param releaseType (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+         * @param releaseType (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param releaseType (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+         * @param releaseType (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param revisionVersionCode (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+         * @param revisionVersionCode (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param revisionVersionCode (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+         * @param revisionVersionCode (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param revisionVersionName (Available since v1.216.0) The revision version number of the database engine.
+         * @param revisionVersionName (String, Available since v1.216.0) The revision version number of the database engine.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ClusterDbRevisionVersionListArgs extends com.pulumi.resources
         }
 
         /**
-         * @param revisionVersionName (Available since v1.216.0) The revision version number of the database engine.
+         * @param revisionVersionName (String, Available since v1.216.0) The revision version number of the database engine.
          * 
          * @return builder
          * 

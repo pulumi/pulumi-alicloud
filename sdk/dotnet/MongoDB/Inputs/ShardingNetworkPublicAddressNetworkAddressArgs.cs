@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
     public sealed class ShardingNetworkPublicAddressNetworkAddressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The remaining duration of the classic network address. Unit: `Seconds`.
+        /// (String) The remaining duration of the classic network address. Unit: `Seconds`.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
 
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The endpoint of the instance.
+        /// (String) The endpoint of the instance.
         /// </summary>
         [Input("networkAddress")]
         public Input<string>? NetworkAddress { get; set; }
 
         /// <summary>
-        /// The network type.
+        /// (String) The network type.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
@@ -43,31 +43,31 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
         public Input<string>? NodeId { get; set; }
 
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
 
         /// <summary>
-        /// The port number.
+        /// (String) The port number.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The vSwitch ID of the VPC.
+        /// (String) The vSwitch ID of the VPC.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

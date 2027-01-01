@@ -27,35 +27,35 @@ public final class ImageDiskDeviceMapping {
      */
     private @Nullable String diskType;
     /**
-     * @return Image format.
+     * @return (String) Image format.
      * 
      */
     private @Nullable String format;
     /**
-     * @return Import the bucket of the OSS to which the image belongs.
+     * @return (String) Import the bucket of the OSS to which the image belongs.
      * 
      */
     private @Nullable String importOssBucket;
     /**
-     * @return Import the object of the OSS to which the image file belongs.
+     * @return (String) Import the object of the OSS to which the image file belongs.
      * 
      */
     private @Nullable String importOssObject;
     /**
-     * @return Copy the progress of the task.
+     * @return (String) Copy the progress of the task.
      * 
      */
     private @Nullable String progress;
     /**
-     * @return For an image being replicated, return the remaining time of the replication task, in seconds.
+     * @return (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
      * 
      */
     private @Nullable Integer remainTime;
     /**
      * @return The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
      * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-     * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-     * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+     * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+     * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
      * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
      * 
      */
@@ -86,35 +86,35 @@ public final class ImageDiskDeviceMapping {
         return Optional.ofNullable(this.diskType);
     }
     /**
-     * @return Image format.
+     * @return (String) Image format.
      * 
      */
     public Optional<String> format() {
         return Optional.ofNullable(this.format);
     }
     /**
-     * @return Import the bucket of the OSS to which the image belongs.
+     * @return (String) Import the bucket of the OSS to which the image belongs.
      * 
      */
     public Optional<String> importOssBucket() {
         return Optional.ofNullable(this.importOssBucket);
     }
     /**
-     * @return Import the object of the OSS to which the image file belongs.
+     * @return (String) Import the object of the OSS to which the image file belongs.
      * 
      */
     public Optional<String> importOssObject() {
         return Optional.ofNullable(this.importOssObject);
     }
     /**
-     * @return Copy the progress of the task.
+     * @return (String) Copy the progress of the task.
      * 
      */
     public Optional<String> progress() {
         return Optional.ofNullable(this.progress);
     }
     /**
-     * @return For an image being replicated, return the remaining time of the replication task, in seconds.
+     * @return (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
      * 
      */
     public Optional<Integer> remainTime() {
@@ -123,8 +123,8 @@ public final class ImageDiskDeviceMapping {
     /**
      * @return The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
      * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-     * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-     * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+     * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+     * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
      * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
      * 
      */

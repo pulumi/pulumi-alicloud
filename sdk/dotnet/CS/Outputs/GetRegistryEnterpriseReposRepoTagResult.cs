@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetRegistryEnterpriseReposRepoTagResult
     {
         /// <summary>
-        /// The digest of the image.
+        /// (String) The digest of the image.
         /// </summary>
         public readonly string Digest;
         /// <summary>
-        /// The time when the image was created.
+        /// (String) The time when the image was created.
         /// </summary>
         public readonly string ImageCreate;
         /// <summary>
-        /// The ID of the image.
+        /// (String) The ID of the image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The size of the image.
+        /// (Int) The size of the image.
         /// </summary>
         public readonly int ImageSize;
         /// <summary>
-        /// The time when the image was last updated.
+        /// (String) The time when the image was last updated.
         /// </summary>
         public readonly string ImageUpdate;
         /// <summary>
-        /// The status of the image.
+        /// (String) The status of the image.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The tag of the image.
+        /// (String) The tag of the image.
         /// </summary>
         public readonly string Tag;
 

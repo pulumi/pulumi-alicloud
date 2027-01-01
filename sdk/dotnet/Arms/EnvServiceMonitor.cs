@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ConfigYaml { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Output("envServiceMonitorName")]
         public Output<string> EnvServiceMonitorName { get; private set; } = null!;
@@ -206,13 +206,13 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> EnvironmentId { get; private set; } = null!;
 
         /// <summary>
-        /// The namespace where the resource is located.
+        /// (String) The namespace where the resource is located.
         /// </summary>
         [Output("namespace")]
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// Status: run, stop.
+        /// (String) Status: run, stop.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -302,7 +302,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ConfigYaml { get; set; }
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Input("envServiceMonitorName")]
         public Input<string>? EnvServiceMonitorName { get; set; }
@@ -314,13 +314,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? EnvironmentId { get; set; }
 
         /// <summary>
-        /// The namespace where the resource is located.
+        /// (String) The namespace where the resource is located.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// Status: run, stop.
+        /// (String) Status: run, stop.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

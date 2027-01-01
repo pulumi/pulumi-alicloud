@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetTrafficMirrorFiltersFilterResult
     {
         /// <summary>
-        /// The ID of the Traffic Mirror Filter.
+        /// (String) The ID of the Traffic Mirror Filter.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The description of the filter.
+        /// (String) The description of the filter.
         /// </summary>
         public readonly string TrafficMirrorFilterDescription;
         /// <summary>
-        /// The ID of the filter.
+        /// (String) The ID of the filter.
         /// </summary>
         public readonly string TrafficMirrorFilterId;
         /// <summary>

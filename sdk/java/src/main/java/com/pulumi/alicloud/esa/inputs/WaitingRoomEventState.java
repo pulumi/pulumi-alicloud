@@ -272,14 +272,14 @@ public final class WaitingRoomEventState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+     * (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
      * 
      */
     @Import(name="waitingRoomEventId")
     private @Nullable Output<Integer> waitingRoomEventId;
 
     /**
-     * @return The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+     * @return (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
      * 
      */
     public Optional<Output<Integer>> waitingRoomEventId() {
@@ -733,7 +733,7 @@ public final class WaitingRoomEventState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param waitingRoomEventId The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+         * @param waitingRoomEventId (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
          * 
          * @return builder
          * 
@@ -744,7 +744,7 @@ public final class WaitingRoomEventState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param waitingRoomEventId The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+         * @param waitingRoomEventId (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
          * 
          * @return builder
          * 

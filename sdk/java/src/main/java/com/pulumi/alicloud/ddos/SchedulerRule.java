@@ -90,14 +90,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ddos/schedulerRule:SchedulerRule")
 public class SchedulerRule extends com.pulumi.resources.CustomResource {
     /**
-     * The cname is the traffic scheduler corresponding to rules.
+     * (String) The cname is the traffic scheduler corresponding to rules.
      * 
      */
     @Export(name="cname", refs={String.class}, tree="[0]")
     private Output<String> cname;
 
     /**
-     * @return The cname is the traffic scheduler corresponding to rules.
+     * @return (String) The cname is the traffic scheduler corresponding to rules.
      * 
      */
     public Output<String> cname() {

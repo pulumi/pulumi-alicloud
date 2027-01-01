@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetPbrRouteEntriesEntryResult
     {
         /// <summary>
-        /// The creation time of the VPN Pbr Route Entry.
+        /// (String) The creation time of the VPN Pbr Route Entry.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The id of the vpn pbr route entry. The value formats as `&lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;`.
+        /// (String) The id of the vpn pbr route entry. The value formats as `&lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The next hop of the policy-based route.
+        /// (String) The next hop of the policy-based route.
         /// </summary>
         public readonly string NextHop;
         /// <summary>
-        /// The destination CIDR block of the policy-based route.
+        /// (String) The destination CIDR block of the policy-based route.
         /// </summary>
         public readonly string RouteDest;
         /// <summary>
-        /// The source CIDR block of the policy-based route.
+        /// (String) The source CIDR block of the policy-based route.
         /// </summary>
         public readonly string RouteSource;
         /// <summary>
-        /// The status of the VPN Pbr Route Entry.
+        /// (String) The status of the VPN Pbr Route Entry.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string VpnGatewayId;
         /// <summary>
-        /// The weight of the policy-based route. Valid values: 0 and 100.
+        /// (Int) The weight of the policy-based route. Valid values: `0` and `100`.
         /// </summary>
         public readonly int Weight;
 

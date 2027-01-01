@@ -19,7 +19,9 @@ namespace Pulumi.AliCloud.Pvtz.Inputs
         public Input<string> RegionId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+        /// The ID of the VPC.
+        /// 
+        /// &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
         /// </summary>
         [Input("vpcId", required: true)]
         public Input<string> VpcId { get; set; } = null!;

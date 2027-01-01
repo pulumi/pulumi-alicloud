@@ -26,6 +26,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** The `valueWo` and `valueWoVersion` arguments require Terraform v1.11.0 or later. When `valueWo` is in use, `value` reads back empty because it is not stored in the state or plan.
  * 
+ * &gt; **NOTE:** The `value` and `constraints` arguments use different encodings. `value` is a plain string; when `type` is `StringList`, separate the elements with commas (for example, `cn-hangzhou,cn-beijing` contains two elements) instead of encoding them as a JSON array string. `constraints` is a JSON-encoded string object, which can be built with `jsonencode({...})` in HCL.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -74,6 +76,54 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### StringList Usage With Constraints
+ * 
+ * The following example creates a `StringList` parameter whose value contains two regions and sets `constraints` as a JSON-encoded string object.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.oos.Parameter;
+ * import com.pulumi.alicloud.oos.ParameterArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var stringList = new Parameter("stringList", ParameterArgs.builder()
+ *             .parameterName("my-RegionList")
+ *             .type("StringList")
+ *             .value("cn-hangzhou,cn-beijing")
+ *             .constraints(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("AllowedValues", jsonArray(
+ *                         "cn-hangzhou", 
+ *                         "cn-beijing"
+ *                     )),
+ *                     jsonProperty("AllowedPattern", "^cn-[a-z-]+(,cn-[a-z-]+)*$")
+ *                 )))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * In this example, `value` is the comma-separated string `cn-hangzhou,cn-beijing` (two elements), and `constraints` is a JSON string object validated by the OOS service. An invalid value is `value = &#34;cn-hangzhou,invalid-region&#34;`, which does not satisfy the configured `constraints`. Do not use `value = jsonencode([&#34;cn-hangzhou&#34;, &#34;cn-beijing&#34;])`: `jsonencode` produces a JSON array string such as `[&#34;cn-hangzhou&#34;,&#34;cn-beijing&#34;]`, which is not the comma-separated `StringList` encoding.
+ * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
  * ## Import
@@ -88,7 +138,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:oos/parameter:Parameter")
 public class Parameter extends com.pulumi.resources.CustomResource {
     /**
-     * The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -99,7 +149,7 @@ public class Parameter extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> constraints;
 
     /**
-     * @return The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * @return The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -180,14 +230,14 @@ public class Parameter extends com.pulumi.resources.CustomResource {
         return this.type;
     }
     /**
-     * The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = &#34;StringList&#34;`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      * 
      */
     @Export(name="value", refs={String.class}, tree="[0]")
     private Output<String> value;
 
     /**
-     * @return The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * @return The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = &#34;StringList&#34;`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      * 
      */
     public Output<String> value() {
@@ -210,14 +260,14 @@ public class Parameter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.valueWo);
     }
     /**
-     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      * 
      */
     @Export(name="valueWoVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> valueWoVersion;
 
     /**
-     * @return The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * @return The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      * 
      */
     public Output<Optional<Integer>> valueWoVersion() {

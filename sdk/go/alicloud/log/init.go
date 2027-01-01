@@ -49,6 +49,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Resource{}
 	case "alicloud:log/resourceRecord:ResourceRecord":
 		r = &ResourceRecord{}
+	case "alicloud:log/savedSearch:SavedSearch":
+		r = &SavedSearch{}
 	case "alicloud:log/store:Store":
 		r = &Store{}
 	case "alicloud:log/storeIndex:StoreIndex":
@@ -134,6 +136,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"log/resourceRecord",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"log/savedSearch",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

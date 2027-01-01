@@ -48,14 +48,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+     * Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
      * 
      */
     @Import(name="bandWidth")
     private @Nullable Output<Integer> bandWidth;
 
     /**
-     * @return Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+     * @return Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
      * 
      */
     public Optional<Output<Integer>> bandWidth() {
@@ -78,14 +78,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+     * Whether to use log audit. Valid values: `true`, `false`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
      * 
      */
     @Import(name="cfwLog")
     private @Nullable Output<Boolean> cfwLog;
 
     /**
-     * @return Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+     * @return Whether to use log audit. Valid values: `true`, `false`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
      * 
      */
     public Optional<Output<Boolean>> cfwLog() {
@@ -93,14 +97,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+     * The log storage capacity.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
      * 
      */
     @Import(name="cfwLogStorage")
     private @Nullable Output<Integer> cfwLogStorage;
 
     /**
-     * @return The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+     * @return The log storage capacity.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
      * 
      */
     public Optional<Output<Integer>> cfwLogStorage() {
@@ -108,14 +116,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time.
+     * (String) The creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -123,14 +131,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The end time.
+     * (String) The end time.
      * 
      */
     @Import(name="endTime")
     private @Nullable Output<String> endTime;
 
     /**
-     * @return The end time.
+     * @return (String) The end time.
      * 
      */
     public Optional<Output<String>> endTime() {
@@ -168,14 +176,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of public IPs that can be protected. Valid values: 20 to 4000.
+     * The number of public IPs that can be protected. Valid values: `20` to `4000`.
      * 
      */
     @Import(name="ipNumber")
     private @Nullable Output<Integer> ipNumber;
 
     /**
-     * @return The number of public IPs that can be protected. Valid values: 20 to 4000.
+     * @return The number of public IPs that can be protected. Valid values: `20` to `4000`.
      * 
      */
     public Optional<Output<Integer>> ipNumber() {
@@ -198,14 +206,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -213,14 +225,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -228,14 +244,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+     * The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+     * @return The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -243,14 +263,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The release time.
+     * (String) The release time.
      * 
      */
     @Import(name="releaseTime")
     private @Nullable Output<String> releaseTime;
 
     /**
-     * @return The release time.
+     * @return (String) The release time.
      * 
      */
     public Optional<Output<String>> releaseTime() {
@@ -279,16 +299,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-     * **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     @Import(name="renewalDuration")
     private @Nullable Output<Integer> renewalDuration;
 
     /**
-     * @return Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-     * **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * @return Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     public Optional<Output<Integer>> renewalDuration() {
@@ -315,7 +337,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - `AutoRenewal`: Auto renewal.
      * - `ManualRenewal`: Manual renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-     *   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+     * 
+     * &gt; **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
      * 
      */
     @Import(name="renewalStatus")
@@ -326,7 +349,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - `AutoRenewal`: Auto renewal.
      * - `ManualRenewal`: Manual renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-     *   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+     * 
+     * &gt; **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
      * 
      */
     public Optional<Output<String>> renewalStatus() {
@@ -334,14 +358,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+     * Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<String> spec;
 
     /**
-     * @return Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+     * @return Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
      * 
      */
     public Optional<Output<String>> spec() {
@@ -349,14 +373,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of Cloud Firewall Instance.
+     * (String) The status of Cloud Firewall Instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Cloud Firewall Instance.
+     * @return (String) The status of Cloud Firewall Instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -364,14 +388,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.232.0) The user status of Cloud Firewall Instance.
+     * (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
      * 
      */
     @Import(name="userStatus")
     private @Nullable Output<Boolean> userStatus;
 
     /**
-     * @return (Available since v1.232.0) The user status of Cloud Firewall Instance.
+     * @return (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
      * 
      */
     public Optional<Output<Boolean>> userStatus() {
@@ -467,7 +491,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandWidth Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+         * @param bandWidth Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -478,7 +502,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandWidth Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+         * @param bandWidth Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -509,7 +533,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cfwLog Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+         * @param cfwLog Whether to use log audit. Valid values: `true`, `false`.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
          * 
          * @return builder
          * 
@@ -520,7 +546,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cfwLog Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+         * @param cfwLog Whether to use log audit. Valid values: `true`, `false`.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
          * 
          * @return builder
          * 
@@ -530,7 +558,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cfwLogStorage The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+         * @param cfwLogStorage The log storage capacity.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
          * 
          * @return builder
          * 
@@ -541,7 +571,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cfwLogStorage The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+         * @param cfwLogStorage The log storage capacity.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
          * 
          * @return builder
          * 
@@ -551,7 +583,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (String) The creation time.
          * 
          * @return builder
          * 
@@ -562,7 +594,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (String) The creation time.
          * 
          * @return builder
          * 
@@ -572,7 +604,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime The end time.
+         * @param endTime (String) The end time.
          * 
          * @return builder
          * 
@@ -583,7 +615,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime The end time.
+         * @param endTime (String) The end time.
          * 
          * @return builder
          * 
@@ -635,7 +667,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipNumber The number of public IPs that can be protected. Valid values: 20 to 4000.
+         * @param ipNumber The number of public IPs that can be protected. Valid values: `20` to `4000`.
          * 
          * @return builder
          * 
@@ -646,7 +678,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipNumber The number of public IPs that can be protected. Valid values: 20 to 4000.
+         * @param ipNumber The number of public IPs that can be protected. Valid values: `20` to `4000`.
          * 
          * @return builder
          * 
@@ -677,7 +709,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
          * 
          * @return builder
          * 
@@ -688,7 +722,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
          * 
          * @return builder
          * 
@@ -698,7 +734,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+         * 
+         * &gt; **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -709,7 +747,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+         * 
+         * &gt; **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -719,7 +759,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+         * @param period The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+         * 
+         * &gt; **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
          * 
          * @return builder
          * 
@@ -730,7 +772,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+         * @param period The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+         * 
+         * &gt; **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
          * 
          * @return builder
          * 
@@ -740,7 +784,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param releaseTime The release time.
+         * @param releaseTime (String) The release time.
          * 
          * @return builder
          * 
@@ -751,7 +795,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param releaseTime The release time.
+         * @param releaseTime (String) The release time.
          * 
          * @return builder
          * 
@@ -788,8 +832,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDuration Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-         * **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+         * @param renewalDuration Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+         * 
+         * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -800,8 +845,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDuration Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-         * **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+         * @param renewalDuration Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+         * 
+         * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -836,7 +882,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - `AutoRenewal`: Auto renewal.
          * - `ManualRenewal`: Manual renewal.
          * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-         *   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+         * 
+         * &gt; **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
          * 
          * @return builder
          * 
@@ -851,7 +898,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - `AutoRenewal`: Auto renewal.
          * - `ManualRenewal`: Manual renewal.
          * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-         *   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+         * 
+         * &gt; **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
          * 
          * @return builder
          * 
@@ -861,7 +909,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+         * @param spec Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
          * 
          * @return builder
          * 
@@ -872,7 +920,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+         * @param spec Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
          * 
          * @return builder
          * 
@@ -882,7 +930,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of Cloud Firewall Instance.
+         * @param status (String) The status of Cloud Firewall Instance.
          * 
          * @return builder
          * 
@@ -893,7 +941,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of Cloud Firewall Instance.
+         * @param status (String) The status of Cloud Firewall Instance.
          * 
          * @return builder
          * 
@@ -903,7 +951,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userStatus (Available since v1.232.0) The user status of Cloud Firewall Instance.
+         * @param userStatus (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
          * 
          * @return builder
          * 
@@ -914,7 +962,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userStatus (Available since v1.232.0) The user status of Cloud Firewall Instance.
+         * @param userStatus (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
          * 
          * @return builder
          * 

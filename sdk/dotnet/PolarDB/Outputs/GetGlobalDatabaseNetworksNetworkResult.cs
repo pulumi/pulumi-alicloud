@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetGlobalDatabaseNetworksNetworkResult
     {
         /// <summary>
-        /// The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGlobalDatabaseNetworksNetworkDbClusterResult> DbClusters;
         /// <summary>
-        /// The type of the database engine. Only MySQL is supported.
+        /// (String) The type of the database engine. Only MySQL is supported.
         /// </summary>
         public readonly string DbType;
         /// <summary>
-        /// The version number of the database engine. Only the 8.0 version is supported.
+        /// (String) The version number of the database engine. Only the 8.0 version is supported.
         /// </summary>
         public readonly string DbVersion;
         /// <summary>
@@ -38,7 +38,11 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly string GdnId;
         /// <summary>
-        /// The ID of the Global Database Network.
+        /// (String, Available since v2.8.0) The version of the Global Database Network.
+        /// </summary>
+        public readonly string GdnVersion;
+        /// <summary>
+        /// (String) The ID of the Global Database Network.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -60,6 +64,8 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
 
             string gdnId,
 
+            string gdnVersion,
+
             string id,
 
             string status)
@@ -70,6 +76,7 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
             DbVersion = dbVersion;
             Description = description;
             GdnId = gdnId;
+            GdnVersion = gdnVersion;
             Id = id;
             Status = status;
         }

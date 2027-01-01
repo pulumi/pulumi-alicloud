@@ -33,14 +33,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The capture image.
+     * (Int) The capture image.
      * 
      */
     @Import(name="captureImage")
     private @Nullable Output<Integer> captureImage;
 
     /**
-     * @return The capture image.
+     * @return (Int) The capture image.
      * 
      */
     public Optional<Output<Integer>> captureImage() {
@@ -48,14 +48,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The capture interval.
+     * (Int) The capture interval.
      * 
      */
     @Import(name="captureInterval")
     private @Nullable Output<Integer> captureInterval;
 
     /**
-     * @return The capture interval.
+     * @return (Int) The capture interval.
      * 
      */
     public Optional<Output<Integer>> captureInterval() {
@@ -63,14 +63,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The capture oss bucket.
+     * (String) The capture oss bucket.
      * 
      */
     @Import(name="captureOssBucket")
     private @Nullable Output<String> captureOssBucket;
 
     /**
-     * @return The capture oss bucket.
+     * @return (String) The capture oss bucket.
      * 
      */
     public Optional<Output<String>> captureOssBucket() {
@@ -78,14 +78,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The capture oss path.
+     * (String) The capture oss path.
      * 
      */
     @Import(name="captureOssPath")
     private @Nullable Output<String> captureOssPath;
 
     /**
-     * @return The capture oss path.
+     * @return (String) The capture oss path.
      * 
      */
     public Optional<Output<String>> captureOssPath() {
@@ -93,14 +93,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The capture video.
+     * (Int) The capture video.
      * 
      */
     @Import(name="captureVideo")
     private @Nullable Output<Integer> captureVideo;
 
     /**
-     * @return The capture video.
+     * @return (Int) The capture video.
      * 
      */
     public Optional<Output<Integer>> captureVideo() {
@@ -168,14 +168,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable on-demand streaming. Default value:`false`.
+     * (Bool) Whether to enable on-demand streaming. Default value: `false`.
      * 
      */
     @Import(name="lazyPull")
     private @Nullable Output<Boolean> lazyPull;
 
     /**
-     * @return Whether to enable on-demand streaming. Default value:`false`.
+     * @return (Bool) Whether to enable on-demand streaming. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> lazyPull() {
@@ -228,14 +228,14 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to open Group. Valid values: `on`,`off`.
+     * (Bool) Whether to open Group. Valid values: `on`,`off`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Boolean> status;
 
     /**
-     * @return Whether to open Group. Valid values: `on`,`off`.
+     * @return (Bool) Whether to open Group. Valid values: `on`,`off`.
      * 
      */
     public Optional<Output<Boolean>> status() {
@@ -302,7 +302,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureImage The capture image.
+         * @param captureImage (Int) The capture image.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureImage The capture image.
+         * @param captureImage (Int) The capture image.
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureInterval The capture interval.
+         * @param captureInterval (Int) The capture interval.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureInterval The capture interval.
+         * @param captureInterval (Int) The capture interval.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureOssBucket The capture oss bucket.
+         * @param captureOssBucket (String) The capture oss bucket.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureOssBucket The capture oss bucket.
+         * @param captureOssBucket (String) The capture oss bucket.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureOssPath The capture oss path.
+         * @param captureOssPath (String) The capture oss path.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureOssPath The capture oss path.
+         * @param captureOssPath (String) The capture oss path.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureVideo The capture video.
+         * @param captureVideo (Int) The capture video.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param captureVideo The capture video.
+         * @param captureVideo (Int) The capture video.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lazyPull Whether to enable on-demand streaming. Default value:`false`.
+         * @param lazyPull (Bool) Whether to enable on-demand streaming. Default value: `false`.
          * 
          * @return builder
          * 
@@ -502,7 +502,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lazyPull Whether to enable on-demand streaming. Default value:`false`.
+         * @param lazyPull (Bool) Whether to enable on-demand streaming. Default value: `false`.
          * 
          * @return builder
          * 
@@ -575,7 +575,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Whether to open Group. Valid values: `on`,`off`.
+         * @param status (Bool) Whether to open Group. Valid values: `on`,`off`.
          * 
          * @return builder
          * 
@@ -586,7 +586,7 @@ public final class SystemGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Whether to open Group. Valid values: `on`,`off`.
+         * @param status (Bool) Whether to open Group. Valid values: `on`,`off`.
          * 
          * @return builder
          * 

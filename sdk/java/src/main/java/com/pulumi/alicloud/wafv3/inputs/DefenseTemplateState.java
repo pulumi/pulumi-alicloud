@@ -33,14 +33,14 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Template ID
+     * (Int) Template ID
      * 
      */
     @Import(name="defenseTemplateId")
     private @Nullable Output<Integer> defenseTemplateId;
 
     /**
-     * @return Template ID
+     * @return (Int) Template ID
      * 
      */
     public Optional<Output<Integer>> defenseTemplateId() {
@@ -173,8 +173,6 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
 
     /**
      * The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      * 
      */
     @Import(name="templateType")
@@ -182,8 +180,6 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      * 
      */
     public Optional<Output<String>> templateType() {
@@ -246,7 +242,7 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param defenseTemplateId Template ID
+         * @param defenseTemplateId (Int) Template ID
          * 
          * @return builder
          * 
@@ -257,7 +253,7 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param defenseTemplateId Template ID
+         * @param defenseTemplateId (Int) Template ID
          * 
          * @return builder
          * 
@@ -460,8 +456,6 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param templateType The type of the protection rule template. Valid values:
-         * - **user_default:** default template.
-         * - **user_custom:** custom template.
          * 
          * @return builder
          * 
@@ -473,8 +467,6 @@ public final class DefenseTemplateState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param templateType The type of the protection rule template. Valid values:
-         * - **user_default:** default template.
-         * - **user_custom:** custom template.
          * 
          * @return builder
          * 

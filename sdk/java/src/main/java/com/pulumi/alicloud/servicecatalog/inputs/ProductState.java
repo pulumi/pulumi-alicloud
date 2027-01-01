@@ -16,14 +16,14 @@ public final class ProductState extends com.pulumi.resources.ResourceArgs {
     public static final ProductState Empty = new ProductState();
 
     /**
-     * The creation time of the product
+     * (String) The creation time of the product
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the product
+     * @return (String) The creation time of the product
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,16 @@ public final class ProductState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the product
+     * The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      * 
      */
     @Import(name="productType")
     private @Nullable Output<String> productType;
 
     /**
-     * @return The type of the product
+     * @return The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      * 
      */
     public Optional<Output<String>> productType() {
@@ -119,7 +121,7 @@ public final class ProductState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the product
+         * @param createTime (String) The creation time of the product
          * 
          * @return builder
          * 
@@ -130,7 +132,7 @@ public final class ProductState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the product
+         * @param createTime (String) The creation time of the product
          * 
          * @return builder
          * 
@@ -182,7 +184,8 @@ public final class ProductState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productType The type of the product
+         * @param productType The type of the product. Supported values:
+         * - `Ros`: Resource Orchestration Service (ROS).
          * 
          * @return builder
          * 
@@ -193,7 +196,8 @@ public final class ProductState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productType The type of the product
+         * @param productType The type of the product. Supported values:
+         * - `Ros`: Resource Orchestration Service (ROS).
          * 
          * @return builder
          * 

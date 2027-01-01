@@ -108,14 +108,14 @@ public final class BucketCnameState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cname status
+     * (String) Certificate Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Cname status
+     * @return (String) Certificate Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -279,7 +279,7 @@ public final class BucketCnameState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Cname status
+         * @param status (String) Certificate Status
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class BucketCnameState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Cname status
+         * @param status (String) Certificate Status
          * 
          * @return builder
          * 

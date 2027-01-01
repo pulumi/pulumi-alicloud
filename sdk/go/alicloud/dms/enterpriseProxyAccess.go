@@ -70,30 +70,31 @@ import (
 type EnterpriseProxyAccess struct {
 	pulumi.CustomResourceState
 
-	// The authorized account of the security agent.
+	// (String) The authorized account of the security agent.
 	AccessId pulumi.StringOutput `pulumi:"accessId"`
-	// Secure access agent authorization password.
+	// (Sensitive, String) Secure access agent authorization password.
 	AccessSecret pulumi.StringOutput `pulumi:"accessSecret"`
-	CreateTime   pulumi.StringOutput `pulumi:"createTime"`
+	// (String) The authorization time of the security access agent permission.
+	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Database account.
 	IndepAccount pulumi.StringPtrOutput `pulumi:"indepAccount"`
 	// Database password.
 	IndepPassword pulumi.StringPtrOutput `pulumi:"indepPassword"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The source information of the security access agent permission is enabled, and the return value is as follows:
+	// (String) The source information of the security access agent permission is enabled, and the return value is as follows:
 	// * **Owner Authorization**: The UID of the owner in parentheses.
 	// * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 	OriginInfo pulumi.StringOutput `pulumi:"originInfo"`
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId pulumi.StringOutput `pulumi:"proxyAccessId"`
 	// The ID of the security agent.
 	ProxyId pulumi.StringOutput `pulumi:"proxyId"`
 	// The user ID.
 	UserId pulumi.StringOutput `pulumi:"userId"`
-	// User nickname.
+	// (String) User nickname.
 	UserName pulumi.StringOutput `pulumi:"userName"`
-	// User UID.
+	// (String) User UID.
 	UserUid pulumi.StringOutput `pulumi:"userUid"`
 }
 
@@ -141,58 +142,60 @@ func GetEnterpriseProxyAccess(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EnterpriseProxyAccess resources.
 type enterpriseProxyAccessState struct {
-	// The authorized account of the security agent.
+	// (String) The authorized account of the security agent.
 	AccessId *string `pulumi:"accessId"`
-	// Secure access agent authorization password.
+	// (Sensitive, String) Secure access agent authorization password.
 	AccessSecret *string `pulumi:"accessSecret"`
-	CreateTime   *string `pulumi:"createTime"`
+	// (String) The authorization time of the security access agent permission.
+	CreateTime *string `pulumi:"createTime"`
 	// Database account.
 	IndepAccount *string `pulumi:"indepAccount"`
 	// Database password.
 	IndepPassword *string `pulumi:"indepPassword"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The source information of the security access agent permission is enabled, and the return value is as follows:
+	// (String) The source information of the security access agent permission is enabled, and the return value is as follows:
 	// * **Owner Authorization**: The UID of the owner in parentheses.
 	// * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 	OriginInfo *string `pulumi:"originInfo"`
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId *string `pulumi:"proxyAccessId"`
 	// The ID of the security agent.
 	ProxyId *string `pulumi:"proxyId"`
 	// The user ID.
 	UserId *string `pulumi:"userId"`
-	// User nickname.
+	// (String) User nickname.
 	UserName *string `pulumi:"userName"`
-	// User UID.
+	// (String) User UID.
 	UserUid *string `pulumi:"userUid"`
 }
 
 type EnterpriseProxyAccessState struct {
-	// The authorized account of the security agent.
+	// (String) The authorized account of the security agent.
 	AccessId pulumi.StringPtrInput
-	// Secure access agent authorization password.
+	// (Sensitive, String) Secure access agent authorization password.
 	AccessSecret pulumi.StringPtrInput
-	CreateTime   pulumi.StringPtrInput
+	// (String) The authorization time of the security access agent permission.
+	CreateTime pulumi.StringPtrInput
 	// Database account.
 	IndepAccount pulumi.StringPtrInput
 	// Database password.
 	IndepPassword pulumi.StringPtrInput
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The source information of the security access agent permission is enabled, and the return value is as follows:
+	// (String) The source information of the security access agent permission is enabled, and the return value is as follows:
 	// * **Owner Authorization**: The UID of the owner in parentheses.
 	// * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 	OriginInfo pulumi.StringPtrInput
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId pulumi.StringPtrInput
 	// The ID of the security agent.
 	ProxyId pulumi.StringPtrInput
 	// The user ID.
 	UserId pulumi.StringPtrInput
-	// User nickname.
+	// (String) User nickname.
 	UserName pulumi.StringPtrInput
-	// User UID.
+	// (String) User UID.
 	UserUid pulumi.StringPtrInput
 }
 
@@ -211,7 +214,7 @@ type enterpriseProxyAccessArgs struct {
 	IndepAccount *string `pulumi:"indepAccount"`
 	// Database password.
 	IndepPassword *string `pulumi:"indepPassword"`
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId *string `pulumi:"proxyAccessId"`
 	// The ID of the security agent.
 	ProxyId string `pulumi:"proxyId"`
@@ -225,7 +228,7 @@ type EnterpriseProxyAccessArgs struct {
 	IndepAccount pulumi.StringPtrInput
 	// Database password.
 	IndepPassword pulumi.StringPtrInput
-	// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+	// (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 	ProxyAccessId pulumi.StringPtrInput
 	// The ID of the security agent.
 	ProxyId pulumi.StringInput
@@ -320,16 +323,17 @@ func (o EnterpriseProxyAccessOutput) ToEnterpriseProxyAccessOutputWithContext(ct
 	return o
 }
 
-// The authorized account of the security agent.
+// (String) The authorized account of the security agent.
 func (o EnterpriseProxyAccessOutput) AccessId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.AccessId }).(pulumi.StringOutput)
 }
 
-// Secure access agent authorization password.
+// (Sensitive, String) Secure access agent authorization password.
 func (o EnterpriseProxyAccessOutput) AccessSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.AccessSecret }).(pulumi.StringOutput)
 }
 
+// (String) The authorization time of the security access agent permission.
 func (o EnterpriseProxyAccessOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -344,19 +348,19 @@ func (o EnterpriseProxyAccessOutput) IndepPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringPtrOutput { return v.IndepPassword }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o EnterpriseProxyAccessOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The source information of the security access agent permission is enabled, and the return value is as follows:
+// (String) The source information of the security access agent permission is enabled, and the return value is as follows:
 // * **Owner Authorization**: The UID of the owner in parentheses.
 // * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
 func (o EnterpriseProxyAccessOutput) OriginInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.OriginInfo }).(pulumi.StringOutput)
 }
 
-// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+// (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
 func (o EnterpriseProxyAccessOutput) ProxyAccessId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.ProxyAccessId }).(pulumi.StringOutput)
 }
@@ -371,12 +375,12 @@ func (o EnterpriseProxyAccessOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.UserId }).(pulumi.StringOutput)
 }
 
-// User nickname.
+// (String) User nickname.
 func (o EnterpriseProxyAccessOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.UserName }).(pulumi.StringOutput)
 }
 
-// User UID.
+// (String) User UID.
 func (o EnterpriseProxyAccessOutput) UserUid() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseProxyAccess) pulumi.StringOutput { return v.UserUid }).(pulumi.StringOutput)
 }

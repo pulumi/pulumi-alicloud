@@ -37,7 +37,7 @@ import * as utilities from "../utilities";
  * Cloud Firewall Ai Traffic Analysis Status can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example 
+ * $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example
  * ```
  */
 export class AiTrafficAnalysisStatus extends pulumi.CustomResource {
@@ -80,7 +80,7 @@ export class AiTrafficAnalysisStatus extends pulumi.CustomResource {
     }
 
     /**
-     * Status
+     * Status. Valid values: `Open`, `Close`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -112,7 +112,7 @@ export class AiTrafficAnalysisStatus extends pulumi.CustomResource {
  */
 export interface AiTrafficAnalysisStatusState {
     /**
-     * Status
+     * Status. Valid values: `Open`, `Close`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -122,7 +122,7 @@ export interface AiTrafficAnalysisStatusState {
  */
 export interface AiTrafficAnalysisStatusArgs {
     /**
-     * Status
+     * Status. Valid values: `Open`, `Close`.
      */
     status?: pulumi.Input<string | undefined>;
 }

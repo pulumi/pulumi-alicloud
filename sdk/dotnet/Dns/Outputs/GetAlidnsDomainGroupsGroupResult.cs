@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAlidnsDomainGroupsGroupResult
     {
         /// <summary>
-        /// Number of domain names in the group.
+        /// (Int) Number of domain names in the group.
         /// </summary>
         public readonly int DomainCount;
         /// <summary>
-        /// Id of the domain group.
+        /// (String) Id of the domain group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The name of the domain group.
+        /// (String) The name of the domain group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// Id of the instance.
+        /// (String) Id of the instance.
         /// </summary>
         public readonly string Id;
 

@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<int>? Code { get; set; }
 
         /// <summary>
-        /// The internal unique ID of the WAF rule.
+        /// (Int) The internal unique ID of the WAF rule.
         /// </summary>
         [Input("id")]
         public Input<int>? Id { get; set; }

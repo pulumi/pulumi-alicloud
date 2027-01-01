@@ -90,6 +90,10 @@ namespace Pulumi.AliCloud.Cen
     ///             exampleShInstanceAttachment.ChildInstanceId,
     ///         },
     ///         DestinationInstanceIdsReverseMatch = false,
+    ///         DestinationRegionIds = new[]
+    ///         {
+    ///             destinationRegion,
+    ///         },
     ///         SourceRouteTableIds = new[]
     ///         {
     ///             exampleHz.RouteTableId,
@@ -154,7 +158,7 @@ namespace Pulumi.AliCloud.Cen
     public partial class RouteMap : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         /// </summary>
         [Output("asPathMatchMode")]
         public Output<string?> AsPathMatchMode { get; private set; } = null!;
@@ -172,19 +176,19 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> CenRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
         /// </summary>
         [Output("cidrMatchMode")]
         public Output<string?> CidrMatchMode { get; private set; } = null!;
 
         /// <summary>
-        /// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
         /// </summary>
         [Output("communityMatchMode")]
         public Output<string?> CommunityMatchMode { get; private set; } = null!;
 
         /// <summary>
-        /// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        /// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         /// </summary>
         [Output("communityOperateMode")]
         public Output<string?> CommunityOperateMode { get; private set; } = null!;
@@ -196,7 +200,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        /// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         /// </summary>
         [Output("destinationChildInstanceTypes")]
         public Output<ImmutableArray<string>> DestinationChildInstanceTypes { get; private set; } = null!;
@@ -214,10 +218,16 @@ namespace Pulumi.AliCloud.Cen
         public Output<ImmutableArray<string>> DestinationInstanceIds { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        /// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `False`, `True`. Default to `False`.
         /// </summary>
         [Output("destinationInstanceIdsReverseMatch")]
         public Output<bool?> DestinationInstanceIdsReverseMatch { get; private set; } = null!;
+
+        /// <summary>
+        /// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+        /// </summary>
+        [Output("destinationRegionIds")]
+        public Output<ImmutableArray<string>> DestinationRegionIds { get; private set; } = null!;
 
         /// <summary>
         /// A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
@@ -226,7 +236,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<ImmutableArray<string>> DestinationRouteTableIds { get; private set; } = null!;
 
         /// <summary>
-        /// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        /// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         /// </summary>
         [Output("mapResult")]
         public Output<string> MapResult { get; private set; } = null!;
@@ -274,19 +284,19 @@ namespace Pulumi.AliCloud.Cen
         public Output<int> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the RouteMap. It is available in 1.161.0+.
+        /// (String) ID of the RouteMap. It is available in 1.161.0+.
         /// </summary>
         [Output("routeMapId")]
         public Output<string> RouteMapId { get; private set; } = null!;
 
         /// <summary>
-        /// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+        /// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
         /// </summary>
         [Output("routeTypes")]
         public Output<ImmutableArray<string>> RouteTypes { get; private set; } = null!;
 
         /// <summary>
-        /// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        /// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         /// </summary>
         [Output("sourceChildInstanceTypes")]
         public Output<ImmutableArray<string>> SourceChildInstanceTypes { get; private set; } = null!;
@@ -298,7 +308,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<ImmutableArray<string>> SourceInstanceIds { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        /// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `False`, `True`. Default to `False`.
         /// </summary>
         [Output("sourceInstanceIdsReverseMatch")]
         public Output<bool?> SourceInstanceIdsReverseMatch { get; private set; } = null!;
@@ -316,7 +326,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<ImmutableArray<string>> SourceRouteTableIds { get; private set; } = null!;
 
         /// <summary>
-        /// (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+        /// (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -328,7 +338,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> TransitRouterRouteTableId { get; private set; } = null!;
 
         /// <summary>
-        /// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        /// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         /// </summary>
         [Output("transmitDirection")]
         public Output<string> TransmitDirection { get; private set; } = null!;
@@ -380,7 +390,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class RouteMapArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         /// </summary>
         [Input("asPathMatchMode")]
         public Input<string>? AsPathMatchMode { get; set; }
@@ -398,19 +408,19 @@ namespace Pulumi.AliCloud.Cen
         public Input<string> CenRegionId { get; set; } = null!;
 
         /// <summary>
-        /// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
         /// </summary>
         [Input("cidrMatchMode")]
         public Input<string>? CidrMatchMode { get; set; }
 
         /// <summary>
-        /// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
         /// </summary>
         [Input("communityMatchMode")]
         public Input<string>? CommunityMatchMode { get; set; }
 
         /// <summary>
-        /// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        /// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         /// </summary>
         [Input("communityOperateMode")]
         public Input<string>? CommunityOperateMode { get; set; }
@@ -425,7 +435,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _destinationChildInstanceTypes;
 
         /// <summary>
-        /// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        /// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         /// </summary>
         public InputList<string> DestinationChildInstanceTypes
         {
@@ -458,10 +468,22 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        /// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `False`, `True`. Default to `False`.
         /// </summary>
         [Input("destinationInstanceIdsReverseMatch")]
         public Input<bool>? DestinationInstanceIdsReverseMatch { get; set; }
+
+        [Input("destinationRegionIds")]
+        private InputList<string>? _destinationRegionIds;
+
+        /// <summary>
+        /// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+        /// </summary>
+        public InputList<string> DestinationRegionIds
+        {
+            get => _destinationRegionIds ?? (_destinationRegionIds = new InputList<string>());
+            set => _destinationRegionIds = value;
+        }
 
         [Input("destinationRouteTableIds")]
         private InputList<string>? _destinationRouteTableIds;
@@ -476,7 +498,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        /// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         /// </summary>
         [Input("mapResult", required: true)]
         public Input<string> MapResult { get; set; } = null!;
@@ -551,7 +573,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _routeTypes;
 
         /// <summary>
-        /// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+        /// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
         /// </summary>
         public InputList<string> RouteTypes
         {
@@ -563,7 +585,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _sourceChildInstanceTypes;
 
         /// <summary>
-        /// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        /// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         /// </summary>
         public InputList<string> SourceChildInstanceTypes
         {
@@ -584,7 +606,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        /// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `False`, `True`. Default to `False`.
         /// </summary>
         [Input("sourceInstanceIdsReverseMatch")]
         public Input<bool>? SourceInstanceIdsReverseMatch { get; set; }
@@ -620,7 +642,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterRouteTableId { get; set; }
 
         /// <summary>
-        /// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        /// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         /// </summary>
         [Input("transmitDirection", required: true)]
         public Input<string> TransmitDirection { get; set; } = null!;
@@ -634,7 +656,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class RouteMapState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         /// </summary>
         [Input("asPathMatchMode")]
         public Input<string>? AsPathMatchMode { get; set; }
@@ -652,19 +674,19 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenRegionId { get; set; }
 
         /// <summary>
-        /// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
         /// </summary>
         [Input("cidrMatchMode")]
         public Input<string>? CidrMatchMode { get; set; }
 
         /// <summary>
-        /// A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+        /// A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
         /// </summary>
         [Input("communityMatchMode")]
         public Input<string>? CommunityMatchMode { get; set; }
 
         /// <summary>
-        /// An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        /// An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         /// </summary>
         [Input("communityOperateMode")]
         public Input<string>? CommunityOperateMode { get; set; }
@@ -679,7 +701,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _destinationChildInstanceTypes;
 
         /// <summary>
-        /// A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        /// A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         /// </summary>
         public InputList<string> DestinationChildInstanceTypes
         {
@@ -712,10 +734,22 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        /// Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `False`, `True`. Default to `False`.
         /// </summary>
         [Input("destinationInstanceIdsReverseMatch")]
         public Input<bool>? DestinationInstanceIdsReverseMatch { get; set; }
+
+        [Input("destinationRegionIds")]
+        private InputList<string>? _destinationRegionIds;
+
+        /// <summary>
+        /// A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+        /// </summary>
+        public InputList<string> DestinationRegionIds
+        {
+            get => _destinationRegionIds ?? (_destinationRegionIds = new InputList<string>());
+            set => _destinationRegionIds = value;
+        }
 
         [Input("destinationRouteTableIds")]
         private InputList<string>? _destinationRouteTableIds;
@@ -730,7 +764,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        /// The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         /// </summary>
         [Input("mapResult")]
         public Input<string>? MapResult { get; set; }
@@ -802,7 +836,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// ID of the RouteMap. It is available in 1.161.0+.
+        /// (String) ID of the RouteMap. It is available in 1.161.0+.
         /// </summary>
         [Input("routeMapId")]
         public Input<string>? RouteMapId { get; set; }
@@ -811,7 +845,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _routeTypes;
 
         /// <summary>
-        /// A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+        /// A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
         /// </summary>
         public InputList<string> RouteTypes
         {
@@ -823,7 +857,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _sourceChildInstanceTypes;
 
         /// <summary>
-        /// A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        /// A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         /// </summary>
         public InputList<string> SourceChildInstanceTypes
         {
@@ -844,7 +878,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        /// Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `False`, `True`. Default to `False`.
         /// </summary>
         [Input("sourceInstanceIdsReverseMatch")]
         public Input<bool>? SourceInstanceIdsReverseMatch { get; set; }
@@ -874,7 +908,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+        /// (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -886,7 +920,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterRouteTableId { get; set; }
 
         /// <summary>
-        /// The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        /// The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         /// </summary>
         [Input("transmitDirection")]
         public Input<string>? TransmitDirection { get; set; }

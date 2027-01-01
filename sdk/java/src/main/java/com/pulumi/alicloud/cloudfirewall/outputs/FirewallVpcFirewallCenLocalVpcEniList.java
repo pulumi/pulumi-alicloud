@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FirewallVpcFirewallCenLocalVpcEniList {
     /**
-     * @return The ID of the instance of the ENI in the VPC.
+     * @return (String) The ID of the instance of the ENI in the VPC.
      * 
      */
     private @Nullable String eniId;
     /**
-     * @return The private IP address of the ENI in the VPC.
+     * @return (String) The private IP address of the ENI in the VPC.
      * 
      */
     private @Nullable String eniPrivateIpAddress;
 
     private FirewallVpcFirewallCenLocalVpcEniList() {}
     /**
-     * @return The ID of the instance of the ENI in the VPC.
+     * @return (String) The ID of the instance of the ENI in the VPC.
      * 
      */
     public Optional<String> eniId() {
         return Optional.ofNullable(this.eniId);
     }
     /**
-     * @return The private IP address of the ENI in the VPC.
+     * @return (String) The private IP address of the ENI in the VPC.
      * 
      */
     public Optional<String> eniPrivateIpAddress() {

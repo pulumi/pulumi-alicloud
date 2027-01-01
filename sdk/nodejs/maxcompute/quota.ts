@@ -127,12 +127,12 @@ export class Quota extends pulumi.CustomResource {
     }
 
     /**
-     * Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+     * Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
      * - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
      */
     declare public readonly commodityCode: pulumi.Output<string>;
     /**
-     * Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+     * Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
      * CU (minimum quota resource size is 50)
      * ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
      * autoRenew (whether to enable automatic renewal)
@@ -146,7 +146,7 @@ export class Quota extends pulumi.CustomResource {
      */
     declare public readonly partNickName: pulumi.Output<string | undefined>;
     /**
-     * Payment type. Valid values: Subscription/PayAsYouGo
+     * Payment type. Valid values: `Subscription`/`PayAsYouGo`
      *
      * > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
      */
@@ -201,12 +201,12 @@ export class Quota extends pulumi.CustomResource {
  */
 export interface QuotaState {
     /**
-     * Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+     * Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
      * - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
      */
     commodityCode?: pulumi.Input<string | undefined>;
     /**
-     * Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+     * Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
      * CU (minimum quota resource size is 50)
      * ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
      * autoRenew (whether to enable automatic renewal)
@@ -220,7 +220,7 @@ export interface QuotaState {
      */
     partNickName?: pulumi.Input<string | undefined>;
     /**
-     * Payment type. Valid values: Subscription/PayAsYouGo
+     * Payment type. Valid values: `Subscription`/`PayAsYouGo`
      *
      * > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
      */
@@ -239,12 +239,12 @@ export interface QuotaState {
  */
 export interface QuotaArgs {
     /**
-     * Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+     * Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
      * - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
      */
     commodityCode: pulumi.Input<string>;
     /**
-     * Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+     * Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
      * CU (minimum quota resource size is 50)
      * ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
      * autoRenew (whether to enable automatic renewal)
@@ -258,7 +258,7 @@ export interface QuotaArgs {
      */
     partNickName?: pulumi.Input<string | undefined>;
     /**
-     * Payment type. Valid values: Subscription/PayAsYouGo
+     * Payment type. Valid values: `Subscription`/`PayAsYouGo`
      *
      * > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
      */

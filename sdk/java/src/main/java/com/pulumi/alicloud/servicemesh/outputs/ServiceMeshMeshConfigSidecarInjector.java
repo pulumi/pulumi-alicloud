@@ -49,7 +49,7 @@ public final class ServiceMeshMeshConfigSidecarInjector {
      */
     private @Nullable String requestMemory;
     /**
-     * @return Other automatic injection Sidecar configuration (in YAML format)
+     * @return (String) Other automatic injection Sidecar configuration (in YAML format)
      * 
      */
     private @Nullable String sidecarInjectorWebhookAsYaml;
@@ -105,7 +105,7 @@ public final class ServiceMeshMeshConfigSidecarInjector {
         return Optional.ofNullable(this.requestMemory);
     }
     /**
-     * @return Other automatic injection Sidecar configuration (in YAML format)
+     * @return (String) Other automatic injection Sidecar configuration (in YAML format)
      * 
      */
     public Optional<String> sidecarInjectorWebhookAsYaml() {

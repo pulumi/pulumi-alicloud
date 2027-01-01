@@ -268,7 +268,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> CertificateId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the certificate.
+        /// (String) The type of the certificate.
         /// </summary>
         [Output("certificateType")]
         public Output<string> CertificateType { get; private set; } = null!;
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> ListenerId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the certificate.
+        /// (String) The status of the certificate.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -358,7 +358,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>
-        /// The type of the certificate.
+        /// (String) The type of the certificate.
         /// </summary>
         [Input("certificateType")]
         public Input<string>? CertificateType { get; set; }
@@ -370,7 +370,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? ListenerId { get; set; }
 
         /// <summary>
-        /// The status of the certificate.
+        /// (String) The status of the certificate.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

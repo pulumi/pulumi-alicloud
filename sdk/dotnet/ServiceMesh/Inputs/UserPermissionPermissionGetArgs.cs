@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<string>? RoleName { get; set; }
 
         /// <summary>
-        /// The role type. Valid Value: `Custom`.
+        /// The role type. Valid Value: `Custom`. Valid values: `Custom`.
         /// </summary>
         [Input("roleType")]
         public Input<string>? RoleType { get; set; }

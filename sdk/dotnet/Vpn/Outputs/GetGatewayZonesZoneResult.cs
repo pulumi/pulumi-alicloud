@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayZonesZoneResult
     {
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
         /// <summary>
-        /// The zone name.
+        /// (String) The zone name.
         /// </summary>
         public readonly string ZoneName;
 

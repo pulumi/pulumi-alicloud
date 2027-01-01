@@ -27,29 +27,29 @@ public final class GetRoutesResult {
      */
     private String id;
     /**
-     * @return A list of Route IDs.
+     * @return (List) A list of Route IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Routes.
+     * @return (List) A list of name of Routes.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of the route.
+     * @return (String) The name of the route.
      * 
      */
     private @Nullable String routeName;
     /**
-     * @return A list of Route Entries. Each element contains the following attributes:
+     * @return A list of Route Entries.
      * 
      */
     private List<GetRoutesRoute> routes;
     /**
-     * @return The deployment status of the route.
+     * @return (String) The deployment status of the route.
      * 
      */
     private @Nullable String status;
@@ -73,7 +73,7 @@ public final class GetRoutesResult {
         return this.id;
     }
     /**
-     * @return A list of Route IDs.
+     * @return (List) A list of Route IDs.
      * 
      */
     public List<String> ids() {
@@ -83,7 +83,7 @@ public final class GetRoutesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Routes.
+     * @return (List) A list of name of Routes.
      * 
      */
     public List<String> names() {
@@ -93,21 +93,21 @@ public final class GetRoutesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the route.
+     * @return (String) The name of the route.
      * 
      */
     public Optional<String> routeName() {
         return Optional.ofNullable(this.routeName);
     }
     /**
-     * @return A list of Route Entries. Each element contains the following attributes:
+     * @return A list of Route Entries.
      * 
      */
     public List<GetRoutesRoute> routes() {
         return this.routes;
     }
     /**
-     * @return The deployment status of the route.
+     * @return (String) The deployment status of the route.
      * 
      */
     public Optional<String> status() {

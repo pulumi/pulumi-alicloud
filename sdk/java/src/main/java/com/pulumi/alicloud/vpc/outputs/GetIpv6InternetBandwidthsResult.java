@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetIpv6InternetBandwidthsResult {
+    /**
+     * @return A list of Vpc Ipv6 Internet Bandwidths.
+     * 
+     */
     private List<GetIpv6InternetBandwidthsBandwidth> bandwidths;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -21,12 +25,28 @@ public final class GetIpv6InternetBandwidthsResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The ID of the IPv6 address.
+     * 
+     */
     private @Nullable String ipv6AddressId;
+    /**
+     * @return (String) The ID of the Ipv6 Internet Bandwidth.
+     * 
+     */
     private @Nullable String ipv6InternetBandwidthId;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * 
+     */
     private @Nullable String status;
 
     private GetIpv6InternetBandwidthsResult() {}
+    /**
+     * @return A list of Vpc Ipv6 Internet Bandwidths.
+     * 
+     */
     public List<GetIpv6InternetBandwidthsBandwidth> bandwidths() {
         return this.bandwidths;
     }
@@ -40,15 +60,27 @@ public final class GetIpv6InternetBandwidthsResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The ID of the IPv6 address.
+     * 
+     */
     public Optional<String> ipv6AddressId() {
         return Optional.ofNullable(this.ipv6AddressId);
     }
+    /**
+     * @return (String) The ID of the Ipv6 Internet Bandwidth.
+     * 
+     */
     public Optional<String> ipv6InternetBandwidthId() {
         return Optional.ofNullable(this.ipv6InternetBandwidthId);
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

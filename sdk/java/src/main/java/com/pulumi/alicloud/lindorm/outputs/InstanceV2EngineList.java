@@ -25,6 +25,7 @@ public final class InstanceV2EngineList {
      * @return Engine
      * 
      * Enumeration value:
+     * 
      * - `TABLE`: Wide table engine
      * - `TSDB`: Time series Engine
      * - `LSEARCH`: Search engine
@@ -40,12 +41,12 @@ public final class InstanceV2EngineList {
      */
     private String engineType;
     /**
-     * @return Whether it is the latest version
+     * @return (Bool) Whether it is the latest version
      * 
      */
     private @Nullable Boolean isLastVersion;
     /**
-     * @return Latest Version
+     * @return (String) Latest Version
      * 
      */
     private @Nullable String latestVersion;
@@ -55,7 +56,7 @@ public final class InstanceV2EngineList {
      */
     private @Nullable List<InstanceV2EngineListNodeGroup> nodeGroups;
     /**
-     * @return Engine Version
+     * @return (String) Engine Version
      * 
      */
     private @Nullable String version;
@@ -72,6 +73,7 @@ public final class InstanceV2EngineList {
      * @return Engine
      * 
      * Enumeration value:
+     * 
      * - `TABLE`: Wide table engine
      * - `TSDB`: Time series Engine
      * - `LSEARCH`: Search engine
@@ -89,14 +91,14 @@ public final class InstanceV2EngineList {
         return this.engineType;
     }
     /**
-     * @return Whether it is the latest version
+     * @return (Bool) Whether it is the latest version
      * 
      */
     public Optional<Boolean> isLastVersion() {
         return Optional.ofNullable(this.isLastVersion);
     }
     /**
-     * @return Latest Version
+     * @return (String) Latest Version
      * 
      */
     public Optional<String> latestVersion() {
@@ -110,7 +112,7 @@ public final class InstanceV2EngineList {
         return this.nodeGroups == null ? List.of() : this.nodeGroups;
     }
     /**
-     * @return Engine Version
+     * @return (String) Engine Version
      * 
      */
     public Optional<String> version() {

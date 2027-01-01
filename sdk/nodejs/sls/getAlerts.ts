@@ -188,7 +188,7 @@ export interface GetAlertsArgs {
  */
 export interface GetAlertsResult {
     /**
-     * A list of Alert Entries. Each element contains the following attributes:
+     * A list of Alert Entries.
      */
     readonly alerts: outputs.sls.GetAlertsAlert[];
     /**
@@ -196,12 +196,12 @@ export interface GetAlertsResult {
      */
     readonly id: string;
     /**
-     * A list of Alert IDs.
+     * (List) A list of Alert IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Alerts.
+     * (List) A list of name of Alerts.
      */
     readonly names: string[];
     readonly outputFile?: string;

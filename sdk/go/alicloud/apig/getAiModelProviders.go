@@ -67,14 +67,14 @@ type GetAiModelProvidersArgs struct {
 
 // A collection of values returned by getAiModelProviders.
 type GetAiModelProvidersResult struct {
-	// The gateway ID of the model card.
+	// (String) The gateway ID of the model card.
 	GatewayId string `pulumi:"gatewayId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Ai Model Provider IDs.
+	// (List) A list of Ai Model Provider IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ai Model Provider Entries. Each element contains the following attributes:
+	// A list of Ai Model Provider Entries.
 	Providers []GetAiModelProvidersProvider `pulumi:"providers"`
 }
 
@@ -112,7 +112,7 @@ func (o GetAiModelProvidersResultOutput) ToGetAiModelProvidersResultOutputWithCo
 	return o
 }
 
-// The gateway ID of the model card.
+// (String) The gateway ID of the model card.
 func (o GetAiModelProvidersResultOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersResult) string { return v.GatewayId }).(pulumi.StringOutput)
 }
@@ -122,7 +122,7 @@ func (o GetAiModelProvidersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Ai Model Provider IDs.
+// (List) A list of Ai Model Provider IDs.
 func (o GetAiModelProvidersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAiModelProvidersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -131,7 +131,7 @@ func (o GetAiModelProvidersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAiModelProvidersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ai Model Provider Entries. Each element contains the following attributes:
+// A list of Ai Model Provider Entries.
 func (o GetAiModelProvidersResultOutput) Providers() GetAiModelProvidersProviderArrayOutput {
 	return o.ApplyT(func(v GetAiModelProvidersResult) []GetAiModelProvidersProvider { return v.Providers }).(GetAiModelProvidersProviderArrayOutput)
 }

@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly Outputs.JobStatusFailure? Failure;
         /// <summary>
-        /// Job Run Health Score
+        /// (Int) Job Run Health Score
         /// </summary>
         public readonly int? HealthScore;
         /// <summary>
-        /// Risk level, which indicates the risk level of the operation status of the job.
+        /// (String) Risk level, which indicates the risk level of the operation status of the job.
         /// </summary>
         public readonly string? RiskLevel;
         /// <summary>

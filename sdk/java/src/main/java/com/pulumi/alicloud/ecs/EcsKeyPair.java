@@ -72,7 +72,13 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * ECS Key Pair can be imported using the id, e.g.
+ * ### Identity Schema
+ * 
+ * #### Required
+ * 
+ * * `keyPairName` (String) The name of the key pair.
+ * 
+ * ECS Key Pair can be imported using the `id`, e.g.
  * 
  * ```sh
  * $ pulumi import alicloud:ecs/ecsKeyPair:EcsKeyPair example &lt;id&gt;
@@ -82,28 +88,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/ecsKeyPair:EcsKeyPair")
 public class EcsKeyPair extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.237.0) The time when the key pair was created.
+     * (String, Available since v1.237.0) The time when the key pair was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.237.0) The time when the key pair was created.
+     * @return (String, Available since v1.237.0) The time when the key pair was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The fingerprint of the key pair.
+     * (String) The fingerprint of the key pair.
      * 
      */
     @Export(name="fingerPrint", refs={String.class}, tree="[0]")
     private Output<String> fingerPrint;
 
     /**
-     * @return The fingerprint of the key pair.
+     * @return (String) The fingerprint of the key pair.
      * 
      */
     public Output<String> fingerPrint() {

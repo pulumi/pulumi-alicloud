@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetCompliancePacksPackResult
     {
         /// <summary>
-        /// The Aliyun User Id.
+        /// (String) The Aliyun User Id.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The Compliance Package ID.
+        /// (String) The Compliance Package ID.
         /// </summary>
         public readonly string CompliancePackId;
         /// <summary>
-        /// The Compliance Package Name.
+        /// (String) The Compliance Package Name.
         /// </summary>
         public readonly string CompliancePackName;
         /// <summary>
-        /// The template ID of the Compliance Package.
+        /// (String) The template ID of the Compliance Package.
         /// </summary>
         public readonly string CompliancePackTemplateId;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCompliancePacksPackConfigRuleResult> ConfigRules;
         /// <summary>
-        /// The description of compliance pack.
+        /// (String) The description of compliance pack.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Compliance Pack.
+        /// (String) The ID of the Compliance Pack.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Ris Level.
+        /// (Int) The Ris Level.
         /// </summary>
         public readonly int RiskLevel;
         /// <summary>
-        /// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+        /// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
         /// </summary>
         public readonly string Status;
 

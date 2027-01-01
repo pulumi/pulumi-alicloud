@@ -49,14 +49,18 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+     * The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
      * 
      */
     @Import(name="autoRenewDuration")
     private @Nullable Output<Integer> autoRenewDuration;
 
     /**
-     * @return The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+     * @return The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
      * 
      */
     public Optional<Output<Integer>> autoRenewDuration() {
@@ -64,14 +68,18 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+     * Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoPay` is set to `true`.
      * 
      */
     @Import(name="autoUseCoupon")
     private @Nullable Output<String> autoUseCoupon;
 
     /**
-     * @return Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+     * @return Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter is required only if `autoPay` is set to `true`.
      * 
      */
     public Optional<Output<String>> autoUseCoupon() {
@@ -188,14 +196,18 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     @Import(name="promotionOptionNo")
     private @Nullable Output<String> promotionOptionNo;
 
     /**
-     * @return The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * @return The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     public Optional<Output<String>> promotionOptionNo() {
@@ -203,14 +215,18 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -312,7 +328,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenewDuration The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+         * @param autoRenewDuration The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+         * 
+         * &gt; **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
          * 
          * @return builder
          * 
@@ -323,7 +341,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenewDuration The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+         * @param autoRenewDuration The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+         * 
+         * &gt; **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
          * 
          * @return builder
          * 
@@ -333,7 +353,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoUseCoupon Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+         * @param autoUseCoupon Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+         * 
+         * &gt; **NOTE:** This parameter is required only if `autoPay` is set to `true`.
          * 
          * @return builder
          * 
@@ -344,7 +366,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoUseCoupon Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+         * @param autoUseCoupon Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+         * 
+         * &gt; **NOTE:** This parameter is required only if `autoPay` is set to `true`.
          * 
          * @return builder
          * 
@@ -505,7 +529,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param promotionOptionNo The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+         * @param promotionOptionNo The code of the coupon.
+         * 
+         * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -516,7 +542,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param promotionOptionNo The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+         * @param promotionOptionNo The code of the coupon.
+         * 
+         * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -526,7 +554,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 
@@ -537,7 +567,9 @@ public final class BasicAcceleratorArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 

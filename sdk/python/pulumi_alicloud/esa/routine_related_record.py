@@ -83,10 +83,10 @@ class _RoutineRelatedRecordState:
         Input properties used for looking up and filtering RoutineRelatedRecord resources.
 
         :param pulumi.Input[_builtins.str] name: The routine name.
-        :param pulumi.Input[_builtins.int] record_id: The record ID.
+        :param pulumi.Input[_builtins.int] record_id: (Int) The record ID.
         :param pulumi.Input[_builtins.str] record_name: The record name.
         :param pulumi.Input[_builtins.str] site_id: The website ID.
-        :param pulumi.Input[_builtins.str] site_name: (Available since v1.282.0) site name.
+        :param pulumi.Input[_builtins.str] site_name: (String, Available since v1.282.0) site name.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -115,7 +115,7 @@ class _RoutineRelatedRecordState:
     @pulumi.getter(name="recordId")
     def record_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The record ID.
+        (Int) The record ID.
         """
         return pulumi.get(self, "record_id")
 
@@ -151,7 +151,7 @@ class _RoutineRelatedRecordState:
     @pulumi.getter(name="siteName")
     def site_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.282.0) site name.
+        (String, Available since v1.282.0) site name.
         """
         return pulumi.get(self, "site_name")
 
@@ -317,10 +317,10 @@ class RoutineRelatedRecord(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The routine name.
-        :param pulumi.Input[_builtins.int] record_id: The record ID.
+        :param pulumi.Input[_builtins.int] record_id: (Int) The record ID.
         :param pulumi.Input[_builtins.str] record_name: The record name.
         :param pulumi.Input[_builtins.str] site_id: The website ID.
-        :param pulumi.Input[_builtins.str] site_name: (Available since v1.282.0) site name.
+        :param pulumi.Input[_builtins.str] site_name: (String, Available since v1.282.0) site name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -361,7 +361,7 @@ class RoutineRelatedRecord(pulumi.CustomResource):
     @pulumi.getter(name="recordId")
     def record_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The record ID.
+        (Int) The record ID.
         """
         return pulumi.get(self, "record_id")
 
@@ -385,7 +385,7 @@ class RoutineRelatedRecord(pulumi.CustomResource):
     @pulumi.getter(name="siteName")
     def site_name(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.282.0) site name.
+        (String, Available since v1.282.0) site name.
         """
         return pulumi.get(self, "site_name")
 

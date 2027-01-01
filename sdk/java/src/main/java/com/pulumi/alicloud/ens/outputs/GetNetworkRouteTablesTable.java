@@ -12,27 +12,29 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworkRouteTablesTable {
     /**
-     * @return The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * @return The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      * 
      */
     private String associateType;
     /**
-     * @return The creation time of the routing table.
+     * @return (String) The creation time of the routing table.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the routing table.
+     * @return (String) The description of the routing table.
      * 
      */
     private String description;
     /**
-     * @return The ID of the routing table. Same as `routeTableId`.
+     * @return (String) The ID of the routing table. Same as `routeTableId`.
      * 
      */
     private String id;
     /**
-     * @return Whether it is the default gateway route table.
+     * @return (Bool) Whether it is the default gateway route table.
      * 
      */
     private Boolean isDefaultGatewayRouteTable;
@@ -52,47 +54,51 @@ public final class GetNetworkRouteTablesTable {
      */
     private String routeTableName;
     /**
-     * @return The type of the routing table. Value: `Custom`, `System`.
+     * @return The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      * 
      */
     private String routeTableType;
     /**
-     * @return The status of the routing table.
+     * @return (String) The status of the routing table.
      * 
      */
     private String status;
 
     private GetNetworkRouteTablesTable() {}
     /**
-     * @return The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * @return The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      * 
      */
     public String associateType() {
         return this.associateType;
     }
     /**
-     * @return The creation time of the routing table.
+     * @return (String) The creation time of the routing table.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the routing table.
+     * @return (String) The description of the routing table.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the routing table. Same as `routeTableId`.
+     * @return (String) The ID of the routing table. Same as `routeTableId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether it is the default gateway route table.
+     * @return (Bool) Whether it is the default gateway route table.
      * 
      */
     public Boolean isDefaultGatewayRouteTable() {
@@ -120,14 +126,16 @@ public final class GetNetworkRouteTablesTable {
         return this.routeTableName;
     }
     /**
-     * @return The type of the routing table. Value: `Custom`, `System`.
+     * @return The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      * 
      */
     public String routeTableType() {
         return this.routeTableType;
     }
     /**
-     * @return The status of the routing table.
+     * @return (String) The status of the routing table.
      * 
      */
     public String status() {

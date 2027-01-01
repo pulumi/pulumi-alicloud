@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Aligreen
         public Output<string> CallbackUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the Callback.
+        /// (String) The creation time of the Callback.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.Aligreen
         public Input<string>? CallbackUrl { get; set; }
 
         /// <summary>
-        /// The creation time of the Callback.
+        /// (String) The creation time of the Callback.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

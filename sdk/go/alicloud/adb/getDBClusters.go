@@ -69,7 +69,7 @@ type GetDBClustersArgs struct {
 	PageSize   *int    `pulumi:"pageSize"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
 	Status *string `pulumi:"status"`
 	// A map of tags assigned to the cluster.
 	Tags map[string]string `pulumi:"tags"`
@@ -77,12 +77,12 @@ type GetDBClustersArgs struct {
 
 // A collection of values returned by getDBClusters.
 type GetDBClustersResult struct {
-	// A list of Adb Db Clusters. Each element contains the following attributes:
+	// A list of Adb Db Clusters.
 	Clusters []GetDBClustersCluster `pulumi:"clusters"`
-	// The description of DBCluster.
+	// (String) The description of DBCluster.
 	Description      *string `pulumi:"description"`
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
-	// A list of DBCluster descriptions.
+	// (List) A list of DBCluster descriptions.
 	Descriptions  []string `pulumi:"descriptions"`
 	EnableDetails *bool    `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
@@ -91,11 +91,11 @@ type GetDBClustersResult struct {
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// The tags of the resource.
+	// (Map) The tags of the resource.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
 }
@@ -121,7 +121,7 @@ type GetDBClustersOutputArgs struct {
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A map of tags assigned to the cluster.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -146,12 +146,12 @@ func (o GetDBClustersResultOutput) ToGetDBClustersResultOutputWithContext(ctx co
 	return o
 }
 
-// A list of Adb Db Clusters. Each element contains the following attributes:
+// A list of Adb Db Clusters.
 func (o GetDBClustersResultOutput) Clusters() GetDBClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetDBClustersResult) []GetDBClustersCluster { return v.Clusters }).(GetDBClustersClusterArrayOutput)
 }
 
-// The description of DBCluster.
+// (String) The description of DBCluster.
 func (o GetDBClustersResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDBClustersResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -160,7 +160,7 @@ func (o GetDBClustersResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDBClustersResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of DBCluster descriptions.
+// (List) A list of DBCluster descriptions.
 func (o GetDBClustersResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDBClustersResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -190,17 +190,17 @@ func (o GetDBClustersResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDBClustersResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetDBClustersResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDBClustersResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetDBClustersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDBClustersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the resource.
+// (Map) The tags of the resource.
 func (o GetDBClustersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetDBClustersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

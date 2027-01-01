@@ -80,7 +80,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
     }
 
     /**
-     * The IP address version.
+     * The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      */
     declare public readonly addressIpVersion: pulumi.Output<string>;
     /**
@@ -88,11 +88,11 @@ export class VpcEndpointService extends pulumi.CustomResource {
      */
     declare public readonly autoAcceptConnection: pulumi.Output<boolean | undefined>;
     /**
-     * The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      */
     declare public readonly connectBandwidth: pulumi.Output<number>;
     /**
-     * The time when the endpoint service was created.
+     * (String) The time when the endpoint service was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -106,7 +106,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
      */
     declare public readonly payer: pulumi.Output<string>;
     /**
-     * The ID of the region to which the endpoint service belongs.
+     * (String) The ID of the region to which the endpoint service belongs.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -118,7 +118,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
      */
     declare public readonly resources: pulumi.Output<outputs.privatelink.VpcEndpointServiceResource[]>;
     /**
-     * The service state of the endpoint service.
+     * (String) The service state of the endpoint service.
      */
     declare public /*out*/ readonly serviceBusinessStatus: pulumi.Output<string>;
     /**
@@ -126,7 +126,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
      */
     declare public readonly serviceDescription: pulumi.Output<string | undefined>;
     /**
-     * The domain name of the endpoint service.
+     * (String) The domain name of the endpoint service.
      */
     declare public /*out*/ readonly serviceDomain: pulumi.Output<string>;
     /**
@@ -138,7 +138,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
      */
     declare public readonly serviceSupportIpv6: pulumi.Output<boolean>;
     /**
-     * The state of the endpoint service.
+     * (String) The state of the endpoint service.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The name of the endpoint service.
+     * (String) The name of the endpoint service.
      */
     declare public /*out*/ readonly vpcEndpointServiceName: pulumi.Output<string>;
     /**
@@ -222,7 +222,7 @@ export class VpcEndpointService extends pulumi.CustomResource {
  */
 export interface VpcEndpointServiceState {
     /**
-     * The IP address version.
+     * The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
@@ -230,11 +230,11 @@ export interface VpcEndpointServiceState {
      */
     autoAcceptConnection?: pulumi.Input<boolean | undefined>;
     /**
-     * The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      */
     connectBandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The time when the endpoint service was created.
+     * (String) The time when the endpoint service was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface VpcEndpointServiceState {
      */
     payer?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region to which the endpoint service belongs.
+     * (String) The ID of the region to which the endpoint service belongs.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -260,7 +260,7 @@ export interface VpcEndpointServiceState {
      */
     resources?: pulumi.Input<pulumi.Input<inputs.privatelink.VpcEndpointServiceResource>[] | undefined>;
     /**
-     * The service state of the endpoint service.
+     * (String) The service state of the endpoint service.
      */
     serviceBusinessStatus?: pulumi.Input<string | undefined>;
     /**
@@ -268,7 +268,7 @@ export interface VpcEndpointServiceState {
      */
     serviceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The domain name of the endpoint service.
+     * (String) The domain name of the endpoint service.
      */
     serviceDomain?: pulumi.Input<string | undefined>;
     /**
@@ -280,7 +280,7 @@ export interface VpcEndpointServiceState {
      */
     serviceSupportIpv6?: pulumi.Input<boolean | undefined>;
     /**
-     * The state of the endpoint service.
+     * (String) The state of the endpoint service.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -292,7 +292,7 @@ export interface VpcEndpointServiceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The name of the endpoint service.
+     * (String) The name of the endpoint service.
      */
     vpcEndpointServiceName?: pulumi.Input<string | undefined>;
     /**
@@ -306,7 +306,7 @@ export interface VpcEndpointServiceState {
  */
 export interface VpcEndpointServiceArgs {
     /**
-     * The IP address version.
+     * The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
@@ -314,7 +314,7 @@ export interface VpcEndpointServiceArgs {
      */
     autoAcceptConnection?: pulumi.Input<boolean | undefined>;
     /**
-     * The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      */
     connectBandwidth?: pulumi.Input<number | undefined>;
     /**

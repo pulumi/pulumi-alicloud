@@ -29,7 +29,12 @@ class IndustrialPidLoopArgs:
         """
         The set of arguments for constructing a IndustrialPidLoop resource.
 
-        :param pulumi.Input[_builtins.str] pid_loop_configuration: The Pid Loop Configuration.
+        :param pulumi.Input[_builtins.str] pid_loop_configuration: The configuration of the PID loop, in JSON format. The object contains the following keys:
+               - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+               - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+               - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+               
+               For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         :param pulumi.Input[_builtins.str] pid_loop_dcs_type: The dcs type of Pid Loop. Valid values: `standard`.
         :param pulumi.Input[_builtins.bool] pid_loop_is_crucial: Whether is crucial Pid Loop.
         :param pulumi.Input[_builtins.str] pid_loop_name: The name of Pid Loop.
@@ -50,7 +55,12 @@ class IndustrialPidLoopArgs:
     @pulumi.getter(name="pidLoopConfiguration")
     def pid_loop_configuration(self) -> pulumi.Input[_builtins.str]:
         """
-        The Pid Loop Configuration.
+        The configuration of the PID loop, in JSON format. The object contains the following keys:
+        - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+        - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+        - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+
+        For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         """
         return pulumi.get(self, "pid_loop_configuration")
 
@@ -145,14 +155,19 @@ class _IndustrialPidLoopState:
         """
         Input properties used for looking up and filtering IndustrialPidLoop resources.
 
-        :param pulumi.Input[_builtins.str] pid_loop_configuration: The Pid Loop Configuration.
+        :param pulumi.Input[_builtins.str] pid_loop_configuration: The configuration of the PID loop, in JSON format. The object contains the following keys:
+               - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+               - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+               - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+               
+               For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         :param pulumi.Input[_builtins.str] pid_loop_dcs_type: The dcs type of Pid Loop. Valid values: `standard`.
         :param pulumi.Input[_builtins.str] pid_loop_desc: The desc of Pid Loop.
         :param pulumi.Input[_builtins.bool] pid_loop_is_crucial: Whether is crucial Pid Loop.
         :param pulumi.Input[_builtins.str] pid_loop_name: The name of Pid Loop.
         :param pulumi.Input[_builtins.str] pid_loop_type: The type of Pid Loop. Valid values: `0`, `1`, `2`, `3`, `4`, `5`.
         :param pulumi.Input[_builtins.str] pid_project_id: The pid project id.
-        :param pulumi.Input[_builtins.str] status: The status of Pid Loop.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Pid Loop.
         """
         if pid_loop_configuration is not None:
             pulumi.set(__self__, "pid_loop_configuration", pid_loop_configuration)
@@ -175,7 +190,12 @@ class _IndustrialPidLoopState:
     @pulumi.getter(name="pidLoopConfiguration")
     def pid_loop_configuration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Pid Loop Configuration.
+        The configuration of the PID loop, in JSON format. The object contains the following keys:
+        - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+        - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+        - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+
+        For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         """
         return pulumi.get(self, "pid_loop_configuration")
 
@@ -259,7 +279,7 @@ class _IndustrialPidLoopState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Pid Loop.
+        (String) The status of Pid Loop.
         """
         return pulumi.get(self, "status")
 
@@ -301,7 +321,7 @@ class IndustrialPidLoop(pulumi.CustomResource):
             pid_loop_configuration="YourLoopConfiguration",
             pid_loop_dcs_type="standard",
             pid_loop_is_crucial=True,
-            pid_loop_name="tf-testAcc",
+            pid_loop_name="tf-example",
             pid_loop_type="0",
             pid_project_id="856c6b8f-ca63-40a4-xxxx-xxxx")
         ```
@@ -319,7 +339,12 @@ class IndustrialPidLoop(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] pid_loop_configuration: The Pid Loop Configuration.
+        :param pulumi.Input[_builtins.str] pid_loop_configuration: The configuration of the PID loop, in JSON format. The object contains the following keys:
+               - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+               - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+               - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+               
+               For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         :param pulumi.Input[_builtins.str] pid_loop_dcs_type: The dcs type of Pid Loop. Valid values: `standard`.
         :param pulumi.Input[_builtins.str] pid_loop_desc: The desc of Pid Loop.
         :param pulumi.Input[_builtins.bool] pid_loop_is_crucial: Whether is crucial Pid Loop.
@@ -352,7 +377,7 @@ class IndustrialPidLoop(pulumi.CustomResource):
             pid_loop_configuration="YourLoopConfiguration",
             pid_loop_dcs_type="standard",
             pid_loop_is_crucial=True,
-            pid_loop_name="tf-testAcc",
+            pid_loop_name="tf-example",
             pid_loop_type="0",
             pid_project_id="856c6b8f-ca63-40a4-xxxx-xxxx")
         ```
@@ -444,14 +469,19 @@ class IndustrialPidLoop(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] pid_loop_configuration: The Pid Loop Configuration.
+        :param pulumi.Input[_builtins.str] pid_loop_configuration: The configuration of the PID loop, in JSON format. The object contains the following keys:
+               - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+               - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+               - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+               
+               For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         :param pulumi.Input[_builtins.str] pid_loop_dcs_type: The dcs type of Pid Loop. Valid values: `standard`.
         :param pulumi.Input[_builtins.str] pid_loop_desc: The desc of Pid Loop.
         :param pulumi.Input[_builtins.bool] pid_loop_is_crucial: Whether is crucial Pid Loop.
         :param pulumi.Input[_builtins.str] pid_loop_name: The name of Pid Loop.
         :param pulumi.Input[_builtins.str] pid_loop_type: The type of Pid Loop. Valid values: `0`, `1`, `2`, `3`, `4`, `5`.
         :param pulumi.Input[_builtins.str] pid_project_id: The pid project id.
-        :param pulumi.Input[_builtins.str] status: The status of Pid Loop.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Pid Loop.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -493,7 +523,12 @@ class IndustrialPidLoop(pulumi.CustomResource):
     @pulumi.getter(name="pidLoopConfiguration")
     def pid_loop_configuration(self) -> pulumi.Output[_builtins.str]:
         """
-        The Pid Loop Configuration.
+        The configuration of the PID loop, in JSON format. The object contains the following keys:
+        - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+        - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+        - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+
+        For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         """
         return pulumi.get(self, "pid_loop_configuration")
 
@@ -549,7 +584,7 @@ class IndustrialPidLoop(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Pid Loop.
+        (String) The status of Pid Loop.
         """
         return pulumi.get(self, "status")
 

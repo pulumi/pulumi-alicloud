@@ -62,7 +62,7 @@ public final class TransitRouterMulticastDomainPeerMemberState extends com.pulum
     }
 
     /**
-     * The status of the multicast resource. Valid values:
+     * (String) The status of the multicast resource. Valid values:
      * - Registering: being created
      * - Registered: available
      * - Deregistering: being deleted
@@ -72,7 +72,7 @@ public final class TransitRouterMulticastDomainPeerMemberState extends com.pulum
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the multicast resource. Valid values:
+     * @return (String) The status of the multicast resource. Valid values:
      * - Registering: being created
      * - Registered: available
      * - Deregistering: being deleted
@@ -189,7 +189,7 @@ public final class TransitRouterMulticastDomainPeerMemberState extends com.pulum
         }
 
         /**
-         * @param status The status of the multicast resource. Valid values:
+         * @param status (String) The status of the multicast resource. Valid values:
          * - Registering: being created
          * - Registered: available
          * - Deregistering: being deleted
@@ -203,7 +203,7 @@ public final class TransitRouterMulticastDomainPeerMemberState extends com.pulum
         }
 
         /**
-         * @param status The status of the multicast resource. Valid values:
+         * @param status (String) The status of the multicast resource. Valid values:
          * - Registering: being created
          * - Registered: available
          * - Deregistering: being deleted

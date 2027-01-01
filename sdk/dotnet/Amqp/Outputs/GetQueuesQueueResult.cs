@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetQueuesQueueResult
     {
         /// <summary>
-        /// The attributes for the Queue.
+        /// (Map) The attributes for the Queue.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Attributes;
         /// <summary>
-        /// Specifies whether the Auto Delete attribute is configured.
+        /// (Bool) Specifies whether the Auto Delete attribute is configured.
         /// </summary>
         public readonly bool AutoDeleteState;
         /// <summary>
-        /// CreateTime.
+        /// (String) CreateTime.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Specifies whether the queue is an exclusive queue.
+        /// (Bool) Specifies whether the queue is an exclusive queue.
         /// </summary>
         public readonly bool ExclusiveState;
         /// <summary>
-        /// The ID of the Queue. Its value is same as Queue Name.
+        /// (String) The ID of the Queue. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The last consume time.
+        /// (String) The last consume time.
         /// </summary>
         public readonly string LastConsumeTime;
         /// <summary>
-        /// The queue name.
+        /// (String) The queue name.
         /// </summary>
         public readonly string QueueName;
         /// <summary>

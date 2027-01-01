@@ -96,7 +96,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly policyVersion: pulumi.Output<string>;
     /**
-     * The status of the Backup Policy instance.
+     * (String) The status of the Backup Policy instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export interface BackupPolicyState {
      */
     policyVersion?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Backup Policy instance.
+     * (String) The status of the Backup Policy instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**

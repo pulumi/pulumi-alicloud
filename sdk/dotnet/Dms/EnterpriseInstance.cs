@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Dms
         public Output<string> DbaId { get; private set; } = null!;
 
         /// <summary>
-        /// The instance dba nickname.
+        /// (String) The instance dba nickname.
         /// </summary>
         [Output("dbaNickName")]
         public Output<string> DbaNickName { get; private set; } = null!;
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// Whether to enable the security hosting feature for the database instance. Possible values: `True`, `False`.
         /// 
-        /// ~&gt;**NOTE:** The `DatabaseUser` will be encrypted if `SellTrust` set to `False`.
+        /// &gt; **NOTE:** The `DatabaseUser` will be encrypted if `SellTrust` set to `False`.
         /// </summary>
         [Output("sellTrust")]
         public Output<bool> SellTrust { get; private set; } = null!;
@@ -298,14 +298,14 @@ namespace Pulumi.AliCloud.Dms
         public Output<bool?> SkipTest { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from provider version 1.100.0 and 'status' instead.
+        /// It has been deprecated from provider version 1.100.0 and `Status` instead.
         /// </summary>
         [Output("state")]
         [Obsolete(@"Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.")]
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -518,7 +518,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// Whether to enable the security hosting feature for the database instance. Possible values: `True`, `False`.
         /// 
-        /// ~&gt;**NOTE:** The `DatabaseUser` will be encrypted if `SellTrust` set to `False`.
+        /// &gt; **NOTE:** The `DatabaseUser` will be encrypted if `SellTrust` set to `False`.
         /// </summary>
         [Input("sellTrust", required: true)]
         public Input<bool> SellTrust { get; set; } = null!;
@@ -596,7 +596,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? DbaId { get; set; }
 
         /// <summary>
-        /// The instance dba nickname.
+        /// (String) The instance dba nickname.
         /// </summary>
         [Input("dbaNickName")]
         public Input<string>? DbaNickName { get; set; }
@@ -707,7 +707,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// Whether to enable the security hosting feature for the database instance. Possible values: `True`, `False`.
         /// 
-        /// ~&gt;**NOTE:** The `DatabaseUser` will be encrypted if `SellTrust` set to `False`.
+        /// &gt; **NOTE:** The `DatabaseUser` will be encrypted if `SellTrust` set to `False`.
         /// </summary>
         [Input("sellTrust")]
         public Input<bool>? SellTrust { get; set; }
@@ -725,14 +725,14 @@ namespace Pulumi.AliCloud.Dms
         public Input<bool>? SkipTest { get; set; }
 
         /// <summary>
-        /// It has been deprecated from provider version 1.100.0 and 'status' instead.
+        /// It has been deprecated from provider version 1.100.0 and `Status` instead.
         /// </summary>
         [Input("state")]
         [Obsolete(@"Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.")]
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

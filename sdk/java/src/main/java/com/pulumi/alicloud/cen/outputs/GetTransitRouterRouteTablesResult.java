@@ -22,18 +22,18 @@ public final class GetTransitRouterRouteTablesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Transit Router Route Table names.
+     * @return (List) A list of Transit Router Route Table names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the route table.
+     * @return (String) The status of the route table.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of Transit Router Route Tables. Each element contains the following attributes:
+     * @return A list of Transit Router Route Tables.
      * 
      */
     private List<GetTransitRouterRouteTablesTable> tables;
@@ -42,7 +42,7 @@ public final class GetTransitRouterRouteTablesResult {
     private @Nullable List<String> transitRouterRouteTableNames;
     private @Nullable String transitRouterRouteTableStatus;
     /**
-     * @return The type of the route table.
+     * @return (String) The type of the route table.
      * 
      */
     private @Nullable String transitRouterRouteTableType;
@@ -62,7 +62,7 @@ public final class GetTransitRouterRouteTablesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Transit Router Route Table names.
+     * @return (List) A list of Transit Router Route Table names.
      * 
      */
     public List<String> names() {
@@ -72,14 +72,14 @@ public final class GetTransitRouterRouteTablesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the route table.
+     * @return (String) The status of the route table.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of Transit Router Route Tables. Each element contains the following attributes:
+     * @return A list of Transit Router Route Tables.
      * 
      */
     public List<GetTransitRouterRouteTablesTable> tables() {
@@ -98,7 +98,7 @@ public final class GetTransitRouterRouteTablesResult {
         return Optional.ofNullable(this.transitRouterRouteTableStatus);
     }
     /**
-     * @return The type of the route table.
+     * @return (String) The type of the route table.
      * 
      */
     public Optional<String> transitRouterRouteTableType() {

@@ -56,19 +56,19 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<string> DnsGroup { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the Private Zone is ptr.
+        /// (Bool) Whether the Private Zone is ptr.
         /// </summary>
         [Output("isPtr")]
         public Output<bool> IsPtr { get; private set; } = null!;
 
         /// <summary>
-        /// The language. Valid values: "zh", "en", "jp".
+        /// The language. Valid values: `Zh`, `En`, `Jp`.
         /// </summary>
         [Output("lang")]
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use `ZoneName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.")]
@@ -77,14 +77,14 @@ namespace Pulumi.AliCloud.Pvtz
         /// <summary>
         /// The recursive DNS proxy. Valid values:
         /// - ZONE: indicates that the recursive DNS proxy is disabled.
-        /// - RECORD: indicates that the recursive DNS proxy is enabled.
-        ///   Default to "ZONE".
+        /// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+        ///   Default to `ZONE`.
         /// </summary>
         [Output("proxyPattern")]
         public Output<string?> ProxyPattern { get; private set; } = null!;
 
         /// <summary>
-        /// The count of the Private Zone Record.
+        /// (Int) The count of the Private Zone Record.
         /// </summary>
         [Output("recordCount")]
         public Output<int> RecordCount { get; private set; } = null!;
@@ -102,7 +102,9 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `SyncStatus` to enable/disable the host synchronization task.
+        /// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+        /// 
+        /// &gt; **NOTE:** You can update the `SyncStatus` to enable/disable the host synchronization task.
         /// </summary>
         [Output("syncStatus")]
         public Output<string?> SyncStatus { get; private set; } = null!;
@@ -126,7 +128,7 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<ImmutableArray<Outputs.ZoneUserInfo>> UserInfos { get; private set; } = null!;
 
         /// <summary>
-        /// The ZoneName of the Private Zone. The `ZoneName` is required when the value of the `Name`  is Empty.
+        /// The `ZoneName` of the Private Zone. The `ZoneName` is required when the value of the `Name`  is Empty.
         /// </summary>
         [Output("zoneName")]
         public Output<string> ZoneName { get; private set; } = null!;
@@ -184,13 +186,13 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? DnsGroup { get; set; }
 
         /// <summary>
-        /// The language. Valid values: "zh", "en", "jp".
+        /// The language. Valid values: `Zh`, `En`, `Jp`.
         /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use `ZoneName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.")]
@@ -199,8 +201,8 @@ namespace Pulumi.AliCloud.Pvtz
         /// <summary>
         /// The recursive DNS proxy. Valid values:
         /// - ZONE: indicates that the recursive DNS proxy is disabled.
-        /// - RECORD: indicates that the recursive DNS proxy is enabled.
-        ///   Default to "ZONE".
+        /// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+        ///   Default to `ZONE`.
         /// </summary>
         [Input("proxyPattern")]
         public Input<string>? ProxyPattern { get; set; }
@@ -218,7 +220,9 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `SyncStatus` to enable/disable the host synchronization task.
+        /// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+        /// 
+        /// &gt; **NOTE:** You can update the `SyncStatus` to enable/disable the host synchronization task.
         /// </summary>
         [Input("syncStatus")]
         public Input<string>? SyncStatus { get; set; }
@@ -254,7 +258,7 @@ namespace Pulumi.AliCloud.Pvtz
         }
 
         /// <summary>
-        /// The ZoneName of the Private Zone. The `ZoneName` is required when the value of the `Name`  is Empty.
+        /// The `ZoneName` of the Private Zone. The `ZoneName` is required when the value of the `Name`  is Empty.
         /// </summary>
         [Input("zoneName")]
         public Input<string>? ZoneName { get; set; }
@@ -274,19 +278,19 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? DnsGroup { get; set; }
 
         /// <summary>
-        /// Whether the Private Zone is ptr.
+        /// (Bool) Whether the Private Zone is ptr.
         /// </summary>
         [Input("isPtr")]
         public Input<bool>? IsPtr { get; set; }
 
         /// <summary>
-        /// The language. Valid values: "zh", "en", "jp".
+        /// The language. Valid values: `Zh`, `En`, `Jp`.
         /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use `ZoneName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.")]
@@ -295,14 +299,14 @@ namespace Pulumi.AliCloud.Pvtz
         /// <summary>
         /// The recursive DNS proxy. Valid values:
         /// - ZONE: indicates that the recursive DNS proxy is disabled.
-        /// - RECORD: indicates that the recursive DNS proxy is enabled.
-        ///   Default to "ZONE".
+        /// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+        ///   Default to `ZONE`.
         /// </summary>
         [Input("proxyPattern")]
         public Input<string>? ProxyPattern { get; set; }
 
         /// <summary>
-        /// The count of the Private Zone Record.
+        /// (Int) The count of the Private Zone Record.
         /// </summary>
         [Input("recordCount")]
         public Input<int>? RecordCount { get; set; }
@@ -320,7 +324,9 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `SyncStatus` to enable/disable the host synchronization task.
+        /// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+        /// 
+        /// &gt; **NOTE:** You can update the `SyncStatus` to enable/disable the host synchronization task.
         /// </summary>
         [Input("syncStatus")]
         public Input<string>? SyncStatus { get; set; }
@@ -356,7 +362,7 @@ namespace Pulumi.AliCloud.Pvtz
         }
 
         /// <summary>
-        /// The ZoneName of the Private Zone. The `ZoneName` is required when the value of the `Name`  is Empty.
+        /// The `ZoneName` of the Private Zone. The `ZoneName` is required when the value of the `Name`  is Empty.
         /// </summary>
         [Input("zoneName")]
         public Input<string>? ZoneName { get; set; }

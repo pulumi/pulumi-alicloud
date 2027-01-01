@@ -23,6 +23,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.190.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = &#34;PayAsYouGo&#34;` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -110,14 +112,14 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backupSetId);
     }
     /**
-     * The name of the service.
+     * (String) The name of the service.
      * 
      */
     @Export(name="commodityCode", refs={String.class}, tree="[0]")
     private Output<String> commodityCode;
 
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     public Output<String> commodityCode() {
@@ -138,28 +140,28 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return this.computeResource;
     }
     /**
-     * The endpoint of the cluster.
+     * (String) The endpoint of the cluster.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return The endpoint of the cluster.
+     * @return (String) The endpoint of the cluster.
      * 
      */
     public Output<String> connectionString() {
         return this.connectionString;
     }
     /**
-     * The createTime of the cluster.
+     * (String) The createTime of the cluster.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The createTime of the cluster.
+     * @return (String) The createTime of the cluster.
      * 
      */
     public Output<String> createTime() {
@@ -208,14 +210,14 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.diskEncryption);
     }
     /**
-     * Whether to enable default allocation of resources to userDefault resource groups.
+     * Whether to enable default allocation of resources to `userDefault` resource groups.
      * 
      */
     @Export(name="enableDefaultResourceGroup", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableDefaultResourceGroup;
 
     /**
-     * @return Whether to enable default allocation of resources to userDefault resource groups.
+     * @return Whether to enable default allocation of resources to `userDefault` resource groups.
      * 
      */
     public Output<Optional<Boolean>> enableDefaultResourceGroup() {
@@ -236,56 +238,56 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enableSsl);
     }
     /**
-     * The engine of the database.
+     * (String) The engine of the database.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output<String> engine;
 
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     public Output<String> engine() {
         return this.engine;
     }
     /**
-     * The engine version of the database.
+     * (String) The engine version of the database.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The engine version of the database.
+     * @return (String) The engine version of the database.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The time when the cluster expires.
+     * (String) The time when the cluster expires.
      * 
      */
     @Export(name="expireTime", refs={String.class}, tree="[0]")
     private Output<String> expireTime;
 
     /**
-     * @return The time when the cluster expires.
+     * @return (String) The time when the cluster expires.
      * 
      */
     public Output<String> expireTime() {
         return this.expireTime;
     }
     /**
-     * Indicates whether the cluster has expired.
+     * (Bool) Indicates whether the cluster has expired.
      * 
      */
     @Export(name="expired", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> expired;
 
     /**
-     * @return Indicates whether the cluster has expired.
+     * @return (Bool) Indicates whether the cluster has expired.
      * 
      */
     public Output<Boolean> expired() {
@@ -306,42 +308,46 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsId);
     }
     /**
-     * The lock mode of the cluster.
+     * (String) The lock mode of the cluster.
      * 
      */
     @Export(name="lockMode", refs={String.class}, tree="[0]")
     private Output<String> lockMode;
 
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     public Output<String> lockMode() {
         return this.lockMode;
     }
     /**
-     * The reason why the cluster is locked.
+     * (String) The reason why the cluster is locked.
      * 
      */
     @Export(name="lockReason", refs={String.class}, tree="[0]")
     private Output<String> lockReason;
 
     /**
-     * @return The reason why the cluster is locked.
+     * @return (String) The reason why the cluster is locked.
      * 
      */
     public Output<String> lockReason() {
         return this.lockReason;
     }
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      * 
      */
     public Output<String> paymentType() {
@@ -362,14 +368,14 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The port that is used to access the cluster.
+     * (String) The port that is used to access the cluster.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return The port that is used to access the cluster.
+     * @return (String) The port that is used to access the cluster.
      * 
      */
     public Output<String> port() {
@@ -397,6 +403,7 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
      * The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     * 
      * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      * 
      */
@@ -407,6 +414,7 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
      * @return The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     * 
      * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      * 
      */
@@ -544,14 +552,14 @@ public class DBClusterLakeVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceDbClusterId);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

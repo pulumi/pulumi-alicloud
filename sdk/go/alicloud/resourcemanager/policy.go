@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Resource Manager Policy resource.\
+// Provides a Resource Manager Policy resource.
 // For information about Resource Manager Policy and how to use it, see [What is Resource Manager Policy](https://www.alibabacloud.com/help/en/doc-detail/93732.htm).
 //
 // > **NOTE:** Available since v1.83.0.
@@ -41,15 +41,15 @@ import (
 //			}
 //			_, err := resourcemanager.NewPolicy(ctx, "example", &resourcemanager.PolicyArgs{
 //				PolicyName: pulumi.String(name),
-//				PolicyDocument: pulumi.String(`\t\t{
+//				PolicyDocument: pulumi.String(`  {
+//	   \"Statement\": [{
+//	    \"Action\": [\"oss:*\"],
+//	    \"Effect\": \"Allow\",
+//	    \"Resource\": [\"acs:oss:*:*:*\"]
+//	   }],
+//	   \"Version\": \"1\"
+//	  }
 //
-// \t\t\t\"Statement\": [{
-// \t\t\t\t\"Action\": [\"oss:*\"],
-// \t\t\t\t\"Effect\": \"Allow\",
-// \t\t\t\t\"Resource\": [\"acs:oss:*:*:*\"]
-// \t\t\t}],
-// \t\t\t\"Version\": \"1\"
-// \t\t}
 // `),
 //
 //			})
@@ -74,7 +74,7 @@ import (
 type Policy struct {
 	pulumi.CustomResourceState
 
-	// The version of the policy. Default to v1.
+	// The version of the policy. Default to `v1`.
 	//
 	// Deprecated: Field 'default_version' has been deprecated from provider version 1.90.0
 	DefaultVersion pulumi.StringOutput `pulumi:"defaultVersion"`
@@ -84,7 +84,7 @@ type Policy struct {
 	PolicyDocument pulumi.StringOutput `pulumi:"policyDocument"`
 	// The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
-	// The type of the policy. Valid values: `Custom`, `System`.
+	// (String) The type of the policy. Valid values: `Custom`, `System`.
 	PolicyType pulumi.StringOutput `pulumi:"policyType"`
 }
 
@@ -124,7 +124,7 @@ func GetPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Policy resources.
 type policyState struct {
-	// The version of the policy. Default to v1.
+	// The version of the policy. Default to `v1`.
 	//
 	// Deprecated: Field 'default_version' has been deprecated from provider version 1.90.0
 	DefaultVersion *string `pulumi:"defaultVersion"`
@@ -134,12 +134,12 @@ type policyState struct {
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
 	PolicyName *string `pulumi:"policyName"`
-	// The type of the policy. Valid values: `Custom`, `System`.
+	// (String) The type of the policy. Valid values: `Custom`, `System`.
 	PolicyType *string `pulumi:"policyType"`
 }
 
 type PolicyState struct {
-	// The version of the policy. Default to v1.
+	// The version of the policy. Default to `v1`.
 	//
 	// Deprecated: Field 'default_version' has been deprecated from provider version 1.90.0
 	DefaultVersion pulumi.StringPtrInput
@@ -149,7 +149,7 @@ type PolicyState struct {
 	PolicyDocument pulumi.StringPtrInput
 	// The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
 	PolicyName pulumi.StringPtrInput
-	// The type of the policy. Valid values: `Custom`, `System`.
+	// (String) The type of the policy. Valid values: `Custom`, `System`.
 	PolicyType pulumi.StringPtrInput
 }
 
@@ -164,7 +164,7 @@ func PolicyExists(ctx *pulumi.Context,
 }
 
 type policyArgs struct {
-	// The version of the policy. Default to v1.
+	// The version of the policy. Default to `v1`.
 	//
 	// Deprecated: Field 'default_version' has been deprecated from provider version 1.90.0
 	DefaultVersion *string `pulumi:"defaultVersion"`
@@ -178,7 +178,7 @@ type policyArgs struct {
 
 // The set of arguments for constructing a Policy resource.
 type PolicyArgs struct {
-	// The version of the policy. Default to v1.
+	// The version of the policy. Default to `v1`.
 	//
 	// Deprecated: Field 'default_version' has been deprecated from provider version 1.90.0
 	DefaultVersion pulumi.StringPtrInput
@@ -277,7 +277,7 @@ func (o PolicyOutput) ToPolicyOutputWithContext(ctx context.Context) PolicyOutpu
 	return o
 }
 
-// The version of the policy. Default to v1.
+// The version of the policy. Default to `v1`.
 //
 // Deprecated: Field 'default_version' has been deprecated from provider version 1.90.0
 func (o PolicyOutput) DefaultVersion() pulumi.StringOutput {
@@ -299,7 +299,7 @@ func (o PolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// The type of the policy. Valid values: `Custom`, `System`.
+// (String) The type of the policy. Valid values: `Custom`, `System`.
 func (o PolicyOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.PolicyType }).(pulumi.StringOutput)
 }

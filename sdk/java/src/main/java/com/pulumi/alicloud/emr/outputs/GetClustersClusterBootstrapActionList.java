@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterBootstrapActionList {
     /**
-     * @return Parameters of the boot operation.
+     * @return (String) Parameters of the boot operation.
      * 
      */
     private String arg;
     /**
-     * @return The name of the boot operation.
+     * @return (String) The internal name of the service.
      * 
      */
     private String name;
     /**
-     * @return Boot operation script path.
+     * @return (String) Boot operation script path.
      * 
      */
     private String path;
 
     private GetClustersClusterBootstrapActionList() {}
     /**
-     * @return Parameters of the boot operation.
+     * @return (String) Parameters of the boot operation.
      * 
      */
     public String arg() {
         return this.arg;
     }
     /**
-     * @return The name of the boot operation.
+     * @return (String) The internal name of the service.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Boot operation script path.
+     * @return (String) Boot operation script path.
      * 
      */
     public String path() {

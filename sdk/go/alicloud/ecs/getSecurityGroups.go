@@ -13,6 +13,8 @@ import (
 
 // This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
 //
+// > **NOTE:** Available since v1.9.0
+//
 // ## Example Usage
 //
 // ```go
@@ -64,6 +66,7 @@ func GetSecurityGroups(ctx *pulumi.Context, args *GetSecurityGroupsArgs, opts ..
 
 // A collection of arguments for invoking getSecurityGroups.
 type GetSecurityGroupsArgs struct {
+	// Default to `true`. Set it to false to only output `id` in the `groups` block.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of Security Group IDs.
 	Ids []string `pulumi:"ids"`
@@ -73,9 +76,10 @@ type GetSecurityGroupsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The Id of resource group which the securityGroup belongs.
+	// The Id of resource group which the `securityGroup` belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -107,24 +111,24 @@ type GetSecurityGroupsArgs struct {
 // A collection of values returned by getSecurityGroups.
 type GetSecurityGroupsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Security Groups. Each element contains the following attributes:
+	// A list of Security Groups.
 	Groups []GetSecurityGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Security Group IDs.
+	// (List) A list of Security Group IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Security Group names.
+	// (List) A list of Security Group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The Id of resource group which the securityGroup belongs.
+	// (String) The Id of resource group which the `securityGroup` belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// A map of tags assigned to the ECS instance.
+	// (Optional, Map) A map of tags assigned to the ECS instance.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// The ID of the VPC that owns the security group.
+	// (String) The ID of the VPC that owns the security group.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -135,6 +139,7 @@ func GetSecurityGroupsOutput(ctx *pulumi.Context, args GetSecurityGroupsOutputAr
 
 // A collection of arguments for invoking getSecurityGroups.
 type GetSecurityGroupsOutputArgs struct {
+	// Default to `true`. Set it to false to only output `id` in the `groups` block.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of Security Group IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -144,9 +149,10 @@ type GetSecurityGroupsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	PageNumber pulumi.IntPtrInput    `pulumi:"pageNumber"`
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
-	// The Id of resource group which the securityGroup belongs.
+	// The Id of resource group which the `securityGroup` belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -198,7 +204,7 @@ func (o GetSecurityGroupsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Security Groups. Each element contains the following attributes:
+// A list of Security Groups.
 func (o GetSecurityGroupsResultOutput) Groups() GetSecurityGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) []GetSecurityGroupsGroup { return v.Groups }).(GetSecurityGroupsGroupArrayOutput)
 }
@@ -208,7 +214,7 @@ func (o GetSecurityGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Security Group IDs.
+// (List) A list of Security Group IDs.
 func (o GetSecurityGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -217,7 +223,7 @@ func (o GetSecurityGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Security Group names.
+// (List) A list of Security Group names.
 func (o GetSecurityGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -234,12 +240,12 @@ func (o GetSecurityGroupsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The Id of resource group which the securityGroup belongs.
+// (String) The Id of resource group which the `securityGroup` belongs.
 func (o GetSecurityGroupsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the ECS instance.
+// (Optional, Map) A map of tags assigned to the ECS instance.
 func (o GetSecurityGroupsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -248,7 +254,7 @@ func (o GetSecurityGroupsResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// The ID of the VPC that owns the security group.
+// (String) The ID of the VPC that owns the security group.
 func (o GetSecurityGroupsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

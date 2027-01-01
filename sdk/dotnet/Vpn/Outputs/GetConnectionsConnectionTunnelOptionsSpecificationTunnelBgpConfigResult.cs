@@ -13,25 +13,28 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     [OutputType]
     public sealed class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult
     {
+        /// <summary>
+        /// (String) The BGP status.
+        /// </summary>
         public readonly string BgpStatus;
         /// <summary>
-        /// Local asn.
+        /// (String) Local asn.
         /// </summary>
         public readonly string LocalAsn;
         /// <summary>
-        /// Local bgp IP.
+        /// (String) Local bgp IP.
         /// </summary>
         public readonly string LocalBgpIp;
         /// <summary>
-        /// The counterpart autonomous system number.
+        /// (String) The peer ASN.
         /// </summary>
         public readonly string PeerAsn;
         /// <summary>
-        /// The BGP address on the other side.
+        /// (String) The peer BGP IP.
         /// </summary>
         public readonly string PeerBgpIp;
         /// <summary>
-        /// BGP Tunnel CIDR.
+        /// (String) BGP Tunnel CIDR.
         /// </summary>
         public readonly string TunnelCidr;
 

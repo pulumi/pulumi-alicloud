@@ -124,7 +124,7 @@ type Account struct {
 	FolderId pulumi.StringPtrOutput `pulumi:"folderId"`
 	// The ID of the billing account. If you leave this parameter empty, the current account is used as the billing account.
 	PayerAccountId pulumi.IntPtrOutput `pulumi:"payerAccountId"`
-	// Account registration status. Value:
+	// (String) Account registration status. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -189,7 +189,7 @@ type accountState struct {
 	FolderId *string `pulumi:"folderId"`
 	// The ID of the billing account. If you leave this parameter empty, the current account is used as the billing account.
 	PayerAccountId *int `pulumi:"payerAccountId"`
-	// Account registration status. Value:
+	// (String) Account registration status. Value:
 	Status *string `pulumi:"status"`
 }
 
@@ -222,7 +222,7 @@ type AccountState struct {
 	FolderId pulumi.StringPtrInput
 	// The ID of the billing account. If you leave this parameter empty, the current account is used as the billing account.
 	PayerAccountId pulumi.IntPtrInput
-	// Account registration status. Value:
+	// (String) Account registration status. Value:
 	Status pulumi.StringPtrInput
 }
 
@@ -438,7 +438,7 @@ func (o AccountOutput) PayerAccountId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.IntPtrOutput { return v.PayerAccountId }).(pulumi.IntPtrOutput)
 }
 
-// Account registration status. Value:
+// (String) Account registration status. Value:
 func (o AccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

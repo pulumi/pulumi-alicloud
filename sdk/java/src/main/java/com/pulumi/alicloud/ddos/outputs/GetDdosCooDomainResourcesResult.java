@@ -21,14 +21,14 @@ public final class GetDdosCooDomainResourcesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list ID of instance that you want to associate.
+     * @return (List) A list ID of instance that you want to associate.
      * 
      */
     private @Nullable List<String> instanceIds;
     private @Nullable String outputFile;
     private @Nullable String queryDomainPattern;
     /**
-     * @return A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+     * @return A list of Ddoscoo Domain Resources.
      * 
      */
     private List<GetDdosCooDomainResourcesResource> resources;
@@ -45,7 +45,7 @@ public final class GetDdosCooDomainResourcesResult {
         return this.ids;
     }
     /**
-     * @return A list ID of instance that you want to associate.
+     * @return (List) A list ID of instance that you want to associate.
      * 
      */
     public List<String> instanceIds() {
@@ -58,7 +58,7 @@ public final class GetDdosCooDomainResourcesResult {
         return Optional.ofNullable(this.queryDomainPattern);
     }
     /**
-     * @return A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+     * @return A list of Ddoscoo Domain Resources.
      * 
      */
     public List<GetDdosCooDomainResourcesResource> resources() {

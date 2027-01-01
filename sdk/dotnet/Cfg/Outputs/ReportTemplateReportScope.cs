@@ -21,7 +21,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// The matching logic. Currently, only In is supported.
+        /// The matching logic. Currently, only In is supported. Valid values: `In`.
         /// </summary>
         public readonly string? MatchType;
         /// <summary>

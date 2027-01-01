@@ -16,12 +16,12 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingConfigurationsConfiguration {
     /**
-     * @return Creation time of the scaling configuration.
+     * @return (String) Creation time of the scaling configuration.
      * 
      */
     private String creationTime;
     /**
-     * @return Performance mode of the t5 burstable instance.
+     * @return (String) Performance mode of the t5 burstable instance.
      * 
      */
     private String creditSpecification;
@@ -31,57 +31,57 @@ public final class GetScalingConfigurationsConfiguration {
      */
     private List<GetScalingConfigurationsConfigurationDataDisk> dataDisks;
     /**
-     * @return (Optional,Available since v1.143.0) Hostname of an ECS instance.
+     * @return (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
      * 
      */
     private String hostName;
     /**
-     * @return ID of the scaling rule.
+     * @return (String) ID of the scaling rule.
      * 
      */
     private String id;
     /**
-     * @return Image ID of the scaling configuration.
+     * @return (String) Image ID of the scaling configuration.
      * 
      */
     private String imageId;
     /**
-     * @return (Optional,Available since v1.143.0) InstanceName of an ECS instance.
+     * @return (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
      * 
      */
     private String instanceName;
     /**
-     * @return (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+     * @return (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
      * 
      */
     private List<GetScalingConfigurationsConfigurationInstancePatternInfo> instancePatternInfos;
     /**
-     * @return Resource type of an ECS instance.
+     * @return (String) Resource type of an ECS instance.
      * 
      */
     private String instanceType;
     /**
-     * @return Internet charge type of the scaling configuration.
+     * @return (String) Internet charge type of the scaling configuration.
      * 
      */
     private String internetChargeType;
     /**
-     * @return Internet max bandwidth in of the scaling configuration.
+     * @return (Int) Internet max bandwidth in of the scaling configuration.
      * 
      */
     private Integer internetMaxBandwidthIn;
     /**
-     * @return Internet max bandwidth of the scaling configuration.
+     * @return (Int) Internet max bandwidth of the scaling configuration.
      * 
      */
     private Integer internetMaxBandwidthOut;
     /**
-     * @return Lifecycle state of the scaling configuration.
+     * @return (String) Lifecycle state of the scaling configuration.
      * 
      */
     private String lifecycleState;
     /**
-     * @return Name of the scaling configuration.
+     * @return (String) Name of the scaling configuration.
      * 
      */
     private String name;
@@ -91,46 +91,46 @@ public final class GetScalingConfigurationsConfiguration {
      */
     private String scalingGroupId;
     /**
-     * @return Security group ID of the scaling configuration.
+     * @return (String) Security group ID of the scaling configuration.
      * 
      */
     private String securityGroupId;
     /**
-     * @return (Optional, Available since v1.151.0) The maximum price hourly for instance types.
+     * @return (Computed, Available since v1.151.0) The maximum price hourly for instance types.
      * 
      */
     private List<GetScalingConfigurationsConfigurationSpotPriceLimit> spotPriceLimits;
     /**
-     * @return (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+     * @return (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
      * 
      */
     private String spotStrategy;
     /**
-     * @return System disk category of the scaling configuration.
+     * @return (String) System disk category of the scaling configuration.
      * 
      */
     private String systemDiskCategory;
     /**
-     * @return The performance level of the ESSD used as the system disk.
+     * @return (String) The performance level of the ESSD used as the system disk.
      * 
      */
     private String systemDiskPerformanceLevel;
     /**
-     * @return System disk size of the scaling configuration.
+     * @return (Int) System disk size of the scaling configuration.
      * 
      */
     private Integer systemDiskSize;
 
     private GetScalingConfigurationsConfiguration() {}
     /**
-     * @return Creation time of the scaling configuration.
+     * @return (String) Creation time of the scaling configuration.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Performance mode of the t5 burstable instance.
+     * @return (String) Performance mode of the t5 burstable instance.
      * 
      */
     public String creditSpecification() {
@@ -144,77 +144,77 @@ public final class GetScalingConfigurationsConfiguration {
         return this.dataDisks;
     }
     /**
-     * @return (Optional,Available since v1.143.0) Hostname of an ECS instance.
+     * @return (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
      * 
      */
     public String hostName() {
         return this.hostName;
     }
     /**
-     * @return ID of the scaling rule.
+     * @return (String) ID of the scaling rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Image ID of the scaling configuration.
+     * @return (String) Image ID of the scaling configuration.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return (Optional,Available since v1.143.0) InstanceName of an ECS instance.
+     * @return (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+     * @return (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
      * 
      */
     public List<GetScalingConfigurationsConfigurationInstancePatternInfo> instancePatternInfos() {
         return this.instancePatternInfos;
     }
     /**
-     * @return Resource type of an ECS instance.
+     * @return (String) Resource type of an ECS instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return Internet charge type of the scaling configuration.
+     * @return (String) Internet charge type of the scaling configuration.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return Internet max bandwidth in of the scaling configuration.
+     * @return (Int) Internet max bandwidth in of the scaling configuration.
      * 
      */
     public Integer internetMaxBandwidthIn() {
         return this.internetMaxBandwidthIn;
     }
     /**
-     * @return Internet max bandwidth of the scaling configuration.
+     * @return (Int) Internet max bandwidth of the scaling configuration.
      * 
      */
     public Integer internetMaxBandwidthOut() {
         return this.internetMaxBandwidthOut;
     }
     /**
-     * @return Lifecycle state of the scaling configuration.
+     * @return (String) Lifecycle state of the scaling configuration.
      * 
      */
     public String lifecycleState() {
         return this.lifecycleState;
     }
     /**
-     * @return Name of the scaling configuration.
+     * @return (String) Name of the scaling configuration.
      * 
      */
     public String name() {
@@ -228,42 +228,42 @@ public final class GetScalingConfigurationsConfiguration {
         return this.scalingGroupId;
     }
     /**
-     * @return Security group ID of the scaling configuration.
+     * @return (String) Security group ID of the scaling configuration.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return (Optional, Available since v1.151.0) The maximum price hourly for instance types.
+     * @return (Computed, Available since v1.151.0) The maximum price hourly for instance types.
      * 
      */
     public List<GetScalingConfigurationsConfigurationSpotPriceLimit> spotPriceLimits() {
         return this.spotPriceLimits;
     }
     /**
-     * @return (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+     * @return (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
      * 
      */
     public String spotStrategy() {
         return this.spotStrategy;
     }
     /**
-     * @return System disk category of the scaling configuration.
+     * @return (String) System disk category of the scaling configuration.
      * 
      */
     public String systemDiskCategory() {
         return this.systemDiskCategory;
     }
     /**
-     * @return The performance level of the ESSD used as the system disk.
+     * @return (String) The performance level of the ESSD used as the system disk.
      * 
      */
     public String systemDiskPerformanceLevel() {
         return this.systemDiskPerformanceLevel;
     }
     /**
-     * @return System disk size of the scaling configuration.
+     * @return (Int) System disk size of the scaling configuration.
      * 
      */
     public Integer systemDiskSize() {

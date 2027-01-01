@@ -33,13 +33,13 @@ class ScanRuleArgs:
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
         :param pulumi.Input[_builtins.str] repo_tag_filter_pattern: Regular expression for matching tags that trigger a scan
         :param pulumi.Input[_builtins.str] rule_name: Event rule name
-        :param pulumi.Input[_builtins.str] scan_scope: Scan scope
+        :param pulumi.Input[_builtins.str] scan_scope: Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         :param pulumi.Input[_builtins.str] scan_type: Scan type:
                - `VUL`: Artifact vulnerability scan
                - `SBOM`: Artifact content analysis
                
                The default value of this parameter is `VUL`.
-        :param pulumi.Input[_builtins.str] trigger_type: Trigger type
+        :param pulumi.Input[_builtins.str] trigger_type: Trigger type. Valid values: `MANUAL`, `AUTO`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Set of namespaces:
                - This parameter must not be empty when the scan scope is NAMESPACE.
                - This parameter must contain exactly one namespace when the scan scope is REPO.
@@ -98,7 +98,7 @@ class ScanRuleArgs:
     @pulumi.getter(name="scanScope")
     def scan_scope(self) -> pulumi.Input[_builtins.str]:
         """
-        Scan scope
+        Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         """
         return pulumi.get(self, "scan_scope")
 
@@ -126,7 +126,7 @@ class ScanRuleArgs:
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Trigger type
+        Trigger type. Valid values: `MANUAL`, `AUTO`.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -179,7 +179,7 @@ class _ScanRuleState:
         """
         Input properties used for looking up and filtering ScanRule resources.
 
-        :param pulumi.Input[_builtins.int] create_time: Creation time
+        :param pulumi.Input[_builtins.int] create_time: (Int) Creation time
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Set of namespaces:
                - This parameter must not be empty when the scan scope is NAMESPACE.
@@ -189,14 +189,14 @@ class _ScanRuleState:
                - This parameter must not be empty when the scan scope is REPO.
         :param pulumi.Input[_builtins.str] repo_tag_filter_pattern: Regular expression for matching tags that trigger a scan
         :param pulumi.Input[_builtins.str] rule_name: Event rule name
-        :param pulumi.Input[_builtins.str] scan_rule_id: Rule ID
-        :param pulumi.Input[_builtins.str] scan_scope: Scan scope
+        :param pulumi.Input[_builtins.str] scan_rule_id: (String) Rule ID
+        :param pulumi.Input[_builtins.str] scan_scope: Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         :param pulumi.Input[_builtins.str] scan_type: Scan type:
                - `VUL`: Artifact vulnerability scan
                - `SBOM`: Artifact content analysis
                
                The default value of this parameter is `VUL`.
-        :param pulumi.Input[_builtins.str] trigger_type: Trigger type
+        :param pulumi.Input[_builtins.str] trigger_type: Trigger type. Valid values: `MANUAL`, `AUTO`.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -223,7 +223,7 @@ class _ScanRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Creation time
+        (Int) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -299,7 +299,7 @@ class _ScanRuleState:
     @pulumi.getter(name="scanRuleId")
     def scan_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule ID
+        (String) Rule ID
         """
         return pulumi.get(self, "scan_rule_id")
 
@@ -311,7 +311,7 @@ class _ScanRuleState:
     @pulumi.getter(name="scanScope")
     def scan_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scan scope
+        Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         """
         return pulumi.get(self, "scan_scope")
 
@@ -339,7 +339,7 @@ class _ScanRuleState:
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Trigger type
+        Trigger type. Valid values: `MANUAL`, `AUTO`.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -429,13 +429,13 @@ class ScanRule(pulumi.CustomResource):
                - This parameter must not be empty when the scan scope is REPO.
         :param pulumi.Input[_builtins.str] repo_tag_filter_pattern: Regular expression for matching tags that trigger a scan
         :param pulumi.Input[_builtins.str] rule_name: Event rule name
-        :param pulumi.Input[_builtins.str] scan_scope: Scan scope
+        :param pulumi.Input[_builtins.str] scan_scope: Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         :param pulumi.Input[_builtins.str] scan_type: Scan type:
                - `VUL`: Artifact vulnerability scan
                - `SBOM`: Artifact content analysis
                
                The default value of this parameter is `VUL`.
-        :param pulumi.Input[_builtins.str] trigger_type: Trigger type
+        :param pulumi.Input[_builtins.str] trigger_type: Trigger type. Valid values: `MANUAL`, `AUTO`.
         """
         ...
     @overload
@@ -579,7 +579,7 @@ class ScanRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: Creation time
+        :param pulumi.Input[_builtins.int] create_time: (Int) Creation time
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Set of namespaces:
                - This parameter must not be empty when the scan scope is NAMESPACE.
@@ -589,14 +589,14 @@ class ScanRule(pulumi.CustomResource):
                - This parameter must not be empty when the scan scope is REPO.
         :param pulumi.Input[_builtins.str] repo_tag_filter_pattern: Regular expression for matching tags that trigger a scan
         :param pulumi.Input[_builtins.str] rule_name: Event rule name
-        :param pulumi.Input[_builtins.str] scan_rule_id: Rule ID
-        :param pulumi.Input[_builtins.str] scan_scope: Scan scope
+        :param pulumi.Input[_builtins.str] scan_rule_id: (String) Rule ID
+        :param pulumi.Input[_builtins.str] scan_scope: Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         :param pulumi.Input[_builtins.str] scan_type: Scan type:
                - `VUL`: Artifact vulnerability scan
                - `SBOM`: Artifact content analysis
                
                The default value of this parameter is `VUL`.
-        :param pulumi.Input[_builtins.str] trigger_type: Trigger type
+        :param pulumi.Input[_builtins.str] trigger_type: Trigger type. Valid values: `MANUAL`, `AUTO`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -644,7 +644,7 @@ class ScanRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Creation time
+        (Int) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -696,7 +696,7 @@ class ScanRule(pulumi.CustomResource):
     @pulumi.getter(name="scanRuleId")
     def scan_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Rule ID
+        (String) Rule ID
         """
         return pulumi.get(self, "scan_rule_id")
 
@@ -704,7 +704,7 @@ class ScanRule(pulumi.CustomResource):
     @pulumi.getter(name="scanScope")
     def scan_scope(self) -> pulumi.Output[_builtins.str]:
         """
-        Scan scope
+        Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         """
         return pulumi.get(self, "scan_scope")
 
@@ -724,7 +724,7 @@ class ScanRule(pulumi.CustomResource):
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Trigger type
+        Trigger type. Valid values: `MANUAL`, `AUTO`.
         """
         return pulumi.get(self, "trigger_type")
 

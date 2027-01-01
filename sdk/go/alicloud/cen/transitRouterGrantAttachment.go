@@ -94,7 +94,7 @@ type TransitRouterGrantAttachment struct {
 	// - `CCN`: CCN instance.
 	// - `VPN`:IPsec connection.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
 	OrderType pulumi.StringOutput `pulumi:"orderType"`
 }
 
@@ -152,7 +152,7 @@ type transitRouterGrantAttachmentState struct {
 	// - `CCN`: CCN instance.
 	// - `VPN`:IPsec connection.
 	InstanceType *string `pulumi:"instanceType"`
-	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
 	OrderType *string `pulumi:"orderType"`
 }
 
@@ -169,7 +169,7 @@ type TransitRouterGrantAttachmentState struct {
 	// - `CCN`: CCN instance.
 	// - `VPN`:IPsec connection.
 	InstanceType pulumi.StringPtrInput
-	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
 	OrderType pulumi.StringPtrInput
 }
 
@@ -196,7 +196,7 @@ type transitRouterGrantAttachmentArgs struct {
 	// - `CCN`: CCN instance.
 	// - `VPN`:IPsec connection.
 	InstanceType string `pulumi:"instanceType"`
-	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
 	OrderType *string `pulumi:"orderType"`
 }
 
@@ -214,7 +214,7 @@ type TransitRouterGrantAttachmentArgs struct {
 	// - `CCN`: CCN instance.
 	// - `VPN`:IPsec connection.
 	InstanceType pulumi.StringInput
-	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+	// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
 	OrderType pulumi.StringPtrInput
 }
 
@@ -329,7 +329,7 @@ func (o TransitRouterGrantAttachmentOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterGrantAttachment) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
 func (o TransitRouterGrantAttachmentOutput) OrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterGrantAttachment) pulumi.StringOutput { return v.OrderType }).(pulumi.StringOutput)
 }

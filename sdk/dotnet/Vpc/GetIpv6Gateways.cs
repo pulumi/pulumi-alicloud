@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Gateways of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -300,17 +300,32 @@ namespace Pulumi.AliCloud.Vpc
     [OutputType]
     public sealed class GetIpv6GatewaysResult
     {
+        /// <summary>
+        /// A list of Vpc Ipv6 Gateways.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetIpv6GatewaysGatewayResult> Gateways;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The name of the IPv6 gateway.
+        /// </summary>
         public readonly string? Ipv6GatewayName;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Ipv6 Gateway names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
+        /// </summary>
         public readonly string? VpcId;
 
         [OutputConstructor]

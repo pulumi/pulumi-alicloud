@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * 
  * For information about ECS Hpc Cluster and how to use it, see [What is Hpc Cluster](https://www.alibabacloud.com/help/en/doc-detail/109138.htm).
  * 
- * &gt; **NOTE:** Available in v1.116.0+.
+ * &gt; **NOTE:** Available since v1.116.0.
  * 
  * ## Example Usage
  * 
@@ -48,7 +48,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new HpcCluster("example", HpcClusterArgs.builder()
- *             .name("tf-testAcc")
+ *             .name("tf-example")
  *             .description("For Terraform Test")
  *             .build());
  * 

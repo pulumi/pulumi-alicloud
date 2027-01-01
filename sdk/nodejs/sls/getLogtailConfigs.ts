@@ -140,7 +140,7 @@ export interface GetLogtailConfigsArgs {
  */
 export interface GetLogtailConfigsResult {
     /**
-     * A list of Logtail Config Entries. Each element contains the following attributes:
+     * A list of Logtail Config Entries.
      */
     readonly configs: outputs.sls.GetLogtailConfigsConfig[];
     /**
@@ -148,17 +148,17 @@ export interface GetLogtailConfigsResult {
      */
     readonly id: string;
     /**
-     * A list of Logtail Config IDs.
+     * (List) A list of Logtail Config IDs.
      */
     readonly ids: string[];
     readonly logstoreName: string;
     /**
-     * The name of the resource
+     * (String) The name of the resource
      */
     readonly logtailConfigName?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Logtail Configs.
+     * (List) A list of name of Logtail Configs.
      */
     readonly names: string[];
     readonly offset: number;

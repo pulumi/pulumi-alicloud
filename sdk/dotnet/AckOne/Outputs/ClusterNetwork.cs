@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.AckOne.Outputs
     public sealed class ClusterNetwork
     {
         /// <summary>
-        /// Security group to which the cluster belongs.
+        /// (List) Security group to which the cluster belongs.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>

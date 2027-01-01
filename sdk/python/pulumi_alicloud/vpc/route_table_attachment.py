@@ -65,7 +65,7 @@ class _RouteTableAttachmentState:
         Input properties used for looking up and filtering RouteTableAttachment resources.
 
         :param pulumi.Input[_builtins.str] route_table_id: The ID of the route table to be bound to the switch.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the switch to bind the route table.
         """
         if route_table_id is not None:
@@ -91,7 +91,7 @@ class _RouteTableAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -282,7 +282,7 @@ class RouteTableAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] route_table_id: The ID of the route table to be bound to the switch.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the switch to bind the route table.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -318,7 +318,7 @@ class RouteTableAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

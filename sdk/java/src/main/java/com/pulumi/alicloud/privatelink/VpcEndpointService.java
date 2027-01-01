@@ -79,14 +79,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:privatelink/vpcEndpointService:VpcEndpointService")
 public class VpcEndpointService extends com.pulumi.resources.CustomResource {
     /**
-     * The IP address version.
+     * The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      * 
      */
     @Export(name="addressIpVersion", refs={String.class}, tree="[0]")
     private Output<String> addressIpVersion;
 
     /**
-     * @return The IP address version.
+     * @return The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      * 
      */
     public Output<String> addressIpVersion() {
@@ -107,28 +107,28 @@ public class VpcEndpointService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoAcceptConnection);
     }
     /**
-     * The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      * 
      */
     @Export(name="connectBandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> connectBandwidth;
 
     /**
-     * @return The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * @return The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      * 
      */
     public Output<Integer> connectBandwidth() {
         return this.connectBandwidth;
     }
     /**
-     * The time when the endpoint service was created.
+     * (String) The time when the endpoint service was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the endpoint service was created.
+     * @return (String) The time when the endpoint service was created.
      * 
      */
     public Output<String> createTime() {
@@ -167,14 +167,14 @@ public class VpcEndpointService extends com.pulumi.resources.CustomResource {
         return this.payer;
     }
     /**
-     * The ID of the region to which the endpoint service belongs.
+     * (String) The ID of the region to which the endpoint service belongs.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region to which the endpoint service belongs.
+     * @return (String) The ID of the region to which the endpoint service belongs.
      * 
      */
     public Output<String> regionId() {
@@ -209,14 +209,14 @@ public class VpcEndpointService extends com.pulumi.resources.CustomResource {
         return this.resources;
     }
     /**
-     * The service state of the endpoint service.
+     * (String) The service state of the endpoint service.
      * 
      */
     @Export(name="serviceBusinessStatus", refs={String.class}, tree="[0]")
     private Output<String> serviceBusinessStatus;
 
     /**
-     * @return The service state of the endpoint service.
+     * @return (String) The service state of the endpoint service.
      * 
      */
     public Output<String> serviceBusinessStatus() {
@@ -237,14 +237,14 @@ public class VpcEndpointService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceDescription);
     }
     /**
-     * The domain name of the endpoint service.
+     * (String) The domain name of the endpoint service.
      * 
      */
     @Export(name="serviceDomain", refs={String.class}, tree="[0]")
     private Output<String> serviceDomain;
 
     /**
-     * @return The domain name of the endpoint service.
+     * @return (String) The domain name of the endpoint service.
      * 
      */
     public Output<String> serviceDomain() {
@@ -279,14 +279,14 @@ public class VpcEndpointService extends com.pulumi.resources.CustomResource {
         return this.serviceSupportIpv6;
     }
     /**
-     * The state of the endpoint service.
+     * (String) The state of the endpoint service.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the endpoint service.
+     * @return (String) The state of the endpoint service.
      * 
      */
     public Output<String> status() {
@@ -321,14 +321,14 @@ public class VpcEndpointService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The name of the endpoint service.
+     * (String) The name of the endpoint service.
      * 
      */
     @Export(name="vpcEndpointServiceName", refs={String.class}, tree="[0]")
     private Output<String> vpcEndpointServiceName;
 
     /**
-     * @return The name of the endpoint service.
+     * @return (String) The name of the endpoint service.
      * 
      */
     public Output<String> vpcEndpointServiceName() {

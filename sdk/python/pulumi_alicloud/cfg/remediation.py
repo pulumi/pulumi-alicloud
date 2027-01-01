@@ -29,13 +29,14 @@ class RemediationArgs:
         The set of arguments for constructing a Remediation resource.
 
         :param pulumi.Input[_builtins.str] config_rule_id: Rule ID.
-        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `Manual`, `Automatic`.
-        :param pulumi.Input[_builtins.str] params: Remediation parameter.
+        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
+        :param pulumi.Input[_builtins.str] params: The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+               - `regionId` - (String) The region ID, for example `{regionId}`.
         :param pulumi.Input[_builtins.str] remediation_template_id: Remediation template ID.
         :param pulumi.Input[_builtins.str] remediation_type: Remediation type, valid values: `OOS`, `FC`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         """
         pulumi.set(__self__, "config_rule_id", config_rule_id)
         pulumi.set(__self__, "invoke_type", invoke_type)
@@ -61,7 +62,7 @@ class RemediationArgs:
     @pulumi.getter(name="invokeType")
     def invoke_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Execution type, valid values: `Manual`, `Automatic`.
+        Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
         """
         return pulumi.get(self, "invoke_type")
 
@@ -73,7 +74,8 @@ class RemediationArgs:
     @pulumi.getter
     def params(self) -> pulumi.Input[_builtins.str]:
         """
-        Remediation parameter.
+        The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+        - `regionId` - (String) The region ID, for example `{regionId}`.
         """
         return pulumi.get(self, "params")
 
@@ -111,7 +113,7 @@ class RemediationArgs:
     @pulumi.getter(name="remediationSourceType")
     def remediation_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         """
         return pulumi.get(self, "remediation_source_type")
 
@@ -134,10 +136,11 @@ class _RemediationState:
         Input properties used for looking up and filtering Remediation resources.
 
         :param pulumi.Input[_builtins.str] config_rule_id: Rule ID.
-        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `Manual`, `Automatic`.
-        :param pulumi.Input[_builtins.str] params: Remediation parameter.
-        :param pulumi.Input[_builtins.str] remediation_id: Remediation ID.
-        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
+        :param pulumi.Input[_builtins.str] params: The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+               - `regionId` - (String) The region ID, for example `{regionId}`.
+        :param pulumi.Input[_builtins.str] remediation_id: (String) Remediation ID.
+        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         :param pulumi.Input[_builtins.str] remediation_template_id: Remediation template ID.
         :param pulumi.Input[_builtins.str] remediation_type: Remediation type, valid values: `OOS`, `FC`.
                
@@ -174,7 +177,7 @@ class _RemediationState:
     @pulumi.getter(name="invokeType")
     def invoke_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Execution type, valid values: `Manual`, `Automatic`.
+        Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
         """
         return pulumi.get(self, "invoke_type")
 
@@ -186,7 +189,8 @@ class _RemediationState:
     @pulumi.getter
     def params(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Remediation parameter.
+        The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+        - `regionId` - (String) The region ID, for example `{regionId}`.
         """
         return pulumi.get(self, "params")
 
@@ -198,7 +202,7 @@ class _RemediationState:
     @pulumi.getter(name="remediationId")
     def remediation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Remediation ID.
+        (String) Remediation ID.
         """
         return pulumi.get(self, "remediation_id")
 
@@ -210,7 +214,7 @@ class _RemediationState:
     @pulumi.getter(name="remediationSourceType")
     def remediation_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         """
         return pulumi.get(self, "remediation_source_type")
 
@@ -324,9 +328,10 @@ class Remediation(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config_rule_id: Rule ID.
-        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `Manual`, `Automatic`.
-        :param pulumi.Input[_builtins.str] params: Remediation parameter.
-        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
+        :param pulumi.Input[_builtins.str] params: The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+               - `regionId` - (String) The region ID, for example `{regionId}`.
+        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         :param pulumi.Input[_builtins.str] remediation_template_id: Remediation template ID.
         :param pulumi.Input[_builtins.str] remediation_type: Remediation type, valid values: `OOS`, `FC`.
                
@@ -473,10 +478,11 @@ class Remediation(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config_rule_id: Rule ID.
-        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `Manual`, `Automatic`.
-        :param pulumi.Input[_builtins.str] params: Remediation parameter.
-        :param pulumi.Input[_builtins.str] remediation_id: Remediation ID.
-        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        :param pulumi.Input[_builtins.str] invoke_type: Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
+        :param pulumi.Input[_builtins.str] params: The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+               - `regionId` - (String) The region ID, for example `{regionId}`.
+        :param pulumi.Input[_builtins.str] remediation_id: (String) Remediation ID.
+        :param pulumi.Input[_builtins.str] remediation_source_type: Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         :param pulumi.Input[_builtins.str] remediation_template_id: Remediation template ID.
         :param pulumi.Input[_builtins.str] remediation_type: Remediation type, valid values: `OOS`, `FC`.
                
@@ -527,7 +533,7 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="invokeType")
     def invoke_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Execution type, valid values: `Manual`, `Automatic`.
+        Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
         """
         return pulumi.get(self, "invoke_type")
 
@@ -535,7 +541,8 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter
     def params(self) -> pulumi.Output[_builtins.str]:
         """
-        Remediation parameter.
+        The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediation_template_id`; for `ACS-TAG-TagResources`, the object contains the following keys:
+        - `regionId` - (String) The region ID, for example `{regionId}`.
         """
         return pulumi.get(self, "params")
 
@@ -543,7 +550,7 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="remediationId")
     def remediation_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Remediation ID.
+        (String) Remediation ID.
         """
         return pulumi.get(self, "remediation_id")
 
@@ -551,7 +558,7 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="remediationSourceType")
     def remediation_source_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         """
         return pulumi.get(self, "remediation_source_type")
 

@@ -102,13 +102,13 @@ export class DomainResource extends pulumi.CustomResource {
     }
 
     /**
-     * the mode of the Intelligent Protection policy.
+     * the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      */
     declare public readonly aiMode: pulumi.Output<string>;
     /**
-     * the level of the Intelligent Protection policy.
+     * the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -125,9 +125,7 @@ export class DomainResource extends pulumi.CustomResource {
      */
     declare public readonly bwListEnable: pulumi.Output<number>;
     /**
-     * CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * CC safety protection switch. Valid values: `close`, `open`.
      */
     declare public readonly ccGlobalSwitch: pulumi.Output<string>;
     /**
@@ -153,7 +151,7 @@ export class DomainResource extends pulumi.CustomResource {
      */
     declare public readonly certRegion: pulumi.Output<string | undefined>;
     /**
-     * The CNAME address to query.
+     * (String) The CNAME address to query.
      */
     declare public /*out*/ readonly cname: pulumi.Output<string>;
     /**
@@ -335,13 +333,13 @@ export class DomainResource extends pulumi.CustomResource {
  */
 export interface DomainResourceState {
     /**
-     * the mode of the Intelligent Protection policy.
+     * the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      */
     aiMode?: pulumi.Input<string | undefined>;
     /**
-     * the level of the Intelligent Protection policy.
+     * the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -358,9 +356,7 @@ export interface DomainResourceState {
      */
     bwListEnable?: pulumi.Input<number | undefined>;
     /**
-     * CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * CC safety protection switch. Valid values: `close`, `open`.
      */
     ccGlobalSwitch?: pulumi.Input<string | undefined>;
     /**
@@ -386,7 +382,7 @@ export interface DomainResourceState {
      */
     certRegion?: pulumi.Input<string | undefined>;
     /**
-     * The CNAME address to query.
+     * (String) The CNAME address to query.
      */
     cname?: pulumi.Input<string | undefined>;
     /**
@@ -481,13 +477,13 @@ export interface DomainResourceState {
  */
 export interface DomainResourceArgs {
     /**
-     * the mode of the Intelligent Protection policy.
+     * the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      */
     aiMode?: pulumi.Input<string | undefined>;
     /**
-     * the level of the Intelligent Protection policy.
+     * the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -504,9 +500,7 @@ export interface DomainResourceArgs {
      */
     bwListEnable?: pulumi.Input<number | undefined>;
     /**
-     * CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * CC safety protection switch. Valid values: `close`, `open`.
      */
     ccGlobalSwitch?: pulumi.Input<string | undefined>;
     /**

@@ -94,7 +94,7 @@ export class BucketTransferAcceleration extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+     * Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
      */
     declare public readonly enabled: pulumi.Output<boolean | undefined>;
 
@@ -135,7 +135,7 @@ export interface BucketTransferAccelerationState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+     * Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }
@@ -149,7 +149,7 @@ export interface BucketTransferAccelerationArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+     * Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }

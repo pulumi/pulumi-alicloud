@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
     public sealed class GetInstancesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+        /// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
         /// </summary>
         [Input("brand")]
         public string? Brand { get; set; }
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
         public string? CertificateStatus { get; set; }
 
         /// <summary>
-        /// The type of the certificate. Valid values: DV, OV, and EV.
+        /// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
         /// </summary>
         [Input("certificateType")]
         public string? CertificateType { get; set; }
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
         }
 
         /// <summary>
-        /// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+        /// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
         /// </summary>
         [Input("instanceType")]
         public string? InstanceType { get; set; }
@@ -258,7 +258,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
     public sealed class GetInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+        /// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
         /// </summary>
         [Input("brand")]
         public Input<string>? Brand { get; set; }
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
         public Input<string>? CertificateStatus { get; set; }
 
         /// <summary>
-        /// The type of the certificate. Valid values: DV, OV, and EV.
+        /// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
         /// </summary>
         [Input("certificateType")]
         public Input<string>? CertificateType { get; set; }
@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
         }
 
         /// <summary>
-        /// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+        /// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -334,12 +334,12 @@ namespace Pulumi.AliCloud.sslCertificatesService
     public sealed class GetInstancesResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The certificate brand.
+        /// (String) The certificate brand.
         /// </summary>
         public readonly string? Brand;
         public readonly string? CertificateStatus;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The type of the certificate.
+        /// (String) The type of the certificate.
         /// </summary>
         public readonly string? CertificateType;
         public readonly bool? EnableDetails;
@@ -348,25 +348,25 @@ namespace Pulumi.AliCloud.sslCertificatesService
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Instance IDs.
+        /// (List) A list of Instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The instance type.
+        /// (String) The instance type.
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// A list of Instance Entries. Each element contains the following attributes:
+        /// A list of Instance Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? Keyword;
         public readonly string? OutputFile;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The instance status.
+        /// (String) The instance status.
         /// </summary>
         public readonly string? Status;
 

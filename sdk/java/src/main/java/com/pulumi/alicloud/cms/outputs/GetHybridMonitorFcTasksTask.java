@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetHybridMonitorFcTasksTask {
     /**
-     * @return Create the timestamp of the monitoring task. Unit: milliseconds.
+     * @return (String) Create the timestamp of the monitoring task. Unit: milliseconds.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the monitoring task.
+     * @return (String) The ID of the monitoring task.
      * 
      */
     private String hybridMonitorFcTaskId;
     /**
-     * @return The ID of the Hybrid Monitor Fc Task. The value formats as `&lt;hybrid_monitor_fc_task_id&gt;:&lt;namespace&gt;`.
+     * @return (String) The ID of the Hybrid Monitor Fc Task. The value formats as `&lt;hybrid_monitor_fc_task_id&gt;:&lt;namespace&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The index warehouse where the host belongs.
+     * @return The name of the namespace.
      * 
      */
     private String namespace;
     /**
-     * @return The ID of the member account.
+     * @return (String) The ID of the member account.
      * 
      */
     private String targetUserId;
     /**
-     * @return The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+     * @return (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
      * 
      */
     private String yarmConfig;
 
     private GetHybridMonitorFcTasksTask() {}
     /**
-     * @return Create the timestamp of the monitoring task. Unit: milliseconds.
+     * @return (String) Create the timestamp of the monitoring task. Unit: milliseconds.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the monitoring task.
+     * @return (String) The ID of the monitoring task.
      * 
      */
     public String hybridMonitorFcTaskId() {
         return this.hybridMonitorFcTaskId;
     }
     /**
-     * @return The ID of the Hybrid Monitor Fc Task. The value formats as `&lt;hybrid_monitor_fc_task_id&gt;:&lt;namespace&gt;`.
+     * @return (String) The ID of the Hybrid Monitor Fc Task. The value formats as `&lt;hybrid_monitor_fc_task_id&gt;:&lt;namespace&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The index warehouse where the host belongs.
+     * @return The name of the namespace.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return The ID of the member account.
+     * @return (String) The ID of the member account.
      * 
      */
     public String targetUserId() {
         return this.targetUserId;
     }
     /**
-     * @return The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+     * @return (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
      * 
      */
     public String yarmConfig() {

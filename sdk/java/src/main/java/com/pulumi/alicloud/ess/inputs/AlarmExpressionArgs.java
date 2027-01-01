@@ -18,14 +18,14 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
     public static final AlarmExpressionArgs Empty = new AlarmExpressionArgs();
 
     /**
-     * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     @Import(name="comparisonOperator")
     private @Nullable Output<String> comparisonOperator;
 
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     public Optional<Output<String>> comparisonOperator() {
@@ -48,14 +48,14 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -63,14 +63,14 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     @Import(name="statistics")
     private @Nullable Output<String> statistics;
 
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     public Optional<Output<String>> statistics() {
@@ -121,7 +121,7 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class AlarmExpressionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
          * 
          * @return builder
          * 

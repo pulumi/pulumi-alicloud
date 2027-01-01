@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayBlockVolumesVolume {
     /**
-     * @return The IP ADDRESS.
+     * @return (String) The IP ADDRESS.
      * 
      */
     private String address;
     /**
-     * @return The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+     * @return (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
      * 
      */
     private String cacheMode;
     /**
-     * @return Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+     * @return (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
      * 
      */
     private Boolean chapEnabled;
     /**
-     * @return The Inbound CHAP user.**NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * @return (String) The Inbound CHAP user.
      * 
      */
     private String chapInUser;
     /**
-     * @return The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+     * @return (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
      * 
      */
     private Integer chunkSize;
     /**
-     * @return The cache disk ID.
+     * @return (String) The cache disk ID.
      * 
      */
     private String diskId;
     /**
-     * @return The cache disk type.
+     * @return (String) The cache disk type.
      * 
      */
     private String diskType;
     /**
-     * @return Whether to enable Volume.
+     * @return (Bool) Whether to enable Volume.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+     * @return (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
      * 
      */
     private String gatewayBlockVolumeName;
@@ -63,141 +63,145 @@ public final class GetGatewayBlockVolumesVolume {
      */
     private String gatewayId;
     /**
-     * @return The ID of the Gateway Block Volume. The value formats as `&lt;gateway_id&gt;:&lt;index_id&gt;`.
+     * @return (String) The ID of the Gateway Block Volume. The value formats as `&lt;gateway_id&gt;:&lt;index_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the index.
+     * @return (String) The ID of the index.
      * 
      */
     private String indexId;
     /**
-     * @return CThe Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+     * @return (String) CThe Cache disk to local path.
      * 
      */
     private String localPath;
     /**
-     * @return The Lun identifier.
+     * @return (Int) The Lun identifier.
      * 
      */
     private Integer lunId;
     /**
-     * @return The name of the OSS Bucket.
+     * @return (String) The name of the OSS Bucket.
      * 
      */
     private String ossBucketName;
     /**
-     * @return Whether to enable SSL access your OSS Buckets. Default value: `true`.
+     * @return (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
      * 
      */
     private Boolean ossBucketSsl;
     /**
-     * @return The endpoint of the OSS Bucket.
+     * @return (String) The endpoint of the OSS Bucket.
      * 
      */
     private String ossEndpoint;
     /**
-     * @return The Port.
+     * @return (Int) The Port.
      * 
      */
     private Integer port;
     /**
-     * @return The Protocol.
+     * @return (String) The Protocol.
      * 
      */
     private String protocol;
     /**
-     * @return The Volume size.
+     * @return (Int) The Volume size.
      * 
      */
     private Integer size;
     /**
-     * @return The Buffer status.
+     * @return (String) The Buffer status.
      * 
      */
     private String state;
     /**
-     * @return The status of volume.
+     * @return The status of volume. Valid values:
      * 
      */
     private Integer status;
     /**
-     * @return The target.
+     * @return (String) The target.
      * 
      */
     private String target;
     /**
-     * @return The total amount of downloaded data. Unit: `B`.
+     * @return (Int) The total amount of downloaded data. Unit: `B`.
      * 
      */
     private Integer totalDownload;
     /**
-     * @return The total amount of uploaded data. Unit: `B`.
+     * @return (Int) The total amount of uploaded data. Unit: `B`.
      * 
      */
     private Integer totalUpload;
+    /**
+     * @return (Int) The state of volume.
+     * 
+     */
     private Integer volumeState;
 
     private GetGatewayBlockVolumesVolume() {}
     /**
-     * @return The IP ADDRESS.
+     * @return (String) The IP ADDRESS.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+     * @return (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
      * 
      */
     public String cacheMode() {
         return this.cacheMode;
     }
     /**
-     * @return Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+     * @return (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
      * 
      */
     public Boolean chapEnabled() {
         return this.chapEnabled;
     }
     /**
-     * @return The Inbound CHAP user.**NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * @return (String) The Inbound CHAP user.
      * 
      */
     public String chapInUser() {
         return this.chapInUser;
     }
     /**
-     * @return The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+     * @return (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
      * 
      */
     public Integer chunkSize() {
         return this.chunkSize;
     }
     /**
-     * @return The cache disk ID.
+     * @return (String) The cache disk ID.
      * 
      */
     public String diskId() {
         return this.diskId;
     }
     /**
-     * @return The cache disk type.
+     * @return (String) The cache disk type.
      * 
      */
     public String diskType() {
         return this.diskType;
     }
     /**
-     * @return Whether to enable Volume.
+     * @return (Bool) Whether to enable Volume.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+     * @return (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
      * 
      */
     public String gatewayBlockVolumeName() {
@@ -211,110 +215,114 @@ public final class GetGatewayBlockVolumesVolume {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the Gateway Block Volume. The value formats as `&lt;gateway_id&gt;:&lt;index_id&gt;`.
+     * @return (String) The ID of the Gateway Block Volume. The value formats as `&lt;gateway_id&gt;:&lt;index_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the index.
+     * @return (String) The ID of the index.
      * 
      */
     public String indexId() {
         return this.indexId;
     }
     /**
-     * @return CThe Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+     * @return (String) CThe Cache disk to local path.
      * 
      */
     public String localPath() {
         return this.localPath;
     }
     /**
-     * @return The Lun identifier.
+     * @return (Int) The Lun identifier.
      * 
      */
     public Integer lunId() {
         return this.lunId;
     }
     /**
-     * @return The name of the OSS Bucket.
+     * @return (String) The name of the OSS Bucket.
      * 
      */
     public String ossBucketName() {
         return this.ossBucketName;
     }
     /**
-     * @return Whether to enable SSL access your OSS Buckets. Default value: `true`.
+     * @return (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
      * 
      */
     public Boolean ossBucketSsl() {
         return this.ossBucketSsl;
     }
     /**
-     * @return The endpoint of the OSS Bucket.
+     * @return (String) The endpoint of the OSS Bucket.
      * 
      */
     public String ossEndpoint() {
         return this.ossEndpoint;
     }
     /**
-     * @return The Port.
+     * @return (Int) The Port.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The Protocol.
+     * @return (String) The Protocol.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The Volume size.
+     * @return (Int) The Volume size.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return The Buffer status.
+     * @return (String) The Buffer status.
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return The status of volume.
+     * @return The status of volume. Valid values:
      * 
      */
     public Integer status() {
         return this.status;
     }
     /**
-     * @return The target.
+     * @return (String) The target.
      * 
      */
     public String target() {
         return this.target;
     }
     /**
-     * @return The total amount of downloaded data. Unit: `B`.
+     * @return (Int) The total amount of downloaded data. Unit: `B`.
      * 
      */
     public Integer totalDownload() {
         return this.totalDownload;
     }
     /**
-     * @return The total amount of uploaded data. Unit: `B`.
+     * @return (Int) The total amount of uploaded data. Unit: `B`.
      * 
      */
     public Integer totalUpload() {
         return this.totalUpload;
     }
+    /**
+     * @return (Int) The state of volume.
+     * 
+     */
     public Integer volumeState() {
         return this.volumeState;
     }

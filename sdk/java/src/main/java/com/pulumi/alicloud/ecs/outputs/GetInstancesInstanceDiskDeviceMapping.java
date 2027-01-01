@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceDiskDeviceMapping {
     /**
-     * @return Cloud disk category.
+     * @return (String) Cloud disk category.
      * 
      */
     private String category;
     /**
-     * @return Device information of the created disk: such as /dev/xvdb.
+     * @return (String) Device information of the created disk: such as /dev/xvdb.
      * 
      */
     private String device;
     /**
-     * @return The ID of the Disk.
+     * @return (String) The ID of the Disk.
      * 
      */
     private String diskId;
     /**
-     * @return The name of the Disk.
+     * @return (String) The name of the Disk.
      * 
      */
     private String diskName;
     /**
-     * @return Size of the created disk.
+     * @return (Int) Size of the created disk.
      * 
      */
     private Integer size;
     /**
-     * @return Cloud disk type: system disk or data disk.
+     * @return (String) Cloud disk type: system disk or data disk.
      * 
      */
     private String type;
 
     private GetInstancesInstanceDiskDeviceMapping() {}
     /**
-     * @return Cloud disk category.
+     * @return (String) Cloud disk category.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return Device information of the created disk: such as /dev/xvdb.
+     * @return (String) Device information of the created disk: such as /dev/xvdb.
      * 
      */
     public String device() {
         return this.device;
     }
     /**
-     * @return The ID of the Disk.
+     * @return (String) The ID of the Disk.
      * 
      */
     public String diskId() {
         return this.diskId;
     }
     /**
-     * @return The name of the Disk.
+     * @return (String) The name of the Disk.
      * 
      */
     public String diskName() {
         return this.diskName;
     }
     /**
-     * @return Size of the created disk.
+     * @return (Int) Size of the created disk.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return Cloud disk type: system disk or data disk.
+     * @return (String) Cloud disk type: system disk or data disk.
      * 
      */
     public String type() {

@@ -125,6 +125,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Deployment Scenario
         /// 
         /// Enumeration value:
+        /// 
         /// - **1.0**: Single Zone
         /// - **2.0**: Multi-AZ Basic Edition
         /// - **3.0**: Multi-AZ High Availability Edition
@@ -164,6 +165,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
         /// 
         /// Enumeration value:
+        /// 
         /// - `StandardStorage`: Standard cloud storage
         /// - **Performance storage**: Performance-based cloud storage
         /// - **Capacity Storage**: Capacity-based cloud storage
@@ -201,6 +203,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Resource attribute fields representing payment types
         /// 
         /// Enumeration value:
+        /// 
         /// - `PREPAY`: Prepaid mode
         /// - `POSTPAY`: Postpay mode
         /// </summary>
@@ -208,7 +211,9 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// Purchase duration unit: Month, Year
+        /// Purchase duration unit. Supported values:
+        /// - `Month`: Month.
+        /// - `Year`: Year.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
@@ -228,7 +233,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Output<string?> PrimaryZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -331,6 +336,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Deployment Scenario
         /// 
         /// Enumeration value:
+        /// 
         /// - **1.0**: Single Zone
         /// - **2.0**: Multi-AZ Basic Edition
         /// - **3.0**: Multi-AZ High Availability Edition
@@ -370,6 +376,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
         /// 
         /// Enumeration value:
+        /// 
         /// - `StandardStorage`: Standard cloud storage
         /// - **Performance storage**: Performance-based cloud storage
         /// - **Capacity Storage**: Capacity-based cloud storage
@@ -413,6 +420,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Resource attribute fields representing payment types
         /// 
         /// Enumeration value:
+        /// 
         /// - `PREPAY`: Prepaid mode
         /// - `POSTPAY`: Postpay mode
         /// </summary>
@@ -420,7 +428,9 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// Purchase duration unit: Month, Year
+        /// Purchase duration unit. Supported values:
+        /// - `Month`: Month.
+        /// - `Year`: Year.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
@@ -505,6 +515,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Deployment Scenario
         /// 
         /// Enumeration value:
+        /// 
         /// - **1.0**: Single Zone
         /// - **2.0**: Multi-AZ Basic Edition
         /// - **3.0**: Multi-AZ High Availability Edition
@@ -544,6 +555,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
         /// 
         /// Enumeration value:
+        /// 
         /// - `StandardStorage`: Standard cloud storage
         /// - **Performance storage**: Performance-based cloud storage
         /// - **Capacity Storage**: Capacity-based cloud storage
@@ -587,6 +599,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Resource attribute fields representing payment types
         /// 
         /// Enumeration value:
+        /// 
         /// - `PREPAY`: Prepaid mode
         /// - `POSTPAY`: Postpay mode
         /// </summary>
@@ -594,7 +607,9 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Purchase duration unit: Month, Year
+        /// Purchase duration unit. Supported values:
+        /// - `Month`: Month.
+        /// - `Year`: Year.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
@@ -614,7 +629,7 @@ namespace Pulumi.AliCloud.Lindorm
         public Input<string>? PrimaryZoneId { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

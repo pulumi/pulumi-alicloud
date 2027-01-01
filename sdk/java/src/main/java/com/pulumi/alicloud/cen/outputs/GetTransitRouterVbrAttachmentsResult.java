@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterVbrAttachmentsResult {
     /**
-     * @return A list of CEN Transit Router VBR Attachments. Each element contains the following attributes:
+     * @return A list of CEN Transit Router VBR Attachments.
      * 
      */
     private List<GetTransitRouterVbrAttachmentsAttachment> attachments;
@@ -26,13 +26,13 @@ public final class GetTransitRouterVbrAttachmentsResult {
      */
     private String id;
     /**
-     * @return A list of CEN Transit Router VBR attachment IDs.
+     * @return (List) A list of CEN Transit Router VBR attachment IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the transit router attachment.
+     * @return (String) The status of the transit router attachment.
      * 
      */
     private @Nullable String status;
@@ -40,7 +40,7 @@ public final class GetTransitRouterVbrAttachmentsResult {
 
     private GetTransitRouterVbrAttachmentsResult() {}
     /**
-     * @return A list of CEN Transit Router VBR Attachments. Each element contains the following attributes:
+     * @return A list of CEN Transit Router VBR Attachments.
      * 
      */
     public List<GetTransitRouterVbrAttachmentsAttachment> attachments() {
@@ -57,7 +57,7 @@ public final class GetTransitRouterVbrAttachmentsResult {
         return this.id;
     }
     /**
-     * @return A list of CEN Transit Router VBR attachment IDs.
+     * @return (List) A list of CEN Transit Router VBR attachment IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetTransitRouterVbrAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the transit router attachment.
+     * @return (String) The status of the transit router attachment.
      * 
      */
     public Optional<String> status() {

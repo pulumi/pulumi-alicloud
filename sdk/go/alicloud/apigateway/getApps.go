@@ -13,6 +13,8 @@ import (
 
 // This data source provides the apps of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.23.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -63,14 +65,14 @@ type GetAppsArgs struct {
 
 // A collection of values returned by getApps.
 type GetAppsResult struct {
-	// A list of apps. Each element contains the following attributes:
+	// A list of apps.
 	Apps []GetAppsApp `pulumi:"apps"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of app IDs.
+	// (List) A list of app IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of app names.
+	// (List) A list of app names.
 	Names      []string          `pulumi:"names"`
 	OutputFile *string           `pulumi:"outputFile"`
 	Tags       map[string]string `pulumi:"tags"`
@@ -112,7 +114,7 @@ func (o GetAppsResultOutput) ToGetAppsResultOutputWithContext(ctx context.Contex
 	return o
 }
 
-// A list of apps. Each element contains the following attributes:
+// A list of apps.
 func (o GetAppsResultOutput) Apps() GetAppsAppArrayOutput {
 	return o.ApplyT(func(v GetAppsResult) []GetAppsApp { return v.Apps }).(GetAppsAppArrayOutput)
 }
@@ -122,7 +124,7 @@ func (o GetAppsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of app IDs.
+// (List) A list of app IDs.
 func (o GetAppsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAppsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -131,7 +133,7 @@ func (o GetAppsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAppsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of app names.
+// (List) A list of app names.
 func (o GetAppsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAppsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

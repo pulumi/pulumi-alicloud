@@ -14,49 +14,49 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetAssetsAssetResult
     {
         /// <summary>
-        /// The ID of the cluster.
+        /// (String) The ID of the cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the cluster.
+        /// (String) The name of the cluster.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The UUID of the asset.
+        /// (String) The UUID of the asset.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the asset.
+        /// (String) The ID of the asset.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the asset.
+        /// (String) The name of the asset.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The public IP address of the asset.
+        /// (String) The public IP address of the asset.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The private IP address of the asset.
+        /// (String) The private IP address of the asset.
         /// </summary>
         public readonly string IntranetIp;
         /// <summary>
-        /// The status of the asset. Valid values:
+        /// (String) The status of the asset. Valid values:
         /// - **Running**: running
         /// - **notRunning**: stopped
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The UUID of the asset. Same as `Id`.
+        /// (String) The UUID of the asset. Same as `Id`.
         /// </summary>
         public readonly string Uuid;
         /// <summary>
-        /// The ID of the VPC to which the asset belongs.
+        /// (String) The ID of the VPC to which the asset belongs.
         /// </summary>
         public readonly string VpcInstanceId;
 

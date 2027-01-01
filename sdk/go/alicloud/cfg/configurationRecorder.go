@@ -59,17 +59,17 @@ import (
 type ConfigurationRecorder struct {
 	pulumi.CustomResourceState
 
-	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
 	EnterpriseEdition pulumi.BoolOutput `pulumi:"enterpriseEdition"`
-	// Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+	// (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
 	OrganizationEnableStatus pulumi.StringOutput `pulumi:"organizationEnableStatus"`
-	// The ID of the Enterprise management account.
+	// (Int) The ID of the Enterprise management account.
 	OrganizationMasterId pulumi.IntOutput `pulumi:"organizationMasterId"`
 	// A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	// * If you use an ordinary account, the `resourceTypes` supports the update operation after the process of creation is completed.
 	// * If you use an enterprise account, the `resourceTypes` does not support updating.
 	ResourceTypes pulumi.StringArrayOutput `pulumi:"resourceTypes"`
-	// Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+	// (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -103,32 +103,32 @@ func GetConfigurationRecorder(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ConfigurationRecorder resources.
 type configurationRecorderState struct {
-	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
 	EnterpriseEdition *bool `pulumi:"enterpriseEdition"`
-	// Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+	// (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
 	OrganizationEnableStatus *string `pulumi:"organizationEnableStatus"`
-	// The ID of the Enterprise management account.
+	// (Int) The ID of the Enterprise management account.
 	OrganizationMasterId *int `pulumi:"organizationMasterId"`
 	// A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	// * If you use an ordinary account, the `resourceTypes` supports the update operation after the process of creation is completed.
 	// * If you use an enterprise account, the `resourceTypes` does not support updating.
 	ResourceTypes []string `pulumi:"resourceTypes"`
-	// Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+	// (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
 	Status *string `pulumi:"status"`
 }
 
 type ConfigurationRecorderState struct {
-	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
 	EnterpriseEdition pulumi.BoolPtrInput
-	// Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+	// (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
 	OrganizationEnableStatus pulumi.StringPtrInput
-	// The ID of the Enterprise management account.
+	// (Int) The ID of the Enterprise management account.
 	OrganizationMasterId pulumi.IntPtrInput
 	// A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	// * If you use an ordinary account, the `resourceTypes` supports the update operation after the process of creation is completed.
 	// * If you use an enterprise account, the `resourceTypes` does not support updating.
 	ResourceTypes pulumi.StringArrayInput
-	// Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+	// (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
 	Status pulumi.StringPtrInput
 }
 
@@ -143,7 +143,7 @@ func ConfigurationRecorderExists(ctx *pulumi.Context,
 }
 
 type configurationRecorderArgs struct {
-	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
 	EnterpriseEdition *bool `pulumi:"enterpriseEdition"`
 	// A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	// * If you use an ordinary account, the `resourceTypes` supports the update operation after the process of creation is completed.
@@ -153,7 +153,7 @@ type configurationRecorderArgs struct {
 
 // The set of arguments for constructing a ConfigurationRecorder resource.
 type ConfigurationRecorderArgs struct {
-	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+	// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
 	EnterpriseEdition pulumi.BoolPtrInput
 	// A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	// * If you use an ordinary account, the `resourceTypes` supports the update operation after the process of creation is completed.
@@ -248,17 +248,17 @@ func (o ConfigurationRecorderOutput) ToConfigurationRecorderOutputWithContext(ct
 	return o
 }
 
-// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+// Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
 func (o ConfigurationRecorderOutput) EnterpriseEdition() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ConfigurationRecorder) pulumi.BoolOutput { return v.EnterpriseEdition }).(pulumi.BoolOutput)
 }
 
-// Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+// (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
 func (o ConfigurationRecorderOutput) OrganizationEnableStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConfigurationRecorder) pulumi.StringOutput { return v.OrganizationEnableStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the Enterprise management account.
+// (Int) The ID of the Enterprise management account.
 func (o ConfigurationRecorderOutput) OrganizationMasterId() pulumi.IntOutput {
 	return o.ApplyT(func(v *ConfigurationRecorder) pulumi.IntOutput { return v.OrganizationMasterId }).(pulumi.IntOutput)
 }
@@ -270,7 +270,7 @@ func (o ConfigurationRecorderOutput) ResourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConfigurationRecorder) pulumi.StringArrayOutput { return v.ResourceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+// (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
 func (o ConfigurationRecorderOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConfigurationRecorder) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

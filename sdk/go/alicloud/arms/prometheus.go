@@ -133,7 +133,13 @@ type Prometheus struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The ID of the security group. This parameter is required, if you set `clusterType` to `ecs` or `aliyun-cs`(ASK instance).
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+	// - `clusterId`: The ID of the child Prometheus instance.
+	// - `regionId`: The region ID of the child instance.
+	// - `sourceName`: The name of the child instance.
+	// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+	// - `userId`: The ID of the account that owns the child instance.
+	// - `dataSource`: The data source of the child instance.
 	SubClustersJson pulumi.StringPtrOutput `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -197,7 +203,13 @@ type prometheusState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The ID of the security group. This parameter is required, if you set `clusterType` to `ecs` or `aliyun-cs`(ASK instance).
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+	// - `clusterId`: The ID of the child Prometheus instance.
+	// - `regionId`: The region ID of the child instance.
+	// - `sourceName`: The name of the child instance.
+	// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+	// - `userId`: The ID of the account that owns the child instance.
+	// - `dataSource`: The data source of the child instance.
 	SubClustersJson *string `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -226,7 +238,13 @@ type PrometheusState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The ID of the security group. This parameter is required, if you set `clusterType` to `ecs` or `aliyun-cs`(ASK instance).
 	SecurityGroupId pulumi.StringPtrInput
-	// The child instance json string of the globalView instance.
+	// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+	// - `clusterId`: The ID of the child Prometheus instance.
+	// - `regionId`: The region ID of the child instance.
+	// - `sourceName`: The name of the child instance.
+	// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+	// - `userId`: The ID of the account that owns the child instance.
+	// - `dataSource`: The data source of the child instance.
 	SubClustersJson pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -265,7 +283,13 @@ type prometheusArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The ID of the security group. This parameter is required, if you set `clusterType` to `ecs` or `aliyun-cs`(ASK instance).
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+	// - `clusterId`: The ID of the child Prometheus instance.
+	// - `regionId`: The region ID of the child instance.
+	// - `sourceName`: The name of the child instance.
+	// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+	// - `userId`: The ID of the account that owns the child instance.
+	// - `dataSource`: The data source of the child instance.
 	SubClustersJson *string `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -295,7 +319,13 @@ type PrometheusArgs struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The ID of the security group. This parameter is required, if you set `clusterType` to `ecs` or `aliyun-cs`(ASK instance).
 	SecurityGroupId pulumi.StringPtrInput
-	// The child instance json string of the globalView instance.
+	// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+	// - `clusterId`: The ID of the child Prometheus instance.
+	// - `regionId`: The region ID of the child instance.
+	// - `sourceName`: The name of the child instance.
+	// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+	// - `userId`: The ID of the account that owns the child instance.
+	// - `dataSource`: The data source of the child instance.
 	SubClustersJson pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -437,7 +467,13 @@ func (o PrometheusOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Prometheus) pulumi.StringPtrOutput { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The child instance json string of the globalView instance.
+// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+// - `clusterId`: The ID of the child Prometheus instance.
+// - `regionId`: The region ID of the child instance.
+// - `sourceName`: The name of the child instance.
+// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+// - `userId`: The ID of the account that owns the child instance.
+// - `dataSource`: The data source of the child instance.
 func (o PrometheusOutput) SubClustersJson() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Prometheus) pulumi.StringPtrOutput { return v.SubClustersJson }).(pulumi.StringPtrOutput)
 }

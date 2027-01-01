@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetClustersResult {
     private @Nullable String clusterAliasName;
     /**
-     * @return A list of MSE Clusters. Each element contains the following attributes:
+     * @return A list of MSE Clusters.
      * 
      */
     private List<GetClustersCluster> clusters;
@@ -28,20 +28,20 @@ public final class GetClustersResult {
      */
     private String id;
     /**
-     * @return A list of MSE Cluster ids.
+     * @return (List) A list of MSE Cluster ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of MSE Cluster names.
+     * @return (List) A list of MSE Cluster names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable String requestPars;
     /**
-     * @return The status of MSE Cluster.
+     * @return (String) The status of MSE Cluster.
      * 
      */
     private @Nullable String status;
@@ -51,7 +51,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.clusterAliasName);
     }
     /**
-     * @return A list of MSE Clusters. Each element contains the following attributes:
+     * @return A list of MSE Clusters.
      * 
      */
     public List<GetClustersCluster> clusters() {
@@ -68,7 +68,7 @@ public final class GetClustersResult {
         return this.id;
     }
     /**
-     * @return A list of MSE Cluster ids.
+     * @return (List) A list of MSE Cluster ids.
      * 
      */
     public List<String> ids() {
@@ -78,7 +78,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of MSE Cluster names.
+     * @return (List) A list of MSE Cluster names.
      * 
      */
     public List<String> names() {
@@ -91,7 +91,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.requestPars);
     }
     /**
-     * @return The status of MSE Cluster.
+     * @return (String) The status of MSE Cluster.
      * 
      */
     public Optional<String> status() {

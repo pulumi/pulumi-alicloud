@@ -21,6 +21,7 @@ __all__ = [
     'ClusterHostGroup',
     'ClusterMetaStoreConf',
     'ClusterModifyClusterServiceConfig',
+    'ServerlessSparkWorkspaceTimeouts',
     'GetClustersClusterResult',
     'GetClustersClusterAccessInfoResult',
     'GetClustersClusterAccessInfoZkLinkResult',
@@ -35,6 +36,8 @@ __all__ = [
     'GetDiskTypesTypeResult',
     'GetInstanceTypesTypeResult',
     'GetMainVersionsMainVersionResult',
+    'GetServerlessSparkWorkspacesWorkspaceResult',
+    'GetServerlessSparkWorkspacesWorkspaceTagResult',
 ]
 
 @pulumi.output_type
@@ -69,10 +72,10 @@ class ClusterBootstrapAction(dict):
                  path: Optional[_builtins.str] = None):
         """
         :param _builtins.str arg: bootstrap action args, e.g. "--a=b".
-        :param _builtins.str execution_fail_strategy: bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
-        :param _builtins.str execution_moment: bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
-        :param _builtins.str execution_target: bootstrap action execution target, you can specify the host group name, e.g. "core_group". If this is not specified, the bootstrap action execution target is whole cluster.
-        :param _builtins.str name: The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+        :param _builtins.str execution_fail_strategy: bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
+        :param _builtins.str execution_moment: bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
+        :param _builtins.str execution_target: bootstrap action execution target, you can specify the host group name, e.g. "`core_group`". If this is not specified, the bootstrap action execution target is whole cluster.
+        :param _builtins.str name: bootstrap action name.
         :param _builtins.str path: bootstrap action path, e.g. "oss://bucket/path".
         """
         if arg is not None:
@@ -100,7 +103,7 @@ class ClusterBootstrapAction(dict):
     @pulumi.getter(name="executionFailStrategy")
     def execution_fail_strategy(self) -> Optional[_builtins.str]:
         """
-        bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+        bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
         """
         return pulumi.get(self, "execution_fail_strategy")
 
@@ -108,7 +111,7 @@ class ClusterBootstrapAction(dict):
     @pulumi.getter(name="executionMoment")
     def execution_moment(self) -> Optional[_builtins.str]:
         """
-        bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+        bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
         """
         return pulumi.get(self, "execution_moment")
 
@@ -116,7 +119,7 @@ class ClusterBootstrapAction(dict):
     @pulumi.getter(name="executionTarget")
     def execution_target(self) -> Optional[_builtins.str]:
         """
-        bootstrap action execution target, you can specify the host group name, e.g. "core_group". If this is not specified, the bootstrap action execution target is whole cluster.
+        bootstrap action execution target, you can specify the host group name, e.g. "`core_group`". If this is not specified, the bootstrap action execution target is whole cluster.
         """
         return pulumi.get(self, "execution_target")
 
@@ -124,7 +127,7 @@ class ClusterBootstrapAction(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+        bootstrap action name.
         """
         return pulumi.get(self, "name")
 
@@ -171,6 +174,7 @@ class ClusterConfig(dict):
         :param _builtins.str config_key: Custom configuration service config key, e.g. ’dfs.replication’.
         :param _builtins.str config_value: Custom configuration service config value, e.g. ’3’.
         :param _builtins.str file_name: Custom configuration service file name, e.g. ’hdfs-site’.
+        :param _builtins.str service_name: Custom configuration service name, e.g. ’HDFS’.
         """
         pulumi.set(__self__, "config_key", config_key)
         pulumi.set(__self__, "config_value", config_value)
@@ -204,6 +208,9 @@ class ClusterConfig(dict):
     @_builtins.property
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
+        """
+        Custom configuration service name, e.g. ’HDFS’.
+        """
         return pulumi.get(self, "service_name")
 
 
@@ -272,21 +279,22 @@ class ClusterHostGroup(dict):
                  sys_disk_capacity: Optional[_builtins.str] = None,
                  sys_disk_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
-        :param _builtins.str charge_type: Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        :param _builtins.bool auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
+        :param _builtins.str charge_type: Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `charge_type` value.
         :param _builtins.int decommission_timeout: Graceful decommission timeout, unit: seconds.
         :param _builtins.str disk_capacity: Data disk capacity.
         :param _builtins.str disk_count: Data disk count.
-        :param _builtins.str disk_type: Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
-        :param _builtins.bool enable_graceful_decommission: Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+        :param _builtins.str disk_type: Data disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`local_disk`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `local_disk`.
+        :param _builtins.bool enable_graceful_decommission: Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
+        :param _builtins.str gpu_driver: GPU driver.
         :param _builtins.str host_group_name: host group name.
-        :param _builtins.str host_group_type: host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
-        :param _builtins.str instance_list: Instance list for cluster scale down. This value follows the json format, e.g. ["instance_id1","instance_id2"]. escape character for " is \\".
+        :param _builtins.str host_group_type: host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
+        :param _builtins.str instance_list: Instance list for cluster scale down. This value follows the json format, e.g. ["`instance_id1`","`instance_id2`"]. escape character for " is \\".
         :param _builtins.str instance_type: Host Ecs instance type.
         :param _builtins.str node_count: Host number in this group.
         :param _builtins.int period: If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
         :param _builtins.str sys_disk_capacity: System disk capacity.
-        :param _builtins.str sys_disk_type: System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+        :param _builtins.str sys_disk_type: System disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
@@ -325,7 +333,7 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> Optional[_builtins.bool]:
         """
-        Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -333,7 +341,7 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> Optional[_builtins.str]:
         """
-        Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `charge_type` value.
         """
         return pulumi.get(self, "charge_type")
 
@@ -365,7 +373,7 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> Optional[_builtins.str]:
         """
-        Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+        Data disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`local_disk`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `local_disk`.
         """
         return pulumi.get(self, "disk_type")
 
@@ -373,13 +381,16 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="enableGracefulDecommission")
     def enable_graceful_decommission(self) -> Optional[_builtins.bool]:
         """
-        Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+        Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "enable_graceful_decommission")
 
     @_builtins.property
     @pulumi.getter(name="gpuDriver")
     def gpu_driver(self) -> Optional[_builtins.str]:
+        """
+        GPU driver.
+        """
         return pulumi.get(self, "gpu_driver")
 
     @_builtins.property
@@ -394,7 +405,7 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="hostGroupType")
     def host_group_type(self) -> Optional[_builtins.str]:
         """
-        host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+        host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
         """
         return pulumi.get(self, "host_group_type")
 
@@ -402,7 +413,7 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="instanceList")
     def instance_list(self) -> Optional[_builtins.str]:
         """
-        Instance list for cluster scale down. This value follows the json format, e.g. ["instance_id1","instance_id2"]. escape character for " is \\".
+        Instance list for cluster scale down. This value follows the json format, e.g. ["`instance_id1`","`instance_id2`"]. escape character for " is \\".
         """
         return pulumi.get(self, "instance_list")
 
@@ -442,7 +453,7 @@ class ClusterHostGroup(dict):
     @pulumi.getter(name="sysDiskType")
     def sys_disk_type(self) -> Optional[_builtins.str]:
         """
-        System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+        System disk type. Supported value: cloud,`cloud_efficiency`,`cloud_ssd`,`cloud_essd`. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
         """
         return pulumi.get(self, "sys_disk_type")
 
@@ -553,6 +564,7 @@ class ClusterModifyClusterServiceConfig(dict):
                  refresh_host_config: Optional[_builtins.bool] = None):
         """
         :param _builtins.str config_params: Cluster service configuration modification params, e.g. ’{"hdfs-site":{"dfs.replication":"3"}}’.
+        :param _builtins.str service_name: Cluster service configuration modification name, e.g. ’HDFS’.
         :param _builtins.str comment: Cluster service configuration modification comment, e.g. "Modify tez configuration".
         :param _builtins.str config_type: Cluster service configuration modification type.
         :param _builtins.str custom_config_params: Cluster service configuration modification custom params, e.g. ’{"tez-site":{"key":{"Value":"value"}}}’.
@@ -589,6 +601,9 @@ class ClusterModifyClusterServiceConfig(dict):
     @_builtins.property
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
+        """
+        Cluster service configuration modification name, e.g. ’HDFS’.
+        """
         return pulumi.get(self, "service_name")
 
     @_builtins.property
@@ -649,6 +664,49 @@ class ClusterModifyClusterServiceConfig(dict):
 
 
 @pulumi.output_type
+class ServerlessSparkWorkspaceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class GetClustersClusterResult(dict):
     def __init__(__self__, *,
                  access_infos: Sequence['outputs.GetClustersClusterAccessInfoResult'],
@@ -697,47 +755,49 @@ class GetClustersClusterResult(dict):
                  zone_id: _builtins.str):
         """
         :param Sequence['GetClustersClusterAccessInfoArgs'] access_infos: Cluster connection information.
-        :param _builtins.bool auto_scaling_allowed: Whether flexible expansion is allowed.
-        :param _builtins.bool auto_scaling_by_load_allowed: Whether to allow expansion by load.
-        :param _builtins.bool auto_scaling_enable: Whether to enable elastic expansion.
-        :param _builtins.bool auto_scaling_spot_with_limit_allowed: Whether to allow the use of elastic scaling bidding instances.
+        :param _builtins.bool auto_scaling_allowed: (Bool) Whether flexible expansion is allowed.
+        :param _builtins.bool auto_scaling_by_load_allowed: (Bool) Whether to allow expansion by load.
+        :param _builtins.bool auto_scaling_enable: (Bool) Whether to enable elastic expansion.
+        :param _builtins.bool auto_scaling_spot_with_limit_allowed: (Bool) Whether to allow the use of elastic scaling bidding instances.
         :param Sequence['GetClustersClusterBootstrapActionListArgs'] bootstrap_action_lists: List of boot actions.
-        :param _builtins.bool bootstrap_failed: The result of the boot operation.
-        :param _builtins.str cluster_id: The first ID of the resource.
-        :param _builtins.str cluster_name: The ClusterName.
-        :param _builtins.str create_resource: Cluster tag, no need to pay attention.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str create_type: How to create a cluster.
-        :param _builtins.str deposit_type: The hosting type of the cluster.
-        :param _builtins.bool eas_enable: High security cluster.
-        :param _builtins.str expired_time: The expiration time of the cluster.
-        :param _builtins.str extra_info: Additional information for Stack.
-        :param _builtins.bool high_availability_enable: High availability cluster.
+        :param _builtins.bool bootstrap_failed: (Bool) The result of the boot operation.
+        :param _builtins.str cluster_id: (String) The ID of the associated cluster.
+        :param _builtins.str cluster_name: The cluster name.
+        :param _builtins.str create_resource: (String) Cluster tag, no need to pay attention.
+        :param _builtins.str create_time: (String) Creation time.
+        :param _builtins.str create_type: How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
+        :param _builtins.str deposit_type: The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
+        :param _builtins.bool eas_enable: (Bool) High security cluster.
+        :param _builtins.str expired_time: (String) Timeout time.
+        :param _builtins.str extra_info: (String) Additional information for Stack.
+        :param _builtins.bool has_uncompleted_order: (Bool) Whether the cluster has an uncompleted order.
+        :param _builtins.bool high_availability_enable: (Bool) High availability cluster.
         :param Sequence['GetClustersClusterHostGroupListArgs'] host_group_lists: List of cluster machine groups.
         :param Sequence['GetClustersClusterHostPoolInfoArgs'] host_pool_infos: Machine pool information.
-        :param _builtins.str image_id: The ID of the image used to create the cluster.
-        :param _builtins.bool local_meta_db: Whether to use Hive local Metabase.
-        :param _builtins.str machine_type: The host type of the cluster. The default is ECS.
-        :param _builtins.str meta_store_type: Metadata type:
-        :param _builtins.str net_type: Cluster network type.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.int period: The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        :param _builtins.str id: (String) The ID of the Cluster.
+        :param _builtins.str image_id: (String) The ID of the image used to create the cluster.
+        :param _builtins.bool local_meta_db: (Bool) Whether to use Hive local Metabase.
+        :param _builtins.str machine_type: The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
+        :param _builtins.str meta_store_type: (String) Metadata type.
+        :param _builtins.str net_type: (String) Cluster network type.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.int period: (String) Package year and month time (days).
         :param Sequence['GetClustersClusterRelateClusterInfoArgs'] relate_cluster_infos: The information of the primary cluster associated with the Gateway.
-        :param _builtins.bool resize_disk_enable: Whether to allow disk expansion:
-        :param _builtins.int running_time: The time (in seconds) that has been running.
-        :param _builtins.str security_group_id: The ID of the security group.
-        :param _builtins.str security_group_name: The name of the security group.
+        :param _builtins.bool resize_disk_enable: (Bool) Whether to allow disk expansion.
+        :param _builtins.int running_time: (Int) The time (in seconds) that has been running.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
+        :param _builtins.str security_group_name: (String) The name of the security group.
         :param Sequence['GetClustersClusterSoftwareInfoArgs'] software_infos: Service list.
-        :param _builtins.str start_time: Cluster startup time.
-        :param _builtins.str status: The cluster status.
-        :param _builtins.str stop_time: Cluster stop time.
-        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str type: Disk type.
-        :param _builtins.str user_defined_emr_ecs_role: The EMR permission name used.
-        :param _builtins.str user_id: The user ID.
+        :param _builtins.str start_time: (String) Cluster startup time.
+        :param _builtins.str status: (String) The status of the associated cluster.
+        :param _builtins.str stop_time: (String) Cluster stop time.
+        :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags to assign to the resource.
+        :param _builtins.str type: (String) Disk type.
+        :param _builtins.str user_defined_emr_ecs_role: (String) The EMR permission name used.
+        :param _builtins.str user_id: (String) The user ID.
         :param _builtins.str vpc_id: The VPC ID.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "access_infos", access_infos)
         pulumi.set(__self__, "auto_scaling_allowed", auto_scaling_allowed)
@@ -796,7 +856,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="autoScalingAllowed")
     def auto_scaling_allowed(self) -> _builtins.bool:
         """
-        Whether flexible expansion is allowed.
+        (Bool) Whether flexible expansion is allowed.
         """
         return pulumi.get(self, "auto_scaling_allowed")
 
@@ -804,7 +864,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="autoScalingByLoadAllowed")
     def auto_scaling_by_load_allowed(self) -> _builtins.bool:
         """
-        Whether to allow expansion by load.
+        (Bool) Whether to allow expansion by load.
         """
         return pulumi.get(self, "auto_scaling_by_load_allowed")
 
@@ -812,7 +872,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="autoScalingEnable")
     def auto_scaling_enable(self) -> _builtins.bool:
         """
-        Whether to enable elastic expansion.
+        (Bool) Whether to enable elastic expansion.
         """
         return pulumi.get(self, "auto_scaling_enable")
 
@@ -820,7 +880,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="autoScalingSpotWithLimitAllowed")
     def auto_scaling_spot_with_limit_allowed(self) -> _builtins.bool:
         """
-        Whether to allow the use of elastic scaling bidding instances.
+        (Bool) Whether to allow the use of elastic scaling bidding instances.
         """
         return pulumi.get(self, "auto_scaling_spot_with_limit_allowed")
 
@@ -836,7 +896,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="bootstrapFailed")
     def bootstrap_failed(self) -> _builtins.bool:
         """
-        The result of the boot operation.
+        (Bool) The result of the boot operation.
         """
         return pulumi.get(self, "bootstrap_failed")
 
@@ -844,7 +904,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The ID of the associated cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -852,7 +912,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The ClusterName.
+        The cluster name.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -860,7 +920,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="createResource")
     def create_resource(self) -> _builtins.str:
         """
-        Cluster tag, no need to pay attention.
+        (String) Cluster tag, no need to pay attention.
         """
         return pulumi.get(self, "create_resource")
 
@@ -868,7 +928,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -876,7 +936,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="createType")
     def create_type(self) -> _builtins.str:
         """
-        How to create a cluster.
+        How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
         """
         return pulumi.get(self, "create_type")
 
@@ -884,7 +944,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="depositType")
     def deposit_type(self) -> _builtins.str:
         """
-        The hosting type of the cluster.
+        The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
         """
         return pulumi.get(self, "deposit_type")
 
@@ -892,7 +952,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="easEnable")
     def eas_enable(self) -> _builtins.bool:
         """
-        High security cluster.
+        (Bool) High security cluster.
         """
         return pulumi.get(self, "eas_enable")
 
@@ -900,7 +960,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expiration time of the cluster.
+        (String) Timeout time.
         """
         return pulumi.get(self, "expired_time")
 
@@ -908,20 +968,23 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="extraInfo")
     def extra_info(self) -> _builtins.str:
         """
-        Additional information for Stack.
+        (String) Additional information for Stack.
         """
         return pulumi.get(self, "extra_info")
 
     @_builtins.property
     @pulumi.getter(name="hasUncompletedOrder")
     def has_uncompleted_order(self) -> _builtins.bool:
+        """
+        (Bool) Whether the cluster has an uncompleted order.
+        """
         return pulumi.get(self, "has_uncompleted_order")
 
     @_builtins.property
     @pulumi.getter(name="highAvailabilityEnable")
     def high_availability_enable(self) -> _builtins.bool:
         """
-        High availability cluster.
+        (Bool) High availability cluster.
         """
         return pulumi.get(self, "high_availability_enable")
 
@@ -944,13 +1007,16 @@ class GetClustersClusterResult(dict):
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Cluster.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of the image used to create the cluster.
+        (String) The ID of the image used to create the cluster.
         """
         return pulumi.get(self, "image_id")
 
@@ -958,7 +1024,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="localMetaDb")
     def local_meta_db(self) -> _builtins.bool:
         """
-        Whether to use Hive local Metabase.
+        (Bool) Whether to use Hive local Metabase.
         """
         return pulumi.get(self, "local_meta_db")
 
@@ -966,7 +1032,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="machineType")
     def machine_type(self) -> _builtins.str:
         """
-        The host type of the cluster. The default is ECS.
+        The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
         """
         return pulumi.get(self, "machine_type")
 
@@ -974,7 +1040,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="metaStoreType")
     def meta_store_type(self) -> _builtins.str:
         """
-        Metadata type:
+        (String) Metadata type.
         """
         return pulumi.get(self, "meta_store_type")
 
@@ -982,7 +1048,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> _builtins.str:
         """
-        Cluster network type.
+        (String) Cluster network type.
         """
         return pulumi.get(self, "net_type")
 
@@ -990,7 +1056,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -998,7 +1064,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        (String) Package year and month time (days).
         """
         return pulumi.get(self, "period")
 
@@ -1014,7 +1080,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="resizeDiskEnable")
     def resize_disk_enable(self) -> _builtins.bool:
         """
-        Whether to allow disk expansion:
+        (Bool) Whether to allow disk expansion.
         """
         return pulumi.get(self, "resize_disk_enable")
 
@@ -1022,7 +1088,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="runningTime")
     def running_time(self) -> _builtins.int:
         """
-        The time (in seconds) that has been running.
+        (Int) The time (in seconds) that has been running.
         """
         return pulumi.get(self, "running_time")
 
@@ -1030,7 +1096,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -1038,7 +1104,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupName")
     def security_group_name(self) -> _builtins.str:
         """
-        The name of the security group.
+        (String) The name of the security group.
         """
         return pulumi.get(self, "security_group_name")
 
@@ -1054,7 +1120,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        Cluster startup time.
+        (String) Cluster startup time.
         """
         return pulumi.get(self, "start_time")
 
@@ -1062,7 +1128,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The cluster status.
+        (String) The status of the associated cluster.
         """
         return pulumi.get(self, "status")
 
@@ -1070,7 +1136,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="stopTime")
     def stop_time(self) -> _builtins.str:
         """
-        Cluster stop time.
+        (String) Cluster stop time.
         """
         return pulumi.get(self, "stop_time")
 
@@ -1078,7 +1144,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -1086,7 +1152,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Disk type.
+        (String) Disk type.
         """
         return pulumi.get(self, "type")
 
@@ -1094,7 +1160,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="userDefinedEmrEcsRole")
     def user_defined_emr_ecs_role(self) -> _builtins.str:
         """
-        The EMR permission name used.
+        (String) The EMR permission name used.
         """
         return pulumi.get(self, "user_defined_emr_ecs_role")
 
@@ -1102,7 +1168,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -1118,7 +1184,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1126,7 +1192,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1155,8 +1221,8 @@ class GetClustersClusterAccessInfoZkLinkResult(dict):
                  link: _builtins.str,
                  port: _builtins.str):
         """
-        :param _builtins.str link: The access link address of ZooKeeper.
-        :param _builtins.str port: The port of ZooKeeper.
+        :param _builtins.str link: (String) The access link address of ZooKeeper.
+        :param _builtins.str port: (String) The port of ZooKeeper.
         """
         pulumi.set(__self__, "link", link)
         pulumi.set(__self__, "port", port)
@@ -1165,7 +1231,7 @@ class GetClustersClusterAccessInfoZkLinkResult(dict):
     @pulumi.getter
     def link(self) -> _builtins.str:
         """
-        The access link address of ZooKeeper.
+        (String) The access link address of ZooKeeper.
         """
         return pulumi.get(self, "link")
 
@@ -1173,7 +1239,7 @@ class GetClustersClusterAccessInfoZkLinkResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        The port of ZooKeeper.
+        (String) The port of ZooKeeper.
         """
         return pulumi.get(self, "port")
 
@@ -1185,9 +1251,9 @@ class GetClustersClusterBootstrapActionListResult(dict):
                  name: _builtins.str,
                  path: _builtins.str):
         """
-        :param _builtins.str arg: Parameters of the boot operation.
-        :param _builtins.str name: The name of the boot operation.
-        :param _builtins.str path: Boot operation script path.
+        :param _builtins.str arg: (String) Parameters of the boot operation.
+        :param _builtins.str name: (String) The internal name of the service.
+        :param _builtins.str path: (String) Boot operation script path.
         """
         pulumi.set(__self__, "arg", arg)
         pulumi.set(__self__, "name", name)
@@ -1197,7 +1263,7 @@ class GetClustersClusterBootstrapActionListResult(dict):
     @pulumi.getter
     def arg(self) -> _builtins.str:
         """
-        Parameters of the boot operation.
+        (String) Parameters of the boot operation.
         """
         return pulumi.get(self, "arg")
 
@@ -1205,7 +1271,7 @@ class GetClustersClusterBootstrapActionListResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the boot operation.
+        (String) The internal name of the service.
         """
         return pulumi.get(self, "name")
 
@@ -1213,7 +1279,7 @@ class GetClustersClusterBootstrapActionListResult(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        Boot operation script path.
+        (String) Boot operation script path.
         """
         return pulumi.get(self, "path")
 
@@ -1237,21 +1303,21 @@ class GetClustersClusterHostGroupListResult(dict):
                  nodes: Sequence['outputs.GetClustersClusterHostGroupListNodeResult'],
                  period: _builtins.str):
         """
-        :param _builtins.str band_width: Bandwidth.
-        :param _builtins.str charge_type: Payment Type.
-        :param _builtins.int cpu_core: The number of CPU cores.
-        :param _builtins.int disk_capacity: Data disk capacity.
-        :param _builtins.int disk_count: The number of data disks.
-        :param _builtins.str disk_type: System disk type:
-        :param _builtins.str host_group_change_type: The current operation type of the machine Group:
-        :param _builtins.str host_group_id: The ID of the machine group.
-        :param _builtins.str host_group_name: The name of the machine group.
-        :param _builtins.str host_group_type: Role of host in cluster:
-        :param _builtins.str instance_type: Machine Group instance.
-        :param _builtins.int memory_capacity: Memory size.
-        :param _builtins.int node_count: The number of machine group nodes.
+        :param _builtins.str band_width: (String) Bandwidth.
+        :param _builtins.str charge_type: (String) Payment Type.
+        :param _builtins.int cpu_core: (Int) The number of CPU cores.
+        :param _builtins.int disk_capacity: (Int) Data disk capacity.
+        :param _builtins.int disk_count: (Int) The number of data disks.
+        :param _builtins.str disk_type: (String) System disk type.
+        :param _builtins.str host_group_change_type: (String) The current operation type of the machine Group.
+        :param _builtins.str host_group_id: (String) The ID of the machine group.
+        :param _builtins.str host_group_name: (String) The name of the machine group.
+        :param _builtins.str host_group_type: (String) Role of host in cluster.
+        :param _builtins.str instance_type: (String) Machine Group instance.
+        :param _builtins.int memory_capacity: (Int) Memory size.
+        :param _builtins.int node_count: (Int) The number of machine group nodes.
         :param Sequence['GetClustersClusterHostGroupListNodeArgs'] nodes: Machine node.
-        :param _builtins.str period: Package year and month time (days).
+        :param _builtins.str period: (String) Package year and month time (days).
         """
         pulumi.set(__self__, "band_width", band_width)
         pulumi.set(__self__, "charge_type", charge_type)
@@ -1273,7 +1339,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="bandWidth")
     def band_width(self) -> _builtins.str:
         """
-        Bandwidth.
+        (String) Bandwidth.
         """
         return pulumi.get(self, "band_width")
 
@@ -1281,7 +1347,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        Payment Type.
+        (String) Payment Type.
         """
         return pulumi.get(self, "charge_type")
 
@@ -1289,7 +1355,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="cpuCore")
     def cpu_core(self) -> _builtins.int:
         """
-        The number of CPU cores.
+        (Int) The number of CPU cores.
         """
         return pulumi.get(self, "cpu_core")
 
@@ -1297,7 +1363,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="diskCapacity")
     def disk_capacity(self) -> _builtins.int:
         """
-        Data disk capacity.
+        (Int) Data disk capacity.
         """
         return pulumi.get(self, "disk_capacity")
 
@@ -1305,7 +1371,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="diskCount")
     def disk_count(self) -> _builtins.int:
         """
-        The number of data disks.
+        (Int) The number of data disks.
         """
         return pulumi.get(self, "disk_count")
 
@@ -1313,7 +1379,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
         """
-        System disk type:
+        (String) System disk type.
         """
         return pulumi.get(self, "disk_type")
 
@@ -1321,7 +1387,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="hostGroupChangeType")
     def host_group_change_type(self) -> _builtins.str:
         """
-        The current operation type of the machine Group:
+        (String) The current operation type of the machine Group.
         """
         return pulumi.get(self, "host_group_change_type")
 
@@ -1329,7 +1395,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="hostGroupId")
     def host_group_id(self) -> _builtins.str:
         """
-        The ID of the machine group.
+        (String) The ID of the machine group.
         """
         return pulumi.get(self, "host_group_id")
 
@@ -1337,7 +1403,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="hostGroupName")
     def host_group_name(self) -> _builtins.str:
         """
-        The name of the machine group.
+        (String) The name of the machine group.
         """
         return pulumi.get(self, "host_group_name")
 
@@ -1345,7 +1411,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="hostGroupType")
     def host_group_type(self) -> _builtins.str:
         """
-        Role of host in cluster:
+        (String) Role of host in cluster.
         """
         return pulumi.get(self, "host_group_type")
 
@@ -1353,7 +1419,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        Machine Group instance.
+        (String) Machine Group instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1361,7 +1427,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="memoryCapacity")
     def memory_capacity(self) -> _builtins.int:
         """
-        Memory size.
+        (Int) Memory size.
         """
         return pulumi.get(self, "memory_capacity")
 
@@ -1369,7 +1435,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> _builtins.int:
         """
-        The number of machine group nodes.
+        (Int) The number of machine group nodes.
         """
         return pulumi.get(self, "node_count")
 
@@ -1385,7 +1451,7 @@ class GetClustersClusterHostGroupListResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.str:
         """
-        Package year and month time (days).
+        (String) Package year and month time (days).
         """
         return pulumi.get(self, "period")
 
@@ -1404,16 +1470,16 @@ class GetClustersClusterHostGroupListNodeResult(dict):
                  support_ipv6: _builtins.bool,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str create_time: Creation time.
+        :param _builtins.str create_time: (String) Creation time.
         :param Sequence['GetClustersClusterHostGroupListNodeDiskInfoArgs'] disk_infos: Disk information.
-        :param _builtins.str emr_expired_time: The timeout of the EMR.
-        :param _builtins.str expired_time: Timeout time.
-        :param _builtins.str inner_ip: The Intranet IP of the EMR.
-        :param _builtins.str instance_id: The ID of the ECS instance.
-        :param _builtins.str pub_ip: Public IP address.
-        :param _builtins.str status: Status.
-        :param _builtins.bool support_ipv6: Whether IPV6 is supported.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str emr_expired_time: (String) The timeout of the EMR.
+        :param _builtins.str expired_time: (String) Timeout time.
+        :param _builtins.str inner_ip: (String) The Intranet IP of the EMR.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance.
+        :param _builtins.str pub_ip: (String) Public IP address.
+        :param _builtins.str status: (String) The status of the associated cluster.
+        :param _builtins.bool support_ipv6: (Bool) Whether IPV6 is supported.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "disk_infos", disk_infos)
@@ -1430,7 +1496,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1446,7 +1512,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="emrExpiredTime")
     def emr_expired_time(self) -> _builtins.str:
         """
-        The timeout of the EMR.
+        (String) The timeout of the EMR.
         """
         return pulumi.get(self, "emr_expired_time")
 
@@ -1454,7 +1520,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        Timeout time.
+        (String) Timeout time.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1462,7 +1528,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="innerIp")
     def inner_ip(self) -> _builtins.str:
         """
-        The Intranet IP of the EMR.
+        (String) The Intranet IP of the EMR.
         """
         return pulumi.get(self, "inner_ip")
 
@@ -1470,7 +1536,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1478,7 +1544,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="pubIp")
     def pub_ip(self) -> _builtins.str:
         """
-        Public IP address.
+        (String) Public IP address.
         """
         return pulumi.get(self, "pub_ip")
 
@@ -1486,7 +1552,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status.
+        (String) The status of the associated cluster.
         """
         return pulumi.get(self, "status")
 
@@ -1494,7 +1560,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="supportIpv6")
     def support_ipv6(self) -> _builtins.bool:
         """
-        Whether IPV6 is supported.
+        (Bool) Whether IPV6 is supported.
         """
         return pulumi.get(self, "support_ipv6")
 
@@ -1502,7 +1568,7 @@ class GetClustersClusterHostGroupListNodeResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1516,11 +1582,11 @@ class GetClustersClusterHostGroupListNodeDiskInfoResult(dict):
                  size: _builtins.int,
                  type: _builtins.str):
         """
-        :param _builtins.str device: The disk name.
-        :param _builtins.str disk_id: The ID of the disk.
-        :param _builtins.str disk_name: The disk name.
-        :param _builtins.int size: Disk capacity.
-        :param _builtins.str type: Disk type.
+        :param _builtins.str device: (String) The disk name.
+        :param _builtins.str disk_id: (String) The ID of the disk.
+        :param _builtins.str disk_name: (String) The disk name.
+        :param _builtins.int size: (Int) Disk capacity.
+        :param _builtins.str type: (String) Disk type.
         """
         pulumi.set(__self__, "device", device)
         pulumi.set(__self__, "disk_id", disk_id)
@@ -1532,7 +1598,7 @@ class GetClustersClusterHostGroupListNodeDiskInfoResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        The disk name.
+        (String) The disk name.
         """
         return pulumi.get(self, "device")
 
@@ -1540,7 +1606,7 @@ class GetClustersClusterHostGroupListNodeDiskInfoResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The ID of the disk.
+        (String) The ID of the disk.
         """
         return pulumi.get(self, "disk_id")
 
@@ -1548,7 +1614,7 @@ class GetClustersClusterHostGroupListNodeDiskInfoResult(dict):
     @pulumi.getter(name="diskName")
     def disk_name(self) -> _builtins.str:
         """
-        The disk name.
+        (String) The disk name.
         """
         return pulumi.get(self, "disk_name")
 
@@ -1556,7 +1622,7 @@ class GetClustersClusterHostGroupListNodeDiskInfoResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Disk capacity.
+        (Int) Disk capacity.
         """
         return pulumi.get(self, "size")
 
@@ -1564,7 +1630,7 @@ class GetClustersClusterHostGroupListNodeDiskInfoResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Disk type.
+        (String) Disk type.
         """
         return pulumi.get(self, "type")
 
@@ -1575,8 +1641,8 @@ class GetClustersClusterHostPoolInfoResult(dict):
                  hp_biz_id: _builtins.str,
                  hp_name: _builtins.str):
         """
-        :param _builtins.str hp_biz_id: Machine pool ID.
-        :param _builtins.str hp_name: The name of the machine pool.
+        :param _builtins.str hp_biz_id: (String) Machine pool ID.
+        :param _builtins.str hp_name: (String) The name of the machine pool.
         """
         pulumi.set(__self__, "hp_biz_id", hp_biz_id)
         pulumi.set(__self__, "hp_name", hp_name)
@@ -1585,7 +1651,7 @@ class GetClustersClusterHostPoolInfoResult(dict):
     @pulumi.getter(name="hpBizId")
     def hp_biz_id(self) -> _builtins.str:
         """
-        Machine pool ID.
+        (String) Machine pool ID.
         """
         return pulumi.get(self, "hp_biz_id")
 
@@ -1593,7 +1659,7 @@ class GetClustersClusterHostPoolInfoResult(dict):
     @pulumi.getter(name="hpName")
     def hp_name(self) -> _builtins.str:
         """
-        The name of the machine pool.
+        (String) The name of the machine pool.
         """
         return pulumi.get(self, "hp_name")
 
@@ -1606,10 +1672,10 @@ class GetClustersClusterRelateClusterInfoResult(dict):
                  cluster_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str cluster_id: The ID of the associated cluster.
-        :param _builtins.str cluster_name: The name of the associated cluster.
-        :param _builtins.str cluster_type: The cluster type of the associated cluster.
-        :param _builtins.str status: The status  of the associated cluster.
+        :param _builtins.str cluster_id: (String) The ID of the associated cluster.
+        :param _builtins.str cluster_name: The cluster name.
+        :param _builtins.str cluster_type: (String) Cluster type.
+        :param _builtins.str status: (String) The status of the associated cluster.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cluster_name", cluster_name)
@@ -1620,7 +1686,7 @@ class GetClustersClusterRelateClusterInfoResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the associated cluster.
+        (String) The ID of the associated cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -1628,7 +1694,7 @@ class GetClustersClusterRelateClusterInfoResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The name of the associated cluster.
+        The cluster name.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -1636,7 +1702,7 @@ class GetClustersClusterRelateClusterInfoResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The cluster type of the associated cluster.
+        (String) Cluster type.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -1644,7 +1710,7 @@ class GetClustersClusterRelateClusterInfoResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status  of the associated cluster.
+        (String) The status of the associated cluster.
         """
         return pulumi.get(self, "status")
 
@@ -1656,8 +1722,8 @@ class GetClustersClusterSoftwareInfoResult(dict):
                  emr_ver: _builtins.str,
                  softwares: Sequence['outputs.GetClustersClusterSoftwareInfoSoftwareResult']):
         """
-        :param _builtins.str cluster_type: Cluster type:
-        :param _builtins.str emr_ver: E-MapReduce version number.
+        :param _builtins.str cluster_type: (String) Cluster type.
+        :param _builtins.str emr_ver: (String) E-MapReduce version number.
         :param Sequence['GetClustersClusterSoftwareInfoSoftwareArgs'] softwares: Service list.
         """
         pulumi.set(__self__, "cluster_type", cluster_type)
@@ -1668,7 +1734,7 @@ class GetClustersClusterSoftwareInfoResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        Cluster type:
+        (String) Cluster type.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -1676,7 +1742,7 @@ class GetClustersClusterSoftwareInfoResult(dict):
     @pulumi.getter(name="emrVer")
     def emr_ver(self) -> _builtins.str:
         """
-        E-MapReduce version number.
+        (String) E-MapReduce version number.
         """
         return pulumi.get(self, "emr_ver")
 
@@ -1698,11 +1764,11 @@ class GetClustersClusterSoftwareInfoSoftwareResult(dict):
                  start_tpe: _builtins.int,
                  version: _builtins.str):
         """
-        :param _builtins.str display_name: The name of the service.
-        :param _builtins.str name: The internal name of the service.
-        :param _builtins.bool only_display: Whether it shows.
-        :param _builtins.int start_tpe: Startup type.
-        :param _builtins.str version: Service version.
+        :param _builtins.str display_name: (String) The name of the service.
+        :param _builtins.str name: (String) The internal name of the service.
+        :param _builtins.bool only_display: (Bool) Whether it shows.
+        :param _builtins.int start_tpe: (Int) Startup type.
+        :param _builtins.str version: (String) Service version.
         """
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "name", name)
@@ -1714,7 +1780,7 @@ class GetClustersClusterSoftwareInfoSoftwareResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The name of the service.
+        (String) The name of the service.
         """
         return pulumi.get(self, "display_name")
 
@@ -1722,7 +1788,7 @@ class GetClustersClusterSoftwareInfoSoftwareResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The internal name of the service.
+        (String) The internal name of the service.
         """
         return pulumi.get(self, "name")
 
@@ -1730,7 +1796,7 @@ class GetClustersClusterSoftwareInfoSoftwareResult(dict):
     @pulumi.getter(name="onlyDisplay")
     def only_display(self) -> _builtins.bool:
         """
-        Whether it shows.
+        (Bool) Whether it shows.
         """
         return pulumi.get(self, "only_display")
 
@@ -1738,7 +1804,7 @@ class GetClustersClusterSoftwareInfoSoftwareResult(dict):
     @pulumi.getter(name="startTpe")
     def start_tpe(self) -> _builtins.int:
         """
-        Startup type.
+        (Int) Startup type.
         """
         return pulumi.get(self, "start_tpe")
 
@@ -1746,7 +1812,7 @@ class GetClustersClusterSoftwareInfoSoftwareResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        Service version.
+        (String) Service version.
         """
         return pulumi.get(self, "version")
 
@@ -1758,9 +1824,9 @@ class GetDiskTypesTypeResult(dict):
                  min: _builtins.int,
                  value: _builtins.str):
         """
-        :param _builtins.int max: The maximum value of the data disk to supported the specific instance type
-        :param _builtins.int min: The mininum value of the data disk to supported the specific instance type
-        :param _builtins.str value: The value of the data disk or system disk
+        :param _builtins.int max: (Int) The maximum value of the data disk to supported the specific instance type
+        :param _builtins.int min: (Int) The mininum value of the data disk to supported the specific instance type
+        :param _builtins.str value: (String) The value of the data disk or system disk
         """
         pulumi.set(__self__, "max", max)
         pulumi.set(__self__, "min", min)
@@ -1770,7 +1836,7 @@ class GetDiskTypesTypeResult(dict):
     @pulumi.getter
     def max(self) -> _builtins.int:
         """
-        The maximum value of the data disk to supported the specific instance type
+        (Int) The maximum value of the data disk to supported the specific instance type
         """
         return pulumi.get(self, "max")
 
@@ -1778,7 +1844,7 @@ class GetDiskTypesTypeResult(dict):
     @pulumi.getter
     def min(self) -> _builtins.int:
         """
-        The mininum value of the data disk to supported the specific instance type
+        (Int) The mininum value of the data disk to supported the specific instance type
         """
         return pulumi.get(self, "min")
 
@@ -1786,7 +1852,7 @@ class GetDiskTypesTypeResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the data disk or system disk
+        (String) The value of the data disk or system disk
         """
         return pulumi.get(self, "value")
 
@@ -1798,8 +1864,8 @@ class GetInstanceTypesTypeResult(dict):
                  local_storage_capacity: _builtins.int,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the instance type.
-        :param _builtins.int local_storage_capacity: Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+        :param _builtins.str id: (String) The ID of the instance type.
+        :param _builtins.int local_storage_capacity: (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
         :param _builtins.str zone_id: The supported resources of specific zoneId.
         """
         pulumi.set(__self__, "id", id)
@@ -1810,7 +1876,7 @@ class GetInstanceTypesTypeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the instance type.
+        (String) The ID of the instance type.
         """
         return pulumi.get(self, "id")
 
@@ -1818,7 +1884,7 @@ class GetInstanceTypesTypeResult(dict):
     @pulumi.getter(name="localStorageCapacity")
     def local_storage_capacity(self) -> _builtins.int:
         """
-        Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+        (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
         """
         return pulumi.get(self, "local_storage_capacity")
 
@@ -1838,9 +1904,9 @@ class GetMainVersionsMainVersionResult(dict):
                  emr_version: _builtins.str,
                  image_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] cluster_types: A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+        :param Sequence[_builtins.str] cluster_types: (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
         :param _builtins.str emr_version: The version of the emr cluster instance. Possible values: `EMR-4.0.0`, `EMR-3.23.0`, `EMR-3.22.0`.
-        :param _builtins.str image_id: The image id of the emr cluster instance.
+        :param _builtins.str image_id: (String) The image id of the emr cluster instance.
         """
         pulumi.set(__self__, "cluster_types", cluster_types)
         pulumi.set(__self__, "emr_version", emr_version)
@@ -1850,7 +1916,7 @@ class GetMainVersionsMainVersionResult(dict):
     @pulumi.getter(name="clusterTypes")
     def cluster_types(self) -> Sequence[_builtins.str]:
         """
-        A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+        (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
         """
         return pulumi.get(self, "cluster_types")
 
@@ -1866,8 +1932,166 @@ class GetMainVersionsMainVersionResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The image id of the emr cluster instance.
+        (String) The image id of the emr cluster instance.
         """
         return pulumi.get(self, "image_id")
+
+
+@pulumi.output_type
+class GetServerlessSparkWorkspacesWorkspaceResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 cu: _builtins.int,
+                 dlf_catalog_id: _builtins.str,
+                 dlf_type: _builtins.str,
+                 oss_bucket: _builtins.str,
+                 payment_type: _builtins.str,
+                 region_id: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 status: _builtins.str,
+                 tags: Sequence['outputs.GetServerlessSparkWorkspacesWorkspaceTagResult'],
+                 workspace_id: _builtins.str,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.str create_time: The creation time of the workspace, in epoch milliseconds.
+        :param _builtins.int cu: The number of compute units (CUs) that are reserved for the workspace.
+        :param _builtins.str dlf_catalog_id: The ID of the Data Lake Formation (DLF) catalog used by the workspace.
+        :param _builtins.str dlf_type: The metadata service type of the workspace.
+        :param _builtins.str oss_bucket: The Object Storage Service (OSS) bucket used to store the data and logs of the workspace.
+        :param _builtins.str payment_type: The payment type of the workspace.
+        :param _builtins.str region_id: The region ID of the workspace.
+        :param _builtins.str resource_group_id: The ID of the resource group that the workspaces belong to. The value is sent to the server as the `resourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        :param _builtins.str status: The workspace status that the server uses to filter workspaces, e.g. `STARTING`, `RUNNING`. The value is sent to the server as the `state` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        :param Sequence['GetServerlessSparkWorkspacesWorkspaceTagArgs'] tags: A map of tags assigned to the workspaces. A workspace must carry every configured tag to be returned. The values are sent to the server as the `tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        :param _builtins.str workspace_id: The ID of the workspace, e.g. `w-01xxxxxx`.
+        :param _builtins.str workspace_name: The name of the workspace.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "cu", cu)
+        pulumi.set(__self__, "dlf_catalog_id", dlf_catalog_id)
+        pulumi.set(__self__, "dlf_type", dlf_type)
+        pulumi.set(__self__, "oss_bucket", oss_bucket)
+        pulumi.set(__self__, "payment_type", payment_type)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "workspace_id", workspace_id)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        The creation time of the workspace, in epoch milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def cu(self) -> _builtins.int:
+        """
+        The number of compute units (CUs) that are reserved for the workspace.
+        """
+        return pulumi.get(self, "cu")
+
+    @_builtins.property
+    @pulumi.getter(name="dlfCatalogId")
+    def dlf_catalog_id(self) -> _builtins.str:
+        """
+        The ID of the Data Lake Formation (DLF) catalog used by the workspace.
+        """
+        return pulumi.get(self, "dlf_catalog_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dlfType")
+    def dlf_type(self) -> _builtins.str:
+        """
+        The metadata service type of the workspace.
+        """
+        return pulumi.get(self, "dlf_type")
+
+    @_builtins.property
+    @pulumi.getter(name="ossBucket")
+    def oss_bucket(self) -> _builtins.str:
+        """
+        The Object Storage Service (OSS) bucket used to store the data and logs of the workspace.
+        """
+        return pulumi.get(self, "oss_bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="paymentType")
+    def payment_type(self) -> _builtins.str:
+        """
+        The payment type of the workspace.
+        """
+        return pulumi.get(self, "payment_type")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        The region ID of the workspace.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        The ID of the resource group that the workspaces belong to. The value is sent to the server as the `resourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The workspace status that the server uses to filter workspaces, e.g. `STARTING`, `RUNNING`. The value is sent to the server as the `state` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetServerlessSparkWorkspacesWorkspaceTagResult']:
+        """
+        A map of tags assigned to the workspaces. A workspace must carry every configured tag to be returned. The values are sent to the server as the `tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> _builtins.str:
+        """
+        The ID of the workspace, e.g. `w-01xxxxxx`.
+        """
+        return pulumi.get(self, "workspace_id")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        The name of the workspace.
+        """
+        return pulumi.get(self, "workspace_name")
+
+
+@pulumi.output_type
+class GetServerlessSparkWorkspacesWorkspaceTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        return pulumi.get(self, "value")
 
 

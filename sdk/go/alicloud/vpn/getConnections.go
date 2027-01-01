@@ -71,19 +71,19 @@ type GetConnectionsArgs struct {
 
 // A collection of values returned by getConnections.
 type GetConnectionsResult struct {
-	// A list of VPN connections. Each element contains the following attributes:
+	// A list of VPN connections.
 	Connections []GetConnectionsConnection `pulumi:"connections"`
-	// The ID of the customer gateway in Tunnel.
+	// (String) The ID of the customer gateway in Tunnel.
 	CustomerGatewayId *string `pulumi:"customerGatewayId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Optional) IDs of the VPN connections.
+	// (List) IDs of the VPN connections.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// (Optional) names of the VPN connections.
+	// (List) Names of the VPN connections.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ID of the VPN gateway.
+	// (String) ID of the VPN gateway.
 	VpnGatewayId *string `pulumi:"vpnGatewayId"`
 }
 
@@ -125,12 +125,12 @@ func (o GetConnectionsResultOutput) ToGetConnectionsResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of VPN connections. Each element contains the following attributes:
+// A list of VPN connections.
 func (o GetConnectionsResultOutput) Connections() GetConnectionsConnectionArrayOutput {
 	return o.ApplyT(func(v GetConnectionsResult) []GetConnectionsConnection { return v.Connections }).(GetConnectionsConnectionArrayOutput)
 }
 
-// The ID of the customer gateway in Tunnel.
+// (String) The ID of the customer gateway in Tunnel.
 func (o GetConnectionsResultOutput) CustomerGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsResult) *string { return v.CustomerGatewayId }).(pulumi.StringPtrOutput)
 }
@@ -140,7 +140,7 @@ func (o GetConnectionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional) IDs of the VPN connections.
+// (List) IDs of the VPN connections.
 func (o GetConnectionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -149,7 +149,7 @@ func (o GetConnectionsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) names of the VPN connections.
+// (List) Names of the VPN connections.
 func (o GetConnectionsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -158,7 +158,7 @@ func (o GetConnectionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the VPN gateway.
+// (String) ID of the VPN gateway.
 func (o GetConnectionsResultOutput) VpnGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsResult) *string { return v.VpnGatewayId }).(pulumi.StringPtrOutput)
 }

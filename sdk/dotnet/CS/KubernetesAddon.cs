@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.CS
     ///     {
     ///         NamePrefix = name,
     ///         ClusterSpec = "ack.pro.small",
-    ///         WorkerVswitchIds = new[]
+    ///         VswitchIds = new[]
     ///         {
     ///             defaultSwitch.Id,
     ///         },
@@ -107,8 +107,10 @@ namespace Pulumi.AliCloud.CS
     /// 
     /// });
     /// ```
+    /// 
     /// **Installing of addon**
     /// When a cluster is created, some system addons and those specified at the time of cluster creation will be installed, so when an addon resource is applied:
+    /// 
     /// * If the addon already exists in the cluster and its version is the same as the specified version, it will be skipped and will not be reinstalled.
     /// * If the addon already exists in the cluster and its version is different from the specified version, the addon will be upgraded.
     /// * If the addon does not exist in the cluster, it will be installed.
@@ -122,12 +124,14 @@ namespace Pulumi.AliCloud.CS
     /// ```sh
     /// $ pulumi import alicloud:cs/kubernetesAddon:KubernetesAddon my_addon &lt;cluster_id&gt;:&lt;addon_name&gt;
     /// ```
+    /// 
+    /// Terraform v1.12 and later also supports importing an addon with its `ClusterId` and `Name` identity attributes:
     /// </summary>
     [AliCloudResourceType("alicloud:cs/kubernetesAddon:KubernetesAddon")]
     public partial class KubernetesAddon : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Deprecated since v1.273.0) Is the addon ready for upgrade.
+        /// (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
         /// </summary>
         [Output("canUpgrade")]
         [Obsolete(@"Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
@@ -158,14 +162,14 @@ namespace Pulumi.AliCloud.CS
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// (Deprecated since v1.273.0) The version which addon can be upgraded to.
+        /// (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
         /// </summary>
         [Output("nextVersion")]
         [Obsolete(@"Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
         public Output<string> NextVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Is it a mandatory addon to be installed.
+        /// (Bool) Is it a mandatory addon to be installed.
         /// </summary>
         [Output("required")]
         public Output<bool> Required { get; private set; } = null!;
@@ -261,7 +265,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class KubernetesAddonState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Deprecated since v1.273.0) Is the addon ready for upgrade.
+        /// (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
         /// </summary>
         [Input("canUpgrade")]
         [Obsolete(@"Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
@@ -292,14 +296,14 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// (Deprecated since v1.273.0) The version which addon can be upgraded to.
+        /// (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
         /// </summary>
         [Input("nextVersion")]
         [Obsolete(@"Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
         public Input<string>? NextVersion { get; set; }
 
         /// <summary>
-        /// Is it a mandatory addon to be installed.
+        /// (Bool) Is it a mandatory addon to be installed.
         /// </summary>
         [Input("required")]
         public Input<bool>? Required { get; set; }

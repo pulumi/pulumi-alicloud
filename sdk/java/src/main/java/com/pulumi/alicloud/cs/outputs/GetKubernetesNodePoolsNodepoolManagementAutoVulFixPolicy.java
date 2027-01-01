@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy {
     /**
-     * @return Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     private Boolean restartNode;
     /**
-     * @return The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
+     * @return (String) The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
      * 
      */
     private String vulLevel;
 
     private GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy() {}
     /**
-     * @return Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     public Boolean restartNode() {
         return this.restartNode;
     }
     /**
-     * @return The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
+     * @return (String) The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
      * 
      */
     public String vulLevel() {

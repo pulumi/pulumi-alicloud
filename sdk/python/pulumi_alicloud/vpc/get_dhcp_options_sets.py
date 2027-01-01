@@ -59,11 +59,21 @@ class GetDhcpOptionsSetsResult:
     @_builtins.property
     @pulumi.getter(name="dhcpOptionsSetName")
     def dhcp_options_set_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+        Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+        ECS instances in the VPC network.
+        """
         return pulumi.get(self, "dhcp_options_set_name")
 
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+        Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+        instances in the VPC network.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
@@ -87,6 +97,9 @@ class GetDhcpOptionsSetsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Dhcp Options Set names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -97,11 +110,17 @@ class GetDhcpOptionsSetsResult:
     @_builtins.property
     @pulumi.getter
     def sets(self) -> Sequence['outputs.GetDhcpOptionsSetsSetResult']:
+        """
+        A list of Vpc Dhcp Options Sets.
+        """
         return pulumi.get(self, "sets")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
+        """
         return pulumi.get(self, "status")
 
 
@@ -132,7 +151,7 @@ def get_dhcp_options_sets(dhcp_options_set_name: Optional[_builtins.str] = None,
     """
     This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.134.0+.
+    > **NOTE:** Available since v1.134.0+.
 
     ## Example Usage
 
@@ -194,7 +213,7 @@ def get_dhcp_options_sets_output(dhcp_options_set_name: pulumi.Input[Optional[_b
     """
     This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.134.0+.
+    > **NOTE:** Available since v1.134.0+.
 
     ## Example Usage
 

@@ -32,14 +32,14 @@ public final class ApiConstantParameterArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Constant parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * Constant parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     @Import(name="in", required=true)
     private Output<String> in;
 
     /**
-     * @return Constant parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * @return Constant parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     public Output<String> in() {
@@ -125,7 +125,7 @@ public final class ApiConstantParameterArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param in Constant parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+         * @param in Constant parameter location; values: `HEAD` and `QUERY`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ApiConstantParameterArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param in Constant parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+         * @param in Constant parameter location; values: `HEAD` and `QUERY`.
          * 
          * @return builder
          * 

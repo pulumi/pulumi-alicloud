@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetStudioApplicationsResult {
     /**
-     * @return A list of Cloud Architect Design Tools (BPStudio) Applications. Each element contains the following attributes:
+     * @return A list of Cloud Architect Design Tools (BPStudio) Applications.
      * 
      */
     private List<GetStudioApplicationsApplication> applications;
@@ -30,26 +30,26 @@ public final class GetStudioApplicationsResult {
     private @Nullable Integer maxResults;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Application names.
+     * @return (List) A list of Application names.
      * 
      */
     private List<String> names;
     private @Nullable Integer orderType;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The status of the Application.
+     * @return (String) The status of the Application.
      * 
      */
     private @Nullable String status;
 
     private GetStudioApplicationsResult() {}
     /**
-     * @return A list of Cloud Architect Design Tools (BPStudio) Applications. Each element contains the following attributes:
+     * @return A list of Cloud Architect Design Tools (BPStudio) Applications.
      * 
      */
     public List<GetStudioApplicationsApplication> applications() {
@@ -75,7 +75,7 @@ public final class GetStudioApplicationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Application names.
+     * @return (List) A list of Application names.
      * 
      */
     public List<String> names() {
@@ -88,14 +88,14 @@ public final class GetStudioApplicationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The status of the Application.
+     * @return (String) The status of the Application.
      * 
      */
     public Optional<String> status() {

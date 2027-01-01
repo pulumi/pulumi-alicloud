@@ -26,12 +26,14 @@ class NodeGroupArgs:
                  image_id: pulumi.Input[_builtins.str],
                  machine_type: pulumi.Input[_builtins.str],
                  node_group_name: pulumi.Input[_builtins.str],
+                 file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  ignore_failed_node_tasks: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_allocation_policies: pulumi.Input[Optional[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]]] = None,
                  key_pair_name: pulumi.Input[Optional[_builtins.str]] = None,
                  login_password: pulumi.Input[Optional[_builtins.str]] = None,
                  node_group_description: pulumi.Input[Optional[_builtins.str]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['NodeGroupNodeArgs']]]] = None,
+                 system_disk: pulumi.Input[Optional['NodeGroupSystemDiskArgs']] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vpd_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -44,13 +46,15 @@ class NodeGroupArgs:
         :param pulumi.Input[_builtins.str] image_id: Image ID. You can modify the image ID since v1.252.0.
         :param pulumi.Input[_builtins.str] machine_type: Machine type
         :param pulumi.Input[_builtins.str] node_group_name: The name of the resource
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
-        :param pulumi.Input[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        :param pulumi.Input[_builtins.bool] file_system_mount_enabled: Whether to enable file system mounting.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
+        :param pulumi.Input[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         :param pulumi.Input[_builtins.str] key_pair_name: key pair name
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] node_group_description: NodeGroupDescription
         :param pulumi.Input[Sequence[pulumi.Input['NodeGroupNodeArgs']]] nodes: Node List See `nodes` below.
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input['NodeGroupSystemDiskArgs'] system_disk: System disk configuration. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpd_subnets: Cluster subnet list
         :param pulumi.Input[_builtins.str] vswitch_zone_id: Zone ID of the switch
         :param pulumi.Input[_builtins.str] zone_id: Zone ID
@@ -60,6 +64,8 @@ class NodeGroupArgs:
         pulumi.set(__self__, "image_id", image_id)
         pulumi.set(__self__, "machine_type", machine_type)
         pulumi.set(__self__, "node_group_name", node_group_name)
+        if file_system_mount_enabled is not None:
+            pulumi.set(__self__, "file_system_mount_enabled", file_system_mount_enabled)
         if ignore_failed_node_tasks is not None:
             pulumi.set(__self__, "ignore_failed_node_tasks", ignore_failed_node_tasks)
         if ip_allocation_policies is not None:
@@ -72,6 +78,8 @@ class NodeGroupArgs:
             pulumi.set(__self__, "node_group_description", node_group_description)
         if nodes is not None:
             pulumi.set(__self__, "nodes", nodes)
+        if system_disk is not None:
+            pulumi.set(__self__, "system_disk", system_disk)
         if user_data is not None:
             pulumi.set(__self__, "user_data", user_data)
         if vpd_subnets is not None:
@@ -142,10 +150,22 @@ class NodeGroupArgs:
         pulumi.set(self, "node_group_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="fileSystemMountEnabled")
+    def file_system_mount_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable file system mounting.
+        """
+        return pulumi.get(self, "file_system_mount_enabled")
+
+    @file_system_mount_enabled.setter
+    def file_system_mount_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "file_system_mount_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="ignoreFailedNodeTasks")
     def ignore_failed_node_tasks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to allow skipping failed nodes. Default value: False
+        Whether to allow skipping failed nodes. Default value: `False`
         """
         return pulumi.get(self, "ignore_failed_node_tasks")
 
@@ -157,7 +177,7 @@ class NodeGroupArgs:
     @pulumi.getter(name="ipAllocationPolicies")
     def ip_allocation_policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]]]:
         """
-        IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         """
         return pulumi.get(self, "ip_allocation_policies")
 
@@ -214,10 +234,22 @@ class NodeGroupArgs:
         pulumi.set(self, "nodes", value)
 
     @_builtins.property
+    @pulumi.getter(name="systemDisk")
+    def system_disk(self) -> pulumi.Input[Optional['NodeGroupSystemDiskArgs']]:
+        """
+        System disk configuration. See `system_disk` below.
+        """
+        return pulumi.get(self, "system_disk")
+
+    @system_disk.setter
+    def system_disk(self, value: pulumi.Input[Optional['NodeGroupSystemDiskArgs']]):
+        pulumi.set(self, "system_disk", value)
+
+    @_builtins.property
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom Data
+        The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -268,6 +300,7 @@ class _NodeGroupState:
                  az: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  ignore_failed_node_tasks: pulumi.Input[Optional[_builtins.bool]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_allocation_policies: pulumi.Input[Optional[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]]] = None,
@@ -278,6 +311,7 @@ class _NodeGroupState:
                  node_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['NodeGroupNodeArgs']]]] = None,
+                 system_disk: pulumi.Input[Optional['NodeGroupSystemDiskArgs']] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vpd_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -287,18 +321,20 @@ class _NodeGroupState:
 
         :param pulumi.Input[_builtins.str] az: Az
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID
-        :param pulumi.Input[_builtins.str] create_time: Create time
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time
+        :param pulumi.Input[_builtins.bool] file_system_mount_enabled: Whether to enable file system mounting.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
         :param pulumi.Input[_builtins.str] image_id: Image ID. You can modify the image ID since v1.252.0.
-        :param pulumi.Input[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        :param pulumi.Input[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         :param pulumi.Input[_builtins.str] key_pair_name: key pair name
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Machine type
         :param pulumi.Input[_builtins.str] node_group_description: NodeGroupDescription
-        :param pulumi.Input[_builtins.str] node_group_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] node_group_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] node_group_name: The name of the resource
         :param pulumi.Input[Sequence[pulumi.Input['NodeGroupNodeArgs']]] nodes: Node List See `nodes` below.
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input['NodeGroupSystemDiskArgs'] system_disk: System disk configuration. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpd_subnets: Cluster subnet list
         :param pulumi.Input[_builtins.str] vswitch_zone_id: Zone ID of the switch
         :param pulumi.Input[_builtins.str] zone_id: Zone ID
@@ -309,6 +345,8 @@ class _NodeGroupState:
             pulumi.set(__self__, "cluster_id", cluster_id)
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
+        if file_system_mount_enabled is not None:
+            pulumi.set(__self__, "file_system_mount_enabled", file_system_mount_enabled)
         if ignore_failed_node_tasks is not None:
             pulumi.set(__self__, "ignore_failed_node_tasks", ignore_failed_node_tasks)
         if image_id is not None:
@@ -329,6 +367,8 @@ class _NodeGroupState:
             pulumi.set(__self__, "node_group_name", node_group_name)
         if nodes is not None:
             pulumi.set(__self__, "nodes", nodes)
+        if system_disk is not None:
+            pulumi.set(__self__, "system_disk", system_disk)
         if user_data is not None:
             pulumi.set(__self__, "user_data", user_data)
         if vpd_subnets is not None:
@@ -366,7 +406,7 @@ class _NodeGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create time
+        (String) Create time
         """
         return pulumi.get(self, "create_time")
 
@@ -375,10 +415,22 @@ class _NodeGroupState:
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
+    @pulumi.getter(name="fileSystemMountEnabled")
+    def file_system_mount_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable file system mounting.
+        """
+        return pulumi.get(self, "file_system_mount_enabled")
+
+    @file_system_mount_enabled.setter
+    def file_system_mount_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "file_system_mount_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="ignoreFailedNodeTasks")
     def ignore_failed_node_tasks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to allow skipping failed nodes. Default value: False
+        Whether to allow skipping failed nodes. Default value: `False`
         """
         return pulumi.get(self, "ignore_failed_node_tasks")
 
@@ -402,7 +454,7 @@ class _NodeGroupState:
     @pulumi.getter(name="ipAllocationPolicies")
     def ip_allocation_policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NodeGroupIpAllocationPolicyArgs']]]]:
         """
-        IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         """
         return pulumi.get(self, "ip_allocation_policies")
 
@@ -462,7 +514,7 @@ class _NodeGroupState:
     @pulumi.getter(name="nodeGroupId")
     def node_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "node_group_id")
 
@@ -495,10 +547,22 @@ class _NodeGroupState:
         pulumi.set(self, "nodes", value)
 
     @_builtins.property
+    @pulumi.getter(name="systemDisk")
+    def system_disk(self) -> pulumi.Input[Optional['NodeGroupSystemDiskArgs']]:
+        """
+        System disk configuration. See `system_disk` below.
+        """
+        return pulumi.get(self, "system_disk")
+
+    @system_disk.setter
+    def system_disk(self, value: pulumi.Input[Optional['NodeGroupSystemDiskArgs']]):
+        pulumi.set(self, "system_disk", value)
+
+    @_builtins.property
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom Data
+        The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -551,6 +615,7 @@ class NodeGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  az: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  ignore_failed_node_tasks: pulumi.Input[Optional[_builtins.bool]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_allocation_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]]] = None,
@@ -560,6 +625,7 @@ class NodeGroup(pulumi.CustomResource):
                  node_group_description: pulumi.Input[Optional[_builtins.str]] = None,
                  node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupNodeArgs', 'NodeGroupNodeArgsDict', 'outputs.NodeGroupNode']]]]] = None,
+                 system_disk: pulumi.Input[Optional[Union['NodeGroupSystemDiskArgs', 'NodeGroupSystemDiskArgsDict', 'outputs.NodeGroupSystemDisk']]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vpd_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -737,16 +803,18 @@ class NodeGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] az: Az
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
+        :param pulumi.Input[_builtins.bool] file_system_mount_enabled: Whether to enable file system mounting.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
         :param pulumi.Input[_builtins.str] image_id: Image ID. You can modify the image ID since v1.252.0.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         :param pulumi.Input[_builtins.str] key_pair_name: key pair name
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Machine type
         :param pulumi.Input[_builtins.str] node_group_description: NodeGroupDescription
         :param pulumi.Input[_builtins.str] node_group_name: The name of the resource
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodeGroupNodeArgs', 'NodeGroupNodeArgsDict', 'outputs.NodeGroupNode']]]] nodes: Node List See `nodes` below.
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input[Union['NodeGroupSystemDiskArgs', 'NodeGroupSystemDiskArgsDict', 'outputs.NodeGroupSystemDisk']] system_disk: System disk configuration. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpd_subnets: Cluster subnet list
         :param pulumi.Input[_builtins.str] vswitch_zone_id: Zone ID of the switch
         :param pulumi.Input[_builtins.str] zone_id: Zone ID
@@ -942,6 +1010,7 @@ class NodeGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  az: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  ignore_failed_node_tasks: pulumi.Input[Optional[_builtins.bool]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_allocation_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]]] = None,
@@ -951,6 +1020,7 @@ class NodeGroup(pulumi.CustomResource):
                  node_group_description: pulumi.Input[Optional[_builtins.str]] = None,
                  node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupNodeArgs', 'NodeGroupNodeArgsDict', 'outputs.NodeGroupNode']]]]] = None,
+                 system_disk: pulumi.Input[Optional[Union['NodeGroupSystemDiskArgs', 'NodeGroupSystemDiskArgsDict', 'outputs.NodeGroupSystemDisk']]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vpd_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -970,6 +1040,7 @@ class NodeGroup(pulumi.CustomResource):
             if cluster_id is None and not opts.urn:
                 raise TypeError("Missing required property 'cluster_id'")
             __props__.__dict__["cluster_id"] = cluster_id
+            __props__.__dict__["file_system_mount_enabled"] = file_system_mount_enabled
             __props__.__dict__["ignore_failed_node_tasks"] = ignore_failed_node_tasks
             if image_id is None and not opts.urn:
                 raise TypeError("Missing required property 'image_id'")
@@ -985,6 +1056,7 @@ class NodeGroup(pulumi.CustomResource):
                 raise TypeError("Missing required property 'node_group_name'")
             __props__.__dict__["node_group_name"] = node_group_name
             __props__.__dict__["nodes"] = nodes
+            __props__.__dict__["system_disk"] = system_disk
             __props__.__dict__["user_data"] = user_data
             __props__.__dict__["vpd_subnets"] = vpd_subnets
             __props__.__dict__["vswitch_zone_id"] = vswitch_zone_id
@@ -1006,6 +1078,7 @@ class NodeGroup(pulumi.CustomResource):
             az: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             ignore_failed_node_tasks: pulumi.Input[Optional[_builtins.bool]] = None,
             image_id: pulumi.Input[Optional[_builtins.str]] = None,
             ip_allocation_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]]] = None,
@@ -1016,6 +1089,7 @@ class NodeGroup(pulumi.CustomResource):
             node_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupNodeArgs', 'NodeGroupNodeArgsDict', 'outputs.NodeGroupNode']]]]] = None,
+            system_disk: pulumi.Input[Optional[Union['NodeGroupSystemDiskArgs', 'NodeGroupSystemDiskArgsDict', 'outputs.NodeGroupSystemDisk']]] = None,
             user_data: pulumi.Input[Optional[_builtins.str]] = None,
             vpd_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1029,18 +1103,20 @@ class NodeGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] az: Az
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID
-        :param pulumi.Input[_builtins.str] create_time: Create time
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time
+        :param pulumi.Input[_builtins.bool] file_system_mount_enabled: Whether to enable file system mounting.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
         :param pulumi.Input[_builtins.str] image_id: Image ID. You can modify the image ID since v1.252.0.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]] ip_allocation_policies: IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         :param pulumi.Input[_builtins.str] key_pair_name: key pair name
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Machine type
         :param pulumi.Input[_builtins.str] node_group_description: NodeGroupDescription
-        :param pulumi.Input[_builtins.str] node_group_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] node_group_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] node_group_name: The name of the resource
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodeGroupNodeArgs', 'NodeGroupNodeArgsDict', 'outputs.NodeGroupNode']]]] nodes: Node List See `nodes` below.
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input[Union['NodeGroupSystemDiskArgs', 'NodeGroupSystemDiskArgsDict', 'outputs.NodeGroupSystemDisk']] system_disk: System disk configuration. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpd_subnets: Cluster subnet list
         :param pulumi.Input[_builtins.str] vswitch_zone_id: Zone ID of the switch
         :param pulumi.Input[_builtins.str] zone_id: Zone ID
@@ -1052,6 +1128,7 @@ class NodeGroup(pulumi.CustomResource):
         __props__.__dict__["az"] = az
         __props__.__dict__["cluster_id"] = cluster_id
         __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["file_system_mount_enabled"] = file_system_mount_enabled
         __props__.__dict__["ignore_failed_node_tasks"] = ignore_failed_node_tasks
         __props__.__dict__["image_id"] = image_id
         __props__.__dict__["ip_allocation_policies"] = ip_allocation_policies
@@ -1062,6 +1139,7 @@ class NodeGroup(pulumi.CustomResource):
         __props__.__dict__["node_group_id"] = node_group_id
         __props__.__dict__["node_group_name"] = node_group_name
         __props__.__dict__["nodes"] = nodes
+        __props__.__dict__["system_disk"] = system_disk
         __props__.__dict__["user_data"] = user_data
         __props__.__dict__["vpd_subnets"] = vpd_subnets
         __props__.__dict__["vswitch_zone_id"] = vswitch_zone_id
@@ -1074,6 +1152,7 @@ class NodeGroup(pulumi.CustomResource):
             az: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             ignore_failed_node_tasks: pulumi.Input[Optional[_builtins.bool]] = None,
             image_id: pulumi.Input[Optional[_builtins.str]] = None,
             ip_allocation_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupIpAllocationPolicyArgs', 'NodeGroupIpAllocationPolicyArgsDict', 'outputs.NodeGroupIpAllocationPolicy']]]]] = None,
@@ -1084,6 +1163,7 @@ class NodeGroup(pulumi.CustomResource):
             node_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeGroupNodeArgs', 'NodeGroupNodeArgsDict', 'outputs.NodeGroupNode']]]]] = None,
+            system_disk: pulumi.Input[Optional[Union['NodeGroupSystemDiskArgs', 'NodeGroupSystemDiskArgsDict', 'outputs.NodeGroupSystemDisk']]] = None,
             user_data: pulumi.Input[Optional[_builtins.str]] = None,
             vpd_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1092,6 +1172,7 @@ class NodeGroup(pulumi.CustomResource):
         __props__["az"] = az
         __props__["clusterId"] = cluster_id
         __props__["createTime"] = create_time
+        __props__["fileSystemMountEnabled"] = file_system_mount_enabled
         __props__["ignoreFailedNodeTasks"] = ignore_failed_node_tasks
         __props__["imageId"] = image_id
         __props__["ipAllocationPolicies"] = ip_allocation_policies
@@ -1102,6 +1183,7 @@ class NodeGroup(pulumi.CustomResource):
         __props__["nodeGroupId"] = node_group_id
         __props__["nodeGroupName"] = node_group_name
         __props__["nodes"] = nodes
+        __props__["systemDisk"] = system_disk
         __props__["userData"] = user_data
         __props__["vpdSubnets"] = vpd_subnets
         __props__["vswitchZoneId"] = vswitch_zone_id
@@ -1128,15 +1210,23 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create time
+        (String) Create time
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="fileSystemMountEnabled")
+    def file_system_mount_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to enable file system mounting.
+        """
+        return pulumi.get(self, "file_system_mount_enabled")
 
     @_builtins.property
     @pulumi.getter(name="ignoreFailedNodeTasks")
     def ignore_failed_node_tasks(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to allow skipping failed nodes. Default value: False
+        Whether to allow skipping failed nodes. Default value: `False`
         """
         return pulumi.get(self, "ignore_failed_node_tasks")
 
@@ -1152,7 +1242,7 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter(name="ipAllocationPolicies")
     def ip_allocation_policies(self) -> pulumi.Output[Optional[Sequence['outputs.NodeGroupIpAllocationPolicy']]]:
         """
-        IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below.
+        IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ip_allocation_policy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         """
         return pulumi.get(self, "ip_allocation_policies")
 
@@ -1192,7 +1282,7 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter(name="nodeGroupId")
     def node_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "node_group_id")
 
@@ -1213,10 +1303,18 @@ class NodeGroup(pulumi.CustomResource):
         return pulumi.get(self, "nodes")
 
     @_builtins.property
+    @pulumi.getter(name="systemDisk")
+    def system_disk(self) -> pulumi.Output[Optional['outputs.NodeGroupSystemDisk']]:
+        """
+        System disk configuration. See `system_disk` below.
+        """
+        return pulumi.get(self, "system_disk")
+
+    @_builtins.property
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Custom Data
+        The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 

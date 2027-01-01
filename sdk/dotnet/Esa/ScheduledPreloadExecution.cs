@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<int> Interval { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the prefetch plan.
+        /// (String) The ID of the prefetch plan.
         /// </summary>
         [Output("scheduledPreloadExecutionId")]
         public Output<string> ScheduledPreloadExecutionId { get; private set; } = null!;
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> StartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the prefetch plan, including the following statuses.
+        /// (String) The status of the prefetch plan, including the following statuses.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? Interval { get; set; }
 
         /// <summary>
-        /// The ID of the prefetch plan.
+        /// (String) The ID of the prefetch plan.
         /// </summary>
         [Input("scheduledPreloadExecutionId")]
         public Input<string>? ScheduledPreloadExecutionId { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? StartTime { get; set; }
 
         /// <summary>
-        /// The status of the prefetch plan, including the following statuses.
+        /// (String) The status of the prefetch plan, including the following statuses.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

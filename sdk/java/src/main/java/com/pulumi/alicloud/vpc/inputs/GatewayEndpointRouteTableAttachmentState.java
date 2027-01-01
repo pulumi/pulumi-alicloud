@@ -46,14 +46,14 @@ public final class GatewayEndpointRouteTableAttachmentState extends com.pulumi.r
     }
 
     /**
-     * Status of the gateway endpoint.
+     * (String) Status of the gateway endpoint.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of the gateway endpoint.
+     * @return (String) Status of the gateway endpoint.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,7 +129,7 @@ public final class GatewayEndpointRouteTableAttachmentState extends com.pulumi.r
         }
 
         /**
-         * @param status Status of the gateway endpoint.
+         * @param status (String) Status of the gateway endpoint.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class GatewayEndpointRouteTableAttachmentState extends com.pulumi.r
         }
 
         /**
-         * @param status Status of the gateway endpoint.
+         * @param status (String) Status of the gateway endpoint.
          * 
          * @return builder
          * 

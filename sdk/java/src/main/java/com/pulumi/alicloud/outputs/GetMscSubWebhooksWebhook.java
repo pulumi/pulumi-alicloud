@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetMscSubWebhooksWebhook {
     /**
-     * @return The ID of the Webhook.
+     * @return (String) The ID of the Webhook.
      * 
      */
     private String id;
     /**
-     * @return The serverUrl of the Subscription.
+     * @return (String) The serverUrl of the Subscription.
      * 
      */
     private String serverUrl;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String webhookId;
     /**
-     * @return The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * @return (String) The name of the Webhook.
      * 
      */
     private String webhookName;
 
     private GetMscSubWebhooksWebhook() {}
     /**
-     * @return The ID of the Webhook.
+     * @return (String) The ID of the Webhook.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The serverUrl of the Subscription.
+     * @return (String) The serverUrl of the Subscription.
      * 
      */
     public String serverUrl() {
         return this.serverUrl;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String webhookId() {
         return this.webhookId;
     }
     /**
-     * @return The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * @return (String) The name of the Webhook.
      * 
      */
     public String webhookName() {

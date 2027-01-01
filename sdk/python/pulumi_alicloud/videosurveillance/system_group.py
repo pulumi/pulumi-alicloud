@@ -170,20 +170,20 @@ class _SystemGroupState:
         Input properties used for looking up and filtering SystemGroup resources.
 
         :param pulumi.Input[_builtins.str] callback: The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
-        :param pulumi.Input[_builtins.int] capture_image: The capture image.
-        :param pulumi.Input[_builtins.int] capture_interval: The capture interval.
-        :param pulumi.Input[_builtins.str] capture_oss_bucket: The capture oss bucket.
-        :param pulumi.Input[_builtins.str] capture_oss_path: The capture oss path.
-        :param pulumi.Input[_builtins.int] capture_video: The capture video.
+        :param pulumi.Input[_builtins.int] capture_image: (Int) The capture image.
+        :param pulumi.Input[_builtins.int] capture_interval: (Int) The capture interval.
+        :param pulumi.Input[_builtins.str] capture_oss_bucket: (String) The capture oss bucket.
+        :param pulumi.Input[_builtins.str] capture_oss_path: (String) The capture oss path.
+        :param pulumi.Input[_builtins.int] capture_video: (Int) The capture video.
         :param pulumi.Input[_builtins.str] description: The description of Group.
         :param pulumi.Input[_builtins.bool] enabled: Whether to open Group.
         :param pulumi.Input[_builtins.str] group_name: The Group Name.
         :param pulumi.Input[_builtins.str] in_protocol: The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
-        :param pulumi.Input[_builtins.bool] lazy_pull: Whether to enable on-demand streaming. Default value:`false`.
+        :param pulumi.Input[_builtins.bool] lazy_pull: (Bool) Whether to enable on-demand streaming. Default value: `false`.
         :param pulumi.Input[_builtins.str] out_protocol: The playback protocol used by the space, multiple values are separated by commas (,). Valid values: `flv`,`hls`, `rtmp`.
         :param pulumi.Input[_builtins.str] play_domain: The domain name of plan streaming used by the group.
         :param pulumi.Input[_builtins.str] push_domain: The domain name of push streaming used by the group.
-        :param pulumi.Input[_builtins.bool] status: Whether to open Group. Valid values: `on`,`off`.
+        :param pulumi.Input[_builtins.bool] status: (Bool) Whether to open Group. Valid values: `on`,`off`.
         """
         if callback is not None:
             pulumi.set(__self__, "callback", callback)
@@ -232,7 +232,7 @@ class _SystemGroupState:
     @pulumi.getter(name="captureImage")
     def capture_image(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The capture image.
+        (Int) The capture image.
         """
         return pulumi.get(self, "capture_image")
 
@@ -244,7 +244,7 @@ class _SystemGroupState:
     @pulumi.getter(name="captureInterval")
     def capture_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The capture interval.
+        (Int) The capture interval.
         """
         return pulumi.get(self, "capture_interval")
 
@@ -256,7 +256,7 @@ class _SystemGroupState:
     @pulumi.getter(name="captureOssBucket")
     def capture_oss_bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The capture oss bucket.
+        (String) The capture oss bucket.
         """
         return pulumi.get(self, "capture_oss_bucket")
 
@@ -268,7 +268,7 @@ class _SystemGroupState:
     @pulumi.getter(name="captureOssPath")
     def capture_oss_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The capture oss path.
+        (String) The capture oss path.
         """
         return pulumi.get(self, "capture_oss_path")
 
@@ -280,7 +280,7 @@ class _SystemGroupState:
     @pulumi.getter(name="captureVideo")
     def capture_video(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The capture video.
+        (Int) The capture video.
         """
         return pulumi.get(self, "capture_video")
 
@@ -340,7 +340,7 @@ class _SystemGroupState:
     @pulumi.getter(name="lazyPull")
     def lazy_pull(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable on-demand streaming. Default value:`false`.
+        (Bool) Whether to enable on-demand streaming. Default value: `false`.
         """
         return pulumi.get(self, "lazy_pull")
 
@@ -388,7 +388,7 @@ class _SystemGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to open Group. Valid values: `on`,`off`.
+        (Bool) Whether to open Group. Valid values: `on`,`off`.
         """
         return pulumi.get(self, "status")
 
@@ -415,9 +415,9 @@ class SystemGroup(pulumi.CustomResource):
         """
         Provides a Video Surveillance System Group resource.
 
-        For information about Video Surveillance System Group and how to use it, see [What is Group](https://help.aliyun.com/product/108765.html).
+        For information about Video Surveillance System Group and how to use it, see [What is Group](https://www.alibabacloud.com/help/product/108765.html).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0.
 
         ## Example Usage
 
@@ -466,9 +466,9 @@ class SystemGroup(pulumi.CustomResource):
         """
         Provides a Video Surveillance System Group resource.
 
-        For information about Video Surveillance System Group and how to use it, see [What is Group](https://help.aliyun.com/product/108765.html).
+        For information about Video Surveillance System Group and how to use it, see [What is Group](https://www.alibabacloud.com/help/product/108765.html).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0.
 
         ## Example Usage
 
@@ -587,20 +587,20 @@ class SystemGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] callback: The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
-        :param pulumi.Input[_builtins.int] capture_image: The capture image.
-        :param pulumi.Input[_builtins.int] capture_interval: The capture interval.
-        :param pulumi.Input[_builtins.str] capture_oss_bucket: The capture oss bucket.
-        :param pulumi.Input[_builtins.str] capture_oss_path: The capture oss path.
-        :param pulumi.Input[_builtins.int] capture_video: The capture video.
+        :param pulumi.Input[_builtins.int] capture_image: (Int) The capture image.
+        :param pulumi.Input[_builtins.int] capture_interval: (Int) The capture interval.
+        :param pulumi.Input[_builtins.str] capture_oss_bucket: (String) The capture oss bucket.
+        :param pulumi.Input[_builtins.str] capture_oss_path: (String) The capture oss path.
+        :param pulumi.Input[_builtins.int] capture_video: (Int) The capture video.
         :param pulumi.Input[_builtins.str] description: The description of Group.
         :param pulumi.Input[_builtins.bool] enabled: Whether to open Group.
         :param pulumi.Input[_builtins.str] group_name: The Group Name.
         :param pulumi.Input[_builtins.str] in_protocol: The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
-        :param pulumi.Input[_builtins.bool] lazy_pull: Whether to enable on-demand streaming. Default value:`false`.
+        :param pulumi.Input[_builtins.bool] lazy_pull: (Bool) Whether to enable on-demand streaming. Default value: `false`.
         :param pulumi.Input[_builtins.str] out_protocol: The playback protocol used by the space, multiple values are separated by commas (,). Valid values: `flv`,`hls`, `rtmp`.
         :param pulumi.Input[_builtins.str] play_domain: The domain name of plan streaming used by the group.
         :param pulumi.Input[_builtins.str] push_domain: The domain name of push streaming used by the group.
-        :param pulumi.Input[_builtins.bool] status: Whether to open Group. Valid values: `on`,`off`.
+        :param pulumi.Input[_builtins.bool] status: (Bool) Whether to open Group. Valid values: `on`,`off`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -671,7 +671,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter(name="captureImage")
     def capture_image(self) -> pulumi.Output[_builtins.int]:
         """
-        The capture image.
+        (Int) The capture image.
         """
         return pulumi.get(self, "capture_image")
 
@@ -679,7 +679,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter(name="captureInterval")
     def capture_interval(self) -> pulumi.Output[_builtins.int]:
         """
-        The capture interval.
+        (Int) The capture interval.
         """
         return pulumi.get(self, "capture_interval")
 
@@ -687,7 +687,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter(name="captureOssBucket")
     def capture_oss_bucket(self) -> pulumi.Output[_builtins.str]:
         """
-        The capture oss bucket.
+        (String) The capture oss bucket.
         """
         return pulumi.get(self, "capture_oss_bucket")
 
@@ -695,7 +695,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter(name="captureOssPath")
     def capture_oss_path(self) -> pulumi.Output[_builtins.str]:
         """
-        The capture oss path.
+        (String) The capture oss path.
         """
         return pulumi.get(self, "capture_oss_path")
 
@@ -703,7 +703,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter(name="captureVideo")
     def capture_video(self) -> pulumi.Output[_builtins.int]:
         """
-        The capture video.
+        (Int) The capture video.
         """
         return pulumi.get(self, "capture_video")
 
@@ -743,7 +743,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter(name="lazyPull")
     def lazy_pull(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to enable on-demand streaming. Default value:`false`.
+        (Bool) Whether to enable on-demand streaming. Default value: `false`.
         """
         return pulumi.get(self, "lazy_pull")
 
@@ -775,7 +775,7 @@ class SystemGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to open Group. Valid values: `on`,`off`.
+        (Bool) Whether to open Group. Valid values: `on`,`off`.
         """
         return pulumi.get(self, "status")
 

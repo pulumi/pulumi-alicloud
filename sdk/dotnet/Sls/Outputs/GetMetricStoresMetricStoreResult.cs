@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetMetricStoresMetricStoreResult
     {
         /// <summary>
-        /// Whether to record the IP address of the requester.
+        /// (Bool) Whether to record the IP address of the requester.
         /// </summary>
         public readonly bool AppendMeta;
         /// <summary>
-        /// Whether automatic shard splitting is enabled.
+        /// (Bool) Whether automatic shard splitting is enabled.
         /// </summary>
         public readonly bool AutoSplit;
         /// <summary>
-        /// The time when the MetricStore was created.
+        /// (Int) The time when the MetricStore was created.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The data retention period in the hot storage tier, in days.
+        /// (Int) The data retention period in the hot storage tier, in days.
         /// </summary>
         public readonly int HotTtl;
         /// <summary>
-        /// The ID of the MetricStore. The value is formatted as `&lt;project_name&gt;:&lt;metric_store_name&gt;`.
+        /// (String) The ID of the MetricStore. The value is formatted as `&lt;project_name&gt;:&lt;metric_store_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the MetricStore was last modified.
+        /// (Int) The time when the MetricStore was last modified.
         /// </summary>
         public readonly int LastModifyTime;
         /// <summary>
-        /// The maximum number of shards to split.
+        /// (Int) The maximum number of shards to split.
         /// </summary>
         public readonly int MaxSplitShardCount;
         /// <summary>
-        /// The name of the MetricStore.
+        /// (String) The name of the MetricStore.
         /// </summary>
         public readonly string MetricStoreName;
         /// <summary>
-        /// The type of the MetricStore.
+        /// (String) The type of the MetricStore.
         /// </summary>
         public readonly string Mode;
         /// <summary>
-        /// The number of shards.
+        /// (Int) The number of shards.
         /// </summary>
         public readonly int ShardCount;
         /// <summary>
-        /// The data retention period in days.
+        /// (Int) The data retention period in days.
         /// </summary>
         public readonly int Ttl;
 

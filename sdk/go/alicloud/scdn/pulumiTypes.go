@@ -14,18 +14,15 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type DomainCertInfo struct {
-	// If You Enable HTTPS Here Certificate Name.
+	// The certificate name when HTTPS is enabled.
 	CertName *string `pulumi:"certName"`
-	// Certificate Type. Value Range:
-	// * upload: Certificate
-	// * cas: Certificate Authority Certificate.
-	// * free: Free Certificate.
+	// Certificate Type. Valid values:
 	CertType *string `pulumi:"certType"`
-	// Private Key. Do Not Enable Certificate without Entering a User Name and Configure Certificates Enter Private Key.
+	// Private Key. Required when uploading a certificate.
 	SslPri *string `pulumi:"sslPri"`
-	// Whether to Enable SSL Certificate. Valid Values: on, off. Valid values: `on`, `off`.
+	// Whether to enable SSL certificate. Valid values: `on`, `off`.
 	SslProtocol *string `pulumi:"sslProtocol"`
-	// If You Enable HTTPS Here Key.
+	// The public key when HTTPS is enabled.
 	SslPub *string `pulumi:"sslPub"`
 }
 
@@ -41,18 +38,15 @@ type DomainCertInfoInput interface {
 }
 
 type DomainCertInfoArgs struct {
-	// If You Enable HTTPS Here Certificate Name.
+	// The certificate name when HTTPS is enabled.
 	CertName pulumi.StringPtrInput `pulumi:"certName"`
-	// Certificate Type. Value Range:
-	// * upload: Certificate
-	// * cas: Certificate Authority Certificate.
-	// * free: Free Certificate.
+	// Certificate Type. Valid values:
 	CertType pulumi.StringPtrInput `pulumi:"certType"`
-	// Private Key. Do Not Enable Certificate without Entering a User Name and Configure Certificates Enter Private Key.
+	// Private Key. Required when uploading a certificate.
 	SslPri pulumi.StringPtrInput `pulumi:"sslPri"`
-	// Whether to Enable SSL Certificate. Valid Values: on, off. Valid values: `on`, `off`.
+	// Whether to enable SSL certificate. Valid values: `on`, `off`.
 	SslProtocol pulumi.StringPtrInput `pulumi:"sslProtocol"`
-	// If You Enable HTTPS Here Key.
+	// The public key when HTTPS is enabled.
 	SslPub pulumi.StringPtrInput `pulumi:"sslPub"`
 }
 
@@ -107,30 +101,27 @@ func (o DomainCertInfoOutput) ToDomainCertInfoOutputWithContext(ctx context.Cont
 	return o
 }
 
-// If You Enable HTTPS Here Certificate Name.
+// The certificate name when HTTPS is enabled.
 func (o DomainCertInfoOutput) CertName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainCertInfo) *string { return v.CertName }).(pulumi.StringPtrOutput)
 }
 
-// Certificate Type. Value Range:
-// * upload: Certificate
-// * cas: Certificate Authority Certificate.
-// * free: Free Certificate.
+// Certificate Type. Valid values:
 func (o DomainCertInfoOutput) CertType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainCertInfo) *string { return v.CertType }).(pulumi.StringPtrOutput)
 }
 
-// Private Key. Do Not Enable Certificate without Entering a User Name and Configure Certificates Enter Private Key.
+// Private Key. Required when uploading a certificate.
 func (o DomainCertInfoOutput) SslPri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainCertInfo) *string { return v.SslPri }).(pulumi.StringPtrOutput)
 }
 
-// Whether to Enable SSL Certificate. Valid Values: on, off. Valid values: `on`, `off`.
+// Whether to enable SSL certificate. Valid values: `on`, `off`.
 func (o DomainCertInfoOutput) SslProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainCertInfo) *string { return v.SslProtocol }).(pulumi.StringPtrOutput)
 }
 
-// If You Enable HTTPS Here Key.
+// The public key when HTTPS is enabled.
 func (o DomainCertInfoOutput) SslPub() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainCertInfo) *string { return v.SslPub }).(pulumi.StringPtrOutput)
 }
@@ -264,16 +255,13 @@ func (o DomainConfigFunctionArgArrayOutput) Index(i pulumi.IntInput) DomainConfi
 type DomainSource struct {
 	// The Back-to-Source Address.
 	Content string `pulumi:"content"`
-	// The source status. Valid values: online, offline.
+	// The source status. Valid values: `online`, `offline`.
 	Enabled *string `pulumi:"enabled"`
 	// Port.
 	Port int `pulumi:"port"`
 	// Priority.
 	Priority string `pulumi:"priority"`
-	// The Origin Server Type. Valid Values:
-	// * ipaddr: IP Source Station
-	// * domain: the Domain Name
-	// * oss: OSS Bucket as a Source Station.
+	// The Origin Server Type. Valid values:
 	Type string `pulumi:"type"`
 }
 
@@ -291,16 +279,13 @@ type DomainSourceInput interface {
 type DomainSourceArgs struct {
 	// The Back-to-Source Address.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The source status. Valid values: online, offline.
+	// The source status. Valid values: `online`, `offline`.
 	Enabled pulumi.StringPtrInput `pulumi:"enabled"`
 	// Port.
 	Port pulumi.IntInput `pulumi:"port"`
 	// Priority.
 	Priority pulumi.StringInput `pulumi:"priority"`
-	// The Origin Server Type. Valid Values:
-	// * ipaddr: IP Source Station
-	// * domain: the Domain Name
-	// * oss: OSS Bucket as a Source Station.
+	// The Origin Server Type. Valid values:
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -360,7 +345,7 @@ func (o DomainSourceOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v DomainSource) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The source status. Valid values: online, offline.
+// The source status. Valid values: `online`, `offline`.
 func (o DomainSourceOutput) Enabled() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainSource) *string { return v.Enabled }).(pulumi.StringPtrOutput)
 }
@@ -375,10 +360,7 @@ func (o DomainSourceOutput) Priority() pulumi.StringOutput {
 	return o.ApplyT(func(v DomainSource) string { return v.Priority }).(pulumi.StringOutput)
 }
 
-// The Origin Server Type. Valid Values:
-// * ipaddr: IP Source Station
-// * domain: the Domain Name
-// * oss: OSS Bucket as a Source Station.
+// The Origin Server Type. Valid values:
 func (o DomainSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v DomainSource) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -406,23 +388,23 @@ func (o DomainSourceArrayOutput) Index(i pulumi.IntInput) DomainSourceOutput {
 type GetDomainsDomain struct {
 	// Certificate Information.
 	CertInfos []GetDomainsDomainCertInfo `pulumi:"certInfos"`
-	// In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+	// (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
 	Cname string `pulumi:"cname"`
-	// Creation Time.
+	// (String) Creation Time.
 	CreateTime string `pulumi:"createTime"`
-	// Review the Reason for the Failure Is Displayed.
+	// (String) Review the Reason for the Failure Is Displayed.
 	Description string `pulumi:"description"`
-	// Your Domain Name.
+	// (String) Your Domain Name.
 	DomainName string `pulumi:"domainName"`
-	// Last Modified Date.
+	// (String) Last Modified Date.
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the Domain. Its value is same as Queue Name.
+	// (String) The ID of the Domain. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 	// The Resource Group ID.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// the Origin Server Information.
 	Sources []GetDomainsDomainSource `pulumi:"sources"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status string `pulumi:"status"`
 }
 
@@ -440,23 +422,23 @@ type GetDomainsDomainInput interface {
 type GetDomainsDomainArgs struct {
 	// Certificate Information.
 	CertInfos GetDomainsDomainCertInfoArrayInput `pulumi:"certInfos"`
-	// In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+	// (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
 	Cname pulumi.StringInput `pulumi:"cname"`
-	// Creation Time.
+	// (String) Creation Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Review the Reason for the Failure Is Displayed.
+	// (String) Review the Reason for the Failure Is Displayed.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Your Domain Name.
+	// (String) Your Domain Name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// Last Modified Date.
+	// (String) Last Modified Date.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the Domain. Its value is same as Queue Name.
+	// (String) The ID of the Domain. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Resource Group ID.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// the Origin Server Information.
 	Sources GetDomainsDomainSourceArrayInput `pulumi:"sources"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -516,32 +498,32 @@ func (o GetDomainsDomainOutput) CertInfos() GetDomainsDomainCertInfoArrayOutput 
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainCertInfo { return v.CertInfos }).(GetDomainsDomainCertInfoArrayOutput)
 }
 
-// In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+// (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
 func (o GetDomainsDomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Cname }).(pulumi.StringOutput)
 }
 
-// Creation Time.
+// (String) Creation Time.
 func (o GetDomainsDomainOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Review the Reason for the Failure Is Displayed.
+// (String) Review the Reason for the Failure Is Displayed.
 func (o GetDomainsDomainOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Your Domain Name.
+// (String) Your Domain Name.
 func (o GetDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// Last Modified Date.
+// (String) Last Modified Date.
 func (o GetDomainsDomainOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the Domain. Its value is same as Queue Name.
+// (String) The ID of the Domain. Its value is same as Queue Name.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -556,7 +538,7 @@ func (o GetDomainsDomainOutput) Sources() GetDomainsDomainSourceArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainSource { return v.Sources }).(GetDomainsDomainSourceArrayOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 func (o GetDomainsDomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -582,13 +564,13 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 }
 
 type GetDomainsDomainCertInfo struct {
-	// If You Enable HTTPS Here Certificate Name.
+	// (String) If You Enable HTTPS Here Certificate Name.
 	CertName string `pulumi:"certName"`
-	// Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+	// (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
 	CertType string `pulumi:"certType"`
-	// Whether to Enable SSL Certificate. Valid Values: on, off.
+	// (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
 	SslProtocol string `pulumi:"sslProtocol"`
-	// If You Enable HTTPS Here Key.
+	// (String) If You Enable HTTPS Here Key.
 	SslPub string `pulumi:"sslPub"`
 }
 
@@ -604,13 +586,13 @@ type GetDomainsDomainCertInfoInput interface {
 }
 
 type GetDomainsDomainCertInfoArgs struct {
-	// If You Enable HTTPS Here Certificate Name.
+	// (String) If You Enable HTTPS Here Certificate Name.
 	CertName pulumi.StringInput `pulumi:"certName"`
-	// Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+	// (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
 	CertType pulumi.StringInput `pulumi:"certType"`
-	// Whether to Enable SSL Certificate. Valid Values: on, off.
+	// (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
 	SslProtocol pulumi.StringInput `pulumi:"sslProtocol"`
-	// If You Enable HTTPS Here Key.
+	// (String) If You Enable HTTPS Here Key.
 	SslPub pulumi.StringInput `pulumi:"sslPub"`
 }
 
@@ -665,22 +647,22 @@ func (o GetDomainsDomainCertInfoOutput) ToGetDomainsDomainCertInfoOutputWithCont
 	return o
 }
 
-// If You Enable HTTPS Here Certificate Name.
+// (String) If You Enable HTTPS Here Certificate Name.
 func (o GetDomainsDomainCertInfoOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainCertInfo) string { return v.CertName }).(pulumi.StringOutput)
 }
 
-// Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+// (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
 func (o GetDomainsDomainCertInfoOutput) CertType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainCertInfo) string { return v.CertType }).(pulumi.StringOutput)
 }
 
-// Whether to Enable SSL Certificate. Valid Values: on, off.
+// (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
 func (o GetDomainsDomainCertInfoOutput) SslProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainCertInfo) string { return v.SslProtocol }).(pulumi.StringOutput)
 }
 
-// If You Enable HTTPS Here Key.
+// (String) If You Enable HTTPS Here Key.
 func (o GetDomainsDomainCertInfoOutput) SslPub() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainCertInfo) string { return v.SslPub }).(pulumi.StringOutput)
 }
@@ -706,15 +688,15 @@ func (o GetDomainsDomainCertInfoArrayOutput) Index(i pulumi.IntInput) GetDomains
 }
 
 type GetDomainsDomainSource struct {
-	// The Back-to-Source Address.
+	// (String) The Back-to-Source Address.
 	Content string `pulumi:"content"`
-	// State.
+	// (String) State.
 	Enabled string `pulumi:"enabled"`
-	// Port.
+	// (Int) Port.
 	Port int `pulumi:"port"`
-	// Priority.
+	// (String) Priority.
 	Priority string `pulumi:"priority"`
-	// the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+	// (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
 	Type string `pulumi:"type"`
 }
 
@@ -730,15 +712,15 @@ type GetDomainsDomainSourceInput interface {
 }
 
 type GetDomainsDomainSourceArgs struct {
-	// The Back-to-Source Address.
+	// (String) The Back-to-Source Address.
 	Content pulumi.StringInput `pulumi:"content"`
-	// State.
+	// (String) State.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
-	// Port.
+	// (Int) Port.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Priority.
+	// (String) Priority.
 	Priority pulumi.StringInput `pulumi:"priority"`
-	// the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+	// (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -793,27 +775,27 @@ func (o GetDomainsDomainSourceOutput) ToGetDomainsDomainSourceOutputWithContext(
 	return o
 }
 
-// The Back-to-Source Address.
+// (String) The Back-to-Source Address.
 func (o GetDomainsDomainSourceOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// State.
+// (String) State.
 func (o GetDomainsDomainSourceOutput) Enabled() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Enabled }).(pulumi.StringOutput)
 }
 
-// Port.
+// (Int) Port.
 func (o GetDomainsDomainSourceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Priority.
+// (String) Priority.
 func (o GetDomainsDomainSourceOutput) Priority() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Priority }).(pulumi.StringOutput)
 }
 
-// the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+// (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
 func (o GetDomainsDomainSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Type }).(pulumi.StringOutput)
 }

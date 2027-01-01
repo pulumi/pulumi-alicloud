@@ -59,7 +59,7 @@ export interface GetGatewayVpnAttachmentsArgs {
  */
 export interface GetGatewayVpnAttachmentsResult {
     /**
-     * A list of Vpn Attachment Entries. Each element contains the following attributes:
+     * A list of Vpn Attachment Entries.
      */
     readonly attachments: outputs.vpn.GetGatewayVpnAttachmentsAttachment[];
     /**
@@ -67,19 +67,19 @@ export interface GetGatewayVpnAttachmentsResult {
      */
     readonly id: string;
     /**
-     * A list of Vpn Attachment IDs.
+     * (List) A list of Vpn Attachment IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Vpn Attachments.
+     * (List) A list of name of Vpn Attachments.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+     * (String) The negotiation status of Tunnel. - `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
      */
     readonly status?: string;
 }

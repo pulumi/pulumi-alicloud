@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing {
     /**
-     * @return The endpoint of the collector.
+     * @return (String) The endpoint of the collector.
      * 
      */
     private String endpoint;
     /**
-     * @return Number of samples to be collected per million span.
+     * @return (String) Number of samples to be collected per million span.
      * 
      */
     private String samplingRatePerMillion;
 
     private GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing() {}
     /**
-     * @return The endpoint of the collector.
+     * @return (String) The endpoint of the collector.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return Number of samples to be collected per million span.
+     * @return (String) Number of samples to be collected per million span.
      * 
      */
     public String samplingRatePerMillion() {

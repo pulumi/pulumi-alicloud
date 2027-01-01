@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The associating status of the Transit Router.
+        /// (String) The associating status of the Transit Router.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> TransitRouterRouteEntryDestinationCidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the route entry.
+        /// (String) The ID of the route entry.
         /// </summary>
         [Output("transitRouterRouteEntryId")]
         public Output<string> TransitRouterRouteEntryId { get; private set; } = null!;
@@ -272,7 +272,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The associating status of the Transit Router.
+        /// (String) The associating status of the Transit Router.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -290,7 +290,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterRouteEntryDestinationCidrBlock { get; set; }
 
         /// <summary>
-        /// The ID of the route entry.
+        /// (String) The ID of the route entry.
         /// </summary>
         [Input("transitRouterRouteEntryId")]
         public Input<string>? TransitRouterRouteEntryId { get; set; }

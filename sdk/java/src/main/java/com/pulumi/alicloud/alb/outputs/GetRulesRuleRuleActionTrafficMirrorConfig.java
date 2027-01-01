@@ -18,7 +18,7 @@ public final class GetRulesRuleRuleActionTrafficMirrorConfig {
      */
     private List<GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfig> mirrorGroupConfigs;
     /**
-     * @return The Mirror target type.
+     * @return (String) The Mirror target type.
      * 
      */
     private String targetType;
@@ -32,7 +32,7 @@ public final class GetRulesRuleRuleActionTrafficMirrorConfig {
         return this.mirrorGroupConfigs;
     }
     /**
-     * @return The Mirror target type.
+     * @return (String) The Mirror target type.
      * 
      */
     public String targetType() {

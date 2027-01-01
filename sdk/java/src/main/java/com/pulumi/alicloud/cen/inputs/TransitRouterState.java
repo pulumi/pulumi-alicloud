@@ -33,14 +33,14 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.247.0) The time when the transit router was created.
+     * (String, Available since v1.247.0) The time when the transit router was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.247.0) The time when the transit router was created.
+     * @return (String, Available since v1.247.0) The time when the transit router was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -63,14 +63,14 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.247.0) The ID of the region where the transit router is deployed.
+     * (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.247.0) The ID of the region where the transit router is deployed.
+     * @return (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -78,14 +78,14 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the transit router.
+     * (String) The status of the transit router.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the transit router.
+     * @return (String) The status of the transit router.
      * 
      */
     public Optional<Output<String>> status() {
@@ -140,14 +140,14 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      * 
      */
     @Import(name="transitRouterId")
     private @Nullable Output<String> transitRouterId;
 
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     public Optional<Output<String>> transitRouterId() {
@@ -172,14 +172,14 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The edition of the transit router.
+     * (String) The edition of the transit router.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The edition of the transit router.
+     * @return (String) The edition of the transit router.
      * 
      */
     public Optional<Output<String>> type() {
@@ -242,7 +242,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime (Available since v1.247.0) The time when the transit router was created.
+         * @param createTime (String, Available since v1.247.0) The time when the transit router was created.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime (Available since v1.247.0) The time when the transit router was created.
+         * @param createTime (String, Available since v1.247.0) The time when the transit router was created.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.247.0) The ID of the region where the transit router is deployed.
+         * @param regionId (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.247.0) The ID of the region where the transit router is deployed.
+         * @param regionId (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the transit router.
+         * @param status (String) The status of the transit router.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the transit router.
+         * @param status (String) The status of the transit router.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param transitRouterId The ID of the transit router.
+         * @param transitRouterId (String) The ID of the transit router.
          * 
          * @return builder
          * 
@@ -402,7 +402,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param transitRouterId The ID of the transit router.
+         * @param transitRouterId (String) The ID of the transit router.
          * 
          * @return builder
          * 
@@ -435,7 +435,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The edition of the transit router.
+         * @param type (String) The edition of the transit router.
          * 
          * @return builder
          * 
@@ -446,7 +446,7 @@ public final class TransitRouterState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The edition of the transit router.
+         * @param type (String) The edition of the transit router.
          * 
          * @return builder
          * 

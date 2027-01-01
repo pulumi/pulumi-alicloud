@@ -13,7 +13,7 @@ import (
 
 // This data source provides Ecs Elasticity Assurance available to the user.
 //
-// > **NOTE:** Available in 1.196.0+
+// > **NOTE:** Available since v1.196.0
 //
 // ## Example Usage
 //
@@ -71,19 +71,19 @@ type GetElasticityAssurancesArgs struct {
 
 // A collection of values returned by getElasticityAssurances.
 type GetElasticityAssurancesResult struct {
-	// A list of Elasticity Assurance Entries. Each element contains the following attributes:
+	// A list of Elasticity Assurance Entries.
 	Assurances []GetElasticityAssurancesAssurance `pulumi:"assurances"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Elasticity Assurance IDs.
+	// (List) A list of Elasticity Assurance IDs.
 	Ids                   []string `pulumi:"ids"`
 	OutputFile            *string  `pulumi:"outputFile"`
 	PrivatePoolOptionsIds []string `pulumi:"privatePoolOptionsIds"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+	// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
 	Status *string `pulumi:"status"`
-	// A mapping of tags to assign to the Capacity Reservation.
+	// (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -127,7 +127,7 @@ func (o GetElasticityAssurancesResultOutput) ToGetElasticityAssurancesResultOutp
 	return o
 }
 
-// A list of Elasticity Assurance Entries. Each element contains the following attributes:
+// A list of Elasticity Assurance Entries.
 func (o GetElasticityAssurancesResultOutput) Assurances() GetElasticityAssurancesAssuranceArrayOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesResult) []GetElasticityAssurancesAssurance { return v.Assurances }).(GetElasticityAssurancesAssuranceArrayOutput)
 }
@@ -137,7 +137,7 @@ func (o GetElasticityAssurancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Elasticity Assurance IDs.
+// (List) A list of Elasticity Assurance IDs.
 func (o GetElasticityAssurancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -150,17 +150,17 @@ func (o GetElasticityAssurancesResultOutput) PrivatePoolOptionsIds() pulumi.Stri
 	return o.ApplyT(func(v GetElasticityAssurancesResult) []string { return v.PrivatePoolOptionsIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetElasticityAssurancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
 func (o GetElasticityAssurancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the Capacity Reservation.
+// (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
 func (o GetElasticityAssurancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

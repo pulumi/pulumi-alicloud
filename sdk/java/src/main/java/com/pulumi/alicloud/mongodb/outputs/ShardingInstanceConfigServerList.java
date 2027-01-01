@@ -13,17 +13,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShardingInstanceConfigServerList {
     /**
-     * @return The connection address of the Config Server node.
+     * @return (String) The connection address of the Config Server node.
      * 
      */
     private @Nullable String connectString;
     /**
-     * @return The max connections of the Config Server node.
+     * @return (Int) The max connections of the Config Server node.
      * 
      */
     private @Nullable Integer maxConnections;
     /**
-     * @return The maximum IOPS of the Config Server node.
+     * @return (Int) The maximum IOPS of the Config Server node.
      * 
      */
     private @Nullable Integer maxIops;
@@ -33,12 +33,12 @@ public final class ShardingInstanceConfigServerList {
      */
     private @Nullable String nodeClass;
     /**
-     * @return The description of the Config Server node.
+     * @return (String) The description of the Config Server node.
      * 
      */
     private @Nullable String nodeDescription;
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     private @Nullable String nodeId;
@@ -48,28 +48,28 @@ public final class ShardingInstanceConfigServerList {
      */
     private @Nullable Integer nodeStorage;
     /**
-     * @return The connection port of the Config Server node.
+     * @return (Int) The connection port of the Config Server node.
      * 
      */
     private @Nullable Integer port;
 
     private ShardingInstanceConfigServerList() {}
     /**
-     * @return The connection address of the Config Server node.
+     * @return (String) The connection address of the Config Server node.
      * 
      */
     public Optional<String> connectString() {
         return Optional.ofNullable(this.connectString);
     }
     /**
-     * @return The max connections of the Config Server node.
+     * @return (Int) The max connections of the Config Server node.
      * 
      */
     public Optional<Integer> maxConnections() {
         return Optional.ofNullable(this.maxConnections);
     }
     /**
-     * @return The maximum IOPS of the Config Server node.
+     * @return (Int) The maximum IOPS of the Config Server node.
      * 
      */
     public Optional<Integer> maxIops() {
@@ -83,14 +83,14 @@ public final class ShardingInstanceConfigServerList {
         return Optional.ofNullable(this.nodeClass);
     }
     /**
-     * @return The description of the Config Server node.
+     * @return (String) The description of the Config Server node.
      * 
      */
     public Optional<String> nodeDescription() {
         return Optional.ofNullable(this.nodeDescription);
     }
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     public Optional<String> nodeId() {
@@ -104,7 +104,7 @@ public final class ShardingInstanceConfigServerList {
         return Optional.ofNullable(this.nodeStorage);
     }
     /**
-     * @return The connection port of the Config Server node.
+     * @return (Int) The connection port of the Config Server node.
      * 
      */
     public Optional<Integer> port() {

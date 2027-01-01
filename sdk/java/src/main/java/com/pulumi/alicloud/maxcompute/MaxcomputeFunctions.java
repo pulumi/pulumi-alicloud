@@ -4,11 +4,17 @@
 package com.pulumi.alicloud.maxcompute;
 
 import com.pulumi.alicloud.Utilities;
+import com.pulumi.alicloud.maxcompute.inputs.GetJobArgs;
+import com.pulumi.alicloud.maxcompute.inputs.GetJobPlainArgs;
 import com.pulumi.alicloud.maxcompute.inputs.GetProjectsArgs;
 import com.pulumi.alicloud.maxcompute.inputs.GetProjectsPlainArgs;
+import com.pulumi.alicloud.maxcompute.inputs.GetQuotasArgs;
+import com.pulumi.alicloud.maxcompute.inputs.GetQuotasPlainArgs;
 import com.pulumi.alicloud.maxcompute.inputs.GetServiceArgs;
 import com.pulumi.alicloud.maxcompute.inputs.GetServicePlainArgs;
+import com.pulumi.alicloud.maxcompute.outputs.GetJobResult;
 import com.pulumi.alicloud.maxcompute.outputs.GetProjectsResult;
+import com.pulumi.alicloud.maxcompute.outputs.GetQuotasResult;
 import com.pulumi.alicloud.maxcompute.outputs.GetServiceResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
@@ -18,6 +24,246 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import java.util.concurrent.CompletableFuture;
 
 public final class MaxcomputeFunctions {
+    /**
+     * The `alicloud.maxcompute.getJob` data source reads an existing MaxCompute job by its instance ID. MaxCompute jobs are transient runtime entities, so this data source does not create, update, or delete jobs.
+     * 
+     * For information on the API and its fields, see [GetJobInfo](https://www.alibabacloud.com/help/en/maxcompute/developer-reference/api-maxcompute-2022-01-04-getjobinfo).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.maxcompute.MaxcomputeFunctions;
+     * import com.pulumi.alicloud.maxcompute.inputs.GetJobArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var instanceId = config.require("instanceId");
+     *         final var example = MaxcomputeFunctions.getJob(GetJobArgs.builder()
+     *             .instanceId(instanceId)
+     *             .build());
+     * 
+     *         ctx.export("jobStatus", example.status());
+     *         ctx.export("jobType", example.jobType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetJobResult> getJob(GetJobArgs args) {
+        return getJob(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.maxcompute.getJob` data source reads an existing MaxCompute job by its instance ID. MaxCompute jobs are transient runtime entities, so this data source does not create, update, or delete jobs.
+     * 
+     * For information on the API and its fields, see [GetJobInfo](https://www.alibabacloud.com/help/en/maxcompute/developer-reference/api-maxcompute-2022-01-04-getjobinfo).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.maxcompute.MaxcomputeFunctions;
+     * import com.pulumi.alicloud.maxcompute.inputs.GetJobArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var instanceId = config.require("instanceId");
+     *         final var example = MaxcomputeFunctions.getJob(GetJobArgs.builder()
+     *             .instanceId(instanceId)
+     *             .build());
+     * 
+     *         ctx.export("jobStatus", example.status());
+     *         ctx.export("jobType", example.jobType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetJobResult> getJobPlain(GetJobPlainArgs args) {
+        return getJobPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.maxcompute.getJob` data source reads an existing MaxCompute job by its instance ID. MaxCompute jobs are transient runtime entities, so this data source does not create, update, or delete jobs.
+     * 
+     * For information on the API and its fields, see [GetJobInfo](https://www.alibabacloud.com/help/en/maxcompute/developer-reference/api-maxcompute-2022-01-04-getjobinfo).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.maxcompute.MaxcomputeFunctions;
+     * import com.pulumi.alicloud.maxcompute.inputs.GetJobArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var instanceId = config.require("instanceId");
+     *         final var example = MaxcomputeFunctions.getJob(GetJobArgs.builder()
+     *             .instanceId(instanceId)
+     *             .build());
+     * 
+     *         ctx.export("jobStatus", example.status());
+     *         ctx.export("jobType", example.jobType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetJobResult> getJob(GetJobArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:maxcompute/getJob:getJob", TypeShape.of(GetJobResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.maxcompute.getJob` data source reads an existing MaxCompute job by its instance ID. MaxCompute jobs are transient runtime entities, so this data source does not create, update, or delete jobs.
+     * 
+     * For information on the API and its fields, see [GetJobInfo](https://www.alibabacloud.com/help/en/maxcompute/developer-reference/api-maxcompute-2022-01-04-getjobinfo).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.maxcompute.MaxcomputeFunctions;
+     * import com.pulumi.alicloud.maxcompute.inputs.GetJobArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var instanceId = config.require("instanceId");
+     *         final var example = MaxcomputeFunctions.getJob(GetJobArgs.builder()
+     *             .instanceId(instanceId)
+     *             .build());
+     * 
+     *         ctx.export("jobStatus", example.status());
+     *         ctx.export("jobType", example.jobType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetJobResult> getJob(GetJobArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:maxcompute/getJob:getJob", TypeShape.of(GetJobResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.maxcompute.getJob` data source reads an existing MaxCompute job by its instance ID. MaxCompute jobs are transient runtime entities, so this data source does not create, update, or delete jobs.
+     * 
+     * For information on the API and its fields, see [GetJobInfo](https://www.alibabacloud.com/help/en/maxcompute/developer-reference/api-maxcompute-2022-01-04-getjobinfo).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.maxcompute.MaxcomputeFunctions;
+     * import com.pulumi.alicloud.maxcompute.inputs.GetJobArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var instanceId = config.require("instanceId");
+     *         final var example = MaxcomputeFunctions.getJob(GetJobArgs.builder()
+     *             .instanceId(instanceId)
+     *             .build());
+     * 
+     *         ctx.export("jobStatus", example.status());
+     *         ctx.export("jobType", example.jobType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetJobResult> getJobPlain(GetJobPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:maxcompute/getJob:getJob", TypeShape.of(GetJobResult.class), args, Utilities.withVersion(options));
+    }
     /**
      * This data source provides Max Compute Project available to the user.[What is Project](https://www.alibabacloud.com/help/en/maxcompute/)
      * 
@@ -397,6 +643,111 @@ public final class MaxcomputeFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:maxcompute/getProjects:getProjects", TypeShape.of(GetProjectsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static Output<GetQuotasResult> getQuotas() {
+        return getQuotas(GetQuotasArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static CompletableFuture<GetQuotasResult> getQuotasPlain() {
+        return getQuotasPlain(GetQuotasPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static Output<GetQuotasResult> getQuotas(GetQuotasArgs args) {
+        return getQuotas(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static CompletableFuture<GetQuotasResult> getQuotasPlain(GetQuotasPlainArgs args) {
+        return getQuotasPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static Output<GetQuotasResult> getQuotas(GetQuotasArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:maxcompute/getQuotas:getQuotas", TypeShape.of(GetQuotasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static Output<GetQuotasResult> getQuotas(GetQuotasArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:maxcompute/getQuotas:getQuotas", TypeShape.of(GetQuotasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.maxcompute.getQuotas` data source provides a collection of MaxCompute compute quotas in the current region.
+     * 
+     * For information about the API and its fields, see [ListQuotas](https://next.api.alibabacloud.com/document/MaxCompute/2022-01-04/ListQuotas).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** When `paymentType` is omitted, the data source queries both `Subscription` and `PayAsYouGo` quotas and merges the results. The `ListQuotas` API defaults to `Subscription` quotas when the billing type is not specified, so the explicit double query is required to return pay-as-you-go quotas.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListQuotas` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of quotas. The returned `quotas` are sorted by nick name.
+     * 
+     */
+    public static CompletableFuture<GetQuotasResult> getQuotasPlain(GetQuotasPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:maxcompute/getQuotas:getQuotas", TypeShape.of(GetQuotasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * &gt; **NOTE:** When you open MaxCompute service, you&#39;d better open [DataWorks service](https://www.alibabacloud.com/help/en/product/72772.htm) as well.
      * 
      * Using this data source can open Maxcompute service automatically. If the service has been opened, it will return opened.
@@ -405,7 +756,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 
@@ -455,7 +806,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 
@@ -505,7 +856,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 
@@ -555,7 +906,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 
@@ -605,7 +956,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 
@@ -655,7 +1006,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 
@@ -705,7 +1056,7 @@ public final class MaxcomputeFunctions {
      * 
      * &gt; **NOTE:** Available since v1.117.0
      * 
-     * &gt; **NOTE:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
+     * &gt; **DEPRECATED:** This datasource has been deprecated since provider version v1.228.0. Please use the resource `alicloud.maxcompute.Quota` instead.
      * 
      * &gt; **NOTE:** The `OpenMaxComputeService` API this datasource relied on has been decommissioned, so this datasource can no longer activate the MaxCompute service. Setting `enable = &#34;On&#34;` now only checks whether the service has been activated in the current region: it returns `Opened` when activated, and reports an error otherwise. Please activate MaxCompute in the [Alibaba Cloud console](https://www.alibabacloud.com/help/en/maxcompute/getting-started/activate-maxcompute-and-dataworks) instead.
      * 

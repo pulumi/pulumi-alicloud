@@ -122,15 +122,15 @@ import (
 //					OperationStartTime: pulumi.String("1681281179000"),
 //					OperationEndTime:   pulumi.String("1681367579000"),
 //					Resources: defaultInstance.ID().ApplyT(func(id pulumi.ID) (string, error) {
-//						return fmt.Sprintf(`    {
-//	      \"Type\": \"ResourceIds\",
-//	      \"RegionId\": \"cn-hangzhou\",
-//	      \"ResourceIds\": {
-//	      \"ALIYUN::ECS::INSTANCE\": [
-//	        \"%v\"
-//	        ]
-//	      }
-//	    }
+//						return fmt.Sprintf(`{
+//	  \"Type\": \"ResourceIds\",
+//	  \"RegionId\": \"cn-hangzhou\",
+//	  \"ResourceIds\": {
+//	  \"ALIYUN::ECS::INSTANCE\": [
+//	    \"%v\"
+//	    ]
+//	  }
+//	}
 //
 // `, id), nil
 //
@@ -178,7 +178,7 @@ type NestServiceInstance struct {
 	EnableUserPrometheus pulumi.BoolOutput `pulumi:"enableUserPrometheus"`
 	// The configuration of O&M. See `operationMetadata` below.
 	OperationMetadata NestServiceInstanceOperationMetadataOutput `pulumi:"operationMetadata"`
-	// The parameters entered by the deployment service instance.
+	// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
 	Parameters pulumi.StringPtrOutput `pulumi:"parameters"`
 	// The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
@@ -192,7 +192,7 @@ type NestServiceInstance struct {
 	ServiceVersion pulumi.StringOutput `pulumi:"serviceVersion"`
 	// The name of the specification.
 	SpecificationName pulumi.StringPtrOutput `pulumi:"specificationName"`
-	// The status of the Service Instance.
+	// (String) The status of the Service Instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -244,7 +244,7 @@ type nestServiceInstanceState struct {
 	EnableUserPrometheus *bool `pulumi:"enableUserPrometheus"`
 	// The configuration of O&M. See `operationMetadata` below.
 	OperationMetadata *NestServiceInstanceOperationMetadata `pulumi:"operationMetadata"`
-	// The parameters entered by the deployment service instance.
+	// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
 	Parameters *string `pulumi:"parameters"`
 	// The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
 	PaymentType *string `pulumi:"paymentType"`
@@ -258,7 +258,7 @@ type nestServiceInstanceState struct {
 	ServiceVersion *string `pulumi:"serviceVersion"`
 	// The name of the specification.
 	SpecificationName *string `pulumi:"specificationName"`
-	// The status of the Service Instance.
+	// (String) The status of the Service Instance.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -275,7 +275,7 @@ type NestServiceInstanceState struct {
 	EnableUserPrometheus pulumi.BoolPtrInput
 	// The configuration of O&M. See `operationMetadata` below.
 	OperationMetadata NestServiceInstanceOperationMetadataPtrInput
-	// The parameters entered by the deployment service instance.
+	// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
 	Parameters pulumi.StringPtrInput
 	// The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
 	PaymentType pulumi.StringPtrInput
@@ -289,7 +289,7 @@ type NestServiceInstanceState struct {
 	ServiceVersion pulumi.StringPtrInput
 	// The name of the specification.
 	SpecificationName pulumi.StringPtrInput
-	// The status of the Service Instance.
+	// (String) The status of the Service Instance.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -316,7 +316,7 @@ type nestServiceInstanceArgs struct {
 	EnableUserPrometheus *bool `pulumi:"enableUserPrometheus"`
 	// The configuration of O&M. See `operationMetadata` below.
 	OperationMetadata *NestServiceInstanceOperationMetadata `pulumi:"operationMetadata"`
-	// The parameters entered by the deployment service instance.
+	// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
 	Parameters *string `pulumi:"parameters"`
 	// The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
 	PaymentType *string `pulumi:"paymentType"`
@@ -346,7 +346,7 @@ type NestServiceInstanceArgs struct {
 	EnableUserPrometheus pulumi.BoolPtrInput
 	// The configuration of O&M. See `operationMetadata` below.
 	OperationMetadata NestServiceInstanceOperationMetadataPtrInput
-	// The parameters entered by the deployment service instance.
+	// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
 	Parameters pulumi.StringPtrInput
 	// The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
 	PaymentType pulumi.StringPtrInput
@@ -473,7 +473,7 @@ func (o NestServiceInstanceOutput) OperationMetadata() NestServiceInstanceOperat
 	return o.ApplyT(func(v *NestServiceInstance) NestServiceInstanceOperationMetadataOutput { return v.OperationMetadata }).(NestServiceInstanceOperationMetadataOutput)
 }
 
-// The parameters entered by the deployment service instance.
+// The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
 func (o NestServiceInstanceOutput) Parameters() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NestServiceInstance) pulumi.StringPtrOutput { return v.Parameters }).(pulumi.StringPtrOutput)
 }
@@ -508,7 +508,7 @@ func (o NestServiceInstanceOutput) SpecificationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NestServiceInstance) pulumi.StringPtrOutput { return v.SpecificationName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Service Instance.
+// (String) The status of the Service Instance.
 func (o NestServiceInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NestServiceInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

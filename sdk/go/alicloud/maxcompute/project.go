@@ -69,35 +69,36 @@ type Project struct {
 
 	// Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Represents the creation time of the project
+	// (String) Represents the creation time of the project
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Used to implement computing resource allocation. Valid values: subQuota Nickname
+	// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
 	// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota pulumi.StringPtrOutput `pulumi:"defaultQuota"`
 	// IP whitelist See `ipWhiteList` below.
 	IpWhiteList ProjectIpWhiteListPtrOutput `pulumi:"ipWhiteList"`
-	// Whether to logically delete. Default value: true. Value: (ture/false),
+	// Whether to logically delete. Default value: `true`. Value: (ture/false),
 	//
 	// > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
 	IsLogical pulumi.StringPtrOutput `pulumi:"isLogical"`
-	// Project owner
-	Owner       pulumi.StringOutput    `pulumi:"owner"`
+	// (String) Project owner
+	Owner pulumi.StringOutput `pulumi:"owner"`
+	// The product type of the MaxCompute project.
 	ProductType pulumi.StringPtrOutput `pulumi:"productType"`
 	// The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
 	// Project base attributes See `properties` below.
 	Properties ProjectPropertiesOutput `pulumi:"properties"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Security-related attributes See `securityProperties` below.
 	SecurityProperties ProjectSecurityPropertiesOutput `pulumi:"securityProperties"`
-	// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+	// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Indicates whether data storage by schema is supported. Valid values:
 	ThreeTierModel pulumi.BoolOutput `pulumi:"threeTierModel"`
-	// Project type
+	// (String) Project type
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -133,70 +134,72 @@ func GetProject(ctx *pulumi.Context,
 type projectState struct {
 	// Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
 	Comment *string `pulumi:"comment"`
-	// Represents the creation time of the project
+	// (String) Represents the creation time of the project
 	CreateTime *string `pulumi:"createTime"`
-	// Used to implement computing resource allocation. Valid values: subQuota Nickname
+	// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
 	// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota *string `pulumi:"defaultQuota"`
 	// IP whitelist See `ipWhiteList` below.
 	IpWhiteList *ProjectIpWhiteList `pulumi:"ipWhiteList"`
-	// Whether to logically delete. Default value: true. Value: (ture/false),
+	// Whether to logically delete. Default value: `true`. Value: (ture/false),
 	//
 	// > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
 	IsLogical *string `pulumi:"isLogical"`
-	// Project owner
-	Owner       *string `pulumi:"owner"`
+	// (String) Project owner
+	Owner *string `pulumi:"owner"`
+	// The product type of the MaxCompute project.
 	ProductType *string `pulumi:"productType"`
 	// The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName *string `pulumi:"projectName"`
 	// Project base attributes See `properties` below.
 	Properties *ProjectProperties `pulumi:"properties"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// Security-related attributes See `securityProperties` below.
 	SecurityProperties *ProjectSecurityProperties `pulumi:"securityProperties"`
-	// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+	// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
 	// Indicates whether data storage by schema is supported. Valid values:
 	ThreeTierModel *bool `pulumi:"threeTierModel"`
-	// Project type
+	// (String) Project type
 	Type *string `pulumi:"type"`
 }
 
 type ProjectState struct {
 	// Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
 	Comment pulumi.StringPtrInput
-	// Represents the creation time of the project
+	// (String) Represents the creation time of the project
 	CreateTime pulumi.StringPtrInput
-	// Used to implement computing resource allocation. Valid values: subQuota Nickname
+	// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
 	// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota pulumi.StringPtrInput
 	// IP whitelist See `ipWhiteList` below.
 	IpWhiteList ProjectIpWhiteListPtrInput
-	// Whether to logically delete. Default value: true. Value: (ture/false),
+	// Whether to logically delete. Default value: `true`. Value: (ture/false),
 	//
 	// > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
 	IsLogical pulumi.StringPtrInput
-	// Project owner
-	Owner       pulumi.StringPtrInput
+	// (String) Project owner
+	Owner pulumi.StringPtrInput
+	// The product type of the MaxCompute project.
 	ProductType pulumi.StringPtrInput
 	// The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName pulumi.StringPtrInput
 	// Project base attributes See `properties` below.
 	Properties ProjectPropertiesPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// Security-related attributes See `securityProperties` below.
 	SecurityProperties ProjectSecurityPropertiesPtrInput
-	// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+	// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
 	// Indicates whether data storage by schema is supported. Valid values:
 	ThreeTierModel pulumi.BoolPtrInput
-	// Project type
+	// (String) Project type
 	Type pulumi.StringPtrInput
 }
 
@@ -213,15 +216,16 @@ func ProjectExists(ctx *pulumi.Context,
 type projectArgs struct {
 	// Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
 	Comment *string `pulumi:"comment"`
-	// Used to implement computing resource allocation. Valid values: subQuota Nickname
+	// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
 	// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota *string `pulumi:"defaultQuota"`
 	// IP whitelist See `ipWhiteList` below.
 	IpWhiteList *ProjectIpWhiteList `pulumi:"ipWhiteList"`
-	// Whether to logically delete. Default value: true. Value: (ture/false),
+	// Whether to logically delete. Default value: `true`. Value: (ture/false),
 	//
 	// > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
-	IsLogical   *string `pulumi:"isLogical"`
+	IsLogical *string `pulumi:"isLogical"`
+	// The product type of the MaxCompute project.
 	ProductType *string `pulumi:"productType"`
 	// The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName *string `pulumi:"projectName"`
@@ -229,7 +233,7 @@ type projectArgs struct {
 	Properties *ProjectProperties `pulumi:"properties"`
 	// Security-related attributes See `securityProperties` below.
 	SecurityProperties *ProjectSecurityProperties `pulumi:"securityProperties"`
-	// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+	// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -241,15 +245,16 @@ type projectArgs struct {
 type ProjectArgs struct {
 	// Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
 	Comment pulumi.StringPtrInput
-	// Used to implement computing resource allocation. Valid values: subQuota Nickname
+	// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
 	// If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota pulumi.StringPtrInput
 	// IP whitelist See `ipWhiteList` below.
 	IpWhiteList ProjectIpWhiteListPtrInput
-	// Whether to logically delete. Default value: true. Value: (ture/false),
+	// Whether to logically delete. Default value: `true`. Value: (ture/false),
 	//
 	// > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
-	IsLogical   pulumi.StringPtrInput
+	IsLogical pulumi.StringPtrInput
+	// The product type of the MaxCompute project.
 	ProductType pulumi.StringPtrInput
 	// The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName pulumi.StringPtrInput
@@ -257,7 +262,7 @@ type ProjectArgs struct {
 	Properties ProjectPropertiesPtrInput
 	// Security-related attributes See `securityProperties` below.
 	SecurityProperties ProjectSecurityPropertiesPtrInput
-	// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+	// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -357,12 +362,12 @@ func (o ProjectOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Represents the creation time of the project
+// (String) Represents the creation time of the project
 func (o ProjectOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Used to implement computing resource allocation. Valid values: subQuota Nickname
+// Used to implement computing resource allocation. Valid values: `subQuota` Nickname
 // If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 func (o ProjectOutput) DefaultQuota() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.DefaultQuota }).(pulumi.StringPtrOutput)
@@ -373,18 +378,19 @@ func (o ProjectOutput) IpWhiteList() ProjectIpWhiteListPtrOutput {
 	return o.ApplyT(func(v *Project) ProjectIpWhiteListPtrOutput { return v.IpWhiteList }).(ProjectIpWhiteListPtrOutput)
 }
 
-// Whether to logically delete. Default value: true. Value: (ture/false),
+// Whether to logically delete. Default value: `true`. Value: (ture/false),
 //
 // > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
 func (o ProjectOutput) IsLogical() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.IsLogical }).(pulumi.StringPtrOutput)
 }
 
-// Project owner
+// (String) Project owner
 func (o ProjectOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Owner }).(pulumi.StringOutput)
 }
 
+// The product type of the MaxCompute project.
 func (o ProjectOutput) ProductType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.ProductType }).(pulumi.StringPtrOutput)
 }
@@ -399,7 +405,7 @@ func (o ProjectOutput) Properties() ProjectPropertiesOutput {
 	return o.ApplyT(func(v *Project) ProjectPropertiesOutput { return v.Properties }).(ProjectPropertiesOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o ProjectOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -409,7 +415,7 @@ func (o ProjectOutput) SecurityProperties() ProjectSecurityPropertiesOutput {
 	return o.ApplyT(func(v *Project) ProjectSecurityPropertiesOutput { return v.SecurityProperties }).(ProjectSecurityPropertiesOutput)
 }
 
-// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+// The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
 func (o ProjectOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -424,7 +430,7 @@ func (o ProjectOutput) ThreeTierModel() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Project) pulumi.BoolOutput { return v.ThreeTierModel }).(pulumi.BoolOutput)
 }
 
-// Project type
+// (String) Project type
 func (o ProjectOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

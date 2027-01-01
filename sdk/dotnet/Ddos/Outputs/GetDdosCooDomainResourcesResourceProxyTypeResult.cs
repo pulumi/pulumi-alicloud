@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class GetDdosCooDomainResourcesResourceProxyTypeResult
     {
         /// <summary>
-        /// The forwarding port.
+        /// (List) The forwarding port.
         /// </summary>
         public readonly ImmutableArray<int> ProxyPorts;
         /// <summary>
-        /// Protocol type.
+        /// (String) Protocol type.
         /// </summary>
         public readonly string ProxyType;
 

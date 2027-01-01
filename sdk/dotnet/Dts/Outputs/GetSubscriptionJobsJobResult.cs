@@ -14,95 +14,95 @@ namespace Pulumi.AliCloud.Dts.Outputs
     public sealed class GetSubscriptionJobsJobResult
     {
         /// <summary>
-        /// Subscription start time in Unix timestamp format.
+        /// (String) Subscription start time in Unix timestamp format.
         /// </summary>
         public readonly string Checkpoint;
         /// <summary>
-        /// The creation time of subscription job instance.
+        /// (String) The creation time of subscription job instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Subscription object, in the format of JSON strings.
+        /// (String) Subscription object, in the format of JSON strings.
         /// </summary>
         public readonly string DbList;
         /// <summary>
-        /// The ID of subscription job instance.
+        /// (String) The ID of subscription job instance.
         /// </summary>
         public readonly string DtsInstanceId;
         /// <summary>
-        /// The ID of subscription job instance.
+        /// (String) The ID of subscription job instance.
         /// </summary>
         public readonly string DtsJobId;
         /// <summary>
-        /// The name of subscription job instance.
+        /// (String) The name of subscription job instance.
         /// </summary>
         public readonly string DtsJobName;
         /// <summary>
-        /// The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        /// (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Subscription Job.
+        /// (String) The ID of the Subscription Job.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        /// (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// To subscribe to the name of the database.
+        /// (String) To subscribe to the name of the database.
         /// </summary>
         public readonly string SourceEndpointDatabaseName;
         /// <summary>
-        /// The source database type value is MySQL or Oracle.
+        /// (String) The source database type value is MySQL or Oracle.
         /// </summary>
         public readonly string SourceEndpointEngineName;
         /// <summary>
-        /// The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+        /// (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
         /// </summary>
         public readonly string SourceEndpointInstanceId;
         /// <summary>
-        /// The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `Dg`.
+        /// (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `Dg`.
         /// </summary>
         public readonly string SourceEndpointInstanceType;
         /// <summary>
-        /// The IP of source endpoint.
+        /// (String) The IP of source endpoint.
         /// </summary>
         public readonly string SourceEndpointIp;
         /// <summary>
-        /// The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+        /// (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         /// </summary>
         public readonly string SourceEndpointOracleSid;
         /// <summary>
-        /// The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+        /// (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
         /// </summary>
         public readonly string SourceEndpointOwnerId;
         /// <summary>
-        /// The  port of source database.
+        /// (String) The  port of source database.
         /// </summary>
         public readonly string SourceEndpointPort;
         /// <summary>
-        /// The region of source database.
+        /// (String) The region of source database.
         /// </summary>
         public readonly string SourceEndpointRegion;
         /// <summary>
-        /// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+        /// (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
         /// </summary>
         public readonly string SourceEndpointRole;
         /// <summary>
-        /// The username of source database instance account.
+        /// (String) The username of source database instance account.
         /// </summary>
         public readonly string SourceEndpointUserName;
         /// <summary>
-        /// The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+        /// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Whether to subscribe the DDL type of data. Valid values: `True`, `False`.
+        /// (Bool) Whether to subscribe the DDL type of data. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool SubscriptionDataTypeDdl;
         /// <summary>
-        /// Whether to subscribe the DML type of data. Valid values: `True`, `False`.
+        /// (Bool) Whether to subscribe the DML type of data. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool SubscriptionDataTypeDml;
         /// <summary>
@@ -110,19 +110,19 @@ namespace Pulumi.AliCloud.Dts.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSubscriptionJobsJobSubscriptionHostResult> SubscriptionHosts;
         /// <summary>
-        /// The type of subscription instance network. Valid value: `Classic`, `Vpc`.
+        /// (String) The type of subscription instance network. Valid value: `Classic`, `Vpc`.
         /// </summary>
         public readonly string SubscriptionInstanceNetworkType;
         /// <summary>
-        /// The ID of subscription instance vpc.
+        /// (String) The ID of subscription instance vpc.
         /// </summary>
         public readonly string SubscriptionInstanceVpcId;
         /// <summary>
-        /// The ID of subscription instance vswitch.
+        /// (String) The ID of subscription instance vswitch.
         /// </summary>
         public readonly string SubscriptionInstanceVswitchId;
         /// <summary>
-        /// The tag of the resource.
+        /// A mapping of tags to filter results.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
 

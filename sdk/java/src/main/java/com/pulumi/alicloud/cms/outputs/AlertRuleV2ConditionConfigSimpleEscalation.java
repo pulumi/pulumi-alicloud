@@ -15,38 +15,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2ConditionConfigSimpleEscalation {
     /**
-     * @return Trigger Condition List See `escalations` below.
+     * @return Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     private @Nullable List<AlertRuleV2ConditionConfigSimpleEscalationEscalation> escalations;
     /**
-     * @return Metric name
+     * @return Metric name.
      * 
      */
     private @Nullable String metricName;
     /**
-     * @return Collection period (s)
+     * @return Collection period in seconds.
      * 
      */
     private @Nullable Integer period;
 
     private AlertRuleV2ConditionConfigSimpleEscalation() {}
     /**
-     * @return Trigger Condition List See `escalations` below.
+     * @return Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     public List<AlertRuleV2ConditionConfigSimpleEscalationEscalation> escalations() {
         return this.escalations == null ? List.of() : this.escalations;
     }
     /**
-     * @return Metric name
+     * @return Metric name.
      * 
      */
     public Optional<String> metricName() {
         return Optional.ofNullable(this.metricName);
     }
     /**
-     * @return Collection period (s)
+     * @return Collection period in seconds.
      * 
      */
     public Optional<Integer> period() {

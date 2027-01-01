@@ -85,7 +85,7 @@ export interface GetUdmSnapshotsArgs {
  */
 export interface GetUdmSnapshotsResult {
     /**
-     * Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+     * (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
      */
     readonly diskId?: string;
     readonly endTime: number;
@@ -94,28 +94,28 @@ export interface GetUdmSnapshotsResult {
      */
     readonly id: string;
     /**
-     * A list of Udm Snapshot IDs.
+     * (List) A list of Udm Snapshot IDs.
      */
     readonly ids: string[];
     /**
-     * ECS instance ID
+     * (String) ECS instance ID
      */
     readonly instanceId: string;
     /**
-     * The ID of the backup job that creates the snapshot.
+     * (String) The ID of the backup job that creates the snapshot.
      */
     readonly jobId?: string;
     readonly outputFile?: string;
     /**
-     * A list of Udm Snapshot Entries. Each element contains the following attributes:
+     * A list of Udm Snapshot Entries.
      */
     readonly snapshots: outputs.hbr.GetUdmSnapshotsSnapshot[];
     /**
-     * Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+     * (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
      */
     readonly sourceType: string;
     /**
-     * Start Time
+     * (Int) Start Time
      */
     readonly startTime: number;
 }

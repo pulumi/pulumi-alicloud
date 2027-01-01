@@ -4,16 +4,25 @@
 package com.pulumi.alicloud.rocketmq;
 
 import com.pulumi.alicloud.Utilities;
+import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsArgs;
+import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsPlainArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetGroupsArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetGroupsPlainArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetInstancesArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetInstancesPlainArgs;
+import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesPlainArgs;
+import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsArgs;
+import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsPlainArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetServiceArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetServicePlainArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetTopicsArgs;
 import com.pulumi.alicloud.rocketmq.inputs.GetTopicsPlainArgs;
+import com.pulumi.alicloud.rocketmq.outputs.GetConsumerGroupsResult;
 import com.pulumi.alicloud.rocketmq.outputs.GetGroupsResult;
 import com.pulumi.alicloud.rocketmq.outputs.GetInstancesResult;
+import com.pulumi.alicloud.rocketmq.outputs.GetRocketMQInstancesResult;
+import com.pulumi.alicloud.rocketmq.outputs.GetRocketMQTopicsResult;
 import com.pulumi.alicloud.rocketmq.outputs.GetServiceResult;
 import com.pulumi.alicloud.rocketmq.outputs.GetTopicsResult;
 import com.pulumi.core.Output;
@@ -25,9 +34,649 @@ import java.util.concurrent.CompletableFuture;
 
 public final class RocketmqFunctions {
     /**
+     * The `alicloud.rocketmq.getConsumerGroups` data source provides a collection of consumer groups of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListConsumerGroups](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listconsumergroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListConsumerGroups` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of consumer groups. The returned `groups` are sorted by consumer group ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroup;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.ConsumerGroupConsumeRetryPolicyArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .consumerGroupId(name)
+     *             .deliveryOrderType("Concurrently")
+     *             .remark("example")
+     *             .consumeRetryPolicy(ConsumerGroupConsumeRetryPolicyArgs.builder()
+     *                 .retryPolicy("DefaultRetryPolicy")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetConsumerGroups = RocketmqFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConsumerGroupsResult> getConsumerGroups(GetConsumerGroupsArgs args) {
+        return getConsumerGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getConsumerGroups` data source provides a collection of consumer groups of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListConsumerGroups](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listconsumergroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListConsumerGroups` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of consumer groups. The returned `groups` are sorted by consumer group ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroup;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.ConsumerGroupConsumeRetryPolicyArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .consumerGroupId(name)
+     *             .deliveryOrderType("Concurrently")
+     *             .remark("example")
+     *             .consumeRetryPolicy(ConsumerGroupConsumeRetryPolicyArgs.builder()
+     *                 .retryPolicy("DefaultRetryPolicy")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetConsumerGroups = RocketmqFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetConsumerGroupsResult> getConsumerGroupsPlain(GetConsumerGroupsPlainArgs args) {
+        return getConsumerGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getConsumerGroups` data source provides a collection of consumer groups of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListConsumerGroups](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listconsumergroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListConsumerGroups` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of consumer groups. The returned `groups` are sorted by consumer group ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroup;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.ConsumerGroupConsumeRetryPolicyArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .consumerGroupId(name)
+     *             .deliveryOrderType("Concurrently")
+     *             .remark("example")
+     *             .consumeRetryPolicy(ConsumerGroupConsumeRetryPolicyArgs.builder()
+     *                 .retryPolicy("DefaultRetryPolicy")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetConsumerGroups = RocketmqFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConsumerGroupsResult> getConsumerGroups(GetConsumerGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rocketmq/getConsumerGroups:getConsumerGroups", TypeShape.of(GetConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getConsumerGroups` data source provides a collection of consumer groups of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListConsumerGroups](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listconsumergroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListConsumerGroups` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of consumer groups. The returned `groups` are sorted by consumer group ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroup;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.ConsumerGroupConsumeRetryPolicyArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .consumerGroupId(name)
+     *             .deliveryOrderType("Concurrently")
+     *             .remark("example")
+     *             .consumeRetryPolicy(ConsumerGroupConsumeRetryPolicyArgs.builder()
+     *                 .retryPolicy("DefaultRetryPolicy")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetConsumerGroups = RocketmqFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConsumerGroupsResult> getConsumerGroups(GetConsumerGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rocketmq/getConsumerGroups:getConsumerGroups", TypeShape.of(GetConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getConsumerGroups` data source provides a collection of consumer groups of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListConsumerGroups](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listconsumergroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListConsumerGroups` before applying `ids` and `nameRegex` on the provider side, so the result is complete regardless of the number of consumer groups. The returned `groups` are sorted by consumer group ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroup;
+     * import com.pulumi.alicloud.rocketmq.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.ConsumerGroupConsumeRetryPolicyArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .consumerGroupId(name)
+     *             .deliveryOrderType("Concurrently")
+     *             .remark("example")
+     *             .consumeRetryPolicy(ConsumerGroupConsumeRetryPolicyArgs.builder()
+     *                 .retryPolicy("DefaultRetryPolicy")
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetConsumerGroups = RocketmqFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetConsumerGroupsResult> getConsumerGroupsPlain(GetConsumerGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rocketmq/getConsumerGroups:getConsumerGroups", TypeShape.of(GetConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -90,7 +739,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -153,7 +802,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -216,7 +865,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -279,7 +928,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -342,7 +991,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -396,7 +1045,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -450,7 +1099,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -504,7 +1153,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -558,7 +1207,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -612,7 +1261,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -666,7 +1315,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.52.0+
+     * &gt; **NOTE:** Available since v1.52.0.
      * 
      * ## Example Usage
      * 
@@ -718,11 +1367,1443 @@ public final class RocketmqFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:rocketmq/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQInstancesResult> getRocketMQInstances() {
+        return getRocketMQInstances(GetRocketMQInstancesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRocketMQInstancesResult> getRocketMQInstancesPlain() {
+        return getRocketMQInstancesPlain(GetRocketMQInstancesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQInstancesResult> getRocketMQInstances(GetRocketMQInstancesArgs args) {
+        return getRocketMQInstances(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRocketMQInstancesResult> getRocketMQInstancesPlain(GetRocketMQInstancesPlainArgs args) {
+        return getRocketMQInstancesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQInstancesResult> getRocketMQInstances(GetRocketMQInstancesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rocketmq/getRocketMQInstances:getRocketMQInstances", TypeShape.of(GetRocketMQInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQInstancesResult> getRocketMQInstances(GetRocketMQInstancesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rocketmq/getRocketMQInstances:getRocketMQInstances", TypeShape.of(GetRocketMQInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQInstances` data source provides a collection of RocketMQ 5.0 instances in the current region.
+     * 
+     * For information about the API and its fields, see [ListInstances](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listinstances).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListInstances` before applying `nameRegex`, `ids`, `seriesCodes`, `tags` and `resourceGroupId` on the provider side, so the result is complete regardless of the number of instances. The returned `instances` are sorted by instance ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .tags(Map.of("Created", "TF"))
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQInstances = RocketmqFunctions.getRocketMQInstances(GetRocketMQInstancesArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRocketMQInstancesResult> getRocketMQInstancesPlain(GetRocketMQInstancesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rocketmq/getRocketMQInstances:getRocketMQInstances", TypeShape.of(GetRocketMQInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQTopics` data source provides a collection of topics of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListTopics](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listtopics).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListTopics` before applying `ids`, `nameRegex` and `messageTypes` on the provider side, so the result is complete regardless of the number of topics. The returned `topics` are sorted by topic name.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopic;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopicArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultRocketMQTopic = new RocketMQTopic("defaultRocketMQTopic", RocketMQTopicArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .topicName(name)
+     *             .messageType("NORMAL")
+     *             .remark("example")
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQTopics = RocketmqFunctions.getRocketMQTopics(GetRocketMQTopicsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQTopicsResult> getRocketMQTopics(GetRocketMQTopicsArgs args) {
+        return getRocketMQTopics(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQTopics` data source provides a collection of topics of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListTopics](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listtopics).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListTopics` before applying `ids`, `nameRegex` and `messageTypes` on the provider side, so the result is complete regardless of the number of topics. The returned `topics` are sorted by topic name.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopic;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopicArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultRocketMQTopic = new RocketMQTopic("defaultRocketMQTopic", RocketMQTopicArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .topicName(name)
+     *             .messageType("NORMAL")
+     *             .remark("example")
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQTopics = RocketmqFunctions.getRocketMQTopics(GetRocketMQTopicsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRocketMQTopicsResult> getRocketMQTopicsPlain(GetRocketMQTopicsPlainArgs args) {
+        return getRocketMQTopicsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQTopics` data source provides a collection of topics of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListTopics](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listtopics).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListTopics` before applying `ids`, `nameRegex` and `messageTypes` on the provider side, so the result is complete regardless of the number of topics. The returned `topics` are sorted by topic name.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopic;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopicArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultRocketMQTopic = new RocketMQTopic("defaultRocketMQTopic", RocketMQTopicArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .topicName(name)
+     *             .messageType("NORMAL")
+     *             .remark("example")
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQTopics = RocketmqFunctions.getRocketMQTopics(GetRocketMQTopicsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQTopicsResult> getRocketMQTopics(GetRocketMQTopicsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rocketmq/getRocketMQTopics:getRocketMQTopics", TypeShape.of(GetRocketMQTopicsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQTopics` data source provides a collection of topics of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListTopics](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listtopics).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListTopics` before applying `ids`, `nameRegex` and `messageTypes` on the provider side, so the result is complete regardless of the number of topics. The returned `topics` are sorted by topic name.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopic;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopicArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultRocketMQTopic = new RocketMQTopic("defaultRocketMQTopic", RocketMQTopicArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .topicName(name)
+     *             .messageType("NORMAL")
+     *             .remark("example")
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQTopics = RocketmqFunctions.getRocketMQTopics(GetRocketMQTopicsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRocketMQTopicsResult> getRocketMQTopics(GetRocketMQTopicsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:rocketmq/getRocketMQTopics:getRocketMQTopics", TypeShape.of(GetRocketMQTopicsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.rocketmq.getRocketMQTopics` data source provides a collection of topics of a RocketMQ 5.0 instance.
+     * 
+     * For information about the API and its fields, see [ListTopics](https://www.alibabacloud.com/help/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-listtopics).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `ListTopics` before applying `ids`, `nameRegex` and `messageTypes` on the provider side, so the result is complete regardless of the number of topics. The returned `topics` are sorted by topic name.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+     * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
+     * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
+     * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoInternetInfoArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopic;
+     * import com.pulumi.alicloud.rocketmq.RocketMQTopicArgs;
+     * import com.pulumi.alicloud.rocketmq.RocketmqFunctions;
+     * import com.pulumi.alicloud.rocketmq.inputs.GetRocketMQTopicsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+     *             .status("OK")
+     *             .build());
+     * 
+     *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .description("example")
+     *             .cidrBlock("172.16.0.0/12")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .description("example")
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .zoneId(defaultGetZones.zones()[0].id())
+     *             .build());
+     * 
+     *         var defaultRocketMQInstance = new RocketMQInstance("defaultRocketMQInstance", RocketMQInstanceArgs.builder()
+     *             .productInfo(RocketMQInstanceProductInfoArgs.builder()
+     *                 .msgProcessSpec("rmq.u2.10xlarge")
+     *                 .sendReceiveRatio(0.3)
+     *                 .messageRetentionTime(70)
+     *                 .build())
+     *             .serviceCode("rmq")
+     *             .paymentType("PayAsYouGo")
+     *             .instanceName(name)
+     *             .subSeriesCode("cluster_ha")
+     *             .resourceGroupId(default_.ids()[0])
+     *             .remark("example")
+     *             .seriesCode("ultimate")
+     *             .ipWhitelists("0.0.0.0/0")
+     *             .networkInfo(RocketMQInstanceNetworkInfoArgs.builder()
+     *                 .vpcInfo(RocketMQInstanceNetworkInfoVpcInfoArgs.builder()
+     *                     .vpcId(defaultNetwork.id())
+     *                     .vswitches(RocketMQInstanceNetworkInfoVpcInfoVswitchArgs.builder()
+     *                         .vswitchId(defaultSwitch.id())
+     *                         .build())
+     *                     .build())
+     *                 .internetInfo(RocketMQInstanceNetworkInfoInternetInfoArgs.builder()
+     *                     .internetSpec("enable")
+     *                     .flowOutType("payByBandwidth")
+     *                     .flowOutBandwidth(30)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultRocketMQTopic = new RocketMQTopic("defaultRocketMQTopic", RocketMQTopicArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .topicName(name)
+     *             .messageType("NORMAL")
+     *             .remark("example")
+     *             .build());
+     * 
+     *         final var defaultGetRocketMQTopics = RocketmqFunctions.getRocketMQTopics(GetRocketMQTopicsArgs.builder()
+     *             .instanceId(defaultRocketMQInstance.id())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRocketMQTopicsResult> getRocketMQTopicsPlain(GetRocketMQTopicsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:rocketmq/getRocketMQTopics:getRocketMQTopics", TypeShape.of(GetRocketMQTopicsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -764,9 +2845,9 @@ public final class RocketmqFunctions {
     /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -808,9 +2889,9 @@ public final class RocketmqFunctions {
     /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -852,9 +2933,9 @@ public final class RocketmqFunctions {
     /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -896,9 +2977,9 @@ public final class RocketmqFunctions {
     /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -940,9 +3021,9 @@ public final class RocketmqFunctions {
     /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -984,9 +3065,9 @@ public final class RocketmqFunctions {
     /**
      * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+     * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0.
      * 
      * ## Example Usage
      * 
@@ -1028,7 +3109,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -1092,7 +3173,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -1156,7 +3237,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -1220,7 +3301,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 
@@ -1284,7 +3365,7 @@ public final class RocketmqFunctions {
     /**
      * This data source provides a list of ONS Topics in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.53.0+
+     * &gt; **NOTE:** Available since v1.53.0.
      * 
      * ## Example Usage
      * 

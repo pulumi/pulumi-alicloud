@@ -428,14 +428,14 @@ public class Etl extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.schedule);
     }
     /**
-     * Processing operation grammar.
+     * The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key=&#39;value&#39;` or `e_set(&#39;new&#39;,&#39;test&#39;)`.
      * 
      */
     @Export(name="script", refs={String.class}, tree="[0]")
     private Output<String> script;
 
     /**
-     * @return Processing operation grammar.
+     * @return The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key=&#39;value&#39;` or `e_set(&#39;new&#39;,&#39;test&#39;)`.
      * 
      */
     public Output<String> script() {
@@ -458,12 +458,16 @@ public class Etl extends com.pulumi.resources.CustomResource {
     /**
      * Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
      * 
+     * &gt; **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
+     * 
      */
     @Export(name="toTime", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> toTime;
 
     /**
      * @return Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+     * 
+     * &gt; **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
      * 
      */
     public Output<Optional<Integer>> toTime() {

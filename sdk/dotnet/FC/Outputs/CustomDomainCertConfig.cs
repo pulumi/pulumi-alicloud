@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly string CertName;
         /// <summary>
-        /// Certificate data of the HTTPS certificates, follow the 'pem' format.
+        /// Certificate data of the HTTPS certificates, follow the `Pem` format.
         /// </summary>
         public readonly string Certificate;
         /// <summary>
-        /// Private key of the HTTPS certificates, follow the 'pem' format.
+        /// Private key of the HTTPS certificates, follow the `Pem` format.
         /// </summary>
         public readonly string PrivateKey;
 

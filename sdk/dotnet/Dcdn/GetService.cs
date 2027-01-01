@@ -14,9 +14,9 @@ namespace Pulumi.AliCloud.Dcdn
         /// <summary>
         /// Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+        /// For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+
+        /// &gt; **NOTE:** Available since v1.111.0.
         /// 
         /// ## Example Usage
         /// 
@@ -42,9 +42,9 @@ namespace Pulumi.AliCloud.Dcdn
         /// <summary>
         /// Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+        /// For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+
+        /// &gt; **NOTE:** Available since v1.111.0.
         /// 
         /// ## Example Usage
         /// 
@@ -70,9 +70,9 @@ namespace Pulumi.AliCloud.Dcdn
         /// <summary>
         /// Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+        /// For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+
+        /// &gt; **NOTE:** Available since v1.111.0.
         /// 
         /// ## Example Usage
         /// 
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.Dcdn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetDbExtensionsExtension {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in current version.
+     * @return (String) Plug-in current version.
      * 
      */
     private String currentVersion;
     /**
-     * @return Plug-in description.
+     * @return (String) Plug-in description.
      * 
      */
     private String description;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in id.
+     * @return (String) Plug-in id.
      * 
      */
     private String extensionId;
     /**
-     * @return The name of the extension to install.
+     * @return (String) The name of the extension to install.
      * 
      */
     private String extensionName;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether the instance needs to be restarted for installation.
+     * @return (Bool) Whether the instance needs to be restarted for installation.
      * 
      */
     private Boolean isInstallNeedRestart;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether the extension is at its latest version.
+     * @return (Bool) Whether the extension is at its latest version.
      * 
      */
     private Boolean isLatestVersion;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in latest version.
+     * @return (String) Plug-in latest version.
      * 
      */
     private String latestVersion;
     /**
-     * @return The status of the extension.
+     * @return (String) The status of the extension.
      * 
      */
     private String status;
 
     private GetDbExtensionsExtension() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in current version.
+     * @return (String) Plug-in current version.
      * 
      */
     public String currentVersion() {
         return this.currentVersion;
     }
     /**
-     * @return Plug-in description.
+     * @return (String) Plug-in description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in id.
+     * @return (String) Plug-in id.
      * 
      */
     public String extensionId() {
         return this.extensionId;
     }
     /**
-     * @return The name of the extension to install.
+     * @return (String) The name of the extension to install.
      * 
      */
     public String extensionName() {
         return this.extensionName;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether the instance needs to be restarted for installation.
+     * @return (Bool) Whether the instance needs to be restarted for installation.
      * 
      */
     public Boolean isInstallNeedRestart() {
         return this.isInstallNeedRestart;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether the extension is at its latest version.
+     * @return (Bool) Whether the extension is at its latest version.
      * 
      */
     public Boolean isLatestVersion() {
         return this.isLatestVersion;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in latest version.
+     * @return (String) Plug-in latest version.
      * 
      */
     public String latestVersion() {
         return this.latestVersion;
     }
     /**
-     * @return The status of the extension.
+     * @return (String) The status of the extension.
      * 
      */
     public String status() {

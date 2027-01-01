@@ -89,14 +89,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/role:Role")
 public class Role extends com.pulumi.resources.CustomResource {
     /**
-     * The resource descriptor of the role.
+     * (String) The resource descriptor of the role.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The resource descriptor of the role.
+     * @return (String) The resource descriptor of the role.
      * 
      */
     public Output<String> arn() {
@@ -131,28 +131,28 @@ public class Role extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      * 
      */
     @Export(name="maxSessionDuration", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maxSessionDuration;
 
     /**
-     * @return Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * @return Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      * 
      */
     public Output<Optional<Integer>> maxSessionDuration() {
         return Codegen.optional(this.maxSessionDuration);
     }
     /**
-     * This ID of Resource Manager role. The value is set to `roleName`.
+     * (String) This ID of Resource Manager role. The value is set to `roleName`.
      * 
      */
     @Export(name="roleId", refs={String.class}, tree="[0]")
     private Output<String> roleId;
 
     /**
-     * @return This ID of Resource Manager role. The value is set to `roleName`.
+     * @return (String) This ID of Resource Manager role. The value is set to `roleName`.
      * 
      */
     public Output<String> roleId() {
@@ -160,10 +160,6 @@ public class Role extends com.pulumi.resources.CustomResource {
     }
     /**
      * Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-     * _
-     * _## Attributes Reference
-     * 
-     * The following attributes are exported:
      * 
      */
     @Export(name="roleName", refs={String.class}, tree="[0]")
@@ -171,24 +167,20 @@ public class Role extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-     * _
-     * _## Attributes Reference
-     * 
-     * The following attributes are exported:
      * 
      */
     public Output<String> roleName() {
         return this.roleName;
     }
     /**
-     * Role update time.
+     * (String) Role update time.
      * 
      */
     @Export(name="updateDate", refs={String.class}, tree="[0]")
     private Output<String> updateDate;
 
     /**
-     * @return Role update time.
+     * @return (String) Role update time.
      * 
      */
     public Output<String> updateDate() {

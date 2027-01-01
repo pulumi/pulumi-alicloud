@@ -17,14 +17,14 @@ public final class UserProvisioningUserProvisioningStatisticArgs extends com.pul
     public static final UserProvisioningUserProvisioningStatisticArgs Empty = new UserProvisioningUserProvisioningStatisticArgs();
 
     /**
-     * Number of failed events
+     * (Int) Number of failed events
      * 
      */
     @Import(name="failedEventCount")
     private @Nullable Output<Integer> failedEventCount;
 
     /**
-     * @return Number of failed events
+     * @return (Int) Number of failed events
      * 
      */
     public Optional<Output<Integer>> failedEventCount() {
@@ -32,14 +32,14 @@ public final class UserProvisioningUserProvisioningStatisticArgs extends com.pul
     }
 
     /**
-     * Last Provisioning time
+     * (String) Last Provisioning time
      * 
      */
     @Import(name="gmtLatestSync")
     private @Nullable Output<String> gmtLatestSync;
 
     /**
-     * @return Last Provisioning time
+     * @return (String) Last Provisioning time
      * 
      */
     public Optional<Output<String>> gmtLatestSync() {
@@ -72,7 +72,7 @@ public final class UserProvisioningUserProvisioningStatisticArgs extends com.pul
         }
 
         /**
-         * @param failedEventCount Number of failed events
+         * @param failedEventCount (Int) Number of failed events
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class UserProvisioningUserProvisioningStatisticArgs extends com.pul
         }
 
         /**
-         * @param failedEventCount Number of failed events
+         * @param failedEventCount (Int) Number of failed events
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class UserProvisioningUserProvisioningStatisticArgs extends com.pul
         }
 
         /**
-         * @param gmtLatestSync Last Provisioning time
+         * @param gmtLatestSync (String) Last Provisioning time
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class UserProvisioningUserProvisioningStatisticArgs extends com.pul
         }
 
         /**
-         * @param gmtLatestSync Last Provisioning time
+         * @param gmtLatestSync (String) Last Provisioning time
          * 
          * @return builder
          * 

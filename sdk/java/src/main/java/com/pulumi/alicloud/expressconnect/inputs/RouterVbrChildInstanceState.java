@@ -65,14 +65,16 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The type of the network instance. Value: `VBR`: VBR instance.
+     * The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      * 
      */
     @Import(name="childInstanceType")
     private @Nullable Output<String> childInstanceType;
 
     /**
-     * @return The type of the network instance. Value: `VBR`: VBR instance.
+     * @return The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      * 
      */
     public Optional<Output<String>> childInstanceType() {
@@ -80,14 +82,14 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -125,14 +127,14 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Binding relationship status of leased line gateway subinstances.
+     * (String) Binding relationship status of leased line gateway subinstances.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Binding relationship status of leased line gateway subinstances.
+     * @return (String) Binding relationship status of leased line gateway subinstances.
      * 
      */
     public Optional<Output<String>> status() {
@@ -238,7 +240,8 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param childInstanceType The type of the network instance. Value: `VBR`: VBR instance.
+         * @param childInstanceType The type of the network instance. Supported values:
+         * - `VBR`: VBR instance.
          * 
          * @return builder
          * 
@@ -249,7 +252,8 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param childInstanceType The type of the network instance. Value: `VBR`: VBR instance.
+         * @param childInstanceType The type of the network instance. Supported values:
+         * - `VBR`: VBR instance.
          * 
          * @return builder
          * 
@@ -259,7 +263,7 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -270,7 +274,7 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -322,7 +326,7 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status Binding relationship status of leased line gateway subinstances.
+         * @param status (String) Binding relationship status of leased line gateway subinstances.
          * 
          * @return builder
          * 
@@ -333,7 +337,7 @@ public final class RouterVbrChildInstanceState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status Binding relationship status of leased line gateway subinstances.
+         * @param status (String) Binding relationship status of leased line gateway subinstances.
          * 
          * @return builder
          * 

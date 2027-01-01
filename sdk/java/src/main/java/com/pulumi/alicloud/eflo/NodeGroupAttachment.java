@@ -166,14 +166,14 @@ public class NodeGroupAttachment extends com.pulumi.resources.CustomResource {
         return this.nodeId;
     }
     /**
-     * User-defined data
+     * The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     @Export(name="userData", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> userData;
 
     /**
-     * @return User-defined data
+     * @return The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     public Output<Optional<String>> userData() {

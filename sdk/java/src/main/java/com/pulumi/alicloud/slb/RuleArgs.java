@@ -19,14 +19,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     public static final RuleArgs Empty = new RuleArgs();
 
     /**
-     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
      * 
      */
     @Import(name="cookie")
     private @Nullable Output<String> cookie;
 
     /**
-     * @return The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+     * @return The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
      * 
      */
     public Optional<Output<String>> cookie() {
@@ -34,14 +34,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
      * 
      */
     @Import(name="cookieTimeout")
     private @Nullable Output<Integer> cookieTimeout;
 
     /**
-     * @return Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+     * @return Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
      * 
      */
     public Optional<Output<Integer>> cookieTimeout() {
@@ -64,20 +64,20 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
      * and wildcard characters. The following two domain name formats are supported:
-     * - Standard domain name: www.test.com
-     * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+     * - Standard domain name: `www.test.com`
+     * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
      * 
      */
     @Import(name="domain")
     private @Nullable Output<String> domain;
 
     /**
-     * @return Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+     * @return Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
      * and wildcard characters. The following two domain name formats are supported:
-     * - Standard domain name: www.test.com
-     * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+     * - Standard domain name: `www.test.com`
+     * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
      * 
      */
     public Optional<Output<String>> domain() {
@@ -85,14 +85,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+     * The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
      * 
      */
     @Import(name="frontendPort", required=true)
     private Output<Integer> frontendPort;
 
     /**
-     * @return The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+     * @return The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
      * 
      */
     public Output<Integer> frontendPort() {
@@ -100,14 +100,18 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+     * 
+     * &gt; **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
      * 
      */
     @Import(name="healthCheck")
     private @Nullable Output<String> healthCheck;
 
     /**
-     * @return Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+     * @return Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+     * 
+     * &gt; **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
      * 
      */
     public Optional<Output<String>> healthCheck() {
@@ -115,14 +119,18 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+     * Port used for health check. For an active rule-level health check (`listenerSync = &#34;off&#34;` and `healthCheck = &#34;on&#34;`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+     * 
+     * &gt; **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
      * 
      */
     @Import(name="healthCheckConnectPort")
     private @Nullable Output<Integer> healthCheckConnectPort;
 
     /**
-     * @return Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+     * @return Port used for health check. For an active rule-level health check (`listenerSync = &#34;off&#34;` and `healthCheck = &#34;on&#34;`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+     * 
+     * &gt; **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
      * 
      */
     public Optional<Output<Integer>> healthCheckConnectPort() {
@@ -160,14 +168,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+     * Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
      * 
      */
     @Import(name="healthCheckInterval")
     private @Nullable Output<Integer> healthCheckInterval;
 
     /**
-     * @return Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+     * @return Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
      * 
      */
     public Optional<Output<Integer>> healthCheckInterval() {
@@ -175,14 +183,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+     * Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
      * 
      */
     @Import(name="healthCheckTimeout")
     private @Nullable Output<Integer> healthCheckTimeout;
 
     /**
-     * @return Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+     * @return Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
      * 
      */
     public Optional<Output<Integer>> healthCheckTimeout() {
@@ -190,14 +198,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
      * 
      */
     @Import(name="healthCheckUri")
     private @Nullable Output<String> healthCheckUri;
 
     /**
-     * @return URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+     * @return URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
      * 
      */
     public Optional<Output<String>> healthCheckUri() {
@@ -205,18 +213,33 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      * 
      */
     @Import(name="healthyThreshold")
     private @Nullable Output<Integer> healthyThreshold;
 
     /**
-     * @return Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * @return The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      * 
      */
     public Optional<Output<Integer>> healthyThreshold() {
         return Optional.ofNullable(this.healthyThreshold);
+    }
+
+    /**
+     * The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+     * 
+     */
+    @Import(name="listenerProtocol")
+    private @Nullable Output<String> listenerProtocol;
+
+    /**
+     * @return The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+     * 
+     */
+    public Optional<Output<String>> listenerProtocol() {
+        return Optional.ofNullable(this.listenerProtocol);
     }
 
     /**
@@ -265,14 +288,18 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+     * 
+     * &gt; **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
      * 
      */
     @Import(name="scheduler")
     private @Nullable Output<String> scheduler;
 
     /**
-     * @return Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+     * @return Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+     * 
+     * &gt; **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
      * 
      */
     public Optional<Output<String>> scheduler() {
@@ -295,14 +322,18 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+     * 
+     * &gt; **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
      * 
      */
     @Import(name="stickySession")
     private @Nullable Output<String> stickySession;
 
     /**
-     * @return Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+     * @return Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+     * 
+     * &gt; **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
      * 
      */
     public Optional<Output<String>> stickySession() {
@@ -325,14 +356,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      * 
      */
     @Import(name="unhealthyThreshold")
     private @Nullable Output<Integer> unhealthyThreshold;
 
     /**
-     * @return Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * @return The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      * 
      */
     public Optional<Output<Integer>> unhealthyThreshold() {
@@ -370,6 +401,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         this.healthCheckTimeout = $.healthCheckTimeout;
         this.healthCheckUri = $.healthCheckUri;
         this.healthyThreshold = $.healthyThreshold;
+        this.listenerProtocol = $.listenerProtocol;
         this.listenerSync = $.listenerSync;
         this.loadBalancerId = $.loadBalancerId;
         this.name = $.name;
@@ -400,7 +432,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cookie The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+         * @param cookie The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
          * 
          * @return builder
          * 
@@ -411,7 +443,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cookie The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+         * @param cookie The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
          * 
          * @return builder
          * 
@@ -421,7 +453,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cookieTimeout Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+         * @param cookieTimeout Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
          * 
          * @return builder
          * 
@@ -432,7 +464,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cookieTimeout Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+         * @param cookieTimeout Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
          * 
          * @return builder
          * 
@@ -463,10 +495,10 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domain Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+         * @param domain Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
          * and wildcard characters. The following two domain name formats are supported:
-         * - Standard domain name: www.test.com
-         * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+         * - Standard domain name: `www.test.com`
+         * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
          * 
          * @return builder
          * 
@@ -477,10 +509,10 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domain Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+         * @param domain Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
          * and wildcard characters. The following two domain name formats are supported:
-         * - Standard domain name: www.test.com
-         * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+         * - Standard domain name: `www.test.com`
+         * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
          * 
          * @return builder
          * 
@@ -490,7 +522,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param frontendPort The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+         * @param frontendPort The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
          * 
          * @return builder
          * 
@@ -501,7 +533,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param frontendPort The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+         * @param frontendPort The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
          * 
          * @return builder
          * 
@@ -511,7 +543,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheck Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+         * @param healthCheck Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+         * 
+         * &gt; **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
          * 
          * @return builder
          * 
@@ -522,7 +556,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheck Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+         * @param healthCheck Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener&#39;s `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+         * 
+         * &gt; **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
          * 
          * @return builder
          * 
@@ -532,7 +568,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckConnectPort Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+         * @param healthCheckConnectPort Port used for health check. For an active rule-level health check (`listenerSync = &#34;off&#34;` and `healthCheck = &#34;on&#34;`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+         * 
+         * &gt; **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
          * 
          * @return builder
          * 
@@ -543,7 +581,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckConnectPort Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+         * @param healthCheckConnectPort Port used for health check. For an active rule-level health check (`listenerSync = &#34;off&#34;` and `healthCheck = &#34;on&#34;`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+         * 
+         * &gt; **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
          * 
          * @return builder
          * 
@@ -595,7 +635,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckInterval Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+         * @param healthCheckInterval Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
          * 
          * @return builder
          * 
@@ -606,7 +646,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckInterval Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+         * @param healthCheckInterval Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
          * 
          * @return builder
          * 
@@ -616,7 +656,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTimeout Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+         * @param healthCheckTimeout Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
          * 
          * @return builder
          * 
@@ -627,7 +667,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTimeout Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+         * @param healthCheckTimeout Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` &lt; `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
          * 
          * @return builder
          * 
@@ -637,7 +677,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckUri URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+         * @param healthCheckUri URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
          * 
          * @return builder
          * 
@@ -648,7 +688,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckUri URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+         * @param healthCheckUri URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
          * 
          * @return builder
          * 
@@ -658,7 +698,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthyThreshold Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+         * @param healthyThreshold The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
          * 
          * @return builder
          * 
@@ -669,13 +709,34 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthyThreshold Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+         * @param healthyThreshold The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
          * 
          * @return builder
          * 
          */
         public Builder healthyThreshold(Integer healthyThreshold) {
             return healthyThreshold(Output.of(healthyThreshold));
+        }
+
+        /**
+         * @param listenerProtocol The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder listenerProtocol(@Nullable Output<String> listenerProtocol) {
+            $.listenerProtocol = listenerProtocol;
+            return this;
+        }
+
+        /**
+         * @param listenerProtocol The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder listenerProtocol(String listenerProtocol) {
+            return listenerProtocol(Output.of(listenerProtocol));
         }
 
         /**
@@ -742,7 +803,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduler Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+         * @param scheduler Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+         * 
+         * &gt; **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
          * 
          * @return builder
          * 
@@ -753,7 +816,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduler Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+         * @param scheduler Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+         * 
+         * &gt; **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
          * 
          * @return builder
          * 
@@ -784,7 +849,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stickySession Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+         * @param stickySession Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+         * 
+         * &gt; **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
          * 
          * @return builder
          * 
@@ -795,7 +862,9 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stickySession Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+         * @param stickySession Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+         * 
+         * &gt; **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
          * 
          * @return builder
          * 
@@ -826,7 +895,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unhealthyThreshold Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+         * @param unhealthyThreshold The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
          * 
          * @return builder
          * 
@@ -837,7 +906,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unhealthyThreshold Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+         * @param unhealthyThreshold The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
          * 
          * @return builder
          * 

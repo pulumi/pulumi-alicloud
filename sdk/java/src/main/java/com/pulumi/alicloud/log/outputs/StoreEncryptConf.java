@@ -24,7 +24,7 @@ public final class StoreEncryptConf {
      */
     private @Nullable String encryptType;
     /**
-     * @return User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ &#34;cmkKeyId&#34;: &#34;yourCmkKeyId&#34;, &#34;arn&#34;: &#34;yourRoleArn&#34;, &#34;regionId&#34;: &#34;youCmkRegionId&#34; }`. See `userCmkInfo` below.
+     * @return User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ &#34;cmkKeyId&#34;: &#34;yourCmkKeyId&#34;, &#34;arn&#34;: &#34;yourRoleArn&#34;, &#34;regionId&#34;: &#34;youCmkRegionId&#34; }`. See `userCmkInfo` below.
      * 
      */
     private @Nullable StoreEncryptConfUserCmkInfo userCmkInfo;
@@ -45,7 +45,7 @@ public final class StoreEncryptConf {
         return Optional.ofNullable(this.encryptType);
     }
     /**
-     * @return User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ &#34;cmkKeyId&#34;: &#34;yourCmkKeyId&#34;, &#34;arn&#34;: &#34;yourRoleArn&#34;, &#34;regionId&#34;: &#34;youCmkRegionId&#34; }`. See `userCmkInfo` below.
+     * @return User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ &#34;cmkKeyId&#34;: &#34;yourCmkKeyId&#34;, &#34;arn&#34;: &#34;yourRoleArn&#34;, &#34;regionId&#34;: &#34;youCmkRegionId&#34; }`. See `userCmkInfo` below.
      * 
      */
     public Optional<StoreEncryptConfUserCmkInfo> userCmkInfo() {

@@ -14,13 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetAgentsAgent struct {
-	// The agent id.
+	// (String) The agent id.
 	AgentId string `pulumi:"agentId"`
-	// Service space signature, which is used when PAAS interface specifies the service space.
+	// (String) Service space signature, which is used when PAAS interface specifies the service space.
 	AgentKey string `pulumi:"agentKey"`
 	// The name of the agent.
 	AgentName string `pulumi:"agentName"`
-	// ID of the agent.
+	// (String) ID of the agent.
 	Id string `pulumi:"id"`
 }
 
@@ -36,13 +36,13 @@ type GetAgentsAgentInput interface {
 }
 
 type GetAgentsAgentArgs struct {
-	// The agent id.
+	// (String) The agent id.
 	AgentId pulumi.StringInput `pulumi:"agentId"`
-	// Service space signature, which is used when PAAS interface specifies the service space.
+	// (String) Service space signature, which is used when PAAS interface specifies the service space.
 	AgentKey pulumi.StringInput `pulumi:"agentKey"`
 	// The name of the agent.
 	AgentName pulumi.StringInput `pulumi:"agentName"`
-	// ID of the agent.
+	// (String) ID of the agent.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -97,12 +97,12 @@ func (o GetAgentsAgentOutput) ToGetAgentsAgentOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The agent id.
+// (String) The agent id.
 func (o GetAgentsAgentOutput) AgentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentsAgent) string { return v.AgentId }).(pulumi.StringOutput)
 }
 
-// Service space signature, which is used when PAAS interface specifies the service space.
+// (String) Service space signature, which is used when PAAS interface specifies the service space.
 func (o GetAgentsAgentOutput) AgentKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentsAgent) string { return v.AgentKey }).(pulumi.StringOutput)
 }
@@ -112,7 +112,7 @@ func (o GetAgentsAgentOutput) AgentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentsAgent) string { return v.AgentName }).(pulumi.StringOutput)
 }
 
-// ID of the agent.
+// (String) ID of the agent.
 func (o GetAgentsAgentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentsAgent) string { return v.Id }).(pulumi.StringOutput)
 }

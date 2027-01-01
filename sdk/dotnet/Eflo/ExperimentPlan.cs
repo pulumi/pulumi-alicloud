@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Eflo
     public partial class ExperimentPlan : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -261,7 +261,7 @@ namespace Pulumi.AliCloud.Eflo
     public sealed class ExperimentPlanState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

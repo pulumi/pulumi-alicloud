@@ -96,7 +96,7 @@ class ClusterAdditionalVolumeArgsDict(TypedDict):
     """
     volume_protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+    The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
     """
     volume_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -125,7 +125,7 @@ class ClusterAdditionalVolumeArgs:
         :param pulumi.Input[_builtins.str] volume_id: The ID of the additional file system.
         :param pulumi.Input[_builtins.str] volume_mount_option: The mount options of the file system.
         :param pulumi.Input[_builtins.str] volume_mountpoint: The mount target of the additional file system.
-        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
         :param pulumi.Input[_builtins.str] volume_type: The type of the additional shared storage. Only NAS file systems are supported.
         """
         if job_queue is not None:
@@ -249,7 +249,7 @@ class ClusterAdditionalVolumeArgs:
     @pulumi.getter(name="volumeProtocol")
     def volume_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+        The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
         """
         return pulumi.get(self, "volume_protocol")
 
@@ -520,7 +520,7 @@ class ClusterV2ClusterCredentialsArgsDict(TypedDict):
     """
     password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+    The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
     """
 
 @pulumi.input_type
@@ -530,7 +530,7 @@ class ClusterV2ClusterCredentialsArgs:
                  password: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] key_pair_name: The SSH key of root of the cluster node.
-        :param pulumi.Input[_builtins.str] password: The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+        :param pulumi.Input[_builtins.str] password: The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
         """
         if key_pair_name is not None:
             pulumi.set(__self__, "key_pair_name", key_pair_name)
@@ -553,7 +553,7 @@ class ClusterV2ClusterCredentialsArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+        The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
         """
         return pulumi.get(self, "password")
 
@@ -827,13 +827,13 @@ class ClusterV2ManagerManagerNodeArgsDict(TypedDict):
     enable_ht: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     expired_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The expiration time of the management node.
+    (String) The expiration time of the management node.
     """
     image_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     instance_charge_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The instance ID of the management node.
+    (String) The instance ID of the management node.
     """
     instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     period: NotRequired[pulumi.Input[Optional[_builtins.int]]]
@@ -860,8 +860,8 @@ class ClusterV2ManagerManagerNodeArgs:
                  spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  system_disk: pulumi.Input[Optional['ClusterV2ManagerManagerNodeSystemDiskArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] expired_time: The expiration time of the management node.
-        :param pulumi.Input[_builtins.str] instance_id: The instance ID of the management node.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The expiration time of the management node.
+        :param pulumi.Input[_builtins.str] instance_id: (String) The instance ID of the management node.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
@@ -932,7 +932,7 @@ class ClusterV2ManagerManagerNodeArgs:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The expiration time of the management node.
+        (String) The expiration time of the management node.
         """
         return pulumi.get(self, "expired_time")
 
@@ -962,7 +962,7 @@ class ClusterV2ManagerManagerNodeArgs:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance ID of the management node.
+        (String) The instance ID of the management node.
         """
         return pulumi.get(self, "instance_id")
 

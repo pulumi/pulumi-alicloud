@@ -24,6 +24,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.95.0.
  * 
+ * &gt; **NOTE:** At least one of `ossBucketName`, `slsProjectArn`, and `maxComputeProjectArn` must be specified to define the delivery target of the trail. Omitting all three is rejected by the ActionTrail `CreateTrail`/`UpdateTrail` API at apply time, so set one of them to avoid an apply-time error.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -105,28 +107,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:actiontrail/trail:Trail")
 public class Trail extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.256.0) The time when the trail was created.
+     * (String, Available since v1.256.0) The time when the trail was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.256.0) The time when the trail was created.
+     * @return (String, Available since v1.256.0) The time when the trail was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+     * The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
      * 
      */
     @Export(name="dataEventTrailRegion", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dataEventTrailRegion;
 
     /**
-     * @return The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+     * @return The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
      * 
      */
     public Output<Optional<String>> dataEventTrailRegion() {
@@ -147,14 +149,14 @@ public class Trail extends com.pulumi.resources.CustomResource {
         return this.eventRw;
     }
     /**
-     * The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+     * The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
      * 
      */
     @Export(name="eventSelectors", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> eventSelectors;
 
     /**
-     * @return The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+     * @return The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
      * 
      */
     public Output<Optional<String>> eventSelectors() {
@@ -279,14 +281,14 @@ public class Trail extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ossWriteRoleArn);
     }
     /**
-     * (Available since v1.256.0) The home region of the trail.
+     * (String, Available since v1.256.0) The home region of the trail.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.256.0) The home region of the trail.
+     * @return (String, Available since v1.256.0) The home region of the trail.
      * 
      */
     public Output<String> regionId() {
@@ -352,14 +354,14 @@ public class Trail extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The name of the trail to be created.
+     * The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
      * 
      */
     @Export(name="trailName", refs={String.class}, tree="[0]")
     private Output<String> trailName;
 
     /**
-     * @return The name of the trail to be created.
+     * @return The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
      * 
      */
     public Output<String> trailName() {

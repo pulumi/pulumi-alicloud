@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Adb
     /// 
     /// &gt; **NOTE:** Available since v1.190.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `PaymentType = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -76,7 +78,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string?> BackupSetId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the service.
+        /// (String) The name of the service.
         /// </summary>
         [Output("commodityCode")]
         public Output<string> CommodityCode { get; private set; } = null!;
@@ -88,13 +90,13 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> ComputeResource { get; private set; } = null!;
 
         /// <summary>
-        /// The endpoint of the cluster.
+        /// (String) The endpoint of the cluster.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
 
         /// <summary>
-        /// The createTime of the cluster.
+        /// (String) The createTime of the cluster.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -118,7 +120,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<bool?> DiskEncryption { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable default allocation of resources to UserDefault resource groups.
+        /// Whether to enable default allocation of resources to `UserDefault` resource groups.
         /// </summary>
         [Output("enableDefaultResourceGroup")]
         public Output<bool?> EnableDefaultResourceGroup { get; private set; } = null!;
@@ -130,25 +132,25 @@ namespace Pulumi.AliCloud.Adb
         public Output<bool?> EnableSsl { get; private set; } = null!;
 
         /// <summary>
-        /// The engine of the database.
+        /// (String) The engine of the database.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
 
         /// <summary>
-        /// The engine version of the database.
+        /// (String) The engine version of the database.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the cluster expires.
+        /// (String) The time when the cluster expires.
         /// </summary>
         [Output("expireTime")]
         public Output<string> ExpireTime { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the cluster has expired.
+        /// (Bool) Indicates whether the cluster has expired.
         /// </summary>
         [Output("expired")]
         public Output<bool> Expired { get; private set; } = null!;
@@ -160,19 +162,21 @@ namespace Pulumi.AliCloud.Adb
         public Output<string?> KmsId { get; private set; } = null!;
 
         /// <summary>
-        /// The lock mode of the cluster.
+        /// (String) The lock mode of the cluster.
         /// </summary>
         [Output("lockMode")]
         public Output<string> LockMode { get; private set; } = null!;
 
         /// <summary>
-        /// The reason why the cluster is locked.
+        /// (String) The reason why the cluster is locked.
         /// </summary>
         [Output("lockReason")]
         public Output<string> LockReason { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `PaymentType` can be set to `Subscription`. From version 1.272.0, `PaymentType` can be modified.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.245.0, `PaymentType` can be set to `Subscription`. From version 1.272.0, `PaymentType` can be modified.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -184,7 +188,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The port that is used to access the cluster.
+        /// (String) The port that is used to access the cluster.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -201,6 +205,7 @@ namespace Pulumi.AliCloud.Adb
         /// The edition of the cluster. Valid values:
         /// - `BasicVersion`: Basic Edition.
         /// - `EnterpriseVersion`: Enterprise Edition.
+        /// 
         /// &gt; **NOTE:** `ProductVersion` must be specified only when `ProductForm` is set to `IntegrationForm`.
         /// </summary>
         [Output("productVersion")]
@@ -263,7 +268,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string?> SourceDbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -369,7 +374,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<bool>? DiskEncryption { get; set; }
 
         /// <summary>
-        /// Whether to enable default allocation of resources to UserDefault resource groups.
+        /// Whether to enable default allocation of resources to `UserDefault` resource groups.
         /// </summary>
         [Input("enableDefaultResourceGroup")]
         public Input<bool>? EnableDefaultResourceGroup { get; set; }
@@ -387,7 +392,9 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? KmsId { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `PaymentType` can be set to `Subscription`. From version 1.272.0, `PaymentType` can be modified.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.245.0, `PaymentType` can be set to `Subscription`. From version 1.272.0, `PaymentType` can be modified.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -410,6 +417,7 @@ namespace Pulumi.AliCloud.Adb
         /// The edition of the cluster. Valid values:
         /// - `BasicVersion`: Basic Edition.
         /// - `EnterpriseVersion`: Enterprise Edition.
+        /// 
         /// &gt; **NOTE:** `ProductVersion` must be specified only when `ProductForm` is set to `IntegrationForm`.
         /// </summary>
         [Input("productVersion")]
@@ -510,7 +518,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? BackupSetId { get; set; }
 
         /// <summary>
-        /// The name of the service.
+        /// (String) The name of the service.
         /// </summary>
         [Input("commodityCode")]
         public Input<string>? CommodityCode { get; set; }
@@ -522,13 +530,13 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? ComputeResource { get; set; }
 
         /// <summary>
-        /// The endpoint of the cluster.
+        /// (String) The endpoint of the cluster.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
-        /// The createTime of the cluster.
+        /// (String) The createTime of the cluster.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -552,7 +560,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<bool>? DiskEncryption { get; set; }
 
         /// <summary>
-        /// Whether to enable default allocation of resources to UserDefault resource groups.
+        /// Whether to enable default allocation of resources to `UserDefault` resource groups.
         /// </summary>
         [Input("enableDefaultResourceGroup")]
         public Input<bool>? EnableDefaultResourceGroup { get; set; }
@@ -564,25 +572,25 @@ namespace Pulumi.AliCloud.Adb
         public Input<bool>? EnableSsl { get; set; }
 
         /// <summary>
-        /// The engine of the database.
+        /// (String) The engine of the database.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// The engine version of the database.
+        /// (String) The engine version of the database.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// The time when the cluster expires.
+        /// (String) The time when the cluster expires.
         /// </summary>
         [Input("expireTime")]
         public Input<string>? ExpireTime { get; set; }
 
         /// <summary>
-        /// Indicates whether the cluster has expired.
+        /// (Bool) Indicates whether the cluster has expired.
         /// </summary>
         [Input("expired")]
         public Input<bool>? Expired { get; set; }
@@ -594,19 +602,21 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? KmsId { get; set; }
 
         /// <summary>
-        /// The lock mode of the cluster.
+        /// (String) The lock mode of the cluster.
         /// </summary>
         [Input("lockMode")]
         public Input<string>? LockMode { get; set; }
 
         /// <summary>
-        /// The reason why the cluster is locked.
+        /// (String) The reason why the cluster is locked.
         /// </summary>
         [Input("lockReason")]
         public Input<string>? LockReason { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `PaymentType` can be set to `Subscription`. From version 1.272.0, `PaymentType` can be modified.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.245.0, `PaymentType` can be set to `Subscription`. From version 1.272.0, `PaymentType` can be modified.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -618,7 +628,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The port that is used to access the cluster.
+        /// (String) The port that is used to access the cluster.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
@@ -635,6 +645,7 @@ namespace Pulumi.AliCloud.Adb
         /// The edition of the cluster. Valid values:
         /// - `BasicVersion`: Basic Edition.
         /// - `EnterpriseVersion`: Enterprise Edition.
+        /// 
         /// &gt; **NOTE:** `ProductVersion` must be specified only when `ProductForm` is set to `IntegrationForm`.
         /// </summary>
         [Input("productVersion")]
@@ -697,7 +708,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? SourceDbClusterId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -19,6 +19,8 @@ namespace Pulumi.AliCloud.Rds.Outputs
         public readonly string Name;
         /// <summary>
         /// The parameter value.
+        /// 
+        /// &gt; **NOTE:** By default (`ForceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '&lt;name&gt;' requires setting 'force_restart = true'.`. Set `ForceRestart` to `True` to apply such parameters, which restarts the instance.
         /// </summary>
         public readonly string Value;
 

@@ -141,7 +141,7 @@ type TransitRouterRouteTableAssociation struct {
 
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId pulumi.StringOutput `pulumi:"transitRouterAttachmentId"`
@@ -187,7 +187,7 @@ func GetTransitRouterRouteTableAssociation(ctx *pulumi.Context,
 type transitRouterRouteTableAssociationState struct {
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun *bool `pulumi:"dryRun"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -198,7 +198,7 @@ type transitRouterRouteTableAssociationState struct {
 type TransitRouterRouteTableAssociationState struct {
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun pulumi.BoolPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId pulumi.StringPtrInput
@@ -327,7 +327,7 @@ func (o TransitRouterRouteTableAssociationOutput) DryRun() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v *TransitRouterRouteTableAssociation) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o TransitRouterRouteTableAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteTableAssociation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -19,9 +19,9 @@ import javax.annotation.Nullable;
 /**
  * Provides a Data Security Center Instance resource.
  * 
- * For information about Data Security Center Instance and how to use it, see [What is Instance](https://help.aliyun.com/product/88674.html).
+ * For information about Data Security Center Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/product/88674.html).
  * 
- * &gt; **NOTE:** Available in v1.136.0+.
+ * &gt; **NOTE:** Available since v1.136.0.
  * 
  * &gt; **NOTE:** The Data Security Center Instance is not support in the international site.
  * 
@@ -81,14 +81,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:sddp/instance:Instance")
 public class Instance extends com.pulumi.resources.CustomResource {
     /**
-     * Whether the required RAM authorization is configured.
+     * (Bool) Whether the required RAM authorization is configured.
      * 
      */
     @Export(name="authed", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> authed;
 
     /**
-     * @return Whether the required RAM authorization is configured.
+     * @return (Bool) Whether the required RAM authorization is configured.
      * 
      */
     public Output<Boolean> authed() {
@@ -109,28 +109,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataphin);
     }
     /**
-     * The dataphin count. Valid values: 1 to 20.
+     * The dataphin count. Valid values: `1` to `20`.
      * 
      */
     @Export(name="dataphinCount", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dataphinCount;
 
     /**
-     * @return The dataphin count. Valid values: 1 to 20.
+     * @return The dataphin count. Valid values: `1` to `20`.
      * 
      */
     public Output<Optional<String>> dataphinCount() {
         return Codegen.optional(this.dataphinCount);
     }
     /**
-     * The number of instances.
+     * (String) The number of instances.
      * 
      */
     @Export(name="instanceNum", refs={String.class}, tree="[0]")
     private Output<String> instanceNum;
 
     /**
-     * @return The number of instances.
+     * @return (String) The number of instances.
      * 
      */
     public Output<String> instanceNum() {
@@ -151,42 +151,46 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logistics);
     }
     /**
-     * The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * The modify type. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
      * 
      */
     @Export(name="modifyType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> modifyType;
 
     /**
-     * @return The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * @return The modify type. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
      * 
      */
     public Output<Optional<String>> modifyType() {
         return Codegen.optional(this.modifyType);
     }
     /**
-     * Whether the authorized MaxCompute (ODPS) assets.
+     * (Bool) Whether the authorized MaxCompute (ODPS) assets.
      * 
      */
     @Export(name="odpsSet", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> odpsSet;
 
     /**
-     * @return Whether the authorized MaxCompute (ODPS) assets.
+     * @return (Bool) Whether the authorized MaxCompute (ODPS) assets.
      * 
      */
     public Output<Boolean> odpsSet() {
         return this.odpsSet;
     }
     /**
-     * Whether the authorized oss assets.
+     * (Bool) Whether the authorized oss assets.
      * 
      */
     @Export(name="ossBucketSet", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> ossBucketSet;
 
     /**
-     * @return Whether the authorized oss assets.
+     * @return (Bool) Whether the authorized oss assets.
      * 
      */
     public Output<Boolean> ossBucketSet() {
@@ -235,42 +239,46 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.period;
     }
     /**
-     * Whether the authorized rds assets.
+     * (Bool) Whether the authorized rds assets.
      * 
      */
     @Export(name="rdsSet", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> rdsSet;
 
     /**
-     * @return Whether the authorized rds assets.
+     * @return (Bool) Whether the authorized rds assets.
      * 
      */
     public Output<Boolean> rdsSet() {
         return this.rdsSet;
     }
     /**
-     * The remaining days of the protection period of the assets in the current login account.
+     * (String) The remaining days of the protection period of the assets in the current login account.
      * 
      */
     @Export(name="remainDays", refs={String.class}, tree="[0]")
     private Output<String> remainDays;
 
     /**
-     * @return The remaining days of the protection period of the assets in the current login account.
+     * @return (String) The remaining days of the protection period of the assets in the current login account.
      * 
      */
     public Output<String> remainDays() {
         return this.remainDays;
     }
     /**
-     * Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * Automatic renewal period. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      * 
      */
     @Export(name="renewPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * @return Automatic renewal period. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      * 
      */
     public Output<Optional<Integer>> renewPeriod() {
@@ -333,14 +341,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.sddpVersion;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

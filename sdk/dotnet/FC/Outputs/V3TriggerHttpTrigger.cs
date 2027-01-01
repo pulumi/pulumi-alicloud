@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class V3TriggerHttpTrigger
     {
         /// <summary>
-        /// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        /// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
         /// </summary>
         public readonly string? UrlInternet;
         /// <summary>
-        /// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        /// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         /// </summary>
         public readonly string? UrlIntranet;
 

@@ -63,7 +63,7 @@ public final class CustomImageState extends com.pulumi.resources.ResourceArgs {
     /**
      * The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      * 
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * &gt; **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      * 
      */
     @Import(name="status")
@@ -72,7 +72,7 @@ public final class CustomImageState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      * 
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * &gt; **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      * 
      */
     public Optional<Output<String>> status() {
@@ -188,7 +188,7 @@ public final class CustomImageState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param status The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
          * 
-         * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+         * &gt; **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class CustomImageState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param status The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
          * 
-         * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+         * &gt; **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
          * 
          * @return builder
          * 

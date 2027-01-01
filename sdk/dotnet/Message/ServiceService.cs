@@ -44,12 +44,20 @@ namespace Pulumi.AliCloud.Message
     /// Terraform cannot destroy resource `alicloud.message.ServiceService`. Terraform will remove this resource from the state file, however resources may remain.
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Message Service Service can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:message/serviceService:ServiceService example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:message/serviceService:ServiceService")]
     public partial class ServiceService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The status of the Service.
+        /// (String) The status of the Service.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -109,7 +117,7 @@ namespace Pulumi.AliCloud.Message
     public sealed class ServiceServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the Service.
+        /// (String) The status of the Service.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

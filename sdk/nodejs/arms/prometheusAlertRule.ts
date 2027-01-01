@@ -123,9 +123,9 @@ export class PrometheusAlertRule extends pulumi.CustomResource {
     /**
      * The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
      */
-    declare public readonly notifyType: pulumi.Output<string | undefined>;
+    declare public readonly notifyType: pulumi.Output<string>;
     /**
-     * The first ID of the resource.
+     * (Int) The first ID of the resource.
      */
     declare public /*out*/ readonly prometheusAlertRuleId: pulumi.Output<number>;
     /**
@@ -133,11 +133,11 @@ export class PrometheusAlertRule extends pulumi.CustomResource {
      */
     declare public readonly prometheusAlertRuleName: pulumi.Output<string>;
     /**
-     * The status of the resource. Valid values: `0`, `1`.
+     * (Int) The status of the resource. Valid values: `0`, `1`.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
-     * The type of the alert rule.
+     * The type of the alert rule. Supported values:
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -238,7 +238,7 @@ export interface PrometheusAlertRuleState {
      */
     notifyType?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (Int) The first ID of the resource.
      */
     prometheusAlertRuleId?: pulumi.Input<number | undefined>;
     /**
@@ -246,11 +246,11 @@ export interface PrometheusAlertRuleState {
      */
     prometheusAlertRuleName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `0`, `1`.
+     * (Int) The status of the resource. Valid values: `0`, `1`.
      */
     status?: pulumi.Input<number | undefined>;
     /**
-     * The type of the alert rule.
+     * The type of the alert rule. Supported values:
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -296,7 +296,7 @@ export interface PrometheusAlertRuleArgs {
      */
     prometheusAlertRuleName: pulumi.Input<string>;
     /**
-     * The type of the alert rule.
+     * The type of the alert rule. Supported values:
      */
     type?: pulumi.Input<string | undefined>;
 }

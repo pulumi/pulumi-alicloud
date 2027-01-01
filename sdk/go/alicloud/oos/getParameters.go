@@ -115,20 +115,20 @@ type GetParametersResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Parameter names.
+	// (List) A list of Parameter names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of the common parameter.
+	// (String) The name of the common parameter.
 	ParameterName *string `pulumi:"parameterName"`
-	// A list of Oos Parameters. Each element contains the following attributes:
+	// A list of Oos Parameters.
 	Parameters []GetParametersParameter `pulumi:"parameters"`
-	// The ID of the Resource Group.
+	// (String) The ID of the Resource Group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SortField       *string `pulumi:"sortField"`
 	SortOrder       *string `pulumi:"sortOrder"`
-	// The tags added to the common parameter.
+	// (Map) The tags added to the common parameter.
 	Tags map[string]string `pulumi:"tags"`
-	// The data type of the common parameter.
+	// (String) The data type of the common parameter.
 	Type *string `pulumi:"type"`
 }
 
@@ -197,7 +197,7 @@ func (o GetParametersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParametersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Parameter names.
+// (List) A list of Parameter names.
 func (o GetParametersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetParametersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -206,17 +206,17 @@ func (o GetParametersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParametersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the common parameter.
+// (String) The name of the common parameter.
 func (o GetParametersResultOutput) ParameterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParametersResult) *string { return v.ParameterName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Oos Parameters. Each element contains the following attributes:
+// A list of Oos Parameters.
 func (o GetParametersResultOutput) Parameters() GetParametersParameterArrayOutput {
 	return o.ApplyT(func(v GetParametersResult) []GetParametersParameter { return v.Parameters }).(GetParametersParameterArrayOutput)
 }
 
-// The ID of the Resource Group.
+// (String) The ID of the Resource Group.
 func (o GetParametersResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParametersResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -229,12 +229,12 @@ func (o GetParametersResultOutput) SortOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParametersResult) *string { return v.SortOrder }).(pulumi.StringPtrOutput)
 }
 
-// The tags added to the common parameter.
+// (Map) The tags added to the common parameter.
 func (o GetParametersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetParametersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The data type of the common parameter.
+// (String) The data type of the common parameter.
 func (o GetParametersResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParametersResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

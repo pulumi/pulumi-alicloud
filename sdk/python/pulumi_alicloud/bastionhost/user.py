@@ -35,10 +35,11 @@ class UserArgs:
 
         :param pulumi.Input[_builtins.str] instance_id: You Want to Query the User the Bastion Host ID of.
         :param pulumi.Input[_builtins.str] source: Specify the New of the User That Created the Source. Valid Values:
-               * Local: Local User
-               * Ram: Ram User
+               * `Local`: Local User
+               * `Ram`: Ram User
                * AD: AD-authenticated User
                * LDAP: LDAP-authenticated User
+               
                > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         :param pulumi.Input[_builtins.str] user_name: Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
         :param pulumi.Input[_builtins.str] comment: Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
@@ -46,25 +47,25 @@ class UserArgs:
         :param pulumi.Input[_builtins.str] email: Specify the New User's Mailbox.
         :param pulumi.Input[_builtins.str] mobile: Specify the New of the User That Created a Different Mobile Phone Number from Your.
         :param pulumi.Input[_builtins.str] mobile_country_code: Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-               * CN: Mainland China (+86)
-               * HK: hong Kong, China (+852)
-               * MO: Macau, China (+853)
-               * TW: Taiwan, China (+886)
-               * RU: Russian (+7)
-               * SG: Singapore (+65)
-               * MY: malaysia (+60)
-               * ID: Indonesia (+62)
-               * DE: Germany (+49)
-               * AU: Australia (+61)
-               * US: United States (+1)
-               * AE: dubai (+971)
-               * JP: Japan (+81) Introducing the Long-Range
-               * GB: United Kingdom (+44)
-               * IN: India (+91)
-               * KR: South Korea (+82)
-               * PH: philippines (+63)
-               * CH: Switzerland (+41)
-               * SE: Sweden (+46)
+               * `CN`: Mainland China (+86)
+               * `HK`: hong Kong, China (+852)
+               * `MO`: Macau, China (+853)
+               * `TW`: Taiwan, China (+886)
+               * `RU`: Russian (+7)
+               * `SG`: Singapore (+65)
+               * `MY`: malaysia (+60)
+               * `ID`: Indonesia (+62)
+               * `DE`: Germany (+49)
+               * `AU`: Australia (+61)
+               * `US`: United States (+1)
+               * `AE`: dubai (+971)
+               * `JP`: Japan (+81) Introducing the Long-Range
+               * `GB`: United Kingdom (+44)
+               * `IN`: India (+91)
+               * `KR`: South Korea (+82)
+               * `PH`: philippines (+63)
+               * `CH`: Switzerland (+41)
+               * `SE`: Sweden (+46)
         :param pulumi.Input[_builtins.str] password: Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
         :param pulumi.Input[_builtins.str] source_user_id: Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Frozen`, `Normal`, `RemoteDNChanged`.
@@ -108,10 +109,11 @@ class UserArgs:
     def source(self) -> pulumi.Input[_builtins.str]:
         """
         Specify the New of the User That Created the Source. Valid Values:
-        * Local: Local User
-        * Ram: Ram User
+        * `Local`: Local User
+        * `Ram`: Ram User
         * AD: AD-authenticated User
         * LDAP: LDAP-authenticated User
+
         > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         """
         return pulumi.get(self, "source")
@@ -185,25 +187,25 @@ class UserArgs:
     def mobile_country_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-        * CN: Mainland China (+86)
-        * HK: hong Kong, China (+852)
-        * MO: Macau, China (+853)
-        * TW: Taiwan, China (+886)
-        * RU: Russian (+7)
-        * SG: Singapore (+65)
-        * MY: malaysia (+60)
-        * ID: Indonesia (+62)
-        * DE: Germany (+49)
-        * AU: Australia (+61)
-        * US: United States (+1)
-        * AE: dubai (+971)
-        * JP: Japan (+81) Introducing the Long-Range
-        * GB: United Kingdom (+44)
-        * IN: India (+91)
-        * KR: South Korea (+82)
-        * PH: philippines (+63)
-        * CH: Switzerland (+41)
-        * SE: Sweden (+46)
+        * `CN`: Mainland China (+86)
+        * `HK`: hong Kong, China (+852)
+        * `MO`: Macau, China (+853)
+        * `TW`: Taiwan, China (+886)
+        * `RU`: Russian (+7)
+        * `SG`: Singapore (+65)
+        * `MY`: malaysia (+60)
+        * `ID`: Indonesia (+62)
+        * `DE`: Germany (+49)
+        * `AU`: Australia (+61)
+        * `US`: United States (+1)
+        * `AE`: dubai (+971)
+        * `JP`: Japan (+81) Introducing the Long-Range
+        * `GB`: United Kingdom (+44)
+        * `IN`: India (+91)
+        * `KR`: South Korea (+82)
+        * `PH`: philippines (+63)
+        * `CH`: Switzerland (+41)
+        * `SE`: Sweden (+46)
         """
         return pulumi.get(self, "mobile_country_code")
 
@@ -274,37 +276,38 @@ class _UserState:
         :param pulumi.Input[_builtins.str] instance_id: You Want to Query the User the Bastion Host ID of.
         :param pulumi.Input[_builtins.str] mobile: Specify the New of the User That Created a Different Mobile Phone Number from Your.
         :param pulumi.Input[_builtins.str] mobile_country_code: Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-               * CN: Mainland China (+86)
-               * HK: hong Kong, China (+852)
-               * MO: Macau, China (+853)
-               * TW: Taiwan, China (+886)
-               * RU: Russian (+7)
-               * SG: Singapore (+65)
-               * MY: malaysia (+60)
-               * ID: Indonesia (+62)
-               * DE: Germany (+49)
-               * AU: Australia (+61)
-               * US: United States (+1)
-               * AE: dubai (+971)
-               * JP: Japan (+81) Introducing the Long-Range
-               * GB: United Kingdom (+44)
-               * IN: India (+91)
-               * KR: South Korea (+82)
-               * PH: philippines (+63)
-               * CH: Switzerland (+41)
-               * SE: Sweden (+46)
+               * `CN`: Mainland China (+86)
+               * `HK`: hong Kong, China (+852)
+               * `MO`: Macau, China (+853)
+               * `TW`: Taiwan, China (+886)
+               * `RU`: Russian (+7)
+               * `SG`: Singapore (+65)
+               * `MY`: malaysia (+60)
+               * `ID`: Indonesia (+62)
+               * `DE`: Germany (+49)
+               * `AU`: Australia (+61)
+               * `US`: United States (+1)
+               * `AE`: dubai (+971)
+               * `JP`: Japan (+81) Introducing the Long-Range
+               * `GB`: United Kingdom (+44)
+               * `IN`: India (+91)
+               * `KR`: South Korea (+82)
+               * `PH`: philippines (+63)
+               * `CH`: Switzerland (+41)
+               * `SE`: Sweden (+46)
         :param pulumi.Input[_builtins.str] password: Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
         :param pulumi.Input[_builtins.str] source: Specify the New of the User That Created the Source. Valid Values:
-               * Local: Local User
-               * Ram: Ram User
+               * `Local`: Local User
+               * `Ram`: Ram User
                * AD: AD-authenticated User
                * LDAP: LDAP-authenticated User
+               
                > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         :param pulumi.Input[_builtins.str] source_user_id: Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Frozen`, `Normal`, `RemoteDNChanged`.
                
                > **NOTE:** Set to `Frozen` to lock the account, or `Normal` to unlock it. `RemoteDNChanged` is only returned by the API to indicate that the user's remote DN (Distinguished Name) setting is incorrect; configuring it takes no effect.
-        :param pulumi.Input[_builtins.str] user_id: The User ID.
+        :param pulumi.Input[_builtins.str] user_id: (String) The User ID.
         :param pulumi.Input[_builtins.str] user_name: Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
         """
         if comment is not None:
@@ -397,25 +400,25 @@ class _UserState:
     def mobile_country_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-        * CN: Mainland China (+86)
-        * HK: hong Kong, China (+852)
-        * MO: Macau, China (+853)
-        * TW: Taiwan, China (+886)
-        * RU: Russian (+7)
-        * SG: Singapore (+65)
-        * MY: malaysia (+60)
-        * ID: Indonesia (+62)
-        * DE: Germany (+49)
-        * AU: Australia (+61)
-        * US: United States (+1)
-        * AE: dubai (+971)
-        * JP: Japan (+81) Introducing the Long-Range
-        * GB: United Kingdom (+44)
-        * IN: India (+91)
-        * KR: South Korea (+82)
-        * PH: philippines (+63)
-        * CH: Switzerland (+41)
-        * SE: Sweden (+46)
+        * `CN`: Mainland China (+86)
+        * `HK`: hong Kong, China (+852)
+        * `MO`: Macau, China (+853)
+        * `TW`: Taiwan, China (+886)
+        * `RU`: Russian (+7)
+        * `SG`: Singapore (+65)
+        * `MY`: malaysia (+60)
+        * `ID`: Indonesia (+62)
+        * `DE`: Germany (+49)
+        * `AU`: Australia (+61)
+        * `US`: United States (+1)
+        * `AE`: dubai (+971)
+        * `JP`: Japan (+81) Introducing the Long-Range
+        * `GB`: United Kingdom (+44)
+        * `IN`: India (+91)
+        * `KR`: South Korea (+82)
+        * `PH`: philippines (+63)
+        * `CH`: Switzerland (+41)
+        * `SE`: Sweden (+46)
         """
         return pulumi.get(self, "mobile_country_code")
 
@@ -440,10 +443,11 @@ class _UserState:
     def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the New of the User That Created the Source. Valid Values:
-        * Local: Local User
-        * Ram: Ram User
+        * `Local`: Local User
+        * `Ram`: Ram User
         * AD: AD-authenticated User
         * LDAP: LDAP-authenticated User
+
         > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         """
         return pulumi.get(self, "source")
@@ -482,7 +486,7 @@ class _UserState:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The User ID.
+        (String) The User ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -597,31 +601,32 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: You Want to Query the User the Bastion Host ID of.
         :param pulumi.Input[_builtins.str] mobile: Specify the New of the User That Created a Different Mobile Phone Number from Your.
         :param pulumi.Input[_builtins.str] mobile_country_code: Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-               * CN: Mainland China (+86)
-               * HK: hong Kong, China (+852)
-               * MO: Macau, China (+853)
-               * TW: Taiwan, China (+886)
-               * RU: Russian (+7)
-               * SG: Singapore (+65)
-               * MY: malaysia (+60)
-               * ID: Indonesia (+62)
-               * DE: Germany (+49)
-               * AU: Australia (+61)
-               * US: United States (+1)
-               * AE: dubai (+971)
-               * JP: Japan (+81) Introducing the Long-Range
-               * GB: United Kingdom (+44)
-               * IN: India (+91)
-               * KR: South Korea (+82)
-               * PH: philippines (+63)
-               * CH: Switzerland (+41)
-               * SE: Sweden (+46)
+               * `CN`: Mainland China (+86)
+               * `HK`: hong Kong, China (+852)
+               * `MO`: Macau, China (+853)
+               * `TW`: Taiwan, China (+886)
+               * `RU`: Russian (+7)
+               * `SG`: Singapore (+65)
+               * `MY`: malaysia (+60)
+               * `ID`: Indonesia (+62)
+               * `DE`: Germany (+49)
+               * `AU`: Australia (+61)
+               * `US`: United States (+1)
+               * `AE`: dubai (+971)
+               * `JP`: Japan (+81) Introducing the Long-Range
+               * `GB`: United Kingdom (+44)
+               * `IN`: India (+91)
+               * `KR`: South Korea (+82)
+               * `PH`: philippines (+63)
+               * `CH`: Switzerland (+41)
+               * `SE`: Sweden (+46)
         :param pulumi.Input[_builtins.str] password: Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
         :param pulumi.Input[_builtins.str] source: Specify the New of the User That Created the Source. Valid Values:
-               * Local: Local User
-               * Ram: Ram User
+               * `Local`: Local User
+               * `Ram`: Ram User
                * AD: AD-authenticated User
                * LDAP: LDAP-authenticated User
+               
                > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         :param pulumi.Input[_builtins.str] source_user_id: Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Frozen`, `Normal`, `RemoteDNChanged`.
@@ -793,37 +798,38 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: You Want to Query the User the Bastion Host ID of.
         :param pulumi.Input[_builtins.str] mobile: Specify the New of the User That Created a Different Mobile Phone Number from Your.
         :param pulumi.Input[_builtins.str] mobile_country_code: Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-               * CN: Mainland China (+86)
-               * HK: hong Kong, China (+852)
-               * MO: Macau, China (+853)
-               * TW: Taiwan, China (+886)
-               * RU: Russian (+7)
-               * SG: Singapore (+65)
-               * MY: malaysia (+60)
-               * ID: Indonesia (+62)
-               * DE: Germany (+49)
-               * AU: Australia (+61)
-               * US: United States (+1)
-               * AE: dubai (+971)
-               * JP: Japan (+81) Introducing the Long-Range
-               * GB: United Kingdom (+44)
-               * IN: India (+91)
-               * KR: South Korea (+82)
-               * PH: philippines (+63)
-               * CH: Switzerland (+41)
-               * SE: Sweden (+46)
+               * `CN`: Mainland China (+86)
+               * `HK`: hong Kong, China (+852)
+               * `MO`: Macau, China (+853)
+               * `TW`: Taiwan, China (+886)
+               * `RU`: Russian (+7)
+               * `SG`: Singapore (+65)
+               * `MY`: malaysia (+60)
+               * `ID`: Indonesia (+62)
+               * `DE`: Germany (+49)
+               * `AU`: Australia (+61)
+               * `US`: United States (+1)
+               * `AE`: dubai (+971)
+               * `JP`: Japan (+81) Introducing the Long-Range
+               * `GB`: United Kingdom (+44)
+               * `IN`: India (+91)
+               * `KR`: South Korea (+82)
+               * `PH`: philippines (+63)
+               * `CH`: Switzerland (+41)
+               * `SE`: Sweden (+46)
         :param pulumi.Input[_builtins.str] password: Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
         :param pulumi.Input[_builtins.str] source: Specify the New of the User That Created the Source. Valid Values:
-               * Local: Local User
-               * Ram: Ram User
+               * `Local`: Local User
+               * `Ram`: Ram User
                * AD: AD-authenticated User
                * LDAP: LDAP-authenticated User
+               
                > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         :param pulumi.Input[_builtins.str] source_user_id: Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Frozen`, `Normal`, `RemoteDNChanged`.
                
                > **NOTE:** Set to `Frozen` to lock the account, or `Normal` to unlock it. `RemoteDNChanged` is only returned by the API to indicate that the user's remote DN (Distinguished Name) setting is incorrect; configuring it takes no effect.
-        :param pulumi.Input[_builtins.str] user_id: The User ID.
+        :param pulumi.Input[_builtins.str] user_id: (String) The User ID.
         :param pulumi.Input[_builtins.str] user_name: Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -919,25 +925,25 @@ class User(pulumi.CustomResource):
     def mobile_country_code(self) -> pulumi.Output[_builtins.str]:
         """
         Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-        * CN: Mainland China (+86)
-        * HK: hong Kong, China (+852)
-        * MO: Macau, China (+853)
-        * TW: Taiwan, China (+886)
-        * RU: Russian (+7)
-        * SG: Singapore (+65)
-        * MY: malaysia (+60)
-        * ID: Indonesia (+62)
-        * DE: Germany (+49)
-        * AU: Australia (+61)
-        * US: United States (+1)
-        * AE: dubai (+971)
-        * JP: Japan (+81) Introducing the Long-Range
-        * GB: United Kingdom (+44)
-        * IN: India (+91)
-        * KR: South Korea (+82)
-        * PH: philippines (+63)
-        * CH: Switzerland (+41)
-        * SE: Sweden (+46)
+        * `CN`: Mainland China (+86)
+        * `HK`: hong Kong, China (+852)
+        * `MO`: Macau, China (+853)
+        * `TW`: Taiwan, China (+886)
+        * `RU`: Russian (+7)
+        * `SG`: Singapore (+65)
+        * `MY`: malaysia (+60)
+        * `ID`: Indonesia (+62)
+        * `DE`: Germany (+49)
+        * `AU`: Australia (+61)
+        * `US`: United States (+1)
+        * `AE`: dubai (+971)
+        * `JP`: Japan (+81) Introducing the Long-Range
+        * `GB`: United Kingdom (+44)
+        * `IN`: India (+91)
+        * `KR`: South Korea (+82)
+        * `PH`: philippines (+63)
+        * `CH`: Switzerland (+41)
+        * `SE`: Sweden (+46)
         """
         return pulumi.get(self, "mobile_country_code")
 
@@ -954,10 +960,11 @@ class User(pulumi.CustomResource):
     def source(self) -> pulumi.Output[_builtins.str]:
         """
         Specify the New of the User That Created the Source. Valid Values:
-        * Local: Local User
-        * Ram: Ram User
+        * `Local`: Local User
+        * `Ram`: Ram User
         * AD: AD-authenticated User
         * LDAP: LDAP-authenticated User
+
         > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
         """
         return pulumi.get(self, "source")
@@ -984,7 +991,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The User ID.
+        (String) The User ID.
         """
         return pulumi.get(self, "user_id")
 

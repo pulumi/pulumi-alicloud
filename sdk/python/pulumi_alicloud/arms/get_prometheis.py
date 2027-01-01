@@ -83,7 +83,7 @@ class GetPrometheisResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Prometheus names.
+        (List) A list of Prometheus names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetPrometheisResult:
     @pulumi.getter
     def prometheis(self) -> Sequence['outputs.GetPrometheisPrometheiResult']:
         """
-        A list of Prometheus. Each element contains the following attributes:
+        A list of Prometheus.
         """
         return pulumi.get(self, "prometheis")
 
@@ -104,7 +104,7 @@ class GetPrometheisResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -112,7 +112,7 @@ class GetPrometheisResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the Prometheus.
+        (Map) The tag of the Prometheus.
         """
         return pulumi.get(self, "tags")
 
@@ -181,7 +181,7 @@ def get_prometheis(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
-    :param _builtins.bool enable_details: Whether to query details about the instance.
+    :param _builtins.bool enable_details: Whether to query details about the instance. Default Value: `false`.
     :param Sequence[_builtins.str] ids: A list of Prometheus IDs.
     :param _builtins.str name_regex: A regex string to filter results by Prometheus name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -255,7 +255,7 @@ def get_prometheis_output(enable_details: pulumi.Input[Optional[_builtins.bool]]
     ```
 
 
-    :param _builtins.bool enable_details: Whether to query details about the instance.
+    :param _builtins.bool enable_details: Whether to query details about the instance. Default Value: `false`.
     :param Sequence[_builtins.str] ids: A list of Prometheus IDs.
     :param _builtins.str name_regex: A regex string to filter results by Prometheus name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

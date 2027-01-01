@@ -134,7 +134,7 @@ class _AccessLogState:
         :param pulumi.Input[_builtins.str] sls_log_store_name: The name of the Log Store.
         :param pulumi.Input[_builtins.str] sls_project_name: The name of the Log Service project.
         :param pulumi.Input[_builtins.str] sls_region_id: The region ID of the Log Service project.
-        :param pulumi.Input[_builtins.str] status: Whether access log is enabled.
+        :param pulumi.Input[_builtins.str] status: (String) Whether access log is enabled.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -227,7 +227,7 @@ class _AccessLogState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether access log is enabled.
+        (String) Whether access log is enabled.
         """
         return pulumi.get(self, "status")
 
@@ -509,7 +509,7 @@ class AccessLog(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] sls_log_store_name: The name of the Log Store.
         :param pulumi.Input[_builtins.str] sls_project_name: The name of the Log Service project.
         :param pulumi.Input[_builtins.str] sls_region_id: The region ID of the Log Service project.
-        :param pulumi.Input[_builtins.str] status: Whether access log is enabled.
+        :param pulumi.Input[_builtins.str] status: (String) Whether access log is enabled.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -596,7 +596,7 @@ class AccessLog(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Whether access log is enabled.
+        (String) Whether access log is enabled.
         """
         return pulumi.get(self, "status")
 

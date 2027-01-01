@@ -12,14 +12,14 @@ namespace Pulumi.AliCloud.Cassandra
     /// <summary>
     /// Provides a Cassandra dataCenter resource supports replica set dataCenters only. The Cassandra provides stable, reliable, and automatic scalable database services.
     /// It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
-    /// You can see detail product introduction [here](https://www.alibabacloud.com/help/product/49055.htm).
+    /// You can see detail product introduction in the [Cassandra product documentation](https://www.alibabacloud.com/help/product/49055.htm).
     /// 
     /// &gt; **NOTE:** Available since v1.88.0.
     /// 
     /// &gt; **NOTE:**  Create a cassandra dataCenter need a clusterId,so need create a cassandra cluster first.
     /// 
     /// &gt; **NOTE:**  The following regions support create Vpc network Cassandra cluster.
-    /// The official website mark  more regions. Or you can call [DescribeRegions](https://help.aliyun.com/document_detail/157540.html).
+    /// The official website mark more regions. Or you can call [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/157540.html).
     /// 
     /// &gt; **NOTE:**  Create Cassandra dataCenter or change dataCenter type and storage would cost 30 minutes. Please make full preparation.
     /// 
@@ -87,13 +87,13 @@ namespace Pulumi.AliCloud.Cassandra
     public partial class DataCenter : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Auto renew of dataCenter-2,`True` or `False`. System default to `False`, valid when PayType = Subscription.
+        /// Auto renew of dataCenter-2,`True` or `False`. System default to `False`, valid when `PayType` = Subscription.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// Period of dataCenter-2 auto renew, if auto renew is `True`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when PayType = Subscription. Unit: month.
+        /// Period of dataCenter-2 auto renew, if auto renew is `True`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `PayType` = Subscription. Unit: month.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
@@ -104,6 +104,9 @@ namespace Pulumi.AliCloud.Cassandra
         [Output("clusterId")]
         public Output<string> ClusterId { get; private set; } = null!;
 
+        /// <summary>
+        /// (String) The ID of the Cassandra dataCenter.
+        /// </summary>
         [Output("dataCenterId")]
         public Output<string> DataCenterId { get; private set; } = null!;
 
@@ -122,11 +125,14 @@ namespace Pulumi.AliCloud.Cassandra
         public Output<int?> DiskSize { get; private set; } = null!;
 
         /// <summary>
-        /// The disk type of Cassandra dataCenter-2. Valid values are `CloudSsd`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`, LocalDisk size is fixed.
+        /// The disk type of Cassandra dataCenter-2. Valid values are `CloudSsd`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`, `LocalDisk` size is fixed.
         /// </summary>
         [Output("diskType")]
         public Output<string?> DiskType { get; private set; } = null!;
 
+        /// <summary>
+        /// Whether to enable public access. System default to `False`.
+        /// </summary>
         [Output("enablePublic")]
         public Output<bool?> EnablePublic { get; private set; } = null!;
 
@@ -137,7 +143,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The node count of Cassandra dataCenter-2, default to 2.
+        /// The node count of Cassandra dataCenter-2, default to `2`.
         /// </summary>
         [Output("nodeCount")]
         public Output<int> NodeCount { get; private set; } = null!;
@@ -148,20 +154,32 @@ namespace Pulumi.AliCloud.Cassandra
         [Output("payType")]
         public Output<string> PayType { get; private set; } = null!;
 
+        /// <summary>
+        /// The purchase period of the data center. Valid when `PayType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
+        /// <summary>
+        /// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `PayType` = Subscription.
+        /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
+        /// <summary>
+        /// (List) The public access points of the Cassandra dataCenter.
+        /// </summary>
         [Output("publicPoints")]
         public Output<ImmutableArray<string>> PublicPoints { get; private set; } = null!;
 
+        /// <summary>
+        /// (String) The status of the Cassandra dataCenter.
+        /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The VswitchId of dataCenter-2, mast different of vswitch_id(dc-1), can not empty.
+        /// The `VswitchId` of dataCenter-2, mast different of `VswitchId`(dc-1), can not empty.
         /// 
         /// &gt; **NOTE:** Now data_center_name,instance_type,node_count,disk_type,disk_size can be change. The others(auto_renew, AutoRenewPeriod and so on) will be supported in the furture.
         /// </summary>
@@ -169,7 +187,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Output<string> VswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// The Zone to launch the Cassandra dataCenter-2. If VswitchId is not empty, this ZoneId can be "" or consistent.
+        /// The Zone to launch the Cassandra dataCenter-2. If `VswitchId` is not empty, this `ZoneId` can be "" or consistent.
         /// </summary>
         [Output("zoneId")]
         public Output<string> ZoneId { get; private set; } = null!;
@@ -221,13 +239,13 @@ namespace Pulumi.AliCloud.Cassandra
     public sealed class DataCenterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Auto renew of dataCenter-2,`True` or `False`. System default to `False`, valid when PayType = Subscription.
+        /// Auto renew of dataCenter-2,`True` or `False`. System default to `False`, valid when `PayType` = Subscription.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Period of dataCenter-2 auto renew, if auto renew is `True`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when PayType = Subscription. Unit: month.
+        /// Period of dataCenter-2 auto renew, if auto renew is `True`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `PayType` = Subscription. Unit: month.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -253,11 +271,14 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<int>? DiskSize { get; set; }
 
         /// <summary>
-        /// The disk type of Cassandra dataCenter-2. Valid values are `CloudSsd`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`, LocalDisk size is fixed.
+        /// The disk type of Cassandra dataCenter-2. Valid values are `CloudSsd`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`, `LocalDisk` size is fixed.
         /// </summary>
         [Input("diskType")]
         public Input<string>? DiskType { get; set; }
 
+        /// <summary>
+        /// Whether to enable public access. System default to `False`.
+        /// </summary>
         [Input("enablePublic")]
         public Input<bool>? EnablePublic { get; set; }
 
@@ -268,7 +289,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<string> InstanceType { get; set; } = null!;
 
         /// <summary>
-        /// The node count of Cassandra dataCenter-2, default to 2.
+        /// The node count of Cassandra dataCenter-2, default to `2`.
         /// </summary>
         [Input("nodeCount", required: true)]
         public Input<int> NodeCount { get; set; } = null!;
@@ -279,14 +300,20 @@ namespace Pulumi.AliCloud.Cassandra
         [Input("payType", required: true)]
         public Input<string> PayType { get; set; } = null!;
 
+        /// <summary>
+        /// The purchase period of the data center. Valid when `PayType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
+        /// <summary>
+        /// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `PayType` = Subscription.
+        /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The VswitchId of dataCenter-2, mast different of vswitch_id(dc-1), can not empty.
+        /// The `VswitchId` of dataCenter-2, mast different of `VswitchId`(dc-1), can not empty.
         /// 
         /// &gt; **NOTE:** Now data_center_name,instance_type,node_count,disk_type,disk_size can be change. The others(auto_renew, AutoRenewPeriod and so on) will be supported in the furture.
         /// </summary>
@@ -294,7 +321,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<string> VswitchId { get; set; } = null!;
 
         /// <summary>
-        /// The Zone to launch the Cassandra dataCenter-2. If VswitchId is not empty, this ZoneId can be "" or consistent.
+        /// The Zone to launch the Cassandra dataCenter-2. If `VswitchId` is not empty, this `ZoneId` can be "" or consistent.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }
@@ -308,13 +335,13 @@ namespace Pulumi.AliCloud.Cassandra
     public sealed class DataCenterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Auto renew of dataCenter-2,`True` or `False`. System default to `False`, valid when PayType = Subscription.
+        /// Auto renew of dataCenter-2,`True` or `False`. System default to `False`, valid when `PayType` = Subscription.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Period of dataCenter-2 auto renew, if auto renew is `True`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when PayType = Subscription. Unit: month.
+        /// Period of dataCenter-2 auto renew, if auto renew is `True`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `PayType` = Subscription. Unit: month.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -325,6 +352,9 @@ namespace Pulumi.AliCloud.Cassandra
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
 
+        /// <summary>
+        /// (String) The ID of the Cassandra dataCenter.
+        /// </summary>
         [Input("dataCenterId")]
         public Input<string>? DataCenterId { get; set; }
 
@@ -343,11 +373,14 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<int>? DiskSize { get; set; }
 
         /// <summary>
-        /// The disk type of Cassandra dataCenter-2. Valid values are `CloudSsd`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`, LocalDisk size is fixed.
+        /// The disk type of Cassandra dataCenter-2. Valid values are `CloudSsd`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`, `LocalDisk` size is fixed.
         /// </summary>
         [Input("diskType")]
         public Input<string>? DiskType { get; set; }
 
+        /// <summary>
+        /// Whether to enable public access. System default to `False`.
+        /// </summary>
         [Input("enablePublic")]
         public Input<bool>? EnablePublic { get; set; }
 
@@ -358,7 +391,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The node count of Cassandra dataCenter-2, default to 2.
+        /// The node count of Cassandra dataCenter-2, default to `2`.
         /// </summary>
         [Input("nodeCount")]
         public Input<int>? NodeCount { get; set; }
@@ -369,25 +402,38 @@ namespace Pulumi.AliCloud.Cassandra
         [Input("payType")]
         public Input<string>? PayType { get; set; }
 
+        /// <summary>
+        /// The purchase period of the data center. Valid when `PayType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
+        /// <summary>
+        /// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `PayType` = Subscription.
+        /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         [Input("publicPoints")]
         private InputList<string>? _publicPoints;
+
+        /// <summary>
+        /// (List) The public access points of the Cassandra dataCenter.
+        /// </summary>
         public InputList<string> PublicPoints
         {
             get => _publicPoints ?? (_publicPoints = new InputList<string>());
             set => _publicPoints = value;
         }
 
+        /// <summary>
+        /// (String) The status of the Cassandra dataCenter.
+        /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The VswitchId of dataCenter-2, mast different of vswitch_id(dc-1), can not empty.
+        /// The `VswitchId` of dataCenter-2, mast different of `VswitchId`(dc-1), can not empty.
         /// 
         /// &gt; **NOTE:** Now data_center_name,instance_type,node_count,disk_type,disk_size can be change. The others(auto_renew, AutoRenewPeriod and so on) will be supported in the furture.
         /// </summary>
@@ -395,7 +441,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<string>? VswitchId { get; set; }
 
         /// <summary>
-        /// The Zone to launch the Cassandra dataCenter-2. If VswitchId is not empty, this ZoneId can be "" or consistent.
+        /// The Zone to launch the Cassandra dataCenter-2. If `VswitchId` is not empty, this `ZoneId` can be "" or consistent.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

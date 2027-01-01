@@ -17,14 +17,14 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
     public static final ServiceMeshNetworkArgs Empty = new ServiceMeshNetworkArgs();
 
     /**
-     * Security group ID
+     * (String) Security group ID
      * 
      */
     @Import(name="securityGroupId")
     private @Nullable Output<String> securityGroupId;
 
     /**
-     * @return Security group ID
+     * @return (String) Security group ID
      * 
      */
     public Optional<Output<String>> securityGroupId() {
@@ -88,7 +88,7 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupId Security group ID
+         * @param securityGroupId (String) Security group ID
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupId Security group ID
+         * @param securityGroupId (String) Security group ID
          * 
          * @return builder
          * 

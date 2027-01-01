@@ -60,7 +60,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of Domains. Each element contains the following attributes:
+        A list of Domains.
         """
         return pulumi.get(self, "domains")
 
@@ -96,7 +96,7 @@ class GetDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Domain names.
+        (List) A list of Domain names.
         """
         return pulumi.get(self, "names")
 
@@ -109,7 +109,7 @@ class GetDomainsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the domain name.
+        (String) The status of the domain name.
         """
         return pulumi.get(self, "status")
 

@@ -57,7 +57,7 @@ func LookupRdDefaultSyncList(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (
 
 // A collection of values returned by getRdDefaultSyncList.
 type LookupRdDefaultSyncListResult struct {
-	// The current list of synchronized resource directory folder ids.
+	// (List) The current list of synchronized resource directory folder ids.
 	FolderIds []string `pulumi:"folderIds"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
@@ -83,7 +83,7 @@ func (o LookupRdDefaultSyncListResultOutput) ToLookupRdDefaultSyncListResultOutp
 	return o
 }
 
-// The current list of synchronized resource directory folder ids.
+// (List) The current list of synchronized resource directory folder ids.
 func (o LookupRdDefaultSyncListResultOutput) FolderIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupRdDefaultSyncListResult) []string { return v.FolderIds }).(pulumi.StringArrayOutput)
 }

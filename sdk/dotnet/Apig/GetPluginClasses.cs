@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetPluginClassesResult
     {
         /// <summary>
-        /// A list of Plugin Class. Each element contains the following attributes:
+        /// A list of Plugin Class.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPluginClassesClassResult> Classes;
         public readonly bool? EnableDetails;
@@ -252,12 +252,12 @@ namespace Pulumi.AliCloud.Apig
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Plugin Classes.
+        /// (List) A list of name of Plugin Classes.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+        /// (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
         /// </summary>
         public readonly string? Type;
 

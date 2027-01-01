@@ -106,28 +106,28 @@ public class AutoSnapshotPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoSnapshotPolicyName);
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The file system type.
+     * The file system type. Valid values: `extreme`.
      * 
      */
     @Export(name="fileSystemType", refs={String.class}, tree="[0]")
     private Output<String> fileSystemType;
 
     /**
-     * @return The file system type.
+     * @return The file system type. Valid values: `extreme`.
      * 
      */
     public Output<String> fileSystemType() {
@@ -168,14 +168,14 @@ public class AutoSnapshotPolicy extends com.pulumi.resources.CustomResource {
         return this.retentionDays;
     }
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the automatic snapshot policy.
+     * @return (String) The status of the automatic snapshot policy.
      * 
      */
     public Output<String> status() {

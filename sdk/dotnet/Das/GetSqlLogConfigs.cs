@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Das
     public sealed class GetSqlLogConfigsResult
     {
         /// <summary>
-        /// A list of Sql Log Config Entries. Each element contains the following attributes:
+        /// A list of Sql Log Config Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSqlLogConfigsConfigResult> Configs;
         /// <summary>
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.Das
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the database instance.
+        /// (String) The ID of the database instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? OutputFile;

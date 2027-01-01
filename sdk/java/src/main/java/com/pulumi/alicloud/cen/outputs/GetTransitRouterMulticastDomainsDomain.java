@@ -11,12 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterMulticastDomainsDomain {
     /**
-     * @return The ID of the Transit Router Multicast Domain.
+     * @return (String) The ID of the CEN instance.
+     * 
+     */
+    private String cenId;
+    /**
+     * @return (String) The ID of the Transit Router Multicast Domain.
      * 
      */
     private String id;
     /**
-     * @return The status of the multicast domain. Valid Value: `Active`.
+     * @return (String) The ID of the region where the multicast domain is deployed.
+     * 
+     */
+    private String regionId;
+    /**
+     * @return The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
      * 
      */
     private String status;
@@ -26,7 +36,7 @@ public final class GetTransitRouterMulticastDomainsDomain {
      */
     private String transitRouterId;
     /**
-     * @return The description of the Transit Router Multicast Domain.
+     * @return (String) The description of the Transit Router Multicast Domain.
      * 
      */
     private String transitRouterMulticastDomainDescription;
@@ -36,21 +46,35 @@ public final class GetTransitRouterMulticastDomainsDomain {
      */
     private String transitRouterMulticastDomainId;
     /**
-     * @return The name of the Transit Router Multicast Domain.
+     * @return (String) The name of the Transit Router Multicast Domain.
      * 
      */
     private String transitRouterMulticastDomainName;
 
     private GetTransitRouterMulticastDomainsDomain() {}
     /**
-     * @return The ID of the Transit Router Multicast Domain.
+     * @return (String) The ID of the CEN instance.
+     * 
+     */
+    public String cenId() {
+        return this.cenId;
+    }
+    /**
+     * @return (String) The ID of the Transit Router Multicast Domain.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the multicast domain. Valid Value: `Active`.
+     * @return (String) The ID of the region where the multicast domain is deployed.
+     * 
+     */
+    public String regionId() {
+        return this.regionId;
+    }
+    /**
+     * @return The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
      * 
      */
     public String status() {
@@ -64,7 +88,7 @@ public final class GetTransitRouterMulticastDomainsDomain {
         return this.transitRouterId;
     }
     /**
-     * @return The description of the Transit Router Multicast Domain.
+     * @return (String) The description of the Transit Router Multicast Domain.
      * 
      */
     public String transitRouterMulticastDomainDescription() {
@@ -78,7 +102,7 @@ public final class GetTransitRouterMulticastDomainsDomain {
         return this.transitRouterMulticastDomainId;
     }
     /**
-     * @return The name of the Transit Router Multicast Domain.
+     * @return (String) The name of the Transit Router Multicast Domain.
      * 
      */
     public String transitRouterMulticastDomainName() {
@@ -94,7 +118,9 @@ public final class GetTransitRouterMulticastDomainsDomain {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String cenId;
         private String id;
+        private String regionId;
         private String status;
         private String transitRouterId;
         private String transitRouterMulticastDomainDescription;
@@ -103,7 +129,9 @@ public final class GetTransitRouterMulticastDomainsDomain {
         public Builder() {}
         public Builder(GetTransitRouterMulticastDomainsDomain defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.cenId = defaults.cenId;
     	      this.id = defaults.id;
+    	      this.regionId = defaults.regionId;
     	      this.status = defaults.status;
     	      this.transitRouterId = defaults.transitRouterId;
     	      this.transitRouterMulticastDomainDescription = defaults.transitRouterMulticastDomainDescription;
@@ -112,11 +140,27 @@ public final class GetTransitRouterMulticastDomainsDomain {
         }
 
         @CustomType.Setter
+        public Builder cenId(String cenId) {
+            if (cenId == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterMulticastDomainsDomain", "cenId");
+            }
+            this.cenId = cenId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetTransitRouterMulticastDomainsDomain", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder regionId(String regionId) {
+            if (regionId == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterMulticastDomainsDomain", "regionId");
+            }
+            this.regionId = regionId;
             return this;
         }
         @CustomType.Setter
@@ -161,7 +205,9 @@ public final class GetTransitRouterMulticastDomainsDomain {
         }
         public GetTransitRouterMulticastDomainsDomain build() {
             final var _resultValue = new GetTransitRouterMulticastDomainsDomain();
+            _resultValue.cenId = cenId;
             _resultValue.id = id;
+            _resultValue.regionId = regionId;
             _resultValue.status = status;
             _resultValue.transitRouterId = transitRouterId;
             _resultValue.transitRouterMulticastDomainDescription = transitRouterMulticastDomainDescription;

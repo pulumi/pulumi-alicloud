@@ -83,7 +83,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Bandwidth Package names.
+        (List) A list of Bandwidth Package names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def packages(self) -> Sequence['outputs.GetBandwidthPackagesPackageResult']:
         """
-        A list of Ga Bandwidth Packages. Each element contains the following attributes:
+        A list of Ga Bandwidth Packages.
         """
         return pulumi.get(self, "packages")
 
@@ -104,7 +104,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the bandwidth plan.
+        (String) The status of the bandwidth plan.
         """
         return pulumi.get(self, "status")
 
@@ -112,7 +112,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the bandwidth packet. China station only supports return to basic.
+        (String) The type of the bandwidth packet. China station only supports return to basic.
         """
         return pulumi.get(self, "type")
 

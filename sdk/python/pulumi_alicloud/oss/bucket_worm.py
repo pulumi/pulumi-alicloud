@@ -88,12 +88,12 @@ class _BucketWormState:
         Input properties used for looking up and filtering BucketWorm resources.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.int] retention_period_in_days: The specified number of days to retain the Object.
         :param pulumi.Input[_builtins.str] status: The status of the compliance retention policy. Optional values:
                - `InProgress`: After a compliance retention policy is created, the policy is in the InProgress status by default, and the validity period of this status is 24 hours.
                - `Locked`: The compliance retention policy is Locked.
-        :param pulumi.Input[_builtins.str] worm_id: The ID of the retention policy.
+        :param pulumi.Input[_builtins.str] worm_id: (String) The ID of the retention policy.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -122,7 +122,7 @@ class _BucketWormState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -160,7 +160,7 @@ class _BucketWormState:
     @pulumi.getter(name="wormId")
     def worm_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the retention policy.
+        (String) The ID of the retention policy.
         """
         return pulumi.get(self, "worm_id")
 
@@ -340,12 +340,12 @@ class BucketWorm(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.int] retention_period_in_days: The specified number of days to retain the Object.
         :param pulumi.Input[_builtins.str] status: The status of the compliance retention policy. Optional values:
                - `InProgress`: After a compliance retention policy is created, the policy is in the InProgress status by default, and the validity period of this status is 24 hours.
                - `Locked`: The compliance retention policy is Locked.
-        :param pulumi.Input[_builtins.str] worm_id: The ID of the retention policy.
+        :param pulumi.Input[_builtins.str] worm_id: (String) The ID of the retention policy.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -386,7 +386,7 @@ class BucketWorm(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -412,7 +412,7 @@ class BucketWorm(pulumi.CustomResource):
     @pulumi.getter(name="wormId")
     def worm_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the retention policy.
+        (String) The ID of the retention policy.
         """
         return pulumi.get(self, "worm_id")
 

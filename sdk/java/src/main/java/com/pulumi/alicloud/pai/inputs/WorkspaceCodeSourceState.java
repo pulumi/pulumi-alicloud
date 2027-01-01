@@ -5,6 +5,7 @@ package com.pulumi.alicloud.pai.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,8 +18,8 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
 
     /**
      * Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      * 
      */
     @Import(name="accessibility")
@@ -26,12 +27,27 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
 
     /**
      * @return Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      * 
      */
     public Optional<Output<String>> accessibility() {
         return Optional.ofNullable(this.accessibility);
+    }
+
+    /**
+     * The clone type of the code. Defaults to `0`. Valid values:
+     * 
+     */
+    @Import(name="cloneType")
+    private @Nullable Output<Integer> cloneType;
+
+    /**
+     * @return The clone type of the code. Defaults to `0`. Valid values:
+     * 
+     */
+    public Optional<Output<Integer>> cloneType() {
+        return Optional.ofNullable(this.cloneType);
     }
 
     /**
@@ -110,14 +126,14 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -188,6 +204,7 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
 
     private WorkspaceCodeSourceState(WorkspaceCodeSourceState $) {
         this.accessibility = $.accessibility;
+        this.cloneType = $.cloneType;
         this.codeBranch = $.codeBranch;
         this.codeCommit = $.codeCommit;
         this.codeRepo = $.codeRepo;
@@ -220,8 +237,8 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
 
         /**
          * @param accessibility Visibility of the code configuration, possible values:
-         * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-         * - PUBLIC: In this workspace, it is visible to everyone.
+         * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+         * - `PUBLIC`: In this workspace, it is visible to everyone.
          * 
          * @return builder
          * 
@@ -233,14 +250,35 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
 
         /**
          * @param accessibility Visibility of the code configuration, possible values:
-         * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-         * - PUBLIC: In this workspace, it is visible to everyone.
+         * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+         * - `PUBLIC`: In this workspace, it is visible to everyone.
          * 
          * @return builder
          * 
          */
         public Builder accessibility(String accessibility) {
             return accessibility(Output.of(accessibility));
+        }
+
+        /**
+         * @param cloneType The clone type of the code. Defaults to `0`. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cloneType(@Nullable Output<Integer> cloneType) {
+            $.cloneType = cloneType;
+            return this;
+        }
+
+        /**
+         * @param cloneType The clone type of the code. Defaults to `0`. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cloneType(Integer cloneType) {
+            return cloneType(Output.of(cloneType));
         }
 
         /**
@@ -349,7 +387,7 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -360,7 +398,7 @@ public final class WorkspaceCodeSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 

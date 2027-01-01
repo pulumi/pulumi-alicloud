@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the Api Gateway Models of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0.
         /// 
         /// ## Example Usage
         /// 
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the Api Gateway Models of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0.
         /// 
         /// ## Example Usage
         /// 
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the Api Gateway Models of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0.
         /// 
         /// ## Example Usage
         /// 
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class GetModelsResult
     {
         /// <summary>
-        /// The group of the model belongs to.
+        /// (String) The group of the model belongs to.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
@@ -253,16 +253,16 @@ namespace Pulumi.AliCloud.ApiGateway
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of the Model.
+        /// (String) The name of the Model.
         /// </summary>
         public readonly string? ModelName;
         /// <summary>
-        /// A list of Api Gateway Models. Each element contains the following attributes:
+        /// A list of Api Gateway Models.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetModelsModelResult> Models;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Model names.
+        /// (List) A list of Model names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

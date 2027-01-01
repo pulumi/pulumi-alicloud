@@ -48,7 +48,7 @@ class GetDatabasesResult:
     @pulumi.getter
     def databases(self) -> Sequence['outputs.GetDatabasesDatabaseResult']:
         """
-        A list of PolarDB cluster databases. Each element contains the following attributes:
+        A list of PolarDB cluster databases.
         """
         return pulumi.get(self, "databases")
 
@@ -74,7 +74,7 @@ class GetDatabasesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        database name of the cluster.
+        (List) database name of the cluster.
         """
         return pulumi.get(self, "names")
 

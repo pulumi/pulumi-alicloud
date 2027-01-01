@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageResult
     {
         /// <summary>
-        /// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+        /// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The ID of the cross-region acceleration bandwidth plan.
+        /// (String) The ID of the cross-region acceleration bandwidth plan.
         /// </summary>
         public readonly string InstanceId;
 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleConditionConfigExpressEscalationResult
     {
         /// <summary>
-        /// Raw Expression.
+        /// (String) Raw Expression.
         /// </summary>
         public readonly string RawExpression;
         /// <summary>
-        /// Severity Level.
+        /// (String, Available since 待发布) Trigger severity level.
         /// </summary>
         public readonly string Severity;
         /// <summary>
-        /// Consecutive Trigger Count.
+        /// (Int) Consecutive Trigger Count.
         /// </summary>
         public readonly int Times;
 

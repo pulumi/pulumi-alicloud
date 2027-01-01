@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionTracingConfigResult
     {
         /// <summary>
-        /// Tracing parameters.
+        /// (Map) Tracing parameters.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Params;
         /// <summary>
-        /// The tracing protocol type. Currently, only Jaeger is supported.
+        /// (String) The tracing protocol type. Currently, only Jaeger is supported.
         /// </summary>
         public readonly string Type;
 

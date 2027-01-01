@@ -93,24 +93,30 @@ class GetVpcEndpointConnectionsConnectionResult(dict):
     def __init__(__self__, *,
                  bandwidth: _builtins.int,
                  endpoint_id: _builtins.str,
+                 endpoint_owner_id: _builtins.int,
                  id: _builtins.str,
-                 status: _builtins.str):
+                 status: _builtins.str,
+                 traffic_control_mode: _builtins.str):
         """
-        :param _builtins.int bandwidth: The Bandwidth.
+        :param _builtins.int bandwidth: (Int) The Bandwidth.
         :param _builtins.str endpoint_id: The ID of the Vpc Endpoint.
-        :param _builtins.str id: The ID of the Vpc Endpoint Connection.
+        :param _builtins.int endpoint_owner_id: The endpoint owner id.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint Connection.
         :param _builtins.str status: The status of Vpc Endpoint Connection. Valid Values: `Connected`, `Connecting`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting`, `Pending` and `ServiceDeleted`.
+        :param _builtins.str traffic_control_mode: (String) The traffic control mode of the endpoint connection.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "endpoint_id", endpoint_id)
+        pulumi.set(__self__, "endpoint_owner_id", endpoint_owner_id)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "traffic_control_mode", traffic_control_mode)
 
     @_builtins.property
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The Bandwidth.
+        (Int) The Bandwidth.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -123,10 +129,18 @@ class GetVpcEndpointConnectionsConnectionResult(dict):
         return pulumi.get(self, "endpoint_id")
 
     @_builtins.property
+    @pulumi.getter(name="endpointOwnerId")
+    def endpoint_owner_id(self) -> _builtins.int:
+        """
+        The endpoint owner id.
+        """
+        return pulumi.get(self, "endpoint_owner_id")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint Connection.
+        (String) The ID of the Vpc Endpoint Connection.
         """
         return pulumi.get(self, "id")
 
@@ -138,6 +152,14 @@ class GetVpcEndpointConnectionsConnectionResult(dict):
         """
         return pulumi.get(self, "status")
 
+    @_builtins.property
+    @pulumi.getter(name="trafficControlMode")
+    def traffic_control_mode(self) -> _builtins.str:
+        """
+        (String) The traffic control mode of the endpoint connection.
+        """
+        return pulumi.get(self, "traffic_control_mode")
+
 
 @pulumi.output_type
 class GetVpcEndpointServiceResourcesResourceResult(dict):
@@ -146,9 +168,9 @@ class GetVpcEndpointServiceResourcesResourceResult(dict):
                  resource_id: _builtins.str,
                  resource_type: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Vpc Endpoint Service Resource.
-        :param _builtins.str resource_id: The ID of Resource.
-        :param _builtins.str resource_type: The type of Resource.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint Service Resource.
+        :param _builtins.str resource_id: (String) The ID of Resource.
+        :param _builtins.str resource_type: (String) The type of Resource.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "resource_id", resource_id)
@@ -158,7 +180,7 @@ class GetVpcEndpointServiceResourcesResourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint Service Resource.
+        (String) The ID of the Vpc Endpoint Service Resource.
         """
         return pulumi.get(self, "id")
 
@@ -166,7 +188,7 @@ class GetVpcEndpointServiceResourcesResourceResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The ID of Resource.
+        (String) The ID of Resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -174,7 +196,7 @@ class GetVpcEndpointServiceResourcesResourceResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of Resource.
+        (String) The type of Resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -183,21 +205,32 @@ class GetVpcEndpointServiceResourcesResourceResult(dict):
 class GetVpcEndpointServiceUsersUserResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
+                 user_arn: _builtins.str,
                  user_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Vpc Endpoint Service User.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint Service User. The value is formulated as `<service_id>:<user_id>` for entries with a `user_id`, or `<service_id>::<user_arn>` for pure ARN entries such as `*`.
+        :param _builtins.str user_arn: The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
         :param _builtins.str user_id: The Id of Ram User.
         """
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "user_arn", user_arn)
         pulumi.set(__self__, "user_id", user_id)
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint Service User.
+        (String) The ID of the Vpc Endpoint Service User. The value is formulated as `<service_id>:<user_id>` for entries with a `user_id`, or `<service_id>::<user_arn>` for pure ARN entries such as `*`.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="userArn")
+    def user_arn(self) -> _builtins.str:
+        """
+        The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+        """
+        return pulumi.get(self, "user_arn")
 
     @_builtins.property
     @pulumi.getter(name="userId")
@@ -223,12 +256,12 @@ class GetVpcEndpointServicesServiceResult(dict):
                  vpc_endpoint_service_name: _builtins.str):
         """
         :param _builtins.bool auto_accept_connection: Specifies whether to automatically accept endpoint connection requests. Valid values: : `true`, `false`.
-        :param _builtins.int connect_bandwidth: The default maximum bandwidth of the endpoint connection.
-        :param _builtins.str id: The ID of the Vpc Endpoint Service.
+        :param _builtins.int connect_bandwidth: (Int) The default maximum bandwidth of the endpoint connection.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint Service.
         :param _builtins.str service_business_status: The service state of the endpoint service. Default value: `Normal`. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
-        :param _builtins.str service_description: The description of the endpoint service.
-        :param _builtins.str service_domain: The domain name of the endpoint service.
-        :param _builtins.str service_id: The ID of the endpoint service.
+        :param _builtins.str service_description: (String) The description of the endpoint service.
+        :param _builtins.str service_domain: (String) The domain name of the endpoint service.
+        :param _builtins.str service_id: (String) The ID of the endpoint service.
         :param _builtins.str status: The state of the endpoint service. Valid values: `Active`, `Creating`, `Deleted`, `Deleting` and `Pending`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str vpc_endpoint_service_name: The name of the endpoint service.
@@ -256,7 +289,7 @@ class GetVpcEndpointServicesServiceResult(dict):
     @pulumi.getter(name="connectBandwidth")
     def connect_bandwidth(self) -> _builtins.int:
         """
-        The default maximum bandwidth of the endpoint connection.
+        (Int) The default maximum bandwidth of the endpoint connection.
         """
         return pulumi.get(self, "connect_bandwidth")
 
@@ -264,7 +297,7 @@ class GetVpcEndpointServicesServiceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint Service.
+        (String) The ID of the Vpc Endpoint Service.
         """
         return pulumi.get(self, "id")
 
@@ -280,7 +313,7 @@ class GetVpcEndpointServicesServiceResult(dict):
     @pulumi.getter(name="serviceDescription")
     def service_description(self) -> _builtins.str:
         """
-        The description of the endpoint service.
+        (String) The description of the endpoint service.
         """
         return pulumi.get(self, "service_description")
 
@@ -288,7 +321,7 @@ class GetVpcEndpointServicesServiceResult(dict):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> _builtins.str:
         """
-        The domain name of the endpoint service.
+        (String) The domain name of the endpoint service.
         """
         return pulumi.get(self, "service_domain")
 
@@ -296,7 +329,7 @@ class GetVpcEndpointServicesServiceResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        The ID of the endpoint service.
+        (String) The ID of the endpoint service.
         """
         return pulumi.get(self, "service_id")
 
@@ -336,13 +369,13 @@ class GetVpcEndpointZonesZoneResult(dict):
                  zone_domain: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str eni_id: Terminal node network card.
-        :param _builtins.str eni_ip: IP address of the terminal node network card.
-        :param _builtins.str id: The ID of the Vpc Endpoint Zone.
+        :param _builtins.str eni_id: (String) Terminal node network card.
+        :param _builtins.str eni_ip: (String) IP address of the terminal node network card.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint Zone.
         :param _builtins.str status: The Status of Vpc Endpoint Zone. Valid Values: `Connected`, `Connecting`, `Creating`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting` and `Wait`.
-        :param _builtins.str vswitch_id: The vSwitch id.
-        :param _builtins.str zone_domain: The Zone Domain.
-        :param _builtins.str zone_id: The Zone Id.
+        :param _builtins.str vswitch_id: (String) The vSwitch id.
+        :param _builtins.str zone_domain: (String) The Zone Domain.
+        :param _builtins.str zone_id: (String) The Zone Id.
         """
         pulumi.set(__self__, "eni_id", eni_id)
         pulumi.set(__self__, "eni_ip", eni_ip)
@@ -356,7 +389,7 @@ class GetVpcEndpointZonesZoneResult(dict):
     @pulumi.getter(name="eniId")
     def eni_id(self) -> _builtins.str:
         """
-        Terminal node network card.
+        (String) Terminal node network card.
         """
         return pulumi.get(self, "eni_id")
 
@@ -364,7 +397,7 @@ class GetVpcEndpointZonesZoneResult(dict):
     @pulumi.getter(name="eniIp")
     def eni_ip(self) -> _builtins.str:
         """
-        IP address of the terminal node network card.
+        (String) IP address of the terminal node network card.
         """
         return pulumi.get(self, "eni_ip")
 
@@ -372,7 +405,7 @@ class GetVpcEndpointZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint Zone.
+        (String) The ID of the Vpc Endpoint Zone.
         """
         return pulumi.get(self, "id")
 
@@ -388,7 +421,7 @@ class GetVpcEndpointZonesZoneResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vSwitch id.
+        (String) The vSwitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -396,7 +429,7 @@ class GetVpcEndpointZonesZoneResult(dict):
     @pulumi.getter(name="zoneDomain")
     def zone_domain(self) -> _builtins.str:
         """
-        The Zone Domain.
+        (String) The Zone Domain.
         """
         return pulumi.get(self, "zone_domain")
 
@@ -404,7 +437,7 @@ class GetVpcEndpointZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone Id.
+        (String) The Zone Id.
         """
         return pulumi.get(self, "zone_id")
 
@@ -427,17 +460,17 @@ class GetVpcEndpointsEndpointResult(dict):
                  vpc_endpoint_name: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.int bandwidth: The Bandwidth.
-        :param _builtins.str connection_status: The status of Connection.
-        :param _builtins.str endpoint_business_status: The status of Endpoint Business.
-        :param _builtins.str endpoint_description: The description of Vpc Endpoint.
-        :param _builtins.str endpoint_domain: The Endpoint Domain.
-        :param _builtins.str endpoint_id: The ID of the Vpc Endpoint.
-        :param _builtins.str id: The ID of the Vpc Endpoint.
-        :param Sequence[_builtins.str] security_group_ids: The security group associated with the terminal node network card.
-        :param _builtins.str service_id: The terminal node service associated with the terminal node.
+        :param _builtins.int bandwidth: (Int) The Bandwidth.
+        :param _builtins.str connection_status: The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
+        :param _builtins.str endpoint_business_status: (String) The status of Endpoint Business.
+        :param _builtins.str endpoint_description: (String) The description of Vpc Endpoint.
+        :param _builtins.str endpoint_domain: (String) The Endpoint Domain.
+        :param _builtins.str endpoint_id: (String) The ID of the Vpc Endpoint.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint.
+        :param Sequence[_builtins.str] security_group_ids: (List) The security group associated with the terminal node network card.
+        :param _builtins.str service_id: (String) The terminal node service associated with the terminal node.
         :param _builtins.str service_name: The name of the terminal node service associated with the terminal node.
-        :param _builtins.str status: The status of Vpc Endpoint.
+        :param _builtins.str status: The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
         :param Mapping[str, _builtins.str] tags: Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
         :param _builtins.str vpc_endpoint_name: The name of Vpc Endpoint.
         :param _builtins.str vpc_id: The private network to which the terminal node belongs..
@@ -461,7 +494,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The Bandwidth.
+        (Int) The Bandwidth.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -469,7 +502,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="connectionStatus")
     def connection_status(self) -> _builtins.str:
         """
-        The status of Connection.
+        The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
         """
         return pulumi.get(self, "connection_status")
 
@@ -477,7 +510,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointBusinessStatus")
     def endpoint_business_status(self) -> _builtins.str:
         """
-        The status of Endpoint Business.
+        (String) The status of Endpoint Business.
         """
         return pulumi.get(self, "endpoint_business_status")
 
@@ -485,7 +518,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointDescription")
     def endpoint_description(self) -> _builtins.str:
         """
-        The description of Vpc Endpoint.
+        (String) The description of Vpc Endpoint.
         """
         return pulumi.get(self, "endpoint_description")
 
@@ -493,7 +526,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointDomain")
     def endpoint_domain(self) -> _builtins.str:
         """
-        The Endpoint Domain.
+        (String) The Endpoint Domain.
         """
         return pulumi.get(self, "endpoint_domain")
 
@@ -501,7 +534,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint.
+        (String) The ID of the Vpc Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -509,7 +542,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint.
+        (String) The ID of the Vpc Endpoint.
         """
         return pulumi.get(self, "id")
 
@@ -517,7 +550,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        The security group associated with the terminal node network card.
+        (List) The security group associated with the terminal node network card.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -525,7 +558,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        The terminal node service associated with the terminal node.
+        (String) The terminal node service associated with the terminal node.
         """
         return pulumi.get(self, "service_id")
 
@@ -541,7 +574,7 @@ class GetVpcEndpointsEndpointResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of Vpc Endpoint.
+        The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
         """
         return pulumi.get(self, "status")
 

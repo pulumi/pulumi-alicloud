@@ -228,21 +228,21 @@ type ClusterV2 struct {
 	ClusterMode pulumi.StringPtrOutput `pulumi:"clusterMode"`
 	// The name of the cluster.
 	ClusterName pulumi.StringPtrOutput `pulumi:"clusterName"`
-	// (Available since v1.288.0) The status of the cluster.
+	// (String, Available since v1.288.0) The status of the cluster.
 	ClusterStatus pulumi.StringOutput `pulumi:"clusterStatus"`
 	// The ID of the virtual private cloud (VPC) in which the cluster resides.
 	ClusterVpcId pulumi.StringPtrOutput `pulumi:"clusterVpcId"`
 	// The ID of the vSwitch that you want the cluster to use. The vSwitch must reside in the VPC that is specified by the `ClusterVpcId` parameter.
 	// You can call the [DescribeVpcs](https://www.alibabacloud.com/help/en/doc-detail/448581.html) operation to query information about the created VPCs and vSwitches.
 	ClusterVswitchId pulumi.StringPtrOutput `pulumi:"clusterVswitchId"`
-	// The time when the cluster was created.
+	// (String) The time when the cluster was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable deletion protection for the cluster. Valid values:
 	//
 	// - true
 	// - false
 	DeletionProtection pulumi.BoolPtrOutput `pulumi:"deletionProtection"`
-	// (Available since v1.288.0) The version of the E-HPC cluster.
+	// (String, Available since v1.288.0) The version of the E-HPC cluster.
 	EhpcVersion pulumi.StringOutput `pulumi:"ehpcVersion"`
 	// Specifies whether to enable auto scale-in for the cluster. Valid values:
 	//
@@ -265,11 +265,11 @@ type ClusterV2 struct {
 	IsEnterpriseSecurityGroup pulumi.BoolPtrOutput `pulumi:"isEnterpriseSecurityGroup"`
 	// The configurations of the cluster management node. See `manager` below.
 	Manager ClusterV2ManagerPtrOutput `pulumi:"manager"`
-	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
 	MaxCoreCount pulumi.IntOutput `pulumi:"maxCoreCount"`
-	// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+	// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
 	MaxCount pulumi.IntOutput `pulumi:"maxCount"`
-	// (Available since v1.288.0) The time when the cluster was modified.
+	// (String, Available since v1.288.0) The time when the cluster was modified.
 	ModifyTime pulumi.StringOutput `pulumi:"modifyTime"`
 	// The monitoring configuration of the cluster. See `monitorSpec` below.
 	MonitorSpec ClusterV2MonitorSpecOutput `pulumi:"monitorSpec"`
@@ -360,21 +360,21 @@ type clusterV2State struct {
 	ClusterMode *string `pulumi:"clusterMode"`
 	// The name of the cluster.
 	ClusterName *string `pulumi:"clusterName"`
-	// (Available since v1.288.0) The status of the cluster.
+	// (String, Available since v1.288.0) The status of the cluster.
 	ClusterStatus *string `pulumi:"clusterStatus"`
 	// The ID of the virtual private cloud (VPC) in which the cluster resides.
 	ClusterVpcId *string `pulumi:"clusterVpcId"`
 	// The ID of the vSwitch that you want the cluster to use. The vSwitch must reside in the VPC that is specified by the `ClusterVpcId` parameter.
 	// You can call the [DescribeVpcs](https://www.alibabacloud.com/help/en/doc-detail/448581.html) operation to query information about the created VPCs and vSwitches.
 	ClusterVswitchId *string `pulumi:"clusterVswitchId"`
-	// The time when the cluster was created.
+	// (String) The time when the cluster was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable deletion protection for the cluster. Valid values:
 	//
 	// - true
 	// - false
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// (Available since v1.288.0) The version of the E-HPC cluster.
+	// (String, Available since v1.288.0) The version of the E-HPC cluster.
 	EhpcVersion *string `pulumi:"ehpcVersion"`
 	// Specifies whether to enable auto scale-in for the cluster. Valid values:
 	//
@@ -397,11 +397,11 @@ type clusterV2State struct {
 	IsEnterpriseSecurityGroup *bool `pulumi:"isEnterpriseSecurityGroup"`
 	// The configurations of the cluster management node. See `manager` below.
 	Manager *ClusterV2Manager `pulumi:"manager"`
-	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
 	MaxCoreCount *int `pulumi:"maxCoreCount"`
-	// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+	// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
 	MaxCount *int `pulumi:"maxCount"`
-	// (Available since v1.288.0) The time when the cluster was modified.
+	// (String, Available since v1.288.0) The time when the cluster was modified.
 	ModifyTime *string `pulumi:"modifyTime"`
 	// The monitoring configuration of the cluster. See `monitorSpec` below.
 	MonitorSpec *ClusterV2MonitorSpec `pulumi:"monitorSpec"`
@@ -446,21 +446,21 @@ type ClusterV2State struct {
 	ClusterMode pulumi.StringPtrInput
 	// The name of the cluster.
 	ClusterName pulumi.StringPtrInput
-	// (Available since v1.288.0) The status of the cluster.
+	// (String, Available since v1.288.0) The status of the cluster.
 	ClusterStatus pulumi.StringPtrInput
 	// The ID of the virtual private cloud (VPC) in which the cluster resides.
 	ClusterVpcId pulumi.StringPtrInput
 	// The ID of the vSwitch that you want the cluster to use. The vSwitch must reside in the VPC that is specified by the `ClusterVpcId` parameter.
 	// You can call the [DescribeVpcs](https://www.alibabacloud.com/help/en/doc-detail/448581.html) operation to query information about the created VPCs and vSwitches.
 	ClusterVswitchId pulumi.StringPtrInput
-	// The time when the cluster was created.
+	// (String) The time when the cluster was created.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable deletion protection for the cluster. Valid values:
 	//
 	// - true
 	// - false
 	DeletionProtection pulumi.BoolPtrInput
-	// (Available since v1.288.0) The version of the E-HPC cluster.
+	// (String, Available since v1.288.0) The version of the E-HPC cluster.
 	EhpcVersion pulumi.StringPtrInput
 	// Specifies whether to enable auto scale-in for the cluster. Valid values:
 	//
@@ -483,11 +483,11 @@ type ClusterV2State struct {
 	IsEnterpriseSecurityGroup pulumi.BoolPtrInput
 	// The configurations of the cluster management node. See `manager` below.
 	Manager ClusterV2ManagerPtrInput
-	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
 	MaxCoreCount pulumi.IntPtrInput
-	// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+	// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
 	MaxCount pulumi.IntPtrInput
-	// (Available since v1.288.0) The time when the cluster was modified.
+	// (String, Available since v1.288.0) The time when the cluster was modified.
 	ModifyTime pulumi.StringPtrInput
 	// The monitoring configuration of the cluster. See `monitorSpec` below.
 	MonitorSpec ClusterV2MonitorSpecPtrInput
@@ -573,9 +573,9 @@ type clusterV2Args struct {
 	IsEnterpriseSecurityGroup *bool `pulumi:"isEnterpriseSecurityGroup"`
 	// The configurations of the cluster management node. See `manager` below.
 	Manager *ClusterV2Manager `pulumi:"manager"`
-	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
 	MaxCoreCount *int `pulumi:"maxCoreCount"`
-	// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+	// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
 	MaxCount *int `pulumi:"maxCount"`
 	// The monitoring configuration of the cluster. See `monitorSpec` below.
 	MonitorSpec *ClusterV2MonitorSpec `pulumi:"monitorSpec"`
@@ -652,9 +652,9 @@ type ClusterV2Args struct {
 	IsEnterpriseSecurityGroup pulumi.BoolPtrInput
 	// The configurations of the cluster management node. See `manager` below.
 	Manager ClusterV2ManagerPtrInput
-	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+	// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
 	MaxCoreCount pulumi.IntPtrInput
-	// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+	// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
 	MaxCount pulumi.IntPtrInput
 	// The monitoring configuration of the cluster. See `monitorSpec` below.
 	MonitorSpec ClusterV2MonitorSpecPtrInput
@@ -812,7 +812,7 @@ func (o ClusterV2Output) ClusterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.StringPtrOutput { return v.ClusterName }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.288.0) The status of the cluster.
+// (String, Available since v1.288.0) The status of the cluster.
 func (o ClusterV2Output) ClusterStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.StringOutput { return v.ClusterStatus }).(pulumi.StringOutput)
 }
@@ -828,7 +828,7 @@ func (o ClusterV2Output) ClusterVswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.StringPtrOutput { return v.ClusterVswitchId }).(pulumi.StringPtrOutput)
 }
 
-// The time when the cluster was created.
+// (String) The time when the cluster was created.
 func (o ClusterV2Output) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -841,7 +841,7 @@ func (o ClusterV2Output) DeletionProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.BoolPtrOutput { return v.DeletionProtection }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.288.0) The version of the E-HPC cluster.
+// (String, Available since v1.288.0) The version of the E-HPC cluster.
 func (o ClusterV2Output) EhpcVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.StringOutput { return v.EhpcVersion }).(pulumi.StringOutput)
 }
@@ -885,17 +885,17 @@ func (o ClusterV2Output) Manager() ClusterV2ManagerPtrOutput {
 	return o.ApplyT(func(v *ClusterV2) ClusterV2ManagerPtrOutput { return v.Manager }).(ClusterV2ManagerPtrOutput)
 }
 
-// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
 func (o ClusterV2Output) MaxCoreCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.IntOutput { return v.MaxCoreCount }).(pulumi.IntOutput)
 }
 
-// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
 func (o ClusterV2Output) MaxCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.IntOutput { return v.MaxCount }).(pulumi.IntOutput)
 }
 
-// (Available since v1.288.0) The time when the cluster was modified.
+// (String, Available since v1.288.0) The time when the cluster was modified.
 func (o ClusterV2Output) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterV2) pulumi.StringOutput { return v.ModifyTime }).(pulumi.StringOutput)
 }

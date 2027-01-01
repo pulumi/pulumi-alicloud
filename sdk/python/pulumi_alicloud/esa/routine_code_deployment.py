@@ -100,7 +100,7 @@ class _RoutineCodeDeploymentState:
         Input properties used for looking up and filtering RoutineCodeDeployment resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['RoutineCodeDeploymentCodeVersionArgs']]] code_versions: The list of code versions and their traffic percentages. At most two versions are supported, and the percentages must sum to 100. See `code_versions` below.
-        :param pulumi.Input[_builtins.str] deployment_id: The ID of the deployment record.
+        :param pulumi.Input[_builtins.str] deployment_id: (String) The ID of the deployment record.
         :param pulumi.Input[_builtins.str] env: The target environment. Valid values: `staging`, `production`.
         :param pulumi.Input[_builtins.str] routine_name: The name of the routine to deploy.
         :param pulumi.Input[_builtins.str] strategy: The deployment strategy. Valid values: `percentage`. Default value: `percentage`.
@@ -132,7 +132,7 @@ class _RoutineCodeDeploymentState:
     @pulumi.getter(name="deploymentId")
     def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the deployment record.
+        (String) The ID of the deployment record.
         """
         return pulumi.get(self, "deployment_id")
 
@@ -355,7 +355,7 @@ class RoutineCodeDeployment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['RoutineCodeDeploymentCodeVersionArgs', 'RoutineCodeDeploymentCodeVersionArgsDict', 'outputs.RoutineCodeDeploymentCodeVersion']]]] code_versions: The list of code versions and their traffic percentages. At most two versions are supported, and the percentages must sum to 100. See `code_versions` below.
-        :param pulumi.Input[_builtins.str] deployment_id: The ID of the deployment record.
+        :param pulumi.Input[_builtins.str] deployment_id: (String) The ID of the deployment record.
         :param pulumi.Input[_builtins.str] env: The target environment. Valid values: `staging`, `production`.
         :param pulumi.Input[_builtins.str] routine_name: The name of the routine to deploy.
         :param pulumi.Input[_builtins.str] strategy: The deployment strategy. Valid values: `percentage`. Default value: `percentage`.
@@ -399,7 +399,7 @@ class RoutineCodeDeployment(pulumi.CustomResource):
     @pulumi.getter(name="deploymentId")
     def deployment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the deployment record.
+        (String) The ID of the deployment record.
         """
         return pulumi.get(self, "deployment_id")
 

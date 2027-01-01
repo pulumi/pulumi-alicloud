@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafPoliciesPolicyResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string DcdnWafPolicyId;
         /// <summary>
-        /// The type of protection policy.
+        /// (String) The type of protection policy.
         /// </summary>
         public readonly string DefenseScene;
         /// <summary>
-        /// The number of domain names that use this protection policy.
+        /// (Int) The number of domain names that use this protection policy.
         /// </summary>
         public readonly int DomainCount;
         /// <summary>
-        /// The time when the protection policy was modified.
+        /// (String) The time when the protection policy was modified.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the Waf Policy.
+        /// (String) The ID of the Waf Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the protection policy.
+        /// (String) The name of the protection policy.
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
-        /// The type of the protection policy.
+        /// (String) The type of the protection policy.
         /// </summary>
         public readonly string PolicyType;
         /// <summary>
-        /// The number of protection rules in this protection policy.
+        /// (String) The number of protection rules in this protection policy.
         /// </summary>
         public readonly string RuleCount;
         /// <summary>

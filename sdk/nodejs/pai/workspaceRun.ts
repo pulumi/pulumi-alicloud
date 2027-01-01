@@ -95,7 +95,7 @@ export class WorkspaceRun extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -111,7 +111,11 @@ export class WorkspaceRun extends pulumi.CustomResource {
      */
     declare public readonly sourceId: pulumi.Output<string | undefined>;
     /**
-     * Resource attribute fields representing the source type
+     * The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     *
+     * > **NOTE:** The default is empty (not set).
      */
     declare public readonly sourceType: pulumi.Output<string | undefined>;
 
@@ -154,7 +158,7 @@ export class WorkspaceRun extends pulumi.CustomResource {
  */
 export interface WorkspaceRunState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -170,7 +174,11 @@ export interface WorkspaceRunState {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * Resource attribute fields representing the source type
+     * The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     *
+     * > **NOTE:** The default is empty (not set).
      */
     sourceType?: pulumi.Input<string | undefined>;
 }
@@ -192,7 +200,11 @@ export interface WorkspaceRunArgs {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * Resource attribute fields representing the source type
+     * The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     *
+     * > **NOTE:** The default is empty (not set).
      */
     sourceType?: pulumi.Input<string | undefined>;
 }

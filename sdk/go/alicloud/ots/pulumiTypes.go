@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type SearchIndexSchema struct {
-	// A list of field schemas. See `fieldSchema` below.
+	// A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
 	FieldSchemas []SearchIndexSchemaFieldSchema `pulumi:"fieldSchemas"`
 	// The settings of the search index, including routingFields. See `indexSetting` below.
 	IndexSettings []SearchIndexSchemaIndexSetting `pulumi:"indexSettings"`
@@ -34,7 +34,7 @@ type SearchIndexSchemaInput interface {
 }
 
 type SearchIndexSchemaArgs struct {
-	// A list of field schemas. See `fieldSchema` below.
+	// A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
 	FieldSchemas SearchIndexSchemaFieldSchemaArrayInput `pulumi:"fieldSchemas"`
 	// The settings of the search index, including routingFields. See `indexSetting` below.
 	IndexSettings SearchIndexSchemaIndexSettingArrayInput `pulumi:"indexSettings"`
@@ -93,7 +93,7 @@ func (o SearchIndexSchemaOutput) ToSearchIndexSchemaOutputWithContext(ctx contex
 	return o
 }
 
-// A list of field schemas. See `fieldSchema` below.
+// A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
 func (o SearchIndexSchemaOutput) FieldSchemas() SearchIndexSchemaFieldSchemaArrayOutput {
 	return o.ApplyT(func(v SearchIndexSchema) []SearchIndexSchemaFieldSchema { return v.FieldSchemas }).(SearchIndexSchemaFieldSchemaArrayOutput)
 }
@@ -129,20 +129,32 @@ func (o SearchIndexSchemaArrayOutput) Index(i pulumi.IntInput) SearchIndexSchema
 }
 
 type SearchIndexSchemaFieldSchema struct {
-	// Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+	// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
 	Analyzer *string `pulumi:"analyzer"`
-	// Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
+	// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+	DateFormatLists []string `pulumi:"dateFormatLists"`
+	// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
 	EnableSortAndAgg *bool `pulumi:"enableSortAndAgg"`
-	// The name of the field that is used to sort data. only required if sorterType is FieldSort.
+	// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
 	FieldName string `pulumi:"fieldName"`
-	// Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+	// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
 	FieldType string `pulumi:"fieldType"`
-	// Specifies whether to enable indexing for the column. Type: Boolean.
+	// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
 	Index *bool `pulumi:"index"`
-	// Specifies whether the value is an array. Type: Boolean.
+	// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
 	IsArray *bool `pulumi:"isArray"`
-	// Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+	// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+	IsVirtualField *bool `pulumi:"isVirtualField"`
+	// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+	SourceFieldName *string `pulumi:"sourceFieldName"`
+	// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
 	Store *bool `pulumi:"store"`
+	// The sub-fields of a top-level field whose `fieldType` is `Nested`; required in that case. Only one nesting level is supported. See `subFieldSchemas` below. Available since v2.4.0.
+	//
+	// > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `isArray = true`, `store = true`, a non-empty `analyzer`, `enableSortAndAgg = true` and `isVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+	SubFieldSchemas []SearchIndexSchemaFieldSchemaSubFieldSchema `pulumi:"subFieldSchemas"`
+	// The vector settings of a field whose `fieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vectorOptions` below. Available since v2.4.0.
+	VectorOptions *SearchIndexSchemaFieldSchemaVectorOptions `pulumi:"vectorOptions"`
 }
 
 // SearchIndexSchemaFieldSchemaInput is an input type that accepts SearchIndexSchemaFieldSchemaArgs and SearchIndexSchemaFieldSchemaOutput values.
@@ -157,20 +169,32 @@ type SearchIndexSchemaFieldSchemaInput interface {
 }
 
 type SearchIndexSchemaFieldSchemaArgs struct {
-	// Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+	// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
 	Analyzer pulumi.StringPtrInput `pulumi:"analyzer"`
-	// Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
+	// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+	DateFormatLists pulumi.StringArrayInput `pulumi:"dateFormatLists"`
+	// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
 	EnableSortAndAgg pulumi.BoolPtrInput `pulumi:"enableSortAndAgg"`
-	// The name of the field that is used to sort data. only required if sorterType is FieldSort.
+	// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
 	FieldName pulumi.StringInput `pulumi:"fieldName"`
-	// Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+	// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
 	FieldType pulumi.StringInput `pulumi:"fieldType"`
-	// Specifies whether to enable indexing for the column. Type: Boolean.
+	// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
 	Index pulumi.BoolPtrInput `pulumi:"index"`
-	// Specifies whether the value is an array. Type: Boolean.
+	// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
 	IsArray pulumi.BoolPtrInput `pulumi:"isArray"`
-	// Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+	// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+	IsVirtualField pulumi.BoolPtrInput `pulumi:"isVirtualField"`
+	// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+	SourceFieldName pulumi.StringPtrInput `pulumi:"sourceFieldName"`
+	// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
 	Store pulumi.BoolPtrInput `pulumi:"store"`
+	// The sub-fields of a top-level field whose `fieldType` is `Nested`; required in that case. Only one nesting level is supported. See `subFieldSchemas` below. Available since v2.4.0.
+	//
+	// > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `isArray = true`, `store = true`, a non-empty `analyzer`, `enableSortAndAgg = true` and `isVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+	SubFieldSchemas SearchIndexSchemaFieldSchemaSubFieldSchemaArrayInput `pulumi:"subFieldSchemas"`
+	// The vector settings of a field whose `fieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vectorOptions` below. Available since v2.4.0.
+	VectorOptions SearchIndexSchemaFieldSchemaVectorOptionsPtrInput `pulumi:"vectorOptions"`
 }
 
 func (SearchIndexSchemaFieldSchemaArgs) ElementType() reflect.Type {
@@ -224,39 +248,70 @@ func (o SearchIndexSchemaFieldSchemaOutput) ToSearchIndexSchemaFieldSchemaOutput
 	return o
 }
 
-// Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
 func (o SearchIndexSchemaFieldSchemaOutput) Analyzer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *string { return v.Analyzer }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
+// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaOutput) DateFormatLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) []string { return v.DateFormatLists }).(pulumi.StringArrayOutput)
+}
+
+// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
 func (o SearchIndexSchemaFieldSchemaOutput) EnableSortAndAgg() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *bool { return v.EnableSortAndAgg }).(pulumi.BoolPtrOutput)
 }
 
-// The name of the field that is used to sort data. only required if sorterType is FieldSort.
+// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
 func (o SearchIndexSchemaFieldSchemaOutput) FieldName() pulumi.StringOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) string { return v.FieldName }).(pulumi.StringOutput)
 }
 
-// Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
 func (o SearchIndexSchemaFieldSchemaOutput) FieldType() pulumi.StringOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) string { return v.FieldType }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable indexing for the column. Type: Boolean.
+// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
 func (o SearchIndexSchemaFieldSchemaOutput) Index() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *bool { return v.Index }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether the value is an array. Type: Boolean.
+// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
 func (o SearchIndexSchemaFieldSchemaOutput) IsArray() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *bool { return v.IsArray }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaOutput) IsVirtualField() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *bool { return v.IsVirtualField }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaOutput) SourceFieldName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *string { return v.SourceFieldName }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
 func (o SearchIndexSchemaFieldSchemaOutput) Store() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *bool { return v.Store }).(pulumi.BoolPtrOutput)
+}
+
+// The sub-fields of a top-level field whose `fieldType` is `Nested`; required in that case. Only one nesting level is supported. See `subFieldSchemas` below. Available since v2.4.0.
+//
+// > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `isArray = true`, `store = true`, a non-empty `analyzer`, `enableSortAndAgg = true` and `isVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+func (o SearchIndexSchemaFieldSchemaOutput) SubFieldSchemas() SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) []SearchIndexSchemaFieldSchemaSubFieldSchema {
+		return v.SubFieldSchemas
+	}).(SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput)
+}
+
+// The vector settings of a field whose `fieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vectorOptions` below. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaOutput) VectorOptions() SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchema) *SearchIndexSchemaFieldSchemaVectorOptions {
+		return v.VectorOptions
+	}).(SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput)
 }
 
 type SearchIndexSchemaFieldSchemaArrayOutput struct{ *pulumi.OutputState }
@@ -277,6 +332,359 @@ func (o SearchIndexSchemaFieldSchemaArrayOutput) Index(i pulumi.IntInput) Search
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SearchIndexSchemaFieldSchema {
 		return vs[0].([]SearchIndexSchemaFieldSchema)[vs[1].(int)]
 	}).(SearchIndexSchemaFieldSchemaOutput)
+}
+
+type SearchIndexSchemaFieldSchemaSubFieldSchema struct {
+	// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+	Analyzer *string `pulumi:"analyzer"`
+	// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+	DateFormatLists []string `pulumi:"dateFormatLists"`
+	// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+	EnableSortAndAgg *bool `pulumi:"enableSortAndAgg"`
+	// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
+	FieldName string `pulumi:"fieldName"`
+	// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+	FieldType string `pulumi:"fieldType"`
+	// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+	Index *bool `pulumi:"index"`
+	// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+	IsArray *bool `pulumi:"isArray"`
+	// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+	IsVirtualField *bool `pulumi:"isVirtualField"`
+	// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+	SourceFieldName *string `pulumi:"sourceFieldName"`
+	// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+	Store *bool `pulumi:"store"`
+}
+
+// SearchIndexSchemaFieldSchemaSubFieldSchemaInput is an input type that accepts SearchIndexSchemaFieldSchemaSubFieldSchemaArgs and SearchIndexSchemaFieldSchemaSubFieldSchemaOutput values.
+// You can construct a concrete instance of `SearchIndexSchemaFieldSchemaSubFieldSchemaInput` via:
+//
+//	SearchIndexSchemaFieldSchemaSubFieldSchemaArgs{...}
+type SearchIndexSchemaFieldSchemaSubFieldSchemaInput interface {
+	pulumi.Input
+
+	ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutput() SearchIndexSchemaFieldSchemaSubFieldSchemaOutput
+	ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutputWithContext(context.Context) SearchIndexSchemaFieldSchemaSubFieldSchemaOutput
+}
+
+type SearchIndexSchemaFieldSchemaSubFieldSchemaArgs struct {
+	// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+	Analyzer pulumi.StringPtrInput `pulumi:"analyzer"`
+	// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+	DateFormatLists pulumi.StringArrayInput `pulumi:"dateFormatLists"`
+	// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+	EnableSortAndAgg pulumi.BoolPtrInput `pulumi:"enableSortAndAgg"`
+	// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
+	FieldName pulumi.StringInput `pulumi:"fieldName"`
+	// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+	FieldType pulumi.StringInput `pulumi:"fieldType"`
+	// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+	Index pulumi.BoolPtrInput `pulumi:"index"`
+	// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+	IsArray pulumi.BoolPtrInput `pulumi:"isArray"`
+	// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+	IsVirtualField pulumi.BoolPtrInput `pulumi:"isVirtualField"`
+	// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+	SourceFieldName pulumi.StringPtrInput `pulumi:"sourceFieldName"`
+	// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+	Store pulumi.BoolPtrInput `pulumi:"store"`
+}
+
+func (SearchIndexSchemaFieldSchemaSubFieldSchemaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SearchIndexSchemaFieldSchemaSubFieldSchema)(nil)).Elem()
+}
+
+func (i SearchIndexSchemaFieldSchemaSubFieldSchemaArgs) ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutput() SearchIndexSchemaFieldSchemaSubFieldSchemaOutput {
+	return i.ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutputWithContext(context.Background())
+}
+
+func (i SearchIndexSchemaFieldSchemaSubFieldSchemaArgs) ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaSubFieldSchemaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchIndexSchemaFieldSchemaSubFieldSchemaOutput)
+}
+
+// SearchIndexSchemaFieldSchemaSubFieldSchemaArrayInput is an input type that accepts SearchIndexSchemaFieldSchemaSubFieldSchemaArray and SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput values.
+// You can construct a concrete instance of `SearchIndexSchemaFieldSchemaSubFieldSchemaArrayInput` via:
+//
+//	SearchIndexSchemaFieldSchemaSubFieldSchemaArray{ SearchIndexSchemaFieldSchemaSubFieldSchemaArgs{...} }
+type SearchIndexSchemaFieldSchemaSubFieldSchemaArrayInput interface {
+	pulumi.Input
+
+	ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput() SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput
+	ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutputWithContext(context.Context) SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput
+}
+
+type SearchIndexSchemaFieldSchemaSubFieldSchemaArray []SearchIndexSchemaFieldSchemaSubFieldSchemaInput
+
+func (SearchIndexSchemaFieldSchemaSubFieldSchemaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SearchIndexSchemaFieldSchemaSubFieldSchema)(nil)).Elem()
+}
+
+func (i SearchIndexSchemaFieldSchemaSubFieldSchemaArray) ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput() SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput {
+	return i.ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutputWithContext(context.Background())
+}
+
+func (i SearchIndexSchemaFieldSchemaSubFieldSchemaArray) ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput)
+}
+
+type SearchIndexSchemaFieldSchemaSubFieldSchemaOutput struct{ *pulumi.OutputState }
+
+func (SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SearchIndexSchemaFieldSchemaSubFieldSchema)(nil)).Elem()
+}
+
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutput() SearchIndexSchemaFieldSchemaSubFieldSchemaOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) ToSearchIndexSchemaFieldSchemaSubFieldSchemaOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaSubFieldSchemaOutput {
+	return o
+}
+
+// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) Analyzer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *string { return v.Analyzer }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) DateFormatLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) []string { return v.DateFormatLists }).(pulumi.StringArrayOutput)
+}
+
+// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) EnableSortAndAgg() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *bool { return v.EnableSortAndAgg }).(pulumi.BoolPtrOutput)
+}
+
+// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) FieldName() pulumi.StringOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) string { return v.FieldName }).(pulumi.StringOutput)
+}
+
+// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) FieldType() pulumi.StringOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) string { return v.FieldType }).(pulumi.StringOutput)
+}
+
+// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) Index() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *bool { return v.Index }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) IsArray() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *bool { return v.IsArray }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) IsVirtualField() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *bool { return v.IsVirtualField }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) SourceFieldName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *string { return v.SourceFieldName }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaOutput) Store() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaSubFieldSchema) *bool { return v.Store }).(pulumi.BoolPtrOutput)
+}
+
+type SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput struct{ *pulumi.OutputState }
+
+func (SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SearchIndexSchemaFieldSchemaSubFieldSchema)(nil)).Elem()
+}
+
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput) ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput() SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput) ToSearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput) Index(i pulumi.IntInput) SearchIndexSchemaFieldSchemaSubFieldSchemaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SearchIndexSchemaFieldSchemaSubFieldSchema {
+		return vs[0].([]SearchIndexSchemaFieldSchemaSubFieldSchema)[vs[1].(int)]
+	}).(SearchIndexSchemaFieldSchemaSubFieldSchemaOutput)
+}
+
+type SearchIndexSchemaFieldSchemaVectorOptions struct {
+	// The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+	DataType *string `pulumi:"dataType"`
+	// The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+	Dimension *int `pulumi:"dimension"`
+	// The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dotProduct`. Required by the service. Available since v2.4.0.
+	MetricType *string `pulumi:"metricType"`
+}
+
+// SearchIndexSchemaFieldSchemaVectorOptionsInput is an input type that accepts SearchIndexSchemaFieldSchemaVectorOptionsArgs and SearchIndexSchemaFieldSchemaVectorOptionsOutput values.
+// You can construct a concrete instance of `SearchIndexSchemaFieldSchemaVectorOptionsInput` via:
+//
+//	SearchIndexSchemaFieldSchemaVectorOptionsArgs{...}
+type SearchIndexSchemaFieldSchemaVectorOptionsInput interface {
+	pulumi.Input
+
+	ToSearchIndexSchemaFieldSchemaVectorOptionsOutput() SearchIndexSchemaFieldSchemaVectorOptionsOutput
+	ToSearchIndexSchemaFieldSchemaVectorOptionsOutputWithContext(context.Context) SearchIndexSchemaFieldSchemaVectorOptionsOutput
+}
+
+type SearchIndexSchemaFieldSchemaVectorOptionsArgs struct {
+	// The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+	DataType pulumi.StringPtrInput `pulumi:"dataType"`
+	// The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+	Dimension pulumi.IntPtrInput `pulumi:"dimension"`
+	// The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dotProduct`. Required by the service. Available since v2.4.0.
+	MetricType pulumi.StringPtrInput `pulumi:"metricType"`
+}
+
+func (SearchIndexSchemaFieldSchemaVectorOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SearchIndexSchemaFieldSchemaVectorOptions)(nil)).Elem()
+}
+
+func (i SearchIndexSchemaFieldSchemaVectorOptionsArgs) ToSearchIndexSchemaFieldSchemaVectorOptionsOutput() SearchIndexSchemaFieldSchemaVectorOptionsOutput {
+	return i.ToSearchIndexSchemaFieldSchemaVectorOptionsOutputWithContext(context.Background())
+}
+
+func (i SearchIndexSchemaFieldSchemaVectorOptionsArgs) ToSearchIndexSchemaFieldSchemaVectorOptionsOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaVectorOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchIndexSchemaFieldSchemaVectorOptionsOutput)
+}
+
+func (i SearchIndexSchemaFieldSchemaVectorOptionsArgs) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutput() SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return i.ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i SearchIndexSchemaFieldSchemaVectorOptionsArgs) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchIndexSchemaFieldSchemaVectorOptionsOutput).ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(ctx)
+}
+
+// SearchIndexSchemaFieldSchemaVectorOptionsPtrInput is an input type that accepts SearchIndexSchemaFieldSchemaVectorOptionsArgs, SearchIndexSchemaFieldSchemaVectorOptionsPtr and SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput values.
+// You can construct a concrete instance of `SearchIndexSchemaFieldSchemaVectorOptionsPtrInput` via:
+//
+//	        SearchIndexSchemaFieldSchemaVectorOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SearchIndexSchemaFieldSchemaVectorOptionsPtrInput interface {
+	pulumi.Input
+
+	ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutput() SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput
+	ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(context.Context) SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput
+}
+
+type searchIndexSchemaFieldSchemaVectorOptionsPtrType SearchIndexSchemaFieldSchemaVectorOptionsArgs
+
+func SearchIndexSchemaFieldSchemaVectorOptionsPtr(v *SearchIndexSchemaFieldSchemaVectorOptionsArgs) SearchIndexSchemaFieldSchemaVectorOptionsPtrInput {
+	return (*searchIndexSchemaFieldSchemaVectorOptionsPtrType)(v)
+}
+
+func (*searchIndexSchemaFieldSchemaVectorOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SearchIndexSchemaFieldSchemaVectorOptions)(nil)).Elem()
+}
+
+func (i *searchIndexSchemaFieldSchemaVectorOptionsPtrType) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutput() SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return i.ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *searchIndexSchemaFieldSchemaVectorOptionsPtrType) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput)
+}
+
+type SearchIndexSchemaFieldSchemaVectorOptionsOutput struct{ *pulumi.OutputState }
+
+func (SearchIndexSchemaFieldSchemaVectorOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SearchIndexSchemaFieldSchemaVectorOptions)(nil)).Elem()
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) ToSearchIndexSchemaFieldSchemaVectorOptionsOutput() SearchIndexSchemaFieldSchemaVectorOptionsOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) ToSearchIndexSchemaFieldSchemaVectorOptionsOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaVectorOptionsOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutput() SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return o.ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SearchIndexSchemaFieldSchemaVectorOptions) *SearchIndexSchemaFieldSchemaVectorOptions {
+		return &v
+	}).(SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput)
+}
+
+// The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) DataType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaVectorOptions) *string { return v.DataType }).(pulumi.StringPtrOutput)
+}
+
+// The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) Dimension() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaVectorOptions) *int { return v.Dimension }).(pulumi.IntPtrOutput)
+}
+
+// The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dotProduct`. Required by the service. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaVectorOptionsOutput) MetricType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SearchIndexSchemaFieldSchemaVectorOptions) *string { return v.MetricType }).(pulumi.StringPtrOutput)
+}
+
+type SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SearchIndexSchemaFieldSchemaVectorOptions)(nil)).Elem()
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutput() SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) ToSearchIndexSchemaFieldSchemaVectorOptionsPtrOutputWithContext(ctx context.Context) SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput {
+	return o
+}
+
+func (o SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) Elem() SearchIndexSchemaFieldSchemaVectorOptionsOutput {
+	return o.ApplyT(func(v *SearchIndexSchemaFieldSchemaVectorOptions) SearchIndexSchemaFieldSchemaVectorOptions {
+		if v != nil {
+			return *v
+		}
+		var ret SearchIndexSchemaFieldSchemaVectorOptions
+		return ret
+	}).(SearchIndexSchemaFieldSchemaVectorOptionsOutput)
+}
+
+// The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) DataType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SearchIndexSchemaFieldSchemaVectorOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DataType
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) Dimension() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SearchIndexSchemaFieldSchemaVectorOptions) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Dimension
+	}).(pulumi.IntPtrOutput)
+}
+
+// The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dotProduct`. Required by the service. Available since v2.4.0.
+func (o SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput) MetricType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SearchIndexSchemaFieldSchemaVectorOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MetricType
+	}).(pulumi.StringPtrOutput)
 }
 
 type SearchIndexSchemaIndexSetting struct {
@@ -474,13 +882,13 @@ func (o SearchIndexSchemaIndexSortArrayOutput) Index(i pulumi.IntInput) SearchIn
 }
 
 type SearchIndexSchemaIndexSortSorter struct {
-	// The name of the field that is used to sort data. only required if sorterType is FieldSort.
+	// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
 	FieldName *string `pulumi:"fieldName"`
-	// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+	// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
 	Mode *string `pulumi:"mode"`
 	// The sort order. Data can be sorted in ascending(`Asc`) or descending(`Desc`) order. Default value: `Asc`.
 	Order *string `pulumi:"order"`
-	// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+	// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
 	SorterType *string `pulumi:"sorterType"`
 }
 
@@ -496,13 +904,13 @@ type SearchIndexSchemaIndexSortSorterInput interface {
 }
 
 type SearchIndexSchemaIndexSortSorterArgs struct {
-	// The name of the field that is used to sort data. only required if sorterType is FieldSort.
+	// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
 	FieldName pulumi.StringPtrInput `pulumi:"fieldName"`
-	// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+	// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// The sort order. Data can be sorted in ascending(`Asc`) or descending(`Desc`) order. Default value: `Asc`.
 	Order pulumi.StringPtrInput `pulumi:"order"`
-	// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+	// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
 	SorterType pulumi.StringPtrInput `pulumi:"sorterType"`
 }
 
@@ -557,12 +965,12 @@ func (o SearchIndexSchemaIndexSortSorterOutput) ToSearchIndexSchemaIndexSortSort
 	return o
 }
 
-// The name of the field that is used to sort data. only required if sorterType is FieldSort.
+// The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
 func (o SearchIndexSchemaIndexSortSorterOutput) FieldName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaIndexSortSorter) *string { return v.FieldName }).(pulumi.StringPtrOutput)
 }
 
-// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
 func (o SearchIndexSchemaIndexSortSorterOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaIndexSortSorter) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
@@ -572,7 +980,7 @@ func (o SearchIndexSchemaIndexSortSorterOutput) Order() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaIndexSortSorter) *string { return v.Order }).(pulumi.StringPtrOutput)
 }
 
-// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
 func (o SearchIndexSchemaIndexSortSorterOutput) SorterType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SearchIndexSchemaIndexSortSorter) *string { return v.SorterType }).(pulumi.StringPtrOutput)
 }
@@ -704,6 +1112,8 @@ func (o TableDefinedColumnArrayOutput) Index(i pulumi.IntInput) TableDefinedColu
 }
 
 type TablePrimaryKey struct {
+	// Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `autoIncrement`. Changing this field forces a new resource.
+	AutoIncrement *bool `pulumi:"autoIncrement"`
 	// Name for primary key.
 	Name string `pulumi:"name"`
 	// Type for primary key. Only `Integer`, `String` or `Binary` is allowed.
@@ -722,6 +1132,8 @@ type TablePrimaryKeyInput interface {
 }
 
 type TablePrimaryKeyArgs struct {
+	// Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `autoIncrement`. Changing this field forces a new resource.
+	AutoIncrement pulumi.BoolPtrInput `pulumi:"autoIncrement"`
 	// Name for primary key.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Type for primary key. Only `Integer`, `String` or `Binary` is allowed.
@@ -779,6 +1191,11 @@ func (o TablePrimaryKeyOutput) ToTablePrimaryKeyOutputWithContext(ctx context.Co
 	return o
 }
 
+// Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `autoIncrement`. Changing this field forces a new resource.
+func (o TablePrimaryKeyOutput) AutoIncrement() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TablePrimaryKey) *bool { return v.AutoIncrement }).(pulumi.BoolPtrOutput)
+}
+
 // Name for primary key.
 func (o TablePrimaryKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v TablePrimaryKey) string { return v.Name }).(pulumi.StringOutput)
@@ -809,16 +1226,172 @@ func (o TablePrimaryKeyArrayOutput) Index(i pulumi.IntInput) TablePrimaryKeyOutp
 	}).(TablePrimaryKeyOutput)
 }
 
+type TableStreamSpecification struct {
+	// Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `streamSpecification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+	EnableStream *bool `pulumi:"enableStream"`
+	// The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enableStream` is `true` and only takes effect with it; when `enableStream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+	ExpirationTime *int `pulumi:"expirationTime"`
+}
+
+// TableStreamSpecificationInput is an input type that accepts TableStreamSpecificationArgs and TableStreamSpecificationOutput values.
+// You can construct a concrete instance of `TableStreamSpecificationInput` via:
+//
+//	TableStreamSpecificationArgs{...}
+type TableStreamSpecificationInput interface {
+	pulumi.Input
+
+	ToTableStreamSpecificationOutput() TableStreamSpecificationOutput
+	ToTableStreamSpecificationOutputWithContext(context.Context) TableStreamSpecificationOutput
+}
+
+type TableStreamSpecificationArgs struct {
+	// Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `streamSpecification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+	EnableStream pulumi.BoolPtrInput `pulumi:"enableStream"`
+	// The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enableStream` is `true` and only takes effect with it; when `enableStream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+	ExpirationTime pulumi.IntPtrInput `pulumi:"expirationTime"`
+}
+
+func (TableStreamSpecificationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableStreamSpecification)(nil)).Elem()
+}
+
+func (i TableStreamSpecificationArgs) ToTableStreamSpecificationOutput() TableStreamSpecificationOutput {
+	return i.ToTableStreamSpecificationOutputWithContext(context.Background())
+}
+
+func (i TableStreamSpecificationArgs) ToTableStreamSpecificationOutputWithContext(ctx context.Context) TableStreamSpecificationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableStreamSpecificationOutput)
+}
+
+func (i TableStreamSpecificationArgs) ToTableStreamSpecificationPtrOutput() TableStreamSpecificationPtrOutput {
+	return i.ToTableStreamSpecificationPtrOutputWithContext(context.Background())
+}
+
+func (i TableStreamSpecificationArgs) ToTableStreamSpecificationPtrOutputWithContext(ctx context.Context) TableStreamSpecificationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableStreamSpecificationOutput).ToTableStreamSpecificationPtrOutputWithContext(ctx)
+}
+
+// TableStreamSpecificationPtrInput is an input type that accepts TableStreamSpecificationArgs, TableStreamSpecificationPtr and TableStreamSpecificationPtrOutput values.
+// You can construct a concrete instance of `TableStreamSpecificationPtrInput` via:
+//
+//	        TableStreamSpecificationArgs{...}
+//
+//	or:
+//
+//	        nil
+type TableStreamSpecificationPtrInput interface {
+	pulumi.Input
+
+	ToTableStreamSpecificationPtrOutput() TableStreamSpecificationPtrOutput
+	ToTableStreamSpecificationPtrOutputWithContext(context.Context) TableStreamSpecificationPtrOutput
+}
+
+type tableStreamSpecificationPtrType TableStreamSpecificationArgs
+
+func TableStreamSpecificationPtr(v *TableStreamSpecificationArgs) TableStreamSpecificationPtrInput {
+	return (*tableStreamSpecificationPtrType)(v)
+}
+
+func (*tableStreamSpecificationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableStreamSpecification)(nil)).Elem()
+}
+
+func (i *tableStreamSpecificationPtrType) ToTableStreamSpecificationPtrOutput() TableStreamSpecificationPtrOutput {
+	return i.ToTableStreamSpecificationPtrOutputWithContext(context.Background())
+}
+
+func (i *tableStreamSpecificationPtrType) ToTableStreamSpecificationPtrOutputWithContext(ctx context.Context) TableStreamSpecificationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableStreamSpecificationPtrOutput)
+}
+
+type TableStreamSpecificationOutput struct{ *pulumi.OutputState }
+
+func (TableStreamSpecificationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableStreamSpecification)(nil)).Elem()
+}
+
+func (o TableStreamSpecificationOutput) ToTableStreamSpecificationOutput() TableStreamSpecificationOutput {
+	return o
+}
+
+func (o TableStreamSpecificationOutput) ToTableStreamSpecificationOutputWithContext(ctx context.Context) TableStreamSpecificationOutput {
+	return o
+}
+
+func (o TableStreamSpecificationOutput) ToTableStreamSpecificationPtrOutput() TableStreamSpecificationPtrOutput {
+	return o.ToTableStreamSpecificationPtrOutputWithContext(context.Background())
+}
+
+func (o TableStreamSpecificationOutput) ToTableStreamSpecificationPtrOutputWithContext(ctx context.Context) TableStreamSpecificationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TableStreamSpecification) *TableStreamSpecification {
+		return &v
+	}).(TableStreamSpecificationPtrOutput)
+}
+
+// Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `streamSpecification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+func (o TableStreamSpecificationOutput) EnableStream() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TableStreamSpecification) *bool { return v.EnableStream }).(pulumi.BoolPtrOutput)
+}
+
+// The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enableStream` is `true` and only takes effect with it; when `enableStream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+func (o TableStreamSpecificationOutput) ExpirationTime() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TableStreamSpecification) *int { return v.ExpirationTime }).(pulumi.IntPtrOutput)
+}
+
+type TableStreamSpecificationPtrOutput struct{ *pulumi.OutputState }
+
+func (TableStreamSpecificationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableStreamSpecification)(nil)).Elem()
+}
+
+func (o TableStreamSpecificationPtrOutput) ToTableStreamSpecificationPtrOutput() TableStreamSpecificationPtrOutput {
+	return o
+}
+
+func (o TableStreamSpecificationPtrOutput) ToTableStreamSpecificationPtrOutputWithContext(ctx context.Context) TableStreamSpecificationPtrOutput {
+	return o
+}
+
+func (o TableStreamSpecificationPtrOutput) Elem() TableStreamSpecificationOutput {
+	return o.ApplyT(func(v *TableStreamSpecification) TableStreamSpecification {
+		if v != nil {
+			return *v
+		}
+		var ret TableStreamSpecification
+		return ret
+	}).(TableStreamSpecificationOutput)
+}
+
+// Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `streamSpecification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+func (o TableStreamSpecificationPtrOutput) EnableStream() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TableStreamSpecification) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableStream
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enableStream` is `true` and only takes effect with it; when `enableStream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+func (o TableStreamSpecificationPtrOutput) ExpirationTime() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TableStreamSpecification) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ExpirationTime
+	}).(pulumi.IntPtrOutput)
+}
+
 type TunnelChannel struct {
-	// The id of the channel.
+	// (String) The id of the channel.
 	ChannelId *string `pulumi:"channelId"`
-	// The latest consumption time of the channel, unix time in nanosecond.
+	// (Int) The latest consumption time of the channel, unix time in nanosecond.
 	ChannelRpo *int `pulumi:"channelRpo"`
-	// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+	// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
 	ChannelStatus *string `pulumi:"channelStatus"`
-	// The type of the channel, valid values: `BaseData`, `Stream`.
+	// (String) The type of the channel, valid values: `BaseData`, `Stream`.
 	ChannelType *string `pulumi:"channelType"`
-	// The client id of the channel.
+	// (String) The client id of the channel.
 	ClientId *string `pulumi:"clientId"`
 }
 
@@ -834,15 +1407,15 @@ type TunnelChannelInput interface {
 }
 
 type TunnelChannelArgs struct {
-	// The id of the channel.
+	// (String) The id of the channel.
 	ChannelId pulumi.StringPtrInput `pulumi:"channelId"`
-	// The latest consumption time of the channel, unix time in nanosecond.
+	// (Int) The latest consumption time of the channel, unix time in nanosecond.
 	ChannelRpo pulumi.IntPtrInput `pulumi:"channelRpo"`
-	// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+	// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
 	ChannelStatus pulumi.StringPtrInput `pulumi:"channelStatus"`
-	// The type of the channel, valid values: `BaseData`, `Stream`.
+	// (String) The type of the channel, valid values: `BaseData`, `Stream`.
 	ChannelType pulumi.StringPtrInput `pulumi:"channelType"`
-	// The client id of the channel.
+	// (String) The client id of the channel.
 	ClientId pulumi.StringPtrInput `pulumi:"clientId"`
 }
 
@@ -897,27 +1470,27 @@ func (o TunnelChannelOutput) ToTunnelChannelOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The id of the channel.
+// (String) The id of the channel.
 func (o TunnelChannelOutput) ChannelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TunnelChannel) *string { return v.ChannelId }).(pulumi.StringPtrOutput)
 }
 
-// The latest consumption time of the channel, unix time in nanosecond.
+// (Int) The latest consumption time of the channel, unix time in nanosecond.
 func (o TunnelChannelOutput) ChannelRpo() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TunnelChannel) *int { return v.ChannelRpo }).(pulumi.IntPtrOutput)
 }
 
-// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
 func (o TunnelChannelOutput) ChannelStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TunnelChannel) *string { return v.ChannelStatus }).(pulumi.StringPtrOutput)
 }
 
-// The type of the channel, valid values: `BaseData`, `Stream`.
+// (String) The type of the channel, valid values: `BaseData`, `Stream`.
 func (o TunnelChannelOutput) ChannelType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TunnelChannel) *string { return v.ChannelType }).(pulumi.StringPtrOutput)
 }
 
-// The client id of the channel.
+// (String) The client id of the channel.
 func (o TunnelChannelOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TunnelChannel) *string { return v.ClientId }).(pulumi.StringPtrOutput)
 }
@@ -943,19 +1516,19 @@ func (o TunnelChannelArrayOutput) Index(i pulumi.IntInput) TunnelChannelOutput {
 }
 
 type GetInstanceAttachmentsAttachment struct {
-	// The domain of the instance attachment.
+	// (String) The domain of the instance attachment.
 	Domain string `pulumi:"domain"`
-	// The access endpoint of the instance attachment.
+	// (String) The access endpoint of the instance attachment.
 	Endpoint string `pulumi:"endpoint"`
-	// The resource ID, the value is same as "instanceName".
+	// (String) The resource ID, the value is same as "`instanceName`".
 	Id string `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The region of the instance attachment.
+	// (String) The region of the instance attachment.
 	Region string `pulumi:"region"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId string `pulumi:"vpcId"`
-	// The name of attaching VPC to instance.
+	// (String) The name of attaching VPC to instance.
 	VpcName string `pulumi:"vpcName"`
 }
 
@@ -971,19 +1544,19 @@ type GetInstanceAttachmentsAttachmentInput interface {
 }
 
 type GetInstanceAttachmentsAttachmentArgs struct {
-	// The domain of the instance attachment.
+	// (String) The domain of the instance attachment.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The access endpoint of the instance attachment.
+	// (String) The access endpoint of the instance attachment.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// The resource ID, the value is same as "instanceName".
+	// (String) The resource ID, the value is same as "`instanceName`".
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The region of the instance attachment.
+	// (String) The region of the instance attachment.
 	Region pulumi.StringInput `pulumi:"region"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The name of attaching VPC to instance.
+	// (String) The name of attaching VPC to instance.
 	VpcName pulumi.StringInput `pulumi:"vpcName"`
 }
 
@@ -1038,17 +1611,17 @@ func (o GetInstanceAttachmentsAttachmentOutput) ToGetInstanceAttachmentsAttachme
 	return o
 }
 
-// The domain of the instance attachment.
+// (String) The domain of the instance attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The access endpoint of the instance attachment.
+// (String) The access endpoint of the instance attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// The resource ID, the value is same as "instanceName".
+// (String) The resource ID, the value is same as "`instanceName`".
 func (o GetInstanceAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1058,17 +1631,17 @@ func (o GetInstanceAttachmentsAttachmentOutput) InstanceName() pulumi.StringOutp
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The region of the instance attachment.
+// (String) The region of the instance attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of attaching VPC to instance.
+// (String) The ID of attaching VPC to instance.
 func (o GetInstanceAttachmentsAttachmentOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The name of attaching VPC to instance.
+// (String) The name of attaching VPC to instance.
 func (o GetInstanceAttachmentsAttachmentOutput) VpcName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.VpcName }).(pulumi.StringOutput)
 }
@@ -1094,31 +1667,32 @@ func (o GetInstanceAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstancesInstance struct {
-	// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+	// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
 	ClusterType string `pulumi:"clusterType"`
-	// The create time of the instance.
+	// (String) The create time of the instance.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the instance.
+	// (String) The description of the instance.
 	Description string `pulumi:"description"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id string `pulumi:"id"`
-	// Instance name.
+	// (String) Instance name.
 	Name string `pulumi:"name"`
-	// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+	// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
 	NetworkSourceAcls []string `pulumi:"networkSourceAcls"`
-	// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+	// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
 	NetworkTypeAcls []string `pulumi:"networkTypeAcls"`
-	// (Available since v1.221.0) instance policy, json string.
+	// (String, Available since v1.221.0) instance policy, json string.
 	Policy string `pulumi:"policy"`
-	// (Available since v1.221.0) instance policy version.
+	// (Int, Available since v1.221.0) instance policy version.
 	PolicyVersion int `pulumi:"policyVersion"`
-	// (Available since v1.221.0) The resource group the instance belongs to.
+	// (String, Available since v1.221.0) The resource group the instance belongs to.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+	// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
 	Status string `pulumi:"status"`
-	// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+	// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
 	TableQuota int `pulumi:"tableQuota"`
 	// A map of tags assigned to the instance. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -1143,7 +1717,7 @@ type GetInstancesInstance struct {
 	// }
 	// ```
 	Tags map[string]string `pulumi:"tags"`
-	// The user id of the instance.
+	// (String) The user id of the instance.
 	UserId string `pulumi:"userId"`
 }
 
@@ -1159,31 +1733,32 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+	// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The create time of the instance.
+	// (String) The create time of the instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the instance.
+	// (String) The description of the instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Instance name.
+	// (String) Instance name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+	// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
 	NetworkSourceAcls pulumi.StringArrayInput `pulumi:"networkSourceAcls"`
-	// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+	// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
 	NetworkTypeAcls pulumi.StringArrayInput `pulumi:"networkTypeAcls"`
-	// (Available since v1.221.0) instance policy, json string.
+	// (String, Available since v1.221.0) instance policy, json string.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// (Available since v1.221.0) instance policy version.
+	// (Int, Available since v1.221.0) instance policy version.
 	PolicyVersion pulumi.IntInput `pulumi:"policyVersion"`
-	// (Available since v1.221.0) The resource group the instance belongs to.
+	// (String, Available since v1.221.0) The resource group the instance belongs to.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+	// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+	// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
 	TableQuota pulumi.IntInput `pulumi:"tableQuota"`
 	// A map of tags assigned to the instance. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -1208,7 +1783,7 @@ type GetInstancesInstanceArgs struct {
 	// }
 	// ```
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The user id of the instance.
+	// (String) The user id of the instance.
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
 
@@ -1263,67 +1838,68 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
 func (o GetInstancesInstanceOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The create time of the instance.
+// (String) The create time of the instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the instance.
+// (String) The description of the instance.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Instance name.
+// (String) Instance name.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
 func (o GetInstancesInstanceOutput) NetworkSourceAcls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.NetworkSourceAcls }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
 func (o GetInstancesInstanceOutput) NetworkTypeAcls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.NetworkTypeAcls }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.221.0) instance policy, json string.
+// (String, Available since v1.221.0) instance policy, json string.
 func (o GetInstancesInstanceOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// (Available since v1.221.0) instance policy version.
+// (Int, Available since v1.221.0) instance policy version.
 func (o GetInstancesInstanceOutput) PolicyVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.PolicyVersion }).(pulumi.IntOutput)
 }
 
-// (Available since v1.221.0) The resource group the instance belongs to.
+// (String, Available since v1.221.0) The resource group the instance belongs to.
 func (o GetInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
 func (o GetInstancesInstanceOutput) TableQuota() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.TableQuota }).(pulumi.IntOutput)
 }
 
 // A map of tags assigned to the instance. It must be in the format:
+//
 // ```go
 // package main
 //
@@ -1354,7 +1930,7 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The user id of the instance.
+// (String) The user id of the instance.
 func (o GetInstancesInstanceOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.UserId }).(pulumi.StringOutput)
 }
@@ -1380,31 +1956,31 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetSearchIndexesIndex struct {
-	// The creation time of the index.
+	// (Int) The creation time of the index.
 	CreateTime int `pulumi:"createTime"`
-	// Timestamp for sync phase.
+	// (Int) Timestamp for sync phase.
 	CurrentSyncTimestamp int `pulumi:"currentSyncTimestamp"`
-	// The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+	// (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
 	Id string `pulumi:"id"`
-	// The index name of the OTS Table which could not be changed.
+	// (String) The index name of the OTS Table which could not be changed.
 	IndexName string `pulumi:"indexName"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// Last update time for metering data..
+	// (Int) Last update time for metering data.
 	MeteringLastUpdateTime int `pulumi:"meteringLastUpdateTime"`
-	// Reserve related resources for the index.
+	// (Int) Reserve related resources for the index.
 	ReservedReadCu int `pulumi:"reservedReadCu"`
-	// The number of rows of data for index.
+	// (Int) The number of rows of data for index.
 	RowCount int `pulumi:"rowCount"`
-	// JSON representation of the schema of index.
+	// (String) JSON representation of the schema of index.
 	Schema string `pulumi:"schema"`
-	// Storage space occupied by index.
+	// (Int) Storage space occupied by index.
 	StorageSize int `pulumi:"storageSize"`
-	// The synchronization state of the index.
+	// (String) The synchronization state of the index.
 	SyncPhase string `pulumi:"syncPhase"`
 	// The name of OTS table.
 	TableName string `pulumi:"tableName"`
-	// TTL of index.
+	// (Int) TTL of index.
 	TimeToLive int `pulumi:"timeToLive"`
 }
 
@@ -1420,31 +1996,31 @@ type GetSearchIndexesIndexInput interface {
 }
 
 type GetSearchIndexesIndexArgs struct {
-	// The creation time of the index.
+	// (Int) The creation time of the index.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// Timestamp for sync phase.
+	// (Int) Timestamp for sync phase.
 	CurrentSyncTimestamp pulumi.IntInput `pulumi:"currentSyncTimestamp"`
-	// The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+	// (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The index name of the OTS Table which could not be changed.
+	// (String) The index name of the OTS Table which could not be changed.
 	IndexName pulumi.StringInput `pulumi:"indexName"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// Last update time for metering data..
+	// (Int) Last update time for metering data.
 	MeteringLastUpdateTime pulumi.IntInput `pulumi:"meteringLastUpdateTime"`
-	// Reserve related resources for the index.
+	// (Int) Reserve related resources for the index.
 	ReservedReadCu pulumi.IntInput `pulumi:"reservedReadCu"`
-	// The number of rows of data for index.
+	// (Int) The number of rows of data for index.
 	RowCount pulumi.IntInput `pulumi:"rowCount"`
-	// JSON representation of the schema of index.
+	// (String) JSON representation of the schema of index.
 	Schema pulumi.StringInput `pulumi:"schema"`
-	// Storage space occupied by index.
+	// (Int) Storage space occupied by index.
 	StorageSize pulumi.IntInput `pulumi:"storageSize"`
-	// The synchronization state of the index.
+	// (String) The synchronization state of the index.
 	SyncPhase pulumi.StringInput `pulumi:"syncPhase"`
 	// The name of OTS table.
 	TableName pulumi.StringInput `pulumi:"tableName"`
-	// TTL of index.
+	// (Int) TTL of index.
 	TimeToLive pulumi.IntInput `pulumi:"timeToLive"`
 }
 
@@ -1499,22 +2075,22 @@ func (o GetSearchIndexesIndexOutput) ToGetSearchIndexesIndexOutputWithContext(ct
 	return o
 }
 
-// The creation time of the index.
+// (Int) The creation time of the index.
 func (o GetSearchIndexesIndexOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// Timestamp for sync phase.
+// (Int) Timestamp for sync phase.
 func (o GetSearchIndexesIndexOutput) CurrentSyncTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.CurrentSyncTimestamp }).(pulumi.IntOutput)
 }
 
-// The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+// (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
 func (o GetSearchIndexesIndexOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The index name of the OTS Table which could not be changed.
+// (String) The index name of the OTS Table which could not be changed.
 func (o GetSearchIndexesIndexOutput) IndexName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) string { return v.IndexName }).(pulumi.StringOutput)
 }
@@ -1524,32 +2100,32 @@ func (o GetSearchIndexesIndexOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// Last update time for metering data..
+// (Int) Last update time for metering data.
 func (o GetSearchIndexesIndexOutput) MeteringLastUpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.MeteringLastUpdateTime }).(pulumi.IntOutput)
 }
 
-// Reserve related resources for the index.
+// (Int) Reserve related resources for the index.
 func (o GetSearchIndexesIndexOutput) ReservedReadCu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.ReservedReadCu }).(pulumi.IntOutput)
 }
 
-// The number of rows of data for index.
+// (Int) The number of rows of data for index.
 func (o GetSearchIndexesIndexOutput) RowCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.RowCount }).(pulumi.IntOutput)
 }
 
-// JSON representation of the schema of index.
+// (String) JSON representation of the schema of index.
 func (o GetSearchIndexesIndexOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) string { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Storage space occupied by index.
+// (Int) Storage space occupied by index.
 func (o GetSearchIndexesIndexOutput) StorageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.StorageSize }).(pulumi.IntOutput)
 }
 
-// The synchronization state of the index.
+// (String) The synchronization state of the index.
 func (o GetSearchIndexesIndexOutput) SyncPhase() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) string { return v.SyncPhase }).(pulumi.StringOutput)
 }
@@ -1559,7 +2135,7 @@ func (o GetSearchIndexesIndexOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) string { return v.TableName }).(pulumi.StringOutput)
 }
 
-// TTL of index.
+// (Int) TTL of index.
 func (o GetSearchIndexesIndexOutput) TimeToLive() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSearchIndexesIndex) int { return v.TimeToLive }).(pulumi.IntOutput)
 }
@@ -1587,15 +2163,15 @@ func (o GetSearchIndexesIndexArrayOutput) Index(i pulumi.IntInput) GetSearchInde
 type GetSecondaryIndexesIndex struct {
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns []string `pulumi:"definedColumns"`
-	// The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+	// (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
 	Id string `pulumi:"id"`
-	// The index name of the OTS Table which could not be changed.
+	// (String) The index name of the OTS Table which could not be changed.
 	IndexName string `pulumi:"indexName"`
-	// The index type of the OTS Table which could not be changed.
+	// (String) The index type of the OTS Table which could not be changed.
 	IndexType string `pulumi:"indexType"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// A list of primary keys for index, referenced from Table's primary keys or predefined columns.
+	// (List) A list of primary keys for index, referenced from Table's primary keys or predefined columns.
 	PrimaryKeys []string `pulumi:"primaryKeys"`
 	// The name of OTS table.
 	TableName string `pulumi:"tableName"`
@@ -1615,15 +2191,15 @@ type GetSecondaryIndexesIndexInput interface {
 type GetSecondaryIndexesIndexArgs struct {
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns pulumi.StringArrayInput `pulumi:"definedColumns"`
-	// The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+	// (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The index name of the OTS Table which could not be changed.
+	// (String) The index name of the OTS Table which could not be changed.
 	IndexName pulumi.StringInput `pulumi:"indexName"`
-	// The index type of the OTS Table which could not be changed.
+	// (String) The index type of the OTS Table which could not be changed.
 	IndexType pulumi.StringInput `pulumi:"indexType"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// A list of primary keys for index, referenced from Table's primary keys or predefined columns.
+	// (List) A list of primary keys for index, referenced from Table's primary keys or predefined columns.
 	PrimaryKeys pulumi.StringArrayInput `pulumi:"primaryKeys"`
 	// The name of OTS table.
 	TableName pulumi.StringInput `pulumi:"tableName"`
@@ -1685,17 +2261,17 @@ func (o GetSecondaryIndexesIndexOutput) DefinedColumns() pulumi.StringArrayOutpu
 	return o.ApplyT(func(v GetSecondaryIndexesIndex) []string { return v.DefinedColumns }).(pulumi.StringArrayOutput)
 }
 
-// The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
+// (String) The resource ID. The value is `<instance_name>:<table_name>:<indexName>:<indexType>`.
 func (o GetSecondaryIndexesIndexOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesIndex) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The index name of the OTS Table which could not be changed.
+// (String) The index name of the OTS Table which could not be changed.
 func (o GetSecondaryIndexesIndexOutput) IndexName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesIndex) string { return v.IndexName }).(pulumi.StringOutput)
 }
 
-// The index type of the OTS Table which could not be changed.
+// (String) The index type of the OTS Table which could not be changed.
 func (o GetSecondaryIndexesIndexOutput) IndexType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesIndex) string { return v.IndexType }).(pulumi.StringOutput)
 }
@@ -1705,7 +2281,7 @@ func (o GetSecondaryIndexesIndexOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesIndex) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// A list of primary keys for index, referenced from Table's primary keys or predefined columns.
+// (List) A list of primary keys for index, referenced from Table's primary keys or predefined columns.
 func (o GetSecondaryIndexesIndexOutput) PrimaryKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesIndex) []string { return v.PrimaryKeys }).(pulumi.StringArrayOutput)
 }
@@ -1736,18 +2312,19 @@ func (o GetSecondaryIndexesIndexArrayOutput) Index(i pulumi.IntInput) GetSeconda
 }
 
 type GetTablesTable struct {
+	// The property of `TableMeta` which indicates the structure information of a table.
 	DefinedColumns []GetTablesTableDefinedColumn `pulumi:"definedColumns"`
-	// ID of the table. The value is `<instance_name>:<table_name>`.
+	// (String) ID of the table. The value is `<instance_name>:<table_name>`.
 	Id string `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The maximum number of versions stored in this table.
+	// (Int) The maximum number of versions stored in this table.
 	MaxVersion int `pulumi:"maxVersion"`
 	// The property of `TableMeta` which indicates the structure information of a table.
 	PrimaryKeys []GetTablesTablePrimaryKey `pulumi:"primaryKeys"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName string `pulumi:"tableName"`
-	// The retention time of data stored in this table.
+	// (Int) The retention time of data stored in this table.
 	TimeToLive int `pulumi:"timeToLive"`
 }
 
@@ -1763,18 +2340,19 @@ type GetTablesTableInput interface {
 }
 
 type GetTablesTableArgs struct {
+	// The property of `TableMeta` which indicates the structure information of a table.
 	DefinedColumns GetTablesTableDefinedColumnArrayInput `pulumi:"definedColumns"`
-	// ID of the table. The value is `<instance_name>:<table_name>`.
+	// (String) ID of the table. The value is `<instance_name>:<table_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The maximum number of versions stored in this table.
+	// (Int) The maximum number of versions stored in this table.
 	MaxVersion pulumi.IntInput `pulumi:"maxVersion"`
 	// The property of `TableMeta` which indicates the structure information of a table.
 	PrimaryKeys GetTablesTablePrimaryKeyArrayInput `pulumi:"primaryKeys"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName pulumi.StringInput `pulumi:"tableName"`
-	// The retention time of data stored in this table.
+	// (Int) The retention time of data stored in this table.
 	TimeToLive pulumi.IntInput `pulumi:"timeToLive"`
 }
 
@@ -1829,11 +2407,12 @@ func (o GetTablesTableOutput) ToGetTablesTableOutputWithContext(ctx context.Cont
 	return o
 }
 
+// The property of `TableMeta` which indicates the structure information of a table.
 func (o GetTablesTableOutput) DefinedColumns() GetTablesTableDefinedColumnArrayOutput {
 	return o.ApplyT(func(v GetTablesTable) []GetTablesTableDefinedColumn { return v.DefinedColumns }).(GetTablesTableDefinedColumnArrayOutput)
 }
 
-// ID of the table. The value is `<instance_name>:<table_name>`.
+// (String) ID of the table. The value is `<instance_name>:<table_name>`.
 func (o GetTablesTableOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTable) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1843,7 +2422,7 @@ func (o GetTablesTableOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTable) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The maximum number of versions stored in this table.
+// (Int) The maximum number of versions stored in this table.
 func (o GetTablesTableOutput) MaxVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTablesTable) int { return v.MaxVersion }).(pulumi.IntOutput)
 }
@@ -1853,12 +2432,12 @@ func (o GetTablesTableOutput) PrimaryKeys() GetTablesTablePrimaryKeyArrayOutput 
 	return o.ApplyT(func(v GetTablesTable) []GetTablesTablePrimaryKey { return v.PrimaryKeys }).(GetTablesTablePrimaryKeyArrayOutput)
 }
 
-// The table name of the OTS which could not be changed.
+// (String) The table name of the OTS which could not be changed.
 func (o GetTablesTableOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTable) string { return v.TableName }).(pulumi.StringOutput)
 }
 
-// The retention time of data stored in this table.
+// (Int) The retention time of data stored in this table.
 func (o GetTablesTableOutput) TimeToLive() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTablesTable) int { return v.TimeToLive }).(pulumi.IntOutput)
 }
@@ -1884,7 +2463,9 @@ func (o GetTablesTableArrayOutput) Index(i pulumi.IntInput) GetTablesTableOutput
 }
 
 type GetTablesTableDefinedColumn struct {
+	// (String) Name for defined column.
 	Name string `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type string `pulumi:"type"`
 }
 
@@ -1900,7 +2481,9 @@ type GetTablesTableDefinedColumnInput interface {
 }
 
 type GetTablesTableDefinedColumnArgs struct {
+	// (String) Name for defined column.
 	Name pulumi.StringInput `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1955,10 +2538,12 @@ func (o GetTablesTableDefinedColumnOutput) ToGetTablesTableDefinedColumnOutputWi
 	return o
 }
 
+// (String) Name for defined column.
 func (o GetTablesTableDefinedColumnOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTableDefinedColumn) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 func (o GetTablesTableDefinedColumnOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTableDefinedColumn) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1984,7 +2569,9 @@ func (o GetTablesTableDefinedColumnArrayOutput) Index(i pulumi.IntInput) GetTabl
 }
 
 type GetTablesTablePrimaryKey struct {
+	// (String) Name for defined column.
 	Name string `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type string `pulumi:"type"`
 }
 
@@ -2000,7 +2587,9 @@ type GetTablesTablePrimaryKeyInput interface {
 }
 
 type GetTablesTablePrimaryKeyArgs struct {
+	// (String) Name for defined column.
 	Name pulumi.StringInput `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2055,10 +2644,12 @@ func (o GetTablesTablePrimaryKeyOutput) ToGetTablesTablePrimaryKeyOutputWithCont
 	return o
 }
 
+// (String) Name for defined column.
 func (o GetTablesTablePrimaryKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTablePrimaryKey) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 func (o GetTablesTablePrimaryKeyOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTablePrimaryKey) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2084,27 +2675,27 @@ func (o GetTablesTablePrimaryKeyArrayOutput) Index(i pulumi.IntInput) GetTablesT
 }
 
 type GetTunnelsTunnel struct {
-	// The channels of OTS tunnel. Each element contains the following attributes:
+	// The channels of OTS tunnel.
 	Channels []GetTunnelsTunnelChannel `pulumi:"channels"`
-	// The creation time of the Tunnel.
+	// (Int) The creation time of the Tunnel.
 	CreateTime int `pulumi:"createTime"`
-	// Whether the tunnel has expired.
+	// (Bool) Whether the tunnel has expired.
 	Expired bool `pulumi:"expired"`
-	// The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
+	// (String) The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
 	Id string `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
 	// The name of OTS table.
 	TableName string `pulumi:"tableName"`
-	// The tunnel id of the OTS which could not be changed.
+	// (String) The tunnel id of the OTS which could not be changed.
 	TunnelId string `pulumi:"tunnelId"`
-	// The tunnel name of the OTS which could not be changed.
+	// (String) The tunnel name of the OTS which could not be changed.
 	TunnelName string `pulumi:"tunnelName"`
-	// The latest consumption time of the tunnel, unix time in nanosecond.
+	// (Int) The latest consumption time of the tunnel, unix time in nanosecond.
 	TunnelRpo int `pulumi:"tunnelRpo"`
-	// The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+	// (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
 	TunnelStage string `pulumi:"tunnelStage"`
-	// The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+	// (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
 	TunnelType string `pulumi:"tunnelType"`
 }
 
@@ -2120,27 +2711,27 @@ type GetTunnelsTunnelInput interface {
 }
 
 type GetTunnelsTunnelArgs struct {
-	// The channels of OTS tunnel. Each element contains the following attributes:
+	// The channels of OTS tunnel.
 	Channels GetTunnelsTunnelChannelArrayInput `pulumi:"channels"`
-	// The creation time of the Tunnel.
+	// (Int) The creation time of the Tunnel.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// Whether the tunnel has expired.
+	// (Bool) Whether the tunnel has expired.
 	Expired pulumi.BoolInput `pulumi:"expired"`
-	// The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
+	// (String) The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
 	// The name of OTS table.
 	TableName pulumi.StringInput `pulumi:"tableName"`
-	// The tunnel id of the OTS which could not be changed.
+	// (String) The tunnel id of the OTS which could not be changed.
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
-	// The tunnel name of the OTS which could not be changed.
+	// (String) The tunnel name of the OTS which could not be changed.
 	TunnelName pulumi.StringInput `pulumi:"tunnelName"`
-	// The latest consumption time of the tunnel, unix time in nanosecond.
+	// (Int) The latest consumption time of the tunnel, unix time in nanosecond.
 	TunnelRpo pulumi.IntInput `pulumi:"tunnelRpo"`
-	// The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+	// (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
 	TunnelStage pulumi.StringInput `pulumi:"tunnelStage"`
-	// The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+	// (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
 	TunnelType pulumi.StringInput `pulumi:"tunnelType"`
 }
 
@@ -2195,22 +2786,22 @@ func (o GetTunnelsTunnelOutput) ToGetTunnelsTunnelOutputWithContext(ctx context.
 	return o
 }
 
-// The channels of OTS tunnel. Each element contains the following attributes:
+// The channels of OTS tunnel.
 func (o GetTunnelsTunnelOutput) Channels() GetTunnelsTunnelChannelArrayOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) []GetTunnelsTunnelChannel { return v.Channels }).(GetTunnelsTunnelChannelArrayOutput)
 }
 
-// The creation time of the Tunnel.
+// (Int) The creation time of the Tunnel.
 func (o GetTunnelsTunnelOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// Whether the tunnel has expired.
+// (Bool) Whether the tunnel has expired.
 func (o GetTunnelsTunnelOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) bool { return v.Expired }).(pulumi.BoolOutput)
 }
 
-// The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
+// (String) The resource ID. The value is `<instance_name>:<table_name>:<tunnel_name>`.
 func (o GetTunnelsTunnelOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2225,27 +2816,27 @@ func (o GetTunnelsTunnelOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) string { return v.TableName }).(pulumi.StringOutput)
 }
 
-// The tunnel id of the OTS which could not be changed.
+// (String) The tunnel id of the OTS which could not be changed.
 func (o GetTunnelsTunnelOutput) TunnelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) string { return v.TunnelId }).(pulumi.StringOutput)
 }
 
-// The tunnel name of the OTS which could not be changed.
+// (String) The tunnel name of the OTS which could not be changed.
 func (o GetTunnelsTunnelOutput) TunnelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) string { return v.TunnelName }).(pulumi.StringOutput)
 }
 
-// The latest consumption time of the tunnel, unix time in nanosecond.
+// (Int) The latest consumption time of the tunnel, unix time in nanosecond.
 func (o GetTunnelsTunnelOutput) TunnelRpo() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) int { return v.TunnelRpo }).(pulumi.IntOutput)
 }
 
-// The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+// (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
 func (o GetTunnelsTunnelOutput) TunnelStage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) string { return v.TunnelStage }).(pulumi.StringOutput)
 }
 
-// The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+// (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
 func (o GetTunnelsTunnelOutput) TunnelType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnel) string { return v.TunnelType }).(pulumi.StringOutput)
 }
@@ -2271,15 +2862,15 @@ func (o GetTunnelsTunnelArrayOutput) Index(i pulumi.IntInput) GetTunnelsTunnelOu
 }
 
 type GetTunnelsTunnelChannel struct {
-	// The id of the channel.
+	// (String) The id of the channel.
 	ChannelId string `pulumi:"channelId"`
-	// The latest consumption time of the channel, unix time in nanosecond
+	// (Int) The latest consumption time of the channel, unix time in nanosecond
 	ChannelRpo int `pulumi:"channelRpo"`
-	// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+	// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
 	ChannelStatus string `pulumi:"channelStatus"`
-	// The type of the channel, valid values: `BaseData`, `Stream`.
+	// (String) The type of the channel, valid values: `BaseData`, `Stream`.
 	ChannelType string `pulumi:"channelType"`
-	// The client id of the channel.
+	// (String) The client id of the channel.
 	ClientId string `pulumi:"clientId"`
 }
 
@@ -2295,15 +2886,15 @@ type GetTunnelsTunnelChannelInput interface {
 }
 
 type GetTunnelsTunnelChannelArgs struct {
-	// The id of the channel.
+	// (String) The id of the channel.
 	ChannelId pulumi.StringInput `pulumi:"channelId"`
-	// The latest consumption time of the channel, unix time in nanosecond
+	// (Int) The latest consumption time of the channel, unix time in nanosecond
 	ChannelRpo pulumi.IntInput `pulumi:"channelRpo"`
-	// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+	// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
 	ChannelStatus pulumi.StringInput `pulumi:"channelStatus"`
-	// The type of the channel, valid values: `BaseData`, `Stream`.
+	// (String) The type of the channel, valid values: `BaseData`, `Stream`.
 	ChannelType pulumi.StringInput `pulumi:"channelType"`
-	// The client id of the channel.
+	// (String) The client id of the channel.
 	ClientId pulumi.StringInput `pulumi:"clientId"`
 }
 
@@ -2358,27 +2949,27 @@ func (o GetTunnelsTunnelChannelOutput) ToGetTunnelsTunnelChannelOutputWithContex
 	return o
 }
 
-// The id of the channel.
+// (String) The id of the channel.
 func (o GetTunnelsTunnelChannelOutput) ChannelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnelChannel) string { return v.ChannelId }).(pulumi.StringOutput)
 }
 
-// The latest consumption time of the channel, unix time in nanosecond
+// (Int) The latest consumption time of the channel, unix time in nanosecond
 func (o GetTunnelsTunnelChannelOutput) ChannelRpo() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTunnelsTunnelChannel) int { return v.ChannelRpo }).(pulumi.IntOutput)
 }
 
-// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
 func (o GetTunnelsTunnelChannelOutput) ChannelStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnelChannel) string { return v.ChannelStatus }).(pulumi.StringOutput)
 }
 
-// The type of the channel, valid values: `BaseData`, `Stream`.
+// (String) The type of the channel, valid values: `BaseData`, `Stream`.
 func (o GetTunnelsTunnelChannelOutput) ChannelType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnelChannel) string { return v.ChannelType }).(pulumi.StringOutput)
 }
 
-// The client id of the channel.
+// (String) The client id of the channel.
 func (o GetTunnelsTunnelChannelOutput) ClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsTunnelChannel) string { return v.ClientId }).(pulumi.StringOutput)
 }
@@ -2408,6 +2999,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaArrayInput)(nil)).Elem(), SearchIndexSchemaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaFieldSchemaInput)(nil)).Elem(), SearchIndexSchemaFieldSchemaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaFieldSchemaArrayInput)(nil)).Elem(), SearchIndexSchemaFieldSchemaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaFieldSchemaSubFieldSchemaInput)(nil)).Elem(), SearchIndexSchemaFieldSchemaSubFieldSchemaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaFieldSchemaSubFieldSchemaArrayInput)(nil)).Elem(), SearchIndexSchemaFieldSchemaSubFieldSchemaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaFieldSchemaVectorOptionsInput)(nil)).Elem(), SearchIndexSchemaFieldSchemaVectorOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaFieldSchemaVectorOptionsPtrInput)(nil)).Elem(), SearchIndexSchemaFieldSchemaVectorOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaIndexSettingInput)(nil)).Elem(), SearchIndexSchemaIndexSettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaIndexSettingArrayInput)(nil)).Elem(), SearchIndexSchemaIndexSettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SearchIndexSchemaIndexSortInput)(nil)).Elem(), SearchIndexSchemaIndexSortArgs{})
@@ -2418,6 +3013,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TableDefinedColumnArrayInput)(nil)).Elem(), TableDefinedColumnArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TablePrimaryKeyInput)(nil)).Elem(), TablePrimaryKeyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TablePrimaryKeyArrayInput)(nil)).Elem(), TablePrimaryKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableStreamSpecificationInput)(nil)).Elem(), TableStreamSpecificationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableStreamSpecificationPtrInput)(nil)).Elem(), TableStreamSpecificationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TunnelChannelInput)(nil)).Elem(), TunnelChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TunnelChannelArrayInput)(nil)).Elem(), TunnelChannelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceAttachmentsAttachmentInput)(nil)).Elem(), GetInstanceAttachmentsAttachmentArgs{})
@@ -2442,6 +3039,10 @@ func init() {
 	pulumi.RegisterOutputType(SearchIndexSchemaArrayOutput{})
 	pulumi.RegisterOutputType(SearchIndexSchemaFieldSchemaOutput{})
 	pulumi.RegisterOutputType(SearchIndexSchemaFieldSchemaArrayOutput{})
+	pulumi.RegisterOutputType(SearchIndexSchemaFieldSchemaSubFieldSchemaOutput{})
+	pulumi.RegisterOutputType(SearchIndexSchemaFieldSchemaSubFieldSchemaArrayOutput{})
+	pulumi.RegisterOutputType(SearchIndexSchemaFieldSchemaVectorOptionsOutput{})
+	pulumi.RegisterOutputType(SearchIndexSchemaFieldSchemaVectorOptionsPtrOutput{})
 	pulumi.RegisterOutputType(SearchIndexSchemaIndexSettingOutput{})
 	pulumi.RegisterOutputType(SearchIndexSchemaIndexSettingArrayOutput{})
 	pulumi.RegisterOutputType(SearchIndexSchemaIndexSortOutput{})
@@ -2452,6 +3053,8 @@ func init() {
 	pulumi.RegisterOutputType(TableDefinedColumnArrayOutput{})
 	pulumi.RegisterOutputType(TablePrimaryKeyOutput{})
 	pulumi.RegisterOutputType(TablePrimaryKeyArrayOutput{})
+	pulumi.RegisterOutputType(TableStreamSpecificationOutput{})
+	pulumi.RegisterOutputType(TableStreamSpecificationPtrOutput{})
 	pulumi.RegisterOutputType(TunnelChannelOutput{})
 	pulumi.RegisterOutputType(TunnelChannelArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceAttachmentsAttachmentOutput{})

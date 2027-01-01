@@ -66,7 +66,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetTransitRouterVpnAttachmentsAttachmentResult']:
         """
-        A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+        A list of Transit Router Vpn Attachment Entries.
         """
         return pulumi.get(self, "attachments")
 
@@ -74,7 +74,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+        (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -100,7 +100,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Transit Router Vpn Attachments.
+        (List) A list of name of Transit Router Vpn Attachments.
         """
         return pulumi.get(self, "names")
 
@@ -113,7 +113,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the VPN connection.
+        (String) The status of the VPN connection.
         """
         return pulumi.get(self, "status")
 
@@ -121,7 +121,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.245.0) The tag of the resource.
+        (Map, Available since v1.245.0) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -129,7 +129,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.245.0) The ID of the VPN attachment.
+        (String, Available since v1.245.0) The ID of the VPN attachment.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -137,7 +137,7 @@ class GetTransitRouterVpnAttachmentsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the transit router.
+        (String) The ID of the transit router.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -194,8 +194,7 @@ def get_transit_router_vpn_attachments(cen_id: Optional[_builtins.str] = None,
         publish_cidr_route=True)
     default_customer_gateway = alicloud.vpn.CustomerGateway("default",
         ip_address="1.1.1.8",
-        customer_gateway_name=name,
-        opts = pulumi.ResourceOptions(depends_on=[default_transit_router_cidr]))
+        customer_gateway_name=name)
     default_gateway_vpn_attachment = alicloud.vpn.GatewayVpnAttachment("default",
         network_type="public",
         local_subnet="0.0.0.0/0",
@@ -336,8 +335,7 @@ def get_transit_router_vpn_attachments_output(cen_id: pulumi.Input[Optional[_bui
         publish_cidr_route=True)
     default_customer_gateway = alicloud.vpn.CustomerGateway("default",
         ip_address="1.1.1.8",
-        customer_gateway_name=name,
-        opts = pulumi.ResourceOptions(depends_on=[default_transit_router_cidr]))
+        customer_gateway_name=name)
     default_gateway_vpn_attachment = alicloud.vpn.GatewayVpnAttachment("default",
         network_type="public",
         local_subnet="0.0.0.0/0",

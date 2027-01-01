@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupEciSecurityContextSysctl {
     /**
-     * @return The name of the variable.
+     * @return (String) The name of the volume.
      * 
      */
     private String name;
     /**
-     * @return The value of the variable.
+     * @return (String) The value of the variable.
      * 
      */
     private String value;
 
     private GetContainerGroupsGroupEciSecurityContextSysctl() {}
     /**
-     * @return The name of the variable.
+     * @return (String) The name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The value of the variable.
+     * @return (String) The value of the variable.
      * 
      */
     public String value() {

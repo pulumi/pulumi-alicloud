@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly string? AuthInfo;
         /// <summary>
-        /// Authentication type. anonymous, function, or jwt.
+        /// Authentication type. anonymous, function, or jwt. Valid values: `Anonymous`, `Function`, `Jwt`.
         /// </summary>
         public readonly string? AuthType;
 

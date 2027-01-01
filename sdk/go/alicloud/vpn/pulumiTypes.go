@@ -14,16 +14,16 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ConnectionBgpConfig struct {
-	// specifies whether to enable BGP. Valid values: true and false (default).
+	// specifies whether to enable BGP. Valid values: `true` and `false` (default).
 	Enable *bool `pulumi:"enable"`
 	// the autonomous system number (ASN) on the Alibaba Cloud side.
-	// Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+	// Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
 	// Each segment is 16 bits in length. Enter the number in each segment in decimal format.
 	// For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
 	LocalAsn *string `pulumi:"localAsn"`
 	// the BGP address on the Alibaba Cloud side. It must be an IP address that falls within the CIDR block of the IPsec tunnel.
 	LocalBgpIp *string `pulumi:"localBgpIp"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 	// The CIDR block of the IPsec tunnel. The CIDR block must belong to 169.254.0.0/16 and the subnet mask is 30 bits in length.
 	TunnelCidr *string `pulumi:"tunnelCidr"`
@@ -41,16 +41,16 @@ type ConnectionBgpConfigInput interface {
 }
 
 type ConnectionBgpConfigArgs struct {
-	// specifies whether to enable BGP. Valid values: true and false (default).
+	// specifies whether to enable BGP. Valid values: `true` and `false` (default).
 	Enable pulumi.BoolPtrInput `pulumi:"enable"`
 	// the autonomous system number (ASN) on the Alibaba Cloud side.
-	// Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+	// Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
 	// Each segment is 16 bits in length. Enter the number in each segment in decimal format.
 	// For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
 	LocalAsn pulumi.StringPtrInput `pulumi:"localAsn"`
 	// the BGP address on the Alibaba Cloud side. It must be an IP address that falls within the CIDR block of the IPsec tunnel.
 	LocalBgpIp pulumi.StringPtrInput `pulumi:"localBgpIp"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The CIDR block of the IPsec tunnel. The CIDR block must belong to 169.254.0.0/16 and the subnet mask is 30 bits in length.
 	TunnelCidr pulumi.StringPtrInput `pulumi:"tunnelCidr"`
@@ -133,13 +133,13 @@ func (o ConnectionBgpConfigOutput) ToConnectionBgpConfigPtrOutputWithContext(ctx
 	}).(ConnectionBgpConfigPtrOutput)
 }
 
-// specifies whether to enable BGP. Valid values: true and false (default).
+// specifies whether to enable BGP. Valid values: `true` and `false` (default).
 func (o ConnectionBgpConfigOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ConnectionBgpConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
 }
 
 // the autonomous system number (ASN) on the Alibaba Cloud side.
-// Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+// Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
 // Each segment is 16 bits in length. Enter the number in each segment in decimal format.
 // For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
 func (o ConnectionBgpConfigOutput) LocalAsn() pulumi.StringPtrOutput {
@@ -151,7 +151,7 @@ func (o ConnectionBgpConfigOutput) LocalBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionBgpConfig) *string { return v.LocalBgpIp }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o ConnectionBgpConfigOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionBgpConfig) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -185,7 +185,7 @@ func (o ConnectionBgpConfigPtrOutput) Elem() ConnectionBgpConfigOutput {
 	}).(ConnectionBgpConfigOutput)
 }
 
-// specifies whether to enable BGP. Valid values: true and false (default).
+// specifies whether to enable BGP. Valid values: `true` and `false` (default).
 func (o ConnectionBgpConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ConnectionBgpConfig) *bool {
 		if v == nil {
@@ -196,7 +196,7 @@ func (o ConnectionBgpConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
 }
 
 // the autonomous system number (ASN) on the Alibaba Cloud side.
-// Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+// Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
 // Each segment is 16 bits in length. Enter the number in each segment in decimal format.
 // For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
 func (o ConnectionBgpConfigPtrOutput) LocalAsn() pulumi.StringPtrOutput {
@@ -218,7 +218,7 @@ func (o ConnectionBgpConfigPtrOutput) LocalBgpIp() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o ConnectionBgpConfigPtrOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionBgpConfig) *string {
 		if v == nil {
@@ -241,11 +241,11 @@ func (o ConnectionBgpConfigPtrOutput) TunnelCidr() pulumi.StringPtrOutput {
 type ConnectionHealthCheckConfig struct {
 	// the destination IP address configured for health checks.
 	Dip *string `pulumi:"dip"`
-	// specifies whether to enable health checks. Valid values: true and false. Default value: false.
+	// specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
 	Enable *bool `pulumi:"enable"`
-	// the time interval of health check retries. Unit: seconds. Default value: 3.
+	// the time interval of health check retries. Unit: seconds. Default value: `3`.
 	Interval *int `pulumi:"interval"`
-	// the maximum number of health check retries. Default value: 3.
+	// the maximum number of health check retries. Default value: `3`.
 	Retry *int `pulumi:"retry"`
 	// the source IP address that is used for health checks.
 	Sip *string `pulumi:"sip"`
@@ -265,11 +265,11 @@ type ConnectionHealthCheckConfigInput interface {
 type ConnectionHealthCheckConfigArgs struct {
 	// the destination IP address configured for health checks.
 	Dip pulumi.StringPtrInput `pulumi:"dip"`
-	// specifies whether to enable health checks. Valid values: true and false. Default value: false.
+	// specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
 	Enable pulumi.BoolPtrInput `pulumi:"enable"`
-	// the time interval of health check retries. Unit: seconds. Default value: 3.
+	// the time interval of health check retries. Unit: seconds. Default value: `3`.
 	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// the maximum number of health check retries. Default value: 3.
+	// the maximum number of health check retries. Default value: `3`.
 	Retry pulumi.IntPtrInput `pulumi:"retry"`
 	// the source IP address that is used for health checks.
 	Sip pulumi.StringPtrInput `pulumi:"sip"`
@@ -357,17 +357,17 @@ func (o ConnectionHealthCheckConfigOutput) Dip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionHealthCheckConfig) *string { return v.Dip }).(pulumi.StringPtrOutput)
 }
 
-// specifies whether to enable health checks. Valid values: true and false. Default value: false.
+// specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
 func (o ConnectionHealthCheckConfigOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ConnectionHealthCheckConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
 }
 
-// the time interval of health check retries. Unit: seconds. Default value: 3.
+// the time interval of health check retries. Unit: seconds. Default value: `3`.
 func (o ConnectionHealthCheckConfigOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConnectionHealthCheckConfig) *int { return v.Interval }).(pulumi.IntPtrOutput)
 }
 
-// the maximum number of health check retries. Default value: 3.
+// the maximum number of health check retries. Default value: `3`.
 func (o ConnectionHealthCheckConfigOutput) Retry() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConnectionHealthCheckConfig) *int { return v.Retry }).(pulumi.IntPtrOutput)
 }
@@ -411,7 +411,7 @@ func (o ConnectionHealthCheckConfigPtrOutput) Dip() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// specifies whether to enable health checks. Valid values: true and false. Default value: false.
+// specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
 func (o ConnectionHealthCheckConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ConnectionHealthCheckConfig) *bool {
 		if v == nil {
@@ -421,7 +421,7 @@ func (o ConnectionHealthCheckConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// the time interval of health check retries. Unit: seconds. Default value: 3.
+// the time interval of health check retries. Unit: seconds. Default value: `3`.
 func (o ConnectionHealthCheckConfigPtrOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ConnectionHealthCheckConfig) *int {
 		if v == nil {
@@ -431,7 +431,7 @@ func (o ConnectionHealthCheckConfigPtrOutput) Interval() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// the maximum number of health check retries. Default value: 3.
+// the maximum number of health check retries. Default value: `3`.
 func (o ConnectionHealthCheckConfigPtrOutput) Retry() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ConnectionHealthCheckConfig) *int {
 		if v == nil {
@@ -452,26 +452,26 @@ func (o ConnectionHealthCheckConfigPtrOutput) Sip() pulumi.StringPtrOutput {
 }
 
 type ConnectionIkeConfig struct {
-	// the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+	// the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
 	IkeAuthAlg *string `pulumi:"ikeAuthAlg"`
-	// the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+	// the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 	IkeEncAlg *string `pulumi:"ikeEncAlg"`
-	// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+	// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 	IkeLifetime *int `pulumi:"ikeLifetime"`
 	// the identifier of the VPN gateway. It can contain at most 100 characters. The default value is the IP address of the VPN gateway.
 	IkeLocalId *string `pulumi:"ikeLocalId"`
-	// the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+	// the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
 	// - main: This mode offers higher security during negotiations.
 	// - aggressive: This mode supports faster negotiations and a higher success rate.
 	IkeMode *string `pulumi:"ikeMode"`
-	// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+	// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 	IkePfs *string `pulumi:"ikePfs"`
 	// the identifier of the customer gateway. It can contain at most 100 characters. The default value is the IP address of the customer gateway.
 	IkeRemoteId *string `pulumi:"ikeRemoteId"`
-	// the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+	// the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
 	// Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
 	IkeVersion *string `pulumi:"ikeVersion"`
-	// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+	// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
 	Psk *string `pulumi:"psk"`
 }
 
@@ -487,26 +487,26 @@ type ConnectionIkeConfigInput interface {
 }
 
 type ConnectionIkeConfigArgs struct {
-	// the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+	// the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
 	IkeAuthAlg pulumi.StringPtrInput `pulumi:"ikeAuthAlg"`
-	// the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+	// the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 	IkeEncAlg pulumi.StringPtrInput `pulumi:"ikeEncAlg"`
-	// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+	// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 	IkeLifetime pulumi.IntPtrInput `pulumi:"ikeLifetime"`
 	// the identifier of the VPN gateway. It can contain at most 100 characters. The default value is the IP address of the VPN gateway.
 	IkeLocalId pulumi.StringPtrInput `pulumi:"ikeLocalId"`
-	// the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+	// the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
 	// - main: This mode offers higher security during negotiations.
 	// - aggressive: This mode supports faster negotiations and a higher success rate.
 	IkeMode pulumi.StringPtrInput `pulumi:"ikeMode"`
-	// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+	// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 	IkePfs pulumi.StringPtrInput `pulumi:"ikePfs"`
 	// the identifier of the customer gateway. It can contain at most 100 characters. The default value is the IP address of the customer gateway.
 	IkeRemoteId pulumi.StringPtrInput `pulumi:"ikeRemoteId"`
-	// the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+	// the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
 	// Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
 	IkeVersion pulumi.StringPtrInput `pulumi:"ikeVersion"`
-	// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+	// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
 	Psk pulumi.StringPtrInput `pulumi:"psk"`
 }
 
@@ -587,17 +587,17 @@ func (o ConnectionIkeConfigOutput) ToConnectionIkeConfigPtrOutputWithContext(ctx
 	}).(ConnectionIkeConfigPtrOutput)
 }
 
-// the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+// the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
 func (o ConnectionIkeConfigOutput) IkeAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkeAuthAlg }).(pulumi.StringPtrOutput)
 }
 
-// the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+// the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 func (o ConnectionIkeConfigOutput) IkeEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkeEncAlg }).(pulumi.StringPtrOutput)
 }
 
-// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 func (o ConnectionIkeConfigOutput) IkeLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *int { return v.IkeLifetime }).(pulumi.IntPtrOutput)
 }
@@ -607,14 +607,14 @@ func (o ConnectionIkeConfigOutput) IkeLocalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkeLocalId }).(pulumi.StringPtrOutput)
 }
 
-// the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+// the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
 // - main: This mode offers higher security during negotiations.
 // - aggressive: This mode supports faster negotiations and a higher success rate.
 func (o ConnectionIkeConfigOutput) IkeMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkeMode }).(pulumi.StringPtrOutput)
 }
 
-// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 func (o ConnectionIkeConfigOutput) IkePfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkePfs }).(pulumi.StringPtrOutput)
 }
@@ -624,13 +624,13 @@ func (o ConnectionIkeConfigOutput) IkeRemoteId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkeRemoteId }).(pulumi.StringPtrOutput)
 }
 
-// the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+// the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
 // Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
 func (o ConnectionIkeConfigOutput) IkeVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.IkeVersion }).(pulumi.StringPtrOutput)
 }
 
-// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
 func (o ConnectionIkeConfigOutput) Psk() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIkeConfig) *string { return v.Psk }).(pulumi.StringPtrOutput)
 }
@@ -659,7 +659,7 @@ func (o ConnectionIkeConfigPtrOutput) Elem() ConnectionIkeConfigOutput {
 	}).(ConnectionIkeConfigOutput)
 }
 
-// the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+// the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
 func (o ConnectionIkeConfigPtrOutput) IkeAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIkeConfig) *string {
 		if v == nil {
@@ -669,7 +669,7 @@ func (o ConnectionIkeConfigPtrOutput) IkeAuthAlg() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+// the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 func (o ConnectionIkeConfigPtrOutput) IkeEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIkeConfig) *string {
 		if v == nil {
@@ -679,7 +679,7 @@ func (o ConnectionIkeConfigPtrOutput) IkeEncAlg() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+// the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 func (o ConnectionIkeConfigPtrOutput) IkeLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ConnectionIkeConfig) *int {
 		if v == nil {
@@ -699,7 +699,7 @@ func (o ConnectionIkeConfigPtrOutput) IkeLocalId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+// the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
 // - main: This mode offers higher security during negotiations.
 // - aggressive: This mode supports faster negotiations and a higher success rate.
 func (o ConnectionIkeConfigPtrOutput) IkeMode() pulumi.StringPtrOutput {
@@ -711,7 +711,7 @@ func (o ConnectionIkeConfigPtrOutput) IkeMode() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+// the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 func (o ConnectionIkeConfigPtrOutput) IkePfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIkeConfig) *string {
 		if v == nil {
@@ -731,7 +731,7 @@ func (o ConnectionIkeConfigPtrOutput) IkeRemoteId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+// the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
 // Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
 func (o ConnectionIkeConfigPtrOutput) IkeVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIkeConfig) *string {
@@ -742,7 +742,7 @@ func (o ConnectionIkeConfigPtrOutput) IkeVersion() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+// the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
 func (o ConnectionIkeConfigPtrOutput) Psk() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIkeConfig) *string {
 		if v == nil {
@@ -753,13 +753,13 @@ func (o ConnectionIkeConfigPtrOutput) Psk() pulumi.StringPtrOutput {
 }
 
 type ConnectionIpsecConfig struct {
-	// the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+	// the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
 	IpsecAuthAlg *string `pulumi:"ipsecAuthAlg"`
-	// the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+	// the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 	IpsecEncAlg *string `pulumi:"ipsecEncAlg"`
-	// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+	// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 	IpsecLifetime *int `pulumi:"ipsecLifetime"`
-	// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+	// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 	IpsecPfs *string `pulumi:"ipsecPfs"`
 }
 
@@ -775,13 +775,13 @@ type ConnectionIpsecConfigInput interface {
 }
 
 type ConnectionIpsecConfigArgs struct {
-	// the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+	// the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
 	IpsecAuthAlg pulumi.StringPtrInput `pulumi:"ipsecAuthAlg"`
-	// the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+	// the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 	IpsecEncAlg pulumi.StringPtrInput `pulumi:"ipsecEncAlg"`
-	// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+	// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 	IpsecLifetime pulumi.IntPtrInput `pulumi:"ipsecLifetime"`
-	// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+	// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 	IpsecPfs pulumi.StringPtrInput `pulumi:"ipsecPfs"`
 }
 
@@ -862,22 +862,22 @@ func (o ConnectionIpsecConfigOutput) ToConnectionIpsecConfigPtrOutputWithContext
 	}).(ConnectionIpsecConfigPtrOutput)
 }
 
-// the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+// the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
 func (o ConnectionIpsecConfigOutput) IpsecAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIpsecConfig) *string { return v.IpsecAuthAlg }).(pulumi.StringPtrOutput)
 }
 
-// the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+// the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 func (o ConnectionIpsecConfigOutput) IpsecEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIpsecConfig) *string { return v.IpsecEncAlg }).(pulumi.StringPtrOutput)
 }
 
-// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 func (o ConnectionIpsecConfigOutput) IpsecLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConnectionIpsecConfig) *int { return v.IpsecLifetime }).(pulumi.IntPtrOutput)
 }
 
-// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 func (o ConnectionIpsecConfigOutput) IpsecPfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionIpsecConfig) *string { return v.IpsecPfs }).(pulumi.StringPtrOutput)
 }
@@ -906,7 +906,7 @@ func (o ConnectionIpsecConfigPtrOutput) Elem() ConnectionIpsecConfigOutput {
 	}).(ConnectionIpsecConfigOutput)
 }
 
-// the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+// the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
 func (o ConnectionIpsecConfigPtrOutput) IpsecAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIpsecConfig) *string {
 		if v == nil {
@@ -916,7 +916,7 @@ func (o ConnectionIpsecConfigPtrOutput) IpsecAuthAlg() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+// the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 func (o ConnectionIpsecConfigPtrOutput) IpsecEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIpsecConfig) *string {
 		if v == nil {
@@ -926,7 +926,7 @@ func (o ConnectionIpsecConfigPtrOutput) IpsecEncAlg() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 func (o ConnectionIpsecConfigPtrOutput) IpsecLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ConnectionIpsecConfig) *int {
 		if v == nil {
@@ -936,7 +936,7 @@ func (o ConnectionIpsecConfigPtrOutput) IpsecLifetime() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
 func (o ConnectionIpsecConfigPtrOutput) IpsecPfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionIpsecConfig) *string {
 		if v == nil {
@@ -953,23 +953,23 @@ type ConnectionTunnelOptionsSpecification struct {
 	EnableDpd *bool `pulumi:"enableDpd"`
 	// enable nat traversal.
 	EnableNatTraversal *bool `pulumi:"enableNatTraversal"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp *string `pulumi:"internetIp"`
 	// The role of Tunnel.
 	Role *string `pulumi:"role"`
-	// The state of Tunnel.
+	// (String) The state of Tunnel.
 	State *string `pulumi:"state"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 	// The bgp config of Tunnel. See `tunnelBgpConfig` below.
 	TunnelBgpConfig *ConnectionTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfig"`
-	// The tunnel ID of IPsec-VPN connection.
+	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId *string `pulumi:"tunnelId"`
 	// The configuration of Phase 1 negotiations in Tunnel. See `tunnelIkeConfig` below.
 	TunnelIkeConfig *ConnectionTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfig"`
 	// IPsec configuration in Tunnel. See `tunnelIpsecConfig` below.
 	TunnelIpsecConfig *ConnectionTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfig"`
-	// The zoneNo of tunnel.
+	// (String) The zoneNo of tunnel.
 	ZoneNo *string `pulumi:"zoneNo"`
 }
 
@@ -991,23 +991,23 @@ type ConnectionTunnelOptionsSpecificationArgs struct {
 	EnableDpd pulumi.BoolPtrInput `pulumi:"enableDpd"`
 	// enable nat traversal.
 	EnableNatTraversal pulumi.BoolPtrInput `pulumi:"enableNatTraversal"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp pulumi.StringPtrInput `pulumi:"internetIp"`
 	// The role of Tunnel.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The state of Tunnel.
+	// (String) The state of Tunnel.
 	State pulumi.StringPtrInput `pulumi:"state"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The bgp config of Tunnel. See `tunnelBgpConfig` below.
 	TunnelBgpConfig ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrInput `pulumi:"tunnelBgpConfig"`
-	// The tunnel ID of IPsec-VPN connection.
+	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId pulumi.StringPtrInput `pulumi:"tunnelId"`
 	// The configuration of Phase 1 negotiations in Tunnel. See `tunnelIkeConfig` below.
 	TunnelIkeConfig ConnectionTunnelOptionsSpecificationTunnelIkeConfigPtrInput `pulumi:"tunnelIkeConfig"`
 	// IPsec configuration in Tunnel. See `tunnelIpsecConfig` below.
 	TunnelIpsecConfig ConnectionTunnelOptionsSpecificationTunnelIpsecConfigPtrInput `pulumi:"tunnelIpsecConfig"`
-	// The zoneNo of tunnel.
+	// (String) The zoneNo of tunnel.
 	ZoneNo pulumi.StringPtrInput `pulumi:"zoneNo"`
 }
 
@@ -1077,7 +1077,7 @@ func (o ConnectionTunnelOptionsSpecificationOutput) EnableNatTraversal() pulumi.
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *bool { return v.EnableNatTraversal }).(pulumi.BoolPtrOutput)
 }
 
-// The local internet IP in Tunnel.
+// (String) The local internet IP in Tunnel.
 func (o ConnectionTunnelOptionsSpecificationOutput) InternetIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *string { return v.InternetIp }).(pulumi.StringPtrOutput)
 }
@@ -1087,12 +1087,12 @@ func (o ConnectionTunnelOptionsSpecificationOutput) Role() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The state of Tunnel.
+// (String) The state of Tunnel.
 func (o ConnectionTunnelOptionsSpecificationOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o ConnectionTunnelOptionsSpecificationOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -1104,7 +1104,7 @@ func (o ConnectionTunnelOptionsSpecificationOutput) TunnelBgpConfig() Connection
 	}).(ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput)
 }
 
-// The tunnel ID of IPsec-VPN connection.
+// (String) The tunnel ID of IPsec-VPN connection.
 func (o ConnectionTunnelOptionsSpecificationOutput) TunnelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *string { return v.TunnelId }).(pulumi.StringPtrOutput)
 }
@@ -1123,7 +1123,7 @@ func (o ConnectionTunnelOptionsSpecificationOutput) TunnelIpsecConfig() Connecti
 	}).(ConnectionTunnelOptionsSpecificationTunnelIpsecConfigPtrOutput)
 }
 
-// The zoneNo of tunnel.
+// (String) The zoneNo of tunnel.
 func (o ConnectionTunnelOptionsSpecificationOutput) ZoneNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecification) *string { return v.ZoneNo }).(pulumi.StringPtrOutput)
 }
@@ -1149,13 +1149,13 @@ func (o ConnectionTunnelOptionsSpecificationArrayOutput) Index(i pulumi.IntInput
 }
 
 type ConnectionTunnelOptionsSpecificationTunnelBgpConfig struct {
-	// Whether BGP function is turned on.
+	// (String) Whether BGP function is turned on.
 	BgpStatus  *string `pulumi:"bgpStatus"`
 	LocalAsn   *string `pulumi:"localAsn"`
 	LocalBgpIp *string `pulumi:"localBgpIp"`
-	// Peer asn.
+	// (String) Peer asn.
 	PeerAsn *string `pulumi:"peerAsn"`
-	// Peer bgp ip.
+	// (String) Peer bgp ip.
 	PeerBgpIp  *string `pulumi:"peerBgpIp"`
 	TunnelCidr *string `pulumi:"tunnelCidr"`
 }
@@ -1172,13 +1172,13 @@ type ConnectionTunnelOptionsSpecificationTunnelBgpConfigInput interface {
 }
 
 type ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs struct {
-	// Whether BGP function is turned on.
+	// (String) Whether BGP function is turned on.
 	BgpStatus  pulumi.StringPtrInput `pulumi:"bgpStatus"`
 	LocalAsn   pulumi.StringPtrInput `pulumi:"localAsn"`
 	LocalBgpIp pulumi.StringPtrInput `pulumi:"localBgpIp"`
-	// Peer asn.
+	// (String) Peer asn.
 	PeerAsn pulumi.StringPtrInput `pulumi:"peerAsn"`
-	// Peer bgp ip.
+	// (String) Peer bgp ip.
 	PeerBgpIp  pulumi.StringPtrInput `pulumi:"peerBgpIp"`
 	TunnelCidr pulumi.StringPtrInput `pulumi:"tunnelCidr"`
 }
@@ -1260,7 +1260,7 @@ func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) ToConnectionT
 	}).(ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput)
 }
 
-// Whether BGP function is turned on.
+// (String) Whether BGP function is turned on.
 func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) BgpStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.BgpStatus }).(pulumi.StringPtrOutput)
 }
@@ -1273,12 +1273,12 @@ func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) LocalBgpIp() 
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.LocalBgpIp }).(pulumi.StringPtrOutput)
 }
 
-// Peer asn.
+// (String) Peer asn.
 func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerAsn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.PeerAsn }).(pulumi.StringPtrOutput)
 }
 
-// Peer bgp ip.
+// (String) Peer bgp ip.
 func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.PeerBgpIp }).(pulumi.StringPtrOutput)
 }
@@ -1311,7 +1311,7 @@ func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) Elem() Con
 	}).(ConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
-// Whether BGP function is turned on.
+// (String) Whether BGP function is turned on.
 func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) BgpStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string {
 		if v == nil {
@@ -1339,7 +1339,7 @@ func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) LocalBgpIp
 	}).(pulumi.StringPtrOutput)
 }
 
-// Peer asn.
+// (String) Peer asn.
 func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) PeerAsn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string {
 		if v == nil {
@@ -1349,7 +1349,7 @@ func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) PeerAsn() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Peer bgp ip.
+// (String) Peer bgp ip.
 func (o ConnectionTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) PeerBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionTunnelOptionsSpecificationTunnelBgpConfig) *string {
 		if v == nil {
@@ -1816,15 +1816,15 @@ func (o ConnectionTunnelOptionsSpecificationTunnelIpsecConfigPtrOutput) IpsecPfs
 }
 
 type GatewayVpnAttachmentBgpConfig struct {
-	// Whether to enable the BGP function. Valid values: true or false (default).
+	// Whether to enable the BGP function. Valid values: `true` or `false` (default).
 	Enable *bool `pulumi:"enable"`
-	// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+	// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
 	LocalAsn *int `pulumi:"localAsn"`
 	// The BGP address on the Alibaba Cloud side. This address is an IP address in the IPsec tunnel network segment.
 	// - Before adding the BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function. For more information, see BGP Dynamic Routing Bulletin.
 	// - We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. Please refer to the documentation for the private number range of the autonomous system number.
 	LocalBgpIp *string `pulumi:"localBgpIp"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 	// IPsec tunnel network segment. This network segment must be a network segment with a mask length of 30 within 169.254.0.0/16
 	TunnelCidr *string `pulumi:"tunnelCidr"`
@@ -1842,15 +1842,15 @@ type GatewayVpnAttachmentBgpConfigInput interface {
 }
 
 type GatewayVpnAttachmentBgpConfigArgs struct {
-	// Whether to enable the BGP function. Valid values: true or false (default).
+	// Whether to enable the BGP function. Valid values: `true` or `false` (default).
 	Enable pulumi.BoolPtrInput `pulumi:"enable"`
-	// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+	// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
 	LocalAsn pulumi.IntPtrInput `pulumi:"localAsn"`
 	// The BGP address on the Alibaba Cloud side. This address is an IP address in the IPsec tunnel network segment.
 	// - Before adding the BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function. For more information, see BGP Dynamic Routing Bulletin.
 	// - We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. Please refer to the documentation for the private number range of the autonomous system number.
 	LocalBgpIp pulumi.StringPtrInput `pulumi:"localBgpIp"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// IPsec tunnel network segment. This network segment must be a network segment with a mask length of 30 within 169.254.0.0/16
 	TunnelCidr pulumi.StringPtrInput `pulumi:"tunnelCidr"`
@@ -1933,12 +1933,12 @@ func (o GatewayVpnAttachmentBgpConfigOutput) ToGatewayVpnAttachmentBgpConfigPtrO
 	}).(GatewayVpnAttachmentBgpConfigPtrOutput)
 }
 
-// Whether to enable the BGP function. Valid values: true or false (default).
+// Whether to enable the BGP function. Valid values: `true` or `false` (default).
 func (o GatewayVpnAttachmentBgpConfigOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentBgpConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
 }
 
-// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
 func (o GatewayVpnAttachmentBgpConfigOutput) LocalAsn() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentBgpConfig) *int { return v.LocalAsn }).(pulumi.IntPtrOutput)
 }
@@ -1950,7 +1950,7 @@ func (o GatewayVpnAttachmentBgpConfigOutput) LocalBgpIp() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GatewayVpnAttachmentBgpConfig) *string { return v.LocalBgpIp }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o GatewayVpnAttachmentBgpConfigOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentBgpConfig) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -1984,7 +1984,7 @@ func (o GatewayVpnAttachmentBgpConfigPtrOutput) Elem() GatewayVpnAttachmentBgpCo
 	}).(GatewayVpnAttachmentBgpConfigOutput)
 }
 
-// Whether to enable the BGP function. Valid values: true or false (default).
+// Whether to enable the BGP function. Valid values: `true` or `false` (default).
 func (o GatewayVpnAttachmentBgpConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentBgpConfig) *bool {
 		if v == nil {
@@ -1994,7 +1994,7 @@ func (o GatewayVpnAttachmentBgpConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
 func (o GatewayVpnAttachmentBgpConfigPtrOutput) LocalAsn() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentBgpConfig) *int {
 		if v == nil {
@@ -2016,7 +2016,7 @@ func (o GatewayVpnAttachmentBgpConfigPtrOutput) LocalBgpIp() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o GatewayVpnAttachmentBgpConfigPtrOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentBgpConfig) *string {
 		if v == nil {
@@ -2049,7 +2049,7 @@ type GatewayVpnAttachmentHealthCheckConfig struct {
 	Retry *int `pulumi:"retry"`
 	// SOURCE IP.
 	Sip *string `pulumi:"sip"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 }
 
@@ -2077,7 +2077,7 @@ type GatewayVpnAttachmentHealthCheckConfigArgs struct {
 	Retry pulumi.IntPtrInput `pulumi:"retry"`
 	// SOURCE IP.
 	Sip pulumi.StringPtrInput `pulumi:"sip"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -2188,7 +2188,7 @@ func (o GatewayVpnAttachmentHealthCheckConfigOutput) Sip() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GatewayVpnAttachmentHealthCheckConfig) *string { return v.Sip }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o GatewayVpnAttachmentHealthCheckConfigOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentHealthCheckConfig) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -2277,7 +2277,7 @@ func (o GatewayVpnAttachmentHealthCheckConfigPtrOutput) Sip() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o GatewayVpnAttachmentHealthCheckConfigPtrOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentHealthCheckConfig) *string {
 		if v == nil {
@@ -2288,17 +2288,17 @@ func (o GatewayVpnAttachmentHealthCheckConfigPtrOutput) Status() pulumi.StringPt
 }
 
 type GatewayVpnAttachmentIkeConfig struct {
-	// The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+	// The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
 	IkeAuthAlg *string `pulumi:"ikeAuthAlg"`
-	// The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+	// The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 	IkeEncAlg *string `pulumi:"ikeEncAlg"`
-	// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+	// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 	IkeLifetime *int `pulumi:"ikeLifetime"`
-	// IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+	// IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
 	IkeMode *string `pulumi:"ikeMode"`
-	// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+	// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
 	IkePfs *string `pulumi:"ikePfs"`
-	// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+	// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
 	IkeVersion *string `pulumi:"ikeVersion"`
 	// The identifier on the Alibaba Cloud side of the IPsec connection. The length is limited to 100 characters. The default value is leftId-not-exist
 	LocalId *string `pulumi:"localId"`
@@ -2322,17 +2322,17 @@ type GatewayVpnAttachmentIkeConfigInput interface {
 }
 
 type GatewayVpnAttachmentIkeConfigArgs struct {
-	// The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+	// The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
 	IkeAuthAlg pulumi.StringPtrInput `pulumi:"ikeAuthAlg"`
-	// The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+	// The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 	IkeEncAlg pulumi.StringPtrInput `pulumi:"ikeEncAlg"`
-	// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+	// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 	IkeLifetime pulumi.IntPtrInput `pulumi:"ikeLifetime"`
-	// IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+	// IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
 	IkeMode pulumi.StringPtrInput `pulumi:"ikeMode"`
-	// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+	// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
 	IkePfs pulumi.StringPtrInput `pulumi:"ikePfs"`
-	// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+	// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
 	IkeVersion pulumi.StringPtrInput `pulumi:"ikeVersion"`
 	// The identifier on the Alibaba Cloud side of the IPsec connection. The length is limited to 100 characters. The default value is leftId-not-exist
 	LocalId pulumi.StringPtrInput `pulumi:"localId"`
@@ -2421,32 +2421,32 @@ func (o GatewayVpnAttachmentIkeConfigOutput) ToGatewayVpnAttachmentIkeConfigPtrO
 	}).(GatewayVpnAttachmentIkeConfigPtrOutput)
 }
 
-// The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+// The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
 func (o GatewayVpnAttachmentIkeConfigOutput) IkeAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIkeConfig) *string { return v.IkeAuthAlg }).(pulumi.StringPtrOutput)
 }
 
-// The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+// The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 func (o GatewayVpnAttachmentIkeConfigOutput) IkeEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIkeConfig) *string { return v.IkeEncAlg }).(pulumi.StringPtrOutput)
 }
 
-// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 func (o GatewayVpnAttachmentIkeConfigOutput) IkeLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIkeConfig) *int { return v.IkeLifetime }).(pulumi.IntPtrOutput)
 }
 
-// IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+// IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
 func (o GatewayVpnAttachmentIkeConfigOutput) IkeMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIkeConfig) *string { return v.IkeMode }).(pulumi.StringPtrOutput)
 }
 
-// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
 func (o GatewayVpnAttachmentIkeConfigOutput) IkePfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIkeConfig) *string { return v.IkePfs }).(pulumi.StringPtrOutput)
 }
 
-// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
 func (o GatewayVpnAttachmentIkeConfigOutput) IkeVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIkeConfig) *string { return v.IkeVersion }).(pulumi.StringPtrOutput)
 }
@@ -2492,7 +2492,7 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) Elem() GatewayVpnAttachmentIkeCo
 	}).(GatewayVpnAttachmentIkeConfigOutput)
 }
 
-// The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+// The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
 func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIkeConfig) *string {
 		if v == nil {
@@ -2502,7 +2502,7 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeAuthAlg() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+// The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
 func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIkeConfig) *string {
 		if v == nil {
@@ -2512,7 +2512,7 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeEncAlg() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
 func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIkeConfig) *int {
 		if v == nil {
@@ -2522,7 +2522,7 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeLifetime() pulumi.IntPtrOutpu
 	}).(pulumi.IntPtrOutput)
 }
 
-// IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+// IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
 func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIkeConfig) *string {
 		if v == nil {
@@ -2532,7 +2532,7 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeMode() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
 func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkePfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIkeConfig) *string {
 		if v == nil {
@@ -2542,7 +2542,7 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkePfs() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
 func (o GatewayVpnAttachmentIkeConfigPtrOutput) IkeVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIkeConfig) *string {
 		if v == nil {
@@ -2585,13 +2585,13 @@ func (o GatewayVpnAttachmentIkeConfigPtrOutput) RemoteId() pulumi.StringPtrOutpu
 }
 
 type GatewayVpnAttachmentIpsecConfig struct {
-	// The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+	// The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
 	IpsecAuthAlg *string `pulumi:"ipsecAuthAlg"`
-	// The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+	// The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
 	IpsecEncAlg *string `pulumi:"ipsecEncAlg"`
-	// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+	// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
 	IpsecLifetime *int `pulumi:"ipsecLifetime"`
-	// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+	// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
 	IpsecPfs *string `pulumi:"ipsecPfs"`
 }
 
@@ -2607,13 +2607,13 @@ type GatewayVpnAttachmentIpsecConfigInput interface {
 }
 
 type GatewayVpnAttachmentIpsecConfigArgs struct {
-	// The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+	// The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
 	IpsecAuthAlg pulumi.StringPtrInput `pulumi:"ipsecAuthAlg"`
-	// The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+	// The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
 	IpsecEncAlg pulumi.StringPtrInput `pulumi:"ipsecEncAlg"`
-	// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+	// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
 	IpsecLifetime pulumi.IntPtrInput `pulumi:"ipsecLifetime"`
-	// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+	// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
 	IpsecPfs pulumi.StringPtrInput `pulumi:"ipsecPfs"`
 }
 
@@ -2694,22 +2694,22 @@ func (o GatewayVpnAttachmentIpsecConfigOutput) ToGatewayVpnAttachmentIpsecConfig
 	}).(GatewayVpnAttachmentIpsecConfigPtrOutput)
 }
 
-// The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+// The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
 func (o GatewayVpnAttachmentIpsecConfigOutput) IpsecAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIpsecConfig) *string { return v.IpsecAuthAlg }).(pulumi.StringPtrOutput)
 }
 
-// The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+// The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
 func (o GatewayVpnAttachmentIpsecConfigOutput) IpsecEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIpsecConfig) *string { return v.IpsecEncAlg }).(pulumi.StringPtrOutput)
 }
 
-// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
 func (o GatewayVpnAttachmentIpsecConfigOutput) IpsecLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIpsecConfig) *int { return v.IpsecLifetime }).(pulumi.IntPtrOutput)
 }
 
-// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
 func (o GatewayVpnAttachmentIpsecConfigOutput) IpsecPfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentIpsecConfig) *string { return v.IpsecPfs }).(pulumi.StringPtrOutput)
 }
@@ -2738,7 +2738,7 @@ func (o GatewayVpnAttachmentIpsecConfigPtrOutput) Elem() GatewayVpnAttachmentIps
 	}).(GatewayVpnAttachmentIpsecConfigOutput)
 }
 
-// The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+// The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
 func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIpsecConfig) *string {
 		if v == nil {
@@ -2748,7 +2748,7 @@ func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecAuthAlg() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+// The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
 func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIpsecConfig) *string {
 		if v == nil {
@@ -2758,7 +2758,7 @@ func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecEncAlg() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
 func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIpsecConfig) *int {
 		if v == nil {
@@ -2768,7 +2768,7 @@ func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecLifetime() pulumi.IntPtrO
 	}).(pulumi.IntPtrOutput)
 }
 
-// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
 func (o GatewayVpnAttachmentIpsecConfigPtrOutput) IpsecPfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentIpsecConfig) *string {
 		if v == nil {
@@ -2787,20 +2787,20 @@ type GatewayVpnAttachmentTunnelOptionsSpecification struct {
 	EnableDpd *bool `pulumi:"enableDpd"`
 	// Whether the NAT crossing function is enabled for the tunnel. Value:
 	EnableNatTraversal *bool `pulumi:"enableNatTraversal"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp *string `pulumi:"internetIp"`
 	// The role reported by the service. The attachment create and update APIs do not accept this field. Configuration is accepted for backward compatibility but is ignored: it does not affect tunnel identity or trigger an update. State always reflects the role returned by the service.
 	Role *string `pulumi:"role"`
-	// The state of Tunnel.
+	// (String) The state of Tunnel.
 	State *string `pulumi:"state"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 	// Add the BGP configuration for the tunnel.
 	//
 	// > **NOTE:**  After you enable the BGP function for IPsec connections (that is, specify `EnableTunnelsBgp` as `true`), you must configure this parameter.
 	// See `tunnelBgpConfig` below.
 	TunnelBgpConfig *GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfig"`
-	// The tunnel ID of IPsec-VPN connection.
+	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId *string `pulumi:"tunnelId"`
 	// Configuration information for the first phase negotiation. See `tunnelIkeConfig` below.
 	TunnelIkeConfig *GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfig"`
@@ -2808,7 +2808,7 @@ type GatewayVpnAttachmentTunnelOptionsSpecification struct {
 	TunnelIndex int `pulumi:"tunnelIndex"`
 	// Configuration information for the second-stage negotiation. See `tunnelIpsecConfig` below.
 	TunnelIpsecConfig *GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfig"`
-	// The zoneNo of tunnel.
+	// (String) The zoneNo of tunnel.
 	ZoneNo *string `pulumi:"zoneNo"`
 }
 
@@ -2832,20 +2832,20 @@ type GatewayVpnAttachmentTunnelOptionsSpecificationArgs struct {
 	EnableDpd pulumi.BoolPtrInput `pulumi:"enableDpd"`
 	// Whether the NAT crossing function is enabled for the tunnel. Value:
 	EnableNatTraversal pulumi.BoolPtrInput `pulumi:"enableNatTraversal"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp pulumi.StringPtrInput `pulumi:"internetIp"`
 	// The role reported by the service. The attachment create and update APIs do not accept this field. Configuration is accepted for backward compatibility but is ignored: it does not affect tunnel identity or trigger an update. State always reflects the role returned by the service.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The state of Tunnel.
+	// (String) The state of Tunnel.
 	State pulumi.StringPtrInput `pulumi:"state"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// Add the BGP configuration for the tunnel.
 	//
 	// > **NOTE:**  After you enable the BGP function for IPsec connections (that is, specify `EnableTunnelsBgp` as `true`), you must configure this parameter.
 	// See `tunnelBgpConfig` below.
 	TunnelBgpConfig GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrInput `pulumi:"tunnelBgpConfig"`
-	// The tunnel ID of IPsec-VPN connection.
+	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId pulumi.StringPtrInput `pulumi:"tunnelId"`
 	// Configuration information for the first phase negotiation. See `tunnelIkeConfig` below.
 	TunnelIkeConfig GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigPtrInput `pulumi:"tunnelIkeConfig"`
@@ -2853,7 +2853,7 @@ type GatewayVpnAttachmentTunnelOptionsSpecificationArgs struct {
 	TunnelIndex pulumi.IntInput `pulumi:"tunnelIndex"`
 	// Configuration information for the second-stage negotiation. See `tunnelIpsecConfig` below.
 	TunnelIpsecConfig GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigPtrInput `pulumi:"tunnelIpsecConfig"`
-	// The zoneNo of tunnel.
+	// (String) The zoneNo of tunnel.
 	ZoneNo pulumi.StringPtrInput `pulumi:"zoneNo"`
 }
 
@@ -2925,7 +2925,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) EnableNatTraversal
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *bool { return v.EnableNatTraversal }).(pulumi.BoolPtrOutput)
 }
 
-// The local internet IP in Tunnel.
+// (String) The local internet IP in Tunnel.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) InternetIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *string { return v.InternetIp }).(pulumi.StringPtrOutput)
 }
@@ -2935,12 +2935,12 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) Role() pulumi.Stri
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The state of Tunnel.
+// (String) The state of Tunnel.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -2955,7 +2955,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) TunnelBgpConfig() 
 	}).(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput)
 }
 
-// The tunnel ID of IPsec-VPN connection.
+// (String) The tunnel ID of IPsec-VPN connection.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) TunnelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *string { return v.TunnelId }).(pulumi.StringPtrOutput)
 }
@@ -2979,7 +2979,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) TunnelIpsecConfig(
 	}).(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigPtrOutput)
 }
 
-// The zoneNo of tunnel.
+// (String) The zoneNo of tunnel.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationOutput) ZoneNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecification) *string { return v.ZoneNo }).(pulumi.StringPtrOutput)
 }
@@ -3005,13 +3005,13 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationArrayOutput) Index(i pulum
 }
 
 type GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig struct {
-	// BGP status.
+	// (String) BGP status.
 	BgpStatus  *string `pulumi:"bgpStatus"`
 	LocalAsn   *int    `pulumi:"localAsn"`
 	LocalBgpIp *string `pulumi:"localBgpIp"`
-	// Peer asn.
+	// (String) Peer asn.
 	PeerAsn *string `pulumi:"peerAsn"`
-	// Peer bgp ip.
+	// (String) Peer bgp ip.
 	PeerBgpIp  *string `pulumi:"peerBgpIp"`
 	TunnelCidr *string `pulumi:"tunnelCidr"`
 }
@@ -3028,13 +3028,13 @@ type GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigInput interfac
 }
 
 type GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs struct {
-	// BGP status.
+	// (String) BGP status.
 	BgpStatus  pulumi.StringPtrInput `pulumi:"bgpStatus"`
 	LocalAsn   pulumi.IntPtrInput    `pulumi:"localAsn"`
 	LocalBgpIp pulumi.StringPtrInput `pulumi:"localBgpIp"`
-	// Peer asn.
+	// (String) Peer asn.
 	PeerAsn pulumi.StringPtrInput `pulumi:"peerAsn"`
-	// Peer bgp ip.
+	// (String) Peer bgp ip.
 	PeerBgpIp  pulumi.StringPtrInput `pulumi:"peerBgpIp"`
 	TunnelCidr pulumi.StringPtrInput `pulumi:"tunnelCidr"`
 }
@@ -3116,7 +3116,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) ToG
 	}).(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput)
 }
 
-// BGP status.
+// (String) BGP status.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) BgpStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.BgpStatus }).(pulumi.StringPtrOutput)
 }
@@ -3129,12 +3129,12 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) Loc
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.LocalBgpIp }).(pulumi.StringPtrOutput)
 }
 
-// Peer asn.
+// (String) Peer asn.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerAsn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.PeerAsn }).(pulumi.StringPtrOutput)
 }
 
-// Peer bgp ip.
+// (String) Peer bgp ip.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string { return v.PeerBgpIp }).(pulumi.StringPtrOutput)
 }
@@ -3167,7 +3167,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) 
 	}).(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
-// BGP status.
+// (String) BGP status.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) BgpStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string {
 		if v == nil {
@@ -3195,7 +3195,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Peer asn.
+// (String) Peer asn.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) PeerAsn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string {
 		if v == nil {
@@ -3205,7 +3205,7 @@ func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Peer bgp ip.
+// (String) Peer bgp ip.
 func (o GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigPtrOutput) PeerBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig) *string {
 		if v == nil {
@@ -3940,34 +3940,37 @@ func (o IpsecServerIpsecConfigArrayOutput) Index(i pulumi.IntInput) IpsecServerI
 }
 
 type GetConnectionsConnection struct {
+	// (String) The creation time of the VPN connection.
 	CreateTime string `pulumi:"createTime"`
 	// Use the VPN customer gateway ID as the search key.
 	CustomerGatewayId string `pulumi:"customerGatewayId"`
-	EffectImmediately bool   `pulumi:"effectImmediately"`
-	// Wether enable Dpd detection.
+	// (Bool) Whether the VPN connection takes effect immediately.
+	EffectImmediately bool `pulumi:"effectImmediately"`
+	// (Bool) Wether enable Dpd detection.
 	EnableDpd bool `pulumi:"enableDpd"`
-	// enable nat traversal.
+	// (Bool) enable nat traversal.
 	EnableNatTraversal bool `pulumi:"enableNatTraversal"`
-	// Enable tunnel bgp.
+	// (Bool) Enable tunnel bgp.
 	EnableTunnelsBgp bool `pulumi:"enableTunnelsBgp"`
-	// ID of the VPN connection.
+	// (String) ID of the VPN connection.
 	Id string `pulumi:"id"`
-	// The ikeConfig mapping supports the following:
+	// (Optional) The configurations of phase-one negotiation.
 	IkeConfigs []GetConnectionsConnectionIkeConfig `pulumi:"ikeConfigs"`
-	// The ipsecConfig mapping supports the following:
+	// (Optional) The configurations of phase-two negotiation.
 	IpsecConfigs []GetConnectionsConnectionIpsecConfig `pulumi:"ipsecConfigs"`
-	// The local subnet of the VPN connection.
+	// (String) The local subnet of the VPN connection.
 	LocalSubnet string `pulumi:"localSubnet"`
-	// The name of the VPN connection.
+	// (String) The name of the VPN connection.
 	Name string `pulumi:"name"`
-	// The remote subnet of the VPN connection.
+	// (String) The remote subnet of the VPN connection.
 	RemoteSubnet string `pulumi:"remoteSubnet"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status string `pulumi:"status"`
-	// The tunnelOptionsSpecification supports the following:
+	// The `tunnelOptionsSpecification`.
 	TunnelOptionsSpecifications []GetConnectionsConnectionTunnelOptionsSpecification `pulumi:"tunnelOptionsSpecifications"`
-	VcoHealthChecks             []GetConnectionsConnectionVcoHealthCheck             `pulumi:"vcoHealthChecks"`
-	// The vpnBgpConfig mapping supports the following:
+	// (Optional) The health check configuration information.
+	VcoHealthChecks []GetConnectionsConnectionVcoHealthCheck `pulumi:"vcoHealthChecks"`
+	// (Optional) The configuration information for BGP.
 	VpnBgpConfigs []GetConnectionsConnectionVpnBgpConfig `pulumi:"vpnBgpConfigs"`
 	// Use the VPN gateway ID as the search key.
 	VpnGatewayId string `pulumi:"vpnGatewayId"`
@@ -3985,34 +3988,37 @@ type GetConnectionsConnectionInput interface {
 }
 
 type GetConnectionsConnectionArgs struct {
+	// (String) The creation time of the VPN connection.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// Use the VPN customer gateway ID as the search key.
 	CustomerGatewayId pulumi.StringInput `pulumi:"customerGatewayId"`
-	EffectImmediately pulumi.BoolInput   `pulumi:"effectImmediately"`
-	// Wether enable Dpd detection.
+	// (Bool) Whether the VPN connection takes effect immediately.
+	EffectImmediately pulumi.BoolInput `pulumi:"effectImmediately"`
+	// (Bool) Wether enable Dpd detection.
 	EnableDpd pulumi.BoolInput `pulumi:"enableDpd"`
-	// enable nat traversal.
+	// (Bool) enable nat traversal.
 	EnableNatTraversal pulumi.BoolInput `pulumi:"enableNatTraversal"`
-	// Enable tunnel bgp.
+	// (Bool) Enable tunnel bgp.
 	EnableTunnelsBgp pulumi.BoolInput `pulumi:"enableTunnelsBgp"`
-	// ID of the VPN connection.
+	// (String) ID of the VPN connection.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ikeConfig mapping supports the following:
+	// (Optional) The configurations of phase-one negotiation.
 	IkeConfigs GetConnectionsConnectionIkeConfigArrayInput `pulumi:"ikeConfigs"`
-	// The ipsecConfig mapping supports the following:
+	// (Optional) The configurations of phase-two negotiation.
 	IpsecConfigs GetConnectionsConnectionIpsecConfigArrayInput `pulumi:"ipsecConfigs"`
-	// The local subnet of the VPN connection.
+	// (String) The local subnet of the VPN connection.
 	LocalSubnet pulumi.StringInput `pulumi:"localSubnet"`
-	// The name of the VPN connection.
+	// (String) The name of the VPN connection.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The remote subnet of the VPN connection.
+	// (String) The remote subnet of the VPN connection.
 	RemoteSubnet pulumi.StringInput `pulumi:"remoteSubnet"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The tunnelOptionsSpecification supports the following:
+	// The `tunnelOptionsSpecification`.
 	TunnelOptionsSpecifications GetConnectionsConnectionTunnelOptionsSpecificationArrayInput `pulumi:"tunnelOptionsSpecifications"`
-	VcoHealthChecks             GetConnectionsConnectionVcoHealthCheckArrayInput             `pulumi:"vcoHealthChecks"`
-	// The vpnBgpConfig mapping supports the following:
+	// (Optional) The health check configuration information.
+	VcoHealthChecks GetConnectionsConnectionVcoHealthCheckArrayInput `pulumi:"vcoHealthChecks"`
+	// (Optional) The configuration information for BGP.
 	VpnBgpConfigs GetConnectionsConnectionVpnBgpConfigArrayInput `pulumi:"vpnBgpConfigs"`
 	// Use the VPN gateway ID as the search key.
 	VpnGatewayId pulumi.StringInput `pulumi:"vpnGatewayId"`
@@ -4069,6 +4075,7 @@ func (o GetConnectionsConnectionOutput) ToGetConnectionsConnectionOutputWithCont
 	return o
 }
 
+// (String) The creation time of the VPN connection.
 func (o GetConnectionsConnectionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -4078,72 +4085,74 @@ func (o GetConnectionsConnectionOutput) CustomerGatewayId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.CustomerGatewayId }).(pulumi.StringOutput)
 }
 
+// (Bool) Whether the VPN connection takes effect immediately.
 func (o GetConnectionsConnectionOutput) EffectImmediately() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) bool { return v.EffectImmediately }).(pulumi.BoolOutput)
 }
 
-// Wether enable Dpd detection.
+// (Bool) Wether enable Dpd detection.
 func (o GetConnectionsConnectionOutput) EnableDpd() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) bool { return v.EnableDpd }).(pulumi.BoolOutput)
 }
 
-// enable nat traversal.
+// (Bool) enable nat traversal.
 func (o GetConnectionsConnectionOutput) EnableNatTraversal() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) bool { return v.EnableNatTraversal }).(pulumi.BoolOutput)
 }
 
-// Enable tunnel bgp.
+// (Bool) Enable tunnel bgp.
 func (o GetConnectionsConnectionOutput) EnableTunnelsBgp() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) bool { return v.EnableTunnelsBgp }).(pulumi.BoolOutput)
 }
 
-// ID of the VPN connection.
+// (String) ID of the VPN connection.
 func (o GetConnectionsConnectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ikeConfig mapping supports the following:
+// (Optional) The configurations of phase-one negotiation.
 func (o GetConnectionsConnectionOutput) IkeConfigs() GetConnectionsConnectionIkeConfigArrayOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) []GetConnectionsConnectionIkeConfig { return v.IkeConfigs }).(GetConnectionsConnectionIkeConfigArrayOutput)
 }
 
-// The ipsecConfig mapping supports the following:
+// (Optional) The configurations of phase-two negotiation.
 func (o GetConnectionsConnectionOutput) IpsecConfigs() GetConnectionsConnectionIpsecConfigArrayOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) []GetConnectionsConnectionIpsecConfig { return v.IpsecConfigs }).(GetConnectionsConnectionIpsecConfigArrayOutput)
 }
 
-// The local subnet of the VPN connection.
+// (String) The local subnet of the VPN connection.
 func (o GetConnectionsConnectionOutput) LocalSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.LocalSubnet }).(pulumi.StringOutput)
 }
 
-// The name of the VPN connection.
+// (String) The name of the VPN connection.
 func (o GetConnectionsConnectionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The remote subnet of the VPN connection.
+// (String) The remote subnet of the VPN connection.
 func (o GetConnectionsConnectionOutput) RemoteSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.RemoteSubnet }).(pulumi.StringOutput)
 }
 
-// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+// (String) The status of the tunnel.
 func (o GetConnectionsConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The tunnelOptionsSpecification supports the following:
+// The `tunnelOptionsSpecification`.
 func (o GetConnectionsConnectionOutput) TunnelOptionsSpecifications() GetConnectionsConnectionTunnelOptionsSpecificationArrayOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) []GetConnectionsConnectionTunnelOptionsSpecification {
 		return v.TunnelOptionsSpecifications
 	}).(GetConnectionsConnectionTunnelOptionsSpecificationArrayOutput)
 }
 
+// (Optional) The health check configuration information.
 func (o GetConnectionsConnectionOutput) VcoHealthChecks() GetConnectionsConnectionVcoHealthCheckArrayOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) []GetConnectionsConnectionVcoHealthCheck { return v.VcoHealthChecks }).(GetConnectionsConnectionVcoHealthCheckArrayOutput)
 }
 
-// The vpnBgpConfig mapping supports the following:
+// (Optional) The configuration information for BGP.
 func (o GetConnectionsConnectionOutput) VpnBgpConfigs() GetConnectionsConnectionVpnBgpConfigArrayOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) []GetConnectionsConnectionVpnBgpConfig { return v.VpnBgpConfigs }).(GetConnectionsConnectionVpnBgpConfigArrayOutput)
 }
@@ -4174,23 +4183,23 @@ func (o GetConnectionsConnectionArrayOutput) Index(i pulumi.IntInput) GetConnect
 }
 
 type GetConnectionsConnectionIkeConfig struct {
-	// IKE auth Algorithm.
+	// (String) IKE auth Algorithm.
 	IkeAuthAlg *string `pulumi:"ikeAuthAlg"`
-	// IKE encript algorithm.
+	// (String) IKE encript algorithm.
 	IkeEncAlg *string `pulumi:"ikeEncAlg"`
-	// IKE lifetime.
+	// (Int) IKE lifetime.
 	IkeLifetime *int `pulumi:"ikeLifetime"`
-	// The identification of the VPN gateway.
+	// (Optional, String) The identification of the VPN gateway.
 	IkeLocalId *string `pulumi:"ikeLocalId"`
-	// IKE Mode.
+	// (String) IKE Mode.
 	IkeMode *string `pulumi:"ikeMode"`
-	// DH Group.
+	// (String) DH Group.
 	IkePfs *string `pulumi:"ikePfs"`
-	// The identification of the customer gateway.
+	// (Optional, String) The identification of the customer gateway.
 	IkeRemoteId *string `pulumi:"ikeRemoteId"`
-	// IKE Version.
+	// (String) IKE Version.
 	IkeVersion *string `pulumi:"ikeVersion"`
-	// Preshared secret key.
+	// (String) Preshared secret key.
 	Psk *string `pulumi:"psk"`
 }
 
@@ -4206,23 +4215,23 @@ type GetConnectionsConnectionIkeConfigInput interface {
 }
 
 type GetConnectionsConnectionIkeConfigArgs struct {
-	// IKE auth Algorithm.
+	// (String) IKE auth Algorithm.
 	IkeAuthAlg pulumi.StringPtrInput `pulumi:"ikeAuthAlg"`
-	// IKE encript algorithm.
+	// (String) IKE encript algorithm.
 	IkeEncAlg pulumi.StringPtrInput `pulumi:"ikeEncAlg"`
-	// IKE lifetime.
+	// (Int) IKE lifetime.
 	IkeLifetime pulumi.IntPtrInput `pulumi:"ikeLifetime"`
-	// The identification of the VPN gateway.
+	// (Optional, String) The identification of the VPN gateway.
 	IkeLocalId pulumi.StringPtrInput `pulumi:"ikeLocalId"`
-	// IKE Mode.
+	// (String) IKE Mode.
 	IkeMode pulumi.StringPtrInput `pulumi:"ikeMode"`
-	// DH Group.
+	// (String) DH Group.
 	IkePfs pulumi.StringPtrInput `pulumi:"ikePfs"`
-	// The identification of the customer gateway.
+	// (Optional, String) The identification of the customer gateway.
 	IkeRemoteId pulumi.StringPtrInput `pulumi:"ikeRemoteId"`
-	// IKE Version.
+	// (String) IKE Version.
 	IkeVersion pulumi.StringPtrInput `pulumi:"ikeVersion"`
-	// Preshared secret key.
+	// (String) Preshared secret key.
 	Psk pulumi.StringPtrInput `pulumi:"psk"`
 }
 
@@ -4277,47 +4286,47 @@ func (o GetConnectionsConnectionIkeConfigOutput) ToGetConnectionsConnectionIkeCo
 	return o
 }
 
-// IKE auth Algorithm.
+// (String) IKE auth Algorithm.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkeAuthAlg }).(pulumi.StringPtrOutput)
 }
 
-// IKE encript algorithm.
+// (String) IKE encript algorithm.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkeEncAlg }).(pulumi.StringPtrOutput)
 }
 
-// IKE lifetime.
+// (Int) IKE lifetime.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *int { return v.IkeLifetime }).(pulumi.IntPtrOutput)
 }
 
-// The identification of the VPN gateway.
+// (Optional, String) The identification of the VPN gateway.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeLocalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkeLocalId }).(pulumi.StringPtrOutput)
 }
 
-// IKE Mode.
+// (String) IKE Mode.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkeMode }).(pulumi.StringPtrOutput)
 }
 
-// DH Group.
+// (String) DH Group.
 func (o GetConnectionsConnectionIkeConfigOutput) IkePfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkePfs }).(pulumi.StringPtrOutput)
 }
 
-// The identification of the customer gateway.
+// (Optional, String) The identification of the customer gateway.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeRemoteId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkeRemoteId }).(pulumi.StringPtrOutput)
 }
 
-// IKE Version.
+// (String) IKE Version.
 func (o GetConnectionsConnectionIkeConfigOutput) IkeVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.IkeVersion }).(pulumi.StringPtrOutput)
 }
 
-// Preshared secret key.
+// (String) Preshared secret key.
 func (o GetConnectionsConnectionIkeConfigOutput) Psk() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIkeConfig) *string { return v.Psk }).(pulumi.StringPtrOutput)
 }
@@ -4343,13 +4352,13 @@ func (o GetConnectionsConnectionIkeConfigArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetConnectionsConnectionIpsecConfig struct {
-	// IPsec Auth algorithm.
+	// (String) IPsec Auth algorithm.
 	IpsecAuthAlg *string `pulumi:"ipsecAuthAlg"`
-	// IPsec Encript algorithm.
+	// (String) IPsec Encript algorithm.
 	IpsecEncAlg *string `pulumi:"ipsecEncAlg"`
-	// IPsec lifetime.
+	// (Int) IPsec lifetime.
 	IpsecLifetime *int `pulumi:"ipsecLifetime"`
-	// DH Group.
+	// (String) DH Group.
 	IpsecPfs *string `pulumi:"ipsecPfs"`
 }
 
@@ -4365,13 +4374,13 @@ type GetConnectionsConnectionIpsecConfigInput interface {
 }
 
 type GetConnectionsConnectionIpsecConfigArgs struct {
-	// IPsec Auth algorithm.
+	// (String) IPsec Auth algorithm.
 	IpsecAuthAlg pulumi.StringPtrInput `pulumi:"ipsecAuthAlg"`
-	// IPsec Encript algorithm.
+	// (String) IPsec Encript algorithm.
 	IpsecEncAlg pulumi.StringPtrInput `pulumi:"ipsecEncAlg"`
-	// IPsec lifetime.
+	// (Int) IPsec lifetime.
 	IpsecLifetime pulumi.IntPtrInput `pulumi:"ipsecLifetime"`
-	// DH Group.
+	// (String) DH Group.
 	IpsecPfs pulumi.StringPtrInput `pulumi:"ipsecPfs"`
 }
 
@@ -4426,22 +4435,22 @@ func (o GetConnectionsConnectionIpsecConfigOutput) ToGetConnectionsConnectionIps
 	return o
 }
 
-// IPsec Auth algorithm.
+// (String) IPsec Auth algorithm.
 func (o GetConnectionsConnectionIpsecConfigOutput) IpsecAuthAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIpsecConfig) *string { return v.IpsecAuthAlg }).(pulumi.StringPtrOutput)
 }
 
-// IPsec Encript algorithm.
+// (String) IPsec Encript algorithm.
 func (o GetConnectionsConnectionIpsecConfigOutput) IpsecEncAlg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIpsecConfig) *string { return v.IpsecEncAlg }).(pulumi.StringPtrOutput)
 }
 
-// IPsec lifetime.
+// (Int) IPsec lifetime.
 func (o GetConnectionsConnectionIpsecConfigOutput) IpsecLifetime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIpsecConfig) *int { return v.IpsecLifetime }).(pulumi.IntPtrOutput)
 }
 
-// DH Group.
+// (String) DH Group.
 func (o GetConnectionsConnectionIpsecConfigOutput) IpsecPfs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionIpsecConfig) *string { return v.IpsecPfs }).(pulumi.StringPtrOutput)
 }
@@ -4469,24 +4478,28 @@ func (o GetConnectionsConnectionIpsecConfigArrayOutput) Index(i pulumi.IntInput)
 type GetConnectionsConnectionTunnelOptionsSpecification struct {
 	// Use the VPN customer gateway ID as the search key.
 	CustomerGatewayId string `pulumi:"customerGatewayId"`
-	// Wether enable Dpd detection.
+	// (Bool) Wether enable Dpd detection.
 	EnableDpd bool `pulumi:"enableDpd"`
-	// enable nat traversal.
-	EnableNatTraversal bool   `pulumi:"enableNatTraversal"`
-	InternetIp         string `pulumi:"internetIp"`
-	// The role of Tunnel.
-	Role  string `pulumi:"role"`
+	// (Bool) enable nat traversal.
+	EnableNatTraversal bool `pulumi:"enableNatTraversal"`
+	// (String) The internet IP of the tunnel.
+	InternetIp string `pulumi:"internetIp"`
+	// (String) The role of Tunnel.
+	Role string `pulumi:"role"`
+	// (String) The state of the tunnel.
 	State string `pulumi:"state"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status string `pulumi:"status"`
 	// The bgp config of Tunnel.
 	TunnelBgpConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfig"`
-	TunnelId        string                                                            `pulumi:"tunnelId"`
+	// (String) The ID of the tunnel.
+	TunnelId string `pulumi:"tunnelId"`
 	// The configuration of Phase 1 negotiations in Tunnel.
 	TunnelIkeConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfig"`
 	// IPsec configuration in Tunnel.
 	TunnelIpsecConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfig"`
-	ZoneNo            string                                                              `pulumi:"zoneNo"`
+	// (String) The zone of the tunnel.
+	ZoneNo string `pulumi:"zoneNo"`
 }
 
 // GetConnectionsConnectionTunnelOptionsSpecificationInput is an input type that accepts GetConnectionsConnectionTunnelOptionsSpecificationArgs and GetConnectionsConnectionTunnelOptionsSpecificationOutput values.
@@ -4503,24 +4516,28 @@ type GetConnectionsConnectionTunnelOptionsSpecificationInput interface {
 type GetConnectionsConnectionTunnelOptionsSpecificationArgs struct {
 	// Use the VPN customer gateway ID as the search key.
 	CustomerGatewayId pulumi.StringInput `pulumi:"customerGatewayId"`
-	// Wether enable Dpd detection.
+	// (Bool) Wether enable Dpd detection.
 	EnableDpd pulumi.BoolInput `pulumi:"enableDpd"`
-	// enable nat traversal.
-	EnableNatTraversal pulumi.BoolInput   `pulumi:"enableNatTraversal"`
-	InternetIp         pulumi.StringInput `pulumi:"internetIp"`
-	// The role of Tunnel.
-	Role  pulumi.StringInput `pulumi:"role"`
+	// (Bool) enable nat traversal.
+	EnableNatTraversal pulumi.BoolInput `pulumi:"enableNatTraversal"`
+	// (String) The internet IP of the tunnel.
+	InternetIp pulumi.StringInput `pulumi:"internetIp"`
+	// (String) The role of Tunnel.
+	Role pulumi.StringInput `pulumi:"role"`
+	// (String) The state of the tunnel.
 	State pulumi.StringInput `pulumi:"state"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The bgp config of Tunnel.
 	TunnelBgpConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigInput `pulumi:"tunnelBgpConfig"`
-	TunnelId        pulumi.StringInput                                                     `pulumi:"tunnelId"`
+	// (String) The ID of the tunnel.
+	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
 	// The configuration of Phase 1 negotiations in Tunnel.
 	TunnelIkeConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigInput `pulumi:"tunnelIkeConfig"`
 	// IPsec configuration in Tunnel.
 	TunnelIpsecConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigInput `pulumi:"tunnelIpsecConfig"`
-	ZoneNo            pulumi.StringInput                                                       `pulumi:"zoneNo"`
+	// (String) The zone of the tunnel.
+	ZoneNo pulumi.StringInput `pulumi:"zoneNo"`
 }
 
 func (GetConnectionsConnectionTunnelOptionsSpecificationArgs) ElementType() reflect.Type {
@@ -4579,30 +4596,32 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) CustomerGatewa
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.CustomerGatewayId }).(pulumi.StringOutput)
 }
 
-// Wether enable Dpd detection.
+// (Bool) Wether enable Dpd detection.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) EnableDpd() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) bool { return v.EnableDpd }).(pulumi.BoolOutput)
 }
 
-// enable nat traversal.
+// (Bool) enable nat traversal.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) EnableNatTraversal() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) bool { return v.EnableNatTraversal }).(pulumi.BoolOutput)
 }
 
+// (String) The internet IP of the tunnel.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The role of Tunnel.
+// (String) The role of Tunnel.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.Role }).(pulumi.StringOutput)
 }
 
+// (String) The state of the tunnel.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.State }).(pulumi.StringOutput)
 }
 
-// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+// (String) The status of the tunnel.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4614,6 +4633,7 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelBgpConfi
 	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
+// (String) The ID of the tunnel.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.TunnelId }).(pulumi.StringOutput)
 }
@@ -4632,6 +4652,7 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelIpsecCon
 	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
+// (String) The zone of the tunnel.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) ZoneNo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) string { return v.ZoneNo }).(pulumi.StringOutput)
 }
@@ -4657,16 +4678,17 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationArrayOutput) Index(i p
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig struct {
+	// (String) The BGP status.
 	BgpStatus string `pulumi:"bgpStatus"`
-	// Local asn.
+	// (String) Local asn.
 	LocalAsn string `pulumi:"localAsn"`
-	// Local bgp IP.
+	// (String) Local bgp IP.
 	LocalBgpIp string `pulumi:"localBgpIp"`
-	// The counterpart autonomous system number.
+	// (String) The peer ASN.
 	PeerAsn string `pulumi:"peerAsn"`
-	// The BGP address on the other side.
+	// (String) The peer BGP IP.
 	PeerBgpIp string `pulumi:"peerBgpIp"`
-	// BGP Tunnel CIDR.
+	// (String) BGP Tunnel CIDR.
 	TunnelCidr string `pulumi:"tunnelCidr"`
 }
 
@@ -4682,16 +4704,17 @@ type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigInput inte
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs struct {
+	// (String) The BGP status.
 	BgpStatus pulumi.StringInput `pulumi:"bgpStatus"`
-	// Local asn.
+	// (String) Local asn.
 	LocalAsn pulumi.StringInput `pulumi:"localAsn"`
-	// Local bgp IP.
+	// (String) Local bgp IP.
 	LocalBgpIp pulumi.StringInput `pulumi:"localBgpIp"`
-	// The counterpart autonomous system number.
+	// (String) The peer ASN.
 	PeerAsn pulumi.StringInput `pulumi:"peerAsn"`
-	// The BGP address on the other side.
+	// (String) The peer BGP IP.
 	PeerBgpIp pulumi.StringInput `pulumi:"peerBgpIp"`
-	// BGP Tunnel CIDR.
+	// (String) BGP Tunnel CIDR.
 	TunnelCidr pulumi.StringInput `pulumi:"tunnelCidr"`
 }
 
@@ -4721,53 +4744,54 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 	return o
 }
 
+// (String) The BGP status.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) BgpStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.BgpStatus }).(pulumi.StringOutput)
 }
 
-// Local asn.
+// (String) Local asn.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) LocalAsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.LocalAsn }).(pulumi.StringOutput)
 }
 
-// Local bgp IP.
+// (String) Local bgp IP.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) LocalBgpIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.LocalBgpIp }).(pulumi.StringOutput)
 }
 
-// The counterpart autonomous system number.
+// (String) The peer ASN.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerAsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.PeerAsn }).(pulumi.StringOutput)
 }
 
-// The BGP address on the other side.
+// (String) The peer BGP IP.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerBgpIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.PeerBgpIp }).(pulumi.StringOutput)
 }
 
-// BGP Tunnel CIDR.
+// (String) BGP Tunnel CIDR.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) TunnelCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.TunnelCidr }).(pulumi.StringOutput)
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig struct {
-	// IKE auth Algorithm.
+	// (String) IKE auth Algorithm.
 	IkeAuthAlg string `pulumi:"ikeAuthAlg"`
-	// IKE encript algorithm.
+	// (String) IKE encript algorithm.
 	IkeEncAlg string `pulumi:"ikeEncAlg"`
-	// IKE lifetime.
+	// (Int) IKE lifetime.
 	IkeLifetime int `pulumi:"ikeLifetime"`
-	// IKE Mode.
+	// (String) IKE Mode.
 	IkeMode string `pulumi:"ikeMode"`
-	// DH Group.
+	// (String) DH Group.
 	IkePfs string `pulumi:"ikePfs"`
-	// IKE Version.
+	// (String) IKE Version.
 	IkeVersion string `pulumi:"ikeVersion"`
-	// The local Id.
+	// (String) The local Id.
 	LocalId string `pulumi:"localId"`
-	// Preshared secret key.
+	// (String) Preshared secret key.
 	Psk string `pulumi:"psk"`
-	// Remote ID.
+	// (String) Remote ID.
 	RemoteId string `pulumi:"remoteId"`
 }
 
@@ -4783,23 +4807,23 @@ type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigInput inte
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs struct {
-	// IKE auth Algorithm.
+	// (String) IKE auth Algorithm.
 	IkeAuthAlg pulumi.StringInput `pulumi:"ikeAuthAlg"`
-	// IKE encript algorithm.
+	// (String) IKE encript algorithm.
 	IkeEncAlg pulumi.StringInput `pulumi:"ikeEncAlg"`
-	// IKE lifetime.
+	// (Int) IKE lifetime.
 	IkeLifetime pulumi.IntInput `pulumi:"ikeLifetime"`
-	// IKE Mode.
+	// (String) IKE Mode.
 	IkeMode pulumi.StringInput `pulumi:"ikeMode"`
-	// DH Group.
+	// (String) DH Group.
 	IkePfs pulumi.StringInput `pulumi:"ikePfs"`
-	// IKE Version.
+	// (String) IKE Version.
 	IkeVersion pulumi.StringInput `pulumi:"ikeVersion"`
-	// The local Id.
+	// (String) The local Id.
 	LocalId pulumi.StringInput `pulumi:"localId"`
-	// Preshared secret key.
+	// (String) Preshared secret key.
 	Psk pulumi.StringInput `pulumi:"psk"`
-	// Remote ID.
+	// (String) Remote ID.
 	RemoteId pulumi.StringInput `pulumi:"remoteId"`
 }
 
@@ -4829,59 +4853,59 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput)
 	return o
 }
 
-// IKE auth Algorithm.
+// (String) IKE auth Algorithm.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.IkeAuthAlg }).(pulumi.StringOutput)
 }
 
-// IKE encript algorithm.
+// (String) IKE encript algorithm.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.IkeEncAlg }).(pulumi.StringOutput)
 }
 
-// IKE lifetime.
+// (Int) IKE lifetime.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) int { return v.IkeLifetime }).(pulumi.IntOutput)
 }
 
-// IKE Mode.
+// (String) IKE Mode.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.IkeMode }).(pulumi.StringOutput)
 }
 
-// DH Group.
+// (String) DH Group.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) IkePfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.IkePfs }).(pulumi.StringOutput)
 }
 
-// IKE Version.
+// (String) IKE Version.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.IkeVersion }).(pulumi.StringOutput)
 }
 
-// The local Id.
+// (String) The local Id.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) LocalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.LocalId }).(pulumi.StringOutput)
 }
 
-// Preshared secret key.
+// (String) Preshared secret key.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) Psk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.Psk }).(pulumi.StringOutput)
 }
 
-// Remote ID.
+// (String) Remote ID.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) RemoteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.RemoteId }).(pulumi.StringOutput)
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig struct {
-	// IPsec Auth algorithm.
+	// (String) IPsec Auth algorithm.
 	IpsecAuthAlg string `pulumi:"ipsecAuthAlg"`
-	// IPsec Encript algorithm.
+	// (String) IPsec Encript algorithm.
 	IpsecEncAlg string `pulumi:"ipsecEncAlg"`
-	// IPsec lifetime.
+	// (Int) IPsec lifetime.
 	IpsecLifetime int `pulumi:"ipsecLifetime"`
-	// DH Group.
+	// (String) DH Group.
 	IpsecPfs string `pulumi:"ipsecPfs"`
 }
 
@@ -4897,13 +4921,13 @@ type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigInput in
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs struct {
-	// IPsec Auth algorithm.
+	// (String) IPsec Auth algorithm.
 	IpsecAuthAlg pulumi.StringInput `pulumi:"ipsecAuthAlg"`
-	// IPsec Encript algorithm.
+	// (String) IPsec Encript algorithm.
 	IpsecEncAlg pulumi.StringInput `pulumi:"ipsecEncAlg"`
-	// IPsec lifetime.
+	// (Int) IPsec lifetime.
 	IpsecLifetime pulumi.IntInput `pulumi:"ipsecLifetime"`
-	// DH Group.
+	// (String) DH Group.
 	IpsecPfs pulumi.StringInput `pulumi:"ipsecPfs"`
 }
 
@@ -4933,44 +4957,44 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutpu
 	return o
 }
 
-// IPsec Auth algorithm.
+// (String) IPsec Auth algorithm.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig) string {
 		return v.IpsecAuthAlg
 	}).(pulumi.StringOutput)
 }
 
-// IPsec Encript algorithm.
+// (String) IPsec Encript algorithm.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig) string {
 		return v.IpsecEncAlg
 	}).(pulumi.StringOutput)
 }
 
-// IPsec lifetime.
+// (Int) IPsec lifetime.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig) int {
 		return v.IpsecLifetime
 	}).(pulumi.IntOutput)
 }
 
-// DH Group.
+// (String) DH Group.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecPfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig) string { return v.IpsecPfs }).(pulumi.StringOutput)
 }
 
 type GetConnectionsConnectionVcoHealthCheck struct {
-	// The destination ip address.
+	// (Optional, String) The destination ip address.
 	Dip *string `pulumi:"dip"`
-	// The health check on status. Valid values: `true`, `false`.
+	// (Optional, String) The health check on status. Valid values: `true`, `false`.
 	Enable *string `pulumi:"enable"`
-	// The time interval between health checks.
+	// (Optional, Int) The time interval between health checks.
 	Interval *int `pulumi:"interval"`
-	// The number of retries for health checks issued.
+	// (Optional, Int) The number of retries for health checks issued.
 	Retry *int `pulumi:"retry"`
-	// The source ip address.
+	// (Optional, String) The source ip address.
 	Sip *string `pulumi:"sip"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status *string `pulumi:"status"`
 }
 
@@ -4986,17 +5010,17 @@ type GetConnectionsConnectionVcoHealthCheckInput interface {
 }
 
 type GetConnectionsConnectionVcoHealthCheckArgs struct {
-	// The destination ip address.
+	// (Optional, String) The destination ip address.
 	Dip pulumi.StringPtrInput `pulumi:"dip"`
-	// The health check on status. Valid values: `true`, `false`.
+	// (Optional, String) The health check on status. Valid values: `true`, `false`.
 	Enable pulumi.StringPtrInput `pulumi:"enable"`
-	// The time interval between health checks.
+	// (Optional, Int) The time interval between health checks.
 	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// The number of retries for health checks issued.
+	// (Optional, Int) The number of retries for health checks issued.
 	Retry pulumi.IntPtrInput `pulumi:"retry"`
-	// The source ip address.
+	// (Optional, String) The source ip address.
 	Sip pulumi.StringPtrInput `pulumi:"sip"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -5051,32 +5075,32 @@ func (o GetConnectionsConnectionVcoHealthCheckOutput) ToGetConnectionsConnection
 	return o
 }
 
-// The destination ip address.
+// (Optional, String) The destination ip address.
 func (o GetConnectionsConnectionVcoHealthCheckOutput) Dip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVcoHealthCheck) *string { return v.Dip }).(pulumi.StringPtrOutput)
 }
 
-// The health check on status. Valid values: `true`, `false`.
+// (Optional, String) The health check on status. Valid values: `true`, `false`.
 func (o GetConnectionsConnectionVcoHealthCheckOutput) Enable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVcoHealthCheck) *string { return v.Enable }).(pulumi.StringPtrOutput)
 }
 
-// The time interval between health checks.
+// (Optional, Int) The time interval between health checks.
 func (o GetConnectionsConnectionVcoHealthCheckOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVcoHealthCheck) *int { return v.Interval }).(pulumi.IntPtrOutput)
 }
 
-// The number of retries for health checks issued.
+// (Optional, Int) The number of retries for health checks issued.
 func (o GetConnectionsConnectionVcoHealthCheckOutput) Retry() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVcoHealthCheck) *int { return v.Retry }).(pulumi.IntPtrOutput)
 }
 
-// The source ip address.
+// (Optional, String) The source ip address.
 func (o GetConnectionsConnectionVcoHealthCheckOutput) Sip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVcoHealthCheck) *string { return v.Sip }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+// (String) The status of the tunnel.
 func (o GetConnectionsConnectionVcoHealthCheckOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVcoHealthCheck) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -5102,19 +5126,19 @@ func (o GetConnectionsConnectionVcoHealthCheckArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetConnectionsConnectionVpnBgpConfig struct {
-	// The authentication keys for BGP routing protocols.
+	// (Optional, String) The authentication keys for BGP routing protocols.
 	AuthKey *string `pulumi:"authKey"`
-	// Local asn.
+	// (String) Local asn.
 	LocalAsn *int `pulumi:"localAsn"`
-	// Local bgp IP.
+	// (String) Local bgp IP.
 	LocalBgpIp *string `pulumi:"localBgpIp"`
-	// The counterpart autonomous system number.
+	// (String) The peer ASN.
 	PeerAsn *int `pulumi:"peerAsn"`
-	// The BGP address on the other side.
+	// (String) The peer BGP IP.
 	PeerBgpIp *string `pulumi:"peerBgpIp"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status *string `pulumi:"status"`
-	// BGP Tunnel CIDR.
+	// (String) BGP Tunnel CIDR.
 	TunnelCidr *string `pulumi:"tunnelCidr"`
 }
 
@@ -5130,19 +5154,19 @@ type GetConnectionsConnectionVpnBgpConfigInput interface {
 }
 
 type GetConnectionsConnectionVpnBgpConfigArgs struct {
-	// The authentication keys for BGP routing protocols.
+	// (Optional, String) The authentication keys for BGP routing protocols.
 	AuthKey pulumi.StringPtrInput `pulumi:"authKey"`
-	// Local asn.
+	// (String) Local asn.
 	LocalAsn pulumi.IntPtrInput `pulumi:"localAsn"`
-	// Local bgp IP.
+	// (String) Local bgp IP.
 	LocalBgpIp pulumi.StringPtrInput `pulumi:"localBgpIp"`
-	// The counterpart autonomous system number.
+	// (String) The peer ASN.
 	PeerAsn pulumi.IntPtrInput `pulumi:"peerAsn"`
-	// The BGP address on the other side.
+	// (String) The peer BGP IP.
 	PeerBgpIp pulumi.StringPtrInput `pulumi:"peerBgpIp"`
-	// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+	// (String) The status of the tunnel.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// BGP Tunnel CIDR.
+	// (String) BGP Tunnel CIDR.
 	TunnelCidr pulumi.StringPtrInput `pulumi:"tunnelCidr"`
 }
 
@@ -5197,37 +5221,37 @@ func (o GetConnectionsConnectionVpnBgpConfigOutput) ToGetConnectionsConnectionVp
 	return o
 }
 
-// The authentication keys for BGP routing protocols.
+// (Optional, String) The authentication keys for BGP routing protocols.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) AuthKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *string { return v.AuthKey }).(pulumi.StringPtrOutput)
 }
 
-// Local asn.
+// (String) Local asn.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) LocalAsn() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *int { return v.LocalAsn }).(pulumi.IntPtrOutput)
 }
 
-// Local bgp IP.
+// (String) Local bgp IP.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) LocalBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *string { return v.LocalBgpIp }).(pulumi.StringPtrOutput)
 }
 
-// The counterpart autonomous system number.
+// (String) The peer ASN.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) PeerAsn() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *int { return v.PeerAsn }).(pulumi.IntPtrOutput)
 }
 
-// The BGP address on the other side.
+// (String) The peer BGP IP.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) PeerBgpIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *string { return v.PeerBgpIp }).(pulumi.StringPtrOutput)
 }
 
-// The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+// (String) The status of the tunnel.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// BGP Tunnel CIDR.
+// (String) BGP Tunnel CIDR.
 func (o GetConnectionsConnectionVpnBgpConfigOutput) TunnelCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionVpnBgpConfig) *string { return v.TunnelCidr }).(pulumi.StringPtrOutput)
 }
@@ -5253,18 +5277,20 @@ func (o GetConnectionsConnectionVpnBgpConfigArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetCustomerGatewaysGateway struct {
-	// The autonomous system number of the local data center gateway device of the VPN customer gateway.
+	// (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
 	Asn int `pulumi:"asn"`
-	// The creation time of the VPN customer gateway.
+	// (String) The creation time of the VPN customer gateway.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the VPN customer gateway.
+	// (String) The description of the VPN customer gateway.
 	Description string `pulumi:"description"`
-	// ID of the VPN customer gateway .
+	// (String) ID of the VPN customer gateway .
 	Id string `pulumi:"id"`
-	// The ip address of the VPN customer gateway.
+	// (String) The ip address of the VPN customer gateway.
 	IpAddress string `pulumi:"ipAddress"`
-	// The name of the VPN customer gateway.
+	// (String) The name of the VPN customer gateway.
 	Name string `pulumi:"name"`
+	// (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
 }
 
 // GetCustomerGatewaysGatewayInput is an input type that accepts GetCustomerGatewaysGatewayArgs and GetCustomerGatewaysGatewayOutput values.
@@ -5279,18 +5305,20 @@ type GetCustomerGatewaysGatewayInput interface {
 }
 
 type GetCustomerGatewaysGatewayArgs struct {
-	// The autonomous system number of the local data center gateway device of the VPN customer gateway.
+	// (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
 	Asn pulumi.IntInput `pulumi:"asn"`
-	// The creation time of the VPN customer gateway.
+	// (String) The creation time of the VPN customer gateway.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the VPN customer gateway.
+	// (String) The description of the VPN customer gateway.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the VPN customer gateway .
+	// (String) ID of the VPN customer gateway .
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ip address of the VPN customer gateway.
+	// (String) The ip address of the VPN customer gateway.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The name of the VPN customer gateway.
+	// (String) The name of the VPN customer gateway.
 	Name pulumi.StringInput `pulumi:"name"`
+	// (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 }
 
 func (GetCustomerGatewaysGatewayArgs) ElementType() reflect.Type {
@@ -5344,34 +5372,39 @@ func (o GetCustomerGatewaysGatewayOutput) ToGetCustomerGatewaysGatewayOutputWith
 	return o
 }
 
-// The autonomous system number of the local data center gateway device of the VPN customer gateway.
+// (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
 func (o GetCustomerGatewaysGatewayOutput) Asn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysGateway) int { return v.Asn }).(pulumi.IntOutput)
 }
 
-// The creation time of the VPN customer gateway.
+// (String) The creation time of the VPN customer gateway.
 func (o GetCustomerGatewaysGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysGateway) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the VPN customer gateway.
+// (String) The description of the VPN customer gateway.
 func (o GetCustomerGatewaysGatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysGateway) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the VPN customer gateway .
+// (String) ID of the VPN customer gateway .
 func (o GetCustomerGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ip address of the VPN customer gateway.
+// (String) The ip address of the VPN customer gateway.
 func (o GetCustomerGatewaysGatewayOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysGateway) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The name of the VPN customer gateway.
+// (String) The name of the VPN customer gateway.
 func (o GetCustomerGatewaysGatewayOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysGateway) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+func (o GetCustomerGatewaysGatewayOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomerGatewaysGateway) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
 type GetCustomerGatewaysGatewayArrayOutput struct{ *pulumi.OutputState }
@@ -5395,33 +5428,35 @@ func (o GetCustomerGatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetCusto
 }
 
 type GetGatewayEnhancedVpnGatewaysGateway struct {
-	// Specifies whether to automatically propagate BGP routes to the VPC.
+	// (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
 	AutoPropagate bool `pulumi:"autoPropagate"`
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime int `pulumi:"createTime"`
-	// The description of the VPN gateway.
+	// (String) The description of the VPN gateway.
 	Description string `pulumi:"description"`
-	// The ID of the backup VSwitch to which the VPN gateway is attached.
+	// (String) The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId string `pulumi:"disasterRecoveryVswitchId"`
-	// VPN gateway type.
+	// (String) VPN gateway type.
 	GatewayType string `pulumi:"gatewayType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Type of Gateway.
+	// (String) Type of Gateway.
 	NetworkType string `pulumi:"networkType"`
-	// The status of the resource
+	// (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// The status of the resource. Supported values:
 	Status string `pulumi:"status"`
-	// The Tag of.
+	// (Map) The Tag of.
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the VPC to which the VPN gateway belongs.
 	VpcId string `pulumi:"vpcId"`
-	// The name of the VPN gateway.
+	// (String) The name of the VPN gateway.
 	VpnGatewayName string `pulumi:"vpnGatewayName"`
 	// The ID of the VPN gateway.
 	VpnInstanceId string `pulumi:"vpnInstanceId"`
-	// The Type of Vpn.
+	// (String) The Type of Vpn.
 	VpnType string `pulumi:"vpnType"`
-	// The ID of the VSwitch to which the VPN gateway is attached.
+	// (String) The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -5437,33 +5472,35 @@ type GetGatewayEnhancedVpnGatewaysGatewayInput interface {
 }
 
 type GetGatewayEnhancedVpnGatewaysGatewayArgs struct {
-	// Specifies whether to automatically propagate BGP routes to the VPC.
+	// (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
 	AutoPropagate pulumi.BoolInput `pulumi:"autoPropagate"`
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The description of the VPN gateway.
+	// (String) The description of the VPN gateway.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the backup VSwitch to which the VPN gateway is attached.
+	// (String) The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringInput `pulumi:"disasterRecoveryVswitchId"`
-	// VPN gateway type.
+	// (String) VPN gateway type.
 	GatewayType pulumi.StringInput `pulumi:"gatewayType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Type of Gateway.
+	// (String) Type of Gateway.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The status of the resource
+	// (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// The status of the resource. Supported values:
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Tag of.
+	// (Map) The Tag of.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The ID of the VPC to which the VPN gateway belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The name of the VPN gateway.
+	// (String) The name of the VPN gateway.
 	VpnGatewayName pulumi.StringInput `pulumi:"vpnGatewayName"`
 	// The ID of the VPN gateway.
 	VpnInstanceId pulumi.StringInput `pulumi:"vpnInstanceId"`
-	// The Type of Vpn.
+	// (String) The Type of Vpn.
 	VpnType pulumi.StringInput `pulumi:"vpnType"`
-	// The ID of the VSwitch to which the VPN gateway is attached.
+	// (String) The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -5518,47 +5555,52 @@ func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) ToGetGatewayEnhancedVpnGatew
 	return o
 }
 
-// Specifies whether to automatically propagate BGP routes to the VPC.
+// (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) AutoPropagate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) bool { return v.AutoPropagate }).(pulumi.BoolOutput)
 }
 
-// The time when the VPN gateway was created.
+// (Int) The time when the VPN gateway was created.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The description of the VPN gateway.
+// (String) The description of the VPN gateway.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the backup VSwitch to which the VPN gateway is attached.
+// (String) The ID of the backup VSwitch to which the VPN gateway is attached.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) DisasterRecoveryVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.DisasterRecoveryVswitchId }).(pulumi.StringOutput)
 }
 
-// VPN gateway type.
+// (String) VPN gateway type.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) GatewayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.GatewayType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Type of Gateway.
+// (String) Type of Gateway.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// The status of the resource. Supported values:
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Tag of.
+// (Map) The Tag of.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -5568,7 +5610,7 @@ func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) VpcId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The name of the VPN gateway.
+// (String) The name of the VPN gateway.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) VpnGatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.VpnGatewayName }).(pulumi.StringOutput)
 }
@@ -5578,12 +5620,12 @@ func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) VpnInstanceId() pulumi.Strin
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.VpnInstanceId }).(pulumi.StringOutput)
 }
 
-// The Type of Vpn.
+// (String) The Type of Vpn.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) VpnType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.VpnType }).(pulumi.StringOutput)
 }
 
-// The ID of the VSwitch to which the VPN gateway is attached.
+// (String) The ID of the VSwitch to which the VPN gateway is attached.
 func (o GetGatewayEnhancedVpnGatewaysGatewayOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysGateway) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -5609,23 +5651,23 @@ func (o GetGatewayEnhancedVpnGatewaysGatewayArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetGatewayVcoRoutesRoute struct {
-	// List of autonomous system numbers through which BGP routing entries pass.
+	// (String) List of autonomous system numbers through which BGP routing entries pass.
 	AsPath string `pulumi:"asPath"`
-	// The creation time of the VPN destination route.
+	// (String) The creation time of the VPN destination route.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Vpn Gateway Vco Routes.
+	// (String) The ID of the Vpn Gateway Vco Routes.
 	Id string `pulumi:"id"`
-	// The next hop of the destination route.
+	// (String) The next hop of the destination route.
 	NextHop string `pulumi:"nextHop"`
-	// The destination network segment of the destination route.
+	// (String) The destination network segment of the destination route.
 	RouteDest string `pulumi:"routeDest"`
-	// The source CIDR block of the destination route.
+	// (String) The source CIDR block of the destination route.
 	Source string `pulumi:"source"`
 	// The status of the vpn route entry. Valid values: `normal`, `published`.
 	Status string `pulumi:"status"`
 	// The id of the vpn connection.
 	VpnConnectionId string `pulumi:"vpnConnectionId"`
-	// The weight value of the destination route.
+	// (Int) The weight value of the destination route.
 	Weight int `pulumi:"weight"`
 }
 
@@ -5641,23 +5683,23 @@ type GetGatewayVcoRoutesRouteInput interface {
 }
 
 type GetGatewayVcoRoutesRouteArgs struct {
-	// List of autonomous system numbers through which BGP routing entries pass.
+	// (String) List of autonomous system numbers through which BGP routing entries pass.
 	AsPath pulumi.StringInput `pulumi:"asPath"`
-	// The creation time of the VPN destination route.
+	// (String) The creation time of the VPN destination route.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Vpn Gateway Vco Routes.
+	// (String) The ID of the Vpn Gateway Vco Routes.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The next hop of the destination route.
+	// (String) The next hop of the destination route.
 	NextHop pulumi.StringInput `pulumi:"nextHop"`
-	// The destination network segment of the destination route.
+	// (String) The destination network segment of the destination route.
 	RouteDest pulumi.StringInput `pulumi:"routeDest"`
-	// The source CIDR block of the destination route.
+	// (String) The source CIDR block of the destination route.
 	Source pulumi.StringInput `pulumi:"source"`
 	// The status of the vpn route entry. Valid values: `normal`, `published`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The id of the vpn connection.
 	VpnConnectionId pulumi.StringInput `pulumi:"vpnConnectionId"`
-	// The weight value of the destination route.
+	// (Int) The weight value of the destination route.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -5712,32 +5754,32 @@ func (o GetGatewayVcoRoutesRouteOutput) ToGetGatewayVcoRoutesRouteOutputWithCont
 	return o
 }
 
-// List of autonomous system numbers through which BGP routing entries pass.
+// (String) List of autonomous system numbers through which BGP routing entries pass.
 func (o GetGatewayVcoRoutesRouteOutput) AsPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.AsPath }).(pulumi.StringOutput)
 }
 
-// The creation time of the VPN destination route.
+// (String) The creation time of the VPN destination route.
 func (o GetGatewayVcoRoutesRouteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpn Gateway Vco Routes.
+// (String) The ID of the Vpn Gateway Vco Routes.
 func (o GetGatewayVcoRoutesRouteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The next hop of the destination route.
+// (String) The next hop of the destination route.
 func (o GetGatewayVcoRoutesRouteOutput) NextHop() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.NextHop }).(pulumi.StringOutput)
 }
 
-// The destination network segment of the destination route.
+// (String) The destination network segment of the destination route.
 func (o GetGatewayVcoRoutesRouteOutput) RouteDest() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.RouteDest }).(pulumi.StringOutput)
 }
 
-// The source CIDR block of the destination route.
+// (String) The source CIDR block of the destination route.
 func (o GetGatewayVcoRoutesRouteOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -5752,7 +5794,7 @@ func (o GetGatewayVcoRoutesRouteOutput) VpnConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) string { return v.VpnConnectionId }).(pulumi.StringOutput)
 }
 
-// The weight value of the destination route.
+// (Int) The weight value of the destination route.
 func (o GetGatewayVcoRoutesRouteOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVcoRoutesRoute) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -5778,53 +5820,53 @@ func (o GetGatewayVcoRoutesRouteArrayOutput) Index(i pulumi.IntInput) GetGateway
 }
 
 type GetGatewayVpnAttachmentsAttachment struct {
-	// attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
+	// (String) attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
 	AttachType string `pulumi:"attachType"`
 	// Bgp configuration information.- This parameter is supported when you create an vpn attachment in single-tunnel mode.
 	BgpConfigs []GetGatewayVpnAttachmentsAttachmentBgpConfig `pulumi:"bgpConfigs"`
-	// IPsec connection status- **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+	// (String) IPsec connection status- `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
 	ConnectionStatus string `pulumi:"connectionStatus"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+	// (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
 	CustomerGatewayId string `pulumi:"customerGatewayId"`
-	// Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:- **true**: immediately starts IPsec negotiations after the configuration is complete.- **false** (default): starts IPsec negotiations when inbound traffic is received.
+	// (Bool) Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values: `true` (immediately starts IPsec negotiations after the configuration is complete) and `false` (the default; starts IPsec negotiations when inbound traffic is received).
 	EffectImmediately bool `pulumi:"effectImmediately"`
-	// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+	// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
 	EnableDpd bool `pulumi:"enableDpd"`
-	// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+	// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
 	EnableNatTraversal bool `pulumi:"enableNatTraversal"`
-	// You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
+	// (Bool) You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
 	EnableTunnelsBgp bool `pulumi:"enableTunnelsBgp"`
 	// This parameter is supported if you create an vpn attachment in single-tunnel mode.Health check configuration information.
 	HealthCheckConfigs []GetGatewayVpnAttachmentsAttachmentHealthCheckConfig `pulumi:"healthCheckConfigs"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The configurations of Phase 1 negotiations. - This parameter is supported if you create an vpn attachment in single-tunnel mode.
 	IkeConfigs []GetGatewayVpnAttachmentsAttachmentIkeConfig `pulumi:"ikeConfigs"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp string `pulumi:"internetIp"`
 	// Configuration negotiated in the second stage. - This parameter is supported if you create an vpn attachment in single-tunnel mode.
 	IpsecConfigs []GetGatewayVpnAttachmentsAttachmentIpsecConfig `pulumi:"ipsecConfigs"`
-	// The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+	// (String) The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
 	LocalSubnet string `pulumi:"localSubnet"`
-	// network type- **public** (default)- **private**
+	// (String) network type- **public** (default)- **private**
 	NetworkType string `pulumi:"networkType"`
-	// The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+	// (String) The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
 	RemoteSubnet string `pulumi:"remoteSubnet"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status string `pulumi:"status"`
-	// Tags
+	// (Map) Tags
 	Tags map[string]string `pulumi:"tags"`
-	// The bandwidth specification of a single VPN tunnel. Valid values: **Standard** (default, 1 Gbps) and **Large** (3 Gbps).
+	// (String) The bandwidth specification of a single VPN tunnel. Valid values: `Standard` (default, 1 Gbps) and **Large** (3 Gbps).
 	TunnelBandwidth string `pulumi:"tunnelBandwidth"`
-	// Configure the tunnel.-You can configure parameters in the **tunnel_options_specification** array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
+	// Configure the tunnel.-You can configure parameters in the `tunnelOptionsSpecification` array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
 	TunnelOptionsSpecifications []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification `pulumi:"tunnelOptionsSpecifications"`
-	// vpn attachment name
+	// (String) vpn attachment name
 	VpnAttachmentName string `pulumi:"vpnAttachmentName"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	VpnConnectionId string `pulumi:"vpnConnectionId"`
 }
 
@@ -5840,53 +5882,53 @@ type GetGatewayVpnAttachmentsAttachmentInput interface {
 }
 
 type GetGatewayVpnAttachmentsAttachmentArgs struct {
-	// attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
+	// (String) attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
 	AttachType pulumi.StringInput `pulumi:"attachType"`
 	// Bgp configuration information.- This parameter is supported when you create an vpn attachment in single-tunnel mode.
 	BgpConfigs GetGatewayVpnAttachmentsAttachmentBgpConfigArrayInput `pulumi:"bgpConfigs"`
-	// IPsec connection status- **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+	// (String) IPsec connection status- `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
 	ConnectionStatus pulumi.StringInput `pulumi:"connectionStatus"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+	// (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
 	CustomerGatewayId pulumi.StringInput `pulumi:"customerGatewayId"`
-	// Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:- **true**: immediately starts IPsec negotiations after the configuration is complete.- **false** (default): starts IPsec negotiations when inbound traffic is received.
+	// (Bool) Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values: `true` (immediately starts IPsec negotiations after the configuration is complete) and `false` (the default; starts IPsec negotiations when inbound traffic is received).
 	EffectImmediately pulumi.BoolInput `pulumi:"effectImmediately"`
-	// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+	// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
 	EnableDpd pulumi.BoolInput `pulumi:"enableDpd"`
-	// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+	// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
 	EnableNatTraversal pulumi.BoolInput `pulumi:"enableNatTraversal"`
-	// You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
+	// (Bool) You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
 	EnableTunnelsBgp pulumi.BoolInput `pulumi:"enableTunnelsBgp"`
 	// This parameter is supported if you create an vpn attachment in single-tunnel mode.Health check configuration information.
 	HealthCheckConfigs GetGatewayVpnAttachmentsAttachmentHealthCheckConfigArrayInput `pulumi:"healthCheckConfigs"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The configurations of Phase 1 negotiations. - This parameter is supported if you create an vpn attachment in single-tunnel mode.
 	IkeConfigs GetGatewayVpnAttachmentsAttachmentIkeConfigArrayInput `pulumi:"ikeConfigs"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
 	// Configuration negotiated in the second stage. - This parameter is supported if you create an vpn attachment in single-tunnel mode.
 	IpsecConfigs GetGatewayVpnAttachmentsAttachmentIpsecConfigArrayInput `pulumi:"ipsecConfigs"`
-	// The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+	// (String) The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
 	LocalSubnet pulumi.StringInput `pulumi:"localSubnet"`
-	// network type- **public** (default)- **private**
+	// (String) network type- **public** (default)- **private**
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+	// (String) The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
 	RemoteSubnet pulumi.StringInput `pulumi:"remoteSubnet"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Tags
+	// (Map) Tags
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The bandwidth specification of a single VPN tunnel. Valid values: **Standard** (default, 1 Gbps) and **Large** (3 Gbps).
+	// (String) The bandwidth specification of a single VPN tunnel. Valid values: `Standard` (default, 1 Gbps) and **Large** (3 Gbps).
 	TunnelBandwidth pulumi.StringInput `pulumi:"tunnelBandwidth"`
-	// Configure the tunnel.-You can configure parameters in the **tunnel_options_specification** array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
+	// Configure the tunnel.-You can configure parameters in the `tunnelOptionsSpecification` array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
 	TunnelOptionsSpecifications GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArrayInput `pulumi:"tunnelOptionsSpecifications"`
-	// vpn attachment name
+	// (String) vpn attachment name
 	VpnAttachmentName pulumi.StringInput `pulumi:"vpnAttachmentName"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	VpnConnectionId pulumi.StringInput `pulumi:"vpnConnectionId"`
 }
 
@@ -5941,7 +5983,7 @@ func (o GetGatewayVpnAttachmentsAttachmentOutput) ToGetGatewayVpnAttachmentsAtta
 	return o
 }
 
-// attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
+// (String) attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) AttachType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.AttachType }).(pulumi.StringOutput)
 }
@@ -5953,37 +5995,37 @@ func (o GetGatewayVpnAttachmentsAttachmentOutput) BgpConfigs() GetGatewayVpnAtta
 	}).(GetGatewayVpnAttachmentsAttachmentBgpConfigArrayOutput)
 }
 
-// IPsec connection status- **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+// (String) IPsec connection status- `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) ConnectionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.ConnectionStatus }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetGatewayVpnAttachmentsAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+// (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) CustomerGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.CustomerGatewayId }).(pulumi.StringOutput)
 }
 
-// Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:- **true**: immediately starts IPsec negotiations after the configuration is complete.- **false** (default): starts IPsec negotiations when inbound traffic is received.
+// (Bool) Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values: `true` (immediately starts IPsec negotiations after the configuration is complete) and `false` (the default; starts IPsec negotiations when inbound traffic is received).
 func (o GetGatewayVpnAttachmentsAttachmentOutput) EffectImmediately() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) bool { return v.EffectImmediately }).(pulumi.BoolOutput)
 }
 
-// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) EnableDpd() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) bool { return v.EnableDpd }).(pulumi.BoolOutput)
 }
 
-// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) EnableNatTraversal() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) bool { return v.EnableNatTraversal }).(pulumi.BoolOutput)
 }
 
-// You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
+// (Bool) You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) EnableTunnelsBgp() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) bool { return v.EnableTunnelsBgp }).(pulumi.BoolOutput)
 }
@@ -5995,7 +6037,7 @@ func (o GetGatewayVpnAttachmentsAttachmentOutput) HealthCheckConfigs() GetGatewa
 	}).(GetGatewayVpnAttachmentsAttachmentHealthCheckConfigArrayOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -6007,7 +6049,7 @@ func (o GetGatewayVpnAttachmentsAttachmentOutput) IkeConfigs() GetGatewayVpnAtta
 	}).(GetGatewayVpnAttachmentsAttachmentIkeConfigArrayOutput)
 }
 
-// The local internet IP in Tunnel.
+// (String) The local internet IP in Tunnel.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.InternetIp }).(pulumi.StringOutput)
 }
@@ -6019,22 +6061,22 @@ func (o GetGatewayVpnAttachmentsAttachmentOutput) IpsecConfigs() GetGatewayVpnAt
 	}).(GetGatewayVpnAttachmentsAttachmentIpsecConfigArrayOutput)
 }
 
-// The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+// (String) The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) LocalSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.LocalSubnet }).(pulumi.StringOutput)
 }
 
-// network type- **public** (default)- **private**
+// (String) network type- **public** (default)- **private**
 func (o GetGatewayVpnAttachmentsAttachmentOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+// (String) The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) RemoteSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.RemoteSubnet }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group
+// (String) The ID of the resource group
 func (o GetGatewayVpnAttachmentsAttachmentOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -6044,29 +6086,29 @@ func (o GetGatewayVpnAttachmentsAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Tags
+// (Map) Tags
 func (o GetGatewayVpnAttachmentsAttachmentOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The bandwidth specification of a single VPN tunnel. Valid values: **Standard** (default, 1 Gbps) and **Large** (3 Gbps).
+// (String) The bandwidth specification of a single VPN tunnel. Valid values: `Standard` (default, 1 Gbps) and **Large** (3 Gbps).
 func (o GetGatewayVpnAttachmentsAttachmentOutput) TunnelBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.TunnelBandwidth }).(pulumi.StringOutput)
 }
 
-// Configure the tunnel.-You can configure parameters in the **tunnel_options_specification** array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
+// Configure the tunnel.-You can configure parameters in the `tunnelOptionsSpecification` array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
 func (o GetGatewayVpnAttachmentsAttachmentOutput) TunnelOptionsSpecifications() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArrayOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification {
 		return v.TunnelOptionsSpecifications
 	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArrayOutput)
 }
 
-// vpn attachment name
+// (String) vpn attachment name
 func (o GetGatewayVpnAttachmentsAttachmentOutput) VpnAttachmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.VpnAttachmentName }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetGatewayVpnAttachmentsAttachmentOutput) VpnConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachment) string { return v.VpnConnectionId }).(pulumi.StringOutput)
 }
@@ -6092,13 +6134,13 @@ func (o GetGatewayVpnAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetGatewayVpnAttachmentsAttachmentBgpConfig struct {
-	// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+	// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
 	LocalAsn int `pulumi:"localAsn"`
-	// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+	// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
 	LocalBgpIp string `pulumi:"localBgpIp"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status string `pulumi:"status"`
-	// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+	// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
 	TunnelCidr string `pulumi:"tunnelCidr"`
 }
 
@@ -6114,13 +6156,13 @@ type GetGatewayVpnAttachmentsAttachmentBgpConfigInput interface {
 }
 
 type GetGatewayVpnAttachmentsAttachmentBgpConfigArgs struct {
-	// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+	// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
 	LocalAsn pulumi.IntInput `pulumi:"localAsn"`
-	// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+	// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
 	LocalBgpIp pulumi.StringInput `pulumi:"localBgpIp"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+	// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
 	TunnelCidr pulumi.StringInput `pulumi:"tunnelCidr"`
 }
 
@@ -6175,12 +6217,12 @@ func (o GetGatewayVpnAttachmentsAttachmentBgpConfigOutput) ToGetGatewayVpnAttach
 	return o
 }
 
-// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
 func (o GetGatewayVpnAttachmentsAttachmentBgpConfigOutput) LocalAsn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentBgpConfig) int { return v.LocalAsn }).(pulumi.IntOutput)
 }
 
-// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
 func (o GetGatewayVpnAttachmentsAttachmentBgpConfigOutput) LocalBgpIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentBgpConfig) string { return v.LocalBgpIp }).(pulumi.StringOutput)
 }
@@ -6190,7 +6232,7 @@ func (o GetGatewayVpnAttachmentsAttachmentBgpConfigOutput) Status() pulumi.Strin
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentBgpConfig) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
 func (o GetGatewayVpnAttachmentsAttachmentBgpConfigOutput) TunnelCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentBgpConfig) string { return v.TunnelCidr }).(pulumi.StringOutput)
 }
@@ -6216,17 +6258,17 @@ func (o GetGatewayVpnAttachmentsAttachmentBgpConfigArrayOutput) Index(i pulumi.I
 }
 
 type GetGatewayVpnAttachmentsAttachmentHealthCheckConfig struct {
-	// Target IP.
+	// (String) Target IP.
 	Dip string `pulumi:"dip"`
-	// Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+	// (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
 	Enable bool `pulumi:"enable"`
-	// The health check retry interval, in seconds.
+	// (Int) The health check retry interval, in seconds.
 	Interval int `pulumi:"interval"`
-	// Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+	// (String) Whether to revoke the published route when the health check fails- `revokeRoute`(default): withdraws published routes.- `reserveRoute`: does not withdraw published routes.
 	Policy string `pulumi:"policy"`
-	// Number of retries for health check.
+	// (Int) Number of retries for health check.
 	Retry int `pulumi:"retry"`
-	// SOURCE IP.
+	// (String) SOURCE IP.
 	Sip string `pulumi:"sip"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status string `pulumi:"status"`
@@ -6244,17 +6286,17 @@ type GetGatewayVpnAttachmentsAttachmentHealthCheckConfigInput interface {
 }
 
 type GetGatewayVpnAttachmentsAttachmentHealthCheckConfigArgs struct {
-	// Target IP.
+	// (String) Target IP.
 	Dip pulumi.StringInput `pulumi:"dip"`
-	// Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+	// (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// The health check retry interval, in seconds.
+	// (Int) The health check retry interval, in seconds.
 	Interval pulumi.IntInput `pulumi:"interval"`
-	// Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+	// (String) Whether to revoke the published route when the health check fails- `revokeRoute`(default): withdraws published routes.- `reserveRoute`: does not withdraw published routes.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// Number of retries for health check.
+	// (Int) Number of retries for health check.
 	Retry pulumi.IntInput `pulumi:"retry"`
-	// SOURCE IP.
+	// (String) SOURCE IP.
 	Sip pulumi.StringInput `pulumi:"sip"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -6311,32 +6353,32 @@ func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) ToGetGatewayV
 	return o
 }
 
-// Target IP.
+// (String) Target IP.
 func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) Dip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentHealthCheckConfig) string { return v.Dip }).(pulumi.StringOutput)
 }
 
-// Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+// (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
 func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentHealthCheckConfig) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// The health check retry interval, in seconds.
+// (Int) The health check retry interval, in seconds.
 func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentHealthCheckConfig) int { return v.Interval }).(pulumi.IntOutput)
 }
 
-// Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+// (String) Whether to revoke the published route when the health check fails- `revokeRoute`(default): withdraws published routes.- `reserveRoute`: does not withdraw published routes.
 func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentHealthCheckConfig) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// Number of retries for health check.
+// (Int) Number of retries for health check.
 func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) Retry() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentHealthCheckConfig) int { return v.Retry }).(pulumi.IntOutput)
 }
 
-// SOURCE IP.
+// (String) SOURCE IP.
 func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigOutput) Sip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentHealthCheckConfig) string { return v.Sip }).(pulumi.StringOutput)
 }
@@ -6367,23 +6409,23 @@ func (o GetGatewayVpnAttachmentsAttachmentHealthCheckConfigArrayOutput) Index(i 
 }
 
 type GetGatewayVpnAttachmentsAttachmentIkeConfig struct {
-	// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IkeAuthAlg string `pulumi:"ikeAuthAlg"`
-	// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IkeEncAlg string `pulumi:"ikeEncAlg"`
-	// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IkeLifetime int `pulumi:"ikeLifetime"`
-	// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+	// (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
 	IkeMode string `pulumi:"ikeMode"`
-	// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+	// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IkePfs string `pulumi:"ikePfs"`
-	// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+	// (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
 	IkeVersion string `pulumi:"ikeVersion"`
-	// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	LocalId string `pulumi:"localId"`
-	// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+	// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
 	Psk string `pulumi:"psk"`
-	// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	RemoteId string `pulumi:"remoteId"`
 }
 
@@ -6399,23 +6441,23 @@ type GetGatewayVpnAttachmentsAttachmentIkeConfigInput interface {
 }
 
 type GetGatewayVpnAttachmentsAttachmentIkeConfigArgs struct {
-	// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IkeAuthAlg pulumi.StringInput `pulumi:"ikeAuthAlg"`
-	// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IkeEncAlg pulumi.StringInput `pulumi:"ikeEncAlg"`
-	// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IkeLifetime pulumi.IntInput `pulumi:"ikeLifetime"`
-	// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+	// (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
 	IkeMode pulumi.StringInput `pulumi:"ikeMode"`
-	// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+	// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IkePfs pulumi.StringInput `pulumi:"ikePfs"`
-	// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+	// (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
 	IkeVersion pulumi.StringInput `pulumi:"ikeVersion"`
-	// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	LocalId pulumi.StringInput `pulumi:"localId"`
-	// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+	// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
 	Psk pulumi.StringInput `pulumi:"psk"`
-	// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	RemoteId pulumi.StringInput `pulumi:"remoteId"`
 }
 
@@ -6470,47 +6512,47 @@ func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) ToGetGatewayVpnAttach
 	return o
 }
 
-// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) IkeAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.IkeAuthAlg }).(pulumi.StringOutput)
 }
 
-// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) IkeEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.IkeEncAlg }).(pulumi.StringOutput)
 }
 
-// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) IkeLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) int { return v.IkeLifetime }).(pulumi.IntOutput)
 }
 
-// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+// (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) IkeMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.IkeMode }).(pulumi.StringOutput)
 }
 
-// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) IkePfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.IkePfs }).(pulumi.StringOutput)
 }
 
-// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+// (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) IkeVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.IkeVersion }).(pulumi.StringOutput)
 }
 
-// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) LocalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.LocalId }).(pulumi.StringOutput)
 }
 
-// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. ”'~! \'@#$%^& *()_-+ ={}[]|;:',./? ”'-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. ”'~! \'@#$%^& *()_-+ ={}[]|;:',./? ”'-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) Psk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.Psk }).(pulumi.StringOutput)
 }
 
-// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 func (o GetGatewayVpnAttachmentsAttachmentIkeConfigOutput) RemoteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIkeConfig) string { return v.RemoteId }).(pulumi.StringOutput)
 }
@@ -6536,13 +6578,13 @@ func (o GetGatewayVpnAttachmentsAttachmentIkeConfigArrayOutput) Index(i pulumi.I
 }
 
 type GetGatewayVpnAttachmentsAttachmentIpsecConfig struct {
-	// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IpsecAuthAlg string `pulumi:"ipsecAuthAlg"`
-	// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IpsecEncAlg string `pulumi:"ipsecEncAlg"`
-	// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IpsecLifetime int `pulumi:"ipsecLifetime"`
-	// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+	// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IpsecPfs string `pulumi:"ipsecPfs"`
 }
 
@@ -6558,13 +6600,13 @@ type GetGatewayVpnAttachmentsAttachmentIpsecConfigInput interface {
 }
 
 type GetGatewayVpnAttachmentsAttachmentIpsecConfigArgs struct {
-	// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IpsecAuthAlg pulumi.StringInput `pulumi:"ipsecAuthAlg"`
-	// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IpsecEncAlg pulumi.StringInput `pulumi:"ipsecEncAlg"`
-	// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IpsecLifetime pulumi.IntInput `pulumi:"ipsecLifetime"`
-	// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+	// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IpsecPfs pulumi.StringInput `pulumi:"ipsecPfs"`
 }
 
@@ -6619,22 +6661,22 @@ func (o GetGatewayVpnAttachmentsAttachmentIpsecConfigOutput) ToGetGatewayVpnAtta
 	return o
 }
 
-// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 func (o GetGatewayVpnAttachmentsAttachmentIpsecConfigOutput) IpsecAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIpsecConfig) string { return v.IpsecAuthAlg }).(pulumi.StringOutput)
 }
 
-// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 func (o GetGatewayVpnAttachmentsAttachmentIpsecConfigOutput) IpsecEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIpsecConfig) string { return v.IpsecEncAlg }).(pulumi.StringOutput)
 }
 
-// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 func (o GetGatewayVpnAttachmentsAttachmentIpsecConfigOutput) IpsecLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIpsecConfig) int { return v.IpsecLifetime }).(pulumi.IntOutput)
 }
 
-// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 func (o GetGatewayVpnAttachmentsAttachmentIpsecConfigOutput) IpsecPfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentIpsecConfig) string { return v.IpsecPfs }).(pulumi.StringOutput)
 }
@@ -6660,31 +6702,31 @@ func (o GetGatewayVpnAttachmentsAttachmentIpsecConfigArrayOutput) Index(i pulumi
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification struct {
-	// The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+	// (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
 	CustomerGatewayId string `pulumi:"customerGatewayId"`
-	// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+	// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
 	EnableDpd bool `pulumi:"enableDpd"`
-	// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+	// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
 	EnableNatTraversal bool `pulumi:"enableNatTraversal"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp string `pulumi:"internetIp"`
-	// The role of Tunnel.
+	// (String) The role of Tunnel.
 	Role string `pulumi:"role"`
-	// The state of Tunnel.
+	// (String) The state of Tunnel.
 	State string `pulumi:"state"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status string `pulumi:"status"`
 	// Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
 	TunnelBgpConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfig"`
-	// The tunnel ID of IPsec-VPN connection.
+	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId string `pulumi:"tunnelId"`
 	// Configuration information for the first phase negotiation.
 	TunnelIkeConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfig"`
-	// The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+	// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
 	TunnelIndex int `pulumi:"tunnelIndex"`
 	// Configuration information for the second-stage negotiation.
 	TunnelIpsecConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfig"`
-	// The zoneNo of tunnel.
+	// (String) The zoneNo of tunnel.
 	ZoneNo string `pulumi:"zoneNo"`
 }
 
@@ -6700,31 +6742,31 @@ type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationInput interface
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArgs struct {
-	// The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+	// (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
 	CustomerGatewayId pulumi.StringInput `pulumi:"customerGatewayId"`
-	// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+	// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
 	EnableDpd pulumi.BoolInput `pulumi:"enableDpd"`
-	// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+	// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
 	EnableNatTraversal pulumi.BoolInput `pulumi:"enableNatTraversal"`
-	// The local internet IP in Tunnel.
+	// (String) The local internet IP in Tunnel.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The role of Tunnel.
+	// (String) The role of Tunnel.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The state of Tunnel.
+	// (String) The state of Tunnel.
 	State pulumi.StringInput `pulumi:"state"`
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
 	TunnelBgpConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigInput `pulumi:"tunnelBgpConfig"`
-	// The tunnel ID of IPsec-VPN connection.
+	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
 	// Configuration information for the first phase negotiation.
 	TunnelIkeConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigInput `pulumi:"tunnelIkeConfig"`
-	// The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+	// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
 	TunnelIndex pulumi.IntInput `pulumi:"tunnelIndex"`
 	// Configuration information for the second-stage negotiation.
 	TunnelIpsecConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigInput `pulumi:"tunnelIpsecConfig"`
-	// The zoneNo of tunnel.
+	// (String) The zoneNo of tunnel.
 	ZoneNo pulumi.StringInput `pulumi:"zoneNo"`
 }
 
@@ -6779,34 +6821,34 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) ToGe
 	return o
 }
 
-// The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+// (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) CustomerGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) string {
 		return v.CustomerGatewayId
 	}).(pulumi.StringOutput)
 }
 
-// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) EnableDpd() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) bool { return v.EnableDpd }).(pulumi.BoolOutput)
 }
 
-// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) EnableNatTraversal() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) bool { return v.EnableNatTraversal }).(pulumi.BoolOutput)
 }
 
-// The local internet IP in Tunnel.
+// (String) The local internet IP in Tunnel.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The role of Tunnel.
+// (String) The role of Tunnel.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The state of Tunnel.
+// (String) The state of Tunnel.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) string { return v.State }).(pulumi.StringOutput)
 }
@@ -6823,7 +6865,7 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Tunn
 	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
-// The tunnel ID of IPsec-VPN connection.
+// (String) The tunnel ID of IPsec-VPN connection.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) string { return v.TunnelId }).(pulumi.StringOutput)
 }
@@ -6835,7 +6877,7 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Tunn
 	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput)
 }
 
-// The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelIndex() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) int { return v.TunnelIndex }).(pulumi.IntOutput)
 }
@@ -6847,7 +6889,7 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Tunn
 	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
-// The zoneNo of tunnel.
+// (String) The zoneNo of tunnel.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) ZoneNo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) string { return v.ZoneNo }).(pulumi.StringOutput)
 }
@@ -6873,17 +6915,17 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArrayOutput)
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig struct {
-	// BGP status.
+	// (String) BGP status.
 	BgpStatus string `pulumi:"bgpStatus"`
-	// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+	// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
 	LocalAsn int `pulumi:"localAsn"`
-	// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+	// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
 	LocalBgpIp string `pulumi:"localBgpIp"`
-	// Peer asn.
+	// (String) Peer asn.
 	PeerAsn string `pulumi:"peerAsn"`
-	// Peer bgp ip.
+	// (String) Peer bgp ip.
 	PeerBgpIp string `pulumi:"peerBgpIp"`
-	// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+	// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
 	TunnelCidr string `pulumi:"tunnelCidr"`
 }
 
@@ -6899,17 +6941,17 @@ type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs struct {
-	// BGP status.
+	// (String) BGP status.
 	BgpStatus pulumi.StringInput `pulumi:"bgpStatus"`
-	// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+	// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
 	LocalAsn pulumi.IntInput `pulumi:"localAsn"`
-	// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+	// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
 	LocalBgpIp pulumi.StringInput `pulumi:"localBgpIp"`
-	// Peer asn.
+	// (String) Peer asn.
 	PeerAsn pulumi.StringInput `pulumi:"peerAsn"`
-	// Peer bgp ip.
+	// (String) Peer bgp ip.
 	PeerBgpIp pulumi.StringInput `pulumi:"peerBgpIp"`
-	// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+	// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
 	TunnelCidr pulumi.StringInput `pulumi:"tunnelCidr"`
 }
 
@@ -6939,42 +6981,42 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpCon
 	return o
 }
 
-// BGP status.
+// (String) BGP status.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) BgpStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) string {
 		return v.BgpStatus
 	}).(pulumi.StringOutput)
 }
 
-// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) LocalAsn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) int {
 		return v.LocalAsn
 	}).(pulumi.IntOutput)
 }
 
-// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) LocalBgpIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) string {
 		return v.LocalBgpIp
 	}).(pulumi.StringOutput)
 }
 
-// Peer asn.
+// (String) Peer asn.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerAsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) string {
 		return v.PeerAsn
 	}).(pulumi.StringOutput)
 }
 
-// Peer bgp ip.
+// (String) Peer bgp ip.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) PeerBgpIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) string {
 		return v.PeerBgpIp
 	}).(pulumi.StringOutput)
 }
 
-// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) TunnelCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) string {
 		return v.TunnelCidr
@@ -6982,23 +7024,23 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpCon
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig struct {
-	// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IkeAuthAlg string `pulumi:"ikeAuthAlg"`
-	// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IkeEncAlg string `pulumi:"ikeEncAlg"`
-	// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IkeLifetime int `pulumi:"ikeLifetime"`
-	// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+	// (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
 	IkeMode string `pulumi:"ikeMode"`
-	// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+	// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IkePfs string `pulumi:"ikePfs"`
-	// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+	// (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
 	IkeVersion string `pulumi:"ikeVersion"`
-	// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	LocalId string `pulumi:"localId"`
-	// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+	// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
 	Psk string `pulumi:"psk"`
-	// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	RemoteId string `pulumi:"remoteId"`
 }
 
@@ -7014,23 +7056,23 @@ type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs struct {
-	// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IkeAuthAlg pulumi.StringInput `pulumi:"ikeAuthAlg"`
-	// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IkeEncAlg pulumi.StringInput `pulumi:"ikeEncAlg"`
-	// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IkeLifetime pulumi.IntInput `pulumi:"ikeLifetime"`
-	// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+	// (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
 	IkeMode pulumi.StringInput `pulumi:"ikeMode"`
-	// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+	// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IkePfs pulumi.StringInput `pulumi:"ikePfs"`
-	// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+	// (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
 	IkeVersion pulumi.StringInput `pulumi:"ikeVersion"`
-	// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	LocalId pulumi.StringInput `pulumi:"localId"`
-	// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+	// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
 	Psk pulumi.StringInput `pulumi:"psk"`
-	// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+	// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 	RemoteId pulumi.StringInput `pulumi:"remoteId"`
 }
 
@@ -7060,63 +7102,63 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeCon
 	return o
 }
 
-// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.IkeAuthAlg
 	}).(pulumi.StringOutput)
 }
 
-// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.IkeEncAlg
 	}).(pulumi.StringOutput)
 }
 
-// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) int {
 		return v.IkeLifetime
 	}).(pulumi.IntOutput)
 }
 
-// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+// (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.IkeMode
 	}).(pulumi.StringOutput)
 }
 
-// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) IkePfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.IkePfs
 	}).(pulumi.StringOutput)
 }
 
-// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+// (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) IkeVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.IkeVersion
 	}).(pulumi.StringOutput)
 }
 
-// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) LocalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.LocalId
 	}).(pulumi.StringOutput)
 }
 
-// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. ”'~! \'@#$%^& *()_-+ ={}[]|;:',./? ”'-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. ”'~! \'@#$%^& *()_-+ ={}[]|;:',./? ”'-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) Psk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.Psk
 	}).(pulumi.StringOutput)
 }
 
-// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput) RemoteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig) string {
 		return v.RemoteId
@@ -7124,13 +7166,13 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeCon
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig struct {
-	// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IpsecAuthAlg string `pulumi:"ipsecAuthAlg"`
-	// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IpsecEncAlg string `pulumi:"ipsecEncAlg"`
-	// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IpsecLifetime int `pulumi:"ipsecLifetime"`
-	// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+	// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IpsecPfs string `pulumi:"ipsecPfs"`
 }
 
@@ -7146,13 +7188,13 @@ type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConf
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs struct {
-	// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+	// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IpsecAuthAlg pulumi.StringInput `pulumi:"ipsecAuthAlg"`
-	// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+	// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 	IpsecEncAlg pulumi.StringInput `pulumi:"ipsecEncAlg"`
-	// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+	// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 	IpsecLifetime pulumi.IntInput `pulumi:"ipsecLifetime"`
-	// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+	// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 	IpsecPfs pulumi.StringInput `pulumi:"ipsecPfs"`
 }
 
@@ -7182,28 +7224,28 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecC
 	return o
 }
 
-// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig) string {
 		return v.IpsecAuthAlg
 	}).(pulumi.StringOutput)
 }
 
-// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig) string {
 		return v.IpsecEncAlg
 	}).(pulumi.StringOutput)
 }
 
-// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig) int {
 		return v.IpsecLifetime
 	}).(pulumi.IntOutput)
 }
 
-// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
 func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecPfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig) string {
 		return v.IpsecPfs
@@ -7211,9 +7253,9 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecC
 }
 
 type GetGatewayZonesZone struct {
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
-	// The zone name.
+	// (String) The zone name.
 	ZoneName string `pulumi:"zoneName"`
 }
 
@@ -7229,9 +7271,9 @@ type GetGatewayZonesZoneInput interface {
 }
 
 type GetGatewayZonesZoneArgs struct {
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
-	// The zone name.
+	// (String) The zone name.
 	ZoneName pulumi.StringInput `pulumi:"zoneName"`
 }
 
@@ -7286,12 +7328,12 @@ func (o GetGatewayZonesZoneOutput) ToGetGatewayZonesZoneOutputWithContext(ctx co
 	return o
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetGatewayZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
 
-// The zone name.
+// (String) The zone name.
 func (o GetGatewayZonesZoneOutput) ZoneName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayZonesZone) string { return v.ZoneName }).(pulumi.StringOutput)
 }
@@ -7317,53 +7359,53 @@ func (o GetGatewayZonesZoneArrayOutput) Index(i pulumi.IntInput) GetGatewayZones
 }
 
 type GetGatewaysGateway struct {
-	// Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+	// (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
 	AutoPropagate string `pulumi:"autoPropagate"`
-	// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+	// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The creation time of the VPN gateway.
+	// (String) The creation time of the VPN gateway.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the VPN
+	// (String) The description of the VPN
 	Description string `pulumi:"description"`
-	// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+	// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 	DisasterRecoveryInternetIp string `pulumi:"disasterRecoveryInternetIp"`
-	// - The ID of the backup vSwitch to which the VPN gateway is attached.
+	// (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId string `pulumi:"disasterRecoveryVswitchId"`
 	// Indicates whether the IPsec-VPN feature is enabled.
 	EnableIpsec string `pulumi:"enableIpsec"`
-	// Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
+	// (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
 	EnableSsl string `pulumi:"enableSsl"`
-	// The expiration time of the VPN gateway.
+	// (String) The expiration time of the VPN gateway.
 	EndTime string `pulumi:"endTime"`
-	// ID of the VPN.
+	// (String) ID of the VPN.
 	Id string `pulumi:"id"`
-	// The charge type of the VPN gateway.
+	// (String) The charge type of the VPN gateway.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
-	// The internet ip of the VPN.
+	// (String) The internet ip of the VPN.
 	InternetIp string `pulumi:"internetIp"`
-	// The name of the VPN.
+	// (String) The name of the VPN.
 	Name string `pulumi:"name"`
-	// The network type of the VPN gateway.
+	// (String) The network type of the VPN gateway.
 	NetworkType string `pulumi:"networkType"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The Specification of the VPN
+	// (String) The Specification of the VPN
 	Specification string `pulumi:"specification"`
-	// Total count of ssl vpn connections.
+	// (Int) Total count of ssl vpn connections.
 	SslConnections int `pulumi:"sslConnections"`
-	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
 	SslVpn string `pulumi:"sslVpn"`
-	// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+	// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 	SslVpnInternetIp string `pulumi:"sslVpnInternetIp"`
-	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
 	Status string `pulumi:"status"`
-	// The Tag of.
+	// (Map) The Tag of.
 	Tags map[string]string `pulumi:"tags"`
 	// Use the VPC ID as the search key.
 	VpcId string `pulumi:"vpcId"`
-	// - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
 	VpnType string `pulumi:"vpnType"`
-	// - The ID of the vSwitch to which the VPN gateway is attached.
+	// (String) - The ID of the vSwitch to which the VPN gateway is attached.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -7379,53 +7421,53 @@ type GetGatewaysGatewayInput interface {
 }
 
 type GetGatewaysGatewayArgs struct {
-	// Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+	// (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
 	AutoPropagate pulumi.StringInput `pulumi:"autoPropagate"`
-	// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+	// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The creation time of the VPN gateway.
+	// (String) The creation time of the VPN gateway.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the VPN
+	// (String) The description of the VPN
 	Description pulumi.StringInput `pulumi:"description"`
-	// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+	// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 	DisasterRecoveryInternetIp pulumi.StringInput `pulumi:"disasterRecoveryInternetIp"`
-	// - The ID of the backup vSwitch to which the VPN gateway is attached.
+	// (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringInput `pulumi:"disasterRecoveryVswitchId"`
 	// Indicates whether the IPsec-VPN feature is enabled.
 	EnableIpsec pulumi.StringInput `pulumi:"enableIpsec"`
-	// Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
+	// (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
 	EnableSsl pulumi.StringInput `pulumi:"enableSsl"`
-	// The expiration time of the VPN gateway.
+	// (String) The expiration time of the VPN gateway.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// ID of the VPN.
+	// (String) ID of the VPN.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The charge type of the VPN gateway.
+	// (String) The charge type of the VPN gateway.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
-	// The internet ip of the VPN.
+	// (String) The internet ip of the VPN.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The name of the VPN.
+	// (String) The name of the VPN.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The network type of the VPN gateway.
+	// (String) The network type of the VPN gateway.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The Specification of the VPN
+	// (String) The Specification of the VPN
 	Specification pulumi.StringInput `pulumi:"specification"`
-	// Total count of ssl vpn connections.
+	// (Int) Total count of ssl vpn connections.
 	SslConnections pulumi.IntInput `pulumi:"sslConnections"`
-	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
 	SslVpn pulumi.StringInput `pulumi:"sslVpn"`
-	// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+	// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 	SslVpnInternetIp pulumi.StringInput `pulumi:"sslVpnInternetIp"`
-	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Tag of.
+	// (Map) The Tag of.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// Use the VPC ID as the search key.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
 	VpnType pulumi.StringInput `pulumi:"vpnType"`
-	// - The ID of the vSwitch to which the VPN gateway is attached.
+	// (String) - The ID of the vSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -7480,32 +7522,32 @@ func (o GetGatewaysGatewayOutput) ToGetGatewaysGatewayOutputWithContext(ctx cont
 	return o
 }
 
-// Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+// (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
 func (o GetGatewaysGatewayOutput) AutoPropagate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.AutoPropagate }).(pulumi.StringOutput)
 }
 
-// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
 func (o GetGatewaysGatewayOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The creation time of the VPN gateway.
+// (String) The creation time of the VPN gateway.
 func (o GetGatewaysGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the VPN
+// (String) The description of the VPN
 func (o GetGatewaysGatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 func (o GetGatewaysGatewayOutput) DisasterRecoveryInternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.DisasterRecoveryInternetIp }).(pulumi.StringOutput)
 }
 
-// - The ID of the backup vSwitch to which the VPN gateway is attached.
+// (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
 func (o GetGatewaysGatewayOutput) DisasterRecoveryVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.DisasterRecoveryVswitchId }).(pulumi.StringOutput)
 }
@@ -7515,72 +7557,72 @@ func (o GetGatewaysGatewayOutput) EnableIpsec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.EnableIpsec }).(pulumi.StringOutput)
 }
 
-// Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
+// (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
 func (o GetGatewaysGatewayOutput) EnableSsl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.EnableSsl }).(pulumi.StringOutput)
 }
 
-// The expiration time of the VPN gateway.
+// (String) The expiration time of the VPN gateway.
 func (o GetGatewaysGatewayOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// ID of the VPN.
+// (String) ID of the VPN.
 func (o GetGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The charge type of the VPN gateway.
+// (String) The charge type of the VPN gateway.
 func (o GetGatewaysGatewayOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The internet ip of the VPN.
+// (String) The internet ip of the VPN.
 func (o GetGatewaysGatewayOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The name of the VPN.
+// (String) The name of the VPN.
 func (o GetGatewaysGatewayOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The network type of the VPN gateway.
+// (String) The network type of the VPN gateway.
 func (o GetGatewaysGatewayOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetGatewaysGatewayOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The Specification of the VPN
+// (String) The Specification of the VPN
 func (o GetGatewaysGatewayOutput) Specification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Specification }).(pulumi.StringOutput)
 }
 
-// Total count of ssl vpn connections.
+// (Int) Total count of ssl vpn connections.
 func (o GetGatewaysGatewayOutput) SslConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) int { return v.SslConnections }).(pulumi.IntOutput)
 }
 
-// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
 func (o GetGatewaysGatewayOutput) SslVpn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.SslVpn }).(pulumi.StringOutput)
 }
 
-// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 func (o GetGatewaysGatewayOutput) SslVpnInternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.SslVpnInternetIp }).(pulumi.StringOutput)
 }
 
-// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
 func (o GetGatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Tag of.
+// (Map) The Tag of.
 func (o GetGatewaysGatewayOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -7590,12 +7632,12 @@ func (o GetGatewaysGatewayOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+// (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
 func (o GetGatewaysGatewayOutput) VpnType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VpnType }).(pulumi.StringOutput)
 }
 
-// - The ID of the vSwitch to which the VPN gateway is attached.
+// (String) - The ID of the vSwitch to which the VPN gateway is attached.
 func (o GetGatewaysGatewayOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VswitchId }).(pulumi.StringOutput)
 }

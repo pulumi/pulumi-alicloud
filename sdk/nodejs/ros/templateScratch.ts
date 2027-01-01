@@ -86,7 +86,7 @@ export class TemplateScratch extends pulumi.CustomResource {
     }
 
     /**
-     * The Description of the Template Scratch.
+     * The Description of the Template Scratch. The description can be up to 256 characters in length.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -98,23 +98,23 @@ export class TemplateScratch extends pulumi.CustomResource {
      */
     declare public readonly logicalIdStrategy: pulumi.Output<string>;
     /**
-     * Priority parameter. See the following `Block preferenceParameters`.
+     * Priority parameter. See `preferenceParameters` below.
      */
     declare public readonly preferenceParameters: pulumi.Output<outputs.ros.TemplateScratchPreferenceParameter[]>;
     /**
-     * Source resource grouping. See the following `Block sourceResourceGroup`.
+     * Source Resource grouping. See `sourceResourceGroup` below.
      */
     declare public readonly sourceResourceGroup: pulumi.Output<outputs.ros.TemplateScratchSourceResourceGroup | undefined>;
     /**
-     * Source resource. See the following `Block sourceResources`.
+     * Source Resource. See `sourceResources` below.
      */
     declare public readonly sourceResources: pulumi.Output<outputs.ros.TemplateScratchSourceResource[] | undefined>;
     /**
-     * Source tag. See the following `Block sourceTag`.
+     * Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
      */
     declare public readonly sourceTag: pulumi.Output<outputs.ros.TemplateScratchSourceTag | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -169,7 +169,7 @@ export class TemplateScratch extends pulumi.CustomResource {
  */
 export interface TemplateScratchState {
     /**
-     * The Description of the Template Scratch.
+     * The Description of the Template Scratch. The description can be up to 256 characters in length.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -181,23 +181,23 @@ export interface TemplateScratchState {
      */
     logicalIdStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Priority parameter. See the following `Block preferenceParameters`.
+     * Priority parameter. See `preferenceParameters` below.
      */
     preferenceParameters?: pulumi.Input<pulumi.Input<inputs.ros.TemplateScratchPreferenceParameter>[] | undefined>;
     /**
-     * Source resource grouping. See the following `Block sourceResourceGroup`.
+     * Source Resource grouping. See `sourceResourceGroup` below.
      */
     sourceResourceGroup?: pulumi.Input<inputs.ros.TemplateScratchSourceResourceGroup | undefined>;
     /**
-     * Source resource. See the following `Block sourceResources`.
+     * Source Resource. See `sourceResources` below.
      */
     sourceResources?: pulumi.Input<pulumi.Input<inputs.ros.TemplateScratchSourceResource>[] | undefined>;
     /**
-     * Source tag. See the following `Block sourceTag`.
+     * Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
      */
     sourceTag?: pulumi.Input<inputs.ros.TemplateScratchSourceTag | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -211,7 +211,7 @@ export interface TemplateScratchState {
  */
 export interface TemplateScratchArgs {
     /**
-     * The Description of the Template Scratch.
+     * The Description of the Template Scratch. The description can be up to 256 characters in length.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -223,19 +223,19 @@ export interface TemplateScratchArgs {
      */
     logicalIdStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Priority parameter. See the following `Block preferenceParameters`.
+     * Priority parameter. See `preferenceParameters` below.
      */
     preferenceParameters?: pulumi.Input<pulumi.Input<inputs.ros.TemplateScratchPreferenceParameter>[] | undefined>;
     /**
-     * Source resource grouping. See the following `Block sourceResourceGroup`.
+     * Source Resource grouping. See `sourceResourceGroup` below.
      */
     sourceResourceGroup?: pulumi.Input<inputs.ros.TemplateScratchSourceResourceGroup | undefined>;
     /**
-     * Source resource. See the following `Block sourceResources`.
+     * Source Resource. See `sourceResources` below.
      */
     sourceResources?: pulumi.Input<pulumi.Input<inputs.ros.TemplateScratchSourceResource>[] | undefined>;
     /**
-     * Source tag. See the following `Block sourceTag`.
+     * Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
      */
     sourceTag?: pulumi.Input<inputs.ros.TemplateScratchSourceTag | undefined>;
     /**

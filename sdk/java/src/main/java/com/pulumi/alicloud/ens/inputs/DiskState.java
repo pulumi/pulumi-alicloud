@@ -19,14 +19,14 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
     public static final DiskState Empty = new DiskState();
 
     /**
-     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * @return The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      * 
      */
     public Optional<Output<String>> category() {
@@ -34,14 +34,14 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the disk was created.
+     * (String) The time when the disk was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the disk was created.
+     * @return (String) The time when the disk was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -142,6 +142,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
      * The ID of the snapshot used to create the cloud disk.
      * 
      * The SnapshotId and Size parameters have the following limitations:
+     * 
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      * 
@@ -153,6 +154,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
      * @return The ID of the snapshot used to create the cloud disk.
      * 
      * The SnapshotId and Size parameters have the following limitations:
+     * 
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      * 
@@ -162,14 +164,14 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the disk.
+     * @return (String) The status of the disk.
      * 
      */
     public Optional<Output<String>> status() {
@@ -226,7 +228,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
          * 
          * @return builder
          * 
@@ -237,7 +239,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
          * 
          * @return builder
          * 
@@ -247,7 +249,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the disk was created.
+         * @param createTime (String) The time when the disk was created.
          * 
          * @return builder
          * 
@@ -258,7 +260,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the disk was created.
+         * @param createTime (String) The time when the disk was created.
          * 
          * @return builder
          * 
@@ -397,6 +399,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
          * @param snapshotId The ID of the snapshot used to create the cloud disk.
          * 
          * The SnapshotId and Size parameters have the following limitations:
+         * 
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
          * 
@@ -412,6 +415,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
          * @param snapshotId The ID of the snapshot used to create the cloud disk.
          * 
          * The SnapshotId and Size parameters have the following limitations:
+         * 
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
          * 
@@ -423,7 +427,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the disk.
+         * @param status (String) The status of the disk.
          * 
          * @return builder
          * 
@@ -434,7 +438,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the disk.
+         * @param status (String) The status of the disk.
          * 
          * @return builder
          * 

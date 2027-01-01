@@ -28,12 +28,8 @@ class RoleArgs:
 
         :param pulumi.Input[_builtins.str] assume_role_policy_document: The content of the permissions strategy that plays a role.
         :param pulumi.Input[_builtins.str] role_name: Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-               _
-               _## Attributes Reference
-               
-               The following attributes are exported:
         :param pulumi.Input[_builtins.str] description: The description of the Resource Manager role.
-        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         """
         pulumi.set(__self__, "assume_role_policy_document", assume_role_policy_document)
         pulumi.set(__self__, "role_name", role_name)
@@ -59,10 +55,6 @@ class RoleArgs:
     def role_name(self) -> pulumi.Input[_builtins.str]:
         """
         Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-        _
-        _## Attributes Reference
-
-        The following attributes are exported:
         """
         return pulumi.get(self, "role_name")
 
@@ -86,7 +78,7 @@ class RoleArgs:
     @pulumi.getter(name="maxSessionDuration")
     def max_session_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         """
         return pulumi.get(self, "max_session_duration")
 
@@ -108,17 +100,13 @@ class _RoleState:
         """
         Input properties used for looking up and filtering Role resources.
 
-        :param pulumi.Input[_builtins.str] arn: The resource descriptor of the role.
+        :param pulumi.Input[_builtins.str] arn: (String) The resource descriptor of the role.
         :param pulumi.Input[_builtins.str] assume_role_policy_document: The content of the permissions strategy that plays a role.
         :param pulumi.Input[_builtins.str] description: The description of the Resource Manager role.
-        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
-        :param pulumi.Input[_builtins.str] role_id: This ID of Resource Manager role. The value is set to `role_name`.
+        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
+        :param pulumi.Input[_builtins.str] role_id: (String) This ID of Resource Manager role. The value is set to `role_name`.
         :param pulumi.Input[_builtins.str] role_name: Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-               _
-               _## Attributes Reference
-               
-               The following attributes are exported:
-        :param pulumi.Input[_builtins.str] update_date: Role update time.
+        :param pulumi.Input[_builtins.str] update_date: (String) Role update time.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -139,7 +127,7 @@ class _RoleState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource descriptor of the role.
+        (String) The resource descriptor of the role.
         """
         return pulumi.get(self, "arn")
 
@@ -175,7 +163,7 @@ class _RoleState:
     @pulumi.getter(name="maxSessionDuration")
     def max_session_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         """
         return pulumi.get(self, "max_session_duration")
 
@@ -187,7 +175,7 @@ class _RoleState:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This ID of Resource Manager role. The value is set to `role_name`.
+        (String) This ID of Resource Manager role. The value is set to `role_name`.
         """
         return pulumi.get(self, "role_id")
 
@@ -200,10 +188,6 @@ class _RoleState:
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-        _
-        _## Attributes Reference
-
-        The following attributes are exported:
         """
         return pulumi.get(self, "role_name")
 
@@ -215,7 +199,7 @@ class _RoleState:
     @pulumi.getter(name="updateDate")
     def update_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Role update time.
+        (String) Role update time.
         """
         return pulumi.get(self, "update_date")
 
@@ -286,12 +270,8 @@ class Role(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] assume_role_policy_document: The content of the permissions strategy that plays a role.
         :param pulumi.Input[_builtins.str] description: The description of the Resource Manager role.
-        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         :param pulumi.Input[_builtins.str] role_name: Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-               _
-               _## Attributes Reference
-               
-               The following attributes are exported:
         """
         ...
     @overload
@@ -409,17 +389,13 @@ class Role(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The resource descriptor of the role.
+        :param pulumi.Input[_builtins.str] arn: (String) The resource descriptor of the role.
         :param pulumi.Input[_builtins.str] assume_role_policy_document: The content of the permissions strategy that plays a role.
         :param pulumi.Input[_builtins.str] description: The description of the Resource Manager role.
-        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
-        :param pulumi.Input[_builtins.str] role_id: This ID of Resource Manager role. The value is set to `role_name`.
+        :param pulumi.Input[_builtins.int] max_session_duration: Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
+        :param pulumi.Input[_builtins.str] role_id: (String) This ID of Resource Manager role. The value is set to `role_name`.
         :param pulumi.Input[_builtins.str] role_name: Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-               _
-               _## Attributes Reference
-               
-               The following attributes are exported:
-        :param pulumi.Input[_builtins.str] update_date: Role update time.
+        :param pulumi.Input[_builtins.str] update_date: (String) Role update time.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -458,7 +434,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource descriptor of the role.
+        (String) The resource descriptor of the role.
         """
         return pulumi.get(self, "arn")
 
@@ -482,7 +458,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="maxSessionDuration")
     def max_session_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         """
         return pulumi.get(self, "max_session_duration")
 
@@ -490,7 +466,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Output[_builtins.str]:
         """
-        This ID of Resource Manager role. The value is set to `role_name`.
+        (String) This ID of Resource Manager role. The value is set to `role_name`.
         """
         return pulumi.get(self, "role_id")
 
@@ -499,10 +475,6 @@ class Role(pulumi.CustomResource):
     def role_name(self) -> pulumi.Output[_builtins.str]:
         """
         Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-        _
-        _## Attributes Reference
-
-        The following attributes are exported:
         """
         return pulumi.get(self, "role_name")
 
@@ -510,7 +482,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> pulumi.Output[_builtins.str]:
         """
-        Role update time.
+        (String) Role update time.
         """
         return pulumi.get(self, "update_date")
 

@@ -18,6 +18,7 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
+ * import * as std from "@pulumi/std";
  *
  * const _this = alicloud.polardb.getNodeClasses({
  *     dbType: "MySQL",
@@ -25,6 +26,13 @@ import * as utilities from "../utilities";
  *     payType: "PostPaid",
  *     category: "Normal",
  * });
+ * const gdnNodeClass = "polar.mysql.x4.medium";
+ * const gdnNodeClassZones = Promise.all([_this, std.flatten({
+ *     input: .map(engine => (.map(node => (node.dbNodeClass)))),
+ * }).then(invoke => std.contains({
+ *     input: invoke.result,
+ *     element: gdnNodeClass,
+ * }))]).then(([_this, invoke]) => .filter(class => invoke.result).map(class => (_class.zoneId)));
  * const _default = new alicloud.vpc.Network("default", {
  *     vpcName: "terraform-example",
  *     cidrBlock: "172.16.0.0/16",
@@ -32,7 +40,7 @@ import * as utilities from "../utilities";
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
  *     vpcId: _default.id,
  *     cidrBlock: "172.16.0.0/24",
- *     zoneId: _this.then(_this => _this.classes?.[0]?.zoneId),
+ *     zoneId: gdnNodeClassZones[0],
  *     vswitchName: "terraform-example",
  * });
  * const cluster = new alicloud.polardb.Cluster("cluster", {
@@ -40,12 +48,13 @@ import * as utilities from "../utilities";
  *     dbVersion: "8.0",
  *     payType: "PostPaid",
  *     dbNodeCount: 2,
- *     dbNodeClass: _this.then(_this => _this.classes?.[0]?.supportedEngines?.[0]?.availableResources?.[0]?.dbNodeClass),
+ *     dbNodeClass: gdnNodeClass,
  *     vswitchId: defaultSwitch.id,
  * });
  * const defaultGlobalDatabaseNetwork = new alicloud.polardb.GlobalDatabaseNetwork("default", {
  *     dbClusterId: cluster.id,
  *     description: cluster.id,
+ *     gdnVersion: "1.0",
  * });
  * const ids = alicloud.polardb.getGlobalDatabaseNetworksOutput({
  *     ids: [defaultGlobalDatabaseNetwork.id],
@@ -109,15 +118,15 @@ export interface GetGlobalDatabaseNetworksArgs {
  */
 export interface GetGlobalDatabaseNetworksResult {
     /**
-     * The ID of the PolarDB cluster.
+     * (String) The ID of the PolarDB cluster.
      */
     readonly dbClusterId?: string;
     /**
-     * The description of the Global Database Network.
+     * (String) The description of the Global Database Network.
      */
     readonly description?: string;
     /**
-     * The ID of the Global Database Network.
+     * (String) The ID of the Global Database Network.
      */
     readonly gdnId?: string;
     /**
@@ -126,14 +135,14 @@ export interface GetGlobalDatabaseNetworksResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of PolarDB Global Database Networks. Each element contains the following attributes:
+     * A list of PolarDB Global Database Networks.
      */
     readonly networks: outputs.polardb.GetGlobalDatabaseNetworksNetwork[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The status of the Global Database Network.
+     * (String) The status of the Global Database Network.
      */
     readonly status?: string;
 }
@@ -149,6 +158,7 @@ export interface GetGlobalDatabaseNetworksResult {
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
+ * import * as std from "@pulumi/std";
  *
  * const _this = alicloud.polardb.getNodeClasses({
  *     dbType: "MySQL",
@@ -156,6 +166,13 @@ export interface GetGlobalDatabaseNetworksResult {
  *     payType: "PostPaid",
  *     category: "Normal",
  * });
+ * const gdnNodeClass = "polar.mysql.x4.medium";
+ * const gdnNodeClassZones = Promise.all([_this, std.flatten({
+ *     input: .map(engine => (.map(node => (node.dbNodeClass)))),
+ * }).then(invoke => std.contains({
+ *     input: invoke.result,
+ *     element: gdnNodeClass,
+ * }))]).then(([_this, invoke]) => .filter(class => invoke.result).map(class => (_class.zoneId)));
  * const _default = new alicloud.vpc.Network("default", {
  *     vpcName: "terraform-example",
  *     cidrBlock: "172.16.0.0/16",
@@ -163,7 +180,7 @@ export interface GetGlobalDatabaseNetworksResult {
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
  *     vpcId: _default.id,
  *     cidrBlock: "172.16.0.0/24",
- *     zoneId: _this.then(_this => _this.classes?.[0]?.zoneId),
+ *     zoneId: gdnNodeClassZones[0],
  *     vswitchName: "terraform-example",
  * });
  * const cluster = new alicloud.polardb.Cluster("cluster", {
@@ -171,12 +188,13 @@ export interface GetGlobalDatabaseNetworksResult {
  *     dbVersion: "8.0",
  *     payType: "PostPaid",
  *     dbNodeCount: 2,
- *     dbNodeClass: _this.then(_this => _this.classes?.[0]?.supportedEngines?.[0]?.availableResources?.[0]?.dbNodeClass),
+ *     dbNodeClass: gdnNodeClass,
  *     vswitchId: defaultSwitch.id,
  * });
  * const defaultGlobalDatabaseNetwork = new alicloud.polardb.GlobalDatabaseNetwork("default", {
  *     dbClusterId: cluster.id,
  *     description: cluster.id,
+ *     gdnVersion: "1.0",
  * });
  * const ids = alicloud.polardb.getGlobalDatabaseNetworksOutput({
  *     ids: [defaultGlobalDatabaseNetwork.id],

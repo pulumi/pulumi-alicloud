@@ -47,16 +47,22 @@ public final class ControlPolicyOrderState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     * 
      * &gt; **NOTE:** From version 1.227.1, `order` must be set.
+     * 
+     * &gt; **NOTE:** The value of `-1` indicates the lowest priority.
      * 
      */
     @Import(name="order")
     private @Nullable Output<Integer> order;
 
     /**
-     * @return The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * @return The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     * 
      * &gt; **NOTE:** From version 1.227.1, `order` must be set.
+     * 
+     * &gt; **NOTE:** The value of `-1` indicates the lowest priority.
      * 
      */
     public Optional<Output<Integer>> order() {
@@ -132,8 +138,11 @@ public final class ControlPolicyOrderState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param order The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+         * @param order The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+         * 
          * &gt; **NOTE:** From version 1.227.1, `order` must be set.
+         * 
+         * &gt; **NOTE:** The value of `-1` indicates the lowest priority.
          * 
          * @return builder
          * 
@@ -144,8 +153,11 @@ public final class ControlPolicyOrderState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param order The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+         * @param order The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+         * 
          * &gt; **NOTE:** From version 1.227.1, `order` must be set.
+         * 
+         * &gt; **NOTE:** The value of `-1` indicates the lowest priority.
          * 
          * @return builder
          * 

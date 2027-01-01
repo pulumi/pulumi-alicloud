@@ -103,7 +103,9 @@ namespace Pulumi.AliCloud.Oss.Inputs
         public Input<bool>? MirrorIsExpressTunnel { get; set; }
 
         /// <summary>
-        /// Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorMultiAlternates` below.
+        /// Mirror back-to-source multi-source station configuration container.
+        /// 
+        /// &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorMultiAlternates` below.
         /// </summary>
         [Input("mirrorMultiAlternates")]
         public Input<Inputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgs>? MirrorMultiAlternates { get; set; }
@@ -127,7 +129,9 @@ namespace Pulumi.AliCloud.Oss.Inputs
         public Input<bool>? MirrorProxyPass { get; set; }
 
         /// <summary>
-        /// The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorReturnHeaders` below.
+        /// The container that saves the image back to the source and returns the response header rule.
+        /// 
+        /// &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorReturnHeaders` below.
         /// </summary>
         [Input("mirrorReturnHeaders")]
         public Input<Inputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgs>? MirrorReturnHeaders { get; set; }
@@ -157,7 +161,9 @@ namespace Pulumi.AliCloud.Oss.Inputs
         public Input<bool>? MirrorSwitchAllErrors { get; set; }
 
         /// <summary>
-        /// Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorTaggings` below.
+        /// Save the label according to the parameters when saving the file from the mirror back to the source.
+        /// 
+        /// &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorTaggings` below.
         /// </summary>
         [Input("mirrorTaggings")]
         public Input<Inputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgs>? MirrorTaggings { get; set; }

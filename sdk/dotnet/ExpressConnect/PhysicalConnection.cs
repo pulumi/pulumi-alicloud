@@ -105,7 +105,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> LineOperator { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the order that is placed. **Note:** `OrderId` takes effect only if `Status` is set to `Enabled`.
+        /// (String) The ID of the order that is placed.
         /// </summary>
         [Output("orderId")]
         public Output<string> OrderId { get; private set; } = null!;
@@ -139,6 +139,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
         /// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
         /// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+        /// 
         /// &gt; **NOTE:** From version 1.185.0, `PortType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `PortType` cannot be modified.
         /// </summary>
         [Output("portType")]
@@ -146,19 +147,24 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+        /// 
         /// &gt; **NOTE:** `Period` and `PricingCycle` are valid only when `Status` is set to `Enabled`.
         /// </summary>
         [Output("pricingCycle")]
         public Output<string?> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `RedundantPhysicalConnectionId` cannot be modified.
+        /// The ID of the redundant Express Connect circuit.
+        /// 
+        /// &gt; **NOTE:** From version 1.230.1, `RedundantPhysicalConnectionId` cannot be modified.
         /// </summary>
         [Output("redundantPhysicalConnectionId")]
         public Output<string?> RedundantPhysicalConnectionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `Status` can be set to `Confirmed`. If you want to set `Status` to `Enabled`, `Period` must be set.
+        /// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+        /// 
+        /// &gt; **NOTE:** From version 1.230.1, `Status` can be set to `Confirmed`. If you want to set `Status` to `Enabled`, `Period` must be set.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -280,6 +286,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
         /// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
         /// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+        /// 
         /// &gt; **NOTE:** From version 1.185.0, `PortType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `PortType` cannot be modified.
         /// </summary>
         [Input("portType")]
@@ -287,19 +294,24 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+        /// 
         /// &gt; **NOTE:** `Period` and `PricingCycle` are valid only when `Status` is set to `Enabled`.
         /// </summary>
         [Input("pricingCycle")]
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `RedundantPhysicalConnectionId` cannot be modified.
+        /// The ID of the redundant Express Connect circuit.
+        /// 
+        /// &gt; **NOTE:** From version 1.230.1, `RedundantPhysicalConnectionId` cannot be modified.
         /// </summary>
         [Input("redundantPhysicalConnectionId")]
         public Input<string>? RedundantPhysicalConnectionId { get; set; }
 
         /// <summary>
-        /// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `Status` can be set to `Confirmed`. If you want to set `Status` to `Enabled`, `Period` must be set.
+        /// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+        /// 
+        /// &gt; **NOTE:** From version 1.230.1, `Status` can be set to `Confirmed`. If you want to set `Status` to `Enabled`, `Period` must be set.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -355,7 +367,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? LineOperator { get; set; }
 
         /// <summary>
-        /// The ID of the order that is placed. **Note:** `OrderId` takes effect only if `Status` is set to `Enabled`.
+        /// (String) The ID of the order that is placed.
         /// </summary>
         [Input("orderId")]
         public Input<string>? OrderId { get; set; }
@@ -389,6 +401,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
         /// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
         /// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+        /// 
         /// &gt; **NOTE:** From version 1.185.0, `PortType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `PortType` cannot be modified.
         /// </summary>
         [Input("portType")]
@@ -396,19 +409,24 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+        /// 
         /// &gt; **NOTE:** `Period` and `PricingCycle` are valid only when `Status` is set to `Enabled`.
         /// </summary>
         [Input("pricingCycle")]
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `RedundantPhysicalConnectionId` cannot be modified.
+        /// The ID of the redundant Express Connect circuit.
+        /// 
+        /// &gt; **NOTE:** From version 1.230.1, `RedundantPhysicalConnectionId` cannot be modified.
         /// </summary>
         [Input("redundantPhysicalConnectionId")]
         public Input<string>? RedundantPhysicalConnectionId { get; set; }
 
         /// <summary>
-        /// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `Status` can be set to `Confirmed`. If you want to set `Status` to `Enabled`, `Period` must be set.
+        /// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+        /// 
+        /// &gt; **NOTE:** From version 1.230.1, `Status` can be set to `Confirmed`. If you want to set `Status` to `Enabled`, `Period` must be set.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

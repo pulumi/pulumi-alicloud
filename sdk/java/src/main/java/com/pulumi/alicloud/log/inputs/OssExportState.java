@@ -65,14 +65,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+     * OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
      * 
      */
     @Import(name="compressType")
     private @Nullable Output<String> compressType;
 
     /**
-     * @return OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+     * @return OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
      * 
      */
     public Optional<Output<String>> compressType() {
@@ -80,14 +80,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configure columns when `contentType` is `parquet` or `orc`.
+     * Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
      * 
      */
     @Import(name="configColumns")
     private @Nullable Output<List<OssExportConfigColumnArgs>> configColumns;
 
     /**
-     * @return Configure columns when `contentType` is `parquet` or `orc`.
+     * @return Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
      * 
      */
     public Optional<Output<List<OssExportConfigColumnArgs>>> configColumns() {
@@ -95,7 +95,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+     * Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
      * **According to the different format, please select the following parameters**
      * 
      */
@@ -103,7 +103,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> contentType;
 
     /**
-     * @return Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+     * @return Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
      * **According to the different format, please select the following parameters**
      * 
      */
@@ -112,14 +112,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field configuration in csv content_type.
+     * Field configuration in csv `contentType`.
      * 
      */
     @Import(name="csvConfigColumns")
     private @Nullable Output<List<String>> csvConfigColumns;
 
     /**
-     * @return Field configuration in csv content_type.
+     * @return Field configuration in csv `contentType`.
      * 
      */
     public Optional<Output<List<String>>> csvConfigColumns() {
@@ -127,14 +127,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Separator configuration in csv content_type.
+     * Separator configuration in csv `contentType`.
      * 
      */
     @Import(name="csvConfigDelimiter")
     private @Nullable Output<String> csvConfigDelimiter;
 
     /**
-     * @return Separator configuration in csv content_type.
+     * @return Separator configuration in csv `contentType`.
      * 
      */
     public Optional<Output<String>> csvConfigDelimiter() {
@@ -142,14 +142,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * escape in csv content_type.
+     * The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
      * 
      */
     @Import(name="csvConfigEscape")
     private @Nullable Output<String> csvConfigEscape;
 
     /**
-     * @return escape in csv content_type.
+     * @return The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
      * 
      */
     public Optional<Output<String>> csvConfigEscape() {
@@ -172,14 +172,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * lineFeed in csv content_type.
+     * The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `&#92;n` default. Set `csvConfigLinefeed = &#34;&#92;n&#34;` explicitly if a newline is required.
      * 
      */
     @Import(name="csvConfigLinefeed")
     private @Nullable Output<String> csvConfigLinefeed;
 
     /**
-     * @return lineFeed in csv content_type.
+     * @return The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `&#92;n` default. Set `csvConfigLinefeed = &#34;&#92;n&#34;` explicitly if a newline is required.
      * 
      */
     public Optional<Output<String>> csvConfigLinefeed() {
@@ -187,14 +187,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Invalid field content in csv content_type.
+     * Invalid field content in csv `contentType`.
      * 
      */
     @Import(name="csvConfigNull")
     private @Nullable Output<String> csvConfigNull;
 
     /**
-     * @return Invalid field content in csv content_type.
+     * @return Invalid field content in csv `contentType`.
      * 
      */
     public Optional<Output<String>> csvConfigNull() {
@@ -202,14 +202,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Escape character in csv content_type.
+     * The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
      * 
      */
     @Import(name="csvConfigQuote")
     private @Nullable Output<String> csvConfigQuote;
 
     /**
-     * @return Escape character in csv content_type.
+     * @return The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
      * 
      */
     public Optional<Output<String>> csvConfigQuote() {
@@ -217,14 +217,14 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The display name for oss export.
+     * The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
      * 
      */
     @Import(name="displayName")
     private @Nullable Output<String> displayName;
 
     /**
-     * @return The display name for oss export.
+     * @return The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
      * 
      */
     public Optional<Output<String>> displayName() {
@@ -508,7 +508,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compressType OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+         * @param compressType OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compressType OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+         * @param compressType OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
          * 
          * @return builder
          * 
@@ -529,7 +529,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configColumns Configure columns when `contentType` is `parquet` or `orc`.
+         * @param configColumns Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configColumns Configure columns when `contentType` is `parquet` or `orc`.
+         * @param configColumns Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
          * 
          * @return builder
          * 
@@ -550,7 +550,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configColumns Configure columns when `contentType` is `parquet` or `orc`.
+         * @param configColumns Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
          * 
          * @return builder
          * 
@@ -560,7 +560,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentType Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+         * @param contentType Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
          * **According to the different format, please select the following parameters**
          * 
          * @return builder
@@ -572,7 +572,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentType Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+         * @param contentType Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
          * **According to the different format, please select the following parameters**
          * 
          * @return builder
@@ -583,7 +583,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigColumns Field configuration in csv content_type.
+         * @param csvConfigColumns Field configuration in csv `contentType`.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigColumns Field configuration in csv content_type.
+         * @param csvConfigColumns Field configuration in csv `contentType`.
          * 
          * @return builder
          * 
@@ -604,7 +604,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigColumns Field configuration in csv content_type.
+         * @param csvConfigColumns Field configuration in csv `contentType`.
          * 
          * @return builder
          * 
@@ -614,7 +614,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigDelimiter Separator configuration in csv content_type.
+         * @param csvConfigDelimiter Separator configuration in csv `contentType`.
          * 
          * @return builder
          * 
@@ -625,7 +625,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigDelimiter Separator configuration in csv content_type.
+         * @param csvConfigDelimiter Separator configuration in csv `contentType`.
          * 
          * @return builder
          * 
@@ -635,7 +635,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigEscape escape in csv content_type.
+         * @param csvConfigEscape The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
          * 
          * @return builder
          * 
@@ -646,7 +646,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigEscape escape in csv content_type.
+         * @param csvConfigEscape The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigLinefeed lineFeed in csv content_type.
+         * @param csvConfigLinefeed The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `&#92;n` default. Set `csvConfigLinefeed = &#34;&#92;n&#34;` explicitly if a newline is required.
          * 
          * @return builder
          * 
@@ -688,7 +688,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigLinefeed lineFeed in csv content_type.
+         * @param csvConfigLinefeed The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `&#92;n` default. Set `csvConfigLinefeed = &#34;&#92;n&#34;` explicitly if a newline is required.
          * 
          * @return builder
          * 
@@ -698,7 +698,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigNull Invalid field content in csv content_type.
+         * @param csvConfigNull Invalid field content in csv `contentType`.
          * 
          * @return builder
          * 
@@ -709,7 +709,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigNull Invalid field content in csv content_type.
+         * @param csvConfigNull Invalid field content in csv `contentType`.
          * 
          * @return builder
          * 
@@ -719,7 +719,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigQuote Escape character in csv content_type.
+         * @param csvConfigQuote The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
          * 
          * @return builder
          * 
@@ -730,7 +730,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param csvConfigQuote Escape character in csv content_type.
+         * @param csvConfigQuote The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
          * 
          * @return builder
          * 
@@ -740,7 +740,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param displayName The display name for oss export.
+         * @param displayName The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
          * 
          * @return builder
          * 
@@ -751,7 +751,7 @@ public final class OssExportState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param displayName The display name for oss export.
+         * @param displayName The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
          * 
          * @return builder
          * 

@@ -115,14 +115,14 @@ public final class WafRuleConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the managed rule group (deprecated).
+     * (Int) The ID of the managed rule group (deprecated).
      * 
      */
     @Import(name="managedGroupId")
     private @Nullable Output<Integer> managedGroupId;
 
     /**
-     * @return The ID of the managed rule group (deprecated).
+     * @return (Int) The ID of the managed rule group (deprecated).
      * 
      */
     public Optional<Output<Integer>> managedGroupId() {
@@ -476,7 +476,7 @@ public final class WafRuleConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param managedGroupId The ID of the managed rule group (deprecated).
+         * @param managedGroupId (Int) The ID of the managed rule group (deprecated).
          * 
          * @return builder
          * 
@@ -487,7 +487,7 @@ public final class WafRuleConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param managedGroupId The ID of the managed rule group (deprecated).
+         * @param managedGroupId (Int) The ID of the managed rule group (deprecated).
          * 
          * @return builder
          * 

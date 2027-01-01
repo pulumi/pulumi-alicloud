@@ -14,25 +14,25 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetInstancesInstance struct {
-	// (Available in 1.196.0+) The connection string of the DRDS instance.
+	// (String, Available in 1.196.0+) The connection string of the DRDS instance.
 	ConnectionString string `pulumi:"connectionString"`
-	// Creation time of the instance.
+	// (Int) Creation time of the instance.
 	CreateTime int `pulumi:"createTime"`
-	// The DRDS instance description.
+	// (String) The DRDS instance description.
 	Description string `pulumi:"description"`
-	// The ID of the DRDS instance.
+	// (String) The ID of the DRDS instance.
 	Id string `pulumi:"id"`
-	// `Classic` for public classic network or `VPC` for private network.
+	// (String) `Classic` for public classic network or `VPC` for private network.
 	NetworkType string `pulumi:"networkType"`
-	// (Available in 1.196.0+) The connection port of the DRDS instance.
+	// (String, Available in 1.196.0+) The connection port of the DRDS instance.
 	Port string `pulumi:"port"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status string `pulumi:"status"`
-	// The DRDS Instance type.
+	// (String) The DRDS Instance type.
 	Type string `pulumi:"type"`
-	// The DRDS Instance version.
+	// (Int) The DRDS Instance version.
 	Version int `pulumi:"version"`
-	// Zone ID the instance belongs to.
+	// (String) Zone ID the instance belongs to.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -48,25 +48,25 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// (Available in 1.196.0+) The connection string of the DRDS instance.
+	// (String, Available in 1.196.0+) The connection string of the DRDS instance.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// Creation time of the instance.
+	// (Int) Creation time of the instance.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The DRDS instance description.
+	// (String) The DRDS instance description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the DRDS instance.
+	// (String) The ID of the DRDS instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// `Classic` for public classic network or `VPC` for private network.
+	// (String) `Classic` for public classic network or `VPC` for private network.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// (Available in 1.196.0+) The connection port of the DRDS instance.
+	// (String, Available in 1.196.0+) The connection port of the DRDS instance.
 	Port pulumi.StringInput `pulumi:"port"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The DRDS Instance type.
+	// (String) The DRDS Instance type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The DRDS Instance version.
+	// (Int) The DRDS Instance version.
 	Version pulumi.IntInput `pulumi:"version"`
-	// Zone ID the instance belongs to.
+	// (String) Zone ID the instance belongs to.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -121,52 +121,52 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// (Available in 1.196.0+) The connection string of the DRDS instance.
+// (String, Available in 1.196.0+) The connection string of the DRDS instance.
 func (o GetInstancesInstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// Creation time of the instance.
+// (Int) Creation time of the instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The DRDS instance description.
+// (String) The DRDS instance description.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the DRDS instance.
+// (String) The ID of the DRDS instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// `Classic` for public classic network or `VPC` for private network.
+// (String) `Classic` for public classic network or `VPC` for private network.
 func (o GetInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.196.0+) The connection port of the DRDS instance.
+// (String, Available in 1.196.0+) The connection port of the DRDS instance.
 func (o GetInstancesInstanceOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// Status of the instance.
+// (String) Status of the instance.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The DRDS Instance type.
+// (String) The DRDS Instance type.
 func (o GetInstancesInstanceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The DRDS Instance version.
+// (Int) The DRDS Instance version.
 func (o GetInstancesInstanceOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Version }).(pulumi.IntOutput)
 }
 
-// Zone ID the instance belongs to.
+// (String) Zone ID the instance belongs to.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -192,47 +192,47 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetPolardbxInstancesInstance struct {
-	// Compute node specifications of the instance.
+	// (String) Compute node specifications of the instance.
 	CnClass string `pulumi:"cnClass"`
-	// The number of compute nodes.
+	// (Int) The number of compute nodes.
 	CnNodeCount int `pulumi:"cnNodeCount"`
-	// The creation time of the instance.
+	// (String) The creation time of the instance.
 	CreateTime string `pulumi:"createTime"`
-	// Instance remarks.
+	// (String) Instance remarks.
 	Description string `pulumi:"description"`
-	// Storage node specifications of the instance.
+	// (String) Storage node specifications of the instance.
 	DnClass string `pulumi:"dnClass"`
-	// The number of storage nodes.
+	// (Int) The number of storage nodes.
 	DnNodeCount int `pulumi:"dnNodeCount"`
-	// Engine version of the instance.
+	// (String) Engine version of the instance.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The ID of the PolarDB-X instance.
+	// (String) The ID of the PolarDB-X instance.
 	Id string `pulumi:"id"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType string `pulumi:"networkType"`
-	// The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+	// (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
 	PaymentType string `pulumi:"paymentType"`
-	// The ID of the PolarDB-X instance. Same as `id`.
+	// (String) The ID of the PolarDB-X instance. Same as `id`.
 	PolardbxInstanceId string `pulumi:"polardbxInstanceId"`
-	// Primary availability zone.
+	// (String) Primary availability zone.
 	PrimaryZone string `pulumi:"primaryZone"`
-	// Region ID of the instance.
+	// (String) Region ID of the instance.
 	RegionId string `pulumi:"regionId"`
 	// The ID of the resource group used to filter instances.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Secondary availability zone.
+	// (String) Secondary availability zone.
 	SecondaryZone string `pulumi:"secondaryZone"`
 	// Filter results by instance status. Valid values: `Creating`, `Running`, `MinorVersionUpgrading`, `ClassChanging`, `NodeCreating`, `NodeDeleting`, `Deleting`.
 	Status string `pulumi:"status"`
-	// Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
+	// (String) Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
 	StorageType string `pulumi:"storageType"`
-	// Third availability zone.
+	// (String) Third availability zone.
 	TertiaryZone string `pulumi:"tertiaryZone"`
-	// Topology type of the instance. Valid values: `1azone`, `3azones`.
+	// (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
 	TopologyType string `pulumi:"topologyType"`
-	// VPC ID of the instance.
+	// (String) VPC ID of the instance.
 	VpcId string `pulumi:"vpcId"`
-	// Availability zone of the instance.
+	// (String) Availability zone of the instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -248,47 +248,47 @@ type GetPolardbxInstancesInstanceInput interface {
 }
 
 type GetPolardbxInstancesInstanceArgs struct {
-	// Compute node specifications of the instance.
+	// (String) Compute node specifications of the instance.
 	CnClass pulumi.StringInput `pulumi:"cnClass"`
-	// The number of compute nodes.
+	// (Int) The number of compute nodes.
 	CnNodeCount pulumi.IntInput `pulumi:"cnNodeCount"`
-	// The creation time of the instance.
+	// (String) The creation time of the instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Instance remarks.
+	// (String) Instance remarks.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Storage node specifications of the instance.
+	// (String) Storage node specifications of the instance.
 	DnClass pulumi.StringInput `pulumi:"dnClass"`
-	// The number of storage nodes.
+	// (Int) The number of storage nodes.
 	DnNodeCount pulumi.IntInput `pulumi:"dnNodeCount"`
-	// Engine version of the instance.
+	// (String) Engine version of the instance.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The ID of the PolarDB-X instance.
+	// (String) The ID of the PolarDB-X instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+	// (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The ID of the PolarDB-X instance. Same as `id`.
+	// (String) The ID of the PolarDB-X instance. Same as `id`.
 	PolardbxInstanceId pulumi.StringInput `pulumi:"polardbxInstanceId"`
-	// Primary availability zone.
+	// (String) Primary availability zone.
 	PrimaryZone pulumi.StringInput `pulumi:"primaryZone"`
-	// Region ID of the instance.
+	// (String) Region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The ID of the resource group used to filter instances.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Secondary availability zone.
+	// (String) Secondary availability zone.
 	SecondaryZone pulumi.StringInput `pulumi:"secondaryZone"`
 	// Filter results by instance status. Valid values: `Creating`, `Running`, `MinorVersionUpgrading`, `ClassChanging`, `NodeCreating`, `NodeDeleting`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
+	// (String) Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
-	// Third availability zone.
+	// (String) Third availability zone.
 	TertiaryZone pulumi.StringInput `pulumi:"tertiaryZone"`
-	// Topology type of the instance. Valid values: `1azone`, `3azones`.
+	// (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
 	TopologyType pulumi.StringInput `pulumi:"topologyType"`
-	// VPC ID of the instance.
+	// (String) VPC ID of the instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// Availability zone of the instance.
+	// (String) Availability zone of the instance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -343,67 +343,67 @@ func (o GetPolardbxInstancesInstanceOutput) ToGetPolardbxInstancesInstanceOutput
 	return o
 }
 
-// Compute node specifications of the instance.
+// (String) Compute node specifications of the instance.
 func (o GetPolardbxInstancesInstanceOutput) CnClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.CnClass }).(pulumi.StringOutput)
 }
 
-// The number of compute nodes.
+// (Int) The number of compute nodes.
 func (o GetPolardbxInstancesInstanceOutput) CnNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) int { return v.CnNodeCount }).(pulumi.IntOutput)
 }
 
-// The creation time of the instance.
+// (String) The creation time of the instance.
 func (o GetPolardbxInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Instance remarks.
+// (String) Instance remarks.
 func (o GetPolardbxInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Storage node specifications of the instance.
+// (String) Storage node specifications of the instance.
 func (o GetPolardbxInstancesInstanceOutput) DnClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.DnClass }).(pulumi.StringOutput)
 }
 
-// The number of storage nodes.
+// (Int) The number of storage nodes.
 func (o GetPolardbxInstancesInstanceOutput) DnNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) int { return v.DnNodeCount }).(pulumi.IntOutput)
 }
 
-// Engine version of the instance.
+// (String) Engine version of the instance.
 func (o GetPolardbxInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the PolarDB-X instance.
+// (String) The ID of the PolarDB-X instance.
 func (o GetPolardbxInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The network type of the instance.
+// (String) The network type of the instance.
 func (o GetPolardbxInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+// (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
 func (o GetPolardbxInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of the PolarDB-X instance. Same as `id`.
+// (String) The ID of the PolarDB-X instance. Same as `id`.
 func (o GetPolardbxInstancesInstanceOutput) PolardbxInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.PolardbxInstanceId }).(pulumi.StringOutput)
 }
 
-// Primary availability zone.
+// (String) Primary availability zone.
 func (o GetPolardbxInstancesInstanceOutput) PrimaryZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.PrimaryZone }).(pulumi.StringOutput)
 }
 
-// Region ID of the instance.
+// (String) Region ID of the instance.
 func (o GetPolardbxInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -413,7 +413,7 @@ func (o GetPolardbxInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutpu
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Secondary availability zone.
+// (String) Secondary availability zone.
 func (o GetPolardbxInstancesInstanceOutput) SecondaryZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.SecondaryZone }).(pulumi.StringOutput)
 }
@@ -423,27 +423,27 @@ func (o GetPolardbxInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
+// (String) Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
 func (o GetPolardbxInstancesInstanceOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// Third availability zone.
+// (String) Third availability zone.
 func (o GetPolardbxInstancesInstanceOutput) TertiaryZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.TertiaryZone }).(pulumi.StringOutput)
 }
 
-// Topology type of the instance. Valid values: `1azone`, `3azones`.
+// (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
 func (o GetPolardbxInstancesInstanceOutput) TopologyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.TopologyType }).(pulumi.StringOutput)
 }
 
-// VPC ID of the instance.
+// (String) VPC ID of the instance.
 func (o GetPolardbxInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// Availability zone of the instance.
+// (String) Availability zone of the instance.
 func (o GetPolardbxInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }

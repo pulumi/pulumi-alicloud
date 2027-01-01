@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetScimServerCredentialsCredentialResult
     {
         /// <summary>
-        /// The CreateTime of the resource.
+        /// (String) The CreateTime of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The CredentialId of the resource.
+        /// (String) The CredentialId of the resource.
         /// </summary>
         public readonly string CredentialId;
         /// <summary>
-        /// The CredentialSecret of the resource.
+        /// (String) The CredentialSecret of the resource.
         /// </summary>
         public readonly string CredentialSecret;
         /// <summary>
-        /// The CredentialType of the resource.
+        /// (String) The CredentialType of the resource.
         /// </summary>
         public readonly string CredentialType;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The ExpireTime of the resource.
+        /// (String) The ExpireTime of the resource.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the SCIM Server Credential.
+        /// (String) The ID of the SCIM Server Credential.
         /// </summary>
         public readonly string Id;
         /// <summary>

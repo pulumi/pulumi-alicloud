@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnvironmentsResult {
     /**
-     * @return The type of the environment instance.
+     * @return (String) The type of the environment instance.
      * 
      */
     private @Nullable String environmentType;
     /**
-     * @return A list of ARMS Environments. Each element contains the following attributes:
+     * @return A list of ARMS Environments.
      * 
      */
     private List<GetEnvironmentsEnvironment> environments;
@@ -33,32 +33,32 @@ public final class GetEnvironmentsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ARMS Environment names.
+     * @return (List) A list of ARMS Environment names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The tags of the environment resource.
+     * @return (Map) The tags of the environment resource.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetEnvironmentsResult() {}
     /**
-     * @return The type of the environment instance.
+     * @return (String) The type of the environment instance.
      * 
      */
     public Optional<String> environmentType() {
         return Optional.ofNullable(this.environmentType);
     }
     /**
-     * @return A list of ARMS Environments. Each element contains the following attributes:
+     * @return A list of ARMS Environments.
      * 
      */
     public List<GetEnvironmentsEnvironment> environments() {
@@ -78,7 +78,7 @@ public final class GetEnvironmentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ARMS Environment names.
+     * @return (List) A list of ARMS Environment names.
      * 
      */
     public List<String> names() {
@@ -88,14 +88,14 @@ public final class GetEnvironmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The tags of the environment resource.
+     * @return (Map) The tags of the environment resource.
      * 
      */
     public Map<String,String> tags() {

@@ -36,6 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.quotas.QuotasFunctions;
+ * import com.pulumi.alicloud.quotas.inputs.GetQuotasArgs;
  * import com.pulumi.alicloud.quotas.QuotaApplication;
  * import com.pulumi.alicloud.quotas.QuotaApplicationArgs;
  * import com.pulumi.alicloud.quotas.inputs.QuotaApplicationDimensionArgs;
@@ -54,7 +56,12 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new QuotaApplication("default", QuotaApplicationArgs.builder()
+ *         final var default = QuotasFunctions.getQuotas(GetQuotasArgs.builder()
+ *             .productCode("gws")
+ *             .quotaActionCode("q_desktop-count")
+ *             .build());
+ * 
+ *         var defaultQuotaApplication = new QuotaApplication("defaultQuotaApplication", QuotaApplicationArgs.builder()
  *             .quotaActionCode("q_desktop-count")
  *             .productCode("gws")
  *             .quotaCategory("CommonQuota")
@@ -63,8 +70,8 @@ import javax.annotation.Nullable;
  *                 .key("regionId")
  *                 .value("cn-hangzhou")
  *                 .build())
- *             .desireValue(1001.0)
- *             .reason("测试")
+ *             .desireValue(default_.quotas()[0].applicableRanges()[0])
+ *             .reason("test")
  *             .envLanguage("zh")
  *             .build());
  * 
@@ -91,14 +98,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:quotas/quotaApplication:QuotaApplication")
 public class QuotaApplication extends com.pulumi.resources.CustomResource {
     /**
-     * The approve value of the quota application.
+     * (String) The approve value of the quota application.
      * 
      */
     @Export(name="approveValue", refs={String.class}, tree="[0]")
     private Output<String> approveValue;
 
     /**
-     * @return The approve value of the quota application.
+     * @return (String) The approve value of the quota application.
      * 
      */
     public Output<String> approveValue() {
@@ -106,8 +113,8 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
     }
     /**
      * This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-     * - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-     * - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+     * - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+     * - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
      * 
      */
     @Export(name="auditMode", refs={String.class}, tree="[0]")
@@ -115,36 +122,36 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
 
     /**
      * @return This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-     * - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-     * - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+     * - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+     * - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
      * 
      */
     public Output<String> auditMode() {
         return this.auditMode;
     }
     /**
-     * The audit reason.
+     * (String) The audit reason.
      * 
      */
     @Export(name="auditReason", refs={String.class}, tree="[0]")
     private Output<String> auditReason;
 
     /**
-     * @return The audit reason.
+     * @return (String) The audit reason.
      * 
      */
     public Output<String> auditReason() {
         return this.auditReason;
     }
     /**
-     * Resource attribute field representing creation time.
+     * (String) Resource attribute field representing creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Resource attribute field representing creation time.
+     * @return (String) Resource attribute field representing creation time.
      * 
      */
     public Output<String> createTime() {
@@ -194,8 +201,6 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
     }
     /**
      * The language of the quota alert notification. Value:
-     * - zh (default): Chinese.
-     * - en: English.
      * 
      */
     @Export(name="envLanguage", refs={String.class}, tree="[0]")
@@ -203,8 +208,6 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The language of the quota alert notification. Value:
-     * - zh (default): Chinese.
-     * - en: English.
      * 
      */
     public Output<Optional<String>> envLanguage() {
@@ -225,28 +228,28 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.expireTime);
     }
     /**
-     * Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+     * Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
      * 
      */
     @Export(name="noticeType", refs={Integer.class}, tree="[0]")
     private Output<Integer> noticeType;
 
     /**
-     * @return Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+     * @return Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
      * 
      */
     public Output<Integer> noticeType() {
         return this.noticeType;
     }
     /**
-     * The product code.
+     * The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
      * 
      */
     @Export(name="productCode", refs={String.class}, tree="[0]")
     private Output<String> productCode;
 
     /**
-     * @return The product code.
+     * @return The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
      * 
      */
     public Output<String> productCode() {
@@ -267,7 +270,7 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
         return this.quotaActionCode;
     }
     /**
-     * The quota type.
+     * The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
      * - CommonQuota (default): Generic quota.
      * - FlowControl:API rate quota.
      * - WhiteListLabel: Equity quota.
@@ -277,7 +280,7 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> quotaCategory;
 
     /**
-     * @return The quota type.
+     * @return The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
      * - CommonQuota (default): Generic quota.
      * - FlowControl:API rate quota.
      * - WhiteListLabel: Equity quota.
@@ -287,42 +290,42 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.quotaCategory);
     }
     /**
-     * The description of the quota application.
+     * (String) The description of the quota application.
      * 
      */
     @Export(name="quotaDescription", refs={String.class}, tree="[0]")
     private Output<String> quotaDescription;
 
     /**
-     * @return The description of the quota application.
+     * @return (String) The description of the quota application.
      * 
      */
     public Output<String> quotaDescription() {
         return this.quotaDescription;
     }
     /**
-     * The name of the quota application.
+     * (String) The name of the quota application.
      * 
      */
     @Export(name="quotaName", refs={String.class}, tree="[0]")
     private Output<String> quotaName;
 
     /**
-     * @return The name of the quota application.
+     * @return (String) The name of the quota application.
      * 
      */
     public Output<String> quotaName() {
         return this.quotaName;
     }
     /**
-     * The unit of the quota application.
+     * (String) The unit of the quota application.
      * 
      */
     @Export(name="quotaUnit", refs={String.class}, tree="[0]")
     private Output<String> quotaUnit;
 
     /**
-     * @return The unit of the quota application.
+     * @return (String) The unit of the quota application.
      * 
      */
     public Output<String> quotaUnit() {
@@ -343,7 +346,7 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
         return this.reason;
     }
     /**
-     * Application Status:
+     * (String) Application Status:
      * - Disagree: reject.
      * - Agree: Approved.
      * - Process: under review.
@@ -354,7 +357,7 @@ public class QuotaApplication extends com.pulumi.resources.CustomResource {
     private Output<String> status;
 
     /**
-     * @return Application Status:
+     * @return (String) Application Status:
      * - Disagree: reject.
      * - Agree: Approved.
      * - Process: under review.

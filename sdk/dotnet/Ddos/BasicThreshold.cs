@@ -133,13 +133,13 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string> InternetIp { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum flow cleaning threshold. Unit: Mbps.
+        /// (Int) Maximum flow cleaning threshold. Unit: Mbps.
         /// </summary>
         [Output("maxBps")]
         public Output<int> MaxBps { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of messages cleaning threshold. Unit: pps.
+        /// (Int) The maximum number of messages cleaning threshold. Unit: pps.
         /// </summary>
         [Output("maxPps")]
         public Output<int> MaxPps { get; private set; } = null!;
@@ -259,13 +259,13 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? InternetIp { get; set; }
 
         /// <summary>
-        /// Maximum flow cleaning threshold. Unit: Mbps.
+        /// (Int) Maximum flow cleaning threshold. Unit: Mbps.
         /// </summary>
         [Input("maxBps")]
         public Input<int>? MaxBps { get; set; }
 
         /// <summary>
-        /// The maximum number of messages cleaning threshold. Unit: pps.
+        /// (Int) The maximum number of messages cleaning threshold. Unit: pps.
         /// </summary>
         [Input("maxPps")]
         public Input<int>? MaxPps { get; set; }

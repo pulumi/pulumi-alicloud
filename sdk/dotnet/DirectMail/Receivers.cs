@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.DirectMail
         public Output<string> ReceiversName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. `0` means uploading, `1` means upload completed.
+        /// (Int) The status of the resource. `0` means uploading, `1` means upload completed.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.DirectMail
         public Input<string>? ReceiversName { get; set; }
 
         /// <summary>
-        /// The status of the resource. `0` means uploading, `1` means upload completed.
+        /// (Int) The status of the resource. `0` means uploading, `1` means upload completed.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

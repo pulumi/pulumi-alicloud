@@ -32,10 +32,14 @@ class AppArgs:
         :param pulumi.Input[_builtins.str] app_name: AppName.
         :param pulumi.Input[_builtins.str] product_id: The ID of the Product.
         :param pulumi.Input[_builtins.str] type: The type of the Product. Valid values: `Android` and `iOS`.
-        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. It conflicts with `package_name`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] encoded_icon: Base64 string of picture.
         :param pulumi.Input[_builtins.str] industry_id: The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
-        :param pulumi.Input[_builtins.str] package_name: Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] package_name: Android App package name. It conflicts with `bundle_id`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         pulumi.set(__self__, "app_name", app_name)
         pulumi.set(__self__, "product_id", product_id)
@@ -89,7 +93,9 @@ class AppArgs:
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        The app id of iOS. It conflicts with `package_name`.
+
+        > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -125,7 +131,9 @@ class AppArgs:
     @pulumi.getter(name="packageName")
     def package_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        Android App package name. It conflicts with `bundle_id`.
+
+        > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         return pulumi.get(self, "package_name")
 
@@ -148,10 +156,14 @@ class _AppState:
         Input properties used for looking up and filtering App resources.
 
         :param pulumi.Input[_builtins.str] app_name: AppName.
-        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. It conflicts with `package_name`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] encoded_icon: Base64 string of picture.
         :param pulumi.Input[_builtins.str] industry_id: The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
-        :param pulumi.Input[_builtins.str] package_name: Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] package_name: Android App package name. It conflicts with `bundle_id`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] product_id: The ID of the Product.
         :param pulumi.Input[_builtins.str] type: The type of the Product. Valid values: `Android` and `iOS`.
         """
@@ -186,7 +198,9 @@ class _AppState:
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        The app id of iOS. It conflicts with `package_name`.
+
+        > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -222,7 +236,9 @@ class _AppState:
     @pulumi.getter(name="packageName")
     def package_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        Android App package name. It conflicts with `bundle_id`.
+
+        > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         return pulumi.get(self, "package_name")
 
@@ -272,7 +288,7 @@ class App(pulumi.CustomResource):
         """
         Provides a MHUB App resource.
 
-        For information about MHUB App and how to use it, see [What is App](https://help.aliyun.com/product/65109.html).
+        For information about MHUB App and how to use it, see [What is App](https://www.alibabacloud.com/help).
 
         > **NOTE:** Available since v1.138.0+.
 
@@ -312,10 +328,14 @@ class App(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_name: AppName.
-        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. It conflicts with `package_name`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] encoded_icon: Base64 string of picture.
         :param pulumi.Input[_builtins.str] industry_id: The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
-        :param pulumi.Input[_builtins.str] package_name: Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] package_name: Android App package name. It conflicts with `bundle_id`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] product_id: The ID of the Product.
         :param pulumi.Input[_builtins.str] type: The type of the Product. Valid values: `Android` and `iOS`.
         """
@@ -328,7 +348,7 @@ class App(pulumi.CustomResource):
         """
         Provides a MHUB App resource.
 
-        For information about MHUB App and how to use it, see [What is App](https://help.aliyun.com/product/65109.html).
+        For information about MHUB App and how to use it, see [What is App](https://www.alibabacloud.com/help).
 
         > **NOTE:** Available since v1.138.0+.
 
@@ -434,10 +454,14 @@ class App(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_name: AppName.
-        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] bundle_id: The app id of iOS. It conflicts with `package_name`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] encoded_icon: Base64 string of picture.
         :param pulumi.Input[_builtins.str] industry_id: The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
-        :param pulumi.Input[_builtins.str] package_name: Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param pulumi.Input[_builtins.str] package_name: Android App package name. It conflicts with `bundle_id`.
+               
+               > **NOTE:** Either `bundle_id` or `package_name` must be set.
         :param pulumi.Input[_builtins.str] product_id: The ID of the Product.
         :param pulumi.Input[_builtins.str] type: The type of the Product. Valid values: `Android` and `iOS`.
         """
@@ -486,7 +510,9 @@ class App(pulumi.CustomResource):
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The app id of iOS. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        The app id of iOS. It conflicts with `package_name`.
+
+        > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -510,7 +536,9 @@ class App(pulumi.CustomResource):
     @pulumi.getter(name="packageName")
     def package_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Android App package name. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        Android App package name. It conflicts with `bundle_id`.
+
+        > **NOTE:** Either `bundle_id` or `package_name` must be set.
         """
         return pulumi.get(self, "package_name")
 

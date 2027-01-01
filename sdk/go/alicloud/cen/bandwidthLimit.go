@@ -129,13 +129,11 @@ import (
 // $ pulumi import alicloud:cen/bandwidthLimit:BandwidthLimit example cen-abc123456:cn-beijing:eu-west-1
 // ```
 //
-// ->**NOTE:** The sequence of the regionId1 and regionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
+// > **NOTE:** The sequence of the regionId1 and regionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
 type BandwidthLimit struct {
 	pulumi.CustomResourceState
 
 	// The bandwidth configured for the interconnected regions communication.
-	//
-	// ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
 	BandwidthLimit pulumi.IntOutput `pulumi:"bandwidthLimit"`
 	// The ID of the CEN.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -183,8 +181,6 @@ func GetBandwidthLimit(ctx *pulumi.Context,
 // Input properties used for looking up and filtering BandwidthLimit resources.
 type bandwidthLimitState struct {
 	// The bandwidth configured for the interconnected regions communication.
-	//
-	// ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
 	BandwidthLimit *int `pulumi:"bandwidthLimit"`
 	// The ID of the CEN.
 	InstanceId *string `pulumi:"instanceId"`
@@ -194,8 +190,6 @@ type bandwidthLimitState struct {
 
 type BandwidthLimitState struct {
 	// The bandwidth configured for the interconnected regions communication.
-	//
-	// ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
 	BandwidthLimit pulumi.IntPtrInput
 	// The ID of the CEN.
 	InstanceId pulumi.StringPtrInput
@@ -215,8 +209,6 @@ func BandwidthLimitExists(ctx *pulumi.Context,
 
 type bandwidthLimitArgs struct {
 	// The bandwidth configured for the interconnected regions communication.
-	//
-	// ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
 	BandwidthLimit int `pulumi:"bandwidthLimit"`
 	// The ID of the CEN.
 	InstanceId string `pulumi:"instanceId"`
@@ -227,8 +219,6 @@ type bandwidthLimitArgs struct {
 // The set of arguments for constructing a BandwidthLimit resource.
 type BandwidthLimitArgs struct {
 	// The bandwidth configured for the interconnected regions communication.
-	//
-	// ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
 	BandwidthLimit pulumi.IntInput
 	// The ID of the CEN.
 	InstanceId pulumi.StringInput
@@ -324,8 +314,6 @@ func (o BandwidthLimitOutput) ToBandwidthLimitOutputWithContext(ctx context.Cont
 }
 
 // The bandwidth configured for the interconnected regions communication.
-//
-// ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
 func (o BandwidthLimitOutput) BandwidthLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v *BandwidthLimit) pulumi.IntOutput { return v.BandwidthLimit }).(pulumi.IntOutput)
 }

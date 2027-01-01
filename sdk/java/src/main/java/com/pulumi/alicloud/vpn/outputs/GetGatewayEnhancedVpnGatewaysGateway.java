@@ -14,47 +14,52 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayEnhancedVpnGatewaysGateway {
     /**
-     * @return Specifies whether to automatically propagate BGP routes to the VPC.
+     * @return (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
      * 
      */
     private Boolean autoPropagate;
     /**
-     * @return The time when the VPN gateway was created.
+     * @return (Int) The time when the VPN gateway was created.
      * 
      */
     private Integer createTime;
     /**
-     * @return The description of the VPN gateway.
+     * @return (String) The description of the VPN gateway.
      * 
      */
     private String description;
     /**
-     * @return The ID of the backup VSwitch to which the VPN gateway is attached.
+     * @return (String) The ID of the backup VSwitch to which the VPN gateway is attached.
      * 
      */
     private String disasterRecoveryVswitchId;
     /**
-     * @return VPN gateway type.
+     * @return (String) VPN gateway type.
      * 
      */
     private String gatewayType;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Type of Gateway.
+     * @return (String) Type of Gateway.
      * 
      */
     private String networkType;
     /**
-     * @return The status of the resource
+     * @return (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+     * 
+     */
+    private String resourceGroupId;
+    /**
+     * @return The status of the resource. Supported values:
      * 
      */
     private String status;
     /**
-     * @return The Tag of.
+     * @return (Map) The Tag of.
      * 
      */
     private Map<String,String> tags;
@@ -64,7 +69,7 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
      */
     private String vpcId;
     /**
-     * @return The name of the VPN gateway.
+     * @return (String) The name of the VPN gateway.
      * 
      */
     private String vpnGatewayName;
@@ -74,75 +79,82 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
      */
     private String vpnInstanceId;
     /**
-     * @return The Type of Vpn.
+     * @return (String) The Type of Vpn.
      * 
      */
     private String vpnType;
     /**
-     * @return The ID of the VSwitch to which the VPN gateway is attached.
+     * @return (String) The ID of the VSwitch to which the VPN gateway is attached.
      * 
      */
     private String vswitchId;
 
     private GetGatewayEnhancedVpnGatewaysGateway() {}
     /**
-     * @return Specifies whether to automatically propagate BGP routes to the VPC.
+     * @return (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
      * 
      */
     public Boolean autoPropagate() {
         return this.autoPropagate;
     }
     /**
-     * @return The time when the VPN gateway was created.
+     * @return (Int) The time when the VPN gateway was created.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the VPN gateway.
+     * @return (String) The description of the VPN gateway.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the backup VSwitch to which the VPN gateway is attached.
+     * @return (String) The ID of the backup VSwitch to which the VPN gateway is attached.
      * 
      */
     public String disasterRecoveryVswitchId() {
         return this.disasterRecoveryVswitchId;
     }
     /**
-     * @return VPN gateway type.
+     * @return (String) VPN gateway type.
      * 
      */
     public String gatewayType() {
         return this.gatewayType;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Type of Gateway.
+     * @return (String) Type of Gateway.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+     * 
+     */
+    public String resourceGroupId() {
+        return this.resourceGroupId;
+    }
+    /**
+     * @return The status of the resource. Supported values:
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The Tag of.
+     * @return (Map) The Tag of.
      * 
      */
     public Map<String,String> tags() {
@@ -156,7 +168,7 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
         return this.vpcId;
     }
     /**
-     * @return The name of the VPN gateway.
+     * @return (String) The name of the VPN gateway.
      * 
      */
     public String vpnGatewayName() {
@@ -170,14 +182,14 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
         return this.vpnInstanceId;
     }
     /**
-     * @return The Type of Vpn.
+     * @return (String) The Type of Vpn.
      * 
      */
     public String vpnType() {
         return this.vpnType;
     }
     /**
-     * @return The ID of the VSwitch to which the VPN gateway is attached.
+     * @return (String) The ID of the VSwitch to which the VPN gateway is attached.
      * 
      */
     public String vswitchId() {
@@ -200,6 +212,7 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
         private String gatewayType;
         private String id;
         private String networkType;
+        private String resourceGroupId;
         private String status;
         private Map<String,String> tags;
         private String vpcId;
@@ -217,6 +230,7 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
     	      this.gatewayType = defaults.gatewayType;
     	      this.id = defaults.id;
     	      this.networkType = defaults.networkType;
+    	      this.resourceGroupId = defaults.resourceGroupId;
     	      this.status = defaults.status;
     	      this.tags = defaults.tags;
     	      this.vpcId = defaults.vpcId;
@@ -280,6 +294,14 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
               throw new MissingRequiredPropertyException("GetGatewayEnhancedVpnGatewaysGateway", "networkType");
             }
             this.networkType = networkType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder resourceGroupId(String resourceGroupId) {
+            if (resourceGroupId == null) {
+              throw new MissingRequiredPropertyException("GetGatewayEnhancedVpnGatewaysGateway", "resourceGroupId");
+            }
+            this.resourceGroupId = resourceGroupId;
             return this;
         }
         @CustomType.Setter
@@ -347,6 +369,7 @@ public final class GetGatewayEnhancedVpnGatewaysGateway {
             _resultValue.gatewayType = gatewayType;
             _resultValue.id = id;
             _resultValue.networkType = networkType;
+            _resultValue.resourceGroupId = resourceGroupId;
             _resultValue.status = status;
             _resultValue.tags = tags;
             _resultValue.vpcId = vpcId;

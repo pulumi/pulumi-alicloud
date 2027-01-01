@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetInstanceTypesInstanceTypeResult
     {
         /// <summary>
-        /// List of availability zones that support the instance type.
+        /// (List) List of availability zones that support the instance type.
         /// </summary>
         public readonly ImmutableArray<string> AvailabilityZones;
         /// <summary>
@@ -30,27 +30,27 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly int EniAmount;
         /// <summary>
-        /// (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+        /// (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
         /// </summary>
         public readonly int EniIpv6AddressQuantity;
         /// <summary>
-        /// (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+        /// (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
         /// </summary>
         public readonly int EniPrivateIpAddressQuantity;
         /// <summary>
-        /// (Available since v1.239.0) The maximum number of ENIs per instance.
+        /// (Int, Available since v1.239.0) The maximum number of ENIs per instance.
         /// </summary>
         public readonly int EniQuantity;
         /// <summary>
-        /// The instance type family.
+        /// (String) The instance type family.
         /// </summary>
         public readonly string Family;
         /// <summary>
-        /// A list of GPU attributes of an instance type:
+        /// A list of GPU attributes of an instance type.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesInstanceTypeGpusResult> Gpus;
         /// <summary>
-        /// ID of the instance type.
+        /// (String) ID of the instance type.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesInstanceTypeLocalStorageResult> LocalStorages;
         /// <summary>
-        /// (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+        /// (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
         /// </summary>
         public readonly int MaximumQueueNumberPerEni;
         /// <summary>
@@ -66,23 +66,23 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly double MemorySize;
         /// <summary>
-        /// Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+        /// (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
         /// </summary>
         public readonly string NvmeSupport;
         /// <summary>
-        /// The price of instance type. **Note:** `Price` takes effect only if `SortedBy` is set to `Price`.
+        /// (String) The price of instance type.
         /// </summary>
         public readonly string Price;
         /// <summary>
-        /// (Available since v1.239.0) The default number of queues per primary ENI.
+        /// (Int, Available since v1.239.0) The default number of queues per primary ENI.
         /// </summary>
         public readonly int PrimaryEniQueueNumber;
         /// <summary>
-        /// (Available since v1.239.0) The default number of queues per secondary ENI.
+        /// (Int, Available since v1.239.0) The default number of queues per secondary ENI.
         /// </summary>
         public readonly int SecondaryEniQueueNumber;
         /// <summary>
-        /// (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+        /// (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
         /// </summary>
         public readonly int TotalEniQueueQuantity;
 

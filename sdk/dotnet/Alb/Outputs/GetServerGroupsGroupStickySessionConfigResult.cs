@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetServerGroupsGroupStickySessionConfigResult
     {
         /// <summary>
-        /// the cookie that is configured on the server.
+        /// (String) the cookie that is configured on the server.
         /// </summary>
         public readonly string Cookie;
         /// <summary>
-        /// The timeout period of a cookie. The timeout period of a cookie.
+        /// (Int) The timeout period of a cookie. The timeout period of a cookie.
         /// </summary>
         public readonly int CookieTimeout;
         /// <summary>
-        /// Indicates whether sticky session is enabled.
+        /// (Bool) Indicates whether sticky session is enabled.
         /// </summary>
         public readonly bool StickySessionEnabled;
         /// <summary>
-        /// The method that is used to handle a cookie.
+        /// (String) The method that is used to handle a cookie.
         /// </summary>
         public readonly string StickySessionType;
 

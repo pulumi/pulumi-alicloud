@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetConnectionsConnectionVpnBgpConfigResult
     {
         /// <summary>
-        /// The authentication keys for BGP routing protocols.
+        /// (Optional, String) The authentication keys for BGP routing protocols.
         /// </summary>
         public readonly string? AuthKey;
         /// <summary>
-        /// Local asn.
+        /// (String) Local asn.
         /// </summary>
         public readonly int? LocalAsn;
         /// <summary>
-        /// Local bgp IP.
+        /// (String) Local bgp IP.
         /// </summary>
         public readonly string? LocalBgpIp;
         /// <summary>
-        /// The counterpart autonomous system number.
+        /// (String) The peer ASN.
         /// </summary>
         public readonly int? PeerAsn;
         /// <summary>
-        /// The BGP address on the other side.
+        /// (String) The peer BGP IP.
         /// </summary>
         public readonly string? PeerBgpIp;
         /// <summary>
-        /// The negotiation status of the BGP routing protocol. Valid values: `Success`, `False`.
+        /// (String) The status of the tunnel.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// BGP Tunnel CIDR.
+        /// (String) BGP Tunnel CIDR.
         /// </summary>
         public readonly string? TunnelCidr;
 

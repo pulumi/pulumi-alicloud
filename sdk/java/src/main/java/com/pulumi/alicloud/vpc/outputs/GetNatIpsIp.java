@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetNatIpsIp {
     /**
-     * @return The ID of the Nat Ip.
+     * @return (String) The ID of the Nat Ip.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+     * @return (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
      * 
      */
     private Boolean isDefault;
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
+     * @return The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
      * 
      */
     private String natGatewayId;
     /**
-     * @return The NAT IP address that is queried.
+     * @return (String) The NAT IP address that is queried.
      * 
      */
     private String natIp;
     /**
-     * @return The CIDR block to which the NAT IP address belongs.
+     * @return NAT IP ADDRESS of the address segment.
      * 
      */
     private String natIpCidr;
     /**
-     * @return The description of the NAT IP address.
+     * @return (String) The description of the NAT IP address.
      * 
      */
     private String natIpDescription;
     /**
-     * @return The ID of the NAT IP address.
+     * @return (String) The ID of the NAT IP address.
      * 
      */
     private String natIpId;
     /**
-     * @return The name of the NAT IP address.
+     * @return NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
      * 
      */
     private String natIpName;
@@ -59,56 +59,56 @@ public final class GetNatIpsIp {
 
     private GetNatIpsIp() {}
     /**
-     * @return The ID of the Nat Ip.
+     * @return (String) The ID of the Nat Ip.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+     * @return (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
      * 
      */
     public Boolean isDefault() {
         return this.isDefault;
     }
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
+     * @return The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
      * 
      */
     public String natGatewayId() {
         return this.natGatewayId;
     }
     /**
-     * @return The NAT IP address that is queried.
+     * @return (String) The NAT IP address that is queried.
      * 
      */
     public String natIp() {
         return this.natIp;
     }
     /**
-     * @return The CIDR block to which the NAT IP address belongs.
+     * @return NAT IP ADDRESS of the address segment.
      * 
      */
     public String natIpCidr() {
         return this.natIpCidr;
     }
     /**
-     * @return The description of the NAT IP address.
+     * @return (String) The description of the NAT IP address.
      * 
      */
     public String natIpDescription() {
         return this.natIpDescription;
     }
     /**
-     * @return The ID of the NAT IP address.
+     * @return (String) The ID of the NAT IP address.
      * 
      */
     public String natIpId() {
         return this.natIpId;
     }
     /**
-     * @return The name of the NAT IP address.
+     * @return NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
      * 
      */
     public String natIpName() {

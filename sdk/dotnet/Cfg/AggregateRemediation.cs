@@ -146,24 +146,23 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> ConfigRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// Correction of execution mode. Value:
-        /// - NON_EXECUTION: Not executed.
-        /// - AUTO_EXECUTION: Automatically executed.
-        /// - MANUAL_EXECUTION: Execute manually.
-        /// - NOT_CONFIG: Not set.
+        /// The execution mode of the remediation. Supported values:
+        /// - `NON_EXECUTION`: Not executed.
+        /// - `AUTO_EXECUTION`: Automatically executed.
+        /// - `MANUAL_EXECUTION`: Execute manually.
+        /// - `NOT_CONFIG`: Not set.
         /// </summary>
         [Output("invokeType")]
         public Output<string> InvokeType { get; private set; } = null!;
 
         /// <summary>
-        /// Multi-account remediation ID
+        /// (String) Multi-account remediation ID
         /// </summary>
         [Output("remediationId")]
         public Output<string> RemediationId { get; private set; } = null!;
 
         /// <summary>
-        /// Correct the parameters of the settings.
-        /// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        /// The parameters of the remediation settings, as a JSON object. The object contains a `Properties` array, and each element describes one template parameter with the following keys:
         /// </summary>
         [Output("remediationOriginParams")]
         public Output<string> RemediationOriginParams { get; private set; } = null!;
@@ -184,9 +183,9 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> RemediationTemplateId { get; private set; } = null!;
 
         /// <summary>
-        /// Remediation type. Value:
-        /// - OOS: Operation and maintenance orchestration (Template correction).
-        /// - FC: Function Compute (custom correction).
+        /// Remediation type. Supported values:
+        /// - `OOS`: Operation and maintenance orchestration (template correction).
+        /// - `FC`: Function Compute (custom correction).
         /// </summary>
         [Output("remediationType")]
         public Output<string> RemediationType { get; private set; } = null!;
@@ -256,18 +255,17 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> ConfigRuleId { get; set; } = null!;
 
         /// <summary>
-        /// Correction of execution mode. Value:
-        /// - NON_EXECUTION: Not executed.
-        /// - AUTO_EXECUTION: Automatically executed.
-        /// - MANUAL_EXECUTION: Execute manually.
-        /// - NOT_CONFIG: Not set.
+        /// The execution mode of the remediation. Supported values:
+        /// - `NON_EXECUTION`: Not executed.
+        /// - `AUTO_EXECUTION`: Automatically executed.
+        /// - `MANUAL_EXECUTION`: Execute manually.
+        /// - `NOT_CONFIG`: Not set.
         /// </summary>
         [Input("invokeType", required: true)]
         public Input<string> InvokeType { get; set; } = null!;
 
         /// <summary>
-        /// Correct the parameters of the settings.
-        /// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        /// The parameters of the remediation settings, as a JSON object. The object contains a `Properties` array, and each element describes one template parameter with the following keys:
         /// </summary>
         [Input("remediationOriginParams", required: true)]
         public Input<string> RemediationOriginParams { get; set; } = null!;
@@ -288,9 +286,9 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> RemediationTemplateId { get; set; } = null!;
 
         /// <summary>
-        /// Remediation type. Value:
-        /// - OOS: Operation and maintenance orchestration (Template correction).
-        /// - FC: Function Compute (custom correction).
+        /// Remediation type. Supported values:
+        /// - `OOS`: Operation and maintenance orchestration (template correction).
+        /// - `FC`: Function Compute (custom correction).
         /// </summary>
         [Input("remediationType", required: true)]
         public Input<string> RemediationType { get; set; } = null!;
@@ -318,24 +316,23 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? ConfigRuleId { get; set; }
 
         /// <summary>
-        /// Correction of execution mode. Value:
-        /// - NON_EXECUTION: Not executed.
-        /// - AUTO_EXECUTION: Automatically executed.
-        /// - MANUAL_EXECUTION: Execute manually.
-        /// - NOT_CONFIG: Not set.
+        /// The execution mode of the remediation. Supported values:
+        /// - `NON_EXECUTION`: Not executed.
+        /// - `AUTO_EXECUTION`: Automatically executed.
+        /// - `MANUAL_EXECUTION`: Execute manually.
+        /// - `NOT_CONFIG`: Not set.
         /// </summary>
         [Input("invokeType")]
         public Input<string>? InvokeType { get; set; }
 
         /// <summary>
-        /// Multi-account remediation ID
+        /// (String) Multi-account remediation ID
         /// </summary>
         [Input("remediationId")]
         public Input<string>? RemediationId { get; set; }
 
         /// <summary>
-        /// Correct the parameters of the settings.
-        /// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        /// The parameters of the remediation settings, as a JSON object. The object contains a `Properties` array, and each element describes one template parameter with the following keys:
         /// </summary>
         [Input("remediationOriginParams")]
         public Input<string>? RemediationOriginParams { get; set; }
@@ -356,9 +353,9 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? RemediationTemplateId { get; set; }
 
         /// <summary>
-        /// Remediation type. Value:
-        /// - OOS: Operation and maintenance orchestration (Template correction).
-        /// - FC: Function Compute (custom correction).
+        /// Remediation type. Supported values:
+        /// - `OOS`: Operation and maintenance orchestration (template correction).
+        /// - `FC`: Function Compute (custom correction).
         /// </summary>
         [Input("remediationType")]
         public Input<string>? RemediationType { get; set; }

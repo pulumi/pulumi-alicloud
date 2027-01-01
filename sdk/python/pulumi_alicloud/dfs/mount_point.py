@@ -167,12 +167,12 @@ class _MountPointState:
 
         :param pulumi.Input[_builtins.str] access_group_id: The id of the permission group associated with the Mount point, which is used to set the access permissions of the Mount point.
         :param pulumi.Input[_builtins.str] alias_prefix: The mount point alias prefix, which specifies the mount point alias prefix.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the Mount point resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the Mount point resource.
         :param pulumi.Input[_builtins.str] description: The description of the Mount point.  No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] file_system_id: Unique file system identifier, used to retrieve specified file system resources.
-        :param pulumi.Input[_builtins.str] mount_point_id: The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+        :param pulumi.Input[_builtins.str] mount_point_id: (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
         :param pulumi.Input[_builtins.str] network_type: The network type of the Mount point.  Only VPC (VPC) is supported.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.242.0) The region ID of the Mount Point.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.242.0) The region ID of the Mount Point.
         :param pulumi.Input[_builtins.str] status: Mount point status. Value: Inactive: Disable mount points Active: Activate the mount point.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. Specifies the VPC environment to which the mount point belongs.
         :param pulumi.Input[_builtins.str] vswitch_id: VSwitch ID, which specifies the VSwitch resource used to create the mount point.
@@ -228,7 +228,7 @@ class _MountPointState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the Mount point resource.
+        (String) The creation time of the Mount point resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -264,7 +264,7 @@ class _MountPointState:
     @pulumi.getter(name="mountPointId")
     def mount_point_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+        (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
         """
         return pulumi.get(self, "mount_point_id")
 
@@ -288,7 +288,7 @@ class _MountPointState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.242.0) The region ID of the Mount Point.
+        (String, Available since v1.242.0) The region ID of the Mount Point.
         """
         return pulumi.get(self, "region_id")
 
@@ -568,12 +568,12 @@ class MountPoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_id: The id of the permission group associated with the Mount point, which is used to set the access permissions of the Mount point.
         :param pulumi.Input[_builtins.str] alias_prefix: The mount point alias prefix, which specifies the mount point alias prefix.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the Mount point resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the Mount point resource.
         :param pulumi.Input[_builtins.str] description: The description of the Mount point.  No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] file_system_id: Unique file system identifier, used to retrieve specified file system resources.
-        :param pulumi.Input[_builtins.str] mount_point_id: The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+        :param pulumi.Input[_builtins.str] mount_point_id: (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
         :param pulumi.Input[_builtins.str] network_type: The network type of the Mount point.  Only VPC (VPC) is supported.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.242.0) The region ID of the Mount Point.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.242.0) The region ID of the Mount Point.
         :param pulumi.Input[_builtins.str] status: Mount point status. Value: Inactive: Disable mount points Active: Activate the mount point.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. Specifies the VPC environment to which the mount point belongs.
         :param pulumi.Input[_builtins.str] vswitch_id: VSwitch ID, which specifies the VSwitch resource used to create the mount point.
@@ -643,7 +643,7 @@ class MountPoint(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the Mount point resource.
+        (String) The creation time of the Mount point resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -667,7 +667,7 @@ class MountPoint(pulumi.CustomResource):
     @pulumi.getter(name="mountPointId")
     def mount_point_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+        (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
         """
         return pulumi.get(self, "mount_point_id")
 
@@ -683,7 +683,7 @@ class MountPoint(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.242.0) The region ID of the Mount Point.
+        (String, Available since v1.242.0) The region ID of the Mount Point.
         """
         return pulumi.get(self, "region_id")
 

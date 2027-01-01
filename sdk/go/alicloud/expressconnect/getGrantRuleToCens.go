@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.196.0+.
+// > **NOTE:** Available since v1.196.0+.
 //
 // ## Example Usage
 //
@@ -70,7 +70,7 @@ type GetGrantRuleToCensArgs struct {
 
 // A collection of values returned by getGrantRuleToCens.
 type GetGrantRuleToCensResult struct {
-	// A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+	// A list of Express Connect Grant Rule To Cens.
 	Cens []GetGrantRuleToCensCen `pulumi:"cens"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -117,7 +117,7 @@ func (o GetGrantRuleToCensResultOutput) ToGetGrantRuleToCensResultOutputWithCont
 	return o
 }
 
-// A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+// A list of Express Connect Grant Rule To Cens.
 func (o GetGrantRuleToCensResultOutput) Cens() GetGrantRuleToCensCenArrayOutput {
 	return o.ApplyT(func(v GetGrantRuleToCensResult) []GetGrantRuleToCensCen { return v.Cens }).(GetGrantRuleToCensCenArrayOutput)
 }

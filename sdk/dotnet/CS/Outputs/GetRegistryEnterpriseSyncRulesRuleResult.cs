@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetRegistryEnterpriseSyncRulesRuleResult
     {
         /// <summary>
-        /// ID of Container Registry Enterprise Edition sync rule.
+        /// (String) ID of Container Registry Enterprise Edition sync rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition sync rule.
+        /// (String) Name of Container Registry Enterprise Edition sync rule.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string NamespaceName;
         /// <summary>
-        /// Region of Container Registry Enterprise Edition local instance.
+        /// (String) Region of Container Registry Enterprise Edition local instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -38,19 +38,19 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string RepoName;
         /// <summary>
-        /// `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
+        /// (String) `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
         /// </summary>
         public readonly string SyncDirection;
         /// <summary>
-        /// `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
+        /// (String) `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
         /// </summary>
         public readonly string SyncScope;
         /// <summary>
-        /// `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
+        /// (String) `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
         /// </summary>
         public readonly string SyncTrigger;
         /// <summary>
-        /// The regular expression used to filter image tags for synchronization in the source repository.
+        /// (String) The regular expression used to filter image tags for synchronization in the source repository.
         /// </summary>
         public readonly string TagFilter;
         /// <summary>
@@ -58,15 +58,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string TargetInstanceId;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition target namespace.
+        /// (String) Name of Container Registry Enterprise Edition target namespace.
         /// </summary>
         public readonly string TargetNamespaceName;
         /// <summary>
-        /// Region of Container Registry Enterprise Edition target instance.
+        /// (String) Region of Container Registry Enterprise Edition target instance.
         /// </summary>
         public readonly string TargetRegionId;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition target repo.
+        /// (String) Name of Container Registry Enterprise Edition target repo.
         /// </summary>
         public readonly string TargetRepoName;
 

@@ -160,6 +160,14 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Edas Slb Attachment can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:edas/slbAttachment:SlbAttachment example <id>
+// ```
 type SlbAttachment struct {
 	pulumi.CustomResourceState
 
@@ -171,13 +179,13 @@ type SlbAttachment struct {
 	SlbId pulumi.StringOutput `pulumi:"slbId"`
 	// The IP address that is allocated to the bound SLB instance.
 	SlbIp pulumi.StringOutput `pulumi:"slbIp"`
-	// Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+	// (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
 	SlbStatus pulumi.StringOutput `pulumi:"slbStatus"`
-	// The type of the bound SLB instance.
+	// The type of the bound SLB instance. Valid values: `internet`, `intranet`.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// The ID of the virtual server (VServer) group associated with the intranet SLB instance.
 	VserverGroupId pulumi.StringPtrOutput `pulumi:"vserverGroupId"`
-	// VPC related vswitch ID.
+	// (String) VPC related vswitch ID.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
 }
 
@@ -231,13 +239,13 @@ type slbAttachmentState struct {
 	SlbId *string `pulumi:"slbId"`
 	// The IP address that is allocated to the bound SLB instance.
 	SlbIp *string `pulumi:"slbIp"`
-	// Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+	// (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
 	SlbStatus *string `pulumi:"slbStatus"`
-	// The type of the bound SLB instance.
+	// The type of the bound SLB instance. Valid values: `internet`, `intranet`.
 	Type *string `pulumi:"type"`
 	// The ID of the virtual server (VServer) group associated with the intranet SLB instance.
 	VserverGroupId *string `pulumi:"vserverGroupId"`
-	// VPC related vswitch ID.
+	// (String) VPC related vswitch ID.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -250,13 +258,13 @@ type SlbAttachmentState struct {
 	SlbId pulumi.StringPtrInput
 	// The IP address that is allocated to the bound SLB instance.
 	SlbIp pulumi.StringPtrInput
-	// Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+	// (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
 	SlbStatus pulumi.StringPtrInput
-	// The type of the bound SLB instance.
+	// The type of the bound SLB instance. Valid values: `internet`, `intranet`.
 	Type pulumi.StringPtrInput
 	// The ID of the virtual server (VServer) group associated with the intranet SLB instance.
 	VserverGroupId pulumi.StringPtrInput
-	// VPC related vswitch ID.
+	// (String) VPC related vswitch ID.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -279,7 +287,7 @@ type slbAttachmentArgs struct {
 	SlbId string `pulumi:"slbId"`
 	// The IP address that is allocated to the bound SLB instance.
 	SlbIp string `pulumi:"slbIp"`
-	// The type of the bound SLB instance.
+	// The type of the bound SLB instance. Valid values: `internet`, `intranet`.
 	Type string `pulumi:"type"`
 	// The ID of the virtual server (VServer) group associated with the intranet SLB instance.
 	VserverGroupId *string `pulumi:"vserverGroupId"`
@@ -295,7 +303,7 @@ type SlbAttachmentArgs struct {
 	SlbId pulumi.StringInput
 	// The IP address that is allocated to the bound SLB instance.
 	SlbIp pulumi.StringInput
-	// The type of the bound SLB instance.
+	// The type of the bound SLB instance. Valid values: `internet`, `intranet`.
 	Type pulumi.StringInput
 	// The ID of the virtual server (VServer) group associated with the intranet SLB instance.
 	VserverGroupId pulumi.StringPtrInput
@@ -408,12 +416,12 @@ func (o SlbAttachmentOutput) SlbIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *SlbAttachment) pulumi.StringOutput { return v.SlbIp }).(pulumi.StringOutput)
 }
 
-// Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+// (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
 func (o SlbAttachmentOutput) SlbStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *SlbAttachment) pulumi.StringOutput { return v.SlbStatus }).(pulumi.StringOutput)
 }
 
-// The type of the bound SLB instance.
+// The type of the bound SLB instance. Valid values: `internet`, `intranet`.
 func (o SlbAttachmentOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *SlbAttachment) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
@@ -423,7 +431,7 @@ func (o SlbAttachmentOutput) VserverGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SlbAttachment) pulumi.StringPtrOutput { return v.VserverGroupId }).(pulumi.StringPtrOutput)
 }
 
-// VPC related vswitch ID.
+// (String) VPC related vswitch ID.
 func (o SlbAttachmentOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SlbAttachment) pulumi.StringOutput { return v.VswitchId }).(pulumi.StringOutput)
 }

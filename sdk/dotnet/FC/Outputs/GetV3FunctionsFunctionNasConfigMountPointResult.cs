@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionNasConfigMountPointResult
     {
         /// <summary>
-        /// Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+        /// (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
         /// </summary>
         public readonly bool EnableTls;
         /// <summary>
-        /// Mount Directory.
+        /// (String) Mount Directory.
         /// </summary>
         public readonly string MountDir;
         /// <summary>
-        /// NAS server address.
+        /// (String) NAS server address.
         /// </summary>
         public readonly string ServerAddr;
 

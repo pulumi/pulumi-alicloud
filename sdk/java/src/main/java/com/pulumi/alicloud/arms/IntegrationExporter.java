@@ -138,28 +138,28 @@ public class IntegrationExporter extends com.pulumi.resources.CustomResource {
         return this.clusterId;
     }
     /**
-     * The ID of the Integration Exporter instance.
+     * (Int) The ID of the Integration Exporter instance.
      * 
      */
     @Export(name="instanceId", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceId;
 
     /**
-     * @return The ID of the Integration Exporter instance.
+     * @return (Int) The ID of the Integration Exporter instance.
      * 
      */
     public Output<Integer> instanceId() {
         return this.instanceId;
     }
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      * 
      */
     @Export(name="integrationType", refs={String.class}, tree="[0]")
     private Output<String> integrationType;
 
     /**
-     * @return The type of prometheus integration.
+     * @return The type of prometheus integration. Supported values:
      * 
      */
     public Output<String> integrationType() {

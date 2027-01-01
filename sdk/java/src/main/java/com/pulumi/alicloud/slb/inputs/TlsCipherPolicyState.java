@@ -32,14 +32,14 @@ public final class TlsCipherPolicyState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * TLS policy instance state.
+     * (String) TLS policy instance state.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return TLS policy instance state.
+     * @return (String) TLS policy instance state.
      * 
      */
     public Optional<Output<String>> status() {
@@ -135,7 +135,7 @@ public final class TlsCipherPolicyState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status TLS policy instance state.
+         * @param status (String) TLS policy instance state.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class TlsCipherPolicyState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status TLS policy instance state.
+         * @param status (String) TLS policy instance state.
          * 
          * @return builder
          * 

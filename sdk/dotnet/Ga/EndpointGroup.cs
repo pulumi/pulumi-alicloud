@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<ImmutableArray<Outputs.EndpointGroupEndpointConfiguration>> EndpointConfigurations { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `EndpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
+        /// (List, Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `EndpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
         /// </summary>
         [Output("endpointGroupIpLists")]
         public Output<ImmutableArray<string>> EndpointGroupIpLists { get; private set; } = null!;
@@ -262,6 +262,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The endpoint group type. Default value: `Default`. Valid values: `Default`, `Virtual`.
+        /// 
         /// &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `Virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `Virtual` Endpoint Group, please ensure that the `Default` Endpoint Group has been created.
         /// </summary>
         [Output("endpointGroupType")]
@@ -269,6 +270,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+        /// 
         /// &gt; **NOTE:** `EndpointProtocolVersion` is valid only when `EndpointRequestProtocol` is set to `HTTPS`.
         /// </summary>
         [Output("endpointProtocolVersion")]
@@ -276,6 +278,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+        /// 
         /// &gt; **NOTE:** `EndpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `EndpointRequestProtocol` can only be set to `HTTP`.
         /// </summary>
         [Output("endpointRequestProtocol")]
@@ -310,6 +313,7 @@ namespace Pulumi.AliCloud.Ga
         /// - `TCP` or `Tcp`: TCP protocol.
         /// - `HTTP` or `Http`: HTTP protocol.
         /// - `HTTPS` or `Https`: HTTPS protocol.
+        /// 
         /// &gt; **NOTE:** From version 1.223.0, `HealthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         [Output("healthCheckProtocol")]
@@ -329,13 +333,14 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// Mapping between listening port and forwarding port of boarding point. See `PortOverrides` below.
-        /// &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+        /// 
+        /// &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `Virtual` Endpoint Group: if the listener already has a `Virtual` Endpoint Group, the `Default` Endpoint Group cannot configure port mapping, and if the `Default` Endpoint Group has configured port mapping, `Virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
         /// </summary>
         [Output("portOverrides")]
         public Output<Outputs.EndpointGroupPortOverrides?> PortOverrides { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the endpoint group.
+        /// (String) The status of the endpoint group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -436,6 +441,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The endpoint group type. Default value: `Default`. Valid values: `Default`, `Virtual`.
+        /// 
         /// &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `Virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `Virtual` Endpoint Group, please ensure that the `Default` Endpoint Group has been created.
         /// </summary>
         [Input("endpointGroupType")]
@@ -443,6 +449,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+        /// 
         /// &gt; **NOTE:** `EndpointProtocolVersion` is valid only when `EndpointRequestProtocol` is set to `HTTPS`.
         /// </summary>
         [Input("endpointProtocolVersion")]
@@ -450,6 +457,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+        /// 
         /// &gt; **NOTE:** `EndpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `EndpointRequestProtocol` can only be set to `HTTP`.
         /// </summary>
         [Input("endpointRequestProtocol")]
@@ -484,6 +492,7 @@ namespace Pulumi.AliCloud.Ga
         /// - `TCP` or `Tcp`: TCP protocol.
         /// - `HTTP` or `Http`: HTTP protocol.
         /// - `HTTPS` or `Https`: HTTPS protocol.
+        /// 
         /// &gt; **NOTE:** From version 1.223.0, `HealthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         [Input("healthCheckProtocol")]
@@ -503,7 +512,8 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// Mapping between listening port and forwarding port of boarding point. See `PortOverrides` below.
-        /// &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+        /// 
+        /// &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `Virtual` Endpoint Group: if the listener already has a `Virtual` Endpoint Group, the `Default` Endpoint Group cannot configure port mapping, and if the `Default` Endpoint Group has configured port mapping, `Virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
         /// </summary>
         [Input("portOverrides")]
         public Input<Inputs.EndpointGroupPortOverridesArgs>? PortOverrides { get; set; }
@@ -568,7 +578,7 @@ namespace Pulumi.AliCloud.Ga
         private InputList<string>? _endpointGroupIpLists;
 
         /// <summary>
-        /// (Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `EndpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
+        /// (List, Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `EndpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
         /// </summary>
         public InputList<string> EndpointGroupIpLists
         {
@@ -584,6 +594,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The endpoint group type. Default value: `Default`. Valid values: `Default`, `Virtual`.
+        /// 
         /// &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `Virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `Virtual` Endpoint Group, please ensure that the `Default` Endpoint Group has been created.
         /// </summary>
         [Input("endpointGroupType")]
@@ -591,6 +602,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+        /// 
         /// &gt; **NOTE:** `EndpointProtocolVersion` is valid only when `EndpointRequestProtocol` is set to `HTTPS`.
         /// </summary>
         [Input("endpointProtocolVersion")]
@@ -598,6 +610,7 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+        /// 
         /// &gt; **NOTE:** `EndpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `EndpointRequestProtocol` can only be set to `HTTP`.
         /// </summary>
         [Input("endpointRequestProtocol")]
@@ -632,6 +645,7 @@ namespace Pulumi.AliCloud.Ga
         /// - `TCP` or `Tcp`: TCP protocol.
         /// - `HTTP` or `Http`: HTTP protocol.
         /// - `HTTPS` or `Https`: HTTPS protocol.
+        /// 
         /// &gt; **NOTE:** From version 1.223.0, `HealthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         [Input("healthCheckProtocol")]
@@ -651,13 +665,14 @@ namespace Pulumi.AliCloud.Ga
 
         /// <summary>
         /// Mapping between listening port and forwarding port of boarding point. See `PortOverrides` below.
-        /// &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+        /// 
+        /// &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `Virtual` Endpoint Group: if the listener already has a `Virtual` Endpoint Group, the `Default` Endpoint Group cannot configure port mapping, and if the `Default` Endpoint Group has configured port mapping, `Virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
         /// </summary>
         [Input("portOverrides")]
         public Input<Inputs.EndpointGroupPortOverridesGetArgs>? PortOverrides { get; set; }
 
         /// <summary>
-        /// The status of the endpoint group.
+        /// (String) The status of the endpoint group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

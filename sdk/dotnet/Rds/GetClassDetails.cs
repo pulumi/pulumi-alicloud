@@ -116,20 +116,16 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The commodity code of the instance. Valid values:
-        /// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-        /// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-        /// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-        /// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-        /// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
         /// </summary>
         [Input("commodityCode", required: true)]
         public string CommodityCode { get; set; } = null!;
 
         /// <summary>
-        /// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        /// Database type. Supported values:
+        /// - `MySQL`: MySQL.
+        /// - `SQLServer`: SQL Server.
+        /// - `PostgreSQL`: PostgreSQL.
+        /// - `MariaDB`: MariaDB.
         /// </summary>
         [Input("engine", required: true)]
         public string Engine { get; set; } = null!;
@@ -160,20 +156,16 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The commodity code of the instance. Valid values:
-        /// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-        /// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-        /// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-        /// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-        /// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-        /// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-        /// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
         /// </summary>
         [Input("commodityCode", required: true)]
         public Input<string> CommodityCode { get; set; } = null!;
 
         /// <summary>
-        /// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        /// Database type. Supported values:
+        /// - `MySQL`: MySQL.
+        /// - `SQLServer`: SQL Server.
+        /// - `PostgreSQL`: PostgreSQL.
+        /// - `MariaDB`: MariaDB.
         /// </summary>
         [Input("engine", required: true)]
         public Input<string> Engine { get; set; } = null!;
@@ -199,7 +191,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetClassDetailsResult
     {
         /// <summary>
-        /// The RDS edition of the instance. Valid values:
+        /// (String) The RDS edition of the instance. Valid values:
         /// * **Basic**: Basic Edition.
         /// * **HighAvailability**: High-availability Edition.
         /// * **AlwaysOn**: Cluster Edition.
@@ -208,16 +200,16 @@ namespace Pulumi.AliCloud.Rds
         public readonly string Category;
         public readonly string ClassCode;
         /// <summary>
-        /// The specification family.
+        /// (String) The specification family.
         /// </summary>
         public readonly string ClassGroup;
         public readonly string CommodityCode;
         /// <summary>
-        /// The number of CPU cores corresponding to the instance specification. Unit: pieces.
+        /// (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
         /// </summary>
         public readonly string Cpu;
         /// <summary>
-        /// The storage type of the instance. Valid values:
+        /// (String) The storage type of the instance. Valid values:
         /// * **local_ssd**: specifies to use local SSDs.
         /// * **cloud_ssd**: specifies to use standard SSDs.
         /// * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -232,27 +224,27 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The architecture of the instance type.
+        /// (String) The architecture of the instance type.
         /// </summary>
         public readonly string InstructionSetArch;
         /// <summary>
-        /// The maximum number of connections.
+        /// (String) The maximum number of connections.
         /// </summary>
         public readonly string MaxConnections;
         /// <summary>
-        /// The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+        /// (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
         /// </summary>
         public readonly string MaxIombps;
         /// <summary>
-        /// The maximum IOPS of the instance.
+        /// (String) The maximum IOPS of the instance.
         /// </summary>
         public readonly string MaxIops;
         /// <summary>
-        /// The memory capacity that is supported by the instance type. Unit: GB.
+        /// (String) The memory capacity that is supported by the instance type. Unit: GB.
         /// </summary>
         public readonly string MemoryClass;
         /// <summary>
-        /// The fee that you must pay for the instance type. Unit: cent (RMB).
+        /// (String) The fee that you must pay for the instance type. Unit: cent (RMB).
         /// </summary>
         public readonly string ReferencePrice;
 

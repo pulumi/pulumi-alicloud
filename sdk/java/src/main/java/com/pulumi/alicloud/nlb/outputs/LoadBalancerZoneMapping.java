@@ -19,7 +19,7 @@ public final class LoadBalancerZoneMapping {
      */
     private @Nullable String allocationId;
     /**
-     * @return The ID of the elastic network interface (ENI).
+     * @return (String) The ID of the elastic network interface (ENI).
      * 
      */
     private @Nullable String eniId;
@@ -44,12 +44,12 @@ public final class LoadBalancerZoneMapping {
      */
     private @Nullable String privateIpv4Address;
     /**
-     * @return The public IPv4 address of the NLB instance.
+     * @return (String) The public IPv4 address of the NLB instance.
      * 
      */
     private @Nullable String publicIpv4Address;
     /**
-     * @return Zone Status
+     * @return (String) Zone Status
      * 
      */
     private @Nullable String status;
@@ -74,7 +74,7 @@ public final class LoadBalancerZoneMapping {
         return Optional.ofNullable(this.allocationId);
     }
     /**
-     * @return The ID of the elastic network interface (ENI).
+     * @return (String) The ID of the elastic network interface (ENI).
      * 
      */
     public Optional<String> eniId() {
@@ -109,14 +109,14 @@ public final class LoadBalancerZoneMapping {
         return Optional.ofNullable(this.privateIpv4Address);
     }
     /**
-     * @return The public IPv4 address of the NLB instance.
+     * @return (String) The public IPv4 address of the NLB instance.
      * 
      */
     public Optional<String> publicIpv4Address() {
         return Optional.ofNullable(this.publicIpv4Address);
     }
     /**
-     * @return Zone Status
+     * @return (String) Zone Status
      * 
      */
     public Optional<String> status() {

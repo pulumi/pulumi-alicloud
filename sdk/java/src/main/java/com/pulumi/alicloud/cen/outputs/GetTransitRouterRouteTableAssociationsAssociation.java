@@ -10,19 +10,23 @@ import java.util.Objects;
 
 @CustomType
 public final class GetTransitRouterRouteTableAssociationsAssociation {
+    /**
+     * @return (String) The ID of the transit router attachment that is associated with the route table.
+     * 
+     */
     private String id;
     /**
-     * @return ID of the transit router route table association.
+     * @return (String) The ID of the next hop. The value corresponds to `resourceType`, for example the ID of a VPC, VBR, transit router, or VPN connection.
      * 
      */
     private String resourceId;
     /**
-     * @return Type of the resource.
+     * @return (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
      * 
      */
     private String resourceType;
     /**
-     * @return The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * @return The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      * 
      */
     private String status;
@@ -38,25 +42,29 @@ public final class GetTransitRouterRouteTableAssociationsAssociation {
     private String transitRouterRouteTableId;
 
     private GetTransitRouterRouteTableAssociationsAssociation() {}
+    /**
+     * @return (String) The ID of the transit router attachment that is associated with the route table.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return ID of the transit router route table association.
+     * @return (String) The ID of the next hop. The value corresponds to `resourceType`, for example the ID of a VPC, VBR, transit router, or VPN connection.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return Type of the resource.
+     * @return (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * @return The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      * 
      */
     public String status() {

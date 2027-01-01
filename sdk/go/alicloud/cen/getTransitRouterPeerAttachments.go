@@ -13,7 +13,7 @@ import (
 
 // This data source provides CEN Transit Router peer attachments available to the user.
 //
-// > **NOTE:** Available in 1.128.0+
+// > **NOTE:** Available since v1.128.0+
 //
 // ## Example Usage
 //
@@ -71,21 +71,22 @@ type GetTransitRouterPeerAttachmentsArgs struct {
 
 // A collection of values returned by getTransitRouterPeerAttachments.
 type GetTransitRouterPeerAttachmentsResult struct {
+	// A list of CEN Transit Router peer Attachments.
 	Attachments []GetTransitRouterPeerAttachmentsAttachment `pulumi:"attachments"`
 	CenId       string                                      `pulumi:"cenId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN Transit Router peer attachments IDs.
+	// (List) A list of CEN Transit Router peer attachments IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of CEN Transit Router peer attachments names.
+	// (List) A list of CEN Transit Router peer attachments names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the transit router attachment.
+	// (String) The status of the transit router attachment.
 	Status *string `pulumi:"status"`
-	// ID of the transit router attachment.
+	// (String) ID of the transit router attachment.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
-	// ID of the transit router.
+	// (String) ID of the transit router.
 	TransitRouterId *string `pulumi:"transitRouterId"`
 }
 
@@ -131,6 +132,7 @@ func (o GetTransitRouterPeerAttachmentsResultOutput) ToGetTransitRouterPeerAttac
 	return o
 }
 
+// A list of CEN Transit Router peer Attachments.
 func (o GetTransitRouterPeerAttachmentsResultOutput) Attachments() GetTransitRouterPeerAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) []GetTransitRouterPeerAttachmentsAttachment {
 		return v.Attachments
@@ -146,7 +148,7 @@ func (o GetTransitRouterPeerAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN Transit Router peer attachments IDs.
+// (List) A list of CEN Transit Router peer attachments IDs.
 func (o GetTransitRouterPeerAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -155,7 +157,7 @@ func (o GetTransitRouterPeerAttachmentsResultOutput) NameRegex() pulumi.StringPt
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN Transit Router peer attachments names.
+// (List) A list of CEN Transit Router peer attachments names.
 func (o GetTransitRouterPeerAttachmentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -164,17 +166,17 @@ func (o GetTransitRouterPeerAttachmentsResultOutput) OutputFile() pulumi.StringP
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the transit router attachment.
+// (String) The status of the transit router attachment.
 func (o GetTransitRouterPeerAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// ID of the transit router attachment.
+// (String) ID of the transit router attachment.
 func (o GetTransitRouterPeerAttachmentsResultOutput) TransitRouterAttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the transit router.
+// (String) ID of the transit router.
 func (o GetTransitRouterPeerAttachmentsResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }

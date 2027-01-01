@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.polardb;
 
+import com.pulumi.alicloud.polardb.inputs.BackupPolicyAdvancedDataPolicyArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -19,6 +20,21 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     public static final BackupPolicyArgs Empty = new BackupPolicyArgs();
 
     /**
+     * Custom advanced data backup policy blocks. Available only when `backupPolicyLevel` is `Advanced`. The provider creates, updates, or deletes these rules to match the configuration; service-generated rules are not managed. See `advancedDataPolicies` below.
+     * 
+     */
+    @Import(name="advancedDataPolicies")
+    private @Nullable Output<List<BackupPolicyAdvancedDataPolicyArgs>> advancedDataPolicies;
+
+    /**
+     * @return Custom advanced data backup policy blocks. Available only when `backupPolicyLevel` is `Advanced`. The provider creates, updates, or deletes these rules to match the configuration; service-generated rules are not managed. See `advancedDataPolicies` below.
+     * 
+     */
+    public Optional<Output<List<BackupPolicyAdvancedDataPolicyArgs>>> advancedDataPolicies() {
+        return Optional.ofNullable(this.advancedDataPolicies);
+    }
+
+    /**
      * The backup frequency. Valid values are `Normal`, `2/24H`, `3/24H`, `4/24H`.Default to `Normal`.
      * 
      */
@@ -31,6 +47,21 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> backupFrequency() {
         return Optional.ofNullable(this.backupFrequency);
+    }
+
+    /**
+     * Backup policy level, `Normal` or `Advanced`. Transitioning from `Normal` to `Advanced` cannot be reversed. Valid values: `Normal`, `Advanced`.
+     * 
+     */
+    @Import(name="backupPolicyLevel")
+    private @Nullable Output<String> backupPolicyLevel;
+
+    /**
+     * @return Backup policy level, `Normal` or `Advanced`. Transitioning from `Normal` to `Advanced` cannot be reversed. Valid values: `Normal`, `Advanced`.
+     * 
+     */
+    public Optional<Output<String>> backupPolicyLevel() {
+        return Optional.ofNullable(this.backupPolicyLevel);
     }
 
     /**
@@ -79,7 +110,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PolarDB Cluster of level-1 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+     * PolarDB Cluster of level-1 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+     * 
      * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
      * 
      */
@@ -87,7 +119,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> dataLevel1BackupPeriods;
 
     /**
-     * @return PolarDB Cluster of level-1 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+     * @return PolarDB Cluster of level-1 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+     * 
      * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
      * 
      */
@@ -96,14 +129,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The retention period of level-1 backups. Valid values: 3 to 14. Unit: days.
+     * The retention period of level-1 backups. Valid values: `3` to `14`. Unit: days.
      * 
      */
     @Import(name="dataLevel1BackupRetentionPeriod")
     private @Nullable Output<Integer> dataLevel1BackupRetentionPeriod;
 
     /**
-     * @return The retention period of level-1 backups. Valid values: 3 to 14. Unit: days.
+     * @return The retention period of level-1 backups. Valid values: `3` to `14`. Unit: days.
      * 
      */
     public Optional<Output<Integer>> dataLevel1BackupRetentionPeriod() {
@@ -156,7 +189,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PolarDB Cluster of level-2 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+     * PolarDB Cluster of level-2 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+     * 
      * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
      * 
      */
@@ -164,7 +198,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> dataLevel2BackupPeriods;
 
     /**
-     * @return PolarDB Cluster of level-2 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+     * @return PolarDB Cluster of level-2 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+     * 
      * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
      * 
      */
@@ -218,7 +253,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The retention period of cross-region log backups. Default value: OFF. Valid values are `0`, `30 to 7300`, `-1`.
+     * The retention period of cross-region log backups. Default value: `OFF`. Valid values are `0`, `30 to 7300`, `-1`.
+     * 
      * &gt; **NOTE:** Note When you create a cluster, the default value of this parameter is 0.
      * 
      */
@@ -226,7 +262,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> logBackupAnotherRegionRetentionPeriod;
 
     /**
-     * @return The retention period of cross-region log backups. Default value: OFF. Valid values are `0`, `30 to 7300`, `-1`.
+     * @return The retention period of cross-region log backups. Default value: `OFF`. Valid values are `0`, `30 to 7300`, `-1`.
+     * 
      * &gt; **NOTE:** Note When you create a cluster, the default value of this parameter is 0.
      * 
      */
@@ -250,14 +287,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PolarDB Cluster backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;]. Default to [&#34;Tuesday&#34;, &#34;Thursday&#34;, &#34;Saturday&#34;].
+     * PolarDB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Tuesday`, `Thursday`, `Saturday`.
      * 
      */
     @Import(name="preferredBackupPeriods")
     private @Nullable Output<List<String>> preferredBackupPeriods;
 
     /**
-     * @return PolarDB Cluster backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;]. Default to [&#34;Tuesday&#34;, &#34;Thursday&#34;, &#34;Saturday&#34;].
+     * @return PolarDB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Tuesday`, `Thursday`, `Saturday`.
      * 
      */
     public Optional<Output<List<String>>> preferredBackupPeriods() {
@@ -265,14 +302,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Default to &#34;02:00Z-03:00Z&#34;. China time is 8 hours behind it.
+     * PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Defaults to `02:00Z-03:00Z`. China time is 8 hours behind it.
      * 
      */
     @Import(name="preferredBackupTime")
     private @Nullable Output<String> preferredBackupTime;
 
     /**
-     * @return PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Default to &#34;02:00Z-03:00Z&#34;. China time is 8 hours behind it.
+     * @return PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Defaults to `02:00Z-03:00Z`. China time is 8 hours behind it.
      * 
      */
     public Optional<Output<String>> preferredBackupTime() {
@@ -282,7 +319,9 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     private BackupPolicyArgs() {}
 
     private BackupPolicyArgs(BackupPolicyArgs $) {
+        this.advancedDataPolicies = $.advancedDataPolicies;
         this.backupFrequency = $.backupFrequency;
+        this.backupPolicyLevel = $.backupPolicyLevel;
         this.backupRetentionPeriod = $.backupRetentionPeriod;
         this.backupRetentionPolicyOnClusterDeletion = $.backupRetentionPolicyOnClusterDeletion;
         this.dataLevel1BackupFrequency = $.dataLevel1BackupFrequency;
@@ -320,6 +359,37 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param advancedDataPolicies Custom advanced data backup policy blocks. Available only when `backupPolicyLevel` is `Advanced`. The provider creates, updates, or deletes these rules to match the configuration; service-generated rules are not managed. See `advancedDataPolicies` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder advancedDataPolicies(@Nullable Output<List<BackupPolicyAdvancedDataPolicyArgs>> advancedDataPolicies) {
+            $.advancedDataPolicies = advancedDataPolicies;
+            return this;
+        }
+
+        /**
+         * @param advancedDataPolicies Custom advanced data backup policy blocks. Available only when `backupPolicyLevel` is `Advanced`. The provider creates, updates, or deletes these rules to match the configuration; service-generated rules are not managed. See `advancedDataPolicies` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder advancedDataPolicies(List<BackupPolicyAdvancedDataPolicyArgs> advancedDataPolicies) {
+            return advancedDataPolicies(Output.of(advancedDataPolicies));
+        }
+
+        /**
+         * @param advancedDataPolicies Custom advanced data backup policy blocks. Available only when `backupPolicyLevel` is `Advanced`. The provider creates, updates, or deletes these rules to match the configuration; service-generated rules are not managed. See `advancedDataPolicies` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder advancedDataPolicies(BackupPolicyAdvancedDataPolicyArgs... advancedDataPolicies) {
+            return advancedDataPolicies(List.of(advancedDataPolicies));
+        }
+
+        /**
          * @param backupFrequency The backup frequency. Valid values are `Normal`, `2/24H`, `3/24H`, `4/24H`.Default to `Normal`.
          * 
          * @return builder
@@ -338,6 +408,27 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder backupFrequency(String backupFrequency) {
             return backupFrequency(Output.of(backupFrequency));
+        }
+
+        /**
+         * @param backupPolicyLevel Backup policy level, `Normal` or `Advanced`. Transitioning from `Normal` to `Advanced` cannot be reversed. Valid values: `Normal`, `Advanced`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder backupPolicyLevel(@Nullable Output<String> backupPolicyLevel) {
+            $.backupPolicyLevel = backupPolicyLevel;
+            return this;
+        }
+
+        /**
+         * @param backupPolicyLevel Backup policy level, `Normal` or `Advanced`. Transitioning from `Normal` to `Advanced` cannot be reversed. Valid values: `Normal`, `Advanced`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder backupPolicyLevel(String backupPolicyLevel) {
+            return backupPolicyLevel(Output.of(backupPolicyLevel));
         }
 
         /**
@@ -404,7 +495,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel1BackupPeriods PolarDB Cluster of level-1 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+         * @param dataLevel1BackupPeriods PolarDB Cluster of level-1 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+         * 
          * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
          * 
          * @return builder
@@ -416,7 +508,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel1BackupPeriods PolarDB Cluster of level-1 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+         * @param dataLevel1BackupPeriods PolarDB Cluster of level-1 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+         * 
          * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
          * 
          * @return builder
@@ -427,7 +520,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel1BackupPeriods PolarDB Cluster of level-1 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+         * @param dataLevel1BackupPeriods PolarDB Cluster of level-1 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+         * 
          * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
          * 
          * @return builder
@@ -438,7 +532,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel1BackupRetentionPeriod The retention period of level-1 backups. Valid values: 3 to 14. Unit: days.
+         * @param dataLevel1BackupRetentionPeriod The retention period of level-1 backups. Valid values: `3` to `14`. Unit: days.
          * 
          * @return builder
          * 
@@ -449,7 +543,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel1BackupRetentionPeriod The retention period of level-1 backups. Valid values: 3 to 14. Unit: days.
+         * @param dataLevel1BackupRetentionPeriod The retention period of level-1 backups. Valid values: `3` to `14`. Unit: days.
          * 
          * @return builder
          * 
@@ -522,7 +616,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel2BackupPeriods PolarDB Cluster of level-2 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+         * @param dataLevel2BackupPeriods PolarDB Cluster of level-2 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+         * 
          * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
          * 
          * @return builder
@@ -534,7 +629,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel2BackupPeriods PolarDB Cluster of level-2 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+         * @param dataLevel2BackupPeriods PolarDB Cluster of level-2 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+         * 
          * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
          * 
          * @return builder
@@ -545,7 +641,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataLevel2BackupPeriods PolarDB Cluster of level-2 backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;].
+         * @param dataLevel2BackupPeriods PolarDB Cluster of level-2 backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
+         * 
          * &gt; **NOTE:** Note Select at least two values. Separate multiple values with commas (,).
          * 
          * @return builder
@@ -619,7 +716,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logBackupAnotherRegionRetentionPeriod The retention period of cross-region log backups. Default value: OFF. Valid values are `0`, `30 to 7300`, `-1`.
+         * @param logBackupAnotherRegionRetentionPeriod The retention period of cross-region log backups. Default value: `OFF`. Valid values are `0`, `30 to 7300`, `-1`.
+         * 
          * &gt; **NOTE:** Note When you create a cluster, the default value of this parameter is 0.
          * 
          * @return builder
@@ -631,7 +729,8 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logBackupAnotherRegionRetentionPeriod The retention period of cross-region log backups. Default value: OFF. Valid values are `0`, `30 to 7300`, `-1`.
+         * @param logBackupAnotherRegionRetentionPeriod The retention period of cross-region log backups. Default value: `OFF`. Valid values are `0`, `30 to 7300`, `-1`.
+         * 
          * &gt; **NOTE:** Note When you create a cluster, the default value of this parameter is 0.
          * 
          * @return builder
@@ -663,7 +762,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriods PolarDB Cluster backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;]. Default to [&#34;Tuesday&#34;, &#34;Thursday&#34;, &#34;Saturday&#34;].
+         * @param preferredBackupPeriods PolarDB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Tuesday`, `Thursday`, `Saturday`.
          * 
          * @return builder
          * 
@@ -674,7 +773,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriods PolarDB Cluster backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;]. Default to [&#34;Tuesday&#34;, &#34;Thursday&#34;, &#34;Saturday&#34;].
+         * @param preferredBackupPeriods PolarDB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Tuesday`, `Thursday`, `Saturday`.
          * 
          * @return builder
          * 
@@ -684,7 +783,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriods PolarDB Cluster backup period. Valid values: [&#34;Monday&#34;, &#34;Tuesday&#34;, &#34;Wednesday&#34;, &#34;Thursday&#34;, &#34;Friday&#34;, &#34;Saturday&#34;, &#34;Sunday&#34;]. Default to [&#34;Tuesday&#34;, &#34;Thursday&#34;, &#34;Saturday&#34;].
+         * @param preferredBackupPeriods PolarDB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Tuesday`, `Thursday`, `Saturday`.
          * 
          * @return builder
          * 
@@ -694,7 +793,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupTime PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Default to &#34;02:00Z-03:00Z&#34;. China time is 8 hours behind it.
+         * @param preferredBackupTime PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Defaults to `02:00Z-03:00Z`. China time is 8 hours behind it.
          * 
          * @return builder
          * 
@@ -705,7 +804,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupTime PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Default to &#34;02:00Z-03:00Z&#34;. China time is 8 hours behind it.
+         * @param preferredBackupTime PolarDB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. Defaults to `02:00Z-03:00Z`. China time is 8 hours behind it.
          * 
          * @return builder
          * 

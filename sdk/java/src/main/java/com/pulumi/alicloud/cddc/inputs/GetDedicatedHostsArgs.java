@@ -125,16 +125,14 @@ public final class GetDedicatedHostsArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The state of the host. Valid values:
-     * * `0:` The host is being created.
+     * The state of the host. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the host. Valid values:
-     * * `0:` The host is being created.
+     * @return The state of the host. Supported values:
      * 
      */
     public Optional<Output<String>> status() {
@@ -362,8 +360,7 @@ public final class GetDedicatedHostsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The state of the host. Valid values:
-         * * `0:` The host is being created.
+         * @param status The state of the host. Supported values:
          * 
          * @return builder
          * 
@@ -374,8 +371,7 @@ public final class GetDedicatedHostsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The state of the host. Valid values:
-         * * `0:` The host is being created.
+         * @param status The state of the host. Supported values:
          * 
          * @return builder
          * 

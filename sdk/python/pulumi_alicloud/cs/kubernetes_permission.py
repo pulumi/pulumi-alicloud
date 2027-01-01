@@ -204,6 +204,14 @@ class KubernetesPermission(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Cs Kubernetes Permissions can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:cs/kubernetesPermission:KubernetesPermission example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -311,6 +319,14 @@ class KubernetesPermission(pulumi.CustomResource):
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Import
+
+        Cs Kubernetes Permissions can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:cs/kubernetesPermission:KubernetesPermission example <id>
+        ```
 
 
         :param str resource_name: The name of the resource.

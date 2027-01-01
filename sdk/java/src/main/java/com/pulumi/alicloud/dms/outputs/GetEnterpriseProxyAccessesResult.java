@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnterpriseProxyAccessesResult {
     /**
-     * @return A list of Proxy Access Entries. Each element contains the following attributes:
+     * @return A list of Proxy Access Entries.
      * 
      */
     private List<GetEnterpriseProxyAccessesAccess> accesses;
@@ -27,20 +27,20 @@ public final class GetEnterpriseProxyAccessesResult {
      */
     private String id;
     /**
-     * @return A list of Proxy Access IDs.
+     * @return (List) A list of Proxy Access IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the security agent.
+     * @return (String) The ID of the security agent.
      * 
      */
     private String proxyId;
 
     private GetEnterpriseProxyAccessesResult() {}
     /**
-     * @return A list of Proxy Access Entries. Each element contains the following attributes:
+     * @return A list of Proxy Access Entries.
      * 
      */
     public List<GetEnterpriseProxyAccessesAccess> accesses() {
@@ -57,7 +57,7 @@ public final class GetEnterpriseProxyAccessesResult {
         return this.id;
     }
     /**
-     * @return A list of Proxy Access IDs.
+     * @return (List) A list of Proxy Access IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetEnterpriseProxyAccessesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the security agent.
+     * @return (String) The ID of the security agent.
      * 
      */
     public String proxyId() {

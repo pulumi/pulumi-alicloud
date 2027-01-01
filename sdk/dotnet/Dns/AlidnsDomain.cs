@@ -59,13 +59,13 @@ namespace Pulumi.AliCloud.Dns
     public partial class AlidnsDomain : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A list of the dns server name.
+        /// (Set) A list of the dns server name.
         /// </summary>
         [Output("dnsServers")]
         public Output<ImmutableArray<string>> DnsServers { get; private set; } = null!;
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Output("domainId")]
         public Output<string> DomainId { get; private set; } = null!;
@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Domain name group name.
+        /// (String) Domain name group name.
         /// </summary>
         [Output("groupName")]
         public Output<string> GroupName { get; private set; } = null!;
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// Only return punycode codes for Chinese domain names.
+        /// (String) Only return punycode codes for Chinese domain names.
         /// </summary>
         [Output("punyCode")]
         public Output<string> PunyCode { get; private set; } = null!;
@@ -222,7 +222,7 @@ namespace Pulumi.AliCloud.Dns
         private InputList<string>? _dnsServers;
 
         /// <summary>
-        /// A list of the dns server name.
+        /// (Set) A list of the dns server name.
         /// </summary>
         public InputList<string> DnsServers
         {
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.Dns
         }
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Input("domainId")]
         public Input<string>? DomainId { get; set; }
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// Domain name group name.
+        /// (String) Domain name group name.
         /// </summary>
         [Input("groupName")]
         public Input<string>? GroupName { get; set; }
@@ -261,7 +261,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// Only return punycode codes for Chinese domain names.
+        /// (String) Only return punycode codes for Chinese domain names.
         /// </summary>
         [Input("punyCode")]
         public Input<string>? PunyCode { get; set; }

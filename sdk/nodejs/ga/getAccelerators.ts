@@ -70,9 +70,12 @@ export interface GetAcceleratorsArgs {
  */
 export interface GetAcceleratorsResult {
     /**
-     * A list of Ga Accelerators. Each element contains the following attributes:
+     * A list of Ga Accelerators.
      */
     readonly accelerators: outputs.ga.GetAcceleratorsAccelerator[];
+    /**
+     * (String) The bandwidth billing type of the GA instance.
+     */
     readonly bandwidthBillingType?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -81,12 +84,12 @@ export interface GetAcceleratorsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Accelerator names.
+     * (List) A list of Accelerator names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the GA instance.
+     * (String) The status of the GA instance.
      */
     readonly status?: string;
 }

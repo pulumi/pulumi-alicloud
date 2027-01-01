@@ -50,6 +50,7 @@ import * as utilities from "../utilities";
  *     vswitchId: exampleSwitch.id,
  *     loadBalancerSpec: "slb.s2.small",
  *     addressType: "intranet",
+ *     deleteProtection: "on",
  * });
  * const exampleVpcEndpoint = new alicloud.privatelink.VpcEndpoint("example", {
  *     serviceId: exampleVpcEndpointService.id,
@@ -61,6 +62,7 @@ import * as utilities from "../utilities";
  *     serviceId: exampleVpcEndpointService.id,
  *     resourceId: exampleApplicationLoadBalancer.id,
  *     resourceType: "slb",
+ *     autoAllocatedEnabled: true,
  * });
  * ```
  *
@@ -114,17 +116,37 @@ export class VpcEndpointServiceResource extends pulumi.CustomResource {
     }
 
     /**
+     * Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     */
+    declare public readonly autoAllocatedEnabled: pulumi.Output<boolean>;
+    /**
      * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.235.0) The ID of the region where the service resource is deployed.
+     * (String, Available since 待发布) The IP address of the service resource.
+     */
+    declare public /*out*/ readonly ip: pulumi.Output<string>;
+    /**
+     * (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    /**
+     * (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+     */
+    declare public /*out*/ readonly relatedDeprecatedEndpointCount: pulumi.Output<number>;
+    /**
+     * (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+     */
+    declare public /*out*/ readonly relatedEndpointCount: pulumi.Output<number>;
     /**
      * The service resource ID.
      */
     declare public readonly resourceId: pulumi.Output<string>;
+    /**
+     * (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+     */
+    declare public /*out*/ readonly resourceSupportIpv6: pulumi.Output<boolean>;
     /**
      * Service resource type, value:
      */
@@ -133,6 +155,14 @@ export class VpcEndpointServiceResource extends pulumi.CustomResource {
      * The endpoint service ID.
      */
     declare public readonly serviceId: pulumi.Output<string>;
+    /**
+     * (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+     */
+    declare public /*out*/ readonly vpcId: pulumi.Output<string>;
+    /**
+     * (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+     */
+    declare public /*out*/ readonly vswitchId: pulumi.Output<string>;
     /**
      * The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
      */
@@ -151,11 +181,18 @@ export class VpcEndpointServiceResource extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as VpcEndpointServiceResourceState | undefined;
+            resourceInputs["autoAllocatedEnabled"] = state?.autoAllocatedEnabled;
             resourceInputs["dryRun"] = state?.dryRun;
+            resourceInputs["ip"] = state?.ip;
             resourceInputs["regionId"] = state?.regionId;
+            resourceInputs["relatedDeprecatedEndpointCount"] = state?.relatedDeprecatedEndpointCount;
+            resourceInputs["relatedEndpointCount"] = state?.relatedEndpointCount;
             resourceInputs["resourceId"] = state?.resourceId;
+            resourceInputs["resourceSupportIpv6"] = state?.resourceSupportIpv6;
             resourceInputs["resourceType"] = state?.resourceType;
             resourceInputs["serviceId"] = state?.serviceId;
+            resourceInputs["vpcId"] = state?.vpcId;
+            resourceInputs["vswitchId"] = state?.vswitchId;
             resourceInputs["zoneId"] = state?.zoneId;
         } else {
             const args = argsOrState as VpcEndpointServiceResourceArgs | undefined;
@@ -168,12 +205,19 @@ export class VpcEndpointServiceResource extends pulumi.CustomResource {
             if (args?.serviceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'serviceId'");
             }
+            resourceInputs["autoAllocatedEnabled"] = args?.autoAllocatedEnabled;
             resourceInputs["dryRun"] = args?.dryRun;
             resourceInputs["resourceId"] = args?.resourceId;
             resourceInputs["resourceType"] = args?.resourceType;
             resourceInputs["serviceId"] = args?.serviceId;
             resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["ip"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
+            resourceInputs["relatedDeprecatedEndpointCount"] = undefined /*out*/;
+            resourceInputs["relatedEndpointCount"] = undefined /*out*/;
+            resourceInputs["resourceSupportIpv6"] = undefined /*out*/;
+            resourceInputs["vpcId"] = undefined /*out*/;
+            resourceInputs["vswitchId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(VpcEndpointServiceResource.__pulumiType, name, resourceInputs, opts);
@@ -185,17 +229,37 @@ export class VpcEndpointServiceResource extends pulumi.CustomResource {
  */
 export interface VpcEndpointServiceResourceState {
     /**
+     * Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     */
+    autoAllocatedEnabled?: pulumi.Input<boolean | undefined>;
+    /**
      * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.235.0) The ID of the region where the service resource is deployed.
+     * (String, Available since 待发布) The IP address of the service resource.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
+    /**
+     * (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+     */
+    relatedDeprecatedEndpointCount?: pulumi.Input<number | undefined>;
+    /**
+     * (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+     */
+    relatedEndpointCount?: pulumi.Input<number | undefined>;
     /**
      * The service resource ID.
      */
     resourceId?: pulumi.Input<string | undefined>;
+    /**
+     * (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+     */
+    resourceSupportIpv6?: pulumi.Input<boolean | undefined>;
     /**
      * Service resource type, value:
      */
@@ -204,6 +268,14 @@ export interface VpcEndpointServiceResourceState {
      * The endpoint service ID.
      */
     serviceId?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+     */
+    vpcId?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+     */
+    vswitchId?: pulumi.Input<string | undefined>;
     /**
      * The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
      */
@@ -214,6 +286,10 @@ export interface VpcEndpointServiceResourceState {
  * The set of arguments for constructing a VpcEndpointServiceResource resource.
  */
 export interface VpcEndpointServiceResourceArgs {
+    /**
+     * Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     */
+    autoAllocatedEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
      */

@@ -18,7 +18,7 @@ import (
 //
 // > **NOTE:** The domain name which you want to add must be already registered and had not added by another account. Every domain name can only exist in a unique group.
 //
-// > **NOTE:** Available in v1.81.0+.
+// > **NOTE:** Available since v1.81.0+.
 //
 // ## Example Usage
 //
@@ -64,17 +64,20 @@ import (
 type DnsDomain struct {
 	pulumi.CustomResourceState
 
+	// (Set) A list of the dns servers.
 	DnsServers pulumi.StringArrayOutput `pulumi:"dnsServers"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringOutput `pulumi:"domainId"`
 	// Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
 	// Id of the group in which the domain will add. If not supplied, then use default group.
-	GroupId   pulumi.StringPtrOutput `pulumi:"groupId"`
-	GroupName pulumi.StringOutput    `pulumi:"groupName"`
+	GroupId pulumi.StringPtrOutput `pulumi:"groupId"`
+	// (String) The group name of the domain.
+	GroupName pulumi.StringOutput `pulumi:"groupName"`
 	// User language.
-	Lang     pulumi.StringPtrOutput `pulumi:"lang"`
-	PunyCode pulumi.StringOutput    `pulumi:"punyCode"`
+	Lang pulumi.StringPtrOutput `pulumi:"lang"`
+	// (String) The punycode of the domain.
+	PunyCode pulumi.StringOutput `pulumi:"punyCode"`
 	// Remarks information for your domain name.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
 	// The Id of resource group which the dns domain belongs.
@@ -118,16 +121,19 @@ func GetDnsDomain(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DnsDomain resources.
 type dnsDomainState struct {
+	// (Set) A list of the dns servers.
 	DnsServers []string `pulumi:"dnsServers"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId *string `pulumi:"domainId"`
 	// Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName *string `pulumi:"domainName"`
 	// Id of the group in which the domain will add. If not supplied, then use default group.
-	GroupId   *string `pulumi:"groupId"`
+	GroupId *string `pulumi:"groupId"`
+	// (String) The group name of the domain.
 	GroupName *string `pulumi:"groupName"`
 	// User language.
-	Lang     *string `pulumi:"lang"`
+	Lang *string `pulumi:"lang"`
+	// (String) The punycode of the domain.
 	PunyCode *string `pulumi:"punyCode"`
 	// Remarks information for your domain name.
 	Remark *string `pulumi:"remark"`
@@ -140,16 +146,19 @@ type dnsDomainState struct {
 }
 
 type DnsDomainState struct {
+	// (Set) A list of the dns servers.
 	DnsServers pulumi.StringArrayInput
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringPtrInput
 	// Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringPtrInput
 	// Id of the group in which the domain will add. If not supplied, then use default group.
-	GroupId   pulumi.StringPtrInput
+	GroupId pulumi.StringPtrInput
+	// (String) The group name of the domain.
 	GroupName pulumi.StringPtrInput
 	// User language.
-	Lang     pulumi.StringPtrInput
+	Lang pulumi.StringPtrInput
+	// (String) The punycode of the domain.
 	PunyCode pulumi.StringPtrInput
 	// Remarks information for your domain name.
 	Remark pulumi.StringPtrInput
@@ -293,11 +302,12 @@ func (o DnsDomainOutput) ToDnsDomainOutputWithContext(ctx context.Context) DnsDo
 	return o
 }
 
+// (Set) A list of the dns servers.
 func (o DnsDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DnsDomain) pulumi.StringArrayOutput { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
 
-// The domain ID.
+// (String) The domain ID.
 func (o DnsDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnsDomain) pulumi.StringOutput { return v.DomainId }).(pulumi.StringOutput)
 }
@@ -312,6 +322,7 @@ func (o DnsDomainOutput) GroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DnsDomain) pulumi.StringPtrOutput { return v.GroupId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The group name of the domain.
 func (o DnsDomainOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnsDomain) pulumi.StringOutput { return v.GroupName }).(pulumi.StringOutput)
 }
@@ -321,6 +332,7 @@ func (o DnsDomainOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DnsDomain) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
+// (String) The punycode of the domain.
 func (o DnsDomainOutput) PunyCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnsDomain) pulumi.StringOutput { return v.PunyCode }).(pulumi.StringOutput)
 }

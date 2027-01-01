@@ -28,7 +28,7 @@ class BucketObjectWormConfigurationArgs:
         The set of arguments for constructing a BucketObjectWormConfiguration resource.
 
         :param pulumi.Input[_builtins.str] bucket_name: Bucket name
-        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration.
+        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         :param pulumi.Input['BucketObjectWormConfigurationRuleArgs'] rule: Container that stores the list of retention policies.   See `rule` below.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
@@ -52,7 +52,7 @@ class BucketObjectWormConfigurationArgs:
     @pulumi.getter(name="objectWormEnabled")
     def object_worm_enabled(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether to enable the object-level compliance retention policy configuration.
+        Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         """
         return pulumi.get(self, "object_worm_enabled")
 
@@ -83,7 +83,7 @@ class _BucketObjectWormConfigurationState:
         Input properties used for looking up and filtering BucketObjectWormConfiguration resources.
 
         :param pulumi.Input[_builtins.str] bucket_name: Bucket name
-        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration.
+        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         :param pulumi.Input['BucketObjectWormConfigurationRuleArgs'] rule: Container that stores the list of retention policies.   See `rule` below.
         """
         if bucket_name is not None:
@@ -109,7 +109,7 @@ class _BucketObjectWormConfigurationState:
     @pulumi.getter(name="objectWormEnabled")
     def object_worm_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the object-level compliance retention policy configuration.
+        Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         """
         return pulumi.get(self, "object_worm_enabled")
 
@@ -194,7 +194,7 @@ class BucketObjectWormConfiguration(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket_name: Bucket name
-        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration.
+        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         :param pulumi.Input[Union['BucketObjectWormConfigurationRuleArgs', 'BucketObjectWormConfigurationRuleArgsDict', 'outputs.BucketObjectWormConfigurationRule']] rule: Container that stores the list of retention policies.   See `rule` below.
         """
         ...
@@ -309,7 +309,7 @@ class BucketObjectWormConfiguration(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket_name: Bucket name
-        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration.
+        :param pulumi.Input[_builtins.str] object_worm_enabled: Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         :param pulumi.Input[Union['BucketObjectWormConfigurationRuleArgs', 'BucketObjectWormConfigurationRuleArgsDict', 'outputs.BucketObjectWormConfigurationRule']] rule: Container that stores the list of retention policies.   See `rule` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -345,7 +345,7 @@ class BucketObjectWormConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="objectWormEnabled")
     def object_worm_enabled(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to enable the object-level compliance retention policy configuration.
+        Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         """
         return pulumi.get(self, "object_worm_enabled")
 

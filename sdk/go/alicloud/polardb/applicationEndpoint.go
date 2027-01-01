@@ -67,7 +67,7 @@ type ApplicationEndpoint struct {
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
 	// The ID of the endpoint. This is usually obtained from the application details or list interfaces.
 	EndpointId pulumi.StringOutput `pulumi:"endpointId"`
-	// The network type of the endpoint. Valid value: `Public`.
+	// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
 	NetType pulumi.StringOutput `pulumi:"netType"`
 }
 
@@ -114,7 +114,7 @@ type applicationEndpointState struct {
 	ApplicationId *string `pulumi:"applicationId"`
 	// The ID of the endpoint. This is usually obtained from the application details or list interfaces.
 	EndpointId *string `pulumi:"endpointId"`
-	// The network type of the endpoint. Valid value: `Public`.
+	// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
 	NetType *string `pulumi:"netType"`
 }
 
@@ -123,7 +123,7 @@ type ApplicationEndpointState struct {
 	ApplicationId pulumi.StringPtrInput
 	// The ID of the endpoint. This is usually obtained from the application details or list interfaces.
 	EndpointId pulumi.StringPtrInput
-	// The network type of the endpoint. Valid value: `Public`.
+	// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
 	NetType pulumi.StringPtrInput
 }
 
@@ -142,7 +142,7 @@ type applicationEndpointArgs struct {
 	ApplicationId string `pulumi:"applicationId"`
 	// The ID of the endpoint. This is usually obtained from the application details or list interfaces.
 	EndpointId string `pulumi:"endpointId"`
-	// The network type of the endpoint. Valid value: `Public`.
+	// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
 	NetType string `pulumi:"netType"`
 }
 
@@ -152,7 +152,7 @@ type ApplicationEndpointArgs struct {
 	ApplicationId pulumi.StringInput
 	// The ID of the endpoint. This is usually obtained from the application details or list interfaces.
 	EndpointId pulumi.StringInput
-	// The network type of the endpoint. Valid value: `Public`.
+	// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
 	NetType pulumi.StringInput
 }
 
@@ -253,7 +253,7 @@ func (o ApplicationEndpointOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationEndpoint) pulumi.StringOutput { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The network type of the endpoint. Valid value: `Public`.
+// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
 func (o ApplicationEndpointOutput) NetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationEndpoint) pulumi.StringOutput { return v.NetType }).(pulumi.StringOutput)
 }

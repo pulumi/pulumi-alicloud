@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> AutoAddNewNodes { get; private set; } = null!;
 
         /// <summary>
-        /// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+        /// (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         /// </summary>
         [Output("connectionPrefix")]
         public Output<string> ConnectionPrefix { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> DbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// referenced from the DbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+        /// referenced from the `DbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
         /// </summary>
         [Output("dbClusterNodesIds")]
         public Output<ImmutableDictionary<string, string>> DbClusterNodesIds { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> DbEndpointDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the cluster endpoint.
+        /// (String) The ID of the cluster endpoint.
         /// </summary>
         [Output("dbEndpointId")]
         public Output<string> DbEndpointId { get; private set; } = null!;
@@ -173,25 +173,25 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> EndpointType { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the endpoint address.
+        /// The network type of the endpoint address. Valid values: `Private`.
         /// </summary>
         [Output("netType")]
         public Output<string> NetType { get; private set; } = null!;
 
         /// <summary>
-        /// Node id list for endpoint configuration.
+        /// (Computed, Set) Node id list for endpoint configuration.
         /// </summary>
         [Output("nodes")]
         public Output<ImmutableArray<string>> Nodes { get; private set; } = null!;
 
         /// <summary>
-        /// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        /// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `DbClusterNodesIds`.
         /// </summary>
         [Output("nodesKeys")]
         public Output<ImmutableArray<string>> NodesKeys { get; private set; } = null!;
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -276,7 +276,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputMap<string>? _dbClusterNodesIds;
 
         /// <summary>
-        /// referenced from the DbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+        /// referenced from the `DbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
         /// </summary>
         public InputMap<string> DbClusterNodesIds
         {
@@ -309,7 +309,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? EndpointType { get; set; }
 
         /// <summary>
-        /// The network type of the endpoint address.
+        /// The network type of the endpoint address. Valid values: `Private`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
@@ -318,7 +318,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _nodesKeys;
 
         /// <summary>
-        /// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        /// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `DbClusterNodesIds`.
         /// </summary>
         public InputList<string> NodesKeys
         {
@@ -359,7 +359,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? AutoAddNewNodes { get; set; }
 
         /// <summary>
-        /// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+        /// (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         /// </summary>
         [Input("connectionPrefix")]
         public Input<string>? ConnectionPrefix { get; set; }
@@ -374,7 +374,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputMap<string>? _dbClusterNodesIds;
 
         /// <summary>
-        /// referenced from the DbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+        /// referenced from the `DbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
         /// </summary>
         public InputMap<string> DbClusterNodesIds
         {
@@ -389,7 +389,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbEndpointDescription { get; set; }
 
         /// <summary>
-        /// The ID of the cluster endpoint.
+        /// (String) The ID of the cluster endpoint.
         /// </summary>
         [Input("dbEndpointId")]
         public Input<string>? DbEndpointId { get; set; }
@@ -413,7 +413,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? EndpointType { get; set; }
 
         /// <summary>
-        /// The network type of the endpoint address.
+        /// The network type of the endpoint address. Valid values: `Private`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
@@ -422,7 +422,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _nodes;
 
         /// <summary>
-        /// Node id list for endpoint configuration.
+        /// (Computed, Set) Node id list for endpoint configuration.
         /// </summary>
         public InputList<string> Nodes
         {
@@ -434,7 +434,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _nodesKeys;
 
         /// <summary>
-        /// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        /// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `DbClusterNodesIds`.
         /// </summary>
         public InputList<string> NodesKeys
         {
@@ -443,7 +443,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }

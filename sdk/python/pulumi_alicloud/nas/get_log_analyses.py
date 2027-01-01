@@ -48,7 +48,7 @@ class GetLogAnalysesResult:
     @pulumi.getter
     def analyses(self) -> Sequence['outputs.GetLogAnalysesAnalysisResult']:
         """
-        A list of Log Analysis. Each element contains the following attributes:
+        A list of Log Analysis.
         """
         return pulumi.get(self, "analyses")
 

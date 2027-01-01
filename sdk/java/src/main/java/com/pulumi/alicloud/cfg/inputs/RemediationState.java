@@ -31,14 +31,14 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Execution type, valid values: `Manual`, `Automatic`.
+     * Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      * 
      */
     @Import(name="invokeType")
     private @Nullable Output<String> invokeType;
 
     /**
-     * @return Execution type, valid values: `Manual`, `Automatic`.
+     * @return Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      * 
      */
     public Optional<Output<String>> invokeType() {
@@ -46,14 +46,16 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Remediation parameter.
+     * The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      * 
      */
     @Import(name="params")
     private @Nullable Output<String> params;
 
     /**
-     * @return Remediation parameter.
+     * @return The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      * 
      */
     public Optional<Output<String>> params() {
@@ -61,14 +63,14 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Remediation ID.
+     * (String) Remediation ID.
      * 
      */
     @Import(name="remediationId")
     private @Nullable Output<String> remediationId;
 
     /**
-     * @return Remediation ID.
+     * @return (String) Remediation ID.
      * 
      */
     public Optional<Output<String>> remediationId() {
@@ -76,14 +78,14 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      * 
      */
     @Import(name="remediationSourceType")
     private @Nullable Output<String> remediationSourceType;
 
     /**
-     * @return Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * @return Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      * 
      */
     public Optional<Output<String>> remediationSourceType() {
@@ -176,7 +178,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param invokeType Execution type, valid values: `Manual`, `Automatic`.
+         * @param invokeType Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
          * 
          * @return builder
          * 
@@ -187,7 +189,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param invokeType Execution type, valid values: `Manual`, `Automatic`.
+         * @param invokeType Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
          * 
          * @return builder
          * 
@@ -197,7 +199,8 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param params Remediation parameter.
+         * @param params The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+         * - `regionId` - (String) The region ID, for example `{regionId}`.
          * 
          * @return builder
          * 
@@ -208,7 +211,8 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param params Remediation parameter.
+         * @param params The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+         * - `regionId` - (String) The region ID, for example `{regionId}`.
          * 
          * @return builder
          * 
@@ -218,7 +222,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationId Remediation ID.
+         * @param remediationId (String) Remediation ID.
          * 
          * @return builder
          * 
@@ -229,7 +233,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationId Remediation ID.
+         * @param remediationId (String) Remediation ID.
          * 
          * @return builder
          * 
@@ -239,7 +243,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationSourceType Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+         * @param remediationSourceType Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
          * 
          * @return builder
          * 
@@ -250,7 +254,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationSourceType Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+         * @param remediationSourceType Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
          * 
          * @return builder
          * 

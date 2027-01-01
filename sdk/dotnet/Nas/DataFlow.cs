@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.Nas
     public partial class DataFlow : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Data flow.
+        /// (String) The ID of the Data flow.
         /// </summary>
         [Output("dataFlowId")]
         public Output<string> DataFlowId { get; private set; } = null!;
@@ -178,7 +178,9 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        /// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+        /// 
+        /// &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         /// </summary>
         [Output("throughput")]
         public Output<int> Throughput { get; private set; } = null!;
@@ -277,7 +279,9 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        /// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+        /// 
+        /// &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         /// </summary>
         [Input("throughput", required: true)]
         public Input<int> Throughput { get; set; } = null!;
@@ -291,7 +295,7 @@ namespace Pulumi.AliCloud.Nas
     public sealed class DataFlowState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Data flow.
+        /// (String) The ID of the Data flow.
         /// </summary>
         [Input("dataFlowId")]
         public Input<string>? DataFlowId { get; set; }
@@ -344,7 +348,9 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        /// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+        /// 
+        /// &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         /// </summary>
         [Input("throughput")]
         public Input<int>? Throughput { get; set; }

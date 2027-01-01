@@ -125,11 +125,11 @@ export class ResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly clusterSizeResource: pulumi.Output<string>;
     /**
-     * (Available since v1.261.0) The endpoint of the resource group.
+     * (String, Available since v1.261.0) The endpoint of the resource group.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
-     * The time when the resource group was created.
+     * (String) The time when the resource group was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -149,7 +149,7 @@ export class ResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly groupName: pulumi.Output<string>;
     /**
-     * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      */
     declare public readonly groupType: pulumi.Output<string>;
     /**
@@ -173,19 +173,19 @@ export class ResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly nodeNum: pulumi.Output<number>;
     /**
-     * (Available since v1.261.0) The port number of the resource group.
+     * (String, Available since v1.261.0) The port number of the resource group.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
-     * (Available since v1.261.0) The status of the resource group.
+     * (String, Available since v1.261.0) The status of the resource group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The time when the resource group was updated.
+     * (String) The time when the resource group was updated.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
     /**
-     * The database accounts that are associated with the resource group.
+     * (String) The database accounts that are associated with the resource group.
      */
     declare public /*out*/ readonly user: pulumi.Output<string>;
     /**
@@ -271,11 +271,11 @@ export interface ResourceGroupState {
      */
     clusterSizeResource?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.261.0) The endpoint of the resource group.
+     * (String, Available since v1.261.0) The endpoint of the resource group.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
-     * The time when the resource group was created.
+     * (String) The time when the resource group was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -295,7 +295,7 @@ export interface ResourceGroupState {
      */
     groupName?: pulumi.Input<string | undefined>;
     /**
-     * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      */
     groupType?: pulumi.Input<string | undefined>;
     /**
@@ -319,19 +319,19 @@ export interface ResourceGroupState {
      */
     nodeNum?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.261.0) The port number of the resource group.
+     * (String, Available since v1.261.0) The port number of the resource group.
      */
     port?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.261.0) The status of the resource group.
+     * (String, Available since v1.261.0) The status of the resource group.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The time when the resource group was updated.
+     * (String) The time when the resource group was updated.
      */
     updateTime?: pulumi.Input<string | undefined>;
     /**
-     * The database accounts that are associated with the resource group.
+     * (String) The database accounts that are associated with the resource group.
      */
     user?: pulumi.Input<string | undefined>;
     /**
@@ -369,7 +369,7 @@ export interface ResourceGroupArgs {
      */
     groupName: pulumi.Input<string>;
     /**
-     * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      */
     groupType?: pulumi.Input<string | undefined>;
     /**

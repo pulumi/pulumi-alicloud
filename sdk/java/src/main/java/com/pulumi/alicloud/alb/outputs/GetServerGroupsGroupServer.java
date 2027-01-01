@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsGroupServer {
     /**
-     * @return The description of the server.
+     * @return (String) The description of the server.
      * 
      */
     private String description;
     /**
-     * @return The port that is used by the server.
+     * @return (Int) The port that is used by the server.
      * 
      */
     private Integer port;
     /**
-     * @return The ID of the ECS instance, ENI instance or ECI instance.
+     * @return (String) The ID of the ECS instance, ENI instance or ECI instance.
      * 
      */
     private String serverId;
     /**
-     * @return The IP address of the ENI instance when it is in the inclusive ENI mode.
+     * @return (String) The IP address of the ENI instance when it is in the inclusive ENI mode.
      * 
      */
     private String serverIp;
     /**
-     * @return The type of the server. The type of the server.
+     * @return (String) The type of the server. The type of the server.
      * 
      */
     private String serverType;
@@ -42,42 +42,42 @@ public final class GetServerGroupsGroupServer {
      */
     private String status;
     /**
-     * @return The weight of the server.
+     * @return (Int) The weight of the server.
      * 
      */
     private Integer weight;
 
     private GetServerGroupsGroupServer() {}
     /**
-     * @return The description of the server.
+     * @return (String) The description of the server.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The port that is used by the server.
+     * @return (Int) The port that is used by the server.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The ID of the ECS instance, ENI instance or ECI instance.
+     * @return (String) The ID of the ECS instance, ENI instance or ECI instance.
      * 
      */
     public String serverId() {
         return this.serverId;
     }
     /**
-     * @return The IP address of the ENI instance when it is in the inclusive ENI mode.
+     * @return (String) The IP address of the ENI instance when it is in the inclusive ENI mode.
      * 
      */
     public String serverIp() {
         return this.serverIp;
     }
     /**
-     * @return The type of the server. The type of the server.
+     * @return (String) The type of the server. The type of the server.
      * 
      */
     public String serverType() {
@@ -91,7 +91,7 @@ public final class GetServerGroupsGroupServer {
         return this.status;
     }
     /**
-     * @return The weight of the server.
+     * @return (Int) The weight of the server.
      * 
      */
     public Integer weight() {

@@ -72,11 +72,21 @@ export function getPrices(args: GetPricesArgs, opts?: pulumi.InvokeOptions): Pro
  */
 export interface GetPricesArgs {
     /**
-     * This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+     * This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+     *
+     * ```json
+     * {"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"}
+     * ```
+     *
+     * Only flat string values are supported. It conflicts with `desireAttributesJson`.
      */
     desireAttributes?: {[key: string]: string};
     /**
-     * The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloudEssd"}}
+     * The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
+     *
+     * ```json
+     * {"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+     * ```
      */
     desireAttributesJson?: string;
     /**
@@ -177,11 +187,21 @@ export function getPricesOutput(args: GetPricesOutputArgs, opts?: pulumi.InvokeO
  */
 export interface GetPricesOutputArgs {
     /**
-     * This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+     * This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+     *
+     * ```json
+     * {"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"}
+     * ```
+     *
+     * Only flat string values are supported. It conflicts with `desireAttributesJson`.
      */
     desireAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloudEssd"}}
+     * The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
+     *
+     * ```json
+     * {"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+     * ```
      */
     desireAttributesJson?: pulumi.Input<string | undefined>;
     /**

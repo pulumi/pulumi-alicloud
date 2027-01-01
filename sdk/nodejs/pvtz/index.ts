@@ -40,6 +40,11 @@ export const getZones: typeof import("./getZones").getZones = null as any;
 export const getZonesOutput: typeof import("./getZones").getZonesOutput = null as any;
 utilities.lazyLoad(exports, ["getZones","getZonesOutput"], () => require("./getZones"));
 
+export { InboundEndpointArgs, InboundEndpointState } from "./inboundEndpoint";
+export type InboundEndpoint = import("./inboundEndpoint").InboundEndpoint;
+export const InboundEndpoint: typeof import("./inboundEndpoint").InboundEndpoint = null as any;
+utilities.lazyLoad(exports, ["InboundEndpoint"], () => require("./inboundEndpoint"));
+
 export { RuleArgs, RuleState } from "./rule";
 export type Rule = import("./rule").Rule;
 export const Rule: typeof import("./rule").Rule = null as any;
@@ -77,6 +82,8 @@ const _module = {
         switch (type) {
             case "alicloud:pvtz/endpoint:Endpoint":
                 return new Endpoint(name, <any>undefined, { urn })
+            case "alicloud:pvtz/inboundEndpoint:InboundEndpoint":
+                return new InboundEndpoint(name, <any>undefined, { urn })
             case "alicloud:pvtz/rule:Rule":
                 return new Rule(name, <any>undefined, { urn })
             case "alicloud:pvtz/ruleAttachment:RuleAttachment":
@@ -95,6 +102,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "pvtz/endpoint", _module)
+pulumi.runtime.registerResourceModule("alicloud", "pvtz/inboundEndpoint", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pvtz/rule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pvtz/ruleAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pvtz/userVpcAuthorization", _module)

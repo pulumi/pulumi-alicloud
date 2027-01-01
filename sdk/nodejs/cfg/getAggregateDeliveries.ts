@@ -71,11 +71,11 @@ export interface GetAggregateDeliveriesArgs {
  */
 export interface GetAggregateDeliveriesResult {
     /**
-     * The ID of the Aggregator.
+     * (String) The ID of the Aggregator.
      */
     readonly aggregatorId: string;
     /**
-     * A list of Config Aggregate Deliveries. Each element contains the following attributes:
+     * A list of Config Aggregate Deliveries.
      */
     readonly deliveries: outputs.cfg.GetAggregateDeliveriesDelivery[];
     /**
@@ -85,12 +85,12 @@ export interface GetAggregateDeliveriesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Aggregate Delivery names.
+     * (List) A list of Aggregate Delivery names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+     * (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
      */
     readonly status?: number;
 }

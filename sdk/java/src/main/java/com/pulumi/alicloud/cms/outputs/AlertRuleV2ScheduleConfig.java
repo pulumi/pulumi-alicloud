@@ -19,7 +19,7 @@ public final class AlertRuleV2ScheduleConfig {
      */
     private @Nullable Integer intervalSecs;
     /**
-     * @return The scheduling type. Valid values: FIXED and CRON.
+     * @return The scheduling type. Valid values: `FIXED`.
      * 
      */
     private String type;
@@ -33,7 +33,7 @@ public final class AlertRuleV2ScheduleConfig {
         return Optional.ofNullable(this.intervalSecs);
     }
     /**
-     * @return The scheduling type. Valid values: FIXED and CRON.
+     * @return The scheduling type. Valid values: `FIXED`.
      * 
      */
     public String type() {

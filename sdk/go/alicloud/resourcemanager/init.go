@@ -59,6 +59,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ResourceGroupSettings{}
 	case "alicloud:resourcemanager/resourceShare:ResourceShare":
 		r = &ResourceShare{}
+	case "alicloud:resourcemanager/resourceShareAccepter:ResourceShareAccepter":
+		r = &ResourceShareAccepter{}
 	case "alicloud:resourcemanager/role:Role":
 		r = &Role{}
 	case "alicloud:resourcemanager/savedQuery:SavedQuery":
@@ -175,6 +177,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"resourcemanager/resourceShare",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"resourcemanager/resourceShareAccepter",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

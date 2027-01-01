@@ -27,9 +27,9 @@ class TrafficQosArgs:
         The set of arguments for constructing a TrafficQos resource.
 
         :param pulumi.Input[_builtins.str] qos_description: The description of the QoS policy.
-               The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `256` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] qos_name: The name of the QoS policy.
-               The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `128` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -47,7 +47,7 @@ class TrafficQosArgs:
     def qos_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the QoS policy.
-        The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+        The length is `0` to `256` characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "qos_description")
 
@@ -60,7 +60,7 @@ class TrafficQosArgs:
     def qos_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the QoS policy.
-        The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+        The length is `0` to `128` characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "qos_name")
 
@@ -105,11 +105,11 @@ class _TrafficQosState:
         Input properties used for looking up and filtering TrafficQos resources.
 
         :param pulumi.Input[_builtins.str] qos_description: The description of the QoS policy.
-               The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `256` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] qos_name: The name of the QoS policy.
-               The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `128` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the QoS policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the QoS policy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         if qos_description is not None:
@@ -128,7 +128,7 @@ class _TrafficQosState:
     def qos_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the QoS policy.
-        The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+        The length is `0` to `256` characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "qos_description")
 
@@ -141,7 +141,7 @@ class _TrafficQosState:
     def qos_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the QoS policy.
-        The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+        The length is `0` to `128` characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "qos_name")
 
@@ -165,7 +165,7 @@ class _TrafficQosState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the QoS policy.
+        (String) The status of the QoS policy.
         """
         return pulumi.get(self, "status")
 
@@ -237,9 +237,9 @@ class TrafficQos(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] qos_description: The description of the QoS policy.
-               The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `256` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] qos_name: The name of the QoS policy.
-               The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `128` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -342,11 +342,11 @@ class TrafficQos(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] qos_description: The description of the QoS policy.
-               The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `256` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] qos_name: The name of the QoS policy.
-               The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+               The length is `0` to `128` characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the QoS policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the QoS policy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -381,7 +381,7 @@ class TrafficQos(pulumi.CustomResource):
     def qos_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the QoS policy.
-        The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+        The length is `0` to `256` characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "qos_description")
 
@@ -390,7 +390,7 @@ class TrafficQos(pulumi.CustomResource):
     def qos_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The name of the QoS policy.
-        The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+        The length is `0` to `128` characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "qos_name")
 
@@ -406,7 +406,7 @@ class TrafficQos(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the QoS policy.
+        (String) The status of the QoS policy.
         """
         return pulumi.get(self, "status")
 

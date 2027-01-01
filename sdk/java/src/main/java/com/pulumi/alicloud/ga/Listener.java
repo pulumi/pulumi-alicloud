@@ -40,10 +40,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.ga.Accelerator;
  * import com.pulumi.alicloud.ga.AcceleratorArgs;
- * import com.pulumi.alicloud.ga.BandwidthPackage;
- * import com.pulumi.alicloud.ga.BandwidthPackageArgs;
- * import com.pulumi.alicloud.ga.BandwidthPackageAttachment;
- * import com.pulumi.alicloud.ga.BandwidthPackageAttachmentArgs;
  * import com.pulumi.alicloud.ga.Listener;
  * import com.pulumi.alicloud.ga.ListenerArgs;
  * import com.pulumi.alicloud.ga.inputs.ListenerPortRangeArgs;
@@ -61,27 +57,12 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var default_ = new Accelerator("default", AcceleratorArgs.builder()
- *             .duration(1)
- *             .autoUseCoupon(true)
- *             .spec("1")
- *             .build());
- * 
- *         var defaultBandwidthPackage = new BandwidthPackage("defaultBandwidthPackage", BandwidthPackageArgs.builder()
- *             .bandwidth(100)
- *             .type("Basic")
- *             .bandwidthType("Basic")
+ *             .bandwidthBillingType("CDT")
  *             .paymentType("PayAsYouGo")
- *             .billingType("PayBy95")
- *             .ratio(30)
- *             .build());
- * 
- *         var defaultBandwidthPackageAttachment = new BandwidthPackageAttachment("defaultBandwidthPackageAttachment", BandwidthPackageAttachmentArgs.builder()
- *             .acceleratorId(default_.id())
- *             .bandwidthPackageId(defaultBandwidthPackage.id())
  *             .build());
  * 
  *         var defaultListener = new Listener("defaultListener", ListenerArgs.builder()
- *             .acceleratorId(defaultBandwidthPackageAttachment.acceleratorId())
+ *             .acceleratorId(default_.id())
  *             .portRanges(ListenerPortRangeArgs.builder()
  *                 .fromPort(80)
  *                 .toPort(80)
@@ -122,6 +103,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     }
     /**
      * The certificates of the listener. See `certificates` below.
+     * 
      * &gt; **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
      * 
      */
@@ -130,6 +112,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The certificates of the listener. See `certificates` below.
+     * 
      * &gt; **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
      * 
      */
@@ -184,6 +167,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     }
     /**
      * The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+     * 
      * &gt; **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
      * 
      */
@@ -192,6 +176,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+     * 
      * &gt; **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
      * 
      */
@@ -252,6 +237,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     }
     /**
      * The portRanges of the listener. See `portRanges` below.
+     * 
      * &gt; **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
      * 
      */
@@ -260,6 +246,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The portRanges of the listener. See `portRanges` below.
+     * 
      * &gt; **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
      * 
      */
@@ -296,6 +283,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     }
     /**
      * The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+     * 
      * &gt; **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
      * 
      */
@@ -304,6 +292,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+     * 
      * &gt; **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
      * 
      */
@@ -311,28 +300,32 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.requestTimeout;
     }
     /**
-     * The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+     * The ID of the security policy.
+     * 
+     * &gt; **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
      * 
      */
     @Export(name="securityPolicyId", refs={String.class}, tree="[0]")
     private Output<String> securityPolicyId;
 
     /**
-     * @return The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+     * @return The ID of the security policy.
+     * 
+     * &gt; **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
      * 
      */
     public Output<String> securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the listener.
+     * @return (String) The status of the listener.
      * 
      */
     public Output<String> status() {

@@ -18,7 +18,7 @@ import (
 //
 // > **NOTE:** Available since v1.279.0.
 //
-// > **Note:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
+// > **NOTE:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
 //
 // ## Example Usage
 //
@@ -39,7 +39,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "tf-example"
+//			name := "tf-example-si"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -113,10 +113,6 @@ import (
 // 6. **ForceNew Parameters**: Most parameters (`stackGroupName`, `regionIds`, `accountIds`, `disableRollback`, `deploymentOptions`) require resource recreation if modified. `parameterOverrides`, `operationPreferences`, `timeoutInMinutes`, `operationDescription`, and `deploymentTargets` support in-place updates.
 //
 // 7. **Empty Results**: If your deployment targets result in no stack instances being created (e.g., targeting an empty folder), the `stackInstances` attribute will be an empty list. This is expected behavior and does not indicate an error.
-//
-// ## Import
-//
-// ROS Stack Instances cannot be imported.
 type StackInstances struct {
 	pulumi.CustomResourceState
 
@@ -138,11 +134,11 @@ type StackInstances struct {
 	ParameterOverrides StackInstancesParameterOverrideArrayOutput `pulumi:"parameterOverrides"`
 	// List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
 	RegionIds pulumi.StringArrayOutput `pulumi:"regionIds"`
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringOutput `pulumi:"stackGroupName"`
 	// A list of stack instances with their latest operation tracking information. See `stackInstances` below.
 	StackInstances StackInstancesStackInstanceArrayOutput `pulumi:"stackInstances"`
-	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
 	TimeoutInMinutes pulumi.IntPtrOutput `pulumi:"timeoutInMinutes"`
 }
 
@@ -207,11 +203,11 @@ type stackInstancesState struct {
 	ParameterOverrides []StackInstancesParameterOverride `pulumi:"parameterOverrides"`
 	// List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
 	RegionIds []string `pulumi:"regionIds"`
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName *string `pulumi:"stackGroupName"`
 	// A list of stack instances with their latest operation tracking information. See `stackInstances` below.
 	StackInstances []StackInstancesStackInstance `pulumi:"stackInstances"`
-	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
 	TimeoutInMinutes *int `pulumi:"timeoutInMinutes"`
 }
 
@@ -234,11 +230,11 @@ type StackInstancesState struct {
 	ParameterOverrides StackInstancesParameterOverrideArrayInput
 	// List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
 	RegionIds pulumi.StringArrayInput
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringPtrInput
 	// A list of stack instances with their latest operation tracking information. See `stackInstances` below.
 	StackInstances StackInstancesStackInstanceArrayInput
-	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
 	TimeoutInMinutes pulumi.IntPtrInput
 }
 
@@ -271,9 +267,9 @@ type stackInstancesArgs struct {
 	ParameterOverrides []StackInstancesParameterOverride `pulumi:"parameterOverrides"`
 	// List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
 	RegionIds []string `pulumi:"regionIds"`
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName string `pulumi:"stackGroupName"`
-	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
 	TimeoutInMinutes *int `pulumi:"timeoutInMinutes"`
 }
 
@@ -297,9 +293,9 @@ type StackInstancesArgs struct {
 	ParameterOverrides StackInstancesParameterOverrideArrayInput
 	// List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
 	RegionIds pulumi.StringArrayInput
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringInput
-	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+	// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
 	TimeoutInMinutes pulumi.IntPtrInput
 }
 
@@ -432,7 +428,7 @@ func (o StackInstancesOutput) RegionIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *StackInstances) pulumi.StringArrayOutput { return v.RegionIds }).(pulumi.StringArrayOutput)
 }
 
-// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 func (o StackInstancesOutput) StackGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *StackInstances) pulumi.StringOutput { return v.StackGroupName }).(pulumi.StringOutput)
 }
@@ -442,7 +438,7 @@ func (o StackInstancesOutput) StackInstances() StackInstancesStackInstanceArrayO
 	return o.ApplyT(func(v *StackInstances) StackInstancesStackInstanceArrayOutput { return v.StackInstances }).(StackInstancesStackInstanceArrayOutput)
 }
 
-// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
 func (o StackInstancesOutput) TimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StackInstances) pulumi.IntPtrOutput { return v.TimeoutInMinutes }).(pulumi.IntPtrOutput)
 }

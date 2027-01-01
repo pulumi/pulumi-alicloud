@@ -12,66 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceTypesInstanceType {
     /**
-     * @return The cpu core count of the current instance type.
+     * @return (Int) The cpu core count of the current instance type.
      * 
      */
     private Integer cpuCoreCount;
     /**
-     * @return The default resolution of the current instance type.
+     * @return (String) The default resolution of the current instance type.
      * 
      */
     private String defaultResolution;
     /**
-     * @return The list of available instance type.
+     * @return (String) The list of available instance type.
      * 
      */
     private String instanceType;
+    /**
+     * @return (String) The family of the current instance type.
+     * 
+     */
     private String instanceTypeFamily;
     /**
-     * @return The name of the current instance type.
+     * @return (String) The name of the current instance type.
      * 
      */
     private String name;
     /**
-     * @return The English name of the current instance type.
+     * @return (String) The English name of the current instance type.
      * 
      */
     private String nameEn;
 
     private GetInstanceTypesInstanceType() {}
     /**
-     * @return The cpu core count of the current instance type.
+     * @return (Int) The cpu core count of the current instance type.
      * 
      */
     public Integer cpuCoreCount() {
         return this.cpuCoreCount;
     }
     /**
-     * @return The default resolution of the current instance type.
+     * @return (String) The default resolution of the current instance type.
      * 
      */
     public String defaultResolution() {
         return this.defaultResolution;
     }
     /**
-     * @return The list of available instance type.
+     * @return (String) The list of available instance type.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
+    /**
+     * @return (String) The family of the current instance type.
+     * 
+     */
     public String instanceTypeFamily() {
         return this.instanceTypeFamily;
     }
     /**
-     * @return The name of the current instance type.
+     * @return (String) The name of the current instance type.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The English name of the current instance type.
+     * @return (String) The English name of the current instance type.
      * 
      */
     public String nameEn() {

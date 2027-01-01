@@ -169,12 +169,12 @@ class _BasicEndpointState:
         :param pulumi.Input[_builtins.str] basic_endpoint_name: The name of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_address: The address of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_group_id: The ID of the Basic Endpoint Group.
-        :param pulumi.Input[_builtins.str] endpoint_id: The ID of the Basic Endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_id: (String) The ID of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_sub_address: The sub address of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_sub_address_type: The sub address type of the Basic Endpoint. Valid values: `primary`, `secondary`.
         :param pulumi.Input[_builtins.str] endpoint_type: The type of the Basic Endpoint. Valid values: `ENI`, `SLB`, `ECS` and `NLB`.
         :param pulumi.Input[_builtins.str] endpoint_zone_id: The zone id of the Basic Endpoint.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Endpoint.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -249,7 +249,7 @@ class _BasicEndpointState:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Basic Endpoint.
+        (String) The ID of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -309,7 +309,7 @@ class _BasicEndpointState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Basic Endpoint.
+        (String) The status of the Basic Endpoint.
         """
         return pulumi.get(self, "status")
 
@@ -571,12 +571,12 @@ class BasicEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] basic_endpoint_name: The name of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_address: The address of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_group_id: The ID of the Basic Endpoint Group.
-        :param pulumi.Input[_builtins.str] endpoint_id: The ID of the Basic Endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_id: (String) The ID of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_sub_address: The sub address of the Basic Endpoint.
         :param pulumi.Input[_builtins.str] endpoint_sub_address_type: The sub address type of the Basic Endpoint. Valid values: `primary`, `secondary`.
         :param pulumi.Input[_builtins.str] endpoint_type: The type of the Basic Endpoint. Valid values: `ENI`, `SLB`, `ECS` and `NLB`.
         :param pulumi.Input[_builtins.str] endpoint_zone_id: The zone id of the Basic Endpoint.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -656,7 +656,7 @@ class BasicEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Basic Endpoint.
+        (String) The ID of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -696,7 +696,7 @@ class BasicEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Basic Endpoint.
+        (String) The status of the Basic Endpoint.
         """
         return pulumi.get(self, "status")
 

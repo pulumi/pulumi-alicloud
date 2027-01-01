@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmResult
     {
         /// <summary>
-        /// KMS key ID.
+        /// (String) KMS key ID.
         /// </summary>
         public readonly string KeyId;
 

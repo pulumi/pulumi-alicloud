@@ -32,14 +32,14 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the EIP instance.
+     * (String) The creation time of the EIP instance.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the EIP instance.
+     * @return (String) The creation time of the EIP instance.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -92,14 +92,14 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * @return The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -122,14 +122,14 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * @return The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -137,14 +137,14 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the EIP.
+     * @return (String) The status of the EIP.
      * 
      */
     public Optional<Output<String>> status() {
@@ -205,7 +205,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the EIP instance.
+         * @param createTime (String) The creation time of the EIP instance.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the EIP instance.
+         * @param createTime (String) The creation time of the EIP instance.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`.
+         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`.
+         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the EIP.
+         * @param status (String) The status of the EIP.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class EipState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the EIP.
+         * @param status (String) The status of the EIP.
          * 
          * @return builder
          * 

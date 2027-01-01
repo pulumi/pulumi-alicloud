@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetManagedKubernetesClustersClusterResult
     {
         /// <summary>
-        /// The ID of availability zone.
+        /// (String) The ID of availability zone.
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetManagedKubernetesClustersClusterConnectionResult> Connections;
         /// <summary>
-        /// ID of the node.
+        /// (String) ID of the node.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Node name.
+        /// (String) Node name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of nat gateway used to launch kubernetes cluster.
+        /// (String) The ID of nat gateway used to launch kubernetes cluster.
         /// </summary>
         public readonly string NatGatewayId;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly Outputs.GetManagedKubernetesClustersClusterRrsaConfigResult RrsaConfig;
         /// <summary>
-        /// The ID of security group where the current cluster worker node is located.
+        /// (String) The ID of security group where the current cluster worker node is located.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// (Available since v1.245.0) The state of cluster.
+        /// (String, Available since v1.245.0) The state of cluster.
         /// </summary>
         public readonly string State;
         /// <summary>
-        /// The ID of VPC where the current cluster is located.
+        /// (String) The ID of VPC where the current cluster is located.
         /// </summary>
         public readonly string VpcId;
         /// <summary>

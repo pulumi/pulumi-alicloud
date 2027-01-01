@@ -270,9 +270,11 @@ import javax.annotation.Nullable;
  * 
  * ### Deleting `alicloud.amqp.Instance` or removing it from your configuration
  * 
- * The `alicloud.amqp.Instance` resource allows you to manage  `paymentType = &#34;PayAsYouGo&#34;`  instance, but Terraform cannot destroy it.
- * Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Instance.
- * You can resume managing the subscription instance via the AlibabaCloud Console.
+ * This resource supports destroying both post-paid and subscription instances. Post-paid instances (`paymentType = &#34;PayAsYouGo&#34;`, including Serverless instances) are released through the `amqp-open DeleteInstance` API, and subscription (`paymentType = &#34;Subscription&#34;`) instances are unsubscribed through the BSS `RefundInstance` API. Deleting the resource or removing it from your configuration removes it from your state file and releases the instance; Terraform waits until the instance no longer exists before completing.
+ * 
+ * &gt; **NOTE:** To keep the instance managed outside of Terraform without releasing it, use `lifecycle { preventDestroy = true }` or `terraform state rm` instead of removing the resource block; simply removing the block releases the instance.
+ * 
+ * &gt; **NOTE:** Unsubscribing a subscription instance is subject to BSS business rules (for example, an existing refunding order blocks a new refund) and may take longer than the default `delete` timeout (5 minutes, of which 3 minutes are a fixed initial delay before polling). If the refund is slow to take effect, raise `timeouts { delete = ... }` accordingly. Destroy is idempotent: re-running destroy after the instance is already released or the refund order already exists succeeds without error.
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
@@ -316,14 +318,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The time when the order was created. Unix timestamp, to millisecond level.
+     * (String) The time when the order was created. Unix timestamp, to millisecond level.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the order was created. Unix timestamp, to millisecond level.
+     * @return (String) The time when the order was created. Unix timestamp, to millisecond level.
      * 
      */
     public Output<String> createTime() {
@@ -381,11 +383,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * &gt; **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = &#34;PayAsYouGo&#34;` and choose `serverlessChargeType = &#34;onDemand&#34;` or `serverlessChargeType = &#34;provisioned&#34;`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
@@ -393,11 +390,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * &gt; **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = &#34;PayAsYouGo&#34;` and choose `serverlessChargeType = &#34;onDemand&#34;` or `serverlessChargeType = &#34;provisioned&#34;`.
      * 
      */
     public Output<String> instanceType() {
@@ -475,8 +467,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      * 
      */
     @Export(name="modifyType", refs={String.class}, tree="[0]")
@@ -484,8 +476,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      * 
      */
     public Output<Optional<String>> modifyType() {
@@ -493,8 +485,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
@@ -502,8 +494,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      * 
      */
     public Output<String> paymentType() {
@@ -524,14 +516,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * Prepaid cycle units. Value: Month, Year.
+     * Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      * 
      */
     @Export(name="periodCycle", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodCycle;
 
     /**
-     * @return Prepaid cycle units. Value: Month, Year.
+     * @return Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      * 
      */
     public Output<Optional<String>> periodCycle() {
@@ -580,42 +572,46 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.renewalDuration;
     }
     /**
-     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      * 
      */
     @Export(name="renewalDurationUnit", refs={String.class}, tree="[0]")
     private Output<String> renewalDurationUnit;
 
     /**
-     * @return Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * @return Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      * 
      */
     public Output<String> renewalDurationUnit() {
         return this.renewalDurationUnit;
     }
     /**
-     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      * 
      */
     @Export(name="renewalStatus", refs={String.class}, tree="[0]")
     private Output<String> renewalStatus;
 
     /**
-     * @return The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * @return The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      * 
      */
     public Output<String> renewalStatus() {
         return this.renewalStatus;
     }
     /**
-     * The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * The ID of the security group.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `securityGroupId` is required.
      * 
      */
     @Export(name="securityGroupId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> securityGroupId;
 
     /**
-     * @return The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * @return The ID of the security group.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `securityGroupId` is required.
      * 
      */
     public Output<Optional<String>> securityGroupId() {
@@ -650,14 +646,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.serverlessSwitch;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
@@ -734,28 +730,36 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.tracingStorageTime;
     }
     /**
-     * The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * The ID of the VPC.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vpcId` is required.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> vpcId;
 
     /**
-     * @return The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * @return The ID of the VPC.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vpcId` is required.
      * 
      */
     public Output<Optional<String>> vpcId() {
         return Codegen.optional(this.vpcId);
     }
     /**
-     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
      * 
      */
     @Export(name="vswitchIds", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> vswitchIds;
 
     /**
-     * @return The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * @return The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
      * 
      */
     public Output<Optional<List<String>>> vswitchIds() {

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetSourcesSourceResult
     {
         /// <summary>
-        /// The reason for the association status.
+        /// (String) The reason for the association status.
         /// </summary>
         public readonly string AssociationReason;
         /// <summary>
-        /// The association status of the source.
+        /// (String) The association status of the source.
         /// </summary>
         public readonly string AssociationStatus;
         /// <summary>
-        /// The creation timestamp of the source.
+        /// (Int) The creation timestamp of the source.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The ID of the source.
+        /// (String) The ID of the source.
         /// </summary>
         public readonly string SourceId;
         /// <summary>
-        /// The name of the source.
+        /// (String) The name of the source.
         /// </summary>
         public readonly string SourceName;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The update timestamp of the source.
+        /// (Int) The update timestamp of the source.
         /// </summary>
         public readonly int UpdateTime;
 

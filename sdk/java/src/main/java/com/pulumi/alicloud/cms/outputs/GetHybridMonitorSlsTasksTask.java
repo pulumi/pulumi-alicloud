@@ -21,87 +21,87 @@ public final class GetHybridMonitorSlsTasksTask {
      */
     private List<GetHybridMonitorSlsTasksTaskAttachLabel> attachLabels;
     /**
-     * @return The interval between the cloud monitoring plug-in collecting host monitoring data.
+     * @return (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
      * 
      */
     private Integer collectInterval;
     /**
-     * @return The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+     * @return (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
      * 
      */
     private String collectTargetEndpoint;
     /**
-     * @return When the cloud monitor Agent collects, the relative path of the collection.
+     * @return (String) When the cloud monitor Agent collects, the relative path of the collection.
      * 
      */
     private String collectTargetPath;
     /**
-     * @return The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+     * @return (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
      * 
      */
     private String collectTargetType;
     /**
-     * @return The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+     * @return (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
      * 
      */
     private Integer collectTimout;
     /**
-     * @return Create the timestamp of the monitoring task. Unit: milliseconds.
+     * @return (String) Create the timestamp of the monitoring task. Unit: milliseconds.
      * 
      */
     private String createTime;
     /**
-     * @return Monitoring task description.
+     * @return (String) Monitoring task description.
      * 
      */
     private String description;
     /**
-     * @return Additional information for the instance.
+     * @return (String) Additional information for the instance.
      * 
      */
     private String extraInfo;
     /**
-     * @return The ID of the application Group.
+     * @return (String) The ID of the application Group.
      * 
      */
     private String groupId;
     /**
-     * @return The ID of the monitoring task.
+     * @return (String) The ID of the monitoring task.
      * 
      */
     private String hybridMonitorSlsTaskId;
     /**
-     * @return The ID of the Hybrid Monitor Sls Task.
+     * @return (String) The ID of the Hybrid Monitor Sls Task.
      * 
      */
     private String id;
     /**
-     * @return A list of instances where monitoring data is collected in batches.
+     * @return (List) A list of instances where monitoring data is collected in batches.
      * 
      */
     private List<String> instances;
     /**
-     * @return The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+     * @return (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
      * 
      */
     private String logFilePath;
     /**
-     * @return Local Log Monitoring and calculation method.
+     * @return (String) Local Log Monitoring and calculation method.
      * 
      */
     private String logProcess;
     /**
-     * @return The sample on-premises log.
+     * @return (String) The sample on-premises log.
      * 
      */
     private String logSample;
     /**
-     * @return The local log data is divided according to different matching patterns.
+     * @return (String) The local log data is divided according to different matching patterns.
      * 
      */
     private String logSplit;
     /**
-     * @return The filter condition of the instance of the monitoring task.
+     * @return (String) The filter condition of the instance of the monitoring task.
      * 
      */
     private String matchExpressRelation;
@@ -111,17 +111,17 @@ public final class GetHybridMonitorSlsTasksTask {
      */
     private List<GetHybridMonitorSlsTasksTaskMatchExpress> matchExpresses;
     /**
-     * @return The namespace to which the host belongs.
+     * @return The name of the namespace.
      * 
      */
     private String namespace;
     /**
-     * @return The network type of the host.
+     * @return (String) The network type of the host.
      * 
      */
     private String networkType;
     /**
-     * @return The configurations of the logs that are imported from Log Service.
+     * @return (String) The configurations of the logs that are imported from Log Service.
      * 
      */
     private String slsProcess;
@@ -131,20 +131,24 @@ public final class GetHybridMonitorSlsTasksTask {
      */
     private List<GetHybridMonitorSlsTasksTaskSlsProcessConfig> slsProcessConfigs;
     /**
-     * @return The name of the metric import task.
+     * @return (String) The name of the metric import task.
      * 
      */
     private String taskName;
     /**
-     * @return Monitoring Task type.
+     * @return (String) Monitoring Task type.
      * 
      */
     private String taskType;
     /**
-     * @return The region where the host resides.
+     * @return (String) The region where the host resides.
      * 
      */
     private String uploadRegion;
+    /**
+     * @return (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+     * 
+     */
     private String yarmConfig;
 
     private GetHybridMonitorSlsTasksTask() {}
@@ -156,119 +160,119 @@ public final class GetHybridMonitorSlsTasksTask {
         return this.attachLabels;
     }
     /**
-     * @return The interval between the cloud monitoring plug-in collecting host monitoring data.
+     * @return (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
      * 
      */
     public Integer collectInterval() {
         return this.collectInterval;
     }
     /**
-     * @return The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+     * @return (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
      * 
      */
     public String collectTargetEndpoint() {
         return this.collectTargetEndpoint;
     }
     /**
-     * @return When the cloud monitor Agent collects, the relative path of the collection.
+     * @return (String) When the cloud monitor Agent collects, the relative path of the collection.
      * 
      */
     public String collectTargetPath() {
         return this.collectTargetPath;
     }
     /**
-     * @return The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+     * @return (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
      * 
      */
     public String collectTargetType() {
         return this.collectTargetType;
     }
     /**
-     * @return The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+     * @return (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
      * 
      */
     public Integer collectTimout() {
         return this.collectTimout;
     }
     /**
-     * @return Create the timestamp of the monitoring task. Unit: milliseconds.
+     * @return (String) Create the timestamp of the monitoring task. Unit: milliseconds.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Monitoring task description.
+     * @return (String) Monitoring task description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Additional information for the instance.
+     * @return (String) Additional information for the instance.
      * 
      */
     public String extraInfo() {
         return this.extraInfo;
     }
     /**
-     * @return The ID of the application Group.
+     * @return (String) The ID of the application Group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The ID of the monitoring task.
+     * @return (String) The ID of the monitoring task.
      * 
      */
     public String hybridMonitorSlsTaskId() {
         return this.hybridMonitorSlsTaskId;
     }
     /**
-     * @return The ID of the Hybrid Monitor Sls Task.
+     * @return (String) The ID of the Hybrid Monitor Sls Task.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return A list of instances where monitoring data is collected in batches.
+     * @return (List) A list of instances where monitoring data is collected in batches.
      * 
      */
     public List<String> instances() {
         return this.instances;
     }
     /**
-     * @return The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+     * @return (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
      * 
      */
     public String logFilePath() {
         return this.logFilePath;
     }
     /**
-     * @return Local Log Monitoring and calculation method.
+     * @return (String) Local Log Monitoring and calculation method.
      * 
      */
     public String logProcess() {
         return this.logProcess;
     }
     /**
-     * @return The sample on-premises log.
+     * @return (String) The sample on-premises log.
      * 
      */
     public String logSample() {
         return this.logSample;
     }
     /**
-     * @return The local log data is divided according to different matching patterns.
+     * @return (String) The local log data is divided according to different matching patterns.
      * 
      */
     public String logSplit() {
         return this.logSplit;
     }
     /**
-     * @return The filter condition of the instance of the monitoring task.
+     * @return (String) The filter condition of the instance of the monitoring task.
      * 
      */
     public String matchExpressRelation() {
@@ -282,21 +286,21 @@ public final class GetHybridMonitorSlsTasksTask {
         return this.matchExpresses;
     }
     /**
-     * @return The namespace to which the host belongs.
+     * @return The name of the namespace.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return The network type of the host.
+     * @return (String) The network type of the host.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The configurations of the logs that are imported from Log Service.
+     * @return (String) The configurations of the logs that are imported from Log Service.
      * 
      */
     public String slsProcess() {
@@ -310,26 +314,30 @@ public final class GetHybridMonitorSlsTasksTask {
         return this.slsProcessConfigs;
     }
     /**
-     * @return The name of the metric import task.
+     * @return (String) The name of the metric import task.
      * 
      */
     public String taskName() {
         return this.taskName;
     }
     /**
-     * @return Monitoring Task type.
+     * @return (String) Monitoring Task type.
      * 
      */
     public String taskType() {
         return this.taskType;
     }
     /**
-     * @return The region where the host resides.
+     * @return (String) The region where the host resides.
      * 
      */
     public String uploadRegion() {
         return this.uploadRegion;
     }
+    /**
+     * @return (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+     * 
+     */
     public String yarmConfig() {
         return this.yarmConfig;
     }

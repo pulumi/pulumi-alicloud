@@ -217,11 +217,11 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetTlsInspectCaCertificatesResult
     {
         /// <summary>
-        /// CA certificate ID
+        /// (String) CA certificate ID
         /// </summary>
         public readonly string? CaCertId;
         /// <summary>
-        /// A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+        /// A list of Tls Inspect Ca Certificate Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTlsInspectCaCertificatesCertificateResult> Certificates;
         /// <summary>
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Tls Inspect Ca Certificate IDs.
+        /// (List) A list of Tls Inspect Ca Certificate IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

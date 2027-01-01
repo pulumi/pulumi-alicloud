@@ -13,57 +13,57 @@ import java.util.Objects;
 @CustomType
 public final class GetVbrPconnAssociationsAssociation {
     /**
-     * @return The circuit code provided by the operator for the physical connection.
+     * @return (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     private String circuitCode;
     /**
-     * @return Whether IPv6 is enabled.
+     * @return (Bool) Whether IPv6 is enabled.
      * 
      */
     private Boolean enableIpv6;
     /**
-     * @return The ID of the Vbr Pconn Association.
+     * @return (String) The ID of the Vbr Pconn Association.
      * 
      */
     private String id;
     /**
-     * @return The Alibaba cloud IP address of the VBR instance.
+     * @return (String) The Alibaba cloud IP address of the VBR instance.
      * 
      */
     private String localGatewayIp;
     /**
-     * @return The IPv6 address on the Alibaba Cloud side of the VBR instance.
+     * @return (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
      * 
      */
     private String localIpv6GatewayIp;
     /**
-     * @return The client IP address of the VBR instance.
+     * @return (String) The client IP address of the VBR instance.
      * 
      */
     private String peerGatewayIp;
     /**
-     * @return The IPv6 address of the client side of the VBR instance.
+     * @return (String) The IPv6 address of the client side of the VBR instance.
      * 
      */
     private String peerIpv6GatewayIp;
     /**
-     * @return The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+     * @return (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
      * 
      */
     private String peeringIpv6SubnetMask;
     /**
-     * @return The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+     * @return (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
      * 
      */
     private String peeringSubnetMask;
     /**
-     * @return The ID of the leased line instance.
+     * @return (String) The ID of the leased line instance.
      * 
      */
     private String physicalConnectionId;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
@@ -73,84 +73,84 @@ public final class GetVbrPconnAssociationsAssociation {
      */
     private String vbrId;
     /**
-     * @return VLAN ID of the VBR.
+     * @return (Int) VLAN ID of the VBR.
      * 
      */
     private Integer vlanId;
 
     private GetVbrPconnAssociationsAssociation() {}
     /**
-     * @return The circuit code provided by the operator for the physical connection.
+     * @return (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     public String circuitCode() {
         return this.circuitCode;
     }
     /**
-     * @return Whether IPv6 is enabled.
+     * @return (Bool) Whether IPv6 is enabled.
      * 
      */
     public Boolean enableIpv6() {
         return this.enableIpv6;
     }
     /**
-     * @return The ID of the Vbr Pconn Association.
+     * @return (String) The ID of the Vbr Pconn Association.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Alibaba cloud IP address of the VBR instance.
+     * @return (String) The Alibaba cloud IP address of the VBR instance.
      * 
      */
     public String localGatewayIp() {
         return this.localGatewayIp;
     }
     /**
-     * @return The IPv6 address on the Alibaba Cloud side of the VBR instance.
+     * @return (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
      * 
      */
     public String localIpv6GatewayIp() {
         return this.localIpv6GatewayIp;
     }
     /**
-     * @return The client IP address of the VBR instance.
+     * @return (String) The client IP address of the VBR instance.
      * 
      */
     public String peerGatewayIp() {
         return this.peerGatewayIp;
     }
     /**
-     * @return The IPv6 address of the client side of the VBR instance.
+     * @return (String) The IPv6 address of the client side of the VBR instance.
      * 
      */
     public String peerIpv6GatewayIp() {
         return this.peerIpv6GatewayIp;
     }
     /**
-     * @return The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+     * @return (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
      * 
      */
     public String peeringIpv6SubnetMask() {
         return this.peeringIpv6SubnetMask;
     }
     /**
-     * @return The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+     * @return (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
      * 
      */
     public String peeringSubnetMask() {
         return this.peeringSubnetMask;
     }
     /**
-     * @return The ID of the leased line instance.
+     * @return (String) The ID of the leased line instance.
      * 
      */
     public String physicalConnectionId() {
         return this.physicalConnectionId;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {
@@ -164,7 +164,7 @@ public final class GetVbrPconnAssociationsAssociation {
         return this.vbrId;
     }
     /**
-     * @return VLAN ID of the VBR.
+     * @return (Int) VLAN ID of the VBR.
      * 
      */
     public Integer vlanId() {

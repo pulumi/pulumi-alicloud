@@ -38,9 +38,9 @@ class ClickHouseEnterpriseDbClusterArgs:
 
         :param pulumi.Input[_builtins.str] description: Cluster description.
         :param pulumi.Input[Sequence[pulumi.Input['ClickHouseEnterpriseDbClusterMultiZoneArgs']]] multi_zones: The multi-zone configuration. See `multi_zones` below.
-        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         :param pulumi.Input[_builtins.int] node_scale_max: Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
-        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID of the cluster.
         :param pulumi.Input[_builtins.str] scale_max: The maximum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
         :param pulumi.Input[_builtins.str] scale_min: The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
@@ -102,7 +102,7 @@ class ClickHouseEnterpriseDbClusterArgs:
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         """
         return pulumi.get(self, "node_count")
 
@@ -126,7 +126,7 @@ class ClickHouseEnterpriseDbClusterArgs:
     @pulumi.getter(name="nodeScaleMin")
     def node_scale_min(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         """
         return pulumi.get(self, "node_scale_min")
 
@@ -249,26 +249,26 @@ class _ClickHouseEnterpriseDbClusterState:
         """
         Input properties used for looking up and filtering ClickHouseEnterpriseDbCluster resources.
 
-        :param pulumi.Input[_builtins.str] category: Instance type.
-        :param pulumi.Input[_builtins.str] charge_type: The billing method.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_ids: List of computing group IDs.
-        :param pulumi.Input[_builtins.str] create_time: The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] category: (String) Instance type.
+        :param pulumi.Input[_builtins.str] charge_type: (String) The billing method.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_ids: (List) List of computing group IDs.
+        :param pulumi.Input[_builtins.str] create_time: (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
         :param pulumi.Input[_builtins.str] description: Cluster description.
         :param pulumi.Input[Sequence[pulumi.Input['ClickHouseEnterpriseDbClusterEndpointArgs']]] endpoints: List of endpoint details.
-        :param pulumi.Input[_builtins.str] engine_minor_version: The minor version number of the cluster engine.
-        :param pulumi.Input[_builtins.str] instance_network_type: Network type of the instance.
+        :param pulumi.Input[_builtins.str] engine_minor_version: (String) The minor version number of the cluster engine.
+        :param pulumi.Input[_builtins.str] instance_network_type: (String) Network type of the instance.
         :param pulumi.Input[Sequence[pulumi.Input['ClickHouseEnterpriseDbClusterMultiZoneArgs']]] multi_zones: The multi-zone configuration. See `multi_zones` below.
-        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         :param pulumi.Input[_builtins.int] node_scale_max: Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
-        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: 4–32.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID of the cluster.
         :param pulumi.Input[_builtins.str] scale_max: The maximum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
         :param pulumi.Input[_builtins.str] scale_min: The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
-        :param pulumi.Input[_builtins.str] status: The instance status.
-        :param pulumi.Input[_builtins.str] storage_quota: Pre-purchased storage capacity (GB).
-        :param pulumi.Input[_builtins.int] storage_size: The storage capacity.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type.
+        :param pulumi.Input[_builtins.str] status: (String) Status.
+        :param pulumi.Input[_builtins.str] storage_quota: (String) Pre-purchased storage capacity (GB).
+        :param pulumi.Input[_builtins.int] storage_size: (Int) The storage capacity.
+        :param pulumi.Input[_builtins.str] storage_type: (String) The storage type.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag information.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: vSwitch ID.
@@ -327,7 +327,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance type.
+        (String) Instance type.
         """
         return pulumi.get(self, "category")
 
@@ -339,7 +339,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method.
+        (String) The billing method.
         """
         return pulumi.get(self, "charge_type")
 
@@ -351,7 +351,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="computingGroupIds")
     def computing_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of computing group IDs.
+        (List) List of computing group IDs.
         """
         return pulumi.get(self, "computing_group_ids")
 
@@ -363,7 +363,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+        (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -399,7 +399,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="engineMinorVersion")
     def engine_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The minor version number of the cluster engine.
+        (String) The minor version number of the cluster engine.
         """
         return pulumi.get(self, "engine_minor_version")
 
@@ -411,7 +411,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="instanceNetworkType")
     def instance_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network type of the instance.
+        (String) Network type of the instance.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -435,7 +435,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         """
         return pulumi.get(self, "node_count")
 
@@ -459,7 +459,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="nodeScaleMin")
     def node_scale_min(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         """
         return pulumi.get(self, "node_scale_min")
 
@@ -471,7 +471,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -519,7 +519,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -531,7 +531,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="storageQuota")
     def storage_quota(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Pre-purchased storage capacity (GB).
+        (String) Pre-purchased storage capacity (GB).
         """
         return pulumi.get(self, "storage_quota")
 
@@ -543,7 +543,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="storageSize")
     def storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The storage capacity.
+        (Int) The storage capacity.
         """
         return pulumi.get(self, "storage_size")
 
@@ -555,7 +555,7 @@ class _ClickHouseEnterpriseDbClusterState:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type.
+        (String) The storage type.
         """
         return pulumi.get(self, "storage_type")
 
@@ -726,9 +726,9 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Cluster description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClickHouseEnterpriseDbClusterMultiZoneArgs', 'ClickHouseEnterpriseDbClusterMultiZoneArgsDict', 'outputs.ClickHouseEnterpriseDbClusterMultiZone']]]] multi_zones: The multi-zone configuration. See `multi_zones` below.
-        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         :param pulumi.Input[_builtins.int] node_scale_max: Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
-        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID of the cluster.
         :param pulumi.Input[_builtins.str] scale_max: The maximum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
         :param pulumi.Input[_builtins.str] scale_min: The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
@@ -935,26 +935,26 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] category: Instance type.
-        :param pulumi.Input[_builtins.str] charge_type: The billing method.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_ids: List of computing group IDs.
-        :param pulumi.Input[_builtins.str] create_time: The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] category: (String) Instance type.
+        :param pulumi.Input[_builtins.str] charge_type: (String) The billing method.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_ids: (List) List of computing group IDs.
+        :param pulumi.Input[_builtins.str] create_time: (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
         :param pulumi.Input[_builtins.str] description: Cluster description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClickHouseEnterpriseDbClusterEndpointArgs', 'ClickHouseEnterpriseDbClusterEndpointArgsDict', 'outputs.ClickHouseEnterpriseDbClusterEndpoint']]]] endpoints: List of endpoint details.
-        :param pulumi.Input[_builtins.str] engine_minor_version: The minor version number of the cluster engine.
-        :param pulumi.Input[_builtins.str] instance_network_type: Network type of the instance.
+        :param pulumi.Input[_builtins.str] engine_minor_version: (String) The minor version number of the cluster engine.
+        :param pulumi.Input[_builtins.str] instance_network_type: (String) Network type of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClickHouseEnterpriseDbClusterMultiZoneArgs', 'ClickHouseEnterpriseDbClusterMultiZoneArgsDict', 'outputs.ClickHouseEnterpriseDbClusterMultiZone']]]] multi_zones: The multi-zone configuration. See `multi_zones` below.
-        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        :param pulumi.Input[_builtins.int] node_count: The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         :param pulumi.Input[_builtins.int] node_scale_max: Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
-        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: 4–32.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.int] node_scale_min: The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID of the cluster.
         :param pulumi.Input[_builtins.str] scale_max: The maximum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
         :param pulumi.Input[_builtins.str] scale_min: The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
-        :param pulumi.Input[_builtins.str] status: The instance status.
-        :param pulumi.Input[_builtins.str] storage_quota: Pre-purchased storage capacity (GB).
-        :param pulumi.Input[_builtins.int] storage_size: The storage capacity.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type.
+        :param pulumi.Input[_builtins.str] status: (String) Status.
+        :param pulumi.Input[_builtins.str] storage_quota: (String) Pre-purchased storage capacity (GB).
+        :param pulumi.Input[_builtins.int] storage_size: (Int) The storage capacity.
+        :param pulumi.Input[_builtins.str] storage_type: (String) The storage type.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag information.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: vSwitch ID.
@@ -1048,7 +1048,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance type.
+        (String) Instance type.
         """
         return pulumi.get(self, "category")
 
@@ -1056,7 +1056,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method.
+        (String) The billing method.
         """
         return pulumi.get(self, "charge_type")
 
@@ -1064,7 +1064,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="computingGroupIds")
     def computing_group_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of computing group IDs.
+        (List) List of computing group IDs.
         """
         return pulumi.get(self, "computing_group_ids")
 
@@ -1072,7 +1072,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+        (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -1096,7 +1096,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="engineMinorVersion")
     def engine_minor_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The minor version number of the cluster engine.
+        (String) The minor version number of the cluster engine.
         """
         return pulumi.get(self, "engine_minor_version")
 
@@ -1104,7 +1104,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="instanceNetworkType")
     def instance_network_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Network type of the instance.
+        (String) Network type of the instance.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -1120,7 +1120,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         """
         return pulumi.get(self, "node_count")
 
@@ -1136,7 +1136,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="nodeScaleMin")
     def node_scale_min(self) -> pulumi.Output[_builtins.int]:
         """
-        The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         """
         return pulumi.get(self, "node_scale_min")
 
@@ -1144,7 +1144,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -1176,7 +1176,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -1184,7 +1184,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="storageQuota")
     def storage_quota(self) -> pulumi.Output[_builtins.str]:
         """
-        Pre-purchased storage capacity (GB).
+        (String) Pre-purchased storage capacity (GB).
         """
         return pulumi.get(self, "storage_quota")
 
@@ -1192,7 +1192,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="storageSize")
     def storage_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The storage capacity.
+        (Int) The storage capacity.
         """
         return pulumi.get(self, "storage_size")
 
@@ -1200,7 +1200,7 @@ class ClickHouseEnterpriseDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The storage type.
+        (String) The storage type.
         """
         return pulumi.get(self, "storage_type")
 

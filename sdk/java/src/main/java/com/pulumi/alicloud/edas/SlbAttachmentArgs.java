@@ -78,14 +78,14 @@ public final class SlbAttachmentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the bound SLB instance.
+     * The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The type of the bound SLB instance.
+     * @return The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      * 
      */
     public Output<String> type() {
@@ -221,7 +221,7 @@ public final class SlbAttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the bound SLB instance.
+         * @param type The type of the bound SLB instance. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class SlbAttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the bound SLB instance.
+         * @param type The type of the bound SLB instance. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 

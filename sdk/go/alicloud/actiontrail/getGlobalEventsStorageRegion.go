@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.201.0+.
+// > **NOTE:** Available since v1.201.0+.
 //
 // ## Example Usage
 //
@@ -54,7 +54,8 @@ func LookupGlobalEventsStorageRegion(ctx *pulumi.Context, opts ...pulumi.InvokeO
 // A collection of values returned by getGlobalEventsStorageRegion.
 type LookupGlobalEventsStorageRegionResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id            string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// (String) Global Events Storage Region.
 	StorageRegion string `pulumi:"storageRegion"`
 }
 
@@ -83,6 +84,7 @@ func (o LookupGlobalEventsStorageRegionResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGlobalEventsStorageRegionResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) Global Events Storage Region.
 func (o LookupGlobalEventsStorageRegionResultOutput) StorageRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGlobalEventsStorageRegionResult) string { return v.StorageRegion }).(pulumi.StringOutput)
 }

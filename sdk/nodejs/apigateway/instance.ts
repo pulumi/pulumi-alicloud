@@ -134,11 +134,11 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+     * (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
      */
     declare public /*out*/ readonly connectCidrBlocks: pulumi.Output<string>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -196,7 +196,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly ipv6Enabled: pulumi.Output<boolean | undefined>;
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -208,11 +208,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly skipWaitSwitch: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Does ipv6 support.
+     * (Bool) Does ipv6 support.
      */
     declare public /*out*/ readonly supportIpv6: pulumi.Output<boolean>;
     /**
@@ -322,11 +322,11 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+     * (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
      */
     connectCidrBlocks?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -384,7 +384,7 @@ export interface InstanceState {
      */
     ipv6Enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -396,11 +396,11 @@ export interface InstanceState {
      */
     skipWaitSwitch?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Does ipv6 support.
+     * (Bool) Does ipv6 support.
      */
     supportIpv6?: pulumi.Input<boolean | undefined>;
     /**
@@ -484,7 +484,7 @@ export interface InstanceArgs {
      */
     ipv6Enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType: pulumi.Input<string>;
     /**

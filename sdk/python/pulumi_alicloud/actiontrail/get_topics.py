@@ -79,7 +79,7 @@ class GetTopicsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The instance_id of the instance.
+        (String) The `instance_id` of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -92,7 +92,7 @@ class GetTopicsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of topic names.
+        (List) A list of topic names.
         """
         return pulumi.get(self, "names")
 
@@ -115,7 +115,7 @@ class GetTopicsResult:
     @pulumi.getter
     def topic(self) -> Optional[_builtins.str]:
         """
-        The name of the topic.
+        (String) The name of the topic.
         """
         return pulumi.get(self, "topic")
 
@@ -123,7 +123,7 @@ class GetTopicsResult:
     @pulumi.getter
     def topics(self) -> Sequence['outputs.GetTopicsTopicResult']:
         """
-        A list of topics. Each element contains the following attributes:
+        A list of topics. Each element contains the following attributes. See `topics` for the optional argument block.
         """
         return pulumi.get(self, "topics")
 
@@ -163,7 +163,7 @@ def get_topics(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of ALIKAFKA Topics in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.56.0+
+    > **NOTE:** Available since v1.56.0.
 
     ## Example Usage
 
@@ -218,7 +218,7 @@ def get_topics_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins
     """
     This data source provides a list of ALIKAFKA Topics in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.56.0+
+    > **NOTE:** Available since v1.56.0.
 
     ## Example Usage
 

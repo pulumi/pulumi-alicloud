@@ -94,11 +94,11 @@ export class CacheReserveInstance extends pulumi.CustomResource {
      */
     declare public readonly crRegion: pulumi.Output<string | undefined>;
     /**
-     * Instance purchase time.
+     * (String) Instance purchase time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Specifies whether to enable auto payment.
+     * Specifies whether to enable auto payment. Valid values: `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -110,7 +110,7 @@ export class CacheReserveInstance extends pulumi.CustomResource {
      */
     declare public readonly quotaGb: pulumi.Output<number | undefined>;
     /**
-     * The status of the cache reserve instance. , it is unavailable.
+     * (String) The status of the cache reserve instance. , it is unavailable.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -173,11 +173,11 @@ export interface CacheReserveInstanceState {
      */
     crRegion?: pulumi.Input<string | undefined>;
     /**
-     * Instance purchase time.
+     * (String) Instance purchase time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable auto payment.
+     * Specifies whether to enable auto payment. Valid values: `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface CacheReserveInstanceState {
      */
     quotaGb?: pulumi.Input<number | undefined>;
     /**
-     * The status of the cache reserve instance. , it is unavailable.
+     * (String) The status of the cache reserve instance. , it is unavailable.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -213,7 +213,7 @@ export interface CacheReserveInstanceArgs {
      */
     crRegion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable auto payment.
+     * Specifies whether to enable auto payment. Valid values: `Subscription`.
      */
     paymentType: pulumi.Input<string>;
     /**

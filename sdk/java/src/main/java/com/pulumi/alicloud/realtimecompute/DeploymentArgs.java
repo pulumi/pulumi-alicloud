@@ -115,14 +115,14 @@ public final class DeploymentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Execution mode. Valid values: STREAMING or BATCH.
+     * Execution mode. Valid values: `STREAMING` or `BATCH`.
      * 
      */
     @Import(name="executionMode", required=true)
     private Output<String> executionMode;
 
     /**
-     * @return Execution mode. Valid values: STREAMING or BATCH.
+     * @return Execution mode. Valid values: `STREAMING` or `BATCH`.
      * 
      */
     public Output<String> executionMode() {
@@ -398,7 +398,7 @@ public final class DeploymentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param executionMode Execution mode. Valid values: STREAMING or BATCH.
+         * @param executionMode Execution mode. Valid values: `STREAMING` or `BATCH`.
          * 
          * @return builder
          * 
@@ -409,7 +409,7 @@ public final class DeploymentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param executionMode Execution mode. Valid values: STREAMING or BATCH.
+         * @param executionMode Execution mode. Valid values: `STREAMING` or `BATCH`.
          * 
          * @return builder
          * 

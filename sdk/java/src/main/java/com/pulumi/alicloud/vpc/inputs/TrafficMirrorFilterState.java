@@ -21,18 +21,14 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
     public static final TrafficMirrorFilterState Empty = new TrafficMirrorFilterState();
 
     /**
-     * Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * Specifies whether to only perform a dry run for this request. Valid values:
      * 
      */
     @Import(name="dryRun")
     private @Nullable Output<Boolean> dryRun;
 
     /**
-     * @return Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * @return Specifies whether to only perform a dry run for this request. Valid values:
      * 
      */
     public Optional<Output<Boolean>> dryRun() {
@@ -40,14 +36,14 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Information about the outbound rule. See the following `Block EgressRules`.
+     * The information about the outbound rules. See `egressRules` below.
      * 
      */
     @Import(name="egressRules")
     private @Nullable Output<List<TrafficMirrorFilterEgressRuleArgs>> egressRules;
 
     /**
-     * @return Information about the outbound rule. See the following `Block EgressRules`.
+     * @return The information about the outbound rules. See `egressRules` below.
      * 
      */
     public Optional<Output<List<TrafficMirrorFilterEgressRuleArgs>>> egressRules() {
@@ -55,14 +51,14 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Inward direction rule information. See the following `Block IngressRules`.
+     * The information about the inbound rules. See `ingressRules` below.
      * 
      */
     @Import(name="ingressRules")
     private @Nullable Output<List<TrafficMirrorFilterIngressRuleArgs>> ingressRules;
 
     /**
-     * @return Inward direction rule information. See the following `Block IngressRules`.
+     * @return The information about the inbound rules. See `ingressRules` below.
      * 
      */
     public Optional<Output<List<TrafficMirrorFilterIngressRuleArgs>>> ingressRules() {
@@ -85,14 +81,14 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the Traffic Mirror Filter.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the Traffic Mirror Filter.
      * 
      */
     public Optional<Output<String>> status() {
@@ -100,14 +96,14 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The tags of this resource.
+     * A mapping of tags to assign to the resource.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return The tags of this resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -176,9 +172,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dryRun Whether to PreCheck only this request. Value:
-         * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
-         * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+         * @param dryRun Specifies whether to only perform a dry run for this request. Valid values:
          * 
          * @return builder
          * 
@@ -189,9 +183,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dryRun Whether to PreCheck only this request. Value:
-         * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
-         * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+         * @param dryRun Specifies whether to only perform a dry run for this request. Valid values:
          * 
          * @return builder
          * 
@@ -201,7 +193,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param egressRules Information about the outbound rule. See the following `Block EgressRules`.
+         * @param egressRules The information about the outbound rules. See `egressRules` below.
          * 
          * @return builder
          * 
@@ -212,7 +204,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param egressRules Information about the outbound rule. See the following `Block EgressRules`.
+         * @param egressRules The information about the outbound rules. See `egressRules` below.
          * 
          * @return builder
          * 
@@ -222,7 +214,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param egressRules Information about the outbound rule. See the following `Block EgressRules`.
+         * @param egressRules The information about the outbound rules. See `egressRules` below.
          * 
          * @return builder
          * 
@@ -232,7 +224,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ingressRules Inward direction rule information. See the following `Block IngressRules`.
+         * @param ingressRules The information about the inbound rules. See `ingressRules` below.
          * 
          * @return builder
          * 
@@ -243,7 +235,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ingressRules Inward direction rule information. See the following `Block IngressRules`.
+         * @param ingressRules The information about the inbound rules. See `ingressRules` below.
          * 
          * @return builder
          * 
@@ -253,7 +245,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ingressRules Inward direction rule information. See the following `Block IngressRules`.
+         * @param ingressRules The information about the inbound rules. See `ingressRules` below.
          * 
          * @return builder
          * 
@@ -284,7 +276,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the Traffic Mirror Filter.
          * 
          * @return builder
          * 
@@ -295,7 +287,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the Traffic Mirror Filter.
          * 
          * @return builder
          * 
@@ -305,7 +297,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags The tags of this resource.
+         * @param tags A mapping of tags to assign to the resource.
          * 
          * @return builder
          * 
@@ -316,7 +308,7 @@ public final class TrafficMirrorFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags The tags of this resource.
+         * @param tags A mapping of tags to assign to the resource.
          * 
          * @return builder
          * 

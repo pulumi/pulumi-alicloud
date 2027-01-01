@@ -985,7 +985,7 @@ func (o ServiceMetricAlarmRuleEscalationsPtrOutput) Warn() ServiceMetricAlarmRul
 
 type ServiceMetricAlarmRuleEscalationsCritical struct {
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition *string `pulumi:"preCondition"`
 	Statistics   *string `pulumi:"statistics"`
 	Threshold    *string `pulumi:"threshold"`
@@ -1005,7 +1005,7 @@ type ServiceMetricAlarmRuleEscalationsCriticalInput interface {
 
 type ServiceMetricAlarmRuleEscalationsCriticalArgs struct {
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition pulumi.StringPtrInput `pulumi:"preCondition"`
 	Statistics   pulumi.StringPtrInput `pulumi:"statistics"`
 	Threshold    pulumi.StringPtrInput `pulumi:"threshold"`
@@ -1093,7 +1093,7 @@ func (o ServiceMetricAlarmRuleEscalationsCriticalOutput) ComparisonOperator() pu
 	return o.ApplyT(func(v ServiceMetricAlarmRuleEscalationsCritical) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o ServiceMetricAlarmRuleEscalationsCriticalOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMetricAlarmRuleEscalationsCritical) *string { return v.PreCondition }).(pulumi.StringPtrOutput)
 }
@@ -1143,7 +1143,7 @@ func (o ServiceMetricAlarmRuleEscalationsCriticalPtrOutput) ComparisonOperator()
 	}).(pulumi.StringPtrOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o ServiceMetricAlarmRuleEscalationsCriticalPtrOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRuleEscalationsCritical) *string {
 		if v == nil {
@@ -1182,7 +1182,7 @@ func (o ServiceMetricAlarmRuleEscalationsCriticalPtrOutput) Times() pulumi.IntPt
 
 type ServiceMetricAlarmRuleEscalationsInfo struct {
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition *string `pulumi:"preCondition"`
 	Statistics   *string `pulumi:"statistics"`
 	Threshold    *string `pulumi:"threshold"`
@@ -1202,7 +1202,7 @@ type ServiceMetricAlarmRuleEscalationsInfoInput interface {
 
 type ServiceMetricAlarmRuleEscalationsInfoArgs struct {
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition pulumi.StringPtrInput `pulumi:"preCondition"`
 	Statistics   pulumi.StringPtrInput `pulumi:"statistics"`
 	Threshold    pulumi.StringPtrInput `pulumi:"threshold"`
@@ -1290,7 +1290,7 @@ func (o ServiceMetricAlarmRuleEscalationsInfoOutput) ComparisonOperator() pulumi
 	return o.ApplyT(func(v ServiceMetricAlarmRuleEscalationsInfo) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o ServiceMetricAlarmRuleEscalationsInfoOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMetricAlarmRuleEscalationsInfo) *string { return v.PreCondition }).(pulumi.StringPtrOutput)
 }
@@ -1340,7 +1340,7 @@ func (o ServiceMetricAlarmRuleEscalationsInfoPtrOutput) ComparisonOperator() pul
 	}).(pulumi.StringPtrOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o ServiceMetricAlarmRuleEscalationsInfoPtrOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRuleEscalationsInfo) *string {
 		if v == nil {
@@ -1379,7 +1379,7 @@ func (o ServiceMetricAlarmRuleEscalationsInfoPtrOutput) Times() pulumi.IntPtrOut
 
 type ServiceMetricAlarmRuleEscalationsWarn struct {
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition *string `pulumi:"preCondition"`
 	Statistics   *string `pulumi:"statistics"`
 	Threshold    *string `pulumi:"threshold"`
@@ -1399,7 +1399,7 @@ type ServiceMetricAlarmRuleEscalationsWarnInput interface {
 
 type ServiceMetricAlarmRuleEscalationsWarnArgs struct {
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition pulumi.StringPtrInput `pulumi:"preCondition"`
 	Statistics   pulumi.StringPtrInput `pulumi:"statistics"`
 	Threshold    pulumi.StringPtrInput `pulumi:"threshold"`
@@ -1487,7 +1487,7 @@ func (o ServiceMetricAlarmRuleEscalationsWarnOutput) ComparisonOperator() pulumi
 	return o.ApplyT(func(v ServiceMetricAlarmRuleEscalationsWarn) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o ServiceMetricAlarmRuleEscalationsWarnOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMetricAlarmRuleEscalationsWarn) *string { return v.PreCondition }).(pulumi.StringPtrOutput)
 }
@@ -1537,7 +1537,7 @@ func (o ServiceMetricAlarmRuleEscalationsWarnPtrOutput) ComparisonOperator() pul
 	}).(pulumi.StringPtrOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o ServiceMetricAlarmRuleEscalationsWarnPtrOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRuleEscalationsWarn) *string {
 		if v == nil {
@@ -2016,7 +2016,7 @@ func (o ServiceMetricAlarmRulePrometheusAnnotationArrayOutput) Index(i pulumi.In
 
 type ServiceMetricAlarmRuleTarget struct {
 	// The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
 	// - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
 	// - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
 	// - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -2042,7 +2042,7 @@ type ServiceMetricAlarmRuleTargetInput interface {
 
 type ServiceMetricAlarmRuleTargetArgs struct {
 	// The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
 	// - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
 	// - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
 	// - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -2107,7 +2107,7 @@ func (o ServiceMetricAlarmRuleTargetOutput) ToServiceMetricAlarmRuleTargetOutput
 }
 
 // The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
 // - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
 // - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
 // - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -2151,7 +2151,7 @@ func (o ServiceMetricAlarmRuleTargetArrayOutput) Index(i pulumi.IntInput) Servic
 }
 
 type GetServiceHybridDoubleWritesHybridDoubleWrite struct {
-	// The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
+	// (String) The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
 	Id string `pulumi:"id"`
 	// Target Namespace.
 	Namespace string `pulumi:"namespace"`
@@ -2175,7 +2175,7 @@ type GetServiceHybridDoubleWritesHybridDoubleWriteInput interface {
 }
 
 type GetServiceHybridDoubleWritesHybridDoubleWriteArgs struct {
-	// The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
+	// (String) The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Target Namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
@@ -2238,7 +2238,7 @@ func (o GetServiceHybridDoubleWritesHybridDoubleWriteOutput) ToGetServiceHybridD
 	return o
 }
 
-// The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
+// (String) The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
 func (o GetServiceHybridDoubleWritesHybridDoubleWriteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesHybridDoubleWrite) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2286,18 +2286,18 @@ func (o GetServiceHybridDoubleWritesHybridDoubleWriteArrayOutput) Index(i pulumi
 type GetServiceMetricAlarmRulesRule struct {
 	// Alert condition for multiple metrics.
 	CompositeExpression GetServiceMetricAlarmRulesRuleCompositeExpression `pulumi:"compositeExpression"`
-	// Alarm contact groups.
+	// (String) Alarm contact groups.
 	ContactGroups string `pulumi:"contactGroups"`
 	// The monitoring dimensions for the specified resource.
 	// Format: a set of key:value pairs, for example: `{"userId":"120886317861****"}` and `{"instanceId":"i-2ze2d6j5uhg20x47****"}`.
 	Dimensions string `pulumi:"dimensions"`
-	// The time range during which the alert rule is effective.
+	// (String) The time range during which the alert rule is effective.
 	EffectiveInterval string `pulumi:"effectiveInterval"`
-	// Subject of alert emails.
+	// (String) Subject of alert emails.
 	EmailSubject string `pulumi:"emailSubject"`
 	// The trigger conditions for alert levels.
 	Escalations GetServiceMetricAlarmRulesRuleEscalations `pulumi:"escalations"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// When a metric meets the alert condition and an alert is triggered, the labels are written to the metric and displayed in the alert notification.
 	Labels []GetServiceMetricAlarmRulesRuleLabel `pulumi:"labels"`
@@ -2315,15 +2315,15 @@ type GetServiceMetricAlarmRulesRule struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace string `pulumi:"namespace"`
-	// The policy to apply when no monitoring data is available.
+	// (String) The policy to apply when no monitoring data is available.
 	NoDataPolicy string `pulumi:"noDataPolicy"`
-	// The time range during which the alarm rule is inactive.
+	// (String) The time range during which the alarm rule is inactive.
 	NoEffectiveInterval string `pulumi:"noEffectiveInterval"`
-	// The statistical period of the metric.
+	// (Int) Aggregation period of the metric.
 	Period string `pulumi:"period"`
 	// Prometheus alert.
 	Prometheus GetServiceMetricAlarmRulesRulePrometheus `pulumi:"prometheus"`
-	// Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
+	// (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
 	Resources string `pulumi:"resources"`
 	// Alert rule name.
 	//
@@ -2331,17 +2331,17 @@ type GetServiceMetricAlarmRulesRule struct {
 	//
 	// > **NOTE:**  Entering a new alert rule name creates a threshold-based alert rule.
 	RuleName string `pulumi:"ruleName"`
-	// Specifies whether to send recovery notifications.
+	// (Bool) Specifies whether to send recovery notifications.
 	SendOk bool `pulumi:"sendOk"`
-	// Channel silence period.
+	// (String) Channel silence period.
 	SilenceTime string `pulumi:"silenceTime"`
-	// The type of the alarm rule.
+	// (String) The type of the alarm rule.
 	SourceType string `pulumi:"sourceType"`
 	// The enabled status of the alarm rule. Valid values:
 	// - true: enabled.
 	// - false: disabled.
 	Status bool `pulumi:"status"`
-	// The URL address specified for callback when an alert is triggered.
+	// (String) The URL address specified for callback when an alert is triggered.
 	Webhook string `pulumi:"webhook"`
 }
 
@@ -2359,18 +2359,18 @@ type GetServiceMetricAlarmRulesRuleInput interface {
 type GetServiceMetricAlarmRulesRuleArgs struct {
 	// Alert condition for multiple metrics.
 	CompositeExpression GetServiceMetricAlarmRulesRuleCompositeExpressionInput `pulumi:"compositeExpression"`
-	// Alarm contact groups.
+	// (String) Alarm contact groups.
 	ContactGroups pulumi.StringInput `pulumi:"contactGroups"`
 	// The monitoring dimensions for the specified resource.
 	// Format: a set of key:value pairs, for example: `{"userId":"120886317861****"}` and `{"instanceId":"i-2ze2d6j5uhg20x47****"}`.
 	Dimensions pulumi.StringInput `pulumi:"dimensions"`
-	// The time range during which the alert rule is effective.
+	// (String) The time range during which the alert rule is effective.
 	EffectiveInterval pulumi.StringInput `pulumi:"effectiveInterval"`
-	// Subject of alert emails.
+	// (String) Subject of alert emails.
 	EmailSubject pulumi.StringInput `pulumi:"emailSubject"`
 	// The trigger conditions for alert levels.
 	Escalations GetServiceMetricAlarmRulesRuleEscalationsInput `pulumi:"escalations"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// When a metric meets the alert condition and an alert is triggered, the labels are written to the metric and displayed in the alert notification.
 	Labels GetServiceMetricAlarmRulesRuleLabelArrayInput `pulumi:"labels"`
@@ -2388,15 +2388,15 @@ type GetServiceMetricAlarmRulesRuleArgs struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The policy to apply when no monitoring data is available.
+	// (String) The policy to apply when no monitoring data is available.
 	NoDataPolicy pulumi.StringInput `pulumi:"noDataPolicy"`
-	// The time range during which the alarm rule is inactive.
+	// (String) The time range during which the alarm rule is inactive.
 	NoEffectiveInterval pulumi.StringInput `pulumi:"noEffectiveInterval"`
-	// The statistical period of the metric.
+	// (Int) Aggregation period of the metric.
 	Period pulumi.StringInput `pulumi:"period"`
 	// Prometheus alert.
 	Prometheus GetServiceMetricAlarmRulesRulePrometheusInput `pulumi:"prometheus"`
-	// Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
+	// (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
 	Resources pulumi.StringInput `pulumi:"resources"`
 	// Alert rule name.
 	//
@@ -2404,17 +2404,17 @@ type GetServiceMetricAlarmRulesRuleArgs struct {
 	//
 	// > **NOTE:**  Entering a new alert rule name creates a threshold-based alert rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// Specifies whether to send recovery notifications.
+	// (Bool) Specifies whether to send recovery notifications.
 	SendOk pulumi.BoolInput `pulumi:"sendOk"`
-	// Channel silence period.
+	// (String) Channel silence period.
 	SilenceTime pulumi.StringInput `pulumi:"silenceTime"`
-	// The type of the alarm rule.
+	// (String) The type of the alarm rule.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
 	// The enabled status of the alarm rule. Valid values:
 	// - true: enabled.
 	// - false: disabled.
 	Status pulumi.BoolInput `pulumi:"status"`
-	// The URL address specified for callback when an alert is triggered.
+	// (String) The URL address specified for callback when an alert is triggered.
 	Webhook pulumi.StringInput `pulumi:"webhook"`
 }
 
@@ -2476,7 +2476,7 @@ func (o GetServiceMetricAlarmRulesRuleOutput) CompositeExpression() GetServiceMe
 	}).(GetServiceMetricAlarmRulesRuleCompositeExpressionOutput)
 }
 
-// Alarm contact groups.
+// (String) Alarm contact groups.
 func (o GetServiceMetricAlarmRulesRuleOutput) ContactGroups() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.ContactGroups }).(pulumi.StringOutput)
 }
@@ -2487,12 +2487,12 @@ func (o GetServiceMetricAlarmRulesRuleOutput) Dimensions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.Dimensions }).(pulumi.StringOutput)
 }
 
-// The time range during which the alert rule is effective.
+// (String) The time range during which the alert rule is effective.
 func (o GetServiceMetricAlarmRulesRuleOutput) EffectiveInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.EffectiveInterval }).(pulumi.StringOutput)
 }
 
-// Subject of alert emails.
+// (String) Subject of alert emails.
 func (o GetServiceMetricAlarmRulesRuleOutput) EmailSubject() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.EmailSubject }).(pulumi.StringOutput)
 }
@@ -2502,7 +2502,7 @@ func (o GetServiceMetricAlarmRulesRuleOutput) Escalations() GetServiceMetricAlar
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) GetServiceMetricAlarmRulesRuleEscalations { return v.Escalations }).(GetServiceMetricAlarmRulesRuleEscalationsOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetServiceMetricAlarmRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2535,17 +2535,17 @@ func (o GetServiceMetricAlarmRulesRuleOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The policy to apply when no monitoring data is available.
+// (String) The policy to apply when no monitoring data is available.
 func (o GetServiceMetricAlarmRulesRuleOutput) NoDataPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.NoDataPolicy }).(pulumi.StringOutput)
 }
 
-// The time range during which the alarm rule is inactive.
+// (String) The time range during which the alarm rule is inactive.
 func (o GetServiceMetricAlarmRulesRuleOutput) NoEffectiveInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.NoEffectiveInterval }).(pulumi.StringOutput)
 }
 
-// The statistical period of the metric.
+// (Int) Aggregation period of the metric.
 func (o GetServiceMetricAlarmRulesRuleOutput) Period() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.Period }).(pulumi.StringOutput)
 }
@@ -2555,7 +2555,7 @@ func (o GetServiceMetricAlarmRulesRuleOutput) Prometheus() GetServiceMetricAlarm
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) GetServiceMetricAlarmRulesRulePrometheus { return v.Prometheus }).(GetServiceMetricAlarmRulesRulePrometheusOutput)
 }
 
-// Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
+// (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
 func (o GetServiceMetricAlarmRulesRuleOutput) Resources() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.Resources }).(pulumi.StringOutput)
 }
@@ -2569,17 +2569,17 @@ func (o GetServiceMetricAlarmRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// Specifies whether to send recovery notifications.
+// (Bool) Specifies whether to send recovery notifications.
 func (o GetServiceMetricAlarmRulesRuleOutput) SendOk() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) bool { return v.SendOk }).(pulumi.BoolOutput)
 }
 
-// Channel silence period.
+// (String) Channel silence period.
 func (o GetServiceMetricAlarmRulesRuleOutput) SilenceTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.SilenceTime }).(pulumi.StringOutput)
 }
 
-// The type of the alarm rule.
+// (String) The type of the alarm rule.
 func (o GetServiceMetricAlarmRulesRuleOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.SourceType }).(pulumi.StringOutput)
 }
@@ -2591,7 +2591,7 @@ func (o GetServiceMetricAlarmRulesRuleOutput) Status() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) bool { return v.Status }).(pulumi.BoolOutput)
 }
 
-// The URL address specified for callback when an alert is triggered.
+// (String) The URL address specified for callback when an alert is triggered.
 func (o GetServiceMetricAlarmRulesRuleOutput) Webhook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRule) string { return v.Webhook }).(pulumi.StringOutput)
 }
@@ -2617,15 +2617,15 @@ func (o GetServiceMetricAlarmRulesRuleArrayOutput) Index(i pulumi.IntInput) GetS
 }
 
 type GetServiceMetricAlarmRulesRuleCompositeExpression struct {
-	// The logical relationship between multiple metric-based alert conditions.
+	// (String) The logical relationship between multiple metric-based alert conditions.
 	ExpressionListJoin string `pulumi:"expressionListJoin"`
 	// A list of alert conditions created using standard expressions.
 	ExpressionLists []GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList `pulumi:"expressionLists"`
-	// The alert condition created by an expression.
+	// (String) The alert condition created by an expression.
 	ExpressionRaw string `pulumi:"expressionRaw"`
-	// Alert severity level.
+	// (String) Alert severity level.
 	Level string `pulumi:"level"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times int `pulumi:"times"`
 }
 
@@ -2641,15 +2641,15 @@ type GetServiceMetricAlarmRulesRuleCompositeExpressionInput interface {
 }
 
 type GetServiceMetricAlarmRulesRuleCompositeExpressionArgs struct {
-	// The logical relationship between multiple metric-based alert conditions.
+	// (String) The logical relationship between multiple metric-based alert conditions.
 	ExpressionListJoin pulumi.StringInput `pulumi:"expressionListJoin"`
 	// A list of alert conditions created using standard expressions.
 	ExpressionLists GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListArrayInput `pulumi:"expressionLists"`
-	// The alert condition created by an expression.
+	// (String) The alert condition created by an expression.
 	ExpressionRaw pulumi.StringInput `pulumi:"expressionRaw"`
-	// Alert severity level.
+	// (String) Alert severity level.
 	Level pulumi.StringInput `pulumi:"level"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -2679,7 +2679,7 @@ func (o GetServiceMetricAlarmRulesRuleCompositeExpressionOutput) ToGetServiceMet
 	return o
 }
 
-// The logical relationship between multiple metric-based alert conditions.
+// (String) The logical relationship between multiple metric-based alert conditions.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionOutput) ExpressionListJoin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpression) string { return v.ExpressionListJoin }).(pulumi.StringOutput)
 }
@@ -2691,33 +2691,33 @@ func (o GetServiceMetricAlarmRulesRuleCompositeExpressionOutput) ExpressionLists
 	}).(GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListArrayOutput)
 }
 
-// The alert condition created by an expression.
+// (String) The alert condition created by an expression.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionOutput) ExpressionRaw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpression) string { return v.ExpressionRaw }).(pulumi.StringOutput)
 }
 
-// Alert severity level.
+// (String) Alert severity level.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionOutput) Level() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpression) string { return v.Level }).(pulumi.StringOutput)
 }
 
-// The number of times the alert condition must be met before an alert notification is sent.
+// (Int) The number of times the alert condition must be met before an alert notification is sent.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpression) int { return v.Times }).(pulumi.IntOutput)
 }
 
 type GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
 	// The name of the metric. For information about how to query metric names, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter specifies the metric store name. For information about how to obtain the metric store name, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
 	MetricName string `pulumi:"metricName"`
-	// The statistical period of the metric.
+	// (Int) Aggregation period of the metric.
 	Period int `pulumi:"period"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold string `pulumi:"threshold"`
 }
 
@@ -2733,17 +2733,17 @@ type GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListInput interf
 }
 
 type GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListArgs struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
 	// The name of the metric. For information about how to query metric names, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter specifies the metric store name. For information about how to obtain the metric store name, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// The statistical period of the metric.
+	// (Int) Aggregation period of the metric.
 	Period pulumi.IntInput `pulumi:"period"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
 }
 
@@ -2798,7 +2798,7 @@ func (o GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListOutput) T
 	return o
 }
 
-// Comparison operator for the Warn-level threshold.
+// (String) Comparison operator for the Warn-level threshold.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList) string {
 		return v.ComparisonOperator
@@ -2812,17 +2812,17 @@ func (o GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListOutput) M
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The statistical period of the metric.
+// (Int) Aggregation period of the metric.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList) int { return v.Period }).(pulumi.IntOutput)
 }
 
-// Statistical method for Warn-level alerts.
+// (String) Statistical method for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// Threshold for Warn-level alerts.
+// (String) Threshold for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList) string { return v.Threshold }).(pulumi.StringOutput)
 }
@@ -2924,15 +2924,15 @@ func (o GetServiceMetricAlarmRulesRuleEscalationsOutput) Warn() GetServiceMetric
 }
 
 type GetServiceMetricAlarmRulesRuleEscalationsCritical struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition string `pulumi:"preCondition"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times int `pulumi:"times"`
 }
 
@@ -2948,15 +2948,15 @@ type GetServiceMetricAlarmRulesRuleEscalationsCriticalInput interface {
 }
 
 type GetServiceMetricAlarmRulesRuleEscalationsCriticalArgs struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition pulumi.StringInput `pulumi:"preCondition"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -2986,41 +2986,41 @@ func (o GetServiceMetricAlarmRulesRuleEscalationsCriticalOutput) ToGetServiceMet
 	return o
 }
 
-// Comparison operator for the Warn-level threshold.
+// (String) Comparison operator for the Warn-level threshold.
 func (o GetServiceMetricAlarmRulesRuleEscalationsCriticalOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsCritical) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o GetServiceMetricAlarmRulesRuleEscalationsCriticalOutput) PreCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsCritical) string { return v.PreCondition }).(pulumi.StringOutput)
 }
 
-// Statistical method for Warn-level alerts.
+// (String) Statistical method for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleEscalationsCriticalOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsCritical) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// Threshold for Warn-level alerts.
+// (String) Threshold for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleEscalationsCriticalOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsCritical) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The number of times the alert condition must be met before an alert notification is sent.
+// (Int) The number of times the alert condition must be met before an alert notification is sent.
 func (o GetServiceMetricAlarmRulesRuleEscalationsCriticalOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsCritical) int { return v.Times }).(pulumi.IntOutput)
 }
 
 type GetServiceMetricAlarmRulesRuleEscalationsInfo struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition string `pulumi:"preCondition"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times int `pulumi:"times"`
 }
 
@@ -3036,15 +3036,15 @@ type GetServiceMetricAlarmRulesRuleEscalationsInfoInput interface {
 }
 
 type GetServiceMetricAlarmRulesRuleEscalationsInfoArgs struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition pulumi.StringInput `pulumi:"preCondition"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -3074,41 +3074,41 @@ func (o GetServiceMetricAlarmRulesRuleEscalationsInfoOutput) ToGetServiceMetricA
 	return o
 }
 
-// Comparison operator for the Warn-level threshold.
+// (String) Comparison operator for the Warn-level threshold.
 func (o GetServiceMetricAlarmRulesRuleEscalationsInfoOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsInfo) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o GetServiceMetricAlarmRulesRuleEscalationsInfoOutput) PreCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsInfo) string { return v.PreCondition }).(pulumi.StringOutput)
 }
 
-// Statistical method for Warn-level alerts.
+// (String) Statistical method for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleEscalationsInfoOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsInfo) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// Threshold for Warn-level alerts.
+// (String) Threshold for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleEscalationsInfoOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsInfo) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The number of times the alert condition must be met before an alert notification is sent.
+// (Int) The number of times the alert condition must be met before an alert notification is sent.
 func (o GetServiceMetricAlarmRulesRuleEscalationsInfoOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsInfo) int { return v.Times }).(pulumi.IntOutput)
 }
 
 type GetServiceMetricAlarmRulesRuleEscalationsWarn struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition string `pulumi:"preCondition"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times int `pulumi:"times"`
 }
 
@@ -3124,15 +3124,15 @@ type GetServiceMetricAlarmRulesRuleEscalationsWarnInput interface {
 }
 
 type GetServiceMetricAlarmRulesRuleEscalationsWarnArgs struct {
-	// Comparison operator for the Warn-level threshold.
+	// (String) Comparison operator for the Warn-level threshold.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// Precondition for triggering a Warn-level alert.
+	// (String) Precondition for triggering a Warn-level alert.
 	PreCondition pulumi.StringInput `pulumi:"preCondition"`
-	// Statistical method for Warn-level alerts.
+	// (String) Statistical method for Warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// Threshold for Warn-level alerts.
+	// (String) Threshold for Warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -3162,35 +3162,35 @@ func (o GetServiceMetricAlarmRulesRuleEscalationsWarnOutput) ToGetServiceMetricA
 	return o
 }
 
-// Comparison operator for the Warn-level threshold.
+// (String) Comparison operator for the Warn-level threshold.
 func (o GetServiceMetricAlarmRulesRuleEscalationsWarnOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsWarn) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// Precondition for triggering a Warn-level alert.
+// (String) Precondition for triggering a Warn-level alert.
 func (o GetServiceMetricAlarmRulesRuleEscalationsWarnOutput) PreCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsWarn) string { return v.PreCondition }).(pulumi.StringOutput)
 }
 
-// Statistical method for Warn-level alerts.
+// (String) Statistical method for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleEscalationsWarnOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsWarn) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// Threshold for Warn-level alerts.
+// (String) Threshold for Warn-level alerts.
 func (o GetServiceMetricAlarmRulesRuleEscalationsWarnOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsWarn) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The number of times the alert condition must be met before an alert notification is sent.
+// (Int) The number of times the alert condition must be met before an alert notification is sent.
 func (o GetServiceMetricAlarmRulesRuleEscalationsWarnOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleEscalationsWarn) int { return v.Times }).(pulumi.IntOutput)
 }
 
 type GetServiceMetricAlarmRulesRuleLabel struct {
-	// The key of the annotation.
+	// (String) The key of the annotation.
 	Key string `pulumi:"key"`
-	// The value of the annotation.
+	// (String) The value of the annotation.
 	Value string `pulumi:"value"`
 }
 
@@ -3206,9 +3206,9 @@ type GetServiceMetricAlarmRulesRuleLabelInput interface {
 }
 
 type GetServiceMetricAlarmRulesRuleLabelArgs struct {
-	// The key of the annotation.
+	// (String) The key of the annotation.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the annotation.
+	// (String) The value of the annotation.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -3263,12 +3263,12 @@ func (o GetServiceMetricAlarmRulesRuleLabelOutput) ToGetServiceMetricAlarmRulesR
 	return o
 }
 
-// The key of the annotation.
+// (String) The key of the annotation.
 func (o GetServiceMetricAlarmRulesRuleLabelOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleLabel) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the annotation.
+// (String) The value of the annotation.
 func (o GetServiceMetricAlarmRulesRuleLabelOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRuleLabel) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -3296,11 +3296,11 @@ func (o GetServiceMetricAlarmRulesRuleLabelArrayOutput) Index(i pulumi.IntInput)
 type GetServiceMetricAlarmRulesRulePrometheus struct {
 	// When a Prometheus alert is triggered, the key-value pairs of annotations are rendered to help you better understand the metric or alert rule.
 	Annotations []GetServiceMetricAlarmRulesRulePrometheusAnnotation `pulumi:"annotations"`
-	// Alert severity level.
+	// (String) Alert severity level.
 	Level string `pulumi:"level"`
-	// The PromQL query statement.
+	// (String) The PromQL query statement.
 	PromQl string `pulumi:"promQl"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times int `pulumi:"times"`
 }
 
@@ -3318,11 +3318,11 @@ type GetServiceMetricAlarmRulesRulePrometheusInput interface {
 type GetServiceMetricAlarmRulesRulePrometheusArgs struct {
 	// When a Prometheus alert is triggered, the key-value pairs of annotations are rendered to help you better understand the metric or alert rule.
 	Annotations GetServiceMetricAlarmRulesRulePrometheusAnnotationArrayInput `pulumi:"annotations"`
-	// Alert severity level.
+	// (String) Alert severity level.
 	Level pulumi.StringInput `pulumi:"level"`
-	// The PromQL query statement.
+	// (String) The PromQL query statement.
 	PromQl pulumi.StringInput `pulumi:"promQl"`
-	// The number of times the alert condition must be met before an alert notification is sent.
+	// (Int) The number of times the alert condition must be met before an alert notification is sent.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -3359,25 +3359,25 @@ func (o GetServiceMetricAlarmRulesRulePrometheusOutput) Annotations() GetService
 	}).(GetServiceMetricAlarmRulesRulePrometheusAnnotationArrayOutput)
 }
 
-// Alert severity level.
+// (String) Alert severity level.
 func (o GetServiceMetricAlarmRulesRulePrometheusOutput) Level() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRulePrometheus) string { return v.Level }).(pulumi.StringOutput)
 }
 
-// The PromQL query statement.
+// (String) The PromQL query statement.
 func (o GetServiceMetricAlarmRulesRulePrometheusOutput) PromQl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRulePrometheus) string { return v.PromQl }).(pulumi.StringOutput)
 }
 
-// The number of times the alert condition must be met before an alert notification is sent.
+// (Int) The number of times the alert condition must be met before an alert notification is sent.
 func (o GetServiceMetricAlarmRulesRulePrometheusOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRulePrometheus) int { return v.Times }).(pulumi.IntOutput)
 }
 
 type GetServiceMetricAlarmRulesRulePrometheusAnnotation struct {
-	// The key of the annotation.
+	// (String) The key of the annotation.
 	Key string `pulumi:"key"`
-	// The value of the annotation.
+	// (String) The value of the annotation.
 	Value string `pulumi:"value"`
 }
 
@@ -3393,9 +3393,9 @@ type GetServiceMetricAlarmRulesRulePrometheusAnnotationInput interface {
 }
 
 type GetServiceMetricAlarmRulesRulePrometheusAnnotationArgs struct {
-	// The key of the annotation.
+	// (String) The key of the annotation.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of the annotation.
+	// (String) The value of the annotation.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -3450,12 +3450,12 @@ func (o GetServiceMetricAlarmRulesRulePrometheusAnnotationOutput) ToGetServiceMe
 	return o
 }
 
-// The key of the annotation.
+// (String) The key of the annotation.
 func (o GetServiceMetricAlarmRulesRulePrometheusAnnotationOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRulePrometheusAnnotation) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of the annotation.
+// (String) The value of the annotation.
 func (o GetServiceMetricAlarmRulesRulePrometheusAnnotationOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesRulePrometheusAnnotation) string { return v.Value }).(pulumi.StringOutput)
 }

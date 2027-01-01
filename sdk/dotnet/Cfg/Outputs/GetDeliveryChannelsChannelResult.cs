@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetDeliveryChannelsChannelResult
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
         /// </summary>
         public readonly string DeliveryChannelAssumeRoleArn;
         /// <summary>
-        /// The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+        /// (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
         /// </summary>
         public readonly string DeliveryChannelCondition;
         /// <summary>
-        /// The ID of the delivery channel.
+        /// (String) The ID of the delivery channel.
         /// </summary>
         public readonly string DeliveryChannelId;
         /// <summary>
-        /// The name of the delivery channel.
+        /// (String) The name of the delivery channel.
         /// </summary>
         public readonly string DeliveryChannelName;
         /// <summary>
-        /// The ARN of the delivery destination.
+        /// (String) The ARN of the delivery destination.
         /// </summary>
         public readonly string DeliveryChannelTargetArn;
         /// <summary>
-        /// The type of the delivery channel.
+        /// (String) The type of the delivery channel.
         /// </summary>
         public readonly string DeliveryChannelType;
         /// <summary>
-        /// The description of the delivery channel.
+        /// (String) The description of the delivery channel.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Config Delivery Channel.
+        /// (String) The ID of the Config Delivery Channel.
         /// </summary>
         public readonly string Id;
         /// <summary>

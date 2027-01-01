@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.ElasticSearch.Outputs
         /// </summary>
         public readonly int? Disk;
         /// <summary>
-        /// Node storage type. Only CloudSsd (SSD cloud disk) is supported.
+        /// Node storage type. Only `CloudSsd` (SSD cloud disk) is supported.
         /// </summary>
         public readonly string? DiskType;
         /// <summary>

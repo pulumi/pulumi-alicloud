@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetAddressBooksBookResult
     {
         /// <summary>
-        /// The ID of the Address Book.
+        /// (String) The ID of the Address Book.
         /// </summary>
         public readonly string AddressBookId;
         /// <summary>
-        /// The name of the Address Book.
+        /// (String) The name of the Address Book.
         /// </summary>
         public readonly string AddressBookName;
         /// <summary>
-        /// The type of the Address Book. Valid values: `Ip`.
+        /// (String) The type of the Address Book. Valid values: `Ip`.
         /// </summary>
         public readonly string AddressBookType;
         /// <summary>
-        /// The address list of the Address Book. **NOTE:** This field is only available when `EnableDetails` is `True`.
+        /// (Set) The address list of the Address Book.
         /// </summary>
         public readonly ImmutableArray<string> AddressLists;
         /// <summary>
-        /// The description of the Address Book.
+        /// (String) The description of the Address Book.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The resource ID. It is formatted as `&lt;instance_id&gt;:&lt;address_book_id&gt;`.
+        /// (String) The resource ID. It is formatted as `&lt;instance_id&gt;:&lt;address_book_id&gt;`.
         /// </summary>
         public readonly string Id;
 

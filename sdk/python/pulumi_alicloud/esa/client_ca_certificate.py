@@ -95,18 +95,22 @@ class _ClientCaCertificateState:
                  client_ca_cert_name: pulumi.Input[Optional[_builtins.str]] = None,
                  client_ca_certificate_hostnames: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 fingerprint_sha256: pulumi.Input[Optional[_builtins.str]] = None,
+                 serial_number: pulumi.Input[Optional[_builtins.str]] = None,
                  site_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering ClientCaCertificate resources.
 
         :param pulumi.Input[_builtins.str] certificate: Certificate content.
-        :param pulumi.Input[_builtins.str] client_ca_cert_id: ClientCaCertificate Id.
+        :param pulumi.Input[_builtins.str] client_ca_cert_id: (String) ClientCaCertificate Id.
         :param pulumi.Input[_builtins.str] client_ca_cert_name: The certificate name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_ca_certificate_hostnames: Client Ca certificate bound domain list.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
+        :param pulumi.Input[_builtins.str] fingerprint_sha256: (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+        :param pulumi.Input[_builtins.str] serial_number: (String, Available since v2.8.0) The serial number of the client CA certificate.
         :param pulumi.Input[_builtins.str] site_id: Site Id
-        :param pulumi.Input[_builtins.str] status: Certificate status.
+        :param pulumi.Input[_builtins.str] status: (String) Certificate status.
         """
         if certificate is not None:
             pulumi.set(__self__, "certificate", certificate)
@@ -118,6 +122,10 @@ class _ClientCaCertificateState:
             pulumi.set(__self__, "client_ca_certificate_hostnames", client_ca_certificate_hostnames)
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
+        if fingerprint_sha256 is not None:
+            pulumi.set(__self__, "fingerprint_sha256", fingerprint_sha256)
+        if serial_number is not None:
+            pulumi.set(__self__, "serial_number", serial_number)
         if site_id is not None:
             pulumi.set(__self__, "site_id", site_id)
         if status is not None:
@@ -139,7 +147,7 @@ class _ClientCaCertificateState:
     @pulumi.getter(name="clientCaCertId")
     def client_ca_cert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ClientCaCertificate Id.
+        (String) ClientCaCertificate Id.
         """
         return pulumi.get(self, "client_ca_cert_id")
 
@@ -175,13 +183,37 @@ class _ClientCaCertificateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
     def create_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "create_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fingerprintSha256")
+    def fingerprint_sha256(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+        """
+        return pulumi.get(self, "fingerprint_sha256")
+
+    @fingerprint_sha256.setter
+    def fingerprint_sha256(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "fingerprint_sha256", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serialNumber")
+    def serial_number(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.8.0) The serial number of the client CA certificate.
+        """
+        return pulumi.get(self, "serial_number")
+
+    @serial_number.setter
+    def serial_number(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "serial_number", value)
 
     @_builtins.property
     @pulumi.getter(name="siteId")
@@ -199,7 +231,7 @@ class _ClientCaCertificateState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate status.
+        (String) Certificate status.
         """
         return pulumi.get(self, "status")
 
@@ -227,10 +259,6 @@ class ClientCaCertificate(pulumi.CustomResource):
         > **NOTE:** Available since v1.244.0.
 
         ## Example Usage
-
-        Basic Usage
-
-        ### Additional Examples
 
         Basic Usage
 
@@ -279,10 +307,6 @@ class ClientCaCertificate(pulumi.CustomResource):
         > **NOTE:** Available since v1.244.0.
 
         ## Example Usage
-
-        Basic Usage
-
-        ### Additional Examples
 
         Basic Usage
 
@@ -348,6 +372,8 @@ class ClientCaCertificate(pulumi.CustomResource):
             __props__.__dict__["site_id"] = site_id
             __props__.__dict__["client_ca_cert_id"] = None
             __props__.__dict__["create_time"] = None
+            __props__.__dict__["fingerprint_sha256"] = None
+            __props__.__dict__["serial_number"] = None
             __props__.__dict__["status"] = None
         super(ClientCaCertificate, __self__).__init__(
             'alicloud:esa/clientCaCertificate:ClientCaCertificate',
@@ -364,6 +390,8 @@ class ClientCaCertificate(pulumi.CustomResource):
             client_ca_cert_name: pulumi.Input[Optional[_builtins.str]] = None,
             client_ca_certificate_hostnames: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            fingerprint_sha256: pulumi.Input[Optional[_builtins.str]] = None,
+            serial_number: pulumi.Input[Optional[_builtins.str]] = None,
             site_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> 'ClientCaCertificate':
         """
@@ -374,12 +402,14 @@ class ClientCaCertificate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate: Certificate content.
-        :param pulumi.Input[_builtins.str] client_ca_cert_id: ClientCaCertificate Id.
+        :param pulumi.Input[_builtins.str] client_ca_cert_id: (String) ClientCaCertificate Id.
         :param pulumi.Input[_builtins.str] client_ca_cert_name: The certificate name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_ca_certificate_hostnames: Client Ca certificate bound domain list.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
+        :param pulumi.Input[_builtins.str] fingerprint_sha256: (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+        :param pulumi.Input[_builtins.str] serial_number: (String, Available since v2.8.0) The serial number of the client CA certificate.
         :param pulumi.Input[_builtins.str] site_id: Site Id
-        :param pulumi.Input[_builtins.str] status: Certificate status.
+        :param pulumi.Input[_builtins.str] status: (String) Certificate status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -390,6 +420,8 @@ class ClientCaCertificate(pulumi.CustomResource):
         __props__.__dict__["client_ca_cert_name"] = client_ca_cert_name
         __props__.__dict__["client_ca_certificate_hostnames"] = client_ca_certificate_hostnames
         __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["fingerprint_sha256"] = fingerprint_sha256
+        __props__.__dict__["serial_number"] = serial_number
         __props__.__dict__["site_id"] = site_id
         __props__.__dict__["status"] = status
         return ClientCaCertificate(resource_name, opts=opts, __props__=__props__)
@@ -402,6 +434,8 @@ class ClientCaCertificate(pulumi.CustomResource):
             client_ca_cert_name: pulumi.Input[Optional[_builtins.str]] = None,
             client_ca_certificate_hostnames: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            fingerprint_sha256: pulumi.Input[Optional[_builtins.str]] = None,
+            serial_number: pulumi.Input[Optional[_builtins.str]] = None,
             site_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -410,6 +444,8 @@ class ClientCaCertificate(pulumi.CustomResource):
         __props__["clientCaCertName"] = client_ca_cert_name
         __props__["clientCaCertificateHostnames"] = client_ca_certificate_hostnames
         __props__["createTime"] = create_time
+        __props__["fingerprintSha256"] = fingerprint_sha256
+        __props__["serialNumber"] = serial_number
         __props__["siteId"] = site_id
         __props__["status"] = status
         return pulumi.runtime.exists_resource(None, 'alicloud:esa/clientCaCertificate:ClientCaCertificate', id, __props__, opts or pulumi.ResourceOptions())
@@ -426,7 +462,7 @@ class ClientCaCertificate(pulumi.CustomResource):
     @pulumi.getter(name="clientCaCertId")
     def client_ca_cert_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ClientCaCertificate Id.
+        (String) ClientCaCertificate Id.
         """
         return pulumi.get(self, "client_ca_cert_id")
 
@@ -450,9 +486,25 @@ class ClientCaCertificate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="fingerprintSha256")
+    def fingerprint_sha256(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+        """
+        return pulumi.get(self, "fingerprint_sha256")
+
+    @_builtins.property
+    @pulumi.getter(name="serialNumber")
+    def serial_number(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.8.0) The serial number of the client CA certificate.
+        """
+        return pulumi.get(self, "serial_number")
 
     @_builtins.property
     @pulumi.getter(name="siteId")
@@ -466,7 +518,7 @@ class ClientCaCertificate(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Certificate status.
+        (String) Certificate status.
         """
         return pulumi.get(self, "status")
 

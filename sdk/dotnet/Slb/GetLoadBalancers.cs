@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Slb
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var @default = new AliCloud.Slb.LoadBalancer("default", new()
-        ///     {
-        ///         Name = "sample_slb",
-        ///     });
-        /// 
-        ///     var slbsDs = AliCloud.Slb.GetLoadBalancers.Invoke(new()
+        ///     var example = AliCloud.Slb.GetLoadBalancers.Invoke(new()
         ///     {
         ///         NameRegex = "sample_slb",
+        ///         Tags = 
+        ///         {
+        ///             { "tagKey1", "tagValue1" },
+        ///             { "tagKey2", "tagValue2" },
+        ///         },
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["firstSlbId"] = slbsDs.Apply(getLoadBalancersResult =&gt; getLoadBalancersResult.Slbs[0]?.Id),
+        ///         ["firstSlbId"] = example.Apply(getLoadBalancersResult =&gt; getLoadBalancersResult.Balancers[0]?.Id),
         ///     };
         /// });
         /// ```
@@ -61,19 +61,19 @@ namespace Pulumi.AliCloud.Slb
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var @default = new AliCloud.Slb.LoadBalancer("default", new()
-        ///     {
-        ///         Name = "sample_slb",
-        ///     });
-        /// 
-        ///     var slbsDs = AliCloud.Slb.GetLoadBalancers.Invoke(new()
+        ///     var example = AliCloud.Slb.GetLoadBalancers.Invoke(new()
         ///     {
         ///         NameRegex = "sample_slb",
+        ///         Tags = 
+        ///         {
+        ///             { "tagKey1", "tagValue1" },
+        ///             { "tagKey2", "tagValue2" },
+        ///         },
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["firstSlbId"] = slbsDs.Apply(getLoadBalancersResult =&gt; getLoadBalancersResult.Slbs[0]?.Id),
+        ///         ["firstSlbId"] = example.Apply(getLoadBalancersResult =&gt; getLoadBalancersResult.Balancers[0]?.Id),
         ///     };
         /// });
         /// ```
@@ -96,19 +96,19 @@ namespace Pulumi.AliCloud.Slb
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var @default = new AliCloud.Slb.LoadBalancer("default", new()
-        ///     {
-        ///         Name = "sample_slb",
-        ///     });
-        /// 
-        ///     var slbsDs = AliCloud.Slb.GetLoadBalancers.Invoke(new()
+        ///     var example = AliCloud.Slb.GetLoadBalancers.Invoke(new()
         ///     {
         ///         NameRegex = "sample_slb",
+        ///         Tags = 
+        ///         {
+        ///             { "tagKey1", "tagValue1" },
+        ///             { "tagKey2", "tagValue2" },
+        ///         },
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["firstSlbId"] = slbsDs.Apply(getLoadBalancersResult =&gt; getLoadBalancersResult.Slbs[0]?.Id),
+        ///         ["firstSlbId"] = example.Apply(getLoadBalancersResult =&gt; getLoadBalancersResult.Balancers[0]?.Id),
         ///     };
         /// });
         /// ```
@@ -126,12 +126,21 @@ namespace Pulumi.AliCloud.Slb
         [Input("address")]
         public string? Address { get; set; }
 
+        /// <summary>
+        /// The address ip version. Valid values `Ipv4` and `Ipv6`.
+        /// </summary>
         [Input("addressIpVersion")]
         public string? AddressIpVersion { get; set; }
 
+        /// <summary>
+        /// The address type of the SLB. Valid values `Internet` and `Intranet`.
+        /// </summary>
         [Input("addressType")]
         public string? AddressType { get; set; }
 
+        /// <summary>
+        /// Whether to enable details of the SLB. Default to `False`.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -147,12 +156,21 @@ namespace Pulumi.AliCloud.Slb
             set => _ids = value;
         }
 
+        /// <summary>
+        /// The internet charge type. Valid values `PayByBandwidth` and `PayByTraffic`.
+        /// </summary>
         [Input("internetChargeType")]
         public string? InternetChargeType { get; set; }
 
+        /// <summary>
+        /// The name of the SLB.
+        /// </summary>
         [Input("loadBalancerName")]
         public string? LoadBalancerName { get; set; }
 
+        /// <summary>
+        /// The master zone id of the SLB.
+        /// </summary>
         [Input("masterZoneId")]
         public string? MasterZoneId { get; set; }
 
@@ -180,6 +198,9 @@ namespace Pulumi.AliCloud.Slb
         [Input("pageSize")]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// The payment type of SLB. Valid values `PayAsYouGo` and `Subscription`.
+        /// </summary>
         [Input("paymentType")]
         public string? PaymentType { get; set; }
 
@@ -189,17 +210,26 @@ namespace Pulumi.AliCloud.Slb
         [Input("resourceGroupId")]
         public string? ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// The server ID.
+        /// </summary>
         [Input("serverId")]
         public string? ServerId { get; set; }
 
+        /// <summary>
+        /// The server intranet address.
+        /// </summary>
         [Input("serverIntranetAddress")]
         public string? ServerIntranetAddress { get; set; }
 
+        /// <summary>
+        /// The slave zone id of the SLB.
+        /// </summary>
         [Input("slaveZoneId")]
         public string? SlaveZoneId { get; set; }
 
         /// <summary>
-        /// SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
+        /// The status of the SLB. Valid values: `Active`, `Inactive` and `Locked`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -209,25 +239,6 @@ namespace Pulumi.AliCloud.Slb
 
         /// <summary>
         /// A map of tags assigned to the SLB instances. The `Tags` can have a maximum of 5 tag. It must be in the format:
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var taggedInstances = AliCloud.Slb.GetLoadBalancers.Invoke(new()
-        ///     {
-        ///         Tags = 
-        ///         {
-        ///             { "tagKey1", "tagValue1" },
-        ///             { "tagKey2", "tagValue2" },
-        ///         },
-        ///     });
-        /// 
-        /// });
-        /// ```
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -261,12 +272,21 @@ namespace Pulumi.AliCloud.Slb
         [Input("address")]
         public Input<string>? Address { get; set; }
 
+        /// <summary>
+        /// The address ip version. Valid values `Ipv4` and `Ipv6`.
+        /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
 
+        /// <summary>
+        /// The address type of the SLB. Valid values `Internet` and `Intranet`.
+        /// </summary>
         [Input("addressType")]
         public Input<string>? AddressType { get; set; }
 
+        /// <summary>
+        /// Whether to enable details of the SLB. Default to `False`.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -282,12 +302,21 @@ namespace Pulumi.AliCloud.Slb
             set => _ids = value;
         }
 
+        /// <summary>
+        /// The internet charge type. Valid values `PayByBandwidth` and `PayByTraffic`.
+        /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
 
+        /// <summary>
+        /// The name of the SLB.
+        /// </summary>
         [Input("loadBalancerName")]
         public Input<string>? LoadBalancerName { get; set; }
 
+        /// <summary>
+        /// The master zone id of the SLB.
+        /// </summary>
         [Input("masterZoneId")]
         public Input<string>? MasterZoneId { get; set; }
 
@@ -315,6 +344,9 @@ namespace Pulumi.AliCloud.Slb
         [Input("pageSize")]
         public Input<int>? PageSize { get; set; }
 
+        /// <summary>
+        /// The payment type of SLB. Valid values `PayAsYouGo` and `Subscription`.
+        /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
@@ -324,17 +356,26 @@ namespace Pulumi.AliCloud.Slb
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// The server ID.
+        /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }
 
+        /// <summary>
+        /// The server intranet address.
+        /// </summary>
         [Input("serverIntranetAddress")]
         public Input<string>? ServerIntranetAddress { get; set; }
 
+        /// <summary>
+        /// The slave zone id of the SLB.
+        /// </summary>
         [Input("slaveZoneId")]
         public Input<string>? SlaveZoneId { get; set; }
 
         /// <summary>
-        /// SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
+        /// The status of the SLB. Valid values: `Active`, `Inactive` and `Locked`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -344,25 +385,6 @@ namespace Pulumi.AliCloud.Slb
 
         /// <summary>
         /// A map of tags assigned to the SLB instances. The `Tags` can have a maximum of 5 tag. It must be in the format:
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var taggedInstances = AliCloud.Slb.GetLoadBalancers.Invoke(new()
-        ///     {
-        ///         Tags = 
-        ///         {
-        ///             { "tagKey1", "tagValue1" },
-        ///             { "tagKey2", "tagValue2" },
-        ///         },
-        ///     });
-        /// 
-        /// });
-        /// ```
         /// </summary>
         public InputMap<string> Tags
         {
@@ -393,11 +415,20 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetLoadBalancersResult
     {
         /// <summary>
-        /// Service address of the SLB.
+        /// (String) The IP address that the SLB instance uses to provide services.
         /// </summary>
         public readonly string? Address;
+        /// <summary>
+        /// (String) The address ip version.
+        /// </summary>
         public readonly string? AddressIpVersion;
+        /// <summary>
+        /// (String) The address type.
+        /// </summary>
         public readonly string? AddressType;
+        /// <summary>
+        /// A list of SLBs.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetLoadBalancersBalancerResult> Balancers;
         public readonly bool? EnableDetails;
         /// <summary>
@@ -405,49 +436,70 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of slb IDs.
+        /// (List) A list of slb IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The billing method of the Internet-facing SLB instance.
+        /// </summary>
         public readonly string? InternetChargeType;
+        /// <summary>
+        /// (String) The name of the SLB.
+        /// </summary>
         public readonly string? LoadBalancerName;
+        /// <summary>
+        /// (String) Master availability zone of the SLBs.
+        /// </summary>
         public readonly string? MasterZoneId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of slb names.
+        /// (List) A list of slb names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// Network type of the SLB. Possible values: `Vpc` and `Classic`.
+        /// (String) Network type of the SLB. Possible values: `Vpc` and `Classic`.
         /// </summary>
         public readonly string? NetworkType;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
+        /// <summary>
+        /// (String) The payment type of the SLB.
+        /// </summary>
         public readonly string? PaymentType;
+        /// <summary>
+        /// (String) The ID of the resource group.
+        /// </summary>
         public readonly string? ResourceGroupId;
+        /// <summary>
+        /// (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+        /// </summary>
         public readonly string? ServerId;
         public readonly string? ServerIntranetAddress;
+        /// <summary>
+        /// (String) Slave availability zone of the SLBs.
+        /// </summary>
         public readonly string? SlaveZoneId;
         /// <summary>
-        /// A list of SLBs. Each element contains the following attributes:
+        /// (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `Balancers`.
         /// </summary>
         [Obsolete(@"Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.")]
         public readonly ImmutableArray<Outputs.GetLoadBalancersSlbResult> Slbs;
         /// <summary>
-        /// SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
+        /// (String) SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A map of tags assigned to the SLB instance.
+        /// (Map) The tags of the SLB.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// ID of the VPC the SLB belongs to.
+        /// (String) ID of the VPC the SLB belongs to.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// ID of the vSwitch the SLB belongs to.
+        /// (String) ID of the vSwitch the SLB belongs to.
         /// </summary>
         public readonly string? VswitchId;
 

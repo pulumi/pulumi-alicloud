@@ -14,42 +14,42 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGatewayLoadBalancer {
     /**
-     * @return The address of the load balancer for the gateway.
+     * @return (String) The address of the load balancer for the gateway.
      * 
      */
     private String address;
     /**
-     * @return IP version:.
+     * @return (String) IP version:.
      * 
      */
     private String addressIpVersion;
     /**
-     * @return Load balancer address type:.
+     * @return (String) Load balancer address type:.
      * 
      */
     private String addressType;
     /**
-     * @return Indicates whether this is the default ingress address of the gateway.
+     * @return (Bool) Indicates whether this is the default ingress address of the gateway.
      * 
      */
     private Boolean gatewayDefault;
     /**
-     * @return The list of IPv4 addresses.
+     * @return (List) The list of IPv4 addresses.
      * 
      */
     private List<String> ipv4Addresses;
     /**
-     * @return The list of IPv6 addresses.
+     * @return (List) The list of IPv6 addresses.
      * 
      */
     private List<String> ipv6Addresses;
     /**
-     * @return The ID of the load balancer associated with the gateway.
+     * @return (String) The ID of the load balancer associated with the gateway.
      * 
      */
     private String loadBalancerId;
     /**
-     * @return Load balancing provisioning mode for the gateway:.
+     * @return (String) Load balancing provisioning mode for the gateway:.
      * 
      */
     private String mode;
@@ -59,68 +59,68 @@ public final class GetGatewaysGatewayLoadBalancer {
      */
     private List<GetGatewaysGatewayLoadBalancerPort> ports;
     /**
-     * @return Gateway status:.
+     * @return (String) Load balancer status:.
      * 
      */
     private String status;
     /**
-     * @return Load balancer type:.
+     * @return (String) Load balancer type:.
      * 
      */
     private String type;
 
     private GetGatewaysGatewayLoadBalancer() {}
     /**
-     * @return The address of the load balancer for the gateway.
+     * @return (String) The address of the load balancer for the gateway.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return IP version:.
+     * @return (String) IP version:.
      * 
      */
     public String addressIpVersion() {
         return this.addressIpVersion;
     }
     /**
-     * @return Load balancer address type:.
+     * @return (String) Load balancer address type:.
      * 
      */
     public String addressType() {
         return this.addressType;
     }
     /**
-     * @return Indicates whether this is the default ingress address of the gateway.
+     * @return (Bool) Indicates whether this is the default ingress address of the gateway.
      * 
      */
     public Boolean gatewayDefault() {
         return this.gatewayDefault;
     }
     /**
-     * @return The list of IPv4 addresses.
+     * @return (List) The list of IPv4 addresses.
      * 
      */
     public List<String> ipv4Addresses() {
         return this.ipv4Addresses;
     }
     /**
-     * @return The list of IPv6 addresses.
+     * @return (List) The list of IPv6 addresses.
      * 
      */
     public List<String> ipv6Addresses() {
         return this.ipv6Addresses;
     }
     /**
-     * @return The ID of the load balancer associated with the gateway.
+     * @return (String) The ID of the load balancer associated with the gateway.
      * 
      */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return Load balancing provisioning mode for the gateway:.
+     * @return (String) Load balancing provisioning mode for the gateway:.
      * 
      */
     public String mode() {
@@ -134,14 +134,14 @@ public final class GetGatewaysGatewayLoadBalancer {
         return this.ports;
     }
     /**
-     * @return Gateway status:.
+     * @return (String) Load balancer status:.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Load balancer type:.
+     * @return (String) Load balancer type:.
      * 
      */
     public String type() {

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetLaunchOptionsOptionConstraintSummary {
     /**
-     * @return Constraint type.The value is Launch, which indicates that the constraint is started.
+     * @return (String) Constraint type.The value is Launch, which indicates that the constraint is started.
      * 
      */
     private String constraintType;
     /**
-     * @return Constraint description.
+     * @return (String) Constraint description.
      * 
      */
     private String description;
 
     private GetLaunchOptionsOptionConstraintSummary() {}
     /**
-     * @return Constraint type.The value is Launch, which indicates that the constraint is started.
+     * @return (String) Constraint type.The value is Launch, which indicates that the constraint is started.
      * 
      */
     public String constraintType() {
         return this.constraintType;
     }
     /**
-     * @return Constraint description.
+     * @return (String) Constraint description.
      * 
      */
     public String description() {

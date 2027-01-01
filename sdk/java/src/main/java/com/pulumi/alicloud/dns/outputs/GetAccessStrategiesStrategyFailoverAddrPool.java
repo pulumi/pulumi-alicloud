@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessStrategiesStrategyFailoverAddrPool {
     /**
-     * @return The number of addresses in the address pool.
+     * @return (Int) The number of addresses in the address pool.
      * 
      */
     private Integer addrCount;
     /**
-     * @return The ID of the address pool.
+     * @return (String) The ID of the address pool.
      * 
      */
     private String addrPoolId;
     /**
-     * @return The weight of the address pool.
+     * @return (Int) The weight of the address pool.
      * 
      */
     private Integer lbaWeight;
     /**
-     * @return The name of the address pool.
+     * @return (String) The name of the address pool.
      * 
      */
     private String name;
 
     private GetAccessStrategiesStrategyFailoverAddrPool() {}
     /**
-     * @return The number of addresses in the address pool.
+     * @return (Int) The number of addresses in the address pool.
      * 
      */
     public Integer addrCount() {
         return this.addrCount;
     }
     /**
-     * @return The ID of the address pool.
+     * @return (String) The ID of the address pool.
      * 
      */
     public String addrPoolId() {
         return this.addrPoolId;
     }
     /**
-     * @return The weight of the address pool.
+     * @return (Int) The weight of the address pool.
      * 
      */
     public Integer lbaWeight() {
         return this.lbaWeight;
     }
     /**
-     * @return The name of the address pool.
+     * @return (String) The name of the address pool.
      * 
      */
     public String name() {

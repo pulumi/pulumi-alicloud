@@ -60,7 +60,7 @@ class GetProtocolsResult:
     @pulumi.getter
     def protocols(self) -> Sequence[_builtins.str]:
         """
-        A list of supported protocol type..
+        (List) A list of supported protocol type..
         """
         return pulumi.get(self, "protocols")
 
@@ -95,7 +95,7 @@ def get_protocols(output_file: Optional[_builtins.str] = None,
     """
     Provide  a data source to retrieve the type of protocol used to create NAS file system.
 
-    > **NOTE:** Available in 1.42.0
+    > **NOTE:** Available since v1.42.0.
 
     ## Example Usage
 
@@ -134,7 +134,7 @@ def get_protocols_output(output_file: pulumi.Input[Optional[_builtins.str]] = No
     """
     Provide  a data source to retrieve the type of protocol used to create NAS file system.
 
-    > **NOTE:** Available in 1.42.0
+    > **NOTE:** Available since v1.42.0.
 
     ## Example Usage
 

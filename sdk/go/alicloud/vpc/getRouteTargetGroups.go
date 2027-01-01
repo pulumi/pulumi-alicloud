@@ -239,6 +239,7 @@ type GetRouteTargetGroupsArgs struct {
 	RouteTargetGroupId *string `pulumi:"routeTargetGroupId"`
 	// The member list of the route target group.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists []GetRouteTargetGroupsRouteTargetMemberList `pulumi:"routeTargetMemberLists"`
@@ -250,25 +251,25 @@ type GetRouteTargetGroupsArgs struct {
 
 // A collection of values returned by getRouteTargetGroups.
 type GetRouteTargetGroupsResult struct {
-	// A list of Route Target Group Entries. Each element contains the following attributes:
+	// A list of Route Target Group Entries.
 	Groups []GetRouteTargetGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Route Target Group IDs.
+	// (List) A list of Route Target Group IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Route Target Groups.
+	// (List) A list of name of Route Target Groups.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group to which the route target group belongs.
+	// (String) The ID of the resource group to which the route target group belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The ID of the route target group.
+	// (String) The ID of the route target group.
 	RouteTargetGroupId *string `pulumi:"routeTargetGroupId"`
 	// The member list of the route target group.
 	RouteTargetMemberLists []GetRouteTargetGroupsRouteTargetMemberList `pulumi:"routeTargetMemberLists"`
-	// The tags of the route target group.
+	// (Map) The tags of the route target group.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC to which the route target group belongs.
+	// (String) The ID of the VPC to which the route target group belongs.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -292,6 +293,7 @@ type GetRouteTargetGroupsOutputArgs struct {
 	RouteTargetGroupId pulumi.StringPtrInput `pulumi:"routeTargetGroupId"`
 	// The member list of the route target group.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists GetRouteTargetGroupsRouteTargetMemberListArrayInput `pulumi:"routeTargetMemberLists"`
@@ -320,7 +322,7 @@ func (o GetRouteTargetGroupsResultOutput) ToGetRouteTargetGroupsResultOutputWith
 	return o
 }
 
-// A list of Route Target Group Entries. Each element contains the following attributes:
+// A list of Route Target Group Entries.
 func (o GetRouteTargetGroupsResultOutput) Groups() GetRouteTargetGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) []GetRouteTargetGroupsGroup { return v.Groups }).(GetRouteTargetGroupsGroupArrayOutput)
 }
@@ -330,7 +332,7 @@ func (o GetRouteTargetGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Route Target Group IDs.
+// (List) A list of Route Target Group IDs.
 func (o GetRouteTargetGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -339,7 +341,7 @@ func (o GetRouteTargetGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Route Target Groups.
+// (List) A list of name of Route Target Groups.
 func (o GetRouteTargetGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -348,12 +350,12 @@ func (o GetRouteTargetGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the route target group belongs.
+// (String) The ID of the resource group to which the route target group belongs.
 func (o GetRouteTargetGroupsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the route target group.
+// (String) The ID of the route target group.
 func (o GetRouteTargetGroupsResultOutput) RouteTargetGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) *string { return v.RouteTargetGroupId }).(pulumi.StringPtrOutput)
 }
@@ -365,12 +367,12 @@ func (o GetRouteTargetGroupsResultOutput) RouteTargetMemberLists() GetRouteTarge
 	}).(GetRouteTargetGroupsRouteTargetMemberListArrayOutput)
 }
 
-// The tags of the route target group.
+// (Map) The tags of the route target group.
 func (o GetRouteTargetGroupsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC to which the route target group belongs.
+// (String) The ID of the VPC to which the route target group belongs.
 func (o GetRouteTargetGroupsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

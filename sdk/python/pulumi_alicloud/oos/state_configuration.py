@@ -35,7 +35,7 @@ class StateConfigurationArgs:
         :param pulumi.Input[_builtins.str] schedule_expression: Timing expression.
         :param pulumi.Input[_builtins.str] schedule_type: Timing type. Valid values: `rate`.
         :param pulumi.Input[_builtins.str] targets: The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
-        :param pulumi.Input[_builtins.str] template_name: The name of the template.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         :param pulumi.Input[_builtins.str] configure_mode: Configuration mode. Valid values: `ApplyAndAutoCorrect`, `ApplyAndMonitor`, `ApplyOnly`.
         :param pulumi.Input[_builtins.str] description: The description of the resource.
         :param pulumi.Input[_builtins.str] parameters: The parameter of the Template. This field is in the format of JSON strings. For detailed definition instructions, please refer to [Metadata types that are supported by a configuration list](https://www.alibabacloud.com/help/en/doc-detail/208276.html).
@@ -100,7 +100,7 @@ class StateConfigurationArgs:
     @pulumi.getter(name="templateName")
     def template_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the template.
+        The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         """
         return pulumi.get(self, "template_name")
 
@@ -205,7 +205,7 @@ class _StateConfigurationState:
         :param pulumi.Input[_builtins.str] schedule_type: Timing type. Valid values: `rate`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] targets: The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
-        :param pulumi.Input[_builtins.str] template_name: The name of the template.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         :param pulumi.Input[_builtins.str] template_version: The version number. If you do not specify this parameter, the system uses the latest version.
         """
         if configure_mode is not None:
@@ -329,7 +329,7 @@ class _StateConfigurationState:
     @pulumi.getter(name="templateName")
     def template_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the template.
+        The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         """
         return pulumi.get(self, "template_name")
 
@@ -372,7 +372,7 @@ class StateConfiguration(pulumi.CustomResource):
 
         For information about OOS State Configuration and how to use it, see [What is State Configuration](https://www.alibabacloud.com/help/en/doc-detail/208728.html).
 
-        > **NOTE:** Available in v1.147.0+.
+        > **NOTE:** Available since v1.147.0+.
 
         ## Example Usage
 
@@ -419,7 +419,7 @@ class StateConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] schedule_type: Timing type. Valid values: `rate`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] targets: The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
-        :param pulumi.Input[_builtins.str] template_name: The name of the template.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         :param pulumi.Input[_builtins.str] template_version: The version number. If you do not specify this parameter, the system uses the latest version.
         """
         ...
@@ -433,7 +433,7 @@ class StateConfiguration(pulumi.CustomResource):
 
         For information about OOS State Configuration and how to use it, see [What is State Configuration](https://www.alibabacloud.com/help/en/doc-detail/208728.html).
 
-        > **NOTE:** Available in v1.147.0+.
+        > **NOTE:** Available since v1.147.0+.
 
         ## Example Usage
 
@@ -557,7 +557,7 @@ class StateConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] schedule_type: Timing type. Valid values: `rate`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] targets: The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
-        :param pulumi.Input[_builtins.str] template_name: The name of the template.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         :param pulumi.Input[_builtins.str] template_version: The version number. If you do not specify this parameter, the system uses the latest version.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -670,7 +670,7 @@ class StateConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="templateName")
     def template_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the template.
+        The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         """
         return pulumi.get(self, "template_name")
 

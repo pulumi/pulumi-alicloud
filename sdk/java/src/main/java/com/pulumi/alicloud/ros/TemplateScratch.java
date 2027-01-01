@@ -91,14 +91,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ros/templateScratch:TemplateScratch")
 public class TemplateScratch extends com.pulumi.resources.CustomResource {
     /**
-     * The Description of the Template Scratch.
+     * The Description of the Template Scratch. The description can be up to 256 characters in length.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The Description of the Template Scratch.
+     * @return The Description of the Template Scratch. The description can be up to 256 characters in length.
      * 
      */
     public Output<Optional<String>> description() {
@@ -133,70 +133,70 @@ public class TemplateScratch extends com.pulumi.resources.CustomResource {
         return this.logicalIdStrategy;
     }
     /**
-     * Priority parameter. See the following `Block preferenceParameters`.
+     * Priority parameter. See `preferenceParameters` below.
      * 
      */
     @Export(name="preferenceParameters", refs={List.class,TemplateScratchPreferenceParameter.class}, tree="[0,1]")
     private Output<List<TemplateScratchPreferenceParameter>> preferenceParameters;
 
     /**
-     * @return Priority parameter. See the following `Block preferenceParameters`.
+     * @return Priority parameter. See `preferenceParameters` below.
      * 
      */
     public Output<List<TemplateScratchPreferenceParameter>> preferenceParameters() {
         return this.preferenceParameters;
     }
     /**
-     * Source resource grouping. See the following `Block sourceResourceGroup`.
+     * Source Resource grouping. See `sourceResourceGroup` below.
      * 
      */
     @Export(name="sourceResourceGroup", refs={TemplateScratchSourceResourceGroup.class}, tree="[0]")
     private Output</* @Nullable */ TemplateScratchSourceResourceGroup> sourceResourceGroup;
 
     /**
-     * @return Source resource grouping. See the following `Block sourceResourceGroup`.
+     * @return Source Resource grouping. See `sourceResourceGroup` below.
      * 
      */
     public Output<Optional<TemplateScratchSourceResourceGroup>> sourceResourceGroup() {
         return Codegen.optional(this.sourceResourceGroup);
     }
     /**
-     * Source resource. See the following `Block sourceResources`.
+     * Source Resource. See `sourceResources` below.
      * 
      */
     @Export(name="sourceResources", refs={List.class,TemplateScratchSourceResource.class}, tree="[0,1]")
     private Output</* @Nullable */ List<TemplateScratchSourceResource>> sourceResources;
 
     /**
-     * @return Source resource. See the following `Block sourceResources`.
+     * @return Source Resource. See `sourceResources` below.
      * 
      */
     public Output<Optional<List<TemplateScratchSourceResource>>> sourceResources() {
         return Codegen.optional(this.sourceResources);
     }
     /**
-     * Source tag. See the following `Block sourceTag`.
+     * Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
      * 
      */
     @Export(name="sourceTag", refs={TemplateScratchSourceTag.class}, tree="[0]")
     private Output</* @Nullable */ TemplateScratchSourceTag> sourceTag;
 
     /**
-     * @return Source tag. See the following `Block sourceTag`.
+     * @return Source tag. See `sourceTag` below. Exactly one of `sourceResourceGroup`, `sourceTag` and `sourceResources` must be specified.
      * 
      */
     public Output<Optional<TemplateScratchSourceTag>> sourceTag() {
         return Codegen.optional(this.sourceTag);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

@@ -147,7 +147,7 @@ type InterRegionTrafficQosQueue struct {
 	InterRegionTrafficQosQueueName pulumi.StringPtrOutput `pulumi:"interRegionTrafficQosQueueName"`
 	// The percentage of cross-region bandwidth that the current queue can use.
 	RemainBandwidthPercent pulumi.IntPtrOutput `pulumi:"remainBandwidthPercent"`
-	// The status of the traffic scheduling policy.
+	// (String) The status of the traffic scheduling policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the traffic scheduling policy.
 	TrafficQosPolicyId pulumi.StringOutput `pulumi:"trafficQosPolicyId"`
@@ -199,7 +199,7 @@ type interRegionTrafficQosQueueState struct {
 	InterRegionTrafficQosQueueName *string `pulumi:"interRegionTrafficQosQueueName"`
 	// The percentage of cross-region bandwidth that the current queue can use.
 	RemainBandwidthPercent *int `pulumi:"remainBandwidthPercent"`
-	// The status of the traffic scheduling policy.
+	// (String) The status of the traffic scheduling policy.
 	Status *string `pulumi:"status"`
 	// The ID of the traffic scheduling policy.
 	TrafficQosPolicyId *string `pulumi:"trafficQosPolicyId"`
@@ -216,7 +216,7 @@ type InterRegionTrafficQosQueueState struct {
 	InterRegionTrafficQosQueueName pulumi.StringPtrInput
 	// The percentage of cross-region bandwidth that the current queue can use.
 	RemainBandwidthPercent pulumi.IntPtrInput
-	// The status of the traffic scheduling policy.
+	// (String) The status of the traffic scheduling policy.
 	Status pulumi.StringPtrInput
 	// The ID of the traffic scheduling policy.
 	TrafficQosPolicyId pulumi.StringPtrInput
@@ -377,7 +377,7 @@ func (o InterRegionTrafficQosQueueOutput) RemainBandwidthPercent() pulumi.IntPtr
 	return o.ApplyT(func(v *InterRegionTrafficQosQueue) pulumi.IntPtrOutput { return v.RemainBandwidthPercent }).(pulumi.IntPtrOutput)
 }
 
-// The status of the traffic scheduling policy.
+// (String) The status of the traffic scheduling policy.
 func (o InterRegionTrafficQosQueueOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InterRegionTrafficQosQueue) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

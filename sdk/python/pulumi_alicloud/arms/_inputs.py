@@ -29,6 +29,18 @@ __all__ = [
     'DispatchRuleNotifyRuleNotifyObjectArgsDict',
     'DispatchRuleNotifyTemplateArgs',
     'DispatchRuleNotifyTemplateArgsDict',
+    'NotificationPolicyGroupRuleArgs',
+    'NotificationPolicyGroupRuleArgsDict',
+    'NotificationPolicyMatchingRuleArgs',
+    'NotificationPolicyMatchingRuleArgsDict',
+    'NotificationPolicyMatchingRuleMatchingConditionArgs',
+    'NotificationPolicyMatchingRuleMatchingConditionArgsDict',
+    'NotificationPolicyNotifyRuleArgs',
+    'NotificationPolicyNotifyRuleArgsDict',
+    'NotificationPolicyNotifyRuleNotifyObjectArgs',
+    'NotificationPolicyNotifyRuleNotifyObjectArgsDict',
+    'NotificationPolicyNotifyTemplateArgs',
+    'NotificationPolicyNotifyTemplateArgsDict',
     'PrometheusAlertRuleAnnotationArgs',
     'PrometheusAlertRuleAnnotationArgsDict',
     'PrometheusAlertRuleLabelArgs',
@@ -84,7 +96,7 @@ class DispatchRuleGroupRuleArgsDict(TypedDict):
     """
     repeat_interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+    The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
     """
 
 @pulumi.input_type
@@ -100,7 +112,7 @@ class DispatchRuleGroupRuleArgs:
         :param pulumi.Input[_builtins.int] group_wait_time: The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grouping_fields: The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
         :param pulumi.Input[_builtins.int] group_id: The ID of the group rule.
-        :param pulumi.Input[_builtins.int] repeat_interval: The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        :param pulumi.Input[_builtins.int] repeat_interval: The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         """
         pulumi.set(__self__, "group_interval", group_interval)
         pulumi.set(__self__, "group_wait_time", group_wait_time)
@@ -162,7 +174,7 @@ class DispatchRuleGroupRuleArgs:
     @pulumi.getter(name="repeatInterval")
     def repeat_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         """
         return pulumi.get(self, "repeat_interval")
 
@@ -326,7 +338,7 @@ class DispatchRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExp
 class DispatchRuleNotifyRuleArgsDict(TypedDict):
     notify_channels: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+    The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
     """
     notify_end_time: pulumi.Input[_builtins.str]
     """
@@ -349,7 +361,7 @@ class DispatchRuleNotifyRuleArgs:
                  notify_objects: pulumi.Input[Sequence[pulumi.Input['DispatchRuleNotifyRuleNotifyObjectArgs']]],
                  notify_start_time: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_channels: The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_channels: The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
         :param pulumi.Input[_builtins.str] notify_end_time: End time of notification.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleNotifyRuleNotifyObjectArgs']]] notify_objects: Sets the notification object. See `notify_objects` below.
         :param pulumi.Input[_builtins.str] notify_start_time: Start time of notification.
@@ -363,7 +375,7 @@ class DispatchRuleNotifyRuleArgs:
     @pulumi.getter(name="notifyChannels")
     def notify_channels(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+        The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
         """
         return pulumi.get(self, "notify_channels")
 
@@ -419,7 +431,7 @@ class DispatchRuleNotifyRuleNotifyObjectArgsDict(TypedDict):
     """
     notify_type: pulumi.Input[_builtins.str]
     """
-    The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+    The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
     """
 
 @pulumi.input_type
@@ -431,7 +443,7 @@ class DispatchRuleNotifyRuleNotifyObjectArgs:
         """
         :param pulumi.Input[_builtins.str] name: The name of the contact or contact group.
         :param pulumi.Input[_builtins.str] notify_object_id: The ID of the contact or contact group.
-        :param pulumi.Input[_builtins.str] notify_type: The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+        :param pulumi.Input[_builtins.str] notify_type: The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "notify_object_id", notify_object_id)
@@ -465,7 +477,7 @@ class DispatchRuleNotifyRuleNotifyObjectArgs:
     @pulumi.getter(name="notifyType")
     def notify_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+        The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
         """
         return pulumi.get(self, "notify_type")
 
@@ -654,6 +666,536 @@ class DispatchRuleNotifyTemplateArgs:
         pulumi.set(self, "tts_recover_content", value)
 
 
+class NotificationPolicyGroupRuleArgsDict(TypedDict):
+    group_interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+    """
+    group_wait: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+    """
+    grouping_fields: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The grouping fields. An empty list is sent as an empty grouping array; omit the entire `group_rule` block to use the service's `alertname` grouping. Available since v2.2.0.
+    """
+
+@pulumi.input_type
+class NotificationPolicyGroupRuleArgs:
+    def __init__(__self__, *,
+                 group_interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.int]] = None,
+                 grouping_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.int] group_interval: The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+        :param pulumi.Input[_builtins.int] group_wait: The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grouping_fields: The grouping fields. An empty list is sent as an empty grouping array; omit the entire `group_rule` block to use the service's `alertname` grouping. Available since v2.2.0.
+        """
+        if group_interval is not None:
+            pulumi.set(__self__, "group_interval", group_interval)
+        if group_wait is not None:
+            pulumi.set(__self__, "group_wait", group_wait)
+        if grouping_fields is not None:
+            pulumi.set(__self__, "grouping_fields", grouping_fields)
+
+    @_builtins.property
+    @pulumi.getter(name="groupInterval")
+    def group_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "group_interval")
+
+    @group_interval.setter
+    def group_interval(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_interval", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupWait")
+    def group_wait(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "group_wait")
+
+    @group_wait.setter
+    def group_wait(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_wait", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupingFields")
+    def grouping_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The grouping fields. An empty list is sent as an empty grouping array; omit the entire `group_rule` block to use the service's `alertname` grouping. Available since v2.2.0.
+        """
+        return pulumi.get(self, "grouping_fields")
+
+    @grouping_fields.setter
+    def grouping_fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "grouping_fields", value)
+
+
+class NotificationPolicyMatchingRuleArgsDict(TypedDict):
+    matching_conditions: pulumi.Input[Sequence[pulumi.Input['NotificationPolicyMatchingRuleMatchingConditionArgsDict']]]
+    """
+    The matching conditions. See `matching_conditions` below. Available since v2.2.0.
+    """
+
+@pulumi.input_type
+class NotificationPolicyMatchingRuleArgs:
+    def __init__(__self__, *,
+                 matching_conditions: pulumi.Input[Sequence[pulumi.Input['NotificationPolicyMatchingRuleMatchingConditionArgs']]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['NotificationPolicyMatchingRuleMatchingConditionArgs']]] matching_conditions: The matching conditions. See `matching_conditions` below. Available since v2.2.0.
+        """
+        pulumi.set(__self__, "matching_conditions", matching_conditions)
+
+    @_builtins.property
+    @pulumi.getter(name="matchingConditions")
+    def matching_conditions(self) -> pulumi.Input[Sequence[pulumi.Input['NotificationPolicyMatchingRuleMatchingConditionArgs']]]:
+        """
+        The matching conditions. See `matching_conditions` below. Available since v2.2.0.
+        """
+        return pulumi.get(self, "matching_conditions")
+
+    @matching_conditions.setter
+    def matching_conditions(self, value: pulumi.Input[Sequence[pulumi.Input['NotificationPolicyMatchingRuleMatchingConditionArgs']]]):
+        pulumi.set(self, "matching_conditions", value)
+
+
+class NotificationPolicyMatchingRuleMatchingConditionArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The key of the matching condition. Available since v2.2.0.
+    """
+    operator: pulumi.Input[_builtins.str]
+    """
+    The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    The value of the matching condition. Available since v2.2.0.
+    """
+
+@pulumi.input_type
+class NotificationPolicyMatchingRuleMatchingConditionArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of the matching condition. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] operator: The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] value: The value of the matching condition. Available since v2.2.0.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The key of the matching condition. Available since v2.2.0.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> pulumi.Input[_builtins.str]:
+        """
+        The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "operator")
+
+    @operator.setter
+    def operator(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "operator", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the matching condition. Available since v2.2.0.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
+class NotificationPolicyNotifyRuleArgsDict(TypedDict):
+    notify_channels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+    """
+    notify_end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+    """
+    notify_objects: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyNotifyRuleNotifyObjectArgsDict']]]]]
+    """
+    The notification objects. See `notify_objects` below. Available since v2.2.0.
+    """
+    notify_start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+    """
+
+@pulumi.input_type
+class NotificationPolicyNotifyRuleArgs:
+    def __init__(__self__, *,
+                 notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 notify_end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_objects: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyNotifyRuleNotifyObjectArgs']]]] = None,
+                 notify_start_time: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_channels: The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] notify_end_time: The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        :param pulumi.Input[Sequence[pulumi.Input['NotificationPolicyNotifyRuleNotifyObjectArgs']]] notify_objects: The notification objects. See `notify_objects` below. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] notify_start_time: The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        """
+        if notify_channels is not None:
+            pulumi.set(__self__, "notify_channels", notify_channels)
+        if notify_end_time is not None:
+            pulumi.set(__self__, "notify_end_time", notify_end_time)
+        if notify_objects is not None:
+            pulumi.set(__self__, "notify_objects", notify_objects)
+        if notify_start_time is not None:
+            pulumi.set(__self__, "notify_start_time", notify_start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyChannels")
+    def notify_channels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_channels")
+
+    @notify_channels.setter
+    def notify_channels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "notify_channels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyEndTime")
+    def notify_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_end_time")
+
+    @notify_end_time.setter
+    def notify_end_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notify_end_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjects")
+    def notify_objects(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyNotifyRuleNotifyObjectArgs']]]]:
+        """
+        The notification objects. See `notify_objects` below. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_objects")
+
+    @notify_objects.setter
+    def notify_objects(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyNotifyRuleNotifyObjectArgs']]]]):
+        pulumi.set(self, "notify_objects", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyStartTime")
+    def notify_start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_start_time")
+
+    @notify_start_time.setter
+    def notify_start_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notify_start_time", value)
+
+
+class NotificationPolicyNotifyRuleNotifyObjectArgsDict(TypedDict):
+    notify_channels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+    """
+    notify_object_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the notification object. Available since v2.2.0.
+    """
+    notify_object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the notification object. Available since v2.2.0.
+    """
+    notify_object_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+    """
+
+@pulumi.input_type
+class NotificationPolicyNotifyRuleNotifyObjectArgs:
+    def __init__(__self__, *,
+                 notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 notify_object_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 notify_object_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_object_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_channels: The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+        :param pulumi.Input[_builtins.int] notify_object_id: The ID of the notification object. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] notify_object_name: The name of the notification object. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] notify_object_type: The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+        """
+        if notify_channels is not None:
+            pulumi.set(__self__, "notify_channels", notify_channels)
+        if notify_object_id is not None:
+            pulumi.set(__self__, "notify_object_id", notify_object_id)
+        if notify_object_name is not None:
+            pulumi.set(__self__, "notify_object_name", notify_object_name)
+        if notify_object_type is not None:
+            pulumi.set(__self__, "notify_object_type", notify_object_type)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyChannels")
+    def notify_channels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_channels")
+
+    @notify_channels.setter
+    def notify_channels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "notify_channels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjectId")
+    def notify_object_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the notification object. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_object_id")
+
+    @notify_object_id.setter
+    def notify_object_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "notify_object_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjectName")
+    def notify_object_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the notification object. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_object_name")
+
+    @notify_object_name.setter
+    def notify_object_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notify_object_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyObjectType")
+    def notify_object_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+        """
+        return pulumi.get(self, "notify_object_type")
+
+    @notify_object_type.setter
+    def notify_object_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notify_object_type", value)
+
+
+class NotificationPolicyNotifyTemplateArgsDict(TypedDict):
+    email_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the email alert notification. Available since v2.2.0.
+    """
+    email_recover_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the email recovery notification. Available since v2.2.0.
+    """
+    email_recover_title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The title of the email recovery notification. Available since v2.2.0.
+    """
+    email_title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The title of the email alert notification. Available since v2.2.0.
+    """
+    robot_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the robot alert notification. Available since v2.2.0.
+    """
+    sms_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the SMS alert notification. Available since v2.2.0.
+    """
+    sms_recover_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the SMS recovery notification. Available since v2.2.0.
+    """
+    tts_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the TTS alert notification. Available since v2.2.0.
+    """
+    tts_recover_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The content of the TTS recovery notification. Available since v2.2.0.
+    """
+
+@pulumi.input_type
+class NotificationPolicyNotifyTemplateArgs:
+    def __init__(__self__, *,
+                 email_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 email_recover_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 email_recover_title: pulumi.Input[Optional[_builtins.str]] = None,
+                 email_title: pulumi.Input[Optional[_builtins.str]] = None,
+                 robot_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 sms_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 sms_recover_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 tts_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 tts_recover_content: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] email_content: The content of the email alert notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] email_recover_content: The content of the email recovery notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] email_recover_title: The title of the email recovery notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] email_title: The title of the email alert notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] robot_content: The content of the robot alert notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] sms_content: The content of the SMS alert notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] sms_recover_content: The content of the SMS recovery notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] tts_content: The content of the TTS alert notification. Available since v2.2.0.
+        :param pulumi.Input[_builtins.str] tts_recover_content: The content of the TTS recovery notification. Available since v2.2.0.
+        """
+        if email_content is not None:
+            pulumi.set(__self__, "email_content", email_content)
+        if email_recover_content is not None:
+            pulumi.set(__self__, "email_recover_content", email_recover_content)
+        if email_recover_title is not None:
+            pulumi.set(__self__, "email_recover_title", email_recover_title)
+        if email_title is not None:
+            pulumi.set(__self__, "email_title", email_title)
+        if robot_content is not None:
+            pulumi.set(__self__, "robot_content", robot_content)
+        if sms_content is not None:
+            pulumi.set(__self__, "sms_content", sms_content)
+        if sms_recover_content is not None:
+            pulumi.set(__self__, "sms_recover_content", sms_recover_content)
+        if tts_content is not None:
+            pulumi.set(__self__, "tts_content", tts_content)
+        if tts_recover_content is not None:
+            pulumi.set(__self__, "tts_recover_content", tts_recover_content)
+
+    @_builtins.property
+    @pulumi.getter(name="emailContent")
+    def email_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the email alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_content")
+
+    @email_content.setter
+    def email_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="emailRecoverContent")
+    def email_recover_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the email recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_recover_content")
+
+    @email_recover_content.setter
+    def email_recover_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email_recover_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="emailRecoverTitle")
+    def email_recover_title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The title of the email recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_recover_title")
+
+    @email_recover_title.setter
+    def email_recover_title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email_recover_title", value)
+
+    @_builtins.property
+    @pulumi.getter(name="emailTitle")
+    def email_title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The title of the email alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "email_title")
+
+    @email_title.setter
+    def email_title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email_title", value)
+
+    @_builtins.property
+    @pulumi.getter(name="robotContent")
+    def robot_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the robot alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "robot_content")
+
+    @robot_content.setter
+    def robot_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "robot_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="smsContent")
+    def sms_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the SMS alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "sms_content")
+
+    @sms_content.setter
+    def sms_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sms_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="smsRecoverContent")
+    def sms_recover_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the SMS recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "sms_recover_content")
+
+    @sms_recover_content.setter
+    def sms_recover_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sms_recover_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ttsContent")
+    def tts_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the TTS alert notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "tts_content")
+
+    @tts_content.setter
+    def tts_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tts_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ttsRecoverContent")
+    def tts_recover_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The content of the TTS recovery notification. Available since v2.2.0.
+        """
+        return pulumi.get(self, "tts_recover_content")
+
+    @tts_recover_content.setter
+    def tts_recover_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tts_recover_content", value)
+
+
 class PrometheusAlertRuleAnnotationArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -759,7 +1301,7 @@ class SyntheticTaskAvailableAssertionArgsDict(TypedDict):
     """
     operator: pulumi.Input[_builtins.str]
     """
-    Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+    Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `n_exist`: does not exist; belong: belongs to; `reg_match`: regular matching.
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -779,7 +1321,7 @@ class SyntheticTaskAvailableAssertionArgs:
                  target: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] expect: Expected value.
-        :param pulumi.Input[_builtins.str] operator: Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+        :param pulumi.Input[_builtins.str] operator: Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `n_exist`: does not exist; belong: belongs to; `reg_match`: regular matching.
         :param pulumi.Input[_builtins.str] type: Assertion type, including: httpresead, httpresead, HttpResBody, HttpResBodyJson, httpressetime, IcmpPackLoss (packet loss rate), IcmpPackMaxLatency (maximum packet delay ms), icmppackwebscreen, fmppackavglatency (average delay rendering), TraceRouteHops (number of hops), dnsarecname, websiteOnload (full load time), see the supplement below for specific use.
         :param pulumi.Input[_builtins.str] target: Check the target. If the target is HttpResCode, HttpResBody, or httpressetime, you do not need to specify the target. If the target is HttpResHead, you need to specify the key in the header. If the target is HttpResHead, you need to use jsonPath.
         """
@@ -805,7 +1347,7 @@ class SyntheticTaskAvailableAssertionArgs:
     @pulumi.getter
     def operator(self) -> pulumi.Input[_builtins.str]:
         """
-        Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+        Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `n_exist`: does not exist; belong: belongs to; `reg_match`: regular matching.
         """
         return pulumi.get(self, "operator")
 
@@ -1616,7 +2158,7 @@ class SyntheticTaskMonitorConfFileDownloadArgsDict(TypedDict):
     """
     white_list: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+    DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
     """
 
 @pulumi.input_type
@@ -1668,7 +2210,7 @@ class SyntheticTaskMonitorConfFileDownloadArgs:
                - 0: Do not validate
                - 1: Validation string
                - 2:MD5 validation.
-        :param pulumi.Input[_builtins.str] white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        :param pulumi.Input[_builtins.str] white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         pulumi.set(__self__, "target_url", target_url)
         if connection_timeout is not None:
@@ -1924,7 +2466,7 @@ class SyntheticTaskMonitorConfFileDownloadArgs:
     @pulumi.getter(name="whiteList")
     def white_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         return pulumi.get(self, "white_list")
 
@@ -2423,7 +2965,7 @@ class SyntheticTaskMonitorConfStreamArgsDict(TypedDict):
     """
     white_list: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+    DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
     """
 
 @pulumi.input_type
@@ -2447,7 +2989,7 @@ class SyntheticTaskMonitorConfStreamArgs:
         :param pulumi.Input[_builtins.int] stream_monitor_timeout: Monitoring duration, in seconds, up to 60s, not 60 by default.
         :param pulumi.Input[_builtins.int] stream_type: Audio and video flags: 0-video, 1-audio.
         :param pulumi.Input[_builtins.str] target_url: The target URL.
-        :param pulumi.Input[_builtins.str] white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        :param pulumi.Input[_builtins.str] white_list: DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         if custom_header_content is not None:
             pulumi.set(__self__, "custom_header_content", custom_header_content)
@@ -2544,7 +3086,7 @@ class SyntheticTaskMonitorConfStreamArgs:
     @pulumi.getter(name="whiteList")
     def white_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         return pulumi.get(self, "white_list")
 
@@ -2587,7 +3129,7 @@ class SyntheticTaskMonitorConfWebsiteArgsDict(TypedDict):
     """
     dns_hijack_whitelist: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+    When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
     """
     element_blacklist: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2615,7 +3157,7 @@ class SyntheticTaskMonitorConfWebsiteArgsDict(TypedDict):
     """
     page_tamper: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+    Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
     """
     redirection: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -2674,14 +3216,14 @@ class SyntheticTaskMonitorConfWebsiteArgs:
                - 0: not disabled
                - 1 (default): Disabled.
         :param pulumi.Input[_builtins.int] disable_compression: The Accept-Encoding field is used to determine whether to Accept compressed files. 0-do not disable, 1-disable, the default is 0.
-        :param pulumi.Input[_builtins.str] dns_hijack_whitelist: When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        :param pulumi.Input[_builtins.str] dns_hijack_whitelist: When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         :param pulumi.Input[_builtins.str] element_blacklist: If an element configured in the element blacklist appears during page loading, the element is not requested to be loaded.
         :param pulumi.Input[_builtins.int] filter_invalid_ip: Whether to filter invalid IP parameters. 0: filter, 1: do not filter. The default value is 0.
         :param pulumi.Input[_builtins.int] flow_hijack_jump_times: Identify elements: Set the total number of elements on the Browse page.
         :param pulumi.Input[_builtins.str] flow_hijack_logo: Hijacking ID: Set the matching key information. Enter the hijacking keyword or key element, with an asterisk (*) allowed.
         :param pulumi.Input[_builtins.int] ignore_certificate_error: Whether to ignore certificate errors during certificate verification in SSL Handshake and continue browsing. 0-do not ignore, 1-ignore. The default value is 1.
         :param pulumi.Input[_builtins.int] monitor_timeout: Monitoring timeout, in ms. Not required, 20000 by default.
-        :param pulumi.Input[_builtins.str] page_tamper: Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+        :param pulumi.Input[_builtins.str] page_tamper: Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
         :param pulumi.Input[_builtins.int] redirection: When redirection occurs, whether to continue browsing, 0-No, 1-Yes, the default is 1.
         :param pulumi.Input[_builtins.int] slow_element_threshold: The slow element threshold, in ms, is 5000 by default and can be selected from 1 to 300000ms.
         :param pulumi.Input[_builtins.str] verify_string_blacklist: The verification string is an arbitrary string in the source code of the monitoring page. If the source code returned by the client contains any of the blacklisted strings, 650 error is returned. Multiple strings are separated by a vertical bar (|).
@@ -2809,7 +3351,7 @@ class SyntheticTaskMonitorConfWebsiteArgs:
     @pulumi.getter(name="dnsHijackWhitelist")
     def dns_hijack_whitelist(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+        When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
         """
         return pulumi.get(self, "dns_hijack_whitelist")
 
@@ -2893,7 +3435,7 @@ class SyntheticTaskMonitorConfWebsiteArgs:
     @pulumi.getter(name="pageTamper")
     def page_tamper(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+        Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
         """
         return pulumi.get(self, "page_tamper")
 

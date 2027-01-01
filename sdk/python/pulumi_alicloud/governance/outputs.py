@@ -17,6 +17,7 @@ from .. import _utilities
 __all__ = [
     'AccountAccountTag',
     'BaselineBaselineItem',
+    'ServiceActivationTimeouts',
     'GetBaselinesBaselineResult',
 ]
 
@@ -79,7 +80,7 @@ class BaselineBaselineItem(dict):
         """
         :param _builtins.str config: Baseline item configuration. The format is a JSON string.
         :param _builtins.str name: The baseline item name.
-        :param _builtins.str version: The baseline item version.
+        :param _builtins.str version: The baseline item version. Valid values: `1.0`.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -108,9 +109,40 @@ class BaselineBaselineItem(dict):
     @pulumi.getter
     def version(self) -> Optional[_builtins.str]:
         """
-        The baseline item version.
+        The baseline item version. Valid values: `1.0`.
         """
         return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class ServiceActivationTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type
@@ -120,9 +152,9 @@ class GetBaselinesBaselineResult(dict):
                  baseline_name: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str baseline_id: Baseline ID
-        :param _builtins.str baseline_name: Baseline Name.
-        :param _builtins.str description: Baseline Description.
+        :param _builtins.str baseline_id: (String) Baseline ID
+        :param _builtins.str baseline_name: (String) Baseline Name.
+        :param _builtins.str description: (String) Baseline Description.
         """
         pulumi.set(__self__, "baseline_id", baseline_id)
         pulumi.set(__self__, "baseline_name", baseline_name)
@@ -132,7 +164,7 @@ class GetBaselinesBaselineResult(dict):
     @pulumi.getter(name="baselineId")
     def baseline_id(self) -> _builtins.str:
         """
-        Baseline ID
+        (String) Baseline ID
         """
         return pulumi.get(self, "baseline_id")
 
@@ -140,7 +172,7 @@ class GetBaselinesBaselineResult(dict):
     @pulumi.getter(name="baselineName")
     def baseline_name(self) -> _builtins.str:
         """
-        Baseline Name.
+        (String) Baseline Name.
         """
         return pulumi.get(self, "baseline_name")
 
@@ -148,7 +180,7 @@ class GetBaselinesBaselineResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Baseline Description.
+        (String) Baseline Description.
         """
         return pulumi.get(self, "description")
 

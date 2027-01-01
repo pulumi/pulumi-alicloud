@@ -51,7 +51,7 @@ export interface GetZonesResult {
     readonly id: string;
     readonly outputFile?: string;
     /**
-     * A list of eci Instance zones. Each element contains the following attributes:
+     * A list of eci Instance zones.
      */
     readonly zones: outputs.eci.GetZonesZone[];
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
     public sealed class GetVpcEndpointConnectionsConnectionResult
     {
         /// <summary>
-        /// The Bandwidth.
+        /// (Int) The Bandwidth.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
@@ -22,13 +22,21 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The ID of the Vpc Endpoint Connection.
+        /// The endpoint owner id.
+        /// </summary>
+        public readonly int EndpointOwnerId;
+        /// <summary>
+        /// (String) The ID of the Vpc Endpoint Connection.
         /// </summary>
         public readonly string Id;
         /// <summary>
         /// The status of Vpc Endpoint Connection. Valid Values: `Connected`, `Connecting`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting`, `Pending` and `ServiceDeleted`.
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (String) The traffic control mode of the endpoint connection.
+        /// </summary>
+        public readonly string TrafficControlMode;
 
         [OutputConstructor]
         private GetVpcEndpointConnectionsConnectionResult(
@@ -36,14 +44,20 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
 
             string endpointId,
 
+            int endpointOwnerId,
+
             string id,
 
-            string status)
+            string status,
+
+            string trafficControlMode)
         {
             Bandwidth = bandwidth;
             EndpointId = endpointId;
+            EndpointOwnerId = endpointOwnerId;
             Id = id;
             Status = status;
+            TrafficControlMode = trafficControlMode;
         }
     }
 }

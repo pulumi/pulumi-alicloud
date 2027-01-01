@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Mse.Outputs
     public sealed class GetClustersClusterInstanceModelResult
     {
         /// <summary>
-        /// The health status of the instance.
+        /// (String) The health status of the instance.
         /// </summary>
         public readonly string HealthStatus;
         /// <summary>
-        /// (Deprecated from version 1.232.0)
+        /// (String) The type of the instance node.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The public IP address.
+        /// (String) The public IP address.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         public readonly string Ip;
         /// <summary>
-        /// The name of the pod.
+        /// (String) The name of the pod.
         /// </summary>
         public readonly string PodName;
         /// <summary>
-        /// The role.
+        /// (String) The role.
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// The single-thread IP address.
+        /// (String) The single-thread IP address.
         /// </summary>
         public readonly string SingleTunnelVip;
         /// <summary>
-        /// (Deprecated from version 1.232.0)
+        /// (String) The virtual IP address of the instance node.
         /// </summary>
         public readonly string Vip;
 

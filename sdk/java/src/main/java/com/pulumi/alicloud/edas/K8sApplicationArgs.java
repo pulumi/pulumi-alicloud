@@ -125,14 +125,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Mirror address. When the packageType is set to &#39;Image&#39;, this parameter item is required.
+     * Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
      * 
      */
     @Import(name="imageUrl")
     private @Nullable Output<String> imageUrl;
 
     /**
-     * @return Mirror address. When the packageType is set to &#39;Image&#39;, this parameter item is required.
+     * @return Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
      * 
      */
     public Optional<Output<String>> imageUrl() {
@@ -141,7 +141,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-     * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
      * 
      * @deprecated Field &#39;internet_slb_id&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -152,7 +152,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-     * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
      * 
      * @deprecated Field &#39;internet_slb_id&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -163,7 +163,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The public network SLB front-end port, range 1~65535. It has been deprecated and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
      * 
      * @deprecated Field &#39;internet_slb_port&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -173,7 +173,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<Integer> internetSlbPort;
 
     /**
-     * @return The public network SLB front-end port, range 1~65535. It has been deprecated and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * @return The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
      * 
      * @deprecated Field &#39;internet_slb_port&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -184,7 +184,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
      * 
      * @deprecated Field &#39;internet_slb_protocol&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -194,7 +194,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> internetSlbProtocol;
 
     /**
-     * @return The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * @return The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
      * 
      * @deprecated Field &#39;internet_slb_protocol&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -206,7 +206,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-     * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
      * 
      * @deprecated Field &#39;internet_target_port&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -217,7 +217,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-     * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+     * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
      * 
      * @deprecated Field &#39;internet_target_port&#39; has been deprecated, New Resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it
      * 
@@ -243,14 +243,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+     * The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
      * 
      */
     @Import(name="limitMCpu")
     private @Nullable Output<Integer> limitMCpu;
 
     /**
-     * @return The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+     * @return The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
      * 
      */
     public Optional<Output<Integer>> limitMCpu() {
@@ -333,14 +333,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is &#39;default&#39;.
+     * The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is &#39;default&#39;.
+     * @return The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
      * 
      */
     public Optional<Output<String>> namespace() {
@@ -363,14 +363,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Application package type. Optional parameter values include: FatJar, WAR and Image.
+     * Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
      * 
      */
     @Import(name="packageType")
     private @Nullable Output<String> packageType;
 
     /**
-     * @return Application package type. Optional parameter values include: FatJar, WAR and Image.
+     * @return Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
      * 
      */
     public Optional<Output<String>> packageType() {
@@ -378,14 +378,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+     * The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
      * 
      */
     @Import(name="packageUrl")
     private @Nullable Output<String> packageUrl;
 
     /**
-     * @return The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+     * @return The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
      * 
      */
     public Optional<Output<String>> packageUrl() {
@@ -453,14 +453,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Number of application instances.
+     * Number of application instances. Default Value: `1`.
      * 
      */
     @Import(name="replicas")
     private @Nullable Output<Integer> replicas;
 
     /**
-     * @return Number of application instances.
+     * @return Number of application instances. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> replicas() {
@@ -468,14 +468,14 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+     * When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
      * 
      */
     @Import(name="requestsMCpu")
     private @Nullable Output<Integer> requestsMCpu;
 
     /**
-     * @return When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+     * @return When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
      * 
      */
     public Optional<Output<Integer>> requestsMCpu() {
@@ -724,7 +724,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param imageUrl Mirror address. When the packageType is set to &#39;Image&#39;, this parameter item is required.
+         * @param imageUrl Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
          * 
          * @return builder
          * 
@@ -735,7 +735,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param imageUrl Mirror address. When the packageType is set to &#39;Image&#39;, this parameter item is required.
+         * @param imageUrl Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
          * 
          * @return builder
          * 
@@ -746,7 +746,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param internetSlbId Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-         * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
          * 
          * @return builder
          * 
@@ -761,7 +761,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param internetSlbId Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-         * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
          * 
          * @return builder
          * 
@@ -774,7 +774,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param internetSlbPort The public network SLB front-end port, range 1~65535. It has been deprecated and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * @param internetSlbPort The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
          * 
          * @return builder
          * 
@@ -788,7 +788,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param internetSlbPort The public network SLB front-end port, range 1~65535. It has been deprecated and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * @param internetSlbPort The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
          * 
          * @return builder
          * 
@@ -801,7 +801,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param internetSlbProtocol The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * @param internetSlbProtocol The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
          * 
          * @return builder
          * 
@@ -815,7 +815,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param internetSlbProtocol The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * @param internetSlbProtocol The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
          * 
          * @return builder
          * 
@@ -829,7 +829,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param internetTargetPort The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-         * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
          * 
          * @return builder
          * 
@@ -844,7 +844,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param internetTargetPort The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-         * It has been deprecated, and new resource &#39;alicloud_edas_k8s_slb_attachment&#39; replaces it.
+         * It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
          * 
          * @return builder
          * 
@@ -878,7 +878,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param limitMCpu The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+         * @param limitMCpu The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
          * 
          * @return builder
          * 
@@ -889,7 +889,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param limitMCpu The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+         * @param limitMCpu The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
          * 
          * @return builder
          * 
@@ -1004,7 +1004,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param namespace The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is &#39;default&#39;.
+         * @param namespace The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
          * 
          * @return builder
          * 
@@ -1015,7 +1015,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param namespace The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is &#39;default&#39;.
+         * @param namespace The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
          * 
          * @return builder
          * 
@@ -1046,7 +1046,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param packageType Application package type. Optional parameter values include: FatJar, WAR and Image.
+         * @param packageType Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
          * 
          * @return builder
          * 
@@ -1057,7 +1057,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param packageType Application package type. Optional parameter values include: FatJar, WAR and Image.
+         * @param packageType Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
          * 
          * @return builder
          * 
@@ -1067,7 +1067,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param packageUrl The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+         * @param packageUrl The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
          * 
          * @return builder
          * 
@@ -1078,7 +1078,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param packageUrl The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+         * @param packageUrl The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
          * 
          * @return builder
          * 
@@ -1172,7 +1172,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param replicas Number of application instances.
+         * @param replicas Number of application instances. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -1183,7 +1183,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param replicas Number of application instances.
+         * @param replicas Number of application instances. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -1193,7 +1193,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param requestsMCpu When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+         * @param requestsMCpu When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
          * 
          * @return builder
          * 
@@ -1204,7 +1204,7 @@ public final class K8sApplicationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param requestsMCpu When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+         * @param requestsMCpu When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
          * 
          * @return builder
          * 

@@ -192,14 +192,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apigateway/api:Api")
 public class Api extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the api of api gateway.
+     * (String) The ID of the api of api gateway.
      * 
      */
     @Export(name="apiId", refs={String.class}, tree="[0]")
     private Output<String> apiId;
 
     /**
-     * @return The ID of the api of api gateway.
+     * @return (String) The ID of the api of api gateway.
      * 
      */
     public Output<String> apiId() {
@@ -220,14 +220,14 @@ public class Api extends com.pulumi.resources.CustomResource {
         return this.appCodeAuthType;
     }
     /**
-     * The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      * 
      */
     @Export(name="authType", refs={String.class}, tree="[0]")
     private Output<String> authType;
 
     /**
-     * @return The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * @return The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      * 
      */
     public Output<String> authType() {
@@ -262,42 +262,56 @@ public class Api extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backendId);
     }
     /**
-     * constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      * 
      */
     @Export(name="constantParameters", refs={List.class,ApiConstantParameter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ApiConstantParameter>> constantParameters;
 
     /**
-     * @return constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * @return `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      * 
      */
     public Output<Optional<List<ApiConstantParameter>>> constantParameters() {
         return Codegen.optional(this.constantParameters);
     }
     /**
-     * The description of the api. Defaults to null.
+     * The description of the api. Defaults to `null`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return The description of the api. Defaults to null.
+     * @return The description of the api. Defaults to `null`.
      * 
      */
     public Output<String> description() {
         return this.description;
     }
     /**
-     * fc_service_config defines the config when serviceType selected &#39;FunctionCompute&#39;. See `fcServiceConfig` below.
+     * Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     * 
+     */
+    @Export(name="disableInternet", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> disableInternet;
+
+    /**
+     * @return Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     * 
+     */
+    public Output<Optional<Boolean>> disableInternet() {
+        return Codegen.optional(this.disableInternet);
+    }
+    /**
+     * `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      * 
      */
     @Export(name="fcServiceConfig", refs={ApiFcServiceConfig.class}, tree="[0]")
     private Output</* @Nullable */ ApiFcServiceConfig> fcServiceConfig;
 
     /**
-     * @return fc_service_config defines the config when serviceType selected &#39;FunctionCompute&#39;. See `fcServiceConfig` below.
+     * @return `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      * 
      */
     public Output<Optional<ApiFcServiceConfig>> fcServiceConfig() {
@@ -318,112 +332,112 @@ public class Api extends com.pulumi.resources.CustomResource {
         return this.forceNonceCheck;
     }
     /**
-     * The api gateway that the api belongs to. Defaults to null.
+     * The api gateway that the api belongs to. Defaults to `null`.
      * 
      */
     @Export(name="groupId", refs={String.class}, tree="[0]")
     private Output<String> groupId;
 
     /**
-     * @return The api gateway that the api belongs to. Defaults to null.
+     * @return The api gateway that the api belongs to. Defaults to `null`.
      * 
      */
     public Output<String> groupId() {
         return this.groupId;
     }
     /**
-     * http_service_config defines the config when serviceType selected &#39;HTTP&#39;. See `httpServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      * 
      */
     @Export(name="httpServiceConfig", refs={ApiHttpServiceConfig.class}, tree="[0]")
     private Output</* @Nullable */ ApiHttpServiceConfig> httpServiceConfig;
 
     /**
-     * @return http_service_config defines the config when serviceType selected &#39;HTTP&#39;. See `httpServiceConfig` below.
+     * @return `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      * 
      */
     public Output<Optional<ApiHttpServiceConfig>> httpServiceConfig() {
         return Codegen.optional(this.httpServiceConfig);
     }
     /**
-     * http_vpc_service_config defines the config when serviceType selected &#39;HTTP-VPC&#39;. See `httpVpcServiceConfig` below.
+     * `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      * 
      */
     @Export(name="httpVpcServiceConfig", refs={ApiHttpVpcServiceConfig.class}, tree="[0]")
     private Output</* @Nullable */ ApiHttpVpcServiceConfig> httpVpcServiceConfig;
 
     /**
-     * @return http_vpc_service_config defines the config when serviceType selected &#39;HTTP-VPC&#39;. See `httpVpcServiceConfig` below.
+     * @return `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      * 
      */
     public Output<Optional<ApiHttpVpcServiceConfig>> httpVpcServiceConfig() {
         return Codegen.optional(this.httpVpcServiceConfig);
     }
     /**
-     * http_service_config defines the config when serviceType selected &#39;MOCK&#39;. See `mockServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      * 
      */
     @Export(name="mockServiceConfig", refs={ApiMockServiceConfig.class}, tree="[0]")
     private Output</* @Nullable */ ApiMockServiceConfig> mockServiceConfig;
 
     /**
-     * @return http_service_config defines the config when serviceType selected &#39;MOCK&#39;. See `mockServiceConfig` below.
+     * @return `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      * 
      */
     public Output<Optional<ApiMockServiceConfig>> mockServiceConfig() {
         return Codegen.optional(this.mockServiceConfig);
     }
     /**
-     * The name of the api gateway api. Defaults to null.
+     * The name of the api gateway api. Defaults to `null`.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name of the api gateway api. Defaults to null.
+     * @return The name of the api gateway api. Defaults to `null`.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      * 
      */
     @Export(name="requestConfig", refs={ApiRequestConfig.class}, tree="[0]")
     private Output<ApiRequestConfig> requestConfig;
 
     /**
-     * @return Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * @return The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      * 
      */
     public Output<ApiRequestConfig> requestConfig() {
         return this.requestConfig;
     }
     /**
-     * request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      * 
      */
     @Export(name="requestParameters", refs={List.class,ApiRequestParameter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ApiRequestParameter>> requestParameters;
 
     /**
-     * @return request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * @return `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      * 
      */
     public Output<Optional<List<ApiRequestParameter>>> requestParameters() {
         return Codegen.optional(this.requestParameters);
     }
     /**
-     * The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      * 
      */
     @Export(name="serviceType", refs={String.class}, tree="[0]")
     private Output<String> serviceType;
 
     /**
-     * @return The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * @return The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      * 
      */
     public Output<String> serviceType() {
@@ -444,14 +458,14 @@ public class Api extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.stageNames);
     }
     /**
-     * system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      * 
      */
     @Export(name="systemParameters", refs={List.class,ApiSystemParameter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ApiSystemParameter>> systemParameters;
 
     /**
-     * @return system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * @return `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      * 
      */
     public Output<Optional<List<ApiSystemParameter>>> systemParameters() {

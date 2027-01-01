@@ -48,14 +48,14 @@ public final class LoadBalancerBackendServerArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+     * Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
      * 
      */
     @Import(name="serverId", required=true)
     private Output<String> serverId;
 
     /**
-     * @return Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+     * @return Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
      * 
      */
     public Output<String> serverId() {
@@ -63,14 +63,14 @@ public final class LoadBalancerBackendServerArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Backend server type  Example value: ens.
+     * Backend server type  Example value: ens. Valid values: `ens`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Backend server type  Example value: ens.
+     * @return Backend server type  Example value: ens. Valid values: `ens`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -163,7 +163,7 @@ public final class LoadBalancerBackendServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverId Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+         * @param serverId Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class LoadBalancerBackendServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverId Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+         * @param serverId Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class LoadBalancerBackendServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type Backend server type  Example value: ens.
+         * @param type Backend server type  Example value: ens. Valid values: `ens`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class LoadBalancerBackendServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type Backend server type  Example value: ens.
+         * @param type Backend server type  Example value: ens. Valid values: `ens`.
          * 
          * @return builder
          * 

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetHybridMonitorDatasDataValueResult
     {
         /// <summary>
-        /// The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+        /// (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
         /// </summary>
         public readonly string Ts;
         /// <summary>
-        /// The value of the monitoring indicator.
+        /// (String) Label value.
         /// </summary>
         public readonly string Value;
 

@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the process.
+        /// (String) The ID of the process.
         /// </summary>
         [Output("processId")]
         public Output<string> ProcessId { get; private set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The ID of the process.
+        /// (String) The ID of the process.
         /// </summary>
         [Input("processId")]
         public Input<string>? ProcessId { get; set; }

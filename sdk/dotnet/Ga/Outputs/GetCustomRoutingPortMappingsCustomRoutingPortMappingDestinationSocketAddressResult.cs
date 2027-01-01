@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddressResult
     {
         /// <summary>
-        /// The service IP address of the backend instance.
+        /// (String) The service IP address of the backend instance.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// The service port of the backend instance.
+        /// (Int) The service port of the backend instance.
         /// </summary>
         public readonly int Port;
 

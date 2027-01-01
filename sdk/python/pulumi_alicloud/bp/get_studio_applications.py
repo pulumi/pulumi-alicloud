@@ -66,7 +66,7 @@ class GetStudioApplicationsResult:
     @pulumi.getter
     def applications(self) -> Sequence['outputs.GetStudioApplicationsApplicationResult']:
         """
-        A list of Cloud Architect Design Tools (BPStudio) Applications. Each element contains the following attributes:
+        A list of Cloud Architect Design Tools (BPStudio) Applications.
         """
         return pulumi.get(self, "applications")
 
@@ -102,7 +102,7 @@ class GetStudioApplicationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Application names.
+        (List) A list of Application names.
         """
         return pulumi.get(self, "names")
 
@@ -120,7 +120,7 @@ class GetStudioApplicationsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -128,7 +128,7 @@ class GetStudioApplicationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Application.
+        (String) The status of the Application.
         """
         return pulumi.get(self, "status")
 

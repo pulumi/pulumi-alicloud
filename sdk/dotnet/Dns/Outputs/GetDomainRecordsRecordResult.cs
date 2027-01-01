@@ -13,15 +13,45 @@ namespace Pulumi.AliCloud.Dns.Outputs
     [OutputType]
     public sealed class GetDomainRecordsRecordResult
     {
+        /// <summary>
+        /// The domain name associated with the records.
+        /// </summary>
         public readonly string DomainName;
+        /// <summary>
+        /// (String) The host record.
+        /// </summary>
         public readonly string HostRecord;
+        /// <summary>
+        /// The ISP line of the record.
+        /// </summary>
         public readonly string Line;
+        /// <summary>
+        /// (Bool) Whether the record is locked.
+        /// </summary>
         public readonly bool Locked;
+        /// <summary>
+        /// (Int) The priority of the MX record.
+        /// </summary>
         public readonly int Priority;
+        /// <summary>
+        /// (String) The ID of the record.
+        /// </summary>
         public readonly string RecordId;
+        /// <summary>
+        /// The status of the record. Valid values: `Enable` and `Disable`.
+        /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (Float) The TTL of the record.
+        /// </summary>
         public readonly double Ttl;
+        /// <summary>
+        /// The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+        /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// (String) The value of the record.
+        /// </summary>
         public readonly string Value;
 
         [OutputConstructor]

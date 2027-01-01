@@ -29,11 +29,11 @@ class ClusterArgs:
         The set of arguments for constructing a Cluster resource.
 
         :param pulumi.Input['ClusterNetworkArgs'] network: Cluster network information. See `network` below.
-        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         :param pulumi.Input[_builtins.str] cluster_name: Cluster name.
-        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: 'Default', 'XFlow'.
+        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: `Default`, `XFlow`.
                
-               **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+               > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         """
         pulumi.set(__self__, "network", network)
         if argocd_enabled is not None:
@@ -59,7 +59,7 @@ class ClusterArgs:
     @pulumi.getter(name="argocdEnabled")
     def argocd_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         """
         return pulumi.get(self, "argocd_enabled")
 
@@ -83,9 +83,9 @@ class ClusterArgs:
     @pulumi.getter
     def profile(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster attributes. Valid values: 'Default', 'XFlow'.
+        Cluster attributes. Valid values: `Default`, `XFlow`.
 
-        **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         """
         return pulumi.get(self, "profile")
 
@@ -106,14 +106,14 @@ class _ClusterState:
         """
         Input properties used for looking up and filtering Cluster resources.
 
-        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         :param pulumi.Input[_builtins.str] cluster_name: Cluster name.
-        :param pulumi.Input[_builtins.str] create_time: Cluster creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Cluster creation time.
         :param pulumi.Input['ClusterNetworkArgs'] network: Cluster network information. See `network` below.
-        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: 'Default', 'XFlow'.
+        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: `Default`, `XFlow`.
                
-               **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+               > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if argocd_enabled is not None:
             pulumi.set(__self__, "argocd_enabled", argocd_enabled)
@@ -132,7 +132,7 @@ class _ClusterState:
     @pulumi.getter(name="argocdEnabled")
     def argocd_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         """
         return pulumi.get(self, "argocd_enabled")
 
@@ -156,7 +156,7 @@ class _ClusterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster creation time.
+        (String) Cluster creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -180,9 +180,9 @@ class _ClusterState:
     @pulumi.getter
     def profile(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster attributes. Valid values: 'Default', 'XFlow'.
+        Cluster attributes. Valid values: `Default`, `XFlow`.
 
-        **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         """
         return pulumi.get(self, "profile")
 
@@ -194,7 +194,7 @@ class _ClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -263,12 +263,12 @@ class Cluster(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         :param pulumi.Input[_builtins.str] cluster_name: Cluster name.
         :param pulumi.Input[Union['ClusterNetworkArgs', 'ClusterNetworkArgsDict', 'outputs.ClusterNetwork']] network: Cluster network information. See `network` below.
-        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: 'Default', 'XFlow'.
+        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: `Default`, `XFlow`.
                
-               **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+               > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         """
         ...
     @overload
@@ -382,14 +382,14 @@ class Cluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        :param pulumi.Input[_builtins.bool] argocd_enabled: (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         :param pulumi.Input[_builtins.str] cluster_name: Cluster name.
-        :param pulumi.Input[_builtins.str] create_time: Cluster creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Cluster creation time.
         :param pulumi.Input[Union['ClusterNetworkArgs', 'ClusterNetworkArgsDict', 'outputs.ClusterNetwork']] network: Cluster network information. See `network` below.
-        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: 'Default', 'XFlow'.
+        :param pulumi.Input[_builtins.str] profile: Cluster attributes. Valid values: `Default`, `XFlow`.
                
-               **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+               > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -425,7 +425,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="argocdEnabled")
     def argocd_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+        (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
         """
         return pulumi.get(self, "argocd_enabled")
 
@@ -441,7 +441,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Cluster creation time.
+        (String) Cluster creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -457,9 +457,9 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def profile(self) -> pulumi.Output[_builtins.str]:
         """
-        Cluster attributes. Valid values: 'Default', 'XFlow'.
+        Cluster attributes. Valid values: `Default`, `XFlow`.
 
-        **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         """
         return pulumi.get(self, "profile")
 
@@ -467,7 +467,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

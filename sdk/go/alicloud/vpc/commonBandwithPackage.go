@@ -16,7 +16,7 @@ import (
 //
 // > **NOTE:** Terraform will auto build common bandwidth package instance while it uses `vpc.CommonBandwithPackage` to build a common bandwidth package resource.
 //
-// For additional details, see the documentation[https://help.aliyun.com/zh/internet-shared-bandwidth/user-guide/internet-shared-bandwidth-overview?spm=a2c4g.11186623.help-menu-55092.d_1_0.492c69ffKLbVqS].
+// For additional details, see [the documentation](https://www.alibabacloud.com/help/product/55092.html).
 //
 // For information about EIP Bandwidth Plan (CBWP) Common Bandwidth Package and how to use it, see [What is Common Bandwidth Package](https://www.alibabacloud.com/help/en/eip-bandwidth-plan).
 //
@@ -95,7 +95,7 @@ type CommonBandwithPackage struct {
 	Bandwidth pulumi.StringOutput `pulumi:"bandwidth"`
 	// The description of the EIP bandwidth plan. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	BandwidthPackageName pulumi.StringOutput `pulumi:"bandwidthPackageName"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable deletion protection. Valid values:
 	DeletionProtection pulumi.BoolPtrOutput `pulumi:"deletionProtection"`
@@ -104,14 +104,14 @@ type CommonBandwithPackage struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
 	Force pulumi.StringPtrOutput `pulumi:"force"`
-	// Billing method of Internet Shared Bandwidth. Valid values:
+	// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
 	// `PayByTraffic`: billed by primary traffic.
 	//
 	// - `PayByBandwidth` (default): Billing by bandwidth.
 	// - `PayBy95`: Billed as Enhanced 95.
 	// - `PayByDominantTraffic`: billed by primary traffic.
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
-	// The line type. Valid values:
+	// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 	//
 	// - `BGP` (default) All regions support BGP (Multi-ISP).
 	// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -127,11 +127,11 @@ type CommonBandwithPackage struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
 	Isp pulumi.StringOutput `pulumi:"isp"`
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+	// (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The percentage of the minimum bandwidth commitment. The value is only `20`.
 	//
@@ -139,7 +139,7 @@ type CommonBandwithPackage struct {
 	//
 	// > **NOTE:** This parameter is available only on the Alibaba Cloud China site.
 	Ratio pulumi.IntOutput `pulumi:"ratio"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// (String) The pagination token that is used in the next request to retrieve a new page of results.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group to which you want to move the resource.
 	//
@@ -147,7 +147,7 @@ type CommonBandwithPackage struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The edition of Anti-DDoS. If you do not set this parameter, Anti-DDoS Origin Basic is used. If you set the value to AntiDDoS_Enhanced, Anti-DDoS Pro(Premium) is used. It is valid when `internetChargeType` is `PayBy95`.
 	SecurityProtectionTypes pulumi.StringArrayOutput `pulumi:"securityProtectionTypes"`
-	// The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+	// (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -195,7 +195,7 @@ type commonBandwithPackageState struct {
 	Bandwidth *string `pulumi:"bandwidth"`
 	// The description of the EIP bandwidth plan. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	BandwidthPackageName *string `pulumi:"bandwidthPackageName"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable deletion protection. Valid values:
 	DeletionProtection *bool `pulumi:"deletionProtection"`
@@ -204,14 +204,14 @@ type commonBandwithPackageState struct {
 	Description *string `pulumi:"description"`
 	// Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
 	Force *string `pulumi:"force"`
-	// Billing method of Internet Shared Bandwidth. Valid values:
+	// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
 	// `PayByTraffic`: billed by primary traffic.
 	//
 	// - `PayByBandwidth` (default): Billing by bandwidth.
 	// - `PayBy95`: Billed as Enhanced 95.
 	// - `PayByDominantTraffic`: billed by primary traffic.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The line type. Valid values:
+	// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 	//
 	// - `BGP` (default) All regions support BGP (Multi-ISP).
 	// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -227,11 +227,11 @@ type commonBandwithPackageState struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
 	Isp *string `pulumi:"isp"`
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
 	Name *string `pulumi:"name"`
-	// The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+	// (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
 	// The percentage of the minimum bandwidth commitment. The value is only `20`.
 	//
@@ -239,7 +239,7 @@ type commonBandwithPackageState struct {
 	//
 	// > **NOTE:** This parameter is available only on the Alibaba Cloud China site.
 	Ratio *int `pulumi:"ratio"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// (String) The pagination token that is used in the next request to retrieve a new page of results.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group to which you want to move the resource.
 	//
@@ -247,7 +247,7 @@ type commonBandwithPackageState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The edition of Anti-DDoS. If you do not set this parameter, Anti-DDoS Origin Basic is used. If you set the value to AntiDDoS_Enhanced, Anti-DDoS Pro(Premium) is used. It is valid when `internetChargeType` is `PayBy95`.
 	SecurityProtectionTypes []string `pulumi:"securityProtectionTypes"`
-	// The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+	// (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -263,7 +263,7 @@ type CommonBandwithPackageState struct {
 	Bandwidth pulumi.StringPtrInput
 	// The description of the EIP bandwidth plan. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	BandwidthPackageName pulumi.StringPtrInput
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable deletion protection. Valid values:
 	DeletionProtection pulumi.BoolPtrInput
@@ -272,14 +272,14 @@ type CommonBandwithPackageState struct {
 	Description pulumi.StringPtrInput
 	// Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
 	Force pulumi.StringPtrInput
-	// Billing method of Internet Shared Bandwidth. Valid values:
+	// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
 	// `PayByTraffic`: billed by primary traffic.
 	//
 	// - `PayByBandwidth` (default): Billing by bandwidth.
 	// - `PayBy95`: Billed as Enhanced 95.
 	// - `PayByDominantTraffic`: billed by primary traffic.
 	InternetChargeType pulumi.StringPtrInput
-	// The line type. Valid values:
+	// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 	//
 	// - `BGP` (default) All regions support BGP (Multi-ISP).
 	// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -295,11 +295,11 @@ type CommonBandwithPackageState struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
 	Isp pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
 	Name pulumi.StringPtrInput
-	// The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+	// (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringPtrInput
 	// The percentage of the minimum bandwidth commitment. The value is only `20`.
 	//
@@ -307,7 +307,7 @@ type CommonBandwithPackageState struct {
 	//
 	// > **NOTE:** This parameter is available only on the Alibaba Cloud China site.
 	Ratio pulumi.IntPtrInput
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// (String) The pagination token that is used in the next request to retrieve a new page of results.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group to which you want to move the resource.
 	//
@@ -315,7 +315,7 @@ type CommonBandwithPackageState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The edition of Anti-DDoS. If you do not set this parameter, Anti-DDoS Origin Basic is used. If you set the value to AntiDDoS_Enhanced, Anti-DDoS Pro(Premium) is used. It is valid when `internetChargeType` is `PayBy95`.
 	SecurityProtectionTypes pulumi.StringArrayInput
-	// The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+	// (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -348,14 +348,14 @@ type commonBandwithPackageArgs struct {
 	Description *string `pulumi:"description"`
 	// Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
 	Force *string `pulumi:"force"`
-	// Billing method of Internet Shared Bandwidth. Valid values:
+	// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
 	// `PayByTraffic`: billed by primary traffic.
 	//
 	// - `PayByBandwidth` (default): Billing by bandwidth.
 	// - `PayBy95`: Billed as Enhanced 95.
 	// - `PayByDominantTraffic`: billed by primary traffic.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The line type. Valid values:
+	// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 	//
 	// - `BGP` (default) All regions support BGP (Multi-ISP).
 	// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -371,7 +371,7 @@ type commonBandwithPackageArgs struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
 	Isp *string `pulumi:"isp"`
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
 	Name *string `pulumi:"name"`
@@ -409,14 +409,14 @@ type CommonBandwithPackageArgs struct {
 	Description pulumi.StringPtrInput
 	// Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
 	Force pulumi.StringPtrInput
-	// Billing method of Internet Shared Bandwidth. Valid values:
+	// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
 	// `PayByTraffic`: billed by primary traffic.
 	//
 	// - `PayByBandwidth` (default): Billing by bandwidth.
 	// - `PayBy95`: Billed as Enhanced 95.
 	// - `PayByDominantTraffic`: billed by primary traffic.
 	InternetChargeType pulumi.StringPtrInput
-	// The line type. Valid values:
+	// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 	//
 	// - `BGP` (default) All regions support BGP (Multi-ISP).
 	// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -432,7 +432,7 @@ type CommonBandwithPackageArgs struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
 	Isp pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
 	Name pulumi.StringPtrInput
@@ -554,7 +554,7 @@ func (o CommonBandwithPackageOutput) BandwidthPackageName() pulumi.StringOutput 
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.BandwidthPackageName }).(pulumi.StringOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o CommonBandwithPackageOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -575,7 +575,7 @@ func (o CommonBandwithPackageOutput) Force() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringPtrOutput { return v.Force }).(pulumi.StringPtrOutput)
 }
 
-// Billing method of Internet Shared Bandwidth. Valid values:
+// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
 // `PayByTraffic`: billed by primary traffic.
 //
 // - `PayByBandwidth` (default): Billing by bandwidth.
@@ -585,7 +585,7 @@ func (o CommonBandwithPackageOutput) InternetChargeType() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringPtrOutput { return v.InternetChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The line type. Valid values:
+// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 //
 // - `BGP` (default) All regions support BGP (Multi-ISP).
 // - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -604,14 +604,14 @@ func (o CommonBandwithPackageOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.Isp }).(pulumi.StringOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+// . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
 func (o CommonBandwithPackageOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+// (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
 func (o CommonBandwithPackageOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -625,7 +625,7 @@ func (o CommonBandwithPackageOutput) Ratio() pulumi.IntOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.IntOutput { return v.Ratio }).(pulumi.IntOutput)
 }
 
-// The pagination token that is used in the next request to retrieve a new page of results.
+// (String) The pagination token that is used in the next request to retrieve a new page of results.
 func (o CommonBandwithPackageOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -642,7 +642,7 @@ func (o CommonBandwithPackageOutput) SecurityProtectionTypes() pulumi.StringArra
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringArrayOutput { return v.SecurityProtectionTypes }).(pulumi.StringArrayOutput)
 }
 
-// The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+// (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
 func (o CommonBandwithPackageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackage) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -211,11 +211,11 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetInstanceEnginesResult
     {
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         public readonly string? Engine;
         /// <summary>
-        /// Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+        /// (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
         /// </summary>
         public readonly string? EngineVersion;
         /// <summary>
@@ -224,12 +224,12 @@ namespace Pulumi.AliCloud.KVStore
         public readonly string Id;
         public readonly string? InstanceChargeType;
         /// <summary>
-        /// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+        /// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceEnginesInstanceEngineResult> InstanceEngines;
         public readonly string? OutputFile;
         /// <summary>
-        /// The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        /// (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         /// </summary>
         public readonly string ZoneId;
 

@@ -48,14 +48,14 @@ public final class JobRestoreStrategyArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Restore type
+     * Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
      * 
      */
     @Import(name="kind")
     private @Nullable Output<String> kind;
 
     /**
-     * @return Restore type
+     * @return Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
      * 
      */
     public Optional<Output<String>> kind() {
@@ -147,7 +147,7 @@ public final class JobRestoreStrategyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kind Restore type
+         * @param kind Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class JobRestoreStrategyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kind Restore type
+         * @param kind Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
          * 
          * @return builder
          * 

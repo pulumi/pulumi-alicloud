@@ -30,31 +30,31 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the Policy.
+        /// (String) The ID of the Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Policy attachment id.
+        /// (String) Policy attachment id.
         /// </summary>
         public readonly string PolicyAttachmentId;
         /// <summary>
-        /// Policy class id.
+        /// (String) Policy class id.
         /// </summary>
         public readonly string PolicyClassId;
         /// <summary>
-        /// Policy class name.
+        /// (String) Policy class name.
         /// </summary>
         public readonly string PolicyClassName;
         /// <summary>
-        /// Policy configuration.
+        /// (String) Policy configuration.
         /// </summary>
         public readonly string PolicyConfig;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string PolicyId;
         /// <summary>
-        /// Policy name.
+        /// (String) Policy name.
         /// </summary>
         public readonly string PolicyName;
 

@@ -138,20 +138,20 @@ namespace Pulumi.AliCloud.ClickHouse
         public Output<string> DmlAuthority { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        /// (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+        /// The list of all databases. Separate databases with commas (,). Field `TotalDatabases` has been deprecated from provider version 1.223.1.
         /// </summary>
         [Output("totalDatabases")]
         [Obsolete(@"Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.")]
         public Output<string> TotalDatabases { get; private set; } = null!;
 
         /// <summary>
-        /// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        /// The list of all dictionaries. Separate dictionaries with commas (,). Field `TotalDictionaries` has been deprecated from provider version 1.223.1.
         /// </summary>
         [Output("totalDictionaries")]
         [Obsolete(@"Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.")]
@@ -258,14 +258,14 @@ namespace Pulumi.AliCloud.ClickHouse
         public Input<string>? DmlAuthority { get; set; }
 
         /// <summary>
-        /// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+        /// The list of all databases. Separate databases with commas (,). Field `TotalDatabases` has been deprecated from provider version 1.223.1.
         /// </summary>
         [Input("totalDatabases")]
         [Obsolete(@"Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.")]
         public Input<string>? TotalDatabases { get; set; }
 
         /// <summary>
-        /// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        /// The list of all dictionaries. Separate dictionaries with commas (,). Field `TotalDictionaries` has been deprecated from provider version 1.223.1.
         /// </summary>
         [Input("totalDictionaries")]
         [Obsolete(@"Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.")]
@@ -334,20 +334,20 @@ namespace Pulumi.AliCloud.ClickHouse
         public Input<string>? DmlAuthority { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        /// (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+        /// The list of all databases. Separate databases with commas (,). Field `TotalDatabases` has been deprecated from provider version 1.223.1.
         /// </summary>
         [Input("totalDatabases")]
         [Obsolete(@"Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.")]
         public Input<string>? TotalDatabases { get; set; }
 
         /// <summary>
-        /// The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        /// The list of all dictionaries. Separate dictionaries with commas (,). Field `TotalDictionaries` has been deprecated from provider version 1.223.1.
         /// </summary>
         [Input("totalDictionaries")]
         [Obsolete(@"Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.")]

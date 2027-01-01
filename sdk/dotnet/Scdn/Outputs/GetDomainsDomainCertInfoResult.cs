@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Scdn.Outputs
     public sealed class GetDomainsDomainCertInfoResult
     {
         /// <summary>
-        /// If You Enable HTTPS Here Certificate Name.
+        /// (String) If You Enable HTTPS Here Certificate Name.
         /// </summary>
         public readonly string CertName;
         /// <summary>
-        /// Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+        /// (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
         /// </summary>
         public readonly string CertType;
         /// <summary>
-        /// Whether to Enable SSL Certificate. Valid Values: on, off.
+        /// (String) Whether to Enable SSL Certificate. Valid Values: `On`, `Off`.
         /// </summary>
         public readonly string SslProtocol;
         /// <summary>
-        /// If You Enable HTTPS Here Key.
+        /// (String) If You Enable HTTPS Here Key.
         /// </summary>
         public readonly string SslPub;
 

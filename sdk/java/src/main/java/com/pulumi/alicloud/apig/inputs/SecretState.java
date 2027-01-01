@@ -18,14 +18,14 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
     public static final SecretState Empty = new SecretState();
 
     /**
-     * The creation timestamp of the secret.
+     * (Int) The creation timestamp of the secret.
      * 
      */
     @Import(name="createTimestamp")
     private @Nullable Output<Integer> createTimestamp;
 
     /**
-     * @return The creation timestamp of the secret.
+     * @return (Int) The creation timestamp of the secret.
      * 
      */
     public Optional<Output<Integer>> createTimestamp() {
@@ -48,14 +48,18 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The gateway type.
+     * The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      * 
      */
     @Import(name="gatewayType")
     private @Nullable Output<String> gatewayType;
 
     /**
-     * @return The gateway type.
+     * @return The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      * 
      */
     public Optional<Output<String>> gatewayType() {
@@ -93,14 +97,14 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reference count of the secret.
+     * (Int) The reference count of the secret.
      * 
      */
     @Import(name="referenceCount")
     private @Nullable Output<Integer> referenceCount;
 
     /**
-     * @return The reference count of the secret.
+     * @return (Int) The reference count of the secret.
      * 
      */
     public Optional<Output<Integer>> referenceCount() {
@@ -138,14 +142,14 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the secret.
+     * (String) The status of the secret.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the secret.
+     * @return (String) The status of the secret.
      * 
      */
     public Optional<Output<String>> status() {
@@ -153,14 +157,14 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The update timestamp of the secret.
+     * (Int) The update timestamp of the secret.
      * 
      */
     @Import(name="updateTimestamp")
     private @Nullable Output<Integer> updateTimestamp;
 
     /**
-     * @return The update timestamp of the secret.
+     * @return (Int) The update timestamp of the secret.
      * 
      */
     public Optional<Output<Integer>> updateTimestamp() {
@@ -201,7 +205,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTimestamp The creation timestamp of the secret.
+         * @param createTimestamp (Int) The creation timestamp of the secret.
          * 
          * @return builder
          * 
@@ -212,7 +216,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTimestamp The creation timestamp of the secret.
+         * @param createTimestamp (Int) The creation timestamp of the secret.
          * 
          * @return builder
          * 
@@ -243,7 +247,9 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayType The gateway type.
+         * @param gatewayType The gateway type. Supported values:
+         * - `API`: API gateway.
+         * - `AI`: AI gateway.
          * 
          * @return builder
          * 
@@ -254,7 +260,9 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayType The gateway type.
+         * @param gatewayType The gateway type. Supported values:
+         * - `API`: API gateway.
+         * - `AI`: AI gateway.
          * 
          * @return builder
          * 
@@ -306,7 +314,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param referenceCount The reference count of the secret.
+         * @param referenceCount (Int) The reference count of the secret.
          * 
          * @return builder
          * 
@@ -317,7 +325,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param referenceCount The reference count of the secret.
+         * @param referenceCount (Int) The reference count of the secret.
          * 
          * @return builder
          * 
@@ -369,7 +377,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the secret.
+         * @param status (String) The status of the secret.
          * 
          * @return builder
          * 
@@ -380,7 +388,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the secret.
+         * @param status (String) The status of the secret.
          * 
          * @return builder
          * 
@@ -390,7 +398,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTimestamp The update timestamp of the secret.
+         * @param updateTimestamp (Int) The update timestamp of the secret.
          * 
          * @return builder
          * 
@@ -401,7 +409,7 @@ public final class SecretState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTimestamp The update timestamp of the secret.
+         * @param updateTimestamp (Int) The update timestamp of the secret.
          * 
          * @return builder
          * 

@@ -152,7 +152,7 @@ export class AlbServerGroupAttachment extends pulumi.CustomResource {
     declare public readonly albServerGroupId: pulumi.Output<string>;
     /**
      * If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      */
     declare public readonly forceAttach: pulumi.Output<boolean | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface AlbServerGroupAttachmentState {
     albServerGroupId?: pulumi.Input<string | undefined>;
     /**
      * If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      */
     forceAttach?: pulumi.Input<boolean | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface AlbServerGroupAttachmentArgs {
     albServerGroupId: pulumi.Input<string>;
     /**
      * If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      */
     forceAttach?: pulumi.Input<boolean | undefined>;
     /**

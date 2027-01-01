@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Cfg.Inputs
     public sealed class RuleComplianceGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+        /// (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
         /// </summary>
         [Input("complianceType")]
         public Input<string>? ComplianceType { get; set; }
 
         /// <summary>
-        /// The count of compliance.
+        /// (Int) The count of compliance.
         /// </summary>
         [Input("count")]
         public Input<int>? Count { get; set; }

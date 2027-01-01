@@ -52,7 +52,7 @@ import javax.annotation.Nullable;
  *             .pidLoopConfiguration("YourLoopConfiguration")
  *             .pidLoopDcsType("standard")
  *             .pidLoopIsCrucial(true)
- *             .pidLoopName("tf-testAcc")
+ *             .pidLoopName("tf-example")
  *             .pidLoopType("0")
  *             .pidProjectId("856c6b8f-ca63-40a4-xxxx-xxxx")
  *             .build());
@@ -76,14 +76,24 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:brain/industrialPidLoop:IndustrialPidLoop")
 public class IndustrialPidLoop extends com.pulumi.resources.CustomResource {
     /**
-     * The Pid Loop Configuration.
+     * The configuration of the PID loop, in JSON format. The object contains the following keys:
+     * - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+     * - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+     * - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+     * 
+     * For example, `{&#34;baseParam&#34;:{&#34;op&#34;:&#34;PIDBenchmark.FOPDT_OP&#34;,&#34;pv&#34;:&#34;PIDBenchmark.FOPDT_PV&#34;,&#34;sp&#34;:&#34;PIDBenchmark.FOPDT_SP&#34;,&#34;sampleTime&#34;:5,&#34;openLoopTime&#34;:150,&#34;suitCtrlTime&#34;:100,&#34;forwardController&#34;:false,&#34;integral&#34;:false,&#34;splitRangeControl&#34;:false,&#34;kp&#34;:{},&#34;kd&#34;:{&#34;tagValue&#34;:&#34;20&#34;},&#34;ti&#34;:{},&#34;td&#34;:{}},&#34;identParam&#34;:{&#34;delay&#34;:10,&#34;modelType&#34;:3},&#34;resetParam&#34;:{&#34;ctrlMode&#34;:0,&#34;ctrlStuc&#34;:1}}`.
      * 
      */
     @Export(name="pidLoopConfiguration", refs={String.class}, tree="[0]")
     private Output<String> pidLoopConfiguration;
 
     /**
-     * @return The Pid Loop Configuration.
+     * @return The configuration of the PID loop, in JSON format. The object contains the following keys:
+     * - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+     * - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+     * - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+     * 
+     * For example, `{&#34;baseParam&#34;:{&#34;op&#34;:&#34;PIDBenchmark.FOPDT_OP&#34;,&#34;pv&#34;:&#34;PIDBenchmark.FOPDT_PV&#34;,&#34;sp&#34;:&#34;PIDBenchmark.FOPDT_SP&#34;,&#34;sampleTime&#34;:5,&#34;openLoopTime&#34;:150,&#34;suitCtrlTime&#34;:100,&#34;forwardController&#34;:false,&#34;integral&#34;:false,&#34;splitRangeControl&#34;:false,&#34;kp&#34;:{},&#34;kd&#34;:{&#34;tagValue&#34;:&#34;20&#34;},&#34;ti&#34;:{},&#34;td&#34;:{}},&#34;identParam&#34;:{&#34;delay&#34;:10,&#34;modelType&#34;:3},&#34;resetParam&#34;:{&#34;ctrlMode&#34;:0,&#34;ctrlStuc&#34;:1}}`.
      * 
      */
     public Output<String> pidLoopConfiguration() {
@@ -174,14 +184,14 @@ public class IndustrialPidLoop extends com.pulumi.resources.CustomResource {
         return this.pidProjectId;
     }
     /**
-     * The status of Pid Loop.
+     * (String) The status of Pid Loop.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Pid Loop.
+     * @return (String) The status of Pid Loop.
      * 
      */
     public Output<String> status() {

@@ -21,7 +21,7 @@ import * as utilities from "../utilities";
  *
  * const example = new alicloud.brain.IndustrialPidProject("example", {
  *     pidOrganizationId: "3e74e684-cbb5-xxxx",
- *     pidProjectName: "tf-testAcc",
+ *     pidProjectName: "tf-example",
  * });
  * ```
  *

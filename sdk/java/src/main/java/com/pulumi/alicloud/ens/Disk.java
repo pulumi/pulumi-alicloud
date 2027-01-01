@@ -80,28 +80,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ens/disk:Disk")
 public class Disk extends com.pulumi.resources.CustomResource {
     /**
-     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * @return The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      * 
      */
     public Output<String> category() {
         return this.category;
     }
     /**
-     * The time when the disk was created.
+     * (String) The time when the disk was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the disk was created.
+     * @return (String) The time when the disk was created.
      * 
      */
     public Output<String> createTime() {
@@ -195,6 +195,7 @@ public class Disk extends com.pulumi.resources.CustomResource {
      * The ID of the snapshot used to create the cloud disk.
      * 
      * The SnapshotId and Size parameters have the following limitations:
+     * 
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      * 
@@ -206,6 +207,7 @@ public class Disk extends com.pulumi.resources.CustomResource {
      * @return The ID of the snapshot used to create the cloud disk.
      * 
      * The SnapshotId and Size parameters have the following limitations:
+     * 
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      * 
@@ -214,14 +216,14 @@ public class Disk extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snapshotId);
     }
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the disk.
+     * @return (String) The status of the disk.
      * 
      */
     public Output<String> status() {

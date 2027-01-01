@@ -32,15 +32,12 @@ class BaselineStrategyArgs:
 
         :param pulumi.Input[_builtins.str] baseline_strategy_name: Policy name.
         :param pulumi.Input[_builtins.str] custom_type: The type of policy. Value:
-               * **common**: standard policy
-               * **custom**: custom policy
         :param pulumi.Input[_builtins.int] cycle_days: The detection period of the policy.
         :param pulumi.Input[_builtins.str] end_time: The baseline check policy execution end time.
         :param pulumi.Input[_builtins.str] risk_sub_type_name: Detection item subtype.
         :param pulumi.Input[_builtins.str] start_time: The baseline check policy start time.
         :param pulumi.Input[_builtins.str] target_type: The method of adding assets that take effect from the policy. Value:
-               * **groupId**: Added by asset group.
-               * **uuid**: Add by single asset.
+               * `groupId`: Added by asset group.
         :param pulumi.Input[_builtins.int] cycle_start_time: The detection period of the policy. Value:
                * **0**: 0:00~06:00
                * **6**: 6:00~12:00
@@ -74,8 +71,6 @@ class BaselineStrategyArgs:
     def custom_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of policy. Value:
-        * **common**: standard policy
-        * **custom**: custom policy
         """
         return pulumi.get(self, "custom_type")
 
@@ -136,8 +131,7 @@ class BaselineStrategyArgs:
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
         The method of adding assets that take effect from the policy. Value:
-        * **groupId**: Added by asset group.
-        * **uuid**: Add by single asset.
+        * `groupId`: Added by asset group.
         """
         return pulumi.get(self, "target_type")
 
@@ -177,11 +171,9 @@ class _BaselineStrategyState:
         """
         Input properties used for looking up and filtering BaselineStrategy resources.
 
-        :param pulumi.Input[_builtins.str] baseline_strategy_id: The ID of the baseline check policy.
+        :param pulumi.Input[_builtins.str] baseline_strategy_id: (String) The ID of the baseline check policy.
         :param pulumi.Input[_builtins.str] baseline_strategy_name: Policy name.
         :param pulumi.Input[_builtins.str] custom_type: The type of policy. Value:
-               * **common**: standard policy
-               * **custom**: custom policy
         :param pulumi.Input[_builtins.int] cycle_days: The detection period of the policy.
         :param pulumi.Input[_builtins.int] cycle_start_time: The detection period of the policy. Value:
                * **0**: 0:00~06:00
@@ -192,8 +184,7 @@ class _BaselineStrategyState:
         :param pulumi.Input[_builtins.str] risk_sub_type_name: Detection item subtype.
         :param pulumi.Input[_builtins.str] start_time: The baseline check policy start time.
         :param pulumi.Input[_builtins.str] target_type: The method of adding assets that take effect from the policy. Value:
-               * **groupId**: Added by asset group.
-               * **uuid**: Add by single asset.
+               * `groupId`: Added by asset group.
         """
         if baseline_strategy_id is not None:
             pulumi.set(__self__, "baseline_strategy_id", baseline_strategy_id)
@@ -218,7 +209,7 @@ class _BaselineStrategyState:
     @pulumi.getter(name="baselineStrategyId")
     def baseline_strategy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the baseline check policy.
+        (String) The ID of the baseline check policy.
         """
         return pulumi.get(self, "baseline_strategy_id")
 
@@ -243,8 +234,6 @@ class _BaselineStrategyState:
     def custom_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of policy. Value:
-        * **common**: standard policy
-        * **custom**: custom policy
         """
         return pulumi.get(self, "custom_type")
 
@@ -321,8 +310,7 @@ class _BaselineStrategyState:
     def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method of adding assets that take effect from the policy. Value:
-        * **groupId**: Added by asset group.
-        * **uuid**: Add by single asset.
+        * `groupId`: Added by asset group.
         """
         return pulumi.get(self, "target_type")
 
@@ -386,8 +374,6 @@ class BaselineStrategy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] baseline_strategy_name: Policy name.
         :param pulumi.Input[_builtins.str] custom_type: The type of policy. Value:
-               * **common**: standard policy
-               * **custom**: custom policy
         :param pulumi.Input[_builtins.int] cycle_days: The detection period of the policy.
         :param pulumi.Input[_builtins.int] cycle_start_time: The detection period of the policy. Value:
                * **0**: 0:00~06:00
@@ -398,8 +384,7 @@ class BaselineStrategy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] risk_sub_type_name: Detection item subtype.
         :param pulumi.Input[_builtins.str] start_time: The baseline check policy start time.
         :param pulumi.Input[_builtins.str] target_type: The method of adding assets that take effect from the policy. Value:
-               * **groupId**: Added by asset group.
-               * **uuid**: Add by single asset.
+               * `groupId`: Added by asset group.
         """
         ...
     @overload
@@ -524,11 +509,9 @@ class BaselineStrategy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] baseline_strategy_id: The ID of the baseline check policy.
+        :param pulumi.Input[_builtins.str] baseline_strategy_id: (String) The ID of the baseline check policy.
         :param pulumi.Input[_builtins.str] baseline_strategy_name: Policy name.
         :param pulumi.Input[_builtins.str] custom_type: The type of policy. Value:
-               * **common**: standard policy
-               * **custom**: custom policy
         :param pulumi.Input[_builtins.int] cycle_days: The detection period of the policy.
         :param pulumi.Input[_builtins.int] cycle_start_time: The detection period of the policy. Value:
                * **0**: 0:00~06:00
@@ -539,8 +522,7 @@ class BaselineStrategy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] risk_sub_type_name: Detection item subtype.
         :param pulumi.Input[_builtins.str] start_time: The baseline check policy start time.
         :param pulumi.Input[_builtins.str] target_type: The method of adding assets that take effect from the policy. Value:
-               * **groupId**: Added by asset group.
-               * **uuid**: Add by single asset.
+               * `groupId`: Added by asset group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -585,7 +567,7 @@ class BaselineStrategy(pulumi.CustomResource):
     @pulumi.getter(name="baselineStrategyId")
     def baseline_strategy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the baseline check policy.
+        (String) The ID of the baseline check policy.
         """
         return pulumi.get(self, "baseline_strategy_id")
 
@@ -602,8 +584,6 @@ class BaselineStrategy(pulumi.CustomResource):
     def custom_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of policy. Value:
-        * **common**: standard policy
-        * **custom**: custom policy
         """
         return pulumi.get(self, "custom_type")
 
@@ -656,8 +636,7 @@ class BaselineStrategy(pulumi.CustomResource):
     def target_type(self) -> pulumi.Output[_builtins.str]:
         """
         The method of adding assets that take effect from the policy. Value:
-        * **groupId**: Added by asset group.
-        * **uuid**: Add by single asset.
+        * `groupId`: Added by asset group.
         """
         return pulumi.get(self, "target_type")
 

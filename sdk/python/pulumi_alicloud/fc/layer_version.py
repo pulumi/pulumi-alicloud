@@ -32,10 +32,10 @@ class LayerVersionArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
         :param pulumi.Input[_builtins.str] layer_name: The name of the layer.
         :param pulumi.Input[_builtins.str] description: The description of the layer version.
-        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code.
-        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code.
+        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
+        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         :param pulumi.Input[_builtins.bool] skip_destroy: Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatible_runtimes`, `description`, `layer_name`, `oss_bucket_name`,  `oss_object_name`, or `zip_file` forces deletion of the existing layer version and creation of a new layer version.
-        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format.
+        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
                
                > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """
@@ -92,7 +92,7 @@ class LayerVersionArgs:
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the OSS bucket that stores the ZIP package of the function code.
+        The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -104,7 +104,7 @@ class LayerVersionArgs:
     @pulumi.getter(name="ossObjectName")
     def oss_object_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the OSS object (ZIP package) that contains the function code.
+        The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         """
         return pulumi.get(self, "oss_object_name")
 
@@ -128,7 +128,7 @@ class LayerVersionArgs:
     @pulumi.getter(name="zipFile")
     def zip_file(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ZIP package of the function code that is encoded in the Base64 format.
+        The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
 
         > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """
@@ -156,17 +156,17 @@ class _LayerVersionState:
         """
         Input properties used for looking up and filtering LayerVersion resources.
 
-        :param pulumi.Input[_builtins.str] acl: The access mode of Layer Version.
-        :param pulumi.Input[_builtins.str] arn: The arn of Layer Version.
-        :param pulumi.Input[_builtins.str] code_check_sum: The checksum of the layer code package.
+        :param pulumi.Input[_builtins.str] acl: (String) The access mode of Layer Version.
+        :param pulumi.Input[_builtins.str] arn: (String) The arn of Layer Version.
+        :param pulumi.Input[_builtins.str] code_check_sum: (String) The checksum of the layer code package.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
         :param pulumi.Input[_builtins.str] description: The description of the layer version.
         :param pulumi.Input[_builtins.str] layer_name: The name of the layer.
-        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code.
-        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code.
+        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
+        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         :param pulumi.Input[_builtins.bool] skip_destroy: Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatible_runtimes`, `description`, `layer_name`, `oss_bucket_name`,  `oss_object_name`, or `zip_file` forces deletion of the existing layer version and creation of a new layer version.
-        :param pulumi.Input[_builtins.str] version: The version of Layer Version.
-        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format.
+        :param pulumi.Input[_builtins.str] version: (String) The version of Layer Version.
+        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
                
                > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """
@@ -197,7 +197,7 @@ class _LayerVersionState:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access mode of Layer Version.
+        (String) The access mode of Layer Version.
         """
         return pulumi.get(self, "acl")
 
@@ -209,7 +209,7 @@ class _LayerVersionState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arn of Layer Version.
+        (String) The arn of Layer Version.
         """
         return pulumi.get(self, "arn")
 
@@ -221,7 +221,7 @@ class _LayerVersionState:
     @pulumi.getter(name="codeCheckSum")
     def code_check_sum(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The checksum of the layer code package.
+        (String) The checksum of the layer code package.
         """
         return pulumi.get(self, "code_check_sum")
 
@@ -269,7 +269,7 @@ class _LayerVersionState:
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the OSS bucket that stores the ZIP package of the function code.
+        The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -281,7 +281,7 @@ class _LayerVersionState:
     @pulumi.getter(name="ossObjectName")
     def oss_object_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the OSS object (ZIP package) that contains the function code.
+        The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         """
         return pulumi.get(self, "oss_object_name")
 
@@ -305,7 +305,7 @@ class _LayerVersionState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of Layer Version.
+        (String) The version of Layer Version.
         """
         return pulumi.get(self, "version")
 
@@ -317,7 +317,7 @@ class _LayerVersionState:
     @pulumi.getter(name="zipFile")
     def zip_file(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ZIP package of the function code that is encoded in the Base64 format.
+        The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
 
         > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """
@@ -398,10 +398,10 @@ class LayerVersion(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
         :param pulumi.Input[_builtins.str] description: The description of the layer version.
         :param pulumi.Input[_builtins.str] layer_name: The name of the layer.
-        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code.
-        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code.
+        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
+        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         :param pulumi.Input[_builtins.bool] skip_destroy: Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatible_runtimes`, `description`, `layer_name`, `oss_bucket_name`,  `oss_object_name`, or `zip_file` forces deletion of the existing layer version and creation of a new layer version.
-        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format.
+        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
                
                > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """
@@ -536,17 +536,17 @@ class LayerVersion(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: The access mode of Layer Version.
-        :param pulumi.Input[_builtins.str] arn: The arn of Layer Version.
-        :param pulumi.Input[_builtins.str] code_check_sum: The checksum of the layer code package.
+        :param pulumi.Input[_builtins.str] acl: (String) The access mode of Layer Version.
+        :param pulumi.Input[_builtins.str] arn: (String) The arn of Layer Version.
+        :param pulumi.Input[_builtins.str] code_check_sum: (String) The checksum of the layer code package.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
         :param pulumi.Input[_builtins.str] description: The description of the layer version.
         :param pulumi.Input[_builtins.str] layer_name: The name of the layer.
-        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code.
-        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code.
+        :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
+        :param pulumi.Input[_builtins.str] oss_object_name: The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         :param pulumi.Input[_builtins.bool] skip_destroy: Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatible_runtimes`, `description`, `layer_name`, `oss_bucket_name`,  `oss_object_name`, or `zip_file` forces deletion of the existing layer version and creation of a new layer version.
-        :param pulumi.Input[_builtins.str] version: The version of Layer Version.
-        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format.
+        :param pulumi.Input[_builtins.str] version: (String) The version of Layer Version.
+        :param pulumi.Input[_builtins.str] zip_file: The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
                
                > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """
@@ -599,7 +599,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter
     def acl(self) -> pulumi.Output[_builtins.str]:
         """
-        The access mode of Layer Version.
+        (String) The access mode of Layer Version.
         """
         return pulumi.get(self, "acl")
 
@@ -607,7 +607,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The arn of Layer Version.
+        (String) The arn of Layer Version.
         """
         return pulumi.get(self, "arn")
 
@@ -615,7 +615,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="codeCheckSum")
     def code_check_sum(self) -> pulumi.Output[_builtins.str]:
         """
-        The checksum of the layer code package.
+        (String) The checksum of the layer code package.
         """
         return pulumi.get(self, "code_check_sum")
 
@@ -647,7 +647,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the OSS bucket that stores the ZIP package of the function code.
+        The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zip_file`.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -655,7 +655,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="ossObjectName")
     def oss_object_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the OSS object (ZIP package) that contains the function code.
+        The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zip_file`.
         """
         return pulumi.get(self, "oss_object_name")
 
@@ -671,7 +671,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of Layer Version.
+        (String) The version of Layer Version.
         """
         return pulumi.get(self, "version")
 
@@ -679,7 +679,7 @@ class LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="zipFile")
     def zip_file(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ZIP package of the function code that is encoded in the Base64 format.
+        The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `oss_object_name` and `oss_bucket_name`.
 
         > **NOTE:** `zip_file` and `oss_bucket_name`, `oss_object_name` cannot be used together.
         """

@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregateConfigRulesRuleCompliance {
     /**
-     * @return The Compliance Type.
+     * @return (String) The Compliance Type.
      * 
      */
     private String complianceType;
     /**
-     * @return The Count.
+     * @return (Int) The Count.
      * 
      */
     private Integer count;
 
     private GetAggregateConfigRulesRuleCompliance() {}
     /**
-     * @return The Compliance Type.
+     * @return (String) The Compliance Type.
      * 
      */
     public String complianceType() {
         return this.complianceType;
     }
     /**
-     * @return The Count.
+     * @return (Int) The Count.
      * 
      */
     public Integer count() {

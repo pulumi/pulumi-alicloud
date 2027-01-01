@@ -105,6 +105,14 @@ namespace Pulumi.AliCloud.Vpc
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Network Acl Entries can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:vpc/networkAclEntries:NetworkAclEntries example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:vpc/networkAclEntries:NetworkAclEntries")]
     public partial class NetworkAclEntries : global::Pulumi.CustomResource

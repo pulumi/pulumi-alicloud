@@ -53,7 +53,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
     /**
      * The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Import(name="ipamPoolAllocationDescription")
@@ -61,7 +61,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
     /**
      * @return The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Optional<Output<String>> ipamPoolAllocationDescription() {
@@ -70,7 +70,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
     /**
      * The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="ipamPoolAllocationName")
@@ -78,7 +78,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
     /**
      * @return The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> ipamPoolAllocationName() {
@@ -176,7 +176,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
         /**
          * @param ipamPoolAllocationDescription The description of the ipam pool alloctaion.
-         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
         /**
          * @param ipamPoolAllocationDescription The description of the ipam pool alloctaion.
-         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
         /**
          * @param ipamPoolAllocationName The name of the ipam pool allocation.
-         * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class IpamIpamPoolAllocationArgs extends com.pulumi.resources.Resou
 
         /**
          * @param ipamPoolAllocationName The name of the ipam pool allocation.
-         * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 

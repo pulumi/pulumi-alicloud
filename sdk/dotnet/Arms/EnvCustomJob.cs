@@ -112,7 +112,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> EnvironmentId { get; private set; } = null!;
 
         /// <summary>
-        /// Status: run, stop.
+        /// Status: run, stop. Valid values: `Run`, `Stop`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string> EnvironmentId { get; set; } = null!;
 
         /// <summary>
-        /// Status: run, stop.
+        /// Status: run, stop. Valid values: `Run`, `Stop`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? EnvironmentId { get; set; }
 
         /// <summary>
-        /// Status: run, stop.
+        /// Status: run, stop. Valid values: `Run`, `Stop`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

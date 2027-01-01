@@ -51,7 +51,7 @@ class GetAcceleratorSpareIpAttachmentsResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the global acceleration instance.
+        (String) The ID of the global acceleration instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -59,7 +59,7 @@ class GetAcceleratorSpareIpAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetAcceleratorSpareIpAttachmentsAttachmentResult']:
         """
-        A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+        A list of Ga Accelerator Spare Ip Attachments.
         """
         return pulumi.get(self, "attachments")
 
@@ -85,7 +85,7 @@ class GetAcceleratorSpareIpAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
+        (String) The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
         """
         return pulumi.get(self, "status")
 

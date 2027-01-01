@@ -235,11 +235,11 @@ namespace Pulumi.AliCloud.Dcdn
     public sealed class GetIpaDomainsResult
     {
         /// <summary>
-        /// The accelerated domain names.
+        /// (String) The accelerated domain names.
         /// </summary>
         public readonly string? DomainName;
         /// <summary>
-        /// A list of Dcdn Ipa Domains. Each element contains the following attributes:
+        /// A list of Dcdn Ipa Domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpaDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;
@@ -249,12 +249,12 @@ namespace Pulumi.AliCloud.Dcdn
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Dcdn Ipa Domain names.
+        /// (List) A list of Dcdn Ipa Domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the accelerated domain name.
+        /// (String) The status of the accelerated domain name.
         /// </summary>
         public readonly string? Status;
 

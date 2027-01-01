@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Origin ID.
+        /// (String) Origin ID.
         /// </summary>
         [Input("originId")]
         public Input<string>? OriginId { get; set; }

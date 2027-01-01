@@ -83,7 +83,12 @@ export class Page extends pulumi.CustomResource {
      */
     declare public readonly content: pulumi.Output<string | undefined>;
     /**
-     * The Content-Type field in the HTTP header.
+     * The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     *
+     * > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      */
     declare public readonly contentType: pulumi.Output<string>;
     /**
@@ -94,6 +99,10 @@ export class Page extends pulumi.CustomResource {
      * The name of the custom response page.
      */
     declare public readonly pageName: pulumi.Output<string>;
+    /**
+     * The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     */
+    declare public readonly siteIds: pulumi.Output<string[]>;
 
     /**
      * Create a Page resource with the given unique name, arguments, and options.
@@ -112,6 +121,7 @@ export class Page extends pulumi.CustomResource {
             resourceInputs["contentType"] = state?.contentType;
             resourceInputs["description"] = state?.description;
             resourceInputs["pageName"] = state?.pageName;
+            resourceInputs["siteIds"] = state?.siteIds;
         } else {
             const args = argsOrState as PageArgs | undefined;
             if (args?.contentType === undefined && !opts.urn) {
@@ -124,6 +134,7 @@ export class Page extends pulumi.CustomResource {
             resourceInputs["contentType"] = args?.contentType;
             resourceInputs["description"] = args?.description;
             resourceInputs["pageName"] = args?.pageName;
+            resourceInputs["siteIds"] = args?.siteIds;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Page.__pulumiType, name, resourceInputs, opts);
@@ -139,7 +150,12 @@ export interface PageState {
      */
     content?: pulumi.Input<string | undefined>;
     /**
-     * The Content-Type field in the HTTP header.
+     * The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     *
+     * > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      */
     contentType?: pulumi.Input<string | undefined>;
     /**
@@ -150,6 +166,10 @@ export interface PageState {
      * The name of the custom response page.
      */
     pageName?: pulumi.Input<string | undefined>;
+    /**
+     * The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     */
+    siteIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 /**
@@ -161,7 +181,12 @@ export interface PageArgs {
      */
     content?: pulumi.Input<string | undefined>;
     /**
-     * The Content-Type field in the HTTP header.
+     * The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     *
+     * > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      */
     contentType: pulumi.Input<string>;
     /**
@@ -172,4 +197,8 @@ export interface PageArgs {
      * The name of the custom response page.
      */
     pageName: pulumi.Input<string>;
+    /**
+     * The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     */
+    siteIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

@@ -215,26 +215,26 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of scheduled task ids.
+        /// (List) A list of scheduled task ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of scheduled task names.
+        /// (List) A list of scheduled task names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The id of the scaling group to which the scheduled task belongs.
+        /// (String) The id of the scaling group to which the scheduled task belongs.
         /// </summary>
         public readonly string? ScalingGroupId;
         /// <summary>
-        /// The operation to be performed when a scheduled task is triggered.
+        /// (String) The operation to be performed when a scheduled task is triggered.
         /// </summary>
         public readonly string? ScheduledAction;
         public readonly string? ScheduledTaskId;
         /// <summary>
-        /// A list of scheduled tasks. Each element contains the following attributes:
+        /// A list of scheduled tasks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScheduledTasksTaskResult> Tasks;
 

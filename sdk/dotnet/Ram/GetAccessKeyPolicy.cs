@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Ram
     public sealed class GetAccessKeyPolicyResult
     {
         /// <summary>
-        /// The network access restriction policy in JSON format.
+        /// (String) The network access restriction policy in JSON format.
         /// </summary>
         public readonly string AccessKeyPolicy;
         /// <summary>

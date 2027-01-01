@@ -136,14 +136,18 @@ public class PrincipalPortfolioAssociation extends com.pulumi.resources.CustomRe
         return this.principalId;
     }
     /**
-     * RAM entity type
+     * The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      * 
      */
     @Export(name="principalType", refs={String.class}, tree="[0]")
     private Output<String> principalType;
 
     /**
-     * @return RAM entity type
+     * @return The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      * 
      */
     public Output<String> principalType() {

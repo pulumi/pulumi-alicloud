@@ -74,15 +74,15 @@ export class ConfigurationRecorder extends pulumi.CustomResource {
     }
 
     /**
-     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      */
     declare public readonly enterpriseEdition: pulumi.Output<boolean>;
     /**
-     * Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+     * (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
      */
     declare public /*out*/ readonly organizationEnableStatus: pulumi.Output<string>;
     /**
-     * The ID of the Enterprise management account.
+     * (Int) The ID of the Enterprise management account.
      */
     declare public /*out*/ readonly organizationMasterId: pulumi.Output<number>;
     /**
@@ -92,7 +92,7 @@ export class ConfigurationRecorder extends pulumi.CustomResource {
      */
     declare public readonly resourceTypes: pulumi.Output<string[]>;
     /**
-     * Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+     * (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -132,15 +132,15 @@ export class ConfigurationRecorder extends pulumi.CustomResource {
  */
 export interface ConfigurationRecorderState {
     /**
-     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      */
     enterpriseEdition?: pulumi.Input<boolean | undefined>;
     /**
-     * Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+     * (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
      */
     organizationEnableStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Enterprise management account.
+     * (Int) The ID of the Enterprise management account.
      */
     organizationMasterId?: pulumi.Input<number | undefined>;
     /**
@@ -150,7 +150,7 @@ export interface ConfigurationRecorderState {
      */
     resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+     * (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -160,7 +160,7 @@ export interface ConfigurationRecorderState {
  */
 export interface ConfigurationRecorderArgs {
     /**
-     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      */
     enterpriseEdition?: pulumi.Input<boolean | undefined>;
     /**

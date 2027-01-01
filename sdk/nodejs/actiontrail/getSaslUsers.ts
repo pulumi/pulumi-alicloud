@@ -107,12 +107,12 @@ export interface GetSaslUsersResult {
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of Sasl User names.
+     * (List) A list of Sasl User names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Sasl Users. Each element contains the following attributes:
+     * A list of Sasl Users.
      */
     readonly users: outputs.actiontrail.GetSaslUsersUser[];
 }

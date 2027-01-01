@@ -128,22 +128,22 @@ type GetRouterTrAssociationsArgs struct {
 
 // A collection of values returned by getRouterTrAssociations.
 type GetRouterTrAssociationsResult struct {
-	// The ID of the association between the Express Connect Router and the TR.
+	// (String) The ID of the association between the Express Connect Router and the TR.
 	AssociationId       *string `pulumi:"associationId"`
 	AssociationRegionId *string `pulumi:"associationRegionId"`
-	// A list of Tr Associations. Each element contains the following attributes:
+	// A list of Tr Associations.
 	Associations []GetRouterTrAssociationsAssociation `pulumi:"associations"`
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
-	// The ID of the Express Connect Router instance.
+	// (String) The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the association.
+	// (String) The status of the association.
 	Status *string `pulumi:"status"`
-	// The ID of the TR instance.
+	// (String) The ID of the TR instance.
 	TransitRouterId *string `pulumi:"transitRouterId"`
 }
 
@@ -191,7 +191,7 @@ func (o GetRouterTrAssociationsResultOutput) ToGetRouterTrAssociationsResultOutp
 	return o
 }
 
-// The ID of the association between the Express Connect Router and the TR.
+// (String) The ID of the association between the Express Connect Router and the TR.
 func (o GetRouterTrAssociationsResultOutput) AssociationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) *string { return v.AssociationId }).(pulumi.StringPtrOutput)
 }
@@ -200,17 +200,17 @@ func (o GetRouterTrAssociationsResultOutput) AssociationRegionId() pulumi.String
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) *string { return v.AssociationRegionId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Tr Associations. Each element contains the following attributes:
+// A list of Tr Associations.
 func (o GetRouterTrAssociationsResultOutput) Associations() GetRouterTrAssociationsAssociationArrayOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) []GetRouterTrAssociationsAssociation { return v.Associations }).(GetRouterTrAssociationsAssociationArrayOutput)
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetRouterTrAssociationsResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Express Connect Router instance.
+// (String) The ID of the Express Connect Router instance.
 func (o GetRouterTrAssociationsResultOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) string { return v.EcrId }).(pulumi.StringOutput)
 }
@@ -228,12 +228,12 @@ func (o GetRouterTrAssociationsResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the association.
+// (String) The status of the association.
 func (o GetRouterTrAssociationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the TR instance.
+// (String) The ID of the TR instance.
 func (o GetRouterTrAssociationsResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }

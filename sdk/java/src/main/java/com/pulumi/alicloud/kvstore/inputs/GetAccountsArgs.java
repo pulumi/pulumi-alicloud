@@ -46,9 +46,17 @@ public final class GetAccountsArgs extends com.pulumi.resources.InvokeArgs {
         return this.instanceId;
     }
 
+    /**
+     * A regex string to apply to the account name.
+     * 
+     */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
+    /**
+     * @return A regex string to apply to the account name.
+     * 
+     */
     public Optional<Output<String>> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
@@ -69,14 +77,14 @@ public final class GetAccountsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -153,11 +161,23 @@ public final class GetAccountsArgs extends com.pulumi.resources.InvokeArgs {
             return instanceId(Output.of(instanceId));
         }
 
+        /**
+         * @param nameRegex A regex string to apply to the account name.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(@Nullable Output<String> nameRegex) {
             $.nameRegex = nameRegex;
             return this;
         }
 
+        /**
+         * @param nameRegex A regex string to apply to the account name.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(String nameRegex) {
             return nameRegex(Output.of(nameRegex));
         }
@@ -184,7 +204,7 @@ public final class GetAccountsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+         * @param status The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
          * 
          * @return builder
          * 
@@ -195,7 +215,7 @@ public final class GetAccountsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+         * @param status The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
          * 
          * @return builder
          * 

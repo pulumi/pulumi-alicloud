@@ -34,14 +34,14 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
     }
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="artifactSubscriptionRuleId")
     private @Nullable Output<String> artifactSubscriptionRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> artifactSubscriptionRuleId() {
@@ -49,14 +49,14 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -79,14 +79,14 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
     }
 
     /**
-     * Modification time.
+     * (String) Modification time.
      * 
      */
     @Import(name="modifiedTime")
     private @Nullable Output<String> modifiedTime;
 
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     public Optional<Output<String>> modifiedTime() {
@@ -154,14 +154,14 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
     }
 
     /**
-     * Source domain.
+     * (String) Source domain.
      * 
      */
     @Import(name="sourceDomain")
     private @Nullable Output<String> sourceDomain;
 
     /**
-     * @return Source domain.
+     * @return (String) Source domain.
      * 
      */
     public Optional<Output<String>> sourceDomain() {
@@ -303,7 +303,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param artifactSubscriptionRuleId The first ID of the resource.
+         * @param artifactSubscriptionRuleId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param artifactSubscriptionRuleId The first ID of the resource.
+         * @param artifactSubscriptionRuleId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param modifiedTime Modification time.
+         * @param modifiedTime (String) Modification time.
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param modifiedTime Modification time.
+         * @param modifiedTime (String) Modification time.
          * 
          * @return builder
          * 
@@ -481,7 +481,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param sourceDomain Source domain.
+         * @param sourceDomain (String) Source domain.
          * 
          * @return builder
          * 
@@ -492,7 +492,7 @@ public final class ArtifactSubscriptionRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param sourceDomain Source domain.
+         * @param sourceDomain (String) Source domain.
          * 
          * @return builder
          * 

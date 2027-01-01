@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0.
  *
  * ## Example Usage
  *
@@ -57,7 +57,7 @@ export interface GetDedicatedBlockStorageClustersArgs {
  */
 export interface GetDedicatedBlockStorageClustersResult {
     /**
-     * A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+     * A list of Dedicated Block Storage Cluster Entries.
      */
     readonly clusters: outputs.ebs.GetDedicatedBlockStorageClustersCluster[];
     /**
@@ -65,12 +65,12 @@ export interface GetDedicatedBlockStorageClustersResult {
      */
     readonly id: string;
     /**
-     * A list of Dedicated Block Storage Cluster IDs.
+     * (List) A list of Dedicated Block Storage Cluster IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Dedicated Block Storage Clusters.
+     * (List) A list of name of Dedicated Block Storage Clusters.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -78,7 +78,7 @@ export interface GetDedicatedBlockStorageClustersResult {
 /**
  * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0.
  *
  * ## Example Usage
  *

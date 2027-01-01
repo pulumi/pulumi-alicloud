@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * This data source provides Alibaba Cloud regions.
  *
+ * > **NOTE:** Available since v0.1.0
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -62,18 +64,20 @@ export interface GetRegionsResult {
      */
     readonly id: string;
     /**
-     * A list of region IDs.
+     * (List) A list of region IDs.
      */
     readonly ids: string[];
     readonly name: string;
     readonly outputFile?: string;
     /**
-     * A list of regions. Each element contains the following attributes:
+     * A list of regions.
      */
     readonly regions: outputs.GetRegionsRegion[];
 }
 /**
  * This data source provides Alibaba Cloud regions.
+ *
+ * > **NOTE:** Available since v0.1.0
  *
  * ## Example Usage
  *

@@ -112,14 +112,14 @@ public class PluginClass extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The document of the plugin class, which describes the functions and usage of the plugin in detail.
+     * (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
      * 
      */
     @Export(name="document", refs={String.class}, tree="[0]")
     private Output<String> document;
 
     /**
-     * @return The document of the plugin class, which describes the functions and usage of the plugin in detail.
+     * @return (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
      * 
      */
     public Output<String> document() {
@@ -176,7 +176,7 @@ public class PluginClass extends com.pulumi.resources.CustomResource {
         return this.pluginClassName;
     }
     /**
-     * The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+     * (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
      * - `Success`: The plugin class is published successfully.
      * - `Failed`: The plugin class fails to be published.
      * - `Publishing`: The plugin class is being published.
@@ -186,7 +186,7 @@ public class PluginClass extends com.pulumi.resources.CustomResource {
     private Output<String> status;
 
     /**
-     * @return The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+     * @return (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
      * - `Success`: The plugin class is published successfully.
      * - `Failed`: The plugin class fails to be published.
      * - `Publishing`: The plugin class is being published.
@@ -210,7 +210,7 @@ public class PluginClass extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.supportedMinGatewayVersion);
     }
     /**
-     * The type of the plugin class. Valid values:
+     * (String) The type of the plugin class. Valid values:
      * - `Auth`: The authentication and authorization plugin.
      * - `FlowControl`: The traffic control plugin.
      * - `FlowObservation`: The traffic observation plugin.
@@ -223,7 +223,7 @@ public class PluginClass extends com.pulumi.resources.CustomResource {
     private Output<String> type;
 
     /**
-     * @return The type of the plugin class. Valid values:
+     * @return (String) The type of the plugin class. Valid values:
      * - `Auth`: The authentication and authorization plugin.
      * - `FlowControl`: The traffic control plugin.
      * - `FlowObservation`: The traffic observation plugin.

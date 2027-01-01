@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2NotifyConfig
     {
         /// <summary>
-        /// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+        /// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
         /// </summary>
         public readonly ImmutableArray<int> ActiveDays;
         /// <summary>
-        /// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+        /// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
         /// </summary>
         public readonly string? ActiveEndTime;
         /// <summary>
-        /// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+        /// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
         /// </summary>
         public readonly string? ActiveStartTime;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<string> NotifyStrategies;
         /// <summary>
-        /// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+        /// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
         /// </summary>
         public readonly int? SilenceTimeSecs;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+        /// UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
         /// </summary>
         public readonly string? UtcOffset;
 

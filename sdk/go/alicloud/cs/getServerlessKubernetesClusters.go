@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs.getClusters` instead.
+// > **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs.getClusters` instead.
 //
 // This data source provides a list Container Service Serverless Kubernetes Clusters on Alibaba Cloud.
 //
@@ -64,7 +64,7 @@ type GetServerlessKubernetesClustersArgs struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// Cluster IDs to filter.
 	Ids []string `pulumi:"ids"`
-	// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/serverless`, then it will be named with `~/.kube/serverless-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `cs.getClusterCredential` to replace it
+	// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/serverless`, then it will be named with `~/.kube/serverless-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `cs.getClusterCredential` to replace it
 	//
 	// Deprecated: Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
 	KubeConfigFilePrefix *string `pulumi:"kubeConfigFilePrefix"`
@@ -76,17 +76,17 @@ type GetServerlessKubernetesClustersArgs struct {
 
 // A collection of values returned by getServerlessKubernetesClusters.
 type GetServerlessKubernetesClustersResult struct {
-	// A list of matched Kubernetes clusters. Each element contains the following attributes:
+	// A list of matched Kubernetes clusters.
 	Clusters      []GetServerlessKubernetesClustersCluster `pulumi:"clusters"`
 	EnableDetails *bool                                    `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Kubernetes clusters' ids.
+	// (List) A list of matched Kubernetes clusters' ids.
 	Ids []string `pulumi:"ids"`
 	// Deprecated: Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
 	KubeConfigFilePrefix *string `pulumi:"kubeConfigFilePrefix"`
 	NameRegex            *string `pulumi:"nameRegex"`
-	// A list of matched Kubernetes clusters' names.
+	// (List) A list of matched Kubernetes clusters' names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -102,7 +102,7 @@ type GetServerlessKubernetesClustersOutputArgs struct {
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// Cluster IDs to filter.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/serverless`, then it will be named with `~/.kube/serverless-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `cs.getClusterCredential` to replace it
+	// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/serverless`, then it will be named with `~/.kube/serverless-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `cs.getClusterCredential` to replace it
 	//
 	// Deprecated: Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
 	KubeConfigFilePrefix pulumi.StringPtrInput `pulumi:"kubeConfigFilePrefix"`
@@ -131,7 +131,7 @@ func (o GetServerlessKubernetesClustersResultOutput) ToGetServerlessKubernetesCl
 	return o
 }
 
-// A list of matched Kubernetes clusters. Each element contains the following attributes:
+// A list of matched Kubernetes clusters.
 func (o GetServerlessKubernetesClustersResultOutput) Clusters() GetServerlessKubernetesClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetServerlessKubernetesClustersResult) []GetServerlessKubernetesClustersCluster {
 		return v.Clusters
@@ -147,7 +147,7 @@ func (o GetServerlessKubernetesClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessKubernetesClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Kubernetes clusters' ids.
+// (List) A list of matched Kubernetes clusters' ids.
 func (o GetServerlessKubernetesClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerlessKubernetesClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -161,7 +161,7 @@ func (o GetServerlessKubernetesClustersResultOutput) NameRegex() pulumi.StringPt
 	return o.ApplyT(func(v GetServerlessKubernetesClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of matched Kubernetes clusters' names.
+// (List) A list of matched Kubernetes clusters' names.
 func (o GetServerlessKubernetesClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerlessKubernetesClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

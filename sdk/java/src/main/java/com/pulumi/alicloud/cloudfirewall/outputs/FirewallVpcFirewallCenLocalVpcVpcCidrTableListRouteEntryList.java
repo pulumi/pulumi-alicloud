@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryList {
     /**
-     * @return The target network segment of the VPC.
+     * @return (String) The target network segment of the VPC.
      * 
      */
     private @Nullable String destinationCidr;
     /**
-     * @return The ID of the next hop instance in the VPC.
+     * @return (String) The ID of the next hop instance in the VPC.
      * 
      */
     private @Nullable String nextHopInstanceId;
 
     private FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryList() {}
     /**
-     * @return The target network segment of the VPC.
+     * @return (String) The target network segment of the VPC.
      * 
      */
     public Optional<String> destinationCidr() {
         return Optional.ofNullable(this.destinationCidr);
     }
     /**
-     * @return The ID of the next hop instance in the VPC.
+     * @return (String) The ID of the next hop instance in the VPC.
      * 
      */
     public Optional<String> nextHopInstanceId() {

@@ -19,12 +19,12 @@ public final class OssExportSinkConfigurationSink {
      */
     private String bucket;
     /**
-     * @return The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+     * @return The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
      * 
      */
     private String bufferInterval;
     /**
-     * @return The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+     * @return The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
      * 
      */
     private String bufferSize;
@@ -54,7 +54,7 @@ public final class OssExportSinkConfigurationSink {
      * 
      * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
      * 
-     * The escape character parameter &#34;quote&#34;. Optional values are &#34;&#34; &#34;,&#34; &#39;&#34;, or&#34; &#34;.
+     * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
      * 
      * Example:{&#34;null&#34;: &#34;-&#34;, &#34;header&#34;: false, &#34;lineFeed&#34;: &#34;&#92;n&#34;, &#34;quote&#34;: &#34;&#34;, &#34;delimiter&#34;: &#34;,&#34;, &#34;columns&#34;: [&#34;a&#34;, &#34;B&#34;, &#34;c&#34;, &#34;d&#34;]}
      * 
@@ -69,7 +69,7 @@ public final class OssExportSinkConfigurationSink {
      */
     private String contentDetail;
     /**
-     * @return The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+     * @return The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
      * 
      */
     private String contentType;
@@ -79,7 +79,7 @@ public final class OssExportSinkConfigurationSink {
      */
     private @Nullable Integer delaySeconds;
     /**
-     * @return The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+     * @return The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
      * 
      */
     private String endpoint;
@@ -89,7 +89,7 @@ public final class OssExportSinkConfigurationSink {
      */
     private @Nullable String pathFormat;
     /**
-     * @return The partition format type. only support time
+     * @return The partition format type. only support time. Valid values: `time`.
      * 
      */
     private @Nullable String pathFormatType;
@@ -123,14 +123,14 @@ public final class OssExportSinkConfigurationSink {
         return this.bucket;
     }
     /**
-     * @return The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+     * @return The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
      * 
      */
     public String bufferInterval() {
         return this.bufferInterval;
     }
     /**
-     * @return The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+     * @return The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
      * 
      */
     public String bufferSize() {
@@ -164,7 +164,7 @@ public final class OssExportSinkConfigurationSink {
      * 
      * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
      * 
-     * The escape character parameter &#34;quote&#34;. Optional values are &#34;&#34; &#34;,&#34; &#39;&#34;, or&#34; &#34;.
+     * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
      * 
      * Example:{&#34;null&#34;: &#34;-&#34;, &#34;header&#34;: false, &#34;lineFeed&#34;: &#34;&#92;n&#34;, &#34;quote&#34;: &#34;&#34;, &#34;delimiter&#34;: &#34;,&#34;, &#34;columns&#34;: [&#34;a&#34;, &#34;B&#34;, &#34;c&#34;, &#34;d&#34;]}
      * 
@@ -181,7 +181,7 @@ public final class OssExportSinkConfigurationSink {
         return this.contentDetail;
     }
     /**
-     * @return The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+     * @return The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
      * 
      */
     public String contentType() {
@@ -195,7 +195,7 @@ public final class OssExportSinkConfigurationSink {
         return Optional.ofNullable(this.delaySeconds);
     }
     /**
-     * @return The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+     * @return The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
      * 
      */
     public String endpoint() {
@@ -209,7 +209,7 @@ public final class OssExportSinkConfigurationSink {
         return Optional.ofNullable(this.pathFormat);
     }
     /**
-     * @return The partition format type. only support time
+     * @return The partition format type. only support time. Valid values: `time`.
      * 
      */
     public Optional<String> pathFormatType() {

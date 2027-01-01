@@ -97,6 +97,7 @@ import javax.annotation.Nullable;
 public class CommonBandwithPackageAttachment extends com.pulumi.resources.CustomResource {
     /**
      * The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     * 
      * &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      * 
      */
@@ -105,6 +106,7 @@ public class CommonBandwithPackageAttachment extends com.pulumi.resources.Custom
 
     /**
      * @return The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     * 
      * &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      * 
      */
@@ -165,28 +167,28 @@ public class CommonBandwithPackageAttachment extends com.pulumi.resources.Custom
         return this.instanceId;
     }
     /**
-     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      * 
      */
     @Export(name="ipType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ipType;
 
     /**
-     * @return The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * @return The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      * 
      */
     public Output<Optional<String>> ipType() {
         return Codegen.optional(this.ipType);
     }
     /**
-     * The status of the Internet Shared Bandwidth instance.
+     * (String) The status of the Internet Shared Bandwidth instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Internet Shared Bandwidth instance.
+     * @return (String) The status of the Internet Shared Bandwidth instance.
      * 
      */
     public Output<String> status() {

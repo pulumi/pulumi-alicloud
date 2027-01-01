@@ -52,14 +52,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     @Import(name="comparisonOperator")
     private @Nullable Output<String> comparisonOperator;
 
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     public Optional<Output<String>> comparisonOperator() {
@@ -82,14 +82,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;scalingGroup&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
+     * The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;`scalingGroup`&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
      * 
      */
     @Import(name="dimensions")
     private @Nullable Output<Map<String,String>> dimensions;
 
     /**
-     * @return The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;scalingGroup&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
+     * @return The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;`scalingGroup`&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
      * 
      */
     public Optional<Output<Map<String,String>>> dimensions() {
@@ -112,14 +112,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable specific ess alarm. Default to true.
+     * Whether to enable specific ess alarm. Default to `true`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Whether to enable specific ess alarm. Default to true.
+     * @return Whether to enable specific ess alarm. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -127,14 +127,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+     * The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
      * 
      */
     @Import(name="evaluationCount")
     private @Nullable Output<Integer> evaluationCount;
 
     /**
-     * @return The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+     * @return The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
      * 
      */
     public Optional<Output<Integer>> evaluationCount() {
@@ -187,14 +187,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     @Import(name="metricType")
     private @Nullable Output<String> metricType;
 
     /**
-     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     public Optional<Output<String>> metricType() {
@@ -217,14 +217,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -232,14 +232,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The scaling group associated with this alarm, the &#39;ForceNew&#39; attribute is available in 1.56.0+.
+     * The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
      * 
      */
     @Import(name="scalingGroupId", required=true)
     private Output<String> scalingGroupId;
 
     /**
-     * @return The scaling group associated with this alarm, the &#39;ForceNew&#39; attribute is available in 1.56.0+.
+     * @return The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
      * 
      */
     public Output<String> scalingGroupId() {
@@ -247,14 +247,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     @Import(name="statistics")
     private @Nullable Output<String> statistics;
 
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     public Optional<Output<String>> statistics() {
@@ -369,7 +369,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+         * @param comparisonOperator The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dimensions The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;scalingGroup&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
+         * @param dimensions The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;`scalingGroup`&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dimensions The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;scalingGroup&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
+         * @param dimensions The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;`scalingGroup`&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Whether to enable specific ess alarm. Default to true.
+         * @param enable Whether to enable specific ess alarm. Default to `true`.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Whether to enable specific ess alarm. Default to true.
+         * @param enable Whether to enable specific ess alarm. Default to `true`.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param evaluationCount The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+         * @param evaluationCount The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param evaluationCount The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+         * @param evaluationCount The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
          * 
          * @return builder
          * 
@@ -568,7 +568,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+         * @param metricType The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
          * 
          * @return builder
          * 
@@ -579,7 +579,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+         * @param metricType The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
          * 
          * @return builder
          * 
@@ -610,7 +610,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
          * 
          * @return builder
          * 
@@ -621,7 +621,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+         * @param period The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
          * 
          * @return builder
          * 
@@ -631,7 +631,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingGroupId The scaling group associated with this alarm, the &#39;ForceNew&#39; attribute is available in 1.56.0+.
+         * @param scalingGroupId The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
          * 
          * @return builder
          * 
@@ -642,7 +642,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingGroupId The scaling group associated with this alarm, the &#39;ForceNew&#39; attribute is available in 1.56.0+.
+         * @param scalingGroupId The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
          * 
          * @return builder
          * 
@@ -652,7 +652,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+         * @param statistics The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
          * 
          * @return builder
          * 

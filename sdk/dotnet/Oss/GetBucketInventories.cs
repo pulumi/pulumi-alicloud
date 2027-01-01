@@ -28,14 +28,91 @@ namespace Pulumi.AliCloud.Oss
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
+        ///     var current = AliCloud.GetAccount.Invoke();
+        /// 
         ///     var createBucket = new AliCloud.Oss.Bucket("CreateBucket", new()
         ///     {
         ///         StorageClass = "Standard",
         ///     });
         /// 
+        ///     var destinationBucket = new AliCloud.Oss.Bucket("DestinationBucket", new()
+        ///     {
+        ///         StorageClass = "Standard",
+        ///     });
+        /// 
+        ///     var defaultRole = new AliCloud.Ram.Role("default", new()
+        ///     {
+        ///         RoleName = $"{name}-inventory",
+        ///         Description = "The role that OSS assumes to export the inventory manifest.",
+        ///         Force = true,
+        ///         AssumeRolePolicyDocument = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": \""sts:AssumeRole\"",
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Principal\"": {
+        ///         \""Service\"": [
+        ///           \""oss.aliyuncs.com\""
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }
+        /// ",
+        ///     });
+        /// 
+        ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
+        ///     {
+        ///         PolicyName = $"{name}-inventory",
+        ///         Force = true,
+        ///         PolicyDocument = Output.Tuple(createBucket.Id, destinationBucket.Id).Apply(values =&gt;
+        ///         {
+        ///             var createBucketId = values.Item1;
+        ///             var destinationBucketId = values.Item2;
+        ///             return @$"{{
+        ///   \""Statement\"": [
+        ///     {{
+        ///       \""Action\"": [\""oss:GetObject\"", \""oss:ListObjects\"", \""oss:PutObject\"", \""oss:AbortMultipartUpload\""],
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Resource\"": [
+        ///         \""acs:oss:*:*:{createBucketId}\"",
+        ///         \""acs:oss:*:*:{createBucketId}/*\"",
+        ///         \""acs:oss:*:*:{destinationBucketId}/*\""
+        ///       ]
+        ///     }}
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }}
+        /// ";
+        ///         }),
+        ///     });
+        /// 
+        ///     var defaultRolePolicyAttachment = new AliCloud.Ram.RolePolicyAttachment("default", new()
+        ///     {
+        ///         PolicyName = defaultPolicy.PolicyName,
+        ///         PolicyType = defaultPolicy.Type,
+        ///         RoleName = defaultRole.RoleName,
+        ///     });
+        /// 
         ///     var defaultBucketInventory = new AliCloud.Oss.BucketInventory("default", new()
         ///     {
-        ///         Destination = new() { },
+        ///         Destination = new AliCloud.Oss.Inputs.BucketInventoryDestinationArgs
+        ///         {
+        ///             OssBucketDestination = new AliCloud.Oss.Inputs.BucketInventoryDestinationOssBucketDestinationArgs
+        ///             {
+        ///                 Format = "CSV",
+        ///                 AccountId = current.Apply(getAccountResult =&gt; getAccountResult.Id),
+        ///                 RoleArn = Output.Tuple(current, defaultRolePolicyAttachment.RoleName).Apply(values =&gt;
+        ///                 {
+        ///                     var current = values.Item1;
+        ///                     var roleName = values.Item2;
+        ///                     return $"acs:ram::{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:role/{roleName}";
+        ///                 }),
+        ///                 Bucket = destinationBucket.Id.Apply(id =&gt; $"acs:oss:::{id}"),
+        ///                 Prefix = "inventory/",
+        ///             },
+        ///         },
         ///         OptionalFields = new AliCloud.Oss.Inputs.BucketInventoryOptionalFieldsArgs
         ///         {
         ///             Fields = new[]
@@ -46,20 +123,13 @@ namespace Pulumi.AliCloud.Oss
         ///             },
         ///         },
         ///         Bucket = createBucket.Id,
-        ///         Filter = new AliCloud.Oss.Inputs.BucketInventoryFilterArgs
-        ///         {
-        ///             Prefix = "Pics/",
-        ///             LowerSizeBound = 256,
-        ///             UpperSizeBound = 999999,
-        ///             StorageClass = "Standard",
-        ///         },
         ///         IncludedObjectVersions = "Current",
         ///         Schedule = new AliCloud.Oss.Inputs.BucketInventoryScheduleArgs
         ///         {
         ///             Frequency = "Daily",
         ///         },
         ///         InventoryId = "report01",
-        ///         IsEnabled = false,
+        ///         IsEnabled = true,
         ///     });
         /// 
         ///     var @default = AliCloud.Oss.GetBucketInventories.Invoke(new()
@@ -98,14 +168,91 @@ namespace Pulumi.AliCloud.Oss
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
+        ///     var current = AliCloud.GetAccount.Invoke();
+        /// 
         ///     var createBucket = new AliCloud.Oss.Bucket("CreateBucket", new()
         ///     {
         ///         StorageClass = "Standard",
         ///     });
         /// 
+        ///     var destinationBucket = new AliCloud.Oss.Bucket("DestinationBucket", new()
+        ///     {
+        ///         StorageClass = "Standard",
+        ///     });
+        /// 
+        ///     var defaultRole = new AliCloud.Ram.Role("default", new()
+        ///     {
+        ///         RoleName = $"{name}-inventory",
+        ///         Description = "The role that OSS assumes to export the inventory manifest.",
+        ///         Force = true,
+        ///         AssumeRolePolicyDocument = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": \""sts:AssumeRole\"",
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Principal\"": {
+        ///         \""Service\"": [
+        ///           \""oss.aliyuncs.com\""
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }
+        /// ",
+        ///     });
+        /// 
+        ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
+        ///     {
+        ///         PolicyName = $"{name}-inventory",
+        ///         Force = true,
+        ///         PolicyDocument = Output.Tuple(createBucket.Id, destinationBucket.Id).Apply(values =&gt;
+        ///         {
+        ///             var createBucketId = values.Item1;
+        ///             var destinationBucketId = values.Item2;
+        ///             return @$"{{
+        ///   \""Statement\"": [
+        ///     {{
+        ///       \""Action\"": [\""oss:GetObject\"", \""oss:ListObjects\"", \""oss:PutObject\"", \""oss:AbortMultipartUpload\""],
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Resource\"": [
+        ///         \""acs:oss:*:*:{createBucketId}\"",
+        ///         \""acs:oss:*:*:{createBucketId}/*\"",
+        ///         \""acs:oss:*:*:{destinationBucketId}/*\""
+        ///       ]
+        ///     }}
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }}
+        /// ";
+        ///         }),
+        ///     });
+        /// 
+        ///     var defaultRolePolicyAttachment = new AliCloud.Ram.RolePolicyAttachment("default", new()
+        ///     {
+        ///         PolicyName = defaultPolicy.PolicyName,
+        ///         PolicyType = defaultPolicy.Type,
+        ///         RoleName = defaultRole.RoleName,
+        ///     });
+        /// 
         ///     var defaultBucketInventory = new AliCloud.Oss.BucketInventory("default", new()
         ///     {
-        ///         Destination = new() { },
+        ///         Destination = new AliCloud.Oss.Inputs.BucketInventoryDestinationArgs
+        ///         {
+        ///             OssBucketDestination = new AliCloud.Oss.Inputs.BucketInventoryDestinationOssBucketDestinationArgs
+        ///             {
+        ///                 Format = "CSV",
+        ///                 AccountId = current.Apply(getAccountResult =&gt; getAccountResult.Id),
+        ///                 RoleArn = Output.Tuple(current, defaultRolePolicyAttachment.RoleName).Apply(values =&gt;
+        ///                 {
+        ///                     var current = values.Item1;
+        ///                     var roleName = values.Item2;
+        ///                     return $"acs:ram::{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:role/{roleName}";
+        ///                 }),
+        ///                 Bucket = destinationBucket.Id.Apply(id =&gt; $"acs:oss:::{id}"),
+        ///                 Prefix = "inventory/",
+        ///             },
+        ///         },
         ///         OptionalFields = new AliCloud.Oss.Inputs.BucketInventoryOptionalFieldsArgs
         ///         {
         ///             Fields = new[]
@@ -116,20 +263,13 @@ namespace Pulumi.AliCloud.Oss
         ///             },
         ///         },
         ///         Bucket = createBucket.Id,
-        ///         Filter = new AliCloud.Oss.Inputs.BucketInventoryFilterArgs
-        ///         {
-        ///             Prefix = "Pics/",
-        ///             LowerSizeBound = 256,
-        ///             UpperSizeBound = 999999,
-        ///             StorageClass = "Standard",
-        ///         },
         ///         IncludedObjectVersions = "Current",
         ///         Schedule = new AliCloud.Oss.Inputs.BucketInventoryScheduleArgs
         ///         {
         ///             Frequency = "Daily",
         ///         },
         ///         InventoryId = "report01",
-        ///         IsEnabled = false,
+        ///         IsEnabled = true,
         ///     });
         /// 
         ///     var @default = AliCloud.Oss.GetBucketInventories.Invoke(new()
@@ -168,14 +308,91 @@ namespace Pulumi.AliCloud.Oss
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
+        ///     var current = AliCloud.GetAccount.Invoke();
+        /// 
         ///     var createBucket = new AliCloud.Oss.Bucket("CreateBucket", new()
         ///     {
         ///         StorageClass = "Standard",
         ///     });
         /// 
+        ///     var destinationBucket = new AliCloud.Oss.Bucket("DestinationBucket", new()
+        ///     {
+        ///         StorageClass = "Standard",
+        ///     });
+        /// 
+        ///     var defaultRole = new AliCloud.Ram.Role("default", new()
+        ///     {
+        ///         RoleName = $"{name}-inventory",
+        ///         Description = "The role that OSS assumes to export the inventory manifest.",
+        ///         Force = true,
+        ///         AssumeRolePolicyDocument = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": \""sts:AssumeRole\"",
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Principal\"": {
+        ///         \""Service\"": [
+        ///           \""oss.aliyuncs.com\""
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }
+        /// ",
+        ///     });
+        /// 
+        ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
+        ///     {
+        ///         PolicyName = $"{name}-inventory",
+        ///         Force = true,
+        ///         PolicyDocument = Output.Tuple(createBucket.Id, destinationBucket.Id).Apply(values =&gt;
+        ///         {
+        ///             var createBucketId = values.Item1;
+        ///             var destinationBucketId = values.Item2;
+        ///             return @$"{{
+        ///   \""Statement\"": [
+        ///     {{
+        ///       \""Action\"": [\""oss:GetObject\"", \""oss:ListObjects\"", \""oss:PutObject\"", \""oss:AbortMultipartUpload\""],
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Resource\"": [
+        ///         \""acs:oss:*:*:{createBucketId}\"",
+        ///         \""acs:oss:*:*:{createBucketId}/*\"",
+        ///         \""acs:oss:*:*:{destinationBucketId}/*\""
+        ///       ]
+        ///     }}
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }}
+        /// ";
+        ///         }),
+        ///     });
+        /// 
+        ///     var defaultRolePolicyAttachment = new AliCloud.Ram.RolePolicyAttachment("default", new()
+        ///     {
+        ///         PolicyName = defaultPolicy.PolicyName,
+        ///         PolicyType = defaultPolicy.Type,
+        ///         RoleName = defaultRole.RoleName,
+        ///     });
+        /// 
         ///     var defaultBucketInventory = new AliCloud.Oss.BucketInventory("default", new()
         ///     {
-        ///         Destination = new() { },
+        ///         Destination = new AliCloud.Oss.Inputs.BucketInventoryDestinationArgs
+        ///         {
+        ///             OssBucketDestination = new AliCloud.Oss.Inputs.BucketInventoryDestinationOssBucketDestinationArgs
+        ///             {
+        ///                 Format = "CSV",
+        ///                 AccountId = current.Apply(getAccountResult =&gt; getAccountResult.Id),
+        ///                 RoleArn = Output.Tuple(current, defaultRolePolicyAttachment.RoleName).Apply(values =&gt;
+        ///                 {
+        ///                     var current = values.Item1;
+        ///                     var roleName = values.Item2;
+        ///                     return $"acs:ram::{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:role/{roleName}";
+        ///                 }),
+        ///                 Bucket = destinationBucket.Id.Apply(id =&gt; $"acs:oss:::{id}"),
+        ///                 Prefix = "inventory/",
+        ///             },
+        ///         },
         ///         OptionalFields = new AliCloud.Oss.Inputs.BucketInventoryOptionalFieldsArgs
         ///         {
         ///             Fields = new[]
@@ -186,20 +403,13 @@ namespace Pulumi.AliCloud.Oss
         ///             },
         ///         },
         ///         Bucket = createBucket.Id,
-        ///         Filter = new AliCloud.Oss.Inputs.BucketInventoryFilterArgs
-        ///         {
-        ///             Prefix = "Pics/",
-        ///             LowerSizeBound = 256,
-        ///             UpperSizeBound = 999999,
-        ///             StorageClass = "Standard",
-        ///         },
         ///         IncludedObjectVersions = "Current",
         ///         Schedule = new AliCloud.Oss.Inputs.BucketInventoryScheduleArgs
         ///         {
         ///             Frequency = "Daily",
         ///         },
         ///         InventoryId = "report01",
-        ///         IsEnabled = false,
+        ///         IsEnabled = true,
         ///     });
         /// 
         ///     var @default = AliCloud.Oss.GetBucketInventories.Invoke(new()
@@ -292,7 +502,7 @@ namespace Pulumi.AliCloud.Oss
     public sealed class GetBucketInventoriesResult
     {
         /// <summary>
-        /// The Bucket where the exported manifest file is stored.
+        /// (String) The Bucket where the exported manifest file is stored.
         /// </summary>
         public readonly string Bucket;
         /// <summary>
@@ -300,11 +510,11 @@ namespace Pulumi.AliCloud.Oss
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Bucket Inventory IDs.
+        /// (List) A list of Bucket Inventory IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Bucket Inventory Entries. Each element contains the following attributes:
+        /// A list of Bucket Inventory Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryResult> Inventories;
         public readonly string? OutputFile;

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 public final class GetMainVersionsResult {
     private @Nullable List<String> clusterTypes;
     /**
-     * @return The version of the emr cluster instance.
+     * @return (String) The version of the emr cluster instance.
      * 
      */
     private @Nullable String emrVersion;
@@ -26,12 +26,12 @@ public final class GetMainVersionsResult {
      */
     private String id;
     /**
-     * @return A list of emr instance types IDs.
+     * @return (List) A list of emr instance types IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of versions of the emr cluster instance. Each element contains the following attributes:
+     * @return A list of versions of the emr cluster instance.
      * 
      */
     private List<GetMainVersionsMainVersion> mainVersions;
@@ -42,7 +42,7 @@ public final class GetMainVersionsResult {
         return this.clusterTypes == null ? List.of() : this.clusterTypes;
     }
     /**
-     * @return The version of the emr cluster instance.
+     * @return (String) The version of the emr cluster instance.
      * 
      */
     public Optional<String> emrVersion() {
@@ -56,14 +56,14 @@ public final class GetMainVersionsResult {
         return this.id;
     }
     /**
-     * @return A list of emr instance types IDs.
+     * @return (List) A list of emr instance types IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of versions of the emr cluster instance. Each element contains the following attributes:
+     * @return A list of versions of the emr cluster instance.
      * 
      */
     public List<GetMainVersionsMainVersion> mainVersions() {

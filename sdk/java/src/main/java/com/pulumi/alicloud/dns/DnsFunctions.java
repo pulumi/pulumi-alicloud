@@ -63,7 +63,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -113,7 +113,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -163,7 +163,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -213,7 +213,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -263,7 +263,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -313,7 +313,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -367,7 +367,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -421,7 +421,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -475,7 +475,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -529,7 +529,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0+.
      * 
      * ## Example Usage
      * 
@@ -583,7 +583,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -626,7 +626,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -669,7 +669,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -712,7 +712,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -755,7 +755,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -798,7 +798,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -841,7 +841,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.85.0+.
+     * &gt; **NOTE:** Available since v1.85.0.
      * 
      * ## Example Usage
      * 
@@ -1192,7 +1192,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1235,7 +1235,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1278,7 +1278,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1321,7 +1321,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1364,7 +1364,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1407,7 +1407,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1450,7 +1450,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:**  Available in 1.95.0+.
+     * &gt; **NOTE:** Available since v1.95.0.
      * 
      * ## Example Usage
      * 
@@ -1723,7 +1723,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -1769,7 +1769,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -1815,7 +1815,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -1861,7 +1861,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -1907,7 +1907,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -1951,84 +1951,84 @@ public final class DnsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:dns/getCustomLines:getCustomLines", TypeShape.of(GetCustomLinesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static Output<GetDomainGroupsResult> getDomainGroups() {
         return getDomainGroups(GetDomainGroupsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static CompletableFuture<GetDomainGroupsResult> getDomainGroupsPlain() {
         return getDomainGroupsPlain(GetDomainGroupsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static Output<GetDomainGroupsResult> getDomainGroups(GetDomainGroupsArgs args) {
         return getDomainGroups(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static CompletableFuture<GetDomainGroupsResult> getDomainGroupsPlain(GetDomainGroupsPlainArgs args) {
         return getDomainGroupsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static Output<GetDomainGroupsResult> getDomainGroups(GetDomainGroupsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:dns/getDomainGroups:getDomainGroups", TypeShape.of(GetDomainGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static Output<GetDomainGroupsResult> getDomainGroups(GetDomainGroupsArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:dns/getDomainGroups:getDomainGroups", TypeShape.of(GetDomainGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
      * 
      */
     public static CompletableFuture<GetDomainGroupsResult> getDomainGroupsPlain(GetDomainGroupsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:dns/getDomainGroups:getDomainGroups", TypeShape.of(GetDomainGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
      * 
      */
     public static Output<GetDomainRecordsResult> getDomainRecords(GetDomainRecordsArgs args) {
         return getDomainRecords(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
      * 
      */
     public static CompletableFuture<GetDomainRecordsResult> getDomainRecordsPlain(GetDomainRecordsPlainArgs args) {
         return getDomainRecordsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
      * 
      */
     public static Output<GetDomainRecordsResult> getDomainRecords(GetDomainRecordsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:dns/getDomainRecords:getDomainRecords", TypeShape.of(GetDomainRecordsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
      * 
      */
     public static Output<GetDomainRecordsResult> getDomainRecords(GetDomainRecordsArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:dns/getDomainRecords:getDomainRecords", TypeShape.of(GetDomainRecordsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+     * &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
      * 
      */
     public static CompletableFuture<GetDomainRecordsResult> getDomainRecordsPlain(GetDomainRecordsPlainArgs args, InvokeOptions options) {
@@ -2037,7 +2037,7 @@ public final class DnsFunctions {
     /**
      * Provides the generation of txt records to realize the retrieval and verification of domain names.
      * 
-     * &gt; **NOTE:** Available in v1.80.0+.
+     * &gt; **NOTE:** Available since v1.80.0+
      * 
      * ## Example Usage
      * 
@@ -2064,7 +2064,7 @@ public final class DnsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DnsFunctions.getDomainTxtGuid(GetDomainTxtGuidArgs.builder()
-     *             .domainName("test111.abc")
+     *             .domainName("example111.abc")
      *             .type("ADD_SUB_DOMAIN")
      *             .build());
      * 
@@ -2082,7 +2082,7 @@ public final class DnsFunctions {
     /**
      * Provides the generation of txt records to realize the retrieval and verification of domain names.
      * 
-     * &gt; **NOTE:** Available in v1.80.0+.
+     * &gt; **NOTE:** Available since v1.80.0+
      * 
      * ## Example Usage
      * 
@@ -2109,7 +2109,7 @@ public final class DnsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DnsFunctions.getDomainTxtGuid(GetDomainTxtGuidArgs.builder()
-     *             .domainName("test111.abc")
+     *             .domainName("example111.abc")
      *             .type("ADD_SUB_DOMAIN")
      *             .build());
      * 
@@ -2127,7 +2127,7 @@ public final class DnsFunctions {
     /**
      * Provides the generation of txt records to realize the retrieval and verification of domain names.
      * 
-     * &gt; **NOTE:** Available in v1.80.0+.
+     * &gt; **NOTE:** Available since v1.80.0+
      * 
      * ## Example Usage
      * 
@@ -2154,7 +2154,7 @@ public final class DnsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DnsFunctions.getDomainTxtGuid(GetDomainTxtGuidArgs.builder()
-     *             .domainName("test111.abc")
+     *             .domainName("example111.abc")
      *             .type("ADD_SUB_DOMAIN")
      *             .build());
      * 
@@ -2172,7 +2172,7 @@ public final class DnsFunctions {
     /**
      * Provides the generation of txt records to realize the retrieval and verification of domain names.
      * 
-     * &gt; **NOTE:** Available in v1.80.0+.
+     * &gt; **NOTE:** Available since v1.80.0+
      * 
      * ## Example Usage
      * 
@@ -2199,7 +2199,7 @@ public final class DnsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DnsFunctions.getDomainTxtGuid(GetDomainTxtGuidArgs.builder()
-     *             .domainName("test111.abc")
+     *             .domainName("example111.abc")
      *             .type("ADD_SUB_DOMAIN")
      *             .build());
      * 
@@ -2217,7 +2217,7 @@ public final class DnsFunctions {
     /**
      * Provides the generation of txt records to realize the retrieval and verification of domain names.
      * 
-     * &gt; **NOTE:** Available in v1.80.0+.
+     * &gt; **NOTE:** Available since v1.80.0+
      * 
      * ## Example Usage
      * 
@@ -2244,7 +2244,7 @@ public final class DnsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DnsFunctions.getDomainTxtGuid(GetDomainTxtGuidArgs.builder()
-     *             .domainName("test111.abc")
+     *             .domainName("example111.abc")
      *             .type("ADD_SUB_DOMAIN")
      *             .build());
      * 
@@ -2570,6 +2570,8 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.2.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2611,6 +2613,8 @@ public final class DnsFunctions {
     }
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.2.0+.
      * 
      * ## Example Usage
      * 
@@ -2654,6 +2658,8 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.2.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2695,6 +2701,8 @@ public final class DnsFunctions {
     }
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.2.0+.
      * 
      * ## Example Usage
      * 
@@ -2738,6 +2746,8 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.2.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2779,6 +2789,8 @@ public final class DnsFunctions {
     }
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.2.0+.
      * 
      * ## Example Usage
      * 
@@ -2822,6 +2834,8 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.2.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2864,7 +2878,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -2908,7 +2922,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -2952,7 +2966,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -2996,7 +3010,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -3040,7 +3054,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -3084,7 +3098,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -3128,7 +3142,7 @@ public final class DnsFunctions {
     /**
      * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.151.0+.
+     * &gt; **NOTE:** Available since v1.151.0+.
      * 
      * ## Example Usage
      * 
@@ -3722,7 +3736,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -3766,7 +3780,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -3810,7 +3824,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -3854,7 +3868,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -3898,7 +3912,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -3942,7 +3956,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -3986,7 +4000,7 @@ public final class DnsFunctions {
     /**
      * This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.60.0.
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 

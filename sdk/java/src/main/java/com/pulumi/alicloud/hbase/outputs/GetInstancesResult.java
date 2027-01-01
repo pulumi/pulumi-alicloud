@@ -22,24 +22,24 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return The ids list of HBase instances
+     * @return (List) The ids list of HBase instances
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of HBase instances. Its every element contains the following attributes:
+     * @return A list of HBase instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return The names list of HBase instances
+     * @return (List) The names list of HBase instances
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Optional, Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -56,14 +56,14 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return The ids list of HBase instances
+     * @return (List) The ids list of HBase instances
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of HBase instances. Its every element contains the following attributes:
+     * @return A list of HBase instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -73,7 +73,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return The names list of HBase instances
+     * @return (List) The names list of HBase instances
      * 
      */
     public List<String> names() {
@@ -83,7 +83,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Optional, Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

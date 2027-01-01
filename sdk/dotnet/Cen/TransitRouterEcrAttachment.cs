@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Cen
     /// 
     /// &gt; **NOTE:** Available since v1.235.0.
     /// 
+    /// &gt; **NOTE:** `CreateExpressConnectRouterAssociation` is required before creating this attachment. Keep the association-to-attachment reference shown below so Terraform creates them in that order and destroys this independently managed attachment before the association. Only an association configured with `CreateAttachment = true` may delete its owned TR-side attachment together with the association; independently managed or unknown-ownership attachments are not automatically deleted.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -92,7 +94,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -110,7 +112,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<int?> EcrOwnerId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -248,7 +250,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -266,7 +268,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<int>? EcrOwnerId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

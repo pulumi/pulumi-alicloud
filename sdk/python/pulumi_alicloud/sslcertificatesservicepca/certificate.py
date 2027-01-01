@@ -400,7 +400,7 @@ class _CertificateState:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] resource_group_id: A resource property field representing the resource group.
         :param pulumi.Input[_builtins.str] state: The name of the province, municipality directly under the central government, or autonomous region where the organization is located
-        :param pulumi.Input[_builtins.str] status: The current CA status.
+        :param pulumi.Input[_builtins.str] status: (String) The current CA status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags
         :param pulumi.Input[_builtins.int] years: The validity period of the root CA certificate, in years.
                
@@ -649,7 +649,7 @@ class _CertificateState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The current CA status.
+        (String) The current CA status.
         """
         return pulumi.get(self, "status")
 
@@ -981,7 +981,7 @@ class Certificate(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] resource_group_id: A resource property field representing the resource group.
         :param pulumi.Input[_builtins.str] state: The name of the province, municipality directly under the central government, or autonomous region where the organization is located
-        :param pulumi.Input[_builtins.str] status: The current CA status.
+        :param pulumi.Input[_builtins.str] status: (String) The current CA status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags
         :param pulumi.Input[_builtins.int] years: The validity period of the root CA certificate, in years.
                
@@ -1199,7 +1199,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The current CA status.
+        (String) The current CA status.
         """
         return pulumi.get(self, "status")
 

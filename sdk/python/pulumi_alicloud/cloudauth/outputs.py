@@ -25,9 +25,9 @@ class GetFaceConfigsConfigResult(dict):
                  biz_type: _builtins.str,
                  gmt_updated: _builtins.str):
         """
-        :param _builtins.str biz_name: Scene name.
-        :param _builtins.str biz_type: Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
-        :param _builtins.str gmt_updated: The Update Time.
+        :param _builtins.str biz_name: (String) Scene name.
+        :param _builtins.str biz_type: (String) Scene type.
+        :param _builtins.str gmt_updated: (String) The Update Time.
         """
         pulumi.set(__self__, "biz_name", biz_name)
         pulumi.set(__self__, "biz_type", biz_type)
@@ -37,7 +37,7 @@ class GetFaceConfigsConfigResult(dict):
     @pulumi.getter(name="bizName")
     def biz_name(self) -> _builtins.str:
         """
-        Scene name.
+        (String) Scene name.
         """
         return pulumi.get(self, "biz_name")
 
@@ -45,7 +45,7 @@ class GetFaceConfigsConfigResult(dict):
     @pulumi.getter(name="bizType")
     def biz_type(self) -> _builtins.str:
         """
-        Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        (String) Scene type.
         """
         return pulumi.get(self, "biz_type")
 
@@ -53,7 +53,7 @@ class GetFaceConfigsConfigResult(dict):
     @pulumi.getter(name="gmtUpdated")
     def gmt_updated(self) -> _builtins.str:
         """
-        The Update Time.
+        (String) The Update Time.
         """
         return pulumi.get(self, "gmt_updated")
 

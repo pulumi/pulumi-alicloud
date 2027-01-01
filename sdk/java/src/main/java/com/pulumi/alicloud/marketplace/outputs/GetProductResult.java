@@ -22,7 +22,7 @@ public final class GetProductResult {
     private String id;
     private String productCode;
     /**
-     * @return A product. It contains the following attributes:
+     * @return A product.
      * 
      */
     private List<GetProductProduct> products;
@@ -42,7 +42,7 @@ public final class GetProductResult {
         return this.productCode;
     }
     /**
-     * @return A product. It contains the following attributes:
+     * @return A product.
      * 
      */
     public List<GetProductProduct> products() {

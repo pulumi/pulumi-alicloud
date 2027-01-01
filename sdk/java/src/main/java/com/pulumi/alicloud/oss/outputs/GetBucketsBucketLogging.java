@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketLogging {
     /**
-     * @return Bucket for storing access logs.
+     * @return (String) Bucket for storing access logs.
      * 
      */
     private String targetBucket;
     /**
-     * @return Prefix of the saved access log file paths.
+     * @return (String) Prefix of the saved access log file paths.
      * 
      */
     private String targetPrefix;
 
     private GetBucketsBucketLogging() {}
     /**
-     * @return Bucket for storing access logs.
+     * @return (String) Bucket for storing access logs.
      * 
      */
     public String targetBucket() {
         return this.targetBucket;
     }
     /**
-     * @return Prefix of the saved access log file paths.
+     * @return (String) Prefix of the saved access log file paths.
      * 
      */
     public String targetPrefix() {

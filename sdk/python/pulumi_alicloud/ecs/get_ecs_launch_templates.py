@@ -81,7 +81,7 @@ class GetEcsLaunchTemplatesResult:
     @pulumi.getter(name="launchTemplateName")
     def launch_template_name(self) -> Optional[_builtins.str]:
         """
-        The name of the Launch Template.
+        (String) The name of the Launch Template.
         """
         return pulumi.get(self, "launch_template_name")
 
@@ -94,7 +94,7 @@ class GetEcsLaunchTemplatesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Launch Template names.
+        (List) A list of Launch Template names.
         """
         return pulumi.get(self, "names")
 
@@ -112,8 +112,7 @@ class GetEcsLaunchTemplatesResult:
     @pulumi.getter(name="templateTags")
     def template_tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the launch template.
-        > **NOTE:** Except for the fields `id`, `launch_template_id`, `launch_template_name`, `default_version_number`, `latest_version_number`, `created_by`, `modified_time`, `resource_group_id`, `template_tags`, all other fields take effect only if `enable_details` is set to `true`.
+        (Map) The tags of the launch template.
         """
         return pulumi.get(self, "template_tags")
 
@@ -121,7 +120,7 @@ class GetEcsLaunchTemplatesResult:
     @pulumi.getter
     def templates(self) -> Sequence['outputs.GetEcsLaunchTemplatesTemplateResult']:
         """
-        A list of Ecs Launch Templates. Each element contains the following attributes:
+        A list of Ecs Launch Templates.
         """
         return pulumi.get(self, "templates")
 

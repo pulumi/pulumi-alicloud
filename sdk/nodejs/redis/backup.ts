@@ -120,7 +120,7 @@ export class Backup extends pulumi.CustomResource {
     }
 
     /**
-     * Backup ID.
+     * (Int) Backup ID.
      */
     declare public /*out*/ readonly backupId: pulumi.Output<number>;
     /**
@@ -134,7 +134,7 @@ export class Backup extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * Backup status.
+     * (String) Backup status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -175,7 +175,7 @@ export class Backup extends pulumi.CustomResource {
  */
 export interface BackupState {
     /**
-     * Backup ID.
+     * (Int) Backup ID.
      */
     backupId?: pulumi.Input<number | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface BackupState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * Backup status.
+     * (String) Backup status.
      */
     status?: pulumi.Input<string | undefined>;
 }

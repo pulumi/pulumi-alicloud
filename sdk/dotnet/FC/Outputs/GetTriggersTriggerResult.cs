@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetTriggersTriggerResult
     {
         /// <summary>
-        /// JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        /// (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
         /// </summary>
         public readonly string Config;
         /// <summary>
-        /// FC trigger creation time.
+        /// (String) FC trigger creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// FC trigger ID.
+        /// (String) FC trigger ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+        /// (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         /// </summary>
         public readonly string InvocationRole;
         /// <summary>
-        /// FC trigger last modification time.
+        /// (String) FC trigger last modification time.
         /// </summary>
         public readonly string LastModificationTime;
         /// <summary>
-        /// FC trigger name.
+        /// (String) FC trigger name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+        /// (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         /// </summary>
         public readonly string SourceArn;
         /// <summary>
-        /// Type of the trigger. Valid values: `Oss`, `Log`, `Timer`, `Http`, `MnsTopic`, `CdnEvents` and `Eventbridge`.
+        /// (String) Type of the trigger. Valid values: `Oss`, `Log`, `Timer`, `Http`, `MnsTopic`, `CdnEvents` and `Eventbridge`.
         /// </summary>
         public readonly string Type;
 

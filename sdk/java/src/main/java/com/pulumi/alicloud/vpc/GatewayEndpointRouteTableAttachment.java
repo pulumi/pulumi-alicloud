@@ -133,14 +133,14 @@ public class GatewayEndpointRouteTableAttachment extends com.pulumi.resources.Cu
         return this.routeTableId;
     }
     /**
-     * Status of the gateway endpoint.
+     * (String) Status of the gateway endpoint.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of the gateway endpoint.
+     * @return (String) Status of the gateway endpoint.
      * 
      */
     public Output<String> status() {

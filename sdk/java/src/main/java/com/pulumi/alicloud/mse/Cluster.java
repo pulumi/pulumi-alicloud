@@ -111,28 +111,32 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:mse/cluster:Cluster")
 public class Cluster extends com.pulumi.resources.CustomResource {
     /**
-     * The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * The whitelist.
+     * 
+     * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      * 
      */
     @Export(name="aclEntryLists", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> aclEntryLists;
 
     /**
-     * @return The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * @return The whitelist.
+     * 
+     * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      * 
      */
     public Output<Optional<List<String>>> aclEntryLists() {
         return Codegen.optional(this.aclEntryLists);
     }
     /**
-     * (Available since v1.205.0) The application version.
+     * (String, Available since v1.205.0) The application version.
      * 
      */
     @Export(name="appVersion", refs={String.class}, tree="[0]")
     private Output<String> appVersion;
 
     /**
-     * @return (Available since v1.205.0) The application version.
+     * @return (String, Available since v1.205.0) The application version.
      * 
      */
     public Output<String> appVersion() {
@@ -153,21 +157,24 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.clusterAliasName;
     }
     /**
-     * (Available since v1.162.0) The cluster id of Cluster.
+     * (String, Available since v1.162.0) The cluster id of Cluster.
      * 
      */
     @Export(name="clusterId", refs={String.class}, tree="[0]")
     private Output<String> clusterId;
 
     /**
-     * @return (Available since v1.162.0) The cluster id of Cluster.
+     * @return (String, Available since v1.162.0) The cluster id of Cluster.
      * 
      */
     public Output<String> clusterId() {
         return this.clusterId;
     }
     /**
-     * The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * The engine specification of MSE Cluster.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * 
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -192,7 +199,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<String> clusterSpecification;
 
     /**
-     * @return The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * @return The engine specification of MSE Cluster.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * 
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -217,14 +227,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.clusterSpecification;
     }
     /**
-     * The type of MSE Cluster.
+     * The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      * 
      */
     @Export(name="clusterType", refs={String.class}, tree="[0]")
     private Output<String> clusterType;
 
     /**
-     * @return The type of MSE Cluster.
+     * @return The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      * 
      */
     public Output<String> clusterType() {
@@ -245,14 +255,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.clusterVersion;
     }
     /**
-     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s mseVersion is `mseDev`,please use `singleEni`.
+     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s `mseVersion` is `mseDev`,please use `singleEni`.
      * 
      */
     @Export(name="connectionType", refs={String.class}, tree="[0]")
     private Output<String> connectionType;
 
     /**
-     * @return The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s mseVersion is `mseDev`,please use `singleEni`.
+     * @return The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s `mseVersion` is `mseDev`,please use `singleEni`.
      * 
      */
     public Output<String> connectionType() {
@@ -273,28 +283,32 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.diskType);
     }
     /**
-     * The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * The count of instance.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      * 
      */
     @Export(name="instanceCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceCount;
 
     /**
-     * @return The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * @return The count of instance.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      * 
      */
     public Output<Integer> instanceCount() {
         return this.instanceCount;
     }
     /**
-     * The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      * 
      */
     @Export(name="mseVersion", refs={String.class}, tree="[0]")
     private Output<String> mseVersion;
 
     /**
-     * @return The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * @return The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      * 
      */
     public Output<String> mseVersion() {
@@ -315,14 +329,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.netType;
     }
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * @return Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -399,14 +413,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of MSE Cluster.
+     * (String) The status of MSE Cluster.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of MSE Cluster.
+     * @return (String) The status of MSE Cluster.
      * 
      */
     public Output<String> status() {

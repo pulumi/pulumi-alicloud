@@ -201,14 +201,18 @@ public class LakeAccount extends com.pulumi.resources.CustomResource {
         return this.accountPrivileges;
     }
     /**
-     * The type of the account.
+     * The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      * 
      */
     @Export(name="accountType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> accountType;
 
     /**
-     * @return The type of the account.
+     * @return The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      * 
      */
     public Output<Optional<String>> accountType() {
@@ -243,14 +247,14 @@ public class LakeAccount extends com.pulumi.resources.CustomResource {
         return this.ramUserLists;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetRolesRoleResult
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// The policy that specifies the trusted entity to assume the RAM role.
+        /// (String) The policy that specifies the trusted entity to assume the RAM role.
         /// </summary>
         public readonly string AssumeRolePolicyDocument;
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         public readonly string CreateDate;
         /// <summary>
-        /// The description of the RAM role.
+        /// (String) The description of the RAM role.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The policy that specifies the trusted entity to assume the RAM role.
+        /// (String) The policy that specifies the trusted entity to assume the RAM role.
         /// </summary>
         public readonly string Document;
         /// <summary>
-        /// The ID of the RAM role.
+        /// (String) The ID of the RAM role.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the RAM role.
+        /// (String) The name of the RAM role.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Ram.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The update time.
+        /// (String) The update time.
         /// </summary>
         public readonly string UpdateDate;
 

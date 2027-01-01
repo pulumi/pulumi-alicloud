@@ -99,21 +99,21 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/hAVip:HAVip")
 public class HAVip extends com.pulumi.resources.CustomResource {
     /**
-     * The elastic IP address (EIP) associated with the HAVIP.
+     * (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
      * 
      */
     @Export(name="associatedEipAddresses", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> associatedEipAddresses;
 
     /**
-     * @return The elastic IP address (EIP) associated with the HAVIP.
+     * @return (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
      * 
      */
     public Output<List<String>> associatedEipAddresses() {
         return this.associatedEipAddresses;
     }
     /**
-     * The type of the instance with which the HAVIP is associated. Valid values:
+     * (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
      * - `EcsInstance`: an ECS instance.
      * - `NetworkInterface`: an ENI.
      * 
@@ -122,7 +122,7 @@ public class HAVip extends com.pulumi.resources.CustomResource {
     private Output<String> associatedInstanceType;
 
     /**
-     * @return The type of the instance with which the HAVIP is associated. Valid values:
+     * @return (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
      * - `EcsInstance`: an ECS instance.
      * - `NetworkInterface`: an ENI.
      * 
@@ -131,56 +131,56 @@ public class HAVip extends com.pulumi.resources.CustomResource {
         return this.associatedInstanceType;
     }
     /**
-     * The ID of the instance with which the HAVIP is associated.
+     * (Computed, List) The ID of the instance with which the HAVIP is associated.
      * 
      */
     @Export(name="associatedInstances", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> associatedInstances;
 
     /**
-     * @return The ID of the instance with which the HAVIP is associated.
+     * @return (Computed, List) The ID of the instance with which the HAVIP is associated.
      * 
      */
     public Output<List<String>> associatedInstances() {
         return this.associatedInstances;
     }
     /**
-     * The time when the HAVIP was created.
+     * (Computed, String) The time when the HAVIP was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the HAVIP was created.
+     * @return (Computed, String) The time when the HAVIP was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The description of the HaVip instance.
+     * The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the HaVip instance.
+     * @return The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The ID of the HAVIP.
+     * (Computed, String) The ID of the HAVIP.
      * 
      */
     @Export(name="haVipId", refs={String.class}, tree="[0]")
     private Output<String> haVipId;
 
     /**
-     * @return The ID of the HAVIP.
+     * @return (Computed, String) The ID of the HAVIP.
      * 
      */
     public Output<String> haVipId() {
@@ -232,14 +232,14 @@ public class HAVip extends com.pulumi.resources.CustomResource {
         return this.ipAddress;
     }
     /**
-     * The ID of the active instance that is associated with the HAVIP.
+     * (Computed, String) The ID of the active instance that is associated with the HAVIP.
      * 
      */
     @Export(name="masterInstanceId", refs={String.class}, tree="[0]")
     private Output<String> masterInstanceId;
 
     /**
-     * @return The ID of the active instance that is associated with the HAVIP.
+     * @return (Computed, String) The ID of the active instance that is associated with the HAVIP.
      * 
      */
     public Output<String> masterInstanceId() {
@@ -260,14 +260,14 @@ public class HAVip extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * (Available since v1.120.0) The status of the HaVip instance.
+     * (String, Available since v1.120.0) The status of the HaVip instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.120.0) The status of the HaVip instance.
+     * @return (String, Available since v1.120.0) The status of the HaVip instance.
      * 
      */
     public Output<String> status() {
@@ -288,28 +288,28 @@ public class HAVip extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The ID of the VPC to which the HAVIP belongs.
+     * (Computed, String) The ID of the VPC to which the HAVIP belongs.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC to which the HAVIP belongs.
+     * @return (Computed, String) The ID of the VPC to which the HAVIP belongs.
      * 
      */
     public Output<String> vpcId() {
         return this.vpcId;
     }
     /**
-     * The vswitchId of the HaVip, the field can&#39;t be changed.
+     * The `vswitchId` of the HaVip, the field can&#39;t be changed.
      * 
      */
     @Export(name="vswitchId", refs={String.class}, tree="[0]")
     private Output<String> vswitchId;
 
     /**
-     * @return The vswitchId of the HaVip, the field can&#39;t be changed.
+     * @return The `vswitchId` of the HaVip, the field can&#39;t be changed.
      * 
      */
     public Output<String> vswitchId() {

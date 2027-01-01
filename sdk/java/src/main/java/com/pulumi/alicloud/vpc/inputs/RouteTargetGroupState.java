@@ -20,7 +20,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
 
     /**
      * The configuration mode of the route target group. Supported modes include:
-     * - **Active-Standby**: active-standby mode.
+     * - `Active-Standby`: active-standby mode.
      * 
      */
     @Import(name="configMode")
@@ -28,7 +28,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return The configuration mode of the route target group. Supported modes include:
-     * - **Active-Standby**: active-standby mode.
+     * - `Active-Standby`: active-standby mode.
      * 
      */
     public Optional<Output<String>> configMode() {
@@ -36,14 +36,14 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The time when the route target group was created.
+     * (String) The time when the route target group was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the route target group was created.
+     * @return (String) The time when the route target group was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -103,6 +103,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
      * The member list of the route target group.
      * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
      * In active/standby mode, the following restrictions apply to route target group members:
+     * 
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      * 
@@ -114,6 +115,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
      * @return The member list of the route target group.
      * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
      * In active/standby mode, the following restrictions apply to route target group members:
+     * 
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      * 
@@ -123,14 +125,14 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the route target group. Valid values: `Pending`, `Available`.
+     * (String) The status of the route target group. Valid values: `Pending`, `Available`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the route target group. Valid values: `Pending`, `Available`.
+     * @return (String) The status of the route target group. Valid values: `Pending`, `Available`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -201,7 +203,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param configMode The configuration mode of the route target group. Supported modes include:
-         * - **Active-Standby**: active-standby mode.
+         * - `Active-Standby`: active-standby mode.
          * 
          * @return builder
          * 
@@ -213,7 +215,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param configMode The configuration mode of the route target group. Supported modes include:
-         * - **Active-Standby**: active-standby mode.
+         * - `Active-Standby`: active-standby mode.
          * 
          * @return builder
          * 
@@ -223,7 +225,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the route target group was created.
+         * @param createTime (String) The time when the route target group was created.
          * 
          * @return builder
          * 
@@ -234,7 +236,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the route target group was created.
+         * @param createTime (String) The time when the route target group was created.
          * 
          * @return builder
          * 
@@ -314,6 +316,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
          * @param routeTargetMemberLists The member list of the route target group.
          * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
          * In active/standby mode, the following restrictions apply to route target group members:
+         * 
          * 1. The route target group must contain exactly two members.
          * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
          * 
@@ -329,6 +332,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
          * @param routeTargetMemberLists The member list of the route target group.
          * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
          * In active/standby mode, the following restrictions apply to route target group members:
+         * 
          * 1. The route target group must contain exactly two members.
          * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
          * 
@@ -343,6 +347,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
          * @param routeTargetMemberLists The member list of the route target group.
          * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
          * In active/standby mode, the following restrictions apply to route target group members:
+         * 
          * 1. The route target group must contain exactly two members.
          * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
          * 
@@ -354,7 +359,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the route target group. Valid values: `Pending`, `Available`.
+         * @param status (String) The status of the route target group. Valid values: `Pending`, `Available`.
          * 
          * @return builder
          * 
@@ -365,7 +370,7 @@ public final class RouteTargetGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the route target group. Valid values: `Pending`, `Available`.
+         * @param status (String) The status of the route target group. Valid values: `Pending`, `Available`.
          * 
          * @return builder
          * 

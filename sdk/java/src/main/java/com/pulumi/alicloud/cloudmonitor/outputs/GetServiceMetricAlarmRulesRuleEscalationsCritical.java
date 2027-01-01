@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMetricAlarmRulesRuleEscalationsCritical {
     /**
-     * @return Comparison operator for the Warn-level threshold.
+     * @return (String) Comparison operator for the Warn-level threshold.
      * 
      */
     private String comparisonOperator;
     /**
-     * @return Precondition for triggering a Warn-level alert.
+     * @return (String) Precondition for triggering a Warn-level alert.
      * 
      */
     private String preCondition;
     /**
-     * @return Statistical method for Warn-level alerts.
+     * @return (String) Statistical method for Warn-level alerts.
      * 
      */
     private String statistics;
     /**
-     * @return Threshold for Warn-level alerts.
+     * @return (String) Threshold for Warn-level alerts.
      * 
      */
     private String threshold;
     /**
-     * @return The number of times the alert condition must be met before an alert notification is sent.
+     * @return (Int) The number of times the alert condition must be met before an alert notification is sent.
      * 
      */
     private Integer times;
 
     private GetServiceMetricAlarmRulesRuleEscalationsCritical() {}
     /**
-     * @return Comparison operator for the Warn-level threshold.
+     * @return (String) Comparison operator for the Warn-level threshold.
      * 
      */
     public String comparisonOperator() {
         return this.comparisonOperator;
     }
     /**
-     * @return Precondition for triggering a Warn-level alert.
+     * @return (String) Precondition for triggering a Warn-level alert.
      * 
      */
     public String preCondition() {
         return this.preCondition;
     }
     /**
-     * @return Statistical method for Warn-level alerts.
+     * @return (String) Statistical method for Warn-level alerts.
      * 
      */
     public String statistics() {
         return this.statistics;
     }
     /**
-     * @return Threshold for Warn-level alerts.
+     * @return (String) Threshold for Warn-level alerts.
      * 
      */
     public String threshold() {
         return this.threshold;
     }
     /**
-     * @return The number of times the alert condition must be met before an alert notification is sent.
+     * @return (Int) The number of times the alert condition must be met before an alert notification is sent.
      * 
      */
     public Integer times() {

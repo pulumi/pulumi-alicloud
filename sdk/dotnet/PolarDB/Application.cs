@@ -116,13 +116,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> AiDbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the application. Valid value `Polarclaw`.
+        /// The type of the application. Supported values:
         /// </summary>
         [Output("applicationType")]
         public Output<string> ApplicationType { get; private set; } = null!;
 
         /// <summary>
-        /// The architecture of the application. Valid value `X86`.
+        /// The CPU architecture of the application. Supported values:
         /// </summary>
         [Output("architecture")]
         public Output<string> Architecture { get; private set; } = null!;
@@ -188,7 +188,10 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> ModelName { get; private set; } = null!;
 
         /// <summary>
-        /// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        /// The method for modifying the IP whitelist. Supported values:
+        /// - `Cover`: Overwrites the original IP whitelist (default).
+        /// - `Append`: Appends IP addresses.
+        /// - `Delete`: Deletes IP addresses.
         /// </summary>
         [Output("modifyMode")]
         public Output<string?> ModifyMode { get; private set; } = null!;
@@ -207,6 +210,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The subscription duration in months. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Output("period")]
@@ -237,7 +241,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<ImmutableArray<string>> SecurityIpLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the application.
+        /// (String) The status of the application.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -323,13 +327,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? AiDbClusterId { get; set; }
 
         /// <summary>
-        /// The type of the application. Valid value `Polarclaw`.
+        /// The type of the application. Supported values:
         /// </summary>
         [Input("applicationType", required: true)]
         public Input<string> ApplicationType { get; set; } = null!;
 
         /// <summary>
-        /// The architecture of the application. Valid value `X86`.
+        /// The CPU architecture of the application. Supported values:
         /// </summary>
         [Input("architecture", required: true)]
         public Input<string> Architecture { get; set; } = null!;
@@ -411,7 +415,10 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? ModelName { get; set; }
 
         /// <summary>
-        /// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        /// The method for modifying the IP whitelist. Supported values:
+        /// - `Cover`: Overwrites the original IP whitelist (default).
+        /// - `Append`: Appends IP addresses.
+        /// - `Delete`: Deletes IP addresses.
         /// </summary>
         [Input("modifyMode")]
         public Input<string>? ModifyMode { get; set; }
@@ -436,6 +443,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The subscription duration in months. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -510,13 +518,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? AiDbClusterId { get; set; }
 
         /// <summary>
-        /// The type of the application. Valid value `Polarclaw`.
+        /// The type of the application. Supported values:
         /// </summary>
         [Input("applicationType")]
         public Input<string>? ApplicationType { get; set; }
 
         /// <summary>
-        /// The architecture of the application. Valid value `X86`.
+        /// The CPU architecture of the application. Supported values:
         /// </summary>
         [Input("architecture")]
         public Input<string>? Architecture { get; set; }
@@ -598,7 +606,10 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? ModelName { get; set; }
 
         /// <summary>
-        /// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        /// The method for modifying the IP whitelist. Supported values:
+        /// - `Cover`: Overwrites the original IP whitelist (default).
+        /// - `Append`: Appends IP addresses.
+        /// - `Delete`: Deletes IP addresses.
         /// </summary>
         [Input("modifyMode")]
         public Input<string>? ModifyMode { get; set; }
@@ -623,6 +634,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The subscription duration in months. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -659,7 +671,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The status of the application.
+        /// (String) The status of the application.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

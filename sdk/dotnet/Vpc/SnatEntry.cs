@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.Vpc
     /// $ pulumi import alicloud:vpc/snatEntry:SnatEntry example &lt;snat_table_id&gt;:&lt;snat_entry_id&gt;
     /// ```
     /// 
-    /// **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
+    /// &gt; **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
     /// 
     /// ```sh
     /// $ pulumi import alicloud:vpc/snatEntry:SnatEntry example &lt;snat_entry_id&gt;
@@ -105,7 +105,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<int?> EipAffinity { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the snat entry on the server.
+        /// (String) The id of the snat entry on the server.
         /// </summary>
         [Output("snatEntryId")]
         public Output<string> SnatEntryId { get; private set; } = null!;
@@ -117,7 +117,9 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> SnatEntryName { get; private set; } = null!;
 
         /// <summary>
-        /// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `SnatIp` can be modified.
+        /// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+        /// 
+        /// &gt; **NOTE:** From version 1.241.0, `SnatIp` can be modified.
         /// </summary>
         [Output("snatIp")]
         public Output<string> SnatIp { get; private set; } = null!;
@@ -129,19 +131,19 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> SnatTableId { get; private set; } = null!;
 
         /// <summary>
-        /// The source CIDR block specified in the SNAT entry.
+        /// The source CIDR block specified in the SNAT entry. It conflicts with `SourceVswitchId`.
         /// </summary>
         [Output("sourceCidr")]
         public Output<string> SourceCidr { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the vSwitch.
+        /// The ID of the vSwitch. It conflicts with `SourceCidr`.
         /// </summary>
         [Output("sourceVswitchId")]
         public Output<string> SourceVswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.119.1) The ID of the SNAT entry.
+        /// (String, Available since v1.119.1) The ID of the SNAT entry.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -205,7 +207,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? SnatEntryName { get; set; }
 
         /// <summary>
-        /// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `SnatIp` can be modified.
+        /// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+        /// 
+        /// &gt; **NOTE:** From version 1.241.0, `SnatIp` can be modified.
         /// </summary>
         [Input("snatIp", required: true)]
         public Input<string> SnatIp { get; set; } = null!;
@@ -217,13 +221,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> SnatTableId { get; set; } = null!;
 
         /// <summary>
-        /// The source CIDR block specified in the SNAT entry.
+        /// The source CIDR block specified in the SNAT entry. It conflicts with `SourceVswitchId`.
         /// </summary>
         [Input("sourceCidr")]
         public Input<string>? SourceCidr { get; set; }
 
         /// <summary>
-        /// The ID of the vSwitch.
+        /// The ID of the vSwitch. It conflicts with `SourceCidr`.
         /// </summary>
         [Input("sourceVswitchId")]
         public Input<string>? SourceVswitchId { get; set; }
@@ -243,7 +247,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int>? EipAffinity { get; set; }
 
         /// <summary>
-        /// The id of the snat entry on the server.
+        /// (String) The id of the snat entry on the server.
         /// </summary>
         [Input("snatEntryId")]
         public Input<string>? SnatEntryId { get; set; }
@@ -255,7 +259,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? SnatEntryName { get; set; }
 
         /// <summary>
-        /// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `SnatIp` can be modified.
+        /// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+        /// 
+        /// &gt; **NOTE:** From version 1.241.0, `SnatIp` can be modified.
         /// </summary>
         [Input("snatIp")]
         public Input<string>? SnatIp { get; set; }
@@ -267,19 +273,19 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? SnatTableId { get; set; }
 
         /// <summary>
-        /// The source CIDR block specified in the SNAT entry.
+        /// The source CIDR block specified in the SNAT entry. It conflicts with `SourceVswitchId`.
         /// </summary>
         [Input("sourceCidr")]
         public Input<string>? SourceCidr { get; set; }
 
         /// <summary>
-        /// The ID of the vSwitch.
+        /// The ID of the vSwitch. It conflicts with `SourceCidr`.
         /// </summary>
         [Input("sourceVswitchId")]
         public Input<string>? SourceVswitchId { get; set; }
 
         /// <summary>
-        /// (Available since v1.119.1) The ID of the SNAT entry.
+        /// (String, Available since v1.119.1) The ID of the SNAT entry.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

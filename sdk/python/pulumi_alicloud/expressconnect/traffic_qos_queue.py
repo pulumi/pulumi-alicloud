@@ -36,12 +36,12 @@ class TrafficQosQueueArgs:
                > **NOTE:**  Default priority queue cannot be created.
         :param pulumi.Input[_builtins.str] bandwidth_percent: QoS queue bandwidth percentage.
                
-               - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+               - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
                - When the QoS queue type is `Default`, this field is "-".
         :param pulumi.Input[_builtins.str] queue_description: The description of the QoS queue.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] queue_name: The name of the QoS queue.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         pulumi.set(__self__, "qos_id", qos_id)
         pulumi.set(__self__, "queue_type", queue_type)
@@ -87,7 +87,7 @@ class TrafficQosQueueArgs:
         """
         QoS queue bandwidth percentage.
 
-        - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+        - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
         - When the QoS queue type is `Default`, this field is "-".
         """
         return pulumi.get(self, "bandwidth_percent")
@@ -101,7 +101,7 @@ class TrafficQosQueueArgs:
     def queue_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the QoS queue.
-        The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 256 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "queue_description")
 
@@ -114,7 +114,7 @@ class TrafficQosQueueArgs:
     def queue_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the QoS queue.
-        The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "queue_name")
 
@@ -138,21 +138,21 @@ class _TrafficQosQueueState:
 
         :param pulumi.Input[_builtins.str] bandwidth_percent: QoS queue bandwidth percentage.
                
-               - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+               - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
                - When the QoS queue type is `Default`, this field is "-".
         :param pulumi.Input[_builtins.str] qos_id: The ID of the QoS policy.
         :param pulumi.Input[_builtins.str] queue_description: The description of the QoS queue.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
-        :param pulumi.Input[_builtins.str] queue_id: The ID of the QoS queue.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
+        :param pulumi.Input[_builtins.str] queue_id: (String) The ID of the QoS queue.
         :param pulumi.Input[_builtins.str] queue_name: The name of the QoS queue.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] queue_type: QoS queue type, value:
                - `High`: High priority queue.
                - `Medium`: Normal priority queue.
                - `Default`: the Default priority queue.
                
                > **NOTE:**  Default priority queue cannot be created.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if bandwidth_percent is not None:
             pulumi.set(__self__, "bandwidth_percent", bandwidth_percent)
@@ -175,7 +175,7 @@ class _TrafficQosQueueState:
         """
         QoS queue bandwidth percentage.
 
-        - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+        - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
         - When the QoS queue type is `Default`, this field is "-".
         """
         return pulumi.get(self, "bandwidth_percent")
@@ -201,7 +201,7 @@ class _TrafficQosQueueState:
     def queue_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the QoS queue.
-        The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 256 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "queue_description")
 
@@ -213,7 +213,7 @@ class _TrafficQosQueueState:
     @pulumi.getter(name="queueId")
     def queue_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the QoS queue.
+        (String) The ID of the QoS queue.
         """
         return pulumi.get(self, "queue_id")
 
@@ -226,7 +226,7 @@ class _TrafficQosQueueState:
     def queue_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the QoS queue.
-        The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "queue_name")
 
@@ -255,7 +255,7 @@ class _TrafficQosQueueState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -328,13 +328,13 @@ class TrafficQosQueue(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bandwidth_percent: QoS queue bandwidth percentage.
                
-               - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+               - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
                - When the QoS queue type is `Default`, this field is "-".
         :param pulumi.Input[_builtins.str] qos_id: The ID of the QoS policy.
         :param pulumi.Input[_builtins.str] queue_description: The description of the QoS queue.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] queue_name: The name of the QoS queue.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] queue_type: QoS queue type, value:
                - `High`: High priority queue.
                - `Medium`: Normal priority queue.
@@ -462,21 +462,21 @@ class TrafficQosQueue(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bandwidth_percent: QoS queue bandwidth percentage.
                
-               - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+               - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
                - When the QoS queue type is `Default`, this field is "-".
         :param pulumi.Input[_builtins.str] qos_id: The ID of the QoS policy.
         :param pulumi.Input[_builtins.str] queue_description: The description of the QoS queue.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
-        :param pulumi.Input[_builtins.str] queue_id: The ID of the QoS queue.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
+        :param pulumi.Input[_builtins.str] queue_id: (String) The ID of the QoS queue.
         :param pulumi.Input[_builtins.str] queue_name: The name of the QoS queue.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] queue_type: QoS queue type, value:
                - `High`: High priority queue.
                - `Medium`: Normal priority queue.
                - `Default`: the Default priority queue.
                
                > **NOTE:**  Default priority queue cannot be created.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -517,7 +517,7 @@ class TrafficQosQueue(pulumi.CustomResource):
         """
         QoS queue bandwidth percentage.
 
-        - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+        - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
         - When the QoS queue type is `Default`, this field is "-".
         """
         return pulumi.get(self, "bandwidth_percent")
@@ -535,7 +535,7 @@ class TrafficQosQueue(pulumi.CustomResource):
     def queue_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the QoS queue.
-        The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 256 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "queue_description")
 
@@ -543,7 +543,7 @@ class TrafficQosQueue(pulumi.CustomResource):
     @pulumi.getter(name="queueId")
     def queue_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the QoS queue.
+        (String) The ID of the QoS queue.
         """
         return pulumi.get(self, "queue_id")
 
@@ -552,7 +552,7 @@ class TrafficQosQueue(pulumi.CustomResource):
     def queue_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The name of the QoS queue.
-        The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "queue_name")
 
@@ -573,7 +573,7 @@ class TrafficQosQueue(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

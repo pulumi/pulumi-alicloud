@@ -116,7 +116,7 @@ class _PolarDbExtensionState:
         :param pulumi.Input[_builtins.str] account_name: The database account name of the associated PolarDB cluster. Only support `Super` account.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the cluster.
         :param pulumi.Input[_builtins.str] db_name: PolarDB cluster database name.
-        :param pulumi.Input[_builtins.str] default_version: Default version.
+        :param pulumi.Input[_builtins.str] default_version: (String) Default version.
         :param pulumi.Input[_builtins.str] extension_name: Information about the installed plug-ins under the specified database.
         :param pulumi.Input[_builtins.str] installed_version: Installed version, only supports upgrading to the default version.
         """
@@ -173,7 +173,7 @@ class _PolarDbExtensionState:
     @pulumi.getter(name="defaultVersion")
     def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Default version.
+        (String) Default version.
         """
         return pulumi.get(self, "default_version")
 
@@ -439,7 +439,7 @@ class PolarDbExtension(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_name: The database account name of the associated PolarDB cluster. Only support `Super` account.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the cluster.
         :param pulumi.Input[_builtins.str] db_name: PolarDB cluster database name.
-        :param pulumi.Input[_builtins.str] default_version: Default version.
+        :param pulumi.Input[_builtins.str] default_version: (String) Default version.
         :param pulumi.Input[_builtins.str] extension_name: Information about the installed plug-ins under the specified database.
         :param pulumi.Input[_builtins.str] installed_version: Installed version, only supports upgrading to the default version.
         """
@@ -501,7 +501,7 @@ class PolarDbExtension(pulumi.CustomResource):
     @pulumi.getter(name="defaultVersion")
     def default_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Default version.
+        (String) Default version.
         """
         return pulumi.get(self, "default_version")
 

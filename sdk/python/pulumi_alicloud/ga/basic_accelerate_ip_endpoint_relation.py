@@ -83,7 +83,7 @@ class _BasicAccelerateIpEndpointRelationState:
         :param pulumi.Input[_builtins.str] accelerate_ip_id: The ID of the Basic Accelerate IP.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Basic GA instance.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the Basic Endpoint.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Accelerate Ip Endpoint Relation.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Accelerate Ip Endpoint Relation.
         """
         if accelerate_ip_id is not None:
             pulumi.set(__self__, "accelerate_ip_id", accelerate_ip_id)
@@ -134,7 +134,7 @@ class _BasicAccelerateIpEndpointRelationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Basic Accelerate Ip Endpoint Relation.
+        (String) The status of the Basic Accelerate Ip Endpoint Relation.
         """
         return pulumi.get(self, "status")
 
@@ -390,7 +390,7 @@ class BasicAccelerateIpEndpointRelation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerate_ip_id: The ID of the Basic Accelerate IP.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Basic GA instance.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the Basic Endpoint.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Accelerate Ip Endpoint Relation.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Accelerate Ip Endpoint Relation.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -444,7 +444,7 @@ class BasicAccelerateIpEndpointRelation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Basic Accelerate Ip Endpoint Relation.
+        (String) The status of the Basic Accelerate Ip Endpoint Relation.
         """
         return pulumi.get(self, "status")
 

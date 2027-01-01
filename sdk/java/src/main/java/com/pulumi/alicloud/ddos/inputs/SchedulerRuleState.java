@@ -19,14 +19,14 @@ public final class SchedulerRuleState extends com.pulumi.resources.ResourceArgs 
     public static final SchedulerRuleState Empty = new SchedulerRuleState();
 
     /**
-     * The cname is the traffic scheduler corresponding to rules.
+     * (String) The cname is the traffic scheduler corresponding to rules.
      * 
      */
     @Import(name="cname")
     private @Nullable Output<String> cname;
 
     /**
-     * @return The cname is the traffic scheduler corresponding to rules.
+     * @return (String) The cname is the traffic scheduler corresponding to rules.
      * 
      */
     public Optional<Output<String>> cname() {
@@ -144,7 +144,7 @@ public final class SchedulerRuleState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param cname The cname is the traffic scheduler corresponding to rules.
+         * @param cname (String) The cname is the traffic scheduler corresponding to rules.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class SchedulerRuleState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param cname The cname is the traffic scheduler corresponding to rules.
+         * @param cname (String) The cname is the traffic scheduler corresponding to rules.
          * 
          * @return builder
          * 

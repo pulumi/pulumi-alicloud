@@ -49,9 +49,9 @@ class MilvusInstanceArgs:
 
         :param pulumi.Input[_builtins.str] db_version: Milvus kernel version. Supported versions: 2.4, 2.5, 2.6.
         :param pulumi.Input[_builtins.str] instance_name: Instance name. The length is limited to 1-64 characters and can only contain Chinese, letters, numbers,-,_
-        :param pulumi.Input[_builtins.str] payment_type: Payment Type ,Enumeration value:
-               - PayAsYouGo: Pay by volume
-               - Subscription: Package year package month
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Supported values:
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription (monthly or yearly).
         :param pulumi.Input[_builtins.str] vpc_id: The VPC network ID. vpc-xxx.
         :param pulumi.Input[_builtins.bool] auto_backup: Whether to enable automatic backup
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically.
@@ -63,24 +63,28 @@ class MilvusInstanceArgs:
                - Standard Edition: The configuration is different according to the 2.5 version and 2.6 version.
                  2.5: proxy ,mix_coordinator,data,query,index
                  2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
-        :param pulumi.Input[_builtins.str] configuration: User-defined configuration
+        :param pulumi.Input[_builtins.str] configuration: {{% examples %}}
+               The user-defined configuration of the instance, in YAML format. For example:
+               
+               ```yaml
+               rootCoord:
+               maxDatabaseNum: 64 # Maximum number of database
+               maxPartitionNum: 4096
+               ```
+               {{% /examples %}}
         :param pulumi.Input[_builtins.str] db_admin_password: DB administrator password, which can be used to log in to attu.
         :param pulumi.Input[_builtins.bool] encrypted: Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
         :param pulumi.Input[_builtins.bool] ha: Whether to enable multiple copies of data
         :param pulumi.Input[_builtins.bool] is_multi_az_storage: Whether multi-zone storage is enabled when the instance is created.
         :param pulumi.Input[_builtins.str] kms_key_id: Kms Key encryption id, need to be encrypted set to true.
         :param pulumi.Input[_builtins.int] load_replicas: The number of load replicas configured when the instance is created.
-        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability Zone mode. The default Single.
-               - Single: Single zone.
-               - Two: Dual Availability Zones.
+        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability zone mode. Supported values:
+               - `Single`: Single zone (default).
+               - `Two`: Dual availability zones.
         :param pulumi.Input[_builtins.int] payment_duration: Instance Payment Duration
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] payment_duration_unit: Paid unit , Enumeration value:
-               - Month: Month
-               - Year: Year
-               
-               > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] promotion_no: The promotion code used to create the instance.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User Defined Label
@@ -158,9 +162,9 @@ class MilvusInstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Payment Type ,Enumeration value:
-        - PayAsYouGo: Pay by volume
-        - Subscription: Package year package month
+        Payment type. Supported values:
+        - `PayAsYouGo`: Pay-as-you-go.
+        - `Subscription`: Subscription (monthly or yearly).
         """
         return pulumi.get(self, "payment_type")
 
@@ -238,7 +242,15 @@ class MilvusInstanceArgs:
     @pulumi.getter
     def configuration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-defined configuration
+        {{% examples %}}
+        The user-defined configuration of the instance, in YAML format. For example:
+
+        ```yaml
+        rootCoord:
+        maxDatabaseNum: 64 # Maximum number of database
+        maxPartitionNum: 4096
+        ```
+        {{% /examples %}}
         """
         return pulumi.get(self, "configuration")
 
@@ -322,9 +334,9 @@ class MilvusInstanceArgs:
     @pulumi.getter(name="multiZoneMode")
     def multi_zone_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Availability Zone mode. The default Single.
-        - Single: Single zone.
-        - Two: Dual Availability Zones.
+        Availability zone mode. Supported values:
+        - `Single`: Single zone (default).
+        - `Two`: Dual availability zones.
         """
         return pulumi.get(self, "multi_zone_mode")
 
@@ -351,10 +363,6 @@ class MilvusInstanceArgs:
     def payment_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Paid unit , Enumeration value:
-        - Month: Month
-        - Year: Year
-
-        > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -469,38 +477,42 @@ class _MilvusInstanceState:
                - Standard Edition: The configuration is different according to the 2.5 version and 2.6 version.
                  2.5: proxy ,mix_coordinator,data,query,index
                  2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
-        :param pulumi.Input[_builtins.str] configuration: User-defined configuration
-        :param pulumi.Input[_builtins.str] create_time: Instance creation time.
+        :param pulumi.Input[_builtins.str] configuration: {{% examples %}}
+               The user-defined configuration of the instance, in YAML format. For example:
+               
+               ```yaml
+               rootCoord:
+               maxDatabaseNum: 64 # Maximum number of database
+               maxPartitionNum: 4096
+               ```
+               {{% /examples %}}
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation time.
         :param pulumi.Input[_builtins.str] db_admin_password: DB administrator password, which can be used to log in to attu.
         :param pulumi.Input[_builtins.str] db_version: Milvus kernel version. Supported versions: 2.4, 2.5, 2.6.
         :param pulumi.Input[_builtins.bool] encrypted: Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
-        :param pulumi.Input[_builtins.str] expire_time: (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+        :param pulumi.Input[_builtins.str] expire_time: (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
         :param pulumi.Input[_builtins.bool] ha: Whether to enable multiple copies of data
         :param pulumi.Input[_builtins.str] instance_name: Instance name. The length is limited to 1-64 characters and can only contain Chinese, letters, numbers,-,_
         :param pulumi.Input[_builtins.bool] is_multi_az_storage: Whether multi-zone storage is enabled when the instance is created.
         :param pulumi.Input[_builtins.str] kms_key_id: Kms Key encryption id, need to be encrypted set to true.
         :param pulumi.Input[_builtins.int] load_replicas: The number of load replicas configured when the instance is created.
-        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability Zone mode. The default Single.
-               - Single: Single zone.
-               - Two: Dual Availability Zones.
-        :param pulumi.Input[_builtins.str] order_id: (Available since v1.294.0) Alibaba Cloud Order Number.
+        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability zone mode. Supported values:
+               - `Single`: Single zone (default).
+               - `Two`: Dual availability zones.
+        :param pulumi.Input[_builtins.str] order_id: (String, Available since v1.294.0) Alibaba Cloud Order Number.
         :param pulumi.Input[_builtins.int] payment_duration: Instance Payment Duration
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] payment_duration_unit: Paid unit , Enumeration value:
-               - Month: Month
-               - Year: Year
-               
-               > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: Payment Type ,Enumeration value:
-               - PayAsYouGo: Pay by volume
-               - Subscription: Package year package month
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Supported values:
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription (monthly or yearly).
         :param pulumi.Input[_builtins.str] promotion_no: The promotion code used to create the instance.
-        :param pulumi.Input[_builtins.str] region_id: The regionId.
+        :param pulumi.Input[_builtins.str] region_id: (String) The regionId.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
-        :param pulumi.Input[_builtins.int] running_time: (Available since v1.294.0) Instance running time.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: (Available since v1.294.0) Configured Security Group id.
-        :param pulumi.Input[_builtins.str] status: Instance status.
+        :param pulumi.Input[_builtins.int] running_time: (Int, Available since v1.294.0) Instance running time.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: (List, Available since v1.294.0) Configured Security Group id.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User Defined Label
         :param pulumi.Input[_builtins.str] vpc_id: The VPC network ID. vpc-xxx.
         :param pulumi.Input[Sequence[pulumi.Input['MilvusInstanceVswitchIdArgs']]] vswitch_ids: Switch list, configure the switch and zone. See `vswitch_ids` below.
@@ -625,7 +637,15 @@ class _MilvusInstanceState:
     @pulumi.getter
     def configuration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-defined configuration
+        {{% examples %}}
+        The user-defined configuration of the instance, in YAML format. For example:
+
+        ```yaml
+        rootCoord:
+        maxDatabaseNum: 64 # Maximum number of database
+        maxPartitionNum: 4096
+        ```
+        {{% /examples %}}
         """
         return pulumi.get(self, "configuration")
 
@@ -637,7 +657,7 @@ class _MilvusInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance creation time.
+        (String) Instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -685,7 +705,7 @@ class _MilvusInstanceState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+        (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
         """
         return pulumi.get(self, "expire_time")
 
@@ -757,9 +777,9 @@ class _MilvusInstanceState:
     @pulumi.getter(name="multiZoneMode")
     def multi_zone_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Availability Zone mode. The default Single.
-        - Single: Single zone.
-        - Two: Dual Availability Zones.
+        Availability zone mode. Supported values:
+        - `Single`: Single zone (default).
+        - `Two`: Dual availability zones.
         """
         return pulumi.get(self, "multi_zone_mode")
 
@@ -771,7 +791,7 @@ class _MilvusInstanceState:
     @pulumi.getter(name="orderId")
     def order_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.294.0) Alibaba Cloud Order Number.
+        (String, Available since v1.294.0) Alibaba Cloud Order Number.
         """
         return pulumi.get(self, "order_id")
 
@@ -798,10 +818,6 @@ class _MilvusInstanceState:
     def payment_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Paid unit , Enumeration value:
-        - Month: Month
-        - Year: Year
-
-        > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -813,9 +829,9 @@ class _MilvusInstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Payment Type ,Enumeration value:
-        - PayAsYouGo: Pay by volume
-        - Subscription: Package year package month
+        Payment type. Supported values:
+        - `PayAsYouGo`: Pay-as-you-go.
+        - `Subscription`: Subscription (monthly or yearly).
         """
         return pulumi.get(self, "payment_type")
 
@@ -839,7 +855,7 @@ class _MilvusInstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The regionId.
+        (String) The regionId.
         """
         return pulumi.get(self, "region_id")
 
@@ -863,7 +879,7 @@ class _MilvusInstanceState:
     @pulumi.getter(name="runningTime")
     def running_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.294.0) Instance running time.
+        (Int, Available since v1.294.0) Instance running time.
         """
         return pulumi.get(self, "running_time")
 
@@ -875,7 +891,7 @@ class _MilvusInstanceState:
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        (Available since v1.294.0) Configured Security Group id.
+        (List, Available since v1.294.0) Configured Security Group id.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -887,7 +903,7 @@ class _MilvusInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance status.
+        (String) Instance status.
         """
         return pulumi.get(self, "status")
 
@@ -1057,7 +1073,15 @@ class MilvusInstance(pulumi.CustomResource):
                - Standard Edition: The configuration is different according to the 2.5 version and 2.6 version.
                  2.5: proxy ,mix_coordinator,data,query,index
                  2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
-        :param pulumi.Input[_builtins.str] configuration: User-defined configuration
+        :param pulumi.Input[_builtins.str] configuration: {{% examples %}}
+               The user-defined configuration of the instance, in YAML format. For example:
+               
+               ```yaml
+               rootCoord:
+               maxDatabaseNum: 64 # Maximum number of database
+               maxPartitionNum: 4096
+               ```
+               {{% /examples %}}
         :param pulumi.Input[_builtins.str] db_admin_password: DB administrator password, which can be used to log in to attu.
         :param pulumi.Input[_builtins.str] db_version: Milvus kernel version. Supported versions: 2.4, 2.5, 2.6.
         :param pulumi.Input[_builtins.bool] encrypted: Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
@@ -1066,20 +1090,16 @@ class MilvusInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_multi_az_storage: Whether multi-zone storage is enabled when the instance is created.
         :param pulumi.Input[_builtins.str] kms_key_id: Kms Key encryption id, need to be encrypted set to true.
         :param pulumi.Input[_builtins.int] load_replicas: The number of load replicas configured when the instance is created.
-        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability Zone mode. The default Single.
-               - Single: Single zone.
-               - Two: Dual Availability Zones.
+        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability zone mode. Supported values:
+               - `Single`: Single zone (default).
+               - `Two`: Dual availability zones.
         :param pulumi.Input[_builtins.int] payment_duration: Instance Payment Duration
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] payment_duration_unit: Paid unit , Enumeration value:
-               - Month: Month
-               - Year: Year
-               
-               > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: Payment Type ,Enumeration value:
-               - PayAsYouGo: Pay by volume
-               - Subscription: Package year package month
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Supported values:
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription (monthly or yearly).
         :param pulumi.Input[_builtins.str] promotion_no: The promotion code used to create the instance.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User Defined Label
@@ -1308,38 +1328,42 @@ class MilvusInstance(pulumi.CustomResource):
                - Standard Edition: The configuration is different according to the 2.5 version and 2.6 version.
                  2.5: proxy ,mix_coordinator,data,query,index
                  2.6 need to configure: proxy,mix_coordinator,data,query,streaming See `components` below.
-        :param pulumi.Input[_builtins.str] configuration: User-defined configuration
-        :param pulumi.Input[_builtins.str] create_time: Instance creation time.
+        :param pulumi.Input[_builtins.str] configuration: {{% examples %}}
+               The user-defined configuration of the instance, in YAML format. For example:
+               
+               ```yaml
+               rootCoord:
+               maxDatabaseNum: 64 # Maximum number of database
+               maxPartitionNum: 4096
+               ```
+               {{% /examples %}}
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation time.
         :param pulumi.Input[_builtins.str] db_admin_password: DB administrator password, which can be used to log in to attu.
         :param pulumi.Input[_builtins.str] db_version: Milvus kernel version. Supported versions: 2.4, 2.5, 2.6.
         :param pulumi.Input[_builtins.bool] encrypted: Whether to use kms encryption. After enabling, you need to configure KmsKeyId. The default is false.
-        :param pulumi.Input[_builtins.str] expire_time: (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+        :param pulumi.Input[_builtins.str] expire_time: (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
         :param pulumi.Input[_builtins.bool] ha: Whether to enable multiple copies of data
         :param pulumi.Input[_builtins.str] instance_name: Instance name. The length is limited to 1-64 characters and can only contain Chinese, letters, numbers,-,_
         :param pulumi.Input[_builtins.bool] is_multi_az_storage: Whether multi-zone storage is enabled when the instance is created.
         :param pulumi.Input[_builtins.str] kms_key_id: Kms Key encryption id, need to be encrypted set to true.
         :param pulumi.Input[_builtins.int] load_replicas: The number of load replicas configured when the instance is created.
-        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability Zone mode. The default Single.
-               - Single: Single zone.
-               - Two: Dual Availability Zones.
-        :param pulumi.Input[_builtins.str] order_id: (Available since v1.294.0) Alibaba Cloud Order Number.
+        :param pulumi.Input[_builtins.str] multi_zone_mode: Availability zone mode. Supported values:
+               - `Single`: Single zone (default).
+               - `Two`: Dual availability zones.
+        :param pulumi.Input[_builtins.str] order_id: (String, Available since v1.294.0) Alibaba Cloud Order Number.
         :param pulumi.Input[_builtins.int] payment_duration: Instance Payment Duration
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] payment_duration_unit: Paid unit , Enumeration value:
-               - Month: Month
-               - Year: Year
-               
-               > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: Payment Type ,Enumeration value:
-               - PayAsYouGo: Pay by volume
-               - Subscription: Package year package month
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Supported values:
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription (monthly or yearly).
         :param pulumi.Input[_builtins.str] promotion_no: The promotion code used to create the instance.
-        :param pulumi.Input[_builtins.str] region_id: The regionId.
+        :param pulumi.Input[_builtins.str] region_id: (String) The regionId.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
-        :param pulumi.Input[_builtins.int] running_time: (Available since v1.294.0) Instance running time.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: (Available since v1.294.0) Configured Security Group id.
-        :param pulumi.Input[_builtins.str] status: Instance status.
+        :param pulumi.Input[_builtins.int] running_time: (Int, Available since v1.294.0) Instance running time.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: (List, Available since v1.294.0) Configured Security Group id.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User Defined Label
         :param pulumi.Input[_builtins.str] vpc_id: The VPC network ID. vpc-xxx.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MilvusInstanceVswitchIdArgs', 'MilvusInstanceVswitchIdArgsDict', 'outputs.MilvusInstanceVswitchId']]]] vswitch_ids: Switch list, configure the switch and zone. See `vswitch_ids` below.
@@ -1489,7 +1513,15 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter
     def configuration(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        User-defined configuration
+        {{% examples %}}
+        The user-defined configuration of the instance, in YAML format. For example:
+
+        ```yaml
+        rootCoord:
+        maxDatabaseNum: 64 # Maximum number of database
+        maxPartitionNum: 4096
+        ```
+        {{% /examples %}}
         """
         return pulumi.get(self, "configuration")
 
@@ -1497,7 +1529,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance creation time.
+        (String) Instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1529,7 +1561,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+        (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1577,9 +1609,9 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="multiZoneMode")
     def multi_zone_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Availability Zone mode. The default Single.
-        - Single: Single zone.
-        - Two: Dual Availability Zones.
+        Availability zone mode. Supported values:
+        - `Single`: Single zone (default).
+        - `Two`: Dual availability zones.
         """
         return pulumi.get(self, "multi_zone_mode")
 
@@ -1587,7 +1619,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="orderId")
     def order_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.294.0) Alibaba Cloud Order Number.
+        (String, Available since v1.294.0) Alibaba Cloud Order Number.
         """
         return pulumi.get(self, "order_id")
 
@@ -1606,10 +1638,6 @@ class MilvusInstance(pulumi.CustomResource):
     def payment_duration_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Paid unit , Enumeration value:
-        - Month: Month
-        - Year: Year
-
-        > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -1617,9 +1645,9 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Payment Type ,Enumeration value:
-        - PayAsYouGo: Pay by volume
-        - Subscription: Package year package month
+        Payment type. Supported values:
+        - `PayAsYouGo`: Pay-as-you-go.
+        - `Subscription`: Subscription (monthly or yearly).
         """
         return pulumi.get(self, "payment_type")
 
@@ -1635,7 +1663,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The regionId.
+        (String) The regionId.
         """
         return pulumi.get(self, "region_id")
 
@@ -1651,7 +1679,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="runningTime")
     def running_time(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.294.0) Instance running time.
+        (Int, Available since v1.294.0) Instance running time.
         """
         return pulumi.get(self, "running_time")
 
@@ -1659,7 +1687,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        (Available since v1.294.0) Configured Security Group id.
+        (List, Available since v1.294.0) Configured Security Group id.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -1667,7 +1695,7 @@ class MilvusInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance status.
+        (String) Instance status.
         """
         return pulumi.get(self, "status")
 

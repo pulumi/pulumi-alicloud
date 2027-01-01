@@ -106,41 +106,41 @@ export interface GetIpamIpamScopesResult {
      */
     readonly id: string;
     /**
-     * A list of Ipam Scope IDs.
+     * (List) A list of Ipam Scope IDs.
      */
     readonly ids: string[];
     /**
-     * The id of the Ipam instance.
+     * (String) The id of the Ipam instance.
      */
     readonly ipamId?: string;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     readonly ipamScopeId?: string;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     readonly ipamScopeName?: string;
     /**
-     * IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
+     * (String) IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
      */
     readonly ipamScopeType?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Ipam Scopes.
+     * (List) A list of name of Ipam Scopes.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * A list of Ipam Scope Entries. Each element contains the following attributes:
+     * A list of Ipam Scope Entries.
      */
     readonly scopes: outputs.vpc.GetIpamIpamScopesScope[];
     /**
-     * The tag of the resource.
+     * (Map) The tag of the resource.
      */
     readonly tags?: {[key: string]: string};
 }

@@ -106,7 +106,7 @@ type PrivateSrvNetworkAddress struct {
 
 	// The instance ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// Private network SRV highly available connection address
+	// (String) Private network SRV highly available connection address
 	PrivateSrvConnectionStringUri pulumi.StringOutput `pulumi:"privateSrvConnectionStringUri"`
 }
 
@@ -145,14 +145,14 @@ func GetPrivateSrvNetworkAddress(ctx *pulumi.Context,
 type privateSrvNetworkAddressState struct {
 	// The instance ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// Private network SRV highly available connection address
+	// (String) Private network SRV highly available connection address
 	PrivateSrvConnectionStringUri *string `pulumi:"privateSrvConnectionStringUri"`
 }
 
 type PrivateSrvNetworkAddressState struct {
 	// The instance ID.
 	DbInstanceId pulumi.StringPtrInput
-	// Private network SRV highly available connection address
+	// (String) Private network SRV highly available connection address
 	PrivateSrvConnectionStringUri pulumi.StringPtrInput
 }
 
@@ -269,7 +269,7 @@ func (o PrivateSrvNetworkAddressOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateSrvNetworkAddress) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// Private network SRV highly available connection address
+// (String) Private network SRV highly available connection address
 func (o PrivateSrvNetworkAddressOutput) PrivateSrvConnectionStringUri() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateSrvNetworkAddress) pulumi.StringOutput { return v.PrivateSrvConnectionStringUri }).(pulumi.StringOutput)
 }

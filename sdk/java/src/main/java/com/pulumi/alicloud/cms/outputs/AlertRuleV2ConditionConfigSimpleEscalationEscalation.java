@@ -13,74 +13,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2ConditionConfigSimpleEscalationEscalation {
     /**
-     * @return Comparison operator
+     * @return Comparison operator.
      * 
      */
     private @Nullable String comparisonOperator;
     /**
-     * @return Precondition
+     * @return Precondition.
      * 
      */
     private @Nullable String preCondition;
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     private @Nullable String severity;
     /**
-     * @return Statistical Method
+     * @return Statistical method.
      * 
      */
     private @Nullable String statistics;
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     private @Nullable String threshold;
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     private @Nullable Integer times;
 
     private AlertRuleV2ConditionConfigSimpleEscalationEscalation() {}
     /**
-     * @return Comparison operator
+     * @return Comparison operator.
      * 
      */
     public Optional<String> comparisonOperator() {
         return Optional.ofNullable(this.comparisonOperator);
     }
     /**
-     * @return Precondition
+     * @return Precondition.
      * 
      */
     public Optional<String> preCondition() {
         return Optional.ofNullable(this.preCondition);
     }
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<String> severity() {
         return Optional.ofNullable(this.severity);
     }
     /**
-     * @return Statistical Method
+     * @return Statistical method.
      * 
      */
     public Optional<String> statistics() {
         return Optional.ofNullable(this.statistics);
     }
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<String> threshold() {
         return Optional.ofNullable(this.threshold);
     }
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Integer> times() {

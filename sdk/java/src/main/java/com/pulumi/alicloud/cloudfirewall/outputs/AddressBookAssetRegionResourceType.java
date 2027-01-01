@@ -13,7 +13,9 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AddressBookAssetRegionResourceType {
     /**
-     * @return The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+     * @return The region ID of the assets. Set the value to `all` to specify all the regions.
+     * 
+     * &gt; **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
      * 
      */
     private @Nullable String assetRegionId;
@@ -25,7 +27,9 @@ public final class AddressBookAssetRegionResourceType {
 
     private AddressBookAssetRegionResourceType() {}
     /**
-     * @return The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+     * @return The region ID of the assets. Set the value to `all` to specify all the regions.
+     * 
+     * &gt; **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
      * 
      */
     public Optional<String> assetRegionId() {

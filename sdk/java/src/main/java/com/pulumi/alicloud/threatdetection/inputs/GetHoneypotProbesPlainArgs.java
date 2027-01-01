@@ -91,22 +91,30 @@ public final class GetHoneypotProbesPlainArgs extends com.pulumi.resources.Invok
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The status of the honeypot probe. Supported values:
+     * 
+     */
     @Import(name="probeStatus")
     private @Nullable String probeStatus;
 
+    /**
+     * @return The status of the honeypot probe. Supported values:
+     * 
+     */
     public Optional<String> probeStatus() {
         return Optional.ofNullable(this.probeStatus);
     }
 
     /**
-     * Probe type
+     * The probe type. Supported values:
      * 
      */
     @Import(name="probeType")
     private @Nullable String probeType;
 
     /**
-     * @return Probe type
+     * @return The probe type. Supported values:
      * 
      */
     public Optional<String> probeType() {
@@ -208,13 +216,19 @@ public final class GetHoneypotProbesPlainArgs extends com.pulumi.resources.Invok
             return this;
         }
 
+        /**
+         * @param probeStatus The status of the honeypot probe. Supported values:
+         * 
+         * @return builder
+         * 
+         */
         public Builder probeStatus(@Nullable String probeStatus) {
             $.probeStatus = probeStatus;
             return this;
         }
 
         /**
-         * @param probeType Probe type
+         * @param probeType The probe type. Supported values:
          * 
          * @return builder
          * 

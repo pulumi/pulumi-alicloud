@@ -20,24 +20,24 @@ public final class GetTablesResult {
      */
     private String id;
     /**
-     * @return A list of table IDs.
+     * @return (List) A list of table IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The OTS instance name.
+     * @return (String) The OTS instance name.
      * 
      */
     private String instanceName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of table names.
+     * @return (List) A list of table names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of tables. Each element contains the following attributes:
+     * @return A list of tables.
      * 
      */
     private List<GetTablesTable> tables;
@@ -51,14 +51,14 @@ public final class GetTablesResult {
         return this.id;
     }
     /**
-     * @return A list of table IDs.
+     * @return (List) A list of table IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The OTS instance name.
+     * @return (String) The OTS instance name.
      * 
      */
     public String instanceName() {
@@ -68,7 +68,7 @@ public final class GetTablesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of table names.
+     * @return (List) A list of table names.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetTablesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of tables. Each element contains the following attributes:
+     * @return A list of tables.
      * 
      */
     public List<GetTablesTable> tables() {

@@ -125,7 +125,7 @@ export class CustomRoutingEndpointGroup extends pulumi.CustomResource {
      */
     declare public readonly listenerId: pulumi.Output<string>;
     /**
-     * The status of the Custom Routing Endpoint Group.
+     * (String) The status of the Custom Routing Endpoint Group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -196,7 +196,7 @@ export interface CustomRoutingEndpointGroupState {
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Custom Routing Endpoint Group.
+     * (String) The status of the Custom Routing Endpoint Group.
      */
     status?: pulumi.Input<string | undefined>;
 }

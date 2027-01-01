@@ -39,7 +39,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static Output<GetAlarmsResult> getAlarms() {
@@ -48,7 +48,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static CompletableFuture<GetAlarmsResult> getAlarmsPlain() {
@@ -57,7 +57,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static Output<GetAlarmsResult> getAlarms(GetAlarmsArgs args) {
@@ -66,7 +66,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static CompletableFuture<GetAlarmsResult> getAlarmsPlain(GetAlarmsPlainArgs args) {
@@ -75,7 +75,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static Output<GetAlarmsResult> getAlarms(GetAlarmsArgs args, InvokeOptions options) {
@@ -84,7 +84,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static Output<GetAlarmsResult> getAlarms(GetAlarmsArgs args, InvokeOutputOptions options) {
@@ -93,7 +93,7 @@ public final class EssFunctions {
     /**
      * This data source provides available alarm resources.
      * 
-     * &gt; **NOTE** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      */
     public static CompletableFuture<GetAlarmsResult> getAlarmsPlain(GetAlarmsPlainArgs args, InvokeOptions options) {
@@ -102,7 +102,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -218,7 +218,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -334,7 +334,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -450,7 +450,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -566,7 +566,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -682,7 +682,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -798,7 +798,7 @@ public final class EssFunctions {
     /**
      * This data source provides available ECI scaling configuration resources.
      * 
-     * &gt; **NOTE:** Available since v1.294.0
+     * &gt; **NOTE:** Available since v1.294.0.
      * 
      * ## Example Usage
      * 
@@ -914,7 +914,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 
@@ -958,7 +958,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 
@@ -1002,7 +1002,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 
@@ -1046,7 +1046,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 
@@ -1090,7 +1090,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 
@@ -1134,7 +1134,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 
@@ -1178,7 +1178,7 @@ public final class EssFunctions {
     /**
      * This data source provides available lifecycle hook resources.
      * 
-     * &gt; **NOTE:** Available in 1.72.0+
+     * &gt; **NOTE:** Available since v1.72.0+.
      * 
      * ## Example Usage
      * 

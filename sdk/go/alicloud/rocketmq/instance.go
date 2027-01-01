@@ -17,7 +17,7 @@ import (
 //
 // > **NOTE:** The number of instances in the same region cannot exceed 8. At present, the resource does not support region "mq-internet-access" and "ap-southeast-5".
 //
-// > **NOTE:** Available in 1.51.0+
+// > **NOTE:** Available since v1.51.0+.
 //
 // ## Example Usage
 //
@@ -76,19 +76,19 @@ type Instance struct {
 
 	// Two instances on a single account in the same region cannot have the same name. The length must be 3 to 64 characters. Chinese characters, English letters digits and hyphen are allowed.
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
-	// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+	// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 	InstanceStatus pulumi.IntOutput `pulumi:"instanceStatus"`
-	// The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+	// (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
 	InstanceType pulumi.IntOutput `pulumi:"instanceType"`
 	// Replaced by `instanceName` after version 1.97.0.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.97.0. Use 'instance_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Platinum edition instance expiration time.
+	// (String) Platinum edition instance expiration time.
 	ReleaseTime pulumi.StringOutput `pulumi:"releaseTime"`
 	// This attribute is a concise description of instance. The length cannot exceed 128.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
-	// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+	// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 	Status pulumi.IntOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -128,19 +128,19 @@ func GetInstance(ctx *pulumi.Context,
 type instanceState struct {
 	// Two instances on a single account in the same region cannot have the same name. The length must be 3 to 64 characters. Chinese characters, English letters digits and hyphen are allowed.
 	InstanceName *string `pulumi:"instanceName"`
-	// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+	// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 	InstanceStatus *int `pulumi:"instanceStatus"`
-	// The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+	// (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
 	InstanceType *int `pulumi:"instanceType"`
 	// Replaced by `instanceName` after version 1.97.0.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.97.0. Use 'instance_name' instead.
 	Name *string `pulumi:"name"`
-	// Platinum edition instance expiration time.
+	// (String) Platinum edition instance expiration time.
 	ReleaseTime *string `pulumi:"releaseTime"`
 	// This attribute is a concise description of instance. The length cannot exceed 128.
 	Remark *string `pulumi:"remark"`
-	// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+	// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 	Status *int `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -151,19 +151,19 @@ type instanceState struct {
 type InstanceState struct {
 	// Two instances on a single account in the same region cannot have the same name. The length must be 3 to 64 characters. Chinese characters, English letters digits and hyphen are allowed.
 	InstanceName pulumi.StringPtrInput
-	// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+	// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 	InstanceStatus pulumi.IntPtrInput
-	// The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+	// (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
 	InstanceType pulumi.IntPtrInput
 	// Replaced by `instanceName` after version 1.97.0.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.97.0. Use 'instance_name' instead.
 	Name pulumi.StringPtrInput
-	// Platinum edition instance expiration time.
+	// (String) Platinum edition instance expiration time.
 	ReleaseTime pulumi.StringPtrInput
 	// This attribute is a concise description of instance. The length cannot exceed 128.
 	Remark pulumi.StringPtrInput
-	// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+	// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 	Status pulumi.IntPtrInput
 	// A mapping of tags to assign to the resource.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -304,12 +304,12 @@ func (o InstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 func (o InstanceOutput) InstanceStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.InstanceStatus }).(pulumi.IntOutput)
 }
 
-// The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+// (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
 func (o InstanceOutput) InstanceType() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.InstanceType }).(pulumi.IntOutput)
 }
@@ -321,7 +321,7 @@ func (o InstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Platinum edition instance expiration time.
+// (String) Platinum edition instance expiration time.
 func (o InstanceOutput) ReleaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ReleaseTime }).(pulumi.StringOutput)
 }
@@ -331,7 +331,7 @@ func (o InstanceOutput) Remark() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Remark }).(pulumi.StringPtrOutput)
 }
 
-// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
 func (o InstanceOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

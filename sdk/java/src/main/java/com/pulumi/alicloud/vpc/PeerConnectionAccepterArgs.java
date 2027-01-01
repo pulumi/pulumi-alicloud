@@ -96,14 +96,14 @@ public final class PeerConnectionAccepterArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Link Type
+     * Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
      * 
      */
     @Import(name="linkType")
     private @Nullable Output<String> linkType;
 
     /**
-     * @return Link Type
+     * @return Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
      * 
      */
     public Optional<Output<String>> linkType() {
@@ -285,7 +285,7 @@ public final class PeerConnectionAccepterArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param linkType Link Type
+         * @param linkType Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class PeerConnectionAccepterArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param linkType Link Type
+         * @param linkType Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
          * 
          * @return builder
          * 

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetDynamicTagGroupsGroupMatchExpressResult
     {
         /// <summary>
-        /// The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+        /// (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
         /// </summary>
         public readonly string TagValue;
         /// <summary>
-        /// Matching method of tag value. Valid values: `All`, `startWith`,`endWith`,`Contains`,`notContains`,`Equals`.
+        /// (String) Matching method of tag value. Valid values: `All`, `startWith`,`endWith`,`Contains`,`notContains`,`Equals`.
         /// </summary>
         public readonly string TagValueMatchFunction;
 

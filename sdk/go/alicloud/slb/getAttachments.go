@@ -13,6 +13,8 @@ import (
 
 // This data source provides the server load balancer attachments of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.15.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -66,7 +68,7 @@ type GetAttachmentsResult struct {
 	InstanceIds    []string `pulumi:"instanceIds"`
 	LoadBalancerId string   `pulumi:"loadBalancerId"`
 	OutputFile     *string  `pulumi:"outputFile"`
-	// A list of SLB attachments. Each element contains the following attributes:
+	// A list of SLB attachments.
 	SlbAttachments []GetAttachmentsSlbAttachment `pulumi:"slbAttachments"`
 }
 
@@ -121,7 +123,7 @@ func (o GetAttachmentsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB attachments. Each element contains the following attributes:
+// A list of SLB attachments.
 func (o GetAttachmentsResultOutput) SlbAttachments() GetAttachmentsSlbAttachmentArrayOutput {
 	return o.ApplyT(func(v GetAttachmentsResult) []GetAttachmentsSlbAttachment { return v.SlbAttachments }).(GetAttachmentsSlbAttachmentArrayOutput)
 }

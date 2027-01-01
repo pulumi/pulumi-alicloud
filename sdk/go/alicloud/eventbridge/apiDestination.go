@@ -87,7 +87,7 @@ type ApiDestination struct {
 	ApiDestinationName pulumi.StringOutput `pulumi:"apiDestinationName"`
 	// The name of the connection.
 	ConnectionName pulumi.StringOutput `pulumi:"connectionName"`
-	// The creation time of the Api Destination.
+	// (Int) The creation time of the Api Destination.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the API destination.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -138,7 +138,7 @@ type apiDestinationState struct {
 	ApiDestinationName *string `pulumi:"apiDestinationName"`
 	// The name of the connection.
 	ConnectionName *string `pulumi:"connectionName"`
-	// The creation time of the Api Destination.
+	// (Int) The creation time of the Api Destination.
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the API destination.
 	Description *string `pulumi:"description"`
@@ -151,7 +151,7 @@ type ApiDestinationState struct {
 	ApiDestinationName pulumi.StringPtrInput
 	// The name of the connection.
 	ConnectionName pulumi.StringPtrInput
-	// The creation time of the Api Destination.
+	// (Int) The creation time of the Api Destination.
 	CreateTime pulumi.IntPtrInput
 	// The description of the API destination.
 	Description pulumi.StringPtrInput
@@ -289,7 +289,7 @@ func (o ApiDestinationOutput) ConnectionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiDestination) pulumi.StringOutput { return v.ConnectionName }).(pulumi.StringOutput)
 }
 
-// The creation time of the Api Destination.
+// (Int) The creation time of the Api Destination.
 func (o ApiDestinationOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ApiDestination) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }

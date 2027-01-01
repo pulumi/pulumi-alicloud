@@ -78,14 +78,14 @@ export interface GetCheckStructuresResult {
      */
     readonly id: string;
     /**
-     * A list of Check Structure IDs.
+     * (List) A list of Check Structure IDs.
      */
     readonly ids: string[];
     readonly lang?: string;
     readonly outputFile?: string;
     readonly pageSize?: number;
     /**
-     * A list of Check Structure Entries. Each element contains the following attributes:
+     * A list of Check Structure Entries.
      */
     readonly structures: outputs.threatdetection.GetCheckStructuresStructure[];
     readonly taskSources?: string[];

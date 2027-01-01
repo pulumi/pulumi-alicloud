@@ -140,14 +140,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dataworks/dataSourceSharedRule:DataSourceSharedRule")
 public class DataSourceSharedRule extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the data source sharing rule.
+     * (Int) The creation time of the data source sharing rule.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time of the data source sharing rule.
+     * @return (Int) The creation time of the data source sharing rule.
      * 
      */
     public Output<Integer> createTime() {
@@ -168,14 +168,14 @@ public class DataSourceSharedRule extends com.pulumi.resources.CustomResource {
         return this.dataSourceId;
     }
     /**
-     * The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+     * (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      * 
      */
     @Export(name="dataSourceSharedRuleId", refs={String.class}, tree="[0]")
     private Output<String> dataSourceSharedRuleId;
 
     /**
-     * @return The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+     * @return (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      * 
      */
     public Output<String> dataSourceSharedRuleId() {

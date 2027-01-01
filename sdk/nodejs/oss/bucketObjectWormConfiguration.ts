@@ -100,7 +100,7 @@ export class BucketObjectWormConfiguration extends pulumi.CustomResource {
      */
     declare public readonly bucketName: pulumi.Output<string>;
     /**
-     * Specifies whether to enable the object-level compliance retention policy configuration.
+     * Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      */
     declare public readonly objectWormEnabled: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export interface BucketObjectWormConfigurationState {
      */
     bucketName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the object-level compliance retention policy configuration.
+     * Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      */
     objectWormEnabled?: pulumi.Input<string | undefined>;
     /**
@@ -168,7 +168,7 @@ export interface BucketObjectWormConfigurationArgs {
      */
     bucketName: pulumi.Input<string>;
     /**
-     * Specifies whether to enable the object-level compliance retention policy configuration.
+     * Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      */
     objectWormEnabled: pulumi.Input<string>;
     /**

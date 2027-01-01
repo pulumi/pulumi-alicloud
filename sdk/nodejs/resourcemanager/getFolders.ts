@@ -62,7 +62,9 @@ export interface GetFoldersArgs {
      */
     outputFile?: string;
     /**
-     * The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+     * The ID of the parent folder.
+     *
+     * > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
      */
     parentFolderId?: string;
     /**
@@ -77,7 +79,7 @@ export interface GetFoldersArgs {
 export interface GetFoldersResult {
     readonly enableDetails?: boolean;
     /**
-     * A list of Folder. Each element contains the following attributes:
+     * A list of Folder.
      */
     readonly folders: outputs.resourcemanager.GetFoldersFolder[];
     /**
@@ -87,12 +89,12 @@ export interface GetFoldersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Folder names.
+     * (List) A list of Folder names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * (Available since v1.114.0) The ID of the parent folder. **Note:** `parentFolderId` takes effect only if `enableDetails` is set to `true`.
+     * (String, Available since v1.114.0) The ID of the parent folder.
      */
     readonly parentFolderId?: string;
     readonly queryKeyword?: string;
@@ -153,7 +155,9 @@ export interface GetFoldersOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+     * The ID of the parent folder.
+     *
+     * > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
      */
     parentFolderId?: pulumi.Input<string | undefined>;
     /**

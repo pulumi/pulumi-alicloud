@@ -6,14 +6,19 @@ import builtins as _builtins
 from .. import _utilities
 import typing
 # Export this package's modules as members:
+from .custom_role import *
 from .deployment import *
+from .get_custom_roles import *
 from .get_members import *
+from .get_policies import *
 from .get_sql_files import *
 from .get_variables import *
+from .get_vvp_namespaces import *
 from .job import *
 from .member import *
 from .sql_file import *
 from .variable import *
 from .vvp_instance import *
+from .vvp_namespace import *
 from ._inputs import *
 from . import outputs

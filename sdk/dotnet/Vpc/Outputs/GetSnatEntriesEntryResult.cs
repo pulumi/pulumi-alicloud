@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetSnatEntriesEntryResult
     {
         /// <summary>
-        /// The ID of the Snat Entry.
+        /// (String) The ID of the Snat Entry.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of snat entry.
+        /// (String) The ID of snat entry.
         /// </summary>
         public readonly string SnatEntryId;
         /// <summary>

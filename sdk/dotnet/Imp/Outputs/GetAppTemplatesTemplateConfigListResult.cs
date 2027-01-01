@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Imp.Outputs
     public sealed class GetAppTemplatesTemplateConfigListResult
     {
         /// <summary>
-        /// Config key.
+        /// (String) Config key.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Config Value.
+        /// (String) Config Value.
         /// </summary>
         public readonly string Value;
 

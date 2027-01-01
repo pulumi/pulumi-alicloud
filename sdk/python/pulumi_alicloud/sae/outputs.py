@@ -53,6 +53,11 @@ __all__ = [
     'IngressRule',
     'LoadBalancerInternetInternet',
     'LoadBalancerIntranetIntranet',
+    'LoadBalancerNlbListener',
+    'LoadBalancerNlbZoneMapping',
+    'GetApplicationGroupsGroupResult',
+    'GetApplicationInstancesInstanceResult',
+    'GetApplicationInstancesInstanceSidecarContainersStatusResult',
     'GetApplicationScalingRulesRuleResult',
     'GetApplicationScalingRulesRuleScalingRuleMetricResult',
     'GetApplicationScalingRulesRuleScalingRuleMetricMetricResult',
@@ -74,6 +79,8 @@ __all__ = [
     'GetGreyTagRoutesRouteScRuleItemResult',
     'GetIngressesIngressResult',
     'GetInstanceSpecificationsSpecificationResult',
+    'GetLoadBalancerNlbInstanceResult',
+    'GetLoadBalancerNlbInstanceListenerResult',
     'GetNamespacesNamespaceResult',
 ]
 
@@ -1280,7 +1287,8 @@ class ApplicationScalingRuleScalingRuleMetricMetric(dict):
                - SLB_RT: The average response time of public network SLB within 15 seconds.
                - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
                - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-                 **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+               
+               > **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
         :param _builtins.str slb_id: SLB ID.
         :param _builtins.str slb_log_store: The log store of the Log Service.
         :param _builtins.str slb_project: The project of the Log Service.
@@ -1321,7 +1329,8 @@ class ApplicationScalingRuleScalingRuleMetricMetric(dict):
         - SLB_RT: The average response time of public network SLB within 15 seconds.
         - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
         - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-          **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+
+        > **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -1584,7 +1593,9 @@ class ApplicationScalingRuleScalingRuleTimerSchedule(dict):
                  target_replicas: Optional[_builtins.int] = None):
         """
         :param _builtins.str at_time: Trigger point in time. When supporting format: minutes, for example: `08:00`.
-        :param _builtins.int target_replicas: This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
+        :param _builtins.int target_replicas: This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+               
+               > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
         """
         if at_time is not None:
             pulumi.set(__self__, "at_time", at_time)
@@ -1617,7 +1628,9 @@ class ApplicationScalingRuleScalingRuleTimerSchedule(dict):
     @pulumi.getter(name="targetReplicas")
     def target_replicas(self) -> Optional[_builtins.int]:
         """
-        This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
+        This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+
+        > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
         """
         return pulumi.get(self, "target_replicas")
 
@@ -2397,6 +2410,549 @@ class LoadBalancerIntranetIntranet(dict):
 
 
 @pulumi.output_type
+class LoadBalancerNlbListener(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "certIds":
+            suggest = "cert_ids"
+        elif key == "targetPort":
+            suggest = "target_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoadBalancerNlbListener. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoadBalancerNlbListener.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoadBalancerNlbListener.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cert_ids: _builtins.str,
+                 port: _builtins.int,
+                 protocol: _builtins.str,
+                 target_port: _builtins.int):
+        """
+        :param _builtins.str cert_ids: The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `cert_ids = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `cert_identifier` value has the `<certificate_id>-<region_id>` format.
+               
+               > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `target_port` or `cert_ids` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+        :param _builtins.int port: The frontend port of the listener. Valid values: `0` to `65535`.
+        :param _builtins.str protocol: The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+        :param _builtins.int target_port: The backend port of the listener. Valid values: `0` to `65535`.
+        """
+        pulumi.set(__self__, "cert_ids", cert_ids)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "protocol", protocol)
+        pulumi.set(__self__, "target_port", target_port)
+
+    @_builtins.property
+    @pulumi.getter(name="certIds")
+    def cert_ids(self) -> _builtins.str:
+        """
+        The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `cert_ids = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `cert_identifier` value has the `<certificate_id>-<region_id>` format.
+
+        > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `target_port` or `cert_ids` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+        """
+        return pulumi.get(self, "cert_ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        The frontend port of the listener. Valid values: `0` to `65535`.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> _builtins.str:
+        """
+        The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="targetPort")
+    def target_port(self) -> _builtins.int:
+        """
+        The backend port of the listener. Valid values: `0` to `65535`.
+        """
+        return pulumi.get(self, "target_port")
+
+
+@pulumi.output_type
+class LoadBalancerNlbZoneMapping(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "vswitchId":
+            suggest = "vswitch_id"
+        elif key == "zoneId":
+            suggest = "zone_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoadBalancerNlbZoneMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoadBalancerNlbZoneMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoadBalancerNlbZoneMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 vswitch_id: _builtins.str,
+                 zone_id: _builtins.str):
+        """
+        :param _builtins.str vswitch_id: The ID of the vSwitch in the zone.
+               
+               > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+        :param _builtins.str zone_id: The ID of the zone.
+        """
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> _builtins.str:
+        """
+        The ID of the vSwitch in the zone.
+
+        > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        The ID of the zone.
+        """
+        return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetApplicationGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 edas_container_version: _builtins.str,
+                 group_id: _builtins.str,
+                 group_name: _builtins.str,
+                 group_type: _builtins.int,
+                 id: _builtins.str,
+                 image_url: _builtins.str,
+                 jdk: _builtins.str,
+                 package_type: _builtins.str,
+                 package_url: _builtins.str,
+                 package_version: _builtins.str,
+                 package_version_id: _builtins.str,
+                 replicas: _builtins.int,
+                 running_instances: _builtins.int,
+                 web_container: _builtins.str):
+        """
+        :param _builtins.str edas_container_version: (String) The version of the application runtime environment in the High-Speed Service Framework (HSF), such as an Ali-Tomcat container.
+        :param _builtins.str group_id: (String) The ID of the application group.
+        :param _builtins.str group_name: (String) The name of the application group.
+        :param _builtins.int group_type: (Int) The type of the application group.
+        :param _builtins.str id: (String) The ID of the Group.
+        :param _builtins.str image_url: (String) The image URL.
+        :param _builtins.str jdk: (String) The JDK version required by the deployment package.
+        :param _builtins.str package_type: (String) The type of the deployment package.
+        :param _builtins.str package_url: (String) The URL of the deployment package.
+        :param _builtins.str package_version: (String) The deployment package version.
+        :param _builtins.str package_version_id: (String) The ID of the deployment package version.
+        :param _builtins.int replicas: (Int) The total number of instances.
+        :param _builtins.int running_instances: (Int) The number of running instances.
+        :param _builtins.str web_container: (String) The Tomcat container version required by the deployment package.
+        """
+        pulumi.set(__self__, "edas_container_version", edas_container_version)
+        pulumi.set(__self__, "group_id", group_id)
+        pulumi.set(__self__, "group_name", group_name)
+        pulumi.set(__self__, "group_type", group_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "image_url", image_url)
+        pulumi.set(__self__, "jdk", jdk)
+        pulumi.set(__self__, "package_type", package_type)
+        pulumi.set(__self__, "package_url", package_url)
+        pulumi.set(__self__, "package_version", package_version)
+        pulumi.set(__self__, "package_version_id", package_version_id)
+        pulumi.set(__self__, "replicas", replicas)
+        pulumi.set(__self__, "running_instances", running_instances)
+        pulumi.set(__self__, "web_container", web_container)
+
+    @_builtins.property
+    @pulumi.getter(name="edasContainerVersion")
+    def edas_container_version(self) -> _builtins.str:
+        """
+        (String) The version of the application runtime environment in the High-Speed Service Framework (HSF), such as an Ali-Tomcat container.
+        """
+        return pulumi.get(self, "edas_container_version")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the application group.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> _builtins.str:
+        """
+        (String) The name of the application group.
+        """
+        return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="groupType")
+    def group_type(self) -> _builtins.int:
+        """
+        (Int) The type of the application group.
+        """
+        return pulumi.get(self, "group_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Group.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> _builtins.str:
+        """
+        (String) The image URL.
+        """
+        return pulumi.get(self, "image_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def jdk(self) -> _builtins.str:
+        """
+        (String) The JDK version required by the deployment package.
+        """
+        return pulumi.get(self, "jdk")
+
+    @_builtins.property
+    @pulumi.getter(name="packageType")
+    def package_type(self) -> _builtins.str:
+        """
+        (String) The type of the deployment package.
+        """
+        return pulumi.get(self, "package_type")
+
+    @_builtins.property
+    @pulumi.getter(name="packageUrl")
+    def package_url(self) -> _builtins.str:
+        """
+        (String) The URL of the deployment package.
+        """
+        return pulumi.get(self, "package_url")
+
+    @_builtins.property
+    @pulumi.getter(name="packageVersion")
+    def package_version(self) -> _builtins.str:
+        """
+        (String) The deployment package version.
+        """
+        return pulumi.get(self, "package_version")
+
+    @_builtins.property
+    @pulumi.getter(name="packageVersionId")
+    def package_version_id(self) -> _builtins.str:
+        """
+        (String) The ID of the deployment package version.
+        """
+        return pulumi.get(self, "package_version_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def replicas(self) -> _builtins.int:
+        """
+        (Int) The total number of instances.
+        """
+        return pulumi.get(self, "replicas")
+
+    @_builtins.property
+    @pulumi.getter(name="runningInstances")
+    def running_instances(self) -> _builtins.int:
+        """
+        (Int) The number of running instances.
+        """
+        return pulumi.get(self, "running_instances")
+
+    @_builtins.property
+    @pulumi.getter(name="webContainer")
+    def web_container(self) -> _builtins.str:
+        """
+        (String) The Tomcat container version required by the deployment package.
+        """
+        return pulumi.get(self, "web_container")
+
+
+@pulumi.output_type
+class GetApplicationInstancesInstanceResult(dict):
+    def __init__(__self__, *,
+                 create_time_stamp: _builtins.int,
+                 debug_status: _builtins.bool,
+                 eip: _builtins.str,
+                 finish_time_stamp: _builtins.int,
+                 group_id: _builtins.str,
+                 id: _builtins.str,
+                 image_url: _builtins.str,
+                 instance_container_ip: _builtins.str,
+                 instance_container_restarts: _builtins.int,
+                 instance_container_status: _builtins.str,
+                 instance_health_status: _builtins.str,
+                 instance_id: _builtins.str,
+                 main_container_status: _builtins.str,
+                 package_version: _builtins.str,
+                 sidecar_containers_statuses: Sequence['outputs.GetApplicationInstancesInstanceSidecarContainersStatusResult'],
+                 timestamp: _builtins.int,
+                 traffic_status: _builtins.str,
+                 unhealthy_message: _builtins.str,
+                 vswitch_id: _builtins.str):
+        """
+        :param _builtins.int create_time_stamp: (Int) The time when instance creation began.
+        :param _builtins.bool debug_status: (Bool) Whether the instance is being debugged.
+        :param _builtins.str eip: (String) The elastic IP address (EIP).
+        :param _builtins.int finish_time_stamp: (Int) The time when instance creation was completed.
+        :param _builtins.str group_id: The ID of the application group. If you want to get the `group_id`, please use the data source `sae_get_application_groups`.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str image_url: (String) The URL of the container image.
+        :param _builtins.str instance_container_ip: (String) The internal IP address of the instance.
+        :param _builtins.int instance_container_restarts: (Int) The number of times the instance container has restarted.
+        :param _builtins.str instance_container_status: (String) The status of the instance container.
+        :param _builtins.str instance_health_status: (String) The health check status of the instance.
+        :param _builtins.str instance_id: The application instance ID.
+        :param _builtins.str main_container_status: (String) The status of the main container.
+        :param _builtins.str package_version: (String) The version of the deployment package.
+        :param Sequence['GetApplicationInstancesInstanceSidecarContainersStatusArgs'] sidecar_containers_statuses: The status of the sidecar containers.
+        :param _builtins.int timestamp: (Int) The timestamp.
+        :param _builtins.str traffic_status: (String) The traffic status of the instance.
+        :param _builtins.str unhealthy_message: (String) The error message for a failed health check on the application instance. This field is empty if the check is successful.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch where the instance is deployed.
+        """
+        pulumi.set(__self__, "create_time_stamp", create_time_stamp)
+        pulumi.set(__self__, "debug_status", debug_status)
+        pulumi.set(__self__, "eip", eip)
+        pulumi.set(__self__, "finish_time_stamp", finish_time_stamp)
+        pulumi.set(__self__, "group_id", group_id)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "image_url", image_url)
+        pulumi.set(__self__, "instance_container_ip", instance_container_ip)
+        pulumi.set(__self__, "instance_container_restarts", instance_container_restarts)
+        pulumi.set(__self__, "instance_container_status", instance_container_status)
+        pulumi.set(__self__, "instance_health_status", instance_health_status)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "main_container_status", main_container_status)
+        pulumi.set(__self__, "package_version", package_version)
+        pulumi.set(__self__, "sidecar_containers_statuses", sidecar_containers_statuses)
+        pulumi.set(__self__, "timestamp", timestamp)
+        pulumi.set(__self__, "traffic_status", traffic_status)
+        pulumi.set(__self__, "unhealthy_message", unhealthy_message)
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+
+    @_builtins.property
+    @pulumi.getter(name="createTimeStamp")
+    def create_time_stamp(self) -> _builtins.int:
+        """
+        (Int) The time when instance creation began.
+        """
+        return pulumi.get(self, "create_time_stamp")
+
+    @_builtins.property
+    @pulumi.getter(name="debugStatus")
+    def debug_status(self) -> _builtins.bool:
+        """
+        (Bool) Whether the instance is being debugged.
+        """
+        return pulumi.get(self, "debug_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def eip(self) -> _builtins.str:
+        """
+        (String) The elastic IP address (EIP).
+        """
+        return pulumi.get(self, "eip")
+
+    @_builtins.property
+    @pulumi.getter(name="finishTimeStamp")
+    def finish_time_stamp(self) -> _builtins.int:
+        """
+        (Int) The time when instance creation was completed.
+        """
+        return pulumi.get(self, "finish_time_stamp")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> _builtins.str:
+        """
+        The ID of the application group. If you want to get the `group_id`, please use the data source `sae_get_application_groups`.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Instance.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> _builtins.str:
+        """
+        (String) The URL of the container image.
+        """
+        return pulumi.get(self, "image_url")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceContainerIp")
+    def instance_container_ip(self) -> _builtins.str:
+        """
+        (String) The internal IP address of the instance.
+        """
+        return pulumi.get(self, "instance_container_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceContainerRestarts")
+    def instance_container_restarts(self) -> _builtins.int:
+        """
+        (Int) The number of times the instance container has restarted.
+        """
+        return pulumi.get(self, "instance_container_restarts")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceContainerStatus")
+    def instance_container_status(self) -> _builtins.str:
+        """
+        (String) The status of the instance container.
+        """
+        return pulumi.get(self, "instance_container_status")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceHealthStatus")
+    def instance_health_status(self) -> _builtins.str:
+        """
+        (String) The health check status of the instance.
+        """
+        return pulumi.get(self, "instance_health_status")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The application instance ID.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="mainContainerStatus")
+    def main_container_status(self) -> _builtins.str:
+        """
+        (String) The status of the main container.
+        """
+        return pulumi.get(self, "main_container_status")
+
+    @_builtins.property
+    @pulumi.getter(name="packageVersion")
+    def package_version(self) -> _builtins.str:
+        """
+        (String) The version of the deployment package.
+        """
+        return pulumi.get(self, "package_version")
+
+    @_builtins.property
+    @pulumi.getter(name="sidecarContainersStatuses")
+    def sidecar_containers_statuses(self) -> Sequence['outputs.GetApplicationInstancesInstanceSidecarContainersStatusResult']:
+        """
+        The status of the sidecar containers.
+        """
+        return pulumi.get(self, "sidecar_containers_statuses")
+
+    @_builtins.property
+    @pulumi.getter
+    def timestamp(self) -> _builtins.int:
+        """
+        (Int) The timestamp.
+        """
+        return pulumi.get(self, "timestamp")
+
+    @_builtins.property
+    @pulumi.getter(name="trafficStatus")
+    def traffic_status(self) -> _builtins.str:
+        """
+        (String) The traffic status of the instance.
+        """
+        return pulumi.get(self, "traffic_status")
+
+    @_builtins.property
+    @pulumi.getter(name="unhealthyMessage")
+    def unhealthy_message(self) -> _builtins.str:
+        """
+        (String) The error message for a failed health check on the application instance. This field is empty if the check is successful.
+        """
+        return pulumi.get(self, "unhealthy_message")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> _builtins.str:
+        """
+        (String) The ID of the vSwitch where the instance is deployed.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+
+@pulumi.output_type
+class GetApplicationInstancesInstanceSidecarContainersStatusResult(dict):
+    def __init__(__self__, *,
+                 container_id: _builtins.str,
+                 container_status: _builtins.str,
+                 image_url: _builtins.str):
+        """
+        :param _builtins.str container_id: (String) The ID of the sidecar container.
+        :param _builtins.str container_status: (String) The status of the container.
+        :param _builtins.str image_url: (String) The URL of the container image.
+        """
+        pulumi.set(__self__, "container_id", container_id)
+        pulumi.set(__self__, "container_status", container_status)
+        pulumi.set(__self__, "image_url", image_url)
+
+    @_builtins.property
+    @pulumi.getter(name="containerId")
+    def container_id(self) -> _builtins.str:
+        """
+        (String) The ID of the sidecar container.
+        """
+        return pulumi.get(self, "container_id")
+
+    @_builtins.property
+    @pulumi.getter(name="containerStatus")
+    def container_status(self) -> _builtins.str:
+        """
+        (String) The status of the container.
+        """
+        return pulumi.get(self, "container_status")
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> _builtins.str:
+        """
+        (String) The URL of the container image.
+        """
+        return pulumi.get(self, "image_url")
+
+
+@pulumi.output_type
 class GetApplicationScalingRulesRuleResult(dict):
     def __init__(__self__, *,
                  app_id: _builtins.str,
@@ -2409,13 +2965,13 @@ class GetApplicationScalingRulesRuleResult(dict):
                  scaling_rule_type: _builtins.str):
         """
         :param _builtins.str app_id: The ID of the Application.
-        :param _builtins.str create_time: The CreateTime of the Application Scaling Rule.
-        :param _builtins.str id: The ID of the Application Scaling Rule.
-        :param _builtins.bool scaling_rule_enable: Whether to enable the auto scaling policy.
+        :param _builtins.str create_time: (String) The CreateTime of the Application Scaling Rule.
+        :param _builtins.str id: (String) The ID of the Application Scaling Rule.
+        :param _builtins.bool scaling_rule_enable: (Bool) Whether to enable the auto scaling policy.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricArgs'] scaling_rule_metrics: Monitoring indicators for elastic scaling.
-        :param _builtins.str scaling_rule_name: The name of the scaling rule.
+        :param _builtins.str scaling_rule_name: (String) The name of the scaling rule.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleTimerArgs'] scaling_rule_timers: Timing elastic expansion.
-        :param _builtins.str scaling_rule_type: Flexible strategy type.
+        :param _builtins.str scaling_rule_type: (String) Flexible strategy type.
         """
         pulumi.set(__self__, "app_id", app_id)
         pulumi.set(__self__, "create_time", create_time)
@@ -2438,7 +2994,7 @@ class GetApplicationScalingRulesRuleResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the Application Scaling Rule.
+        (String) The CreateTime of the Application Scaling Rule.
         """
         return pulumi.get(self, "create_time")
 
@@ -2446,7 +3002,7 @@ class GetApplicationScalingRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Application Scaling Rule.
+        (String) The ID of the Application Scaling Rule.
         """
         return pulumi.get(self, "id")
 
@@ -2454,7 +3010,7 @@ class GetApplicationScalingRulesRuleResult(dict):
     @pulumi.getter(name="scalingRuleEnable")
     def scaling_rule_enable(self) -> _builtins.bool:
         """
-        Whether to enable the auto scaling policy.
+        (Bool) Whether to enable the auto scaling policy.
         """
         return pulumi.get(self, "scaling_rule_enable")
 
@@ -2470,7 +3026,7 @@ class GetApplicationScalingRulesRuleResult(dict):
     @pulumi.getter(name="scalingRuleName")
     def scaling_rule_name(self) -> _builtins.str:
         """
-        The name of the scaling rule.
+        (String) The name of the scaling rule.
         """
         return pulumi.get(self, "scaling_rule_name")
 
@@ -2486,7 +3042,7 @@ class GetApplicationScalingRulesRuleResult(dict):
     @pulumi.getter(name="scalingRuleType")
     def scaling_rule_type(self) -> _builtins.str:
         """
-        Flexible strategy type.
+        (String) Flexible strategy type.
         """
         return pulumi.get(self, "scaling_rule_type")
 
@@ -2501,10 +3057,10 @@ class GetApplicationScalingRulesRuleScalingRuleMetricResult(dict):
                  scale_down_rules: Sequence['outputs.GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleResult'],
                  scale_up_rules: Sequence['outputs.GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleResult']):
         """
-        :param _builtins.int max_replicas: The maximum number of instances.
+        :param _builtins.int max_replicas: (Int) The maximum number of instances.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricMetricArgs'] metrics: The auto scaling list of monitoring indicators.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusArgs'] metrics_statuses: Monitor indicator elasticity status.
-        :param _builtins.int min_replicas: The minimum number of instances.
+        :param _builtins.int min_replicas: (Int) The minimum number of instances.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleArgs'] scale_down_rules: The shrink rule.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleArgs'] scale_up_rules: The expansion rules.
         """
@@ -2519,7 +3075,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricResult(dict):
     @pulumi.getter(name="maxReplicas")
     def max_replicas(self) -> _builtins.int:
         """
-        The maximum number of instances.
+        (Int) The maximum number of instances.
         """
         return pulumi.get(self, "max_replicas")
 
@@ -2543,7 +3099,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricResult(dict):
     @pulumi.getter(name="minReplicas")
     def min_replicas(self) -> _builtins.int:
         """
-        The minimum number of instances.
+        (Int) The minimum number of instances.
         """
         return pulumi.get(self, "min_replicas")
 
@@ -2570,8 +3126,8 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricResult(dict):
                  metric_target_average_utilization: _builtins.int,
                  metric_type: _builtins.str):
         """
-        :param _builtins.int metric_target_average_utilization: The target value of the monitoring indicator.
-        :param _builtins.str metric_type: The metric type of the Application Scaling Rule.
+        :param _builtins.int metric_target_average_utilization: (Int) The target value of the monitoring indicator.
+        :param _builtins.str metric_type: (String) The metric type of the Application Scaling Rule.
         """
         pulumi.set(__self__, "metric_target_average_utilization", metric_target_average_utilization)
         pulumi.set(__self__, "metric_type", metric_type)
@@ -2580,7 +3136,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricResult(dict):
     @pulumi.getter(name="metricTargetAverageUtilization")
     def metric_target_average_utilization(self) -> _builtins.int:
         """
-        The target value of the monitoring indicator.
+        (Int) The target value of the monitoring indicator.
         """
         return pulumi.get(self, "metric_target_average_utilization")
 
@@ -2588,7 +3144,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricResult(dict):
     @pulumi.getter(name="metricType")
     def metric_type(self) -> _builtins.str:
         """
-        The metric type of the Application Scaling Rule.
+        (String) The metric type of the Application Scaling Rule.
         """
         return pulumi.get(self, "metric_type")
 
@@ -2606,13 +3162,13 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
                  next_scale_time_period: _builtins.int):
         """
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricArgs'] current_metrics: The current monitoring indicator elasticity list.
-        :param _builtins.int current_replicas: The number of current instances.
-        :param _builtins.int desired_replicas: The number of target instances.
-        :param _builtins.str last_scale_time: The time of the last elastic expansion.
-        :param _builtins.int max_replicas: The maximum number of instances.
-        :param _builtins.int min_replicas: The minimum number of instances.
+        :param _builtins.int current_replicas: (Int) The number of current instances.
+        :param _builtins.int desired_replicas: (Int) The number of target instances.
+        :param _builtins.str last_scale_time: (String) The time of the last elastic expansion.
+        :param _builtins.int max_replicas: (Int) The maximum number of instances.
+        :param _builtins.int min_replicas: (Int) The minimum number of instances.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricArgs'] next_scale_metrics: Next monitoring indicator elasticity list
-        :param _builtins.int next_scale_time_period: The next cycle of monitoring indicator elasticity.
+        :param _builtins.int next_scale_time_period: (Int) The next cycle of monitoring indicator elasticity.
         """
         pulumi.set(__self__, "current_metrics", current_metrics)
         pulumi.set(__self__, "current_replicas", current_replicas)
@@ -2635,7 +3191,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
     @pulumi.getter(name="currentReplicas")
     def current_replicas(self) -> _builtins.int:
         """
-        The number of current instances.
+        (Int) The number of current instances.
         """
         return pulumi.get(self, "current_replicas")
 
@@ -2643,7 +3199,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
     @pulumi.getter(name="desiredReplicas")
     def desired_replicas(self) -> _builtins.int:
         """
-        The number of target instances.
+        (Int) The number of target instances.
         """
         return pulumi.get(self, "desired_replicas")
 
@@ -2651,7 +3207,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
     @pulumi.getter(name="lastScaleTime")
     def last_scale_time(self) -> _builtins.str:
         """
-        The time of the last elastic expansion.
+        (String) The time of the last elastic expansion.
         """
         return pulumi.get(self, "last_scale_time")
 
@@ -2659,7 +3215,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
     @pulumi.getter(name="maxReplicas")
     def max_replicas(self) -> _builtins.int:
         """
-        The maximum number of instances.
+        (Int) The maximum number of instances.
         """
         return pulumi.get(self, "max_replicas")
 
@@ -2667,7 +3223,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
     @pulumi.getter(name="minReplicas")
     def min_replicas(self) -> _builtins.int:
         """
-        The minimum number of instances.
+        (Int) The minimum number of instances.
         """
         return pulumi.get(self, "min_replicas")
 
@@ -2683,7 +3239,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult(dict):
     @pulumi.getter(name="nextScaleTimePeriod")
     def next_scale_time_period(self) -> _builtins.int:
         """
-        The next cycle of monitoring indicator elasticity.
+        (Int) The next cycle of monitoring indicator elasticity.
         """
         return pulumi.get(self, "next_scale_time_period")
 
@@ -2695,9 +3251,9 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricR
                  name: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int current_value: The current value.
-        :param _builtins.str name: The name of the trigger condition.
-        :param _builtins.str type: The metric type. Associated with monitoring indicators.
+        :param _builtins.int current_value: (Int) The current value.
+        :param _builtins.str name: (String) The name of the trigger condition.
+        :param _builtins.str type: (String) The metric type. Associated with monitoring indicators.
         """
         pulumi.set(__self__, "current_value", current_value)
         pulumi.set(__self__, "name", name)
@@ -2707,7 +3263,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricR
     @pulumi.getter(name="currentValue")
     def current_value(self) -> _builtins.int:
         """
-        The current value.
+        (Int) The current value.
         """
         return pulumi.get(self, "current_value")
 
@@ -2715,7 +3271,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricR
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the trigger condition.
+        (String) The name of the trigger condition.
         """
         return pulumi.get(self, "name")
 
@@ -2723,7 +3279,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricR
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The metric type. Associated with monitoring indicators.
+        (String) The metric type. Associated with monitoring indicators.
         """
         return pulumi.get(self, "type")
 
@@ -2735,9 +3291,9 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetri
                  next_scale_in_average_utilization: _builtins.int,
                  next_scale_out_average_utilization: _builtins.int):
         """
-        :param _builtins.str name: The name of the trigger condition.
-        :param _builtins.int next_scale_in_average_utilization: The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
-        :param _builtins.int next_scale_out_average_utilization: The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
+        :param _builtins.str name: (String) The name of the trigger condition.
+        :param _builtins.int next_scale_in_average_utilization: (Int) The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
+        :param _builtins.int next_scale_out_average_utilization: (Int) The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "next_scale_in_average_utilization", next_scale_in_average_utilization)
@@ -2747,7 +3303,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetri
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the trigger condition.
+        (String) The name of the trigger condition.
         """
         return pulumi.get(self, "name")
 
@@ -2755,7 +3311,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetri
     @pulumi.getter(name="nextScaleInAverageUtilization")
     def next_scale_in_average_utilization(self) -> _builtins.int:
         """
-        The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
+        (Int) The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
         """
         return pulumi.get(self, "next_scale_in_average_utilization")
 
@@ -2763,7 +3319,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetri
     @pulumi.getter(name="nextScaleOutAverageUtilization")
     def next_scale_out_average_utilization(self) -> _builtins.int:
         """
-        The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
+        (Int) The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
         """
         return pulumi.get(self, "next_scale_out_average_utilization")
 
@@ -2775,9 +3331,9 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleResult(dict):
                  stabilization_window_seconds: _builtins.int,
                  step: _builtins.int):
         """
-        :param _builtins.bool disabled: Whether shrinkage is prohibited.
-        :param _builtins.int stabilization_window_seconds: Shrinkage cooling time.
-        :param _builtins.int step: Elastic shrinkage step. The maximum number of instances per unit time.
+        :param _builtins.bool disabled: (Bool) Whether shrinkage is prohibited. The values are described as follows:
+        :param _builtins.int stabilization_window_seconds: (Int) Expansion cooling time.
+        :param _builtins.int step: (Int) Flexible expansion step. The maximum number of instances per unit time.
         """
         pulumi.set(__self__, "disabled", disabled)
         pulumi.set(__self__, "stabilization_window_seconds", stabilization_window_seconds)
@@ -2787,7 +3343,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether shrinkage is prohibited.
+        (Bool) Whether shrinkage is prohibited. The values are described as follows:
         """
         return pulumi.get(self, "disabled")
 
@@ -2795,7 +3351,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleResult(dict):
     @pulumi.getter(name="stabilizationWindowSeconds")
     def stabilization_window_seconds(self) -> _builtins.int:
         """
-        Shrinkage cooling time.
+        (Int) Expansion cooling time.
         """
         return pulumi.get(self, "stabilization_window_seconds")
 
@@ -2803,7 +3359,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleResult(dict):
     @pulumi.getter
     def step(self) -> _builtins.int:
         """
-        Elastic shrinkage step. The maximum number of instances per unit time.
+        (Int) Flexible expansion step. The maximum number of instances per unit time.
         """
         return pulumi.get(self, "step")
 
@@ -2815,9 +3371,9 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleResult(dict):
                  stabilization_window_seconds: _builtins.int,
                  step: _builtins.int):
         """
-        :param _builtins.bool disabled: Whether shrinkage is prohibited. The values are described as follows:
-        :param _builtins.int stabilization_window_seconds: Expansion cooling time.
-        :param _builtins.int step: Flexible expansion step. The maximum number of instances per unit time.
+        :param _builtins.bool disabled: (Bool) Whether shrinkage is prohibited. The values are described as follows:
+        :param _builtins.int stabilization_window_seconds: (Int) Expansion cooling time.
+        :param _builtins.int step: (Int) Flexible expansion step. The maximum number of instances per unit time.
         """
         pulumi.set(__self__, "disabled", disabled)
         pulumi.set(__self__, "stabilization_window_seconds", stabilization_window_seconds)
@@ -2827,7 +3383,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether shrinkage is prohibited. The values are described as follows:
+        (Bool) Whether shrinkage is prohibited. The values are described as follows:
         """
         return pulumi.get(self, "disabled")
 
@@ -2835,7 +3391,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleResult(dict):
     @pulumi.getter(name="stabilizationWindowSeconds")
     def stabilization_window_seconds(self) -> _builtins.int:
         """
-        Expansion cooling time.
+        (Int) Expansion cooling time.
         """
         return pulumi.get(self, "stabilization_window_seconds")
 
@@ -2843,7 +3399,7 @@ class GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleResult(dict):
     @pulumi.getter
     def step(self) -> _builtins.int:
         """
-        Flexible expansion step. The maximum number of instances per unit time.
+        (Int) Flexible expansion step. The maximum number of instances per unit time.
         """
         return pulumi.get(self, "step")
 
@@ -2856,9 +3412,9 @@ class GetApplicationScalingRulesRuleScalingRuleTimerResult(dict):
                  period: _builtins.str,
                  schedules: Sequence['outputs.GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult']):
         """
-        :param _builtins.str begin_date: The short-term start date of the timed elastic scaling strategy.
-        :param _builtins.str end_date: The short-term end date of the timed elastic scaling strategy.
-        :param _builtins.str period: The period in which a timed elastic scaling strategy is executed.
+        :param _builtins.str begin_date: (String) The short-term start date of the timed elastic scaling strategy.
+        :param _builtins.str end_date: (String) The short-term end date of the timed elastic scaling strategy.
+        :param _builtins.str period: (String) The period in which a timed elastic scaling strategy is executed.
         :param Sequence['GetApplicationScalingRulesRuleScalingRuleTimerScheduleArgs'] schedules: Trigger point in time within a single day.
         """
         pulumi.set(__self__, "begin_date", begin_date)
@@ -2870,7 +3426,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerResult(dict):
     @pulumi.getter(name="beginDate")
     def begin_date(self) -> _builtins.str:
         """
-        The short-term start date of the timed elastic scaling strategy.
+        (String) The short-term start date of the timed elastic scaling strategy.
         """
         return pulumi.get(self, "begin_date")
 
@@ -2878,7 +3434,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerResult(dict):
     @pulumi.getter(name="endDate")
     def end_date(self) -> _builtins.str:
         """
-        The short-term end date of the timed elastic scaling strategy.
+        (String) The short-term end date of the timed elastic scaling strategy.
         """
         return pulumi.get(self, "end_date")
 
@@ -2886,7 +3442,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.str:
         """
-        The period in which a timed elastic scaling strategy is executed.
+        (String) The period in which a timed elastic scaling strategy is executed.
         """
         return pulumi.get(self, "period")
 
@@ -2907,10 +3463,10 @@ class GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult(dict):
                  min_replicas: _builtins.int,
                  target_replicas: _builtins.int):
         """
-        :param _builtins.str at_time: Time point. Format: `hours:minutes`.
-        :param _builtins.int max_replicas: The maximum number of instances.
-        :param _builtins.int min_replicas: The minimum number of instances.
-        :param _builtins.int target_replicas: The number of target instances.
+        :param _builtins.str at_time: (String) Time point. Format: `hours:minutes`.
+        :param _builtins.int max_replicas: (Int) The maximum number of instances.
+        :param _builtins.int min_replicas: (Int) The minimum number of instances.
+        :param _builtins.int target_replicas: (Int) The number of target instances.
         """
         pulumi.set(__self__, "at_time", at_time)
         pulumi.set(__self__, "max_replicas", max_replicas)
@@ -2921,7 +3477,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult(dict):
     @pulumi.getter(name="atTime")
     def at_time(self) -> _builtins.str:
         """
-        Time point. Format: `hours:minutes`.
+        (String) Time point. Format: `hours:minutes`.
         """
         return pulumi.get(self, "at_time")
 
@@ -2929,7 +3485,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult(dict):
     @pulumi.getter(name="maxReplicas")
     def max_replicas(self) -> _builtins.int:
         """
-        The maximum number of instances.
+        (Int) The maximum number of instances.
         """
         return pulumi.get(self, "max_replicas")
 
@@ -2937,7 +3493,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult(dict):
     @pulumi.getter(name="minReplicas")
     def min_replicas(self) -> _builtins.int:
         """
-        The minimum number of instances.
+        (Int) The minimum number of instances.
         """
         return pulumi.get(self, "min_replicas")
 
@@ -2945,7 +3501,7 @@ class GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult(dict):
     @pulumi.getter(name="targetReplicas")
     def target_replicas(self) -> _builtins.int:
         """
-        The number of target instances.
+        (Int) The number of target instances.
         """
         return pulumi.get(self, "target_replicas")
 
@@ -3008,56 +3564,60 @@ class GetApplicationsApplicationResult(dict):
                  war_start_options: _builtins.str,
                  web_container: _builtins.str):
         """
-        :param _builtins.str acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts.
-        :param _builtins.str acr_instance_id: The ID of the ACR EE instance.
-        :param _builtins.str app_description: Application description information. No more than 1024 characters.
+        :param _builtins.str acr_assume_role_arn: (String) The ARN of the RAM role required when pulling images across accounts.
+        :param _builtins.str acr_instance_id: (String) The ID of the ACR EE instance.
+        :param _builtins.str app_description: (String) Application description information. No more than 1024 characters.
         :param _builtins.str app_name: Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
-        :param _builtins.str application_id: The first ID of the resource.
-        :param _builtins.str command: Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
-        :param _builtins.str command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
-        :param _builtins.str config_map_mount_desc: ConfigMap mount description.
-        :param _builtins.int cpu: The CPU required for each instance, in millicores, cannot be 0.
-        :param _builtins.str create_time: Indicates That the Application of the Creation Time.
-        :param _builtins.str custom_host_alias: Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
-        :param _builtins.str edas_container_version: The operating environment used by the Pandora application.
-        :param _builtins.str envs: The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
-        :param _builtins.str id: The ID of the Application.
-        :param _builtins.str image_url: Mirror address. Only Image type applications can configure the mirror address.
-        :param _builtins.str jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
-        :param _builtins.str jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
-        :param _builtins.str jdk: The JDK version that the deployment package depends on. Image type applications are not supported.
-        :param _builtins.str liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        :param _builtins.int memory: The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
-        :param _builtins.int min_ready_instances: The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+        :param _builtins.str application_id: (String) The first ID of the resource.
+        :param _builtins.str command: (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+        :param _builtins.str command_args: (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+        :param _builtins.str config_map_mount_desc: (String) ConfigMap mount description.
+        :param _builtins.int cpu: (Int) The CPU required for each instance, in millicores, cannot be 0.
+        :param _builtins.str create_time: (String) Indicates That the Application of the Creation Time.
+        :param _builtins.str custom_host_alias: (String) Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
+        :param _builtins.str edas_container_version: (String) The operating environment used by the Pandora application.
+        :param _builtins.str envs: (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+        :param _builtins.str id: (String) The ID of the Application.
+        :param _builtins.str image_url: (String) Mirror address. Only Image type applications can configure the mirror address.
+        :param _builtins.str jar_start_args: (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
+        :param _builtins.str jar_start_options: (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
+        :param _builtins.str jdk: (String) The JDK version that the deployment package depends on. Image type applications are not supported.
+        :param _builtins.str liveness: (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+        :param _builtins.int memory: (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+        :param _builtins.int min_ready_instances: (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
         :param Sequence['GetApplicationsApplicationMountDescArgs'] mount_descs: Mount description information.
-        :param _builtins.str mount_host: Mount point of NAS in application VPC.
+        :param _builtins.str mount_host: (String) Mount point of NAS in application VPC.
         :param _builtins.str namespace_id: SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
-        :param _builtins.str nas_id: ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
-        :param _builtins.str oss_ak_id: OSS AccessKey ID.
-        :param _builtins.str oss_ak_secret: OSS  AccessKey Secret.
-        :param _builtins.str oss_mount_descs: OSS mount description information.
+        :param _builtins.str nas_id: (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+        :param _builtins.str oss_ak_id: (String) OSS AccessKey ID.
+        :param _builtins.str oss_ak_secret: (String) OSS  AccessKey Secret.
+        :param _builtins.str oss_mount_descs: (String) OSS mount description information.
         :param Sequence['GetApplicationsApplicationOssMountDetailArgs'] oss_mount_details: The OSS mount detail.
-        :param _builtins.str package_type: Application package type. Support FatJar, War and Image.
-        :param _builtins.str package_url: Deployment package address. Only FatJar or War type applications can configure the deployment package address.
-        :param _builtins.str package_version: The version number of the deployment package. Required when the Package Type is War and FatJar.
-        :param _builtins.str php_arms_config_location: The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
-        :param _builtins.str php_config: PHP configuration file content.
-        :param _builtins.str php_config_location: PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
-        :param _builtins.str post_start: Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
-        :param _builtins.str pre_stop: Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
-        :param _builtins.str readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
-        :param _builtins.int replicas: Initial number of instances.
-        :param _builtins.str security_group_id: Security group ID.
-        :param _builtins.str sls_configs: SLS  configuration.
-        :param _builtins.str status: The status of the resource.
-        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.int termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
-        :param _builtins.str timezone: Time zone, the default value is Asia/Shanghai.
-        :param _builtins.str tomcat_config: Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
-        :param _builtins.str vpc_id: The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str war_start_options: WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
-        :param _builtins.str web_container: The version of tomcat that the deployment package depends on. Image type applications are not supported.
+        :param _builtins.str package_type: (String) Application package type. Support FatJar, War and Image.
+        :param _builtins.str package_url: (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+        :param _builtins.str package_version: (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
+        :param _builtins.str php_arms_config_location: (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+        :param _builtins.str php_config: (String) PHP configuration file content.
+        :param _builtins.str php_config_location: (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+        :param _builtins.str post_start: (String) Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+        :param _builtins.str pre_stop: (String) Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+        :param _builtins.str readiness: (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.int replicas: (Int) Initial number of instances.
+        :param _builtins.str repo_name: (String) The repo name.
+        :param _builtins.str repo_namespace: (String) The repo namespace.
+        :param _builtins.str repo_origin_type: (String) The repo origin type.
+        :param _builtins.str security_group_id: (String) Security group ID.
+        :param _builtins.str sls_configs: (String) SLS  configuration.
+        :param _builtins.str status: The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
+        :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags to assign to the resource.
+        :param _builtins.int termination_grace_period_seconds: (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+        :param _builtins.str timezone: (String) Time zone, the default value is Asia/Shanghai.
+        :param _builtins.str tomcat_config: (String) Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+        :param _builtins.str vpc_id: (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str war_start_options: (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
+        :param _builtins.str web_container: (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
         """
         pulumi.set(__self__, "acr_assume_role_arn", acr_assume_role_arn)
         pulumi.set(__self__, "acr_instance_id", acr_instance_id)
@@ -3118,7 +3678,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="acrAssumeRoleArn")
     def acr_assume_role_arn(self) -> _builtins.str:
         """
-        The ARN of the RAM role required when pulling images across accounts.
+        (String) The ARN of the RAM role required when pulling images across accounts.
         """
         return pulumi.get(self, "acr_assume_role_arn")
 
@@ -3126,7 +3686,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="acrInstanceId")
     def acr_instance_id(self) -> _builtins.str:
         """
-        The ID of the ACR EE instance.
+        (String) The ID of the ACR EE instance.
         """
         return pulumi.get(self, "acr_instance_id")
 
@@ -3134,7 +3694,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="appDescription")
     def app_description(self) -> _builtins.str:
         """
-        Application description information. No more than 1024 characters.
+        (String) Application description information. No more than 1024 characters.
         """
         return pulumi.get(self, "app_description")
 
@@ -3150,7 +3710,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -3158,7 +3718,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def command(self) -> _builtins.str:
         """
-        Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+        (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
         """
         return pulumi.get(self, "command")
 
@@ -3166,7 +3726,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="commandArgs")
     def command_args(self) -> _builtins.str:
         """
-        Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+        (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
         """
         return pulumi.get(self, "command_args")
 
@@ -3174,7 +3734,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="configMapMountDesc")
     def config_map_mount_desc(self) -> _builtins.str:
         """
-        ConfigMap mount description.
+        (String) ConfigMap mount description.
         """
         return pulumi.get(self, "config_map_mount_desc")
 
@@ -3182,7 +3742,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The CPU required for each instance, in millicores, cannot be 0.
+        (Int) The CPU required for each instance, in millicores, cannot be 0.
         """
         return pulumi.get(self, "cpu")
 
@@ -3190,7 +3750,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Indicates That the Application of the Creation Time.
+        (String) Indicates That the Application of the Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -3198,7 +3758,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="customHostAlias")
     def custom_host_alias(self) -> _builtins.str:
         """
-        Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
+        (String) Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
         """
         return pulumi.get(self, "custom_host_alias")
 
@@ -3206,7 +3766,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="edasContainerVersion")
     def edas_container_version(self) -> _builtins.str:
         """
-        The operating environment used by the Pandora application.
+        (String) The operating environment used by the Pandora application.
         """
         return pulumi.get(self, "edas_container_version")
 
@@ -3214,7 +3774,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def envs(self) -> _builtins.str:
         """
-        The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+        (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
         """
         return pulumi.get(self, "envs")
 
@@ -3222,7 +3782,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Application.
+        (String) The ID of the Application.
         """
         return pulumi.get(self, "id")
 
@@ -3230,7 +3790,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="imageUrl")
     def image_url(self) -> _builtins.str:
         """
-        Mirror address. Only Image type applications can configure the mirror address.
+        (String) Mirror address. Only Image type applications can configure the mirror address.
         """
         return pulumi.get(self, "image_url")
 
@@ -3238,7 +3798,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="jarStartArgs")
     def jar_start_args(self) -> _builtins.str:
         """
-        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_args")
 
@@ -3246,7 +3806,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="jarStartOptions")
     def jar_start_options(self) -> _builtins.str:
         """
-        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_options")
 
@@ -3254,7 +3814,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def jdk(self) -> _builtins.str:
         """
-        The JDK version that the deployment package depends on. Image type applications are not supported.
+        (String) The JDK version that the deployment package depends on. Image type applications are not supported.
         """
         return pulumi.get(self, "jdk")
 
@@ -3262,7 +3822,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def liveness(self) -> _builtins.str:
         """
-        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+        (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
         """
         return pulumi.get(self, "liveness")
 
@@ -3270,7 +3830,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.int:
         """
-        The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+        (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
         """
         return pulumi.get(self, "memory")
 
@@ -3278,7 +3838,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="minReadyInstances")
     def min_ready_instances(self) -> _builtins.int:
         """
-        The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+        (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
         """
         return pulumi.get(self, "min_ready_instances")
 
@@ -3294,7 +3854,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="mountHost")
     def mount_host(self) -> _builtins.str:
         """
-        Mount point of NAS in application VPC.
+        (String) Mount point of NAS in application VPC.
         """
         return pulumi.get(self, "mount_host")
 
@@ -3310,7 +3870,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="nasId")
     def nas_id(self) -> _builtins.str:
         """
-        ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+        (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
         """
         return pulumi.get(self, "nas_id")
 
@@ -3318,7 +3878,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="ossAkId")
     def oss_ak_id(self) -> _builtins.str:
         """
-        OSS AccessKey ID.
+        (String) OSS AccessKey ID.
         """
         return pulumi.get(self, "oss_ak_id")
 
@@ -3326,7 +3886,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="ossAkSecret")
     def oss_ak_secret(self) -> _builtins.str:
         """
-        OSS  AccessKey Secret.
+        (String) OSS  AccessKey Secret.
         """
         return pulumi.get(self, "oss_ak_secret")
 
@@ -3334,7 +3894,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="ossMountDescs")
     def oss_mount_descs(self) -> _builtins.str:
         """
-        OSS mount description information.
+        (String) OSS mount description information.
         """
         return pulumi.get(self, "oss_mount_descs")
 
@@ -3350,7 +3910,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="packageType")
     def package_type(self) -> _builtins.str:
         """
-        Application package type. Support FatJar, War and Image.
+        (String) Application package type. Support FatJar, War and Image.
         """
         return pulumi.get(self, "package_type")
 
@@ -3358,7 +3918,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="packageUrl")
     def package_url(self) -> _builtins.str:
         """
-        Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+        (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
         """
         return pulumi.get(self, "package_url")
 
@@ -3366,7 +3926,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="packageVersion")
     def package_version(self) -> _builtins.str:
         """
-        The version number of the deployment package. Required when the Package Type is War and FatJar.
+        (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
         """
         return pulumi.get(self, "package_version")
 
@@ -3374,7 +3934,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="phpArmsConfigLocation")
     def php_arms_config_location(self) -> _builtins.str:
         """
-        The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+        (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
         """
         return pulumi.get(self, "php_arms_config_location")
 
@@ -3382,7 +3942,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="phpConfig")
     def php_config(self) -> _builtins.str:
         """
-        PHP configuration file content.
+        (String) PHP configuration file content.
         """
         return pulumi.get(self, "php_config")
 
@@ -3390,7 +3950,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="phpConfigLocation")
     def php_config_location(self) -> _builtins.str:
         """
-        PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+        (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
         """
         return pulumi.get(self, "php_config_location")
 
@@ -3398,7 +3958,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="postStart")
     def post_start(self) -> _builtins.str:
         """
-        Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+        (String) Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
         """
         return pulumi.get(self, "post_start")
 
@@ -3406,7 +3966,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="preStop")
     def pre_stop(self) -> _builtins.str:
         """
-        Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+        (String) Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
         """
         return pulumi.get(self, "pre_stop")
 
@@ -3414,43 +3974,55 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def readiness(self) -> _builtins.str:
         """
-        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
+        (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
         """
         return pulumi.get(self, "readiness")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID.
+        """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
     def replicas(self) -> _builtins.int:
         """
-        Initial number of instances.
+        (Int) Initial number of instances.
         """
         return pulumi.get(self, "replicas")
 
     @_builtins.property
     @pulumi.getter(name="repoName")
     def repo_name(self) -> _builtins.str:
+        """
+        (String) The repo name.
+        """
         return pulumi.get(self, "repo_name")
 
     @_builtins.property
     @pulumi.getter(name="repoNamespace")
     def repo_namespace(self) -> _builtins.str:
+        """
+        (String) The repo namespace.
+        """
         return pulumi.get(self, "repo_namespace")
 
     @_builtins.property
     @pulumi.getter(name="repoOriginType")
     def repo_origin_type(self) -> _builtins.str:
+        """
+        (String) The repo origin type.
+        """
         return pulumi.get(self, "repo_origin_type")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        Security group ID.
+        (String) Security group ID.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -3458,7 +4030,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="slsConfigs")
     def sls_configs(self) -> _builtins.str:
         """
-        SLS  configuration.
+        (String) SLS  configuration.
         """
         return pulumi.get(self, "sls_configs")
 
@@ -3466,7 +4038,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
         """
         return pulumi.get(self, "status")
 
@@ -3474,7 +4046,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -3482,7 +4054,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="terminationGracePeriodSeconds")
     def termination_grace_period_seconds(self) -> _builtins.int:
         """
-        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+        (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
         """
         return pulumi.get(self, "termination_grace_period_seconds")
 
@@ -3490,7 +4062,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def timezone(self) -> _builtins.str:
         """
-        Time zone, the default value is Asia/Shanghai.
+        (String) Time zone, the default value is Asia/Shanghai.
         """
         return pulumi.get(self, "timezone")
 
@@ -3498,7 +4070,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="tomcatConfig")
     def tomcat_config(self) -> _builtins.str:
         """
-        Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+        (String) Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
         """
         return pulumi.get(self, "tomcat_config")
 
@@ -3506,7 +4078,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
+        (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -3514,7 +4086,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -3522,7 +4094,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="warStartOptions")
     def war_start_options(self) -> _builtins.str:
         """
-        WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
+        (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
         """
         return pulumi.get(self, "war_start_options")
 
@@ -3530,7 +4102,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="webContainer")
     def web_container(self) -> _builtins.str:
         """
-        The version of tomcat that the deployment package depends on. Image type applications are not supported.
+        (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
         """
         return pulumi.get(self, "web_container")
 
@@ -3541,8 +4113,8 @@ class GetApplicationsApplicationMountDescResult(dict):
                  mount_path: _builtins.str,
                  nas_path: _builtins.str):
         """
-        :param _builtins.str mount_path: Container mount path.
-        :param _builtins.str nas_path: NAS relative file directory.
+        :param _builtins.str mount_path: (String) The Container mount path.
+        :param _builtins.str nas_path: (String) NAS relative file directory.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "nas_path", nas_path)
@@ -3551,7 +4123,7 @@ class GetApplicationsApplicationMountDescResult(dict):
     @pulumi.getter(name="mountPath")
     def mount_path(self) -> _builtins.str:
         """
-        Container mount path.
+        (String) The Container mount path.
         """
         return pulumi.get(self, "mount_path")
 
@@ -3559,7 +4131,7 @@ class GetApplicationsApplicationMountDescResult(dict):
     @pulumi.getter(name="nasPath")
     def nas_path(self) -> _builtins.str:
         """
-        NAS relative file directory.
+        (String) NAS relative file directory.
         """
         return pulumi.get(self, "nas_path")
 
@@ -3572,10 +4144,10 @@ class GetApplicationsApplicationOssMountDetailResult(dict):
                  mount_path: _builtins.str,
                  read_only: _builtins.bool):
         """
-        :param _builtins.str bucket_name: The name of the bucket.
-        :param _builtins.str bucket_path: The path of the bucket.
-        :param _builtins.str mount_path: The Container mount path.
-        :param _builtins.bool read_only: Whether the container path has readable permission to mount directory resources.
+        :param _builtins.str bucket_name: (String) The name of the bucket.
+        :param _builtins.str bucket_path: (String) The path of the bucket.
+        :param _builtins.str mount_path: (String) The Container mount path.
+        :param _builtins.bool read_only: (Bool) Whether the container path has readable permission to mount directory resources.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "bucket_path", bucket_path)
@@ -3586,7 +4158,7 @@ class GetApplicationsApplicationOssMountDetailResult(dict):
     @pulumi.getter(name="bucketName")
     def bucket_name(self) -> _builtins.str:
         """
-        The name of the bucket.
+        (String) The name of the bucket.
         """
         return pulumi.get(self, "bucket_name")
 
@@ -3594,7 +4166,7 @@ class GetApplicationsApplicationOssMountDetailResult(dict):
     @pulumi.getter(name="bucketPath")
     def bucket_path(self) -> _builtins.str:
         """
-        The path of the bucket.
+        (String) The path of the bucket.
         """
         return pulumi.get(self, "bucket_path")
 
@@ -3602,7 +4174,7 @@ class GetApplicationsApplicationOssMountDetailResult(dict):
     @pulumi.getter(name="mountPath")
     def mount_path(self) -> _builtins.str:
         """
-        The Container mount path.
+        (String) The Container mount path.
         """
         return pulumi.get(self, "mount_path")
 
@@ -3610,7 +4182,7 @@ class GetApplicationsApplicationOssMountDetailResult(dict):
     @pulumi.getter(name="readOnly")
     def read_only(self) -> _builtins.bool:
         """
-        Whether the container path has readable permission to mount directory resources.
+        (Bool) Whether the container path has readable permission to mount directory resources.
         """
         return pulumi.get(self, "read_only")
 
@@ -3626,13 +4198,13 @@ class GetConfigMapsMapResult(dict):
                  name: _builtins.str,
                  namespace_id: _builtins.str):
         """
-        :param _builtins.str config_map_id: The first ID of the resource.
-        :param _builtins.str create_time: The Creation Time of the ConfigMap.
-        :param _builtins.str data: ConfigMap instance data. The value's format is a `json` string
-        :param _builtins.str description: The Description of Config Map.
-        :param _builtins.str id: The ID of the Config Map.
-        :param _builtins.str name: ConfigMap instance name.
-        :param _builtins.str namespace_id: The NamespaceId of Config Maps.
+        :param _builtins.str config_map_id: (String) The first ID of the resource.
+        :param _builtins.str create_time: (String) The Creation Time of the ConfigMap.
+        :param _builtins.str data: (String) ConfigMap instance data. The value's format is a `json` string
+        :param _builtins.str description: (String) The Description of Config Map.
+        :param _builtins.str id: (String) The ID of the Config Map.
+        :param _builtins.str name: (String) ConfigMap instance name.
+        :param _builtins.str namespace_id: The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
         """
         pulumi.set(__self__, "config_map_id", config_map_id)
         pulumi.set(__self__, "create_time", create_time)
@@ -3646,7 +4218,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter(name="configMapId")
     def config_map_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "config_map_id")
 
@@ -3654,7 +4226,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Creation Time of the ConfigMap.
+        (String) The Creation Time of the ConfigMap.
         """
         return pulumi.get(self, "create_time")
 
@@ -3662,7 +4234,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter
     def data(self) -> _builtins.str:
         """
-        ConfigMap instance data. The value's format is a `json` string
+        (String) ConfigMap instance data. The value's format is a `json` string
         """
         return pulumi.get(self, "data")
 
@@ -3670,7 +4242,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Description of Config Map.
+        (String) The Description of Config Map.
         """
         return pulumi.get(self, "description")
 
@@ -3678,7 +4250,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Config Map.
+        (String) The ID of the Config Map.
         """
         return pulumi.get(self, "id")
 
@@ -3686,7 +4258,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        ConfigMap instance name.
+        (String) ConfigMap instance name.
         """
         return pulumi.get(self, "name")
 
@@ -3694,7 +4266,7 @@ class GetConfigMapsMapResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        The NamespaceId of Config Maps.
+        The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -3708,10 +4280,10 @@ class GetGreyTagRoutesRouteResult(dict):
                  id: _builtins.str,
                  sc_rules: Sequence['outputs.GetGreyTagRoutesRouteScRuleResult']):
         """
-        :param _builtins.str description: The description of GreyTagRoute.
+        :param _builtins.str description: (String) The description of GreyTagRoute.
         :param Sequence['GetGreyTagRoutesRouteDubboRuleArgs'] dubbo_rules: The grayscale rule created for Dubbo Application.
-        :param _builtins.str grey_tag_route_name: The name of GreyTagRoute.
-        :param _builtins.str id: The ID of the GreyTagRoute.
+        :param _builtins.str grey_tag_route_name: (String) The name of GreyTagRoute.
+        :param _builtins.str id: (String) The ID of the GreyTagRoute.
         :param Sequence['GetGreyTagRoutesRouteScRuleArgs'] sc_rules: The grayscale rule created for SpringCloud Application.
         """
         pulumi.set(__self__, "description", description)
@@ -3724,7 +4296,7 @@ class GetGreyTagRoutesRouteResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of GreyTagRoute.
+        (String) The description of GreyTagRoute.
         """
         return pulumi.get(self, "description")
 
@@ -3740,7 +4312,7 @@ class GetGreyTagRoutesRouteResult(dict):
     @pulumi.getter(name="greyTagRouteName")
     def grey_tag_route_name(self) -> _builtins.str:
         """
-        The name of GreyTagRoute.
+        (String) The name of GreyTagRoute.
         """
         return pulumi.get(self, "grey_tag_route_name")
 
@@ -3748,7 +4320,7 @@ class GetGreyTagRoutesRouteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the GreyTagRoute.
+        (String) The ID of the GreyTagRoute.
         """
         return pulumi.get(self, "id")
 
@@ -3771,12 +4343,12 @@ class GetGreyTagRoutesRouteDubboRuleResult(dict):
                  service_name: _builtins.str,
                  version: _builtins.str):
         """
-        :param _builtins.str condition: The conditional Patterns for Grayscale Rules.
-        :param _builtins.str group: The service group.
+        :param _builtins.str condition: (String) The Conditional Patterns for Grayscale Rules.
+        :param _builtins.str group: (String) The service group.
         :param Sequence['GetGreyTagRoutesRouteDubboRuleItemArgs'] items: A list of conditions items.
-        :param _builtins.str method_name: The method name
-        :param _builtins.str service_name: The service name.
-        :param _builtins.str version: The service version.
+        :param _builtins.str method_name: (String) The method name
+        :param _builtins.str service_name: (String) The service name.
+        :param _builtins.str version: (String) The service version.
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "group", group)
@@ -3789,7 +4361,7 @@ class GetGreyTagRoutesRouteDubboRuleResult(dict):
     @pulumi.getter
     def condition(self) -> _builtins.str:
         """
-        The conditional Patterns for Grayscale Rules.
+        (String) The Conditional Patterns for Grayscale Rules.
         """
         return pulumi.get(self, "condition")
 
@@ -3797,7 +4369,7 @@ class GetGreyTagRoutesRouteDubboRuleResult(dict):
     @pulumi.getter
     def group(self) -> _builtins.str:
         """
-        The service group.
+        (String) The service group.
         """
         return pulumi.get(self, "group")
 
@@ -3813,7 +4385,7 @@ class GetGreyTagRoutesRouteDubboRuleResult(dict):
     @pulumi.getter(name="methodName")
     def method_name(self) -> _builtins.str:
         """
-        The method name
+        (String) The method name
         """
         return pulumi.get(self, "method_name")
 
@@ -3821,7 +4393,7 @@ class GetGreyTagRoutesRouteDubboRuleResult(dict):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
         """
-        The service name.
+        (String) The service name.
         """
         return pulumi.get(self, "service_name")
 
@@ -3829,7 +4401,7 @@ class GetGreyTagRoutesRouteDubboRuleResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The service version.
+        (String) The service version.
         """
         return pulumi.get(self, "version")
 
@@ -3843,11 +4415,11 @@ class GetGreyTagRoutesRouteDubboRuleItemResult(dict):
                  operator: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str cond: The comparison operator.
-        :param _builtins.str expr: The parameter value gets the expression.
-        :param _builtins.int index: The parameter number.
-        :param _builtins.str operator: The operator.
-        :param _builtins.str value: The value of the parameter.
+        :param _builtins.str cond: (String) The comparison operator.
+        :param _builtins.str expr: (String) The parameter value gets the expression.
+        :param _builtins.int index: (Int) The parameter number.
+        :param _builtins.str operator: (String) The operator.
+        :param _builtins.str value: (String) The value of the parameter.
         """
         pulumi.set(__self__, "cond", cond)
         pulumi.set(__self__, "expr", expr)
@@ -3859,7 +4431,7 @@ class GetGreyTagRoutesRouteDubboRuleItemResult(dict):
     @pulumi.getter
     def cond(self) -> _builtins.str:
         """
-        The comparison operator.
+        (String) The comparison operator.
         """
         return pulumi.get(self, "cond")
 
@@ -3867,7 +4439,7 @@ class GetGreyTagRoutesRouteDubboRuleItemResult(dict):
     @pulumi.getter
     def expr(self) -> _builtins.str:
         """
-        The parameter value gets the expression.
+        (String) The parameter value gets the expression.
         """
         return pulumi.get(self, "expr")
 
@@ -3875,7 +4447,7 @@ class GetGreyTagRoutesRouteDubboRuleItemResult(dict):
     @pulumi.getter
     def index(self) -> _builtins.int:
         """
-        The parameter number.
+        (Int) The parameter number.
         """
         return pulumi.get(self, "index")
 
@@ -3883,7 +4455,7 @@ class GetGreyTagRoutesRouteDubboRuleItemResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        The operator.
+        (String) The operator.
         """
         return pulumi.get(self, "operator")
 
@@ -3891,7 +4463,7 @@ class GetGreyTagRoutesRouteDubboRuleItemResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the parameter.
+        (String) The value of the parameter.
         """
         return pulumi.get(self, "value")
 
@@ -3903,9 +4475,9 @@ class GetGreyTagRoutesRouteScRuleResult(dict):
                  items: Sequence['outputs.GetGreyTagRoutesRouteScRuleItemResult'],
                  path: _builtins.str):
         """
-        :param _builtins.str condition: The Conditional Patterns for Grayscale Rules.
+        :param _builtins.str condition: (String) The Conditional Patterns for Grayscale Rules.
         :param Sequence['GetGreyTagRoutesRouteScRuleItemArgs'] items: A list of conditions items.
-        :param _builtins.str path: The path corresponding to the grayscale rule.
+        :param _builtins.str path: (String) The path corresponding to the grayscale rule.
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "items", items)
@@ -3915,7 +4487,7 @@ class GetGreyTagRoutesRouteScRuleResult(dict):
     @pulumi.getter
     def condition(self) -> _builtins.str:
         """
-        The Conditional Patterns for Grayscale Rules.
+        (String) The Conditional Patterns for Grayscale Rules.
         """
         return pulumi.get(self, "condition")
 
@@ -3931,7 +4503,7 @@ class GetGreyTagRoutesRouteScRuleResult(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        The path corresponding to the grayscale rule.
+        (String) The path corresponding to the grayscale rule.
         """
         return pulumi.get(self, "path")
 
@@ -3945,11 +4517,11 @@ class GetGreyTagRoutesRouteScRuleItemResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str cond: The comparison operator.
-        :param _builtins.str name: The name of the parameter.
-        :param _builtins.str operator: The operator.
-        :param _builtins.str type: The Compare types.
-        :param _builtins.str value: The value of the parameter.
+        :param _builtins.str cond: (String) The comparison operator.
+        :param _builtins.str name: (String) The name of the parameter.
+        :param _builtins.str operator: (String) The operator.
+        :param _builtins.str type: (String) The Compare types.
+        :param _builtins.str value: (String) The value of the parameter.
         """
         pulumi.set(__self__, "cond", cond)
         pulumi.set(__self__, "name", name)
@@ -3961,7 +4533,7 @@ class GetGreyTagRoutesRouteScRuleItemResult(dict):
     @pulumi.getter
     def cond(self) -> _builtins.str:
         """
-        The comparison operator.
+        (String) The comparison operator.
         """
         return pulumi.get(self, "cond")
 
@@ -3969,7 +4541,7 @@ class GetGreyTagRoutesRouteScRuleItemResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the parameter.
+        (String) The name of the parameter.
         """
         return pulumi.get(self, "name")
 
@@ -3977,7 +4549,7 @@ class GetGreyTagRoutesRouteScRuleItemResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        The operator.
+        (String) The operator.
         """
         return pulumi.get(self, "operator")
 
@@ -3985,7 +4557,7 @@ class GetGreyTagRoutesRouteScRuleItemResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The Compare types.
+        (String) The Compare types.
         """
         return pulumi.get(self, "type")
 
@@ -3993,7 +4565,7 @@ class GetGreyTagRoutesRouteScRuleItemResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the parameter.
+        (String) The value of the parameter.
         """
         return pulumi.get(self, "value")
 
@@ -4010,14 +4582,14 @@ class GetIngressesIngressResult(dict):
                  namespace_id: _builtins.str,
                  slb_id: _builtins.str):
         """
-        :param _builtins.str cert_id: Cert Id.
-        :param _builtins.str default_rule: Default Rule.
-        :param _builtins.str description: Description.
-        :param _builtins.str id: The ID of the Ingress.
-        :param _builtins.str ingress_id: The first ID of the resource.
-        :param _builtins.int listener_port: SLB listening port.
-        :param _builtins.str namespace_id: The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
-        :param _builtins.str slb_id: SLB ID.
+        :param _builtins.str cert_id: (String) Cert Id.
+        :param _builtins.str default_rule: (String) Default Rule.
+        :param _builtins.str description: (String) Description.
+        :param _builtins.str id: (String) The ID of the Ingress.
+        :param _builtins.str ingress_id: (String) The first ID of the resource.
+        :param _builtins.int listener_port: (Int) SLB listening port.
+        :param _builtins.str namespace_id: The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
+        :param _builtins.str slb_id: (String) SLB ID.
         """
         pulumi.set(__self__, "cert_id", cert_id)
         pulumi.set(__self__, "default_rule", default_rule)
@@ -4032,7 +4604,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter(name="certId")
     def cert_id(self) -> _builtins.str:
         """
-        Cert Id.
+        (String) Cert Id.
         """
         return pulumi.get(self, "cert_id")
 
@@ -4040,7 +4612,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter(name="defaultRule")
     def default_rule(self) -> _builtins.str:
         """
-        Default Rule.
+        (String) Default Rule.
         """
         return pulumi.get(self, "default_rule")
 
@@ -4048,7 +4620,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description.
+        (String) Description.
         """
         return pulumi.get(self, "description")
 
@@ -4056,7 +4628,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ingress.
+        (String) The ID of the Ingress.
         """
         return pulumi.get(self, "id")
 
@@ -4064,7 +4636,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter(name="ingressId")
     def ingress_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ingress_id")
 
@@ -4072,7 +4644,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter(name="listenerPort")
     def listener_port(self) -> _builtins.int:
         """
-        SLB listening port.
+        (Int) SLB listening port.
         """
         return pulumi.get(self, "listener_port")
 
@@ -4080,7 +4652,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+        The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
         """
         return pulumi.get(self, "namespace_id")
 
@@ -4088,7 +4660,7 @@ class GetIngressesIngressResult(dict):
     @pulumi.getter(name="slbId")
     def slb_id(self) -> _builtins.str:
         """
-        SLB ID.
+        (String) SLB ID.
         """
         return pulumi.get(self, "slb_id")
 
@@ -4104,13 +4676,13 @@ class GetInstanceSpecificationsSpecificationResult(dict):
                  spec_info: _builtins.str,
                  version: _builtins.int):
         """
-        :param _builtins.int cpu: CPU Size, Specifications for Micronucleus.
-        :param _builtins.bool enable: Whether the instance is available. The value description is as follows:
-        :param _builtins.str id: The ID of the Instance Specification.
-        :param _builtins.str instance_specification_id: The first ID of the resource.
-        :param _builtins.int memory: The Memory specifications for the MB.
-        :param _builtins.str spec_info: The specification configuration name.
-        :param _builtins.int version: The specification configuration version.
+        :param _builtins.int cpu: (Int) CPU Size, Specifications for Micronucleus.
+        :param _builtins.bool enable: (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
+        :param _builtins.str id: (String) The ID of the Instance Specification.
+        :param _builtins.str instance_specification_id: (String) The first ID of the resource.
+        :param _builtins.int memory: (Int) The Memory specifications for the MB.
+        :param _builtins.str spec_info: (String) The specification configuration name.
+        :param _builtins.int version: (Int) The specification configuration version.
         """
         pulumi.set(__self__, "cpu", cpu)
         pulumi.set(__self__, "enable", enable)
@@ -4124,7 +4696,7 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        CPU Size, Specifications for Micronucleus.
+        (Int) CPU Size, Specifications for Micronucleus.
         """
         return pulumi.get(self, "cpu")
 
@@ -4132,7 +4704,7 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether the instance is available. The value description is as follows:
+        (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
         """
         return pulumi.get(self, "enable")
 
@@ -4140,7 +4712,7 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance Specification.
+        (String) The ID of the Instance Specification.
         """
         return pulumi.get(self, "id")
 
@@ -4148,7 +4720,7 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter(name="instanceSpecificationId")
     def instance_specification_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "instance_specification_id")
 
@@ -4156,7 +4728,7 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.int:
         """
-        The Memory specifications for the MB.
+        (Int) The Memory specifications for the MB.
         """
         return pulumi.get(self, "memory")
 
@@ -4164,7 +4736,7 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter(name="specInfo")
     def spec_info(self) -> _builtins.str:
         """
-        The specification configuration name.
+        (String) The specification configuration name.
         """
         return pulumi.get(self, "spec_info")
 
@@ -4172,9 +4744,122 @@ class GetInstanceSpecificationsSpecificationResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.int:
         """
-        The specification configuration version.
+        (Int) The specification configuration version.
         """
         return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetLoadBalancerNlbInstanceResult(dict):
+    def __init__(__self__, *,
+                 created_by_sae: _builtins.bool,
+                 dns_name: _builtins.str,
+                 listeners: Sequence['outputs.GetLoadBalancerNlbInstanceListenerResult'],
+                 nlb_id: _builtins.str):
+        """
+        :param _builtins.bool created_by_sae: (Boolean) Whether the NLB instance is created by SAE.
+        :param _builtins.str dns_name: (String) The DNS name of the NLB instance.
+        :param Sequence['GetLoadBalancerNlbInstanceListenerArgs'] listeners: (List) The listeners of the NLB instance. See `listeners` below.
+        :param _builtins.str nlb_id: (String) The ID of the NLB instance.
+        """
+        pulumi.set(__self__, "created_by_sae", created_by_sae)
+        pulumi.set(__self__, "dns_name", dns_name)
+        pulumi.set(__self__, "listeners", listeners)
+        pulumi.set(__self__, "nlb_id", nlb_id)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBySae")
+    def created_by_sae(self) -> _builtins.bool:
+        """
+        (Boolean) Whether the NLB instance is created by SAE.
+        """
+        return pulumi.get(self, "created_by_sae")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsName")
+    def dns_name(self) -> _builtins.str:
+        """
+        (String) The DNS name of the NLB instance.
+        """
+        return pulumi.get(self, "dns_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def listeners(self) -> Sequence['outputs.GetLoadBalancerNlbInstanceListenerResult']:
+        """
+        (List) The listeners of the NLB instance. See `listeners` below.
+        """
+        return pulumi.get(self, "listeners")
+
+    @_builtins.property
+    @pulumi.getter(name="nlbId")
+    def nlb_id(self) -> _builtins.str:
+        """
+        (String) The ID of the NLB instance.
+        """
+        return pulumi.get(self, "nlb_id")
+
+
+@pulumi.output_type
+class GetLoadBalancerNlbInstanceListenerResult(dict):
+    def __init__(__self__, *,
+                 cert_ids: _builtins.str,
+                 port: _builtins.int,
+                 protocol: _builtins.str,
+                 status: _builtins.str,
+                 target_port: _builtins.int):
+        """
+        :param _builtins.str cert_ids: (String) The IDs of the server certificates, separated by commas (`,`).
+        :param _builtins.int port: (Int) The frontend port of the listener.
+        :param _builtins.str protocol: (String) The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+        :param _builtins.str status: (String) The status of the listener. Valid values: `Creating`, `Configuring`, `Bounded`, `Unbinding`, `Failed`.
+        :param _builtins.int target_port: (Int) The backend port of the listener.
+        """
+        pulumi.set(__self__, "cert_ids", cert_ids)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "protocol", protocol)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "target_port", target_port)
+
+    @_builtins.property
+    @pulumi.getter(name="certIds")
+    def cert_ids(self) -> _builtins.str:
+        """
+        (String) The IDs of the server certificates, separated by commas (`,`).
+        """
+        return pulumi.get(self, "cert_ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        (Int) The frontend port of the listener.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> _builtins.str:
+        """
+        (String) The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the listener. Valid values: `Creating`, `Configuring`, `Bounded`, `Unbinding`, `Failed`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="targetPort")
+    def target_port(self) -> _builtins.int:
+        """
+        (Int) The backend port of the listener.
+        """
+        return pulumi.get(self, "target_port")
 
 
 @pulumi.output_type
@@ -4185,10 +4870,10 @@ class GetNamespacesNamespaceResult(dict):
                  namespace_id: _builtins.str,
                  namespace_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Namespace.
-        :param _builtins.str namespace_description: The Description of Namespace.
-        :param _builtins.str namespace_id: The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
-        :param _builtins.str namespace_name: The Name of Namespace.
+        :param _builtins.str id: (String) The ID of the Namespace.
+        :param _builtins.str namespace_description: (String) The Description of Namespace.
+        :param _builtins.str namespace_id: (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+        :param _builtins.str namespace_name: (String) The Name of Namespace.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "namespace_description", namespace_description)
@@ -4199,7 +4884,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Namespace.
+        (String) The ID of the Namespace.
         """
         return pulumi.get(self, "id")
 
@@ -4207,7 +4892,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceDescription")
     def namespace_description(self) -> _builtins.str:
         """
-        The Description of Namespace.
+        (String) The Description of Namespace.
         """
         return pulumi.get(self, "namespace_description")
 
@@ -4215,7 +4900,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+        (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -4223,7 +4908,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
         """
-        The Name of Namespace.
+        (String) The Name of Namespace.
         """
         return pulumi.get(self, "namespace_name")
 

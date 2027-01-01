@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.PolarDB
     /// <summary>
     /// Provides a PolarDB account privilege resource and used to grant several database some access privilege. A database can be granted by multiple account.
     /// 
-    /// &gt; **NOTE:** Available in v1.67.0+.
+    /// &gt; **NOTE:** Available since v1.67.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> AccountName { get; private set; } = null!;
 
         /// <summary>
-        /// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        /// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         /// </summary>
         [Output("accountPrivilege")]
         public Output<string?> Privilege { get; private set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> AccountName { get; set; } = null!;
 
         /// <summary>
-        /// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        /// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         /// </summary>
         [Input("accountPrivilege")]
         public Input<string>? Privilege { get; set; }
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? AccountName { get; set; }
 
         /// <summary>
-        /// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        /// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         /// </summary>
         [Input("accountPrivilege")]
         public Input<string>? Privilege { get; set; }

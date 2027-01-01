@@ -32,7 +32,7 @@ class _KvAccountState:
         """
         Input properties used for looking up and filtering KvAccount resources.
 
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -41,7 +41,7 @@ class _KvAccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -86,7 +86,7 @@ class KvAccount(pulumi.CustomResource):
         ESA Kv Account can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_esa_kv_account.example 
+        $ terraform import alicloud_esa_kv_account.example
         ```
 
 
@@ -128,7 +128,7 @@ class KvAccount(pulumi.CustomResource):
         ESA Kv Account can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_esa_kv_account.example 
+        $ terraform import alicloud_esa_kv_account.example
         ```
 
 
@@ -175,7 +175,7 @@ class KvAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -196,7 +196,7 @@ class KvAccount(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

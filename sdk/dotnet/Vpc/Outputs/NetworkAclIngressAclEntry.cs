@@ -23,7 +23,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string? EntryType;
         /// <summary>
-        /// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        /// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         /// </summary>
         public readonly string? IpVersion;
         /// <summary>

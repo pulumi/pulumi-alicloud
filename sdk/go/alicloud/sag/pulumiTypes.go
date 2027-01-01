@@ -14,9 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetAclsAcl struct {
-	// The ID of the ACL. For example "acl-xxx".
+	// (String) The ID of the ACL. For example "acl-xxx".
 	Id string `pulumi:"id"`
-	// The name of the Acl.
+	// (String) The name of the Acl.
 	Name string `pulumi:"name"`
 }
 
@@ -32,9 +32,9 @@ type GetAclsAclInput interface {
 }
 
 type GetAclsAclArgs struct {
-	// The ID of the ACL. For example "acl-xxx".
+	// (String) The ID of the ACL. For example "acl-xxx".
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Acl.
+	// (String) The name of the Acl.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -89,12 +89,12 @@ func (o GetAclsAclOutput) ToGetAclsAclOutputWithContext(ctx context.Context) Get
 	return o
 }
 
-// The ID of the ACL. For example "acl-xxx".
+// (String) The ID of the ACL. For example "acl-xxx".
 func (o GetAclsAclOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Acl.
+// (String) The name of the Acl.
 func (o GetAclsAclOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -120,37 +120,37 @@ func (o GetAclsAclArrayOutput) Index(i pulumi.IntInput) GetAclsAclOutput {
 }
 
 type GetSmartagFlowLogsLog struct {
-	// The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+	// (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
 	ActiveAging int `pulumi:"activeAging"`
 	// The description of the flow log.
 	Description string `pulumi:"description"`
-	// The ID of the flow log.
+	// (String) The ID of the flow log.
 	FlowLogId string `pulumi:"flowLogId"`
-	// The name of the flow log.
+	// (String) The name of the flow log.
 	FlowLogName string `pulumi:"flowLogName"`
-	// The ID of the Flow Log.
+	// (String) The ID of the Flow Log.
 	Id string `pulumi:"id"`
-	// The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+	// (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
 	InactiveAging int `pulumi:"inactiveAging"`
-	// The name of the Log Service Logstore.
+	// (String) The name of the Log Service Logstore.
 	LogstoreName string `pulumi:"logstoreName"`
-	// The IP address of the NetFlow collector where the flow log is stored.
+	// (String) The IP address of the NetFlow collector where the flow log is stored.
 	NetflowServerIp string `pulumi:"netflowServerIp"`
-	// The port of the NetFlow collector. Default value: 9995.
+	// (Int) The port of the NetFlow collector. Default value: `9995`.
 	NetflowServerPort int `pulumi:"netflowServerPort"`
-	// The NetFlow version. Default value: V9.
+	// (String) The NetFlow version. Default value: `V9`.
 	NetflowVersion string `pulumi:"netflowVersion"`
-	// The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+	// (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
 	OutputType string `pulumi:"outputType"`
-	// The name of the Log Service project.
+	// (String) The name of the Log Service project.
 	ProjectName string `pulumi:"projectName"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The ID of the region where Log Service is deployed.
+	// (String) The ID of the region where Log Service is deployed.
 	SlsRegionId string `pulumi:"slsRegionId"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status string `pulumi:"status"`
-	// The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+	// (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
 	TotalSagNum int `pulumi:"totalSagNum"`
 }
 
@@ -166,37 +166,37 @@ type GetSmartagFlowLogsLogInput interface {
 }
 
 type GetSmartagFlowLogsLogArgs struct {
-	// The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+	// (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
 	ActiveAging pulumi.IntInput `pulumi:"activeAging"`
 	// The description of the flow log.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the flow log.
+	// (String) The ID of the flow log.
 	FlowLogId pulumi.StringInput `pulumi:"flowLogId"`
-	// The name of the flow log.
+	// (String) The name of the flow log.
 	FlowLogName pulumi.StringInput `pulumi:"flowLogName"`
-	// The ID of the Flow Log.
+	// (String) The ID of the Flow Log.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+	// (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
 	InactiveAging pulumi.IntInput `pulumi:"inactiveAging"`
-	// The name of the Log Service Logstore.
+	// (String) The name of the Log Service Logstore.
 	LogstoreName pulumi.StringInput `pulumi:"logstoreName"`
-	// The IP address of the NetFlow collector where the flow log is stored.
+	// (String) The IP address of the NetFlow collector where the flow log is stored.
 	NetflowServerIp pulumi.StringInput `pulumi:"netflowServerIp"`
-	// The port of the NetFlow collector. Default value: 9995.
+	// (Int) The port of the NetFlow collector. Default value: `9995`.
 	NetflowServerPort pulumi.IntInput `pulumi:"netflowServerPort"`
-	// The NetFlow version. Default value: V9.
+	// (String) The NetFlow version. Default value: `V9`.
 	NetflowVersion pulumi.StringInput `pulumi:"netflowVersion"`
-	// The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+	// (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
 	OutputType pulumi.StringInput `pulumi:"outputType"`
-	// The name of the Log Service project.
+	// (String) The name of the Log Service project.
 	ProjectName pulumi.StringInput `pulumi:"projectName"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The ID of the region where Log Service is deployed.
+	// (String) The ID of the region where Log Service is deployed.
 	SlsRegionId pulumi.StringInput `pulumi:"slsRegionId"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+	// (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
 	TotalSagNum pulumi.IntInput `pulumi:"totalSagNum"`
 }
 
@@ -251,7 +251,7 @@ func (o GetSmartagFlowLogsLogOutput) ToGetSmartagFlowLogsLogOutputWithContext(ct
 	return o
 }
 
-// The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+// (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
 func (o GetSmartagFlowLogsLogOutput) ActiveAging() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) int { return v.ActiveAging }).(pulumi.IntOutput)
 }
@@ -261,72 +261,72 @@ func (o GetSmartagFlowLogsLogOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the flow log.
+// (String) The ID of the flow log.
 func (o GetSmartagFlowLogsLogOutput) FlowLogId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.FlowLogId }).(pulumi.StringOutput)
 }
 
-// The name of the flow log.
+// (String) The name of the flow log.
 func (o GetSmartagFlowLogsLogOutput) FlowLogName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.FlowLogName }).(pulumi.StringOutput)
 }
 
-// The ID of the Flow Log.
+// (String) The ID of the Flow Log.
 func (o GetSmartagFlowLogsLogOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+// (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
 func (o GetSmartagFlowLogsLogOutput) InactiveAging() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) int { return v.InactiveAging }).(pulumi.IntOutput)
 }
 
-// The name of the Log Service Logstore.
+// (String) The name of the Log Service Logstore.
 func (o GetSmartagFlowLogsLogOutput) LogstoreName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.LogstoreName }).(pulumi.StringOutput)
 }
 
-// The IP address of the NetFlow collector where the flow log is stored.
+// (String) The IP address of the NetFlow collector where the flow log is stored.
 func (o GetSmartagFlowLogsLogOutput) NetflowServerIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.NetflowServerIp }).(pulumi.StringOutput)
 }
 
-// The port of the NetFlow collector. Default value: 9995.
+// (Int) The port of the NetFlow collector. Default value: `9995`.
 func (o GetSmartagFlowLogsLogOutput) NetflowServerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) int { return v.NetflowServerPort }).(pulumi.IntOutput)
 }
 
-// The NetFlow version. Default value: V9.
+// (String) The NetFlow version. Default value: `V9`.
 func (o GetSmartagFlowLogsLogOutput) NetflowVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.NetflowVersion }).(pulumi.StringOutput)
 }
 
-// The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+// (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
 func (o GetSmartagFlowLogsLogOutput) OutputType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.OutputType }).(pulumi.StringOutput)
 }
 
-// The name of the Log Service project.
+// (String) The name of the Log Service project.
 func (o GetSmartagFlowLogsLogOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetSmartagFlowLogsLogOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the region where Log Service is deployed.
+// (String) The ID of the region where Log Service is deployed.
 func (o GetSmartagFlowLogsLogOutput) SlsRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.SlsRegionId }).(pulumi.StringOutput)
 }
 
-// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 func (o GetSmartagFlowLogsLogOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+// (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
 func (o GetSmartagFlowLogsLogOutput) TotalSagNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsLog) int { return v.TotalSagNum }).(pulumi.IntOutput)
 }

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetScalingGroupsResult {
     /**
-     * @return A list of scaling groups. Each element contains the following attributes:
+     * @return A list of scaling groups.
      * 
      */
     private List<GetScalingGroupsGroup> groups;
@@ -25,13 +25,13 @@ public final class GetScalingGroupsResult {
      */
     private String id;
     /**
-     * @return A list of scaling group ids.
+     * @return (List) A list of scaling group ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of scaling group names.
+     * @return (List) A list of scaling group names.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetScalingGroupsResult {
 
     private GetScalingGroupsResult() {}
     /**
-     * @return A list of scaling groups. Each element contains the following attributes:
+     * @return A list of scaling groups.
      * 
      */
     public List<GetScalingGroupsGroup> groups() {
@@ -53,7 +53,7 @@ public final class GetScalingGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of scaling group ids.
+     * @return (List) A list of scaling group ids.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetScalingGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of scaling group names.
+     * @return (List) A list of scaling group names.
      * 
      */
     public List<String> names() {

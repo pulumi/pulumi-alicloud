@@ -107,9 +107,13 @@ import * as utilities from "../utilities";
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
- * ## Ignoring Changes to tags and userData
+ * ## Import
  *
- * > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ignoreChanges` to create a  a autoscaler group, then ignore any changes to that tags and userData caused externally (e.g. Application Autoscaling).
+ * Cs Kubernetes Autoscaler can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler example <id>
+ * ```
  */
 export class KubernetesAutoscaler extends pulumi.CustomResource {
     /**
@@ -155,11 +159,11 @@ export class KubernetesAutoscaler extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * The coolDownDuration option of cluster-autoscaler.
+     * The `coolDownDuration` option of cluster-autoscaler.
      */
     declare public readonly coolDownDuration: pulumi.Output<string>;
     /**
-     * The deferScaleInDuration option of cluster-autoscaler.
+     * The `deferScaleInDuration` option of cluster-autoscaler.
      */
     declare public readonly deferScaleInDuration: pulumi.Output<string>;
     /**
@@ -167,7 +171,7 @@ export class KubernetesAutoscaler extends pulumi.CustomResource {
      */
     declare public readonly nodepools: pulumi.Output<outputs.cs.KubernetesAutoscalerNodepool[] | undefined>;
     /**
-     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      */
     declare public readonly useEcsRamRoleToken: pulumi.Output<boolean | undefined>;
     /**
@@ -229,11 +233,11 @@ export interface KubernetesAutoscalerState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The coolDownDuration option of cluster-autoscaler.
+     * The `coolDownDuration` option of cluster-autoscaler.
      */
     coolDownDuration?: pulumi.Input<string | undefined>;
     /**
-     * The deferScaleInDuration option of cluster-autoscaler.
+     * The `deferScaleInDuration` option of cluster-autoscaler.
      */
     deferScaleInDuration?: pulumi.Input<string | undefined>;
     /**
@@ -241,7 +245,7 @@ export interface KubernetesAutoscalerState {
      */
     nodepools?: pulumi.Input<pulumi.Input<inputs.cs.KubernetesAutoscalerNodepool>[] | undefined>;
     /**
-     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      */
     useEcsRamRoleToken?: pulumi.Input<boolean | undefined>;
     /**
@@ -259,11 +263,11 @@ export interface KubernetesAutoscalerArgs {
      */
     clusterId: pulumi.Input<string>;
     /**
-     * The coolDownDuration option of cluster-autoscaler.
+     * The `coolDownDuration` option of cluster-autoscaler.
      */
     coolDownDuration: pulumi.Input<string>;
     /**
-     * The deferScaleInDuration option of cluster-autoscaler.
+     * The `deferScaleInDuration` option of cluster-autoscaler.
      */
     deferScaleInDuration: pulumi.Input<string>;
     /**
@@ -271,7 +275,7 @@ export interface KubernetesAutoscalerArgs {
      */
     nodepools?: pulumi.Input<pulumi.Input<inputs.cs.KubernetesAutoscalerNodepool>[] | undefined>;
     /**
-     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      */
     useEcsRamRoleToken?: pulumi.Input<boolean | undefined>;
     /**

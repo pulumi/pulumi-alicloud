@@ -204,6 +204,14 @@ class NetworkAclEntries(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Network Acl Entries can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:vpc/networkAclEntries:NetworkAclEntries example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -279,6 +287,14 @@ class NetworkAclEntries(pulumi.CustomResource):
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Import
+
+        Network Acl Entries can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:vpc/networkAclEntries:NetworkAclEntries example <id>
+        ```
 
 
         :param str resource_name: The name of the resource.

@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        /// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         /// </summary>
         [Output("healthCheckInterval")]
         public Output<int?> HealthCheckInterval { get; private set; } = null!;
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> HealthCheckTargetIp { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        /// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         /// </summary>
         [Output("healthyThreshold")]
         public Output<int?> HealthyThreshold { get; private set; } = null!;
@@ -146,8 +146,6 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The ID of the region to which the VBR belongs.
-        /// 
-        /// -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
         /// </summary>
         [Output("vbrInstanceRegionId")]
         public Output<string> VbrInstanceRegionId { get; private set; } = null!;
@@ -205,7 +203,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string> CenId { get; set; } = null!;
 
         /// <summary>
-        /// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        /// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         /// </summary>
         [Input("healthCheckInterval")]
         public Input<int>? HealthCheckInterval { get; set; }
@@ -223,7 +221,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string> HealthCheckTargetIp { get; set; } = null!;
 
         /// <summary>
-        /// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        /// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         /// </summary>
         [Input("healthyThreshold")]
         public Input<int>? HealthyThreshold { get; set; }
@@ -242,8 +240,6 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The ID of the region to which the VBR belongs.
-        /// 
-        /// -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
         /// </summary>
         [Input("vbrInstanceRegionId", required: true)]
         public Input<string> VbrInstanceRegionId { get; set; } = null!;
@@ -263,7 +259,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        /// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         /// </summary>
         [Input("healthCheckInterval")]
         public Input<int>? HealthCheckInterval { get; set; }
@@ -281,7 +277,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? HealthCheckTargetIp { get; set; }
 
         /// <summary>
-        /// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        /// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         /// </summary>
         [Input("healthyThreshold")]
         public Input<int>? HealthyThreshold { get; set; }
@@ -300,8 +296,6 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The ID of the region to which the VBR belongs.
-        /// 
-        /// -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
         /// </summary>
         [Input("vbrInstanceRegionId")]
         public Input<string>? VbrInstanceRegionId { get; set; }

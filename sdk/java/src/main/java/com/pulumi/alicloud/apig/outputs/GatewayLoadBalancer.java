@@ -15,42 +15,42 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayLoadBalancer {
     /**
-     * @return The address of the load balancer for the gateway.
+     * @return (String) The address of the load balancer for the gateway.
      * 
      */
     private @Nullable String address;
     /**
-     * @return The IP version of the load balancer.
+     * @return (String) The IP version of the load balancer.
      * 
      */
     private @Nullable String addressIpVersion;
     /**
-     * @return The load balancer address type.
+     * @return (String) The load balancer address type.
      * 
      */
     private @Nullable String addressType;
     /**
-     * @return Indicates whether this is the default ingress address of the gateway.
+     * @return (Bool) Indicates whether this is the default ingress address of the gateway.
      * 
      */
     private @Nullable Boolean gatewayDefault;
     /**
-     * @return The list of IPv4 addresses.
+     * @return (List) The list of IPv4 addresses.
      * 
      */
     private @Nullable List<String> ipv4Addresses;
     /**
-     * @return The list of IPv6 addresses.
+     * @return (List) The list of IPv6 addresses.
      * 
      */
     private @Nullable List<String> ipv6Addresses;
     /**
-     * @return The ID of the load balancer associated with the gateway.
+     * @return (String) The ID of the load balancer associated with the gateway.
      * 
      */
     private @Nullable String loadBalancerId;
     /**
-     * @return The load balancing provisioning mode for the gateway.
+     * @return (String) The load balancing provisioning mode for the gateway.
      * 
      */
     private @Nullable String mode;
@@ -60,68 +60,68 @@ public final class GatewayLoadBalancer {
      */
     private @Nullable List<GatewayLoadBalancerPort> ports;
     /**
-     * @return The status of the gateway.
+     * @return (String) The status of the load balancer.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The type of the load balancer.
+     * @return (String) The type of the load balancer.
      * 
      */
     private @Nullable String type;
 
     private GatewayLoadBalancer() {}
     /**
-     * @return The address of the load balancer for the gateway.
+     * @return (String) The address of the load balancer for the gateway.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return The IP version of the load balancer.
+     * @return (String) The IP version of the load balancer.
      * 
      */
     public Optional<String> addressIpVersion() {
         return Optional.ofNullable(this.addressIpVersion);
     }
     /**
-     * @return The load balancer address type.
+     * @return (String) The load balancer address type.
      * 
      */
     public Optional<String> addressType() {
         return Optional.ofNullable(this.addressType);
     }
     /**
-     * @return Indicates whether this is the default ingress address of the gateway.
+     * @return (Bool) Indicates whether this is the default ingress address of the gateway.
      * 
      */
     public Optional<Boolean> gatewayDefault() {
         return Optional.ofNullable(this.gatewayDefault);
     }
     /**
-     * @return The list of IPv4 addresses.
+     * @return (List) The list of IPv4 addresses.
      * 
      */
     public List<String> ipv4Addresses() {
         return this.ipv4Addresses == null ? List.of() : this.ipv4Addresses;
     }
     /**
-     * @return The list of IPv6 addresses.
+     * @return (List) The list of IPv6 addresses.
      * 
      */
     public List<String> ipv6Addresses() {
         return this.ipv6Addresses == null ? List.of() : this.ipv6Addresses;
     }
     /**
-     * @return The ID of the load balancer associated with the gateway.
+     * @return (String) The ID of the load balancer associated with the gateway.
      * 
      */
     public Optional<String> loadBalancerId() {
         return Optional.ofNullable(this.loadBalancerId);
     }
     /**
-     * @return The load balancing provisioning mode for the gateway.
+     * @return (String) The load balancing provisioning mode for the gateway.
      * 
      */
     public Optional<String> mode() {
@@ -135,14 +135,14 @@ public final class GatewayLoadBalancer {
         return this.ports == null ? List.of() : this.ports;
     }
     /**
-     * @return The status of the gateway.
+     * @return (String) The status of the load balancer.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The type of the load balancer.
+     * @return (String) The type of the load balancer.
      * 
      */
     public Optional<String> type() {

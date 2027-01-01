@@ -42,14 +42,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      * 
      */
     @Import(name="creditSpecification")
     private @Nullable Output<String> creditSpecification;
 
     /**
-     * @return Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * @return Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
      * 
      */
     public Optional<Output<String>> creditSpecification() {
@@ -102,14 +102,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+     * @return Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -132,14 +132,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      * 
      */
     @Import(name="forceDelete")
     private @Nullable Output<Boolean> forceDelete;
 
     /**
-     * @return The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+     * @return The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> forceDelete() {
@@ -162,14 +162,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      * 
      */
     @Import(name="httpEndpoint")
     private @Nullable Output<String> httpEndpoint;
 
     /**
-     * @return Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * @return Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
      * 
      */
     public Optional<Output<String>> httpEndpoint() {
@@ -207,14 +207,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     @Import(name="imageOptionsLoginAsNonRoot")
     private @Nullable Output<Boolean> imageOptionsLoginAsNonRoot;
 
     /**
-     * @return Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+     * @return Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> imageOptionsLoginAsNonRoot() {
@@ -258,14 +258,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Name of an ECS instance. Default to &#34;ESS-Instance&#34;. It is valid from version 1.7.1.
+     * Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      * 
      */
     @Import(name="instanceName")
     private @Nullable Output<String> instanceName;
 
     /**
-     * @return Name of an ECS instance. Default to &#34;ESS-Instance&#34;. It is valid from version 1.7.1.
+     * @return Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
      * 
      */
     public Optional<Output<String>> instanceName() {
@@ -288,14 +288,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Resource type of an ECS instance.
+     * Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return Resource type of an ECS instance.
+     * @return Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -303,14 +303,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      * 
      */
     @Import(name="instanceTypeOverrides")
     private @Nullable Output<List<ScalingConfigurationInstanceTypeOverrideArgs>> instanceTypeOverrides;
 
     /**
-     * @return specify the weight of instance type.  See `instanceTypeOverride` below for details.
+     * @return specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
      * 
      */
     public Optional<Output<List<ScalingConfigurationInstanceTypeOverrideArgs>>> instanceTypeOverrides() {
@@ -318,14 +318,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Resource types of an ECS instance.
+     * Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      * 
      */
     @Import(name="instanceTypes")
     private @Nullable Output<List<String>> instanceTypes;
 
     /**
-     * @return Resource types of an ECS instance.
+     * @return Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
      * 
      */
     public Optional<Output<List<String>>> instanceTypes() {
@@ -333,14 +333,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return Network billing type, Values: PayByBandwidth or PayByTraffic.
+     * @return Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -399,14 +399,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Whether to use outdated instance type. Default to false.
+     * Whether to use outdated instance type. Default to `false`.
      * 
      */
     @Import(name="isOutdated")
     private @Nullable Output<Boolean> isOutdated;
 
     /**
-     * @return Whether to use outdated instance type. Default to false.
+     * @return Whether to use outdated instance type. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> isOutdated() {
@@ -459,14 +459,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      * 
      */
     @Import(name="networkInterfaces")
     private @Nullable Output<List<ScalingConfigurationNetworkInterfaceArgs>> networkInterfaces;
 
     /**
-     * @return Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+     * @return Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
      * 
      */
     public Optional<Output<List<ScalingConfigurationNetworkInterfaceArgs>>> networkInterfaces() {
@@ -474,14 +474,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Indicates whether to overwrite the existing data. Default to false.
+     * Indicates whether to overwrite the existing data. Default to `false`.
      * 
      */
     @Import(name="override")
     private @Nullable Output<Boolean> override;
 
     /**
-     * @return Indicates whether to overwrite the existing data. Default to false.
+     * @return Indicates whether to overwrite the existing data. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> override() {
@@ -504,14 +504,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      * 
      */
     @Import(name="passwordInherit")
     private @Nullable Output<Boolean> passwordInherit;
 
     /**
-     * @return Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+     * @return Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> passwordInherit() {
@@ -534,14 +534,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      * 
      */
     @Import(name="resourcePoolOptionsPrivatePoolIds")
     private @Nullable Output<List<String>> resourcePoolOptionsPrivatePoolIds;
 
     /**
-     * @return Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+     * @return Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
      * 
      */
     public Optional<Output<List<String>>> resourcePoolOptionsPrivatePoolIds() {
@@ -549,14 +549,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      * 
      */
     @Import(name="resourcePoolOptionsPrivatePoolTags")
     private @Nullable Output<List<ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs>> resourcePoolOptionsPrivatePoolTags;
 
     /**
-     * @return Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+     * @return Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
      * 
      */
     public Optional<Output<List<ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs>>> resourcePoolOptionsPrivatePoolTags() {
@@ -660,14 +660,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      * 
      */
     @Import(name="securityEnhancementStrategy")
     private @Nullable Output<String> securityEnhancementStrategy;
 
     /**
-     * @return Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+     * @return Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
      * 
      */
     public Optional<Output<String>> securityEnhancementStrategy() {
@@ -705,14 +705,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      * 
      */
     @Import(name="spotDuration")
     private @Nullable Output<Integer> spotDuration;
 
     /**
-     * @return The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+     * @return The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
      * 
      */
     public Optional<Output<Integer>> spotDuration() {
@@ -750,14 +750,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to &#39;false&#39;. It is invalid when `active` is &#39;true&#39;.
+     * The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      * 
      */
     @Import(name="substitute")
     private @Nullable Output<String> substitute;
 
     /**
-     * @return The another scaling configuration which will be active automatically and replace current configuration when setting `active` to &#39;false&#39;. It is invalid when `active` is &#39;true&#39;.
+     * @return The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
      * 
      */
     public Optional<Output<String>> substitute() {
@@ -780,14 +780,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      * 
      */
     @Import(name="systemDiskCategory")
     private @Nullable Output<String> systemDiskCategory;
 
     /**
-     * @return Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+     * @return Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
      * 
      */
     public Optional<Output<String>> systemDiskCategory() {
@@ -810,14 +810,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      * 
      */
     @Import(name="systemDiskEncryptAlgorithm")
     private @Nullable Output<String> systemDiskEncryptAlgorithm;
 
     /**
-     * @return The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+     * @return The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
      * 
      */
     public Optional<Output<String>> systemDiskEncryptAlgorithm() {
@@ -855,14 +855,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     @Import(name="systemDiskName")
     private @Nullable Output<String> systemDiskName;
 
     /**
-     * @return The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * @return The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     public Optional<Output<String>> systemDiskName() {
@@ -900,14 +900,14 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      * 
      */
     @Import(name="systemDiskSize")
     private @Nullable Output<Integer> systemDiskSize;
 
     /**
-     * @return Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * @return Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      * 
      */
     public Optional<Output<Integer>> systemDiskSize() {
@@ -919,6 +919,8 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
      * - Key: It can be up to 64 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34;. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34; It can be a null string.
      * 
+     * &gt; **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
+     * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
@@ -928,6 +930,8 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
      * - Key: It can be up to 64 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34;. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34; It can be a null string.
      * 
+     * &gt; **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
+     * 
      */
     public Optional<Output<Map<String,String>>> tags() {
         return Optional.ofNullable(this.tags);
@@ -936,12 +940,16 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
     /**
      * User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
      * 
+     * &gt; **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
+     * 
      */
     @Import(name="userData")
     private @Nullable Output<String> userData;
 
     /**
      * @return User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+     * 
+     * &gt; **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
      * 
      */
     public Optional<Output<String>> userData() {
@@ -1051,7 +1059,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
          * 
          * @return builder
          * 
@@ -1062,7 +1070,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
          * 
          * @return builder
          * 
@@ -1155,7 +1163,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param deletionProtection Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+         * @param deletionProtection Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -1166,7 +1174,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param deletionProtection Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+         * @param deletionProtection Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -1197,7 +1205,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param forceDelete The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+         * @param forceDelete The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
          * 
          * @return builder
          * 
@@ -1208,7 +1216,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param forceDelete The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+         * @param forceDelete The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
          * 
          * @return builder
          * 
@@ -1239,7 +1247,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param httpEndpoint Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+         * @param httpEndpoint Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
          * 
          * @return builder
          * 
@@ -1250,7 +1258,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param httpEndpoint Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+         * @param httpEndpoint Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
          * 
          * @return builder
          * 
@@ -1302,7 +1310,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param imageOptionsLoginAsNonRoot Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+         * @param imageOptionsLoginAsNonRoot Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -1313,7 +1321,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param imageOptionsLoginAsNonRoot Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+         * @param imageOptionsLoginAsNonRoot Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -1384,7 +1392,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceName Name of an ECS instance. Default to &#34;ESS-Instance&#34;. It is valid from version 1.7.1.
+         * @param instanceName Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
          * 
          * @return builder
          * 
@@ -1395,7 +1403,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceName Name of an ECS instance. Default to &#34;ESS-Instance&#34;. It is valid from version 1.7.1.
+         * @param instanceName Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
          * 
          * @return builder
          * 
@@ -1436,7 +1444,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceType Resource type of an ECS instance.
+         * @param instanceType Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
          * 
          * @return builder
          * 
@@ -1447,7 +1455,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceType Resource type of an ECS instance.
+         * @param instanceType Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
          * 
          * @return builder
          * 
@@ -1457,7 +1465,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceTypeOverrides specify the weight of instance type.  See `instanceTypeOverride` below for details.
+         * @param instanceTypeOverrides specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
          * 
          * @return builder
          * 
@@ -1468,7 +1476,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceTypeOverrides specify the weight of instance type.  See `instanceTypeOverride` below for details.
+         * @param instanceTypeOverrides specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
          * 
          * @return builder
          * 
@@ -1478,7 +1486,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceTypeOverrides specify the weight of instance type.  See `instanceTypeOverride` below for details.
+         * @param instanceTypeOverrides specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
          * 
          * @return builder
          * 
@@ -1488,7 +1496,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceTypes Resource types of an ECS instance.
+         * @param instanceTypes Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
          * 
          * @return builder
          * 
@@ -1499,7 +1507,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceTypes Resource types of an ECS instance.
+         * @param instanceTypes Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
          * 
          * @return builder
          * 
@@ -1509,7 +1517,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceTypes Resource types of an ECS instance.
+         * @param instanceTypes Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
          * 
          * @return builder
          * 
@@ -1519,7 +1527,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param internetChargeType Network billing type, Values: PayByBandwidth or PayByTraffic.
+         * @param internetChargeType Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -1530,7 +1538,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param internetChargeType Network billing type, Values: PayByBandwidth or PayByTraffic.
+         * @param internetChargeType Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -1609,7 +1617,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param isOutdated Whether to use outdated instance type. Default to false.
+         * @param isOutdated Whether to use outdated instance type. Default to `false`.
          * 
          * @return builder
          * 
@@ -1620,7 +1628,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param isOutdated Whether to use outdated instance type. Default to false.
+         * @param isOutdated Whether to use outdated instance type. Default to `false`.
          * 
          * @return builder
          * 
@@ -1693,7 +1701,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param networkInterfaces Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+         * @param networkInterfaces Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -1704,7 +1712,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param networkInterfaces Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+         * @param networkInterfaces Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -1714,7 +1722,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param networkInterfaces Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+         * @param networkInterfaces Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -1724,7 +1732,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param override Indicates whether to overwrite the existing data. Default to false.
+         * @param override Indicates whether to overwrite the existing data. Default to `false`.
          * 
          * @return builder
          * 
@@ -1735,7 +1743,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param override Indicates whether to overwrite the existing data. Default to false.
+         * @param override Indicates whether to overwrite the existing data. Default to `false`.
          * 
          * @return builder
          * 
@@ -1766,7 +1774,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param passwordInherit Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+         * @param passwordInherit Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -1777,7 +1785,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param passwordInherit Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+         * @param passwordInherit Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -1808,7 +1816,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resourcePoolOptionsPrivatePoolIds Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+         * @param resourcePoolOptionsPrivatePoolIds Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
          * 
          * @return builder
          * 
@@ -1819,7 +1827,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resourcePoolOptionsPrivatePoolIds Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+         * @param resourcePoolOptionsPrivatePoolIds Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
          * 
          * @return builder
          * 
@@ -1829,7 +1837,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resourcePoolOptionsPrivatePoolIds Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+         * @param resourcePoolOptionsPrivatePoolIds Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
          * 
          * @return builder
          * 
@@ -1839,7 +1847,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resourcePoolOptionsPrivatePoolTags Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+         * @param resourcePoolOptionsPrivatePoolTags Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
          * 
          * @return builder
          * 
@@ -1850,7 +1858,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resourcePoolOptionsPrivatePoolTags Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+         * @param resourcePoolOptionsPrivatePoolTags Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
          * 
          * @return builder
          * 
@@ -1860,7 +1868,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resourcePoolOptionsPrivatePoolTags Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+         * @param resourcePoolOptionsPrivatePoolTags Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
          * 
          * @return builder
          * 
@@ -1990,7 +1998,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param securityEnhancementStrategy Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+         * @param securityEnhancementStrategy Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
          * 
          * @return builder
          * 
@@ -2001,7 +2009,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param securityEnhancementStrategy Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+         * @param securityEnhancementStrategy Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
          * 
          * @return builder
          * 
@@ -2063,7 +2071,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param spotDuration The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+         * @param spotDuration The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
          * 
          * @return builder
          * 
@@ -2074,7 +2082,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param spotDuration The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+         * @param spotDuration The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
          * 
          * @return builder
          * 
@@ -2136,7 +2144,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param substitute The another scaling configuration which will be active automatically and replace current configuration when setting `active` to &#39;false&#39;. It is invalid when `active` is &#39;true&#39;.
+         * @param substitute The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
          * 
          * @return builder
          * 
@@ -2147,7 +2155,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param substitute The another scaling configuration which will be active automatically and replace current configuration when setting `active` to &#39;false&#39;. It is invalid when `active` is &#39;true&#39;.
+         * @param substitute The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
          * 
          * @return builder
          * 
@@ -2178,7 +2186,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskCategory Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+         * @param systemDiskCategory Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
          * 
          * @return builder
          * 
@@ -2189,7 +2197,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskCategory Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+         * @param systemDiskCategory Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
          * 
          * @return builder
          * 
@@ -2220,7 +2228,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskEncryptAlgorithm The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+         * @param systemDiskEncryptAlgorithm The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
          * 
          * @return builder
          * 
@@ -2231,7 +2239,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskEncryptAlgorithm The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+         * @param systemDiskEncryptAlgorithm The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
          * 
          * @return builder
          * 
@@ -2283,7 +2291,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskName The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+         * @param systemDiskName The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
          * 
          * @return builder
          * 
@@ -2294,7 +2302,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskName The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+         * @param systemDiskName The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
          * 
          * @return builder
          * 
@@ -2346,7 +2354,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskSize Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+         * @param systemDiskSize Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
          * 
          * @return builder
          * 
@@ -2357,7 +2365,7 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param systemDiskSize Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+         * @param systemDiskSize Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
          * 
          * @return builder
          * 
@@ -2370,6 +2378,8 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
          * @param tags A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
          * - Key: It can be up to 64 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34;. It cannot be a null string.
          * - Value: It can be up to 128 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34; It can be a null string.
+         * 
+         * &gt; **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
          * 
          * @return builder
          * 
@@ -2384,6 +2394,8 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
          * - Key: It can be up to 64 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34;. It cannot be a null string.
          * - Value: It can be up to 128 characters in length. It cannot begin with &#34;aliyun&#34;, &#34;http://&#34;, or &#34;https://&#34; It can be a null string.
          * 
+         * &gt; **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
+         * 
          * @return builder
          * 
          */
@@ -2393,6 +2405,8 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
 
         /**
          * @param userData User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+         * 
+         * &gt; **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
          * 
          * @return builder
          * 
@@ -2404,6 +2418,8 @@ public final class ScalingConfigurationState extends com.pulumi.resources.Resour
 
         /**
          * @param userData User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+         * 
+         * &gt; **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
          * 
          * @return builder
          * 

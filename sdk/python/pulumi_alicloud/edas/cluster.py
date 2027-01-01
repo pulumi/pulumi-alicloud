@@ -29,7 +29,7 @@ class ClusterArgs:
 
         :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster that you want to create.
         :param pulumi.Input[_builtins.int] cluster_type: The type of the cluster that you want to create. Valid values only: 2: ECS cluster.
-        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         :param pulumi.Input[_builtins.str] logical_region_id: The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
@@ -69,7 +69,7 @@ class ClusterArgs:
     @pulumi.getter(name="networkMode")
     def network_mode(self) -> pulumi.Input[_builtins.int]:
         """
-        The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         """
         return pulumi.get(self, "network_mode")
 
@@ -116,7 +116,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster that you want to create.
         :param pulumi.Input[_builtins.int] cluster_type: The type of the cluster that you want to create. Valid values only: 2: ECS cluster.
         :param pulumi.Input[_builtins.str] logical_region_id: The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
-        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         if cluster_name is not None:
@@ -170,7 +170,7 @@ class _ClusterState:
     @pulumi.getter(name="networkMode")
     def network_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         """
         return pulumi.get(self, "network_mode")
 
@@ -248,7 +248,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster that you want to create.
         :param pulumi.Input[_builtins.int] cluster_type: The type of the cluster that you want to create. Valid values only: 2: ECS cluster.
         :param pulumi.Input[_builtins.str] logical_region_id: The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
-        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         ...
@@ -362,7 +362,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster that you want to create.
         :param pulumi.Input[_builtins.int] cluster_type: The type of the cluster that you want to create. Valid values only: 2: ECS cluster.
         :param pulumi.Input[_builtins.str] logical_region_id: The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
-        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        :param pulumi.Input[_builtins.int] network_mode: The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC) for the cluster.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -420,7 +420,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="networkMode")
     def network_mode(self) -> pulumi.Output[_builtins.int]:
         """
-        The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         """
         return pulumi.get(self, "network_mode")
 

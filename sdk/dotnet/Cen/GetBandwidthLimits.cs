@@ -14,30 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Bandwidth Limits available to the user.
         /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var bwl = AliCloud.Cen.GetBandwidthLimits.Invoke(new()
-        ///     {
-        ///         InstanceIds = new[]
-        ///         {
-        ///             "cen-id1",
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstCenBandwidthLimitsLocalRegionId"] = bwl.Apply(getBandwidthLimitsResult =&gt; getBandwidthLimitsResult.Limits[0]?.LocalRegionId),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.19.0+.
         /// </summary>
         public static Task<GetBandwidthLimitsResult> InvokeAsync(GetBandwidthLimitsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBandwidthLimitsResult>("alicloud:cen/getBandwidthLimits:getBandwidthLimits", args ?? new GetBandwidthLimitsArgs(), options.WithDefaults());
@@ -45,30 +22,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Bandwidth Limits available to the user.
         /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var bwl = AliCloud.Cen.GetBandwidthLimits.Invoke(new()
-        ///     {
-        ///         InstanceIds = new[]
-        ///         {
-        ///             "cen-id1",
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstCenBandwidthLimitsLocalRegionId"] = bwl.Apply(getBandwidthLimitsResult =&gt; getBandwidthLimitsResult.Limits[0]?.LocalRegionId),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.19.0+.
         /// </summary>
         public static Output<GetBandwidthLimitsResult> Invoke(GetBandwidthLimitsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetBandwidthLimitsResult>("alicloud:cen/getBandwidthLimits:getBandwidthLimits", args ?? new GetBandwidthLimitsInvokeArgs(), options.WithDefaults());
@@ -76,30 +30,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Bandwidth Limits available to the user.
         /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var bwl = AliCloud.Cen.GetBandwidthLimits.Invoke(new()
-        ///     {
-        ///         InstanceIds = new[]
-        ///         {
-        ///             "cen-id1",
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstCenBandwidthLimitsLocalRegionId"] = bwl.Apply(getBandwidthLimitsResult =&gt; getBandwidthLimitsResult.Limits[0]?.LocalRegionId),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.19.0+.
         /// </summary>
         public static Output<GetBandwidthLimitsResult> Invoke(GetBandwidthLimitsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetBandwidthLimitsResult>("alicloud:cen/getBandwidthLimits:getBandwidthLimits", args ?? new GetBandwidthLimitsInvokeArgs(), options.WithDefaults());
@@ -168,7 +99,7 @@ namespace Pulumi.AliCloud.Cen
         public readonly string Id;
         public readonly ImmutableArray<string> InstanceIds;
         /// <summary>
-        /// A list of CEN Bandwidth Limits. Each element contains the following attributes:
+        /// A list of CEN Bandwidth Limits.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBandwidthLimitsLimitResult> Limits;
         public readonly string? OutputFile;

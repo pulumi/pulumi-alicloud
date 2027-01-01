@@ -17,14 +17,14 @@ public final class OriginRuleState extends com.pulumi.resources.ResourceArgs {
     public static final OriginRuleState Empty = new OriginRuleState();
 
     /**
-     * Back-to-source rule configuration ID
+     * (Int) Back-to-source rule configuration ID
      * 
      */
     @Import(name="configId")
     private @Nullable Output<Integer> configId;
 
     /**
-     * @return Back-to-source rule configuration ID
+     * @return (Int) Back-to-source rule configuration ID
      * 
      */
     public Optional<Output<Integer>> configId() {
@@ -351,14 +351,14 @@ public final class OriginRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -412,7 +412,7 @@ public final class OriginRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId Back-to-source rule configuration ID
+         * @param configId (Int) Back-to-source rule configuration ID
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class OriginRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId Back-to-source rule configuration ID
+         * @param configId (Int) Back-to-source rule configuration ID
          * 
          * @return builder
          * 
@@ -878,7 +878,7 @@ public final class OriginRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -889,7 +889,7 @@ public final class OriginRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 

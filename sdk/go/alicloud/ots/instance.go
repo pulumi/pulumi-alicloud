@@ -79,28 +79,28 @@ type Instance struct {
 	// * `Vpc` - Only can the attached VPC allow to access the instance.
 	// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 	//
-	// Default to "Any".
+	// Default to `Any`.
 	AccessedBy pulumi.StringOutput `pulumi:"accessedBy"`
 	// The description of the instance. Currently, it does not support modifying.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
 	InstanceType pulumi.StringPtrOutput `pulumi:"instanceType"`
 	// The name of the instance.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The set of request sources that are allowed access. Valid optional values:
 	// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 	//
-	// Default to ["TRUST_PROXY"].
+	// Default to `TRUST_PROXY`.
 	NetworkSourceAcls pulumi.StringArrayOutput `pulumi:"networkSourceAcls"`
 	// The set of network types that are allowed access. Valid optional values:
 	// * `CLASSIC` - Classic network.
 	// * `VPC` - VPC network.
 	// * `INTERNET` - Public internet.
 	//
-	// Default to ["VPC", "CLASSIC", "INTERNET"].
+	// Default to `VPC`, `CLASSIC`, `INTERNET`.
 	NetworkTypeAcls pulumi.StringArrayOutput `pulumi:"networkTypeAcls"`
 	// The resource group the instance belongs to.
-	// Default to Alibaba Cloud default resource group.
+	// If not set, the Alibaba Cloud default resource group is used.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the instance.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -141,28 +141,28 @@ type instanceState struct {
 	// * `Vpc` - Only can the attached VPC allow to access the instance.
 	// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 	//
-	// Default to "Any".
+	// Default to `Any`.
 	AccessedBy *string `pulumi:"accessedBy"`
 	// The description of the instance. Currently, it does not support modifying.
 	Description *string `pulumi:"description"`
-	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The name of the instance.
 	Name *string `pulumi:"name"`
 	// The set of request sources that are allowed access. Valid optional values:
 	// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 	//
-	// Default to ["TRUST_PROXY"].
+	// Default to `TRUST_PROXY`.
 	NetworkSourceAcls []string `pulumi:"networkSourceAcls"`
 	// The set of network types that are allowed access. Valid optional values:
 	// * `CLASSIC` - Classic network.
 	// * `VPC` - VPC network.
 	// * `INTERNET` - Public internet.
 	//
-	// Default to ["VPC", "CLASSIC", "INTERNET"].
+	// Default to `VPC`, `CLASSIC`, `INTERNET`.
 	NetworkTypeAcls []string `pulumi:"networkTypeAcls"`
 	// The resource group the instance belongs to.
-	// Default to Alibaba Cloud default resource group.
+	// If not set, the Alibaba Cloud default resource group is used.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the instance.
 	Tags map[string]string `pulumi:"tags"`
@@ -174,28 +174,28 @@ type InstanceState struct {
 	// * `Vpc` - Only can the attached VPC allow to access the instance.
 	// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 	//
-	// Default to "Any".
+	// Default to `Any`.
 	AccessedBy pulumi.StringPtrInput
 	// The description of the instance. Currently, it does not support modifying.
 	Description pulumi.StringPtrInput
-	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
 	InstanceType pulumi.StringPtrInput
 	// The name of the instance.
 	Name pulumi.StringPtrInput
 	// The set of request sources that are allowed access. Valid optional values:
 	// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 	//
-	// Default to ["TRUST_PROXY"].
+	// Default to `TRUST_PROXY`.
 	NetworkSourceAcls pulumi.StringArrayInput
 	// The set of network types that are allowed access. Valid optional values:
 	// * `CLASSIC` - Classic network.
 	// * `VPC` - VPC network.
 	// * `INTERNET` - Public internet.
 	//
-	// Default to ["VPC", "CLASSIC", "INTERNET"].
+	// Default to `VPC`, `CLASSIC`, `INTERNET`.
 	NetworkTypeAcls pulumi.StringArrayInput
 	// The resource group the instance belongs to.
-	// Default to Alibaba Cloud default resource group.
+	// If not set, the Alibaba Cloud default resource group is used.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the instance.
 	Tags pulumi.StringMapInput
@@ -217,28 +217,28 @@ type instanceArgs struct {
 	// * `Vpc` - Only can the attached VPC allow to access the instance.
 	// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 	//
-	// Default to "Any".
+	// Default to `Any`.
 	AccessedBy *string `pulumi:"accessedBy"`
 	// The description of the instance. Currently, it does not support modifying.
 	Description *string `pulumi:"description"`
-	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The name of the instance.
 	Name *string `pulumi:"name"`
 	// The set of request sources that are allowed access. Valid optional values:
 	// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 	//
-	// Default to ["TRUST_PROXY"].
+	// Default to `TRUST_PROXY`.
 	NetworkSourceAcls []string `pulumi:"networkSourceAcls"`
 	// The set of network types that are allowed access. Valid optional values:
 	// * `CLASSIC` - Classic network.
 	// * `VPC` - VPC network.
 	// * `INTERNET` - Public internet.
 	//
-	// Default to ["VPC", "CLASSIC", "INTERNET"].
+	// Default to `VPC`, `CLASSIC`, `INTERNET`.
 	NetworkTypeAcls []string `pulumi:"networkTypeAcls"`
 	// The resource group the instance belongs to.
-	// Default to Alibaba Cloud default resource group.
+	// If not set, the Alibaba Cloud default resource group is used.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the instance.
 	Tags map[string]string `pulumi:"tags"`
@@ -251,28 +251,28 @@ type InstanceArgs struct {
 	// * `Vpc` - Only can the attached VPC allow to access the instance.
 	// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 	//
-	// Default to "Any".
+	// Default to `Any`.
 	AccessedBy pulumi.StringPtrInput
 	// The description of the instance. Currently, it does not support modifying.
 	Description pulumi.StringPtrInput
-	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+	// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
 	InstanceType pulumi.StringPtrInput
 	// The name of the instance.
 	Name pulumi.StringPtrInput
 	// The set of request sources that are allowed access. Valid optional values:
 	// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 	//
-	// Default to ["TRUST_PROXY"].
+	// Default to `TRUST_PROXY`.
 	NetworkSourceAcls pulumi.StringArrayInput
 	// The set of network types that are allowed access. Valid optional values:
 	// * `CLASSIC` - Classic network.
 	// * `VPC` - VPC network.
 	// * `INTERNET` - Public internet.
 	//
-	// Default to ["VPC", "CLASSIC", "INTERNET"].
+	// Default to `VPC`, `CLASSIC`, `INTERNET`.
 	NetworkTypeAcls pulumi.StringArrayInput
 	// The resource group the instance belongs to.
-	// Default to Alibaba Cloud default resource group.
+	// If not set, the Alibaba Cloud default resource group is used.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the instance.
 	Tags pulumi.StringMapInput
@@ -370,7 +370,7 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 // * `Vpc` - Only can the attached VPC allow to access the instance.
 // * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
 //
-// Default to "Any".
+// Default to `Any`.
 func (o InstanceOutput) AccessedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.AccessedBy }).(pulumi.StringOutput)
 }
@@ -380,7 +380,7 @@ func (o InstanceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
 func (o InstanceOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
@@ -393,7 +393,7 @@ func (o InstanceOutput) Name() pulumi.StringOutput {
 // The set of request sources that are allowed access. Valid optional values:
 // * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
 //
-// Default to ["TRUST_PROXY"].
+// Default to `TRUST_PROXY`.
 func (o InstanceOutput) NetworkSourceAcls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.NetworkSourceAcls }).(pulumi.StringArrayOutput)
 }
@@ -403,13 +403,13 @@ func (o InstanceOutput) NetworkSourceAcls() pulumi.StringArrayOutput {
 // * `VPC` - VPC network.
 // * `INTERNET` - Public internet.
 //
-// Default to ["VPC", "CLASSIC", "INTERNET"].
+// Default to `VPC`, `CLASSIC`, `INTERNET`.
 func (o InstanceOutput) NetworkTypeAcls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.NetworkTypeAcls }).(pulumi.StringArrayOutput)
 }
 
 // The resource group the instance belongs to.
-// Default to Alibaba Cloud default resource group.
+// If not set, the Alibaba Cloud default resource group is used.
 func (o InstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }

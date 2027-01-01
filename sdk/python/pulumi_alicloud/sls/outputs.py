@@ -35,9 +35,13 @@ __all__ = [
     'CollectionPolicyDataConfig',
     'CollectionPolicyPolicyConfig',
     'CollectionPolicyResourceDirectory',
+    'DashboardChart',
+    'DashboardTimeouts',
     'EtlConfiguration',
     'EtlConfigurationSink',
     'IndexLine',
+    'IngestProcessorConfiguration',
+    'IngestProcessorTimeouts',
     'LogtailConfigOutputDetail',
     'MachineGroupGroupAttribute',
     'MetricStoreEncryptConf',
@@ -46,6 +50,8 @@ __all__ = [
     'OssExportSinkConfigurationSink',
     'ScheduledSqlSchedule',
     'ScheduledSqlScheduledSqlConfiguration',
+    'ServiceTimeouts',
+    'StoreViewStore',
     'GetAlertsAlertResult',
     'GetAlertsAlertConfigurationResult',
     'GetAlertsAlertConfigurationAnnotationResult',
@@ -144,7 +150,7 @@ class AlertConfiguration(dict):
                  version: Optional[_builtins.str] = None):
         """
         :param Sequence['AlertConfigurationAnnotationArgs'] annotations: Template Annotations.
-        :param _builtins.bool auto_annotation: Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+        :param _builtins.bool auto_annotation: Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
         :param 'AlertConfigurationConditionConfigurationArgs' condition_configuration: Alarm trigger condition. See `condition_configuration` below.
         :param _builtins.str dashboard: The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
         :param 'AlertConfigurationGroupConfigurationArgs' group_configuration: Group evaluation configuration. See `group_configuration` below.
@@ -223,7 +229,7 @@ class AlertConfiguration(dict):
     @pulumi.getter(name="autoAnnotation")
     def auto_annotation(self) -> Optional[_builtins.bool]:
         """
-        Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+        Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
         """
         return pulumi.get(self, "auto_annotation")
 
@@ -443,7 +449,7 @@ class AlertConfigurationConditionConfiguration(dict):
                  count_condition: Optional[_builtins.str] = None):
         """
         :param _builtins.str condition: Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param _builtins.str count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        :param _builtins.str count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
@@ -462,7 +468,7 @@ class AlertConfigurationConditionConfiguration(dict):
     @pulumi.getter(name="countCondition")
     def count_condition(self) -> Optional[_builtins.str]:
         """
-        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         return pulumi.get(self, "count_condition")
 
@@ -878,7 +884,7 @@ class AlertConfigurationSeverityConfigurationEvalCondition(dict):
                  count_condition: Optional[_builtins.str] = None):
         """
         :param _builtins.str condition: Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param _builtins.str count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        :param _builtins.str count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
@@ -897,7 +903,7 @@ class AlertConfigurationSeverityConfigurationEvalCondition(dict):
     @pulumi.getter(name="countCondition")
     def count_condition(self) -> Optional[_builtins.str]:
         """
-        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         return pulumi.get(self, "count_condition")
 
@@ -1149,7 +1155,7 @@ class AlertSchedule(dict):
                  time_zone: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cron_expression: Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+        :param _builtins.str cron_expression: Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
         :param _builtins.int delay: Timed task execution delay (unit: s).
         :param _builtins.str interval: Fixed interval for scheduling.
         :param _builtins.bool run_immdiately: Dispatch immediately.
@@ -1173,7 +1179,7 @@ class AlertSchedule(dict):
     @pulumi.getter(name="cronExpression")
     def cron_expression(self) -> Optional[_builtins.str]:
         """
-        Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+        Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
         """
         return pulumi.get(self, "cron_expression")
 
@@ -1321,7 +1327,7 @@ class CollectionPolicyDataConfig(dict):
                  data_project: Optional[_builtins.str] = None,
                  data_region: Optional[_builtins.str] = None):
         """
-        :param _builtins.str data_project: This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+        :param _builtins.str data_project: (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
         :param _builtins.str data_region: This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration.
         """
         if data_project is not None:
@@ -1333,7 +1339,7 @@ class CollectionPolicyDataConfig(dict):
     @pulumi.getter(name="dataProject")
     def data_project(self) -> Optional[_builtins.str]:
         """
-        This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+        (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
         """
         return pulumi.get(self, "data_project")
 
@@ -1375,10 +1381,10 @@ class CollectionPolicyPolicyConfig(dict):
                  regions: Optional[Sequence[_builtins.str]] = None,
                  resource_tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str resource_mode: Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+        :param _builtins.str resource_mode: Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
         :param Sequence[_builtins.str] instance_ids: The set of instance IDs. This parameter is valid only when resourceMode is set to instanceMode. Only instances whose IDs are included in this set are collected.
         :param Sequence[_builtins.str] regions: The set of regions to which instances belong. This parameter is valid only when resourceMode is set to attributeMode and supports wildcards. If the region set filter is an empty array, no region-based filtering is applied, and all instances satisfy the region condition. Otherwise, only instances whose region attribute is included in this region set are collected. The region set and resource tags work together. An instance is collected only if it satisfies both conditions.
-        :param Mapping[str, _builtins.str] resource_tags: Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\\
+        :param Mapping[str, _builtins.str] resource_tags: Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
                If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
                Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
         """
@@ -1394,7 +1400,7 @@ class CollectionPolicyPolicyConfig(dict):
     @pulumi.getter(name="resourceMode")
     def resource_mode(self) -> _builtins.str:
         """
-        Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+        Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
         """
         return pulumi.get(self, "resource_mode")
 
@@ -1418,7 +1424,7 @@ class CollectionPolicyPolicyConfig(dict):
     @pulumi.getter(name="resourceTags")
     def resource_tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\\
+        Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
         If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
         Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
         """
@@ -1474,6 +1480,111 @@ class CollectionPolicyResourceDirectory(dict):
 
 
 @pulumi.output_type
+class DashboardChart(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 display: _builtins.str,
+                 search: _builtins.str,
+                 title: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str action: The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        :param _builtins.str display: The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        :param _builtins.str search: The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+        :param _builtins.str title: The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+        :param _builtins.str type: The chart type, for example `linepro` or `map`.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "display", display)
+        pulumi.set(__self__, "search", search)
+        pulumi.set(__self__, "title", title)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def display(self) -> _builtins.str:
+        """
+        The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        """
+        return pulumi.get(self, "display")
+
+    @_builtins.property
+    @pulumi.getter
+    def search(self) -> _builtins.str:
+        """
+        The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+        """
+        return pulumi.get(self, "search")
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> _builtins.str:
+        """
+        The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+        """
+        return pulumi.get(self, "title")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The chart type, for example `linepro` or `map`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DashboardTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class EtlConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1507,7 +1618,7 @@ class EtlConfiguration(dict):
                  parameters: Optional[Mapping[str, _builtins.str]] = None):
         """
         :param _builtins.int from_time: The start timestamp of the processing time (accurate to the second). Enter 0 to start consuming from the first log received in the source Logstore.
-        :param _builtins.str lang: The syntax type used for data transformation.
+        :param _builtins.str lang: The syntax type used for data transformation. Valid values: `SPL`.
         :param _builtins.str logstore: The name of the destination Logstore.
         :param _builtins.str role_arn: The ARN of the role authorized to write to the destination Logstore.
         :param _builtins.str script: Processing script.
@@ -1537,7 +1648,7 @@ class EtlConfiguration(dict):
     @pulumi.getter
     def lang(self) -> _builtins.str:
         """
-        The syntax type used for data transformation.
+        The syntax type used for data transformation. Valid values: `SPL`.
         """
         return pulumi.get(self, "lang")
 
@@ -1763,6 +1874,96 @@ class IndexLine(dict):
         Include field list
         """
         return pulumi.get(self, "include_keys")
+
+
+@pulumi.output_type
+class IngestProcessorConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "parseFail":
+            suggest = "parse_fail"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IngestProcessorConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IngestProcessorConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IngestProcessorConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 spl: _builtins.str,
+                 parse_fail: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str spl: The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+        :param _builtins.str parse_fail: The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+        """
+        pulumi.set(__self__, "spl", spl)
+        if parse_fail is not None:
+            pulumi.set(__self__, "parse_fail", parse_fail)
+
+    @_builtins.property
+    @pulumi.getter
+    def spl(self) -> _builtins.str:
+        """
+        The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+        """
+        return pulumi.get(self, "spl")
+
+    @_builtins.property
+    @pulumi.getter(name="parseFail")
+    def parse_fail(self) -> Optional[_builtins.str]:
+        """
+        The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+        """
+        return pulumi.get(self, "parse_fail")
+
+
+@pulumi.output_type
+class IngestProcessorTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
 
 
 @pulumi.output_type
@@ -2135,8 +2336,8 @@ class OssExportSinkConfigurationSink(dict):
                  suffix: Optional[_builtins.str] = None):
         """
         :param _builtins.str bucket: The OSS bucket.
-        :param _builtins.str buffer_interval: The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
-        :param _builtins.str buffer_size: The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+        :param _builtins.str buffer_interval: The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
+        :param _builtins.str buffer_size: The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
         :param _builtins.str compression_type: Supports four compression types, such as snappy, gzip, zstd, and none.
         :param _builtins.str content_detail: The OSS file content details. Note: the value of this parameter should be updated based on the value of the contentType parameter.
                
@@ -2158,7 +2359,7 @@ class OssExportSinkConfigurationSink(dict):
                
                The invalid field content parameter is null to specify the delivery content when the field name does not exist.
                
-               The escape character parameter "quote". Optional values are "" "," '", or" ".
+               The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
                
                Example:{"null": "-", "header": false, "lineFeed": "\\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
                
@@ -2169,13 +2370,13 @@ class OssExportSinkConfigurationSink(dict):
                When the contentType value is set to orc, the parameters of the contentDetail value are as follows:
                
                The columns parameter is the key of the log in the source Logstore and must carry the data type of the key, for example:{"columns": [{"name": "a", "type": "string"}, {"name": "B", "type": "string"}, {"name": "c", "type": "string": "string"}]}
-        :param _builtins.str content_type: The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
-        :param _builtins.str endpoint: The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+        :param _builtins.str content_type: The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
+        :param _builtins.str endpoint: The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
         :param _builtins.str role_arn: The ARN of the RAM role that is used to write data to OSS. Example value: acs:ram::xxxxxxx
         :param _builtins.str time_zone: The time zone. Example value: +0800
         :param _builtins.int delay_seconds: The latency of data shipping. The value of this parameter cannot exceed the data retention period of the source Logstore.
         :param _builtins.str path_format: The directory is dynamically generated according to the time. The default value is% Y/%m/%d/%H/%M. The corresponding generated directory is, for example, 2017/01/23/12/00. Note that the partition format cannot start and end. Example values:%Y/%m/%d
-        :param _builtins.str path_format_type: The partition format type. only support time
+        :param _builtins.str path_format_type: The partition format type. only support time. Valid values: `time`.
         :param _builtins.str prefix: The prefix of the OSS object.
         :param _builtins.str suffix: The suffix of the OSS object.
         """
@@ -2211,7 +2412,7 @@ class OssExportSinkConfigurationSink(dict):
     @pulumi.getter(name="bufferInterval")
     def buffer_interval(self) -> _builtins.str:
         """
-        The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+        The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
         """
         return pulumi.get(self, "buffer_interval")
 
@@ -2219,7 +2420,7 @@ class OssExportSinkConfigurationSink(dict):
     @pulumi.getter(name="bufferSize")
     def buffer_size(self) -> _builtins.str:
         """
-        The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+        The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
         """
         return pulumi.get(self, "buffer_size")
 
@@ -2255,7 +2456,7 @@ class OssExportSinkConfigurationSink(dict):
 
         The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 
-        The escape character parameter "quote". Optional values are "" "," '", or" ".
+        The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 
         Example:{"null": "-", "header": false, "lineFeed": "\\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 
@@ -2273,7 +2474,7 @@ class OssExportSinkConfigurationSink(dict):
     @pulumi.getter(name="contentType")
     def content_type(self) -> _builtins.str:
         """
-        The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+        The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
         """
         return pulumi.get(self, "content_type")
 
@@ -2281,7 +2482,7 @@ class OssExportSinkConfigurationSink(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+        The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
         """
         return pulumi.get(self, "endpoint")
 
@@ -2321,7 +2522,7 @@ class OssExportSinkConfigurationSink(dict):
     @pulumi.getter(name="pathFormatType")
     def path_format_type(self) -> Optional[_builtins.str]:
         """
-        The partition format type. only support time
+        The partition format type. only support time. Valid values: `time`.
         """
         return pulumi.get(self, "path_format_type")
 
@@ -2373,7 +2574,7 @@ class ScheduledSqlSchedule(dict):
                  time_zone: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cron_expression: Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+        :param _builtins.str cron_expression: Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
         :param _builtins.int delay: Delay duration.
         :param _builtins.str interval: Time interval, such as 5m or 1h.
         :param _builtins.bool run_immediately: Specifies whether to run the OSS import job immediately after it is created.
@@ -2402,7 +2603,7 @@ class ScheduledSqlSchedule(dict):
     @pulumi.getter(name="cronExpression")
     def cron_expression(self) -> Optional[_builtins.str]:
         """
-        Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+        Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
         """
         return pulumi.get(self, "cron_expression")
 
@@ -2709,6 +2910,83 @@ class ScheduledSqlScheduledSqlConfiguration(dict):
 
 
 @pulumi.output_type
+class ServiceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class StoreViewStore(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "storeName":
+            suggest = "store_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StoreViewStore. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StoreViewStore.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StoreViewStore.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 project: _builtins.str,
+                 store_name: _builtins.str,
+                 query: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str project: The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+        :param _builtins.str store_name: The name of the referenced logstore or metricstore. The store type must match `store_type`.
+        :param _builtins.str query: The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+        """
+        pulumi.set(__self__, "project", project)
+        pulumi.set(__self__, "store_name", store_name)
+        if query is not None:
+            pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> _builtins.str:
+        """
+        The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="storeName")
+    def store_name(self) -> _builtins.str:
+        """
+        The name of the referenced logstore or metricstore. The store type must match `store_type`.
+        """
+        return pulumi.get(self, "store_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> Optional[_builtins.str]:
+        """
+        The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
 class GetAlertsAlertResult(dict):
     def __init__(__self__, *,
                  alert_name: _builtins.str,
@@ -2718,11 +2996,11 @@ class GetAlertsAlertResult(dict):
                  id: _builtins.str,
                  schedule: 'outputs.GetAlertsAlertScheduleResult'):
         """
-        :param _builtins.str alert_name: Alert rule ID, unique under Project
+        :param _builtins.str alert_name: (String) Alert rule ID, unique under Project
         :param 'GetAlertsAlertConfigurationArgs' configuration: Detailed configuration of alarm monitoring rules
-        :param _builtins.str description: Compatible fields, set to empty strings.
-        :param _builtins.str display_name: Display name of the alarm rule
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str description: (String) Compatible fields, set to empty strings.
+        :param _builtins.str display_name: (String) Display name of the alarm rule
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param 'GetAlertsAlertScheduleArgs' schedule: Check the frequency-dependent configuration
         """
         pulumi.set(__self__, "alert_name", alert_name)
@@ -2736,7 +3014,7 @@ class GetAlertsAlertResult(dict):
     @pulumi.getter(name="alertName")
     def alert_name(self) -> _builtins.str:
         """
-        Alert rule ID, unique under Project
+        (String) Alert rule ID, unique under Project
         """
         return pulumi.get(self, "alert_name")
 
@@ -2752,7 +3030,7 @@ class GetAlertsAlertResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Compatible fields, set to empty strings.
+        (String) Compatible fields, set to empty strings.
         """
         return pulumi.get(self, "description")
 
@@ -2760,7 +3038,7 @@ class GetAlertsAlertResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        Display name of the alarm rule
+        (String) Display name of the alarm rule
         """
         return pulumi.get(self, "display_name")
 
@@ -2768,7 +3046,7 @@ class GetAlertsAlertResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2807,28 +3085,28 @@ class GetAlertsAlertConfigurationResult(dict):
                  type: _builtins.str,
                  version: _builtins.str):
         """
-        :param Sequence['GetAlertsAlertConfigurationAnnotationArgs'] annotations: Template Annotations.
-        :param _builtins.bool auto_annotation: Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+        :param Sequence['GetAlertsAlertConfigurationAnnotationArgs'] annotations: (Map) Template Annotations.
+        :param _builtins.bool auto_annotation: (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
         :param 'GetAlertsAlertConfigurationConditionConfigurationArgs' condition_configuration: Alarm trigger condition.
-        :param _builtins.str dashboard: The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+        :param _builtins.str dashboard: (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
         :param 'GetAlertsAlertConfigurationGroupConfigurationArgs' group_configuration: Group evaluation configuration.
         :param Sequence['GetAlertsAlertConfigurationJoinConfigurationArgs'] join_configurations: Set operation configuration.
         :param Sequence['GetAlertsAlertConfigurationLabelArgs'] labels: Label.
-        :param _builtins.int mute_until: Second-level timestamp representing the temporary shutdown deadline.
-        :param _builtins.bool no_data_fire: Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
-        :param _builtins.int no_data_severity: Alarm severity when no data triggers an alarm.
+        :param _builtins.int mute_until: (Int) Second-level timestamp representing the temporary shutdown deadline.
+        :param _builtins.bool no_data_fire: (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+        :param _builtins.int no_data_severity: (Int) Alarm severity when no data triggers an alarm.
         :param 'GetAlertsAlertConfigurationPolicyConfigurationArgs' policy_configuration: Alert policy configuration.
         :param Sequence['GetAlertsAlertConfigurationQueryListArgs'] query_lists: Query the statistical list.
-        :param _builtins.bool send_resolved: Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+        :param _builtins.bool send_resolved: (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
         :param Sequence['GetAlertsAlertConfigurationSeverityConfigurationArgs'] severity_configurations: Trigger condition, set at least one trigger condition.
         :param 'GetAlertsAlertConfigurationSinkAlerthubArgs' sink_alerthub: Configuration of Alerts Sent to Alerthub.
         :param 'GetAlertsAlertConfigurationSinkCmsArgs' sink_cms: Configure alerts sent to CloudMonitor.
         :param 'GetAlertsAlertConfigurationSinkEventStoreArgs' sink_event_store: Configuration of sending alarms to EventStore.
-        :param Sequence[_builtins.str] tags: Customize the category of alarm monitoring rules.
+        :param Sequence[_builtins.str] tags: (List) Customize the category of alarm monitoring rules.
         :param 'GetAlertsAlertConfigurationTemplateConfigurationArgs' template_configuration: Alarm rule template configuration.
-        :param _builtins.int threshold: Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
-        :param _builtins.str type: Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
-        :param _builtins.str version: Fixed as 2.0.
+        :param _builtins.int threshold: (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+        :param _builtins.str type: (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        :param _builtins.str version: (String) Template Version.
         """
         pulumi.set(__self__, "annotations", annotations)
         pulumi.set(__self__, "auto_annotation", auto_annotation)
@@ -2857,7 +3135,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter
     def annotations(self) -> Sequence['outputs.GetAlertsAlertConfigurationAnnotationResult']:
         """
-        Template Annotations.
+        (Map) Template Annotations.
         """
         return pulumi.get(self, "annotations")
 
@@ -2865,7 +3143,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter(name="autoAnnotation")
     def auto_annotation(self) -> _builtins.bool:
         """
-        Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+        (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
         """
         return pulumi.get(self, "auto_annotation")
 
@@ -2881,7 +3159,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter
     def dashboard(self) -> _builtins.str:
         """
-        The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+        (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
         """
         return pulumi.get(self, "dashboard")
 
@@ -2913,7 +3191,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter(name="muteUntil")
     def mute_until(self) -> _builtins.int:
         """
-        Second-level timestamp representing the temporary shutdown deadline.
+        (Int) Second-level timestamp representing the temporary shutdown deadline.
         """
         return pulumi.get(self, "mute_until")
 
@@ -2921,7 +3199,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter(name="noDataFire")
     def no_data_fire(self) -> _builtins.bool:
         """
-        Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+        (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
         """
         return pulumi.get(self, "no_data_fire")
 
@@ -2929,7 +3207,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter(name="noDataSeverity")
     def no_data_severity(self) -> _builtins.int:
         """
-        Alarm severity when no data triggers an alarm.
+        (Int) Alarm severity when no data triggers an alarm.
         """
         return pulumi.get(self, "no_data_severity")
 
@@ -2953,7 +3231,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter(name="sendResolved")
     def send_resolved(self) -> _builtins.bool:
         """
-        Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+        (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
         """
         return pulumi.get(self, "send_resolved")
 
@@ -2993,7 +3271,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
-        Customize the category of alarm monitoring rules.
+        (List) Customize the category of alarm monitoring rules.
         """
         return pulumi.get(self, "tags")
 
@@ -3009,7 +3287,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.int:
         """
-        Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+        (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
         """
         return pulumi.get(self, "threshold")
 
@@ -3017,7 +3295,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         return pulumi.get(self, "type")
 
@@ -3025,7 +3303,7 @@ class GetAlertsAlertConfigurationResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        Fixed as 2.0.
+        (String) Template Version.
         """
         return pulumi.get(self, "version")
 
@@ -3036,8 +3314,8 @@ class GetAlertsAlertConfigurationAnnotationResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: Field name.
-        :param _builtins.str value: Field value.
+        :param _builtins.str key: (String) Field name.
+        :param _builtins.str value: (String) Field value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -3046,7 +3324,7 @@ class GetAlertsAlertConfigurationAnnotationResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Field name.
+        (String) Field name.
         """
         return pulumi.get(self, "key")
 
@@ -3054,7 +3332,7 @@ class GetAlertsAlertConfigurationAnnotationResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Field value.
+        (String) Field value.
         """
         return pulumi.get(self, "value")
 
@@ -3065,8 +3343,8 @@ class GetAlertsAlertConfigurationConditionConfigurationResult(dict):
                  condition: _builtins.str,
                  count_condition: _builtins.str):
         """
-        :param _builtins.str condition: Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param _builtins.str count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+        :param _builtins.str condition: (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+        :param _builtins.str count_condition: (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "count_condition", count_condition)
@@ -3075,7 +3353,7 @@ class GetAlertsAlertConfigurationConditionConfigurationResult(dict):
     @pulumi.getter
     def condition(self) -> _builtins.str:
         """
-        Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+        (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
         """
         return pulumi.get(self, "condition")
 
@@ -3083,7 +3361,7 @@ class GetAlertsAlertConfigurationConditionConfigurationResult(dict):
     @pulumi.getter(name="countCondition")
     def count_condition(self) -> _builtins.str:
         """
-        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+        (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         return pulumi.get(self, "count_condition")
 
@@ -3094,8 +3372,8 @@ class GetAlertsAlertConfigurationGroupConfigurationResult(dict):
                  fields: Sequence[_builtins.str],
                  type: _builtins.str):
         """
-        :param Sequence[_builtins.str] fields: The field used for grouping evaluation.When type is set to custom, fields must be set.
-        :param _builtins.str type: Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        :param Sequence[_builtins.str] fields: (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
+        :param _builtins.str type: (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         pulumi.set(__self__, "fields", fields)
         pulumi.set(__self__, "type", type)
@@ -3104,7 +3382,7 @@ class GetAlertsAlertConfigurationGroupConfigurationResult(dict):
     @pulumi.getter
     def fields(self) -> Sequence[_builtins.str]:
         """
-        The field used for grouping evaluation.When type is set to custom, fields must be set.
+        (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
         """
         return pulumi.get(self, "fields")
 
@@ -3112,7 +3390,7 @@ class GetAlertsAlertConfigurationGroupConfigurationResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         return pulumi.get(self, "type")
 
@@ -3123,8 +3401,8 @@ class GetAlertsAlertConfigurationJoinConfigurationResult(dict):
                  condition: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str condition: Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param _builtins.str type: Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        :param _builtins.str condition: (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+        :param _builtins.str type: (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "type", type)
@@ -3133,7 +3411,7 @@ class GetAlertsAlertConfigurationJoinConfigurationResult(dict):
     @pulumi.getter
     def condition(self) -> _builtins.str:
         """
-        Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+        (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
         """
         return pulumi.get(self, "condition")
 
@@ -3141,7 +3419,7 @@ class GetAlertsAlertConfigurationJoinConfigurationResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         return pulumi.get(self, "type")
 
@@ -3152,8 +3430,8 @@ class GetAlertsAlertConfigurationLabelResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: Field name.
-        :param _builtins.str value: Field value.
+        :param _builtins.str key: (String) Field name.
+        :param _builtins.str value: (String) Field value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -3162,7 +3440,7 @@ class GetAlertsAlertConfigurationLabelResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Field name.
+        (String) Field name.
         """
         return pulumi.get(self, "key")
 
@@ -3170,7 +3448,7 @@ class GetAlertsAlertConfigurationLabelResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Field value.
+        (String) Field value.
         """
         return pulumi.get(self, "value")
 
@@ -3182,9 +3460,9 @@ class GetAlertsAlertConfigurationPolicyConfigurationResult(dict):
                  alert_policy_id: _builtins.str,
                  repeat_interval: _builtins.str):
         """
-        :param _builtins.str action_policy_id: The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
-        :param _builtins.str alert_policy_id: Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
-        :param _builtins.str repeat_interval: Repeat the waiting time. For example, 5m, 1H, etc.
+        :param _builtins.str action_policy_id: (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+        :param _builtins.str alert_policy_id: (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+        :param _builtins.str repeat_interval: (String) Repeat the waiting time. For example, 5m, 1H, etc.
         """
         pulumi.set(__self__, "action_policy_id", action_policy_id)
         pulumi.set(__self__, "alert_policy_id", alert_policy_id)
@@ -3194,7 +3472,7 @@ class GetAlertsAlertConfigurationPolicyConfigurationResult(dict):
     @pulumi.getter(name="actionPolicyId")
     def action_policy_id(self) -> _builtins.str:
         """
-        The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+        (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
         """
         return pulumi.get(self, "action_policy_id")
 
@@ -3202,7 +3480,7 @@ class GetAlertsAlertConfigurationPolicyConfigurationResult(dict):
     @pulumi.getter(name="alertPolicyId")
     def alert_policy_id(self) -> _builtins.str:
         """
-        Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+        (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
         """
         return pulumi.get(self, "alert_policy_id")
 
@@ -3210,7 +3488,7 @@ class GetAlertsAlertConfigurationPolicyConfigurationResult(dict):
     @pulumi.getter(name="repeatInterval")
     def repeat_interval(self) -> _builtins.str:
         """
-        Repeat the waiting time. For example, 5m, 1H, etc.
+        (String) Repeat the waiting time. For example, 5m, 1H, etc.
         """
         return pulumi.get(self, "repeat_interval")
 
@@ -3232,19 +3510,19 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
                  time_span_type: _builtins.str,
                  ui: _builtins.str):
         """
-        :param _builtins.str chart_title: Chart Name.
-        :param _builtins.str dashboard_id: Dashboard ID.
-        :param _builtins.str end: End time. When storeType is set to log or metric, end must be set.
-        :param _builtins.str power_sql_mode: Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
-        :param _builtins.str project: Project Name.
-        :param _builtins.str query: Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
-        :param _builtins.str region: Region of the target Project.
-        :param _builtins.str role_arn: Roles used to write alarm data to the event Library.
-        :param _builtins.str start: Start time. When storeType is set to log or metric, start must be set.
-        :param _builtins.str store: Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
-        :param _builtins.str store_type: Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
-        :param _builtins.str time_span_type: Time Type.
-        :param _builtins.str ui: Use of specific scene alarm front end.
+        :param _builtins.str chart_title: (String) Chart Name.
+        :param _builtins.str dashboard_id: (String) Dashboard ID.
+        :param _builtins.str end: (String) End time. When storeType is set to log or metric, end must be set.
+        :param _builtins.str power_sql_mode: (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+        :param _builtins.str project: (String) Project Name.
+        :param _builtins.str query: (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+        :param _builtins.str region: (String) Region of the target Project.
+        :param _builtins.str role_arn: (String) Roles used to write alarm data to the event Library.
+        :param _builtins.str start: (String) Start time. When storeType is set to log or metric, start must be set.
+        :param _builtins.str store: (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+        :param _builtins.str store_type: (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+        :param _builtins.str time_span_type: (String) Time Type.
+        :param _builtins.str ui: (String) Use of specific scene alarm front end.
         """
         pulumi.set(__self__, "chart_title", chart_title)
         pulumi.set(__self__, "dashboard_id", dashboard_id)
@@ -3264,7 +3542,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter(name="chartTitle")
     def chart_title(self) -> _builtins.str:
         """
-        Chart Name.
+        (String) Chart Name.
         """
         return pulumi.get(self, "chart_title")
 
@@ -3272,7 +3550,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> _builtins.str:
         """
-        Dashboard ID.
+        (String) Dashboard ID.
         """
         return pulumi.get(self, "dashboard_id")
 
@@ -3280,7 +3558,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def end(self) -> _builtins.str:
         """
-        End time. When storeType is set to log or metric, end must be set.
+        (String) End time. When storeType is set to log or metric, end must be set.
         """
         return pulumi.get(self, "end")
 
@@ -3288,7 +3566,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter(name="powerSqlMode")
     def power_sql_mode(self) -> _builtins.str:
         """
-        Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+        (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
         """
         return pulumi.get(self, "power_sql_mode")
 
@@ -3296,7 +3574,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Project Name.
+        (String) Project Name.
         """
         return pulumi.get(self, "project")
 
@@ -3304,7 +3582,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+        (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
         """
         return pulumi.get(self, "query")
 
@@ -3312,7 +3590,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        Region of the target Project.
+        (String) Region of the target Project.
         """
         return pulumi.get(self, "region")
 
@@ -3320,7 +3598,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        Roles used to write alarm data to the event Library.
+        (String) Roles used to write alarm data to the event Library.
         """
         return pulumi.get(self, "role_arn")
 
@@ -3328,7 +3606,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def start(self) -> _builtins.str:
         """
-        Start time. When storeType is set to log or metric, start must be set.
+        (String) Start time. When storeType is set to log or metric, start must be set.
         """
         return pulumi.get(self, "start")
 
@@ -3336,7 +3614,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def store(self) -> _builtins.str:
         """
-        Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+        (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
         """
         return pulumi.get(self, "store")
 
@@ -3344,7 +3622,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter(name="storeType")
     def store_type(self) -> _builtins.str:
         """
-        Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+        (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
         """
         return pulumi.get(self, "store_type")
 
@@ -3352,7 +3630,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter(name="timeSpanType")
     def time_span_type(self) -> _builtins.str:
         """
-        Time Type.
+        (String) Time Type.
         """
         return pulumi.get(self, "time_span_type")
 
@@ -3360,7 +3638,7 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
     @pulumi.getter
     def ui(self) -> _builtins.str:
         """
-        Use of specific scene alarm front end.
+        (String) Use of specific scene alarm front end.
         """
         return pulumi.get(self, "ui")
 
@@ -3372,7 +3650,7 @@ class GetAlertsAlertConfigurationSeverityConfigurationResult(dict):
                  severity: _builtins.int):
         """
         :param 'GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs' eval_condition: Trigger condition.
-        :param _builtins.int severity: Alarm severity.
+        :param _builtins.int severity: (Int) Alarm severity.
         """
         pulumi.set(__self__, "eval_condition", eval_condition)
         pulumi.set(__self__, "severity", severity)
@@ -3389,7 +3667,7 @@ class GetAlertsAlertConfigurationSeverityConfigurationResult(dict):
     @pulumi.getter
     def severity(self) -> _builtins.int:
         """
-        Alarm severity.
+        (Int) Alarm severity.
         """
         return pulumi.get(self, "severity")
 
@@ -3400,8 +3678,8 @@ class GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult(dict):
                  condition: _builtins.str,
                  count_condition: _builtins.str):
         """
-        :param _builtins.str condition: Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param _builtins.str count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+        :param _builtins.str condition: (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+        :param _builtins.str count_condition: (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "count_condition", count_condition)
@@ -3410,7 +3688,7 @@ class GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult(dict):
     @pulumi.getter
     def condition(self) -> _builtins.str:
         """
-        Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+        (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
         """
         return pulumi.get(self, "condition")
 
@@ -3418,7 +3696,7 @@ class GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult(dict):
     @pulumi.getter(name="countCondition")
     def count_condition(self) -> _builtins.str:
         """
-        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+        (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         return pulumi.get(self, "count_condition")
 
@@ -3428,7 +3706,7 @@ class GetAlertsAlertConfigurationSinkAlerthubResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: Open.
+        :param _builtins.bool enabled: (Bool) Open.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -3436,7 +3714,7 @@ class GetAlertsAlertConfigurationSinkAlerthubResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Open.
+        (Bool) Open.
         """
         return pulumi.get(self, "enabled")
 
@@ -3446,7 +3724,7 @@ class GetAlertsAlertConfigurationSinkCmsResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: Open.
+        :param _builtins.bool enabled: (Bool) Open.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -3454,7 +3732,7 @@ class GetAlertsAlertConfigurationSinkCmsResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Open.
+        (Bool) Open.
         """
         return pulumi.get(self, "enabled")
 
@@ -3468,11 +3746,11 @@ class GetAlertsAlertConfigurationSinkEventStoreResult(dict):
                  project: _builtins.str,
                  role_arn: _builtins.str):
         """
-        :param _builtins.bool enabled: Open.
-        :param _builtins.str endpoint: SLS service endpoint.
-        :param _builtins.str event_store: Event Library Name.
-        :param _builtins.str project: Project Name.
-        :param _builtins.str role_arn: Roles used to write alarm data to the event Library.
+        :param _builtins.bool enabled: (Bool) Open.
+        :param _builtins.str endpoint: (String) SLS service endpoint.
+        :param _builtins.str event_store: (String) Event Library Name.
+        :param _builtins.str project: (String) Project Name.
+        :param _builtins.str role_arn: (String) Roles used to write alarm data to the event Library.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "endpoint", endpoint)
@@ -3484,7 +3762,7 @@ class GetAlertsAlertConfigurationSinkEventStoreResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Open.
+        (Bool) Open.
         """
         return pulumi.get(self, "enabled")
 
@@ -3492,7 +3770,7 @@ class GetAlertsAlertConfigurationSinkEventStoreResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        SLS service endpoint.
+        (String) SLS service endpoint.
         """
         return pulumi.get(self, "endpoint")
 
@@ -3500,7 +3778,7 @@ class GetAlertsAlertConfigurationSinkEventStoreResult(dict):
     @pulumi.getter(name="eventStore")
     def event_store(self) -> _builtins.str:
         """
-        Event Library Name.
+        (String) Event Library Name.
         """
         return pulumi.get(self, "event_store")
 
@@ -3508,7 +3786,7 @@ class GetAlertsAlertConfigurationSinkEventStoreResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Project Name.
+        (String) Project Name.
         """
         return pulumi.get(self, "project")
 
@@ -3516,7 +3794,7 @@ class GetAlertsAlertConfigurationSinkEventStoreResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        Roles used to write alarm data to the event Library.
+        (String) Roles used to write alarm data to the event Library.
         """
         return pulumi.get(self, "role_arn")
 
@@ -3531,12 +3809,12 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
                  type: _builtins.str,
                  version: _builtins.str):
         """
-        :param Mapping[str, _builtins.str] annotations: Template Annotations.
-        :param _builtins.str lang: Template Language.
-        :param _builtins.str template_id: Template ID.
-        :param Mapping[str, _builtins.str] tokens: Template Variables.
-        :param _builtins.str type: Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
-        :param _builtins.str version: Fixed as 2.0.
+        :param Mapping[str, _builtins.str] annotations: (Map) Template Annotations.
+        :param _builtins.str lang: (String) Template Language.
+        :param _builtins.str template_id: (String) Template ID.
+        :param Mapping[str, _builtins.str] tokens: (Map) Template Variables.
+        :param _builtins.str type: (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        :param _builtins.str version: (String) Template Version.
         """
         pulumi.set(__self__, "annotations", annotations)
         pulumi.set(__self__, "lang", lang)
@@ -3549,7 +3827,7 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
     @pulumi.getter
     def annotations(self) -> Mapping[str, _builtins.str]:
         """
-        Template Annotations.
+        (Map) Template Annotations.
         """
         return pulumi.get(self, "annotations")
 
@@ -3557,7 +3835,7 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
     @pulumi.getter
     def lang(self) -> _builtins.str:
         """
-        Template Language.
+        (String) Template Language.
         """
         return pulumi.get(self, "lang")
 
@@ -3565,7 +3843,7 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
     @pulumi.getter(name="templateId")
     def template_id(self) -> _builtins.str:
         """
-        Template ID.
+        (String) Template ID.
         """
         return pulumi.get(self, "template_id")
 
@@ -3573,7 +3851,7 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
     @pulumi.getter
     def tokens(self) -> Mapping[str, _builtins.str]:
         """
-        Template Variables.
+        (Map) Template Variables.
         """
         return pulumi.get(self, "tokens")
 
@@ -3581,7 +3859,7 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         return pulumi.get(self, "type")
 
@@ -3589,7 +3867,7 @@ class GetAlertsAlertConfigurationTemplateConfigurationResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        Fixed as 2.0.
+        (String) Template Version.
         """
         return pulumi.get(self, "version")
 
@@ -3604,12 +3882,12 @@ class GetAlertsAlertScheduleResult(dict):
                  time_zone: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str cron_expression: Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
-        :param _builtins.int delay: Timed task execution delay (unit: s).
-        :param _builtins.str interval: Fixed interval for scheduling.
-        :param _builtins.bool run_immdiately: Dispatch immediately.
-        :param _builtins.str time_zone: The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
-        :param _builtins.str type: Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        :param _builtins.str cron_expression: (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+        :param _builtins.int delay: (Int) Timed task execution delay (unit: s).
+        :param _builtins.str interval: (String) Fixed interval for scheduling.
+        :param _builtins.bool run_immdiately: (Bool) Dispatch immediately.
+        :param _builtins.str time_zone: (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+        :param _builtins.str type: (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         pulumi.set(__self__, "cron_expression", cron_expression)
         pulumi.set(__self__, "delay", delay)
@@ -3622,7 +3900,7 @@ class GetAlertsAlertScheduleResult(dict):
     @pulumi.getter(name="cronExpression")
     def cron_expression(self) -> _builtins.str:
         """
-        Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+        (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
         """
         return pulumi.get(self, "cron_expression")
 
@@ -3630,7 +3908,7 @@ class GetAlertsAlertScheduleResult(dict):
     @pulumi.getter
     def delay(self) -> _builtins.int:
         """
-        Timed task execution delay (unit: s).
+        (Int) Timed task execution delay (unit: s).
         """
         return pulumi.get(self, "delay")
 
@@ -3638,7 +3916,7 @@ class GetAlertsAlertScheduleResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.str:
         """
-        Fixed interval for scheduling.
+        (String) Fixed interval for scheduling.
         """
         return pulumi.get(self, "interval")
 
@@ -3646,7 +3924,7 @@ class GetAlertsAlertScheduleResult(dict):
     @pulumi.getter(name="runImmdiately")
     def run_immdiately(self) -> _builtins.bool:
         """
-        Dispatch immediately.
+        (Bool) Dispatch immediately.
         """
         return pulumi.get(self, "run_immdiately")
 
@@ -3654,7 +3932,7 @@ class GetAlertsAlertScheduleResult(dict):
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> _builtins.str:
         """
-        The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+        (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
         """
         return pulumi.get(self, "time_zone")
 
@@ -3662,7 +3940,7 @@ class GetAlertsAlertScheduleResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         """
         return pulumi.get(self, "type")
 
@@ -3681,14 +3959,14 @@ class GetEtlsEtlResult(dict):
                  status: _builtins.str):
         """
         :param 'GetEtlsEtlConfigurationArgs' configuration: Detailed configuration of data processing tasks
-        :param _builtins.int create_time: Task creation time. Example value: 1718787534
-        :param _builtins.str description: Data Processing Task Description
-        :param _builtins.str display_name: Data processing task display name
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str job_name: Unique identification of data processing task
-        :param _builtins.int last_modified_time: The time when the task was last modified. Example value: 1718787681
-        :param _builtins.str schedule_id: The task ID. Example values:
-        :param _builtins.str status: Task Status
+        :param _builtins.int create_time: (Int) Task creation time. Example value: 1718787534
+        :param _builtins.str description: (String) Data Processing Task Description
+        :param _builtins.str display_name: (String) Data processing task display name
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str job_name: (String) Unique identification of data processing task
+        :param _builtins.int last_modified_time: (Int) The time when the task was last modified. Example value: 1718787681
+        :param _builtins.str schedule_id: (String) The task ID. Example values:
+        :param _builtins.str status: (String) Task Status
         """
         pulumi.set(__self__, "configuration", configuration)
         pulumi.set(__self__, "create_time", create_time)
@@ -3712,7 +3990,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        Task creation time. Example value: 1718787534
+        (Int) Task creation time. Example value: 1718787534
         """
         return pulumi.get(self, "create_time")
 
@@ -3720,7 +3998,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Data Processing Task Description
+        (String) Data Processing Task Description
         """
         return pulumi.get(self, "description")
 
@@ -3728,7 +4006,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        Data processing task display name
+        (String) Data processing task display name
         """
         return pulumi.get(self, "display_name")
 
@@ -3736,7 +4014,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3744,7 +4022,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter(name="jobName")
     def job_name(self) -> _builtins.str:
         """
-        Unique identification of data processing task
+        (String) Unique identification of data processing task
         """
         return pulumi.get(self, "job_name")
 
@@ -3752,7 +4030,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.int:
         """
-        The time when the task was last modified. Example value: 1718787681
+        (Int) The time when the task was last modified. Example value: 1718787681
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -3760,7 +4038,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter(name="scheduleId")
     def schedule_id(self) -> _builtins.str:
         """
-        The task ID. Example values:
+        (String) The task ID. Example values:
         """
         return pulumi.get(self, "schedule_id")
 
@@ -3768,7 +4046,7 @@ class GetEtlsEtlResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Task Status
+        (String) Task Status
         """
         return pulumi.get(self, "status")
 
@@ -3785,14 +4063,14 @@ class GetEtlsEtlConfigurationResult(dict):
                  sinks: Sequence['outputs.GetEtlsEtlConfigurationSinkResult'],
                  to_time: _builtins.int):
         """
-        :param _builtins.int from_time: Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
-        :param _builtins.str lang: Data processing syntax type.
+        :param _builtins.int from_time: (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+        :param _builtins.str lang: (String) Data processing syntax type.
         :param _builtins.str logstore: Source Logstore Name.
-        :param Mapping[str, _builtins.str] parameters: Advanced parameter configuration.
-        :param _builtins.str role_arn: The ARN role that authorizes writing to the target Logstore.
-        :param _builtins.str script: Processing script.
+        :param Mapping[str, _builtins.str] parameters: (Map) Advanced parameter configuration.
+        :param _builtins.str role_arn: (String) The ARN role that authorizes writing to the target Logstore.
+        :param _builtins.str script: (String) Processing script.
         :param Sequence['GetEtlsEtlConfigurationSinkArgs'] sinks: Processing result output target list.
-        :param _builtins.int to_time: Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+        :param _builtins.int to_time: (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
         """
         pulumi.set(__self__, "from_time", from_time)
         pulumi.set(__self__, "lang", lang)
@@ -3807,7 +4085,7 @@ class GetEtlsEtlConfigurationResult(dict):
     @pulumi.getter(name="fromTime")
     def from_time(self) -> _builtins.int:
         """
-        Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+        (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
         """
         return pulumi.get(self, "from_time")
 
@@ -3815,7 +4093,7 @@ class GetEtlsEtlConfigurationResult(dict):
     @pulumi.getter
     def lang(self) -> _builtins.str:
         """
-        Data processing syntax type.
+        (String) Data processing syntax type.
         """
         return pulumi.get(self, "lang")
 
@@ -3831,7 +4109,7 @@ class GetEtlsEtlConfigurationResult(dict):
     @pulumi.getter
     def parameters(self) -> Mapping[str, _builtins.str]:
         """
-        Advanced parameter configuration.
+        (Map) Advanced parameter configuration.
         """
         return pulumi.get(self, "parameters")
 
@@ -3839,7 +4117,7 @@ class GetEtlsEtlConfigurationResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        The ARN role that authorizes writing to the target Logstore.
+        (String) The ARN role that authorizes writing to the target Logstore.
         """
         return pulumi.get(self, "role_arn")
 
@@ -3847,7 +4125,7 @@ class GetEtlsEtlConfigurationResult(dict):
     @pulumi.getter
     def script(self) -> _builtins.str:
         """
-        Processing script.
+        (String) Processing script.
         """
         return pulumi.get(self, "script")
 
@@ -3863,7 +4141,7 @@ class GetEtlsEtlConfigurationResult(dict):
     @pulumi.getter(name="toTime")
     def to_time(self) -> _builtins.int:
         """
-        Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+        (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
         """
         return pulumi.get(self, "to_time")
 
@@ -3878,12 +4156,12 @@ class GetEtlsEtlConfigurationSinkResult(dict):
                  project: _builtins.str,
                  role_arn: _builtins.str):
         """
-        :param Sequence[_builtins.str] datasets: Write Result Set.
-        :param _builtins.str endpoint: The endpoint of the region where the target Project is located.
+        :param Sequence[_builtins.str] datasets: (List) Write Result Set.
+        :param _builtins.str endpoint: (String) The endpoint of the region where the target Project is located.
         :param _builtins.str logstore: Source Logstore Name.
-        :param _builtins.str name: Output Destination Name.
+        :param _builtins.str name: (String) Output Destination Name.
         :param _builtins.str project: Project Name
-        :param _builtins.str role_arn: The ARN role that authorizes writing to the target Logstore.
+        :param _builtins.str role_arn: (String) The ARN role that authorizes writing to the target Logstore.
         """
         pulumi.set(__self__, "datasets", datasets)
         pulumi.set(__self__, "endpoint", endpoint)
@@ -3896,7 +4174,7 @@ class GetEtlsEtlConfigurationSinkResult(dict):
     @pulumi.getter
     def datasets(self) -> Sequence[_builtins.str]:
         """
-        Write Result Set.
+        (List) Write Result Set.
         """
         return pulumi.get(self, "datasets")
 
@@ -3904,7 +4182,7 @@ class GetEtlsEtlConfigurationSinkResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The endpoint of the region where the target Project is located.
+        (String) The endpoint of the region where the target Project is located.
         """
         return pulumi.get(self, "endpoint")
 
@@ -3920,7 +4198,7 @@ class GetEtlsEtlConfigurationSinkResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Output Destination Name.
+        (String) Output Destination Name.
         """
         return pulumi.get(self, "name")
 
@@ -3936,7 +4214,7 @@ class GetEtlsEtlConfigurationSinkResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        The ARN role that authorizes writing to the target Logstore.
+        (String) The ARN role that authorizes writing to the target Logstore.
         """
         return pulumi.get(self, "role_arn")
 
@@ -3952,13 +4230,13 @@ class GetIndexsIndexResult(dict):
                  max_text_len: _builtins.int,
                  ttl: _builtins.int):
         """
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str keys: Field index
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str keys: (String) Field index
         :param 'GetIndexsIndexLineArgs' line: Full-text index
-        :param Sequence[_builtins.str] log_reduce_black_lists: The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
-        :param Sequence[_builtins.str] log_reduce_white_lists: The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
-        :param _builtins.int max_text_len: Maximum length of statistical field
-        :param _builtins.int ttl: Log index storage time
+        :param Sequence[_builtins.str] log_reduce_black_lists: (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+        :param Sequence[_builtins.str] log_reduce_white_lists: (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+        :param _builtins.int max_text_len: (Int) Maximum length of statistical field
+        :param _builtins.int ttl: (Int) Log index storage time
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "keys", keys)
@@ -3972,7 +4250,7 @@ class GetIndexsIndexResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3980,7 +4258,7 @@ class GetIndexsIndexResult(dict):
     @pulumi.getter
     def keys(self) -> _builtins.str:
         """
-        Field index
+        (String) Field index
         """
         return pulumi.get(self, "keys")
 
@@ -3996,7 +4274,7 @@ class GetIndexsIndexResult(dict):
     @pulumi.getter(name="logReduceBlackLists")
     def log_reduce_black_lists(self) -> Sequence[_builtins.str]:
         """
-        The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+        (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
         """
         return pulumi.get(self, "log_reduce_black_lists")
 
@@ -4004,7 +4282,7 @@ class GetIndexsIndexResult(dict):
     @pulumi.getter(name="logReduceWhiteLists")
     def log_reduce_white_lists(self) -> Sequence[_builtins.str]:
         """
-        The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+        (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
         """
         return pulumi.get(self, "log_reduce_white_lists")
 
@@ -4012,7 +4290,7 @@ class GetIndexsIndexResult(dict):
     @pulumi.getter(name="maxTextLen")
     def max_text_len(self) -> _builtins.int:
         """
-        Maximum length of statistical field
+        (Int) Maximum length of statistical field
         """
         return pulumi.get(self, "max_text_len")
 
@@ -4020,7 +4298,7 @@ class GetIndexsIndexResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        Log index storage time
+        (Int) Log index storage time
         """
         return pulumi.get(self, "ttl")
 
@@ -4034,11 +4312,11 @@ class GetIndexsIndexLineResult(dict):
                  include_keys: Sequence[_builtins.str],
                  tokens: Sequence[_builtins.str]):
         """
-        :param _builtins.bool case_sensitive: Is case sensitive.
-        :param _builtins.bool chn: Does it include Chinese.
-        :param Sequence[_builtins.str] exclude_keys: List of excluded fields.
-        :param Sequence[_builtins.str] include_keys: Include field list.
-        :param Sequence[_builtins.str] tokens: Delimiter.
+        :param _builtins.bool case_sensitive: (Bool) Is case sensitive.
+        :param _builtins.bool chn: (Bool) Does it include Chinese.
+        :param Sequence[_builtins.str] exclude_keys: (List) List of excluded fields.
+        :param Sequence[_builtins.str] include_keys: (List) Include field list.
+        :param Sequence[_builtins.str] tokens: (List) Delimiter.
         """
         pulumi.set(__self__, "case_sensitive", case_sensitive)
         pulumi.set(__self__, "chn", chn)
@@ -4050,7 +4328,7 @@ class GetIndexsIndexLineResult(dict):
     @pulumi.getter(name="caseSensitive")
     def case_sensitive(self) -> _builtins.bool:
         """
-        Is case sensitive.
+        (Bool) Is case sensitive.
         """
         return pulumi.get(self, "case_sensitive")
 
@@ -4058,7 +4336,7 @@ class GetIndexsIndexLineResult(dict):
     @pulumi.getter
     def chn(self) -> _builtins.bool:
         """
-        Does it include Chinese.
+        (Bool) Does it include Chinese.
         """
         return pulumi.get(self, "chn")
 
@@ -4066,7 +4344,7 @@ class GetIndexsIndexLineResult(dict):
     @pulumi.getter(name="excludeKeys")
     def exclude_keys(self) -> Sequence[_builtins.str]:
         """
-        List of excluded fields.
+        (List) List of excluded fields.
         """
         return pulumi.get(self, "exclude_keys")
 
@@ -4074,7 +4352,7 @@ class GetIndexsIndexLineResult(dict):
     @pulumi.getter(name="includeKeys")
     def include_keys(self) -> Sequence[_builtins.str]:
         """
-        Include field list.
+        (List) Include field list.
         """
         return pulumi.get(self, "include_keys")
 
@@ -4082,7 +4360,7 @@ class GetIndexsIndexLineResult(dict):
     @pulumi.getter
     def tokens(self) -> Sequence[_builtins.str]:
         """
-        Delimiter.
+        (List) Delimiter.
         """
         return pulumi.get(self, "tokens")
 
@@ -4093,7 +4371,7 @@ class GetLogtailConfigsConfigResult(dict):
                  id: _builtins.str,
                  logtail_config_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str logtail_config_name: The name of the resource
         """
         pulumi.set(__self__, "id", id)
@@ -4103,7 +4381,7 @@ class GetLogtailConfigsConfigResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4123,7 +4401,7 @@ class GetMachineGroupsGroupResult(dict):
                  id: _builtins.str):
         """
         :param _builtins.str group_name: Machine Group name
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         """
         pulumi.set(__self__, "group_name", group_name)
         pulumi.set(__self__, "id", id)
@@ -4140,7 +4418,7 @@ class GetMachineGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4160,17 +4438,17 @@ class GetMetricStoresMetricStoreResult(dict):
                  shard_count: _builtins.int,
                  ttl: _builtins.int):
         """
-        :param _builtins.bool append_meta: Whether to record the IP address of the requester.
-        :param _builtins.bool auto_split: Whether automatic shard splitting is enabled.
-        :param _builtins.int create_time: The time when the MetricStore was created.
-        :param _builtins.int hot_ttl: The data retention period in the hot storage tier, in days.
-        :param _builtins.str id: The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
-        :param _builtins.int last_modify_time: The time when the MetricStore was last modified.
-        :param _builtins.int max_split_shard_count: The maximum number of shards to split.
-        :param _builtins.str metric_store_name: The name of the MetricStore.
-        :param _builtins.str mode: The type of the MetricStore.
-        :param _builtins.int shard_count: The number of shards.
-        :param _builtins.int ttl: The data retention period in days.
+        :param _builtins.bool append_meta: (Bool) Whether to record the IP address of the requester.
+        :param _builtins.bool auto_split: (Bool) Whether automatic shard splitting is enabled.
+        :param _builtins.int create_time: (Int) The time when the MetricStore was created.
+        :param _builtins.int hot_ttl: (Int) The data retention period in the hot storage tier, in days.
+        :param _builtins.str id: (String) The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
+        :param _builtins.int last_modify_time: (Int) The time when the MetricStore was last modified.
+        :param _builtins.int max_split_shard_count: (Int) The maximum number of shards to split.
+        :param _builtins.str metric_store_name: (String) The name of the MetricStore.
+        :param _builtins.str mode: (String) The type of the MetricStore.
+        :param _builtins.int shard_count: (Int) The number of shards.
+        :param _builtins.int ttl: (Int) The data retention period in days.
         """
         pulumi.set(__self__, "append_meta", append_meta)
         pulumi.set(__self__, "auto_split", auto_split)
@@ -4188,7 +4466,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="appendMeta")
     def append_meta(self) -> _builtins.bool:
         """
-        Whether to record the IP address of the requester.
+        (Bool) Whether to record the IP address of the requester.
         """
         return pulumi.get(self, "append_meta")
 
@@ -4196,7 +4474,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="autoSplit")
     def auto_split(self) -> _builtins.bool:
         """
-        Whether automatic shard splitting is enabled.
+        (Bool) Whether automatic shard splitting is enabled.
         """
         return pulumi.get(self, "auto_split")
 
@@ -4204,7 +4482,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The time when the MetricStore was created.
+        (Int) The time when the MetricStore was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -4212,7 +4490,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="hotTtl")
     def hot_ttl(self) -> _builtins.int:
         """
-        The data retention period in the hot storage tier, in days.
+        (Int) The data retention period in the hot storage tier, in days.
         """
         return pulumi.get(self, "hot_ttl")
 
@@ -4220,7 +4498,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
+        (String) The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -4228,7 +4506,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> _builtins.int:
         """
-        The time when the MetricStore was last modified.
+        (Int) The time when the MetricStore was last modified.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -4236,7 +4514,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="maxSplitShardCount")
     def max_split_shard_count(self) -> _builtins.int:
         """
-        The maximum number of shards to split.
+        (Int) The maximum number of shards to split.
         """
         return pulumi.get(self, "max_split_shard_count")
 
@@ -4244,7 +4522,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="metricStoreName")
     def metric_store_name(self) -> _builtins.str:
         """
-        The name of the MetricStore.
+        (String) The name of the MetricStore.
         """
         return pulumi.get(self, "metric_store_name")
 
@@ -4252,7 +4530,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        The type of the MetricStore.
+        (String) The type of the MetricStore.
         """
         return pulumi.get(self, "mode")
 
@@ -4260,7 +4538,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> _builtins.int:
         """
-        The number of shards.
+        (Int) The number of shards.
         """
         return pulumi.get(self, "shard_count")
 
@@ -4268,7 +4546,7 @@ class GetMetricStoresMetricStoreResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        The data retention period in days.
+        (Int) The data retention period in days.
         """
         return pulumi.get(self, "ttl")
 

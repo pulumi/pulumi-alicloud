@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Mse
     /// <summary>
     /// Provides a Microservice Engine (MSE) Gateway resource.
     /// 
-    /// For information about Microservice Engine (MSE) Gateway and how to use it, see [What is Gateway](https://help.aliyun.com/document_detail/347638.html).
+    /// For information about Microservice Engine (MSE) Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-addgateway).
     /// 
     /// &gt; **NOTE:** Available since v1.157.0.
     /// 
@@ -117,7 +117,13 @@ namespace Pulumi.AliCloud.Mse
         public Output<string?> GatewayName { get; private set; } = null!;
 
         /// <summary>
-        /// Public network SLB specifications.
+        /// The public network SLB specification, applicable to traditional gateways. Supported values:
+        /// - `slb.s1.small`: Simplified.
+        /// - `slb.s2.small`: Standard 1.
+        /// - `slb.s2.medium`: Standard 2.
+        /// - `slb.s3.small`: Advanced 1.
+        /// - `slb.s3.medium`: Advanced 2.
+        /// - `slb.s3.large`: Ultra-large.
         /// </summary>
         [Output("internetSlbSpec")]
         public Output<string?> InternetSlbSpec { get; private set; } = null!;
@@ -129,13 +135,25 @@ namespace Pulumi.AliCloud.Mse
         public Output<int> Replica { get; private set; } = null!;
 
         /// <summary>
+        /// The ID of the resource group which the gateway belongs.
+        /// </summary>
+        [Output("resourceGroupId")]
+        public Output<string> ResourceGroupId { get; private set; } = null!;
+
+        /// <summary>
         /// A list of gateway Slb.
         /// </summary>
         [Output("slbLists")]
         public Output<ImmutableArray<Outputs.GatewaySlbList>> SlbLists { get; private set; } = null!;
 
         /// <summary>
-        /// Private network SLB specifications.
+        /// The private network SLB specification, applicable to traditional gateways. Supported values:
+        /// - `slb.s1.small`: Simplified.
+        /// - `slb.s2.small`: Standard 1.
+        /// - `slb.s2.medium`: Standard 2.
+        /// - `slb.s3.small`: Advanced 1.
+        /// - `slb.s3.medium`: Advanced 2.
+        /// - `slb.s3.large`: Ultra-large.
         /// </summary>
         [Output("slbSpec")]
         public Output<string?> SlbSpec { get; private set; } = null!;
@@ -147,10 +165,16 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the gateway.
+        /// (String) The status of the gateway.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// A mapping of tags to assign to the resource.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the vpc.
@@ -235,7 +259,13 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? GatewayName { get; set; }
 
         /// <summary>
-        /// Public network SLB specifications.
+        /// The public network SLB specification, applicable to traditional gateways. Supported values:
+        /// - `slb.s1.small`: Simplified.
+        /// - `slb.s2.small`: Standard 1.
+        /// - `slb.s2.medium`: Standard 2.
+        /// - `slb.s3.small`: Advanced 1.
+        /// - `slb.s3.medium`: Advanced 2.
+        /// - `slb.s3.large`: Ultra-large.
         /// </summary>
         [Input("internetSlbSpec")]
         public Input<string>? InternetSlbSpec { get; set; }
@@ -247,7 +277,19 @@ namespace Pulumi.AliCloud.Mse
         public Input<int> Replica { get; set; } = null!;
 
         /// <summary>
-        /// Private network SLB specifications.
+        /// The ID of the resource group which the gateway belongs.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// The private network SLB specification, applicable to traditional gateways. Supported values:
+        /// - `slb.s1.small`: Simplified.
+        /// - `slb.s2.small`: Standard 1.
+        /// - `slb.s2.medium`: Standard 2.
+        /// - `slb.s3.small`: Advanced 1.
+        /// - `slb.s3.medium`: Advanced 2.
+        /// - `slb.s3.large`: Ultra-large.
         /// </summary>
         [Input("slbSpec")]
         public Input<string>? SlbSpec { get; set; }
@@ -257,6 +299,18 @@ namespace Pulumi.AliCloud.Mse
         /// </summary>
         [Input("spec", required: true)]
         public Input<string> Spec { get; set; } = null!;
+
+        [Input("tags")]
+        private InputMap<string>? _tags;
+
+        /// <summary>
+        /// A mapping of tags to assign to the resource.
+        /// </summary>
+        public InputMap<string> Tags
+        {
+            get => _tags ?? (_tags = new InputMap<string>());
+            set => _tags = value;
+        }
 
         /// <summary>
         /// The ID of the vpc.
@@ -303,7 +357,13 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? GatewayName { get; set; }
 
         /// <summary>
-        /// Public network SLB specifications.
+        /// The public network SLB specification, applicable to traditional gateways. Supported values:
+        /// - `slb.s1.small`: Simplified.
+        /// - `slb.s2.small`: Standard 1.
+        /// - `slb.s2.medium`: Standard 2.
+        /// - `slb.s3.small`: Advanced 1.
+        /// - `slb.s3.medium`: Advanced 2.
+        /// - `slb.s3.large`: Ultra-large.
         /// </summary>
         [Input("internetSlbSpec")]
         public Input<string>? InternetSlbSpec { get; set; }
@@ -313,6 +373,12 @@ namespace Pulumi.AliCloud.Mse
         /// </summary>
         [Input("replica")]
         public Input<int>? Replica { get; set; }
+
+        /// <summary>
+        /// The ID of the resource group which the gateway belongs.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
 
         [Input("slbLists")]
         private InputList<Inputs.GatewaySlbListGetArgs>? _slbLists;
@@ -327,7 +393,13 @@ namespace Pulumi.AliCloud.Mse
         }
 
         /// <summary>
-        /// Private network SLB specifications.
+        /// The private network SLB specification, applicable to traditional gateways. Supported values:
+        /// - `slb.s1.small`: Simplified.
+        /// - `slb.s2.small`: Standard 1.
+        /// - `slb.s2.medium`: Standard 2.
+        /// - `slb.s3.small`: Advanced 1.
+        /// - `slb.s3.medium`: Advanced 2.
+        /// - `slb.s3.large`: Ultra-large.
         /// </summary>
         [Input("slbSpec")]
         public Input<string>? SlbSpec { get; set; }
@@ -339,10 +411,22 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The status of the gateway.
+        /// (String) The status of the gateway.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        [Input("tags")]
+        private InputMap<string>? _tags;
+
+        /// <summary>
+        /// A mapping of tags to assign to the resource.
+        /// </summary>
+        public InputMap<string> Tags
+        {
+            get => _tags ?? (_tags = new InputMap<string>());
+            set => _tags = value;
+        }
 
         /// <summary>
         /// The ID of the vpc.

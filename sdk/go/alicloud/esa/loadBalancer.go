@@ -130,7 +130,7 @@ type LoadBalancer struct {
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
 	// The fallback pool ID, to which traffic will be redirected if all other pools are unavailable.
 	FallbackPool pulumi.StringOutput `pulumi:"fallbackPool"`
-	// The unique identifier ID of the load balancer.
+	// (String) The unique identifier ID of the load balancer.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
 	// The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
 	LoadBalancerName pulumi.StringOutput `pulumi:"loadBalancerName"`
@@ -146,9 +146,9 @@ type LoadBalancer struct {
 	SessionAffinity pulumi.StringPtrOutput `pulumi:"sessionAffinity"`
 	// The site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The status of the load balancer.
+	// (String) The status of the load balancer.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Load balancing policy.
+	// The load balancing policy. Supported values:
 	SteeringPolicy pulumi.StringOutput `pulumi:"steeringPolicy"`
 	// Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
 	SubRegionPools pulumi.StringPtrOutput `pulumi:"subRegionPools"`
@@ -214,7 +214,7 @@ type loadBalancerState struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The fallback pool ID, to which traffic will be redirected if all other pools are unavailable.
 	FallbackPool *string `pulumi:"fallbackPool"`
-	// The unique identifier ID of the load balancer.
+	// (String) The unique identifier ID of the load balancer.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 	// The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
@@ -230,9 +230,9 @@ type loadBalancerState struct {
 	SessionAffinity *string `pulumi:"sessionAffinity"`
 	// The site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The status of the load balancer.
+	// (String) The status of the load balancer.
 	Status *string `pulumi:"status"`
-	// Load balancing policy.
+	// The load balancing policy. Supported values:
 	SteeringPolicy *string `pulumi:"steeringPolicy"`
 	// Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
 	SubRegionPools *string `pulumi:"subRegionPools"`
@@ -251,7 +251,7 @@ type LoadBalancerState struct {
 	Enabled pulumi.BoolPtrInput
 	// The fallback pool ID, to which traffic will be redirected if all other pools are unavailable.
 	FallbackPool pulumi.StringPtrInput
-	// The unique identifier ID of the load balancer.
+	// (String) The unique identifier ID of the load balancer.
 	LoadBalancerId pulumi.StringPtrInput
 	// The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
 	LoadBalancerName pulumi.StringPtrInput
@@ -267,9 +267,9 @@ type LoadBalancerState struct {
 	SessionAffinity pulumi.StringPtrInput
 	// The site ID.
 	SiteId pulumi.StringPtrInput
-	// The status of the load balancer.
+	// (String) The status of the load balancer.
 	Status pulumi.StringPtrInput
-	// Load balancing policy.
+	// The load balancing policy. Supported values:
 	SteeringPolicy pulumi.StringPtrInput
 	// Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
 	SubRegionPools pulumi.StringPtrInput
@@ -312,7 +312,7 @@ type loadBalancerArgs struct {
 	SessionAffinity *string `pulumi:"sessionAffinity"`
 	// The site ID.
 	SiteId string `pulumi:"siteId"`
-	// Load balancing policy.
+	// The load balancing policy. Supported values:
 	SteeringPolicy string `pulumi:"steeringPolicy"`
 	// Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
 	SubRegionPools *string `pulumi:"subRegionPools"`
@@ -346,7 +346,7 @@ type LoadBalancerArgs struct {
 	SessionAffinity pulumi.StringPtrInput
 	// The site ID.
 	SiteId pulumi.StringInput
-	// Load balancing policy.
+	// The load balancing policy. Supported values:
 	SteeringPolicy pulumi.StringInput
 	// Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
 	SubRegionPools pulumi.StringPtrInput
@@ -466,7 +466,7 @@ func (o LoadBalancerOutput) FallbackPool() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.FallbackPool }).(pulumi.StringOutput)
 }
 
-// The unique identifier ID of the load balancer.
+// (String) The unique identifier ID of the load balancer.
 func (o LoadBalancerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
@@ -506,12 +506,12 @@ func (o LoadBalancerOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The status of the load balancer.
+// (String) The status of the load balancer.
 func (o LoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Load balancing policy.
+// The load balancing policy. Supported values:
 func (o LoadBalancerOutput) SteeringPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.SteeringPolicy }).(pulumi.StringOutput)
 }

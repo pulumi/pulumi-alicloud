@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
     public sealed class GetCompaniesCompanyResult
     {
         /// <summary>
-        /// The city where the company is located.
+        /// (String) The city where the company is located.
         /// </summary>
         public readonly string City;
         /// <summary>
-        /// The address of the company.
+        /// (String) The address of the company.
         /// </summary>
         public readonly string CompanyAddress;
         /// <summary>
-        /// The code of the company.
+        /// (String) The code of the company.
         /// </summary>
         public readonly string CompanyCode;
         /// <summary>
-        /// The email address of the company.
+        /// (String) The email address of the company.
         /// </summary>
         public readonly string CompanyEmail;
         /// <summary>
@@ -34,39 +34,39 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
         /// </summary>
         public readonly int CompanyId;
         /// <summary>
-        /// The name of the company.
+        /// (String) The name of the company.
         /// </summary>
         public readonly string CompanyName;
         /// <summary>
-        /// The contact phone number of the company.
+        /// (String) The contact phone number of the company.
         /// </summary>
         public readonly string CompanyPhone;
         /// <summary>
-        /// The type of the company.
+        /// (Int) The type of the company.
         /// </summary>
         public readonly int CompanyType;
         /// <summary>
-        /// The country code of the company.
+        /// (String) The country code of the company.
         /// </summary>
         public readonly string CountryCode;
         /// <summary>
-        /// The department of the company.
+        /// (String) The department of the company.
         /// </summary>
         public readonly string Department;
         /// <summary>
-        /// The ID of the Company.
+        /// (Int) The ID of the Company.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// The natural language of the content within the request and response.
+        /// (String) The natural language of the content within the request and response.
         /// </summary>
         public readonly string Lang;
         /// <summary>
-        /// The postal code of the company.
+        /// (String) The postal code of the company.
         /// </summary>
         public readonly string PostCode;
         /// <summary>
-        /// The province where the company is located.
+        /// (String) The province where the company is located.
         /// </summary>
         public readonly string Province;
 

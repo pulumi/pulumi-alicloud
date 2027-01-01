@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAggregatorsResult {
     /**
-     * @return A list of config aggregators. Each element contains the following attributes:
+     * @return A list of config aggregators.
      * 
      */
     private List<GetAggregatorsAggregator> aggregators;
@@ -29,20 +29,20 @@ public final class GetAggregatorsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Aggregator names.
+     * @return (List) A list of Aggregator names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
 
     private GetAggregatorsResult() {}
     /**
-     * @return A list of config aggregators. Each element contains the following attributes:
+     * @return A list of config aggregators.
      * 
      */
     public List<GetAggregatorsAggregator> aggregators() {
@@ -65,7 +65,7 @@ public final class GetAggregatorsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Aggregator names.
+     * @return (List) A list of Aggregator names.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetAggregatorsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

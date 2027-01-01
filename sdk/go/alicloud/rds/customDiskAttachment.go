@@ -52,28 +52,29 @@ import (
 //			}
 //			defaultGetSwitches, err := vpc.GetSwitches(ctx, &vpc.GetSwitchesArgs{
 //				VpcId:  pulumi.StringRef(_default.Ids[0]),
-//				ZoneId: pulumi.StringRef("cn-hangzhou-i"),
+//				ZoneId: pulumi.StringRef("cn-hangzhou-j"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			defaultGetSecurityGroups, err := ecs.GetSecurityGroups(ctx, &ecs.GetSecurityGroupsArgs{
-//				VpcId:     pulumi.StringRef(_default.Ids[0]),
-//				NameRegex: pulumi.StringRef("default-NODELETING"),
-//			}, nil)
+//			defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				SecurityGroupName: pulumi.String(name),
+//				VpcId:             pulumi.String(_default.Ids[0]),
+//			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultCustom, err := rds.NewCustom(ctx, "default", &rds.CustomArgs{
-//				ZoneId:             pulumi.String(defaultGetSwitches.ZoneId),
+//				ZoneId:             pulumi.String(defaultGetSwitches.Vswitches[0].ZoneId),
 //				InstanceChargeType: pulumi.String("PostPaid"),
 //				VswitchId:          pulumi.String(defaultGetSwitches.Ids[0]),
 //				Amount:             pulumi.Int(1),
 //				SecurityGroupIds: pulumi.StringArray{
-//					pulumi.String(defaultGetSecurityGroups.Ids[0]),
+//					defaultSecurityGroup.ID(),
 //				},
 //				SystemDisk: &rds.CustomSystemDiskArgs{
-//					Size: pulumi.String("40"),
+//					Category: pulumi.String("cloud_essd"),
+//					Size:     pulumi.String("40"),
 //				},
 //				Force:        pulumi.Bool(true),
 //				InstanceType: pulumi.String("mysql.x4.xlarge.6cm"),
@@ -83,9 +84,9 @@ import (
 //				return err
 //			}
 //			defaultCustomDisk, err := rds.NewCustomDisk(ctx, "default", &rds.CustomDiskArgs{
-//				ZoneId:       pulumi.String(defaultGetSwitches.ZoneId),
+//				ZoneId:       pulumi.String(defaultGetSwitches.Vswitches[0].ZoneId),
 //				Size:         pulumi.Int(40),
-//				DiskCategory: pulumi.String("cloud_ssd"),
+//				DiskCategory: pulumi.String("cloud_essd"),
 //				AutoPay:      pulumi.Bool(true),
 //				DiskName:     pulumi.String("ran_disk_attach"),
 //			})
@@ -125,14 +126,16 @@ type CustomDiskAttachment struct {
 	// If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
 	// This parameter is not supported for cloud disks with the multi-Mount feature enabled.
 	DeleteWithInstance pulumi.BoolOutput `pulumi:"deleteWithInstance"`
-	// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+	// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
 	DiskId pulumi.StringOutput `pulumi:"diskId"`
 	// The ID of the target RDS Custom instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status pulumi.StringOutput `pulumi:"status"`
+	// (String, Available since v2.8.0) The zone ID of the disk.
+	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
 // NewCustomDiskAttachment registers a new resource with the given unique name, arguments, and options.
@@ -179,14 +182,16 @@ type customDiskAttachmentState struct {
 	// If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
 	// This parameter is not supported for cloud disks with the multi-Mount feature enabled.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
-	// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+	// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
 	DiskId *string `pulumi:"diskId"`
 	// The ID of the target RDS Custom instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status *string `pulumi:"status"`
+	// (String, Available since v2.8.0) The zone ID of the disk.
+	ZoneId *string `pulumi:"zoneId"`
 }
 
 type CustomDiskAttachmentState struct {
@@ -198,14 +203,16 @@ type CustomDiskAttachmentState struct {
 	// If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
 	// This parameter is not supported for cloud disks with the multi-Mount feature enabled.
 	DeleteWithInstance pulumi.BoolPtrInput
-	// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+	// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
 	DiskId pulumi.StringPtrInput
 	// The ID of the target RDS Custom instance.
 	InstanceId pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status pulumi.StringPtrInput
+	// (String, Available since v2.8.0) The zone ID of the disk.
+	ZoneId pulumi.StringPtrInput
 }
 
 func (CustomDiskAttachmentState) ElementType() reflect.Type {
@@ -227,7 +234,7 @@ type customDiskAttachmentArgs struct {
 	// If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
 	// This parameter is not supported for cloud disks with the multi-Mount feature enabled.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
-	// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+	// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
 	DiskId string `pulumi:"diskId"`
 	// The ID of the target RDS Custom instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -243,7 +250,7 @@ type CustomDiskAttachmentArgs struct {
 	// If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
 	// This parameter is not supported for cloud disks with the multi-Mount feature enabled.
 	DeleteWithInstance pulumi.BoolPtrInput
-	// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+	// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
 	DiskId pulumi.StringInput
 	// The ID of the target RDS Custom instance.
 	InstanceId pulumi.StringInput
@@ -347,7 +354,7 @@ func (o CustomDiskAttachmentOutput) DeleteWithInstance() pulumi.BoolOutput {
 	return o.ApplyT(func(v *CustomDiskAttachment) pulumi.BoolOutput { return v.DeleteWithInstance }).(pulumi.BoolOutput)
 }
 
-// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
 func (o CustomDiskAttachmentOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDiskAttachment) pulumi.StringOutput { return v.DiskId }).(pulumi.StringOutput)
 }
@@ -357,14 +364,19 @@ func (o CustomDiskAttachmentOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDiskAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o CustomDiskAttachmentOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDiskAttachment) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the disk.
+// (String) The status of the disk.
 func (o CustomDiskAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDiskAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.8.0) The zone ID of the disk.
+func (o CustomDiskAttachmentOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v *CustomDiskAttachment) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }
 
 type CustomDiskAttachmentArrayOutput struct{ *pulumi.OutputState }

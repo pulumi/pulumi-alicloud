@@ -27,7 +27,7 @@ class EnterpriseLogicDatabaseArgs:
 
         :param pulumi.Input[_builtins.str] alias: Logical Library alias.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] database_ids: Sub-Database ID
-        :param pulumi.Input[_builtins.str] logic_database_id: The ID of the logical Library.
+        :param pulumi.Input[_builtins.str] logic_database_id: (Optional, String) The ID of the logical Library.
         """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "database_ids", database_ids)
@@ -62,7 +62,7 @@ class EnterpriseLogicDatabaseArgs:
     @pulumi.getter(name="logicDatabaseId")
     def logic_database_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the logical Library.
+        (Optional, String) The ID of the logical Library.
         """
         return pulumi.get(self, "logic_database_id")
 
@@ -89,14 +89,14 @@ class _EnterpriseLogicDatabaseState:
 
         :param pulumi.Input[_builtins.str] alias: Logical Library alias.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] database_ids: Sub-Database ID
-        :param pulumi.Input[_builtins.str] db_type: Database type.
-        :param pulumi.Input[_builtins.str] env_type: Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
-        :param pulumi.Input[_builtins.bool] logic: Whether it is a logical Library, the return value is true.
-        :param pulumi.Input[_builtins.str] logic_database_id: The ID of the logical Library.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_id_lists: The user ID list of the logical library Owner.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_name_lists: The nickname list of the logical library Owner.
-        :param pulumi.Input[_builtins.str] schema_name: Logical Library name.
-        :param pulumi.Input[_builtins.str] search_name: Logical library search name.
+        :param pulumi.Input[_builtins.str] db_type: (String) Database type.
+        :param pulumi.Input[_builtins.str] env_type: (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        :param pulumi.Input[_builtins.bool] logic: (Bool) Whether it is a logical Library, the return value is true.
+        :param pulumi.Input[_builtins.str] logic_database_id: (Optional, String) The ID of the logical Library.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_id_lists: (List) The user ID list of the logical library Owner.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_name_lists: (List) The nickname list of the logical library Owner.
+        :param pulumi.Input[_builtins.str] schema_name: (String) Logical Library name.
+        :param pulumi.Input[_builtins.str] search_name: (String) Logical library search name.
         """
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
@@ -147,7 +147,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type.
+        (String) Database type.
         """
         return pulumi.get(self, "db_type")
 
@@ -159,7 +159,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="envType")
     def env_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
         """
         return pulumi.get(self, "env_type")
 
@@ -171,7 +171,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter
     def logic(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether it is a logical Library, the return value is true.
+        (Bool) Whether it is a logical Library, the return value is true.
         """
         return pulumi.get(self, "logic")
 
@@ -183,7 +183,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="logicDatabaseId")
     def logic_database_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the logical Library.
+        (Optional, String) The ID of the logical Library.
         """
         return pulumi.get(self, "logic_database_id")
 
@@ -195,7 +195,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="ownerIdLists")
     def owner_id_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The user ID list of the logical library Owner.
+        (List) The user ID list of the logical library Owner.
         """
         return pulumi.get(self, "owner_id_lists")
 
@@ -207,7 +207,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="ownerNameLists")
     def owner_name_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The nickname list of the logical library Owner.
+        (List) The nickname list of the logical library Owner.
         """
         return pulumi.get(self, "owner_name_lists")
 
@@ -219,7 +219,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="schemaName")
     def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Logical Library name.
+        (String) Logical Library name.
         """
         return pulumi.get(self, "schema_name")
 
@@ -231,7 +231,7 @@ class _EnterpriseLogicDatabaseState:
     @pulumi.getter(name="searchName")
     def search_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Logical library search name.
+        (String) Logical library search name.
         """
         return pulumi.get(self, "search_name")
 
@@ -288,7 +288,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alias: Logical Library alias.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] database_ids: Sub-Database ID
-        :param pulumi.Input[_builtins.str] logic_database_id: The ID of the logical Library.
+        :param pulumi.Input[_builtins.str] logic_database_id: (Optional, String) The ID of the logical Library.
         """
         ...
     @overload
@@ -400,14 +400,14 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alias: Logical Library alias.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] database_ids: Sub-Database ID
-        :param pulumi.Input[_builtins.str] db_type: Database type.
-        :param pulumi.Input[_builtins.str] env_type: Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
-        :param pulumi.Input[_builtins.bool] logic: Whether it is a logical Library, the return value is true.
-        :param pulumi.Input[_builtins.str] logic_database_id: The ID of the logical Library.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_id_lists: The user ID list of the logical library Owner.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_name_lists: The nickname list of the logical library Owner.
-        :param pulumi.Input[_builtins.str] schema_name: Logical Library name.
-        :param pulumi.Input[_builtins.str] search_name: Logical library search name.
+        :param pulumi.Input[_builtins.str] db_type: (String) Database type.
+        :param pulumi.Input[_builtins.str] env_type: (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        :param pulumi.Input[_builtins.bool] logic: (Bool) Whether it is a logical Library, the return value is true.
+        :param pulumi.Input[_builtins.str] logic_database_id: (Optional, String) The ID of the logical Library.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_id_lists: (List) The user ID list of the logical library Owner.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owner_name_lists: (List) The nickname list of the logical library Owner.
+        :param pulumi.Input[_builtins.str] schema_name: (String) Logical Library name.
+        :param pulumi.Input[_builtins.str] search_name: (String) Logical library search name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -471,7 +471,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Database type.
+        (String) Database type.
         """
         return pulumi.get(self, "db_type")
 
@@ -479,7 +479,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="envType")
     def env_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
         """
         return pulumi.get(self, "env_type")
 
@@ -487,7 +487,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter
     def logic(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether it is a logical Library, the return value is true.
+        (Bool) Whether it is a logical Library, the return value is true.
         """
         return pulumi.get(self, "logic")
 
@@ -495,7 +495,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="logicDatabaseId")
     def logic_database_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the logical Library.
+        (Optional, String) The ID of the logical Library.
         """
         return pulumi.get(self, "logic_database_id")
 
@@ -503,7 +503,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="ownerIdLists")
     def owner_id_lists(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The user ID list of the logical library Owner.
+        (List) The user ID list of the logical library Owner.
         """
         return pulumi.get(self, "owner_id_lists")
 
@@ -511,7 +511,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="ownerNameLists")
     def owner_name_lists(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The nickname list of the logical library Owner.
+        (List) The nickname list of the logical library Owner.
         """
         return pulumi.get(self, "owner_name_lists")
 
@@ -519,7 +519,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="schemaName")
     def schema_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Logical Library name.
+        (String) Logical Library name.
         """
         return pulumi.get(self, "schema_name")
 
@@ -527,7 +527,7 @@ class EnterpriseLogicDatabase(pulumi.CustomResource):
     @pulumi.getter(name="searchName")
     def search_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Logical library search name.
+        (String) Logical library search name.
         """
         return pulumi.get(self, "search_name")
 

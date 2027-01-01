@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSecretsResult {
     /**
-     * @return The gateway type.
+     * @return (String) The gateway type.
      * 
      */
     private @Nullable String gatewayType;
@@ -28,25 +28,25 @@ public final class GetSecretsResult {
     private @Nullable String nameLike;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Secret names.
+     * @return (List) A list of Secret names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Secrets. Each element contains the following attributes:
+     * @return A list of Secrets.
      * 
      */
     private List<GetSecretsSecret> secrets;
     /**
-     * @return The status of the secret.
+     * @return (String) The status of the secret.
      * 
      */
     private @Nullable String status;
 
     private GetSecretsResult() {}
     /**
-     * @return The gateway type.
+     * @return (String) The gateway type.
      * 
      */
     public Optional<String> gatewayType() {
@@ -69,7 +69,7 @@ public final class GetSecretsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Secret names.
+     * @return (List) A list of Secret names.
      * 
      */
     public List<String> names() {
@@ -79,14 +79,14 @@ public final class GetSecretsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Secrets. Each element contains the following attributes:
+     * @return A list of Secrets.
      * 
      */
     public List<GetSecretsSecret> secrets() {
         return this.secrets;
     }
     /**
-     * @return The status of the secret.
+     * @return (String) The status of the secret.
      * 
      */
     public Optional<String> status() {

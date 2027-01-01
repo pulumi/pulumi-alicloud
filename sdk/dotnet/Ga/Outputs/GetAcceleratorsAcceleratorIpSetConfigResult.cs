@@ -13,6 +13,9 @@ namespace Pulumi.AliCloud.Ga.Outputs
     [OutputType]
     public sealed class GetAcceleratorsAcceleratorIpSetConfigResult
     {
+        /// <summary>
+        /// (String) The access mode of the IP set.
+        /// </summary>
         public readonly string AccessMode;
 
         [OutputConstructor]

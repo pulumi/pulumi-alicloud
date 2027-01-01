@@ -33,14 +33,14 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.268.0) The timestamp of when the group was created.
+     * (Int, Available since v1.268.0) The timestamp of when the group was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.268.0) The timestamp of when the group was created.
+     * @return (Int, Available since v1.268.0) The timestamp of when the group was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -84,14 +84,14 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.268.0) The region ID.
+     * (String, Available since v1.268.0) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.268.0) The region ID.
+     * @return (String, Available since v1.268.0) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -180,7 +180,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime (Available since v1.268.0) The timestamp of when the group was created.
+         * @param createTime (Int, Available since v1.268.0) The timestamp of when the group was created.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime (Available since v1.268.0) The timestamp of when the group was created.
+         * @param createTime (Int, Available since v1.268.0) The timestamp of when the group was created.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.268.0) The region ID.
+         * @param regionId (String, Available since v1.268.0) The region ID.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.268.0) The region ID.
+         * @param regionId (String, Available since v1.268.0) The region ID.
          * 
          * @return builder
          * 

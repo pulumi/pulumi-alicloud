@@ -101,14 +101,14 @@ public final class RoutineRouteArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The rule content.
+     * The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq &#34;video.example.com&#34;)` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq &#34;GET&#34; and http.host eq &#34;video.example.com&#34;)`.
      * 
      */
     @Import(name="rule", required=true)
     private Output<String> rule;
 
     /**
-     * @return The rule content.
+     * @return The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq &#34;video.example.com&#34;)` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq &#34;GET&#34; and http.host eq &#34;video.example.com&#34;)`.
      * 
      */
     public Output<String> rule() {
@@ -290,7 +290,7 @@ public final class RoutineRouteArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rule The rule content.
+         * @param rule The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq &#34;video.example.com&#34;)` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq &#34;GET&#34; and http.host eq &#34;video.example.com&#34;)`.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class RoutineRouteArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rule The rule content.
+         * @param rule The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq &#34;video.example.com&#34;)` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq &#34;GET&#34; and http.host eq &#34;video.example.com&#34;)`.
          * 
          * @return builder
          * 

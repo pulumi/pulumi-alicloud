@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Vpc
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        /// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        /// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -264,15 +264,27 @@ namespace Pulumi.AliCloud.Vpc
     [OutputType]
     public sealed class GetIpv6InternetBandwidthsResult
     {
+        /// <summary>
+        /// A list of Vpc Ipv6 Internet Bandwidths.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetIpv6InternetBandwidthsBandwidthResult> Bandwidths;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The ID of the IPv6 address.
+        /// </summary>
         public readonly string? Ipv6AddressId;
+        /// <summary>
+        /// (String) The ID of the Ipv6 Internet Bandwidth.
+        /// </summary>
         public readonly string? Ipv6InternetBandwidthId;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

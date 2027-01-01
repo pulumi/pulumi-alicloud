@@ -26,7 +26,7 @@ class NamespaceArgs:
         The set of arguments for constructing a Namespace resource.
 
         :param pulumi.Input[_builtins.bool] auto_create: Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
-        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         :param pulumi.Input[_builtins.str] name: Name of Container Registry namespace.
         """
         pulumi.set(__self__, "auto_create", auto_create)
@@ -50,7 +50,7 @@ class NamespaceArgs:
     @pulumi.getter(name="defaultVisibility")
     def default_visibility(self) -> pulumi.Input[_builtins.str]:
         """
-        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         """
         return pulumi.get(self, "default_visibility")
 
@@ -81,7 +81,7 @@ class _NamespaceState:
         Input properties used for looking up and filtering Namespace resources.
 
         :param pulumi.Input[_builtins.bool] auto_create: Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
-        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         :param pulumi.Input[_builtins.str] name: Name of Container Registry namespace.
         """
         if auto_create is not None:
@@ -107,7 +107,7 @@ class _NamespaceState:
     @pulumi.getter(name="defaultVisibility")
     def default_visibility(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         """
         return pulumi.get(self, "default_visibility")
 
@@ -139,7 +139,7 @@ class Namespace(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+        > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in the future. Please use `cs.RegistryEnterpriseNamespace` instead.
 
         This resource will help you to manager Container Registry namespaces, see [What is Namespace](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createnamespace).
 
@@ -183,7 +183,7 @@ class Namespace(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_create: Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
-        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         :param pulumi.Input[_builtins.str] name: Name of Container Registry namespace.
         """
         ...
@@ -193,7 +193,7 @@ class Namespace(pulumi.CustomResource):
                  args: NamespaceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+        > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in the future. Please use `cs.RegistryEnterpriseNamespace` instead.
 
         This resource will help you to manager Container Registry namespaces, see [What is Namespace](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createnamespace).
 
@@ -289,7 +289,7 @@ class Namespace(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_create: Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
-        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        :param pulumi.Input[_builtins.str] default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         :param pulumi.Input[_builtins.str] name: Name of Container Registry namespace.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -325,7 +325,7 @@ class Namespace(pulumi.CustomResource):
     @pulumi.getter(name="defaultVisibility")
     def default_visibility(self) -> pulumi.Output[_builtins.str]:
         """
-        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         """
         return pulumi.get(self, "default_visibility")
 

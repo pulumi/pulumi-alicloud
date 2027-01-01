@@ -127,14 +127,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:bastionhost/hostAccount:HostAccount")
 public class HostAccount extends com.pulumi.resources.CustomResource {
     /**
-     * Hosting account ID.
+     * (String) Hosting account ID.
      * 
      */
     @Export(name="hostAccountId", refs={String.class}, tree="[0]")
     private Output<String> hostAccountId;
 
     /**
-     * @return Hosting account ID.
+     * @return (String) Hosting account ID.
      * 
      */
     public Output<String> hostAccountId() {
@@ -183,14 +183,18 @@ public class HostAccount extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+     * The passphrase of the private key for the host account.
+     * 
+     * &gt; **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
      * 
      */
     @Export(name="passPhrase", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> passPhrase;
 
     /**
-     * @return The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+     * @return The passphrase of the private key for the host account.
+     * 
+     * &gt; **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
      * 
      */
     public Output<Optional<String>> passPhrase() {
@@ -211,28 +215,32 @@ public class HostAccount extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.password);
     }
     /**
-     * The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+     * The private key of the host account. The value is a Base64-encoded string.
+     * 
+     * &gt; **NOTE:** It is valid when the attribute `protocolName` is `SSH`
      * 
      */
     @Export(name="privateKey", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> privateKey;
 
     /**
-     * @return The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+     * @return The private key of the host account. The value is a Base64-encoded string.
+     * 
+     * &gt; **NOTE:** It is valid when the attribute `protocolName` is `SSH`
      * 
      */
     public Output<Optional<String>> privateKey() {
         return Codegen.optional(this.privateKey);
     }
     /**
-     * The protocol used by the host account. Valid values: SSH,RDP
+     * The protocol used by the host account. Valid values: `SSH`,`RDP`
      * 
      */
     @Export(name="protocolName", refs={String.class}, tree="[0]")
     private Output<String> protocolName;
 
     /**
-     * @return The protocol used by the host account. Valid values: SSH,RDP
+     * @return The protocol used by the host account. Valid values: `SSH`,`RDP`
      * 
      */
     public Output<String> protocolName() {

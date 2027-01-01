@@ -50,11 +50,17 @@ class GetDataFlowsResult:
     @_builtins.property
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
+        """
+        (String) The ID of the file system.
+        """
         return pulumi.get(self, "file_system_id")
 
     @_builtins.property
     @pulumi.getter
     def flows(self) -> Sequence['outputs.GetDataFlowsFlowResult']:
+        """
+        A list of Nas Data Flows.
+        """
         return pulumi.get(self, "flows")
 
     @_builtins.property
@@ -78,6 +84,9 @@ class GetDataFlowsResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the Data flow.
+        """
         return pulumi.get(self, "status")
 
 
@@ -103,7 +112,7 @@ def get_data_flows(file_system_id: Optional[_builtins.str] = None,
     """
     This data source provides the Nas Data Flows of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.153.0+.
+    > **NOTE:** Available since v1.153.0+.
 
     ## Example Usage
 
@@ -128,7 +137,7 @@ def get_data_flows(file_system_id: Optional[_builtins.str] = None,
     :param _builtins.str file_system_id: The ID of the file system.
     :param Sequence[_builtins.str] ids: A list of Data Flow IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`.
+    :param _builtins.str status: The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
     """
     __args__ = dict()
     __args__['fileSystemId'] = file_system_id
@@ -153,7 +162,7 @@ def get_data_flows_output(file_system_id: pulumi.Input[Optional[_builtins.str]] 
     """
     This data source provides the Nas Data Flows of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.153.0+.
+    > **NOTE:** Available since v1.153.0+.
 
     ## Example Usage
 
@@ -178,7 +187,7 @@ def get_data_flows_output(file_system_id: pulumi.Input[Optional[_builtins.str]] 
     :param _builtins.str file_system_id: The ID of the file system.
     :param Sequence[_builtins.str] ids: A list of Data Flow IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`.
+    :param _builtins.str status: The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
     """
     __args__ = dict()
     __args__['fileSystemId'] = file_system_id

@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FirewallVpcFirewallPeerVpc {
     /**
-     * @return The ID of the instance of the ENI in the peer VPC.
+     * @return (String) The ID of the instance of the ENI in the peer VPC.
      * 
      */
     private @Nullable String eniId;
     /**
-     * @return The private IP address of the elastic network card in the peer VPC.
+     * @return (String) The private IP address of the elastic network card in the peer VPC.
      * 
      */
     private @Nullable String eniPrivateIpAddress;
@@ -35,7 +35,7 @@ public final class FirewallVpcFirewallPeerVpc {
      */
     private String regionNo;
     /**
-     * @return The ID of the router interface in the peer VPC.
+     * @return (String) The ID of the router interface in the peer VPC.
      * 
      */
     private @Nullable String routerInterfaceId;
@@ -45,21 +45,21 @@ public final class FirewallVpcFirewallPeerVpc {
      */
     private String vpcId;
     /**
-     * @return The instance name of the peer VPC.
+     * @return (String) The instance name of the peer VPC.
      * 
      */
     private @Nullable String vpcName;
 
     private FirewallVpcFirewallPeerVpc() {}
     /**
-     * @return The ID of the instance of the ENI in the peer VPC.
+     * @return (String) The ID of the instance of the ENI in the peer VPC.
      * 
      */
     public Optional<String> eniId() {
         return Optional.ofNullable(this.eniId);
     }
     /**
-     * @return The private IP address of the elastic network card in the peer VPC.
+     * @return (String) The private IP address of the elastic network card in the peer VPC.
      * 
      */
     public Optional<String> eniPrivateIpAddress() {
@@ -80,7 +80,7 @@ public final class FirewallVpcFirewallPeerVpc {
         return this.regionNo;
     }
     /**
-     * @return The ID of the router interface in the peer VPC.
+     * @return (String) The ID of the router interface in the peer VPC.
      * 
      */
     public Optional<String> routerInterfaceId() {
@@ -94,7 +94,7 @@ public final class FirewallVpcFirewallPeerVpc {
         return this.vpcId;
     }
     /**
-     * @return The instance name of the peer VPC.
+     * @return (String) The instance name of the peer VPC.
      * 
      */
     public Optional<String> vpcName() {

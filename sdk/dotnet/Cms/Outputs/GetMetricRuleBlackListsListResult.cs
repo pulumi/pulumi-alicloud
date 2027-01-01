@@ -14,32 +14,35 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetMetricRuleBlackListsListResult
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        /// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The effective time range of the alert blacklist policy.
+        /// (String) The effective time range of the alert blacklist policy.
         /// </summary>
         public readonly string EffectiveTime;
         /// <summary>
-        /// The start timestamp of the alert blacklist policy.Unit: milliseconds.
+        /// (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
         /// </summary>
         public readonly string EnableEndTime;
         /// <summary>
-        /// The end timestamp of the alert blacklist policy.Unit: milliseconds.
+        /// (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
         /// </summary>
         public readonly string EnableStartTime;
+        /// <summary>
+        /// (String) The ID of the Metric Rule Black List.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The list of instances of cloud services specified in the alert blacklist policy.
+        /// (List) The list of instances of cloud services specified in the alert blacklist policy.
         /// </summary>
         public readonly ImmutableArray<string> Instances;
         /// <summary>
-        /// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+        /// (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
         /// </summary>
         public readonly bool IsEnable;
         /// <summary>
@@ -47,7 +50,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string MetricRuleBlackListId;
         /// <summary>
-        /// The name of the alert blacklist policy.
+        /// (String) The name of the alert blacklist policy.
         /// </summary>
         public readonly string MetricRuleBlackListName;
         /// <summary>
@@ -59,11 +62,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+        /// (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
         /// </summary>
         public readonly string ScopeType;
         /// <summary>
-        /// Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when 'ScopeType' is 'GROUP.
+        /// (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         /// </summary>
         public readonly ImmutableArray<string> ScopeValues;
 

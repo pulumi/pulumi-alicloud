@@ -111,7 +111,7 @@ export interface GetServiceCertificatesArgs {
      */
     keyword?: string;
     /**
-     * The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+     * The language of the content within the request and response.
      *
      * @deprecated Field `lang` has been deprecated from provider version 1.232.0.
      */
@@ -131,7 +131,7 @@ export interface GetServiceCertificatesArgs {
  */
 export interface GetServiceCertificatesResult {
     /**
-     * A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+     * A list of Ssl Certificates Service Certificates.
      */
     readonly certificates: outputs.cas.GetServiceCertificatesCertificate[];
     readonly enableDetails?: boolean;
@@ -147,7 +147,7 @@ export interface GetServiceCertificatesResult {
     readonly lang?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Ssl Certificates names.
+     * (List) A list of Ssl Certificates names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -257,7 +257,7 @@ export interface GetServiceCertificatesOutputArgs {
      */
     keyword?: pulumi.Input<string | undefined>;
     /**
-     * The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+     * The language of the content within the request and response.
      *
      * @deprecated Field `lang` has been deprecated from provider version 1.232.0.
      */

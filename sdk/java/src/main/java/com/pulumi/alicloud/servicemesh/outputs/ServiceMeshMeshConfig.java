@@ -62,7 +62,7 @@ public final class ServiceMeshMeshConfig {
      */
     private @Nullable ServiceMeshMeshConfigOpa opa;
     /**
-     * @return Out to the traffic policy
+     * @return Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
      * 
      */
     private @Nullable String outboundTrafficPolicy;
@@ -155,7 +155,7 @@ public final class ServiceMeshMeshConfig {
         return Optional.ofNullable(this.opa);
     }
     /**
-     * @return Out to the traffic policy
+     * @return Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
      * 
      */
     public Optional<String> outboundTrafficPolicy() {

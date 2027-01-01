@@ -22,27 +22,27 @@ public final class GetSitesSite {
      */
     private String coverage;
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (Int) The ID of the resource supplied above.
      * 
      */
     private Integer id;
     /**
-     * @return The ID of the associated package instance.
+     * @return (String) The ID of the associated package instance.
      * 
      */
     private String instanceId;
     /**
-     * @return Modification time
+     * @return (String) Modification time
      * 
      */
     private String modifyTime;
     /**
-     * @return Site Resolution Name Server List
+     * @return (String) Site Resolution Name Server List
      * 
      */
     private String nameServerList;
@@ -52,7 +52,7 @@ public final class GetSitesSite {
      */
     private String resourceGroupId;
     /**
-     * @return Site ID
+     * @return (Int) Site ID
      * 
      */
     private Integer siteId;
@@ -62,7 +62,7 @@ public final class GetSitesSite {
      */
     private String siteName;
     /**
-     * @return The status of the resource
+     * @return The status of the site. Supported values:
      * 
      */
     private String status;
@@ -83,35 +83,35 @@ public final class GetSitesSite {
         return this.coverage;
     }
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (Int) The ID of the resource supplied above.
      * 
      */
     public Integer id() {
         return this.id;
     }
     /**
-     * @return The ID of the associated package instance.
+     * @return (String) The ID of the associated package instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Modification time
+     * @return (String) Modification time
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return Site Resolution Name Server List
+     * @return (String) Site Resolution Name Server List
      * 
      */
     public String nameServerList() {
@@ -125,7 +125,7 @@ public final class GetSitesSite {
         return this.resourceGroupId;
     }
     /**
-     * @return Site ID
+     * @return (Int) Site ID
      * 
      */
     public Integer siteId() {
@@ -139,7 +139,7 @@ public final class GetSitesSite {
         return this.siteName;
     }
     /**
-     * @return The status of the resource
+     * @return The status of the site. Supported values:
      * 
      */
     public String status() {

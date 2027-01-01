@@ -122,7 +122,7 @@ export class HanaBackupPlan extends pulumi.CustomResource {
      */
     declare public readonly databaseName: pulumi.Output<string>;
     /**
-     * The id of the plan.
+     * (String) The id of the plan.
      */
     declare public /*out*/ readonly planId: pulumi.Output<string>;
     /**
@@ -229,7 +229,7 @@ export interface HanaBackupPlanState {
      */
     databaseName?: pulumi.Input<string | undefined>;
     /**
-     * The id of the plan.
+     * (String) The id of the plan.
      */
     planId?: pulumi.Input<string | undefined>;
     /**

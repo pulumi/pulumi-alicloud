@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetManagedKubernetesClustersClusterConnection {
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     private String apiServerInternet;
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     private String apiServerIntranet;
     /**
-     * @return Master node SSH IP address.
+     * @return (String) Master node SSH IP address.
      * 
      */
     private String masterPublicIp;
     /**
-     * @return Service Access Domain.
+     * @return (String) Service Access Domain.
      * 
      */
     private String serviceDomain;
 
     private GetManagedKubernetesClustersClusterConnection() {}
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     public String apiServerInternet() {
         return this.apiServerInternet;
     }
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     public String apiServerIntranet() {
         return this.apiServerIntranet;
     }
     /**
-     * @return Master node SSH IP address.
+     * @return (String) Master node SSH IP address.
      * 
      */
     public String masterPublicIp() {
         return this.masterPublicIp;
     }
     /**
-     * @return Service Access Domain.
+     * @return (String) Service Access Domain.
      * 
      */
     public String serviceDomain() {

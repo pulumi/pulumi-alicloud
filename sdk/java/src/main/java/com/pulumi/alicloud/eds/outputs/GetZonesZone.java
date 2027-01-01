@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return String to filter results by zone id.
+     * @return (String) String to filter results by zone id.
      * 
      */
     private String zoneId;
 
     private GetZonesZone() {}
     /**
-     * @return String to filter results by zone id.
+     * @return (String) String to filter results by zone id.
      * 
      */
     public String zoneId() {

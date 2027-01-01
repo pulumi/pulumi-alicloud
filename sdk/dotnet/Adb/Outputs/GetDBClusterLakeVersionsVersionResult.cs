@@ -14,63 +14,63 @@ namespace Pulumi.AliCloud.Adb.Outputs
     public sealed class GetDBClusterLakeVersionsVersionResult
     {
         /// <summary>
-        /// The name of the service.
+        /// (String) The name of the service.
         /// </summary>
         public readonly string CommodityCode;
         /// <summary>
-        /// The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+        /// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
         /// </summary>
         public readonly string ComputeResource;
         /// <summary>
-        /// The endpoint of the cluster.
+        /// (String) The endpoint of the cluster.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The CreateTime of the ADB cluster.
+        /// (String) The CreateTime of the ADB cluster.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the DBCluster.
+        /// (String) The ID of the DBCluster.
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The db cluster version.
+        /// (String) The db cluster version.
         /// </summary>
         public readonly string DbClusterVersion;
         /// <summary>
-        /// The engine of the database.
+        /// (String) The engine of the database.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The engine version of the database.
+        /// (String) The engine version of the database.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The time when the cluster expires.
+        /// (String) The time when the cluster expires.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// Indicates whether the cluster has expired.
+        /// (String) Indicates whether the cluster has expired.
         /// </summary>
         public readonly string Expired;
         /// <summary>
-        /// The ID of the DBCluster.
+        /// (String) The ID of the DBCluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The lock mode of the cluster.
+        /// (String) The lock mode of the cluster.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// The reason why the cluster is locked.
+        /// (String) The reason why the cluster is locked.
         /// </summary>
         public readonly string LockReason;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The port that is used to access the cluster.
+        /// (String) The port that is used to access the cluster.
         /// </summary>
         public readonly string Port;
         /// <summary>
@@ -82,19 +82,19 @@ namespace Pulumi.AliCloud.Adb.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+        /// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
         /// </summary>
         public readonly string StorageResource;
         /// <summary>
-        /// The vpc id.
+        /// (String) The vpc id.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone ID  of the resource.
+        /// (String) The zone ID  of the resource.
         /// </summary>
         public readonly string ZoneId;
 

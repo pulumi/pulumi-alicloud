@@ -73,14 +73,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:servicecatalog/portfolio:Portfolio")
 public class Portfolio extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the portfolio
+     * (String) The creation time of the portfolio
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the portfolio
+     * @return (String) The creation time of the portfolio
      * 
      */
     public Output<String> createTime() {
@@ -101,14 +101,14 @@ public class Portfolio extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The ARN of the portfolio
+     * (String) The ARN of the portfolio
      * 
      */
     @Export(name="portfolioArn", refs={String.class}, tree="[0]")
     private Output<String> portfolioArn;
 
     /**
-     * @return The ARN of the portfolio
+     * @return (String) The ARN of the portfolio
      * 
      */
     public Output<String> portfolioArn() {

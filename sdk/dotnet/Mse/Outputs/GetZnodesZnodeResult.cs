@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The Node data.
+        /// (String) The Node data.
         /// </summary>
         public readonly string Data;
         /// <summary>
-        /// Node list information, the value is as follows:
+        /// (Bool) Node list information, the value is as follows:
         /// </summary>
         public readonly bool Dir;
         /// <summary>
-        /// The ID of the Znode. The value formats as `&lt;cluster_id&gt;:&lt;path&gt;`.
+        /// (String) The ID of the Znode. The value formats as `&lt;cluster_id&gt;:&lt;path&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// The Node name.
+        /// (String) The Node name.
         /// </summary>
         public readonly string ZnodeName;
 

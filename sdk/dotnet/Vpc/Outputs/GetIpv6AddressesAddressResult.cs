@@ -18,39 +18,41 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string AssociatedInstanceId;
         /// <summary>
-        /// The type of the instance that is assigned the IPv6 address.
+        /// (String) The type of the instance that is assigned the IPv6 address.
         /// </summary>
         public readonly string AssociatedInstanceType;
         /// <summary>
-        /// The time when the IPv6 address was created.
+        /// (String) The time when the IPv6 address was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Ipv6 Address.
+        /// (String) The ID of the Ipv6 Address.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The address of the Ipv6 Address.
+        /// (String) The address of the Ipv6 Address.
         /// </summary>
         public readonly string Ipv6Address;
         /// <summary>
-        /// The ID of the IPv6 address.
+        /// (String) The ID of the IPv6 address.
         /// </summary>
         public readonly string Ipv6AddressId;
         /// <summary>
-        /// The name of the IPv6 address.
+        /// (String) The name of the IPv6 address.
         /// </summary>
         public readonly string Ipv6AddressName;
         /// <summary>
-        /// The ID of the IPv6 gateway to which the IPv6 address belongs.
+        /// (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
         /// </summary>
         public readonly string Ipv6GatewayId;
         /// <summary>
-        /// The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+        /// (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
         /// The status of the IPv6 address. Valid values:`Pending` or `Available`.
+        /// - `Pending`: The IPv6 address is being configured.
+        /// - `Available`: The IPv6 address is available.
         /// </summary>
         public readonly string Status;
         /// <summary>

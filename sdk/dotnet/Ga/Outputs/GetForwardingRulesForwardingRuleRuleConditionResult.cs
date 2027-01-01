@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetForwardingRulesForwardingRuleRuleConditionPathConfigResult> PathConfigs;
         /// <summary>
-        /// Forwarding condition type.
+        /// (String) Forwarding condition type.
         /// </summary>
         public readonly string RuleConditionType;
 

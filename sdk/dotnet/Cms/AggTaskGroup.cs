@@ -91,19 +91,20 @@ namespace Pulumi.AliCloud.Cms
     public partial class AggTaskGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The configuration of the aggregation task group.
+        /// The configuration of the aggregation task group, in YAML. It contains a `Groups` list; each group has a `Name`, an `Interval` (for example `60s`) and a `Rules` list, and each rule has a `Record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `Expr` (the Prometheus expression that produces it).
         /// </summary>
         [Output("aggTaskGroupConfig")]
         public Output<string> AggTaskGroupConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the aggregation task group configuration.
+        /// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+        /// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         /// </summary>
         [Output("aggTaskGroupConfigType")]
         public Output<string?> AggTaskGroupConfigType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the aggregation task group.
+        /// (String) The ID of the aggregation task group.
         /// </summary>
         [Output("aggTaskGroupId")]
         public Output<string> AggTaskGroupId { get; private set; } = null!;
@@ -157,7 +158,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> PrecheckString { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -245,13 +246,14 @@ namespace Pulumi.AliCloud.Cms
     public sealed class AggTaskGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The configuration of the aggregation task group.
+        /// The configuration of the aggregation task group, in YAML. It contains a `Groups` list; each group has a `Name`, an `Interval` (for example `60s`) and a `Rules` list, and each rule has a `Record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `Expr` (the Prometheus expression that produces it).
         /// </summary>
         [Input("aggTaskGroupConfig", required: true)]
         public Input<string> AggTaskGroupConfig { get; set; } = null!;
 
         /// <summary>
-        /// The type of the aggregation task group configuration.
+        /// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+        /// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         /// </summary>
         [Input("aggTaskGroupConfigType")]
         public Input<string>? AggTaskGroupConfigType { get; set; }
@@ -349,19 +351,20 @@ namespace Pulumi.AliCloud.Cms
     public sealed class AggTaskGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The configuration of the aggregation task group.
+        /// The configuration of the aggregation task group, in YAML. It contains a `Groups` list; each group has a `Name`, an `Interval` (for example `60s`) and a `Rules` list, and each rule has a `Record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `Expr` (the Prometheus expression that produces it).
         /// </summary>
         [Input("aggTaskGroupConfig")]
         public Input<string>? AggTaskGroupConfig { get; set; }
 
         /// <summary>
-        /// The type of the aggregation task group configuration.
+        /// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+        /// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         /// </summary>
         [Input("aggTaskGroupConfigType")]
         public Input<string>? AggTaskGroupConfigType { get; set; }
 
         /// <summary>
-        /// The ID of the aggregation task group.
+        /// (String) The ID of the aggregation task group.
         /// </summary>
         [Input("aggTaskGroupId")]
         public Input<string>? AggTaskGroupId { get; set; }
@@ -415,7 +418,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? PrecheckString { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

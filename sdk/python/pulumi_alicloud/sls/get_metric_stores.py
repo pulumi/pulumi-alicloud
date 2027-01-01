@@ -67,7 +67,7 @@ class GetMetricStoresResult:
     @pulumi.getter(name="metricStores")
     def metric_stores(self) -> Sequence['outputs.GetMetricStoresMetricStoreResult']:
         """
-        A list of MetricStores. Each element contains the following attributes:
+        A list of MetricStores.
         """
         return pulumi.get(self, "metric_stores")
 
@@ -80,7 +80,7 @@ class GetMetricStoresResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of MetricStore names.
+        (List) A list of MetricStore names.
         """
         return pulumi.get(self, "names")
 

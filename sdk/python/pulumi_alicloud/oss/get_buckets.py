@@ -48,7 +48,7 @@ class GetBucketsResult:
     @pulumi.getter
     def buckets(self) -> Sequence['outputs.GetBucketsBucketResult']:
         """
-        A list of buckets. Each element contains the following attributes:
+        A list of buckets.
         """
         return pulumi.get(self, "buckets")
 
@@ -69,7 +69,7 @@ class GetBucketsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of bucket names.
+        (List) A list of bucket names.
         """
         return pulumi.get(self, "names")
 

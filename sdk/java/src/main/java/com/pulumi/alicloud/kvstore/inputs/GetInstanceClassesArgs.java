@@ -123,7 +123,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * It has been deprecated from 1.68.0.
+     * It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
      * 
      * @deprecated The parameter &#39;package_type&#39; has been deprecated from 1.68.0.
      * 
@@ -133,7 +133,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     private @Nullable Output<String> packageType;
 
     /**
-     * @return It has been deprecated from 1.68.0.
+     * @return It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
      * 
      * @deprecated The parameter &#39;package_type&#39; has been deprecated from 1.68.0.
      * 
@@ -144,7 +144,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * It has been deprecated from 1.68.0.
+     * It has been deprecated from 1.68.0. Valid values: `standardPerformanceType`, `enhancePerformanceType`.
      * 
      * @deprecated The parameter &#39;performance_type&#39; has been deprecated from 1.68.0.
      * 
@@ -154,7 +154,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     private @Nullable Output<String> performanceType;
 
     /**
-     * @return It has been deprecated from 1.68.0.
+     * @return It has been deprecated from 1.68.0. Valid values: `standardPerformanceType`, `enhancePerformanceType`.
      * 
      * @deprecated The parameter &#39;performance_type&#39; has been deprecated from 1.68.0.
      * 
@@ -165,18 +165,24 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The type of the service. Valid values:
-     * * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-     * * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+     * The type of the service. Supported values:
+     * * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+     * * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+     * * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+     * * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+     * * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
      * 
      */
     @Import(name="productType")
     private @Nullable Output<String> productType;
 
     /**
-     * @return The type of the service. Valid values:
-     * * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-     * * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+     * @return The type of the service. Supported values:
+     * * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+     * * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+     * * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+     * * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+     * * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
      * 
      */
     public Optional<Output<String>> productType() {
@@ -213,15 +219,23 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         return Optional.ofNullable(this.shardNumber);
     }
 
+    /**
+     * The field used to sort the returned instance classes. Valid values: `Price`.
+     * 
+     */
     @Import(name="sortedBy")
     private @Nullable Output<String> sortedBy;
 
+    /**
+     * @return The field used to sort the returned instance classes. Valid values: `Price`.
+     * 
+     */
     public Optional<Output<String>> sortedBy() {
         return Optional.ofNullable(this.sortedBy);
     }
 
     /**
-     * It has been deprecated from 1.68.0.
+     * It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
      * 
      * @deprecated The parameter &#39;storage_type&#39; has been deprecated from 1.68.0.
      * 
@@ -231,7 +245,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     private @Nullable Output<String> storageType;
 
     /**
-     * @return It has been deprecated from 1.68.0.
+     * @return It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
      * 
      * @deprecated The parameter &#39;storage_type&#39; has been deprecated from 1.68.0.
      * 
@@ -442,7 +456,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param packageType It has been deprecated from 1.68.0.
+         * @param packageType It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
          * 
          * @return builder
          * 
@@ -456,7 +470,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param packageType It has been deprecated from 1.68.0.
+         * @param packageType It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
          * 
          * @return builder
          * 
@@ -469,7 +483,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param performanceType It has been deprecated from 1.68.0.
+         * @param performanceType It has been deprecated from 1.68.0. Valid values: `standardPerformanceType`, `enhancePerformanceType`.
          * 
          * @return builder
          * 
@@ -483,7 +497,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param performanceType It has been deprecated from 1.68.0.
+         * @param performanceType It has been deprecated from 1.68.0. Valid values: `standardPerformanceType`, `enhancePerformanceType`.
          * 
          * @return builder
          * 
@@ -496,9 +510,12 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param productType The type of the service. Valid values:
-         * * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-         * * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+         * @param productType The type of the service. Supported values:
+         * * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+         * * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+         * * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+         * * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+         * * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
          * 
          * @return builder
          * 
@@ -509,9 +526,12 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param productType The type of the service. Valid values:
-         * * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-         * * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+         * @param productType The type of the service. Supported values:
+         * * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+         * * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+         * * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+         * * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+         * * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
          * 
          * @return builder
          * 
@@ -562,17 +582,29 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
             return shardNumber(Output.of(shardNumber));
         }
 
+        /**
+         * @param sortedBy The field used to sort the returned instance classes. Valid values: `Price`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sortedBy(@Nullable Output<String> sortedBy) {
             $.sortedBy = sortedBy;
             return this;
         }
 
+        /**
+         * @param sortedBy The field used to sort the returned instance classes. Valid values: `Price`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sortedBy(String sortedBy) {
             return sortedBy(Output.of(sortedBy));
         }
 
         /**
-         * @param storageType It has been deprecated from 1.68.0.
+         * @param storageType It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
          * 
          * @return builder
          * 
@@ -586,7 +618,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param storageType It has been deprecated from 1.68.0.
+         * @param storageType It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
          * 
          * @return builder
          * 

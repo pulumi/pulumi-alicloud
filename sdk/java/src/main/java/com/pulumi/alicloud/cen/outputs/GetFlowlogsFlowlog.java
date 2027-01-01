@@ -18,7 +18,7 @@ public final class GetFlowlogsFlowlog {
      */
     private String cenId;
     /**
-     * @return The createTime of flowlog.
+     * @return (String) The createTime of flowlog.
      * 
      */
     private String createTime;
@@ -43,17 +43,17 @@ public final class GetFlowlogsFlowlog {
      */
     private String flowLogVersion;
     /**
-     * @return The ID of FlowLog.
+     * @return (String) The ID of FlowLog.
      * 
      */
     private String id;
     /**
-     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     private Integer interval;
     /**
-     * @return (Available since v1.236.0) Log Format.
+     * @return (String, Available since v1.236.0) Log Format.
      * 
      */
     private String logFormatString;
@@ -68,7 +68,7 @@ public final class GetFlowlogsFlowlog {
      */
     private String projectName;
     /**
-     * @return (Available since v1.236.0) Total number of records.
+     * @return (String, Available since v1.236.0) Total number of records.
      * 
      */
     private String recordTotal;
@@ -78,17 +78,17 @@ public final class GetFlowlogsFlowlog {
      */
     private String regionId;
     /**
-     * @return The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * @return The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      * 
      */
     private String status;
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.&gt; This parameter is required.
+     * @return (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.&gt; This parameter is required.
      * 
      */
     private String transitRouterAttachmentId;
@@ -107,7 +107,7 @@ public final class GetFlowlogsFlowlog {
         return this.cenId;
     }
     /**
-     * @return The createTime of flowlog.
+     * @return (String) The createTime of flowlog.
      * 
      */
     public String createTime() {
@@ -142,21 +142,21 @@ public final class GetFlowlogsFlowlog {
         return this.flowLogVersion;
     }
     /**
-     * @return The ID of FlowLog.
+     * @return (String) The ID of FlowLog.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     public Integer interval() {
         return this.interval;
     }
     /**
-     * @return (Available since v1.236.0) Log Format.
+     * @return (String, Available since v1.236.0) Log Format.
      * 
      */
     public String logFormatString() {
@@ -177,7 +177,7 @@ public final class GetFlowlogsFlowlog {
         return this.projectName;
     }
     /**
-     * @return (Available since v1.236.0) Total number of records.
+     * @return (String, Available since v1.236.0) Total number of records.
      * 
      */
     public String recordTotal() {
@@ -191,21 +191,21 @@ public final class GetFlowlogsFlowlog {
         return this.regionId;
     }
     /**
-     * @return The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * @return The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.&gt; This parameter is required.
+     * @return (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.&gt; This parameter is required.
      * 
      */
     public String transitRouterAttachmentId() {

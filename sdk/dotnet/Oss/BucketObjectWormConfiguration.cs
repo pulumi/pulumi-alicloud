@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> BucketName { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the object-level compliance retention policy configuration.
+        /// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         /// </summary>
         [Output("objectWormEnabled")]
         public Output<string> ObjectWormEnabled { get; private set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> BucketName { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the object-level compliance retention policy configuration.
+        /// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         /// </summary>
         [Input("objectWormEnabled", required: true)]
         public Input<string> ObjectWormEnabled { get; set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? BucketName { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the object-level compliance retention policy configuration.
+        /// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
         /// </summary>
         [Input("objectWormEnabled")]
         public Input<string>? ObjectWormEnabled { get; set; }

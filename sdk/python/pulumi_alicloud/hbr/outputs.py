@@ -40,6 +40,10 @@ __all__ = [
     'GetOtsBackupPlansPlanResult',
     'GetOtsBackupPlansPlanOtsDetailResult',
     'GetOtsSnapshotsSnapshotResult',
+    'GetProtectedResourceSnapshotsSnapshotResult',
+    'GetProtectedResourceSnapshotsTimeoutsResult',
+    'GetProtectedResourcesResourceResult',
+    'GetProtectedResourcesTimeoutsResult',
     'GetReplicationVaultRegionsRegionResult',
     'GetRestoreJobsJobResult',
     'GetServerBackupPlansFilterResult',
@@ -72,7 +76,9 @@ class OtsBackupPlanOtsDetail(dict):
     def __init__(__self__, *,
                  table_names: Optional[Sequence[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] table_names: The names of the destination tables in the Tablestore instance. **Note:** Required while source_type equals `OTS_TABLE`.
+        :param Sequence[_builtins.str] table_names: The names of the destination tables in the Tablestore instance.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         if table_names is not None:
             pulumi.set(__self__, "table_names", table_names)
@@ -81,7 +87,9 @@ class OtsBackupPlanOtsDetail(dict):
     @pulumi.getter(name="tableNames")
     def table_names(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The names of the destination tables in the Tablestore instance. **Note:** Required while source_type equals `OTS_TABLE`.
+        The names of the destination tables in the Tablestore instance.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "table_names")
 
@@ -114,11 +122,20 @@ class OtsBackupPlanRule(dict):
                  rule_name: Optional[_builtins.str] = None,
                  schedule: Optional[_builtins.str] = None):
         """
-        :param _builtins.str backup_type: Backup type. Valid values: `COMPLETE`.
-        :param _builtins.bool disabled: Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+        :param _builtins.str backup_type: The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
+        :param _builtins.bool disabled: Whether to disable the backup task. Valid values: `true`, `false`.
         :param _builtins.str retention: Backup retention days, the minimum is 1.
-        :param _builtins.str rule_name: The name of the backup rule.**Note:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
+        :param _builtins.str rule_name: The name of the backup rule.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
         :param _builtins.str schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
+               
                - `startTime` Backup start time, UNIX time seconds.
         """
         if backup_type is not None:
@@ -136,7 +153,9 @@ class OtsBackupPlanRule(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> Optional[_builtins.str]:
         """
-        Backup type. Valid values: `COMPLETE`.
+        The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -144,7 +163,7 @@ class OtsBackupPlanRule(dict):
     @pulumi.getter
     def disabled(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+        Whether to disable the backup task. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -153,6 +172,8 @@ class OtsBackupPlanRule(dict):
     def retention(self) -> Optional[_builtins.str]:
         """
         Backup retention days, the minimum is 1.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "retention")
 
@@ -160,7 +181,9 @@ class OtsBackupPlanRule(dict):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> Optional[_builtins.str]:
         """
-        The name of the backup rule.**Note:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
+        The name of the backup rule.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
         """
         return pulumi.get(self, "rule_name")
 
@@ -169,6 +192,9 @@ class OtsBackupPlanRule(dict):
     def schedule(self) -> Optional[_builtins.str]:
         """
         Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
+
         - `startTime` Backup start time, UNIX time seconds.
         """
         return pulumi.get(self, "schedule")
@@ -526,14 +552,14 @@ class PolicyRule(dict):
         """
         :param _builtins.str rule_type: Rule Type. Valid values: `BACKUP`, `TRANSITION`, `REPLICATION`, `TAG` and `SECURITY`. The `SECURITY` value is used for immutable backup rules, where backups cannot be deleted until the retention period expires.
         :param _builtins.int archive_days: This parameter is required only when the value of `RuleType` is **TRANSITION. The minimum value is 30, and the Retention-ArchiveDays needs to be greater than or equal to 60
-        :param _builtins.str backup_type: This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+        :param _builtins.str backup_type: This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
         :param Sequence['PolicyRuleDataSourceFilterArgs'] data_source_filters: This parameter is required only when the value of RuleType is TAG. See `data_source_filters` below.
-        :param _builtins.bool immutable: Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+        :param _builtins.bool immutable: Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
         :param _builtins.int keep_latest_snapshots: This parameter is required only when `RuleType` is set to `BACKUP`
         :param _builtins.str replication_region_id: Only when the `RuleType` value is
         :param _builtins.int retention: Retention time, in days
         :param Sequence['PolicyRuleRetentionRuleArgs'] retention_rules: This parameter is required only when the value of `RuleType` is `TRANSITION`. See `retention_rules` below.
-        :param _builtins.str rule_id: Rule ID
+        :param _builtins.str rule_id: (String) Rule ID
         :param _builtins.str schedule: This parameter is required only if you set the `RuleType` parameter to `BACKUP`. This parameter specifies the backup schedule settings. Format: `I|{startTime}|{interval}`. The system runs the first backup job at a point in time that is specified in the {startTime} parameter and the subsequent backup jobs at an interval that is specified in the {interval} parameter. The system does not run a backup job before the specified point in time. Each backup job, except the first one, starts only after the previous backup job is complete. For example, `I|1631685600|P1D` specifies that the system runs the first backup job at 14:00:00 on September 15, 2021 and the subsequent backup jobs once a day.  - startTime: the time at which the system starts to run a backup job. The time must follow the UNIX time format. Unit: seconds. - interval: the interval at which the system runs a backup job. The interval must follow the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
         :param Sequence['PolicyRuleTagFilterArgs'] tag_filters: This parameter is required only when the value of RuleType is TAG. Resource label filtering rules. See `tag_filters` below.
         :param _builtins.str vault_id: Vault ID
@@ -584,7 +610,7 @@ class PolicyRule(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> Optional[_builtins.str]:
         """
-        This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+        This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -600,7 +626,7 @@ class PolicyRule(dict):
     @pulumi.getter
     def immutable(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+        Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
         """
         return pulumi.get(self, "immutable")
 
@@ -640,7 +666,7 @@ class PolicyRule(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> Optional[_builtins.str]:
         """
-        Rule ID
+        (String) Rule ID
         """
         return pulumi.get(self, "rule_id")
 
@@ -728,7 +754,7 @@ class PolicyRuleRetentionRule(dict):
                  advanced_retention_type: Optional[_builtins.str] = None,
                  retention: Optional[_builtins.int] = None):
         """
-        :param _builtins.str advanced_retention_type: Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+        :param _builtins.str advanced_retention_type: Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
         :param _builtins.int retention: Retention time, in days
         """
         if advanced_retention_type is not None:
@@ -740,7 +766,7 @@ class PolicyRuleRetentionRule(dict):
     @pulumi.getter(name="advancedRetentionType")
     def advanced_retention_type(self) -> Optional[_builtins.str]:
         """
-        Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+        Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
         """
         return pulumi.get(self, "advanced_retention_type")
 
@@ -883,8 +909,12 @@ class ServerBackupPlanDetail(dict):
         """
         :param _builtins.bool app_consistent: Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
         :param _builtins.bool snapshot_group: Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
-        :param _builtins.str destination_region_id: Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param _builtins.int destination_retention: Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param _builtins.str destination_region_id: Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param _builtins.int destination_retention: Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param Sequence[_builtins.str] disk_id_lists: The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
         :param _builtins.bool do_copy: Whether replicate to another region. Valid values: `true`, `false`.
         :param _builtins.bool enable_fs_freeze: Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
@@ -931,7 +961,9 @@ class ServerBackupPlanDetail(dict):
     @pulumi.getter(name="destinationRegionId")
     def destination_region_id(self) -> Optional[_builtins.str]:
         """
-        Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "destination_region_id")
 
@@ -939,7 +971,9 @@ class ServerBackupPlanDetail(dict):
     @pulumi.getter(name="destinationRetention")
     def destination_retention(self) -> Optional[_builtins.int]:
         """
-        Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "destination_retention")
 
@@ -1075,37 +1109,38 @@ class GetBackupJobsJobResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str actual_bytes: The actual data volume of the backup task (After deduplication) . Unit byte.
-        :param _builtins.str actual_items: The actual number of items in the backup task. (Currently only file backup is available).
-        :param _builtins.str back_job_name: The name of backup job.
-        :param _builtins.str backup_job_id: The ID of the backup job.
-        :param _builtins.str backup_type: Backup type. Valid values: `COMPLETE`(full backup).
-        :param _builtins.str bucket: The name of target OSS bucket.
-        :param _builtins.str bytes_done: The amount of backup data (Incremental). Unit byte.
-        :param _builtins.str bytes_total: The total amount of data sources. Unit byte.
-        :param _builtins.str complete_time: The completion time of backup job. UNIX time seconds.
-        :param _builtins.str create_time: The creation time of backup job. UNIX time seconds.
-        :param _builtins.str cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
-        :param _builtins.str cross_account_type: The type of the cross account backup. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
-        :param _builtins.int cross_account_user_id: The original account ID of the cross account backup managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
-        :param _builtins.str error_message: Error message.
-        :param _builtins.str exclude: Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
-        :param _builtins.str file_system_id: The ID of destination file system.
-        :param _builtins.str id: The ID of the backup job.
-        :param _builtins.str include: Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
-        :param _builtins.str instance_id: The ID of target ECS instance.
-        :param _builtins.str items_done: The number of items restore job recovered.
-        :param _builtins.str items_total: The total number of items restore job recovered.
-        :param _builtins.str nas_create_time: File system creation time. UNIX time in seconds.
-        :param Sequence[_builtins.str] paths: List of backup path. e.g. `["/home", "/var"]`.
-        :param _builtins.str plan_id: The ID of a backup plan.
-        :param _builtins.str prefix: The prefix of Oss bucket files.
-        :param _builtins.str progress: Backup progress. The value is 100%*100.
-        :param _builtins.str source_type: The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
-        :param _builtins.str start_time: The scheduled backup start time. UNIX time seconds.
-        :param _builtins.str status: The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
-        :param _builtins.str updated_time: The update time of backup job. UNIX time seconds.
-        :param _builtins.str vault_id: The ID of backup vault.
+        :param _builtins.str actual_bytes: (String) The actual data volume of the backup task (After deduplication) . Unit byte.
+        :param _builtins.str actual_items: (String) The actual number of items in the backup task. (Currently only file backup is available).
+        :param _builtins.str back_job_name: (String) The name of backup job.
+        :param _builtins.str backup_job_id: (String) The ID of the backup job.
+        :param _builtins.str backup_type: (String) Backup type. Valid values: `COMPLETE`(full backup).
+        :param _builtins.str bucket: (String) The name of target OSS bucket.
+        :param _builtins.str bytes_done: (String) The amount of backup data (Incremental). Unit byte.
+        :param _builtins.str bytes_total: (String) The total amount of data sources. Unit byte.
+        :param _builtins.str complete_time: (String) The completion time of backup job. UNIX time seconds.
+        :param _builtins.str create_time: (String) The creation time of backup job. UNIX time seconds.
+        :param _builtins.str cross_account_role_name: (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+        :param _builtins.str cross_account_type: (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+        :param _builtins.int cross_account_user_id: (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+        :param _builtins.str error_message: (String) Error message.
+        :param _builtins.str exclude: (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
+        :param _builtins.str file_system_id: (String) The ID of destination file system.
+        :param _builtins.str id: (String) The ID of the backup job.
+        :param _builtins.str include: (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
+        :param _builtins.str instance_id: (String) The ID of target ECS instance.
+        :param _builtins.str items_done: (String) The number of items restore job recovered.
+        :param _builtins.str items_total: (String) The total number of items restore job recovered.
+        :param _builtins.str nas_create_time: (String) File system creation time. UNIX time in seconds.
+        :param Sequence['GetBackupJobsJobOtsDetailArgs'] ots_details: The details about the Table store instance.
+        :param Sequence[_builtins.str] paths: (List) List of backup path. e.g. `["/home", "/var"]`.
+        :param _builtins.str plan_id: (String) The ID of a backup plan.
+        :param _builtins.str prefix: (String) The prefix of Oss bucket files.
+        :param _builtins.str progress: (String) Backup progress. The value is 100%*100.
+        :param _builtins.str source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
+        :param _builtins.str start_time: (String) The scheduled backup start time. UNIX time seconds.
+        :param _builtins.str status: The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
+        :param _builtins.str updated_time: (String) The update time of backup job. UNIX time seconds.
+        :param _builtins.str vault_id: (String) The ID of backup vault.
         """
         pulumi.set(__self__, "actual_bytes", actual_bytes)
         pulumi.set(__self__, "actual_items", actual_items)
@@ -1144,7 +1179,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="actualBytes")
     def actual_bytes(self) -> _builtins.str:
         """
-        The actual data volume of the backup task (After deduplication) . Unit byte.
+        (String) The actual data volume of the backup task (After deduplication) . Unit byte.
         """
         return pulumi.get(self, "actual_bytes")
 
@@ -1152,7 +1187,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="actualItems")
     def actual_items(self) -> _builtins.str:
         """
-        The actual number of items in the backup task. (Currently only file backup is available).
+        (String) The actual number of items in the backup task. (Currently only file backup is available).
         """
         return pulumi.get(self, "actual_items")
 
@@ -1160,7 +1195,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="backJobName")
     def back_job_name(self) -> _builtins.str:
         """
-        The name of backup job.
+        (String) The name of backup job.
         """
         return pulumi.get(self, "back_job_name")
 
@@ -1168,7 +1203,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="backupJobId")
     def backup_job_id(self) -> _builtins.str:
         """
-        The ID of the backup job.
+        (String) The ID of the backup job.
         """
         return pulumi.get(self, "backup_job_id")
 
@@ -1176,7 +1211,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        Backup type. Valid values: `COMPLETE`(full backup).
+        (String) Backup type. Valid values: `COMPLETE`(full backup).
         """
         return pulumi.get(self, "backup_type")
 
@@ -1184,7 +1219,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def bucket(self) -> _builtins.str:
         """
-        The name of target OSS bucket.
+        (String) The name of target OSS bucket.
         """
         return pulumi.get(self, "bucket")
 
@@ -1192,7 +1227,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="bytesDone")
     def bytes_done(self) -> _builtins.str:
         """
-        The amount of backup data (Incremental). Unit byte.
+        (String) The amount of backup data (Incremental). Unit byte.
         """
         return pulumi.get(self, "bytes_done")
 
@@ -1200,7 +1235,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="bytesTotal")
     def bytes_total(self) -> _builtins.str:
         """
-        The total amount of data sources. Unit byte.
+        (String) The total amount of data sources. Unit byte.
         """
         return pulumi.get(self, "bytes_total")
 
@@ -1208,7 +1243,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="completeTime")
     def complete_time(self) -> _builtins.str:
         """
-        The completion time of backup job. UNIX time seconds.
+        (String) The completion time of backup job. UNIX time seconds.
         """
         return pulumi.get(self, "complete_time")
 
@@ -1216,7 +1251,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of backup job. UNIX time seconds.
+        (String) The creation time of backup job. UNIX time seconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -1224,7 +1259,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="crossAccountRoleName")
     def cross_account_role_name(self) -> _builtins.str:
         """
-        The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+        (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
         """
         return pulumi.get(self, "cross_account_role_name")
 
@@ -1232,7 +1267,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="crossAccountType")
     def cross_account_type(self) -> _builtins.str:
         """
-        The type of the cross account backup. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+        (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
         """
         return pulumi.get(self, "cross_account_type")
 
@@ -1240,7 +1275,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="crossAccountUserId")
     def cross_account_user_id(self) -> _builtins.int:
         """
-        The original account ID of the cross account backup managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+        (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `source_type` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
         """
         return pulumi.get(self, "cross_account_user_id")
 
@@ -1248,7 +1283,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="errorMessage")
     def error_message(self) -> _builtins.str:
         """
-        Error message.
+        (String) Error message.
         """
         return pulumi.get(self, "error_message")
 
@@ -1256,7 +1291,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def exclude(self) -> _builtins.str:
         """
-        Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
+        (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
         """
         return pulumi.get(self, "exclude")
 
@@ -1264,7 +1299,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
         """
-        The ID of destination file system.
+        (String) The ID of destination file system.
         """
         return pulumi.get(self, "file_system_id")
 
@@ -1272,7 +1307,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the backup job.
+        (String) The ID of the backup job.
         """
         return pulumi.get(self, "id")
 
@@ -1280,7 +1315,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def include(self) -> _builtins.str:
         """
-        Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
+        (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
         """
         return pulumi.get(self, "include")
 
@@ -1288,7 +1323,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of target ECS instance.
+        (String) The ID of target ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1296,7 +1331,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="itemsDone")
     def items_done(self) -> _builtins.str:
         """
-        The number of items restore job recovered.
+        (String) The number of items restore job recovered.
         """
         return pulumi.get(self, "items_done")
 
@@ -1304,7 +1339,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="itemsTotal")
     def items_total(self) -> _builtins.str:
         """
-        The total number of items restore job recovered.
+        (String) The total number of items restore job recovered.
         """
         return pulumi.get(self, "items_total")
 
@@ -1312,20 +1347,23 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="nasCreateTime")
     def nas_create_time(self) -> _builtins.str:
         """
-        File system creation time. UNIX time in seconds.
+        (String) File system creation time. UNIX time in seconds.
         """
         return pulumi.get(self, "nas_create_time")
 
     @_builtins.property
     @pulumi.getter(name="otsDetails")
     def ots_details(self) -> Sequence['outputs.GetBackupJobsJobOtsDetailResult']:
+        """
+        The details about the Table store instance.
+        """
         return pulumi.get(self, "ots_details")
 
     @_builtins.property
     @pulumi.getter
     def paths(self) -> Sequence[_builtins.str]:
         """
-        List of backup path. e.g. `["/home", "/var"]`.
+        (List) List of backup path. e.g. `["/home", "/var"]`.
         """
         return pulumi.get(self, "paths")
 
@@ -1333,7 +1371,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="planId")
     def plan_id(self) -> _builtins.str:
         """
-        The ID of a backup plan.
+        (String) The ID of a backup plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -1341,7 +1379,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        The prefix of Oss bucket files.
+        (String) The prefix of Oss bucket files.
         """
         return pulumi.get(self, "prefix")
 
@@ -1349,7 +1387,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        Backup progress. The value is 100%*100.
+        (String) Backup progress. The value is 100%*100.
         """
         return pulumi.get(self, "progress")
 
@@ -1357,7 +1395,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
+        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
         """
         return pulumi.get(self, "source_type")
 
@@ -1365,7 +1403,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The scheduled backup start time. UNIX time seconds.
+        (String) The scheduled backup start time. UNIX time seconds.
         """
         return pulumi.get(self, "start_time")
 
@@ -1373,7 +1411,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
+        The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
         """
         return pulumi.get(self, "status")
 
@@ -1381,7 +1419,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of backup job. UNIX time seconds.
+        (String) The update time of backup job. UNIX time seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -1389,7 +1427,7 @@ class GetBackupJobsJobResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of backup vault.
+        (String) The ID of backup vault.
         """
         return pulumi.get(self, "vault_id")
 
@@ -1398,11 +1436,17 @@ class GetBackupJobsJobResult(dict):
 class GetBackupJobsJobOtsDetailResult(dict):
     def __init__(__self__, *,
                  table_names: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] table_names: (List) The names of the destination tables in the Tablestore instance.
+        """
         pulumi.set(__self__, "table_names", table_names)
 
     @_builtins.property
     @pulumi.getter(name="tableNames")
     def table_names(self) -> Sequence[_builtins.str]:
+        """
+        (List) The names of the destination tables in the Tablestore instance.
+        """
         return pulumi.get(self, "table_names")
 
 
@@ -1436,34 +1480,34 @@ class GetEcsBackupClientsClientResult(dict):
                  use_https: _builtins.bool,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str arch_type: The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
-        :param _builtins.str backup_status: Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
-        :param _builtins.str client_type: The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
-        :param _builtins.str client_version: The version of client.
-        :param _builtins.str create_time: The creation time of client. Unix time in seconds.
-        :param _builtins.str data_network_type: The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
-        :param _builtins.str data_proxy_setting: The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-               * `USE_CONTROL_PROXY` (Default, the same with control plane)
-               * `CUSTOM` (Custom configuration items for the HTTP protocol).
-        :param _builtins.str ecs_backup_client_id: The first ID of the resource.
-        :param _builtins.str hostname: The hostname of ECS instance.
-        :param _builtins.str id: The ID of the Ecs Backup Client.
-        :param _builtins.str instance_id: The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
-        :param _builtins.str instance_name: The name of ECS instance.
-        :param _builtins.str last_heart_beat_time: The last heartbeat time of client. Unix Time Seconds.
-        :param _builtins.str max_client_version: The latest version of client.
-        :param _builtins.str max_cpu_core: The number of CPU cores used by a single backup task, 0 means no restrictions.
-        :param _builtins.str max_worker: The number of concurrent jobs for a single backup task, 0 means no restrictions.
-        :param _builtins.str os_type: The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
-        :param _builtins.str private_ipv4: Intranet IP address of the instance, only available for ECS file backup client.
-        :param _builtins.str proxy_host: Custom data plane proxy server host address.
-        :param _builtins.str proxy_password: The password of custom data plane proxy server.
-        :param _builtins.str proxy_port: Custom data plane proxy server host port.
-        :param _builtins.str proxy_user: The username of custom data plane proxy server.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str updated_time: The update time of client. Unix Time Seconds.
-        :param _builtins.bool use_https: Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
-        :param _builtins.str zone_id: The ID of Zone.
+        :param _builtins.str arch_type: (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+        :param _builtins.str backup_status: (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+        :param _builtins.str client_type: (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+        :param _builtins.str client_version: (String) The version of client.
+        :param _builtins.str create_time: (String) The creation time of client. Unix time in seconds.
+        :param _builtins.str data_network_type: (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+        :param _builtins.str data_proxy_setting: (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+               - `USE_CONTROL_PROXY` (Default, the same with control plane)
+               - `CUSTOM` (Custom configuration items for the HTTP protocol).
+        :param _builtins.str ecs_backup_client_id: (String) The first ID of the resource.
+        :param _builtins.str hostname: (String) The hostname of ECS instance.
+        :param _builtins.str id: (String) The ID of the Ecs Backup Client.
+        :param _builtins.str instance_id: (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+        :param _builtins.str instance_name: (String) The name of ECS instance.
+        :param _builtins.str last_heart_beat_time: (String) The last heartbeat time of client. Unix Time Seconds.
+        :param _builtins.str max_client_version: (String) The latest version of client.
+        :param _builtins.str max_cpu_core: (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
+        :param _builtins.str max_worker: (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
+        :param _builtins.str os_type: (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+        :param _builtins.str private_ipv4: (String) Intranet IP address of the instance, only available for ECS file backup client.
+        :param _builtins.str proxy_host: (String) Custom data plane proxy server host address.
+        :param _builtins.str proxy_password: (String) The password of custom data plane proxy server.
+        :param _builtins.str proxy_port: (String) Custom data plane proxy server host port.
+        :param _builtins.str proxy_user: (String) The username of custom data plane proxy server.
+        :param _builtins.str status: The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
+        :param _builtins.str updated_time: (String) The update time of client. Unix Time Seconds.
+        :param _builtins.bool use_https: (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+        :param _builtins.str zone_id: (String) The ID of Zone.
         """
         pulumi.set(__self__, "arch_type", arch_type)
         pulumi.set(__self__, "backup_status", backup_status)
@@ -1496,7 +1540,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="archType")
     def arch_type(self) -> _builtins.str:
         """
-        The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+        (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
         """
         return pulumi.get(self, "arch_type")
 
@@ -1504,7 +1548,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="backupStatus")
     def backup_status(self) -> _builtins.str:
         """
-        Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+        (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
         """
         return pulumi.get(self, "backup_status")
 
@@ -1512,7 +1556,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="clientType")
     def client_type(self) -> _builtins.str:
         """
-        The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+        (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
         """
         return pulumi.get(self, "client_type")
 
@@ -1520,7 +1564,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="clientVersion")
     def client_version(self) -> _builtins.str:
         """
-        The version of client.
+        (String) The version of client.
         """
         return pulumi.get(self, "client_version")
 
@@ -1528,7 +1572,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of client. Unix time in seconds.
+        (String) The creation time of client. Unix time in seconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -1536,7 +1580,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="dataNetworkType")
     def data_network_type(self) -> _builtins.str:
         """
-        The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+        (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
         """
         return pulumi.get(self, "data_network_type")
 
@@ -1544,9 +1588,9 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="dataProxySetting")
     def data_proxy_setting(self) -> _builtins.str:
         """
-        The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-        * `USE_CONTROL_PROXY` (Default, the same with control plane)
-        * `CUSTOM` (Custom configuration items for the HTTP protocol).
+        (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+        - `USE_CONTROL_PROXY` (Default, the same with control plane)
+        - `CUSTOM` (Custom configuration items for the HTTP protocol).
         """
         return pulumi.get(self, "data_proxy_setting")
 
@@ -1554,7 +1598,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="ecsBackupClientId")
     def ecs_backup_client_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ecs_backup_client_id")
 
@@ -1562,7 +1606,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter
     def hostname(self) -> _builtins.str:
         """
-        The hostname of ECS instance.
+        (String) The hostname of ECS instance.
         """
         return pulumi.get(self, "hostname")
 
@@ -1570,7 +1614,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ecs Backup Client.
+        (String) The ID of the Ecs Backup Client.
         """
         return pulumi.get(self, "id")
 
@@ -1578,7 +1622,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+        (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1586,7 +1630,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of ECS instance.
+        (String) The name of ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -1594,7 +1638,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="lastHeartBeatTime")
     def last_heart_beat_time(self) -> _builtins.str:
         """
-        The last heartbeat time of client. Unix Time Seconds.
+        (String) The last heartbeat time of client. Unix Time Seconds.
         """
         return pulumi.get(self, "last_heart_beat_time")
 
@@ -1602,7 +1646,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="maxClientVersion")
     def max_client_version(self) -> _builtins.str:
         """
-        The latest version of client.
+        (String) The latest version of client.
         """
         return pulumi.get(self, "max_client_version")
 
@@ -1610,7 +1654,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="maxCpuCore")
     def max_cpu_core(self) -> _builtins.str:
         """
-        The number of CPU cores used by a single backup task, 0 means no restrictions.
+        (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
         """
         return pulumi.get(self, "max_cpu_core")
 
@@ -1618,7 +1662,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="maxWorker")
     def max_worker(self) -> _builtins.str:
         """
-        The number of concurrent jobs for a single backup task, 0 means no restrictions.
+        (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
         """
         return pulumi.get(self, "max_worker")
 
@@ -1626,7 +1670,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="osType")
     def os_type(self) -> _builtins.str:
         """
-        The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+        (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
         """
         return pulumi.get(self, "os_type")
 
@@ -1634,7 +1678,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="privateIpv4")
     def private_ipv4(self) -> _builtins.str:
         """
-        Intranet IP address of the instance, only available for ECS file backup client.
+        (String) Intranet IP address of the instance, only available for ECS file backup client.
         """
         return pulumi.get(self, "private_ipv4")
 
@@ -1642,7 +1686,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="proxyHost")
     def proxy_host(self) -> _builtins.str:
         """
-        Custom data plane proxy server host address.
+        (String) Custom data plane proxy server host address.
         """
         return pulumi.get(self, "proxy_host")
 
@@ -1650,7 +1694,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="proxyPassword")
     def proxy_password(self) -> _builtins.str:
         """
-        The password of custom data plane proxy server.
+        (String) The password of custom data plane proxy server.
         """
         return pulumi.get(self, "proxy_password")
 
@@ -1658,7 +1702,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="proxyPort")
     def proxy_port(self) -> _builtins.str:
         """
-        Custom data plane proxy server host port.
+        (String) Custom data plane proxy server host port.
         """
         return pulumi.get(self, "proxy_port")
 
@@ -1666,7 +1710,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="proxyUser")
     def proxy_user(self) -> _builtins.str:
         """
-        The username of custom data plane proxy server.
+        (String) The username of custom data plane proxy server.
         """
         return pulumi.get(self, "proxy_user")
 
@@ -1674,7 +1718,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
         """
         return pulumi.get(self, "status")
 
@@ -1682,7 +1726,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of client. Unix Time Seconds.
+        (String) The update time of client. Unix Time Seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -1690,7 +1734,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="useHttps")
     def use_https(self) -> _builtins.bool:
         """
-        Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+        (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "use_https")
 
@@ -1698,7 +1742,7 @@ class GetEcsBackupClientsClientResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of Zone.
+        (String) The ID of Zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1726,24 +1770,26 @@ class GetEcsBackupPlansPlanResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str backup_type: Backup type. Valid values: `COMPLETE`.
-        :param _builtins.str created_time: The creation time of the backup plan. UNIX time in seconds.
-        :param _builtins.bool disabled: Whether to be suspended. Valid values: `true`, `false`.
-        :param _builtins.str ecs_backup_plan_id: The ID of ecs backup plan.
-        :param _builtins.str ecs_backup_plan_name: The name of the backup plan.
-        :param _builtins.str exclude: Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
-        :param _builtins.str id: The ID of ecs backup plan.
-        :param _builtins.str include: Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
-        :param _builtins.str instance_id: The ID of ECS instance.
-        :param _builtins.str options: Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
-        :param Sequence[_builtins.str] paths: Backup path. e.g. `["/home", "/var"]`
-        :param _builtins.str retention: Backup retention days, the minimum is 1.
-        :param _builtins.str schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-               * `startTime` Backup start time, UNIX time seconds.
-        :param _builtins.str source_type: The type of backup source.
-        :param _builtins.str speed_limit: Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
-        :param _builtins.str updated_time: The update time of the backup plan. UNIX time in seconds.
-        :param _builtins.str vault_id: The ID of Backup vault.
+        :param _builtins.str backup_type: (String) Backup type. Valid values: `COMPLETE`.
+        :param _builtins.str create_time: (String) The creation time of the backup plan. UNIX time in seconds.
+        :param _builtins.str created_time: (String) The creation time of the backup plan. UNIX time in seconds.
+        :param _builtins.str detail: (String) The detail of the backup plan.
+        :param _builtins.bool disabled: (Bool) Whether to be suspended. Valid values: `true`, `false`.
+        :param _builtins.str ecs_backup_plan_id: (String) The ID of ecs backup plan.
+        :param _builtins.str ecs_backup_plan_name: (String) The name of the backup plan.
+        :param _builtins.str exclude: (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
+        :param _builtins.str id: (String) The ID of ecs backup plan.
+        :param _builtins.str include: (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
+        :param _builtins.str instance_id: The ECS instance ID of the EcsBackupPlan used.
+        :param _builtins.str options: (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+        :param Sequence[_builtins.str] paths: (List) Backup path. e.g. `["/home", "/var"]`
+        :param _builtins.str retention: (String) Backup retention days, the minimum is 1.
+        :param _builtins.str schedule: (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+               - `startTime` Backup start time, UNIX time seconds.
+        :param _builtins.str source_type: (String) The type of backup source.
+        :param _builtins.str speed_limit: (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+        :param _builtins.str updated_time: (String) The update time of the backup plan. UNIX time in seconds.
+        :param _builtins.str vault_id: The Vault ID of the EcsBackupPlan used.
         """
         pulumi.set(__self__, "backup_type", backup_type)
         pulumi.set(__self__, "create_time", create_time)
@@ -1769,33 +1815,39 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        Backup type. Valid values: `COMPLETE`.
+        (String) Backup type. Valid values: `COMPLETE`.
         """
         return pulumi.get(self, "backup_type")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time of the backup plan. UNIX time in seconds.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The creation time of the backup plan. UNIX time in seconds.
+        (String) The creation time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "created_time")
 
     @_builtins.property
     @pulumi.getter
     def detail(self) -> _builtins.str:
+        """
+        (String) The detail of the backup plan.
+        """
         return pulumi.get(self, "detail")
 
     @_builtins.property
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether to be suspended. Valid values: `true`, `false`.
+        (Bool) Whether to be suspended. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -1803,7 +1855,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="ecsBackupPlanId")
     def ecs_backup_plan_id(self) -> _builtins.str:
         """
-        The ID of ecs backup plan.
+        (String) The ID of ecs backup plan.
         """
         return pulumi.get(self, "ecs_backup_plan_id")
 
@@ -1811,7 +1863,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="ecsBackupPlanName")
     def ecs_backup_plan_name(self) -> _builtins.str:
         """
-        The name of the backup plan.
+        (String) The name of the backup plan.
         """
         return pulumi.get(self, "ecs_backup_plan_name")
 
@@ -1819,7 +1871,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def exclude(self) -> _builtins.str:
         """
-        Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
+        (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\\"/home/work\\"]"`
         """
         return pulumi.get(self, "exclude")
 
@@ -1827,7 +1879,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of ecs backup plan.
+        (String) The ID of ecs backup plan.
         """
         return pulumi.get(self, "id")
 
@@ -1835,7 +1887,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def include(self) -> _builtins.str:
         """
-        Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
+        (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\\"/var\\"]"`
         """
         return pulumi.get(self, "include")
 
@@ -1843,7 +1895,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of ECS instance.
+        The ECS instance ID of the EcsBackupPlan used.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1851,7 +1903,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def options(self) -> _builtins.str:
         """
-        Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+        (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
         """
         return pulumi.get(self, "options")
 
@@ -1859,7 +1911,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def paths(self) -> Sequence[_builtins.str]:
         """
-        Backup path. e.g. `["/home", "/var"]`
+        (List) Backup path. e.g. `["/home", "/var"]`
         """
         return pulumi.get(self, "paths")
 
@@ -1867,7 +1919,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        Backup retention days, the minimum is 1.
+        (String) Backup retention days, the minimum is 1.
         """
         return pulumi.get(self, "retention")
 
@@ -1875,8 +1927,8 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter
     def schedule(self) -> _builtins.str:
         """
-        Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-        * `startTime` Backup start time, UNIX time seconds.
+        (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+        - `startTime` Backup start time, UNIX time seconds.
         """
         return pulumi.get(self, "schedule")
 
@@ -1884,7 +1936,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of backup source.
+        (String) The type of backup source.
         """
         return pulumi.get(self, "source_type")
 
@@ -1892,7 +1944,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="speedLimit")
     def speed_limit(self) -> _builtins.str:
         """
-        Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+        (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
         """
         return pulumi.get(self, "speed_limit")
 
@@ -1900,7 +1952,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of the backup plan. UNIX time in seconds.
+        (String) The update time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -1908,7 +1960,7 @@ class GetEcsBackupPlansPlanResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of Backup vault.
+        The Vault ID of the EcsBackupPlan used.
         """
         return pulumi.get(self, "vault_id")
 
@@ -1932,20 +1984,20 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
                  use_https: _builtins.bool,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str alert_setting: The alert settings.
+        :param _builtins.str alert_setting: (String) The alert settings.
         :param _builtins.str client_id: The ID of the backup client.
-        :param _builtins.str client_name: The name of the backup client.
-        :param _builtins.str client_type: The type of the backup client.
-        :param _builtins.str client_version: The version number of the backup client.
+        :param _builtins.str client_name: (String) The name of the backup client.
+        :param _builtins.str client_type: (String) The type of the backup client.
+        :param _builtins.str client_version: (String) The version number of the backup client.
         :param _builtins.str cluster_id: The ID of the SAP HANA instance.
-        :param _builtins.str id: The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
-        :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str instance_name: The name of the ECS instance.
-        :param _builtins.str max_version: The maximum version number of the backup client.
-        :param _builtins.str network_type: The network type.
+        :param _builtins.str id: (String) The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_name: (String) The name of the ECS instance.
+        :param _builtins.str max_version: (String) The maximum version number of the backup client.
+        :param _builtins.str network_type: (String) The network type.
         :param _builtins.str status: The status of the Hana Backup Client. Valid Values: `REGISTERED`, `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `UPGRADING`, `UPGRADE_FAILED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `STOPPED`, `UNKNOWN`.
-        :param _builtins.str status_message: The status information.
-        :param _builtins.bool use_https: Indicates whether data is transmitted over HTTPS.
+        :param _builtins.str status_message: (String) The status information.
+        :param _builtins.bool use_https: (Bool) Indicates whether data is transmitted over HTTPS.
         :param _builtins.str vault_id: The ID of the backup vault.
         """
         pulumi.set(__self__, "alert_setting", alert_setting)
@@ -1968,7 +2020,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> _builtins.str:
         """
-        The alert settings.
+        (String) The alert settings.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -1984,7 +2036,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="clientName")
     def client_name(self) -> _builtins.str:
         """
-        The name of the backup client.
+        (String) The name of the backup client.
         """
         return pulumi.get(self, "client_name")
 
@@ -1992,7 +2044,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="clientType")
     def client_type(self) -> _builtins.str:
         """
-        The type of the backup client.
+        (String) The type of the backup client.
         """
         return pulumi.get(self, "client_type")
 
@@ -2000,7 +2052,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="clientVersion")
     def client_version(self) -> _builtins.str:
         """
-        The version number of the backup client.
+        (String) The version number of the backup client.
         """
         return pulumi.get(self, "client_version")
 
@@ -2016,7 +2068,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
+        (String) The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2024,7 +2076,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -2032,7 +2084,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the ECS instance.
+        (String) The name of the ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2040,7 +2092,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="maxVersion")
     def max_version(self) -> _builtins.str:
         """
-        The maximum version number of the backup client.
+        (String) The maximum version number of the backup client.
         """
         return pulumi.get(self, "max_version")
 
@@ -2048,7 +2100,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type.
+        (String) The network type.
         """
         return pulumi.get(self, "network_type")
 
@@ -2064,7 +2116,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
         """
-        The status information.
+        (String) The status information.
         """
         return pulumi.get(self, "status_message")
 
@@ -2072,7 +2124,7 @@ class GetHanaBackupClientsHanaBackupClientResult(dict):
     @pulumi.getter(name="useHttps")
     def use_https(self) -> _builtins.bool:
         """
-        Indicates whether data is transmitted over HTTPS.
+        (Bool) Indicates whether data is transmitted over HTTPS.
         """
         return pulumi.get(self, "use_https")
 
@@ -2100,16 +2152,17 @@ class GetHanaBackupPlansPlanResult(dict):
                  status: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str backup_prefix: The backup prefix.
-        :param _builtins.str backup_type: The backup type.
+        :param _builtins.str backup_prefix: (String) The backup prefix.
+        :param _builtins.str backup_type: (String) The backup type.
         :param _builtins.str cluster_id: The ID of the SAP HANA instance.
         :param _builtins.str database_name: The name of the database.
-        :param _builtins.str id: The ID of the resource.
-        :param _builtins.str plan_id: The ID of the backup plan.
-        :param _builtins.str plan_name: The name of the backup plan.
-        :param _builtins.str schedule: The backup policy.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str vault_id: The ID of the backup vault.
+        :param _builtins.str id: (String) The ID of the resource.
+        :param _builtins.str page_total: (String) The total number of pages.
+        :param _builtins.str plan_id: (String) The ID of the backup plan.
+        :param _builtins.str plan_name: (String) The name of the backup plan.
+        :param _builtins.str schedule: (String) The backup policy.
+        :param _builtins.str status: (String) The status of the resource.
+        :param _builtins.str vault_id: The id of the vault.
         """
         pulumi.set(__self__, "backup_prefix", backup_prefix)
         pulumi.set(__self__, "backup_type", backup_type)
@@ -2127,7 +2180,7 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupPrefix")
     def backup_prefix(self) -> _builtins.str:
         """
-        The backup prefix.
+        (String) The backup prefix.
         """
         return pulumi.get(self, "backup_prefix")
 
@@ -2135,7 +2188,7 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        The backup type.
+        (String) The backup type.
         """
         return pulumi.get(self, "backup_type")
 
@@ -2159,20 +2212,23 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="pageTotal")
     def page_total(self) -> _builtins.str:
+        """
+        (String) The total number of pages.
+        """
         return pulumi.get(self, "page_total")
 
     @_builtins.property
     @pulumi.getter(name="planId")
     def plan_id(self) -> _builtins.str:
         """
-        The ID of the backup plan.
+        (String) The ID of the backup plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -2180,7 +2236,7 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter(name="planName")
     def plan_name(self) -> _builtins.str:
         """
-        The name of the backup plan.
+        (String) The name of the backup plan.
         """
         return pulumi.get(self, "plan_name")
 
@@ -2188,7 +2244,7 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter
     def schedule(self) -> _builtins.str:
         """
-        The backup policy.
+        (String) The backup policy.
         """
         return pulumi.get(self, "schedule")
 
@@ -2196,7 +2252,7 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -2204,7 +2260,7 @@ class GetHanaBackupPlansPlanResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of the backup vault.
+        The id of the vault.
         """
         return pulumi.get(self, "vault_id")
 
@@ -2226,19 +2282,23 @@ class GetHanaInstancesInstanceResult(dict):
                  validate_certificate: _builtins.bool,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
-        :param _builtins.str hana_instance_id: The ID of the SAP HANA instance.
-        :param _builtins.str hana_name: The name of the SAP HANA instance.
-        :param _builtins.str host: The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
-        :param _builtins.str id: The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
-        :param _builtins.int instance_number: The instance number of the SAP HANA system.
-        :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str status: The status of the SAP HANA instance.
-        :param _builtins.str status_message: The status information.
-        :param _builtins.bool use_ssl: Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
-        :param _builtins.str user_name: The username of the SYSTEMDB database.
-        :param _builtins.bool validate_certificate: Indicates whether the SSL certificate of the SAP HANA instance is verified.
-        :param _builtins.str vault_id: The ID of the backup vault.
+        :param _builtins.str alert_setting: (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        :param _builtins.str hana_instance_id: (String) The ID of the SAP HANA instance.
+        :param _builtins.str hana_name: (String) The name of the SAP HANA instance.
+        :param _builtins.str host: (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+        :param _builtins.str id: (String) The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
+        :param _builtins.int instance_number: (Int) The instance number of the SAP HANA system.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str status: The status of the SAP HANA instance. Valid values:
+               - `INITIALIZING`: The instance is being initialized.
+               - `INITIALIZED`: The instance is registered.
+               - `INVALID_HANA_NODE`: The instance is invalid.
+               - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
+        :param _builtins.str status_message: (String) The status information.
+        :param _builtins.bool use_ssl: (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+        :param _builtins.str user_name: (String) The username of the SYSTEMDB database.
+        :param _builtins.bool validate_certificate: (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
+        :param _builtins.str vault_id: The id of the vault.
         """
         pulumi.set(__self__, "alert_setting", alert_setting)
         pulumi.set(__self__, "hana_instance_id", hana_instance_id)
@@ -2258,7 +2318,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> _builtins.str:
         """
-        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -2266,7 +2326,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="hanaInstanceId")
     def hana_instance_id(self) -> _builtins.str:
         """
-        The ID of the SAP HANA instance.
+        (String) The ID of the SAP HANA instance.
         """
         return pulumi.get(self, "hana_instance_id")
 
@@ -2274,7 +2334,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="hanaName")
     def hana_name(self) -> _builtins.str:
         """
-        The name of the SAP HANA instance.
+        (String) The name of the SAP HANA instance.
         """
         return pulumi.get(self, "hana_name")
 
@@ -2282,7 +2342,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter
     def host(self) -> _builtins.str:
         """
-        The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+        (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
         """
         return pulumi.get(self, "host")
 
@@ -2290,7 +2350,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
+        (String) The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2298,7 +2358,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceNumber")
     def instance_number(self) -> _builtins.int:
         """
-        The instance number of the SAP HANA system.
+        (Int) The instance number of the SAP HANA system.
         """
         return pulumi.get(self, "instance_number")
 
@@ -2306,7 +2366,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -2314,7 +2374,11 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the SAP HANA instance.
+        The status of the SAP HANA instance. Valid values:
+        - `INITIALIZING`: The instance is being initialized.
+        - `INITIALIZED`: The instance is registered.
+        - `INVALID_HANA_NODE`: The instance is invalid.
+        - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
         """
         return pulumi.get(self, "status")
 
@@ -2322,7 +2386,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
         """
-        The status information.
+        (String) The status information.
         """
         return pulumi.get(self, "status_message")
 
@@ -2330,7 +2394,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="useSsl")
     def use_ssl(self) -> _builtins.bool:
         """
-        Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+        (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
         """
         return pulumi.get(self, "use_ssl")
 
@@ -2338,7 +2402,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        The username of the SYSTEMDB database.
+        (String) The username of the SYSTEMDB database.
         """
         return pulumi.get(self, "user_name")
 
@@ -2346,7 +2410,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="validateCertificate")
     def validate_certificate(self) -> _builtins.bool:
         """
-        Indicates whether the SSL certificate of the SAP HANA instance is verified.
+        (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
         """
         return pulumi.get(self, "validate_certificate")
 
@@ -2354,7 +2418,7 @@ class GetHanaInstancesInstanceResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of the backup vault.
+        The id of the vault.
         """
         return pulumi.get(self, "vault_id")
 
@@ -2377,21 +2441,21 @@ class GetNasBackupPlansPlanResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str backup_type: Backup type. Valid values: `COMPLETE`.
-        :param _builtins.str create_time: File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
-        :param _builtins.str created_time: The creation time of the backup plan. UNIX time in seconds.
-        :param _builtins.bool disabled: Whether to be suspended. Valid values: `true`, `false`.
-        :param _builtins.str file_system_id: The File System ID of Nas.
-        :param _builtins.str id: The ID of Nas backup plan.
-        :param _builtins.str nas_backup_plan_id: The ID of Nas backup plan.
-        :param _builtins.str nas_backup_plan_name: The name of the resource.
-        :param _builtins.str options: Options field of Nas backup plan.
-        :param Sequence[_builtins.str] paths: List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
-        :param _builtins.str retention: Backup retention days, the minimum is 1.
-        :param _builtins.str schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-               * `startTime` Backup start time, UNIX time seconds.
-        :param _builtins.str updated_time: The update time of the backup plan. UNIX time in seconds.
-        :param _builtins.str vault_id: The ID of backup vault.
+        :param _builtins.str backup_type: (String) Backup type. Valid values: `COMPLETE`.
+        :param _builtins.str create_time: (String) File System Creation Time.
+        :param _builtins.str created_time: (String) The creation time of the backup plan. UNIX time in seconds.
+        :param _builtins.bool disabled: (Bool) Whether to be suspended. Valid values: `true`, `false`.
+        :param _builtins.str file_system_id: The Nas fileSystem instance ID of the EcsBackupPlan used.
+        :param _builtins.str id: (String) The ID of Nas backup plan.
+        :param _builtins.str nas_backup_plan_id: (String) The ID of Nas backup plan.
+        :param _builtins.str nas_backup_plan_name: (String) The name of the resource.
+        :param _builtins.str options: (String) Options field of Nas backup plan.
+        :param Sequence[_builtins.str] paths: (List) List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
+        :param _builtins.str retention: (String) Backup retention days, the minimum is 1.
+        :param _builtins.str schedule: (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+               - `startTime` Backup start time, UNIX time seconds.
+        :param _builtins.str updated_time: (String) The update time of the backup plan. UNIX time in seconds.
+        :param _builtins.str vault_id: The backup vault ID of the NasBackupPlan used.
         """
         pulumi.set(__self__, "backup_type", backup_type)
         pulumi.set(__self__, "create_time", create_time)
@@ -2412,7 +2476,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        Backup type. Valid values: `COMPLETE`.
+        (String) Backup type. Valid values: `COMPLETE`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -2420,7 +2484,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+        (String) File System Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -2428,7 +2492,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The creation time of the backup plan. UNIX time in seconds.
+        (String) The creation time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "created_time")
 
@@ -2436,7 +2500,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether to be suspended. Valid values: `true`, `false`.
+        (Bool) Whether to be suspended. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -2444,7 +2508,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
         """
-        The File System ID of Nas.
+        The Nas fileSystem instance ID of the EcsBackupPlan used.
         """
         return pulumi.get(self, "file_system_id")
 
@@ -2452,7 +2516,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of Nas backup plan.
+        (String) The ID of Nas backup plan.
         """
         return pulumi.get(self, "id")
 
@@ -2460,7 +2524,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="nasBackupPlanId")
     def nas_backup_plan_id(self) -> _builtins.str:
         """
-        The ID of Nas backup plan.
+        (String) The ID of Nas backup plan.
         """
         return pulumi.get(self, "nas_backup_plan_id")
 
@@ -2468,7 +2532,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="nasBackupPlanName")
     def nas_backup_plan_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "nas_backup_plan_name")
 
@@ -2476,7 +2540,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter
     def options(self) -> _builtins.str:
         """
-        Options field of Nas backup plan.
+        (String) Options field of Nas backup plan.
         """
         return pulumi.get(self, "options")
 
@@ -2484,7 +2548,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter
     def paths(self) -> Sequence[_builtins.str]:
         """
-        List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
+        (List) List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
         """
         return pulumi.get(self, "paths")
 
@@ -2492,7 +2556,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        Backup retention days, the minimum is 1.
+        (String) Backup retention days, the minimum is 1.
         """
         return pulumi.get(self, "retention")
 
@@ -2500,8 +2564,8 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter
     def schedule(self) -> _builtins.str:
         """
-        Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-        * `startTime` Backup start time, UNIX time seconds.
+        (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+        - `startTime` Backup start time, UNIX time seconds.
         """
         return pulumi.get(self, "schedule")
 
@@ -2509,7 +2573,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of the backup plan. UNIX time in seconds.
+        (String) The update time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -2517,7 +2581,7 @@ class GetNasBackupPlansPlanResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of backup vault.
+        The backup vault ID of the NasBackupPlan used.
         """
         return pulumi.get(self, "vault_id")
 
@@ -2538,19 +2602,19 @@ class GetOssBackupPlansPlanResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str backup_type: Backup type. Valid values: `COMPLETE`.
+        :param _builtins.str backup_type: (String) Backup type. Valid values: `COMPLETE`.
         :param _builtins.str bucket: The name of OSS bucket.
-        :param _builtins.str created_time: The creation time of the backup plan. UNIX time in seconds.
-        :param _builtins.bool disabled: Whether to be suspended. Valid values: `true`, `false`.
-        :param _builtins.str id: The ID of Oss backup plan.
-        :param _builtins.str oss_backup_plan_id: The ID of Oss backup plan.
-        :param _builtins.str oss_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
-        :param _builtins.str prefix: Backup prefix.
-        :param _builtins.str retention: Backup retention days, the minimum is 1.
-        :param _builtins.str schedule: Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-               * `startTime` Backup start time, UNIX time seconds.
-        :param _builtins.str updated_time: The update time of the backup plan. UNIX time in seconds.
-        :param _builtins.str vault_id: The ID of backup vault.
+        :param _builtins.str created_time: (String) The creation time of the backup plan. UNIX time in seconds.
+        :param _builtins.bool disabled: (Bool) Whether to be suspended. Valid values: `true`, `false`.
+        :param _builtins.str id: (String) The ID of Oss backup plan.
+        :param _builtins.str oss_backup_plan_id: (String) The ID of Oss backup plan.
+        :param _builtins.str oss_backup_plan_name: (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        :param _builtins.str prefix: (String) Backup prefix.
+        :param _builtins.str retention: (String) Backup retention days, the minimum is 1.
+        :param _builtins.str schedule: (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+               - `startTime` Backup start time, UNIX time seconds.
+        :param _builtins.str updated_time: (String) The update time of the backup plan. UNIX time in seconds.
+        :param _builtins.str vault_id: The ID of backup vault the OssBackupPlan used.
         """
         pulumi.set(__self__, "backup_type", backup_type)
         pulumi.set(__self__, "bucket", bucket)
@@ -2569,7 +2633,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        Backup type. Valid values: `COMPLETE`.
+        (String) Backup type. Valid values: `COMPLETE`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -2585,7 +2649,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The creation time of the backup plan. UNIX time in seconds.
+        (String) The creation time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "created_time")
 
@@ -2593,7 +2657,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether to be suspended. Valid values: `true`, `false`.
+        (Bool) Whether to be suspended. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -2601,7 +2665,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of Oss backup plan.
+        (String) The ID of Oss backup plan.
         """
         return pulumi.get(self, "id")
 
@@ -2609,7 +2673,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter(name="ossBackupPlanId")
     def oss_backup_plan_id(self) -> _builtins.str:
         """
-        The ID of Oss backup plan.
+        (String) The ID of Oss backup plan.
         """
         return pulumi.get(self, "oss_backup_plan_id")
 
@@ -2617,7 +2681,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter(name="ossBackupPlanName")
     def oss_backup_plan_name(self) -> _builtins.str:
         """
-        The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         """
         return pulumi.get(self, "oss_backup_plan_name")
 
@@ -2625,7 +2689,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        Backup prefix.
+        (String) Backup prefix.
         """
         return pulumi.get(self, "prefix")
 
@@ -2633,7 +2697,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        Backup retention days, the minimum is 1.
+        (String) Backup retention days, the minimum is 1.
         """
         return pulumi.get(self, "retention")
 
@@ -2641,8 +2705,8 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter
     def schedule(self) -> _builtins.str:
         """
-        Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-        * `startTime` Backup start time, UNIX time seconds.
+        (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+        - `startTime` Backup start time, UNIX time seconds.
         """
         return pulumi.get(self, "schedule")
 
@@ -2650,7 +2714,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of the backup plan. UNIX time in seconds.
+        (String) The update time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -2658,7 +2722,7 @@ class GetOssBackupPlansPlanResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of backup vault.
+        The ID of backup vault the OssBackupPlan used.
         """
         return pulumi.get(self, "vault_id")
 
@@ -2679,19 +2743,19 @@ class GetOtsBackupPlansPlanResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str backup_type: The Backup type. Valid values: `COMPLETE`.
-        :param _builtins.str created_time: The creation time of the backup plan. UNIX time in seconds.
-        :param _builtins.bool disabled: Whether to be suspended. Valid values: `true`, `false`.
-        :param _builtins.str id: The ID of ots backup plan.
-        :param _builtins.str ots_backup_plan_id: The ID of ots backup plan.
-        :param _builtins.str ots_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
-        :param _builtins.str retention: The Backup retention days, the minimum is 1.
-        :param _builtins.str schedule: The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-               * `startTime` Backup start time, UNIX time seconds.
-        :param _builtins.str source_type: The type of the data source.
-        :param _builtins.str updated_time: The update time of the backup plan. UNIX time in seconds.
-               *ots_detail - The details about the Tablestore instance.
-        :param _builtins.str vault_id: The ID of backup vault.
+        :param _builtins.str backup_type: (String) The Backup type. Valid values: `COMPLETE`.
+        :param _builtins.str created_time: (String) The creation time of the backup plan. UNIX time in seconds.
+        :param _builtins.bool disabled: (Bool) Whether to be suspended. Valid values: `true`, `false`.
+        :param _builtins.str id: (String) The ID of ots backup plan.
+        :param _builtins.str ots_backup_plan_id: (String) The ID of ots backup plan.
+        :param _builtins.str ots_backup_plan_name: (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        :param Sequence['GetOtsBackupPlansPlanOtsDetailArgs'] ots_details: The details about the Tablestore instance.
+        :param _builtins.str retention: (String) The Backup retention days, the minimum is 1.
+        :param _builtins.str schedule: (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+               - `startTime` Backup start time, UNIX time seconds.
+        :param _builtins.str source_type: (String) The type of the data source.
+        :param _builtins.str updated_time: (String) The update time of the backup plan. UNIX time in seconds.
+        :param _builtins.str vault_id: The ID of backup vault the OtsBackupPlan used.
         """
         pulumi.set(__self__, "backup_type", backup_type)
         pulumi.set(__self__, "created_time", created_time)
@@ -2710,7 +2774,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        The Backup type. Valid values: `COMPLETE`.
+        (String) The Backup type. Valid values: `COMPLETE`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -2718,7 +2782,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The creation time of the backup plan. UNIX time in seconds.
+        (String) The creation time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "created_time")
 
@@ -2726,7 +2790,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether to be suspended. Valid values: `true`, `false`.
+        (Bool) Whether to be suspended. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -2734,7 +2798,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of ots backup plan.
+        (String) The ID of ots backup plan.
         """
         return pulumi.get(self, "id")
 
@@ -2742,7 +2806,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="otsBackupPlanId")
     def ots_backup_plan_id(self) -> _builtins.str:
         """
-        The ID of ots backup plan.
+        (String) The ID of ots backup plan.
         """
         return pulumi.get(self, "ots_backup_plan_id")
 
@@ -2750,20 +2814,23 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="otsBackupPlanName")
     def ots_backup_plan_name(self) -> _builtins.str:
         """
-        The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         """
         return pulumi.get(self, "ots_backup_plan_name")
 
     @_builtins.property
     @pulumi.getter(name="otsDetails")
     def ots_details(self) -> Sequence['outputs.GetOtsBackupPlansPlanOtsDetailResult']:
+        """
+        The details about the Tablestore instance.
+        """
         return pulumi.get(self, "ots_details")
 
     @_builtins.property
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        The Backup retention days, the minimum is 1.
+        (String) The Backup retention days, the minimum is 1.
         """
         return pulumi.get(self, "retention")
 
@@ -2771,8 +2838,8 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter
     def schedule(self) -> _builtins.str:
         """
-        The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-        * `startTime` Backup start time, UNIX time seconds.
+        (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+        - `startTime` Backup start time, UNIX time seconds.
         """
         return pulumi.get(self, "schedule")
 
@@ -2780,7 +2847,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of the data source.
+        (String) The type of the data source.
         """
         return pulumi.get(self, "source_type")
 
@@ -2788,8 +2855,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of the backup plan. UNIX time in seconds.
-        *ots_detail - The details about the Tablestore instance.
+        (String) The update time of the backup plan. UNIX time in seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -2797,7 +2863,7 @@ class GetOtsBackupPlansPlanResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of backup vault.
+        The ID of backup vault the OtsBackupPlan used.
         """
         return pulumi.get(self, "vault_id")
 
@@ -2806,11 +2872,17 @@ class GetOtsBackupPlansPlanResult(dict):
 class GetOtsBackupPlansPlanOtsDetailResult(dict):
     def __init__(__self__, *,
                  table_names: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] table_names: (List) The names of the destination tables in the Tablestore instance.
+        """
         pulumi.set(__self__, "table_names", table_names)
 
     @_builtins.property
     @pulumi.getter(name="tableNames")
     def table_names(self) -> Sequence[_builtins.str]:
+        """
+        (List) The names of the destination tables in the Tablestore instance.
+        """
         return pulumi.get(self, "table_names")
 
 
@@ -2839,27 +2911,27 @@ class GetOtsSnapshotsSnapshotResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str actual_bytes: The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
-        :param _builtins.str backup_type: The backup type. Valid value: `COMPLETE`, which indicates full backup.
-        :param _builtins.str bytes_total: The total amount of data. Unit: bytes.
-        :param _builtins.str complete_time: The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
-        :param _builtins.str create_time: The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
-        :param _builtins.str created_time: The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
-        :param _builtins.str id: The ID of the backup snapshot.
-        :param _builtins.str instance_name: The name of the Table store instance.
-        :param _builtins.str job_id: The ID of the backup job.
-        :param _builtins.str parent_snapshot_hash: The hash value of the parent backup snapshot.
-        :param _builtins.str range_end: The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
-        :param _builtins.str range_start: The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
-        :param _builtins.str retention: The retention period of the backup snapshot.
-        :param _builtins.str snapshot_hash: The hash value of the backup snapshot.
-        :param _builtins.str snapshot_id: The ID of the backup snapshot.
-        :param _builtins.str source_type: The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
-        :param _builtins.str start_time: The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
-        :param _builtins.str status: The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
-        :param _builtins.str table_name: The name of the table in the Table store instance.
-        :param _builtins.str updated_time: The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
-        :param _builtins.str vault_id: The ID of the backup vault that stores the backup snapshot.
+        :param _builtins.str actual_bytes: (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+        :param _builtins.str backup_type: (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
+        :param _builtins.str bytes_total: (String) The total amount of data. Unit: bytes.
+        :param _builtins.str complete_time: (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+        :param _builtins.str create_time: (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+        :param _builtins.str created_time: (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+        :param _builtins.str id: (String) The ID of the backup snapshot.
+        :param _builtins.str instance_name: (String) The name of the Table store instance.
+        :param _builtins.str job_id: (String) The ID of the backup job.
+        :param _builtins.str parent_snapshot_hash: (String) The hash value of the parent backup snapshot.
+        :param _builtins.str range_end: (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+        :param _builtins.str range_start: (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+        :param _builtins.str retention: (String) The retention period of the backup snapshot.
+        :param _builtins.str snapshot_hash: (String) The hash value of the backup snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of the backup snapshot.
+        :param _builtins.str source_type: (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+        :param _builtins.str start_time: The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
+        :param _builtins.str status: (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+        :param _builtins.str table_name: (String) The name of the table in the Table store instance.
+        :param _builtins.str updated_time: (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+        :param _builtins.str vault_id: (String) The ID of the backup vault that stores the backup snapshot.
         """
         pulumi.set(__self__, "actual_bytes", actual_bytes)
         pulumi.set(__self__, "backup_type", backup_type)
@@ -2887,7 +2959,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="actualBytes")
     def actual_bytes(self) -> _builtins.str:
         """
-        The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+        (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
         """
         return pulumi.get(self, "actual_bytes")
 
@@ -2895,7 +2967,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        The backup type. Valid value: `COMPLETE`, which indicates full backup.
+        (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
         """
         return pulumi.get(self, "backup_type")
 
@@ -2903,7 +2975,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="bytesTotal")
     def bytes_total(self) -> _builtins.str:
         """
-        The total amount of data. Unit: bytes.
+        (String) The total amount of data. Unit: bytes.
         """
         return pulumi.get(self, "bytes_total")
 
@@ -2911,7 +2983,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="completeTime")
     def complete_time(self) -> _builtins.str:
         """
-        The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+        (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
         """
         return pulumi.get(self, "complete_time")
 
@@ -2919,7 +2991,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+        (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -2927,7 +2999,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+        (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
         """
         return pulumi.get(self, "created_time")
 
@@ -2935,7 +3007,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the backup snapshot.
+        (String) The ID of the backup snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -2943,7 +3015,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the Table store instance.
+        (String) The name of the Table store instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2951,7 +3023,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="jobId")
     def job_id(self) -> _builtins.str:
         """
-        The ID of the backup job.
+        (String) The ID of the backup job.
         """
         return pulumi.get(self, "job_id")
 
@@ -2959,7 +3031,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="parentSnapshotHash")
     def parent_snapshot_hash(self) -> _builtins.str:
         """
-        The hash value of the parent backup snapshot.
+        (String) The hash value of the parent backup snapshot.
         """
         return pulumi.get(self, "parent_snapshot_hash")
 
@@ -2967,7 +3039,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="rangeEnd")
     def range_end(self) -> _builtins.str:
         """
-        The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+        (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
         """
         return pulumi.get(self, "range_end")
 
@@ -2975,7 +3047,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="rangeStart")
     def range_start(self) -> _builtins.str:
         """
-        The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+        (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
         """
         return pulumi.get(self, "range_start")
 
@@ -2983,7 +3055,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        The retention period of the backup snapshot.
+        (String) The retention period of the backup snapshot.
         """
         return pulumi.get(self, "retention")
 
@@ -2991,7 +3063,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotHash")
     def snapshot_hash(self) -> _builtins.str:
         """
-        The hash value of the backup snapshot.
+        (String) The hash value of the backup snapshot.
         """
         return pulumi.get(self, "snapshot_hash")
 
@@ -2999,7 +3071,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the backup snapshot.
+        (String) The ID of the backup snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -3007,7 +3079,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+        (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
         """
         return pulumi.get(self, "source_type")
 
@@ -3015,7 +3087,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+        The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
         """
         return pulumi.get(self, "start_time")
 
@@ -3023,7 +3095,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+        (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
         """
         return pulumi.get(self, "status")
 
@@ -3031,7 +3103,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="tableName")
     def table_name(self) -> _builtins.str:
         """
-        The name of the table in the Table store instance.
+        (String) The name of the table in the Table store instance.
         """
         return pulumi.get(self, "table_name")
 
@@ -3039,7 +3111,7 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+        (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -3047,9 +3119,468 @@ class GetOtsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of the backup vault that stores the backup snapshot.
+        (String) The ID of the backup vault that stores the backup snapshot.
         """
         return pulumi.get(self, "vault_id")
+
+
+@pulumi.output_type
+class GetProtectedResourceSnapshotsSnapshotResult(dict):
+    def __init__(__self__, *,
+                 actual_bytes: _builtins.int,
+                 actual_items: _builtins.int,
+                 backup_type: _builtins.str,
+                 bytes_done: _builtins.int,
+                 bytes_total: _builtins.int,
+                 client_id: _builtins.str,
+                 complete_time: _builtins.int,
+                 create_time: _builtins.int,
+                 exclude: _builtins.str,
+                 expire_time: _builtins.int,
+                 include: _builtins.str,
+                 instance_id: _builtins.str,
+                 instance_name: _builtins.str,
+                 items_done: _builtins.int,
+                 items_total: _builtins.int,
+                 job_id: _builtins.str,
+                 path: _builtins.str,
+                 paths: Sequence[_builtins.str],
+                 plan_id: _builtins.str,
+                 protected_data_size: _builtins.int,
+                 retention: _builtins.int,
+                 snapshot_hash: _builtins.str,
+                 snapshot_id: _builtins.str,
+                 source_type: _builtins.str,
+                 status: _builtins.str,
+                 storage_class: _builtins.str,
+                 table_name: _builtins.str,
+                 vault_id: _builtins.str):
+        """
+        :param _builtins.int actual_bytes: (Int) The amount of data written, in bytes.
+        :param _builtins.int actual_items: (Int) The number of actual items.
+        :param _builtins.str backup_type: (String) The backup type, for example `COMPLETE`.
+        :param _builtins.int bytes_done: (Int) The amount of data backed up, in bytes.
+        :param _builtins.int bytes_total: (Int) The total amount of data to be backed up, in bytes.
+        :param _builtins.str client_id: (String) The ID of the backup client or the data source.
+        :param _builtins.int complete_time: (Int) The completion time of the backup snapshot, in seconds.
+        :param _builtins.int create_time: (Int) The creation time of the backup snapshot, in seconds.
+        :param _builtins.str exclude: (String) The backup paths excluded from the backup job.
+        :param _builtins.int expire_time: (Int) The expiration time of the backup snapshot, in seconds.
+        :param _builtins.str include: (String) The backup paths included in the backup job.
+        :param _builtins.str instance_id: (String) The ID of the backup data source instance.
+        :param _builtins.str instance_name: (String) The name of the Tablestore instance.
+        :param _builtins.int items_done: (Int) The number of items backed up.
+        :param _builtins.int items_total: (Int) The total number of items to be backed up.
+        :param _builtins.str job_id: (String) The ID of the backup job.
+        :param _builtins.str path: (String) The backup path.
+        :param Sequence[_builtins.str] paths: (List) The list of backup paths.
+        :param _builtins.str plan_id: (String) The ID of the backup plan.
+        :param _builtins.int protected_data_size: (Int) The size of the protected source data, in bytes.
+        :param _builtins.int retention: (Int) The retention period of the backup snapshot, in days.
+        :param _builtins.str snapshot_hash: (String) The hash value of the backup snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of the backup snapshot.
+        :param _builtins.str source_type: The backup source type. It must match the source type of the protected resource. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `CPFS`.
+        :param _builtins.str status: (String) The status of the backup snapshot. Valid values: `COMPLETE` (completed), `ARCHIVING` (being archived), `PARTIAL_COMPLETE` (partially completed).
+        :param _builtins.str storage_class: (String) The storage class of the backup snapshot. Valid values: `STANDARD` (standard storage), `ARCHIVE` (archive storage).
+        :param _builtins.str table_name: (String) The name of the Tablestore table.
+        :param _builtins.str vault_id: The ID of the backup vault used to filter the snapshots.
+        """
+        pulumi.set(__self__, "actual_bytes", actual_bytes)
+        pulumi.set(__self__, "actual_items", actual_items)
+        pulumi.set(__self__, "backup_type", backup_type)
+        pulumi.set(__self__, "bytes_done", bytes_done)
+        pulumi.set(__self__, "bytes_total", bytes_total)
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "complete_time", complete_time)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "exclude", exclude)
+        pulumi.set(__self__, "expire_time", expire_time)
+        pulumi.set(__self__, "include", include)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_name", instance_name)
+        pulumi.set(__self__, "items_done", items_done)
+        pulumi.set(__self__, "items_total", items_total)
+        pulumi.set(__self__, "job_id", job_id)
+        pulumi.set(__self__, "path", path)
+        pulumi.set(__self__, "paths", paths)
+        pulumi.set(__self__, "plan_id", plan_id)
+        pulumi.set(__self__, "protected_data_size", protected_data_size)
+        pulumi.set(__self__, "retention", retention)
+        pulumi.set(__self__, "snapshot_hash", snapshot_hash)
+        pulumi.set(__self__, "snapshot_id", snapshot_id)
+        pulumi.set(__self__, "source_type", source_type)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "storage_class", storage_class)
+        pulumi.set(__self__, "table_name", table_name)
+        pulumi.set(__self__, "vault_id", vault_id)
+
+    @_builtins.property
+    @pulumi.getter(name="actualBytes")
+    def actual_bytes(self) -> _builtins.int:
+        """
+        (Int) The amount of data written, in bytes.
+        """
+        return pulumi.get(self, "actual_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="actualItems")
+    def actual_items(self) -> _builtins.int:
+        """
+        (Int) The number of actual items.
+        """
+        return pulumi.get(self, "actual_items")
+
+    @_builtins.property
+    @pulumi.getter(name="backupType")
+    def backup_type(self) -> _builtins.str:
+        """
+        (String) The backup type, for example `COMPLETE`.
+        """
+        return pulumi.get(self, "backup_type")
+
+    @_builtins.property
+    @pulumi.getter(name="bytesDone")
+    def bytes_done(self) -> _builtins.int:
+        """
+        (Int) The amount of data backed up, in bytes.
+        """
+        return pulumi.get(self, "bytes_done")
+
+    @_builtins.property
+    @pulumi.getter(name="bytesTotal")
+    def bytes_total(self) -> _builtins.int:
+        """
+        (Int) The total amount of data to be backed up, in bytes.
+        """
+        return pulumi.get(self, "bytes_total")
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        (String) The ID of the backup client or the data source.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="completeTime")
+    def complete_time(self) -> _builtins.int:
+        """
+        (Int) The completion time of the backup snapshot, in seconds.
+        """
+        return pulumi.get(self, "complete_time")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.int:
+        """
+        (Int) The creation time of the backup snapshot, in seconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> _builtins.str:
+        """
+        (String) The backup paths excluded from the backup job.
+        """
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter(name="expireTime")
+    def expire_time(self) -> _builtins.int:
+        """
+        (Int) The expiration time of the backup snapshot, in seconds.
+        """
+        return pulumi.get(self, "expire_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> _builtins.str:
+        """
+        (String) The backup paths included in the backup job.
+        """
+        return pulumi.get(self, "include")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the backup data source instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceName")
+    def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of the Tablestore instance.
+        """
+        return pulumi.get(self, "instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="itemsDone")
+    def items_done(self) -> _builtins.int:
+        """
+        (Int) The number of items backed up.
+        """
+        return pulumi.get(self, "items_done")
+
+    @_builtins.property
+    @pulumi.getter(name="itemsTotal")
+    def items_total(self) -> _builtins.int:
+        """
+        (Int) The total number of items to be backed up.
+        """
+        return pulumi.get(self, "items_total")
+
+    @_builtins.property
+    @pulumi.getter(name="jobId")
+    def job_id(self) -> _builtins.str:
+        """
+        (String) The ID of the backup job.
+        """
+        return pulumi.get(self, "job_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        (String) The backup path.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> Sequence[_builtins.str]:
+        """
+        (List) The list of backup paths.
+        """
+        return pulumi.get(self, "paths")
+
+    @_builtins.property
+    @pulumi.getter(name="planId")
+    def plan_id(self) -> _builtins.str:
+        """
+        (String) The ID of the backup plan.
+        """
+        return pulumi.get(self, "plan_id")
+
+    @_builtins.property
+    @pulumi.getter(name="protectedDataSize")
+    def protected_data_size(self) -> _builtins.int:
+        """
+        (Int) The size of the protected source data, in bytes.
+        """
+        return pulumi.get(self, "protected_data_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def retention(self) -> _builtins.int:
+        """
+        (Int) The retention period of the backup snapshot, in days.
+        """
+        return pulumi.get(self, "retention")
+
+    @_builtins.property
+    @pulumi.getter(name="snapshotHash")
+    def snapshot_hash(self) -> _builtins.str:
+        """
+        (String) The hash value of the backup snapshot.
+        """
+        return pulumi.get(self, "snapshot_hash")
+
+    @_builtins.property
+    @pulumi.getter(name="snapshotId")
+    def snapshot_id(self) -> _builtins.str:
+        """
+        (String) The ID of the backup snapshot.
+        """
+        return pulumi.get(self, "snapshot_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> _builtins.str:
+        """
+        The backup source type. It must match the source type of the protected resource. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `CPFS`.
+        """
+        return pulumi.get(self, "source_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the backup snapshot. Valid values: `COMPLETE` (completed), `ARCHIVING` (being archived), `PARTIAL_COMPLETE` (partially completed).
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="storageClass")
+    def storage_class(self) -> _builtins.str:
+        """
+        (String) The storage class of the backup snapshot. Valid values: `STANDARD` (standard storage), `ARCHIVE` (archive storage).
+        """
+        return pulumi.get(self, "storage_class")
+
+    @_builtins.property
+    @pulumi.getter(name="tableName")
+    def table_name(self) -> _builtins.str:
+        """
+        (String) The name of the Tablestore table.
+        """
+        return pulumi.get(self, "table_name")
+
+    @_builtins.property
+    @pulumi.getter(name="vaultId")
+    def vault_id(self) -> _builtins.str:
+        """
+        The ID of the backup vault used to filter the snapshots.
+        """
+        return pulumi.get(self, "vault_id")
+
+
+@pulumi.output_type
+class GetProtectedResourceSnapshotsTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class GetProtectedResourcesResourceResult(dict):
+    def __init__(__self__, *,
+                 backup_plan_count: _builtins.int,
+                 created_by_product: _builtins.str,
+                 protected_data_size: _builtins.int,
+                 protected_resource_id: _builtins.str,
+                 resource_id: _builtins.str,
+                 resource_owner_id: _builtins.int,
+                 resource_region_id: _builtins.str,
+                 snapshot_count: _builtins.int,
+                 source_type: _builtins.str):
+        """
+        :param _builtins.int backup_plan_count: (Int) The number of backup plans.
+        :param _builtins.str created_by_product: (String) The product capability that created the protected resource, for example `HBR` or `BASIC`.
+        :param _builtins.int protected_data_size: (Int) The size of the protected data, in bytes.
+        :param _builtins.str protected_resource_id: (String) The ID of the protected resource, for example `pr-*`.
+        :param _builtins.str resource_id: The ID of the protected resource. When `source_type` is `CPFS`, the value is a CPFS file system ID.
+        :param _builtins.int resource_owner_id: (Int) The ID of the Alibaba Cloud account to which the protected resource belongs.
+        :param _builtins.str resource_region_id: (String) The region ID of the protected resource.
+        :param _builtins.int snapshot_count: (Int) The number of backup snapshots.
+        :param _builtins.str source_type: The backup source type used to filter the protected resources. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `CPFS`.
+        """
+        pulumi.set(__self__, "backup_plan_count", backup_plan_count)
+        pulumi.set(__self__, "created_by_product", created_by_product)
+        pulumi.set(__self__, "protected_data_size", protected_data_size)
+        pulumi.set(__self__, "protected_resource_id", protected_resource_id)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_owner_id", resource_owner_id)
+        pulumi.set(__self__, "resource_region_id", resource_region_id)
+        pulumi.set(__self__, "snapshot_count", snapshot_count)
+        pulumi.set(__self__, "source_type", source_type)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPlanCount")
+    def backup_plan_count(self) -> _builtins.int:
+        """
+        (Int) The number of backup plans.
+        """
+        return pulumi.get(self, "backup_plan_count")
+
+    @_builtins.property
+    @pulumi.getter(name="createdByProduct")
+    def created_by_product(self) -> _builtins.str:
+        """
+        (String) The product capability that created the protected resource, for example `HBR` or `BASIC`.
+        """
+        return pulumi.get(self, "created_by_product")
+
+    @_builtins.property
+    @pulumi.getter(name="protectedDataSize")
+    def protected_data_size(self) -> _builtins.int:
+        """
+        (Int) The size of the protected data, in bytes.
+        """
+        return pulumi.get(self, "protected_data_size")
+
+    @_builtins.property
+    @pulumi.getter(name="protectedResourceId")
+    def protected_resource_id(self) -> _builtins.str:
+        """
+        (String) The ID of the protected resource, for example `pr-*`.
+        """
+        return pulumi.get(self, "protected_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> _builtins.str:
+        """
+        The ID of the protected resource. When `source_type` is `CPFS`, the value is a CPFS file system ID.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOwnerId")
+    def resource_owner_id(self) -> _builtins.int:
+        """
+        (Int) The ID of the Alibaba Cloud account to which the protected resource belongs.
+        """
+        return pulumi.get(self, "resource_owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceRegionId")
+    def resource_region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the protected resource.
+        """
+        return pulumi.get(self, "resource_region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="snapshotCount")
+    def snapshot_count(self) -> _builtins.int:
+        """
+        (Int) The number of backup snapshots.
+        """
+        return pulumi.get(self, "snapshot_count")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> _builtins.str:
+        """
+        The backup source type used to filter the protected resources. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `CPFS`.
+        """
+        return pulumi.get(self, "source_type")
+
+
+@pulumi.output_type
+class GetProtectedResourcesTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
 
 
 @pulumi.output_type
@@ -3057,7 +3588,7 @@ class GetReplicationVaultRegionsRegionResult(dict):
     def __init__(__self__, *,
                  replication_region_id: _builtins.str):
         """
-        :param _builtins.str replication_region_id: The ID of the replication region.
+        :param _builtins.str replication_region_id: (String) The ID of the replication region.
         """
         pulumi.set(__self__, "replication_region_id", replication_region_id)
 
@@ -3065,7 +3596,7 @@ class GetReplicationVaultRegionsRegionResult(dict):
     @pulumi.getter(name="replicationRegionId")
     def replication_region_id(self) -> _builtins.str:
         """
-        The ID of the replication region.
+        (String) The ID of the replication region.
         """
         return pulumi.get(self, "replication_region_id")
 
@@ -3106,34 +3637,38 @@ class GetRestoreJobsJobResult(dict):
                  updated_time: _builtins.str,
                  vault_id: _builtins.str):
         """
-        :param _builtins.str actual_bytes: The actual size of Snapshot.
-        :param _builtins.str actual_items: The actual number of files.
-        :param _builtins.str bytes_done: The size of restore job recovered.
-        :param _builtins.str bytes_total: The total size of restore job recovered.
-        :param _builtins.str complete_time: The completion time of restore Job.
-        :param _builtins.str create_time: The creation time of restore job.
-        :param _builtins.str error_message: The error message of recovery task execution.
-        :param _builtins.str expire_time: The expiration time of restore job. Unix Time in seconds.
-        :param _builtins.str id: The ID of the restore job.
-        :param _builtins.str items_done: The number of items restore job recovered.
-        :param _builtins.str items_total: The total number of items restore job recovered.
-        :param _builtins.str options: Recovery Options.
-        :param _builtins.int progress: The recovery progress.
-        :param _builtins.str restore_job_id: The ID of restore job.
-        :param _builtins.str restore_type: The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
-        :param _builtins.str snapshot_hash: The hashcode of Snapshot.
-        :param _builtins.str snapshot_id: The ID of Snapshot.
-        :param _builtins.str source_type: The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
-        :param _builtins.str start_time: The start time of restore job. Unix Time in Seconds.
-        :param _builtins.str status: The status of restore job.
-        :param _builtins.str target_bucket: The name of target ofo OSS bucket.
-        :param _builtins.str target_create_time: The creation time of destination file system.
-        :param _builtins.str target_file_system_id: The ID of destination file system.
+        :param _builtins.str actual_bytes: (String) The actual size of Snapshot.
+        :param _builtins.str actual_items: (String) The actual number of files.
+        :param _builtins.str bytes_done: (String) The size of restore job recovered.
+        :param _builtins.str bytes_total: (String) The total size of restore job recovered.
+        :param _builtins.str complete_time: (String) The completion time of restore Job.
+        :param _builtins.str create_time: (String) The creation time of restore job.
+        :param _builtins.str error_file: (String) The error file of the recovery task.
+        :param _builtins.str error_message: (String) The error message of recovery task execution.
+        :param _builtins.str expire_time: (String) The expiration time of restore job. Unix Time in seconds.
+        :param _builtins.str id: (String) The ID of the restore job.
+        :param _builtins.str items_done: (String) The number of items restore job recovered.
+        :param _builtins.str items_total: (String) The total number of items restore job recovered.
+        :param _builtins.str options: (String) Recovery Options.
+        :param _builtins.str parent_id: (String) The parent ID of the restore job.
+        :param _builtins.int progress: (Int) The recovery progress.
+        :param _builtins.str restore_job_id: (String) The ID of restore job.
+        :param _builtins.str restore_type: The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
+        :param _builtins.str snapshot_hash: (String) The hashcode of Snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of Snapshot.
+        :param _builtins.str source_type: The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
+        :param _builtins.str start_time: (String) The start time of restore job. Unix Time in Seconds.
+        :param _builtins.str status: The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
+        :param _builtins.str target_bucket: The name of target OSS bucket.
+        :param _builtins.str target_client_id: (String) The target client ID.
+        :param _builtins.str target_create_time: (String) The creation time of destination file system.
+        :param _builtins.str target_data_source_id: (String) The target data source ID.
+        :param _builtins.str target_file_system_id: Valid while `source_type` equals `NAS` or `CPFS`. The list of destination File System IDs.
         :param _builtins.str target_instance_id: The ID of target ECS instance.
-        :param _builtins.str target_path: The target file path of ECS instance.
-        :param _builtins.str target_prefix: The file prefix of target OSS object.
-        :param _builtins.str updated_time: The update Time of restore job. Unix Time in Seconds.
-        :param _builtins.str vault_id: The ID of backup vault.
+        :param _builtins.str target_path: (String) The target file path of ECS instance.
+        :param _builtins.str target_prefix: (String) The file prefix of target OSS object.
+        :param _builtins.str updated_time: (String) The update Time of restore job. Unix Time in Seconds.
+        :param _builtins.str vault_id: The list of backup vault IDs.
         """
         pulumi.set(__self__, "actual_bytes", actual_bytes)
         pulumi.set(__self__, "actual_items", actual_items)
@@ -3172,7 +3707,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="actualBytes")
     def actual_bytes(self) -> _builtins.str:
         """
-        The actual size of Snapshot.
+        (String) The actual size of Snapshot.
         """
         return pulumi.get(self, "actual_bytes")
 
@@ -3180,7 +3715,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="actualItems")
     def actual_items(self) -> _builtins.str:
         """
-        The actual number of files.
+        (String) The actual number of files.
         """
         return pulumi.get(self, "actual_items")
 
@@ -3188,7 +3723,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="bytesDone")
     def bytes_done(self) -> _builtins.str:
         """
-        The size of restore job recovered.
+        (String) The size of restore job recovered.
         """
         return pulumi.get(self, "bytes_done")
 
@@ -3196,7 +3731,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="bytesTotal")
     def bytes_total(self) -> _builtins.str:
         """
-        The total size of restore job recovered.
+        (String) The total size of restore job recovered.
         """
         return pulumi.get(self, "bytes_total")
 
@@ -3204,7 +3739,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="completeTime")
     def complete_time(self) -> _builtins.str:
         """
-        The completion time of restore Job.
+        (String) The completion time of restore Job.
         """
         return pulumi.get(self, "complete_time")
 
@@ -3212,20 +3747,23 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of restore job.
+        (String) The creation time of restore job.
         """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="errorFile")
     def error_file(self) -> _builtins.str:
+        """
+        (String) The error file of the recovery task.
+        """
         return pulumi.get(self, "error_file")
 
     @_builtins.property
     @pulumi.getter(name="errorMessage")
     def error_message(self) -> _builtins.str:
         """
-        The error message of recovery task execution.
+        (String) The error message of recovery task execution.
         """
         return pulumi.get(self, "error_message")
 
@@ -3233,7 +3771,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expiration time of restore job. Unix Time in seconds.
+        (String) The expiration time of restore job. Unix Time in seconds.
         """
         return pulumi.get(self, "expire_time")
 
@@ -3241,7 +3779,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the restore job.
+        (String) The ID of the restore job.
         """
         return pulumi.get(self, "id")
 
@@ -3249,7 +3787,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="itemsDone")
     def items_done(self) -> _builtins.str:
         """
-        The number of items restore job recovered.
+        (String) The number of items restore job recovered.
         """
         return pulumi.get(self, "items_done")
 
@@ -3257,7 +3795,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="itemsTotal")
     def items_total(self) -> _builtins.str:
         """
-        The total number of items restore job recovered.
+        (String) The total number of items restore job recovered.
         """
         return pulumi.get(self, "items_total")
 
@@ -3265,20 +3803,23 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter
     def options(self) -> _builtins.str:
         """
-        Recovery Options.
+        (String) Recovery Options.
         """
         return pulumi.get(self, "options")
 
     @_builtins.property
     @pulumi.getter(name="parentId")
     def parent_id(self) -> _builtins.str:
+        """
+        (String) The parent ID of the restore job.
+        """
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
     @pulumi.getter
     def progress(self) -> _builtins.int:
         """
-        The recovery progress.
+        (Int) The recovery progress.
         """
         return pulumi.get(self, "progress")
 
@@ -3286,7 +3827,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="restoreJobId")
     def restore_job_id(self) -> _builtins.str:
         """
-        The ID of restore job.
+        (String) The ID of restore job.
         """
         return pulumi.get(self, "restore_job_id")
 
@@ -3294,7 +3835,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="restoreType")
     def restore_type(self) -> _builtins.str:
         """
-        The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+        The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
         """
         return pulumi.get(self, "restore_type")
 
@@ -3302,7 +3843,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="snapshotHash")
     def snapshot_hash(self) -> _builtins.str:
         """
-        The hashcode of Snapshot.
+        (String) The hashcode of Snapshot.
         """
         return pulumi.get(self, "snapshot_hash")
 
@@ -3310,7 +3851,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of Snapshot.
+        (String) The ID of Snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -3318,7 +3859,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+        The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
         """
         return pulumi.get(self, "source_type")
 
@@ -3326,7 +3867,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The start time of restore job. Unix Time in Seconds.
+        (String) The start time of restore job. Unix Time in Seconds.
         """
         return pulumi.get(self, "start_time")
 
@@ -3334,7 +3875,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of restore job.
+        The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
         """
         return pulumi.get(self, "status")
 
@@ -3342,33 +3883,39 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="targetBucket")
     def target_bucket(self) -> _builtins.str:
         """
-        The name of target ofo OSS bucket.
+        The name of target OSS bucket.
         """
         return pulumi.get(self, "target_bucket")
 
     @_builtins.property
     @pulumi.getter(name="targetClientId")
     def target_client_id(self) -> _builtins.str:
+        """
+        (String) The target client ID.
+        """
         return pulumi.get(self, "target_client_id")
 
     @_builtins.property
     @pulumi.getter(name="targetCreateTime")
     def target_create_time(self) -> _builtins.str:
         """
-        The creation time of destination file system.
+        (String) The creation time of destination file system.
         """
         return pulumi.get(self, "target_create_time")
 
     @_builtins.property
     @pulumi.getter(name="targetDataSourceId")
     def target_data_source_id(self) -> _builtins.str:
+        """
+        (String) The target data source ID.
+        """
         return pulumi.get(self, "target_data_source_id")
 
     @_builtins.property
     @pulumi.getter(name="targetFileSystemId")
     def target_file_system_id(self) -> _builtins.str:
         """
-        The ID of destination file system.
+        Valid while `source_type` equals `NAS` or `CPFS`. The list of destination File System IDs.
         """
         return pulumi.get(self, "target_file_system_id")
 
@@ -3384,7 +3931,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="targetPath")
     def target_path(self) -> _builtins.str:
         """
-        The target file path of ECS instance.
+        (String) The target file path of ECS instance.
         """
         return pulumi.get(self, "target_path")
 
@@ -3392,7 +3939,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="targetPrefix")
     def target_prefix(self) -> _builtins.str:
         """
-        The file prefix of target OSS object.
+        (String) The file prefix of target OSS object.
         """
         return pulumi.get(self, "target_prefix")
 
@@ -3400,7 +3947,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update Time of restore job. Unix Time in Seconds.
+        (String) The update Time of restore job. Unix Time in Seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -3408,7 +3955,7 @@ class GetRestoreJobsJobResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of backup vault.
+        The list of backup vault IDs.
         """
         return pulumi.get(self, "vault_id")
 
@@ -3457,15 +4004,15 @@ class GetServerBackupPlansPlanResult(dict):
                  retention: _builtins.str,
                  schedule: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of backup plan.
+        :param _builtins.str create_time: (String) The creation time of backup plan.
         :param Sequence['GetServerBackupPlansPlanDetailArgs'] details: ECS server backup plan details.
-        :param _builtins.bool disabled: Whether to disable the backup task. Valid values: `true`, `false`.
-        :param _builtins.str ecs_server_backup_plan_id: The ID of the server backup plan.
-        :param _builtins.str ecs_server_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
-        :param _builtins.str id: The ID of the server backup plan.
-        :param _builtins.str instance_id: The ID of ECS Instance.
-        :param _builtins.str retention: Backup retention days, the minimum is 1.
-        :param _builtins.str schedule: Backup strategy.
+        :param _builtins.bool disabled: (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
+        :param _builtins.str ecs_server_backup_plan_id: (String) The ID of the server backup plan.
+        :param _builtins.str ecs_server_backup_plan_name: (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        :param _builtins.str id: (String) The ID of the server backup plan.
+        :param _builtins.str instance_id: (String) The ID of ECS Instance.
+        :param _builtins.str retention: (String) Backup retention days, the minimum is 1.
+        :param _builtins.str schedule: (String) Backup strategy.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "details", details)
@@ -3481,7 +4028,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of backup plan.
+        (String) The creation time of backup plan.
         """
         return pulumi.get(self, "create_time")
 
@@ -3497,7 +4044,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Whether to disable the backup task. Valid values: `true`, `false`.
+        (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -3505,7 +4052,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter(name="ecsServerBackupPlanId")
     def ecs_server_backup_plan_id(self) -> _builtins.str:
         """
-        The ID of the server backup plan.
+        (String) The ID of the server backup plan.
         """
         return pulumi.get(self, "ecs_server_backup_plan_id")
 
@@ -3513,7 +4060,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter(name="ecsServerBackupPlanName")
     def ecs_server_backup_plan_name(self) -> _builtins.str:
         """
-        The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         """
         return pulumi.get(self, "ecs_server_backup_plan_name")
 
@@ -3521,7 +4068,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the server backup plan.
+        (String) The ID of the server backup plan.
         """
         return pulumi.get(self, "id")
 
@@ -3529,7 +4076,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of ECS Instance.
+        (String) The ID of ECS Instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -3537,7 +4084,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        Backup retention days, the minimum is 1.
+        (String) Backup retention days, the minimum is 1.
         """
         return pulumi.get(self, "retention")
 
@@ -3545,7 +4092,7 @@ class GetServerBackupPlansPlanResult(dict):
     @pulumi.getter
     def schedule(self) -> _builtins.str:
         """
-        Backup strategy.
+        (String) Backup strategy.
         """
         return pulumi.get(self, "schedule")
 
@@ -3564,16 +4111,16 @@ class GetServerBackupPlansPlanDetailResult(dict):
                  snapshot_group: _builtins.bool,
                  timeout_in_seconds: _builtins.int):
         """
-        :param _builtins.bool app_consistent: Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
-        :param _builtins.str destination_region_id: Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param _builtins.int destination_retention: Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param Sequence[_builtins.str] disk_id_lists: The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
-        :param _builtins.bool do_copy: Whether replicate to another region. Valid values: `true`, `false`.
-        :param _builtins.bool enable_fs_freeze: Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
-        :param _builtins.str post_script_path: Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
-        :param _builtins.str pre_script_path: Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
-        :param _builtins.bool snapshot_group: Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
-        :param _builtins.int timeout_in_seconds: Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
+        :param _builtins.bool app_consistent: (Bool) Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
+        :param _builtins.str destination_region_id: (String) Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+        :param _builtins.int destination_retention: (Int) Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently.
+        :param Sequence[_builtins.str] disk_id_lists: (List) The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
+        :param _builtins.bool do_copy: (Bool) Whether replicate to another region. Valid values: `true`, `false`.
+        :param _builtins.bool enable_fs_freeze: (Bool) Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
+        :param _builtins.str post_script_path: (String) Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+        :param _builtins.str pre_script_path: (String) Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+        :param _builtins.bool snapshot_group: (Bool) Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
+        :param _builtins.int timeout_in_seconds: (Int) Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
         """
         pulumi.set(__self__, "app_consistent", app_consistent)
         pulumi.set(__self__, "destination_region_id", destination_region_id)
@@ -3590,7 +4137,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="appConsistent")
     def app_consistent(self) -> _builtins.bool:
         """
-        Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
+        (Bool) Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "app_consistent")
 
@@ -3598,7 +4145,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="destinationRegionId")
     def destination_region_id(self) -> _builtins.str:
         """
-        Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        (String) Only vaild when DoCopy is true. The destination region ID when replicating to another region.
         """
         return pulumi.get(self, "destination_region_id")
 
@@ -3606,7 +4153,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="destinationRetention")
     def destination_retention(self) -> _builtins.int:
         """
-        Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        (Int) Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently.
         """
         return pulumi.get(self, "destination_retention")
 
@@ -3614,7 +4161,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="diskIdLists")
     def disk_id_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
+        (List) The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
         """
         return pulumi.get(self, "disk_id_lists")
 
@@ -3622,7 +4169,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="doCopy")
     def do_copy(self) -> _builtins.bool:
         """
-        Whether replicate to another region. Valid values: `true`, `false`.
+        (Bool) Whether replicate to another region. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "do_copy")
 
@@ -3630,7 +4177,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="enableFsFreeze")
     def enable_fs_freeze(self) -> _builtins.bool:
         """
-        Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
+        (Bool) Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "enable_fs_freeze")
 
@@ -3638,7 +4185,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="postScriptPath")
     def post_script_path(self) -> _builtins.str:
         """
-        Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+        (String) Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
         """
         return pulumi.get(self, "post_script_path")
 
@@ -3646,7 +4193,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="preScriptPath")
     def pre_script_path(self) -> _builtins.str:
         """
-        Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+        (String) Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
         """
         return pulumi.get(self, "pre_script_path")
 
@@ -3654,7 +4201,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="snapshotGroup")
     def snapshot_group(self) -> _builtins.bool:
         """
-        Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
+        (Bool) Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "snapshot_group")
 
@@ -3662,7 +4209,7 @@ class GetServerBackupPlansPlanDetailResult(dict):
     @pulumi.getter(name="timeoutInSeconds")
     def timeout_in_seconds(self) -> _builtins.int:
         """
-        Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
+        (Int) Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
         """
         return pulumi.get(self, "timeout_in_seconds")
 
@@ -3698,32 +4245,37 @@ class GetSnapshotsSnapshotResult(dict):
                  status: _builtins.str,
                  updated_time: _builtins.str):
         """
-        :param _builtins.str actual_bytes: The actual data volume of the snapshot. Unit byte.
-        :param _builtins.str actual_items: The actual number of items in the snapshot. (Currently only file backup is available).
-        :param _builtins.str backup_type: Backup type. Possible values: `COMPLETE` (full backup).
-        :param _builtins.str bucket: The name of OSS bucket.
-        :param _builtins.str bytes_done: The incremental amount of backup data. Unit byte.
-        :param _builtins.str bytes_total: The total amount of data sources. Unit byte.
-        :param _builtins.str client_id: The ID of ECS backup client.
-        :param _builtins.str complete_time: The time when the snapshot completed. UNIX time in seconds.
-        :param _builtins.str create_time: File System Creation Time of Nas. Unix Time Seconds.
-        :param _builtins.str created_time: Snapshot creation time. UNIX time in seconds.
-        :param _builtins.str file_system_id: The ID of NAS File system.
-        :param _builtins.str id: The ID of the Snapshot.
-        :param _builtins.str instance_id: The ID of ECS instance.
-        :param _builtins.str items_done: The number of backup items. (Currently only file backup is available).
-        :param _builtins.str items_total: The total number of data source items. (Currently only file backup is available).
-        :param _builtins.str job_id: The job ID of backup task.
-        :param _builtins.str parent_snapshot_hash: The hashcode of parent backup snapshot.
-        :param _builtins.str path: Backup Path.
-        :param _builtins.str prefix: Backup file prefix.
-        :param _builtins.str retention: The number of days to keep.
-        :param _builtins.str snapshot_hash: The hashcode of Snapshot.
-        :param _builtins.str snapshot_id: The ID of the Snapshot.
-        :param _builtins.str source_type: Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
-        :param _builtins.str start_time: The start time of the snapshot. UNIX time in seconds.
-        :param _builtins.str status: The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
-        :param _builtins.str updated_time: The update time of snapshot. UNIX time in seconds.
+        :param _builtins.str actual_bytes: (String) The actual data volume of the snapshot. Unit byte.
+        :param _builtins.str actual_items: (String) The actual number of items in the snapshot. (Currently only file backup is available).
+        :param _builtins.str backup_type: (String) Backup type. Possible values: `COMPLETE` (full backup).
+        :param _builtins.str bucket: The bucket name of OSS. While `source_type` equals `OSS`, this parameter must be set.
+        :param _builtins.str bytes_done: (String) The incremental amount of backup data. Unit byte.
+        :param _builtins.str bytes_total: (String) The total amount of data sources. Unit byte.
+        :param _builtins.str client_id: (String) (ECS_FILE) The ID of ECS backup client.
+        :param _builtins.str complete_time: Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+               
+               > **NOTE:** : While `complete_time_checker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+        :param _builtins.str create_time: File system creation timestamp of Nas. While `source_type` equals `NAS`, this parameter must be set.
+               
+               > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param _builtins.str created_time: (String) Snapshot creation time. UNIX time in seconds.
+        :param _builtins.str error_file: (String) The error file of the snapshot.
+        :param _builtins.str file_system_id: The File System ID of Nas. While `source_type` equals `NAS`, this parameter must be set.
+        :param _builtins.str id: (String) The ID of the Snapshot.
+        :param _builtins.str instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host. While `source_type` equals `ECS_FILE`, this parameter must be set.
+        :param _builtins.str items_done: (String) The number of backup items. (Currently only file backup is available).
+        :param _builtins.str items_total: (String) The total number of data source items. (Currently only file backup is available).
+        :param _builtins.str job_id: (String) The job ID of backup task.
+        :param _builtins.str parent_snapshot_hash: (String) The hashcode of parent backup snapshot.
+        :param _builtins.str path: (String) (ECS_FILE, NAS) Backup Path.
+        :param _builtins.str prefix: (String) (OSS) Backup file prefix.
+        :param _builtins.str retention: (String) The number of days to keep.
+        :param _builtins.str snapshot_hash: (String) The hashcode of Snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of the Snapshot.
+        :param _builtins.str source_type: Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
+        :param _builtins.str start_time: (String) The start time of the snapshot. UNIX time in seconds.
+        :param _builtins.str status: The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
+        :param _builtins.str updated_time: (String) The update time of snapshot. UNIX time in seconds.
         """
         pulumi.set(__self__, "actual_bytes", actual_bytes)
         pulumi.set(__self__, "actual_items", actual_items)
@@ -3757,7 +4309,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="actualBytes")
     def actual_bytes(self) -> _builtins.str:
         """
-        The actual data volume of the snapshot. Unit byte.
+        (String) The actual data volume of the snapshot. Unit byte.
         """
         return pulumi.get(self, "actual_bytes")
 
@@ -3765,7 +4317,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="actualItems")
     def actual_items(self) -> _builtins.str:
         """
-        The actual number of items in the snapshot. (Currently only file backup is available).
+        (String) The actual number of items in the snapshot. (Currently only file backup is available).
         """
         return pulumi.get(self, "actual_items")
 
@@ -3773,7 +4325,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        Backup type. Possible values: `COMPLETE` (full backup).
+        (String) Backup type. Possible values: `COMPLETE` (full backup).
         """
         return pulumi.get(self, "backup_type")
 
@@ -3781,7 +4333,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def bucket(self) -> _builtins.str:
         """
-        The name of OSS bucket.
+        The bucket name of OSS. While `source_type` equals `OSS`, this parameter must be set.
         """
         return pulumi.get(self, "bucket")
 
@@ -3789,7 +4341,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="bytesDone")
     def bytes_done(self) -> _builtins.str:
         """
-        The incremental amount of backup data. Unit byte.
+        (String) The incremental amount of backup data. Unit byte.
         """
         return pulumi.get(self, "bytes_done")
 
@@ -3797,7 +4349,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="bytesTotal")
     def bytes_total(self) -> _builtins.str:
         """
-        The total amount of data sources. Unit byte.
+        (String) The total amount of data sources. Unit byte.
         """
         return pulumi.get(self, "bytes_total")
 
@@ -3805,7 +4357,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="clientId")
     def client_id(self) -> _builtins.str:
         """
-        The ID of ECS backup client.
+        (String) (ECS_FILE) The ID of ECS backup client.
         """
         return pulumi.get(self, "client_id")
 
@@ -3813,7 +4365,9 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="completeTime")
     def complete_time(self) -> _builtins.str:
         """
-        The time when the snapshot completed. UNIX time in seconds.
+        Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+
+        > **NOTE:** : While `complete_time_checker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
         """
         return pulumi.get(self, "complete_time")
 
@@ -3821,7 +4375,9 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        File System Creation Time of Nas. Unix Time Seconds.
+        File system creation timestamp of Nas. While `source_type` equals `NAS`, this parameter must be set.
+
+        > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "create_time")
 
@@ -3829,20 +4385,23 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        Snapshot creation time. UNIX time in seconds.
+        (String) Snapshot creation time. UNIX time in seconds.
         """
         return pulumi.get(self, "created_time")
 
     @_builtins.property
     @pulumi.getter(name="errorFile")
     def error_file(self) -> _builtins.str:
+        """
+        (String) The error file of the snapshot.
+        """
         return pulumi.get(self, "error_file")
 
     @_builtins.property
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
         """
-        The ID of NAS File system.
+        The File System ID of Nas. While `source_type` equals `NAS`, this parameter must be set.
         """
         return pulumi.get(self, "file_system_id")
 
@@ -3850,7 +4409,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -3858,7 +4417,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of ECS instance.
+        The ID of ECS instance. The ecs backup client must have been installed on the host. While `source_type` equals `ECS_FILE`, this parameter must be set.
         """
         return pulumi.get(self, "instance_id")
 
@@ -3866,7 +4425,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="itemsDone")
     def items_done(self) -> _builtins.str:
         """
-        The number of backup items. (Currently only file backup is available).
+        (String) The number of backup items. (Currently only file backup is available).
         """
         return pulumi.get(self, "items_done")
 
@@ -3874,7 +4433,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="itemsTotal")
     def items_total(self) -> _builtins.str:
         """
-        The total number of data source items. (Currently only file backup is available).
+        (String) The total number of data source items. (Currently only file backup is available).
         """
         return pulumi.get(self, "items_total")
 
@@ -3882,7 +4441,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="jobId")
     def job_id(self) -> _builtins.str:
         """
-        The job ID of backup task.
+        (String) The job ID of backup task.
         """
         return pulumi.get(self, "job_id")
 
@@ -3890,7 +4449,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="parentSnapshotHash")
     def parent_snapshot_hash(self) -> _builtins.str:
         """
-        The hashcode of parent backup snapshot.
+        (String) The hashcode of parent backup snapshot.
         """
         return pulumi.get(self, "parent_snapshot_hash")
 
@@ -3898,7 +4457,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        Backup Path.
+        (String) (ECS_FILE, NAS) Backup Path.
         """
         return pulumi.get(self, "path")
 
@@ -3906,7 +4465,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        Backup file prefix.
+        (String) (OSS) Backup file prefix.
         """
         return pulumi.get(self, "prefix")
 
@@ -3914,7 +4473,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        The number of days to keep.
+        (String) The number of days to keep.
         """
         return pulumi.get(self, "retention")
 
@@ -3922,7 +4481,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotHash")
     def snapshot_hash(self) -> _builtins.str:
         """
-        The hashcode of Snapshot.
+        (String) The hashcode of Snapshot.
         """
         return pulumi.get(self, "snapshot_hash")
 
@@ -3930,7 +4489,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -3938,7 +4497,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+        Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
         """
         return pulumi.get(self, "source_type")
 
@@ -3946,7 +4505,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The start time of the snapshot. UNIX time in seconds.
+        (String) The start time of the snapshot. UNIX time in seconds.
         """
         return pulumi.get(self, "start_time")
 
@@ -3954,7 +4513,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+        The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
         """
         return pulumi.get(self, "status")
 
@@ -3962,7 +4521,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of snapshot. UNIX time in seconds.
+        (String) The update time of snapshot. UNIX time in seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -3979,14 +4538,14 @@ class GetUdmSnapshotsSnapshotResult(dict):
                  start_time: _builtins.int,
                  udm_snapshot_id: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource
+        :param _builtins.str create_time: (String) The creation time of the resource
         :param _builtins.str disk_id: Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str instance_id: ECS instance ID
         :param _builtins.str job_id: The ID of the backup job that creates the snapshot.
         :param _builtins.str source_type: Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
         :param _builtins.int start_time: Start Time
-        :param _builtins.str udm_snapshot_id: The first ID of the resource
+        :param _builtins.str udm_snapshot_id: (String) The first ID of the resource
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "disk_id", disk_id)
@@ -4001,7 +4560,7 @@ class GetUdmSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -4017,7 +4576,7 @@ class GetUdmSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4057,7 +4616,7 @@ class GetUdmSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="udmSnapshotId")
     def udm_snapshot_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "udm_snapshot_id")
 
@@ -4091,36 +4650,33 @@ class GetVaultsVaultResult(dict):
                  vault_storage_class: _builtins.str,
                  vault_type: _builtins.str):
         """
-        :param _builtins.str bucket_name: The name of the OSS bucket of the Vault.
-        :param _builtins.str bytes_done: The amount of backup data. The unit is Byte.
-        :param _builtins.str created_time: The creation time of the Vault. UNIX time in seconds.
-        :param _builtins.bool dedup: Whether to enable the deduplication function for the database backup Vault.
-        :param _builtins.str description: The description of the vault.
-        :param _builtins.str id: The ID of vault.
-        :param _builtins.bool index_available: Index available.
-        :param _builtins.str index_level: Index level.
-        :param _builtins.str index_update_time: Index update time.
-        :param _builtins.str latest_replication_time: The time of the last remote backup synchronization.
-        :param _builtins.str payment_type: Billing model, possible values:
-               * `FREE` is not billed
-               * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-               * `V2` new version of metering mode
-               * `AEGIS` Billing method for cloud security use
-               * `UNI_BACKUP` the backup of deduplication database
-               * `ARCHIVE` archive library.
-        :param _builtins.bool replication: Whether it is a remote backup warehouse. It's a boolean value.
-        :param _builtins.str replication_source_region_id: The region ID to which the remote backup Vault belongs.
-        :param _builtins.str replication_source_vault_id: The source vault ID of the remote backup Vault.
-        :param _builtins.str retention: Warehouse-level data retention days, only valid for archive libraries.
-        :param _builtins.bool search_enabled: Whether to enable the backup search function.
+        :param _builtins.str bucket_name: (String) The name of the OSS bucket of the Vault.
+        :param _builtins.str bytes_done: (String) The amount of backup data. The unit is Byte.
+        :param _builtins.str created_time: (String) The creation time of the Vault. UNIX time in seconds.
+        :param _builtins.bool dedup: (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
+        :param _builtins.str description: (String) The description of the vault.
+        :param _builtins.str id: (String) The ID of vault.
+        :param _builtins.bool index_available: (Bool) (Not yet open) Index available.
+        :param _builtins.str index_level: (String) (Not yet open) Index level.
+        :param _builtins.str index_update_time: (String) (Not yet open) Index update time.
+        :param _builtins.str latest_replication_time: (String) The time of the last remote backup synchronization.
+        :param _builtins.str payment_type: (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
+        :param _builtins.bool replication: (Bool) Whether it is a remote backup warehouse. It's a boolean value.
+        :param _builtins.str replication_source_region_id: (String) The region ID to which the remote backup Vault belongs.
+        :param _builtins.str replication_source_vault_id: (String) The source vault ID of the remote backup Vault.
+        :param _builtins.str retention: (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
+        :param _builtins.bool search_enabled: (Bool) (Not yet open) Whether to enable the backup search function.
+        :param Sequence[_builtins.str] source_types: (List) The list of data source types supported by the vault.
         :param _builtins.str status: The status of Vault. Valid values: `CREATED`, `ERROR`, `UNKNOWN`.
-        :param _builtins.str storage_size: Backup vault storage usage. The unit is Byte.
-        :param _builtins.str updated_time: The update time of the Vault. UNIX time in seconds.
-        :param _builtins.str vault_id: The ID of vault, same as `id`.
-        :param _builtins.str vault_name: The name of vault.
-        :param _builtins.str vault_status_message: Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
-        :param _builtins.str vault_storage_class: The storage class of vault. Valid values: `STANDARD`.
-        :param _builtins.str vault_type: The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+        :param _builtins.str storage_size: (String) Backup vault storage usage. The unit is Byte.
+        :param _builtins.str updated_time: (String) The update time of the Vault. UNIX time in seconds.
+        :param _builtins.str vault_id: (String) The ID of vault, same as `id`.
+        :param _builtins.str vault_name: (String) The name of vault.
+        :param _builtins.str vault_status_message: (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+        :param _builtins.str vault_storage_class: (String) The storage class of vault. Valid values: `STANDARD`.
+        :param _builtins.str vault_type: VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+               - `STANDARD` - used in OSS, NAS and ECS File backup.
+               - `OTS_BACKUP` -  used in OTS backup.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "bytes_done", bytes_done)
@@ -4152,7 +4708,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="bucketName")
     def bucket_name(self) -> _builtins.str:
         """
-        The name of the OSS bucket of the Vault.
+        (String) The name of the OSS bucket of the Vault.
         """
         return pulumi.get(self, "bucket_name")
 
@@ -4160,7 +4716,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="bytesDone")
     def bytes_done(self) -> _builtins.str:
         """
-        The amount of backup data. The unit is Byte.
+        (String) The amount of backup data. The unit is Byte.
         """
         return pulumi.get(self, "bytes_done")
 
@@ -4168,7 +4724,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The creation time of the Vault. UNIX time in seconds.
+        (String) The creation time of the Vault. UNIX time in seconds.
         """
         return pulumi.get(self, "created_time")
 
@@ -4176,7 +4732,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter
     def dedup(self) -> _builtins.bool:
         """
-        Whether to enable the deduplication function for the database backup Vault.
+        (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
         """
         return pulumi.get(self, "dedup")
 
@@ -4184,7 +4740,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the vault.
+        (String) The description of the vault.
         """
         return pulumi.get(self, "description")
 
@@ -4192,7 +4748,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of vault.
+        (String) The ID of vault.
         """
         return pulumi.get(self, "id")
 
@@ -4200,7 +4756,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="indexAvailable")
     def index_available(self) -> _builtins.bool:
         """
-        Index available.
+        (Bool) (Not yet open) Index available.
         """
         return pulumi.get(self, "index_available")
 
@@ -4208,7 +4764,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="indexLevel")
     def index_level(self) -> _builtins.str:
         """
-        Index level.
+        (String) (Not yet open) Index level.
         """
         return pulumi.get(self, "index_level")
 
@@ -4216,7 +4772,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="indexUpdateTime")
     def index_update_time(self) -> _builtins.str:
         """
-        Index update time.
+        (String) (Not yet open) Index update time.
         """
         return pulumi.get(self, "index_update_time")
 
@@ -4224,7 +4780,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="latestReplicationTime")
     def latest_replication_time(self) -> _builtins.str:
         """
-        The time of the last remote backup synchronization.
+        (String) The time of the last remote backup synchronization.
         """
         return pulumi.get(self, "latest_replication_time")
 
@@ -4232,13 +4788,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        Billing model, possible values:
-        * `FREE` is not billed
-        * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-        * `V2` new version of metering mode
-        * `AEGIS` Billing method for cloud security use
-        * `UNI_BACKUP` the backup of deduplication database
-        * `ARCHIVE` archive library.
+        (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
         """
         return pulumi.get(self, "payment_type")
 
@@ -4246,7 +4796,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter
     def replication(self) -> _builtins.bool:
         """
-        Whether it is a remote backup warehouse. It's a boolean value.
+        (Bool) Whether it is a remote backup warehouse. It's a boolean value.
         """
         return pulumi.get(self, "replication")
 
@@ -4254,7 +4804,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="replicationSourceRegionId")
     def replication_source_region_id(self) -> _builtins.str:
         """
-        The region ID to which the remote backup Vault belongs.
+        (String) The region ID to which the remote backup Vault belongs.
         """
         return pulumi.get(self, "replication_source_region_id")
 
@@ -4262,7 +4812,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="replicationSourceVaultId")
     def replication_source_vault_id(self) -> _builtins.str:
         """
-        The source vault ID of the remote backup Vault.
+        (String) The source vault ID of the remote backup Vault.
         """
         return pulumi.get(self, "replication_source_vault_id")
 
@@ -4270,7 +4820,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.str:
         """
-        Warehouse-level data retention days, only valid for archive libraries.
+        (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
         """
         return pulumi.get(self, "retention")
 
@@ -4278,13 +4828,16 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="searchEnabled")
     def search_enabled(self) -> _builtins.bool:
         """
-        Whether to enable the backup search function.
+        (Bool) (Not yet open) Whether to enable the backup search function.
         """
         return pulumi.get(self, "search_enabled")
 
     @_builtins.property
     @pulumi.getter(name="sourceTypes")
     def source_types(self) -> Sequence[_builtins.str]:
+        """
+        (List) The list of data source types supported by the vault.
+        """
         return pulumi.get(self, "source_types")
 
     @_builtins.property
@@ -4299,7 +4852,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="storageSize")
     def storage_size(self) -> _builtins.str:
         """
-        Backup vault storage usage. The unit is Byte.
+        (String) Backup vault storage usage. The unit is Byte.
         """
         return pulumi.get(self, "storage_size")
 
@@ -4307,7 +4860,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The update time of the Vault. UNIX time in seconds.
+        (String) The update time of the Vault. UNIX time in seconds.
         """
         return pulumi.get(self, "updated_time")
 
@@ -4315,7 +4868,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of vault, same as `id`.
+        (String) The ID of vault, same as `id`.
         """
         return pulumi.get(self, "vault_id")
 
@@ -4323,7 +4876,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="vaultName")
     def vault_name(self) -> _builtins.str:
         """
-        The name of vault.
+        (String) The name of vault.
         """
         return pulumi.get(self, "vault_name")
 
@@ -4331,7 +4884,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="vaultStatusMessage")
     def vault_status_message(self) -> _builtins.str:
         """
-        Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+        (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
         """
         return pulumi.get(self, "vault_status_message")
 
@@ -4339,7 +4892,7 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="vaultStorageClass")
     def vault_storage_class(self) -> _builtins.str:
         """
-        The storage class of vault. Valid values: `STANDARD`.
+        (String) The storage class of vault. Valid values: `STANDARD`.
         """
         return pulumi.get(self, "vault_storage_class")
 
@@ -4347,7 +4900,9 @@ class GetVaultsVaultResult(dict):
     @pulumi.getter(name="vaultType")
     def vault_type(self) -> _builtins.str:
         """
-        The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+        VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+        - `STANDARD` - used in OSS, NAS and ECS File backup.
+        - `OTS_BACKUP` -  used in OTS backup.
         """
         return pulumi.get(self, "vault_type")
 

@@ -28,10 +28,10 @@ class AlertContactArgs:
         The set of arguments for constructing a AlertContact resource.
 
         :param pulumi.Input[_builtins.str] alert_contact_name: The name of the alert contact.
-        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] email: The email address of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] phone_num: The mobile number of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
-        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         if alert_contact_name is not None:
             pulumi.set(__self__, "alert_contact_name", alert_contact_name)
@@ -60,7 +60,7 @@ class AlertContactArgs:
     @pulumi.getter(name="dingRobotWebhookUrl")
     def ding_robot_webhook_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         """
         return pulumi.get(self, "ding_robot_webhook_url")
 
@@ -96,7 +96,7 @@ class AlertContactArgs:
     @pulumi.getter(name="systemNoc")
     def system_noc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         return pulumi.get(self, "system_noc")
 
@@ -117,10 +117,10 @@ class _AlertContactState:
         Input properties used for looking up and filtering AlertContact resources.
 
         :param pulumi.Input[_builtins.str] alert_contact_name: The name of the alert contact.
-        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] email: The email address of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] phone_num: The mobile number of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
-        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         if alert_contact_name is not None:
             pulumi.set(__self__, "alert_contact_name", alert_contact_name)
@@ -149,7 +149,7 @@ class _AlertContactState:
     @pulumi.getter(name="dingRobotWebhookUrl")
     def ding_robot_webhook_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         """
         return pulumi.get(self, "ding_robot_webhook_url")
 
@@ -185,7 +185,7 @@ class _AlertContactState:
     @pulumi.getter(name="systemNoc")
     def system_noc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         return pulumi.get(self, "system_noc")
 
@@ -242,10 +242,10 @@ class AlertContact(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_contact_name: The name of the alert contact.
-        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] email: The email address of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] phone_num: The mobile number of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
-        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         ...
     @overload
@@ -343,10 +343,10 @@ class AlertContact(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_contact_name: The name of the alert contact.
-        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        :param pulumi.Input[_builtins.str] ding_robot_webhook_url: The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] email: The email address of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         :param pulumi.Input[_builtins.str] phone_num: The mobile number of the alert contact. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
-        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        :param pulumi.Input[_builtins.bool] system_noc: Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -387,7 +387,7 @@ class AlertContact(pulumi.CustomResource):
     @pulumi.getter(name="dingRobotWebhookUrl")
     def ding_robot_webhook_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+        The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
         """
         return pulumi.get(self, "ding_robot_webhook_url")
 
@@ -411,7 +411,7 @@ class AlertContact(pulumi.CustomResource):
     @pulumi.getter(name="systemNoc")
     def system_noc(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+        Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
         """
         return pulumi.get(self, "system_noc")
 

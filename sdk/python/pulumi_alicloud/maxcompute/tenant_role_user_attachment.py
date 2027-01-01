@@ -34,7 +34,7 @@ class TenantRoleUserAttachmentArgs:
                
                3. If the user is a RAM role, the AccountId format is v4_UID.
                Example: v4_300007628597555555
-        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -66,7 +66,7 @@ class TenantRoleUserAttachmentArgs:
     @pulumi.getter(name="tenantRole")
     def tenant_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         return pulumi.get(self, "tenant_role")
 
@@ -93,7 +93,7 @@ class _TenantRoleUserAttachmentState:
                
                3. If the user is a RAM role, the AccountId format is v4_UID.
                Example: v4_300007628597555555
-        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -125,7 +125,7 @@ class _TenantRoleUserAttachmentState:
     @pulumi.getter(name="tenantRole")
     def tenant_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         return pulumi.get(self, "tenant_role")
 
@@ -194,7 +194,7 @@ class TenantRoleUserAttachment(pulumi.CustomResource):
                
                3. If the user is a RAM role, the AccountId format is v4_UID.
                Example: v4_300007628597555555
-        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         ...
     @overload
@@ -298,7 +298,7 @@ class TenantRoleUserAttachment(pulumi.CustomResource):
                
                3. If the user is a RAM role, the AccountId format is v4_UID.
                Example: v4_300007628597555555
-        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        :param pulumi.Input[_builtins.str] tenant_role: Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -339,7 +339,7 @@ class TenantRoleUserAttachment(pulumi.CustomResource):
     @pulumi.getter(name="tenantRole")
     def tenant_role(self) -> pulumi.Output[_builtins.str]:
         """
-        Tenant role. By default, admin and super_administrator are available. You can add more roles in the console.
+        Tenant role. By default, admin and `super_administrator` are available. You can add more roles in the console.
         """
         return pulumi.get(self, "tenant_role")
 

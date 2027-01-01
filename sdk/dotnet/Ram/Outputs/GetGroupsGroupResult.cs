@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetGroupsGroupResult
     {
         /// <summary>
-        /// Comments of the group.
+        /// (String) Comments of the group.
         /// </summary>
         public readonly string Comments;
         /// <summary>
-        /// Name of the group.
+        /// (String) Name of the group.
         /// </summary>
         public readonly string Name;
 

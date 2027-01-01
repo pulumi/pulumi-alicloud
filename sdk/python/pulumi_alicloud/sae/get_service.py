@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -75,11 +75,11 @@ def get_service(enable: Optional[_builtins.str] = None,
     """
     Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
 
-    For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-
-    > **NOTE:** Available in v1.120.0+
+    For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
 
     > **NOTE:** The SAE service is not support in the international site.
+
+    > **NOTE:** Available since v1.120.0+
 
     ## Example Usage
 
@@ -91,7 +91,7 @@ def get_service(enable: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
            
            > **NOTE:** Setting `enable = "On"` to open the SAE service that means you have read and agreed the [SAE Terms of Service](https://help.aliyun.com/document_detail/123775.html). The service can not closed once it is opened.
     """
@@ -109,11 +109,11 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
 
-    For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
-
-    > **NOTE:** Available in v1.120.0+
+    For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
 
     > **NOTE:** The SAE service is not support in the international site.
+
+    > **NOTE:** Available since v1.120.0+
 
     ## Example Usage
 
@@ -125,7 +125,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
            
            > **NOTE:** Setting `enable = "On"` to open the SAE service that means you have read and agreed the [SAE Terms of Service](https://help.aliyun.com/document_detail/123775.html). The service can not closed once it is opened.
     """

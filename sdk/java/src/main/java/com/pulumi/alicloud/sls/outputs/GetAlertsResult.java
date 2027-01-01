@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAlertsResult {
     /**
-     * @return A list of Alert Entries. Each element contains the following attributes:
+     * @return A list of Alert Entries.
      * 
      */
     private List<GetAlertsAlert> alerts;
@@ -25,13 +25,13 @@ public final class GetAlertsResult {
      */
     private String id;
     /**
-     * @return A list of Alert IDs.
+     * @return (List) A list of Alert IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Alerts.
+     * @return (List) A list of name of Alerts.
      * 
      */
     private List<String> names;
@@ -40,7 +40,7 @@ public final class GetAlertsResult {
 
     private GetAlertsResult() {}
     /**
-     * @return A list of Alert Entries. Each element contains the following attributes:
+     * @return A list of Alert Entries.
      * 
      */
     public List<GetAlertsAlert> alerts() {
@@ -54,7 +54,7 @@ public final class GetAlertsResult {
         return this.id;
     }
     /**
-     * @return A list of Alert IDs.
+     * @return (List) A list of Alert IDs.
      * 
      */
     public List<String> ids() {
@@ -64,7 +64,7 @@ public final class GetAlertsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Alerts.
+     * @return (List) A list of name of Alerts.
      * 
      */
     public List<String> names() {

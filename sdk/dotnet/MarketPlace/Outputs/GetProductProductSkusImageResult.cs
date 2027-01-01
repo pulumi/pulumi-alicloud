@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.MarketPlace.Outputs
     public sealed class GetProductProductSkusImageResult
     {
         /// <summary>
-        /// The Ecs image id.
+        /// (String) The Ecs image id.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The Ecs image display name.
+        /// (String) The Ecs image display name.
         /// </summary>
         public readonly string ImageName;
         /// <summary>
-        /// The Ecs image region.
+        /// (String) The Ecs image region.
         /// </summary>
         public readonly string RegionId;
 

@@ -104,42 +104,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:sslcertificatesservicecertificate/apply:Apply")
 public class Apply extends com.pulumi.resources.CustomResource {
     /**
-     * The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     @Export(name="certIdentifier", refs={String.class}, tree="[0]")
     private Output<String> certIdentifier;
 
     /**
-     * @return The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+     * @return (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     public Output<String> certIdentifier() {
         return this.certIdentifier;
     }
     /**
-     * The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     @Export(name="certificateId", refs={Integer.class}, tree="[0]")
     private Output<Integer> certificateId;
 
     /**
-     * @return The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+     * @return (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
      * 
      */
     public Output<Integer> certificateId() {
         return this.certificateId;
     }
     /**
-     * The status of the certificate this application produces.
+     * (String) The status of the certificate this application produces.
      * 
      */
     @Export(name="certificateStatus", refs={String.class}, tree="[0]")
     private Output<String> certificateStatus;
 
     /**
-     * @return The status of the certificate this application produces.
+     * @return (String) The status of the certificate this application produces.
      * 
      */
     public Output<String> certificateStatus() {
@@ -174,14 +174,14 @@ public class Apply extends com.pulumi.resources.CustomResource {
         return this.domain;
     }
     /**
-     * The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+     * The domain ownership validation records that have to be published before the certificate authority can validate the domains.
      * 
      */
     @Export(name="domainValidationLists", refs={List.class,ApplyDomainValidationList.class}, tree="[0,1]")
     private Output<List<ApplyDomainValidationList>> domainValidationLists;
 
     /**
-     * @return The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+     * @return The domain ownership validation records that have to be published before the certificate authority can validate the domains.
      * 
      */
     public Output<List<ApplyDomainValidationList>> domainValidationLists() {
@@ -234,14 +234,14 @@ public class Apply extends com.pulumi.resources.CustomResource {
         return this.keyAlgorithm;
     }
     /**
-     * The reason the application is pending, if the review has not passed.
+     * (String) The reason the application is pending, if the review has not passed.
      * 
      */
     @Export(name="pendingResult", refs={String.class}, tree="[0]")
     private Output<String> pendingResult;
 
     /**
-     * @return The reason the application is pending, if the review has not passed.
+     * @return (String) The reason the application is pending, if the review has not passed.
      * 
      */
     public Output<String> pendingResult() {

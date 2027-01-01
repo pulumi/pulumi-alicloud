@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
 //
-// > **NOTE:** Available in 1.36.0+.
+// > **NOTE:** Available since v1.36.0+.
 //
 // ## Example Usage
 //
@@ -31,14 +31,14 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			fooCommonBandwithPackage, err := vpc.NewCommonBandwithPackage(ctx, "foo", &vpc.CommonBandwithPackageArgs{
 //				Bandwidth:   pulumi.String("2"),
-//				Name:        pulumi.String("tf-testAccCommonBandwidthPackage"),
-//				Description: pulumi.String("tf-testAcc-CommonBandwidthPackage"),
+//				Name:        pulumi.String("tf-exampleCommonBandwidthPackage"),
+//				Description: pulumi.String("tf-exampleCommonBandwidthPackage"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_ = vpc.GetCommonBandwidthPackagesOutput(ctx, vpc.GetCommonBandwidthPackagesOutputArgs{
-//				NameRegex: pulumi.String("^tf-testAcc.*"),
+//				NameRegex: pulumi.String("^tf-example.*"),
 //				Ids: pulumi.StringArray{
 //					fooCommonBandwithPackage.ID(),
 //				},
@@ -48,14 +48,6 @@ import (
 //	}
 //
 // ```
-//
-// ## Public ip addresses Block
-//
-//	The public ip addresses mapping supports the following:
-//
-//	* `ipAddress`   - The address of the EIP.
-//	* `allocationId` - The ID of the EIP instance.
-//	* `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
 func GetCommonBandwidthPackages(ctx *pulumi.Context, args *GetCommonBandwidthPackagesArgs, opts ...pulumi.InvokeOption) (*GetCommonBandwidthPackagesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetCommonBandwidthPackagesResult
@@ -88,23 +80,23 @@ type GetCommonBandwidthPackagesArgs struct {
 
 // A collection of values returned by getCommonBandwidthPackages.
 type GetCommonBandwidthPackagesResult struct {
-	// The name of bandwidth package.
+	// (String) The name of bandwidth package.
 	BandwidthPackageName *string `pulumi:"bandwidthPackageName"`
 	DryRun               *bool   `pulumi:"dryRun"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Optional) A list of Common Bandwidth Packages IDs.
+	// (Optional, List) A list of Common Bandwidth Packages IDs.
 	Ids                    []string `pulumi:"ids"`
 	IncludeReservationData *bool    `pulumi:"includeReservationData"`
 	NameRegex              *string  `pulumi:"nameRegex"`
-	// A list of Common Bandwidth Packages names.
+	// (List) A list of Common Bandwidth Packages names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Common Bandwidth Packages. Each element contains the following attributes:
+	// A list of Common Bandwidth Packages.
 	Packages []GetCommonBandwidthPackagesPackage `pulumi:"packages"`
-	// The Id of resource group which the common bandwidth package belongs.
+	// (String) The Id of resource group which the common bandwidth package belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Status of the Common Bandwidth Package.
+	// (String) Status of the Common Bandwidth Package.
 	Status *string `pulumi:"status"`
 }
 
@@ -152,7 +144,7 @@ func (o GetCommonBandwidthPackagesResultOutput) ToGetCommonBandwidthPackagesResu
 	return o
 }
 
-// The name of bandwidth package.
+// (String) The name of bandwidth package.
 func (o GetCommonBandwidthPackagesResultOutput) BandwidthPackageName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) *string { return v.BandwidthPackageName }).(pulumi.StringPtrOutput)
 }
@@ -166,7 +158,7 @@ func (o GetCommonBandwidthPackagesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional) A list of Common Bandwidth Packages IDs.
+// (Optional, List) A list of Common Bandwidth Packages IDs.
 func (o GetCommonBandwidthPackagesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -179,7 +171,7 @@ func (o GetCommonBandwidthPackagesResultOutput) NameRegex() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Common Bandwidth Packages names.
+// (List) A list of Common Bandwidth Packages names.
 func (o GetCommonBandwidthPackagesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -188,17 +180,17 @@ func (o GetCommonBandwidthPackagesResultOutput) OutputFile() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Common Bandwidth Packages. Each element contains the following attributes:
+// A list of Common Bandwidth Packages.
 func (o GetCommonBandwidthPackagesResultOutput) Packages() GetCommonBandwidthPackagesPackageArrayOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) []GetCommonBandwidthPackagesPackage { return v.Packages }).(GetCommonBandwidthPackagesPackageArrayOutput)
 }
 
-// The Id of resource group which the common bandwidth package belongs.
+// (String) The Id of resource group which the common bandwidth package belongs.
 func (o GetCommonBandwidthPackagesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Status of the Common Bandwidth Package.
+// (String) Status of the Common Bandwidth Package.
 func (o GetCommonBandwidthPackagesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

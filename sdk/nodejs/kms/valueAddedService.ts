@@ -84,25 +84,25 @@ export class ValueAddedService extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * Prepaid cycle. Unit for year
+     * Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      *
      * > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Automatic renewal period, in years.
+     * Automatic renewal period, in years. Valid values: `0` to `3`.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */
@@ -116,7 +116,7 @@ export class ValueAddedService extends pulumi.CustomResource {
      */
     declare public readonly renewStatus: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -169,25 +169,25 @@ export class ValueAddedService extends pulumi.CustomResource {
  */
 export interface ValueAddedServiceState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Prepaid cycle. Unit for year
+     * Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      *
      * > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Automatic renewal period, in years.
+     * Automatic renewal period, in years. Valid values: `0` to `3`.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */
@@ -201,7 +201,7 @@ export interface ValueAddedServiceState {
      */
     renewStatus?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -215,17 +215,17 @@ export interface ValueAddedServiceState {
  */
 export interface ValueAddedServiceArgs {
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      */
     paymentType: pulumi.Input<string>;
     /**
-     * Prepaid cycle. Unit for year
+     * Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      *
      * > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Automatic renewal period, in years.
+     * Automatic renewal period, in years. Valid values: `0` to `3`.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */

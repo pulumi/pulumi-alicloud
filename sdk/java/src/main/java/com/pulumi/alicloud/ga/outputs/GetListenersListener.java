@@ -19,27 +19,27 @@ public final class GetListenersListener {
      */
     private List<GetListenersListenerCertificate> certificates;
     /**
-     * @return The clientAffinity of the listener.
+     * @return (String) The clientAffinity of the listener.
      * 
      */
     private String clientAffinity;
     /**
-     * @return The description of the listener.
+     * @return (String) The description of the listener.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Listener.
+     * @return (String) The id of the certificate.
      * 
      */
     private String id;
     /**
-     * @return The listenerId of the listener.
+     * @return (String) The listenerId of the listener.
      * 
      */
     private String listenerId;
     /**
-     * @return The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+     * @return (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
      * 
      */
     private String name;
@@ -49,7 +49,7 @@ public final class GetListenersListener {
      */
     private List<GetListenersListenerPortRange> portRanges;
     /**
-     * @return Type of network transport protocol monitored.
+     * @return (String) Type of network transport protocol monitored.
      * 
      */
     private String protocol;
@@ -68,35 +68,35 @@ public final class GetListenersListener {
         return this.certificates;
     }
     /**
-     * @return The clientAffinity of the listener.
+     * @return (String) The clientAffinity of the listener.
      * 
      */
     public String clientAffinity() {
         return this.clientAffinity;
     }
     /**
-     * @return The description of the listener.
+     * @return (String) The description of the listener.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Listener.
+     * @return (String) The id of the certificate.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The listenerId of the listener.
+     * @return (String) The listenerId of the listener.
      * 
      */
     public String listenerId() {
         return this.listenerId;
     }
     /**
-     * @return The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+     * @return (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
      * 
      */
     public String name() {
@@ -110,7 +110,7 @@ public final class GetListenersListener {
         return this.portRanges;
     }
     /**
-     * @return Type of network transport protocol monitored.
+     * @return (String) Type of network transport protocol monitored.
      * 
      */
     public String protocol() {

@@ -22,13 +22,13 @@ public final class GetTopicsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The instanceId of the instance.
+     * @return (String) The `instanceId` of the instance.
      * 
      */
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of topic names.
+     * @return (List) A list of topic names.
      * 
      */
     private List<String> names;
@@ -36,12 +36,12 @@ public final class GetTopicsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     private @Nullable String topic;
     /**
-     * @return A list of topics. Each element contains the following attributes:
+     * @return A list of topics. Each element contains the following attributes. See `topics` for the optional argument block.
      * 
      */
     private List<GetTopicsTopic> topics;
@@ -59,7 +59,7 @@ public final class GetTopicsResult {
         return this.ids;
     }
     /**
-     * @return The instanceId of the instance.
+     * @return (String) The `instanceId` of the instance.
      * 
      */
     public String instanceId() {
@@ -69,7 +69,7 @@ public final class GetTopicsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of topic names.
+     * @return (List) A list of topic names.
      * 
      */
     public List<String> names() {
@@ -85,14 +85,14 @@ public final class GetTopicsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     public Optional<String> topic() {
         return Optional.ofNullable(this.topic);
     }
     /**
-     * @return A list of topics. Each element contains the following attributes:
+     * @return A list of topics. Each element contains the following attributes. See `topics` for the optional argument block.
      * 
      */
     public List<GetTopicsTopic> topics() {

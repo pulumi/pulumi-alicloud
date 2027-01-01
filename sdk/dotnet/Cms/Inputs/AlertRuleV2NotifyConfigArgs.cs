@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         private InputList<int>? _activeDays;
 
         /// <summary>
-        /// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+        /// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
         /// </summary>
         public InputList<int> ActiveDays
         {
@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+        /// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
         /// </summary>
         [Input("activeEndTime")]
         public Input<string>? ActiveEndTime { get; set; }
 
         /// <summary>
-        /// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+        /// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
         /// </summary>
         [Input("activeStartTime")]
         public Input<string>? ActiveStartTime { get; set; }
@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+        /// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
         /// </summary>
         [Input("silenceTimeSecs")]
         public Input<int>? SilenceTimeSecs { get; set; }
@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+        /// UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
         /// </summary>
         [Input("utcOffset")]
         public Input<string>? UtcOffset { get; set; }

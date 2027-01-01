@@ -77,14 +77,14 @@ public final class GetAggregatorsPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+     * The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+     * @return The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
      * 
      */
     public Optional<String> status() {
@@ -174,7 +174,7 @@ public final class GetAggregatorsPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param status The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+         * @param status The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
          * 
          * @return builder
          * 

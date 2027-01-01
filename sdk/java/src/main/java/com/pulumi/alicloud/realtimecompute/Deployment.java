@@ -170,14 +170,14 @@ public class Deployment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.batchResourceSetting);
     }
     /**
-     * Resource property field representing the primary resource ID
+     * (String) Resource property field representing the primary resource ID
      * 
      */
     @Export(name="deploymentId", refs={String.class}, tree="[0]")
     private Output<String> deploymentId;
 
     /**
-     * @return Resource property field representing the primary resource ID
+     * @return (String) Resource property field representing the primary resource ID
      * 
      */
     public Output<String> deploymentId() {
@@ -240,14 +240,14 @@ public class Deployment extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * Execution mode. Valid values: STREAMING or BATCH.
+     * Execution mode. Valid values: `STREAMING` or `BATCH`.
      * 
      */
     @Export(name="executionMode", refs={String.class}, tree="[0]")
     private Output<String> executionMode;
 
     /**
-     * @return Execution mode. Valid values: STREAMING or BATCH.
+     * @return Execution mode. Valid values: `STREAMING` or `BATCH`.
      * 
      */
     public Output<String> executionMode() {

@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetSlotsSlotResult
     {
         /// <summary>
-        /// The name of the database where Replication Slot is located.
+        /// (String) The name of the database where Replication Slot is located.
         /// </summary>
         public readonly string Database;
         /// <summary>
-        /// The plugin used by Replication Slot.
+        /// (String) The plugin used by Replication Slot.
         /// </summary>
         public readonly string Plugin;
         /// <summary>
-        /// The Replication Slot name.
+        /// (String) The Replication Slot name.
         /// </summary>
         public readonly string SlotName;
         /// <summary>
-        /// The Replication Slot status.
+        /// (String) The Replication Slot status.
         /// </summary>
         public readonly string SlotStatus;
         /// <summary>
-        /// The Replication Slot type.
+        /// (String) The Replication Slot type.
         /// </summary>
         public readonly string SlotType;
         /// <summary>
-        /// Is the Replication Slot temporary.
+        /// (String) Is the Replication Slot temporary.
         /// </summary>
         public readonly string Temporary;
         /// <summary>
-        /// The amount of logs accumulated by Replication Slot.
+        /// (String) The amount of logs accumulated by Replication Slot.
         /// </summary>
         public readonly string WalDelay;
 

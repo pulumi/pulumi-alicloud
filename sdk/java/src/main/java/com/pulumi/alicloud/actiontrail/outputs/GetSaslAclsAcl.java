@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetSaslAclsAcl {
     /**
-     * @return The operation type of the sasl acl.
+     * @return (String) The operation type of the sasl acl.
      * 
      */
     private String aclOperationType;
@@ -21,22 +21,22 @@ public final class GetSaslAclsAcl {
      */
     private String aclResourceName;
     /**
-     * @return The resource pattern type of the sasl acl.
+     * @return (String) The resource pattern type of the sasl acl.
      * 
      */
     private String aclResourcePatternType;
     /**
-     * @return Get results for the specified resource type.
+     * @return Get results for the specified resource type. Valid values: `Group`, `Topic`.
      * 
      */
     private String aclResourceType;
     /**
-     * @return The host of the sasl acl.
+     * @return (String) The host of the sasl acl.
      * 
      */
     private String host;
     /**
-     * @return (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `&lt;instance_id&gt;:&lt;username&gt;:&lt;acl_resource_type&gt;:&lt;acl_resource_name&gt;:&lt;acl_resource_pattern_type&gt;:&lt;acl_operation_type&gt;`.
+     * @return (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `&lt;instance_id&gt;:&lt;username&gt;:&lt;acl_resource_type&gt;:&lt;acl_resource_name&gt;:&lt;acl_resource_pattern_type&gt;:&lt;acl_operation_type&gt;`.
      * 
      */
     private String id;
@@ -48,7 +48,7 @@ public final class GetSaslAclsAcl {
 
     private GetSaslAclsAcl() {}
     /**
-     * @return The operation type of the sasl acl.
+     * @return (String) The operation type of the sasl acl.
      * 
      */
     public String aclOperationType() {
@@ -62,28 +62,28 @@ public final class GetSaslAclsAcl {
         return this.aclResourceName;
     }
     /**
-     * @return The resource pattern type of the sasl acl.
+     * @return (String) The resource pattern type of the sasl acl.
      * 
      */
     public String aclResourcePatternType() {
         return this.aclResourcePatternType;
     }
     /**
-     * @return Get results for the specified resource type.
+     * @return Get results for the specified resource type. Valid values: `Group`, `Topic`.
      * 
      */
     public String aclResourceType() {
         return this.aclResourceType;
     }
     /**
-     * @return The host of the sasl acl.
+     * @return (String) The host of the sasl acl.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `&lt;instance_id&gt;:&lt;username&gt;:&lt;acl_resource_type&gt;:&lt;acl_resource_name&gt;:&lt;acl_resource_pattern_type&gt;:&lt;acl_operation_type&gt;`.
+     * @return (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `&lt;instance_id&gt;:&lt;username&gt;:&lt;acl_resource_type&gt;:&lt;acl_resource_name&gt;:&lt;acl_resource_pattern_type&gt;:&lt;acl_operation_type&gt;`.
      * 
      */
     public String id() {

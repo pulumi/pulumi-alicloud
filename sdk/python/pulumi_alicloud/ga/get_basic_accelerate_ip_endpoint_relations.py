@@ -57,7 +57,7 @@ class GetBasicAccelerateIpEndpointRelationsResult:
     @pulumi.getter(name="accelerateIpId")
     def accelerate_ip_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Basic Accelerate IP.
+        (String) The ID of the Basic Accelerate IP.
         """
         return pulumi.get(self, "accelerate_ip_id")
 
@@ -65,7 +65,7 @@ class GetBasicAccelerateIpEndpointRelationsResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the Global Accelerator Basic Accelerator instance.
+        (String) The ID of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -73,7 +73,7 @@ class GetBasicAccelerateIpEndpointRelationsResult:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Basic Endpoint.
+        (String) The ID of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -99,7 +99,7 @@ class GetBasicAccelerateIpEndpointRelationsResult:
     @pulumi.getter
     def relations(self) -> Sequence['outputs.GetBasicAccelerateIpEndpointRelationsRelationResult']:
         """
-        A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+        A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
         """
         return pulumi.get(self, "relations")
 
@@ -107,7 +107,7 @@ class GetBasicAccelerateIpEndpointRelationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Basic Accelerate Ip Endpoint Relation.
+        (String) The status of the Basic Accelerate Ip Endpoint Relation.
         """
         return pulumi.get(self, "status")
 
@@ -159,7 +159,7 @@ def get_basic_accelerate_ip_endpoint_relations(accelerate_ip_id: Optional[_built
     :param _builtins.str endpoint_id: The ID of the Basic Endpoint.
     :param Sequence[_builtins.str] ids: A list of Global Accelerator Basic Accelerate Ip Endpoint Relations IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
     """
     __args__ = dict()
     __args__['accelerateIpId'] = accelerate_ip_id
@@ -211,7 +211,7 @@ def get_basic_accelerate_ip_endpoint_relations_output(accelerate_ip_id: pulumi.I
     :param _builtins.str endpoint_id: The ID of the Basic Endpoint.
     :param Sequence[_builtins.str] ids: A list of Global Accelerator Basic Accelerate Ip Endpoint Relations IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
     """
     __args__ = dict()
     __args__['accelerateIpId'] = accelerate_ip_id

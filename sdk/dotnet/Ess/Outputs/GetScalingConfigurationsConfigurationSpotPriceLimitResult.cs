@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingConfigurationsConfigurationSpotPriceLimitResult
     {
         /// <summary>
-        /// Resource type of an ECS instance.
+        /// (String) Resource type of an ECS instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Price limit hourly of instance type.
+        /// (Float) Price limit hourly of instance type.
         /// </summary>
         public readonly double PriceLimit;
 

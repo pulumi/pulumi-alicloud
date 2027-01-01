@@ -19,14 +19,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     public static final RouteMapState Empty = new RouteMapState();
 
     /**
-     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     @Import(name="asPathMatchMode")
     private @Nullable Output<String> asPathMatchMode;
 
     /**
-     * @return A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * @return A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     public Optional<Output<String>> asPathMatchMode() {
@@ -64,14 +64,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     @Import(name="cidrMatchMode")
     private @Nullable Output<String> cidrMatchMode;
 
     /**
-     * @return A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * @return A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     public Optional<Output<String>> cidrMatchMode() {
@@ -79,14 +79,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      * 
      */
     @Import(name="communityMatchMode")
     private @Nullable Output<String> communityMatchMode;
 
     /**
-     * @return A match statement. It indicates the mode in which the community attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * @return A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      * 
      */
     public Optional<Output<String>> communityMatchMode() {
@@ -94,14 +94,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: [&#34;Additive&#34;, &#34;Replace&#34;].
+     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      * 
      */
     @Import(name="communityOperateMode")
     private @Nullable Output<String> communityOperateMode;
 
     /**
-     * @return An action statement. It indicates the mode in which the community attribute is operated. Valid values: [&#34;Additive&#34;, &#34;Replace&#34;].
+     * @return An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      * 
      */
     public Optional<Output<String>> communityOperateMode() {
@@ -124,14 +124,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+     * A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      * 
      */
     @Import(name="destinationChildInstanceTypes")
     private @Nullable Output<List<String>> destinationChildInstanceTypes;
 
     /**
-     * @return A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+     * @return A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      * 
      */
     public Optional<Output<List<String>>> destinationChildInstanceTypes() {
@@ -169,18 +169,33 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     @Import(name="destinationInstanceIdsReverseMatch")
     private @Nullable Output<Boolean> destinationInstanceIdsReverseMatch;
 
     /**
-     * @return Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * @return Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> destinationInstanceIdsReverseMatch() {
         return Optional.ofNullable(this.destinationInstanceIdsReverseMatch);
+    }
+
+    /**
+     * A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     * 
+     */
+    @Import(name="destinationRegionIds")
+    private @Nullable Output<List<String>> destinationRegionIds;
+
+    /**
+     * @return A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     * 
+     */
+    public Optional<Output<List<String>>> destinationRegionIds() {
+        return Optional.ofNullable(this.destinationRegionIds);
     }
 
     /**
@@ -199,14 +214,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The action that is performed to a route if the route matches all the match conditions. Valid values: [&#34;Permit&#34;, &#34;Deny&#34;].
+     * The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      * 
      */
     @Import(name="mapResult")
     private @Nullable Output<String> mapResult;
 
     /**
-     * @return The action that is performed to a route if the route matches all the match conditions. Valid values: [&#34;Permit&#34;, &#34;Deny&#34;].
+     * @return The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      * 
      */
     public Optional<Output<String>> mapResult() {
@@ -319,14 +334,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ID of the RouteMap. It is available in 1.161.0+.
+     * (String) ID of the RouteMap. It is available in 1.161.0+.
      * 
      */
     @Import(name="routeMapId")
     private @Nullable Output<String> routeMapId;
 
     /**
-     * @return ID of the RouteMap. It is available in 1.161.0+.
+     * @return (String) ID of the RouteMap. It is available in 1.161.0+.
      * 
      */
     public Optional<Output<String>> routeMapId() {
@@ -334,14 +349,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+     * A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      * 
      */
     @Import(name="routeTypes")
     private @Nullable Output<List<String>> routeTypes;
 
     /**
-     * @return A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+     * @return A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      * 
      */
     public Optional<Output<List<String>>> routeTypes() {
@@ -349,14 +364,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+     * A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      * 
      */
     @Import(name="sourceChildInstanceTypes")
     private @Nullable Output<List<String>> sourceChildInstanceTypes;
 
     /**
-     * @return A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+     * @return A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      * 
      */
     public Optional<Output<List<String>>> sourceChildInstanceTypes() {
@@ -379,14 +394,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     @Import(name="sourceInstanceIdsReverseMatch")
     private @Nullable Output<Boolean> sourceInstanceIdsReverseMatch;
 
     /**
-     * @return Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * @return Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> sourceInstanceIdsReverseMatch() {
@@ -424,14 +439,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Computed) The status of route map. Valid values: [&#34;Creating&#34;, &#34;Active&#34;, &#34;Deleting&#34;].
+     * (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Computed) The status of route map. Valid values: [&#34;Creating&#34;, &#34;Active&#34;, &#34;Deleting&#34;].
+     * @return (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -454,14 +469,14 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The direction in which the route map is applied. Valid values: [&#34;RegionIn&#34;, &#34;RegionOut&#34;].
+     * The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     @Import(name="transmitDirection")
     private @Nullable Output<String> transmitDirection;
 
     /**
-     * @return The direction in which the route map is applied. Valid values: [&#34;RegionIn&#34;, &#34;RegionOut&#34;].
+     * @return The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     public Optional<Output<String>> transmitDirection() {
@@ -482,6 +497,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         this.destinationCidrBlocks = $.destinationCidrBlocks;
         this.destinationInstanceIds = $.destinationInstanceIds;
         this.destinationInstanceIdsReverseMatch = $.destinationInstanceIdsReverseMatch;
+        this.destinationRegionIds = $.destinationRegionIds;
         this.destinationRouteTableIds = $.destinationRouteTableIds;
         this.mapResult = $.mapResult;
         this.matchAsns = $.matchAsns;
@@ -522,7 +538,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param asPathMatchMode A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+         * @param asPathMatchMode A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
          * 
          * @return builder
          * 
@@ -533,7 +549,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param asPathMatchMode A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+         * @param asPathMatchMode A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
          * 
          * @return builder
          * 
@@ -585,7 +601,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cidrMatchMode A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+         * @param cidrMatchMode A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
          * 
          * @return builder
          * 
@@ -596,7 +612,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cidrMatchMode A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+         * @param cidrMatchMode A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
          * 
          * @return builder
          * 
@@ -606,7 +622,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param communityMatchMode A match statement. It indicates the mode in which the community attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+         * @param communityMatchMode A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
          * 
          * @return builder
          * 
@@ -617,7 +633,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param communityMatchMode A match statement. It indicates the mode in which the community attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+         * @param communityMatchMode A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
          * 
          * @return builder
          * 
@@ -627,7 +643,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param communityOperateMode An action statement. It indicates the mode in which the community attribute is operated. Valid values: [&#34;Additive&#34;, &#34;Replace&#34;].
+         * @param communityOperateMode An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
          * 
          * @return builder
          * 
@@ -638,7 +654,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param communityOperateMode An action statement. It indicates the mode in which the community attribute is operated. Valid values: [&#34;Additive&#34;, &#34;Replace&#34;].
+         * @param communityOperateMode An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
          * 
          * @return builder
          * 
@@ -669,7 +685,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationChildInstanceTypes A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+         * @param destinationChildInstanceTypes A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
          * 
          * @return builder
          * 
@@ -680,7 +696,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationChildInstanceTypes A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+         * @param destinationChildInstanceTypes A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
          * 
          * @return builder
          * 
@@ -690,7 +706,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationChildInstanceTypes A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+         * @param destinationChildInstanceTypes A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
          * 
          * @return builder
          * 
@@ -762,7 +778,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+         * @param destinationInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
          * 
          * @return builder
          * 
@@ -773,13 +789,44 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+         * @param destinationInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
          * 
          * @return builder
          * 
          */
         public Builder destinationInstanceIdsReverseMatch(Boolean destinationInstanceIdsReverseMatch) {
             return destinationInstanceIdsReverseMatch(Output.of(destinationInstanceIdsReverseMatch));
+        }
+
+        /**
+         * @param destinationRegionIds A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationRegionIds(@Nullable Output<List<String>> destinationRegionIds) {
+            $.destinationRegionIds = destinationRegionIds;
+            return this;
+        }
+
+        /**
+         * @param destinationRegionIds A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationRegionIds(List<String> destinationRegionIds) {
+            return destinationRegionIds(Output.of(destinationRegionIds));
+        }
+
+        /**
+         * @param destinationRegionIds A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationRegionIds(String... destinationRegionIds) {
+            return destinationRegionIds(List.of(destinationRegionIds));
         }
 
         /**
@@ -814,7 +861,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mapResult The action that is performed to a route if the route matches all the match conditions. Valid values: [&#34;Permit&#34;, &#34;Deny&#34;].
+         * @param mapResult The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
          * 
          * @return builder
          * 
@@ -825,7 +872,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mapResult The action that is performed to a route if the route matches all the match conditions. Valid values: [&#34;Permit&#34;, &#34;Deny&#34;].
+         * @param mapResult The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
          * 
          * @return builder
          * 
@@ -1022,7 +1069,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeMapId ID of the RouteMap. It is available in 1.161.0+.
+         * @param routeMapId (String) ID of the RouteMap. It is available in 1.161.0+.
          * 
          * @return builder
          * 
@@ -1033,7 +1080,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeMapId ID of the RouteMap. It is available in 1.161.0+.
+         * @param routeMapId (String) ID of the RouteMap. It is available in 1.161.0+.
          * 
          * @return builder
          * 
@@ -1043,7 +1090,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeTypes A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+         * @param routeTypes A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
          * 
          * @return builder
          * 
@@ -1054,7 +1101,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeTypes A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+         * @param routeTypes A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
          * 
          * @return builder
          * 
@@ -1064,7 +1111,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeTypes A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+         * @param routeTypes A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
          * 
          * @return builder
          * 
@@ -1074,7 +1121,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceChildInstanceTypes A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+         * @param sourceChildInstanceTypes A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
          * 
          * @return builder
          * 
@@ -1085,7 +1132,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceChildInstanceTypes A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+         * @param sourceChildInstanceTypes A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
          * 
          * @return builder
          * 
@@ -1095,7 +1142,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceChildInstanceTypes A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+         * @param sourceChildInstanceTypes A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
          * 
          * @return builder
          * 
@@ -1136,7 +1183,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+         * @param sourceInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
          * 
          * @return builder
          * 
@@ -1147,7 +1194,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+         * @param sourceInstanceIdsReverseMatch Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
          * 
          * @return builder
          * 
@@ -1219,7 +1266,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Computed) The status of route map. Valid values: [&#34;Creating&#34;, &#34;Active&#34;, &#34;Deleting&#34;].
+         * @param status (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
          * 
          * @return builder
          * 
@@ -1230,7 +1277,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Computed) The status of route map. Valid values: [&#34;Creating&#34;, &#34;Active&#34;, &#34;Deleting&#34;].
+         * @param status (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
          * 
          * @return builder
          * 
@@ -1261,7 +1308,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param transmitDirection The direction in which the route map is applied. Valid values: [&#34;RegionIn&#34;, &#34;RegionOut&#34;].
+         * @param transmitDirection The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
          * 
          * @return builder
          * 
@@ -1272,7 +1319,7 @@ public final class RouteMapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param transmitDirection The direction in which the route map is applied. Valid values: [&#34;RegionIn&#34;, &#34;RegionOut&#34;].
+         * @param transmitDirection The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
          * 
          * @return builder
          * 

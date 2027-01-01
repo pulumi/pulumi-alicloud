@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetCommandsCommandResult
     {
         /// <summary>
-        /// The Contents of the Script to Base64 Encoded Transmission.
+        /// (String) The Contents of the Script to Base64 Encoded Transmission.
         /// </summary>
         public readonly string CommandContent;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string CommandType;
         /// <summary>
-        /// The Task of Creation Time.
+        /// (String) The Task of Creation Time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Command.
+        /// (String) The ID of the Command.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCommandsCommandInvokeDesktopResult> InvokeDesktops;
         /// <summary>
-        /// The invoke id of the Command.
+        /// (String) The invoke id of the Command.
         /// </summary>
         public readonly string InvokeId;
         /// <summary>

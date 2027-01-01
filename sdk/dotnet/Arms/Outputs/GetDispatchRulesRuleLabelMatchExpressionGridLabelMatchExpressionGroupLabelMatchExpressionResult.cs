@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpressionResult
     {
         /// <summary>
-        /// The key of the tag of the dispatch rule.
+        /// (String) The key of the tag of the dispatch rule.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The operator used in the dispatch rule.
+        /// (String) The operator used in the dispatch rule.
         /// </summary>
         public readonly string Operator;
         /// <summary>
-        /// The value of the tag.
+        /// (String) The value of the tag.
         /// </summary>
         public readonly string Value;
 

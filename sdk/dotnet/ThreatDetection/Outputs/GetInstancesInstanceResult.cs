@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// ID of the instance.
+        /// (String) ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
 

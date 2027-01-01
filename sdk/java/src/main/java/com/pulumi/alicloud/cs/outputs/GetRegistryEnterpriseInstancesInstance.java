@@ -13,52 +13,52 @@ import java.util.Objects;
 @CustomType
 public final class GetRegistryEnterpriseInstancesInstance {
     /**
-     * @return The password that was used to log on to the registry.
+     * @return (String) The password that was used to log on to the registry.
      * 
      */
     private String authorizationToken;
     /**
-     * @return ID of Container Registry Enterprise Edition instance.
+     * @return (String) ID of Container Registry Enterprise Edition instance.
      * 
      */
     private String id;
     /**
-     * @return Name of Container Registry Enterprise Edition instance.
+     * @return (String) Name of Container Registry Enterprise Edition instance.
      * 
      */
     private String name;
     /**
-     * @return The max number of namespaces that an instance can create.
+     * @return (String) The max number of namespaces that an instance can create.
      * 
      */
     private String namespaceQuota;
     /**
-     * @return The number of namespaces already created.
+     * @return (String) The number of namespaces already created.
      * 
      */
     private String namespaceUsage;
     /**
-     * @return A list of domains for access on internet network.
+     * @return (List) A list of domains for access on internet network.
      * 
      */
     private List<String> publicEndpoints;
     /**
-     * @return Region of Container Registry Enterprise Edition instance.
+     * @return (String) Region of Container Registry Enterprise Edition instance.
      * 
      */
     private String region;
     /**
-     * @return The max number of repos that an instance can create.
+     * @return (String) The max number of repos that an instance can create.
      * 
      */
     private String repoQuota;
     /**
-     * @return The number of repos already created.
+     * @return (String) The number of repos already created.
      * 
      */
     private String repoUsage;
     /**
-     * @return Specification of Container Registry Enterprise Edition instance.
+     * @return (String) Specification of Container Registry Enterprise Edition instance.
      * 
      */
     private String specification;
@@ -68,82 +68,82 @@ public final class GetRegistryEnterpriseInstancesInstance {
      */
     private Map<String,String> tags;
     /**
-     * @return The username that was used to log on to the registry.
+     * @return (String) The username that was used to log on to the registry.
      * 
      */
     private String tempUsername;
     /**
-     * @return A list of domains for access on vpc network.
+     * @return (List) A list of domains for access on vpc network.
      * 
      */
     private List<String> vpcEndpoints;
 
     private GetRegistryEnterpriseInstancesInstance() {}
     /**
-     * @return The password that was used to log on to the registry.
+     * @return (String) The password that was used to log on to the registry.
      * 
      */
     public String authorizationToken() {
         return this.authorizationToken;
     }
     /**
-     * @return ID of Container Registry Enterprise Edition instance.
+     * @return (String) ID of Container Registry Enterprise Edition instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition instance.
+     * @return (String) Name of Container Registry Enterprise Edition instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The max number of namespaces that an instance can create.
+     * @return (String) The max number of namespaces that an instance can create.
      * 
      */
     public String namespaceQuota() {
         return this.namespaceQuota;
     }
     /**
-     * @return The number of namespaces already created.
+     * @return (String) The number of namespaces already created.
      * 
      */
     public String namespaceUsage() {
         return this.namespaceUsage;
     }
     /**
-     * @return A list of domains for access on internet network.
+     * @return (List) A list of domains for access on internet network.
      * 
      */
     public List<String> publicEndpoints() {
         return this.publicEndpoints;
     }
     /**
-     * @return Region of Container Registry Enterprise Edition instance.
+     * @return (String) Region of Container Registry Enterprise Edition instance.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return The max number of repos that an instance can create.
+     * @return (String) The max number of repos that an instance can create.
      * 
      */
     public String repoQuota() {
         return this.repoQuota;
     }
     /**
-     * @return The number of repos already created.
+     * @return (String) The number of repos already created.
      * 
      */
     public String repoUsage() {
         return this.repoUsage;
     }
     /**
-     * @return Specification of Container Registry Enterprise Edition instance.
+     * @return (String) Specification of Container Registry Enterprise Edition instance.
      * 
      */
     public String specification() {
@@ -157,14 +157,14 @@ public final class GetRegistryEnterpriseInstancesInstance {
         return this.tags;
     }
     /**
-     * @return The username that was used to log on to the registry.
+     * @return (String) The username that was used to log on to the registry.
      * 
      */
     public String tempUsername() {
         return this.tempUsername;
     }
     /**
-     * @return A list of domains for access on vpc network.
+     * @return (List) A list of domains for access on vpc network.
      * 
      */
     public List<String> vpcEndpoints() {

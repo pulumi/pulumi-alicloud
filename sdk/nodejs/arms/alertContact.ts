@@ -81,7 +81,7 @@ export class AlertContact extends pulumi.CustomResource {
      */
     declare public readonly alertContactName: pulumi.Output<string | undefined>;
     /**
-     * The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+     * The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
      */
     declare public readonly dingRobotWebhookUrl: pulumi.Output<string | undefined>;
     /**
@@ -93,7 +93,7 @@ export class AlertContact extends pulumi.CustomResource {
      */
     declare public readonly phoneNum: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+     * Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
      */
     declare public readonly systemNoc: pulumi.Output<boolean | undefined>;
 
@@ -137,7 +137,7 @@ export interface AlertContactState {
      */
     alertContactName?: pulumi.Input<string | undefined>;
     /**
-     * The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+     * The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
      */
     dingRobotWebhookUrl?: pulumi.Input<string | undefined>;
     /**
@@ -149,7 +149,7 @@ export interface AlertContactState {
      */
     phoneNum?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+     * Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
      */
     systemNoc?: pulumi.Input<boolean | undefined>;
 }
@@ -163,7 +163,7 @@ export interface AlertContactArgs {
      */
     alertContactName?: pulumi.Input<string | undefined>;
     /**
-     * The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: https://www.alibabacloud.com/help/en/doc-detail/106247.htm. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
+     * The webhook URL of the DingTalk chatbot. For more information about how to obtain the URL, see Configure a DingTalk chatbot to send alert notifications: <https://www.alibabacloud.com/help/en/doc-detail/106247.htm>. You must specify at least one of the following parameters: PhoneNum, Email, and DingRobotWebhookUrl.
      */
     dingRobotWebhookUrl?: pulumi.Input<string | undefined>;
     /**
@@ -175,7 +175,7 @@ export interface AlertContactArgs {
      */
     phoneNum?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the alert contact receives system notifications. Valid values:  true: receives system notifications. false: does not receive system notifications.
+     * Specifies whether the alert contact receives system notifications. Valid values:  `true`: receives system notifications. false: does not receive system notifications.
      */
     systemNoc?: pulumi.Input<boolean | undefined>;
 }

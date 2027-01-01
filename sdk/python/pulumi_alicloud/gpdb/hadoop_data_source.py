@@ -39,10 +39,10 @@ class HadoopDataSourceArgs:
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
         :param pulumi.Input[_builtins.str] data_source_type: The type of the data source. Valid values:
                
-               *   mysql
+               * mysql
                - postgresql
                
-               *   hdfs
+               * hdfs
                - hive
         :param pulumi.Input[_builtins.str] emr_instance_id: The ID of the Emr instance.
         :param pulumi.Input[_builtins.str] hadoop_core_conf: The string that specifies the content of the Hadoop core-site.xml file.
@@ -121,10 +121,10 @@ class HadoopDataSourceArgs:
         """
         The type of the data source. Valid values:
 
-        *   mysql
+        * mysql
         - postgresql
 
-        *   hdfs
+        * hdfs
         - hive
         """
         return pulumi.get(self, "data_source_type")
@@ -253,16 +253,16 @@ class _HadoopDataSourceState:
         """
         Input properties used for looking up and filtering HadoopDataSource resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
         :param pulumi.Input[_builtins.str] data_source_description: Data Source Description
-        :param pulumi.Input[_builtins.int] data_source_id: The data source ID.
+        :param pulumi.Input[_builtins.int] data_source_id: (Int) The data source ID.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
         :param pulumi.Input[_builtins.str] data_source_type: The type of the data source. Valid values:
                
-               *   mysql
+               * mysql
                - postgresql
                
-               *   hdfs
+               * hdfs
                - hive
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] emr_instance_id: The ID of the Emr instance.
@@ -274,7 +274,7 @@ class _HadoopDataSourceState:
         :param pulumi.Input[_builtins.str] hdfs_conf: The string that specifies the content of the Hadoop hdfs-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
         :param pulumi.Input[_builtins.str] hive_conf: The string that specifies the content of the Hadoop hive-site.xml file. This parameter must be specified when DataSourceType is set to Hive.
         :param pulumi.Input[_builtins.str] map_reduce_conf: The content of the Hadoop mapred-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
-        :param pulumi.Input[_builtins.str] status: Data Source Status
+        :param pulumi.Input[_builtins.str] status: (String) Data Source Status
         :param pulumi.Input[_builtins.str] yarn_conf: The string that specifies the content of the Hadoop yarn-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
         """
         if create_time is not None:
@@ -312,7 +312,7 @@ class _HadoopDataSourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -336,7 +336,7 @@ class _HadoopDataSourceState:
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The data source ID.
+        (Int) The data source ID.
         """
         return pulumi.get(self, "data_source_id")
 
@@ -362,10 +362,10 @@ class _HadoopDataSourceState:
         """
         The type of the data source. Valid values:
 
-        *   mysql
+        * mysql
         - postgresql
 
-        *   hdfs
+        * hdfs
         - hive
         """
         return pulumi.get(self, "data_source_type")
@@ -476,7 +476,7 @@ class _HadoopDataSourceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data Source Status
+        (String) Data Source Status
         """
         return pulumi.get(self, "status")
 
@@ -694,10 +694,10 @@ class HadoopDataSource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
         :param pulumi.Input[_builtins.str] data_source_type: The type of the data source. Valid values:
                
-               *   mysql
+               * mysql
                - postgresql
                
-               *   hdfs
+               * hdfs
                - hive
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] emr_instance_id: The ID of the Emr instance.
@@ -974,16 +974,16 @@ class HadoopDataSource(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
         :param pulumi.Input[_builtins.str] data_source_description: Data Source Description
-        :param pulumi.Input[_builtins.int] data_source_id: The data source ID.
+        :param pulumi.Input[_builtins.int] data_source_id: (Int) The data source ID.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
         :param pulumi.Input[_builtins.str] data_source_type: The type of the data source. Valid values:
                
-               *   mysql
+               * mysql
                - postgresql
                
-               *   hdfs
+               * hdfs
                - hive
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] emr_instance_id: The ID of the Emr instance.
@@ -995,7 +995,7 @@ class HadoopDataSource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] hdfs_conf: The string that specifies the content of the Hadoop hdfs-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
         :param pulumi.Input[_builtins.str] hive_conf: The string that specifies the content of the Hadoop hive-site.xml file. This parameter must be specified when DataSourceType is set to Hive.
         :param pulumi.Input[_builtins.str] map_reduce_conf: The content of the Hadoop mapred-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
-        :param pulumi.Input[_builtins.str] status: Data Source Status
+        :param pulumi.Input[_builtins.str] status: (String) Data Source Status
         :param pulumi.Input[_builtins.str] yarn_conf: The string that specifies the content of the Hadoop yarn-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1059,7 +1059,7 @@ class HadoopDataSource(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -1075,7 +1075,7 @@ class HadoopDataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The data source ID.
+        (Int) The data source ID.
         """
         return pulumi.get(self, "data_source_id")
 
@@ -1093,10 +1093,10 @@ class HadoopDataSource(pulumi.CustomResource):
         """
         The type of the data source. Valid values:
 
-        *   mysql
+        * mysql
         - postgresql
 
-        *   hdfs
+        * hdfs
         - hive
         """
         return pulumi.get(self, "data_source_type")
@@ -1171,7 +1171,7 @@ class HadoopDataSource(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Data Source Status
+        (String) Data Source Status
         """
         return pulumi.get(self, "status")
 

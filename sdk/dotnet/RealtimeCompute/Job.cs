@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<string?> DeploymentId { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("jobId")]
         public Output<string> JobId { get; private set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<Outputs.JobStatus> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Job Stop Policy
+        /// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<Inputs.JobStatusArgs>? Status { get; set; }
 
         /// <summary>
-        /// Job Stop Policy
+        /// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -313,7 +313,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string>? DeploymentId { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("jobId")]
         public Input<string>? JobId { get; set; }
@@ -363,7 +363,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<Inputs.JobStatusGetArgs>? Status { get; set; }
 
         /// <summary>
-        /// Job Stop Policy
+        /// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>

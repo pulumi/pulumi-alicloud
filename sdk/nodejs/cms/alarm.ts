@@ -139,13 +139,13 @@ export class Alarm extends pulumi.CustomResource {
      */
     declare public readonly contactGroups: pulumi.Output<string[]>;
     /**
-     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      *
      * @deprecated Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
      */
     declare public readonly dimensions: pulumi.Output<{[key: string]: string}>;
     /**
-     * The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+     * The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      */
     declare public readonly effectiveInterval: pulumi.Output<string | undefined>;
     /**
@@ -153,7 +153,7 @@ export class Alarm extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean | undefined>;
     /**
-     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      *
      * > **NOTE:** Each resource supports the creation of one of the following three levels.
      *
@@ -177,7 +177,7 @@ export class Alarm extends pulumi.CustomResource {
      */
     declare public readonly metric: pulumi.Output<string>;
     /**
-     * Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      */
     declare public readonly metricDimensions: pulumi.Output<string>;
     /**
@@ -190,11 +190,14 @@ export class Alarm extends pulumi.CustomResource {
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
      * The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     *
+     * > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      */
     declare public readonly project: pulumi.Output<string>;
     /**
-     * The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * The Prometheus alert rule. See `prometheus` below.
+     *
+     * > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      */
     declare public readonly prometheuses: pulumi.Output<outputs.cms.AlarmPrometheus[]>;
     /**
@@ -202,13 +205,13 @@ export class Alarm extends pulumi.CustomResource {
      */
     declare public readonly silenceTime: pulumi.Output<number | undefined>;
     /**
-     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      *
      * @deprecated Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
      */
     declare public readonly startTime: pulumi.Output<number | undefined>;
     /**
-     * The status of the Alarm.
+     * (String) The status of the Alarm.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -309,13 +312,13 @@ export interface AlarmState {
      */
     contactGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      *
      * @deprecated Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
      */
     dimensions?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+     * The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      */
     effectiveInterval?: pulumi.Input<string | undefined>;
     /**
@@ -323,7 +326,7 @@ export interface AlarmState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      *
      * > **NOTE:** Each resource supports the creation of one of the following three levels.
      *
@@ -347,7 +350,7 @@ export interface AlarmState {
      */
     metric?: pulumi.Input<string | undefined>;
     /**
-     * Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      */
     metricDimensions?: pulumi.Input<string | undefined>;
     /**
@@ -360,11 +363,14 @@ export interface AlarmState {
     period?: pulumi.Input<number | undefined>;
     /**
      * The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     *
+     * > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * The Prometheus alert rule. See `prometheus` below.
+     *
+     * > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      */
     prometheuses?: pulumi.Input<pulumi.Input<inputs.cms.AlarmPrometheus>[] | undefined>;
     /**
@@ -372,13 +378,13 @@ export interface AlarmState {
      */
     silenceTime?: pulumi.Input<number | undefined>;
     /**
-     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      *
      * @deprecated Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
      */
     startTime?: pulumi.Input<number | undefined>;
     /**
-     * The status of the Alarm.
+     * (String) The status of the Alarm.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -408,13 +414,13 @@ export interface AlarmArgs {
      */
     contactGroups: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      *
      * @deprecated Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
      */
     dimensions?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+     * The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      */
     effectiveInterval?: pulumi.Input<string | undefined>;
     /**
@@ -422,7 +428,7 @@ export interface AlarmArgs {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      *
      * > **NOTE:** Each resource supports the creation of one of the following three levels.
      *
@@ -446,7 +452,7 @@ export interface AlarmArgs {
      */
     metric: pulumi.Input<string>;
     /**
-     * Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      */
     metricDimensions?: pulumi.Input<string | undefined>;
     /**
@@ -459,11 +465,14 @@ export interface AlarmArgs {
     period?: pulumi.Input<number | undefined>;
     /**
      * The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     *
+     * > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      */
     project: pulumi.Input<string>;
     /**
-     * The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * The Prometheus alert rule. See `prometheus` below.
+     *
+     * > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      */
     prometheuses?: pulumi.Input<pulumi.Input<inputs.cms.AlarmPrometheus>[] | undefined>;
     /**
@@ -471,7 +480,7 @@ export interface AlarmArgs {
      */
     silenceTime?: pulumi.Input<number | undefined>;
     /**
-     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      *
      * @deprecated Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
      */

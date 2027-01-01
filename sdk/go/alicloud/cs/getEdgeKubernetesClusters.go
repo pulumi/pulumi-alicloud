@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs.getClusters` instead.
+// > **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs.getClusters` instead.
 //
 // This data source provides a list Container Service Edge Kubernetes Clusters on Alibaba Cloud.
 //
@@ -57,7 +57,7 @@ func GetEdgeKubernetesClusters(ctx *pulumi.Context, args *GetEdgeKubernetesClust
 
 // A collection of arguments for invoking getEdgeKubernetesClusters.
 type GetEdgeKubernetesClustersArgs struct {
-	// Boolean, false by default, only `id` and `name` are exported. Set to true if more details are needed, e.g., `masterDiskCategory`, `slbInternetEnabled`, `connections`. See full list in attributes.
+	// Boolean, false by default, only `id` and `name` are exported. Set to true if more details are needed, e.g., `vpcId`, `securityGroupId`, `connections`. See full list in attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// Cluster IDs to filter.
 	Ids []string `pulumi:"ids"`
@@ -69,15 +69,15 @@ type GetEdgeKubernetesClustersArgs struct {
 
 // A collection of values returned by getEdgeKubernetesClusters.
 type GetEdgeKubernetesClustersResult struct {
-	// A list of matched Kubernetes clusters. Each element contains the following attributes:
+	// A list of matched Kubernetes clusters.
 	Clusters      []GetEdgeKubernetesClustersCluster `pulumi:"clusters"`
 	EnableDetails *bool                              `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Kubernetes clusters' ids.
+	// (List) A list of matched Kubernetes clusters' ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of matched Kubernetes clusters' names.
+	// (List) A list of matched Kubernetes clusters' names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -89,7 +89,7 @@ func GetEdgeKubernetesClustersOutput(ctx *pulumi.Context, args GetEdgeKubernetes
 
 // A collection of arguments for invoking getEdgeKubernetesClusters.
 type GetEdgeKubernetesClustersOutputArgs struct {
-	// Boolean, false by default, only `id` and `name` are exported. Set to true if more details are needed, e.g., `masterDiskCategory`, `slbInternetEnabled`, `connections`. See full list in attributes.
+	// Boolean, false by default, only `id` and `name` are exported. Set to true if more details are needed, e.g., `vpcId`, `securityGroupId`, `connections`. See full list in attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// Cluster IDs to filter.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -118,7 +118,7 @@ func (o GetEdgeKubernetesClustersResultOutput) ToGetEdgeKubernetesClustersResult
 	return o
 }
 
-// A list of matched Kubernetes clusters. Each element contains the following attributes:
+// A list of matched Kubernetes clusters.
 func (o GetEdgeKubernetesClustersResultOutput) Clusters() GetEdgeKubernetesClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetEdgeKubernetesClustersResult) []GetEdgeKubernetesClustersCluster { return v.Clusters }).(GetEdgeKubernetesClustersClusterArrayOutput)
 }
@@ -132,7 +132,7 @@ func (o GetEdgeKubernetesClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEdgeKubernetesClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Kubernetes clusters' ids.
+// (List) A list of matched Kubernetes clusters' ids.
 func (o GetEdgeKubernetesClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEdgeKubernetesClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetEdgeKubernetesClustersResultOutput) NameRegex() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetEdgeKubernetesClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of matched Kubernetes clusters' names.
+// (List) A list of matched Kubernetes clusters' names.
 func (o GetEdgeKubernetesClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEdgeKubernetesClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Kms.Outputs
     public sealed class GetSecretsSecretResult
     {
         /// <summary>
-        /// (Available since v1.124.0) A mapping of tags to assign to the resource.
+        /// (String, Available since v1.124.0) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// (Available since v1.124.0)  The description of the secret.
+        /// (String, Available since v1.124.0)  The description of the secret.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+        /// (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
         /// </summary>
         public readonly string EncryptionKeyId;
         /// <summary>
-        /// ID of the Kms Secret. The value is same as KMS secret_name.
+        /// (String) ID of the Kms Secret. The value is same as KMS `SecretName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Schedule deletion time.
+        /// (String) Schedule deletion time.
         /// </summary>
         public readonly string PlannedDeleteTime;
         /// <summary>
-        /// (Available since v1.124.0)  The value of the secret that you want to create.
+        /// (String, Available since v1.124.0)  The value of the secret that you want to create.
         /// </summary>
         public readonly string SecretData;
         /// <summary>
-        /// (Available since v1.124.0)  The type of the secret data value.
+        /// (String, Available since v1.124.0)  The type of the secret data value.
         /// </summary>
         public readonly string SecretDataType;
         /// <summary>
-        /// Name of the KMS Secret.
+        /// (String) Name of the KMS Secret.
         /// </summary>
         public readonly string SecretName;
         /// <summary>
-        /// (Available since v1.124.0)  The type of the secret.
+        /// Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
         /// </summary>
         public readonly string SecretType;
         /// <summary>
@@ -54,11 +54,11 @@ namespace Pulumi.AliCloud.Kms.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// (Available since v1.124.0)  The version number of the initial version.
+        /// (String, Available since v1.124.0)  The version number of the initial version.
         /// </summary>
         public readonly string VersionId;
         /// <summary>
-        /// (Available since v1.124.0)  The stage labels that mark the new secret version.
+        /// (List, Available since v1.124.0)  The stage labels that mark the new secret version.
         /// </summary>
         public readonly ImmutableArray<string> VersionStages;
 

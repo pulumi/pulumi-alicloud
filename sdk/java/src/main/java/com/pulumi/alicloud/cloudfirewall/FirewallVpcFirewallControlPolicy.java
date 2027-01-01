@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.194.0.
  * 
- * &gt; **NOTE** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
+ * &gt; **NOTE:** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
  *   If you want manged the policy order in parallel **do not** set the `newOrder`, instead use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` manage the policy order.
  * 
  * ## Example Usage
@@ -121,28 +121,28 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
         return this.aclAction;
     }
     /**
-     * Access control over VPC firewalls strategy unique identifier.
+     * (String) Access control over VPC firewalls strategy unique identifier.
      * 
      */
     @Export(name="aclUuid", refs={String.class}, tree="[0]")
     private Output<String> aclUuid;
 
     /**
-     * @return Access control over VPC firewalls strategy unique identifier.
+     * @return (String) Access control over VPC firewalls strategy unique identifier.
      * 
      */
     public Output<String> aclUuid() {
         return this.aclUuid;
     }
     /**
-     * Policy specifies the application ID.
+     * (String) Policy specifies the application ID.
      * 
      */
     @Export(name="applicationId", refs={String.class}, tree="[0]")
     private Output<String> applicationId;
 
     /**
-     * @return Policy specifies the application ID.
+     * @return (String) Policy specifies the application ID.
      * 
      */
     public Output<String> applicationId() {
@@ -181,14 +181,14 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
         return Codegen.optional(this.applicationNameLists);
     }
     /**
-     * (Available since v1.267.0) The time when the policy was created.
+     * (Int, Available since v1.267.0) The time when the policy was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.267.0) The time when the policy was created.
+     * @return (Int, Available since v1.267.0) The time when the policy was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -211,7 +211,7 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
     /**
      * The destination port in the access control policy.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      * 
      */
     @Export(name="destPort", refs={String.class}, tree="[0]")
@@ -220,7 +220,7 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
     /**
      * @return The destination port in the access control policy.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      * 
      */
     public Output<String> destPort() {
@@ -229,7 +229,7 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
     /**
      * Access control policy in the access traffic of the destination port address book name.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      * 
      */
     @Export(name="destPortGroup", refs={String.class}, tree="[0]")
@@ -238,21 +238,21 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
     /**
      * @return Access control policy in the access traffic of the destination port address book name.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      * 
      */
     public Output<Optional<String>> destPortGroup() {
         return Codegen.optional(this.destPortGroup);
     }
     /**
-     * Port Address Book port list.
+     * (List) Port Address Book port list.
      * 
      */
     @Export(name="destPortGroupPorts", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> destPortGroupPorts;
 
     /**
-     * @return Port Address Book port list.
+     * @return (List) Port Address Book port list.
      * 
      */
     public Output<List<String>> destPortGroupPorts() {
@@ -293,28 +293,28 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
         return this.destination;
     }
     /**
-     * Destination address book defined in the address list.
+     * (List) Destination address book defined in the address list.
      * 
      */
     @Export(name="destinationGroupCidrs", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> destinationGroupCidrs;
 
     /**
-     * @return Destination address book defined in the address list.
+     * @return (List) Destination address book defined in the address list.
      * 
      */
     public Output<List<String>> destinationGroupCidrs() {
         return this.destinationGroupCidrs;
     }
     /**
-     * The destination address book type in the access control policy.
+     * (String) The destination address book type in the access control policy.
      * 
      */
     @Export(name="destinationGroupType", refs={String.class}, tree="[0]")
     private Output<String> destinationGroupType;
 
     /**
-     * @return The destination address book type in the access control policy.
+     * @return (String) The destination address book type in the access control policy.
      * 
      */
     public Output<String> destinationGroupType() {
@@ -363,14 +363,14 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
         return Codegen.optional(this.endTime);
     }
     /**
-     * Control strategy of hits per second.
+     * (Int) Control strategy of hits per second.
      * 
      */
     @Export(name="hitTimes", refs={Integer.class}, tree="[0]")
     private Output<Integer> hitTimes;
 
     /**
-     * @return Control strategy of hits per second.
+     * @return (Int) Control strategy of hits per second.
      * 
      */
     public Output<Integer> hitTimes() {
@@ -521,28 +521,28 @@ public class FirewallVpcFirewallControlPolicy extends com.pulumi.resources.Custo
         return this.source;
     }
     /**
-     * SOURCE address of the address list.
+     * (List) SOURCE address of the address list.
      * 
      */
     @Export(name="sourceGroupCidrs", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> sourceGroupCidrs;
 
     /**
-     * @return SOURCE address of the address list.
+     * @return (List) SOURCE address of the address list.
      * 
      */
     public Output<List<String>> sourceGroupCidrs() {
         return this.sourceGroupCidrs;
     }
     /**
-     * The source address type in the access control policy.
+     * (String) The source address type in the access control policy.
      * 
      */
     @Export(name="sourceGroupType", refs={String.class}, tree="[0]")
     private Output<String> sourceGroupType;
 
     /**
-     * @return The source address type in the access control policy.
+     * @return (String) The source address type in the access control policy.
      * 
      */
     public Output<String> sourceGroupType() {

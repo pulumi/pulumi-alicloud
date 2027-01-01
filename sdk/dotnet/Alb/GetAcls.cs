@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides the Application Load Balancer (ALB) Acls of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides the Application Load Balancer (ALB) Acls of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides the Application Load Balancer (ALB) Acls of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -259,7 +259,13 @@ namespace Pulumi.AliCloud.Alb
     public sealed class GetAclsResult
     {
         public readonly ImmutableArray<string> AclIds;
+        /// <summary>
+        /// (String) The ACL Name.
+        /// </summary>
         public readonly string? AclName;
+        /// <summary>
+        /// A list of Alb Acls.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetAclsAclResult> Acls;
         public readonly bool? EnableDetails;
         /// <summary>
@@ -268,9 +274,18 @@ namespace Pulumi.AliCloud.Alb
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Acl names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) Resource Group to Which the Number.
+        /// </summary>
         public readonly string? ResourceGroupId;
+        /// <summary>
+        /// (String) The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         private InputList<Inputs.AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs>? _escalations;
 
         /// <summary>
-        /// Trigger Condition List See `Escalations` below.
+        /// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `Escalations` below.
         /// </summary>
         public InputList<Inputs.AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs> Escalations
         {
@@ -25,19 +25,19 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// The logical relationship between multiple metrics
+        /// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         /// </summary>
         [Input("relation")]
         public Input<string>? Relation { get; set; }
 
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         [Input("severity")]
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// Consecutive Trigger Count
+        /// Consecutive trigger count.
         /// </summary>
         [Input("times")]
         public Input<int>? Times { get; set; }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetRouterVpcAssociationsAssociationResult
     {
         /// <summary>
-        /// The prefix-based routing mode.
+        /// (List) The prefix-based routing mode.
         /// </summary>
         public readonly ImmutableArray<string> AllowedPrefixes;
         /// <summary>
-        /// The prefix-based routing mode.
+        /// (String) The prefix-based routing mode.
         /// </summary>
         public readonly string AllowedPrefixesMode;
         /// <summary>
@@ -26,23 +26,27 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string AssociationId;
         /// <summary>
-        /// The type of the associated resource.
+        /// (String) The type of the associated resource.
         /// </summary>
         public readonly string AssociationNodeType;
         /// <summary>
-        /// The time when the association was created.
+        /// (String) The time when the association was created.
         /// </summary>
         public readonly string CreateTime;
+        /// <summary>
+        /// (String) The description of the association. Available since v2.3.0.
+        /// </summary>
+        public readonly string Description;
         /// <summary>
         /// The ID of the Express Connect Router instance.
         /// </summary>
         public readonly string EcrId;
         /// <summary>
-        /// The ID of the Vpc Association.
+        /// (String) The ID of the Vpc Association.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the association was modified.
+        /// (String) The time when the association was modified.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
@@ -54,7 +58,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the Alibaba Cloud account that owns the VPC.
+        /// (String) The ID of the Alibaba Cloud account that owns the VPC.
         /// </summary>
         public readonly string VpcOwnerId;
 
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
             string associationNodeType,
 
             string createTime,
+
+            string description,
 
             string ecrId,
 
@@ -87,6 +93,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
             AssociationId = associationId;
             AssociationNodeType = associationNodeType;
             CreateTime = createTime;
+            Description = description;
             EcrId = ecrId;
             Id = id;
             ModifyTime = modifyTime;

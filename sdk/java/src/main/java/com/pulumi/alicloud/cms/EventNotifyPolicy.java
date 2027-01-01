@@ -37,6 +37,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.log.Project;
+ * import com.pulumi.alicloud.log.ProjectArgs;
+ * import com.pulumi.alicloud.cms.Workspace;
+ * import com.pulumi.alicloud.cms.WorkspaceArgs;
+ * import com.pulumi.alicloud.cms.AlertWebhook;
+ * import com.pulumi.alicloud.cms.AlertWebhookArgs;
  * import com.pulumi.alicloud.cms.EventNotifyPolicy;
  * import com.pulumi.alicloud.cms.EventNotifyPolicyArgs;
  * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyResponsePlanArgs;
@@ -63,8 +69,23 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new EventNotifyPolicy("default", EventNotifyPolicyArgs.builder()
+ *         final var name = config.get("name").orElse("terraform-example-cms-notify-policy");
+ *         var default_ = new Project("default", ProjectArgs.builder()
+ *             .projectName(name)
+ *             .build());
+ * 
+ *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+ *             .workspaceName(name)
+ *             .slsProject(default_.projectName())
+ *             .build());
+ * 
+ *         var defaultAlertWebhook = new AlertWebhook("defaultAlertWebhook", AlertWebhookArgs.builder()
+ *             .name(String.format("%s-receiver", name))
+ *             .url("https://example.invalid/cms-events")
+ *             .workspace(defaultWorkspace.workspaceName())
+ *             .build());
+ * 
+ *         var defaultEventNotifyPolicy = new EventNotifyPolicy("defaultEventNotifyPolicy", EventNotifyPolicyArgs.builder()
  *             .description("Event notification policy managed by Terraform")
  *             .responsePlan(EventNotifyPolicyResponsePlanArgs.builder()
  *                 .repeatNotifySetting(EventNotifyPolicyResponsePlanRepeatNotifySettingArgs.builder()
@@ -95,9 +116,8 @@ import javax.annotation.Nullable;
  *                             5)
  *                         .build())
  *                     .channels(EventNotifyPolicyNotifyStrategyRouteChannelArgs.builder()
- *                         .receivers("tf-example-group")
- *                         .channelType("DING")
- *                         .enabledSubChannels()
+ *                         .channelType("WEBHOOK")
+ *                         .receivers(defaultAlertWebhook.id())
  *                         .build())
  *                     .build())
  *                 .build())
@@ -112,8 +132,130 @@ import javax.annotation.Nullable;
  *                         .build())
  *                     .build())
  *                 .build())
- *             .workspace("default-workspace-cn-hangzhou")
- *             .name("tf-list-enp-0716a")
+ *             .workspace(defaultWorkspace.id())
+ *             .name(name)
+ *             .build());
+ * 
+ *         ctx.export("responsePlanId", defaultEventNotifyPolicy.responsePlanId());
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * A notification policy needs at least one route channel with a non-empty
+ * `receivers` list, so the example creates a Cms 2.0 webhook with
+ * `alicloud.cms.AlertWebhook` and references its ID directly. The CMS 1.0
+ * `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources
+ * manage CMS 1.0 contact objects and do not provide the CMS 2.0 receiver IDs used
+ * here. See `notify_strategy-routes-channels`
+ * for the other receiver types and for optional workspace filtering.
+ * 
+ * ### Subscription Referencing the Response Plan
+ * 
+ * The response plan is a sub-entity of the notification policy. The policy exports the plan id as the computed `responsePlanId` attribute, and the subscription references that attribute directly through `pushing_setting.response_plan_id`, so Terraform creates the policy before the subscription and destroys the subscription before the policy. Both resources must belong to the same workspace; the example creates them from the same `alicloud_cms_workspace.default`.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.log.Project;
+ * import com.pulumi.alicloud.log.ProjectArgs;
+ * import com.pulumi.alicloud.cms.Workspace;
+ * import com.pulumi.alicloud.cms.WorkspaceArgs;
+ * import com.pulumi.alicloud.cms.AlertWebhook;
+ * import com.pulumi.alicloud.cms.AlertWebhookArgs;
+ * import com.pulumi.alicloud.cms.EventNotifyPolicy;
+ * import com.pulumi.alicloud.cms.EventNotifyPolicyArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyResponsePlanArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyResponsePlanRepeatNotifySettingArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyNotifyStrategyArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyNotifyStrategyGroupingSettingArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyNotifyStrategyRouteArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs;
+ * import com.pulumi.alicloud.cms.inputs.EventNotifyPolicyNotifyStrategyRouteChannelArgs;
+ * import com.pulumi.alicloud.cms.Subscription;
+ * import com.pulumi.alicloud.cms.SubscriptionArgs;
+ * import com.pulumi.alicloud.cms.inputs.SubscriptionPushingSettingArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var config = ctx.config();
+ *         final var name = config.get("name").orElse("terraform-example-cms-policy-response-plan");
+ *         var default_ = new Project("default", ProjectArgs.builder()
+ *             .projectName(name)
+ *             .build());
+ * 
+ *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+ *             .workspaceName(name)
+ *             .slsProject(default_.projectName())
+ *             .build());
+ * 
+ *         var defaultAlertWebhook = new AlertWebhook("defaultAlertWebhook", AlertWebhookArgs.builder()
+ *             .name(String.format("%s-receiver", name))
+ *             .url("https://example.invalid/cms-events")
+ *             .workspace(defaultWorkspace.workspaceName())
+ *             .build());
+ * 
+ *         var defaultEventNotifyPolicy = new EventNotifyPolicy("defaultEventNotifyPolicy", EventNotifyPolicyArgs.builder()
+ *             .workspace(defaultWorkspace.workspaceName())
+ *             .name(name)
+ *             .description("Response plan managed by Terraform")
+ *             .responsePlan(EventNotifyPolicyResponsePlanArgs.builder()
+ *                 .repeatNotifySetting(EventNotifyPolicyResponsePlanRepeatNotifySettingArgs.builder()
+ *                     .endIncidentState("resolved")
+ *                     .repeatInterval(30)
+ *                     .build())
+ *                 .autoRecoverSeconds(600)
+ *                 .build())
+ *             .notifyStrategy(EventNotifyPolicyNotifyStrategyArgs.builder()
+ *                 .description("Notify strategy for the response plan")
+ *                 .ignoreRestoredNotification(false)
+ *                 .groupingSetting(EventNotifyPolicyNotifyStrategyGroupingSettingArgs.builder()
+ *                     .groupingKeys("severity")
+ *                     .periodMin(5)
+ *                     .times(1)
+ *                     .silenceSec(300)
+ *                     .build())
+ *                 .routes(EventNotifyPolicyNotifyStrategyRouteArgs.builder()
+ *                     .effectTimeRange(EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs.builder()
+ *                         .timeZone("Asia/Shanghai")
+ *                         .startTimeInMinute(0)
+ *                         .endTimeInMinute(1439)
+ *                         .dayInWeeks(                        
+ *                             1,
+ *                             2,
+ *                             3,
+ *                             4,
+ *                             5)
+ *                         .build())
+ *                     .channels(EventNotifyPolicyNotifyStrategyRouteChannelArgs.builder()
+ *                         .channelType("WEBHOOK")
+ *                         .receivers(defaultAlertWebhook.id())
+ *                         .build())
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         var defaultSubscription = new Subscription("defaultSubscription", SubscriptionArgs.builder()
+ *             .subscriptionName(name)
+ *             .workspace(defaultWorkspace.workspaceName())
+ *             .description("Event subscription that references the response plan")
+ *             .pushingSetting(SubscriptionPushingSettingArgs.builder()
+ *                 .responsePlanId(defaultEventNotifyPolicy.responsePlanId())
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -135,14 +277,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/eventNotifyPolicy:EventNotifyPolicy")
 public class EventNotifyPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time.
+     * (String) The creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public Output<String> createTime() {
@@ -219,6 +361,20 @@ public class EventNotifyPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.responsePlan);
     }
     /**
+     * (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+     * 
+     */
+    @Export(name="responsePlanId", refs={String.class}, tree="[0]")
+    private Output<String> responsePlanId;
+
+    /**
+     * @return (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+     * 
+     */
+    public Output<String> responsePlanId() {
+        return this.responsePlanId;
+    }
+    /**
      * Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
      * 
      */
@@ -233,56 +389,56 @@ public class EventNotifyPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.subscription);
     }
     /**
-     * The update time.
+     * (String) The update time.
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     public Output<String> updateTime() {
         return this.updateTime;
     }
     /**
-     * The user ID.
+     * (String) The user ID.
      * 
      */
     @Export(name="userId", refs={String.class}, tree="[0]")
     private Output<String> userId;
 
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public Output<String> userId() {
         return this.userId;
     }
     /**
-     * The unique identifier of the notification policy, which is generated by the server on creation.
+     * (String) The unique identifier of the notification policy, which is generated by the server on creation.
      * 
      */
     @Export(name="uuid", refs={String.class}, tree="[0]")
     private Output<String> uuid;
 
     /**
-     * @return The unique identifier of the notification policy, which is generated by the server on creation.
+     * @return (String) The unique identifier of the notification policy, which is generated by the server on creation.
      * 
      */
     public Output<String> uuid() {
         return this.uuid;
     }
     /**
-     * The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+     * (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
      * 
      */
     @Export(name="version", refs={Integer.class}, tree="[0]")
     private Output<Integer> version;
 
     /**
-     * @return The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+     * @return (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
      * 
      */
     public Output<Integer> version() {

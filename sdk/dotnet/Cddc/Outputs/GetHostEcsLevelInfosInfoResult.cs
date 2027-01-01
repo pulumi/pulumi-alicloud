@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cddc.Outputs
     public sealed class GetHostEcsLevelInfosInfoResult
     {
         /// <summary>
-        /// The description of the host ecs level info.
+        /// (String) The description of the host ecs level info.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The instance family of the host ecs level info.
+        /// (String) The instance family of the host ecs level info.
         /// </summary>
         public readonly string EcsClass;
         /// <summary>
-        /// The Elastic Compute Service (ECS) instance type.
+        /// (String) The Elastic Compute Service (ECS) instance type.
         /// </summary>
         public readonly string EcsClassCode;
         /// <summary>
-        /// The ApsaraDB RDS instance type of the host ecs level info.
+        /// (String) The ApsaraDB RDS instance type of the host ecs level info.
         /// </summary>
         public readonly string ResClassCode;
 

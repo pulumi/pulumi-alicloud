@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetGlobalDatabaseNetworksResult {
     /**
-     * @return The ID of the PolarDB cluster.
+     * @return (String) The ID of the PolarDB cluster.
      * 
      */
     private @Nullable String dbClusterId;
     /**
-     * @return The description of the Global Database Network.
+     * @return (String) The description of the Global Database Network.
      * 
      */
     private @Nullable String description;
     /**
-     * @return The ID of the Global Database Network.
+     * @return (String) The ID of the Global Database Network.
      * 
      */
     private @Nullable String gdnId;
@@ -37,7 +37,7 @@ public final class GetGlobalDatabaseNetworksResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of PolarDB Global Database Networks. Each element contains the following attributes:
+     * @return A list of PolarDB Global Database Networks.
      * 
      */
     private List<GetGlobalDatabaseNetworksNetwork> networks;
@@ -45,28 +45,28 @@ public final class GetGlobalDatabaseNetworksResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The status of the Global Database Network.
+     * @return (String) The status of the Global Database Network.
      * 
      */
     private @Nullable String status;
 
     private GetGlobalDatabaseNetworksResult() {}
     /**
-     * @return The ID of the PolarDB cluster.
+     * @return (String) The ID of the PolarDB cluster.
      * 
      */
     public Optional<String> dbClusterId() {
         return Optional.ofNullable(this.dbClusterId);
     }
     /**
-     * @return The description of the Global Database Network.
+     * @return (String) The description of the Global Database Network.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The ID of the Global Database Network.
+     * @return (String) The ID of the Global Database Network.
      * 
      */
     public Optional<String> gdnId() {
@@ -83,7 +83,7 @@ public final class GetGlobalDatabaseNetworksResult {
         return this.ids;
     }
     /**
-     * @return A list of PolarDB Global Database Networks. Each element contains the following attributes:
+     * @return A list of PolarDB Global Database Networks.
      * 
      */
     public List<GetGlobalDatabaseNetworksNetwork> networks() {
@@ -99,7 +99,7 @@ public final class GetGlobalDatabaseNetworksResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The status of the Global Database Network.
+     * @return (String) The status of the Global Database Network.
      * 
      */
     public Optional<String> status() {

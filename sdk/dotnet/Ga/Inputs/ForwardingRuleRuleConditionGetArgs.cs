@@ -17,6 +17,7 @@ namespace Pulumi.AliCloud.Ga.Inputs
 
         /// <summary>
         /// The configuration of the domain name. See `HostConfig` below.
+        /// 
         /// &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `PathConfig` or `HostConfig`, and we recommend that you use the `RuleConditionType` and `RuleConditionValue` to configure forwarding conditions.
         /// </summary>
         public InputList<Inputs.ForwardingRuleRuleConditionHostConfigGetArgs> HostConfigs
@@ -32,7 +33,9 @@ namespace Pulumi.AliCloud.Ga.Inputs
         public Input<Inputs.ForwardingRuleRuleConditionPathConfigGetArgs>? PathConfig { get; set; }
 
         /// <summary>
-        /// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `RuleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+        /// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+        /// 
+        /// &gt; **NOTE:** From version 1.231.0, `RuleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
         /// </summary>
         [Input("ruleConditionType", required: true)]
         public Input<string> RuleConditionType { get; set; } = null!;

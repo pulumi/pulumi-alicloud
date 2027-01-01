@@ -109,8 +109,8 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["accessKey"] = args?.accessKey;
             resourceInputs["accountId"] = args?.accountId;
             resourceInputs["accountType"] = args?.accountType;
-            resourceInputs["assumeRole"] = pulumi.output(args?.assumeRole).apply(JSON.stringify);
             resourceInputs["assumeRoleWithOidc"] = pulumi.output(args?.assumeRoleWithOidc).apply(JSON.stringify);
+            resourceInputs["assumeRoles"] = pulumi.output(args?.assumeRoles).apply(JSON.stringify);
             resourceInputs["clientConnectTimeout"] = pulumi.output(args?.clientConnectTimeout).apply(JSON.stringify);
             resourceInputs["clientReadTimeout"] = pulumi.output(args?.clientReadTimeout).apply(JSON.stringify);
             resourceInputs["configurationSource"] = args?.configurationSource;
@@ -162,8 +162,8 @@ export interface ProviderArgs {
      */
     accountId?: pulumi.Input<string | undefined>;
     accountType?: pulumi.Input<string | undefined>;
-    assumeRole?: pulumi.Input<inputs.ProviderAssumeRole | undefined>;
     assumeRoleWithOidc?: pulumi.Input<inputs.ProviderAssumeRoleWithOidc | undefined>;
+    assumeRoles?: pulumi.Input<pulumi.Input<inputs.ProviderAssumeRole>[] | undefined>;
     /**
      * The maximum timeout of the client connection server.
      */

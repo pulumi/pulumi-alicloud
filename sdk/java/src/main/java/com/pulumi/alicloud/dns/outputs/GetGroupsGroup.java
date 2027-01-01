@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupsGroup {
     /**
-     * @return Id of the group.
+     * @return (String) Id of the group.
      * 
      */
     private String groupId;
     /**
-     * @return Name of the group.
+     * @return (String) Name of the group.
      * 
      */
     private String groupName;
 
     private GetGroupsGroup() {}
     /**
-     * @return Id of the group.
+     * @return (String) Id of the group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return Name of the group.
+     * @return (String) Name of the group.
      * 
      */
     public String groupName() {

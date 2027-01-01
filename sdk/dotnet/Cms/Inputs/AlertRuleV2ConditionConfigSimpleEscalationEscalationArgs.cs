@@ -13,37 +13,37 @@ namespace Pulumi.AliCloud.Cms.Inputs
     public sealed class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comparison operator
+        /// Comparison operator.
         /// </summary>
         [Input("comparisonOperator")]
         public Input<string>? ComparisonOperator { get; set; }
 
         /// <summary>
-        /// Precondition
+        /// Precondition.
         /// </summary>
         [Input("preCondition")]
         public Input<string>? PreCondition { get; set; }
 
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         [Input("severity")]
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// Statistical Method
+        /// Statistical method.
         /// </summary>
         [Input("statistics")]
         public Input<string>? Statistics { get; set; }
 
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         [Input("threshold")]
         public Input<string>? Threshold { get; set; }
 
         /// <summary>
-        /// Consecutive Trigger Count
+        /// Consecutive trigger count.
         /// </summary>
         [Input("times")]
         public Input<int>? Times { get; set; }

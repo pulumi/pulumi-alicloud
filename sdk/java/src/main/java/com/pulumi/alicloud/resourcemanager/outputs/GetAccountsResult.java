@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccountsResult {
     /**
-     * @return A list of accounts. Each element contains the following attributes:
+     * @return A list of accounts.
      * 
      */
     private List<GetAccountsAccount> accounts;
@@ -30,19 +30,19 @@ public final class GetAccountsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the member.
+     * @return (String) The status of the member.
      * 
      */
     private @Nullable String status;
     /**
-     * @return (Available since v1.259.0) The tags that are added to the member.
+     * @return (Map, Available since v1.259.0) The tags that are added to the member.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetAccountsResult() {}
     /**
-     * @return A list of accounts. Each element contains the following attributes:
+     * @return A list of accounts.
      * 
      */
     public List<GetAccountsAccount> accounts() {
@@ -65,14 +65,14 @@ public final class GetAccountsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the member.
+     * @return (String) The status of the member.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return (Available since v1.259.0) The tags that are added to the member.
+     * @return (Map, Available since v1.259.0) The tags that are added to the member.
      * 
      */
     public Map<String,String> tags() {

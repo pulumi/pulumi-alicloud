@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetSaslUsersUser {
     /**
-     * @return (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `&lt;instance_id&gt;:&lt;username&gt;`.
+     * @return (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `&lt;instance_id&gt;:&lt;username&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The password of the user.
+     * @return (String) The password of the user.
      * 
      */
     private String password;
     /**
-     * @return (Available since v1.260.0) The type of the user.
+     * @return (String, Available since v1.260.0) The type of the user.
      * 
      */
     private String type;
     /**
-     * @return The username of the user.
+     * @return (String) The username of the user.
      * 
      */
     private String username;
 
     private GetSaslUsersUser() {}
     /**
-     * @return (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `&lt;instance_id&gt;:&lt;username&gt;`.
+     * @return (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `&lt;instance_id&gt;:&lt;username&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The password of the user.
+     * @return (String) The password of the user.
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return (Available since v1.260.0) The type of the user.
+     * @return (String, Available since v1.260.0) The type of the user.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The username of the user.
+     * @return (String) The username of the user.
      * 
      */
     public String username() {

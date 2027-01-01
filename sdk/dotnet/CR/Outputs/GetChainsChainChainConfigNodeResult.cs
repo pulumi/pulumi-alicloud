@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetChainsChainChainConfigNodeResult
     {
         /// <summary>
-        /// Whether to enable the delivery chain node. Valid values: `True`, `False`.
+        /// (Bool) Whether to enable the delivery chain node. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetChainsChainChainConfigNodeNodeConfigResult> NodeConfigs;
         /// <summary>
-        /// The name of delivery chain node.
+        /// (String) The name of delivery chain node.
         /// </summary>
         public readonly string NodeName;
 

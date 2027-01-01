@@ -78,14 +78,14 @@ public final class EipArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      * 
      */
     @Import(name="internetChargeType", required=true)
     private Output<String> internetChargeType;
 
     /**
-     * @return The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * @return The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      * 
      */
     public Output<String> internetChargeType() {
@@ -108,14 +108,14 @@ public final class EipArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * @return The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
@@ -237,7 +237,7 @@ public final class EipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class EipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+         * @param internetChargeType The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class EipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`.
+         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class EipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`.
+         * @param paymentType The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 

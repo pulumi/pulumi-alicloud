@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAliasesResult {
     /**
-     * @return A list of KMS User alias. Each element contains the following attributes:
+     * @return A list of KMS User alias.
      * 
      */
     private List<GetAliasesAlias> aliases;
@@ -25,13 +25,13 @@ public final class GetAliasesResult {
      */
     private String id;
     /**
-     * @return A list of kms aliases IDs. The value is same as KMS alias_name.
+     * @return (List) A list of kms aliases IDs. The value is same as KMS `aliasName`.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of KMS alias name.
+     * @return (List) A list of KMS alias name.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetAliasesResult {
 
     private GetAliasesResult() {}
     /**
-     * @return A list of KMS User alias. Each element contains the following attributes:
+     * @return A list of KMS User alias.
      * 
      */
     public List<GetAliasesAlias> aliases() {
@@ -53,7 +53,7 @@ public final class GetAliasesResult {
         return this.id;
     }
     /**
-     * @return A list of kms aliases IDs. The value is same as KMS alias_name.
+     * @return (List) A list of kms aliases IDs. The value is same as KMS `aliasName`.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetAliasesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of KMS alias name.
+     * @return (List) A list of KMS alias name.
      * 
      */
     public List<String> names() {

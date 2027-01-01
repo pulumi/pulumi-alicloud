@@ -13,59 +13,68 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     [OutputType]
     public sealed class GetConnectionsConnectionResult
     {
+        /// <summary>
+        /// (String) The creation time of the VPN connection.
+        /// </summary>
         public readonly string CreateTime;
         /// <summary>
         /// Use the VPN customer gateway ID as the search key.
         /// </summary>
         public readonly string CustomerGatewayId;
+        /// <summary>
+        /// (Bool) Whether the VPN connection takes effect immediately.
+        /// </summary>
         public readonly bool EffectImmediately;
         /// <summary>
-        /// Wether enable Dpd detection.
+        /// (Bool) Wether enable Dpd detection.
         /// </summary>
         public readonly bool EnableDpd;
         /// <summary>
-        /// enable nat traversal.
+        /// (Bool) enable nat traversal.
         /// </summary>
         public readonly bool EnableNatTraversal;
         /// <summary>
-        /// Enable tunnel bgp.
+        /// (Bool) Enable tunnel bgp.
         /// </summary>
         public readonly bool EnableTunnelsBgp;
         /// <summary>
-        /// ID of the VPN connection.
+        /// (String) ID of the VPN connection.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IkeConfig mapping supports the following:
+        /// (Optional) The configurations of phase-one negotiation.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionIkeConfigResult> IkeConfigs;
         /// <summary>
-        /// The IpsecConfig mapping supports the following:
+        /// (Optional) The configurations of phase-two negotiation.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionIpsecConfigResult> IpsecConfigs;
         /// <summary>
-        /// The local subnet of the VPN connection.
+        /// (String) The local subnet of the VPN connection.
         /// </summary>
         public readonly string LocalSubnet;
         /// <summary>
-        /// The name of the VPN connection.
+        /// (String) The name of the VPN connection.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The remote subnet of the VPN connection.
+        /// (String) The remote subnet of the VPN connection.
         /// </summary>
         public readonly string RemoteSubnet;
         /// <summary>
-        /// The negotiation status of the BGP routing protocol. Valid values: `Success`, `False`.
+        /// (String) The status of the tunnel.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The TunnelOptionsSpecification supports the following:
+        /// The `TunnelOptionsSpecification`.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationResult> TunnelOptionsSpecifications;
+        /// <summary>
+        /// (Optional) The health check configuration information.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionVcoHealthCheckResult> VcoHealthChecks;
         /// <summary>
-        /// The VpnBgpConfig mapping supports the following:
+        /// (Optional) The configuration information for BGP.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionVpnBgpConfigResult> VpnBgpConfigs;
         /// <summary>

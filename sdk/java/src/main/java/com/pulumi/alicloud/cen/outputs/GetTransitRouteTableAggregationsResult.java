@@ -22,28 +22,28 @@ public final class GetTransitRouteTableAggregationsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Transit Route Table Aggregation names.
+     * @return (List) A list of Transit Route Table Aggregation names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Transit Route Table Aggregation.
+     * @return (String) The status of the Transit Route Table Aggregation.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The destination CIDR block of the aggregate route.
+     * @return (String) The destination CIDR block of the aggregate route.
      * 
      */
     private @Nullable String transitRouteTableAggregationCidr;
     /**
-     * @return A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+     * @return A list of Cen Transit Route Table Aggregations.
      * 
      */
     private List<GetTransitRouteTableAggregationsTransitRouteTableAggregation> transitRouteTableAggregations;
     /**
-     * @return The ID of the route table of the Enterprise Edition transit router.
+     * @return (String) The ID of the route table of the Enterprise Edition transit router.
      * 
      */
     private String transitRouteTableId;
@@ -63,7 +63,7 @@ public final class GetTransitRouteTableAggregationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Transit Route Table Aggregation names.
+     * @return (List) A list of Transit Route Table Aggregation names.
      * 
      */
     public List<String> names() {
@@ -73,28 +73,28 @@ public final class GetTransitRouteTableAggregationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Transit Route Table Aggregation.
+     * @return (String) The status of the Transit Route Table Aggregation.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The destination CIDR block of the aggregate route.
+     * @return (String) The destination CIDR block of the aggregate route.
      * 
      */
     public Optional<String> transitRouteTableAggregationCidr() {
         return Optional.ofNullable(this.transitRouteTableAggregationCidr);
     }
     /**
-     * @return A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+     * @return A list of Cen Transit Route Table Aggregations.
      * 
      */
     public List<GetTransitRouteTableAggregationsTransitRouteTableAggregation> transitRouteTableAggregations() {
         return this.transitRouteTableAggregations;
     }
     /**
-     * @return The ID of the route table of the Enterprise Edition transit router.
+     * @return (String) The ID of the route table of the Enterprise Edition transit router.
      * 
      */
     public String transitRouteTableId() {

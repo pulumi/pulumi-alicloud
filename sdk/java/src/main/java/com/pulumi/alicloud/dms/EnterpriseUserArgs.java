@@ -100,14 +100,14 @@ public final class EnterpriseUserArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * @return The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -313,7 +313,7 @@ public final class EnterpriseUserArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+         * @param status The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class EnterpriseUserArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+         * @param status The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
          * 
          * @return builder
          * 

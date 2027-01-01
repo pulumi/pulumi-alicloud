@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetPricesPrice {
     /**
-     * @return Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+     * @return (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
      * 
      */
     private String currency;
     /**
-     * @return Discount
+     * @return (Float) Discount
      * 
      */
     private Double discountPrice;
@@ -30,7 +30,7 @@ public final class GetPricesPrice {
      */
     private List<GetPricesPriceModuleDetail> moduleDetails;
     /**
-     * @return Original Price
+     * @return (Float) Original Price
      * 
      */
     private Double originalPrice;
@@ -40,21 +40,21 @@ public final class GetPricesPrice {
      */
     private List<GetPricesPricePromotionDetail> promotionDetails;
     /**
-     * @return Preferential price
+     * @return (Float) Preferential price
      * 
      */
     private Double tradePrice;
 
     private GetPricesPrice() {}
     /**
-     * @return Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+     * @return (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
      * 
      */
     public String currency() {
         return this.currency;
     }
     /**
-     * @return Discount
+     * @return (Float) Discount
      * 
      */
     public Double discountPrice() {
@@ -68,7 +68,7 @@ public final class GetPricesPrice {
         return this.moduleDetails;
     }
     /**
-     * @return Original Price
+     * @return (Float) Original Price
      * 
      */
     public Double originalPrice() {
@@ -82,7 +82,7 @@ public final class GetPricesPrice {
         return this.promotionDetails;
     }
     /**
-     * @return Preferential price
+     * @return (Float) Preferential price
      * 
      */
     public Double tradePrice() {

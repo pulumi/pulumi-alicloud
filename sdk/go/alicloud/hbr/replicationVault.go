@@ -90,21 +90,24 @@ type ReplicationVault struct {
 
 	// The description of the backup vault.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The encryption type of the backup vault.
+	// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
 	EncryptType pulumi.StringOutput `pulumi:"encryptType"`
 	// Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
-	// RegionId
+	// (String) RegionId
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The region ID of the source backup vault.
 	ReplicationSourceRegionId pulumi.StringOutput `pulumi:"replicationSourceRegionId"`
 	// The vault ID of the source backup vault.
 	ReplicationSourceVaultId pulumi.StringOutput `pulumi:"replicationSourceVaultId"`
-	// The status of the mirror backup vault.
+	// (String) The status of the mirror backup vault.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The name of the backup vault.
 	VaultName pulumi.StringOutput `pulumi:"vaultName"`
-	// Backup Vault Storage Class
+	// The storage class of the backup vault. Supported values:
+	// - `STANDARD`: Standard storage.
+	//
+	// > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
 	VaultStorageClass pulumi.StringOutput `pulumi:"vaultStorageClass"`
 }
 
@@ -149,42 +152,48 @@ func GetReplicationVault(ctx *pulumi.Context,
 type replicationVaultState struct {
 	// The description of the backup vault.
 	Description *string `pulumi:"description"`
-	// The encryption type of the backup vault.
+	// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
 	EncryptType *string `pulumi:"encryptType"`
 	// Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// RegionId
+	// (String) RegionId
 	RegionId *string `pulumi:"regionId"`
 	// The region ID of the source backup vault.
 	ReplicationSourceRegionId *string `pulumi:"replicationSourceRegionId"`
 	// The vault ID of the source backup vault.
 	ReplicationSourceVaultId *string `pulumi:"replicationSourceVaultId"`
-	// The status of the mirror backup vault.
+	// (String) The status of the mirror backup vault.
 	Status *string `pulumi:"status"`
 	// The name of the backup vault.
 	VaultName *string `pulumi:"vaultName"`
-	// Backup Vault Storage Class
+	// The storage class of the backup vault. Supported values:
+	// - `STANDARD`: Standard storage.
+	//
+	// > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
 	VaultStorageClass *string `pulumi:"vaultStorageClass"`
 }
 
 type ReplicationVaultState struct {
 	// The description of the backup vault.
 	Description pulumi.StringPtrInput
-	// The encryption type of the backup vault.
+	// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
 	EncryptType pulumi.StringPtrInput
 	// Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
 	KmsKeyId pulumi.StringPtrInput
-	// RegionId
+	// (String) RegionId
 	RegionId pulumi.StringPtrInput
 	// The region ID of the source backup vault.
 	ReplicationSourceRegionId pulumi.StringPtrInput
 	// The vault ID of the source backup vault.
 	ReplicationSourceVaultId pulumi.StringPtrInput
-	// The status of the mirror backup vault.
+	// (String) The status of the mirror backup vault.
 	Status pulumi.StringPtrInput
 	// The name of the backup vault.
 	VaultName pulumi.StringPtrInput
-	// Backup Vault Storage Class
+	// The storage class of the backup vault. Supported values:
+	// - `STANDARD`: Standard storage.
+	//
+	// > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
 	VaultStorageClass pulumi.StringPtrInput
 }
 
@@ -201,7 +210,7 @@ func ReplicationVaultExists(ctx *pulumi.Context,
 type replicationVaultArgs struct {
 	// The description of the backup vault.
 	Description *string `pulumi:"description"`
-	// The encryption type of the backup vault.
+	// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
 	EncryptType *string `pulumi:"encryptType"`
 	// Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
@@ -211,7 +220,10 @@ type replicationVaultArgs struct {
 	ReplicationSourceVaultId string `pulumi:"replicationSourceVaultId"`
 	// The name of the backup vault.
 	VaultName string `pulumi:"vaultName"`
-	// Backup Vault Storage Class
+	// The storage class of the backup vault. Supported values:
+	// - `STANDARD`: Standard storage.
+	//
+	// > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
 	VaultStorageClass *string `pulumi:"vaultStorageClass"`
 }
 
@@ -219,7 +231,7 @@ type replicationVaultArgs struct {
 type ReplicationVaultArgs struct {
 	// The description of the backup vault.
 	Description pulumi.StringPtrInput
-	// The encryption type of the backup vault.
+	// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
 	EncryptType pulumi.StringPtrInput
 	// Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
 	KmsKeyId pulumi.StringPtrInput
@@ -229,7 +241,10 @@ type ReplicationVaultArgs struct {
 	ReplicationSourceVaultId pulumi.StringInput
 	// The name of the backup vault.
 	VaultName pulumi.StringInput
-	// Backup Vault Storage Class
+	// The storage class of the backup vault. Supported values:
+	// - `STANDARD`: Standard storage.
+	//
+	// > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
 	VaultStorageClass pulumi.StringPtrInput
 }
 
@@ -325,7 +340,7 @@ func (o ReplicationVaultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The encryption type of the backup vault.
+// The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
 func (o ReplicationVaultOutput) EncryptType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringOutput { return v.EncryptType }).(pulumi.StringOutput)
 }
@@ -335,7 +350,7 @@ func (o ReplicationVaultOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringPtrOutput { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
 
-// RegionId
+// (String) RegionId
 func (o ReplicationVaultOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -350,7 +365,7 @@ func (o ReplicationVaultOutput) ReplicationSourceVaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringOutput { return v.ReplicationSourceVaultId }).(pulumi.StringOutput)
 }
 
-// The status of the mirror backup vault.
+// (String) The status of the mirror backup vault.
 func (o ReplicationVaultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -360,7 +375,10 @@ func (o ReplicationVaultOutput) VaultName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringOutput { return v.VaultName }).(pulumi.StringOutput)
 }
 
-// Backup Vault Storage Class
+// The storage class of the backup vault. Supported values:
+// - `STANDARD`: Standard storage.
+//
+// > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
 func (o ReplicationVaultOutput) VaultStorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicationVault) pulumi.StringOutput { return v.VaultStorageClass }).(pulumi.StringOutput)
 }

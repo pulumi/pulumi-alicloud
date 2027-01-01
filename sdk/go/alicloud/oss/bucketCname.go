@@ -52,7 +52,7 @@ import (
 //			}
 //			defaultZaWJfG, err := oss.NewBucketCnameToken(ctx, "defaultZaWJfG", &oss.BucketCnameTokenArgs{
 //				Bucket: createBucket.Bucket,
-//				Domain: pulumi.String("tftestacc.com"),
+//				Domain: pulumi.String("tf-example-acc.com"),
 //			})
 //			if err != nil {
 //				return err
@@ -62,7 +62,7 @@ import (
 //				Line:       pulumi.String("default"),
 //				Rr:         pulumi.String("_dnsauth"),
 //				Type:       pulumi.String("TXT"),
-//				DomainName: pulumi.String("tftestacc.com"),
+//				DomainName: pulumi.String("tf-example-acc.com"),
 //				Priority:   pulumi.Int(1),
 //				Value:      defaultZaWJfG.Token,
 //				Ttl:        pulumi.Int(600),
@@ -107,7 +107,7 @@ type BucketCname struct {
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// The current certificate ID. If the Force value is not true, the OSS Server checks whether the value matches the current certificate ID. If the value does not match, an error is reported.
 	PreviousCertId pulumi.StringPtrOutput `pulumi:"previousCertId"`
-	// Cname status
+	// (String) Certificate Status
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -159,7 +159,7 @@ type bucketCnameState struct {
 	Force *bool `pulumi:"force"`
 	// The current certificate ID. If the Force value is not true, the OSS Server checks whether the value matches the current certificate ID. If the value does not match, an error is reported.
 	PreviousCertId *string `pulumi:"previousCertId"`
-	// Cname status
+	// (String) Certificate Status
 	Status *string `pulumi:"status"`
 }
 
@@ -176,7 +176,7 @@ type BucketCnameState struct {
 	Force pulumi.BoolPtrInput
 	// The current certificate ID. If the Force value is not true, the OSS Server checks whether the value matches the current certificate ID. If the value does not match, an error is reported.
 	PreviousCertId pulumi.StringPtrInput
-	// Cname status
+	// (String) Certificate Status
 	Status pulumi.StringPtrInput
 }
 
@@ -338,7 +338,7 @@ func (o BucketCnameOutput) PreviousCertId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCname) pulumi.StringPtrOutput { return v.PreviousCertId }).(pulumi.StringPtrOutput)
 }
 
-// Cname status
+// (String) Certificate Status
 func (o BucketCnameOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketCname) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -23,7 +23,7 @@ public final class GetAttachmentsResult {
     private String loadBalancerId;
     private @Nullable String outputFile;
     /**
-     * @return A list of SLB attachments. Each element contains the following attributes:
+     * @return A list of SLB attachments.
      * 
      */
     private List<GetAttachmentsSlbAttachment> slbAttachments;
@@ -46,7 +46,7 @@ public final class GetAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of SLB attachments. Each element contains the following attributes:
+     * @return A list of SLB attachments.
      * 
      */
     public List<GetAttachmentsSlbAttachment> slbAttachments() {

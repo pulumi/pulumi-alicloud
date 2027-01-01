@@ -89,7 +89,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/account:Account")
 public class Account extends com.pulumi.resources.CustomResource {
     /**
-     * . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+     * . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      * 
      * @deprecated Field &#39;abandon_able_check_id&#39; has been deprecated since provider version 1.248.0. New field &#39;abandonable_check_id&#39; instead.
      * 
@@ -99,7 +99,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ List<String>> abandonAbleCheckIds;
 
     /**
-     * @return . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+     * @return . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      * 
      */
     public Output<Optional<List<String>>> abandonAbleCheckIds() {
@@ -184,42 +184,42 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.forceDelete);
     }
     /**
-     * Ways for members to join the resource directory.  invited, created
+     * (String) Ways for members to join the resource directory.  invited, created
      * 
      */
     @Export(name="joinMethod", refs={String.class}, tree="[0]")
     private Output<String> joinMethod;
 
     /**
-     * @return Ways for members to join the resource directory.  invited, created
+     * @return (String) Ways for members to join the resource directory.  invited, created
      * 
      */
     public Output<String> joinMethod() {
         return this.joinMethod;
     }
     /**
-     * The time when the member joined the resource directory
+     * (String) The time when the member joined the resource directory
      * 
      */
     @Export(name="joinTime", refs={String.class}, tree="[0]")
     private Output<String> joinTime;
 
     /**
-     * @return The time when the member joined the resource directory
+     * @return (String) The time when the member joined the resource directory
      * 
      */
     public Output<String> joinTime() {
         return this.joinTime;
     }
     /**
-     * The modification time of the invitation
+     * (String) The modification time of the invitation
      * 
      */
     @Export(name="modifyTime", refs={String.class}, tree="[0]")
     private Output<String> modifyTime;
 
     /**
-     * @return The modification time of the invitation
+     * @return (String) The modification time of the invitation
      * 
      */
     public Output<String> modifyTime() {
@@ -241,10 +241,6 @@ public class Account extends com.pulumi.resources.CustomResource {
     }
     /**
      * The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     * 
-     * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      * 
      */
     @Export(name="resellAccountType", refs={String.class}, tree="[0]")
@@ -252,38 +248,34 @@ public class Account extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     * 
-     * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      * 
      */
     public Output<Optional<String>> resellAccountType() {
         return Codegen.optional(this.resellAccountType);
     }
     /**
-     * Resource directory ID
+     * (String) Resource directory ID
      * 
      */
     @Export(name="resourceDirectoryId", refs={String.class}, tree="[0]")
     private Output<String> resourceDirectoryId;
 
     /**
-     * @return Resource directory ID
+     * @return (String) Resource directory ID
      * 
      */
     public Output<String> resourceDirectoryId() {
         return this.resourceDirectoryId;
     }
     /**
-     * Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+     * (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+     * @return (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
      * 
      */
     public Output<String> status() {

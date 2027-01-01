@@ -57,13 +57,13 @@ namespace Pulumi.AliCloud.Ens
     public partial class Disk : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The category of the disk. Valid values: `CloudEfficiency` (high-efficiency cloud disk), `CloudSsd` (full Flash cloud disk), `LocalHdd` (local HDD), `LocalSsd` (local ssd).
+        /// The category of the disk. Valid values: `CloudEfficiency` (high-efficiency cloud disk), `CloudSsd` (full Flash cloud disk).
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the disk was created.
+        /// (String) The time when the disk was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -108,6 +108,7 @@ namespace Pulumi.AliCloud.Ens
         /// The ID of the snapshot used to create the cloud disk.
         /// 
         /// The SnapshotId and Size parameters have the following limitations:
+        /// 
         /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the specified `Size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
         /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the Size of the cloud disk created is the specified `Size` parameter value.
         /// </summary>
@@ -115,7 +116,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the disk.
+        /// (String) The status of the disk.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -173,7 +174,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class DiskArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The category of the disk. Valid values: `CloudEfficiency` (high-efficiency cloud disk), `CloudSsd` (full Flash cloud disk), `LocalHdd` (local HDD), `LocalSsd` (local ssd).
+        /// The category of the disk. Valid values: `CloudEfficiency` (high-efficiency cloud disk), `CloudSsd` (full Flash cloud disk).
         /// </summary>
         [Input("category", required: true)]
         public Input<string> Category { get; set; } = null!;
@@ -218,6 +219,7 @@ namespace Pulumi.AliCloud.Ens
         /// The ID of the snapshot used to create the cloud disk.
         /// 
         /// The SnapshotId and Size parameters have the following limitations:
+        /// 
         /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the specified `Size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
         /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the Size of the cloud disk created is the specified `Size` parameter value.
         /// </summary>
@@ -245,13 +247,13 @@ namespace Pulumi.AliCloud.Ens
     public sealed class DiskState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The category of the disk. Valid values: `CloudEfficiency` (high-efficiency cloud disk), `CloudSsd` (full Flash cloud disk), `LocalHdd` (local HDD), `LocalSsd` (local ssd).
+        /// The category of the disk. Valid values: `CloudEfficiency` (high-efficiency cloud disk), `CloudSsd` (full Flash cloud disk).
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The time when the disk was created.
+        /// (String) The time when the disk was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -296,6 +298,7 @@ namespace Pulumi.AliCloud.Ens
         /// The ID of the snapshot used to create the cloud disk.
         /// 
         /// The SnapshotId and Size parameters have the following limitations:
+        /// 
         /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the specified `Size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
         /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the Size of the cloud disk created is the specified `Size` parameter value.
         /// </summary>
@@ -303,7 +306,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The status of the disk.
+        /// (String) The status of the disk.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

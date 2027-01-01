@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetFlowsFlow {
     /**
-     * @return The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+     * @return (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
      * 
      */
     private String definition;
     /**
-     * @return The description of the flow.
+     * @return (String) The description of the flow.
      * 
      */
     private String description;
     /**
-     * @return The unique ID of the flow.
+     * @return (String) The unique ID of the flow.
      * 
      */
     private String flowId;
     /**
-     * @return The ID of the Flow.
+     * @return (String) The ID of the Flow.
      * 
      */
     private String id;
     /**
-     * @return The time when the flow was last modified.
+     * @return (String) The time when the flow was last modified.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The name of the flow. The name must be unique in an Alibaba Cloud account.
+     * @return (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
      * 
      */
     private String name;
     /**
-     * @return The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+     * @return (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
      * 
      */
     private String roleArn;
     /**
-     * @return The type of the flow. Set the value to `FDL`.
+     * @return (String) The type of the flow. Set the value to `FDL`.
      * 
      */
     private String type;
 
     private GetFlowsFlow() {}
     /**
-     * @return The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+     * @return (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
      * 
      */
     public String definition() {
         return this.definition;
     }
     /**
-     * @return The description of the flow.
+     * @return (String) The description of the flow.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The unique ID of the flow.
+     * @return (String) The unique ID of the flow.
      * 
      */
     public String flowId() {
         return this.flowId;
     }
     /**
-     * @return The ID of the Flow.
+     * @return (String) The ID of the Flow.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the flow was last modified.
+     * @return (String) The time when the flow was last modified.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The name of the flow. The name must be unique in an Alibaba Cloud account.
+     * @return (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+     * @return (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
      * 
      */
     public String roleArn() {
         return this.roleArn;
     }
     /**
-     * @return The type of the flow. Set the value to `FDL`.
+     * @return (String) The type of the flow. Set the value to `FDL`.
      * 
      */
     public String type() {

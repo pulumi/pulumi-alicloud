@@ -49,6 +49,8 @@ namespace Pulumi.AliCloud.PolarDB
     /// ```sh
     /// $ pulumi import alicloud:polardb/gateway:Gateway example gw-abc12345678
     /// ```
+    /// 
+    /// &gt; **NOTE:** `PayType`, `VpcId`, `VswitchId`, `DbType` and `DbClusterClass` are read back from the gateway attribute API after import. `DbType` and `DbClusterClass` are also `Computed`: when they are omitted in the configuration, the read-back values are kept without forcing replacement. The API does not return `ZoneId`, `SecurityGroupId`, `AutoRenew`, `Period` or `UsedTime`, so these arguments stay empty in the imported state; setting any of them in the configuration after import will show a difference and force replacement, since they are all `ForceNew`. When `ZoneId` is omitted in the configuration, it is inferred from `VswitchId` at creation time, which keeps the imported state consistent with the configuration.
     /// </summary>
     [AliCloudResourceType("alicloud:polardb/gateway:Gateway")]
     public partial class Gateway : global::Pulumi.CustomResource
@@ -60,61 +62,61 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The time when the PolarDB gateway was created.
+        /// (String, Available since v1.290.0) The time when the PolarDB gateway was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The current gateway version.
+        /// (String, Available since v1.290.0) The current gateway version.
         /// </summary>
         [Output("currentVersion")]
         public Output<string> CurrentVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The specifications of the PolarDB gateway.
+        /// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         /// </summary>
         [Output("dbClusterClass")]
-        public Output<string?> DbClusterClass { get; private set; } = null!;
+        public Output<string> DbClusterClass { get; private set; } = null!;
 
         /// <summary>
-        /// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        /// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         /// </summary>
         [Output("dbType")]
-        public Output<string?> DbType { get; private set; } = null!;
+        public Output<string> DbType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The description of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The description of the PolarDB gateway.
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+        /// (Available since v1.290.0) The endpoints of the PolarDB gateway.
         /// </summary>
         [Output("endpoints")]
         public Output<ImmutableArray<Outputs.GatewayEndpoint>> Endpoints { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The expiration time of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
         /// </summary>
         [Output("expireTime")]
         public Output<string> ExpireTime { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+        /// (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
         /// </summary>
         [Output("expired")]
         public Output<bool> Expired { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The latest available gateway version.
+        /// (String, Available since v1.290.0) The latest available gateway version.
         /// </summary>
         [Output("latestVersion")]
         public Output<string> LatestVersion { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+        /// (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
         /// </summary>
         [Output("modifyTime")]
         public Output<string> ModifyTime { get; private set; } = null!;
@@ -132,13 +134,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The region ID of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The region ID of the PolarDB gateway.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The running gateway version.
+        /// (String, Available since v1.290.0) The running gateway version.
         /// </summary>
         [Output("runningVersion")]
         public Output<string> RunningVersion { get; private set; } = null!;
@@ -150,13 +152,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+        /// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
         /// </summary>
         [Output("securityIpArrays")]
         public Output<ImmutableArray<Outputs.GatewaySecurityIpArray>> SecurityIpArrays { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.290.0) The status of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The status of the PolarDB gateway.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -180,7 +182,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> VswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// The zone ID of the PolarDB gateway.
+        /// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `VswitchId`.
         /// </summary>
         [Output("zoneId")]
         public Output<string?> ZoneId { get; private set; } = null!;
@@ -238,13 +240,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The specifications of the PolarDB gateway.
+        /// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         /// </summary>
         [Input("dbClusterClass")]
         public Input<string>? DbClusterClass { get; set; }
 
         /// <summary>
-        /// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        /// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
@@ -286,7 +288,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> VswitchId { get; set; } = null!;
 
         /// <summary>
-        /// The zone ID of the PolarDB gateway.
+        /// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `VswitchId`.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }
@@ -306,31 +308,31 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The time when the PolarDB gateway was created.
+        /// (String, Available since v1.290.0) The time when the PolarDB gateway was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The current gateway version.
+        /// (String, Available since v1.290.0) The current gateway version.
         /// </summary>
         [Input("currentVersion")]
         public Input<string>? CurrentVersion { get; set; }
 
         /// <summary>
-        /// The specifications of the PolarDB gateway.
+        /// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         /// </summary>
         [Input("dbClusterClass")]
         public Input<string>? DbClusterClass { get; set; }
 
         /// <summary>
-        /// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        /// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The description of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The description of the PolarDB gateway.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -339,7 +341,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<Inputs.GatewayEndpointGetArgs>? _endpoints;
 
         /// <summary>
-        /// (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+        /// (Available since v1.290.0) The endpoints of the PolarDB gateway.
         /// </summary>
         public InputList<Inputs.GatewayEndpointGetArgs> Endpoints
         {
@@ -348,25 +350,25 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// (Available since v1.290.0) The expiration time of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
         /// </summary>
         [Input("expireTime")]
         public Input<string>? ExpireTime { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+        /// (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
         /// </summary>
         [Input("expired")]
         public Input<bool>? Expired { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The latest available gateway version.
+        /// (String, Available since v1.290.0) The latest available gateway version.
         /// </summary>
         [Input("latestVersion")]
         public Input<string>? LatestVersion { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+        /// (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
         /// </summary>
         [Input("modifyTime")]
         public Input<string>? ModifyTime { get; set; }
@@ -384,13 +386,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The region ID of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The region ID of the PolarDB gateway.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// (Available since v1.290.0) The running gateway version.
+        /// (String, Available since v1.290.0) The running gateway version.
         /// </summary>
         [Input("runningVersion")]
         public Input<string>? RunningVersion { get; set; }
@@ -405,7 +407,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<Inputs.GatewaySecurityIpArrayGetArgs>? _securityIpArrays;
 
         /// <summary>
-        /// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+        /// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
         /// </summary>
         public InputList<Inputs.GatewaySecurityIpArrayGetArgs> SecurityIpArrays
         {
@@ -414,7 +416,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// (Available since v1.290.0) The status of the PolarDB gateway.
+        /// (String, Available since v1.290.0) The status of the PolarDB gateway.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -438,7 +440,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? VswitchId { get; set; }
 
         /// <summary>
-        /// The zone ID of the PolarDB gateway.
+        /// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `VswitchId`.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

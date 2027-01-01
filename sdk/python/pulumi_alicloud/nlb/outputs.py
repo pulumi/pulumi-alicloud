@@ -121,7 +121,7 @@ class LoadBalancerDeletionProtectionConfig(dict):
                  reason: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Specifies whether to enable deletion protection. Valid values:
-        :param _builtins.str enabled_time: Opening time of the configuration read-only mode.
+        :param _builtins.str enabled_time: (String) Opening time of the configuration read-only mode.
         :param _builtins.str reason: The reason why deletion protection is enabled. The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The reason must start with a letter.
                
                > **NOTE:**  This parameter takes effect only when `DeletionProtectionEnabled` is set to `true`.
@@ -145,7 +145,7 @@ class LoadBalancerDeletionProtectionConfig(dict):
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> Optional[_builtins.str]:
         """
-        Opening time of the configuration read-only mode.
+        (String) Opening time of the configuration read-only mode.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -184,7 +184,7 @@ class LoadBalancerModificationProtectionConfig(dict):
                  reason: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str enabled_time: Opening time of the configuration read-only mode.
+        :param _builtins.str enabled_time: (String) Opening time of the configuration read-only mode.
         :param _builtins.str reason: The reason why the configuration read-only mode is enabled. The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The value must start with a letter.
                
                > **NOTE:**   This parameter takes effect only if the `status` parameter is set to `ConsoleProtection`.
@@ -205,7 +205,7 @@ class LoadBalancerModificationProtectionConfig(dict):
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> Optional[_builtins.str]:
         """
-        Opening time of the configuration read-only mode.
+        (String) Opening time of the configuration read-only mode.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -283,13 +283,13 @@ class LoadBalancerZoneMapping(dict):
         :param _builtins.str zone_id: The ID of the zone of the NLB instance. You must add at least two zones. You can add a maximum of 10 zones.
                You can call the [DescribeZones](https://www.alibabacloud.com/help/en/doc-detail/443890.html) operation to query the most recent zone list.
         :param _builtins.str allocation_id: The ID of the elastic IP address (EIP) that is associated with the Internet-facing NLB instance. You can specify one EIP for each zone. You must add at least two zones. You can add a maximum of 10 zones.
-        :param _builtins.str eni_id: The ID of the elastic network interface (ENI).
+        :param _builtins.str eni_id: (String) The ID of the elastic network interface (ENI).
         :param Sequence[_builtins.str] ipv4_local_addresses: IPv4 Local address list. The list of addresses that NLB interacts with backend services.
         :param _builtins.str ipv6_address: The IPv6 address of the NLB instance.
         :param Sequence[_builtins.str] ipv6_local_addresses: IPv6 Local address list. The list of addresses that NLB interacts with backend services.
         :param _builtins.str private_ipv4_address: The private IP address. You must add at least two zones. You can add a maximum of 10 zones.
-        :param _builtins.str public_ipv4_address: The public IPv4 address of the NLB instance.
-        :param _builtins.str status: Zone Status
+        :param _builtins.str public_ipv4_address: (String) The public IPv4 address of the NLB instance.
+        :param _builtins.str status: (String) Zone Status
         """
         pulumi.set(__self__, "vswitch_id", vswitch_id)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -339,7 +339,7 @@ class LoadBalancerZoneMapping(dict):
     @pulumi.getter(name="eniId")
     def eni_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the elastic network interface (ENI).
+        (String) The ID of the elastic network interface (ENI).
         """
         return pulumi.get(self, "eni_id")
 
@@ -379,7 +379,7 @@ class LoadBalancerZoneMapping(dict):
     @pulumi.getter(name="publicIpv4Address")
     def public_ipv4_address(self) -> Optional[_builtins.str]:
         """
-        The public IPv4 address of the NLB instance.
+        (String) The public IPv4 address of the NLB instance.
         """
         return pulumi.get(self, "public_ipv4_address")
 
@@ -387,7 +387,7 @@ class LoadBalancerZoneMapping(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Zone Status
+        (String) Zone Status
         """
         return pulumi.get(self, "status")
 
@@ -471,7 +471,7 @@ class ServerGroupHealthCheck(dict):
                Valid values: `5` to `50`.
                Default value: `10`.
         :param _builtins.str health_check_req: UDP healthy check request string, the value is a character string of 512 characters
-        :param _builtins.str health_check_type: The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+        :param _builtins.str health_check_type: The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
         :param _builtins.str health_check_url: The path to which health check requests are sent.
                
                The path must be 1 to 80 characters in length, and can contain only letters, digits, and the following special characters: `- / . % ? # & =`. It can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The path must start with a forward slash (/).
@@ -601,7 +601,7 @@ class ServerGroupHealthCheck(dict):
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> Optional[_builtins.str]:
         """
-        The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+        The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
         """
         return pulumi.get(self, "health_check_type")
 
@@ -673,27 +673,27 @@ class GetListenersListenerResult(dict):
                  start_port: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.bool alpn_enabled: ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
-        :param _builtins.str alpn_policy: The ALPN policy.
-        :param Sequence[_builtins.str] ca_certificate_ids: CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
-        :param _builtins.bool ca_enabled: Whether to start two-way authentication.
-        :param Sequence[_builtins.str] certificate_ids: Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
-        :param _builtins.int cps: The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
-        :param _builtins.str end_port: Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
-        :param _builtins.str id: The ID of the Nlb Listener.
-        :param _builtins.int idle_timeout: Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
-        :param _builtins.str listener_description: Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
-        :param _builtins.str listener_id: The ID of the listener.
-        :param _builtins.int listener_port: Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+        :param _builtins.bool alpn_enabled: (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+        :param _builtins.str alpn_policy: (String) The ALPN policy.
+        :param Sequence[_builtins.str] ca_certificate_ids: (List) CA certificate list information. Currently, only one CA certificate can be added.
+        :param _builtins.bool ca_enabled: (Bool) Whether to start two-way authentication.
+        :param Sequence[_builtins.str] certificate_ids: (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+        :param _builtins.int cps: (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+        :param _builtins.str end_port: (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+        :param _builtins.str id: (String) The ID of the Nlb Listener.
+        :param _builtins.int idle_timeout: (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+        :param _builtins.str listener_description: (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
+        :param _builtins.str listener_id: (String) The ID of the listener.
+        :param _builtins.int listener_port: (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
         :param _builtins.str listener_protocol: The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
-        :param _builtins.str load_balancer_id: The ID of the network-based server load balancer instance.
-        :param _builtins.int mss: The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
-        :param _builtins.bool proxy_protocol_enabled: Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
-        :param _builtins.bool sec_sensor_enabled: Indicates whether fine-grained monitoring is enabled.
-        :param _builtins.str security_policy_id: Security policy ID. Support system security policies and custom security policies. Valid values: `tls_cipher_policy_1_0`, `tls_cipher_policy_1_1`, `tls_cipher_policy_1_2`, `tls_cipher_policy_1_2_strict`, or `tls_cipher_policy_1_2_strict_with_1_3`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
-        :param _builtins.str server_group_id: The ID of the server group.
-        :param _builtins.str start_port: Full Port listens to the starting port. Valid values: `0` ~ `65535`.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str load_balancer_id: (String) The ID of the network-based server load balancer instance.
+        :param _builtins.int mss: (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+        :param _builtins.bool proxy_protocol_enabled: (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+        :param _builtins.bool sec_sensor_enabled: (Bool) Indicates whether fine-grained monitoring is enabled.
+        :param _builtins.str security_policy_id: (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tls_cipher_policy_1_0`, `tls_cipher_policy_1_1`, `tls_cipher_policy_1_2`, `tls_cipher_policy_1_2_strict`, or `tls_cipher_policy_1_2_strict_with_1_3`.
+        :param _builtins.str server_group_id: (String) The ID of the server group.
+        :param _builtins.str start_port: (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "alpn_enabled", alpn_enabled)
         pulumi.set(__self__, "alpn_policy", alpn_policy)
@@ -721,7 +721,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="alpnEnabled")
     def alpn_enabled(self) -> _builtins.bool:
         """
-        ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+        (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
         """
         return pulumi.get(self, "alpn_enabled")
 
@@ -729,7 +729,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="alpnPolicy")
     def alpn_policy(self) -> _builtins.str:
         """
-        The ALPN policy.
+        (String) The ALPN policy.
         """
         return pulumi.get(self, "alpn_policy")
 
@@ -737,7 +737,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="caCertificateIds")
     def ca_certificate_ids(self) -> Sequence[_builtins.str]:
         """
-        CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
+        (List) CA certificate list information. Currently, only one CA certificate can be added.
         """
         return pulumi.get(self, "ca_certificate_ids")
 
@@ -745,7 +745,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="caEnabled")
     def ca_enabled(self) -> _builtins.bool:
         """
-        Whether to start two-way authentication.
+        (Bool) Whether to start two-way authentication.
         """
         return pulumi.get(self, "ca_enabled")
 
@@ -753,7 +753,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> Sequence[_builtins.str]:
         """
-        Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+        (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -761,7 +761,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def cps(self) -> _builtins.int:
         """
-        The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+        (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
         """
         return pulumi.get(self, "cps")
 
@@ -769,7 +769,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="endPort")
     def end_port(self) -> _builtins.str:
         """
-        Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+        (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
         """
         return pulumi.get(self, "end_port")
 
@@ -777,7 +777,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Nlb Listener.
+        (String) The ID of the Nlb Listener.
         """
         return pulumi.get(self, "id")
 
@@ -785,7 +785,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="idleTimeout")
     def idle_timeout(self) -> _builtins.int:
         """
-        Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+        (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
         """
         return pulumi.get(self, "idle_timeout")
 
@@ -793,7 +793,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="listenerDescription")
     def listener_description(self) -> _builtins.str:
         """
-        Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
+        (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
         """
         return pulumi.get(self, "listener_description")
 
@@ -801,7 +801,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> _builtins.str:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -809,7 +809,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="listenerPort")
     def listener_port(self) -> _builtins.int:
         """
-        Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+        (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
         """
         return pulumi.get(self, "listener_port")
 
@@ -825,7 +825,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> _builtins.str:
         """
-        The ID of the network-based server load balancer instance.
+        (String) The ID of the network-based server load balancer instance.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -833,7 +833,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def mss(self) -> _builtins.int:
         """
-        The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+        (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
         """
         return pulumi.get(self, "mss")
 
@@ -841,7 +841,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="proxyProtocolEnabled")
     def proxy_protocol_enabled(self) -> _builtins.bool:
         """
-        Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+        (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
         """
         return pulumi.get(self, "proxy_protocol_enabled")
 
@@ -849,7 +849,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="secSensorEnabled")
     def sec_sensor_enabled(self) -> _builtins.bool:
         """
-        Indicates whether fine-grained monitoring is enabled.
+        (Bool) Indicates whether fine-grained monitoring is enabled.
         """
         return pulumi.get(self, "sec_sensor_enabled")
 
@@ -857,7 +857,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="securityPolicyId")
     def security_policy_id(self) -> _builtins.str:
         """
-        Security policy ID. Support system security policies and custom security policies. Valid values: `tls_cipher_policy_1_0`, `tls_cipher_policy_1_1`, `tls_cipher_policy_1_2`, `tls_cipher_policy_1_2_strict`, or `tls_cipher_policy_1_2_strict_with_1_3`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
+        (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tls_cipher_policy_1_0`, `tls_cipher_policy_1_1`, `tls_cipher_policy_1_2`, `tls_cipher_policy_1_2_strict`, or `tls_cipher_policy_1_2_strict_with_1_3`.
         """
         return pulumi.get(self, "security_policy_id")
 
@@ -865,7 +865,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> _builtins.str:
         """
-        The ID of the server group.
+        (String) The ID of the server group.
         """
         return pulumi.get(self, "server_group_id")
 
@@ -873,7 +873,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="startPort")
     def start_port(self) -> _builtins.str:
         """
-        Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+        (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
         """
         return pulumi.get(self, "start_port")
 
@@ -881,7 +881,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -909,25 +909,25 @@ class GetLoadBalancersBalancerResult(dict):
                  zone_mappings: Sequence['outputs.GetLoadBalancersBalancerZoneMappingResult'],
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str address_ip_version: The IP version.
-        :param _builtins.str address_type: The type of IPv4 address used by the NLB instance.
-        :param _builtins.str bandwidth_package_id: The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
-        :param _builtins.str create_time: The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
-        :param _builtins.bool cross_zone_enabled: Indicates whether cross-zone load balancing is enabled for the NLB instance.
+        :param _builtins.str address_ip_version: The IP version. Valid values: `Ipv4`, `DualStack`.
+        :param _builtins.str address_type: The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
+        :param _builtins.str bandwidth_package_id: (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+        :param _builtins.str create_time: (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+        :param _builtins.bool cross_zone_enabled: (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
         :param _builtins.str dns_name: The domain name of the NLB instance.
-        :param _builtins.str id: The ID of the NLB instance.
-        :param _builtins.str ipv6_address_type: The type of IPv6 address used by the NLB instance.
-        :param _builtins.str load_balancer_business_status: The business status of the NLB instance.
-        :param _builtins.str load_balancer_id: The ID of the NLB instance.
-        :param _builtins.str load_balancer_name: The name of the NLB instance.
-        :param _builtins.str load_balancer_type: The type of the SLB instance. Only Network is supported, which indicates NLB.
+        :param _builtins.str id: (String) The ID of the NLB instance.
+        :param _builtins.str ipv6_address_type: The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
+        :param _builtins.str load_balancer_business_status: The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
+        :param _builtins.str load_balancer_id: (String) The ID of the NLB instance.
+        :param _builtins.str load_balancer_name: (String) The name of the NLB instance.
+        :param _builtins.str load_balancer_type: (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
         :param Sequence['GetLoadBalancersBalancerOperationLockArgs'] operation_locks: The configuration of the operation lock. This parameter takes effect if LoadBalancerBussinessStatus is Abnormal.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param Sequence[_builtins.str] security_group_ids: The security group to which the NLB instance belongs.
-        :param _builtins.str status: The status of the NLB instance.
-        :param _builtins.str vpc_id: The ID of the VPC where the NLB instance is deployed.
+        :param Sequence[_builtins.str] security_group_ids: (List) The security group to which the NLB instance belongs.
+        :param _builtins.str status: The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
+        :param _builtins.str vpc_id: (String) The ID of the VPC where the NLB instance is deployed.
         :param Sequence['GetLoadBalancersBalancerZoneMappingArgs'] zone_mappings: The zones and the vSwitches in the zones. An NLB instance can be deployed across 2 to 10 zones.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "address_ip_version", address_ip_version)
         pulumi.set(__self__, "address_type", address_type)
@@ -954,7 +954,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> _builtins.str:
         """
-        The IP version.
+        The IP version. Valid values: `Ipv4`, `DualStack`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -962,7 +962,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="addressType")
     def address_type(self) -> _builtins.str:
         """
-        The type of IPv4 address used by the NLB instance.
+        The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
         """
         return pulumi.get(self, "address_type")
 
@@ -970,7 +970,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> _builtins.str:
         """
-        The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+        (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -978,7 +978,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+        (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
         """
         return pulumi.get(self, "create_time")
 
@@ -986,7 +986,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="crossZoneEnabled")
     def cross_zone_enabled(self) -> _builtins.bool:
         """
-        Indicates whether cross-zone load balancing is enabled for the NLB instance.
+        (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
         """
         return pulumi.get(self, "cross_zone_enabled")
 
@@ -1002,7 +1002,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the NLB instance.
+        (String) The ID of the NLB instance.
         """
         return pulumi.get(self, "id")
 
@@ -1010,7 +1010,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="ipv6AddressType")
     def ipv6_address_type(self) -> _builtins.str:
         """
-        The type of IPv6 address used by the NLB instance.
+        The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
         """
         return pulumi.get(self, "ipv6_address_type")
 
@@ -1018,7 +1018,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="loadBalancerBusinessStatus")
     def load_balancer_business_status(self) -> _builtins.str:
         """
-        The business status of the NLB instance.
+        The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
         """
         return pulumi.get(self, "load_balancer_business_status")
 
@@ -1026,7 +1026,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> _builtins.str:
         """
-        The ID of the NLB instance.
+        (String) The ID of the NLB instance.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -1034,7 +1034,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="loadBalancerName")
     def load_balancer_name(self) -> _builtins.str:
         """
-        The name of the NLB instance.
+        (String) The name of the NLB instance.
         """
         return pulumi.get(self, "load_balancer_name")
 
@@ -1042,7 +1042,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="loadBalancerType")
     def load_balancer_type(self) -> _builtins.str:
         """
-        The type of the SLB instance. Only Network is supported, which indicates NLB.
+        (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
         """
         return pulumi.get(self, "load_balancer_type")
 
@@ -1066,7 +1066,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        The security group to which the NLB instance belongs.
+        (List) The security group to which the NLB instance belongs.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -1074,7 +1074,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the NLB instance.
+        The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
         """
         return pulumi.get(self, "status")
 
@@ -1082,7 +1082,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC where the NLB instance is deployed.
+        (String) The ID of the VPC where the NLB instance is deployed.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1098,7 +1098,7 @@ class GetLoadBalancersBalancerResult(dict):
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -1109,8 +1109,8 @@ class GetLoadBalancersBalancerOperationLockResult(dict):
                  lock_reason: _builtins.str,
                  lock_type: _builtins.str):
         """
-        :param _builtins.str lock_reason: The reason why the NLB instance is locked.
-        :param _builtins.str lock_type: The type of lock.
+        :param _builtins.str lock_reason: (String) The reason why the NLB instance is locked.
+        :param _builtins.str lock_type: (String) The type of lock.
         """
         pulumi.set(__self__, "lock_reason", lock_reason)
         pulumi.set(__self__, "lock_type", lock_type)
@@ -1119,7 +1119,7 @@ class GetLoadBalancersBalancerOperationLockResult(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
         """
-        The reason why the NLB instance is locked.
+        (String) The reason why the NLB instance is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -1127,7 +1127,7 @@ class GetLoadBalancersBalancerOperationLockResult(dict):
     @pulumi.getter(name="lockType")
     def lock_type(self) -> _builtins.str:
         """
-        The type of lock.
+        (String) The type of lock.
         """
         return pulumi.get(self, "lock_type")
 
@@ -1143,12 +1143,12 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str allocation_id: The ID of the elastic IP address (EIP).
-        :param _builtins.str eni_id: The ID of the elastic network interface (ENI) attached to the NLB instance.
-        :param _builtins.str ipv6_address: The IPv6 address of the NLB instance.
-        :param _builtins.str private_ipv4_address: The private IPv4 address used by the NLB instance.
-        :param _builtins.str public_ipv4_address: The public IPv4 address used by the NLB instance.
-        :param _builtins.str vswitch_id: The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+        :param _builtins.str allocation_id: (String) The ID of the elastic IP address (EIP).
+        :param _builtins.str eni_id: (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
+        :param _builtins.str ipv6_address: (String) The IPv6 address of the NLB instance.
+        :param _builtins.str private_ipv4_address: (String) The private IPv4 address used by the NLB instance.
+        :param _builtins.str public_ipv4_address: (String) The public IPv4 address used by the NLB instance.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
         :param _builtins.str zone_id: The name of the zone.
         """
         pulumi.set(__self__, "allocation_id", allocation_id)
@@ -1163,7 +1163,7 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> _builtins.str:
         """
-        The ID of the elastic IP address (EIP).
+        (String) The ID of the elastic IP address (EIP).
         """
         return pulumi.get(self, "allocation_id")
 
@@ -1171,7 +1171,7 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
     @pulumi.getter(name="eniId")
     def eni_id(self) -> _builtins.str:
         """
-        The ID of the elastic network interface (ENI) attached to the NLB instance.
+        (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
         """
         return pulumi.get(self, "eni_id")
 
@@ -1179,7 +1179,7 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
     @pulumi.getter(name="ipv6Address")
     def ipv6_address(self) -> _builtins.str:
         """
-        The IPv6 address of the NLB instance.
+        (String) The IPv6 address of the NLB instance.
         """
         return pulumi.get(self, "ipv6_address")
 
@@ -1187,7 +1187,7 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
     @pulumi.getter(name="privateIpv4Address")
     def private_ipv4_address(self) -> _builtins.str:
         """
-        The private IPv4 address used by the NLB instance.
+        (String) The private IPv4 address used by the NLB instance.
         """
         return pulumi.get(self, "private_ipv4_address")
 
@@ -1195,7 +1195,7 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
     @pulumi.getter(name="publicIpv4Address")
     def public_ipv4_address(self) -> _builtins.str:
         """
-        The public IPv4 address used by the NLB instance.
+        (String) The public IPv4 address used by the NLB instance.
         """
         return pulumi.get(self, "public_ipv4_address")
 
@@ -1203,7 +1203,7 @@ class GetLoadBalancersBalancerZoneMappingResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+        (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1227,13 +1227,13 @@ class GetSecurityPoliciesPolicyResult(dict):
                  tags: Mapping[str, _builtins.str],
                  tls_versions: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] ciphers: The supported cipher suites, which are determined by the TLS protocol version.
-        :param _builtins.str id: The id of the TLS security policy.
+        :param Sequence[_builtins.str] ciphers: (List) The supported cipher suites, which are determined by the TLS protocol version.
+        :param _builtins.str id: (String) The id of the TLS security policy.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str security_policy_name: The name of the TLS security policy.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str security_policy_name: (String) The name of the TLS security policy.
+        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Configuring`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param Sequence[_builtins.str] tls_versions: The TLS protocol versions that are supported.
+        :param Sequence[_builtins.str] tls_versions: (List) The TLS protocol versions that are supported.
         """
         pulumi.set(__self__, "ciphers", ciphers)
         pulumi.set(__self__, "id", id)
@@ -1247,7 +1247,7 @@ class GetSecurityPoliciesPolicyResult(dict):
     @pulumi.getter
     def ciphers(self) -> Sequence[_builtins.str]:
         """
-        The supported cipher suites, which are determined by the TLS protocol version.
+        (List) The supported cipher suites, which are determined by the TLS protocol version.
         """
         return pulumi.get(self, "ciphers")
 
@@ -1255,7 +1255,7 @@ class GetSecurityPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the TLS security policy.
+        (String) The id of the TLS security policy.
         """
         return pulumi.get(self, "id")
 
@@ -1271,7 +1271,7 @@ class GetSecurityPoliciesPolicyResult(dict):
     @pulumi.getter(name="securityPolicyName")
     def security_policy_name(self) -> _builtins.str:
         """
-        The name of the TLS security policy.
+        (String) The name of the TLS security policy.
         """
         return pulumi.get(self, "security_policy_name")
 
@@ -1279,7 +1279,7 @@ class GetSecurityPoliciesPolicyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Available`, `Configuring`.
         """
         return pulumi.get(self, "status")
 
@@ -1295,7 +1295,7 @@ class GetSecurityPoliciesPolicyResult(dict):
     @pulumi.getter(name="tlsVersions")
     def tls_versions(self) -> Sequence[_builtins.str]:
         """
-        The TLS protocol versions that are supported.
+        (List) The TLS protocol versions that are supported.
         """
         return pulumi.get(self, "tls_versions")
 
@@ -1314,16 +1314,16 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
                  weight: _builtins.int,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str description: The description of the backend server.
-        :param _builtins.str id: The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
-        :param _builtins.int port: The port used by the backend server.
+        :param _builtins.str description: (String) The description of the backend server.
+        :param _builtins.str id: (String) The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
+        :param _builtins.int port: (Int) The port used by the backend server.
         :param _builtins.str server_group_id: The ID of the server group.
-        :param _builtins.str server_id: The ID of the server.
-        :param _builtins.str server_ip: The IP address of the backend server.
-        :param _builtins.str server_type: The type of the backend server.
-        :param _builtins.str status: Indicates the status of the backend server.
-        :param _builtins.int weight: The weight of the backend server.
-        :param _builtins.str zone_id: The zone ID of the server.
+        :param _builtins.str server_id: (String) The ID of the server.
+        :param _builtins.str server_ip: (String) The IP address of the backend server.
+        :param _builtins.str server_type: (String) The type of the backend server.
+        :param _builtins.str status: (String) Indicates the status of the backend server.
+        :param _builtins.int weight: (Int) The weight of the backend server.
+        :param _builtins.str zone_id: (String) The zone ID of the server.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -1340,7 +1340,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the backend server.
+        (String) The description of the backend server.
         """
         return pulumi.get(self, "description")
 
@@ -1348,7 +1348,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
+        (String) The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
         """
         return pulumi.get(self, "id")
 
@@ -1356,7 +1356,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port used by the backend server.
+        (Int) The port used by the backend server.
         """
         return pulumi.get(self, "port")
 
@@ -1372,7 +1372,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
         """
-        The ID of the server.
+        (String) The ID of the server.
         """
         return pulumi.get(self, "server_id")
 
@@ -1380,7 +1380,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="serverIp")
     def server_ip(self) -> _builtins.str:
         """
-        The IP address of the backend server.
+        (String) The IP address of the backend server.
         """
         return pulumi.get(self, "server_ip")
 
@@ -1388,7 +1388,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="serverType")
     def server_type(self) -> _builtins.str:
         """
-        The type of the backend server.
+        (String) The type of the backend server.
         """
         return pulumi.get(self, "server_type")
 
@@ -1396,7 +1396,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Indicates the status of the backend server.
+        (String) Indicates the status of the backend server.
         """
         return pulumi.get(self, "status")
 
@@ -1404,7 +1404,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The weight of the backend server.
+        (Int) The weight of the backend server.
         """
         return pulumi.get(self, "weight")
 
@@ -1412,7 +1412,7 @@ class GetServerGroupServerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the server.
+        (String) The zone ID of the server.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1438,23 +1438,23 @@ class GetServerGroupsGroupResult(dict):
                  tags: Mapping[str, _builtins.str],
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str address_ip_version: The protocol version.
-        :param _builtins.bool connection_drain: Indicates whether connection draining is enabled.
-        :param _builtins.int connection_drain_timeout: The timeout period of connection draining. Unit: seconds.
+        :param _builtins.str address_ip_version: (String) The protocol version.
+        :param _builtins.bool connection_drain: (Bool) Indicates whether connection draining is enabled.
+        :param _builtins.int connection_drain_timeout: (Int) The timeout period of connection draining. Unit: seconds.
         :param Sequence['GetServerGroupsGroupHealthCheckArgs'] health_checks: The configurations of health checks.
-        :param _builtins.str id: The ID of the Server Group.
-        :param _builtins.str ip_version_affinity_mode: (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
-        :param _builtins.bool preserve_client_ip_enabled: Indicates whether client address retention is enabled.
-        :param _builtins.str protocol: The protocol used to forward requests to the backend servers.
-        :param Sequence[_builtins.str] related_load_balancer_ids: The NLB instance.
+        :param _builtins.str id: (String) The ID of the Server Group.
+        :param _builtins.str ip_version_affinity_mode: (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+        :param _builtins.bool preserve_client_ip_enabled: (Bool) Indicates whether client address retention is enabled.
+        :param _builtins.str protocol: (String) The protocol used to forward requests to the backend servers.
+        :param Sequence[_builtins.str] related_load_balancer_ids: (List) The NLB instance.
         :param _builtins.str resource_group_id: The ID of the resource group to which the security group belongs.
-        :param _builtins.str scheduler: The routing algorithm.
-        :param _builtins.int server_count: The number of server groups associated with the NLB instance.
-        :param _builtins.str server_group_name: The name of the server group.
+        :param _builtins.str scheduler: (String) The routing algorithm.
+        :param _builtins.int server_count: (Int) The number of server groups associated with the NLB instance.
+        :param _builtins.str server_group_name: (String) The name of the server group.
         :param _builtins.str server_group_type: The type of the server group. Valid values: `Instance`, `Ip`.
         :param _builtins.str status: The status of the resource. Valid values: `Available`, `Configuring`, `Creating`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str vpc_id: The ID of the VPC to which the server group belongs.
+        :param _builtins.str vpc_id: (String) The ID of the VPC to which the server group belongs.
         """
         pulumi.set(__self__, "address_ip_version", address_ip_version)
         pulumi.set(__self__, "connection_drain", connection_drain)
@@ -1478,7 +1478,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> _builtins.str:
         """
-        The protocol version.
+        (String) The protocol version.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -1486,7 +1486,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="connectionDrain")
     def connection_drain(self) -> _builtins.bool:
         """
-        Indicates whether connection draining is enabled.
+        (Bool) Indicates whether connection draining is enabled.
         """
         return pulumi.get(self, "connection_drain")
 
@@ -1494,7 +1494,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="connectionDrainTimeout")
     def connection_drain_timeout(self) -> _builtins.int:
         """
-        The timeout period of connection draining. Unit: seconds.
+        (Int) The timeout period of connection draining. Unit: seconds.
         """
         return pulumi.get(self, "connection_drain_timeout")
 
@@ -1510,7 +1510,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Server Group.
+        (String) The ID of the Server Group.
         """
         return pulumi.get(self, "id")
 
@@ -1518,7 +1518,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="ipVersionAffinityMode")
     def ip_version_affinity_mode(self) -> _builtins.str:
         """
-        (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+        (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
         """
         return pulumi.get(self, "ip_version_affinity_mode")
 
@@ -1526,7 +1526,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="preserveClientIpEnabled")
     def preserve_client_ip_enabled(self) -> _builtins.bool:
         """
-        Indicates whether client address retention is enabled.
+        (Bool) Indicates whether client address retention is enabled.
         """
         return pulumi.get(self, "preserve_client_ip_enabled")
 
@@ -1534,7 +1534,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol used to forward requests to the backend servers.
+        (String) The protocol used to forward requests to the backend servers.
         """
         return pulumi.get(self, "protocol")
 
@@ -1542,7 +1542,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="relatedLoadBalancerIds")
     def related_load_balancer_ids(self) -> Sequence[_builtins.str]:
         """
-        The NLB instance.
+        (List) The NLB instance.
         """
         return pulumi.get(self, "related_load_balancer_ids")
 
@@ -1558,7 +1558,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter
     def scheduler(self) -> _builtins.str:
         """
-        The routing algorithm.
+        (String) The routing algorithm.
         """
         return pulumi.get(self, "scheduler")
 
@@ -1566,7 +1566,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="serverCount")
     def server_count(self) -> _builtins.int:
         """
-        The number of server groups associated with the NLB instance.
+        (Int) The number of server groups associated with the NLB instance.
         """
         return pulumi.get(self, "server_count")
 
@@ -1574,7 +1574,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="serverGroupName")
     def server_group_name(self) -> _builtins.str:
         """
-        The name of the server group.
+        (String) The name of the server group.
         """
         return pulumi.get(self, "server_group_name")
 
@@ -1606,7 +1606,7 @@ class GetServerGroupsGroupResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC to which the server group belongs.
+        (String) The ID of the VPC to which the server group belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1627,18 +1627,18 @@ class GetServerGroupsGroupHealthCheckResult(dict):
                  http_check_method: _builtins.str,
                  unhealthy_threshold: _builtins.int):
         """
-        :param _builtins.int health_check_connect_port: The backend port that is used for health checks.
-        :param _builtins.int health_check_connect_timeout: The maximum timeout period of a health check response.
-        :param _builtins.str health_check_domain: The domain name that is used for health checks.
-        :param _builtins.bool health_check_enabled: Specifies whether to enable health checks.
-        :param Sequence[_builtins.str] health_check_http_codes: The HTTP status codes returned for health checks.
-        :param _builtins.str health_check_http_version: (Available since v1.274.0) The HTTP protocol version for health checks.
-        :param _builtins.int health_check_interval: The interval between two consecutive health checks.
-        :param _builtins.str health_check_type: The protocol that is used for health checks.
-        :param _builtins.str health_check_url: The path to which health check requests are sent.
-        :param _builtins.int healthy_threshold: The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
-        :param _builtins.str http_check_method: The HTTP method that is used for health checks.
-        :param _builtins.int unhealthy_threshold: The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+        :param _builtins.int health_check_connect_port: (Int) The backend port that is used for health checks.
+        :param _builtins.int health_check_connect_timeout: (Int) The maximum timeout period of a health check response.
+        :param _builtins.str health_check_domain: (String) The domain name that is used for health checks.
+        :param _builtins.bool health_check_enabled: (Bool) Specifies whether to enable health checks.
+        :param Sequence[_builtins.str] health_check_http_codes: (List) The HTTP status codes returned for health checks.
+        :param _builtins.str health_check_http_version: (String, Available since v1.274.0) The HTTP protocol version for health checks.
+        :param _builtins.int health_check_interval: (Int) The interval between two consecutive health checks.
+        :param _builtins.str health_check_type: (String) The protocol that is used for health checks.
+        :param _builtins.str health_check_url: (String) The path to which health check requests are sent.
+        :param _builtins.int healthy_threshold: (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+        :param _builtins.str http_check_method: (String) The HTTP method that is used for health checks.
+        :param _builtins.int unhealthy_threshold: (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
         """
         pulumi.set(__self__, "health_check_connect_port", health_check_connect_port)
         pulumi.set(__self__, "health_check_connect_timeout", health_check_connect_timeout)
@@ -1657,7 +1657,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckConnectPort")
     def health_check_connect_port(self) -> _builtins.int:
         """
-        The backend port that is used for health checks.
+        (Int) The backend port that is used for health checks.
         """
         return pulumi.get(self, "health_check_connect_port")
 
@@ -1665,7 +1665,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckConnectTimeout")
     def health_check_connect_timeout(self) -> _builtins.int:
         """
-        The maximum timeout period of a health check response.
+        (Int) The maximum timeout period of a health check response.
         """
         return pulumi.get(self, "health_check_connect_timeout")
 
@@ -1673,7 +1673,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckDomain")
     def health_check_domain(self) -> _builtins.str:
         """
-        The domain name that is used for health checks.
+        (String) The domain name that is used for health checks.
         """
         return pulumi.get(self, "health_check_domain")
 
@@ -1681,7 +1681,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckEnabled")
     def health_check_enabled(self) -> _builtins.bool:
         """
-        Specifies whether to enable health checks.
+        (Bool) Specifies whether to enable health checks.
         """
         return pulumi.get(self, "health_check_enabled")
 
@@ -1689,7 +1689,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckHttpCodes")
     def health_check_http_codes(self) -> Sequence[_builtins.str]:
         """
-        The HTTP status codes returned for health checks.
+        (List) The HTTP status codes returned for health checks.
         """
         return pulumi.get(self, "health_check_http_codes")
 
@@ -1697,7 +1697,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckHttpVersion")
     def health_check_http_version(self) -> _builtins.str:
         """
-        (Available since v1.274.0) The HTTP protocol version for health checks.
+        (String, Available since v1.274.0) The HTTP protocol version for health checks.
         """
         return pulumi.get(self, "health_check_http_version")
 
@@ -1705,7 +1705,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> _builtins.int:
         """
-        The interval between two consecutive health checks.
+        (Int) The interval between two consecutive health checks.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -1713,7 +1713,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> _builtins.str:
         """
-        The protocol that is used for health checks.
+        (String) The protocol that is used for health checks.
         """
         return pulumi.get(self, "health_check_type")
 
@@ -1721,7 +1721,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthCheckUrl")
     def health_check_url(self) -> _builtins.str:
         """
-        The path to which health check requests are sent.
+        (String) The path to which health check requests are sent.
         """
         return pulumi.get(self, "health_check_url")
 
@@ -1729,7 +1729,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> _builtins.int:
         """
-        The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+        (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -1737,7 +1737,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="httpCheckMethod")
     def http_check_method(self) -> _builtins.str:
         """
-        The HTTP method that is used for health checks.
+        (String) The HTTP method that is used for health checks.
         """
         return pulumi.get(self, "http_check_method")
 
@@ -1745,7 +1745,7 @@ class GetServerGroupsGroupHealthCheckResult(dict):
     @pulumi.getter(name="unhealthyThreshold")
     def unhealthy_threshold(self) -> _builtins.int:
         """
-        The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+        (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
         """
         return pulumi.get(self, "unhealthy_threshold")
 
@@ -1757,9 +1757,9 @@ class GetZonesZoneResult(dict):
                  local_name: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of zone.
-        :param _builtins.str local_name: The local name.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str id: (String) The ID of zone.
+        :param _builtins.str local_name: (String) The local name.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "local_name", local_name)
@@ -1769,7 +1769,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of zone.
+        (String) The ID of zone.
         """
         return pulumi.get(self, "id")
 
@@ -1777,7 +1777,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        The local name.
+        (String) The local name.
         """
         return pulumi.get(self, "local_name")
 
@@ -1785,7 +1785,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 

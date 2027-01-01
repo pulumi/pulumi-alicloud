@@ -80,19 +80,19 @@ type BasicDefenseThreshold struct {
 
 	// Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
 	Bps pulumi.IntOutput `pulumi:"bps"`
-	// The type of the threshold to query. Valid values: `defense`,`blackhole`.
+	// The type of the threshold to query. Valid values: `defense`.
 	DdosType pulumi.StringOutput `pulumi:"ddosType"`
 	// The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// The Internet IP address.
 	InternetIp pulumi.StringOutput `pulumi:"internetIp"`
 	// Whether it is the system default threshold. Value:
 	IsAuto pulumi.BoolOutput `pulumi:"isAuto"`
-	// The maximum traffic scrubbing threshold. Unit: Mbit/s.
+	// (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
 	MaxBps pulumi.IntOutput `pulumi:"maxBps"`
-	// The maximum packet scrubbing threshold. Unit: pps.
+	// (Int) The maximum packet scrubbing threshold. Unit: pps.
 	MaxPps pulumi.IntOutput `pulumi:"maxPps"`
 	// The current message number cleaning threshold. Unit: pps.
 	Pps pulumi.IntOutput `pulumi:"pps"`
@@ -139,19 +139,19 @@ func GetBasicDefenseThreshold(ctx *pulumi.Context,
 type basicDefenseThresholdState struct {
 	// Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
 	Bps *int `pulumi:"bps"`
-	// The type of the threshold to query. Valid values: `defense`,`blackhole`.
+	// The type of the threshold to query. Valid values: `defense`.
 	DdosType *string `pulumi:"ddosType"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The Internet IP address.
 	InternetIp *string `pulumi:"internetIp"`
 	// Whether it is the system default threshold. Value:
 	IsAuto *bool `pulumi:"isAuto"`
-	// The maximum traffic scrubbing threshold. Unit: Mbit/s.
+	// (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
 	MaxBps *int `pulumi:"maxBps"`
-	// The maximum packet scrubbing threshold. Unit: pps.
+	// (Int) The maximum packet scrubbing threshold. Unit: pps.
 	MaxPps *int `pulumi:"maxPps"`
 	// The current message number cleaning threshold. Unit: pps.
 	Pps *int `pulumi:"pps"`
@@ -160,19 +160,19 @@ type basicDefenseThresholdState struct {
 type BasicDefenseThresholdState struct {
 	// Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
 	Bps pulumi.IntPtrInput
-	// The type of the threshold to query. Valid values: `defense`,`blackhole`.
+	// The type of the threshold to query. Valid values: `defense`.
 	DdosType pulumi.StringPtrInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
 	InstanceType pulumi.StringPtrInput
 	// The Internet IP address.
 	InternetIp pulumi.StringPtrInput
 	// Whether it is the system default threshold. Value:
 	IsAuto pulumi.BoolPtrInput
-	// The maximum traffic scrubbing threshold. Unit: Mbit/s.
+	// (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
 	MaxBps pulumi.IntPtrInput
-	// The maximum packet scrubbing threshold. Unit: pps.
+	// (Int) The maximum packet scrubbing threshold. Unit: pps.
 	MaxPps pulumi.IntPtrInput
 	// The current message number cleaning threshold. Unit: pps.
 	Pps pulumi.IntPtrInput
@@ -191,11 +191,11 @@ func BasicDefenseThresholdExists(ctx *pulumi.Context,
 type basicDefenseThresholdArgs struct {
 	// Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
 	Bps *int `pulumi:"bps"`
-	// The type of the threshold to query. Valid values: `defense`,`blackhole`.
+	// The type of the threshold to query. Valid values: `defense`.
 	DdosType string `pulumi:"ddosType"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
 	InstanceType string `pulumi:"instanceType"`
 	// The Internet IP address.
 	InternetIp *string `pulumi:"internetIp"`
@@ -209,11 +209,11 @@ type basicDefenseThresholdArgs struct {
 type BasicDefenseThresholdArgs struct {
 	// Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
 	Bps pulumi.IntPtrInput
-	// The type of the threshold to query. Valid values: `defense`,`blackhole`.
+	// The type of the threshold to query. Valid values: `defense`.
 	DdosType pulumi.StringInput
 	// The ID of the instance.
 	InstanceId pulumi.StringInput
-	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+	// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
 	InstanceType pulumi.StringInput
 	// The Internet IP address.
 	InternetIp pulumi.StringPtrInput
@@ -315,7 +315,7 @@ func (o BasicDefenseThresholdOutput) Bps() pulumi.IntOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.IntOutput { return v.Bps }).(pulumi.IntOutput)
 }
 
-// The type of the threshold to query. Valid values: `defense`,`blackhole`.
+// The type of the threshold to query. Valid values: `defense`.
 func (o BasicDefenseThresholdOutput) DdosType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.StringOutput { return v.DdosType }).(pulumi.StringOutput)
 }
@@ -325,7 +325,7 @@ func (o BasicDefenseThresholdOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+// The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
 func (o BasicDefenseThresholdOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
@@ -340,12 +340,12 @@ func (o BasicDefenseThresholdOutput) IsAuto() pulumi.BoolOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.BoolOutput { return v.IsAuto }).(pulumi.BoolOutput)
 }
 
-// The maximum traffic scrubbing threshold. Unit: Mbit/s.
+// (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
 func (o BasicDefenseThresholdOutput) MaxBps() pulumi.IntOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.IntOutput { return v.MaxBps }).(pulumi.IntOutput)
 }
 
-// The maximum packet scrubbing threshold. Unit: pps.
+// (Int) The maximum packet scrubbing threshold. Unit: pps.
 func (o BasicDefenseThresholdOutput) MaxPps() pulumi.IntOutput {
 	return o.ApplyT(func(v *BasicDefenseThreshold) pulumi.IntOutput { return v.MaxPps }).(pulumi.IntOutput)
 }

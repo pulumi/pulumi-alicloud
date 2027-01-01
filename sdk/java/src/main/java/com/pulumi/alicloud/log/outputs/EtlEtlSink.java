@@ -26,8 +26,6 @@ public final class EtlEtlSink {
     /**
      * @return LogETL datasets.
      * 
-     * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
-     * 
      */
     private @Nullable List<String> datasets;
     /**
@@ -88,8 +86,6 @@ public final class EtlEtlSink {
     }
     /**
      * @return LogETL datasets.
-     * 
-     * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
      * 
      */
     public List<String> datasets() {

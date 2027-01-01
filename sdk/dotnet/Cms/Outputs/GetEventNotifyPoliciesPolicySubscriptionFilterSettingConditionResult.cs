@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionResult
     {
         /// <summary>
-        /// The filter field.
+        /// (String) The filter field.
         /// </summary>
         public readonly string Field;
         /// <summary>
-        /// The filter operator.
+        /// (String) The filter operator.
         /// </summary>
         public readonly string Op;
         /// <summary>
-        /// The filter value.
+        /// (String) The filter value.
         /// </summary>
         public readonly string Value;
 

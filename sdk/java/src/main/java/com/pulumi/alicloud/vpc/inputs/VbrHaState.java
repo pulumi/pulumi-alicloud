@@ -17,14 +17,14 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
     public static final VbrHaState Empty = new VbrHaState();
 
     /**
-     * The creation time of the VBR.
+     * (String) The creation time of the VBR.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the VBR.
+     * @return (String) The creation time of the VBR.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -33,7 +33,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      * 
      */
     @Import(name="description")
@@ -41,7 +41,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -83,14 +83,14 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the region to which the VBR belongs.
+     * (String) The ID of the region to which the VBR belongs.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region to which the VBR belongs.
+     * @return (String) The ID of the region to which the VBR belongs.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -98,14 +98,14 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status of VBR switching Group
+     * (String) Status of VBR switching Group
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of VBR switching Group
+     * @return (String) Status of VBR switching Group
      * 
      */
     public Optional<Output<String>> status() {
@@ -174,7 +174,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the VBR.
+         * @param createTime (String) The creation time of the VBR.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the VBR.
+         * @param createTime (String) The creation time of the VBR.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param description The description of the VBR switching group.
-         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param description The description of the VBR switching group.
-         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region to which the VBR belongs.
+         * @param regionId (String) The ID of the region to which the VBR belongs.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region to which the VBR belongs.
+         * @param regionId (String) The ID of the region to which the VBR belongs.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status of VBR switching Group
+         * @param status (String) Status of VBR switching Group
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class VbrHaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status of VBR switching Group
+         * @param status (String) Status of VBR switching Group
          * 
          * @return builder
          * 

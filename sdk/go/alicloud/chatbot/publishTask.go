@@ -14,7 +14,7 @@ import (
 
 // Provides a Chatbot Publish Task resource.
 //
-// For information about Chatbot Publish Task and how to use it, see [What is Publish Task](https://help.aliyun.com/document_detail/433996.html).
+// For information about Chatbot Publish Task and how to use it, see [CreateInstancePublishTask API](https://next.api.alibabacloud.com/document/Chatbot/2022-04-08/CreateInstancePublishTask).
 //
 // > **NOTE:** Available since v1.203.0.
 //
@@ -67,13 +67,13 @@ type PublishTask struct {
 	AgentKey pulumi.StringOutput `pulumi:"agentKey"`
 	// The type of the publishing unit. Please use the CreateInstancePublishTask API to publish the robot.
 	BizType pulumi.StringOutput `pulumi:"bizType"`
-	// UTC time of task creation
+	// (String) UTC time of task creation
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Additional release information. Currently supported: If the BizType is faq, enter the category Id in this field to indicate that only the knowledge under these categories is published.
 	DataIdLists pulumi.StringArrayOutput `pulumi:"dataIdLists"`
-	// UTC time for task modification
+	// (String) UTC time for task modification
 	ModifyTime pulumi.StringOutput `pulumi:"modifyTime"`
-	// The status of the task.
+	// (String) The status of the task.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -114,13 +114,13 @@ type publishTaskState struct {
 	AgentKey *string `pulumi:"agentKey"`
 	// The type of the publishing unit. Please use the CreateInstancePublishTask API to publish the robot.
 	BizType *string `pulumi:"bizType"`
-	// UTC time of task creation
+	// (String) UTC time of task creation
 	CreateTime *string `pulumi:"createTime"`
 	// Additional release information. Currently supported: If the BizType is faq, enter the category Id in this field to indicate that only the knowledge under these categories is published.
 	DataIdLists []string `pulumi:"dataIdLists"`
-	// UTC time for task modification
+	// (String) UTC time for task modification
 	ModifyTime *string `pulumi:"modifyTime"`
-	// The status of the task.
+	// (String) The status of the task.
 	Status *string `pulumi:"status"`
 }
 
@@ -129,13 +129,13 @@ type PublishTaskState struct {
 	AgentKey pulumi.StringPtrInput
 	// The type of the publishing unit. Please use the CreateInstancePublishTask API to publish the robot.
 	BizType pulumi.StringPtrInput
-	// UTC time of task creation
+	// (String) UTC time of task creation
 	CreateTime pulumi.StringPtrInput
 	// Additional release information. Currently supported: If the BizType is faq, enter the category Id in this field to indicate that only the knowledge under these categories is published.
 	DataIdLists pulumi.StringArrayInput
-	// UTC time for task modification
+	// (String) UTC time for task modification
 	ModifyTime pulumi.StringPtrInput
-	// The status of the task.
+	// (String) The status of the task.
 	Status pulumi.StringPtrInput
 }
 
@@ -265,7 +265,7 @@ func (o PublishTaskOutput) BizType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublishTask) pulumi.StringOutput { return v.BizType }).(pulumi.StringOutput)
 }
 
-// UTC time of task creation
+// (String) UTC time of task creation
 func (o PublishTaskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublishTask) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -275,12 +275,12 @@ func (o PublishTaskOutput) DataIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *PublishTask) pulumi.StringArrayOutput { return v.DataIdLists }).(pulumi.StringArrayOutput)
 }
 
-// UTC time for task modification
+// (String) UTC time for task modification
 func (o PublishTaskOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublishTask) pulumi.StringOutput { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// The status of the task.
+// (String) The status of the task.
 func (o PublishTaskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublishTask) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

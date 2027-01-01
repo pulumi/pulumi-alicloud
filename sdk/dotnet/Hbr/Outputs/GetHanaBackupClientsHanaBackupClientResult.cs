@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetHanaBackupClientsHanaBackupClientResult
     {
         /// <summary>
-        /// The alert settings.
+        /// (String) The alert settings.
         /// </summary>
         public readonly string AlertSetting;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Hbr.Outputs
         /// </summary>
         public readonly string ClientId;
         /// <summary>
-        /// The name of the backup client.
+        /// (String) The name of the backup client.
         /// </summary>
         public readonly string ClientName;
         /// <summary>
-        /// The type of the backup client.
+        /// (String) The type of the backup client.
         /// </summary>
         public readonly string ClientType;
         /// <summary>
-        /// The version number of the backup client.
+        /// (String) The version number of the backup client.
         /// </summary>
         public readonly string ClientVersion;
         /// <summary>
@@ -38,23 +38,23 @@ namespace Pulumi.AliCloud.Hbr.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The id of the Hana Backup Client. It formats as `&lt;vault_id&gt;:&lt;client_id&gt;`.
+        /// (String) The id of the Hana Backup Client. It formats as `&lt;vault_id&gt;:&lt;client_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the ECS instance.
+        /// (String) The name of the ECS instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The maximum version number of the backup client.
+        /// (String) The maximum version number of the backup client.
         /// </summary>
         public readonly string MaxVersion;
         /// <summary>
-        /// The network type.
+        /// (String) The network type.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
@@ -62,11 +62,11 @@ namespace Pulumi.AliCloud.Hbr.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The status information.
+        /// (String) The status information.
         /// </summary>
         public readonly string StatusMessage;
         /// <summary>
-        /// Indicates whether data is transmitted over HTTPS.
+        /// (Bool) Indicates whether data is transmitted over HTTPS.
         /// </summary>
         public readonly bool UseHttps;
         /// <summary>

@@ -69,42 +69,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:rds/rdsServiceLinkedRole:RdsServiceLinkedRole")
 public class RdsServiceLinkedRole extends com.pulumi.resources.CustomResource {
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      * 
      */
     @Export(name="roleId", refs={String.class}, tree="[0]")
     private Output<String> roleId;
 
     /**
-     * @return The ID of the role.
+     * @return (String) The ID of the role.
      * 
      */
     public Output<String> roleId() {
         return this.roleId;
     }
     /**
-     * The name of the role.
+     * (String) The name of the role.
      * 
      */
     @Export(name="roleName", refs={String.class}, tree="[0]")
     private Output<String> roleName;
 
     /**
-     * @return The name of the role.
+     * @return (String) The name of the role.
      * 
      */
     public Output<String> roleName() {

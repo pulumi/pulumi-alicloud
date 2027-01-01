@@ -115,19 +115,20 @@ export class Remediation extends pulumi.CustomResource {
      */
     declare public readonly configRuleId: pulumi.Output<string>;
     /**
-     * Execution type, valid values: `Manual`, `Automatic`.
+     * Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      */
     declare public readonly invokeType: pulumi.Output<string>;
     /**
-     * Remediation parameter.
+     * The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      */
     declare public readonly params: pulumi.Output<string>;
     /**
-     * Remediation ID.
+     * (String) Remediation ID.
      */
     declare public /*out*/ readonly remediationId: pulumi.Output<string>;
     /**
-     * Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      */
     declare public readonly remediationSourceType: pulumi.Output<string>;
     /**
@@ -200,19 +201,20 @@ export interface RemediationState {
      */
     configRuleId?: pulumi.Input<string | undefined>;
     /**
-     * Execution type, valid values: `Manual`, `Automatic`.
+     * Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      */
     invokeType?: pulumi.Input<string | undefined>;
     /**
-     * Remediation parameter.
+     * The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      */
     params?: pulumi.Input<string | undefined>;
     /**
-     * Remediation ID.
+     * (String) Remediation ID.
      */
     remediationId?: pulumi.Input<string | undefined>;
     /**
-     * Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      */
     remediationSourceType?: pulumi.Input<string | undefined>;
     /**
@@ -236,15 +238,16 @@ export interface RemediationArgs {
      */
     configRuleId: pulumi.Input<string>;
     /**
-     * Execution type, valid values: `Manual`, `Automatic`.
+     * Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      */
     invokeType: pulumi.Input<string>;
     /**
-     * Remediation parameter.
+     * The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      */
     params: pulumi.Input<string>;
     /**
-     * Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      */
     remediationSourceType?: pulumi.Input<string | undefined>;
     /**

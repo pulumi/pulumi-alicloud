@@ -30,14 +30,14 @@ public final class BucketPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Json-formatted authorization policies for buckets.
+     * The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      * 
      */
     @Import(name="policy", required=true)
     private Output<String> policy;
 
     /**
-     * @return Json-formatted authorization policies for buckets.
+     * @return The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      * 
      */
     public Output<String> policy() {
@@ -91,7 +91,7 @@ public final class BucketPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policy Json-formatted authorization policies for buckets.
+         * @param policy The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class BucketPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policy Json-formatted authorization policies for buckets.
+         * @param policy The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
          * 
          * @return builder
          * 

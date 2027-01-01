@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetSharedTargetsTargetResult
     {
         /// <summary>
-        /// The ID of the Shared Target.
+        /// (String) The ID of the Shared Target.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the Shared Target.
+        /// (String) The ID of the Shared Target.
         /// </summary>
         public readonly string TargetId;
 

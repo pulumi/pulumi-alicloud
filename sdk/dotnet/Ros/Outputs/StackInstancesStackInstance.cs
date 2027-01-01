@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class StackInstancesStackInstance
     {
         /// <summary>
-        /// The Alibaba Cloud account ID where the stack instance is deployed.
+        /// (String) The Alibaba Cloud account ID where the stack instance is deployed.
         /// </summary>
         public readonly string? AccountId;
         /// <summary>
-        /// The timestamp when drift detection was last performed.
+        /// (String) The timestamp when drift detection was last performed.
         /// </summary>
         public readonly string? DriftDetectionTime;
         /// <summary>
-        /// The ID of the last operation performed on this stack instance.
+        /// (String) The ID of the last operation performed on this stack instance.
         /// </summary>
         public readonly string? LastOperationId;
         /// <summary>
-        /// The Resource Directory folder ID (if applicable).
+        /// (String) The Resource Directory folder ID (if applicable).
         /// </summary>
         public readonly string? RdFolderId;
         /// <summary>
-        /// The region ID where the stack instance is deployed.
+        /// (String) The region ID where the stack instance is deployed.
         /// </summary>
         public readonly string? RegionId;
         /// <summary>
-        /// The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+        /// (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
         /// </summary>
         public readonly string? StackDriftStatus;
         /// <summary>
-        /// The ID of the stack group to which this instance belongs.
+        /// (String) The ID of the stack group to which this instance belongs.
         /// </summary>
         public readonly string? StackGroupId;
         /// <summary>
-        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         public readonly string? StackGroupName;
         /// <summary>
-        /// The ID of the underlying stack.
+        /// (String) The ID of the underlying stack.
         /// </summary>
         public readonly string? StackId;
         /// <summary>
-        /// The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+        /// (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The reason for the current status of the stack instance.
+        /// (String) The reason for the current status of the stack instance.
         /// </summary>
         public readonly string? StatusReason;
 

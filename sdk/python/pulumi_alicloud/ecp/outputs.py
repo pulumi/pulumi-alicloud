@@ -31,11 +31,12 @@ class GetInstanceTypesInstanceTypeResult(dict):
                  name: _builtins.str,
                  name_en: _builtins.str):
         """
-        :param _builtins.int cpu_core_count: The cpu core count of the current instance type.
-        :param _builtins.str default_resolution: The default resolution of the current instance type.
-        :param _builtins.str instance_type: The list of available instance type.
-        :param _builtins.str name: The name of the current instance type.
-        :param _builtins.str name_en: The English name of the current instance type.
+        :param _builtins.int cpu_core_count: (Int) The cpu core count of the current instance type.
+        :param _builtins.str default_resolution: (String) The default resolution of the current instance type.
+        :param _builtins.str instance_type: (String) The list of available instance type.
+        :param _builtins.str instance_type_family: (String) The family of the current instance type.
+        :param _builtins.str name: (String) The name of the current instance type.
+        :param _builtins.str name_en: (String) The English name of the current instance type.
         """
         pulumi.set(__self__, "cpu_core_count", cpu_core_count)
         pulumi.set(__self__, "default_resolution", default_resolution)
@@ -48,7 +49,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="cpuCoreCount")
     def cpu_core_count(self) -> _builtins.int:
         """
-        The cpu core count of the current instance type.
+        (Int) The cpu core count of the current instance type.
         """
         return pulumi.get(self, "cpu_core_count")
 
@@ -56,7 +57,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="defaultResolution")
     def default_resolution(self) -> _builtins.str:
         """
-        The default resolution of the current instance type.
+        (String) The default resolution of the current instance type.
         """
         return pulumi.get(self, "default_resolution")
 
@@ -64,20 +65,23 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The list of available instance type.
+        (String) The list of available instance type.
         """
         return pulumi.get(self, "instance_type")
 
     @_builtins.property
     @pulumi.getter(name="instanceTypeFamily")
     def instance_type_family(self) -> _builtins.str:
+        """
+        (String) The family of the current instance type.
+        """
         return pulumi.get(self, "instance_type_family")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the current instance type.
+        (String) The name of the current instance type.
         """
         return pulumi.get(self, "name")
 
@@ -85,7 +89,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="nameEn")
     def name_en(self) -> _builtins.str:
         """
-        The English name of the current instance type.
+        (String) The English name of the current instance type.
         """
         return pulumi.get(self, "name_en")
 
@@ -101,6 +105,8 @@ class GetInstancesInstanceResult(dict):
                  instance_type: _builtins.str,
                  key_pair_name: _builtins.str,
                  payment_type: _builtins.str,
+                 private_ip: _builtins.str,
+                 public_ip: _builtins.str,
                  resolution: _builtins.str,
                  security_group_id: _builtins.str,
                  status: _builtins.str,
@@ -108,19 +114,26 @@ class GetInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str description: Instance Description.
-        :param _builtins.str id: The ID of the Instance.
+        :param _builtins.str description: (String) Instance Description.
+        :param _builtins.str id: (String) The ID of the Instance.
         :param _builtins.str image_id: The ID Of The Image.
-        :param _builtins.str instance_id: InstanceId.
-        :param _builtins.str instance_name: Instance Name.
+        :param _builtins.str instance_id: (String) InstanceId.
+        :param _builtins.str instance_name: The name of the instance. It must be 2 to 128 characters in length and must start with an
+               uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+               half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+               the instance.
         :param _builtins.str instance_type: Instance Type.
-        :param _builtins.str key_pair_name: The Key Name.
+        :param _builtins.str key_pair_name: The name of the key pair of the mobile phone instance.
         :param _builtins.str payment_type: The payment type.Valid values: `PayAsYouGo`,`Subscription`
-        :param _builtins.str resolution: Resolution.
-        :param _builtins.str security_group_id: Security Group ID.
-        :param _builtins.str status: Instance Status.
-        :param _builtins.str vnc_url: VNC login address.
-        :param _builtins.str vswitch_id: The vswitch id.
+        :param _builtins.str private_ip: (String, Available since v2.5.0) The private IP address of the instance.
+        :param _builtins.str public_ip: (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        :param _builtins.str resolution: The selected resolution for the cloud mobile phone instance.
+        :param _builtins.str security_group_id: (String) Security Group ID.
+        :param _builtins.str status: Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+               .
+        :param _builtins.str vnc_url: (String) VNC login address.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: The zone ID of the ECP instance.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -130,6 +143,8 @@ class GetInstancesInstanceResult(dict):
         pulumi.set(__self__, "instance_type", instance_type)
         pulumi.set(__self__, "key_pair_name", key_pair_name)
         pulumi.set(__self__, "payment_type", payment_type)
+        pulumi.set(__self__, "private_ip", private_ip)
+        pulumi.set(__self__, "public_ip", public_ip)
         pulumi.set(__self__, "resolution", resolution)
         pulumi.set(__self__, "security_group_id", security_group_id)
         pulumi.set(__self__, "status", status)
@@ -141,7 +156,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Instance Description.
+        (String) Instance Description.
         """
         return pulumi.get(self, "description")
 
@@ -149,7 +164,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -165,7 +180,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        InstanceId.
+        (String) InstanceId.
         """
         return pulumi.get(self, "instance_id")
 
@@ -173,7 +188,10 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        Instance Name.
+        The name of the instance. It must be 2 to 128 characters in length and must start with an
+        uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+        half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+        the instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -189,7 +207,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
         """
-        The Key Name.
+        The name of the key pair of the mobile phone instance.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -202,10 +220,26 @@ class GetInstancesInstanceResult(dict):
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> _builtins.str:
+        """
+        (String, Available since v2.5.0) The private IP address of the instance.
+        """
+        return pulumi.get(self, "private_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="publicIp")
+    def public_ip(self) -> _builtins.str:
+        """
+        (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        """
+        return pulumi.get(self, "public_ip")
+
+    @_builtins.property
     @pulumi.getter
     def resolution(self) -> _builtins.str:
         """
-        Resolution.
+        The selected resolution for the cloud mobile phone instance.
         """
         return pulumi.get(self, "resolution")
 
@@ -213,7 +247,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        Security Group ID.
+        (String) Security Group ID.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -221,7 +255,8 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance Status.
+        Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+        .
         """
         return pulumi.get(self, "status")
 
@@ -229,7 +264,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vncUrl")
     def vnc_url(self) -> _builtins.str:
         """
-        VNC login address.
+        (String) VNC login address.
         """
         return pulumi.get(self, "vnc_url")
 
@@ -237,13 +272,16 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
+        """
+        The zone ID of the ECP instance.
+        """
         return pulumi.get(self, "zone_id")
 
 
@@ -254,9 +292,9 @@ class GetKeyPairsPairResult(dict):
                  key_pair_finger_print: _builtins.str,
                  key_pair_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Key Pair. Its value is same as Queue Name.
+        :param _builtins.str id: (String) The ID of the Key Pair. Its value is same as Queue Name.
         :param _builtins.str key_pair_finger_print: The Private Key of the Fingerprint.
-        :param _builtins.str key_pair_name: The Key Name.
+        :param _builtins.str key_pair_name: (String) The Key Name.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "key_pair_finger_print", key_pair_finger_print)
@@ -266,7 +304,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Key Pair. Its value is same as Queue Name.
+        (String) The ID of the Key Pair. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -282,7 +320,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
         """
-        The Key Name.
+        (String) The Key Name.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -292,7 +330,7 @@ class GetZonesZoneResult(dict):
     def __init__(__self__, *,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str zone_id: String to filter results by zone id.
+        :param _builtins.str zone_id: (String) String to filter results by zone id.
         """
         pulumi.set(__self__, "zone_id", zone_id)
 
@@ -300,7 +338,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        String to filter results by zone id.
+        (String) String to filter results by zone id.
         """
         return pulumi.get(self, "zone_id")
 

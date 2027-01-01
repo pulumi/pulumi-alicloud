@@ -16,37 +16,37 @@ import java.util.Objects;
 @CustomType
 public final class GetDbClustersCluster {
     /**
-     * @return Alibaba Cloud account Id.
+     * @return (String) Alibaba Cloud account Id.
      * 
      */
     private String aliUid;
     /**
-     * @return The ID of the business process flow.
+     * @return (String) The ID of the business process flow.
      * 
      */
     private String bid;
     /**
-     * @return Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+     * @return (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
      * 
      */
     private String category;
     /**
-     * @return The Commodity Code of the DBCluster.
+     * @return (String) The Commodity Code of the DBCluster.
      * 
      */
     private String commodityCode;
     /**
-     * @return Connection string.
+     * @return (String) Connection string.
      * 
      */
     private String connectionString;
     /**
-     * @return The control version of the DBCluster.
+     * @return (String) The control version of the DBCluster.
      * 
      */
     private String controlVersion;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
@@ -60,99 +60,103 @@ public final class GetDbClustersCluster {
      * 
      */
     private String dbClusterDescription;
+    /**
+     * @return (String) The ID of the DBCluster.
+     * 
+     */
     private String dbClusterId;
     /**
-     * @return The DBCluster network type.
+     * @return (String) The DBCluster network type.
      * 
      */
     private String dbClusterNetworkType;
     /**
-     * @return The DBCluster type.
+     * @return (String) The DBCluster type.
      * 
      */
     private String dbClusterType;
     /**
-     * @return The node class of the DBCluster.
+     * @return (String) The node class of the DBCluster.
      * 
      */
     private String dbNodeClass;
     /**
-     * @return The node count of the DBCluster.
+     * @return (String) The node count of the DBCluster.
      * 
      */
     private String dbNodeCount;
     /**
-     * @return The node storage of the DBCluster.
+     * @return (String) The node storage of the DBCluster.
      * 
      */
     private String dbNodeStorage;
     /**
-     * @return Key management service KMS key ID.
+     * @return (String) Key management service KMS key ID.
      * 
      */
     private String encryptionKey;
     /**
-     * @return Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+     * @return (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
      * 
      */
     private String encryptionType;
     /**
-     * @return The Engine of the DBCluster.
+     * @return (String) The Engine of the DBCluster.
      * 
      */
     private String engine;
     /**
-     * @return The engine version of the DBCluster.
+     * @return (String) The engine version of the DBCluster.
      * 
      */
     private String engineVersion;
     /**
-     * @return The expiration time of the DBCluster.
+     * @return (String) The expiration time of the DBCluster.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The DBCluster id.
      * 
      */
     private String id;
     /**
-     * @return If the instance has expired.
+     * @return (String) If the instance has expired.
      * 
      */
     private String isExpired;
     /**
-     * @return The lock mode of the DBCluster.
+     * @return (String) The lock mode of the DBCluster.
      * 
      */
     private String lockMode;
     /**
-     * @return Lock reason of the DBCluster.
+     * @return (String) Lock reason of the DBCluster.
      * 
      */
     private String lockReason;
     /**
-     * @return Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+     * @return (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
      * 
      */
     private String maintainTime;
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return Connection port.
+     * @return (Int) Connection port.
      * 
      */
     private Integer port;
     /**
-     * @return A public IP address for the connection.
+     * @return (String) A public IP address for the connection.
      * 
      */
     private String publicConnectionString;
     /**
-     * @return Public network port.
+     * @return (String) Public network port.
      * 
      */
     private String publicPort;
@@ -162,96 +166,96 @@ public final class GetDbClustersCluster {
      */
     private List<GetDbClustersClusterScaleOutStatus> scaleOutStatuses;
     /**
-     * @return The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+     * @return The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
      * 
      */
     private String status;
     /**
-     * @return Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
+     * @return (String) Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
      * 
      */
     private String storageType;
     /**
-     * @return Support fallback scheme.
+     * @return (Int) Support fallback scheme.
      * 
      */
     private Integer supportBackup;
     /**
-     * @return The system supports http port number.
+     * @return (Bool) The system supports http port number.
      * 
      */
     private Boolean supportHttpsPort;
     /**
-     * @return Supports Mysql, and those of the ports.
+     * @return (Bool) Supports Mysql, and those of the ports.
      * 
      */
     private Boolean supportMysqlPort;
     /**
-     * @return Virtual Private Cloud (VPC cloud instance ID.
+     * @return (String) Virtual Private Cloud (VPC cloud instance ID.
      * 
      */
     private String vpcCloudInstanceId;
     /**
-     * @return The VPC ID of the DBCluster.
+     * @return (String) The VPC ID of the DBCluster.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id of the DBCluster.
+     * @return (String) The vswitch id of the DBCluster.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID of the DBCluster.
+     * @return (String) The zone ID of the DBCluster.
      * 
      */
     private String zoneId;
 
     private GetDbClustersCluster() {}
     /**
-     * @return Alibaba Cloud account Id.
+     * @return (String) Alibaba Cloud account Id.
      * 
      */
     public String aliUid() {
         return this.aliUid;
     }
     /**
-     * @return The ID of the business process flow.
+     * @return (String) The ID of the business process flow.
      * 
      */
     public String bid() {
         return this.bid;
     }
     /**
-     * @return Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+     * @return (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The Commodity Code of the DBCluster.
+     * @return (String) The Commodity Code of the DBCluster.
      * 
      */
     public String commodityCode() {
         return this.commodityCode;
     }
     /**
-     * @return Connection string.
+     * @return (String) Connection string.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The control version of the DBCluster.
+     * @return (String) The control version of the DBCluster.
      * 
      */
     public String controlVersion() {
         return this.controlVersion;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
@@ -271,137 +275,141 @@ public final class GetDbClustersCluster {
     public String dbClusterDescription() {
         return this.dbClusterDescription;
     }
+    /**
+     * @return (String) The ID of the DBCluster.
+     * 
+     */
     public String dbClusterId() {
         return this.dbClusterId;
     }
     /**
-     * @return The DBCluster network type.
+     * @return (String) The DBCluster network type.
      * 
      */
     public String dbClusterNetworkType() {
         return this.dbClusterNetworkType;
     }
     /**
-     * @return The DBCluster type.
+     * @return (String) The DBCluster type.
      * 
      */
     public String dbClusterType() {
         return this.dbClusterType;
     }
     /**
-     * @return The node class of the DBCluster.
+     * @return (String) The node class of the DBCluster.
      * 
      */
     public String dbNodeClass() {
         return this.dbNodeClass;
     }
     /**
-     * @return The node count of the DBCluster.
+     * @return (String) The node count of the DBCluster.
      * 
      */
     public String dbNodeCount() {
         return this.dbNodeCount;
     }
     /**
-     * @return The node storage of the DBCluster.
+     * @return (String) The node storage of the DBCluster.
      * 
      */
     public String dbNodeStorage() {
         return this.dbNodeStorage;
     }
     /**
-     * @return Key management service KMS key ID.
+     * @return (String) Key management service KMS key ID.
      * 
      */
     public String encryptionKey() {
         return this.encryptionKey;
     }
     /**
-     * @return Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+     * @return (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
      * 
      */
     public String encryptionType() {
         return this.encryptionType;
     }
     /**
-     * @return The Engine of the DBCluster.
+     * @return (String) The Engine of the DBCluster.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The engine version of the DBCluster.
+     * @return (String) The engine version of the DBCluster.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The expiration time of the DBCluster.
+     * @return (String) The expiration time of the DBCluster.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The DBCluster id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return If the instance has expired.
+     * @return (String) If the instance has expired.
      * 
      */
     public String isExpired() {
         return this.isExpired;
     }
     /**
-     * @return The lock mode of the DBCluster.
+     * @return (String) The lock mode of the DBCluster.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return Lock reason of the DBCluster.
+     * @return (String) Lock reason of the DBCluster.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+     * @return (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
      * 
      */
     public String maintainTime() {
         return this.maintainTime;
     }
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Connection port.
+     * @return (Int) Connection port.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return A public IP address for the connection.
+     * @return (String) A public IP address for the connection.
      * 
      */
     public String publicConnectionString() {
         return this.publicConnectionString;
     }
     /**
-     * @return Public network port.
+     * @return (String) Public network port.
      * 
      */
     public String publicPort() {
@@ -415,63 +423,63 @@ public final class GetDbClustersCluster {
         return this.scaleOutStatuses;
     }
     /**
-     * @return The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+     * @return The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
+     * @return (String) Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
      * 
      */
     public String storageType() {
         return this.storageType;
     }
     /**
-     * @return Support fallback scheme.
+     * @return (Int) Support fallback scheme.
      * 
      */
     public Integer supportBackup() {
         return this.supportBackup;
     }
     /**
-     * @return The system supports http port number.
+     * @return (Bool) The system supports http port number.
      * 
      */
     public Boolean supportHttpsPort() {
         return this.supportHttpsPort;
     }
     /**
-     * @return Supports Mysql, and those of the ports.
+     * @return (Bool) Supports Mysql, and those of the ports.
      * 
      */
     public Boolean supportMysqlPort() {
         return this.supportMysqlPort;
     }
     /**
-     * @return Virtual Private Cloud (VPC cloud instance ID.
+     * @return (String) Virtual Private Cloud (VPC cloud instance ID.
      * 
      */
     public String vpcCloudInstanceId() {
         return this.vpcCloudInstanceId;
     }
     /**
-     * @return The VPC ID of the DBCluster.
+     * @return (String) The VPC ID of the DBCluster.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id of the DBCluster.
+     * @return (String) The vswitch id of the DBCluster.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID of the DBCluster.
+     * @return (String) The zone ID of the DBCluster.
      * 
      */
     public String zoneId() {

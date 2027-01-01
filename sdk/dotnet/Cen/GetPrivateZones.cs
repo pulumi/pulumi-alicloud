@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Private Zones available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Private Zones available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Private Zones available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Cen
         public string CenId { get; set; } = null!;
 
         /// <summary>
-        /// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+        /// The service region is the target region of the PrivateZone service accessed through CEN.
         /// </summary>
         [Input("hostRegionId")]
         public string? HostRegionId { get; set; }
@@ -137,8 +137,8 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
-        /// **NOTE:** Before 1.162.0, each element same as `AccessRegionId`.
-        /// * ` HostRegionId  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+        /// 
+        /// &gt; **NOTE:** Before 1.162.0, each element same as `AccessRegionId`.
         /// </summary>
         public List<string> Ids
         {
@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+        /// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string> CenId { get; set; } = null!;
 
         /// <summary>
-        /// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+        /// The service region is the target region of the PrivateZone service accessed through CEN.
         /// </summary>
         [Input("hostRegionId")]
         public Input<string>? HostRegionId { get; set; }
@@ -183,8 +183,8 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
-        /// **NOTE:** Before 1.162.0, each element same as `AccessRegionId`.
-        /// * ` HostRegionId  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+        /// 
+        /// &gt; **NOTE:** Before 1.162.0, each element same as `AccessRegionId`.
         /// </summary>
         public InputList<string> Ids
         {
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+        /// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -215,11 +215,11 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetPrivateZonesResult
     {
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+        /// (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
         /// </summary>
         public readonly string? HostRegionId;
         /// <summary>
@@ -227,17 +227,16 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
-        /// **NOTE:** Before 1.162.0, each element same as `AccessRegionId`.
+        /// (List) A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the PrivateZone service.
+        /// (String) The status of the PrivateZone service.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of CEN private zones. Each element contains the following attributes:
+        /// A list of CEN private zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPrivateZonesZoneResult> Zones;
 

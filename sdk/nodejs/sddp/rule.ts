@@ -96,19 +96,25 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly category: pulumi.Output<number>;
     /**
-     * The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+     *
+     * > **NOTE:** From version 1.222.0, `content` can be modified.
      */
     declare public readonly content: pulumi.Output<string>;
     /**
-     * The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * The type of the content in the sensitive data detection rule.
+     *
+     * > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      */
     declare public readonly contentCategory: pulumi.Output<string>;
     /**
-     * The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+     * (Int) The type of the sensitive data detection rule.
      */
     declare public /*out*/ readonly customType: pulumi.Output<number>;
     /**
-     * The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * The description of the rule.
+     *
+     * > **NOTE:** From version 1.222.0, `description` cannot be modified.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -128,7 +134,9 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly riskLevelId: pulumi.Output<string | undefined>;
     /**
-     * The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * The name of the sensitive data detection rule.
+     *
+     * > **NOTE:** From version 1.222.0, `ruleName` can be modified.
      */
     declare public readonly ruleName: pulumi.Output<string>;
     /**
@@ -136,7 +144,9 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly ruleType: pulumi.Output<number | undefined>;
     /**
-     * The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * The statistical expression.
+     *
+     * > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      */
     declare public readonly statExpress: pulumi.Output<string | undefined>;
     /**
@@ -144,7 +154,9 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<number>;
     /**
-     * The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * The code of the service to which the sensitive data detection rule is applied.
+     *
+     * > **NOTE:** From version 1.222.0, `target` cannot be modified.
      */
     declare public readonly target: pulumi.Output<string | undefined>;
     /**
@@ -221,19 +233,25 @@ export interface RuleState {
      */
     category?: pulumi.Input<number | undefined>;
     /**
-     * The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+     *
+     * > **NOTE:** From version 1.222.0, `content` can be modified.
      */
     content?: pulumi.Input<string | undefined>;
     /**
-     * The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * The type of the content in the sensitive data detection rule.
+     *
+     * > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      */
     contentCategory?: pulumi.Input<string | undefined>;
     /**
-     * The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+     * (Int) The type of the sensitive data detection rule.
      */
     customType?: pulumi.Input<number | undefined>;
     /**
-     * The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * The description of the rule.
+     *
+     * > **NOTE:** From version 1.222.0, `description` cannot be modified.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -253,7 +271,9 @@ export interface RuleState {
      */
     riskLevelId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * The name of the sensitive data detection rule.
+     *
+     * > **NOTE:** From version 1.222.0, `ruleName` can be modified.
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
@@ -261,7 +281,9 @@ export interface RuleState {
      */
     ruleType?: pulumi.Input<number | undefined>;
     /**
-     * The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * The statistical expression.
+     *
+     * > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      */
     statExpress?: pulumi.Input<string | undefined>;
     /**
@@ -269,7 +291,9 @@ export interface RuleState {
      */
     status?: pulumi.Input<number | undefined>;
     /**
-     * The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * The code of the service to which the sensitive data detection rule is applied.
+     *
+     * > **NOTE:** From version 1.222.0, `target` cannot be modified.
      */
     target?: pulumi.Input<string | undefined>;
     /**
@@ -287,15 +311,21 @@ export interface RuleArgs {
      */
     category: pulumi.Input<number>;
     /**
-     * The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+     *
+     * > **NOTE:** From version 1.222.0, `content` can be modified.
      */
     content: pulumi.Input<string>;
     /**
-     * The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * The type of the content in the sensitive data detection rule.
+     *
+     * > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      */
     contentCategory?: pulumi.Input<string | undefined>;
     /**
-     * The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * The description of the rule.
+     *
+     * > **NOTE:** From version 1.222.0, `description` cannot be modified.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -315,7 +345,9 @@ export interface RuleArgs {
      */
     riskLevelId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * The name of the sensitive data detection rule.
+     *
+     * > **NOTE:** From version 1.222.0, `ruleName` can be modified.
      */
     ruleName: pulumi.Input<string>;
     /**
@@ -323,7 +355,9 @@ export interface RuleArgs {
      */
     ruleType?: pulumi.Input<number | undefined>;
     /**
-     * The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * The statistical expression.
+     *
+     * > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      */
     statExpress?: pulumi.Input<string | undefined>;
     /**
@@ -331,7 +365,9 @@ export interface RuleArgs {
      */
     status?: pulumi.Input<number | undefined>;
     /**
-     * The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * The code of the service to which the sensitive data detection rule is applied.
+     *
+     * > **NOTE:** From version 1.222.0, `target` cannot be modified.
      */
     target?: pulumi.Input<string | undefined>;
     /**

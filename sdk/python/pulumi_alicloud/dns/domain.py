@@ -84,8 +84,8 @@ class _DomainState:
         """
         Input properties used for looking up and filtering Domain resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: A list of the dns server name.
-        :param pulumi.Input[_builtins.str] domain_id: The domain ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: (Set) A list of the dns server name.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The domain ID.
         :param pulumi.Input[_builtins.str] group_id: Id of the group in which the domain will add. If not supplied, then use default group.
         :param pulumi.Input[_builtins.str] name: Name of the domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the dns belongs.
@@ -105,7 +105,7 @@ class _DomainState:
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of the dns server name.
+        (Set) A list of the dns server name.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -117,7 +117,7 @@ class _DomainState:
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain ID.
+        (String) The domain ID.
         """
         return pulumi.get(self, "domain_id")
 
@@ -304,8 +304,8 @@ class Domain(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: A list of the dns server name.
-        :param pulumi.Input[_builtins.str] domain_id: The domain ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: (Set) A list of the dns server name.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The domain ID.
         :param pulumi.Input[_builtins.str] group_id: Id of the group in which the domain will add. If not supplied, then use default group.
         :param pulumi.Input[_builtins.str] name: Name of the domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the dns belongs.
@@ -341,7 +341,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of the dns server name.
+        (Set) A list of the dns server name.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -349,7 +349,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain ID.
+        (String) The domain ID.
         """
         return pulumi.get(self, "domain_id")
 

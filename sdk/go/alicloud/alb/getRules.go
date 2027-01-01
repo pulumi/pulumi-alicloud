@@ -215,6 +215,8 @@ func GetRules(ctx *pulumi.Context, args *GetRulesArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getRules.
 type GetRulesArgs struct {
+	// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+	Direction *string `pulumi:"direction"`
 	// A list of Rule IDs.
 	Ids []string `pulumi:"ids"`
 	// The listener ids.
@@ -233,19 +235,21 @@ type GetRulesArgs struct {
 
 // A collection of values returned by getRules.
 type GetRulesResult struct {
+	// (String, Available since v2.7.0) The direction of the forwarding rule.
+	Direction *string `pulumi:"direction"`
 	// The provider-assigned unique ID for this managed resource.
 	Id              string   `pulumi:"id"`
 	Ids             []string `pulumi:"ids"`
 	ListenerIds     []string `pulumi:"listenerIds"`
 	LoadBalancerIds []string `pulumi:"loadBalancerIds"`
 	NameRegex       *string  `pulumi:"nameRegex"`
-	// A list of Rule names.
+	// (List) A list of Rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	RuleIds    []string `pulumi:"ruleIds"`
-	// A list of Alb Rules. Each element contains the following attributes:
+	// A list of Alb Rules.
 	Rules []GetRulesRule `pulumi:"rules"`
-	// The status of the forwarding rule.
+	// (String) The status of the forwarding rule.
 	Status *string `pulumi:"status"`
 }
 
@@ -256,6 +260,8 @@ func GetRulesOutput(ctx *pulumi.Context, args GetRulesOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getRules.
 type GetRulesOutputArgs struct {
+	// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
 	// A list of Rule IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The listener ids.
@@ -291,6 +297,11 @@ func (o GetRulesResultOutput) ToGetRulesResultOutputWithContext(ctx context.Cont
 	return o
 }
 
+// (String, Available since v2.7.0) The direction of the forwarding rule.
+func (o GetRulesResultOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetRulesResult) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
 // The provider-assigned unique ID for this managed resource.
 func (o GetRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesResult) string { return v.Id }).(pulumi.StringOutput)
@@ -312,7 +323,7 @@ func (o GetRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Rule names.
+// (List) A list of Rule names.
 func (o GetRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -325,12 +336,12 @@ func (o GetRulesResultOutput) RuleIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.RuleIds }).(pulumi.StringArrayOutput)
 }
 
-// A list of Alb Rules. Each element contains the following attributes:
+// A list of Alb Rules.
 func (o GetRulesResultOutput) Rules() GetRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []GetRulesRule { return v.Rules }).(GetRulesRuleArrayOutput)
 }
 
-// The status of the forwarding rule.
+// (String) The status of the forwarding rule.
 func (o GetRulesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

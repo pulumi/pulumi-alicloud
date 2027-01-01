@@ -13,110 +13,110 @@ import java.util.Objects;
 @CustomType
 public final class GetStackGroupsGroup {
     /**
-     * @return The name of the RAM administrator role assumed by ROS.
+     * @return (String) The name of the RAM administrator role assumed by ROS.
      * 
      */
     private String administrationRoleName;
     /**
-     * @return The description of the stack group.
+     * @return (String) The description of the stack group.
      * 
      */
     private String description;
     /**
-     * @return The name of the RAM execution role assumed by the administrator role.
+     * @return (String) The name of the RAM execution role assumed by the administrator role.
      * 
      */
     private String executionRoleName;
     /**
-     * @return The ID of the Stack Group.
+     * @return (String) The ID of the Stack Group.
      * 
      */
     private String id;
     /**
-     * @return The parameters.
+     * @return The parameters. See `parameters` below.
      * 
      */
     private List<GetStackGroupsGroupParameter> parameters;
     /**
-     * @return The id of Stack Group.
+     * @return (String) The id of Stack Group.
      * 
      */
     private String stackGroupId;
     /**
-     * @return The name of the stack group..
+     * @return (String) The name of the stack group..
      * 
      */
     private String stackGroupName;
     /**
-     * @return The status of Stack Group.
+     * @return The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
      * 
      */
     private String status;
     /**
-     * @return The structure that contains the template body.
+     * @return (String) The structure that contains the template body.
      * 
      */
     private String templateBody;
 
     private GetStackGroupsGroup() {}
     /**
-     * @return The name of the RAM administrator role assumed by ROS.
+     * @return (String) The name of the RAM administrator role assumed by ROS.
      * 
      */
     public String administrationRoleName() {
         return this.administrationRoleName;
     }
     /**
-     * @return The description of the stack group.
+     * @return (String) The description of the stack group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The name of the RAM execution role assumed by the administrator role.
+     * @return (String) The name of the RAM execution role assumed by the administrator role.
      * 
      */
     public String executionRoleName() {
         return this.executionRoleName;
     }
     /**
-     * @return The ID of the Stack Group.
+     * @return (String) The ID of the Stack Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The parameters.
+     * @return The parameters. See `parameters` below.
      * 
      */
     public List<GetStackGroupsGroupParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return The id of Stack Group.
+     * @return (String) The id of Stack Group.
      * 
      */
     public String stackGroupId() {
         return this.stackGroupId;
     }
     /**
-     * @return The name of the stack group..
+     * @return (String) The name of the stack group..
      * 
      */
     public String stackGroupName() {
         return this.stackGroupName;
     }
     /**
-     * @return The status of Stack Group.
+     * @return The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The structure that contains the template body.
+     * @return (String) The structure that contains the template body.
      * 
      */
     public String templateBody() {

@@ -138,7 +138,7 @@ namespace Pulumi.AliCloud
         public readonly string Id;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Msc Sub Subscriptions. Each element contains the following attributes:
+        /// A list of Msc Sub Subscriptions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMscSubSubscriptionsSubscriptionResult> Subscriptions;
 

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshEndpointResult
     {
         /// <summary>
-        /// The internal address of the API Server.
+        /// (String) The internal address of the API Server.
         /// </summary>
         public readonly string IntranetApiServerEndpoint;
         /// <summary>
-        /// The internal address of the Istio Pilot.
+        /// (String) The internal address of the Istio Pilot.
         /// </summary>
         public readonly string IntranetPilotEndpoint;
         /// <summary>
-        /// The public address of the API Server.
+        /// (String) The public address of the API Server.
         /// </summary>
         public readonly string PublicApiServerEndpoint;
         /// <summary>
-        /// The public address of the Istio Pilot.
+        /// (String) The public address of the Istio Pilot.
         /// </summary>
         public readonly string PublicPilotEndpoint;
 

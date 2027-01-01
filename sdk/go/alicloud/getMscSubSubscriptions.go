@@ -62,7 +62,7 @@ type GetMscSubSubscriptionsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Msc Sub Subscriptions. Each element contains the following attributes:
+	// A list of Msc Sub Subscriptions.
 	Subscriptions []GetMscSubSubscriptionsSubscription `pulumi:"subscriptions"`
 }
 
@@ -105,7 +105,7 @@ func (o GetMscSubSubscriptionsResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetMscSubSubscriptionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Msc Sub Subscriptions. Each element contains the following attributes:
+// A list of Msc Sub Subscriptions.
 func (o GetMscSubSubscriptionsResultOutput) Subscriptions() GetMscSubSubscriptionsSubscriptionArrayOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsResult) []GetMscSubSubscriptionsSubscription { return v.Subscriptions }).(GetMscSubSubscriptionsSubscriptionArrayOutput)
 }

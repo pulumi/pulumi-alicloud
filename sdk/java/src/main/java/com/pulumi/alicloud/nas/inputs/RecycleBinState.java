@@ -47,14 +47,14 @@ public final class RecycleBinState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the recycle bin.
+     * (String) The status of the recycle bin.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the recycle bin.
+     * @return (String) The status of the recycle bin.
      * 
      */
     public Optional<Output<String>> status() {
@@ -130,7 +130,7 @@ public final class RecycleBinState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the recycle bin.
+         * @param status (String) The status of the recycle bin.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class RecycleBinState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the recycle bin.
+         * @param status (String) The status of the recycle bin.
          * 
          * @return builder
          * 

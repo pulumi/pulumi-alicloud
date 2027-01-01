@@ -20,12 +20,12 @@ public final class ServerGroupServer {
      */
     private Integer port;
     /**
-     * @return The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+     * @return The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
      * 
      */
     private List<String> serverIds;
     /**
-     * @return Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+     * @return Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
      * 
      */
     private @Nullable String type;
@@ -44,14 +44,14 @@ public final class ServerGroupServer {
         return this.port;
     }
     /**
-     * @return The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+     * @return The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
      * 
      */
     public List<String> serverIds() {
         return this.serverIds;
     }
     /**
-     * @return Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+     * @return Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
      * 
      */
     public Optional<String> type() {

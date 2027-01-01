@@ -51,7 +51,7 @@ class GetIntegrationExportersResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Prometheus instance.
+        (String) The ID of the Prometheus instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -72,7 +72,7 @@ class GetIntegrationExportersResult:
     @pulumi.getter(name="integrationExporters")
     def integration_exporters(self) -> Sequence['outputs.GetIntegrationExportersIntegrationExporterResult']:
         """
-        A list of Integration Exporters. Each element contains the following attributes:
+        A list of Integration Exporters.
         """
         return pulumi.get(self, "integration_exporters")
 
@@ -80,7 +80,7 @@ class GetIntegrationExportersResult:
     @pulumi.getter(name="integrationType")
     def integration_type(self) -> _builtins.str:
         """
-        The type of prometheus integration.
+        (String) The type of prometheus integration.
         """
         return pulumi.get(self, "integration_type")
 
@@ -112,7 +112,7 @@ def get_integration_exporters(cluster_id: Optional[_builtins.str] = None,
     """
     This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.203.0+.
+    > **NOTE:** Available since v1.203.0+.
 
     ## Example Usage
 
@@ -131,7 +131,7 @@ def get_integration_exporters(cluster_id: Optional[_builtins.str] = None,
 
     :param _builtins.str cluster_id: The ID of the Prometheus instance.
     :param Sequence[_builtins.str] ids: A list of Integration Exporter IDs.
-    :param _builtins.str integration_type: The type of prometheus integration.
+    :param _builtins.str integration_type: The type of prometheus integration. Supported values:
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
@@ -157,7 +157,7 @@ def get_integration_exporters_output(cluster_id: pulumi.Input[Optional[_builtins
     """
     This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.203.0+.
+    > **NOTE:** Available since v1.203.0+.
 
     ## Example Usage
 
@@ -176,7 +176,7 @@ def get_integration_exporters_output(cluster_id: pulumi.Input[Optional[_builtins
 
     :param _builtins.str cluster_id: The ID of the Prometheus instance.
     :param Sequence[_builtins.str] ids: A list of Integration Exporter IDs.
-    :param _builtins.str integration_type: The type of prometheus integration.
+    :param _builtins.str integration_type: The type of prometheus integration. Supported values:
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()

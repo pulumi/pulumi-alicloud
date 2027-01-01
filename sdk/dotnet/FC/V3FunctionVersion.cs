@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.FC
     public partial class V3FunctionVersion : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -94,13 +94,13 @@ namespace Pulumi.AliCloud.FC
         public Output<string> FunctionName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Update time
+        /// (String, Available since v1.234.0) Update time
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
 
         /// <summary>
-        /// Function Version
+        /// (String) Function Version
         /// </summary>
         [Output("versionId")]
         public Output<string> VersionId { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3FunctionVersionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -190,13 +190,13 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? FunctionName { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Update time
+        /// (String, Available since v1.234.0) Update time
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
 
         /// <summary>
-        /// Function Version
+        /// (String) Function Version
         /// </summary>
         [Input("versionId")]
         public Input<string>? VersionId { get; set; }

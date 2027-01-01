@@ -123,16 +123,16 @@ export interface GetGroupsArgs {
  */
 export interface GetGroupsResult {
     /**
-     * The ID of the desktop group.
+     * (String) The ID of the desktop group.
      */
     readonly desktopGroupId?: string;
     /**
-     * The name of the desktop group.
+     * (String) The name of the desktop group.
      */
     readonly desktopGroupName?: string;
     readonly enableDetails?: boolean;
     /**
-     * A list of Desktop Group Entries. Each element contains the following attributes:
+     * A list of Desktop Group Entries.
      */
     readonly groups: outputs.ecddesktop.GetGroupsGroup[];
     /**
@@ -140,16 +140,16 @@ export interface GetGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of Desktop Group IDs.
+     * (List) A list of Desktop Group IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Desktop Groups.
+     * (List) A list of name of Desktop Groups.
      */
     readonly names: string[];
     /**
-     * The ID of the office network.
+     * (String) The ID of the office network.
      */
     readonly officeSiteId?: string;
     readonly outputFile?: string;

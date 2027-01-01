@@ -111,28 +111,36 @@ public class SupabaseProject extends com.pulumi.resources.CustomResource {
         return this.accountPassword;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * cloud disk performance level
+     * The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      * 
      */
     @Export(name="diskPerformanceLevel", refs={String.class}, tree="[0]")
     private Output<String> diskPerformanceLevel;
 
     /**
-     * @return cloud disk performance level
+     * @return The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      * 
      */
     public Output<String> diskPerformanceLevel() {
@@ -159,28 +167,28 @@ public class SupabaseProject extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
-     * The performance level of the Supabase instance.
+     * The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      * 
      */
     @Export(name="projectSpec", refs={String.class}, tree="[0]")
     private Output<String> projectSpec;
 
     /**
-     * @return The performance level of the Supabase instance.
+     * @return The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      * 
      */
     public Output<String> projectSpec() {
         return this.projectSpec;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -201,14 +209,14 @@ public class SupabaseProject extends com.pulumi.resources.CustomResource {
         return this.securityIpLists;
     }
     /**
-     * The status of the Supabase instance.
+     * (String) The status of the Supabase instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Supabase instance.
+     * @return (String) The status of the Supabase instance.
      * 
      */
     public Output<String> status() {

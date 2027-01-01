@@ -114,20 +114,20 @@ type GetEnvironmentsArgs struct {
 
 // A collection of values returned by getEnvironments.
 type GetEnvironmentsResult struct {
-	// The type of the environment instance.
+	// (String) The type of the environment instance.
 	EnvironmentType *string `pulumi:"environmentType"`
-	// A list of ARMS Environments. Each element contains the following attributes:
+	// A list of ARMS Environments.
 	Environments []GetEnvironmentsEnvironment `pulumi:"environments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of ARMS Environment names.
+	// (List) A list of ARMS Environment names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The tags of the environment resource.
+	// (Map) The tags of the environment resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -171,12 +171,12 @@ func (o GetEnvironmentsResultOutput) ToGetEnvironmentsResultOutputWithContext(ct
 	return o
 }
 
-// The type of the environment instance.
+// (String) The type of the environment instance.
 func (o GetEnvironmentsResultOutput) EnvironmentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) *string { return v.EnvironmentType }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Environments. Each element contains the following attributes:
+// A list of ARMS Environments.
 func (o GetEnvironmentsResultOutput) Environments() GetEnvironmentsEnvironmentArrayOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) []GetEnvironmentsEnvironment { return v.Environments }).(GetEnvironmentsEnvironmentArrayOutput)
 }
@@ -194,7 +194,7 @@ func (o GetEnvironmentsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Environment names.
+// (List) A list of ARMS Environment names.
 func (o GetEnvironmentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -203,12 +203,12 @@ func (o GetEnvironmentsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetEnvironmentsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the environment resource.
+// (Map) The tags of the environment resource.
 func (o GetEnvironmentsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

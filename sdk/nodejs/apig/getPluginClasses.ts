@@ -76,7 +76,7 @@ export interface GetPluginClassesArgs {
  */
 export interface GetPluginClassesResult {
     /**
-     * A list of Plugin Class. Each element contains the following attributes:
+     * A list of Plugin Class.
      */
     readonly classes: outputs.apig.GetPluginClassesClass[];
     readonly enableDetails?: boolean;
@@ -87,12 +87,12 @@ export interface GetPluginClassesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Plugin Classes.
+     * (List) A list of name of Plugin Classes.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+     * (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
      */
     readonly type?: string;
 }

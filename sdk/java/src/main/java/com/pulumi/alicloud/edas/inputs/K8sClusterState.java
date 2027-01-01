@@ -17,7 +17,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
     public static final K8sClusterState Empty = new K8sClusterState();
 
     /**
-     * The import status of cluster:
+     * (Int) The import status of cluster:
      * `1`: success.
      * `2`: failed.
      * `3`: importing.
@@ -28,7 +28,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> clusterImportStatus;
 
     /**
-     * @return The import status of cluster:
+     * @return (Int) The import status of cluster:
      * `1`: success.
      * `2`: failed.
      * `3`: importing.
@@ -40,14 +40,14 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the cluster that you want to create.
+     * (String) The name of the cluster that you want to create.
      * 
      */
     @Import(name="clusterName")
     private @Nullable Output<String> clusterName;
 
     /**
-     * @return The name of the cluster that you want to create.
+     * @return (String) The name of the cluster that you want to create.
      * 
      */
     public Optional<Output<String>> clusterName() {
@@ -55,14 +55,14 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+     * (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
      * 
      */
     @Import(name="clusterType")
     private @Nullable Output<Integer> clusterType;
 
     /**
-     * @return The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+     * @return (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
      * 
      */
     public Optional<Output<Integer>> clusterType() {
@@ -100,14 +100,14 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     @Import(name="networkMode")
     private @Nullable Output<Integer> networkMode;
 
     /**
-     * @return The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * @return (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     public Optional<Output<Integer>> networkMode() {
@@ -115,14 +115,14 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * @return (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -160,7 +160,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterImportStatus The import status of cluster:
+         * @param clusterImportStatus (Int) The import status of cluster:
          * `1`: success.
          * `2`: failed.
          * `3`: importing.
@@ -175,7 +175,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterImportStatus The import status of cluster:
+         * @param clusterImportStatus (Int) The import status of cluster:
          * `1`: success.
          * `2`: failed.
          * `3`: importing.
@@ -189,7 +189,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterName The name of the cluster that you want to create.
+         * @param clusterName (String) The name of the cluster that you want to create.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterName The name of the cluster that you want to create.
+         * @param clusterName (String) The name of the cluster that you want to create.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+         * @param clusterType (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+         * @param clusterType (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkMode The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+         * @param networkMode (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkMode The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+         * @param networkMode (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the Virtual Private Cloud (VPC) for the cluster.
+         * @param vpcId (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class K8sClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the Virtual Private Cloud (VPC) for the cluster.
+         * @param vpcId (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
          * 
          * @return builder
          * 

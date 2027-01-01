@@ -67,6 +67,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Edas Instance Cluster Attachment can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:edas/instanceClusterAttachment:InstanceClusterAttachment example <id>
+ * ```
  */
 export class InstanceClusterAttachment extends pulumi.CustomResource {
     /**
@@ -112,11 +120,11 @@ export class InstanceClusterAttachment extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+     * (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
      */
     declare public /*out*/ readonly clusterMemberIds: pulumi.Output<{[key: string]: string}>;
     /**
-     * The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+     * (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
      */
     declare public /*out*/ readonly ecuMap: pulumi.Output<{[key: string]: string}>;
     /**
@@ -124,7 +132,7 @@ export class InstanceClusterAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceIds: pulumi.Output<string[]>;
     /**
-     * The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+     * (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
      */
     declare public /*out*/ readonly statusMap: pulumi.Output<{[key: string]: number}>;
 
@@ -174,11 +182,11 @@ export interface InstanceClusterAttachmentState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+     * (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
      */
     clusterMemberIds?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+     * (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
      */
     ecuMap?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -186,7 +194,7 @@ export interface InstanceClusterAttachmentState {
      */
     instanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+     * (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
      */
     statusMap?: pulumi.Input<{[key: string]: pulumi.Input<number>} | undefined>;
 }

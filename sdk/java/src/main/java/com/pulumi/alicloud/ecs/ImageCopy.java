@@ -127,12 +127,6 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
- * ## Attributes Reference0
- * 
- *  The following attributes are exported:
- * 
- * * `id` - ID of the image.
- * 
  * ## Import
  * 
  * image can be imported using the id, e.g.
@@ -144,21 +138,33 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="alicloud:ecs/imageCopy:ImageCopy")
 public class ImageCopy extends com.pulumi.resources.CustomResource {
+    /**
+     * Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
     @Export(name="deleteAutoSnapshot", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deleteAutoSnapshot;
 
+    /**
+     * @return Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
     public Output<Optional<Boolean>> deleteAutoSnapshot() {
         return Codegen.optional(this.deleteAutoSnapshot);
     }
     /**
-     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * @return The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      * 
      */
     public Output<Optional<String>> description() {
@@ -197,14 +203,14 @@ public class ImageCopy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.force);
     }
     /**
-     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      * 
      */
     @Export(name="imageName", refs={String.class}, tree="[0]")
     private Output<String> imageName;
 
     /**
-     * @return The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * @return The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      * 
      */
     public Output<String> imageName() {
@@ -225,6 +231,8 @@ public class ImageCopy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsKeyId);
     }
     /**
+     * Attribute `name` has been deprecated, please use `imageName` instead.
+     * 
      * @deprecated Attribute &#39;name&#39; has been deprecated from version 1.69.0. Use `imageName` instead.
      * 
      */
@@ -232,6 +240,10 @@ public class ImageCopy extends com.pulumi.resources.CustomResource {
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
+    /**
+     * @return Attribute `name` has been deprecated, please use `imageName` instead.
+     * 
+     */
     public Output<String> name() {
         return this.name;
     }

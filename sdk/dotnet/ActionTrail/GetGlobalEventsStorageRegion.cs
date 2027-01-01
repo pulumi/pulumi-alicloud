@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.201.0+.
+        /// &gt; **NOTE:** Available since v1.201.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.201.0+.
+        /// &gt; **NOTE:** Available since v1.201.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.201.0+.
+        /// &gt; **NOTE:** Available since v1.201.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -107,6 +107,9 @@ namespace Pulumi.AliCloud.ActionTrail
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) Global Events Storage Region.
+        /// </summary>
         public readonly string StorageRegion;
 
         [OutputConstructor]

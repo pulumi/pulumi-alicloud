@@ -138,7 +138,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The list of all databases. Separate databases with commas (,). Field &#39;total_databases&#39; has been deprecated from provider version 1.223.1.
+     * The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      * 
      * @deprecated Field &#39;total_databases&#39; has been deprecated from version 1.223.1 and it will be removed in the future version.
      * 
@@ -148,7 +148,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> totalDatabases;
 
     /**
-     * @return The list of all databases. Separate databases with commas (,). Field &#39;total_databases&#39; has been deprecated from provider version 1.223.1.
+     * @return The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      * 
      * @deprecated Field &#39;total_databases&#39; has been deprecated from version 1.223.1 and it will be removed in the future version.
      * 
@@ -159,7 +159,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The list of all dictionaries. Separate dictionaries with commas (,). Field &#39;total_dictionaries&#39; has been deprecated from provider version 1.223.1.
+     * The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      * 
      * @deprecated Field &#39;total_dictionaries&#39; has been deprecated from version 1.223.1 and it will be removed in the future version.
      * 
@@ -169,7 +169,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> totalDictionaries;
 
     /**
-     * @return The list of all dictionaries. Separate dictionaries with commas (,). Field &#39;total_dictionaries&#39; has been deprecated from provider version 1.223.1.
+     * @return The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      * 
      * @deprecated Field &#39;total_dictionaries&#39; has been deprecated from version 1.223.1 and it will be removed in the future version.
      * 
@@ -397,7 +397,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param totalDatabases The list of all databases. Separate databases with commas (,). Field &#39;total_databases&#39; has been deprecated from provider version 1.223.1.
+         * @param totalDatabases The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param totalDatabases The list of all databases. Separate databases with commas (,). Field &#39;total_databases&#39; has been deprecated from provider version 1.223.1.
+         * @param totalDatabases The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param totalDictionaries The list of all dictionaries. Separate dictionaries with commas (,). Field &#39;total_dictionaries&#39; has been deprecated from provider version 1.223.1.
+         * @param totalDictionaries The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
          * 
          * @return builder
          * 
@@ -438,7 +438,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param totalDictionaries The list of all dictionaries. Separate dictionaries with commas (,). Field &#39;total_dictionaries&#39; has been deprecated from provider version 1.223.1.
+         * @param totalDictionaries The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
          * 
          * @return builder
          * 

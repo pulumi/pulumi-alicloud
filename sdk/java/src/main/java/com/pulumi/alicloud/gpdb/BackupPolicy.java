@@ -153,14 +153,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/backupPolicy:BackupPolicy")
 public class BackupPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * Data backup retention days.
+     * Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      * 
      */
     @Export(name="backupRetentionPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> backupRetentionPeriod;
 
     /**
-     * @return Data backup retention days.
+     * @return Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      * 
      */
     public Output<Integer> backupRetentionPeriod() {
@@ -168,6 +168,7 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The instance ID.
+     * 
      * &gt; **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      * 
      */
@@ -176,6 +177,7 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The instance ID.
+     * 
      * &gt; **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      * 
      */
@@ -201,28 +203,28 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.enableRecoveryPoint;
     }
     /**
-     * Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     @Export(name="preferredBackupPeriod", refs={String.class}, tree="[0]")
     private Output<String> preferredBackupPeriod;
 
     /**
-     * @return Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * @return Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     public Output<String> preferredBackupPeriod() {
@@ -243,22 +245,14 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.preferredBackupTime;
     }
     /**
-     * Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * Recovery point frequency. Supported values:
      * 
      */
     @Export(name="recoveryPointPeriod", refs={String.class}, tree="[0]")
     private Output<String> recoveryPointPeriod;
 
     /**
-     * @return Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * @return Recovery point frequency. Supported values:
      * 
      */
     public Output<String> recoveryPointPeriod() {

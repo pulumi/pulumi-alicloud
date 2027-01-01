@@ -35,11 +35,11 @@ class AnycastEipAddressAttachmentArgs:
         :param pulumi.Input[_builtins.str] bind_instance_id: The ID of the cloud resource instance to be bound.
         :param pulumi.Input[_builtins.str] bind_instance_region_id: The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
         :param pulumi.Input[_builtins.str] bind_instance_type: The type of the cloud resource instance to be bound. Value:
-               - **SlbInstance**: a private network SLB instance.
-               - **NetworkInterface**: ENI.
+               - `SlbInstance`: a private network SLB instance.
+               - `NetworkInterface`: ENI.
         :param pulumi.Input[_builtins.str] association_mode: Binding mode, value:
-               - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-               - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+               - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+               - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         :param pulumi.Input[Sequence[pulumi.Input['AnycastEipAddressAttachmentPopLocationArgs']]] pop_locations: The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `pop_locations` below.
         :param pulumi.Input[_builtins.str] private_ip_address: The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
         """
@@ -95,8 +95,8 @@ class AnycastEipAddressAttachmentArgs:
     def bind_instance_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the cloud resource instance to be bound. Value:
-        - **SlbInstance**: a private network SLB instance.
-        - **NetworkInterface**: ENI.
+        - `SlbInstance`: a private network SLB instance.
+        - `NetworkInterface`: ENI.
         """
         return pulumi.get(self, "bind_instance_type")
 
@@ -109,8 +109,8 @@ class AnycastEipAddressAttachmentArgs:
     def association_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Binding mode, value:
-        - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-        - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+        - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+        - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         """
         return pulumi.get(self, "association_mode")
 
@@ -160,17 +160,17 @@ class _AnycastEipAddressAttachmentState:
 
         :param pulumi.Input[_builtins.str] anycast_id: The ID of the Anycast EIP instance.
         :param pulumi.Input[_builtins.str] association_mode: Binding mode, value:
-               - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-               - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+               - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+               - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         :param pulumi.Input[_builtins.str] bind_instance_id: The ID of the cloud resource instance to be bound.
         :param pulumi.Input[_builtins.str] bind_instance_region_id: The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
         :param pulumi.Input[_builtins.str] bind_instance_type: The type of the cloud resource instance to be bound. Value:
-               - **SlbInstance**: a private network SLB instance.
-               - **NetworkInterface**: ENI.
-        :param pulumi.Input[_builtins.str] bind_time: Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+               - `SlbInstance`: a private network SLB instance.
+               - `NetworkInterface`: ENI.
+        :param pulumi.Input[_builtins.str] bind_time: (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
         :param pulumi.Input[Sequence[pulumi.Input['AnycastEipAddressAttachmentPopLocationArgs']]] pop_locations: The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `pop_locations` below.
         :param pulumi.Input[_builtins.str] private_ip_address: The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
-        :param pulumi.Input[_builtins.str] status: The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
         """
         if anycast_id is not None:
             pulumi.set(__self__, "anycast_id", anycast_id)
@@ -208,8 +208,8 @@ class _AnycastEipAddressAttachmentState:
     def association_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Binding mode, value:
-        - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-        - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+        - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+        - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         """
         return pulumi.get(self, "association_mode")
 
@@ -246,8 +246,8 @@ class _AnycastEipAddressAttachmentState:
     def bind_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the cloud resource instance to be bound. Value:
-        - **SlbInstance**: a private network SLB instance.
-        - **NetworkInterface**: ENI.
+        - `SlbInstance`: a private network SLB instance.
+        - `NetworkInterface`: ENI.
         """
         return pulumi.get(self, "bind_instance_type")
 
@@ -259,7 +259,7 @@ class _AnycastEipAddressAttachmentState:
     @pulumi.getter(name="bindTime")
     def bind_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+        (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
         """
         return pulumi.get(self, "bind_time")
 
@@ -295,7 +295,7 @@ class _AnycastEipAddressAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+        (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
         """
         return pulumi.get(self, "status")
 
@@ -368,7 +368,7 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
 
         Multiple Usage
 
-        > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default * *. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
+        > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default**. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
 
         ```python
         import pulumi
@@ -457,13 +457,13 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] anycast_id: The ID of the Anycast EIP instance.
         :param pulumi.Input[_builtins.str] association_mode: Binding mode, value:
-               - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-               - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+               - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+               - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         :param pulumi.Input[_builtins.str] bind_instance_id: The ID of the cloud resource instance to be bound.
         :param pulumi.Input[_builtins.str] bind_instance_region_id: The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
         :param pulumi.Input[_builtins.str] bind_instance_type: The type of the cloud resource instance to be bound. Value:
-               - **SlbInstance**: a private network SLB instance.
-               - **NetworkInterface**: ENI.
+               - `SlbInstance`: a private network SLB instance.
+               - `NetworkInterface`: ENI.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AnycastEipAddressAttachmentPopLocationArgs', 'AnycastEipAddressAttachmentPopLocationArgsDict', 'outputs.AnycastEipAddressAttachmentPopLocation']]]] pop_locations: The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `pop_locations` below.
         :param pulumi.Input[_builtins.str] private_ip_address: The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
         """
@@ -523,7 +523,7 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
 
         Multiple Usage
 
-        > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default * *. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
+        > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default**. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
 
         ```python
         import pulumi
@@ -684,17 +684,17 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] anycast_id: The ID of the Anycast EIP instance.
         :param pulumi.Input[_builtins.str] association_mode: Binding mode, value:
-               - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-               - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+               - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+               - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         :param pulumi.Input[_builtins.str] bind_instance_id: The ID of the cloud resource instance to be bound.
         :param pulumi.Input[_builtins.str] bind_instance_region_id: The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
         :param pulumi.Input[_builtins.str] bind_instance_type: The type of the cloud resource instance to be bound. Value:
-               - **SlbInstance**: a private network SLB instance.
-               - **NetworkInterface**: ENI.
-        :param pulumi.Input[_builtins.str] bind_time: Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+               - `SlbInstance`: a private network SLB instance.
+               - `NetworkInterface`: ENI.
+        :param pulumi.Input[_builtins.str] bind_time: (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AnycastEipAddressAttachmentPopLocationArgs', 'AnycastEipAddressAttachmentPopLocationArgsDict', 'outputs.AnycastEipAddressAttachmentPopLocation']]]] pop_locations: The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `pop_locations` below.
         :param pulumi.Input[_builtins.str] private_ip_address: The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
-        :param pulumi.Input[_builtins.str] status: The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -748,8 +748,8 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
     def association_mode(self) -> pulumi.Output[_builtins.str]:
         """
         Binding mode, value:
-        - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-        - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+        - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+        - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         """
         return pulumi.get(self, "association_mode")
 
@@ -774,8 +774,8 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
     def bind_instance_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of the cloud resource instance to be bound. Value:
-        - **SlbInstance**: a private network SLB instance.
-        - **NetworkInterface**: ENI.
+        - `SlbInstance`: a private network SLB instance.
+        - `NetworkInterface`: ENI.
         """
         return pulumi.get(self, "bind_instance_type")
 
@@ -783,7 +783,7 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
     @pulumi.getter(name="bindTime")
     def bind_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+        (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
         """
         return pulumi.get(self, "bind_time")
 
@@ -807,7 +807,7 @@ class AnycastEipAddressAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+        (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
         """
         return pulumi.get(self, "status")
 

@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetGrantRuleToCensCen {
     /**
-     * @return The ID of the authorized CEN instance.
+     * @return (String) The ID of the authorized CEN instance.
      * 
      */
     private String cenId;
     /**
-     * @return The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+     * @return (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
      * 
      */
     private Integer cenOwnerId;
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Grant Rule To Cen. It formats as `&lt;cen_id&gt;:&lt;cen_owner_id&gt;:&lt;instance_id&gt;`.
+     * @return (String) The ID of the Grant Rule To Cen. It formats as `&lt;cen_id&gt;:&lt;cen_owner_id&gt;:&lt;instance_id&gt;`.
      * 
      */
     private String id;
 
     private GetGrantRuleToCensCen() {}
     /**
-     * @return The ID of the authorized CEN instance.
+     * @return (String) The ID of the authorized CEN instance.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+     * @return (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
      * 
      */
     public Integer cenOwnerId() {
         return this.cenOwnerId;
     }
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Grant Rule To Cen. It formats as `&lt;cen_id&gt;:&lt;cen_owner_id&gt;:&lt;instance_id&gt;`.
+     * @return (String) The ID of the Grant Rule To Cen. It formats as `&lt;cen_id&gt;:&lt;cen_owner_id&gt;:&lt;instance_id&gt;`.
      * 
      */
     public String id() {

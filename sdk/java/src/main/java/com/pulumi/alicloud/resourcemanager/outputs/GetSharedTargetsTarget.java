@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetSharedTargetsTarget {
     /**
-     * @return The ID of the Shared Target.
+     * @return (String) The ID of the Shared Target.
      * 
      */
     private String id;
@@ -26,14 +26,14 @@ public final class GetSharedTargetsTarget {
      */
     private String status;
     /**
-     * @return The ID of the Shared Target.
+     * @return (String) The ID of the Shared Target.
      * 
      */
     private String targetId;
 
     private GetSharedTargetsTarget() {}
     /**
-     * @return The ID of the Shared Target.
+     * @return (String) The ID of the Shared Target.
      * 
      */
     public String id() {
@@ -54,7 +54,7 @@ public final class GetSharedTargetsTarget {
         return this.status;
     }
     /**
-     * @return The ID of the Shared Target.
+     * @return (String) The ID of the Shared Target.
      * 
      */
     public String targetId() {

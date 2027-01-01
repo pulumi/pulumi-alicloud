@@ -111,26 +111,26 @@ type GetClustersArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The extended request parameters. The JSON format is supported.
 	RequestPars *string `pulumi:"requestPars"`
-	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getClusters.
 type GetClustersResult struct {
 	ClusterAliasName *string `pulumi:"clusterAliasName"`
-	// A list of MSE Clusters. Each element contains the following attributes:
+	// A list of MSE Clusters.
 	Clusters      []GetClustersCluster `pulumi:"clusters"`
 	EnableDetails *bool                `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of MSE Cluster ids.
+	// (List) A list of MSE Cluster ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of MSE Cluster names.
+	// (List) A list of MSE Cluster names.
 	Names       []string `pulumi:"names"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	RequestPars *string  `pulumi:"requestPars"`
-	// The status of MSE Cluster.
+	// (String) The status of MSE Cluster.
 	Status *string `pulumi:"status"`
 }
 
@@ -153,7 +153,7 @@ type GetClustersOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The extended request parameters. The JSON format is supported.
 	RequestPars pulumi.StringPtrInput `pulumi:"requestPars"`
-	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -180,7 +180,7 @@ func (o GetClustersResultOutput) ClusterAliasName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.ClusterAliasName }).(pulumi.StringPtrOutput)
 }
 
-// A list of MSE Clusters. Each element contains the following attributes:
+// A list of MSE Clusters.
 func (o GetClustersResultOutput) Clusters() GetClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []GetClustersCluster { return v.Clusters }).(GetClustersClusterArrayOutput)
 }
@@ -194,7 +194,7 @@ func (o GetClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of MSE Cluster ids.
+// (List) A list of MSE Cluster ids.
 func (o GetClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -203,7 +203,7 @@ func (o GetClustersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of MSE Cluster names.
+// (List) A list of MSE Cluster names.
 func (o GetClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -216,7 +216,7 @@ func (o GetClustersResultOutput) RequestPars() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.RequestPars }).(pulumi.StringPtrOutput)
 }
 
-// The status of MSE Cluster.
+// (String) The status of MSE Cluster.
 func (o GetClustersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

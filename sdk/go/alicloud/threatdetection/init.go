@@ -41,8 +41,18 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ClientFileProtect{}
 	case "alicloud:threatdetection/clientUserDefineRule:ClientUserDefineRule":
 		r = &ClientUserDefineRule{}
+	case "alicloud:threatdetection/customCheckItem:CustomCheckItem":
+		r = &CustomCheckItem{}
 	case "alicloud:threatdetection/cycleTask:CycleTask":
 		r = &CycleTask{}
+	case "alicloud:threatdetection/dataSet:DataSet":
+		r = &DataSet{}
+	case "alicloud:threatdetection/dataSetRecord:DataSetRecord":
+		r = &DataSetRecord{}
+	case "alicloud:threatdetection/dataStorage:DataStorage":
+		r = &DataStorage{}
+	case "alicloud:threatdetection/detectionRule:DetectionRule":
+		r = &DetectionRule{}
 	case "alicloud:threatdetection/fileUploadLimit:FileUploadLimit":
 		r = &FileUploadLimit{}
 	case "alicloud:threatdetection/honeyPot:HoneyPot":
@@ -63,10 +73,16 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MaliciousFileWhitelistConfig{}
 	case "alicloud:threatdetection/monitorAccount:MonitorAccount":
 		r = &MonitorAccount{}
+	case "alicloud:threatdetection/normalizationRule:NormalizationRule":
+		r = &NormalizationRule{}
 	case "alicloud:threatdetection/ossScanConfig:OssScanConfig":
 		r = &OssScanConfig{}
+	case "alicloud:threatdetection/playbook:Playbook":
+		r = &Playbook{}
 	case "alicloud:threatdetection/rdDefaultSyncList:RdDefaultSyncList":
 		r = &RdDefaultSyncList{}
+	case "alicloud:threatdetection/responseRule:ResponseRule":
+		r = &ResponseRule{}
 	case "alicloud:threatdetection/sasTrail:SasTrail":
 		r = &SasTrail{}
 	case "alicloud:threatdetection/serviceLinkedRole:ServiceLinkedRole":
@@ -140,7 +156,32 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"threatdetection/customCheckItem",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"threatdetection/cycleTask",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"threatdetection/dataSet",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"threatdetection/dataSetRecord",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"threatdetection/dataStorage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"threatdetection/detectionRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -195,12 +236,27 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"threatdetection/normalizationRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"threatdetection/ossScanConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"threatdetection/playbook",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"threatdetection/rdDefaultSyncList",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"threatdetection/responseRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -15,7 +15,7 @@ import (
 //
 // For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
 //
-// > **NOTE:** Available in v1.172.0+.
+// > **NOTE:** Available since v1.172.0+.
 //
 // ## Example Usage
 //
@@ -74,17 +74,17 @@ type GetTunnelsArgs struct {
 type GetTunnelsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of tunnel IDs.
+	// (List) A list of tunnel IDs.
 	Ids []string `pulumi:"ids"`
-	// The OTS instance name.
+	// (String) The OTS instance name.
 	InstanceName string  `pulumi:"instanceName"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of tunnel names.
+	// (List) A list of tunnel names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName string `pulumi:"tableName"`
-	// A list of tunnels. Each element contains the following attributes:
+	// A list of tunnels.
 	Tunnels []GetTunnelsTunnel `pulumi:"tunnels"`
 }
 
@@ -131,12 +131,12 @@ func (o GetTunnelsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of tunnel IDs.
+// (List) A list of tunnel IDs.
 func (o GetTunnelsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTunnelsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The OTS instance name.
+// (String) The OTS instance name.
 func (o GetTunnelsResultOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsResult) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -145,7 +145,7 @@ func (o GetTunnelsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTunnelsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of tunnel names.
+// (List) A list of tunnel names.
 func (o GetTunnelsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTunnelsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -154,12 +154,12 @@ func (o GetTunnelsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTunnelsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The table name of the OTS which could not be changed.
+// (String) The table name of the OTS which could not be changed.
 func (o GetTunnelsResultOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTunnelsResult) string { return v.TableName }).(pulumi.StringOutput)
 }
 
-// A list of tunnels. Each element contains the following attributes:
+// A list of tunnels.
 func (o GetTunnelsResultOutput) Tunnels() GetTunnelsTunnelArrayOutput {
 	return o.ApplyT(func(v GetTunnelsResult) []GetTunnelsTunnel { return v.Tunnels }).(GetTunnelsTunnelArrayOutput)
 }

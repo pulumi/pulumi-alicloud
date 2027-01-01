@@ -18,14 +18,14 @@ public final class ConfigurationRecorderArgs extends com.pulumi.resources.Resour
     public static final ConfigurationRecorderArgs Empty = new ConfigurationRecorderArgs();
 
     /**
-     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      * 
      */
     @Import(name="enterpriseEdition")
     private @Nullable Output<Boolean> enterpriseEdition;
 
     /**
-     * @return Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * @return Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      * 
      */
     public Optional<Output<Boolean>> enterpriseEdition() {
@@ -77,7 +77,7 @@ public final class ConfigurationRecorderArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class ConfigurationRecorderArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
          * 
          * @return builder
          * 

@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         public Input<int>? IntervalSecs { get; set; }
 
         /// <summary>
-        /// The scheduling type. Valid values: FIXED and CRON.
+        /// The scheduling type. Valid values: `FIXED`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetOrganizationsOrganization {
     /**
-     * @return The ID of the Organization.
+     * @return (String) The ID of the Organization.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String organizationId;
     /**
-     * @return Company name.
+     * @return (String) Company name.
      * 
      */
     private String organizationName;
 
     private GetOrganizationsOrganization() {}
     /**
-     * @return The ID of the Organization.
+     * @return (String) The ID of the Organization.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String organizationId() {
         return this.organizationId;
     }
     /**
-     * @return Company name.
+     * @return (String) Company name.
      * 
      */
     public String organizationName() {

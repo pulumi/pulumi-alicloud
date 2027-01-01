@@ -106,7 +106,7 @@ export class PublicEndpoint extends pulumi.CustomResource {
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
      * Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      */
     declare public readonly netType: pulumi.Output<string>;
 
@@ -160,7 +160,7 @@ export interface PublicEndpointState {
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
      * Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      */
     netType?: pulumi.Input<string | undefined>;
 }
@@ -179,7 +179,7 @@ export interface PublicEndpointArgs {
     dbInstanceId: pulumi.Input<string>;
     /**
      * Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      */
     netType: pulumi.Input<string>;
 }

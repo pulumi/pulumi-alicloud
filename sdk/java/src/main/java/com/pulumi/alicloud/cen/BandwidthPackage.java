@@ -14,6 +14,7 @@ import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -86,8 +87,6 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
-     * -&gt;**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can&#39;t be deleted before expired time.
-     * 
      */
     @Export(name="autoRenew", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> autoRenew;
@@ -97,11 +96,27 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
-     * -&gt;**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can&#39;t be deleted before expired time.
-     * 
      */
     public Output<Optional<Boolean>> autoRenew() {
         return Codegen.optional(this.autoRenew);
+    }
+    /**
+     * The duration of each auto-renewal period, in months. Only applicable when `autoRenew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+     * 
+     * &gt; **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+     * 
+     */
+    @Export(name="autoRenewDuration", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> autoRenewDuration;
+
+    /**
+     * @return The duration of each auto-renewal period, in months. Only applicable when `autoRenew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+     * 
+     * &gt; **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+     * 
+     */
+    public Output<Optional<Integer>> autoRenewDuration() {
+        return Codegen.optional(this.autoRenewDuration);
     }
     /**
      * The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
@@ -118,21 +133,21 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
         return this.bandwidth;
     }
     /**
-     * The name of the bandwidth package. Defaults to null.
+     * The name of the bandwidth package. Defaults to `null`.
      * 
      */
     @Export(name="cenBandwidthPackageName", refs={String.class}, tree="[0]")
     private Output<String> cenBandwidthPackageName;
 
     /**
-     * @return The name of the bandwidth package. Defaults to null.
+     * @return The name of the bandwidth package. Defaults to `null`.
      * 
      */
     public Output<String> cenBandwidthPackageName() {
         return this.cenBandwidthPackageName;
     }
     /**
-     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead.
+     * Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Field &#39;charge_type&#39; has been deprecated from version 1.98.0. Use &#39;payment_type&#39; and instead.
      * 
@@ -142,35 +157,35 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
     private Output<String> chargeType;
 
     /**
-     * @return Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead.
+     * @return Field `chargeType` has been deprecated from version 1.97.0. Use `paymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      */
     public Output<String> chargeType() {
         return this.chargeType;
     }
     /**
-     * The description of the bandwidth package. Default to null.
+     * The description of the bandwidth package. Default to `null`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the bandwidth package. Default to null.
+     * @return The description of the bandwidth package. Default to `null`.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The time of the bandwidth package to expire.
+     * (String) The time of the bandwidth package to expire.
      * 
      */
     @Export(name="expiredTime", refs={String.class}, tree="[0]")
     private Output<String> expiredTime;
 
     /**
-     * @return The time of the bandwidth package to expire.
+     * @return (String) The time of the bandwidth package to expire.
      * 
      */
     public Output<String> expiredTime() {
@@ -205,7 +220,7 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
         return this.geographicRegionBId;
     }
     /**
-     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead.
+     * Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead. This parameter conflicts with `geographicRegionAId`, `geographicRegionBId`.
      * 
      * @deprecated Field &#39;geographic_region_ids&#39; has been deprecated from version 1.98.0. Use &#39;geographic_region_a_id&#39; and &#39;geographic_region_b_id&#39; instead.
      * 
@@ -215,7 +230,7 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
     private Output<List<String>> geographicRegionIds;
 
     /**
-     * @return Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead.
+     * @return Field `geographicRegionIds` has been deprecated from version 1.97.0. Use `geographicRegionAId` and `geographicRegionBId` instead. This parameter conflicts with `geographicRegionAId`, `geographicRegionBId`.
      * 
      */
     public Output<List<String>> geographicRegionIds() {
@@ -239,14 +254,14 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can&#39;t be deleted before expired time.
+     * The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can&#39;t be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `chargeType`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can&#39;t be deleted before expired time.
+     * @return The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can&#39;t be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `chargeType`.
      * 
      */
     public Output<String> paymentType() {
@@ -254,6 +269,7 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
     }
     /**
      * The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -262,6 +278,7 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -269,18 +286,32 @@ public class BandwidthPackage extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The association status of the bandwidth package.
+     * (String) The association status of the bandwidth package.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The association status of the bandwidth package.
+     * @return (String) The association status of the bandwidth package.
      * 
      */
     public Output<String> status() {
         return this.status;
+    }
+    /**
+     * The tags of the resource.
+     * 
+     */
+    @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output</* @Nullable */ Map<String,String>> tags;
+
+    /**
+     * @return The tags of the resource.
+     * 
+     */
+    public Output<Optional<Map<String,String>>> tags() {
+        return Codegen.optional(this.tags);
     }
 
     /**

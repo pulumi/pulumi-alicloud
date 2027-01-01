@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Network Acls of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.122.0+.
+// > **NOTE:** Available since v1.122.0+.
 //
 // ## Example Usage
 //
@@ -78,18 +78,25 @@ type GetNetworkAclsArgs struct {
 
 // A collection of values returned by getNetworkAcls.
 type GetNetworkAclsResult struct {
+	// A list of Network Acls.
 	Acls []GetNetworkAclsAcl `pulumi:"acls"`
 	// The provider-assigned unique ID for this managed resource.
-	Id             string   `pulumi:"id"`
-	Ids            []string `pulumi:"ids"`
-	NameRegex      *string  `pulumi:"nameRegex"`
-	Names          []string `pulumi:"names"`
-	NetworkAclName *string  `pulumi:"networkAclName"`
-	OutputFile     *string  `pulumi:"outputFile"`
-	ResourceId     *string  `pulumi:"resourceId"`
-	ResourceType   *string  `pulumi:"resourceType"`
-	Status         *string  `pulumi:"status"`
-	VpcId          *string  `pulumi:"vpcId"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Network Acl names.
+	Names []string `pulumi:"names"`
+	// (String) The name of the network ACL.
+	NetworkAclName *string `pulumi:"networkAclName"`
+	OutputFile     *string `pulumi:"outputFile"`
+	// (String) The ID of the associated resource.
+	ResourceId *string `pulumi:"resourceId"`
+	// (String) The type of the associated resource.
+	ResourceType *string `pulumi:"resourceType"`
+	// (String) The state of the associated resource.
+	Status *string `pulumi:"status"`
+	// (String) The ID of the associated VPC.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 func GetNetworkAclsOutput(ctx *pulumi.Context, args GetNetworkAclsOutputArgs, opts ...pulumi.InvokeOption) GetNetworkAclsResultOutput {
@@ -136,6 +143,7 @@ func (o GetNetworkAclsResultOutput) ToGetNetworkAclsResultOutputWithContext(ctx 
 	return o
 }
 
+// A list of Network Acls.
 func (o GetNetworkAclsResultOutput) Acls() GetNetworkAclsAclArrayOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) []GetNetworkAclsAcl { return v.Acls }).(GetNetworkAclsAclArrayOutput)
 }
@@ -153,10 +161,12 @@ func (o GetNetworkAclsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Network Acl names.
 func (o GetNetworkAclsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
+// (String) The name of the network ACL.
 func (o GetNetworkAclsResultOutput) NetworkAclName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.NetworkAclName }).(pulumi.StringPtrOutput)
 }
@@ -165,18 +175,22 @@ func (o GetNetworkAclsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the associated resource.
 func (o GetNetworkAclsResultOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The type of the associated resource.
 func (o GetNetworkAclsResultOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
 
+// (String) The state of the associated resource.
 func (o GetNetworkAclsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the associated VPC.
 func (o GetNetworkAclsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkAclsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

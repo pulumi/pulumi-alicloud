@@ -31,7 +31,9 @@ namespace Pulumi.AliCloud.Cms.Inputs
         public Input<string>? Level { get; set; }
 
         /// <summary>
-        /// The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+        /// The PromQL query statement.
+        /// 
+        /// &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
         /// </summary>
         [Input("promQl")]
         public Input<string>? PromQl { get; set; }

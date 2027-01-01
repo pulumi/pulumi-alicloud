@@ -104,39 +104,46 @@ type DbCluster struct {
 
 	// The desired cache size on creating cluster. The number should be divided by 100.
 	CacheSize pulumi.IntOutput `pulumi:"cacheSize"`
-	// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 	Cpu pulumi.IntOutput `pulumi:"cpu"`
-	// The time when DBCluster is created.
+	// (String) The time when DBCluster is created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// The DBCluster class. Supported values:
+	// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+	// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+	// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+	// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+	// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+	// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+	// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
 	DbClusterClass pulumi.StringOutput `pulumi:"dbClusterClass"`
 	// The DBCluster description.
 	DbClusterDescription pulumi.StringOutput `pulumi:"dbClusterDescription"`
-	// The id of the cluster.
+	// (String) The id of the cluster.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
 	// The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
 	// The modified parameter in DBCluster. See `desiredParams` below.
 	DesiredParams DbClusterDesiredParamArrayOutput `pulumi:"desiredParams"`
-	// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+	// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
 	DesiredStatus pulumi.StringPtrOutput `pulumi:"desiredStatus"`
-	// The engine of DBCluster. Always `selectdb`.
+	// (String) The engine of DBCluster. Always `selectdb`.
 	Engine pulumi.StringOutput `pulumi:"engine"`
-	// The version of DBCluster.
+	// (String) The version of DBCluster.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 	Memory pulumi.IntOutput `pulumi:"memory"`
 	// The details about parameter changelogs in DBCluster returned.
 	ParamChangeLogs DbClusterParamChangeLogArrayOutput `pulumi:"paramChangeLogs"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The ID of region for the cluster.
+	// (String) The ID of region for the cluster.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The current status of the resource.
+	// (String) The current status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of the VPC for the cluster.
+	// (String) The ID of the VPC for the cluster.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
-	// The ID of zone for the cluster.
+	// (String) The ID of zone for the cluster.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
@@ -187,78 +194,92 @@ func GetDbCluster(ctx *pulumi.Context,
 type dbClusterState struct {
 	// The desired cache size on creating cluster. The number should be divided by 100.
 	CacheSize *int `pulumi:"cacheSize"`
-	// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 	Cpu *int `pulumi:"cpu"`
-	// The time when DBCluster is created.
+	// (String) The time when DBCluster is created.
 	CreateTime *string `pulumi:"createTime"`
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// The DBCluster class. Supported values:
+	// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+	// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+	// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+	// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+	// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+	// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+	// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
 	DbClusterClass *string `pulumi:"dbClusterClass"`
 	// The DBCluster description.
 	DbClusterDescription *string `pulumi:"dbClusterDescription"`
-	// The id of the cluster.
+	// (String) The id of the cluster.
 	DbClusterId *string `pulumi:"dbClusterId"`
 	// The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
 	// The modified parameter in DBCluster. See `desiredParams` below.
 	DesiredParams []DbClusterDesiredParam `pulumi:"desiredParams"`
-	// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+	// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
 	DesiredStatus *string `pulumi:"desiredStatus"`
-	// The engine of DBCluster. Always `selectdb`.
+	// (String) The engine of DBCluster. Always `selectdb`.
 	Engine *string `pulumi:"engine"`
-	// The version of DBCluster.
+	// (String) The version of DBCluster.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 	Memory *int `pulumi:"memory"`
 	// The details about parameter changelogs in DBCluster returned.
 	ParamChangeLogs []DbClusterParamChangeLog `pulumi:"paramChangeLogs"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The ID of region for the cluster.
+	// (String) The ID of region for the cluster.
 	RegionId *string `pulumi:"regionId"`
-	// The current status of the resource.
+	// (String) The current status of the resource.
 	Status *string `pulumi:"status"`
-	// The ID of the VPC for the cluster.
+	// (String) The ID of the VPC for the cluster.
 	VpcId *string `pulumi:"vpcId"`
-	// The ID of zone for the cluster.
+	// (String) The ID of zone for the cluster.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type DbClusterState struct {
 	// The desired cache size on creating cluster. The number should be divided by 100.
 	CacheSize pulumi.IntPtrInput
-	// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 	Cpu pulumi.IntPtrInput
-	// The time when DBCluster is created.
+	// (String) The time when DBCluster is created.
 	CreateTime pulumi.StringPtrInput
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// The DBCluster class. Supported values:
+	// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+	// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+	// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+	// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+	// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+	// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+	// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
 	DbClusterClass pulumi.StringPtrInput
 	// The DBCluster description.
 	DbClusterDescription pulumi.StringPtrInput
-	// The id of the cluster.
+	// (String) The id of the cluster.
 	DbClusterId pulumi.StringPtrInput
 	// The InstanceId of DBInstance for DBCluster. Every DBCluster requires one DBInstance to rely on.
 	DbInstanceId pulumi.StringPtrInput
 	// The modified parameter in DBCluster. See `desiredParams` below.
 	DesiredParams DbClusterDesiredParamArrayInput
-	// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+	// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
 	DesiredStatus pulumi.StringPtrInput
-	// The engine of DBCluster. Always `selectdb`.
+	// (String) The engine of DBCluster. Always `selectdb`.
 	Engine pulumi.StringPtrInput
-	// The version of DBCluster.
+	// (String) The version of DBCluster.
 	EngineVersion pulumi.StringPtrInput
-	// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 	Memory pulumi.IntPtrInput
 	// The details about parameter changelogs in DBCluster returned.
 	ParamChangeLogs DbClusterParamChangeLogArrayInput
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// The ID of region for the cluster.
+	// (String) The ID of region for the cluster.
 	RegionId pulumi.StringPtrInput
-	// The current status of the resource.
+	// (String) The current status of the resource.
 	Status pulumi.StringPtrInput
-	// The ID of the VPC for the cluster.
+	// (String) The ID of the VPC for the cluster.
 	VpcId pulumi.StringPtrInput
-	// The ID of zone for the cluster.
+	// (String) The ID of zone for the cluster.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -275,7 +296,14 @@ func DbClusterExists(ctx *pulumi.Context,
 type dbClusterArgs struct {
 	// The desired cache size on creating cluster. The number should be divided by 100.
 	CacheSize int `pulumi:"cacheSize"`
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// The DBCluster class. Supported values:
+	// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+	// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+	// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+	// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+	// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+	// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+	// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
 	DbClusterClass string `pulumi:"dbClusterClass"`
 	// The DBCluster description.
 	DbClusterDescription string `pulumi:"dbClusterDescription"`
@@ -283,7 +311,7 @@ type dbClusterArgs struct {
 	DbInstanceId string `pulumi:"dbInstanceId"`
 	// The modified parameter in DBCluster. See `desiredParams` below.
 	DesiredParams []DbClusterDesiredParam `pulumi:"desiredParams"`
-	// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+	// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
 	DesiredStatus *string `pulumi:"desiredStatus"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType string `pulumi:"paymentType"`
@@ -293,7 +321,14 @@ type dbClusterArgs struct {
 type DbClusterArgs struct {
 	// The desired cache size on creating cluster. The number should be divided by 100.
 	CacheSize pulumi.IntInput
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// The DBCluster class. Supported values:
+	// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+	// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+	// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+	// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+	// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+	// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+	// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
 	DbClusterClass pulumi.StringInput
 	// The DBCluster description.
 	DbClusterDescription pulumi.StringInput
@@ -301,7 +336,7 @@ type DbClusterArgs struct {
 	DbInstanceId pulumi.StringInput
 	// The modified parameter in DBCluster. See `desiredParams` below.
 	DesiredParams DbClusterDesiredParamArrayInput
-	// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+	// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
 	DesiredStatus pulumi.StringPtrInput
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringInput
@@ -399,17 +434,24 @@ func (o DbClusterOutput) CacheSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.IntOutput { return v.CacheSize }).(pulumi.IntOutput)
 }
 
-// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 func (o DbClusterOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.IntOutput { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The time when DBCluster is created.
+// (String) The time when DBCluster is created.
 func (o DbClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+// The DBCluster class. Supported values:
+// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
 func (o DbClusterOutput) DbClusterClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.DbClusterClass }).(pulumi.StringOutput)
 }
@@ -419,7 +461,7 @@ func (o DbClusterOutput) DbClusterDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.DbClusterDescription }).(pulumi.StringOutput)
 }
 
-// The id of the cluster.
+// (String) The id of the cluster.
 func (o DbClusterOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.DbClusterId }).(pulumi.StringOutput)
 }
@@ -434,22 +476,22 @@ func (o DbClusterOutput) DesiredParams() DbClusterDesiredParamArrayOutput {
 	return o.ApplyT(func(v *DbCluster) DbClusterDesiredParamArrayOutput { return v.DesiredParams }).(DbClusterDesiredParamArrayOutput)
 }
 
-// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
 func (o DbClusterOutput) DesiredStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringPtrOutput { return v.DesiredStatus }).(pulumi.StringPtrOutput)
 }
 
-// The engine of DBCluster. Always `selectdb`.
+// (String) The engine of DBCluster. Always `selectdb`.
 func (o DbClusterOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The version of DBCluster.
+// (String) The version of DBCluster.
 func (o DbClusterOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 func (o DbClusterOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.IntOutput { return v.Memory }).(pulumi.IntOutput)
 }
@@ -464,22 +506,22 @@ func (o DbClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of region for the cluster.
+// (String) The ID of region for the cluster.
 func (o DbClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The current status of the resource.
+// (String) The current status of the resource.
 func (o DbClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC for the cluster.
+// (String) The ID of the VPC for the cluster.
 func (o DbClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of zone for the cluster.
+// (String) The ID of zone for the cluster.
 func (o DbClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }

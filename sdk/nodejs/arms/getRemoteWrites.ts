@@ -70,7 +70,7 @@ export interface GetRemoteWritesArgs {
  */
 export interface GetRemoteWritesResult {
     /**
-     * The ID of the Prometheus instance.
+     * (String) The ID of the Prometheus instance.
      */
     readonly clusterId: string;
     /**
@@ -80,12 +80,12 @@ export interface GetRemoteWritesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Remote Write names.
+     * (List) A list of Remote Write names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Remote Writes. Each element contains the following attributes:
+     * A list of Remote Writes.
      */
     readonly remoteWrites: outputs.arms.GetRemoteWritesRemoteWrite[];
 }

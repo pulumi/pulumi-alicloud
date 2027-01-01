@@ -152,7 +152,7 @@ export class NatFirewall extends pulumi.CustomResource {
      */
     declare public readonly regionNo: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -265,7 +265,7 @@ export interface NatFirewallState {
      */
     regionNo?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -319,7 +319,7 @@ export interface NatFirewallArgs {
      */
     regionNo: pulumi.Input<string>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

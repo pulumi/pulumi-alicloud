@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetOpenApiProductsProduct {
     /**
-     * @return The ID of the product. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;`.
+     * @return (String) The ID of the product. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;`.
      * 
      */
     private String id;
     /**
-     * @return Product code.
+     * @return (String) Product code.
      * 
      */
     private String productCode;
     /**
-     * @return Product name.
+     * @return (String) Product name.
      * 
      */
     private String productName;
     /**
-     * @return Type of product.
+     * @return (String) Type of product.
      * 
      */
     private String productType;
     /**
-     * @return Subscription type. Value:
+     * @return (String) Subscription type. Value:
      * * Subscription: Prepaid.
      * * PayAsYouGo: postpaid.
      * 
@@ -40,35 +40,35 @@ public final class GetOpenApiProductsProduct {
 
     private GetOpenApiProductsProduct() {}
     /**
-     * @return The ID of the product. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;`.
+     * @return (String) The ID of the product. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Product code.
+     * @return (String) Product code.
      * 
      */
     public String productCode() {
         return this.productCode;
     }
     /**
-     * @return Product name.
+     * @return (String) Product name.
      * 
      */
     public String productName() {
         return this.productName;
     }
     /**
-     * @return Type of product.
+     * @return (String) Type of product.
      * 
      */
     public String productType() {
         return this.productType;
     }
     /**
-     * @return Subscription type. Value:
+     * @return (String) Subscription type. Value:
      * * Subscription: Prepaid.
      * * PayAsYouGo: postpaid.
      * 

@@ -18,6 +18,7 @@ from . import outputs
 __all__ = [
     'TrafficMarkingPolicyTrafficMatchRule',
     'TransitRouterMulticastDomainOptions',
+    'TransitRouterServiceTimeouts',
     'TransitRouterVpcAttachmentOptions',
     'TransitRouterVpcAttachmentZoneMapping',
     'TransitRouterVpnAttachmentZone',
@@ -47,6 +48,7 @@ __all__ = [
     'GetTransitRouterPeerAttachmentsAttachmentResult',
     'GetTransitRouterPrefixListAssociationsAssociationResult',
     'GetTransitRouterRouteEntriesEntryResult',
+    'GetTransitRouterRouteEntriesRouteFilterResult',
     'GetTransitRouterRouteTableAssociationsAssociationResult',
     'GetTransitRouterRouteTablePropagationsPropagationResult',
     'GetTransitRouterRouteTablesTableResult',
@@ -107,15 +109,16 @@ class TrafficMarkingPolicyTrafficMatchRule(dict):
         :param _builtins.str address_family: IP Address Family
         :param _builtins.str dst_cidr: The destination network segment of the traffic message.
                The flow classification matches the traffic of the destination IP address in the destination network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination IP address.
-        :param Sequence[_builtins.int] dst_port_ranges: The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        :param Sequence[_builtins.int] dst_port_ranges: The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
                
                The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
                
                The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-               - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-               - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+               
+               - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+               - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
                - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
-        :param _builtins.int match_dscp: The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+        :param _builtins.int match_dscp: The DSCP value of the traffic message. Valid values: `0` to **63**.
                
                The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
                
@@ -124,13 +127,14 @@ class TrafficMarkingPolicyTrafficMatchRule(dict):
                Stream classification rules can match traffic of multiple protocol types, such as `HTTP`, `HTTPS`, `TCP`, `UDP`, `SSH`, and **Telnet. For more protocol types, please log on to the [Cloud Enterprise Network Management Console](https://cen.console.aliyun.com/cen/list) to view.
         :param _builtins.str src_cidr: The source network segment of the traffic message.
                The flow classification rule matches the traffic of the source IP address in the source network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any source IP address.
-        :param Sequence[_builtins.int] src_port_ranges: The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        :param Sequence[_builtins.int] src_port_ranges: The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
                
                The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
                
                The current parameter supports entering up to two port numbers. The input format is described as follows:
-               - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-               - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+               
+               - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+               - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
                - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
         :param _builtins.str traffic_match_rule_description: The description information of the stream classification rule.
                The description must be 2 to 128 characters in length and can contain numbers, dashes (-), and underscores (_).
@@ -177,13 +181,14 @@ class TrafficMarkingPolicyTrafficMatchRule(dict):
     @pulumi.getter(name="dstPortRanges")
     def dst_port_ranges(self) -> Optional[Sequence[_builtins.int]]:
         """
-        The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
 
         The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
 
         The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-        - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-        - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+
+        - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+        - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
         - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
         """
         return pulumi.get(self, "dst_port_ranges")
@@ -192,7 +197,7 @@ class TrafficMarkingPolicyTrafficMatchRule(dict):
     @pulumi.getter(name="matchDscp")
     def match_dscp(self) -> Optional[_builtins.int]:
         """
-        The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+        The DSCP value of the traffic message. Valid values: `0` to **63**.
 
         The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
 
@@ -222,13 +227,14 @@ class TrafficMarkingPolicyTrafficMatchRule(dict):
     @pulumi.getter(name="srcPortRanges")
     def src_port_ranges(self) -> Optional[Sequence[_builtins.int]]:
         """
-        The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
 
         The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
 
         The current parameter supports entering up to two port numbers. The input format is described as follows:
-        - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-        - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+
+        - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+        - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
         - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
         """
         return pulumi.get(self, "src_port_ranges")
@@ -286,6 +292,25 @@ class TransitRouterMulticastDomainOptions(dict):
         Whether to enable IGMP function for multicast domain. Default value: `disable`. Valid values: `enable`, `disable`.
         """
         return pulumi.get(self, "igmpv2_support")
+
+
+@pulumi.output_type
+class TransitRouterServiceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
 
 
 @pulumi.output_type
@@ -441,36 +466,83 @@ class TransitRouterVpnAttachmentZone(dict):
 class GetBandwidthLimitsLimitResult(dict):
     def __init__(__self__, *,
                  bandwidth_limit: _builtins.int,
+                 bandwidth_package_id: _builtins.str,
+                 bandwidth_type: _builtins.str,
+                 cen_id: _builtins.str,
+                 geographic_span_id: _builtins.str,
                  instance_id: _builtins.str,
                  local_region_id: _builtins.str,
                  opposite_region_id: _builtins.str,
-                 status: _builtins.str):
+                 status: _builtins.str,
+                 transit_router_attachment_id: _builtins.str):
         """
-        :param _builtins.int bandwidth_limit: The bandwidth limit configured for the interconnected regions communication.
-        :param _builtins.str instance_id: ID of the CEN instance.
-        :param _builtins.str local_region_id: ID of local region.
-        :param _builtins.str opposite_region_id: ID of opposite region.
-        :param _builtins.str status: Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+        :param _builtins.int bandwidth_limit: (Int) The bandwidth limit configured for the interconnected regions communication.
+        :param _builtins.str bandwidth_package_id: (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+        :param _builtins.str bandwidth_type: (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+        :param _builtins.str cen_id: (String) The ID of the CEN instance.
+        :param _builtins.str geographic_span_id: (String) The ID of the geographic span of the interconnected regions.
+        :param _builtins.str instance_id: (String) ID of the CEN instance.
+        :param _builtins.str local_region_id: (String) ID of local region.
+        :param _builtins.str opposite_region_id: (String) ID of opposite region.
+        :param _builtins.str status: (String) Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+        :param _builtins.str transit_router_attachment_id: (String) The ID of the transit router attachment associated with the bandwidth limit.
         """
         pulumi.set(__self__, "bandwidth_limit", bandwidth_limit)
+        pulumi.set(__self__, "bandwidth_package_id", bandwidth_package_id)
+        pulumi.set(__self__, "bandwidth_type", bandwidth_type)
+        pulumi.set(__self__, "cen_id", cen_id)
+        pulumi.set(__self__, "geographic_span_id", geographic_span_id)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "local_region_id", local_region_id)
         pulumi.set(__self__, "opposite_region_id", opposite_region_id)
         pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "transit_router_attachment_id", transit_router_attachment_id)
 
     @_builtins.property
     @pulumi.getter(name="bandwidthLimit")
     def bandwidth_limit(self) -> _builtins.int:
         """
-        The bandwidth limit configured for the interconnected regions communication.
+        (Int) The bandwidth limit configured for the interconnected regions communication.
         """
         return pulumi.get(self, "bandwidth_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthPackageId")
+    def bandwidth_package_id(self) -> _builtins.str:
+        """
+        (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+        """
+        return pulumi.get(self, "bandwidth_package_id")
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthType")
+    def bandwidth_type(self) -> _builtins.str:
+        """
+        (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+        """
+        return pulumi.get(self, "bandwidth_type")
+
+    @_builtins.property
+    @pulumi.getter(name="cenId")
+    def cen_id(self) -> _builtins.str:
+        """
+        (String) The ID of the CEN instance.
+        """
+        return pulumi.get(self, "cen_id")
+
+    @_builtins.property
+    @pulumi.getter(name="geographicSpanId")
+    def geographic_span_id(self) -> _builtins.str:
+        """
+        (String) The ID of the geographic span of the interconnected regions.
+        """
+        return pulumi.get(self, "geographic_span_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of the CEN instance.
+        (String) ID of the CEN instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -478,7 +550,7 @@ class GetBandwidthLimitsLimitResult(dict):
     @pulumi.getter(name="localRegionId")
     def local_region_id(self) -> _builtins.str:
         """
-        ID of local region.
+        (String) ID of local region.
         """
         return pulumi.get(self, "local_region_id")
 
@@ -486,7 +558,7 @@ class GetBandwidthLimitsLimitResult(dict):
     @pulumi.getter(name="oppositeRegionId")
     def opposite_region_id(self) -> _builtins.str:
         """
-        ID of opposite region.
+        (String) ID of opposite region.
         """
         return pulumi.get(self, "opposite_region_id")
 
@@ -494,9 +566,17 @@ class GetBandwidthLimitsLimitResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+        (String) Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterAttachmentId")
+    def transit_router_attachment_id(self) -> _builtins.str:
+        """
+        (String) The ID of the transit router attachment associated with the bandwidth limit.
+        """
+        return pulumi.get(self, "transit_router_attachment_id")
 
 
 @pulumi.output_type
@@ -525,27 +605,28 @@ class GetBandwidthPackagesPackageResult(dict):
                  reservation_order_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int bandwidth: The bandwidth in Mbps of the CEN bandwidth package.
-        :param _builtins.str bandwidth_package_charge_type: The billing method, including `POSTPAY` and `PREPAY`.
-        :param _builtins.str business_status: Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
-        :param _builtins.str cen_bandwidth_package_id: The ID of the bandwidth package.
-        :param _builtins.str cen_bandwidth_package_name: The name of the bandwidth package.
-        :param Sequence[_builtins.str] cen_ids: The list of CEN instances that are associated with the bandwidth package.
-        :param _builtins.str description: Description of the CEN Bandwidth Package.
-        :param _builtins.str geographic_region_a_id: Region ID of the interconnected regions.
-        :param _builtins.str geographic_region_b_id: Region ID of the interconnected regions.
-        :param _builtins.str geographic_span_id: The area ID of the cross-area connection.
-        :param _builtins.str has_reservation_data: Indicates whether renewal data is involved.
-        :param _builtins.str id: ID of the CEN Bandwidth Package.
+        :param _builtins.int bandwidth: (Int) The bandwidth in Mbps of the CEN bandwidth package.
+        :param _builtins.str bandwidth_package_charge_type: (String) The billing method, including `POSTPAY` and `PREPAY`.
+        :param _builtins.str business_status: (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+        :param _builtins.str cen_bandwidth_package_id: (String) The ID of the bandwidth package.
+        :param _builtins.str cen_bandwidth_package_name: (String) The name of the bandwidth package.
+        :param Sequence[_builtins.str] cen_ids: (List) The list of CEN instances that are associated with the bandwidth package.
+        :param _builtins.str description: (String) Description of the CEN Bandwidth Package.
+        :param _builtins.str expired_time: (String) The expiration time of the CEN Bandwidth Package.
+        :param _builtins.str geographic_region_a_id: (String) Region ID of the interconnected regions.
+        :param _builtins.str geographic_region_b_id: (String) Region ID of the interconnected regions.
+        :param _builtins.str geographic_span_id: (String) The area ID of the cross-area connection.
+        :param _builtins.str has_reservation_data: (String) Indicates whether renewal data is involved.
+        :param _builtins.str id: (String) ID of the CEN Bandwidth Package.
         :param _builtins.str instance_id: ID of a CEN instance.
-        :param _builtins.bool is_cross_border: Indicates whether the bandwidth package is a cross-border bandwidth package.
-        :param _builtins.str name: Name of the CEN Bandwidth Package.
-        :param _builtins.str payment_type: The billing method of the bandwidth package.
-        :param _builtins.str reservation_active_time: The expiration time of the temporary upgrade.
-        :param _builtins.str reservation_bandwidth: The restored bandwidth after the temporary upgrade.
-        :param _builtins.str reservation_internet_charge_type: The billing method after the configuration change.
-        :param _builtins.str reservation_order_type: The type of the configuration change.
-        :param _builtins.str status: Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+        :param _builtins.bool is_cross_border: (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
+        :param _builtins.str name: (String) Name of the CEN Bandwidth Package.
+        :param _builtins.str payment_type: (String) The billing method of the bandwidth package.
+        :param _builtins.str reservation_active_time: (String) The expiration time of the temporary upgrade.
+        :param _builtins.str reservation_bandwidth: (String) The restored bandwidth after the temporary upgrade.
+        :param _builtins.str reservation_internet_charge_type: (String) The billing method after the configuration change.
+        :param _builtins.str reservation_order_type: (String) The type of the configuration change.
+        :param _builtins.str status: Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "bandwidth_package_charge_type", bandwidth_package_charge_type)
@@ -574,7 +655,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth in Mbps of the CEN bandwidth package.
+        (Int) The bandwidth in Mbps of the CEN bandwidth package.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -582,7 +663,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="bandwidthPackageChargeType")
     def bandwidth_package_charge_type(self) -> _builtins.str:
         """
-        The billing method, including `POSTPAY` and `PREPAY`.
+        (String) The billing method, including `POSTPAY` and `PREPAY`.
         """
         return pulumi.get(self, "bandwidth_package_charge_type")
 
@@ -590,7 +671,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+        (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
         """
         return pulumi.get(self, "business_status")
 
@@ -598,7 +679,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="cenBandwidthPackageId")
     def cen_bandwidth_package_id(self) -> _builtins.str:
         """
-        The ID of the bandwidth package.
+        (String) The ID of the bandwidth package.
         """
         return pulumi.get(self, "cen_bandwidth_package_id")
 
@@ -606,7 +687,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="cenBandwidthPackageName")
     def cen_bandwidth_package_name(self) -> _builtins.str:
         """
-        The name of the bandwidth package.
+        (String) The name of the bandwidth package.
         """
         return pulumi.get(self, "cen_bandwidth_package_name")
 
@@ -614,7 +695,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="cenIds")
     def cen_ids(self) -> Sequence[_builtins.str]:
         """
-        The list of CEN instances that are associated with the bandwidth package.
+        (List) The list of CEN instances that are associated with the bandwidth package.
         """
         return pulumi.get(self, "cen_ids")
 
@@ -622,20 +703,23 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the CEN Bandwidth Package.
+        (String) Description of the CEN Bandwidth Package.
         """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
+        """
+        (String) The expiration time of the CEN Bandwidth Package.
+        """
         return pulumi.get(self, "expired_time")
 
     @_builtins.property
     @pulumi.getter(name="geographicRegionAId")
     def geographic_region_a_id(self) -> _builtins.str:
         """
-        Region ID of the interconnected regions.
+        (String) Region ID of the interconnected regions.
         """
         return pulumi.get(self, "geographic_region_a_id")
 
@@ -643,7 +727,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="geographicRegionBId")
     def geographic_region_b_id(self) -> _builtins.str:
         """
-        Region ID of the interconnected regions.
+        (String) Region ID of the interconnected regions.
         """
         return pulumi.get(self, "geographic_region_b_id")
 
@@ -651,7 +735,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="geographicSpanId")
     def geographic_span_id(self) -> _builtins.str:
         """
-        The area ID of the cross-area connection.
+        (String) The area ID of the cross-area connection.
         """
         return pulumi.get(self, "geographic_span_id")
 
@@ -659,7 +743,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> _builtins.str:
         """
-        Indicates whether renewal data is involved.
+        (String) Indicates whether renewal data is involved.
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -667,7 +751,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the CEN Bandwidth Package.
+        (String) ID of the CEN Bandwidth Package.
         """
         return pulumi.get(self, "id")
 
@@ -683,7 +767,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="isCrossBorder")
     def is_cross_border(self) -> _builtins.bool:
         """
-        Indicates whether the bandwidth package is a cross-border bandwidth package.
+        (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
         """
         return pulumi.get(self, "is_cross_border")
 
@@ -691,7 +775,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the CEN Bandwidth Package.
+        (String) Name of the CEN Bandwidth Package.
         """
         return pulumi.get(self, "name")
 
@@ -699,7 +783,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the bandwidth package.
+        (String) The billing method of the bandwidth package.
         """
         return pulumi.get(self, "payment_type")
 
@@ -707,7 +791,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> _builtins.str:
         """
-        The expiration time of the temporary upgrade.
+        (String) The expiration time of the temporary upgrade.
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -715,7 +799,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> _builtins.str:
         """
-        The restored bandwidth after the temporary upgrade.
+        (String) The restored bandwidth after the temporary upgrade.
         """
         return pulumi.get(self, "reservation_bandwidth")
 
@@ -723,7 +807,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> _builtins.str:
         """
-        The billing method after the configuration change.
+        (String) The billing method after the configuration change.
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -731,7 +815,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> _builtins.str:
         """
-        The type of the configuration change.
+        (String) The type of the configuration change.
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -739,7 +823,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+        Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
         """
         return pulumi.get(self, "status")
 
@@ -757,10 +841,11 @@ class GetChildInstanceRouteEntryToAttachmentsAttachmentResult(dict):
         """
         :param _builtins.str cen_id: The ID of the CEN instance.
         :param _builtins.str child_instance_route_table_id: The first ID of the resource
-        :param _builtins.str destination_cidr_block: DestinationCidrBlock
-        :param _builtins.str id: The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
-        :param _builtins.str service_type: ServiceType
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str destination_cidr_block: (String) DestinationCidrBlock
+        :param _builtins.str id: (String) The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+        :param _builtins.str service_type: The route hosting type. Supported values:
+               - `TR`: The route is hosted by a transit router.
+        :param _builtins.str status: (String) The status of the resource
         :param _builtins.str transit_router_attachment_id: TransitRouterAttachmentId
         """
         pulumi.set(__self__, "cen_id", cen_id)
@@ -791,7 +876,7 @@ class GetChildInstanceRouteEntryToAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> _builtins.str:
         """
-        DestinationCidrBlock
+        (String) DestinationCidrBlock
         """
         return pulumi.get(self, "destination_cidr_block")
 
@@ -799,7 +884,7 @@ class GetChildInstanceRouteEntryToAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+        (String) The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
         """
         return pulumi.get(self, "id")
 
@@ -807,7 +892,8 @@ class GetChildInstanceRouteEntryToAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        ServiceType
+        The route hosting type. Supported values:
+        - `TR`: The route is hosted by a transit router.
         """
         return pulumi.get(self, "service_type")
 
@@ -815,7 +901,7 @@ class GetChildInstanceRouteEntryToAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -850,21 +936,21 @@ class GetFlowlogsFlowlogResult(dict):
                  transit_router_id: _builtins.str):
         """
         :param _builtins.str cen_id: The ID of Cen instance.
-        :param _builtins.str create_time: The createTime of flowlog.
+        :param _builtins.str create_time: (String) The createTime of flowlog.
         :param _builtins.str description: The description of the flowlog.
         :param _builtins.str flow_log_id: The ID of FlowLog.
         :param _builtins.str flow_log_name: The name of the flowlog.
         :param _builtins.str flow_log_version: Flowlog Version.
-        :param _builtins.str id: The ID of FlowLog.
-        :param _builtins.int interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
-        :param _builtins.str log_format_string: (Available since v1.236.0) Log Format.
+        :param _builtins.str id: (String) The ID of FlowLog.
+        :param _builtins.int interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
+        :param _builtins.str log_format_string: (String, Available since v1.236.0) Log Format.
         :param _builtins.str log_store_name: The LogStore that stores the flowlog.
         :param _builtins.str project_name: The Project that stores the flowlog.
-        :param _builtins.str record_total: (Available since v1.236.0) Total number of records.
+        :param _builtins.str record_total: (String, Available since v1.236.0) Total number of records.
         :param _builtins.str region_id: Region id
-        :param _builtins.str status: The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str transit_router_attachment_id: (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
+        :param _builtins.str status: The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
+        :param Mapping[str, _builtins.str] tags: (Map) The tag of the resource.
+        :param _builtins.str transit_router_attachment_id: (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
         :param _builtins.str transit_router_id: Transit Router ID
         """
         pulumi.set(__self__, "cen_id", cen_id)
@@ -897,7 +983,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The createTime of flowlog.
+        (String) The createTime of flowlog.
         """
         return pulumi.get(self, "create_time")
 
@@ -937,7 +1023,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of FlowLog.
+        (String) The ID of FlowLog.
         """
         return pulumi.get(self, "id")
 
@@ -945,7 +1031,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.int:
         """
-        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         """
         return pulumi.get(self, "interval")
 
@@ -953,7 +1039,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter(name="logFormatString")
     def log_format_string(self) -> _builtins.str:
         """
-        (Available since v1.236.0) Log Format.
+        (String, Available since v1.236.0) Log Format.
         """
         return pulumi.get(self, "log_format_string")
 
@@ -977,7 +1063,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter(name="recordTotal")
     def record_total(self) -> _builtins.str:
         """
-        (Available since v1.236.0) Total number of records.
+        (String, Available since v1.236.0) Total number of records.
         """
         return pulumi.get(self, "record_total")
 
@@ -993,7 +1079,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+        The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
         """
         return pulumi.get(self, "status")
 
@@ -1001,7 +1087,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource.
+        (Map) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -1009,7 +1095,7 @@ class GetFlowlogsFlowlogResult(dict):
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> _builtins.str:
         """
-        (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
+        (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -1034,14 +1120,14 @@ class GetInstanceAttachmentsAttachmentResult(dict):
                  instance_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str child_instance_attach_time: The time when the network is associated with the CEN instance.
-        :param _builtins.str child_instance_id: The ID of the network.
-        :param _builtins.int child_instance_owner_id: The ID of the account to which the network belongs.
+        :param _builtins.str child_instance_attach_time: (String) The time when the network is associated with the CEN instance.
+        :param _builtins.str child_instance_id: (String) The ID of the network.
+        :param _builtins.int child_instance_owner_id: (Int) The ID of the account to which the network belongs.
         :param _builtins.str child_instance_region_id: The region to which the network to be queried belongs.
         :param _builtins.str child_instance_type: The type of the associated network. Valid values: `VPC`, `VBR` and `CCN`.
-        :param _builtins.str id: The ID of the CEN Instance Attachment.
+        :param _builtins.str id: (String) The ID of the CEN Instance Attachment.
         :param _builtins.str instance_id: The ID of the CEN instance.
-        :param _builtins.str status: The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+        :param _builtins.str status: The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
         """
         pulumi.set(__self__, "child_instance_attach_time", child_instance_attach_time)
         pulumi.set(__self__, "child_instance_id", child_instance_id)
@@ -1056,7 +1142,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="childInstanceAttachTime")
     def child_instance_attach_time(self) -> _builtins.str:
         """
-        The time when the network is associated with the CEN instance.
+        (String) The time when the network is associated with the CEN instance.
         """
         return pulumi.get(self, "child_instance_attach_time")
 
@@ -1064,7 +1150,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="childInstanceId")
     def child_instance_id(self) -> _builtins.str:
         """
-        The ID of the network.
+        (String) The ID of the network.
         """
         return pulumi.get(self, "child_instance_id")
 
@@ -1072,7 +1158,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="childInstanceOwnerId")
     def child_instance_owner_id(self) -> _builtins.int:
         """
-        The ID of the account to which the network belongs.
+        (Int) The ID of the account to which the network belongs.
         """
         return pulumi.get(self, "child_instance_owner_id")
 
@@ -1096,7 +1182,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the CEN Instance Attachment.
+        (String) The ID of the CEN Instance Attachment.
         """
         return pulumi.get(self, "id")
 
@@ -1112,7 +1198,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+        The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
         """
         return pulumi.get(self, "status")
 
@@ -1131,15 +1217,15 @@ class GetInstancesInstanceResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param Sequence[_builtins.str] cen_bandwidth_package_ids: List of CEN Bandwidth Package IDs in the specified CEN instance.
-        :param _builtins.str cen_id: ID of the CEN instance.
-        :param _builtins.str cen_instance_name: Name of the CEN instance.
-        :param _builtins.str create_time: The creation time of the CEN Instance.
-        :param _builtins.str description: Description of the CEN instance.
-        :param _builtins.str id: ID of the CEN instance.
-        :param _builtins.str name: Name of the CEN instance.
-        :param _builtins.str protection_level: Indicates the allowed level of CIDR block overlapping.
-        :param _builtins.str status: The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+        :param Sequence[_builtins.str] cen_bandwidth_package_ids: (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
+        :param _builtins.str cen_id: (String) ID of the CEN instance.
+        :param _builtins.str cen_instance_name: (String) Name of the CEN instance.
+        :param _builtins.str create_time: (String) The creation time of the CEN Instance.
+        :param _builtins.str description: (String) Description of the CEN instance.
+        :param _builtins.str id: (String) ID of the CEN instance.
+        :param _builtins.str name: (String) Name of the CEN instance.
+        :param _builtins.str protection_level: (String) Indicates the allowed level of CIDR block overlapping.
+        :param _builtins.str status: The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "cen_bandwidth_package_ids", cen_bandwidth_package_ids)
@@ -1157,7 +1243,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="cenBandwidthPackageIds")
     def cen_bandwidth_package_ids(self) -> Sequence[_builtins.str]:
         """
-        List of CEN Bandwidth Package IDs in the specified CEN instance.
+        (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
         """
         return pulumi.get(self, "cen_bandwidth_package_ids")
 
@@ -1165,7 +1251,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        ID of the CEN instance.
+        (String) ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -1173,7 +1259,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="cenInstanceName")
     def cen_instance_name(self) -> _builtins.str:
         """
-        Name of the CEN instance.
+        (String) Name of the CEN instance.
         """
         return pulumi.get(self, "cen_instance_name")
 
@@ -1181,7 +1267,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the CEN Instance.
+        (String) The creation time of the CEN Instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -1189,7 +1275,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the CEN instance.
+        (String) Description of the CEN instance.
         """
         return pulumi.get(self, "description")
 
@@ -1197,7 +1283,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the CEN instance.
+        (String) ID of the CEN instance.
         """
         return pulumi.get(self, "id")
 
@@ -1205,7 +1291,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the CEN instance.
+        (String) Name of the CEN instance.
         """
         return pulumi.get(self, "name")
 
@@ -1213,7 +1299,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="protectionLevel")
     def protection_level(self) -> _builtins.str:
         """
-        Indicates the allowed level of CIDR block overlapping.
+        (String) Indicates the allowed level of CIDR block overlapping.
         """
         return pulumi.get(self, "protection_level")
 
@@ -1221,7 +1307,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+        The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1245,11 +1331,11 @@ class GetInterRegionTrafficQosPoliciesPolicyResult(dict):
                  transit_router_attachment_id: _builtins.str,
                  transit_router_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Inter Region Traffic Qos Policy.
-        :param _builtins.str inter_region_traffic_qos_policy_description: The description of the Inter Region Traffic Qos Policy.
-        :param _builtins.str inter_region_traffic_qos_policy_id: The ID of the Inter Region Traffic Qos Policy.
-        :param _builtins.str inter_region_traffic_qos_policy_name: The name of the Inter Region Traffic Qos Policy.
-        :param _builtins.str status: The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+        :param _builtins.str id: (String) The ID of the Inter Region Traffic Qos Policy.
+        :param _builtins.str inter_region_traffic_qos_policy_description: (String) The description of the Inter Region Traffic Qos Policy.
+        :param _builtins.str inter_region_traffic_qos_policy_id: (String) The ID of the Inter Region Traffic Qos Policy.
+        :param _builtins.str inter_region_traffic_qos_policy_name: (String) The name of the Inter Region Traffic Qos Policy.
+        :param _builtins.str status: The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
         :param _builtins.str transit_router_attachment_id: The ID of the inter-region connection.
         :param _builtins.str transit_router_id: The ID of the transit router.
         """
@@ -1265,7 +1351,7 @@ class GetInterRegionTrafficQosPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Inter Region Traffic Qos Policy.
+        (String) The ID of the Inter Region Traffic Qos Policy.
         """
         return pulumi.get(self, "id")
 
@@ -1273,7 +1359,7 @@ class GetInterRegionTrafficQosPoliciesPolicyResult(dict):
     @pulumi.getter(name="interRegionTrafficQosPolicyDescription")
     def inter_region_traffic_qos_policy_description(self) -> _builtins.str:
         """
-        The description of the Inter Region Traffic Qos Policy.
+        (String) The description of the Inter Region Traffic Qos Policy.
         """
         return pulumi.get(self, "inter_region_traffic_qos_policy_description")
 
@@ -1281,7 +1367,7 @@ class GetInterRegionTrafficQosPoliciesPolicyResult(dict):
     @pulumi.getter(name="interRegionTrafficQosPolicyId")
     def inter_region_traffic_qos_policy_id(self) -> _builtins.str:
         """
-        The ID of the Inter Region Traffic Qos Policy.
+        (String) The ID of the Inter Region Traffic Qos Policy.
         """
         return pulumi.get(self, "inter_region_traffic_qos_policy_id")
 
@@ -1289,7 +1375,7 @@ class GetInterRegionTrafficQosPoliciesPolicyResult(dict):
     @pulumi.getter(name="interRegionTrafficQosPolicyName")
     def inter_region_traffic_qos_policy_name(self) -> _builtins.str:
         """
-        The name of the Inter Region Traffic Qos Policy.
+        (String) The name of the Inter Region Traffic Qos Policy.
         """
         return pulumi.get(self, "inter_region_traffic_qos_policy_name")
 
@@ -1297,7 +1383,7 @@ class GetInterRegionTrafficQosPoliciesPolicyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+        The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
         """
         return pulumi.get(self, "status")
 
@@ -1330,12 +1416,13 @@ class GetInterRegionTrafficQosQueuesQueueResult(dict):
                  status: _builtins.str,
                  traffic_qos_policy_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] dscps: The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
-        :param _builtins.str inter_region_traffic_qos_queue_description: The description information of the traffic scheduling policy.
-        :param _builtins.str inter_region_traffic_qos_queue_id: The ID of the resource.
-        :param _builtins.str inter_region_traffic_qos_queue_name: The name of the traffic scheduling policy.
-        :param _builtins.int remain_bandwidth_percent: The percentage of cross-region bandwidth that the current queue can use.
-        :param _builtins.str status: The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+        :param Sequence[_builtins.str] dscps: (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+        :param _builtins.str id: (String) The ID of the Inter Region Traffic Qos Queue.
+        :param _builtins.str inter_region_traffic_qos_queue_description: (String) The description information of the traffic scheduling policy.
+        :param _builtins.str inter_region_traffic_qos_queue_id: (String) The ID of the resource.
+        :param _builtins.str inter_region_traffic_qos_queue_name: (String) The name of the traffic scheduling policy.
+        :param _builtins.int remain_bandwidth_percent: (Int) The percentage of cross-region bandwidth that the current queue can use.
+        :param _builtins.str status: (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
         :param _builtins.str traffic_qos_policy_id: The ID of the traffic scheduling policy.
         """
         pulumi.set(__self__, "dscps", dscps)
@@ -1351,20 +1438,23 @@ class GetInterRegionTrafficQosQueuesQueueResult(dict):
     @pulumi.getter
     def dscps(self) -> Sequence[_builtins.str]:
         """
-        The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+        (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
         """
         return pulumi.get(self, "dscps")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Inter Region Traffic Qos Queue.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="interRegionTrafficQosQueueDescription")
     def inter_region_traffic_qos_queue_description(self) -> _builtins.str:
         """
-        The description information of the traffic scheduling policy.
+        (String) The description information of the traffic scheduling policy.
         """
         return pulumi.get(self, "inter_region_traffic_qos_queue_description")
 
@@ -1372,7 +1462,7 @@ class GetInterRegionTrafficQosQueuesQueueResult(dict):
     @pulumi.getter(name="interRegionTrafficQosQueueId")
     def inter_region_traffic_qos_queue_id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "inter_region_traffic_qos_queue_id")
 
@@ -1380,7 +1470,7 @@ class GetInterRegionTrafficQosQueuesQueueResult(dict):
     @pulumi.getter(name="interRegionTrafficQosQueueName")
     def inter_region_traffic_qos_queue_name(self) -> _builtins.str:
         """
-        The name of the traffic scheduling policy.
+        (String) The name of the traffic scheduling policy.
         """
         return pulumi.get(self, "inter_region_traffic_qos_queue_name")
 
@@ -1388,7 +1478,7 @@ class GetInterRegionTrafficQosQueuesQueueResult(dict):
     @pulumi.getter(name="remainBandwidthPercent")
     def remain_bandwidth_percent(self) -> _builtins.int:
         """
-        The percentage of cross-region bandwidth that the current queue can use.
+        (Int) The percentage of cross-region bandwidth that the current queue can use.
         """
         return pulumi.get(self, "remain_bandwidth_percent")
 
@@ -1396,7 +1486,7 @@ class GetInterRegionTrafficQosQueuesQueueResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+        (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1420,13 +1510,13 @@ class GetPrivateZonesZoneResult(dict):
                  private_zone_dns_servers: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str access_region_id: The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+        :param _builtins.str access_region_id: (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
         :param _builtins.str cen_id: The ID of the CEN instance.
-        :param _builtins.str host_region_id: The service region. The service region is the target region of the PrivateZone service accessed through CEN.
-        :param _builtins.str host_vpc_id: The VPC that belongs to the service region.
-        :param _builtins.str id: The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
-        :param _builtins.str private_zone_dns_servers: The DNS IP addresses of the PrivateZone service.
-        :param _builtins.str status: The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+        :param _builtins.str host_region_id: The service region is the target region of the PrivateZone service accessed through CEN.
+        :param _builtins.str host_vpc_id: (String) The VPC that belongs to the service region.
+        :param _builtins.str id: (String) The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
+        :param _builtins.str private_zone_dns_servers: (String) The DNS IP addresses of the PrivateZone service.
+        :param _builtins.str status: The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         """
         pulumi.set(__self__, "access_region_id", access_region_id)
         pulumi.set(__self__, "cen_id", cen_id)
@@ -1440,7 +1530,7 @@ class GetPrivateZonesZoneResult(dict):
     @pulumi.getter(name="accessRegionId")
     def access_region_id(self) -> _builtins.str:
         """
-        The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+        (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
         """
         return pulumi.get(self, "access_region_id")
 
@@ -1456,7 +1546,7 @@ class GetPrivateZonesZoneResult(dict):
     @pulumi.getter(name="hostRegionId")
     def host_region_id(self) -> _builtins.str:
         """
-        The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+        The service region is the target region of the PrivateZone service accessed through CEN.
         """
         return pulumi.get(self, "host_region_id")
 
@@ -1464,7 +1554,7 @@ class GetPrivateZonesZoneResult(dict):
     @pulumi.getter(name="hostVpcId")
     def host_vpc_id(self) -> _builtins.str:
         """
-        The VPC that belongs to the service region.
+        (String) The VPC that belongs to the service region.
         """
         return pulumi.get(self, "host_vpc_id")
 
@@ -1472,7 +1562,7 @@ class GetPrivateZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
+        (String) The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1480,7 +1570,7 @@ class GetPrivateZonesZoneResult(dict):
     @pulumi.getter(name="privateZoneDnsServers")
     def private_zone_dns_servers(self) -> _builtins.str:
         """
-        The DNS IP addresses of the PrivateZone service.
+        (String) The DNS IP addresses of the PrivateZone service.
         """
         return pulumi.get(self, "private_zone_dns_servers")
 
@@ -1488,7 +1578,7 @@ class GetPrivateZonesZoneResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+        The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1502,11 +1592,11 @@ class GetRegionRouteEntriesEntryResult(dict):
                  next_hop_type: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str cidr_block: The destination CIDR block of the route entry.
-        :param _builtins.str next_hop_id: ID of the next hop.
-        :param _builtins.str next_hop_region_id: ID of the region where the next hop is located.
-        :param _builtins.str next_hop_type: Type of the next hop.
-        :param _builtins.str type: Type of the route entry.
+        :param _builtins.str cidr_block: (String) The destination CIDR block of the route entry.
+        :param _builtins.str next_hop_id: (String) ID of the next hop.
+        :param _builtins.str next_hop_region_id: (String) ID of the region where the next hop is located.
+        :param _builtins.str next_hop_type: (String) Type of the next hop.
+        :param _builtins.str type: (String) Type of the route entry.
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "next_hop_id", next_hop_id)
@@ -1518,7 +1608,7 @@ class GetRegionRouteEntriesEntryResult(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> _builtins.str:
         """
-        The destination CIDR block of the route entry.
+        (String) The destination CIDR block of the route entry.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -1526,7 +1616,7 @@ class GetRegionRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHopId")
     def next_hop_id(self) -> _builtins.str:
         """
-        ID of the next hop.
+        (String) ID of the next hop.
         """
         return pulumi.get(self, "next_hop_id")
 
@@ -1534,7 +1624,7 @@ class GetRegionRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHopRegionId")
     def next_hop_region_id(self) -> _builtins.str:
         """
-        ID of the region where the next hop is located.
+        (String) ID of the region where the next hop is located.
         """
         return pulumi.get(self, "next_hop_region_id")
 
@@ -1542,7 +1632,7 @@ class GetRegionRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHopType")
     def next_hop_type(self) -> _builtins.str:
         """
-        Type of the next hop.
+        (String) Type of the next hop.
         """
         return pulumi.get(self, "next_hop_type")
 
@@ -1550,7 +1640,7 @@ class GetRegionRouteEntriesEntryResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of the route entry.
+        (String) Type of the route entry.
         """
         return pulumi.get(self, "type")
 
@@ -1568,13 +1658,13 @@ class GetRouteEntriesEntryResult(dict):
                  route_type: _builtins.str):
         """
         :param _builtins.str cidr_block: The destination CIDR block of the route entry to query.
-        :param Sequence['GetRouteEntriesEntryConflictArgs'] conflicts: A list of conflicted Route Entries. Each element contains the following attributes:
-        :param _builtins.str next_hop_id: ID of the next hop.
-        :param _builtins.str next_hop_type: Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
-        :param _builtins.bool operational_mode: Whether to allow the route entry to be published or removed to or from CEN.
-        :param _builtins.str publish_status: The publish status of the route entry in CEN, including "Published" and "NonPublished".
+        :param Sequence['GetRouteEntriesEntryConflictArgs'] conflicts: A list of conflicted Route Entries.
+        :param _builtins.str next_hop_id: (String) ID of the next hop.
+        :param _builtins.str next_hop_type: (String) Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
+        :param _builtins.bool operational_mode: (Bool) Whether to allow the route entry to be published or removed to or from CEN.
+        :param _builtins.str publish_status: (String) The publish status of the route entry in CEN, including "Published" and "NonPublished".
         :param _builtins.str route_table_id: ID of the route table of the VPC or VBR.
-        :param _builtins.str route_type: Type of the route entry, including "System", "Custom" and "BGP".
+        :param _builtins.str route_type: (String) Type of the route entry, including "System", "Custom" and "BGP".
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "conflicts", conflicts)
@@ -1597,7 +1687,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter
     def conflicts(self) -> Sequence['outputs.GetRouteEntriesEntryConflictResult']:
         """
-        A list of conflicted Route Entries. Each element contains the following attributes:
+        A list of conflicted Route Entries.
         """
         return pulumi.get(self, "conflicts")
 
@@ -1605,7 +1695,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHopId")
     def next_hop_id(self) -> _builtins.str:
         """
-        ID of the next hop.
+        (String) ID of the next hop.
         """
         return pulumi.get(self, "next_hop_id")
 
@@ -1613,7 +1703,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHopType")
     def next_hop_type(self) -> _builtins.str:
         """
-        Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
+        (String) Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
         """
         return pulumi.get(self, "next_hop_type")
 
@@ -1621,7 +1711,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter(name="operationalMode")
     def operational_mode(self) -> _builtins.bool:
         """
-        Whether to allow the route entry to be published or removed to or from CEN.
+        (Bool) Whether to allow the route entry to be published or removed to or from CEN.
         """
         return pulumi.get(self, "operational_mode")
 
@@ -1629,7 +1719,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter(name="publishStatus")
     def publish_status(self) -> _builtins.str:
         """
-        The publish status of the route entry in CEN, including "Published" and "NonPublished".
+        (String) The publish status of the route entry in CEN, including "Published" and "NonPublished".
         """
         return pulumi.get(self, "publish_status")
 
@@ -1645,7 +1735,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter(name="routeType")
     def route_type(self) -> _builtins.str:
         """
-        Type of the route entry, including "System", "Custom" and "BGP".
+        (String) Type of the route entry, including "System", "Custom" and "BGP".
         """
         return pulumi.get(self, "route_type")
 
@@ -1661,9 +1751,9 @@ class GetRouteEntriesEntryConflictResult(dict):
         """
         :param _builtins.str cidr_block: The destination CIDR block of the route entry to query.
         :param _builtins.str instance_id: ID of the CEN instance.
-        :param _builtins.str instance_type: The type of the CEN child instance.
-        :param _builtins.str region_id: ID of the region where the conflicted route entry is located.
-        :param _builtins.str status: Reasons of exceptions.
+        :param _builtins.str instance_type: (String) The type of the CEN child instance.
+        :param _builtins.str region_id: (String) ID of the region where the conflicted route entry is located.
+        :param _builtins.str status: (String) Reasons of exceptions.
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -1691,7 +1781,7 @@ class GetRouteEntriesEntryConflictResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the CEN child instance.
+        (String) The type of the CEN child instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1699,7 +1789,7 @@ class GetRouteEntriesEntryConflictResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        ID of the region where the conflicted route entry is located.
+        (String) ID of the region where the conflicted route entry is located.
         """
         return pulumi.get(self, "region_id")
 
@@ -1707,7 +1797,7 @@ class GetRouteEntriesEntryConflictResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Reasons of exceptions.
+        (String) Reasons of exceptions.
         """
         return pulumi.get(self, "status")
 
@@ -1726,6 +1816,7 @@ class GetRouteMapsMapResult(dict):
                  destination_cidr_blocks: Sequence[_builtins.str],
                  destination_instance_ids: Sequence[_builtins.str],
                  destination_instance_ids_reverse_match: _builtins.bool,
+                 destination_region_ids: Sequence[_builtins.str],
                  destination_route_table_ids: Sequence[_builtins.str],
                  id: _builtins.str,
                  map_result: _builtins.str,
@@ -1746,36 +1837,37 @@ class GetRouteMapsMapResult(dict):
                  status: _builtins.str,
                  transmit_direction: _builtins.str):
         """
-        :param _builtins.str as_path_match_mode: A match statement. It indicates the mode in which the as-path attribute is matched.
+        :param _builtins.str as_path_match_mode: (String) A match statement. It indicates the mode in which the as-path attribute is matched.
         :param _builtins.str cen_id: The ID of the CEN instance.
         :param _builtins.str cen_region_id: The ID of the region to which the CEN instance belongs.
-        :param _builtins.str cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched.
-        :param _builtins.str community_match_mode: A match statement. It indicates the mode in which the community attribute is matched.
-        :param _builtins.str community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated.
-        :param _builtins.str description: The description of the route map.
-        :param Sequence[_builtins.str] destination_child_instance_types: A match statement that indicates the list of IDs of the destination instances.
-        :param Sequence[_builtins.str] destination_cidr_blocks: A match statement that indicates the prefix list.
-        :param Sequence[_builtins.str] destination_instance_ids: A match statement that indicates the list of IDs of the destination instances.
-        :param _builtins.bool destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
-        :param Sequence[_builtins.str] destination_route_table_ids: A match statement that indicates the list of IDs of the destination route tables.
-        :param _builtins.str id: The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `route_map_id`.
-        :param _builtins.str map_result: The action that is performed to a route if the route meets all the match conditions.
-        :param Sequence[_builtins.str] match_asns: A match statement that indicates the As path list.
-        :param Sequence[_builtins.str] match_community_sets: A match statement that indicates the community set.
-        :param _builtins.int next_priority: The priority of the next route map that is associated with the current route map.
-        :param Sequence[_builtins.str] operate_community_sets: An action statement that operates the community attribute.
-        :param _builtins.int preference: An action statement that modifies the preference of the route.
-        :param Sequence[_builtins.str] prepend_as_paths: Indicates AS Path prepending when a regional gateway receives or publishes a route.
-        :param _builtins.int priority: The priority of the route map.
-        :param _builtins.str route_map_id: The ID of the route map.
-        :param Sequence[_builtins.str] route_types: A match statement that indicates the list of route types.
-        :param Sequence[_builtins.str] source_child_instance_types: A match statement that indicates the list of IDs of the source instances.
-        :param Sequence[_builtins.str] source_instance_ids: A match statement that indicates the list of IDs of the source instances.
-        :param _builtins.bool source_instance_ids_reverse_match: Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
-        :param Sequence[_builtins.str] source_region_ids: A match statement that indicates the list of IDs of the source regions.
-        :param Sequence[_builtins.str] source_route_table_ids: A match statement that indicates the list of IDs of the source route tables.
-        :param _builtins.str status: The status of the route map, including `Creating`, `Active` and `Deleting`.
-        :param _builtins.str transmit_direction: The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+        :param _builtins.str cidr_match_mode: (String) A match statement. It indicates the mode in which the prefix attribute is matched.
+        :param _builtins.str community_match_mode: (String) A match statement. It indicates the mode in which the community attribute is matched.
+        :param _builtins.str community_operate_mode: (String) An action statement. It indicates the mode in which the community attribute is operated.
+        :param _builtins.str description: (String) The description of the route map.
+        :param Sequence[_builtins.str] destination_child_instance_types: (List) A match statement that indicates the list of IDs of the destination instances.
+        :param Sequence[_builtins.str] destination_cidr_blocks: (List) A match statement that indicates the prefix list.
+        :param Sequence[_builtins.str] destination_instance_ids: (List) A match statement that indicates the list of IDs of the destination instances.
+        :param _builtins.bool destination_instance_ids_reverse_match: (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+        :param Sequence[_builtins.str] destination_region_ids: (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+        :param Sequence[_builtins.str] destination_route_table_ids: (List) A match statement that indicates the list of IDs of the destination route tables.
+        :param _builtins.str id: (String) The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `route_map_id`.
+        :param _builtins.str map_result: (String) The action that is performed to a route if the route meets all the match conditions.
+        :param Sequence[_builtins.str] match_asns: (List) A match statement that indicates the As path list.
+        :param Sequence[_builtins.str] match_community_sets: (List) A match statement that indicates the community set.
+        :param _builtins.int next_priority: (Int) The priority of the next route map that is associated with the current route map.
+        :param Sequence[_builtins.str] operate_community_sets: (List) An action statement that operates the community attribute.
+        :param _builtins.int preference: (Int) An action statement that modifies the preference of the route.
+        :param Sequence[_builtins.str] prepend_as_paths: (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
+        :param _builtins.int priority: (Int) The priority of the route map.
+        :param _builtins.str route_map_id: (String) The ID of the route map.
+        :param Sequence[_builtins.str] route_types: (List) A match statement that indicates the list of route types.
+        :param Sequence[_builtins.str] source_child_instance_types: (List) A match statement that indicates the list of IDs of the source instances.
+        :param Sequence[_builtins.str] source_instance_ids: (List) A match statement that indicates the list of IDs of the source instances.
+        :param _builtins.bool source_instance_ids_reverse_match: (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+        :param Sequence[_builtins.str] source_region_ids: (List) A match statement that indicates the list of IDs of the source regions.
+        :param Sequence[_builtins.str] source_route_table_ids: (List) A match statement that indicates the list of IDs of the source route tables.
+        :param _builtins.str status: The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
+        :param _builtins.str transmit_direction: The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
         """
         pulumi.set(__self__, "as_path_match_mode", as_path_match_mode)
         pulumi.set(__self__, "cen_id", cen_id)
@@ -1788,6 +1880,7 @@ class GetRouteMapsMapResult(dict):
         pulumi.set(__self__, "destination_cidr_blocks", destination_cidr_blocks)
         pulumi.set(__self__, "destination_instance_ids", destination_instance_ids)
         pulumi.set(__self__, "destination_instance_ids_reverse_match", destination_instance_ids_reverse_match)
+        pulumi.set(__self__, "destination_region_ids", destination_region_ids)
         pulumi.set(__self__, "destination_route_table_ids", destination_route_table_ids)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "map_result", map_result)
@@ -1812,7 +1905,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="asPathMatchMode")
     def as_path_match_mode(self) -> _builtins.str:
         """
-        A match statement. It indicates the mode in which the as-path attribute is matched.
+        (String) A match statement. It indicates the mode in which the as-path attribute is matched.
         """
         return pulumi.get(self, "as_path_match_mode")
 
@@ -1836,7 +1929,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="cidrMatchMode")
     def cidr_match_mode(self) -> _builtins.str:
         """
-        A match statement. It indicates the mode in which the prefix attribute is matched.
+        (String) A match statement. It indicates the mode in which the prefix attribute is matched.
         """
         return pulumi.get(self, "cidr_match_mode")
 
@@ -1844,7 +1937,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="communityMatchMode")
     def community_match_mode(self) -> _builtins.str:
         """
-        A match statement. It indicates the mode in which the community attribute is matched.
+        (String) A match statement. It indicates the mode in which the community attribute is matched.
         """
         return pulumi.get(self, "community_match_mode")
 
@@ -1852,7 +1945,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="communityOperateMode")
     def community_operate_mode(self) -> _builtins.str:
         """
-        An action statement. It indicates the mode in which the community attribute is operated.
+        (String) An action statement. It indicates the mode in which the community attribute is operated.
         """
         return pulumi.get(self, "community_operate_mode")
 
@@ -1860,7 +1953,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the route map.
+        (String) The description of the route map.
         """
         return pulumi.get(self, "description")
 
@@ -1868,7 +1961,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="destinationChildInstanceTypes")
     def destination_child_instance_types(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the destination instances.
+        (List) A match statement that indicates the list of IDs of the destination instances.
         """
         return pulumi.get(self, "destination_child_instance_types")
 
@@ -1876,7 +1969,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="destinationCidrBlocks")
     def destination_cidr_blocks(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the prefix list.
+        (List) A match statement that indicates the prefix list.
         """
         return pulumi.get(self, "destination_cidr_blocks")
 
@@ -1884,7 +1977,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="destinationInstanceIds")
     def destination_instance_ids(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the destination instances.
+        (List) A match statement that indicates the list of IDs of the destination instances.
         """
         return pulumi.get(self, "destination_instance_ids")
 
@@ -1892,15 +1985,23 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="destinationInstanceIdsReverseMatch")
     def destination_instance_ids_reverse_match(self) -> _builtins.bool:
         """
-        Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+        (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
         """
         return pulumi.get(self, "destination_instance_ids_reverse_match")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationRegionIds")
+    def destination_region_ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+        """
+        return pulumi.get(self, "destination_region_ids")
 
     @_builtins.property
     @pulumi.getter(name="destinationRouteTableIds")
     def destination_route_table_ids(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the destination route tables.
+        (List) A match statement that indicates the list of IDs of the destination route tables.
         """
         return pulumi.get(self, "destination_route_table_ids")
 
@@ -1908,7 +2009,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `route_map_id`.
+        (String) The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `route_map_id`.
         """
         return pulumi.get(self, "id")
 
@@ -1916,7 +2017,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="mapResult")
     def map_result(self) -> _builtins.str:
         """
-        The action that is performed to a route if the route meets all the match conditions.
+        (String) The action that is performed to a route if the route meets all the match conditions.
         """
         return pulumi.get(self, "map_result")
 
@@ -1924,7 +2025,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="matchAsns")
     def match_asns(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the As path list.
+        (List) A match statement that indicates the As path list.
         """
         return pulumi.get(self, "match_asns")
 
@@ -1932,7 +2033,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="matchCommunitySets")
     def match_community_sets(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the community set.
+        (List) A match statement that indicates the community set.
         """
         return pulumi.get(self, "match_community_sets")
 
@@ -1940,7 +2041,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="nextPriority")
     def next_priority(self) -> _builtins.int:
         """
-        The priority of the next route map that is associated with the current route map.
+        (Int) The priority of the next route map that is associated with the current route map.
         """
         return pulumi.get(self, "next_priority")
 
@@ -1948,7 +2049,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="operateCommunitySets")
     def operate_community_sets(self) -> Sequence[_builtins.str]:
         """
-        An action statement that operates the community attribute.
+        (List) An action statement that operates the community attribute.
         """
         return pulumi.get(self, "operate_community_sets")
 
@@ -1956,7 +2057,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter
     def preference(self) -> _builtins.int:
         """
-        An action statement that modifies the preference of the route.
+        (Int) An action statement that modifies the preference of the route.
         """
         return pulumi.get(self, "preference")
 
@@ -1964,7 +2065,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="prependAsPaths")
     def prepend_as_paths(self) -> Sequence[_builtins.str]:
         """
-        Indicates AS Path prepending when a regional gateway receives or publishes a route.
+        (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
         """
         return pulumi.get(self, "prepend_as_paths")
 
@@ -1972,7 +2073,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the route map.
+        (Int) The priority of the route map.
         """
         return pulumi.get(self, "priority")
 
@@ -1980,7 +2081,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="routeMapId")
     def route_map_id(self) -> _builtins.str:
         """
-        The ID of the route map.
+        (String) The ID of the route map.
         """
         return pulumi.get(self, "route_map_id")
 
@@ -1988,7 +2089,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="routeTypes")
     def route_types(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of route types.
+        (List) A match statement that indicates the list of route types.
         """
         return pulumi.get(self, "route_types")
 
@@ -1996,7 +2097,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="sourceChildInstanceTypes")
     def source_child_instance_types(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the source instances.
+        (List) A match statement that indicates the list of IDs of the source instances.
         """
         return pulumi.get(self, "source_child_instance_types")
 
@@ -2004,7 +2105,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="sourceInstanceIds")
     def source_instance_ids(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the source instances.
+        (List) A match statement that indicates the list of IDs of the source instances.
         """
         return pulumi.get(self, "source_instance_ids")
 
@@ -2012,7 +2113,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="sourceInstanceIdsReverseMatch")
     def source_instance_ids_reverse_match(self) -> _builtins.bool:
         """
-        Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+        (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
         """
         return pulumi.get(self, "source_instance_ids_reverse_match")
 
@@ -2020,7 +2121,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="sourceRegionIds")
     def source_region_ids(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the source regions.
+        (List) A match statement that indicates the list of IDs of the source regions.
         """
         return pulumi.get(self, "source_region_ids")
 
@@ -2028,7 +2129,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="sourceRouteTableIds")
     def source_route_table_ids(self) -> Sequence[_builtins.str]:
         """
-        A match statement that indicates the list of IDs of the source route tables.
+        (List) A match statement that indicates the list of IDs of the source route tables.
         """
         return pulumi.get(self, "source_route_table_ids")
 
@@ -2036,7 +2137,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the route map, including `Creating`, `Active` and `Deleting`.
+        The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -2044,7 +2145,7 @@ class GetRouteMapsMapResult(dict):
     @pulumi.getter(name="transmitDirection")
     def transmit_direction(self) -> _builtins.str:
         """
-        The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+        The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
         """
         return pulumi.get(self, "transmit_direction")
 
@@ -2065,14 +2166,14 @@ class GetRouteServicesServiceResult(dict):
         """
         :param _builtins.str access_region_id: The region of the network instances that access the cloud services.
         :param _builtins.str cen_id: The ID of the CEN instance.
-        :param Sequence[_builtins.str] cidrs: The IP address of the cloud service.
-        :param _builtins.str description: The description of the cloud service.
+        :param Sequence[_builtins.str] cidrs: (List) The IP address of the cloud service.
+        :param _builtins.str description: (String) The description of the cloud service.
         :param _builtins.str host: The domain name or IP address of the cloud service.
         :param _builtins.str host_region_id: The region of the cloud service.
         :param _builtins.str host_vpc_id: The VPC associated with the cloud service.
-        :param _builtins.str id: The ID of the route service.
+        :param _builtins.str id: (String) The ID of the route service.
         :param _builtins.str status: The status of the cloud service. Valid values: `Active`, `Creating` and `Deleting`.
-        :param _builtins.str update_interval: The update interval. Default value: 5. The value cannot be modified.
+        :param _builtins.str update_interval: (String) The update interval. Default value: `5`. The value cannot be modified.
         """
         pulumi.set(__self__, "access_region_id", access_region_id)
         pulumi.set(__self__, "cen_id", cen_id)
@@ -2105,7 +2206,7 @@ class GetRouteServicesServiceResult(dict):
     @pulumi.getter
     def cidrs(self) -> Sequence[_builtins.str]:
         """
-        The IP address of the cloud service.
+        (List) The IP address of the cloud service.
         """
         return pulumi.get(self, "cidrs")
 
@@ -2113,7 +2214,7 @@ class GetRouteServicesServiceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the cloud service.
+        (String) The description of the cloud service.
         """
         return pulumi.get(self, "description")
 
@@ -2145,7 +2246,7 @@ class GetRouteServicesServiceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the route service.
+        (String) The ID of the route service.
         """
         return pulumi.get(self, "id")
 
@@ -2161,7 +2262,7 @@ class GetRouteServicesServiceResult(dict):
     @pulumi.getter(name="updateInterval")
     def update_interval(self) -> _builtins.str:
         """
-        The update interval. Default value: 5. The value cannot be modified.
+        (String) The update interval. Default value: `5`. The value cannot be modified.
         """
         return pulumi.get(self, "update_interval")
 
@@ -2178,13 +2279,13 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
                  traffic_marking_policy_name: _builtins.str,
                  transit_router_id: _builtins.str):
         """
-        :param _builtins.str description: The description of the Traffic Marking Policy.
-        :param _builtins.str id: The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
-        :param _builtins.int marking_dscp: The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
-        :param _builtins.int priority: The Priority of the Traffic Marking Policy.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str traffic_marking_policy_id: The ID of the Traffic Marking Policy.
-        :param _builtins.str traffic_marking_policy_name: The name of the Traffic Marking Policy.
+        :param _builtins.str description: The traffic marking policy description.
+        :param _builtins.str id: (String) The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
+        :param _builtins.int marking_dscp: (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+        :param _builtins.int priority: (Int) The Priority of the Traffic Marking Policy.
+        :param _builtins.str status: The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
+        :param _builtins.str traffic_marking_policy_id: (String) The ID of the Traffic Marking Policy.
+        :param _builtins.str traffic_marking_policy_name: (String) The name of the Traffic Marking Policy.
         :param _builtins.str transit_router_id: The ID of the transit router.
         """
         pulumi.set(__self__, "description", description)
@@ -2200,7 +2301,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Traffic Marking Policy.
+        The traffic marking policy description.
         """
         return pulumi.get(self, "description")
 
@@ -2208,7 +2309,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
+        (String) The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2216,7 +2317,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter(name="markingDscp")
     def marking_dscp(self) -> _builtins.int:
         """
-        The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+        (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
         """
         return pulumi.get(self, "marking_dscp")
 
@@ -2224,7 +2325,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The Priority of the Traffic Marking Policy.
+        (Int) The Priority of the Traffic Marking Policy.
         """
         return pulumi.get(self, "priority")
 
@@ -2232,7 +2333,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         """
         return pulumi.get(self, "status")
 
@@ -2240,7 +2341,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter(name="trafficMarkingPolicyId")
     def traffic_marking_policy_id(self) -> _builtins.str:
         """
-        The ID of the Traffic Marking Policy.
+        (String) The ID of the Traffic Marking Policy.
         """
         return pulumi.get(self, "traffic_marking_policy_id")
 
@@ -2248,7 +2349,7 @@ class GetTrafficMarkingPoliciesPolicyResult(dict):
     @pulumi.getter(name="trafficMarkingPolicyName")
     def traffic_marking_policy_name(self) -> _builtins.str:
         """
-        The name of the Traffic Marking Policy.
+        (String) The name of the Traffic Marking Policy.
         """
         return pulumi.get(self, "traffic_marking_policy_name")
 
@@ -2273,13 +2374,13 @@ class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult(dict):
                  transit_route_table_aggregation_scope: _builtins.str,
                  transit_route_table_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
-        :param _builtins.str route_type: The route type of the aggregate route.
+        :param _builtins.str id: (String) The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
+        :param _builtins.str route_type: (String) The route type of the aggregate route.
         :param _builtins.str status: The status of Transit Route Table Aggregation. Valid Values: `AllConfigured`, `Configuring`, `ConfigFailed`, `PartialConfigured`, `Deleting`.
         :param _builtins.str transit_route_table_aggregation_cidr: The destination CIDR block of the aggregate route.
-        :param _builtins.str transit_route_table_aggregation_description: The description of the aggregate route.
-        :param _builtins.str transit_route_table_aggregation_name: The name of the aggregate route.
-        :param _builtins.str transit_route_table_aggregation_scope: The scope of networks that you want to advertise the aggregate route.
+        :param _builtins.str transit_route_table_aggregation_description: (String) The description of the aggregate route.
+        :param _builtins.str transit_route_table_aggregation_name: (String) The name of the aggregate route.
+        :param _builtins.str transit_route_table_aggregation_scope: (String) The scope of networks that you want to advertise the aggregate route.
         :param _builtins.str transit_route_table_id: The ID of the route table of the Enterprise Edition transit router.
         """
         pulumi.set(__self__, "id", id)
@@ -2295,7 +2396,7 @@ class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
+        (String) The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
         """
         return pulumi.get(self, "id")
 
@@ -2303,7 +2404,7 @@ class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult(dict):
     @pulumi.getter(name="routeType")
     def route_type(self) -> _builtins.str:
         """
-        The route type of the aggregate route.
+        (String) The route type of the aggregate route.
         """
         return pulumi.get(self, "route_type")
 
@@ -2327,7 +2428,7 @@ class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult(dict):
     @pulumi.getter(name="transitRouteTableAggregationDescription")
     def transit_route_table_aggregation_description(self) -> _builtins.str:
         """
-        The description of the aggregate route.
+        (String) The description of the aggregate route.
         """
         return pulumi.get(self, "transit_route_table_aggregation_description")
 
@@ -2335,7 +2436,7 @@ class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult(dict):
     @pulumi.getter(name="transitRouteTableAggregationName")
     def transit_route_table_aggregation_name(self) -> _builtins.str:
         """
-        The name of the aggregate route.
+        (String) The name of the aggregate route.
         """
         return pulumi.get(self, "transit_route_table_aggregation_name")
 
@@ -2343,7 +2444,7 @@ class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult(dict):
     @pulumi.getter(name="transitRouteTableAggregationScope")
     def transit_route_table_aggregation_scope(self) -> _builtins.str:
         """
-        The scope of networks that you want to advertise the aggregate route.
+        (String) The scope of networks that you want to advertise the aggregate route.
         """
         return pulumi.get(self, "transit_route_table_aggregation_scope")
 
@@ -2364,9 +2465,9 @@ class GetTransitRouterAvailableResourcesResourceResult(dict):
                  slave_zones: Sequence[_builtins.str],
                  support_multicast: _builtins.bool):
         """
-        :param Sequence[_builtins.str] available_zones: (Available since v1.225.0) The list of available zones.
-        :param Sequence[_builtins.str] master_zones: The list of primary zones.
-        :param Sequence[_builtins.str] slave_zones: The list of secondary zones.
+        :param Sequence[_builtins.str] available_zones: (List, Available since v1.225.0) The list of available zones.
+        :param Sequence[_builtins.str] master_zones: (List) The list of primary zones.
+        :param Sequence[_builtins.str] slave_zones: (List) The list of secondary zones.
         :param _builtins.bool support_multicast: Specifies whether to query only the zones in which the multicast feature is supported.
         """
         pulumi.set(__self__, "available_zones", available_zones)
@@ -2378,7 +2479,7 @@ class GetTransitRouterAvailableResourcesResourceResult(dict):
     @pulumi.getter(name="availableZones")
     def available_zones(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.225.0) The list of available zones.
+        (List, Available since v1.225.0) The list of available zones.
         """
         return pulumi.get(self, "available_zones")
 
@@ -2386,7 +2487,7 @@ class GetTransitRouterAvailableResourcesResourceResult(dict):
     @pulumi.getter(name="masterZones")
     def master_zones(self) -> Sequence[_builtins.str]:
         """
-        The list of primary zones.
+        (List) The list of primary zones.
         """
         return pulumi.get(self, "master_zones")
 
@@ -2394,7 +2495,7 @@ class GetTransitRouterAvailableResourcesResourceResult(dict):
     @pulumi.getter(name="slaveZones")
     def slave_zones(self) -> Sequence[_builtins.str]:
         """
-        The list of secondary zones.
+        (List) The list of secondary zones.
         """
         return pulumi.get(self, "slave_zones")
 
@@ -2419,13 +2520,13 @@ class GetTransitRouterCidrsCidrResult(dict):
                  transit_router_cidr_name: _builtins.str,
                  transit_router_id: _builtins.str):
         """
-        :param _builtins.str cidr: The cidr of the transit router.
-        :param _builtins.str description: The description of the transit router.
-        :param _builtins.str family: The type of the transit router cidr.
-        :param _builtins.str id: The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
-        :param _builtins.bool publish_cidr_route: Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+        :param _builtins.str cidr: (String) The cidr of the transit router.
+        :param _builtins.str description: (String) The description of the transit router.
+        :param _builtins.str family: (String) The type of the transit router cidr.
+        :param _builtins.str id: (String) The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
+        :param _builtins.bool publish_cidr_route: (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
         :param _builtins.str transit_router_cidr_id: The ID of the transit router cidr.
-        :param _builtins.str transit_router_cidr_name: The name of the transit router.
+        :param _builtins.str transit_router_cidr_name: (String) The name of the transit router.
         :param _builtins.str transit_router_id: The ID of the transit router.
         """
         pulumi.set(__self__, "cidr", cidr)
@@ -2441,7 +2542,7 @@ class GetTransitRouterCidrsCidrResult(dict):
     @pulumi.getter
     def cidr(self) -> _builtins.str:
         """
-        The cidr of the transit router.
+        (String) The cidr of the transit router.
         """
         return pulumi.get(self, "cidr")
 
@@ -2449,7 +2550,7 @@ class GetTransitRouterCidrsCidrResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the transit router.
+        (String) The description of the transit router.
         """
         return pulumi.get(self, "description")
 
@@ -2457,7 +2558,7 @@ class GetTransitRouterCidrsCidrResult(dict):
     @pulumi.getter
     def family(self) -> _builtins.str:
         """
-        The type of the transit router cidr.
+        (String) The type of the transit router cidr.
         """
         return pulumi.get(self, "family")
 
@@ -2465,7 +2566,7 @@ class GetTransitRouterCidrsCidrResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
+        (String) The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2473,7 +2574,7 @@ class GetTransitRouterCidrsCidrResult(dict):
     @pulumi.getter(name="publishCidrRoute")
     def publish_cidr_route(self) -> _builtins.bool:
         """
-        Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+        (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
         """
         return pulumi.get(self, "publish_cidr_route")
 
@@ -2489,7 +2590,7 @@ class GetTransitRouterCidrsCidrResult(dict):
     @pulumi.getter(name="transitRouterCidrName")
     def transit_router_cidr_name(self) -> _builtins.str:
         """
-        The name of the transit router.
+        (String) The name of the transit router.
         """
         return pulumi.get(self, "transit_router_cidr_name")
 
@@ -2514,11 +2615,11 @@ class GetTransitRouterMulticastDomainAssociationsAssociationResult(dict):
                  transit_router_multicast_domain_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
+        :param _builtins.str id: (String) The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
         :param _builtins.str resource_id: The ID of the resource associated with the multicast domain.
-        :param _builtins.int resource_owner_id: The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
-        :param _builtins.str resource_type: The type of resource associated with the multicast domain. Valid Value: `VPC`.
-        :param _builtins.str status: The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+        :param _builtins.int resource_owner_id: (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+        :param _builtins.str resource_type: The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
+        :param _builtins.str status: The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
         :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
         :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain.
         :param _builtins.str vswitch_id: The ID of the vSwitch.
@@ -2536,7 +2637,7 @@ class GetTransitRouterMulticastDomainAssociationsAssociationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
+        (String) The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2552,7 +2653,7 @@ class GetTransitRouterMulticastDomainAssociationsAssociationResult(dict):
     @pulumi.getter(name="resourceOwnerId")
     def resource_owner_id(self) -> _builtins.int:
         """
-        The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+        (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
         """
         return pulumi.get(self, "resource_owner_id")
 
@@ -2560,7 +2661,7 @@ class GetTransitRouterMulticastDomainAssociationsAssociationResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of resource associated with the multicast domain. Valid Value: `VPC`.
+        The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -2568,7 +2669,7 @@ class GetTransitRouterMulticastDomainAssociationsAssociationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+        The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
         """
         return pulumi.get(self, "status")
 
@@ -2607,12 +2708,12 @@ class GetTransitRouterMulticastDomainMembersMemberResult(dict):
                  transit_router_multicast_domain_id: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str group_ip_address: The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
-        :param _builtins.str id: The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
+        :param _builtins.str group_ip_address: (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+        :param _builtins.str id: (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
         :param _builtins.str network_interface_id: The ID of the ENI.
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str status: (String) The status of the resource
         :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain to which the multicast member belongs.
-        :param _builtins.str vpc_id: The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+        :param _builtins.str vpc_id: (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
         """
         pulumi.set(__self__, "group_ip_address", group_ip_address)
         pulumi.set(__self__, "id", id)
@@ -2625,7 +2726,7 @@ class GetTransitRouterMulticastDomainMembersMemberResult(dict):
     @pulumi.getter(name="groupIpAddress")
     def group_ip_address(self) -> _builtins.str:
         """
-        The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+        (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
         """
         return pulumi.get(self, "group_ip_address")
 
@@ -2633,7 +2734,7 @@ class GetTransitRouterMulticastDomainMembersMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
+        (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2649,7 +2750,7 @@ class GetTransitRouterMulticastDomainMembersMemberResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -2665,7 +2766,7 @@ class GetTransitRouterMulticastDomainMembersMemberResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+        (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2679,10 +2780,10 @@ class GetTransitRouterMulticastDomainPeerMembersMemberResult(dict):
                  status: _builtins.str,
                  transit_router_multicast_domain_id: _builtins.str):
         """
-        :param _builtins.str group_ip_address: The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
-        :param _builtins.str id: The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
-        :param _builtins.str peer_transit_router_multicast_domain_id: The multicast domain ID of the peer transit router.
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str group_ip_address: (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+        :param _builtins.str id: (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
+        :param _builtins.str peer_transit_router_multicast_domain_id: (String) The multicast domain ID of the peer transit router.
+        :param _builtins.str status: (String) The status of the resource
         :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain to which the multicast member belongs.
         """
         pulumi.set(__self__, "group_ip_address", group_ip_address)
@@ -2695,7 +2796,7 @@ class GetTransitRouterMulticastDomainPeerMembersMemberResult(dict):
     @pulumi.getter(name="groupIpAddress")
     def group_ip_address(self) -> _builtins.str:
         """
-        The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+        (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
         """
         return pulumi.get(self, "group_ip_address")
 
@@ -2703,7 +2804,7 @@ class GetTransitRouterMulticastDomainPeerMembersMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
+        (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2711,7 +2812,7 @@ class GetTransitRouterMulticastDomainPeerMembersMemberResult(dict):
     @pulumi.getter(name="peerTransitRouterMulticastDomainId")
     def peer_transit_router_multicast_domain_id(self) -> _builtins.str:
         """
-        The multicast domain ID of the peer transit router.
+        (String) The multicast domain ID of the peer transit router.
         """
         return pulumi.get(self, "peer_transit_router_multicast_domain_id")
 
@@ -2719,7 +2820,7 @@ class GetTransitRouterMulticastDomainPeerMembersMemberResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -2742,12 +2843,12 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
                  transit_router_multicast_domain_id: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str group_ip_address: The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
-        :param _builtins.str id: The id of the resource.
-        :param _builtins.str network_interface_id: ENI ID of the multicast source.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str group_ip_address: (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+        :param _builtins.str id: (String) The id of the resource.
+        :param _builtins.str network_interface_id: (String) ENI ID of the multicast source.
+        :param _builtins.str status: (String) The status of the resource.
         :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain to which the multicast source belongs.
-        :param _builtins.str vpc_id: The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+        :param _builtins.str vpc_id: (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
         """
         pulumi.set(__self__, "group_ip_address", group_ip_address)
         pulumi.set(__self__, "id", id)
@@ -2760,7 +2861,7 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
     @pulumi.getter(name="groupIpAddress")
     def group_ip_address(self) -> _builtins.str:
         """
-        The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+        (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
         """
         return pulumi.get(self, "group_ip_address")
 
@@ -2768,7 +2869,7 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the resource.
+        (String) The id of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -2776,7 +2877,7 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
         """
-        ENI ID of the multicast source.
+        (String) ENI ID of the multicast source.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -2784,7 +2885,7 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -2800,7 +2901,7 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+        (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2808,21 +2909,27 @@ class GetTransitRouterMulticastDomainSourcesSourceResult(dict):
 @pulumi.output_type
 class GetTransitRouterMulticastDomainsDomainResult(dict):
     def __init__(__self__, *,
+                 cen_id: _builtins.str,
                  id: _builtins.str,
+                 region_id: _builtins.str,
                  status: _builtins.str,
                  transit_router_id: _builtins.str,
                  transit_router_multicast_domain_description: _builtins.str,
                  transit_router_multicast_domain_id: _builtins.str,
                  transit_router_multicast_domain_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Transit Router Multicast Domain.
-        :param _builtins.str status: The status of the multicast domain. Valid Value: `Active`.
+        :param _builtins.str cen_id: (String) The ID of the CEN instance.
+        :param _builtins.str id: (String) The ID of the Transit Router Multicast Domain.
+        :param _builtins.str region_id: (String) The ID of the region where the multicast domain is deployed.
+        :param _builtins.str status: The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
         :param _builtins.str transit_router_id: The ID of the transit router.
-        :param _builtins.str transit_router_multicast_domain_description: The description of the Transit Router Multicast Domain.
+        :param _builtins.str transit_router_multicast_domain_description: (String) The description of the Transit Router Multicast Domain.
         :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain.
-        :param _builtins.str transit_router_multicast_domain_name: The name of the Transit Router Multicast Domain.
+        :param _builtins.str transit_router_multicast_domain_name: (String) The name of the Transit Router Multicast Domain.
         """
+        pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "transit_router_id", transit_router_id)
         pulumi.set(__self__, "transit_router_multicast_domain_description", transit_router_multicast_domain_description)
@@ -2830,18 +2937,34 @@ class GetTransitRouterMulticastDomainsDomainResult(dict):
         pulumi.set(__self__, "transit_router_multicast_domain_name", transit_router_multicast_domain_name)
 
     @_builtins.property
+    @pulumi.getter(name="cenId")
+    def cen_id(self) -> _builtins.str:
+        """
+        (String) The ID of the CEN instance.
+        """
+        return pulumi.get(self, "cen_id")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Transit Router Multicast Domain.
+        (String) The ID of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The ID of the region where the multicast domain is deployed.
+        """
+        return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the multicast domain. Valid Value: `Active`.
+        The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
         """
         return pulumi.get(self, "status")
 
@@ -2857,7 +2980,7 @@ class GetTransitRouterMulticastDomainsDomainResult(dict):
     @pulumi.getter(name="transitRouterMulticastDomainDescription")
     def transit_router_multicast_domain_description(self) -> _builtins.str:
         """
-        The description of the Transit Router Multicast Domain.
+        (String) The description of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "transit_router_multicast_domain_description")
 
@@ -2873,7 +2996,7 @@ class GetTransitRouterMulticastDomainsDomainResult(dict):
     @pulumi.getter(name="transitRouterMulticastDomainName")
     def transit_router_multicast_domain_name(self) -> _builtins.str:
         """
-        The name of the Transit Router Multicast Domain.
+        (String) The name of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "transit_router_multicast_domain_name")
 
@@ -2896,19 +3019,19 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
                  transit_router_attachment_name: _builtins.str,
                  transit_router_id: _builtins.str):
         """
-        :param _builtins.bool auto_publish_route_enabled: Auto publish route enabled.
-        :param _builtins.int bandwidth: The bandwidth of the bandwidth package.
-        :param _builtins.str cen_bandwidth_package_id: ID of the CEN bandwidth package.
-        :param _builtins.str geographic_span_id: ID of the geographic.
-        :param _builtins.str id: The ID of CEN Transit Router peer attachments.
-        :param _builtins.str peer_transit_router_id: ID of the peer transit router.
-        :param _builtins.str peer_transit_router_owner_id: Owner ID of the peer transit router.
-        :param _builtins.str peer_transit_router_region_id: Region ID of the peer transit router.
-        :param _builtins.str resource_type: Type of the resource.
+        :param _builtins.bool auto_publish_route_enabled: (Bool) Auto publish route enabled.
+        :param _builtins.int bandwidth: (Int) The bandwidth of the bandwidth package.
+        :param _builtins.str cen_bandwidth_package_id: (String) ID of the CEN bandwidth package.
+        :param _builtins.str geographic_span_id: (String) ID of the geographic.
+        :param _builtins.str id: (String) The ID of CEN Transit Router peer attachments.
+        :param _builtins.str peer_transit_router_id: (String) ID of the peer transit router.
+        :param _builtins.str peer_transit_router_owner_id: (String) Owner ID of the peer transit router.
+        :param _builtins.str peer_transit_router_region_id: (String) Region ID of the peer transit router.
+        :param _builtins.str resource_type: (String) Type of the resource.
         :param _builtins.str status: The status of CEN Transit Router peer attachment. Valid values `Attached`, `Attaching` and `Detaching`.
-        :param _builtins.str transit_router_attachment_description: The description of CEN Transit Router peer attachments.
+        :param _builtins.str transit_router_attachment_description: (String) The description of CEN Transit Router peer attachments.
         :param _builtins.str transit_router_attachment_id: The ID of CEN Transit Router peer attachments.
-        :param _builtins.str transit_router_attachment_name: Name of the transit router attachment.
+        :param _builtins.str transit_router_attachment_name: (String) Name of the transit router attachment.
         :param _builtins.str transit_router_id: The ID of transit router.
         """
         pulumi.set(__self__, "auto_publish_route_enabled", auto_publish_route_enabled)
@@ -2930,7 +3053,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="autoPublishRouteEnabled")
     def auto_publish_route_enabled(self) -> _builtins.bool:
         """
-        Auto publish route enabled.
+        (Bool) Auto publish route enabled.
         """
         return pulumi.get(self, "auto_publish_route_enabled")
 
@@ -2938,7 +3061,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth of the bandwidth package.
+        (Int) The bandwidth of the bandwidth package.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -2946,7 +3069,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="cenBandwidthPackageId")
     def cen_bandwidth_package_id(self) -> _builtins.str:
         """
-        ID of the CEN bandwidth package.
+        (String) ID of the CEN bandwidth package.
         """
         return pulumi.get(self, "cen_bandwidth_package_id")
 
@@ -2954,7 +3077,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="geographicSpanId")
     def geographic_span_id(self) -> _builtins.str:
         """
-        ID of the geographic.
+        (String) ID of the geographic.
         """
         return pulumi.get(self, "geographic_span_id")
 
@@ -2962,7 +3085,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of CEN Transit Router peer attachments.
+        (String) The ID of CEN Transit Router peer attachments.
         """
         return pulumi.get(self, "id")
 
@@ -2970,7 +3093,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="peerTransitRouterId")
     def peer_transit_router_id(self) -> _builtins.str:
         """
-        ID of the peer transit router.
+        (String) ID of the peer transit router.
         """
         return pulumi.get(self, "peer_transit_router_id")
 
@@ -2978,7 +3101,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="peerTransitRouterOwnerId")
     def peer_transit_router_owner_id(self) -> _builtins.str:
         """
-        Owner ID of the peer transit router.
+        (String) Owner ID of the peer transit router.
         """
         return pulumi.get(self, "peer_transit_router_owner_id")
 
@@ -2986,7 +3109,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="peerTransitRouterRegionId")
     def peer_transit_router_region_id(self) -> _builtins.str:
         """
-        Region ID of the peer transit router.
+        (String) Region ID of the peer transit router.
         """
         return pulumi.get(self, "peer_transit_router_region_id")
 
@@ -2994,7 +3117,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        Type of the resource.
+        (String) Type of the resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -3010,7 +3133,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentDescription")
     def transit_router_attachment_description(self) -> _builtins.str:
         """
-        The description of CEN Transit Router peer attachments.
+        (String) The description of CEN Transit Router peer attachments.
         """
         return pulumi.get(self, "transit_router_attachment_description")
 
@@ -3026,7 +3149,7 @@ class GetTransitRouterPeerAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentName")
     def transit_router_attachment_name(self) -> _builtins.str:
         """
-        Name of the transit router attachment.
+        (String) Name of the transit router attachment.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -3052,13 +3175,13 @@ class GetTransitRouterPrefixListAssociationsAssociationResult(dict):
                  transit_router_id: _builtins.str,
                  transit_router_table_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
-        :param _builtins.str next_hop: The ID of the next hop connection.
-        :param _builtins.str next_hop_instance_id: The ID of the network instance associated with the next hop connection.
-        :param _builtins.str next_hop_type: The type of the next hop.
+        :param _builtins.str id: (String) The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
+        :param _builtins.str next_hop: (String) The ID of the next hop connection.
+        :param _builtins.str next_hop_instance_id: (String) The ID of the network instance associated with the next hop connection.
+        :param _builtins.str next_hop_type: (String) The type of the next hop.
         :param _builtins.int owner_uid: The ID of the Alibaba Cloud account to which the prefix list belongs.
         :param _builtins.str prefix_list_id: The ID of the prefix list.
-        :param _builtins.str status: The status of the prefix list.
+        :param _builtins.str status: The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
         :param _builtins.str transit_router_id: The ID of the transit router.
         :param _builtins.str transit_router_table_id: The ID of the route table of the transit router.
         """
@@ -3076,7 +3199,7 @@ class GetTransitRouterPrefixListAssociationsAssociationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
+        (String) The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
         """
         return pulumi.get(self, "id")
 
@@ -3084,7 +3207,7 @@ class GetTransitRouterPrefixListAssociationsAssociationResult(dict):
     @pulumi.getter(name="nextHop")
     def next_hop(self) -> _builtins.str:
         """
-        The ID of the next hop connection.
+        (String) The ID of the next hop connection.
         """
         return pulumi.get(self, "next_hop")
 
@@ -3092,7 +3215,7 @@ class GetTransitRouterPrefixListAssociationsAssociationResult(dict):
     @pulumi.getter(name="nextHopInstanceId")
     def next_hop_instance_id(self) -> _builtins.str:
         """
-        The ID of the network instance associated with the next hop connection.
+        (String) The ID of the network instance associated with the next hop connection.
         """
         return pulumi.get(self, "next_hop_instance_id")
 
@@ -3100,7 +3223,7 @@ class GetTransitRouterPrefixListAssociationsAssociationResult(dict):
     @pulumi.getter(name="nextHopType")
     def next_hop_type(self) -> _builtins.str:
         """
-        The type of the next hop.
+        (String) The type of the next hop.
         """
         return pulumi.get(self, "next_hop_type")
 
@@ -3124,7 +3247,7 @@ class GetTransitRouterPrefixListAssociationsAssociationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the prefix list.
+        The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
         """
         return pulumi.get(self, "status")
 
@@ -3150,85 +3273,228 @@ class GetTransitRouterRouteEntriesEntryResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  status: _builtins.str,
+                 transit_router_route_entry_create_time: _builtins.str,
                  transit_router_route_entry_description: _builtins.str,
                  transit_router_route_entry_destination_cidr_block: _builtins.str,
                  transit_router_route_entry_id: _builtins.str,
                  transit_router_route_entry_name: _builtins.str,
                  transit_router_route_entry_next_hop_id: _builtins.str,
+                 transit_router_route_entry_next_hop_resource_id: _builtins.str,
+                 transit_router_route_entry_next_hop_resource_type: _builtins.str,
                  transit_router_route_entry_next_hop_type: _builtins.str,
+                 transit_router_route_entry_operational_mode: _builtins.bool,
+                 transit_router_route_entry_origin_resource_id: _builtins.str,
+                 transit_router_route_entry_origin_resource_type: _builtins.str,
+                 transit_router_route_entry_prefix_list_id: _builtins.str,
+                 transit_router_route_entry_tag: _builtins.str,
                  transit_router_route_entry_type: _builtins.str):
         """
-        :param _builtins.str transit_router_route_entry_destination_cidr_block: The target network segment of the route entry.
-        :param _builtins.str transit_router_route_entry_next_hop_id: ID of the next hop.
-        :param _builtins.str transit_router_route_entry_next_hop_type: Type of the next hop.
-        :param _builtins.str transit_router_route_entry_type: Type of the route entry.
+        :param _builtins.str id: (String) The ID of the CEN Transit Router Route Entry.
+        :param _builtins.str status: The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+        :param _builtins.str transit_router_route_entry_create_time: (String) The time when the route entry was created.
+        :param _builtins.str transit_router_route_entry_description: (String) The description of the transit router route entry.
+        :param _builtins.str transit_router_route_entry_destination_cidr_block: The destination CIDR block of the route entry.
+               
+               > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `route_filter` instead.
+        :param _builtins.str transit_router_route_entry_id: (String) The ID of the route entry.
+        :param _builtins.str transit_router_route_entry_name: (String) The name of the transit router route entry.
+        :param _builtins.str transit_router_route_entry_next_hop_id: The ID of the next hop.
+        :param _builtins.str transit_router_route_entry_next_hop_resource_id: The resource ID of the next hop.
+        :param _builtins.str transit_router_route_entry_next_hop_resource_type: The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        :param _builtins.str transit_router_route_entry_next_hop_type: The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+        :param _builtins.bool transit_router_route_entry_operational_mode: (Bool) Indicates whether the route entry is in operational mode.
+        :param _builtins.str transit_router_route_entry_origin_resource_id: The origin resource ID of the route entry.
+        :param _builtins.str transit_router_route_entry_origin_resource_type: The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        :param _builtins.str transit_router_route_entry_prefix_list_id: (String) The ID of the prefix list.
+        :param _builtins.str transit_router_route_entry_tag: (String) The tag of the route entry.
+        :param _builtins.str transit_router_route_entry_type: The type of the route entry. Valid values: `Static`, `Propagated`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "transit_router_route_entry_create_time", transit_router_route_entry_create_time)
         pulumi.set(__self__, "transit_router_route_entry_description", transit_router_route_entry_description)
         pulumi.set(__self__, "transit_router_route_entry_destination_cidr_block", transit_router_route_entry_destination_cidr_block)
         pulumi.set(__self__, "transit_router_route_entry_id", transit_router_route_entry_id)
         pulumi.set(__self__, "transit_router_route_entry_name", transit_router_route_entry_name)
         pulumi.set(__self__, "transit_router_route_entry_next_hop_id", transit_router_route_entry_next_hop_id)
+        pulumi.set(__self__, "transit_router_route_entry_next_hop_resource_id", transit_router_route_entry_next_hop_resource_id)
+        pulumi.set(__self__, "transit_router_route_entry_next_hop_resource_type", transit_router_route_entry_next_hop_resource_type)
         pulumi.set(__self__, "transit_router_route_entry_next_hop_type", transit_router_route_entry_next_hop_type)
+        pulumi.set(__self__, "transit_router_route_entry_operational_mode", transit_router_route_entry_operational_mode)
+        pulumi.set(__self__, "transit_router_route_entry_origin_resource_id", transit_router_route_entry_origin_resource_id)
+        pulumi.set(__self__, "transit_router_route_entry_origin_resource_type", transit_router_route_entry_origin_resource_type)
+        pulumi.set(__self__, "transit_router_route_entry_prefix_list_id", transit_router_route_entry_prefix_list_id)
+        pulumi.set(__self__, "transit_router_route_entry_tag", transit_router_route_entry_tag)
         pulumi.set(__self__, "transit_router_route_entry_type", transit_router_route_entry_type)
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the CEN Transit Router Route Entry.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+        """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryCreateTime")
+    def transit_router_route_entry_create_time(self) -> _builtins.str:
+        """
+        (String) The time when the route entry was created.
+        """
+        return pulumi.get(self, "transit_router_route_entry_create_time")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryDescription")
     def transit_router_route_entry_description(self) -> _builtins.str:
+        """
+        (String) The description of the transit router route entry.
+        """
         return pulumi.get(self, "transit_router_route_entry_description")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryDestinationCidrBlock")
     def transit_router_route_entry_destination_cidr_block(self) -> _builtins.str:
         """
-        The target network segment of the route entry.
+        The destination CIDR block of the route entry.
+
+        > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `route_filter` instead.
         """
         return pulumi.get(self, "transit_router_route_entry_destination_cidr_block")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryId")
     def transit_router_route_entry_id(self) -> _builtins.str:
+        """
+        (String) The ID of the route entry.
+        """
         return pulumi.get(self, "transit_router_route_entry_id")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryName")
     def transit_router_route_entry_name(self) -> _builtins.str:
+        """
+        (String) The name of the transit router route entry.
+        """
         return pulumi.get(self, "transit_router_route_entry_name")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryNextHopId")
     def transit_router_route_entry_next_hop_id(self) -> _builtins.str:
         """
-        ID of the next hop.
+        The ID of the next hop.
         """
         return pulumi.get(self, "transit_router_route_entry_next_hop_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryNextHopResourceId")
+    def transit_router_route_entry_next_hop_resource_id(self) -> _builtins.str:
+        """
+        The resource ID of the next hop.
+        """
+        return pulumi.get(self, "transit_router_route_entry_next_hop_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryNextHopResourceType")
+    def transit_router_route_entry_next_hop_resource_type(self) -> _builtins.str:
+        """
+        The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        """
+        return pulumi.get(self, "transit_router_route_entry_next_hop_resource_type")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryNextHopType")
     def transit_router_route_entry_next_hop_type(self) -> _builtins.str:
         """
-        Type of the next hop.
+        The type of the next hop. Valid values: `BlackHole`, `Attachment`.
         """
         return pulumi.get(self, "transit_router_route_entry_next_hop_type")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryOperationalMode")
+    def transit_router_route_entry_operational_mode(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the route entry is in operational mode.
+        """
+        return pulumi.get(self, "transit_router_route_entry_operational_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryOriginResourceId")
+    def transit_router_route_entry_origin_resource_id(self) -> _builtins.str:
+        """
+        The origin resource ID of the route entry.
+        """
+        return pulumi.get(self, "transit_router_route_entry_origin_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryOriginResourceType")
+    def transit_router_route_entry_origin_resource_type(self) -> _builtins.str:
+        """
+        The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        """
+        return pulumi.get(self, "transit_router_route_entry_origin_resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryPrefixListId")
+    def transit_router_route_entry_prefix_list_id(self) -> _builtins.str:
+        """
+        (String) The ID of the prefix list.
+        """
+        return pulumi.get(self, "transit_router_route_entry_prefix_list_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryTag")
+    def transit_router_route_entry_tag(self) -> _builtins.str:
+        """
+        (String) The tag of the route entry.
+        """
+        return pulumi.get(self, "transit_router_route_entry_tag")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryType")
     def transit_router_route_entry_type(self) -> _builtins.str:
         """
-        Type of the route entry.
+        The type of the route entry. Valid values: `Static`, `Propagated`.
         """
         return pulumi.get(self, "transit_router_route_entry_type")
+
+
+@pulumi.output_type
+class GetTransitRouterRouteEntriesRouteFilterResult(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str key: (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+        :param Sequence[_builtins.str] values: (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+        """
+        return pulumi.get(self, "values")
 
 
 @pulumi.output_type
@@ -3241,9 +3507,10 @@ class GetTransitRouterRouteTableAssociationsAssociationResult(dict):
                  transit_router_attachment_id: _builtins.str,
                  transit_router_route_table_id: _builtins.str):
         """
-        :param _builtins.str resource_id: ID of the transit router route table association.
-        :param _builtins.str resource_type: Type of the resource.
-        :param _builtins.str status: The status of the route table, including `Active`, `Associating`, `Dissociating`.
+        :param _builtins.str id: (String) The ID of the transit router attachment that is associated with the route table.
+        :param _builtins.str resource_id: (String) The ID of the next hop. The value corresponds to `resource_type`, for example the ID of a VPC, VBR, transit router, or VPN connection.
+        :param _builtins.str resource_type: (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        :param _builtins.str status: The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
         :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
         :param _builtins.str transit_router_route_table_id: The ID of the route table of the Enterprise Edition transit router.
         """
@@ -3257,13 +3524,16 @@ class GetTransitRouterRouteTableAssociationsAssociationResult(dict):
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the transit router attachment that is associated with the route table.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        ID of the transit router route table association.
+        (String) The ID of the next hop. The value corresponds to `resource_type`, for example the ID of a VPC, VBR, transit router, or VPN connection.
         """
         return pulumi.get(self, "resource_id")
 
@@ -3271,7 +3541,7 @@ class GetTransitRouterRouteTableAssociationsAssociationResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        Type of the resource.
+        (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -3279,7 +3549,7 @@ class GetTransitRouterRouteTableAssociationsAssociationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the route table, including `Active`, `Associating`, `Dissociating`.
+        The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
         """
         return pulumi.get(self, "status")
 
@@ -3310,9 +3580,9 @@ class GetTransitRouterRouteTablePropagationsPropagationResult(dict):
                  transit_router_attachment_id: _builtins.str,
                  transit_router_route_table_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the network instance connection.
-        :param _builtins.str resource_id: The ID of the network instance.
-        :param _builtins.str resource_type: The type of the network instance.
+        :param _builtins.str id: (String) The ID of the network instance connection.
+        :param _builtins.str resource_id: (String) The ID of the network instance.
+        :param _builtins.str resource_type: (String) The type of the network instance.
         :param _builtins.str status: The status of the route learning correlation. Valid values: `Active`, `Enabling`, `Disabling`.
         :param _builtins.str transit_router_attachment_id: The ID of the network instance connection.
         :param _builtins.str transit_router_route_table_id: The ID of the route table of the Enterprise Edition transit router.
@@ -3328,7 +3598,7 @@ class GetTransitRouterRouteTablePropagationsPropagationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the network instance connection.
+        (String) The ID of the network instance connection.
         """
         return pulumi.get(self, "id")
 
@@ -3336,7 +3606,7 @@ class GetTransitRouterRouteTablePropagationsPropagationResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The ID of the network instance.
+        (String) The ID of the network instance.
         """
         return pulumi.get(self, "resource_id")
 
@@ -3344,7 +3614,7 @@ class GetTransitRouterRouteTablePropagationsPropagationResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of the network instance.
+        (String) The type of the network instance.
         """
         return pulumi.get(self, "resource_type")
 
@@ -3383,11 +3653,11 @@ class GetTransitRouterRouteTablesTableResult(dict):
                  transit_router_route_table_name: _builtins.str,
                  transit_router_route_table_type: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Transit Router Route Table.
-        :param _builtins.str status: The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
-        :param _builtins.str transit_router_route_table_description: The description of the route table.
-        :param _builtins.str transit_router_route_table_id: The ID of the Transit Router Route Table.
-        :param _builtins.str transit_router_route_table_name: The name of the route table.
+        :param _builtins.str id: (String) The ID of the Transit Router Route Table.
+        :param _builtins.str status: The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
+        :param _builtins.str transit_router_route_table_description: (String) The description of the route table.
+        :param _builtins.str transit_router_route_table_id: (String) The ID of the Transit Router Route Table.
+        :param _builtins.str transit_router_route_table_name: (String) The name of the route table.
         :param _builtins.str transit_router_route_table_type: The type of the route table. Valid values: `System`, `Custom`.
         """
         pulumi.set(__self__, "id", id)
@@ -3401,7 +3671,7 @@ class GetTransitRouterRouteTablesTableResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Transit Router Route Table.
+        (String) The ID of the Transit Router Route Table.
         """
         return pulumi.get(self, "id")
 
@@ -3409,7 +3679,7 @@ class GetTransitRouterRouteTablesTableResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+        The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         """
         return pulumi.get(self, "status")
 
@@ -3417,7 +3687,7 @@ class GetTransitRouterRouteTablesTableResult(dict):
     @pulumi.getter(name="transitRouterRouteTableDescription")
     def transit_router_route_table_description(self) -> _builtins.str:
         """
-        The description of the route table.
+        (String) The description of the route table.
         """
         return pulumi.get(self, "transit_router_route_table_description")
 
@@ -3425,7 +3695,7 @@ class GetTransitRouterRouteTablesTableResult(dict):
     @pulumi.getter(name="transitRouterRouteTableId")
     def transit_router_route_table_id(self) -> _builtins.str:
         """
-        The ID of the Transit Router Route Table.
+        (String) The ID of the Transit Router Route Table.
         """
         return pulumi.get(self, "transit_router_route_table_id")
 
@@ -3433,7 +3703,7 @@ class GetTransitRouterRouteTablesTableResult(dict):
     @pulumi.getter(name="transitRouterRouteTableName")
     def transit_router_route_table_name(self) -> _builtins.str:
         """
-        The name of the route table.
+        (String) The name of the route table.
         """
         return pulumi.get(self, "transit_router_route_table_name")
 
@@ -3459,13 +3729,15 @@ class GetTransitRouterVbrAttachmentsAttachmentResult(dict):
                  vbr_id: _builtins.str,
                  vbr_owner_id: _builtins.str):
         """
-        :param _builtins.bool auto_publish_route_enabled: ID of the region where the conflicted VBR is located.
-        :param _builtins.str resource_type: Type of the resource.
+        :param _builtins.bool auto_publish_route_enabled: (Bool) Auto publish route enabled.
+        :param _builtins.str id: (String) The ID of the CEN Transit Router VBR Attachment.
+        :param _builtins.str resource_type: (String) Type of the resource.
         :param _builtins.str status: The status of the resource. Valid values `Attached`, `Attaching` and `Detaching`.
-        :param _builtins.str transit_router_attachment_id: ID of the transit router VBR attachment.
-        :param _builtins.str transit_router_attachment_name: Name of the transit router attachment.
-        :param _builtins.str vbr_id: ID of the VBR.
-        :param _builtins.str vbr_owner_id: The Owner ID of the VBR.
+        :param _builtins.str transit_router_attachment_description: (String) The description of the transit router attachment.
+        :param _builtins.str transit_router_attachment_id: (String) ID of the transit router attachment.
+        :param _builtins.str transit_router_attachment_name: (String) Name of the transit router attachment.
+        :param _builtins.str vbr_id: (String) ID of the VBR.
+        :param _builtins.str vbr_owner_id: (String) The Owner ID of the VBR.
         """
         pulumi.set(__self__, "auto_publish_route_enabled", auto_publish_route_enabled)
         pulumi.set(__self__, "id", id)
@@ -3481,20 +3753,23 @@ class GetTransitRouterVbrAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="autoPublishRouteEnabled")
     def auto_publish_route_enabled(self) -> _builtins.bool:
         """
-        ID of the region where the conflicted VBR is located.
+        (Bool) Auto publish route enabled.
         """
         return pulumi.get(self, "auto_publish_route_enabled")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the CEN Transit Router VBR Attachment.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        Type of the resource.
+        (String) Type of the resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -3509,13 +3784,16 @@ class GetTransitRouterVbrAttachmentsAttachmentResult(dict):
     @_builtins.property
     @pulumi.getter(name="transitRouterAttachmentDescription")
     def transit_router_attachment_description(self) -> _builtins.str:
+        """
+        (String) The description of the transit router attachment.
+        """
         return pulumi.get(self, "transit_router_attachment_description")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> _builtins.str:
         """
-        ID of the transit router VBR attachment.
+        (String) ID of the transit router attachment.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -3523,7 +3801,7 @@ class GetTransitRouterVbrAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentName")
     def transit_router_attachment_name(self) -> _builtins.str:
         """
-        Name of the transit router attachment.
+        (String) Name of the transit router attachment.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -3531,7 +3809,7 @@ class GetTransitRouterVbrAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vbrId")
     def vbr_id(self) -> _builtins.str:
         """
-        ID of the VBR.
+        (String) ID of the VBR.
         """
         return pulumi.get(self, "vbr_id")
 
@@ -3539,7 +3817,7 @@ class GetTransitRouterVbrAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vbrOwnerId")
     def vbr_owner_id(self) -> _builtins.str:
         """
-        The Owner ID of the VBR.
+        (String) The Owner ID of the VBR.
         """
         return pulumi.get(self, "vbr_owner_id")
 
@@ -3551,6 +3829,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
                  cen_id: _builtins.str,
                  id: _builtins.str,
                  options: Sequence['outputs.GetTransitRouterVpcAttachmentsAttachmentOptionResult'],
+                 order_type: _builtins.str,
                  payment_type: _builtins.str,
                  resource_type: _builtins.str,
                  status: _builtins.str,
@@ -3562,25 +3841,27 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
                  vpc_owner_id: _builtins.str,
                  zone_mappings: Sequence['outputs.GetTransitRouterVpcAttachmentsAttachmentZoneMappingResult']):
         """
-        :param _builtins.bool auto_publish_route_enabled: (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+        :param _builtins.bool auto_publish_route_enabled: (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
         :param _builtins.str cen_id: The ID of the CEN instance.
-        :param _builtins.str id: The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
+        :param _builtins.str id: (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
         :param Sequence['GetTransitRouterVpcAttachmentsAttachmentOptionArgs'] options: (Available since v1.279.0) A collection of feature attributes.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str resource_type: The resource type of the Transit Router VPC Attachment.
+        :param _builtins.str order_type: The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str resource_type: (String) The resource type of the Transit Router VPC Attachment.
         :param _builtins.str status: The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
-        :param _builtins.str transit_router_attachment_description: The description of the Transit Router VPC Attachment.
+        :param _builtins.str transit_router_attachment_description: (String) The description of the Transit Router VPC Attachment.
         :param _builtins.str transit_router_attachment_id: The ID of the Transit Router VPC Attachment.
-        :param _builtins.str transit_router_attachment_name: The name of the Transit Router VPC Attachment.
+        :param _builtins.str transit_router_attachment_name: (String) The name of the Transit Router VPC Attachment.
         :param _builtins.str transit_router_id: The ID of the transit router.
         :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vpc_owner_id: The Owner ID of the VPC.
+        :param _builtins.str vpc_owner_id: (String) The Owner ID of the VPC.
         :param Sequence['GetTransitRouterVpcAttachmentsAttachmentZoneMappingArgs'] zone_mappings: The list of zone mapping of the VPC.
         """
         pulumi.set(__self__, "auto_publish_route_enabled", auto_publish_route_enabled)
         pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "options", options)
+        pulumi.set(__self__, "order_type", order_type)
         pulumi.set(__self__, "payment_type", payment_type)
         pulumi.set(__self__, "resource_type", resource_type)
         pulumi.set(__self__, "status", status)
@@ -3596,7 +3877,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="autoPublishRouteEnabled")
     def auto_publish_route_enabled(self) -> _builtins.bool:
         """
-        (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+        (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
         """
         return pulumi.get(self, "auto_publish_route_enabled")
 
@@ -3612,7 +3893,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
+        (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -3625,10 +3906,18 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
         return pulumi.get(self, "options")
 
     @_builtins.property
+    @pulumi.getter(name="orderType")
+    def order_type(self) -> _builtins.str:
+        """
+        The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        """
+        return pulumi.get(self, "order_type")
+
+    @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -3636,7 +3925,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The resource type of the Transit Router VPC Attachment.
+        (String) The resource type of the Transit Router VPC Attachment.
         """
         return pulumi.get(self, "resource_type")
 
@@ -3652,7 +3941,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentDescription")
     def transit_router_attachment_description(self) -> _builtins.str:
         """
-        The description of the Transit Router VPC Attachment.
+        (String) The description of the Transit Router VPC Attachment.
         """
         return pulumi.get(self, "transit_router_attachment_description")
 
@@ -3668,7 +3957,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentName")
     def transit_router_attachment_name(self) -> _builtins.str:
         """
-        The name of the Transit Router VPC Attachment.
+        (String) The name of the Transit Router VPC Attachment.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -3692,7 +3981,7 @@ class GetTransitRouterVpcAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpcOwnerId")
     def vpc_owner_id(self) -> _builtins.str:
         """
-        The Owner ID of the VPC.
+        (String) The Owner ID of the VPC.
         """
         return pulumi.get(self, "vpc_owner_id")
 
@@ -3711,8 +4000,8 @@ class GetTransitRouterVpcAttachmentsAttachmentOptionResult(dict):
                  appliance_mode_support: _builtins.str,
                  ipv6_support: _builtins.str):
         """
-        :param _builtins.str appliance_mode_support: Indicates whether appliance mode is enabled.
-        :param _builtins.str ipv6_support: Indicates whether IPv6 is supported.
+        :param _builtins.str appliance_mode_support: (String) Indicates whether appliance mode is enabled.
+        :param _builtins.str ipv6_support: (String) Indicates whether IPv6 is supported.
         """
         pulumi.set(__self__, "appliance_mode_support", appliance_mode_support)
         pulumi.set(__self__, "ipv6_support", ipv6_support)
@@ -3721,7 +4010,7 @@ class GetTransitRouterVpcAttachmentsAttachmentOptionResult(dict):
     @pulumi.getter(name="applianceModeSupport")
     def appliance_mode_support(self) -> _builtins.str:
         """
-        Indicates whether appliance mode is enabled.
+        (String) Indicates whether appliance mode is enabled.
         """
         return pulumi.get(self, "appliance_mode_support")
 
@@ -3729,7 +4018,7 @@ class GetTransitRouterVpcAttachmentsAttachmentOptionResult(dict):
     @pulumi.getter(name="ipv6Support")
     def ipv6_support(self) -> _builtins.str:
         """
-        Indicates whether IPv6 is supported.
+        (String) Indicates whether IPv6 is supported.
         """
         return pulumi.get(self, "ipv6_support")
 
@@ -3740,8 +4029,8 @@ class GetTransitRouterVpcAttachmentsAttachmentZoneMappingResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
-        :param _builtins.str zone_id: The ID of the zone.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
+        :param _builtins.str zone_id: (String) The ID of the zone.
         """
         pulumi.set(__self__, "vswitch_id", vswitch_id)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -3750,7 +4039,7 @@ class GetTransitRouterVpcAttachmentsAttachmentZoneMappingResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -3758,7 +4047,7 @@ class GetTransitRouterVpcAttachmentsAttachmentZoneMappingResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the zone.
+        (String) The ID of the zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -3782,20 +4071,20 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
                  vpn_owner_id: _builtins.int,
                  zones: Sequence['outputs.GetTransitRouterVpnAttachmentsAttachmentZoneResult']):
         """
-        :param _builtins.bool auto_publish_route_enabled: Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+        :param _builtins.bool auto_publish_route_enabled: (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
         :param _builtins.str cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param _builtins.str charge_type: (Available since v1.245.0) The billing method of the VPN attachment.
-        :param _builtins.str create_time: The time when the VPN connection was created.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str resource_type: The type of resource attached to the transit router.
+        :param _builtins.str charge_type: (String, Available since v1.245.0) The billing method of the VPN attachment.
+        :param _builtins.str create_time: (String) The time when the VPN connection was created.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str resource_type: (String) The type of resource attached to the transit router.
         :param _builtins.str status: The Status of Transit Router Vpn Attachment. Valid values: `Attached`, `Attaching`, `Detaching`.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str transit_router_attachment_description: The description of the IPsec-VPN connection.
+        :param _builtins.str transit_router_attachment_description: (String) The description of the IPsec-VPN connection.
         :param _builtins.str transit_router_attachment_id: The ID of the VPN attachment.
-        :param _builtins.str transit_router_attachment_name: The name of the VPN attachment.
+        :param _builtins.str transit_router_attachment_name: (String) The name of the VPN attachment.
         :param _builtins.str transit_router_id: The ID of the transit router.
-        :param _builtins.str vpn_id: The ID of the IPsec-VPN attachment.
-        :param _builtins.int vpn_owner_id: The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+        :param _builtins.str vpn_id: (String) The ID of the IPsec-VPN attachment.
+        :param _builtins.int vpn_owner_id: (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
         :param Sequence['GetTransitRouterVpnAttachmentsAttachmentZoneArgs'] zones: The Zone ID in the current region.System will create resources under the Zone that you specify.Left blank if associated IPSec connection is in dual-tunnel mode.
         """
         pulumi.set(__self__, "auto_publish_route_enabled", auto_publish_route_enabled)
@@ -3818,7 +4107,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="autoPublishRouteEnabled")
     def auto_publish_route_enabled(self) -> _builtins.bool:
         """
-        Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+        (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
         """
         return pulumi.get(self, "auto_publish_route_enabled")
 
@@ -3834,7 +4123,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        (Available since v1.245.0) The billing method of the VPN attachment.
+        (String, Available since v1.245.0) The billing method of the VPN attachment.
         """
         return pulumi.get(self, "charge_type")
 
@@ -3842,7 +4131,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the VPN connection was created.
+        (String) The time when the VPN connection was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -3850,7 +4139,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3858,7 +4147,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of resource attached to the transit router.
+        (String) The type of resource attached to the transit router.
         """
         return pulumi.get(self, "resource_type")
 
@@ -3882,7 +4171,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentDescription")
     def transit_router_attachment_description(self) -> _builtins.str:
         """
-        The description of the IPsec-VPN connection.
+        (String) The description of the IPsec-VPN connection.
         """
         return pulumi.get(self, "transit_router_attachment_description")
 
@@ -3898,7 +4187,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="transitRouterAttachmentName")
     def transit_router_attachment_name(self) -> _builtins.str:
         """
-        The name of the VPN attachment.
+        (String) The name of the VPN attachment.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -3914,7 +4203,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpnId")
     def vpn_id(self) -> _builtins.str:
         """
-        The ID of the IPsec-VPN attachment.
+        (String) The ID of the IPsec-VPN attachment.
         """
         return pulumi.get(self, "vpn_id")
 
@@ -3922,7 +4211,7 @@ class GetTransitRouterVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpnOwnerId")
     def vpn_owner_id(self) -> _builtins.int:
         """
-        The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+        (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
         """
         return pulumi.get(self, "vpn_owner_id")
 
@@ -3940,7 +4229,7 @@ class GetTransitRouterVpnAttachmentsAttachmentZoneResult(dict):
     def __init__(__self__, *,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str zone_id: The zone ID of the read-only instance.
+        :param _builtins.str zone_id: (String) The zone ID of the read-only instance.
         """
         pulumi.set(__self__, "zone_id", zone_id)
 
@@ -3948,7 +4237,7 @@ class GetTransitRouterVpnAttachmentsAttachmentZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the read-only instance.
+        (String) The zone ID of the read-only instance.
         """
         return pulumi.get(self, "zone_id")
 
@@ -3959,6 +4248,7 @@ class GetTransitRoutersTransitRouterResult(dict):
                  ali_uid: _builtins.str,
                  cen_id: _builtins.str,
                  id: _builtins.str,
+                 region_id: _builtins.str,
                  status: _builtins.str,
                  transit_router_description: _builtins.str,
                  transit_router_id: _builtins.str,
@@ -3966,19 +4256,21 @@ class GetTransitRoutersTransitRouterResult(dict):
                  type: _builtins.str,
                  xgw_vip: _builtins.str):
         """
-        :param _builtins.str ali_uid: The UID of the Aliyun.
+        :param _builtins.str ali_uid: (String) The UID of the Aliyun.
         :param _builtins.str cen_id: The ID of the CEN instance.
-        :param _builtins.str id: The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`. **NOTE:** Before 1.151.0, It is formatted to `<transit_router_id>`.
+        :param _builtins.str id: (String) The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`.
+        :param _builtins.str region_id: (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
         :param _builtins.str status: The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
-        :param _builtins.str transit_router_description: The description of the transit router.
+        :param _builtins.str transit_router_description: (String) The description of the transit router.
         :param _builtins.str transit_router_id: The ID of the transit router.
-        :param _builtins.str transit_router_name: The name of the transit router.
-        :param _builtins.str type: The Type of the transit router.
-        :param _builtins.str xgw_vip: The vip of the XGW.
+        :param _builtins.str transit_router_name: (String) The name of the transit router.
+        :param _builtins.str type: (String) The Type of the transit router.
+        :param _builtins.str xgw_vip: (String) The vip of the XGW.
         """
         pulumi.set(__self__, "ali_uid", ali_uid)
         pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "transit_router_description", transit_router_description)
         pulumi.set(__self__, "transit_router_id", transit_router_id)
@@ -3990,7 +4282,7 @@ class GetTransitRoutersTransitRouterResult(dict):
     @pulumi.getter(name="aliUid")
     def ali_uid(self) -> _builtins.str:
         """
-        The UID of the Aliyun.
+        (String) The UID of the Aliyun.
         """
         return pulumi.get(self, "ali_uid")
 
@@ -4006,9 +4298,17 @@ class GetTransitRoutersTransitRouterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`. **NOTE:** Before 1.151.0, It is formatted to `<transit_router_id>`.
+        (String) The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+        """
+        return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
@@ -4022,7 +4322,7 @@ class GetTransitRoutersTransitRouterResult(dict):
     @pulumi.getter(name="transitRouterDescription")
     def transit_router_description(self) -> _builtins.str:
         """
-        The description of the transit router.
+        (String) The description of the transit router.
         """
         return pulumi.get(self, "transit_router_description")
 
@@ -4038,7 +4338,7 @@ class GetTransitRoutersTransitRouterResult(dict):
     @pulumi.getter(name="transitRouterName")
     def transit_router_name(self) -> _builtins.str:
         """
-        The name of the transit router.
+        (String) The name of the transit router.
         """
         return pulumi.get(self, "transit_router_name")
 
@@ -4046,7 +4346,7 @@ class GetTransitRoutersTransitRouterResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The Type of the transit router.
+        (String) The Type of the transit router.
         """
         return pulumi.get(self, "type")
 
@@ -4054,7 +4354,7 @@ class GetTransitRoutersTransitRouterResult(dict):
     @pulumi.getter(name="xgwVip")
     def xgw_vip(self) -> _builtins.str:
         """
-        The vip of the XGW.
+        (String) The vip of the XGW.
         """
         return pulumi.get(self, "xgw_vip")
 
@@ -4072,11 +4372,11 @@ class GetVbrHealthChecksCheckResult(dict):
                  vbr_instance_region_id: _builtins.str):
         """
         :param _builtins.str cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param _builtins.int health_check_interval: The time interval at which probe packets are sent during the health check.
-        :param _builtins.str health_check_source_ip: The source IP address of the health check.
-        :param _builtins.str health_check_target_ip: The destination IP address of the health check.
-        :param _builtins.int healthy_threshold: The number of probe packets that are sent during the health check.
-        :param _builtins.str id: The ID of the CEN VBR Heath Check.
+        :param _builtins.int health_check_interval: (Int) The time interval at which probe packets are sent during the health check.
+        :param _builtins.str health_check_source_ip: (String) The source IP address of the health check.
+        :param _builtins.str health_check_target_ip: (String) The destination IP address of the health check.
+        :param _builtins.int healthy_threshold: (Int) The number of probe packets that are sent during the health check.
+        :param _builtins.str id: (String) The ID of the CEN VBR Heath Check.
         :param _builtins.str vbr_instance_id: The ID of the VBR instance.
         :param _builtins.str vbr_instance_region_id: The ID of the region where the VBR instance is deployed.
         """
@@ -4101,7 +4401,7 @@ class GetVbrHealthChecksCheckResult(dict):
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> _builtins.int:
         """
-        The time interval at which probe packets are sent during the health check.
+        (Int) The time interval at which probe packets are sent during the health check.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -4109,7 +4409,7 @@ class GetVbrHealthChecksCheckResult(dict):
     @pulumi.getter(name="healthCheckSourceIp")
     def health_check_source_ip(self) -> _builtins.str:
         """
-        The source IP address of the health check.
+        (String) The source IP address of the health check.
         """
         return pulumi.get(self, "health_check_source_ip")
 
@@ -4117,7 +4417,7 @@ class GetVbrHealthChecksCheckResult(dict):
     @pulumi.getter(name="healthCheckTargetIp")
     def health_check_target_ip(self) -> _builtins.str:
         """
-        The destination IP address of the health check.
+        (String) The destination IP address of the health check.
         """
         return pulumi.get(self, "health_check_target_ip")
 
@@ -4125,7 +4425,7 @@ class GetVbrHealthChecksCheckResult(dict):
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> _builtins.int:
         """
-        The number of probe packets that are sent during the health check.
+        (Int) The number of probe packets that are sent during the health check.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -4133,7 +4433,7 @@ class GetVbrHealthChecksCheckResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the CEN VBR Heath Check.
+        (String) The ID of the CEN VBR Heath Check.
         """
         return pulumi.get(self, "id")
 

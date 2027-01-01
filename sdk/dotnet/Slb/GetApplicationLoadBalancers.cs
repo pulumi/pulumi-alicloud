@@ -415,19 +415,19 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetApplicationLoadBalancersResult
     {
         /// <summary>
-        /// The IP address that the SLB instance uses to provide services.
+        /// (String) The IP address that the SLB instance uses to provide services.
         /// </summary>
         public readonly string? Address;
         /// <summary>
-        /// The address ip version.
+        /// (String) The address ip version.
         /// </summary>
         public readonly string? AddressIpVersion;
         /// <summary>
-        /// The address type.
+        /// (String) The address type.
         /// </summary>
         public readonly string? AddressType;
         /// <summary>
-        /// A list of SLBs. Each element contains the following attributes:
+        /// A list of SLBs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationLoadBalancersBalancerResult> Balancers;
         public readonly bool? EnableDetails;
@@ -436,70 +436,70 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of slb IDs.
+        /// (List) A list of slb IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The billing method of the Internet-facing SLB instance.
+        /// (String) The billing method of the Internet-facing SLB instance.
         /// </summary>
         public readonly string? InternetChargeType;
         /// <summary>
-        /// The name of the SLB.
+        /// (String) The name of the SLB.
         /// </summary>
         public readonly string? LoadBalancerName;
         /// <summary>
-        /// Master availability zone of the SLBs.
+        /// (String) Master availability zone of the SLBs.
         /// </summary>
         public readonly string? MasterZoneId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of slb names.
+        /// (List) A list of slb names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// Network type of the SLB. Possible values: `Vpc` and `Classic`.
+        /// (String) Network type of the SLB. Possible values: `Vpc` and `Classic`.
         /// </summary>
         public readonly string? NetworkType;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The payment type of the SLB.
+        /// (String) The payment type of the SLB.
         /// </summary>
         public readonly string? PaymentType;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+        /// (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
         /// </summary>
         public readonly string? ServerId;
         public readonly string? ServerIntranetAddress;
         /// <summary>
-        /// Slave availability zone of the SLBs.
+        /// (String) Slave availability zone of the SLBs.
         /// </summary>
         public readonly string? SlaveZoneId;
         /// <summary>
-        /// **Deprecated** It has been deprecated from v1.123.1 and replaced by `Balancers`. Each element contains the following attributes:
+        /// (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `Balancers`.
         /// </summary>
         [Obsolete(@"Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.")]
         public readonly ImmutableArray<Outputs.GetApplicationLoadBalancersSlbResult> Slbs;
         /// <summary>
-        /// SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
+        /// (String) SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of the SLB.
+        /// (Map) The tags of the SLB.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// ID of the VPC the SLB belongs to.
+        /// (String) ID of the VPC the SLB belongs to.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// ID of the vSwitch the SLB belongs to.
+        /// (String) ID of the vSwitch the SLB belongs to.
         /// </summary>
         public readonly string? VswitchId;
 

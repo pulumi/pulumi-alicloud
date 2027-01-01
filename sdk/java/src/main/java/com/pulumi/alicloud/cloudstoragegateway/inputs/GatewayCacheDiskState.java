@@ -17,14 +17,18 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
     public static final GatewayCacheDiskState Empty = new GatewayCacheDiskState();
 
     /**
-     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      * 
      */
     @Import(name="cacheDiskCategory")
     private @Nullable Output<String> cacheDiskCategory;
 
     /**
-     * @return The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * @return The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      * 
      */
     public Optional<Output<String>> cacheDiskCategory() {
@@ -47,14 +51,14 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the cache disk.
+     * (String) The ID of the cache disk.
      * 
      */
     @Import(name="cacheId")
     private @Nullable Output<String> cacheId;
 
     /**
-     * @return The ID of the cache disk.
+     * @return (String) The ID of the cache disk.
      * 
      */
     public Optional<Output<String>> cacheId() {
@@ -77,14 +81,14 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The path of the cache disk.
+     * (String) The path of the cache disk.
      * 
      */
     @Import(name="localFilePath")
     private @Nullable Output<String> localFilePath;
 
     /**
-     * @return The path of the cache disk.
+     * @return (String) The path of the cache disk.
      * 
      */
     public Optional<Output<String>> localFilePath() {
@@ -92,14 +96,18 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     * 
+     * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      * 
      */
     @Import(name="performanceLevel")
     private @Nullable Output<String> performanceLevel;
 
     /**
-     * @return The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * @return The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     * 
+     * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      * 
      */
     public Optional<Output<String>> performanceLevel() {
@@ -107,14 +115,14 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the Gateway Cache Disk.
+     * (Int) The status of the Gateway Cache Disk.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the Gateway Cache Disk.
+     * @return (Int) The status of the Gateway Cache Disk.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -152,7 +160,9 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+         * 
+         * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
          * 
          * @return builder
          * 
@@ -163,7 +173,9 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+         * 
+         * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
          * 
          * @return builder
          * 
@@ -194,7 +206,7 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param cacheId The ID of the cache disk.
+         * @param cacheId (String) The ID of the cache disk.
          * 
          * @return builder
          * 
@@ -205,7 +217,7 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param cacheId The ID of the cache disk.
+         * @param cacheId (String) The ID of the cache disk.
          * 
          * @return builder
          * 
@@ -236,7 +248,7 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param localFilePath The path of the cache disk.
+         * @param localFilePath (String) The path of the cache disk.
          * 
          * @return builder
          * 
@@ -247,7 +259,7 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param localFilePath The path of the cache disk.
+         * @param localFilePath (String) The path of the cache disk.
          * 
          * @return builder
          * 
@@ -257,7 +269,9 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+         * 
+         * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
          * 
          * @return builder
          * 
@@ -268,7 +282,9 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+         * 
+         * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
          * 
          * @return builder
          * 
@@ -278,7 +294,7 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the Gateway Cache Disk.
+         * @param status (Int) The status of the Gateway Cache Disk.
          * 
          * @return builder
          * 
@@ -289,7 +305,7 @@ public final class GatewayCacheDiskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the Gateway Cache Disk.
+         * @param status (Int) The status of the Gateway Cache Disk.
          * 
          * @return builder
          * 

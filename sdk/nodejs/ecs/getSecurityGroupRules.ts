@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  * Each collection item represents a single `ingress` or `egress` permission rule.
  * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
  *
+ * > **NOTE:** Available since v1.9.1+.
+ *
  * ## Example Usage
  *
  * The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -62,11 +64,11 @@ export interface GetSecurityGroupRulesArgs {
      */
     groupId: string;
     /**
-     * The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+     * The IP protocol. Supported values:
      */
     ipProtocol?: string;
     /**
-     * Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+     * Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
      */
     nicType?: string;
     /**
@@ -74,7 +76,7 @@ export interface GetSecurityGroupRulesArgs {
      */
     outputFile?: string;
     /**
-     * Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+     * Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
      */
     policy?: string;
 }
@@ -84,16 +86,16 @@ export interface GetSecurityGroupRulesArgs {
  */
 export interface GetSecurityGroupRulesResult {
     /**
-     * Authorization direction, `ingress` or `egress`.
+     * (String) Authorization direction, `ingress` or `egress`.
      */
     readonly direction?: string;
     /**
-     * The description of the security group that owns the rules.
+     * (String) The description of the security group that owns the rules.
      */
     readonly groupDesc: string;
     readonly groupId: string;
     /**
-     * The name of the security group that owns the rules.
+     * (String) The name of the security group that owns the rules.
      */
     readonly groupName: string;
     /**
@@ -101,20 +103,20 @@ export interface GetSecurityGroupRulesResult {
      */
     readonly id: string;
     /**
-     * The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
+     * (String) The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
      */
     readonly ipProtocol?: string;
     /**
-     * Network type, `internet` or `intranet`.
+     * (String) Network type, `internet` or `intranet`.
      */
     readonly nicType?: string;
     readonly outputFile?: string;
     /**
-     * Authorization policy. Can be either `accept` or `drop`.
+     * (String) Authorization policy. Can be either `accept` or `drop`.
      */
     readonly policy?: string;
     /**
-     * A list of security group rules. Each element contains the following attributes:
+     * A list of security group rules.
      */
     readonly rules: outputs.ecs.GetSecurityGroupRulesRule[];
 }
@@ -122,6 +124,8 @@ export interface GetSecurityGroupRulesResult {
  * The `alicloud.ecs.getSecurityGroupRules` data source provides a collection of security permissions of a specific security group.
  * Each collection item represents a single `ingress` or `egress` permission rule.
  * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
+ *
+ * > **NOTE:** Available since v1.9.1+.
  *
  * ## Example Usage
  *
@@ -174,11 +178,11 @@ export interface GetSecurityGroupRulesOutputArgs {
      */
     groupId: pulumi.Input<string>;
     /**
-     * The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+     * The IP protocol. Supported values:
      */
     ipProtocol?: pulumi.Input<string | undefined>;
     /**
-     * Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+     * Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
      */
     nicType?: pulumi.Input<string | undefined>;
     /**
@@ -186,7 +190,7 @@ export interface GetSecurityGroupRulesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+     * Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
      */
     policy?: pulumi.Input<string | undefined>;
 }

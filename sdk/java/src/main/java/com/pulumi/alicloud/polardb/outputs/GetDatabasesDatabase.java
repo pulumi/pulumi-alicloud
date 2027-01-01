@@ -18,27 +18,27 @@ public final class GetDatabasesDatabase {
      */
     private List<GetDatabasesDatabaseAccount> accounts;
     /**
-     * @return The character set name of database.
+     * @return (String) The character set name of database.
      * 
      */
     private String characterSetName;
     /**
-     * @return Database description.
+     * @return (String) Database description.
      * 
      */
     private String dbDescription;
     /**
-     * @return Database name.
+     * @return (String) Database name.
      * 
      */
     private String dbName;
     /**
-     * @return The status of database.
+     * @return (String) The status of database.
      * 
      */
     private String dbStatus;
     /**
-     * @return The engine of database.
+     * @return (String) The engine of database.
      * 
      */
     private String engine;
@@ -52,35 +52,35 @@ public final class GetDatabasesDatabase {
         return this.accounts;
     }
     /**
-     * @return The character set name of database.
+     * @return (String) The character set name of database.
      * 
      */
     public String characterSetName() {
         return this.characterSetName;
     }
     /**
-     * @return Database description.
+     * @return (String) Database description.
      * 
      */
     public String dbDescription() {
         return this.dbDescription;
     }
     /**
-     * @return Database name.
+     * @return (String) Database name.
      * 
      */
     public String dbName() {
         return this.dbName;
     }
     /**
-     * @return The status of database.
+     * @return (String) The status of database.
      * 
      */
     public String dbStatus() {
         return this.dbStatus;
     }
     /**
-     * @return The engine of database.
+     * @return (String) The engine of database.
      * 
      */
     public String engine() {

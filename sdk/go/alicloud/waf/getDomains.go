@@ -58,7 +58,7 @@ func GetDomains(ctx *pulumi.Context, args *GetDomainsArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getDomains.
 type GetDomainsArgs struct {
-	// Default to false and only output `id`, `domainName`. Set it to true can output more details.
+	// Default to `false` and only output `id`, `domainName`. Set it to true can output more details.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of WAF domain names. Each item is domain name.
 	Ids []string `pulumi:"ids"`
@@ -74,19 +74,19 @@ type GetDomainsArgs struct {
 
 // A collection of values returned by getDomains.
 type GetDomainsResult struct {
-	// A list of Domains. Each element contains the following attributes:
+	// A list of Domains.
 	Domains       []GetDomainsDomain `pulumi:"domains"`
 	EnableDetails *bool              `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of WAF domain self ID, value as `domainName`.
+	// (List) A list of WAF domain self ID, value as `domainName`.
 	Ids        []string `pulumi:"ids"`
 	InstanceId string   `pulumi:"instanceId"`
 	NameRegex  *string  `pulumi:"nameRegex"`
-	// A list of WAF domain names.
+	// (List) A list of WAF domain names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group to which the queried domain belongs in Resource Management.
+	// (String) The ID of the resource group to which the queried domain belongs in Resource Management.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
@@ -97,7 +97,7 @@ func GetDomainsOutput(ctx *pulumi.Context, args GetDomainsOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getDomains.
 type GetDomainsOutputArgs struct {
-	// Default to false and only output `id`, `domainName`. Set it to true can output more details.
+	// Default to `false` and only output `id`, `domainName`. Set it to true can output more details.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of WAF domain names. Each item is domain name.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -130,7 +130,7 @@ func (o GetDomainsResultOutput) ToGetDomainsResultOutputWithContext(ctx context.
 	return o
 }
 
-// A list of Domains. Each element contains the following attributes:
+// A list of Domains.
 func (o GetDomainsResultOutput) Domains() GetDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []GetDomainsDomain { return v.Domains }).(GetDomainsDomainArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetDomainsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of WAF domain self ID, value as `domainName`.
+// (List) A list of WAF domain self ID, value as `domainName`.
 func (o GetDomainsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -157,7 +157,7 @@ func (o GetDomainsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of WAF domain names.
+// (List) A list of WAF domain names.
 func (o GetDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -166,7 +166,7 @@ func (o GetDomainsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the queried domain belongs in Resource Management.
+// (String) The ID of the resource group to which the queried domain belongs in Resource Management.
 func (o GetDomainsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }

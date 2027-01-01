@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterVpnAttachmentsAttachmentZoneResult
     {
         /// <summary>
-        /// The zone ID of the read-only instance.
+        /// (String) The zone ID of the read-only instance.
         /// </summary>
         public readonly string ZoneId;
 

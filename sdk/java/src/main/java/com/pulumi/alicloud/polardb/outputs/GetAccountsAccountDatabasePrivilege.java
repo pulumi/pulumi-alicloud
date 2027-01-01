@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccountDatabasePrivilege {
     /**
-     * @return Account privilege of database
+     * @return (String) Account privilege of database
      * 
      */
     private String accountPrivilege;
     /**
-     * @return The account owned database name
+     * @return (String) The account owned database name
      * 
      */
     private String dbName;
 
     private GetAccountsAccountDatabasePrivilege() {}
     /**
-     * @return Account privilege of database
+     * @return (String) Account privilege of database
      * 
      */
     public String accountPrivilege() {
         return this.accountPrivilege;
     }
     /**
-     * @return The account owned database name
+     * @return (String) The account owned database name
      * 
      */
     public String dbName() {

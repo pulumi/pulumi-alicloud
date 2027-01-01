@@ -16,14 +16,14 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
     public static final RouteEnvironmentInfoSubDomainArgs Empty = new RouteEnvironmentInfoSubDomainArgs();
 
     /**
-     * The ID of the second-level domain name.
+     * (String) The ID of the second-level domain name.
      * 
      */
     @Import(name="domainId")
     private @Nullable Output<String> domainId;
 
     /**
-     * @return The ID of the second-level domain name.
+     * @return (String) The ID of the second-level domain name.
      * 
      */
     public Optional<Output<String>> domainId() {
@@ -31,14 +31,14 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
     }
 
     /**
-     * The name of the second-level domain name.
+     * (String) The name of the second-level domain name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -46,14 +46,14 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
     }
 
     /**
-     * The domain access type, such as Intranet or Internet.
+     * (String) The domain access type, such as Intranet or Internet.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The domain access type, such as Intranet or Internet.
+     * @return (String) The domain access type, such as Intranet or Internet.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -61,14 +61,14 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
     }
 
     /**
-     * The domain protocol, such as HTTP or HTTPS.
+     * (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -103,7 +103,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param domainId The ID of the second-level domain name.
+         * @param domainId (String) The ID of the second-level domain name.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param domainId The ID of the second-level domain name.
+         * @param domainId (String) The ID of the second-level domain name.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param networkType The domain access type, such as Intranet or Internet.
+         * @param networkType (String) The domain access type, such as Intranet or Internet.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param networkType The domain access type, such as Intranet or Internet.
+         * @param networkType (String) The domain access type, such as Intranet or Internet.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param protocol The domain protocol, such as HTTP or HTTPS.
+         * @param protocol (String) The domain protocol, such as HTTP or HTTPS.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class RouteEnvironmentInfoSubDomainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param protocol The domain protocol, such as HTTP or HTTPS.
+         * @param protocol (String) The domain protocol, such as HTTP or HTTPS.
          * 
          * @return builder
          * 

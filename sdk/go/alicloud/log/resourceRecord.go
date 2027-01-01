@@ -108,7 +108,7 @@ type ResourceRecord struct {
 
 	// The record's id, should be unique.
 	RecordId pulumi.StringOutput `pulumi:"recordId"`
-	// The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+	// The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
 	ResourceName pulumi.StringOutput `pulumi:"resourceName"`
 	// The record's tag, can be used for search.
 	Tag pulumi.StringOutput `pulumi:"tag"`
@@ -160,7 +160,7 @@ func GetResourceRecord(ctx *pulumi.Context,
 type resourceRecordState struct {
 	// The record's id, should be unique.
 	RecordId *string `pulumi:"recordId"`
-	// The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+	// The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
 	ResourceName *string `pulumi:"resourceName"`
 	// The record's tag, can be used for search.
 	Tag *string `pulumi:"tag"`
@@ -171,7 +171,7 @@ type resourceRecordState struct {
 type ResourceRecordState struct {
 	// The record's id, should be unique.
 	RecordId pulumi.StringPtrInput
-	// The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+	// The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
 	ResourceName pulumi.StringPtrInput
 	// The record's tag, can be used for search.
 	Tag pulumi.StringPtrInput
@@ -192,7 +192,7 @@ func ResourceRecordExists(ctx *pulumi.Context,
 type resourceRecordArgs struct {
 	// The record's id, should be unique.
 	RecordId string `pulumi:"recordId"`
-	// The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+	// The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
 	ResourceName string `pulumi:"resourceName"`
 	// The record's tag, can be used for search.
 	Tag string `pulumi:"tag"`
@@ -204,7 +204,7 @@ type resourceRecordArgs struct {
 type ResourceRecordArgs struct {
 	// The record's id, should be unique.
 	RecordId pulumi.StringInput
-	// The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+	// The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
 	ResourceName pulumi.StringInput
 	// The record's tag, can be used for search.
 	Tag pulumi.StringInput
@@ -304,7 +304,7 @@ func (o ResourceRecordOutput) RecordId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceRecord) pulumi.StringOutput { return v.RecordId }).(pulumi.StringOutput)
 }
 
-// The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+// The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
 func (o ResourceRecordOutput) ResourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceRecord) pulumi.StringOutput { return v.ResourceName }).(pulumi.StringOutput)
 }

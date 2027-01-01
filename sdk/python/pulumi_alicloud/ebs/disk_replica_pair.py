@@ -50,17 +50,19 @@ class DiskReplicaPairArgs:
                - 51200 Kbps: equal to 50 Mbps.
                - 102400 Kbps: equal to 100 Mbps.
                
-               Default value: 10240.
+               Default value: `10240`.
                This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
-        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
-        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
+        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
-        :param pulumi.Input[_builtins.str] pair_name: . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               Default value: `false`.
+        :param pulumi.Input[_builtins.str] pair_name: . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Supported values:
+               - `PREPAY`: Subscription.
+               - `POSTPAY`: Pay-as-you-go (default).
         :param pulumi.Input[_builtins.int] period: The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
                - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
                - When 'PeriodUnit = Month', the value range of this parameter is 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, 60.
@@ -68,9 +70,9 @@ class DiskReplicaPairArgs:
                - Week: Week.
                - Month: Month.
                
-               Default value: Month.
+               Default value: `Month`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
@@ -179,7 +181,7 @@ class DiskReplicaPairArgs:
         - 51200 Kbps: equal to 50 Mbps.
         - 102400 Kbps: equal to 100 Mbps.
 
-        Default value: 10240.
+        Default value: `10240`.
         This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         """
         return pulumi.get(self, "bandwidth")
@@ -192,7 +194,7 @@ class DiskReplicaPairArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -204,7 +206,7 @@ class DiskReplicaPairArgs:
     @pulumi.getter(name="diskReplicaPairName")
     def disk_replica_pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         """
         return pulumi.get(self, "disk_replica_pair_name")
 
@@ -220,7 +222,7 @@ class DiskReplicaPairArgs:
         - true: Start data synchronization immediately.
         - false: Data Synchronization starts after the RPO time period.
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "one_shot")
 
@@ -233,7 +235,7 @@ class DiskReplicaPairArgs:
     @_utilities.deprecated("""Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.""")
     def pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+        . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
         """
         return pulumi.get(self, "pair_name")
 
@@ -245,7 +247,9 @@ class DiskReplicaPairArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Supported values:
+        - `PREPAY`: Subscription.
+        - `POSTPAY`: Pay-as-you-go (default).
         """
         return pulumi.get(self, "payment_type")
 
@@ -275,7 +279,7 @@ class DiskReplicaPairArgs:
         - Week: Week.
         - Month: Month.
 
-        Default value: Month.
+        Default value: `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -299,7 +303,7 @@ class DiskReplicaPairArgs:
     @pulumi.getter(name="reverseReplicate")
     def reverse_replicate(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         """
         return pulumi.get(self, "reverse_replicate")
 
@@ -366,22 +370,24 @@ class _DiskReplicaPairState:
                - 51200 Kbps: equal to 50 Mbps.
                - 102400 Kbps: equal to 100 Mbps.
                
-               Default value: 10240.
+               Default value: `10240`.
                This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource
+        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] destination_disk_id: The ID of the standby disk.
         :param pulumi.Input[_builtins.str] destination_region_id: The ID of the region to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the primary disk.
-        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
-        :param pulumi.Input[_builtins.str] pair_name: . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               Default value: `false`.
+        :param pulumi.Input[_builtins.str] pair_name: . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Supported values:
+               - `PREPAY`: Subscription.
+               - `POSTPAY`: Pay-as-you-go (default).
         :param pulumi.Input[_builtins.int] period: The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
                - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
                - When 'PeriodUnit = Month', the value range of this parameter is 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, 60.
@@ -389,13 +395,13 @@ class _DiskReplicaPairState:
                - Week: Week.
                - Month: Month.
                
-               Default value: Month.
-        :param pulumi.Input[_builtins.str] region_id: The region ID  of the resource
+               Default value: `Month`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID  of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -454,7 +460,7 @@ class _DiskReplicaPairState:
         - 51200 Kbps: equal to 50 Mbps.
         - 102400 Kbps: equal to 100 Mbps.
 
-        Default value: 10240.
+        Default value: `10240`.
         This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         """
         return pulumi.get(self, "bandwidth")
@@ -467,7 +473,7 @@ class _DiskReplicaPairState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time of the resource
+        (Int) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -479,7 +485,7 @@ class _DiskReplicaPairState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -539,7 +545,7 @@ class _DiskReplicaPairState:
     @pulumi.getter(name="diskReplicaPairName")
     def disk_replica_pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         """
         return pulumi.get(self, "disk_replica_pair_name")
 
@@ -555,7 +561,7 @@ class _DiskReplicaPairState:
         - true: Start data synchronization immediately.
         - false: Data Synchronization starts after the RPO time period.
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "one_shot")
 
@@ -568,7 +574,7 @@ class _DiskReplicaPairState:
     @_utilities.deprecated("""Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.""")
     def pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+        . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
         """
         return pulumi.get(self, "pair_name")
 
@@ -580,7 +586,9 @@ class _DiskReplicaPairState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Supported values:
+        - `PREPAY`: Subscription.
+        - `POSTPAY`: Pay-as-you-go (default).
         """
         return pulumi.get(self, "payment_type")
 
@@ -610,7 +618,7 @@ class _DiskReplicaPairState:
         - Week: Week.
         - Month: Month.
 
-        Default value: Month.
+        Default value: `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -622,7 +630,7 @@ class _DiskReplicaPairState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID  of the resource
+        (String) The region ID  of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -646,7 +654,7 @@ class _DiskReplicaPairState:
     @pulumi.getter(name="reverseReplicate")
     def reverse_replicate(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         """
         return pulumi.get(self, "reverse_replicate")
 
@@ -682,7 +690,7 @@ class _DiskReplicaPairState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -811,21 +819,23 @@ class DiskReplicaPair(pulumi.CustomResource):
                - 51200 Kbps: equal to 50 Mbps.
                - 102400 Kbps: equal to 100 Mbps.
                
-               Default value: 10240.
+               Default value: `10240`.
                This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
-        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] destination_disk_id: The ID of the standby disk.
         :param pulumi.Input[_builtins.str] destination_region_id: The ID of the region to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the primary disk.
-        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
-        :param pulumi.Input[_builtins.str] pair_name: . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               Default value: `false`.
+        :param pulumi.Input[_builtins.str] pair_name: . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Supported values:
+               - `PREPAY`: Subscription.
+               - `POSTPAY`: Pay-as-you-go (default).
         :param pulumi.Input[_builtins.int] period: The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
                - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
                - When 'PeriodUnit = Month', the value range of this parameter is 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, 60.
@@ -833,9 +843,9 @@ class DiskReplicaPair(pulumi.CustomResource):
                - Week: Week.
                - Month: Month.
                
-               Default value: Month.
+               Default value: `Month`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -1036,22 +1046,24 @@ class DiskReplicaPair(pulumi.CustomResource):
                - 51200 Kbps: equal to 50 Mbps.
                - 102400 Kbps: equal to 100 Mbps.
                
-               Default value: 10240.
+               Default value: `10240`.
                This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource
+        :param pulumi.Input[_builtins.str] description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] destination_disk_id: The ID of the standby disk.
         :param pulumi.Input[_builtins.str] destination_region_id: The ID of the region to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the primary disk.
-        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        :param pulumi.Input[_builtins.str] disk_replica_pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         :param pulumi.Input[_builtins.bool] one_shot: Whether to synchronize immediately. Value range:
                - true: Start data synchronization immediately.
                - false: Data Synchronization starts after the RPO time period.
                
-               Default value: false.
-        :param pulumi.Input[_builtins.str] pair_name: . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+               Default value: `false`.
+        :param pulumi.Input[_builtins.str] pair_name: . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Supported values:
+               - `PREPAY`: Subscription.
+               - `POSTPAY`: Pay-as-you-go (default).
         :param pulumi.Input[_builtins.int] period: The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
                - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
                - When 'PeriodUnit = Month', the value range of this parameter is 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, 60.
@@ -1059,13 +1071,13 @@ class DiskReplicaPair(pulumi.CustomResource):
                - Week: Week.
                - Month: Month.
                
-               Default value: Month.
-        :param pulumi.Input[_builtins.str] region_id: The region ID  of the resource
+               Default value: `Month`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID  of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        :param pulumi.Input[_builtins.bool] reverse_replicate: Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         :param pulumi.Input[_builtins.int] rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         :param pulumi.Input[_builtins.str] source_zone_id: The ID of the zone to which the production site belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -1152,7 +1164,7 @@ class DiskReplicaPair(pulumi.CustomResource):
         - 51200 Kbps: equal to 50 Mbps.
         - 102400 Kbps: equal to 100 Mbps.
 
-        Default value: 10240.
+        Default value: `10240`.
         This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         """
         return pulumi.get(self, "bandwidth")
@@ -1161,7 +1173,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time of the resource
+        (Int) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1169,7 +1181,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -1209,7 +1221,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter(name="diskReplicaPairName")
     def disk_replica_pair_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         """
         return pulumi.get(self, "disk_replica_pair_name")
 
@@ -1221,7 +1233,7 @@ class DiskReplicaPair(pulumi.CustomResource):
         - true: Start data synchronization immediately.
         - false: Data Synchronization starts after the RPO time period.
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "one_shot")
 
@@ -1230,7 +1242,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.""")
     def pair_name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+        . Field `pair_name` has been deprecated from provider version 1.245.0. New field `disk_replica_pair_name` instead.
         """
         return pulumi.get(self, "pair_name")
 
@@ -1238,7 +1250,9 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Supported values:
+        - `PREPAY`: Subscription.
+        - `POSTPAY`: Pay-as-you-go (default).
         """
         return pulumi.get(self, "payment_type")
 
@@ -1260,7 +1274,7 @@ class DiskReplicaPair(pulumi.CustomResource):
         - Week: Week.
         - Month: Month.
 
-        Default value: Month.
+        Default value: `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -1268,7 +1282,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID  of the resource
+        (String) The region ID  of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -1284,7 +1298,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter(name="reverseReplicate")
     def reverse_replicate(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
         """
         return pulumi.get(self, "reverse_replicate")
 
@@ -1308,7 +1322,7 @@ class DiskReplicaPair(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

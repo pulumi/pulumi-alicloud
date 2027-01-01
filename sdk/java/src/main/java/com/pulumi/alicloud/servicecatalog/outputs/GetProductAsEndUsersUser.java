@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetProductAsEndUsersUser {
     /**
-     * @return Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     private String createTime;
     /**
-     * @return Product description.
+     * @return (String) Product description.
      * 
      */
     private String description;
     /**
-     * @return Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. &gt; If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+     * @return (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. &gt; If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
      * 
      */
     private Boolean hasDefaultLaunchOption;
     /**
-     * @return ID of product, Its value is the same as `productId`.
+     * @return (String) ID of product, Its value is the same as `productId`.
      * 
      */
     private String id;
     /**
-     * @return Product ARN.
+     * @return (String) Product ARN.
      * 
      */
     private String productArn;
     /**
-     * @return Product ID.
+     * @return (String) Product ID.
      * 
      */
     private String productId;
     /**
-     * @return Product name.
+     * @return (String) Product name.
      * 
      */
     private String productName;
     /**
-     * @return Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+     * @return (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
      * 
      */
     private String productType;
     /**
-     * @return Product provider.
+     * @return (String) Product provider.
      * 
      */
     private String providerName;
 
     private GetProductAsEndUsersUser() {}
     /**
-     * @return Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Product description.
+     * @return (String) Product description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. &gt; If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+     * @return (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. &gt; If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
      * 
      */
     public Boolean hasDefaultLaunchOption() {
         return this.hasDefaultLaunchOption;
     }
     /**
-     * @return ID of product, Its value is the same as `productId`.
+     * @return (String) ID of product, Its value is the same as `productId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Product ARN.
+     * @return (String) Product ARN.
      * 
      */
     public String productArn() {
         return this.productArn;
     }
     /**
-     * @return Product ID.
+     * @return (String) Product ID.
      * 
      */
     public String productId() {
         return this.productId;
     }
     /**
-     * @return Product name.
+     * @return (String) Product name.
      * 
      */
     public String productName() {
         return this.productName;
     }
     /**
-     * @return Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+     * @return (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
      * 
      */
     public String productType() {
         return this.productType;
     }
     /**
-     * @return Product provider.
+     * @return (String) Product provider.
      * 
      */
     public String providerName() {

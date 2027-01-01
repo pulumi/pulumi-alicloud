@@ -231,7 +231,7 @@ export class ClusterV2 extends pulumi.CustomResource {
      */
     declare public readonly clusterName: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.288.0) The status of the cluster.
+     * (String, Available since v1.288.0) The status of the cluster.
      */
     declare public /*out*/ readonly clusterStatus: pulumi.Output<string>;
     /**
@@ -244,7 +244,7 @@ export class ClusterV2 extends pulumi.CustomResource {
      */
     declare public readonly clusterVswitchId: pulumi.Output<string | undefined>;
     /**
-     * The time when the cluster was created.
+     * (String) The time when the cluster was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -255,7 +255,7 @@ export class ClusterV2 extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.288.0) The version of the E-HPC cluster.
+     * (String, Available since v1.288.0) The version of the E-HPC cluster.
      */
     declare public /*out*/ readonly ehpcVersion: pulumi.Output<string>;
     /**
@@ -292,15 +292,15 @@ export class ClusterV2 extends pulumi.CustomResource {
      */
     declare public readonly manager: pulumi.Output<outputs.ehpc.ClusterV2Manager | undefined>;
     /**
-     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      */
     declare public readonly maxCoreCount: pulumi.Output<number>;
     /**
-     * The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      */
     declare public readonly maxCount: pulumi.Output<number>;
     /**
-     * (Available since v1.288.0) The time when the cluster was modified.
+     * (String, Available since v1.288.0) The time when the cluster was modified.
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<string>;
     /**
@@ -472,7 +472,7 @@ export interface ClusterV2State {
      */
     clusterName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.288.0) The status of the cluster.
+     * (String, Available since v1.288.0) The status of the cluster.
      */
     clusterStatus?: pulumi.Input<string | undefined>;
     /**
@@ -485,7 +485,7 @@ export interface ClusterV2State {
      */
     clusterVswitchId?: pulumi.Input<string | undefined>;
     /**
-     * The time when the cluster was created.
+     * (String) The time when the cluster was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -496,7 +496,7 @@ export interface ClusterV2State {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.288.0) The version of the E-HPC cluster.
+     * (String, Available since v1.288.0) The version of the E-HPC cluster.
      */
     ehpcVersion?: pulumi.Input<string | undefined>;
     /**
@@ -533,15 +533,15 @@ export interface ClusterV2State {
      */
     manager?: pulumi.Input<inputs.ehpc.ClusterV2Manager | undefined>;
     /**
-     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      */
     maxCoreCount?: pulumi.Input<number | undefined>;
     /**
-     * The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      */
     maxCount?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.288.0) The time when the cluster was modified.
+     * (String, Available since v1.288.0) The time when the cluster was modified.
      */
     modifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -672,11 +672,11 @@ export interface ClusterV2Args {
      */
     manager?: pulumi.Input<inputs.ehpc.ClusterV2Manager | undefined>;
     /**
-     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      */
     maxCoreCount?: pulumi.Input<number | undefined>;
     /**
-     * The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      */
     maxCount?: pulumi.Input<number | undefined>;
     /**

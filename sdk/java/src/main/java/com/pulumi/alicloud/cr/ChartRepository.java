@@ -127,14 +127,14 @@ public class ChartRepository extends com.pulumi.resources.CustomResource {
         return this.repoName;
     }
     /**
-     * The namespace to which the repository belongs.
+     * The name of the namespace.
      * 
      */
     @Export(name="repoNamespaceName", refs={String.class}, tree="[0]")
     private Output<String> repoNamespaceName;
 
     /**
-     * @return The namespace to which the repository belongs.
+     * @return The name of the namespace.
      * 
      */
     public Output<String> repoNamespaceName() {
@@ -153,6 +153,20 @@ public class ChartRepository extends com.pulumi.resources.CustomResource {
      */
     public Output<String> repoType() {
         return this.repoType;
+    }
+    /**
+     * (String, Available since v2.8.0) The ID of the resource group.
+     * 
+     */
+    @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
+    private Output<String> resourceGroupId;
+
+    /**
+     * @return (String, Available since v2.8.0) The ID of the resource group.
+     * 
+     */
+    public Output<String> resourceGroupId() {
+        return this.resourceGroupId;
     }
     /**
      * The summary about the repository.

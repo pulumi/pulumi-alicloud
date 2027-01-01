@@ -16,27 +16,27 @@ public final class GetAiModelProvidersProviderModelCard {
      */
     private String gatewayId;
     /**
-     * @return The ID of the model card.
+     * @return (String) The ID of the model card.
      * 
      */
     private String modelCardId;
     /**
-     * @return The model name.
+     * @return (String) The model name.
      * 
      */
     private String modelName;
     /**
-     * @return The model provider identifier.
+     * @return (String) The model provider identifier.
      * 
      */
     private String modelProvider;
     /**
-     * @return The model source.
+     * @return (String) The model source.
      * 
      */
     private String source;
     /**
-     * @return The last update time of the model card.
+     * @return (String) The last update time of the model card.
      * 
      */
     private String updateTime;
@@ -50,35 +50,35 @@ public final class GetAiModelProvidersProviderModelCard {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the model card.
+     * @return (String) The ID of the model card.
      * 
      */
     public String modelCardId() {
         return this.modelCardId;
     }
     /**
-     * @return The model name.
+     * @return (String) The model name.
      * 
      */
     public String modelName() {
         return this.modelName;
     }
     /**
-     * @return The model provider identifier.
+     * @return (String) The model provider identifier.
      * 
      */
     public String modelProvider() {
         return this.modelProvider;
     }
     /**
-     * @return The model source.
+     * @return (String) The model source.
      * 
      */
     public String source() {
         return this.source;
     }
     /**
-     * @return The last update time of the model card.
+     * @return (String) The last update time of the model card.
      * 
      */
     public String updateTime() {

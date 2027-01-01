@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetServerGroupsGroupServerResult
     {
         /// <summary>
-        /// The description of the server.
+        /// (String) The description of the server.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The port that is used by the server.
+        /// (Int) The port that is used by the server.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The ID of the ECS instance, ENI instance or ECI instance.
+        /// (String) The ID of the ECS instance, ENI instance or ECI instance.
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// The IP address of the ENI instance when it is in the inclusive ENI mode.
+        /// (String) The IP address of the ENI instance when it is in the inclusive ENI mode.
         /// </summary>
         public readonly string ServerIp;
         /// <summary>
-        /// The type of the server. The type of the server.
+        /// (String) The type of the server. The type of the server.
         /// </summary>
         public readonly string ServerType;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The weight of the server.
+        /// (Int) The weight of the server.
         /// </summary>
         public readonly int Weight;
 

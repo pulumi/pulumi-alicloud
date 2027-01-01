@@ -202,14 +202,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cs/kubernetesPolicyInstance:KubernetesPolicyInstance")
 public class KubernetesPolicyInstance extends com.pulumi.resources.CustomResource {
     /**
-     * Policy Governance Implementation Actions
+     * Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      * 
      */
     @Export(name="action", refs={String.class}, tree="[0]")
     private Output<String> action;
 
     /**
-     * @return Policy Governance Implementation Actions
+     * @return Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      * 
      */
     public Output<String> action() {
@@ -230,14 +230,14 @@ public class KubernetesPolicyInstance extends com.pulumi.resources.CustomResourc
         return this.clusterId;
     }
     /**
-     * Rule Instance Name
+     * (String) Rule Instance Name
      * 
      */
     @Export(name="instanceName", refs={String.class}, tree="[0]")
     private Output<String> instanceName;
 
     /**
-     * @return Rule Instance Name
+     * @return (String) Rule Instance Name
      * 
      */
     public Output<String> instanceName() {

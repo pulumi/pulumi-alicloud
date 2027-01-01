@@ -10,41 +10,65 @@ import java.util.Objects;
 
 @CustomType
 public final class GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic {
+    /**
+     * @return (String) The alias of the aggregation result.
+     * 
+     */
     private String alias;
+    /**
+     * @return (String) The function that is used to aggregate log data within a statistical period.
+     * 
+     */
     private String function;
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * @return (String) The value of the function that is used to aggregate logs imported from Log Service.
      * 
      */
     private String parameterOne;
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * @return (String) The value of the function that is used to aggregate logs imported from Log Service.
      * 
      */
     private String parameterTwo;
+    /**
+     * @return (String) The name of the key that is used to aggregate logs imported from Log Service.
+     * 
+     */
     private String slsKeyName;
 
     private GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic() {}
+    /**
+     * @return (String) The alias of the aggregation result.
+     * 
+     */
     public String alias() {
         return this.alias;
     }
+    /**
+     * @return (String) The function that is used to aggregate log data within a statistical period.
+     * 
+     */
     public String function() {
         return this.function;
     }
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * @return (String) The value of the function that is used to aggregate logs imported from Log Service.
      * 
      */
     public String parameterOne() {
         return this.parameterOne;
     }
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * @return (String) The value of the function that is used to aggregate logs imported from Log Service.
      * 
      */
     public String parameterTwo() {
         return this.parameterTwo;
     }
+    /**
+     * @return (String) The name of the key that is used to aggregate logs imported from Log Service.
+     * 
+     */
     public String slsKeyName() {
         return this.slsKeyName;
     }

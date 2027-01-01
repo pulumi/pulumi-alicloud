@@ -35,7 +35,6 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/slb"
-//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -48,15 +47,8 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
-//			})
-//			if err != nil {
-//				return err
-//			}
 //			listener, err := slb.NewApplicationLoadBalancer(ctx, "listener", &slb.ApplicationLoadBalancerArgs{
-//				LoadBalancerName:   pulumi.Sprintf("%v-%v", name, _default.Result),
+//				LoadBalancerName:   pulumi.String(name),
 //				InternetChargeType: pulumi.String("PayByTraffic"),
 //				AddressType:        pulumi.String("internet"),
 //				InstanceChargeType: pulumi.String("PayByCLCU"),
@@ -65,7 +57,7 @@ import (
 //				return err
 //			}
 //			listenerAcl, err := slb.NewAcl(ctx, "listener", &slb.AclArgs{
-//				Name:      pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Name:      pulumi.String(name),
 //				IpVersion: pulumi.String("ipv4"),
 //			})
 //			if err != nil {
@@ -105,18 +97,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = slb.NewAclEntryAttachment(ctx, "first", &slb.AclEntryAttachmentArgs{
-//				AclId:   listenerAcl.ID(),
-//				Entry:   pulumi.String("10.10.10.0/24"),
-//				Comment: pulumi.String("first"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = slb.NewAclEntryAttachment(ctx, "second", &slb.AclEntryAttachmentArgs{
-//				AclId:   listenerAcl.ID(),
-//				Entry:   pulumi.String("168.10.10.0/24"),
-//				Comment: pulumi.String("second"),
+//			_, err = slb.NewAclEntryAttachment(ctx, "default", &slb.AclEntryAttachmentArgs{
+//				AclId: listenerAcl.ID(),
+//				Entries: slb.AclEntryAttachmentEntryArray{
+//					&slb.AclEntryAttachmentEntryArgs{
+//						Entry:   pulumi.String("10.10.10.0/24"),
+//						Comment: pulumi.String("first"),
+//					},
+//					&slb.AclEntryAttachmentEntryArgs{
+//						Entry:   pulumi.String("168.10.10.0/24"),
+//						Comment: pulumi.String("second"),
+//					},
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -137,7 +129,7 @@ import (
 // $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<protocol>:<frontend_port>
 // ```
 //
-// **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
+// > **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
 //
 // ```sh
 // $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<frontend_port>
@@ -153,6 +145,8 @@ type Listener struct {
 	BackendPort                pulumi.IntPtrOutput      `pulumi:"backendPort"`
 	Bandwidth                  pulumi.IntOutput         `pulumi:"bandwidth"`
 	CaCertificateId            pulumi.StringPtrOutput   `pulumi:"caCertificateId"`
+	ConnectionDrain            pulumi.StringOutput      `pulumi:"connectionDrain"`
+	ConnectionDrainTimeout     pulumi.IntOutput         `pulumi:"connectionDrainTimeout"`
 	Cookie                     pulumi.StringPtrOutput   `pulumi:"cookie"`
 	CookieTimeout              pulumi.IntPtrOutput      `pulumi:"cookieTimeout"`
 	DeleteProtectionValidation pulumi.BoolPtrOutput     `pulumi:"deleteProtectionValidation"`
@@ -165,9 +159,11 @@ type Listener struct {
 	HealthCheck                pulumi.StringPtrOutput   `pulumi:"healthCheck"`
 	HealthCheckConnectPort     pulumi.IntOutput         `pulumi:"healthCheckConnectPort"`
 	HealthCheckDomain          pulumi.StringPtrOutput   `pulumi:"healthCheckDomain"`
+	HealthCheckExp             pulumi.StringOutput      `pulumi:"healthCheckExp"`
 	HealthCheckHttpCode        pulumi.StringOutput      `pulumi:"healthCheckHttpCode"`
 	HealthCheckInterval        pulumi.IntPtrOutput      `pulumi:"healthCheckInterval"`
 	HealthCheckMethod          pulumi.StringOutput      `pulumi:"healthCheckMethod"`
+	HealthCheckReq             pulumi.StringOutput      `pulumi:"healthCheckReq"`
 	HealthCheckTimeout         pulumi.IntPtrOutput      `pulumi:"healthCheckTimeout"`
 	HealthCheckType            pulumi.StringPtrOutput   `pulumi:"healthCheckType"`
 	HealthCheckUri             pulumi.StringPtrOutput   `pulumi:"healthCheckUri"`
@@ -187,6 +183,7 @@ type Listener struct {
 	SslCertificateId   pulumi.StringOutput    `pulumi:"sslCertificateId"`
 	StickySession      pulumi.StringPtrOutput `pulumi:"stickySession"`
 	StickySessionType  pulumi.StringPtrOutput `pulumi:"stickySessionType"`
+	SynProxy           pulumi.StringOutput    `pulumi:"synProxy"`
 	TlsCipherPolicy    pulumi.StringPtrOutput `pulumi:"tlsCipherPolicy"`
 	UnhealthyThreshold pulumi.IntPtrOutput    `pulumi:"unhealthyThreshold"`
 	// Whether to set additional HTTP Header field "X-Forwarded-For".
@@ -240,6 +237,8 @@ type listenerState struct {
 	BackendPort                *int     `pulumi:"backendPort"`
 	Bandwidth                  *int     `pulumi:"bandwidth"`
 	CaCertificateId            *string  `pulumi:"caCertificateId"`
+	ConnectionDrain            *string  `pulumi:"connectionDrain"`
+	ConnectionDrainTimeout     *int     `pulumi:"connectionDrainTimeout"`
 	Cookie                     *string  `pulumi:"cookie"`
 	CookieTimeout              *int     `pulumi:"cookieTimeout"`
 	DeleteProtectionValidation *bool    `pulumi:"deleteProtectionValidation"`
@@ -252,9 +251,11 @@ type listenerState struct {
 	HealthCheck                *string  `pulumi:"healthCheck"`
 	HealthCheckConnectPort     *int     `pulumi:"healthCheckConnectPort"`
 	HealthCheckDomain          *string  `pulumi:"healthCheckDomain"`
+	HealthCheckExp             *string  `pulumi:"healthCheckExp"`
 	HealthCheckHttpCode        *string  `pulumi:"healthCheckHttpCode"`
 	HealthCheckInterval        *int     `pulumi:"healthCheckInterval"`
 	HealthCheckMethod          *string  `pulumi:"healthCheckMethod"`
+	HealthCheckReq             *string  `pulumi:"healthCheckReq"`
 	HealthCheckTimeout         *int     `pulumi:"healthCheckTimeout"`
 	HealthCheckType            *string  `pulumi:"healthCheckType"`
 	HealthCheckUri             *string  `pulumi:"healthCheckUri"`
@@ -274,6 +275,7 @@ type listenerState struct {
 	SslCertificateId   *string `pulumi:"sslCertificateId"`
 	StickySession      *string `pulumi:"stickySession"`
 	StickySessionType  *string `pulumi:"stickySessionType"`
+	SynProxy           *string `pulumi:"synProxy"`
 	TlsCipherPolicy    *string `pulumi:"tlsCipherPolicy"`
 	UnhealthyThreshold *int    `pulumi:"unhealthyThreshold"`
 	// Whether to set additional HTTP Header field "X-Forwarded-For".
@@ -289,6 +291,8 @@ type ListenerState struct {
 	BackendPort                pulumi.IntPtrInput
 	Bandwidth                  pulumi.IntPtrInput
 	CaCertificateId            pulumi.StringPtrInput
+	ConnectionDrain            pulumi.StringPtrInput
+	ConnectionDrainTimeout     pulumi.IntPtrInput
 	Cookie                     pulumi.StringPtrInput
 	CookieTimeout              pulumi.IntPtrInput
 	DeleteProtectionValidation pulumi.BoolPtrInput
@@ -301,9 +305,11 @@ type ListenerState struct {
 	HealthCheck                pulumi.StringPtrInput
 	HealthCheckConnectPort     pulumi.IntPtrInput
 	HealthCheckDomain          pulumi.StringPtrInput
+	HealthCheckExp             pulumi.StringPtrInput
 	HealthCheckHttpCode        pulumi.StringPtrInput
 	HealthCheckInterval        pulumi.IntPtrInput
 	HealthCheckMethod          pulumi.StringPtrInput
+	HealthCheckReq             pulumi.StringPtrInput
 	HealthCheckTimeout         pulumi.IntPtrInput
 	HealthCheckType            pulumi.StringPtrInput
 	HealthCheckUri             pulumi.StringPtrInput
@@ -323,6 +329,7 @@ type ListenerState struct {
 	SslCertificateId   pulumi.StringPtrInput
 	StickySession      pulumi.StringPtrInput
 	StickySessionType  pulumi.StringPtrInput
+	SynProxy           pulumi.StringPtrInput
 	TlsCipherPolicy    pulumi.StringPtrInput
 	UnhealthyThreshold pulumi.IntPtrInput
 	// Whether to set additional HTTP Header field "X-Forwarded-For".
@@ -348,6 +355,8 @@ type listenerArgs struct {
 	BackendPort                *int     `pulumi:"backendPort"`
 	Bandwidth                  *int     `pulumi:"bandwidth"`
 	CaCertificateId            *string  `pulumi:"caCertificateId"`
+	ConnectionDrain            *string  `pulumi:"connectionDrain"`
+	ConnectionDrainTimeout     *int     `pulumi:"connectionDrainTimeout"`
 	Cookie                     *string  `pulumi:"cookie"`
 	CookieTimeout              *int     `pulumi:"cookieTimeout"`
 	DeleteProtectionValidation *bool    `pulumi:"deleteProtectionValidation"`
@@ -360,9 +369,11 @@ type listenerArgs struct {
 	HealthCheck                *string  `pulumi:"healthCheck"`
 	HealthCheckConnectPort     *int     `pulumi:"healthCheckConnectPort"`
 	HealthCheckDomain          *string  `pulumi:"healthCheckDomain"`
+	HealthCheckExp             *string  `pulumi:"healthCheckExp"`
 	HealthCheckHttpCode        *string  `pulumi:"healthCheckHttpCode"`
 	HealthCheckInterval        *int     `pulumi:"healthCheckInterval"`
 	HealthCheckMethod          *string  `pulumi:"healthCheckMethod"`
+	HealthCheckReq             *string  `pulumi:"healthCheckReq"`
 	HealthCheckTimeout         *int     `pulumi:"healthCheckTimeout"`
 	HealthCheckType            *string  `pulumi:"healthCheckType"`
 	HealthCheckUri             *string  `pulumi:"healthCheckUri"`
@@ -382,6 +393,7 @@ type listenerArgs struct {
 	SslCertificateId   *string `pulumi:"sslCertificateId"`
 	StickySession      *string `pulumi:"stickySession"`
 	StickySessionType  *string `pulumi:"stickySessionType"`
+	SynProxy           *string `pulumi:"synProxy"`
 	TlsCipherPolicy    *string `pulumi:"tlsCipherPolicy"`
 	UnhealthyThreshold *int    `pulumi:"unhealthyThreshold"`
 	// Whether to set additional HTTP Header field "X-Forwarded-For".
@@ -398,6 +410,8 @@ type ListenerArgs struct {
 	BackendPort                pulumi.IntPtrInput
 	Bandwidth                  pulumi.IntPtrInput
 	CaCertificateId            pulumi.StringPtrInput
+	ConnectionDrain            pulumi.StringPtrInput
+	ConnectionDrainTimeout     pulumi.IntPtrInput
 	Cookie                     pulumi.StringPtrInput
 	CookieTimeout              pulumi.IntPtrInput
 	DeleteProtectionValidation pulumi.BoolPtrInput
@@ -410,9 +424,11 @@ type ListenerArgs struct {
 	HealthCheck                pulumi.StringPtrInput
 	HealthCheckConnectPort     pulumi.IntPtrInput
 	HealthCheckDomain          pulumi.StringPtrInput
+	HealthCheckExp             pulumi.StringPtrInput
 	HealthCheckHttpCode        pulumi.StringPtrInput
 	HealthCheckInterval        pulumi.IntPtrInput
 	HealthCheckMethod          pulumi.StringPtrInput
+	HealthCheckReq             pulumi.StringPtrInput
 	HealthCheckTimeout         pulumi.IntPtrInput
 	HealthCheckType            pulumi.StringPtrInput
 	HealthCheckUri             pulumi.StringPtrInput
@@ -432,6 +448,7 @@ type ListenerArgs struct {
 	SslCertificateId   pulumi.StringPtrInput
 	StickySession      pulumi.StringPtrInput
 	StickySessionType  pulumi.StringPtrInput
+	SynProxy           pulumi.StringPtrInput
 	TlsCipherPolicy    pulumi.StringPtrInput
 	UnhealthyThreshold pulumi.IntPtrInput
 	// Whether to set additional HTTP Header field "X-Forwarded-For".
@@ -554,6 +571,14 @@ func (o ListenerOutput) CaCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringPtrOutput { return v.CaCertificateId }).(pulumi.StringPtrOutput)
 }
 
+func (o ListenerOutput) ConnectionDrain() pulumi.StringOutput {
+	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.ConnectionDrain }).(pulumi.StringOutput)
+}
+
+func (o ListenerOutput) ConnectionDrainTimeout() pulumi.IntOutput {
+	return o.ApplyT(func(v *Listener) pulumi.IntOutput { return v.ConnectionDrainTimeout }).(pulumi.IntOutput)
+}
+
 func (o ListenerOutput) Cookie() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringPtrOutput { return v.Cookie }).(pulumi.StringPtrOutput)
 }
@@ -602,6 +627,10 @@ func (o ListenerOutput) HealthCheckDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringPtrOutput { return v.HealthCheckDomain }).(pulumi.StringPtrOutput)
 }
 
+func (o ListenerOutput) HealthCheckExp() pulumi.StringOutput {
+	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.HealthCheckExp }).(pulumi.StringOutput)
+}
+
 func (o ListenerOutput) HealthCheckHttpCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.HealthCheckHttpCode }).(pulumi.StringOutput)
 }
@@ -612,6 +641,10 @@ func (o ListenerOutput) HealthCheckInterval() pulumi.IntPtrOutput {
 
 func (o ListenerOutput) HealthCheckMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.HealthCheckMethod }).(pulumi.StringOutput)
+}
+
+func (o ListenerOutput) HealthCheckReq() pulumi.StringOutput {
+	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.HealthCheckReq }).(pulumi.StringOutput)
 }
 
 func (o ListenerOutput) HealthCheckTimeout() pulumi.IntPtrOutput {
@@ -685,6 +718,10 @@ func (o ListenerOutput) StickySession() pulumi.StringPtrOutput {
 
 func (o ListenerOutput) StickySessionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringPtrOutput { return v.StickySessionType }).(pulumi.StringPtrOutput)
+}
+
+func (o ListenerOutput) SynProxy() pulumi.StringOutput {
+	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.SynProxy }).(pulumi.StringOutput)
 }
 
 func (o ListenerOutput) TlsCipherPolicy() pulumi.StringPtrOutput {

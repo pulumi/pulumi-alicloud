@@ -19,14 +19,14 @@ public final class ScalingGroupVServerGroupsState extends com.pulumi.resources.R
     public static final ScalingGroupVServerGroupsState Empty = new ScalingGroupVServerGroupsState();
 
     /**
-     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      * 
      */
     @Import(name="force")
     private @Nullable Output<Boolean> force;
 
     /**
-     * @return If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * @return If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -90,7 +90,7 @@ public final class ScalingGroupVServerGroupsState extends com.pulumi.resources.R
         }
 
         /**
-         * @param force If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+         * @param force If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
          * 
          * @return builder
          * 
@@ -101,7 +101,7 @@ public final class ScalingGroupVServerGroupsState extends com.pulumi.resources.R
         }
 
         /**
-         * @param force If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+         * @param force If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
          * 
          * @return builder
          * 

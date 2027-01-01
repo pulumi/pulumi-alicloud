@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetSystemGroupsGroupStat {
     /**
-     * @return The total number of devices in the group.
+     * @return (String) The total number of devices in the group.
      * 
      */
     private String deviceNum;
     /**
-     * @return The total number of smart devices in the group.
+     * @return (String) The total number of smart devices in the group.
      * 
      */
     private String iedNum;
     /**
-     * @return The total number of cameras in the group.
+     * @return (String) The total number of cameras in the group.
      * 
      */
     private String ipcNum;
     /**
-     * @return The total number of platforms in the group.
+     * @return (String) The total number of platforms in the group.
      * 
      */
     private String platformNum;
 
     private GetSystemGroupsGroupStat() {}
     /**
-     * @return The total number of devices in the group.
+     * @return (String) The total number of devices in the group.
      * 
      */
     public String deviceNum() {
         return this.deviceNum;
     }
     /**
-     * @return The total number of smart devices in the group.
+     * @return (String) The total number of smart devices in the group.
      * 
      */
     public String iedNum() {
         return this.iedNum;
     }
     /**
-     * @return The total number of cameras in the group.
+     * @return (String) The total number of cameras in the group.
      * 
      */
     public String ipcNum() {
         return this.ipcNum;
     }
     /**
-     * @return The total number of platforms in the group.
+     * @return (String) The total number of platforms in the group.
      * 
      */
     public String platformNum() {

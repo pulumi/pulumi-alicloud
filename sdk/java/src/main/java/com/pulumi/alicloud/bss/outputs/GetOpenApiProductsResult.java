@@ -22,13 +22,13 @@ public final class GetOpenApiProductsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Products.
+     * @return (List) A list of name of Products.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Product Entries. Each element contains the following attributes:
+     * @return A list of Product Entries.
      * 
      */
     private List<GetOpenApiProductsProduct> products;
@@ -48,7 +48,7 @@ public final class GetOpenApiProductsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Products.
+     * @return (List) A list of name of Products.
      * 
      */
     public List<String> names() {
@@ -58,7 +58,7 @@ public final class GetOpenApiProductsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Product Entries. Each element contains the following attributes:
+     * @return A list of Product Entries.
      * 
      */
     public List<GetOpenApiProductsProduct> products() {

@@ -27,7 +27,7 @@ class AclEntryAttachmentArgs:
 
         :param pulumi.Input[_builtins.str] acl_id: The ID of the Acl.
         :param pulumi.Input[_builtins.str] entry: The entry (IP address or CIDR block) that you want to add.
-        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         pulumi.set(__self__, "acl_id", acl_id)
         pulumi.set(__self__, "entry", entry)
@@ -62,7 +62,7 @@ class AclEntryAttachmentArgs:
     @pulumi.getter(name="entryDescription")
     def entry_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         return pulumi.get(self, "entry_description")
 
@@ -83,8 +83,8 @@ class _AclEntryAttachmentState:
 
         :param pulumi.Input[_builtins.str] acl_id: The ID of the Acl.
         :param pulumi.Input[_builtins.str] entry: The entry (IP address or CIDR block) that you want to add.
-        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
-        :param pulumi.Input[_builtins.str] status: The status of the Acl Entry Attachment.
+        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Acl Entry Attachment.
         """
         if acl_id is not None:
             pulumi.set(__self__, "acl_id", acl_id)
@@ -123,7 +123,7 @@ class _AclEntryAttachmentState:
     @pulumi.getter(name="entryDescription")
     def entry_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         return pulumi.get(self, "entry_description")
 
@@ -135,7 +135,7 @@ class _AclEntryAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Acl Entry Attachment.
+        (String) The status of the Acl Entry Attachment.
         """
         return pulumi.get(self, "status")
 
@@ -197,7 +197,7 @@ class AclEntryAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_id: The ID of the Acl.
         :param pulumi.Input[_builtins.str] entry: The entry (IP address or CIDR block) that you want to add.
-        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         ...
     @overload
@@ -302,8 +302,8 @@ class AclEntryAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_id: The ID of the Acl.
         :param pulumi.Input[_builtins.str] entry: The entry (IP address or CIDR block) that you want to add.
-        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
-        :param pulumi.Input[_builtins.str] status: The status of the Acl Entry Attachment.
+        :param pulumi.Input[_builtins.str] entry_description: The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Acl Entry Attachment.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -349,7 +349,7 @@ class AclEntryAttachment(pulumi.CustomResource):
     @pulumi.getter(name="entryDescription")
     def entry_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         return pulumi.get(self, "entry_description")
 
@@ -357,7 +357,7 @@ class AclEntryAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Acl Entry Attachment.
+        (String) The status of the Acl Entry Attachment.
         """
         return pulumi.get(self, "status")
 

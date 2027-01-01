@@ -10,13 +10,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetVpcFirewallCensCenLocalVpcEniList {
+    /**
+     * @return (String) The ID of the ENI.
+     * 
+     */
     private String eniId;
+    /**
+     * @return (String) The private IP address of the ENI.
+     * 
+     */
     private String eniPrivateIpAddress;
 
     private GetVpcFirewallCensCenLocalVpcEniList() {}
+    /**
+     * @return (String) The ID of the ENI.
+     * 
+     */
     public String eniId() {
         return this.eniId;
     }
+    /**
+     * @return (String) The private IP address of the ENI.
+     * 
+     */
     public String eniPrivateIpAddress() {
         return this.eniPrivateIpAddress;
     }

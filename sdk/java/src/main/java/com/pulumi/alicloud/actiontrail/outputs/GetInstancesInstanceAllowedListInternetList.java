@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceAllowedListInternetList {
     /**
-     * @return The allowed ip list of the internet_list.
+     * @return (List) The allowed ip list of the `internetList`.
      * 
      */
     private List<String> allowedIpLists;
     /**
-     * @return The port range of the internet_list.
+     * @return (String) The port range of the `internetList`.
      * 
      */
     private String portRange;
 
     private GetInstancesInstanceAllowedListInternetList() {}
     /**
-     * @return The allowed ip list of the internet_list.
+     * @return (List) The allowed ip list of the `internetList`.
      * 
      */
     public List<String> allowedIpLists() {
         return this.allowedIpLists;
     }
     /**
-     * @return The port range of the internet_list.
+     * @return (String) The port range of the `internetList`.
      * 
      */
     public String portRange() {

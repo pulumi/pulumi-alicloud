@@ -29,7 +29,7 @@ class IpamIpamArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operating_region_lists: List of IPAM effective regions.
         :param pulumi.Input[_builtins.str] ipam_description: The description of IPAM.
-               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         :param pulumi.Input[_builtins.str] ipam_name: The name of the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
@@ -61,7 +61,7 @@ class IpamIpamArgs:
     def ipam_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of IPAM.
-        It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         """
         return pulumi.get(self, "ipam_description")
 
@@ -122,16 +122,16 @@ class _IpamIpamState:
         """
         Input properties used for looking up and filtering IpamIpam resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ipam_description: The description of IPAM.
-               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         :param pulumi.Input[_builtins.str] ipam_name: The name of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operating_region_lists: List of IPAM effective regions.
-        :param pulumi.Input[_builtins.str] private_default_scope_id: After an IPAM is created, the scope of the private network IPAM created by the system by default.
-        :param pulumi.Input[_builtins.str] public_default_scope_id: After an IPAM is created, the public network IPAM is created by default.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] private_default_scope_id: (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        :param pulumi.Input[_builtins.str] public_default_scope_id: (String) After an IPAM is created, the public network IPAM is created by default.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         if create_time is not None:
@@ -159,7 +159,7 @@ class _IpamIpamState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -172,7 +172,7 @@ class _IpamIpamState:
     def ipam_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of IPAM.
-        It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         """
         return pulumi.get(self, "ipam_description")
 
@@ -208,7 +208,7 @@ class _IpamIpamState:
     @pulumi.getter(name="privateDefaultScopeId")
     def private_default_scope_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
         """
         return pulumi.get(self, "private_default_scope_id")
 
@@ -220,7 +220,7 @@ class _IpamIpamState:
     @pulumi.getter(name="publicDefaultScopeId")
     def public_default_scope_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        After an IPAM is created, the public network IPAM is created by default.
+        (String) After an IPAM is created, the public network IPAM is created by default.
         """
         return pulumi.get(self, "public_default_scope_id")
 
@@ -232,7 +232,7 @@ class _IpamIpamState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -256,7 +256,7 @@ class _IpamIpamState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -331,7 +331,7 @@ class IpamIpam(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ipam_description: The description of IPAM.
-               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         :param pulumi.Input[_builtins.str] ipam_name: The name of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operating_region_lists: List of IPAM effective regions.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -450,16 +450,16 @@ class IpamIpam(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ipam_description: The description of IPAM.
-               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+               It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         :param pulumi.Input[_builtins.str] ipam_name: The name of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operating_region_lists: List of IPAM effective regions.
-        :param pulumi.Input[_builtins.str] private_default_scope_id: After an IPAM is created, the scope of the private network IPAM created by the system by default.
-        :param pulumi.Input[_builtins.str] public_default_scope_id: After an IPAM is created, the public network IPAM is created by default.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] private_default_scope_id: (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        :param pulumi.Input[_builtins.str] public_default_scope_id: (String) After an IPAM is created, the public network IPAM is created by default.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -508,7 +508,7 @@ class IpamIpam(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -517,7 +517,7 @@ class IpamIpam(pulumi.CustomResource):
     def ipam_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of IPAM.
-        It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         """
         return pulumi.get(self, "ipam_description")
 
@@ -541,7 +541,7 @@ class IpamIpam(pulumi.CustomResource):
     @pulumi.getter(name="privateDefaultScopeId")
     def private_default_scope_id(self) -> pulumi.Output[_builtins.str]:
         """
-        After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
         """
         return pulumi.get(self, "private_default_scope_id")
 
@@ -549,7 +549,7 @@ class IpamIpam(pulumi.CustomResource):
     @pulumi.getter(name="publicDefaultScopeId")
     def public_default_scope_id(self) -> pulumi.Output[_builtins.str]:
         """
-        After an IPAM is created, the public network IPAM is created by default.
+        (String) After an IPAM is created, the public network IPAM is created by default.
         """
         return pulumi.get(self, "public_default_scope_id")
 
@@ -557,7 +557,7 @@ class IpamIpam(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -573,7 +573,7 @@ class IpamIpam(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

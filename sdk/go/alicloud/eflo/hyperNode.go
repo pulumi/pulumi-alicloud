@@ -80,7 +80,7 @@ type HyperNode struct {
 
 	// Cluster ID
 	ClusterId pulumi.StringPtrOutput `pulumi:"clusterId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// List of disk information of attaching to each sub computing node.  See `dataDisk` below.
 	//
@@ -100,13 +100,13 @@ type HyperNode struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration pulumi.IntPtrOutput `pulumi:"paymentDuration"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Number of auto-renewal cycles
 	RenewalDuration pulumi.IntPtrOutput `pulumi:"renewalDuration"`
-	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -116,7 +116,7 @@ type HyperNode struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum pulumi.StringPtrOutput `pulumi:"stageNum"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -172,7 +172,7 @@ func GetHyperNode(ctx *pulumi.Context,
 type hyperNodeState struct {
 	// Cluster ID
 	ClusterId *string `pulumi:"clusterId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// List of disk information of attaching to each sub computing node.  See `dataDisk` below.
 	//
@@ -192,13 +192,13 @@ type hyperNodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration *int `pulumi:"paymentDuration"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// Number of auto-renewal cycles
 	RenewalDuration *int `pulumi:"renewalDuration"`
-	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -208,7 +208,7 @@ type hyperNodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum *string `pulumi:"stageNum"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -225,7 +225,7 @@ type hyperNodeState struct {
 type HyperNodeState struct {
 	// Cluster ID
 	ClusterId pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// List of disk information of attaching to each sub computing node.  See `dataDisk` below.
 	//
@@ -245,13 +245,13 @@ type HyperNodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration pulumi.IntPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// Number of auto-renewal cycles
 	RenewalDuration pulumi.IntPtrInput
-	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
 	RenewalStatus pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
@@ -261,7 +261,7 @@ type HyperNodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -306,11 +306,11 @@ type hyperNodeArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration *int `pulumi:"paymentDuration"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
 	// Number of auto-renewal cycles
 	RenewalDuration *int `pulumi:"renewalDuration"`
-	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -354,11 +354,11 @@ type HyperNodeArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentDuration pulumi.IntPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringInput
 	// Number of auto-renewal cycles
 	RenewalDuration pulumi.IntPtrInput
-	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+	// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
 	RenewalStatus pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
@@ -472,7 +472,7 @@ func (o HyperNodeOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringPtrOutput { return v.ClusterId }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o HyperNodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -516,12 +516,12 @@ func (o HyperNodeOutput) PaymentDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.IntPtrOutput { return v.PaymentDuration }).(pulumi.IntPtrOutput)
 }
 
-// The payment type of the resource
+// The payment type of the resource. Valid values: `Subscription`.
 func (o HyperNodeOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o HyperNodeOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -531,7 +531,7 @@ func (o HyperNodeOutput) RenewalDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.IntPtrOutput { return v.RenewalDuration }).(pulumi.IntPtrOutput)
 }
 
-// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
 func (o HyperNodeOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringOutput { return v.RenewalStatus }).(pulumi.StringOutput)
 }
@@ -553,7 +553,7 @@ func (o HyperNodeOutput) StageNum() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringPtrOutput { return v.StageNum }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o HyperNodeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HyperNode) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

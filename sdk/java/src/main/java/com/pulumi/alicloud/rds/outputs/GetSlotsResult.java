@@ -23,7 +23,7 @@ public final class GetSlotsResult {
     private @Nullable String outputFile;
     private @Nullable String resourceGroupId;
     /**
-     * @return A list of Rds Replication Slots. Each element contains the following attributes:
+     * @return A list of Rds Replication Slots.
      * 
      */
     private List<GetSlotsSlot> slots;
@@ -46,7 +46,7 @@ public final class GetSlotsResult {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A list of Rds Replication Slots. Each element contains the following attributes:
+     * @return A list of Rds Replication Slots.
      * 
      */
     public List<GetSlotsSlot> slots() {

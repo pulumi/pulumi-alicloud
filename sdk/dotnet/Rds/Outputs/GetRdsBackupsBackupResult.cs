@@ -14,66 +14,57 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetRdsBackupsBackupResult
     {
         /// <summary>
-        /// The backup download url.
+        /// (String) The backup download url.
         /// </summary>
         public readonly string BackupDownloadUrl;
         /// <summary>
-        /// BackupEndTime.
+        /// (String) BackupEndTime.
         /// </summary>
         public readonly string BackupEndTime;
         /// <summary>
-        /// BackupId.
+        /// (String) BackupId.
         /// </summary>
         public readonly string BackupId;
         /// <summary>
-        /// The initiator of the backup task. Value:
+        /// (String) The initiator of the backup task. Value:
         /// * **System**: automatically initiated by the System
         /// * **User**: manually initiated by the User.
         /// </summary>
         public readonly string BackupInitiator;
         /// <summary>
-        /// The backup intranet download url.
+        /// (String) The backup intranet download url.
         /// </summary>
         public readonly string BackupIntranetDownloadUrl;
         /// <summary>
-        /// BackupMethod.
+        /// (String) BackupMethod.
         /// </summary>
         public readonly string BackupMethod;
         /// <summary>
-        /// BackupMode.
+        /// BackupMode. Valid values: `Automated` and `Manual`.
         /// </summary>
         public readonly string BackupMode;
         /// <summary>
-        /// BackupSize.
+        /// (String) BackupSize.
         /// </summary>
         public readonly string BackupSize;
         /// <summary>
-        /// BackupStartTime.
+        /// (String) BackupStartTime.
         /// </summary>
         public readonly string BackupStartTime;
         /// <summary>
-        /// Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-        /// * **NoStart**: Not started
-        /// * **Checking**: check the backup
-        /// * **Preparing**: Prepare a backup
-        /// * **Waiting**: Waiting for backup
-        /// * **Uploading**: Upload backup
-        /// * **Finished**: Complete backup
-        /// * **Failed**: backup Failed
+        /// Backup task status. Valid values: `Success` and `Failed`.
         /// </summary>
         public readonly string BackupStatus;
         /// <summary>
-        /// BackupType.
+        /// (String) BackupType.
         /// </summary>
         public readonly string BackupType;
         /// <summary>
-        /// The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+        /// (String) The consistency point of the backup set. The return value is a timestamp.
         /// </summary>
         public readonly string ConsistentTime;
         /// <summary>
-        /// The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-        /// * **0**: General Backup Mode
-        /// * **1**: Copy only mode
+        /// (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
         /// </summary>
         public readonly string CopyOnlyBackup;
         /// <summary>
@@ -81,38 +72,35 @@ namespace Pulumi.AliCloud.Rds.Outputs
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The encrypted information of the backup set.
+        /// (String) The encrypted information of the backup set.
         /// </summary>
         public readonly string Encryption;
         /// <summary>
-        /// HostInstanceID.
+        /// (String) HostInstanceID.
         /// </summary>
         public readonly string HostInstanceId;
         /// <summary>
-        /// The ID of the Backup.
+        /// (String) The ID of the Backup.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether the backup set is available, the value is:
+        /// (Int) Whether the backup set is available, the value is:
         /// * **0**: Not available
         /// * **1**: Available.
         /// </summary>
         public readonly int IsAvail;
         /// <summary>
-        /// The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-        /// * **OK**: normal.
-        /// * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-        /// * **EMPTY**: The backup set that failed to be backed up.
+        /// (String) The backup set status of the database table.
         /// </summary>
         public readonly string MetaStatus;
         /// <summary>
-        /// The storage medium for the backup set. Valid values:
+        /// (String) The storage medium for the backup set. Valid values:
         /// * **0**: Regular storage
         /// * **1**: Archive storage.
         /// </summary>
         public readonly string StorageClass;
         /// <summary>
-        /// StoreStatus.
+        /// (String) StoreStatus.
         /// </summary>
         public readonly string StoreStatus;
 

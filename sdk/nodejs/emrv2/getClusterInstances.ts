@@ -220,17 +220,17 @@ export interface GetClusterInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of Cluster ecs instance IDS.
+     * (List) A list of Cluster ecs instance IDS.
      */
     readonly ids: string[];
     readonly instanceStates?: string[];
     /**
-     * A list of Emr Cluster ecs instances. Each element contains the following attributes:
+     * A list of Emr Cluster ecs instances.
      */
     readonly instances: outputs.emrv2.GetClusterInstancesInstance[];
     readonly maxResults?: number;
     /**
-     * A list of Cluster ecs instance names.
+     * (List) A list of Cluster ecs instance names.
      */
     readonly names: string[];
     readonly nextToken: string;

@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetChartRepositoriesRepositoryResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ChartRepositoryId;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Chart Repository.
+        /// (String) The ID of the Chart Repository.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Container Registry instance.
+        /// InstanceId.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the repository.
+        /// (String) The name of the repository.
         /// </summary>
         public readonly string RepoName;
         /// <summary>
-        /// The namespace to which the repository belongs.
+        /// (String) The namespace to which the repository belongs.
         /// </summary>
         public readonly string RepoNamespaceName;
         /// <summary>
-        /// The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+        /// (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
         /// </summary>
         public readonly string RepoType;
         /// <summary>
-        /// The summary about the repository.
+        /// (String) The summary about the repository.
         /// </summary>
         public readonly string Summary;
 

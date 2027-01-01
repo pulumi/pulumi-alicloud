@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Inter Region Traffic Qos Queue available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Inter Region Traffic Qos Queue available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Inter Region Traffic Qos Queue available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+
         /// 
         /// ## Example Usage
         /// 
@@ -203,21 +203,21 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Inter Region Traffic Qos Queue IDs.
+        /// (List) A list of Inter Region Traffic Qos Queue IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Inter Region Traffic Qos Queues.
+        /// (List) A list of name of Inter Region Traffic Qos Queues.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+        /// A list of Inter Region Traffic Qos Queue Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterRegionTrafficQosQueuesQueueResult> Queues;
         /// <summary>
-        /// The ID of the traffic scheduling policy.
+        /// (String) The ID of the traffic scheduling policy.
         /// </summary>
         public readonly string TrafficQosPolicyId;
 

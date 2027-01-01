@@ -27,8 +27,8 @@ class BucketServerSideEncryptionArgs:
         The set of arguments for constructing a BucketServerSideEncryption resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: KMS, AES256.
-        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
+        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         :param pulumi.Input[_builtins.str] kms_master_key_id: The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
         """
         pulumi.set(__self__, "bucket", bucket)
@@ -54,7 +54,7 @@ class BucketServerSideEncryptionArgs:
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> pulumi.Input[_builtins.str]:
         """
-        The server-side encryption method. Valid Values: KMS, AES256.
+        The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         """
         return pulumi.get(self, "sse_algorithm")
 
@@ -66,7 +66,7 @@ class BucketServerSideEncryptionArgs:
     @pulumi.getter(name="kmsDataEncryption")
     def kms_data_encryption(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         """
         return pulumi.get(self, "kms_data_encryption")
 
@@ -98,9 +98,9 @@ class _BucketServerSideEncryptionState:
         Input properties used for looking up and filtering BucketServerSideEncryption resources.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         :param pulumi.Input[_builtins.str] kms_master_key_id: The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
-        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: KMS, AES256.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -127,7 +127,7 @@ class _BucketServerSideEncryptionState:
     @pulumi.getter(name="kmsDataEncryption")
     def kms_data_encryption(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         """
         return pulumi.get(self, "kms_data_encryption")
 
@@ -151,7 +151,7 @@ class _BucketServerSideEncryptionState:
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The server-side encryption method. Valid Values: KMS, AES256.
+        The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         """
         return pulumi.get(self, "sse_algorithm")
 
@@ -226,9 +226,9 @@ class BucketServerSideEncryption(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         :param pulumi.Input[_builtins.str] kms_master_key_id: The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
-        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: KMS, AES256.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         """
         ...
     @overload
@@ -346,9 +346,9 @@ class BucketServerSideEncryption(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
-        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        :param pulumi.Input[_builtins.str] kms_data_encryption: The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         :param pulumi.Input[_builtins.str] kms_master_key_id: The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
-        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: KMS, AES256.
+        :param pulumi.Input[_builtins.str] sse_algorithm: The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -386,7 +386,7 @@ class BucketServerSideEncryption(pulumi.CustomResource):
     @pulumi.getter(name="kmsDataEncryption")
     def kms_data_encryption(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         """
         return pulumi.get(self, "kms_data_encryption")
 
@@ -402,7 +402,7 @@ class BucketServerSideEncryption(pulumi.CustomResource):
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> pulumi.Output[_builtins.str]:
         """
-        The server-side encryption method. Valid Values: KMS, AES256.
+        The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         """
         return pulumi.get(self, "sse_algorithm")
 

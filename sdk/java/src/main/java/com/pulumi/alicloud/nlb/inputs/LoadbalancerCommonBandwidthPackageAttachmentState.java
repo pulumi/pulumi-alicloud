@@ -46,14 +46,14 @@ public final class LoadbalancerCommonBandwidthPackageAttachmentState extends com
     }
 
     /**
-     * Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+     * (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+     * @return (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,7 +129,7 @@ public final class LoadbalancerCommonBandwidthPackageAttachmentState extends com
         }
 
         /**
-         * @param status Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+         * @param status (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class LoadbalancerCommonBandwidthPackageAttachmentState extends com
         }
 
         /**
-         * @param status Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+         * @param status (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
          * 
          * @return builder
          * 

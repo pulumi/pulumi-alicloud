@@ -17,14 +17,22 @@ public final class GetDiskTypesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetDiskTypesArgs Empty = new GetDiskTypesArgs();
 
     /**
-     * The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      * 
      */
     @Import(name="clusterType", required=true)
     private Output<String> clusterType;
 
     /**
-     * @return The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * @return The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      * 
      */
     public Output<String> clusterType() {
@@ -32,14 +40,14 @@ public final class GetDiskTypesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The destination resource of emr cluster instance
+     * The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      * 
      */
     @Import(name="destinationResource", required=true)
     private Output<String> destinationResource;
 
     /**
-     * @return The destination resource of emr cluster instance
+     * @return The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      * 
      */
     public Output<String> destinationResource() {
@@ -136,7 +144,11 @@ public final class GetDiskTypesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param clusterType The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+         * @param clusterType The cluster type of the EMR cluster instance. Supported values:
+         * - `HADOOP`: Hadoop.
+         * - `KAFKA`: Kafka.
+         * - `ZOOKEEPER`: ZooKeeper.
+         * - `DRUID`: Druid.
          * 
          * @return builder
          * 
@@ -147,7 +159,11 @@ public final class GetDiskTypesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param clusterType The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+         * @param clusterType The cluster type of the EMR cluster instance. Supported values:
+         * - `HADOOP`: Hadoop.
+         * - `KAFKA`: Kafka.
+         * - `ZOOKEEPER`: ZooKeeper.
+         * - `DRUID`: Druid.
          * 
          * @return builder
          * 
@@ -157,7 +173,7 @@ public final class GetDiskTypesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param destinationResource The destination resource of emr cluster instance
+         * @param destinationResource The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
          * 
          * @return builder
          * 
@@ -168,7 +184,7 @@ public final class GetDiskTypesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param destinationResource The destination resource of emr cluster instance
+         * @param destinationResource The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
          * 
          * @return builder
          * 

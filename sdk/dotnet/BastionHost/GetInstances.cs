@@ -202,6 +202,9 @@ namespace Pulumi.AliCloud.BastionHost
     public sealed class GetInstancesResult
     {
         public readonly string? DescriptionRegex;
+        /// <summary>
+        /// (List) A list of descriptions of the matched instances.
+        /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -209,12 +212,12 @@ namespace Pulumi.AliCloud.BastionHost
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of apis. Each element contains the following attributes:
+        /// A list of apis.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
         /// <summary>
-        /// A map of tags assigned to the bastionhost instance.
+        /// (Map) A map of tags assigned to the bastionhost instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

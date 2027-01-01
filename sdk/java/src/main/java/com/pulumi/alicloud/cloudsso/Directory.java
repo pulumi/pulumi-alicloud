@@ -78,28 +78,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudsso/directory:Directory")
 public class Directory extends com.pulumi.resources.CustomResource {
     /**
-     * CreateTime
+     * (String) CreateTime
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Directory Global Acceleration activation status
+     * Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      * 
      */
     @Export(name="directoryGlobalAccessStatus", refs={String.class}, tree="[0]")
     private Output<String> directoryGlobalAccessStatus;
 
     /**
-     * @return Directory Global Acceleration activation status
+     * @return Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      * 
      */
     public Output<String> directoryGlobalAccessStatus() {
@@ -148,14 +148,14 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.mfaAuthenticationSettingInfo;
     }
     /**
-     * MFA Authentication Status
+     * MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     @Export(name="mfaAuthenticationStatus", refs={String.class}, tree="[0]")
     private Output<String> mfaAuthenticationStatus;
 
     /**
-     * @return MFA Authentication Status
+     * @return MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public Output<String> mfaAuthenticationStatus() {
@@ -204,14 +204,14 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.samlServiceProvider;
     }
     /**
-     * SCIM Synchronization Status
+     * SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     @Export(name="scimSynchronizationStatus", refs={String.class}, tree="[0]")
     private Output<String> scimSynchronizationStatus;
 
     /**
-     * @return SCIM Synchronization Status
+     * @return SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public Output<String> scimSynchronizationStatus() {

@@ -34,14 +34,14 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the access point.
+     * (String) The ID of the access point.
      * 
      */
     @Import(name="accessPointId")
     private @Nullable Output<String> accessPointId;
 
     /**
-     * @return The ID of the access point.
+     * @return (String) The ID of the access point.
      * 
      */
     public Optional<Output<String>> accessPointId() {
@@ -64,14 +64,14 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the access point was created.
+     * (String) The time when the access point was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the access point was created.
+     * @return (String) The time when the access point was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -124,14 +124,14 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.254.0) The region ID.
+     * (String, Available since v1.254.0) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.254.0) The region ID.
+     * @return (String, Available since v1.254.0) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -169,14 +169,14 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the access point.
+     * (String) The status of the access point.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the access point.
+     * @return (String) The status of the access point.
      * 
      */
     public Optional<Output<String>> status() {
@@ -271,7 +271,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessPointId The ID of the access point.
+         * @param accessPointId (String) The ID of the access point.
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessPointId The ID of the access point.
+         * @param accessPointId (String) The ID of the access point.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the access point was created.
+         * @param createTime (String) The time when the access point was created.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the access point was created.
+         * @param createTime (String) The time when the access point was created.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.254.0) The region ID.
+         * @param regionId (String, Available since v1.254.0) The region ID.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.254.0) The region ID.
+         * @param regionId (String, Available since v1.254.0) The region ID.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the access point.
+         * @param status (String) The status of the access point.
          * 
          * @return builder
          * 
@@ -471,7 +471,7 @@ public final class AccessPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the access point.
+         * @param status (String) The status of the access point.
          * 
          * @return builder
          * 

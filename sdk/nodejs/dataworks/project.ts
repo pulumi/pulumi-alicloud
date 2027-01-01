@@ -117,7 +117,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Workspace Status
+     * Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -206,7 +206,7 @@ export interface ProjectState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Workspace Status
+     * Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface ProjectArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Workspace Status
+     * Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

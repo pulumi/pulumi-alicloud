@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Nlb.Outputs
     public sealed class GetServerGroupServerAttachmentsAttachmentResult
     {
         /// <summary>
-        /// The description of the backend server.
+        /// (String) The description of the backend server.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the server group. The value is formulated as `&lt;server_group_id&gt;:&lt;server_id&gt;:&lt;server_type&gt;:&lt;port&gt;`.
+        /// (String) The ID of the server group. The value is formulated as `&lt;server_group_id&gt;:&lt;server_id&gt;:&lt;server_type&gt;:&lt;port&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The port used by the backend server.
+        /// (Int) The port used by the backend server.
         /// </summary>
         public readonly int Port;
         /// <summary>
@@ -30,27 +30,27 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string ServerGroupId;
         /// <summary>
-        /// The ID of the server.
+        /// (String) The ID of the server.
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// The IP address of the backend server.
+        /// (String) The IP address of the backend server.
         /// </summary>
         public readonly string ServerIp;
         /// <summary>
-        /// The type of the backend server.
+        /// (String) The type of the backend server.
         /// </summary>
         public readonly string ServerType;
         /// <summary>
-        /// Indicates the status of the backend server.
+        /// (String) Indicates the status of the backend server.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The weight of the backend server.
+        /// (Int) The weight of the backend server.
         /// </summary>
         public readonly int Weight;
         /// <summary>
-        /// The zone ID of the server.
+        /// (String) The zone ID of the server.
         /// </summary>
         public readonly string ZoneId;
 

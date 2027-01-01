@@ -107,9 +107,11 @@ import (
 type PrometheusView struct {
 	pulumi.CustomResourceState
 
-	// Read password-free address whitelist policy.
+	// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy pulumi.StringPtrOutput `pulumi:"authFreeReadPolicy"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead pulumi.BoolPtrOutput `pulumi:"enableAuthFreeRead"`
@@ -117,7 +119,7 @@ type PrometheusView struct {
 	PrometheusInstances PrometheusViewPrometheusInstanceArrayOutput `pulumi:"prometheusInstances"`
 	// The name of the Prometheus view.
 	PrometheusViewName pulumi.StringOutput `pulumi:"prometheusViewName"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The version. Valid values: `V1`, `V2`.
 	Version pulumi.StringOutput `pulumi:"version"`
@@ -167,9 +169,11 @@ func GetPrometheusView(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PrometheusView resources.
 type prometheusViewState struct {
-	// Read password-free address whitelist policy.
+	// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy *string `pulumi:"authFreeReadPolicy"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead *bool `pulumi:"enableAuthFreeRead"`
@@ -177,7 +181,7 @@ type prometheusViewState struct {
 	PrometheusInstances []PrometheusViewPrometheusInstance `pulumi:"prometheusInstances"`
 	// The name of the Prometheus view.
 	PrometheusViewName *string `pulumi:"prometheusViewName"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The version. Valid values: `V1`, `V2`.
 	Version *string `pulumi:"version"`
@@ -186,9 +190,11 @@ type prometheusViewState struct {
 }
 
 type PrometheusViewState struct {
-	// Read password-free address whitelist policy.
+	// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy pulumi.StringPtrInput
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead pulumi.BoolPtrInput
@@ -196,7 +202,7 @@ type PrometheusViewState struct {
 	PrometheusInstances PrometheusViewPrometheusInstanceArrayInput
 	// The name of the Prometheus view.
 	PrometheusViewName pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The version. Valid values: `V1`, `V2`.
 	Version pulumi.StringPtrInput
@@ -215,7 +221,9 @@ func PrometheusViewExists(ctx *pulumi.Context,
 }
 
 type prometheusViewArgs struct {
-	// Read password-free address whitelist policy.
+	// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy *string `pulumi:"authFreeReadPolicy"`
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead *bool `pulumi:"enableAuthFreeRead"`
@@ -231,7 +239,9 @@ type prometheusViewArgs struct {
 
 // The set of arguments for constructing a PrometheusView resource.
 type PrometheusViewArgs struct {
-	// Read password-free address whitelist policy.
+	// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy pulumi.StringPtrInput
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead pulumi.BoolPtrInput
@@ -332,12 +342,14 @@ func (o PrometheusViewOutput) ToPrometheusViewOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Read password-free address whitelist policy.
+// Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 func (o PrometheusViewOutput) AuthFreeReadPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrometheusView) pulumi.StringPtrOutput { return v.AuthFreeReadPolicy }).(pulumi.StringPtrOutput)
 }
 
-// The time when the instance was created.
+// (String) The time when the instance was created.
 func (o PrometheusViewOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusView) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -357,7 +369,7 @@ func (o PrometheusViewOutput) PrometheusViewName() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusView) pulumi.StringOutput { return v.PrometheusViewName }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o PrometheusViewOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusView) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

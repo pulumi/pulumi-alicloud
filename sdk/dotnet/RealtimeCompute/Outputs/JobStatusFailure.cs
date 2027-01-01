@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
     public sealed class JobStatusFailure
     {
         /// <summary>
-        /// Job failure time
+        /// (Int) Job failure time
         /// </summary>
         public readonly int? FailedAt;
         /// <summary>
-        /// Failure Information Details
+        /// (String) Failure Information Details
         /// </summary>
         public readonly string? Message;
         /// <summary>
-        /// Failure Reason
+        /// (String) Failure Reason
         /// </summary>
         public readonly string? Reason;
 

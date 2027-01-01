@@ -61,13 +61,16 @@ export interface GetRulesArgs {
      */
     category?: number;
     /**
-     * The Content Classification.
+     * The content category. Supported values:
      */
     contentCategory?: string;
     /**
      * Sensitive Data Identification Rules of Type. Valid values:
      */
     customType?: number;
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: boolean;
     /**
      * A list of Rule IDs.
@@ -94,11 +97,11 @@ export interface GetRulesArgs {
      */
     riskLevelId?: string;
     /**
-     * Rule Type.
+     * The rule type. Valid values: `1`, `2`, `3`.
      */
     ruleType?: number;
     /**
-     * Sensitive Data Identification Rules Detection State of.
+     * Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      */
     status?: string;
     /**
@@ -112,15 +115,15 @@ export interface GetRulesArgs {
  */
 export interface GetRulesResult {
     /**
-     * Sensitive Data Identification Rules for the Type of.
+     * (Int) Sensitive Data Identification Rules for the Type of.
      */
     readonly category?: number;
     /**
-     * The Content Classification.
+     * (String) The Content Classification.
      */
     readonly contentCategory?: string;
     /**
-     * Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
+     * (Int) Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
      */
     readonly customType?: number;
     readonly enableDetails?: boolean;
@@ -129,32 +132,35 @@ export interface GetRulesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The name of rule.
+     */
     readonly name?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Rule names.
+     * (List) A list of Rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * Product ID.
+     * (String) Product ID.
      */
     readonly productId?: string;
     /**
-     * Sensitive Data Identification Rules of Risk Level ID. Valid values:1:S1, Weak Risk Level. 2:S2, Medium Risk Level. 3:S3 High Risk Level. 4:S4, the Highest Risk Level.
+     * (String) Sensitive Data Identification Rules of Risk Level ID. Valid values: `1` (S1, weak risk level), `2` (S2, medium risk level), `3` (S3, high risk level) and `4` (S4, the highest risk level).
      */
     readonly riskLevelId?: string;
     readonly ruleType?: number;
     /**
-     * A list of Sddp Rules. Each element contains the following attributes:
+     * A list of Sddp Rules.
      */
     readonly rules: outputs.sddp.GetRulesRule[];
     /**
-     * Sensitive Data Identification Rules Detection State of.
+     * (Int) Sensitive Data Identification Rules Detection State of.
      */
     readonly status?: string;
     /**
-     * The Level of Risk.
+     * (Int) The Level of Risk.
      */
     readonly warnLevel?: number;
 }
@@ -213,13 +219,16 @@ export interface GetRulesOutputArgs {
      */
     category?: pulumi.Input<number | undefined>;
     /**
-     * The Content Classification.
+     * The content category. Supported values:
      */
     contentCategory?: pulumi.Input<string | undefined>;
     /**
      * Sensitive Data Identification Rules of Type. Valid values:
      */
     customType?: pulumi.Input<number | undefined>;
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * A list of Rule IDs.
@@ -246,11 +255,11 @@ export interface GetRulesOutputArgs {
      */
     riskLevelId?: pulumi.Input<string | undefined>;
     /**
-     * Rule Type.
+     * The rule type. Valid values: `1`, `2`, `3`.
      */
     ruleType?: pulumi.Input<number | undefined>;
     /**
-     * Sensitive Data Identification Rules Detection State of.
+     * Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -18,13 +18,13 @@ type K8sSlbAttachmentSlbConfig struct {
 	Name *string `pulumi:"name"`
 	// The port configuration for SLB instance, which is supported for multiple configurations. See `portMappings` below.
 	PortMappings []K8sSlbAttachmentSlbConfigPortMapping `pulumi:"portMappings"`
-	// The scheduler policy of SLB configuration, values can be 'rr'(round-robin) or 'wrr'(weighted round-robin).
+	// The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
 	Scheduler string `pulumi:"scheduler"`
-	// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with 'specification' field.
+	// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
 	SlbId *string `pulumi:"slbId"`
-	// The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for 'slb.s1.small'.
+	// The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
 	Specification *string `pulumi:"specification"`
-	// The type of SLB instance, values can be 'internet' or 'intranet'.
+	// The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
 	Type string `pulumi:"type"`
 }
 
@@ -44,13 +44,13 @@ type K8sSlbAttachmentSlbConfigArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The port configuration for SLB instance, which is supported for multiple configurations. See `portMappings` below.
 	PortMappings K8sSlbAttachmentSlbConfigPortMappingArrayInput `pulumi:"portMappings"`
-	// The scheduler policy of SLB configuration, values can be 'rr'(round-robin) or 'wrr'(weighted round-robin).
+	// The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
 	Scheduler pulumi.StringInput `pulumi:"scheduler"`
-	// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with 'specification' field.
+	// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
 	SlbId pulumi.StringPtrInput `pulumi:"slbId"`
-	// The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for 'slb.s1.small'.
+	// The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
 	Specification pulumi.StringPtrInput `pulumi:"specification"`
-	// The type of SLB instance, values can be 'internet' or 'intranet'.
+	// The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -115,22 +115,22 @@ func (o K8sSlbAttachmentSlbConfigOutput) PortMappings() K8sSlbAttachmentSlbConfi
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfig) []K8sSlbAttachmentSlbConfigPortMapping { return v.PortMappings }).(K8sSlbAttachmentSlbConfigPortMappingArrayOutput)
 }
 
-// The scheduler policy of SLB configuration, values can be 'rr'(round-robin) or 'wrr'(weighted round-robin).
+// The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
 func (o K8sSlbAttachmentSlbConfigOutput) Scheduler() pulumi.StringOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfig) string { return v.Scheduler }).(pulumi.StringOutput)
 }
 
-// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with 'specification' field.
+// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
 func (o K8sSlbAttachmentSlbConfigOutput) SlbId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfig) *string { return v.SlbId }).(pulumi.StringPtrOutput)
 }
 
-// The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for 'slb.s1.small'.
+// The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
 func (o K8sSlbAttachmentSlbConfigOutput) Specification() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfig) *string { return v.Specification }).(pulumi.StringPtrOutput)
 }
 
-// The type of SLB instance, values can be 'internet' or 'intranet'.
+// The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
 func (o K8sSlbAttachmentSlbConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -156,9 +156,9 @@ func (o K8sSlbAttachmentSlbConfigArrayOutput) Index(i pulumi.IntInput) K8sSlbAtt
 }
 
 type K8sSlbAttachmentSlbConfigPortMapping struct {
-	// The ID of your tls certification, this is used for 'HTTPS' protocol only.
+	// The ID of your tls certification, this is used for `HTTPS` protocol only.
 	CertId *string `pulumi:"certId"`
-	// The protocol of SLB instance configuration, values can be 'TCP', 'HTTP' or 'HTTPS'.
+	// The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	LoadbalancerProtocol string `pulumi:"loadbalancerProtocol"`
 	// The backend k8s service configuration for SLB instance, which is supported for multiple configurations. See `servicePort` below.
 	ServicePort K8sSlbAttachmentSlbConfigPortMappingServicePort `pulumi:"servicePort"`
@@ -176,9 +176,9 @@ type K8sSlbAttachmentSlbConfigPortMappingInput interface {
 }
 
 type K8sSlbAttachmentSlbConfigPortMappingArgs struct {
-	// The ID of your tls certification, this is used for 'HTTPS' protocol only.
+	// The ID of your tls certification, this is used for `HTTPS` protocol only.
 	CertId pulumi.StringPtrInput `pulumi:"certId"`
-	// The protocol of SLB instance configuration, values can be 'TCP', 'HTTP' or 'HTTPS'.
+	// The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	LoadbalancerProtocol pulumi.StringInput `pulumi:"loadbalancerProtocol"`
 	// The backend k8s service configuration for SLB instance, which is supported for multiple configurations. See `servicePort` below.
 	ServicePort K8sSlbAttachmentSlbConfigPortMappingServicePortInput `pulumi:"servicePort"`
@@ -235,12 +235,12 @@ func (o K8sSlbAttachmentSlbConfigPortMappingOutput) ToK8sSlbAttachmentSlbConfigP
 	return o
 }
 
-// The ID of your tls certification, this is used for 'HTTPS' protocol only.
+// The ID of your tls certification, this is used for `HTTPS` protocol only.
 func (o K8sSlbAttachmentSlbConfigPortMappingOutput) CertId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfigPortMapping) *string { return v.CertId }).(pulumi.StringPtrOutput)
 }
 
-// The protocol of SLB instance configuration, values can be 'TCP', 'HTTP' or 'HTTPS'.
+// The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
 func (o K8sSlbAttachmentSlbConfigPortMappingOutput) LoadbalancerProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfigPortMapping) string { return v.LoadbalancerProtocol }).(pulumi.StringOutput)
 }
@@ -275,7 +275,7 @@ func (o K8sSlbAttachmentSlbConfigPortMappingArrayOutput) Index(i pulumi.IntInput
 type K8sSlbAttachmentSlbConfigPortMappingServicePort struct {
 	// The port of k8s service, values should be within range [1, 65535].
 	Port int `pulumi:"port"`
-	// The protocol of k8s service, values can be 'TCP' or 'UDP'.
+	// The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
 	Protocol string `pulumi:"protocol"`
 	// The port of k8s pod, values should be within range [1, 65535].
 	TargetPort int `pulumi:"targetPort"`
@@ -295,7 +295,7 @@ type K8sSlbAttachmentSlbConfigPortMappingServicePortInput interface {
 type K8sSlbAttachmentSlbConfigPortMappingServicePortArgs struct {
 	// The port of k8s service, values should be within range [1, 65535].
 	Port pulumi.IntInput `pulumi:"port"`
-	// The protocol of k8s service, values can be 'TCP' or 'UDP'.
+	// The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// The port of k8s pod, values should be within range [1, 65535].
 	TargetPort pulumi.IntInput `pulumi:"targetPort"`
@@ -332,7 +332,7 @@ func (o K8sSlbAttachmentSlbConfigPortMappingServicePortOutput) Port() pulumi.Int
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfigPortMappingServicePort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The protocol of k8s service, values can be 'TCP' or 'UDP'.
+// The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
 func (o K8sSlbAttachmentSlbConfigPortMappingServicePortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v K8sSlbAttachmentSlbConfigPortMappingServicePort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -343,19 +343,19 @@ func (o K8sSlbAttachmentSlbConfigPortMappingServicePortOutput) TargetPort() pulu
 }
 
 type GetApplicationsApplication struct {
-	// The ID of the application that you want to deploy.
+	// (String) The ID of the application that you want to deploy.
 	AppId string `pulumi:"appId"`
-	// The name of your EDAS application. Only letters '-' '_' and numbers are allowed. The length cannot exceed 36 characters.
+	// (String) The name of your EDAS application. Only letters '-' '_' and numbers are allowed. The length cannot exceed 36 characters.
 	AppName string `pulumi:"appName"`
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// (String) The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
 	ApplicationType string `pulumi:"applicationType"`
-	// The package ID of Enterprise Distributed Application Service (EDAS) Container.
+	// (Int) The package ID of Enterprise Distributed Application Service (EDAS) Container.
 	BuildPackageId int `pulumi:"buildPackageId"`
-	// The ID of the cluster that you want to create the application.
+	// (String) The ID of the cluster that you want to create the application.
 	ClusterId string `pulumi:"clusterId"`
-	// The type of the cluster that you want to create. Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+	// (Int) The type of the cluster that you want to create. Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
 	ClusterType int `pulumi:"clusterType"`
-	// The ID of the namespace the application belongs to.
+	// (String) The ID of the namespace the application belongs to.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -371,19 +371,19 @@ type GetApplicationsApplicationInput interface {
 }
 
 type GetApplicationsApplicationArgs struct {
-	// The ID of the application that you want to deploy.
+	// (String) The ID of the application that you want to deploy.
 	AppId pulumi.StringInput `pulumi:"appId"`
-	// The name of your EDAS application. Only letters '-' '_' and numbers are allowed. The length cannot exceed 36 characters.
+	// (String) The name of your EDAS application. Only letters '-' '_' and numbers are allowed. The length cannot exceed 36 characters.
 	AppName pulumi.StringInput `pulumi:"appName"`
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// (String) The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
 	ApplicationType pulumi.StringInput `pulumi:"applicationType"`
-	// The package ID of Enterprise Distributed Application Service (EDAS) Container.
+	// (Int) The package ID of Enterprise Distributed Application Service (EDAS) Container.
 	BuildPackageId pulumi.IntInput `pulumi:"buildPackageId"`
-	// The ID of the cluster that you want to create the application.
+	// (String) The ID of the cluster that you want to create the application.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The type of the cluster that you want to create. Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+	// (Int) The type of the cluster that you want to create. Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
 	ClusterType pulumi.IntInput `pulumi:"clusterType"`
-	// The ID of the namespace the application belongs to.
+	// (String) The ID of the namespace the application belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -438,37 +438,37 @@ func (o GetApplicationsApplicationOutput) ToGetApplicationsApplicationOutputWith
 	return o
 }
 
-// The ID of the application that you want to deploy.
+// (String) The ID of the application that you want to deploy.
 func (o GetApplicationsApplicationOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.AppId }).(pulumi.StringOutput)
 }
 
-// The name of your EDAS application. Only letters '-' '_' and numbers are allowed. The length cannot exceed 36 characters.
+// (String) The name of your EDAS application. Only letters '-' '_' and numbers are allowed. The length cannot exceed 36 characters.
 func (o GetApplicationsApplicationOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.AppName }).(pulumi.StringOutput)
 }
 
-// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+// (String) The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
 func (o GetApplicationsApplicationOutput) ApplicationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ApplicationType }).(pulumi.StringOutput)
 }
 
-// The package ID of Enterprise Distributed Application Service (EDAS) Container.
+// (Int) The package ID of Enterprise Distributed Application Service (EDAS) Container.
 func (o GetApplicationsApplicationOutput) BuildPackageId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.BuildPackageId }).(pulumi.IntOutput)
 }
 
-// The ID of the cluster that you want to create the application.
+// (String) The ID of the cluster that you want to create the application.
 func (o GetApplicationsApplicationOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The type of the cluster that you want to create. Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+// (Int) The type of the cluster that you want to create. Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
 func (o GetApplicationsApplicationOutput) ClusterType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.ClusterType }).(pulumi.IntOutput)
 }
 
-// The ID of the namespace the application belongs to.
+// (String) The ID of the namespace the application belongs to.
 func (o GetApplicationsApplicationOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -494,31 +494,31 @@ func (o GetApplicationsApplicationArrayOutput) Index(i pulumi.IntInput) GetAppli
 }
 
 type GetClustersCluster struct {
-	// The ID of the cluster that you want to create the application.
+	// (String) The ID of the cluster that you want to create the application.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName string `pulumi:"clusterName"`
-	// The type of the cluster, Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+	// (Int) The type of the cluster, Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
 	ClusterType int `pulumi:"clusterType"`
-	// The total number of CPUs in the cluster.
+	// (Int) The total number of CPUs in the cluster.
 	Cpu int `pulumi:"cpu"`
-	// The number of used CPUs in the cluster.
+	// (Int) The number of used CPUs in the cluster.
 	CpuUsed int `pulumi:"cpuUsed"`
-	// Cluster's creation time.
+	// (Int) Cluster's creation time.
 	CreateTime int `pulumi:"createTime"`
-	// The total amount of memory in the cluser. Unit: MB.
+	// (Int) The total amount of memory in the cluser. Unit: MB.
 	Mem int `pulumi:"mem"`
-	// The amount of used memory in the cluser. Unit: MB.
+	// (Int) The amount of used memory in the cluser. Unit: MB.
 	MemUsed int `pulumi:"memUsed"`
-	// The network type of the cluster. Valid values: 1: classic network. 2: VPC.
+	// (Int) The network type of the cluster. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode int `pulumi:"networkMode"`
-	// The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
+	// (Int) The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
 	NodeNum int `pulumi:"nodeNum"`
-	// The ID of the namespace the application belongs to.
+	// (String) The ID of the namespace the application belongs to.
 	RegionId string `pulumi:"regionId"`
-	// The time when the cluster was last updated.
+	// (Int) The time when the cluster was last updated.
 	UpdateTime int `pulumi:"updateTime"`
-	// The ID of the Virtual Private Cloud (VPC) for the cluster.
+	// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -534,31 +534,31 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	// The ID of the cluster that you want to create the application.
+	// (String) The ID of the cluster that you want to create the application.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The type of the cluster, Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+	// (Int) The type of the cluster, Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
 	ClusterType pulumi.IntInput `pulumi:"clusterType"`
-	// The total number of CPUs in the cluster.
+	// (Int) The total number of CPUs in the cluster.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// The number of used CPUs in the cluster.
+	// (Int) The number of used CPUs in the cluster.
 	CpuUsed pulumi.IntInput `pulumi:"cpuUsed"`
-	// Cluster's creation time.
+	// (Int) Cluster's creation time.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The total amount of memory in the cluser. Unit: MB.
+	// (Int) The total amount of memory in the cluser. Unit: MB.
 	Mem pulumi.IntInput `pulumi:"mem"`
-	// The amount of used memory in the cluser. Unit: MB.
+	// (Int) The amount of used memory in the cluser. Unit: MB.
 	MemUsed pulumi.IntInput `pulumi:"memUsed"`
-	// The network type of the cluster. Valid values: 1: classic network. 2: VPC.
+	// (Int) The network type of the cluster. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode pulumi.IntInput `pulumi:"networkMode"`
-	// The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
+	// (Int) The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
 	NodeNum pulumi.IntInput `pulumi:"nodeNum"`
-	// The ID of the namespace the application belongs to.
+	// (String) The ID of the namespace the application belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The time when the cluster was last updated.
+	// (Int) The time when the cluster was last updated.
 	UpdateTime pulumi.IntInput `pulumi:"updateTime"`
-	// The ID of the Virtual Private Cloud (VPC) for the cluster.
+	// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -613,67 +613,67 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the cluster that you want to create the application.
+// (String) The ID of the cluster that you want to create the application.
 func (o GetClustersClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the cluster.
+// (String) The name of the cluster.
 func (o GetClustersClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The type of the cluster, Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+// (Int) The type of the cluster, Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
 func (o GetClustersClusterOutput) ClusterType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.ClusterType }).(pulumi.IntOutput)
 }
 
-// The total number of CPUs in the cluster.
+// (Int) The total number of CPUs in the cluster.
 func (o GetClustersClusterOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The number of used CPUs in the cluster.
+// (Int) The number of used CPUs in the cluster.
 func (o GetClustersClusterOutput) CpuUsed() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.CpuUsed }).(pulumi.IntOutput)
 }
 
-// Cluster's creation time.
+// (Int) Cluster's creation time.
 func (o GetClustersClusterOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The total amount of memory in the cluser. Unit: MB.
+// (Int) The total amount of memory in the cluser. Unit: MB.
 func (o GetClustersClusterOutput) Mem() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.Mem }).(pulumi.IntOutput)
 }
 
-// The amount of used memory in the cluser. Unit: MB.
+// (Int) The amount of used memory in the cluser. Unit: MB.
 func (o GetClustersClusterOutput) MemUsed() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.MemUsed }).(pulumi.IntOutput)
 }
 
-// The network type of the cluster. Valid values: 1: classic network. 2: VPC.
+// (Int) The network type of the cluster. Valid values: `1`: classic network. 2: VPC.
 func (o GetClustersClusterOutput) NetworkMode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.NetworkMode }).(pulumi.IntOutput)
 }
 
-// The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
+// (Int) The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
 func (o GetClustersClusterOutput) NodeNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.NodeNum }).(pulumi.IntOutput)
 }
 
-// The ID of the namespace the application belongs to.
+// (String) The ID of the namespace the application belongs to.
 func (o GetClustersClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The time when the cluster was last updated.
+// (Int) The time when the cluster was last updated.
 func (o GetClustersClusterOutput) UpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.UpdateTime }).(pulumi.IntOutput)
 }
 
-// The ID of the Virtual Private Cloud (VPC) for the cluster.
+// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 func (o GetClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -701,21 +701,21 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 type GetDeployGroupsGroup struct {
 	// ID of the EDAS application.
 	AppId string `pulumi:"appId"`
-	// The version of the deployment package for the application.
+	// (String) The version of the deployment package for the application.
 	AppVersionId string `pulumi:"appVersionId"`
-	// The ID of the cluster that you want to create the application.
+	// (String) The ID of the cluster that you want to create the application.
 	ClusterId string `pulumi:"clusterId"`
-	// The time when the instance group was created.
+	// (Int) The time when the instance group was created.
 	CreateTime int `pulumi:"createTime"`
-	// The ID of the instance group.
+	// (String) The ID of the instance group.
 	GroupId string `pulumi:"groupId"`
-	// The name of the instance group. The length cannot exceed 64 characters.
+	// (String) The name of the instance group. The length cannot exceed 64 characters.
 	GroupName string `pulumi:"groupName"`
-	// The type of the instance group. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+	// (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
 	GroupType int `pulumi:"groupType"`
-	// The version of the deployment package for the instance group that was created.
+	// (String) The version of the deployment package for the instance group that was created.
 	PackageVersionId string `pulumi:"packageVersionId"`
-	// The time when the instance group was updated.
+	// (Int) The time when the instance group was updated.
 	UpdateTime int `pulumi:"updateTime"`
 }
 
@@ -733,21 +733,21 @@ type GetDeployGroupsGroupInput interface {
 type GetDeployGroupsGroupArgs struct {
 	// ID of the EDAS application.
 	AppId pulumi.StringInput `pulumi:"appId"`
-	// The version of the deployment package for the application.
+	// (String) The version of the deployment package for the application.
 	AppVersionId pulumi.StringInput `pulumi:"appVersionId"`
-	// The ID of the cluster that you want to create the application.
+	// (String) The ID of the cluster that you want to create the application.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The time when the instance group was created.
+	// (Int) The time when the instance group was created.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The ID of the instance group.
+	// (String) The ID of the instance group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The name of the instance group. The length cannot exceed 64 characters.
+	// (String) The name of the instance group. The length cannot exceed 64 characters.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The type of the instance group. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+	// (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
 	GroupType pulumi.IntInput `pulumi:"groupType"`
-	// The version of the deployment package for the instance group that was created.
+	// (String) The version of the deployment package for the instance group that was created.
 	PackageVersionId pulumi.StringInput `pulumi:"packageVersionId"`
-	// The time when the instance group was updated.
+	// (Int) The time when the instance group was updated.
 	UpdateTime pulumi.IntInput `pulumi:"updateTime"`
 }
 
@@ -807,42 +807,42 @@ func (o GetDeployGroupsGroupOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) string { return v.AppId }).(pulumi.StringOutput)
 }
 
-// The version of the deployment package for the application.
+// (String) The version of the deployment package for the application.
 func (o GetDeployGroupsGroupOutput) AppVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) string { return v.AppVersionId }).(pulumi.StringOutput)
 }
 
-// The ID of the cluster that you want to create the application.
+// (String) The ID of the cluster that you want to create the application.
 func (o GetDeployGroupsGroupOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The time when the instance group was created.
+// (Int) The time when the instance group was created.
 func (o GetDeployGroupsGroupOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The ID of the instance group.
+// (String) The ID of the instance group.
 func (o GetDeployGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of the instance group. The length cannot exceed 64 characters.
+// (String) The name of the instance group. The length cannot exceed 64 characters.
 func (o GetDeployGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The type of the instance group. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+// (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
 func (o GetDeployGroupsGroupOutput) GroupType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) int { return v.GroupType }).(pulumi.IntOutput)
 }
 
-// The version of the deployment package for the instance group that was created.
+// (String) The version of the deployment package for the instance group that was created.
 func (o GetDeployGroupsGroupOutput) PackageVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) string { return v.PackageVersionId }).(pulumi.StringOutput)
 }
 
-// The time when the instance group was updated.
+// (Int) The time when the instance group was updated.
 func (o GetDeployGroupsGroupOutput) UpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDeployGroupsGroup) int { return v.UpdateTime }).(pulumi.IntOutput)
 }
@@ -868,21 +868,21 @@ func (o GetDeployGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetDeployGroup
 }
 
 type GetNamespacesNamespace struct {
-	// The ID of the physical region to which the namespace belongs.
+	// (String) The ID of the physical region to which the namespace belongs.
 	BelongRegion string `pulumi:"belongRegion"`
-	// Indicates whether remote debugging is allowed in this region.
+	// (Bool) Indicates whether remote debugging is allowed in this region.
 	DebugEnable bool `pulumi:"debugEnable"`
-	// The description of the namespace.
+	// (String) The description of the namespace.
 	Description string `pulumi:"description"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id string `pulumi:"id"`
-	// The unique ID of the namespace generated by Enterprise Distributed Application Service (EDAS).
+	// (String) The unique ID of the namespace generated by Enterprise Distributed Application Service (EDAS).
 	NamespaceId string `pulumi:"namespaceId"`
-	// The ID of the namespace. **Note:** The ID cannot be changed after the namespace is created. The ID is in the format of `Physical region ID:Logical region identifier`.
+	// (String) The ID of the namespace.
 	NamespaceLogicalId string `pulumi:"namespaceLogicalId"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	NamespaceName string `pulumi:"namespaceName"`
-	// The ID of the Alibaba Cloud account to which the namespace belongs.
+	// (String) The ID of the Alibaba Cloud account to which the namespace belongs.
 	UserId string `pulumi:"userId"`
 }
 
@@ -898,21 +898,21 @@ type GetNamespacesNamespaceInput interface {
 }
 
 type GetNamespacesNamespaceArgs struct {
-	// The ID of the physical region to which the namespace belongs.
+	// (String) The ID of the physical region to which the namespace belongs.
 	BelongRegion pulumi.StringInput `pulumi:"belongRegion"`
-	// Indicates whether remote debugging is allowed in this region.
+	// (Bool) Indicates whether remote debugging is allowed in this region.
 	DebugEnable pulumi.BoolInput `pulumi:"debugEnable"`
-	// The description of the namespace.
+	// (String) The description of the namespace.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The unique ID of the namespace generated by Enterprise Distributed Application Service (EDAS).
+	// (String) The unique ID of the namespace generated by Enterprise Distributed Application Service (EDAS).
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// The ID of the namespace. **Note:** The ID cannot be changed after the namespace is created. The ID is in the format of `Physical region ID:Logical region identifier`.
+	// (String) The ID of the namespace.
 	NamespaceLogicalId pulumi.StringInput `pulumi:"namespaceLogicalId"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	NamespaceName pulumi.StringInput `pulumi:"namespaceName"`
-	// The ID of the Alibaba Cloud account to which the namespace belongs.
+	// (String) The ID of the Alibaba Cloud account to which the namespace belongs.
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
 
@@ -967,42 +967,42 @@ func (o GetNamespacesNamespaceOutput) ToGetNamespacesNamespaceOutputWithContext(
 	return o
 }
 
-// The ID of the physical region to which the namespace belongs.
+// (String) The ID of the physical region to which the namespace belongs.
 func (o GetNamespacesNamespaceOutput) BelongRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.BelongRegion }).(pulumi.StringOutput)
 }
 
-// Indicates whether remote debugging is allowed in this region.
+// (Bool) Indicates whether remote debugging is allowed in this region.
 func (o GetNamespacesNamespaceOutput) DebugEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) bool { return v.DebugEnable }).(pulumi.BoolOutput)
 }
 
-// The description of the namespace.
+// (String) The description of the namespace.
 func (o GetNamespacesNamespaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetNamespacesNamespaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The unique ID of the namespace generated by Enterprise Distributed Application Service (EDAS).
+// (String) The unique ID of the namespace generated by Enterprise Distributed Application Service (EDAS).
 func (o GetNamespacesNamespaceOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// The ID of the namespace. **Note:** The ID cannot be changed after the namespace is created. The ID is in the format of `Physical region ID:Logical region identifier`.
+// (String) The ID of the namespace.
 func (o GetNamespacesNamespaceOutput) NamespaceLogicalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceLogicalId }).(pulumi.StringOutput)
 }
 
-// The name of the namespace.
+// (String) The name of the namespace.
 func (o GetNamespacesNamespaceOutput) NamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceName }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account to which the namespace belongs.
+// (String) The ID of the Alibaba Cloud account to which the namespace belongs.
 func (o GetNamespacesNamespaceOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.UserId }).(pulumi.StringOutput)
 }

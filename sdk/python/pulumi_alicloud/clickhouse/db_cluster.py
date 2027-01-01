@@ -49,11 +49,13 @@ class DbClusterArgs:
         The set of arguments for constructing a DbCluster resource.
 
         :param pulumi.Input[_builtins.str] category: The Category of DBCluster. Valid values: `Basic`,`HighAvailability`.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
                * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
                * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         :param pulumi.Input[_builtins.str] db_cluster_network_type: The DBCluster network type. Valid values: `vpc`.
-        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+               
+               > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         :param pulumi.Input[_builtins.int] db_node_group_count: The db node group count. The number should between 1 and 48.
         :param pulumi.Input[_builtins.str] db_node_storage: The db node storage.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
@@ -62,16 +64,16 @@ class DbClusterArgs:
         :param pulumi.Input[_builtins.str] cold_storage: Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `cold_storage` cannot be set to `DISABLE` again.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterDbClusterAccessWhiteListArgs']]] db_cluster_access_white_lists: The db cluster access white list. See `db_cluster_access_white_list` below.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
-        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         :param pulumi.Input[_builtins.str] encryption_type: Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of DBCluster. Valid format: `hh:mmZ-hh:mm Z`.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterMultiZoneVswitchListArgs']]] multi_zone_vswitch_lists: The zone IDs and
                corresponding vswitch IDs and zone IDs of multi-zone setup. if set, a multi-zone DBCluster will be created. Currently only support 2 available zones, primary zone not included. See `multi_zone_vswitch_list` below.
-        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
-        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id of DBCluster.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -133,7 +135,7 @@ class DbClusterArgs:
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
         * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
         * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         """
@@ -159,7 +161,9 @@ class DbClusterArgs:
     @pulumi.getter(name="dbClusterVersion")
     def db_cluster_version(self) -> pulumi.Input[_builtins.str]:
         """
-        The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+
+        > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         """
         return pulumi.get(self, "db_cluster_version")
 
@@ -267,7 +271,7 @@ class DbClusterArgs:
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -316,7 +320,7 @@ class DbClusterArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
+        Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "period")
 
@@ -328,7 +332,7 @@ class DbClusterArgs:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -364,7 +368,7 @@ class DbClusterArgs:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         """
         return pulumi.get(self, "used_time")
 
@@ -445,30 +449,32 @@ class _DbClusterState:
         :param pulumi.Input[_builtins.bool] allocate_public_connection: Whether to enable public connection. Value options: `true`, `false`.
         :param pulumi.Input[_builtins.str] category: The Category of DBCluster. Valid values: `Basic`,`HighAvailability`.
         :param pulumi.Input[_builtins.str] cold_storage: Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `cold_storage` cannot be set to `DISABLE` again.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.196.0) - The connection string of the cluster.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.196.0) - The connection string of the cluster.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterDbClusterAccessWhiteListArgs']]] db_cluster_access_white_lists: The db cluster access white list. See `db_cluster_access_white_list` below.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
                * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
                * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
         :param pulumi.Input[_builtins.str] db_cluster_network_type: The DBCluster network type. Valid values: `vpc`.
-        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+               
+               > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         :param pulumi.Input[_builtins.int] db_node_group_count: The db node group count. The number should between 1 and 48.
         :param pulumi.Input[_builtins.str] db_node_storage: The db node storage.
-        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         :param pulumi.Input[_builtins.str] encryption_type: Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of DBCluster. Valid format: `hh:mmZ-hh:mm Z`.
         :param pulumi.Input[Sequence[pulumi.Input['DbClusterMultiZoneVswitchListArgs']]] multi_zone_vswitch_lists: The zone IDs and
                corresponding vswitch IDs and zone IDs of multi-zone setup. if set, a multi-zone DBCluster will be created. Currently only support 2 available zones, primary zone not included. See `multi_zone_vswitch_list` below.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the cluster.
-        :param pulumi.Input[_builtins.str] public_connection_string: (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the cluster.
+        :param pulumi.Input[_builtins.str] public_connection_string: (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
-        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id of DBCluster.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -568,7 +574,7 @@ class _DbClusterState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) - The connection string of the cluster.
+        (String, Available since v1.196.0) - The connection string of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -592,7 +598,7 @@ class _DbClusterState:
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
         * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
         * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         """
@@ -630,7 +636,9 @@ class _DbClusterState:
     @pulumi.getter(name="dbClusterVersion")
     def db_cluster_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+
+        > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         """
         return pulumi.get(self, "db_cluster_version")
 
@@ -666,7 +674,7 @@ class _DbClusterState:
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -727,7 +735,7 @@ class _DbClusterState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
+        Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "period")
 
@@ -739,7 +747,7 @@ class _DbClusterState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection port of the cluster.
+        (String, Available since v1.196.0) The connection port of the cluster.
         """
         return pulumi.get(self, "port")
 
@@ -751,7 +759,7 @@ class _DbClusterState:
     @pulumi.getter(name="publicConnectionString")
     def public_connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
+        (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
         """
         return pulumi.get(self, "public_connection_string")
 
@@ -763,7 +771,7 @@ class _DbClusterState:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -811,7 +819,7 @@ class _DbClusterState:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         """
         return pulumi.get(self, "used_time")
 
@@ -952,26 +960,28 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] category: The Category of DBCluster. Valid values: `Basic`,`HighAvailability`.
         :param pulumi.Input[_builtins.str] cold_storage: Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `cold_storage` cannot be set to `DISABLE` again.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterDbClusterAccessWhiteListArgs', 'DbClusterDbClusterAccessWhiteListArgsDict', 'outputs.DbClusterDbClusterAccessWhiteList']]]] db_cluster_access_white_lists: The db cluster access white list. See `db_cluster_access_white_list` below.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
                * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
                * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
         :param pulumi.Input[_builtins.str] db_cluster_network_type: The DBCluster network type. Valid values: `vpc`.
-        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+               
+               > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         :param pulumi.Input[_builtins.int] db_node_group_count: The db node group count. The number should between 1 and 48.
         :param pulumi.Input[_builtins.str] db_node_storage: The db node storage.
-        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         :param pulumi.Input[_builtins.str] encryption_type: Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of DBCluster. Valid format: `hh:mmZ-hh:mm Z`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterMultiZoneVswitchListArgs', 'DbClusterMultiZoneVswitchListArgsDict', 'outputs.DbClusterMultiZoneVswitchList']]]] multi_zone_vswitch_lists: The zone IDs and
                corresponding vswitch IDs and zone IDs of multi-zone setup. if set, a multi-zone DBCluster will be created. Currently only support 2 available zones, primary zone not included. See `multi_zone_vswitch_list` below.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
-        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id of DBCluster.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -1179,30 +1189,32 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allocate_public_connection: Whether to enable public connection. Value options: `true`, `false`.
         :param pulumi.Input[_builtins.str] category: The Category of DBCluster. Valid values: `Basic`,`HighAvailability`.
         :param pulumi.Input[_builtins.str] cold_storage: Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `cold_storage` cannot be set to `DISABLE` again.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.196.0) - The connection string of the cluster.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.196.0) - The connection string of the cluster.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterDbClusterAccessWhiteListArgs', 'DbClusterDbClusterAccessWhiteListArgsDict', 'outputs.DbClusterDbClusterAccessWhiteList']]]] db_cluster_access_white_lists: The db cluster access white list. See `db_cluster_access_white_list` below.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        :param pulumi.Input[_builtins.str] db_cluster_class: The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
                * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
                * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         :param pulumi.Input[_builtins.str] db_cluster_description: The DBCluster description.
         :param pulumi.Input[_builtins.str] db_cluster_network_type: The DBCluster network type. Valid values: `vpc`.
-        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        :param pulumi.Input[_builtins.str] db_cluster_version: The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+               
+               > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         :param pulumi.Input[_builtins.int] db_node_group_count: The db node group count. The number should between 1 and 48.
         :param pulumi.Input[_builtins.str] db_node_storage: The db node storage.
-        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        :param pulumi.Input[_builtins.str] encryption_key: Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         :param pulumi.Input[_builtins.str] encryption_type: Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of DBCluster. Valid format: `hh:mmZ-hh:mm Z`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterMultiZoneVswitchListArgs', 'DbClusterMultiZoneVswitchListArgsDict', 'outputs.DbClusterMultiZoneVswitchList']]]] multi_zone_vswitch_lists: The zone IDs and
                corresponding vswitch IDs and zone IDs of multi-zone setup. if set, a multi-zone DBCluster will be created. Currently only support 2 available zones, primary zone not included. See `multi_zone_vswitch_list` below.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the cluster.
-        :param pulumi.Input[_builtins.str] public_connection_string: (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        :param pulumi.Input[_builtins.str] period: Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the cluster.
+        :param pulumi.Input[_builtins.str] public_connection_string: (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
-        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        :param pulumi.Input[_builtins.str] used_time: The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id of DBCluster.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -1328,7 +1340,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) - The connection string of the cluster.
+        (String, Available since v1.196.0) - The connection string of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1344,7 +1356,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The DBCluster class. According to the category, db_cluster_class has two value ranges:
+        The DBCluster class. According to the category, `db_cluster_class` has two value ranges:
         * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
         * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
         """
@@ -1370,7 +1382,9 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterVersion")
     def db_cluster_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
+        The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+
+        > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `db_cluster_version` can be set to `22.8.5.29`.
         """
         return pulumi.get(self, "db_cluster_version")
 
@@ -1394,7 +1408,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Key management service KMS key ID. It is valid and required when encryption_type is `CloudDisk`.
+        Key management service KMS key ID. It is valid and required when `encryption_type` is `CloudDisk`.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -1435,7 +1449,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when payment_type is `Subscription`. Valid values: `Month`, `Year`.
+        Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `payment_type` is `Subscription`. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "period")
 
@@ -1443,7 +1457,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection port of the cluster.
+        (String, Available since v1.196.0) The connection port of the cluster.
         """
         return pulumi.get(self, "port")
 
@@ -1451,7 +1465,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="publicConnectionString")
     def public_connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
+        (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocate_public_connection` is `true`.
         """
         return pulumi.get(self, "public_connection_string")
 
@@ -1459,7 +1473,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when payment_type is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
+        The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `payment_type` is `Subscription`. When `renewal_status` is set to `AutoRenewal`, the resource is renewed automatically.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -1491,7 +1505,7 @@ class DbCluster(pulumi.CustomResource):
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The used time of DBCluster. It is valid and required when payment_type is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+        The used time of DBCluster. It is valid and required when `payment_type` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
         """
         return pulumi.get(self, "used_time")
 

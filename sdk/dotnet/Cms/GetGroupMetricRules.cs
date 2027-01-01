@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.104.0+.
+        /// &gt; **NOTE:** Available since v1.104.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.104.0+.
+        /// &gt; **NOTE:** Available since v1.104.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.104.0+.
+        /// &gt; **NOTE:** Available since v1.104.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Cms
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of Group Metric Rule.
+        /// The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -258,7 +258,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of Group Metric Rule.
+        /// The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -273,21 +273,48 @@ namespace Pulumi.AliCloud.Cms
     [OutputType]
     public sealed class GetGroupMetricRulesResult
     {
+        /// <summary>
+        /// (String) The dimensions that specify the resources to be associated with the alert rule.
+        /// </summary>
         public readonly string? Dimensions;
+        /// <summary>
+        /// (Bool) Indicates whether the alert rule is enabled.
+        /// </summary>
         public readonly bool? EnableState;
+        /// <summary>
+        /// (String) The ID of the application group.
+        /// </summary>
         public readonly string? GroupId;
+        /// <summary>
+        /// (String) The name of the alert rule.
+        /// </summary>
         public readonly string? GroupMetricRuleName;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The name of the metric.
+        /// </summary>
         public readonly string? MetricName;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Group Metric Rule names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
+        /// <summary>
+        /// (String) The namespace of the service.
+        /// </summary>
         public readonly string? Namespace;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Cms Group Metric Rules.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupMetricRulesRuleResult> Rules;
+        /// <summary>
+        /// (String) The status of Group Metric Rule..
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

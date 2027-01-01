@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Ehpc.Outputs
         /// </summary>
         public readonly string? VolumeMountpoint;
         /// <summary>
-        /// The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+        /// The type of the protocol that is used by the additional file system. Valid values: `Nfs`, `Smb`.
         /// </summary>
         public readonly string? VolumeProtocol;
         /// <summary>

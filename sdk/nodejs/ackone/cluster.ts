@@ -95,7 +95,7 @@ export class Cluster extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+     * (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      */
     declare public readonly argocdEnabled: pulumi.Output<boolean>;
     /**
@@ -103,7 +103,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly clusterName: pulumi.Output<string>;
     /**
-     * Cluster creation time.
+     * (String) Cluster creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -111,13 +111,13 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly network: pulumi.Output<outputs.ackone.ClusterNetwork>;
     /**
-     * Cluster attributes. Valid values: 'Default', 'XFlow'.
+     * Cluster attributes. Valid values: `Default`, `XFlow`.
      *
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      */
     declare public readonly profile: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -162,7 +162,7 @@ export class Cluster extends pulumi.CustomResource {
  */
 export interface ClusterState {
     /**
-     * (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+     * (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      */
     argocdEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -170,7 +170,7 @@ export interface ClusterState {
      */
     clusterName?: pulumi.Input<string | undefined>;
     /**
-     * Cluster creation time.
+     * (String) Cluster creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -178,13 +178,13 @@ export interface ClusterState {
      */
     network?: pulumi.Input<inputs.ackone.ClusterNetwork | undefined>;
     /**
-     * Cluster attributes. Valid values: 'Default', 'XFlow'.
+     * Cluster attributes. Valid values: `Default`, `XFlow`.
      *
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      */
     profile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -194,7 +194,7 @@ export interface ClusterState {
  */
 export interface ClusterArgs {
     /**
-     * (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+     * (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      */
     argocdEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -206,9 +206,9 @@ export interface ClusterArgs {
      */
     network: pulumi.Input<inputs.ackone.ClusterNetwork>;
     /**
-     * Cluster attributes. Valid values: 'Default', 'XFlow'.
+     * Cluster attributes. Valid values: `Default`, `XFlow`.
      *
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      */
     profile?: pulumi.Input<string | undefined>;
 }

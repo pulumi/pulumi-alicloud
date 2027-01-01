@@ -21,13 +21,13 @@ public final class GetQueuesResult {
     private String id;
     private @Nullable String namePrefix;
     /**
-     * @return A list of queue names.
+     * @return (List) A list of queue names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of queues. Each element contains the following attributes:
+     * @return A list of queues.
      * 
      */
     private List<GetQueuesQueue> queues;
@@ -44,7 +44,7 @@ public final class GetQueuesResult {
         return Optional.ofNullable(this.namePrefix);
     }
     /**
-     * @return A list of queue names.
+     * @return (List) A list of queue names.
      * 
      */
     public List<String> names() {
@@ -54,7 +54,7 @@ public final class GetQueuesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of queues. Each element contains the following attributes:
+     * @return A list of queues.
      * 
      */
     public List<GetQueuesQueue> queues() {

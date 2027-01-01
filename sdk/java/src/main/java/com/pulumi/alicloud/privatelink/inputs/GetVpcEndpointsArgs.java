@@ -19,14 +19,14 @@ public final class GetVpcEndpointsArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetVpcEndpointsArgs Empty = new GetVpcEndpointsArgs();
 
     /**
-     * The status of Connection.
+     * The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      * 
      */
     @Import(name="connectionStatus")
     private @Nullable Output<String> connectionStatus;
 
     /**
-     * @return The status of Connection.
+     * @return The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      * 
      */
     public Optional<Output<String>> connectionStatus() {
@@ -109,14 +109,14 @@ public final class GetVpcEndpointsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of Vpc Endpoint.
+     * The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Vpc Endpoint.
+     * @return The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -202,7 +202,7 @@ public final class GetVpcEndpointsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param connectionStatus The status of Connection.
+         * @param connectionStatus The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class GetVpcEndpointsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param connectionStatus The status of Connection.
+         * @param connectionStatus The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class GetVpcEndpointsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of Vpc Endpoint.
+         * @param status The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class GetVpcEndpointsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of Vpc Endpoint.
+         * @param status The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
          * 
          * @return builder
          * 

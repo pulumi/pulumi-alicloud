@@ -409,9 +409,9 @@ func (o AutoSnapshotPolicyTargetTagArrayOutput) Index(i pulumi.IntInput) AutoSna
 }
 
 type DedicatedHostNetworkAttribute struct {
-	// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+	// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
 	SlbUdpTimeout *int `pulumi:"slbUdpTimeout"`
-	// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+	// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
 	UdpTimeout *int `pulumi:"udpTimeout"`
 }
 
@@ -427,9 +427,9 @@ type DedicatedHostNetworkAttributeInput interface {
 }
 
 type DedicatedHostNetworkAttributeArgs struct {
-	// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+	// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
 	SlbUdpTimeout pulumi.IntPtrInput `pulumi:"slbUdpTimeout"`
-	// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+	// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
 	UdpTimeout pulumi.IntPtrInput `pulumi:"udpTimeout"`
 }
 
@@ -484,12 +484,12 @@ func (o DedicatedHostNetworkAttributeOutput) ToDedicatedHostNetworkAttributeOutp
 	return o
 }
 
-// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
 func (o DedicatedHostNetworkAttributeOutput) SlbUdpTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DedicatedHostNetworkAttribute) *int { return v.SlbUdpTimeout }).(pulumi.IntPtrOutput)
 }
 
-// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
 func (o DedicatedHostNetworkAttributeOutput) UdpTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DedicatedHostNetworkAttribute) *int { return v.UdpTimeout }).(pulumi.IntPtrOutput)
 }
@@ -514,10 +514,185 @@ func (o DedicatedHostNetworkAttributeArrayOutput) Index(i pulumi.IntInput) Dedic
 	}).(DedicatedHostNetworkAttributeOutput)
 }
 
+type DiagnosticReportTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+}
+
+// DiagnosticReportTimeoutsInput is an input type that accepts DiagnosticReportTimeoutsArgs and DiagnosticReportTimeoutsOutput values.
+// You can construct a concrete instance of `DiagnosticReportTimeoutsInput` via:
+//
+//	DiagnosticReportTimeoutsArgs{...}
+type DiagnosticReportTimeoutsInput interface {
+	pulumi.Input
+
+	ToDiagnosticReportTimeoutsOutput() DiagnosticReportTimeoutsOutput
+	ToDiagnosticReportTimeoutsOutputWithContext(context.Context) DiagnosticReportTimeoutsOutput
+}
+
+type DiagnosticReportTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (DiagnosticReportTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiagnosticReportTimeouts)(nil)).Elem()
+}
+
+func (i DiagnosticReportTimeoutsArgs) ToDiagnosticReportTimeoutsOutput() DiagnosticReportTimeoutsOutput {
+	return i.ToDiagnosticReportTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DiagnosticReportTimeoutsArgs) ToDiagnosticReportTimeoutsOutputWithContext(ctx context.Context) DiagnosticReportTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DiagnosticReportTimeoutsOutput)
+}
+
+func (i DiagnosticReportTimeoutsArgs) ToDiagnosticReportTimeoutsPtrOutput() DiagnosticReportTimeoutsPtrOutput {
+	return i.ToDiagnosticReportTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DiagnosticReportTimeoutsArgs) ToDiagnosticReportTimeoutsPtrOutputWithContext(ctx context.Context) DiagnosticReportTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DiagnosticReportTimeoutsOutput).ToDiagnosticReportTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DiagnosticReportTimeoutsPtrInput is an input type that accepts DiagnosticReportTimeoutsArgs, DiagnosticReportTimeoutsPtr and DiagnosticReportTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DiagnosticReportTimeoutsPtrInput` via:
+//
+//	        DiagnosticReportTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DiagnosticReportTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDiagnosticReportTimeoutsPtrOutput() DiagnosticReportTimeoutsPtrOutput
+	ToDiagnosticReportTimeoutsPtrOutputWithContext(context.Context) DiagnosticReportTimeoutsPtrOutput
+}
+
+type diagnosticReportTimeoutsPtrType DiagnosticReportTimeoutsArgs
+
+func DiagnosticReportTimeoutsPtr(v *DiagnosticReportTimeoutsArgs) DiagnosticReportTimeoutsPtrInput {
+	return (*diagnosticReportTimeoutsPtrType)(v)
+}
+
+func (*diagnosticReportTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiagnosticReportTimeouts)(nil)).Elem()
+}
+
+func (i *diagnosticReportTimeoutsPtrType) ToDiagnosticReportTimeoutsPtrOutput() DiagnosticReportTimeoutsPtrOutput {
+	return i.ToDiagnosticReportTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *diagnosticReportTimeoutsPtrType) ToDiagnosticReportTimeoutsPtrOutputWithContext(ctx context.Context) DiagnosticReportTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DiagnosticReportTimeoutsPtrOutput)
+}
+
+type DiagnosticReportTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DiagnosticReportTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiagnosticReportTimeouts)(nil)).Elem()
+}
+
+func (o DiagnosticReportTimeoutsOutput) ToDiagnosticReportTimeoutsOutput() DiagnosticReportTimeoutsOutput {
+	return o
+}
+
+func (o DiagnosticReportTimeoutsOutput) ToDiagnosticReportTimeoutsOutputWithContext(ctx context.Context) DiagnosticReportTimeoutsOutput {
+	return o
+}
+
+func (o DiagnosticReportTimeoutsOutput) ToDiagnosticReportTimeoutsPtrOutput() DiagnosticReportTimeoutsPtrOutput {
+	return o.ToDiagnosticReportTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DiagnosticReportTimeoutsOutput) ToDiagnosticReportTimeoutsPtrOutputWithContext(ctx context.Context) DiagnosticReportTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DiagnosticReportTimeouts) *DiagnosticReportTimeouts {
+		return &v
+	}).(DiagnosticReportTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DiagnosticReportTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiagnosticReportTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DiagnosticReportTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiagnosticReportTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o DiagnosticReportTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiagnosticReportTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type DiagnosticReportTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DiagnosticReportTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiagnosticReportTimeouts)(nil)).Elem()
+}
+
+func (o DiagnosticReportTimeoutsPtrOutput) ToDiagnosticReportTimeoutsPtrOutput() DiagnosticReportTimeoutsPtrOutput {
+	return o
+}
+
+func (o DiagnosticReportTimeoutsPtrOutput) ToDiagnosticReportTimeoutsPtrOutputWithContext(ctx context.Context) DiagnosticReportTimeoutsPtrOutput {
+	return o
+}
+
+func (o DiagnosticReportTimeoutsPtrOutput) Elem() DiagnosticReportTimeoutsOutput {
+	return o.ApplyT(func(v *DiagnosticReportTimeouts) DiagnosticReportTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DiagnosticReportTimeouts
+		return ret
+	}).(DiagnosticReportTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DiagnosticReportTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiagnosticReportTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DiagnosticReportTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiagnosticReportTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o DiagnosticReportTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiagnosticReportTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type EcsInstanceSetDataDisk struct {
 	// The ID of the automatic snapshot policy applied to the system disk.
 	AutoSnapshotPolicyId *string `pulumi:"autoSnapshotPolicyId"`
-	// The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+	// The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
 	DiskCategory *string `pulumi:"diskCategory"`
 	// The description of the data disk.
 	DiskDescription *string `pulumi:"diskDescription"`
@@ -553,7 +728,7 @@ type EcsInstanceSetDataDiskInput interface {
 type EcsInstanceSetDataDiskArgs struct {
 	// The ID of the automatic snapshot policy applied to the system disk.
 	AutoSnapshotPolicyId pulumi.StringPtrInput `pulumi:"autoSnapshotPolicyId"`
-	// The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+	// The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
 	DiskCategory pulumi.StringPtrInput `pulumi:"diskCategory"`
 	// The description of the data disk.
 	DiskDescription pulumi.StringPtrInput `pulumi:"diskDescription"`
@@ -631,7 +806,7 @@ func (o EcsInstanceSetDataDiskOutput) AutoSnapshotPolicyId() pulumi.StringPtrOut
 	return o.ApplyT(func(v EcsInstanceSetDataDisk) *string { return v.AutoSnapshotPolicyId }).(pulumi.StringPtrOutput)
 }
 
-// The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+// The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
 func (o EcsInstanceSetDataDiskOutput) DiskCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EcsInstanceSetDataDisk) *string { return v.DiskCategory }).(pulumi.StringPtrOutput)
 }
@@ -1304,9 +1479,13 @@ type EcsLaunchTemplateNetworkInterfaces struct {
 	DeleteOnRelease *bool `pulumi:"deleteOnRelease"`
 	// The ENI description.
 	Description *string `pulumi:"description"`
+	// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+	InstanceType *string `pulumi:"instanceType"`
 	// The ENI name.
 	Name *string `pulumi:"name"`
-	// The primary private IP address of the ENI.
+	// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+	NetworkInterfaceTrafficMode *string `pulumi:"networkInterfaceTrafficMode"`
+	// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 	PrimaryIp *string `pulumi:"primaryIp"`
 	// The security group ID must be one in the same VPC.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -1330,9 +1509,13 @@ type EcsLaunchTemplateNetworkInterfacesArgs struct {
 	DeleteOnRelease pulumi.BoolPtrInput `pulumi:"deleteOnRelease"`
 	// The ENI description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
+	// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
 	// The ENI name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The primary private IP address of the ENI.
+	// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+	NetworkInterfaceTrafficMode pulumi.StringPtrInput `pulumi:"networkInterfaceTrafficMode"`
+	// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 	PrimaryIp pulumi.StringPtrInput `pulumi:"primaryIp"`
 	// The security group ID must be one in the same VPC.
 	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
@@ -1427,12 +1610,22 @@ func (o EcsLaunchTemplateNetworkInterfacesOutput) Description() pulumi.StringPtr
 	return o.ApplyT(func(v EcsLaunchTemplateNetworkInterfaces) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
+// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+func (o EcsLaunchTemplateNetworkInterfacesOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcsLaunchTemplateNetworkInterfaces) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
+}
+
 // The ENI name.
 func (o EcsLaunchTemplateNetworkInterfacesOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EcsLaunchTemplateNetworkInterfaces) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The primary private IP address of the ENI.
+// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+func (o EcsLaunchTemplateNetworkInterfacesOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcsLaunchTemplateNetworkInterfaces) *string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringPtrOutput)
+}
+
+// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 func (o EcsLaunchTemplateNetworkInterfacesOutput) PrimaryIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EcsLaunchTemplateNetworkInterfaces) *string { return v.PrimaryIp }).(pulumi.StringPtrOutput)
 }
@@ -1491,6 +1684,16 @@ func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) Description() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
+// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EcsLaunchTemplateNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceType
+	}).(pulumi.StringPtrOutput)
+}
+
 // The ENI name.
 func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplateNetworkInterfaces) *string {
@@ -1501,7 +1704,17 @@ func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) Name() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// The primary private IP address of the ENI.
+// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EcsLaunchTemplateNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkInterfaceTrafficMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) PrimaryIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplateNetworkInterfaces) *string {
 		if v == nil {
@@ -1528,6 +1741,170 @@ func (o EcsLaunchTemplateNetworkInterfacesPtrOutput) VswitchId() pulumi.StringPt
 			return nil
 		}
 		return v.VswitchId
+	}).(pulumi.StringPtrOutput)
+}
+
+type EcsLaunchTemplateSecurityOptions struct {
+	// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+	//
+	// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+	EnableSecureBoot *bool `pulumi:"enableSecureBoot"`
+	// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+	TrustedSystemMode *string `pulumi:"trustedSystemMode"`
+}
+
+// EcsLaunchTemplateSecurityOptionsInput is an input type that accepts EcsLaunchTemplateSecurityOptionsArgs and EcsLaunchTemplateSecurityOptionsOutput values.
+// You can construct a concrete instance of `EcsLaunchTemplateSecurityOptionsInput` via:
+//
+//	EcsLaunchTemplateSecurityOptionsArgs{...}
+type EcsLaunchTemplateSecurityOptionsInput interface {
+	pulumi.Input
+
+	ToEcsLaunchTemplateSecurityOptionsOutput() EcsLaunchTemplateSecurityOptionsOutput
+	ToEcsLaunchTemplateSecurityOptionsOutputWithContext(context.Context) EcsLaunchTemplateSecurityOptionsOutput
+}
+
+type EcsLaunchTemplateSecurityOptionsArgs struct {
+	// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+	//
+	// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+	EnableSecureBoot pulumi.BoolPtrInput `pulumi:"enableSecureBoot"`
+	// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+	TrustedSystemMode pulumi.StringPtrInput `pulumi:"trustedSystemMode"`
+}
+
+func (EcsLaunchTemplateSecurityOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EcsLaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (i EcsLaunchTemplateSecurityOptionsArgs) ToEcsLaunchTemplateSecurityOptionsOutput() EcsLaunchTemplateSecurityOptionsOutput {
+	return i.ToEcsLaunchTemplateSecurityOptionsOutputWithContext(context.Background())
+}
+
+func (i EcsLaunchTemplateSecurityOptionsArgs) ToEcsLaunchTemplateSecurityOptionsOutputWithContext(ctx context.Context) EcsLaunchTemplateSecurityOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcsLaunchTemplateSecurityOptionsOutput)
+}
+
+func (i EcsLaunchTemplateSecurityOptionsArgs) ToEcsLaunchTemplateSecurityOptionsPtrOutput() EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return i.ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i EcsLaunchTemplateSecurityOptionsArgs) ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcsLaunchTemplateSecurityOptionsOutput).ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx)
+}
+
+// EcsLaunchTemplateSecurityOptionsPtrInput is an input type that accepts EcsLaunchTemplateSecurityOptionsArgs, EcsLaunchTemplateSecurityOptionsPtr and EcsLaunchTemplateSecurityOptionsPtrOutput values.
+// You can construct a concrete instance of `EcsLaunchTemplateSecurityOptionsPtrInput` via:
+//
+//	        EcsLaunchTemplateSecurityOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EcsLaunchTemplateSecurityOptionsPtrInput interface {
+	pulumi.Input
+
+	ToEcsLaunchTemplateSecurityOptionsPtrOutput() EcsLaunchTemplateSecurityOptionsPtrOutput
+	ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Context) EcsLaunchTemplateSecurityOptionsPtrOutput
+}
+
+type ecsLaunchTemplateSecurityOptionsPtrType EcsLaunchTemplateSecurityOptionsArgs
+
+func EcsLaunchTemplateSecurityOptionsPtr(v *EcsLaunchTemplateSecurityOptionsArgs) EcsLaunchTemplateSecurityOptionsPtrInput {
+	return (*ecsLaunchTemplateSecurityOptionsPtrType)(v)
+}
+
+func (*ecsLaunchTemplateSecurityOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EcsLaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (i *ecsLaunchTemplateSecurityOptionsPtrType) ToEcsLaunchTemplateSecurityOptionsPtrOutput() EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return i.ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *ecsLaunchTemplateSecurityOptionsPtrType) ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcsLaunchTemplateSecurityOptionsPtrOutput)
+}
+
+type EcsLaunchTemplateSecurityOptionsOutput struct{ *pulumi.OutputState }
+
+func (EcsLaunchTemplateSecurityOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EcsLaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (o EcsLaunchTemplateSecurityOptionsOutput) ToEcsLaunchTemplateSecurityOptionsOutput() EcsLaunchTemplateSecurityOptionsOutput {
+	return o
+}
+
+func (o EcsLaunchTemplateSecurityOptionsOutput) ToEcsLaunchTemplateSecurityOptionsOutputWithContext(ctx context.Context) EcsLaunchTemplateSecurityOptionsOutput {
+	return o
+}
+
+func (o EcsLaunchTemplateSecurityOptionsOutput) ToEcsLaunchTemplateSecurityOptionsPtrOutput() EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return o.ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o EcsLaunchTemplateSecurityOptionsOutput) ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EcsLaunchTemplateSecurityOptions) *EcsLaunchTemplateSecurityOptions {
+		return &v
+	}).(EcsLaunchTemplateSecurityOptionsPtrOutput)
+}
+
+// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+//
+// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+func (o EcsLaunchTemplateSecurityOptionsOutput) EnableSecureBoot() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EcsLaunchTemplateSecurityOptions) *bool { return v.EnableSecureBoot }).(pulumi.BoolPtrOutput)
+}
+
+// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+func (o EcsLaunchTemplateSecurityOptionsOutput) TrustedSystemMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcsLaunchTemplateSecurityOptions) *string { return v.TrustedSystemMode }).(pulumi.StringPtrOutput)
+}
+
+type EcsLaunchTemplateSecurityOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (EcsLaunchTemplateSecurityOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EcsLaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (o EcsLaunchTemplateSecurityOptionsPtrOutput) ToEcsLaunchTemplateSecurityOptionsPtrOutput() EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return o
+}
+
+func (o EcsLaunchTemplateSecurityOptionsPtrOutput) ToEcsLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return o
+}
+
+func (o EcsLaunchTemplateSecurityOptionsPtrOutput) Elem() EcsLaunchTemplateSecurityOptionsOutput {
+	return o.ApplyT(func(v *EcsLaunchTemplateSecurityOptions) EcsLaunchTemplateSecurityOptions {
+		if v != nil {
+			return *v
+		}
+		var ret EcsLaunchTemplateSecurityOptions
+		return ret
+	}).(EcsLaunchTemplateSecurityOptionsOutput)
+}
+
+// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+//
+// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+func (o EcsLaunchTemplateSecurityOptionsPtrOutput) EnableSecureBoot() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EcsLaunchTemplateSecurityOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableSecureBoot
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+func (o EcsLaunchTemplateSecurityOptionsPtrOutput) TrustedSystemMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EcsLaunchTemplateSecurityOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TrustedSystemMode
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -1944,6 +2321,139 @@ func (o EcsPrefixListEntryArrayOutput) Index(i pulumi.IntInput) EcsPrefixListEnt
 	}).(EcsPrefixListEntryOutput)
 }
 
+type ElasticityAssuranceRecurrenceRule struct {
+	// The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+	EndHour *int `pulumi:"endHour"`
+	// The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+	RecurrenceType *string `pulumi:"recurrenceType"`
+	// The value on which the recurrence rule is executed.
+	// - When `recurrenceType` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+	// - When `recurrenceType` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+	// - When `recurrenceType` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+	RecurrenceValue *string `pulumi:"recurrenceValue"`
+	// The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+	StartHour *int `pulumi:"startHour"`
+}
+
+// ElasticityAssuranceRecurrenceRuleInput is an input type that accepts ElasticityAssuranceRecurrenceRuleArgs and ElasticityAssuranceRecurrenceRuleOutput values.
+// You can construct a concrete instance of `ElasticityAssuranceRecurrenceRuleInput` via:
+//
+//	ElasticityAssuranceRecurrenceRuleArgs{...}
+type ElasticityAssuranceRecurrenceRuleInput interface {
+	pulumi.Input
+
+	ToElasticityAssuranceRecurrenceRuleOutput() ElasticityAssuranceRecurrenceRuleOutput
+	ToElasticityAssuranceRecurrenceRuleOutputWithContext(context.Context) ElasticityAssuranceRecurrenceRuleOutput
+}
+
+type ElasticityAssuranceRecurrenceRuleArgs struct {
+	// The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+	EndHour pulumi.IntPtrInput `pulumi:"endHour"`
+	// The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+	RecurrenceType pulumi.StringPtrInput `pulumi:"recurrenceType"`
+	// The value on which the recurrence rule is executed.
+	// - When `recurrenceType` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+	// - When `recurrenceType` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+	// - When `recurrenceType` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+	RecurrenceValue pulumi.StringPtrInput `pulumi:"recurrenceValue"`
+	// The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+	StartHour pulumi.IntPtrInput `pulumi:"startHour"`
+}
+
+func (ElasticityAssuranceRecurrenceRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ElasticityAssuranceRecurrenceRule)(nil)).Elem()
+}
+
+func (i ElasticityAssuranceRecurrenceRuleArgs) ToElasticityAssuranceRecurrenceRuleOutput() ElasticityAssuranceRecurrenceRuleOutput {
+	return i.ToElasticityAssuranceRecurrenceRuleOutputWithContext(context.Background())
+}
+
+func (i ElasticityAssuranceRecurrenceRuleArgs) ToElasticityAssuranceRecurrenceRuleOutputWithContext(ctx context.Context) ElasticityAssuranceRecurrenceRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ElasticityAssuranceRecurrenceRuleOutput)
+}
+
+// ElasticityAssuranceRecurrenceRuleArrayInput is an input type that accepts ElasticityAssuranceRecurrenceRuleArray and ElasticityAssuranceRecurrenceRuleArrayOutput values.
+// You can construct a concrete instance of `ElasticityAssuranceRecurrenceRuleArrayInput` via:
+//
+//	ElasticityAssuranceRecurrenceRuleArray{ ElasticityAssuranceRecurrenceRuleArgs{...} }
+type ElasticityAssuranceRecurrenceRuleArrayInput interface {
+	pulumi.Input
+
+	ToElasticityAssuranceRecurrenceRuleArrayOutput() ElasticityAssuranceRecurrenceRuleArrayOutput
+	ToElasticityAssuranceRecurrenceRuleArrayOutputWithContext(context.Context) ElasticityAssuranceRecurrenceRuleArrayOutput
+}
+
+type ElasticityAssuranceRecurrenceRuleArray []ElasticityAssuranceRecurrenceRuleInput
+
+func (ElasticityAssuranceRecurrenceRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ElasticityAssuranceRecurrenceRule)(nil)).Elem()
+}
+
+func (i ElasticityAssuranceRecurrenceRuleArray) ToElasticityAssuranceRecurrenceRuleArrayOutput() ElasticityAssuranceRecurrenceRuleArrayOutput {
+	return i.ToElasticityAssuranceRecurrenceRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ElasticityAssuranceRecurrenceRuleArray) ToElasticityAssuranceRecurrenceRuleArrayOutputWithContext(ctx context.Context) ElasticityAssuranceRecurrenceRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ElasticityAssuranceRecurrenceRuleArrayOutput)
+}
+
+type ElasticityAssuranceRecurrenceRuleOutput struct{ *pulumi.OutputState }
+
+func (ElasticityAssuranceRecurrenceRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ElasticityAssuranceRecurrenceRule)(nil)).Elem()
+}
+
+func (o ElasticityAssuranceRecurrenceRuleOutput) ToElasticityAssuranceRecurrenceRuleOutput() ElasticityAssuranceRecurrenceRuleOutput {
+	return o
+}
+
+func (o ElasticityAssuranceRecurrenceRuleOutput) ToElasticityAssuranceRecurrenceRuleOutputWithContext(ctx context.Context) ElasticityAssuranceRecurrenceRuleOutput {
+	return o
+}
+
+// The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+func (o ElasticityAssuranceRecurrenceRuleOutput) EndHour() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ElasticityAssuranceRecurrenceRule) *int { return v.EndHour }).(pulumi.IntPtrOutput)
+}
+
+// The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+func (o ElasticityAssuranceRecurrenceRuleOutput) RecurrenceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ElasticityAssuranceRecurrenceRule) *string { return v.RecurrenceType }).(pulumi.StringPtrOutput)
+}
+
+// The value on which the recurrence rule is executed.
+// - When `recurrenceType` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+// - When `recurrenceType` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+// - When `recurrenceType` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+func (o ElasticityAssuranceRecurrenceRuleOutput) RecurrenceValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ElasticityAssuranceRecurrenceRule) *string { return v.RecurrenceValue }).(pulumi.StringPtrOutput)
+}
+
+// The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+func (o ElasticityAssuranceRecurrenceRuleOutput) StartHour() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ElasticityAssuranceRecurrenceRule) *int { return v.StartHour }).(pulumi.IntPtrOutput)
+}
+
+type ElasticityAssuranceRecurrenceRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ElasticityAssuranceRecurrenceRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ElasticityAssuranceRecurrenceRule)(nil)).Elem()
+}
+
+func (o ElasticityAssuranceRecurrenceRuleArrayOutput) ToElasticityAssuranceRecurrenceRuleArrayOutput() ElasticityAssuranceRecurrenceRuleArrayOutput {
+	return o
+}
+
+func (o ElasticityAssuranceRecurrenceRuleArrayOutput) ToElasticityAssuranceRecurrenceRuleArrayOutputWithContext(ctx context.Context) ElasticityAssuranceRecurrenceRuleArrayOutput {
+	return o
+}
+
+func (o ElasticityAssuranceRecurrenceRuleArrayOutput) Index(i pulumi.IntInput) ElasticityAssuranceRecurrenceRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ElasticityAssuranceRecurrenceRule {
+		return vs[0].([]ElasticityAssuranceRecurrenceRule)[vs[1].(int)]
+	}).(ElasticityAssuranceRecurrenceRuleOutput)
+}
+
 type ImageDiskDeviceMapping struct {
 	// The device name of disk N in the custom image. Valid values:
 	// - For disks other than basic disks, such as standard SSDs, ultra disks, and enhanced SSDs (ESSDs), the valid values range from /dev/vda to /dev/vdz in alphabetical order.
@@ -1953,20 +2463,20 @@ type ImageDiskDeviceMapping struct {
 	// - system: system disk. You can specify only one snapshot to use to create the system disk in the custom image.
 	// - data: data disk. You can specify up to 16 snapshots to use to create data disks in the custom image.
 	DiskType *string `pulumi:"diskType"`
-	// Image format.
+	// (String) Image format.
 	Format *string `pulumi:"format"`
-	// Import the bucket of the OSS to which the image belongs.
+	// (String) Import the bucket of the OSS to which the image belongs.
 	ImportOssBucket *string `pulumi:"importOssBucket"`
-	// Import the object of the OSS to which the image file belongs.
+	// (String) Import the object of the OSS to which the image file belongs.
 	ImportOssObject *string `pulumi:"importOssObject"`
-	// Copy the progress of the task.
+	// (String) Copy the progress of the task.
 	Progress *string `pulumi:"progress"`
-	// For an image being replicated, return the remaining time of the replication task, in seconds.
+	// (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
 	RemainTime *int `pulumi:"remainTime"`
 	// The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
 	// - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-	// *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-	// *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+	// * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+	// * For other disks, the valid values range from 20 to 32768, and the default value is 20.
 	// - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
 	Size *int `pulumi:"size"`
 	// The ID of snapshot N to use to create the custom image. .
@@ -1993,20 +2503,20 @@ type ImageDiskDeviceMappingArgs struct {
 	// - system: system disk. You can specify only one snapshot to use to create the system disk in the custom image.
 	// - data: data disk. You can specify up to 16 snapshots to use to create data disks in the custom image.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
-	// Image format.
+	// (String) Image format.
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// Import the bucket of the OSS to which the image belongs.
+	// (String) Import the bucket of the OSS to which the image belongs.
 	ImportOssBucket pulumi.StringPtrInput `pulumi:"importOssBucket"`
-	// Import the object of the OSS to which the image file belongs.
+	// (String) Import the object of the OSS to which the image file belongs.
 	ImportOssObject pulumi.StringPtrInput `pulumi:"importOssObject"`
-	// Copy the progress of the task.
+	// (String) Copy the progress of the task.
 	Progress pulumi.StringPtrInput `pulumi:"progress"`
-	// For an image being replicated, return the remaining time of the replication task, in seconds.
+	// (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
 	RemainTime pulumi.IntPtrInput `pulumi:"remainTime"`
 	// The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
 	// - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-	// *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-	// *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+	// * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+	// * For other disks, the valid values range from 20 to 32768, and the default value is 20.
 	// - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
 	Size pulumi.IntPtrInput `pulumi:"size"`
 	// The ID of snapshot N to use to create the custom image. .
@@ -2078,35 +2588,35 @@ func (o ImageDiskDeviceMappingOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
 
-// Image format.
+// (String) Image format.
 func (o ImageDiskDeviceMappingOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// Import the bucket of the OSS to which the image belongs.
+// (String) Import the bucket of the OSS to which the image belongs.
 func (o ImageDiskDeviceMappingOutput) ImportOssBucket() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *string { return v.ImportOssBucket }).(pulumi.StringPtrOutput)
 }
 
-// Import the object of the OSS to which the image file belongs.
+// (String) Import the object of the OSS to which the image file belongs.
 func (o ImageDiskDeviceMappingOutput) ImportOssObject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *string { return v.ImportOssObject }).(pulumi.StringPtrOutput)
 }
 
-// Copy the progress of the task.
+// (String) Copy the progress of the task.
 func (o ImageDiskDeviceMappingOutput) Progress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *string { return v.Progress }).(pulumi.StringPtrOutput)
 }
 
-// For an image being replicated, return the remaining time of the replication task, in seconds.
+// (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
 func (o ImageDiskDeviceMappingOutput) RemainTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *int { return v.RemainTime }).(pulumi.IntPtrOutput)
 }
 
 // The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
 // - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-// *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-// *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+// * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+// * For other disks, the valid values range from 20 to 32768, and the default value is 20.
 // - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
 func (o ImageDiskDeviceMappingOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ImageDiskDeviceMapping) *int { return v.Size }).(pulumi.IntPtrOutput)
@@ -2759,9 +3269,9 @@ type InstanceDataDisk struct {
 	AutoSnapshotPolicyId *string `pulumi:"autoSnapshotPolicyId"`
 	// Specifies whether to enable the performance burst feature for the system disk. Valid values:
 	BurstingEnabled *bool `pulumi:"burstingEnabled"`
-	// The category of the disk. Default value: `cloudEfficiency`. Valid values:
+	// The category of the disk. Defaults to `cloudEfficiency`. Valid values:
 	Category *string `pulumi:"category"`
-	// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloudSsd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+	// Delete this data disk when the instance is destroyed. It only works on cloud, `cloudEfficiency`, `cloudEssd`, `cloudSsd` disk. If the category of this data disk was `ephemeralSsd`, please don't set this param. Default value: `true`.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
 	// The description of the data disk.
 	Description *string `pulumi:"description"`
@@ -2809,9 +3319,9 @@ type InstanceDataDiskArgs struct {
 	AutoSnapshotPolicyId pulumi.StringPtrInput `pulumi:"autoSnapshotPolicyId"`
 	// Specifies whether to enable the performance burst feature for the system disk. Valid values:
 	BurstingEnabled pulumi.BoolPtrInput `pulumi:"burstingEnabled"`
-	// The category of the disk. Default value: `cloudEfficiency`. Valid values:
+	// The category of the disk. Defaults to `cloudEfficiency`. Valid values:
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloudSsd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+	// Delete this data disk when the instance is destroyed. It only works on cloud, `cloudEfficiency`, `cloudEssd`, `cloudSsd` disk. If the category of this data disk was `ephemeralSsd`, please don't set this param. Default value: `true`.
 	DeleteWithInstance pulumi.BoolPtrInput `pulumi:"deleteWithInstance"`
 	// The description of the data disk.
 	Description pulumi.StringPtrInput `pulumi:"description"`
@@ -2904,12 +3414,12 @@ func (o InstanceDataDiskOutput) BurstingEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceDataDisk) *bool { return v.BurstingEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The category of the disk. Default value: `cloudEfficiency`. Valid values:
+// The category of the disk. Defaults to `cloudEfficiency`. Valid values:
 func (o InstanceDataDiskOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceDataDisk) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloudSsd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+// Delete this data disk when the instance is destroyed. It only works on cloud, `cloudEfficiency`, `cloudEssd`, `cloudSsd` disk. If the category of this data disk was `ephemeralSsd`, please don't set this param. Default value: `true`.
 func (o InstanceDataDiskOutput) DeleteWithInstance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceDataDisk) *bool { return v.DeleteWithInstance }).(pulumi.BoolPtrOutput)
 }
@@ -3542,38 +4052,25 @@ func (o InstanceNetworkInterfacesPtrOutput) VswitchId() pulumi.StringPtrOutput {
 }
 
 type LaunchTemplateDataDisk struct {
-	// The category of the disk:
-	// - cloud: Basic cloud disk.
-	// - cloud_efficiency: Ultra cloud disk.
-	// - cloud_ssd: SSD cloud Disks.
-	// - ephemeral_ssd: local SSD Disks
-	// - cloud_essd: ESSD cloud Disks.
-	//
-	// Default to `cloudEfficiency`.
+	// The category of the disk.
 	Category *string `pulumi:"category"`
-	// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-	//
-	// Default to true
+	// Delete this data disk when the instance is destroyed. Default to `true`.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
 	// The description of the data disk.
 	Description *string `pulumi:"description"`
-	Device      *string `pulumi:"device"`
-	// Encrypted the data in this disk.
-	//
-	// Default to false
-	Encrypted *bool   `pulumi:"encrypted"`
-	KmsKeyId  *string `pulumi:"kmsKeyId"`
+	// The mount point of the data disk.
+	Device *string `pulumi:"device"`
+	// Encrypted the data in this disk. Default to `false`.
+	Encrypted *bool `pulumi:"encrypted"`
+	// The ID of the KMS key used for the data disk.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The name of the data disk.
-	Name             *string `pulumi:"name"`
+	Name *string `pulumi:"name"`
+	// The performance level of the ESSD used as the data disk.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
 	// The size of the data disk.
-	// - cloud：[5, 2000]
-	// - cloud_efficiency：[20, 32768]
-	// - cloud_ssd：[20, 32768]
-	// - cloud_essd：[20, 32768]
-	// - ephemeral_ssd: [5, 800]
 	Size *int `pulumi:"size"`
-	// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+	// The snapshot ID used to initialize the data disk.
 	SnapshotId *string `pulumi:"snapshotId"`
 }
 
@@ -3589,38 +4086,25 @@ type LaunchTemplateDataDiskInput interface {
 }
 
 type LaunchTemplateDataDiskArgs struct {
-	// The category of the disk:
-	// - cloud: Basic cloud disk.
-	// - cloud_efficiency: Ultra cloud disk.
-	// - cloud_ssd: SSD cloud Disks.
-	// - ephemeral_ssd: local SSD Disks
-	// - cloud_essd: ESSD cloud Disks.
-	//
-	// Default to `cloudEfficiency`.
+	// The category of the disk.
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-	//
-	// Default to true
+	// Delete this data disk when the instance is destroyed. Default to `true`.
 	DeleteWithInstance pulumi.BoolPtrInput `pulumi:"deleteWithInstance"`
 	// The description of the data disk.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	Device      pulumi.StringPtrInput `pulumi:"device"`
-	// Encrypted the data in this disk.
-	//
-	// Default to false
-	Encrypted pulumi.BoolPtrInput   `pulumi:"encrypted"`
-	KmsKeyId  pulumi.StringPtrInput `pulumi:"kmsKeyId"`
+	// The mount point of the data disk.
+	Device pulumi.StringPtrInput `pulumi:"device"`
+	// Encrypted the data in this disk. Default to `false`.
+	Encrypted pulumi.BoolPtrInput `pulumi:"encrypted"`
+	// The ID of the KMS key used for the data disk.
+	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
 	// The name of the data disk.
-	Name             pulumi.StringPtrInput `pulumi:"name"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The performance level of the ESSD used as the data disk.
 	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
 	// The size of the data disk.
-	// - cloud：[5, 2000]
-	// - cloud_efficiency：[20, 32768]
-	// - cloud_ssd：[20, 32768]
-	// - cloud_essd：[20, 32768]
-	// - ephemeral_ssd: [5, 800]
 	Size pulumi.IntPtrInput `pulumi:"size"`
-	// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+	// The snapshot ID used to initialize the data disk.
 	SnapshotId pulumi.StringPtrInput `pulumi:"snapshotId"`
 }
 
@@ -3675,21 +4159,12 @@ func (o LaunchTemplateDataDiskOutput) ToLaunchTemplateDataDiskOutputWithContext(
 	return o
 }
 
-// The category of the disk:
-// - cloud: Basic cloud disk.
-// - cloud_efficiency: Ultra cloud disk.
-// - cloud_ssd: SSD cloud Disks.
-// - ephemeral_ssd: local SSD Disks
-// - cloud_essd: ESSD cloud Disks.
-//
-// Default to `cloudEfficiency`.
+// The category of the disk.
 func (o LaunchTemplateDataDiskOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-//
-// Default to true
+// Delete this data disk when the instance is destroyed. Default to `true`.
 func (o LaunchTemplateDataDiskOutput) DeleteWithInstance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *bool { return v.DeleteWithInstance }).(pulumi.BoolPtrOutput)
 }
@@ -3699,17 +4174,17 @@ func (o LaunchTemplateDataDiskOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
+// The mount point of the data disk.
 func (o LaunchTemplateDataDiskOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// Encrypted the data in this disk.
-//
-// Default to false
+// Encrypted the data in this disk. Default to `false`.
 func (o LaunchTemplateDataDiskOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
+// The ID of the KMS key used for the data disk.
 func (o LaunchTemplateDataDiskOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -3719,21 +4194,17 @@ func (o LaunchTemplateDataDiskOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// The performance level of the ESSD used as the data disk.
 func (o LaunchTemplateDataDiskOutput) PerformanceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
 }
 
 // The size of the data disk.
-// - cloud：[5, 2000]
-// - cloud_efficiency：[20, 32768]
-// - cloud_ssd：[20, 32768]
-// - cloud_essd：[20, 32768]
-// - ephemeral_ssd: [5, 800]
 func (o LaunchTemplateDataDiskOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *int { return v.Size }).(pulumi.IntPtrOutput)
 }
 
-// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+// The snapshot ID used to initialize the data disk.
 func (o LaunchTemplateDataDiskOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateDataDisk) *string { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
@@ -3759,6 +4230,7 @@ func (o LaunchTemplateDataDiskArrayOutput) Index(i pulumi.IntInput) LaunchTempla
 }
 
 type LaunchTemplateImageOptions struct {
+	// Whether the instance that uses the image supports logons of the ecs-user user.
 	LoginAsNonRoot *bool `pulumi:"loginAsNonRoot"`
 }
 
@@ -3774,6 +4246,7 @@ type LaunchTemplateImageOptionsInput interface {
 }
 
 type LaunchTemplateImageOptionsArgs struct {
+	// Whether the instance that uses the image supports logons of the ecs-user user.
 	LoginAsNonRoot pulumi.BoolPtrInput `pulumi:"loginAsNonRoot"`
 }
 
@@ -3854,6 +4327,7 @@ func (o LaunchTemplateImageOptionsOutput) ToLaunchTemplateImageOptionsPtrOutputW
 	}).(LaunchTemplateImageOptionsPtrOutput)
 }
 
+// Whether the instance that uses the image supports logons of the ecs-user user.
 func (o LaunchTemplateImageOptionsOutput) LoginAsNonRoot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateImageOptions) *bool { return v.LoginAsNonRoot }).(pulumi.BoolPtrOutput)
 }
@@ -3882,6 +4356,7 @@ func (o LaunchTemplateImageOptionsPtrOutput) Elem() LaunchTemplateImageOptionsOu
 	}).(LaunchTemplateImageOptionsOutput)
 }
 
+// Whether the instance that uses the image supports logons of the ecs-user user.
 func (o LaunchTemplateImageOptionsPtrOutput) LoginAsNonRoot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateImageOptions) *bool {
 		if v == nil {
@@ -3892,12 +4367,17 @@ func (o LaunchTemplateImageOptionsPtrOutput) LoginAsNonRoot() pulumi.BoolPtrOutp
 }
 
 type LaunchTemplateNetworkInterfaces struct {
+	// Whether to release the ENI when the instance is released.
 	DeleteOnRelease *bool `pulumi:"deleteOnRelease"`
 	// The ENI description.
 	Description *string `pulumi:"description"`
+	// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+	InstanceType *string `pulumi:"instanceType"`
 	// ENI name.
 	Name *string `pulumi:"name"`
-	// The primary private IP address of the ENI.
+	// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+	NetworkInterfaceTrafficMode *string `pulumi:"networkInterfaceTrafficMode"`
+	// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 	PrimaryIp *string `pulumi:"primaryIp"`
 	// The security group ID must be one in the same VPC.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -3917,12 +4397,17 @@ type LaunchTemplateNetworkInterfacesInput interface {
 }
 
 type LaunchTemplateNetworkInterfacesArgs struct {
+	// Whether to release the ENI when the instance is released.
 	DeleteOnRelease pulumi.BoolPtrInput `pulumi:"deleteOnRelease"`
 	// The ENI description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
+	// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
 	// ENI name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The primary private IP address of the ENI.
+	// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+	NetworkInterfaceTrafficMode pulumi.StringPtrInput `pulumi:"networkInterfaceTrafficMode"`
+	// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 	PrimaryIp pulumi.StringPtrInput `pulumi:"primaryIp"`
 	// The security group ID must be one in the same VPC.
 	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
@@ -4007,6 +4492,7 @@ func (o LaunchTemplateNetworkInterfacesOutput) ToLaunchTemplateNetworkInterfaces
 	}).(LaunchTemplateNetworkInterfacesPtrOutput)
 }
 
+// Whether to release the ENI when the instance is released.
 func (o LaunchTemplateNetworkInterfacesOutput) DeleteOnRelease() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateNetworkInterfaces) *bool { return v.DeleteOnRelease }).(pulumi.BoolPtrOutput)
 }
@@ -4016,12 +4502,22 @@ func (o LaunchTemplateNetworkInterfacesOutput) Description() pulumi.StringPtrOut
 	return o.ApplyT(func(v LaunchTemplateNetworkInterfaces) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
+// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+func (o LaunchTemplateNetworkInterfacesOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LaunchTemplateNetworkInterfaces) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
+}
+
 // ENI name.
 func (o LaunchTemplateNetworkInterfacesOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateNetworkInterfaces) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The primary private IP address of the ENI.
+// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+func (o LaunchTemplateNetworkInterfacesOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LaunchTemplateNetworkInterfaces) *string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringPtrOutput)
+}
+
+// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 func (o LaunchTemplateNetworkInterfacesOutput) PrimaryIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateNetworkInterfaces) *string { return v.PrimaryIp }).(pulumi.StringPtrOutput)
 }
@@ -4060,6 +4556,7 @@ func (o LaunchTemplateNetworkInterfacesPtrOutput) Elem() LaunchTemplateNetworkIn
 	}).(LaunchTemplateNetworkInterfacesOutput)
 }
 
+// Whether to release the ENI when the instance is released.
 func (o LaunchTemplateNetworkInterfacesPtrOutput) DeleteOnRelease() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateNetworkInterfaces) *bool {
 		if v == nil {
@@ -4079,6 +4576,16 @@ func (o LaunchTemplateNetworkInterfacesPtrOutput) Description() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
+// The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+func (o LaunchTemplateNetworkInterfacesPtrOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LaunchTemplateNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceType
+	}).(pulumi.StringPtrOutput)
+}
+
 // ENI name.
 func (o LaunchTemplateNetworkInterfacesPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateNetworkInterfaces) *string {
@@ -4089,7 +4596,17 @@ func (o LaunchTemplateNetworkInterfacesPtrOutput) Name() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The primary private IP address of the ENI.
+// The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+func (o LaunchTemplateNetworkInterfacesPtrOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LaunchTemplateNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkInterfaceTrafficMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
 func (o LaunchTemplateNetworkInterfacesPtrOutput) PrimaryIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateNetworkInterfaces) *string {
 		if v == nil {
@@ -4119,37 +4636,188 @@ func (o LaunchTemplateNetworkInterfacesPtrOutput) VswitchId() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
+type LaunchTemplateSecurityOptions struct {
+	// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+	//
+	// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+	EnableSecureBoot *bool `pulumi:"enableSecureBoot"`
+	// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+	TrustedSystemMode *string `pulumi:"trustedSystemMode"`
+}
+
+// LaunchTemplateSecurityOptionsInput is an input type that accepts LaunchTemplateSecurityOptionsArgs and LaunchTemplateSecurityOptionsOutput values.
+// You can construct a concrete instance of `LaunchTemplateSecurityOptionsInput` via:
+//
+//	LaunchTemplateSecurityOptionsArgs{...}
+type LaunchTemplateSecurityOptionsInput interface {
+	pulumi.Input
+
+	ToLaunchTemplateSecurityOptionsOutput() LaunchTemplateSecurityOptionsOutput
+	ToLaunchTemplateSecurityOptionsOutputWithContext(context.Context) LaunchTemplateSecurityOptionsOutput
+}
+
+type LaunchTemplateSecurityOptionsArgs struct {
+	// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+	//
+	// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+	EnableSecureBoot pulumi.BoolPtrInput `pulumi:"enableSecureBoot"`
+	// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+	TrustedSystemMode pulumi.StringPtrInput `pulumi:"trustedSystemMode"`
+}
+
+func (LaunchTemplateSecurityOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (i LaunchTemplateSecurityOptionsArgs) ToLaunchTemplateSecurityOptionsOutput() LaunchTemplateSecurityOptionsOutput {
+	return i.ToLaunchTemplateSecurityOptionsOutputWithContext(context.Background())
+}
+
+func (i LaunchTemplateSecurityOptionsArgs) ToLaunchTemplateSecurityOptionsOutputWithContext(ctx context.Context) LaunchTemplateSecurityOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LaunchTemplateSecurityOptionsOutput)
+}
+
+func (i LaunchTemplateSecurityOptionsArgs) ToLaunchTemplateSecurityOptionsPtrOutput() LaunchTemplateSecurityOptionsPtrOutput {
+	return i.ToLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i LaunchTemplateSecurityOptionsArgs) ToLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) LaunchTemplateSecurityOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LaunchTemplateSecurityOptionsOutput).ToLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx)
+}
+
+// LaunchTemplateSecurityOptionsPtrInput is an input type that accepts LaunchTemplateSecurityOptionsArgs, LaunchTemplateSecurityOptionsPtr and LaunchTemplateSecurityOptionsPtrOutput values.
+// You can construct a concrete instance of `LaunchTemplateSecurityOptionsPtrInput` via:
+//
+//	        LaunchTemplateSecurityOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type LaunchTemplateSecurityOptionsPtrInput interface {
+	pulumi.Input
+
+	ToLaunchTemplateSecurityOptionsPtrOutput() LaunchTemplateSecurityOptionsPtrOutput
+	ToLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Context) LaunchTemplateSecurityOptionsPtrOutput
+}
+
+type launchTemplateSecurityOptionsPtrType LaunchTemplateSecurityOptionsArgs
+
+func LaunchTemplateSecurityOptionsPtr(v *LaunchTemplateSecurityOptionsArgs) LaunchTemplateSecurityOptionsPtrInput {
+	return (*launchTemplateSecurityOptionsPtrType)(v)
+}
+
+func (*launchTemplateSecurityOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (i *launchTemplateSecurityOptionsPtrType) ToLaunchTemplateSecurityOptionsPtrOutput() LaunchTemplateSecurityOptionsPtrOutput {
+	return i.ToLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *launchTemplateSecurityOptionsPtrType) ToLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) LaunchTemplateSecurityOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LaunchTemplateSecurityOptionsPtrOutput)
+}
+
+type LaunchTemplateSecurityOptionsOutput struct{ *pulumi.OutputState }
+
+func (LaunchTemplateSecurityOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (o LaunchTemplateSecurityOptionsOutput) ToLaunchTemplateSecurityOptionsOutput() LaunchTemplateSecurityOptionsOutput {
+	return o
+}
+
+func (o LaunchTemplateSecurityOptionsOutput) ToLaunchTemplateSecurityOptionsOutputWithContext(ctx context.Context) LaunchTemplateSecurityOptionsOutput {
+	return o
+}
+
+func (o LaunchTemplateSecurityOptionsOutput) ToLaunchTemplateSecurityOptionsPtrOutput() LaunchTemplateSecurityOptionsPtrOutput {
+	return o.ToLaunchTemplateSecurityOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o LaunchTemplateSecurityOptionsOutput) ToLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) LaunchTemplateSecurityOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LaunchTemplateSecurityOptions) *LaunchTemplateSecurityOptions {
+		return &v
+	}).(LaunchTemplateSecurityOptionsPtrOutput)
+}
+
+// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+//
+// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+func (o LaunchTemplateSecurityOptionsOutput) EnableSecureBoot() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LaunchTemplateSecurityOptions) *bool { return v.EnableSecureBoot }).(pulumi.BoolPtrOutput)
+}
+
+// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+func (o LaunchTemplateSecurityOptionsOutput) TrustedSystemMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LaunchTemplateSecurityOptions) *string { return v.TrustedSystemMode }).(pulumi.StringPtrOutput)
+}
+
+type LaunchTemplateSecurityOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (LaunchTemplateSecurityOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LaunchTemplateSecurityOptions)(nil)).Elem()
+}
+
+func (o LaunchTemplateSecurityOptionsPtrOutput) ToLaunchTemplateSecurityOptionsPtrOutput() LaunchTemplateSecurityOptionsPtrOutput {
+	return o
+}
+
+func (o LaunchTemplateSecurityOptionsPtrOutput) ToLaunchTemplateSecurityOptionsPtrOutputWithContext(ctx context.Context) LaunchTemplateSecurityOptionsPtrOutput {
+	return o
+}
+
+func (o LaunchTemplateSecurityOptionsPtrOutput) Elem() LaunchTemplateSecurityOptionsOutput {
+	return o.ApplyT(func(v *LaunchTemplateSecurityOptions) LaunchTemplateSecurityOptions {
+		if v != nil {
+			return *v
+		}
+		var ret LaunchTemplateSecurityOptions
+		return ret
+	}).(LaunchTemplateSecurityOptionsOutput)
+}
+
+// Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+//
+// > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+func (o LaunchTemplateSecurityOptionsPtrOutput) EnableSecureBoot() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LaunchTemplateSecurityOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableSecureBoot
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+func (o LaunchTemplateSecurityOptionsPtrOutput) TrustedSystemMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LaunchTemplateSecurityOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TrustedSystemMode
+	}).(pulumi.StringPtrOutput)
+}
+
 type LaunchTemplateSystemDisk struct {
-	// The category of the disk:
-	// - cloud: Basic cloud disk.
-	// - cloud_efficiency: Ultra cloud disk.
-	// - cloud_ssd: SSD cloud Disks.
-	// - ephemeral_ssd: local SSD Disks
-	// - cloud_essd: ESSD cloud Disks.
-	//
-	// Default to `cloudEfficiency`.
+	// The category of the system disk.
 	Category *string `pulumi:"category"`
-	// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-	//
-	// Default to true
+	// Whether to release the system disk when the instance is released. Default to `true`.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
-	// Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+	// System disk description.
 	Description *string `pulumi:"description"`
-	// Encrypted the data in this disk.
-	//
-	// Default to false
-	Encrypted *bool   `pulumi:"encrypted"`
-	Iops      *string `pulumi:"iops"`
-	KmsKeyId  *string `pulumi:"kmsKeyId"`
-	// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
-	Name             *string `pulumi:"name"`
+	// Whether the system disk is encrypted.
+	Encrypted *bool `pulumi:"encrypted"`
+	// The Iops.
+	Iops *string `pulumi:"iops"`
+	// The ID of the KMS key to use for the system disk.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
+	// System disk name.
+	Name *string `pulumi:"name"`
+	// The performance level of the ESSD used as the system disk.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
-	// The size of the data disk.
-	// - cloud：[5, 2000]
-	// - cloud_efficiency：[20, 32768]
-	// - cloud_ssd：[20, 32768]
-	// - cloud_essd：[20, 32768]
-	// - ephemeral_ssd: [5, 800]
+	// Size of the system disk, measured in GB.
 	Size *int `pulumi:"size"`
 }
 
@@ -4165,36 +4833,23 @@ type LaunchTemplateSystemDiskInput interface {
 }
 
 type LaunchTemplateSystemDiskArgs struct {
-	// The category of the disk:
-	// - cloud: Basic cloud disk.
-	// - cloud_efficiency: Ultra cloud disk.
-	// - cloud_ssd: SSD cloud Disks.
-	// - ephemeral_ssd: local SSD Disks
-	// - cloud_essd: ESSD cloud Disks.
-	//
-	// Default to `cloudEfficiency`.
+	// The category of the system disk.
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-	//
-	// Default to true
+	// Whether to release the system disk when the instance is released. Default to `true`.
 	DeleteWithInstance pulumi.BoolPtrInput `pulumi:"deleteWithInstance"`
-	// Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+	// System disk description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Encrypted the data in this disk.
-	//
-	// Default to false
-	Encrypted pulumi.BoolPtrInput   `pulumi:"encrypted"`
-	Iops      pulumi.StringPtrInput `pulumi:"iops"`
-	KmsKeyId  pulumi.StringPtrInput `pulumi:"kmsKeyId"`
-	// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
-	Name             pulumi.StringPtrInput `pulumi:"name"`
+	// Whether the system disk is encrypted.
+	Encrypted pulumi.BoolPtrInput `pulumi:"encrypted"`
+	// The Iops.
+	Iops pulumi.StringPtrInput `pulumi:"iops"`
+	// The ID of the KMS key to use for the system disk.
+	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
+	// System disk name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The performance level of the ESSD used as the system disk.
 	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
-	// The size of the data disk.
-	// - cloud：[5, 2000]
-	// - cloud_efficiency：[20, 32768]
-	// - cloud_ssd：[20, 32768]
-	// - cloud_essd：[20, 32768]
-	// - ephemeral_ssd: [5, 800]
+	// Size of the system disk, measured in GB.
 	Size pulumi.IntPtrInput `pulumi:"size"`
 }
 
@@ -4275,60 +4930,47 @@ func (o LaunchTemplateSystemDiskOutput) ToLaunchTemplateSystemDiskPtrOutputWithC
 	}).(LaunchTemplateSystemDiskPtrOutput)
 }
 
-// The category of the disk:
-// - cloud: Basic cloud disk.
-// - cloud_efficiency: Ultra cloud disk.
-// - cloud_ssd: SSD cloud Disks.
-// - ephemeral_ssd: local SSD Disks
-// - cloud_essd: ESSD cloud Disks.
-//
-// Default to `cloudEfficiency`.
+// The category of the system disk.
 func (o LaunchTemplateSystemDiskOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-//
-// Default to true
+// Whether to release the system disk when the instance is released. Default to `true`.
 func (o LaunchTemplateSystemDiskOutput) DeleteWithInstance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *bool { return v.DeleteWithInstance }).(pulumi.BoolPtrOutput)
 }
 
-// Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+// System disk description.
 func (o LaunchTemplateSystemDiskOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Encrypted the data in this disk.
-//
-// Default to false
+// Whether the system disk is encrypted.
 func (o LaunchTemplateSystemDiskOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
+// The Iops.
 func (o LaunchTemplateSystemDiskOutput) Iops() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *string { return v.Iops }).(pulumi.StringPtrOutput)
 }
 
+// The ID of the KMS key to use for the system disk.
 func (o LaunchTemplateSystemDiskOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
 
-// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
+// System disk name.
 func (o LaunchTemplateSystemDiskOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// The performance level of the ESSD used as the system disk.
 func (o LaunchTemplateSystemDiskOutput) PerformanceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
 }
 
-// The size of the data disk.
-// - cloud：[5, 2000]
-// - cloud_efficiency：[20, 32768]
-// - cloud_ssd：[20, 32768]
-// - cloud_essd：[20, 32768]
-// - ephemeral_ssd: [5, 800]
+// Size of the system disk, measured in GB.
 func (o LaunchTemplateSystemDiskOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateSystemDisk) *int { return v.Size }).(pulumi.IntPtrOutput)
 }
@@ -4357,14 +4999,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) Elem() LaunchTemplateSystemDiskOutput
 	}).(LaunchTemplateSystemDiskOutput)
 }
 
-// The category of the disk:
-// - cloud: Basic cloud disk.
-// - cloud_efficiency: Ultra cloud disk.
-// - cloud_ssd: SSD cloud Disks.
-// - ephemeral_ssd: local SSD Disks
-// - cloud_essd: ESSD cloud Disks.
-//
-// Default to `cloudEfficiency`.
+// The category of the system disk.
 func (o LaunchTemplateSystemDiskPtrOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *string {
 		if v == nil {
@@ -4374,9 +5009,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) Category() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-//
-// Default to true
+// Whether to release the system disk when the instance is released. Default to `true`.
 func (o LaunchTemplateSystemDiskPtrOutput) DeleteWithInstance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *bool {
 		if v == nil {
@@ -4386,7 +5019,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) DeleteWithInstance() pulumi.BoolPtrOu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+// System disk description.
 func (o LaunchTemplateSystemDiskPtrOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *string {
 		if v == nil {
@@ -4396,9 +5029,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) Description() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Encrypted the data in this disk.
-//
-// Default to false
+// Whether the system disk is encrypted.
 func (o LaunchTemplateSystemDiskPtrOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *bool {
 		if v == nil {
@@ -4408,6 +5039,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) Encrypted() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// The Iops.
 func (o LaunchTemplateSystemDiskPtrOutput) Iops() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *string {
 		if v == nil {
@@ -4417,6 +5049,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) Iops() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The ID of the KMS key to use for the system disk.
 func (o LaunchTemplateSystemDiskPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *string {
 		if v == nil {
@@ -4426,7 +5059,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
+// System disk name.
 func (o LaunchTemplateSystemDiskPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *string {
 		if v == nil {
@@ -4436,6 +5069,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The performance level of the ESSD used as the system disk.
 func (o LaunchTemplateSystemDiskPtrOutput) PerformanceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *string {
 		if v == nil {
@@ -4445,12 +5079,7 @@ func (o LaunchTemplateSystemDiskPtrOutput) PerformanceLevel() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The size of the data disk.
-// - cloud：[5, 2000]
-// - cloud_efficiency：[20, 32768]
-// - cloud_ssd：[20, 32768]
-// - cloud_essd：[20, 32768]
-// - ephemeral_ssd: [5, 800]
+// Size of the system disk, measured in GB.
 func (o LaunchTemplateSystemDiskPtrOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateSystemDisk) *int {
 		if v == nil {
@@ -4460,8 +5089,522 @@ func (o LaunchTemplateSystemDiskPtrOutput) Size() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type PlanMaintenanceWindowTag struct {
+	// The key of the tag used to filter the target resources.
+	Key string `pulumi:"key"`
+	// The value of the tag used to filter the target resources.
+	Value string `pulumi:"value"`
+}
+
+// PlanMaintenanceWindowTagInput is an input type that accepts PlanMaintenanceWindowTagArgs and PlanMaintenanceWindowTagOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTagInput` via:
+//
+//	PlanMaintenanceWindowTagArgs{...}
+type PlanMaintenanceWindowTagInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTagOutput() PlanMaintenanceWindowTagOutput
+	ToPlanMaintenanceWindowTagOutputWithContext(context.Context) PlanMaintenanceWindowTagOutput
+}
+
+type PlanMaintenanceWindowTagArgs struct {
+	// The key of the tag used to filter the target resources.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The value of the tag used to filter the target resources.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (PlanMaintenanceWindowTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTag)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTagArgs) ToPlanMaintenanceWindowTagOutput() PlanMaintenanceWindowTagOutput {
+	return i.ToPlanMaintenanceWindowTagOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTagArgs) ToPlanMaintenanceWindowTagOutputWithContext(ctx context.Context) PlanMaintenanceWindowTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTagOutput)
+}
+
+// PlanMaintenanceWindowTagArrayInput is an input type that accepts PlanMaintenanceWindowTagArray and PlanMaintenanceWindowTagArrayOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTagArrayInput` via:
+//
+//	PlanMaintenanceWindowTagArray{ PlanMaintenanceWindowTagArgs{...} }
+type PlanMaintenanceWindowTagArrayInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTagArrayOutput() PlanMaintenanceWindowTagArrayOutput
+	ToPlanMaintenanceWindowTagArrayOutputWithContext(context.Context) PlanMaintenanceWindowTagArrayOutput
+}
+
+type PlanMaintenanceWindowTagArray []PlanMaintenanceWindowTagInput
+
+func (PlanMaintenanceWindowTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlanMaintenanceWindowTag)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTagArray) ToPlanMaintenanceWindowTagArrayOutput() PlanMaintenanceWindowTagArrayOutput {
+	return i.ToPlanMaintenanceWindowTagArrayOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTagArray) ToPlanMaintenanceWindowTagArrayOutputWithContext(ctx context.Context) PlanMaintenanceWindowTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTagArrayOutput)
+}
+
+type PlanMaintenanceWindowTagOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTag)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTagOutput) ToPlanMaintenanceWindowTagOutput() PlanMaintenanceWindowTagOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTagOutput) ToPlanMaintenanceWindowTagOutputWithContext(ctx context.Context) PlanMaintenanceWindowTagOutput {
+	return o
+}
+
+// The key of the tag used to filter the target resources.
+func (o PlanMaintenanceWindowTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The value of the tag used to filter the target resources.
+func (o PlanMaintenanceWindowTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type PlanMaintenanceWindowTagArrayOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlanMaintenanceWindowTag)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTagArrayOutput) ToPlanMaintenanceWindowTagArrayOutput() PlanMaintenanceWindowTagArrayOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTagArrayOutput) ToPlanMaintenanceWindowTagArrayOutputWithContext(ctx context.Context) PlanMaintenanceWindowTagArrayOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTagArrayOutput) Index(i pulumi.IntInput) PlanMaintenanceWindowTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlanMaintenanceWindowTag {
+		return vs[0].([]PlanMaintenanceWindowTag)[vs[1].(int)]
+	}).(PlanMaintenanceWindowTagOutput)
+}
+
+type PlanMaintenanceWindowTimePeriod struct {
+	// The period unit of the window. Valid values: `Daily`, `Weekly`.
+	PeriodUnit string `pulumi:"periodUnit"`
+	// The time ranges in which the window takes effect within the period. See `rangeList` below.
+	RangeLists []PlanMaintenanceWindowTimePeriodRangeList `pulumi:"rangeLists"`
+}
+
+// PlanMaintenanceWindowTimePeriodInput is an input type that accepts PlanMaintenanceWindowTimePeriodArgs and PlanMaintenanceWindowTimePeriodOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTimePeriodInput` via:
+//
+//	PlanMaintenanceWindowTimePeriodArgs{...}
+type PlanMaintenanceWindowTimePeriodInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTimePeriodOutput() PlanMaintenanceWindowTimePeriodOutput
+	ToPlanMaintenanceWindowTimePeriodOutputWithContext(context.Context) PlanMaintenanceWindowTimePeriodOutput
+}
+
+type PlanMaintenanceWindowTimePeriodArgs struct {
+	// The period unit of the window. Valid values: `Daily`, `Weekly`.
+	PeriodUnit pulumi.StringInput `pulumi:"periodUnit"`
+	// The time ranges in which the window takes effect within the period. See `rangeList` below.
+	RangeLists PlanMaintenanceWindowTimePeriodRangeListArrayInput `pulumi:"rangeLists"`
+}
+
+func (PlanMaintenanceWindowTimePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTimePeriod)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTimePeriodArgs) ToPlanMaintenanceWindowTimePeriodOutput() PlanMaintenanceWindowTimePeriodOutput {
+	return i.ToPlanMaintenanceWindowTimePeriodOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTimePeriodArgs) ToPlanMaintenanceWindowTimePeriodOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimePeriodOutput)
+}
+
+// PlanMaintenanceWindowTimePeriodArrayInput is an input type that accepts PlanMaintenanceWindowTimePeriodArray and PlanMaintenanceWindowTimePeriodArrayOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTimePeriodArrayInput` via:
+//
+//	PlanMaintenanceWindowTimePeriodArray{ PlanMaintenanceWindowTimePeriodArgs{...} }
+type PlanMaintenanceWindowTimePeriodArrayInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTimePeriodArrayOutput() PlanMaintenanceWindowTimePeriodArrayOutput
+	ToPlanMaintenanceWindowTimePeriodArrayOutputWithContext(context.Context) PlanMaintenanceWindowTimePeriodArrayOutput
+}
+
+type PlanMaintenanceWindowTimePeriodArray []PlanMaintenanceWindowTimePeriodInput
+
+func (PlanMaintenanceWindowTimePeriodArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlanMaintenanceWindowTimePeriod)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTimePeriodArray) ToPlanMaintenanceWindowTimePeriodArrayOutput() PlanMaintenanceWindowTimePeriodArrayOutput {
+	return i.ToPlanMaintenanceWindowTimePeriodArrayOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTimePeriodArray) ToPlanMaintenanceWindowTimePeriodArrayOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimePeriodArrayOutput)
+}
+
+type PlanMaintenanceWindowTimePeriodOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTimePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTimePeriod)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTimePeriodOutput) ToPlanMaintenanceWindowTimePeriodOutput() PlanMaintenanceWindowTimePeriodOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimePeriodOutput) ToPlanMaintenanceWindowTimePeriodOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodOutput {
+	return o
+}
+
+// The period unit of the window. Valid values: `Daily`, `Weekly`.
+func (o PlanMaintenanceWindowTimePeriodOutput) PeriodUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimePeriod) string { return v.PeriodUnit }).(pulumi.StringOutput)
+}
+
+// The time ranges in which the window takes effect within the period. See `rangeList` below.
+func (o PlanMaintenanceWindowTimePeriodOutput) RangeLists() PlanMaintenanceWindowTimePeriodRangeListArrayOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimePeriod) []PlanMaintenanceWindowTimePeriodRangeList {
+		return v.RangeLists
+	}).(PlanMaintenanceWindowTimePeriodRangeListArrayOutput)
+}
+
+type PlanMaintenanceWindowTimePeriodArrayOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTimePeriodArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlanMaintenanceWindowTimePeriod)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTimePeriodArrayOutput) ToPlanMaintenanceWindowTimePeriodArrayOutput() PlanMaintenanceWindowTimePeriodArrayOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimePeriodArrayOutput) ToPlanMaintenanceWindowTimePeriodArrayOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodArrayOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimePeriodArrayOutput) Index(i pulumi.IntInput) PlanMaintenanceWindowTimePeriodOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlanMaintenanceWindowTimePeriod {
+		return vs[0].([]PlanMaintenanceWindowTimePeriod)[vs[1].(int)]
+	}).(PlanMaintenanceWindowTimePeriodOutput)
+}
+
+type PlanMaintenanceWindowTimePeriodRangeList struct {
+	// The end time of the window (UTC), in the same format as `startTime`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+	EndTime string `pulumi:"endTime"`
+	// The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+	StartTime string `pulumi:"startTime"`
+}
+
+// PlanMaintenanceWindowTimePeriodRangeListInput is an input type that accepts PlanMaintenanceWindowTimePeriodRangeListArgs and PlanMaintenanceWindowTimePeriodRangeListOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTimePeriodRangeListInput` via:
+//
+//	PlanMaintenanceWindowTimePeriodRangeListArgs{...}
+type PlanMaintenanceWindowTimePeriodRangeListInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTimePeriodRangeListOutput() PlanMaintenanceWindowTimePeriodRangeListOutput
+	ToPlanMaintenanceWindowTimePeriodRangeListOutputWithContext(context.Context) PlanMaintenanceWindowTimePeriodRangeListOutput
+}
+
+type PlanMaintenanceWindowTimePeriodRangeListArgs struct {
+	// The end time of the window (UTC), in the same format as `startTime`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+}
+
+func (PlanMaintenanceWindowTimePeriodRangeListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTimePeriodRangeListArgs) ToPlanMaintenanceWindowTimePeriodRangeListOutput() PlanMaintenanceWindowTimePeriodRangeListOutput {
+	return i.ToPlanMaintenanceWindowTimePeriodRangeListOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTimePeriodRangeListArgs) ToPlanMaintenanceWindowTimePeriodRangeListOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodRangeListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimePeriodRangeListOutput)
+}
+
+// PlanMaintenanceWindowTimePeriodRangeListArrayInput is an input type that accepts PlanMaintenanceWindowTimePeriodRangeListArray and PlanMaintenanceWindowTimePeriodRangeListArrayOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTimePeriodRangeListArrayInput` via:
+//
+//	PlanMaintenanceWindowTimePeriodRangeListArray{ PlanMaintenanceWindowTimePeriodRangeListArgs{...} }
+type PlanMaintenanceWindowTimePeriodRangeListArrayInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTimePeriodRangeListArrayOutput() PlanMaintenanceWindowTimePeriodRangeListArrayOutput
+	ToPlanMaintenanceWindowTimePeriodRangeListArrayOutputWithContext(context.Context) PlanMaintenanceWindowTimePeriodRangeListArrayOutput
+}
+
+type PlanMaintenanceWindowTimePeriodRangeListArray []PlanMaintenanceWindowTimePeriodRangeListInput
+
+func (PlanMaintenanceWindowTimePeriodRangeListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlanMaintenanceWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTimePeriodRangeListArray) ToPlanMaintenanceWindowTimePeriodRangeListArrayOutput() PlanMaintenanceWindowTimePeriodRangeListArrayOutput {
+	return i.ToPlanMaintenanceWindowTimePeriodRangeListArrayOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTimePeriodRangeListArray) ToPlanMaintenanceWindowTimePeriodRangeListArrayOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodRangeListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimePeriodRangeListArrayOutput)
+}
+
+type PlanMaintenanceWindowTimePeriodRangeListOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTimePeriodRangeListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTimePeriodRangeListOutput) ToPlanMaintenanceWindowTimePeriodRangeListOutput() PlanMaintenanceWindowTimePeriodRangeListOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimePeriodRangeListOutput) ToPlanMaintenanceWindowTimePeriodRangeListOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodRangeListOutput {
+	return o
+}
+
+// The end time of the window (UTC), in the same format as `startTime`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+func (o PlanMaintenanceWindowTimePeriodRangeListOutput) EndTime() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimePeriodRangeList) string { return v.EndTime }).(pulumi.StringOutput)
+}
+
+// The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+func (o PlanMaintenanceWindowTimePeriodRangeListOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimePeriodRangeList) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+type PlanMaintenanceWindowTimePeriodRangeListArrayOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTimePeriodRangeListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlanMaintenanceWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTimePeriodRangeListArrayOutput) ToPlanMaintenanceWindowTimePeriodRangeListArrayOutput() PlanMaintenanceWindowTimePeriodRangeListArrayOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimePeriodRangeListArrayOutput) ToPlanMaintenanceWindowTimePeriodRangeListArrayOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimePeriodRangeListArrayOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimePeriodRangeListArrayOutput) Index(i pulumi.IntInput) PlanMaintenanceWindowTimePeriodRangeListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlanMaintenanceWindowTimePeriodRangeList {
+		return vs[0].([]PlanMaintenanceWindowTimePeriodRangeList)[vs[1].(int)]
+	}).(PlanMaintenanceWindowTimePeriodRangeListOutput)
+}
+
+type PlanMaintenanceWindowTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// PlanMaintenanceWindowTimeoutsInput is an input type that accepts PlanMaintenanceWindowTimeoutsArgs and PlanMaintenanceWindowTimeoutsOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTimeoutsInput` via:
+//
+//	PlanMaintenanceWindowTimeoutsArgs{...}
+type PlanMaintenanceWindowTimeoutsInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTimeoutsOutput() PlanMaintenanceWindowTimeoutsOutput
+	ToPlanMaintenanceWindowTimeoutsOutputWithContext(context.Context) PlanMaintenanceWindowTimeoutsOutput
+}
+
+type PlanMaintenanceWindowTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (PlanMaintenanceWindowTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTimeouts)(nil)).Elem()
+}
+
+func (i PlanMaintenanceWindowTimeoutsArgs) ToPlanMaintenanceWindowTimeoutsOutput() PlanMaintenanceWindowTimeoutsOutput {
+	return i.ToPlanMaintenanceWindowTimeoutsOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTimeoutsArgs) ToPlanMaintenanceWindowTimeoutsOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimeoutsOutput)
+}
+
+func (i PlanMaintenanceWindowTimeoutsArgs) ToPlanMaintenanceWindowTimeoutsPtrOutput() PlanMaintenanceWindowTimeoutsPtrOutput {
+	return i.ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i PlanMaintenanceWindowTimeoutsArgs) ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimeoutsOutput).ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(ctx)
+}
+
+// PlanMaintenanceWindowTimeoutsPtrInput is an input type that accepts PlanMaintenanceWindowTimeoutsArgs, PlanMaintenanceWindowTimeoutsPtr and PlanMaintenanceWindowTimeoutsPtrOutput values.
+// You can construct a concrete instance of `PlanMaintenanceWindowTimeoutsPtrInput` via:
+//
+//	        PlanMaintenanceWindowTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PlanMaintenanceWindowTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToPlanMaintenanceWindowTimeoutsPtrOutput() PlanMaintenanceWindowTimeoutsPtrOutput
+	ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(context.Context) PlanMaintenanceWindowTimeoutsPtrOutput
+}
+
+type planMaintenanceWindowTimeoutsPtrType PlanMaintenanceWindowTimeoutsArgs
+
+func PlanMaintenanceWindowTimeoutsPtr(v *PlanMaintenanceWindowTimeoutsArgs) PlanMaintenanceWindowTimeoutsPtrInput {
+	return (*planMaintenanceWindowTimeoutsPtrType)(v)
+}
+
+func (*planMaintenanceWindowTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlanMaintenanceWindowTimeouts)(nil)).Elem()
+}
+
+func (i *planMaintenanceWindowTimeoutsPtrType) ToPlanMaintenanceWindowTimeoutsPtrOutput() PlanMaintenanceWindowTimeoutsPtrOutput {
+	return i.ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *planMaintenanceWindowTimeoutsPtrType) ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanMaintenanceWindowTimeoutsPtrOutput)
+}
+
+type PlanMaintenanceWindowTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanMaintenanceWindowTimeouts)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTimeoutsOutput) ToPlanMaintenanceWindowTimeoutsOutput() PlanMaintenanceWindowTimeoutsOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimeoutsOutput) ToPlanMaintenanceWindowTimeoutsOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimeoutsOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimeoutsOutput) ToPlanMaintenanceWindowTimeoutsPtrOutput() PlanMaintenanceWindowTimeoutsPtrOutput {
+	return o.ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o PlanMaintenanceWindowTimeoutsOutput) ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PlanMaintenanceWindowTimeouts) *PlanMaintenanceWindowTimeouts {
+		return &v
+	}).(PlanMaintenanceWindowTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlanMaintenanceWindowTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PlanMaintenanceWindowTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o PlanMaintenanceWindowTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlanMaintenanceWindowTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanMaintenanceWindowTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type PlanMaintenanceWindowTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (PlanMaintenanceWindowTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlanMaintenanceWindowTimeouts)(nil)).Elem()
+}
+
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) ToPlanMaintenanceWindowTimeoutsPtrOutput() PlanMaintenanceWindowTimeoutsPtrOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) ToPlanMaintenanceWindowTimeoutsPtrOutputWithContext(ctx context.Context) PlanMaintenanceWindowTimeoutsPtrOutput {
+	return o
+}
+
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) Elem() PlanMaintenanceWindowTimeoutsOutput {
+	return o.ApplyT(func(v *PlanMaintenanceWindowTimeouts) PlanMaintenanceWindowTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret PlanMaintenanceWindowTimeouts
+		return ret
+	}).(PlanMaintenanceWindowTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlanMaintenanceWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlanMaintenanceWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlanMaintenanceWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlanMaintenanceWindowTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlanMaintenanceWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type ReservedInstanceOperationLock struct {
-	// The reason why the reserved instance was locked.
+	// (String) The reason why the reserved instance was locked.
 	LockReason *string `pulumi:"lockReason"`
 }
 
@@ -4477,7 +5620,7 @@ type ReservedInstanceOperationLockInput interface {
 }
 
 type ReservedInstanceOperationLockArgs struct {
-	// The reason why the reserved instance was locked.
+	// (String) The reason why the reserved instance was locked.
 	LockReason pulumi.StringPtrInput `pulumi:"lockReason"`
 }
 
@@ -4532,7 +5675,7 @@ func (o ReservedInstanceOperationLockOutput) ToReservedInstanceOperationLockOutp
 	return o
 }
 
-// The reason why the reserved instance was locked.
+// (String) The reason why the reserved instance was locked.
 func (o ReservedInstanceOperationLockOutput) LockReason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReservedInstanceOperationLock) *string { return v.LockReason }).(pulumi.StringPtrOutput)
 }
@@ -4558,8 +5701,10 @@ func (o ReservedInstanceOperationLockArrayOutput) Index(i pulumi.IntInput) Reser
 }
 
 type SnapshotPolicyCopyEncryptionConfiguration struct {
-	Encrypted *bool   `pulumi:"encrypted"`
-	KmsKeyId  *string `pulumi:"kmsKeyId"`
+	// Whether to encrypt the snapshot.
+	Encrypted *bool `pulumi:"encrypted"`
+	// The KMS key ID used for encryption.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
 }
 
 // SnapshotPolicyCopyEncryptionConfigurationInput is an input type that accepts SnapshotPolicyCopyEncryptionConfigurationArgs and SnapshotPolicyCopyEncryptionConfigurationOutput values.
@@ -4574,8 +5719,10 @@ type SnapshotPolicyCopyEncryptionConfigurationInput interface {
 }
 
 type SnapshotPolicyCopyEncryptionConfigurationArgs struct {
-	Encrypted pulumi.BoolPtrInput   `pulumi:"encrypted"`
-	KmsKeyId  pulumi.StringPtrInput `pulumi:"kmsKeyId"`
+	// Whether to encrypt the snapshot.
+	Encrypted pulumi.BoolPtrInput `pulumi:"encrypted"`
+	// The KMS key ID used for encryption.
+	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
 }
 
 func (SnapshotPolicyCopyEncryptionConfigurationArgs) ElementType() reflect.Type {
@@ -4655,10 +5802,12 @@ func (o SnapshotPolicyCopyEncryptionConfigurationOutput) ToSnapshotPolicyCopyEnc
 	}).(SnapshotPolicyCopyEncryptionConfigurationPtrOutput)
 }
 
+// Whether to encrypt the snapshot.
 func (o SnapshotPolicyCopyEncryptionConfigurationOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SnapshotPolicyCopyEncryptionConfiguration) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
+// The KMS key ID used for encryption.
 func (o SnapshotPolicyCopyEncryptionConfigurationOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SnapshotPolicyCopyEncryptionConfiguration) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -4687,6 +5836,7 @@ func (o SnapshotPolicyCopyEncryptionConfigurationPtrOutput) Elem() SnapshotPolic
 	}).(SnapshotPolicyCopyEncryptionConfigurationOutput)
 }
 
+// Whether to encrypt the snapshot.
 func (o SnapshotPolicyCopyEncryptionConfigurationPtrOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SnapshotPolicyCopyEncryptionConfiguration) *bool {
 		if v == nil {
@@ -4696,6 +5846,7 @@ func (o SnapshotPolicyCopyEncryptionConfigurationPtrOutput) Encrypted() pulumi.B
 	}).(pulumi.BoolPtrOutput)
 }
 
+// The KMS key ID used for encryption.
 func (o SnapshotPolicyCopyEncryptionConfigurationPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SnapshotPolicyCopyEncryptionConfiguration) *string {
 		if v == nil {
@@ -4706,7 +5857,9 @@ func (o SnapshotPolicyCopyEncryptionConfigurationPtrOutput) KmsKeyId() pulumi.St
 }
 
 type SnapshotPolicyTargetTag struct {
-	TagKey   *string `pulumi:"tagKey"`
+	// The key of the tag.
+	TagKey *string `pulumi:"tagKey"`
+	// The value of the tag.
 	TagValue *string `pulumi:"tagValue"`
 }
 
@@ -4722,7 +5875,9 @@ type SnapshotPolicyTargetTagInput interface {
 }
 
 type SnapshotPolicyTargetTagArgs struct {
-	TagKey   pulumi.StringPtrInput `pulumi:"tagKey"`
+	// The key of the tag.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// The value of the tag.
 	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
 }
 
@@ -4777,10 +5932,12 @@ func (o SnapshotPolicyTargetTagOutput) ToSnapshotPolicyTargetTagOutputWithContex
 	return o
 }
 
+// The key of the tag.
 func (o SnapshotPolicyTargetTagOutput) TagKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SnapshotPolicyTargetTag) *string { return v.TagKey }).(pulumi.StringPtrOutput)
 }
 
+// The value of the tag.
 func (o SnapshotPolicyTargetTagOutput) TagValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SnapshotPolicyTargetTag) *string { return v.TagValue }).(pulumi.StringPtrOutput)
 }
@@ -4806,27 +5963,27 @@ func (o SnapshotPolicyTargetTagArrayOutput) Index(i pulumi.IntInput) SnapshotPol
 }
 
 type GetActivationsActivation struct {
-	// The ID of the activation code.
+	// (String) The ID of the activation code.
 	ActivationId string `pulumi:"activationId"`
-	// The time when the activation code was created.
+	// (String) The time when the activation code was created.
 	CreateTime string `pulumi:"createTime"`
-	// The number of instances that have been logged out.
+	// (Int) The number of instances that have been logged out.
 	DeregisteredCount int `pulumi:"deregisteredCount"`
-	// Description of the corresponding activation code.
+	// (String) Description of the corresponding activation code.
 	Description string `pulumi:"description"`
-	// Indicates whether the activation code is disabled.
+	// (Bool) Indicates whether the activation code is disabled.
 	Disabled bool `pulumi:"disabled"`
-	// The ID of the Activation.
+	// (String) The ID of the Activation.
 	Id string `pulumi:"id"`
-	// The maximum number of times the activation code is used to register a managed instance.
+	// (Int) The maximum number of times the activation code is used to register a managed instance.
 	InstanceCount int `pulumi:"instanceCount"`
 	// The default prefix of the instance name.
 	InstanceName string `pulumi:"instanceName"`
-	// The IP address of the host that allows the activation code to be used.
+	// (String) The IP address of the host that allows the activation code to be used.
 	IpAddressRange string `pulumi:"ipAddressRange"`
-	// The number of instances that were registered.
+	// (Int) The number of instances that were registered.
 	RegisteredCount int `pulumi:"registeredCount"`
-	// The validity period of the activation code. Unit: hours.
+	// (Int) The validity period of the activation code. Unit: hours.
 	TimeToLiveInHours int `pulumi:"timeToLiveInHours"`
 }
 
@@ -4842,27 +5999,27 @@ type GetActivationsActivationInput interface {
 }
 
 type GetActivationsActivationArgs struct {
-	// The ID of the activation code.
+	// (String) The ID of the activation code.
 	ActivationId pulumi.StringInput `pulumi:"activationId"`
-	// The time when the activation code was created.
+	// (String) The time when the activation code was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The number of instances that have been logged out.
+	// (Int) The number of instances that have been logged out.
 	DeregisteredCount pulumi.IntInput `pulumi:"deregisteredCount"`
-	// Description of the corresponding activation code.
+	// (String) Description of the corresponding activation code.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Indicates whether the activation code is disabled.
+	// (Bool) Indicates whether the activation code is disabled.
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// The ID of the Activation.
+	// (String) The ID of the Activation.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The maximum number of times the activation code is used to register a managed instance.
+	// (Int) The maximum number of times the activation code is used to register a managed instance.
 	InstanceCount pulumi.IntInput `pulumi:"instanceCount"`
 	// The default prefix of the instance name.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The IP address of the host that allows the activation code to be used.
+	// (String) The IP address of the host that allows the activation code to be used.
 	IpAddressRange pulumi.StringInput `pulumi:"ipAddressRange"`
-	// The number of instances that were registered.
+	// (Int) The number of instances that were registered.
 	RegisteredCount pulumi.IntInput `pulumi:"registeredCount"`
-	// The validity period of the activation code. Unit: hours.
+	// (Int) The validity period of the activation code. Unit: hours.
 	TimeToLiveInHours pulumi.IntInput `pulumi:"timeToLiveInHours"`
 }
 
@@ -4917,37 +6074,37 @@ func (o GetActivationsActivationOutput) ToGetActivationsActivationOutputWithCont
 	return o
 }
 
-// The ID of the activation code.
+// (String) The ID of the activation code.
 func (o GetActivationsActivationOutput) ActivationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActivationsActivation) string { return v.ActivationId }).(pulumi.StringOutput)
 }
 
-// The time when the activation code was created.
+// (String) The time when the activation code was created.
 func (o GetActivationsActivationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActivationsActivation) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The number of instances that have been logged out.
+// (Int) The number of instances that have been logged out.
 func (o GetActivationsActivationOutput) DeregisteredCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetActivationsActivation) int { return v.DeregisteredCount }).(pulumi.IntOutput)
 }
 
-// Description of the corresponding activation code.
+// (String) Description of the corresponding activation code.
 func (o GetActivationsActivationOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActivationsActivation) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Indicates whether the activation code is disabled.
+// (Bool) Indicates whether the activation code is disabled.
 func (o GetActivationsActivationOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetActivationsActivation) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the Activation.
+// (String) The ID of the Activation.
 func (o GetActivationsActivationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActivationsActivation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The maximum number of times the activation code is used to register a managed instance.
+// (Int) The maximum number of times the activation code is used to register a managed instance.
 func (o GetActivationsActivationOutput) InstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetActivationsActivation) int { return v.InstanceCount }).(pulumi.IntOutput)
 }
@@ -4957,17 +6114,17 @@ func (o GetActivationsActivationOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActivationsActivation) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The IP address of the host that allows the activation code to be used.
+// (String) The IP address of the host that allows the activation code to be used.
 func (o GetActivationsActivationOutput) IpAddressRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActivationsActivation) string { return v.IpAddressRange }).(pulumi.StringOutput)
 }
 
-// The number of instances that were registered.
+// (Int) The number of instances that were registered.
 func (o GetActivationsActivationOutput) RegisteredCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetActivationsActivation) int { return v.RegisteredCount }).(pulumi.IntOutput)
 }
 
-// The validity period of the activation code. Unit: hours.
+// (Int) The validity period of the activation code. Unit: hours.
 func (o GetActivationsActivationOutput) TimeToLiveInHours() pulumi.IntOutput {
 	return o.ApplyT(func(v GetActivationsActivation) int { return v.TimeToLiveInHours }).(pulumi.IntOutput)
 }
@@ -4992,42 +6149,1052 @@ func (o GetActivationsActivationArrayOutput) Index(i pulumi.IntInput) GetActivat
 	}).(GetActivationsActivationOutput)
 }
 
-type GetAutoSnapshotPoliciesPolicy struct {
-	// The association type between the automatic snapshot policy and target resources.
-	AssociationType string `pulumi:"associationType"`
-	// The ID of the Auto Snapshot Policy.
-	AutoSnapshotPolicyId string `pulumi:"autoSnapshotPolicyId"`
-	// The name of the automatic snapshot policy.
-	AutoSnapshotPolicyName string `pulumi:"autoSnapshotPolicyName"`
-	// The retention period of the snapshot copied across regions.
-	CopiedSnapshotsRetentionDays int `pulumi:"copiedSnapshotsRetentionDays"`
-	// The time when the automatic snapshot policy was created.
-	CreateTime string `pulumi:"createTime"`
-	// The number of disks to which the automatic snapshot policy is applied.
-	DiskNums int `pulumi:"diskNums"`
-	// Specifies whether to enable the system to automatically copy snapshots across regions.
-	EnableCrossRegionCopy bool `pulumi:"enableCrossRegionCopy"`
-	// The ID of the Auto Snapshot Policy.
-	Id string `pulumi:"id"`
-	// The total number of records.
-	RecordTotal int `pulumi:"recordTotal"`
-	// The region ID of the automatic snapshot policy.
+type GetAutoProvisioningGroupsGroup struct {
+	// (String) The ID of the auto provisioning group.
+	AutoProvisioningGroupId string `pulumi:"autoProvisioningGroupId"`
+	// The name of the auto provisioning group. The filter is sent to the server.
+	AutoProvisioningGroupName string `pulumi:"autoProvisioningGroupName"`
+	// (String) The delivery type. Valid values: `request`, `maintain` and `candidate`.
+	AutoProvisioningGroupType string `pulumi:"autoProvisioningGroupType"`
+	// (List of Object) A single-element list with the candidate auto provisioning group options.
+	CandidateOptions []GetAutoProvisioningGroupsGroupCandidateOption `pulumi:"candidateOptions"`
+	// (List of Object) A single-element list with the current capacity distribution of the group.
+	CapacitySpecifications []GetAutoProvisioningGroupsGroupCapacitySpecification `pulumi:"capacitySpecifications"`
+	// (String) The time when the auto provisioning group was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	CreationTime string `pulumi:"creationTime"`
+	// (String) The policy applied when the current capacity exceeds the target capacity and a scale-in is triggered. `termination` releases the scaled-in instances; `no-termination` only removes them from the auto provisioning group without releasing them. Valid values: `no-termination` and `termination`.
+	ExcessCapacityTerminationPolicy string `pulumi:"excessCapacityTerminationPolicy"`
+	// (List of Object) A list of extended configurations of the launch template.
+	LaunchTemplateConfigs []GetAutoProvisioningGroupsGroupLaunchTemplateConfig `pulumi:"launchTemplateConfigs"`
+	// (String) The ID of the launch template.
+	LaunchTemplateId string `pulumi:"launchTemplateId"`
+	// (String) The version of the launch template.
+	LaunchTemplateVersion string `pulumi:"launchTemplateVersion"`
+	// (String) The global maximum price for preemptible instances, as returned by the service.
+	MaxSpotPrice string `pulumi:"maxSpotPrice"`
+	// (List of Object) A single-element list with the pay-as-you-go options.
+	PayAsYouGoOptions []GetAutoProvisioningGroupsGroupPayAsYouGoOption `pulumi:"payAsYouGoOptions"`
+	// (String) The ID of the region.
 	RegionId string `pulumi:"regionId"`
-	// The automatic snapshot repetition dates.
+	// The ID of the resource group to which the auto provisioning group belongs.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (List of Object) A single-element list with the preemptible instance options.
+	SpotOptions []GetAutoProvisioningGroupsGroupSpotOption `pulumi:"spotOptions"`
+	// (String) The scheduling state of the auto provisioning group. Valid values: `fulfilled`, `pending-fulfillment`, `pending-termination` and `error`.
+	State string `pulumi:"state"`
+	// (String) The status of the auto provisioning group. Valid values: `submitted`, `active`, `deleted`, `delete-running` and `modifying`.
+	Status string `pulumi:"status"`
+	// (List of String) The processes that are suspended for the group. Valid values: `ScaleIn` and `ScaleOut`.
+	SuspendedProcesses []string `pulumi:"suspendedProcesses"`
+	// A mapping of tags to filter by. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+	Tags map[string]string `pulumi:"tags"`
+	// (List of Object) A single-element list describing the target capacity.
+	TargetCapacitySpecifications []GetAutoProvisioningGroupsGroupTargetCapacitySpecification `pulumi:"targetCapacitySpecifications"`
+	// (Bool) Whether the instances in the auto provisioning group are released when the group is deleted. When `false`, the instances are retained.
+	TerminateInstances bool `pulumi:"terminateInstances"`
+	// (Bool) Whether the instances in the auto provisioning group are released when the group expires. When `false`, the instances are only removed from the group and are not released.
+	TerminateInstancesWithExpiration bool `pulumi:"terminateInstancesWithExpiration"`
+	// (String) The time when the auto provisioning group takes effect, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	ValidFrom string `pulumi:"validFrom"`
+	// (String) The time when the auto provisioning group expires, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	ValidUntil string `pulumi:"validUntil"`
+}
+
+// GetAutoProvisioningGroupsGroupInput is an input type that accepts GetAutoProvisioningGroupsGroupArgs and GetAutoProvisioningGroupsGroupOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupInput` via:
+//
+//	GetAutoProvisioningGroupsGroupArgs{...}
+type GetAutoProvisioningGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupOutput() GetAutoProvisioningGroupsGroupOutput
+	ToGetAutoProvisioningGroupsGroupOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupOutput
+}
+
+type GetAutoProvisioningGroupsGroupArgs struct {
+	// (String) The ID of the auto provisioning group.
+	AutoProvisioningGroupId pulumi.StringInput `pulumi:"autoProvisioningGroupId"`
+	// The name of the auto provisioning group. The filter is sent to the server.
+	AutoProvisioningGroupName pulumi.StringInput `pulumi:"autoProvisioningGroupName"`
+	// (String) The delivery type. Valid values: `request`, `maintain` and `candidate`.
+	AutoProvisioningGroupType pulumi.StringInput `pulumi:"autoProvisioningGroupType"`
+	// (List of Object) A single-element list with the candidate auto provisioning group options.
+	CandidateOptions GetAutoProvisioningGroupsGroupCandidateOptionArrayInput `pulumi:"candidateOptions"`
+	// (List of Object) A single-element list with the current capacity distribution of the group.
+	CapacitySpecifications GetAutoProvisioningGroupsGroupCapacitySpecificationArrayInput `pulumi:"capacitySpecifications"`
+	// (String) The time when the auto provisioning group was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	CreationTime pulumi.StringInput `pulumi:"creationTime"`
+	// (String) The policy applied when the current capacity exceeds the target capacity and a scale-in is triggered. `termination` releases the scaled-in instances; `no-termination` only removes them from the auto provisioning group without releasing them. Valid values: `no-termination` and `termination`.
+	ExcessCapacityTerminationPolicy pulumi.StringInput `pulumi:"excessCapacityTerminationPolicy"`
+	// (List of Object) A list of extended configurations of the launch template.
+	LaunchTemplateConfigs GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayInput `pulumi:"launchTemplateConfigs"`
+	// (String) The ID of the launch template.
+	LaunchTemplateId pulumi.StringInput `pulumi:"launchTemplateId"`
+	// (String) The version of the launch template.
+	LaunchTemplateVersion pulumi.StringInput `pulumi:"launchTemplateVersion"`
+	// (String) The global maximum price for preemptible instances, as returned by the service.
+	MaxSpotPrice pulumi.StringInput `pulumi:"maxSpotPrice"`
+	// (List of Object) A single-element list with the pay-as-you-go options.
+	PayAsYouGoOptions GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayInput `pulumi:"payAsYouGoOptions"`
+	// (String) The ID of the region.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The ID of the resource group to which the auto provisioning group belongs.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (List of Object) A single-element list with the preemptible instance options.
+	SpotOptions GetAutoProvisioningGroupsGroupSpotOptionArrayInput `pulumi:"spotOptions"`
+	// (String) The scheduling state of the auto provisioning group. Valid values: `fulfilled`, `pending-fulfillment`, `pending-termination` and `error`.
+	State pulumi.StringInput `pulumi:"state"`
+	// (String) The status of the auto provisioning group. Valid values: `submitted`, `active`, `deleted`, `delete-running` and `modifying`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (List of String) The processes that are suspended for the group. Valid values: `ScaleIn` and `ScaleOut`.
+	SuspendedProcesses pulumi.StringArrayInput `pulumi:"suspendedProcesses"`
+	// A mapping of tags to filter by. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// (List of Object) A single-element list describing the target capacity.
+	TargetCapacitySpecifications GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayInput `pulumi:"targetCapacitySpecifications"`
+	// (Bool) Whether the instances in the auto provisioning group are released when the group is deleted. When `false`, the instances are retained.
+	TerminateInstances pulumi.BoolInput `pulumi:"terminateInstances"`
+	// (Bool) Whether the instances in the auto provisioning group are released when the group expires. When `false`, the instances are only removed from the group and are not released.
+	TerminateInstancesWithExpiration pulumi.BoolInput `pulumi:"terminateInstancesWithExpiration"`
+	// (String) The time when the auto provisioning group takes effect, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	ValidFrom pulumi.StringInput `pulumi:"validFrom"`
+	// (String) The time when the auto provisioning group expires, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	ValidUntil pulumi.StringInput `pulumi:"validUntil"`
+}
+
+func (GetAutoProvisioningGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroup)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupArgs) ToGetAutoProvisioningGroupsGroupOutput() GetAutoProvisioningGroupsGroupOutput {
+	return i.ToGetAutoProvisioningGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupArgs) ToGetAutoProvisioningGroupsGroupOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupOutput)
+}
+
+// GetAutoProvisioningGroupsGroupArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupArray and GetAutoProvisioningGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupArray{ GetAutoProvisioningGroupsGroupArgs{...} }
+type GetAutoProvisioningGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupArrayOutput() GetAutoProvisioningGroupsGroupArrayOutput
+	ToGetAutoProvisioningGroupsGroupArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupArray []GetAutoProvisioningGroupsGroupInput
+
+func (GetAutoProvisioningGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroup)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupArray) ToGetAutoProvisioningGroupsGroupArrayOutput() GetAutoProvisioningGroupsGroupArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupArray) ToGetAutoProvisioningGroupsGroupArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroup)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupOutput) ToGetAutoProvisioningGroupsGroupOutput() GetAutoProvisioningGroupsGroupOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupOutput) ToGetAutoProvisioningGroupsGroupOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupOutput {
+	return o
+}
+
+// (String) The ID of the auto provisioning group.
+func (o GetAutoProvisioningGroupsGroupOutput) AutoProvisioningGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.AutoProvisioningGroupId }).(pulumi.StringOutput)
+}
+
+// The name of the auto provisioning group. The filter is sent to the server.
+func (o GetAutoProvisioningGroupsGroupOutput) AutoProvisioningGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.AutoProvisioningGroupName }).(pulumi.StringOutput)
+}
+
+// (String) The delivery type. Valid values: `request`, `maintain` and `candidate`.
+func (o GetAutoProvisioningGroupsGroupOutput) AutoProvisioningGroupType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.AutoProvisioningGroupType }).(pulumi.StringOutput)
+}
+
+// (List of Object) A single-element list with the candidate auto provisioning group options.
+func (o GetAutoProvisioningGroupsGroupOutput) CandidateOptions() GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []GetAutoProvisioningGroupsGroupCandidateOption {
+		return v.CandidateOptions
+	}).(GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput)
+}
+
+// (List of Object) A single-element list with the current capacity distribution of the group.
+func (o GetAutoProvisioningGroupsGroupOutput) CapacitySpecifications() GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []GetAutoProvisioningGroupsGroupCapacitySpecification {
+		return v.CapacitySpecifications
+	}).(GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput)
+}
+
+// (String) The time when the auto provisioning group was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+func (o GetAutoProvisioningGroupsGroupOutput) CreationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.CreationTime }).(pulumi.StringOutput)
+}
+
+// (String) The policy applied when the current capacity exceeds the target capacity and a scale-in is triggered. `termination` releases the scaled-in instances; `no-termination` only removes them from the auto provisioning group without releasing them. Valid values: `no-termination` and `termination`.
+func (o GetAutoProvisioningGroupsGroupOutput) ExcessCapacityTerminationPolicy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.ExcessCapacityTerminationPolicy }).(pulumi.StringOutput)
+}
+
+// (List of Object) A list of extended configurations of the launch template.
+func (o GetAutoProvisioningGroupsGroupOutput) LaunchTemplateConfigs() GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []GetAutoProvisioningGroupsGroupLaunchTemplateConfig {
+		return v.LaunchTemplateConfigs
+	}).(GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput)
+}
+
+// (String) The ID of the launch template.
+func (o GetAutoProvisioningGroupsGroupOutput) LaunchTemplateId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.LaunchTemplateId }).(pulumi.StringOutput)
+}
+
+// (String) The version of the launch template.
+func (o GetAutoProvisioningGroupsGroupOutput) LaunchTemplateVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.LaunchTemplateVersion }).(pulumi.StringOutput)
+}
+
+// (String) The global maximum price for preemptible instances, as returned by the service.
+func (o GetAutoProvisioningGroupsGroupOutput) MaxSpotPrice() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.MaxSpotPrice }).(pulumi.StringOutput)
+}
+
+// (List of Object) A single-element list with the pay-as-you-go options.
+func (o GetAutoProvisioningGroupsGroupOutput) PayAsYouGoOptions() GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []GetAutoProvisioningGroupsGroupPayAsYouGoOption {
+		return v.PayAsYouGoOptions
+	}).(GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput)
+}
+
+// (String) The ID of the region.
+func (o GetAutoProvisioningGroupsGroupOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group to which the auto provisioning group belongs.
+func (o GetAutoProvisioningGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (List of Object) A single-element list with the preemptible instance options.
+func (o GetAutoProvisioningGroupsGroupOutput) SpotOptions() GetAutoProvisioningGroupsGroupSpotOptionArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []GetAutoProvisioningGroupsGroupSpotOption {
+		return v.SpotOptions
+	}).(GetAutoProvisioningGroupsGroupSpotOptionArrayOutput)
+}
+
+// (String) The scheduling state of the auto provisioning group. Valid values: `fulfilled`, `pending-fulfillment`, `pending-termination` and `error`.
+func (o GetAutoProvisioningGroupsGroupOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.State }).(pulumi.StringOutput)
+}
+
+// (String) The status of the auto provisioning group. Valid values: `submitted`, `active`, `deleted`, `delete-running` and `modifying`.
+func (o GetAutoProvisioningGroupsGroupOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (List of String) The processes that are suspended for the group. Valid values: `ScaleIn` and `ScaleOut`.
+func (o GetAutoProvisioningGroupsGroupOutput) SuspendedProcesses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []string { return v.SuspendedProcesses }).(pulumi.StringArrayOutput)
+}
+
+// A mapping of tags to filter by. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+func (o GetAutoProvisioningGroupsGroupOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// (List of Object) A single-element list describing the target capacity.
+func (o GetAutoProvisioningGroupsGroupOutput) TargetCapacitySpecifications() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) []GetAutoProvisioningGroupsGroupTargetCapacitySpecification {
+		return v.TargetCapacitySpecifications
+	}).(GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput)
+}
+
+// (Bool) Whether the instances in the auto provisioning group are released when the group is deleted. When `false`, the instances are retained.
+func (o GetAutoProvisioningGroupsGroupOutput) TerminateInstances() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) bool { return v.TerminateInstances }).(pulumi.BoolOutput)
+}
+
+// (Bool) Whether the instances in the auto provisioning group are released when the group expires. When `false`, the instances are only removed from the group and are not released.
+func (o GetAutoProvisioningGroupsGroupOutput) TerminateInstancesWithExpiration() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) bool { return v.TerminateInstancesWithExpiration }).(pulumi.BoolOutput)
+}
+
+// (String) The time when the auto provisioning group takes effect, in UTC and formatted as `2026-11-05T10:00:00Z`.
+func (o GetAutoProvisioningGroupsGroupOutput) ValidFrom() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.ValidFrom }).(pulumi.StringOutput)
+}
+
+// (String) The time when the auto provisioning group expires, in UTC and formatted as `2026-11-05T10:00:00Z`.
+func (o GetAutoProvisioningGroupsGroupOutput) ValidUntil() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroup) string { return v.ValidUntil }).(pulumi.StringOutput)
+}
+
+type GetAutoProvisioningGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroup)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupArrayOutput) ToGetAutoProvisioningGroupsGroupArrayOutput() GetAutoProvisioningGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupArrayOutput) ToGetAutoProvisioningGroupsGroupArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroup {
+		return vs[0].([]GetAutoProvisioningGroupsGroup)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupOutput)
+}
+
+type GetAutoProvisioningGroupsGroupCandidateOption struct {
+	// (Int) The timeout, in minutes, that the group tries to reach the target capacity.
+	TimeoutMinutes int `pulumi:"timeoutMinutes"`
+}
+
+// GetAutoProvisioningGroupsGroupCandidateOptionInput is an input type that accepts GetAutoProvisioningGroupsGroupCandidateOptionArgs and GetAutoProvisioningGroupsGroupCandidateOptionOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupCandidateOptionInput` via:
+//
+//	GetAutoProvisioningGroupsGroupCandidateOptionArgs{...}
+type GetAutoProvisioningGroupsGroupCandidateOptionInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupCandidateOptionOutput() GetAutoProvisioningGroupsGroupCandidateOptionOutput
+	ToGetAutoProvisioningGroupsGroupCandidateOptionOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupCandidateOptionOutput
+}
+
+type GetAutoProvisioningGroupsGroupCandidateOptionArgs struct {
+	// (Int) The timeout, in minutes, that the group tries to reach the target capacity.
+	TimeoutMinutes pulumi.IntInput `pulumi:"timeoutMinutes"`
+}
+
+func (GetAutoProvisioningGroupsGroupCandidateOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupCandidateOption)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupCandidateOptionArgs) ToGetAutoProvisioningGroupsGroupCandidateOptionOutput() GetAutoProvisioningGroupsGroupCandidateOptionOutput {
+	return i.ToGetAutoProvisioningGroupsGroupCandidateOptionOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupCandidateOptionArgs) ToGetAutoProvisioningGroupsGroupCandidateOptionOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCandidateOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupCandidateOptionOutput)
+}
+
+// GetAutoProvisioningGroupsGroupCandidateOptionArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupCandidateOptionArray and GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupCandidateOptionArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupCandidateOptionArray{ GetAutoProvisioningGroupsGroupCandidateOptionArgs{...} }
+type GetAutoProvisioningGroupsGroupCandidateOptionArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutput() GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput
+	ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupCandidateOptionArray []GetAutoProvisioningGroupsGroupCandidateOptionInput
+
+func (GetAutoProvisioningGroupsGroupCandidateOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupCandidateOption)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupCandidateOptionArray) ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutput() GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupCandidateOptionArray) ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupCandidateOptionOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupCandidateOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupCandidateOption)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupCandidateOptionOutput) ToGetAutoProvisioningGroupsGroupCandidateOptionOutput() GetAutoProvisioningGroupsGroupCandidateOptionOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupCandidateOptionOutput) ToGetAutoProvisioningGroupsGroupCandidateOptionOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCandidateOptionOutput {
+	return o
+}
+
+// (Int) The timeout, in minutes, that the group tries to reach the target capacity.
+func (o GetAutoProvisioningGroupsGroupCandidateOptionOutput) TimeoutMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupCandidateOption) int { return v.TimeoutMinutes }).(pulumi.IntOutput)
+}
+
+type GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupCandidateOption)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput) ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutput() GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput) ToGetAutoProvisioningGroupsGroupCandidateOptionArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupCandidateOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroupCandidateOption {
+		return vs[0].([]GetAutoProvisioningGroupsGroupCandidateOption)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupCandidateOptionOutput)
+}
+
+type GetAutoProvisioningGroupsGroupCapacitySpecification struct {
+	// (String) The current capacity of pay-as-you-go instances.
+	PayAsYouGoCapacity string `pulumi:"payAsYouGoCapacity"`
+	// (String) The current capacity of subscription instances.
+	PrePaidCapacity string `pulumi:"prePaidCapacity"`
+	// (String) The current capacity of preemptible instances.
+	SpotCapacity string `pulumi:"spotCapacity"`
+	// (String) The current total capacity of the group.
+	TotalCapacity string `pulumi:"totalCapacity"`
+}
+
+// GetAutoProvisioningGroupsGroupCapacitySpecificationInput is an input type that accepts GetAutoProvisioningGroupsGroupCapacitySpecificationArgs and GetAutoProvisioningGroupsGroupCapacitySpecificationOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupCapacitySpecificationInput` via:
+//
+//	GetAutoProvisioningGroupsGroupCapacitySpecificationArgs{...}
+type GetAutoProvisioningGroupsGroupCapacitySpecificationInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutput() GetAutoProvisioningGroupsGroupCapacitySpecificationOutput
+	ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupCapacitySpecificationOutput
+}
+
+type GetAutoProvisioningGroupsGroupCapacitySpecificationArgs struct {
+	// (String) The current capacity of pay-as-you-go instances.
+	PayAsYouGoCapacity pulumi.StringInput `pulumi:"payAsYouGoCapacity"`
+	// (String) The current capacity of subscription instances.
+	PrePaidCapacity pulumi.StringInput `pulumi:"prePaidCapacity"`
+	// (String) The current capacity of preemptible instances.
+	SpotCapacity pulumi.StringInput `pulumi:"spotCapacity"`
+	// (String) The current total capacity of the group.
+	TotalCapacity pulumi.StringInput `pulumi:"totalCapacity"`
+}
+
+func (GetAutoProvisioningGroupsGroupCapacitySpecificationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupCapacitySpecification)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupCapacitySpecificationArgs) ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutput() GetAutoProvisioningGroupsGroupCapacitySpecificationOutput {
+	return i.ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupCapacitySpecificationArgs) ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCapacitySpecificationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupCapacitySpecificationOutput)
+}
+
+// GetAutoProvisioningGroupsGroupCapacitySpecificationArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupCapacitySpecificationArray and GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupCapacitySpecificationArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupCapacitySpecificationArray{ GetAutoProvisioningGroupsGroupCapacitySpecificationArgs{...} }
+type GetAutoProvisioningGroupsGroupCapacitySpecificationArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput() GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput
+	ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupCapacitySpecificationArray []GetAutoProvisioningGroupsGroupCapacitySpecificationInput
+
+func (GetAutoProvisioningGroupsGroupCapacitySpecificationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupCapacitySpecification)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupCapacitySpecificationArray) ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput() GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupCapacitySpecificationArray) ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupCapacitySpecificationOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupCapacitySpecification)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutput() GetAutoProvisioningGroupsGroupCapacitySpecificationOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) ToGetAutoProvisioningGroupsGroupCapacitySpecificationOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCapacitySpecificationOutput {
+	return o
+}
+
+// (String) The current capacity of pay-as-you-go instances.
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) PayAsYouGoCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupCapacitySpecification) string { return v.PayAsYouGoCapacity }).(pulumi.StringOutput)
+}
+
+// (String) The current capacity of subscription instances.
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) PrePaidCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupCapacitySpecification) string { return v.PrePaidCapacity }).(pulumi.StringOutput)
+}
+
+// (String) The current capacity of preemptible instances.
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) SpotCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupCapacitySpecification) string { return v.SpotCapacity }).(pulumi.StringOutput)
+}
+
+// (String) The current total capacity of the group.
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationOutput) TotalCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupCapacitySpecification) string { return v.TotalCapacity }).(pulumi.StringOutput)
+}
+
+type GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupCapacitySpecification)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput) ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput() GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput) ToGetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupCapacitySpecificationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroupCapacitySpecification {
+		return vs[0].([]GetAutoProvisioningGroupsGroupCapacitySpecification)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupCapacitySpecificationOutput)
+}
+
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfig struct {
+	// (String) The instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// (String) The maximum price.
+	MaxPrice string `pulumi:"maxPrice"`
+	// (String) The priority of the instance type.
+	Priority string `pulumi:"priority"`
+	// (String) The ID of the vSwitch.
+	VswitchId string `pulumi:"vswitchId"`
+	// (String) The weight of the instance type.
+	WeightedCapacity string `pulumi:"weightedCapacity"`
+}
+
+// GetAutoProvisioningGroupsGroupLaunchTemplateConfigInput is an input type that accepts GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs and GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupLaunchTemplateConfigInput` via:
+//
+//	GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs{...}
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfigInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput() GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput
+	ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput
+}
+
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs struct {
+	// (String) The instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// (String) The maximum price.
+	MaxPrice pulumi.StringInput `pulumi:"maxPrice"`
+	// (String) The priority of the instance type.
+	Priority pulumi.StringInput `pulumi:"priority"`
+	// (String) The ID of the vSwitch.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
+	// (String) The weight of the instance type.
+	WeightedCapacity pulumi.StringInput `pulumi:"weightedCapacity"`
+}
+
+func (GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupLaunchTemplateConfig)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput() GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput {
+	return i.ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput)
+}
+
+// GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray and GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray{ GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs{...} }
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput() GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput
+	ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray []GetAutoProvisioningGroupsGroupLaunchTemplateConfigInput
+
+func (GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupLaunchTemplateConfig)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput() GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupLaunchTemplateConfig)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput() GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput {
+	return o
+}
+
+// (String) The instance type.
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupLaunchTemplateConfig) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// (String) The maximum price.
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) MaxPrice() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupLaunchTemplateConfig) string { return v.MaxPrice }).(pulumi.StringOutput)
+}
+
+// (String) The priority of the instance type.
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) Priority() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupLaunchTemplateConfig) string { return v.Priority }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the vSwitch.
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupLaunchTemplateConfig) string { return v.VswitchId }).(pulumi.StringOutput)
+}
+
+// (String) The weight of the instance type.
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput) WeightedCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupLaunchTemplateConfig) string { return v.WeightedCapacity }).(pulumi.StringOutput)
+}
+
+type GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupLaunchTemplateConfig)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput() GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput) ToGetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroupLaunchTemplateConfig {
+		return vs[0].([]GetAutoProvisioningGroupsGroupLaunchTemplateConfig)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput)
+}
+
+type GetAutoProvisioningGroupsGroupPayAsYouGoOption struct {
+	// (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+	AllocationStrategy string `pulumi:"allocationStrategy"`
+}
+
+// GetAutoProvisioningGroupsGroupPayAsYouGoOptionInput is an input type that accepts GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs and GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupPayAsYouGoOptionInput` via:
+//
+//	GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs{...}
+type GetAutoProvisioningGroupsGroupPayAsYouGoOptionInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput() GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput
+	ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput
+}
+
+type GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs struct {
+	// (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+	AllocationStrategy pulumi.StringInput `pulumi:"allocationStrategy"`
+}
+
+func (GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupPayAsYouGoOption)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput() GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput {
+	return i.ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput)
+}
+
+// GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray and GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray{ GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs{...} }
+type GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput() GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput
+	ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray []GetAutoProvisioningGroupsGroupPayAsYouGoOptionInput
+
+func (GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupPayAsYouGoOption)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput() GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupPayAsYouGoOption)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput() GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput {
+	return o
+}
+
+// (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+func (o GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput) AllocationStrategy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupPayAsYouGoOption) string { return v.AllocationStrategy }).(pulumi.StringOutput)
+}
+
+type GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupPayAsYouGoOption)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput() GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput) ToGetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroupPayAsYouGoOption {
+		return vs[0].([]GetAutoProvisioningGroupsGroupPayAsYouGoOption)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput)
+}
+
+type GetAutoProvisioningGroupsGroupSpotOption struct {
+	// (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+	AllocationStrategy string `pulumi:"allocationStrategy"`
+	// (String) The behavior after a preemptible instance is shut down. Valid values: `stop` and `terminate`.
+	InstanceInterruptionBehavior string `pulumi:"instanceInterruptionBehavior"`
+	// (Int) The number of instance pools to use when the strategy is `lowest-price`.
+	InstancePoolsToUseCount int `pulumi:"instancePoolsToUseCount"`
+}
+
+// GetAutoProvisioningGroupsGroupSpotOptionInput is an input type that accepts GetAutoProvisioningGroupsGroupSpotOptionArgs and GetAutoProvisioningGroupsGroupSpotOptionOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupSpotOptionInput` via:
+//
+//	GetAutoProvisioningGroupsGroupSpotOptionArgs{...}
+type GetAutoProvisioningGroupsGroupSpotOptionInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupSpotOptionOutput() GetAutoProvisioningGroupsGroupSpotOptionOutput
+	ToGetAutoProvisioningGroupsGroupSpotOptionOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupSpotOptionOutput
+}
+
+type GetAutoProvisioningGroupsGroupSpotOptionArgs struct {
+	// (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+	AllocationStrategy pulumi.StringInput `pulumi:"allocationStrategy"`
+	// (String) The behavior after a preemptible instance is shut down. Valid values: `stop` and `terminate`.
+	InstanceInterruptionBehavior pulumi.StringInput `pulumi:"instanceInterruptionBehavior"`
+	// (Int) The number of instance pools to use when the strategy is `lowest-price`.
+	InstancePoolsToUseCount pulumi.IntInput `pulumi:"instancePoolsToUseCount"`
+}
+
+func (GetAutoProvisioningGroupsGroupSpotOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupSpotOption)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupSpotOptionArgs) ToGetAutoProvisioningGroupsGroupSpotOptionOutput() GetAutoProvisioningGroupsGroupSpotOptionOutput {
+	return i.ToGetAutoProvisioningGroupsGroupSpotOptionOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupSpotOptionArgs) ToGetAutoProvisioningGroupsGroupSpotOptionOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupSpotOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupSpotOptionOutput)
+}
+
+// GetAutoProvisioningGroupsGroupSpotOptionArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupSpotOptionArray and GetAutoProvisioningGroupsGroupSpotOptionArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupSpotOptionArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupSpotOptionArray{ GetAutoProvisioningGroupsGroupSpotOptionArgs{...} }
+type GetAutoProvisioningGroupsGroupSpotOptionArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutput() GetAutoProvisioningGroupsGroupSpotOptionArrayOutput
+	ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupSpotOptionArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupSpotOptionArray []GetAutoProvisioningGroupsGroupSpotOptionInput
+
+func (GetAutoProvisioningGroupsGroupSpotOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupSpotOption)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupSpotOptionArray) ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutput() GetAutoProvisioningGroupsGroupSpotOptionArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupSpotOptionArray) ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupSpotOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupSpotOptionArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupSpotOptionOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupSpotOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupSpotOption)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupSpotOptionOutput) ToGetAutoProvisioningGroupsGroupSpotOptionOutput() GetAutoProvisioningGroupsGroupSpotOptionOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupSpotOptionOutput) ToGetAutoProvisioningGroupsGroupSpotOptionOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupSpotOptionOutput {
+	return o
+}
+
+// (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+func (o GetAutoProvisioningGroupsGroupSpotOptionOutput) AllocationStrategy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupSpotOption) string { return v.AllocationStrategy }).(pulumi.StringOutput)
+}
+
+// (String) The behavior after a preemptible instance is shut down. Valid values: `stop` and `terminate`.
+func (o GetAutoProvisioningGroupsGroupSpotOptionOutput) InstanceInterruptionBehavior() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupSpotOption) string { return v.InstanceInterruptionBehavior }).(pulumi.StringOutput)
+}
+
+// (Int) The number of instance pools to use when the strategy is `lowest-price`.
+func (o GetAutoProvisioningGroupsGroupSpotOptionOutput) InstancePoolsToUseCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupSpotOption) int { return v.InstancePoolsToUseCount }).(pulumi.IntOutput)
+}
+
+type GetAutoProvisioningGroupsGroupSpotOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupSpotOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupSpotOption)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupSpotOptionArrayOutput) ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutput() GetAutoProvisioningGroupsGroupSpotOptionArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupSpotOptionArrayOutput) ToGetAutoProvisioningGroupsGroupSpotOptionArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupSpotOptionArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupSpotOptionArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupSpotOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroupSpotOption {
+		return vs[0].([]GetAutoProvisioningGroupsGroupSpotOption)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupSpotOptionOutput)
+}
+
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecification struct {
+	// (String) The capacity type used for supplemental instances. Valid values: `PayAsYouGo` and `Spot`.
+	DefaultTargetCapacityType string `pulumi:"defaultTargetCapacityType"`
+	// (String) The target capacity of pay-as-you-go instances.
+	PayAsYouGoTargetCapacity string `pulumi:"payAsYouGoTargetCapacity"`
+	// (String) The target capacity of preemptible instances.
+	SpotTargetCapacity string `pulumi:"spotTargetCapacity"`
+	// (String) The total target capacity.
+	TotalTargetCapacity string `pulumi:"totalTargetCapacity"`
+}
+
+// GetAutoProvisioningGroupsGroupTargetCapacitySpecificationInput is an input type that accepts GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs and GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupTargetCapacitySpecificationInput` via:
+//
+//	GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs{...}
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecificationInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput
+	ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput
+}
+
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs struct {
+	// (String) The capacity type used for supplemental instances. Valid values: `PayAsYouGo` and `Spot`.
+	DefaultTargetCapacityType pulumi.StringInput `pulumi:"defaultTargetCapacityType"`
+	// (String) The target capacity of pay-as-you-go instances.
+	PayAsYouGoTargetCapacity pulumi.StringInput `pulumi:"payAsYouGoTargetCapacity"`
+	// (String) The target capacity of preemptible instances.
+	SpotTargetCapacity pulumi.StringInput `pulumi:"spotTargetCapacity"`
+	// (String) The total target capacity.
+	TotalTargetCapacity pulumi.StringInput `pulumi:"totalTargetCapacity"`
+}
+
+func (GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupTargetCapacitySpecification)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput {
+	return i.ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput)
+}
+
+// GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayInput is an input type that accepts GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray and GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput values.
+// You can construct a concrete instance of `GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayInput` via:
+//
+//	GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray{ GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs{...} }
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayInput interface {
+	pulumi.Input
+
+	ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput
+	ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutputWithContext(context.Context) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput
+}
+
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray []GetAutoProvisioningGroupsGroupTargetCapacitySpecificationInput
+
+func (GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupTargetCapacitySpecification)(nil)).Elem()
+}
+
+func (i GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput {
+	return i.ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput)
+}
+
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoProvisioningGroupsGroupTargetCapacitySpecification)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput {
+	return o
+}
+
+// (String) The capacity type used for supplemental instances. Valid values: `PayAsYouGo` and `Spot`.
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) DefaultTargetCapacityType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupTargetCapacitySpecification) string {
+		return v.DefaultTargetCapacityType
+	}).(pulumi.StringOutput)
+}
+
+// (String) The target capacity of pay-as-you-go instances.
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) PayAsYouGoTargetCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupTargetCapacitySpecification) string {
+		return v.PayAsYouGoTargetCapacity
+	}).(pulumi.StringOutput)
+}
+
+// (String) The target capacity of preemptible instances.
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) SpotTargetCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupTargetCapacitySpecification) string { return v.SpotTargetCapacity }).(pulumi.StringOutput)
+}
+
+// (String) The total target capacity.
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput) TotalTargetCapacity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoProvisioningGroupsGroupTargetCapacitySpecification) string { return v.TotalTargetCapacity }).(pulumi.StringOutput)
+}
+
+type GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutoProvisioningGroupsGroupTargetCapacitySpecification)(nil)).Elem()
+}
+
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput() GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput) ToGetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutputWithContext(ctx context.Context) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput {
+	return o
+}
+
+func (o GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput) Index(i pulumi.IntInput) GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutoProvisioningGroupsGroupTargetCapacitySpecification {
+		return vs[0].([]GetAutoProvisioningGroupsGroupTargetCapacitySpecification)[vs[1].(int)]
+	}).(GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput)
+}
+
+type GetAutoSnapshotPoliciesPolicy struct {
+	// (String) The association type between the automatic snapshot policy and target resources.
+	AssociationType string `pulumi:"associationType"`
+	// (String) The ID of the Auto Snapshot Policy.
+	AutoSnapshotPolicyId string `pulumi:"autoSnapshotPolicyId"`
+	// (String) The name of the automatic snapshot policy.
+	AutoSnapshotPolicyName string `pulumi:"autoSnapshotPolicyName"`
+	// (Int) The retention period of the snapshot copied across regions.
+	CopiedSnapshotsRetentionDays int `pulumi:"copiedSnapshotsRetentionDays"`
+	// (String) The time when the automatic snapshot policy was created.
+	CreateTime string `pulumi:"createTime"`
+	// (Int) The number of disks to which the automatic snapshot policy is applied.
+	DiskNums int `pulumi:"diskNums"`
+	// (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
+	EnableCrossRegionCopy bool `pulumi:"enableCrossRegionCopy"`
+	// (String) The ID of the Auto Snapshot Policy.
+	Id string `pulumi:"id"`
+	// (Int) The total number of records.
+	RecordTotal int `pulumi:"recordTotal"`
+	// (String) The region ID of the automatic snapshot policy.
+	RegionId string `pulumi:"regionId"`
+	// (List) The automatic snapshot repetition dates.
 	RepeatWeekdays []string `pulumi:"repeatWeekdays"`
-	// The snapshot retention time, and the unit of measurement is day.
+	// (Int) The snapshot retention time, and the unit of measurement is day.
 	RetentionDays int `pulumi:"retentionDays"`
 	// The status of Auto Snapshot Policy. Valid Values: `Expire`, `Normal`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The destination region to which the snapshot is copied.
+	// (List) The destination region to which the snapshot is copied.
 	TargetCopyRegions []string `pulumi:"targetCopyRegions"`
-	// The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+	// The tags used to associate the automatic snapshot policy with ECS instances.
 	TargetTags []GetAutoSnapshotPoliciesPolicyTargetTag `pulumi:"targetTags"`
-	// The automatic snapshot creation schedule, and the unit of measurement is hour.
+	// (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
 	TimePoints []string `pulumi:"timePoints"`
-	// The number of extended volumes on which this policy is enabled.
+	// (Int) The number of extended volumes on which this policy is enabled.
 	VolumeNums int `pulumi:"volumeNums"`
 }
 
@@ -5043,41 +7210,41 @@ type GetAutoSnapshotPoliciesPolicyInput interface {
 }
 
 type GetAutoSnapshotPoliciesPolicyArgs struct {
-	// The association type between the automatic snapshot policy and target resources.
+	// (String) The association type between the automatic snapshot policy and target resources.
 	AssociationType pulumi.StringInput `pulumi:"associationType"`
-	// The ID of the Auto Snapshot Policy.
+	// (String) The ID of the Auto Snapshot Policy.
 	AutoSnapshotPolicyId pulumi.StringInput `pulumi:"autoSnapshotPolicyId"`
-	// The name of the automatic snapshot policy.
+	// (String) The name of the automatic snapshot policy.
 	AutoSnapshotPolicyName pulumi.StringInput `pulumi:"autoSnapshotPolicyName"`
-	// The retention period of the snapshot copied across regions.
+	// (Int) The retention period of the snapshot copied across regions.
 	CopiedSnapshotsRetentionDays pulumi.IntInput `pulumi:"copiedSnapshotsRetentionDays"`
-	// The time when the automatic snapshot policy was created.
+	// (String) The time when the automatic snapshot policy was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The number of disks to which the automatic snapshot policy is applied.
+	// (Int) The number of disks to which the automatic snapshot policy is applied.
 	DiskNums pulumi.IntInput `pulumi:"diskNums"`
-	// Specifies whether to enable the system to automatically copy snapshots across regions.
+	// (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
 	EnableCrossRegionCopy pulumi.BoolInput `pulumi:"enableCrossRegionCopy"`
-	// The ID of the Auto Snapshot Policy.
+	// (String) The ID of the Auto Snapshot Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The total number of records.
+	// (Int) The total number of records.
 	RecordTotal pulumi.IntInput `pulumi:"recordTotal"`
-	// The region ID of the automatic snapshot policy.
+	// (String) The region ID of the automatic snapshot policy.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The automatic snapshot repetition dates.
+	// (List) The automatic snapshot repetition dates.
 	RepeatWeekdays pulumi.StringArrayInput `pulumi:"repeatWeekdays"`
-	// The snapshot retention time, and the unit of measurement is day.
+	// (Int) The snapshot retention time, and the unit of measurement is day.
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
 	// The status of Auto Snapshot Policy. Valid Values: `Expire`, `Normal`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The destination region to which the snapshot is copied.
+	// (List) The destination region to which the snapshot is copied.
 	TargetCopyRegions pulumi.StringArrayInput `pulumi:"targetCopyRegions"`
-	// The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+	// The tags used to associate the automatic snapshot policy with ECS instances.
 	TargetTags GetAutoSnapshotPoliciesPolicyTargetTagArrayInput `pulumi:"targetTags"`
-	// The automatic snapshot creation schedule, and the unit of measurement is hour.
+	// (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
 	TimePoints pulumi.StringArrayInput `pulumi:"timePoints"`
-	// The number of extended volumes on which this policy is enabled.
+	// (Int) The number of extended volumes on which this policy is enabled.
 	VolumeNums pulumi.IntInput `pulumi:"volumeNums"`
 }
 
@@ -5132,62 +7299,62 @@ func (o GetAutoSnapshotPoliciesPolicyOutput) ToGetAutoSnapshotPoliciesPolicyOutp
 	return o
 }
 
-// The association type between the automatic snapshot policy and target resources.
+// (String) The association type between the automatic snapshot policy and target resources.
 func (o GetAutoSnapshotPoliciesPolicyOutput) AssociationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.AssociationType }).(pulumi.StringOutput)
 }
 
-// The ID of the Auto Snapshot Policy.
+// (String) The ID of the Auto Snapshot Policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) AutoSnapshotPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.AutoSnapshotPolicyId }).(pulumi.StringOutput)
 }
 
-// The name of the automatic snapshot policy.
+// (String) The name of the automatic snapshot policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) AutoSnapshotPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.AutoSnapshotPolicyName }).(pulumi.StringOutput)
 }
 
-// The retention period of the snapshot copied across regions.
+// (Int) The retention period of the snapshot copied across regions.
 func (o GetAutoSnapshotPoliciesPolicyOutput) CopiedSnapshotsRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.CopiedSnapshotsRetentionDays }).(pulumi.IntOutput)
 }
 
-// The time when the automatic snapshot policy was created.
+// (String) The time when the automatic snapshot policy was created.
 func (o GetAutoSnapshotPoliciesPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The number of disks to which the automatic snapshot policy is applied.
+// (Int) The number of disks to which the automatic snapshot policy is applied.
 func (o GetAutoSnapshotPoliciesPolicyOutput) DiskNums() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.DiskNums }).(pulumi.IntOutput)
 }
 
-// Specifies whether to enable the system to automatically copy snapshots across regions.
+// (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
 func (o GetAutoSnapshotPoliciesPolicyOutput) EnableCrossRegionCopy() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) bool { return v.EnableCrossRegionCopy }).(pulumi.BoolOutput)
 }
 
-// The ID of the Auto Snapshot Policy.
+// (String) The ID of the Auto Snapshot Policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The total number of records.
+// (Int) The total number of records.
 func (o GetAutoSnapshotPoliciesPolicyOutput) RecordTotal() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.RecordTotal }).(pulumi.IntOutput)
 }
 
-// The region ID of the automatic snapshot policy.
+// (String) The region ID of the automatic snapshot policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The automatic snapshot repetition dates.
+// (List) The automatic snapshot repetition dates.
 func (o GetAutoSnapshotPoliciesPolicyOutput) RepeatWeekdays() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) []string { return v.RepeatWeekdays }).(pulumi.StringArrayOutput)
 }
 
-// The snapshot retention time, and the unit of measurement is day.
+// (Int) The snapshot retention time, and the unit of measurement is day.
 func (o GetAutoSnapshotPoliciesPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
@@ -5202,22 +7369,22 @@ func (o GetAutoSnapshotPoliciesPolicyOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The destination region to which the snapshot is copied.
+// (List) The destination region to which the snapshot is copied.
 func (o GetAutoSnapshotPoliciesPolicyOutput) TargetCopyRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) []string { return v.TargetCopyRegions }).(pulumi.StringArrayOutput)
 }
 
-// The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+// The tags used to associate the automatic snapshot policy with ECS instances.
 func (o GetAutoSnapshotPoliciesPolicyOutput) TargetTags() GetAutoSnapshotPoliciesPolicyTargetTagArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) []GetAutoSnapshotPoliciesPolicyTargetTag { return v.TargetTags }).(GetAutoSnapshotPoliciesPolicyTargetTagArrayOutput)
 }
 
-// The automatic snapshot creation schedule, and the unit of measurement is hour.
+// (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
 func (o GetAutoSnapshotPoliciesPolicyOutput) TimePoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) []string { return v.TimePoints }).(pulumi.StringArrayOutput)
 }
 
-// The number of extended volumes on which this policy is enabled.
+// (Int) The number of extended volumes on which this policy is enabled.
 func (o GetAutoSnapshotPoliciesPolicyOutput) VolumeNums() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.VolumeNums }).(pulumi.IntOutput)
 }
@@ -5243,9 +7410,9 @@ func (o GetAutoSnapshotPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetAu
 }
 
 type GetAutoSnapshotPoliciesPolicyTargetTag struct {
-	// The key of the target tag.
+	// (String) The key of the target tag.
 	TagKey string `pulumi:"tagKey"`
-	// The value of the target tag.
+	// (String) The value of the target tag.
 	TagValue string `pulumi:"tagValue"`
 }
 
@@ -5261,9 +7428,9 @@ type GetAutoSnapshotPoliciesPolicyTargetTagInput interface {
 }
 
 type GetAutoSnapshotPoliciesPolicyTargetTagArgs struct {
-	// The key of the target tag.
+	// (String) The key of the target tag.
 	TagKey pulumi.StringInput `pulumi:"tagKey"`
-	// The value of the target tag.
+	// (String) The value of the target tag.
 	TagValue pulumi.StringInput `pulumi:"tagValue"`
 }
 
@@ -5318,12 +7485,12 @@ func (o GetAutoSnapshotPoliciesPolicyTargetTagOutput) ToGetAutoSnapshotPoliciesP
 	return o
 }
 
-// The key of the target tag.
+// (String) The key of the target tag.
 func (o GetAutoSnapshotPoliciesPolicyTargetTagOutput) TagKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicyTargetTag) string { return v.TagKey }).(pulumi.StringOutput)
 }
 
-// The value of the target tag.
+// (String) The value of the target tag.
 func (o GetAutoSnapshotPoliciesPolicyTargetTagOutput) TagValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicyTargetTag) string { return v.TagValue }).(pulumi.StringOutput)
 }
@@ -5349,41 +7516,41 @@ func (o GetAutoSnapshotPoliciesPolicyTargetTagArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetCapacityReservationsReservation struct {
-	// Capacity Reservation id
+	// (String) Capacity Reservation id
 	CapacityReservationId string `pulumi:"capacityReservationId"`
-	// Capacity reservation service name.
+	// (String) Capacity reservation service name.
 	CapacityReservationName string `pulumi:"capacityReservationName"`
-	// description of the capacity reservation instance
+	// (String) description of the capacity reservation instance
 	Description string `pulumi:"description"`
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
 	EndTime string `pulumi:"endTime"`
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
 	EndTimeType string `pulumi:"endTimeType"`
-	// The ID of the Capacity Reservation.
+	// (String) The ID of the Capacity Reservation.
 	Id string `pulumi:"id"`
-	// The total number of instances that need to be reserved within the capacity reservation
+	// (String) The total number of instances that need to be reserved within the capacity reservation
 	InstanceAmount string `pulumi:"instanceAmount"`
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
 	MatchCriteria string `pulumi:"matchCriteria"`
-	// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+	// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
 	PaymentType string `pulumi:"paymentType"`
-	// platform of the capacity reservation , value range `windows`, `linux`, `all`.
+	// platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
 	Platform string `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// time of the capacity reservation which become active
+	// (String) time of the capacity reservation which become active
 	StartTime string `pulumi:"startTime"`
-	// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType string `pulumi:"startTimeType"`
-	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
 	Status string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// This parameter is under test and is not yet open for use.
+	// (String) This parameter is under test and is not yet open for use.
 	TimeSlot string `pulumi:"timeSlot"`
-	// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+	// (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
 	ZoneIds []string `pulumi:"zoneIds"`
 }
 
@@ -5399,41 +7566,41 @@ type GetCapacityReservationsReservationInput interface {
 }
 
 type GetCapacityReservationsReservationArgs struct {
-	// Capacity Reservation id
+	// (String) Capacity Reservation id
 	CapacityReservationId pulumi.StringInput `pulumi:"capacityReservationId"`
-	// Capacity reservation service name.
+	// (String) Capacity reservation service name.
 	CapacityReservationName pulumi.StringInput `pulumi:"capacityReservationName"`
-	// description of the capacity reservation instance
+	// (String) description of the capacity reservation instance
 	Description pulumi.StringInput `pulumi:"description"`
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
 	EndTimeType pulumi.StringInput `pulumi:"endTimeType"`
-	// The ID of the Capacity Reservation.
+	// (String) The ID of the Capacity Reservation.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The total number of instances that need to be reserved within the capacity reservation
+	// (String) The total number of instances that need to be reserved within the capacity reservation
 	InstanceAmount pulumi.StringInput `pulumi:"instanceAmount"`
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
 	MatchCriteria pulumi.StringInput `pulumi:"matchCriteria"`
-	// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+	// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// platform of the capacity reservation , value range `windows`, `linux`, `all`.
+	// platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
 	Platform pulumi.StringInput `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// time of the capacity reservation which become active
+	// (String) time of the capacity reservation which become active
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType pulumi.StringInput `pulumi:"startTimeType"`
-	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// This parameter is under test and is not yet open for use.
+	// (String) This parameter is under test and is not yet open for use.
 	TimeSlot pulumi.StringInput `pulumi:"timeSlot"`
-	// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+	// (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
 	ZoneIds pulumi.StringArrayInput `pulumi:"zoneIds"`
 }
 
@@ -5488,37 +7655,37 @@ func (o GetCapacityReservationsReservationOutput) ToGetCapacityReservationsReser
 	return o
 }
 
-// Capacity Reservation id
+// (String) Capacity Reservation id
 func (o GetCapacityReservationsReservationOutput) CapacityReservationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.CapacityReservationId }).(pulumi.StringOutput)
 }
 
-// Capacity reservation service name.
+// (String) Capacity reservation service name.
 func (o GetCapacityReservationsReservationOutput) CapacityReservationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.CapacityReservationName }).(pulumi.StringOutput)
 }
 
-// description of the capacity reservation instance
+// (String) description of the capacity reservation instance
 func (o GetCapacityReservationsReservationOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+// (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
 func (o GetCapacityReservationsReservationOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+// (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
 func (o GetCapacityReservationsReservationOutput) EndTimeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.EndTimeType }).(pulumi.StringOutput)
 }
 
-// The ID of the Capacity Reservation.
+// (String) The ID of the Capacity Reservation.
 func (o GetCapacityReservationsReservationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The total number of instances that need to be reserved within the capacity reservation
+// (String) The total number of instances that need to be reserved within the capacity reservation
 func (o GetCapacityReservationsReservationOutput) InstanceAmount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.InstanceAmount }).(pulumi.StringOutput)
 }
@@ -5528,17 +7695,17 @@ func (o GetCapacityReservationsReservationOutput) InstanceType() pulumi.StringOu
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+// (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
 func (o GetCapacityReservationsReservationOutput) MatchCriteria() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.MatchCriteria }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
 func (o GetCapacityReservationsReservationOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// platform of the capacity reservation , value range `windows`, `linux`, `all`.
+// platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
 func (o GetCapacityReservationsReservationOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.Platform }).(pulumi.StringOutput)
 }
@@ -5548,17 +7715,17 @@ func (o GetCapacityReservationsReservationOutput) ResourceGroupId() pulumi.Strin
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// time of the capacity reservation which become active
+// (String) time of the capacity reservation which become active
 func (o GetCapacityReservationsReservationOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 func (o GetCapacityReservationsReservationOutput) StartTimeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.StartTimeType }).(pulumi.StringOutput)
 }
 
-// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
 func (o GetCapacityReservationsReservationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5568,12 +7735,12 @@ func (o GetCapacityReservationsReservationOutput) Tags() pulumi.StringMapOutput 
 	return o.ApplyT(func(v GetCapacityReservationsReservation) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// This parameter is under test and is not yet open for use.
+// (String) This parameter is under test and is not yet open for use.
 func (o GetCapacityReservationsReservationOutput) TimeSlot() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) string { return v.TimeSlot }).(pulumi.StringOutput)
 }
 
-// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+// (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
 func (o GetCapacityReservationsReservationOutput) ZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCapacityReservationsReservation) []string { return v.ZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -5599,25 +7766,25 @@ func (o GetCapacityReservationsReservationArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetCommandsCommand struct {
-	// The Base64-encoded content of the command.
+	// (String) The Base64-encoded content of the command.
 	CommandContent string `pulumi:"commandContent"`
-	// The ID of the Command.
+	// (String) The ID of the Command.
 	CommandId string `pulumi:"commandId"`
 	// The description of command.
 	Description string `pulumi:"description"`
-	// Specifies whether to use custom parameters in the command to be created.
+	// (Bool) Specifies whether to use custom parameters in the command to be created.
 	EnableParameter bool `pulumi:"enableParameter"`
-	// The ID of the Command.
+	// (String) The ID of the Command.
 	Id string `pulumi:"id"`
-	// The name of the command
+	// The name of the command.
 	Name string `pulumi:"name"`
-	// A list of custom parameter names which are parsed from the command content specified when the command was being created.
+	// (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
 	ParameterNames []string `pulumi:"parameterNames"`
-	// The timeout period that is specified for the command to be run on ECS instances.
+	// (Int) The timeout period that is specified for the command to be run on ECS instances.
 	Timeout int `pulumi:"timeout"`
-	// The command type.
+	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type string `pulumi:"type"`
-	// The execution path of the command in the ECS instance.
+	// (String) The execution path of the command in the ECS instance.
 	WorkingDir string `pulumi:"workingDir"`
 }
 
@@ -5633,25 +7800,25 @@ type GetCommandsCommandInput interface {
 }
 
 type GetCommandsCommandArgs struct {
-	// The Base64-encoded content of the command.
+	// (String) The Base64-encoded content of the command.
 	CommandContent pulumi.StringInput `pulumi:"commandContent"`
-	// The ID of the Command.
+	// (String) The ID of the Command.
 	CommandId pulumi.StringInput `pulumi:"commandId"`
 	// The description of command.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Specifies whether to use custom parameters in the command to be created.
+	// (Bool) Specifies whether to use custom parameters in the command to be created.
 	EnableParameter pulumi.BoolInput `pulumi:"enableParameter"`
-	// The ID of the Command.
+	// (String) The ID of the Command.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the command
+	// The name of the command.
 	Name pulumi.StringInput `pulumi:"name"`
-	// A list of custom parameter names which are parsed from the command content specified when the command was being created.
+	// (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
 	ParameterNames pulumi.StringArrayInput `pulumi:"parameterNames"`
-	// The timeout period that is specified for the command to be run on ECS instances.
+	// (Int) The timeout period that is specified for the command to be run on ECS instances.
 	Timeout pulumi.IntInput `pulumi:"timeout"`
-	// The command type.
+	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The execution path of the command in the ECS instance.
+	// (String) The execution path of the command in the ECS instance.
 	WorkingDir pulumi.StringInput `pulumi:"workingDir"`
 }
 
@@ -5706,12 +7873,12 @@ func (o GetCommandsCommandOutput) ToGetCommandsCommandOutputWithContext(ctx cont
 	return o
 }
 
-// The Base64-encoded content of the command.
+// (String) The Base64-encoded content of the command.
 func (o GetCommandsCommandOutput) CommandContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.CommandContent }).(pulumi.StringOutput)
 }
 
-// The ID of the Command.
+// (String) The ID of the Command.
 func (o GetCommandsCommandOutput) CommandId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.CommandId }).(pulumi.StringOutput)
 }
@@ -5721,37 +7888,37 @@ func (o GetCommandsCommandOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Specifies whether to use custom parameters in the command to be created.
+// (Bool) Specifies whether to use custom parameters in the command to be created.
 func (o GetCommandsCommandOutput) EnableParameter() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCommandsCommand) bool { return v.EnableParameter }).(pulumi.BoolOutput)
 }
 
-// The ID of the Command.
+// (String) The ID of the Command.
 func (o GetCommandsCommandOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the command
+// The name of the command.
 func (o GetCommandsCommandOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// A list of custom parameter names which are parsed from the command content specified when the command was being created.
+// (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
 func (o GetCommandsCommandOutput) ParameterNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCommandsCommand) []string { return v.ParameterNames }).(pulumi.StringArrayOutput)
 }
 
-// The timeout period that is specified for the command to be run on ECS instances.
+// (Int) The timeout period that is specified for the command to be run on ECS instances.
 func (o GetCommandsCommandOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCommandsCommand) int { return v.Timeout }).(pulumi.IntOutput)
 }
 
-// The command type.
+// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 func (o GetCommandsCommandOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The execution path of the command in the ECS instance.
+// (String) The execution path of the command in the ECS instance.
 func (o GetCommandsCommandOutput) WorkingDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.WorkingDir }).(pulumi.StringOutput)
 }
@@ -5777,17 +7944,17 @@ func (o GetCommandsCommandArrayOutput) Index(i pulumi.IntInput) GetCommandsComma
 }
 
 type GetDedicatedHostsHost struct {
-	// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+	// (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
 	ActionOnMaintenance string `pulumi:"actionOnMaintenance"`
-	// Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+	// (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
 	AutoPlacement string `pulumi:"autoPlacement"`
-	// The automatic release time of the dedicated host.
+	// (String) The automatic release time of the dedicated host.
 	AutoReleaseTime string `pulumi:"autoReleaseTime"`
 	// (Available since v1.123.1) A collection of proprietary host performance indicators.
 	Capacities []GetDedicatedHostsHostCapacity `pulumi:"capacities"`
-	// A mapping of tags to assign to the resource.
+	// (Int) A mapping of tags to assign to the resource.
 	Cores int `pulumi:"cores"`
-	// (Available since v1.123.1) CPU oversold ratio.
+	// (Float, Available since v1.123.1) CPU oversold ratio.
 	CpuOverCommitRatio float64 `pulumi:"cpuOverCommitRatio"`
 	// The ID of ECS Dedicated Host.
 	DedicatedHostId string `pulumi:"dedicatedHostId"`
@@ -5795,39 +7962,39 @@ type GetDedicatedHostsHost struct {
 	DedicatedHostName string `pulumi:"dedicatedHostName"`
 	// The type of the dedicated host.
 	DedicatedHostType string `pulumi:"dedicatedHostType"`
-	// The description of the dedicated host.
+	// (String) The description of the dedicated host.
 	Description string `pulumi:"description"`
-	// The expiration time of the subscription dedicated host.
+	// (String) The expiration time of the subscription dedicated host.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The GPU model.
+	// (String) The GPU model.
 	GpuSpec string `pulumi:"gpuSpec"`
-	// ID of the ECS Dedicated Host.
+	// (String) ID of the ECS Dedicated Host.
 	Id string `pulumi:"id"`
 	// (Available since v1.250.0) The ECS instances that were created on the dedicated host.
 	Instances []GetDedicatedHostsHostInstance `pulumi:"instances"`
-	// The machine code of the dedicated host.
+	// (String) The machine code of the dedicated host.
 	MachineId string `pulumi:"machineId"`
-	// dedicated host network parameters. contains the following attributes:
+	// dedicated host network parameters.
 	NetworkAttributes []GetDedicatedHostsHostNetworkAttribute `pulumi:"networkAttributes"`
 	// The reason why the dedicated host resource is locked. See `operationLocks` below.
 	OperationLocks []GetDedicatedHostsHostOperationLock `pulumi:"operationLocks"`
-	// The billing method of the dedicated host.
+	// (String) The billing method of the dedicated host.
 	PaymentType string `pulumi:"paymentType"`
-	// The number of physical GPUs.
+	// (Int) The number of physical GPUs.
 	PhysicalGpus int `pulumi:"physicalGpus"`
 	// The ID of the resource group to which the ECS Dedicated Host belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The unit of the subscription billing method.
+	// (String) The unit of the subscription billing method.
 	SaleCycle string `pulumi:"saleCycle"`
-	// The number of physical CPUs.
+	// (Int) The number of physical CPUs.
 	Sockets int `pulumi:"sockets"`
-	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
 	Status string `pulumi:"status"`
-	// (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+	// (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
 	SupportedCustomInstanceTypeFamilies []string `pulumi:"supportedCustomInstanceTypeFamilies"`
-	// (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+	// (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
 	SupportedInstanceTypeFamilies []string `pulumi:"supportedInstanceTypeFamilies"`
-	// The list of ECS instance.
+	// (List) The list of ECS instance.
 	SupportedInstanceTypesLists []string `pulumi:"supportedInstanceTypesLists"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -5847,17 +8014,17 @@ type GetDedicatedHostsHostInput interface {
 }
 
 type GetDedicatedHostsHostArgs struct {
-	// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+	// (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
 	ActionOnMaintenance pulumi.StringInput `pulumi:"actionOnMaintenance"`
-	// Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+	// (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
 	AutoPlacement pulumi.StringInput `pulumi:"autoPlacement"`
-	// The automatic release time of the dedicated host.
+	// (String) The automatic release time of the dedicated host.
 	AutoReleaseTime pulumi.StringInput `pulumi:"autoReleaseTime"`
 	// (Available since v1.123.1) A collection of proprietary host performance indicators.
 	Capacities GetDedicatedHostsHostCapacityArrayInput `pulumi:"capacities"`
-	// A mapping of tags to assign to the resource.
+	// (Int) A mapping of tags to assign to the resource.
 	Cores pulumi.IntInput `pulumi:"cores"`
-	// (Available since v1.123.1) CPU oversold ratio.
+	// (Float, Available since v1.123.1) CPU oversold ratio.
 	CpuOverCommitRatio pulumi.Float64Input `pulumi:"cpuOverCommitRatio"`
 	// The ID of ECS Dedicated Host.
 	DedicatedHostId pulumi.StringInput `pulumi:"dedicatedHostId"`
@@ -5865,39 +8032,39 @@ type GetDedicatedHostsHostArgs struct {
 	DedicatedHostName pulumi.StringInput `pulumi:"dedicatedHostName"`
 	// The type of the dedicated host.
 	DedicatedHostType pulumi.StringInput `pulumi:"dedicatedHostType"`
-	// The description of the dedicated host.
+	// (String) The description of the dedicated host.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The expiration time of the subscription dedicated host.
+	// (String) The expiration time of the subscription dedicated host.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The GPU model.
+	// (String) The GPU model.
 	GpuSpec pulumi.StringInput `pulumi:"gpuSpec"`
-	// ID of the ECS Dedicated Host.
+	// (String) ID of the ECS Dedicated Host.
 	Id pulumi.StringInput `pulumi:"id"`
 	// (Available since v1.250.0) The ECS instances that were created on the dedicated host.
 	Instances GetDedicatedHostsHostInstanceArrayInput `pulumi:"instances"`
-	// The machine code of the dedicated host.
+	// (String) The machine code of the dedicated host.
 	MachineId pulumi.StringInput `pulumi:"machineId"`
-	// dedicated host network parameters. contains the following attributes:
+	// dedicated host network parameters.
 	NetworkAttributes GetDedicatedHostsHostNetworkAttributeArrayInput `pulumi:"networkAttributes"`
 	// The reason why the dedicated host resource is locked. See `operationLocks` below.
 	OperationLocks GetDedicatedHostsHostOperationLockArrayInput `pulumi:"operationLocks"`
-	// The billing method of the dedicated host.
+	// (String) The billing method of the dedicated host.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The number of physical GPUs.
+	// (Int) The number of physical GPUs.
 	PhysicalGpus pulumi.IntInput `pulumi:"physicalGpus"`
 	// The ID of the resource group to which the ECS Dedicated Host belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The unit of the subscription billing method.
+	// (String) The unit of the subscription billing method.
 	SaleCycle pulumi.StringInput `pulumi:"saleCycle"`
-	// The number of physical CPUs.
+	// (Int) The number of physical CPUs.
 	Sockets pulumi.IntInput `pulumi:"sockets"`
-	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+	// (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
 	SupportedCustomInstanceTypeFamilies pulumi.StringArrayInput `pulumi:"supportedCustomInstanceTypeFamilies"`
-	// (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+	// (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
 	SupportedInstanceTypeFamilies pulumi.StringArrayInput `pulumi:"supportedInstanceTypeFamilies"`
-	// The list of ECS instance.
+	// (List) The list of ECS instance.
 	SupportedInstanceTypesLists pulumi.StringArrayInput `pulumi:"supportedInstanceTypesLists"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -5956,17 +8123,17 @@ func (o GetDedicatedHostsHostOutput) ToGetDedicatedHostsHostOutputWithContext(ct
 	return o
 }
 
-// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+// (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
 func (o GetDedicatedHostsHostOutput) ActionOnMaintenance() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.ActionOnMaintenance }).(pulumi.StringOutput)
 }
 
-// Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+// (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
 func (o GetDedicatedHostsHostOutput) AutoPlacement() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.AutoPlacement }).(pulumi.StringOutput)
 }
 
-// The automatic release time of the dedicated host.
+// (String) The automatic release time of the dedicated host.
 func (o GetDedicatedHostsHostOutput) AutoReleaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.AutoReleaseTime }).(pulumi.StringOutput)
 }
@@ -5976,12 +8143,12 @@ func (o GetDedicatedHostsHostOutput) Capacities() GetDedicatedHostsHostCapacityA
 	return o.ApplyT(func(v GetDedicatedHostsHost) []GetDedicatedHostsHostCapacity { return v.Capacities }).(GetDedicatedHostsHostCapacityArrayOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Int) A mapping of tags to assign to the resource.
 func (o GetDedicatedHostsHostOutput) Cores() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) int { return v.Cores }).(pulumi.IntOutput)
 }
 
-// (Available since v1.123.1) CPU oversold ratio.
+// (Float, Available since v1.123.1) CPU oversold ratio.
 func (o GetDedicatedHostsHostOutput) CpuOverCommitRatio() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostsHost) float64 { return v.CpuOverCommitRatio }).(pulumi.Float64Output)
 }
@@ -6001,22 +8168,22 @@ func (o GetDedicatedHostsHostOutput) DedicatedHostType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.DedicatedHostType }).(pulumi.StringOutput)
 }
 
-// The description of the dedicated host.
+// (String) The description of the dedicated host.
 func (o GetDedicatedHostsHostOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The expiration time of the subscription dedicated host.
+// (String) The expiration time of the subscription dedicated host.
 func (o GetDedicatedHostsHostOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The GPU model.
+// (String) The GPU model.
 func (o GetDedicatedHostsHostOutput) GpuSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.GpuSpec }).(pulumi.StringOutput)
 }
 
-// ID of the ECS Dedicated Host.
+// (String) ID of the ECS Dedicated Host.
 func (o GetDedicatedHostsHostOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -6026,12 +8193,12 @@ func (o GetDedicatedHostsHostOutput) Instances() GetDedicatedHostsHostInstanceAr
 	return o.ApplyT(func(v GetDedicatedHostsHost) []GetDedicatedHostsHostInstance { return v.Instances }).(GetDedicatedHostsHostInstanceArrayOutput)
 }
 
-// The machine code of the dedicated host.
+// (String) The machine code of the dedicated host.
 func (o GetDedicatedHostsHostOutput) MachineId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.MachineId }).(pulumi.StringOutput)
 }
 
-// dedicated host network parameters. contains the following attributes:
+// dedicated host network parameters.
 func (o GetDedicatedHostsHostOutput) NetworkAttributes() GetDedicatedHostsHostNetworkAttributeArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) []GetDedicatedHostsHostNetworkAttribute { return v.NetworkAttributes }).(GetDedicatedHostsHostNetworkAttributeArrayOutput)
 }
@@ -6041,12 +8208,12 @@ func (o GetDedicatedHostsHostOutput) OperationLocks() GetDedicatedHostsHostOpera
 	return o.ApplyT(func(v GetDedicatedHostsHost) []GetDedicatedHostsHostOperationLock { return v.OperationLocks }).(GetDedicatedHostsHostOperationLockArrayOutput)
 }
 
-// The billing method of the dedicated host.
+// (String) The billing method of the dedicated host.
 func (o GetDedicatedHostsHostOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The number of physical GPUs.
+// (Int) The number of physical GPUs.
 func (o GetDedicatedHostsHostOutput) PhysicalGpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) int { return v.PhysicalGpus }).(pulumi.IntOutput)
 }
@@ -6056,32 +8223,32 @@ func (o GetDedicatedHostsHostOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The unit of the subscription billing method.
+// (String) The unit of the subscription billing method.
 func (o GetDedicatedHostsHostOutput) SaleCycle() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.SaleCycle }).(pulumi.StringOutput)
 }
 
-// The number of physical CPUs.
+// (Int) The number of physical CPUs.
 func (o GetDedicatedHostsHostOutput) Sockets() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) int { return v.Sockets }).(pulumi.IntOutput)
 }
 
-// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
 func (o GetDedicatedHostsHostOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+// (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
 func (o GetDedicatedHostsHostOutput) SupportedCustomInstanceTypeFamilies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) []string { return v.SupportedCustomInstanceTypeFamilies }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+// (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
 func (o GetDedicatedHostsHostOutput) SupportedInstanceTypeFamilies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) []string { return v.SupportedInstanceTypeFamilies }).(pulumi.StringArrayOutput)
 }
 
-// The list of ECS instance.
+// (List) The list of ECS instance.
 func (o GetDedicatedHostsHostOutput) SupportedInstanceTypesLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHost) []string { return v.SupportedInstanceTypesLists }).(pulumi.StringArrayOutput)
 }
@@ -6117,23 +8284,23 @@ func (o GetDedicatedHostsHostArrayOutput) Index(i pulumi.IntInput) GetDedicatedH
 }
 
 type GetDedicatedHostsHostCapacity struct {
-	// The remaining local disk capacity. Unit: GiB.
+	// (Int) The remaining local disk capacity. Unit: GiB.
 	AvailableLocalStorage int `pulumi:"availableLocalStorage"`
-	// The remaining memory capacity, unit: GiB.
+	// (Float) The remaining memory capacity, unit: GiB.
 	AvailableMemory float64 `pulumi:"availableMemory"`
-	// The number of remaining vCPU cores.
+	// (Int) The number of remaining vCPU cores.
 	AvailableVcpus int `pulumi:"availableVcpus"`
-	// The number of available virtual GPUs.
+	// (Int) The number of available virtual GPUs.
 	AvailableVgpus int `pulumi:"availableVgpus"`
-	// Local disk type.
+	// (String) Local disk type.
 	LocalStorageCategory string `pulumi:"localStorageCategory"`
-	// The total capacity of the local disk, in GiB.
+	// (Int) The total capacity of the local disk, in GiB.
 	TotalLocalStorage int `pulumi:"totalLocalStorage"`
-	// The total memory capacity, unit: GiB.
+	// (Float) The total memory capacity, unit: GiB.
 	TotalMemory float64 `pulumi:"totalMemory"`
-	// The total number of vCPU cores.
+	// (Int) The total number of vCPU cores.
 	TotalVcpus int `pulumi:"totalVcpus"`
-	// The total number of virtual GPUs.
+	// (Int) The total number of virtual GPUs.
 	TotalVgpus int `pulumi:"totalVgpus"`
 }
 
@@ -6149,23 +8316,23 @@ type GetDedicatedHostsHostCapacityInput interface {
 }
 
 type GetDedicatedHostsHostCapacityArgs struct {
-	// The remaining local disk capacity. Unit: GiB.
+	// (Int) The remaining local disk capacity. Unit: GiB.
 	AvailableLocalStorage pulumi.IntInput `pulumi:"availableLocalStorage"`
-	// The remaining memory capacity, unit: GiB.
+	// (Float) The remaining memory capacity, unit: GiB.
 	AvailableMemory pulumi.Float64Input `pulumi:"availableMemory"`
-	// The number of remaining vCPU cores.
+	// (Int) The number of remaining vCPU cores.
 	AvailableVcpus pulumi.IntInput `pulumi:"availableVcpus"`
-	// The number of available virtual GPUs.
+	// (Int) The number of available virtual GPUs.
 	AvailableVgpus pulumi.IntInput `pulumi:"availableVgpus"`
-	// Local disk type.
+	// (String) Local disk type.
 	LocalStorageCategory pulumi.StringInput `pulumi:"localStorageCategory"`
-	// The total capacity of the local disk, in GiB.
+	// (Int) The total capacity of the local disk, in GiB.
 	TotalLocalStorage pulumi.IntInput `pulumi:"totalLocalStorage"`
-	// The total memory capacity, unit: GiB.
+	// (Float) The total memory capacity, unit: GiB.
 	TotalMemory pulumi.Float64Input `pulumi:"totalMemory"`
-	// The total number of vCPU cores.
+	// (Int) The total number of vCPU cores.
 	TotalVcpus pulumi.IntInput `pulumi:"totalVcpus"`
-	// The total number of virtual GPUs.
+	// (Int) The total number of virtual GPUs.
 	TotalVgpus pulumi.IntInput `pulumi:"totalVgpus"`
 }
 
@@ -6220,47 +8387,47 @@ func (o GetDedicatedHostsHostCapacityOutput) ToGetDedicatedHostsHostCapacityOutp
 	return o
 }
 
-// The remaining local disk capacity. Unit: GiB.
+// (Int) The remaining local disk capacity. Unit: GiB.
 func (o GetDedicatedHostsHostCapacityOutput) AvailableLocalStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) int { return v.AvailableLocalStorage }).(pulumi.IntOutput)
 }
 
-// The remaining memory capacity, unit: GiB.
+// (Float) The remaining memory capacity, unit: GiB.
 func (o GetDedicatedHostsHostCapacityOutput) AvailableMemory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) float64 { return v.AvailableMemory }).(pulumi.Float64Output)
 }
 
-// The number of remaining vCPU cores.
+// (Int) The number of remaining vCPU cores.
 func (o GetDedicatedHostsHostCapacityOutput) AvailableVcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) int { return v.AvailableVcpus }).(pulumi.IntOutput)
 }
 
-// The number of available virtual GPUs.
+// (Int) The number of available virtual GPUs.
 func (o GetDedicatedHostsHostCapacityOutput) AvailableVgpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) int { return v.AvailableVgpus }).(pulumi.IntOutput)
 }
 
-// Local disk type.
+// (String) Local disk type.
 func (o GetDedicatedHostsHostCapacityOutput) LocalStorageCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) string { return v.LocalStorageCategory }).(pulumi.StringOutput)
 }
 
-// The total capacity of the local disk, in GiB.
+// (Int) The total capacity of the local disk, in GiB.
 func (o GetDedicatedHostsHostCapacityOutput) TotalLocalStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) int { return v.TotalLocalStorage }).(pulumi.IntOutput)
 }
 
-// The total memory capacity, unit: GiB.
+// (Float) The total memory capacity, unit: GiB.
 func (o GetDedicatedHostsHostCapacityOutput) TotalMemory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) float64 { return v.TotalMemory }).(pulumi.Float64Output)
 }
 
-// The total number of vCPU cores.
+// (Int) The total number of vCPU cores.
 func (o GetDedicatedHostsHostCapacityOutput) TotalVcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) int { return v.TotalVcpus }).(pulumi.IntOutput)
 }
 
-// The total number of virtual GPUs.
+// (Int) The total number of virtual GPUs.
 func (o GetDedicatedHostsHostCapacityOutput) TotalVgpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostCapacity) int { return v.TotalVgpus }).(pulumi.IntOutput)
 }
@@ -6286,13 +8453,13 @@ func (o GetDedicatedHostsHostCapacityArrayOutput) Index(i pulumi.IntInput) GetDe
 }
 
 type GetDedicatedHostsHostInstance struct {
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The ID of the ECS instance owner.
+	// (Int) The ID of the ECS instance owner.
 	InstanceOwnerId int `pulumi:"instanceOwnerId"`
-	// The instance type of the ECS instance that was created on the dedicated host.
+	// (String) The instance type of the ECS instance that was created on the dedicated host.
 	InstanceType string `pulumi:"instanceType"`
-	// The ID of the socket to which the ECS instance belongs.
+	// (String) The ID of the socket to which the ECS instance belongs.
 	SocketId string `pulumi:"socketId"`
 }
 
@@ -6308,13 +8475,13 @@ type GetDedicatedHostsHostInstanceInput interface {
 }
 
 type GetDedicatedHostsHostInstanceArgs struct {
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The ID of the ECS instance owner.
+	// (Int) The ID of the ECS instance owner.
 	InstanceOwnerId pulumi.IntInput `pulumi:"instanceOwnerId"`
-	// The instance type of the ECS instance that was created on the dedicated host.
+	// (String) The instance type of the ECS instance that was created on the dedicated host.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The ID of the socket to which the ECS instance belongs.
+	// (String) The ID of the socket to which the ECS instance belongs.
 	SocketId pulumi.StringInput `pulumi:"socketId"`
 }
 
@@ -6369,22 +8536,22 @@ func (o GetDedicatedHostsHostInstanceOutput) ToGetDedicatedHostsHostInstanceOutp
 	return o
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetDedicatedHostsHostInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance owner.
+// (Int) The ID of the ECS instance owner.
 func (o GetDedicatedHostsHostInstanceOutput) InstanceOwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostInstance) int { return v.InstanceOwnerId }).(pulumi.IntOutput)
 }
 
-// The instance type of the ECS instance that was created on the dedicated host.
+// (String) The instance type of the ECS instance that was created on the dedicated host.
 func (o GetDedicatedHostsHostInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The ID of the socket to which the ECS instance belongs.
+// (String) The ID of the socket to which the ECS instance belongs.
 func (o GetDedicatedHostsHostInstanceOutput) SocketId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostInstance) string { return v.SocketId }).(pulumi.StringOutput)
 }
@@ -6410,9 +8577,9 @@ func (o GetDedicatedHostsHostInstanceArrayOutput) Index(i pulumi.IntInput) GetDe
 }
 
 type GetDedicatedHostsHostNetworkAttribute struct {
-	// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+	// (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
 	SlbUdpTimeout int `pulumi:"slbUdpTimeout"`
-	// (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+	// (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
 	UdpTimeout int `pulumi:"udpTimeout"`
 }
 
@@ -6428,9 +8595,9 @@ type GetDedicatedHostsHostNetworkAttributeInput interface {
 }
 
 type GetDedicatedHostsHostNetworkAttributeArgs struct {
-	// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+	// (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
 	SlbUdpTimeout pulumi.IntInput `pulumi:"slbUdpTimeout"`
-	// (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+	// (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
 	UdpTimeout pulumi.IntInput `pulumi:"udpTimeout"`
 }
 
@@ -6485,12 +8652,12 @@ func (o GetDedicatedHostsHostNetworkAttributeOutput) ToGetDedicatedHostsHostNetw
 	return o
 }
 
-// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+// (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
 func (o GetDedicatedHostsHostNetworkAttributeOutput) SlbUdpTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostNetworkAttribute) int { return v.SlbUdpTimeout }).(pulumi.IntOutput)
 }
 
-// (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+// (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
 func (o GetDedicatedHostsHostNetworkAttributeOutput) UdpTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDedicatedHostsHostNetworkAttribute) int { return v.UdpTimeout }).(pulumi.IntOutput)
 }
@@ -6710,62 +8877,84 @@ func (o GetDedicatedHostsOperationLockArrayOutput) Index(i pulumi.IntInput) GetD
 }
 
 type GetDisksDisk struct {
-	// Disk attachment time.
-	AttachedTime         string `pulumi:"attachedTime"`
+	// (String) The attached time.
+	AttachedTime string `pulumi:"attachedTime"`
+	// The ID of the automatic snapshot policy.
 	AutoSnapshotPolicyId string `pulumi:"autoSnapshotPolicyId"`
-	// Availability zone of the disk.
+	// The availability zone. Deprecated; use `zoneId` instead.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk), `cloudEssdEntry`.
+	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, and `cloudRegionalDiskAuto` (Regional ESSD).
 	Category string `pulumi:"category"`
-	// Disk creation time.
-	CreationTime       string `pulumi:"creationTime"`
-	DeleteAutoSnapshot bool   `pulumi:"deleteAutoSnapshot"`
-	DeleteWithInstance bool   `pulumi:"deleteWithInstance"`
-	// Disk description.
+	// (String) Disk creation time.
+	CreationTime string `pulumi:"creationTime"`
+	// Whether to delete the automatic snapshot.
+	DeleteAutoSnapshot bool `pulumi:"deleteAutoSnapshot"`
+	// Whether to delete the disk with the instance.
+	DeleteWithInstance bool `pulumi:"deleteWithInstance"`
+	// (String) Disk description.
 	Description string `pulumi:"description"`
-	// Disk detachment time.
-	DetachedTime                  string `pulumi:"detachedTime"`
-	Device                        string `pulumi:"device"`
-	DiskId                        string `pulumi:"diskId"`
-	DiskName                      string `pulumi:"diskName"`
-	DiskType                      string `pulumi:"diskType"`
-	EnableAutoSnapshot            bool   `pulumi:"enableAutoSnapshot"`
-	EnableAutomatedSnapshotPolicy bool   `pulumi:"enableAutomatedSnapshotPolicy"`
+	// (String) Disk detachment time.
+	DetachedTime string `pulumi:"detachedTime"`
+	// (String) The device name.
+	Device string `pulumi:"device"`
+	// (String) The ID of the disk.
+	DiskId string `pulumi:"diskId"`
+	// The name of the disk.
+	DiskName string `pulumi:"diskName"`
+	// Disk type. Valid values: `system`, `data`, `all`.
+	DiskType string `pulumi:"diskType"`
+	// Whether to enable the automatic snapshot.
+	EnableAutoSnapshot bool `pulumi:"enableAutoSnapshot"`
+	// Whether to enable the automated snapshot policy.
+	EnableAutomatedSnapshotPolicy bool `pulumi:"enableAutomatedSnapshotPolicy"`
 	// Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
 	Encrypted string `pulumi:"encrypted"`
-	// Disk expiration time.
+	// (String) Disk expiration time.
 	ExpirationTime string `pulumi:"expirationTime"`
-	ExpiredTime    string `pulumi:"expiredTime"`
-	// ID of the disk.
+	// (String) The expired time of the disk.
+	ExpiredTime string `pulumi:"expiredTime"`
+	// (String) ID of the disk.
 	Id string `pulumi:"id"`
-	// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+	// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
 	ImageId string `pulumi:"imageId"`
 	// Filter the results by the specified ECS instance ID.
-	InstanceId       string                      `pulumi:"instanceId"`
-	Iops             int                         `pulumi:"iops"`
-	IopsRead         int                         `pulumi:"iopsRead"`
-	IopsWrite        int                         `pulumi:"iopsWrite"`
-	KmsKeyId         string                      `pulumi:"kmsKeyId"`
-	MountInstanceNum int                         `pulumi:"mountInstanceNum"`
-	MountInstances   []GetDisksDiskMountInstance `pulumi:"mountInstances"`
-	// Disk name.
-	Name             string                      `pulumi:"name"`
-	OperationLocks   []GetDisksDiskOperationLock `pulumi:"operationLocks"`
-	PaymentType      string                      `pulumi:"paymentType"`
-	PerformanceLevel string                      `pulumi:"performanceLevel"`
-	Portable         bool                        `pulumi:"portable"`
-	ProductCode      string                      `pulumi:"productCode"`
-	// Region ID the disk belongs to.
+	InstanceId string `pulumi:"instanceId"`
+	// (Int) The IOPS of the disk.
+	Iops int `pulumi:"iops"`
+	// (Int) The read IOPS.
+	IopsRead int `pulumi:"iopsRead"`
+	// (Int) The write IOPS.
+	IopsWrite int `pulumi:"iopsWrite"`
+	// The KMS key ID.
+	KmsKeyId string `pulumi:"kmsKeyId"`
+	// (Int) The number of mounted instances.
+	MountInstanceNum int `pulumi:"mountInstanceNum"`
+	// A list of mounted instances.
+	MountInstances []GetDisksDiskMountInstance `pulumi:"mountInstances"`
+	// (String) Disk name.
+	Name string `pulumi:"name"`
+	// Operation locks. See `operationLocks` below.
+	OperationLocks []GetDisksDiskOperationLock `pulumi:"operationLocks"`
+	// The payment type. Valid values: `PayAsYouGo`, `Subscription`.
+	PaymentType string `pulumi:"paymentType"`
+	// (String) The performance level of the ESSD.
+	PerformanceLevel string `pulumi:"performanceLevel"`
+	// Whether the disk is portable.
+	Portable bool `pulumi:"portable"`
+	// (String) The product code.
+	ProductCode string `pulumi:"productCode"`
+	// (String) Region ID the disk belongs to.
 	RegionId string `pulumi:"regionId"`
 	// The Id of resource group which the disk belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Disk size in GiB.
+	// (Int) Disk size in GiB.
 	Size int `pulumi:"size"`
-	// Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+	// The snapshot ID.
 	SnapshotId string `pulumi:"snapshotId"`
-	// Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+	// The status of the disk. Valid values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
 	Status string `pulumi:"status"`
 	// A map of tags assigned to the disks. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -6790,8 +8979,9 @@ type GetDisksDisk struct {
 	// }
 	// ```
 	Tags map[string]string `pulumi:"tags"`
-	// Disk type. Possible values: `system` and `data`.
-	Type   string `pulumi:"type"`
+	// Disk type. Valid values: `system`, `data`, `all`.
+	Type string `pulumi:"type"`
+	// The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -6807,62 +8997,84 @@ type GetDisksDiskInput interface {
 }
 
 type GetDisksDiskArgs struct {
-	// Disk attachment time.
-	AttachedTime         pulumi.StringInput `pulumi:"attachedTime"`
+	// (String) The attached time.
+	AttachedTime pulumi.StringInput `pulumi:"attachedTime"`
+	// The ID of the automatic snapshot policy.
 	AutoSnapshotPolicyId pulumi.StringInput `pulumi:"autoSnapshotPolicyId"`
-	// Availability zone of the disk.
+	// The availability zone. Deprecated; use `zoneId` instead.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk), `cloudEssdEntry`.
+	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, and `cloudRegionalDiskAuto` (Regional ESSD).
 	Category pulumi.StringInput `pulumi:"category"`
-	// Disk creation time.
-	CreationTime       pulumi.StringInput `pulumi:"creationTime"`
-	DeleteAutoSnapshot pulumi.BoolInput   `pulumi:"deleteAutoSnapshot"`
-	DeleteWithInstance pulumi.BoolInput   `pulumi:"deleteWithInstance"`
-	// Disk description.
+	// (String) Disk creation time.
+	CreationTime pulumi.StringInput `pulumi:"creationTime"`
+	// Whether to delete the automatic snapshot.
+	DeleteAutoSnapshot pulumi.BoolInput `pulumi:"deleteAutoSnapshot"`
+	// Whether to delete the disk with the instance.
+	DeleteWithInstance pulumi.BoolInput `pulumi:"deleteWithInstance"`
+	// (String) Disk description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Disk detachment time.
-	DetachedTime                  pulumi.StringInput `pulumi:"detachedTime"`
-	Device                        pulumi.StringInput `pulumi:"device"`
-	DiskId                        pulumi.StringInput `pulumi:"diskId"`
-	DiskName                      pulumi.StringInput `pulumi:"diskName"`
-	DiskType                      pulumi.StringInput `pulumi:"diskType"`
-	EnableAutoSnapshot            pulumi.BoolInput   `pulumi:"enableAutoSnapshot"`
-	EnableAutomatedSnapshotPolicy pulumi.BoolInput   `pulumi:"enableAutomatedSnapshotPolicy"`
+	// (String) Disk detachment time.
+	DetachedTime pulumi.StringInput `pulumi:"detachedTime"`
+	// (String) The device name.
+	Device pulumi.StringInput `pulumi:"device"`
+	// (String) The ID of the disk.
+	DiskId pulumi.StringInput `pulumi:"diskId"`
+	// The name of the disk.
+	DiskName pulumi.StringInput `pulumi:"diskName"`
+	// Disk type. Valid values: `system`, `data`, `all`.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Whether to enable the automatic snapshot.
+	EnableAutoSnapshot pulumi.BoolInput `pulumi:"enableAutoSnapshot"`
+	// Whether to enable the automated snapshot policy.
+	EnableAutomatedSnapshotPolicy pulumi.BoolInput `pulumi:"enableAutomatedSnapshotPolicy"`
 	// Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
 	Encrypted pulumi.StringInput `pulumi:"encrypted"`
-	// Disk expiration time.
+	// (String) Disk expiration time.
 	ExpirationTime pulumi.StringInput `pulumi:"expirationTime"`
-	ExpiredTime    pulumi.StringInput `pulumi:"expiredTime"`
-	// ID of the disk.
+	// (String) The expired time of the disk.
+	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
+	// (String) ID of the disk.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+	// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
 	// Filter the results by the specified ECS instance ID.
-	InstanceId       pulumi.StringInput                  `pulumi:"instanceId"`
-	Iops             pulumi.IntInput                     `pulumi:"iops"`
-	IopsRead         pulumi.IntInput                     `pulumi:"iopsRead"`
-	IopsWrite        pulumi.IntInput                     `pulumi:"iopsWrite"`
-	KmsKeyId         pulumi.StringInput                  `pulumi:"kmsKeyId"`
-	MountInstanceNum pulumi.IntInput                     `pulumi:"mountInstanceNum"`
-	MountInstances   GetDisksDiskMountInstanceArrayInput `pulumi:"mountInstances"`
-	// Disk name.
-	Name             pulumi.StringInput                  `pulumi:"name"`
-	OperationLocks   GetDisksDiskOperationLockArrayInput `pulumi:"operationLocks"`
-	PaymentType      pulumi.StringInput                  `pulumi:"paymentType"`
-	PerformanceLevel pulumi.StringInput                  `pulumi:"performanceLevel"`
-	Portable         pulumi.BoolInput                    `pulumi:"portable"`
-	ProductCode      pulumi.StringInput                  `pulumi:"productCode"`
-	// Region ID the disk belongs to.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (Int) The IOPS of the disk.
+	Iops pulumi.IntInput `pulumi:"iops"`
+	// (Int) The read IOPS.
+	IopsRead pulumi.IntInput `pulumi:"iopsRead"`
+	// (Int) The write IOPS.
+	IopsWrite pulumi.IntInput `pulumi:"iopsWrite"`
+	// The KMS key ID.
+	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
+	// (Int) The number of mounted instances.
+	MountInstanceNum pulumi.IntInput `pulumi:"mountInstanceNum"`
+	// A list of mounted instances.
+	MountInstances GetDisksDiskMountInstanceArrayInput `pulumi:"mountInstances"`
+	// (String) Disk name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Operation locks. See `operationLocks` below.
+	OperationLocks GetDisksDiskOperationLockArrayInput `pulumi:"operationLocks"`
+	// The payment type. Valid values: `PayAsYouGo`, `Subscription`.
+	PaymentType pulumi.StringInput `pulumi:"paymentType"`
+	// (String) The performance level of the ESSD.
+	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
+	// Whether the disk is portable.
+	Portable pulumi.BoolInput `pulumi:"portable"`
+	// (String) The product code.
+	ProductCode pulumi.StringInput `pulumi:"productCode"`
+	// (String) Region ID the disk belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The Id of resource group which the disk belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Disk size in GiB.
+	// (Int) Disk size in GiB.
 	Size pulumi.IntInput `pulumi:"size"`
-	// Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+	// The snapshot ID.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+	// The status of the disk. Valid values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A map of tags assigned to the disks. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -6887,8 +9099,9 @@ type GetDisksDiskArgs struct {
 	// }
 	// ```
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Disk type. Possible values: `system` and `data`.
-	Type   pulumi.StringInput `pulumi:"type"`
+	// Disk type. Valid values: `system`, `data`, `all`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -6943,68 +9156,77 @@ func (o GetDisksDiskOutput) ToGetDisksDiskOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Disk attachment time.
+// (String) The attached time.
 func (o GetDisksDiskOutput) AttachedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.AttachedTime }).(pulumi.StringOutput)
 }
 
+// The ID of the automatic snapshot policy.
 func (o GetDisksDiskOutput) AutoSnapshotPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.AutoSnapshotPolicyId }).(pulumi.StringOutput)
 }
 
-// Availability zone of the disk.
+// The availability zone. Deprecated; use `zoneId` instead.
 func (o GetDisksDiskOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// Disk category. Possible values: `cloud` (basic cloud disk), `cloudEfficiency` (ultra cloud disk), `ephemeralSsd` (local SSD cloud disk), `cloudSsd` (SSD cloud disk), and `cloudEssd` (ESSD cloud disk), `cloudEssdEntry`.
+// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, and `cloudRegionalDiskAuto` (Regional ESSD).
 func (o GetDisksDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Disk creation time.
+// (String) Disk creation time.
 func (o GetDisksDiskOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
+// Whether to delete the automatic snapshot.
 func (o GetDisksDiskOutput) DeleteAutoSnapshot() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDisksDisk) bool { return v.DeleteAutoSnapshot }).(pulumi.BoolOutput)
 }
 
+// Whether to delete the disk with the instance.
 func (o GetDisksDiskOutput) DeleteWithInstance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDisksDisk) bool { return v.DeleteWithInstance }).(pulumi.BoolOutput)
 }
 
-// Disk description.
+// (String) Disk description.
 func (o GetDisksDiskOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Disk detachment time.
+// (String) Disk detachment time.
 func (o GetDisksDiskOutput) DetachedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.DetachedTime }).(pulumi.StringOutput)
 }
 
+// (String) The device name.
 func (o GetDisksDiskOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Device }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the disk.
 func (o GetDisksDiskOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
+// The name of the disk.
 func (o GetDisksDiskOutput) DiskName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.DiskName }).(pulumi.StringOutput)
 }
 
+// Disk type. Valid values: `system`, `data`, `all`.
 func (o GetDisksDiskOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
+// Whether to enable the automatic snapshot.
 func (o GetDisksDiskOutput) EnableAutoSnapshot() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDisksDisk) bool { return v.EnableAutoSnapshot }).(pulumi.BoolOutput)
 }
 
+// Whether to enable the automated snapshot policy.
 func (o GetDisksDiskOutput) EnableAutomatedSnapshotPolicy() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDisksDisk) bool { return v.EnableAutomatedSnapshotPolicy }).(pulumi.BoolOutput)
 }
@@ -7014,21 +9236,22 @@ func (o GetDisksDiskOutput) Encrypted() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Encrypted }).(pulumi.StringOutput)
 }
 
-// Disk expiration time.
+// (String) Disk expiration time.
 func (o GetDisksDiskOutput) ExpirationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.ExpirationTime }).(pulumi.StringOutput)
 }
 
+// (String) The expired time of the disk.
 func (o GetDisksDiskOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// ID of the disk.
+// (String) ID of the disk.
 func (o GetDisksDiskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
 func (o GetDisksDiskOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.ImageId }).(pulumi.StringOutput)
 }
@@ -7038,56 +9261,67 @@ func (o GetDisksDiskOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (Int) The IOPS of the disk.
 func (o GetDisksDiskOutput) Iops() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDisksDisk) int { return v.Iops }).(pulumi.IntOutput)
 }
 
+// (Int) The read IOPS.
 func (o GetDisksDiskOutput) IopsRead() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDisksDisk) int { return v.IopsRead }).(pulumi.IntOutput)
 }
 
+// (Int) The write IOPS.
 func (o GetDisksDiskOutput) IopsWrite() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDisksDisk) int { return v.IopsWrite }).(pulumi.IntOutput)
 }
 
+// The KMS key ID.
 func (o GetDisksDiskOutput) KmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.KmsKeyId }).(pulumi.StringOutput)
 }
 
+// (Int) The number of mounted instances.
 func (o GetDisksDiskOutput) MountInstanceNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDisksDisk) int { return v.MountInstanceNum }).(pulumi.IntOutput)
 }
 
+// A list of mounted instances.
 func (o GetDisksDiskOutput) MountInstances() GetDisksDiskMountInstanceArrayOutput {
 	return o.ApplyT(func(v GetDisksDisk) []GetDisksDiskMountInstance { return v.MountInstances }).(GetDisksDiskMountInstanceArrayOutput)
 }
 
-// Disk name.
+// (String) Disk name.
 func (o GetDisksDiskOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Operation locks. See `operationLocks` below.
 func (o GetDisksDiskOutput) OperationLocks() GetDisksDiskOperationLockArrayOutput {
 	return o.ApplyT(func(v GetDisksDisk) []GetDisksDiskOperationLock { return v.OperationLocks }).(GetDisksDiskOperationLockArrayOutput)
 }
 
+// The payment type. Valid values: `PayAsYouGo`, `Subscription`.
 func (o GetDisksDiskOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
+// (String) The performance level of the ESSD.
 func (o GetDisksDiskOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
+// Whether the disk is portable.
 func (o GetDisksDiskOutput) Portable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDisksDisk) bool { return v.Portable }).(pulumi.BoolOutput)
 }
 
+// (String) The product code.
 func (o GetDisksDiskOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// Region ID the disk belongs to.
+// (String) Region ID the disk belongs to.
 func (o GetDisksDiskOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -7097,22 +9331,23 @@ func (o GetDisksDiskOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Disk size in GiB.
+// (Int) Disk size in GiB.
 func (o GetDisksDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDisksDisk) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+// The snapshot ID.
 func (o GetDisksDiskOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+// The status of the disk. Valid values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
 func (o GetDisksDiskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // A map of tags assigned to the disks. It must be in the format:
+//
 // ```go
 // package main
 //
@@ -7143,11 +9378,12 @@ func (o GetDisksDiskOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetDisksDisk) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Disk type. Possible values: `system` and `data`.
+// Disk type. Valid values: `system`, `data`, `all`.
 func (o GetDisksDiskOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// The zone ID.
 func (o GetDisksDiskOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDisk) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -7173,9 +9409,10 @@ func (o GetDisksDiskArrayOutput) Index(i pulumi.IntInput) GetDisksDiskOutput {
 }
 
 type GetDisksDiskMountInstance struct {
-	// Disk attachment time.
+	// (String) The attached time.
 	AttachedTime string `pulumi:"attachedTime"`
-	Device       string `pulumi:"device"`
+	// (String) The device name.
+	Device string `pulumi:"device"`
 	// Filter the results by the specified ECS instance ID.
 	InstanceId string `pulumi:"instanceId"`
 }
@@ -7192,9 +9429,10 @@ type GetDisksDiskMountInstanceInput interface {
 }
 
 type GetDisksDiskMountInstanceArgs struct {
-	// Disk attachment time.
+	// (String) The attached time.
 	AttachedTime pulumi.StringInput `pulumi:"attachedTime"`
-	Device       pulumi.StringInput `pulumi:"device"`
+	// (String) The device name.
+	Device pulumi.StringInput `pulumi:"device"`
 	// Filter the results by the specified ECS instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
@@ -7250,11 +9488,12 @@ func (o GetDisksDiskMountInstanceOutput) ToGetDisksDiskMountInstanceOutputWithCo
 	return o
 }
 
-// Disk attachment time.
+// (String) The attached time.
 func (o GetDisksDiskMountInstanceOutput) AttachedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDiskMountInstance) string { return v.AttachedTime }).(pulumi.StringOutput)
 }
 
+// (String) The device name.
 func (o GetDisksDiskMountInstanceOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDiskMountInstance) string { return v.Device }).(pulumi.StringOutput)
 }
@@ -7285,6 +9524,7 @@ func (o GetDisksDiskMountInstanceArrayOutput) Index(i pulumi.IntInput) GetDisksD
 }
 
 type GetDisksDiskOperationLock struct {
+	// The reason of the operation lock.
 	LockReason string `pulumi:"lockReason"`
 }
 
@@ -7300,6 +9540,7 @@ type GetDisksDiskOperationLockInput interface {
 }
 
 type GetDisksDiskOperationLockArgs struct {
+	// The reason of the operation lock.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
 }
 
@@ -7354,6 +9595,7 @@ func (o GetDisksDiskOperationLockOutput) ToGetDisksDiskOperationLockOutputWithCo
 	return o
 }
 
+// The reason of the operation lock.
 func (o GetDisksDiskOperationLockOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDisksDiskOperationLock) string { return v.LockReason }).(pulumi.StringOutput)
 }
@@ -7379,6 +9621,7 @@ func (o GetDisksDiskOperationLockArrayOutput) Index(i pulumi.IntInput) GetDisksD
 }
 
 type GetDisksOperationLock struct {
+	// The reason of the operation lock.
 	LockReason *string `pulumi:"lockReason"`
 }
 
@@ -7394,6 +9637,7 @@ type GetDisksOperationLockInput interface {
 }
 
 type GetDisksOperationLockArgs struct {
+	// The reason of the operation lock.
 	LockReason pulumi.StringPtrInput `pulumi:"lockReason"`
 }
 
@@ -7448,6 +9692,7 @@ func (o GetDisksOperationLockOutput) ToGetDisksOperationLockOutputWithContext(ct
 	return o
 }
 
+// The reason of the operation lock.
 func (o GetDisksOperationLockOutput) LockReason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDisksOperationLock) *string { return v.LockReason }).(pulumi.StringPtrOutput)
 }
@@ -7475,17 +9720,17 @@ func (o GetDisksOperationLockArrayOutput) Index(i pulumi.IntInput) GetDisksOpera
 type GetEcsDedicatedHostClustersCluster struct {
 	// The capacity of the dedicated host cluster.
 	DedicatedHostClusterCapacities []GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity `pulumi:"dedicatedHostClusterCapacities"`
-	// The ID of the dedicated host cluster.
+	// (String) The ID of the dedicated host cluster.
 	DedicatedHostClusterId string `pulumi:"dedicatedHostClusterId"`
 	// The name of the dedicated host cluster.
 	DedicatedHostClusterName string `pulumi:"dedicatedHostClusterName"`
-	// The IDs of dedicated hosts in the dedicated host cluster.
+	// (List) The IDs of dedicated hosts in the dedicated host cluster.
 	DedicatedHostIds []string `pulumi:"dedicatedHostIds"`
-	// The description of the dedicated host cluster.
+	// (String) The description of the dedicated host cluster.
 	Description string `pulumi:"description"`
-	// The ID of the Dedicated Host Cluster.
+	// (String) The ID of the Dedicated Host Cluster.
 	Id string `pulumi:"id"`
-	// The ID of the resource group to which the dedicated host cluster belongs.
+	// (String) The ID of the resource group to which the dedicated host cluster belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -7507,17 +9752,17 @@ type GetEcsDedicatedHostClustersClusterInput interface {
 type GetEcsDedicatedHostClustersClusterArgs struct {
 	// The capacity of the dedicated host cluster.
 	DedicatedHostClusterCapacities GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityArrayInput `pulumi:"dedicatedHostClusterCapacities"`
-	// The ID of the dedicated host cluster.
+	// (String) The ID of the dedicated host cluster.
 	DedicatedHostClusterId pulumi.StringInput `pulumi:"dedicatedHostClusterId"`
 	// The name of the dedicated host cluster.
 	DedicatedHostClusterName pulumi.StringInput `pulumi:"dedicatedHostClusterName"`
-	// The IDs of dedicated hosts in the dedicated host cluster.
+	// (List) The IDs of dedicated hosts in the dedicated host cluster.
 	DedicatedHostIds pulumi.StringArrayInput `pulumi:"dedicatedHostIds"`
-	// The description of the dedicated host cluster.
+	// (String) The description of the dedicated host cluster.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Dedicated Host Cluster.
+	// (String) The ID of the Dedicated Host Cluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the resource group to which the dedicated host cluster belongs.
+	// (String) The ID of the resource group to which the dedicated host cluster belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -7583,7 +9828,7 @@ func (o GetEcsDedicatedHostClustersClusterOutput) DedicatedHostClusterCapacities
 	}).(GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityArrayOutput)
 }
 
-// The ID of the dedicated host cluster.
+// (String) The ID of the dedicated host cluster.
 func (o GetEcsDedicatedHostClustersClusterOutput) DedicatedHostClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersCluster) string { return v.DedicatedHostClusterId }).(pulumi.StringOutput)
 }
@@ -7593,22 +9838,22 @@ func (o GetEcsDedicatedHostClustersClusterOutput) DedicatedHostClusterName() pul
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersCluster) string { return v.DedicatedHostClusterName }).(pulumi.StringOutput)
 }
 
-// The IDs of dedicated hosts in the dedicated host cluster.
+// (List) The IDs of dedicated hosts in the dedicated host cluster.
 func (o GetEcsDedicatedHostClustersClusterOutput) DedicatedHostIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersCluster) []string { return v.DedicatedHostIds }).(pulumi.StringArrayOutput)
 }
 
-// The description of the dedicated host cluster.
+// (String) The description of the dedicated host cluster.
 func (o GetEcsDedicatedHostClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Dedicated Host Cluster.
+// (String) The ID of the Dedicated Host Cluster.
 func (o GetEcsDedicatedHostClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group to which the dedicated host cluster belongs.
+// (String) The ID of the resource group to which the dedicated host cluster belongs.
 func (o GetEcsDedicatedHostClustersClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersCluster) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -7644,15 +9889,15 @@ func (o GetEcsDedicatedHostClustersClusterArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity struct {
-	// The available memory size. Unit: `GiB`.
+	// (Int) The available memory size. Unit: `GiB`.
 	AvailableMemory int `pulumi:"availableMemory"`
-	// The number of available vCPUs.
+	// (Int) The number of available vCPUs.
 	AvailableVcpus int `pulumi:"availableVcpus"`
 	// The local storage.
 	LocalStorageCapacities []GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity `pulumi:"localStorageCapacities"`
-	// The total memory size. Unit: `GiB`.
+	// (Int) The total memory size. Unit: `GiB`.
 	TotalMemory int `pulumi:"totalMemory"`
-	// The total number of vCPUs.
+	// (Int) The total number of vCPUs.
 	TotalVcpus int `pulumi:"totalVcpus"`
 }
 
@@ -7668,15 +9913,15 @@ type GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityInput interfa
 }
 
 type GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityArgs struct {
-	// The available memory size. Unit: `GiB`.
+	// (Int) The available memory size. Unit: `GiB`.
 	AvailableMemory pulumi.IntInput `pulumi:"availableMemory"`
-	// The number of available vCPUs.
+	// (Int) The number of available vCPUs.
 	AvailableVcpus pulumi.IntInput `pulumi:"availableVcpus"`
 	// The local storage.
 	LocalStorageCapacities GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityArrayInput `pulumi:"localStorageCapacities"`
-	// The total memory size. Unit: `GiB`.
+	// (Int) The total memory size. Unit: `GiB`.
 	TotalMemory pulumi.IntInput `pulumi:"totalMemory"`
-	// The total number of vCPUs.
+	// (Int) The total number of vCPUs.
 	TotalVcpus pulumi.IntInput `pulumi:"totalVcpus"`
 }
 
@@ -7731,12 +9976,12 @@ func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityOutput) To
 	return o
 }
 
-// The available memory size. Unit: `GiB`.
+// (Int) The available memory size. Unit: `GiB`.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityOutput) AvailableMemory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity) int { return v.AvailableMemory }).(pulumi.IntOutput)
 }
 
-// The number of available vCPUs.
+// (Int) The number of available vCPUs.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityOutput) AvailableVcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity) int { return v.AvailableVcpus }).(pulumi.IntOutput)
 }
@@ -7748,12 +9993,12 @@ func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityOutput) Lo
 	}).(GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityArrayOutput)
 }
 
-// The total memory size. Unit: `GiB`.
+// (Int) The total memory size. Unit: `GiB`.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityOutput) TotalMemory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity) int { return v.TotalMemory }).(pulumi.IntOutput)
 }
 
-// The total number of vCPUs.
+// (Int) The total number of vCPUs.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityOutput) TotalVcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity) int { return v.TotalVcpus }).(pulumi.IntOutput)
 }
@@ -7779,11 +10024,11 @@ func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityArrayOutpu
 }
 
 type GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity struct {
-	// The available capacity of the local disk. Unit: `GiB`.
+	// (Int) The available capacity of the local disk. Unit: `GiB`.
 	AvailableDisk int `pulumi:"availableDisk"`
-	// The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
+	// (String) The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
 	DataDiskCategory string `pulumi:"dataDiskCategory"`
-	// The total capacity of the local disk. Unit: `GiB`.
+	// (Int) The total capacity of the local disk. Unit: `GiB`.
 	TotalDisk int `pulumi:"totalDisk"`
 }
 
@@ -7799,11 +10044,11 @@ type GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageC
 }
 
 type GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityArgs struct {
-	// The available capacity of the local disk. Unit: `GiB`.
+	// (Int) The available capacity of the local disk. Unit: `GiB`.
 	AvailableDisk pulumi.IntInput `pulumi:"availableDisk"`
-	// The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
+	// (String) The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
 	DataDiskCategory pulumi.StringInput `pulumi:"dataDiskCategory"`
-	// The total capacity of the local disk. Unit: `GiB`.
+	// (Int) The total capacity of the local disk. Unit: `GiB`.
 	TotalDisk pulumi.IntInput `pulumi:"totalDisk"`
 }
 
@@ -7858,21 +10103,21 @@ func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStora
 	return o
 }
 
-// The available capacity of the local disk. Unit: `GiB`.
+// (Int) The available capacity of the local disk. Unit: `GiB`.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityOutput) AvailableDisk() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity) int {
 		return v.AvailableDisk
 	}).(pulumi.IntOutput)
 }
 
-// The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
+// (String) The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityOutput) DataDiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity) string {
 		return v.DataDiskCategory
 	}).(pulumi.StringOutput)
 }
 
-// The total capacity of the local disk. Unit: `GiB`.
+// (Int) The total capacity of the local disk. Unit: `GiB`.
 func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityOutput) TotalDisk() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity) int {
 		return v.TotalDisk
@@ -7900,25 +10145,25 @@ func (o GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStora
 }
 
 type GetEcsDeploymentSetsSet struct {
-	// The time when the deployment set was created.
+	// (String) The time when the deployment set was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Deployment Set.
+	// (String) The ID of the Deployment Set.
 	DeploymentSetId string `pulumi:"deploymentSetId"`
 	// The name of the deployment set.
 	DeploymentSetName string `pulumi:"deploymentSetName"`
-	// The description of the deployment set.
+	// (String) The description of the deployment set.
 	Description string `pulumi:"description"`
-	// The deployment domain.
+	// (String) The deployment domain.
 	Domain string `pulumi:"domain"`
-	// The deployment granularity.
+	// (String) The deployment granularity.
 	Granularity string `pulumi:"granularity"`
-	// The ID of the Deployment Set.
+	// (String) The ID of the Deployment Set.
 	Id string `pulumi:"id"`
-	// The number of instances in the deployment set.
+	// (Int) The number of instances in the deployment set.
 	InstanceAmount int `pulumi:"instanceAmount"`
-	// The IDs of the instances in the deployment set.
+	// (List) The IDs of the instances in the deployment set.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// The deployment strategy.
+	// The deployment strategy. Valid values: `Availability`.
 	Strategy string `pulumi:"strategy"`
 }
 
@@ -7934,25 +10179,25 @@ type GetEcsDeploymentSetsSetInput interface {
 }
 
 type GetEcsDeploymentSetsSetArgs struct {
-	// The time when the deployment set was created.
+	// (String) The time when the deployment set was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Deployment Set.
+	// (String) The ID of the Deployment Set.
 	DeploymentSetId pulumi.StringInput `pulumi:"deploymentSetId"`
 	// The name of the deployment set.
 	DeploymentSetName pulumi.StringInput `pulumi:"deploymentSetName"`
-	// The description of the deployment set.
+	// (String) The description of the deployment set.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The deployment domain.
+	// (String) The deployment domain.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The deployment granularity.
+	// (String) The deployment granularity.
 	Granularity pulumi.StringInput `pulumi:"granularity"`
-	// The ID of the Deployment Set.
+	// (String) The ID of the Deployment Set.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The number of instances in the deployment set.
+	// (Int) The number of instances in the deployment set.
 	InstanceAmount pulumi.IntInput `pulumi:"instanceAmount"`
-	// The IDs of the instances in the deployment set.
+	// (List) The IDs of the instances in the deployment set.
 	InstanceIds pulumi.StringArrayInput `pulumi:"instanceIds"`
-	// The deployment strategy.
+	// The deployment strategy. Valid values: `Availability`.
 	Strategy pulumi.StringInput `pulumi:"strategy"`
 }
 
@@ -8007,12 +10252,12 @@ func (o GetEcsDeploymentSetsSetOutput) ToGetEcsDeploymentSetsSetOutputWithContex
 	return o
 }
 
-// The time when the deployment set was created.
+// (String) The time when the deployment set was created.
 func (o GetEcsDeploymentSetsSetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Deployment Set.
+// (String) The ID of the Deployment Set.
 func (o GetEcsDeploymentSetsSetOutput) DeploymentSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.DeploymentSetId }).(pulumi.StringOutput)
 }
@@ -8022,37 +10267,37 @@ func (o GetEcsDeploymentSetsSetOutput) DeploymentSetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.DeploymentSetName }).(pulumi.StringOutput)
 }
 
-// The description of the deployment set.
+// (String) The description of the deployment set.
 func (o GetEcsDeploymentSetsSetOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The deployment domain.
+// (String) The deployment domain.
 func (o GetEcsDeploymentSetsSetOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The deployment granularity.
+// (String) The deployment granularity.
 func (o GetEcsDeploymentSetsSetOutput) Granularity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.Granularity }).(pulumi.StringOutput)
 }
 
-// The ID of the Deployment Set.
+// (String) The ID of the Deployment Set.
 func (o GetEcsDeploymentSetsSetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The number of instances in the deployment set.
+// (Int) The number of instances in the deployment set.
 func (o GetEcsDeploymentSetsSetOutput) InstanceAmount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) int { return v.InstanceAmount }).(pulumi.IntOutput)
 }
 
-// The IDs of the instances in the deployment set.
+// (List) The IDs of the instances in the deployment set.
 func (o GetEcsDeploymentSetsSetOutput) InstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) []string { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// The deployment strategy.
+// The deployment strategy. Valid values: `Availability`.
 func (o GetEcsDeploymentSetsSetOutput) Strategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDeploymentSetsSet) string { return v.Strategy }).(pulumi.StringOutput)
 }
@@ -8078,27 +10323,27 @@ func (o GetEcsDeploymentSetsSetArrayOutput) Index(i pulumi.IntInput) GetEcsDeplo
 }
 
 type GetEcsDisksDisk struct {
-	// A mount of time.
+	// (String) A mount of time.
 	AttachedTime string `pulumi:"attachedTime"`
 	// Query cloud disks based on the automatic snapshot policy ID.
 	AutoSnapshotPolicyId string `pulumi:"autoSnapshotPolicyId"`
 	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
 	Category string `pulumi:"category"`
-	// Disk creation time.
+	// (String) Disk creation time.
 	CreationTime string `pulumi:"creationTime"`
 	// Indicates whether the automatic snapshot is deleted when the disk is released.
 	DeleteAutoSnapshot bool `pulumi:"deleteAutoSnapshot"`
 	// Indicates whether the disk is released together with the instance.
 	DeleteWithInstance bool `pulumi:"deleteWithInstance"`
-	// Disk description.
+	// (String) Disk description.
 	Description string `pulumi:"description"`
-	// Disk detachment time.
+	// (String) Disk detachment time.
 	DetachedTime string `pulumi:"detachedTime"`
-	// The mount point of the disk.
+	// (String) The mount point of the disk.
 	Device string `pulumi:"device"`
-	// ID of the disk.
+	// (String) ID of the disk.
 	DiskId string `pulumi:"diskId"`
 	// The disk name.
 	DiskName string `pulumi:"diskName"`
@@ -8110,45 +10355,45 @@ type GetEcsDisksDisk struct {
 	EnableAutomatedSnapshotPolicy bool `pulumi:"enableAutomatedSnapshotPolicy"`
 	// Indicate whether the disk is encrypted or not. Valid values: `on` and `off`.
 	Encrypted string `pulumi:"encrypted"`
-	// The time when the subscription disk expires.
+	// (String) The time when the subscription disk expires.
 	ExpirationTime string `pulumi:"expirationTime"`
-	// The time when the subscription disk expires.
+	// (String) The time when the subscription disk expires.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// ID of the disk.
+	// (String) ID of the disk.
 	Id string `pulumi:"id"`
-	// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+	// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
 	ImageId string `pulumi:"imageId"`
 	// Filter the results by the specified ECS instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// The maximum number of read and write operations per second.
+	// (Int) The maximum number of read and write operations per second.
 	Iops int `pulumi:"iops"`
-	// The maximum number of read operations per second.
+	// (Int) The maximum number of read operations per second.
 	IopsRead int `pulumi:"iopsRead"`
-	// The maximum number of write operations per second.
+	// (Int) The maximum number of write operations per second.
 	IopsWrite int `pulumi:"iopsWrite"`
 	// The kms key id.
 	KmsKeyId string `pulumi:"kmsKeyId"`
-	// Number of instances mounted on shared storage.
+	// (Int) Number of instances mounted on shared storage.
 	MountInstanceNum int `pulumi:"mountInstanceNum"`
 	// Disk mount instances.
 	MountInstances []GetEcsDisksDiskMountInstance `pulumi:"mountInstances"`
-	// Disk name.
+	// (String) Disk name.
 	Name string `pulumi:"name"`
 	// The reasons why the disk was locked. See `operationLocks` below for details.
 	OperationLocks []GetEcsDisksDiskOperationLock `pulumi:"operationLocks"`
 	// Payment method for disk. Valid Values: `PayAsYouGo`, `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// Performance levels of ESSD cloud disk.
+	// (String) Performance levels of ESSD cloud disk.
 	PerformanceLevel string `pulumi:"performanceLevel"`
 	// Whether the cloud disk or local disk supports uninstallation.
 	Portable bool `pulumi:"portable"`
-	// The product logo of the cloud market.
+	// (String) The product logo of the cloud market.
 	ProductCode string `pulumi:"productCode"`
-	// Region ID the disk belongs to.
+	// (String) Region ID the disk belongs to.
 	RegionId string `pulumi:"regionId"`
 	// The Id of resource group which the disk belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Disk size in GiB.
+	// (Int) Disk size in GiB.
 	Size int `pulumi:"size"`
 	// The source snapshot id.
 	SnapshotId string `pulumi:"snapshotId"`
@@ -8156,7 +10401,7 @@ type GetEcsDisksDisk struct {
 	Status string `pulumi:"status"`
 	// A map of tags assigned to the disks.
 	Tags map[string]string `pulumi:"tags"`
-	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
 	Type string `pulumi:"type"`
 	// ID of the free zone to which the disk belongs.
 	ZoneId string `pulumi:"zoneId"`
@@ -8174,27 +10419,27 @@ type GetEcsDisksDiskInput interface {
 }
 
 type GetEcsDisksDiskArgs struct {
-	// A mount of time.
+	// (String) A mount of time.
 	AttachedTime pulumi.StringInput `pulumi:"attachedTime"`
 	// Query cloud disks based on the automatic snapshot policy ID.
 	AutoSnapshotPolicyId pulumi.StringInput `pulumi:"autoSnapshotPolicyId"`
 	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Disk creation time.
+	// (String) Disk creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
 	// Indicates whether the automatic snapshot is deleted when the disk is released.
 	DeleteAutoSnapshot pulumi.BoolInput `pulumi:"deleteAutoSnapshot"`
 	// Indicates whether the disk is released together with the instance.
 	DeleteWithInstance pulumi.BoolInput `pulumi:"deleteWithInstance"`
-	// Disk description.
+	// (String) Disk description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Disk detachment time.
+	// (String) Disk detachment time.
 	DetachedTime pulumi.StringInput `pulumi:"detachedTime"`
-	// The mount point of the disk.
+	// (String) The mount point of the disk.
 	Device pulumi.StringInput `pulumi:"device"`
-	// ID of the disk.
+	// (String) ID of the disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
 	// The disk name.
 	DiskName pulumi.StringInput `pulumi:"diskName"`
@@ -8206,45 +10451,45 @@ type GetEcsDisksDiskArgs struct {
 	EnableAutomatedSnapshotPolicy pulumi.BoolInput `pulumi:"enableAutomatedSnapshotPolicy"`
 	// Indicate whether the disk is encrypted or not. Valid values: `on` and `off`.
 	Encrypted pulumi.StringInput `pulumi:"encrypted"`
-	// The time when the subscription disk expires.
+	// (String) The time when the subscription disk expires.
 	ExpirationTime pulumi.StringInput `pulumi:"expirationTime"`
-	// The time when the subscription disk expires.
+	// (String) The time when the subscription disk expires.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// ID of the disk.
+	// (String) ID of the disk.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+	// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
 	// Filter the results by the specified ECS instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The maximum number of read and write operations per second.
+	// (Int) The maximum number of read and write operations per second.
 	Iops pulumi.IntInput `pulumi:"iops"`
-	// The maximum number of read operations per second.
+	// (Int) The maximum number of read operations per second.
 	IopsRead pulumi.IntInput `pulumi:"iopsRead"`
-	// The maximum number of write operations per second.
+	// (Int) The maximum number of write operations per second.
 	IopsWrite pulumi.IntInput `pulumi:"iopsWrite"`
 	// The kms key id.
 	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
-	// Number of instances mounted on shared storage.
+	// (Int) Number of instances mounted on shared storage.
 	MountInstanceNum pulumi.IntInput `pulumi:"mountInstanceNum"`
 	// Disk mount instances.
 	MountInstances GetEcsDisksDiskMountInstanceArrayInput `pulumi:"mountInstances"`
-	// Disk name.
+	// (String) Disk name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The reasons why the disk was locked. See `operationLocks` below for details.
 	OperationLocks GetEcsDisksDiskOperationLockArrayInput `pulumi:"operationLocks"`
 	// Payment method for disk. Valid Values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Performance levels of ESSD cloud disk.
+	// (String) Performance levels of ESSD cloud disk.
 	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
 	// Whether the cloud disk or local disk supports uninstallation.
 	Portable pulumi.BoolInput `pulumi:"portable"`
-	// The product logo of the cloud market.
+	// (String) The product logo of the cloud market.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// Region ID the disk belongs to.
+	// (String) Region ID the disk belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The Id of resource group which the disk belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Disk size in GiB.
+	// (Int) Disk size in GiB.
 	Size pulumi.IntInput `pulumi:"size"`
 	// The source snapshot id.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
@@ -8252,7 +10497,7 @@ type GetEcsDisksDiskArgs struct {
 	Status pulumi.StringInput `pulumi:"status"`
 	// A map of tags assigned to the disks.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
 	Type pulumi.StringInput `pulumi:"type"`
 	// ID of the free zone to which the disk belongs.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
@@ -8309,7 +10554,7 @@ func (o GetEcsDisksDiskOutput) ToGetEcsDisksDiskOutputWithContext(ctx context.Co
 	return o
 }
 
-// A mount of time.
+// (String) A mount of time.
 func (o GetEcsDisksDiskOutput) AttachedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.AttachedTime }).(pulumi.StringOutput)
 }
@@ -8324,12 +10569,12 @@ func (o GetEcsDisksDiskOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
 func (o GetEcsDisksDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Disk creation time.
+// (String) Disk creation time.
 func (o GetEcsDisksDiskOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.CreationTime }).(pulumi.StringOutput)
 }
@@ -8344,22 +10589,22 @@ func (o GetEcsDisksDiskOutput) DeleteWithInstance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) bool { return v.DeleteWithInstance }).(pulumi.BoolOutput)
 }
 
-// Disk description.
+// (String) Disk description.
 func (o GetEcsDisksDiskOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Disk detachment time.
+// (String) Disk detachment time.
 func (o GetEcsDisksDiskOutput) DetachedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.DetachedTime }).(pulumi.StringOutput)
 }
 
-// The mount point of the disk.
+// (String) The mount point of the disk.
 func (o GetEcsDisksDiskOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// ID of the disk.
+// (String) ID of the disk.
 func (o GetEcsDisksDiskOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.DiskId }).(pulumi.StringOutput)
 }
@@ -8389,22 +10634,22 @@ func (o GetEcsDisksDiskOutput) Encrypted() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Encrypted }).(pulumi.StringOutput)
 }
 
-// The time when the subscription disk expires.
+// (String) The time when the subscription disk expires.
 func (o GetEcsDisksDiskOutput) ExpirationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.ExpirationTime }).(pulumi.StringOutput)
 }
 
-// The time when the subscription disk expires.
+// (String) The time when the subscription disk expires.
 func (o GetEcsDisksDiskOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// ID of the disk.
+// (String) ID of the disk.
 func (o GetEcsDisksDiskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the image from which the disk is created. It is null unless the disk is created using an image.
+// (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
 func (o GetEcsDisksDiskOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.ImageId }).(pulumi.StringOutput)
 }
@@ -8414,17 +10659,17 @@ func (o GetEcsDisksDiskOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The maximum number of read and write operations per second.
+// (Int) The maximum number of read and write operations per second.
 func (o GetEcsDisksDiskOutput) Iops() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) int { return v.Iops }).(pulumi.IntOutput)
 }
 
-// The maximum number of read operations per second.
+// (Int) The maximum number of read operations per second.
 func (o GetEcsDisksDiskOutput) IopsRead() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) int { return v.IopsRead }).(pulumi.IntOutput)
 }
 
-// The maximum number of write operations per second.
+// (Int) The maximum number of write operations per second.
 func (o GetEcsDisksDiskOutput) IopsWrite() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) int { return v.IopsWrite }).(pulumi.IntOutput)
 }
@@ -8434,7 +10679,7 @@ func (o GetEcsDisksDiskOutput) KmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.KmsKeyId }).(pulumi.StringOutput)
 }
 
-// Number of instances mounted on shared storage.
+// (Int) Number of instances mounted on shared storage.
 func (o GetEcsDisksDiskOutput) MountInstanceNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) int { return v.MountInstanceNum }).(pulumi.IntOutput)
 }
@@ -8444,7 +10689,7 @@ func (o GetEcsDisksDiskOutput) MountInstances() GetEcsDisksDiskMountInstanceArra
 	return o.ApplyT(func(v GetEcsDisksDisk) []GetEcsDisksDiskMountInstance { return v.MountInstances }).(GetEcsDisksDiskMountInstanceArrayOutput)
 }
 
-// Disk name.
+// (String) Disk name.
 func (o GetEcsDisksDiskOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -8459,7 +10704,7 @@ func (o GetEcsDisksDiskOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Performance levels of ESSD cloud disk.
+// (String) Performance levels of ESSD cloud disk.
 func (o GetEcsDisksDiskOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
@@ -8469,12 +10714,12 @@ func (o GetEcsDisksDiskOutput) Portable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) bool { return v.Portable }).(pulumi.BoolOutput)
 }
 
-// The product logo of the cloud market.
+// (String) The product logo of the cloud market.
 func (o GetEcsDisksDiskOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// Region ID the disk belongs to.
+// (String) Region ID the disk belongs to.
 func (o GetEcsDisksDiskOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -8484,7 +10729,7 @@ func (o GetEcsDisksDiskOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Disk size in GiB.
+// (Int) Disk size in GiB.
 func (o GetEcsDisksDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) int { return v.Size }).(pulumi.IntOutput)
 }
@@ -8504,7 +10749,7 @@ func (o GetEcsDisksDiskOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
 func (o GetEcsDisksDiskOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDisk) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -8535,9 +10780,9 @@ func (o GetEcsDisksDiskArrayOutput) Index(i pulumi.IntInput) GetEcsDisksDiskOutp
 }
 
 type GetEcsDisksDiskMountInstance struct {
-	// A mount of time.
+	// (String) A mount of time.
 	AttachedTime string `pulumi:"attachedTime"`
-	// The mount point of the disk.
+	// (String) The mount point of the disk.
 	Device string `pulumi:"device"`
 	// Filter the results by the specified ECS instance ID.
 	InstanceId string `pulumi:"instanceId"`
@@ -8555,9 +10800,9 @@ type GetEcsDisksDiskMountInstanceInput interface {
 }
 
 type GetEcsDisksDiskMountInstanceArgs struct {
-	// A mount of time.
+	// (String) A mount of time.
 	AttachedTime pulumi.StringInput `pulumi:"attachedTime"`
-	// The mount point of the disk.
+	// (String) The mount point of the disk.
 	Device pulumi.StringInput `pulumi:"device"`
 	// Filter the results by the specified ECS instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -8614,12 +10859,12 @@ func (o GetEcsDisksDiskMountInstanceOutput) ToGetEcsDisksDiskMountInstanceOutput
 	return o
 }
 
-// A mount of time.
+// (String) A mount of time.
 func (o GetEcsDisksDiskMountInstanceOutput) AttachedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDiskMountInstance) string { return v.AttachedTime }).(pulumi.StringOutput)
 }
 
-// The mount point of the disk.
+// (String) The mount point of the disk.
 func (o GetEcsDisksDiskMountInstanceOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsDisksDiskMountInstance) string { return v.Device }).(pulumi.StringOutput)
 }
@@ -8844,27 +11089,29 @@ func (o GetEcsDisksOperationLockArrayOutput) Index(i pulumi.IntInput) GetEcsDisk
 }
 
 type GetEcsImageComponentsComponent struct {
-	// The type of the image component.
+	// (String) The type of the image component.
 	ComponentType string `pulumi:"componentType"`
-	// The content of the image component.
+	// (String) The content of the image component.
 	Content string `pulumi:"content"`
-	// The time when the image component was created.
+	// (String) The time when the image component was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the image component.
+	// (String) The description of the image component.
 	Description string `pulumi:"description"`
-	// The ID of the Image Component.
+	// (String) The ID of the Image Component.
 	Id string `pulumi:"id"`
-	// The ID of the image component.
+	// (String) The ID of the image component.
 	ImageComponentId string `pulumi:"imageComponentId"`
-	// The name of the image component.
+	// The name of the component.
 	ImageComponentName string `pulumi:"imageComponentName"`
-	// The type of the image component.
+	// Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+	// - SELF: The custom image component you created.
+	// - ALIYUN: System components provided by Alibaba Cloud.
 	Owner string `pulumi:"owner"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The operating system type supported by the image component.
+	// (String) The operating system type supported by the image component.
 	SystemType string `pulumi:"systemType"`
-	// List of label key-value pairs.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -8880,27 +11127,29 @@ type GetEcsImageComponentsComponentInput interface {
 }
 
 type GetEcsImageComponentsComponentArgs struct {
-	// The type of the image component.
+	// (String) The type of the image component.
 	ComponentType pulumi.StringInput `pulumi:"componentType"`
-	// The content of the image component.
+	// (String) The content of the image component.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The time when the image component was created.
+	// (String) The time when the image component was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the image component.
+	// (String) The description of the image component.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Image Component.
+	// (String) The ID of the Image Component.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the image component.
+	// (String) The ID of the image component.
 	ImageComponentId pulumi.StringInput `pulumi:"imageComponentId"`
-	// The name of the image component.
+	// The name of the component.
 	ImageComponentName pulumi.StringInput `pulumi:"imageComponentName"`
-	// The type of the image component.
+	// Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+	// - SELF: The custom image component you created.
+	// - ALIYUN: System components provided by Alibaba Cloud.
 	Owner pulumi.StringInput `pulumi:"owner"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The operating system type supported by the image component.
+	// (String) The operating system type supported by the image component.
 	SystemType pulumi.StringInput `pulumi:"systemType"`
-	// List of label key-value pairs.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -8955,42 +11204,44 @@ func (o GetEcsImageComponentsComponentOutput) ToGetEcsImageComponentsComponentOu
 	return o
 }
 
-// The type of the image component.
+// (String) The type of the image component.
 func (o GetEcsImageComponentsComponentOutput) ComponentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.ComponentType }).(pulumi.StringOutput)
 }
 
-// The content of the image component.
+// (String) The content of the image component.
 func (o GetEcsImageComponentsComponentOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The time when the image component was created.
+// (String) The time when the image component was created.
 func (o GetEcsImageComponentsComponentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the image component.
+// (String) The description of the image component.
 func (o GetEcsImageComponentsComponentOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Image Component.
+// (String) The ID of the Image Component.
 func (o GetEcsImageComponentsComponentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the image component.
+// (String) The ID of the image component.
 func (o GetEcsImageComponentsComponentOutput) ImageComponentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.ImageComponentId }).(pulumi.StringOutput)
 }
 
-// The name of the image component.
+// The name of the component.
 func (o GetEcsImageComponentsComponentOutput) ImageComponentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.ImageComponentName }).(pulumi.StringOutput)
 }
 
-// The type of the image component.
+// Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+// - SELF: The custom image component you created.
+// - ALIYUN: System components provided by Alibaba Cloud.
 func (o GetEcsImageComponentsComponentOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.Owner }).(pulumi.StringOutput)
 }
@@ -9000,12 +11251,12 @@ func (o GetEcsImageComponentsComponentOutput) ResourceGroupId() pulumi.StringOut
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The operating system type supported by the image component.
+// (String) The operating system type supported by the image component.
 func (o GetEcsImageComponentsComponentOutput) SystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) string { return v.SystemType }).(pulumi.StringOutput)
 }
 
-// List of label key-value pairs.
+// A mapping of tags to assign to the resource.
 func (o GetEcsImageComponentsComponentOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsImageComponentsComponent) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -9031,41 +11282,41 @@ func (o GetEcsImageComponentsComponentArrayOutput) Index(i pulumi.IntInput) GetE
 }
 
 type GetEcsImagePipelinePipeline struct {
-	// The IDs of Alibaba Cloud accounts to which the image was shared.
+	// (List) The IDs of Alibaba Cloud accounts to which the image was shared.
 	AddAccounts []string `pulumi:"addAccounts"`
-	// The source image.
+	// (String) The source image.
 	BaseImage string `pulumi:"baseImage"`
-	// The type of the source image.
+	// (String) The type of the source image.
 	BaseImageType string `pulumi:"baseImageType"`
-	// The content of the image template.
+	// (String) The content of the image template.
 	BuildContent string `pulumi:"buildContent"`
-	// The time when the image template was created.
+	// (String) The time when the image template was created.
 	CreationTime string `pulumi:"creationTime"`
-	// Indicates whether the intermediate instance was released when the image failed to be created.
+	// (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
 	DeleteInstanceOnFailure bool `pulumi:"deleteInstanceOnFailure"`
-	// The description of the image template.
+	// (String) The description of the image template.
 	Description string `pulumi:"description"`
-	// The ID of the Image Pipeline.
+	// (String) The ID of the Image Pipeline.
 	Id string `pulumi:"id"`
-	// The name prefix of the created image.
+	// (String) The name prefix of the created image.
 	ImageName string `pulumi:"imageName"`
-	// The ID of the image template.
+	// (String) The ID of the image template.
 	ImagePipelineId string `pulumi:"imagePipelineId"`
-	// The instance type of the intermediate instance.
+	// (String) The instance type of the intermediate instance.
 	InstanceType string `pulumi:"instanceType"`
-	// The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+	// (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
 	InternetMaxBandwidthOut int `pulumi:"internetMaxBandwidthOut"`
 	// The name of the image template.
 	Name string `pulumi:"name"`
 	// The ID of the resource group to which the image template belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The system disk size of the intermediate instance. Unit: `GiB`.
+	// (Int) The system disk size of the intermediate instance. Unit: `GiB`.
 	SystemDiskSize int `pulumi:"systemDiskSize"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The IDs of regions to which to distribute the created image.
+	// (List) The IDs of regions to which to distribute the created image.
 	ToRegionIds []string `pulumi:"toRegionIds"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -9081,41 +11332,41 @@ type GetEcsImagePipelinePipelineInput interface {
 }
 
 type GetEcsImagePipelinePipelineArgs struct {
-	// The IDs of Alibaba Cloud accounts to which the image was shared.
+	// (List) The IDs of Alibaba Cloud accounts to which the image was shared.
 	AddAccounts pulumi.StringArrayInput `pulumi:"addAccounts"`
-	// The source image.
+	// (String) The source image.
 	BaseImage pulumi.StringInput `pulumi:"baseImage"`
-	// The type of the source image.
+	// (String) The type of the source image.
 	BaseImageType pulumi.StringInput `pulumi:"baseImageType"`
-	// The content of the image template.
+	// (String) The content of the image template.
 	BuildContent pulumi.StringInput `pulumi:"buildContent"`
-	// The time when the image template was created.
+	// (String) The time when the image template was created.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Indicates whether the intermediate instance was released when the image failed to be created.
+	// (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
 	DeleteInstanceOnFailure pulumi.BoolInput `pulumi:"deleteInstanceOnFailure"`
-	// The description of the image template.
+	// (String) The description of the image template.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Image Pipeline.
+	// (String) The ID of the Image Pipeline.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name prefix of the created image.
+	// (String) The name prefix of the created image.
 	ImageName pulumi.StringInput `pulumi:"imageName"`
-	// The ID of the image template.
+	// (String) The ID of the image template.
 	ImagePipelineId pulumi.StringInput `pulumi:"imagePipelineId"`
-	// The instance type of the intermediate instance.
+	// (String) The instance type of the intermediate instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+	// (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
 	InternetMaxBandwidthOut pulumi.IntInput `pulumi:"internetMaxBandwidthOut"`
 	// The name of the image template.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The ID of the resource group to which the image template belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The system disk size of the intermediate instance. Unit: `GiB`.
+	// (Int) The system disk size of the intermediate instance. Unit: `GiB`.
 	SystemDiskSize pulumi.IntInput `pulumi:"systemDiskSize"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The IDs of regions to which to distribute the created image.
+	// (List) The IDs of regions to which to distribute the created image.
 	ToRegionIds pulumi.StringArrayInput `pulumi:"toRegionIds"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -9170,62 +11421,62 @@ func (o GetEcsImagePipelinePipelineOutput) ToGetEcsImagePipelinePipelineOutputWi
 	return o
 }
 
-// The IDs of Alibaba Cloud accounts to which the image was shared.
+// (List) The IDs of Alibaba Cloud accounts to which the image was shared.
 func (o GetEcsImagePipelinePipelineOutput) AddAccounts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) []string { return v.AddAccounts }).(pulumi.StringArrayOutput)
 }
 
-// The source image.
+// (String) The source image.
 func (o GetEcsImagePipelinePipelineOutput) BaseImage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.BaseImage }).(pulumi.StringOutput)
 }
 
-// The type of the source image.
+// (String) The type of the source image.
 func (o GetEcsImagePipelinePipelineOutput) BaseImageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.BaseImageType }).(pulumi.StringOutput)
 }
 
-// The content of the image template.
+// (String) The content of the image template.
 func (o GetEcsImagePipelinePipelineOutput) BuildContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.BuildContent }).(pulumi.StringOutput)
 }
 
-// The time when the image template was created.
+// (String) The time when the image template was created.
 func (o GetEcsImagePipelinePipelineOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the intermediate instance was released when the image failed to be created.
+// (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
 func (o GetEcsImagePipelinePipelineOutput) DeleteInstanceOnFailure() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) bool { return v.DeleteInstanceOnFailure }).(pulumi.BoolOutput)
 }
 
-// The description of the image template.
+// (String) The description of the image template.
 func (o GetEcsImagePipelinePipelineOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Image Pipeline.
+// (String) The ID of the Image Pipeline.
 func (o GetEcsImagePipelinePipelineOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name prefix of the created image.
+// (String) The name prefix of the created image.
 func (o GetEcsImagePipelinePipelineOutput) ImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.ImageName }).(pulumi.StringOutput)
 }
 
-// The ID of the image template.
+// (String) The ID of the image template.
 func (o GetEcsImagePipelinePipelineOutput) ImagePipelineId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.ImagePipelineId }).(pulumi.StringOutput)
 }
 
-// The instance type of the intermediate instance.
+// (String) The instance type of the intermediate instance.
 func (o GetEcsImagePipelinePipelineOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+// (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
 func (o GetEcsImagePipelinePipelineOutput) InternetMaxBandwidthOut() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) int { return v.InternetMaxBandwidthOut }).(pulumi.IntOutput)
 }
@@ -9240,7 +11491,7 @@ func (o GetEcsImagePipelinePipelineOutput) ResourceGroupId() pulumi.StringOutput
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The system disk size of the intermediate instance. Unit: `GiB`.
+// (Int) The system disk size of the intermediate instance. Unit: `GiB`.
 func (o GetEcsImagePipelinePipelineOutput) SystemDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) int { return v.SystemDiskSize }).(pulumi.IntOutput)
 }
@@ -9250,12 +11501,12 @@ func (o GetEcsImagePipelinePipelineOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The IDs of regions to which to distribute the created image.
+// (List) The IDs of regions to which to distribute the created image.
 func (o GetEcsImagePipelinePipelineOutput) ToRegionIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) []string { return v.ToRegionIds }).(pulumi.StringArrayOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetEcsImagePipelinePipelineOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsImagePipelinePipeline) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -9281,35 +11532,35 @@ func (o GetEcsImagePipelinePipelineArrayOutput) Index(i pulumi.IntInput) GetEcsI
 }
 
 type GetEcsInvocationsInvocation struct {
-	// The Base64-encoded command content.
+	// (String) The Base64-encoded command content.
 	CommandContent string `pulumi:"commandContent"`
-	// The ID of the command.
+	// The execution ID of the command.
 	CommandId string `pulumi:"commandId"`
-	// The name of the command.
+	// (String) The name of the command.
 	CommandName string `pulumi:"commandName"`
-	// The type of the command.
+	// (String) The type of the command.
 	CommandType string `pulumi:"commandType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+	// (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
 	Frequency string `pulumi:"frequency"`
-	// The ID of the Invocation.
+	// (String) The ID of the Invocation.
 	Id string `pulumi:"id"`
-	// The ID of the Invocation.
+	// (String) The ID of the Invocation.
 	InvocationId string `pulumi:"invocationId"`
-	// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+	// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
 	InvocationStatus string `pulumi:"invocationStatus"`
 	// Execute target instance set type.
 	InvokeInstances []GetEcsInvocationsInvocationInvokeInstance `pulumi:"invokeInstances"`
-	// The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+	// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
 	InvokeStatus string `pulumi:"invokeStatus"`
-	// The custom parameters in the command.
+	// (String) The custom parameters in the command.
 	Parameters string `pulumi:"parameters"`
-	// Indicates the execution mode of the command.
+	// (String) Indicates the execution mode of the command.
 	RepeatMode string `pulumi:"repeatMode"`
-	// Indicates whether the commands are to be automatically run.
+	// (Bool) Indicates whether the commands are to be automatically run.
 	Timed bool `pulumi:"timed"`
-	// The username that was used to run the command on the instance.
+	// (String) The username that was used to run the command on the instance.
 	Username string `pulumi:"username"`
 }
 
@@ -9325,35 +11576,35 @@ type GetEcsInvocationsInvocationInput interface {
 }
 
 type GetEcsInvocationsInvocationArgs struct {
-	// The Base64-encoded command content.
+	// (String) The Base64-encoded command content.
 	CommandContent pulumi.StringInput `pulumi:"commandContent"`
-	// The ID of the command.
+	// The execution ID of the command.
 	CommandId pulumi.StringInput `pulumi:"commandId"`
-	// The name of the command.
+	// (String) The name of the command.
 	CommandName pulumi.StringInput `pulumi:"commandName"`
-	// The type of the command.
+	// (String) The type of the command.
 	CommandType pulumi.StringInput `pulumi:"commandType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+	// (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
 	Frequency pulumi.StringInput `pulumi:"frequency"`
-	// The ID of the Invocation.
+	// (String) The ID of the Invocation.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Invocation.
+	// (String) The ID of the Invocation.
 	InvocationId pulumi.StringInput `pulumi:"invocationId"`
-	// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+	// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
 	InvocationStatus pulumi.StringInput `pulumi:"invocationStatus"`
 	// Execute target instance set type.
 	InvokeInstances GetEcsInvocationsInvocationInvokeInstanceArrayInput `pulumi:"invokeInstances"`
-	// The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+	// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
 	InvokeStatus pulumi.StringInput `pulumi:"invokeStatus"`
-	// The custom parameters in the command.
+	// (String) The custom parameters in the command.
 	Parameters pulumi.StringInput `pulumi:"parameters"`
-	// Indicates the execution mode of the command.
+	// (String) Indicates the execution mode of the command.
 	RepeatMode pulumi.StringInput `pulumi:"repeatMode"`
-	// Indicates whether the commands are to be automatically run.
+	// (Bool) Indicates whether the commands are to be automatically run.
 	Timed pulumi.BoolInput `pulumi:"timed"`
-	// The username that was used to run the command on the instance.
+	// (String) The username that was used to run the command on the instance.
 	Username pulumi.StringInput `pulumi:"username"`
 }
 
@@ -9408,47 +11659,47 @@ func (o GetEcsInvocationsInvocationOutput) ToGetEcsInvocationsInvocationOutputWi
 	return o
 }
 
-// The Base64-encoded command content.
+// (String) The Base64-encoded command content.
 func (o GetEcsInvocationsInvocationOutput) CommandContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.CommandContent }).(pulumi.StringOutput)
 }
 
-// The ID of the command.
+// The execution ID of the command.
 func (o GetEcsInvocationsInvocationOutput) CommandId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.CommandId }).(pulumi.StringOutput)
 }
 
-// The name of the command.
+// (String) The name of the command.
 func (o GetEcsInvocationsInvocationOutput) CommandName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.CommandName }).(pulumi.StringOutput)
 }
 
-// The type of the command.
+// (String) The type of the command.
 func (o GetEcsInvocationsInvocationOutput) CommandType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.CommandType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetEcsInvocationsInvocationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+// (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
 func (o GetEcsInvocationsInvocationOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.Frequency }).(pulumi.StringOutput)
 }
 
-// The ID of the Invocation.
+// (String) The ID of the Invocation.
 func (o GetEcsInvocationsInvocationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Invocation.
+// (String) The ID of the Invocation.
 func (o GetEcsInvocationsInvocationOutput) InvocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.InvocationId }).(pulumi.StringOutput)
 }
 
-// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
 func (o GetEcsInvocationsInvocationOutput) InvocationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.InvocationStatus }).(pulumi.StringOutput)
 }
@@ -9460,27 +11711,27 @@ func (o GetEcsInvocationsInvocationOutput) InvokeInstances() GetEcsInvocationsIn
 	}).(GetEcsInvocationsInvocationInvokeInstanceArrayOutput)
 }
 
-// The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
 func (o GetEcsInvocationsInvocationOutput) InvokeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.InvokeStatus }).(pulumi.StringOutput)
 }
 
-// The custom parameters in the command.
+// (String) The custom parameters in the command.
 func (o GetEcsInvocationsInvocationOutput) Parameters() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.Parameters }).(pulumi.StringOutput)
 }
 
-// Indicates the execution mode of the command.
+// (String) Indicates the execution mode of the command.
 func (o GetEcsInvocationsInvocationOutput) RepeatMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.RepeatMode }).(pulumi.StringOutput)
 }
 
-// Indicates whether the commands are to be automatically run.
+// (Bool) Indicates whether the commands are to be automatically run.
 func (o GetEcsInvocationsInvocationOutput) Timed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) bool { return v.Timed }).(pulumi.BoolOutput)
 }
 
-// The username that was used to run the command on the instance.
+// (String) The username that was used to run the command on the instance.
 func (o GetEcsInvocationsInvocationOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocation) string { return v.Username }).(pulumi.StringOutput)
 }
@@ -9506,35 +11757,35 @@ func (o GetEcsInvocationsInvocationArrayOutput) Index(i pulumi.IntInput) GetEcsI
 }
 
 type GetEcsInvocationsInvocationInvokeInstance struct {
-	// The start time of the execution.
+	// (String) The start time of the execution.
 	CreationTime string `pulumi:"creationTime"`
-	// The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
-	Dropped   int    `pulumi:"dropped"`
+	// (Int) The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
+	Dropped int `pulumi:"dropped"`
+	// (String) The code that indicates why the command failed to be sent or run.
 	ErrorCode string `pulumi:"errorCode"`
-	// Details about the reason why the command failed to be sent or run.
+	// (String) Details about the reason why the command failed to be sent or run.
 	ErrorInfo string `pulumi:"errorInfo"`
-	// The exit code of the execution.
+	// (Int) The exit code of the execution.
 	ExitCode int `pulumi:"exitCode"`
-	// The end time of the execution.
+	// (String) The end time of the execution.
 	FinishTime string `pulumi:"finishTime"`
-	// The ID of the instance.
-	InstanceId           string `pulumi:"instanceId"`
+	// (String) The ID of the instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The execution state on a single instance.
 	InstanceInvokeStatus string `pulumi:"instanceInvokeStatus"`
-	// The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
+	// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
 	InvocationStatus string `pulumi:"invocationStatus"`
-	// The output of the command.
+	// (String) The output of the command.
 	Output string `pulumi:"output"`
-	// The number of times that the command is run on the instance.
+	// (Int) The number of times that the command is run on the instance.
 	Repeats int `pulumi:"repeats"`
-	// The time when the command started to be run on the instance.
+	// (String) The time when the command started to be run on the instance.
 	StartTime string `pulumi:"startTime"`
-	// The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
+	// (String) The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
 	StopTime string `pulumi:"stopTime"`
-	// Indicates whether the commands are to be automatically run.
-	// * `errorCode	` - The code that indicates why the command failed to be sent or run.
-	// * `instanceInvokeStatus	` - **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+	// (Bool) Indicates whether the commands are to be automatically run.
 	Timed bool `pulumi:"timed"`
-	// The time when the execution state was updated.
+	// (String) The time when the execution state was updated.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -9550,35 +11801,35 @@ type GetEcsInvocationsInvocationInvokeInstanceInput interface {
 }
 
 type GetEcsInvocationsInvocationInvokeInstanceArgs struct {
-	// The start time of the execution.
+	// (String) The start time of the execution.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
-	Dropped   pulumi.IntInput    `pulumi:"dropped"`
+	// (Int) The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
+	Dropped pulumi.IntInput `pulumi:"dropped"`
+	// (String) The code that indicates why the command failed to be sent or run.
 	ErrorCode pulumi.StringInput `pulumi:"errorCode"`
-	// Details about the reason why the command failed to be sent or run.
+	// (String) Details about the reason why the command failed to be sent or run.
 	ErrorInfo pulumi.StringInput `pulumi:"errorInfo"`
-	// The exit code of the execution.
+	// (Int) The exit code of the execution.
 	ExitCode pulumi.IntInput `pulumi:"exitCode"`
-	// The end time of the execution.
+	// (String) The end time of the execution.
 	FinishTime pulumi.StringInput `pulumi:"finishTime"`
-	// The ID of the instance.
-	InstanceId           pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The ID of the instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The execution state on a single instance.
 	InstanceInvokeStatus pulumi.StringInput `pulumi:"instanceInvokeStatus"`
-	// The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
+	// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
 	InvocationStatus pulumi.StringInput `pulumi:"invocationStatus"`
-	// The output of the command.
+	// (String) The output of the command.
 	Output pulumi.StringInput `pulumi:"output"`
-	// The number of times that the command is run on the instance.
+	// (Int) The number of times that the command is run on the instance.
 	Repeats pulumi.IntInput `pulumi:"repeats"`
-	// The time when the command started to be run on the instance.
+	// (String) The time when the command started to be run on the instance.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
+	// (String) The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
 	StopTime pulumi.StringInput `pulumi:"stopTime"`
-	// Indicates whether the commands are to be automatically run.
-	// * `errorCode	` - The code that indicates why the command failed to be sent or run.
-	// * `instanceInvokeStatus	` - **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+	// (Bool) Indicates whether the commands are to be automatically run.
 	Timed pulumi.BoolInput `pulumi:"timed"`
-	// The time when the execution state was updated.
+	// (String) The time when the execution state was updated.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -9633,77 +11884,77 @@ func (o GetEcsInvocationsInvocationInvokeInstanceOutput) ToGetEcsInvocationsInvo
 	return o
 }
 
-// The start time of the execution.
+// (String) The start time of the execution.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
+// (Int) The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) Dropped() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) int { return v.Dropped }).(pulumi.IntOutput)
 }
 
+// (String) The code that indicates why the command failed to be sent or run.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) ErrorCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.ErrorCode }).(pulumi.StringOutput)
 }
 
-// Details about the reason why the command failed to be sent or run.
+// (String) Details about the reason why the command failed to be sent or run.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) ErrorInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.ErrorInfo }).(pulumi.StringOutput)
 }
 
-// The exit code of the execution.
+// (Int) The exit code of the execution.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) ExitCode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) int { return v.ExitCode }).(pulumi.IntOutput)
 }
 
-// The end time of the execution.
+// (String) The end time of the execution.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) FinishTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.FinishTime }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The execution state on a single instance.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) InstanceInvokeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.InstanceInvokeStatus }).(pulumi.StringOutput)
 }
 
-// The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
+// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) InvocationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.InvocationStatus }).(pulumi.StringOutput)
 }
 
-// The output of the command.
+// (String) The output of the command.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) Output() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.Output }).(pulumi.StringOutput)
 }
 
-// The number of times that the command is run on the instance.
+// (Int) The number of times that the command is run on the instance.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) Repeats() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) int { return v.Repeats }).(pulumi.IntOutput)
 }
 
-// The time when the command started to be run on the instance.
+// (String) The time when the command started to be run on the instance.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
+// (String) The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) StopTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.StopTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the commands are to be automatically run.
-// * `errorCode	` - The code that indicates why the command failed to be sent or run.
-// * `instanceInvokeStatus	` - **Note:** We recommend that you ignore this parameter and check the value of the `invocationStatus` response parameter for the overall execution state.
+// (Bool) Indicates whether the commands are to be automatically run.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) Timed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) bool { return v.Timed }).(pulumi.BoolOutput)
 }
 
-// The time when the execution state was updated.
+// (String) The time when the execution state was updated.
 func (o GetEcsInvocationsInvocationInvokeInstanceOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsInvocationsInvocationInvokeInstance) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -9731,13 +11982,13 @@ func (o GetEcsInvocationsInvocationInvokeInstanceArrayOutput) Index(i pulumi.Int
 type GetEcsKeyPairsKeyPair struct {
 	// The fingerprint of the key pair.
 	FingerPrint string `pulumi:"fingerPrint"`
-	// The ID of the Key Pair.
+	// (String) The ID of the Key Pair.
 	Id string `pulumi:"id"`
 	// A list of ECS instances that has been bound this Key Pair.
 	Instances []GetEcsKeyPairsKeyPairInstance `pulumi:"instances"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName string `pulumi:"keyName"`
-	// The name of the Key Pair.
+	// (String) The name of the Key Pair.
 	KeyPairName string `pulumi:"keyPairName"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -9759,13 +12010,13 @@ type GetEcsKeyPairsKeyPairInput interface {
 type GetEcsKeyPairsKeyPairArgs struct {
 	// The fingerprint of the key pair.
 	FingerPrint pulumi.StringInput `pulumi:"fingerPrint"`
-	// The ID of the Key Pair.
+	// (String) The ID of the Key Pair.
 	Id pulumi.StringInput `pulumi:"id"`
 	// A list of ECS instances that has been bound this Key Pair.
 	Instances GetEcsKeyPairsKeyPairInstanceArrayInput `pulumi:"instances"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The name of the Key Pair.
+	// (String) The name of the Key Pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -9829,7 +12080,7 @@ func (o GetEcsKeyPairsKeyPairOutput) FingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPair) string { return v.FingerPrint }).(pulumi.StringOutput)
 }
 
-// The ID of the Key Pair.
+// (String) The ID of the Key Pair.
 func (o GetEcsKeyPairsKeyPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPair) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -9839,12 +12090,12 @@ func (o GetEcsKeyPairsKeyPairOutput) Instances() GetEcsKeyPairsKeyPairInstanceAr
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPair) []GetEcsKeyPairsKeyPairInstance { return v.Instances }).(GetEcsKeyPairsKeyPairInstanceArrayOutput)
 }
 
-// The name of the key pair.
+// (String) The name of the key pair.
 func (o GetEcsKeyPairsKeyPairOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPair) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The name of the Key Pair.
+// (String) The name of the Key Pair.
 func (o GetEcsKeyPairsKeyPairOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPair) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
@@ -9880,29 +12131,29 @@ func (o GetEcsKeyPairsKeyPairArrayOutput) Index(i pulumi.IntInput) GetEcsKeyPair
 }
 
 type GetEcsKeyPairsKeyPairInstance struct {
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// The description of the ECS instance.
+	// (String) The description of the ECS instance.
 	Description string `pulumi:"description"`
-	// The image ID of the instance.
+	// (String) The image ID of the instance.
 	ImageId string `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The instance type of the instance.
+	// (String) The instance type of the instance.
 	InstanceType string `pulumi:"instanceType"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName string `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address of the ECS instance.
 	PrivateIp string `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address or EIP of the ECS instance.
 	PublicIp string `pulumi:"publicIp"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId string `pulumi:"regionId"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status string `pulumi:"status"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -9918,29 +12169,29 @@ type GetEcsKeyPairsKeyPairInstanceInput interface {
 }
 
 type GetEcsKeyPairsKeyPairInstanceArgs struct {
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// The description of the ECS instance.
+	// (String) The description of the ECS instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The image ID of the instance.
+	// (String) The image ID of the instance.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The instance type of the instance.
+	// (String) The instance type of the instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address of the ECS instance.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address or EIP of the ECS instance.
 	PublicIp pulumi.StringInput `pulumi:"publicIp"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -9995,62 +12246,62 @@ func (o GetEcsKeyPairsKeyPairInstanceOutput) ToGetEcsKeyPairsKeyPairInstanceOutp
 	return o
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// The description of the ECS instance.
+// (String) The description of the ECS instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The image ID of the instance.
+// (String) The image ID of the instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the ECS instance.
+// (String) The name of the ECS instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The instance type of the instance.
+// (String) The instance type of the instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The name of the key pair.
+// (String) The name of the key pair.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The private IP address of the ECS instance.
+// (String) The private IP address of the ECS instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// The public IP address or EIP of the ECS instance.
+// (String) The public IP address or EIP of the ECS instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) PublicIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.PublicIp }).(pulumi.StringOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the instance.
+// (String) The status of the instance.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetEcsKeyPairsKeyPairInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsKeyPairInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -10078,13 +12329,13 @@ func (o GetEcsKeyPairsKeyPairInstanceArrayOutput) Index(i pulumi.IntInput) GetEc
 type GetEcsKeyPairsPair struct {
 	// The fingerprint of the key pair.
 	FingerPrint string `pulumi:"fingerPrint"`
-	// The ID of the Key Pair.
+	// (String) The ID of the Key Pair.
 	Id string `pulumi:"id"`
 	// A list of ECS instances that has been bound this Key Pair.
 	Instances []GetEcsKeyPairsPairInstance `pulumi:"instances"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName string `pulumi:"keyName"`
-	// The name of the Key Pair.
+	// (String) The name of the Key Pair.
 	KeyPairName string `pulumi:"keyPairName"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -10106,13 +12357,13 @@ type GetEcsKeyPairsPairInput interface {
 type GetEcsKeyPairsPairArgs struct {
 	// The fingerprint of the key pair.
 	FingerPrint pulumi.StringInput `pulumi:"fingerPrint"`
-	// The ID of the Key Pair.
+	// (String) The ID of the Key Pair.
 	Id pulumi.StringInput `pulumi:"id"`
 	// A list of ECS instances that has been bound this Key Pair.
 	Instances GetEcsKeyPairsPairInstanceArrayInput `pulumi:"instances"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The name of the Key Pair.
+	// (String) The name of the Key Pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -10176,7 +12427,7 @@ func (o GetEcsKeyPairsPairOutput) FingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPair) string { return v.FingerPrint }).(pulumi.StringOutput)
 }
 
-// The ID of the Key Pair.
+// (String) The ID of the Key Pair.
 func (o GetEcsKeyPairsPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPair) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -10186,12 +12437,12 @@ func (o GetEcsKeyPairsPairOutput) Instances() GetEcsKeyPairsPairInstanceArrayOut
 	return o.ApplyT(func(v GetEcsKeyPairsPair) []GetEcsKeyPairsPairInstance { return v.Instances }).(GetEcsKeyPairsPairInstanceArrayOutput)
 }
 
-// The name of the key pair.
+// (String) The name of the key pair.
 func (o GetEcsKeyPairsPairOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPair) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The name of the Key Pair.
+// (String) The name of the Key Pair.
 func (o GetEcsKeyPairsPairOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPair) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
@@ -10227,29 +12478,29 @@ func (o GetEcsKeyPairsPairArrayOutput) Index(i pulumi.IntInput) GetEcsKeyPairsPa
 }
 
 type GetEcsKeyPairsPairInstance struct {
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// The description of the ECS instance.
+	// (String) The description of the ECS instance.
 	Description string `pulumi:"description"`
-	// The image ID of the instance.
+	// (String) The image ID of the instance.
 	ImageId string `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The instance type of the instance.
+	// (String) The instance type of the instance.
 	InstanceType string `pulumi:"instanceType"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName string `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address of the ECS instance.
 	PrivateIp string `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address or EIP of the ECS instance.
 	PublicIp string `pulumi:"publicIp"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId string `pulumi:"regionId"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status string `pulumi:"status"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -10265,29 +12516,29 @@ type GetEcsKeyPairsPairInstanceInput interface {
 }
 
 type GetEcsKeyPairsPairInstanceArgs struct {
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// The description of the ECS instance.
+	// (String) The description of the ECS instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The image ID of the instance.
+	// (String) The image ID of the instance.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The instance type of the instance.
+	// (String) The instance type of the instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address of the ECS instance.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address or EIP of the ECS instance.
 	PublicIp pulumi.StringInput `pulumi:"publicIp"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -10342,62 +12593,62 @@ func (o GetEcsKeyPairsPairInstanceOutput) ToGetEcsKeyPairsPairInstanceOutputWith
 	return o
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetEcsKeyPairsPairInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// The description of the ECS instance.
+// (String) The description of the ECS instance.
 func (o GetEcsKeyPairsPairInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The image ID of the instance.
+// (String) The image ID of the instance.
 func (o GetEcsKeyPairsPairInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetEcsKeyPairsPairInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the ECS instance.
+// (String) The name of the ECS instance.
 func (o GetEcsKeyPairsPairInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The instance type of the instance.
+// (String) The instance type of the instance.
 func (o GetEcsKeyPairsPairInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The name of the key pair.
+// (String) The name of the key pair.
 func (o GetEcsKeyPairsPairInstanceOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The private IP address of the ECS instance.
+// (String) The private IP address of the ECS instance.
 func (o GetEcsKeyPairsPairInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// The public IP address or EIP of the ECS instance.
+// (String) The public IP address or EIP of the ECS instance.
 func (o GetEcsKeyPairsPairInstanceOutput) PublicIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.PublicIp }).(pulumi.StringOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o GetEcsKeyPairsPairInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the instance.
+// (String) The status of the instance.
 func (o GetEcsKeyPairsPairInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetEcsKeyPairsPairInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsPairInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -10423,97 +12674,97 @@ func (o GetEcsKeyPairsPairInstanceArrayOutput) Index(i pulumi.IntInput) GetEcsKe
 }
 
 type GetEcsLaunchTemplatesTemplate struct {
-	// The automatic release time of the instance.
+	// (String) The automatic release time of the instance.
 	AutoReleaseTime string `pulumi:"autoReleaseTime"`
-	// The ID of the Alibaba Cloud account that created the launch template.
+	// (String) The ID of the Alibaba Cloud account that created the launch template.
 	CreatedBy string `pulumi:"createdBy"`
 	// The list of data disks created with instance.
 	DataDisks []GetEcsLaunchTemplatesTemplateDataDisk `pulumi:"dataDisks"`
-	// The default version number of the launch template.
+	// (Int) The default version number of the launch template.
 	DefaultVersionNumber int `pulumi:"defaultVersionNumber"`
-	// The ID of the deployment set.
+	// (String) The ID of the deployment set.
 	DeploymentSetId string `pulumi:"deploymentSetId"`
-	// System disk description.
+	// (String) System disk description.
 	Description string `pulumi:"description"`
-	// Indicates whether the operating system configuration of the instance is enabled.
+	// (Bool) Indicates whether the operating system configuration of the instance is enabled.
 	EnableVmOsConfig bool `pulumi:"enableVmOsConfig"`
-	// The hostname of the instance.
+	// (String) The hostname of the instance.
 	HostName string `pulumi:"hostName"`
-	// Whether to enable access to instance metadata.
+	// (String) Whether to enable access to instance metadata.
 	HttpEndpoint string `pulumi:"httpEndpoint"`
-	// The HTTP PUT response hop limit required for instance metadata requests.
+	// (Int) The HTTP PUT response hop limit required for instance metadata requests.
 	HttpPutResponseHopLimit int `pulumi:"httpPutResponseHopLimit"`
-	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+	// (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
 	HttpTokens string `pulumi:"httpTokens"`
-	// The ID of the Launch Template.
+	// (String) The ID of the Launch Template.
 	Id string `pulumi:"id"`
-	// The ID of the image.
+	// (String) The ID of the image.
 	ImageId string `pulumi:"imageId"`
-	// The source of the image.
+	// (String) The source of the image.
 	ImageOwnerAlias string `pulumi:"imageOwnerAlias"`
-	// The billing method of the instance.
+	// (String) The billing method of the instance.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The instance type of the instance.
+	// (String) The instance type of the instance.
 	InstanceType string `pulumi:"instanceType"`
-	// The billing method for network usage.
+	// (String) The billing method for network usage.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// The maximum inbound public bandwidth.
+	// (Int) The maximum inbound public bandwidth.
 	InternetMaxBandwidthIn int `pulumi:"internetMaxBandwidthIn"`
-	// The maximum outbound public bandwidth.
+	// (Int) The maximum outbound public bandwidth.
 	InternetMaxBandwidthOut int `pulumi:"internetMaxBandwidthOut"`
-	// Indicates whether the instance is I/O optimized.
+	// (String) Indicates whether the instance is I/O optimized.
 	IoOptimized string `pulumi:"ioOptimized"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyPairName string `pulumi:"keyPairName"`
-	// The latest version number of the launch template.
+	// (Int) The latest version number of the launch template.
 	LatestVersionNumber int `pulumi:"latestVersionNumber"`
-	// The ID of the Launch Template.
+	// (String) The ID of the Launch Template.
 	LaunchTemplateId string `pulumi:"launchTemplateId"`
 	// The name of the launch template.
 	LaunchTemplateName string `pulumi:"launchTemplateName"`
-	// The time when a version was added to or deleted from the launch template.
+	// (String) The time when a version was added to or deleted from the launch template.
 	ModifiedTime string `pulumi:"modifiedTime"`
 	// The list of network interfaces created with instance.
 	NetworkInterfaces []GetEcsLaunchTemplatesTemplateNetworkInterface `pulumi:"networkInterfaces"`
-	// Network type of the instance.
+	// (String) Network type of the instance.
 	NetworkType string `pulumi:"networkType"`
-	// Whether to use the password preset by the mirror.
+	// (Bool) Whether to use the password preset by the mirror.
 	PasswordInherit bool `pulumi:"passwordInherit"`
-	// The subscription period of the instance.
+	// (Int) The subscription period of the instance.
 	Period int `pulumi:"period"`
-	// The private IP address of the instance.
+	// (String) The private IP address of the instance.
 	PrivateIpAddress string `pulumi:"privateIpAddress"`
-	// The RAM role name of the instance.
+	// (String) The RAM role name of the instance.
 	RamRoleName string `pulumi:"ramRoleName"`
-	// The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+	// (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Whether or not to activate the security enhancement feature and install network security software free of charge.
+	// (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
 	SecurityEnhancementStrategy string `pulumi:"securityEnhancementStrategy"`
-	// The security group ID must be one in the same VPC.
+	// (String) The security group ID must be one in the same VPC.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The security group IDs.
+	// (List) The security group IDs.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The protection period of the preemptible instance.
+	// (String) The protection period of the preemptible instance.
 	SpotDuration string `pulumi:"spotDuration"`
-	// Sets the maximum hourly instance price.
+	// (Float) Sets the maximum hourly instance price.
 	SpotPriceLimit float64 `pulumi:"spotPriceLimit"`
-	// The spot strategy for a Pay-As-You-Go instance.
+	// (String) The spot strategy for a Pay-As-You-Go instance.
 	SpotStrategy string `pulumi:"spotStrategy"`
 	// The System Disk.
 	SystemDisks []GetEcsLaunchTemplatesTemplateSystemDisk `pulumi:"systemDisks"`
 	// The tags of the launch template.
 	TemplateTags map[string]string `pulumi:"templateTags"`
-	// The user data of the instance.
+	// (String) The user data of the instance.
 	UserData string `pulumi:"userData"`
-	// The Version Description.
+	// (String) The Version Description.
 	VersionDescription string `pulumi:"versionDescription"`
-	// VpcId.
+	// (String) VpcId.
 	VpcId string `pulumi:"vpcId"`
-	// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+	// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
 	VswitchId string `pulumi:"vswitchId"`
-	// The Zone Id.
+	// (String) The Zone Id.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -10529,97 +12780,97 @@ type GetEcsLaunchTemplatesTemplateInput interface {
 }
 
 type GetEcsLaunchTemplatesTemplateArgs struct {
-	// The automatic release time of the instance.
+	// (String) The automatic release time of the instance.
 	AutoReleaseTime pulumi.StringInput `pulumi:"autoReleaseTime"`
-	// The ID of the Alibaba Cloud account that created the launch template.
+	// (String) The ID of the Alibaba Cloud account that created the launch template.
 	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
 	// The list of data disks created with instance.
 	DataDisks GetEcsLaunchTemplatesTemplateDataDiskArrayInput `pulumi:"dataDisks"`
-	// The default version number of the launch template.
+	// (Int) The default version number of the launch template.
 	DefaultVersionNumber pulumi.IntInput `pulumi:"defaultVersionNumber"`
-	// The ID of the deployment set.
+	// (String) The ID of the deployment set.
 	DeploymentSetId pulumi.StringInput `pulumi:"deploymentSetId"`
-	// System disk description.
+	// (String) System disk description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Indicates whether the operating system configuration of the instance is enabled.
+	// (Bool) Indicates whether the operating system configuration of the instance is enabled.
 	EnableVmOsConfig pulumi.BoolInput `pulumi:"enableVmOsConfig"`
-	// The hostname of the instance.
+	// (String) The hostname of the instance.
 	HostName pulumi.StringInput `pulumi:"hostName"`
-	// Whether to enable access to instance metadata.
+	// (String) Whether to enable access to instance metadata.
 	HttpEndpoint pulumi.StringInput `pulumi:"httpEndpoint"`
-	// The HTTP PUT response hop limit required for instance metadata requests.
+	// (Int) The HTTP PUT response hop limit required for instance metadata requests.
 	HttpPutResponseHopLimit pulumi.IntInput `pulumi:"httpPutResponseHopLimit"`
-	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+	// (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
 	HttpTokens pulumi.StringInput `pulumi:"httpTokens"`
-	// The ID of the Launch Template.
+	// (String) The ID of the Launch Template.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the image.
+	// (String) The ID of the image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The source of the image.
+	// (String) The source of the image.
 	ImageOwnerAlias pulumi.StringInput `pulumi:"imageOwnerAlias"`
-	// The billing method of the instance.
+	// (String) The billing method of the instance.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The instance type of the instance.
+	// (String) The instance type of the instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The billing method for network usage.
+	// (String) The billing method for network usage.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// The maximum inbound public bandwidth.
+	// (Int) The maximum inbound public bandwidth.
 	InternetMaxBandwidthIn pulumi.IntInput `pulumi:"internetMaxBandwidthIn"`
-	// The maximum outbound public bandwidth.
+	// (Int) The maximum outbound public bandwidth.
 	InternetMaxBandwidthOut pulumi.IntInput `pulumi:"internetMaxBandwidthOut"`
-	// Indicates whether the instance is I/O optimized.
+	// (String) Indicates whether the instance is I/O optimized.
 	IoOptimized pulumi.StringInput `pulumi:"ioOptimized"`
-	// The name of the key pair.
+	// (String) The name of the key pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
-	// The latest version number of the launch template.
+	// (Int) The latest version number of the launch template.
 	LatestVersionNumber pulumi.IntInput `pulumi:"latestVersionNumber"`
-	// The ID of the Launch Template.
+	// (String) The ID of the Launch Template.
 	LaunchTemplateId pulumi.StringInput `pulumi:"launchTemplateId"`
 	// The name of the launch template.
 	LaunchTemplateName pulumi.StringInput `pulumi:"launchTemplateName"`
-	// The time when a version was added to or deleted from the launch template.
+	// (String) The time when a version was added to or deleted from the launch template.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
 	// The list of network interfaces created with instance.
 	NetworkInterfaces GetEcsLaunchTemplatesTemplateNetworkInterfaceArrayInput `pulumi:"networkInterfaces"`
-	// Network type of the instance.
+	// (String) Network type of the instance.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// Whether to use the password preset by the mirror.
+	// (Bool) Whether to use the password preset by the mirror.
 	PasswordInherit pulumi.BoolInput `pulumi:"passwordInherit"`
-	// The subscription period of the instance.
+	// (Int) The subscription period of the instance.
 	Period pulumi.IntInput `pulumi:"period"`
-	// The private IP address of the instance.
+	// (String) The private IP address of the instance.
 	PrivateIpAddress pulumi.StringInput `pulumi:"privateIpAddress"`
-	// The RAM role name of the instance.
+	// (String) The RAM role name of the instance.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
-	// The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+	// (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Whether or not to activate the security enhancement feature and install network security software free of charge.
+	// (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
 	SecurityEnhancementStrategy pulumi.StringInput `pulumi:"securityEnhancementStrategy"`
-	// The security group ID must be one in the same VPC.
+	// (String) The security group ID must be one in the same VPC.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The security group IDs.
+	// (List) The security group IDs.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// The protection period of the preemptible instance.
+	// (String) The protection period of the preemptible instance.
 	SpotDuration pulumi.StringInput `pulumi:"spotDuration"`
-	// Sets the maximum hourly instance price.
+	// (Float) Sets the maximum hourly instance price.
 	SpotPriceLimit pulumi.Float64Input `pulumi:"spotPriceLimit"`
-	// The spot strategy for a Pay-As-You-Go instance.
+	// (String) The spot strategy for a Pay-As-You-Go instance.
 	SpotStrategy pulumi.StringInput `pulumi:"spotStrategy"`
 	// The System Disk.
 	SystemDisks GetEcsLaunchTemplatesTemplateSystemDiskArrayInput `pulumi:"systemDisks"`
 	// The tags of the launch template.
 	TemplateTags pulumi.StringMapInput `pulumi:"templateTags"`
-	// The user data of the instance.
+	// (String) The user data of the instance.
 	UserData pulumi.StringInput `pulumi:"userData"`
-	// The Version Description.
+	// (String) The Version Description.
 	VersionDescription pulumi.StringInput `pulumi:"versionDescription"`
-	// VpcId.
+	// (String) VpcId.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+	// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The Zone Id.
+	// (String) The Zone Id.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -10674,12 +12925,12 @@ func (o GetEcsLaunchTemplatesTemplateOutput) ToGetEcsLaunchTemplatesTemplateOutp
 	return o
 }
 
-// The automatic release time of the instance.
+// (String) The automatic release time of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) AutoReleaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.AutoReleaseTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account that created the launch template.
+// (String) The ID of the Alibaba Cloud account that created the launch template.
 func (o GetEcsLaunchTemplatesTemplateOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
@@ -10689,107 +12940,107 @@ func (o GetEcsLaunchTemplatesTemplateOutput) DataDisks() GetEcsLaunchTemplatesTe
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) []GetEcsLaunchTemplatesTemplateDataDisk { return v.DataDisks }).(GetEcsLaunchTemplatesTemplateDataDiskArrayOutput)
 }
 
-// The default version number of the launch template.
+// (Int) The default version number of the launch template.
 func (o GetEcsLaunchTemplatesTemplateOutput) DefaultVersionNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) int { return v.DefaultVersionNumber }).(pulumi.IntOutput)
 }
 
-// The ID of the deployment set.
+// (String) The ID of the deployment set.
 func (o GetEcsLaunchTemplatesTemplateOutput) DeploymentSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.DeploymentSetId }).(pulumi.StringOutput)
 }
 
-// System disk description.
+// (String) System disk description.
 func (o GetEcsLaunchTemplatesTemplateOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Indicates whether the operating system configuration of the instance is enabled.
+// (Bool) Indicates whether the operating system configuration of the instance is enabled.
 func (o GetEcsLaunchTemplatesTemplateOutput) EnableVmOsConfig() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) bool { return v.EnableVmOsConfig }).(pulumi.BoolOutput)
 }
 
-// The hostname of the instance.
+// (String) The hostname of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.HostName }).(pulumi.StringOutput)
 }
 
-// Whether to enable access to instance metadata.
+// (String) Whether to enable access to instance metadata.
 func (o GetEcsLaunchTemplatesTemplateOutput) HttpEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.HttpEndpoint }).(pulumi.StringOutput)
 }
 
-// The HTTP PUT response hop limit required for instance metadata requests.
+// (Int) The HTTP PUT response hop limit required for instance metadata requests.
 func (o GetEcsLaunchTemplatesTemplateOutput) HttpPutResponseHopLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) int { return v.HttpPutResponseHopLimit }).(pulumi.IntOutput)
 }
 
-// Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+// (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
 func (o GetEcsLaunchTemplatesTemplateOutput) HttpTokens() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.HttpTokens }).(pulumi.StringOutput)
 }
 
-// The ID of the Launch Template.
+// (String) The ID of the Launch Template.
 func (o GetEcsLaunchTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the image.
+// (String) The ID of the image.
 func (o GetEcsLaunchTemplatesTemplateOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The source of the image.
+// (String) The source of the image.
 func (o GetEcsLaunchTemplatesTemplateOutput) ImageOwnerAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.ImageOwnerAlias }).(pulumi.StringOutput)
 }
 
-// The billing method of the instance.
+// (String) The billing method of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The instance type of the instance.
+// (String) The instance type of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The billing method for network usage.
+// (String) The billing method for network usage.
 func (o GetEcsLaunchTemplatesTemplateOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// The maximum inbound public bandwidth.
+// (Int) The maximum inbound public bandwidth.
 func (o GetEcsLaunchTemplatesTemplateOutput) InternetMaxBandwidthIn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) int { return v.InternetMaxBandwidthIn }).(pulumi.IntOutput)
 }
 
-// The maximum outbound public bandwidth.
+// (Int) The maximum outbound public bandwidth.
 func (o GetEcsLaunchTemplatesTemplateOutput) InternetMaxBandwidthOut() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) int { return v.InternetMaxBandwidthOut }).(pulumi.IntOutput)
 }
 
-// Indicates whether the instance is I/O optimized.
+// (String) Indicates whether the instance is I/O optimized.
 func (o GetEcsLaunchTemplatesTemplateOutput) IoOptimized() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.IoOptimized }).(pulumi.StringOutput)
 }
 
-// The name of the key pair.
+// (String) The name of the key pair.
 func (o GetEcsLaunchTemplatesTemplateOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
 
-// The latest version number of the launch template.
+// (Int) The latest version number of the launch template.
 func (o GetEcsLaunchTemplatesTemplateOutput) LatestVersionNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) int { return v.LatestVersionNumber }).(pulumi.IntOutput)
 }
 
-// The ID of the Launch Template.
+// (String) The ID of the Launch Template.
 func (o GetEcsLaunchTemplatesTemplateOutput) LaunchTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.LaunchTemplateId }).(pulumi.StringOutput)
 }
@@ -10799,7 +13050,7 @@ func (o GetEcsLaunchTemplatesTemplateOutput) LaunchTemplateName() pulumi.StringO
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.LaunchTemplateName }).(pulumi.StringOutput)
 }
 
-// The time when a version was added to or deleted from the launch template.
+// (String) The time when a version was added to or deleted from the launch template.
 func (o GetEcsLaunchTemplatesTemplateOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
@@ -10811,62 +13062,62 @@ func (o GetEcsLaunchTemplatesTemplateOutput) NetworkInterfaces() GetEcsLaunchTem
 	}).(GetEcsLaunchTemplatesTemplateNetworkInterfaceArrayOutput)
 }
 
-// Network type of the instance.
+// (String) Network type of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// Whether to use the password preset by the mirror.
+// (Bool) Whether to use the password preset by the mirror.
 func (o GetEcsLaunchTemplatesTemplateOutput) PasswordInherit() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) bool { return v.PasswordInherit }).(pulumi.BoolOutput)
 }
 
-// The subscription period of the instance.
+// (Int) The subscription period of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) int { return v.Period }).(pulumi.IntOutput)
 }
 
-// The private IP address of the instance.
+// (String) The private IP address of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) PrivateIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.PrivateIpAddress }).(pulumi.StringOutput)
 }
 
-// The RAM role name of the instance.
+// (String) The RAM role name of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) RamRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.RamRoleName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+// (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
 func (o GetEcsLaunchTemplatesTemplateOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Whether or not to activate the security enhancement feature and install network security software free of charge.
+// (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
 func (o GetEcsLaunchTemplatesTemplateOutput) SecurityEnhancementStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.SecurityEnhancementStrategy }).(pulumi.StringOutput)
 }
 
-// The security group ID must be one in the same VPC.
+// (String) The security group ID must be one in the same VPC.
 func (o GetEcsLaunchTemplatesTemplateOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The security group IDs.
+// (List) The security group IDs.
 func (o GetEcsLaunchTemplatesTemplateOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The protection period of the preemptible instance.
+// (String) The protection period of the preemptible instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) SpotDuration() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.SpotDuration }).(pulumi.StringOutput)
 }
 
-// Sets the maximum hourly instance price.
+// (Float) Sets the maximum hourly instance price.
 func (o GetEcsLaunchTemplatesTemplateOutput) SpotPriceLimit() pulumi.Float64Output {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) float64 { return v.SpotPriceLimit }).(pulumi.Float64Output)
 }
 
-// The spot strategy for a Pay-As-You-Go instance.
+// (String) The spot strategy for a Pay-As-You-Go instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) SpotStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.SpotStrategy }).(pulumi.StringOutput)
 }
@@ -10881,27 +13132,27 @@ func (o GetEcsLaunchTemplatesTemplateOutput) TemplateTags() pulumi.StringMapOutp
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) map[string]string { return v.TemplateTags }).(pulumi.StringMapOutput)
 }
 
-// The user data of the instance.
+// (String) The user data of the instance.
 func (o GetEcsLaunchTemplatesTemplateOutput) UserData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.UserData }).(pulumi.StringOutput)
 }
 
-// The Version Description.
+// (String) The Version Description.
 func (o GetEcsLaunchTemplatesTemplateOutput) VersionDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.VersionDescription }).(pulumi.StringOutput)
 }
 
-// VpcId.
+// (String) VpcId.
 func (o GetEcsLaunchTemplatesTemplateOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
 func (o GetEcsLaunchTemplatesTemplateOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The Zone Id.
+// (String) The Zone Id.
 func (o GetEcsLaunchTemplatesTemplateOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplate) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -10927,21 +13178,21 @@ func (o GetEcsLaunchTemplatesTemplateArrayOutput) Index(i pulumi.IntInput) GetEc
 }
 
 type GetEcsLaunchTemplatesTemplateDataDisk struct {
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	Category string `pulumi:"category"`
-	// Specifies whether to release the system disk when the instance is released.
+	// (Bool) Specifies whether to release the system disk when the instance is released.
 	DeleteWithInstance bool `pulumi:"deleteWithInstance"`
-	// System disk description.
+	// (String) System disk description.
 	Description string `pulumi:"description"`
-	// Encrypted the data in this disk.
+	// (Bool) Encrypted the data in this disk.
 	Encrypted bool `pulumi:"encrypted"`
-	// System disk name.
+	// (String) System disk name.
 	Name string `pulumi:"name"`
-	// The performance level of the ESSD used as the system disk.
+	// (String) The performance level of the ESSD used as the system disk.
 	PerformanceLevel string `pulumi:"performanceLevel"`
-	// Size of the system disk, measured in GB.
+	// (Int) Size of the system disk, measured in GB.
 	Size int `pulumi:"size"`
-	// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+	// (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
 	SnapshotId string `pulumi:"snapshotId"`
 }
 
@@ -10957,21 +13208,21 @@ type GetEcsLaunchTemplatesTemplateDataDiskInput interface {
 }
 
 type GetEcsLaunchTemplatesTemplateDataDiskArgs struct {
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Specifies whether to release the system disk when the instance is released.
+	// (Bool) Specifies whether to release the system disk when the instance is released.
 	DeleteWithInstance pulumi.BoolInput `pulumi:"deleteWithInstance"`
-	// System disk description.
+	// (String) System disk description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Encrypted the data in this disk.
+	// (Bool) Encrypted the data in this disk.
 	Encrypted pulumi.BoolInput `pulumi:"encrypted"`
-	// System disk name.
+	// (String) System disk name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The performance level of the ESSD used as the system disk.
+	// (String) The performance level of the ESSD used as the system disk.
 	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
-	// Size of the system disk, measured in GB.
+	// (Int) Size of the system disk, measured in GB.
 	Size pulumi.IntInput `pulumi:"size"`
-	// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+	// (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
 }
 
@@ -11026,42 +13277,42 @@ func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) ToGetEcsLaunchTemplatesTemp
 	return o
 }
 
-// The category of the system disk.
+// (String) The category of the system disk.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Specifies whether to release the system disk when the instance is released.
+// (Bool) Specifies whether to release the system disk when the instance is released.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) DeleteWithInstance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) bool { return v.DeleteWithInstance }).(pulumi.BoolOutput)
 }
 
-// System disk description.
+// (String) System disk description.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Encrypted the data in this disk.
+// (Bool) Encrypted the data in this disk.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) Encrypted() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) bool { return v.Encrypted }).(pulumi.BoolOutput)
 }
 
-// System disk name.
+// (String) System disk name.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The performance level of the ESSD used as the system disk.
+// (String) The performance level of the ESSD used as the system disk.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// Size of the system disk, measured in GB.
+// (Int) Size of the system disk, measured in GB.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+// (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
 func (o GetEcsLaunchTemplatesTemplateDataDiskOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateDataDisk) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
@@ -11087,15 +13338,15 @@ func (o GetEcsLaunchTemplatesTemplateDataDiskArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetEcsLaunchTemplatesTemplateNetworkInterface struct {
-	// System disk description.
+	// (String) System disk description.
 	Description string `pulumi:"description"`
-	// System disk name.
+	// (String) System disk name.
 	Name string `pulumi:"name"`
-	// The primary private IP address of the ENI.
+	// (String) The primary private IP address of the ENI.
 	PrimaryIp string `pulumi:"primaryIp"`
-	// The security group ID must be one in the same VPC.
+	// (String) The security group ID must be one in the same VPC.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+	// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -11111,15 +13362,15 @@ type GetEcsLaunchTemplatesTemplateNetworkInterfaceInput interface {
 }
 
 type GetEcsLaunchTemplatesTemplateNetworkInterfaceArgs struct {
-	// System disk description.
+	// (String) System disk description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// System disk name.
+	// (String) System disk name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The primary private IP address of the ENI.
+	// (String) The primary private IP address of the ENI.
 	PrimaryIp pulumi.StringInput `pulumi:"primaryIp"`
-	// The security group ID must be one in the same VPC.
+	// (String) The security group ID must be one in the same VPC.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+	// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -11174,27 +13425,27 @@ func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceOutput) ToGetEcsLaunchTempl
 	return o
 }
 
-// System disk description.
+// (String) System disk description.
 func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateNetworkInterface) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// System disk name.
+// (String) System disk name.
 func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateNetworkInterface) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The primary private IP address of the ENI.
+// (String) The primary private IP address of the ENI.
 func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceOutput) PrimaryIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateNetworkInterface) string { return v.PrimaryIp }).(pulumi.StringOutput)
 }
 
-// The security group ID must be one in the same VPC.
+// (String) The security group ID must be one in the same VPC.
 func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateNetworkInterface) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
 func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateNetworkInterface) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -11220,19 +13471,19 @@ func (o GetEcsLaunchTemplatesTemplateNetworkInterfaceArrayOutput) Index(i pulumi
 }
 
 type GetEcsLaunchTemplatesTemplateSystemDisk struct {
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	Category string `pulumi:"category"`
-	// Specifies whether to release the system disk when the instance is released.
+	// (Bool) Specifies whether to release the system disk when the instance is released.
 	DeleteWithInstance bool `pulumi:"deleteWithInstance"`
-	// System disk description.
+	// (String) System disk description.
 	Description string `pulumi:"description"`
-	// The Iops.
+	// (String) The Iops.
 	Iops string `pulumi:"iops"`
-	// System disk name.
+	// (String) System disk name.
 	Name string `pulumi:"name"`
-	// The performance level of the ESSD used as the system disk.
+	// (String) The performance level of the ESSD used as the system disk.
 	PerformanceLevel string `pulumi:"performanceLevel"`
-	// Size of the system disk, measured in GB.
+	// (Int) Size of the system disk, measured in GB.
 	Size int `pulumi:"size"`
 }
 
@@ -11248,19 +13499,19 @@ type GetEcsLaunchTemplatesTemplateSystemDiskInput interface {
 }
 
 type GetEcsLaunchTemplatesTemplateSystemDiskArgs struct {
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Specifies whether to release the system disk when the instance is released.
+	// (Bool) Specifies whether to release the system disk when the instance is released.
 	DeleteWithInstance pulumi.BoolInput `pulumi:"deleteWithInstance"`
-	// System disk description.
+	// (String) System disk description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The Iops.
+	// (String) The Iops.
 	Iops pulumi.StringInput `pulumi:"iops"`
-	// System disk name.
+	// (String) System disk name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The performance level of the ESSD used as the system disk.
+	// (String) The performance level of the ESSD used as the system disk.
 	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
-	// Size of the system disk, measured in GB.
+	// (Int) Size of the system disk, measured in GB.
 	Size pulumi.IntInput `pulumi:"size"`
 }
 
@@ -11315,37 +13566,37 @@ func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) ToGetEcsLaunchTemplatesTe
 	return o
 }
 
-// The category of the system disk.
+// (String) The category of the system disk.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Specifies whether to release the system disk when the instance is released.
+// (Bool) Specifies whether to release the system disk when the instance is released.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) DeleteWithInstance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) bool { return v.DeleteWithInstance }).(pulumi.BoolOutput)
 }
 
-// System disk description.
+// (String) System disk description.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The Iops.
+// (String) The Iops.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) Iops() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) string { return v.Iops }).(pulumi.StringOutput)
 }
 
-// System disk name.
+// (String) System disk name.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The performance level of the ESSD used as the system disk.
+// (String) The performance level of the ESSD used as the system disk.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// Size of the system disk, measured in GB.
+// (Int) Size of the system disk, measured in GB.
 func (o GetEcsLaunchTemplatesTemplateSystemDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesTemplateSystemDisk) int { return v.Size }).(pulumi.IntOutput)
 }
@@ -11371,19 +13622,19 @@ func (o GetEcsLaunchTemplatesTemplateSystemDiskArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetEcsNetworkInterfacePermissionsPermission struct {
-	// Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+	// (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
 	AccountId string `pulumi:"accountId"`
-	// The ID of the Network Interface Permission.
+	// (String) The ID of the Network Interface Permission.
 	Id string `pulumi:"id"`
 	// The ID of the network interface.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The ID of the Network Interface Permissions.
+	// (String) The ID of the Network Interface Permissions.
 	NetworkInterfacePermissionId string `pulumi:"networkInterfacePermissionId"`
-	// The permissions of the Network Interface.
+	// (String) The permissions of the Network Interface.
 	Permission string `pulumi:"permission"`
-	// Alibaba Cloud service name.
+	// (String) Alibaba Cloud service name.
 	ServiceName string `pulumi:"serviceName"`
-	// The Status of the Network Interface Permissions.
+	// The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
 	Status string `pulumi:"status"`
 }
 
@@ -11399,19 +13650,19 @@ type GetEcsNetworkInterfacePermissionsPermissionInput interface {
 }
 
 type GetEcsNetworkInterfacePermissionsPermissionArgs struct {
-	// Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+	// (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The ID of the Network Interface Permission.
+	// (String) The ID of the Network Interface Permission.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the network interface.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// The ID of the Network Interface Permissions.
+	// (String) The ID of the Network Interface Permissions.
 	NetworkInterfacePermissionId pulumi.StringInput `pulumi:"networkInterfacePermissionId"`
-	// The permissions of the Network Interface.
+	// (String) The permissions of the Network Interface.
 	Permission pulumi.StringInput `pulumi:"permission"`
-	// Alibaba Cloud service name.
+	// (String) Alibaba Cloud service name.
 	ServiceName pulumi.StringInput `pulumi:"serviceName"`
-	// The Status of the Network Interface Permissions.
+	// The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -11466,12 +13717,12 @@ func (o GetEcsNetworkInterfacePermissionsPermissionOutput) ToGetEcsNetworkInterf
 	return o
 }
 
-// Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+// (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
 func (o GetEcsNetworkInterfacePermissionsPermissionOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The ID of the Network Interface Permission.
+// (String) The ID of the Network Interface Permission.
 func (o GetEcsNetworkInterfacePermissionsPermissionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -11481,22 +13732,22 @@ func (o GetEcsNetworkInterfacePermissionsPermissionOutput) NetworkInterfaceId() 
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Network Interface Permissions.
+// (String) The ID of the Network Interface Permissions.
 func (o GetEcsNetworkInterfacePermissionsPermissionOutput) NetworkInterfacePermissionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.NetworkInterfacePermissionId }).(pulumi.StringOutput)
 }
 
-// The permissions of the Network Interface.
+// (String) The permissions of the Network Interface.
 func (o GetEcsNetworkInterfacePermissionsPermissionOutput) Permission() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.Permission }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud service name.
+// (String) Alibaba Cloud service name.
 func (o GetEcsNetworkInterfacePermissionsPermissionOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// The Status of the Network Interface Permissions.
+// The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
 func (o GetEcsNetworkInterfacePermissionsPermissionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacePermissionsPermission) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -11522,47 +13773,47 @@ func (o GetEcsNetworkInterfacePermissionsPermissionArrayOutput) Index(i pulumi.I
 }
 
 type GetEcsNetworkInterfacesInterface struct {
-	// The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+	// (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
 	AssociatedPublicIps []GetEcsNetworkInterfacesInterfaceAssociatedPublicIp `pulumi:"associatedPublicIps"`
-	// The creation time.
+	// (String) The creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// The description of the ENI.
+	// (String) The description of the ENI.
 	Description string `pulumi:"description"`
-	// The ID of the Network Interface.
+	// (String) The ID of the Network Interface.
 	Id string `pulumi:"id"`
 	// The instance id.
 	InstanceId string `pulumi:"instanceId"`
-	// A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+	// (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
 	Ipv6Sets []string `pulumi:"ipv6Sets"`
-	// The MAC address of the ENI.
+	// (String) The MAC address of the ENI.
 	Mac string `pulumi:"mac"`
 	// Field `name` has been deprecated from provider version 1.123.1. New field `networkInterfaceName` instead
 	Name string `pulumi:"name"`
-	// The network interface id.
+	// (String) The network interface id.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
 	// The network interface name.
 	NetworkInterfaceName string `pulumi:"networkInterfaceName"`
-	// The communication mode of the elastic network card.
+	// (String) The communication mode of the elastic network card.
 	NetworkInterfaceTrafficMode string `pulumi:"networkInterfaceTrafficMode"`
-	// The ID of the account to which the ENIC belongs.
+	// (String) The ID of the account to which the ENIC belongs.
 	OwnerId string `pulumi:"ownerId"`
 	// The primary private IP address of the ENI.
 	PrimaryIpAddress string `pulumi:"primaryIpAddress"`
 	// Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
 	PrivateIp string `pulumi:"privateIp"`
-	// A list of secondary private IP address that is assigned to the ENI.
+	// (List) A list of secondary private IP address that is assigned to the ENI.
 	PrivateIpAddresses []string `pulumi:"privateIpAddresses"`
-	// A list of secondary private IP address that is assigned to the ENI.
+	// (List) A list of secondary private IP address that is assigned to the ENI.
 	PrivateIps []string `pulumi:"privateIps"`
-	// Number of network card queues.
+	// (Int) Number of network card queues.
 	QueueNumber int `pulumi:"queueNumber"`
 	// The resource group id.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The security group ids.
+	// (List) The security group ids.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The security groups.
+	// (List) The security groups.
 	SecurityGroups []string `pulumi:"securityGroups"`
-	// The service id.
+	// (Int) The service id.
 	ServiceId int `pulumi:"serviceId"`
 	// Whether the user of the elastic network card is a cloud product or a virtual vendor.
 	ServiceManaged bool `pulumi:"serviceManaged"`
@@ -11576,7 +13827,7 @@ type GetEcsNetworkInterfacesInterface struct {
 	VpcId string `pulumi:"vpcId"`
 	// The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone id.
+	// (String) The zone id.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -11592,47 +13843,47 @@ type GetEcsNetworkInterfacesInterfaceInput interface {
 }
 
 type GetEcsNetworkInterfacesInterfaceArgs struct {
-	// The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+	// (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
 	AssociatedPublicIps GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArrayInput `pulumi:"associatedPublicIps"`
-	// The creation time.
+	// (String) The creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The description of the ENI.
+	// (String) The description of the ENI.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Network Interface.
+	// (String) The ID of the Network Interface.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The instance id.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+	// (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
 	Ipv6Sets pulumi.StringArrayInput `pulumi:"ipv6Sets"`
-	// The MAC address of the ENI.
+	// (String) The MAC address of the ENI.
 	Mac pulumi.StringInput `pulumi:"mac"`
 	// Field `name` has been deprecated from provider version 1.123.1. New field `networkInterfaceName` instead
 	Name pulumi.StringInput `pulumi:"name"`
-	// The network interface id.
+	// (String) The network interface id.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
 	// The network interface name.
 	NetworkInterfaceName pulumi.StringInput `pulumi:"networkInterfaceName"`
-	// The communication mode of the elastic network card.
+	// (String) The communication mode of the elastic network card.
 	NetworkInterfaceTrafficMode pulumi.StringInput `pulumi:"networkInterfaceTrafficMode"`
-	// The ID of the account to which the ENIC belongs.
+	// (String) The ID of the account to which the ENIC belongs.
 	OwnerId pulumi.StringInput `pulumi:"ownerId"`
 	// The primary private IP address of the ENI.
 	PrimaryIpAddress pulumi.StringInput `pulumi:"primaryIpAddress"`
 	// Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// A list of secondary private IP address that is assigned to the ENI.
+	// (List) A list of secondary private IP address that is assigned to the ENI.
 	PrivateIpAddresses pulumi.StringArrayInput `pulumi:"privateIpAddresses"`
-	// A list of secondary private IP address that is assigned to the ENI.
+	// (List) A list of secondary private IP address that is assigned to the ENI.
 	PrivateIps pulumi.StringArrayInput `pulumi:"privateIps"`
-	// Number of network card queues.
+	// (Int) Number of network card queues.
 	QueueNumber pulumi.IntInput `pulumi:"queueNumber"`
 	// The resource group id.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The security group ids.
+	// (List) The security group ids.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// The security groups.
+	// (List) The security groups.
 	SecurityGroups pulumi.StringArrayInput `pulumi:"securityGroups"`
-	// The service id.
+	// (Int) The service id.
 	ServiceId pulumi.IntInput `pulumi:"serviceId"`
 	// Whether the user of the elastic network card is a cloud product or a virtual vendor.
 	ServiceManaged pulumi.BoolInput `pulumi:"serviceManaged"`
@@ -11646,7 +13897,7 @@ type GetEcsNetworkInterfacesInterfaceArgs struct {
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 	// The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone id.
+	// (String) The zone id.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -11701,24 +13952,24 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) ToGetEcsNetworkInterfacesInterfa
 	return o
 }
 
-// The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+// (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
 func (o GetEcsNetworkInterfacesInterfaceOutput) AssociatedPublicIps() GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) []GetEcsNetworkInterfacesInterfaceAssociatedPublicIp {
 		return v.AssociatedPublicIps
 	}).(GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o GetEcsNetworkInterfacesInterfaceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The description of the ENI.
+// (String) The description of the ENI.
 func (o GetEcsNetworkInterfacesInterfaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Network Interface.
+// (String) The ID of the Network Interface.
 func (o GetEcsNetworkInterfacesInterfaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -11728,12 +13979,12 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) InstanceId() pulumi.StringOutput
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+// (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
 func (o GetEcsNetworkInterfacesInterfaceOutput) Ipv6Sets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) []string { return v.Ipv6Sets }).(pulumi.StringArrayOutput)
 }
 
-// The MAC address of the ENI.
+// (String) The MAC address of the ENI.
 func (o GetEcsNetworkInterfacesInterfaceOutput) Mac() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.Mac }).(pulumi.StringOutput)
 }
@@ -11743,7 +13994,7 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The network interface id.
+// (String) The network interface id.
 func (o GetEcsNetworkInterfacesInterfaceOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
@@ -11753,12 +14004,12 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) NetworkInterfaceName() pulumi.St
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.NetworkInterfaceName }).(pulumi.StringOutput)
 }
 
-// The communication mode of the elastic network card.
+// (String) The communication mode of the elastic network card.
 func (o GetEcsNetworkInterfacesInterfaceOutput) NetworkInterfaceTrafficMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringOutput)
 }
 
-// The ID of the account to which the ENIC belongs.
+// (String) The ID of the account to which the ENIC belongs.
 func (o GetEcsNetworkInterfacesInterfaceOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.OwnerId }).(pulumi.StringOutput)
 }
@@ -11773,17 +14024,17 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) PrivateIp() pulumi.StringOutput 
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// A list of secondary private IP address that is assigned to the ENI.
+// (List) A list of secondary private IP address that is assigned to the ENI.
 func (o GetEcsNetworkInterfacesInterfaceOutput) PrivateIpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) []string { return v.PrivateIpAddresses }).(pulumi.StringArrayOutput)
 }
 
-// A list of secondary private IP address that is assigned to the ENI.
+// (List) A list of secondary private IP address that is assigned to the ENI.
 func (o GetEcsNetworkInterfacesInterfaceOutput) PrivateIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) []string { return v.PrivateIps }).(pulumi.StringArrayOutput)
 }
 
-// Number of network card queues.
+// (Int) Number of network card queues.
 func (o GetEcsNetworkInterfacesInterfaceOutput) QueueNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) int { return v.QueueNumber }).(pulumi.IntOutput)
 }
@@ -11793,17 +14044,17 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) ResourceGroupId() pulumi.StringO
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The security group ids.
+// (List) The security group ids.
 func (o GetEcsNetworkInterfacesInterfaceOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The security groups.
+// (List) The security groups.
 func (o GetEcsNetworkInterfacesInterfaceOutput) SecurityGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) []string { return v.SecurityGroups }).(pulumi.StringArrayOutput)
 }
 
-// The service id.
+// (Int) The service id.
 func (o GetEcsNetworkInterfacesInterfaceOutput) ServiceId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) int { return v.ServiceId }).(pulumi.IntOutput)
 }
@@ -11838,7 +14089,7 @@ func (o GetEcsNetworkInterfacesInterfaceOutput) VswitchId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone id.
+// (String) The zone id.
 func (o GetEcsNetworkInterfacesInterfaceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterface) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -11864,7 +14115,7 @@ func (o GetEcsNetworkInterfacesInterfaceArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetEcsNetworkInterfacesInterfaceAssociatedPublicIp struct {
-	// The EIP of the ENI.
+	// (String) The EIP of the ENI.
 	PublicIpAddress string `pulumi:"publicIpAddress"`
 }
 
@@ -11880,7 +14131,7 @@ type GetEcsNetworkInterfacesInterfaceAssociatedPublicIpInput interface {
 }
 
 type GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArgs struct {
-	// The EIP of the ENI.
+	// (String) The EIP of the ENI.
 	PublicIpAddress pulumi.StringInput `pulumi:"publicIpAddress"`
 }
 
@@ -11935,7 +14186,7 @@ func (o GetEcsNetworkInterfacesInterfaceAssociatedPublicIpOutput) ToGetEcsNetwor
 	return o
 }
 
-// The EIP of the ENI.
+// (String) The EIP of the ENI.
 func (o GetEcsNetworkInterfacesInterfaceAssociatedPublicIpOutput) PublicIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesInterfaceAssociatedPublicIp) string { return v.PublicIpAddress }).(pulumi.StringOutput)
 }
@@ -11961,22 +14212,23 @@ func (o GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput) Index(i p
 }
 
 type GetEcsPrefixListsList struct {
-	// The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+	// The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
 	AddressFamily string `pulumi:"addressFamily"`
-	// The amount of associated resources.
+	// (Int) The amount of associated resources.
 	AssociationCount int `pulumi:"associationCount"`
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the prefix list.
-	Description string                       `pulumi:"description"`
-	Entries     []GetEcsPrefixListsListEntry `pulumi:"entries"`
-	// The ID of the prefix list.
+	// (String) The description of the entry.
+	Description string `pulumi:"description"`
+	// The entries of the prefix list.
+	Entries []GetEcsPrefixListsListEntry `pulumi:"entries"`
+	// (String) The ID of the prefix list.
 	Id string `pulumi:"id"`
-	// The maximum number of entries that the prefix list supports.
+	// (Int) The maximum number of entries that the prefix list supports.
 	MaxEntries int `pulumi:"maxEntries"`
-	// The ID of the prefix list.
+	// (String) The ID of the prefix list.
 	PrefixListId string `pulumi:"prefixListId"`
-	// The name of the prefix list.
+	// (String) The name of the prefix list.
 	PrefixListName string `pulumi:"prefixListName"`
 }
 
@@ -11992,22 +14244,23 @@ type GetEcsPrefixListsListInput interface {
 }
 
 type GetEcsPrefixListsListArgs struct {
-	// The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+	// The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
 	AddressFamily pulumi.StringInput `pulumi:"addressFamily"`
-	// The amount of associated resources.
+	// (Int) The amount of associated resources.
 	AssociationCount pulumi.IntInput `pulumi:"associationCount"`
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the prefix list.
-	Description pulumi.StringInput                   `pulumi:"description"`
-	Entries     GetEcsPrefixListsListEntryArrayInput `pulumi:"entries"`
-	// The ID of the prefix list.
+	// (String) The description of the entry.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The entries of the prefix list.
+	Entries GetEcsPrefixListsListEntryArrayInput `pulumi:"entries"`
+	// (String) The ID of the prefix list.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The maximum number of entries that the prefix list supports.
+	// (Int) The maximum number of entries that the prefix list supports.
 	MaxEntries pulumi.IntInput `pulumi:"maxEntries"`
-	// The ID of the prefix list.
+	// (String) The ID of the prefix list.
 	PrefixListId pulumi.StringInput `pulumi:"prefixListId"`
-	// The name of the prefix list.
+	// (String) The name of the prefix list.
 	PrefixListName pulumi.StringInput `pulumi:"prefixListName"`
 }
 
@@ -12062,46 +14315,47 @@ func (o GetEcsPrefixListsListOutput) ToGetEcsPrefixListsListOutputWithContext(ct
 	return o
 }
 
-// The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+// The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
 func (o GetEcsPrefixListsListOutput) AddressFamily() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) string { return v.AddressFamily }).(pulumi.StringOutput)
 }
 
-// The amount of associated resources.
+// (Int) The amount of associated resources.
 func (o GetEcsPrefixListsListOutput) AssociationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) int { return v.AssociationCount }).(pulumi.IntOutput)
 }
 
-// The time when the prefix list was created.
+// (String) The time when the prefix list was created.
 func (o GetEcsPrefixListsListOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the prefix list.
+// (String) The description of the entry.
 func (o GetEcsPrefixListsListOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// The entries of the prefix list.
 func (o GetEcsPrefixListsListOutput) Entries() GetEcsPrefixListsListEntryArrayOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) []GetEcsPrefixListsListEntry { return v.Entries }).(GetEcsPrefixListsListEntryArrayOutput)
 }
 
-// The ID of the prefix list.
+// (String) The ID of the prefix list.
 func (o GetEcsPrefixListsListOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The maximum number of entries that the prefix list supports.
+// (Int) The maximum number of entries that the prefix list supports.
 func (o GetEcsPrefixListsListOutput) MaxEntries() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) int { return v.MaxEntries }).(pulumi.IntOutput)
 }
 
-// The ID of the prefix list.
+// (String) The ID of the prefix list.
 func (o GetEcsPrefixListsListOutput) PrefixListId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) string { return v.PrefixListId }).(pulumi.StringOutput)
 }
 
-// The name of the prefix list.
+// (String) The name of the prefix list.
 func (o GetEcsPrefixListsListOutput) PrefixListName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsList) string { return v.PrefixListName }).(pulumi.StringOutput)
 }
@@ -12127,8 +14381,9 @@ func (o GetEcsPrefixListsListArrayOutput) Index(i pulumi.IntInput) GetEcsPrefixL
 }
 
 type GetEcsPrefixListsListEntry struct {
+	// (String) The CIDR block of the entry.
 	Cidr string `pulumi:"cidr"`
-	// The description of the prefix list.
+	// (String) The description of the entry.
 	Description string `pulumi:"description"`
 }
 
@@ -12144,8 +14399,9 @@ type GetEcsPrefixListsListEntryInput interface {
 }
 
 type GetEcsPrefixListsListEntryArgs struct {
+	// (String) The CIDR block of the entry.
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// The description of the prefix list.
+	// (String) The description of the entry.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -12200,11 +14456,12 @@ func (o GetEcsPrefixListsListEntryOutput) ToGetEcsPrefixListsListEntryOutputWith
 	return o
 }
 
+// (String) The CIDR block of the entry.
 func (o GetEcsPrefixListsListEntryOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsListEntry) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The description of the prefix list.
+// (String) The description of the entry.
 func (o GetEcsPrefixListsListEntryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsPrefixListsListEntry) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -12230,21 +14487,21 @@ func (o GetEcsPrefixListsListEntryArrayOutput) Index(i pulumi.IntInput) GetEcsPr
 }
 
 type GetEcsSnapshotGroupsGroup struct {
-	// The description of the snapshot-consistent group.
+	// (String) The description of the snapshot-consistent group.
 	Description string `pulumi:"description"`
-	// The ID of the Snapshot Group.
+	// (String) The ID of the Snapshot Group.
 	Id string `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The ID of the resource group to which the snapshot consistency group belongs.
+	// (String) The ID of the resource group to which the snapshot consistency group belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	SnapshotGroupId string `pulumi:"snapshotGroupId"`
 	// The name of the snapshot-consistent group.
 	SnapshotGroupName string `pulumi:"snapshotGroupName"`
-	// The status of the resource.
+	// The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
 	Status string `pulumi:"status"`
-	// List of label key-value pairs.
+	// A mapping of tags to assign to the snapshot group.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -12260,21 +14517,21 @@ type GetEcsSnapshotGroupsGroupInput interface {
 }
 
 type GetEcsSnapshotGroupsGroupArgs struct {
-	// The description of the snapshot-consistent group.
+	// (String) The description of the snapshot-consistent group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Snapshot Group.
+	// (String) The ID of the Snapshot Group.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The ID of the resource group to which the snapshot consistency group belongs.
+	// (String) The ID of the resource group to which the snapshot consistency group belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	SnapshotGroupId pulumi.StringInput `pulumi:"snapshotGroupId"`
 	// The name of the snapshot-consistent group.
 	SnapshotGroupName pulumi.StringInput `pulumi:"snapshotGroupName"`
-	// The status of the resource.
+	// The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// List of label key-value pairs.
+	// A mapping of tags to assign to the snapshot group.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -12329,12 +14586,12 @@ func (o GetEcsSnapshotGroupsGroupOutput) ToGetEcsSnapshotGroupsGroupOutputWithCo
 	return o
 }
 
-// The description of the snapshot-consistent group.
+// (String) The description of the snapshot-consistent group.
 func (o GetEcsSnapshotGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Snapshot Group.
+// (String) The ID of the Snapshot Group.
 func (o GetEcsSnapshotGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -12344,12 +14601,12 @@ func (o GetEcsSnapshotGroupsGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group to which the snapshot consistency group belongs.
+// (String) The ID of the resource group to which the snapshot consistency group belongs.
 func (o GetEcsSnapshotGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetEcsSnapshotGroupsGroupOutput) SnapshotGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.SnapshotGroupId }).(pulumi.StringOutput)
 }
@@ -12359,12 +14616,12 @@ func (o GetEcsSnapshotGroupsGroupOutput) SnapshotGroupName() pulumi.StringOutput
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.SnapshotGroupName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
 func (o GetEcsSnapshotGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// List of label key-value pairs.
+// A mapping of tags to assign to the snapshot group.
 func (o GetEcsSnapshotGroupsGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsSnapshotGroupsGroup) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -12392,47 +14649,47 @@ func (o GetEcsSnapshotGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetEcsSna
 type GetEcsSnapshotsSnapshot struct {
 	// The category of the snapshot. Valid Values: `flash` and `standard`.
 	Category string `pulumi:"category"`
-	// The time when the snapshot was created.
+	// (String) The time when the snapshot was created.
 	CreationTime string `pulumi:"creationTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description string `pulumi:"description"`
-	// The ID of the source disk.
+	// (String) The ID of the source disk.
 	DiskId string `pulumi:"diskId"`
 	// Specifies whether the snapshot is encrypted.
 	Encrypted bool `pulumi:"encrypted"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id string `pulumi:"id"`
-	// Indicates whether the instant access feature is enabled.
+	// (Bool) Indicates whether the instant access feature is enabled.
 	InstantAccess bool `pulumi:"instantAccess"`
-	// Indicates the validity period of the instant access feature.
+	// (Int) Indicates the validity period of the instant access feature.
 	InstantAccessRetentionDays int `pulumi:"instantAccessRetentionDays"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	Name string `pulumi:"name"`
-	// The product code of the Alibaba Cloud Marketplace image.
+	// (String) The product code of the Alibaba Cloud Marketplace image.
 	ProductCode string `pulumi:"productCode"`
-	// The progress of the snapshot creation task.
+	// (String) The progress of the snapshot creation task.
 	Progress string `pulumi:"progress"`
-	// The amount of remaining time required to create the snapshot.
+	// (Int) The amount of remaining time required to create the snapshot.
 	RemainTime int `pulumi:"remainTime"`
 	// The resource group id.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The retention period of the automatic snapshot.
+	// (Int) The retention period of the automatic snapshot.
 	RetentionDays int `pulumi:"retentionDays"`
-	// The ID of the snapshot.
+	// (String) The ID of the snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
 	// The name of the snapshot.
 	SnapshotName string `pulumi:"snapshotName"`
-	// The serial number of the snapshot.
+	// (String) The serial number of the snapshot.
 	SnapshotSn string `pulumi:"snapshotSn"`
 	// The type of the snapshot. Valid Values: `auto`, `user` and `all`. Default to: `all`.
 	SnapshotType string `pulumi:"snapshotType"`
-	// The ID of the source disk.
+	// (String) The ID of the source disk.
 	SourceDiskId string `pulumi:"sourceDiskId"`
-	// The capacity of the source disk.
+	// (String) The capacity of the source disk.
 	SourceDiskSize string `pulumi:"sourceDiskSize"`
 	// The type of the disk for which the snapshot was created. Valid Values: `System`, `Data`.
 	SourceDiskType string `pulumi:"sourceDiskType"`
-	// The category of the source disk.
+	// (String) The category of the source disk.
 	SourceStorageType string `pulumi:"sourceStorageType"`
 	// The status of the snapshot. Valid Values: `accomplished`, `failed`, `progressing` and `all`.
 	Status string `pulumi:"status"`
@@ -12458,47 +14715,47 @@ type GetEcsSnapshotsSnapshotInput interface {
 type GetEcsSnapshotsSnapshotArgs struct {
 	// The category of the snapshot. Valid Values: `flash` and `standard`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The time when the snapshot was created.
+	// (String) The time when the snapshot was created.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the source disk.
+	// (String) The ID of the source disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
 	// Specifies whether the snapshot is encrypted.
 	Encrypted pulumi.BoolInput `pulumi:"encrypted"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether the instant access feature is enabled.
+	// (Bool) Indicates whether the instant access feature is enabled.
 	InstantAccess pulumi.BoolInput `pulumi:"instantAccess"`
-	// Indicates the validity period of the instant access feature.
+	// (Int) Indicates the validity period of the instant access feature.
 	InstantAccessRetentionDays pulumi.IntInput `pulumi:"instantAccessRetentionDays"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The product code of the Alibaba Cloud Marketplace image.
+	// (String) The product code of the Alibaba Cloud Marketplace image.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// The progress of the snapshot creation task.
+	// (String) The progress of the snapshot creation task.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The amount of remaining time required to create the snapshot.
+	// (Int) The amount of remaining time required to create the snapshot.
 	RemainTime pulumi.IntInput `pulumi:"remainTime"`
 	// The resource group id.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The retention period of the automatic snapshot.
+	// (Int) The retention period of the automatic snapshot.
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
-	// The ID of the snapshot.
+	// (String) The ID of the snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
 	// The name of the snapshot.
 	SnapshotName pulumi.StringInput `pulumi:"snapshotName"`
-	// The serial number of the snapshot.
+	// (String) The serial number of the snapshot.
 	SnapshotSn pulumi.StringInput `pulumi:"snapshotSn"`
 	// The type of the snapshot. Valid Values: `auto`, `user` and `all`. Default to: `all`.
 	SnapshotType pulumi.StringInput `pulumi:"snapshotType"`
-	// The ID of the source disk.
+	// (String) The ID of the source disk.
 	SourceDiskId pulumi.StringInput `pulumi:"sourceDiskId"`
-	// The capacity of the source disk.
+	// (String) The capacity of the source disk.
 	SourceDiskSize pulumi.StringInput `pulumi:"sourceDiskSize"`
 	// The type of the disk for which the snapshot was created. Valid Values: `System`, `Data`.
 	SourceDiskType pulumi.StringInput `pulumi:"sourceDiskType"`
-	// The category of the source disk.
+	// (String) The category of the source disk.
 	SourceStorageType pulumi.StringInput `pulumi:"sourceStorageType"`
 	// The status of the snapshot. Valid Values: `accomplished`, `failed`, `progressing` and `all`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -12566,17 +14823,17 @@ func (o GetEcsSnapshotsSnapshotOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The time when the snapshot was created.
+// (String) The time when the snapshot was created.
 func (o GetEcsSnapshotsSnapshotOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The description of the snapshot.
+// (String) The description of the snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the source disk.
+// (String) The ID of the source disk.
 func (o GetEcsSnapshotsSnapshotOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.DiskId }).(pulumi.StringOutput)
 }
@@ -12586,37 +14843,37 @@ func (o GetEcsSnapshotsSnapshotOutput) Encrypted() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) bool { return v.Encrypted }).(pulumi.BoolOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the instant access feature is enabled.
+// (Bool) Indicates whether the instant access feature is enabled.
 func (o GetEcsSnapshotsSnapshotOutput) InstantAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) bool { return v.InstantAccess }).(pulumi.BoolOutput)
 }
 
-// Indicates the validity period of the instant access feature.
+// (Int) Indicates the validity period of the instant access feature.
 func (o GetEcsSnapshotsSnapshotOutput) InstantAccessRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) int { return v.InstantAccessRetentionDays }).(pulumi.IntOutput)
 }
 
-// The name of the snapshot.
+// (String) The name of the snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The product code of the Alibaba Cloud Marketplace image.
+// (String) The product code of the Alibaba Cloud Marketplace image.
 func (o GetEcsSnapshotsSnapshotOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// The progress of the snapshot creation task.
+// (String) The progress of the snapshot creation task.
 func (o GetEcsSnapshotsSnapshotOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The amount of remaining time required to create the snapshot.
+// (Int) The amount of remaining time required to create the snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) RemainTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) int { return v.RemainTime }).(pulumi.IntOutput)
 }
@@ -12626,12 +14883,12 @@ func (o GetEcsSnapshotsSnapshotOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The retention period of the automatic snapshot.
+// (Int) The retention period of the automatic snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// The ID of the snapshot.
+// (String) The ID of the snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
@@ -12641,7 +14898,7 @@ func (o GetEcsSnapshotsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// The serial number of the snapshot.
+// (String) The serial number of the snapshot.
 func (o GetEcsSnapshotsSnapshotOutput) SnapshotSn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SnapshotSn }).(pulumi.StringOutput)
 }
@@ -12651,12 +14908,12 @@ func (o GetEcsSnapshotsSnapshotOutput) SnapshotType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SnapshotType }).(pulumi.StringOutput)
 }
 
-// The ID of the source disk.
+// (String) The ID of the source disk.
 func (o GetEcsSnapshotsSnapshotOutput) SourceDiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SourceDiskId }).(pulumi.StringOutput)
 }
 
-// The capacity of the source disk.
+// (String) The capacity of the source disk.
 func (o GetEcsSnapshotsSnapshotOutput) SourceDiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SourceDiskSize }).(pulumi.StringOutput)
 }
@@ -12666,7 +14923,7 @@ func (o GetEcsSnapshotsSnapshotOutput) SourceDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SourceDiskType }).(pulumi.StringOutput)
 }
 
-// The category of the source disk.
+// (String) The category of the source disk.
 func (o GetEcsSnapshotsSnapshotOutput) SourceStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsSnapshot) string { return v.SourceStorageType }).(pulumi.StringOutput)
 }
@@ -12712,25 +14969,25 @@ func (o GetEcsSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetEcsSnaps
 }
 
 type GetEcsStorageCapacityUnitsUnit struct {
-	// When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+	// (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
 	AllocationStatus string `pulumi:"allocationStatus"`
-	// The capacity of the Storage Capacity Unit.
+	// (Int) The capacity of the Storage Capacity Unit.
 	Capacity int `pulumi:"capacity"`
-	// The time when the Storage Capacity Unit was created.
+	// (String) The time when the Storage Capacity Unit was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Storage Capacity Unit.
+	// (String) The description of the Storage Capacity Unit.
 	Description string `pulumi:"description"`
-	// The time when the Storage Capacity Unit expires.
+	// (String) The time when the Storage Capacity Unit expires.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the Storage Capacity Unit.
+	// (String) The ID of the Storage Capacity Unit.
 	Id string `pulumi:"id"`
-	// The effective time of the Storage Capacity Unit.
+	// (String) The effective time of the Storage Capacity Unit.
 	StartTime string `pulumi:"startTime"`
-	// The status of Storage Capacity Unit.
+	// The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
 	Status string `pulumi:"status"`
-	// The ID of Storage Capacity Unit.
+	// (String) The ID of Storage Capacity Unit.
 	StorageCapacityUnitId string `pulumi:"storageCapacityUnitId"`
-	// The name of the Storage Capacity Unit.
+	// (String) The name of the Storage Capacity Unit.
 	StorageCapacityUnitName string `pulumi:"storageCapacityUnitName"`
 }
 
@@ -12746,25 +15003,25 @@ type GetEcsStorageCapacityUnitsUnitInput interface {
 }
 
 type GetEcsStorageCapacityUnitsUnitArgs struct {
-	// When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+	// (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
 	AllocationStatus pulumi.StringInput `pulumi:"allocationStatus"`
-	// The capacity of the Storage Capacity Unit.
+	// (Int) The capacity of the Storage Capacity Unit.
 	Capacity pulumi.IntInput `pulumi:"capacity"`
-	// The time when the Storage Capacity Unit was created.
+	// (String) The time when the Storage Capacity Unit was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Storage Capacity Unit.
+	// (String) The description of the Storage Capacity Unit.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The time when the Storage Capacity Unit expires.
+	// (String) The time when the Storage Capacity Unit expires.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the Storage Capacity Unit.
+	// (String) The ID of the Storage Capacity Unit.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The effective time of the Storage Capacity Unit.
+	// (String) The effective time of the Storage Capacity Unit.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The status of Storage Capacity Unit.
+	// The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of Storage Capacity Unit.
+	// (String) The ID of Storage Capacity Unit.
 	StorageCapacityUnitId pulumi.StringInput `pulumi:"storageCapacityUnitId"`
-	// The name of the Storage Capacity Unit.
+	// (String) The name of the Storage Capacity Unit.
 	StorageCapacityUnitName pulumi.StringInput `pulumi:"storageCapacityUnitName"`
 }
 
@@ -12819,52 +15076,52 @@ func (o GetEcsStorageCapacityUnitsUnitOutput) ToGetEcsStorageCapacityUnitsUnitOu
 	return o
 }
 
-// When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+// (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
 func (o GetEcsStorageCapacityUnitsUnitOutput) AllocationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.AllocationStatus }).(pulumi.StringOutput)
 }
 
-// The capacity of the Storage Capacity Unit.
+// (Int) The capacity of the Storage Capacity Unit.
 func (o GetEcsStorageCapacityUnitsUnitOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) int { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// The time when the Storage Capacity Unit was created.
+// (String) The time when the Storage Capacity Unit was created.
 func (o GetEcsStorageCapacityUnitsUnitOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Storage Capacity Unit.
+// (String) The description of the Storage Capacity Unit.
 func (o GetEcsStorageCapacityUnitsUnitOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The time when the Storage Capacity Unit expires.
+// (String) The time when the Storage Capacity Unit expires.
 func (o GetEcsStorageCapacityUnitsUnitOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Storage Capacity Unit.
+// (String) The ID of the Storage Capacity Unit.
 func (o GetEcsStorageCapacityUnitsUnitOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The effective time of the Storage Capacity Unit.
+// (String) The effective time of the Storage Capacity Unit.
 func (o GetEcsStorageCapacityUnitsUnitOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of Storage Capacity Unit.
+// The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
 func (o GetEcsStorageCapacityUnitsUnitOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of Storage Capacity Unit.
+// (String) The ID of Storage Capacity Unit.
 func (o GetEcsStorageCapacityUnitsUnitOutput) StorageCapacityUnitId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.StorageCapacityUnitId }).(pulumi.StringOutput)
 }
 
-// The name of the Storage Capacity Unit.
+// (String) The name of the Storage Capacity Unit.
 func (o GetEcsStorageCapacityUnitsUnitOutput) StorageCapacityUnitName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsStorageCapacityUnitsUnit) string { return v.StorageCapacityUnitName }).(pulumi.StringOutput)
 }
@@ -12890,67 +15147,69 @@ func (o GetEcsStorageCapacityUnitsUnitArrayOutput) Index(i pulumi.IntInput) GetE
 }
 
 type GetEipAddressesAddress struct {
-	// The name of the EIP.
+	// The eip name.
 	AddressName string `pulumi:"addressName"`
-	// The ID of the EIP.
+	// (String) The ID of the EIP.
 	AllocationId string `pulumi:"allocationId"`
-	// The ID of the region to which the EIP belongs.
+	// (List) The ID of the region to which the EIP belongs.
 	AvailableRegions []string `pulumi:"availableRegions"`
-	// The maximum bandwidth of the EIP. Unit: Mbit/s.
+	// (String) The maximum bandwidth of the EIP.
 	Bandwidth string `pulumi:"bandwidth"`
-	// The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+	// (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
 	BandwidthPackageBandwidth string `pulumi:"bandwidthPackageBandwidth"`
-	// The ID of the EIP bandwidth plan.
+	// (String) The ID of the EIP bandwidth plan.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
-	// The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+	// (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
 	BandwidthPackageType string `pulumi:"bandwidthPackageType"`
-	// The time when the EIP was created.
+	// (String) The time when the EIP was created.
 	CreateTime string `pulumi:"createTime"`
-	// Indicates whether deletion protection is enabled.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// The description of the EIP.
+	// (String) The description of the EIP.
 	Description string `pulumi:"description"`
-	// The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+	// (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+	// (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
 	HasReservationData string `pulumi:"hasReservationData"`
-	// Indicates whether fine-grained monitoring is enabled for the EIP.
+	// (String) Indicates whether fine-grained monitoring is enabled for the EIP.
 	HdMonitorStatus string `pulumi:"hdMonitorStatus"`
-	// The ID of the Address.
+	// (String) The ID of the EIP.
 	Id string `pulumi:"id"`
-	// The ID of the instance with which the EIP is associated.
+	// (String) The ID of the instance with which the EIP is associated.
 	InstanceId string `pulumi:"instanceId"`
-	// The region ID of the associated resource.
+	// (String) The region ID of the associated resource.
 	InstanceRegionId string `pulumi:"instanceRegionId"`
-	// The type of the instance with which the EIP is associated.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType string `pulumi:"instanceType"`
-	// The metering method of the EIP.
+	// (String) The metering method of the EIP.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// The IP address of the EIP.
+	// The eip address.
 	IpAddress string `pulumi:"ipAddress"`
-	// The Internet service provider (ISP).
+	// The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
 	Isp string `pulumi:"isp"`
-	// The details about the locked EIP.
+	// (List) The details about the locked EIP.
 	OperationLocks []string `pulumi:"operationLocks"`
-	// The billing method of the EIP.
+	// The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// The time when the renewal takes effect.
+	// (String) The time when the renewal takes effect.
 	ReservationActiveTime string `pulumi:"reservationActiveTime"`
-	// The bandwidth after the renewal takes effect.
+	// (String) The bandwidth after the renewal takes effect.
 	ReservationBandwidth string `pulumi:"reservationBandwidth"`
-	// The metering method of the renewal.
+	// (String) The metering method of the renewal.
 	ReservationInternetChargeType string `pulumi:"reservationInternetChargeType"`
-	// The type of the renewal order.
+	// (String) The type of the renewal order.
 	ReservationOrderType string `pulumi:"reservationOrderType"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Indicates whether level-2 throttling is configured.
+	// (Bool) Indicates whether level-2 throttling is configured.
 	SecondLimited bool `pulumi:"secondLimited"`
-	// The IDs of the contiguous EIPs.
+	// The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
 	SegmentInstanceId string `pulumi:"segmentInstanceId"`
-	// The status of the EIP.
+	// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
+	//
+	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -12966,67 +15225,69 @@ type GetEipAddressesAddressInput interface {
 }
 
 type GetEipAddressesAddressArgs struct {
-	// The name of the EIP.
+	// The eip name.
 	AddressName pulumi.StringInput `pulumi:"addressName"`
-	// The ID of the EIP.
+	// (String) The ID of the EIP.
 	AllocationId pulumi.StringInput `pulumi:"allocationId"`
-	// The ID of the region to which the EIP belongs.
+	// (List) The ID of the region to which the EIP belongs.
 	AvailableRegions pulumi.StringArrayInput `pulumi:"availableRegions"`
-	// The maximum bandwidth of the EIP. Unit: Mbit/s.
+	// (String) The maximum bandwidth of the EIP.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
-	// The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+	// (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
 	BandwidthPackageBandwidth pulumi.StringInput `pulumi:"bandwidthPackageBandwidth"`
-	// The ID of the EIP bandwidth plan.
+	// (String) The ID of the EIP bandwidth plan.
 	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
-	// The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+	// (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
 	BandwidthPackageType pulumi.StringInput `pulumi:"bandwidthPackageType"`
-	// The time when the EIP was created.
+	// (String) The time when the EIP was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Indicates whether deletion protection is enabled.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// The description of the EIP.
+	// (String) The description of the EIP.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+	// (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+	// (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
 	HasReservationData pulumi.StringInput `pulumi:"hasReservationData"`
-	// Indicates whether fine-grained monitoring is enabled for the EIP.
+	// (String) Indicates whether fine-grained monitoring is enabled for the EIP.
 	HdMonitorStatus pulumi.StringInput `pulumi:"hdMonitorStatus"`
-	// The ID of the Address.
+	// (String) The ID of the EIP.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance with which the EIP is associated.
+	// (String) The ID of the instance with which the EIP is associated.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The region ID of the associated resource.
+	// (String) The region ID of the associated resource.
 	InstanceRegionId pulumi.StringInput `pulumi:"instanceRegionId"`
-	// The type of the instance with which the EIP is associated.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The metering method of the EIP.
+	// (String) The metering method of the EIP.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// The IP address of the EIP.
+	// The eip address.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The Internet service provider (ISP).
+	// The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
 	Isp pulumi.StringInput `pulumi:"isp"`
-	// The details about the locked EIP.
+	// (List) The details about the locked EIP.
 	OperationLocks pulumi.StringArrayInput `pulumi:"operationLocks"`
-	// The billing method of the EIP.
+	// The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The time when the renewal takes effect.
+	// (String) The time when the renewal takes effect.
 	ReservationActiveTime pulumi.StringInput `pulumi:"reservationActiveTime"`
-	// The bandwidth after the renewal takes effect.
+	// (String) The bandwidth after the renewal takes effect.
 	ReservationBandwidth pulumi.StringInput `pulumi:"reservationBandwidth"`
-	// The metering method of the renewal.
+	// (String) The metering method of the renewal.
 	ReservationInternetChargeType pulumi.StringInput `pulumi:"reservationInternetChargeType"`
-	// The type of the renewal order.
+	// (String) The type of the renewal order.
 	ReservationOrderType pulumi.StringInput `pulumi:"reservationOrderType"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Indicates whether level-2 throttling is configured.
+	// (Bool) Indicates whether level-2 throttling is configured.
 	SecondLimited pulumi.BoolInput `pulumi:"secondLimited"`
-	// The IDs of the contiguous EIPs.
+	// The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
 	SegmentInstanceId pulumi.StringInput `pulumi:"segmentInstanceId"`
-	// The status of the EIP.
+	// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
+	//
+	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -13081,132 +15342,132 @@ func (o GetEipAddressesAddressOutput) ToGetEipAddressesAddressOutputWithContext(
 	return o
 }
 
-// The name of the EIP.
+// The eip name.
 func (o GetEipAddressesAddressOutput) AddressName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.AddressName }).(pulumi.StringOutput)
 }
 
-// The ID of the EIP.
+// (String) The ID of the EIP.
 func (o GetEipAddressesAddressOutput) AllocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.AllocationId }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the EIP belongs.
+// (List) The ID of the region to which the EIP belongs.
 func (o GetEipAddressesAddressOutput) AvailableRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) []string { return v.AvailableRegions }).(pulumi.StringArrayOutput)
 }
 
-// The maximum bandwidth of the EIP. Unit: Mbit/s.
+// (String) The maximum bandwidth of the EIP.
 func (o GetEipAddressesAddressOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
-// The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+// (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
 func (o GetEipAddressesAddressOutput) BandwidthPackageBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.BandwidthPackageBandwidth }).(pulumi.StringOutput)
 }
 
-// The ID of the EIP bandwidth plan.
+// (String) The ID of the EIP bandwidth plan.
 func (o GetEipAddressesAddressOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+// (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
 func (o GetEipAddressesAddressOutput) BandwidthPackageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.BandwidthPackageType }).(pulumi.StringOutput)
 }
 
-// The time when the EIP was created.
+// (String) The time when the EIP was created.
 func (o GetEipAddressesAddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether deletion protection is enabled.
+// (Bool) Indicates whether deletion protection is enabled.
 func (o GetEipAddressesAddressOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The description of the EIP.
+// (String) The description of the EIP.
 func (o GetEipAddressesAddressOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+// (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
 func (o GetEipAddressesAddressOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+// (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
 func (o GetEipAddressesAddressOutput) HasReservationData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.HasReservationData }).(pulumi.StringOutput)
 }
 
-// Indicates whether fine-grained monitoring is enabled for the EIP.
+// (String) Indicates whether fine-grained monitoring is enabled for the EIP.
 func (o GetEipAddressesAddressOutput) HdMonitorStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.HdMonitorStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the Address.
+// (String) The ID of the EIP.
 func (o GetEipAddressesAddressOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance with which the EIP is associated.
+// (String) The ID of the instance with which the EIP is associated.
 func (o GetEipAddressesAddressOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID of the associated resource.
+// (String) The region ID of the associated resource.
 func (o GetEipAddressesAddressOutput) InstanceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.InstanceRegionId }).(pulumi.StringOutput)
 }
 
-// The type of the instance with which the EIP is associated.
+// (String) The type of the instance with which the EIP is associated.
 func (o GetEipAddressesAddressOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The metering method of the EIP.
+// (String) The metering method of the EIP.
 func (o GetEipAddressesAddressOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// The IP address of the EIP.
+// The eip address.
 func (o GetEipAddressesAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The Internet service provider (ISP).
+// The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
 func (o GetEipAddressesAddressOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.Isp }).(pulumi.StringOutput)
 }
 
-// The details about the locked EIP.
+// (List) The details about the locked EIP.
 func (o GetEipAddressesAddressOutput) OperationLocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) []string { return v.OperationLocks }).(pulumi.StringArrayOutput)
 }
 
-// The billing method of the EIP.
+// The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
 func (o GetEipAddressesAddressOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The time when the renewal takes effect.
+// (String) The time when the renewal takes effect.
 func (o GetEipAddressesAddressOutput) ReservationActiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.ReservationActiveTime }).(pulumi.StringOutput)
 }
 
-// The bandwidth after the renewal takes effect.
+// (String) The bandwidth after the renewal takes effect.
 func (o GetEipAddressesAddressOutput) ReservationBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.ReservationBandwidth }).(pulumi.StringOutput)
 }
 
-// The metering method of the renewal.
+// (String) The metering method of the renewal.
 func (o GetEipAddressesAddressOutput) ReservationInternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.ReservationInternetChargeType }).(pulumi.StringOutput)
 }
 
-// The type of the renewal order.
+// (String) The type of the renewal order.
 func (o GetEipAddressesAddressOutput) ReservationOrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.ReservationOrderType }).(pulumi.StringOutput)
 }
@@ -13216,22 +15477,24 @@ func (o GetEipAddressesAddressOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Indicates whether level-2 throttling is configured.
+// (Bool) Indicates whether level-2 throttling is configured.
 func (o GetEipAddressesAddressOutput) SecondLimited() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) bool { return v.SecondLimited }).(pulumi.BoolOutput)
 }
 
-// The IDs of the contiguous EIPs.
+// The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
 func (o GetEipAddressesAddressOutput) SegmentInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.SegmentInstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the EIP.
+// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 func (o GetEipAddressesAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // A mapping of tags to assign to the resource.
+//
+// The following arguments will be discarded. Please use new fields as soon as possible:
 func (o GetEipAddressesAddressOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEipAddressesAddress) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -13257,22 +15520,23 @@ func (o GetEipAddressesAddressArrayOutput) Index(i pulumi.IntInput) GetEipAddres
 }
 
 type GetEipAddressesEip struct {
-	// The maximum bandwidth of the EIP. Unit: Mbit/s.
-	Bandwidth    string `pulumi:"bandwidth"`
+	// (String) The maximum bandwidth of the EIP.
+	Bandwidth string `pulumi:"bandwidth"`
+	// (String) The time when the EIP was created.
 	CreationTime string `pulumi:"creationTime"`
-	// Indicates whether deletion protection is enabled.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// The ID of the Address.
+	// (String) The ID of the EIP.
 	Id string `pulumi:"id"`
-	// The ID of the instance with which the EIP is associated.
+	// (String) The ID of the instance with which the EIP is associated.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the instance with which the EIP is associated.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType string `pulumi:"instanceType"`
-	// The metering method of the EIP.
+	// (String) The metering method of the EIP.
 	InternetChargeType string `pulumi:"internetChargeType"`
 	// The eip address.
 	IpAddress string `pulumi:"ipAddress"`
-	// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+	// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status string `pulumi:"status"`
 }
 
@@ -13288,22 +15552,23 @@ type GetEipAddressesEipInput interface {
 }
 
 type GetEipAddressesEipArgs struct {
-	// The maximum bandwidth of the EIP. Unit: Mbit/s.
-	Bandwidth    pulumi.StringInput `pulumi:"bandwidth"`
+	// (String) The maximum bandwidth of the EIP.
+	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
+	// (String) The time when the EIP was created.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Indicates whether deletion protection is enabled.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// The ID of the Address.
+	// (String) The ID of the EIP.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance with which the EIP is associated.
+	// (String) The ID of the instance with which the EIP is associated.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the instance with which the EIP is associated.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The metering method of the EIP.
+	// (String) The metering method of the EIP.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
 	// The eip address.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+	// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -13358,36 +15623,37 @@ func (o GetEipAddressesEipOutput) ToGetEipAddressesEipOutputWithContext(ctx cont
 	return o
 }
 
-// The maximum bandwidth of the EIP. Unit: Mbit/s.
+// (String) The maximum bandwidth of the EIP.
 func (o GetEipAddressesEipOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
+// (String) The time when the EIP was created.
 func (o GetEipAddressesEipOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether deletion protection is enabled.
+// (Bool) Indicates whether deletion protection is enabled.
 func (o GetEipAddressesEipOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The ID of the Address.
+// (String) The ID of the EIP.
 func (o GetEipAddressesEipOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance with which the EIP is associated.
+// (String) The ID of the instance with which the EIP is associated.
 func (o GetEipAddressesEipOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the instance with which the EIP is associated.
+// (String) The type of the instance with which the EIP is associated.
 func (o GetEipAddressesEipOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The metering method of the EIP.
+// (String) The metering method of the EIP.
 func (o GetEipAddressesEipOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -13397,7 +15663,7 @@ func (o GetEipAddressesEipOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 func (o GetEipAddressesEipOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipAddressesEip) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -13423,46 +15689,69 @@ func (o GetEipAddressesEipArrayOutput) Index(i pulumi.IntInput) GetEipAddressesE
 }
 
 type GetEipsAddress struct {
-	AddressName      string   `pulumi:"addressName"`
-	AllocationId     string   `pulumi:"allocationId"`
+	// The eip name.
+	AddressName string `pulumi:"addressName"`
+	// (String) The ID of the EIP.
+	AllocationId string `pulumi:"allocationId"`
+	// (List) The ID of the region to which the EIP belongs.
 	AvailableRegions []string `pulumi:"availableRegions"`
-	// EIP internet max bandwidth in Mbps.
-	Bandwidth                 string `pulumi:"bandwidth"`
+	// (String) The maximum bandwidth of the EIP.
+	Bandwidth string `pulumi:"bandwidth"`
+	// (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
 	BandwidthPackageBandwidth string `pulumi:"bandwidthPackageBandwidth"`
-	BandwidthPackageId        string `pulumi:"bandwidthPackageId"`
-	BandwidthPackageType      string `pulumi:"bandwidthPackageType"`
-	CreateTime                string `pulumi:"createTime"`
-	// (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
-	DeletionProtection bool   `pulumi:"deletionProtection"`
-	Description        string `pulumi:"description"`
-	ExpiredTime        string `pulumi:"expiredTime"`
+	// (String) The ID of the EIP bandwidth plan.
+	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
+	// (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+	BandwidthPackageType string `pulumi:"bandwidthPackageType"`
+	// (String) The time when the EIP was created.
+	CreateTime string `pulumi:"createTime"`
+	// (Bool) Indicates whether deletion protection is enabled.
+	DeletionProtection bool `pulumi:"deletionProtection"`
+	// (String) The description of the EIP.
+	Description string `pulumi:"description"`
+	// (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+	ExpiredTime string `pulumi:"expiredTime"`
+	// (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
 	HasReservationData string `pulumi:"hasReservationData"`
-	HdMonitorStatus    string `pulumi:"hdMonitorStatus"`
-	// ID of the EIP.
+	// (String) Indicates whether fine-grained monitoring is enabled for the EIP.
+	HdMonitorStatus string `pulumi:"hdMonitorStatus"`
+	// (String) The ID of the EIP.
 	Id string `pulumi:"id"`
-	// The ID of the instance that is being bound.
-	InstanceId       string `pulumi:"instanceId"`
+	// (String) The ID of the instance with which the EIP is associated.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The region ID of the associated resource.
 	InstanceRegionId string `pulumi:"instanceRegionId"`
-	// The instance type of that the EIP is bound.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType string `pulumi:"instanceType"`
-	// EIP internet charge type.
+	// (String) The metering method of the EIP.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// Public IP Address of the the EIP.
-	IpAddress                     string   `pulumi:"ipAddress"`
-	Isp                           string   `pulumi:"isp"`
-	OperationLocks                []string `pulumi:"operationLocks"`
-	PaymentType                   string   `pulumi:"paymentType"`
-	ReservationActiveTime         string   `pulumi:"reservationActiveTime"`
-	ReservationBandwidth          string   `pulumi:"reservationBandwidth"`
-	ReservationInternetChargeType string   `pulumi:"reservationInternetChargeType"`
-	ReservationOrderType          string   `pulumi:"reservationOrderType"`
-	// The Id of resource group which the eips belongs.
-	ResourceGroupId   string `pulumi:"resourceGroupId"`
-	SecondLimited     bool   `pulumi:"secondLimited"`
+	// The eip address.
+	IpAddress string `pulumi:"ipAddress"`
+	// The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
+	Isp string `pulumi:"isp"`
+	// (List) The details about the locked EIP.
+	OperationLocks []string `pulumi:"operationLocks"`
+	// The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
+	PaymentType string `pulumi:"paymentType"`
+	// (String) The time when the renewal takes effect.
+	ReservationActiveTime string `pulumi:"reservationActiveTime"`
+	// (String) The bandwidth after the renewal takes effect.
+	ReservationBandwidth string `pulumi:"reservationBandwidth"`
+	// (String) The metering method of the renewal.
+	ReservationInternetChargeType string `pulumi:"reservationInternetChargeType"`
+	// (String) The type of the renewal order.
+	ReservationOrderType string `pulumi:"reservationOrderType"`
+	// The ID of the resource group.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (Bool) Indicates whether level-2 throttling is configured.
+	SecondLimited bool `pulumi:"secondLimited"`
+	// The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
 	SegmentInstanceId string `pulumi:"segmentInstanceId"`
-	// EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+	// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
+	//
+	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -13478,46 +15767,69 @@ type GetEipsAddressInput interface {
 }
 
 type GetEipsAddressArgs struct {
-	AddressName      pulumi.StringInput      `pulumi:"addressName"`
-	AllocationId     pulumi.StringInput      `pulumi:"allocationId"`
+	// The eip name.
+	AddressName pulumi.StringInput `pulumi:"addressName"`
+	// (String) The ID of the EIP.
+	AllocationId pulumi.StringInput `pulumi:"allocationId"`
+	// (List) The ID of the region to which the EIP belongs.
 	AvailableRegions pulumi.StringArrayInput `pulumi:"availableRegions"`
-	// EIP internet max bandwidth in Mbps.
-	Bandwidth                 pulumi.StringInput `pulumi:"bandwidth"`
+	// (String) The maximum bandwidth of the EIP.
+	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
+	// (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
 	BandwidthPackageBandwidth pulumi.StringInput `pulumi:"bandwidthPackageBandwidth"`
-	BandwidthPackageId        pulumi.StringInput `pulumi:"bandwidthPackageId"`
-	BandwidthPackageType      pulumi.StringInput `pulumi:"bandwidthPackageType"`
-	CreateTime                pulumi.StringInput `pulumi:"createTime"`
-	// (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
-	DeletionProtection pulumi.BoolInput   `pulumi:"deletionProtection"`
-	Description        pulumi.StringInput `pulumi:"description"`
-	ExpiredTime        pulumi.StringInput `pulumi:"expiredTime"`
+	// (String) The ID of the EIP bandwidth plan.
+	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
+	// (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+	BandwidthPackageType pulumi.StringInput `pulumi:"bandwidthPackageType"`
+	// (String) The time when the EIP was created.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (Bool) Indicates whether deletion protection is enabled.
+	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
+	// (String) The description of the EIP.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
+	// (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
 	HasReservationData pulumi.StringInput `pulumi:"hasReservationData"`
-	HdMonitorStatus    pulumi.StringInput `pulumi:"hdMonitorStatus"`
-	// ID of the EIP.
+	// (String) Indicates whether fine-grained monitoring is enabled for the EIP.
+	HdMonitorStatus pulumi.StringInput `pulumi:"hdMonitorStatus"`
+	// (String) The ID of the EIP.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance that is being bound.
-	InstanceId       pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The ID of the instance with which the EIP is associated.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The region ID of the associated resource.
 	InstanceRegionId pulumi.StringInput `pulumi:"instanceRegionId"`
-	// The instance type of that the EIP is bound.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// EIP internet charge type.
+	// (String) The metering method of the EIP.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// Public IP Address of the the EIP.
-	IpAddress                     pulumi.StringInput      `pulumi:"ipAddress"`
-	Isp                           pulumi.StringInput      `pulumi:"isp"`
-	OperationLocks                pulumi.StringArrayInput `pulumi:"operationLocks"`
-	PaymentType                   pulumi.StringInput      `pulumi:"paymentType"`
-	ReservationActiveTime         pulumi.StringInput      `pulumi:"reservationActiveTime"`
-	ReservationBandwidth          pulumi.StringInput      `pulumi:"reservationBandwidth"`
-	ReservationInternetChargeType pulumi.StringInput      `pulumi:"reservationInternetChargeType"`
-	ReservationOrderType          pulumi.StringInput      `pulumi:"reservationOrderType"`
-	// The Id of resource group which the eips belongs.
-	ResourceGroupId   pulumi.StringInput `pulumi:"resourceGroupId"`
-	SecondLimited     pulumi.BoolInput   `pulumi:"secondLimited"`
+	// The eip address.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
+	Isp pulumi.StringInput `pulumi:"isp"`
+	// (List) The details about the locked EIP.
+	OperationLocks pulumi.StringArrayInput `pulumi:"operationLocks"`
+	// The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
+	PaymentType pulumi.StringInput `pulumi:"paymentType"`
+	// (String) The time when the renewal takes effect.
+	ReservationActiveTime pulumi.StringInput `pulumi:"reservationActiveTime"`
+	// (String) The bandwidth after the renewal takes effect.
+	ReservationBandwidth pulumi.StringInput `pulumi:"reservationBandwidth"`
+	// (String) The metering method of the renewal.
+	ReservationInternetChargeType pulumi.StringInput `pulumi:"reservationInternetChargeType"`
+	// (String) The type of the renewal order.
+	ReservationOrderType pulumi.StringInput `pulumi:"reservationOrderType"`
+	// The ID of the resource group.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (Bool) Indicates whether level-2 throttling is configured.
+	SecondLimited pulumi.BoolInput `pulumi:"secondLimited"`
+	// The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
 	SegmentInstanceId pulumi.StringInput `pulumi:"segmentInstanceId"`
-	// EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+	// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
+	//
+	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -13572,136 +15884,159 @@ func (o GetEipsAddressOutput) ToGetEipsAddressOutputWithContext(ctx context.Cont
 	return o
 }
 
+// The eip name.
 func (o GetEipsAddressOutput) AddressName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.AddressName }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the EIP.
 func (o GetEipsAddressOutput) AllocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.AllocationId }).(pulumi.StringOutput)
 }
 
+// (List) The ID of the region to which the EIP belongs.
 func (o GetEipsAddressOutput) AvailableRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEipsAddress) []string { return v.AvailableRegions }).(pulumi.StringArrayOutput)
 }
 
-// EIP internet max bandwidth in Mbps.
+// (String) The maximum bandwidth of the EIP.
 func (o GetEipsAddressOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
+// (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
 func (o GetEipsAddressOutput) BandwidthPackageBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.BandwidthPackageBandwidth }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the EIP bandwidth plan.
 func (o GetEipsAddressOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
+// (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
 func (o GetEipsAddressOutput) BandwidthPackageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.BandwidthPackageType }).(pulumi.StringOutput)
 }
 
+// (String) The time when the EIP was created.
 func (o GetEipsAddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
+// (Bool) Indicates whether deletion protection is enabled.
 func (o GetEipsAddressOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEipsAddress) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
+// (String) The description of the EIP.
 func (o GetEipsAddressOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
 func (o GetEipsAddressOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
+// (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
 func (o GetEipsAddressOutput) HasReservationData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.HasReservationData }).(pulumi.StringOutput)
 }
 
+// (String) Indicates whether fine-grained monitoring is enabled for the EIP.
 func (o GetEipsAddressOutput) HdMonitorStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.HdMonitorStatus }).(pulumi.StringOutput)
 }
 
-// ID of the EIP.
+// (String) The ID of the EIP.
 func (o GetEipsAddressOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance that is being bound.
+// (String) The ID of the instance with which the EIP is associated.
 func (o GetEipsAddressOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The region ID of the associated resource.
 func (o GetEipsAddressOutput) InstanceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.InstanceRegionId }).(pulumi.StringOutput)
 }
 
-// The instance type of that the EIP is bound.
+// (String) The type of the instance with which the EIP is associated.
 func (o GetEipsAddressOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// EIP internet charge type.
+// (String) The metering method of the EIP.
 func (o GetEipsAddressOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// Public IP Address of the the EIP.
+// The eip address.
 func (o GetEipsAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
+// The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
 func (o GetEipsAddressOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.Isp }).(pulumi.StringOutput)
 }
 
+// (List) The details about the locked EIP.
 func (o GetEipsAddressOutput) OperationLocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEipsAddress) []string { return v.OperationLocks }).(pulumi.StringArrayOutput)
 }
 
+// The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
 func (o GetEipsAddressOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
+// (String) The time when the renewal takes effect.
 func (o GetEipsAddressOutput) ReservationActiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.ReservationActiveTime }).(pulumi.StringOutput)
 }
 
+// (String) The bandwidth after the renewal takes effect.
 func (o GetEipsAddressOutput) ReservationBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.ReservationBandwidth }).(pulumi.StringOutput)
 }
 
+// (String) The metering method of the renewal.
 func (o GetEipsAddressOutput) ReservationInternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.ReservationInternetChargeType }).(pulumi.StringOutput)
 }
 
+// (String) The type of the renewal order.
 func (o GetEipsAddressOutput) ReservationOrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.ReservationOrderType }).(pulumi.StringOutput)
 }
 
-// The Id of resource group which the eips belongs.
+// The ID of the resource group.
 func (o GetEipsAddressOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
+// (Bool) Indicates whether level-2 throttling is configured.
 func (o GetEipsAddressOutput) SecondLimited() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEipsAddress) bool { return v.SecondLimited }).(pulumi.BoolOutput)
 }
 
+// The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
 func (o GetEipsAddressOutput) SegmentInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.SegmentInstanceId }).(pulumi.StringOutput)
 }
 
-// EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 func (o GetEipsAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsAddress) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // A mapping of tags to assign to the resource.
+//
+// The following arguments will be discarded. Please use new fields as soon as possible:
 func (o GetEipsAddressOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEipsAddress) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -13727,23 +16062,23 @@ func (o GetEipsAddressArrayOutput) Index(i pulumi.IntInput) GetEipsAddressOutput
 }
 
 type GetEipsEip struct {
-	// EIP internet max bandwidth in Mbps.
+	// (String) The maximum bandwidth of the EIP.
 	Bandwidth string `pulumi:"bandwidth"`
-	// Time of creation.
+	// (String) The time when the EIP was created.
 	CreationTime string `pulumi:"creationTime"`
-	// (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// ID of the EIP.
+	// (String) The ID of the EIP.
 	Id string `pulumi:"id"`
-	// The ID of the instance that is being bound.
+	// (String) The ID of the instance with which the EIP is associated.
 	InstanceId string `pulumi:"instanceId"`
-	// The instance type of that the EIP is bound.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType string `pulumi:"instanceType"`
-	// EIP internet charge type.
+	// (String) The metering method of the EIP.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// Public IP Address of the the EIP.
+	// The eip address.
 	IpAddress string `pulumi:"ipAddress"`
-	// EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+	// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status string `pulumi:"status"`
 }
 
@@ -13759,23 +16094,23 @@ type GetEipsEipInput interface {
 }
 
 type GetEipsEipArgs struct {
-	// EIP internet max bandwidth in Mbps.
+	// (String) The maximum bandwidth of the EIP.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
-	// Time of creation.
+	// (String) The time when the EIP was created.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// ID of the EIP.
+	// (String) The ID of the EIP.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance that is being bound.
+	// (String) The ID of the instance with which the EIP is associated.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The instance type of that the EIP is bound.
+	// (String) The type of the instance with which the EIP is associated.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// EIP internet charge type.
+	// (String) The metering method of the EIP.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// Public IP Address of the the EIP.
+	// The eip address.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+	// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -13830,47 +16165,47 @@ func (o GetEipsEipOutput) ToGetEipsEipOutputWithContext(ctx context.Context) Get
 	return o
 }
 
-// EIP internet max bandwidth in Mbps.
+// (String) The maximum bandwidth of the EIP.
 func (o GetEipsEipOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
-// Time of creation.
+// (String) The time when the EIP was created.
 func (o GetEipsEipOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
+// (Bool) Indicates whether deletion protection is enabled.
 func (o GetEipsEipOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEipsEip) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// ID of the EIP.
+// (String) The ID of the EIP.
 func (o GetEipsEipOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance that is being bound.
+// (String) The ID of the instance with which the EIP is associated.
 func (o GetEipsEipOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The instance type of that the EIP is bound.
+// (String) The type of the instance with which the EIP is associated.
 func (o GetEipsEipOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// EIP internet charge type.
+// (String) The metering method of the EIP.
 func (o GetEipsEipOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// Public IP Address of the the EIP.
+// The eip address.
 func (o GetEipsEipOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
 func (o GetEipsEipOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEipsEip) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -13898,35 +16233,35 @@ func (o GetEipsEipArrayOutput) Index(i pulumi.IntInput) GetEipsEipOutput {
 type GetElasticityAssurancesAssurance struct {
 	// Details of resource allocation.
 	AllocatedResources []GetElasticityAssurancesAssuranceAllocatedResource `pulumi:"allocatedResources"`
-	// Description of flexible guarantee service.
+	// (String) Description of flexible guarantee service.
 	Description string `pulumi:"description"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ElasticityAssuranceId string `pulumi:"elasticityAssuranceId"`
-	// Flexible guarantee service failure time.
+	// (String) Flexible guarantee service failure time.
 	EndTime string `pulumi:"endTime"`
-	// ID of flexible guarantee service.
+	// (String) ID of flexible guarantee service.
 	Id string `pulumi:"id"`
-	// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
-	// The ID of the elasticity assurance.
+	// (String) The ID of the elasticity assurance.
 	PrivatePoolOptionsId string `pulumi:"privatePoolOptionsId"`
-	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+	// (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria string `pulumi:"privatePoolOptionsMatchCriteria"`
-	// The name of the elasticity assurance.
+	// (String) The name of the elasticity assurance.
 	PrivatePoolOptionsName string `pulumi:"privatePoolOptionsName"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Flexible guarantee service effective time.
+	// (String) Flexible guarantee service effective time.
 	StartTime string `pulumi:"startTime"`
-	// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType string `pulumi:"startTimeType"`
 	// The status of flexible guarantee services. Possible values: `All`, `Preparing`, `Prepared`, `Active`, `Released`.
 	Status string `pulumi:"status"`
 	// The tag key-value pair information bound by the elastic guarantee service.
 	Tags map[string]string `pulumi:"tags"`
-	// The total number of flexible guarantee services.
+	// (String) The total number of flexible guarantee services.
 	TotalAssuranceTimes string `pulumi:"totalAssuranceTimes"`
-	// This parameter is not yet available.
+	// (Int) This parameter is not yet available.
 	UsedAssuranceTimes int `pulumi:"usedAssuranceTimes"`
 }
 
@@ -13944,35 +16279,35 @@ type GetElasticityAssurancesAssuranceInput interface {
 type GetElasticityAssurancesAssuranceArgs struct {
 	// Details of resource allocation.
 	AllocatedResources GetElasticityAssurancesAssuranceAllocatedResourceArrayInput `pulumi:"allocatedResources"`
-	// Description of flexible guarantee service.
+	// (String) Description of flexible guarantee service.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ElasticityAssuranceId pulumi.StringInput `pulumi:"elasticityAssuranceId"`
-	// Flexible guarantee service failure time.
+	// (String) Flexible guarantee service failure time.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// ID of flexible guarantee service.
+	// (String) ID of flexible guarantee service.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
-	// The ID of the elasticity assurance.
+	// (String) The ID of the elasticity assurance.
 	PrivatePoolOptionsId pulumi.StringInput `pulumi:"privatePoolOptionsId"`
-	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+	// (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria pulumi.StringInput `pulumi:"privatePoolOptionsMatchCriteria"`
-	// The name of the elasticity assurance.
+	// (String) The name of the elasticity assurance.
 	PrivatePoolOptionsName pulumi.StringInput `pulumi:"privatePoolOptionsName"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Flexible guarantee service effective time.
+	// (String) Flexible guarantee service effective time.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType pulumi.StringInput `pulumi:"startTimeType"`
 	// The status of flexible guarantee services. Possible values: `All`, `Preparing`, `Prepared`, `Active`, `Released`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tag key-value pair information bound by the elastic guarantee service.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The total number of flexible guarantee services.
+	// (String) The total number of flexible guarantee services.
 	TotalAssuranceTimes pulumi.StringInput `pulumi:"totalAssuranceTimes"`
-	// This parameter is not yet available.
+	// (Int) This parameter is not yet available.
 	UsedAssuranceTimes pulumi.IntInput `pulumi:"usedAssuranceTimes"`
 }
 
@@ -14034,42 +16369,42 @@ func (o GetElasticityAssurancesAssuranceOutput) AllocatedResources() GetElastici
 	}).(GetElasticityAssurancesAssuranceAllocatedResourceArrayOutput)
 }
 
-// Description of flexible guarantee service.
+// (String) Description of flexible guarantee service.
 func (o GetElasticityAssurancesAssuranceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetElasticityAssurancesAssuranceOutput) ElasticityAssuranceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.ElasticityAssuranceId }).(pulumi.StringOutput)
 }
 
-// Flexible guarantee service failure time.
+// (String) Flexible guarantee service failure time.
 func (o GetElasticityAssurancesAssuranceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// ID of flexible guarantee service.
+// (String) ID of flexible guarantee service.
 func (o GetElasticityAssurancesAssuranceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 func (o GetElasticityAssurancesAssuranceOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The ID of the elasticity assurance.
+// (String) The ID of the elasticity assurance.
 func (o GetElasticityAssurancesAssuranceOutput) PrivatePoolOptionsId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.PrivatePoolOptionsId }).(pulumi.StringOutput)
 }
 
-// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+// (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 func (o GetElasticityAssurancesAssuranceOutput) PrivatePoolOptionsMatchCriteria() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.PrivatePoolOptionsMatchCriteria }).(pulumi.StringOutput)
 }
 
-// The name of the elasticity assurance.
+// (String) The name of the elasticity assurance.
 func (o GetElasticityAssurancesAssuranceOutput) PrivatePoolOptionsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.PrivatePoolOptionsName }).(pulumi.StringOutput)
 }
@@ -14079,12 +16414,12 @@ func (o GetElasticityAssurancesAssuranceOutput) ResourceGroupId() pulumi.StringO
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Flexible guarantee service effective time.
+// (String) Flexible guarantee service effective time.
 func (o GetElasticityAssurancesAssuranceOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 func (o GetElasticityAssurancesAssuranceOutput) StartTimeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.StartTimeType }).(pulumi.StringOutput)
 }
@@ -14099,12 +16434,12 @@ func (o GetElasticityAssurancesAssuranceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The total number of flexible guarantee services.
+// (String) The total number of flexible guarantee services.
 func (o GetElasticityAssurancesAssuranceOutput) TotalAssuranceTimes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) string { return v.TotalAssuranceTimes }).(pulumi.StringOutput)
 }
 
-// This parameter is not yet available.
+// (Int) This parameter is not yet available.
 func (o GetElasticityAssurancesAssuranceOutput) UsedAssuranceTimes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssurance) int { return v.UsedAssuranceTimes }).(pulumi.IntOutput)
 }
@@ -14130,13 +16465,13 @@ func (o GetElasticityAssurancesAssuranceArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetElasticityAssurancesAssuranceAllocatedResource struct {
-	// Instance type.
+	// (String) Instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// The total number of instances that need to be reserved within an instance type.
+	// (Int) The total number of instances that need to be reserved within an instance type.
 	TotalAmount int `pulumi:"totalAmount"`
-	// The number of instances that have been used.
+	// (Int) The number of instances that have been used.
 	UsedAmount int `pulumi:"usedAmount"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -14152,13 +16487,13 @@ type GetElasticityAssurancesAssuranceAllocatedResourceInput interface {
 }
 
 type GetElasticityAssurancesAssuranceAllocatedResourceArgs struct {
-	// Instance type.
+	// (String) Instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The total number of instances that need to be reserved within an instance type.
+	// (Int) The total number of instances that need to be reserved within an instance type.
 	TotalAmount pulumi.IntInput `pulumi:"totalAmount"`
-	// The number of instances that have been used.
+	// (Int) The number of instances that have been used.
 	UsedAmount pulumi.IntInput `pulumi:"usedAmount"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -14213,22 +16548,22 @@ func (o GetElasticityAssurancesAssuranceAllocatedResourceOutput) ToGetElasticity
 	return o
 }
 
-// Instance type.
+// (String) Instance type.
 func (o GetElasticityAssurancesAssuranceAllocatedResourceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssuranceAllocatedResource) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The total number of instances that need to be reserved within an instance type.
+// (Int) The total number of instances that need to be reserved within an instance type.
 func (o GetElasticityAssurancesAssuranceAllocatedResourceOutput) TotalAmount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssuranceAllocatedResource) int { return v.TotalAmount }).(pulumi.IntOutput)
 }
 
-// The number of instances that have been used.
+// (Int) The number of instances that have been used.
 func (o GetElasticityAssurancesAssuranceAllocatedResourceOutput) UsedAmount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssuranceAllocatedResource) int { return v.UsedAmount }).(pulumi.IntOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetElasticityAssurancesAssuranceAllocatedResourceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetElasticityAssurancesAssuranceAllocatedResource) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -14254,13 +16589,13 @@ func (o GetElasticityAssurancesAssuranceAllocatedResourceArrayOutput) Index(i pu
 }
 
 type GetHpcClustersCluster struct {
-	// The description of ECS Hpc Cluster.
+	// (String) The description of ECS Hpc Cluster.
 	Description string `pulumi:"description"`
-	// The ID of the Hpc Cluster.
+	// (String) The ID of the Hpc Cluster.
 	HpcClusterId string `pulumi:"hpcClusterId"`
-	// The ID of the Hpc Cluster.
+	// (String) The ID of the Hpc Cluster.
 	Id string `pulumi:"id"`
-	// The name of ECS Hpc Cluster.
+	// (String) The name of ECS Hpc Cluster.
 	Name string `pulumi:"name"`
 }
 
@@ -14276,13 +16611,13 @@ type GetHpcClustersClusterInput interface {
 }
 
 type GetHpcClustersClusterArgs struct {
-	// The description of ECS Hpc Cluster.
+	// (String) The description of ECS Hpc Cluster.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Hpc Cluster.
+	// (String) The ID of the Hpc Cluster.
 	HpcClusterId pulumi.StringInput `pulumi:"hpcClusterId"`
-	// The ID of the Hpc Cluster.
+	// (String) The ID of the Hpc Cluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of ECS Hpc Cluster.
+	// (String) The name of ECS Hpc Cluster.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -14337,22 +16672,22 @@ func (o GetHpcClustersClusterOutput) ToGetHpcClustersClusterOutputWithContext(ct
 	return o
 }
 
-// The description of ECS Hpc Cluster.
+// (String) The description of ECS Hpc Cluster.
 func (o GetHpcClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHpcClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Hpc Cluster.
+// (String) The ID of the Hpc Cluster.
 func (o GetHpcClustersClusterOutput) HpcClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHpcClustersCluster) string { return v.HpcClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Hpc Cluster.
+// (String) The ID of the Hpc Cluster.
 func (o GetHpcClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHpcClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of ECS Hpc Cluster.
+// (String) The name of ECS Hpc Cluster.
 func (o GetHpcClustersClusterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHpcClustersCluster) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -14377,43 +16712,235 @@ func (o GetHpcClustersClusterArrayOutput) Index(i pulumi.IntInput) GetHpcCluster
 	}).(GetHpcClustersClusterOutput)
 }
 
+type GetImagePipelineExecutionsExecution struct {
+	// (String) The time when the execution was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	CreationTime string `pulumi:"creationTime"`
+	// (String) The error code of the execution.
+	ErrorCode string `pulumi:"errorCode"`
+	// (String) The error details of the execution.
+	ErrorInfo string `pulumi:"errorInfo"`
+	// The ID of a specific execution. At least one of `imagePipelineId`, `executionId` must be specified.
+	ExecutionId string `pulumi:"executionId"`
+	// (String) The ID of the image created by the execution.
+	ImageId string `pulumi:"imageId"`
+	// The ID of the image pipeline whose executions are queried. At least one of `imagePipelineId`, `executionId` must be specified.
+	ImagePipelineId string `pulumi:"imagePipelineId"`
+	// (String) The message about the execution.
+	Message string `pulumi:"message"`
+	// (String) The time when the execution was last modified, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	ModifiedTime string `pulumi:"modifiedTime"`
+	// (String) The ID of the resource group.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// The execution status to filter by. Multiple statuses can be separated by commas. Valid values are the twelve status literals published by `DescribeImagePipelineExecutions`, namely `PREPARING`, `REPAIRING`, `BUILDING`, `TESTING`, `DISTRIBUTING`, `RELEASING`, `SUCCESS`, `PARTITION_SUCCESS`, `FAILED`, `TEST_FAILED`, `CANCELLING` and `CANCELLED`. Omit the attribute to query every status; a comma separated value must not contain empty entries.
+	Status string `pulumi:"status"`
+	// A mapping of tags to filter by. Each entry is sent as a `Tag` filter. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+	Tags map[string]string `pulumi:"tags"`
+}
+
+// GetImagePipelineExecutionsExecutionInput is an input type that accepts GetImagePipelineExecutionsExecutionArgs and GetImagePipelineExecutionsExecutionOutput values.
+// You can construct a concrete instance of `GetImagePipelineExecutionsExecutionInput` via:
+//
+//	GetImagePipelineExecutionsExecutionArgs{...}
+type GetImagePipelineExecutionsExecutionInput interface {
+	pulumi.Input
+
+	ToGetImagePipelineExecutionsExecutionOutput() GetImagePipelineExecutionsExecutionOutput
+	ToGetImagePipelineExecutionsExecutionOutputWithContext(context.Context) GetImagePipelineExecutionsExecutionOutput
+}
+
+type GetImagePipelineExecutionsExecutionArgs struct {
+	// (String) The time when the execution was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	CreationTime pulumi.StringInput `pulumi:"creationTime"`
+	// (String) The error code of the execution.
+	ErrorCode pulumi.StringInput `pulumi:"errorCode"`
+	// (String) The error details of the execution.
+	ErrorInfo pulumi.StringInput `pulumi:"errorInfo"`
+	// The ID of a specific execution. At least one of `imagePipelineId`, `executionId` must be specified.
+	ExecutionId pulumi.StringInput `pulumi:"executionId"`
+	// (String) The ID of the image created by the execution.
+	ImageId pulumi.StringInput `pulumi:"imageId"`
+	// The ID of the image pipeline whose executions are queried. At least one of `imagePipelineId`, `executionId` must be specified.
+	ImagePipelineId pulumi.StringInput `pulumi:"imagePipelineId"`
+	// (String) The message about the execution.
+	Message pulumi.StringInput `pulumi:"message"`
+	// (String) The time when the execution was last modified, in UTC and formatted as `2026-11-05T10:00:00Z`.
+	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
+	// (String) The ID of the resource group.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// The execution status to filter by. Multiple statuses can be separated by commas. Valid values are the twelve status literals published by `DescribeImagePipelineExecutions`, namely `PREPARING`, `REPAIRING`, `BUILDING`, `TESTING`, `DISTRIBUTING`, `RELEASING`, `SUCCESS`, `PARTITION_SUCCESS`, `FAILED`, `TEST_FAILED`, `CANCELLING` and `CANCELLED`. Omit the attribute to query every status; a comma separated value must not contain empty entries.
+	Status pulumi.StringInput `pulumi:"status"`
+	// A mapping of tags to filter by. Each entry is sent as a `Tag` filter. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+}
+
+func (GetImagePipelineExecutionsExecutionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetImagePipelineExecutionsExecution)(nil)).Elem()
+}
+
+func (i GetImagePipelineExecutionsExecutionArgs) ToGetImagePipelineExecutionsExecutionOutput() GetImagePipelineExecutionsExecutionOutput {
+	return i.ToGetImagePipelineExecutionsExecutionOutputWithContext(context.Background())
+}
+
+func (i GetImagePipelineExecutionsExecutionArgs) ToGetImagePipelineExecutionsExecutionOutputWithContext(ctx context.Context) GetImagePipelineExecutionsExecutionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetImagePipelineExecutionsExecutionOutput)
+}
+
+// GetImagePipelineExecutionsExecutionArrayInput is an input type that accepts GetImagePipelineExecutionsExecutionArray and GetImagePipelineExecutionsExecutionArrayOutput values.
+// You can construct a concrete instance of `GetImagePipelineExecutionsExecutionArrayInput` via:
+//
+//	GetImagePipelineExecutionsExecutionArray{ GetImagePipelineExecutionsExecutionArgs{...} }
+type GetImagePipelineExecutionsExecutionArrayInput interface {
+	pulumi.Input
+
+	ToGetImagePipelineExecutionsExecutionArrayOutput() GetImagePipelineExecutionsExecutionArrayOutput
+	ToGetImagePipelineExecutionsExecutionArrayOutputWithContext(context.Context) GetImagePipelineExecutionsExecutionArrayOutput
+}
+
+type GetImagePipelineExecutionsExecutionArray []GetImagePipelineExecutionsExecutionInput
+
+func (GetImagePipelineExecutionsExecutionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetImagePipelineExecutionsExecution)(nil)).Elem()
+}
+
+func (i GetImagePipelineExecutionsExecutionArray) ToGetImagePipelineExecutionsExecutionArrayOutput() GetImagePipelineExecutionsExecutionArrayOutput {
+	return i.ToGetImagePipelineExecutionsExecutionArrayOutputWithContext(context.Background())
+}
+
+func (i GetImagePipelineExecutionsExecutionArray) ToGetImagePipelineExecutionsExecutionArrayOutputWithContext(ctx context.Context) GetImagePipelineExecutionsExecutionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetImagePipelineExecutionsExecutionArrayOutput)
+}
+
+type GetImagePipelineExecutionsExecutionOutput struct{ *pulumi.OutputState }
+
+func (GetImagePipelineExecutionsExecutionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetImagePipelineExecutionsExecution)(nil)).Elem()
+}
+
+func (o GetImagePipelineExecutionsExecutionOutput) ToGetImagePipelineExecutionsExecutionOutput() GetImagePipelineExecutionsExecutionOutput {
+	return o
+}
+
+func (o GetImagePipelineExecutionsExecutionOutput) ToGetImagePipelineExecutionsExecutionOutputWithContext(ctx context.Context) GetImagePipelineExecutionsExecutionOutput {
+	return o
+}
+
+// (String) The time when the execution was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+func (o GetImagePipelineExecutionsExecutionOutput) CreationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.CreationTime }).(pulumi.StringOutput)
+}
+
+// (String) The error code of the execution.
+func (o GetImagePipelineExecutionsExecutionOutput) ErrorCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ErrorCode }).(pulumi.StringOutput)
+}
+
+// (String) The error details of the execution.
+func (o GetImagePipelineExecutionsExecutionOutput) ErrorInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ErrorInfo }).(pulumi.StringOutput)
+}
+
+// The ID of a specific execution. At least one of `imagePipelineId`, `executionId` must be specified.
+func (o GetImagePipelineExecutionsExecutionOutput) ExecutionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ExecutionId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the image created by the execution.
+func (o GetImagePipelineExecutionsExecutionOutput) ImageId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ImageId }).(pulumi.StringOutput)
+}
+
+// The ID of the image pipeline whose executions are queried. At least one of `imagePipelineId`, `executionId` must be specified.
+func (o GetImagePipelineExecutionsExecutionOutput) ImagePipelineId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ImagePipelineId }).(pulumi.StringOutput)
+}
+
+// (String) The message about the execution.
+func (o GetImagePipelineExecutionsExecutionOutput) Message() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.Message }).(pulumi.StringOutput)
+}
+
+// (String) The time when the execution was last modified, in UTC and formatted as `2026-11-05T10:00:00Z`.
+func (o GetImagePipelineExecutionsExecutionOutput) ModifiedTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ModifiedTime }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the resource group.
+func (o GetImagePipelineExecutionsExecutionOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// The execution status to filter by. Multiple statuses can be separated by commas. Valid values are the twelve status literals published by `DescribeImagePipelineExecutions`, namely `PREPARING`, `REPAIRING`, `BUILDING`, `TESTING`, `DISTRIBUTING`, `RELEASING`, `SUCCESS`, `PARTITION_SUCCESS`, `FAILED`, `TEST_FAILED`, `CANCELLING` and `CANCELLED`. Omit the attribute to query every status; a comma separated value must not contain empty entries.
+func (o GetImagePipelineExecutionsExecutionOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// A mapping of tags to filter by. Each entry is sent as a `Tag` filter. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+func (o GetImagePipelineExecutionsExecutionOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetImagePipelineExecutionsExecution) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+type GetImagePipelineExecutionsExecutionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetImagePipelineExecutionsExecutionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetImagePipelineExecutionsExecution)(nil)).Elem()
+}
+
+func (o GetImagePipelineExecutionsExecutionArrayOutput) ToGetImagePipelineExecutionsExecutionArrayOutput() GetImagePipelineExecutionsExecutionArrayOutput {
+	return o
+}
+
+func (o GetImagePipelineExecutionsExecutionArrayOutput) ToGetImagePipelineExecutionsExecutionArrayOutputWithContext(ctx context.Context) GetImagePipelineExecutionsExecutionArrayOutput {
+	return o
+}
+
+func (o GetImagePipelineExecutionsExecutionArrayOutput) Index(i pulumi.IntInput) GetImagePipelineExecutionsExecutionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetImagePipelineExecutionsExecution {
+		return vs[0].([]GetImagePipelineExecutionsExecution)[vs[1].(int)]
+	}).(GetImagePipelineExecutionsExecutionOutput)
+}
+
 type GetImagesImage struct {
 	// The image architecture. Valid values: `i386`, `x8664`, `arm64`.
 	Architecture string `pulumi:"architecture"`
-	// The creation time.
+	// (String) The creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// The description of the image.
+	// (String) The description of the image.
 	Description string `pulumi:"description"`
-	// A `diskDeviceMappings` block as defined below. Description of the system with disks and snapshots under the image.
+	// A list of disk device mappings.
 	DiskDeviceMappings []GetImagesImageDiskDeviceMapping `pulumi:"diskDeviceMappings"`
-	// The ID of the image.
+	// (String) The ID of the image.
 	Id string `pulumi:"id"`
 	// The ID of the image.
 	ImageId string `pulumi:"imageId"`
-	// The alias of the image owner.
+	// (String) The alias of the image owner.
 	ImageOwnerAlias string `pulumi:"imageOwnerAlias"`
-	// Version of the image.
+	// (String) Version of the image.
 	ImageVersion string `pulumi:"imageVersion"`
-	IsCopied     bool   `pulumi:"isCopied"`
+	// (Bool) Whether the image is copied.
+	IsCopied bool `pulumi:"isCopied"`
+	// (String) Whether the image is shared by the current user.
 	IsSelfShared string `pulumi:"isSelfShared"`
-	// Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+	// (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
 	IsSubscribed bool `pulumi:"isSubscribed"`
 	// Specifies whether the image can be used on I/O optimized instances.
-	IsSupportIoOptimized bool   `pulumi:"isSupportIoOptimized"`
-	Name                 string `pulumi:"name"`
-	// The display Chinese name of the OS.
+	IsSupportIoOptimized bool `pulumi:"isSupportIoOptimized"`
+	// (String) The name of the image.
+	Name string `pulumi:"name"`
+	// (String) The display Chinese name of the OS.
 	OsName string `pulumi:"osName"`
-	// The english name of the OS.
+	// (String) The english name of the OS.
 	OsNameEn string `pulumi:"osNameEn"`
 	// The operating system type of the image. Valid values: `windows` and `linux`.
-	OsType   string `pulumi:"osType"`
+	OsType string `pulumi:"osType"`
+	// (String) The platform of the image.
 	Platform string `pulumi:"platform"`
-	// The product code of the image on the image market.
+	// (String) The product code of the image on the image market.
 	ProductCode string `pulumi:"productCode"`
-	// Progress of image creation, presented in percentages.
+	// (String) Progress of image creation, presented in percentages.
 	Progress string `pulumi:"progress"`
-	// The size of the created disk.
-	Size  int    `pulumi:"size"`
+	// (String) The size of the created disk.
+	Size int `pulumi:"size"`
+	// (String) The state of the image.
 	State string `pulumi:"state"`
 	// The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:
 	// - `Creating`: The image is being created.
@@ -14443,40 +16970,45 @@ type GetImagesImageInput interface {
 type GetImagesImageArgs struct {
 	// The image architecture. Valid values: `i386`, `x8664`, `arm64`.
 	Architecture pulumi.StringInput `pulumi:"architecture"`
-	// The creation time.
+	// (String) The creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The description of the image.
+	// (String) The description of the image.
 	Description pulumi.StringInput `pulumi:"description"`
-	// A `diskDeviceMappings` block as defined below. Description of the system with disks and snapshots under the image.
+	// A list of disk device mappings.
 	DiskDeviceMappings GetImagesImageDiskDeviceMappingArrayInput `pulumi:"diskDeviceMappings"`
-	// The ID of the image.
+	// (String) The ID of the image.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The alias of the image owner.
+	// (String) The alias of the image owner.
 	ImageOwnerAlias pulumi.StringInput `pulumi:"imageOwnerAlias"`
-	// Version of the image.
+	// (String) Version of the image.
 	ImageVersion pulumi.StringInput `pulumi:"imageVersion"`
-	IsCopied     pulumi.BoolInput   `pulumi:"isCopied"`
+	// (Bool) Whether the image is copied.
+	IsCopied pulumi.BoolInput `pulumi:"isCopied"`
+	// (String) Whether the image is shared by the current user.
 	IsSelfShared pulumi.StringInput `pulumi:"isSelfShared"`
-	// Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+	// (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
 	IsSubscribed pulumi.BoolInput `pulumi:"isSubscribed"`
 	// Specifies whether the image can be used on I/O optimized instances.
-	IsSupportIoOptimized pulumi.BoolInput   `pulumi:"isSupportIoOptimized"`
-	Name                 pulumi.StringInput `pulumi:"name"`
-	// The display Chinese name of the OS.
+	IsSupportIoOptimized pulumi.BoolInput `pulumi:"isSupportIoOptimized"`
+	// (String) The name of the image.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The display Chinese name of the OS.
 	OsName pulumi.StringInput `pulumi:"osName"`
-	// The english name of the OS.
+	// (String) The english name of the OS.
 	OsNameEn pulumi.StringInput `pulumi:"osNameEn"`
 	// The operating system type of the image. Valid values: `windows` and `linux`.
-	OsType   pulumi.StringInput `pulumi:"osType"`
+	OsType pulumi.StringInput `pulumi:"osType"`
+	// (String) The platform of the image.
 	Platform pulumi.StringInput `pulumi:"platform"`
-	// The product code of the image on the image market.
+	// (String) The product code of the image on the image market.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// Progress of image creation, presented in percentages.
+	// (String) Progress of image creation, presented in percentages.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The size of the created disk.
-	Size  pulumi.IntInput    `pulumi:"size"`
+	// (String) The size of the created disk.
+	Size pulumi.IntInput `pulumi:"size"`
+	// (String) The state of the image.
 	State pulumi.StringInput `pulumi:"state"`
 	// The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:
 	// - `Creating`: The image is being created.
@@ -14548,22 +17080,22 @@ func (o GetImagesImageOutput) Architecture() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Architecture }).(pulumi.StringOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o GetImagesImageOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The description of the image.
+// (String) The description of the image.
 func (o GetImagesImageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A `diskDeviceMappings` block as defined below. Description of the system with disks and snapshots under the image.
+// A list of disk device mappings.
 func (o GetImagesImageOutput) DiskDeviceMappings() GetImagesImageDiskDeviceMappingArrayOutput {
 	return o.ApplyT(func(v GetImagesImage) []GetImagesImageDiskDeviceMapping { return v.DiskDeviceMappings }).(GetImagesImageDiskDeviceMappingArrayOutput)
 }
 
-// The ID of the image.
+// (String) The ID of the image.
 func (o GetImagesImageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -14573,25 +17105,27 @@ func (o GetImagesImageOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The alias of the image owner.
+// (String) The alias of the image owner.
 func (o GetImagesImageOutput) ImageOwnerAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageOwnerAlias }).(pulumi.StringOutput)
 }
 
-// Version of the image.
+// (String) Version of the image.
 func (o GetImagesImageOutput) ImageVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageVersion }).(pulumi.StringOutput)
 }
 
+// (Bool) Whether the image is copied.
 func (o GetImagesImageOutput) IsCopied() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetImagesImage) bool { return v.IsCopied }).(pulumi.BoolOutput)
 }
 
+// (String) Whether the image is shared by the current user.
 func (o GetImagesImageOutput) IsSelfShared() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.IsSelfShared }).(pulumi.StringOutput)
 }
 
-// Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+// (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
 func (o GetImagesImageOutput) IsSubscribed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetImagesImage) bool { return v.IsSubscribed }).(pulumi.BoolOutput)
 }
@@ -14601,16 +17135,17 @@ func (o GetImagesImageOutput) IsSupportIoOptimized() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetImagesImage) bool { return v.IsSupportIoOptimized }).(pulumi.BoolOutput)
 }
 
+// (String) The name of the image.
 func (o GetImagesImageOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The display Chinese name of the OS.
+// (String) The display Chinese name of the OS.
 func (o GetImagesImageOutput) OsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.OsName }).(pulumi.StringOutput)
 }
 
-// The english name of the OS.
+// (String) The english name of the OS.
 func (o GetImagesImageOutput) OsNameEn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.OsNameEn }).(pulumi.StringOutput)
 }
@@ -14620,25 +17155,27 @@ func (o GetImagesImageOutput) OsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.OsType }).(pulumi.StringOutput)
 }
 
+// (String) The platform of the image.
 func (o GetImagesImageOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Platform }).(pulumi.StringOutput)
 }
 
-// The product code of the image on the image market.
+// (String) The product code of the image on the image market.
 func (o GetImagesImageOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// Progress of image creation, presented in percentages.
+// (String) Progress of image creation, presented in percentages.
 func (o GetImagesImageOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The size of the created disk.
+// (String) The size of the created disk.
 func (o GetImagesImageOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetImagesImage) int { return v.Size }).(pulumi.IntOutput)
 }
 
+// (String) The state of the image.
 func (o GetImagesImageOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.State }).(pulumi.StringOutput)
 }
@@ -14685,9 +17222,9 @@ func (o GetImagesImageArrayOutput) Index(i pulumi.IntInput) GetImagesImageOutput
 }
 
 type GetImagesImageDiskDeviceMapping struct {
-	// The device information of the created disk: such as /dev/xvdb.
+	// (String) The device information of the created disk: such as /dev/xvdb.
 	Device string `pulumi:"device"`
-	// The size of the created disk.
+	// (String) The size of the created disk.
 	Size string `pulumi:"size"`
 	// The ID of the snapshot used to create the custom image.
 	SnapshotId string `pulumi:"snapshotId"`
@@ -14705,9 +17242,9 @@ type GetImagesImageDiskDeviceMappingInput interface {
 }
 
 type GetImagesImageDiskDeviceMappingArgs struct {
-	// The device information of the created disk: such as /dev/xvdb.
+	// (String) The device information of the created disk: such as /dev/xvdb.
 	Device pulumi.StringInput `pulumi:"device"`
-	// The size of the created disk.
+	// (String) The size of the created disk.
 	Size pulumi.StringInput `pulumi:"size"`
 	// The ID of the snapshot used to create the custom image.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
@@ -14764,12 +17301,12 @@ func (o GetImagesImageDiskDeviceMappingOutput) ToGetImagesImageDiskDeviceMapping
 	return o
 }
 
-// The device information of the created disk: such as /dev/xvdb.
+// (String) The device information of the created disk: such as /dev/xvdb.
 func (o GetImagesImageDiskDeviceMappingOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImageDiskDeviceMapping) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// The size of the created disk.
+// (String) The size of the created disk.
 func (o GetImagesImageDiskDeviceMappingOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImageDiskDeviceMapping) string { return v.Size }).(pulumi.StringOutput)
 }
@@ -14802,9 +17339,9 @@ func (o GetImagesImageDiskDeviceMappingArrayOutput) Index(i pulumi.IntInput) Get
 type GetInstanceTypeFamiliesFamily struct {
 	// The generation of the instance type family, Valid values: `ecs-1`, `ecs-2`, `ecs-3`, `ecs-4`, `ecs-5`, `ecs-6`. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.htm).
 	Generation string `pulumi:"generation"`
-	// ID of the instance type family.
+	// (String) ID of the instance type family.
 	Id string `pulumi:"id"`
-	// A list of Zone to launch the instance.
+	// (List) A list of Zone to launch the instance.
 	ZoneIds []string `pulumi:"zoneIds"`
 }
 
@@ -14822,9 +17359,9 @@ type GetInstanceTypeFamiliesFamilyInput interface {
 type GetInstanceTypeFamiliesFamilyArgs struct {
 	// The generation of the instance type family, Valid values: `ecs-1`, `ecs-2`, `ecs-3`, `ecs-4`, `ecs-5`, `ecs-6`. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.htm).
 	Generation pulumi.StringInput `pulumi:"generation"`
-	// ID of the instance type family.
+	// (String) ID of the instance type family.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of Zone to launch the instance.
+	// (List) A list of Zone to launch the instance.
 	ZoneIds pulumi.StringArrayInput `pulumi:"zoneIds"`
 }
 
@@ -14884,12 +17421,12 @@ func (o GetInstanceTypeFamiliesFamilyOutput) Generation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesFamily) string { return v.Generation }).(pulumi.StringOutput)
 }
 
-// ID of the instance type family.
+// (String) ID of the instance type family.
 func (o GetInstanceTypeFamiliesFamilyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesFamily) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Zone to launch the instance.
+// (List) A list of Zone to launch the instance.
 func (o GetInstanceTypeFamiliesFamilyOutput) ZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesFamily) []string { return v.ZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -14915,7 +17452,7 @@ func (o GetInstanceTypeFamiliesFamilyArrayOutput) Index(i pulumi.IntInput) GetIn
 }
 
 type GetInstanceTypesInstanceType struct {
-	// List of availability zones that support the instance type.
+	// (List) List of availability zones that support the instance type.
 	AvailabilityZones []string `pulumi:"availabilityZones"`
 	// A list of the burstable instance attribution.
 	BurstableInstances []GetInstanceTypesInstanceTypeBurstableInstance `pulumi:"burstableInstances"`
@@ -14923,33 +17460,33 @@ type GetInstanceTypesInstanceType struct {
 	CpuCoreCount int `pulumi:"cpuCoreCount"`
 	// Filter the result whose network interface number is no more than `eniAmount`.
 	EniAmount int `pulumi:"eniAmount"`
-	// (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+	// (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
 	EniIpv6AddressQuantity int `pulumi:"eniIpv6AddressQuantity"`
-	// (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+	// (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
 	EniPrivateIpAddressQuantity int `pulumi:"eniPrivateIpAddressQuantity"`
-	// (Available since v1.239.0) The maximum number of ENIs per instance.
+	// (Int, Available since v1.239.0) The maximum number of ENIs per instance.
 	EniQuantity int `pulumi:"eniQuantity"`
-	// The instance type family.
+	// (String) The instance type family.
 	Family string `pulumi:"family"`
-	// A list of GPU attributes of an instance type:
+	// A list of GPU attributes of an instance type.
 	Gpus []GetInstanceTypesInstanceTypeGpus `pulumi:"gpus"`
-	// ID of the instance type.
+	// (String) ID of the instance type.
 	Id string `pulumi:"id"`
 	// A list of local storage of an instance type.
 	LocalStorages []GetInstanceTypesInstanceTypeLocalStorage `pulumi:"localStorages"`
-	// (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+	// (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
 	MaximumQueueNumberPerEni int `pulumi:"maximumQueueNumberPerEni"`
 	// Filter the results to a specific memory size in GB.
 	MemorySize float64 `pulumi:"memorySize"`
-	// Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+	// (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
 	NvmeSupport string `pulumi:"nvmeSupport"`
-	// The price of instance type. **Note:** `price` takes effect only if `sortedBy` is set to `Price`.
+	// (String) The price of instance type.
 	Price string `pulumi:"price"`
-	// (Available since v1.239.0) The default number of queues per primary ENI.
+	// (Int, Available since v1.239.0) The default number of queues per primary ENI.
 	PrimaryEniQueueNumber int `pulumi:"primaryEniQueueNumber"`
-	// (Available since v1.239.0) The default number of queues per secondary ENI.
+	// (Int, Available since v1.239.0) The default number of queues per secondary ENI.
 	SecondaryEniQueueNumber int `pulumi:"secondaryEniQueueNumber"`
-	// (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+	// (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
 	TotalEniQueueQuantity int `pulumi:"totalEniQueueQuantity"`
 }
 
@@ -14965,7 +17502,7 @@ type GetInstanceTypesInstanceTypeInput interface {
 }
 
 type GetInstanceTypesInstanceTypeArgs struct {
-	// List of availability zones that support the instance type.
+	// (List) List of availability zones that support the instance type.
 	AvailabilityZones pulumi.StringArrayInput `pulumi:"availabilityZones"`
 	// A list of the burstable instance attribution.
 	BurstableInstances GetInstanceTypesInstanceTypeBurstableInstanceArrayInput `pulumi:"burstableInstances"`
@@ -14973,33 +17510,33 @@ type GetInstanceTypesInstanceTypeArgs struct {
 	CpuCoreCount pulumi.IntInput `pulumi:"cpuCoreCount"`
 	// Filter the result whose network interface number is no more than `eniAmount`.
 	EniAmount pulumi.IntInput `pulumi:"eniAmount"`
-	// (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+	// (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
 	EniIpv6AddressQuantity pulumi.IntInput `pulumi:"eniIpv6AddressQuantity"`
-	// (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+	// (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
 	EniPrivateIpAddressQuantity pulumi.IntInput `pulumi:"eniPrivateIpAddressQuantity"`
-	// (Available since v1.239.0) The maximum number of ENIs per instance.
+	// (Int, Available since v1.239.0) The maximum number of ENIs per instance.
 	EniQuantity pulumi.IntInput `pulumi:"eniQuantity"`
-	// The instance type family.
+	// (String) The instance type family.
 	Family pulumi.StringInput `pulumi:"family"`
-	// A list of GPU attributes of an instance type:
+	// A list of GPU attributes of an instance type.
 	Gpus GetInstanceTypesInstanceTypeGpusArrayInput `pulumi:"gpus"`
-	// ID of the instance type.
+	// (String) ID of the instance type.
 	Id pulumi.StringInput `pulumi:"id"`
 	// A list of local storage of an instance type.
 	LocalStorages GetInstanceTypesInstanceTypeLocalStorageArrayInput `pulumi:"localStorages"`
-	// (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+	// (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
 	MaximumQueueNumberPerEni pulumi.IntInput `pulumi:"maximumQueueNumberPerEni"`
 	// Filter the results to a specific memory size in GB.
 	MemorySize pulumi.Float64Input `pulumi:"memorySize"`
-	// Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+	// (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
 	NvmeSupport pulumi.StringInput `pulumi:"nvmeSupport"`
-	// The price of instance type. **Note:** `price` takes effect only if `sortedBy` is set to `Price`.
+	// (String) The price of instance type.
 	Price pulumi.StringInput `pulumi:"price"`
-	// (Available since v1.239.0) The default number of queues per primary ENI.
+	// (Int, Available since v1.239.0) The default number of queues per primary ENI.
 	PrimaryEniQueueNumber pulumi.IntInput `pulumi:"primaryEniQueueNumber"`
-	// (Available since v1.239.0) The default number of queues per secondary ENI.
+	// (Int, Available since v1.239.0) The default number of queues per secondary ENI.
 	SecondaryEniQueueNumber pulumi.IntInput `pulumi:"secondaryEniQueueNumber"`
-	// (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+	// (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
 	TotalEniQueueQuantity pulumi.IntInput `pulumi:"totalEniQueueQuantity"`
 }
 
@@ -15054,7 +17591,7 @@ func (o GetInstanceTypesInstanceTypeOutput) ToGetInstanceTypesInstanceTypeOutput
 	return o
 }
 
-// List of availability zones that support the instance type.
+// (List) List of availability zones that support the instance type.
 func (o GetInstanceTypesInstanceTypeOutput) AvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) []string { return v.AvailabilityZones }).(pulumi.StringArrayOutput)
 }
@@ -15076,32 +17613,32 @@ func (o GetInstanceTypesInstanceTypeOutput) EniAmount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.EniAmount }).(pulumi.IntOutput)
 }
 
-// (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+// (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
 func (o GetInstanceTypesInstanceTypeOutput) EniIpv6AddressQuantity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.EniIpv6AddressQuantity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+// (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
 func (o GetInstanceTypesInstanceTypeOutput) EniPrivateIpAddressQuantity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.EniPrivateIpAddressQuantity }).(pulumi.IntOutput)
 }
 
-// (Available since v1.239.0) The maximum number of ENIs per instance.
+// (Int, Available since v1.239.0) The maximum number of ENIs per instance.
 func (o GetInstanceTypesInstanceTypeOutput) EniQuantity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.EniQuantity }).(pulumi.IntOutput)
 }
 
-// The instance type family.
+// (String) The instance type family.
 func (o GetInstanceTypesInstanceTypeOutput) Family() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.Family }).(pulumi.StringOutput)
 }
 
-// A list of GPU attributes of an instance type:
+// A list of GPU attributes of an instance type.
 func (o GetInstanceTypesInstanceTypeOutput) Gpus() GetInstanceTypesInstanceTypeGpusArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) []GetInstanceTypesInstanceTypeGpus { return v.Gpus }).(GetInstanceTypesInstanceTypeGpusArrayOutput)
 }
 
-// ID of the instance type.
+// (String) ID of the instance type.
 func (o GetInstanceTypesInstanceTypeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -15113,7 +17650,7 @@ func (o GetInstanceTypesInstanceTypeOutput) LocalStorages() GetInstanceTypesInst
 	}).(GetInstanceTypesInstanceTypeLocalStorageArrayOutput)
 }
 
-// (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+// (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
 func (o GetInstanceTypesInstanceTypeOutput) MaximumQueueNumberPerEni() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.MaximumQueueNumberPerEni }).(pulumi.IntOutput)
 }
@@ -15123,27 +17660,27 @@ func (o GetInstanceTypesInstanceTypeOutput) MemorySize() pulumi.Float64Output {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) float64 { return v.MemorySize }).(pulumi.Float64Output)
 }
 
-// Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+// (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
 func (o GetInstanceTypesInstanceTypeOutput) NvmeSupport() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.NvmeSupport }).(pulumi.StringOutput)
 }
 
-// The price of instance type. **Note:** `price` takes effect only if `sortedBy` is set to `Price`.
+// (String) The price of instance type.
 func (o GetInstanceTypesInstanceTypeOutput) Price() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.Price }).(pulumi.StringOutput)
 }
 
-// (Available since v1.239.0) The default number of queues per primary ENI.
+// (Int, Available since v1.239.0) The default number of queues per primary ENI.
 func (o GetInstanceTypesInstanceTypeOutput) PrimaryEniQueueNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.PrimaryEniQueueNumber }).(pulumi.IntOutput)
 }
 
-// (Available since v1.239.0) The default number of queues per secondary ENI.
+// (Int, Available since v1.239.0) The default number of queues per secondary ENI.
 func (o GetInstanceTypesInstanceTypeOutput) SecondaryEniQueueNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.SecondaryEniQueueNumber }).(pulumi.IntOutput)
 }
 
-// (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+// (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
 func (o GetInstanceTypesInstanceTypeOutput) TotalEniQueueQuantity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.TotalEniQueueQuantity }).(pulumi.IntOutput)
 }
@@ -15169,9 +17706,9 @@ func (o GetInstanceTypesInstanceTypeArrayOutput) Index(i pulumi.IntInput) GetIns
 }
 
 type GetInstanceTypesInstanceTypeBurstableInstance struct {
-	// The compute performance benchmark CPU credit of a burstable instance.
+	// (String) The compute performance benchmark CPU credit of a burstable instance.
 	BaselineCredit string `pulumi:"baselineCredit"`
-	// The initial CPU credit of a burstable instance.
+	// (String) The initial CPU credit of a burstable instance.
 	InitialCredit string `pulumi:"initialCredit"`
 }
 
@@ -15187,9 +17724,9 @@ type GetInstanceTypesInstanceTypeBurstableInstanceInput interface {
 }
 
 type GetInstanceTypesInstanceTypeBurstableInstanceArgs struct {
-	// The compute performance benchmark CPU credit of a burstable instance.
+	// (String) The compute performance benchmark CPU credit of a burstable instance.
 	BaselineCredit pulumi.StringInput `pulumi:"baselineCredit"`
-	// The initial CPU credit of a burstable instance.
+	// (String) The initial CPU credit of a burstable instance.
 	InitialCredit pulumi.StringInput `pulumi:"initialCredit"`
 }
 
@@ -15244,12 +17781,12 @@ func (o GetInstanceTypesInstanceTypeBurstableInstanceOutput) ToGetInstanceTypesI
 	return o
 }
 
-// The compute performance benchmark CPU credit of a burstable instance.
+// (String) The compute performance benchmark CPU credit of a burstable instance.
 func (o GetInstanceTypesInstanceTypeBurstableInstanceOutput) BaselineCredit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeBurstableInstance) string { return v.BaselineCredit }).(pulumi.StringOutput)
 }
 
-// The initial CPU credit of a burstable instance.
+// (String) The initial CPU credit of a burstable instance.
 func (o GetInstanceTypesInstanceTypeBurstableInstanceOutput) InitialCredit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeBurstableInstance) string { return v.InitialCredit }).(pulumi.StringOutput)
 }
@@ -15275,9 +17812,9 @@ func (o GetInstanceTypesInstanceTypeBurstableInstanceArrayOutput) Index(i pulumi
 }
 
 type GetInstanceTypesInstanceTypeGpus struct {
-	// The number of local storage devices that an instance has been attached to.
+	// (String) The number of local storage devices that an instance has been attached to.
 	Amount string `pulumi:"amount"`
-	// The category of local storage that an instance has been attached to.
+	// (String) The category of local storage that an instance has been attached to.
 	Category string `pulumi:"category"`
 }
 
@@ -15293,9 +17830,9 @@ type GetInstanceTypesInstanceTypeGpusInput interface {
 }
 
 type GetInstanceTypesInstanceTypeGpusArgs struct {
-	// The number of local storage devices that an instance has been attached to.
+	// (String) The number of local storage devices that an instance has been attached to.
 	Amount pulumi.StringInput `pulumi:"amount"`
-	// The category of local storage that an instance has been attached to.
+	// (String) The category of local storage that an instance has been attached to.
 	Category pulumi.StringInput `pulumi:"category"`
 }
 
@@ -15350,12 +17887,12 @@ func (o GetInstanceTypesInstanceTypeGpusOutput) ToGetInstanceTypesInstanceTypeGp
 	return o
 }
 
-// The number of local storage devices that an instance has been attached to.
+// (String) The number of local storage devices that an instance has been attached to.
 func (o GetInstanceTypesInstanceTypeGpusOutput) Amount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeGpus) string { return v.Amount }).(pulumi.StringOutput)
 }
 
-// The category of local storage that an instance has been attached to.
+// (String) The category of local storage that an instance has been attached to.
 func (o GetInstanceTypesInstanceTypeGpusOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeGpus) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -15381,11 +17918,11 @@ func (o GetInstanceTypesInstanceTypeGpusArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstanceTypesInstanceTypeLocalStorage struct {
-	// The number of local storage devices that an instance has been attached to.
+	// (String) The number of local storage devices that an instance has been attached to.
 	Amount string `pulumi:"amount"`
-	// The capacity of a local storage in GB.
+	// (String) The capacity of a local storage in GB.
 	Capacity string `pulumi:"capacity"`
-	// The category of local storage that an instance has been attached to.
+	// (String) The category of local storage that an instance has been attached to.
 	Category string `pulumi:"category"`
 }
 
@@ -15401,11 +17938,11 @@ type GetInstanceTypesInstanceTypeLocalStorageInput interface {
 }
 
 type GetInstanceTypesInstanceTypeLocalStorageArgs struct {
-	// The number of local storage devices that an instance has been attached to.
+	// (String) The number of local storage devices that an instance has been attached to.
 	Amount pulumi.StringInput `pulumi:"amount"`
-	// The capacity of a local storage in GB.
+	// (String) The capacity of a local storage in GB.
 	Capacity pulumi.StringInput `pulumi:"capacity"`
-	// The category of local storage that an instance has been attached to.
+	// (String) The category of local storage that an instance has been attached to.
 	Category pulumi.StringInput `pulumi:"category"`
 }
 
@@ -15460,17 +17997,17 @@ func (o GetInstanceTypesInstanceTypeLocalStorageOutput) ToGetInstanceTypesInstan
 	return o
 }
 
-// The number of local storage devices that an instance has been attached to.
+// (String) The number of local storage devices that an instance has been attached to.
 func (o GetInstanceTypesInstanceTypeLocalStorageOutput) Amount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeLocalStorage) string { return v.Amount }).(pulumi.StringOutput)
 }
 
-// The capacity of a local storage in GB.
+// (String) The capacity of a local storage in GB.
 func (o GetInstanceTypesInstanceTypeLocalStorageOutput) Capacity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeLocalStorage) string { return v.Capacity }).(pulumi.StringOutput)
 }
 
-// The category of local storage that an instance has been attached to.
+// (String) The category of local storage that an instance has been attached to.
 func (o GetInstanceTypesInstanceTypeLocalStorageOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceTypeLocalStorage) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -15498,47 +18035,48 @@ func (o GetInstanceTypesInstanceTypeLocalStorageArrayOutput) Index(i pulumi.IntI
 type GetInstancesInstance struct {
 	// Availability zone where instances are located.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// Instance description.
+	// (String) Instance description.
 	Description string `pulumi:"description"`
 	// Description of the attached disks.
 	DiskDeviceMappings []GetInstancesInstanceDiskDeviceMapping `pulumi:"diskDeviceMappings"`
-	// EIP address the VPC instance is using.
+	// (String) EIP address the VPC instance is using.
 	Eip string `pulumi:"eip"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id string `pulumi:"id"`
 	// The image ID of some ECS instance used.
 	ImageId string `pulumi:"imageId"`
-	// Instance charge type.
+	// (String) Instance charge type.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
-	// Instance type.
+	// (String) Instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// Instance network charge type.
+	// (String) Instance network charge type.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// Max output bandwidth for internet.
+	// (Int) Max output bandwidth for internet.
 	InternetMaxBandwidthOut int `pulumi:"internetMaxBandwidthOut"`
-	// Key pair the instance is using.
+	// (String) Key pair the instance is using.
 	KeyName string `pulumi:"keyName"`
-	// Instance name.
+	// (String) Instance name.
 	Name string `pulumi:"name"`
-	// Instance private IP address.
+	// (String) Instance private IP address.
 	PrivateIp string `pulumi:"privateIp"`
-	// Instance public IP address.
+	// (String) Instance public IP address.
 	PublicIp string `pulumi:"publicIp"`
 	// The RAM role name which the instance attaches.
 	RamRoleName string `pulumi:"ramRoleName"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId string `pulumi:"regionId"`
 	// The ID of resource group which the instance belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// List of security group IDs the instance belongs to.
+	// (List) List of security group IDs the instance belongs to.
 	SecurityGroups []string `pulumi:"securityGroups"`
-	// Spot strategy the instance is using.
+	// (String) Spot strategy the instance is using.
 	SpotStrategy string `pulumi:"spotStrategy"`
-	// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+	// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
 	Status string `pulumi:"status"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -15583,47 +18121,48 @@ type GetInstancesInstanceInput interface {
 type GetInstancesInstanceArgs struct {
 	// Availability zone where instances are located.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Instance description.
+	// (String) Instance description.
 	Description pulumi.StringInput `pulumi:"description"`
 	// Description of the attached disks.
 	DiskDeviceMappings GetInstancesInstanceDiskDeviceMappingArrayInput `pulumi:"diskDeviceMappings"`
-	// EIP address the VPC instance is using.
+	// (String) EIP address the VPC instance is using.
 	Eip pulumi.StringInput `pulumi:"eip"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The image ID of some ECS instance used.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// Instance charge type.
+	// (String) Instance charge type.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
-	// Instance type.
+	// (String) Instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Instance network charge type.
+	// (String) Instance network charge type.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// Max output bandwidth for internet.
+	// (Int) Max output bandwidth for internet.
 	InternetMaxBandwidthOut pulumi.IntInput `pulumi:"internetMaxBandwidthOut"`
-	// Key pair the instance is using.
+	// (String) Key pair the instance is using.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// Instance name.
+	// (String) Instance name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Instance private IP address.
+	// (String) Instance private IP address.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// Instance public IP address.
+	// (String) Instance public IP address.
 	PublicIp pulumi.StringInput `pulumi:"publicIp"`
 	// The RAM role name which the instance attaches.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The ID of resource group which the instance belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// List of security group IDs the instance belongs to.
+	// (List) List of security group IDs the instance belongs to.
 	SecurityGroups pulumi.StringArrayInput `pulumi:"securityGroups"`
-	// Spot strategy the instance is using.
+	// (String) Spot strategy the instance is using.
 	SpotStrategy pulumi.StringInput `pulumi:"spotStrategy"`
-	// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+	// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -15710,12 +18249,12 @@ func (o GetInstancesInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// Instance creation time.
+// (String) Instance creation time.
 func (o GetInstancesInstanceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Instance description.
+// (String) Instance description.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -15725,12 +18264,12 @@ func (o GetInstancesInstanceOutput) DiskDeviceMappings() GetInstancesInstanceDis
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceDiskDeviceMapping { return v.DiskDeviceMappings }).(GetInstancesInstanceDiskDeviceMappingArrayOutput)
 }
 
-// EIP address the VPC instance is using.
+// (String) EIP address the VPC instance is using.
 func (o GetInstancesInstanceOutput) Eip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Eip }).(pulumi.StringOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -15740,42 +18279,42 @@ func (o GetInstancesInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// Instance charge type.
+// (String) Instance charge type.
 func (o GetInstancesInstanceOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// Instance type.
+// (String) Instance type.
 func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Instance network charge type.
+// (String) Instance network charge type.
 func (o GetInstancesInstanceOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// Max output bandwidth for internet.
+// (Int) Max output bandwidth for internet.
 func (o GetInstancesInstanceOutput) InternetMaxBandwidthOut() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InternetMaxBandwidthOut }).(pulumi.IntOutput)
 }
 
-// Key pair the instance is using.
+// (String) Key pair the instance is using.
 func (o GetInstancesInstanceOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// Instance name.
+// (String) Instance name.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Instance private IP address.
+// (String) Instance private IP address.
 func (o GetInstancesInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// Instance public IP address.
+// (String) Instance public IP address.
 func (o GetInstancesInstanceOutput) PublicIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PublicIp }).(pulumi.StringOutput)
 }
@@ -15785,7 +18324,7 @@ func (o GetInstancesInstanceOutput) RamRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RamRoleName }).(pulumi.StringOutput)
 }
 
-// Region ID the instance belongs to.
+// (String) Region ID the instance belongs to.
 func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -15795,22 +18334,23 @@ func (o GetInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// List of security group IDs the instance belongs to.
+// (List) List of security group IDs the instance belongs to.
 func (o GetInstancesInstanceOutput) SecurityGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.SecurityGroups }).(pulumi.StringArrayOutput)
 }
 
-// Spot strategy the instance is using.
+// (String) Spot strategy the instance is using.
 func (o GetInstancesInstanceOutput) SpotStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SpotStrategy }).(pulumi.StringOutput)
 }
 
-// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // A map of tags assigned to the ECS instances. It must be in the format:
+//
 // ```go
 // package main
 //
@@ -15872,17 +18412,17 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInstancesInstanceDiskDeviceMapping struct {
-	// Cloud disk category.
+	// (String) Cloud disk category.
 	Category string `pulumi:"category"`
-	// Device information of the created disk: such as /dev/xvdb.
+	// (String) Device information of the created disk: such as /dev/xvdb.
 	Device string `pulumi:"device"`
-	// The ID of the Disk.
+	// (String) The ID of the Disk.
 	DiskId string `pulumi:"diskId"`
-	// The name of the Disk.
+	// (String) The name of the Disk.
 	DiskName string `pulumi:"diskName"`
-	// Size of the created disk.
+	// (Int) Size of the created disk.
 	Size int `pulumi:"size"`
-	// Cloud disk type: system disk or data disk.
+	// (String) Cloud disk type: system disk or data disk.
 	Type string `pulumi:"type"`
 }
 
@@ -15898,17 +18438,17 @@ type GetInstancesInstanceDiskDeviceMappingInput interface {
 }
 
 type GetInstancesInstanceDiskDeviceMappingArgs struct {
-	// Cloud disk category.
+	// (String) Cloud disk category.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Device information of the created disk: such as /dev/xvdb.
+	// (String) Device information of the created disk: such as /dev/xvdb.
 	Device pulumi.StringInput `pulumi:"device"`
-	// The ID of the Disk.
+	// (String) The ID of the Disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The name of the Disk.
+	// (String) The name of the Disk.
 	DiskName pulumi.StringInput `pulumi:"diskName"`
-	// Size of the created disk.
+	// (Int) Size of the created disk.
 	Size pulumi.IntInput `pulumi:"size"`
-	// Cloud disk type: system disk or data disk.
+	// (String) Cloud disk type: system disk or data disk.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -15963,32 +18503,32 @@ func (o GetInstancesInstanceDiskDeviceMappingOutput) ToGetInstancesInstanceDiskD
 	return o
 }
 
-// Cloud disk category.
+// (String) Cloud disk category.
 func (o GetInstancesInstanceDiskDeviceMappingOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceDiskDeviceMapping) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Device information of the created disk: such as /dev/xvdb.
+// (String) Device information of the created disk: such as /dev/xvdb.
 func (o GetInstancesInstanceDiskDeviceMappingOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceDiskDeviceMapping) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// The ID of the Disk.
+// (String) The ID of the Disk.
 func (o GetInstancesInstanceDiskDeviceMappingOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceDiskDeviceMapping) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The name of the Disk.
+// (String) The name of the Disk.
 func (o GetInstancesInstanceDiskDeviceMappingOutput) DiskName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceDiskDeviceMapping) string { return v.DiskName }).(pulumi.StringOutput)
 }
 
-// Size of the created disk.
+// (Int) Size of the created disk.
 func (o GetInstancesInstanceDiskDeviceMappingOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstanceDiskDeviceMapping) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// Cloud disk type: system disk or data disk.
+// (String) Cloud disk type: system disk or data disk.
 func (o GetInstancesInstanceDiskDeviceMappingOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceDiskDeviceMapping) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -16016,12 +18556,13 @@ func (o GetInstancesInstanceDiskDeviceMappingArrayOutput) Index(i pulumi.IntInpu
 type GetKeyPairsKeyPair struct {
 	// A finger print used to retrieve specified key pair.
 	FingerPrint string `pulumi:"fingerPrint"`
-	// ID of the key pair.
+	// (String) ID of the key pair.
 	Id string `pulumi:"id"`
-	// A list of ECS instances that has been bound this key pair.
+	// A list of ECS instances bound to this key pair.
 	Instances []GetKeyPairsKeyPairInstance `pulumi:"instances"`
-	// Name of the key pair.
-	KeyName     string `pulumi:"keyName"`
+	// (String) The key name.
+	KeyName string `pulumi:"keyName"`
+	// (String) Name of the key pair.
 	KeyPairName string `pulumi:"keyPairName"`
 	// The Id of resource group which the key pair belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -16043,12 +18584,13 @@ type GetKeyPairsKeyPairInput interface {
 type GetKeyPairsKeyPairArgs struct {
 	// A finger print used to retrieve specified key pair.
 	FingerPrint pulumi.StringInput `pulumi:"fingerPrint"`
-	// ID of the key pair.
+	// (String) ID of the key pair.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of ECS instances that has been bound this key pair.
+	// A list of ECS instances bound to this key pair.
 	Instances GetKeyPairsKeyPairInstanceArrayInput `pulumi:"instances"`
-	// Name of the key pair.
-	KeyName     pulumi.StringInput `pulumi:"keyName"`
+	// (String) The key name.
+	KeyName pulumi.StringInput `pulumi:"keyName"`
+	// (String) Name of the key pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
 	// The Id of resource group which the key pair belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -16112,21 +18654,22 @@ func (o GetKeyPairsKeyPairOutput) FingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPair) string { return v.FingerPrint }).(pulumi.StringOutput)
 }
 
-// ID of the key pair.
+// (String) ID of the key pair.
 func (o GetKeyPairsKeyPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPair) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of ECS instances that has been bound this key pair.
+// A list of ECS instances bound to this key pair.
 func (o GetKeyPairsKeyPairOutput) Instances() GetKeyPairsKeyPairInstanceArrayOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPair) []GetKeyPairsKeyPairInstance { return v.Instances }).(GetKeyPairsKeyPairInstanceArrayOutput)
 }
 
-// Name of the key pair.
+// (String) The key name.
 func (o GetKeyPairsKeyPairOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPair) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
+// (String) Name of the key pair.
 func (o GetKeyPairsKeyPairOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPair) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
@@ -16162,24 +18705,29 @@ func (o GetKeyPairsKeyPairArrayOutput) Index(i pulumi.IntInput) GetKeyPairsKeyPa
 }
 
 type GetKeyPairsKeyPairInstance struct {
-	// The ID of the availability zone where the ECS instance is located.
+	// (String) The availability zone ID.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	Description      string `pulumi:"description"`
-	ImageId          string `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) Description of the ECS instance.
+	Description string `pulumi:"description"`
+	// (String) The image ID.
+	ImageId string `pulumi:"imageId"`
+	// (String) The ID of the ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName string `pulumi:"instanceName"`
+	// (String) The instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// Name of the key pair.
+	// (String) The key name.
 	KeyName string `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address.
 	PrivateIp string `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address.
 	PublicIp string `pulumi:"publicIp"`
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	Status   string `pulumi:"status"`
-	// The ID of the vSwitch attached to the ECS instance.
+	// (String) The status of the ECS instance.
+	Status string `pulumi:"status"`
+	// (String) The vSwitch ID.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -16195,24 +18743,29 @@ type GetKeyPairsKeyPairInstanceInput interface {
 }
 
 type GetKeyPairsKeyPairInstanceArgs struct {
-	// The ID of the availability zone where the ECS instance is located.
+	// (String) The availability zone ID.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	Description      pulumi.StringInput `pulumi:"description"`
-	ImageId          pulumi.StringInput `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) Description of the ECS instance.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The image ID.
+	ImageId pulumi.StringInput `pulumi:"imageId"`
+	// (String) The ID of the ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (String) The instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Name of the key pair.
+	// (String) The key name.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address.
 	PublicIp pulumi.StringInput `pulumi:"publicIp"`
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	Status   pulumi.StringInput `pulumi:"status"`
-	// The ID of the vSwitch attached to the ECS instance.
+	// (String) The status of the ECS instance.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The vSwitch ID.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -16267,57 +18820,62 @@ func (o GetKeyPairsKeyPairInstanceOutput) ToGetKeyPairsKeyPairInstanceOutputWith
 	return o
 }
 
-// The ID of the availability zone where the ECS instance is located.
+// (String) The availability zone ID.
 func (o GetKeyPairsKeyPairInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
+// (String) Description of the ECS instance.
 func (o GetKeyPairsKeyPairInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The image ID.
 func (o GetKeyPairsKeyPairInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetKeyPairsKeyPairInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the ECS instance.
+// (String) The name of the ECS instance.
 func (o GetKeyPairsKeyPairInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
+// (String) The instance type.
 func (o GetKeyPairsKeyPairInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Name of the key pair.
+// (String) The key name.
 func (o GetKeyPairsKeyPairInstanceOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The private IP address of the ECS instance.
+// (String) The private IP address.
 func (o GetKeyPairsKeyPairInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// The public IP address or EIP of the ECS instance.
+// (String) The public IP address.
 func (o GetKeyPairsKeyPairInstanceOutput) PublicIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.PublicIp }).(pulumi.StringOutput)
 }
 
+// (String) The region ID.
 func (o GetKeyPairsKeyPairInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
+// (String) The status of the ECS instance.
 func (o GetKeyPairsKeyPairInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch attached to the ECS instance.
+// (String) The vSwitch ID.
 func (o GetKeyPairsKeyPairInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsKeyPairInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -16345,12 +18903,13 @@ func (o GetKeyPairsKeyPairInstanceArrayOutput) Index(i pulumi.IntInput) GetKeyPa
 type GetKeyPairsPair struct {
 	// A finger print used to retrieve specified key pair.
 	FingerPrint string `pulumi:"fingerPrint"`
-	// ID of the key pair.
+	// (String) ID of the key pair.
 	Id string `pulumi:"id"`
-	// A list of ECS instances that has been bound this key pair.
+	// A list of ECS instances bound to this key pair.
 	Instances []GetKeyPairsPairInstance `pulumi:"instances"`
-	// Name of the key pair.
-	KeyName     string `pulumi:"keyName"`
+	// (String) The key name.
+	KeyName string `pulumi:"keyName"`
+	// (String) Name of the key pair.
 	KeyPairName string `pulumi:"keyPairName"`
 	// The Id of resource group which the key pair belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -16372,12 +18931,13 @@ type GetKeyPairsPairInput interface {
 type GetKeyPairsPairArgs struct {
 	// A finger print used to retrieve specified key pair.
 	FingerPrint pulumi.StringInput `pulumi:"fingerPrint"`
-	// ID of the key pair.
+	// (String) ID of the key pair.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of ECS instances that has been bound this key pair.
+	// A list of ECS instances bound to this key pair.
 	Instances GetKeyPairsPairInstanceArrayInput `pulumi:"instances"`
-	// Name of the key pair.
-	KeyName     pulumi.StringInput `pulumi:"keyName"`
+	// (String) The key name.
+	KeyName pulumi.StringInput `pulumi:"keyName"`
+	// (String) Name of the key pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
 	// The Id of resource group which the key pair belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -16441,21 +19001,22 @@ func (o GetKeyPairsPairOutput) FingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.FingerPrint }).(pulumi.StringOutput)
 }
 
-// ID of the key pair.
+// (String) ID of the key pair.
 func (o GetKeyPairsPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of ECS instances that has been bound this key pair.
+// A list of ECS instances bound to this key pair.
 func (o GetKeyPairsPairOutput) Instances() GetKeyPairsPairInstanceArrayOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) []GetKeyPairsPairInstance { return v.Instances }).(GetKeyPairsPairInstanceArrayOutput)
 }
 
-// Name of the key pair.
+// (String) The key name.
 func (o GetKeyPairsPairOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
+// (String) Name of the key pair.
 func (o GetKeyPairsPairOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
@@ -16491,24 +19052,29 @@ func (o GetKeyPairsPairArrayOutput) Index(i pulumi.IntInput) GetKeyPairsPairOutp
 }
 
 type GetKeyPairsPairInstance struct {
-	// The ID of the availability zone where the ECS instance is located.
+	// (String) The availability zone ID.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	Description      string `pulumi:"description"`
-	ImageId          string `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) Description of the ECS instance.
+	Description string `pulumi:"description"`
+	// (String) The image ID.
+	ImageId string `pulumi:"imageId"`
+	// (String) The ID of the ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName string `pulumi:"instanceName"`
+	// (String) The instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// Name of the key pair.
+	// (String) The key name.
 	KeyName string `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address.
 	PrivateIp string `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address.
 	PublicIp string `pulumi:"publicIp"`
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	Status   string `pulumi:"status"`
-	// The ID of the vSwitch attached to the ECS instance.
+	// (String) The status of the ECS instance.
+	Status string `pulumi:"status"`
+	// (String) The vSwitch ID.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -16524,24 +19090,29 @@ type GetKeyPairsPairInstanceInput interface {
 }
 
 type GetKeyPairsPairInstanceArgs struct {
-	// The ID of the availability zone where the ECS instance is located.
+	// (String) The availability zone ID.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	Description      pulumi.StringInput `pulumi:"description"`
-	ImageId          pulumi.StringInput `pulumi:"imageId"`
-	// The ID of the ECS instance.
+	// (String) Description of the ECS instance.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The image ID.
+	ImageId pulumi.StringInput `pulumi:"imageId"`
+	// (String) The ID of the ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (String) The instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Name of the key pair.
+	// (String) The key name.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The private IP address of the ECS instance.
+	// (String) The private IP address.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// The public IP address or EIP of the ECS instance.
+	// (String) The public IP address.
 	PublicIp pulumi.StringInput `pulumi:"publicIp"`
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	Status   pulumi.StringInput `pulumi:"status"`
-	// The ID of the vSwitch attached to the ECS instance.
+	// (String) The status of the ECS instance.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The vSwitch ID.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -16596,57 +19167,62 @@ func (o GetKeyPairsPairInstanceOutput) ToGetKeyPairsPairInstanceOutputWithContex
 	return o
 }
 
-// The ID of the availability zone where the ECS instance is located.
+// (String) The availability zone ID.
 func (o GetKeyPairsPairInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
+// (String) Description of the ECS instance.
 func (o GetKeyPairsPairInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The image ID.
 func (o GetKeyPairsPairInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetKeyPairsPairInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the ECS instance.
+// (String) The name of the ECS instance.
 func (o GetKeyPairsPairInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
+// (String) The instance type.
 func (o GetKeyPairsPairInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Name of the key pair.
+// (String) The key name.
 func (o GetKeyPairsPairInstanceOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The private IP address of the ECS instance.
+// (String) The private IP address.
 func (o GetKeyPairsPairInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// The public IP address or EIP of the ECS instance.
+// (String) The public IP address.
 func (o GetKeyPairsPairInstanceOutput) PublicIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.PublicIp }).(pulumi.StringOutput)
 }
 
+// (String) The region ID.
 func (o GetKeyPairsPairInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
+// (String) The status of the ECS instance.
 func (o GetKeyPairsPairInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch attached to the ECS instance.
+// (String) The vSwitch ID.
 func (o GetKeyPairsPairInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPairInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -16672,48 +19248,61 @@ func (o GetKeyPairsPairInstanceArrayOutput) Index(i pulumi.IntInput) GetKeyPairs
 }
 
 type GetNetworkInterfacesInterface struct {
+	// The associated public IP.
 	AssociatedPublicIps []GetNetworkInterfacesInterfaceAssociatedPublicIp `pulumi:"associatedPublicIps"`
-	// Creation time of the ENI.
+	// (String) Creation time of the ENI.
 	CreationTime string `pulumi:"creationTime"`
-	// Description of the ENI.
+	// (String) Description of the ENI.
 	Description string `pulumi:"description"`
-	// ID of the ENI.
+	// (String) ID of the ENI.
 	Id string `pulumi:"id"`
-	// ID of the instance that the ENI is attached to.
-	InstanceId string   `pulumi:"instanceId"`
-	Ipv6Sets   []string `pulumi:"ipv6Sets"`
-	// MAC address of the ENI.
+	// The ECS instance ID that the ENI is attached to.
+	InstanceId string `pulumi:"instanceId"`
+	// (List) A list of IPv6 addresses.
+	Ipv6Sets []string `pulumi:"ipv6Sets"`
+	// (String) MAC address of the ENI.
 	Mac string `pulumi:"mac"`
-	// Name of the ENI.
-	Name                        string `pulumi:"name"`
-	NetworkInterfaceId          string `pulumi:"networkInterfaceId"`
-	NetworkInterfaceName        string `pulumi:"networkInterfaceName"`
+	// The name of the ENIs. Deprecated; use `networkInterfaceName` instead.
+	Name string `pulumi:"name"`
+	// (String) The ID of the ENI.
+	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
+	// The name of the ENI.
+	NetworkInterfaceName string `pulumi:"networkInterfaceName"`
+	// (String) The traffic mode.
 	NetworkInterfaceTrafficMode string `pulumi:"networkInterfaceTrafficMode"`
-	OwnerId                     string `pulumi:"ownerId"`
-	PrimaryIpAddress            string `pulumi:"primaryIpAddress"`
-	// Primary private IP of the ENI.
-	PrivateIp          string   `pulumi:"privateIp"`
+	// (String) The owner ID.
+	OwnerId string `pulumi:"ownerId"`
+	// The primary private IP address of the ENI.
+	PrimaryIpAddress string `pulumi:"primaryIpAddress"`
+	// The primary private IP address of the ENI. Deprecated; use `primaryIpAddress` instead.
+	PrivateIp string `pulumi:"privateIp"`
+	// (List) A list of private IP addresses.
 	PrivateIpAddresses []string `pulumi:"privateIpAddresses"`
-	// A list of secondary private IP address that is assigned to the ENI.
-	PrivateIps  []string `pulumi:"privateIps"`
-	QueueNumber int      `pulumi:"queueNumber"`
-	// The Id of resource group.
-	ResourceGroupId  string   `pulumi:"resourceGroupId"`
+	// (List) A list of secondary private IP address that is assigned to the ENI.
+	PrivateIps []string `pulumi:"privateIps"`
+	// (Int) The queue number.
+	QueueNumber int `pulumi:"queueNumber"`
+	// The Id of resource group which the network interface belongs.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (List) A list of security group IDs.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// A list of security group that the ENI belongs to.
+	// (List) A list of security group that the ENI belongs to.
 	SecurityGroups []string `pulumi:"securityGroups"`
-	ServiceId      int      `pulumi:"serviceId"`
-	ServiceManaged bool     `pulumi:"serviceManaged"`
-	// Current status of the ENI.
+	// (Int) The service ID.
+	ServiceId int `pulumi:"serviceId"`
+	// Whether the ENI is service managed.
+	ServiceManaged bool `pulumi:"serviceManaged"`
+	// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
 	Status string `pulumi:"status"`
-	// A map of tags assigned to the ENI.
+	// A map of tags assigned to ENIs.
 	Tags map[string]string `pulumi:"tags"`
-	Type string            `pulumi:"type"`
-	// ID of the VPC that the ENI belongs to.
+	// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+	Type string `pulumi:"type"`
+	// The VPC ID linked to ENIs.
 	VpcId string `pulumi:"vpcId"`
-	// ID of the vSwitch that the ENI is linked to.
+	// The vSwitch ID linked to ENIs.
 	VswitchId string `pulumi:"vswitchId"`
-	// ID of the availability zone that the ENI belongs to.
+	// (String) ID of the availability zone that the ENI belongs to.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -16729,48 +19318,61 @@ type GetNetworkInterfacesInterfaceInput interface {
 }
 
 type GetNetworkInterfacesInterfaceArgs struct {
+	// The associated public IP.
 	AssociatedPublicIps GetNetworkInterfacesInterfaceAssociatedPublicIpArrayInput `pulumi:"associatedPublicIps"`
-	// Creation time of the ENI.
+	// (String) Creation time of the ENI.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Description of the ENI.
+	// (String) Description of the ENI.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the ENI.
+	// (String) ID of the ENI.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ID of the instance that the ENI is attached to.
-	InstanceId pulumi.StringInput      `pulumi:"instanceId"`
-	Ipv6Sets   pulumi.StringArrayInput `pulumi:"ipv6Sets"`
-	// MAC address of the ENI.
+	// The ECS instance ID that the ENI is attached to.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (List) A list of IPv6 addresses.
+	Ipv6Sets pulumi.StringArrayInput `pulumi:"ipv6Sets"`
+	// (String) MAC address of the ENI.
 	Mac pulumi.StringInput `pulumi:"mac"`
-	// Name of the ENI.
-	Name                        pulumi.StringInput `pulumi:"name"`
-	NetworkInterfaceId          pulumi.StringInput `pulumi:"networkInterfaceId"`
-	NetworkInterfaceName        pulumi.StringInput `pulumi:"networkInterfaceName"`
+	// The name of the ENIs. Deprecated; use `networkInterfaceName` instead.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The ID of the ENI.
+	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
+	// The name of the ENI.
+	NetworkInterfaceName pulumi.StringInput `pulumi:"networkInterfaceName"`
+	// (String) The traffic mode.
 	NetworkInterfaceTrafficMode pulumi.StringInput `pulumi:"networkInterfaceTrafficMode"`
-	OwnerId                     pulumi.StringInput `pulumi:"ownerId"`
-	PrimaryIpAddress            pulumi.StringInput `pulumi:"primaryIpAddress"`
-	// Primary private IP of the ENI.
-	PrivateIp          pulumi.StringInput      `pulumi:"privateIp"`
+	// (String) The owner ID.
+	OwnerId pulumi.StringInput `pulumi:"ownerId"`
+	// The primary private IP address of the ENI.
+	PrimaryIpAddress pulumi.StringInput `pulumi:"primaryIpAddress"`
+	// The primary private IP address of the ENI. Deprecated; use `primaryIpAddress` instead.
+	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
+	// (List) A list of private IP addresses.
 	PrivateIpAddresses pulumi.StringArrayInput `pulumi:"privateIpAddresses"`
-	// A list of secondary private IP address that is assigned to the ENI.
-	PrivateIps  pulumi.StringArrayInput `pulumi:"privateIps"`
-	QueueNumber pulumi.IntInput         `pulumi:"queueNumber"`
-	// The Id of resource group.
-	ResourceGroupId  pulumi.StringInput      `pulumi:"resourceGroupId"`
+	// (List) A list of secondary private IP address that is assigned to the ENI.
+	PrivateIps pulumi.StringArrayInput `pulumi:"privateIps"`
+	// (Int) The queue number.
+	QueueNumber pulumi.IntInput `pulumi:"queueNumber"`
+	// The Id of resource group which the network interface belongs.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (List) A list of security group IDs.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// A list of security group that the ENI belongs to.
+	// (List) A list of security group that the ENI belongs to.
 	SecurityGroups pulumi.StringArrayInput `pulumi:"securityGroups"`
-	ServiceId      pulumi.IntInput         `pulumi:"serviceId"`
-	ServiceManaged pulumi.BoolInput        `pulumi:"serviceManaged"`
-	// Current status of the ENI.
+	// (Int) The service ID.
+	ServiceId pulumi.IntInput `pulumi:"serviceId"`
+	// Whether the ENI is service managed.
+	ServiceManaged pulumi.BoolInput `pulumi:"serviceManaged"`
+	// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// A map of tags assigned to the ENI.
+	// A map of tags assigned to ENIs.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	Type pulumi.StringInput    `pulumi:"type"`
-	// ID of the VPC that the ENI belongs to.
+	// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The VPC ID linked to ENIs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// ID of the vSwitch that the ENI is linked to.
+	// The vSwitch ID linked to ENIs.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// ID of the availability zone that the ENI belongs to.
+	// (String) ID of the availability zone that the ENI belongs to.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -16825,131 +19427,144 @@ func (o GetNetworkInterfacesInterfaceOutput) ToGetNetworkInterfacesInterfaceOutp
 	return o
 }
 
+// The associated public IP.
 func (o GetNetworkInterfacesInterfaceOutput) AssociatedPublicIps() GetNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) []GetNetworkInterfacesInterfaceAssociatedPublicIp {
 		return v.AssociatedPublicIps
 	}).(GetNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput)
 }
 
-// Creation time of the ENI.
+// (String) Creation time of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Description of the ENI.
+// (String) Description of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the ENI.
+// (String) ID of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the instance that the ENI is attached to.
+// The ECS instance ID that the ENI is attached to.
 func (o GetNetworkInterfacesInterfaceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (List) A list of IPv6 addresses.
 func (o GetNetworkInterfacesInterfaceOutput) Ipv6Sets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) []string { return v.Ipv6Sets }).(pulumi.StringArrayOutput)
 }
 
-// MAC address of the ENI.
+// (String) MAC address of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) Mac() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.Mac }).(pulumi.StringOutput)
 }
 
-// Name of the ENI.
+// The name of the ENIs. Deprecated; use `networkInterfaceName` instead.
 func (o GetNetworkInterfacesInterfaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
+// The name of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) NetworkInterfaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.NetworkInterfaceName }).(pulumi.StringOutput)
 }
 
+// (String) The traffic mode.
 func (o GetNetworkInterfacesInterfaceOutput) NetworkInterfaceTrafficMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringOutput)
 }
 
+// (String) The owner ID.
 func (o GetNetworkInterfacesInterfaceOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.OwnerId }).(pulumi.StringOutput)
 }
 
+// The primary private IP address of the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) PrimaryIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.PrimaryIpAddress }).(pulumi.StringOutput)
 }
 
-// Primary private IP of the ENI.
+// The primary private IP address of the ENI. Deprecated; use `primaryIpAddress` instead.
 func (o GetNetworkInterfacesInterfaceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
+// (List) A list of private IP addresses.
 func (o GetNetworkInterfacesInterfaceOutput) PrivateIpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) []string { return v.PrivateIpAddresses }).(pulumi.StringArrayOutput)
 }
 
-// A list of secondary private IP address that is assigned to the ENI.
+// (List) A list of secondary private IP address that is assigned to the ENI.
 func (o GetNetworkInterfacesInterfaceOutput) PrivateIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) []string { return v.PrivateIps }).(pulumi.StringArrayOutput)
 }
 
+// (Int) The queue number.
 func (o GetNetworkInterfacesInterfaceOutput) QueueNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) int { return v.QueueNumber }).(pulumi.IntOutput)
 }
 
-// The Id of resource group.
+// The Id of resource group which the network interface belongs.
 func (o GetNetworkInterfacesInterfaceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
+// (List) A list of security group IDs.
 func (o GetNetworkInterfacesInterfaceOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// A list of security group that the ENI belongs to.
+// (List) A list of security group that the ENI belongs to.
 func (o GetNetworkInterfacesInterfaceOutput) SecurityGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) []string { return v.SecurityGroups }).(pulumi.StringArrayOutput)
 }
 
+// (Int) The service ID.
 func (o GetNetworkInterfacesInterfaceOutput) ServiceId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) int { return v.ServiceId }).(pulumi.IntOutput)
 }
 
+// Whether the ENI is service managed.
 func (o GetNetworkInterfacesInterfaceOutput) ServiceManaged() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) bool { return v.ServiceManaged }).(pulumi.BoolOutput)
 }
 
-// Current status of the ENI.
+// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
 func (o GetNetworkInterfacesInterfaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// A map of tags assigned to the ENI.
+// A map of tags assigned to ENIs.
 func (o GetNetworkInterfacesInterfaceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
 func (o GetNetworkInterfacesInterfaceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// ID of the VPC that the ENI belongs to.
+// The VPC ID linked to ENIs.
 func (o GetNetworkInterfacesInterfaceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// ID of the vSwitch that the ENI is linked to.
+// The vSwitch ID linked to ENIs.
 func (o GetNetworkInterfacesInterfaceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// ID of the availability zone that the ENI belongs to.
+// (String) ID of the availability zone that the ENI belongs to.
 func (o GetNetworkInterfacesInterfaceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterface) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -16975,6 +19590,7 @@ func (o GetNetworkInterfacesInterfaceArrayOutput) Index(i pulumi.IntInput) GetNe
 }
 
 type GetNetworkInterfacesInterfaceAssociatedPublicIp struct {
+	// (String) The public IP address.
 	PublicIpAddress string `pulumi:"publicIpAddress"`
 }
 
@@ -16990,6 +19606,7 @@ type GetNetworkInterfacesInterfaceAssociatedPublicIpInput interface {
 }
 
 type GetNetworkInterfacesInterfaceAssociatedPublicIpArgs struct {
+	// (String) The public IP address.
 	PublicIpAddress pulumi.StringInput `pulumi:"publicIpAddress"`
 }
 
@@ -17044,6 +19661,7 @@ func (o GetNetworkInterfacesInterfaceAssociatedPublicIpOutput) ToGetNetworkInter
 	return o
 }
 
+// (String) The public IP address.
 func (o GetNetworkInterfacesInterfaceAssociatedPublicIpOutput) PublicIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesInterfaceAssociatedPublicIp) string { return v.PublicIpAddress }).(pulumi.StringOutput)
 }
@@ -17068,32 +19686,631 @@ func (o GetNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput) Index(i pulu
 	}).(GetNetworkInterfacesInterfaceAssociatedPublicIpOutput)
 }
 
+type GetPlanMaintenanceWindowsTimeouts struct {
+	// The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+	Read *string `pulumi:"read"`
+}
+
+// GetPlanMaintenanceWindowsTimeoutsInput is an input type that accepts GetPlanMaintenanceWindowsTimeoutsArgs and GetPlanMaintenanceWindowsTimeoutsOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsTimeoutsInput` via:
+//
+//	GetPlanMaintenanceWindowsTimeoutsArgs{...}
+type GetPlanMaintenanceWindowsTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsTimeoutsOutput() GetPlanMaintenanceWindowsTimeoutsOutput
+	ToGetPlanMaintenanceWindowsTimeoutsOutputWithContext(context.Context) GetPlanMaintenanceWindowsTimeoutsOutput
+}
+
+type GetPlanMaintenanceWindowsTimeoutsArgs struct {
+	// The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetPlanMaintenanceWindowsTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsTimeouts)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsTimeoutsArgs) ToGetPlanMaintenanceWindowsTimeoutsOutput() GetPlanMaintenanceWindowsTimeoutsOutput {
+	return i.ToGetPlanMaintenanceWindowsTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsTimeoutsArgs) ToGetPlanMaintenanceWindowsTimeoutsOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsTimeoutsOutput)
+}
+
+func (i GetPlanMaintenanceWindowsTimeoutsArgs) ToGetPlanMaintenanceWindowsTimeoutsPtrOutput() GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return i.ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsTimeoutsArgs) ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsTimeoutsOutput).ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetPlanMaintenanceWindowsTimeoutsPtrInput is an input type that accepts GetPlanMaintenanceWindowsTimeoutsArgs, GetPlanMaintenanceWindowsTimeoutsPtr and GetPlanMaintenanceWindowsTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsTimeoutsPtrInput` via:
+//
+//	        GetPlanMaintenanceWindowsTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetPlanMaintenanceWindowsTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsTimeoutsPtrOutput() GetPlanMaintenanceWindowsTimeoutsPtrOutput
+	ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(context.Context) GetPlanMaintenanceWindowsTimeoutsPtrOutput
+}
+
+type getPlanMaintenanceWindowsTimeoutsPtrType GetPlanMaintenanceWindowsTimeoutsArgs
+
+func GetPlanMaintenanceWindowsTimeoutsPtr(v *GetPlanMaintenanceWindowsTimeoutsArgs) GetPlanMaintenanceWindowsTimeoutsPtrInput {
+	return (*getPlanMaintenanceWindowsTimeoutsPtrType)(v)
+}
+
+func (*getPlanMaintenanceWindowsTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetPlanMaintenanceWindowsTimeouts)(nil)).Elem()
+}
+
+func (i *getPlanMaintenanceWindowsTimeoutsPtrType) ToGetPlanMaintenanceWindowsTimeoutsPtrOutput() GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return i.ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getPlanMaintenanceWindowsTimeoutsPtrType) ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsTimeoutsPtrOutput)
+}
+
+type GetPlanMaintenanceWindowsTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsTimeouts)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsOutput) ToGetPlanMaintenanceWindowsTimeoutsOutput() GetPlanMaintenanceWindowsTimeoutsOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsOutput) ToGetPlanMaintenanceWindowsTimeoutsOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsTimeoutsOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsOutput) ToGetPlanMaintenanceWindowsTimeoutsPtrOutput() GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return o.ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsOutput) ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetPlanMaintenanceWindowsTimeouts) *GetPlanMaintenanceWindowsTimeouts {
+		return &v
+	}).(GetPlanMaintenanceWindowsTimeoutsPtrOutput)
+}
+
+// The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+func (o GetPlanMaintenanceWindowsTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetPlanMaintenanceWindowsTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetPlanMaintenanceWindowsTimeouts)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsPtrOutput) ToGetPlanMaintenanceWindowsTimeoutsPtrOutput() GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsPtrOutput) ToGetPlanMaintenanceWindowsTimeoutsPtrOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsTimeoutsPtrOutput) Elem() GetPlanMaintenanceWindowsTimeoutsOutput {
+	return o.ApplyT(func(v *GetPlanMaintenanceWindowsTimeouts) GetPlanMaintenanceWindowsTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetPlanMaintenanceWindowsTimeouts
+		return ret
+	}).(GetPlanMaintenanceWindowsTimeoutsOutput)
+}
+
+// The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+func (o GetPlanMaintenanceWindowsTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetPlanMaintenanceWindowsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetPlanMaintenanceWindowsWindow struct {
+	// (String) The creation time of the window, in ISO 8601 UTC format.
+	CreateTime string `pulumi:"createTime"`
+	// Filter the plan maintenance windows by their enablement. The value is sent to the server as the `Enable` filter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Enable bool `pulumi:"enable"`
+	// (Int) The minimum lead time, in hours, from publication of a matching planned-maintenance event to its planned execution. Defaults to `1` when not configured; only `Reboot`/`Redeploy` windows can carry a non-default value.
+	MinMaintenanceInterval int `pulumi:"minMaintenanceInterval"`
+	// (String) The last modification time of the window.
+	ModifiedTime string `pulumi:"modifiedTime"`
+	// (String) The unique ID of the plan maintenance window.
+	PlanWindowId string `pulumi:"planWindowId"`
+	// (String) The name of the plan maintenance window.
+	PlanWindowName string `pulumi:"planWindowName"`
+	// (String) The ID of the resource group that the window applies to.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (String) The scope of the target resources (`All`, `Tag` or `ResourceGroup`).
+	Scope string `pulumi:"scope"`
+	// (String) The maintenance action supported by the window. Valid values: `Redeploy`, `PerformanceImpact`, `Reboot`.
+	SupportMaintenanceAction string `pulumi:"supportMaintenanceAction"`
+	// (Set of Object) The tag key-value pairs used to filter the target resources. See `windows-tags` below.
+	Tags []GetPlanMaintenanceWindowsWindowTag `pulumi:"tags"`
+	// (Object) The period and time ranges of the window. See `windows-time_period` below.
+	TimePeriod GetPlanMaintenanceWindowsWindowTimePeriod `pulumi:"timePeriod"`
+}
+
+// GetPlanMaintenanceWindowsWindowInput is an input type that accepts GetPlanMaintenanceWindowsWindowArgs and GetPlanMaintenanceWindowsWindowOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowArgs{...}
+type GetPlanMaintenanceWindowsWindowInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowOutput() GetPlanMaintenanceWindowsWindowOutput
+	ToGetPlanMaintenanceWindowsWindowOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowOutput
+}
+
+type GetPlanMaintenanceWindowsWindowArgs struct {
+	// (String) The creation time of the window, in ISO 8601 UTC format.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Filter the plan maintenance windows by their enablement. The value is sent to the server as the `Enable` filter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// (Int) The minimum lead time, in hours, from publication of a matching planned-maintenance event to its planned execution. Defaults to `1` when not configured; only `Reboot`/`Redeploy` windows can carry a non-default value.
+	MinMaintenanceInterval pulumi.IntInput `pulumi:"minMaintenanceInterval"`
+	// (String) The last modification time of the window.
+	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
+	// (String) The unique ID of the plan maintenance window.
+	PlanWindowId pulumi.StringInput `pulumi:"planWindowId"`
+	// (String) The name of the plan maintenance window.
+	PlanWindowName pulumi.StringInput `pulumi:"planWindowName"`
+	// (String) The ID of the resource group that the window applies to.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (String) The scope of the target resources (`All`, `Tag` or `ResourceGroup`).
+	Scope pulumi.StringInput `pulumi:"scope"`
+	// (String) The maintenance action supported by the window. Valid values: `Redeploy`, `PerformanceImpact`, `Reboot`.
+	SupportMaintenanceAction pulumi.StringInput `pulumi:"supportMaintenanceAction"`
+	// (Set of Object) The tag key-value pairs used to filter the target resources. See `windows-tags` below.
+	Tags GetPlanMaintenanceWindowsWindowTagArrayInput `pulumi:"tags"`
+	// (Object) The period and time ranges of the window. See `windows-time_period` below.
+	TimePeriod GetPlanMaintenanceWindowsWindowTimePeriodInput `pulumi:"timePeriod"`
+}
+
+func (GetPlanMaintenanceWindowsWindowArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindow)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowArgs) ToGetPlanMaintenanceWindowsWindowOutput() GetPlanMaintenanceWindowsWindowOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowArgs) ToGetPlanMaintenanceWindowsWindowOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowOutput)
+}
+
+// GetPlanMaintenanceWindowsWindowArrayInput is an input type that accepts GetPlanMaintenanceWindowsWindowArray and GetPlanMaintenanceWindowsWindowArrayOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowArrayInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowArray{ GetPlanMaintenanceWindowsWindowArgs{...} }
+type GetPlanMaintenanceWindowsWindowArrayInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowArrayOutput() GetPlanMaintenanceWindowsWindowArrayOutput
+	ToGetPlanMaintenanceWindowsWindowArrayOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowArrayOutput
+}
+
+type GetPlanMaintenanceWindowsWindowArray []GetPlanMaintenanceWindowsWindowInput
+
+func (GetPlanMaintenanceWindowsWindowArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlanMaintenanceWindowsWindow)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowArray) ToGetPlanMaintenanceWindowsWindowArrayOutput() GetPlanMaintenanceWindowsWindowArrayOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowArrayOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowArray) ToGetPlanMaintenanceWindowsWindowArrayOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowArrayOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindow)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowOutput) ToGetPlanMaintenanceWindowsWindowOutput() GetPlanMaintenanceWindowsWindowOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowOutput) ToGetPlanMaintenanceWindowsWindowOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowOutput {
+	return o
+}
+
+// (String) The creation time of the window, in ISO 8601 UTC format.
+func (o GetPlanMaintenanceWindowsWindowOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Filter the plan maintenance windows by their enablement. The value is sent to the server as the `Enable` filter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+func (o GetPlanMaintenanceWindowsWindowOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// (Int) The minimum lead time, in hours, from publication of a matching planned-maintenance event to its planned execution. Defaults to `1` when not configured; only `Reboot`/`Redeploy` windows can carry a non-default value.
+func (o GetPlanMaintenanceWindowsWindowOutput) MinMaintenanceInterval() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) int { return v.MinMaintenanceInterval }).(pulumi.IntOutput)
+}
+
+// (String) The last modification time of the window.
+func (o GetPlanMaintenanceWindowsWindowOutput) ModifiedTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.ModifiedTime }).(pulumi.StringOutput)
+}
+
+// (String) The unique ID of the plan maintenance window.
+func (o GetPlanMaintenanceWindowsWindowOutput) PlanWindowId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.PlanWindowId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the plan maintenance window.
+func (o GetPlanMaintenanceWindowsWindowOutput) PlanWindowName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.PlanWindowName }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the resource group that the window applies to.
+func (o GetPlanMaintenanceWindowsWindowOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The scope of the target resources (`All`, `Tag` or `ResourceGroup`).
+func (o GetPlanMaintenanceWindowsWindowOutput) Scope() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.Scope }).(pulumi.StringOutput)
+}
+
+// (String) The maintenance action supported by the window. Valid values: `Redeploy`, `PerformanceImpact`, `Reboot`.
+func (o GetPlanMaintenanceWindowsWindowOutput) SupportMaintenanceAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) string { return v.SupportMaintenanceAction }).(pulumi.StringOutput)
+}
+
+// (Set of Object) The tag key-value pairs used to filter the target resources. See `windows-tags` below.
+func (o GetPlanMaintenanceWindowsWindowOutput) Tags() GetPlanMaintenanceWindowsWindowTagArrayOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) []GetPlanMaintenanceWindowsWindowTag { return v.Tags }).(GetPlanMaintenanceWindowsWindowTagArrayOutput)
+}
+
+// (Object) The period and time ranges of the window. See `windows-time_period` below.
+func (o GetPlanMaintenanceWindowsWindowOutput) TimePeriod() GetPlanMaintenanceWindowsWindowTimePeriodOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindow) GetPlanMaintenanceWindowsWindowTimePeriod { return v.TimePeriod }).(GetPlanMaintenanceWindowsWindowTimePeriodOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlanMaintenanceWindowsWindow)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowArrayOutput) ToGetPlanMaintenanceWindowsWindowArrayOutput() GetPlanMaintenanceWindowsWindowArrayOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowArrayOutput) ToGetPlanMaintenanceWindowsWindowArrayOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowArrayOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowArrayOutput) Index(i pulumi.IntInput) GetPlanMaintenanceWindowsWindowOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPlanMaintenanceWindowsWindow {
+		return vs[0].([]GetPlanMaintenanceWindowsWindow)[vs[1].(int)]
+	}).(GetPlanMaintenanceWindowsWindowOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTag struct {
+	// (String) The key of the tag.
+	Key string `pulumi:"key"`
+	// (String) The value of the tag.
+	Value string `pulumi:"value"`
+}
+
+// GetPlanMaintenanceWindowsWindowTagInput is an input type that accepts GetPlanMaintenanceWindowsWindowTagArgs and GetPlanMaintenanceWindowsWindowTagOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowTagInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowTagArgs{...}
+type GetPlanMaintenanceWindowsWindowTagInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowTagOutput() GetPlanMaintenanceWindowsWindowTagOutput
+	ToGetPlanMaintenanceWindowsWindowTagOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowTagOutput
+}
+
+type GetPlanMaintenanceWindowsWindowTagArgs struct {
+	// (String) The key of the tag.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (String) The value of the tag.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetPlanMaintenanceWindowsWindowTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTag)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowTagArgs) ToGetPlanMaintenanceWindowsWindowTagOutput() GetPlanMaintenanceWindowsWindowTagOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowTagOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowTagArgs) ToGetPlanMaintenanceWindowsWindowTagOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowTagOutput)
+}
+
+// GetPlanMaintenanceWindowsWindowTagArrayInput is an input type that accepts GetPlanMaintenanceWindowsWindowTagArray and GetPlanMaintenanceWindowsWindowTagArrayOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowTagArrayInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowTagArray{ GetPlanMaintenanceWindowsWindowTagArgs{...} }
+type GetPlanMaintenanceWindowsWindowTagArrayInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowTagArrayOutput() GetPlanMaintenanceWindowsWindowTagArrayOutput
+	ToGetPlanMaintenanceWindowsWindowTagArrayOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowTagArrayOutput
+}
+
+type GetPlanMaintenanceWindowsWindowTagArray []GetPlanMaintenanceWindowsWindowTagInput
+
+func (GetPlanMaintenanceWindowsWindowTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlanMaintenanceWindowsWindowTag)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowTagArray) ToGetPlanMaintenanceWindowsWindowTagArrayOutput() GetPlanMaintenanceWindowsWindowTagArrayOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowTagArray) ToGetPlanMaintenanceWindowsWindowTagArrayOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowTagArrayOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTagOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTag)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowTagOutput) ToGetPlanMaintenanceWindowsWindowTagOutput() GetPlanMaintenanceWindowsWindowTagOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTagOutput) ToGetPlanMaintenanceWindowsWindowTagOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTagOutput {
+	return o
+}
+
+// (String) The key of the tag.
+func (o GetPlanMaintenanceWindowsWindowTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindowTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// (String) The value of the tag.
+func (o GetPlanMaintenanceWindowsWindowTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindowTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlanMaintenanceWindowsWindowTag)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowTagArrayOutput) ToGetPlanMaintenanceWindowsWindowTagArrayOutput() GetPlanMaintenanceWindowsWindowTagArrayOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTagArrayOutput) ToGetPlanMaintenanceWindowsWindowTagArrayOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTagArrayOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTagArrayOutput) Index(i pulumi.IntInput) GetPlanMaintenanceWindowsWindowTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPlanMaintenanceWindowsWindowTag {
+		return vs[0].([]GetPlanMaintenanceWindowsWindowTag)[vs[1].(int)]
+	}).(GetPlanMaintenanceWindowsWindowTagOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriod struct {
+	// (String) The period unit of the window (`Daily` or `Weekly`).
+	PeriodUnit string `pulumi:"periodUnit"`
+	// (List of Object) The time ranges in which the window takes effect. See `windows-time_period-range_list` below.
+	RangeLists []GetPlanMaintenanceWindowsWindowTimePeriodRangeList `pulumi:"rangeLists"`
+}
+
+// GetPlanMaintenanceWindowsWindowTimePeriodInput is an input type that accepts GetPlanMaintenanceWindowsWindowTimePeriodArgs and GetPlanMaintenanceWindowsWindowTimePeriodOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowTimePeriodInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowTimePeriodArgs{...}
+type GetPlanMaintenanceWindowsWindowTimePeriodInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowTimePeriodOutput() GetPlanMaintenanceWindowsWindowTimePeriodOutput
+	ToGetPlanMaintenanceWindowsWindowTimePeriodOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowTimePeriodOutput
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodArgs struct {
+	// (String) The period unit of the window (`Daily` or `Weekly`).
+	PeriodUnit pulumi.StringInput `pulumi:"periodUnit"`
+	// (List of Object) The time ranges in which the window takes effect. See `windows-time_period-range_list` below.
+	RangeLists GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayInput `pulumi:"rangeLists"`
+}
+
+func (GetPlanMaintenanceWindowsWindowTimePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriod)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowTimePeriodArgs) ToGetPlanMaintenanceWindowsWindowTimePeriodOutput() GetPlanMaintenanceWindowsWindowTimePeriodOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowTimePeriodOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowTimePeriodArgs) ToGetPlanMaintenanceWindowsWindowTimePeriodOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTimePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowTimePeriodOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowTimePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriod)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodOutput) ToGetPlanMaintenanceWindowsWindowTimePeriodOutput() GetPlanMaintenanceWindowsWindowTimePeriodOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodOutput) ToGetPlanMaintenanceWindowsWindowTimePeriodOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTimePeriodOutput {
+	return o
+}
+
+// (String) The period unit of the window (`Daily` or `Weekly`).
+func (o GetPlanMaintenanceWindowsWindowTimePeriodOutput) PeriodUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindowTimePeriod) string { return v.PeriodUnit }).(pulumi.StringOutput)
+}
+
+// (List of Object) The time ranges in which the window takes effect. See `windows-time_period-range_list` below.
+func (o GetPlanMaintenanceWindowsWindowTimePeriodOutput) RangeLists() GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindowTimePeriod) []GetPlanMaintenanceWindowsWindowTimePeriodRangeList {
+		return v.RangeLists
+	}).(GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeList struct {
+	// (String) The end time of the window (UTC).
+	EndTime string `pulumi:"endTime"`
+	// (String) The start time of the window (UTC).
+	StartTime string `pulumi:"startTime"`
+}
+
+// GetPlanMaintenanceWindowsWindowTimePeriodRangeListInput is an input type that accepts GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs and GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowTimePeriodRangeListInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs{...}
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeListInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput() GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput
+	ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs struct {
+	// (String) The end time of the window (UTC).
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// (String) The start time of the window (UTC).
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+}
+
+func (GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput() GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput)
+}
+
+// GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayInput is an input type that accepts GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray and GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput values.
+// You can construct a concrete instance of `GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayInput` via:
+//
+//	GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray{ GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs{...} }
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayInput interface {
+	pulumi.Input
+
+	ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput() GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput
+	ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutputWithContext(context.Context) GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray []GetPlanMaintenanceWindowsWindowTimePeriodRangeListInput
+
+func (GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlanMaintenanceWindowsWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (i GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput() GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput {
+	return i.ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutputWithContext(context.Background())
+}
+
+func (i GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput() GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput {
+	return o
+}
+
+// (String) The end time of the window (UTC).
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput) EndTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindowTimePeriodRangeList) string { return v.EndTime }).(pulumi.StringOutput)
+}
+
+// (String) The start time of the window (UTC).
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlanMaintenanceWindowsWindowTimePeriodRangeList) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+type GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlanMaintenanceWindowsWindowTimePeriodRangeList)(nil)).Elem()
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput() GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput) ToGetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutputWithContext(ctx context.Context) GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput {
+	return o
+}
+
+func (o GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput) Index(i pulumi.IntInput) GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPlanMaintenanceWindowsWindowTimePeriodRangeList {
+		return vs[0].([]GetPlanMaintenanceWindowsWindowTimePeriodRangeList)[vs[1].(int)]
+	}).(GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput)
+}
+
 type GetSecurityGroupRulesRule struct {
-	// The description of the rule.
+	// (String) The description of the rule.
 	Description string `pulumi:"description"`
-	// Target IP address segment for egress authorization.
+	// (String) Target IP address segment for egress authorization.
 	DestCidrIp string `pulumi:"destCidrIp"`
-	// Target security group id for ingress authorization.
+	// (String) Target security group id for ingress authorization.
 	DestGroupId string `pulumi:"destGroupId"`
-	// Alibaba Cloud account of the target security group.
+	// (String) Alibaba Cloud account of the target security group.
 	DestGroupOwnerAccount string `pulumi:"destGroupOwnerAccount"`
 	// Authorization direction. Valid values are: `ingress` or `egress`.
 	Direction string `pulumi:"direction"`
-	// The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+	// The IP protocol. Supported values:
 	IpProtocol string `pulumi:"ipProtocol"`
-	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
 	NicType string `pulumi:"nicType"`
-	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
 	Policy string `pulumi:"policy"`
-	// The range of port numbers.
+	// (String) The range of port numbers.
 	PortRange string `pulumi:"portRange"`
-	// Rule priority.
+	// (Int) Rule priority.
 	Priority int `pulumi:"priority"`
-	// Source IP address segment for ingress authorization.
+	// (String) Source IP address segment for ingress authorization.
 	SourceCidrIp string `pulumi:"sourceCidrIp"`
-	// Source security group ID for ingress authorization.
+	// (String) Source security group ID for ingress authorization.
 	SourceGroupId string `pulumi:"sourceGroupId"`
-	// Alibaba Cloud account of the source security group.
+	// (String) Alibaba Cloud account of the source security group.
 	SourceGroupOwnerAccount string `pulumi:"sourceGroupOwnerAccount"`
 }
 
@@ -17109,31 +20326,31 @@ type GetSecurityGroupRulesRuleInput interface {
 }
 
 type GetSecurityGroupRulesRuleArgs struct {
-	// The description of the rule.
+	// (String) The description of the rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Target IP address segment for egress authorization.
+	// (String) Target IP address segment for egress authorization.
 	DestCidrIp pulumi.StringInput `pulumi:"destCidrIp"`
-	// Target security group id for ingress authorization.
+	// (String) Target security group id for ingress authorization.
 	DestGroupId pulumi.StringInput `pulumi:"destGroupId"`
-	// Alibaba Cloud account of the target security group.
+	// (String) Alibaba Cloud account of the target security group.
 	DestGroupOwnerAccount pulumi.StringInput `pulumi:"destGroupOwnerAccount"`
 	// Authorization direction. Valid values are: `ingress` or `egress`.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+	// The IP protocol. Supported values:
 	IpProtocol pulumi.StringInput `pulumi:"ipProtocol"`
-	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+	// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
 	NicType pulumi.StringInput `pulumi:"nicType"`
-	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+	// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// The range of port numbers.
+	// (String) The range of port numbers.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
-	// Rule priority.
+	// (Int) Rule priority.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// Source IP address segment for ingress authorization.
+	// (String) Source IP address segment for ingress authorization.
 	SourceCidrIp pulumi.StringInput `pulumi:"sourceCidrIp"`
-	// Source security group ID for ingress authorization.
+	// (String) Source security group ID for ingress authorization.
 	SourceGroupId pulumi.StringInput `pulumi:"sourceGroupId"`
-	// Alibaba Cloud account of the source security group.
+	// (String) Alibaba Cloud account of the source security group.
 	SourceGroupOwnerAccount pulumi.StringInput `pulumi:"sourceGroupOwnerAccount"`
 }
 
@@ -17188,22 +20405,22 @@ func (o GetSecurityGroupRulesRuleOutput) ToGetSecurityGroupRulesRuleOutputWithCo
 	return o
 }
 
-// The description of the rule.
+// (String) The description of the rule.
 func (o GetSecurityGroupRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Target IP address segment for egress authorization.
+// (String) Target IP address segment for egress authorization.
 func (o GetSecurityGroupRulesRuleOutput) DestCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.DestCidrIp }).(pulumi.StringOutput)
 }
 
-// Target security group id for ingress authorization.
+// (String) Target security group id for ingress authorization.
 func (o GetSecurityGroupRulesRuleOutput) DestGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.DestGroupId }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud account of the target security group.
+// (String) Alibaba Cloud account of the target security group.
 func (o GetSecurityGroupRulesRuleOutput) DestGroupOwnerAccount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.DestGroupOwnerAccount }).(pulumi.StringOutput)
 }
@@ -17213,42 +20430,42 @@ func (o GetSecurityGroupRulesRuleOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+// The IP protocol. Supported values:
 func (o GetSecurityGroupRulesRuleOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.IpProtocol }).(pulumi.StringOutput)
 }
 
-// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+// Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
 func (o GetSecurityGroupRulesRuleOutput) NicType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.NicType }).(pulumi.StringOutput)
 }
 
-// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+// Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
 func (o GetSecurityGroupRulesRuleOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// The range of port numbers.
+// (String) The range of port numbers.
 func (o GetSecurityGroupRulesRuleOutput) PortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.PortRange }).(pulumi.StringOutput)
 }
 
-// Rule priority.
+// (Int) Rule priority.
 func (o GetSecurityGroupRulesRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// Source IP address segment for ingress authorization.
+// (String) Source IP address segment for ingress authorization.
 func (o GetSecurityGroupRulesRuleOutput) SourceCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.SourceCidrIp }).(pulumi.StringOutput)
 }
 
-// Source security group ID for ingress authorization.
+// (String) Source security group ID for ingress authorization.
 func (o GetSecurityGroupRulesRuleOutput) SourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.SourceGroupId }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud account of the source security group.
+// (String) Alibaba Cloud account of the source security group.
 func (o GetSecurityGroupRulesRuleOutput) SourceGroupOwnerAccount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupRulesRule) string { return v.SourceGroupOwnerAccount }).(pulumi.StringOutput)
 }
@@ -17274,21 +20491,22 @@ func (o GetSecurityGroupRulesRuleArrayOutput) Index(i pulumi.IntInput) GetSecuri
 }
 
 type GetSecurityGroupsGroup struct {
-	// Creation time of the security group.
+	// (String) Creation time of the security group.
 	CreationTime string `pulumi:"creationTime"`
-	// The description of the security group.
+	// (String) The description of the security group.
 	Description string `pulumi:"description"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	Id string `pulumi:"id"`
-	// Whether to allow inner network access.
+	// (Bool) Whether to allow inner network access.
 	InnerAccess bool `pulumi:"innerAccess"`
-	// The name of the security group.
+	// (String) The name of the security group.
 	Name string `pulumi:"name"`
-	// The Id of resource group which the securityGroup belongs.
+	// The Id of resource group which the `securityGroup` belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The type of the security group.
+	// (String) The type of the security group.
 	SecurityGroupType string `pulumi:"securityGroupType"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -17329,21 +20547,22 @@ type GetSecurityGroupsGroupInput interface {
 }
 
 type GetSecurityGroupsGroupArgs struct {
-	// Creation time of the security group.
+	// (String) Creation time of the security group.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The description of the security group.
+	// (String) The description of the security group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to allow inner network access.
+	// (Bool) Whether to allow inner network access.
 	InnerAccess pulumi.BoolInput `pulumi:"innerAccess"`
-	// The name of the security group.
+	// (String) The name of the security group.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The Id of resource group which the securityGroup belongs.
+	// The Id of resource group which the `securityGroup` belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The type of the security group.
+	// (String) The type of the security group.
 	SecurityGroupType pulumi.StringInput `pulumi:"securityGroupType"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -17423,42 +20642,43 @@ func (o GetSecurityGroupsGroupOutput) ToGetSecurityGroupsGroupOutputWithContext(
 	return o
 }
 
-// Creation time of the security group.
+// (String) Creation time of the security group.
 func (o GetSecurityGroupsGroupOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The description of the security group.
+// (String) The description of the security group.
 func (o GetSecurityGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetSecurityGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to allow inner network access.
+// (Bool) Whether to allow inner network access.
 func (o GetSecurityGroupsGroupOutput) InnerAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) bool { return v.InnerAccess }).(pulumi.BoolOutput)
 }
 
-// The name of the security group.
+// (String) The name of the security group.
 func (o GetSecurityGroupsGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Id of resource group which the securityGroup belongs.
+// The Id of resource group which the `securityGroup` belongs.
 func (o GetSecurityGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The type of the security group.
+// (String) The type of the security group.
 func (o GetSecurityGroupsGroupOutput) SecurityGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.SecurityGroupType }).(pulumi.StringOutput)
 }
 
 // A map of tags assigned to the ECS instances. It must be in the format:
+//
 // ```go
 // package main
 //
@@ -17515,46 +20735,62 @@ func (o GetSecurityGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetSecurityG
 }
 
 type GetSnapshotsSnapshot struct {
+	// The category of the snapshot. Valid values: `flash`, `standard`.
 	Category string `pulumi:"category"`
-	// Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+	// (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
 	CreationTime string `pulumi:"creationTime"`
-	// Description of the snapshot.
+	// (String) Description of the snapshot.
 	Description string `pulumi:"description"`
-	DiskId      string `pulumi:"diskId"`
-	// Whether the snapshot is encrypted or not.
+	// (String) The source disk ID.
+	DiskId string `pulumi:"diskId"`
+	// Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
 	Encrypted bool `pulumi:"encrypted"`
-	// ID of the snapshot.
-	Id                         string `pulumi:"id"`
-	InstantAccess              bool   `pulumi:"instantAccess"`
-	InstantAccessRetentionDays int    `pulumi:"instantAccessRetentionDays"`
-	// Name of the snapshot.
+	// (String) ID of the snapshot.
+	Id string `pulumi:"id"`
+	// (Bool) Whether instant access is enabled.
+	InstantAccess bool `pulumi:"instantAccess"`
+	// (Int) The retention days of instant access.
+	InstantAccessRetentionDays int `pulumi:"instantAccessRetentionDays"`
+	// (String) Name of the snapshot.
 	Name string `pulumi:"name"`
-	// Product code on the image market place.
+	// (String) Product code on the image market place.
 	ProductCode string `pulumi:"productCode"`
-	// Progress of snapshot creation, presented in percentage.
+	// (String) Progress of snapshot creation, presented in percentage.
 	Progress string `pulumi:"progress"`
-	// The remaining time of a snapshot creation task, in seconds.
-	RemainTime      int    `pulumi:"remainTime"`
+	// (Int) The remaining time of a snapshot creation task, in seconds.
+	RemainTime int `pulumi:"remainTime"`
+	// The resource group ID.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The number of days that an automatic snapshot retains in the console for your instance.
-	RetentionDays int    `pulumi:"retentionDays"`
-	SnapshotId    string `pulumi:"snapshotId"`
-	SnapshotName  string `pulumi:"snapshotName"`
-	SnapshotSn    string `pulumi:"snapshotSn"`
-	SnapshotType  string `pulumi:"snapshotType"`
-	// Source disk ID, which is retained after the source disk of the snapshot is deleted.
+	// (Int) The number of days that an automatic snapshot retains in the console for your instance.
+	RetentionDays int `pulumi:"retentionDays"`
+	// (String) The ID of the snapshot.
+	SnapshotId string `pulumi:"snapshotId"`
+	// The name of the snapshot.
+	SnapshotName string `pulumi:"snapshotName"`
+	// (String) The SN of the snapshot.
+	SnapshotSn string `pulumi:"snapshotSn"`
+	// The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
+	SnapshotType string `pulumi:"snapshotType"`
+	// (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
 	SourceDiskId string `pulumi:"sourceDiskId"`
-	// Size of the source disk, measured in GB.
+	// (String) Size of the source disk, measured in GB.
 	SourceDiskSize string `pulumi:"sourceDiskSize"`
-	// Source disk attribute. Value range: `System`,`Data`.
-	SourceDiskType    string `pulumi:"sourceDiskType"`
+	// The type of source disk:
+	// * `System`: The snapshots are created for system disks.
+	// * `Data`: The snapshots are created for data disks.
+	SourceDiskType string `pulumi:"sourceDiskType"`
+	// (String) The source storage type.
 	SourceStorageType string `pulumi:"sourceStorageType"`
-	// The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+	// The specified snapshot status. Default value: `all`. Optional values:
 	Status string `pulumi:"status"`
-	// A map of tags assigned to the snapshot.
+	// A map of tags assigned to snapshots.
 	Tags map[string]string `pulumi:"tags"`
-	Type string            `pulumi:"type"`
-	// Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+	// The snapshot category. Default value: `all`. Optional values:
+	// * auto: Auto snapshots.
+	// * user: Manual snapshots.
+	// * all: Auto and manual snapshots.
+	Type string `pulumi:"type"`
+	// The usage of the snapshot:
 	Usage string `pulumi:"usage"`
 }
 
@@ -17570,46 +20806,62 @@ type GetSnapshotsSnapshotInput interface {
 }
 
 type GetSnapshotsSnapshotArgs struct {
+	// The category of the snapshot. Valid values: `flash`, `standard`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+	// (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Description of the snapshot.
+	// (String) Description of the snapshot.
 	Description pulumi.StringInput `pulumi:"description"`
-	DiskId      pulumi.StringInput `pulumi:"diskId"`
-	// Whether the snapshot is encrypted or not.
+	// (String) The source disk ID.
+	DiskId pulumi.StringInput `pulumi:"diskId"`
+	// Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
 	Encrypted pulumi.BoolInput `pulumi:"encrypted"`
-	// ID of the snapshot.
-	Id                         pulumi.StringInput `pulumi:"id"`
-	InstantAccess              pulumi.BoolInput   `pulumi:"instantAccess"`
-	InstantAccessRetentionDays pulumi.IntInput    `pulumi:"instantAccessRetentionDays"`
-	// Name of the snapshot.
+	// (String) ID of the snapshot.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Bool) Whether instant access is enabled.
+	InstantAccess pulumi.BoolInput `pulumi:"instantAccess"`
+	// (Int) The retention days of instant access.
+	InstantAccessRetentionDays pulumi.IntInput `pulumi:"instantAccessRetentionDays"`
+	// (String) Name of the snapshot.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Product code on the image market place.
+	// (String) Product code on the image market place.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// Progress of snapshot creation, presented in percentage.
+	// (String) Progress of snapshot creation, presented in percentage.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The remaining time of a snapshot creation task, in seconds.
-	RemainTime      pulumi.IntInput    `pulumi:"remainTime"`
+	// (Int) The remaining time of a snapshot creation task, in seconds.
+	RemainTime pulumi.IntInput `pulumi:"remainTime"`
+	// The resource group ID.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The number of days that an automatic snapshot retains in the console for your instance.
-	RetentionDays pulumi.IntInput    `pulumi:"retentionDays"`
-	SnapshotId    pulumi.StringInput `pulumi:"snapshotId"`
-	SnapshotName  pulumi.StringInput `pulumi:"snapshotName"`
-	SnapshotSn    pulumi.StringInput `pulumi:"snapshotSn"`
-	SnapshotType  pulumi.StringInput `pulumi:"snapshotType"`
-	// Source disk ID, which is retained after the source disk of the snapshot is deleted.
+	// (Int) The number of days that an automatic snapshot retains in the console for your instance.
+	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
+	// (String) The ID of the snapshot.
+	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
+	// The name of the snapshot.
+	SnapshotName pulumi.StringInput `pulumi:"snapshotName"`
+	// (String) The SN of the snapshot.
+	SnapshotSn pulumi.StringInput `pulumi:"snapshotSn"`
+	// The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
+	SnapshotType pulumi.StringInput `pulumi:"snapshotType"`
+	// (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
 	SourceDiskId pulumi.StringInput `pulumi:"sourceDiskId"`
-	// Size of the source disk, measured in GB.
+	// (String) Size of the source disk, measured in GB.
 	SourceDiskSize pulumi.StringInput `pulumi:"sourceDiskSize"`
-	// Source disk attribute. Value range: `System`,`Data`.
-	SourceDiskType    pulumi.StringInput `pulumi:"sourceDiskType"`
+	// The type of source disk:
+	// * `System`: The snapshots are created for system disks.
+	// * `Data`: The snapshots are created for data disks.
+	SourceDiskType pulumi.StringInput `pulumi:"sourceDiskType"`
+	// (String) The source storage type.
 	SourceStorageType pulumi.StringInput `pulumi:"sourceStorageType"`
-	// The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+	// The specified snapshot status. Default value: `all`. Optional values:
 	Status pulumi.StringInput `pulumi:"status"`
-	// A map of tags assigned to the snapshot.
+	// A map of tags assigned to snapshots.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	Type pulumi.StringInput    `pulumi:"type"`
-	// Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+	// The snapshot category. Default value: `all`. Optional values:
+	// * auto: Auto snapshots.
+	// * user: Manual snapshots.
+	// * all: Auto and manual snapshots.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The usage of the snapshot:
 	Usage pulumi.StringInput `pulumi:"usage"`
 }
 
@@ -17664,121 +20916,137 @@ func (o GetSnapshotsSnapshotOutput) ToGetSnapshotsSnapshotOutputWithContext(ctx 
 	return o
 }
 
+// The category of the snapshot. Valid values: `flash`, `standard`.
 func (o GetSnapshotsSnapshotOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+// (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
 func (o GetSnapshotsSnapshotOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Description of the snapshot.
+// (String) Description of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The source disk ID.
 func (o GetSnapshotsSnapshotOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// Whether the snapshot is encrypted or not.
+// Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
 func (o GetSnapshotsSnapshotOutput) Encrypted() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) bool { return v.Encrypted }).(pulumi.BoolOutput)
 }
 
-// ID of the snapshot.
+// (String) ID of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Bool) Whether instant access is enabled.
 func (o GetSnapshotsSnapshotOutput) InstantAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) bool { return v.InstantAccess }).(pulumi.BoolOutput)
 }
 
+// (Int) The retention days of instant access.
 func (o GetSnapshotsSnapshotOutput) InstantAccessRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.InstantAccessRetentionDays }).(pulumi.IntOutput)
 }
 
-// Name of the snapshot.
+// (String) Name of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Product code on the image market place.
+// (String) Product code on the image market place.
 func (o GetSnapshotsSnapshotOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// Progress of snapshot creation, presented in percentage.
+// (String) Progress of snapshot creation, presented in percentage.
 func (o GetSnapshotsSnapshotOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The remaining time of a snapshot creation task, in seconds.
+// (Int) The remaining time of a snapshot creation task, in seconds.
 func (o GetSnapshotsSnapshotOutput) RemainTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RemainTime }).(pulumi.IntOutput)
 }
 
+// The resource group ID.
 func (o GetSnapshotsSnapshotOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The number of days that an automatic snapshot retains in the console for your instance.
+// (Int) The number of days that an automatic snapshot retains in the console for your instance.
 func (o GetSnapshotsSnapshotOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
+// (String) The ID of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
+// The name of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
+// (String) The SN of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotSn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotSn }).(pulumi.StringOutput)
 }
 
+// The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
 func (o GetSnapshotsSnapshotOutput) SnapshotType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotType }).(pulumi.StringOutput)
 }
 
-// Source disk ID, which is retained after the source disk of the snapshot is deleted.
+// (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
 func (o GetSnapshotsSnapshotOutput) SourceDiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceDiskId }).(pulumi.StringOutput)
 }
 
-// Size of the source disk, measured in GB.
+// (String) Size of the source disk, measured in GB.
 func (o GetSnapshotsSnapshotOutput) SourceDiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceDiskSize }).(pulumi.StringOutput)
 }
 
-// Source disk attribute. Value range: `System`,`Data`.
+// The type of source disk:
+// * `System`: The snapshots are created for system disks.
+// * `Data`: The snapshots are created for data disks.
 func (o GetSnapshotsSnapshotOutput) SourceDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceDiskType }).(pulumi.StringOutput)
 }
 
+// (String) The source storage type.
 func (o GetSnapshotsSnapshotOutput) SourceStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceStorageType }).(pulumi.StringOutput)
 }
 
-// The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+// The specified snapshot status. Default value: `all`. Optional values:
 func (o GetSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// A map of tags assigned to the snapshot.
+// A map of tags assigned to snapshots.
 func (o GetSnapshotsSnapshotOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// The snapshot category. Default value: `all`. Optional values:
+// * auto: Auto snapshots.
+// * user: Manual snapshots.
+// * all: Auto and manual snapshots.
 func (o GetSnapshotsSnapshotOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+// The usage of the snapshot:
 func (o GetSnapshotsSnapshotOutput) Usage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Usage }).(pulumi.StringOutput)
 }
@@ -17812,6 +21080,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AutoSnapshotPolicyTargetTagArrayInput)(nil)).Elem(), AutoSnapshotPolicyTargetTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DedicatedHostNetworkAttributeInput)(nil)).Elem(), DedicatedHostNetworkAttributeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DedicatedHostNetworkAttributeArrayInput)(nil)).Elem(), DedicatedHostNetworkAttributeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DiagnosticReportTimeoutsInput)(nil)).Elem(), DiagnosticReportTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DiagnosticReportTimeoutsPtrInput)(nil)).Elem(), DiagnosticReportTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsInstanceSetDataDiskInput)(nil)).Elem(), EcsInstanceSetDataDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsInstanceSetDataDiskArrayInput)(nil)).Elem(), EcsInstanceSetDataDiskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsInstanceSetExcludeInstanceFilterInput)(nil)).Elem(), EcsInstanceSetExcludeInstanceFilterArgs{})
@@ -17824,10 +21094,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateImageOptionsPtrInput)(nil)).Elem(), EcsLaunchTemplateImageOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateNetworkInterfacesInput)(nil)).Elem(), EcsLaunchTemplateNetworkInterfacesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateNetworkInterfacesPtrInput)(nil)).Elem(), EcsLaunchTemplateNetworkInterfacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateSecurityOptionsInput)(nil)).Elem(), EcsLaunchTemplateSecurityOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateSecurityOptionsPtrInput)(nil)).Elem(), EcsLaunchTemplateSecurityOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateSystemDiskInput)(nil)).Elem(), EcsLaunchTemplateSystemDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsLaunchTemplateSystemDiskPtrInput)(nil)).Elem(), EcsLaunchTemplateSystemDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsPrefixListEntryInput)(nil)).Elem(), EcsPrefixListEntryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcsPrefixListEntryArrayInput)(nil)).Elem(), EcsPrefixListEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ElasticityAssuranceRecurrenceRuleInput)(nil)).Elem(), ElasticityAssuranceRecurrenceRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ElasticityAssuranceRecurrenceRuleArrayInput)(nil)).Elem(), ElasticityAssuranceRecurrenceRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImageDiskDeviceMappingInput)(nil)).Elem(), ImageDiskDeviceMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImageDiskDeviceMappingArrayInput)(nil)).Elem(), ImageDiskDeviceMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImageFeaturesInput)(nil)).Elem(), ImageFeaturesArgs{})
@@ -17852,8 +21126,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateImageOptionsPtrInput)(nil)).Elem(), LaunchTemplateImageOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateNetworkInterfacesInput)(nil)).Elem(), LaunchTemplateNetworkInterfacesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateNetworkInterfacesPtrInput)(nil)).Elem(), LaunchTemplateNetworkInterfacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateSecurityOptionsInput)(nil)).Elem(), LaunchTemplateSecurityOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateSecurityOptionsPtrInput)(nil)).Elem(), LaunchTemplateSecurityOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateSystemDiskInput)(nil)).Elem(), LaunchTemplateSystemDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateSystemDiskPtrInput)(nil)).Elem(), LaunchTemplateSystemDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTagInput)(nil)).Elem(), PlanMaintenanceWindowTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTagArrayInput)(nil)).Elem(), PlanMaintenanceWindowTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTimePeriodInput)(nil)).Elem(), PlanMaintenanceWindowTimePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTimePeriodArrayInput)(nil)).Elem(), PlanMaintenanceWindowTimePeriodArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTimePeriodRangeListInput)(nil)).Elem(), PlanMaintenanceWindowTimePeriodRangeListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTimePeriodRangeListArrayInput)(nil)).Elem(), PlanMaintenanceWindowTimePeriodRangeListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTimeoutsInput)(nil)).Elem(), PlanMaintenanceWindowTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanMaintenanceWindowTimeoutsPtrInput)(nil)).Elem(), PlanMaintenanceWindowTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ReservedInstanceOperationLockInput)(nil)).Elem(), ReservedInstanceOperationLockArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ReservedInstanceOperationLockArrayInput)(nil)).Elem(), ReservedInstanceOperationLockArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SnapshotPolicyCopyEncryptionConfigurationInput)(nil)).Elem(), SnapshotPolicyCopyEncryptionConfigurationArgs{})
@@ -17862,6 +21146,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SnapshotPolicyTargetTagArrayInput)(nil)).Elem(), SnapshotPolicyTargetTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActivationsActivationInput)(nil)).Elem(), GetActivationsActivationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActivationsActivationArrayInput)(nil)).Elem(), GetActivationsActivationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupCandidateOptionInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupCandidateOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupCandidateOptionArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupCandidateOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupCapacitySpecificationInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupCapacitySpecificationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupCapacitySpecificationArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupCapacitySpecificationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupLaunchTemplateConfigInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupLaunchTemplateConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupPayAsYouGoOptionInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupPayAsYouGoOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupSpotOptionInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupSpotOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupSpotOptionArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupSpotOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupTargetCapacitySpecificationInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayInput)(nil)).Elem(), GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoSnapshotPoliciesPolicyInput)(nil)).Elem(), GetAutoSnapshotPoliciesPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoSnapshotPoliciesPolicyArrayInput)(nil)).Elem(), GetAutoSnapshotPoliciesPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoSnapshotPoliciesPolicyTargetTagInput)(nil)).Elem(), GetAutoSnapshotPoliciesPolicyTargetTagArgs{})
@@ -17960,6 +21258,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetElasticityAssurancesAssuranceAllocatedResourceArrayInput)(nil)).Elem(), GetElasticityAssurancesAssuranceAllocatedResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHpcClustersClusterInput)(nil)).Elem(), GetHpcClustersClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHpcClustersClusterArrayInput)(nil)).Elem(), GetHpcClustersClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetImagePipelineExecutionsExecutionInput)(nil)).Elem(), GetImagePipelineExecutionsExecutionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetImagePipelineExecutionsExecutionArrayInput)(nil)).Elem(), GetImagePipelineExecutionsExecutionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageInput)(nil)).Elem(), GetImagesImageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageArrayInput)(nil)).Elem(), GetImagesImageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageDiskDeviceMappingInput)(nil)).Elem(), GetImagesImageDiskDeviceMappingArgs{})
@@ -17990,6 +21290,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkInterfacesInterfaceArrayInput)(nil)).Elem(), GetNetworkInterfacesInterfaceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkInterfacesInterfaceAssociatedPublicIpInput)(nil)).Elem(), GetNetworkInterfacesInterfaceAssociatedPublicIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkInterfacesInterfaceAssociatedPublicIpArrayInput)(nil)).Elem(), GetNetworkInterfacesInterfaceAssociatedPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsTimeoutsInput)(nil)).Elem(), GetPlanMaintenanceWindowsTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsTimeoutsPtrInput)(nil)).Elem(), GetPlanMaintenanceWindowsTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowArrayInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTagInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTagArrayInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriodInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowTimePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriodRangeListInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayInput)(nil)).Elem(), GetPlanMaintenanceWindowsWindowTimePeriodRangeListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityGroupRulesRuleInput)(nil)).Elem(), GetSecurityGroupRulesRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityGroupRulesRuleArrayInput)(nil)).Elem(), GetSecurityGroupRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityGroupsGroupInput)(nil)).Elem(), GetSecurityGroupsGroupArgs{})
@@ -18004,6 +21313,8 @@ func init() {
 	pulumi.RegisterOutputType(AutoSnapshotPolicyTargetTagArrayOutput{})
 	pulumi.RegisterOutputType(DedicatedHostNetworkAttributeOutput{})
 	pulumi.RegisterOutputType(DedicatedHostNetworkAttributeArrayOutput{})
+	pulumi.RegisterOutputType(DiagnosticReportTimeoutsOutput{})
+	pulumi.RegisterOutputType(DiagnosticReportTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(EcsInstanceSetDataDiskOutput{})
 	pulumi.RegisterOutputType(EcsInstanceSetDataDiskArrayOutput{})
 	pulumi.RegisterOutputType(EcsInstanceSetExcludeInstanceFilterOutput{})
@@ -18016,10 +21327,14 @@ func init() {
 	pulumi.RegisterOutputType(EcsLaunchTemplateImageOptionsPtrOutput{})
 	pulumi.RegisterOutputType(EcsLaunchTemplateNetworkInterfacesOutput{})
 	pulumi.RegisterOutputType(EcsLaunchTemplateNetworkInterfacesPtrOutput{})
+	pulumi.RegisterOutputType(EcsLaunchTemplateSecurityOptionsOutput{})
+	pulumi.RegisterOutputType(EcsLaunchTemplateSecurityOptionsPtrOutput{})
 	pulumi.RegisterOutputType(EcsLaunchTemplateSystemDiskOutput{})
 	pulumi.RegisterOutputType(EcsLaunchTemplateSystemDiskPtrOutput{})
 	pulumi.RegisterOutputType(EcsPrefixListEntryOutput{})
 	pulumi.RegisterOutputType(EcsPrefixListEntryArrayOutput{})
+	pulumi.RegisterOutputType(ElasticityAssuranceRecurrenceRuleOutput{})
+	pulumi.RegisterOutputType(ElasticityAssuranceRecurrenceRuleArrayOutput{})
 	pulumi.RegisterOutputType(ImageDiskDeviceMappingOutput{})
 	pulumi.RegisterOutputType(ImageDiskDeviceMappingArrayOutput{})
 	pulumi.RegisterOutputType(ImageFeaturesOutput{})
@@ -18044,8 +21359,18 @@ func init() {
 	pulumi.RegisterOutputType(LaunchTemplateImageOptionsPtrOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateNetworkInterfacesOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateNetworkInterfacesPtrOutput{})
+	pulumi.RegisterOutputType(LaunchTemplateSecurityOptionsOutput{})
+	pulumi.RegisterOutputType(LaunchTemplateSecurityOptionsPtrOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateSystemDiskOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateSystemDiskPtrOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTagOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTagArrayOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTimePeriodOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTimePeriodArrayOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTimePeriodRangeListOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTimePeriodRangeListArrayOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTimeoutsOutput{})
+	pulumi.RegisterOutputType(PlanMaintenanceWindowTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ReservedInstanceOperationLockOutput{})
 	pulumi.RegisterOutputType(ReservedInstanceOperationLockArrayOutput{})
 	pulumi.RegisterOutputType(SnapshotPolicyCopyEncryptionConfigurationOutput{})
@@ -18054,6 +21379,20 @@ func init() {
 	pulumi.RegisterOutputType(SnapshotPolicyTargetTagArrayOutput{})
 	pulumi.RegisterOutputType(GetActivationsActivationOutput{})
 	pulumi.RegisterOutputType(GetActivationsActivationArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupCandidateOptionOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupCandidateOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupCapacitySpecificationOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupCapacitySpecificationArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupLaunchTemplateConfigOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupLaunchTemplateConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupPayAsYouGoOptionOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupPayAsYouGoOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupSpotOptionOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupSpotOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupTargetCapacitySpecificationOutput{})
+	pulumi.RegisterOutputType(GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArrayOutput{})
 	pulumi.RegisterOutputType(GetAutoSnapshotPoliciesPolicyOutput{})
 	pulumi.RegisterOutputType(GetAutoSnapshotPoliciesPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetAutoSnapshotPoliciesPolicyTargetTagOutput{})
@@ -18152,6 +21491,8 @@ func init() {
 	pulumi.RegisterOutputType(GetElasticityAssurancesAssuranceAllocatedResourceArrayOutput{})
 	pulumi.RegisterOutputType(GetHpcClustersClusterOutput{})
 	pulumi.RegisterOutputType(GetHpcClustersClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetImagePipelineExecutionsExecutionOutput{})
+	pulumi.RegisterOutputType(GetImagePipelineExecutionsExecutionArrayOutput{})
 	pulumi.RegisterOutputType(GetImagesImageOutput{})
 	pulumi.RegisterOutputType(GetImagesImageArrayOutput{})
 	pulumi.RegisterOutputType(GetImagesImageDiskDeviceMappingOutput{})
@@ -18182,6 +21523,15 @@ func init() {
 	pulumi.RegisterOutputType(GetNetworkInterfacesInterfaceArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkInterfacesInterfaceAssociatedPublicIpOutput{})
 	pulumi.RegisterOutputType(GetNetworkInterfacesInterfaceAssociatedPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowArrayOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowTagOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowTagArrayOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowTimePeriodOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowTimePeriodRangeListOutput{})
+	pulumi.RegisterOutputType(GetPlanMaintenanceWindowsWindowTimePeriodRangeListArrayOutput{})
 	pulumi.RegisterOutputType(GetSecurityGroupRulesRuleOutput{})
 	pulumi.RegisterOutputType(GetSecurityGroupRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetSecurityGroupsGroupOutput{})

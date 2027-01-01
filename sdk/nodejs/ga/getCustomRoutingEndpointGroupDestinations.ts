@@ -87,19 +87,19 @@ export interface GetCustomRoutingEndpointGroupDestinationsArgs {
  */
 export interface GetCustomRoutingEndpointGroupDestinationsResult {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     readonly acceleratorId: string;
     /**
-     * A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+     * A list of Custom Routing Endpoint Group Destinations.
      */
     readonly customRoutingEndpointGroupDestinations: outputs.ga.GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination[];
     /**
-     * The ID of the Custom Routing Endpoint Group.
+     * (String) The ID of the Custom Routing Endpoint Group.
      */
     readonly endpointGroupId?: string;
     /**
-     * The start port of the backend service port range of the endpoint group.
+     * (Int) The start port of the backend service port range of the endpoint group.
      */
     readonly fromPort?: number;
     /**
@@ -108,18 +108,18 @@ export interface GetCustomRoutingEndpointGroupDestinationsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     readonly listenerId?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The backend service protocol of the endpoint group.
+     * (List) The backend service protocol of the endpoint group.
      */
     readonly protocols?: string[];
     /**
-     * The end port of the backend service port range of the endpoint group.
+     * (Int) The end port of the backend service port range of the endpoint group.
      */
     readonly toPort?: number;
 }

@@ -37,13 +37,13 @@ class GetBindingsBindingResult(dict):
                  source_exchange: _builtins.str,
                  virtual_host_name: _builtins.str):
         """
-        :param _builtins.str argument: X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
-        :param _builtins.str binding_key: The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
-        :param _builtins.str binding_type: The Target Binding Types.
-        :param _builtins.str destination_name: The Target Queue Or Exchange of the Name.
-        :param _builtins.str id: The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
+        :param _builtins.str argument: (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+        :param _builtins.str binding_key: (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
+        :param _builtins.str binding_type: (String) The Target Binding Types.
+        :param _builtins.str destination_name: (String) The Target Queue Or Exchange of the Name.
+        :param _builtins.str id: (String) The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
         :param _builtins.str instance_id: Instance Id.
-        :param _builtins.str source_exchange: The Source Exchange Name.
+        :param _builtins.str source_exchange: (String) The Source Exchange Name.
         :param _builtins.str virtual_host_name: Virtualhost Name.
         """
         pulumi.set(__self__, "argument", argument)
@@ -59,7 +59,7 @@ class GetBindingsBindingResult(dict):
     @pulumi.getter
     def argument(self) -> _builtins.str:
         """
-        X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+        (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
         """
         return pulumi.get(self, "argument")
 
@@ -67,7 +67,7 @@ class GetBindingsBindingResult(dict):
     @pulumi.getter(name="bindingKey")
     def binding_key(self) -> _builtins.str:
         """
-        The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
+        (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
         """
         return pulumi.get(self, "binding_key")
 
@@ -75,7 +75,7 @@ class GetBindingsBindingResult(dict):
     @pulumi.getter(name="bindingType")
     def binding_type(self) -> _builtins.str:
         """
-        The Target Binding Types.
+        (String) The Target Binding Types.
         """
         return pulumi.get(self, "binding_type")
 
@@ -83,7 +83,7 @@ class GetBindingsBindingResult(dict):
     @pulumi.getter(name="destinationName")
     def destination_name(self) -> _builtins.str:
         """
-        The Target Queue Or Exchange of the Name.
+        (String) The Target Queue Or Exchange of the Name.
         """
         return pulumi.get(self, "destination_name")
 
@@ -91,7 +91,7 @@ class GetBindingsBindingResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
+        (String) The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -107,7 +107,7 @@ class GetBindingsBindingResult(dict):
     @pulumi.getter(name="sourceExchange")
     def source_exchange(self) -> _builtins.str:
         """
-        The Source Exchange Name.
+        (String) The Source Exchange Name.
         """
         return pulumi.get(self, "source_exchange")
 
@@ -132,12 +132,12 @@ class GetExchangesExchangeResult(dict):
                  instance_id: _builtins.str,
                  virtual_host_name: _builtins.str):
         """
-        :param Mapping[str, _builtins.str] attributes: The attributes.
-        :param _builtins.bool auto_delete_state: Indicates whether the Auto Delete attribute is configured.
-        :param _builtins.str create_time: The creation time.
-        :param _builtins.str exchange_name: The name of the exchange.
-        :param _builtins.str exchange_type: The type of the exchange.
-        :param _builtins.str id: The ID of the Exchange. Its value is same as Queue Name.
+        :param Mapping[str, _builtins.str] attributes: (Map) The attributes.
+        :param _builtins.bool auto_delete_state: (Bool) Indicates whether the Auto Delete attribute is configured.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str exchange_name: (String) The name of the exchange.
+        :param _builtins.str exchange_type: (String) The type of the exchange.
+        :param _builtins.str id: (String) The ID of the Exchange. Its value is same as Queue Name.
         :param _builtins.str instance_id: The ID of the instance.
         :param _builtins.str virtual_host_name: The name of virtual host where an exchange resides.
         """
@@ -154,7 +154,7 @@ class GetExchangesExchangeResult(dict):
     @pulumi.getter
     def attributes(self) -> Mapping[str, _builtins.str]:
         """
-        The attributes.
+        (Map) The attributes.
         """
         return pulumi.get(self, "attributes")
 
@@ -162,7 +162,7 @@ class GetExchangesExchangeResult(dict):
     @pulumi.getter(name="autoDeleteState")
     def auto_delete_state(self) -> _builtins.bool:
         """
-        Indicates whether the Auto Delete attribute is configured.
+        (Bool) Indicates whether the Auto Delete attribute is configured.
         """
         return pulumi.get(self, "auto_delete_state")
 
@@ -170,7 +170,7 @@ class GetExchangesExchangeResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -178,7 +178,7 @@ class GetExchangesExchangeResult(dict):
     @pulumi.getter(name="exchangeName")
     def exchange_name(self) -> _builtins.str:
         """
-        The name of the exchange.
+        (String) The name of the exchange.
         """
         return pulumi.get(self, "exchange_name")
 
@@ -186,7 +186,7 @@ class GetExchangesExchangeResult(dict):
     @pulumi.getter(name="exchangeType")
     def exchange_type(self) -> _builtins.str:
         """
-        The type of the exchange.
+        (String) The type of the exchange.
         """
         return pulumi.get(self, "exchange_type")
 
@@ -194,7 +194,7 @@ class GetExchangesExchangeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Exchange. Its value is same as Queue Name.
+        (String) The ID of the Exchange. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -234,21 +234,21 @@ class GetInstancesInstanceResult(dict):
                  status: _builtins.str,
                  support_eip: _builtins.bool):
         """
-        :param _builtins.str create_time: The timestamp that indicates when the order was created.
-        :param _builtins.str expire_time: The timestamp that indicates when the instance expires.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str instance_id: THe instance Id.
-        :param _builtins.str instance_name: THe instance name.
-        :param _builtins.str instance_type: The instance type.
-        :param _builtins.str payment_type: The billing method of the instance. **Note:** `payment_type` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str private_end_point: The virtual private cloud (VPC) endpoint of the instance.
-        :param _builtins.str public_endpoint: The public endpoint of the instance.
-        :param _builtins.int renewal_duration: Auto renewal period of an instance. **Note:** `renewal_duration` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str renewal_duration_unit: Automatic renewal period unit. **Note:** `renewal_duration_unit` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str renewal_status: Whether to renew an instance automatically or not. **Note:** `renewal_status` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.bool serverless_switch: (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+        :param _builtins.str create_time: (String) The timestamp that indicates when the order was created.
+        :param _builtins.str expire_time: (String) The timestamp that indicates when the instance expires.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str instance_id: (String) THe instance Id.
+        :param _builtins.str instance_name: (String) THe instance name.
+        :param _builtins.str instance_type: (String) The instance type.
+        :param _builtins.str payment_type: (String) The billing method of the instance.
+        :param _builtins.str private_end_point: (String) The virtual private cloud (VPC) endpoint of the instance.
+        :param _builtins.str public_endpoint: (String) The public endpoint of the instance.
+        :param _builtins.int renewal_duration: (Int) Auto renewal period of an instance.
+        :param _builtins.str renewal_duration_unit: (String) Automatic renewal period unit.
+        :param _builtins.str renewal_status: (String) Whether to renew an instance automatically or not.
+        :param _builtins.bool serverless_switch: (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
         :param _builtins.str status: The status of the resource. Valid values: `DEPLOYING`, `SERVING`, `EXPIRED`, `RELEASED`.
-        :param _builtins.bool support_eip: Indicates whether the instance supports elastic IP addresses (EIPs).
+        :param _builtins.bool support_eip: (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "expire_time", expire_time)
@@ -270,7 +270,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The timestamp that indicates when the order was created.
+        (String) The timestamp that indicates when the order was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -278,7 +278,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The timestamp that indicates when the instance expires.
+        (String) The timestamp that indicates when the instance expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -286,7 +286,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -294,7 +294,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        THe instance Id.
+        (String) THe instance Id.
         """
         return pulumi.get(self, "instance_id")
 
@@ -302,7 +302,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        THe instance name.
+        (String) THe instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -310,7 +310,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type.
+        (String) The instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -318,7 +318,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the instance. **Note:** `payment_type` takes effect only if `enable_details` is set to `true`.
+        (String) The billing method of the instance.
         """
         return pulumi.get(self, "payment_type")
 
@@ -326,7 +326,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="privateEndPoint")
     def private_end_point(self) -> _builtins.str:
         """
-        The virtual private cloud (VPC) endpoint of the instance.
+        (String) The virtual private cloud (VPC) endpoint of the instance.
         """
         return pulumi.get(self, "private_end_point")
 
@@ -334,7 +334,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="publicEndpoint")
     def public_endpoint(self) -> _builtins.str:
         """
-        The public endpoint of the instance.
+        (String) The public endpoint of the instance.
         """
         return pulumi.get(self, "public_endpoint")
 
@@ -342,7 +342,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> _builtins.int:
         """
-        Auto renewal period of an instance. **Note:** `renewal_duration` takes effect only if `enable_details` is set to `true`.
+        (Int) Auto renewal period of an instance.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -350,7 +350,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="renewalDurationUnit")
     def renewal_duration_unit(self) -> _builtins.str:
         """
-        Automatic renewal period unit. **Note:** `renewal_duration_unit` takes effect only if `enable_details` is set to `true`.
+        (String) Automatic renewal period unit.
         """
         return pulumi.get(self, "renewal_duration_unit")
 
@@ -358,7 +358,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> _builtins.str:
         """
-        Whether to renew an instance automatically or not. **Note:** `renewal_status` takes effect only if `enable_details` is set to `true`.
+        (String) Whether to renew an instance automatically or not.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -366,7 +366,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serverlessSwitch")
     def serverless_switch(self) -> _builtins.bool:
         """
-        (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+        (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
         """
         return pulumi.get(self, "serverless_switch")
 
@@ -382,7 +382,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="supportEip")
     def support_eip(self) -> _builtins.bool:
         """
-        Indicates whether the instance supports elastic IP addresses (EIPs).
+        (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
         """
         return pulumi.get(self, "support_eip")
 
@@ -396,11 +396,11 @@ class GetOpenSourceAccountsAccountResult(dict):
                  password: _builtins.str,
                  user_name: _builtins.str):
         """
-        :param _builtins.str description: Description.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str description: (String) Description.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str instance_id: Instance ID.
-        :param _builtins.str password: User password.
-        :param _builtins.str user_name: User name.
+        :param _builtins.str password: (Sensitive, String) User password.
+        :param _builtins.str user_name: (String) User name.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -412,7 +412,7 @@ class GetOpenSourceAccountsAccountResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description.
+        (String) Description.
         """
         return pulumi.get(self, "description")
 
@@ -420,7 +420,7 @@ class GetOpenSourceAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -436,7 +436,7 @@ class GetOpenSourceAccountsAccountResult(dict):
     @pulumi.getter
     def password(self) -> _builtins.str:
         """
-        User password.
+        (Sensitive, String) User password.
         """
         return pulumi.get(self, "password")
 
@@ -444,7 +444,7 @@ class GetOpenSourceAccountsAccountResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        User name.
+        (String) User name.
         """
         return pulumi.get(self, "user_name")
 
@@ -460,13 +460,13 @@ class GetOpenSourcePermissionsPermissionResult(dict):
                  vhost: _builtins.str,
                  write: _builtins.str):
         """
-        :param _builtins.str configure: Permission configuration, such as .
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str configure: (String) Permission configuration, such as .
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str instance_id: Instance ID.
-        :param _builtins.str read: Read permission, such as .
+        :param _builtins.str read: (String) Read permission, such as .
         :param _builtins.str user_name: Username.
-        :param _builtins.str vhost: Vhost of the instance.
-        :param _builtins.str write: Write permission, such as .
+        :param _builtins.str vhost: (String) Vhost of the instance.
+        :param _builtins.str write: (String) Write permission, such as .
         """
         pulumi.set(__self__, "configure", configure)
         pulumi.set(__self__, "id", id)
@@ -480,7 +480,7 @@ class GetOpenSourcePermissionsPermissionResult(dict):
     @pulumi.getter
     def configure(self) -> _builtins.str:
         """
-        Permission configuration, such as .
+        (String) Permission configuration, such as .
         """
         return pulumi.get(self, "configure")
 
@@ -488,7 +488,7 @@ class GetOpenSourcePermissionsPermissionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -504,7 +504,7 @@ class GetOpenSourcePermissionsPermissionResult(dict):
     @pulumi.getter
     def read(self) -> _builtins.str:
         """
-        Read permission, such as .
+        (String) Read permission, such as .
         """
         return pulumi.get(self, "read")
 
@@ -520,7 +520,7 @@ class GetOpenSourcePermissionsPermissionResult(dict):
     @pulumi.getter
     def vhost(self) -> _builtins.str:
         """
-        Vhost of the instance.
+        (String) Vhost of the instance.
         """
         return pulumi.get(self, "vhost")
 
@@ -528,7 +528,7 @@ class GetOpenSourcePermissionsPermissionResult(dict):
     @pulumi.getter
     def write(self) -> _builtins.str:
         """
-        Write permission, such as .
+        (String) Write permission, such as .
         """
         return pulumi.get(self, "write")
 
@@ -546,14 +546,14 @@ class GetQueuesQueueResult(dict):
                  queue_name: _builtins.str,
                  virtual_host_name: _builtins.str):
         """
-        :param Mapping[str, _builtins.str] attributes: The attributes for the Queue.
-        :param _builtins.bool auto_delete_state: Specifies whether the Auto Delete attribute is configured.
-        :param _builtins.str create_time: CreateTime.
-        :param _builtins.bool exclusive_state: Specifies whether the queue is an exclusive queue.
-        :param _builtins.str id: The ID of the Queue. Its value is same as Queue Name.
+        :param Mapping[str, _builtins.str] attributes: (Map) The attributes for the Queue.
+        :param _builtins.bool auto_delete_state: (Bool) Specifies whether the Auto Delete attribute is configured.
+        :param _builtins.str create_time: (String) CreateTime.
+        :param _builtins.bool exclusive_state: (Bool) Specifies whether the queue is an exclusive queue.
+        :param _builtins.str id: (String) The ID of the Queue. Its value is same as Queue Name.
         :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str last_consume_time: The last consume time.
-        :param _builtins.str queue_name: The queue name.
+        :param _builtins.str last_consume_time: (String) The last consume time.
+        :param _builtins.str queue_name: (String) The queue name.
         :param _builtins.str virtual_host_name: The name of the virtual host.
         """
         pulumi.set(__self__, "attributes", attributes)
@@ -570,7 +570,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter
     def attributes(self) -> Mapping[str, _builtins.str]:
         """
-        The attributes for the Queue.
+        (Map) The attributes for the Queue.
         """
         return pulumi.get(self, "attributes")
 
@@ -578,7 +578,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="autoDeleteState")
     def auto_delete_state(self) -> _builtins.bool:
         """
-        Specifies whether the Auto Delete attribute is configured.
+        (Bool) Specifies whether the Auto Delete attribute is configured.
         """
         return pulumi.get(self, "auto_delete_state")
 
@@ -586,7 +586,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        CreateTime.
+        (String) CreateTime.
         """
         return pulumi.get(self, "create_time")
 
@@ -594,7 +594,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="exclusiveState")
     def exclusive_state(self) -> _builtins.bool:
         """
-        Specifies whether the queue is an exclusive queue.
+        (Bool) Specifies whether the queue is an exclusive queue.
         """
         return pulumi.get(self, "exclusive_state")
 
@@ -602,7 +602,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Queue. Its value is same as Queue Name.
+        (String) The ID of the Queue. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -618,7 +618,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="lastConsumeTime")
     def last_consume_time(self) -> _builtins.str:
         """
-        The last consume time.
+        (String) The last consume time.
         """
         return pulumi.get(self, "last_consume_time")
 
@@ -626,7 +626,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="queueName")
     def queue_name(self) -> _builtins.str:
         """
-        The queue name.
+        (String) The queue name.
         """
         return pulumi.get(self, "queue_name")
 
@@ -650,13 +650,13 @@ class GetStaticAccountsAccountResult(dict):
                  password: _builtins.str,
                  user_name: _builtins.str):
         """
-        :param _builtins.str access_key: Access key.
-        :param _builtins.str create_time: Create time stamp. Unix timestamp, to millisecond level.
-        :param _builtins.str id: The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
+        :param _builtins.str access_key: (String) Access key.
+        :param _builtins.str create_time: (String) Create time stamp. Unix timestamp, to millisecond level.
+        :param _builtins.str id: (String) The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
         :param _builtins.str instance_id: InstanceId
-        :param _builtins.str master_uid: The ID of the user's primary account.
-        :param _builtins.str password: Static password.
-        :param _builtins.str user_name: Static username.
+        :param _builtins.str master_uid: (String) The ID of the user's primary account.
+        :param _builtins.str password: (Sensitive, String) Static password.
+        :param _builtins.str user_name: (String) Static username.
         """
         pulumi.set(__self__, "access_key", access_key)
         pulumi.set(__self__, "create_time", create_time)
@@ -670,7 +670,7 @@ class GetStaticAccountsAccountResult(dict):
     @pulumi.getter(name="accessKey")
     def access_key(self) -> _builtins.str:
         """
-        Access key.
+        (String) Access key.
         """
         return pulumi.get(self, "access_key")
 
@@ -678,7 +678,7 @@ class GetStaticAccountsAccountResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Create time stamp. Unix timestamp, to millisecond level.
+        (String) Create time stamp. Unix timestamp, to millisecond level.
         """
         return pulumi.get(self, "create_time")
 
@@ -686,7 +686,7 @@ class GetStaticAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
+        (String) The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
         """
         return pulumi.get(self, "id")
 
@@ -702,7 +702,7 @@ class GetStaticAccountsAccountResult(dict):
     @pulumi.getter(name="masterUid")
     def master_uid(self) -> _builtins.str:
         """
-        The ID of the user's primary account.
+        (String) The ID of the user's primary account.
         """
         return pulumi.get(self, "master_uid")
 
@@ -710,7 +710,7 @@ class GetStaticAccountsAccountResult(dict):
     @pulumi.getter
     def password(self) -> _builtins.str:
         """
-        Static password.
+        (Sensitive, String) Static password.
         """
         return pulumi.get(self, "password")
 
@@ -718,7 +718,7 @@ class GetStaticAccountsAccountResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        Static username.
+        (String) Static username.
         """
         return pulumi.get(self, "user_name")
 
@@ -730,9 +730,9 @@ class GetVirtualHostsHostResult(dict):
                  instance_id: _builtins.str,
                  virtual_host_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Virtual Host.
+        :param _builtins.str id: (String) The ID of the Virtual Host.
         :param _builtins.str instance_id: InstanceId.
-        :param _builtins.str virtual_host_name: VirtualHostName.
+        :param _builtins.str virtual_host_name: (String) VirtualHostName.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -742,7 +742,7 @@ class GetVirtualHostsHostResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Virtual Host.
+        (String) The ID of the Virtual Host.
         """
         return pulumi.get(self, "id")
 
@@ -758,7 +758,7 @@ class GetVirtualHostsHostResult(dict):
     @pulumi.getter(name="virtualHostName")
     def virtual_host_name(self) -> _builtins.str:
         """
-        VirtualHostName.
+        (String) VirtualHostName.
         """
         return pulumi.get(self, "virtual_host_name")
 

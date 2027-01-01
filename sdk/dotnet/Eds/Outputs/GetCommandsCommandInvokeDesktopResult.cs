@@ -18,43 +18,43 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string DesktopId;
         /// <summary>
-        /// Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+        /// (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
         /// </summary>
         public readonly int Dropped;
         /// <summary>
-        /// Command of the Failure Or Perform the Reason for the Failure of the Code.
+        /// (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
         /// </summary>
         public readonly string ErrorCode;
         /// <summary>
-        /// Command of the Failure Or Perform the Reason for the Failure of the Details.
+        /// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
         /// </summary>
         public readonly string ErrorInfo;
         /// <summary>
-        /// Command of the Failure Or Perform the Reason for the Failure of the Details.
+        /// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
         /// </summary>
         public readonly string ExitCode;
         /// <summary>
-        /// The Script Process until the End of Time.
+        /// (String) The Script Process until the End of Time.
         /// </summary>
         public readonly string FinishTime;
         /// <summary>
-        /// A Single Cloud Desktop Script Progress Status.
+        /// (String) A Single Cloud Desktop Script Progress Status.
         /// </summary>
         public readonly string InvocationStatus;
         /// <summary>
-        /// Script the Output of the Process.
+        /// (String) Script the Output of the Process.
         /// </summary>
         public readonly string Output;
         /// <summary>
-        /// Command in the Desktop Implementation.
+        /// (Int) Command in the Desktop Implementation.
         /// </summary>
         public readonly int Repeats;
         /// <summary>
-        /// The Script Process on the Desktop, in the Start Timing of the Execution.
+        /// (String) The Script Process on the Desktop, in the Start Timing of the Execution.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// If You Use the invocation Indicates That the Call of the Time.
+        /// (String) If You Use the invocation Indicates That the Call of the Time.
         /// </summary>
         public readonly string StopTime;
 

@@ -74,7 +74,7 @@ type GetZonesArgs struct {
 	Ids []string `pulumi:"ids"`
 	// The keyword of the zone name.
 	Keyword *string `pulumi:"keyword"`
-	// The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+	// The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
 	Lang *string `pulumi:"lang"`
 	// A regex string to filter results by Zone name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -101,15 +101,15 @@ type GetZonesResult struct {
 	Keyword   *string  `pulumi:"keyword"`
 	Lang      *string  `pulumi:"lang"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Zone names.
+	// (List) A list of Zone names.
 	Names         []string `pulumi:"names"`
 	OutputFile    *string  `pulumi:"outputFile"`
 	QueryRegionId *string  `pulumi:"queryRegionId"`
 	QueryVpcId    *string  `pulumi:"queryVpcId"`
-	// The ID of the resource group to which the zone belongs.
+	// (String) The ID of the resource group to which the zone belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SearchMode      *string `pulumi:"searchMode"`
-	// A list of Zone. Each element contains the following attributes:
+	// A list of Zone.
 	Zones []GetZonesZone `pulumi:"zones"`
 }
 
@@ -126,7 +126,7 @@ type GetZonesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The keyword of the zone name.
 	Keyword pulumi.StringPtrInput `pulumi:"keyword"`
-	// The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+	// The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
 	Lang pulumi.StringPtrInput `pulumi:"lang"`
 	// A regex string to filter results by Zone name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -188,7 +188,7 @@ func (o GetZonesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Zone names.
+// (List) A list of Zone names.
 func (o GetZonesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -205,7 +205,7 @@ func (o GetZonesResultOutput) QueryVpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.QueryVpcId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the zone belongs.
+// (String) The ID of the resource group to which the zone belongs.
 func (o GetZonesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -214,7 +214,7 @@ func (o GetZonesResultOutput) SearchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.SearchMode }).(pulumi.StringPtrOutput)
 }
 
-// A list of Zone. Each element contains the following attributes:
+// A list of Zone.
 func (o GetZonesResultOutput) Zones() GetZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []GetZonesZone { return v.Zones }).(GetZonesZoneArrayOutput)
 }

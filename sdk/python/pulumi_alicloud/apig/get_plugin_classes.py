@@ -57,7 +57,7 @@ class GetPluginClassesResult:
     @pulumi.getter
     def classes(self) -> Sequence['outputs.GetPluginClassesClassResult']:
         """
-        A list of Plugin Class. Each element contains the following attributes:
+        A list of Plugin Class.
         """
         return pulumi.get(self, "classes")
 
@@ -88,7 +88,7 @@ class GetPluginClassesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Plugin Classes.
+        (List) A list of name of Plugin Classes.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetPluginClassesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+        (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
         """
         return pulumi.get(self, "type")
 

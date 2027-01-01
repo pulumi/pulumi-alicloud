@@ -44,14 +44,14 @@ namespace Pulumi.AliCloud.Esa
     /// ESA Kv Account can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_esa_kv_account.example 
+    /// $ terraform import alicloud_esa_kv_account.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:esa/kvAccount:KvAccount")]
     public partial class KvAccount : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class KvAccountState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

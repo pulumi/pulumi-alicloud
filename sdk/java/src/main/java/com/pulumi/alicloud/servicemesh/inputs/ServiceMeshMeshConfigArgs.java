@@ -146,14 +146,14 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Out to the traffic policy
+     * Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
      * 
      */
     @Import(name="outboundTrafficPolicy")
     private @Nullable Output<String> outboundTrafficPolicy;
 
     /**
-     * @return Out to the traffic policy
+     * @return Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
      * 
      */
     public Optional<Output<String>> outboundTrafficPolicy() {
@@ -457,7 +457,7 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param outboundTrafficPolicy Out to the traffic policy
+         * @param outboundTrafficPolicy Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param outboundTrafficPolicy Out to the traffic policy
+         * @param outboundTrafficPolicy Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
          * 
          * @return builder
          * 

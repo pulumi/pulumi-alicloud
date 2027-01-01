@@ -5,7 +5,6 @@ package com.pulumi.alicloud.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -43,15 +42,15 @@ public final class ProviderAssumeRoleArgs extends com.pulumi.resources.ResourceA
      * The ARN of a RAM role to assume prior to making API calls.
      * 
      */
-    @Import(name="roleArn", required=true)
-    private Output<String> roleArn;
+    @Import(name="roleArn")
+    private @Nullable Output<String> roleArn;
 
     /**
      * @return The ARN of a RAM role to assume prior to making API calls.
      * 
      */
-    public Output<String> roleArn() {
-        return this.roleArn;
+    public Optional<Output<String>> roleArn() {
+        return Optional.ofNullable(this.roleArn);
     }
 
     /**
@@ -148,7 +147,7 @@ public final class ProviderAssumeRoleArgs extends com.pulumi.resources.ResourceA
          * @return builder
          * 
          */
-        public Builder roleArn(Output<String> roleArn) {
+        public Builder roleArn(@Nullable Output<String> roleArn) {
             $.roleArn = roleArn;
             return this;
         }
@@ -206,9 +205,6 @@ public final class ProviderAssumeRoleArgs extends com.pulumi.resources.ResourceA
         }
 
         public ProviderAssumeRoleArgs build() {
-            if ($.roleArn == null) {
-                throw new MissingRequiredPropertyException("ProviderAssumeRoleArgs", "roleArn");
-            }
             return $;
         }
     }

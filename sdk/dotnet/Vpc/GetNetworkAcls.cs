@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Network Acls of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.122.0+.
+        /// &gt; **NOTE:** Available since v1.122.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Network Acls of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.122.0+.
+        /// &gt; **NOTE:** Available since v1.122.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Network Acls of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.122.0+.
+        /// &gt; **NOTE:** Available since v1.122.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -249,6 +249,9 @@ namespace Pulumi.AliCloud.Vpc
     [OutputType]
     public sealed class GetNetworkAclsResult
     {
+        /// <summary>
+        /// A list of Network Acls.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkAclsAclResult> Acls;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -256,12 +259,30 @@ namespace Pulumi.AliCloud.Vpc
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Network Acl names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
+        /// <summary>
+        /// (String) The name of the network ACL.
+        /// </summary>
         public readonly string? NetworkAclName;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The ID of the associated resource.
+        /// </summary>
         public readonly string? ResourceId;
+        /// <summary>
+        /// (String) The type of the associated resource.
+        /// </summary>
         public readonly string? ResourceType;
+        /// <summary>
+        /// (String) The state of the associated resource.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The ID of the associated VPC.
+        /// </summary>
         public readonly string? VpcId;
 
         [OutputConstructor]

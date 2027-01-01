@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.nas.inputs;
 
+import com.pulumi.alicloud.nas.inputs.FileSystemAutoUpgradeConfigArgs;
 import com.pulumi.alicloud.nas.inputs.FileSystemNfsAclArgs;
 import com.pulumi.alicloud.nas.inputs.FileSystemOptionsArgs;
 import com.pulumi.alicloud.nas.inputs.FileSystemRecycleBinArgs;
@@ -21,6 +22,21 @@ import javax.annotation.Nullable;
 public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
 
     public static final FileSystemState Empty = new FileSystemState();
+
+    /**
+     * The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+     * 
+     */
+    @Import(name="autoUpgradeConfig")
+    private @Nullable Output<FileSystemAutoUpgradeConfigArgs> autoUpgradeConfig;
+
+    /**
+     * @return The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+     * 
+     */
+    public Optional<Output<FileSystemAutoUpgradeConfigArgs>> autoUpgradeConfig() {
+        return Optional.ofNullable(this.autoUpgradeConfig);
+    }
 
     /**
      * File system capacity.
@@ -54,14 +70,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * CreateTime
+     * (String) CreateTime
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -73,8 +89,10 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
      * 
      * Restrictions:
      * - 2~128 English or Chinese characters in length.
-     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and &#39;https&#39;.
+     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and `https`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
+     * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
      * 
      */
     @Import(name="description")
@@ -85,8 +103,10 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
      * 
      * Restrictions:
      * - 2~128 English or Chinese characters in length.
-     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and &#39;https&#39;.
+     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and `https`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
+     * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
      * 
      */
     public Optional<Output<String>> description() {
@@ -241,7 +261,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * File transfer protocol type.
+     * File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
      * - When FileSystemType = standard, the values are NFS and SMB.
      * - When FileSystemType = extreme, the value is NFS.
      * - When FileSystemType = cpfs, the value is cpfs.
@@ -251,7 +271,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> protocolType;
 
     /**
-     * @return File transfer protocol type.
+     * @return File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
      * - When FileSystemType = standard, the values are NFS and SMB.
      * - When FileSystemType = extreme, the value is NFS.
      * - When FileSystemType = cpfs, the value is cpfs.
@@ -277,14 +297,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+     * Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
      * 
      */
     @Import(name="redundancyType")
     private @Nullable Output<String> redundancyType;
 
     /**
-     * @return Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+     * @return Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
      * 
      */
     public Optional<Output<String>> redundancyType() {
@@ -307,14 +327,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * RegionId
+     * (String) RegionId
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return RegionId
+     * @return (String) RegionId
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -324,12 +344,16 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     /**
      * The ID of the resource group.
      * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
+     * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
      * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -375,14 +399,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+     * (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+     * @return (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
      * 
      */
     public Optional<Output<String>> status() {
@@ -390,7 +414,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The storage type.
+     * The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
      * - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
      * - When FileSystemType = extreme, the value is standard or advance.
      * - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -401,7 +425,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> storageType;
 
     /**
-     * @return The storage type.
+     * @return The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
      * - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
      * - When FileSystemType = extreme, the value is standard or advance.
      * - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -511,6 +535,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     private FileSystemState() {}
 
     private FileSystemState(FileSystemState $) {
+        this.autoUpgradeConfig = $.autoUpgradeConfig;
         this.capacity = $.capacity;
         this.createTime = $.createTime;
         this.description = $.description;
@@ -556,6 +581,27 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param autoUpgradeConfig The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoUpgradeConfig(@Nullable Output<FileSystemAutoUpgradeConfigArgs> autoUpgradeConfig) {
+            $.autoUpgradeConfig = autoUpgradeConfig;
+            return this;
+        }
+
+        /**
+         * @param autoUpgradeConfig The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoUpgradeConfig(FileSystemAutoUpgradeConfigArgs autoUpgradeConfig) {
+            return autoUpgradeConfig(Output.of(autoUpgradeConfig));
+        }
+
+        /**
          * @param capacity File system capacity.
          * 
          * Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -593,7 +639,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime CreateTime
+         * @param createTime (String) CreateTime
          * 
          * @return builder
          * 
@@ -604,7 +650,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime CreateTime
+         * @param createTime (String) CreateTime
          * 
          * @return builder
          * 
@@ -618,8 +664,10 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
          * 
          * Restrictions:
          * - 2~128 English or Chinese characters in length.
-         * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and &#39;https&#39;.
+         * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and `https`.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
+         * 
+         * &gt; **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
          * 
          * @return builder
          * 
@@ -634,8 +682,10 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
          * 
          * Restrictions:
          * - 2~128 English or Chinese characters in length.
-         * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and &#39;https&#39;.
+         * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and `https`.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
+         * 
+         * &gt; **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
          * 
          * @return builder
          * 
@@ -834,7 +884,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocolType File transfer protocol type.
+         * @param protocolType File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
          * - When FileSystemType = standard, the values are NFS and SMB.
          * - When FileSystemType = extreme, the value is NFS.
          * - When FileSystemType = cpfs, the value is cpfs.
@@ -848,7 +898,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocolType File transfer protocol type.
+         * @param protocolType File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
          * - When FileSystemType = standard, the values are NFS and SMB.
          * - When FileSystemType = extreme, the value is NFS.
          * - When FileSystemType = cpfs, the value is cpfs.
@@ -882,7 +932,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param redundancyType Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+         * @param redundancyType Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
          * 
          * @return builder
          * 
@@ -893,7 +943,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param redundancyType Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+         * @param redundancyType Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
          * 
          * @return builder
          * 
@@ -934,7 +984,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId RegionId
+         * @param regionId (String) RegionId
          * 
          * @return builder
          * 
@@ -945,7 +995,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId RegionId
+         * @param regionId (String) RegionId
          * 
          * @return builder
          * 
@@ -957,6 +1007,8 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param resourceGroupId The ID of the resource group.
          * 
+         * &gt; **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
+         * 
          * @return builder
          * 
          */
@@ -967,6 +1019,8 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
          * 
          * @return builder
          * 
@@ -1026,7 +1080,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+         * @param status (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
          * 
          * @return builder
          * 
@@ -1037,7 +1091,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+         * @param status (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
          * 
          * @return builder
          * 
@@ -1047,7 +1101,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageType The storage type.
+         * @param storageType The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
          * - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
          * - When FileSystemType = extreme, the value is standard or advance.
          * - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -1062,7 +1116,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageType The storage type.
+         * @param storageType The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
          * - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
          * - When FileSystemType = extreme, the value is standard or advance.
          * - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).

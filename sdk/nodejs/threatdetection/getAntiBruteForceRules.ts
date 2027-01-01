@@ -70,17 +70,17 @@ export interface GetAntiBruteForceRulesResult {
      */
     readonly id: string;
     /**
-     * A list of Anti Brute Force Rule IDs.
+     * (List) A list of Anti Brute Force Rule IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Anti Brute Force Rules.
+     * (List) A list of name of Anti Brute Force Rules.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+     * A list of Anti Brute Force Rule Entries.
      */
     readonly rules: outputs.threatdetection.GetAntiBruteForceRulesRule[];
 }

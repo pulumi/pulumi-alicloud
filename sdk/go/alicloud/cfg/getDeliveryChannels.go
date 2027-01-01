@@ -71,17 +71,17 @@ type GetDeliveryChannelsArgs struct {
 
 // A collection of values returned by getDeliveryChannels.
 type GetDeliveryChannelsResult struct {
-	// A list of Config Delivery Channels. Each element contains the following attributes:
+	// A list of Config Delivery Channels.
 	Channels []GetDeliveryChannelsChannel `pulumi:"channels"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Config Delivery Channel IDs.
+	// (List) A list of Config Delivery Channel IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Config Delivery Channel names.
+	// (List) A list of Config Delivery Channel names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the delivery channel.
+	// (Int) The status of the delivery channel.
 	Status *int `pulumi:"status"`
 }
 
@@ -121,7 +121,7 @@ func (o GetDeliveryChannelsResultOutput) ToGetDeliveryChannelsResultOutputWithCo
 	return o
 }
 
-// A list of Config Delivery Channels. Each element contains the following attributes:
+// A list of Config Delivery Channels.
 func (o GetDeliveryChannelsResultOutput) Channels() GetDeliveryChannelsChannelArrayOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) []GetDeliveryChannelsChannel { return v.Channels }).(GetDeliveryChannelsChannelArrayOutput)
 }
@@ -131,7 +131,7 @@ func (o GetDeliveryChannelsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Config Delivery Channel IDs.
+// (List) A list of Config Delivery Channel IDs.
 func (o GetDeliveryChannelsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -140,7 +140,7 @@ func (o GetDeliveryChannelsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Delivery Channel names.
+// (List) A list of Config Delivery Channel names.
 func (o GetDeliveryChannelsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -149,7 +149,7 @@ func (o GetDeliveryChannelsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the delivery channel.
+// (Int) The status of the delivery channel.
 func (o GetDeliveryChannelsResultOutput) Status() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsResult) *int { return v.Status }).(pulumi.IntPtrOutput)
 }

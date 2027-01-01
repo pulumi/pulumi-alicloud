@@ -140,7 +140,7 @@ import (
 type DataFlow struct {
 	pulumi.CustomResourceState
 
-	// The ID of the Data flow.
+	// (String) The ID of the Data flow.
 	DataFlowId pulumi.StringOutput `pulumi:"dataFlowId"`
 	// The Description of the data flow. Restrictions:
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -161,7 +161,9 @@ type DataFlow struct {
 	SourceStorage pulumi.StringOutput `pulumi:"sourceStorage"`
 	// The status of the Data flow. Valid values: `Running`, `Stopped`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+	//
+	// > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
 	Throughput pulumi.IntOutput `pulumi:"throughput"`
 }
 
@@ -207,7 +209,7 @@ func GetDataFlow(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DataFlow resources.
 type dataFlowState struct {
-	// The ID of the Data flow.
+	// (String) The ID of the Data flow.
 	DataFlowId *string `pulumi:"dataFlowId"`
 	// The Description of the data flow. Restrictions:
 	Description *string `pulumi:"description"`
@@ -228,12 +230,14 @@ type dataFlowState struct {
 	SourceStorage *string `pulumi:"sourceStorage"`
 	// The status of the Data flow. Valid values: `Running`, `Stopped`.
 	Status *string `pulumi:"status"`
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+	//
+	// > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
 	Throughput *int `pulumi:"throughput"`
 }
 
 type DataFlowState struct {
-	// The ID of the Data flow.
+	// (String) The ID of the Data flow.
 	DataFlowId pulumi.StringPtrInput
 	// The Description of the data flow. Restrictions:
 	Description pulumi.StringPtrInput
@@ -254,7 +258,9 @@ type DataFlowState struct {
 	SourceStorage pulumi.StringPtrInput
 	// The status of the Data flow. Valid values: `Running`, `Stopped`.
 	Status pulumi.StringPtrInput
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+	//
+	// > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
 	Throughput pulumi.IntPtrInput
 }
 
@@ -288,7 +294,9 @@ type dataFlowArgs struct {
 	SourceStorage string `pulumi:"sourceStorage"`
 	// The status of the Data flow. Valid values: `Running`, `Stopped`.
 	Status *string `pulumi:"status"`
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+	//
+	// > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
 	Throughput int `pulumi:"throughput"`
 }
 
@@ -313,7 +321,9 @@ type DataFlowArgs struct {
 	SourceStorage pulumi.StringInput
 	// The status of the Data flow. Valid values: `Running`, `Stopped`.
 	Status pulumi.StringPtrInput
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+	// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+	//
+	// > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
 	Throughput pulumi.IntInput
 }
 
@@ -404,7 +414,7 @@ func (o DataFlowOutput) ToDataFlowOutputWithContext(ctx context.Context) DataFlo
 	return o
 }
 
-// The ID of the Data flow.
+// (String) The ID of the Data flow.
 func (o DataFlowOutput) DataFlowId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataFlow) pulumi.StringOutput { return v.DataFlowId }).(pulumi.StringOutput)
 }
@@ -449,7 +459,9 @@ func (o DataFlowOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataFlow) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+// The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+//
+// > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
 func (o DataFlowOutput) Throughput() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataFlow) pulumi.IntOutput { return v.Throughput }).(pulumi.IntOutput)
 }

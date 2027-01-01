@@ -85,7 +85,7 @@ export class TransitRouter extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string>;
     /**
-     * (Available since v1.247.0) The time when the transit router was created.
+     * (String, Available since v1.247.0) The time when the transit router was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -93,11 +93,11 @@ export class TransitRouter extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.247.0) The ID of the region where the transit router is deployed.
+     * (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The status of the transit router.
+     * (String) The status of the transit router.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class TransitRouter extends pulumi.CustomResource {
      */
     declare public readonly transitRouterDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      */
     declare public /*out*/ readonly transitRouterId: pulumi.Output<string>;
     /**
@@ -123,7 +123,7 @@ export class TransitRouter extends pulumi.CustomResource {
      */
     declare public readonly transitRouterName: pulumi.Output<string | undefined>;
     /**
-     * The edition of the transit router.
+     * (String) The edition of the transit router.
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
 
@@ -182,7 +182,7 @@ export interface TransitRouterState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.247.0) The time when the transit router was created.
+     * (String, Available since v1.247.0) The time when the transit router was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -190,11 +190,11 @@ export interface TransitRouterState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.247.0) The ID of the region where the transit router is deployed.
+     * (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the transit router.
+     * (String) The status of the transit router.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -211,7 +211,7 @@ export interface TransitRouterState {
      */
     transitRouterDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      */
     transitRouterId?: pulumi.Input<string | undefined>;
     /**
@@ -220,7 +220,7 @@ export interface TransitRouterState {
      */
     transitRouterName?: pulumi.Input<string | undefined>;
     /**
-     * The edition of the transit router.
+     * (String) The edition of the transit router.
      */
     type?: pulumi.Input<string | undefined>;
 }

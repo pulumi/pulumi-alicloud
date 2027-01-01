@@ -15,18 +15,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSecurityGroupRulesResult {
     /**
-     * @return Authorization direction, `ingress` or `egress`.
+     * @return (String) Authorization direction, `ingress` or `egress`.
      * 
      */
     private @Nullable String direction;
     /**
-     * @return The description of the security group that owns the rules.
+     * @return (String) The description of the security group that owns the rules.
      * 
      */
     private String groupDesc;
     private String groupId;
     /**
-     * @return The name of the security group that owns the rules.
+     * @return (String) The name of the security group that owns the rules.
      * 
      */
     private String groupName;
@@ -36,37 +36,37 @@ public final class GetSecurityGroupRulesResult {
      */
     private String id;
     /**
-     * @return The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
+     * @return (String) The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
      * 
      */
     private @Nullable String ipProtocol;
     /**
-     * @return Network type, `internet` or `intranet`.
+     * @return (String) Network type, `internet` or `intranet`.
      * 
      */
     private @Nullable String nicType;
     private @Nullable String outputFile;
     /**
-     * @return Authorization policy. Can be either `accept` or `drop`.
+     * @return (String) Authorization policy. Can be either `accept` or `drop`.
      * 
      */
     private @Nullable String policy;
     /**
-     * @return A list of security group rules. Each element contains the following attributes:
+     * @return A list of security group rules.
      * 
      */
     private List<GetSecurityGroupRulesRule> rules;
 
     private GetSecurityGroupRulesResult() {}
     /**
-     * @return Authorization direction, `ingress` or `egress`.
+     * @return (String) Authorization direction, `ingress` or `egress`.
      * 
      */
     public Optional<String> direction() {
         return Optional.ofNullable(this.direction);
     }
     /**
-     * @return The description of the security group that owns the rules.
+     * @return (String) The description of the security group that owns the rules.
      * 
      */
     public String groupDesc() {
@@ -76,7 +76,7 @@ public final class GetSecurityGroupRulesResult {
         return this.groupId;
     }
     /**
-     * @return The name of the security group that owns the rules.
+     * @return (String) The name of the security group that owns the rules.
      * 
      */
     public String groupName() {
@@ -90,14 +90,14 @@ public final class GetSecurityGroupRulesResult {
         return this.id;
     }
     /**
-     * @return The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
+     * @return (String) The protocol. Can be `tcp`, `udp`, `icmp`, `gre` or `all`.
      * 
      */
     public Optional<String> ipProtocol() {
         return Optional.ofNullable(this.ipProtocol);
     }
     /**
-     * @return Network type, `internet` or `intranet`.
+     * @return (String) Network type, `internet` or `intranet`.
      * 
      */
     public Optional<String> nicType() {
@@ -107,14 +107,14 @@ public final class GetSecurityGroupRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Authorization policy. Can be either `accept` or `drop`.
+     * @return (String) Authorization policy. Can be either `accept` or `drop`.
      * 
      */
     public Optional<String> policy() {
         return Optional.ofNullable(this.policy);
     }
     /**
-     * @return A list of security group rules. Each element contains the following attributes:
+     * @return A list of security group rules.
      * 
      */
     public List<GetSecurityGroupRulesRule> rules() {

@@ -66,7 +66,7 @@ type ShortUrl struct {
 	ShortUrlName pulumi.StringOutput `pulumi:"shortUrlName"`
 	// The original link address.
 	SourceUrl pulumi.StringOutput `pulumi:"sourceUrl"`
-	// Short chain status.
+	// (String) Short chain status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -115,7 +115,7 @@ type shortUrlState struct {
 	ShortUrlName *string `pulumi:"shortUrlName"`
 	// The original link address.
 	SourceUrl *string `pulumi:"sourceUrl"`
-	// Short chain status.
+	// (String) Short chain status.
 	Status *string `pulumi:"status"`
 }
 
@@ -126,7 +126,7 @@ type ShortUrlState struct {
 	ShortUrlName pulumi.StringPtrInput
 	// The original link address.
 	SourceUrl pulumi.StringPtrInput
-	// Short chain status.
+	// (String) Short chain status.
 	Status pulumi.StringPtrInput
 }
 
@@ -261,7 +261,7 @@ func (o ShortUrlOutput) SourceUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShortUrl) pulumi.StringOutput { return v.SourceUrl }).(pulumi.StringOutput)
 }
 
-// Short chain status.
+// (String) Short chain status.
 func (o ShortUrlOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShortUrl) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

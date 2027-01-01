@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetSourcesSourceNacosSourceInfoResult
     {
         /// <summary>
-        /// The access address of the Nacos instance.
+        /// (String) The access address of the Nacos instance.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// The ID of the Nacos cluster.
+        /// (String) The ID of the Nacos cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The ID of the MSE Nacos instance.
+        /// (String) The ID of the MSE Nacos instance.
         /// </summary>
         public readonly string InstanceId;
 

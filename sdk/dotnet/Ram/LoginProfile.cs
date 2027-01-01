@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.Ram
     public partial class LoginProfile : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Ram
     public sealed class LoginProfileState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

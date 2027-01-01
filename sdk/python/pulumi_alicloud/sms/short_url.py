@@ -83,7 +83,7 @@ class _ShortUrlState:
         :param pulumi.Input[_builtins.int] effective_days: Short chain service use validity period. Valid values: `30`, `60`, `90`. The unit is days, and the maximum validity period is 90 days.
         :param pulumi.Input[_builtins.str] short_url_name: The name of the resource.
         :param pulumi.Input[_builtins.str] source_url: The original link address.
-        :param pulumi.Input[_builtins.str] status: Short chain status.
+        :param pulumi.Input[_builtins.str] status: (String) Short chain status.
         """
         if effective_days is not None:
             pulumi.set(__self__, "effective_days", effective_days)
@@ -134,7 +134,7 @@ class _ShortUrlState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Short chain status.
+        (String) Short chain status.
         """
         return pulumi.get(self, "status")
 
@@ -290,7 +290,7 @@ class ShortUrl(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] effective_days: Short chain service use validity period. Valid values: `30`, `60`, `90`. The unit is days, and the maximum validity period is 90 days.
         :param pulumi.Input[_builtins.str] short_url_name: The name of the resource.
         :param pulumi.Input[_builtins.str] source_url: The original link address.
-        :param pulumi.Input[_builtins.str] status: Short chain status.
+        :param pulumi.Input[_builtins.str] status: (String) Short chain status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -344,7 +344,7 @@ class ShortUrl(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Short chain status.
+        (String) Short chain status.
         """
         return pulumi.get(self, "status")
 

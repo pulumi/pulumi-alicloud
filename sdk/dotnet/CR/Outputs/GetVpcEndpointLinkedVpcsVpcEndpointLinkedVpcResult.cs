@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult
     {
         /// <summary>
-        /// Indicates whether the default policy is used to access the instance.
+        /// (Bool) Indicates whether the default policy is used to access the instance.
         /// </summary>
         public readonly bool DefaultAccess;
         /// <summary>
-        /// The ID of the Vpc Endpoint Linked Vpc. It formats as `&lt;instance_id&gt;:&lt;vpc_id&gt;:&lt;vswitch_id&gt;:&lt;module_name&gt;`.
+        /// (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `&lt;instance_id&gt;:&lt;vpc_id&gt;:&lt;vswitch_id&gt;:&lt;module_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// IP address.
+        /// (String) IP address.
         /// </summary>
         public readonly string Ip;
         /// <summary>
@@ -40,11 +40,11 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the vSwitch.
+        /// (String) The ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
 

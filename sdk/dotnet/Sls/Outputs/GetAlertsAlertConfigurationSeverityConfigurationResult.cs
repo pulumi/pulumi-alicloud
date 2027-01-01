@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly Outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult EvalCondition;
         /// <summary>
-        /// Alarm severity.
+        /// (Int) Alarm severity.
         /// </summary>
         public readonly int Severity;
 

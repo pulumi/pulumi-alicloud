@@ -84,14 +84,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      * 
      */
     @Import(name="clusterType")
     private @Nullable Output<String> clusterType;
 
     /**
-     * @return EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * @return EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      * 
      */
     public Optional<Output<String>> clusterType() {
@@ -114,14 +114,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      * 
      */
     @Import(name="deployMode")
     private @Nullable Output<String> deployMode;
 
     /**
-     * @return The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * @return The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      * 
      */
     public Optional<Output<String>> deployMode() {
@@ -159,14 +159,18 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     * 
+     * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      * 
      */
     @Import(name="nodeGroups")
     private @Nullable Output<List<ClusterNodeGroupArgs>> nodeGroups;
 
     /**
-     * @return Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * @return Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     * 
+     * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      * 
      */
     public Optional<Output<List<ClusterNodeGroupArgs>>> nodeGroups() {
@@ -174,14 +178,18 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `paymentType` can be modified.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * @return Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `paymentType` can be modified.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -219,14 +227,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      * 
      */
     @Import(name="securityMode")
     private @Nullable Output<String> securityMode;
 
     /**
-     * @return The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * @return The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      * 
      */
     public Optional<Output<String>> securityMode() {
@@ -417,7 +425,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+         * @param clusterType EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
          * 
          * @return builder
          * 
@@ -428,7 +436,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+         * @param clusterType EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
          * 
          * @return builder
          * 
@@ -459,7 +467,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deployMode The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+         * @param deployMode The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
          * 
          * @return builder
          * 
@@ -470,7 +478,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deployMode The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+         * @param deployMode The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
          * 
          * @return builder
          * 
@@ -532,7 +540,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeGroups Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+         * @param nodeGroups Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+         * 
+         * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
          * 
          * @return builder
          * 
@@ -543,7 +553,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeGroups Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+         * @param nodeGroups Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+         * 
+         * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
          * 
          * @return builder
          * 
@@ -553,7 +565,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeGroups Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+         * @param nodeGroups Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+         * 
+         * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
          * 
          * @return builder
          * 
@@ -563,7 +577,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+         * @param paymentType Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.227.0, `paymentType` can be modified.
          * 
          * @return builder
          * 
@@ -574,7 +590,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+         * @param paymentType Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.227.0, `paymentType` can be modified.
          * 
          * @return builder
          * 
@@ -626,7 +644,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityMode The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+         * @param securityMode The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
          * 
          * @return builder
          * 
@@ -637,7 +655,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityMode The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+         * @param securityMode The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
          * 
          * @return builder
          * 

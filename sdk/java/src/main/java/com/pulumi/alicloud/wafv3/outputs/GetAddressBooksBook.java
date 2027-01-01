@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressBooksBook {
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     private String addressBookId;
     /**
-     * @return The name of the Address Book.
+     * @return (String) The name of the Address Book.
      * 
      */
     private String addressBookName;
     /**
-     * @return The type of the Address Book. Valid values: `ip`.
+     * @return (String) The type of the Address Book. Valid values: `ip`.
      * 
      */
     private String addressBookType;
     /**
-     * @return The address list of the Address Book. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (Set) The address list of the Address Book.
      * 
      */
     private List<String> addressLists;
     /**
-     * @return The description of the Address Book.
+     * @return (String) The description of the Address Book.
      * 
      */
     private String description;
     /**
-     * @return The resource ID. It is formatted as `&lt;instance_id&gt;:&lt;address_book_id&gt;`.
+     * @return (String) The resource ID. It is formatted as `&lt;instance_id&gt;:&lt;address_book_id&gt;`.
      * 
      */
     private String id;
 
     private GetAddressBooksBook() {}
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     public String addressBookId() {
         return this.addressBookId;
     }
     /**
-     * @return The name of the Address Book.
+     * @return (String) The name of the Address Book.
      * 
      */
     public String addressBookName() {
         return this.addressBookName;
     }
     /**
-     * @return The type of the Address Book. Valid values: `ip`.
+     * @return (String) The type of the Address Book. Valid values: `ip`.
      * 
      */
     public String addressBookType() {
         return this.addressBookType;
     }
     /**
-     * @return The address list of the Address Book. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (Set) The address list of the Address Book.
      * 
      */
     public List<String> addressLists() {
         return this.addressLists;
     }
     /**
-     * @return The description of the Address Book.
+     * @return (String) The description of the Address Book.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The resource ID. It is formatted as `&lt;instance_id&gt;:&lt;address_book_id&gt;`.
+     * @return (String) The resource ID. It is formatted as `&lt;instance_id&gt;:&lt;address_book_id&gt;`.
      * 
      */
     public String id() {

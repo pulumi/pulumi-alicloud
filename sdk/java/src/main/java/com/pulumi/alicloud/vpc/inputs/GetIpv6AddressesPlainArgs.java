@@ -30,9 +30,17 @@ public final class GetIpv6AddressesPlainArgs extends com.pulumi.resources.Invoke
         return Optional.ofNullable(this.associatedInstanceId);
     }
 
+    /**
+     * A list of Ipv6 Address IDs.
+     * 
+     */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
+    /**
+     * @return A list of Ipv6 Address IDs.
+     * 
+     */
     public Optional<List<String>> ids() {
         return Optional.ofNullable(this.ids);
     }
@@ -141,11 +149,23 @@ public final class GetIpv6AddressesPlainArgs extends com.pulumi.resources.Invoke
             return this;
         }
 
+        /**
+         * @param ids A list of Ipv6 Address IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(@Nullable List<String> ids) {
             $.ids = ids;
             return this;
         }
 
+        /**
+         * @param ids A list of Ipv6 Address IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(String... ids) {
             return ids(List.of(ids));
         }

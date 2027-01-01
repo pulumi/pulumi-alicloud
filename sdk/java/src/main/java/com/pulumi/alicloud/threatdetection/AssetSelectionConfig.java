@@ -80,42 +80,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/assetSelectionConfig:AssetSelectionConfig")
 public class AssetSelectionConfig extends com.pulumi.resources.CustomResource {
     /**
-     * The first ID of the resource
+     * The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     * 
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      * 
      */
     @Export(name="businessType", refs={String.class}, tree="[0]")
     private Output<String> businessType;
 
     /**
-     * @return The first ID of the resource
+     * @return The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     * 
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      * 
      */
     public Output<String> businessType() {
         return this.businessType;
     }
     /**
-     * The operating system type.
+     * The operating system type. Valid values: `all`.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> platform;
 
     /**
-     * @return The operating system type.
+     * @return The operating system type. Valid values: `all`.
      * 
      */
     public Output<Optional<String>> platform() {
         return Codegen.optional(this.platform);
     }
     /**
-     * Target object type.
+     * The target asset type. Supported values:
      * 
      */
     @Export(name="targetType", refs={String.class}, tree="[0]")
     private Output<String> targetType;
 
     /**
-     * @return Target object type.
+     * @return The target asset type. Supported values:
      * 
      */
     public Output<String> targetType() {

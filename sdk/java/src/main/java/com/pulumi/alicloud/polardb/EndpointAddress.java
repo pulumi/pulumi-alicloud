@@ -125,14 +125,14 @@ public class EndpointAddress extends com.pulumi.resources.CustomResource {
         return this.connectionPrefix;
     }
     /**
-     * Connection cluster or endpoint string.
+     * (String) Connection cluster or endpoint string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return Connection cluster or endpoint string.
+     * @return (String) Connection cluster or endpoint string.
      * 
      */
     public Output<String> connectionString() {
@@ -167,42 +167,42 @@ public class EndpointAddress extends com.pulumi.resources.CustomResource {
         return this.dbEndpointId;
     }
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     public Output<String> ipAddress() {
         return this.ipAddress;
     }
     /**
-     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> netType;
 
     /**
-     * @return Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * @return Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      * 
      */
     public Output<Optional<String>> netType() {
         return Codegen.optional(this.netType);
     }
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Output<String> port() {

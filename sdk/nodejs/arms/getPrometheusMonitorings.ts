@@ -78,7 +78,7 @@ export interface GetPrometheusMonitoringsArgs {
  */
 export interface GetPrometheusMonitoringsResult {
     /**
-     * The ID of the Prometheus instance.
+     * (String) The ID of the Prometheus instance.
      */
     readonly clusterId: string;
     /**
@@ -88,20 +88,20 @@ export interface GetPrometheusMonitoringsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Prometheus Monitoring names.
+     * (List) A list of Prometheus Monitoring names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Prometheus Monitorings. Each element contains the following attributes:
+     * A list of Prometheus Monitorings.
      */
     readonly prometheusMonitorings: outputs.arms.GetPrometheusMonitoringsPrometheusMonitoring[];
     /**
-     * The status of the monitoring configuration.
+     * (String) The status of the monitoring configuration.
      */
     readonly status?: string;
     /**
-     * The type of the monitoring configuration.
+     * (String) The type of the monitoring configuration.
      */
     readonly type?: string;
 }

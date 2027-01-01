@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Esa.Outputs
     public sealed class GetWafRulesetsSetResult
     {
         /// <summary>
-        /// The list of match objects.
+        /// (List) The list of match objects.
         /// </summary>
         public readonly ImmutableArray<string> Fields;
         /// <summary>
-        /// The ID of the WAF Rule Set.
+        /// (String) The ID of the WAF Rule Set.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the rule set.
+        /// (String) The name of the rule set.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string Phase;
         /// <summary>
-        /// The ID of the WAF rule set.
+        /// (String) The ID of the WAF rule set.
         /// </summary>
         public readonly string RulesetId;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Protection target type in http_bot.
+        /// (String) Protection target type in `HttpBot`.
         /// </summary>
         public readonly string Target;
         /// <summary>
-        /// The list of rule types.
+        /// (List) The list of rule types.
         /// </summary>
         public readonly ImmutableArray<string> Types;
         /// <summary>
-        /// The last modification time of the rule set.
+        /// (String) The last modification time of the rule set.
         /// </summary>
         public readonly string UpdateTime;
 

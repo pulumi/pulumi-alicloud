@@ -70,11 +70,11 @@ export interface GetGlobalSecurityIpGroupsArgs {
 export interface GetGlobalSecurityIpGroupsResult {
     readonly engine?: string;
     /**
-     * The ID of the IP whitelist template.
+     * (String) The ID of the IP whitelist template.
      */
     readonly globalSecurityGroupId?: string;
     /**
-     * A list of Global Security Ip Group Entries. Each element contains the following attributes:
+     * A list of Global Security Ip Group Entries.
      */
     readonly groups: outputs.redis.GetGlobalSecurityIpGroupsGroup[];
     /**
@@ -82,7 +82,7 @@ export interface GetGlobalSecurityIpGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of Global Security Ip Group IDs.
+     * (List) A list of Global Security Ip Group IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;

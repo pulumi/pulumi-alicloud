@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// Provides the generation of txt records to realize the retrieval and verification of domain names.
         /// 
-        /// &gt; **NOTE:** Available in v1.80.0+.
+        /// &gt; **NOTE:** Available since v1.80.0+
         /// 
         /// ## Example Usage
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.Dns
         /// {
         ///     var @this = AliCloud.Dns.GetDomainTxtGuid.Invoke(new()
         ///     {
-        ///         DomainName = "test111.abc",
+        ///         DomainName = "example111.abc",
         ///         Type = "ADD_SUB_DOMAIN",
         ///     });
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// Provides the generation of txt records to realize the retrieval and verification of domain names.
         /// 
-        /// &gt; **NOTE:** Available in v1.80.0+.
+        /// &gt; **NOTE:** Available since v1.80.0+
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Dns
         /// {
         ///     var @this = AliCloud.Dns.GetDomainTxtGuid.Invoke(new()
         ///     {
-        ///         DomainName = "test111.abc",
+        ///         DomainName = "example111.abc",
         ///         Type = "ADD_SUB_DOMAIN",
         ///     });
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// Provides the generation of txt records to realize the retrieval and verification of domain names.
         /// 
-        /// &gt; **NOTE:** Available in v1.80.0+.
+        /// &gt; **NOTE:** Available since v1.80.0+
         /// 
         /// ## Example Usage
         /// 
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Dns
         /// {
         ///     var @this = AliCloud.Dns.GetDomainTxtGuid.Invoke(new()
         ///     {
-        ///         DomainName = "test111.abc",
+        ///         DomainName = "example111.abc",
         ///         Type = "ADD_SUB_DOMAIN",
         ///     });
         /// 
@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Dns
         public string DomainName { get; set; } = null!;
 
         /// <summary>
-        /// User language.
+        /// User language. Valid values: `En`, `Zh`, `Jp`.
         /// </summary>
         [Input("lang")]
         public string? Lang { get; set; }
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Dns
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+        /// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
         /// </summary>
         [Input("type", required: true)]
         public string Type { get; set; } = null!;
@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string> DomainName { get; set; } = null!;
 
         /// <summary>
-        /// User language.
+        /// User language. Valid values: `En`, `Zh`, `Jp`.
         /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
@@ -162,7 +162,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+        /// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -185,12 +185,12 @@ namespace Pulumi.AliCloud.Dns
         public readonly string? Lang;
         public readonly string? OutputFile;
         /// <summary>
-        /// Host record.
+        /// (String) Host record.
         /// </summary>
         public readonly string Rr;
         public readonly string Type;
         /// <summary>
-        /// Record the value.
+        /// (String) Record the value.
         /// </summary>
         public readonly string Value;
 

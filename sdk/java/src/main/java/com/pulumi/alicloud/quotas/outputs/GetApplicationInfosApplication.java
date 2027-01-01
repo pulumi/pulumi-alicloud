@@ -14,69 +14,197 @@ import java.util.Objects;
 
 @CustomType
 public final class GetApplicationInfosApplication {
+    /**
+     * @return (String) The first ID of the resource.
+     * 
+     */
     private String applicationId;
+    /**
+     * @return (String) The approve value.
+     * 
+     */
     private String approveValue;
+    /**
+     * @return (String) The audit reason.
+     * 
+     */
     private String auditReason;
+    /**
+     * @return (Float) The desire value of the quota application.
+     * 
+     */
     private Double desireValue;
+    /**
+     * @return The quota dimensions. See `dimensions` below.
+     * 
+     */
     private List<GetApplicationInfosApplicationDimension> dimensions;
+    /**
+     * @return (String) The effective time.
+     * 
+     */
     private String effectiveTime;
+    /**
+     * @return (String) The expire time.
+     * 
+     */
     private String expireTime;
+    /**
+     * @return (String) The ID of the Application Info.
+     * 
+     */
     private String id;
+    /**
+     * @return (Int) The notice type.
+     * 
+     */
     private Integer noticeType;
+    /**
+     * @return The product code.
+     * 
+     */
     private String productCode;
+    /**
+     * @return The ID of quota action.
+     * 
+     */
     private String quotaActionCode;
+    /**
+     * @return (String) The description of the quota.
+     * 
+     */
     private String quotaDescription;
+    /**
+     * @return (String) The name of the quota.
+     * 
+     */
     private String quotaName;
+    /**
+     * @return (String) The quota unit.
+     * 
+     */
     private String quotaUnit;
+    /**
+     * @return (String) The reason of the quota application.
+     * 
+     */
     private String reason;
+    /**
+     * @return The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+     * 
+     */
     private String status;
 
     private GetApplicationInfosApplication() {}
+    /**
+     * @return (String) The first ID of the resource.
+     * 
+     */
     public String applicationId() {
         return this.applicationId;
     }
+    /**
+     * @return (String) The approve value.
+     * 
+     */
     public String approveValue() {
         return this.approveValue;
     }
+    /**
+     * @return (String) The audit reason.
+     * 
+     */
     public String auditReason() {
         return this.auditReason;
     }
+    /**
+     * @return (Float) The desire value of the quota application.
+     * 
+     */
     public Double desireValue() {
         return this.desireValue;
     }
+    /**
+     * @return The quota dimensions. See `dimensions` below.
+     * 
+     */
     public List<GetApplicationInfosApplicationDimension> dimensions() {
         return this.dimensions;
     }
+    /**
+     * @return (String) The effective time.
+     * 
+     */
     public String effectiveTime() {
         return this.effectiveTime;
     }
+    /**
+     * @return (String) The expire time.
+     * 
+     */
     public String expireTime() {
         return this.expireTime;
     }
+    /**
+     * @return (String) The ID of the Application Info.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (Int) The notice type.
+     * 
+     */
     public Integer noticeType() {
         return this.noticeType;
     }
+    /**
+     * @return The product code.
+     * 
+     */
     public String productCode() {
         return this.productCode;
     }
+    /**
+     * @return The ID of quota action.
+     * 
+     */
     public String quotaActionCode() {
         return this.quotaActionCode;
     }
+    /**
+     * @return (String) The description of the quota.
+     * 
+     */
     public String quotaDescription() {
         return this.quotaDescription;
     }
+    /**
+     * @return (String) The name of the quota.
+     * 
+     */
     public String quotaName() {
         return this.quotaName;
     }
+    /**
+     * @return (String) The quota unit.
+     * 
+     */
     public String quotaUnit() {
         return this.quotaUnit;
     }
+    /**
+     * @return (String) The reason of the quota application.
+     * 
+     */
     public String reason() {
         return this.reason;
     }
+    /**
+     * @return The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+     * 
+     */
     public String status() {
         return this.status;
     }

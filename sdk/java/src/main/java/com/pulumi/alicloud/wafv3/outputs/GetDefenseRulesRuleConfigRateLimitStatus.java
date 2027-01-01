@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigRateLimitStatus {
     /**
-     * @return Required.
+     * @return (Int) Required.
      * 
      */
     private Integer code;
     /**
-     * @return The threshold for the number of occurrences.
+     * @return (Int) The threshold for the number of occurrences.
      * 
      */
     private Integer count;
     /**
-     * @return The threshold for the proportion of occurrences (percentage).
+     * @return (Int) The threshold for the proportion of occurrences (percentage).
      * 
      */
     private Integer ratio;
 
     private GetDefenseRulesRuleConfigRateLimitStatus() {}
     /**
-     * @return Required.
+     * @return (Int) Required.
      * 
      */
     public Integer code() {
         return this.code;
     }
     /**
-     * @return The threshold for the number of occurrences.
+     * @return (Int) The threshold for the number of occurrences.
      * 
      */
     public Integer count() {
         return this.count;
     }
     /**
-     * @return The threshold for the proportion of occurrences (percentage).
+     * @return (Int) The threshold for the proportion of occurrences (percentage).
      * 
      */
     public Integer ratio() {

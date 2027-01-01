@@ -45,7 +45,7 @@ class GetDiskReplicaGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetDiskReplicaGroupsGroupResult']:
         """
-        A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+        A list of Ebs Disk Replica Groups.
         """
         return pulumi.get(self, "groups")
 

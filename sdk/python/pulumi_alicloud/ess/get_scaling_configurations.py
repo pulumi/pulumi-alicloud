@@ -54,7 +54,7 @@ class GetScalingConfigurationsResult:
     @pulumi.getter
     def configurations(self) -> Sequence['outputs.GetScalingConfigurationsConfigurationResult']:
         """
-        A list of scaling rules. Each element contains the following attributes:
+        A list of scaling rules.
         """
         return pulumi.get(self, "configurations")
 
@@ -70,7 +70,7 @@ class GetScalingConfigurationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling configuration ids.
+        (List) A list of scaling configuration ids.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetScalingConfigurationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling configuration names.
+        (List) A list of scaling configuration names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetScalingConfigurationsResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> Optional[_builtins.str]:
         """
-        ID of the scaling group.
+        (String) ID of the scaling group.
         """
         return pulumi.get(self, "scaling_group_id")
 

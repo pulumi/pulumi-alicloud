@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.152.0+.
+// > **NOTE:** Available since v1.152.0+.
 //
 // ## Example Usage
 //
@@ -83,13 +83,16 @@ type GetAddressPoolsArgs struct {
 type GetAddressPoolsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                `pulumi:"id"`
-	Ids        []string              `pulumi:"ids"`
-	InstanceId string                `pulumi:"instanceId"`
-	NameRegex  *string               `pulumi:"nameRegex"`
-	Names      []string              `pulumi:"names"`
-	OutputFile *string               `pulumi:"outputFile"`
-	Pools      []GetAddressPoolsPool `pulumi:"pools"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The id of the instance.
+	InstanceId string  `pulumi:"instanceId"`
+	NameRegex  *string `pulumi:"nameRegex"`
+	// (List) A list of Address Pool names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Alidns Address Pools.
+	Pools []GetAddressPoolsPool `pulumi:"pools"`
 }
 
 func GetAddressPoolsOutput(ctx *pulumi.Context, args GetAddressPoolsOutputArgs, opts ...pulumi.InvokeOption) GetAddressPoolsResultOutput {
@@ -143,6 +146,7 @@ func (o GetAddressPoolsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddressPoolsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The id of the instance.
 func (o GetAddressPoolsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -151,6 +155,7 @@ func (o GetAddressPoolsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddressPoolsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Address Pool names.
 func (o GetAddressPoolsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddressPoolsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -159,6 +164,7 @@ func (o GetAddressPoolsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddressPoolsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Alidns Address Pools.
 func (o GetAddressPoolsResultOutput) Pools() GetAddressPoolsPoolArrayOutput {
 	return o.ApplyT(func(v GetAddressPoolsResult) []GetAddressPoolsPool { return v.Pools }).(GetAddressPoolsPoolArrayOutput)
 }

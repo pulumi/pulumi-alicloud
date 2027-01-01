@@ -17,14 +17,14 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
     public static final DirectorySamlServiceProviderArgs Empty = new DirectorySamlServiceProviderArgs();
 
     /**
-     * ACS URL of SP.
+     * (String) ACS URL of SP.
      * 
      */
     @Import(name="acsUrl")
     private @Nullable Output<String> acsUrl;
 
     /**
-     * @return ACS URL of SP.
+     * @return (String) ACS URL of SP.
      * 
      */
     public Optional<Output<String>> acsUrl() {
@@ -62,14 +62,14 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
     }
 
     /**
-     * SP metadata document (Base64 encoding).
+     * (String) SP metadata document (Base64 encoding).
      * 
      */
     @Import(name="encodedMetadataDocument")
     private @Nullable Output<String> encodedMetadataDocument;
 
     /**
-     * @return SP metadata document (Base64 encoding).
+     * @return (String) SP metadata document (Base64 encoding).
      * 
      */
     public Optional<Output<String>> encodedMetadataDocument() {
@@ -77,14 +77,14 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
     }
 
     /**
-     * SP identity.
+     * (String) SP identity.
      * 
      */
     @Import(name="entityId")
     private @Nullable Output<String> entityId;
 
     /**
-     * @return SP identity.
+     * @return (String) SP identity.
      * 
      */
     public Optional<Output<String>> entityId() {
@@ -136,7 +136,7 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
         }
 
         /**
-         * @param acsUrl ACS URL of SP.
+         * @param acsUrl (String) ACS URL of SP.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
         }
 
         /**
-         * @param acsUrl ACS URL of SP.
+         * @param acsUrl (String) ACS URL of SP.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
         }
 
         /**
-         * @param encodedMetadataDocument SP metadata document (Base64 encoding).
+         * @param encodedMetadataDocument (String) SP metadata document (Base64 encoding).
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
         }
 
         /**
-         * @param encodedMetadataDocument SP metadata document (Base64 encoding).
+         * @param encodedMetadataDocument (String) SP metadata document (Base64 encoding).
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
         }
 
         /**
-         * @param entityId SP identity.
+         * @param entityId (String) SP identity.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class DirectorySamlServiceProviderArgs extends com.pulumi.resources
         }
 
         /**
-         * @param entityId SP identity.
+         * @param entityId (String) SP identity.
          * 
          * @return builder
          * 

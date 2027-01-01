@@ -25,6 +25,7 @@ class ClientFileProtectArgs:
                  rule_action: pulumi.Input[_builtins.str],
                  rule_name: pulumi.Input[_builtins.str],
                  alert_level: pulumi.Input[Optional[_builtins.int]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.int]] = None,
                  switch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -33,10 +34,11 @@ class ClientFileProtectArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_ops: file operation.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_paths: file path.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] proc_paths: process path.
-        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert.
+        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert. Valid values: `pass`, `alert`.
         :param pulumi.Input[_builtins.str] rule_name: ruleName.
-        :param pulumi.Input[_builtins.int] alert_level: 0 no alert 1 info 2 suspicious 3 critical.
-        :param pulumi.Input[_builtins.int] status: rule status 0 is disable 1 is enable.
+        :param pulumi.Input[_builtins.int] alert_level: The alert notification level. Supported values:
+        :param pulumi.Input[_builtins.str] platform: The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        :param pulumi.Input[_builtins.int] status: The rule status. Supported values:
         :param pulumi.Input[_builtins.str] switch_id: switch id.
         """
         pulumi.set(__self__, "file_ops", file_ops)
@@ -46,6 +48,8 @@ class ClientFileProtectArgs:
         pulumi.set(__self__, "rule_name", rule_name)
         if alert_level is not None:
             pulumi.set(__self__, "alert_level", alert_level)
+        if platform is not None:
+            pulumi.set(__self__, "platform", platform)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if switch_id is not None:
@@ -91,7 +95,7 @@ class ClientFileProtectArgs:
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> pulumi.Input[_builtins.str]:
         """
-        rule action, pass or alert.
+        rule action, pass or alert. Valid values: `pass`, `alert`.
         """
         return pulumi.get(self, "rule_action")
 
@@ -115,7 +119,7 @@ class ClientFileProtectArgs:
     @pulumi.getter(name="alertLevel")
     def alert_level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        0 no alert 1 info 2 suspicious 3 critical.
+        The alert notification level. Supported values:
         """
         return pulumi.get(self, "alert_level")
 
@@ -125,9 +129,21 @@ class ClientFileProtectArgs:
 
     @_builtins.property
     @pulumi.getter
+    def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        rule status 0 is disable 1 is enable.
+        The rule status. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -154,6 +170,7 @@ class _ClientFileProtectState:
                  alert_level: pulumi.Input[Optional[_builtins.int]] = None,
                  file_ops: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  file_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
                  proc_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  rule_action: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -162,13 +179,14 @@ class _ClientFileProtectState:
         """
         Input properties used for looking up and filtering ClientFileProtect resources.
 
-        :param pulumi.Input[_builtins.int] alert_level: 0 no alert 1 info 2 suspicious 3 critical.
+        :param pulumi.Input[_builtins.int] alert_level: The alert notification level. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_ops: file operation.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_paths: file path.
+        :param pulumi.Input[_builtins.str] platform: The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] proc_paths: process path.
-        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert.
+        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert. Valid values: `pass`, `alert`.
         :param pulumi.Input[_builtins.str] rule_name: ruleName.
-        :param pulumi.Input[_builtins.int] status: rule status 0 is disable 1 is enable.
+        :param pulumi.Input[_builtins.int] status: The rule status. Supported values:
         :param pulumi.Input[_builtins.str] switch_id: switch id.
         """
         if alert_level is not None:
@@ -177,6 +195,8 @@ class _ClientFileProtectState:
             pulumi.set(__self__, "file_ops", file_ops)
         if file_paths is not None:
             pulumi.set(__self__, "file_paths", file_paths)
+        if platform is not None:
+            pulumi.set(__self__, "platform", platform)
         if proc_paths is not None:
             pulumi.set(__self__, "proc_paths", proc_paths)
         if rule_action is not None:
@@ -192,7 +212,7 @@ class _ClientFileProtectState:
     @pulumi.getter(name="alertLevel")
     def alert_level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        0 no alert 1 info 2 suspicious 3 critical.
+        The alert notification level. Supported values:
         """
         return pulumi.get(self, "alert_level")
 
@@ -225,6 +245,18 @@ class _ClientFileProtectState:
         pulumi.set(self, "file_paths", value)
 
     @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
     @pulumi.getter(name="procPaths")
     def proc_paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -240,7 +272,7 @@ class _ClientFileProtectState:
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        rule action, pass or alert.
+        rule action, pass or alert. Valid values: `pass`, `alert`.
         """
         return pulumi.get(self, "rule_action")
 
@@ -264,7 +296,7 @@ class _ClientFileProtectState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        rule status 0 is disable 1 is enable.
+        The rule status. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -294,6 +326,7 @@ class ClientFileProtect(pulumi.CustomResource):
                  alert_level: pulumi.Input[Optional[_builtins.int]] = None,
                  file_ops: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  file_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
                  proc_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  rule_action: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -327,7 +360,8 @@ class ClientFileProtect(pulumi.CustomResource):
             proc_paths=["/usr/local"],
             alert_level=0,
             switch_id="FILE_PROTECT_RULE_SWITCH_TYPE_1693474122929",
-            rule_name="rule_example")
+            rule_name="rule_example",
+            platform="linux")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -343,13 +377,14 @@ class ClientFileProtect(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] alert_level: 0 no alert 1 info 2 suspicious 3 critical.
+        :param pulumi.Input[_builtins.int] alert_level: The alert notification level. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_ops: file operation.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_paths: file path.
+        :param pulumi.Input[_builtins.str] platform: The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] proc_paths: process path.
-        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert.
+        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert. Valid values: `pass`, `alert`.
         :param pulumi.Input[_builtins.str] rule_name: ruleName.
-        :param pulumi.Input[_builtins.int] status: rule status 0 is disable 1 is enable.
+        :param pulumi.Input[_builtins.int] status: The rule status. Supported values:
         :param pulumi.Input[_builtins.str] switch_id: switch id.
         """
         ...
@@ -385,7 +420,8 @@ class ClientFileProtect(pulumi.CustomResource):
             proc_paths=["/usr/local"],
             alert_level=0,
             switch_id="FILE_PROTECT_RULE_SWITCH_TYPE_1693474122929",
-            rule_name="rule_example")
+            rule_name="rule_example",
+            platform="linux")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -417,6 +453,7 @@ class ClientFileProtect(pulumi.CustomResource):
                  alert_level: pulumi.Input[Optional[_builtins.int]] = None,
                  file_ops: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  file_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
                  proc_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  rule_action: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -438,6 +475,7 @@ class ClientFileProtect(pulumi.CustomResource):
             if file_paths is None and not opts.urn:
                 raise TypeError("Missing required property 'file_paths'")
             __props__.__dict__["file_paths"] = file_paths
+            __props__.__dict__["platform"] = platform
             if proc_paths is None and not opts.urn:
                 raise TypeError("Missing required property 'proc_paths'")
             __props__.__dict__["proc_paths"] = proc_paths
@@ -462,6 +500,7 @@ class ClientFileProtect(pulumi.CustomResource):
             alert_level: pulumi.Input[Optional[_builtins.int]] = None,
             file_ops: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             file_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            platform: pulumi.Input[Optional[_builtins.str]] = None,
             proc_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             rule_action: pulumi.Input[Optional[_builtins.str]] = None,
             rule_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -474,13 +513,14 @@ class ClientFileProtect(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] alert_level: 0 no alert 1 info 2 suspicious 3 critical.
+        :param pulumi.Input[_builtins.int] alert_level: The alert notification level. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_ops: file operation.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] file_paths: file path.
+        :param pulumi.Input[_builtins.str] platform: The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] proc_paths: process path.
-        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert.
+        :param pulumi.Input[_builtins.str] rule_action: rule action, pass or alert. Valid values: `pass`, `alert`.
         :param pulumi.Input[_builtins.str] rule_name: ruleName.
-        :param pulumi.Input[_builtins.int] status: rule status 0 is disable 1 is enable.
+        :param pulumi.Input[_builtins.int] status: The rule status. Supported values:
         :param pulumi.Input[_builtins.str] switch_id: switch id.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -490,6 +530,7 @@ class ClientFileProtect(pulumi.CustomResource):
         __props__.__dict__["alert_level"] = alert_level
         __props__.__dict__["file_ops"] = file_ops
         __props__.__dict__["file_paths"] = file_paths
+        __props__.__dict__["platform"] = platform
         __props__.__dict__["proc_paths"] = proc_paths
         __props__.__dict__["rule_action"] = rule_action
         __props__.__dict__["rule_name"] = rule_name
@@ -503,6 +544,7 @@ class ClientFileProtect(pulumi.CustomResource):
             alert_level: pulumi.Input[Optional[_builtins.int]] = None,
             file_ops: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             file_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            platform: pulumi.Input[Optional[_builtins.str]] = None,
             proc_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             rule_action: pulumi.Input[Optional[_builtins.str]] = None,
             rule_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -512,6 +554,7 @@ class ClientFileProtect(pulumi.CustomResource):
         __props__["alertLevel"] = alert_level
         __props__["fileOps"] = file_ops
         __props__["filePaths"] = file_paths
+        __props__["platform"] = platform
         __props__["procPaths"] = proc_paths
         __props__["ruleAction"] = rule_action
         __props__["ruleName"] = rule_name
@@ -523,7 +566,7 @@ class ClientFileProtect(pulumi.CustomResource):
     @pulumi.getter(name="alertLevel")
     def alert_level(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        0 no alert 1 info 2 suspicious 3 critical.
+        The alert notification level. Supported values:
         """
         return pulumi.get(self, "alert_level")
 
@@ -544,6 +587,14 @@ class ClientFileProtect(pulumi.CustomResource):
         return pulumi.get(self, "file_paths")
 
     @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Output[_builtins.str]:
+        """
+        The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+        """
+        return pulumi.get(self, "platform")
+
+    @_builtins.property
     @pulumi.getter(name="procPaths")
     def proc_paths(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
@@ -555,7 +606,7 @@ class ClientFileProtect(pulumi.CustomResource):
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> pulumi.Output[_builtins.str]:
         """
-        rule action, pass or alert.
+        rule action, pass or alert. Valid values: `pass`, `alert`.
         """
         return pulumi.get(self, "rule_action")
 
@@ -571,7 +622,7 @@ class ClientFileProtect(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        rule status 0 is disable 1 is enable.
+        The rule status. Supported values:
         """
         return pulumi.get(self, "status")
 

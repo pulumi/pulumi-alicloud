@@ -16,7 +16,7 @@ import (
 //
 // For information about OOS State Configuration and how to use it, see [What is State Configuration](https://www.alibabacloud.com/help/en/doc-detail/208728.html).
 //
-// > **NOTE:** Available in v1.147.0+.
+// > **NOTE:** Available since v1.147.0+.
 //
 // ## Example Usage
 //
@@ -90,7 +90,7 @@ type StateConfiguration struct {
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
 	Targets pulumi.StringOutput `pulumi:"targets"`
-	// The name of the template.
+	// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
 	TemplateName pulumi.StringOutput `pulumi:"templateName"`
 	// The version number. If you do not specify this parameter, the system uses the latest version.
 	TemplateVersion pulumi.StringOutput `pulumi:"templateVersion"`
@@ -154,7 +154,7 @@ type stateConfigurationState struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
 	Targets *string `pulumi:"targets"`
-	// The name of the template.
+	// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
 	TemplateName *string `pulumi:"templateName"`
 	// The version number. If you do not specify this parameter, the system uses the latest version.
 	TemplateVersion *string `pulumi:"templateVersion"`
@@ -177,7 +177,7 @@ type StateConfigurationState struct {
 	Tags pulumi.StringMapInput
 	// The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
 	Targets pulumi.StringPtrInput
-	// The name of the template.
+	// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
 	TemplateName pulumi.StringPtrInput
 	// The version number. If you do not specify this parameter, the system uses the latest version.
 	TemplateVersion pulumi.StringPtrInput
@@ -210,7 +210,7 @@ type stateConfigurationArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
 	Targets string `pulumi:"targets"`
-	// The name of the template.
+	// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
 	TemplateName string `pulumi:"templateName"`
 	// The version number. If you do not specify this parameter, the system uses the latest version.
 	TemplateVersion *string `pulumi:"templateVersion"`
@@ -234,7 +234,7 @@ type StateConfigurationArgs struct {
 	Tags pulumi.StringMapInput
 	// The Target resources.  This field is in the format of JSON strings. For detailed definition instructions, please refer to [Parameter](https://www.alibabacloud.com/help/en/doc-detail/120674.html).
 	Targets pulumi.StringInput
-	// The name of the template.
+	// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
 	TemplateName pulumi.StringInput
 	// The version number. If you do not specify this parameter, the system uses the latest version.
 	TemplateVersion pulumi.StringPtrInput
@@ -367,7 +367,7 @@ func (o StateConfigurationOutput) Targets() pulumi.StringOutput {
 	return o.ApplyT(func(v *StateConfiguration) pulumi.StringOutput { return v.Targets }).(pulumi.StringOutput)
 }
 
-// The name of the template.
+// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
 func (o StateConfigurationOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v *StateConfiguration) pulumi.StringOutput { return v.TemplateName }).(pulumi.StringOutput)
 }

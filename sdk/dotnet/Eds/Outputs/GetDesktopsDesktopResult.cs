@@ -14,67 +14,71 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetDesktopsDesktopResult
     {
         /// <summary>
-        /// The number of CPUs.
+        /// (Int) The number of CPUs.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The creation time of the Desktop.
+        /// (String) The creation time of the cloud desktop.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The desktop id of the Desktop.
+        /// (String) The cloud desktop ID.
         /// </summary>
         public readonly string DesktopId;
         /// <summary>
-        /// The desktop name of the Desktop.
+        /// The cloud desktop name.
         /// </summary>
         public readonly string DesktopName;
         /// <summary>
-        /// The desktop type of the Desktop.
+        /// (String) The specifications of the cloud desktop.
         /// </summary>
         public readonly string DesktopType;
         /// <summary>
-        /// The directory id of the Desktop.
+        /// (String) The directory ID.
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The desktop end user id of the Desktop.
+        /// (Available since v2.3.0) The disk information.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDesktopsDesktopDiskResult> Disks;
+        /// <summary>
+        /// The authorized users of the cloud desktop.
         /// </summary>
         public readonly ImmutableArray<string> EndUserIds;
         /// <summary>
-        /// The expired time of the Desktop.
+        /// (String) The expiration time of the subscription cloud desktop.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the Desktop.
+        /// (String) The ID of the Desktop.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The image id of the Desktop.
+        /// (String) The image ID.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The memory of the Desktop.
+        /// (String) The memory size.
         /// </summary>
         public readonly string Memory;
         /// <summary>
-        /// The network interface id of the Desktop.
+        /// (String) The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user.
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
-        /// The payment type of the Desktop.
+        /// (String) The billing method of the cloud desktop.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The policy group id of the Desktop.
+        /// The cloud desktop policy ID.
         /// </summary>
         public readonly string PolicyGroupId;
         /// <summary>
-        /// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
+        /// The cloud desktop status. Valid values: `Starting`, `Pending`, `Running`, `Rebuilding`, `Stopping`, `Stopped`, `Deleted`, `Expired`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The system disk size of the Desktop.
+        /// (Int) The system disk size of the Desktop.
         /// </summary>
         public readonly int SystemDiskSize;
 
@@ -91,6 +95,8 @@ namespace Pulumi.AliCloud.Eds.Outputs
             string desktopType,
 
             string directoryId,
+
+            ImmutableArray<Outputs.GetDesktopsDesktopDiskResult> disks,
 
             ImmutableArray<string> endUserIds,
 
@@ -118,6 +124,7 @@ namespace Pulumi.AliCloud.Eds.Outputs
             DesktopName = desktopName;
             DesktopType = desktopType;
             DirectoryId = directoryId;
+            Disks = disks;
             EndUserIds = endUserIds;
             ExpiredTime = expiredTime;
             Id = id;

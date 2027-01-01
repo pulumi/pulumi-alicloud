@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetBackupPoliciesPolicyResult
     {
         /// <summary>
-        /// The ID of the anti-ransomware policy.
+        /// (Int) The ID of the anti-ransomware policy.
         /// </summary>
         public readonly int BackupPolicyId;
         /// <summary>
-        /// The name of the anti-ransomware policy.
+        /// (String) The name of the anti-ransomware policy.
         /// </summary>
         public readonly string BackupPolicyName;
         /// <summary>
-        /// The ID of the anti-ransomware policy.
+        /// (Int) The ID of the anti-ransomware policy.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// The configurations of the anti-ransomware policy.
+        /// (String) The configurations of the anti-ransomware policy.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+        /// (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
         /// </summary>
         public readonly string PolicyRegionId;
         /// <summary>
-        /// The version of the anti-ransomware policy.
+        /// (String) The version of the anti-ransomware policy.
         /// </summary>
         public readonly string PolicyVersion;
         /// <summary>
-        /// The status of the anti-ransomware policy. Valid Value: `Enabled`, `Disabled`, `Closed`.
+        /// The status of the anti-ransomware policy. Valid Value: `Enabled`, `Disabled`, `Closed`. Valid values: `Enabled`, `Disabled`, `Closed`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The UUIDs of the servers to which the anti-ransomware policy is applied.
+        /// (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
         /// </summary>
         public readonly ImmutableArray<string> UuidLists;
 

@@ -197,7 +197,7 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] db_cluster_id: The cluster ID of the data warehouse edition.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. If the `account_password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.273.0) The status of the account.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.273.0) The status of the account.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         if account_description is not None:
@@ -315,7 +315,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.273.0) The status of the account.
+        (String, Available since v1.273.0) The status of the account.
         """
         return pulumi.get(self, "status")
 
@@ -554,7 +554,7 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_cluster_id: The cluster ID of the data warehouse edition.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. If the `account_password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.273.0) The status of the account.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.273.0) The status of the account.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -664,7 +664,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.273.0) The status of the account.
+        (String, Available since v1.273.0) The status of the account.
         """
         return pulumi.get(self, "status")
 

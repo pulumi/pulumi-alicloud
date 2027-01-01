@@ -17,7 +17,7 @@ public final class V3CustomDomainAuthConfig {
      */
     private @Nullable String authInfo;
     /**
-     * @return Authentication type. anonymous, function, or jwt.
+     * @return Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
      * 
      */
     private @Nullable String authType;
@@ -31,7 +31,7 @@ public final class V3CustomDomainAuthConfig {
         return Optional.ofNullable(this.authInfo);
     }
     /**
-     * @return Authentication type. anonymous, function, or jwt.
+     * @return Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
      * 
      */
     public Optional<String> authType() {

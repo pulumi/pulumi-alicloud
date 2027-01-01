@@ -109,14 +109,14 @@ public class V3Alias extends com.pulumi.resources.CustomResource {
         return this.aliasName;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -151,14 +151,14 @@ public class V3Alias extends com.pulumi.resources.CustomResource {
         return this.functionName;
     }
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) Last modification time
+     * @return (String, Available since v1.234.0) Last modification time
      * 
      */
     public Output<String> lastModifiedTime() {

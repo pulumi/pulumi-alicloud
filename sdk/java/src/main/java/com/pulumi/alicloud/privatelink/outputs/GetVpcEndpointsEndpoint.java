@@ -14,47 +14,47 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcEndpointsEndpoint {
     /**
-     * @return The Bandwidth.
+     * @return (Int) The Bandwidth.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The status of Connection.
+     * @return The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      * 
      */
     private String connectionStatus;
     /**
-     * @return The status of Endpoint Business.
+     * @return (String) The status of Endpoint Business.
      * 
      */
     private String endpointBusinessStatus;
     /**
-     * @return The description of Vpc Endpoint.
+     * @return (String) The description of Vpc Endpoint.
      * 
      */
     private String endpointDescription;
     /**
-     * @return The Endpoint Domain.
+     * @return (String) The Endpoint Domain.
      * 
      */
     private String endpointDomain;
     /**
-     * @return The ID of the Vpc Endpoint.
+     * @return (String) The ID of the Vpc Endpoint.
      * 
      */
     private String endpointId;
     /**
-     * @return The ID of the Vpc Endpoint.
+     * @return (String) The ID of the Vpc Endpoint.
      * 
      */
     private String id;
     /**
-     * @return The security group associated with the terminal node network card.
+     * @return (List) The security group associated with the terminal node network card.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return The terminal node service associated with the terminal node.
+     * @return (String) The terminal node service associated with the terminal node.
      * 
      */
     private String serviceId;
@@ -64,7 +64,7 @@ public final class GetVpcEndpointsEndpoint {
      */
     private String serviceName;
     /**
-     * @return The status of Vpc Endpoint.
+     * @return The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      * 
      */
     private String status;
@@ -86,63 +86,63 @@ public final class GetVpcEndpointsEndpoint {
 
     private GetVpcEndpointsEndpoint() {}
     /**
-     * @return The Bandwidth.
+     * @return (Int) The Bandwidth.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The status of Connection.
+     * @return The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      * 
      */
     public String connectionStatus() {
         return this.connectionStatus;
     }
     /**
-     * @return The status of Endpoint Business.
+     * @return (String) The status of Endpoint Business.
      * 
      */
     public String endpointBusinessStatus() {
         return this.endpointBusinessStatus;
     }
     /**
-     * @return The description of Vpc Endpoint.
+     * @return (String) The description of Vpc Endpoint.
      * 
      */
     public String endpointDescription() {
         return this.endpointDescription;
     }
     /**
-     * @return The Endpoint Domain.
+     * @return (String) The Endpoint Domain.
      * 
      */
     public String endpointDomain() {
         return this.endpointDomain;
     }
     /**
-     * @return The ID of the Vpc Endpoint.
+     * @return (String) The ID of the Vpc Endpoint.
      * 
      */
     public String endpointId() {
         return this.endpointId;
     }
     /**
-     * @return The ID of the Vpc Endpoint.
+     * @return (String) The ID of the Vpc Endpoint.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The security group associated with the terminal node network card.
+     * @return (List) The security group associated with the terminal node network card.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return The terminal node service associated with the terminal node.
+     * @return (String) The terminal node service associated with the terminal node.
      * 
      */
     public String serviceId() {
@@ -156,7 +156,7 @@ public final class GetVpcEndpointsEndpoint {
         return this.serviceName;
     }
     /**
-     * @return The status of Vpc Endpoint.
+     * @return The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      * 
      */
     public String status() {

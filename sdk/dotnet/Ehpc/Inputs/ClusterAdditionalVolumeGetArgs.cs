@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.Ehpc.Inputs
         public Input<string>? VolumeMountpoint { get; set; }
 
         /// <summary>
-        /// The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+        /// The type of the protocol that is used by the additional file system. Valid values: `Nfs`, `Smb`.
         /// </summary>
         [Input("volumeProtocol")]
         public Input<string>? VolumeProtocol { get; set; }

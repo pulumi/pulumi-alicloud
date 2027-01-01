@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Pai
     public partial class WorkspaceWorkspace : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The UTC time when the workspace is created. The time format is ISO8601.
+        /// (String) The UTC time when the workspace is created. The time format is ISO8601.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Pai
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace state, possible values:
+        /// (String) Workspace state, possible values:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Pai
     public sealed class WorkspaceWorkspaceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The UTC time when the workspace is created. The time format is ISO8601.
+        /// (String) The UTC time when the workspace is created. The time format is ISO8601.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Workspace state, possible values:
+        /// (String) Workspace state, possible values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

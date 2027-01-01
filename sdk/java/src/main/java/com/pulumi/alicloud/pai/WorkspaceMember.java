@@ -99,28 +99,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/workspaceMember:WorkspaceMember")
 public class WorkspaceMember extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+     * (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+     * @return (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The member ID.
+     * (String) The member ID.
      * 
      */
     @Export(name="memberId", refs={String.class}, tree="[0]")
     private Output<String> memberId;
 
     /**
-     * @return The member ID.
+     * @return (String) The member ID.
      * 
      */
     public Output<String> memberId() {

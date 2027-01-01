@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPluginsResult {
     /**
-     * @return The filter parameter for the gateway instance ID.
+     * @return (String) The filter parameter for the gateway instance ID.
      * 
      */
     private @Nullable String gatewayId;
@@ -25,30 +25,30 @@ public final class GetPluginsResult {
      */
     private String id;
     /**
-     * @return A list of Plugin IDs.
+     * @return (List) A list of Plugin IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The plugin class ID.
+     * @return (String) The plugin class ID.
      * 
      */
     private @Nullable String pluginClassId;
     /**
-     * @return The filter parameter for the plugin class name.
+     * @return (String) The filter parameter for the plugin class name.
      * 
      */
     private @Nullable String pluginClassName;
     /**
-     * @return A list of Plugin Entries. Each element contains the following attributes:
+     * @return A list of Plugin Entries.
      * 
      */
     private List<GetPluginsPlugin> plugins;
 
     private GetPluginsResult() {}
     /**
-     * @return The filter parameter for the gateway instance ID.
+     * @return (String) The filter parameter for the gateway instance ID.
      * 
      */
     public Optional<String> gatewayId() {
@@ -62,7 +62,7 @@ public final class GetPluginsResult {
         return this.id;
     }
     /**
-     * @return A list of Plugin IDs.
+     * @return (List) A list of Plugin IDs.
      * 
      */
     public List<String> ids() {
@@ -72,21 +72,21 @@ public final class GetPluginsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The plugin class ID.
+     * @return (String) The plugin class ID.
      * 
      */
     public Optional<String> pluginClassId() {
         return Optional.ofNullable(this.pluginClassId);
     }
     /**
-     * @return The filter parameter for the plugin class name.
+     * @return (String) The filter parameter for the plugin class name.
      * 
      */
     public Optional<String> pluginClassName() {
         return Optional.ofNullable(this.pluginClassName);
     }
     /**
-     * @return A list of Plugin Entries. Each element contains the following attributes:
+     * @return A list of Plugin Entries.
      * 
      */
     public List<GetPluginsPlugin> plugins() {

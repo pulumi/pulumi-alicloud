@@ -79,7 +79,7 @@ class GetRoutineCodeVersionsResult:
     @pulumi.getter
     def versions(self) -> Sequence['outputs.GetRoutineCodeVersionsVersionResult']:
         """
-        A list of Routine Code Versions. Each element contains the following attributes:
+        A list of Routine Code Versions.
         """
         return pulumi.get(self, "versions")
 

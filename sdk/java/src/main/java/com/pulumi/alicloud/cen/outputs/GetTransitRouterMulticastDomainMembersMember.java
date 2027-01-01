@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterMulticastDomainMembersMember {
     /**
-     * @return The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+     * @return (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
      * 
      */
     private String groupIpAddress;
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;network_interface_id&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;network_interface_id&gt;`.
      * 
      */
     private String id;
@@ -26,7 +26,7 @@ public final class GetTransitRouterMulticastDomainMembersMember {
      */
     private String networkInterfaceId;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
@@ -36,21 +36,21 @@ public final class GetTransitRouterMulticastDomainMembersMember {
      */
     private String transitRouterMulticastDomainId;
     /**
-     * @return The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+     * @return (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
      * 
      */
     private String vpcId;
 
     private GetTransitRouterMulticastDomainMembersMember() {}
     /**
-     * @return The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+     * @return (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
      * 
      */
     public String groupIpAddress() {
         return this.groupIpAddress;
     }
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;network_interface_id&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;network_interface_id&gt;`.
      * 
      */
     public String id() {
@@ -64,7 +64,7 @@ public final class GetTransitRouterMulticastDomainMembersMember {
         return this.networkInterfaceId;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {
@@ -78,7 +78,7 @@ public final class GetTransitRouterMulticastDomainMembersMember {
         return this.transitRouterMulticastDomainId;
     }
     /**
-     * @return The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+     * @return (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
      * 
      */
     public String vpcId() {

@@ -58,13 +58,13 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("replicaGroupDrillId")]
         public Output<string> ReplicaGroupDrillId { get; private set; } = null!;
 
         /// <summary>
-        /// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        /// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -136,13 +136,13 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("replicaGroupDrillId")]
         public Input<string>? ReplicaGroupDrillId { get; set; }
 
         /// <summary>
-        /// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        /// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetApisResult {
     /**
-     * @return (Available since v1.224.0) The ID of the API.
+     * @return (String, Available since v1.224.0) The ID of the API.
      * 
      */
     private @Nullable String apiId;
     /**
-     * @return A list of APIs. Each element contains the following attributes:
+     * @return A list of APIs.
      * 
      */
     private List<GetApisApi> apis;
     /**
-     * @return The ID of the API group.
+     * @return (String) The ID of the API group.
      * 
      */
     private @Nullable String groupId;
@@ -37,7 +37,7 @@ public final class GetApisResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of API names.
+     * @return (List) A list of API names.
      * 
      */
     private List<String> names;
@@ -45,21 +45,21 @@ public final class GetApisResult {
 
     private GetApisResult() {}
     /**
-     * @return (Available since v1.224.0) The ID of the API.
+     * @return (String, Available since v1.224.0) The ID of the API.
      * 
      */
     public Optional<String> apiId() {
         return Optional.ofNullable(this.apiId);
     }
     /**
-     * @return A list of APIs. Each element contains the following attributes:
+     * @return A list of APIs.
      * 
      */
     public List<GetApisApi> apis() {
         return this.apis;
     }
     /**
-     * @return The ID of the API group.
+     * @return (String) The ID of the API group.
      * 
      */
     public Optional<String> groupId() {
@@ -79,7 +79,7 @@ public final class GetApisResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of API names.
+     * @return (List) A list of API names.
      * 
      */
     public List<String> names() {

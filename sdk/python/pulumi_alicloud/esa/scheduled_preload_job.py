@@ -27,7 +27,7 @@ class ScheduledPreloadJobArgs:
         """
         The set of arguments for constructing a ScheduledPreloadJob resource.
 
-        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched.
+        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         :param pulumi.Input[_builtins.str] scheduled_preload_job_name: The task name.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
         :param pulumi.Input[_builtins.str] oss_url: Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
@@ -49,7 +49,7 @@ class ScheduledPreloadJobArgs:
     @pulumi.getter(name="insertWay")
     def insert_way(self) -> pulumi.Input[_builtins.str]:
         """
-        The method to submit the URLs to be prefetched.
+        The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         """
         return pulumi.get(self, "insert_way")
 
@@ -123,12 +123,12 @@ class _ScheduledPreloadJobState:
         """
         Input properties used for looking up and filtering ScheduledPreloadJob resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the task was created.
-        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the task was created.
+        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         :param pulumi.Input[_builtins.str] oss_url: Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] scheduled_preload_job_id: The ID of the prefetch task.
+        :param pulumi.Input[_builtins.str] scheduled_preload_job_id: (String) The ID of the prefetch task.
         :param pulumi.Input[_builtins.str] scheduled_preload_job_name: The task name.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
         :param pulumi.Input[_builtins.str] url_list: A list of URLs to be preheated, which is used when uploading a preheated file in the text box mode.
@@ -154,7 +154,7 @@ class _ScheduledPreloadJobState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the task was created.
+        (String) The time when the task was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -166,7 +166,7 @@ class _ScheduledPreloadJobState:
     @pulumi.getter(name="insertWay")
     def insert_way(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method to submit the URLs to be prefetched.
+        The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         """
         return pulumi.get(self, "insert_way")
 
@@ -192,7 +192,7 @@ class _ScheduledPreloadJobState:
     @pulumi.getter(name="scheduledPreloadJobId")
     def scheduled_preload_job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the prefetch task.
+        (String) The ID of the prefetch task.
         """
         return pulumi.get(self, "scheduled_preload_job_id")
 
@@ -292,7 +292,7 @@ class ScheduledPreloadJob(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched.
+        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         :param pulumi.Input[_builtins.str] oss_url: Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
@@ -413,12 +413,12 @@ class ScheduledPreloadJob(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the task was created.
-        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the task was created.
+        :param pulumi.Input[_builtins.str] insert_way: The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         :param pulumi.Input[_builtins.str] oss_url: Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] scheduled_preload_job_id: The ID of the prefetch task.
+        :param pulumi.Input[_builtins.str] scheduled_preload_job_id: (String) The ID of the prefetch task.
         :param pulumi.Input[_builtins.str] scheduled_preload_job_name: The task name.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
         :param pulumi.Input[_builtins.str] url_list: A list of URLs to be preheated, which is used when uploading a preheated file in the text box mode.
@@ -462,7 +462,7 @@ class ScheduledPreloadJob(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the task was created.
+        (String) The time when the task was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -470,7 +470,7 @@ class ScheduledPreloadJob(pulumi.CustomResource):
     @pulumi.getter(name="insertWay")
     def insert_way(self) -> pulumi.Output[_builtins.str]:
         """
-        The method to submit the URLs to be prefetched.
+        The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
         """
         return pulumi.get(self, "insert_way")
 
@@ -488,7 +488,7 @@ class ScheduledPreloadJob(pulumi.CustomResource):
     @pulumi.getter(name="scheduledPreloadJobId")
     def scheduled_preload_job_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the prefetch task.
+        (String) The ID of the prefetch task.
         """
         return pulumi.get(self, "scheduled_preload_job_id")
 

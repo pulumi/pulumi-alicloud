@@ -74,7 +74,9 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly bool? MirrorIsExpressTunnel;
         /// <summary>
-        /// Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorMultiAlternates` below.
+        /// Mirror back-to-source multi-source station configuration container.
+        /// 
+        /// &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorMultiAlternates` below.
         /// </summary>
         public readonly Outputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates? MirrorMultiAlternates;
         /// <summary>
@@ -90,7 +92,9 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly bool? MirrorProxyPass;
         /// <summary>
-        /// The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorReturnHeaders` below.
+        /// The container that saves the image back to the source and returns the response header rule.
+        /// 
+        /// &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorReturnHeaders` below.
         /// </summary>
         public readonly Outputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders? MirrorReturnHeaders;
         /// <summary>
@@ -110,7 +114,9 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly bool? MirrorSwitchAllErrors;
         /// <summary>
-        /// Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorTaggings` below.
+        /// Save the label according to the parameters when saving the file from the mirror back to the source.
+        /// 
+        /// &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `MirrorTaggings` below.
         /// </summary>
         public readonly Outputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings? MirrorTaggings;
         /// <summary>

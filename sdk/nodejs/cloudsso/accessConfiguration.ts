@@ -97,7 +97,7 @@ export class AccessConfiguration extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the Access Configuration.
+     * (String) The ID of the Access Configuration.
      */
     declare public /*out*/ readonly accessConfigurationId: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class AccessConfiguration extends pulumi.CustomResource {
     /**
      * This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      *
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      */
     declare public readonly forceRemovePermissionPolicies: pulumi.Output<boolean | undefined>;
     /**
@@ -179,7 +179,7 @@ export class AccessConfiguration extends pulumi.CustomResource {
  */
 export interface AccessConfigurationState {
     /**
-     * The ID of the Access Configuration.
+     * (String) The ID of the Access Configuration.
      */
     accessConfigurationId?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface AccessConfigurationState {
     /**
      * This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      *
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      */
     forceRemovePermissionPolicies?: pulumi.Input<boolean | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface AccessConfigurationArgs {
     /**
      * This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      *
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      */
     forceRemovePermissionPolicies?: pulumi.Input<boolean | undefined>;
     /**

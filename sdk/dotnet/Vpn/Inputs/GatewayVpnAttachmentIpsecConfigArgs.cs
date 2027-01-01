@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Vpn.Inputs
     public sealed class GatewayVpnAttachmentIpsecConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+        /// The authentication algorithm negotiated in the second stage. Valid values: `Md5`, `Sha1`, `Sha256`, `Sha384`, `Sha512`. Default value: `MD5`.
         /// </summary>
         [Input("ipsecAuthAlg")]
         public Input<string>? IpsecAuthAlg { get; set; }
 
         /// <summary>
-        /// The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+        /// The encryption algorithm negotiated in the second stage. Valid values: `Aes`, `Aes192`, `Aes256`, `Des`, or `3des`. Default value: `Aes`.
         /// </summary>
         [Input("ipsecEncAlg")]
         public Input<string>? IpsecEncAlg { get; set; }
 
         /// <summary>
-        /// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+        /// The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
         /// </summary>
         [Input("ipsecLifetime")]
         public Input<int>? IpsecLifetime { get; set; }
 
         /// <summary>
-        /// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+        /// Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `Group2`, `Disabled`, `Group1`, `Group5`, `Group14`.
         /// </summary>
         [Input("ipsecPfs")]
         public Input<string>? IpsecPfs { get; set; }

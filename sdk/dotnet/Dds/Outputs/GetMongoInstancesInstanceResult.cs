@@ -13,25 +13,85 @@ namespace Pulumi.AliCloud.Dds.Outputs
     [OutputType]
     public sealed class GetMongoInstancesInstanceResult
     {
+        /// <summary>
+        /// The zone ID.
+        /// </summary>
         public readonly string AvailabilityZone;
+        /// <summary>
+        /// (String) The billing method of the instance.
+        /// </summary>
         public readonly string ChargeType;
+        /// <summary>
+        /// (String) The time when the instance was created.
+        /// </summary>
         public readonly string CreationTime;
+        /// <summary>
+        /// (String) The database engine.
+        /// </summary>
         public readonly string Engine;
+        /// <summary>
+        /// (String) The database engine version.
+        /// </summary>
         public readonly string EngineVersion;
+        /// <summary>
+        /// (String) The time when the instance expires.
+        /// </summary>
         public readonly string ExpirationTime;
+        /// <summary>
+        /// (String) The instance ID.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The instance type.
+        /// </summary>
         public readonly string InstanceClass;
+        /// <summary>
+        /// The instance architecture. Default value: `Replicate`. Valid values: `Replicate`, `Sharding`.
+        /// </summary>
         public readonly string InstanceType;
+        /// <summary>
+        /// (String) The lock status of the instance.
+        /// </summary>
         public readonly string LockMode;
+        /// <summary>
+        /// The mongo nodes of the instance.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetMongoInstancesInstanceMongoResult> Mongos;
+        /// <summary>
+        /// (String) The name of the instance.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// (String) The network type of the instance.
+        /// </summary>
         public readonly string NetworkType;
+        /// <summary>
+        /// (String) The region ID of the instance.
+        /// </summary>
         public readonly string RegionId;
+        /// <summary>
+        /// (String) The number of nodes in the instance.
+        /// </summary>
         public readonly string Replication;
+        /// <summary>
+        /// (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetMongoInstancesInstanceRestoreRangeResult> RestoreRanges;
+        /// <summary>
+        /// The information of the shard node.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetMongoInstancesInstanceShardResult> Shards;
+        /// <summary>
+        /// The instance status.
+        /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (Int) The storage space of the shard node.
+        /// </summary>
         public readonly int Storage;
+        /// <summary>
+        /// A mapping of tags to assign to the resource.
+        /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
 
         [OutputConstructor]

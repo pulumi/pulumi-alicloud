@@ -53,7 +53,13 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// ## Import
     /// 
-    /// ECS Key Pair can be imported using the id, e.g.
+    /// ### Identity Schema
+    /// 
+    /// #### Required
+    /// 
+    /// * `KeyPairName` (String) The name of the key pair.
+    /// 
+    /// ECS Key Pair can be imported using the `Id`, e.g.
     /// 
     /// ```sh
     /// $ pulumi import alicloud:ecs/ecsKeyPair:EcsKeyPair example &lt;id&gt;
@@ -63,13 +69,13 @@ namespace Pulumi.AliCloud.Ecs
     public partial class EcsKeyPair : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.237.0) The time when the key pair was created.
+        /// (String, Available since v1.237.0) The time when the key pair was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The fingerprint of the key pair.
+        /// (String) The fingerprint of the key pair.
         /// </summary>
         [Output("fingerPrint")]
         public Output<string> FingerPrint { get; private set; } = null!;
@@ -225,13 +231,13 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class EcsKeyPairState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.237.0) The time when the key pair was created.
+        /// (String, Available since v1.237.0) The time when the key pair was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The fingerprint of the key pair.
+        /// (String) The fingerprint of the key pair.
         /// </summary>
         [Input("fingerPrint")]
         public Input<string>? FingerPrint { get; set; }

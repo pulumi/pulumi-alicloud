@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewaysGatewayResult
     {
         /// <summary>
-        /// Whether to automatically propagate BGP routes to the VPC. Valid values: `True`, `False`.
+        /// (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `True`, `False`.
         /// </summary>
         public readonly string AutoPropagate;
         /// <summary>
-        /// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+        /// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// The creation time of the VPN gateway.
+        /// (String) The creation time of the VPN gateway.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the VPN
+        /// (String) The description of the VPN
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        /// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         /// </summary>
         public readonly string DisasterRecoveryInternetIp;
         /// <summary>
-        /// - The ID of the backup vSwitch to which the VPN gateway is attached.
+        /// (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
         /// </summary>
         public readonly string DisasterRecoveryVswitchId;
         /// <summary>
@@ -42,59 +42,59 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string EnableIpsec;
         /// <summary>
-        /// Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `SslVpn` instead.
+        /// (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `SslVpn` instead.
         /// </summary>
         public readonly string EnableSsl;
         /// <summary>
-        /// The expiration time of the VPN gateway.
+        /// (String) The expiration time of the VPN gateway.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// ID of the VPN.
+        /// (String) ID of the VPN.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The charge type of the VPN gateway.
+        /// (String) The charge type of the VPN gateway.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// The internet ip of the VPN.
+        /// (String) The internet ip of the VPN.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The name of the VPN.
+        /// (String) The name of the VPN.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The network type of the VPN gateway.
+        /// (String) The network type of the VPN gateway.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The Specification of the VPN
+        /// (String) The Specification of the VPN
         /// </summary>
         public readonly string Specification;
         /// <summary>
-        /// Total count of ssl vpn connections.
+        /// (Int) Total count of ssl vpn connections.
         /// </summary>
         public readonly int SslConnections;
         /// <summary>
-        /// Indicates whether the SSL-VPN feature is enabled. Valid value is `Enable`, `Disable`.
+        /// Indicates whether the SSL-VPN feature is enabled. Valid value is `Enable`, `Disable`. Valid values: `Enable`, `Disable`.
         /// </summary>
         public readonly string SslVpn;
         /// <summary>
-        /// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        /// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
         /// </summary>
         public readonly string SslVpnInternetIp;
         /// <summary>
-        /// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+        /// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The Tag of.
+        /// (Map) The Tag of.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
@@ -102,11 +102,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        /// (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
         /// </summary>
         public readonly string VpnType;
         /// <summary>
-        /// - The ID of the vSwitch to which the VPN gateway is attached.
+        /// (String) - The ID of the vSwitch to which the VPN gateway is attached.
         /// </summary>
         public readonly string VswitchId;
 

@@ -90,19 +90,26 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<int> CacheSize { get; private set; } = null!;
 
         /// <summary>
-        /// The cpu resource amount of DBCluster. Depends on `DbClusterClass`.
+        /// (Int) The cpu resource amount of DBCluster. Depends on `DbClusterClass`.
         /// </summary>
         [Output("cpu")]
         public Output<int> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// The time when DBCluster is created.
+        /// (String) The time when DBCluster is created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The DBCluster class. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// The DBCluster class. Supported values:
+        /// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+        /// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+        /// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+        /// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+        /// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+        /// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+        /// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         /// </summary>
         [Output("dbClusterClass")]
         public Output<string> DbClusterClass { get; private set; } = null!;
@@ -114,7 +121,7 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<string> DbClusterDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the cluster.
+        /// (String) The id of the cluster.
         /// </summary>
         [Output("dbClusterId")]
         public Output<string> DbClusterId { get; private set; } = null!;
@@ -132,25 +139,25 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<ImmutableArray<Outputs.DbClusterDesiredParam>> DesiredParams { get; private set; } = null!;
 
         /// <summary>
-        /// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        /// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         /// </summary>
         [Output("desiredStatus")]
         public Output<string?> DesiredStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The engine of DBCluster. Always `Selectdb`.
+        /// (String) The engine of DBCluster. Always `Selectdb`.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
 
         /// <summary>
-        /// The version of DBCluster.
+        /// (String) The version of DBCluster.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The memory resource amount of DBCluster. Depends on `DbClusterClass`.
+        /// (Int) The memory resource amount of DBCluster. Depends on `DbClusterClass`.
         /// </summary>
         [Output("memory")]
         public Output<int> Memory { get; private set; } = null!;
@@ -168,25 +175,25 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of region for the cluster.
+        /// (String) The ID of region for the cluster.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The current status of the resource.
+        /// (String) The current status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC for the cluster.
+        /// (String) The ID of the VPC for the cluster.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of zone for the cluster.
+        /// (String) The ID of zone for the cluster.
         /// </summary>
         [Output("zoneId")]
         public Output<string> ZoneId { get; private set; } = null!;
@@ -244,7 +251,14 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<int> CacheSize { get; set; } = null!;
 
         /// <summary>
-        /// The DBCluster class. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// The DBCluster class. Supported values:
+        /// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+        /// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+        /// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+        /// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+        /// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+        /// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+        /// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         /// </summary>
         [Input("dbClusterClass", required: true)]
         public Input<string> DbClusterClass { get; set; } = null!;
@@ -274,7 +288,7 @@ namespace Pulumi.AliCloud.SelectDB
         }
 
         /// <summary>
-        /// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        /// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         /// </summary>
         [Input("desiredStatus")]
         public Input<string>? DesiredStatus { get; set; }
@@ -300,19 +314,26 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<int>? CacheSize { get; set; }
 
         /// <summary>
-        /// The cpu resource amount of DBCluster. Depends on `DbClusterClass`.
+        /// (Int) The cpu resource amount of DBCluster. Depends on `DbClusterClass`.
         /// </summary>
         [Input("cpu")]
         public Input<int>? Cpu { get; set; }
 
         /// <summary>
-        /// The time when DBCluster is created.
+        /// (String) The time when DBCluster is created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The DBCluster class. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// The DBCluster class. Supported values:
+        /// - `selectdb.xlarge`: 4 vCPU and 32 GB.
+        /// - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+        /// - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+        /// - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+        /// - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+        /// - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+        /// - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
         /// </summary>
         [Input("dbClusterClass")]
         public Input<string>? DbClusterClass { get; set; }
@@ -324,7 +345,7 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<string>? DbClusterDescription { get; set; }
 
         /// <summary>
-        /// The id of the cluster.
+        /// (String) The id of the cluster.
         /// </summary>
         [Input("dbClusterId")]
         public Input<string>? DbClusterId { get; set; }
@@ -348,25 +369,25 @@ namespace Pulumi.AliCloud.SelectDB
         }
 
         /// <summary>
-        /// The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        /// The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
         /// </summary>
         [Input("desiredStatus")]
         public Input<string>? DesiredStatus { get; set; }
 
         /// <summary>
-        /// The engine of DBCluster. Always `Selectdb`.
+        /// (String) The engine of DBCluster. Always `Selectdb`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// The version of DBCluster.
+        /// (String) The version of DBCluster.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// The memory resource amount of DBCluster. Depends on `DbClusterClass`.
+        /// (Int) The memory resource amount of DBCluster. Depends on `DbClusterClass`.
         /// </summary>
         [Input("memory")]
         public Input<int>? Memory { get; set; }
@@ -390,25 +411,25 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The ID of region for the cluster.
+        /// (String) The ID of region for the cluster.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The current status of the resource.
+        /// (String) The current status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the VPC for the cluster.
+        /// (String) The ID of the VPC for the cluster.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The ID of zone for the cluster.
+        /// (String) The ID of zone for the cluster.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

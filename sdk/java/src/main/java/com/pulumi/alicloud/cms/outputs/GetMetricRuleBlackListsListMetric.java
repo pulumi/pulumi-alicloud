@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetMetricRuleBlackListsListMetric {
     /**
-     * @return The name of the monitoring indicator.
+     * @return (String) The name of the monitoring indicator.
      * 
      */
     private String metricName;
     /**
-     * @return The extended dimension information of the instance. For example, &#39;{&#34;device&#34;:&#34;C:&#34;}&#39; indicates that the blacklist policy is applied to all C disks under the ECS instance.
+     * @return (String) The extended dimension information of the instance. For example, &#39;{&#34;device&#34;:&#34;C:&#34;}&#39; indicates that the blacklist policy is applied to all C disks under the ECS instance.
      * 
      */
     private String resource;
 
     private GetMetricRuleBlackListsListMetric() {}
     /**
-     * @return The name of the monitoring indicator.
+     * @return (String) The name of the monitoring indicator.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return The extended dimension information of the instance. For example, &#39;{&#34;device&#34;:&#34;C:&#34;}&#39; indicates that the blacklist policy is applied to all C disks under the ECS instance.
+     * @return (String) The extended dimension information of the instance. For example, &#39;{&#34;device&#34;:&#34;C:&#34;}&#39; indicates that the blacklist policy is applied to all C disks under the ECS instance.
      * 
      */
     public String resource() {

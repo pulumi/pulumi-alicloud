@@ -184,7 +184,7 @@ export class ApplicationScalingRule extends pulumi.CustomResource {
      */
     declare public readonly scalingRuleEnable: pulumi.Output<boolean>;
     /**
-     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      */
     declare public readonly scalingRuleMetric: pulumi.Output<outputs.sae.ApplicationScalingRuleScalingRuleMetric | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface ApplicationScalingRuleState {
      */
     scalingRuleEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      */
     scalingRuleMetric?: pulumi.Input<inputs.sae.ApplicationScalingRuleScalingRuleMetric | undefined>;
     /**
@@ -305,7 +305,7 @@ export interface ApplicationScalingRuleArgs {
      */
     scalingRuleEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      */
     scalingRuleMetric?: pulumi.Input<inputs.sae.ApplicationScalingRuleScalingRuleMetric | undefined>;
     /**

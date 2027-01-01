@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterAvailableResourcesResource {
     /**
-     * @return (Available since v1.225.0) The list of available zones.
+     * @return (List, Available since v1.225.0) The list of available zones.
      * 
      */
     private List<String> availableZones;
     /**
-     * @return The list of primary zones.
+     * @return (List) The list of primary zones.
      * 
      */
     private List<String> masterZones;
     /**
-     * @return The list of secondary zones.
+     * @return (List) The list of secondary zones.
      * 
      */
     private List<String> slaveZones;
@@ -35,21 +35,21 @@ public final class GetTransitRouterAvailableResourcesResource {
 
     private GetTransitRouterAvailableResourcesResource() {}
     /**
-     * @return (Available since v1.225.0) The list of available zones.
+     * @return (List, Available since v1.225.0) The list of available zones.
      * 
      */
     public List<String> availableZones() {
         return this.availableZones;
     }
     /**
-     * @return The list of primary zones.
+     * @return (List) The list of primary zones.
      * 
      */
     public List<String> masterZones() {
         return this.masterZones;
     }
     /**
-     * @return The list of secondary zones.
+     * @return (List) The list of secondary zones.
      * 
      */
     public List<String> slaveZones() {

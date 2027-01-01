@@ -99,7 +99,7 @@ export class EcFailoverTestJob extends pulumi.CustomResource {
      */
     declare public readonly jobDuration: pulumi.Output<number>;
     /**
-     * Job type.
+     * Job type. Valid values: `StartNow`, `StartLater`.
      */
     declare public readonly jobType: pulumi.Output<string>;
     /**
@@ -107,11 +107,11 @@ export class EcFailoverTestJob extends pulumi.CustomResource {
      */
     declare public readonly resourceIds: pulumi.Output<string[]>;
     /**
-     * Resource type.
+     * Resource type. Valid values: `PHYSICALCONNECTION`.
      */
     declare public readonly resourceType: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -179,7 +179,7 @@ export interface EcFailoverTestJobState {
      */
     jobDuration?: pulumi.Input<number | undefined>;
     /**
-     * Job type.
+     * Job type. Valid values: `StartNow`, `StartLater`.
      */
     jobType?: pulumi.Input<string | undefined>;
     /**
@@ -187,11 +187,11 @@ export interface EcFailoverTestJobState {
      */
     resourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Resource type.
+     * Resource type. Valid values: `PHYSICALCONNECTION`.
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -213,7 +213,7 @@ export interface EcFailoverTestJobArgs {
      */
     jobDuration: pulumi.Input<number>;
     /**
-     * Job type.
+     * Job type. Valid values: `StartNow`, `StartLater`.
      */
     jobType: pulumi.Input<string>;
     /**
@@ -221,11 +221,11 @@ export interface EcFailoverTestJobArgs {
      */
     resourceIds: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Resource type.
+     * Resource type. Valid values: `PHYSICALCONNECTION`.
      */
     resourceType: pulumi.Input<string>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      */
     status?: pulumi.Input<string | undefined>;
 }

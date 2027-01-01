@@ -73,18 +73,18 @@ type GetAggregateDeliveriesArgs struct {
 
 // A collection of values returned by getAggregateDeliveries.
 type GetAggregateDeliveriesResult struct {
-	// The ID of the Aggregator.
+	// (String) The ID of the Aggregator.
 	AggregatorId string `pulumi:"aggregatorId"`
-	// A list of Config Aggregate Deliveries. Each element contains the following attributes:
+	// A list of Config Aggregate Deliveries.
 	Deliveries []GetAggregateDeliveriesDelivery `pulumi:"deliveries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Aggregate Delivery names.
+	// (List) A list of Aggregate Delivery names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+	// (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 	Status *int `pulumi:"status"`
 }
 
@@ -126,12 +126,12 @@ func (o GetAggregateDeliveriesResultOutput) ToGetAggregateDeliveriesResultOutput
 	return o
 }
 
-// The ID of the Aggregator.
+// (String) The ID of the Aggregator.
 func (o GetAggregateDeliveriesResultOutput) AggregatorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesResult) string { return v.AggregatorId }).(pulumi.StringOutput)
 }
 
-// A list of Config Aggregate Deliveries. Each element contains the following attributes:
+// A list of Config Aggregate Deliveries.
 func (o GetAggregateDeliveriesResultOutput) Deliveries() GetAggregateDeliveriesDeliveryArrayOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesResult) []GetAggregateDeliveriesDelivery { return v.Deliveries }).(GetAggregateDeliveriesDeliveryArrayOutput)
 }
@@ -149,7 +149,7 @@ func (o GetAggregateDeliveriesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Aggregate Delivery names.
+// (List) A list of Aggregate Delivery names.
 func (o GetAggregateDeliveriesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -158,7 +158,7 @@ func (o GetAggregateDeliveriesResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAggregateDeliveriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+// (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 func (o GetAggregateDeliveriesResultOutput) Status() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesResult) *int { return v.Status }).(pulumi.IntPtrOutput)
 }

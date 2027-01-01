@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsKeyPairsPairInstanceResult
     {
         /// <summary>
-        /// The zone ID of the instance.
+        /// (String) The zone ID of the instance.
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
-        /// The description of the ECS instance.
+        /// (String) The description of the ECS instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The image ID of the instance.
+        /// (String) The image ID of the instance.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The ID of the ECS instance.
+        /// (String) The ID of the ECS instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the ECS instance.
+        /// (String) The name of the ECS instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The instance type of the instance.
+        /// (String) The instance type of the instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The name of the key pair.
+        /// (String) The name of the key pair.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// The private IP address of the ECS instance.
+        /// (String) The private IP address of the ECS instance.
         /// </summary>
         public readonly string PrivateIp;
         /// <summary>
-        /// The public IP address or EIP of the ECS instance.
+        /// (String) The public IP address or EIP of the ECS instance.
         /// </summary>
         public readonly string PublicIp;
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the vSwitch.
+        /// (String) The ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
 

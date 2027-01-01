@@ -143,7 +143,7 @@ export interface GetServiceMetricAlarmRulesArgs {
  */
 export interface GetServiceMetricAlarmRulesResult {
     /**
-     * The monitoring dimensions for the specified resource.
+     * (String) The monitoring dimensions for the specified resource.
      */
     readonly dimensions?: string;
     readonly enableDetails?: boolean;
@@ -152,32 +152,32 @@ export interface GetServiceMetricAlarmRulesResult {
      */
     readonly id: string;
     /**
-     * A list of Metric Alarm Rule IDs.
+     * (List) A list of Metric Alarm Rule IDs.
      */
     readonly ids: string[];
     /**
-     * The ID of the alarm rule.
+     * (String) The ID of the alarm rule.
      */
     readonly metricAlarmRuleId?: string;
     /**
-     * The name of the metric.
+     * (String) The name of the cloud service metric.
      */
     readonly metricName?: string;
     /**
-     * The namespace of the cloud service metric data.
+     * (String) The namespace of the cloud service metric data.
      */
     readonly namespace?: string;
     readonly outputFile?: string;
     /**
-     * Alert rule name.
+     * (String) Alert rule name.
      */
     readonly ruleName?: string;
     /**
-     * A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+     * A list of Metric Alarm Rule Entries.
      */
     readonly rules: outputs.cloudmonitor.GetServiceMetricAlarmRulesRule[];
     /**
-     * The enabled status of the alarm rule.
+     * (Bool) The enabled status of the alarm rule.
      */
     readonly status?: boolean;
 }

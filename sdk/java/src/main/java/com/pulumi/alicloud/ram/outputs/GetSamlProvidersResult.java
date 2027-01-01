@@ -24,13 +24,13 @@ public final class GetSamlProvidersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SAML Provider names.
+     * @return (List) A list of SAML Provider names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Ram Saml Providers. Each element contains the following attributes:
+     * @return A list of Ram Saml Providers.
      * 
      */
     private List<GetSamlProvidersProvider> providers;
@@ -53,7 +53,7 @@ public final class GetSamlProvidersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SAML Provider names.
+     * @return (List) A list of SAML Provider names.
      * 
      */
     public List<String> names() {
@@ -63,7 +63,7 @@ public final class GetSamlProvidersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Ram Saml Providers. Each element contains the following attributes:
+     * @return A list of Ram Saml Providers.
      * 
      */
     public List<GetSamlProvidersProvider> providers() {

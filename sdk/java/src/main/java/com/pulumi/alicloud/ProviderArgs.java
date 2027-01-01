@@ -61,18 +61,18 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.accountType);
     }
 
-    @Import(name="assumeRole", json=true)
-    private @Nullable Output<ProviderAssumeRoleArgs> assumeRole;
-
-    public Optional<Output<ProviderAssumeRoleArgs>> assumeRole() {
-        return Optional.ofNullable(this.assumeRole);
-    }
-
     @Import(name="assumeRoleWithOidc", json=true)
     private @Nullable Output<ProviderAssumeRoleWithOidcArgs> assumeRoleWithOidc;
 
     public Optional<Output<ProviderAssumeRoleWithOidcArgs>> assumeRoleWithOidc() {
         return Optional.ofNullable(this.assumeRoleWithOidc);
+    }
+
+    @Import(name="assumeRoles", json=true)
+    private @Nullable Output<List<ProviderAssumeRoleArgs>> assumeRoles;
+
+    public Optional<Output<List<ProviderAssumeRoleArgs>>> assumeRoles() {
+        return Optional.ofNullable(this.assumeRoles);
     }
 
     /**
@@ -402,8 +402,8 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         this.accessKey = $.accessKey;
         this.accountId = $.accountId;
         this.accountType = $.accountType;
-        this.assumeRole = $.assumeRole;
         this.assumeRoleWithOidc = $.assumeRoleWithOidc;
+        this.assumeRoles = $.assumeRoles;
         this.clientConnectTimeout = $.clientConnectTimeout;
         this.clientReadTimeout = $.clientReadTimeout;
         this.configurationSource = $.configurationSource;
@@ -498,15 +498,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
             return accountType(Output.of(accountType));
         }
 
-        public Builder assumeRole(@Nullable Output<ProviderAssumeRoleArgs> assumeRole) {
-            $.assumeRole = assumeRole;
-            return this;
-        }
-
-        public Builder assumeRole(ProviderAssumeRoleArgs assumeRole) {
-            return assumeRole(Output.of(assumeRole));
-        }
-
         public Builder assumeRoleWithOidc(@Nullable Output<ProviderAssumeRoleWithOidcArgs> assumeRoleWithOidc) {
             $.assumeRoleWithOidc = assumeRoleWithOidc;
             return this;
@@ -514,6 +505,19 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder assumeRoleWithOidc(ProviderAssumeRoleWithOidcArgs assumeRoleWithOidc) {
             return assumeRoleWithOidc(Output.of(assumeRoleWithOidc));
+        }
+
+        public Builder assumeRoles(@Nullable Output<List<ProviderAssumeRoleArgs>> assumeRoles) {
+            $.assumeRoles = assumeRoles;
+            return this;
+        }
+
+        public Builder assumeRoles(List<ProviderAssumeRoleArgs> assumeRoles) {
+            return assumeRoles(Output.of(assumeRoles));
+        }
+
+        public Builder assumeRoles(ProviderAssumeRoleArgs... assumeRoles) {
+            return assumeRoles(List.of(assumeRoles));
         }
 
         /**

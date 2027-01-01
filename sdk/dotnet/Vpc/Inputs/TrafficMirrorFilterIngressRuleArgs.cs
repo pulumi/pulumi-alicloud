@@ -12,27 +12,67 @@ namespace Pulumi.AliCloud.Vpc.Inputs
 
     public sealed class TrafficMirrorFilterIngressRuleArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The collection policy of the inbound rule. Valid values:
+        /// </summary>
         [Input("action", required: true)]
         public Input<string> Action { get; set; } = null!;
 
+        /// <summary>
+        /// The destination CIDR block of the network traffic for the inbound rule.
+        /// </summary>
         [Input("destinationCidrBlock")]
         public Input<string>? DestinationCidrBlock { get; set; }
 
+        /// <summary>
+        /// The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        /// 
+        /// &gt; **NOTE:**  If `Protocol` is set to `ALL` or `ICMP`, you do not need to specify `SourcePortRange`, `DestinationPortRange`, which indicates that all ports are allowed.
+        /// </summary>
         [Input("destinationPortRange")]
         public Input<string>? DestinationPortRange { get; set; }
 
+        /// <summary>
+        /// The IP version of the instance. Valid values:
+        /// - `IPv4`: IPv4 version.
+        /// - `IPv6`: IPv6 version.
+        /// </summary>
+        [Input("ipVersion")]
+        public Input<string>? IpVersion { get; set; }
+
+        /// <summary>
+        /// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+        /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
 
+        /// <summary>
+        /// The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+        /// - `ALL`: All protocols.
+        /// - `ICMP`: Internet Control Message Protocol.
+        /// - `TCP`: Transmission Control Protocol.
+        /// - `UDP`: User Datagram Protocol.
+        /// 
+        /// &gt; **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;
 
+        /// <summary>
+        /// The source CIDR block of the network traffic for the inbound rule.
+        /// </summary>
         [Input("sourceCidrBlock")]
         public Input<string>? SourceCidrBlock { get; set; }
 
+        /// <summary>
+        /// The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        /// </summary>
         [Input("sourcePortRange")]
         public Input<string>? SourcePortRange { get; set; }
 
+        /// <summary>
+        /// The status of the inbound rule.
+        /// </summary>
         [Input("trafficMirrorFilterRuleStatus")]
         public Input<string>? TrafficMirrorFilterRuleStatus { get; set; }
 

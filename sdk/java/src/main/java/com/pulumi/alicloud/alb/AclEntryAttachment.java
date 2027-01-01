@@ -198,14 +198,14 @@ public class AclEntryAttachment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.entry);
     }
     /**
-     * The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+     * (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+     * @return (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
      * 
      */
     public Output<String> status() {

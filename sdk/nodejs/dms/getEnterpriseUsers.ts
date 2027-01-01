@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.90.0+
+ * > **NOTE:** Available since v1.90.0.
  *
  * ## Example Usage
  *
@@ -49,7 +49,7 @@ export interface GetEnterpriseUsersArgs {
      */
     ids?: string[];
     /**
-     * A regex string to filter the results by the DMS Enterprise User nick_name.
+     * A regex string to filter the results by the DMS Enterprise User `nickName`.
      */
     nameRegex?: string;
     /**
@@ -65,7 +65,7 @@ export interface GetEnterpriseUsersArgs {
      */
     searchKey?: string;
     /**
-     * The status of the user.
+     * The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      */
     status?: string;
     /**
@@ -83,31 +83,31 @@ export interface GetEnterpriseUsersResult {
      */
     readonly id: string;
     /**
-     * A list of DMS Enterprise User IDs (UID).
+     * (List) A list of DMS Enterprise User IDs (UID).
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of DMS Enterprise User names.
+     * (List) A list of DMS Enterprise User names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly role?: string;
     readonly searchKey?: string;
     /**
-     * The status of the user.
+     * (String) The status of the user.
      */
     readonly status?: string;
     readonly tid?: number;
     /**
-     * A list of DMS Enterprise Users. Each element contains the following attributes:
+     * A list of DMS Enterprise Users.
      */
     readonly users: outputs.dms.GetEnterpriseUsersUser[];
 }
 /**
  * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.90.0+
+ * > **NOTE:** Available since v1.90.0.
  *
  * ## Example Usage
  *
@@ -147,7 +147,7 @@ export interface GetEnterpriseUsersOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A regex string to filter the results by the DMS Enterprise User nick_name.
+     * A regex string to filter the results by the DMS Enterprise User `nickName`.
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
@@ -163,7 +163,7 @@ export interface GetEnterpriseUsersOutputArgs {
      */
     searchKey?: pulumi.Input<string | undefined>;
     /**
-     * The status of the user.
+     * The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

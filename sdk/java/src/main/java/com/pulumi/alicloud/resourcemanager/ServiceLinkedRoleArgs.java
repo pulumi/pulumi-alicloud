@@ -17,14 +17,14 @@ public final class ServiceLinkedRoleArgs extends com.pulumi.resources.ResourceAr
     public static final ServiceLinkedRoleArgs Empty = new ServiceLinkedRoleArgs();
 
     /**
-     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      * 
      */
     @Import(name="customSuffix")
     private @Nullable Output<String> customSuffix;
 
     /**
-     * @return The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * @return The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      * 
      */
     public Optional<Output<String>> customSuffix() {
@@ -88,7 +88,7 @@ public final class ServiceLinkedRoleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ServiceLinkedRoleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
          * 
          * @return builder
          * 

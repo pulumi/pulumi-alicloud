@@ -109,7 +109,7 @@ class _AclEntryAttachmentState:
         :param pulumi.Input[_builtins.str] description: The description of the entry. Only valid when `entry` is set. The description must be `1` to `256` characters in length.
         :param pulumi.Input[Sequence[pulumi.Input['AclEntryAttachmentEntryArgs']]] entries: One or more entry blocks. Exactly one of `entry` and `entries` must be specified. The order of the blocks is not significant. See `entries` below for details.
         :param pulumi.Input[_builtins.str] entry: The CIDR block of the ACL entry. Exactly one of `entry` and `entries` must be specified. Field `entry` has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field `entries`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
         """
         if acl_id is not None:
             pulumi.set(__self__, "acl_id", acl_id)
@@ -178,7 +178,7 @@ class _AclEntryAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+        (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
         """
         return pulumi.get(self, "status")
 
@@ -408,7 +408,7 @@ class AclEntryAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the entry. Only valid when `entry` is set. The description must be `1` to `256` characters in length.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AclEntryAttachmentEntryArgs', 'AclEntryAttachmentEntryArgsDict', 'outputs.AclEntryAttachmentEntry']]]] entries: One or more entry blocks. Exactly one of `entry` and `entries` must be specified. The order of the blocks is not significant. See `entries` below for details.
         :param pulumi.Input[_builtins.str] entry: The CIDR block of the ACL entry. Exactly one of `entry` and `entries` must be specified. Field `entry` has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field `entries`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -474,7 +474,7 @@ class AclEntryAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+        (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
         """
         return pulumi.get(self, "status")
 

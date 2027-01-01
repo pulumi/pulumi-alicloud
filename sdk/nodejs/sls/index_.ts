@@ -128,7 +128,7 @@ export class Index extends pulumi.CustomResource {
     }
 
     /**
-     * Field index
+     * Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      */
     declare public readonly keys: pulumi.Output<string | undefined>;
     /**
@@ -208,7 +208,7 @@ export class Index extends pulumi.CustomResource {
  */
 export interface IndexState {
     /**
-     * Field index
+     * Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      */
     keys?: pulumi.Input<string | undefined>;
     /**
@@ -246,7 +246,7 @@ export interface IndexState {
  */
 export interface IndexArgs {
     /**
-     * Field index
+     * Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      */
     keys?: pulumi.Input<string | undefined>;
     /**

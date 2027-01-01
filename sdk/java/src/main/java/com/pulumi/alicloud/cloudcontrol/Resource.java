@@ -119,14 +119,14 @@ public class Resource extends com.pulumi.resources.CustomResource {
         return this.product;
     }
     /**
-     * The collection of properties for the resource.
+     * (String) The collection of properties for the resource.
      * 
      */
     @Export(name="resourceAttributes", refs={String.class}, tree="[0]")
     private Output<String> resourceAttributes;
 
     /**
-     * @return The collection of properties for the resource.
+     * @return (String) The collection of properties for the resource.
      * 
      */
     public Output<String> resourceAttributes() {

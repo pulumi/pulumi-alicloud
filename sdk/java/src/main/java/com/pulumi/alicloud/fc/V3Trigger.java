@@ -189,14 +189,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/v3Trigger:V3Trigger")
 public class V3Trigger extends com.pulumi.resources.CustomResource {
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Output<String> createTime() {
@@ -259,14 +259,14 @@ public class V3Trigger extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.invocationRole);
     }
     /**
-     * (Available since v1.234.0) The last modified time of the trigger
+     * (String, Available since v1.234.0) The last modified time of the trigger
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) The last modified time of the trigger
+     * @return (String, Available since v1.234.0) The last modified time of the trigger
      * 
      */
     public Output<String> lastModifiedTime() {
@@ -301,56 +301,56 @@ public class V3Trigger extends com.pulumi.resources.CustomResource {
         return this.sourceArn;
     }
     /**
-     * The state of the trigger
+     * (String) The state of the trigger
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the trigger
+     * @return (String) The state of the trigger
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      * 
      */
     @Export(name="targetArn", refs={String.class}, tree="[0]")
     private Output<String> targetArn;
 
     /**
-     * @return (Available since v1.234.0) Resource identity of the function
+     * @return (String, Available since v1.234.0) Resource identity of the function
      * 
      */
     public Output<String> targetArn() {
         return this.targetArn;
     }
     /**
-     * Trigger configuration. The configuration varies for different types of triggers.
+     * The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      * 
      */
     @Export(name="triggerConfig", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> triggerConfig;
 
     /**
-     * @return Trigger configuration. The configuration varies for different types of triggers.
+     * @return The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      * 
      */
     public Output<Optional<String>> triggerConfig() {
         return Codegen.optional(this.triggerConfig);
     }
     /**
-     * (Available since v1.234.0) Trigger ID
+     * (String, Available since v1.234.0) Trigger ID
      * 
      */
     @Export(name="triggerId", refs={String.class}, tree="[0]")
     private Output<String> triggerId;
 
     /**
-     * @return (Available since v1.234.0) Trigger ID
+     * @return (String, Available since v1.234.0) Trigger ID
      * 
      */
     public Output<String> triggerId() {
@@ -371,14 +371,14 @@ public class V3Trigger extends com.pulumi.resources.CustomResource {
         return this.triggerName;
     }
     /**
-     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      * 
      */
     @Export(name="triggerType", refs={String.class}, tree="[0]")
     private Output<String> triggerType;
 
     /**
-     * @return The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * @return The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      * 
      */
     public Output<String> triggerType() {

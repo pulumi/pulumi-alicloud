@@ -31,14 +31,18 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * The Certificate ID.
+     * 
+     * &gt; **NOTE:** From version 1.209.1, `certificateId` can be modified.
      * 
      */
     @Import(name="certificateId")
     private @Nullable Output<String> certificateId;
 
     /**
-     * @return The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * @return The Certificate ID.
+     * 
+     * &gt; **NOTE:** From version 1.209.1, `certificateId` can be modified.
      * 
      */
     public Optional<Output<String>> certificateId() {
@@ -46,14 +50,18 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * The domain name specified by the certificate.
+     * 
+     * &gt; **NOTE:** You can associate each domain name with only one additional certificate.
      * 
      */
     @Import(name="domain")
     private @Nullable Output<String> domain;
 
     /**
-     * @return The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * @return The domain name specified by the certificate.
+     * 
+     * &gt; **NOTE:** You can associate each domain name with only one additional certificate.
      * 
      */
     public Optional<Output<String>> domain() {
@@ -61,14 +69,18 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * The ID of the listener.
+     * 
+     * &gt; **NOTE:** Only HTTPS listeners support this parameter.
      * 
      */
     @Import(name="listenerId")
     private @Nullable Output<String> listenerId;
 
     /**
-     * @return The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * @return The ID of the listener.
+     * 
+     * &gt; **NOTE:** Only HTTPS listeners support this parameter.
      * 
      */
     public Optional<Output<String>> listenerId() {
@@ -124,7 +136,9 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param certificateId The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+         * @param certificateId The Certificate ID.
+         * 
+         * &gt; **NOTE:** From version 1.209.1, `certificateId` can be modified.
          * 
          * @return builder
          * 
@@ -135,7 +149,9 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param certificateId The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+         * @param certificateId The Certificate ID.
+         * 
+         * &gt; **NOTE:** From version 1.209.1, `certificateId` can be modified.
          * 
          * @return builder
          * 
@@ -145,7 +161,9 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param domain The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+         * @param domain The domain name specified by the certificate.
+         * 
+         * &gt; **NOTE:** You can associate each domain name with only one additional certificate.
          * 
          * @return builder
          * 
@@ -156,7 +174,9 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param domain The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+         * @param domain The domain name specified by the certificate.
+         * 
+         * &gt; **NOTE:** You can associate each domain name with only one additional certificate.
          * 
          * @return builder
          * 
@@ -166,7 +186,9 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param listenerId The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+         * @param listenerId The ID of the listener.
+         * 
+         * &gt; **NOTE:** Only HTTPS listeners support this parameter.
          * 
          * @return builder
          * 
@@ -177,7 +199,9 @@ public final class AdditionalCertificateState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param listenerId The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+         * @param listenerId The ID of the listener.
+         * 
+         * &gt; **NOTE:** Only HTTPS listeners support this parameter.
          * 
          * @return builder
          * 

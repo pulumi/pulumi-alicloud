@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *     searchKey: "tf-test-no-deleting",
  * });
  * const _default = alicloud.dms.getEnterpriseLogicDatabases({
- *     instanceId: dmsEnterpriseInstancesDs.then(dmsEnterpriseInstancesDs => dmsEnterpriseInstancesDs.instances?.[0]?.instanceId),
+ *     outputFile: "logic_databases.json",
  * });
  * export const alicloudDmsEnterpriseLogicDatabaseExampleId = _default.then(_default => _default.databases?.[0]?.id);
  * ```
@@ -57,7 +57,7 @@ export interface GetEnterpriseLogicDatabasesArgs {
  */
 export interface GetEnterpriseLogicDatabasesResult {
     /**
-     * A list of Logic Database Entries. Each element contains the following attributes:
+     * A list of Logic Database Entries.
      */
     readonly databases: outputs.dms.GetEnterpriseLogicDatabasesDatabase[];
     /**
@@ -65,7 +65,7 @@ export interface GetEnterpriseLogicDatabasesResult {
      */
     readonly id: string;
     /**
-     * A list of Logic Database IDs.
+     * (List) A list of Logic Database IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
@@ -88,7 +88,7 @@ export interface GetEnterpriseLogicDatabasesResult {
  *     searchKey: "tf-test-no-deleting",
  * });
  * const _default = alicloud.dms.getEnterpriseLogicDatabases({
- *     instanceId: dmsEnterpriseInstancesDs.then(dmsEnterpriseInstancesDs => dmsEnterpriseInstancesDs.instances?.[0]?.instanceId),
+ *     outputFile: "logic_databases.json",
  * });
  * export const alicloudDmsEnterpriseLogicDatabaseExampleId = _default.then(_default => _default.databases?.[0]?.id);
  * ```

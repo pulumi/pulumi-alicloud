@@ -117,42 +117,44 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/aggTaskGroup:AggTaskGroup")
 public class AggTaskGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The configuration of the aggregation task group.
+     * The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      * 
      */
     @Export(name="aggTaskGroupConfig", refs={String.class}, tree="[0]")
     private Output<String> aggTaskGroupConfig;
 
     /**
-     * @return The configuration of the aggregation task group.
+     * @return The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      * 
      */
     public Output<String> aggTaskGroupConfig() {
         return this.aggTaskGroupConfig;
     }
     /**
-     * The type of the aggregation task group configuration.
+     * The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      * 
      */
     @Export(name="aggTaskGroupConfigType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> aggTaskGroupConfigType;
 
     /**
-     * @return The type of the aggregation task group configuration.
+     * @return The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      * 
      */
     public Output<Optional<String>> aggTaskGroupConfigType() {
         return Codegen.optional(this.aggTaskGroupConfigType);
     }
     /**
-     * The ID of the aggregation task group.
+     * (String) The ID of the aggregation task group.
      * 
      */
     @Export(name="aggTaskGroupId", refs={String.class}, tree="[0]")
     private Output<String> aggTaskGroupId;
 
     /**
-     * @return The ID of the aggregation task group.
+     * @return (String) The ID of the aggregation task group.
      * 
      */
     public Output<String> aggTaskGroupId() {
@@ -271,14 +273,14 @@ public class AggTaskGroup extends com.pulumi.resources.CustomResource {
         return this.precheckString;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {

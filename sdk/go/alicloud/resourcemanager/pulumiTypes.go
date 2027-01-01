@@ -278,6 +278,7 @@ type DeliveryChannelResourceChangeDelivery struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - SLS
 	TargetType *string `pulumi:"targetType"`
 }
@@ -307,6 +308,7 @@ type DeliveryChannelResourceChangeDeliveryArgs struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - SLS
 	TargetType pulumi.StringPtrInput `pulumi:"targetType"`
 }
@@ -412,6 +414,7 @@ func (o DeliveryChannelResourceChangeDeliveryOutput) TargetArn() pulumi.StringPt
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - SLS
 func (o DeliveryChannelResourceChangeDeliveryOutput) TargetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeliveryChannelResourceChangeDelivery) *string { return v.TargetType }).(pulumi.StringPtrOutput)
@@ -478,6 +481,7 @@ func (o DeliveryChannelResourceChangeDeliveryPtrOutput) TargetArn() pulumi.Strin
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - SLS
 func (o DeliveryChannelResourceChangeDeliveryPtrOutput) TargetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeliveryChannelResourceChangeDelivery) *string {
@@ -639,6 +643,7 @@ type DeliveryChannelResourceSnapshotDelivery struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - `OSS` for standard delivery
 	// - `OSS` or `SLS` for custom delivery
 	TargetType *string `pulumi:"targetType"`
@@ -673,6 +678,7 @@ type DeliveryChannelResourceSnapshotDeliveryArgs struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - `OSS` for standard delivery
 	// - `OSS` or `SLS` for custom delivery
 	TargetType pulumi.StringPtrInput `pulumi:"targetType"`
@@ -789,6 +795,7 @@ func (o DeliveryChannelResourceSnapshotDeliveryOutput) TargetArn() pulumi.String
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - `OSS` for standard delivery
 // - `OSS` or `SLS` for custom delivery
 func (o DeliveryChannelResourceSnapshotDeliveryOutput) TargetType() pulumi.StringPtrOutput {
@@ -876,6 +883,7 @@ func (o DeliveryChannelResourceSnapshotDeliveryPtrOutput) TargetArn() pulumi.Str
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - `OSS` for standard delivery
 // - `OSS` or `SLS` for custom delivery
 func (o DeliveryChannelResourceSnapshotDeliveryPtrOutput) TargetType() pulumi.StringPtrOutput {
@@ -1200,6 +1208,7 @@ type MultiAccountDeliveryChannelResourceChangeDelivery struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - SLS
 	TargetType *string `pulumi:"targetType"`
 }
@@ -1229,6 +1238,7 @@ type MultiAccountDeliveryChannelResourceChangeDeliveryArgs struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - SLS
 	TargetType pulumi.StringPtrInput `pulumi:"targetType"`
 }
@@ -1334,6 +1344,7 @@ func (o MultiAccountDeliveryChannelResourceChangeDeliveryOutput) TargetArn() pul
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - SLS
 func (o MultiAccountDeliveryChannelResourceChangeDeliveryOutput) TargetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MultiAccountDeliveryChannelResourceChangeDelivery) *string { return v.TargetType }).(pulumi.StringPtrOutput)
@@ -1400,6 +1411,7 @@ func (o MultiAccountDeliveryChannelResourceChangeDeliveryPtrOutput) TargetArn() 
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - SLS
 func (o MultiAccountDeliveryChannelResourceChangeDeliveryPtrOutput) TargetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MultiAccountDeliveryChannelResourceChangeDelivery) *string {
@@ -1563,6 +1575,7 @@ type MultiAccountDeliveryChannelResourceSnapshotDelivery struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - `OSS` for standard delivery
 	// - `OSS` or `SLS` for custom delivery
 	TargetType *string `pulumi:"targetType"`
@@ -1597,6 +1610,7 @@ type MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs struct {
 	// The type of the delivery destination.
 	//
 	// Valid values:
+	//
 	// - `OSS` for standard delivery
 	// - `OSS` or `SLS` for custom delivery
 	TargetType pulumi.StringPtrInput `pulumi:"targetType"`
@@ -1713,6 +1727,7 @@ func (o MultiAccountDeliveryChannelResourceSnapshotDeliveryOutput) TargetArn() p
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - `OSS` for standard delivery
 // - `OSS` or `SLS` for custom delivery
 func (o MultiAccountDeliveryChannelResourceSnapshotDeliveryOutput) TargetType() pulumi.StringPtrOutput {
@@ -1800,6 +1815,7 @@ func (o MultiAccountDeliveryChannelResourceSnapshotDeliveryPtrOutput) TargetArn(
 // The type of the delivery destination.
 //
 // Valid values:
+//
 // - `OSS` for standard delivery
 // - `OSS` or `SLS` for custom delivery
 func (o MultiAccountDeliveryChannelResourceSnapshotDeliveryPtrOutput) TargetType() pulumi.StringPtrOutput {
@@ -1947,9 +1963,9 @@ func (o MultiAccountDeliveryChannelResourceSnapshotDeliverySlsPropertiesPtrOutpu
 }
 
 type ResourceGroupRegionStatus struct {
-	// The status of the region.
+	// (String) The ID of the region.
 	RegionId *string `pulumi:"regionId"`
-	// The status of the resource group.
+	// (String) The status of the resource group.
 	Status *string `pulumi:"status"`
 }
 
@@ -1965,9 +1981,9 @@ type ResourceGroupRegionStatusInput interface {
 }
 
 type ResourceGroupRegionStatusArgs struct {
-	// The status of the region.
+	// (String) The ID of the region.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
-	// The status of the resource group.
+	// (String) The status of the resource group.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -2022,12 +2038,12 @@ func (o ResourceGroupRegionStatusOutput) ToResourceGroupRegionStatusOutputWithCo
 	return o
 }
 
-// The status of the region.
+// (String) The ID of the region.
 func (o ResourceGroupRegionStatusOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceGroupRegionStatus) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource group.
+// (String) The status of the resource group.
 func (o ResourceGroupRegionStatusOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceGroupRegionStatus) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -2052,12 +2068,470 @@ func (o ResourceGroupRegionStatusArrayOutput) Index(i pulumi.IntInput) ResourceG
 	}).(ResourceGroupRegionStatusOutput)
 }
 
+type ResourceShareAccepterInvitationFailedDetail struct {
+	// (String) The associate type of the failure detail, e.g. `ResourceShare`.
+	AssociateType string `pulumi:"associateType"`
+	// (String) The human-readable description of the failure.
+	FailureDescription string `pulumi:"failureDescription"`
+	// (String) The machine-readable reason of the failure.
+	FailureReason string `pulumi:"failureReason"`
+	// (String) The operation of the failure detail, e.g. `Associate`.
+	OperationType string `pulumi:"operationType"`
+	// (String) The ARN of the resource that failed to be associated.
+	ResourceArn string `pulumi:"resourceArn"`
+	// (String) The ID of the resource that failed to be associated.
+	ResourceId string `pulumi:"resourceId"`
+	// (String) The type of the resource that failed to be associated.
+	ResourceType string `pulumi:"resourceType"`
+	// (String) The status of the failure detail.
+	Status string `pulumi:"status"`
+	// (String) The status message of the failure detail.
+	StatusMessage string `pulumi:"statusMessage"`
+}
+
+// ResourceShareAccepterInvitationFailedDetailInput is an input type that accepts ResourceShareAccepterInvitationFailedDetailArgs and ResourceShareAccepterInvitationFailedDetailOutput values.
+// You can construct a concrete instance of `ResourceShareAccepterInvitationFailedDetailInput` via:
+//
+//	ResourceShareAccepterInvitationFailedDetailArgs{...}
+type ResourceShareAccepterInvitationFailedDetailInput interface {
+	pulumi.Input
+
+	ToResourceShareAccepterInvitationFailedDetailOutput() ResourceShareAccepterInvitationFailedDetailOutput
+	ToResourceShareAccepterInvitationFailedDetailOutputWithContext(context.Context) ResourceShareAccepterInvitationFailedDetailOutput
+}
+
+type ResourceShareAccepterInvitationFailedDetailArgs struct {
+	// (String) The associate type of the failure detail, e.g. `ResourceShare`.
+	AssociateType pulumi.StringInput `pulumi:"associateType"`
+	// (String) The human-readable description of the failure.
+	FailureDescription pulumi.StringInput `pulumi:"failureDescription"`
+	// (String) The machine-readable reason of the failure.
+	FailureReason pulumi.StringInput `pulumi:"failureReason"`
+	// (String) The operation of the failure detail, e.g. `Associate`.
+	OperationType pulumi.StringInput `pulumi:"operationType"`
+	// (String) The ARN of the resource that failed to be associated.
+	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
+	// (String) The ID of the resource that failed to be associated.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+	// (String) The type of the resource that failed to be associated.
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+	// (String) The status of the failure detail.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The status message of the failure detail.
+	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
+}
+
+func (ResourceShareAccepterInvitationFailedDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceShareAccepterInvitationFailedDetail)(nil)).Elem()
+}
+
+func (i ResourceShareAccepterInvitationFailedDetailArgs) ToResourceShareAccepterInvitationFailedDetailOutput() ResourceShareAccepterInvitationFailedDetailOutput {
+	return i.ToResourceShareAccepterInvitationFailedDetailOutputWithContext(context.Background())
+}
+
+func (i ResourceShareAccepterInvitationFailedDetailArgs) ToResourceShareAccepterInvitationFailedDetailOutputWithContext(ctx context.Context) ResourceShareAccepterInvitationFailedDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterInvitationFailedDetailOutput)
+}
+
+// ResourceShareAccepterInvitationFailedDetailArrayInput is an input type that accepts ResourceShareAccepterInvitationFailedDetailArray and ResourceShareAccepterInvitationFailedDetailArrayOutput values.
+// You can construct a concrete instance of `ResourceShareAccepterInvitationFailedDetailArrayInput` via:
+//
+//	ResourceShareAccepterInvitationFailedDetailArray{ ResourceShareAccepterInvitationFailedDetailArgs{...} }
+type ResourceShareAccepterInvitationFailedDetailArrayInput interface {
+	pulumi.Input
+
+	ToResourceShareAccepterInvitationFailedDetailArrayOutput() ResourceShareAccepterInvitationFailedDetailArrayOutput
+	ToResourceShareAccepterInvitationFailedDetailArrayOutputWithContext(context.Context) ResourceShareAccepterInvitationFailedDetailArrayOutput
+}
+
+type ResourceShareAccepterInvitationFailedDetailArray []ResourceShareAccepterInvitationFailedDetailInput
+
+func (ResourceShareAccepterInvitationFailedDetailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceShareAccepterInvitationFailedDetail)(nil)).Elem()
+}
+
+func (i ResourceShareAccepterInvitationFailedDetailArray) ToResourceShareAccepterInvitationFailedDetailArrayOutput() ResourceShareAccepterInvitationFailedDetailArrayOutput {
+	return i.ToResourceShareAccepterInvitationFailedDetailArrayOutputWithContext(context.Background())
+}
+
+func (i ResourceShareAccepterInvitationFailedDetailArray) ToResourceShareAccepterInvitationFailedDetailArrayOutputWithContext(ctx context.Context) ResourceShareAccepterInvitationFailedDetailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterInvitationFailedDetailArrayOutput)
+}
+
+type ResourceShareAccepterInvitationFailedDetailOutput struct{ *pulumi.OutputState }
+
+func (ResourceShareAccepterInvitationFailedDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceShareAccepterInvitationFailedDetail)(nil)).Elem()
+}
+
+func (o ResourceShareAccepterInvitationFailedDetailOutput) ToResourceShareAccepterInvitationFailedDetailOutput() ResourceShareAccepterInvitationFailedDetailOutput {
+	return o
+}
+
+func (o ResourceShareAccepterInvitationFailedDetailOutput) ToResourceShareAccepterInvitationFailedDetailOutputWithContext(ctx context.Context) ResourceShareAccepterInvitationFailedDetailOutput {
+	return o
+}
+
+// (String) The associate type of the failure detail, e.g. `ResourceShare`.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) AssociateType() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.AssociateType }).(pulumi.StringOutput)
+}
+
+// (String) The human-readable description of the failure.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) FailureDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.FailureDescription }).(pulumi.StringOutput)
+}
+
+// (String) The machine-readable reason of the failure.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) FailureReason() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.FailureReason }).(pulumi.StringOutput)
+}
+
+// (String) The operation of the failure detail, e.g. `Associate`.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) OperationType() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.OperationType }).(pulumi.StringOutput)
+}
+
+// (String) The ARN of the resource that failed to be associated.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) ResourceArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.ResourceArn }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the resource that failed to be associated.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// (String) The type of the resource that failed to be associated.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+// (String) The status of the failure detail.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The status message of the failure detail.
+func (o ResourceShareAccepterInvitationFailedDetailOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterInvitationFailedDetail) string { return v.StatusMessage }).(pulumi.StringOutput)
+}
+
+type ResourceShareAccepterInvitationFailedDetailArrayOutput struct{ *pulumi.OutputState }
+
+func (ResourceShareAccepterInvitationFailedDetailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceShareAccepterInvitationFailedDetail)(nil)).Elem()
+}
+
+func (o ResourceShareAccepterInvitationFailedDetailArrayOutput) ToResourceShareAccepterInvitationFailedDetailArrayOutput() ResourceShareAccepterInvitationFailedDetailArrayOutput {
+	return o
+}
+
+func (o ResourceShareAccepterInvitationFailedDetailArrayOutput) ToResourceShareAccepterInvitationFailedDetailArrayOutputWithContext(ctx context.Context) ResourceShareAccepterInvitationFailedDetailArrayOutput {
+	return o
+}
+
+func (o ResourceShareAccepterInvitationFailedDetailArrayOutput) Index(i pulumi.IntInput) ResourceShareAccepterInvitationFailedDetailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResourceShareAccepterInvitationFailedDetail {
+		return vs[0].([]ResourceShareAccepterInvitationFailedDetail)[vs[1].(int)]
+	}).(ResourceShareAccepterInvitationFailedDetailOutput)
+}
+
+type ResourceShareAccepterSharedResource struct {
+	// (String) The ARN of the resource that failed to be associated.
+	ResourceArn string `pulumi:"resourceArn"`
+	// (String) The ID of the resource that failed to be associated.
+	ResourceId string `pulumi:"resourceId"`
+	// (String) The association status of the shared resource, e.g. `Associated`.
+	ResourceStatus string `pulumi:"resourceStatus"`
+	// (String) The message attached to the association status of the shared resource.
+	ResourceStatusMessage string `pulumi:"resourceStatusMessage"`
+	// (String) The type of the resource that failed to be associated.
+	ResourceType string `pulumi:"resourceType"`
+}
+
+// ResourceShareAccepterSharedResourceInput is an input type that accepts ResourceShareAccepterSharedResourceArgs and ResourceShareAccepterSharedResourceOutput values.
+// You can construct a concrete instance of `ResourceShareAccepterSharedResourceInput` via:
+//
+//	ResourceShareAccepterSharedResourceArgs{...}
+type ResourceShareAccepterSharedResourceInput interface {
+	pulumi.Input
+
+	ToResourceShareAccepterSharedResourceOutput() ResourceShareAccepterSharedResourceOutput
+	ToResourceShareAccepterSharedResourceOutputWithContext(context.Context) ResourceShareAccepterSharedResourceOutput
+}
+
+type ResourceShareAccepterSharedResourceArgs struct {
+	// (String) The ARN of the resource that failed to be associated.
+	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
+	// (String) The ID of the resource that failed to be associated.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+	// (String) The association status of the shared resource, e.g. `Associated`.
+	ResourceStatus pulumi.StringInput `pulumi:"resourceStatus"`
+	// (String) The message attached to the association status of the shared resource.
+	ResourceStatusMessage pulumi.StringInput `pulumi:"resourceStatusMessage"`
+	// (String) The type of the resource that failed to be associated.
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+}
+
+func (ResourceShareAccepterSharedResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceShareAccepterSharedResource)(nil)).Elem()
+}
+
+func (i ResourceShareAccepterSharedResourceArgs) ToResourceShareAccepterSharedResourceOutput() ResourceShareAccepterSharedResourceOutput {
+	return i.ToResourceShareAccepterSharedResourceOutputWithContext(context.Background())
+}
+
+func (i ResourceShareAccepterSharedResourceArgs) ToResourceShareAccepterSharedResourceOutputWithContext(ctx context.Context) ResourceShareAccepterSharedResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterSharedResourceOutput)
+}
+
+// ResourceShareAccepterSharedResourceArrayInput is an input type that accepts ResourceShareAccepterSharedResourceArray and ResourceShareAccepterSharedResourceArrayOutput values.
+// You can construct a concrete instance of `ResourceShareAccepterSharedResourceArrayInput` via:
+//
+//	ResourceShareAccepterSharedResourceArray{ ResourceShareAccepterSharedResourceArgs{...} }
+type ResourceShareAccepterSharedResourceArrayInput interface {
+	pulumi.Input
+
+	ToResourceShareAccepterSharedResourceArrayOutput() ResourceShareAccepterSharedResourceArrayOutput
+	ToResourceShareAccepterSharedResourceArrayOutputWithContext(context.Context) ResourceShareAccepterSharedResourceArrayOutput
+}
+
+type ResourceShareAccepterSharedResourceArray []ResourceShareAccepterSharedResourceInput
+
+func (ResourceShareAccepterSharedResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceShareAccepterSharedResource)(nil)).Elem()
+}
+
+func (i ResourceShareAccepterSharedResourceArray) ToResourceShareAccepterSharedResourceArrayOutput() ResourceShareAccepterSharedResourceArrayOutput {
+	return i.ToResourceShareAccepterSharedResourceArrayOutputWithContext(context.Background())
+}
+
+func (i ResourceShareAccepterSharedResourceArray) ToResourceShareAccepterSharedResourceArrayOutputWithContext(ctx context.Context) ResourceShareAccepterSharedResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterSharedResourceArrayOutput)
+}
+
+type ResourceShareAccepterSharedResourceOutput struct{ *pulumi.OutputState }
+
+func (ResourceShareAccepterSharedResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceShareAccepterSharedResource)(nil)).Elem()
+}
+
+func (o ResourceShareAccepterSharedResourceOutput) ToResourceShareAccepterSharedResourceOutput() ResourceShareAccepterSharedResourceOutput {
+	return o
+}
+
+func (o ResourceShareAccepterSharedResourceOutput) ToResourceShareAccepterSharedResourceOutputWithContext(ctx context.Context) ResourceShareAccepterSharedResourceOutput {
+	return o
+}
+
+// (String) The ARN of the resource that failed to be associated.
+func (o ResourceShareAccepterSharedResourceOutput) ResourceArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterSharedResource) string { return v.ResourceArn }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the resource that failed to be associated.
+func (o ResourceShareAccepterSharedResourceOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterSharedResource) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// (String) The association status of the shared resource, e.g. `Associated`.
+func (o ResourceShareAccepterSharedResourceOutput) ResourceStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterSharedResource) string { return v.ResourceStatus }).(pulumi.StringOutput)
+}
+
+// (String) The message attached to the association status of the shared resource.
+func (o ResourceShareAccepterSharedResourceOutput) ResourceStatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterSharedResource) string { return v.ResourceStatusMessage }).(pulumi.StringOutput)
+}
+
+// (String) The type of the resource that failed to be associated.
+func (o ResourceShareAccepterSharedResourceOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceShareAccepterSharedResource) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+type ResourceShareAccepterSharedResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (ResourceShareAccepterSharedResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceShareAccepterSharedResource)(nil)).Elem()
+}
+
+func (o ResourceShareAccepterSharedResourceArrayOutput) ToResourceShareAccepterSharedResourceArrayOutput() ResourceShareAccepterSharedResourceArrayOutput {
+	return o
+}
+
+func (o ResourceShareAccepterSharedResourceArrayOutput) ToResourceShareAccepterSharedResourceArrayOutputWithContext(ctx context.Context) ResourceShareAccepterSharedResourceArrayOutput {
+	return o
+}
+
+func (o ResourceShareAccepterSharedResourceArrayOutput) Index(i pulumi.IntInput) ResourceShareAccepterSharedResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResourceShareAccepterSharedResource {
+		return vs[0].([]ResourceShareAccepterSharedResource)[vs[1].(int)]
+	}).(ResourceShareAccepterSharedResourceOutput)
+}
+
+type ResourceShareAccepterTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// ResourceShareAccepterTimeoutsInput is an input type that accepts ResourceShareAccepterTimeoutsArgs and ResourceShareAccepterTimeoutsOutput values.
+// You can construct a concrete instance of `ResourceShareAccepterTimeoutsInput` via:
+//
+//	ResourceShareAccepterTimeoutsArgs{...}
+type ResourceShareAccepterTimeoutsInput interface {
+	pulumi.Input
+
+	ToResourceShareAccepterTimeoutsOutput() ResourceShareAccepterTimeoutsOutput
+	ToResourceShareAccepterTimeoutsOutputWithContext(context.Context) ResourceShareAccepterTimeoutsOutput
+}
+
+type ResourceShareAccepterTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (ResourceShareAccepterTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceShareAccepterTimeouts)(nil)).Elem()
+}
+
+func (i ResourceShareAccepterTimeoutsArgs) ToResourceShareAccepterTimeoutsOutput() ResourceShareAccepterTimeoutsOutput {
+	return i.ToResourceShareAccepterTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ResourceShareAccepterTimeoutsArgs) ToResourceShareAccepterTimeoutsOutputWithContext(ctx context.Context) ResourceShareAccepterTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterTimeoutsOutput)
+}
+
+func (i ResourceShareAccepterTimeoutsArgs) ToResourceShareAccepterTimeoutsPtrOutput() ResourceShareAccepterTimeoutsPtrOutput {
+	return i.ToResourceShareAccepterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ResourceShareAccepterTimeoutsArgs) ToResourceShareAccepterTimeoutsPtrOutputWithContext(ctx context.Context) ResourceShareAccepterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterTimeoutsOutput).ToResourceShareAccepterTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ResourceShareAccepterTimeoutsPtrInput is an input type that accepts ResourceShareAccepterTimeoutsArgs, ResourceShareAccepterTimeoutsPtr and ResourceShareAccepterTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ResourceShareAccepterTimeoutsPtrInput` via:
+//
+//	        ResourceShareAccepterTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceShareAccepterTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToResourceShareAccepterTimeoutsPtrOutput() ResourceShareAccepterTimeoutsPtrOutput
+	ToResourceShareAccepterTimeoutsPtrOutputWithContext(context.Context) ResourceShareAccepterTimeoutsPtrOutput
+}
+
+type resourceShareAccepterTimeoutsPtrType ResourceShareAccepterTimeoutsArgs
+
+func ResourceShareAccepterTimeoutsPtr(v *ResourceShareAccepterTimeoutsArgs) ResourceShareAccepterTimeoutsPtrInput {
+	return (*resourceShareAccepterTimeoutsPtrType)(v)
+}
+
+func (*resourceShareAccepterTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceShareAccepterTimeouts)(nil)).Elem()
+}
+
+func (i *resourceShareAccepterTimeoutsPtrType) ToResourceShareAccepterTimeoutsPtrOutput() ResourceShareAccepterTimeoutsPtrOutput {
+	return i.ToResourceShareAccepterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *resourceShareAccepterTimeoutsPtrType) ToResourceShareAccepterTimeoutsPtrOutputWithContext(ctx context.Context) ResourceShareAccepterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceShareAccepterTimeoutsPtrOutput)
+}
+
+type ResourceShareAccepterTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ResourceShareAccepterTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceShareAccepterTimeouts)(nil)).Elem()
+}
+
+func (o ResourceShareAccepterTimeoutsOutput) ToResourceShareAccepterTimeoutsOutput() ResourceShareAccepterTimeoutsOutput {
+	return o
+}
+
+func (o ResourceShareAccepterTimeoutsOutput) ToResourceShareAccepterTimeoutsOutputWithContext(ctx context.Context) ResourceShareAccepterTimeoutsOutput {
+	return o
+}
+
+func (o ResourceShareAccepterTimeoutsOutput) ToResourceShareAccepterTimeoutsPtrOutput() ResourceShareAccepterTimeoutsPtrOutput {
+	return o.ToResourceShareAccepterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ResourceShareAccepterTimeoutsOutput) ToResourceShareAccepterTimeoutsPtrOutputWithContext(ctx context.Context) ResourceShareAccepterTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceShareAccepterTimeouts) *ResourceShareAccepterTimeouts {
+		return &v
+	}).(ResourceShareAccepterTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResourceShareAccepterTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResourceShareAccepterTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ResourceShareAccepterTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResourceShareAccepterTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type ResourceShareAccepterTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceShareAccepterTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceShareAccepterTimeouts)(nil)).Elem()
+}
+
+func (o ResourceShareAccepterTimeoutsPtrOutput) ToResourceShareAccepterTimeoutsPtrOutput() ResourceShareAccepterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ResourceShareAccepterTimeoutsPtrOutput) ToResourceShareAccepterTimeoutsPtrOutputWithContext(ctx context.Context) ResourceShareAccepterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ResourceShareAccepterTimeoutsPtrOutput) Elem() ResourceShareAccepterTimeoutsOutput {
+	return o.ApplyT(func(v *ResourceShareAccepterTimeouts) ResourceShareAccepterTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceShareAccepterTimeouts
+		return ret
+	}).(ResourceShareAccepterTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResourceShareAccepterTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceShareAccepterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ResourceShareAccepterTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceShareAccepterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
 type ResourceShareResource struct {
 	// The ID of the shared resource.
 	//
 	// The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
 	//
-	// > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+	// > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
 	ResourceId *string `pulumi:"resourceId"`
 	// Shared resource type.
 	//
@@ -2065,7 +2539,7 @@ type ResourceShareResource struct {
 	//
 	// For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
 	//
-	// > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+	// > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
 	ResourceType *string `pulumi:"resourceType"`
 }
 
@@ -2085,7 +2559,7 @@ type ResourceShareResourceArgs struct {
 	//
 	// The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
 	//
-	// > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+	// > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
 	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
 	// Shared resource type.
 	//
@@ -2093,7 +2567,7 @@ type ResourceShareResourceArgs struct {
 	//
 	// For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
 	//
-	// > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+	// > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
 }
 
@@ -2152,7 +2626,7 @@ func (o ResourceShareResourceOutput) ToResourceShareResourceOutputWithContext(ct
 //
 // The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
 //
-// > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+// > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
 func (o ResourceShareResourceOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceShareResource) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
@@ -2163,7 +2637,7 @@ func (o ResourceShareResourceOutput) ResourceId() pulumi.StringPtrOutput {
 //
 // For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
 //
-// > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+// > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
 func (o ResourceShareResourceOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceShareResource) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
@@ -2295,11 +2769,11 @@ func (o ResourceShareResourcePropertyArrayOutput) Index(i pulumi.IntInput) Resou
 }
 
 type GetAccountDeletionCheckTaskAbandonAbleCheck struct {
-	// The ID of the check item.
+	// (String) The ID of the check item.
 	CheckId string `pulumi:"checkId"`
-	// The name of the cloud service to which the check item belongs.
+	// (String) The name of the cloud service to which the check item belongs.
 	CheckName string `pulumi:"checkName"`
-	// The description of the check item.
+	// (String) The description of the check item.
 	Description string `pulumi:"description"`
 }
 
@@ -2315,11 +2789,11 @@ type GetAccountDeletionCheckTaskAbandonAbleCheckInput interface {
 }
 
 type GetAccountDeletionCheckTaskAbandonAbleCheckArgs struct {
-	// The ID of the check item.
+	// (String) The ID of the check item.
 	CheckId pulumi.StringInput `pulumi:"checkId"`
-	// The name of the cloud service to which the check item belongs.
+	// (String) The name of the cloud service to which the check item belongs.
 	CheckName pulumi.StringInput `pulumi:"checkName"`
-	// The description of the check item.
+	// (String) The description of the check item.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -2374,17 +2848,17 @@ func (o GetAccountDeletionCheckTaskAbandonAbleCheckOutput) ToGetAccountDeletionC
 	return o
 }
 
-// The ID of the check item.
+// (String) The ID of the check item.
 func (o GetAccountDeletionCheckTaskAbandonAbleCheckOutput) CheckId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskAbandonAbleCheck) string { return v.CheckId }).(pulumi.StringOutput)
 }
 
-// The name of the cloud service to which the check item belongs.
+// (String) The name of the cloud service to which the check item belongs.
 func (o GetAccountDeletionCheckTaskAbandonAbleCheckOutput) CheckName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskAbandonAbleCheck) string { return v.CheckName }).(pulumi.StringOutput)
 }
 
-// The description of the check item.
+// (String) The description of the check item.
 func (o GetAccountDeletionCheckTaskAbandonAbleCheckOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskAbandonAbleCheck) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -2410,11 +2884,11 @@ func (o GetAccountDeletionCheckTaskAbandonAbleCheckArrayOutput) Index(i pulumi.I
 }
 
 type GetAccountDeletionCheckTaskNotAllowReason struct {
-	// The ID of the check item.
+	// (String) The ID of the check item.
 	CheckId string `pulumi:"checkId"`
-	// The name of the cloud service to which the check item belongs.
+	// (String) The name of the cloud service to which the check item belongs.
 	CheckName string `pulumi:"checkName"`
-	// The description of the check item.
+	// (String) The description of the check item.
 	Description string `pulumi:"description"`
 }
 
@@ -2430,11 +2904,11 @@ type GetAccountDeletionCheckTaskNotAllowReasonInput interface {
 }
 
 type GetAccountDeletionCheckTaskNotAllowReasonArgs struct {
-	// The ID of the check item.
+	// (String) The ID of the check item.
 	CheckId pulumi.StringInput `pulumi:"checkId"`
-	// The name of the cloud service to which the check item belongs.
+	// (String) The name of the cloud service to which the check item belongs.
 	CheckName pulumi.StringInput `pulumi:"checkName"`
-	// The description of the check item.
+	// (String) The description of the check item.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -2489,17 +2963,17 @@ func (o GetAccountDeletionCheckTaskNotAllowReasonOutput) ToGetAccountDeletionChe
 	return o
 }
 
-// The ID of the check item.
+// (String) The ID of the check item.
 func (o GetAccountDeletionCheckTaskNotAllowReasonOutput) CheckId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskNotAllowReason) string { return v.CheckId }).(pulumi.StringOutput)
 }
 
-// The name of the cloud service to which the check item belongs.
+// (String) The name of the cloud service to which the check item belongs.
 func (o GetAccountDeletionCheckTaskNotAllowReasonOutput) CheckName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskNotAllowReason) string { return v.CheckName }).(pulumi.StringOutput)
 }
 
-// The description of the check item.
+// (String) The description of the check item.
 func (o GetAccountDeletionCheckTaskNotAllowReasonOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountDeletionCheckTaskNotAllowReason) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -2525,33 +2999,33 @@ func (o GetAccountDeletionCheckTaskNotAllowReasonArrayOutput) Index(i pulumi.Int
 }
 
 type GetAccountsAccount struct {
-	// The Alibaba Cloud account ID of the member.
+	// (String) The Alibaba Cloud account ID of the member.
 	AccountId string `pulumi:"accountId"`
-	// (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `accountName` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
 	AccountName string `pulumi:"accountName"`
-	// (Available since v1.264.0) The deletion status of the member.
+	// (String, Available since v1.264.0) The deletion status of the member.
 	DeletionStatus string `pulumi:"deletionStatus"`
-	// The display name of the member.
+	// (String) The display name of the member.
 	DisplayName string `pulumi:"displayName"`
-	// The ID of the folder.
+	// (String) The ID of the folder.
 	FolderId string `pulumi:"folderId"`
-	// The ID of the Account.
+	// (String) The ID of the Account.
 	Id string `pulumi:"id"`
-	// The way in which the member joins the resource directory.
+	// (String) The way in which the member joins the resource directory.
 	JoinMethod string `pulumi:"joinMethod"`
-	// The time when the member joined the resource directory.
+	// (String) The time when the member joined the resource directory.
 	JoinTime string `pulumi:"joinTime"`
-	// The time when the member was modified.
+	// (String) The time when the member was modified.
 	ModifyTime string `pulumi:"modifyTime"`
-	// (Available since v1.124.3) The ID of the settlement account. **Note:** `payerAccountId` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.124.3) The ID of the settlement account.
 	PayerAccountId string `pulumi:"payerAccountId"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId string `pulumi:"resourceDirectoryId"`
 	// The status of account. Valid values: `CreateCancelled`, `CreateExpired`, `CreateFailed`, `CreateSuccess`, `CreateVerifying`, `InviteSuccess`, `PromoteCancelled`, `PromoteExpired`, `PromoteFailed`, `PromoteSuccess`, `PromoteVerifying`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of the member.
+	// (String) The type of the member.
 	Type string `pulumi:"type"`
 }
 
@@ -2567,33 +3041,33 @@ type GetAccountsAccountInput interface {
 }
 
 type GetAccountsAccountArgs struct {
-	// The Alibaba Cloud account ID of the member.
+	// (String) The Alibaba Cloud account ID of the member.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `accountName` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// (Available since v1.264.0) The deletion status of the member.
+	// (String, Available since v1.264.0) The deletion status of the member.
 	DeletionStatus pulumi.StringInput `pulumi:"deletionStatus"`
-	// The display name of the member.
+	// (String) The display name of the member.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// The ID of the folder.
+	// (String) The ID of the folder.
 	FolderId pulumi.StringInput `pulumi:"folderId"`
-	// The ID of the Account.
+	// (String) The ID of the Account.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The way in which the member joins the resource directory.
+	// (String) The way in which the member joins the resource directory.
 	JoinMethod pulumi.StringInput `pulumi:"joinMethod"`
-	// The time when the member joined the resource directory.
+	// (String) The time when the member joined the resource directory.
 	JoinTime pulumi.StringInput `pulumi:"joinTime"`
-	// The time when the member was modified.
+	// (String) The time when the member was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// (Available since v1.124.3) The ID of the settlement account. **Note:** `payerAccountId` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.124.3) The ID of the settlement account.
 	PayerAccountId pulumi.StringInput `pulumi:"payerAccountId"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringInput `pulumi:"resourceDirectoryId"`
 	// The status of account. Valid values: `CreateCancelled`, `CreateExpired`, `CreateFailed`, `CreateSuccess`, `CreateVerifying`, `InviteSuccess`, `PromoteCancelled`, `PromoteExpired`, `PromoteFailed`, `PromoteSuccess`, `PromoteVerifying`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The type of the member.
+	// (String) The type of the member.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2648,57 +3122,57 @@ func (o GetAccountsAccountOutput) ToGetAccountsAccountOutputWithContext(ctx cont
 	return o
 }
 
-// The Alibaba Cloud account ID of the member.
+// (String) The Alibaba Cloud account ID of the member.
 func (o GetAccountsAccountOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `accountName` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
 func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.264.0) The deletion status of the member.
+// (String, Available since v1.264.0) The deletion status of the member.
 func (o GetAccountsAccountOutput) DeletionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.DeletionStatus }).(pulumi.StringOutput)
 }
 
-// The display name of the member.
+// (String) The display name of the member.
 func (o GetAccountsAccountOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The ID of the folder.
+// (String) The ID of the folder.
 func (o GetAccountsAccountOutput) FolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.FolderId }).(pulumi.StringOutput)
 }
 
-// The ID of the Account.
+// (String) The ID of the Account.
 func (o GetAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The way in which the member joins the resource directory.
+// (String) The way in which the member joins the resource directory.
 func (o GetAccountsAccountOutput) JoinMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.JoinMethod }).(pulumi.StringOutput)
 }
 
-// The time when the member joined the resource directory.
+// (String) The time when the member joined the resource directory.
 func (o GetAccountsAccountOutput) JoinTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.JoinTime }).(pulumi.StringOutput)
 }
 
-// The time when the member was modified.
+// (String) The time when the member was modified.
 func (o GetAccountsAccountOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.3) The ID of the settlement account. **Note:** `payerAccountId` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.124.3) The ID of the settlement account.
 func (o GetAccountsAccountOutput) PayerAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.PayerAccountId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource directory.
+// (String) The ID of the resource directory.
 func (o GetAccountsAccountOutput) ResourceDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.ResourceDirectoryId }).(pulumi.StringOutput)
 }
@@ -2713,7 +3187,7 @@ func (o GetAccountsAccountOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAccountsAccount) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of the member.
+// (String) The type of the member.
 func (o GetAccountsAccountOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2739,21 +3213,21 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetControlPoliciesPolicy struct {
-	// The count of policy attachment.
+	// (Int) The count of policy attachment.
 	AttachmentCount int `pulumi:"attachmentCount"`
-	// The name of policy.
+	// (String) The name of policy.
 	ControlPolicyName string `pulumi:"controlPolicyName"`
-	// The description of policy.
+	// (String) The description of policy.
 	Description string `pulumi:"description"`
-	// The effect scope.
+	// (String) The effect scope.
 	EffectScope string `pulumi:"effectScope"`
-	// The ID of the Control Policy.
+	// (String) The ID of the Control Policy.
 	Id string `pulumi:"id"`
-	// The policy document.
+	// (String) The policy document.
 	PolicyDocument string `pulumi:"policyDocument"`
-	// The ID of policy.
+	// (String) The ID of policy.
 	PolicyId string `pulumi:"policyId"`
-	// The type of policy.
+	// The policy type of control policy. Valid values `System` and `Custom`.
 	PolicyType string `pulumi:"policyType"`
 }
 
@@ -2769,21 +3243,21 @@ type GetControlPoliciesPolicyInput interface {
 }
 
 type GetControlPoliciesPolicyArgs struct {
-	// The count of policy attachment.
+	// (Int) The count of policy attachment.
 	AttachmentCount pulumi.IntInput `pulumi:"attachmentCount"`
-	// The name of policy.
+	// (String) The name of policy.
 	ControlPolicyName pulumi.StringInput `pulumi:"controlPolicyName"`
-	// The description of policy.
+	// (String) The description of policy.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The effect scope.
+	// (String) The effect scope.
 	EffectScope pulumi.StringInput `pulumi:"effectScope"`
-	// The ID of the Control Policy.
+	// (String) The ID of the Control Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The policy document.
+	// (String) The policy document.
 	PolicyDocument pulumi.StringInput `pulumi:"policyDocument"`
-	// The ID of policy.
+	// (String) The ID of policy.
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
-	// The type of policy.
+	// The policy type of control policy. Valid values `System` and `Custom`.
 	PolicyType pulumi.StringInput `pulumi:"policyType"`
 }
 
@@ -2838,42 +3312,42 @@ func (o GetControlPoliciesPolicyOutput) ToGetControlPoliciesPolicyOutputWithCont
 	return o
 }
 
-// The count of policy attachment.
+// (Int) The count of policy attachment.
 func (o GetControlPoliciesPolicyOutput) AttachmentCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) int { return v.AttachmentCount }).(pulumi.IntOutput)
 }
 
-// The name of policy.
+// (String) The name of policy.
 func (o GetControlPoliciesPolicyOutput) ControlPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.ControlPolicyName }).(pulumi.StringOutput)
 }
 
-// The description of policy.
+// (String) The description of policy.
 func (o GetControlPoliciesPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The effect scope.
+// (String) The effect scope.
 func (o GetControlPoliciesPolicyOutput) EffectScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.EffectScope }).(pulumi.StringOutput)
 }
 
-// The ID of the Control Policy.
+// (String) The ID of the Control Policy.
 func (o GetControlPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The policy document.
+// (String) The policy document.
 func (o GetControlPoliciesPolicyOutput) PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.PolicyDocument }).(pulumi.StringOutput)
 }
 
-// The ID of policy.
+// (String) The ID of policy.
 func (o GetControlPoliciesPolicyOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// The type of policy.
+// The policy type of control policy. Valid values `System` and `Custom`.
 func (o GetControlPoliciesPolicyOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPoliciesPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
 }
@@ -2899,17 +3373,17 @@ func (o GetControlPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetControl
 }
 
 type GetControlPolicyAttachmentsAttachment struct {
-	// The attach date.
+	// (String) The attach date.
 	AttachDate string `pulumi:"attachDate"`
-	// The description of policy.
+	// (String) The description of policy.
 	Description string `pulumi:"description"`
-	// The ID of the Control Policy Attachment.
+	// (String) The ID of the Control Policy Attachment.
 	Id string `pulumi:"id"`
-	// The ID of policy.
+	// (String) The ID of policy.
 	PolicyId string `pulumi:"policyId"`
-	// The name of policy.
+	// (String) The name of policy.
 	PolicyName string `pulumi:"policyName"`
-	// The type of policy.
+	// The policy type of control policy. Valid values: `Custom` and `System`.
 	PolicyType string `pulumi:"policyType"`
 }
 
@@ -2925,17 +3399,17 @@ type GetControlPolicyAttachmentsAttachmentInput interface {
 }
 
 type GetControlPolicyAttachmentsAttachmentArgs struct {
-	// The attach date.
+	// (String) The attach date.
 	AttachDate pulumi.StringInput `pulumi:"attachDate"`
-	// The description of policy.
+	// (String) The description of policy.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Control Policy Attachment.
+	// (String) The ID of the Control Policy Attachment.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of policy.
+	// (String) The ID of policy.
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
-	// The name of policy.
+	// (String) The name of policy.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
-	// The type of policy.
+	// The policy type of control policy. Valid values: `Custom` and `System`.
 	PolicyType pulumi.StringInput `pulumi:"policyType"`
 }
 
@@ -2990,32 +3464,32 @@ func (o GetControlPolicyAttachmentsAttachmentOutput) ToGetControlPolicyAttachmen
 	return o
 }
 
-// The attach date.
+// (String) The attach date.
 func (o GetControlPolicyAttachmentsAttachmentOutput) AttachDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPolicyAttachmentsAttachment) string { return v.AttachDate }).(pulumi.StringOutput)
 }
 
-// The description of policy.
+// (String) The description of policy.
 func (o GetControlPolicyAttachmentsAttachmentOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPolicyAttachmentsAttachment) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Control Policy Attachment.
+// (String) The ID of the Control Policy Attachment.
 func (o GetControlPolicyAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPolicyAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of policy.
+// (String) The ID of policy.
 func (o GetControlPolicyAttachmentsAttachmentOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPolicyAttachmentsAttachment) string { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// The name of policy.
+// (String) The name of policy.
 func (o GetControlPolicyAttachmentsAttachmentOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPolicyAttachmentsAttachment) string { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// The type of policy.
+// The policy type of control policy. Valid values: `Custom` and `System`.
 func (o GetControlPolicyAttachmentsAttachmentOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetControlPolicyAttachmentsAttachment) string { return v.PolicyType }).(pulumi.StringOutput)
 }
@@ -3041,13 +3515,13 @@ func (o GetControlPolicyAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetDelegatedAdministratorsAdministrator struct {
-	// The ID of the member account.
+	// (String) The ID of the member account.
 	AccountId string `pulumi:"accountId"`
-	// The time when the member was specified as a delegated administrator account.
+	// (String) The time when the member was specified as a delegated administrator account.
 	DelegationEnabledTime string `pulumi:"delegationEnabledTime"`
-	// The ID of the Delegated Administrator.
+	// (String) The ID of the Delegated Administrator.
 	Id string `pulumi:"id"`
-	// The identity of the trusted service.
+	// The identification of the trusted service.
 	ServicePrincipal string `pulumi:"servicePrincipal"`
 }
 
@@ -3063,13 +3537,13 @@ type GetDelegatedAdministratorsAdministratorInput interface {
 }
 
 type GetDelegatedAdministratorsAdministratorArgs struct {
-	// The ID of the member account.
+	// (String) The ID of the member account.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The time when the member was specified as a delegated administrator account.
+	// (String) The time when the member was specified as a delegated administrator account.
 	DelegationEnabledTime pulumi.StringInput `pulumi:"delegationEnabledTime"`
-	// The ID of the Delegated Administrator.
+	// (String) The ID of the Delegated Administrator.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The identity of the trusted service.
+	// The identification of the trusted service.
 	ServicePrincipal pulumi.StringInput `pulumi:"servicePrincipal"`
 }
 
@@ -3124,22 +3598,22 @@ func (o GetDelegatedAdministratorsAdministratorOutput) ToGetDelegatedAdministrat
 	return o
 }
 
-// The ID of the member account.
+// (String) The ID of the member account.
 func (o GetDelegatedAdministratorsAdministratorOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsAdministrator) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The time when the member was specified as a delegated administrator account.
+// (String) The time when the member was specified as a delegated administrator account.
 func (o GetDelegatedAdministratorsAdministratorOutput) DelegationEnabledTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsAdministrator) string { return v.DelegationEnabledTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Delegated Administrator.
+// (String) The ID of the Delegated Administrator.
 func (o GetDelegatedAdministratorsAdministratorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsAdministrator) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The identity of the trusted service.
+// The identification of the trusted service.
 func (o GetDelegatedAdministratorsAdministratorOutput) ServicePrincipal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsAdministrator) string { return v.ServicePrincipal }).(pulumi.StringOutput)
 }
@@ -3165,13 +3639,15 @@ func (o GetDelegatedAdministratorsAdministratorArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetFoldersFolder struct {
-	// The ID of the Folder.
+	// (String) The ID of the Folder.
 	FolderId string `pulumi:"folderId"`
-	// The Name of the Folder.
+	// (String) The Name of the Folder.
 	FolderName string `pulumi:"folderName"`
-	// The ID of the Resource Manager Folder.
+	// (String) The ID of the Resource Manager Folder.
 	Id string `pulumi:"id"`
-	// The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+	// The ID of the parent folder.
+	//
+	// > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
 	ParentFolderId string `pulumi:"parentFolderId"`
 }
 
@@ -3187,13 +3663,15 @@ type GetFoldersFolderInput interface {
 }
 
 type GetFoldersFolderArgs struct {
-	// The ID of the Folder.
+	// (String) The ID of the Folder.
 	FolderId pulumi.StringInput `pulumi:"folderId"`
-	// The Name of the Folder.
+	// (String) The Name of the Folder.
 	FolderName pulumi.StringInput `pulumi:"folderName"`
-	// The ID of the Resource Manager Folder.
+	// (String) The ID of the Resource Manager Folder.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+	// The ID of the parent folder.
+	//
+	// > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
 	ParentFolderId pulumi.StringInput `pulumi:"parentFolderId"`
 }
 
@@ -3248,22 +3726,24 @@ func (o GetFoldersFolderOutput) ToGetFoldersFolderOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the Folder.
+// (String) The ID of the Folder.
 func (o GetFoldersFolderOutput) FolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.FolderId }).(pulumi.StringOutput)
 }
 
-// The Name of the Folder.
+// (String) The Name of the Folder.
 func (o GetFoldersFolderOutput) FolderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.FolderName }).(pulumi.StringOutput)
 }
 
-// The ID of the Resource Manager Folder.
+// (String) The ID of the Resource Manager Folder.
 func (o GetFoldersFolderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+// The ID of the parent folder.
+//
+// > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
 func (o GetFoldersFolderOutput) ParentFolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.ParentFolderId }).(pulumi.StringOutput)
 }
@@ -3289,31 +3769,31 @@ func (o GetFoldersFolderArrayOutput) Index(i pulumi.IntInput) GetFoldersFolderOu
 }
 
 type GetHandshakesHandshake struct {
-	// The time when the invitation expires.
+	// (String) The time when the invitation expires.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the invitation.
+	// (String) The ID of the invitation.
 	HandshakeId string `pulumi:"handshakeId"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id string `pulumi:"id"`
-	// (Available in v1.114.0+) The real name of the invited account.
+	// (String, Available in v1.114.0+) The real name of the invited account.
 	InvitedAccountRealName string `pulumi:"invitedAccountRealName"`
-	// The ID of the master account of the resource directory.
+	// (String) The ID of the master account of the resource directory.
 	MasterAccountId string `pulumi:"masterAccountId"`
-	// The name of the master account of the resource directory.
+	// (String) The name of the master account of the resource directory.
 	MasterAccountName string `pulumi:"masterAccountName"`
-	// (Available in v1.114.0+) The real name of the master account of the resource directory.
+	// (String, Available in v1.114.0+) The real name of the master account of the resource directory.
 	MasterAccountRealName string `pulumi:"masterAccountRealName"`
-	// The time when the invitation was modified.
+	// (String) The time when the invitation was modified.
 	ModifyTime string `pulumi:"modifyTime"`
-	// The invitation note.
+	// (String) The invitation note.
 	Note string `pulumi:"note"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId string `pulumi:"resourceDirectoryId"`
 	// The status of handshake, valid values: `Accepted`, `Cancelled`, `Declined`, `Deleted`, `Expired` and `Pending`.
 	Status string `pulumi:"status"`
-	// The ID or logon email address of the invited account.
+	// (String) The ID or logon email address of the invited account.
 	TargetEntity string `pulumi:"targetEntity"`
-	// The type of the invited account.
+	// (String) The type of the invited account.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -3329,31 +3809,31 @@ type GetHandshakesHandshakeInput interface {
 }
 
 type GetHandshakesHandshakeArgs struct {
-	// The time when the invitation expires.
+	// (String) The time when the invitation expires.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the invitation.
+	// (String) The ID of the invitation.
 	HandshakeId pulumi.StringInput `pulumi:"handshakeId"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available in v1.114.0+) The real name of the invited account.
+	// (String, Available in v1.114.0+) The real name of the invited account.
 	InvitedAccountRealName pulumi.StringInput `pulumi:"invitedAccountRealName"`
-	// The ID of the master account of the resource directory.
+	// (String) The ID of the master account of the resource directory.
 	MasterAccountId pulumi.StringInput `pulumi:"masterAccountId"`
-	// The name of the master account of the resource directory.
+	// (String) The name of the master account of the resource directory.
 	MasterAccountName pulumi.StringInput `pulumi:"masterAccountName"`
-	// (Available in v1.114.0+) The real name of the master account of the resource directory.
+	// (String, Available in v1.114.0+) The real name of the master account of the resource directory.
 	MasterAccountRealName pulumi.StringInput `pulumi:"masterAccountRealName"`
-	// The time when the invitation was modified.
+	// (String) The time when the invitation was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// The invitation note.
+	// (String) The invitation note.
 	Note pulumi.StringInput `pulumi:"note"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringInput `pulumi:"resourceDirectoryId"`
 	// The status of handshake, valid values: `Accepted`, `Cancelled`, `Declined`, `Deleted`, `Expired` and `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID or logon email address of the invited account.
+	// (String) The ID or logon email address of the invited account.
 	TargetEntity pulumi.StringInput `pulumi:"targetEntity"`
-	// The type of the invited account.
+	// (String) The type of the invited account.
 	TargetType pulumi.StringInput `pulumi:"targetType"`
 }
 
@@ -3408,52 +3888,52 @@ func (o GetHandshakesHandshakeOutput) ToGetHandshakesHandshakeOutputWithContext(
 	return o
 }
 
-// The time when the invitation expires.
+// (String) The time when the invitation expires.
 func (o GetHandshakesHandshakeOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the invitation.
+// (String) The ID of the invitation.
 func (o GetHandshakesHandshakeOutput) HandshakeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.HandshakeId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetHandshakesHandshakeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available in v1.114.0+) The real name of the invited account.
+// (String, Available in v1.114.0+) The real name of the invited account.
 func (o GetHandshakesHandshakeOutput) InvitedAccountRealName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.InvitedAccountRealName }).(pulumi.StringOutput)
 }
 
-// The ID of the master account of the resource directory.
+// (String) The ID of the master account of the resource directory.
 func (o GetHandshakesHandshakeOutput) MasterAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.MasterAccountId }).(pulumi.StringOutput)
 }
 
-// The name of the master account of the resource directory.
+// (String) The name of the master account of the resource directory.
 func (o GetHandshakesHandshakeOutput) MasterAccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.MasterAccountName }).(pulumi.StringOutput)
 }
 
-// (Available in v1.114.0+) The real name of the master account of the resource directory.
+// (String, Available in v1.114.0+) The real name of the master account of the resource directory.
 func (o GetHandshakesHandshakeOutput) MasterAccountRealName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.MasterAccountRealName }).(pulumi.StringOutput)
 }
 
-// The time when the invitation was modified.
+// (String) The time when the invitation was modified.
 func (o GetHandshakesHandshakeOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// The invitation note.
+// (String) The invitation note.
 func (o GetHandshakesHandshakeOutput) Note() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.Note }).(pulumi.StringOutput)
 }
 
-// The ID of the resource directory.
+// (String) The ID of the resource directory.
 func (o GetHandshakesHandshakeOutput) ResourceDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.ResourceDirectoryId }).(pulumi.StringOutput)
 }
@@ -3463,12 +3943,12 @@ func (o GetHandshakesHandshakeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID or logon email address of the invited account.
+// (String) The ID or logon email address of the invited account.
 func (o GetHandshakesHandshakeOutput) TargetEntity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.TargetEntity }).(pulumi.StringOutput)
 }
 
-// The type of the invited account.
+// (String) The type of the invited account.
 func (o GetHandshakesHandshakeOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesHandshake) string { return v.TargetType }).(pulumi.StringOutput)
 }
@@ -3494,19 +3974,19 @@ func (o GetHandshakesHandshakeArrayOutput) Index(i pulumi.IntInput) GetHandshake
 }
 
 type GetPoliciesPolicy struct {
-	// The number of times the policy is referenced.
+	// (Int) The number of times the policy is referenced.
 	AttachmentCount int `pulumi:"attachmentCount"`
-	// The default version of the policy.
+	// (String) The default version of the policy.
 	DefaultVersion string `pulumi:"defaultVersion"`
-	// The description of the policy.
+	// (String) The description of the policy.
 	Description string `pulumi:"description"`
-	// The ID of the policy.
+	// (String) The ID of the policy.
 	Id string `pulumi:"id"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	PolicyName string `pulumi:"policyName"`
 	// The type of the policy. If you do not specify this parameter, the system lists all types of policies. Valid values: `Custom` and `System`.
 	PolicyType string `pulumi:"policyType"`
-	// The time when the policy was updated.
+	// (String) The time when the policy was updated.
 	UpdateDate string `pulumi:"updateDate"`
 }
 
@@ -3522,19 +4002,19 @@ type GetPoliciesPolicyInput interface {
 }
 
 type GetPoliciesPolicyArgs struct {
-	// The number of times the policy is referenced.
+	// (Int) The number of times the policy is referenced.
 	AttachmentCount pulumi.IntInput `pulumi:"attachmentCount"`
-	// The default version of the policy.
+	// (String) The default version of the policy.
 	DefaultVersion pulumi.StringInput `pulumi:"defaultVersion"`
-	// The description of the policy.
+	// (String) The description of the policy.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the policy.
+	// (String) The ID of the policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
 	// The type of the policy. If you do not specify this parameter, the system lists all types of policies. Valid values: `Custom` and `System`.
 	PolicyType pulumi.StringInput `pulumi:"policyType"`
-	// The time when the policy was updated.
+	// (String) The time when the policy was updated.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
 }
 
@@ -3589,27 +4069,27 @@ func (o GetPoliciesPolicyOutput) ToGetPoliciesPolicyOutputWithContext(ctx contex
 	return o
 }
 
-// The number of times the policy is referenced.
+// (Int) The number of times the policy is referenced.
 func (o GetPoliciesPolicyOutput) AttachmentCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) int { return v.AttachmentCount }).(pulumi.IntOutput)
 }
 
-// The default version of the policy.
+// (String) The default version of the policy.
 func (o GetPoliciesPolicyOutput) DefaultVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.DefaultVersion }).(pulumi.StringOutput)
 }
 
-// The description of the policy.
+// (String) The description of the policy.
 func (o GetPoliciesPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the policy.
+// (String) The ID of the policy.
 func (o GetPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the policy.
+// (String) The name of the policy.
 func (o GetPoliciesPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
 }
@@ -3619,7 +4099,7 @@ func (o GetPoliciesPolicyOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
 }
 
-// The time when the policy was updated.
+// (String) The time when the policy was updated.
 func (o GetPoliciesPolicyOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
@@ -3645,11 +4125,11 @@ func (o GetPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetPoliciesPolicy
 }
 
 type GetPolicyAttachmentsAttachment struct {
-	// The time when the policy was attached.
+	// (String) The time when the policy was attached.
 	AttachDate string `pulumi:"attachDate"`
-	// The description of the policy.
+	// (String) The description of the policy.
 	Description string `pulumi:"description"`
-	// The ID of the Resource Manager Policy Attachment.
+	// (String) The ID of the Resource Manager Policy Attachment.
 	Id string `pulumi:"id"`
 	// The name of the policy. The name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
 	PolicyName string `pulumi:"policyName"`
@@ -3675,11 +4155,11 @@ type GetPolicyAttachmentsAttachmentInput interface {
 }
 
 type GetPolicyAttachmentsAttachmentArgs struct {
-	// The time when the policy was attached.
+	// (String) The time when the policy was attached.
 	AttachDate pulumi.StringInput `pulumi:"attachDate"`
-	// The description of the policy.
+	// (String) The description of the policy.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Resource Manager Policy Attachment.
+	// (String) The ID of the Resource Manager Policy Attachment.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of the policy. The name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
@@ -3744,17 +4224,17 @@ func (o GetPolicyAttachmentsAttachmentOutput) ToGetPolicyAttachmentsAttachmentOu
 	return o
 }
 
-// The time when the policy was attached.
+// (String) The time when the policy was attached.
 func (o GetPolicyAttachmentsAttachmentOutput) AttachDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.AttachDate }).(pulumi.StringOutput)
 }
 
-// The description of the policy.
+// (String) The description of the policy.
 func (o GetPolicyAttachmentsAttachmentOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Resource Manager Policy Attachment.
+// (String) The ID of the Resource Manager Policy Attachment.
 func (o GetPolicyAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3805,13 +4285,13 @@ func (o GetPolicyAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) GetP
 }
 
 type GetPolicyVersionsVersion struct {
-	// The ID of the resource, the value is `<policy_name>`:`<version_id>`.
+	// (String) The ID of the resource, the value is `<policy_name>`:`<version_id>`.
 	Id string `pulumi:"id"`
-	// Indicates whether the policy version is the default version.
+	// (Bool) Indicates whether the policy version is the default version.
 	IsDefaultVersion bool `pulumi:"isDefaultVersion"`
-	// (Available in v1.114.0+) The policy document of the policy version.
+	// (String, Available in v1.114.0+) The policy document of the policy version.
 	PolicyDocument string `pulumi:"policyDocument"`
-	// The ID of the policy version.
+	// (String) The ID of the policy version.
 	VersionId string `pulumi:"versionId"`
 }
 
@@ -3827,13 +4307,13 @@ type GetPolicyVersionsVersionInput interface {
 }
 
 type GetPolicyVersionsVersionArgs struct {
-	// The ID of the resource, the value is `<policy_name>`:`<version_id>`.
+	// (String) The ID of the resource, the value is `<policy_name>`:`<version_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether the policy version is the default version.
+	// (Bool) Indicates whether the policy version is the default version.
 	IsDefaultVersion pulumi.BoolInput `pulumi:"isDefaultVersion"`
-	// (Available in v1.114.0+) The policy document of the policy version.
+	// (String, Available in v1.114.0+) The policy document of the policy version.
 	PolicyDocument pulumi.StringInput `pulumi:"policyDocument"`
-	// The ID of the policy version.
+	// (String) The ID of the policy version.
 	VersionId pulumi.StringInput `pulumi:"versionId"`
 }
 
@@ -3888,22 +4368,22 @@ func (o GetPolicyVersionsVersionOutput) ToGetPolicyVersionsVersionOutputWithCont
 	return o
 }
 
-// The ID of the resource, the value is `<policy_name>`:`<version_id>`.
+// (String) The ID of the resource, the value is `<policy_name>`:`<version_id>`.
 func (o GetPolicyVersionsVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the policy version is the default version.
+// (Bool) Indicates whether the policy version is the default version.
 func (o GetPolicyVersionsVersionOutput) IsDefaultVersion() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetPolicyVersionsVersion) bool { return v.IsDefaultVersion }).(pulumi.BoolOutput)
 }
 
-// (Available in v1.114.0+) The policy document of the policy version.
+// (String, Available in v1.114.0+) The policy document of the policy version.
 func (o GetPolicyVersionsVersionOutput) PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyVersionsVersion) string { return v.PolicyDocument }).(pulumi.StringOutput)
 }
 
-// The ID of the policy version.
+// (String) The ID of the policy version.
 func (o GetPolicyVersionsVersionOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyVersionsVersion) string { return v.VersionId }).(pulumi.StringOutput)
 }
@@ -3929,17 +4409,17 @@ func (o GetPolicyVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetPolicyV
 }
 
 type GetResourceDirectoriesDirectory struct {
-	// The ID of resource directory.
+	// (String) The ID of resource directory.
 	Id string `pulumi:"id"`
-	// The ID of the master account.
+	// (String) The ID of the master account.
 	MasterAccountId string `pulumi:"masterAccountId"`
-	// The name of the master account.
+	// (String) The name of the master account.
 	MasterAccountName string `pulumi:"masterAccountName"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId string `pulumi:"resourceDirectoryId"`
-	// The ID of the root folder.
+	// (String) The ID of the root folder.
 	RootFolderId string `pulumi:"rootFolderId"`
-	// (Available in 1.120.0+.) The status of the control policy.
+	// (String, Available in 1.120.0+.) The status of the control policy.
 	Status string `pulumi:"status"`
 }
 
@@ -3955,17 +4435,17 @@ type GetResourceDirectoriesDirectoryInput interface {
 }
 
 type GetResourceDirectoriesDirectoryArgs struct {
-	// The ID of resource directory.
+	// (String) The ID of resource directory.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the master account.
+	// (String) The ID of the master account.
 	MasterAccountId pulumi.StringInput `pulumi:"masterAccountId"`
-	// The name of the master account.
+	// (String) The name of the master account.
 	MasterAccountName pulumi.StringInput `pulumi:"masterAccountName"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringInput `pulumi:"resourceDirectoryId"`
-	// The ID of the root folder.
+	// (String) The ID of the root folder.
 	RootFolderId pulumi.StringInput `pulumi:"rootFolderId"`
-	// (Available in 1.120.0+.) The status of the control policy.
+	// (String, Available in 1.120.0+.) The status of the control policy.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4020,32 +4500,32 @@ func (o GetResourceDirectoriesDirectoryOutput) ToGetResourceDirectoriesDirectory
 	return o
 }
 
-// The ID of resource directory.
+// (String) The ID of resource directory.
 func (o GetResourceDirectoriesDirectoryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesDirectory) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the master account.
+// (String) The ID of the master account.
 func (o GetResourceDirectoriesDirectoryOutput) MasterAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesDirectory) string { return v.MasterAccountId }).(pulumi.StringOutput)
 }
 
-// The name of the master account.
+// (String) The name of the master account.
 func (o GetResourceDirectoriesDirectoryOutput) MasterAccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesDirectory) string { return v.MasterAccountName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource directory.
+// (String) The ID of the resource directory.
 func (o GetResourceDirectoriesDirectoryOutput) ResourceDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesDirectory) string { return v.ResourceDirectoryId }).(pulumi.StringOutput)
 }
 
-// The ID of the root folder.
+// (String) The ID of the root folder.
 func (o GetResourceDirectoriesDirectoryOutput) RootFolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesDirectory) string { return v.RootFolderId }).(pulumi.StringOutput)
 }
 
-// (Available in 1.120.0+.) The status of the control policy.
+// (String, Available in 1.120.0+.) The status of the control policy.
 func (o GetResourceDirectoriesDirectoryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesDirectory) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4071,19 +4551,21 @@ func (o GetResourceDirectoriesDirectoryArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetResourceGroupsGroup struct {
-	// The ID of the Alibaba Cloud account to which the resource group belongs.
+	// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 	AccountId string `pulumi:"accountId"`
-	// The display name of the resource group.
+	// (String) The display name of the resource group.
 	DisplayName string `pulumi:"displayName"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	Id string `pulumi:"id"`
-	// The unique identifier of the resource group.
+	// (String) The unique identifier of the resource group.
 	Name string `pulumi:"name"`
 	// (Available since v1.114.0) The status of the resource group in all regions.
 	RegionStatuses []GetResourceGroupsGroupRegionStatus `pulumi:"regionStatuses"`
-	// (Available since v1.114.0) The unique identifier of the resource group.
+	// (String, Available since v1.114.0) The unique identifier of the resource group.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
-	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+	//
+	// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -4099,19 +4581,21 @@ type GetResourceGroupsGroupInput interface {
 }
 
 type GetResourceGroupsGroupArgs struct {
-	// The ID of the Alibaba Cloud account to which the resource group belongs.
+	// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The display name of the resource group.
+	// (String) The display name of the resource group.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The unique identifier of the resource group.
+	// (String) The unique identifier of the resource group.
 	Name pulumi.StringInput `pulumi:"name"`
 	// (Available since v1.114.0) The status of the resource group in all regions.
 	RegionStatuses GetResourceGroupsGroupRegionStatusArrayInput `pulumi:"regionStatuses"`
-	// (Available since v1.114.0) The unique identifier of the resource group.
+	// (String, Available since v1.114.0) The unique identifier of the resource group.
 	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
-	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+	//
+	// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4166,22 +4650,22 @@ func (o GetResourceGroupsGroupOutput) ToGetResourceGroupsGroupOutputWithContext(
 	return o
 }
 
-// The ID of the Alibaba Cloud account to which the resource group belongs.
+// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 func (o GetResourceGroupsGroupOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The display name of the resource group.
+// (String) The display name of the resource group.
 func (o GetResourceGroupsGroupOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetResourceGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The unique identifier of the resource group.
+// (String) The unique identifier of the resource group.
 func (o GetResourceGroupsGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -4191,12 +4675,14 @@ func (o GetResourceGroupsGroupOutput) RegionStatuses() GetResourceGroupsGroupReg
 	return o.ApplyT(func(v GetResourceGroupsGroup) []GetResourceGroupsGroupRegionStatus { return v.RegionStatuses }).(GetResourceGroupsGroupRegionStatusArrayOutput)
 }
 
-// (Available since v1.114.0) The unique identifier of the resource group.
+// (String, Available since v1.114.0) The unique identifier of the resource group.
 func (o GetResourceGroupsGroupOutput) ResourceGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.ResourceGroupName }).(pulumi.StringOutput)
 }
 
-// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+//
+// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 func (o GetResourceGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4222,9 +4708,11 @@ func (o GetResourceGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetResourceG
 }
 
 type GetResourceGroupsGroupRegionStatus struct {
-	// The region ID.
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+	//
+	// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -4240,9 +4728,11 @@ type GetResourceGroupsGroupRegionStatusInput interface {
 }
 
 type GetResourceGroupsGroupRegionStatusArgs struct {
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+	//
+	// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4297,12 +4787,14 @@ func (o GetResourceGroupsGroupRegionStatusOutput) ToGetResourceGroupsGroupRegion
 	return o
 }
 
-// The region ID.
+// (String) The region ID.
 func (o GetResourceGroupsGroupRegionStatusOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroupRegionStatus) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+//
+// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 func (o GetResourceGroupsGroupRegionStatusOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroupRegionStatus) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4328,15 +4820,15 @@ func (o GetResourceGroupsGroupRegionStatusArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetResourceSharesShare struct {
-	// The ID of the Resource Share.
+	// (String) The ID of the Resource Share.
 	Id string `pulumi:"id"`
-	// The ID of the resource share.
+	// (String) The ID of the resource share.
 	ResourceShareId string `pulumi:"resourceShareId"`
 	// The name of resource share.
 	ResourceShareName string `pulumi:"resourceShareName"`
-	// The owner of resource share.
+	// The owner of resource share, Valid values: `Self` and `OtherAccounts`.
 	ResourceShareOwner string `pulumi:"resourceShareOwner"`
-	// The status of resource share.
+	// The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -4352,15 +4844,15 @@ type GetResourceSharesShareInput interface {
 }
 
 type GetResourceSharesShareArgs struct {
-	// The ID of the Resource Share.
+	// (String) The ID of the Resource Share.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the resource share.
+	// (String) The ID of the resource share.
 	ResourceShareId pulumi.StringInput `pulumi:"resourceShareId"`
 	// The name of resource share.
 	ResourceShareName pulumi.StringInput `pulumi:"resourceShareName"`
-	// The owner of resource share.
+	// The owner of resource share, Valid values: `Self` and `OtherAccounts`.
 	ResourceShareOwner pulumi.StringInput `pulumi:"resourceShareOwner"`
-	// The status of resource share.
+	// The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4415,12 +4907,12 @@ func (o GetResourceSharesShareOutput) ToGetResourceSharesShareOutputWithContext(
 	return o
 }
 
-// The ID of the Resource Share.
+// (String) The ID of the Resource Share.
 func (o GetResourceSharesShareOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceSharesShare) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the resource share.
+// (String) The ID of the resource share.
 func (o GetResourceSharesShareOutput) ResourceShareId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceSharesShare) string { return v.ResourceShareId }).(pulumi.StringOutput)
 }
@@ -4430,12 +4922,12 @@ func (o GetResourceSharesShareOutput) ResourceShareName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceSharesShare) string { return v.ResourceShareName }).(pulumi.StringOutput)
 }
 
-// The owner of resource share.
+// The owner of resource share, Valid values: `Self` and `OtherAccounts`.
 func (o GetResourceSharesShareOutput) ResourceShareOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceSharesShare) string { return v.ResourceShareOwner }).(pulumi.StringOutput)
 }
 
-// The status of resource share.
+// The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
 func (o GetResourceSharesShareOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceSharesShare) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4461,21 +4953,21 @@ func (o GetResourceSharesShareArrayOutput) Index(i pulumi.IntInput) GetResourceS
 }
 
 type GetRolesRole struct {
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn string `pulumi:"arn"`
-	// (Available in v1.114.0+) The assume role policy document.
+	// (String, Available in v1.114.0+) The assume role policy document.
 	AssumeRolePolicyDocument string `pulumi:"assumeRolePolicyDocument"`
-	// The description of the RAM role.
+	// (String) The description of the RAM role.
 	Description string `pulumi:"description"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	Id string `pulumi:"id"`
-	// The maximum session duration of the RAM role.
+	// (Int) The maximum session duration of the RAM role.
 	MaxSessionDuration int `pulumi:"maxSessionDuration"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId string `pulumi:"roleId"`
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName string `pulumi:"roleName"`
-	// The time when the RAM role was updated.
+	// (String) The time when the RAM role was updated.
 	UpdateDate string `pulumi:"updateDate"`
 }
 
@@ -4491,21 +4983,21 @@ type GetRolesRoleInput interface {
 }
 
 type GetRolesRoleArgs struct {
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// (Available in v1.114.0+) The assume role policy document.
+	// (String, Available in v1.114.0+) The assume role policy document.
 	AssumeRolePolicyDocument pulumi.StringInput `pulumi:"assumeRolePolicyDocument"`
-	// The description of the RAM role.
+	// (String) The description of the RAM role.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The maximum session duration of the RAM role.
+	// (Int) The maximum session duration of the RAM role.
 	MaxSessionDuration pulumi.IntInput `pulumi:"maxSessionDuration"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId pulumi.StringInput `pulumi:"roleId"`
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName pulumi.StringInput `pulumi:"roleName"`
-	// The time when the RAM role was updated.
+	// (String) The time when the RAM role was updated.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
 }
 
@@ -4560,42 +5052,42 @@ func (o GetRolesRoleOutput) ToGetRolesRoleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 func (o GetRolesRoleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// (Available in v1.114.0+) The assume role policy document.
+// (String, Available in v1.114.0+) The assume role policy document.
 func (o GetRolesRoleOutput) AssumeRolePolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.AssumeRolePolicyDocument }).(pulumi.StringOutput)
 }
 
-// The description of the RAM role.
+// (String) The description of the RAM role.
 func (o GetRolesRoleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the role.
+// (String) The ID of the role.
 func (o GetRolesRoleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The maximum session duration of the RAM role.
+// (Int) The maximum session duration of the RAM role.
 func (o GetRolesRoleOutput) MaxSessionDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRolesRole) int { return v.MaxSessionDuration }).(pulumi.IntOutput)
 }
 
-// The ID of the role.
+// (String) The ID of the role.
 func (o GetRolesRoleOutput) RoleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.RoleId }).(pulumi.StringOutput)
 }
 
-// The name of the role.
+// (String) The name of the role.
 func (o GetRolesRoleOutput) RoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.RoleName }).(pulumi.StringOutput)
 }
 
-// The time when the RAM role was updated.
+// (String) The time when the RAM role was updated.
 func (o GetRolesRoleOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
@@ -4621,13 +5113,13 @@ func (o GetRolesRoleArrayOutput) Index(i pulumi.IntInput) GetRolesRoleOutput {
 }
 
 type GetSharedResourcesResource struct {
-	// The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
+	// (String) The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
 	Id string `pulumi:"id"`
-	// The ID of the shared resource.
+	// (String) The ID of the shared resource.
 	ResourceId string `pulumi:"resourceId"`
 	// The resource share ID of resource manager.
 	ResourceShareId string `pulumi:"resourceShareId"`
-	// The type of shared resource.
+	// (String) The type of shared resource.
 	ResourceType string `pulumi:"resourceType"`
 	// The status of share resource. Valid values: `Associated`, `Associating`, `Disassociated`, `Disassociating` and `Failed`.
 	Status string `pulumi:"status"`
@@ -4645,13 +5137,13 @@ type GetSharedResourcesResourceInput interface {
 }
 
 type GetSharedResourcesResourceArgs struct {
-	// The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
+	// (String) The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the shared resource.
+	// (String) The ID of the shared resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
 	// The resource share ID of resource manager.
 	ResourceShareId pulumi.StringInput `pulumi:"resourceShareId"`
-	// The type of shared resource.
+	// (String) The type of shared resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// The status of share resource. Valid values: `Associated`, `Associating`, `Disassociated`, `Disassociating` and `Failed`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -4708,12 +5200,12 @@ func (o GetSharedResourcesResourceOutput) ToGetSharedResourcesResourceOutputWith
 	return o
 }
 
-// The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
+// (String) The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
 func (o GetSharedResourcesResourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedResourcesResource) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the shared resource.
+// (String) The ID of the shared resource.
 func (o GetSharedResourcesResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedResourcesResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
@@ -4723,7 +5215,7 @@ func (o GetSharedResourcesResourceOutput) ResourceShareId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetSharedResourcesResource) string { return v.ResourceShareId }).(pulumi.StringOutput)
 }
 
-// The type of shared resource.
+// (String) The type of shared resource.
 func (o GetSharedResourcesResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedResourcesResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -4754,13 +5246,13 @@ func (o GetSharedResourcesResourceArrayOutput) Index(i pulumi.IntInput) GetShare
 }
 
 type GetSharedTargetsTarget struct {
-	// The ID of the Shared Target.
+	// (String) The ID of the Shared Target.
 	Id string `pulumi:"id"`
 	// The resource share ID of resource manager.
 	ResourceShareId string `pulumi:"resourceShareId"`
 	// The status of share resource. Valid values: `Associated`, `Associating`, `Disassociated`, `Disassociating` and `Failed`.
 	Status string `pulumi:"status"`
-	// The ID of the Shared Target.
+	// (String) The ID of the Shared Target.
 	TargetId string `pulumi:"targetId"`
 }
 
@@ -4776,13 +5268,13 @@ type GetSharedTargetsTargetInput interface {
 }
 
 type GetSharedTargetsTargetArgs struct {
-	// The ID of the Shared Target.
+	// (String) The ID of the Shared Target.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The resource share ID of resource manager.
 	ResourceShareId pulumi.StringInput `pulumi:"resourceShareId"`
 	// The status of share resource. Valid values: `Associated`, `Associating`, `Disassociated`, `Disassociating` and `Failed`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the Shared Target.
+	// (String) The ID of the Shared Target.
 	TargetId pulumi.StringInput `pulumi:"targetId"`
 }
 
@@ -4837,7 +5329,7 @@ func (o GetSharedTargetsTargetOutput) ToGetSharedTargetsTargetOutputWithContext(
 	return o
 }
 
-// The ID of the Shared Target.
+// (String) The ID of the Shared Target.
 func (o GetSharedTargetsTargetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedTargetsTarget) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4852,7 +5344,7 @@ func (o GetSharedTargetsTargetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedTargetsTarget) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the Shared Target.
+// (String) The ID of the Shared Target.
 func (o GetSharedTargetsTargetOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedTargetsTarget) string { return v.TargetId }).(pulumi.StringOutput)
 }
@@ -4902,6 +5394,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MultiAccountDeliveryChannelResourceSnapshotDeliverySlsPropertiesPtrInput)(nil)).Elem(), MultiAccountDeliveryChannelResourceSnapshotDeliverySlsPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupRegionStatusInput)(nil)).Elem(), ResourceGroupRegionStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupRegionStatusArrayInput)(nil)).Elem(), ResourceGroupRegionStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareAccepterInvitationFailedDetailInput)(nil)).Elem(), ResourceShareAccepterInvitationFailedDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareAccepterInvitationFailedDetailArrayInput)(nil)).Elem(), ResourceShareAccepterInvitationFailedDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareAccepterSharedResourceInput)(nil)).Elem(), ResourceShareAccepterSharedResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareAccepterSharedResourceArrayInput)(nil)).Elem(), ResourceShareAccepterSharedResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareAccepterTimeoutsInput)(nil)).Elem(), ResourceShareAccepterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareAccepterTimeoutsPtrInput)(nil)).Elem(), ResourceShareAccepterTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareResourceInput)(nil)).Elem(), ResourceShareResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareResourceArrayInput)(nil)).Elem(), ResourceShareResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareResourcePropertyInput)(nil)).Elem(), ResourceShareResourcePropertyArgs{})
@@ -4966,6 +5464,12 @@ func init() {
 	pulumi.RegisterOutputType(MultiAccountDeliveryChannelResourceSnapshotDeliverySlsPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ResourceGroupRegionStatusOutput{})
 	pulumi.RegisterOutputType(ResourceGroupRegionStatusArrayOutput{})
+	pulumi.RegisterOutputType(ResourceShareAccepterInvitationFailedDetailOutput{})
+	pulumi.RegisterOutputType(ResourceShareAccepterInvitationFailedDetailArrayOutput{})
+	pulumi.RegisterOutputType(ResourceShareAccepterSharedResourceOutput{})
+	pulumi.RegisterOutputType(ResourceShareAccepterSharedResourceArrayOutput{})
+	pulumi.RegisterOutputType(ResourceShareAccepterTimeoutsOutput{})
+	pulumi.RegisterOutputType(ResourceShareAccepterTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ResourceShareResourceOutput{})
 	pulumi.RegisterOutputType(ResourceShareResourceArrayOutput{})
 	pulumi.RegisterOutputType(ResourceShareResourcePropertyOutput{})

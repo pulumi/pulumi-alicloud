@@ -11,22 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetVariablesVariable {
     /**
-     * @return The description of the variable.
+     * @return (String) The description of the variable.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Variable.
+     * @return (String) The ID of the Variable.
      * 
      */
     private String id;
     /**
-     * @return The kind of the variable, currently supports Plain.
+     * @return (String) The kind of the variable, currently supports Plain.
      * 
      */
     private String kind;
     /**
-     * @return The name of the variable.
+     * @return (String) The name of the variable.
      * 
      */
     private String name;
@@ -36,7 +36,7 @@ public final class GetVariablesVariable {
      */
     private String namespace;
     /**
-     * @return The value of the variable.
+     * @return (String) The value of the variable.
      * 
      */
     private String value;
@@ -48,28 +48,28 @@ public final class GetVariablesVariable {
 
     private GetVariablesVariable() {}
     /**
-     * @return The description of the variable.
+     * @return (String) The description of the variable.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Variable.
+     * @return (String) The ID of the Variable.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The kind of the variable, currently supports Plain.
+     * @return (String) The kind of the variable, currently supports Plain.
      * 
      */
     public String kind() {
         return this.kind;
     }
     /**
-     * @return The name of the variable.
+     * @return (String) The name of the variable.
      * 
      */
     public String name() {
@@ -83,7 +83,7 @@ public final class GetVariablesVariable {
         return this.namespace;
     }
     /**
-     * @return The value of the variable.
+     * @return (String) The value of the variable.
      * 
      */
     public String value() {

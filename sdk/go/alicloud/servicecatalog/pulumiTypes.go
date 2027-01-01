@@ -14,11 +14,11 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ProvisionedProductOutputType struct {
-	// Description of the output value defined in the template.
+	// (String) Description of the output value defined in the template.
 	Description *string `pulumi:"description"`
-	// The name of the output value defined in the template.
+	// (String) The name of the output value defined in the template.
 	OutputKey *string `pulumi:"outputKey"`
-	// The content of the output value defined in the template.
+	// (String) The content of the output value defined in the template.
 	OutputValue *string `pulumi:"outputValue"`
 }
 
@@ -34,11 +34,11 @@ type ProvisionedProductOutputTypeInput interface {
 }
 
 type ProvisionedProductOutputTypeArgs struct {
-	// Description of the output value defined in the template.
+	// (String) Description of the output value defined in the template.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The name of the output value defined in the template.
+	// (String) The name of the output value defined in the template.
 	OutputKey pulumi.StringPtrInput `pulumi:"outputKey"`
-	// The content of the output value defined in the template.
+	// (String) The content of the output value defined in the template.
 	OutputValue pulumi.StringPtrInput `pulumi:"outputValue"`
 }
 
@@ -93,17 +93,17 @@ func (o ProvisionedProductOutputTypeOutput) ToProvisionedProductOutputTypeOutput
 	return o
 }
 
-// Description of the output value defined in the template.
+// (String) Description of the output value defined in the template.
 func (o ProvisionedProductOutputTypeOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProvisionedProductOutputType) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The name of the output value defined in the template.
+// (String) The name of the output value defined in the template.
 func (o ProvisionedProductOutputTypeOutput) OutputKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProvisionedProductOutputType) *string { return v.OutputKey }).(pulumi.StringPtrOutput)
 }
 
-// The content of the output value defined in the template.
+// (String) The content of the output value defined in the template.
 func (o ProvisionedProductOutputTypeOutput) OutputValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProvisionedProductOutputType) *string { return v.OutputValue }).(pulumi.StringPtrOutput)
 }
@@ -235,23 +235,23 @@ func (o ProvisionedProductParameterArrayOutput) Index(i pulumi.IntInput) Provisi
 }
 
 type GetEndUserProductsEndUserProduct struct {
-	// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+	// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
 	CreateTime string `pulumi:"createTime"`
-	// Product description.
+	// (String) Product description.
 	Description string `pulumi:"description"`
-	// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+	// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
 	HasDefaultLaunchOption bool `pulumi:"hasDefaultLaunchOption"`
-	// ID of product, Its value is the same as `productId`.
+	// (String) ID of product, Its value is the same as `productId`.
 	Id string `pulumi:"id"`
-	// Product ARN.
+	// (String) Product ARN.
 	ProductArn string `pulumi:"productArn"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId string `pulumi:"productId"`
-	// Product name.
+	// (String) Product name.
 	ProductName string `pulumi:"productName"`
-	// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+	// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
 	ProductType string `pulumi:"productType"`
-	// Product provider.
+	// (String) Product provider.
 	ProviderName string `pulumi:"providerName"`
 }
 
@@ -267,23 +267,23 @@ type GetEndUserProductsEndUserProductInput interface {
 }
 
 type GetEndUserProductsEndUserProductArgs struct {
-	// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+	// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Product description.
+	// (String) Product description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+	// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
 	HasDefaultLaunchOption pulumi.BoolInput `pulumi:"hasDefaultLaunchOption"`
-	// ID of product, Its value is the same as `productId`.
+	// (String) ID of product, Its value is the same as `productId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Product ARN.
+	// (String) Product ARN.
 	ProductArn pulumi.StringInput `pulumi:"productArn"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// Product name.
+	// (String) Product name.
 	ProductName pulumi.StringInput `pulumi:"productName"`
-	// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+	// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
 	ProductType pulumi.StringInput `pulumi:"productType"`
-	// Product provider.
+	// (String) Product provider.
 	ProviderName pulumi.StringInput `pulumi:"providerName"`
 }
 
@@ -338,47 +338,47 @@ func (o GetEndUserProductsEndUserProductOutput) ToGetEndUserProductsEndUserProdu
 	return o
 }
 
-// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
 func (o GetEndUserProductsEndUserProductOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Product description.
+// (String) Product description.
 func (o GetEndUserProductsEndUserProductOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
 func (o GetEndUserProductsEndUserProductOutput) HasDefaultLaunchOption() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) bool { return v.HasDefaultLaunchOption }).(pulumi.BoolOutput)
 }
 
-// ID of product, Its value is the same as `productId`.
+// (String) ID of product, Its value is the same as `productId`.
 func (o GetEndUserProductsEndUserProductOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Product ARN.
+// (String) Product ARN.
 func (o GetEndUserProductsEndUserProductOutput) ProductArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.ProductArn }).(pulumi.StringOutput)
 }
 
-// Product ID.
+// (String) Product ID.
 func (o GetEndUserProductsEndUserProductOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// Product name.
+// (String) Product name.
 func (o GetEndUserProductsEndUserProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
 func (o GetEndUserProductsEndUserProductOutput) ProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.ProductType }).(pulumi.StringOutput)
 }
 
-// Product provider.
+// (String) Product provider.
 func (o GetEndUserProductsEndUserProductOutput) ProviderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsEndUserProduct) string { return v.ProviderName }).(pulumi.StringOutput)
 }
@@ -406,11 +406,11 @@ func (o GetEndUserProductsEndUserProductArrayOutput) Index(i pulumi.IntInput) Ge
 type GetLaunchOptionsLaunchOption struct {
 	// List of constraints.
 	ConstraintSummaries []GetLaunchOptionsLaunchOptionConstraintSummary `pulumi:"constraintSummaries"`
-	// ID of Service Catalog Launch Option.
+	// (String) ID of Service Catalog Launch Option.
 	Id string `pulumi:"id"`
-	// Product mix ID.
+	// (String) Product mix ID.
 	PortfolioId string `pulumi:"portfolioId"`
-	// Product portfolio name.
+	// (String) Product portfolio name.
 	PortfolioName string `pulumi:"portfolioName"`
 }
 
@@ -428,11 +428,11 @@ type GetLaunchOptionsLaunchOptionInput interface {
 type GetLaunchOptionsLaunchOptionArgs struct {
 	// List of constraints.
 	ConstraintSummaries GetLaunchOptionsLaunchOptionConstraintSummaryArrayInput `pulumi:"constraintSummaries"`
-	// ID of Service Catalog Launch Option.
+	// (String) ID of Service Catalog Launch Option.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Product mix ID.
+	// (String) Product mix ID.
 	PortfolioId pulumi.StringInput `pulumi:"portfolioId"`
-	// Product portfolio name.
+	// (String) Product portfolio name.
 	PortfolioName pulumi.StringInput `pulumi:"portfolioName"`
 }
 
@@ -494,17 +494,17 @@ func (o GetLaunchOptionsLaunchOptionOutput) ConstraintSummaries() GetLaunchOptio
 	}).(GetLaunchOptionsLaunchOptionConstraintSummaryArrayOutput)
 }
 
-// ID of Service Catalog Launch Option.
+// (String) ID of Service Catalog Launch Option.
 func (o GetLaunchOptionsLaunchOptionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsLaunchOption) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Product mix ID.
+// (String) Product mix ID.
 func (o GetLaunchOptionsLaunchOptionOutput) PortfolioId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsLaunchOption) string { return v.PortfolioId }).(pulumi.StringOutput)
 }
 
-// Product portfolio name.
+// (String) Product portfolio name.
 func (o GetLaunchOptionsLaunchOptionOutput) PortfolioName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsLaunchOption) string { return v.PortfolioName }).(pulumi.StringOutput)
 }
@@ -530,9 +530,9 @@ func (o GetLaunchOptionsLaunchOptionArrayOutput) Index(i pulumi.IntInput) GetLau
 }
 
 type GetLaunchOptionsLaunchOptionConstraintSummary struct {
-	// Constraint type.The value is Launch, which indicates that the constraint is started.
+	// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
 	ConstraintType string `pulumi:"constraintType"`
-	// Constraint description.
+	// (String) Constraint description.
 	Description string `pulumi:"description"`
 }
 
@@ -548,9 +548,9 @@ type GetLaunchOptionsLaunchOptionConstraintSummaryInput interface {
 }
 
 type GetLaunchOptionsLaunchOptionConstraintSummaryArgs struct {
-	// Constraint type.The value is Launch, which indicates that the constraint is started.
+	// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
 	ConstraintType pulumi.StringInput `pulumi:"constraintType"`
-	// Constraint description.
+	// (String) Constraint description.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -605,12 +605,12 @@ func (o GetLaunchOptionsLaunchOptionConstraintSummaryOutput) ToGetLaunchOptionsL
 	return o
 }
 
-// Constraint type.The value is Launch, which indicates that the constraint is started.
+// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
 func (o GetLaunchOptionsLaunchOptionConstraintSummaryOutput) ConstraintType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsLaunchOptionConstraintSummary) string { return v.ConstraintType }).(pulumi.StringOutput)
 }
 
-// Constraint description.
+// (String) Constraint description.
 func (o GetLaunchOptionsLaunchOptionConstraintSummaryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsLaunchOptionConstraintSummary) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -638,11 +638,11 @@ func (o GetLaunchOptionsLaunchOptionConstraintSummaryArrayOutput) Index(i pulumi
 type GetLaunchOptionsOption struct {
 	// List of constraints.
 	ConstraintSummaries []GetLaunchOptionsOptionConstraintSummary `pulumi:"constraintSummaries"`
-	// ID of Service Catalog Launch Option.
+	// (String) ID of Service Catalog Launch Option.
 	Id string `pulumi:"id"`
-	// Product mix ID.
+	// (String) Product mix ID.
 	PortfolioId string `pulumi:"portfolioId"`
-	// Product portfolio name.
+	// (String) Product portfolio name.
 	PortfolioName string `pulumi:"portfolioName"`
 }
 
@@ -660,11 +660,11 @@ type GetLaunchOptionsOptionInput interface {
 type GetLaunchOptionsOptionArgs struct {
 	// List of constraints.
 	ConstraintSummaries GetLaunchOptionsOptionConstraintSummaryArrayInput `pulumi:"constraintSummaries"`
-	// ID of Service Catalog Launch Option.
+	// (String) ID of Service Catalog Launch Option.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Product mix ID.
+	// (String) Product mix ID.
 	PortfolioId pulumi.StringInput `pulumi:"portfolioId"`
-	// Product portfolio name.
+	// (String) Product portfolio name.
 	PortfolioName pulumi.StringInput `pulumi:"portfolioName"`
 }
 
@@ -724,17 +724,17 @@ func (o GetLaunchOptionsOptionOutput) ConstraintSummaries() GetLaunchOptionsOpti
 	return o.ApplyT(func(v GetLaunchOptionsOption) []GetLaunchOptionsOptionConstraintSummary { return v.ConstraintSummaries }).(GetLaunchOptionsOptionConstraintSummaryArrayOutput)
 }
 
-// ID of Service Catalog Launch Option.
+// (String) ID of Service Catalog Launch Option.
 func (o GetLaunchOptionsOptionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsOption) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Product mix ID.
+// (String) Product mix ID.
 func (o GetLaunchOptionsOptionOutput) PortfolioId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsOption) string { return v.PortfolioId }).(pulumi.StringOutput)
 }
 
-// Product portfolio name.
+// (String) Product portfolio name.
 func (o GetLaunchOptionsOptionOutput) PortfolioName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsOption) string { return v.PortfolioName }).(pulumi.StringOutput)
 }
@@ -760,9 +760,9 @@ func (o GetLaunchOptionsOptionArrayOutput) Index(i pulumi.IntInput) GetLaunchOpt
 }
 
 type GetLaunchOptionsOptionConstraintSummary struct {
-	// Constraint type.The value is Launch, which indicates that the constraint is started.
+	// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
 	ConstraintType string `pulumi:"constraintType"`
-	// Constraint description.
+	// (String) Constraint description.
 	Description string `pulumi:"description"`
 }
 
@@ -778,9 +778,9 @@ type GetLaunchOptionsOptionConstraintSummaryInput interface {
 }
 
 type GetLaunchOptionsOptionConstraintSummaryArgs struct {
-	// Constraint type.The value is Launch, which indicates that the constraint is started.
+	// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
 	ConstraintType pulumi.StringInput `pulumi:"constraintType"`
-	// Constraint description.
+	// (String) Constraint description.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -835,12 +835,12 @@ func (o GetLaunchOptionsOptionConstraintSummaryOutput) ToGetLaunchOptionsOptionC
 	return o
 }
 
-// Constraint type.The value is Launch, which indicates that the constraint is started.
+// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
 func (o GetLaunchOptionsOptionConstraintSummaryOutput) ConstraintType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsOptionConstraintSummary) string { return v.ConstraintType }).(pulumi.StringOutput)
 }
 
-// Constraint description.
+// (String) Constraint description.
 func (o GetLaunchOptionsOptionConstraintSummaryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLaunchOptionsOptionConstraintSummary) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -866,19 +866,19 @@ func (o GetLaunchOptionsOptionConstraintSummaryArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetPortfoliosPortfolio struct {
-	// The creation time of the portfolio
+	// (String) The creation time of the portfolio
 	CreateTime string `pulumi:"createTime"`
-	// The description of the portfolio
+	// (String) The description of the portfolio
 	Description string `pulumi:"description"`
-	// The ID of the portfolio
+	// (String) The ID of the portfolio
 	Id string `pulumi:"id"`
-	// The ARN of the portfolio
+	// (String) The ARN of the portfolio
 	PortfolioArn string `pulumi:"portfolioArn"`
-	// The ID of the portfolio
+	// (String) The ID of the portfolio
 	PortfolioId string `pulumi:"portfolioId"`
-	// The name of the portfolio
+	// (String) The name of the portfolio
 	PortfolioName string `pulumi:"portfolioName"`
-	// The provider name of the portfolio
+	// (String) The provider name of the portfolio
 	ProviderName string `pulumi:"providerName"`
 }
 
@@ -894,19 +894,19 @@ type GetPortfoliosPortfolioInput interface {
 }
 
 type GetPortfoliosPortfolioArgs struct {
-	// The creation time of the portfolio
+	// (String) The creation time of the portfolio
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the portfolio
+	// (String) The description of the portfolio
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the portfolio
+	// (String) The ID of the portfolio
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ARN of the portfolio
+	// (String) The ARN of the portfolio
 	PortfolioArn pulumi.StringInput `pulumi:"portfolioArn"`
-	// The ID of the portfolio
+	// (String) The ID of the portfolio
 	PortfolioId pulumi.StringInput `pulumi:"portfolioId"`
-	// The name of the portfolio
+	// (String) The name of the portfolio
 	PortfolioName pulumi.StringInput `pulumi:"portfolioName"`
-	// The provider name of the portfolio
+	// (String) The provider name of the portfolio
 	ProviderName pulumi.StringInput `pulumi:"providerName"`
 }
 
@@ -961,37 +961,37 @@ func (o GetPortfoliosPortfolioOutput) ToGetPortfoliosPortfolioOutputWithContext(
 	return o
 }
 
-// The creation time of the portfolio
+// (String) The creation time of the portfolio
 func (o GetPortfoliosPortfolioOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the portfolio
+// (String) The description of the portfolio
 func (o GetPortfoliosPortfolioOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the portfolio
+// (String) The ID of the portfolio
 func (o GetPortfoliosPortfolioOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ARN of the portfolio
+// (String) The ARN of the portfolio
 func (o GetPortfoliosPortfolioOutput) PortfolioArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.PortfolioArn }).(pulumi.StringOutput)
 }
 
-// The ID of the portfolio
+// (String) The ID of the portfolio
 func (o GetPortfoliosPortfolioOutput) PortfolioId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.PortfolioId }).(pulumi.StringOutput)
 }
 
-// The name of the portfolio
+// (String) The name of the portfolio
 func (o GetPortfoliosPortfolioOutput) PortfolioName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.PortfolioName }).(pulumi.StringOutput)
 }
 
-// The provider name of the portfolio
+// (String) The provider name of the portfolio
 func (o GetPortfoliosPortfolioOutput) ProviderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosPortfolio) string { return v.ProviderName }).(pulumi.StringOutput)
 }
@@ -1017,23 +1017,23 @@ func (o GetPortfoliosPortfolioArrayOutput) Index(i pulumi.IntInput) GetPortfolio
 }
 
 type GetProductAsEndUsersUser struct {
-	// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+	// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
 	CreateTime string `pulumi:"createTime"`
-	// Product description.
+	// (String) Product description.
 	Description string `pulumi:"description"`
-	// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+	// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
 	HasDefaultLaunchOption bool `pulumi:"hasDefaultLaunchOption"`
-	// ID of product, Its value is the same as `productId`.
+	// (String) ID of product, Its value is the same as `productId`.
 	Id string `pulumi:"id"`
-	// Product ARN.
+	// (String) Product ARN.
 	ProductArn string `pulumi:"productArn"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId string `pulumi:"productId"`
-	// Product name.
+	// (String) Product name.
 	ProductName string `pulumi:"productName"`
-	// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+	// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
 	ProductType string `pulumi:"productType"`
-	// Product provider.
+	// (String) Product provider.
 	ProviderName string `pulumi:"providerName"`
 }
 
@@ -1049,23 +1049,23 @@ type GetProductAsEndUsersUserInput interface {
 }
 
 type GetProductAsEndUsersUserArgs struct {
-	// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+	// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Product description.
+	// (String) Product description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+	// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
 	HasDefaultLaunchOption pulumi.BoolInput `pulumi:"hasDefaultLaunchOption"`
-	// ID of product, Its value is the same as `productId`.
+	// (String) ID of product, Its value is the same as `productId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Product ARN.
+	// (String) Product ARN.
 	ProductArn pulumi.StringInput `pulumi:"productArn"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// Product name.
+	// (String) Product name.
 	ProductName pulumi.StringInput `pulumi:"productName"`
-	// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+	// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
 	ProductType pulumi.StringInput `pulumi:"productType"`
-	// Product provider.
+	// (String) Product provider.
 	ProviderName pulumi.StringInput `pulumi:"providerName"`
 }
 
@@ -1120,47 +1120,47 @@ func (o GetProductAsEndUsersUserOutput) ToGetProductAsEndUsersUserOutputWithCont
 	return o
 }
 
-// Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+// (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
 func (o GetProductAsEndUsersUserOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Product description.
+// (String) Product description.
 func (o GetProductAsEndUsersUserOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+// (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
 func (o GetProductAsEndUsersUserOutput) HasDefaultLaunchOption() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) bool { return v.HasDefaultLaunchOption }).(pulumi.BoolOutput)
 }
 
-// ID of product, Its value is the same as `productId`.
+// (String) ID of product, Its value is the same as `productId`.
 func (o GetProductAsEndUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Product ARN.
+// (String) Product ARN.
 func (o GetProductAsEndUsersUserOutput) ProductArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.ProductArn }).(pulumi.StringOutput)
 }
 
-// Product ID.
+// (String) Product ID.
 func (o GetProductAsEndUsersUserOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// Product name.
+// (String) Product name.
 func (o GetProductAsEndUsersUserOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+// (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
 func (o GetProductAsEndUsersUserOutput) ProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.ProductType }).(pulumi.StringOutput)
 }
 
-// Product provider.
+// (String) Product provider.
 func (o GetProductAsEndUsersUserOutput) ProviderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersUser) string { return v.ProviderName }).(pulumi.StringOutput)
 }
@@ -1186,25 +1186,25 @@ func (o GetProductAsEndUsersUserArrayOutput) Index(i pulumi.IntInput) GetProduct
 }
 
 type GetProductVersionsProductVersion struct {
-	// Whether the version is activated
+	// (Bool) Whether the version is activated
 	Active bool `pulumi:"active"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// Version description
+	// (String) Version description
 	Description string `pulumi:"description"`
-	// Administrator guidance
+	// (String) Administrator guidance
 	Guidance string `pulumi:"guidance"`
-	// ID of product version.
+	// (String) ID of product version.
 	Id string `pulumi:"id"`
 	// Product ID
 	ProductId string `pulumi:"productId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ProductVersionId string `pulumi:"productVersionId"`
-	// The name of the resource
+	// (String) The name of the resource
 	ProductVersionName string `pulumi:"productVersionName"`
-	// Template Type
+	// (String) Template Type
 	TemplateType string `pulumi:"templateType"`
-	// Template URL
+	// (String) Template URL
 	TemplateUrl string `pulumi:"templateUrl"`
 }
 
@@ -1220,25 +1220,25 @@ type GetProductVersionsProductVersionInput interface {
 }
 
 type GetProductVersionsProductVersionArgs struct {
-	// Whether the version is activated
+	// (Bool) Whether the version is activated
 	Active pulumi.BoolInput `pulumi:"active"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Version description
+	// (String) Version description
 	Description pulumi.StringInput `pulumi:"description"`
-	// Administrator guidance
+	// (String) Administrator guidance
 	Guidance pulumi.StringInput `pulumi:"guidance"`
-	// ID of product version.
+	// (String) ID of product version.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Product ID
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ProductVersionId pulumi.StringInput `pulumi:"productVersionId"`
-	// The name of the resource
+	// (String) The name of the resource
 	ProductVersionName pulumi.StringInput `pulumi:"productVersionName"`
-	// Template Type
+	// (String) Template Type
 	TemplateType pulumi.StringInput `pulumi:"templateType"`
-	// Template URL
+	// (String) Template URL
 	TemplateUrl pulumi.StringInput `pulumi:"templateUrl"`
 }
 
@@ -1293,27 +1293,27 @@ func (o GetProductVersionsProductVersionOutput) ToGetProductVersionsProductVersi
 	return o
 }
 
-// Whether the version is activated
+// (Bool) Whether the version is activated
 func (o GetProductVersionsProductVersionOutput) Active() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) bool { return v.Active }).(pulumi.BoolOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetProductVersionsProductVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Version description
+// (String) Version description
 func (o GetProductVersionsProductVersionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Administrator guidance
+// (String) Administrator guidance
 func (o GetProductVersionsProductVersionOutput) Guidance() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.Guidance }).(pulumi.StringOutput)
 }
 
-// ID of product version.
+// (String) ID of product version.
 func (o GetProductVersionsProductVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1323,22 +1323,22 @@ func (o GetProductVersionsProductVersionOutput) ProductId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetProductVersionsProductVersionOutput) ProductVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.ProductVersionId }).(pulumi.StringOutput)
 }
 
-// The name of the resource
+// (String) The name of the resource
 func (o GetProductVersionsProductVersionOutput) ProductVersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.ProductVersionName }).(pulumi.StringOutput)
 }
 
-// Template Type
+// (String) Template Type
 func (o GetProductVersionsProductVersionOutput) TemplateType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.TemplateType }).(pulumi.StringOutput)
 }
 
-// Template URL
+// (String) Template URL
 func (o GetProductVersionsProductVersionOutput) TemplateUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsProductVersion) string { return v.TemplateUrl }).(pulumi.StringOutput)
 }
@@ -1364,25 +1364,25 @@ func (o GetProductVersionsProductVersionArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetProductVersionsVersion struct {
-	// Whether the version is activated
+	// (Bool) Whether the version is activated
 	Active bool `pulumi:"active"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// Version description
+	// (String) Version description
 	Description string `pulumi:"description"`
-	// Administrator guidance
+	// (String) Administrator guidance
 	Guidance string `pulumi:"guidance"`
-	// ID of product version.
+	// (String) ID of product version.
 	Id string `pulumi:"id"`
 	// Product ID
 	ProductId string `pulumi:"productId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ProductVersionId string `pulumi:"productVersionId"`
-	// The name of the resource
+	// (String) The name of the resource
 	ProductVersionName string `pulumi:"productVersionName"`
-	// Template Type
+	// (String) Template Type
 	TemplateType string `pulumi:"templateType"`
-	// Template URL
+	// (String) Template URL
 	TemplateUrl string `pulumi:"templateUrl"`
 }
 
@@ -1398,25 +1398,25 @@ type GetProductVersionsVersionInput interface {
 }
 
 type GetProductVersionsVersionArgs struct {
-	// Whether the version is activated
+	// (Bool) Whether the version is activated
 	Active pulumi.BoolInput `pulumi:"active"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Version description
+	// (String) Version description
 	Description pulumi.StringInput `pulumi:"description"`
-	// Administrator guidance
+	// (String) Administrator guidance
 	Guidance pulumi.StringInput `pulumi:"guidance"`
-	// ID of product version.
+	// (String) ID of product version.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Product ID
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ProductVersionId pulumi.StringInput `pulumi:"productVersionId"`
-	// The name of the resource
+	// (String) The name of the resource
 	ProductVersionName pulumi.StringInput `pulumi:"productVersionName"`
-	// Template Type
+	// (String) Template Type
 	TemplateType pulumi.StringInput `pulumi:"templateType"`
-	// Template URL
+	// (String) Template URL
 	TemplateUrl pulumi.StringInput `pulumi:"templateUrl"`
 }
 
@@ -1471,27 +1471,27 @@ func (o GetProductVersionsVersionOutput) ToGetProductVersionsVersionOutputWithCo
 	return o
 }
 
-// Whether the version is activated
+// (Bool) Whether the version is activated
 func (o GetProductVersionsVersionOutput) Active() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) bool { return v.Active }).(pulumi.BoolOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetProductVersionsVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Version description
+// (String) Version description
 func (o GetProductVersionsVersionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Administrator guidance
+// (String) Administrator guidance
 func (o GetProductVersionsVersionOutput) Guidance() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.Guidance }).(pulumi.StringOutput)
 }
 
-// ID of product version.
+// (String) ID of product version.
 func (o GetProductVersionsVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1501,22 +1501,22 @@ func (o GetProductVersionsVersionOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetProductVersionsVersionOutput) ProductVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.ProductVersionId }).(pulumi.StringOutput)
 }
 
-// The name of the resource
+// (String) The name of the resource
 func (o GetProductVersionsVersionOutput) ProductVersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.ProductVersionName }).(pulumi.StringOutput)
 }
 
-// Template Type
+// (String) Template Type
 func (o GetProductVersionsVersionOutput) TemplateType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.TemplateType }).(pulumi.StringOutput)
 }
 
-// Template URL
+// (String) Template URL
 func (o GetProductVersionsVersionOutput) TemplateUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductVersionsVersion) string { return v.TemplateUrl }).(pulumi.StringOutput)
 }
@@ -1542,48 +1542,52 @@ func (o GetProductVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetProduc
 }
 
 type GetProvisionedProductsProduct struct {
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime string `pulumi:"createTime"`
-	Id         string `pulumi:"id"`
-	// The ID of the last instance operation task
+	// (String) The ID of the provisioned product.
+	Id string `pulumi:"id"`
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId string `pulumi:"lastProvisioningTaskId"`
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId string `pulumi:"lastSuccessfulProvisioningTaskId"`
-	// The ID of the last task
-	LastTaskId string                                    `pulumi:"lastTaskId"`
-	Outputs    []GetProvisionedProductsProductOutputType `pulumi:"outputs"`
-	// The RAM entity ID of the owner
+	// (String) The ID of the last task
+	LastTaskId string `pulumi:"lastTaskId"`
+	// The output value of the template.
+	Outputs []GetProvisionedProductsProductOutputType `pulumi:"outputs"`
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId string `pulumi:"ownerPrincipalId"`
-	// The RAM entity type of the owner
-	OwnerPrincipalType string                                   `pulumi:"ownerPrincipalType"`
-	Parameters         []GetProvisionedProductsProductParameter `pulumi:"parameters"`
-	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+	// (String) The RAM entity type of the owner
+	OwnerPrincipalType string `pulumi:"ownerPrincipalType"`
+	// The template parameters entered by the user.
+	Parameters []GetProvisionedProductsProductParameter `pulumi:"parameters"`
+	// (String) Product mix ID.
 	PortfolioId string `pulumi:"portfolioId"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId string `pulumi:"productId"`
-	// The name of the product
+	// (String) The name of the product
 	ProductName string `pulumi:"productName"`
-	// Product version ID.
+	// (String) Product version ID.
 	ProductVersionId string `pulumi:"productVersionId"`
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName string `pulumi:"productVersionName"`
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn string `pulumi:"provisionedProductArn"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	ProvisionedProductId string `pulumi:"provisionedProductId"`
-	// The name of the instance.The length is 1~128 characters.
+	// (String) The name of the instance.
 	ProvisionedProductName string `pulumi:"provisionedProductName"`
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.
 	ProvisionedProductType string `pulumi:"provisionedProductType"`
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId string `pulumi:"stackId"`
-	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+	// (String) The ID of the region to which the resource stack belongs.
 	StackRegionId string `pulumi:"stackRegionId"`
-	// Instance status
+	// (String) Instance status
 	Status string `pulumi:"status"`
-	// The status message of the product instance
-	StatusMessage string            `pulumi:"statusMessage"`
-	Tags          map[string]string `pulumi:"tags"`
+	// (String) The status message of the product instance
+	StatusMessage string `pulumi:"statusMessage"`
+	// (Map) A mapping of tags of the provisioned product.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 // GetProvisionedProductsProductInput is an input type that accepts GetProvisionedProductsProductArgs and GetProvisionedProductsProductOutput values.
@@ -1598,48 +1602,52 @@ type GetProvisionedProductsProductInput interface {
 }
 
 type GetProvisionedProductsProductArgs struct {
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	Id         pulumi.StringInput `pulumi:"id"`
-	// The ID of the last instance operation task
+	// (String) The ID of the provisioned product.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId pulumi.StringInput `pulumi:"lastProvisioningTaskId"`
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId pulumi.StringInput `pulumi:"lastSuccessfulProvisioningTaskId"`
-	// The ID of the last task
-	LastTaskId pulumi.StringInput                                `pulumi:"lastTaskId"`
-	Outputs    GetProvisionedProductsProductOutputTypeArrayInput `pulumi:"outputs"`
-	// The RAM entity ID of the owner
+	// (String) The ID of the last task
+	LastTaskId pulumi.StringInput `pulumi:"lastTaskId"`
+	// The output value of the template.
+	Outputs GetProvisionedProductsProductOutputTypeArrayInput `pulumi:"outputs"`
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId pulumi.StringInput `pulumi:"ownerPrincipalId"`
-	// The RAM entity type of the owner
-	OwnerPrincipalType pulumi.StringInput                               `pulumi:"ownerPrincipalType"`
-	Parameters         GetProvisionedProductsProductParameterArrayInput `pulumi:"parameters"`
-	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+	// (String) The RAM entity type of the owner
+	OwnerPrincipalType pulumi.StringInput `pulumi:"ownerPrincipalType"`
+	// The template parameters entered by the user.
+	Parameters GetProvisionedProductsProductParameterArrayInput `pulumi:"parameters"`
+	// (String) Product mix ID.
 	PortfolioId pulumi.StringInput `pulumi:"portfolioId"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// The name of the product
+	// (String) The name of the product
 	ProductName pulumi.StringInput `pulumi:"productName"`
-	// Product version ID.
+	// (String) Product version ID.
 	ProductVersionId pulumi.StringInput `pulumi:"productVersionId"`
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName pulumi.StringInput `pulumi:"productVersionName"`
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn pulumi.StringInput `pulumi:"provisionedProductArn"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	ProvisionedProductId pulumi.StringInput `pulumi:"provisionedProductId"`
-	// The name of the instance.The length is 1~128 characters.
+	// (String) The name of the instance.
 	ProvisionedProductName pulumi.StringInput `pulumi:"provisionedProductName"`
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.
 	ProvisionedProductType pulumi.StringInput `pulumi:"provisionedProductType"`
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId pulumi.StringInput `pulumi:"stackId"`
-	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+	// (String) The ID of the region to which the resource stack belongs.
 	StackRegionId pulumi.StringInput `pulumi:"stackRegionId"`
-	// Instance status
+	// (String) Instance status
 	Status pulumi.StringInput `pulumi:"status"`
-	// The status message of the product instance
-	StatusMessage pulumi.StringInput    `pulumi:"statusMessage"`
-	Tags          pulumi.StringMapInput `pulumi:"tags"`
+	// (String) The status message of the product instance
+	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
+	// (Map) A mapping of tags of the provisioned product.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
 func (GetProvisionedProductsProductArgs) ElementType() reflect.Type {
@@ -1693,113 +1701,117 @@ func (o GetProvisionedProductsProductOutput) ToGetProvisionedProductsProductOutp
 	return o
 }
 
-// The creation time of the product instance
+// (String) The creation time of the product instance
 func (o GetProvisionedProductsProductOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the provisioned product.
 func (o GetProvisionedProductsProductOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the last instance operation task
+// (String) The ID of the last instance operation task
 func (o GetProvisionedProductsProductOutput) LastProvisioningTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.LastProvisioningTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the last successful instance operation task
+// (String) The ID of the last successful instance operation task
 func (o GetProvisionedProductsProductOutput) LastSuccessfulProvisioningTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.LastSuccessfulProvisioningTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the last task
+// (String) The ID of the last task
 func (o GetProvisionedProductsProductOutput) LastTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.LastTaskId }).(pulumi.StringOutput)
 }
 
+// The output value of the template.
 func (o GetProvisionedProductsProductOutput) Outputs() GetProvisionedProductsProductOutputTypeArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) []GetProvisionedProductsProductOutputType { return v.Outputs }).(GetProvisionedProductsProductOutputTypeArrayOutput)
 }
 
-// The RAM entity ID of the owner
+// (String) The RAM entity ID of the owner
 func (o GetProvisionedProductsProductOutput) OwnerPrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.OwnerPrincipalId }).(pulumi.StringOutput)
 }
 
-// The RAM entity type of the owner
+// (String) The RAM entity type of the owner
 func (o GetProvisionedProductsProductOutput) OwnerPrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.OwnerPrincipalType }).(pulumi.StringOutput)
 }
 
+// The template parameters entered by the user.
 func (o GetProvisionedProductsProductOutput) Parameters() GetProvisionedProductsProductParameterArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) []GetProvisionedProductsProductParameter { return v.Parameters }).(GetProvisionedProductsProductParameterArrayOutput)
 }
 
-// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+// (String) Product mix ID.
 func (o GetProvisionedProductsProductOutput) PortfolioId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.PortfolioId }).(pulumi.StringOutput)
 }
 
-// Product ID.
+// (String) Product ID.
 func (o GetProvisionedProductsProductOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The name of the product
+// (String) The name of the product
 func (o GetProvisionedProductsProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// Product version ID.
+// (String) Product version ID.
 func (o GetProvisionedProductsProductOutput) ProductVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProductVersionId }).(pulumi.StringOutput)
 }
 
-// The name of the product version
+// (String) The name of the product version
 func (o GetProvisionedProductsProductOutput) ProductVersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProductVersionName }).(pulumi.StringOutput)
 }
 
-// The ARN of the product instance
+// (String) The ARN of the product instance
 func (o GetProvisionedProductsProductOutput) ProvisionedProductArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProvisionedProductArn }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetProvisionedProductsProductOutput) ProvisionedProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProvisionedProductId }).(pulumi.StringOutput)
 }
 
-// The name of the instance.The length is 1~128 characters.
+// (String) The name of the instance.
 func (o GetProvisionedProductsProductOutput) ProvisionedProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProvisionedProductName }).(pulumi.StringOutput)
 }
 
-// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+// (String) Instance type.
 func (o GetProvisionedProductsProductOutput) ProvisionedProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.ProvisionedProductType }).(pulumi.StringOutput)
 }
 
-// The ID of the ROS stack
+// (String) The ID of the ROS stack
 func (o GetProvisionedProductsProductOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+// (String) The ID of the region to which the resource stack belongs.
 func (o GetProvisionedProductsProductOutput) StackRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.StackRegionId }).(pulumi.StringOutput)
 }
 
-// Instance status
+// (String) Instance status
 func (o GetProvisionedProductsProductOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The status message of the product instance
+// (String) The status message of the product instance
 func (o GetProvisionedProductsProductOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
+// (Map) A mapping of tags of the provisioned product.
 func (o GetProvisionedProductsProductOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProduct) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -1825,8 +1837,11 @@ func (o GetProvisionedProductsProductArrayOutput) Index(i pulumi.IntInput) GetPr
 }
 
 type GetProvisionedProductsProductOutputType struct {
+	// (String) Description of the output value defined in the template.
 	Description string `pulumi:"description"`
-	OutputKey   string `pulumi:"outputKey"`
+	// (String) The name of the output value defined in the template.
+	OutputKey string `pulumi:"outputKey"`
+	// (String) The content of the output value defined in the template.
 	OutputValue string `pulumi:"outputValue"`
 }
 
@@ -1842,8 +1857,11 @@ type GetProvisionedProductsProductOutputTypeInput interface {
 }
 
 type GetProvisionedProductsProductOutputTypeArgs struct {
+	// (String) Description of the output value defined in the template.
 	Description pulumi.StringInput `pulumi:"description"`
-	OutputKey   pulumi.StringInput `pulumi:"outputKey"`
+	// (String) The name of the output value defined in the template.
+	OutputKey pulumi.StringInput `pulumi:"outputKey"`
+	// (String) The content of the output value defined in the template.
 	OutputValue pulumi.StringInput `pulumi:"outputValue"`
 }
 
@@ -1898,14 +1916,17 @@ func (o GetProvisionedProductsProductOutputTypeOutput) ToGetProvisionedProductsP
 	return o
 }
 
+// (String) Description of the output value defined in the template.
 func (o GetProvisionedProductsProductOutputTypeOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProductOutputType) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The name of the output value defined in the template.
 func (o GetProvisionedProductsProductOutputTypeOutput) OutputKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProductOutputType) string { return v.OutputKey }).(pulumi.StringOutput)
 }
 
+// (String) The content of the output value defined in the template.
 func (o GetProvisionedProductsProductOutputTypeOutput) OutputValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProductOutputType) string { return v.OutputValue }).(pulumi.StringOutput)
 }
@@ -1931,7 +1952,9 @@ func (o GetProvisionedProductsProductOutputTypeArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetProvisionedProductsProductParameter struct {
-	ParameterKey   string `pulumi:"parameterKey"`
+	// (String) The name of the parameter defined in the template.
+	ParameterKey string `pulumi:"parameterKey"`
+	// (String) The Template parameter value entered by the user.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -1947,7 +1970,9 @@ type GetProvisionedProductsProductParameterInput interface {
 }
 
 type GetProvisionedProductsProductParameterArgs struct {
-	ParameterKey   pulumi.StringInput `pulumi:"parameterKey"`
+	// (String) The name of the parameter defined in the template.
+	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
+	// (String) The Template parameter value entered by the user.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -2002,10 +2027,12 @@ func (o GetProvisionedProductsProductParameterOutput) ToGetProvisionedProductsPr
 	return o
 }
 
+// (String) The name of the parameter defined in the template.
 func (o GetProvisionedProductsProductParameterOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProductParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
+// (String) The Template parameter value entered by the user.
 func (o GetProvisionedProductsProductParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProductParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -2031,48 +2058,52 @@ func (o GetProvisionedProductsProductParameterArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetProvisionedProductsProvisionedProduct struct {
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime string `pulumi:"createTime"`
-	Id         string `pulumi:"id"`
-	// The ID of the last instance operation task
+	// (String) The ID of the provisioned product.
+	Id string `pulumi:"id"`
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId string `pulumi:"lastProvisioningTaskId"`
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId string `pulumi:"lastSuccessfulProvisioningTaskId"`
-	// The ID of the last task
-	LastTaskId string                                               `pulumi:"lastTaskId"`
-	Outputs    []GetProvisionedProductsProvisionedProductOutputType `pulumi:"outputs"`
-	// The RAM entity ID of the owner
+	// (String) The ID of the last task
+	LastTaskId string `pulumi:"lastTaskId"`
+	// The output value of the template.
+	Outputs []GetProvisionedProductsProvisionedProductOutputType `pulumi:"outputs"`
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId string `pulumi:"ownerPrincipalId"`
-	// The RAM entity type of the owner
-	OwnerPrincipalType string                                              `pulumi:"ownerPrincipalType"`
-	Parameters         []GetProvisionedProductsProvisionedProductParameter `pulumi:"parameters"`
-	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+	// (String) The RAM entity type of the owner
+	OwnerPrincipalType string `pulumi:"ownerPrincipalType"`
+	// The template parameters entered by the user.
+	Parameters []GetProvisionedProductsProvisionedProductParameter `pulumi:"parameters"`
+	// (String) Product mix ID.
 	PortfolioId string `pulumi:"portfolioId"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId string `pulumi:"productId"`
-	// The name of the product
+	// (String) The name of the product
 	ProductName string `pulumi:"productName"`
-	// Product version ID.
+	// (String) Product version ID.
 	ProductVersionId string `pulumi:"productVersionId"`
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName string `pulumi:"productVersionName"`
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn string `pulumi:"provisionedProductArn"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	ProvisionedProductId string `pulumi:"provisionedProductId"`
-	// The name of the instance.The length is 1~128 characters.
+	// (String) The name of the instance.
 	ProvisionedProductName string `pulumi:"provisionedProductName"`
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.
 	ProvisionedProductType string `pulumi:"provisionedProductType"`
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId string `pulumi:"stackId"`
-	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+	// (String) The ID of the region to which the resource stack belongs.
 	StackRegionId string `pulumi:"stackRegionId"`
-	// Instance status
+	// (String) Instance status
 	Status string `pulumi:"status"`
-	// The status message of the product instance
-	StatusMessage string            `pulumi:"statusMessage"`
-	Tags          map[string]string `pulumi:"tags"`
+	// (String) The status message of the product instance
+	StatusMessage string `pulumi:"statusMessage"`
+	// (Map) A mapping of tags of the provisioned product.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 // GetProvisionedProductsProvisionedProductInput is an input type that accepts GetProvisionedProductsProvisionedProductArgs and GetProvisionedProductsProvisionedProductOutput values.
@@ -2087,48 +2118,52 @@ type GetProvisionedProductsProvisionedProductInput interface {
 }
 
 type GetProvisionedProductsProvisionedProductArgs struct {
-	// The creation time of the product instance
+	// (String) The creation time of the product instance
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	Id         pulumi.StringInput `pulumi:"id"`
-	// The ID of the last instance operation task
+	// (String) The ID of the provisioned product.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the last instance operation task
 	LastProvisioningTaskId pulumi.StringInput `pulumi:"lastProvisioningTaskId"`
-	// The ID of the last successful instance operation task
+	// (String) The ID of the last successful instance operation task
 	LastSuccessfulProvisioningTaskId pulumi.StringInput `pulumi:"lastSuccessfulProvisioningTaskId"`
-	// The ID of the last task
-	LastTaskId pulumi.StringInput                                           `pulumi:"lastTaskId"`
-	Outputs    GetProvisionedProductsProvisionedProductOutputTypeArrayInput `pulumi:"outputs"`
-	// The RAM entity ID of the owner
+	// (String) The ID of the last task
+	LastTaskId pulumi.StringInput `pulumi:"lastTaskId"`
+	// The output value of the template.
+	Outputs GetProvisionedProductsProvisionedProductOutputTypeArrayInput `pulumi:"outputs"`
+	// (String) The RAM entity ID of the owner
 	OwnerPrincipalId pulumi.StringInput `pulumi:"ownerPrincipalId"`
-	// The RAM entity type of the owner
-	OwnerPrincipalType pulumi.StringInput                                          `pulumi:"ownerPrincipalType"`
-	Parameters         GetProvisionedProductsProvisionedProductParameterArrayInput `pulumi:"parameters"`
-	// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+	// (String) The RAM entity type of the owner
+	OwnerPrincipalType pulumi.StringInput `pulumi:"ownerPrincipalType"`
+	// The template parameters entered by the user.
+	Parameters GetProvisionedProductsProvisionedProductParameterArrayInput `pulumi:"parameters"`
+	// (String) Product mix ID.
 	PortfolioId pulumi.StringInput `pulumi:"portfolioId"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// The name of the product
+	// (String) The name of the product
 	ProductName pulumi.StringInput `pulumi:"productName"`
-	// Product version ID.
+	// (String) Product version ID.
 	ProductVersionId pulumi.StringInput `pulumi:"productVersionId"`
-	// The name of the product version
+	// (String) The name of the product version
 	ProductVersionName pulumi.StringInput `pulumi:"productVersionName"`
-	// The ARN of the product instance
+	// (String) The ARN of the product instance
 	ProvisionedProductArn pulumi.StringInput `pulumi:"provisionedProductArn"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	ProvisionedProductId pulumi.StringInput `pulumi:"provisionedProductId"`
-	// The name of the instance.The length is 1~128 characters.
+	// (String) The name of the instance.
 	ProvisionedProductName pulumi.StringInput `pulumi:"provisionedProductName"`
-	// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+	// (String) Instance type.
 	ProvisionedProductType pulumi.StringInput `pulumi:"provisionedProductType"`
-	// The ID of the ROS stack
+	// (String) The ID of the ROS stack
 	StackId pulumi.StringInput `pulumi:"stackId"`
-	// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+	// (String) The ID of the region to which the resource stack belongs.
 	StackRegionId pulumi.StringInput `pulumi:"stackRegionId"`
-	// Instance status
+	// (String) Instance status
 	Status pulumi.StringInput `pulumi:"status"`
-	// The status message of the product instance
-	StatusMessage pulumi.StringInput    `pulumi:"statusMessage"`
-	Tags          pulumi.StringMapInput `pulumi:"tags"`
+	// (String) The status message of the product instance
+	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
+	// (Map) A mapping of tags of the provisioned product.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
 func (GetProvisionedProductsProvisionedProductArgs) ElementType() reflect.Type {
@@ -2182,117 +2217,121 @@ func (o GetProvisionedProductsProvisionedProductOutput) ToGetProvisionedProducts
 	return o
 }
 
-// The creation time of the product instance
+// (String) The creation time of the product instance
 func (o GetProvisionedProductsProvisionedProductOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the provisioned product.
 func (o GetProvisionedProductsProvisionedProductOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the last instance operation task
+// (String) The ID of the last instance operation task
 func (o GetProvisionedProductsProvisionedProductOutput) LastProvisioningTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.LastProvisioningTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the last successful instance operation task
+// (String) The ID of the last successful instance operation task
 func (o GetProvisionedProductsProvisionedProductOutput) LastSuccessfulProvisioningTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.LastSuccessfulProvisioningTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the last task
+// (String) The ID of the last task
 func (o GetProvisionedProductsProvisionedProductOutput) LastTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.LastTaskId }).(pulumi.StringOutput)
 }
 
+// The output value of the template.
 func (o GetProvisionedProductsProvisionedProductOutput) Outputs() GetProvisionedProductsProvisionedProductOutputTypeArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) []GetProvisionedProductsProvisionedProductOutputType {
 		return v.Outputs
 	}).(GetProvisionedProductsProvisionedProductOutputTypeArrayOutput)
 }
 
-// The RAM entity ID of the owner
+// (String) The RAM entity ID of the owner
 func (o GetProvisionedProductsProvisionedProductOutput) OwnerPrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.OwnerPrincipalId }).(pulumi.StringOutput)
 }
 
-// The RAM entity type of the owner
+// (String) The RAM entity type of the owner
 func (o GetProvisionedProductsProvisionedProductOutput) OwnerPrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.OwnerPrincipalType }).(pulumi.StringOutput)
 }
 
+// The template parameters entered by the user.
 func (o GetProvisionedProductsProvisionedProductOutput) Parameters() GetProvisionedProductsProvisionedProductParameterArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) []GetProvisionedProductsProvisionedProductParameter {
 		return v.Parameters
 	}).(GetProvisionedProductsProvisionedProductParameterArrayOutput)
 }
 
-// Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+// (String) Product mix ID.
 func (o GetProvisionedProductsProvisionedProductOutput) PortfolioId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.PortfolioId }).(pulumi.StringOutput)
 }
 
-// Product ID.
+// (String) Product ID.
 func (o GetProvisionedProductsProvisionedProductOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The name of the product
+// (String) The name of the product
 func (o GetProvisionedProductsProvisionedProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// Product version ID.
+// (String) Product version ID.
 func (o GetProvisionedProductsProvisionedProductOutput) ProductVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProductVersionId }).(pulumi.StringOutput)
 }
 
-// The name of the product version
+// (String) The name of the product version
 func (o GetProvisionedProductsProvisionedProductOutput) ProductVersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProductVersionName }).(pulumi.StringOutput)
 }
 
-// The ARN of the product instance
+// (String) The ARN of the product instance
 func (o GetProvisionedProductsProvisionedProductOutput) ProvisionedProductArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProvisionedProductArn }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetProvisionedProductsProvisionedProductOutput) ProvisionedProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProvisionedProductId }).(pulumi.StringOutput)
 }
 
-// The name of the instance.The length is 1~128 characters.
+// (String) The name of the instance.
 func (o GetProvisionedProductsProvisionedProductOutput) ProvisionedProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProvisionedProductName }).(pulumi.StringOutput)
 }
 
-// Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+// (String) Instance type.
 func (o GetProvisionedProductsProvisionedProductOutput) ProvisionedProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.ProvisionedProductType }).(pulumi.StringOutput)
 }
 
-// The ID of the ROS stack
+// (String) The ID of the ROS stack
 func (o GetProvisionedProductsProvisionedProductOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+// (String) The ID of the region to which the resource stack belongs.
 func (o GetProvisionedProductsProvisionedProductOutput) StackRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.StackRegionId }).(pulumi.StringOutput)
 }
 
-// Instance status
+// (String) Instance status
 func (o GetProvisionedProductsProvisionedProductOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The status message of the product instance
+// (String) The status message of the product instance
 func (o GetProvisionedProductsProvisionedProductOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
+// (Map) A mapping of tags of the provisioned product.
 func (o GetProvisionedProductsProvisionedProductOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProduct) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -2318,8 +2357,11 @@ func (o GetProvisionedProductsProvisionedProductArrayOutput) Index(i pulumi.IntI
 }
 
 type GetProvisionedProductsProvisionedProductOutputType struct {
+	// (String) Description of the output value defined in the template.
 	Description string `pulumi:"description"`
-	OutputKey   string `pulumi:"outputKey"`
+	// (String) The name of the output value defined in the template.
+	OutputKey string `pulumi:"outputKey"`
+	// (String) The content of the output value defined in the template.
 	OutputValue string `pulumi:"outputValue"`
 }
 
@@ -2335,8 +2377,11 @@ type GetProvisionedProductsProvisionedProductOutputTypeInput interface {
 }
 
 type GetProvisionedProductsProvisionedProductOutputTypeArgs struct {
+	// (String) Description of the output value defined in the template.
 	Description pulumi.StringInput `pulumi:"description"`
-	OutputKey   pulumi.StringInput `pulumi:"outputKey"`
+	// (String) The name of the output value defined in the template.
+	OutputKey pulumi.StringInput `pulumi:"outputKey"`
+	// (String) The content of the output value defined in the template.
 	OutputValue pulumi.StringInput `pulumi:"outputValue"`
 }
 
@@ -2391,14 +2436,17 @@ func (o GetProvisionedProductsProvisionedProductOutputTypeOutput) ToGetProvision
 	return o
 }
 
+// (String) Description of the output value defined in the template.
 func (o GetProvisionedProductsProvisionedProductOutputTypeOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProductOutputType) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The name of the output value defined in the template.
 func (o GetProvisionedProductsProvisionedProductOutputTypeOutput) OutputKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProductOutputType) string { return v.OutputKey }).(pulumi.StringOutput)
 }
 
+// (String) The content of the output value defined in the template.
 func (o GetProvisionedProductsProvisionedProductOutputTypeOutput) OutputValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProductOutputType) string { return v.OutputValue }).(pulumi.StringOutput)
 }
@@ -2424,7 +2472,9 @@ func (o GetProvisionedProductsProvisionedProductOutputTypeArrayOutput) Index(i p
 }
 
 type GetProvisionedProductsProvisionedProductParameter struct {
-	ParameterKey   string `pulumi:"parameterKey"`
+	// (String) The name of the parameter defined in the template.
+	ParameterKey string `pulumi:"parameterKey"`
+	// (String) The Template parameter value entered by the user.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -2440,7 +2490,9 @@ type GetProvisionedProductsProvisionedProductParameterInput interface {
 }
 
 type GetProvisionedProductsProvisionedProductParameterArgs struct {
-	ParameterKey   pulumi.StringInput `pulumi:"parameterKey"`
+	// (String) The name of the parameter defined in the template.
+	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
+	// (String) The Template parameter value entered by the user.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -2495,10 +2547,12 @@ func (o GetProvisionedProductsProvisionedProductParameterOutput) ToGetProvisione
 	return o
 }
 
+// (String) The name of the parameter defined in the template.
 func (o GetProvisionedProductsProvisionedProductParameterOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProductParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
+// (String) The Template parameter value entered by the user.
 func (o GetProvisionedProductsProvisionedProductParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsProvisionedProductParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }

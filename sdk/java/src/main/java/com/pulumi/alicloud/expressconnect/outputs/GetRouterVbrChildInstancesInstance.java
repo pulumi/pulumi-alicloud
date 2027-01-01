@@ -16,7 +16,7 @@ public final class GetRouterVbrChildInstancesInstance {
      */
     private String childInstanceId;
     /**
-     * @return The Alibaba Cloud account ID of the child instance owner.
+     * @return (String) The Alibaba Cloud account ID of the child instance owner.
      * 
      */
     private String childInstanceOwnerId;
@@ -31,12 +31,12 @@ public final class GetRouterVbrChildInstancesInstance {
      */
     private String childInstanceType;
     /**
-     * @return The time when the association was created.
+     * @return (String) The time when the association was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the child instance.
+     * @return (String) The description of the child instance.
      * 
      */
     private String description;
@@ -46,12 +46,12 @@ public final class GetRouterVbrChildInstancesInstance {
      */
     private String ecrId;
     /**
-     * @return The ID of the Vbr Child Instance.
+     * @return (String) The ID of the Vbr Child Instance.
      * 
      */
     private String id;
     /**
-     * @return The time when the association was modified.
+     * @return (String) The time when the association was modified.
      * 
      */
     private String modifyTime;
@@ -70,7 +70,7 @@ public final class GetRouterVbrChildInstancesInstance {
         return this.childInstanceId;
     }
     /**
-     * @return The Alibaba Cloud account ID of the child instance owner.
+     * @return (String) The Alibaba Cloud account ID of the child instance owner.
      * 
      */
     public String childInstanceOwnerId() {
@@ -91,14 +91,14 @@ public final class GetRouterVbrChildInstancesInstance {
         return this.childInstanceType;
     }
     /**
-     * @return The time when the association was created.
+     * @return (String) The time when the association was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the child instance.
+     * @return (String) The description of the child instance.
      * 
      */
     public String description() {
@@ -112,14 +112,14 @@ public final class GetRouterVbrChildInstancesInstance {
         return this.ecrId;
     }
     /**
-     * @return The ID of the Vbr Child Instance.
+     * @return (String) The ID of the Vbr Child Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the association was modified.
+     * @return (String) The time when the association was modified.
      * 
      */
     public String modifyTime() {

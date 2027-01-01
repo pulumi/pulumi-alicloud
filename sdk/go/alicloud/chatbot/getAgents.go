@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Chatbot Agents of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.203.0+.
+// > **NOTE:** Available since v1.203.0+.
 //
 // ## Example Usage
 //
@@ -65,15 +65,16 @@ type GetAgentsArgs struct {
 
 // A collection of values returned by getAgents.
 type GetAgentsResult struct {
-	// The agent Name.
+	// (String) The agent Name.
 	AgentName string `pulumi:"agentName"`
-	// A list of availability zones. Each element contains the following attributes:
+	// A list of availability zones.
 	Agents []GetAgentsAgent `pulumi:"agents"`
 	// The provider-assigned unique ID for this managed resource.
-	Id        string   `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// (List) A list of chatbot agents IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of chatbot agents names.
+	// (List) A list of chatbot agents names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
@@ -116,12 +117,12 @@ func (o GetAgentsResultOutput) ToGetAgentsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// The agent Name.
+// (String) The agent Name.
 func (o GetAgentsResultOutput) AgentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentsResult) string { return v.AgentName }).(pulumi.StringOutput)
 }
 
-// A list of availability zones. Each element contains the following attributes:
+// A list of availability zones.
 func (o GetAgentsResultOutput) Agents() GetAgentsAgentArrayOutput {
 	return o.ApplyT(func(v GetAgentsResult) []GetAgentsAgent { return v.Agents }).(GetAgentsAgentArrayOutput)
 }
@@ -131,6 +132,7 @@ func (o GetAgentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (List) A list of chatbot agents IDs.
 func (o GetAgentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAgentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -139,7 +141,7 @@ func (o GetAgentsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAgentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of chatbot agents names.
+// (List) A list of chatbot agents names.
 func (o GetAgentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAgentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

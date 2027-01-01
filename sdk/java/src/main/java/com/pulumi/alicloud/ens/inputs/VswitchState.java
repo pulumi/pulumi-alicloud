@@ -31,14 +31,14 @@ public final class VswitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the VPC was created.
+     * (String) The time when the VPC was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the VPC was created.
+     * @return (String) The time when the VPC was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -91,14 +91,14 @@ public final class VswitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the vSwitch.
+     * (String) The status of the vSwitch.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the vSwitch.
+     * @return (String) The status of the vSwitch.
      * 
      */
     public Optional<Output<String>> status() {
@@ -172,7 +172,7 @@ public final class VswitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the VPC was created.
+         * @param createTime (String) The time when the VPC was created.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class VswitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the VPC was created.
+         * @param createTime (String) The time when the VPC was created.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class VswitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the vSwitch.
+         * @param status (String) The status of the vSwitch.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class VswitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the vSwitch.
+         * @param status (String) The status of the vSwitch.
          * 
          * @return builder
          * 

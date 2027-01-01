@@ -88,7 +88,7 @@ class GetAggregateCompliancePacksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Config Aggregate Compliance Pack names.
+        (List) A list of Config Aggregate Compliance Pack names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetAggregateCompliancePacksResult:
     @pulumi.getter
     def packs(self) -> Sequence['outputs.GetAggregateCompliancePacksPackResult']:
         """
-        A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+        A list of Config Aggregate Compliance Packs.
         """
         return pulumi.get(self, "packs")
 
@@ -109,7 +109,7 @@ class GetAggregateCompliancePacksResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

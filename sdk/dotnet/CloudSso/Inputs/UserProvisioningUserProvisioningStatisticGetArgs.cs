@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
     public sealed class UserProvisioningUserProvisioningStatisticGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of failed events
+        /// (Int) Number of failed events
         /// </summary>
         [Input("failedEventCount")]
         public Input<int>? FailedEventCount { get; set; }
 
         /// <summary>
-        /// Last Provisioning time
+        /// (String) Last Provisioning time
         /// </summary>
         [Input("gmtLatestSync")]
         public Input<string>? GmtLatestSync { get; set; }

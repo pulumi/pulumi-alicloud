@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Vpc
     /// {
     ///     var foo = new AliCloud.Vpc.Network("foo", new()
     ///     {
-    ///         VpcName = "tf_test_foo12345",
+    ///         VpcName = "tf_foo12345",
     ///         CidrBlock = "172.16.0.0/12",
     ///     });
     /// 
@@ -41,8 +41,8 @@ namespace Pulumi.AliCloud.Vpc
     ///         RouterId = foo.RouterId,
     ///         Role = "InitiatingSide",
     ///         Specification = "Large.2",
-    ///         Name = "test1",
-    ///         Description = "test1",
+    ///         Name = "example1",
+    ///         Description = "example1",
     ///     });
     /// 
     /// });
@@ -87,13 +87,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> HealthCheckTargetIp { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and OppositeRegion are the same.
+        /// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `OppositeRegion` are the same.
         /// </summary>
         [Output("instanceChargeType")]
         public Output<string?> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        /// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         /// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         /// </summary>
         [Output("name")]
@@ -107,14 +107,14 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> OppositeAccessPointId { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Output("oppositeInterfaceId")]
         [Obsolete(@"Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.")]
         public Output<string> OppositeInterfaceId { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeInterfaceId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Output("oppositeInterfaceOwnerId")]
         [Obsolete(@"Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.")]
@@ -127,21 +127,22 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> OppositeRegion { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Output("oppositeRouterId")]
         [Obsolete(@"Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.")]
         public Output<string> OppositeRouterId { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeRouterType` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Output("oppositeRouterType")]
         [Obsolete(@"Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.")]
         public Output<string> OppositeRouterType { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy the resource, in month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        /// The duration that you will buy the resource, in month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Output("period")]
@@ -166,7 +167,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouterType { get; private set; } = null!;
 
         /// <summary>
-        /// Specification of router interfaces. It is valid when `Role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        /// Specification of router interfaces. It is valid when `Role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         /// </summary>
         [Output("specification")]
         public Output<string?> Specification { get; private set; } = null!;
@@ -236,13 +237,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? HealthCheckTargetIp { get; set; }
 
         /// <summary>
-        /// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and OppositeRegion are the same.
+        /// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `OppositeRegion` are the same.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        /// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         /// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         /// </summary>
         [Input("name")]
@@ -262,7 +263,8 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> OppositeRegion { get; set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy the resource, in month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        /// The duration that you will buy the resource, in month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -287,7 +289,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> RouterType { get; set; } = null!;
 
         /// <summary>
-        /// Specification of router interfaces. It is valid when `Role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        /// Specification of router interfaces. It is valid when `Role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         /// </summary>
         [Input("specification")]
         public Input<string>? Specification { get; set; }
@@ -326,13 +328,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? HealthCheckTargetIp { get; set; }
 
         /// <summary>
-        /// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and OppositeRegion are the same.
+        /// The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `OppositeRegion` are the same.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        /// Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         /// If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         /// </summary>
         [Input("name")]
@@ -346,14 +348,14 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? OppositeAccessPointId { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Input("oppositeInterfaceId")]
         [Obsolete(@"Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.")]
         public Input<string>? OppositeInterfaceId { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeInterfaceId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Input("oppositeInterfaceOwnerId")]
         [Obsolete(@"Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.")]
@@ -366,21 +368,22 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? OppositeRegion { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Input("oppositeRouterId")]
         [Obsolete(@"Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.")]
         public Input<string>? OppositeRouterId { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+        /// It has been deprecated from version 1.11.0. Use the `OppositeRouterType` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
         /// </summary>
         [Input("oppositeRouterType")]
         [Obsolete(@"Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.")]
         public Input<string>? OppositeRouterType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy the resource, in month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        /// The duration that you will buy the resource, in month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -405,7 +408,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouterType { get; set; }
 
         /// <summary>
-        /// Specification of router interfaces. It is valid when `Role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        /// Specification of router interfaces. It is valid when `Role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         /// </summary>
         [Input("specification")]
         public Input<string>? Specification { get; set; }

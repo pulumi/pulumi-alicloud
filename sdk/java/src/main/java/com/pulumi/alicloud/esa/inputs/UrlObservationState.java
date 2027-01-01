@@ -17,14 +17,14 @@ public final class UrlObservationState extends com.pulumi.resources.ResourceArgs
     public static final UrlObservationState Empty = new UrlObservationState();
 
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Import(name="configId")
     private @Nullable Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Optional<Output<Integer>> configId() {
@@ -104,7 +104,7 @@ public final class UrlObservationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param configId Config Id
+         * @param configId (Int) Config Id
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class UrlObservationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param configId Config Id
+         * @param configId (Int) Config Id
          * 
          * @return builder
          * 

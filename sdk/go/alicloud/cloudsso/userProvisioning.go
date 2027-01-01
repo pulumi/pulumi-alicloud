@@ -141,7 +141,7 @@ import (
 type UserProvisioning struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the synchronization
+	// (String) The creation time of the synchronization
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The processing policy for users who have been synchronized when deleting synchronization
 	DeletionStrategy pulumi.StringOutput `pulumi:"deletionStrategy"`
@@ -149,19 +149,21 @@ type UserProvisioning struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ID of the directory to which the synchronization belongs
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
-	// Processing Policy for Synchronization Conflicts
+	// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+	// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+	// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
 	DuplicationStrategy pulumi.StringOutput `pulumi:"duplicationStrategy"`
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalId pulumi.StringOutput `pulumi:"principalId"`
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalType pulumi.StringOutput `pulumi:"principalType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the destination associated with the synchronization.
 	TargetId pulumi.StringOutput `pulumi:"targetId"`
-	// The target type associated with the synchronization
+	// The target type associated with the synchronization. Valid values: `RD-Account`.
 	TargetType pulumi.StringOutput `pulumi:"targetType"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	UserProvisioningId pulumi.StringOutput `pulumi:"userProvisioningId"`
 	// User Provisioning statistics
 	UserProvisioningStatistics UserProvisioningUserProvisioningStatisticArrayOutput `pulumi:"userProvisioningStatistics"`
@@ -218,7 +220,7 @@ func GetUserProvisioning(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering UserProvisioning resources.
 type userProvisioningState struct {
-	// The creation time of the synchronization
+	// (String) The creation time of the synchronization
 	CreateTime *string `pulumi:"createTime"`
 	// The processing policy for users who have been synchronized when deleting synchronization
 	DeletionStrategy *string `pulumi:"deletionStrategy"`
@@ -226,26 +228,28 @@ type userProvisioningState struct {
 	Description *string `pulumi:"description"`
 	// The ID of the directory to which the synchronization belongs
 	DirectoryId *string `pulumi:"directoryId"`
-	// Processing Policy for Synchronization Conflicts
+	// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+	// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+	// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
 	DuplicationStrategy *string `pulumi:"duplicationStrategy"`
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalId *string `pulumi:"principalId"`
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalType *string `pulumi:"principalType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The ID of the destination associated with the synchronization.
 	TargetId *string `pulumi:"targetId"`
-	// The target type associated with the synchronization
+	// The target type associated with the synchronization. Valid values: `RD-Account`.
 	TargetType *string `pulumi:"targetType"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	UserProvisioningId *string `pulumi:"userProvisioningId"`
 	// User Provisioning statistics
 	UserProvisioningStatistics []UserProvisioningUserProvisioningStatistic `pulumi:"userProvisioningStatistics"`
 }
 
 type UserProvisioningState struct {
-	// The creation time of the synchronization
+	// (String) The creation time of the synchronization
 	CreateTime pulumi.StringPtrInput
 	// The processing policy for users who have been synchronized when deleting synchronization
 	DeletionStrategy pulumi.StringPtrInput
@@ -253,19 +257,21 @@ type UserProvisioningState struct {
 	Description pulumi.StringPtrInput
 	// The ID of the directory to which the synchronization belongs
 	DirectoryId pulumi.StringPtrInput
-	// Processing Policy for Synchronization Conflicts
+	// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+	// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+	// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
 	DuplicationStrategy pulumi.StringPtrInput
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalId pulumi.StringPtrInput
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalType pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The ID of the destination associated with the synchronization.
 	TargetId pulumi.StringPtrInput
-	// The target type associated with the synchronization
+	// The target type associated with the synchronization. Valid values: `RD-Account`.
 	TargetType pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	UserProvisioningId pulumi.StringPtrInput
 	// User Provisioning statistics
 	UserProvisioningStatistics UserProvisioningUserProvisioningStatisticArrayInput
@@ -288,7 +294,9 @@ type userProvisioningArgs struct {
 	Description *string `pulumi:"description"`
 	// The ID of the directory to which the synchronization belongs
 	DirectoryId string `pulumi:"directoryId"`
-	// Processing Policy for Synchronization Conflicts
+	// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+	// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+	// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
 	DuplicationStrategy string `pulumi:"duplicationStrategy"`
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalId string `pulumi:"principalId"`
@@ -296,7 +304,7 @@ type userProvisioningArgs struct {
 	PrincipalType string `pulumi:"principalType"`
 	// The ID of the destination associated with the synchronization.
 	TargetId string `pulumi:"targetId"`
-	// The target type associated with the synchronization
+	// The target type associated with the synchronization. Valid values: `RD-Account`.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -308,7 +316,9 @@ type UserProvisioningArgs struct {
 	Description pulumi.StringPtrInput
 	// The ID of the directory to which the synchronization belongs
 	DirectoryId pulumi.StringInput
-	// Processing Policy for Synchronization Conflicts
+	// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+	// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+	// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
 	DuplicationStrategy pulumi.StringInput
 	// The ID of the CloudSSO user/group associated with the synchronization.
 	PrincipalId pulumi.StringInput
@@ -316,7 +326,7 @@ type UserProvisioningArgs struct {
 	PrincipalType pulumi.StringInput
 	// The ID of the destination associated with the synchronization.
 	TargetId pulumi.StringInput
-	// The target type associated with the synchronization
+	// The target type associated with the synchronization. Valid values: `RD-Account`.
 	TargetType pulumi.StringInput
 }
 
@@ -407,7 +417,7 @@ func (o UserProvisioningOutput) ToUserProvisioningOutputWithContext(ctx context.
 	return o
 }
 
-// The creation time of the synchronization
+// (String) The creation time of the synchronization
 func (o UserProvisioningOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -427,7 +437,9 @@ func (o UserProvisioningOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// Processing Policy for Synchronization Conflicts
+// The conflict handling policy when a RAM user with the same name already exists. Supported values:
+// - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+// - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
 func (o UserProvisioningOutput) DuplicationStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.DuplicationStrategy }).(pulumi.StringOutput)
 }
@@ -442,7 +454,7 @@ func (o UserProvisioningOutput) PrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.PrincipalType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o UserProvisioningOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -452,12 +464,12 @@ func (o UserProvisioningOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.TargetId }).(pulumi.StringOutput)
 }
 
-// The target type associated with the synchronization
+// The target type associated with the synchronization. Valid values: `RD-Account`.
 func (o UserProvisioningOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o UserProvisioningOutput) UserProvisioningId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserProvisioning) pulumi.StringOutput { return v.UserProvisioningId }).(pulumi.StringOutput)
 }

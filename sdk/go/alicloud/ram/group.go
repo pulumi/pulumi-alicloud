@@ -69,7 +69,7 @@ type Group struct {
 
 	// The Group comment information. The maximum length is 128 characters.
 	Comments pulumi.StringPtrOutput `pulumi:"comments"`
-	// (Available since v1.245.0) The create time of the group.
+	// (String, Available since v1.245.0) The create time of the group.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to force delete the Group. Default value: `false`. Valid values:
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
@@ -78,7 +78,7 @@ type Group struct {
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	GroupName pulumi.StringOutput `pulumi:"groupName"`
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -116,7 +116,7 @@ func GetGroup(ctx *pulumi.Context,
 type groupState struct {
 	// The Group comment information. The maximum length is 128 characters.
 	Comments *string `pulumi:"comments"`
-	// (Available since v1.245.0) The create time of the group.
+	// (String, Available since v1.245.0) The create time of the group.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to force delete the Group. Default value: `false`. Valid values:
 	Force *bool `pulumi:"force"`
@@ -125,7 +125,7 @@ type groupState struct {
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	GroupName *string `pulumi:"groupName"`
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
 	Name *string `pulumi:"name"`
@@ -134,7 +134,7 @@ type groupState struct {
 type GroupState struct {
 	// The Group comment information. The maximum length is 128 characters.
 	Comments pulumi.StringPtrInput
-	// (Available since v1.245.0) The create time of the group.
+	// (String, Available since v1.245.0) The create time of the group.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to force delete the Group. Default value: `false`. Valid values:
 	Force pulumi.BoolPtrInput
@@ -143,7 +143,7 @@ type GroupState struct {
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	GroupName pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
 	Name pulumi.StringPtrInput
@@ -169,7 +169,7 @@ type groupArgs struct {
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	GroupName *string `pulumi:"groupName"`
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
 	Name *string `pulumi:"name"`
@@ -186,7 +186,7 @@ type GroupArgs struct {
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	GroupName pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
 	Name pulumi.StringPtrInput
@@ -284,7 +284,7 @@ func (o GroupOutput) Comments() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.Comments }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.245.0) The create time of the group.
+// (String, Available since v1.245.0) The create time of the group.
 func (o GroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -302,7 +302,7 @@ func (o GroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+// . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
 //
 // Deprecated: Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
 func (o GroupOutput) Name() pulumi.StringOutput {

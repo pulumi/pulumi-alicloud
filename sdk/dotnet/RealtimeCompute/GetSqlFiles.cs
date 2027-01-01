@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
     public sealed class GetSqlFilesResult
     {
         /// <summary>
-        /// A list of Sql File Entries. Each element contains the following attributes:
+        /// A list of Sql File Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSqlFilesFileResult> Files;
         /// <summary>
@@ -213,16 +213,16 @@ namespace Pulumi.AliCloud.RealtimeCompute
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Sql File IDs.
+        /// (List) A list of Sql File IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of the namespace.
+        /// (String) The name of the namespace.
         /// </summary>
         public readonly string Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the workspace.
+        /// (String) The ID of the workspace.
         /// </summary>
         public readonly string Workspace;
 

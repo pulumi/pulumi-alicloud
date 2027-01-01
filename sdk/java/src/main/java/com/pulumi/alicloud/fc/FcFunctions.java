@@ -39,7 +39,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -82,7 +82,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -125,7 +125,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -168,7 +168,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -211,7 +211,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -254,7 +254,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -297,7 +297,7 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0
      * 
      * ## Example Usage
      * 
@@ -339,6 +339,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute functions of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0.
      * 
      * ## Example Usage
      * 
@@ -382,6 +384,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute functions of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -423,6 +427,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute functions of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0.
      * 
      * ## Example Usage
      * 
@@ -466,6 +472,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute functions of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -507,6 +515,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute functions of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0.
      * 
      * ## Example Usage
      * 
@@ -858,6 +868,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -898,6 +910,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0+.
      * 
      * ## Example Usage
      * 
@@ -940,6 +954,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -980,6 +996,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0+.
      * 
      * ## Example Usage
      * 
@@ -1022,6 +1040,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1062,6 +1082,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0+.
      * 
      * ## Example Usage
      * 
@@ -1104,6 +1126,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute services of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1144,6 +1168,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0+.
      * 
      * ## Example Usage
      * 
@@ -1188,6 +1214,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1230,6 +1258,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0+.
      * 
      * ## Example Usage
      * 
@@ -1274,6 +1304,8 @@ public final class FcFunctions {
     /**
      * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.17.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1316,6 +1348,8 @@ public final class FcFunctions {
     }
     /**
      * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0+.
      * 
      * ## Example Usage
      * 
@@ -2110,7 +2144,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -2152,7 +2186,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -2194,7 +2228,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -2236,7 +2270,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -2278,7 +2312,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -2320,7 +2354,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -2362,7 +2396,7 @@ public final class FcFunctions {
     /**
      * This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 

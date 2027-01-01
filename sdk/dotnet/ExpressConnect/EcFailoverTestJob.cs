@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<int> JobDuration { get; private set; } = null!;
 
         /// <summary>
-        /// Job type.
+        /// Job type. Valid values: `StartNow`, `StartLater`.
         /// </summary>
         [Output("jobType")]
         public Output<string> JobType { get; private set; } = null!;
@@ -96,13 +96,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<ImmutableArray<string>> ResourceIds { get; private set; } = null!;
 
         /// <summary>
-        /// Resource type.
+        /// Resource type. Valid values: `PHYSICALCONNECTION`.
         /// </summary>
         [Output("resourceType")]
         public Output<string> ResourceType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<int> JobDuration { get; set; } = null!;
 
         /// <summary>
-        /// Job type.
+        /// Job type. Valid values: `StartNow`, `StartLater`.
         /// </summary>
         [Input("jobType", required: true)]
         public Input<string> JobType { get; set; } = null!;
@@ -190,13 +190,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         }
 
         /// <summary>
-        /// Resource type.
+        /// Resource type. Valid values: `PHYSICALCONNECTION`.
         /// </summary>
         [Input("resourceType", required: true)]
         public Input<string> ResourceType { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<int>? JobDuration { get; set; }
 
         /// <summary>
-        /// Job type.
+        /// Job type. Valid values: `StartNow`, `StartLater`.
         /// </summary>
         [Input("jobType")]
         public Input<string>? JobType { get; set; }
@@ -246,13 +246,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         }
 
         /// <summary>
-        /// Resource type.
+        /// Resource type. Valid values: `PHYSICALCONNECTION`.
         /// </summary>
         [Input("resourceType")]
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

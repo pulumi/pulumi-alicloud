@@ -318,8 +318,10 @@ class InstanceServerlessConfig(dict):
                  reserved_publish_capacity: Optional[_builtins.int] = None,
                  reserved_subscribe_capacity: Optional[_builtins.int] = None):
         """
-        :param _builtins.int reserved_publish_capacity: The reserved capacity for publishing messages. The minimum value is `60`.
-        :param _builtins.int reserved_subscribe_capacity: The reserved capacity for subscribing to message. The minimum value is `20`.
+        :param _builtins.int reserved_publish_capacity: The reserved capacity for publishing messages. The minimum value is `60`. If `spec_type` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
+        :param _builtins.int reserved_subscribe_capacity: The reserved capacity for subscribing to message. The minimum value is `20`. If `spec_type` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reserved_publish_capacity`.
+               
+               > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
         """
         if reserved_publish_capacity is not None:
             pulumi.set(__self__, "reserved_publish_capacity", reserved_publish_capacity)
@@ -330,7 +332,7 @@ class InstanceServerlessConfig(dict):
     @pulumi.getter(name="reservedPublishCapacity")
     def reserved_publish_capacity(self) -> Optional[_builtins.int]:
         """
-        The reserved capacity for publishing messages. The minimum value is `60`.
+        The reserved capacity for publishing messages. The minimum value is `60`. If `spec_type` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
         """
         return pulumi.get(self, "reserved_publish_capacity")
 
@@ -338,7 +340,9 @@ class InstanceServerlessConfig(dict):
     @pulumi.getter(name="reservedSubscribeCapacity")
     def reserved_subscribe_capacity(self) -> Optional[_builtins.int]:
         """
-        The reserved capacity for subscribing to message. The minimum value is `20`.
+        The reserved capacity for subscribing to message. The minimum value is `20`. If `spec_type` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reserved_publish_capacity`.
+
+        > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
         """
         return pulumi.get(self, "reserved_subscribe_capacity")
 

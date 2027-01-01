@@ -62,14 +62,14 @@ public final class AcceleratorSpareIpAttachmentState extends com.pulumi.resource
     }
 
     /**
-     * The status of the standby CNAME IP address.
+     * (String) The status of the standby CNAME IP address.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the standby CNAME IP address.
+     * @return (String) The status of the standby CNAME IP address.
      * 
      */
     public Optional<Output<String>> status() {
@@ -167,7 +167,7 @@ public final class AcceleratorSpareIpAttachmentState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the standby CNAME IP address.
+         * @param status (String) The status of the standby CNAME IP address.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class AcceleratorSpareIpAttachmentState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the standby CNAME IP address.
+         * @param status (String) The status of the standby CNAME IP address.
          * 
          * @return builder
          * 

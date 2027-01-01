@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
     public sealed class GetEventBusesBusResult
     {
         /// <summary>
-        /// The time of this bus was created.
+        /// (String) The time of this bus was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of event bus.
+        /// (String) The description of event bus.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The name of event bus.
+        /// (String) The name of event bus.
         /// </summary>
         public readonly string EventBusName;
         /// <summary>
-        /// The ID of the Event Bus. Its value is same as Queue Name.
+        /// (String) The ID of the Event Bus. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
 

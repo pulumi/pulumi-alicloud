@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayLoadBalancerPort {
     /**
-     * @return The port number of the load balancer listener.
+     * @return (Int) The port number of the load balancer listener.
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return The protocol of the load balancer listener.
+     * @return (String) The protocol of the load balancer listener.
      * 
      */
     private @Nullable String protocol;
 
     private GatewayLoadBalancerPort() {}
     /**
-     * @return The port number of the load balancer listener.
+     * @return (Int) The port number of the load balancer listener.
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The protocol of the load balancer listener.
+     * @return (String) The protocol of the load balancer listener.
      * 
      */
     public Optional<String> protocol() {

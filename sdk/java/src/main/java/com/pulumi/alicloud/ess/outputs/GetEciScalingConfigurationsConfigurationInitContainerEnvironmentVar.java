@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar {
     /**
-     * @return Field reference path.
+     * @return (String) Field reference path.
      * 
      */
     private String fieldRefFieldPath;
     /**
-     * @return Name of the environment variable.
+     * @return (String) Name of the environment variable.
      * 
      */
     private String key;
     /**
-     * @return Value of the environment variable.
+     * @return (String) Value of the environment variable.
      * 
      */
     private String value;
 
     private GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVar() {}
     /**
-     * @return Field reference path.
+     * @return (String) Field reference path.
      * 
      */
     public String fieldRefFieldPath() {
         return this.fieldRefFieldPath;
     }
     /**
-     * @return Name of the environment variable.
+     * @return (String) Name of the environment variable.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Value of the environment variable.
+     * @return (String) Value of the environment variable.
      * 
      */
     public String value() {

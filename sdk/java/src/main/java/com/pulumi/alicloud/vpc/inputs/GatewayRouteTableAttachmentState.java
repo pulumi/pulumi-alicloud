@@ -17,14 +17,14 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
     public static final GatewayRouteTableAttachmentState Empty = new GatewayRouteTableAttachmentState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -77,7 +77,7 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
     }
 
     /**
-     * The status of the IPv4 Gateway instance. Value:
+     * (String) The status of the IPv4 Gateway instance. Value:
      * - **Creating**: The function is being created.
      * - **Created**: Created and available.
      * - **Modifying**: is being modified.
@@ -90,7 +90,7 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the IPv4 Gateway instance. Value:
+     * @return (String) The status of the IPv4 Gateway instance. Value:
      * - **Creating**: The function is being created.
      * - **Created**: Created and available.
      * - **Modifying**: is being modified.
@@ -132,7 +132,7 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the IPv4 Gateway instance. Value:
+         * @param status (String) The status of the IPv4 Gateway instance. Value:
          * - **Creating**: The function is being created.
          * - **Created**: Created and available.
          * - **Modifying**: is being modified.
@@ -233,7 +233,7 @@ public final class GatewayRouteTableAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the IPv4 Gateway instance. Value:
+         * @param status (String) The status of the IPv4 Gateway instance. Value:
          * - **Creating**: The function is being created.
          * - **Created**: Created and available.
          * - **Modifying**: is being modified.

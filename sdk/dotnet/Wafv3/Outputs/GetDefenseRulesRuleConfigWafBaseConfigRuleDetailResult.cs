@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigWafBaseConfigRuleDetailResult
     {
         /// <summary>
-        /// Web core protection rule action.
+        /// (String) Web core protection rule action.
         /// </summary>
         public readonly string RuleAction;
         /// <summary>
-        /// The protection rule ID.
+        /// (String) The ID of the core Web protection rule.
         /// </summary>
         public readonly string RuleId;
         /// <summary>
-        /// Protection rule status.
+        /// (Int) The status of Web core protection rules.
         /// </summary>
         public readonly int RuleStatus;
 

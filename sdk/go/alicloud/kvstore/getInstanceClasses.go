@@ -78,24 +78,28 @@ type GetInstanceClassesArgs struct {
 	NodeType *string `pulumi:"nodeType"`
 	// File name where to save data source results (after running `pulumi up`).
 	OutputFile *string `pulumi:"outputFile"`
-	// It has been deprecated from 1.68.0.
+	// It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
 	//
 	// Deprecated: The parameter 'package_type' has been deprecated from 1.68.0.
 	PackageType *string `pulumi:"packageType"`
-	// It has been deprecated from 1.68.0.
+	// It has been deprecated from 1.68.0. Valid values: `standardPerformanceType`, `enhancePerformanceType`.
 	//
 	// Deprecated: The parameter 'performance_type' has been deprecated from 1.68.0.
 	PerformanceType *string `pulumi:"performanceType"`
-	// The type of the service. Valid values:
-	// * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-	// * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+	// The type of the service. Supported values:
+	// * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+	// * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+	// * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+	// * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+	// * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
 	ProductType *string `pulumi:"productType"`
 	// The Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance series type required by the user. Valid values: `enhancedPerformanceType` and `hybridStorage`.
 	SeriesType *string `pulumi:"seriesType"`
 	// The number of shard.Valid values: `1`, `2`, `4`, `8`, `16`, `32`, `64`, `128`, `256`.
-	ShardNumber *int    `pulumi:"shardNumber"`
-	SortedBy    *string `pulumi:"sortedBy"`
-	// It has been deprecated from 1.68.0.
+	ShardNumber *int `pulumi:"shardNumber"`
+	// The field used to sort the returned instance classes. Valid values: `Price`.
+	SortedBy *string `pulumi:"sortedBy"`
+	// It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
 	//
 	// Deprecated: The parameter 'storage_type' has been deprecated from 1.68.0.
 	StorageType *string `pulumi:"storageType"`
@@ -106,7 +110,7 @@ type GetInstanceClassesArgs struct {
 // A collection of values returned by getInstanceClasses.
 type GetInstanceClassesResult struct {
 	Architecture *string `pulumi:"architecture"`
-	// A list of KVStore available instance classes when the `sortedBy` is "Price". include:
+	// A list of KVStore available instance classes when the `sortedBy` is "Price".
 	Classes       []GetInstanceClassesClass `pulumi:"classes"`
 	EditionType   *string                   `pulumi:"editionType"`
 	Engine        *string                   `pulumi:"engine"`
@@ -114,7 +118,7 @@ type GetInstanceClassesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id                 string  `pulumi:"id"`
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// A list of KVStore available instance classes.
+	// (List) A list of KVStore available instance classes.
 	InstanceClasses []string `pulumi:"instanceClasses"`
 	NodeType        *string  `pulumi:"nodeType"`
 	OutputFile      *string  `pulumi:"outputFile"`
@@ -152,24 +156,28 @@ type GetInstanceClassesOutputArgs struct {
 	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
 	// File name where to save data source results (after running `pulumi up`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// It has been deprecated from 1.68.0.
+	// It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
 	//
 	// Deprecated: The parameter 'package_type' has been deprecated from 1.68.0.
 	PackageType pulumi.StringPtrInput `pulumi:"packageType"`
-	// It has been deprecated from 1.68.0.
+	// It has been deprecated from 1.68.0. Valid values: `standardPerformanceType`, `enhancePerformanceType`.
 	//
 	// Deprecated: The parameter 'performance_type' has been deprecated from 1.68.0.
 	PerformanceType pulumi.StringPtrInput `pulumi:"performanceType"`
-	// The type of the service. Valid values:
-	// * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-	// * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+	// The type of the service. Supported values:
+	// * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+	// * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+	// * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+	// * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+	// * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
 	ProductType pulumi.StringPtrInput `pulumi:"productType"`
 	// The Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance series type required by the user. Valid values: `enhancedPerformanceType` and `hybridStorage`.
 	SeriesType pulumi.StringPtrInput `pulumi:"seriesType"`
 	// The number of shard.Valid values: `1`, `2`, `4`, `8`, `16`, `32`, `64`, `128`, `256`.
-	ShardNumber pulumi.IntPtrInput    `pulumi:"shardNumber"`
-	SortedBy    pulumi.StringPtrInput `pulumi:"sortedBy"`
-	// It has been deprecated from 1.68.0.
+	ShardNumber pulumi.IntPtrInput `pulumi:"shardNumber"`
+	// The field used to sort the returned instance classes. Valid values: `Price`.
+	SortedBy pulumi.StringPtrInput `pulumi:"sortedBy"`
+	// It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
 	//
 	// Deprecated: The parameter 'storage_type' has been deprecated from 1.68.0.
 	StorageType pulumi.StringPtrInput `pulumi:"storageType"`
@@ -200,7 +208,7 @@ func (o GetInstanceClassesResultOutput) Architecture() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceClassesResult) *string { return v.Architecture }).(pulumi.StringPtrOutput)
 }
 
-// A list of KVStore available instance classes when the `sortedBy` is "Price". include:
+// A list of KVStore available instance classes when the `sortedBy` is "Price".
 func (o GetInstanceClassesResultOutput) Classes() GetInstanceClassesClassArrayOutput {
 	return o.ApplyT(func(v GetInstanceClassesResult) []GetInstanceClassesClass { return v.Classes }).(GetInstanceClassesClassArrayOutput)
 }
@@ -226,7 +234,7 @@ func (o GetInstanceClassesResultOutput) InstanceChargeType() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetInstanceClassesResult) *string { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// A list of KVStore available instance classes.
+// (List) A list of KVStore available instance classes.
 func (o GetInstanceClassesResultOutput) InstanceClasses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceClassesResult) []string { return v.InstanceClasses }).(pulumi.StringArrayOutput)
 }

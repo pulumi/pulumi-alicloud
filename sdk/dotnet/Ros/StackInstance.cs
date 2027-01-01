@@ -62,7 +62,6 @@ namespace Pulumi.AliCloud.Ros
     ///         OperationPreferences = "{\"FailureToleranceCount\": 1, \"MaxConcurrentCount\": 2}",
     ///         TimeoutInMinutes = "60",
     ///         OperationDescription = "tf-example",
-    ///         RetainStacks = true,
     ///         ParameterOverrides = new[]
     ///         {
     ///             new AliCloud.Ros.Inputs.StackInstanceParameterOverrideArgs
@@ -106,13 +105,15 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> OperationPreferences { get; private set; } = null!;
 
         /// <summary>
-        /// ParameterOverrides. See the following `Block ParameterOverrides`.
+        /// ParameterOverrides. See `ParameterOverrides` below.
         /// </summary>
         [Output("parameterOverrides")]
         public Output<ImmutableArray<Outputs.StackInstanceParameterOverride>> ParameterOverrides { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to retain the stack corresponding to the stack instance.Default value `False`. **NOTE:** When `RetainStacks` is `True`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+        /// Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `False`.
+        /// 
+        /// &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `RetainStacks` is `True`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
         /// </summary>
         [Output("retainStacks")]
         public Output<bool?> RetainStacks { get; private set; } = null!;
@@ -136,12 +137,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<string> StackInstanceRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-        /// * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-        /// * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-        /// * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-        /// * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-        /// * The create or update operation is not complete.
+        /// (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -222,7 +218,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.StackInstanceParameterOverrideArgs>? _parameterOverrides;
 
         /// <summary>
-        /// ParameterOverrides. See the following `Block ParameterOverrides`.
+        /// ParameterOverrides. See `ParameterOverrides` below.
         /// </summary>
         public InputList<Inputs.StackInstanceParameterOverrideArgs> ParameterOverrides
         {
@@ -235,7 +231,9 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// Specifies whether to retain the stack corresponding to the stack instance.Default value `False`. **NOTE:** When `RetainStacks` is `True`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+        /// Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `False`.
+        /// 
+        /// &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `RetainStacks` is `True`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
         /// </summary>
         [Input("retainStacks")]
         public Input<bool>? RetainStacks { get; set; }
@@ -292,7 +290,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.StackInstanceParameterOverrideGetArgs>? _parameterOverrides;
 
         /// <summary>
-        /// ParameterOverrides. See the following `Block ParameterOverrides`.
+        /// ParameterOverrides. See `ParameterOverrides` below.
         /// </summary>
         public InputList<Inputs.StackInstanceParameterOverrideGetArgs> ParameterOverrides
         {
@@ -305,7 +303,9 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// Specifies whether to retain the stack corresponding to the stack instance.Default value `False`. **NOTE:** When `RetainStacks` is `True`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+        /// Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `False`.
+        /// 
+        /// &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `RetainStacks` is `True`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
         /// </summary>
         [Input("retainStacks")]
         public Input<bool>? RetainStacks { get; set; }
@@ -329,12 +329,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? StackInstanceRegionId { get; set; }
 
         /// <summary>
-        /// The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-        /// * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-        /// * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-        /// * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-        /// * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-        /// * The create or update operation is not complete.
+        /// (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -105,13 +105,15 @@ namespace Pulumi.AliCloud.Cfg
     public partial class AggregateCompliancePack : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of compliance package name. **NOTE:** From version 1.145.0, `AggregateCompliancePackName` can be modified.
+        /// The name of compliance package name.
+        /// 
+        /// &gt; **NOTE:** From version 1.145.0, `AggregateCompliancePackName` can be modified.
         /// </summary>
         [Output("aggregateCompliancePackName")]
         public Output<string> AggregateCompliancePackName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the compliance package.
+        /// (String) The ID of the compliance package.
         /// </summary>
         [Output("aggregatorCompliancePackId")]
         public Output<string> AggregatorCompliancePackId { get; private set; } = null!;
@@ -129,13 +131,13 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> CompliancePackTemplateId { get; private set; } = null!;
 
         /// <summary>
-        /// A list of Config Rule IDs. See `ConfigRuleIds` below.
+        /// A list of Config Rule IDs. See `ConfigRuleIds` below. This parameter conflicts with `ConfigRules`.
         /// </summary>
         [Output("configRuleIds")]
         public Output<ImmutableArray<Outputs.AggregateCompliancePackConfigRuleId>> ConfigRuleIds { get; private set; } = null!;
 
         /// <summary>
-        /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
+        /// A list of Config Rules. See `ConfigRules` below. Use `ConfigRuleIds` instead. This parameter conflicts with `ConfigRuleIds`.
         /// </summary>
         [Output("configRules")]
         [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
@@ -154,7 +156,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<int> RiskLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Aggregate Compliance Pack.
+        /// (String) The status of the Aggregate Compliance Pack.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -206,7 +208,9 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class AggregateCompliancePackArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of compliance package name. **NOTE:** From version 1.145.0, `AggregateCompliancePackName` can be modified.
+        /// The name of compliance package name.
+        /// 
+        /// &gt; **NOTE:** From version 1.145.0, `AggregateCompliancePackName` can be modified.
         /// </summary>
         [Input("aggregateCompliancePackName", required: true)]
         public Input<string> AggregateCompliancePackName { get; set; } = null!;
@@ -227,7 +231,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.AggregateCompliancePackConfigRuleIdArgs>? _configRuleIds;
 
         /// <summary>
-        /// A list of Config Rule IDs. See `ConfigRuleIds` below.
+        /// A list of Config Rule IDs. See `ConfigRuleIds` below. This parameter conflicts with `ConfigRules`.
         /// </summary>
         public InputList<Inputs.AggregateCompliancePackConfigRuleIdArgs> ConfigRuleIds
         {
@@ -239,7 +243,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.AggregateCompliancePackConfigRuleArgs>? _configRules;
 
         /// <summary>
-        /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
+        /// A list of Config Rules. See `ConfigRules` below. Use `ConfigRuleIds` instead. This parameter conflicts with `ConfigRuleIds`.
         /// </summary>
         [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
         public InputList<Inputs.AggregateCompliancePackConfigRuleArgs> ConfigRules
@@ -269,13 +273,15 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class AggregateCompliancePackState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of compliance package name. **NOTE:** From version 1.145.0, `AggregateCompliancePackName` can be modified.
+        /// The name of compliance package name.
+        /// 
+        /// &gt; **NOTE:** From version 1.145.0, `AggregateCompliancePackName` can be modified.
         /// </summary>
         [Input("aggregateCompliancePackName")]
         public Input<string>? AggregateCompliancePackName { get; set; }
 
         /// <summary>
-        /// The ID of the compliance package.
+        /// (String) The ID of the compliance package.
         /// </summary>
         [Input("aggregatorCompliancePackId")]
         public Input<string>? AggregatorCompliancePackId { get; set; }
@@ -296,7 +302,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.AggregateCompliancePackConfigRuleIdGetArgs>? _configRuleIds;
 
         /// <summary>
-        /// A list of Config Rule IDs. See `ConfigRuleIds` below.
+        /// A list of Config Rule IDs. See `ConfigRuleIds` below. This parameter conflicts with `ConfigRules`.
         /// </summary>
         public InputList<Inputs.AggregateCompliancePackConfigRuleIdGetArgs> ConfigRuleIds
         {
@@ -308,7 +314,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.AggregateCompliancePackConfigRuleGetArgs>? _configRules;
 
         /// <summary>
-        /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
+        /// A list of Config Rules. See `ConfigRules` below. Use `ConfigRuleIds` instead. This parameter conflicts with `ConfigRuleIds`.
         /// </summary>
         [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
         public InputList<Inputs.AggregateCompliancePackConfigRuleGetArgs> ConfigRules
@@ -330,7 +336,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<int>? RiskLevel { get; set; }
 
         /// <summary>
-        /// The status of the Aggregate Compliance Pack.
+        /// (String) The status of the Aggregate Compliance Pack.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

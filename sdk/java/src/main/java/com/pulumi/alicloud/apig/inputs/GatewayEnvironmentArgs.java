@@ -16,14 +16,14 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
     public static final GatewayEnvironmentArgs Empty = new GatewayEnvironmentArgs();
 
     /**
-     * The alias of the environment.
+     * (String) The alias of the environment.
      * 
      */
     @Import(name="alias")
     private @Nullable Output<String> alias;
 
     /**
-     * @return The alias of the environment.
+     * @return (String) The alias of the environment.
      * 
      */
     public Optional<Output<String>> alias() {
@@ -31,14 +31,14 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the environment.
+     * (String) The ID of the environment.
      * 
      */
     @Import(name="environmentId")
     private @Nullable Output<String> environmentId;
 
     /**
-     * @return The ID of the environment.
+     * @return (String) The ID of the environment.
      * 
      */
     public Optional<Output<String>> environmentId() {
@@ -46,14 +46,14 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the availability zone for the gateway.
+     * (String) The name of the availability zone for the gateway.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public Optional<Output<String>> name() {
@@ -87,7 +87,7 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param alias The alias of the environment.
+         * @param alias (String) The alias of the environment.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param alias The alias of the environment.
+         * @param alias (String) The alias of the environment.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param environmentId The ID of the environment.
+         * @param environmentId (String) The ID of the environment.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param environmentId The ID of the environment.
+         * @param environmentId (String) The ID of the environment.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The name of the availability zone for the gateway.
+         * @param name (String) The name of the availability zone for the gateway.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class GatewayEnvironmentArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The name of the availability zone for the gateway.
+         * @param name (String) The name of the availability zone for the gateway.
          * 
          * @return builder
          * 

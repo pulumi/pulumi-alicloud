@@ -36,7 +36,9 @@ class DataLimitArgs:
         :param pulumi.Input[_builtins.int] audit_status: Whether to enable the log auditing feature. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] engine_type: The type of the database. Valid values: `MySQL`, `SQLServer`.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+               
+               > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the data asset.
         :param pulumi.Input[_builtins.str] password: The password that is used to connect to the database.
         :param pulumi.Input[_builtins.int] port: The port that is used to connect to the database.
@@ -115,7 +117,9 @@ class DataLimitArgs:
     @pulumi.getter(name="logStoreDay")
     def log_store_day(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+
+        > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         """
         return pulumi.get(self, "log_store_day")
 
@@ -203,7 +207,9 @@ class _DataLimitState:
         :param pulumi.Input[_builtins.int] audit_status: Whether to enable the log auditing feature. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] engine_type: The type of the database. Valid values: `MySQL`, `SQLServer`.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+               
+               > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the data asset.
         :param pulumi.Input[_builtins.str] password: The password that is used to connect to the database.
         :param pulumi.Input[_builtins.int] port: The port that is used to connect to the database.
@@ -272,7 +278,9 @@ class _DataLimitState:
     @pulumi.getter(name="logStoreDay")
     def log_store_day(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+
+        > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         """
         return pulumi.get(self, "log_store_day")
 
@@ -467,7 +475,9 @@ class DataLimit(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] audit_status: Whether to enable the log auditing feature. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] engine_type: The type of the database. Valid values: `MySQL`, `SQLServer`.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+               
+               > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the data asset.
         :param pulumi.Input[_builtins.str] password: The password that is used to connect to the database.
         :param pulumi.Input[_builtins.int] port: The port that is used to connect to the database.
@@ -649,7 +659,9 @@ class DataLimit(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] audit_status: Whether to enable the log auditing feature. Valid values: `0`, `1`.
         :param pulumi.Input[_builtins.str] engine_type: The type of the database. Valid values: `MySQL`, `SQLServer`.
         :param pulumi.Input[_builtins.str] lang: The lang.
-        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        :param pulumi.Input[_builtins.int] log_store_day: The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+               
+               > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the data asset.
         :param pulumi.Input[_builtins.str] password: The password that is used to connect to the database.
         :param pulumi.Input[_builtins.int] port: The port that is used to connect to the database.
@@ -727,7 +739,9 @@ class DataLimit(pulumi.CustomResource):
     @pulumi.getter(name="logStoreDay")
     def log_store_day(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
+        The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+
+        > **NOTE:** The`log_store_day` is valid when the `audit_status` is `1`.
         """
         return pulumi.get(self, "log_store_day")
 

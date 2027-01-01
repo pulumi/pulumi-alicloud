@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTemplateApplicationsResult {
     /**
-     * @return A list of Template Applications Entries. Each element contains the following attributes:
+     * @return A list of Template Applications Entries.
      * 
      */
     private List<GetTemplateApplicationsApplication> applications;
     /**
-     * @return The ID of the quota application batch.
+     * @return (String) The ID of the quota application batch.
      * 
      */
     private @Nullable String batchQuotaApplicationId;
@@ -30,37 +30,37 @@ public final class GetTemplateApplicationsResult {
      */
     private String id;
     /**
-     * @return A list of Template Applications IDs.
+     * @return (List) A list of Template Applications IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return Cloud service name abbreviation.&gt; For more information about cloud services that support quota centers, see Cloud services that support quota centers.
+     * @return (String) Cloud service name abbreviation.&gt; For more information about cloud services that support quota centers, see Cloud services that support quota centers.
      * 
      */
     private @Nullable String productCode;
     /**
-     * @return The quota ID.
+     * @return (String) The quota ID.
      * 
      */
     private @Nullable String quotaActionCode;
     /**
-     * @return The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
+     * @return (String) The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
      * 
      */
     private @Nullable String quotaCategory;
 
     private GetTemplateApplicationsResult() {}
     /**
-     * @return A list of Template Applications Entries. Each element contains the following attributes:
+     * @return A list of Template Applications Entries.
      * 
      */
     public List<GetTemplateApplicationsApplication> applications() {
         return this.applications;
     }
     /**
-     * @return The ID of the quota application batch.
+     * @return (String) The ID of the quota application batch.
      * 
      */
     public Optional<String> batchQuotaApplicationId() {
@@ -74,7 +74,7 @@ public final class GetTemplateApplicationsResult {
         return this.id;
     }
     /**
-     * @return A list of Template Applications IDs.
+     * @return (List) A list of Template Applications IDs.
      * 
      */
     public List<String> ids() {
@@ -84,21 +84,21 @@ public final class GetTemplateApplicationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Cloud service name abbreviation.&gt; For more information about cloud services that support quota centers, see Cloud services that support quota centers.
+     * @return (String) Cloud service name abbreviation.&gt; For more information about cloud services that support quota centers, see Cloud services that support quota centers.
      * 
      */
     public Optional<String> productCode() {
         return Optional.ofNullable(this.productCode);
     }
     /**
-     * @return The quota ID.
+     * @return (String) The quota ID.
      * 
      */
     public Optional<String> quotaActionCode() {
         return Optional.ofNullable(this.quotaActionCode);
     }
     /**
-     * @return The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
+     * @return (String) The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
      * 
      */
     public Optional<String> quotaCategory() {

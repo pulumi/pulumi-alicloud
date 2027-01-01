@@ -44,11 +44,19 @@ class GatewayBlockVolumeArgs:
         :param pulumi.Input[_builtins.str] protocol: The Protocol. Valid values: `iSCSI`.
         :param pulumi.Input[_builtins.str] cache_mode: The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
         :param pulumi.Input[_builtins.bool] chap_enabled: Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
-        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
-        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.int] chunk_size: The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
-        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
-        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`.
+               
+               > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path.
+               
+               > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether to enable SSL access your OSS Buckets. Default value: `true`.
         :param pulumi.Input[_builtins.bool] recovery: The recovery.
         :param pulumi.Input[_builtins.int] size: The Volume size. Valid values: `1` to `262144`. Unit: `Byte`.
@@ -167,7 +175,9 @@ class GatewayBlockVolumeArgs:
     @pulumi.getter(name="chapInPassword")
     def chap_in_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+
+        > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "chap_in_password")
 
@@ -179,7 +189,9 @@ class GatewayBlockVolumeArgs:
     @pulumi.getter(name="chapInUser")
     def chap_in_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+
+        > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "chap_in_user")
 
@@ -203,7 +215,9 @@ class GatewayBlockVolumeArgs:
     @pulumi.getter(name="isSourceDeletion")
     def is_source_deletion(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        Whether to delete the source data. Default value `true`.
+
+        > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
         """
         return pulumi.get(self, "is_source_deletion")
 
@@ -215,7 +229,9 @@ class GatewayBlockVolumeArgs:
     @pulumi.getter(name="localPath")
     def local_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        The Cache disk to local path.
+
+        > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "local_path")
 
@@ -285,21 +301,29 @@ class _GatewayBlockVolumeState:
 
         :param pulumi.Input[_builtins.str] cache_mode: The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
         :param pulumi.Input[_builtins.bool] chap_enabled: Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
-        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
-        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.int] chunk_size: The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
         :param pulumi.Input[_builtins.str] gateway_block_volume_name: The Block volume name. The name must be 1 to 32 characters in length, and can contain lower case letters and digits.
         :param pulumi.Input[_builtins.str] gateway_id: The Gateway ID.
-        :param pulumi.Input[_builtins.str] index_id: The ID of the index.
-        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
-        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] index_id: (String) The ID of the index.
+        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`.
+               
+               > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path.
+               
+               > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether to enable SSL access your OSS Buckets. Default value: `true`.
         :param pulumi.Input[_builtins.str] oss_endpoint: The endpoint of the OSS Bucket.
         :param pulumi.Input[_builtins.str] protocol: The Protocol. Valid values: `iSCSI`.
         :param pulumi.Input[_builtins.bool] recovery: The recovery.
         :param pulumi.Input[_builtins.int] size: The Volume size. Valid values: `1` to `262144`. Unit: `Byte`.
-        :param pulumi.Input[_builtins.str] status: The status of volume. Valid values:
+        :param pulumi.Input[_builtins.str] status: (String) The status of volume. Valid values:
         """
         if cache_mode is not None:
             pulumi.set(__self__, "cache_mode", cache_mode)
@@ -364,7 +388,9 @@ class _GatewayBlockVolumeState:
     @pulumi.getter(name="chapInPassword")
     def chap_in_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+
+        > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "chap_in_password")
 
@@ -376,7 +402,9 @@ class _GatewayBlockVolumeState:
     @pulumi.getter(name="chapInUser")
     def chap_in_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+
+        > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "chap_in_user")
 
@@ -424,7 +452,7 @@ class _GatewayBlockVolumeState:
     @pulumi.getter(name="indexId")
     def index_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the index.
+        (String) The ID of the index.
         """
         return pulumi.get(self, "index_id")
 
@@ -436,7 +464,9 @@ class _GatewayBlockVolumeState:
     @pulumi.getter(name="isSourceDeletion")
     def is_source_deletion(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        Whether to delete the source data. Default value `true`.
+
+        > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
         """
         return pulumi.get(self, "is_source_deletion")
 
@@ -448,7 +478,9 @@ class _GatewayBlockVolumeState:
     @pulumi.getter(name="localPath")
     def local_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        The Cache disk to local path.
+
+        > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "local_path")
 
@@ -532,7 +564,7 @@ class _GatewayBlockVolumeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of volume. Valid values:
+        (String) The status of volume. Valid values:
         """
         return pulumi.get(self, "status")
 
@@ -651,13 +683,21 @@ class GatewayBlockVolume(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cache_mode: The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
         :param pulumi.Input[_builtins.bool] chap_enabled: Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
-        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
-        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.int] chunk_size: The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
         :param pulumi.Input[_builtins.str] gateway_block_volume_name: The Block volume name. The name must be 1 to 32 characters in length, and can contain lower case letters and digits.
         :param pulumi.Input[_builtins.str] gateway_id: The Gateway ID.
-        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
-        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`.
+               
+               > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path.
+               
+               > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether to enable SSL access your OSS Buckets. Default value: `true`.
         :param pulumi.Input[_builtins.str] oss_endpoint: The endpoint of the OSS Bucket.
@@ -857,21 +897,29 @@ class GatewayBlockVolume(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cache_mode: The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
         :param pulumi.Input[_builtins.bool] chap_enabled: Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
-        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
-        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_password: The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] chap_in_user: The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+               
+               > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.int] chunk_size: The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
         :param pulumi.Input[_builtins.str] gateway_block_volume_name: The Block volume name. The name must be 1 to 32 characters in length, and can contain lower case letters and digits.
         :param pulumi.Input[_builtins.str] gateway_id: The Gateway ID.
-        :param pulumi.Input[_builtins.str] index_id: The ID of the index.
-        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
-        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        :param pulumi.Input[_builtins.str] index_id: (String) The ID of the index.
+        :param pulumi.Input[_builtins.bool] is_source_deletion: Whether to delete the source data. Default value `true`.
+               
+               > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        :param pulumi.Input[_builtins.str] local_path: The Cache disk to local path.
+               
+               > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether to enable SSL access your OSS Buckets. Default value: `true`.
         :param pulumi.Input[_builtins.str] oss_endpoint: The endpoint of the OSS Bucket.
         :param pulumi.Input[_builtins.str] protocol: The Protocol. Valid values: `iSCSI`.
         :param pulumi.Input[_builtins.bool] recovery: The recovery.
         :param pulumi.Input[_builtins.int] size: The Volume size. Valid values: `1` to `262144`. Unit: `Byte`.
-        :param pulumi.Input[_builtins.str] status: The status of volume. Valid values:
+        :param pulumi.Input[_builtins.str] status: (String) The status of volume. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -956,7 +1004,9 @@ class GatewayBlockVolume(pulumi.CustomResource):
     @pulumi.getter(name="chapInPassword")
     def chap_in_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+
+        > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "chap_in_password")
 
@@ -964,7 +1014,9 @@ class GatewayBlockVolume(pulumi.CustomResource):
     @pulumi.getter(name="chapInUser")
     def chap_in_user(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        The Inbound CHAP user. The `chap_in_user` must be 1 to 32 characters in length, and can contain letters and digits.
+
+        > **NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "chap_in_user")
 
@@ -996,7 +1048,7 @@ class GatewayBlockVolume(pulumi.CustomResource):
     @pulumi.getter(name="indexId")
     def index_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the index.
+        (String) The ID of the index.
         """
         return pulumi.get(self, "index_id")
 
@@ -1004,7 +1056,9 @@ class GatewayBlockVolume(pulumi.CustomResource):
     @pulumi.getter(name="isSourceDeletion")
     def is_source_deletion(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to delete the source data. Default value `true`. **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+        Whether to delete the source data. Default value `true`.
+
+        > **NOTE:** When `is_source_deletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
         """
         return pulumi.get(self, "is_source_deletion")
 
@@ -1012,7 +1066,9 @@ class GatewayBlockVolume(pulumi.CustomResource):
     @pulumi.getter(name="localPath")
     def local_path(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        The Cache disk to local path.
+
+        > **NOTE:** When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
         """
         return pulumi.get(self, "local_path")
 
@@ -1068,7 +1124,7 @@ class GatewayBlockVolume(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of volume. Valid values:
+        (String) The status of volume. Valid values:
         """
         return pulumi.get(self, "status")
 

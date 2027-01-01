@@ -15,6 +15,10 @@ public final class GetGlobalEventsStorageRegionResult {
      * 
      */
     private String id;
+    /**
+     * @return (String) Global Events Storage Region.
+     * 
+     */
     private String storageRegion;
 
     private GetGlobalEventsStorageRegionResult() {}
@@ -25,6 +29,10 @@ public final class GetGlobalEventsStorageRegionResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) Global Events Storage Region.
+     * 
+     */
     public String storageRegion() {
         return this.storageRegion;
     }

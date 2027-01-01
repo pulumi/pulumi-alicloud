@@ -58,23 +58,23 @@ import (
 //			}
 //			defaultPolicy, err := ram.NewPolicy(ctx, "default", &ram.PolicyArgs{
 //				PolicyName: pulumi.String("ram-policy-example"),
-//				PolicyDocument: pulumi.String(`\t\t\t{
+//				PolicyDocument: pulumi.String(`   {
+//	    \"Statement\": [
+//	     {
+//	     \"Action\": [
+//	     \"oss:ListObjects\",
+//	     \"oss:ListObjects\"
+//	       ],
+//	       \"Effect\": \"Deny\",
+//	       \"Resource\": [
+//	      \"acs:oss:*:*:mybucket\",
+//	      \"acs:oss:*:*:mybucket/*\"
+//	       ]
+//	     }
+//	      ],
+//	    \"Version\": \"1\"
+//	   }
 //
-// \t\t\t\t\"Statement\": [
-// \t\t\t\t {
-// \t\t\t\t\t\"Action\": [
-// \t\t\t\t\t\"oss:ListObjects\",
-// \t\t\t\t\t\"oss:ListObjects\"
-// \t\t\t  \t\t],
-// \t\t\t  \t\t\"Effect\": \"Deny\",
-// \t\t\t  \t\t\"Resource\": [
-// \t\t\t\t\t\t\"acs:oss:*:*:mybucket\",
-// \t\t\t\t\t\t\"acs:oss:*:*:mybucket/*\"
-// \t\t\t  \t\t]
-// \t\t\t\t }
-// \t\t  \t\t],
-// \t\t\t\t\"Version\": \"1\"
-// \t\t\t}
 // `),
 //
 //				Description: pulumi.String("this is a policy example"),
@@ -137,15 +137,15 @@ type GetUsersResult struct {
 	GroupName *string `pulumi:"groupName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of ram user IDs.
+	// (List) A list of ram user IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of ram user's name.
+	// (List) A list of ram user's name.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PolicyName *string  `pulumi:"policyName"`
 	PolicyType *string  `pulumi:"policyType"`
-	// A list of users. Each element contains the following attributes:
+	// A list of users.
 	Users []GetUsersUser `pulumi:"users"`
 }
 
@@ -198,7 +198,7 @@ func (o GetUsersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of ram user IDs.
+// (List) A list of ram user IDs.
 func (o GetUsersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUsersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -207,7 +207,7 @@ func (o GetUsersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUsersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ram user's name.
+// (List) A list of ram user's name.
 func (o GetUsersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUsersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -224,7 +224,7 @@ func (o GetUsersResultOutput) PolicyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUsersResult) *string { return v.PolicyType }).(pulumi.StringPtrOutput)
 }
 
-// A list of users. Each element contains the following attributes:
+// A list of users.
 func (o GetUsersResultOutput) Users() GetUsersUserArrayOutput {
 	return o.ApplyT(func(v GetUsersResult) []GetUsersUser { return v.Users }).(GetUsersUserArrayOutput)
 }

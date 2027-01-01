@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsNetworkInterfacePermissionsPermission {
     /**
-     * @return Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+     * @return (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
      * 
      */
     private String accountId;
     /**
-     * @return The ID of the Network Interface Permission.
+     * @return (String) The ID of the Network Interface Permission.
      * 
      */
     private String id;
@@ -26,36 +26,36 @@ public final class GetEcsNetworkInterfacePermissionsPermission {
      */
     private String networkInterfaceId;
     /**
-     * @return The ID of the Network Interface Permissions.
+     * @return (String) The ID of the Network Interface Permissions.
      * 
      */
     private String networkInterfacePermissionId;
     /**
-     * @return The permissions of the Network Interface.
+     * @return (String) The permissions of the Network Interface.
      * 
      */
     private String permission;
     /**
-     * @return Alibaba Cloud service name.
+     * @return (String) Alibaba Cloud service name.
      * 
      */
     private String serviceName;
     /**
-     * @return The Status of the Network Interface Permissions.
+     * @return The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
      * 
      */
     private String status;
 
     private GetEcsNetworkInterfacePermissionsPermission() {}
     /**
-     * @return Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+     * @return (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The ID of the Network Interface Permission.
+     * @return (String) The ID of the Network Interface Permission.
      * 
      */
     public String id() {
@@ -69,28 +69,28 @@ public final class GetEcsNetworkInterfacePermissionsPermission {
         return this.networkInterfaceId;
     }
     /**
-     * @return The ID of the Network Interface Permissions.
+     * @return (String) The ID of the Network Interface Permissions.
      * 
      */
     public String networkInterfacePermissionId() {
         return this.networkInterfacePermissionId;
     }
     /**
-     * @return The permissions of the Network Interface.
+     * @return (String) The permissions of the Network Interface.
      * 
      */
     public String permission() {
         return this.permission;
     }
     /**
-     * @return Alibaba Cloud service name.
+     * @return (String) Alibaba Cloud service name.
      * 
      */
     public String serviceName() {
         return this.serviceName;
     }
     /**
-     * @return The Status of the Network Interface Permissions.
+     * @return The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
      * 
      */
     public String status() {

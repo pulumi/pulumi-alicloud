@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetMainVersionsMainVersionResult
     {
         /// <summary>
-        /// A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+        /// (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
         /// </summary>
         public readonly ImmutableArray<string> ClusterTypes;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly string EmrVersion;
         /// <summary>
-        /// The image id of the emr cluster instance.
+        /// (String) The image id of the emr cluster instance.
         /// </summary>
         public readonly string ImageId;
 

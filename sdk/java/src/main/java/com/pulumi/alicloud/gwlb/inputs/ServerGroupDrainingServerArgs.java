@@ -16,14 +16,14 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
     public static final ServerGroupDrainingServerArgs Empty = new ServerGroupDrainingServerArgs();
 
     /**
-     * The backend server ID.
+     * (String) The backend server ID.
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
     /**
-     * @return The backend server ID.
+     * @return (String) The backend server ID.
      * 
      */
     public Optional<Output<String>> serverId() {
@@ -31,14 +31,14 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The IP address of the backend server.
+     * (String) The IP address of the backend server.
      * 
      */
     @Import(name="serverIp")
     private @Nullable Output<String> serverIp;
 
     /**
-     * @return The IP address of the backend server.
+     * @return (String) The IP address of the backend server.
      * 
      */
     public Optional<Output<String>> serverIp() {
@@ -46,14 +46,14 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+     * (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
      * 
      */
     @Import(name="serverType")
     private @Nullable Output<String> serverType;
 
     /**
-     * @return The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+     * @return (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
      * 
      */
     public Optional<Output<String>> serverType() {
@@ -61,14 +61,14 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Indicates the status of the backend server.
+     * (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Indicates the status of the backend server.
+     * @return (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -103,7 +103,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverId The backend server ID.
+         * @param serverId (String) The backend server ID.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverId The backend server ID.
+         * @param serverId (String) The backend server ID.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverIp The IP address of the backend server.
+         * @param serverIp (String) The IP address of the backend server.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverIp The IP address of the backend server.
+         * @param serverIp (String) The IP address of the backend server.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverType The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+         * @param serverType (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param serverType The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+         * @param serverType (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status Indicates the status of the backend server.
+         * @param status (String) The status of the backend server. Valid values: `Draining`, `Removing`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ServerGroupDrainingServerArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status Indicates the status of the backend server.
+         * @param status (String) The status of the backend server. Valid values: `Draining`, `Removing`.
          * 
          * @return builder
          * 

@@ -119,25 +119,25 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
     public partial class ClickHouseEnterpriseDbCluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Instance type.
+        /// (String) Instance type.
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method.
+        /// (String) The billing method.
         /// </summary>
         [Output("chargeType")]
         public Output<string> ChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// List of computing group IDs.
+        /// (List) List of computing group IDs.
         /// </summary>
         [Output("computingGroupIds")]
         public Output<ImmutableArray<string>> ComputingGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -155,13 +155,13 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Output<ImmutableArray<Outputs.ClickHouseEnterpriseDbClusterEndpoint>> Endpoints { get; private set; } = null!;
 
         /// <summary>
-        /// The minor version number of the cluster engine.
+        /// (String) The minor version number of the cluster engine.
         /// </summary>
         [Output("engineMinorVersion")]
         public Output<string> EngineMinorVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Network type of the instance.
+        /// (String) Network type of the instance.
         /// </summary>
         [Output("instanceNetworkType")]
         public Output<string> InstanceNetworkType { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Output<ImmutableArray<Outputs.ClickHouseEnterpriseDbClusterMultiZone>> MultiZones { get; private set; } = null!;
 
         /// <summary>
-        /// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        /// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         /// </summary>
         [Output("nodeCount")]
         public Output<int> NodeCount { get; private set; } = null!;
@@ -185,13 +185,13 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Output<int> NodeScaleMax { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        /// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         /// </summary>
         [Output("nodeScaleMin")]
         public Output<int> NodeScaleMin { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -215,25 +215,25 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Output<string> ScaleMin { get; private set; } = null!;
 
         /// <summary>
-        /// The instance status.
+        /// (String) Status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Pre-purchased storage capacity (GB).
+        /// (String) Pre-purchased storage capacity (GB).
         /// </summary>
         [Output("storageQuota")]
         public Output<string> StorageQuota { get; private set; } = null!;
 
         /// <summary>
-        /// The storage capacity.
+        /// (Int) The storage capacity.
         /// </summary>
         [Output("storageSize")]
         public Output<int> StorageSize { get; private set; } = null!;
 
         /// <summary>
-        /// The storage type.
+        /// (String) The storage type.
         /// </summary>
         [Output("storageType")]
         public Output<string> StorageType { get; private set; } = null!;
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         }
 
         /// <summary>
-        /// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        /// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         /// </summary>
         [Input("nodeCount")]
         public Input<int>? NodeCount { get; set; }
@@ -339,7 +339,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Input<int>? NodeScaleMax { get; set; }
 
         /// <summary>
-        /// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        /// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         /// </summary>
         [Input("nodeScaleMin")]
         public Input<int>? NodeScaleMin { get; set; }
@@ -401,13 +401,13 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
     public sealed class ClickHouseEnterpriseDbClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Instance type.
+        /// (String) Instance type.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The billing method.
+        /// (String) The billing method.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
@@ -416,7 +416,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         private InputList<string>? _computingGroupIds;
 
         /// <summary>
-        /// List of computing group IDs.
+        /// (List) List of computing group IDs.
         /// </summary>
         public InputList<string> ComputingGroupIds
         {
@@ -425,7 +425,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         }
 
         /// <summary>
-        /// The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -449,13 +449,13 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         }
 
         /// <summary>
-        /// The minor version number of the cluster engine.
+        /// (String) The minor version number of the cluster engine.
         /// </summary>
         [Input("engineMinorVersion")]
         public Input<string>? EngineMinorVersion { get; set; }
 
         /// <summary>
-        /// Network type of the instance.
+        /// (String) Network type of the instance.
         /// </summary>
         [Input("instanceNetworkType")]
         public Input<string>? InstanceNetworkType { get; set; }
@@ -473,7 +473,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         }
 
         /// <summary>
-        /// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+        /// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
         /// </summary>
         [Input("nodeCount")]
         public Input<int>? NodeCount { get; set; }
@@ -485,13 +485,13 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Input<int>? NodeScaleMax { get; set; }
 
         /// <summary>
-        /// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+        /// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
         /// </summary>
         [Input("nodeScaleMin")]
         public Input<int>? NodeScaleMin { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -515,25 +515,25 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Input<string>? ScaleMin { get; set; }
 
         /// <summary>
-        /// The instance status.
+        /// (String) Status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Pre-purchased storage capacity (GB).
+        /// (String) Pre-purchased storage capacity (GB).
         /// </summary>
         [Input("storageQuota")]
         public Input<string>? StorageQuota { get; set; }
 
         /// <summary>
-        /// The storage capacity.
+        /// (Int) The storage capacity.
         /// </summary>
         [Input("storageSize")]
         public Input<int>? StorageSize { get; set; }
 
         /// <summary>
-        /// The storage type.
+        /// (String) The storage type.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }

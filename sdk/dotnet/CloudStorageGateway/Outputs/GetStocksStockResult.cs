@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
     public sealed class GetStocksStockResult
     {
         /// <summary>
-        /// A list of available gateway class in this Zone ID.
+        /// (List) A list of available gateway class in this Zone ID.
         /// </summary>
         public readonly ImmutableArray<string> AvailableGatewayClasses;
         /// <summary>
-        /// The Zone ID.
+        /// (String) The Zone ID.
         /// </summary>
         public readonly string ZoneId;
 

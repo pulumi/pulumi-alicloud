@@ -88,14 +88,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/originRule:OriginRule")
 public class OriginRule extends com.pulumi.resources.CustomResource {
     /**
-     * Back-to-source rule configuration ID
+     * (Int) Back-to-source rule configuration ID
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return Back-to-source rule configuration ID
+     * @return (Int) Back-to-source rule configuration ID
      * 
      */
     public Output<Integer> configId() {
@@ -400,14 +400,14 @@ public class OriginRule extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {

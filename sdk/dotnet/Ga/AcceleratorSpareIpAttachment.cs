@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> SpareIp { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the standby CNAME IP address.
+        /// (String) The status of the standby CNAME IP address.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? SpareIp { get; set; }
 
         /// <summary>
-        /// The status of the standby CNAME IP address.
+        /// (String) The status of the standby CNAME IP address.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

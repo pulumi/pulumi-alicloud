@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Bypass { get; private set; } = null!;
 
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> RoutineName { get; private set; } = null!;
 
         /// <summary>
-        /// The rule content.
+        /// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `And`/`Or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         /// </summary>
         [Output("rule")]
         public Output<string> Rule { get; private set; } = null!;
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> RoutineName { get; set; } = null!;
 
         /// <summary>
-        /// The rule content.
+        /// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `And`/`Or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         /// </summary>
         [Input("rule", required: true)]
         public Input<string> Rule { get; set; } = null!;
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Bypass { get; set; }
 
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
@@ -281,7 +281,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? RoutineName { get; set; }
 
         /// <summary>
-        /// The rule content.
+        /// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `And`/`Or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
         /// </summary>
         [Input("rule")]
         public Input<string>? Rule { get; set; }

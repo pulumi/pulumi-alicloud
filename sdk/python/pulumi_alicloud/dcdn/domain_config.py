@@ -100,12 +100,12 @@ class _DomainConfigState:
         """
         Input properties used for looking up and filtering DomainConfig resources.
 
-        :param pulumi.Input[_builtins.str] config_id: The ID of the configuration.
+        :param pulumi.Input[_builtins.str] config_id: (String) The ID of the configuration.
         :param pulumi.Input[_builtins.str] domain_name: Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[Sequence[pulumi.Input['DomainConfigFunctionArgArgs']]] function_args: The args of the domain config. See `function_args` below.
         :param pulumi.Input[_builtins.str] function_name: The name of the domain config.
         :param pulumi.Input[_builtins.str] parent_id: By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
-        :param pulumi.Input[_builtins.str] status: The status of the Config.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Config.
         """
         if config_id is not None:
             pulumi.set(__self__, "config_id", config_id)
@@ -124,7 +124,7 @@ class _DomainConfigState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the configuration.
+        (String) The ID of the configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -184,7 +184,7 @@ class _DomainConfigState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Config.
+        (String) The status of the Config.
         """
         return pulumi.get(self, "status")
 
@@ -428,12 +428,12 @@ class DomainConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] config_id: The ID of the configuration.
+        :param pulumi.Input[_builtins.str] config_id: (String) The ID of the configuration.
         :param pulumi.Input[_builtins.str] domain_name: Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DomainConfigFunctionArgArgs', 'DomainConfigFunctionArgArgsDict', 'outputs.DomainConfigFunctionArg']]]] function_args: The args of the domain config. See `function_args` below.
         :param pulumi.Input[_builtins.str] function_name: The name of the domain config.
         :param pulumi.Input[_builtins.str] parent_id: By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
-        :param pulumi.Input[_builtins.str] status: The status of the Config.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Config.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -469,7 +469,7 @@ class DomainConfig(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the configuration.
+        (String) The ID of the configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -509,7 +509,7 @@ class DomainConfig(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Config.
+        (String) The status of the Config.
         """
         return pulumi.get(self, "status")
 

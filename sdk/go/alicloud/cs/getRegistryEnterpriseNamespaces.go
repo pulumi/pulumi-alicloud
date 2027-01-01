@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
 //
-// > **NOTE:** Available in v1.86.0+
+// > **NOTE:** Available since v1.86.0+
 //
 // ## Example Usage
 //
@@ -70,14 +70,14 @@ type GetRegistryEnterpriseNamespacesArgs struct {
 type GetRegistryEnterpriseNamespacesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
+	// (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
 	Ids []string `pulumi:"ids"`
-	// ID of Container Registry Enterprise Edition instance.
+	// (String) ID of Container Registry Enterprise Edition instance.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of namespace names.
+	// (List) A list of namespace names.
 	Names []string `pulumi:"names"`
-	// A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+	// A list of matched Container Registry Enterprise Edition namespaces.
 	Namespaces []GetRegistryEnterpriseNamespacesNamespace `pulumi:"namespaces"`
 	OutputFile *string                                    `pulumi:"outputFile"`
 }
@@ -123,12 +123,12 @@ func (o GetRegistryEnterpriseNamespacesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseNamespacesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
+// (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
 func (o GetRegistryEnterpriseNamespacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseNamespacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// ID of Container Registry Enterprise Edition instance.
+// (String) ID of Container Registry Enterprise Edition instance.
 func (o GetRegistryEnterpriseNamespacesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseNamespacesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -137,12 +137,12 @@ func (o GetRegistryEnterpriseNamespacesResultOutput) NameRegex() pulumi.StringPt
 	return o.ApplyT(func(v GetRegistryEnterpriseNamespacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of namespace names.
+// (List) A list of namespace names.
 func (o GetRegistryEnterpriseNamespacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseNamespacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+// A list of matched Container Registry Enterprise Edition namespaces.
 func (o GetRegistryEnterpriseNamespacesResultOutput) Namespaces() GetRegistryEnterpriseNamespacesNamespaceArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseNamespacesResult) []GetRegistryEnterpriseNamespacesNamespace {
 		return v.Namespaces

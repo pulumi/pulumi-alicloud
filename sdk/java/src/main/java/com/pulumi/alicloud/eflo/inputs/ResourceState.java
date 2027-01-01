@@ -78,14 +78,14 @@ public final class ResourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Resource.
+     * (String) The ID of the Resource.
      * 
      */
     @Import(name="resourceId")
     private @Nullable Output<String> resourceId;
 
     /**
-     * @return The ID of the Resource.
+     * @return (String) The ID of the Resource.
      * 
      */
     public Optional<Output<String>> resourceId() {
@@ -221,7 +221,7 @@ public final class ResourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceId The ID of the Resource.
+         * @param resourceId (String) The ID of the Resource.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class ResourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceId The ID of the Resource.
+         * @param resourceId (String) The ID of the Resource.
          * 
          * @return builder
          * 

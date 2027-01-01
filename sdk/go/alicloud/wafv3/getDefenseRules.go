@@ -211,19 +211,19 @@ type GetDefenseRulesArgs struct {
 
 // A collection of values returned by getDefenseRules.
 type GetDefenseRulesResult struct {
-	// The protection rule type.
+	// (String) The protection rule type.
 	DefenseType   *string `pulumi:"defenseType"`
 	EnableDetails *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Defense Rule IDs.
+	// (List) A list of Defense Rule IDs.
 	Ids        []string `pulumi:"ids"`
 	InstanceId string   `pulumi:"instanceId"`
 	OutputFile *string  `pulumi:"outputFile"`
 	Query      *string  `pulumi:"query"`
-	// The type of the rule.
+	// (String) The type of the rule.
 	RuleType *string `pulumi:"ruleType"`
-	// A list of Defense Rule Entries. Each element contains the following attributes:
+	// A list of Defense Rule Entries.
 	Rules []GetDefenseRulesRule `pulumi:"rules"`
 }
 
@@ -271,7 +271,7 @@ func (o GetDefenseRulesResultOutput) ToGetDefenseRulesResultOutputWithContext(ct
 	return o
 }
 
-// The protection rule type.
+// (String) The protection rule type.
 func (o GetDefenseRulesResultOutput) DefenseType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDefenseRulesResult) *string { return v.DefenseType }).(pulumi.StringPtrOutput)
 }
@@ -285,7 +285,7 @@ func (o GetDefenseRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Defense Rule IDs.
+// (List) A list of Defense Rule IDs.
 func (o GetDefenseRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -302,12 +302,12 @@ func (o GetDefenseRulesResultOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDefenseRulesResult) *string { return v.Query }).(pulumi.StringPtrOutput)
 }
 
-// The type of the rule.
+// (String) The type of the rule.
 func (o GetDefenseRulesResultOutput) RuleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDefenseRulesResult) *string { return v.RuleType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Defense Rule Entries. Each element contains the following attributes:
+// A list of Defense Rule Entries.
 func (o GetDefenseRulesResultOutput) Rules() GetDefenseRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesResult) []GetDefenseRulesRule { return v.Rules }).(GetDefenseRulesRuleArrayOutput)
 }

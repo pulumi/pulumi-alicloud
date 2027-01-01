@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPbrRouteEntriesResult {
     /**
-     * @return A list of VPN Pbr Route Entries. Each element contains the following attributes:
+     * @return A list of VPN Pbr Route Entries.
      * 
      */
     private List<GetPbrRouteEntriesEntry> entries;
@@ -27,14 +27,14 @@ public final class GetPbrRouteEntriesResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the vpn gateway.
+     * @return (String) The ID of the vpn gateway.
      * 
      */
     private String vpnGatewayId;
 
     private GetPbrRouteEntriesResult() {}
     /**
-     * @return A list of VPN Pbr Route Entries. Each element contains the following attributes:
+     * @return A list of VPN Pbr Route Entries.
      * 
      */
     public List<GetPbrRouteEntriesEntry> entries() {
@@ -54,7 +54,7 @@ public final class GetPbrRouteEntriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the vpn gateway.
+     * @return (String) The ID of the vpn gateway.
      * 
      */
     public String vpnGatewayId() {

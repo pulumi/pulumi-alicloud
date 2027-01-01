@@ -71,17 +71,18 @@ type GetAcceleratorsArgs struct {
 
 // A collection of values returned by getAccelerators.
 type GetAcceleratorsResult struct {
-	// A list of Ga Accelerators. Each element contains the following attributes:
-	Accelerators         []GetAcceleratorsAccelerator `pulumi:"accelerators"`
-	BandwidthBillingType *string                      `pulumi:"bandwidthBillingType"`
+	// A list of Ga Accelerators.
+	Accelerators []GetAcceleratorsAccelerator `pulumi:"accelerators"`
+	// (String) The bandwidth billing type of the GA instance.
+	BandwidthBillingType *string `pulumi:"bandwidthBillingType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Accelerator names.
+	// (List) A list of Accelerator names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the GA instance.
+	// (String) The status of the GA instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -125,11 +126,12 @@ func (o GetAcceleratorsResultOutput) ToGetAcceleratorsResultOutputWithContext(ct
 	return o
 }
 
-// A list of Ga Accelerators. Each element contains the following attributes:
+// A list of Ga Accelerators.
 func (o GetAcceleratorsResultOutput) Accelerators() GetAcceleratorsAcceleratorArrayOutput {
 	return o.ApplyT(func(v GetAcceleratorsResult) []GetAcceleratorsAccelerator { return v.Accelerators }).(GetAcceleratorsAcceleratorArrayOutput)
 }
 
+// (String) The bandwidth billing type of the GA instance.
 func (o GetAcceleratorsResultOutput) BandwidthBillingType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAcceleratorsResult) *string { return v.BandwidthBillingType }).(pulumi.StringPtrOutput)
 }
@@ -147,7 +149,7 @@ func (o GetAcceleratorsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAcceleratorsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Accelerator names.
+// (List) A list of Accelerator names.
 func (o GetAcceleratorsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAcceleratorsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -156,7 +158,7 @@ func (o GetAcceleratorsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAcceleratorsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the GA instance.
+// (String) The status of the GA instance.
 func (o GetAcceleratorsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAcceleratorsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

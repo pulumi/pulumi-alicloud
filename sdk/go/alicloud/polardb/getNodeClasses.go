@@ -56,13 +56,16 @@ func GetNodeClasses(ctx *pulumi.Context, args *GetNodeClassesArgs, opts ...pulum
 
 // A collection of arguments for invoking getNodeClasses.
 type GetNodeClassesArgs struct {
-	// The PolarDB node cluster series.
+	// The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
 	Category *string `pulumi:"category"`
-	// The PolarDB node class type by the user.
+	// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
 	DbNodeClass *string `pulumi:"dbNodeClass"`
-	// Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+	// Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType *string `pulumi:"dbType"`
-	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
 	DbVersion *string `pulumi:"dbVersion"`
 	// File name where to save data source results (after running `pulumi up`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -77,9 +80,9 @@ type GetNodeClassesArgs struct {
 // A collection of values returned by getNodeClasses.
 type GetNodeClassesResult struct {
 	Category *string `pulumi:"category"`
-	// A list of PolarDB node classes. Each element contains the following attributes:
+	// A list of PolarDB node classes.
 	Classes []GetNodeClassesClass `pulumi:"classes"`
-	// PolarDB node available class.
+	// (String) PolarDB node available class.
 	DbNodeClass *string `pulumi:"dbNodeClass"`
 	DbType      *string `pulumi:"dbType"`
 	DbVersion   *string `pulumi:"dbVersion"`
@@ -88,7 +91,7 @@ type GetNodeClassesResult struct {
 	OutputFile *string `pulumi:"outputFile"`
 	PayType    string  `pulumi:"payType"`
 	RegionId   *string `pulumi:"regionId"`
-	// The Zone to launch the PolarDB cluster.
+	// (String) The Zone to launch the PolarDB cluster.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -99,13 +102,16 @@ func GetNodeClassesOutput(ctx *pulumi.Context, args GetNodeClassesOutputArgs, op
 
 // A collection of arguments for invoking getNodeClasses.
 type GetNodeClassesOutputArgs struct {
-	// The PolarDB node cluster series.
+	// The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// The PolarDB node class type by the user.
+	// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
 	DbNodeClass pulumi.StringPtrInput `pulumi:"dbNodeClass"`
-	// Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+	// Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType pulumi.StringPtrInput `pulumi:"dbType"`
-	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
 	DbVersion pulumi.StringPtrInput `pulumi:"dbVersion"`
 	// File name where to save data source results (after running `pulumi up`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -140,12 +146,12 @@ func (o GetNodeClassesResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNodeClassesResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// A list of PolarDB node classes. Each element contains the following attributes:
+// A list of PolarDB node classes.
 func (o GetNodeClassesResultOutput) Classes() GetNodeClassesClassArrayOutput {
 	return o.ApplyT(func(v GetNodeClassesResult) []GetNodeClassesClass { return v.Classes }).(GetNodeClassesClassArrayOutput)
 }
 
-// PolarDB node available class.
+// (String) PolarDB node available class.
 func (o GetNodeClassesResultOutput) DbNodeClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNodeClassesResult) *string { return v.DbNodeClass }).(pulumi.StringPtrOutput)
 }
@@ -175,7 +181,7 @@ func (o GetNodeClassesResultOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNodeClassesResult) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// The Zone to launch the PolarDB cluster.
+// (String) The Zone to launch the PolarDB cluster.
 func (o GetNodeClassesResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNodeClassesResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

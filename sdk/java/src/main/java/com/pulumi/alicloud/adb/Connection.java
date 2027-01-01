@@ -114,14 +114,14 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.connectionPrefix;
     }
     /**
-     * Connection cluster string.
+     * (String) Connection cluster string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return Connection cluster string.
+     * @return (String) Connection cluster string.
      * 
      */
     public Output<String> connectionString() {
@@ -142,28 +142,28 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.dbClusterId;
     }
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     public Output<String> ipAddress() {
         return this.ipAddress;
     }
     /**
-     * Connection cluster port.
+     * (String) Connection cluster port.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return Connection cluster port.
+     * @return (String) Connection cluster port.
      * 
      */
     public Output<String> port() {

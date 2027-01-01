@@ -134,14 +134,14 @@ class _TransportLayerApplicationState:
         """
         Input properties used for looking up and filtering TransportLayerApplication resources.
 
-        :param pulumi.Input[_builtins.int] application_id: Layer 4 application ID.
+        :param pulumi.Input[_builtins.int] application_id: (Int) Layer 4 application ID.
         :param pulumi.Input[_builtins.str] cross_border_optimization: Whether to enable China mainland network access optimization, default is disabled. Value range:
         :param pulumi.Input[_builtins.str] ip_access_rule: IP access rule switch. When enabled, the WAF's IP access rules apply to the transport layer application.
         :param pulumi.Input[_builtins.str] ipv6: IPv6 switch.
         :param pulumi.Input[_builtins.str] record_name: Domain name of the transport layer application
         :param pulumi.Input[Sequence[pulumi.Input['TransportLayerApplicationRuleArgs']]] rules: The list of forwarding rules. Rule details. For each rule, other parameters are required except comments. See `rules` below.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.str] status: Status of the transport layer application, modification and deletion are not allowed.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the transport layer application, modification and deletion are not allowed.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -164,7 +164,7 @@ class _TransportLayerApplicationState:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Layer 4 application ID.
+        (Int) Layer 4 application ID.
         """
         return pulumi.get(self, "application_id")
 
@@ -248,7 +248,7 @@ class _TransportLayerApplicationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the transport layer application, modification and deletion are not allowed.
+        (String) Status of the transport layer application, modification and deletion are not allowed.
         """
         return pulumi.get(self, "status")
 
@@ -468,14 +468,14 @@ class TransportLayerApplication(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] application_id: Layer 4 application ID.
+        :param pulumi.Input[_builtins.int] application_id: (Int) Layer 4 application ID.
         :param pulumi.Input[_builtins.str] cross_border_optimization: Whether to enable China mainland network access optimization, default is disabled. Value range:
         :param pulumi.Input[_builtins.str] ip_access_rule: IP access rule switch. When enabled, the WAF's IP access rules apply to the transport layer application.
         :param pulumi.Input[_builtins.str] ipv6: IPv6 switch.
         :param pulumi.Input[_builtins.str] record_name: Domain name of the transport layer application
         :param pulumi.Input[Sequence[pulumi.Input[Union['TransportLayerApplicationRuleArgs', 'TransportLayerApplicationRuleArgsDict', 'outputs.TransportLayerApplicationRule']]]] rules: The list of forwarding rules. Rule details. For each rule, other parameters are required except comments. See `rules` below.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.str] status: Status of the transport layer application, modification and deletion are not allowed.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the transport layer application, modification and deletion are not allowed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -517,7 +517,7 @@ class TransportLayerApplication(pulumi.CustomResource):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Layer 4 application ID.
+        (Int) Layer 4 application ID.
         """
         return pulumi.get(self, "application_id")
 
@@ -573,7 +573,7 @@ class TransportLayerApplication(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of the transport layer application, modification and deletion are not allowed.
+        (String) Status of the transport layer application, modification and deletion are not allowed.
         """
         return pulumi.get(self, "status")
 

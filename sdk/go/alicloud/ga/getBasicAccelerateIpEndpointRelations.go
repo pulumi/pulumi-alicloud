@@ -68,25 +68,25 @@ type GetBasicAccelerateIpEndpointRelationsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getBasicAccelerateIpEndpointRelations.
 type GetBasicAccelerateIpEndpointRelationsResult struct {
-	// The ID of the Basic Accelerate IP.
+	// (String) The ID of the Basic Accelerate IP.
 	AccelerateIpId *string `pulumi:"accelerateIpId"`
-	// The ID of the Global Accelerator Basic Accelerator instance.
+	// (String) The ID of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The ID of the Basic Endpoint.
+	// (String) The ID of the Basic Endpoint.
 	EndpointId *string `pulumi:"endpointId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+	// A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
 	Relations []GetBasicAccelerateIpEndpointRelationsRelation `pulumi:"relations"`
-	// The status of the Basic Accelerate Ip Endpoint Relation.
+	// (String) The status of the Basic Accelerate Ip Endpoint Relation.
 	Status *string `pulumi:"status"`
 }
 
@@ -107,7 +107,7 @@ type GetBasicAccelerateIpEndpointRelationsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -130,17 +130,17 @@ func (o GetBasicAccelerateIpEndpointRelationsResultOutput) ToGetBasicAccelerateI
 	return o
 }
 
-// The ID of the Basic Accelerate IP.
+// (String) The ID of the Basic Accelerate IP.
 func (o GetBasicAccelerateIpEndpointRelationsResultOutput) AccelerateIpId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsResult) *string { return v.AccelerateIpId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Global Accelerator Basic Accelerator instance.
+// (String) The ID of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAccelerateIpEndpointRelationsResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Basic Endpoint.
+// (String) The ID of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsResultOutput) EndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsResult) *string { return v.EndpointId }).(pulumi.StringPtrOutput)
 }
@@ -158,14 +158,14 @@ func (o GetBasicAccelerateIpEndpointRelationsResultOutput) OutputFile() pulumi.S
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+// A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
 func (o GetBasicAccelerateIpEndpointRelationsResultOutput) Relations() GetBasicAccelerateIpEndpointRelationsRelationArrayOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsResult) []GetBasicAccelerateIpEndpointRelationsRelation {
 		return v.Relations
 	}).(GetBasicAccelerateIpEndpointRelationsRelationArrayOutput)
 }
 
-// The status of the Basic Accelerate Ip Endpoint Relation.
+// (String) The status of the Basic Accelerate Ip Endpoint Relation.
 func (o GetBasicAccelerateIpEndpointRelationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

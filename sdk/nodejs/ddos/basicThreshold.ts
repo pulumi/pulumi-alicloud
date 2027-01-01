@@ -135,11 +135,11 @@ export class BasicThreshold extends pulumi.CustomResource {
      */
     declare public readonly internetIp: pulumi.Output<string>;
     /**
-     * Maximum flow cleaning threshold. Unit: Mbps.
+     * (Int) Maximum flow cleaning threshold. Unit: Mbps.
      */
     declare public /*out*/ readonly maxBps: pulumi.Output<number>;
     /**
-     * The maximum number of messages cleaning threshold. Unit: pps.
+     * (Int) The maximum number of messages cleaning threshold. Unit: pps.
      */
     declare public /*out*/ readonly maxPps: pulumi.Output<number>;
     /**
@@ -218,11 +218,11 @@ export interface BasicThresholdState {
      */
     internetIp?: pulumi.Input<string | undefined>;
     /**
-     * Maximum flow cleaning threshold. Unit: Mbps.
+     * (Int) Maximum flow cleaning threshold. Unit: Mbps.
      */
     maxBps?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of messages cleaning threshold. Unit: pps.
+     * (Int) The maximum number of messages cleaning threshold. Unit: pps.
      */
     maxPps?: pulumi.Input<number | undefined>;
     /**

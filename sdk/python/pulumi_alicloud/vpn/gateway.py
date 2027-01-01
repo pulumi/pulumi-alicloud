@@ -47,20 +47,20 @@ class GatewayArgs:
         :param pulumi.Input[_builtins.bool] auto_propagate: Whether to automatically propagate the BGP route to the VPC. Value:  true: Propagate automatically.  false: does not propagate automatically.
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
-        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
+        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
-        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
-        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
+        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.int] ssl_connections: Maximum number of clients.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -182,7 +182,7 @@ class GatewayArgs:
     @pulumi.getter(name="enableIpsec")
     def enable_ipsec(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+        Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
         """
         return pulumi.get(self, "enable_ipsec")
 
@@ -194,7 +194,7 @@ class GatewayArgs:
     @pulumi.getter(name="enableSsl")
     def enable_ssl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -209,7 +209,7 @@ class GatewayArgs:
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+        . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -222,7 +222,7 @@ class GatewayArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -234,7 +234,7 @@ class GatewayArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+        The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
         """
         return pulumi.get(self, "network_type")
 
@@ -246,7 +246,7 @@ class GatewayArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+        Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -258,7 +258,7 @@ class GatewayArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         """
         return pulumi.get(self, "period")
 
@@ -318,7 +318,7 @@ class GatewayArgs:
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         """
         return pulumi.get(self, "vpn_type")
 
@@ -373,29 +373,29 @@ class _GatewayState:
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. Default value: `true`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_propagate: Whether to automatically propagate the BGP route to the VPC. Value:  true: Propagate automatically.  false: does not propagate automatically.
         :param pulumi.Input[_builtins.int] bandwidth: The Bandwidth specification of the VPN gateway. Unit: Mbps.  If you want to create a public VPN gateway, the value is 5, 10, 20, 50, 100, 200, 500, or 1000. If you want to create a private VPN gateway, the value is 200 or 1000.
-        :param pulumi.Input[_builtins.str] business_status: The business status of the VPN gateway.
-        :param pulumi.Input[_builtins.int] create_time: The time when the VPN gateway was created.
+        :param pulumi.Input[_builtins.str] business_status: (String) The business status of the VPN gateway.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the VPN gateway was created.
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
-        :param pulumi.Input[_builtins.str] disaster_recovery_internet_ip: The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        :param pulumi.Input[_builtins.str] disaster_recovery_internet_ip: (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
-        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
+        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
-        :param pulumi.Input[_builtins.str] internet_ip: The internet ip of the VPN.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
-        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
-        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
+        :param pulumi.Input[_builtins.str] internet_ip: (String) The internet ip of the VPN.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
+        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.int] ssl_connections: Maximum number of clients.
-        :param pulumi.Input[_builtins.str] ssl_vpn_internet_ip: The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] ssl_vpn_internet_ip: (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         if auto_pay is not None:
@@ -495,7 +495,7 @@ class _GatewayState:
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The business status of the VPN gateway.
+        (String) The business status of the VPN gateway.
         """
         return pulumi.get(self, "business_status")
 
@@ -507,7 +507,7 @@ class _GatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the VPN gateway was created.
+        (Int) The time when the VPN gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -531,7 +531,7 @@ class _GatewayState:
     @pulumi.getter(name="disasterRecoveryInternetIp")
     def disaster_recovery_internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         """
         return pulumi.get(self, "disaster_recovery_internet_ip")
 
@@ -555,7 +555,7 @@ class _GatewayState:
     @pulumi.getter(name="enableIpsec")
     def enable_ipsec(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+        Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
         """
         return pulumi.get(self, "enable_ipsec")
 
@@ -567,7 +567,7 @@ class _GatewayState:
     @pulumi.getter(name="enableSsl")
     def enable_ssl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -582,7 +582,7 @@ class _GatewayState:
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+        . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -594,7 +594,7 @@ class _GatewayState:
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internet ip of the VPN.
+        (String) The internet ip of the VPN.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -607,7 +607,7 @@ class _GatewayState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -619,7 +619,7 @@ class _GatewayState:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+        The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
         """
         return pulumi.get(self, "network_type")
 
@@ -631,7 +631,7 @@ class _GatewayState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+        Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -643,7 +643,7 @@ class _GatewayState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         """
         return pulumi.get(self, "period")
 
@@ -679,7 +679,7 @@ class _GatewayState:
     @pulumi.getter(name="sslVpnInternetIp")
     def ssl_vpn_internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
         """
         return pulumi.get(self, "ssl_vpn_internet_ip")
 
@@ -691,7 +691,7 @@ class _GatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -739,7 +739,7 @@ class _GatewayState:
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         """
         return pulumi.get(self, "vpn_type")
 
@@ -796,6 +796,8 @@ class Gateway(pulumi.CustomResource):
         For information about VPN gateway and how to use it, see [What is VPN gateway](https://www.alibabacloud.com/help/en/doc-detail/120365.html).
 
         > **NOTE:** Available since v1.13.0.
+
+        > **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -858,21 +860,21 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] bandwidth: The Bandwidth specification of the VPN gateway. Unit: Mbps.  If you want to create a public VPN gateway, the value is 5, 10, 20, 50, 100, 200, 500, or 1000. If you want to create a private VPN gateway, the value is 200 or 1000.
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
-        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
+        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
-        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
-        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
+        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.int] ssl_connections: Maximum number of clients.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         ...
@@ -891,6 +893,8 @@ class Gateway(pulumi.CustomResource):
         For information about VPN gateway and how to use it, see [What is VPN gateway](https://www.alibabacloud.com/help/en/doc-detail/120365.html).
 
         > **NOTE:** Available since v1.13.0.
+
+        > **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -1063,29 +1067,29 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. Default value: `true`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_propagate: Whether to automatically propagate the BGP route to the VPC. Value:  true: Propagate automatically.  false: does not propagate automatically.
         :param pulumi.Input[_builtins.int] bandwidth: The Bandwidth specification of the VPN gateway. Unit: Mbps.  If you want to create a public VPN gateway, the value is 5, 10, 20, 50, 100, 200, 500, or 1000. If you want to create a private VPN gateway, the value is 200 or 1000.
-        :param pulumi.Input[_builtins.str] business_status: The business status of the VPN gateway.
-        :param pulumi.Input[_builtins.int] create_time: The time when the VPN gateway was created.
+        :param pulumi.Input[_builtins.str] business_status: (String) The business status of the VPN gateway.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the VPN gateway was created.
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
-        :param pulumi.Input[_builtins.str] disaster_recovery_internet_ip: The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        :param pulumi.Input[_builtins.str] disaster_recovery_internet_ip: (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
-        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        :param pulumi.Input[_builtins.bool] enable_ipsec: Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
+        :param pulumi.Input[_builtins.bool] enable_ssl: Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
-        :param pulumi.Input[_builtins.str] internet_ip: The internet ip of the VPN.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
-        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
-        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
+        :param pulumi.Input[_builtins.str] internet_ip: (String) The internet ip of the VPN.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
+        :param pulumi.Input[_builtins.str] payment_type: Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.int] ssl_connections: Maximum number of clients.
-        :param pulumi.Input[_builtins.str] ssl_vpn_internet_ip: The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] ssl_vpn_internet_ip: (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        :param pulumi.Input[_builtins.str] vpn_type: The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1203,7 +1207,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The business status of the VPN gateway.
+        (String) The business status of the VPN gateway.
         """
         return pulumi.get(self, "business_status")
 
@@ -1211,7 +1215,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the VPN gateway was created.
+        (Int) The time when the VPN gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1227,7 +1231,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="disasterRecoveryInternetIp")
     def disaster_recovery_internet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         """
         return pulumi.get(self, "disaster_recovery_internet_ip")
 
@@ -1243,7 +1247,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="enableIpsec")
     def enable_ipsec(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+        Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
         """
         return pulumi.get(self, "enable_ipsec")
 
@@ -1251,7 +1255,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="enableSsl")
     def enable_ssl(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -1262,7 +1266,7 @@ class Gateway(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+        . Field `instance_charge_type` has been deprecated from provider version 1.216.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1270,7 +1274,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        The internet ip of the VPN.
+        (String) The internet ip of the VPN.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -1279,7 +1283,7 @@ class Gateway(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_gateway_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1287,7 +1291,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+        The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
         """
         return pulumi.get(self, "network_type")
 
@@ -1295,7 +1299,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+        Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1303,7 +1307,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         """
         return pulumi.get(self, "period")
 
@@ -1327,7 +1331,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="sslVpnInternetIp")
     def ssl_vpn_internet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
         """
         return pulumi.get(self, "ssl_vpn_internet_ip")
 
@@ -1335,7 +1339,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1367,7 +1371,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         """
         return pulumi.get(self, "vpn_type")
 

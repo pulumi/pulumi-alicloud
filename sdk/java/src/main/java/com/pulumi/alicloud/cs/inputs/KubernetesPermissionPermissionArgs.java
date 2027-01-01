@@ -63,14 +63,14 @@ public final class KubernetesPermissionPermissionArgs extends com.pulumi.resourc
     }
 
     /**
-     * The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+     * The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+     * @return The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
      * 
      */
     public Optional<Output<String>> namespace() {
@@ -200,7 +200,7 @@ public final class KubernetesPermissionPermissionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param namespace The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+         * @param namespace The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class KubernetesPermissionPermissionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param namespace The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+         * @param namespace The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
          * 
          * @return builder
          * 

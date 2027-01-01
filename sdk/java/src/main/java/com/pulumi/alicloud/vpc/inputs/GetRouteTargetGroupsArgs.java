@@ -98,6 +98,7 @@ public final class GetRouteTargetGroupsArgs extends com.pulumi.resources.InvokeA
     /**
      * The member list of the route target group.
      * In active/standby mode, the following restrictions apply to route target group members:
+     * 
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      * 
@@ -108,6 +109,7 @@ public final class GetRouteTargetGroupsArgs extends com.pulumi.resources.InvokeA
     /**
      * @return The member list of the route target group.
      * In active/standby mode, the following restrictions apply to route target group members:
+     * 
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      * 
@@ -297,6 +299,7 @@ public final class GetRouteTargetGroupsArgs extends com.pulumi.resources.InvokeA
         /**
          * @param routeTargetMemberLists The member list of the route target group.
          * In active/standby mode, the following restrictions apply to route target group members:
+         * 
          * 1. The route target group must contain exactly two members.
          * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
          * 
@@ -311,6 +314,7 @@ public final class GetRouteTargetGroupsArgs extends com.pulumi.resources.InvokeA
         /**
          * @param routeTargetMemberLists The member list of the route target group.
          * In active/standby mode, the following restrictions apply to route target group members:
+         * 
          * 1. The route target group must contain exactly two members.
          * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
          * 
@@ -324,6 +328,7 @@ public final class GetRouteTargetGroupsArgs extends com.pulumi.resources.InvokeA
         /**
          * @param routeTargetMemberLists The member list of the route target group.
          * In active/standby mode, the following restrictions apply to route target group members:
+         * 
          * 1. The route target group must contain exactly two members.
          * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
          * 

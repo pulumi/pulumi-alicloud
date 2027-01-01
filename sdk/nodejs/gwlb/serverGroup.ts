@@ -148,7 +148,7 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly connectionDrainConfig: pulumi.Output<outputs.gwlb.ServerGroupConnectionDrainConfig>;
     /**
-     * The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+     * (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -210,7 +210,7 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly servers: pulumi.Output<outputs.gwlb.ServerGroupServer[] | undefined>;
     /**
-     * Indicates the status of the backend server.
+     * (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -289,7 +289,7 @@ export interface ServerGroupState {
      */
     connectionDrainConfig?: pulumi.Input<inputs.gwlb.ServerGroupConnectionDrainConfig | undefined>;
     /**
-     * The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+     * (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -351,7 +351,7 @@ export interface ServerGroupState {
      */
     servers?: pulumi.Input<pulumi.Input<inputs.gwlb.ServerGroupServer>[] | undefined>;
     /**
-     * Indicates the status of the backend server.
+     * (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

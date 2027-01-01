@@ -120,9 +120,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      * 
      */
     @Export(name="ciphersuiteGroup", refs={String.class}, tree="[0]")
@@ -130,23 +127,20 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      * 
      */
     public Output<Optional<String>> ciphersuiteGroup() {
         return Codegen.optional(this.ciphersuiteGroup);
     }
     /**
-     * ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+     * (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+     * @return (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
      * 
      */
     public Output<Integer> configId() {
@@ -154,8 +148,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     @Export(name="http2", refs={String.class}, tree="[0]")
@@ -163,8 +155,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     public Output<Optional<String>> http2() {
@@ -172,8 +162,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     @Export(name="http3", refs={String.class}, tree="[0]")
@@ -181,8 +169,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     public Output<Optional<String>> http3() {
@@ -190,8 +176,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Export(name="https", refs={String.class}, tree="[0]")
@@ -199,8 +183,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Output<Optional<String>> https() {
@@ -208,8 +190,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     @Export(name="ocspStapling", refs={String.class}, tree="[0]")
@@ -217,8 +197,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     public Output<Optional<String>> ocspStapling() {
@@ -226,8 +204,8 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
      * 
      */
     @Export(name="rule", refs={String.class}, tree="[0]")
@@ -235,8 +213,8 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
      * 
      */
     public Output<Optional<String>> rule() {
@@ -244,8 +222,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     @Export(name="ruleEnable", refs={String.class}, tree="[0]")
@@ -253,8 +229,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     public Output<Optional<String>> ruleEnable() {
@@ -289,14 +263,14 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
         return this.sequence;
     }
     /**
-     * Site ID, which can be obtained by calling the ListSites interface.
+     * Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      * 
      */
     @Export(name="siteId", refs={String.class}, tree="[0]")
     private Output<String> siteId;
 
     /**
-     * @return Site ID, which can be obtained by calling the ListSites interface.
+     * @return Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      * 
      */
     public Output<String> siteId() {
@@ -304,8 +278,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Export(name="tls10", refs={String.class}, tree="[0]")
@@ -313,8 +285,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Output<Optional<String>> tls10() {
@@ -322,8 +292,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Export(name="tls11", refs={String.class}, tree="[0]")
@@ -331,8 +299,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Output<Optional<String>> tls11() {
@@ -340,8 +306,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Export(name="tls12", refs={String.class}, tree="[0]")
@@ -349,8 +313,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Output<Optional<String>> tls12() {
@@ -358,8 +320,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
     }
     /**
      * Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Export(name="tls13", refs={String.class}, tree="[0]")
@@ -367,8 +327,6 @@ public class HttpsBasicConfiguration extends com.pulumi.resources.CustomResource
 
     /**
      * @return Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Output<Optional<String>> tls13() {

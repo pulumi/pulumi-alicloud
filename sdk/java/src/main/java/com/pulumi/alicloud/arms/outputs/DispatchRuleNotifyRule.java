@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class DispatchRuleNotifyRule {
     /**
-     * @return The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+     * @return The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
      * 
      */
     private List<String> notifyChannels;
@@ -35,7 +35,7 @@ public final class DispatchRuleNotifyRule {
 
     private DispatchRuleNotifyRule() {}
     /**
-     * @return The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+     * @return The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
      * 
      */
     public List<String> notifyChannels() {

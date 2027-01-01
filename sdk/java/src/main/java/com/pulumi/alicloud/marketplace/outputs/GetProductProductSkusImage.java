@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetProductProductSkusImage {
     /**
-     * @return The Ecs image id.
+     * @return (String) The Ecs image id.
      * 
      */
     private String imageId;
     /**
-     * @return The Ecs image display name.
+     * @return (String) The Ecs image display name.
      * 
      */
     private String imageName;
     /**
-     * @return The Ecs image region.
+     * @return (String) The Ecs image region.
      * 
      */
     private String regionId;
 
     private GetProductProductSkusImage() {}
     /**
-     * @return The Ecs image id.
+     * @return (String) The Ecs image id.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The Ecs image display name.
+     * @return (String) The Ecs image display name.
      * 
      */
     public String imageName() {
         return this.imageName;
     }
     /**
-     * @return The Ecs image region.
+     * @return (String) The Ecs image region.
      * 
      */
     public String regionId() {

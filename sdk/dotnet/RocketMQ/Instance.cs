@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.RocketMQ
     /// 
     /// &gt; **NOTE:** The number of instances in the same region cannot exceed 8. At present, the resource does not support region "mq-internet-access" and "ap-southeast-5".
     /// 
-    /// &gt; **NOTE:** Available in 1.51.0+
+    /// &gt; **NOTE:** Available since v1.51.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -68,13 +68,13 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        /// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         /// </summary>
         [Output("instanceStatus")]
         public Output<int> InstanceStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+        /// (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
         /// </summary>
         [Output("instanceType")]
         public Output<int> InstanceType { get; private set; } = null!;
@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Platinum edition instance expiration time.
+        /// (String) Platinum edition instance expiration time.
         /// </summary>
         [Output("releaseTime")]
         public Output<string> ReleaseTime { get; private set; } = null!;
@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<string?> Remark { get; private set; } = null!;
 
         /// <summary>
-        /// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        /// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -206,13 +206,13 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        /// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         /// </summary>
         [Input("instanceStatus")]
         public Input<int>? InstanceStatus { get; set; }
 
         /// <summary>
-        /// The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+        /// (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
         /// </summary>
         [Input("instanceType")]
         public Input<int>? InstanceType { get; set; }
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Platinum edition instance expiration time.
+        /// (String) Platinum edition instance expiration time.
         /// </summary>
         [Input("releaseTime")]
         public Input<string>? ReleaseTime { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        /// (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfigCompositeEscalation
     {
         /// <summary>
-        /// Trigger Condition List See `Escalations` below.
+        /// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `Escalations` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompositeEscalationEscalation> Escalations;
         /// <summary>
-        /// The logical relationship between multiple metrics
+        /// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         /// </summary>
         public readonly string? Relation;
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         public readonly string? Severity;
         /// <summary>
-        /// Consecutive Trigger Count
+        /// Consecutive trigger count.
         /// </summary>
         public readonly int? Times;
 

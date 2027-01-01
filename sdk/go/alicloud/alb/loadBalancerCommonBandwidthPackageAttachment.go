@@ -157,11 +157,11 @@ type LoadBalancerCommonBandwidthPackageAttachment struct {
 
 	// The ID of the bound shared bandwidth package.
 	BandwidthPackageId pulumi.StringOutput `pulumi:"bandwidthPackageId"`
-	// Whether to PreCheck this request only. Value:-**true**: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
+	// Whether to PreCheck this request only. Values: `true`: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned. `false` (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The ID of the applied server load balancer instance.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
+	// (String) The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -203,22 +203,22 @@ func GetLoadBalancerCommonBandwidthPackageAttachment(ctx *pulumi.Context,
 type loadBalancerCommonBandwidthPackageAttachmentState struct {
 	// The ID of the bound shared bandwidth package.
 	BandwidthPackageId *string `pulumi:"bandwidthPackageId"`
-	// Whether to PreCheck this request only. Value:-**true**: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
+	// Whether to PreCheck this request only. Values: `true`: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned. `false` (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
 	DryRun *bool `pulumi:"dryRun"`
 	// The ID of the applied server load balancer instance.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
+	// (String) The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
 	Status *string `pulumi:"status"`
 }
 
 type LoadBalancerCommonBandwidthPackageAttachmentState struct {
 	// The ID of the bound shared bandwidth package.
 	BandwidthPackageId pulumi.StringPtrInput
-	// Whether to PreCheck this request only. Value:-**true**: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
+	// Whether to PreCheck this request only. Values: `true`: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned. `false` (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
 	DryRun pulumi.BoolPtrInput
 	// The ID of the applied server load balancer instance.
 	LoadBalancerId pulumi.StringPtrInput
-	// The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
+	// (String) The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
 	Status pulumi.StringPtrInput
 }
 
@@ -235,7 +235,7 @@ func LoadBalancerCommonBandwidthPackageAttachmentExists(ctx *pulumi.Context,
 type loadBalancerCommonBandwidthPackageAttachmentArgs struct {
 	// The ID of the bound shared bandwidth package.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
-	// Whether to PreCheck this request only. Value:-**true**: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
+	// Whether to PreCheck this request only. Values: `true`: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned. `false` (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
 	DryRun *bool `pulumi:"dryRun"`
 	// The ID of the applied server load balancer instance.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
@@ -245,7 +245,7 @@ type loadBalancerCommonBandwidthPackageAttachmentArgs struct {
 type LoadBalancerCommonBandwidthPackageAttachmentArgs struct {
 	// The ID of the bound shared bandwidth package.
 	BandwidthPackageId pulumi.StringInput
-	// Whether to PreCheck this request only. Value:-**true**: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
+	// Whether to PreCheck this request only. Values: `true`: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned. `false` (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
 	DryRun pulumi.BoolPtrInput
 	// The ID of the applied server load balancer instance.
 	LoadBalancerId pulumi.StringInput
@@ -343,7 +343,7 @@ func (o LoadBalancerCommonBandwidthPackageAttachmentOutput) BandwidthPackageId()
 	return o.ApplyT(func(v *LoadBalancerCommonBandwidthPackageAttachment) pulumi.StringOutput { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// Whether to PreCheck this request only. Value:-**true**: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
+// Whether to PreCheck this request only. Values: `true`: sends a check request and does not bind the shared bandwidth package to the load balancing instance. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned. `false` (default): Sends a normal request, returns the HTTP 2xx status code after the check, and directly performs the operation.
 func (o LoadBalancerCommonBandwidthPackageAttachmentOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerCommonBandwidthPackageAttachment) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
@@ -353,7 +353,7 @@ func (o LoadBalancerCommonBandwidthPackageAttachmentOutput) LoadBalancerId() pul
 	return o.ApplyT(func(v *LoadBalancerCommonBandwidthPackageAttachment) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
+// (String) The status of the Application Load balancing instance. Value:-**Inactive**: Stopped, indicating that the instance listener will no longer forward traffic.-**Active**: running.-**Provisioning**: The project is being created.-**Configuring**: The configuration is being changed.-**CreateFailed**: The instance cannot be deleted without any charge.
 func (o LoadBalancerCommonBandwidthPackageAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerCommonBandwidthPackageAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

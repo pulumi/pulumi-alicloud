@@ -154,7 +154,7 @@ type Job struct {
 
 	// deploymentId
 	DeploymentId pulumi.StringPtrOutput `pulumi:"deploymentId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	JobId pulumi.StringOutput `pulumi:"jobId"`
 	// Local variables See `localVariables` below.
 	LocalVariables JobLocalVariableArrayOutput `pulumi:"localVariables"`
@@ -170,7 +170,7 @@ type Job struct {
 	RestoreStrategy JobRestoreStrategyPtrOutput `pulumi:"restoreStrategy"`
 	// job status See `status` below.
 	Status JobStatusOutput `pulumi:"status"`
-	// Job Stop Policy
+	// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 	//
 	// > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	StopStrategy pulumi.StringPtrOutput `pulumi:"stopStrategy"`
@@ -214,7 +214,7 @@ func GetJob(ctx *pulumi.Context,
 type jobState struct {
 	// deploymentId
 	DeploymentId *string `pulumi:"deploymentId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	JobId *string `pulumi:"jobId"`
 	// Local variables See `localVariables` below.
 	LocalVariables []JobLocalVariable `pulumi:"localVariables"`
@@ -230,7 +230,7 @@ type jobState struct {
 	RestoreStrategy *JobRestoreStrategy `pulumi:"restoreStrategy"`
 	// job status See `status` below.
 	Status *JobStatus `pulumi:"status"`
-	// Job Stop Policy
+	// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 	//
 	// > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	StopStrategy *string `pulumi:"stopStrategy"`
@@ -239,7 +239,7 @@ type jobState struct {
 type JobState struct {
 	// deploymentId
 	DeploymentId pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	JobId pulumi.StringPtrInput
 	// Local variables See `localVariables` below.
 	LocalVariables JobLocalVariableArrayInput
@@ -255,7 +255,7 @@ type JobState struct {
 	RestoreStrategy JobRestoreStrategyPtrInput
 	// job status See `status` below.
 	Status JobStatusPtrInput
-	// Job Stop Policy
+	// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 	//
 	// > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	StopStrategy pulumi.StringPtrInput
@@ -288,7 +288,7 @@ type jobArgs struct {
 	RestoreStrategy *JobRestoreStrategy `pulumi:"restoreStrategy"`
 	// job status See `status` below.
 	Status *JobStatus `pulumi:"status"`
-	// Job Stop Policy
+	// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 	//
 	// > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	StopStrategy *string `pulumi:"stopStrategy"`
@@ -312,7 +312,7 @@ type JobArgs struct {
 	RestoreStrategy JobRestoreStrategyPtrInput
 	// job status See `status` below.
 	Status JobStatusPtrInput
-	// Job Stop Policy
+	// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 	//
 	// > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	StopStrategy pulumi.StringPtrInput
@@ -410,7 +410,7 @@ func (o JobOutput) DeploymentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringPtrOutput { return v.DeploymentId }).(pulumi.StringPtrOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o JobOutput) JobId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringOutput { return v.JobId }).(pulumi.StringOutput)
 }
@@ -447,7 +447,7 @@ func (o JobOutput) Status() JobStatusOutput {
 	return o.ApplyT(func(v *Job) JobStatusOutput { return v.Status }).(JobStatusOutput)
 }
 
-// Job Stop Policy
+// Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 //
 // > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
 func (o JobOutput) StopStrategy() pulumi.StringPtrOutput {

@@ -16,7 +16,7 @@ import (
 //
 // For more information about how to use it, see [RocketMQ Topic Management API](https://www.alibabacloud.com/help/doc-detail/29591.html).
 //
-// > **NOTE:** Available in 1.53.0+
+// > **NOTE:** Available since v1.53.0+.
 //
 // ## Example Usage
 //
@@ -88,7 +88,7 @@ type Topic struct {
 
 	// ID of the ONS Instance that owns the topics.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
 	MessageType pulumi.IntOutput `pulumi:"messageType"`
 	// This attribute has been deprecated.
 	//
@@ -102,11 +102,11 @@ type Topic struct {
 	//
 	// > **NOTE:** At least one of `topicName` and `topic` should be set.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Replaced by `topicName` after version 1.97.0.
+	// Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
 	//
 	// Deprecated: Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
 	Topic pulumi.StringOutput `pulumi:"topic"`
-	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
 	TopicName pulumi.StringOutput `pulumi:"topicName"`
 }
 
@@ -148,7 +148,7 @@ func GetTopic(ctx *pulumi.Context,
 type topicState struct {
 	// ID of the ONS Instance that owns the topics.
 	InstanceId *string `pulumi:"instanceId"`
-	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
 	MessageType *int `pulumi:"messageType"`
 	// This attribute has been deprecated.
 	//
@@ -162,18 +162,18 @@ type topicState struct {
 	//
 	// > **NOTE:** At least one of `topicName` and `topic` should be set.
 	Tags map[string]string `pulumi:"tags"`
-	// Replaced by `topicName` after version 1.97.0.
+	// Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
 	//
 	// Deprecated: Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
 	Topic *string `pulumi:"topic"`
-	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
 	TopicName *string `pulumi:"topicName"`
 }
 
 type TopicState struct {
 	// ID of the ONS Instance that owns the topics.
 	InstanceId pulumi.StringPtrInput
-	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
 	MessageType pulumi.IntPtrInput
 	// This attribute has been deprecated.
 	//
@@ -187,11 +187,11 @@ type TopicState struct {
 	//
 	// > **NOTE:** At least one of `topicName` and `topic` should be set.
 	Tags pulumi.StringMapInput
-	// Replaced by `topicName` after version 1.97.0.
+	// Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
 	//
 	// Deprecated: Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
 	Topic pulumi.StringPtrInput
-	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
 	TopicName pulumi.StringPtrInput
 }
 
@@ -208,7 +208,7 @@ func TopicExists(ctx *pulumi.Context,
 type topicArgs struct {
 	// ID of the ONS Instance that owns the topics.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
 	MessageType int `pulumi:"messageType"`
 	// This attribute has been deprecated.
 	//
@@ -222,11 +222,11 @@ type topicArgs struct {
 	//
 	// > **NOTE:** At least one of `topicName` and `topic` should be set.
 	Tags map[string]string `pulumi:"tags"`
-	// Replaced by `topicName` after version 1.97.0.
+	// Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
 	//
 	// Deprecated: Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
 	Topic *string `pulumi:"topic"`
-	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
 	TopicName *string `pulumi:"topicName"`
 }
 
@@ -234,7 +234,7 @@ type topicArgs struct {
 type TopicArgs struct {
 	// ID of the ONS Instance that owns the topics.
 	InstanceId pulumi.StringInput
-	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+	// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
 	MessageType pulumi.IntInput
 	// This attribute has been deprecated.
 	//
@@ -248,11 +248,11 @@ type TopicArgs struct {
 	//
 	// > **NOTE:** At least one of `topicName` and `topic` should be set.
 	Tags pulumi.StringMapInput
-	// Replaced by `topicName` after version 1.97.0.
+	// Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
 	//
 	// Deprecated: Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
 	Topic pulumi.StringPtrInput
-	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+	// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
 	TopicName pulumi.StringPtrInput
 }
 
@@ -348,7 +348,7 @@ func (o TopicOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
 func (o TopicOutput) MessageType() pulumi.IntOutput {
 	return o.ApplyT(func(v *Topic) pulumi.IntOutput { return v.MessageType }).(pulumi.IntOutput)
 }
@@ -374,14 +374,14 @@ func (o TopicOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Replaced by `topicName` after version 1.97.0.
+// Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
 //
 // Deprecated: Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
 func (o TopicOutput) Topic() pulumi.StringOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringOutput { return v.Topic }).(pulumi.StringOutput)
 }
 
-// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
 func (o TopicOutput) TopicName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringOutput { return v.TopicName }).(pulumi.StringOutput)
 }

@@ -181,15 +181,15 @@ export class AScript extends pulumi.CustomResource {
      */
     declare public readonly listenerId: pulumi.Output<string>;
     /**
-     * Script execution location.
+     * Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      */
     declare public readonly position: pulumi.Output<string>;
     /**
-     * AScript script content.
+     * The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
      */
     declare public readonly scriptContent: pulumi.Output<string>;
     /**
-     * Script status
+     * (String) Script status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -273,15 +273,15 @@ export interface AScriptState {
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
-     * Script execution location.
+     * Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      */
     position?: pulumi.Input<string | undefined>;
     /**
-     * AScript script content.
+     * The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
      */
     scriptContent?: pulumi.Input<string | undefined>;
     /**
-     * Script status
+     * (String) Script status
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -315,11 +315,11 @@ export interface AScriptArgs {
      */
     listenerId: pulumi.Input<string>;
     /**
-     * Script execution location.
+     * Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      */
     position: pulumi.Input<string>;
     /**
-     * AScript script content.
+     * The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
      */
     scriptContent: pulumi.Input<string>;
 }

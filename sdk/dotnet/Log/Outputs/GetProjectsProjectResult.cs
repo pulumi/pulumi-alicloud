@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Log.Outputs
     public sealed class GetProjectsProjectResult
     {
         /// <summary>
-        /// The description of the project.
+        /// (String) The description of the project.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the project.
+        /// (String) The ID of the project.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The last modify time of project.
+        /// (String) The last modify time of project.
         /// </summary>
         public readonly string LastModifyTime;
         /// <summary>
-        /// The owner of project.
+        /// (String) The owner of project.
         /// </summary>
         public readonly string Owner;
         /// <summary>
-        /// The policy of project.
+        /// (String, Available in 1.198.0+) The policy of project.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// The name of the project.
+        /// (String) The name of the project.
         /// </summary>
         public readonly string ProjectName;
         /// <summary>
-        /// The region of project.
+        /// (String) The region of project.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// The status of project.
+        /// The status of log project. Valid values `Normal` and `Disable`.
         /// </summary>
         public readonly string Status;
 

@@ -20,12 +20,12 @@ public final class GetDefenseRulesRuleConfigTimeConfig {
      */
     private List<GetDefenseRulesRuleConfigTimeConfigTimePeriod> timePeriods;
     /**
-     * @return The effective period of the rule.
+     * @return (String) The effective period of the rule.
      * 
      */
     private String timeScope;
     /**
-     * @return The time zone in which the rule is effective.
+     * @return (Int) The time zone in which the rule is effective.
      * 
      */
     private Integer timeZone;
@@ -44,14 +44,14 @@ public final class GetDefenseRulesRuleConfigTimeConfig {
         return this.timePeriods;
     }
     /**
-     * @return The effective period of the rule.
+     * @return (String) The effective period of the rule.
      * 
      */
     public String timeScope() {
         return this.timeScope;
     }
     /**
-     * @return The time zone in which the rule is effective.
+     * @return (Int) The time zone in which the rule is effective.
      * 
      */
     public Integer timeZone() {

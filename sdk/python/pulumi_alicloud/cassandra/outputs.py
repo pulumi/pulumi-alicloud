@@ -33,14 +33,14 @@ class GetBackupPlansPlanResult(dict):
                  id: _builtins.str,
                  retention_period: _builtins.int):
         """
-        :param _builtins.bool active: Specifies whether to activate the backup plan.
-        :param _builtins.str backup_period: The backup cycle. Valid values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.
-        :param _builtins.str backup_time: The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
+        :param _builtins.bool active: (Bool) Specifies whether to activate the backup plan.
+        :param _builtins.str backup_period: (String) The backup cycle. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, and `Sunday`.
+        :param _builtins.str backup_time: (String) The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
         :param _builtins.str cluster_id: The ID of the cluster for the backup.
-        :param _builtins.str create_time: The time when the backup plan was created.
-        :param _builtins.str data_center_id: The ID of the data center for the backup in the cluster.
-        :param _builtins.str id: The ID of the Backup Plan.
-        :param _builtins.int retention_period: The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days.
+        :param _builtins.str create_time: (String) The time when the backup plan was created.
+        :param _builtins.str data_center_id: (String) The ID of the data center for the backup in the cluster.
+        :param _builtins.str id: (String) The ID of the Backup Plan.
+        :param _builtins.int retention_period: (Int) The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days.
         """
         pulumi.set(__self__, "active", active)
         pulumi.set(__self__, "backup_period", backup_period)
@@ -55,7 +55,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter
     def active(self) -> _builtins.bool:
         """
-        Specifies whether to activate the backup plan.
+        (Bool) Specifies whether to activate the backup plan.
         """
         return pulumi.get(self, "active")
 
@@ -63,7 +63,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupPeriod")
     def backup_period(self) -> _builtins.str:
         """
-        The backup cycle. Valid values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.
+        (String) The backup cycle. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, and `Sunday`.
         """
         return pulumi.get(self, "backup_period")
 
@@ -71,7 +71,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupTime")
     def backup_time(self) -> _builtins.str:
         """
-        The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
+        (String) The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
         """
         return pulumi.get(self, "backup_time")
 
@@ -87,7 +87,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the backup plan was created.
+        (String) The time when the backup plan was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -95,7 +95,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="dataCenterId")
     def data_center_id(self) -> _builtins.str:
         """
-        The ID of the data center for the backup in the cluster.
+        (String) The ID of the data center for the backup in the cluster.
         """
         return pulumi.get(self, "data_center_id")
 
@@ -103,7 +103,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Backup Plan.
+        (String) The ID of the Backup Plan.
         """
         return pulumi.get(self, "id")
 
@@ -111,7 +111,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> _builtins.int:
         """
-        The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days.
+        (Int) The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days.
         """
         return pulumi.get(self, "retention_period")
 
@@ -132,16 +132,17 @@ class GetClustersClusterResult(dict):
                  status: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str cluster_id: The ID of the Cassandra cluster.
-        :param _builtins.str cluster_name: The name of the Cassandra cluster.
-        :param _builtins.int data_center_count: The count of data centers
-        :param _builtins.str expire_time: The expire time of the cluster.
-        :param _builtins.str id: The ID of the Cassandra cluster.
-        :param _builtins.str lock_mode: The lock mode of the cluster.
-        :param _builtins.str major_version: The major version of the cluster.
-        :param _builtins.str minor_version: The minor version of the cluster.
-        :param _builtins.str pay_type: Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
-        :param _builtins.str status: Status of the cluster.
+        :param _builtins.str cluster_id: (String) The ID of the Cassandra cluster.
+        :param _builtins.str cluster_name: (String) The name of the Cassandra cluster.
+        :param _builtins.str created_time: (String) The created time of the cluster.
+        :param _builtins.int data_center_count: (Int) The count of data centers
+        :param _builtins.str expire_time: (String) The expire time of the cluster.
+        :param _builtins.str id: (String) The ID of the Cassandra cluster.
+        :param _builtins.str lock_mode: (String) The lock mode of the cluster.
+        :param _builtins.str major_version: (String) The major version of the cluster.
+        :param _builtins.str minor_version: (String) The minor version of the cluster.
+        :param _builtins.str pay_type: (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+        :param _builtins.str status: (String) Status of the cluster.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -162,7 +163,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Cassandra cluster.
+        (String) The ID of the Cassandra cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -170,20 +171,23 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The name of the Cassandra cluster.
+        (String) The name of the Cassandra cluster.
         """
         return pulumi.get(self, "cluster_name")
 
     @_builtins.property
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
+        """
+        (String) The created time of the cluster.
+        """
         return pulumi.get(self, "created_time")
 
     @_builtins.property
     @pulumi.getter(name="dataCenterCount")
     def data_center_count(self) -> _builtins.int:
         """
-        The count of data centers
+        (Int) The count of data centers
         """
         return pulumi.get(self, "data_center_count")
 
@@ -191,7 +195,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expire time of the cluster.
+        (String) The expire time of the cluster.
         """
         return pulumi.get(self, "expire_time")
 
@@ -199,7 +203,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Cassandra cluster.
+        (String) The ID of the Cassandra cluster.
         """
         return pulumi.get(self, "id")
 
@@ -207,7 +211,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock mode of the cluster.
+        (String) The lock mode of the cluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -215,7 +219,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="majorVersion")
     def major_version(self) -> _builtins.str:
         """
-        The major version of the cluster.
+        (String) The major version of the cluster.
         """
         return pulumi.get(self, "major_version")
 
@@ -223,7 +227,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="minorVersion")
     def minor_version(self) -> _builtins.str:
         """
-        The minor version of the cluster.
+        (String) The minor version of the cluster.
         """
         return pulumi.get(self, "minor_version")
 
@@ -231,7 +235,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="payType")
     def pay_type(self) -> _builtins.str:
         """
-        Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+        (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
         """
         return pulumi.get(self, "pay_type")
 
@@ -239,7 +243,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the cluster.
+        (String) Status of the cluster.
         """
         return pulumi.get(self, "status")
 
@@ -273,20 +277,21 @@ class GetDataCentersCenterResult(dict):
                  zone_id: _builtins.str):
         """
         :param _builtins.str cluster_id: The cluster id of dataCenters belongs to.
-        :param _builtins.str commodity_instance: The commodity ID of the Cassandra dataCenter.
-        :param _builtins.str data_center_id: The id of the Cassandra dataCenter.
-        :param _builtins.str data_center_name: The name of the Cassandra dataCenter.
-        :param _builtins.int disk_size: One node disk size, unit:GB.
-        :param _builtins.str disk_type: Cloud_ssd or cloud_efficiency.
-        :param _builtins.str expire_time: The expire time of the dataCenter.
-        :param _builtins.str instance_type: The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
-        :param _builtins.str lock_mode: The lock mode of the dataCenter.
-        :param _builtins.int node_count: The node count of dataCenter.
-        :param _builtins.str pay_type: Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
-        :param _builtins.str status: Status of the dataCenter.
-        :param _builtins.str vpc_id: VPC ID the dataCenter belongs to.
-        :param _builtins.str vswitch_id: VSwitch ID the dataCenter belongs to.
-        :param _builtins.str zone_id: Zone ID the dataCenter belongs to.
+        :param _builtins.str commodity_instance: (String) The commodity ID of the Cassandra dataCenter.
+        :param _builtins.str created_time: (String) The created time of the dataCenter.
+        :param _builtins.str data_center_id: (String) The id of the Cassandra dataCenter.
+        :param _builtins.str data_center_name: (String) The name of the Cassandra dataCenter.
+        :param _builtins.int disk_size: (Int) One node disk size, unit:GB.
+        :param _builtins.str disk_type: (String) `cloud_ssd` or `cloud_efficiency`.
+        :param _builtins.str expire_time: (String) The expire time of the dataCenter.
+        :param _builtins.str instance_type: (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+        :param _builtins.str lock_mode: (String) The lock mode of the dataCenter.
+        :param _builtins.int node_count: (Int) The node count of dataCenter.
+        :param _builtins.str pay_type: (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+        :param _builtins.str status: (String) Status of the dataCenter.
+        :param _builtins.str vpc_id: (String) VPC ID the dataCenter belongs to.
+        :param _builtins.str vswitch_id: (String) VSwitch ID the dataCenter belongs to.
+        :param _builtins.str zone_id: (String) Zone ID the dataCenter belongs to.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "commodity_instance", commodity_instance)
@@ -317,20 +322,23 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="commodityInstance")
     def commodity_instance(self) -> _builtins.str:
         """
-        The commodity ID of the Cassandra dataCenter.
+        (String) The commodity ID of the Cassandra dataCenter.
         """
         return pulumi.get(self, "commodity_instance")
 
     @_builtins.property
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
+        """
+        (String) The created time of the dataCenter.
+        """
         return pulumi.get(self, "created_time")
 
     @_builtins.property
     @pulumi.getter(name="dataCenterId")
     def data_center_id(self) -> _builtins.str:
         """
-        The id of the Cassandra dataCenter.
+        (String) The id of the Cassandra dataCenter.
         """
         return pulumi.get(self, "data_center_id")
 
@@ -338,7 +346,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="dataCenterName")
     def data_center_name(self) -> _builtins.str:
         """
-        The name of the Cassandra dataCenter.
+        (String) The name of the Cassandra dataCenter.
         """
         return pulumi.get(self, "data_center_name")
 
@@ -346,7 +354,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="diskSize")
     def disk_size(self) -> _builtins.int:
         """
-        One node disk size, unit:GB.
+        (Int) One node disk size, unit:GB.
         """
         return pulumi.get(self, "disk_size")
 
@@ -354,7 +362,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
         """
-        Cloud_ssd or cloud_efficiency.
+        (String) `cloud_ssd` or `cloud_efficiency`.
         """
         return pulumi.get(self, "disk_type")
 
@@ -362,7 +370,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expire time of the dataCenter.
+        (String) The expire time of the dataCenter.
         """
         return pulumi.get(self, "expire_time")
 
@@ -370,7 +378,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+        (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
         """
         return pulumi.get(self, "instance_type")
 
@@ -378,7 +386,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock mode of the dataCenter.
+        (String) The lock mode of the dataCenter.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -386,7 +394,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> _builtins.int:
         """
-        The node count of dataCenter.
+        (Int) The node count of dataCenter.
         """
         return pulumi.get(self, "node_count")
 
@@ -394,7 +402,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="payType")
     def pay_type(self) -> _builtins.str:
         """
-        Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+        (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
         """
         return pulumi.get(self, "pay_type")
 
@@ -402,7 +410,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the dataCenter.
+        (String) Status of the dataCenter.
         """
         return pulumi.get(self, "status")
 
@@ -410,7 +418,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        VPC ID the dataCenter belongs to.
+        (String) VPC ID the dataCenter belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -418,7 +426,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        VSwitch ID the dataCenter belongs to.
+        (String) VSwitch ID the dataCenter belongs to.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -426,7 +434,7 @@ class GetDataCentersCenterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        Zone ID the dataCenter belongs to.
+        (String) Zone ID the dataCenter belongs to.
         """
         return pulumi.get(self, "zone_id")
 
@@ -437,8 +445,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -447,7 +455,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -455,7 +463,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

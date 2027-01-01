@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> CidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the VPC was created.
+        /// (String) The time when the VPC was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> NetworkId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the vSwitch.
+        /// (String) The status of the vSwitch.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? CidrBlock { get; set; }
 
         /// <summary>
-        /// The time when the VPC was created.
+        /// (String) The time when the VPC was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? NetworkId { get; set; }
 
         /// <summary>
-        /// The status of the vSwitch.
+        /// (String) The status of the vSwitch.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -34,14 +34,14 @@ public final class DwResourceGroupState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Resource group creation time
+     * (Int) Resource group creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Resource group creation time
+     * @return (Int) Resource group creation time
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -184,14 +184,14 @@ public final class DwResourceGroupState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Resource group status:
+     * (String) Resource group status:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Resource group status:
+     * @return (String) Resource group status:
      * 
      */
     public Optional<Output<String>> status() {
@@ -271,7 +271,7 @@ public final class DwResourceGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime Resource group creation time
+         * @param createTime (Int) Resource group creation time
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class DwResourceGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime Resource group creation time
+         * @param createTime (Int) Resource group creation time
          * 
          * @return builder
          * 
@@ -481,7 +481,7 @@ public final class DwResourceGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Resource group status:
+         * @param status (String) Resource group status:
          * 
          * @return builder
          * 
@@ -492,7 +492,7 @@ public final class DwResourceGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Resource group status:
+         * @param status (String) Resource group status:
          * 
          * @return builder
          * 

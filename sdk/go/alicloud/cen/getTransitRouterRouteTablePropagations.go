@@ -25,8 +25,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cen"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/expressconnect"
-//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -39,15 +38,33 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := expressconnect.GetPhysicalConnections(ctx, &expressconnect.GetPhysicalConnectionsArgs{
-//				NameRegex: pulumi.StringRef("^preserved-NODELETING"),
-//			}, nil)
+//			_default, err := cen.GetTransitRouterAvailableResources(ctx, &cen.GetTransitRouterAvailableResourcesArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 1,
-//				Max: 2999,
+//			masterZone := _default.Resources[0].MasterZones[0]
+//			slaveZone := _default.Resources[0].SlaveZones[1]
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("192.168.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultMaster, err := vpc.NewSwitch(ctx, "default_master", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("192.168.1.0/24"),
+//				VpcId:       defaultNetwork.ID(),
+//				ZoneId:      pulumi.String(masterZone),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("192.168.2.0/24"),
+//				VpcId:       defaultNetwork.ID(),
+//				ZoneId:      pulumi.String(slaveZone),
 //			})
 //			if err != nil {
 //				return err
@@ -65,27 +82,22 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultVirtualBorderRouter, err := expressconnect.NewVirtualBorderRouter(ctx, "default", &expressconnect.VirtualBorderRouterArgs{
-//				LocalGatewayIp:          pulumi.String("10.0.0.1"),
-//				PeerGatewayIp:           pulumi.String("10.0.0.2"),
-//				PeeringSubnetMask:       pulumi.String("255.255.255.252"),
-//				PhysicalConnectionId:    pulumi.String(_default.Connections[0].Id),
-//				VirtualBorderRouterName: pulumi.String(name),
-//				VlanId:                  defaultInteger.Id,
-//				MinRxInterval:           pulumi.Int(1000),
-//				MinTxInterval:           pulumi.Int(1000),
-//				DetectMultiplier:        pulumi.Int(10),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultTransitRouterVbrAttachment, err := cen.NewTransitRouterVbrAttachment(ctx, "default", &cen.TransitRouterVbrAttachmentArgs{
+//			defaultTransitRouterVpcAttachment, err := cen.NewTransitRouterVpcAttachment(ctx, "default", &cen.TransitRouterVpcAttachmentArgs{
 //				CenId:                              defaultInstance.ID(),
+//				VpcId:                              defaultNetwork.ID(),
 //				TransitRouterId:                    defaultTransitRouter.TransitRouterId,
-//				VbrId:                              defaultVirtualBorderRouter.ID(),
-//				AutoPublishRouteEnabled:            pulumi.Bool(true),
 //				TransitRouterAttachmentName:        pulumi.String(name),
 //				TransitRouterAttachmentDescription: pulumi.String(name),
+//				ZoneMappings: cen.TransitRouterVpcAttachmentZoneMappingArray{
+//					&cen.TransitRouterVpcAttachmentZoneMappingArgs{
+//						VswitchId: defaultMaster.ID(),
+//						ZoneId:    pulumi.String(masterZone),
+//					},
+//					&cen.TransitRouterVpcAttachmentZoneMappingArgs{
+//						VswitchId: defaultSwitch.ID(),
+//						ZoneId:    pulumi.String(slaveZone),
+//					},
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -98,14 +110,16 @@ import (
 //				return err
 //			}
 //			defaultTransitRouterRouteTablePropagation, err := cen.NewTransitRouterRouteTablePropagation(ctx, "default", &cen.TransitRouterRouteTablePropagationArgs{
-//				TransitRouterAttachmentId: defaultTransitRouterVbrAttachment.TransitRouterAttachmentId,
+//				TransitRouterAttachmentId: defaultTransitRouterVpcAttachment.TransitRouterAttachmentId,
 //				TransitRouterRouteTableId: defaultTransitRouterRouteTable.TransitRouterRouteTableId,
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			ids := cen.GetTransitRouterRouteTablePropagationsOutput(ctx, cen.GetTransitRouterRouteTablePropagationsOutputArgs{
-//				TransitRouterRouteTableId: defaultTransitRouterRouteTablePropagation.TransitRouterRouteTableId,
+//				TransitRouterRouteTableId:           defaultTransitRouterRouteTablePropagation.TransitRouterRouteTableId,
+//				TransitRouterAttachmentResourceId:   defaultNetwork.ID(),
+//				TransitRouterAttachmentResourceType: pulumi.String("VPC"),
 //				Ids: pulumi.StringArray{
 //					defaultTransitRouterRouteTablePropagation.TransitRouterAttachmentId,
 //				},
@@ -138,6 +152,10 @@ type GetTransitRouterRouteTablePropagationsArgs struct {
 	Status *string `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
+	// The ID of the network instance.
+	TransitRouterAttachmentResourceId *string `pulumi:"transitRouterAttachmentResourceId"`
+	// The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterAttachmentResourceType *string `pulumi:"transitRouterAttachmentResourceType"`
 	// The ID of the route table of the Enterprise Edition transit router.
 	TransitRouterRouteTableId string `pulumi:"transitRouterRouteTableId"`
 }
@@ -148,13 +166,15 @@ type GetTransitRouterRouteTablePropagationsResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Transit Router Route Table Propagations. Each element contains the following attributes:
+	// A list of Transit Router Route Table Propagations.
 	Propagations []GetTransitRouterRouteTablePropagationsPropagation `pulumi:"propagations"`
-	// The status of the route learning correlation.
+	// (String) The status of the route learning correlation.
 	Status *string `pulumi:"status"`
-	// The ID of the network instance connection.
-	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
-	// The ID of the route table of the Enterprise Edition transit router.
+	// (String) The ID of the network instance connection.
+	TransitRouterAttachmentId           *string `pulumi:"transitRouterAttachmentId"`
+	TransitRouterAttachmentResourceId   *string `pulumi:"transitRouterAttachmentResourceId"`
+	TransitRouterAttachmentResourceType *string `pulumi:"transitRouterAttachmentResourceType"`
+	// (String) The ID of the route table of the Enterprise Edition transit router.
 	TransitRouterRouteTableId string `pulumi:"transitRouterRouteTableId"`
 }
 
@@ -173,6 +193,10 @@ type GetTransitRouterRouteTablePropagationsOutputArgs struct {
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId pulumi.StringPtrInput `pulumi:"transitRouterAttachmentId"`
+	// The ID of the network instance.
+	TransitRouterAttachmentResourceId pulumi.StringPtrInput `pulumi:"transitRouterAttachmentResourceId"`
+	// The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterAttachmentResourceType pulumi.StringPtrInput `pulumi:"transitRouterAttachmentResourceType"`
 	// The ID of the route table of the Enterprise Edition transit router.
 	TransitRouterRouteTableId pulumi.StringInput `pulumi:"transitRouterRouteTableId"`
 }
@@ -209,24 +233,36 @@ func (o GetTransitRouterRouteTablePropagationsResultOutput) OutputFile() pulumi.
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Router Route Table Propagations. Each element contains the following attributes:
+// A list of Transit Router Route Table Propagations.
 func (o GetTransitRouterRouteTablePropagationsResultOutput) Propagations() GetTransitRouterRouteTablePropagationsPropagationArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) []GetTransitRouterRouteTablePropagationsPropagation {
 		return v.Propagations
 	}).(GetTransitRouterRouteTablePropagationsPropagationArrayOutput)
 }
 
-// The status of the route learning correlation.
+// (String) The status of the route learning correlation.
 func (o GetTransitRouterRouteTablePropagationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the network instance connection.
+// (String) The ID of the network instance connection.
 func (o GetTransitRouterRouteTablePropagationsResultOutput) TransitRouterAttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the route table of the Enterprise Edition transit router.
+func (o GetTransitRouterRouteTablePropagationsResultOutput) TransitRouterAttachmentResourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) *string {
+		return v.TransitRouterAttachmentResourceId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o GetTransitRouterRouteTablePropagationsResultOutput) TransitRouterAttachmentResourceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) *string {
+		return v.TransitRouterAttachmentResourceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The ID of the route table of the Enterprise Edition transit router.
 func (o GetTransitRouterRouteTablePropagationsResultOutput) TransitRouterRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsResult) string { return v.TransitRouterRouteTableId }).(pulumi.StringOutput)
 }

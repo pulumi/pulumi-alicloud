@@ -27,7 +27,7 @@ class CommandArgs:
         """
         The set of arguments for constructing a Command resource.
 
-        :param pulumi.Input[_builtins.str] command_content: The Contents of the Script to Base64 Encoded Transmission.
+        :param pulumi.Input[_builtins.str] command_content: The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         :param pulumi.Input[_builtins.str] command_type: The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
         :param pulumi.Input[_builtins.str] desktop_id: The desktop id of the Desktop.
         :param pulumi.Input[_builtins.str] content_encoding: That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
@@ -45,7 +45,7 @@ class CommandArgs:
     @pulumi.getter(name="commandContent")
     def command_content(self) -> pulumi.Input[_builtins.str]:
         """
-        The Contents of the Script to Base64 Encoded Transmission.
+        The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         """
         return pulumi.get(self, "command_content")
 
@@ -114,11 +114,11 @@ class _CommandState:
         """
         Input properties used for looking up and filtering Command resources.
 
-        :param pulumi.Input[_builtins.str] command_content: The Contents of the Script to Base64 Encoded Transmission.
+        :param pulumi.Input[_builtins.str] command_content: The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         :param pulumi.Input[_builtins.str] command_type: The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
         :param pulumi.Input[_builtins.str] content_encoding: That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
         :param pulumi.Input[_builtins.str] desktop_id: The desktop id of the Desktop.
-        :param pulumi.Input[_builtins.str] status: Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+        :param pulumi.Input[_builtins.str] status: (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         :param pulumi.Input[_builtins.str] timeout: The timeout period for script execution the unit is seconds. Default to: `60`.
         """
         if command_content is not None:
@@ -138,7 +138,7 @@ class _CommandState:
     @pulumi.getter(name="commandContent")
     def command_content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Contents of the Script to Base64 Encoded Transmission.
+        The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         """
         return pulumi.get(self, "command_content")
 
@@ -186,7 +186,7 @@ class _CommandState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+        (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         """
         return pulumi.get(self, "status")
 
@@ -295,7 +295,7 @@ class Command(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] command_content: The Contents of the Script to Base64 Encoded Transmission.
+        :param pulumi.Input[_builtins.str] command_content: The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         :param pulumi.Input[_builtins.str] command_type: The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
         :param pulumi.Input[_builtins.str] content_encoding: That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
         :param pulumi.Input[_builtins.str] desktop_id: The desktop id of the Desktop.
@@ -445,11 +445,11 @@ class Command(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] command_content: The Contents of the Script to Base64 Encoded Transmission.
+        :param pulumi.Input[_builtins.str] command_content: The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         :param pulumi.Input[_builtins.str] command_type: The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
         :param pulumi.Input[_builtins.str] content_encoding: That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
         :param pulumi.Input[_builtins.str] desktop_id: The desktop id of the Desktop.
-        :param pulumi.Input[_builtins.str] status: Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+        :param pulumi.Input[_builtins.str] status: (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         :param pulumi.Input[_builtins.str] timeout: The timeout period for script execution the unit is seconds. Default to: `60`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -486,7 +486,7 @@ class Command(pulumi.CustomResource):
     @pulumi.getter(name="commandContent")
     def command_content(self) -> pulumi.Output[_builtins.str]:
         """
-        The Contents of the Script to Base64 Encoded Transmission.
+        The content of the script to run on the cloud desktop. The script type is specified by `command_type`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `content_encoding` to `Base64`; when `content_encoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `command_type` set to `RunBatScript` and `content_encoding` set to `PlainText`.
         """
         return pulumi.get(self, "command_content")
 
@@ -518,7 +518,7 @@ class Command(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+        (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         """
         return pulumi.get(self, "status")
 

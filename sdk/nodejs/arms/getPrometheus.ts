@@ -101,20 +101,20 @@ export interface GetPrometheusResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Prometheus names.
+     * (List) A list of Prometheus names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Prometheus. Each element contains the following attributes:
+     * A list of Prometheus.
      */
     readonly prometheis: outputs.arms.GetPrometheusPromethei[];
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The tag of the Prometheus.
+     * (Map) The tag of the Prometheus.
      */
     readonly tags?: {[key: string]: string};
 }

@@ -64,10 +64,7 @@ public final class RuleTargetParamListArgs extends com.pulumi.resources.Resource
     /**
      * The value of the event target parameter.
      * 
-     * &gt; **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-     * 
-     * In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = &#34;IsBase64Encode&#34;` and `value = &#34;false&#34;`.
-     * If you want to set `resourceKey = &#34;IsBase64Encode&#34;`, please avoid to set `value = &#34;false&#34;`.
+     * &gt; **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = &#34;Sync&#34;` and `DataFormat = &#34;Object&#34;` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
      * 
      */
     @Import(name="value")
@@ -76,10 +73,7 @@ public final class RuleTargetParamListArgs extends com.pulumi.resources.Resource
     /**
      * @return The value of the event target parameter.
      * 
-     * &gt; **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-     * 
-     * In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = &#34;IsBase64Encode&#34;` and `value = &#34;false&#34;`.
-     * If you want to set `resourceKey = &#34;IsBase64Encode&#34;`, please avoid to set `value = &#34;false&#34;`.
+     * &gt; **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = &#34;Sync&#34;` and `DataFormat = &#34;Object&#34;` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
      * 
      */
     public Optional<Output<String>> value() {
@@ -179,10 +173,7 @@ public final class RuleTargetParamListArgs extends com.pulumi.resources.Resource
         /**
          * @param value The value of the event target parameter.
          * 
-         * &gt; **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-         * 
-         * In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = &#34;IsBase64Encode&#34;` and `value = &#34;false&#34;`.
-         * If you want to set `resourceKey = &#34;IsBase64Encode&#34;`, please avoid to set `value = &#34;false&#34;`.
+         * &gt; **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = &#34;Sync&#34;` and `DataFormat = &#34;Object&#34;` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
          * 
          * @return builder
          * 
@@ -195,10 +186,7 @@ public final class RuleTargetParamListArgs extends com.pulumi.resources.Resource
         /**
          * @param value The value of the event target parameter.
          * 
-         * &gt; **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-         * 
-         * In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = &#34;IsBase64Encode&#34;` and `value = &#34;false&#34;`.
-         * If you want to set `resourceKey = &#34;IsBase64Encode&#34;`, please avoid to set `value = &#34;false&#34;`.
+         * &gt; **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = &#34;Sync&#34;` and `DataFormat = &#34;Object&#34;` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
          * 
          * @return builder
          * 

@@ -23,12 +23,12 @@ public final class GetBasicAcceleratorsAccelerator {
      */
     private String bandwidthBillingType;
     /**
-     * @return The id of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The id of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String basicAcceleratorId;
     /**
-     * @return The name of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The name of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String basicAcceleratorName;
@@ -38,52 +38,52 @@ public final class GetBasicAcceleratorsAccelerator {
      */
     private List<GetBasicAcceleratorsAcceleratorBasicBandwidthPackage> basicBandwidthPackages;
     /**
-     * @return The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+     * @return (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String basicEndpointGroupId;
     /**
-     * @return The ID of the acceleration region.
+     * @return (String) The ID of the acceleration region.
      * 
      */
     private String basicIpSetId;
     /**
-     * @return The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+     * @return (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
      * 
      */
     private Integer createTime;
     /**
-     * @return The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+     * @return The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
      * 
      */
     private List<GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage> crossDomainBandwidthPackages;
     /**
-     * @return The description of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The description of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String description;
     /**
-     * @return The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+     * @return (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
      * 
      */
     private Integer expiredTime;
     /**
-     * @return The id of the Global Accelerator Basic Accelerator.
+     * @return (String) The id of the Global Accelerator Basic Accelerator.
      * 
      */
     private String id;
     /**
-     * @return The billing method of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The billing method of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+     * @return (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+     * @return The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
      * 
      */
     private String status;
@@ -100,14 +100,14 @@ public final class GetBasicAcceleratorsAccelerator {
         return this.bandwidthBillingType;
     }
     /**
-     * @return The id of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The id of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String basicAcceleratorId() {
         return this.basicAcceleratorId;
     }
     /**
-     * @return The name of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The name of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String basicAcceleratorName() {
@@ -121,70 +121,70 @@ public final class GetBasicAcceleratorsAccelerator {
         return this.basicBandwidthPackages;
     }
     /**
-     * @return The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+     * @return (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String basicEndpointGroupId() {
         return this.basicEndpointGroupId;
     }
     /**
-     * @return The ID of the acceleration region.
+     * @return (String) The ID of the acceleration region.
      * 
      */
     public String basicIpSetId() {
         return this.basicIpSetId;
     }
     /**
-     * @return The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+     * @return (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+     * @return The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
      * 
      */
     public List<GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage> crossDomainBandwidthPackages() {
         return this.crossDomainBandwidthPackages;
     }
     /**
-     * @return The description of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The description of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+     * @return (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
      * 
      */
     public Integer expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The id of the Global Accelerator Basic Accelerator.
+     * @return (String) The id of the Global Accelerator Basic Accelerator.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The billing method of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The billing method of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+     * @return (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+     * @return The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
      * 
      */
     public String status() {

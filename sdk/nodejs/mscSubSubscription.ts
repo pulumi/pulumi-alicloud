@@ -77,18 +77,19 @@ export class MscSubSubscription extends pulumi.CustomResource {
     }
 
     /**
-     * The channel the Subscription.
+     * (String) The channel the Subscription.
      */
     declare public /*out*/ readonly channel: pulumi.Output<string>;
     /**
      * The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     *
+     * > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      */
     declare public readonly contactIds: pulumi.Output<string[]>;
     /**
-     * The description of the Subscription.
+     * (String) The description of the Subscription.
      */
     declare public /*out*/ readonly description: pulumi.Output<string>;
     /**
@@ -96,7 +97,9 @@ export class MscSubSubscription extends pulumi.CustomResource {
      */
     declare public readonly emailStatus: pulumi.Output<number | undefined>;
     /**
-     * The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * The name of the Subscription.
+     *
+     * > **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      */
     declare public readonly itemName: pulumi.Output<string>;
     /**
@@ -169,18 +172,19 @@ export class MscSubSubscription extends pulumi.CustomResource {
  */
 export interface MscSubSubscriptionState {
     /**
-     * The channel the Subscription.
+     * (String) The channel the Subscription.
      */
     channel?: pulumi.Input<string | undefined>;
     /**
      * The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     *
+     * > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      */
     contactIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The description of the Subscription.
+     * (String) The description of the Subscription.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -188,7 +192,9 @@ export interface MscSubSubscriptionState {
      */
     emailStatus?: pulumi.Input<number | undefined>;
     /**
-     * The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * The name of the Subscription.
+     *
+     * > **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      */
     itemName?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +225,8 @@ export interface MscSubSubscriptionState {
 export interface MscSubSubscriptionArgs {
     /**
      * The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     *
+     * > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      */
@@ -229,7 +236,9 @@ export interface MscSubSubscriptionArgs {
      */
     emailStatus?: pulumi.Input<number | undefined>;
     /**
-     * The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * The name of the Subscription.
+     *
+     * > **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      */
     itemName: pulumi.Input<string>;
     /**

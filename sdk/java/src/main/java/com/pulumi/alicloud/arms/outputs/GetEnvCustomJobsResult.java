@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnvCustomJobsResult {
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     private String environmentId;
@@ -26,13 +26,13 @@ public final class GetEnvCustomJobsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+     * @return A list of ARMS Env Custom Jobs.
      * 
      */
     private List<GetEnvCustomJobsJob> jobs;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ARMS Env Custom Job names.
+     * @return (List) A list of ARMS Env Custom Job names.
      * 
      */
     private List<String> names;
@@ -40,7 +40,7 @@ public final class GetEnvCustomJobsResult {
 
     private GetEnvCustomJobsResult() {}
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     public String environmentId() {
@@ -57,7 +57,7 @@ public final class GetEnvCustomJobsResult {
         return this.ids;
     }
     /**
-     * @return A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+     * @return A list of ARMS Env Custom Jobs.
      * 
      */
     public List<GetEnvCustomJobsJob> jobs() {
@@ -67,7 +67,7 @@ public final class GetEnvCustomJobsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ARMS Env Custom Job names.
+     * @return (List) A list of ARMS Env Custom Job names.
      * 
      */
     public List<String> names() {

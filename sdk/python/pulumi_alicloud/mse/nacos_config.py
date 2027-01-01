@@ -33,7 +33,7 @@ class NacosConfigArgs:
         """
         The set of arguments for constructing a NacosConfig resource.
 
-        :param pulumi.Input[_builtins.str] content: The content of the configuration.
+        :param pulumi.Input[_builtins.str] content: The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         :param pulumi.Input[_builtins.str] data_id: The ID of the data.
         :param pulumi.Input[_builtins.str] group: The ID of the group.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
@@ -41,7 +41,7 @@ class NacosConfigArgs:
         :param pulumi.Input[_builtins.str] app_name: The name of the application.
         :param pulumi.Input[_builtins.str] beta_ips: The list of IP addresses where the beta release of the configuration is performed.
         :param pulumi.Input[_builtins.str] desc: The description of the configuration.
-        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         :param pulumi.Input[_builtins.str] tags: The tags of the configuration.
         :param pulumi.Input[_builtins.str] type: The format of the configuration. Supported formats include TEXT, JSON, and XML.
         """
@@ -68,7 +68,7 @@ class NacosConfigArgs:
     @pulumi.getter
     def content(self) -> pulumi.Input[_builtins.str]:
         """
-        The content of the configuration.
+        The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         """
         return pulumi.get(self, "content")
 
@@ -164,7 +164,7 @@ class NacosConfigArgs:
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -218,13 +218,13 @@ class _NacosConfigState:
         :param pulumi.Input[_builtins.str] accept_language: The language type of the returned information. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] app_name: The name of the application.
         :param pulumi.Input[_builtins.str] beta_ips: The list of IP addresses where the beta release of the configuration is performed.
-        :param pulumi.Input[_builtins.str] content: The content of the configuration.
+        :param pulumi.Input[_builtins.str] content: The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         :param pulumi.Input[_builtins.str] data_id: The ID of the data.
         :param pulumi.Input[_builtins.str] desc: The description of the configuration.
-        :param pulumi.Input[_builtins.str] encrypted_data_key: The encryption key.
+        :param pulumi.Input[_builtins.str] encrypted_data_key: (String) The encryption key.
         :param pulumi.Input[_builtins.str] group: The ID of the group.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         :param pulumi.Input[_builtins.str] tags: The tags of the configuration.
         :param pulumi.Input[_builtins.str] type: The format of the configuration. Supported formats include TEXT, JSON, and XML.
         """
@@ -293,7 +293,7 @@ class _NacosConfigState:
     @pulumi.getter
     def content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content of the configuration.
+        The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         """
         return pulumi.get(self, "content")
 
@@ -329,7 +329,7 @@ class _NacosConfigState:
     @pulumi.getter(name="encryptedDataKey")
     def encrypted_data_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption key.
+        (String) The encryption key.
         """
         return pulumi.get(self, "encrypted_data_key")
 
@@ -365,7 +365,7 @@ class _NacosConfigState:
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -473,7 +473,8 @@ class NacosConfig(pulumi.CustomResource):
 
         Microservice Engine (MSE) Nacos Config can be imported using the id, e.g.
 
-        **Note**: If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\\\\\:", available since v1.243.0
+        > **NOTE:** If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\\\\\:", available since v1.243.0
+
         ```sh
         $ pulumi import alicloud:mse/nacosConfig:NacosConfig example <instance_id>:<namespace_id>:<data_id>:<group>
         ```
@@ -484,12 +485,12 @@ class NacosConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accept_language: The language type of the returned information. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] app_name: The name of the application.
         :param pulumi.Input[_builtins.str] beta_ips: The list of IP addresses where the beta release of the configuration is performed.
-        :param pulumi.Input[_builtins.str] content: The content of the configuration.
+        :param pulumi.Input[_builtins.str] content: The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         :param pulumi.Input[_builtins.str] data_id: The ID of the data.
         :param pulumi.Input[_builtins.str] desc: The description of the configuration.
         :param pulumi.Input[_builtins.str] group: The ID of the group.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         :param pulumi.Input[_builtins.str] tags: The tags of the configuration.
         :param pulumi.Input[_builtins.str] type: The format of the configuration. Supported formats include TEXT, JSON, and XML.
         """
@@ -556,7 +557,8 @@ class NacosConfig(pulumi.CustomResource):
 
         Microservice Engine (MSE) Nacos Config can be imported using the id, e.g.
 
-        **Note**: If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\\\\\:", available since v1.243.0
+        > **NOTE:** If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\\\\\:", available since v1.243.0
+
         ```sh
         $ pulumi import alicloud:mse/nacosConfig:NacosConfig example <instance_id>:<namespace_id>:<data_id>:<group>
         ```
@@ -649,13 +651,13 @@ class NacosConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accept_language: The language type of the returned information. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] app_name: The name of the application.
         :param pulumi.Input[_builtins.str] beta_ips: The list of IP addresses where the beta release of the configuration is performed.
-        :param pulumi.Input[_builtins.str] content: The content of the configuration.
+        :param pulumi.Input[_builtins.str] content: The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         :param pulumi.Input[_builtins.str] data_id: The ID of the data.
         :param pulumi.Input[_builtins.str] desc: The description of the configuration.
-        :param pulumi.Input[_builtins.str] encrypted_data_key: The encryption key.
+        :param pulumi.Input[_builtins.str] encrypted_data_key: (String) The encryption key.
         :param pulumi.Input[_builtins.str] group: The ID of the group.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         :param pulumi.Input[_builtins.str] tags: The tags of the configuration.
         :param pulumi.Input[_builtins.str] type: The format of the configuration. Supported formats include TEXT, JSON, and XML.
         """
@@ -735,7 +737,7 @@ class NacosConfig(pulumi.CustomResource):
     @pulumi.getter
     def content(self) -> pulumi.Output[_builtins.str]:
         """
-        The content of the configuration.
+        The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `data_id` and `group` within the specified `namespace_id` and `instance_id`, so `content` must match the format declared for that `type`.
         """
         return pulumi.get(self, "content")
 
@@ -759,7 +761,7 @@ class NacosConfig(pulumi.CustomResource):
     @pulumi.getter(name="encryptedDataKey")
     def encrypted_data_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The encryption key.
+        (String) The encryption key.
         """
         return pulumi.get(self, "encrypted_data_key")
 
@@ -783,7 +785,7 @@ class NacosConfig(pulumi.CustomResource):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         """
         return pulumi.get(self, "namespace_id")
 

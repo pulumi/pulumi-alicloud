@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class GetQuotaApplicationsApplicationResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ApplicationId;
         /// <summary>
-        /// The approve value.
+        /// (String) The approve value.
         /// </summary>
         public readonly string ApproveValue;
         /// <summary>
-        /// The audit reason.
+        /// (String) The audit reason.
         /// </summary>
         public readonly string AuditReason;
         /// <summary>
-        /// The desire value of the quota application.
+        /// (Float) The desire value of the quota application.
         /// </summary>
         public readonly double DesireValue;
         /// <summary>
-        /// The quota dimensions.
+        /// The quota dimensions. See `Dimensions` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetQuotaApplicationsApplicationDimensionResult> Dimensions;
         /// <summary>
-        /// The effective time.
+        /// (String) The effective time.
         /// </summary>
         public readonly string EffectiveTime;
         /// <summary>
-        /// The expire time.
+        /// (String) The expire time.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Application Info.
+        /// (String) The ID of the Application Info.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The notice type.
+        /// (Int) The notice type.
         /// </summary>
         public readonly int NoticeType;
         /// <summary>
@@ -54,27 +54,27 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
-        /// The ID of quota action..
+        /// The ID of quota action.
         /// </summary>
         public readonly string QuotaActionCode;
         /// <summary>
-        /// The description of the quota.
+        /// (String) The description of the quota.
         /// </summary>
         public readonly string QuotaDescription;
         /// <summary>
-        /// The name of the quota.
+        /// (String) The name of the quota.
         /// </summary>
         public readonly string QuotaName;
         /// <summary>
-        /// The quota unit.
+        /// (String) The quota unit.
         /// </summary>
         public readonly string QuotaUnit;
         /// <summary>
-        /// The reason of the quota application.
+        /// (String) The reason of the quota application.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// The status of the quota application.
+        /// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
         /// </summary>
         public readonly string Status;
 

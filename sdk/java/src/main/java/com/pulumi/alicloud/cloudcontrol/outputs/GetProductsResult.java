@@ -20,19 +20,19 @@ public final class GetProductsResult {
      */
     private String id;
     /**
-     * @return A list of Product IDs.
+     * @return (List) A list of Product IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Products.
+     * @return (List) A list of name of Products.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Product Entries. Each element contains the following attributes:
+     * @return A list of Product Entries.
      * 
      */
     private List<GetProductsProduct> products;
@@ -46,7 +46,7 @@ public final class GetProductsResult {
         return this.id;
     }
     /**
-     * @return A list of Product IDs.
+     * @return (List) A list of Product IDs.
      * 
      */
     public List<String> ids() {
@@ -56,7 +56,7 @@ public final class GetProductsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Products.
+     * @return (List) A list of name of Products.
      * 
      */
     public List<String> names() {
@@ -66,7 +66,7 @@ public final class GetProductsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Product Entries. Each element contains the following attributes:
+     * @return A list of Product Entries.
      * 
      */
     public List<GetProductsProduct> products() {

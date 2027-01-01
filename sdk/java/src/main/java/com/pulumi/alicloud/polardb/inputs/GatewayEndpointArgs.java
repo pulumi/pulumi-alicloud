@@ -17,14 +17,14 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
     public static final GatewayEndpointArgs Empty = new GatewayEndpointArgs();
 
     /**
-     * The endpoint address.
+     * (String) The endpoint address.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return The endpoint address.
+     * @return (String) The endpoint address.
      * 
      */
     public Optional<Output<String>> address() {
@@ -32,14 +32,14 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The endpoint ID.
+     * (String) The endpoint ID.
      * 
      */
     @Import(name="endpointId")
     private @Nullable Output<String> endpointId;
 
     /**
-     * @return The endpoint ID.
+     * @return (String) The endpoint ID.
      * 
      */
     public Optional<Output<String>> endpointId() {
@@ -47,14 +47,14 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The gateway ID.
+     * (String) The gateway ID.
      * 
      */
     @Import(name="gatewayId")
     private @Nullable Output<String> gatewayId;
 
     /**
-     * @return The gateway ID.
+     * @return (String) The gateway ID.
      * 
      */
     public Optional<Output<String>> gatewayId() {
@@ -62,14 +62,14 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The network type. Valid values: `Private`, `Public`.
+     * (String) The network type. Valid values: `Private`, `Public`.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type. Valid values: `Private`, `Public`.
+     * @return (String) The network type. Valid values: `Private`, `Public`.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -77,14 +77,14 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The endpoint port.
+     * (Int) The endpoint port.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The endpoint port.
+     * @return (Int) The endpoint port.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -92,14 +92,14 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The tunnel ID.
+     * (String) The tunnel ID.
      * 
      */
     @Import(name="tunnelId")
     private @Nullable Output<String> tunnelId;
 
     /**
-     * @return The tunnel ID.
+     * @return (String) The tunnel ID.
      * 
      */
     public Optional<Output<String>> tunnelId() {
@@ -152,7 +152,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param address The endpoint address.
+         * @param address (String) The endpoint address.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param address The endpoint address.
+         * @param address (String) The endpoint address.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endpointId The endpoint ID.
+         * @param endpointId (String) The endpoint ID.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endpointId The endpoint ID.
+         * @param endpointId (String) The endpoint ID.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param gatewayId The gateway ID.
+         * @param gatewayId (String) The gateway ID.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param gatewayId The gateway ID.
+         * @param gatewayId (String) The gateway ID.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param networkType The network type. Valid values: `Private`, `Public`.
+         * @param networkType (String) The network type. Valid values: `Private`, `Public`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param networkType The network type. Valid values: `Private`, `Public`.
+         * @param networkType (String) The network type. Valid values: `Private`, `Public`.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port The endpoint port.
+         * @param port (Int) The endpoint port.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port The endpoint port.
+         * @param port (Int) The endpoint port.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tunnelId The tunnel ID.
+         * @param tunnelId (String) The tunnel ID.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class GatewayEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tunnelId The tunnel ID.
+         * @param tunnelId (String) The tunnel ID.
          * 
          * @return builder
          * 

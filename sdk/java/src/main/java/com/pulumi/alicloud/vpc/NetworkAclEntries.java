@@ -125,6 +125,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Network Acl Entries can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:vpc/networkAclEntries:NetworkAclEntries example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:vpc/networkAclEntries:NetworkAclEntries")
 public class NetworkAclEntries extends com.pulumi.resources.CustomResource {

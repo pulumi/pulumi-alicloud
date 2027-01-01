@@ -16,14 +16,14 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
     public static final ClientCertificateState Empty = new ClientCertificateState();
 
     /**
-     * ClientCertificate Id
+     * (String) ClientCertificate Id
      * 
      */
     @Import(name="clientCertId")
     private @Nullable Output<String> clientCertId;
 
     /**
-     * @return ClientCertificate Id
+     * @return (String) ClientCertificate Id
      * 
      */
     public Optional<Output<String>> clientCertId() {
@@ -31,14 +31,14 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the certificate was created.
+     * @return (String) The time when the certificate was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -65,7 +65,9 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The private key algorithm type.
+     * The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -74,7 +76,9 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
     private @Nullable Output<String> pkeyType;
 
     /**
-     * @return The private key algorithm type.
+     * @return The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -163,7 +167,7 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param clientCertId ClientCertificate Id
+         * @param clientCertId (String) ClientCertificate Id
          * 
          * @return builder
          * 
@@ -174,7 +178,7 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param clientCertId ClientCertificate Id
+         * @param clientCertId (String) ClientCertificate Id
          * 
          * @return builder
          * 
@@ -184,7 +188,7 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The time when the certificate was created.
+         * @param createTime (String) The time when the certificate was created.
          * 
          * @return builder
          * 
@@ -195,7 +199,7 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The time when the certificate was created.
+         * @param createTime (String) The time when the certificate was created.
          * 
          * @return builder
          * 
@@ -230,7 +234,9 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param pkeyType The private key algorithm type.
+         * @param pkeyType The private key algorithm type. Required when `csr` is not provided. Supported values:
+         * - `RSA`: RSA algorithm.
+         * - `ECC`: ECC algorithm.
          * 
          * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
@@ -243,7 +249,9 @@ public final class ClientCertificateState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param pkeyType The private key algorithm type.
+         * @param pkeyType The private key algorithm type. Required when `csr` is not provided. Supported values:
+         * - `RSA`: RSA algorithm.
+         * - `ECC`: ECC algorithm.
          * 
          * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 

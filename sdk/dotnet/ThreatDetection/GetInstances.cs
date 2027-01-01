@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
         /// 
-        /// &gt; **NOTE:** Available in 1.199.0+
+        /// &gt; **NOTE:** Available since v1.199.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
         /// 
-        /// &gt; **NOTE:** Available in 1.199.0+
+        /// &gt; **NOTE:** Available since v1.199.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
         /// 
-        /// &gt; **NOTE:** Available in 1.199.0+
+        /// &gt; **NOTE:** Available since v1.199.0.
         /// 
         /// ## Example Usage
         /// 
@@ -209,15 +209,15 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Instance IDs.
+        /// (List) A list of Instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// A list of Instance Entries. Each element contains the following attributes:
+        /// A list of Instance Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;

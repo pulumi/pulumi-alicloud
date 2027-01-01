@@ -117,7 +117,7 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly coldStorage: pulumi.Output<string>;
     /**
-     * (Available since v1.196.0) - The connection string of the cluster.
+     * (String, Available since v1.196.0) - The connection string of the cluster.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly dbClusterAccessWhiteLists: pulumi.Output<outputs.clickhouse.DbClusterDbClusterAccessWhiteList[] | undefined>;
     /**
-     * The DBCluster class. According to the category, dbClusterClass has two value ranges:
+     * The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
      * * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
      * * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
      */
@@ -139,7 +139,9 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly dbClusterNetworkType: pulumi.Output<string>;
     /**
-     * The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+     * The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+     *
+     * > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
      */
     declare public readonly dbClusterVersion: pulumi.Output<string>;
     /**
@@ -151,7 +153,7 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly dbNodeStorage: pulumi.Output<string>;
     /**
-     * Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+     * Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
      */
     declare public readonly encryptionKey: pulumi.Output<string | undefined>;
     /**
@@ -172,19 +174,19 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
      */
     declare public readonly period: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the cluster.
+     * (String, Available since v1.196.0) The connection port of the cluster.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
-     * (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+     * (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
      */
     declare public /*out*/ readonly publicConnectionString: pulumi.Output<string>;
     /**
-     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
      */
     declare public readonly renewalStatus: pulumi.Output<string>;
     /**
@@ -200,7 +202,7 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly storageType: pulumi.Output<string>;
     /**
-     * The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+     * The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
      */
     declare public readonly usedTime: pulumi.Output<string | undefined>;
     /**
@@ -332,7 +334,7 @@ export interface DbClusterState {
      */
     coldStorage?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.196.0) - The connection string of the cluster.
+     * (String, Available since v1.196.0) - The connection string of the cluster.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -340,7 +342,7 @@ export interface DbClusterState {
      */
     dbClusterAccessWhiteLists?: pulumi.Input<pulumi.Input<inputs.clickhouse.DbClusterDbClusterAccessWhiteList>[] | undefined>;
     /**
-     * The DBCluster class. According to the category, dbClusterClass has two value ranges:
+     * The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
      * * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
      * * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
      */
@@ -354,7 +356,9 @@ export interface DbClusterState {
      */
     dbClusterNetworkType?: pulumi.Input<string | undefined>;
     /**
-     * The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+     * The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+     *
+     * > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
      */
     dbClusterVersion?: pulumi.Input<string | undefined>;
     /**
@@ -366,7 +370,7 @@ export interface DbClusterState {
      */
     dbNodeStorage?: pulumi.Input<string | undefined>;
     /**
-     * Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+     * Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
@@ -387,19 +391,19 @@ export interface DbClusterState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
      */
     period?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the cluster.
+     * (String, Available since v1.196.0) The connection port of the cluster.
      */
     port?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+     * (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
      */
     publicConnectionString?: pulumi.Input<string | undefined>;
     /**
-     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
@@ -415,7 +419,7 @@ export interface DbClusterState {
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
-     * The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+     * The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
      */
     usedTime?: pulumi.Input<string | undefined>;
     /**
@@ -453,7 +457,7 @@ export interface DbClusterArgs {
      */
     dbClusterAccessWhiteLists?: pulumi.Input<pulumi.Input<inputs.clickhouse.DbClusterDbClusterAccessWhiteList>[] | undefined>;
     /**
-     * The DBCluster class. According to the category, dbClusterClass has two value ranges:
+     * The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
      * * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
      * * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
      */
@@ -467,7 +471,9 @@ export interface DbClusterArgs {
      */
     dbClusterNetworkType: pulumi.Input<string>;
     /**
-     * The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+     * The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+     *
+     * > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
      */
     dbClusterVersion: pulumi.Input<string>;
     /**
@@ -479,7 +485,7 @@ export interface DbClusterArgs {
      */
     dbNodeStorage: pulumi.Input<string>;
     /**
-     * Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+     * Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
@@ -500,11 +506,11 @@ export interface DbClusterArgs {
      */
     paymentType: pulumi.Input<string>;
     /**
-     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
      */
     period?: pulumi.Input<string | undefined>;
     /**
-     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
@@ -520,7 +526,7 @@ export interface DbClusterArgs {
      */
     storageType: pulumi.Input<string>;
     /**
-     * The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+     * The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
      */
     usedTime?: pulumi.Input<string | undefined>;
     /**

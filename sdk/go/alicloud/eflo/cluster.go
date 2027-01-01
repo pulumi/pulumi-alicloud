@@ -182,27 +182,28 @@ type Cluster struct {
 	ClusterDescription pulumi.StringPtrOutput `pulumi:"clusterDescription"`
 	// ClusterName
 	ClusterName pulumi.StringPtrOutput `pulumi:"clusterName"`
-	// cluster type
+	// The cluster type. Supported values:
+	// - `Lite`: Lite cluster.
 	ClusterType pulumi.StringPtrOutput `pulumi:"clusterType"`
-	// Component (software instance) See `components` below.
+	// Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Components ClusterComponentArrayOutput `pulumi:"components"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Cluster Number
 	HpnZone pulumi.StringPtrOutput `pulumi:"hpnZone"`
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks pulumi.BoolPtrOutput `pulumi:"ignoreFailedNodeTasks"`
-	// Network Information See `networks` below.
+	// Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Networks ClusterNetworksPtrOutput `pulumi:"networks"`
 	// Node virtual switch
 	NimizVswitches pulumi.StringArrayOutput `pulumi:"nimizVswitches"`
-	// Node Group List See `nodeGroups` below.
+	// Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	NodeGroups ClusterNodeGroupArrayOutput `pulumi:"nodeGroups"`
 	// Whether the network interface supports jumbo frames
 	OpenEniJumboFrame pulumi.BoolPtrOutput `pulumi:"openEniJumboFrame"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// tag
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -242,27 +243,28 @@ type clusterState struct {
 	ClusterDescription *string `pulumi:"clusterDescription"`
 	// ClusterName
 	ClusterName *string `pulumi:"clusterName"`
-	// cluster type
+	// The cluster type. Supported values:
+	// - `Lite`: Lite cluster.
 	ClusterType *string `pulumi:"clusterType"`
-	// Component (software instance) See `components` below.
+	// Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Components []ClusterComponent `pulumi:"components"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Cluster Number
 	HpnZone *string `pulumi:"hpnZone"`
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks *bool `pulumi:"ignoreFailedNodeTasks"`
-	// Network Information See `networks` below.
+	// Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Networks *ClusterNetworks `pulumi:"networks"`
 	// Node virtual switch
 	NimizVswitches []string `pulumi:"nimizVswitches"`
-	// Node Group List See `nodeGroups` below.
+	// Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	NodeGroups []ClusterNodeGroup `pulumi:"nodeGroups"`
 	// Whether the network interface supports jumbo frames
 	OpenEniJumboFrame *bool `pulumi:"openEniJumboFrame"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// tag
 	Tags map[string]string `pulumi:"tags"`
@@ -273,27 +275,28 @@ type ClusterState struct {
 	ClusterDescription pulumi.StringPtrInput
 	// ClusterName
 	ClusterName pulumi.StringPtrInput
-	// cluster type
+	// The cluster type. Supported values:
+	// - `Lite`: Lite cluster.
 	ClusterType pulumi.StringPtrInput
-	// Component (software instance) See `components` below.
+	// Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Components ClusterComponentArrayInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Cluster Number
 	HpnZone pulumi.StringPtrInput
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks pulumi.BoolPtrInput
-	// Network Information See `networks` below.
+	// Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Networks ClusterNetworksPtrInput
 	// Node virtual switch
 	NimizVswitches pulumi.StringArrayInput
-	// Node Group List See `nodeGroups` below.
+	// Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	NodeGroups ClusterNodeGroupArrayInput
 	// Whether the network interface supports jumbo frames
 	OpenEniJumboFrame pulumi.BoolPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// tag
 	Tags pulumi.StringMapInput
@@ -314,19 +317,20 @@ type clusterArgs struct {
 	ClusterDescription *string `pulumi:"clusterDescription"`
 	// ClusterName
 	ClusterName *string `pulumi:"clusterName"`
-	// cluster type
+	// The cluster type. Supported values:
+	// - `Lite`: Lite cluster.
 	ClusterType *string `pulumi:"clusterType"`
-	// Component (software instance) See `components` below.
+	// Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Components []ClusterComponent `pulumi:"components"`
 	// Cluster Number
 	HpnZone *string `pulumi:"hpnZone"`
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks *bool `pulumi:"ignoreFailedNodeTasks"`
-	// Network Information See `networks` below.
+	// Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Networks *ClusterNetworks `pulumi:"networks"`
 	// Node virtual switch
 	NimizVswitches []string `pulumi:"nimizVswitches"`
-	// Node Group List See `nodeGroups` below.
+	// Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	NodeGroups []ClusterNodeGroup `pulumi:"nodeGroups"`
 	// Whether the network interface supports jumbo frames
 	OpenEniJumboFrame *bool `pulumi:"openEniJumboFrame"`
@@ -342,19 +346,20 @@ type ClusterArgs struct {
 	ClusterDescription pulumi.StringPtrInput
 	// ClusterName
 	ClusterName pulumi.StringPtrInput
-	// cluster type
+	// The cluster type. Supported values:
+	// - `Lite`: Lite cluster.
 	ClusterType pulumi.StringPtrInput
-	// Component (software instance) See `components` below.
+	// Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Components ClusterComponentArrayInput
 	// Cluster Number
 	HpnZone pulumi.StringPtrInput
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks pulumi.BoolPtrInput
-	// Network Information See `networks` below.
+	// Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	Networks ClusterNetworksPtrInput
 	// Node virtual switch
 	NimizVswitches pulumi.StringArrayInput
-	// Node Group List See `nodeGroups` below.
+	// Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 	NodeGroups ClusterNodeGroupArrayInput
 	// Whether the network interface supports jumbo frames
 	OpenEniJumboFrame pulumi.BoolPtrInput
@@ -461,17 +466,18 @@ func (o ClusterOutput) ClusterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.ClusterName }).(pulumi.StringPtrOutput)
 }
 
-// cluster type
+// The cluster type. Supported values:
+// - `Lite`: Lite cluster.
 func (o ClusterOutput) ClusterType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.ClusterType }).(pulumi.StringPtrOutput)
 }
 
-// Component (software instance) See `components` below.
+// Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 func (o ClusterOutput) Components() ClusterComponentArrayOutput {
 	return o.ApplyT(func(v *Cluster) ClusterComponentArrayOutput { return v.Components }).(ClusterComponentArrayOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -481,12 +487,12 @@ func (o ClusterOutput) HpnZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.HpnZone }).(pulumi.StringPtrOutput)
 }
 
-// Whether to allow skipping failed nodes. Default value: False
+// Whether to allow skipping failed nodes. Default value: `False`
 func (o ClusterOutput) IgnoreFailedNodeTasks() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolPtrOutput { return v.IgnoreFailedNodeTasks }).(pulumi.BoolPtrOutput)
 }
 
-// Network Information See `networks` below.
+// Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 func (o ClusterOutput) Networks() ClusterNetworksPtrOutput {
 	return o.ApplyT(func(v *Cluster) ClusterNetworksPtrOutput { return v.Networks }).(ClusterNetworksPtrOutput)
 }
@@ -496,7 +502,7 @@ func (o ClusterOutput) NimizVswitches() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringArrayOutput { return v.NimizVswitches }).(pulumi.StringArrayOutput)
 }
 
-// Node Group List See `nodeGroups` below.
+// Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
 func (o ClusterOutput) NodeGroups() ClusterNodeGroupArrayOutput {
 	return o.ApplyT(func(v *Cluster) ClusterNodeGroupArrayOutput { return v.NodeGroups }).(ClusterNodeGroupArrayOutput)
 }
@@ -511,7 +517,7 @@ func (o ClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

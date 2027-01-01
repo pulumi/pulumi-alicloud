@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterMulticastDomainsResult {
     /**
-     * @return A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+     * @return A list of Cen Transit Router Multicast Domains.
      * 
      */
     private List<GetTransitRouterMulticastDomainsDomain> domains;
@@ -27,30 +27,30 @@ public final class GetTransitRouterMulticastDomainsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Transit Router Multicast Domain names.
+     * @return (List) A list of Transit Router Multicast Domain names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Transit Router Multicast Domain.
+     * @return (String) The status of the Transit Router Multicast Domain.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     private String transitRouterId;
     /**
-     * @return The ID of the Transit Router Multicast Domain.
+     * @return (String) The ID of the Transit Router Multicast Domain.
      * 
      */
     private @Nullable String transitRouterMulticastDomainId;
 
     private GetTransitRouterMulticastDomainsResult() {}
     /**
-     * @return A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+     * @return A list of Cen Transit Router Multicast Domains.
      * 
      */
     public List<GetTransitRouterMulticastDomainsDomain> domains() {
@@ -70,7 +70,7 @@ public final class GetTransitRouterMulticastDomainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Transit Router Multicast Domain names.
+     * @return (List) A list of Transit Router Multicast Domain names.
      * 
      */
     public List<String> names() {
@@ -80,21 +80,21 @@ public final class GetTransitRouterMulticastDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Transit Router Multicast Domain.
+     * @return (String) The status of the Transit Router Multicast Domain.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     public String transitRouterId() {
         return this.transitRouterId;
     }
     /**
-     * @return The ID of the Transit Router Multicast Domain.
+     * @return (String) The ID of the Transit Router Multicast Domain.
      * 
      */
     public Optional<String> transitRouterMulticastDomainId() {

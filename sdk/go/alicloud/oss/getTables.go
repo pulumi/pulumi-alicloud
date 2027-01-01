@@ -13,7 +13,7 @@ import (
 
 // This data source provides the ots tables of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.40.0+.
+// > **NOTE:** Available since v1.40.0.
 //
 // ## Example Usage
 //
@@ -71,15 +71,15 @@ type GetTablesArgs struct {
 type GetTablesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of table IDs.
+	// (List) A list of table IDs.
 	Ids []string `pulumi:"ids"`
-	// The OTS instance name.
+	// (String) The OTS instance name.
 	InstanceName string  `pulumi:"instanceName"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of table names.
+	// (List) A list of table names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of tables. Each element contains the following attributes:
+	// A list of tables.
 	Tables []GetTablesTable `pulumi:"tables"`
 }
 
@@ -124,12 +124,12 @@ func (o GetTablesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of table IDs.
+// (List) A list of table IDs.
 func (o GetTablesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTablesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The OTS instance name.
+// (String) The OTS instance name.
 func (o GetTablesResultOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesResult) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -138,7 +138,7 @@ func (o GetTablesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTablesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of table names.
+// (List) A list of table names.
 func (o GetTablesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTablesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -147,7 +147,7 @@ func (o GetTablesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTablesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of tables. Each element contains the following attributes:
+// A list of tables.
 func (o GetTablesResultOutput) Tables() GetTablesTableArrayOutput {
 	return o.ApplyT(func(v GetTablesResult) []GetTablesTable { return v.Tables }).(GetTablesTableArrayOutput)
 }

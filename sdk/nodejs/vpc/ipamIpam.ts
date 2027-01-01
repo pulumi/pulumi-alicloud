@@ -81,12 +81,12 @@ export class IpamIpam extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      */
     declare public readonly ipamDescription: pulumi.Output<string | undefined>;
     /**
@@ -98,15 +98,15 @@ export class IpamIpam extends pulumi.CustomResource {
      */
     declare public readonly operatingRegionLists: pulumi.Output<string[]>;
     /**
-     * After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      */
     declare public /*out*/ readonly privateDefaultScopeId: pulumi.Output<string>;
     /**
-     * After an IPAM is created, the public network IPAM is created by default.
+     * (String) After an IPAM is created, the public network IPAM is created by default.
      */
     declare public /*out*/ readonly publicDefaultScopeId: pulumi.Output<string>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class IpamIpam extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -171,12 +171,12 @@ export class IpamIpam extends pulumi.CustomResource {
  */
 export interface IpamIpamState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      */
     ipamDescription?: pulumi.Input<string | undefined>;
     /**
@@ -188,15 +188,15 @@ export interface IpamIpamState {
      */
     operatingRegionLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      */
     privateDefaultScopeId?: pulumi.Input<string | undefined>;
     /**
-     * After an IPAM is created, the public network IPAM is created by default.
+     * (String) After an IPAM is created, the public network IPAM is created by default.
      */
     publicDefaultScopeId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -204,7 +204,7 @@ export interface IpamIpamState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +219,7 @@ export interface IpamIpamState {
 export interface IpamIpamArgs {
     /**
      * The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      */
     ipamDescription?: pulumi.Input<string | undefined>;
     /**

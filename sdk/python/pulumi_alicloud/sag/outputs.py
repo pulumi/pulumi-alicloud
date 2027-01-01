@@ -25,8 +25,8 @@ class GetAclsAclResult(dict):
                  id: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the ACL. For example "acl-xxx".
-        :param _builtins.str name: The name of the Acl.
+        :param _builtins.str id: (String) The ID of the ACL. For example "acl-xxx".
+        :param _builtins.str name: (String) The name of the Acl.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "name", name)
@@ -35,7 +35,7 @@ class GetAclsAclResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the ACL. For example "acl-xxx".
+        (String) The ID of the ACL. For example "acl-xxx".
         """
         return pulumi.get(self, "id")
 
@@ -43,7 +43,7 @@ class GetAclsAclResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the Acl.
+        (String) The name of the Acl.
         """
         return pulumi.get(self, "name")
 
@@ -68,22 +68,22 @@ class GetSmartagFlowLogsLogResult(dict):
                  status: _builtins.str,
                  total_sag_num: _builtins.int):
         """
-        :param _builtins.int active_aging: The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+        :param _builtins.int active_aging: (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
         :param _builtins.str description: The description of the flow log.
-        :param _builtins.str flow_log_id: The ID of the flow log.
-        :param _builtins.str flow_log_name: The name of the flow log.
-        :param _builtins.str id: The ID of the Flow Log.
-        :param _builtins.int inactive_aging: The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
-        :param _builtins.str logstore_name: The name of the Log Service Logstore.
-        :param _builtins.str netflow_server_ip: The IP address of the NetFlow collector where the flow log is stored.
-        :param _builtins.int netflow_server_port: The port of the NetFlow collector. Default value: 9995.
-        :param _builtins.str netflow_version: The NetFlow version. Default value: V9.
-        :param _builtins.str output_type: The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
-        :param _builtins.str project_name: The name of the Log Service project.
-        :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str sls_region_id: The ID of the region where Log Service is deployed.
-        :param _builtins.str status: The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
-        :param _builtins.int total_sag_num: The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+        :param _builtins.str flow_log_id: (String) The ID of the flow log.
+        :param _builtins.str flow_log_name: (String) The name of the flow log.
+        :param _builtins.str id: (String) The ID of the Flow Log.
+        :param _builtins.int inactive_aging: (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
+        :param _builtins.str logstore_name: (String) The name of the Log Service Logstore.
+        :param _builtins.str netflow_server_ip: (String) The IP address of the NetFlow collector where the flow log is stored.
+        :param _builtins.int netflow_server_port: (Int) The port of the NetFlow collector. Default value: `9995`.
+        :param _builtins.str netflow_version: (String) The NetFlow version. Default value: `V9`.
+        :param _builtins.str output_type: (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+        :param _builtins.str project_name: (String) The name of the Log Service project.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str sls_region_id: (String) The ID of the region where Log Service is deployed.
+        :param _builtins.str status: The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
+        :param _builtins.int total_sag_num: (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
         """
         pulumi.set(__self__, "active_aging", active_aging)
         pulumi.set(__self__, "description", description)
@@ -106,7 +106,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="activeAging")
     def active_aging(self) -> _builtins.int:
         """
-        The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+        (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
         """
         return pulumi.get(self, "active_aging")
 
@@ -122,7 +122,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="flowLogId")
     def flow_log_id(self) -> _builtins.str:
         """
-        The ID of the flow log.
+        (String) The ID of the flow log.
         """
         return pulumi.get(self, "flow_log_id")
 
@@ -130,7 +130,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="flowLogName")
     def flow_log_name(self) -> _builtins.str:
         """
-        The name of the flow log.
+        (String) The name of the flow log.
         """
         return pulumi.get(self, "flow_log_name")
 
@@ -138,7 +138,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Flow Log.
+        (String) The ID of the Flow Log.
         """
         return pulumi.get(self, "id")
 
@@ -146,7 +146,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="inactiveAging")
     def inactive_aging(self) -> _builtins.int:
         """
-        The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+        (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
         """
         return pulumi.get(self, "inactive_aging")
 
@@ -154,7 +154,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="logstoreName")
     def logstore_name(self) -> _builtins.str:
         """
-        The name of the Log Service Logstore.
+        (String) The name of the Log Service Logstore.
         """
         return pulumi.get(self, "logstore_name")
 
@@ -162,7 +162,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="netflowServerIp")
     def netflow_server_ip(self) -> _builtins.str:
         """
-        The IP address of the NetFlow collector where the flow log is stored.
+        (String) The IP address of the NetFlow collector where the flow log is stored.
         """
         return pulumi.get(self, "netflow_server_ip")
 
@@ -170,7 +170,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="netflowServerPort")
     def netflow_server_port(self) -> _builtins.int:
         """
-        The port of the NetFlow collector. Default value: 9995.
+        (Int) The port of the NetFlow collector. Default value: `9995`.
         """
         return pulumi.get(self, "netflow_server_port")
 
@@ -178,7 +178,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="netflowVersion")
     def netflow_version(self) -> _builtins.str:
         """
-        The NetFlow version. Default value: V9.
+        (String) The NetFlow version. Default value: `V9`.
         """
         return pulumi.get(self, "netflow_version")
 
@@ -186,7 +186,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="outputType")
     def output_type(self) -> _builtins.str:
         """
-        The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+        (String) The location where the flow log is stored. Valid values:  `sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
         """
         return pulumi.get(self, "output_type")
 
@@ -194,7 +194,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="projectName")
     def project_name(self) -> _builtins.str:
         """
-        The name of the Log Service project.
+        (String) The name of the Log Service project.
         """
         return pulumi.get(self, "project_name")
 
@@ -202,7 +202,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -210,7 +210,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="slsRegionId")
     def sls_region_id(self) -> _builtins.str:
         """
-        The ID of the region where Log Service is deployed.
+        (String) The ID of the region where Log Service is deployed.
         """
         return pulumi.get(self, "sls_region_id")
 
@@ -218,7 +218,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         return pulumi.get(self, "status")
 
@@ -226,7 +226,7 @@ class GetSmartagFlowLogsLogResult(dict):
     @pulumi.getter(name="totalSagNum")
     def total_sag_num(self) -> _builtins.int:
         """
-        The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+        (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
         """
         return pulumi.get(self, "total_sag_num")
 

@@ -111,7 +111,7 @@ export interface GetServerGroupsArgs {
 export interface GetServerGroupsResult {
     readonly enableDetails?: boolean;
     /**
-     * A list of Server Groups. Each element contains the following attributes:
+     * A list of Server Groups.
      */
     readonly groups: outputs.alb.GetServerGroupsGroup[];
     /**
@@ -121,26 +121,26 @@ export interface GetServerGroupsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Server Group names.
+     * (List) A list of Server Group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly resourceGroupId?: string;
     readonly serverGroupIds?: string[];
     /**
-     * The name of the Server Group.
+     * (String) The name of the Server Group.
      */
     readonly serverGroupName?: string;
     /**
-     * The status of the server.
+     * (String) The status of the server.
      */
     readonly status?: string;
     /**
-     * The tags of the resource. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+     * (Map) The tags of the resource.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The ID of the VPC.
+     * (String) The ID of the VPC.
      */
     readonly vpcId?: string;
 }

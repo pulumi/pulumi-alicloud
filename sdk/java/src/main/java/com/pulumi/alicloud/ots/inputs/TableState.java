@@ -5,6 +5,7 @@ package com.pulumi.alicloud.ots.inputs;
 
 import com.pulumi.alicloud.ots.inputs.TableDefinedColumnArgs;
 import com.pulumi.alicloud.ots.inputs.TablePrimaryKeyArgs;
+import com.pulumi.alicloud.ots.inputs.TableStreamSpecificationArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
@@ -51,14 +52,14 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+     * The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
      * 
      */
     @Import(name="deviationCellVersionInSec")
     private @Nullable Output<String> deviationCellVersionInSec;
 
     /**
-     * @return The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+     * @return The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
      * 
      */
     public Optional<Output<String>> deviationCellVersionInSec() {
@@ -66,14 +67,29 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether enable OTS server side encryption. Default value is false.
+     * Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+     * 
+     */
+    @Import(name="enableLocalTxn")
+    private @Nullable Output<Boolean> enableLocalTxn;
+
+    /**
+     * @return Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+     * 
+     */
+    public Optional<Output<Boolean>> enableLocalTxn() {
+        return Optional.ofNullable(this.enableLocalTxn);
+    }
+
+    /**
+     * Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Import(name="enableSse")
     private @Nullable Output<Boolean> enableSse;
 
     /**
-     * @return Whether enable OTS server side encryption. Default value is false.
+     * @return Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Optional<Output<Boolean>> enableSse() {
@@ -126,14 +142,14 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Import(name="sseKeyId")
     private @Nullable Output<String> sseKeyId;
 
     /**
-     * @return . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * @return . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Optional<Output<String>> sseKeyId() {
@@ -141,14 +157,14 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+     * The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Import(name="sseKeyType")
     private @Nullable Output<String> sseKeyType;
 
     /**
-     * @return The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+     * @return The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Optional<Output<String>> sseKeyType() {
@@ -156,18 +172,48 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Import(name="sseRoleArn")
     private @Nullable Output<String> sseRoleArn;
 
     /**
-     * @return The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * @return The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Optional<Output<String>> sseRoleArn() {
         return Optional.ofNullable(this.sseRoleArn);
+    }
+
+    /**
+     * The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `streamSpecification` below.
+     * 
+     */
+    @Import(name="streamSpecification")
+    private @Nullable Output<TableStreamSpecificationArgs> streamSpecification;
+
+    /**
+     * @return The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `streamSpecification` below.
+     * 
+     */
+    public Optional<Output<TableStreamSpecificationArgs>> streamSpecification() {
+        return Optional.ofNullable(this.streamSpecification);
+    }
+
+    /**
+     * (Bool) Whether Terraform manages the table&#39;s Stream configuration. It is `true` when the configuration declares a `streamSpecification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+     * 
+     */
+    @Import(name="streamSpecificationManaged")
+    private @Nullable Output<Boolean> streamSpecificationManaged;
+
+    /**
+     * @return (Bool) Whether Terraform manages the table&#39;s Stream configuration. It is `true` when the configuration declares a `streamSpecification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+     * 
+     */
+    public Optional<Output<Boolean>> streamSpecificationManaged() {
+        return Optional.ofNullable(this.streamSpecificationManaged);
     }
 
     /**
@@ -206,6 +252,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         this.allowUpdate = $.allowUpdate;
         this.definedColumns = $.definedColumns;
         this.deviationCellVersionInSec = $.deviationCellVersionInSec;
+        this.enableLocalTxn = $.enableLocalTxn;
         this.enableSse = $.enableSse;
         this.instanceName = $.instanceName;
         this.maxVersion = $.maxVersion;
@@ -213,6 +260,8 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         this.sseKeyId = $.sseKeyId;
         this.sseKeyType = $.sseKeyType;
         this.sseRoleArn = $.sseRoleArn;
+        this.streamSpecification = $.streamSpecification;
+        this.streamSpecificationManaged = $.streamSpecificationManaged;
         this.tableName = $.tableName;
         this.timeToLive = $.timeToLive;
     }
@@ -288,7 +337,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deviationCellVersionInSec The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+         * @param deviationCellVersionInSec The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
          * 
          * @return builder
          * 
@@ -299,7 +348,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deviationCellVersionInSec The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+         * @param deviationCellVersionInSec The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
          * 
          * @return builder
          * 
@@ -309,7 +358,28 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableSse Whether enable OTS server side encryption. Default value is false.
+         * @param enableLocalTxn Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableLocalTxn(@Nullable Output<Boolean> enableLocalTxn) {
+            $.enableLocalTxn = enableLocalTxn;
+            return this;
+        }
+
+        /**
+         * @param enableLocalTxn Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableLocalTxn(Boolean enableLocalTxn) {
+            return enableLocalTxn(Output.of(enableLocalTxn));
+        }
+
+        /**
+         * @param enableSse Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -320,7 +390,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableSse Whether enable OTS server side encryption. Default value is false.
+         * @param enableSse Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -403,7 +473,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseKeyId . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+         * @param sseKeyId . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -414,7 +484,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseKeyId . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+         * @param sseKeyId . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -424,7 +494,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseKeyType The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+         * @param sseKeyType The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -435,7 +505,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseKeyType The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+         * @param sseKeyType The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -445,7 +515,7 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseRoleArn The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+         * @param sseRoleArn The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
@@ -456,13 +526,55 @@ public final class TableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseRoleArn The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+         * @param sseRoleArn The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
          * 
          * @return builder
          * 
          */
         public Builder sseRoleArn(String sseRoleArn) {
             return sseRoleArn(Output.of(sseRoleArn));
+        }
+
+        /**
+         * @param streamSpecification The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `streamSpecification` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder streamSpecification(@Nullable Output<TableStreamSpecificationArgs> streamSpecification) {
+            $.streamSpecification = streamSpecification;
+            return this;
+        }
+
+        /**
+         * @param streamSpecification The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `streamSpecification` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder streamSpecification(TableStreamSpecificationArgs streamSpecification) {
+            return streamSpecification(Output.of(streamSpecification));
+        }
+
+        /**
+         * @param streamSpecificationManaged (Bool) Whether Terraform manages the table&#39;s Stream configuration. It is `true` when the configuration declares a `streamSpecification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder streamSpecificationManaged(@Nullable Output<Boolean> streamSpecificationManaged) {
+            $.streamSpecificationManaged = streamSpecificationManaged;
+            return this;
+        }
+
+        /**
+         * @param streamSpecificationManaged (Bool) Whether Terraform manages the table&#39;s Stream configuration. It is `true` when the configuration declares a `streamSpecification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder streamSpecificationManaged(Boolean streamSpecificationManaged) {
+            return streamSpecificationManaged(Output.of(streamSpecificationManaged));
         }
 
         /**

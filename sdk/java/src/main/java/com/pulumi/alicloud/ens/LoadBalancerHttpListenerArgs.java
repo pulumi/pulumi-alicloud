@@ -288,14 +288,14 @@ public final class LoadBalancerHttpListenerArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * @return The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -755,7 +755,7 @@ public final class LoadBalancerHttpListenerArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+         * @param status The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
          * 
          * @return builder
          * 
@@ -766,7 +766,7 @@ public final class LoadBalancerHttpListenerArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+         * @param status The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
          * 
          * @return builder
          * 

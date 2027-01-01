@@ -68,7 +68,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance IDs.
+        (List) A list of Instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -76,7 +76,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Instance Entries. Each element contains the following attributes:
+        A list of Instance Entries.
         """
         return pulumi.get(self, "instances")
 
@@ -89,7 +89,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance names.
+        (List) A list of Instance names.
         """
         return pulumi.get(self, "names")
 
@@ -112,7 +112,7 @@ class GetInstancesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        Resource Group ID.
+        (String) Resource Group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -144,7 +144,7 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
 
-    > **NOTE:** Available in 1.198.0+
+    > **NOTE:** Available since v1.198.0.
 
     ## Example Usage
 
@@ -193,7 +193,7 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     """
     This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
 
-    > **NOTE:** Available in 1.198.0+
+    > **NOTE:** Available since v1.198.0.
 
     ## Example Usage
 

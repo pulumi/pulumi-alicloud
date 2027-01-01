@@ -17,7 +17,7 @@ public final class EventRuleOpenApiParameter {
      */
     private @Nullable String action;
     /**
-     * @return (Available since v1.211.1) The ARN of the API operation.
+     * @return (String, Available since v1.211.1) The ARN of the API operation.
      * 
      */
     private @Nullable String arn;
@@ -56,7 +56,7 @@ public final class EventRuleOpenApiParameter {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return (Available since v1.211.1) The ARN of the API operation.
+     * @return (String, Available since v1.211.1) The ARN of the API operation.
      * 
      */
     public Optional<String> arn() {

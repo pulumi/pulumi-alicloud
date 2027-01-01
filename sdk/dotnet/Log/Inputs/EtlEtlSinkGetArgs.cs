@@ -49,8 +49,6 @@ namespace Pulumi.AliCloud.Log.Inputs
 
         /// <summary>
         /// LogETL datasets.
-        /// 
-        /// &gt; **Note:** `FromTime` and `ToTime` no modification allowed after successful creation.
         /// </summary>
         public InputList<string> Datasets
         {

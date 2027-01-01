@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute triggers of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -44,6 +46,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute triggers of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -73,6 +77,8 @@ namespace Pulumi.AliCloud.FC
 
         /// <summary>
         /// This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.17.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -201,18 +207,18 @@ namespace Pulumi.AliCloud.FC
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of FC triggers ids.
+        /// (List) A list of FC triggers ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of FC triggers names.
+        /// (List) A list of FC triggers names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string ServiceName;
         /// <summary>
-        /// A list of FC triggers. Each element contains the following attributes:
+        /// A list of FC triggers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTriggersTriggerResult> Triggers;
 

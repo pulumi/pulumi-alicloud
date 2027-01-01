@@ -32,14 +32,14 @@ public final class WafRuleRateLimitStatusArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+     * The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
      * 
      */
     @Import(name="count")
     private @Nullable Output<Integer> count;
 
     /**
-     * @return The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+     * @return The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
      * 
      */
     public Optional<Output<Integer>> count() {
@@ -47,14 +47,14 @@ public final class WafRuleRateLimitStatusArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+     * The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
      * 
      */
     @Import(name="ratio")
     private @Nullable Output<Integer> ratio;
 
     /**
-     * @return The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+     * @return The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
      * 
      */
     public Optional<Output<Integer>> ratio() {
@@ -109,7 +109,7 @@ public final class WafRuleRateLimitStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param count The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+         * @param count The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class WafRuleRateLimitStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param count The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+         * @param count The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class WafRuleRateLimitStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ratio The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+         * @param ratio The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class WafRuleRateLimitStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ratio The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+         * @param ratio The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
          * 
          * @return builder
          * 

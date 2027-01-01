@@ -47,14 +47,14 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * UTC time of task creation
+     * (String) UTC time of task creation
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return UTC time of task creation
+     * @return (String) UTC time of task creation
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -77,14 +77,14 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * UTC time for task modification
+     * (String) UTC time for task modification
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<String> modifyTime;
 
     /**
-     * @return UTC time for task modification
+     * @return (String) UTC time for task modification
      * 
      */
     public Optional<Output<String>> modifyTime() {
@@ -92,14 +92,14 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the task.
+     * (String) The status of the task.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the task.
+     * @return (String) The status of the task.
      * 
      */
     public Optional<Output<String>> status() {
@@ -178,7 +178,7 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime UTC time of task creation
+         * @param createTime (String) UTC time of task creation
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime UTC time of task creation
+         * @param createTime (String) UTC time of task creation
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime UTC time for task modification
+         * @param modifyTime (String) UTC time for task modification
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime UTC time for task modification
+         * @param modifyTime (String) UTC time for task modification
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the task.
+         * @param status (String) The status of the task.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class PublishTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the task.
+         * @param status (String) The status of the task.
          * 
          * @return builder
          * 

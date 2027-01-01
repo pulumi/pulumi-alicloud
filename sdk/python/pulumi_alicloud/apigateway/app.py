@@ -25,7 +25,7 @@ class AppArgs:
         """
         The set of arguments for constructing a App resource.
 
-        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to `null`.
         :param pulumi.Input[_builtins.str] name: The name of the app.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -40,7 +40,7 @@ class AppArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the app. Defaults to null.
+        The description of the app. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -76,16 +76,28 @@ class AppArgs:
 @pulumi.input_type
 class _AppState:
     def __init__(__self__, *,
+                 app_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering App resources.
 
-        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to null.
+        :param pulumi.Input[_builtins.str] app_code: (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+        :param pulumi.Input[_builtins.str] app_key: (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+        :param pulumi.Input[_builtins.str] app_secret: (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `app_key` to call APIs.
+        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to `null`.
         :param pulumi.Input[_builtins.str] name: The name of the app.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
+        if app_code is not None:
+            pulumi.set(__self__, "app_code", app_code)
+        if app_key is not None:
+            pulumi.set(__self__, "app_key", app_key)
+        if app_secret is not None:
+            pulumi.set(__self__, "app_secret", app_secret)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if name is not None:
@@ -94,10 +106,46 @@ class _AppState:
             pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
+    @pulumi.getter(name="appCode")
+    def app_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+        """
+        return pulumi.get(self, "app_code")
+
+    @app_code.setter
+    def app_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appKey")
+    def app_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+        """
+        return pulumi.get(self, "app_key")
+
+    @app_key.setter
+    def app_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appSecret")
+    def app_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `app_key` to call APIs.
+        """
+        return pulumi.get(self, "app_secret")
+
+    @app_secret.setter
+    def app_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_secret", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the app. Defaults to null.
+        The description of the app. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -149,6 +197,8 @@ class App(pulumi.CustomResource):
 
         > **NOTE:** Terraform will auto build api app while it uses `apigateway.App` to build api app.
 
+        > **NOTE:** Reading `app_key`, `app_secret` and `app_code` requires the `apigateway:DescribeAppSecurity` permission. Accounts that only grant the app CRUD actions will fail on `pulumi preview` or `pulumi up` for existing apps after upgrading.
+
         ## Example Usage
 
         Basic Usage
@@ -175,7 +225,7 @@ class App(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to `null`.
         :param pulumi.Input[_builtins.str] name: The name of the app.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -193,6 +243,8 @@ class App(pulumi.CustomResource):
         > **NOTE:** Available since v1.22.0.
 
         > **NOTE:** Terraform will auto build api app while it uses `apigateway.App` to build api app.
+
+        > **NOTE:** Reading `app_key`, `app_secret` and `app_code` requires the `apigateway:DescribeAppSecurity` permission. Accounts that only grant the app CRUD actions will fail on `pulumi preview` or `pulumi up` for existing apps after upgrading.
 
         ## Example Usage
 
@@ -248,6 +300,11 @@ class App(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["name"] = name
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["app_code"] = None
+            __props__.__dict__["app_key"] = None
+            __props__.__dict__["app_secret"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["appCode", "appSecret"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(App, __self__).__init__(
             'alicloud:apigateway/app:App',
             resource_name,
@@ -258,6 +315,9 @@ class App(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            app_code: pulumi.Input[Optional[_builtins.str]] = None,
+            app_key: pulumi.Input[Optional[_builtins.str]] = None,
+            app_secret: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'App':
@@ -268,7 +328,10 @@ class App(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to null.
+        :param pulumi.Input[_builtins.str] app_code: (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+        :param pulumi.Input[_builtins.str] app_key: (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+        :param pulumi.Input[_builtins.str] app_secret: (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `app_key` to call APIs.
+        :param pulumi.Input[_builtins.str] description: The description of the app. Defaults to `null`.
         :param pulumi.Input[_builtins.str] name: The name of the app.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -276,6 +339,9 @@ class App(pulumi.CustomResource):
 
         __props__ = _AppState.__new__(_AppState)
 
+        __props__.__dict__["app_code"] = app_code
+        __props__.__dict__["app_key"] = app_key
+        __props__.__dict__["app_secret"] = app_secret
         __props__.__dict__["description"] = description
         __props__.__dict__["name"] = name
         __props__.__dict__["tags"] = tags
@@ -284,20 +350,50 @@ class App(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            app_code: pulumi.Input[Optional[_builtins.str]] = None,
+            app_key: pulumi.Input[Optional[_builtins.str]] = None,
+            app_secret: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["appCode"] = app_code
+        __props__["appKey"] = app_key
+        __props__["appSecret"] = app_secret
         __props__["description"] = description
         __props__["name"] = name
         __props__["tags"] = tags
         return pulumi.runtime.exists_resource(None, 'alicloud:apigateway/app:App', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="appCode")
+    def app_code(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+        """
+        return pulumi.get(self, "app_code")
+
+    @_builtins.property
+    @pulumi.getter(name="appKey")
+    def app_key(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+        """
+        return pulumi.get(self, "app_key")
+
+    @_builtins.property
+    @pulumi.getter(name="appSecret")
+    def app_secret(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `app_key` to call APIs.
+        """
+        return pulumi.get(self, "app_secret")
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the app. Defaults to null.
+        The description of the app. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 

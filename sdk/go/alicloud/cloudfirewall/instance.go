@@ -51,6 +51,7 @@ import (
 // ```
 //
 // create a subscription instance
+//
 // ```go
 // package main
 //
@@ -96,40 +97,51 @@ type Instance struct {
 	AccountNumber pulumi.IntPtrOutput `pulumi:"accountNumber"`
 	// Internet asset protection switch. Valid values: `true`, `false`.
 	AutoAssetProtection pulumi.StringOutput `pulumi:"autoAssetProtection"`
-	// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+	// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
 	BandWidth pulumi.IntPtrOutput `pulumi:"bandWidth"`
 	// Whether to use multi-account. Valid values: `true`, `false`.
 	CfwAccount pulumi.BoolPtrOutput `pulumi:"cfwAccount"`
-	// Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+	// Whether to use log audit. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
 	CfwLog pulumi.BoolPtrOutput `pulumi:"cfwLog"`
-	// The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+	// The log storage capacity.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
 	CfwLogStorage pulumi.IntPtrOutput `pulumi:"cfwLogStorage"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The end time.
+	// (String) The end time.
 	EndTime pulumi.StringOutput `pulumi:"endTime"`
 	// The number of protected VPCs. It will be ignored when `spec = "premiumVersion"`. Valid values between 2 and 500.
 	FwVpcNumber pulumi.IntOutput `pulumi:"fwVpcNumber"`
 	// The number of assets.
 	InstanceCount pulumi.IntPtrOutput `pulumi:"instanceCount"`
-	// The number of public IPs that can be protected. Valid values: 20 to 4000.
+	// The number of public IPs that can be protected. Valid values: `20` to `4000`.
 	IpNumber pulumi.IntOutput `pulumi:"ipNumber"`
 	// The logistics address of this order. The parameter is immutable after resource creation.
 	Logistics pulumi.StringPtrOutput `pulumi:"logistics"`
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	//
+	// > **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The release time.
+	// (String) The release time.
 	ReleaseTime pulumi.StringOutput `pulumi:"releaseTime"`
 	// Automatic renewal period. Attribute `renewPeriod` has been deprecated since 1.209.1. Using `renewalDuration` instead.
 	//
 	// Deprecated: Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.
 	RenewPeriod pulumi.IntOutput `pulumi:"renewPeriod"`
-	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-	// **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration pulumi.IntOutput `pulumi:"renewalDuration"`
 	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit pulumi.StringPtrOutput `pulumi:"renewalDurationUnit"`
@@ -137,13 +149,14 @@ type Instance struct {
 	// - `AutoRenewal`: Auto renewal.
 	// - `ManualRenewal`: Manual renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-	//   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+	//
+	// > **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
-	// Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	// Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
 	Spec pulumi.StringOutput `pulumi:"spec"`
-	// The status of Cloud Firewall Instance.
+	// (String) The status of Cloud Firewall Instance.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// (Available since v1.232.0) The user status of Cloud Firewall Instance.
+	// (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
 	UserStatus pulumi.BoolOutput `pulumi:"userStatus"`
 }
 
@@ -184,40 +197,51 @@ type instanceState struct {
 	AccountNumber *int `pulumi:"accountNumber"`
 	// Internet asset protection switch. Valid values: `true`, `false`.
 	AutoAssetProtection *string `pulumi:"autoAssetProtection"`
-	// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+	// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
 	BandWidth *int `pulumi:"bandWidth"`
 	// Whether to use multi-account. Valid values: `true`, `false`.
 	CfwAccount *bool `pulumi:"cfwAccount"`
-	// Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+	// Whether to use log audit. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
 	CfwLog *bool `pulumi:"cfwLog"`
-	// The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+	// The log storage capacity.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
 	CfwLogStorage *int `pulumi:"cfwLogStorage"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime *string `pulumi:"createTime"`
-	// The end time.
+	// (String) The end time.
 	EndTime *string `pulumi:"endTime"`
 	// The number of protected VPCs. It will be ignored when `spec = "premiumVersion"`. Valid values between 2 and 500.
 	FwVpcNumber *int `pulumi:"fwVpcNumber"`
 	// The number of assets.
 	InstanceCount *int `pulumi:"instanceCount"`
-	// The number of public IPs that can be protected. Valid values: 20 to 4000.
+	// The number of public IPs that can be protected. Valid values: `20` to `4000`.
 	IpNumber *int `pulumi:"ipNumber"`
 	// The logistics address of this order. The parameter is immutable after resource creation.
 	Logistics *string `pulumi:"logistics"`
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType *string `pulumi:"modifyType"`
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	//
+	// > **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
 	Period *int `pulumi:"period"`
-	// The release time.
+	// (String) The release time.
 	ReleaseTime *string `pulumi:"releaseTime"`
 	// Automatic renewal period. Attribute `renewPeriod` has been deprecated since 1.209.1. Using `renewalDuration` instead.
 	//
 	// Deprecated: Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.
 	RenewPeriod *int `pulumi:"renewPeriod"`
-	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-	// **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration *int `pulumi:"renewalDuration"`
 	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit *string `pulumi:"renewalDurationUnit"`
@@ -225,13 +249,14 @@ type instanceState struct {
 	// - `AutoRenewal`: Auto renewal.
 	// - `ManualRenewal`: Manual renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-	//   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+	//
+	// > **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	// Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
 	Spec *string `pulumi:"spec"`
-	// The status of Cloud Firewall Instance.
+	// (String) The status of Cloud Firewall Instance.
 	Status *string `pulumi:"status"`
-	// (Available since v1.232.0) The user status of Cloud Firewall Instance.
+	// (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
 	UserStatus *bool `pulumi:"userStatus"`
 }
 
@@ -240,40 +265,51 @@ type InstanceState struct {
 	AccountNumber pulumi.IntPtrInput
 	// Internet asset protection switch. Valid values: `true`, `false`.
 	AutoAssetProtection pulumi.StringPtrInput
-	// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+	// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
 	BandWidth pulumi.IntPtrInput
 	// Whether to use multi-account. Valid values: `true`, `false`.
 	CfwAccount pulumi.BoolPtrInput
-	// Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+	// Whether to use log audit. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
 	CfwLog pulumi.BoolPtrInput
-	// The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+	// The log storage capacity.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
 	CfwLogStorage pulumi.IntPtrInput
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringPtrInput
-	// The end time.
+	// (String) The end time.
 	EndTime pulumi.StringPtrInput
 	// The number of protected VPCs. It will be ignored when `spec = "premiumVersion"`. Valid values between 2 and 500.
 	FwVpcNumber pulumi.IntPtrInput
 	// The number of assets.
 	InstanceCount pulumi.IntPtrInput
-	// The number of public IPs that can be protected. Valid values: 20 to 4000.
+	// The number of public IPs that can be protected. Valid values: `20` to `4000`.
 	IpNumber pulumi.IntPtrInput
 	// The logistics address of this order. The parameter is immutable after resource creation.
 	Logistics pulumi.StringPtrInput
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType pulumi.StringPtrInput
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	//
+	// > **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
 	Period pulumi.IntPtrInput
-	// The release time.
+	// (String) The release time.
 	ReleaseTime pulumi.StringPtrInput
 	// Automatic renewal period. Attribute `renewPeriod` has been deprecated since 1.209.1. Using `renewalDuration` instead.
 	//
 	// Deprecated: Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.
 	RenewPeriod pulumi.IntPtrInput
-	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-	// **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration pulumi.IntPtrInput
 	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit pulumi.StringPtrInput
@@ -281,13 +317,14 @@ type InstanceState struct {
 	// - `AutoRenewal`: Auto renewal.
 	// - `ManualRenewal`: Manual renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-	//   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+	//
+	// > **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
 	RenewalStatus pulumi.StringPtrInput
-	// Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	// Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
 	Spec pulumi.StringPtrInput
-	// The status of Cloud Firewall Instance.
+	// (String) The status of Cloud Firewall Instance.
 	Status pulumi.StringPtrInput
-	// (Available since v1.232.0) The user status of Cloud Firewall Instance.
+	// (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
 	UserStatus pulumi.BoolPtrInput
 }
 
@@ -306,34 +343,45 @@ type instanceArgs struct {
 	AccountNumber *int `pulumi:"accountNumber"`
 	// Internet asset protection switch. Valid values: `true`, `false`.
 	AutoAssetProtection *string `pulumi:"autoAssetProtection"`
-	// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+	// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
 	BandWidth *int `pulumi:"bandWidth"`
 	// Whether to use multi-account. Valid values: `true`, `false`.
 	CfwAccount *bool `pulumi:"cfwAccount"`
-	// Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+	// Whether to use log audit. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
 	CfwLog *bool `pulumi:"cfwLog"`
-	// The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+	// The log storage capacity.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
 	CfwLogStorage *int `pulumi:"cfwLogStorage"`
 	// The number of protected VPCs. It will be ignored when `spec = "premiumVersion"`. Valid values between 2 and 500.
 	FwVpcNumber *int `pulumi:"fwVpcNumber"`
 	// The number of assets.
 	InstanceCount *int `pulumi:"instanceCount"`
-	// The number of public IPs that can be protected. Valid values: 20 to 4000.
+	// The number of public IPs that can be protected. Valid values: `20` to `4000`.
 	IpNumber *int `pulumi:"ipNumber"`
 	// The logistics address of this order. The parameter is immutable after resource creation.
 	Logistics *string `pulumi:"logistics"`
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType *string `pulumi:"modifyType"`
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	//
+	// > **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
 	Period *int `pulumi:"period"`
 	// Automatic renewal period. Attribute `renewPeriod` has been deprecated since 1.209.1. Using `renewalDuration` instead.
 	//
 	// Deprecated: Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.
 	RenewPeriod *int `pulumi:"renewPeriod"`
-	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-	// **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration *int `pulumi:"renewalDuration"`
 	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit *string `pulumi:"renewalDurationUnit"`
@@ -341,9 +389,10 @@ type instanceArgs struct {
 	// - `AutoRenewal`: Auto renewal.
 	// - `ManualRenewal`: Manual renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-	//   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+	//
+	// > **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	// Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
 	Spec *string `pulumi:"spec"`
 }
 
@@ -353,34 +402,45 @@ type InstanceArgs struct {
 	AccountNumber pulumi.IntPtrInput
 	// Internet asset protection switch. Valid values: `true`, `false`.
 	AutoAssetProtection pulumi.StringPtrInput
-	// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+	// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
 	BandWidth pulumi.IntPtrInput
 	// Whether to use multi-account. Valid values: `true`, `false`.
 	CfwAccount pulumi.BoolPtrInput
-	// Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+	// Whether to use log audit. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
 	CfwLog pulumi.BoolPtrInput
-	// The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+	// The log storage capacity.
+	//
+	// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
 	CfwLogStorage pulumi.IntPtrInput
 	// The number of protected VPCs. It will be ignored when `spec = "premiumVersion"`. Valid values between 2 and 500.
 	FwVpcNumber pulumi.IntPtrInput
 	// The number of assets.
 	InstanceCount pulumi.IntPtrInput
-	// The number of public IPs that can be protected. Valid values: 20 to 4000.
+	// The number of public IPs that can be protected. Valid values: `20` to `4000`.
 	IpNumber pulumi.IntPtrInput
 	// The logistics address of this order. The parameter is immutable after resource creation.
 	Logistics pulumi.StringPtrInput
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType pulumi.StringPtrInput
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	//
+	// > **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
 	PaymentType pulumi.StringInput
-	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+	// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
 	Period pulumi.IntPtrInput
 	// Automatic renewal period. Attribute `renewPeriod` has been deprecated since 1.209.1. Using `renewalDuration` instead.
 	//
 	// Deprecated: Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.
 	RenewPeriod pulumi.IntPtrInput
-	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-	// **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration pulumi.IntPtrInput
 	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit pulumi.StringPtrInput
@@ -388,9 +448,10 @@ type InstanceArgs struct {
 	// - `AutoRenewal`: Auto renewal.
 	// - `ManualRenewal`: Manual renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-	//   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+	//
+	// > **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
 	RenewalStatus pulumi.StringPtrInput
-	// Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	// Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
 	Spec pulumi.StringPtrInput
 }
 
@@ -491,7 +552,7 @@ func (o InstanceOutput) AutoAssetProtection() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.AutoAssetProtection }).(pulumi.StringOutput)
 }
 
-// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
 func (o InstanceOutput) BandWidth() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.BandWidth }).(pulumi.IntPtrOutput)
 }
@@ -501,22 +562,26 @@ func (o InstanceOutput) CfwAccount() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.CfwAccount }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+// Whether to use log audit. Valid values: `true`, `false`.
+//
+// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
 func (o InstanceOutput) CfwLog() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.CfwLog }).(pulumi.BoolPtrOutput)
 }
 
-// The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+// The log storage capacity.
+//
+// > **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
 func (o InstanceOutput) CfwLogStorage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.CfwLogStorage }).(pulumi.IntPtrOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The end time.
+// (String) The end time.
 func (o InstanceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -531,7 +596,7 @@ func (o InstanceOutput) InstanceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.InstanceCount }).(pulumi.IntPtrOutput)
 }
 
-// The number of public IPs that can be protected. Valid values: 20 to 4000.
+// The number of public IPs that can be protected. Valid values: `20` to `4000`.
 func (o InstanceOutput) IpNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.IpNumber }).(pulumi.IntOutput)
 }
@@ -541,22 +606,28 @@ func (o InstanceOutput) Logistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Logistics }).(pulumi.StringPtrOutput)
 }
 
-// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+//
+// > **NOTE:** The `modifyType` is required when you execute an update operation.
 func (o InstanceOutput) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
-// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+//
+// > **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+//
+// > **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
 func (o InstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The release time.
+// (String) The release time.
 func (o InstanceOutput) ReleaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ReleaseTime }).(pulumi.StringOutput)
 }
@@ -568,8 +639,9 @@ func (o InstanceOutput) RenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.RenewPeriod }).(pulumi.IntOutput)
 }
 
-// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-// **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+// Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+//
+// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 func (o InstanceOutput) RenewalDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.RenewalDuration }).(pulumi.IntOutput)
 }
@@ -580,25 +652,26 @@ func (o InstanceOutput) RenewalDurationUnit() pulumi.StringPtrOutput {
 }
 
 // Whether to renew an instance automatically or not. Default value: `ManualRenewal`.
-//   - `AutoRenewal`: Auto renewal.
-//   - `ManualRenewal`: Manual renewal.
-//   - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-//     **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+// - `AutoRenewal`: Auto renewal.
+// - `ManualRenewal`: Manual renewal.
+// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
+//
+// > **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
 func (o InstanceOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RenewalStatus }).(pulumi.StringOutput)
 }
 
-// Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+// Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
 func (o InstanceOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of Cloud Firewall Instance.
+// (String) The status of Cloud Firewall Instance.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.232.0) The user status of Cloud Firewall Instance.
+// (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
 func (o InstanceOutput) UserStatus() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.UserStatus }).(pulumi.BoolOutput)
 }

@@ -14,7 +14,7 @@ import (
 
 // Provides a PolarDB account privilege resource and used to grant several database some access privilege. A database can be granted by multiple account.
 //
-// > **NOTE:** Available in v1.67.0+.
+// > **NOTE:** Available since v1.67.0+.
 //
 // ## Example Usage
 //
@@ -114,7 +114,7 @@ type AccountPrivilege struct {
 
 	// A specified account name.
 	AccountName pulumi.StringOutput `pulumi:"accountName"`
-	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+	// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
 	AccountPrivilege pulumi.StringPtrOutput `pulumi:"accountPrivilege"`
 	// The Id of cluster in which account belongs.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
@@ -163,7 +163,7 @@ func GetAccountPrivilege(ctx *pulumi.Context,
 type accountPrivilegeState struct {
 	// A specified account name.
 	AccountName *string `pulumi:"accountName"`
-	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+	// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
 	AccountPrivilege *string `pulumi:"accountPrivilege"`
 	// The Id of cluster in which account belongs.
 	DbClusterId *string `pulumi:"dbClusterId"`
@@ -174,7 +174,7 @@ type accountPrivilegeState struct {
 type AccountPrivilegeState struct {
 	// A specified account name.
 	AccountName pulumi.StringPtrInput
-	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+	// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
 	AccountPrivilege pulumi.StringPtrInput
 	// The Id of cluster in which account belongs.
 	DbClusterId pulumi.StringPtrInput
@@ -195,7 +195,7 @@ func AccountPrivilegeExists(ctx *pulumi.Context,
 type accountPrivilegeArgs struct {
 	// A specified account name.
 	AccountName string `pulumi:"accountName"`
-	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+	// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
 	AccountPrivilege *string `pulumi:"accountPrivilege"`
 	// The Id of cluster in which account belongs.
 	DbClusterId string `pulumi:"dbClusterId"`
@@ -207,7 +207,7 @@ type accountPrivilegeArgs struct {
 type AccountPrivilegeArgs struct {
 	// A specified account name.
 	AccountName pulumi.StringInput
-	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+	// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
 	AccountPrivilege pulumi.StringPtrInput
 	// The Id of cluster in which account belongs.
 	DbClusterId pulumi.StringInput
@@ -307,7 +307,7 @@ func (o AccountPrivilegeOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccountPrivilege) pulumi.StringOutput { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+// The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
 func (o AccountPrivilegeOutput) AccountPrivilege() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccountPrivilege) pulumi.StringPtrOutput { return v.AccountPrivilege }).(pulumi.StringPtrOutput)
 }

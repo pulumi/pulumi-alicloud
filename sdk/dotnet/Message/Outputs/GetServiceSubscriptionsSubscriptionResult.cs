@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Message.Outputs
     public sealed class GetServiceSubscriptionsSubscriptionResult
     {
         /// <summary>
-        /// The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        /// (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The endpoint to which the messages are pushed.
+        /// (String) The endpoint to which the messages are pushed.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+        /// (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
         /// </summary>
         public readonly string FilterTag;
         /// <summary>
-        /// The id of the Subscription.
+        /// (String) The id of the Subscription.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        /// (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         /// </summary>
         public readonly int LastModifyTime;
         /// <summary>
-        /// The content format of the messages that are pushed to the endpoint.
+        /// (String) The content format of the messages that are pushed to the endpoint.
         /// </summary>
         public readonly string NotifyContentFormat;
         /// <summary>
-        /// The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+        /// (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
         /// </summary>
         public readonly string NotifyStrategy;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Message.Outputs
         /// </summary>
         public readonly string SubscriptionName;
         /// <summary>
-        /// The url of the subscription.
+        /// (String) The url of the subscription.
         /// </summary>
         public readonly string SubscriptionUrl;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Message.Outputs
         /// </summary>
         public readonly string TopicName;
         /// <summary>
-        /// The account ID of the topic owner.
+        /// (String) The account ID of the topic owner.
         /// </summary>
         public readonly string TopicOwner;
 

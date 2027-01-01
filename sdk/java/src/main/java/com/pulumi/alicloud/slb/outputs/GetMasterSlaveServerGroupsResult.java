@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetMasterSlaveServerGroupsResult {
     /**
-     * @return A list of SLB master slave server groups. Each element contains the following attributes:
+     * @return A list of SLB master slave server groups.
      * 
      */
     private List<GetMasterSlaveServerGroupsGroup> groups;
@@ -25,14 +25,14 @@ public final class GetMasterSlaveServerGroupsResult {
      */
     private String id;
     /**
-     * @return A list of SLB master slave server groups IDs.
+     * @return (List) A list of SLB master slave server groups IDs.
      * 
      */
     private List<String> ids;
     private String loadBalancerId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SLB master slave server groups names.
+     * @return (List) A list of SLB master slave server groups names.
      * 
      */
     private List<String> names;
@@ -40,7 +40,7 @@ public final class GetMasterSlaveServerGroupsResult {
 
     private GetMasterSlaveServerGroupsResult() {}
     /**
-     * @return A list of SLB master slave server groups. Each element contains the following attributes:
+     * @return A list of SLB master slave server groups.
      * 
      */
     public List<GetMasterSlaveServerGroupsGroup> groups() {
@@ -54,7 +54,7 @@ public final class GetMasterSlaveServerGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of SLB master slave server groups IDs.
+     * @return (List) A list of SLB master slave server groups IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetMasterSlaveServerGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SLB master slave server groups names.
+     * @return (List) A list of SLB master slave server groups names.
      * 
      */
     public List<String> names() {

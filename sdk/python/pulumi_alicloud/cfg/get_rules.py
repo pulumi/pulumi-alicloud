@@ -67,7 +67,7 @@ class GetRulesResult:
     @_utilities.deprecated("""Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.""")
     def config_rule_state(self) -> Optional[_builtins.str]:
         """
-        The state of the Config Rule.
+        (String) The state of the Config Rule.
         """
         return pulumi.get(self, "config_rule_state")
 
@@ -88,7 +88,7 @@ class GetRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Config Rule IDs.
+        (List) A list of Config Rule IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -101,7 +101,7 @@ class GetRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Config Rule names.
+        (List) A list of Config Rule names.
         """
         return pulumi.get(self, "names")
 
@@ -114,7 +114,7 @@ class GetRulesResult:
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> Optional[_builtins.int]:
         """
-        The risk level of the Config Rule.
+        (Int) The risk level of the Config Rule.
         """
         return pulumi.get(self, "risk_level")
 
@@ -122,7 +122,7 @@ class GetRulesResult:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> Optional[_builtins.str]:
         """
-        The name of the Config Rule.
+        (String) The name of the Config Rule.
         """
         return pulumi.get(self, "rule_name")
 
@@ -130,7 +130,7 @@ class GetRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetRulesRuleResult']:
         """
-        A list of Config Rules. Each element contains the following attributes:
+        A list of Config Rules.
         """
         return pulumi.get(self, "rules")
 
@@ -138,7 +138,7 @@ class GetRulesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.124.1) The status of config rule.
+        (String, Available since v1.124.1) The status of config rule.
         """
         return pulumi.get(self, "status")
 
@@ -188,7 +188,7 @@ def get_rules(config_rule_state: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str config_rule_state: Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead.
+    :param _builtins.str config_rule_state: Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Config Rule IDs.
     :param _builtins.str name_regex: A regex string to filter results by rule name.
@@ -247,7 +247,7 @@ def get_rules_output(config_rule_state: pulumi.Input[Optional[_builtins.str]] = 
     ```
 
 
-    :param _builtins.str config_rule_state: Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead.
+    :param _builtins.str config_rule_state: Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Config Rule IDs.
     :param _builtins.str name_regex: A regex string to filter results by rule name.

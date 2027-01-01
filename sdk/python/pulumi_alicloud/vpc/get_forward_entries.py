@@ -75,7 +75,7 @@ class GetForwardEntriesResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetForwardEntriesEntryResult']:
         """
-        A list of Forward Entries. Each element contains the following attributes:
+        A list of Forward Entries.
         """
         return pulumi.get(self, "entries")
 
@@ -83,7 +83,7 @@ class GetForwardEntriesResult:
     @pulumi.getter(name="externalIp")
     def external_ip(self) -> Optional[_builtins.str]:
         """
-        The public IP address.
+        (String) The public IP address.
         """
         return pulumi.get(self, "external_ip")
 
@@ -91,7 +91,7 @@ class GetForwardEntriesResult:
     @pulumi.getter(name="externalPort")
     def external_port(self) -> Optional[_builtins.str]:
         """
-        The public port.
+        (String) The public port.
         """
         return pulumi.get(self, "external_port")
 
@@ -99,7 +99,7 @@ class GetForwardEntriesResult:
     @pulumi.getter(name="forwardEntryName")
     def forward_entry_name(self) -> Optional[_builtins.str]:
         """
-        The name of forward entry.
+        (String) The name of forward entry.
         """
         return pulumi.get(self, "forward_entry_name")
 
@@ -120,7 +120,7 @@ class GetForwardEntriesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Forward Entries IDs.
+        (List) A list of Forward Entries IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -128,7 +128,7 @@ class GetForwardEntriesResult:
     @pulumi.getter(name="internalIp")
     def internal_ip(self) -> Optional[_builtins.str]:
         """
-        The private IP address.
+        (String) The private IP address.
         """
         return pulumi.get(self, "internal_ip")
 
@@ -136,7 +136,7 @@ class GetForwardEntriesResult:
     @pulumi.getter(name="internalPort")
     def internal_port(self) -> Optional[_builtins.str]:
         """
-        The private port.
+        (String) The private port.
         """
         return pulumi.get(self, "internal_port")
 
@@ -144,7 +144,7 @@ class GetForwardEntriesResult:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> Optional[_builtins.str]:
         """
-        The protocol type.
+        (String) The protocol type.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -157,7 +157,7 @@ class GetForwardEntriesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Forward Entries names.
+        (List) A list of Forward Entries names.
         """
         return pulumi.get(self, "names")
 
@@ -170,7 +170,7 @@ class GetForwardEntriesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Forward Entry.
+        (String) The status of the Forward Entry.
         """
         return pulumi.get(self, "status")
 

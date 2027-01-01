@@ -45,23 +45,23 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
                  sid: _builtins.str,
                  state: _builtins.str):
         """
-        :param _builtins.str catalog_name: The name of the Database Directory.> PG Series databases will display the database name.
-        :param _builtins.str database_id: The ID of the physical library.
-        :param _builtins.str db_type: Database type.
-        :param _builtins.str dba_id: The DBA user ID of the target database.
-        :param _builtins.str dba_name: The DBA nickname of the target Library.
-        :param _builtins.str encoding: Database encoding.
-        :param _builtins.str env_type: The environment type of the database.
-        :param _builtins.str host: The database connection address.
-        :param _builtins.str id: The Database ID, same value as `database_id`.
+        :param _builtins.str catalog_name: (String) The name of the Database Directory.> PG Series databases will display the database name.
+        :param _builtins.str database_id: (String) The ID of the physical library.
+        :param _builtins.str db_type: (String) Database type.
+        :param _builtins.str dba_id: (String) The DBA user ID of the target database.
+        :param _builtins.str dba_name: (String) The DBA nickname of the target Library.
+        :param _builtins.str encoding: (String) Database encoding.
+        :param _builtins.str env_type: (String) The environment type of the database.
+        :param _builtins.str host: (String) The database connection address.
+        :param _builtins.str id: (String) The Database ID, same value as `database_id`.
         :param _builtins.str instance_id: The instance ID of the target database.
-        :param Sequence[_builtins.str] owner_id_lists: Library Owner User ID list.
-        :param Sequence[_builtins.str] owner_name_lists: Library Owner nickname list.
-        :param _builtins.int port: The connection port of the database.
-        :param _builtins.str schema_name: The name of the database.> PG Series databases will display schema names.
-        :param _builtins.str search_name: Library search name.
-        :param _builtins.str sid: Database SID.> only Oracle Database Display.
-        :param _builtins.str state: Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+        :param Sequence[_builtins.str] owner_id_lists: (List) Library Owner User ID list.
+        :param Sequence[_builtins.str] owner_name_lists: (List) Library Owner nickname list.
+        :param _builtins.int port: (Int) The connection port of the database.
+        :param _builtins.str schema_name: (String) The name of the database.> PG Series databases will display schema names.
+        :param _builtins.str search_name: (String) Library search name.
+        :param _builtins.str sid: (String) Database SID.> only Oracle Database Display.
+        :param _builtins.str state: (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
         """
         pulumi.set(__self__, "catalog_name", catalog_name)
         pulumi.set(__self__, "database_id", database_id)
@@ -85,7 +85,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="catalogName")
     def catalog_name(self) -> _builtins.str:
         """
-        The name of the Database Directory.> PG Series databases will display the database name.
+        (String) The name of the Database Directory.> PG Series databases will display the database name.
         """
         return pulumi.get(self, "catalog_name")
 
@@ -93,7 +93,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="databaseId")
     def database_id(self) -> _builtins.str:
         """
-        The ID of the physical library.
+        (String) The ID of the physical library.
         """
         return pulumi.get(self, "database_id")
 
@@ -101,7 +101,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbType")
     def db_type(self) -> _builtins.str:
         """
-        Database type.
+        (String) Database type.
         """
         return pulumi.get(self, "db_type")
 
@@ -109,7 +109,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbaId")
     def dba_id(self) -> _builtins.str:
         """
-        The DBA user ID of the target database.
+        (String) The DBA user ID of the target database.
         """
         return pulumi.get(self, "dba_id")
 
@@ -117,7 +117,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbaName")
     def dba_name(self) -> _builtins.str:
         """
-        The DBA nickname of the target Library.
+        (String) The DBA nickname of the target Library.
         """
         return pulumi.get(self, "dba_name")
 
@@ -125,7 +125,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter
     def encoding(self) -> _builtins.str:
         """
-        Database encoding.
+        (String) Database encoding.
         """
         return pulumi.get(self, "encoding")
 
@@ -133,7 +133,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="envType")
     def env_type(self) -> _builtins.str:
         """
-        The environment type of the database.
+        (String) The environment type of the database.
         """
         return pulumi.get(self, "env_type")
 
@@ -141,7 +141,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter
     def host(self) -> _builtins.str:
         """
-        The database connection address.
+        (String) The database connection address.
         """
         return pulumi.get(self, "host")
 
@@ -149,7 +149,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Database ID, same value as `database_id`.
+        (String) The Database ID, same value as `database_id`.
         """
         return pulumi.get(self, "id")
 
@@ -165,7 +165,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="ownerIdLists")
     def owner_id_lists(self) -> Sequence[_builtins.str]:
         """
-        Library Owner User ID list.
+        (List) Library Owner User ID list.
         """
         return pulumi.get(self, "owner_id_lists")
 
@@ -173,7 +173,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="ownerNameLists")
     def owner_name_lists(self) -> Sequence[_builtins.str]:
         """
-        Library Owner nickname list.
+        (List) Library Owner nickname list.
         """
         return pulumi.get(self, "owner_name_lists")
 
@@ -181,7 +181,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The connection port of the database.
+        (Int) The connection port of the database.
         """
         return pulumi.get(self, "port")
 
@@ -189,7 +189,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="schemaName")
     def schema_name(self) -> _builtins.str:
         """
-        The name of the database.> PG Series databases will display schema names.
+        (String) The name of the database.> PG Series databases will display schema names.
         """
         return pulumi.get(self, "schema_name")
 
@@ -197,7 +197,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter(name="searchName")
     def search_name(self) -> _builtins.str:
         """
-        Library search name.
+        (String) Library search name.
         """
         return pulumi.get(self, "search_name")
 
@@ -205,7 +205,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter
     def sid(self) -> _builtins.str:
         """
-        Database SID.> only Oracle Database Display.
+        (String) Database SID.> only Oracle Database Display.
         """
         return pulumi.get(self, "sid")
 
@@ -213,7 +213,7 @@ class GetEnterpriseDatabasesDatabaseResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+        (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
         """
         return pulumi.get(self, "state")
 
@@ -246,28 +246,30 @@ class GetEnterpriseInstancesInstanceResult(dict):
                  use_dsql: _builtins.int,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str data_link_name: The name of the data link for the database instance.
-        :param _builtins.str database_password: The logon password of the database instance.
-        :param _builtins.str database_user: The logon username of the database instance.
-        :param _builtins.str dba_id: The ID of the database administrator (DBA) of the database instance.
-        :param _builtins.str dba_nick_name: The nickname of the DBA.
-        :param _builtins.int ddl_online: Indicates whether the online data description language (DDL) service was enabled for the database instance.
-        :param _builtins.str ecs_instance_id: The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
-        :param _builtins.str ecs_region: The region where the database instance resides.
+        :param _builtins.str data_link_name: (String) The name of the data link for the database instance.
+        :param _builtins.str database_password: (String) The logon password of the database instance.
+        :param _builtins.str database_user: (String) The logon username of the database instance.
+        :param _builtins.str dba_id: (String) The ID of the database administrator (DBA) of the database instance.
+        :param _builtins.str dba_nick_name: (String) The nickname of the DBA.
+        :param _builtins.int ddl_online: (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
+        :param _builtins.str ecs_instance_id: (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+        :param _builtins.str ecs_region: (String) The region where the database instance resides.
         :param _builtins.str env_type: The type of the environment to which the database instance belongs.
-        :param _builtins.int export_timeout: The timeout period for exporting the database instance.
-        :param _builtins.str host: The endpoint of the database instance.
-        :param _builtins.str instance_alias: The alias of the database instance.
-        :param _builtins.str instance_id: The ID of the database instance.
+        :param _builtins.int export_timeout: (Int) The timeout period for exporting the database instance.
+        :param _builtins.str host: (String) The endpoint of the database instance.
+        :param _builtins.str id: (String) The ID of the DMS Enterprise Instance.
+        :param _builtins.str instance_alias: (String) The alias of the database instance.
+        :param _builtins.str instance_id: (String) The ID of the database instance.
+        :param _builtins.str instance_name: (String) The name of the database instance.
         :param _builtins.str instance_source: The source of the database instance.
-        :param _builtins.str instance_type: The ID of the database instance.
-        :param _builtins.int port: The connection port of the database instance.
-        :param _builtins.int query_timeout: The timeout period for querying the database instance.
-        :param _builtins.str safe_rule_id: The ID of the security rule for the database instance.
-        :param _builtins.str sid: The system ID (SID) of the database instance.
-        :param _builtins.str status: Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
-        :param _builtins.int use_dsql: Indicates whether cross-database query was enabled for the database instance.
-        :param _builtins.str vpc_id: The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+        :param _builtins.str instance_type: The type of the database instance.
+        :param _builtins.int port: (Int) The connection port of the database instance.
+        :param _builtins.int query_timeout: (Int) The timeout period for querying the database instance.
+        :param _builtins.str safe_rule_id: (String) The ID of the security rule for the database instance.
+        :param _builtins.str sid: (String) The system ID (SID) of the database instance.
+        :param _builtins.str status: Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
+        :param _builtins.int use_dsql: (Int) Indicates whether cross-database query was enabled for the database instance.
+        :param _builtins.str vpc_id: (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
         """
         pulumi.set(__self__, "data_link_name", data_link_name)
         pulumi.set(__self__, "database_password", database_password)
@@ -298,7 +300,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="dataLinkName")
     def data_link_name(self) -> _builtins.str:
         """
-        The name of the data link for the database instance.
+        (String) The name of the data link for the database instance.
         """
         return pulumi.get(self, "data_link_name")
 
@@ -306,7 +308,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="databasePassword")
     def database_password(self) -> _builtins.str:
         """
-        The logon password of the database instance.
+        (String) The logon password of the database instance.
         """
         return pulumi.get(self, "database_password")
 
@@ -314,7 +316,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="databaseUser")
     def database_user(self) -> _builtins.str:
         """
-        The logon username of the database instance.
+        (String) The logon username of the database instance.
         """
         return pulumi.get(self, "database_user")
 
@@ -322,7 +324,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="dbaId")
     def dba_id(self) -> _builtins.str:
         """
-        The ID of the database administrator (DBA) of the database instance.
+        (String) The ID of the database administrator (DBA) of the database instance.
         """
         return pulumi.get(self, "dba_id")
 
@@ -330,7 +332,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="dbaNickName")
     def dba_nick_name(self) -> _builtins.str:
         """
-        The nickname of the DBA.
+        (String) The nickname of the DBA.
         """
         return pulumi.get(self, "dba_nick_name")
 
@@ -338,7 +340,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="ddlOnline")
     def ddl_online(self) -> _builtins.int:
         """
-        Indicates whether the online data description language (DDL) service was enabled for the database instance.
+        (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
         """
         return pulumi.get(self, "ddl_online")
 
@@ -346,7 +348,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="ecsInstanceId")
     def ecs_instance_id(self) -> _builtins.str:
         """
-        The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+        (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
         """
         return pulumi.get(self, "ecs_instance_id")
 
@@ -354,7 +356,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="ecsRegion")
     def ecs_region(self) -> _builtins.str:
         """
-        The region where the database instance resides.
+        (String) The region where the database instance resides.
         """
         return pulumi.get(self, "ecs_region")
 
@@ -370,7 +372,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="exportTimeout")
     def export_timeout(self) -> _builtins.int:
         """
-        The timeout period for exporting the database instance.
+        (Int) The timeout period for exporting the database instance.
         """
         return pulumi.get(self, "export_timeout")
 
@@ -378,20 +380,23 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def host(self) -> _builtins.str:
         """
-        The endpoint of the database instance.
+        (String) The endpoint of the database instance.
         """
         return pulumi.get(self, "host")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the DMS Enterprise Instance.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="instanceAlias")
     def instance_alias(self) -> _builtins.str:
         """
-        The alias of the database instance.
+        (String) The alias of the database instance.
         """
         return pulumi.get(self, "instance_alias")
 
@@ -399,13 +404,16 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the database instance.
+        (String) The ID of the database instance.
         """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of the database instance.
+        """
         return pulumi.get(self, "instance_name")
 
     @_builtins.property
@@ -420,7 +428,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The ID of the database instance.
+        The type of the database instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -428,7 +436,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The connection port of the database instance.
+        (Int) The connection port of the database instance.
         """
         return pulumi.get(self, "port")
 
@@ -436,7 +444,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="queryTimeout")
     def query_timeout(self) -> _builtins.int:
         """
-        The timeout period for querying the database instance.
+        (Int) The timeout period for querying the database instance.
         """
         return pulumi.get(self, "query_timeout")
 
@@ -444,7 +452,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="safeRuleId")
     def safe_rule_id(self) -> _builtins.str:
         """
-        The ID of the security rule for the database instance.
+        (String) The ID of the security rule for the database instance.
         """
         return pulumi.get(self, "safe_rule_id")
 
@@ -452,7 +460,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def sid(self) -> _builtins.str:
         """
-        The system ID (SID) of the database instance.
+        (String) The system ID (SID) of the database instance.
         """
         return pulumi.get(self, "sid")
 
@@ -460,7 +468,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+        Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
         """
         return pulumi.get(self, "status")
 
@@ -468,7 +476,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="useDsql")
     def use_dsql(self) -> _builtins.int:
         """
-        Indicates whether cross-database query was enabled for the database instance.
+        (Int) Indicates whether cross-database query was enabled for the database instance.
         """
         return pulumi.get(self, "use_dsql")
 
@@ -476,7 +484,7 @@ class GetEnterpriseInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+        (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -496,17 +504,17 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
                  schema_name: _builtins.str,
                  search_name: _builtins.str):
         """
-        :param _builtins.str alias: Logical Library alias.
-        :param Sequence[_builtins.str] database_ids: Sub-Database ID.
-        :param _builtins.str db_type: Database type.
-        :param _builtins.str env_type: Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
-        :param _builtins.str id: Logic Database ID.
-        :param _builtins.bool logic: Whether it is a logical Library, the return value is true.
-        :param _builtins.str logic_database_id: The ID of the logical Library.
-        :param Sequence[_builtins.str] owner_id_lists: The user ID list of the logical library Owner.
-        :param Sequence[_builtins.str] owner_name_lists: The nickname list of the logical library Owner.
-        :param _builtins.str schema_name: Logical Library name.
-        :param _builtins.str search_name: Logical library search name.
+        :param _builtins.str alias: (String) Logical Library alias.
+        :param Sequence[_builtins.str] database_ids: (List) Sub-Database ID.
+        :param _builtins.str db_type: (String) Database type.
+        :param _builtins.str env_type: (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        :param _builtins.str id: (String) Logic Database ID.
+        :param _builtins.bool logic: (Bool) Whether it is a logical Library, the return value is true.
+        :param _builtins.str logic_database_id: (String) The ID of the logical Library.
+        :param Sequence[_builtins.str] owner_id_lists: (List) The user ID list of the logical library Owner.
+        :param Sequence[_builtins.str] owner_name_lists: (List) The nickname list of the logical library Owner.
+        :param _builtins.str schema_name: (String) Logical Library name.
+        :param _builtins.str search_name: (String) Logical library search name.
         """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "database_ids", database_ids)
@@ -524,7 +532,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter
     def alias(self) -> _builtins.str:
         """
-        Logical Library alias.
+        (String) Logical Library alias.
         """
         return pulumi.get(self, "alias")
 
@@ -532,7 +540,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="databaseIds")
     def database_ids(self) -> Sequence[_builtins.str]:
         """
-        Sub-Database ID.
+        (List) Sub-Database ID.
         """
         return pulumi.get(self, "database_ids")
 
@@ -540,7 +548,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbType")
     def db_type(self) -> _builtins.str:
         """
-        Database type.
+        (String) Database type.
         """
         return pulumi.get(self, "db_type")
 
@@ -548,7 +556,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="envType")
     def env_type(self) -> _builtins.str:
         """
-        Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
         """
         return pulumi.get(self, "env_type")
 
@@ -556,7 +564,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Logic Database ID.
+        (String) Logic Database ID.
         """
         return pulumi.get(self, "id")
 
@@ -564,7 +572,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter
     def logic(self) -> _builtins.bool:
         """
-        Whether it is a logical Library, the return value is true.
+        (Bool) Whether it is a logical Library, the return value is true.
         """
         return pulumi.get(self, "logic")
 
@@ -572,7 +580,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="logicDatabaseId")
     def logic_database_id(self) -> _builtins.str:
         """
-        The ID of the logical Library.
+        (String) The ID of the logical Library.
         """
         return pulumi.get(self, "logic_database_id")
 
@@ -580,7 +588,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="ownerIdLists")
     def owner_id_lists(self) -> Sequence[_builtins.str]:
         """
-        The user ID list of the logical library Owner.
+        (List) The user ID list of the logical library Owner.
         """
         return pulumi.get(self, "owner_id_lists")
 
@@ -588,7 +596,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="ownerNameLists")
     def owner_name_lists(self) -> Sequence[_builtins.str]:
         """
-        The nickname list of the logical library Owner.
+        (List) The nickname list of the logical library Owner.
         """
         return pulumi.get(self, "owner_name_lists")
 
@@ -596,7 +604,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="schemaName")
     def schema_name(self) -> _builtins.str:
         """
-        Logical Library name.
+        (String) Logical Library name.
         """
         return pulumi.get(self, "schema_name")
 
@@ -604,7 +612,7 @@ class GetEnterpriseLogicDatabasesDatabaseResult(dict):
     @pulumi.getter(name="searchName")
     def search_name(self) -> _builtins.str:
         """
-        Logical library search name.
+        (String) Logical library search name.
         """
         return pulumi.get(self, "search_name")
 
@@ -625,18 +633,18 @@ class GetEnterpriseProxiesProxyResult(dict):
                  public_enable: _builtins.bool,
                  public_host: _builtins.str):
         """
-        :param _builtins.str creator_id: The ID of the user who enabled the secure access proxy feature.
-        :param _builtins.str creator_name: The nickname of the user who enabled the secure access proxy feature.
-        :param _builtins.int https_port: The port that was used by HTTPS clients to connect to the database instance.
-        :param _builtins.str id: The ID of the Proxy.
-        :param _builtins.str instance_id: The ID of the database instance.
-        :param _builtins.bool private_enable: Indicates whether the internal endpoint is enabled. Default value: true.
-        :param _builtins.str private_host: The internal endpoint.
-        :param _builtins.int protocol_port: Database protocol connection port number.
-        :param _builtins.str protocol_type: Database protocol type, for example, MYSQL.
-        :param _builtins.str proxy_id: The ID of the secure access proxy.
-        :param _builtins.bool public_enable: Indicates whether the public endpoint is enabled.
-        :param _builtins.str public_host: The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled. **Note:** When the public network address is in the **true** state, the returned public network address is a valid address with DNS resolution capability. When the public address is in the **false** state, the returned Public address is an invalid address without DNS resolution.
+        :param _builtins.str creator_id: (String) The ID of the user who enabled the secure access proxy feature.
+        :param _builtins.str creator_name: (String) The nickname of the user who enabled the secure access proxy feature.
+        :param _builtins.int https_port: (Int) The port that was used by HTTPS clients to connect to the database instance.
+        :param _builtins.str id: (String) The ID of the Proxy.
+        :param _builtins.str instance_id: (String) The ID of the database instance.
+        :param _builtins.bool private_enable: (Bool) Indicates whether the internal endpoint is enabled. Default value: `true`.
+        :param _builtins.str private_host: (String) The internal endpoint.
+        :param _builtins.int protocol_port: (Int) Database protocol connection port number.
+        :param _builtins.str protocol_type: (String) Database protocol type, for example, MYSQL.
+        :param _builtins.str proxy_id: (String) The ID of the secure access proxy.
+        :param _builtins.bool public_enable: (Bool) Indicates whether the public endpoint is enabled.
+        :param _builtins.str public_host: (String) The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled.
         """
         pulumi.set(__self__, "creator_id", creator_id)
         pulumi.set(__self__, "creator_name", creator_name)
@@ -655,7 +663,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="creatorId")
     def creator_id(self) -> _builtins.str:
         """
-        The ID of the user who enabled the secure access proxy feature.
+        (String) The ID of the user who enabled the secure access proxy feature.
         """
         return pulumi.get(self, "creator_id")
 
@@ -663,7 +671,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="creatorName")
     def creator_name(self) -> _builtins.str:
         """
-        The nickname of the user who enabled the secure access proxy feature.
+        (String) The nickname of the user who enabled the secure access proxy feature.
         """
         return pulumi.get(self, "creator_name")
 
@@ -671,7 +679,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="httpsPort")
     def https_port(self) -> _builtins.int:
         """
-        The port that was used by HTTPS clients to connect to the database instance.
+        (Int) The port that was used by HTTPS clients to connect to the database instance.
         """
         return pulumi.get(self, "https_port")
 
@@ -679,7 +687,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Proxy.
+        (String) The ID of the Proxy.
         """
         return pulumi.get(self, "id")
 
@@ -687,7 +695,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the database instance.
+        (String) The ID of the database instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -695,7 +703,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="privateEnable")
     def private_enable(self) -> _builtins.bool:
         """
-        Indicates whether the internal endpoint is enabled. Default value: true.
+        (Bool) Indicates whether the internal endpoint is enabled. Default value: `true`.
         """
         return pulumi.get(self, "private_enable")
 
@@ -703,7 +711,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="privateHost")
     def private_host(self) -> _builtins.str:
         """
-        The internal endpoint.
+        (String) The internal endpoint.
         """
         return pulumi.get(self, "private_host")
 
@@ -711,7 +719,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="protocolPort")
     def protocol_port(self) -> _builtins.int:
         """
-        Database protocol connection port number.
+        (Int) Database protocol connection port number.
         """
         return pulumi.get(self, "protocol_port")
 
@@ -719,7 +727,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> _builtins.str:
         """
-        Database protocol type, for example, MYSQL.
+        (String) Database protocol type, for example, MYSQL.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -727,7 +735,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="proxyId")
     def proxy_id(self) -> _builtins.str:
         """
-        The ID of the secure access proxy.
+        (String) The ID of the secure access proxy.
         """
         return pulumi.get(self, "proxy_id")
 
@@ -735,7 +743,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="publicEnable")
     def public_enable(self) -> _builtins.bool:
         """
-        Indicates whether the public endpoint is enabled.
+        (Bool) Indicates whether the public endpoint is enabled.
         """
         return pulumi.get(self, "public_enable")
 
@@ -743,7 +751,7 @@ class GetEnterpriseProxiesProxyResult(dict):
     @pulumi.getter(name="publicHost")
     def public_host(self) -> _builtins.str:
         """
-        The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled. **Note:** When the public network address is in the **true** state, the returned public network address is a valid address with DNS resolution capability. When the public address is in the **false** state, the returned Public address is an invalid address without DNS resolution.
+        (String) The public endpoint. A public endpoint is returned no matter whether the public endpoint is enabled or disabled.
         """
         return pulumi.get(self, "public_host")
 
@@ -764,17 +772,18 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
                  user_name: _builtins.str,
                  user_uid: _builtins.str):
         """
-        :param _builtins.str access_id: The authorized account of the security agent.
-        :param _builtins.str create_time: The authorization time of the security access agent permission.
-        :param _builtins.str id: Security Protection authorization ID.
-        :param _builtins.str indep_account: Database account.
-        :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str origin_info: The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
-        :param _builtins.str proxy_access_id: Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        :param _builtins.str access_id: (String) The authorized account of the security agent.
+        :param _builtins.str access_secret: (Sensitive, String) The secret of the database access account.
+        :param _builtins.str create_time: (String) The authorization time of the security access agent permission.
+        :param _builtins.str id: (String) Security Protection authorization ID.
+        :param _builtins.str indep_account: (String) Database account.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str origin_info: (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+        :param _builtins.str proxy_access_id: (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         :param _builtins.str proxy_id: The ID of the security agent.
-        :param _builtins.str user_id: The user ID.
-        :param _builtins.str user_name: User nickname.
-        :param _builtins.str user_uid: User UID.
+        :param _builtins.str user_id: (String) The user ID.
+        :param _builtins.str user_name: (String) User nickname.
+        :param _builtins.str user_uid: (String) User UID.
         """
         pulumi.set(__self__, "access_id", access_id)
         pulumi.set(__self__, "access_secret", access_secret)
@@ -793,20 +802,23 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="accessId")
     def access_id(self) -> _builtins.str:
         """
-        The authorized account of the security agent.
+        (String) The authorized account of the security agent.
         """
         return pulumi.get(self, "access_id")
 
     @_builtins.property
     @pulumi.getter(name="accessSecret")
     def access_secret(self) -> _builtins.str:
+        """
+        (Sensitive, String) The secret of the database access account.
+        """
         return pulumi.get(self, "access_secret")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The authorization time of the security access agent permission.
+        (String) The authorization time of the security access agent permission.
         """
         return pulumi.get(self, "create_time")
 
@@ -814,7 +826,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Security Protection authorization ID.
+        (String) Security Protection authorization ID.
         """
         return pulumi.get(self, "id")
 
@@ -822,7 +834,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="indepAccount")
     def indep_account(self) -> _builtins.str:
         """
-        Database account.
+        (String) Database account.
         """
         return pulumi.get(self, "indep_account")
 
@@ -830,7 +842,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -838,7 +850,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="originInfo")
     def origin_info(self) -> _builtins.str:
         """
-        The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+        (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
         """
         return pulumi.get(self, "origin_info")
 
@@ -846,7 +858,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="proxyAccessId")
     def proxy_access_id(self) -> _builtins.str:
         """
-        Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         """
         return pulumi.get(self, "proxy_access_id")
 
@@ -862,7 +874,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -870,7 +882,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        User nickname.
+        (String) User nickname.
         """
         return pulumi.get(self, "user_name")
 
@@ -878,7 +890,7 @@ class GetEnterpriseProxyAccessesAccessResult(dict):
     @pulumi.getter(name="userUid")
     def user_uid(self) -> _builtins.str:
         """
-        User UID.
+        (String) User UID.
         """
         return pulumi.get(self, "user_uid")
 
@@ -897,15 +909,16 @@ class GetEnterpriseUsersUserResult(dict):
                  user_id: _builtins.str,
                  user_name: _builtins.str):
         """
-        :param _builtins.str id: The Alibaba Cloud unique ID (UID) of the user.
-        :param _builtins.str mobile: The DingTalk number or mobile number of the user.
-        :param _builtins.str nick_name: The nickname of the user.
-        :param _builtins.int parent_uid: The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
-        :param Sequence[_builtins.int] role_ids: The list ids of the role that the user plays.
-        :param Sequence[_builtins.str] role_names: The list names of the role that he user plays.
-        :param _builtins.str status: The status of the user.
-        :param _builtins.str user_id: The ID of the user.
-        :param _builtins.str user_name: The nickname of the user.
+        :param _builtins.str id: (String) The Alibaba Cloud unique ID (UID) of the user.
+        :param _builtins.str mobile: (String) The DingTalk number or mobile number of the user.
+        :param _builtins.str nick_name: (String) The nickname of the user.
+        :param _builtins.int parent_uid: (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+        :param Sequence[_builtins.int] role_ids: (List) The list ids of the role that the user plays.
+        :param Sequence[_builtins.str] role_names: (List) The list names of the role that he user plays.
+        :param _builtins.str status: The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
+        :param _builtins.str uid: (String) The UID of the user.
+        :param _builtins.str user_id: (String) The ID of the user.
+        :param _builtins.str user_name: (String) The nickname of the user.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "mobile", mobile)
@@ -922,7 +935,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Alibaba Cloud unique ID (UID) of the user.
+        (String) The Alibaba Cloud unique ID (UID) of the user.
         """
         return pulumi.get(self, "id")
 
@@ -930,7 +943,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter
     def mobile(self) -> _builtins.str:
         """
-        The DingTalk number or mobile number of the user.
+        (String) The DingTalk number or mobile number of the user.
         """
         return pulumi.get(self, "mobile")
 
@@ -938,7 +951,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter(name="nickName")
     def nick_name(self) -> _builtins.str:
         """
-        The nickname of the user.
+        (String) The nickname of the user.
         """
         return pulumi.get(self, "nick_name")
 
@@ -946,7 +959,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter(name="parentUid")
     def parent_uid(self) -> _builtins.int:
         """
-        The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+        (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
         """
         return pulumi.get(self, "parent_uid")
 
@@ -954,7 +967,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter(name="roleIds")
     def role_ids(self) -> Sequence[_builtins.int]:
         """
-        The list ids of the role that the user plays.
+        (List) The list ids of the role that the user plays.
         """
         return pulumi.get(self, "role_ids")
 
@@ -962,7 +975,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter(name="roleNames")
     def role_names(self) -> Sequence[_builtins.str]:
         """
-        The list names of the role that he user plays.
+        (List) The list names of the role that he user plays.
         """
         return pulumi.get(self, "role_names")
 
@@ -970,20 +983,23 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the user.
+        The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
     def uid(self) -> _builtins.str:
+        """
+        (String) The UID of the user.
+        """
         return pulumi.get(self, "uid")
 
     @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The ID of the user.
+        (String) The ID of the user.
         """
         return pulumi.get(self, "user_id")
 
@@ -991,7 +1007,7 @@ class GetEnterpriseUsersUserResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        The nickname of the user.
+        (String) The nickname of the user.
         """
         return pulumi.get(self, "user_name")
 
@@ -1004,10 +1020,10 @@ class GetUserTenantsTenantResult(dict):
                  tenant_name: _builtins.str,
                  tid: _builtins.str):
         """
-        :param _builtins.str id: The user tenant id.
-        :param _builtins.str status: The status of the user tenant.
-        :param _builtins.str tenant_name: The name of the user tenant.
-        :param _builtins.str tid: The user tenant id. Same as id.
+        :param _builtins.str id: (String) The user tenant id.
+        :param _builtins.str status: The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
+        :param _builtins.str tenant_name: (String) The name of the user tenant.
+        :param _builtins.str tid: (String) The user tenant id. Same as id.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "status", status)
@@ -1018,7 +1034,7 @@ class GetUserTenantsTenantResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The user tenant id.
+        (String) The user tenant id.
         """
         return pulumi.get(self, "id")
 
@@ -1026,7 +1042,7 @@ class GetUserTenantsTenantResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the user tenant.
+        The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
         """
         return pulumi.get(self, "status")
 
@@ -1034,7 +1050,7 @@ class GetUserTenantsTenantResult(dict):
     @pulumi.getter(name="tenantName")
     def tenant_name(self) -> _builtins.str:
         """
-        The name of the user tenant.
+        (String) The name of the user tenant.
         """
         return pulumi.get(self, "tenant_name")
 
@@ -1042,7 +1058,7 @@ class GetUserTenantsTenantResult(dict):
     @pulumi.getter
     def tid(self) -> _builtins.str:
         """
-        The user tenant id. Same as id.
+        (String) The user tenant id. Same as id.
         """
         return pulumi.get(self, "tid")
 

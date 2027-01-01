@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetDbInstancePlansPlanPlanConfigResumeResult
     {
         /// <summary>
-        /// The executed time of the Plan.
+        /// (String) The executed time of the Plan.
         /// </summary>
         public readonly string ExecuteTime;
         /// <summary>
-        /// The Cron Time of the plan.
+        /// (String) The Cron Time of the plan.
         /// </summary>
         public readonly string PlanCronTime;
         /// <summary>
-        /// The Status of the plan Task.
+        /// (String) The Status of the plan Task.
         /// </summary>
         public readonly string PlanTaskStatus;
 

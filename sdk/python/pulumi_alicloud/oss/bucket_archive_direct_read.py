@@ -25,7 +25,7 @@ class BucketArchiveDirectReadArgs:
         The set of arguments for constructing a BucketArchiveDirectRead resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         pulumi.set(__self__, "bucket", bucket)
         pulumi.set(__self__, "enabled", enabled)
@@ -46,7 +46,7 @@ class BucketArchiveDirectReadArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
-        Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "enabled")
 
@@ -64,7 +64,7 @@ class _BucketArchiveDirectReadState:
         Input properties used for looking up and filtering BucketArchiveDirectRead resources.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -87,7 +87,7 @@ class _BucketArchiveDirectReadState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "enabled")
 
@@ -150,7 +150,7 @@ class BucketArchiveDirectRead(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         ...
     @overload
@@ -252,7 +252,7 @@ class BucketArchiveDirectRead(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -284,7 +284,7 @@ class BucketArchiveDirectRead(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "enabled")
 

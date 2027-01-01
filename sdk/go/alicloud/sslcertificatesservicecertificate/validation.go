@@ -166,11 +166,11 @@ import (
 type Validation struct {
 	pulumi.CustomResourceState
 
-	// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+	// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 	CertIdentifier pulumi.StringOutput `pulumi:"certIdentifier"`
-	// The ID of the issued certificate.
+	// (Int) The ID of the issued certificate.
 	CertificateId pulumi.IntOutput `pulumi:"certificateId"`
-	// The status of the issued certificate.
+	// (String) The status of the issued certificate.
 	CertificateStatus pulumi.StringOutput `pulumi:"certificateStatus"`
 	// The ID of the certificate instance whose application is being waited on.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -211,11 +211,11 @@ func GetValidation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Validation resources.
 type validationState struct {
-	// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+	// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 	CertIdentifier *string `pulumi:"certIdentifier"`
-	// The ID of the issued certificate.
+	// (Int) The ID of the issued certificate.
 	CertificateId *int `pulumi:"certificateId"`
-	// The status of the issued certificate.
+	// (String) The status of the issued certificate.
 	CertificateStatus *string `pulumi:"certificateStatus"`
 	// The ID of the certificate instance whose application is being waited on.
 	InstanceId *string `pulumi:"instanceId"`
@@ -224,11 +224,11 @@ type validationState struct {
 }
 
 type ValidationState struct {
-	// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+	// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 	CertIdentifier pulumi.StringPtrInput
-	// The ID of the issued certificate.
+	// (Int) The ID of the issued certificate.
 	CertificateId pulumi.IntPtrInput
-	// The status of the issued certificate.
+	// (String) The status of the issued certificate.
 	CertificateStatus pulumi.StringPtrInput
 	// The ID of the certificate instance whose application is being waited on.
 	InstanceId pulumi.StringPtrInput
@@ -348,17 +348,17 @@ func (o ValidationOutput) ToValidationOutputWithContext(ctx context.Context) Val
 	return o
 }
 
-// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
 func (o ValidationOutput) CertIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *Validation) pulumi.StringOutput { return v.CertIdentifier }).(pulumi.StringOutput)
 }
 
-// The ID of the issued certificate.
+// (Int) The ID of the issued certificate.
 func (o ValidationOutput) CertificateId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Validation) pulumi.IntOutput { return v.CertificateId }).(pulumi.IntOutput)
 }
 
-// The status of the issued certificate.
+// (String) The status of the issued certificate.
 func (o ValidationOutput) CertificateStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Validation) pulumi.StringOutput { return v.CertificateStatus }).(pulumi.StringOutput)
 }

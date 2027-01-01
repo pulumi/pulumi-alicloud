@@ -82,7 +82,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eds/simpleOfficeSite:SimpleOfficeSite")
 public class SimpleOfficeSite extends com.pulumi.resources.CustomResource {
     /**
-     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -92,7 +92,7 @@ public class SimpleOfficeSite extends com.pulumi.resources.CustomResource {
     private Output<Integer> bandwidth;
 
     /**
-     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      * 
      */
     public Output<Integer> bandwidth() {
@@ -242,14 +242,14 @@ public class SimpleOfficeSite extends com.pulumi.resources.CustomResource {
         return this.ssoEnabled;
     }
     /**
-     * Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+     * (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+     * @return (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
      * 
      */
     public Output<String> status() {

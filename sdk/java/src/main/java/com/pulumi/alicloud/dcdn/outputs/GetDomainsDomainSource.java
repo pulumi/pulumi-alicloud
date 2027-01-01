@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainSource {
     /**
-     * @return The origin address.
+     * @return (String) The origin address.
      * 
      */
     private String content;
     /**
-     * @return The status of the origin.
+     * @return (String) The status of the origin.
      * 
      */
     private String enabled;
     /**
-     * @return The port number.
+     * @return (Int) The port number.
      * 
      */
     private Integer port;
     /**
-     * @return The priority of the origin if multiple origins are specified.
+     * @return (String) The priority of the origin if multiple origins are specified.
      * 
      */
     private String priority;
     /**
-     * @return The type of the origin. Valid values:
+     * @return (String) The type of the origin. Valid values:
      * 
      */
     private String type;
     /**
-     * @return The weight of the origin if multiple origins are specified.
+     * @return (String) The weight of the origin if multiple origins are specified.
      * 
      */
     private String weight;
 
     private GetDomainsDomainSource() {}
     /**
-     * @return The origin address.
+     * @return (String) The origin address.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The status of the origin.
+     * @return (String) The status of the origin.
      * 
      */
     public String enabled() {
         return this.enabled;
     }
     /**
-     * @return The port number.
+     * @return (Int) The port number.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The priority of the origin if multiple origins are specified.
+     * @return (String) The priority of the origin if multiple origins are specified.
      * 
      */
     public String priority() {
         return this.priority;
     }
     /**
-     * @return The type of the origin. Valid values:
+     * @return (String) The type of the origin. Valid values:
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The weight of the origin if multiple origins are specified.
+     * @return (String) The weight of the origin if multiple origins are specified.
      * 
      */
     public String weight() {

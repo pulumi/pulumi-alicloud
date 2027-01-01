@@ -18,9 +18,17 @@ import javax.annotation.Nullable;
 /**
  * Provides a APIG Policy resource.
  * 
- * For information about APIG Policy and how to use it, see [What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateAndAttachPolicy).
+ * For information about APIG Policy and how to use it, see [What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePolicy).
  * 
  * &gt; **NOTE:** Available since v1.292.0.
+ * 
+ * &gt; **NOTE:** The resource supports two creation modes. Omitting `attachResourceType` and `attachResourceIds` creates a standalone policy, whose mount points are managed by alicloud_apig_policy_attachment; setting both fields creates the policy and attaches it in one step through the CreateAndAttachPolicy API. The two fields must be set together or omitted together. The two resources manage disjoint bindings: the create-and-attach mode creates one attachment record covering every id in `attachResourceIds` — a record that covers several resources is managed only here (or outside Terraform), while alicloud.apig.PolicyAttachment models a single binding and rejects such a record on create, import and refresh. Do not declare the same mount point in both resources.
+ * 
+ * &gt; **NOTE:** A standalone policy requires `policyName`: the CreatePolicy and UpdatePolicy APIs always send the name, so a configuration without it — creating a standalone policy, or removing the name of an existing one — is rejected at plan time. `policyName` stays optional in the create-and-attach mode.
+ * 
+ * &gt; **NOTE:** Importing reads back the policy itself, without the attach fields. Mount points of an imported policy are managed by alicloud.apig.PolicyAttachment resources.
+ * 
+ * &gt; **NOTE:** Some attach points are environment-independent: a `ServiceTls` policy mounted on a `GatewayService` is reported with `environmentId` `&#34;*&#34;` covering every environment of the gateway, whatever environment the mount was declared with. Declare `environmentId = &#34;*&#34;` for such attach points in alicloud_apig_policy_attachment; a concrete environment fails with an explicit error at creation time.
  * 
  * ## Example Usage
  * 
@@ -33,20 +41,21 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.vpc.Network;
- * import com.pulumi.alicloud.vpc.NetworkArgs;
- * import com.pulumi.alicloud.vpc.Switch;
- * import com.pulumi.alicloud.vpc.SwitchArgs;
+ * import com.pulumi.alicloud.vpc.VpcFunctions;
+ * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
+ * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
  * import com.pulumi.alicloud.apig.Gateway;
  * import com.pulumi.alicloud.apig.GatewayArgs;
  * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
  * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
  * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
- * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
  * import com.pulumi.alicloud.apig.Service;
  * import com.pulumi.alicloud.apig.ServiceArgs;
  * import com.pulumi.alicloud.apig.Policy;
  * import com.pulumi.alicloud.apig.PolicyArgs;
+ * import com.pulumi.alicloud.apig.PolicyAttachment;
+ * import com.pulumi.alicloud.apig.PolicyAttachmentArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -62,52 +71,55 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Network("default", NetworkArgs.builder()
- *             .vpcName(String.format("%s-vpc", name))
- *             .cidrBlock("192.168.0.0/16")
+ *         final var default = VpcFunctions.getNetworks(GetNetworksArgs.builder()
+ *             .nameRegex("^default-NODELETING$")
  *             .build());
  * 
- *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
- *             .vswitchName(String.format("%s-vsw", name))
- *             .vpcId(default_.id())
- *             .zoneId("cn-hangzhou-b")
- *             .cidrBlock("192.168.15.0/24")
+ *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
+ *             .vpcId(default_.ids()[0])
  *             .build());
  * 
  *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
- *             .gatewayName(String.format("%s-gw", name))
- *             .gatewayType("API")
- *             .paymentType("PayAsYouGo")
- *             .spec("apigw.small.x1")
  *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
- *                 .type("Intranet")
- *                 .build())
- *             .vpc(GatewayVpcArgs.builder()
- *                 .vpcId(default_.id())
- *                 .build())
- *             .vswitch(GatewayVswitchArgs.builder()
- *                 .vswitchId(defaultSwitch.id())
+ *                 .type("Internet")
  *                 .build())
  *             .zoneConfig(GatewayZoneConfigArgs.builder()
  *                 .selectOption("Auto")
  *                 .build())
+ *             .vpc(GatewayVpcArgs.builder()
+ *                 .vpcId(default_.ids()[0])
+ *                 .build())
+ *             .vswitch(GatewayVswitchArgs.builder()
+ *                 .vswitchId(defaultGetSwitches.ids()[0])
+ *                 .build())
+ *             .gatewayType("API")
+ *             .paymentType("PayAsYouGo")
+ *             .gatewayName(String.format("%sgw", name))
+ *             .spec("apigw.small.x1")
  *             .build());
  * 
  *         var defaultService = new Service("defaultService", ServiceArgs.builder()
- *             .serviceName(String.format("%s-svc", name))
+ *             .serviceName(String.format("%ssvc", name))
  *             .sourceType("DNS")
  *             .gatewayId(defaultGateway.id())
  *             .addresses("httpbin.org:8080")
  *             .build());
  * 
  *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
- *             .policyName(name)
+ *             .policyName(String.format("%spolicy", name))
  *             .policyClassName("ServiceTls")
- *             .policyConfig("}{&#92;{@code "mode}&#92;{@code ":}&#92;{@code "SIMPLE}&#92;{@code ",}&#92;{@code "sni}&#92;{@code ":}&#92;{@code "aaaa}&#92;{@code ",}&#92;{@code "enable}&#92;{@code ":true}}{@code ")
+ *             .policyConfig("}{&#92;{@code "enable}&#92;{@code ":true,}&#92;{@code "mode}&#92;{@code ":}&#92;{@code "SIMPLE}&#92;{@code ",}&#92;{@code "sni}&#92;{@code ":}&#92;{@code "aaaa}&#92;{@code "}}{@code ")
+ *             .build());
+ * 
+ *         // A ServiceTls policy mounted on a GatewayService is environment-independent:
+ *         // the service reports the attachment's environmentId as "*", covering every
+ *         // environment of the gateway.
+ *         var defaultPolicyAttachment = new PolicyAttachment("defaultPolicyAttachment", PolicyAttachmentArgs.builder()
+ *             .policyId(defaultPolicy.id())
  *             .gatewayId(defaultGateway.id())
- *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+ *             .environmentId("*")
+ *             .attachResourceId(defaultService.id())
  *             .attachResourceType("GatewayService")
- *             .attachResourceIds(defaultService.id())
  *             .build());
  * 
  *     }}{@code
@@ -129,21 +141,21 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apig/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * The Mount point id list.
+     * The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     @Export(name="attachResourceIds", refs={List.class,String.class}, tree="[0,1]")
-    private Output<List<String>> attachResourceIds;
+    private Output</* @Nullable */ List<String>> attachResourceIds;
 
     /**
-     * @return The Mount point id list.
+     * @return The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
-    public Output<List<String>> attachResourceIds() {
-        return this.attachResourceIds;
+    public Output<Optional<List<String>>> attachResourceIds() {
+        return Codegen.optional(this.attachResourceIds);
     }
     /**
-     * Policies support mount point types.
+     * Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attachResourceIds`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * - HttpApi:HttpApi.
      * - Operation: the Operation of the HttpApi.
      * - GatewayRoute: Gateway route.
@@ -151,13 +163,15 @@ public class Policy extends com.pulumi.resources.CustomResource {
      * - GatewayServicePort: The Gateway service port.
      * - Domain: The Gateway Domain name.
      * - Gateway: Gateway.
+     * 
+     * These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through alicloud.apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
      * 
      */
     @Export(name="attachResourceType", refs={String.class}, tree="[0]")
-    private Output<String> attachResourceType;
+    private Output</* @Nullable */ String> attachResourceType;
 
     /**
-     * @return Policies support mount point types.
+     * @return Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attachResourceIds`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * - HttpApi:HttpApi.
      * - Operation: the Operation of the HttpApi.
      * - GatewayRoute: Gateway route.
@@ -166,33 +180,35 @@ public class Policy extends com.pulumi.resources.CustomResource {
      * - Domain: The Gateway Domain name.
      * - Gateway: Gateway.
      * 
+     * These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through alicloud.apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+     * 
      */
-    public Output<String> attachResourceType() {
-        return this.attachResourceType;
+    public Output<Optional<String>> attachResourceType() {
+        return Codegen.optional(this.attachResourceType);
     }
     /**
-     * Environment id
+     * Environment id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     @Export(name="environmentId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> environmentId;
 
     /**
-     * @return Environment id
+     * @return Environment id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     public Output<Optional<String>> environmentId() {
         return Codegen.optional(this.environmentId);
     }
     /**
-     * Gateway id
+     * Gateway id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     @Export(name="gatewayId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> gatewayId;
 
     /**
-     * @return Gateway id
+     * @return Gateway id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     public Output<Optional<String>> gatewayId() {
@@ -227,28 +243,28 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return this.policyClassName;
     }
     /**
-     * Policy Configuration
+     * Policy Configuration. The value is a JSON object whose fields depend on `policyClassName`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{&#34;unit&#34;:&#34;Second&#34;,&#34;limit&#34;:100,&#34;responseStatusCode&#34;:429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{&#34;mode&#34;:&#34;SIMPLE&#34;,&#34;sni&#34;:&#34;aaaa&#34;,&#34;enable&#34;:true}`.
      * 
      */
     @Export(name="policyConfig", refs={String.class}, tree="[0]")
     private Output<String> policyConfig;
 
     /**
-     * @return Policy Configuration
+     * @return Policy Configuration. The value is a JSON object whose fields depend on `policyClassName`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{&#34;unit&#34;:&#34;Second&#34;,&#34;limit&#34;:100,&#34;responseStatusCode&#34;:429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{&#34;mode&#34;:&#34;SIMPLE&#34;,&#34;sni&#34;:&#34;aaaa&#34;,&#34;enable&#34;:true}`.
      * 
      */
     public Output<String> policyConfig() {
         return this.policyConfig;
     }
     /**
-     * Policy Name
+     * Policy Name. Required when `attachResourceType` and `attachResourceIds` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
      * 
      */
     @Export(name="policyName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> policyName;
 
     /**
-     * @return Policy Name
+     * @return Policy Name. Required when `attachResourceType` and `attachResourceIds` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
      * 
      */
     public Output<Optional<String>> policyName() {

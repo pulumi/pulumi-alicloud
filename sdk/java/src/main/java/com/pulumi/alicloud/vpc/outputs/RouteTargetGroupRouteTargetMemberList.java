@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteTargetGroupRouteTargetMemberList {
     /**
-     * @return Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+     * @return (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
      * 
      */
     private @Nullable String enableStatus;
     /**
-     * @return The health check status of the current route target configuration.
+     * @return (String) The health check status of the current route target configuration.
      * 
      */
     private @Nullable String healthCheckStatus;
@@ -38,22 +38,23 @@ public final class RouteTargetGroupRouteTargetMemberList {
      * @return Sets the weight attribute for the current route target configuration.
      * 
      * In active-standby mode, the weight can only be set to 0 or 100:
-     * - Only one route target configuration can be set to 100, serving as the active instance.
-     * - Only one route target configuration can be set to 0, serving as the standby instance.
+     * 
+     * * Only one route target configuration can be set to 100, serving as the active instance.
+     * * Only one route target configuration can be set to 0, serving as the standby instance.
      * 
      */
     private Integer weight;
 
     private RouteTargetGroupRouteTargetMemberList() {}
     /**
-     * @return Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+     * @return (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
      * 
      */
     public Optional<String> enableStatus() {
         return Optional.ofNullable(this.enableStatus);
     }
     /**
-     * @return The health check status of the current route target configuration.
+     * @return (String) The health check status of the current route target configuration.
      * 
      */
     public Optional<String> healthCheckStatus() {
@@ -78,8 +79,9 @@ public final class RouteTargetGroupRouteTargetMemberList {
      * @return Sets the weight attribute for the current route target configuration.
      * 
      * In active-standby mode, the weight can only be set to 0 or 100:
-     * - Only one route target configuration can be set to 100, serving as the active instance.
-     * - Only one route target configuration can be set to 0, serving as the standby instance.
+     * 
+     * * Only one route target configuration can be set to 100, serving as the active instance.
+     * * Only one route target configuration can be set to 0, serving as the standby instance.
      * 
      */
     public Integer weight() {

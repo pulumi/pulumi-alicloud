@@ -82,7 +82,7 @@ export interface GetCacheReserveInstancesArgs {
  */
 export interface GetCacheReserveInstancesResult {
     /**
-     * The ID of the Cache Reserve Instance.
+     * (String) The ID of the Cache Reserve Instance.
      */
     readonly cacheReserveInstanceId?: string;
     /**
@@ -91,14 +91,14 @@ export interface GetCacheReserveInstancesResult {
     readonly id: string;
     readonly ids?: string[];
     /**
-     * A list of Cache Reserve Instances. Each element contains the following attributes:
+     * A list of Cache Reserve Instances.
      */
     readonly instances: outputs.esa.GetCacheReserveInstancesInstance[];
     readonly outputFile?: string;
     readonly sortBy?: string;
     readonly sortOrder?: string;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     readonly status?: string;
 }

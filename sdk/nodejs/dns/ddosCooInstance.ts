@@ -15,6 +15,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** From version 1.214.0, if `productType` is set to `ddoscoo` or `ddoscooIntl`, the provider `region` should be set to `cn-hangzhou`, and if `productType` is set to `ddosDip`, the provider `region` should be set to `ap-southeast-1`.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -90,11 +92,15 @@ export class DdosCooInstance extends pulumi.CustomResource {
     }
 
     /**
-     * The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `addressType` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+     *
+     * > **NOTE:** `addressType` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     declare public readonly addressType: pulumi.Output<string>;
     /**
-     * Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+     *
+     * > **NOTE:** `bandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     declare public readonly bandwidth: pulumi.Output<string>;
     /**
@@ -102,11 +108,13 @@ export class DdosCooInstance extends pulumi.CustomResource {
      */
     declare public readonly bandwidthMode: pulumi.Output<string | undefined>;
     /**
-     * Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `baseBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+     *
+     * > **NOTE:** `baseBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     declare public readonly baseBandwidth: pulumi.Output<string>;
     /**
-     * (Available since v1.248.0) The time when the instance was created.
+     * (Int, Available since v1.248.0) The time when the instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -122,7 +130,7 @@ export class DdosCooInstance extends pulumi.CustomResource {
      */
     declare public readonly functionVersion: pulumi.Output<string>;
     /**
-     * (Available since v1.212.0) The IP address of the Instance.
+     * (String, Available since v1.212.0) The IP address of the Instance.
      */
     declare public /*out*/ readonly ip: pulumi.Output<string>;
     /**
@@ -134,15 +142,19 @@ export class DdosCooInstance extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The clean bandwidth provided by the instance. **NOTE:** `normalBandwidth` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalBandwidth` can be modified.
+     * The clean bandwidth provided by the instance.
+     *
+     * > **NOTE:** `normalBandwidth` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalBandwidth` can be modified.
      */
     declare public readonly normalBandwidth: pulumi.Output<string>;
     /**
-     * The clean QPS provided by the instance. **NOTE:** `normalQps` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalQps` can be modified.
+     * The clean QPS provided by the instance.
+     *
+     * > **NOTE:** `normalQps` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalQps` can be modified.
      */
     declare public readonly normalQps: pulumi.Output<string>;
     /**
-     * The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+     * The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
@@ -158,11 +170,13 @@ export class DdosCooInstance extends pulumi.CustomResource {
      */
     declare public readonly productType: pulumi.Output<string | undefined>;
     /**
-     * Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `serviceBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+     *
+     * > **NOTE:** `serviceBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     declare public readonly serviceBandwidth: pulumi.Output<string>;
     /**
-     * (Available since v1.248.0) The status of the instance.
+     * (Int, Available since v1.248.0) The status of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
@@ -245,11 +259,15 @@ export class DdosCooInstance extends pulumi.CustomResource {
  */
 export interface DdosCooInstanceState {
     /**
-     * The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `addressType` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+     *
+     * > **NOTE:** `addressType` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     addressType?: pulumi.Input<string | undefined>;
     /**
-     * Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+     *
+     * > **NOTE:** `bandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     bandwidth?: pulumi.Input<string | undefined>;
     /**
@@ -257,11 +275,13 @@ export interface DdosCooInstanceState {
      */
     bandwidthMode?: pulumi.Input<string | undefined>;
     /**
-     * Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `baseBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+     *
+     * > **NOTE:** `baseBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     baseBandwidth?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.248.0) The time when the instance was created.
+     * (Int, Available since v1.248.0) The time when the instance was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -277,7 +297,7 @@ export interface DdosCooInstanceState {
      */
     functionVersion?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.212.0) The IP address of the Instance.
+     * (String, Available since v1.212.0) The IP address of the Instance.
      */
     ip?: pulumi.Input<string | undefined>;
     /**
@@ -289,15 +309,19 @@ export interface DdosCooInstanceState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The clean bandwidth provided by the instance. **NOTE:** `normalBandwidth` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalBandwidth` can be modified.
+     * The clean bandwidth provided by the instance.
+     *
+     * > **NOTE:** `normalBandwidth` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalBandwidth` can be modified.
      */
     normalBandwidth?: pulumi.Input<string | undefined>;
     /**
-     * The clean QPS provided by the instance. **NOTE:** `normalQps` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalQps` can be modified.
+     * The clean QPS provided by the instance.
+     *
+     * > **NOTE:** `normalQps` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalQps` can be modified.
      */
     normalQps?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+     * The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -313,11 +337,13 @@ export interface DdosCooInstanceState {
      */
     productType?: pulumi.Input<string | undefined>;
     /**
-     * Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `serviceBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+     *
+     * > **NOTE:** `serviceBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     serviceBandwidth?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.248.0) The status of the instance.
+     * (Int, Available since v1.248.0) The status of the instance.
      */
     status?: pulumi.Input<number | undefined>;
     /**
@@ -331,11 +357,15 @@ export interface DdosCooInstanceState {
  */
 export interface DdosCooInstanceArgs {
     /**
-     * The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `addressType` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+     *
+     * > **NOTE:** `addressType` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     addressType?: pulumi.Input<string | undefined>;
     /**
-     * Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+     *
+     * > **NOTE:** `bandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     bandwidth?: pulumi.Input<string | undefined>;
     /**
@@ -343,7 +373,9 @@ export interface DdosCooInstanceArgs {
      */
     bandwidthMode?: pulumi.Input<string | undefined>;
     /**
-     * Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `baseBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+     *
+     * > **NOTE:** `baseBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     baseBandwidth?: pulumi.Input<string | undefined>;
     /**
@@ -367,15 +399,19 @@ export interface DdosCooInstanceArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The clean bandwidth provided by the instance. **NOTE:** `normalBandwidth` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalBandwidth` can be modified.
+     * The clean bandwidth provided by the instance.
+     *
+     * > **NOTE:** `normalBandwidth` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalBandwidth` can be modified.
      */
     normalBandwidth?: pulumi.Input<string | undefined>;
     /**
-     * The clean QPS provided by the instance. **NOTE:** `normalQps` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalQps` can be modified.
+     * The clean QPS provided by the instance.
+     *
+     * > **NOTE:** `normalQps` is valid only when `productType` is set to `ddosDip`. From version 1.248.0, `normalQps` can be modified.
      */
     normalQps?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+     * The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -391,7 +427,9 @@ export interface DdosCooInstanceArgs {
      */
     productType?: pulumi.Input<string | undefined>;
     /**
-     * Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `serviceBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
+     * Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+     *
+     * > **NOTE:** `serviceBandwidth` is valid only when `productType` is set to `ddoscoo` or `ddoscooIntl`.
      */
     serviceBandwidth?: pulumi.Input<string | undefined>;
     /**

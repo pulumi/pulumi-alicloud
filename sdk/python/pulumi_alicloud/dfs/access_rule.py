@@ -30,7 +30,7 @@ class AccessRuleArgs:
         :param pulumi.Input[_builtins.str] access_group_id: Permission group resource ID. You must specify the permission group ID when creating a permission rule.
         :param pulumi.Input[_builtins.str] network_segment: The IP address or network segment of the authorized object.
         :param pulumi.Input[_builtins.int] priority: Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
-        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         :param pulumi.Input[_builtins.str] description: Permission rule description.  No more than 32 characters in length.
         """
         pulumi.set(__self__, "access_group_id", access_group_id)
@@ -80,7 +80,7 @@ class AccessRuleArgs:
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         """
         return pulumi.get(self, "rw_access_type")
 
@@ -115,12 +115,12 @@ class _AccessRuleState:
         Input properties used for looking up and filtering AccessRule resources.
 
         :param pulumi.Input[_builtins.str] access_group_id: Permission group resource ID. You must specify the permission group ID when creating a permission rule.
-        :param pulumi.Input[_builtins.str] access_rule_id: The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
-        :param pulumi.Input[_builtins.str] create_time: Permission rule resource creation time.
+        :param pulumi.Input[_builtins.str] access_rule_id: (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+        :param pulumi.Input[_builtins.str] create_time: (String) Permission rule resource creation time.
         :param pulumi.Input[_builtins.str] description: Permission rule description.  No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] network_segment: The IP address or network segment of the authorized object.
         :param pulumi.Input[_builtins.int] priority: Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
-        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         """
         if access_group_id is not None:
             pulumi.set(__self__, "access_group_id", access_group_id)
@@ -153,7 +153,7 @@ class _AccessRuleState:
     @pulumi.getter(name="accessRuleId")
     def access_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+        (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
         """
         return pulumi.get(self, "access_rule_id")
 
@@ -165,7 +165,7 @@ class _AccessRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Permission rule resource creation time.
+        (String) Permission rule resource creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -213,7 +213,7 @@ class _AccessRuleState:
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         """
         return pulumi.get(self, "rw_access_type")
 
@@ -282,7 +282,7 @@ class AccessRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Permission rule description.  No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] network_segment: The IP address or network segment of the authorized object.
         :param pulumi.Input[_builtins.int] priority: Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
-        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         """
         ...
     @overload
@@ -401,12 +401,12 @@ class AccessRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_id: Permission group resource ID. You must specify the permission group ID when creating a permission rule.
-        :param pulumi.Input[_builtins.str] access_rule_id: The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
-        :param pulumi.Input[_builtins.str] create_time: Permission rule resource creation time.
+        :param pulumi.Input[_builtins.str] access_rule_id: (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+        :param pulumi.Input[_builtins.str] create_time: (String) Permission rule resource creation time.
         :param pulumi.Input[_builtins.str] description: Permission rule description.  No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] network_segment: The IP address or network segment of the authorized object.
         :param pulumi.Input[_builtins.int] priority: Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
-        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        :param pulumi.Input[_builtins.str] rw_access_type: The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -453,7 +453,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="accessRuleId")
     def access_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+        (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
         """
         return pulumi.get(self, "access_rule_id")
 
@@ -461,7 +461,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Permission rule resource creation time.
+        (String) Permission rule resource creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -493,7 +493,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         """
         return pulumi.get(self, "rw_access_type")
 

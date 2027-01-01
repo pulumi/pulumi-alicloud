@@ -168,14 +168,14 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Instance status. Valid values: &#34;Creating&#34;, &#34;Starting&#34;, &#34;Running&#34;, &#34;Stopping&#34; and &#34;Stopped&#34;. If undefined, all statuses are considered.
+     * Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Instance status. Valid values: &#34;Creating&#34;, &#34;Starting&#34;, &#34;Running&#34;, &#34;Stopping&#34; and &#34;Stopped&#34;. If undefined, all statuses are considered.
+     * @return Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
      * 
      */
     public Optional<String> status() {
@@ -184,6 +184,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
 
     /**
      * A map of tags assigned to the ECS instances. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -224,6 +225,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
 
     /**
      * @return A map of tags assigned to the ECS instances. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -451,7 +453,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status Instance status. Valid values: &#34;Creating&#34;, &#34;Starting&#34;, &#34;Running&#34;, &#34;Stopping&#34; and &#34;Stopped&#34;. If undefined, all statuses are considered.
+         * @param status Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
          * 
          * @return builder
          * 
@@ -463,6 +465,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
 
         /**
          * @param tags A map of tags assigned to the ECS instances. It must be in the format:
+         * 
          * <pre>
          * {@code
          * package generated_program;

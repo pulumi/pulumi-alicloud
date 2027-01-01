@@ -106,33 +106,34 @@ export class PrimaryEndpoint extends pulumi.CustomResource {
      */
     declare public readonly dbEndpointDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      */
     declare public /*out*/ readonly dbEndpointId: pulumi.Output<string>;
     /**
-     * Type of endpoint.
+     * (String) Type of endpoint.
      */
     declare public /*out*/ readonly endpointType: pulumi.Output<string>;
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      */
     declare public readonly netType: pulumi.Output<string | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     declare public readonly port: pulumi.Output<string>;
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     *
+     * > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      */
     declare public readonly sslAutoRotate: pulumi.Output<string | undefined>;
     /**
-     * The specifies SSL certificate download link.
+     * (String) The specifies SSL certificate download link.
      */
     declare public /*out*/ readonly sslCertificateUrl: pulumi.Output<string>;
     /**
-     * The SSL connection string.
+     * (String) The SSL connection string.
      */
     declare public /*out*/ readonly sslConnectionString: pulumi.Output<string>;
     /**
@@ -140,7 +141,7 @@ export class PrimaryEndpoint extends pulumi.CustomResource {
      */
     declare public readonly sslEnabled: pulumi.Output<string | undefined>;
     /**
-     * The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly sslExpireTime: pulumi.Output<string>;
 
@@ -209,33 +210,34 @@ export interface PrimaryEndpointState {
      */
     dbEndpointDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      */
     dbEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * Type of endpoint.
+     * (String) Type of endpoint.
      */
     endpointType?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     port?: pulumi.Input<string | undefined>;
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     *
+     * > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      */
     sslAutoRotate?: pulumi.Input<string | undefined>;
     /**
-     * The specifies SSL certificate download link.
+     * (String) The specifies SSL certificate download link.
      */
     sslCertificateUrl?: pulumi.Input<string | undefined>;
     /**
-     * The SSL connection string.
+     * (String) The SSL connection string.
      */
     sslConnectionString?: pulumi.Input<string | undefined>;
     /**
@@ -243,7 +245,7 @@ export interface PrimaryEndpointState {
      */
     sslEnabled?: pulumi.Input<string | undefined>;
     /**
-     * The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     sslExpireTime?: pulumi.Input<string | undefined>;
 }
@@ -265,16 +267,17 @@ export interface PrimaryEndpointArgs {
      */
     dbEndpointDescription?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     port?: pulumi.Input<string | undefined>;
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     *
+     * > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      */
     sslAutoRotate?: pulumi.Input<string | undefined>;

@@ -65,7 +65,7 @@ class _RemoteWriteState:
         Input properties used for looking up and filtering RemoteWrite resources.
 
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the Prometheus instance.
-        :param pulumi.Input[_builtins.str] remote_write_name: The name of the Remote Write configuration item.
+        :param pulumi.Input[_builtins.str] remote_write_name: (String) The name of the Remote Write configuration item.
         :param pulumi.Input[_builtins.str] remote_write_yaml: The details of the Remote Write configuration item. Specify the value in the YAML format.
         """
         if cluster_id is not None:
@@ -91,7 +91,7 @@ class _RemoteWriteState:
     @pulumi.getter(name="remoteWriteName")
     def remote_write_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Remote Write configuration item.
+        (String) The name of the Remote Write configuration item.
         """
         return pulumi.get(self, "remote_write_name")
 
@@ -330,7 +330,7 @@ class RemoteWrite(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the Prometheus instance.
-        :param pulumi.Input[_builtins.str] remote_write_name: The name of the Remote Write configuration item.
+        :param pulumi.Input[_builtins.str] remote_write_name: (String) The name of the Remote Write configuration item.
         :param pulumi.Input[_builtins.str] remote_write_yaml: The details of the Remote Write configuration item. Specify the value in the YAML format.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -366,7 +366,7 @@ class RemoteWrite(pulumi.CustomResource):
     @pulumi.getter(name="remoteWriteName")
     def remote_write_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Remote Write configuration item.
+        (String) The name of the Remote Write configuration item.
         """
         return pulumi.get(self, "remote_write_name")
 

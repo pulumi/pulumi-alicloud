@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Container Service (CS) and how to use it, see [What is Container Service (CS)](https://www.alibabacloud.com/help/en/product/85222.htm).
  *
- * > **NOTE:** Available in v1.113.0+
+ * > **NOTE:** Available since v1.113.0+
  *
  * ## Example Usage
  *
@@ -57,7 +57,7 @@ export interface GetAckServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
     readonly type: string;
@@ -67,7 +67,7 @@ export interface GetAckServiceResult {
  *
  * For information about Container Service (CS) and how to use it, see [What is Container Service (CS)](https://www.alibabacloud.com/help/en/product/85222.htm).
  *
- * > **NOTE:** Available in v1.113.0+
+ * > **NOTE:** Available since v1.113.0+
  *
  * ## Example Usage
  *

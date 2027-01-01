@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// Access control over VPC firewalls strategy access traffic of the protocol type.
+        /// Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         /// </summary>
         [Input("proto")]
         public string? Proto { get; set; }
@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? PageSize { get; set; }
 
         /// <summary>
-        /// Access control over VPC firewalls strategy access traffic of the protocol type.
+        /// Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         /// </summary>
         [Input("proto")]
         public Input<string>? Proto { get; set; }
@@ -321,19 +321,19 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetVpcFirewallControlPoliciesResult
     {
         /// <summary>
-        /// Access control over VPC firewalls are set in the access traffic via Alibaba cloud firewall way (ACT).
+        /// (String) Access control over VPC firewalls are set in the access traffic via Alibaba cloud firewall way (ACT).
         /// </summary>
         public readonly string? AclAction;
         /// <summary>
-        /// Access control over VPC firewalls strategy unique identifier.
+        /// (String) Access control over VPC firewalls strategy unique identifier.
         /// </summary>
         public readonly string? AclUuid;
         /// <summary>
-        /// Access control over VPC firewalls description of the strategy information.
+        /// (String) Access control over VPC firewalls description of the strategy information.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// Access control over VPC firewalls strategy the destination address in.
+        /// (String) Access control over VPC firewalls strategy the destination address in.
         /// </summary>
         public readonly string? Destination;
         /// <summary>
@@ -343,30 +343,30 @@ namespace Pulumi.AliCloud.CloudFirewall
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;
         /// <summary>
-        /// The UID of the member account of the current Alibaba cloud account.
+        /// (String) The UID of the member account of the current Alibaba cloud account.
         /// </summary>
         public readonly string? MemberUid;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// A list of Cloud Firewall Vpc Firewall Control Policies. Each element contains the following attributes:
+        /// A list of Cloud Firewall Vpc Firewall Control Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcFirewallControlPoliciesPolicyResult> Policies;
         /// <summary>
-        /// Access control over VPC firewalls strategy access traffic of the protocol type.
+        /// (String) Access control over VPC firewalls strategy access traffic of the protocol type.
         /// </summary>
         public readonly string? Proto;
         /// <summary>
-        /// The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
+        /// (Bool) The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
         /// </summary>
         public readonly bool? Release;
         /// <summary>
-        /// Access control over VPC firewalls strategy in the source address.
+        /// (String) Access control over VPC firewalls strategy in the source address.
         /// </summary>
         public readonly string? Source;
         /// <summary>
-        /// The ID of the VPC firewall instance.
+        /// (String) The ID of the VPC firewall instance.
         /// </summary>
         public readonly string VpcFirewallId;
 

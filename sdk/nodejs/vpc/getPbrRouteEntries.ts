@@ -7,9 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **NOTE:** Available in v1.162.0+.
- *
  * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+ *
+ * > **NOTE:** Available since v1.162.0+.
  *
  * ## Example Usage
  *
@@ -56,7 +56,7 @@ export interface GetPbrRouteEntriesArgs {
  */
 export interface GetPbrRouteEntriesResult {
     /**
-     * A list of VPN Pbr Route Entries. Each element contains the following attributes:
+     * A list of VPN Pbr Route Entries.
      */
     readonly entries: outputs.vpc.GetPbrRouteEntriesEntry[];
     /**
@@ -66,14 +66,14 @@ export interface GetPbrRouteEntriesResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the vpn gateway.
+     * (String) The ID of the vpn gateway.
      */
     readonly vpnGatewayId: string;
 }
 /**
- * > **NOTE:** Available in v1.162.0+.
- *
  * The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+ *
+ * > **NOTE:** Available since v1.162.0+.
  *
  * ## Example Usage
  *

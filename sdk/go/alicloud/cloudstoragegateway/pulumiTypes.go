@@ -14,21 +14,21 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetExpressSyncsSync struct {
-	// The name of the OSS Bucket.
+	// (String) The name of the OSS Bucket.
 	BucketName string `pulumi:"bucketName"`
-	// The prefix of the OSS Bucket.
+	// (String) The prefix of the OSS Bucket.
 	BucketPrefix string `pulumi:"bucketPrefix"`
-	// The region of the OSS Bucket.
+	// (String) The region of the OSS Bucket.
 	BucketRegion string `pulumi:"bucketRegion"`
-	// The description of the Express Sync.
+	// (String) The description of the Express Sync.
 	Description string `pulumi:"description"`
-	// The ID of the Express Sync.
+	// (String) The ID of the Express Sync.
 	ExpressSyncId string `pulumi:"expressSyncId"`
-	// The name of the Express Sync.
+	// (String) The name of the Express Sync.
 	ExpressSyncName string `pulumi:"expressSyncName"`
-	// The resource ID in terraform of Express Sync. The value is formate as <express_sync_id>.
+	// (String) The resource ID in terraform of Express Sync. The value is formate as `<express_sync_id>`.
 	Id string `pulumi:"id"`
-	// The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+	// (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
 	MnsTopic string `pulumi:"mnsTopic"`
 }
 
@@ -44,21 +44,21 @@ type GetExpressSyncsSyncInput interface {
 }
 
 type GetExpressSyncsSyncArgs struct {
-	// The name of the OSS Bucket.
+	// (String) The name of the OSS Bucket.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
-	// The prefix of the OSS Bucket.
+	// (String) The prefix of the OSS Bucket.
 	BucketPrefix pulumi.StringInput `pulumi:"bucketPrefix"`
-	// The region of the OSS Bucket.
+	// (String) The region of the OSS Bucket.
 	BucketRegion pulumi.StringInput `pulumi:"bucketRegion"`
-	// The description of the Express Sync.
+	// (String) The description of the Express Sync.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Express Sync.
+	// (String) The ID of the Express Sync.
 	ExpressSyncId pulumi.StringInput `pulumi:"expressSyncId"`
-	// The name of the Express Sync.
+	// (String) The name of the Express Sync.
 	ExpressSyncName pulumi.StringInput `pulumi:"expressSyncName"`
-	// The resource ID in terraform of Express Sync. The value is formate as <express_sync_id>.
+	// (String) The resource ID in terraform of Express Sync. The value is formate as `<express_sync_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+	// (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
 	MnsTopic pulumi.StringInput `pulumi:"mnsTopic"`
 }
 
@@ -113,42 +113,42 @@ func (o GetExpressSyncsSyncOutput) ToGetExpressSyncsSyncOutputWithContext(ctx co
 	return o
 }
 
-// The name of the OSS Bucket.
+// (String) The name of the OSS Bucket.
 func (o GetExpressSyncsSyncOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.BucketName }).(pulumi.StringOutput)
 }
 
-// The prefix of the OSS Bucket.
+// (String) The prefix of the OSS Bucket.
 func (o GetExpressSyncsSyncOutput) BucketPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.BucketPrefix }).(pulumi.StringOutput)
 }
 
-// The region of the OSS Bucket.
+// (String) The region of the OSS Bucket.
 func (o GetExpressSyncsSyncOutput) BucketRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.BucketRegion }).(pulumi.StringOutput)
 }
 
-// The description of the Express Sync.
+// (String) The description of the Express Sync.
 func (o GetExpressSyncsSyncOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Express Sync.
+// (String) The ID of the Express Sync.
 func (o GetExpressSyncsSyncOutput) ExpressSyncId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.ExpressSyncId }).(pulumi.StringOutput)
 }
 
-// The name of the Express Sync.
+// (String) The name of the Express Sync.
 func (o GetExpressSyncsSyncOutput) ExpressSyncName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.ExpressSyncName }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Express Sync. The value is formate as <express_sync_id>.
+// (String) The resource ID in terraform of Express Sync. The value is formate as `<express_sync_id>`.
 func (o GetExpressSyncsSyncOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+// (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
 func (o GetExpressSyncsSyncOutput) MnsTopic() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExpressSyncsSync) string { return v.MnsTopic }).(pulumi.StringOutput)
 }
@@ -174,56 +174,57 @@ func (o GetExpressSyncsSyncArrayOutput) Index(i pulumi.IntInput) GetExpressSyncs
 }
 
 type GetGatewayBlockVolumesVolume struct {
-	// The IP ADDRESS.
+	// (String) The IP ADDRESS.
 	Address string `pulumi:"address"`
-	// The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+	// (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
 	CacheMode string `pulumi:"cacheMode"`
-	// Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+	// (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
 	ChapEnabled bool `pulumi:"chapEnabled"`
-	// The Inbound CHAP user.**NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+	// (String) The Inbound CHAP user.
 	ChapInUser string `pulumi:"chapInUser"`
-	// The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+	// (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
 	ChunkSize int `pulumi:"chunkSize"`
-	// The cache disk ID.
+	// (String) The cache disk ID.
 	DiskId string `pulumi:"diskId"`
-	// The cache disk type.
+	// (String) The cache disk type.
 	DiskType string `pulumi:"diskType"`
-	// Whether to enable Volume.
+	// (Bool) Whether to enable Volume.
 	Enabled bool `pulumi:"enabled"`
-	// The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+	// (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
 	GatewayBlockVolumeName string `pulumi:"gatewayBlockVolumeName"`
 	// The Gateway ID.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
+	// (String) The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
 	Id string `pulumi:"id"`
-	// The ID of the index.
+	// (String) The ID of the index.
 	IndexId string `pulumi:"indexId"`
-	// CThe Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+	// (String) CThe Cache disk to local path.
 	LocalPath string `pulumi:"localPath"`
-	// The Lun identifier.
+	// (Int) The Lun identifier.
 	LunId int `pulumi:"lunId"`
-	// The name of the OSS Bucket.
+	// (String) The name of the OSS Bucket.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// Whether to enable SSL access your OSS Buckets. Default value: `true`.
+	// (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
 	OssBucketSsl bool `pulumi:"ossBucketSsl"`
-	// The endpoint of the OSS Bucket.
+	// (String) The endpoint of the OSS Bucket.
 	OssEndpoint string `pulumi:"ossEndpoint"`
-	// The Port.
+	// (Int) The Port.
 	Port int `pulumi:"port"`
-	// The Protocol.
+	// (String) The Protocol.
 	Protocol string `pulumi:"protocol"`
-	// The Volume size.
+	// (Int) The Volume size.
 	Size int `pulumi:"size"`
-	// The Buffer status.
+	// (String) The Buffer status.
 	State string `pulumi:"state"`
-	// The status of volume.
+	// The status of volume. Valid values:
 	Status int `pulumi:"status"`
-	// The target.
+	// (String) The target.
 	Target string `pulumi:"target"`
-	// The total amount of downloaded data. Unit: `B`.
+	// (Int) The total amount of downloaded data. Unit: `B`.
 	TotalDownload int `pulumi:"totalDownload"`
-	// The total amount of uploaded data. Unit: `B`.
+	// (Int) The total amount of uploaded data. Unit: `B`.
 	TotalUpload int `pulumi:"totalUpload"`
+	// (Int) The state of volume.
 	VolumeState int `pulumi:"volumeState"`
 }
 
@@ -239,56 +240,57 @@ type GetGatewayBlockVolumesVolumeInput interface {
 }
 
 type GetGatewayBlockVolumesVolumeArgs struct {
-	// The IP ADDRESS.
+	// (String) The IP ADDRESS.
 	Address pulumi.StringInput `pulumi:"address"`
-	// The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+	// (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
 	CacheMode pulumi.StringInput `pulumi:"cacheMode"`
-	// Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+	// (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
 	ChapEnabled pulumi.BoolInput `pulumi:"chapEnabled"`
-	// The Inbound CHAP user.**NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+	// (String) The Inbound CHAP user.
 	ChapInUser pulumi.StringInput `pulumi:"chapInUser"`
-	// The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+	// (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
 	ChunkSize pulumi.IntInput `pulumi:"chunkSize"`
-	// The cache disk ID.
+	// (String) The cache disk ID.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The cache disk type.
+	// (String) The cache disk type.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
-	// Whether to enable Volume.
+	// (Bool) Whether to enable Volume.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+	// (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
 	GatewayBlockVolumeName pulumi.StringInput `pulumi:"gatewayBlockVolumeName"`
 	// The Gateway ID.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
+	// (String) The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the index.
+	// (String) The ID of the index.
 	IndexId pulumi.StringInput `pulumi:"indexId"`
-	// CThe Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+	// (String) CThe Cache disk to local path.
 	LocalPath pulumi.StringInput `pulumi:"localPath"`
-	// The Lun identifier.
+	// (Int) The Lun identifier.
 	LunId pulumi.IntInput `pulumi:"lunId"`
-	// The name of the OSS Bucket.
+	// (String) The name of the OSS Bucket.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// Whether to enable SSL access your OSS Buckets. Default value: `true`.
+	// (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
 	OssBucketSsl pulumi.BoolInput `pulumi:"ossBucketSsl"`
-	// The endpoint of the OSS Bucket.
+	// (String) The endpoint of the OSS Bucket.
 	OssEndpoint pulumi.StringInput `pulumi:"ossEndpoint"`
-	// The Port.
+	// (Int) The Port.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The Protocol.
+	// (String) The Protocol.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The Volume size.
+	// (Int) The Volume size.
 	Size pulumi.IntInput `pulumi:"size"`
-	// The Buffer status.
+	// (String) The Buffer status.
 	State pulumi.StringInput `pulumi:"state"`
-	// The status of volume.
+	// The status of volume. Valid values:
 	Status pulumi.IntInput `pulumi:"status"`
-	// The target.
+	// (String) The target.
 	Target pulumi.StringInput `pulumi:"target"`
-	// The total amount of downloaded data. Unit: `B`.
+	// (Int) The total amount of downloaded data. Unit: `B`.
 	TotalDownload pulumi.IntInput `pulumi:"totalDownload"`
-	// The total amount of uploaded data. Unit: `B`.
+	// (Int) The total amount of uploaded data. Unit: `B`.
 	TotalUpload pulumi.IntInput `pulumi:"totalUpload"`
+	// (Int) The state of volume.
 	VolumeState pulumi.IntInput `pulumi:"volumeState"`
 }
 
@@ -343,47 +345,47 @@ func (o GetGatewayBlockVolumesVolumeOutput) ToGetGatewayBlockVolumesVolumeOutput
 	return o
 }
 
-// The IP ADDRESS.
+// (String) The IP ADDRESS.
 func (o GetGatewayBlockVolumesVolumeOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+// (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
 func (o GetGatewayBlockVolumesVolumeOutput) CacheMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.CacheMode }).(pulumi.StringOutput)
 }
 
-// Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+// (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
 func (o GetGatewayBlockVolumesVolumeOutput) ChapEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) bool { return v.ChapEnabled }).(pulumi.BoolOutput)
 }
 
-// The Inbound CHAP user.**NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+// (String) The Inbound CHAP user.
 func (o GetGatewayBlockVolumesVolumeOutput) ChapInUser() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.ChapInUser }).(pulumi.StringOutput)
 }
 
-// The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+// (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
 func (o GetGatewayBlockVolumesVolumeOutput) ChunkSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.ChunkSize }).(pulumi.IntOutput)
 }
 
-// The cache disk ID.
+// (String) The cache disk ID.
 func (o GetGatewayBlockVolumesVolumeOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The cache disk type.
+// (String) The cache disk type.
 func (o GetGatewayBlockVolumesVolumeOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
-// Whether to enable Volume.
+// (Bool) Whether to enable Volume.
 func (o GetGatewayBlockVolumesVolumeOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+// (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
 func (o GetGatewayBlockVolumesVolumeOutput) GatewayBlockVolumeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.GatewayBlockVolumeName }).(pulumi.StringOutput)
 }
@@ -393,81 +395,82 @@ func (o GetGatewayBlockVolumesVolumeOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
+// (String) The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
 func (o GetGatewayBlockVolumesVolumeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the index.
+// (String) The ID of the index.
 func (o GetGatewayBlockVolumesVolumeOutput) IndexId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.IndexId }).(pulumi.StringOutput)
 }
 
-// CThe Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+// (String) CThe Cache disk to local path.
 func (o GetGatewayBlockVolumesVolumeOutput) LocalPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.LocalPath }).(pulumi.StringOutput)
 }
 
-// The Lun identifier.
+// (Int) The Lun identifier.
 func (o GetGatewayBlockVolumesVolumeOutput) LunId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.LunId }).(pulumi.IntOutput)
 }
 
-// The name of the OSS Bucket.
+// (String) The name of the OSS Bucket.
 func (o GetGatewayBlockVolumesVolumeOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// Whether to enable SSL access your OSS Buckets. Default value: `true`.
+// (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
 func (o GetGatewayBlockVolumesVolumeOutput) OssBucketSsl() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) bool { return v.OssBucketSsl }).(pulumi.BoolOutput)
 }
 
-// The endpoint of the OSS Bucket.
+// (String) The endpoint of the OSS Bucket.
 func (o GetGatewayBlockVolumesVolumeOutput) OssEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.OssEndpoint }).(pulumi.StringOutput)
 }
 
-// The Port.
+// (Int) The Port.
 func (o GetGatewayBlockVolumesVolumeOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The Protocol.
+// (String) The Protocol.
 func (o GetGatewayBlockVolumesVolumeOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The Volume size.
+// (Int) The Volume size.
 func (o GetGatewayBlockVolumesVolumeOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// The Buffer status.
+// (String) The Buffer status.
 func (o GetGatewayBlockVolumesVolumeOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.State }).(pulumi.StringOutput)
 }
 
-// The status of volume.
+// The status of volume. Valid values:
 func (o GetGatewayBlockVolumesVolumeOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.Status }).(pulumi.IntOutput)
 }
 
-// The target.
+// (String) The target.
 func (o GetGatewayBlockVolumesVolumeOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) string { return v.Target }).(pulumi.StringOutput)
 }
 
-// The total amount of downloaded data. Unit: `B`.
+// (Int) The total amount of downloaded data. Unit: `B`.
 func (o GetGatewayBlockVolumesVolumeOutput) TotalDownload() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.TotalDownload }).(pulumi.IntOutput)
 }
 
-// The total amount of uploaded data. Unit: `B`.
+// (Int) The total amount of uploaded data. Unit: `B`.
 func (o GetGatewayBlockVolumesVolumeOutput) TotalUpload() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.TotalUpload }).(pulumi.IntOutput)
 }
 
+// (Int) The state of volume.
 func (o GetGatewayBlockVolumesVolumeOutput) VolumeState() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayBlockVolumesVolume) int { return v.VolumeState }).(pulumi.IntOutput)
 }
@@ -493,27 +496,27 @@ func (o GetGatewayBlockVolumesVolumeArrayOutput) Index(i pulumi.IntInput) GetGat
 }
 
 type GetGatewayCacheDisksDisk struct {
-	// The category of eht cache disk.
+	// (String) The category of eht cache disk.
 	CacheDiskCategory string `pulumi:"cacheDiskCategory"`
-	// The size of the cache disk.
+	// (Int) The size of the cache disk.
 	CacheDiskSizeInGb int `pulumi:"cacheDiskSizeInGb"`
-	// The ID of the cache disk.
+	// (String) The ID of the cache disk.
 	CacheId string `pulumi:"cacheId"`
-	// The expiration time. Time stamp in seconds (s).
+	// (Int) The expiration time. Time stamp in seconds (s).
 	ExpiredTime int `pulumi:"expiredTime"`
 	// The ID of the gateway.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the Gateway Cache Disk.
+	// (String) The ID of the Gateway Cache Disk.
 	Id string `pulumi:"id"`
-	// Per second of the input output.
+	// (Int) Per second of the input output.
 	Iops int `pulumi:"iops"`
-	// Whether it is used.
+	// (Bool) Whether it is used.
 	IsUsed bool `pulumi:"isUsed"`
-	// The cache disk inside the device name.
+	// (String) The cache disk inside the device name.
 	LocalFilePath string `pulumi:"localFilePath"`
-	// A renewal link of the cache disk.
+	// (String) A renewal link of the cache disk.
 	RenewUrl string `pulumi:"renewUrl"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
 	Status int `pulumi:"status"`
 }
 
@@ -529,27 +532,27 @@ type GetGatewayCacheDisksDiskInput interface {
 }
 
 type GetGatewayCacheDisksDiskArgs struct {
-	// The category of eht cache disk.
+	// (String) The category of eht cache disk.
 	CacheDiskCategory pulumi.StringInput `pulumi:"cacheDiskCategory"`
-	// The size of the cache disk.
+	// (Int) The size of the cache disk.
 	CacheDiskSizeInGb pulumi.IntInput `pulumi:"cacheDiskSizeInGb"`
-	// The ID of the cache disk.
+	// (String) The ID of the cache disk.
 	CacheId pulumi.StringInput `pulumi:"cacheId"`
-	// The expiration time. Time stamp in seconds (s).
+	// (Int) The expiration time. Time stamp in seconds (s).
 	ExpiredTime pulumi.IntInput `pulumi:"expiredTime"`
 	// The ID of the gateway.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the Gateway Cache Disk.
+	// (String) The ID of the Gateway Cache Disk.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Per second of the input output.
+	// (Int) Per second of the input output.
 	Iops pulumi.IntInput `pulumi:"iops"`
-	// Whether it is used.
+	// (Bool) Whether it is used.
 	IsUsed pulumi.BoolInput `pulumi:"isUsed"`
-	// The cache disk inside the device name.
+	// (String) The cache disk inside the device name.
 	LocalFilePath pulumi.StringInput `pulumi:"localFilePath"`
-	// A renewal link of the cache disk.
+	// (String) A renewal link of the cache disk.
 	RenewUrl pulumi.StringInput `pulumi:"renewUrl"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
 	Status pulumi.IntInput `pulumi:"status"`
 }
 
@@ -604,22 +607,22 @@ func (o GetGatewayCacheDisksDiskOutput) ToGetGatewayCacheDisksDiskOutputWithCont
 	return o
 }
 
-// The category of eht cache disk.
+// (String) The category of eht cache disk.
 func (o GetGatewayCacheDisksDiskOutput) CacheDiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) string { return v.CacheDiskCategory }).(pulumi.StringOutput)
 }
 
-// The size of the cache disk.
+// (Int) The size of the cache disk.
 func (o GetGatewayCacheDisksDiskOutput) CacheDiskSizeInGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) int { return v.CacheDiskSizeInGb }).(pulumi.IntOutput)
 }
 
-// The ID of the cache disk.
+// (String) The ID of the cache disk.
 func (o GetGatewayCacheDisksDiskOutput) CacheId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) string { return v.CacheId }).(pulumi.StringOutput)
 }
 
-// The expiration time. Time stamp in seconds (s).
+// (Int) The expiration time. Time stamp in seconds (s).
 func (o GetGatewayCacheDisksDiskOutput) ExpiredTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) int { return v.ExpiredTime }).(pulumi.IntOutput)
 }
@@ -629,32 +632,32 @@ func (o GetGatewayCacheDisksDiskOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the Gateway Cache Disk.
+// (String) The ID of the Gateway Cache Disk.
 func (o GetGatewayCacheDisksDiskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Per second of the input output.
+// (Int) Per second of the input output.
 func (o GetGatewayCacheDisksDiskOutput) Iops() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) int { return v.Iops }).(pulumi.IntOutput)
 }
 
-// Whether it is used.
+// (Bool) Whether it is used.
 func (o GetGatewayCacheDisksDiskOutput) IsUsed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) bool { return v.IsUsed }).(pulumi.BoolOutput)
 }
 
-// The cache disk inside the device name.
+// (String) The cache disk inside the device name.
 func (o GetGatewayCacheDisksDiskOutput) LocalFilePath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) string { return v.LocalFilePath }).(pulumi.StringOutput)
 }
 
-// A renewal link of the cache disk.
+// (String) A renewal link of the cache disk.
 func (o GetGatewayCacheDisksDiskOutput) RenewUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) string { return v.RenewUrl }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
 func (o GetGatewayCacheDisksDiskOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayCacheDisksDisk) int { return v.Status }).(pulumi.IntOutput)
 }
@@ -680,129 +683,129 @@ func (o GetGatewayCacheDisksDiskArrayOutput) Index(i pulumi.IntInput) GetGateway
 }
 
 type GetGatewayFileSharesShare struct {
-	// The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+	// (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
 	AccessBasedEnumeration bool `pulumi:"accessBasedEnumeration"`
-	// Share the private IP address of the RDS instance.
+	// (String) Share the private IP address of the RDS instance.
 	Address string `pulumi:"address"`
-	// The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+	// (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
 	BackendLimit int `pulumi:"backendLimit"`
-	// The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+	// (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
 	Browsable bool `pulumi:"browsable"`
-	// Multi-Bucket information.
+	// (String) Multi-Bucket information.
 	BucketInfos string `pulumi:"bucketInfos"`
-	// Whether there are multiple buckets.
+	// (Bool) Whether there are multiple buckets.
 	BucketsStub bool `pulumi:"bucketsStub"`
-	// Direct reading OSS of the gateway file share.
+	// (Bool) Direct reading OSS of the gateway file share.
 	BypassCacheRead bool `pulumi:"bypassCacheRead"`
-	// The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+	// (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
 	CacheMode string `pulumi:"cacheMode"`
-	// File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
+	// (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
 	ClientSideCmk string `pulumi:"clientSideCmk"`
-	// Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
+	// (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
 	ClientSideEncryption bool `pulumi:"clientSideEncryption"`
-	// Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+	// (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
 	DirectIo bool `pulumi:"directIo"`
-	// The ID of the disk.
+	// (String) The ID of the disk.
 	DiskId string `pulumi:"diskId"`
-	// The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
+	// (String) The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
 	DiskType string `pulumi:"diskType"`
-	// The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+	// (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
 	DownloadLimit int `pulumi:"downloadLimit"`
-	// Shared whether the changes take effect.
+	// (Bool) Shared whether the changes take effect.
 	Enabled bool `pulumi:"enabled"`
-	// Speed synchronization group ID.
+	// (String) Speed synchronization group ID.
 	ExpressSyncId string `pulumi:"expressSyncId"`
-	// The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+	// (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
 	FastReclaim bool `pulumi:"fastReclaim"`
-	// The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+	// (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
 	FeLimit int `pulumi:"feLimit"`
-	// Supported by the file system file number.
+	// (String) Supported by the file system file number.
 	FileNumLimit string `pulumi:"fileNumLimit"`
-	// File system capacity. Unit: `B`.
+	// (String) File system capacity. Unit: `B`.
 	FsSizeLimit string `pulumi:"fsSizeLimit"`
-	// The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+	// (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
 	GatewayFileShareName string `pulumi:"gatewayFileShareName"`
 	// The ID of the gateway.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the Gateway File Share.
+	// (String) The ID of the Gateway File Share.
 	Id string `pulumi:"id"`
-	// Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version >= 1.0.40 above support.
+	// (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
 	IgnoreDelete bool `pulumi:"ignoreDelete"`
-	// Whether debris optimization of the gateway file share. Default value: `false`.
+	// (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
 	InPlace bool `pulumi:"inPlace"`
-	// Cache growth. Unit: `B/s`.
+	// (String) Cache growth. Unit: `B/s`.
 	InRate string `pulumi:"inRate"`
-	// The ID of the file share.
+	// (String) The ID of the file share.
 	IndexId string `pulumi:"indexId"`
-	// File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+	// (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
 	KmsRotatePeriod int `pulumi:"kmsRotatePeriod"`
-	// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+	// (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
 	LagPeriod string `pulumi:"lagPeriod"`
-	// The cache disk inside the device name.
+	// (String) The cache disk inside the device name.
 	LocalPath string `pulumi:"localPath"`
-	// The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+	// (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
 	MnsHealth string `pulumi:"mnsHealth"`
-	// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version >= 1.2.0 above support.
+	// (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
 	NfsV4Optimization bool `pulumi:"nfsV4Optimization"`
-	// Multi-Bucket, removing the Bucket.
+	// (String) Multi-Bucket, removing the Bucket.
 	ObsoleteBuckets string `pulumi:"obsoleteBuckets"`
-	// The name of the Bucket.
+	// (String) The name of the Bucket.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// Whether they are using SSL connect to OSS Bucket.
+	// (Bool) Whether they are using SSL connect to OSS Bucket.
 	OssBucketSsl bool `pulumi:"ossBucketSsl"`
-	// The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
+	// (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
 	OssEndpoint string `pulumi:"ossEndpoint"`
-	// The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+	// (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
 	OssHealth string `pulumi:"ossHealth"`
-	// For a cloud-based data is. Unit: `B`.
+	// (String) For a cloud-based data is. Unit: `B`.
 	OssUsed string `pulumi:"ossUsed"`
-	// Upload speed. Unit: `B/s`.
+	// (String) Upload speed. Unit: `B/s`.
 	OutRate string `pulumi:"outRate"`
-	// In part mode, the directory path group JSON format.
+	// (String) In part mode, the directory path group JSON format.
 	PartialSyncPaths string `pulumi:"partialSyncPaths"`
-	// The prefix of the OSS.
+	// (String) The prefix of the OSS.
 	PathPrefix string `pulumi:"pathPrefix"`
-	// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+	// (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
 	PollingInterval int `pulumi:"pollingInterval"`
-	// Share types. Valid values: `SMB`, `NFS`.
+	// (String) Share types. Valid values: `SMB`, `NFS`.
 	Protocol string `pulumi:"protocol"`
-	// You can use the metadata space. Unit: `B`.
+	// (String) You can use the metadata space. Unit: `B`.
 	RemainingMetaSpace string `pulumi:"remainingMetaSpace"`
-	// Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+	// (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
 	RemoteSync bool `pulumi:"remoteSync"`
-	// Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
+	// (Bool) Copy mode, whether to download the file data. Default value: `false`.
 	RemoteSyncDownload bool `pulumi:"remoteSyncDownload"`
-	// The read-only client list. When Protocol NFS is returned when the status is.
+	// (String) The read-only client list. When Protocol NFS is returned when the status is.
 	RoClientList string `pulumi:"roClientList"`
-	// The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+	// (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
 	RoUserList string `pulumi:"roUserList"`
-	// Read and write the client list. When Protocol NFS is returned when the status is.
+	// (String) Read and write the client list. When Protocol NFS is returned when the status is.
 	RwClientList string `pulumi:"rwClientList"`
-	// Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+	// (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
 	RwUserList string `pulumi:"rwUserList"`
-	// File share is enabled server-side encryption, encryption used by the KMS key.
+	// (String) File share is enabled server-side encryption, encryption used by the KMS key.
 	ServerSideCmk string `pulumi:"serverSideCmk"`
-	// If the OSS Bucket side encryption.
+	// (Bool) If the OSS Bucket side encryption.
 	ServerSideEncryption bool `pulumi:"serverSideEncryption"`
-	// The caching capacity. Unit: `B`.
+	// (String) The caching capacity. Unit: `B`.
 	Size string `pulumi:"size"`
-	// The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+	// (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
 	Squash string `pulumi:"squash"`
-	// File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+	// (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
 	State string `pulumi:"state"`
-	// Whether to support the archive transparent read.
+	// (Bool) Whether to support the archive transparent read.
 	SupportArchive bool `pulumi:"supportArchive"`
-	// Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+	// (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
 	SyncProgress int `pulumi:"syncProgress"`
-	// The OSS Bucket to the Gateway total downloads. Unit: `B`.
+	// (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
 	TotalDownload string `pulumi:"totalDownload"`
-	// The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+	// (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
 	TotalUpload string `pulumi:"totalUpload"`
-	// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+	// (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
 	TransferAcceleration bool `pulumi:"transferAcceleration"`
-	// Used cache. Unit: `B`.
+	// (String) Used cache. Unit: `B`.
 	Used string `pulumi:"used"`
-	// The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+	// (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
 	WindowsAcl bool `pulumi:"windowsAcl"`
 }
 
@@ -818,129 +821,129 @@ type GetGatewayFileSharesShareInput interface {
 }
 
 type GetGatewayFileSharesShareArgs struct {
-	// The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+	// (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
 	AccessBasedEnumeration pulumi.BoolInput `pulumi:"accessBasedEnumeration"`
-	// Share the private IP address of the RDS instance.
+	// (String) Share the private IP address of the RDS instance.
 	Address pulumi.StringInput `pulumi:"address"`
-	// The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+	// (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
 	BackendLimit pulumi.IntInput `pulumi:"backendLimit"`
-	// The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+	// (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
 	Browsable pulumi.BoolInput `pulumi:"browsable"`
-	// Multi-Bucket information.
+	// (String) Multi-Bucket information.
 	BucketInfos pulumi.StringInput `pulumi:"bucketInfos"`
-	// Whether there are multiple buckets.
+	// (Bool) Whether there are multiple buckets.
 	BucketsStub pulumi.BoolInput `pulumi:"bucketsStub"`
-	// Direct reading OSS of the gateway file share.
+	// (Bool) Direct reading OSS of the gateway file share.
 	BypassCacheRead pulumi.BoolInput `pulumi:"bypassCacheRead"`
-	// The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+	// (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
 	CacheMode pulumi.StringInput `pulumi:"cacheMode"`
-	// File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
+	// (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
 	ClientSideCmk pulumi.StringInput `pulumi:"clientSideCmk"`
-	// Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
+	// (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
 	ClientSideEncryption pulumi.BoolInput `pulumi:"clientSideEncryption"`
-	// Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+	// (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
 	DirectIo pulumi.BoolInput `pulumi:"directIo"`
-	// The ID of the disk.
+	// (String) The ID of the disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
+	// (String) The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
-	// The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+	// (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
 	DownloadLimit pulumi.IntInput `pulumi:"downloadLimit"`
-	// Shared whether the changes take effect.
+	// (Bool) Shared whether the changes take effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// Speed synchronization group ID.
+	// (String) Speed synchronization group ID.
 	ExpressSyncId pulumi.StringInput `pulumi:"expressSyncId"`
-	// The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+	// (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
 	FastReclaim pulumi.BoolInput `pulumi:"fastReclaim"`
-	// The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+	// (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
 	FeLimit pulumi.IntInput `pulumi:"feLimit"`
-	// Supported by the file system file number.
+	// (String) Supported by the file system file number.
 	FileNumLimit pulumi.StringInput `pulumi:"fileNumLimit"`
-	// File system capacity. Unit: `B`.
+	// (String) File system capacity. Unit: `B`.
 	FsSizeLimit pulumi.StringInput `pulumi:"fsSizeLimit"`
-	// The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+	// (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
 	GatewayFileShareName pulumi.StringInput `pulumi:"gatewayFileShareName"`
 	// The ID of the gateway.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the Gateway File Share.
+	// (String) The ID of the Gateway File Share.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version >= 1.0.40 above support.
+	// (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
 	IgnoreDelete pulumi.BoolInput `pulumi:"ignoreDelete"`
-	// Whether debris optimization of the gateway file share. Default value: `false`.
+	// (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
 	InPlace pulumi.BoolInput `pulumi:"inPlace"`
-	// Cache growth. Unit: `B/s`.
+	// (String) Cache growth. Unit: `B/s`.
 	InRate pulumi.StringInput `pulumi:"inRate"`
-	// The ID of the file share.
+	// (String) The ID of the file share.
 	IndexId pulumi.StringInput `pulumi:"indexId"`
-	// File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+	// (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
 	KmsRotatePeriod pulumi.IntInput `pulumi:"kmsRotatePeriod"`
-	// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+	// (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
 	LagPeriod pulumi.StringInput `pulumi:"lagPeriod"`
-	// The cache disk inside the device name.
+	// (String) The cache disk inside the device name.
 	LocalPath pulumi.StringInput `pulumi:"localPath"`
-	// The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+	// (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
 	MnsHealth pulumi.StringInput `pulumi:"mnsHealth"`
-	// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version >= 1.2.0 above support.
+	// (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
 	NfsV4Optimization pulumi.BoolInput `pulumi:"nfsV4Optimization"`
-	// Multi-Bucket, removing the Bucket.
+	// (String) Multi-Bucket, removing the Bucket.
 	ObsoleteBuckets pulumi.StringInput `pulumi:"obsoleteBuckets"`
-	// The name of the Bucket.
+	// (String) The name of the Bucket.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// Whether they are using SSL connect to OSS Bucket.
+	// (Bool) Whether they are using SSL connect to OSS Bucket.
 	OssBucketSsl pulumi.BoolInput `pulumi:"ossBucketSsl"`
-	// The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
+	// (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
 	OssEndpoint pulumi.StringInput `pulumi:"ossEndpoint"`
-	// The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+	// (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
 	OssHealth pulumi.StringInput `pulumi:"ossHealth"`
-	// For a cloud-based data is. Unit: `B`.
+	// (String) For a cloud-based data is. Unit: `B`.
 	OssUsed pulumi.StringInput `pulumi:"ossUsed"`
-	// Upload speed. Unit: `B/s`.
+	// (String) Upload speed. Unit: `B/s`.
 	OutRate pulumi.StringInput `pulumi:"outRate"`
-	// In part mode, the directory path group JSON format.
+	// (String) In part mode, the directory path group JSON format.
 	PartialSyncPaths pulumi.StringInput `pulumi:"partialSyncPaths"`
-	// The prefix of the OSS.
+	// (String) The prefix of the OSS.
 	PathPrefix pulumi.StringInput `pulumi:"pathPrefix"`
-	// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+	// (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
 	PollingInterval pulumi.IntInput `pulumi:"pollingInterval"`
-	// Share types. Valid values: `SMB`, `NFS`.
+	// (String) Share types. Valid values: `SMB`, `NFS`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// You can use the metadata space. Unit: `B`.
+	// (String) You can use the metadata space. Unit: `B`.
 	RemainingMetaSpace pulumi.StringInput `pulumi:"remainingMetaSpace"`
-	// Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+	// (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
 	RemoteSync pulumi.BoolInput `pulumi:"remoteSync"`
-	// Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
+	// (Bool) Copy mode, whether to download the file data. Default value: `false`.
 	RemoteSyncDownload pulumi.BoolInput `pulumi:"remoteSyncDownload"`
-	// The read-only client list. When Protocol NFS is returned when the status is.
+	// (String) The read-only client list. When Protocol NFS is returned when the status is.
 	RoClientList pulumi.StringInput `pulumi:"roClientList"`
-	// The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+	// (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
 	RoUserList pulumi.StringInput `pulumi:"roUserList"`
-	// Read and write the client list. When Protocol NFS is returned when the status is.
+	// (String) Read and write the client list. When Protocol NFS is returned when the status is.
 	RwClientList pulumi.StringInput `pulumi:"rwClientList"`
-	// Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+	// (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
 	RwUserList pulumi.StringInput `pulumi:"rwUserList"`
-	// File share is enabled server-side encryption, encryption used by the KMS key.
+	// (String) File share is enabled server-side encryption, encryption used by the KMS key.
 	ServerSideCmk pulumi.StringInput `pulumi:"serverSideCmk"`
-	// If the OSS Bucket side encryption.
+	// (Bool) If the OSS Bucket side encryption.
 	ServerSideEncryption pulumi.BoolInput `pulumi:"serverSideEncryption"`
-	// The caching capacity. Unit: `B`.
+	// (String) The caching capacity. Unit: `B`.
 	Size pulumi.StringInput `pulumi:"size"`
-	// The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+	// (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
 	Squash pulumi.StringInput `pulumi:"squash"`
-	// File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+	// (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
 	State pulumi.StringInput `pulumi:"state"`
-	// Whether to support the archive transparent read.
+	// (Bool) Whether to support the archive transparent read.
 	SupportArchive pulumi.BoolInput `pulumi:"supportArchive"`
-	// Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+	// (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
 	SyncProgress pulumi.IntInput `pulumi:"syncProgress"`
-	// The OSS Bucket to the Gateway total downloads. Unit: `B`.
+	// (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
 	TotalDownload pulumi.StringInput `pulumi:"totalDownload"`
-	// The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+	// (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
 	TotalUpload pulumi.StringInput `pulumi:"totalUpload"`
-	// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+	// (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
 	TransferAcceleration pulumi.BoolInput `pulumi:"transferAcceleration"`
-	// Used cache. Unit: `B`.
+	// (String) Used cache. Unit: `B`.
 	Used pulumi.StringInput `pulumi:"used"`
-	// The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+	// (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
 	WindowsAcl pulumi.BoolInput `pulumi:"windowsAcl"`
 }
 
@@ -995,107 +998,107 @@ func (o GetGatewayFileSharesShareOutput) ToGetGatewayFileSharesShareOutputWithCo
 	return o
 }
 
-// The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+// (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) AccessBasedEnumeration() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.AccessBasedEnumeration }).(pulumi.BoolOutput)
 }
 
-// Share the private IP address of the RDS instance.
+// (String) Share the private IP address of the RDS instance.
 func (o GetGatewayFileSharesShareOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+// (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
 func (o GetGatewayFileSharesShareOutput) BackendLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) int { return v.BackendLimit }).(pulumi.IntOutput)
 }
 
-// The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+// (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
 func (o GetGatewayFileSharesShareOutput) Browsable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.Browsable }).(pulumi.BoolOutput)
 }
 
-// Multi-Bucket information.
+// (String) Multi-Bucket information.
 func (o GetGatewayFileSharesShareOutput) BucketInfos() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.BucketInfos }).(pulumi.StringOutput)
 }
 
-// Whether there are multiple buckets.
+// (Bool) Whether there are multiple buckets.
 func (o GetGatewayFileSharesShareOutput) BucketsStub() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.BucketsStub }).(pulumi.BoolOutput)
 }
 
-// Direct reading OSS of the gateway file share.
+// (Bool) Direct reading OSS of the gateway file share.
 func (o GetGatewayFileSharesShareOutput) BypassCacheRead() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.BypassCacheRead }).(pulumi.BoolOutput)
 }
 
-// The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+// (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
 func (o GetGatewayFileSharesShareOutput) CacheMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.CacheMode }).(pulumi.StringOutput)
 }
 
-// File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
+// (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
 func (o GetGatewayFileSharesShareOutput) ClientSideCmk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.ClientSideCmk }).(pulumi.StringOutput)
 }
 
-// Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
+// (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) ClientSideEncryption() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.ClientSideEncryption }).(pulumi.BoolOutput)
 }
 
-// Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+// (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
 func (o GetGatewayFileSharesShareOutput) DirectIo() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.DirectIo }).(pulumi.BoolOutput)
 }
 
-// The ID of the disk.
+// (String) The ID of the disk.
 func (o GetGatewayFileSharesShareOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
+// (String) The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
 func (o GetGatewayFileSharesShareOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+// (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
 func (o GetGatewayFileSharesShareOutput) DownloadLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) int { return v.DownloadLimit }).(pulumi.IntOutput)
 }
 
-// Shared whether the changes take effect.
+// (Bool) Shared whether the changes take effect.
 func (o GetGatewayFileSharesShareOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Speed synchronization group ID.
+// (String) Speed synchronization group ID.
 func (o GetGatewayFileSharesShareOutput) ExpressSyncId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.ExpressSyncId }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+// (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) FastReclaim() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.FastReclaim }).(pulumi.BoolOutput)
 }
 
-// The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+// (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
 func (o GetGatewayFileSharesShareOutput) FeLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) int { return v.FeLimit }).(pulumi.IntOutput)
 }
 
-// Supported by the file system file number.
+// (String) Supported by the file system file number.
 func (o GetGatewayFileSharesShareOutput) FileNumLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.FileNumLimit }).(pulumi.StringOutput)
 }
 
-// File system capacity. Unit: `B`.
+// (String) File system capacity. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) FsSizeLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.FsSizeLimit }).(pulumi.StringOutput)
 }
 
-// The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+// (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
 func (o GetGatewayFileSharesShareOutput) GatewayFileShareName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.GatewayFileShareName }).(pulumi.StringOutput)
 }
@@ -1105,202 +1108,202 @@ func (o GetGatewayFileSharesShareOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the Gateway File Share.
+// (String) The ID of the Gateway File Share.
 func (o GetGatewayFileSharesShareOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version >= 1.0.40 above support.
+// (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) IgnoreDelete() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.IgnoreDelete }).(pulumi.BoolOutput)
 }
 
-// Whether debris optimization of the gateway file share. Default value: `false`.
+// (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) InPlace() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.InPlace }).(pulumi.BoolOutput)
 }
 
-// Cache growth. Unit: `B/s`.
+// (String) Cache growth. Unit: `B/s`.
 func (o GetGatewayFileSharesShareOutput) InRate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.InRate }).(pulumi.StringOutput)
 }
 
-// The ID of the file share.
+// (String) The ID of the file share.
 func (o GetGatewayFileSharesShareOutput) IndexId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.IndexId }).(pulumi.StringOutput)
 }
 
-// File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+// (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
 func (o GetGatewayFileSharesShareOutput) KmsRotatePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) int { return v.KmsRotatePeriod }).(pulumi.IntOutput)
 }
 
-// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+// (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
 func (o GetGatewayFileSharesShareOutput) LagPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.LagPeriod }).(pulumi.StringOutput)
 }
 
-// The cache disk inside the device name.
+// (String) The cache disk inside the device name.
 func (o GetGatewayFileSharesShareOutput) LocalPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.LocalPath }).(pulumi.StringOutput)
 }
 
-// The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+// (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
 func (o GetGatewayFileSharesShareOutput) MnsHealth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.MnsHealth }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version >= 1.2.0 above support.
+// (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) NfsV4Optimization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.NfsV4Optimization }).(pulumi.BoolOutput)
 }
 
-// Multi-Bucket, removing the Bucket.
+// (String) Multi-Bucket, removing the Bucket.
 func (o GetGatewayFileSharesShareOutput) ObsoleteBuckets() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.ObsoleteBuckets }).(pulumi.StringOutput)
 }
 
-// The name of the Bucket.
+// (String) The name of the Bucket.
 func (o GetGatewayFileSharesShareOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// Whether they are using SSL connect to OSS Bucket.
+// (Bool) Whether they are using SSL connect to OSS Bucket.
 func (o GetGatewayFileSharesShareOutput) OssBucketSsl() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.OssBucketSsl }).(pulumi.BoolOutput)
 }
 
-// The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
+// (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
 func (o GetGatewayFileSharesShareOutput) OssEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.OssEndpoint }).(pulumi.StringOutput)
 }
 
-// The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+// (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
 func (o GetGatewayFileSharesShareOutput) OssHealth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.OssHealth }).(pulumi.StringOutput)
 }
 
-// For a cloud-based data is. Unit: `B`.
+// (String) For a cloud-based data is. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) OssUsed() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.OssUsed }).(pulumi.StringOutput)
 }
 
-// Upload speed. Unit: `B/s`.
+// (String) Upload speed. Unit: `B/s`.
 func (o GetGatewayFileSharesShareOutput) OutRate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.OutRate }).(pulumi.StringOutput)
 }
 
-// In part mode, the directory path group JSON format.
+// (String) In part mode, the directory path group JSON format.
 func (o GetGatewayFileSharesShareOutput) PartialSyncPaths() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.PartialSyncPaths }).(pulumi.StringOutput)
 }
 
-// The prefix of the OSS.
+// (String) The prefix of the OSS.
 func (o GetGatewayFileSharesShareOutput) PathPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.PathPrefix }).(pulumi.StringOutput)
 }
 
-// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+// (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
 func (o GetGatewayFileSharesShareOutput) PollingInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) int { return v.PollingInterval }).(pulumi.IntOutput)
 }
 
-// Share types. Valid values: `SMB`, `NFS`.
+// (String) Share types. Valid values: `SMB`, `NFS`.
 func (o GetGatewayFileSharesShareOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// You can use the metadata space. Unit: `B`.
+// (String) You can use the metadata space. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) RemainingMetaSpace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.RemainingMetaSpace }).(pulumi.StringOutput)
 }
 
-// Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+// (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) RemoteSync() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.RemoteSync }).(pulumi.BoolOutput)
 }
 
-// Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
+// (Bool) Copy mode, whether to download the file data. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) RemoteSyncDownload() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.RemoteSyncDownload }).(pulumi.BoolOutput)
 }
 
-// The read-only client list. When Protocol NFS is returned when the status is.
+// (String) The read-only client list. When Protocol NFS is returned when the status is.
 func (o GetGatewayFileSharesShareOutput) RoClientList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.RoClientList }).(pulumi.StringOutput)
 }
 
-// The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+// (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
 func (o GetGatewayFileSharesShareOutput) RoUserList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.RoUserList }).(pulumi.StringOutput)
 }
 
-// Read and write the client list. When Protocol NFS is returned when the status is.
+// (String) Read and write the client list. When Protocol NFS is returned when the status is.
 func (o GetGatewayFileSharesShareOutput) RwClientList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.RwClientList }).(pulumi.StringOutput)
 }
 
-// Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+// (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
 func (o GetGatewayFileSharesShareOutput) RwUserList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.RwUserList }).(pulumi.StringOutput)
 }
 
-// File share is enabled server-side encryption, encryption used by the KMS key.
+// (String) File share is enabled server-side encryption, encryption used by the KMS key.
 func (o GetGatewayFileSharesShareOutput) ServerSideCmk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.ServerSideCmk }).(pulumi.StringOutput)
 }
 
-// If the OSS Bucket side encryption.
+// (Bool) If the OSS Bucket side encryption.
 func (o GetGatewayFileSharesShareOutput) ServerSideEncryption() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.ServerSideEncryption }).(pulumi.BoolOutput)
 }
 
-// The caching capacity. Unit: `B`.
+// (String) The caching capacity. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.Size }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+// (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
 func (o GetGatewayFileSharesShareOutput) Squash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.Squash }).(pulumi.StringOutput)
 }
 
-// File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+// (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
 func (o GetGatewayFileSharesShareOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.State }).(pulumi.StringOutput)
 }
 
-// Whether to support the archive transparent read.
+// (Bool) Whether to support the archive transparent read.
 func (o GetGatewayFileSharesShareOutput) SupportArchive() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.SupportArchive }).(pulumi.BoolOutput)
 }
 
-// Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+// (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
 func (o GetGatewayFileSharesShareOutput) SyncProgress() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) int { return v.SyncProgress }).(pulumi.IntOutput)
 }
 
-// The OSS Bucket to the Gateway total downloads. Unit: `B`.
+// (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) TotalDownload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.TotalDownload }).(pulumi.StringOutput)
 }
 
-// The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+// (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) TotalUpload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.TotalUpload }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+// (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
 func (o GetGatewayFileSharesShareOutput) TransferAcceleration() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.TransferAcceleration }).(pulumi.BoolOutput)
 }
 
-// Used cache. Unit: `B`.
+// (String) Used cache. Unit: `B`.
 func (o GetGatewayFileSharesShareOutput) Used() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) string { return v.Used }).(pulumi.StringOutput)
 }
 
-// The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+// (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
 func (o GetGatewayFileSharesShareOutput) WindowsAcl() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewayFileSharesShare) bool { return v.WindowsAcl }).(pulumi.BoolOutput)
 }
@@ -1328,9 +1331,9 @@ func (o GetGatewayFileSharesShareArrayOutput) Index(i pulumi.IntInput) GetGatewa
 type GetGatewaySmbUsersUser struct {
 	// The Gateway ID.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the Gateway SMB User.
+	// (String) The ID of the Gateway SMB User.
 	Id string `pulumi:"id"`
-	// The username of the Gateway SMB User.
+	// (String) The username of the Gateway SMB User.
 	Username string `pulumi:"username"`
 }
 
@@ -1348,9 +1351,9 @@ type GetGatewaySmbUsersUserInput interface {
 type GetGatewaySmbUsersUserArgs struct {
 	// The Gateway ID.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the Gateway SMB User.
+	// (String) The ID of the Gateway SMB User.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The username of the Gateway SMB User.
+	// (String) The username of the Gateway SMB User.
 	Username pulumi.StringInput `pulumi:"username"`
 }
 
@@ -1410,12 +1413,12 @@ func (o GetGatewaySmbUsersUserOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaySmbUsersUser) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the Gateway SMB User.
+// (String) The ID of the Gateway SMB User.
 func (o GetGatewaySmbUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaySmbUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The username of the Gateway SMB User.
+// (String) The username of the Gateway SMB User.
 func (o GetGatewaySmbUsersUserOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaySmbUsersUser) string { return v.Username }).(pulumi.StringOutput)
 }
@@ -1441,55 +1444,57 @@ func (o GetGatewaySmbUsersUserArrayOutput) Index(i pulumi.IntInput) GetGatewaySm
 }
 
 type GetGatewaysGateway struct {
-	// gateway .
+	// (String) gateway .
 	ActivatedTime string `pulumi:"activatedTime"`
-	BuyUrl        string `pulumi:"buyUrl"`
-	// gateway category.
+	// (String) gateway buy url.
+	BuyUrl string `pulumi:"buyUrl"`
+	// (String) gateway category.
 	Category string `pulumi:"category"`
-	// gateway created timestamp in second format.
+	// (String) gateway created timestamp in second format.
 	CreateTime string `pulumi:"createTime"`
-	// gateway description.
+	// (String) gateway description.
 	Description string `pulumi:"description"`
-	// gateway ecs instance id.
+	// (String) gateway ecs instance id.
 	EcsInstanceId string `pulumi:"ecsInstanceId"`
-	// gateway expiration status.
+	// (Int) gateway expiration status.
 	ExpireStatus int `pulumi:"expireStatus"`
-	// gateway expiration timestamp in second format.
+	// (String) gateway expiration timestamp in second format.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// gateway class.
+	// (String) gateway class.
 	GatewayClass string `pulumi:"gatewayClass"`
-	// gateway id.
+	// (String) gateway id.
 	GatewayId string `pulumi:"gatewayId"`
-	// gateway name.
+	// (String) gateway name.
 	GatewayName string `pulumi:"gatewayName"`
-	// gateway version.
+	// (String) gateway version.
 	GatewayVersion string `pulumi:"gatewayVersion"`
-	// The ID of the Gateway.
+	// (String) The ID of the Gateway.
 	Id string `pulumi:"id"`
-	// gateway service ip.
+	// (String) gateway service ip.
 	InnerIp string `pulumi:"innerIp"`
-	// gateway public ip.
+	// (String) gateway public ip.
 	Ip string `pulumi:"ip"`
-	// whether subscription gateway is released after expiration or not.
+	// (Bool) whether subscription gateway is released after expiration or not.
 	IsReleaseAfterExpiration bool `pulumi:"isReleaseAfterExpiration"`
-	// gateway location.
+	// (String) gateway location.
 	Location string `pulumi:"location"`
-	// gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+	// (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// gateway public network bandwidth.
-	PublicNetworkBandwidth int    `pulumi:"publicNetworkBandwidth"`
-	RenewUrl               string `pulumi:"renewUrl"`
-	// gateway status.
+	// (Int) gateway public network bandwidth.
+	PublicNetworkBandwidth int `pulumi:"publicNetworkBandwidth"`
+	// (String) gateway renew url.
+	RenewUrl string `pulumi:"renewUrl"`
+	// gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
 	Status string `pulumi:"status"`
 	// storage bundle id.
 	StorageBundleId string `pulumi:"storageBundleId"`
-	// gateway task id.
+	// (String) gateway task id.
 	TaskId string `pulumi:"taskId"`
-	// gateway type.
+	// (String) gateway type.
 	Type string `pulumi:"type"`
-	// gateway vpc id.
+	// (String) gateway vpc id.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -1505,55 +1510,57 @@ type GetGatewaysGatewayInput interface {
 }
 
 type GetGatewaysGatewayArgs struct {
-	// gateway .
+	// (String) gateway .
 	ActivatedTime pulumi.StringInput `pulumi:"activatedTime"`
-	BuyUrl        pulumi.StringInput `pulumi:"buyUrl"`
-	// gateway category.
+	// (String) gateway buy url.
+	BuyUrl pulumi.StringInput `pulumi:"buyUrl"`
+	// (String) gateway category.
 	Category pulumi.StringInput `pulumi:"category"`
-	// gateway created timestamp in second format.
+	// (String) gateway created timestamp in second format.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// gateway description.
+	// (String) gateway description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// gateway ecs instance id.
+	// (String) gateway ecs instance id.
 	EcsInstanceId pulumi.StringInput `pulumi:"ecsInstanceId"`
-	// gateway expiration status.
+	// (Int) gateway expiration status.
 	ExpireStatus pulumi.IntInput `pulumi:"expireStatus"`
-	// gateway expiration timestamp in second format.
+	// (String) gateway expiration timestamp in second format.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// gateway class.
+	// (String) gateway class.
 	GatewayClass pulumi.StringInput `pulumi:"gatewayClass"`
-	// gateway id.
+	// (String) gateway id.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// gateway name.
+	// (String) gateway name.
 	GatewayName pulumi.StringInput `pulumi:"gatewayName"`
-	// gateway version.
+	// (String) gateway version.
 	GatewayVersion pulumi.StringInput `pulumi:"gatewayVersion"`
-	// The ID of the Gateway.
+	// (String) The ID of the Gateway.
 	Id pulumi.StringInput `pulumi:"id"`
-	// gateway service ip.
+	// (String) gateway service ip.
 	InnerIp pulumi.StringInput `pulumi:"innerIp"`
-	// gateway public ip.
+	// (String) gateway public ip.
 	Ip pulumi.StringInput `pulumi:"ip"`
-	// whether subscription gateway is released after expiration or not.
+	// (Bool) whether subscription gateway is released after expiration or not.
 	IsReleaseAfterExpiration pulumi.BoolInput `pulumi:"isReleaseAfterExpiration"`
-	// gateway location.
+	// (String) gateway location.
 	Location pulumi.StringInput `pulumi:"location"`
-	// gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+	// (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// gateway public network bandwidth.
-	PublicNetworkBandwidth pulumi.IntInput    `pulumi:"publicNetworkBandwidth"`
-	RenewUrl               pulumi.StringInput `pulumi:"renewUrl"`
-	// gateway status.
+	// (Int) gateway public network bandwidth.
+	PublicNetworkBandwidth pulumi.IntInput `pulumi:"publicNetworkBandwidth"`
+	// (String) gateway renew url.
+	RenewUrl pulumi.StringInput `pulumi:"renewUrl"`
+	// gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// storage bundle id.
 	StorageBundleId pulumi.StringInput `pulumi:"storageBundleId"`
-	// gateway task id.
+	// (String) gateway task id.
 	TaskId pulumi.StringInput `pulumi:"taskId"`
-	// gateway type.
+	// (String) gateway type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// gateway vpc id.
+	// (String) gateway vpc id.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -1608,105 +1615,107 @@ func (o GetGatewaysGatewayOutput) ToGetGatewaysGatewayOutputWithContext(ctx cont
 	return o
 }
 
-// gateway .
+// (String) gateway .
 func (o GetGatewaysGatewayOutput) ActivatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.ActivatedTime }).(pulumi.StringOutput)
 }
 
+// (String) gateway buy url.
 func (o GetGatewaysGatewayOutput) BuyUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.BuyUrl }).(pulumi.StringOutput)
 }
 
-// gateway category.
+// (String) gateway category.
 func (o GetGatewaysGatewayOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// gateway created timestamp in second format.
+// (String) gateway created timestamp in second format.
 func (o GetGatewaysGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// gateway description.
+// (String) gateway description.
 func (o GetGatewaysGatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// gateway ecs instance id.
+// (String) gateway ecs instance id.
 func (o GetGatewaysGatewayOutput) EcsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.EcsInstanceId }).(pulumi.StringOutput)
 }
 
-// gateway expiration status.
+// (Int) gateway expiration status.
 func (o GetGatewaysGatewayOutput) ExpireStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) int { return v.ExpireStatus }).(pulumi.IntOutput)
 }
 
-// gateway expiration timestamp in second format.
+// (String) gateway expiration timestamp in second format.
 func (o GetGatewaysGatewayOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// gateway class.
+// (String) gateway class.
 func (o GetGatewaysGatewayOutput) GatewayClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayClass }).(pulumi.StringOutput)
 }
 
-// gateway id.
+// (String) gateway id.
 func (o GetGatewaysGatewayOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// gateway name.
+// (String) gateway name.
 func (o GetGatewaysGatewayOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayName }).(pulumi.StringOutput)
 }
 
-// gateway version.
+// (String) gateway version.
 func (o GetGatewaysGatewayOutput) GatewayVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the Gateway.
+// (String) The ID of the Gateway.
 func (o GetGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// gateway service ip.
+// (String) gateway service ip.
 func (o GetGatewaysGatewayOutput) InnerIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.InnerIp }).(pulumi.StringOutput)
 }
 
-// gateway public ip.
+// (String) gateway public ip.
 func (o GetGatewaysGatewayOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Ip }).(pulumi.StringOutput)
 }
 
-// whether subscription gateway is released after expiration or not.
+// (Bool) whether subscription gateway is released after expiration or not.
 func (o GetGatewaysGatewayOutput) IsReleaseAfterExpiration() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) bool { return v.IsReleaseAfterExpiration }).(pulumi.BoolOutput)
 }
 
-// gateway location.
+// (String) gateway location.
 func (o GetGatewaysGatewayOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Location }).(pulumi.StringOutput)
 }
 
-// gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+// (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
 func (o GetGatewaysGatewayOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// gateway public network bandwidth.
+// (Int) gateway public network bandwidth.
 func (o GetGatewaysGatewayOutput) PublicNetworkBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) int { return v.PublicNetworkBandwidth }).(pulumi.IntOutput)
 }
 
+// (String) gateway renew url.
 func (o GetGatewaysGatewayOutput) RenewUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.RenewUrl }).(pulumi.StringOutput)
 }
 
-// gateway status.
+// gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
 func (o GetGatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1716,22 +1725,22 @@ func (o GetGatewaysGatewayOutput) StorageBundleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.StorageBundleId }).(pulumi.StringOutput)
 }
 
-// gateway task id.
+// (String) gateway task id.
 func (o GetGatewaysGatewayOutput) TaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.TaskId }).(pulumi.StringOutput)
 }
 
-// gateway type.
+// (String) gateway type.
 func (o GetGatewaysGatewayOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// gateway vpc id.
+// (String) gateway vpc id.
 func (o GetGatewaysGatewayOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetGatewaysGatewayOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -1757,9 +1766,9 @@ func (o GetGatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetGatewaysGatew
 }
 
 type GetStocksStock struct {
-	// A list of available gateway class in this Zone ID.
+	// (List) A list of available gateway class in this Zone ID.
 	AvailableGatewayClasses []string `pulumi:"availableGatewayClasses"`
-	// The Zone ID.
+	// (String) The Zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1775,9 +1784,9 @@ type GetStocksStockInput interface {
 }
 
 type GetStocksStockArgs struct {
-	// A list of available gateway class in this Zone ID.
+	// (List) A list of available gateway class in this Zone ID.
 	AvailableGatewayClasses pulumi.StringArrayInput `pulumi:"availableGatewayClasses"`
-	// The Zone ID.
+	// (String) The Zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1832,12 +1841,12 @@ func (o GetStocksStockOutput) ToGetStocksStockOutputWithContext(ctx context.Cont
 	return o
 }
 
-// A list of available gateway class in this Zone ID.
+// (List) A list of available gateway class in this Zone ID.
 func (o GetStocksStockOutput) AvailableGatewayClasses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetStocksStock) []string { return v.AvailableGatewayClasses }).(pulumi.StringArrayOutput)
 }
 
-// The Zone ID.
+// (String) The Zone ID.
 func (o GetStocksStockOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStocksStock) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1863,11 +1872,17 @@ func (o GetStocksStockArrayOutput) Index(i pulumi.IntInput) GetStocksStockOutput
 }
 
 type GetStorageBundlesBundle struct {
-	CreateTime        string `pulumi:"createTime"`
-	Description       string `pulumi:"description"`
-	Id                string `pulumi:"id"`
-	Location          string `pulumi:"location"`
-	StorageBundleId   string `pulumi:"storageBundleId"`
+	// (String) Storage Bundle created time.
+	CreateTime string `pulumi:"createTime"`
+	// (String) Storage Bundle description.
+	Description string `pulumi:"description"`
+	// (String) The ID of the Storage Bundle.
+	Id string `pulumi:"id"`
+	// (String) Storage Bundle location.
+	Location string `pulumi:"location"`
+	// (String) The ID of the Storage Bundle.
+	StorageBundleId string `pulumi:"storageBundleId"`
+	// (String) The name of the Storage Bundle.
 	StorageBundleName string `pulumi:"storageBundleName"`
 }
 
@@ -1883,11 +1898,17 @@ type GetStorageBundlesBundleInput interface {
 }
 
 type GetStorageBundlesBundleArgs struct {
-	CreateTime        pulumi.StringInput `pulumi:"createTime"`
-	Description       pulumi.StringInput `pulumi:"description"`
-	Id                pulumi.StringInput `pulumi:"id"`
-	Location          pulumi.StringInput `pulumi:"location"`
-	StorageBundleId   pulumi.StringInput `pulumi:"storageBundleId"`
+	// (String) Storage Bundle created time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) Storage Bundle description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The ID of the Storage Bundle.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) Storage Bundle location.
+	Location pulumi.StringInput `pulumi:"location"`
+	// (String) The ID of the Storage Bundle.
+	StorageBundleId pulumi.StringInput `pulumi:"storageBundleId"`
+	// (String) The name of the Storage Bundle.
 	StorageBundleName pulumi.StringInput `pulumi:"storageBundleName"`
 }
 
@@ -1942,26 +1963,32 @@ func (o GetStorageBundlesBundleOutput) ToGetStorageBundlesBundleOutputWithContex
 	return o
 }
 
+// (String) Storage Bundle created time.
 func (o GetStorageBundlesBundleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStorageBundlesBundle) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
+// (String) Storage Bundle description.
 func (o GetStorageBundlesBundleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStorageBundlesBundle) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the Storage Bundle.
 func (o GetStorageBundlesBundleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStorageBundlesBundle) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) Storage Bundle location.
 func (o GetStorageBundlesBundleOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStorageBundlesBundle) string { return v.Location }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the Storage Bundle.
 func (o GetStorageBundlesBundleOutput) StorageBundleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStorageBundlesBundle) string { return v.StorageBundleId }).(pulumi.StringOutput)
 }
 
+// (String) The name of the Storage Bundle.
 func (o GetStorageBundlesBundleOutput) StorageBundleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStorageBundlesBundle) string { return v.StorageBundleName }).(pulumi.StringOutput)
 }

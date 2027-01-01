@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of Route Entries owned by an Alibaba Cloud account.
 //
-// > **NOTE:** Available in 1.37.0+.
+// > **NOTE:** Available since v1.37.0+.
 //
 // ## Example Usage
 //
@@ -55,7 +55,7 @@ import (
 //				return err
 //			}
 //			cfg := config.New(ctx, "")
-//			name := "tf-testAccRouteEntryConfig"
+//			name := "tf-exampleAccRouteEntryConfig"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -150,24 +150,29 @@ type GetRouteEntriesArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The ID of the router table to which the route entry belongs.
 	RouteTableId string `pulumi:"routeTableId"`
-	// The type of the route entry.
+	// The type of the route entry. Supported values:
+	// - `Custom`: Custom route.
+	// - `System`: System route.
+	// - `BGP`: BGP route.
+	// - `CEN`: Cloud Enterprise Network (CEN) route.
+	// - `ECR`: Express Connect Router route.
 	Type *string `pulumi:"type"`
 }
 
 // A collection of values returned by getRouteEntries.
 type GetRouteEntriesResult struct {
-	// The destination CIDR block of the route entry.
+	// (String) The destination CIDR block of the route entry.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// A list of Route Entries. Each element contains the following attributes:
+	// A list of Route Entries.
 	Entries []GetRouteEntriesEntry `pulumi:"entries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The instance ID of the next hop.
+	// (String) The instance ID of the next hop.
 	InstanceId *string `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The ID of the router table to which the route entry belongs.
+	// (String) The ID of the router table to which the route entry belongs.
 	RouteTableId string `pulumi:"routeTableId"`
-	// The type of the route entry.
+	// (String) The type of the route entry.
 	Type *string `pulumi:"type"`
 }
 
@@ -186,7 +191,12 @@ type GetRouteEntriesOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The ID of the router table to which the route entry belongs.
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
-	// The type of the route entry.
+	// The type of the route entry. Supported values:
+	// - `Custom`: Custom route.
+	// - `System`: System route.
+	// - `BGP`: BGP route.
+	// - `CEN`: Cloud Enterprise Network (CEN) route.
+	// - `ECR`: Express Connect Router route.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -209,12 +219,12 @@ func (o GetRouteEntriesResultOutput) ToGetRouteEntriesResultOutputWithContext(ct
 	return o
 }
 
-// The destination CIDR block of the route entry.
+// (String) The destination CIDR block of the route entry.
 func (o GetRouteEntriesResultOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// A list of Route Entries. Each element contains the following attributes:
+// A list of Route Entries.
 func (o GetRouteEntriesResultOutput) Entries() GetRouteEntriesEntryArrayOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) []GetRouteEntriesEntry { return v.Entries }).(GetRouteEntriesEntryArrayOutput)
 }
@@ -224,7 +234,7 @@ func (o GetRouteEntriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The instance ID of the next hop.
+// (String) The instance ID of the next hop.
 func (o GetRouteEntriesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
@@ -233,12 +243,12 @@ func (o GetRouteEntriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the router table to which the route entry belongs.
+// (String) The ID of the router table to which the route entry belongs.
 func (o GetRouteEntriesResultOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) string { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// The type of the route entry.
+// (String) The type of the route entry.
 func (o GetRouteEntriesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteEntriesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

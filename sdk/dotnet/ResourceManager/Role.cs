@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class Role : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The resource descriptor of the role.
+        /// (String) The resource descriptor of the role.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
@@ -84,29 +84,25 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        /// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         /// </summary>
         [Output("maxSessionDuration")]
         public Output<int?> MaxSessionDuration { get; private set; } = null!;
 
         /// <summary>
-        /// This ID of Resource Manager role. The value is set to `RoleName`.
+        /// (String) This ID of Resource Manager role. The value is set to `RoleName`.
         /// </summary>
         [Output("roleId")]
         public Output<string> RoleId { get; private set; } = null!;
 
         /// <summary>
         /// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-        /// _
-        /// _## Attributes Reference
-        /// 
-        /// The following attributes are exported:
         /// </summary>
         [Output("roleName")]
         public Output<string> RoleName { get; private set; } = null!;
 
         /// <summary>
-        /// Role update time.
+        /// (String) Role update time.
         /// </summary>
         [Output("updateDate")]
         public Output<string> UpdateDate { get; private set; } = null!;
@@ -170,17 +166,13 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        /// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         /// </summary>
         [Input("maxSessionDuration")]
         public Input<int>? MaxSessionDuration { get; set; }
 
         /// <summary>
         /// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-        /// _
-        /// _## Attributes Reference
-        /// 
-        /// The following attributes are exported:
         /// </summary>
         [Input("roleName", required: true)]
         public Input<string> RoleName { get; set; } = null!;
@@ -194,7 +186,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class RoleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The resource descriptor of the role.
+        /// (String) The resource descriptor of the role.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
@@ -212,29 +204,25 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+        /// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
         /// </summary>
         [Input("maxSessionDuration")]
         public Input<int>? MaxSessionDuration { get; set; }
 
         /// <summary>
-        /// This ID of Resource Manager role. The value is set to `RoleName`.
+        /// (String) This ID of Resource Manager role. The value is set to `RoleName`.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
         /// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-        /// _
-        /// _## Attributes Reference
-        /// 
-        /// The following attributes are exported:
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>
-        /// Role update time.
+        /// (String) Role update time.
         /// </summary>
         [Input("updateDate")]
         public Input<string>? UpdateDate { get; set; }

@@ -125,7 +125,7 @@ export class OriginClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly certificate: pulumi.Output<string>;
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class OriginClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly hostnames: pulumi.Output<string[] | undefined>;
     /**
-     * The certificate ID.
+     * (String) The certificate ID.
      */
     declare public /*out*/ readonly originClientCertificateId: pulumi.Output<string>;
     /**
@@ -149,7 +149,7 @@ export class OriginClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -210,7 +210,7 @@ export interface OriginClientCertificateState {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface OriginClientCertificateState {
      */
     hostnames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The certificate ID.
+     * (String) The certificate ID.
      */
     originClientCertificateId?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface OriginClientCertificateState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     status?: pulumi.Input<string | undefined>;
 }

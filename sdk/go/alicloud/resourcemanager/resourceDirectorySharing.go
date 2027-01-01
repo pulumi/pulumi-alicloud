@@ -63,7 +63,7 @@ import (
 type ResourceDirectorySharing struct {
 	pulumi.CustomResourceState
 
-	// Indicates whether sharing with the resource directory is enabled.
+	// (Bool) Indicates whether sharing with the resource directory is enabled.
 	EnableSharingWithRd pulumi.BoolOutput `pulumi:"enableSharingWithRd"`
 }
 
@@ -97,12 +97,12 @@ func GetResourceDirectorySharing(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ResourceDirectorySharing resources.
 type resourceDirectorySharingState struct {
-	// Indicates whether sharing with the resource directory is enabled.
+	// (Bool) Indicates whether sharing with the resource directory is enabled.
 	EnableSharingWithRd *bool `pulumi:"enableSharingWithRd"`
 }
 
 type ResourceDirectorySharingState struct {
-	// Indicates whether sharing with the resource directory is enabled.
+	// (Bool) Indicates whether sharing with the resource directory is enabled.
 	EnableSharingWithRd pulumi.BoolPtrInput
 }
 
@@ -210,7 +210,7 @@ func (o ResourceDirectorySharingOutput) ToResourceDirectorySharingOutputWithCont
 	return o
 }
 
-// Indicates whether sharing with the resource directory is enabled.
+// (Bool) Indicates whether sharing with the resource directory is enabled.
 func (o ResourceDirectorySharingOutput) EnableSharingWithRd() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ResourceDirectorySharing) pulumi.BoolOutput { return v.EnableSharingWithRd }).(pulumi.BoolOutput)
 }

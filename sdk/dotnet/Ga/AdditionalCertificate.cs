@@ -197,19 +197,25 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> AcceleratorId { get; private set; } = null!;
 
         /// <summary>
-        /// The Certificate ID. **NOTE:** From version 1.209.1, `CertificateId` can be modified.
+        /// The Certificate ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.209.1, `CertificateId` can be modified.
         /// </summary>
         [Output("certificateId")]
         public Output<string> CertificateId { get; private set; } = null!;
 
         /// <summary>
-        /// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+        /// The domain name specified by the certificate.
+        /// 
+        /// &gt; **NOTE:** You can associate each domain name with only one additional certificate.
         /// </summary>
         [Output("domain")]
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        /// The ID of the listener.
+        /// 
+        /// &gt; **NOTE:** Only HTTPS listeners support this parameter.
         /// </summary>
         [Output("listenerId")]
         public Output<string> ListenerId { get; private set; } = null!;
@@ -267,19 +273,25 @@ namespace Pulumi.AliCloud.Ga
         public Input<string> AcceleratorId { get; set; } = null!;
 
         /// <summary>
-        /// The Certificate ID. **NOTE:** From version 1.209.1, `CertificateId` can be modified.
+        /// The Certificate ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.209.1, `CertificateId` can be modified.
         /// </summary>
         [Input("certificateId", required: true)]
         public Input<string> CertificateId { get; set; } = null!;
 
         /// <summary>
-        /// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+        /// The domain name specified by the certificate.
+        /// 
+        /// &gt; **NOTE:** You can associate each domain name with only one additional certificate.
         /// </summary>
         [Input("domain", required: true)]
         public Input<string> Domain { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        /// The ID of the listener.
+        /// 
+        /// &gt; **NOTE:** Only HTTPS listeners support this parameter.
         /// </summary>
         [Input("listenerId", required: true)]
         public Input<string> ListenerId { get; set; } = null!;
@@ -299,19 +311,25 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? AcceleratorId { get; set; }
 
         /// <summary>
-        /// The Certificate ID. **NOTE:** From version 1.209.1, `CertificateId` can be modified.
+        /// The Certificate ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.209.1, `CertificateId` can be modified.
         /// </summary>
         [Input("certificateId")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>
-        /// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+        /// The domain name specified by the certificate.
+        /// 
+        /// &gt; **NOTE:** You can associate each domain name with only one additional certificate.
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        /// The ID of the listener.
+        /// 
+        /// &gt; **NOTE:** Only HTTPS listeners support this parameter.
         /// </summary>
         [Input("listenerId")]
         public Input<string>? ListenerId { get; set; }

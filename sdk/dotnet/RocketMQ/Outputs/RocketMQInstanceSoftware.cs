@@ -14,15 +14,16 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
     public sealed class RocketMQInstanceSoftware
     {
         /// <summary>
-        /// Upgrade time period.
+        /// The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
         /// </summary>
+        [Obsolete(@"The RocketMQ API has deprecated maintainTime. Remove MaintainTime from configuration; existing state remains readable.")]
         public readonly string? MaintainTime;
         /// <summary>
-        /// Software version.
+        /// (String) Software version.
         /// </summary>
         public readonly string? SoftwareVersion;
         /// <summary>
-        /// Upgrade method.
+        /// (String) Upgrade method.
         /// </summary>
         public readonly string? UpgradeMethod;
 
@@ -34,7 +35,9 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
 
             string? upgradeMethod)
         {
+#pragma warning disable CS0618
             MaintainTime = maintainTime;
+#pragma warning restore CS0618
             SoftwareVersion = softwareVersion;
             UpgradeMethod = upgradeMethod;
         }

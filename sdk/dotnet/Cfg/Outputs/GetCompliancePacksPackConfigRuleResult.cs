@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetCompliancePacksPackConfigRuleResult
     {
         /// <summary>
-        /// The ID of the rule.
+        /// (String) The ID of the rule.
         /// </summary>
         public readonly string ConfigRuleId;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCompliancePacksPackConfigRuleConfigRuleParameterResult> ConfigRuleParameters;
         /// <summary>
-        /// Managed Rule Identifier.
+        /// (String) Managed Rule Identifier.
         /// </summary>
         public readonly string ManagedRuleIdentifier;
 

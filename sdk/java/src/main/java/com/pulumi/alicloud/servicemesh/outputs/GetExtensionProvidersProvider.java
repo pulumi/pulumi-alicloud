@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetExtensionProvidersProvider {
     /**
-     * @return The config of the Service Mesh Extension Provider.
+     * @return (String) The config of the Service Mesh Extension Provider.
      * 
      */
     private String config;
     /**
-     * @return The name of the Service Mesh Extension Provider.
+     * @return (String) The name of the Service Mesh Extension Provider.
      * 
      */
     private String extensionProviderName;
     /**
-     * @return The ID of the Service Mesh Extension Provider. It formats as `&lt;service_mesh_id&gt;:&lt;type&gt;:&lt;extension_provider_name&gt;`.
+     * @return (String) The ID of the Service Mesh Extension Provider. It formats as `&lt;service_mesh_id&gt;:&lt;type&gt;:&lt;extension_provider_name&gt;`.
      * 
      */
     private String id;
@@ -38,21 +38,21 @@ public final class GetExtensionProvidersProvider {
 
     private GetExtensionProvidersProvider() {}
     /**
-     * @return The config of the Service Mesh Extension Provider.
+     * @return (String) The config of the Service Mesh Extension Provider.
      * 
      */
     public String config() {
         return this.config;
     }
     /**
-     * @return The name of the Service Mesh Extension Provider.
+     * @return (String) The name of the Service Mesh Extension Provider.
      * 
      */
     public String extensionProviderName() {
         return this.extensionProviderName;
     }
     /**
-     * @return The ID of the Service Mesh Extension Provider. It formats as `&lt;service_mesh_id&gt;:&lt;type&gt;:&lt;extension_provider_name&gt;`.
+     * @return (String) The ID of the Service Mesh Extension Provider. It formats as `&lt;service_mesh_id&gt;:&lt;type&gt;:&lt;extension_provider_name&gt;`.
      * 
      */
     public String id() {

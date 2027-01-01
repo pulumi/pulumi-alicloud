@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class DispatchRuleNotifyRule
     {
         /// <summary>
-        /// The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+        /// The notification method. Valid values: `dingTalk`, `Sms`, `Webhook`, `Email`, and `Wechat`.
         /// </summary>
         public readonly ImmutableArray<string> NotifyChannels;
         /// <summary>

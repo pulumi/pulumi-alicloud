@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingRulesRuleHybridMetricDimensionResult
     {
         /// <summary>
-        /// (Available since v1.250.0) The dimension key of the metric.
+        /// (String, Available since v1.250.0) The dimension key of the metric.
         /// </summary>
         public readonly string DimensionKey;
         /// <summary>
-        /// (Available since v1.250.0) The dimension value of the metric.
+        /// (String, Available since v1.250.0) The dimension value of the metric.
         /// </summary>
         public readonly string DimensionValue;
 

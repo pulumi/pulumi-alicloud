@@ -13,134 +13,134 @@ import java.util.Objects;
 @CustomType
 public final class GetEnterpriseLogicDatabasesDatabase {
     /**
-     * @return Logical Library alias.
+     * @return (String) Logical Library alias.
      * 
      */
     private String alias;
     /**
-     * @return Sub-Database ID.
+     * @return (List) Sub-Database ID.
      * 
      */
     private List<String> databaseIds;
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     private String dbType;
     /**
-     * @return Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * @return (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      * 
      */
     private String envType;
     /**
-     * @return Logic Database ID.
+     * @return (String) Logic Database ID.
      * 
      */
     private String id;
     /**
-     * @return Whether it is a logical Library, the return value is true.
+     * @return (Bool) Whether it is a logical Library, the return value is true.
      * 
      */
     private Boolean logic;
     /**
-     * @return The ID of the logical Library.
+     * @return (String) The ID of the logical Library.
      * 
      */
     private String logicDatabaseId;
     /**
-     * @return The user ID list of the logical library Owner.
+     * @return (List) The user ID list of the logical library Owner.
      * 
      */
     private List<String> ownerIdLists;
     /**
-     * @return The nickname list of the logical library Owner.
+     * @return (List) The nickname list of the logical library Owner.
      * 
      */
     private List<String> ownerNameLists;
     /**
-     * @return Logical Library name.
+     * @return (String) Logical Library name.
      * 
      */
     private String schemaName;
     /**
-     * @return Logical library search name.
+     * @return (String) Logical library search name.
      * 
      */
     private String searchName;
 
     private GetEnterpriseLogicDatabasesDatabase() {}
     /**
-     * @return Logical Library alias.
+     * @return (String) Logical Library alias.
      * 
      */
     public String alias() {
         return this.alias;
     }
     /**
-     * @return Sub-Database ID.
+     * @return (List) Sub-Database ID.
      * 
      */
     public List<String> databaseIds() {
         return this.databaseIds;
     }
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     public String dbType() {
         return this.dbType;
     }
     /**
-     * @return Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * @return (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      * 
      */
     public String envType() {
         return this.envType;
     }
     /**
-     * @return Logic Database ID.
+     * @return (String) Logic Database ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether it is a logical Library, the return value is true.
+     * @return (Bool) Whether it is a logical Library, the return value is true.
      * 
      */
     public Boolean logic() {
         return this.logic;
     }
     /**
-     * @return The ID of the logical Library.
+     * @return (String) The ID of the logical Library.
      * 
      */
     public String logicDatabaseId() {
         return this.logicDatabaseId;
     }
     /**
-     * @return The user ID list of the logical library Owner.
+     * @return (List) The user ID list of the logical library Owner.
      * 
      */
     public List<String> ownerIdLists() {
         return this.ownerIdLists;
     }
     /**
-     * @return The nickname list of the logical library Owner.
+     * @return (List) The nickname list of the logical library Owner.
      * 
      */
     public List<String> ownerNameLists() {
         return this.ownerNameLists;
     }
     /**
-     * @return Logical Library name.
+     * @return (String) Logical Library name.
      * 
      */
     public String schemaName() {
         return this.schemaName;
     }
     /**
-     * @return Logical library search name.
+     * @return (String) Logical library search name.
      * 
      */
     public String searchName() {

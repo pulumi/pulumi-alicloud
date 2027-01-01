@@ -20,6 +20,16 @@ export type ConfigMap = import("./configMap").ConfigMap;
 export const ConfigMap: typeof import("./configMap").ConfigMap = null as any;
 utilities.lazyLoad(exports, ["ConfigMap"], () => require("./configMap"));
 
+export { GetApplicationGroupsArgs, GetApplicationGroupsResult, GetApplicationGroupsOutputArgs } from "./getApplicationGroups";
+export const getApplicationGroups: typeof import("./getApplicationGroups").getApplicationGroups = null as any;
+export const getApplicationGroupsOutput: typeof import("./getApplicationGroups").getApplicationGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getApplicationGroups","getApplicationGroupsOutput"], () => require("./getApplicationGroups"));
+
+export { GetApplicationInstancesArgs, GetApplicationInstancesResult, GetApplicationInstancesOutputArgs } from "./getApplicationInstances";
+export const getApplicationInstances: typeof import("./getApplicationInstances").getApplicationInstances = null as any;
+export const getApplicationInstancesOutput: typeof import("./getApplicationInstances").getApplicationInstancesOutput = null as any;
+utilities.lazyLoad(exports, ["getApplicationInstances","getApplicationInstancesOutput"], () => require("./getApplicationInstances"));
+
 export { GetApplicationScalingRulesArgs, GetApplicationScalingRulesResult, GetApplicationScalingRulesOutputArgs } from "./getApplicationScalingRules";
 export const getApplicationScalingRules: typeof import("./getApplicationScalingRules").getApplicationScalingRules = null as any;
 export const getApplicationScalingRulesOutput: typeof import("./getApplicationScalingRules").getApplicationScalingRulesOutput = null as any;
@@ -49,6 +59,11 @@ export { GetInstanceSpecificationsArgs, GetInstanceSpecificationsResult, GetInst
 export const getInstanceSpecifications: typeof import("./getInstanceSpecifications").getInstanceSpecifications = null as any;
 export const getInstanceSpecificationsOutput: typeof import("./getInstanceSpecifications").getInstanceSpecificationsOutput = null as any;
 utilities.lazyLoad(exports, ["getInstanceSpecifications","getInstanceSpecificationsOutput"], () => require("./getInstanceSpecifications"));
+
+export { GetLoadBalancerNlbArgs, GetLoadBalancerNlbResult, GetLoadBalancerNlbOutputArgs } from "./getLoadBalancerNlb";
+export const getLoadBalancerNlb: typeof import("./getLoadBalancerNlb").getLoadBalancerNlb = null as any;
+export const getLoadBalancerNlbOutput: typeof import("./getLoadBalancerNlb").getLoadBalancerNlbOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadBalancerNlb","getLoadBalancerNlbOutput"], () => require("./getLoadBalancerNlb"));
 
 export { GetNamespacesArgs, GetNamespacesResult, GetNamespacesOutputArgs } from "./getNamespaces";
 export const getNamespaces: typeof import("./getNamespaces").getNamespaces = null as any;
@@ -80,6 +95,11 @@ export type LoadBalancerIntranet = import("./loadBalancerIntranet").LoadBalancer
 export const LoadBalancerIntranet: typeof import("./loadBalancerIntranet").LoadBalancerIntranet = null as any;
 utilities.lazyLoad(exports, ["LoadBalancerIntranet"], () => require("./loadBalancerIntranet"));
 
+export { LoadBalancerNlbArgs, LoadBalancerNlbState } from "./loadBalancerNlb";
+export type LoadBalancerNlb = import("./loadBalancerNlb").LoadBalancerNlb;
+export const LoadBalancerNlb: typeof import("./loadBalancerNlb").LoadBalancerNlb = null as any;
+utilities.lazyLoad(exports, ["LoadBalancerNlb"], () => require("./loadBalancerNlb"));
+
 export { NamespaceArgs, NamespaceState } from "./namespace";
 export type Namespace = import("./namespace").Namespace;
 export const Namespace: typeof import("./namespace").Namespace = null as any;
@@ -104,6 +124,8 @@ const _module = {
                 return new LoadBalancerInternet(name, <any>undefined, { urn })
             case "alicloud:sae/loadBalancerIntranet:LoadBalancerIntranet":
                 return new LoadBalancerIntranet(name, <any>undefined, { urn })
+            case "alicloud:sae/loadBalancerNlb:LoadBalancerNlb":
+                return new LoadBalancerNlb(name, <any>undefined, { urn })
             case "alicloud:sae/namespace:Namespace":
                 return new Namespace(name, <any>undefined, { urn })
             default:
@@ -118,4 +140,5 @@ pulumi.runtime.registerResourceModule("alicloud", "sae/greyTagRoute", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sae/ingress", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sae/loadBalancerInternet", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sae/loadBalancerIntranet", _module)
+pulumi.runtime.registerResourceModule("alicloud", "sae/loadBalancerNlb", _module)
 pulumi.runtime.registerResourceModule("alicloud", "sae/namespace", _module)

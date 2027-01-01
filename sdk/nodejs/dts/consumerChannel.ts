@@ -154,7 +154,7 @@ export class ConsumerChannel extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the consumer group.
+     * (String) The ID of the consumer group.
      */
     declare public /*out*/ readonly consumerGroupId: pulumi.Output<string>;
     /**
@@ -222,7 +222,7 @@ export class ConsumerChannel extends pulumi.CustomResource {
  */
 export interface ConsumerChannelState {
     /**
-     * The ID of the consumer group.
+     * (String) The ID of the consumer group.
      */
     consumerGroupId?: pulumi.Input<string | undefined>;
     /**

@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
     public sealed class ScheduledSqlScheduleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+        /// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
         /// </summary>
         [Input("cronExpression")]
         public Input<string>? CronExpression { get; set; }

@@ -23,20 +23,24 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     public static final LoadBalancerState Empty = new LoadBalancerState();
 
     /**
-     * The protocol version. Valid values:
+     * The protocol version. Default value: `Ipv4`. Valid values:
      * 
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     * 
+     * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The protocol version. Valid values:
+     * @return The protocol version. Default value: `Ipv4`. Valid values:
      * 
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     * 
+     * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -101,14 +105,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource creation time, using Greenwich Mean Time, formating&#39; yyyy-MM-ddTHH:mm:ssZ &#39;.
+     * (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Resource creation time, using Greenwich Mean Time, formating&#39; yyyy-MM-ddTHH:mm:ssZ &#39;.
+     * @return (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -176,14 +180,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domain name of the NLB instance.
+     * (String) The domain name of the NLB instance.
      * 
      */
     @Import(name="dnsName")
     private @Nullable Output<String> dnsName;
 
     /**
-     * @return The domain name of the NLB instance.
+     * @return (String) The domain name of the NLB instance.
      * 
      */
     public Optional<Output<String>> dnsName() {
@@ -210,14 +214,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The business status of the NLB instance.
+     * (String) The business status of the NLB instance.
      * 
      */
     @Import(name="loadBalancerBusinessStatus")
     private @Nullable Output<String> loadBalancerBusinessStatus;
 
     /**
-     * @return The business status of the NLB instance.
+     * @return (String) The business status of the NLB instance.
      * 
      */
     public Optional<Output<String>> loadBalancerBusinessStatus() {
@@ -242,14 +246,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      * 
      */
     @Import(name="loadBalancerType")
     private @Nullable Output<String> loadBalancerType;
 
     /**
-     * @return The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * @return The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      * 
      */
     public Optional<Output<String>> loadBalancerType() {
@@ -306,14 +310,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -321,14 +325,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region where the NLB instance is deployed.
+     * @return (String) The ID of the region where the NLB instance is deployed.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -368,14 +372,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Zone Status
+     * (String) Zone Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Zone Status
+     * @return (String) Zone Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -476,10 +480,12 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressIpVersion The protocol version. Valid values:
+         * @param addressIpVersion The protocol version. Default value: `Ipv4`. Valid values:
          * 
-         * - **ipv4:** IPv4. This is the default value.
-         * - **DualStack:** dual stack.
+         * - `Ipv4`: IPv4.
+         * - `DualStack`: dual stack.
+         * 
+         * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
          * 
          * @return builder
          * 
@@ -490,10 +496,12 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressIpVersion The protocol version. Valid values:
+         * @param addressIpVersion The protocol version. Default value: `Ipv4`. Valid values:
          * 
-         * - **ipv4:** IPv4. This is the default value.
-         * - **DualStack:** dual stack.
+         * - `Ipv4`: IPv4.
+         * - `DualStack`: dual stack.
+         * 
+         * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
          * 
          * @return builder
          * 
@@ -578,7 +586,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Resource creation time, using Greenwich Mean Time, formating&#39; yyyy-MM-ddTHH:mm:ssZ &#39;.
+         * @param createTime (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
          * 
          * @return builder
          * 
@@ -589,7 +597,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Resource creation time, using Greenwich Mean Time, formating&#39; yyyy-MM-ddTHH:mm:ssZ &#39;.
+         * @param createTime (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
          * 
          * @return builder
          * 
@@ -683,7 +691,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsName The domain name of the NLB instance.
+         * @param dnsName (String) The domain name of the NLB instance.
          * 
          * @return builder
          * 
@@ -694,7 +702,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsName The domain name of the NLB instance.
+         * @param dnsName (String) The domain name of the NLB instance.
          * 
          * @return builder
          * 
@@ -729,7 +737,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerBusinessStatus The business status of the NLB instance.
+         * @param loadBalancerBusinessStatus (String) The business status of the NLB instance.
          * 
          * @return builder
          * 
@@ -740,7 +748,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerBusinessStatus The business status of the NLB instance.
+         * @param loadBalancerBusinessStatus (String) The business status of the NLB instance.
          * 
          * @return builder
          * 
@@ -773,7 +781,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
          * 
          * @return builder
          * 
@@ -784,7 +792,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+         * @param loadBalancerType The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
          * 
          * @return builder
          * 
@@ -861,7 +869,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -872,7 +880,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -882,7 +890,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region where the NLB instance is deployed.
+         * @param regionId (String) The ID of the region where the NLB instance is deployed.
          * 
          * @return builder
          * 
@@ -893,7 +901,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region where the NLB instance is deployed.
+         * @param regionId (String) The ID of the region where the NLB instance is deployed.
          * 
          * @return builder
          * 
@@ -957,7 +965,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Zone Status
+         * @param status (String) Zone Status
          * 
          * @return builder
          * 
@@ -968,7 +976,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Zone Status
+         * @param status (String) Zone Status
          * 
          * @return builder
          * 

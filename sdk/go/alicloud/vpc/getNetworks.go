@@ -13,6 +13,8 @@ import (
 
 // This data source provides VPCs available to the user.
 //
+// > **NOTE:** Available since v1.2.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -73,7 +75,7 @@ type GetNetworksArgs struct {
 	PageSize   *int    `pulumi:"pageSize"`
 	// The Id of resource group which VPC belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Filter results by a specific status. Valid value are `Pending` and `Available`.
+	// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -87,34 +89,35 @@ type GetNetworksArgs struct {
 
 // A collection of values returned by getNetworks.
 type GetNetworksResult struct {
-	// CIDR block of the VPC.
+	// (String) CIDR block of the VPC.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// The ID of the DHCP options set.
+	// (String) The ID of the DHCP options set.
 	DhcpOptionsSetId *string `pulumi:"dhcpOptionsSetId"`
 	DryRun           *bool   `pulumi:"dryRun"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of VPC IDs.
+	// (List) A list of VPC IDs.
 	Ids []string `pulumi:"ids"`
-	// Whether the VPC is the default VPC in the region.
+	// (Bool) Whether the VPC is the default VPC in the region.
 	IsDefault *bool   `pulumi:"isDefault"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of VPC names.
-	Names           []string `pulumi:"names"`
-	OutputFile      *string  `pulumi:"outputFile"`
-	PageNumber      *int     `pulumi:"pageNumber"`
-	PageSize        *int     `pulumi:"pageSize"`
-	ResourceGroupId *string  `pulumi:"resourceGroupId"`
-	// Status of the VPC.
+	// (List) A list of VPC names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	PageNumber *int     `pulumi:"pageNumber"`
+	PageSize   *int     `pulumi:"pageSize"`
+	// (String) The ID of the resource group to which the VPC belongs.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// (String) Status of the VPC.
 	Status *string `pulumi:"status"`
-	// A map of tags assigned to the VPC.
+	// (Map) A map of tags assigned to the VPC.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// Name of the VPC.
+	// (String) Name of the VPC.
 	VpcName    *string `pulumi:"vpcName"`
 	VpcOwnerId *int    `pulumi:"vpcOwnerId"`
-	// A list of VPCs. Each element contains the following attributes:
+	// A list of VPCs.
 	Vpcs      []GetNetworksVpc `pulumi:"vpcs"`
 	VswitchId *string          `pulumi:"vswitchId"`
 }
@@ -146,7 +149,7 @@ type GetNetworksOutputArgs struct {
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
 	// The Id of resource group which VPC belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// Filter results by a specific status. Valid value are `Pending` and `Available`.
+	// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -177,12 +180,12 @@ func (o GetNetworksResultOutput) ToGetNetworksResultOutputWithContext(ctx contex
 	return o
 }
 
-// CIDR block of the VPC.
+// (String) CIDR block of the VPC.
 func (o GetNetworksResultOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the DHCP options set.
+// (String) The ID of the DHCP options set.
 func (o GetNetworksResultOutput) DhcpOptionsSetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.DhcpOptionsSetId }).(pulumi.StringPtrOutput)
 }
@@ -200,12 +203,12 @@ func (o GetNetworksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of VPC IDs.
+// (List) A list of VPC IDs.
 func (o GetNetworksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Whether the VPC is the default VPC in the region.
+// (Bool) Whether the VPC is the default VPC in the region.
 func (o GetNetworksResultOutput) IsDefault() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *bool { return v.IsDefault }).(pulumi.BoolPtrOutput)
 }
@@ -214,7 +217,7 @@ func (o GetNetworksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of VPC names.
+// (List) A list of VPC names.
 func (o GetNetworksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -231,16 +234,17 @@ func (o GetNetworksResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
+// (String) The ID of the resource group to which the VPC belongs.
 func (o GetNetworksResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Status of the VPC.
+// (String) Status of the VPC.
 func (o GetNetworksResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the VPC.
+// (Map) A map of tags assigned to the VPC.
 func (o GetNetworksResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetNetworksResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -249,7 +253,7 @@ func (o GetNetworksResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworksResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// Name of the VPC.
+// (String) Name of the VPC.
 func (o GetNetworksResultOutput) VpcName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.VpcName }).(pulumi.StringPtrOutput)
 }
@@ -258,7 +262,7 @@ func (o GetNetworksResultOutput) VpcOwnerId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *int { return v.VpcOwnerId }).(pulumi.IntPtrOutput)
 }
 
-// A list of VPCs. Each element contains the following attributes:
+// A list of VPCs.
 func (o GetNetworksResultOutput) Vpcs() GetNetworksVpcArrayOutput {
 	return o.ApplyT(func(v GetNetworksResult) []GetNetworksVpc { return v.Vpcs }).(GetNetworksVpcArrayOutput)
 }

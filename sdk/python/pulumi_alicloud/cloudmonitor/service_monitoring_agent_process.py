@@ -82,7 +82,7 @@ class _ServiceMonitoringAgentProcessState:
         Input properties used for looking up and filtering ServiceMonitoringAgentProcess resources.
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] process_id: The ID of the process.
+        :param pulumi.Input[_builtins.str] process_id: (String) The ID of the process.
         :param pulumi.Input[_builtins.str] process_name: The name of the process.
         :param pulumi.Input[_builtins.str] process_user: The user who launches the process.
         """
@@ -111,7 +111,7 @@ class _ServiceMonitoringAgentProcessState:
     @pulumi.getter(name="processId")
     def process_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the process.
+        (String) The ID of the process.
         """
         return pulumi.get(self, "process_id")
 
@@ -353,7 +353,7 @@ class ServiceMonitoringAgentProcess(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] process_id: The ID of the process.
+        :param pulumi.Input[_builtins.str] process_id: (String) The ID of the process.
         :param pulumi.Input[_builtins.str] process_name: The name of the process.
         :param pulumi.Input[_builtins.str] process_user: The user who launches the process.
         """
@@ -393,7 +393,7 @@ class ServiceMonitoringAgentProcess(pulumi.CustomResource):
     @pulumi.getter(name="processId")
     def process_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the process.
+        (String) The ID of the process.
         """
         return pulumi.get(self, "process_id")
 

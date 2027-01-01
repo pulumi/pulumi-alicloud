@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the server certificate list.
  *
+ * > **NOTE:** Available since v1.21.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -62,7 +64,7 @@ export interface GetServerCertificatesArgs {
  */
 export interface GetServerCertificatesResult {
     /**
-     * A list of SLB server certificates. Each element contains the following attributes:
+     * A list of SLB server certificates.
      */
     readonly certificates: outputs.slb.GetServerCertificatesCertificate[];
     /**
@@ -70,26 +72,28 @@ export interface GetServerCertificatesResult {
      */
     readonly id: string;
     /**
-     * A list of SLB server certificates IDs.
+     * (List) A list of SLB server certificates IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of SLB server certificates names.
+     * (List) A list of SLB server certificates names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The Id of resource group which the slb server certificates belongs.
+     * (Optional, String) The Id of resource group which the slb server certificates belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * (Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * (Optional, Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides the server certificate list.
+ *
+ * > **NOTE:** Available since v1.21.0.
  *
  * ## Example Usage
  *

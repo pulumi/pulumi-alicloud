@@ -33,14 +33,20 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The loop mode of OOS Execution.
+     * The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      * 
      */
     @Import(name="loopMode")
     private @Nullable Output<String> loopMode;
 
     /**
-     * @return The loop mode of OOS Execution.
+     * @return The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      * 
      */
     public Optional<Output<String>> loopMode() {
@@ -48,14 +54,14 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -93,14 +99,14 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of safety check.
+     * The mode of safety check. If not specified, the mode returned by the server is used.
      * 
      */
     @Import(name="safetyCheck")
     private @Nullable Output<String> safetyCheck;
 
     /**
-     * @return The mode of safety check.
+     * @return The mode of safety check. If not specified, the mode returned by the server is used.
      * 
      */
     public Optional<Output<String>> safetyCheck() {
@@ -222,7 +228,10 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loopMode The loop mode of OOS Execution.
+         * @param loopMode The loop mode of OOS execution. Supported values:
+         * - `Automatic`: Do not pause (default).
+         * - `FirstBatchPause`: Pause after the first batch.
+         * - `EveryBatchPause`: Pause after each batch.
          * 
          * @return builder
          * 
@@ -233,7 +242,10 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loopMode The loop mode of OOS Execution.
+         * @param loopMode The loop mode of OOS execution. Supported values:
+         * - `Automatic`: Do not pause (default).
+         * - `FirstBatchPause`: Pause after the first batch.
+         * - `EveryBatchPause`: Pause after each batch.
          * 
          * @return builder
          * 
@@ -243,7 +255,7 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
          * 
          * @return builder
          * 
@@ -254,7 +266,7 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
          * 
          * @return builder
          * 
@@ -306,7 +318,7 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param safetyCheck The mode of safety check.
+         * @param safetyCheck The mode of safety check. If not specified, the mode returned by the server is used.
          * 
          * @return builder
          * 
@@ -317,7 +329,7 @@ public final class ExecutionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param safetyCheck The mode of safety check.
+         * @param safetyCheck The mode of safety check. If not specified, the mode returned by the server is used.
          * 
          * @return builder
          * 

@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetChainsChainChainConfigResult> ChainConfigs;
         /// <summary>
-        /// The ID of delivery chain.
+        /// (String) The ID of delivery chain.
         /// </summary>
         public readonly string ChainId;
         /// <summary>
-        /// The name of delivery chain.
+        /// (String) The name of delivery chain.
         /// </summary>
         public readonly string ChainName;
         /// <summary>
-        /// The creation time of delivery chain.
+        /// (String) The creation time of delivery chain.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of delivery chain.
+        /// (String) The description of delivery chain.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The resource ID of the delivery chain. The value formats as `&lt;instance_id&gt;:&lt;chain_id&gt;`.
+        /// (String) The resource ID of the delivery chain. The value formats as `&lt;instance_id&gt;:&lt;chain_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,15 +42,15 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The modification time of delivery chain description.
+        /// (String) The modification time of delivery chain description.
         /// </summary>
         public readonly string ModifiedTime;
         /// <summary>
-        /// Delivery chain scope ID.
+        /// (String) Delivery chain scope ID.
         /// </summary>
         public readonly string ScopeId;
         /// <summary>
-        /// Delivery chain scope type.
+        /// (String) Delivery chain scope type.
         /// </summary>
         public readonly string ScopeType;
 

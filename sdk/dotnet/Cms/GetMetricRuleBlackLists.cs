@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
         /// 
-        /// &gt; **NOTE:** Available in 1.194.0+
+        /// &gt; **NOTE:** Available since v1.194.0+
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
         /// 
-        /// &gt; **NOTE:** Available in 1.194.0+
+        /// &gt; **NOTE:** Available since v1.194.0+
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
         /// 
-        /// &gt; **NOTE:** Available in 1.194.0+
+        /// &gt; **NOTE:** Available since v1.194.0+
         /// 
         /// ## Example Usage
         /// 
@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class GetMetricRuleBlackListsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
@@ -156,6 +156,9 @@ namespace Pulumi.AliCloud.Cms
         [Input("namespace")]
         public string? Namespace { get; set; }
 
+        /// <summary>
+        /// The order of the Metric Rule Black List.
+        /// </summary>
         [Input("order")]
         public int? Order { get; set; }
 
@@ -180,7 +183,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class GetMetricRuleBlackListsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -215,6 +218,9 @@ namespace Pulumi.AliCloud.Cms
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
 
+        /// <summary>
+        /// The order of the Metric Rule Black List.
+        /// </summary>
         [Input("order")]
         public Input<int>? Order { get; set; }
 
@@ -241,7 +247,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class GetMetricRuleBlackListsResult
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// (String) Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         public readonly string? Category;
         /// <summary>
@@ -249,24 +255,24 @@ namespace Pulumi.AliCloud.Cms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Metric Rule Black List IDs.
+        /// (List) A list of Metric Rule Black List IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Metric Rule Black List Entries. Each element contains the following attributes:
+        /// A list of Metric Rule Black List Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMetricRuleBlackListsListResult> Lists;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string? MetricRuleBlackListId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Metric Rule Black Lists.
+        /// (List) A list of name of Metric Rule Black Lists.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The data namespace of the cloud service.
+        /// (String) The data namespace of the cloud service.
         /// </summary>
         public readonly string? Namespace;
         public readonly int? Order;

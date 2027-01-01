@@ -22,14 +22,14 @@ public final class GetRegionsResult {
      */
     private String id;
     /**
-     * @return A list of region IDs.
+     * @return (List) A list of region IDs.
      * 
      */
     private List<String> ids;
     private String name;
     private @Nullable String outputFile;
     /**
-     * @return A list of regions. Each element contains the following attributes:
+     * @return A list of regions.
      * 
      */
     private List<GetRegionsRegion> regions;
@@ -46,7 +46,7 @@ public final class GetRegionsResult {
         return this.id;
     }
     /**
-     * @return A list of region IDs.
+     * @return (List) A list of region IDs.
      * 
      */
     public List<String> ids() {
@@ -59,7 +59,7 @@ public final class GetRegionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of regions. Each element contains the following attributes:
+     * @return A list of regions.
      * 
      */
     public List<GetRegionsRegion> regions() {

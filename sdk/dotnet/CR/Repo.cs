@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.CR
 {
     /// <summary>
-    /// &gt; **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
     /// 
     /// This resource will help you to manager Container Registry repositories, see [What is Repository](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createrepository).
     /// 
@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string?> Detail { get; private set; } = null!;
 
         /// <summary>
-        /// (Optional) A list of repository domain.
+        /// (Computed) A list of repository domain.
         /// </summary>
         [Output("domainLists")]
         public Output<ImmutableArray<Outputs.RepoDomainList>> DomainLists { get; private set; } = null!;
@@ -89,7 +89,9 @@ namespace Pulumi.AliCloud.CR
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, repo's visibility.
+        /// The visibility of the repository. Supported values:
+        /// - `PUBLIC`: Public repository.
+        /// - `PRIVATE`: Private repository.
         /// </summary>
         [Output("repoType")]
         public Output<string> RepoType { get; private set; } = null!;
@@ -165,7 +167,9 @@ namespace Pulumi.AliCloud.CR
         public Input<string> Namespace { get; set; } = null!;
 
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, repo's visibility.
+        /// The visibility of the repository. Supported values:
+        /// - `PUBLIC`: Public repository.
+        /// - `PRIVATE`: Private repository.
         /// </summary>
         [Input("repoType", required: true)]
         public Input<string> RepoType { get; set; } = null!;
@@ -194,7 +198,7 @@ namespace Pulumi.AliCloud.CR
         private InputList<Inputs.RepoDomainListGetArgs>? _domainLists;
 
         /// <summary>
-        /// (Optional) A list of repository domain.
+        /// (Computed) A list of repository domain.
         /// </summary>
         public InputList<Inputs.RepoDomainListGetArgs> DomainLists
         {
@@ -215,7 +219,9 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, repo's visibility.
+        /// The visibility of the repository. Supported values:
+        /// - `PUBLIC`: Public repository.
+        /// - `PRIVATE`: Private repository.
         /// </summary>
         [Input("repoType")]
         public Input<string>? RepoType { get; set; }

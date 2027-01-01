@@ -78,48 +78,36 @@ class RdsUpgradeDbInstanceArgs:
         """
         The set of arguments for constructing a RdsUpgradeDbInstance resource.
 
-        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance.
+        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
                * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
                * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
                
-               > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+               > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
         :param pulumi.Input[_builtins.int] db_instance_storage: The storage capacity of the new instance. Unit: GB. The storage capacity increases in increments of 5 GB. For more information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs.
-               * **cloud_ssd**: standard SSDs.
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-               * **cloud_essd2**: ESSDs of PL2.
-               * **cloud_essd3**: ESSDs of PL3.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network.
-               * **VPC**: VPC.
+               * `Classic`: Classic Network.
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the new instance. Valid values: `PayAsYouGo` and `Subscription`.
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.str] switch_over: Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-               * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-               * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-               * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-               * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-               * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-               * The data migration does not interrupt your workloads on the original instance.
-               * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         :param pulumi.Input[_builtins.str] target_major_version: The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
                
-               > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+               > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates.
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
@@ -137,16 +125,19 @@ class RdsUpgradeDbInstanceArgs:
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL: **5.5/5.6/5.7/8.0/8.4**.
                * SQL Server: **2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**.
                * PostgreSQL: **9.4/10.0/11.0/12.0/13.0**.
                * MariaDB: **10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input['RdsUpgradeDbInstanceParameterArgs']]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -156,8 +147,13 @@ class RdsUpgradeDbInstanceArgs:
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of a RAM role. A RAM role is a virtual RAM identity that you can create within your Alibaba Cloud account. For more information, see [RAM role overview](https://www.alibabacloud.com/help/en/ram/user-guide/ram-role-overview).
                
@@ -173,17 +169,17 @@ class RdsUpgradeDbInstanceArgs:
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] switch_time_mode: The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-               * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-               * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+               * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+               * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization.
-               * **Semi-sync**: Semi-synchronous.
-               * **Async**: asynchronous.
+               * `Sync`: strong synchronization.
+               * `Semi-sync`: Semi-synchronous.
+               * `Async`: asynchronous.
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled` and `Disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the new instance belongs.
                
@@ -300,11 +296,11 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="collectStatMode")
     def collect_stat_mode(self) -> pulumi.Input[_builtins.str]:
         """
-        The time at which ApsaraDB RDS collects the statistics of the new instance.
+        The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
         * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
         * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
 
-        > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+        > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
         """
         return pulumi.get(self, "collect_stat_mode")
 
@@ -343,11 +339,6 @@ class RdsUpgradeDbInstanceArgs:
     def db_instance_storage_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of storage media that is used for the new instance. Valid values:
-        * **local_ssd**: local SSDs.
-        * **cloud_ssd**: standard SSDs.
-        * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-        * **cloud_essd2**: ESSDs of PL2.
-        * **cloud_essd3**: ESSDs of PL3.
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -360,8 +351,8 @@ class RdsUpgradeDbInstanceArgs:
     def instance_network_type(self) -> pulumi.Input[_builtins.str]:
         """
         The network type of the instance. Valid values:
-        * **Classic**: Classic Network.
-        * **VPC**: VPC.
+        * `Classic`: Classic Network.
+        * `VPC`: VPC.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -398,13 +389,6 @@ class RdsUpgradeDbInstanceArgs:
     def switch_over(self) -> pulumi.Input[_builtins.str]:
         """
         Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-        * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-        * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-        * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-        * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-        * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-        * The data migration does not interrupt your workloads on the original instance.
-        * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         """
         return pulumi.get(self, "switch_over")
 
@@ -418,7 +402,7 @@ class RdsUpgradeDbInstanceArgs:
         """
         The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
 
-        > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+        > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
         """
         return pulumi.get(self, "target_major_version")
 
@@ -430,7 +414,7 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "acl")
 
@@ -443,8 +427,8 @@ class RdsUpgradeDbInstanceArgs:
     def auto_upgrade_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How to upgrade the minor version of the instance. Valid values:
-        * **Auto**: automatically upgrade the minor version.
-        * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        * `Auto`: automatically upgrade the minor version.
+        * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         """
         return pulumi.get(self, "auto_upgrade_minor_version")
 
@@ -456,7 +440,7 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="caType")
     def ca_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
         * **aliyun**: using cloud certificates.
         * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         """
@@ -482,7 +466,7 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -506,7 +490,7 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -634,7 +618,10 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        Database type. Supported values:
+        - `MySQL`: MySQL.
+        - `SQLServer`: SQL Server.
+        - `PostgreSQL`: PostgreSQL.
         """
         return pulumi.get(self, "engine")
 
@@ -662,7 +649,7 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Set it to true to make some parameter efficient when modifying them. Default to false.
+        Set it to true to make some parameter efficient when modifying them. Default to `false`.
         """
         return pulumi.get(self, "force_restart")
 
@@ -675,8 +662,8 @@ class RdsUpgradeDbInstanceArgs:
     def ha_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The high availability mode. Valid values:
-        * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -774,7 +761,12 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="releasedKeepPolicy")
     def released_keep_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The released keep policy.
+        The retention policy for archived backups after the instance is released. Supported values:
+        - `None`: Does not retain any archived backup.
+        - `Lastest`: Retains the last archived backup.
+        - `All`: Retains all archived backups.
+
+        Only RDS MySQL instances that use high-performance local disks support this parameter.
         """
         return pulumi.get(self, "released_keep_policy")
 
@@ -786,7 +778,7 @@ class RdsUpgradeDbInstanceArgs:
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "replication_acl")
 
@@ -901,8 +893,8 @@ class RdsUpgradeDbInstanceArgs:
     def switch_time_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-        * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-        * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+        * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+        * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         """
         return pulumi.get(self, "switch_time_mode")
 
@@ -915,9 +907,9 @@ class RdsUpgradeDbInstanceArgs:
     def sync_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        * **Sync**: strong synchronization.
-        * **Semi-sync**: Semi-synchronous.
-        * **Async**: asynchronous.
+        * `Sync`: strong synchronization.
+        * `Semi-sync`: Semi-synchronous.
+        * `Async`: asynchronous.
 
         > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         """
@@ -932,8 +924,8 @@ class RdsUpgradeDbInstanceArgs:
     def tcp_connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The availability check method of the instance. Valid values:
-        - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         """
         return pulumi.get(self, "tcp_connection_type")
 
@@ -1069,24 +1061,24 @@ class _RdsUpgradeDbInstanceState:
         """
         Input properties used for looking up and filtering RdsUpgradeDbInstance resources.
 
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates.
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
-        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance.
+        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
                * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
                * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
                
-               > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
-        :param pulumi.Input[_builtins.str] connection_string: The database connection address.
+               > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The database connection address.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
@@ -1094,11 +1086,6 @@ class _RdsUpgradeDbInstanceState:
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs.
-               * **cloud_ssd**: standard SSDs.
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-               * **cloud_essd2**: ESSDs of PL2.
-               * **cloud_essd3**: ESSDs of PL3.
         :param pulumi.Input[_builtins.str] db_name: The name of the database for which you want to enable TDE. Up to 50 names can be entered in a single request. If you specify multiple names, separate these names with commas (,).
                
                > **NOTE:** This parameter is available and must be specified only when the instance runs SQL Server 2019 SE or an Enterprise Edition of SQL Server.
@@ -1113,19 +1100,22 @@ class _RdsUpgradeDbInstanceState:
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL: **5.5/5.6/5.7/8.0/8.4**.
                * SQL Server: **2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**.
                * PostgreSQL: **9.4/10.0/11.0/12.0/13.0**.
                * MariaDB: **10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network.
-               * **VPC**: VPC.
+               * `Classic`: Classic Network.
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input['RdsUpgradeDbInstanceParameterArgs']]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -1136,8 +1126,13 @@ class _RdsUpgradeDbInstanceState:
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of a RAM role. A RAM role is a virtual RAM identity that you can create within your Alibaba Cloud account. For more information, see [RAM role overview](https://www.alibabacloud.com/help/en/ram/user-guide/ram-role-overview).
                
@@ -1153,29 +1148,22 @@ class _RdsUpgradeDbInstanceState:
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_over: Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-               * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-               * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-               * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-               * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-               * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-               * The data migration does not interrupt your workloads on the original instance.
-               * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] switch_time_mode: The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-               * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-               * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+               * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+               * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization.
-               * **Semi-sync**: Semi-synchronous.
-               * **Async**: asynchronous.
+               * `Sync`: strong synchronization.
+               * `Semi-sync`: Semi-synchronous.
+               * `Async`: asynchronous.
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] target_major_version: The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
                
-               > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+               > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled` and `Disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the new instance belongs.
                
@@ -1303,7 +1291,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "acl")
 
@@ -1316,8 +1304,8 @@ class _RdsUpgradeDbInstanceState:
     def auto_upgrade_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How to upgrade the minor version of the instance. Valid values:
-        * **Auto**: automatically upgrade the minor version.
-        * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        * `Auto`: automatically upgrade the minor version.
+        * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         """
         return pulumi.get(self, "auto_upgrade_minor_version")
 
@@ -1329,7 +1317,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="caType")
     def ca_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
         * **aliyun**: using cloud certificates.
         * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         """
@@ -1355,7 +1343,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -1379,7 +1367,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -1403,11 +1391,11 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="collectStatMode")
     def collect_stat_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time at which ApsaraDB RDS collects the statistics of the new instance.
+        The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
         * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
         * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
 
-        > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+        > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
         """
         return pulumi.get(self, "collect_stat_mode")
 
@@ -1419,7 +1407,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The database connection address.
+        (String) The database connection address.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1482,11 +1470,6 @@ class _RdsUpgradeDbInstanceState:
     def db_instance_storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of storage media that is used for the new instance. Valid values:
-        * **local_ssd**: local SSDs.
-        * **cloud_ssd**: standard SSDs.
-        * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-        * **cloud_essd2**: ESSDs of PL2.
-        * **cloud_essd3**: ESSDs of PL3.
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -1578,7 +1561,10 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        Database type. Supported values:
+        - `MySQL`: MySQL.
+        - `SQLServer`: SQL Server.
+        - `PostgreSQL`: PostgreSQL.
         """
         return pulumi.get(self, "engine")
 
@@ -1606,7 +1592,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Set it to true to make some parameter efficient when modifying them. Default to false.
+        Set it to true to make some parameter efficient when modifying them. Default to `false`.
         """
         return pulumi.get(self, "force_restart")
 
@@ -1619,8 +1605,8 @@ class _RdsUpgradeDbInstanceState:
     def ha_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The high availability mode. Valid values:
-        * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -1633,8 +1619,8 @@ class _RdsUpgradeDbInstanceState:
     def instance_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The network type of the instance. Valid values:
-        * **Classic**: Classic Network.
-        * **VPC**: VPC.
+        * `Classic`: Classic Network.
+        * `VPC`: VPC.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -1744,7 +1730,12 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="releasedKeepPolicy")
     def released_keep_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The released keep policy.
+        The retention policy for archived backups after the instance is released. Supported values:
+        - `None`: Does not retain any archived backup.
+        - `Lastest`: Retains the last archived backup.
+        - `All`: Retains all archived backups.
+
+        Only RDS MySQL instances that use high-performance local disks support this parameter.
         """
         return pulumi.get(self, "released_keep_policy")
 
@@ -1756,7 +1747,7 @@ class _RdsUpgradeDbInstanceState:
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "replication_acl")
 
@@ -1871,13 +1862,6 @@ class _RdsUpgradeDbInstanceState:
     def switch_over(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-        * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-        * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-        * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-        * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-        * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-        * The data migration does not interrupt your workloads on the original instance.
-        * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         """
         return pulumi.get(self, "switch_over")
 
@@ -1902,8 +1886,8 @@ class _RdsUpgradeDbInstanceState:
     def switch_time_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-        * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-        * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+        * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+        * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         """
         return pulumi.get(self, "switch_time_mode")
 
@@ -1916,9 +1900,9 @@ class _RdsUpgradeDbInstanceState:
     def sync_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        * **Sync**: strong synchronization.
-        * **Semi-sync**: Semi-synchronous.
-        * **Async**: asynchronous.
+        * `Sync`: strong synchronization.
+        * `Semi-sync`: Semi-synchronous.
+        * `Async`: asynchronous.
 
         > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         """
@@ -1934,7 +1918,7 @@ class _RdsUpgradeDbInstanceState:
         """
         The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
 
-        > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+        > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
         """
         return pulumi.get(self, "target_major_version")
 
@@ -1947,8 +1931,8 @@ class _RdsUpgradeDbInstanceState:
     def tcp_connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The availability check method of the instance. Valid values:
-        - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         """
         return pulumi.get(self, "tcp_connection_type")
 
@@ -2156,23 +2140,23 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates.
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
-        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance.
+        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
                * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
                * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
                
-               > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+               > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
@@ -2180,11 +2164,6 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs.
-               * **cloud_ssd**: standard SSDs.
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-               * **cloud_essd2**: ESSDs of PL2.
-               * **cloud_essd3**: ESSDs of PL3.
         :param pulumi.Input[_builtins.str] db_name: The name of the database for which you want to enable TDE. Up to 50 names can be entered in a single request. If you specify multiple names, separate these names with commas (,).
                
                > **NOTE:** This parameter is available and must be specified only when the instance runs SQL Server 2019 SE or an Enterprise Edition of SQL Server.
@@ -2199,19 +2178,22 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL: **5.5/5.6/5.7/8.0/8.4**.
                * SQL Server: **2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**.
                * PostgreSQL: **9.4/10.0/11.0/12.0/13.0**.
                * MariaDB: **10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network.
-               * **VPC**: VPC.
+               * `Classic`: Classic Network.
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input[Union['RdsUpgradeDbInstanceParameterArgs', 'RdsUpgradeDbInstanceParameterArgsDict', 'outputs.RdsUpgradeDbInstanceParameter']]]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -2222,8 +2204,13 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of a RAM role. A RAM role is a virtual RAM identity that you can create within your Alibaba Cloud account. For more information, see [RAM role overview](https://www.alibabacloud.com/help/en/ram/user-guide/ram-role-overview).
                
@@ -2239,29 +2226,22 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_over: Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-               * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-               * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-               * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-               * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-               * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-               * The data migration does not interrupt your workloads on the original instance.
-               * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] switch_time_mode: The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-               * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-               * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+               * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+               * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization.
-               * **Semi-sync**: Semi-synchronous.
-               * **Async**: asynchronous.
+               * `Sync`: strong synchronization.
+               * `Semi-sync`: Semi-synchronous.
+               * `Async`: asynchronous.
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] target_major_version: The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
                
-               > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+               > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled` and `Disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the new instance belongs.
                
@@ -2573,24 +2553,24 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] acl: This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] auto_upgrade_minor_version: How to upgrade the minor version of the instance. Valid values:
-               * **Auto**: automatically upgrade the minor version.
-               * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
-        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+               * `Auto`: automatically upgrade the minor version.
+               * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        :param pulumi.Input[_builtins.str] ca_type: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
                * **aliyun**: using cloud certificates.
                * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         :param pulumi.Input[_builtins.str] certificate: The file that contains the certificate used for TDE.
-        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_ca_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_ca_enabled: The client ca enabled.
-        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        :param pulumi.Input[_builtins.str] client_cert_revocation_list: This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         :param pulumi.Input[_builtins.int] client_crl_enabled: The client crl enabled.
-        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance.
+        :param pulumi.Input[_builtins.str] collect_stat_mode: The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
                * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
                * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
                
-               > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
-        :param pulumi.Input[_builtins.str] connection_string: The database connection address.
+               > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The database connection address.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The connection string prefix.
         :param pulumi.Input[_builtins.str] db_instance_class: The instance type of the new instance. For information, see [Primary ApsaraDB RDS instance types](https://www.alibabacloud.com/help/en/rds/product-overview/primary-apsaradb-rds-instance-types).
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
@@ -2598,11 +2578,6 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
                
                > **NOTE:** The default value of this parameter is the storage capacity of the original instance.
         :param pulumi.Input[_builtins.str] db_instance_storage_type: The type of storage media that is used for the new instance. Valid values:
-               * **local_ssd**: local SSDs.
-               * **cloud_ssd**: standard SSDs.
-               * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-               * **cloud_essd2**: ESSDs of PL2.
-               * **cloud_essd3**: ESSDs of PL3.
         :param pulumi.Input[_builtins.str] db_name: The name of the database for which you want to enable TDE. Up to 50 names can be entered in a single request. If you specify multiple names, separate these names with commas (,).
                
                > **NOTE:** This parameter is available and must be specified only when the instance runs SQL Server 2019 SE or an Enterprise Edition of SQL Server.
@@ -2617,19 +2592,22 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the private key.
                
                > **NOTE:** This parameter is available only when the instance runs MySQL.
-        :param pulumi.Input[_builtins.str] engine: Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        :param pulumi.Input[_builtins.str] engine: Database type. Supported values:
+               - `MySQL`: MySQL.
+               - `SQLServer`: SQL Server.
+               - `PostgreSQL`: PostgreSQL.
         :param pulumi.Input[_builtins.str] engine_version: Database version. Value:
                * MySQL: **5.5/5.6/5.7/8.0/8.4**.
                * SQL Server: **2008r2/08r2_ent_ha/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent/2022_web/2022_std_ha/2022_ent/2025_std/2025_ent**.
                * PostgreSQL: **9.4/10.0/11.0/12.0/13.0**.
                * MariaDB: **10.3**.
-        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to false.
+        :param pulumi.Input[_builtins.bool] force_restart: Set it to true to make some parameter efficient when modifying them. Default to `false`.
         :param pulumi.Input[_builtins.str] ha_mode: The high availability mode. Valid values:
-               * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-               * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+               * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+               * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values:
-               * **Classic**: Classic Network.
-               * **VPC**: VPC.
+               * `Classic`: Classic Network.
+               * `VPC`: VPC.
         :param pulumi.Input[_builtins.str] maintain_time: The maintainable time period of the instance. Format: <I> HH:mm</I> Z-<I> HH:mm</I> Z(UTC time).
         :param pulumi.Input[Sequence[pulumi.Input[Union['RdsUpgradeDbInstanceParameterArgs', 'RdsUpgradeDbInstanceParameterArgsDict', 'outputs.RdsUpgradeDbInstanceParameter']]]] parameters: Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `parameters` below.
         :param pulumi.Input[_builtins.str] password: The password of the certificate.
@@ -2640,8 +2618,13 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] port: The port.
         :param pulumi.Input[_builtins.str] private_ip_address: The intranet IP address of the new instance must be within the specified vSwitch IP address range. By default, the system automatically allocates by using **VPCId** and **VSwitchId**.
         :param pulumi.Input[_builtins.str] private_key: The file that contains the private key used for TDE.
-        :param pulumi.Input[_builtins.str] released_keep_policy: The released keep policy.
-        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        :param pulumi.Input[_builtins.str] released_keep_policy: The retention policy for archived backups after the instance is released. Supported values:
+               - `None`: Does not retain any archived backup.
+               - `Lastest`: Retains the last archived backup.
+               - `All`: Retains all archived backups.
+               
+               Only RDS MySQL instances that use high-performance local disks support this parameter.
+        :param pulumi.Input[_builtins.str] replication_acl: This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of a RAM role. A RAM role is a virtual RAM identity that you can create within your Alibaba Cloud account. For more information, see [RAM role overview](https://www.alibabacloud.com/help/en/ram/user-guide/ram-role-overview).
                
@@ -2657,29 +2640,22 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_over: Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-               * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-               * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-               * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-               * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-               * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-               * The data migration does not interrupt your workloads on the original instance.
-               * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         :param pulumi.Input[_builtins.str] switch_time_mode: The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-               * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-               * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+               * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+               * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         :param pulumi.Input[_builtins.str] sync_mode: [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-               * **Sync**: strong synchronization.
-               * **Semi-sync**: Semi-synchronous.
-               * **Async**: asynchronous.
+               * `Sync`: strong synchronization.
+               * `Semi-sync`: Semi-synchronous.
+               * `Async`: asynchronous.
                
                > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         :param pulumi.Input[_builtins.str] target_major_version: The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
                
-               > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+               > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
         :param pulumi.Input[_builtins.str] tcp_connection_type: The availability check method of the instance. Valid values:
-               - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-               - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+               - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+               - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         :param pulumi.Input[_builtins.str] tde_status: Specifies whether to enable TDE. Valid values: `Enabled` and `Disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the new instance belongs.
                
@@ -2873,7 +2849,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter
     def acl(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "acl")
 
@@ -2882,8 +2858,8 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def auto_upgrade_minor_version(self) -> pulumi.Output[_builtins.str]:
         """
         How to upgrade the minor version of the instance. Valid values:
-        * **Auto**: automatically upgrade the minor version.
-        * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        * `Auto`: automatically upgrade the minor version.
+        * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         """
         return pulumi.get(self, "auto_upgrade_minor_version")
 
@@ -2891,7 +2867,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="caType")
     def ca_type(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of ssl_action is Open, the default value of this parameter is aliyun. Value range:
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `ssl_action` is Open, the default value of this parameter is aliyun. Value range:
         * **aliyun**: using cloud certificates.
         * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
         """
@@ -2909,7 +2885,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of client_ca_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `client_ca_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -2925,7 +2901,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of client_crl_enabled is 1, this parameter must be configured.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `client_crl_enabled` is 1, this parameter must be configured.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -2941,11 +2917,11 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="collectStatMode")
     def collect_stat_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The time at which ApsaraDB RDS collects the statistics of the new instance.
+        The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
         * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
         * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
 
-        > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+        > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
         """
         return pulumi.get(self, "collect_stat_mode")
 
@@ -2953,7 +2929,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The database connection address.
+        (String) The database connection address.
         """
         return pulumi.get(self, "connection_string")
 
@@ -2996,11 +2972,6 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def db_instance_storage_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of storage media that is used for the new instance. Valid values:
-        * **local_ssd**: local SSDs.
-        * **cloud_ssd**: standard SSDs.
-        * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-        * **cloud_essd2**: ESSDs of PL2.
-        * **cloud_essd3**: ESSDs of PL3.
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -3064,7 +3035,10 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        Database type. Value options: MySQL, SQLServer, PostgreSQL.
+        Database type. Supported values:
+        - `MySQL`: MySQL.
+        - `SQLServer`: SQL Server.
+        - `PostgreSQL`: PostgreSQL.
         """
         return pulumi.get(self, "engine")
 
@@ -3084,7 +3058,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Set it to true to make some parameter efficient when modifying them. Default to false.
+        Set it to true to make some parameter efficient when modifying them. Default to `false`.
         """
         return pulumi.get(self, "force_restart")
 
@@ -3093,8 +3067,8 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def ha_mode(self) -> pulumi.Output[_builtins.str]:
         """
         The high availability mode. Valid values:
-        * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -3103,8 +3077,8 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def instance_network_type(self) -> pulumi.Output[_builtins.str]:
         """
         The network type of the instance. Valid values:
-        * **Classic**: Classic Network.
-        * **VPC**: VPC.
+        * `Classic`: Classic Network.
+        * `VPC`: VPC.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -3178,7 +3152,12 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="releasedKeepPolicy")
     def released_keep_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The released keep policy.
+        The retention policy for archived backups after the instance is released. Supported values:
+        - `None`: Does not retain any archived backup.
+        - `Lastest`: Retains the last archived backup.
+        - `All`: Retains all archived backups.
+
+        Only RDS MySQL instances that use high-performance local disks support this parameter.
         """
         return pulumi.get(self, "released_keep_policy")
 
@@ -3186,7 +3165,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
         """
         return pulumi.get(self, "replication_acl")
 
@@ -3265,13 +3244,6 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def switch_over(self) -> pulumi.Output[_builtins.str]:
         """
         Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-        * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-        * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-        * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-        * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-        * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-        * The data migration does not interrupt your workloads on the original instance.
-        * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
         """
         return pulumi.get(self, "switch_over")
 
@@ -3288,8 +3260,8 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def switch_time_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-        * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-        * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+        * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+        * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
         """
         return pulumi.get(self, "switch_time_mode")
 
@@ -3298,9 +3270,9 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def sync_mode(self) -> pulumi.Output[_builtins.str]:
         """
         [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        * **Sync**: strong synchronization.
-        * **Semi-sync**: Semi-synchronous.
-        * **Async**: asynchronous.
+        * `Sync`: strong synchronization.
+        * `Semi-sync`: Semi-synchronous.
+        * `Async`: asynchronous.
 
         > **NOTE:** SQL Server 2017 cluster version is currently not supported.
         """
@@ -3312,7 +3284,7 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
         """
         The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
 
-        > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+        > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
         """
         return pulumi.get(self, "target_major_version")
 
@@ -3321,8 +3293,8 @@ class RdsUpgradeDbInstance(pulumi.CustomResource):
     def tcp_connection_type(self) -> pulumi.Output[_builtins.str]:
         """
         The availability check method of the instance. Valid values:
-        - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         """
         return pulumi.get(self, "tcp_connection_type")
 

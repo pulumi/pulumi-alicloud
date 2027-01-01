@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * 
  * For information about WAF Certificate and how to use it, see [What is Certificate](https://www.alibabacloud.com/help/doc-detail/28517.htm).
  * 
- * &gt; **NOTE:** Available in v1.135.0+.
+ * &gt; **NOTE:** Available since v1.135.0+.
  * 
  * ## Example Usage
  * 
@@ -94,14 +94,18 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.certificate);
     }
     /**
-     * The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * The certificate id is automatically generated when you upload your certificate content.
+     * 
+     * &gt; **NOTE:** you can also use Certificate ID saved in SSL.
      * 
      */
     @Export(name="certificateId", refs={String.class}, tree="[0]")
     private Output<String> certificateId;
 
     /**
-     * @return The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * @return The certificate id is automatically generated when you upload your certificate content.
+     * 
+     * &gt; **NOTE:** you can also use Certificate ID saved in SSL.
      * 
      */
     public Output<String> certificateId() {

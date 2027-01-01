@@ -108,7 +108,7 @@ export class ExternalDataService extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -120,7 +120,7 @@ export class ExternalDataService extends pulumi.CustomResource {
      */
     declare public readonly serviceDescription: pulumi.Output<string | undefined>;
     /**
-     * Service ID
+     * (Int) Service ID
      */
     declare public /*out*/ readonly serviceId: pulumi.Output<number>;
     /**
@@ -128,11 +128,11 @@ export class ExternalDataService extends pulumi.CustomResource {
      */
     declare public readonly serviceName: pulumi.Output<string>;
     /**
-     * Service Specifications
+     * The service specification in CU (compute units). The supported value is `8`.
      */
     declare public readonly serviceSpec: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -185,7 +185,7 @@ export class ExternalDataService extends pulumi.CustomResource {
  */
 export interface ExternalDataServiceState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface ExternalDataServiceState {
      */
     serviceDescription?: pulumi.Input<string | undefined>;
     /**
-     * Service ID
+     * (Int) Service ID
      */
     serviceId?: pulumi.Input<number | undefined>;
     /**
@@ -205,11 +205,11 @@ export interface ExternalDataServiceState {
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
-     * Service Specifications
+     * The service specification in CU (compute units). The supported value is `8`.
      */
     serviceSpec?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -231,7 +231,7 @@ export interface ExternalDataServiceArgs {
      */
     serviceName: pulumi.Input<string>;
     /**
-     * Service Specifications
+     * The service specification in CU (compute units). The supported value is `8`.
      */
     serviceSpec: pulumi.Input<string>;
 }

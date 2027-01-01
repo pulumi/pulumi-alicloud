@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Maps available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.87.0+.
+        /// &gt; **NOTE:** Available since v1.87.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -26,15 +26,41 @@ namespace Pulumi.AliCloud.Cen
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     var childRegion = config.Get("childRegion") ?? "cn-hangzhou";
+        ///     var example = new AliCloud.Cen.Instance("example", new()
+        ///     {
+        ///         CenInstanceName = "tf_example",
+        ///     });
+        /// 
+        ///     var exampleTransitRouter = new AliCloud.Cen.TransitRouter("example", new()
+        ///     {
+        ///         CenId = example.Id,
+        ///     });
+        /// 
+        ///     var exampleRouteMap = new AliCloud.Cen.RouteMap("example", new()
+        ///     {
+        ///         CenId = example.Id,
+        ///         CenRegionId = exampleTransitRouter.RegionId,
+        ///         MapResult = "Permit",
+        ///         Priority = 3,
+        ///         TransmitDirection = "RegionIn",
+        ///         Description = "datasource_test",
+        ///         DestinationRegionIds = new[]
+        ///         {
+        ///             childRegion,
+        ///         },
+        ///     });
+        /// 
         ///     var @this = AliCloud.Cen.GetRouteMaps.Invoke(new()
         ///     {
-        ///         CenId = "cen-ihdlgo87ai********",
+        ///         CenId = example.Id,
         ///         Ids = new[]
         ///         {
-        ///             "cen-ihdlgo87ai:cenrmap-bnh97kb3mn********",
+        ///             exampleRouteMap.Id,
         ///         },
         ///         DescriptionRegex = "datasource_test",
-        ///         CenRegionId = "cn-hangzhou",
+        ///         CenRegionId = childRegion,
         ///         TransmitDirection = "RegionIn",
         ///         Status = "Active",
         ///     });
@@ -52,7 +78,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Maps available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.87.0+.
+        /// &gt; **NOTE:** Available since v1.87.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -64,15 +90,41 @@ namespace Pulumi.AliCloud.Cen
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     var childRegion = config.Get("childRegion") ?? "cn-hangzhou";
+        ///     var example = new AliCloud.Cen.Instance("example", new()
+        ///     {
+        ///         CenInstanceName = "tf_example",
+        ///     });
+        /// 
+        ///     var exampleTransitRouter = new AliCloud.Cen.TransitRouter("example", new()
+        ///     {
+        ///         CenId = example.Id,
+        ///     });
+        /// 
+        ///     var exampleRouteMap = new AliCloud.Cen.RouteMap("example", new()
+        ///     {
+        ///         CenId = example.Id,
+        ///         CenRegionId = exampleTransitRouter.RegionId,
+        ///         MapResult = "Permit",
+        ///         Priority = 3,
+        ///         TransmitDirection = "RegionIn",
+        ///         Description = "datasource_test",
+        ///         DestinationRegionIds = new[]
+        ///         {
+        ///             childRegion,
+        ///         },
+        ///     });
+        /// 
         ///     var @this = AliCloud.Cen.GetRouteMaps.Invoke(new()
         ///     {
-        ///         CenId = "cen-ihdlgo87ai********",
+        ///         CenId = example.Id,
         ///         Ids = new[]
         ///         {
-        ///             "cen-ihdlgo87ai:cenrmap-bnh97kb3mn********",
+        ///             exampleRouteMap.Id,
         ///         },
         ///         DescriptionRegex = "datasource_test",
-        ///         CenRegionId = "cn-hangzhou",
+        ///         CenRegionId = childRegion,
         ///         TransmitDirection = "RegionIn",
         ///         Status = "Active",
         ///     });
@@ -90,7 +142,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Maps available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.87.0+.
+        /// &gt; **NOTE:** Available since v1.87.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -102,15 +154,41 @@ namespace Pulumi.AliCloud.Cen
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     var childRegion = config.Get("childRegion") ?? "cn-hangzhou";
+        ///     var example = new AliCloud.Cen.Instance("example", new()
+        ///     {
+        ///         CenInstanceName = "tf_example",
+        ///     });
+        /// 
+        ///     var exampleTransitRouter = new AliCloud.Cen.TransitRouter("example", new()
+        ///     {
+        ///         CenId = example.Id,
+        ///     });
+        /// 
+        ///     var exampleRouteMap = new AliCloud.Cen.RouteMap("example", new()
+        ///     {
+        ///         CenId = example.Id,
+        ///         CenRegionId = exampleTransitRouter.RegionId,
+        ///         MapResult = "Permit",
+        ///         Priority = 3,
+        ///         TransmitDirection = "RegionIn",
+        ///         Description = "datasource_test",
+        ///         DestinationRegionIds = new[]
+        ///         {
+        ///             childRegion,
+        ///         },
+        ///     });
+        /// 
         ///     var @this = AliCloud.Cen.GetRouteMaps.Invoke(new()
         ///     {
-        ///         CenId = "cen-ihdlgo87ai********",
+        ///         CenId = example.Id,
         ///         Ids = new[]
         ///         {
-        ///             "cen-ihdlgo87ai:cenrmap-bnh97kb3mn********",
+        ///             exampleRouteMap.Id,
         ///         },
         ///         DescriptionRegex = "datasource_test",
-        ///         CenRegionId = "cn-hangzhou",
+        ///         CenRegionId = childRegion,
         ///         TransmitDirection = "RegionIn",
         ///         Status = "Active",
         ///     });
@@ -166,13 +244,13 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the route map, including `Creating`, `Active` and `Deleting`.
+        /// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
 
         /// <summary>
-        /// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+        /// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
         /// </summary>
         [Input("transmitDirection")]
         public string? TransmitDirection { get; set; }
@@ -222,13 +300,13 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the route map, including `Creating`, `Active` and `Deleting`.
+        /// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+        /// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
         /// </summary>
         [Input("transmitDirection")]
         public Input<string>? TransmitDirection { get; set; }
@@ -244,11 +322,11 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetRouteMapsResult
     {
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The ID of the region to which the CEN instance belongs.
+        /// (String) The ID of the region to which the CEN instance belongs.
         /// </summary>
         public readonly string? CenRegionId;
         public readonly string? DescriptionRegex;
@@ -257,20 +335,20 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN route map IDs. Each item formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, its element is `RouteMapId`.
+        /// (List) A list of CEN route map IDs. Each item formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, its element is `RouteMapId`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of CEN instances. Each element contains the following attributes:
+        /// A list of CEN instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteMapsMapResult> Maps;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the route map.
+        /// (String) The status of the route map.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The direction in which the route map is applied.
+        /// (String) The direction in which the route map is applied.
         /// </summary>
         public readonly string? TransmitDirection;
 

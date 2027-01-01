@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetStaticAccountsAccountResult
     {
         /// <summary>
-        /// Access key.
+        /// (String) Access key.
         /// </summary>
         public readonly string AccessKey;
         /// <summary>
-        /// Create time stamp. Unix timestamp, to millisecond level.
+        /// (String) Create time stamp. Unix timestamp, to millisecond level.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The `Key` of the resource supplied above.The value is formulated as `&lt;instance_id&gt;:&lt;access_key&gt;`.
+        /// (String) The `Key` of the resource supplied above.The value is formulated as `&lt;instance_id&gt;:&lt;access_key&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The ID of the user's primary account.
+        /// (String) The ID of the user's primary account.
         /// </summary>
         public readonly string MasterUid;
         /// <summary>
-        /// Static password.
+        /// (Sensitive, String) Static password.
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// Static username.
+        /// (String) Static username.
         /// </summary>
         public readonly string UserName;
 

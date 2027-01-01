@@ -87,19 +87,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     public partial class Apply : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+        /// (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
         /// </summary>
         [Output("certIdentifier")]
         public Output<string> CertIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+        /// (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
         /// </summary>
         [Output("certificateId")]
         public Output<int> CertificateId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the certificate this application produces.
+        /// (String) The status of the certificate this application produces.
         /// </summary>
         [Output("certificateStatus")]
         public Output<string> CertificateStatus { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+        /// The domain ownership validation records that have to be published before the certificate authority can validate the domains.
         /// </summary>
         [Output("domainValidationLists")]
         public Output<ImmutableArray<Outputs.ApplyDomainValidationList>> DomainValidationLists { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
         public Output<string> KeyAlgorithm { get; private set; } = null!;
 
         /// <summary>
-        /// The reason the application is pending, if the review has not passed.
+        /// (String) The reason the application is pending, if the review has not passed.
         /// </summary>
         [Output("pendingResult")]
         public Output<string> PendingResult { get; private set; } = null!;
@@ -247,19 +247,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     public sealed class ApplyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+        /// (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
         /// </summary>
         [Input("certIdentifier")]
         public Input<string>? CertIdentifier { get; set; }
 
         /// <summary>
-        /// The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+        /// (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
         /// </summary>
         [Input("certificateId")]
         public Input<int>? CertificateId { get; set; }
 
         /// <summary>
-        /// The status of the certificate this application produces.
+        /// (String) The status of the certificate this application produces.
         /// </summary>
         [Input("certificateStatus")]
         public Input<string>? CertificateStatus { get; set; }
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
         private InputList<Inputs.ApplyDomainValidationListGetArgs>? _domainValidationLists;
 
         /// <summary>
-        /// The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+        /// The domain ownership validation records that have to be published before the certificate authority can validate the domains.
         /// </summary>
         public InputList<Inputs.ApplyDomainValidationListGetArgs> DomainValidationLists
         {
@@ -309,7 +309,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
         public Input<string>? KeyAlgorithm { get; set; }
 
         /// <summary>
-        /// The reason the application is pending, if the review has not passed.
+        /// (String) The reason the application is pending, if the review has not passed.
         /// </summary>
         [Input("pendingResult")]
         public Input<string>? PendingResult { get; set; }

@@ -80,14 +80,14 @@ public final class ScalingRuleHybridMetricArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+     * The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
      * 
      */
     @Import(name="statistic")
     private @Nullable Output<String> statistic;
 
     /**
-     * @return The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+     * @return The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
      * 
      */
     public Optional<Output<String>> statistic() {
@@ -220,7 +220,7 @@ public final class ScalingRuleHybridMetricArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param statistic The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+         * @param statistic The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ScalingRuleHybridMetricArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param statistic The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+         * @param statistic The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
          * 
          * @return builder
          * 

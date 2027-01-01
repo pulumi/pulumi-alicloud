@@ -172,14 +172,14 @@ public class Image extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.imageName);
     }
     /**
-     * The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+     * (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+     * @return (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
      * 
      */
     public Output<String> status() {

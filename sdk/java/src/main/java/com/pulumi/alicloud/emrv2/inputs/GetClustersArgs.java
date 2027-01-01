@@ -79,14 +79,14 @@ public final class GetClustersArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The max results is used to list clusters for next page.
+     * The max results is used to list clusters for next page. Default Value: `50`.
      * 
      */
     @Import(name="maxResults")
     private @Nullable Output<Integer> maxResults;
 
     /**
-     * @return The max results is used to list clusters for next page.
+     * @return The max results is used to list clusters for next page. Default Value: `50`.
      * 
      */
     public Optional<Output<Integer>> maxResults() {
@@ -332,7 +332,7 @@ public final class GetClustersArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param maxResults The max results is used to list clusters for next page.
+         * @param maxResults The max results is used to list clusters for next page. Default Value: `50`.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class GetClustersArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param maxResults The max results is used to list clusters for next page.
+         * @param maxResults The max results is used to list clusters for next page. Default Value: `50`.
          * 
          * @return builder
          * 

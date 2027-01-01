@@ -57,14 +57,14 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * ParameterOverrides. See the following `Block parameterOverrides`.
+     * ParameterOverrides. See `parameterOverrides` below.
      * 
      */
     @Import(name="parameterOverrides")
     private @Nullable Output<List<StackInstanceParameterOverrideArgs>> parameterOverrides;
 
     /**
-     * @return ParameterOverrides. See the following `Block parameterOverrides`.
+     * @return ParameterOverrides. See `parameterOverrides` below.
      * 
      */
     public Optional<Output<List<StackInstanceParameterOverrideArgs>>> parameterOverrides() {
@@ -72,14 +72,18 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     * 
+     * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      * 
      */
     @Import(name="retainStacks")
     private @Nullable Output<Boolean> retainStacks;
 
     /**
-     * @return Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * @return Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     * 
+     * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      * 
      */
     public Optional<Output<Boolean>> retainStacks() {
@@ -132,24 +136,14 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-     * * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-     * * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-     * * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-     * * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-     * * The create or update operation is not complete.
+     * (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-     * * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-     * * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-     * * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-     * * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-     * * The create or update operation is not complete.
+     * @return (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
      * 
      */
     public Optional<Output<String>> status() {
@@ -254,7 +248,7 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param parameterOverrides ParameterOverrides. See the following `Block parameterOverrides`.
+         * @param parameterOverrides ParameterOverrides. See `parameterOverrides` below.
          * 
          * @return builder
          * 
@@ -265,7 +259,7 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param parameterOverrides ParameterOverrides. See the following `Block parameterOverrides`.
+         * @param parameterOverrides ParameterOverrides. See `parameterOverrides` below.
          * 
          * @return builder
          * 
@@ -275,7 +269,7 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param parameterOverrides ParameterOverrides. See the following `Block parameterOverrides`.
+         * @param parameterOverrides ParameterOverrides. See `parameterOverrides` below.
          * 
          * @return builder
          * 
@@ -285,7 +279,9 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+         * 
+         * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
          * 
          * @return builder
          * 
@@ -296,7 +292,9 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+         * 
+         * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
          * 
          * @return builder
          * 
@@ -369,12 +367,7 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-         * * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-         * * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-         * * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-         * * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-         * * The create or update operation is not complete.
+         * @param status (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
          * 
          * @return builder
          * 
@@ -385,12 +378,7 @@ public final class StackInstanceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`.
-         * * `CURRENT`: The stack corresponding to the stack instance is up to date with the stack group.
-         * * `OUTDATED`: The stack corresponding to the stack instance is not up to date with the stack group. The `OUTDATED` state has the following possible causes:
-         * * When the CreateStackInstances operation is called to create stack instances, the corresponding stacks fail to be created.
-         * * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
-         * * The create or update operation is not complete.
+         * @param status (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
          * 
          * @return builder
          * 

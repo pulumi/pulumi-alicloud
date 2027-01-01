@@ -227,20 +227,20 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache
         public readonly ImmutableArray<string> Ids;
         public readonly string? KvcsIds;
         /// <summary>
-        /// The name of the instance.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string? Name;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the instance. **NOTE:** This field is only available when `EnableDetails` is `True`.
+        /// (String) The status of the instance.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of Kv Cache Store entries. Each element contains the following attributes:
+        /// A list of Kv Cache Store entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetStoresStoreResult> Stores;
         /// <summary>
-        /// The zone ID of the instance.
+        /// (String) The zone ID of the instance.
         /// </summary>
         public readonly string? ZoneId;
 

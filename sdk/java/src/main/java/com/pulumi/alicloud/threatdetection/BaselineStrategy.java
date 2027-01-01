@@ -76,14 +76,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/baselineStrategy:BaselineStrategy")
 public class BaselineStrategy extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the baseline check policy.
+     * (String) The ID of the baseline check policy.
      * 
      */
     @Export(name="baselineStrategyId", refs={String.class}, tree="[0]")
     private Output<String> baselineStrategyId;
 
     /**
-     * @return The ID of the baseline check policy.
+     * @return (String) The ID of the baseline check policy.
      * 
      */
     public Output<String> baselineStrategyId() {
@@ -105,8 +105,6 @@ public class BaselineStrategy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      * 
      */
     @Export(name="customType", refs={String.class}, tree="[0]")
@@ -114,8 +112,6 @@ public class BaselineStrategy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      * 
      */
     public Output<String> customType() {
@@ -201,8 +197,7 @@ public class BaselineStrategy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      * 
      */
     @Export(name="targetType", refs={String.class}, tree="[0]")
@@ -210,8 +205,7 @@ public class BaselineStrategy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      * 
      */
     public Output<String> targetType() {

@@ -17,14 +17,18 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
     public static final ImageEventOperationArgs Empty = new ImageEventOperationArgs();
 
     /**
-     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     * 
+     * &gt; **NOTE:** From version 1.255.0, `conditions` can be modified.
      * 
      */
     @Import(name="conditions", required=true)
     private Output<String> conditions;
 
     /**
-     * @return The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * @return The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     * 
+     * &gt; **NOTE:** From version 1.255.0, `conditions` can be modified.
      * 
      */
     public Output<String> conditions() {
@@ -62,14 +66,14 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The alert type.
+     * The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      * 
      */
     @Import(name="eventType", required=true)
     private Output<String> eventType;
 
     /**
-     * @return The alert type.
+     * @return The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      * 
      */
     public Output<String> eventType() {
@@ -92,14 +96,14 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The operation code.
+     * The operation code. Valid values: `whitelist`.
      * 
      */
     @Import(name="operationCode", required=true)
     private Output<String> operationCode;
 
     /**
-     * @return The operation code.
+     * @return The operation code. Valid values: `whitelist`.
      * 
      */
     public Output<String> operationCode() {
@@ -168,7 +172,9 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param conditions The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+         * @param conditions The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+         * 
+         * &gt; **NOTE:** From version 1.255.0, `conditions` can be modified.
          * 
          * @return builder
          * 
@@ -179,7 +185,9 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param conditions The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+         * @param conditions The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+         * 
+         * &gt; **NOTE:** From version 1.255.0, `conditions` can be modified.
          * 
          * @return builder
          * 
@@ -231,7 +239,7 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param eventType The alert type.
+         * @param eventType The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
          * 
          * @return builder
          * 
@@ -242,7 +250,7 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param eventType The alert type.
+         * @param eventType The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
          * 
          * @return builder
          * 
@@ -273,7 +281,7 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param operationCode The operation code.
+         * @param operationCode The operation code. Valid values: `whitelist`.
          * 
          * @return builder
          * 
@@ -284,7 +292,7 @@ public final class ImageEventOperationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param operationCode The operation code.
+         * @param operationCode The operation code. Valid values: `whitelist`.
          * 
          * @return builder
          * 

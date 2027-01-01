@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.KVStore
     public partial class Connection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        /// (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class ConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        /// (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }

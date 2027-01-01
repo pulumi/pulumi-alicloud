@@ -152,23 +152,23 @@ import (
 type K8sCluster struct {
 	pulumi.CustomResourceState
 
-	// The import status of cluster:
+	// (Int) The import status of cluster:
 	// `1`: success.
 	// `2`: failed.
 	// `3`: importing.
 	// `4`: deleted.
 	ClusterImportStatus pulumi.IntOutput `pulumi:"clusterImportStatus"`
-	// The name of the cluster that you want to create.
+	// (String) The name of the cluster that you want to create.
 	ClusterName pulumi.StringOutput `pulumi:"clusterName"`
-	// The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+	// (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
 	ClusterType pulumi.IntOutput `pulumi:"clusterType"`
 	// The ID of the alicloud container service kubernetes cluster that you want to import.
 	CsClusterId pulumi.StringOutput `pulumi:"csClusterId"`
 	// The ID of the namespace where you want to import. You can call the [ListUserDefineRegion](https://www.alibabacloud.com/help/en/doc-detail/149377.htm?spm=a2c63.p38356.879954.34.331054faK2yNvC#doc-api-Edas-ListUserDefineRegion) operation to query the namespace ID.
 	NamespaceId pulumi.StringPtrOutput `pulumi:"namespaceId"`
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode pulumi.IntOutput `pulumi:"networkMode"`
-	// The ID of the Virtual Private Cloud (VPC) for the cluster.
+	// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
@@ -205,44 +205,44 @@ func GetK8sCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering K8sCluster resources.
 type k8sClusterState struct {
-	// The import status of cluster:
+	// (Int) The import status of cluster:
 	// `1`: success.
 	// `2`: failed.
 	// `3`: importing.
 	// `4`: deleted.
 	ClusterImportStatus *int `pulumi:"clusterImportStatus"`
-	// The name of the cluster that you want to create.
+	// (String) The name of the cluster that you want to create.
 	ClusterName *string `pulumi:"clusterName"`
-	// The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+	// (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
 	ClusterType *int `pulumi:"clusterType"`
 	// The ID of the alicloud container service kubernetes cluster that you want to import.
 	CsClusterId *string `pulumi:"csClusterId"`
 	// The ID of the namespace where you want to import. You can call the [ListUserDefineRegion](https://www.alibabacloud.com/help/en/doc-detail/149377.htm?spm=a2c63.p38356.879954.34.331054faK2yNvC#doc-api-Edas-ListUserDefineRegion) operation to query the namespace ID.
 	NamespaceId *string `pulumi:"namespaceId"`
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode *int `pulumi:"networkMode"`
-	// The ID of the Virtual Private Cloud (VPC) for the cluster.
+	// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 type K8sClusterState struct {
-	// The import status of cluster:
+	// (Int) The import status of cluster:
 	// `1`: success.
 	// `2`: failed.
 	// `3`: importing.
 	// `4`: deleted.
 	ClusterImportStatus pulumi.IntPtrInput
-	// The name of the cluster that you want to create.
+	// (String) The name of the cluster that you want to create.
 	ClusterName pulumi.StringPtrInput
-	// The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+	// (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
 	ClusterType pulumi.IntPtrInput
 	// The ID of the alicloud container service kubernetes cluster that you want to import.
 	CsClusterId pulumi.StringPtrInput
 	// The ID of the namespace where you want to import. You can call the [ListUserDefineRegion](https://www.alibabacloud.com/help/en/doc-detail/149377.htm?spm=a2c63.p38356.879954.34.331054faK2yNvC#doc-api-Edas-ListUserDefineRegion) operation to query the namespace ID.
 	NamespaceId pulumi.StringPtrInput
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode pulumi.IntPtrInput
-	// The ID of the Virtual Private Cloud (VPC) for the cluster.
+	// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -358,7 +358,7 @@ func (o K8sClusterOutput) ToK8sClusterOutputWithContext(ctx context.Context) K8s
 	return o
 }
 
-// The import status of cluster:
+// (Int) The import status of cluster:
 // `1`: success.
 // `2`: failed.
 // `3`: importing.
@@ -367,12 +367,12 @@ func (o K8sClusterOutput) ClusterImportStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v *K8sCluster) pulumi.IntOutput { return v.ClusterImportStatus }).(pulumi.IntOutput)
 }
 
-// The name of the cluster that you want to create.
+// (String) The name of the cluster that you want to create.
 func (o K8sClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v *K8sCluster) pulumi.StringOutput { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+// (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
 func (o K8sClusterOutput) ClusterType() pulumi.IntOutput {
 	return o.ApplyT(func(v *K8sCluster) pulumi.IntOutput { return v.ClusterType }).(pulumi.IntOutput)
 }
@@ -387,12 +387,12 @@ func (o K8sClusterOutput) NamespaceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sCluster) pulumi.StringPtrOutput { return v.NamespaceId }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+// (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 func (o K8sClusterOutput) NetworkMode() pulumi.IntOutput {
 	return o.ApplyT(func(v *K8sCluster) pulumi.IntOutput { return v.NetworkMode }).(pulumi.IntOutput)
 }
 
-// The ID of the Virtual Private Cloud (VPC) for the cluster.
+// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
 func (o K8sClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *K8sCluster) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

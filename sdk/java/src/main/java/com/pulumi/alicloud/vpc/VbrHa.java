@@ -140,14 +140,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/vbrHa:VbrHa")
 public class VbrHa extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the VBR.
+     * (String) The creation time of the VBR.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the VBR.
+     * @return (String) The creation time of the VBR.
      * 
      */
     public Output<String> createTime() {
@@ -155,7 +155,7 @@ public class VbrHa extends com.pulumi.resources.CustomResource {
     }
     /**
      * The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
@@ -163,7 +163,7 @@ public class VbrHa extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> description() {
@@ -202,28 +202,28 @@ public class VbrHa extends com.pulumi.resources.CustomResource {
         return this.peerVbrId;
     }
     /**
-     * The ID of the region to which the VBR belongs.
+     * (String) The ID of the region to which the VBR belongs.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region to which the VBR belongs.
+     * @return (String) The ID of the region to which the VBR belongs.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Status of VBR switching Group
+     * (String) Status of VBR switching Group
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of VBR switching Group
+     * @return (String) Status of VBR switching Group
      * 
      */
     public Output<String> status() {

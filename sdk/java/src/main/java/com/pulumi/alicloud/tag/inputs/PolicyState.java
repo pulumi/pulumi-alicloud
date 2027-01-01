@@ -16,14 +16,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     public static final PolicyState Empty = new PolicyState();
 
     /**
-     * The document of the tag policy.
+     * The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
      * 
      */
     @Import(name="policyContent")
     private @Nullable Output<String> policyContent;
 
     /**
-     * @return The document of the tag policy.
+     * @return The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
      * 
      */
     public Optional<Output<String>> policyContent() {
@@ -31,14 +31,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the policy. The description must be 1 to 512 characters in length.
+     * The description of the tag policy. The description must be 0 to 512 characters in length.
      * 
      */
     @Import(name="policyDesc")
     private @Nullable Output<String> policyDesc;
 
     /**
-     * @return The description of the policy. The description must be 1 to 512 characters in length.
+     * @return The description of the tag policy. The description must be 0 to 512 characters in length.
      * 
      */
     public Optional<Output<String>> policyDesc() {
@@ -46,14 +46,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+     * The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (&#92;_).
      * 
      */
     @Import(name="policyName")
     private @Nullable Output<String> policyName;
 
     /**
-     * @return The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+     * @return The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (&#92;_).
      * 
      */
     public Optional<Output<String>> policyName() {
@@ -61,14 +61,22 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+     * The mode of the Tag Policy feature. Valid values:
+     * - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+     * - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+     * 
+     * Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
      * 
      */
     @Import(name="userType")
     private @Nullable Output<String> userType;
 
     /**
-     * @return The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+     * @return The mode of the Tag Policy feature. Valid values:
+     * - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+     * - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+     * 
+     * Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
      * 
      */
     public Optional<Output<String>> userType() {
@@ -103,7 +111,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyContent The document of the tag policy.
+         * @param policyContent The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
          * 
          * @return builder
          * 
@@ -114,7 +122,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyContent The document of the tag policy.
+         * @param policyContent The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
          * 
          * @return builder
          * 
@@ -124,7 +132,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyDesc The description of the policy. The description must be 1 to 512 characters in length.
+         * @param policyDesc The description of the tag policy. The description must be 0 to 512 characters in length.
          * 
          * @return builder
          * 
@@ -135,7 +143,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyDesc The description of the policy. The description must be 1 to 512 characters in length.
+         * @param policyDesc The description of the tag policy. The description must be 0 to 512 characters in length.
          * 
          * @return builder
          * 
@@ -145,7 +153,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyName The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+         * @param policyName The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (&#92;_).
          * 
          * @return builder
          * 
@@ -156,7 +164,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyName The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+         * @param policyName The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (&#92;_).
          * 
          * @return builder
          * 
@@ -166,7 +174,11 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userType The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+         * @param userType The mode of the Tag Policy feature. Valid values:
+         * - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+         * - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+         * 
+         * Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
          * 
          * @return builder
          * 
@@ -177,7 +189,11 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userType The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+         * @param userType The mode of the Tag Policy feature. Valid values:
+         * - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+         * - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+         * 
+         * Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
          * 
          * @return builder
          * 

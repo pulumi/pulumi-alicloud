@@ -17,14 +17,14 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
     public static final PluginState Empty = new PluginState();
 
     /**
-     * Create time.
+     * (String) Create time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Create time.
+     * @return (String) Create time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -47,14 +47,14 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
      * 
      */
     @Import(name="pluginData")
     private @Nullable Output<String> pluginData;
 
     /**
-     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
      * 
      */
     public Optional<Output<String>> pluginData() {
@@ -164,7 +164,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time.
+         * @param createTime (String) Create time.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time.
+         * @param createTime (String) Create time.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
          * 
          * @return builder
          * 

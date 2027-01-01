@@ -140,14 +140,14 @@ public class UserGroup extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The User Group self ID.
+     * (String) The User Group self ID.
      * 
      */
     @Export(name="userGroupId", refs={String.class}, tree="[0]")
     private Output<String> userGroupId;
 
     /**
-     * @return The User Group self ID.
+     * @return (String) The User Group self ID.
      * 
      */
     public Output<String> userGroupId() {

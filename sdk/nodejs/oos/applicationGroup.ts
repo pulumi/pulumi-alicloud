@@ -98,28 +98,31 @@ export class ApplicationGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the Application group.
+     * The name of the application group.
      */
     declare public readonly applicationGroupName: pulumi.Output<string>;
     /**
-     * The name of the Application.
+     * The name of the application.
      */
     declare public readonly applicationName: pulumi.Output<string>;
     /**
-     * The region ID of the deployment.
+     * The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+     */
+    declare public readonly cmsGroupId: pulumi.Output<string>;
+    /**
+     * The ID of the region in which the related resources reside.
      */
     declare public readonly deployRegionId: pulumi.Output<string>;
     /**
-     * Application group description information.
+     * The description of the application group.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      */
     declare public readonly importTagKey: pulumi.Output<string>;
     /**
-     * The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      */
     declare public readonly importTagValue: pulumi.Output<string>;
 
@@ -138,6 +141,7 @@ export class ApplicationGroup extends pulumi.CustomResource {
             const state = argsOrState as ApplicationGroupState | undefined;
             resourceInputs["applicationGroupName"] = state?.applicationGroupName;
             resourceInputs["applicationName"] = state?.applicationName;
+            resourceInputs["cmsGroupId"] = state?.cmsGroupId;
             resourceInputs["deployRegionId"] = state?.deployRegionId;
             resourceInputs["description"] = state?.description;
             resourceInputs["importTagKey"] = state?.importTagKey;
@@ -155,6 +159,7 @@ export class ApplicationGroup extends pulumi.CustomResource {
             }
             resourceInputs["applicationGroupName"] = args?.applicationGroupName;
             resourceInputs["applicationName"] = args?.applicationName;
+            resourceInputs["cmsGroupId"] = args?.cmsGroupId;
             resourceInputs["deployRegionId"] = args?.deployRegionId;
             resourceInputs["description"] = args?.description;
             resourceInputs["importTagKey"] = args?.importTagKey;
@@ -170,28 +175,31 @@ export class ApplicationGroup extends pulumi.CustomResource {
  */
 export interface ApplicationGroupState {
     /**
-     * The name of the Application group.
+     * The name of the application group.
      */
     applicationGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Application.
+     * The name of the application.
      */
     applicationName?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the deployment.
+     * The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+     */
+    cmsGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the region in which the related resources reside.
      */
     deployRegionId?: pulumi.Input<string | undefined>;
     /**
-     * Application group description information.
+     * The description of the application group.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      */
     importTagKey?: pulumi.Input<string | undefined>;
     /**
-     * The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      */
     importTagValue?: pulumi.Input<string | undefined>;
 }
@@ -201,28 +209,31 @@ export interface ApplicationGroupState {
  */
 export interface ApplicationGroupArgs {
     /**
-     * The name of the Application group.
+     * The name of the application group.
      */
     applicationGroupName: pulumi.Input<string>;
     /**
-     * The name of the Application.
+     * The name of the application.
      */
     applicationName: pulumi.Input<string>;
     /**
-     * The region ID of the deployment.
+     * The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+     */
+    cmsGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the region in which the related resources reside.
      */
     deployRegionId: pulumi.Input<string>;
     /**
-     * Application group description information.
+     * The description of the application group.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      */
     importTagKey?: pulumi.Input<string | undefined>;
     /**
-     * The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      */
     importTagValue?: pulumi.Input<string | undefined>;
 }

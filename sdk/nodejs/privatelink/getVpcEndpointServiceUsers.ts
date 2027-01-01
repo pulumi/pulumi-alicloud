@@ -19,10 +19,44 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const example = alicloud.privatelink.getVpcEndpointServiceUsers({
- *     serviceId: "epsrv-gw81c6vxxxxxx",
+ * const current = alicloud.getAccount({});
+ * const exampleVpcEndpointService = new alicloud.privatelink.VpcEndpointService("example", {
+ *     serviceDescription: "tf-example-privatelink-users",
+ *     connectBandwidth: 103,
+ *     autoAcceptConnection: false,
  * });
- * export const firstPrivatelinkVpcEndpointServiceUserId = example.then(example => example.users?.[0]?.id);
+ * const exampleVpcEndpointServiceUser = new alicloud.privatelink.VpcEndpointServiceUser("example", {
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userArn: current.then(current => `acs:ram:*:${current.id}:*`),
+ * });
+ * const example = alicloud.privatelink.getVpcEndpointServiceUsersOutput({
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userId: exampleVpcEndpointServiceUser.userId,
+ * });
+ * export const firstPrivatelinkVpcEndpointServiceUserId = example.apply(example => example.users?.[0]?.id);
+ * ```
+ *
+ * List only the ARN-form whitelist entries of the endpoint service:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const exampleVpcEndpointService = new alicloud.privatelink.VpcEndpointService("example", {
+ *     serviceDescription: "tf-example-privatelink-user-arns",
+ *     connectBandwidth: 103,
+ *     autoAcceptConnection: false,
+ * });
+ * const exampleVpcEndpointServiceUser = new alicloud.privatelink.VpcEndpointServiceUser("example", {
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userArn: "*",
+ * });
+ * const example = alicloud.privatelink.getVpcEndpointServiceUsersOutput({
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userArn: exampleVpcEndpointServiceUser.userArn,
+ *     userListType: "UserARNs",
+ * });
+ * export const firstPrivatelinkVpcEndpointServiceUserArn = example.apply(example => example.users?.[0]?.userArn);
  * ```
  */
 export function getVpcEndpointServiceUsers(args: GetVpcEndpointServiceUsersArgs, opts?: pulumi.InvokeOptions): Promise<GetVpcEndpointServiceUsersResult> {
@@ -30,7 +64,9 @@ export function getVpcEndpointServiceUsers(args: GetVpcEndpointServiceUsersArgs,
     return pulumi.runtime.invoke("alicloud:privatelink/getVpcEndpointServiceUsers:getVpcEndpointServiceUsers", {
         "outputFile": args.outputFile,
         "serviceId": args.serviceId,
+        "userArn": args.userArn,
         "userId": args.userId,
+        "userListType": args.userListType,
     }, opts);
 }
 
@@ -47,9 +83,17 @@ export interface GetVpcEndpointServiceUsersArgs {
      */
     serviceId: string;
     /**
+     * The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+     */
+    userArn?: string;
+    /**
      * The Id of Ram User.
      */
     userId?: string;
+    /**
+     * The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+     */
+    userListType?: string;
 }
 
 /**
@@ -61,17 +105,22 @@ export interface GetVpcEndpointServiceUsersResult {
      */
     readonly id: string;
     /**
-     * A list of Vpc Endpoint Service User IDs.
+     * (List) A list of Vpc Endpoint Service User IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     readonly serviceId: string;
     /**
-     * The Id of Ram User.
+     * (String) The whitelist entry in the format of ARN. Entries added by `userId` are projected to their account-level ARN `acs:ram:*:<user_id>:*`.
+     */
+    readonly userArn?: string;
+    /**
+     * (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
      */
     readonly userId?: string;
+    readonly userListType?: string;
     /**
-     * A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+     * A list of Privatelink Vpc Endpoint Service Users.
      */
     readonly users: outputs.privatelink.GetVpcEndpointServiceUsersUser[];
 }
@@ -88,10 +137,44 @@ export interface GetVpcEndpointServiceUsersResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const example = alicloud.privatelink.getVpcEndpointServiceUsers({
- *     serviceId: "epsrv-gw81c6vxxxxxx",
+ * const current = alicloud.getAccount({});
+ * const exampleVpcEndpointService = new alicloud.privatelink.VpcEndpointService("example", {
+ *     serviceDescription: "tf-example-privatelink-users",
+ *     connectBandwidth: 103,
+ *     autoAcceptConnection: false,
  * });
- * export const firstPrivatelinkVpcEndpointServiceUserId = example.then(example => example.users?.[0]?.id);
+ * const exampleVpcEndpointServiceUser = new alicloud.privatelink.VpcEndpointServiceUser("example", {
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userArn: current.then(current => `acs:ram:*:${current.id}:*`),
+ * });
+ * const example = alicloud.privatelink.getVpcEndpointServiceUsersOutput({
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userId: exampleVpcEndpointServiceUser.userId,
+ * });
+ * export const firstPrivatelinkVpcEndpointServiceUserId = example.apply(example => example.users?.[0]?.id);
+ * ```
+ *
+ * List only the ARN-form whitelist entries of the endpoint service:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const exampleVpcEndpointService = new alicloud.privatelink.VpcEndpointService("example", {
+ *     serviceDescription: "tf-example-privatelink-user-arns",
+ *     connectBandwidth: 103,
+ *     autoAcceptConnection: false,
+ * });
+ * const exampleVpcEndpointServiceUser = new alicloud.privatelink.VpcEndpointServiceUser("example", {
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userArn: "*",
+ * });
+ * const example = alicloud.privatelink.getVpcEndpointServiceUsersOutput({
+ *     serviceId: exampleVpcEndpointService.id,
+ *     userArn: exampleVpcEndpointServiceUser.userArn,
+ *     userListType: "UserARNs",
+ * });
+ * export const firstPrivatelinkVpcEndpointServiceUserArn = example.apply(example => example.users?.[0]?.userArn);
  * ```
  */
 export function getVpcEndpointServiceUsersOutput(args: GetVpcEndpointServiceUsersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVpcEndpointServiceUsersResult> {
@@ -99,7 +182,9 @@ export function getVpcEndpointServiceUsersOutput(args: GetVpcEndpointServiceUser
     return pulumi.runtime.invokeOutput("alicloud:privatelink/getVpcEndpointServiceUsers:getVpcEndpointServiceUsers", {
         "outputFile": args.outputFile,
         "serviceId": args.serviceId,
+        "userArn": args.userArn,
         "userId": args.userId,
+        "userListType": args.userListType,
     }, opts);
 }
 
@@ -116,7 +201,15 @@ export interface GetVpcEndpointServiceUsersOutputArgs {
      */
     serviceId: pulumi.Input<string>;
     /**
+     * The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+     */
+    userArn?: pulumi.Input<string | undefined>;
+    /**
      * The Id of Ram User.
      */
     userId?: pulumi.Input<string | undefined>;
+    /**
+     * The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+     */
+    userListType?: pulumi.Input<string | undefined>;
 }

@@ -78,14 +78,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:marketplace/order:Order")
 public class Order extends com.pulumi.resources.CustomResource {
     /**
-     * Service providers customize additional components.
+     * Service providers customize additional components. Default Value: `{}`.
      * 
      */
     @Export(name="components", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> components;
 
     /**
-     * @return Service providers customize additional components.
+     * @return Service providers customize additional components. Default Value: `{}`.
      * 
      */
     public Output<Optional<Map<String,String>>> components() {
@@ -106,14 +106,14 @@ public class Order extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.couponId);
     }
     /**
-     * The number of purchase cycles.
+     * The number of purchase cycles. Default Value: `1`.
      * 
      */
     @Export(name="duration", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> duration;
 
     /**
-     * @return The number of purchase cycles.
+     * @return The number of purchase cycles. Default Value: `1`.
      * 
      */
     public Output<Optional<Integer>> duration() {
@@ -162,28 +162,28 @@ public class Order extends com.pulumi.resources.CustomResource {
         return this.pricingCycle;
     }
     /**
-     * The productCode of market place product.
+     * The `productCode` of market place product.
      * 
      */
     @Export(name="productCode", refs={String.class}, tree="[0]")
     private Output<String> productCode;
 
     /**
-     * @return The productCode of market place product.
+     * @return The `productCode` of market place product.
      * 
      */
     public Output<String> productCode() {
         return this.productCode;
     }
     /**
-     * The quantity of the market product will be purchased.
+     * The quantity of the market product will be purchased. Default Value: `1`.
      * 
      */
     @Export(name="quantity", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> quantity;
 
     /**
-     * @return The quantity of the market product will be purchased.
+     * @return The quantity of the market product will be purchased. Default Value: `1`.
      * 
      */
     public Output<Optional<Integer>> quantity() {

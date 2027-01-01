@@ -93,12 +93,12 @@ export interface GetRouterGrantAssociationsArgs {
  */
 export interface GetRouterGrantAssociationsResult {
     /**
-     * A list of Grant Associations. Each element contains the following attributes:
+     * A list of Grant Associations.
      */
     readonly associations: outputs.expressconnect.GetRouterGrantAssociationsAssociation[];
     readonly callerType?: string;
     /**
-     * The ID of the Express Connect Router instance.
+     * (String) The ID of the Express Connect Router instance.
      */
     readonly ecrId: string;
     /**
@@ -107,15 +107,15 @@ export interface GetRouterGrantAssociationsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the authorized instance.
+     * (String) The ID of the authorized instance.
      */
     readonly instanceId?: string;
     /**
-     * The ID of the region to which the authorized instance belongs.
+     * (String) The ID of the region to which the authorized instance belongs.
      */
     readonly instanceRegionId?: string;
     /**
-     * The type of the network instance.
+     * (String) The type of the network instance.
      */
     readonly instanceType?: string;
     readonly outputFile?: string;

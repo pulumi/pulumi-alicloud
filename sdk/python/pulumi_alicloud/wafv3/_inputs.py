@@ -15,6 +15,8 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'DefenseResourceLogStatusTimeoutsArgs',
+    'DefenseResourceLogStatusTimeoutsArgsDict',
     'DefenseRuleConfigArgs',
     'DefenseRuleConfigArgsDict',
     'DefenseRuleConfigAccountIdentifierArgs',
@@ -43,9 +45,80 @@ __all__ = [
     'DomainListenArgsDict',
     'DomainRedirectArgs',
     'DomainRedirectArgsDict',
+    'DomainRedirectBackendPortArgs',
+    'DomainRedirectBackendPortArgsDict',
     'DomainRedirectRequestHeaderArgs',
     'DomainRedirectRequestHeaderArgsDict',
 ]
+
+class DefenseResourceLogStatusTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class DefenseResourceLogStatusTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
 
 class DefenseRuleConfigArgsDict(TypedDict):
     abroad_regions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -62,11 +135,11 @@ class DefenseRuleConfigArgsDict(TypedDict):
     """
     bypass_regular_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+    The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regular_rule`).
     """
     bypass_regular_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+    The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regular_type`). Value:
     - sqli: Indicates SQL injection.
     - xss: Indicates cross-site scripting (XSS).
     - cmdi: Indicates OS command injection.
@@ -151,7 +224,7 @@ class DefenseRuleConfigArgsDict(TypedDict):
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol type of the cached page address. Valid values: http, https.
+    The protocol type of the cached page address. Valid values: `http`, `https`.
     """
     rate_limit: NotRequired[pulumi.Input[Optional['DefenseRuleConfigRateLimitArgsDict']]]
     """
@@ -225,8 +298,8 @@ class DefenseRuleConfigArgs:
         :param pulumi.Input[_builtins.str] abroad_regions: The regions outside China from which you want to block requests. Separate multiple region codes with commas (,). You can call the DescribeIpAbroadCountryInfos operation to query the countries and regions outside China that can be blocked.
         :param pulumi.Input[Sequence[pulumi.Input['DefenseRuleConfigAccountIdentifierArgs']]] account_identifiers: The policies for account extraction. Up to five policies are supported. Each policy is a JSON string. For more information, see accountIdentifiers description. See `account_identifiers` below.
         :param pulumi.Input[_builtins.bool] auto_update: Whether the new Web core protection rules are automatically updated. Values:
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bypass_regular_rules: The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bypass_regular_types: The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bypass_regular_rules: The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regular_rule`).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bypass_regular_types: The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regular_type`). Value:
                - sqli: Indicates SQL injection.
                - xss: Indicates cross-site scripting (XSS).
                - cmdi: Indicates OS command injection.
@@ -281,7 +354,7 @@ class DefenseRuleConfigArgs:
         :param pulumi.Input[_builtins.int] mode: The HTTP flood protection mode. Valid values:
                - 0 (default): indicates normal protection.
                - 1: indicates emergency protection.
-        :param pulumi.Input[_builtins.str] protocol: The protocol type of the cached page address. Valid values: http, https.
+        :param pulumi.Input[_builtins.str] protocol: The protocol type of the cached page address. Valid values: `http`, `https`.
         :param pulumi.Input['DefenseRuleConfigRateLimitArgs'] rate_limit: The detailed speed limit configuration, which is described in the JSON string format. This information is configured only when CcStatus is set to 1. For specific configuration information, see detailed configuration of Ratelimit. See `rate_limit` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_addrs: The IP addresses that you want to add to the blacklist. Specify the value of this parameter in the ["ip1","ip2",...] format.
         :param pulumi.Input[_builtins.str] rule_action: Web core protection rule action. Valid values:
@@ -385,7 +458,7 @@ class DefenseRuleConfigArgs:
     @pulumi.getter(name="bypassRegularRules")
     def bypass_regular_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+        The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regular_rule`).
         """
         return pulumi.get(self, "bypass_regular_rules")
 
@@ -397,7 +470,7 @@ class DefenseRuleConfigArgs:
     @pulumi.getter(name="bypassRegularTypes")
     def bypass_regular_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+        The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regular_type`). Value:
         - sqli: Indicates SQL injection.
         - xss: Indicates cross-site scripting (XSS).
         - cmdi: Indicates OS command injection.
@@ -562,7 +635,7 @@ class DefenseRuleConfigArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type of the cached page address. Valid values: http, https.
+        The protocol type of the cached page address. Valid values: `http`, `https`.
         """
         return pulumi.get(self, "protocol")
 
@@ -693,7 +766,7 @@ class DefenseRuleConfigAccountIdentifierArgsDict(TypedDict):
     """
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+    Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 
     > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
     """
@@ -703,7 +776,7 @@ class DefenseRuleConfigAccountIdentifierArgsDict(TypedDict):
     """
     priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+    The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
     """
     sub_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -723,11 +796,11 @@ class DefenseRuleConfigAccountIdentifierArgs:
                - plain: indicates plaintext.
                - basic: indicates Basic authentication.
                - jwt: indicates JWT authentication. For JWT authentication, you must specify the field that stores the decoded account information (position).
-        :param pulumi.Input[_builtins.str] key: Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        :param pulumi.Input[_builtins.str] key: Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
                
                > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         :param pulumi.Input[_builtins.str] position: The field that stores the decoded account information.
-        :param pulumi.Input[_builtins.int] priority: The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+        :param pulumi.Input[_builtins.int] priority: The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
         :param pulumi.Input[_builtins.str] sub_key: The characteristics of the statistical object. When the Target parameter is set to cookie, header, or queryarg, you must specify the corresponding information in the Subkey parameter.
         """
         if decode_type is not None:
@@ -760,7 +833,7 @@ class DefenseRuleConfigAccountIdentifierArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 
         > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         """
@@ -786,7 +859,7 @@ class DefenseRuleConfigAccountIdentifierArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+        The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
         """
         return pulumi.get(self, "priority")
 
@@ -810,7 +883,7 @@ class DefenseRuleConfigAccountIdentifierArgs:
 class DefenseRuleConfigConditionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+    Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 
     > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
     """
@@ -865,7 +938,7 @@ class DefenseRuleConfigConditionArgs:
                  sub_key: pulumi.Input[Optional[_builtins.str]] = None,
                  values: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] key: Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        :param pulumi.Input[_builtins.str] key: Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
                
                > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         :param pulumi.Input[_builtins.str] op_value: Logical character. Value:
@@ -915,7 +988,7 @@ class DefenseRuleConfigConditionArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 
         > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         """
@@ -1065,7 +1138,7 @@ class DefenseRuleConfigRateLimitArgsDict(TypedDict):
     interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-    Valid values: 1 to 1800 seconds.
+    Valid values: `1` to `1800` seconds.
     """
     status: NotRequired[pulumi.Input[Optional['DefenseRuleConfigRateLimitStatusArgsDict']]]
     """
@@ -1091,7 +1164,7 @@ class DefenseRuleConfigRateLimitArgsDict(TypedDict):
     ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The period of time during which you want the specified action to be valid. Unit: seconds.
-    Valid values: 60 to 86400.
+    Valid values: `60` to `86400`.
     """
 
 @pulumi.input_type
@@ -1105,7 +1178,7 @@ class DefenseRuleConfigRateLimitArgs:
                  ttl: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] interval: The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-               Valid values: 1 to 1800 seconds.
+               Valid values: `1` to `1800` seconds.
         :param pulumi.Input['DefenseRuleConfigRateLimitStatusArgs'] status: Response code frequency setting. The description is in the JSON string format. See `status` below.
         :param pulumi.Input[_builtins.str] sub_key: The characteristics of the statistical object. When the Target parameter is set to cookie, header, or queryarg, you must specify the corresponding information in the Subkey parameter.
         :param pulumi.Input[_builtins.str] target: The type of the statistical object. Valid values:
@@ -1116,7 +1189,7 @@ class DefenseRuleConfigRateLimitArgs:
                - cookie: indicates custom cookies. If you use custom cookies, you must specify the cookies in subkey.
         :param pulumi.Input[_builtins.int] threshold: The maximum number of requests that can be sent from a statistical object.
         :param pulumi.Input[_builtins.int] ttl: The period of time during which you want the specified action to be valid. Unit: seconds.
-               Valid values: 60 to 86400.
+               Valid values: `60` to `86400`.
         """
         if interval is not None:
             pulumi.set(__self__, "interval", interval)
@@ -1136,7 +1209,7 @@ class DefenseRuleConfigRateLimitArgs:
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-        Valid values: 1 to 1800 seconds.
+        Valid values: `1` to `1800` seconds.
         """
         return pulumi.get(self, "interval")
 
@@ -1202,7 +1275,7 @@ class DefenseRuleConfigRateLimitArgs:
     def ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The period of time during which you want the specified action to be valid. Unit: seconds.
-        Valid values: 60 to 86400.
+        Valid values: `60` to `86400`.
         """
         return pulumi.get(self, "ttl")
 
@@ -1218,11 +1291,11 @@ class DefenseRuleConfigRateLimitStatusArgsDict(TypedDict):
     """
     count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+    The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
     """
     ratio: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+    The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
     """
 
 @pulumi.input_type
@@ -1233,8 +1306,8 @@ class DefenseRuleConfigRateLimitStatusArgs:
                  ratio: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] code: Required. Specifies the response code.
-        :param pulumi.Input[_builtins.int] count: The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
-        :param pulumi.Input[_builtins.int] ratio: The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        :param pulumi.Input[_builtins.int] count: The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        :param pulumi.Input[_builtins.int] ratio: The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -1259,7 +1332,7 @@ class DefenseRuleConfigRateLimitStatusArgs:
     @pulumi.getter
     def count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
         """
         return pulumi.get(self, "count")
 
@@ -1271,7 +1344,7 @@ class DefenseRuleConfigRateLimitStatusArgs:
     @pulumi.getter
     def ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+        The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
         """
         return pulumi.get(self, "ratio")
 
@@ -1592,7 +1665,7 @@ class DefenseRuleConfigWafBaseConfigRuleDetailArgsDict(TypedDict):
     """
     rule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protection rule ID.
+    (Int) The protection rule ID.
     """
     rule_status: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -1607,7 +1680,7 @@ class DefenseRuleConfigWafBaseConfigRuleDetailArgs:
                  rule_status: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] rule_action: Web core protection rule action. Valid values:
-        :param pulumi.Input[_builtins.str] rule_id: The protection rule ID.
+        :param pulumi.Input[_builtins.str] rule_id: (Int) The protection rule ID.
         :param pulumi.Input[_builtins.int] rule_status: Protection rule status.
         """
         if rule_action is not None:
@@ -1633,7 +1706,7 @@ class DefenseRuleConfigWafBaseConfigRuleDetailArgs:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protection rule ID.
+        (Int) The protection rule ID.
         """
         return pulumi.get(self, "rule_id")
 
@@ -2023,6 +2096,10 @@ class DomainRedirectArgsDict(TypedDict):
     """
     The load balancing algorithm that you want to use to forward requests to the origin server. Valid values:
     """
+    backend_ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DomainRedirectBackendPortArgsDict']]]]]
+    """
+    The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backend_ports` below.
+    """
     backends: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
@@ -2037,7 +2114,7 @@ class DomainRedirectArgsDict(TypedDict):
     connect_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Connection timeout duration. Unit: seconds.
-    Value range: 1~3600. Default value: 5.
+    Value range: 1~3600. Default value: `5`.
     """
     focus_http_backend: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -2057,7 +2134,7 @@ class DomainRedirectArgsDict(TypedDict):
     """
     keepalive_requests: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+    The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 
     > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
     """
@@ -2070,11 +2147,12 @@ class DomainRedirectArgsDict(TypedDict):
     max_body_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+
     > **NOTE:** This parameter is supported only by the Ultimate edition.
     """
     read_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+    The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
     """
     request_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DomainRedirectRequestHeaderArgsDict']]]]]
     """
@@ -2097,7 +2175,7 @@ class DomainRedirectArgsDict(TypedDict):
     """
     write_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+    The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
     """
     xff_proto: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -2108,6 +2186,7 @@ class DomainRedirectArgsDict(TypedDict):
 class DomainRedirectArgs:
     def __init__(__self__, *,
                  loadbalance: pulumi.Input[_builtins.str],
+                 backend_ports: pulumi.Input[Optional[Sequence[pulumi.Input['DomainRedirectBackendPortArgs']]]] = None,
                  backends: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  backup_backends: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  connect_timeout: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2127,26 +2206,28 @@ class DomainRedirectArgs:
                  xff_proto: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] loadbalance: The load balancing algorithm that you want to use to forward requests to the origin server. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input['DomainRedirectBackendPortArgs']]] backend_ports: The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backend_ports` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backends: The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
                
                - If you specify IP addresses, specify the value in the **\\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
                - If you specify domain names, specify the value in the **\\["domain"]** format. You can enter up to 20 domain names.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_backends: The secondary IP address or domain name of the origin server.
         :param pulumi.Input[_builtins.int] connect_timeout: Connection timeout duration. Unit: seconds.
-               Value range: 1~3600. Default value: 5.
+               Value range: 1~3600. Default value: `5`.
         :param pulumi.Input[_builtins.bool] focus_http_backend: Specifies whether to enable force redirect from HTTPS to HTTP for back-to-origin requests. This parameter is available only if you specify `HttpsPorts`. Valid values:
         :param pulumi.Input[_builtins.bool] http2_origin: Specifies whether to enable HTTP/2 for back-to-origin traffic. Valid values:
         :param pulumi.Input[_builtins.int] http2_origin_max_concurrency: The maximum number of concurrent HTTP/2 back-to-origin requests. Valid values: `1` to `512`. Default value: `128`.
         :param pulumi.Input[_builtins.bool] keepalive: Specifies whether to enable the persistent connection feature. Valid values:
-        :param pulumi.Input[_builtins.int] keepalive_requests: The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+        :param pulumi.Input[_builtins.int] keepalive_requests: The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
                
                > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
         :param pulumi.Input[_builtins.int] keepalive_timeout: Idle long connection timeout, value range: 1~60, default 15, unit: seconds.
                
                > **NOTE:**  How long the multiplexed long connection is idle and then released.
         :param pulumi.Input[_builtins.int] max_body_size: The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+               
                > **NOTE:** This parameter is supported only by the Ultimate edition.
-        :param pulumi.Input[_builtins.int] read_timeout: The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        :param pulumi.Input[_builtins.int] read_timeout: The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         :param pulumi.Input[Sequence[pulumi.Input['DomainRedirectRequestHeaderArgs']]] request_headers: The traffic marking field and value of the domain name, which is used to mark the traffic processed by WAF.
                By specifying custom request header fields and corresponding values, when the access traffic of the domain name passes through WAF, WAF automatically adds the set custom field value to the request header as a traffic mark, which facilitates the statistics of back-end services. See `request_headers` below.
         :param pulumi.Input[_builtins.bool] retry: Specifies whether WAF retries if WAF fails to forward requests to the origin server. Valid values:
@@ -2154,10 +2235,12 @@ class DomainRedirectArgs:
         :param pulumi.Input[_builtins.str] sni_host: The custom value of the SNI field. If you do not specify this parameter, the value of the `Host` header field is automatically used. In most cases, you do not need to specify a custom value for the SNI field. However, if you want WAF to use an SNI field whose value is different from the value of the Host header field in back-to-origin requests, you can specify a custom value for the SNI field.
                
                > **NOTE:**   This parameter is required only if you set `SniEnabled` to true.
-        :param pulumi.Input[_builtins.int] write_timeout: The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        :param pulumi.Input[_builtins.int] write_timeout: The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         :param pulumi.Input[_builtins.bool] xff_proto: Specifies whether to use the X-Forward-For-Proto header field to pass the protocol used by WAF to forward requests to the origin server. Valid values:
         """
         pulumi.set(__self__, "loadbalance", loadbalance)
+        if backend_ports is not None:
+            pulumi.set(__self__, "backend_ports", backend_ports)
         if backends is not None:
             pulumi.set(__self__, "backends", backends)
         if backup_backends is not None:
@@ -2206,6 +2289,18 @@ class DomainRedirectArgs:
         pulumi.set(self, "loadbalance", value)
 
     @_builtins.property
+    @pulumi.getter(name="backendPorts")
+    def backend_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DomainRedirectBackendPortArgs']]]]:
+        """
+        The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backend_ports` below.
+        """
+        return pulumi.get(self, "backend_ports")
+
+    @backend_ports.setter
+    def backend_ports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DomainRedirectBackendPortArgs']]]]):
+        pulumi.set(self, "backend_ports", value)
+
+    @_builtins.property
     @pulumi.getter
     def backends(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -2237,7 +2332,7 @@ class DomainRedirectArgs:
     def connect_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Connection timeout duration. Unit: seconds.
-        Value range: 1~3600. Default value: 5.
+        Value range: 1~3600. Default value: `5`.
         """
         return pulumi.get(self, "connect_timeout")
 
@@ -2297,7 +2392,7 @@ class DomainRedirectArgs:
     @pulumi.getter(name="keepaliveRequests")
     def keepalive_requests(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+        The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 
         > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
         """
@@ -2326,6 +2421,7 @@ class DomainRedirectArgs:
     def max_body_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+
         > **NOTE:** This parameter is supported only by the Ultimate edition.
         """
         return pulumi.get(self, "max_body_size")
@@ -2338,7 +2434,7 @@ class DomainRedirectArgs:
     @pulumi.getter(name="readTimeout")
     def read_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         """
         return pulumi.get(self, "read_timeout")
 
@@ -2401,7 +2497,7 @@ class DomainRedirectArgs:
     @pulumi.getter(name="writeTimeout")
     def write_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         """
         return pulumi.get(self, "write_timeout")
 
@@ -2420,6 +2516,75 @@ class DomainRedirectArgs:
     @xff_proto.setter
     def xff_proto(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "xff_proto", value)
+
+
+class DomainRedirectBackendPortArgsDict(TypedDict):
+    backend_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The back-to-source port. Valid values: `1` to `65535`. Required together with `listen_port` and `protocol`.
+    """
+    listen_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The listening port. Valid values: `1` to `65535`. Required together with `backend_port` and `protocol`.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The protocol type. Valid values: `http` and `https`. Required together with `listen_port` and `backend_port`.
+    """
+
+@pulumi.input_type
+class DomainRedirectBackendPortArgs:
+    def __init__(__self__, *,
+                 backend_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 listen_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] backend_port: The back-to-source port. Valid values: `1` to `65535`. Required together with `listen_port` and `protocol`.
+        :param pulumi.Input[_builtins.int] listen_port: The listening port. Valid values: `1` to `65535`. Required together with `backend_port` and `protocol`.
+        :param pulumi.Input[_builtins.str] protocol: The protocol type. Valid values: `http` and `https`. Required together with `listen_port` and `backend_port`.
+        """
+        if backend_port is not None:
+            pulumi.set(__self__, "backend_port", backend_port)
+        if listen_port is not None:
+            pulumi.set(__self__, "listen_port", listen_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter(name="backendPort")
+    def backend_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The back-to-source port. Valid values: `1` to `65535`. Required together with `listen_port` and `protocol`.
+        """
+        return pulumi.get(self, "backend_port")
+
+    @backend_port.setter
+    def backend_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "backend_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="listenPort")
+    def listen_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The listening port. Valid values: `1` to `65535`. Required together with `backend_port` and `protocol`.
+        """
+        return pulumi.get(self, "listen_port")
+
+    @listen_port.setter
+    def listen_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "listen_port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The protocol type. Valid values: `http` and `https`. Required together with `listen_port` and `backend_port`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
 
 
 class DomainRedirectRequestHeaderArgsDict(TypedDict):

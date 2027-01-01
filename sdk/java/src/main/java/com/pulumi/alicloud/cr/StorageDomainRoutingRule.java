@@ -93,14 +93,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cr/storageDomainRoutingRule:StorageDomainRoutingRule")
 public class StorageDomainRoutingRule extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (Int) The creation time of the resource.
      * 
      */
     public Output<Integer> createTime() {
@@ -135,14 +135,14 @@ public class StorageDomainRoutingRule extends com.pulumi.resources.CustomResourc
         return this.routes;
     }
     /**
-     * The ID of the Rule.
+     * (String) The ID of the Rule.
      * 
      */
     @Export(name="ruleId", refs={String.class}, tree="[0]")
     private Output<String> ruleId;
 
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     public Output<String> ruleId() {

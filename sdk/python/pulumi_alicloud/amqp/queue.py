@@ -40,7 +40,7 @@ class QueueArgs:
         :param pulumi.Input[_builtins.str] dead_letter_exchange: The dead-letter exchange.
         :param pulumi.Input[_builtins.str] dead_letter_routing_key: The dead-letter routing key.
         :param pulumi.Input[_builtins.str] max_length: The maximum number of messages that can be stored in the queue.
-        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue.
+        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue. Valid values: `1` to `10` (recommended).
         :param pulumi.Input[_builtins.str] message_ttl: The time to live (TTL) of a message in the queue.
         """
         pulumi.set(__self__, "instance_id", instance_id)
@@ -161,7 +161,7 @@ class QueueArgs:
     @pulumi.getter(name="maximumPriority")
     def maximum_priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The priority of the queue.
+        The priority of the queue. Valid values: `1` to `10` (recommended).
         """
         return pulumi.get(self, "maximum_priority")
 
@@ -204,7 +204,7 @@ class _QueueState:
         :param pulumi.Input[_builtins.str] dead_letter_routing_key: The dead-letter routing key.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ApsaraMQ for RabbitMQ instance to which the queue belongs.
         :param pulumi.Input[_builtins.str] max_length: The maximum number of messages that can be stored in the queue.
-        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue.
+        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue. Valid values: `1` to `10` (recommended).
         :param pulumi.Input[_builtins.str] message_ttl: The time to live (TTL) of a message in the queue.
         :param pulumi.Input[_builtins.str] queue_name: The name of the queue to create.
         :param pulumi.Input[_builtins.str] virtual_host_name: The name of the vhost to which the queue belongs. The name can contain only letters, digits, hyphens (-), underscores (_), periods (.), number signs (#), forward slashes (/), and at signs (@). The name must be 1 to 255 characters in length.
@@ -306,7 +306,7 @@ class _QueueState:
     @pulumi.getter(name="maximumPriority")
     def maximum_priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The priority of the queue.
+        The priority of the queue. Valid values: `1` to `10` (recommended).
         """
         return pulumi.get(self, "maximum_priority")
 
@@ -430,7 +430,7 @@ class Queue(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dead_letter_routing_key: The dead-letter routing key.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ApsaraMQ for RabbitMQ instance to which the queue belongs.
         :param pulumi.Input[_builtins.str] max_length: The maximum number of messages that can be stored in the queue.
-        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue.
+        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue. Valid values: `1` to `10` (recommended).
         :param pulumi.Input[_builtins.str] message_ttl: The time to live (TTL) of a message in the queue.
         :param pulumi.Input[_builtins.str] queue_name: The name of the queue to create.
         :param pulumi.Input[_builtins.str] virtual_host_name: The name of the vhost to which the queue belongs. The name can contain only letters, digits, hyphens (-), underscores (_), periods (.), number signs (#), forward slashes (/), and at signs (@). The name must be 1 to 255 characters in length.
@@ -578,7 +578,7 @@ class Queue(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dead_letter_routing_key: The dead-letter routing key.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ApsaraMQ for RabbitMQ instance to which the queue belongs.
         :param pulumi.Input[_builtins.str] max_length: The maximum number of messages that can be stored in the queue.
-        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue.
+        :param pulumi.Input[_builtins.int] maximum_priority: The priority of the queue. Valid values: `1` to `10` (recommended).
         :param pulumi.Input[_builtins.str] message_ttl: The time to live (TTL) of a message in the queue.
         :param pulumi.Input[_builtins.str] queue_name: The name of the queue to create.
         :param pulumi.Input[_builtins.str] virtual_host_name: The name of the vhost to which the queue belongs. The name can contain only letters, digits, hyphens (-), underscores (_), periods (.), number signs (#), forward slashes (/), and at signs (@). The name must be 1 to 255 characters in length.
@@ -677,7 +677,7 @@ class Queue(pulumi.CustomResource):
     @pulumi.getter(name="maximumPriority")
     def maximum_priority(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The priority of the queue.
+        The priority of the queue. Valid values: `1` to `10` (recommended).
         """
         return pulumi.get(self, "maximum_priority")
 

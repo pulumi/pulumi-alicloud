@@ -29,7 +29,7 @@ class BucketStyleArgs:
         :param pulumi.Input[_builtins.str] bucket: Storage space to which the picture style belongs
         :param pulumi.Input[_builtins.str] content: The Image style content can contain single or multiple image processing parameters.
         :param pulumi.Input[_builtins.str] style_name: Image Style Name
-        :param pulumi.Input[_builtins.str] category: Style category, valid values: image, document, video.
+        :param pulumi.Input[_builtins.str] category: Style category, valid values: `image`, `document`, `video`.
         """
         pulumi.set(__self__, "bucket", bucket)
         pulumi.set(__self__, "content", content)
@@ -77,7 +77,7 @@ class BucketStyleArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Style category, valid values: image, document, video.
+        Style category, valid values: `image`, `document`, `video`.
         """
         return pulumi.get(self, "category")
 
@@ -98,9 +98,9 @@ class _BucketStyleState:
         Input properties used for looking up and filtering BucketStyle resources.
 
         :param pulumi.Input[_builtins.str] bucket: Storage space to which the picture style belongs
-        :param pulumi.Input[_builtins.str] category: Style category, valid values: image, document, video.
+        :param pulumi.Input[_builtins.str] category: Style category, valid values: `image`, `document`, `video`.
         :param pulumi.Input[_builtins.str] content: The Image style content can contain single or multiple image processing parameters.
-        :param pulumi.Input[_builtins.str] create_time: Image Style Creation Time
+        :param pulumi.Input[_builtins.str] create_time: (String) Image Style Creation Time
         :param pulumi.Input[_builtins.str] style_name: Image Style Name
         """
         if bucket is not None:
@@ -130,7 +130,7 @@ class _BucketStyleState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Style category, valid values: image, document, video.
+        Style category, valid values: `image`, `document`, `video`.
         """
         return pulumi.get(self, "category")
 
@@ -154,7 +154,7 @@ class _BucketStyleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Image Style Creation Time
+        (String) Image Style Creation Time
         """
         return pulumi.get(self, "create_time")
 
@@ -235,7 +235,7 @@ class BucketStyle(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: Storage space to which the picture style belongs
-        :param pulumi.Input[_builtins.str] category: Style category, valid values: image, document, video.
+        :param pulumi.Input[_builtins.str] category: Style category, valid values: `image`, `document`, `video`.
         :param pulumi.Input[_builtins.str] content: The Image style content can contain single or multiple image processing parameters.
         :param pulumi.Input[_builtins.str] style_name: Image Style Name
         """
@@ -353,9 +353,9 @@ class BucketStyle(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: Storage space to which the picture style belongs
-        :param pulumi.Input[_builtins.str] category: Style category, valid values: image, document, video.
+        :param pulumi.Input[_builtins.str] category: Style category, valid values: `image`, `document`, `video`.
         :param pulumi.Input[_builtins.str] content: The Image style content can contain single or multiple image processing parameters.
-        :param pulumi.Input[_builtins.str] create_time: Image Style Creation Time
+        :param pulumi.Input[_builtins.str] create_time: (String) Image Style Creation Time
         :param pulumi.Input[_builtins.str] style_name: Image Style Name
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -397,7 +397,7 @@ class BucketStyle(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        Style category, valid values: image, document, video.
+        Style category, valid values: `image`, `document`, `video`.
         """
         return pulumi.get(self, "category")
 
@@ -413,7 +413,7 @@ class BucketStyle(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Image Style Creation Time
+        (String) Image Style Creation Time
         """
         return pulumi.get(self, "create_time")
 

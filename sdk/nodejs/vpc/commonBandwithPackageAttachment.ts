@@ -94,6 +94,7 @@ export class CommonBandwithPackageAttachment extends pulumi.CustomResource {
 
     /**
      * The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     *
      * > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      */
     declare public readonly bandwidthPackageBandwidth: pulumi.Output<string>;
@@ -116,11 +117,11 @@ export class CommonBandwithPackageAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      */
     declare public readonly ipType: pulumi.Output<string | undefined>;
     /**
-     * The status of the Internet Shared Bandwidth instance.
+     * (String) The status of the Internet Shared Bandwidth instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -169,6 +170,7 @@ export class CommonBandwithPackageAttachment extends pulumi.CustomResource {
 export interface CommonBandwithPackageAttachmentState {
     /**
      * The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     *
      * > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      */
     bandwidthPackageBandwidth?: pulumi.Input<string | undefined>;
@@ -191,11 +193,11 @@ export interface CommonBandwithPackageAttachmentState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      */
     ipType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Internet Shared Bandwidth instance.
+     * (String) The status of the Internet Shared Bandwidth instance.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -206,6 +208,7 @@ export interface CommonBandwithPackageAttachmentState {
 export interface CommonBandwithPackageAttachmentArgs {
     /**
      * The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     *
      * > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      */
     bandwidthPackageBandwidth?: pulumi.Input<string | undefined>;
@@ -228,7 +231,7 @@ export interface CommonBandwithPackageAttachmentArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      */
     ipType?: pulumi.Input<string | undefined>;
 }

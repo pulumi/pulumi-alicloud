@@ -69,7 +69,7 @@ class GetOpenApiProductsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Products.
+        (List) A list of name of Products.
         """
         return pulumi.get(self, "names")
 
@@ -82,7 +82,7 @@ class GetOpenApiProductsResult:
     @pulumi.getter
     def products(self) -> Sequence['outputs.GetOpenApiProductsProductResult']:
         """
-        A list of Product Entries. Each element contains the following attributes:
+        A list of Product Entries.
         """
         return pulumi.get(self, "products")
 
@@ -109,6 +109,16 @@ def get_open_api_products(ids: Optional[Sequence[_builtins.str]] = None,
     This data source provides Bss Open Api Product available to the user.[What is Product](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-queryproductlist)
 
     > **NOTE:** Available since v1.195.0.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    default = alicloud.bss.get_open_api_products(name_regex="内容分发网络CDN")
+    pulumi.export("alicloudBssOpenApiProductExampleId", default.products[0].product_code)
+    ```
 
 
     :param Sequence[_builtins.str] ids: A list of product IDs.
@@ -137,6 +147,16 @@ def get_open_api_products_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inpu
     This data source provides Bss Open Api Product available to the user.[What is Product](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-queryproductlist)
 
     > **NOTE:** Available since v1.195.0.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    default = alicloud.bss.get_open_api_products(name_regex="内容分发网络CDN")
+    pulumi.export("alicloudBssOpenApiProductExampleId", default.products[0].product_code)
+    ```
 
 
     :param Sequence[_builtins.str] ids: A list of product IDs.

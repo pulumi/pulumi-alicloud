@@ -31,14 +31,14 @@ public final class AccessGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the permission group resource.
+     * (String) The creation time of the permission group resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the permission group resource.
+     * @return (String) The creation time of the permission group resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class AccessGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The permission group type. Only VPC (VPC) is supported.
+     * The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The permission group type. Only VPC (VPC) is supported.
+     * @return The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -124,7 +124,7 @@ public final class AccessGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the permission group resource.
+         * @param createTime (String) The creation time of the permission group resource.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class AccessGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the permission group resource.
+         * @param createTime (String) The creation time of the permission group resource.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class AccessGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The permission group type. Only VPC (VPC) is supported.
+         * @param networkType The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class AccessGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The permission group type. Only VPC (VPC) is supported.
+         * @param networkType The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
          * 
          * @return builder
          * 

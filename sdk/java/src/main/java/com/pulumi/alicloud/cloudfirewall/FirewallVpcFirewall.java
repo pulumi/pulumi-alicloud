@@ -106,28 +106,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudfirewall/firewallVpcFirewall:FirewallVpcFirewall")
 public class FirewallVpcFirewall extends com.pulumi.resources.CustomResource {
     /**
-     * Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> bandwidth;
 
     /**
-     * @return Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * @return (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      * 
      */
     public Output<Integer> bandwidth() {
         return this.bandwidth;
     }
     /**
-     * The communication type of the VPC firewall.
+     * (String) The communication type of the VPC firewall.
      * 
      */
     @Export(name="connectType", refs={String.class}, tree="[0]")
     private Output<String> connectType;
 
     /**
-     * @return The communication type of the VPC firewall.
+     * @return (String) The communication type of the VPC firewall.
      * 
      */
     public Output<String> connectType() {
@@ -190,14 +190,14 @@ public class FirewallVpcFirewall extends com.pulumi.resources.CustomResource {
         return this.peerVpc;
     }
     /**
-     * The region is open.
+     * (String) The region is open.
      * 
      */
     @Export(name="regionStatus", refs={String.class}, tree="[0]")
     private Output<String> regionStatus;
 
     /**
-     * @return The region is open.
+     * @return (String) The region is open.
      * 
      */
     public Output<String> regionStatus() {
@@ -218,14 +218,14 @@ public class FirewallVpcFirewall extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The ID of the VPC firewall instance.
+     * (String) The ID of the VPC firewall instance.
      * 
      */
     @Export(name="vpcFirewallId", refs={String.class}, tree="[0]")
     private Output<String> vpcFirewallId;
 
     /**
-     * @return The ID of the VPC firewall instance.
+     * @return (String) The ID of the VPC firewall instance.
      * 
      */
     public Output<String> vpcFirewallId() {

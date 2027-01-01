@@ -20,14 +20,18 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
     public static final AggregateCompliancePackState Empty = new AggregateCompliancePackState();
 
     /**
-     * The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+     * The name of compliance package name.
+     * 
+     * &gt; **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
      * 
      */
     @Import(name="aggregateCompliancePackName")
     private @Nullable Output<String> aggregateCompliancePackName;
 
     /**
-     * @return The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+     * @return The name of compliance package name.
+     * 
+     * &gt; **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
      * 
      */
     public Optional<Output<String>> aggregateCompliancePackName() {
@@ -35,14 +39,14 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
     }
 
     /**
-     * The ID of the compliance package.
+     * (String) The ID of the compliance package.
      * 
      */
     @Import(name="aggregatorCompliancePackId")
     private @Nullable Output<String> aggregatorCompliancePackId;
 
     /**
-     * @return The ID of the compliance package.
+     * @return (String) The ID of the compliance package.
      * 
      */
     public Optional<Output<String>> aggregatorCompliancePackId() {
@@ -80,14 +84,14 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
     }
 
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      * 
      */
     @Import(name="configRuleIds")
     private @Nullable Output<List<AggregateCompliancePackConfigRuleIdArgs>> configRuleIds;
 
     /**
-     * @return A list of Config Rule IDs. See `configRuleIds` below.
+     * @return A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      * 
      */
     public Optional<Output<List<AggregateCompliancePackConfigRuleIdArgs>>> configRuleIds() {
@@ -95,7 +99,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
     }
 
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      * 
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      * 
@@ -105,7 +109,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
     private @Nullable Output<List<AggregateCompliancePackConfigRuleArgs>> configRules;
 
     /**
-     * @return A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * @return A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      * 
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      * 
@@ -146,14 +150,14 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
     }
 
     /**
-     * The status of the Aggregate Compliance Pack.
+     * (String) The status of the Aggregate Compliance Pack.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Aggregate Compliance Pack.
+     * @return (String) The status of the Aggregate Compliance Pack.
      * 
      */
     public Optional<Output<String>> status() {
@@ -193,7 +197,9 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param aggregateCompliancePackName The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+         * @param aggregateCompliancePackName The name of compliance package name.
+         * 
+         * &gt; **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
          * 
          * @return builder
          * 
@@ -204,7 +210,9 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param aggregateCompliancePackName The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+         * @param aggregateCompliancePackName The name of compliance package name.
+         * 
+         * &gt; **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
          * 
          * @return builder
          * 
@@ -214,7 +222,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param aggregatorCompliancePackId The ID of the compliance package.
+         * @param aggregatorCompliancePackId (String) The ID of the compliance package.
          * 
          * @return builder
          * 
@@ -225,7 +233,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param aggregatorCompliancePackId The ID of the compliance package.
+         * @param aggregatorCompliancePackId (String) The ID of the compliance package.
          * 
          * @return builder
          * 
@@ -277,7 +285,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configRuleIds A list of Config Rule IDs. See `configRuleIds` below.
+         * @param configRuleIds A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
          * 
          * @return builder
          * 
@@ -288,7 +296,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configRuleIds A list of Config Rule IDs. See `configRuleIds` below.
+         * @param configRuleIds A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
          * 
          * @return builder
          * 
@@ -298,7 +306,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configRuleIds A list of Config Rule IDs. See `configRuleIds` below.
+         * @param configRuleIds A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
          * 
          * @return builder
          * 
@@ -308,7 +316,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configRules A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+         * @param configRules A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
          * 
          * @return builder
          * 
@@ -322,7 +330,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configRules A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+         * @param configRules A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
          * 
          * @return builder
          * 
@@ -335,7 +343,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configRules A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+         * @param configRules A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
          * 
          * @return builder
          * 
@@ -390,7 +398,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the Aggregate Compliance Pack.
+         * @param status (String) The status of the Aggregate Compliance Pack.
          * 
          * @return builder
          * 
@@ -401,7 +409,7 @@ public final class AggregateCompliancePackState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the Aggregate Compliance Pack.
+         * @param status (String) The status of the Aggregate Compliance Pack.
          * 
          * @return builder
          * 

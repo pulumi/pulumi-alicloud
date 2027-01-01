@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.140.0+.
+ * > **NOTE:** Available since v1.140.0.
  *
  * ## Example Usage
  *
@@ -74,14 +74,23 @@ export interface GetTrafficMirrorFilterEgressRulesResult {
     readonly id: string;
     readonly ids: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Vpc Traffic Mirror Filter Egress Rules.
+     */
     readonly rules: outputs.vpc.GetTrafficMirrorFilterEgressRulesRule[];
+    /**
+     * (String) The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
+     */
     readonly status?: string;
+    /**
+     * (String) The ID of the filter associated with the outbound rule.
+     */
     readonly trafficMirrorFilterId: string;
 }
 /**
  * This data source provides the Vpc Traffic Mirror Filter Egress Rules of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.140.0+.
+ * > **NOTE:** Available since v1.140.0.
  *
  * ## Example Usage
  *

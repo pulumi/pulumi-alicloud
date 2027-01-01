@@ -18,14 +18,14 @@ public final class HAVipArgs extends com.pulumi.resources.ResourceArgs {
     public static final HAVipArgs Empty = new HAVipArgs();
 
     /**
-     * The description of the HaVip instance.
+     * The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the HaVip instance.
+     * @return The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -114,14 +114,14 @@ public final class HAVipArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The vswitchId of the HaVip, the field can&#39;t be changed.
+     * The `vswitchId` of the HaVip, the field can&#39;t be changed.
      * 
      */
     @Import(name="vswitchId", required=true)
     private Output<String> vswitchId;
 
     /**
-     * @return The vswitchId of the HaVip, the field can&#39;t be changed.
+     * @return The `vswitchId` of the HaVip, the field can&#39;t be changed.
      * 
      */
     public Output<String> vswitchId() {
@@ -159,7 +159,7 @@ public final class HAVipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the HaVip instance.
+         * @param description The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class HAVipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the HaVip instance.
+         * @param description The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class HAVipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The vswitchId of the HaVip, the field can&#39;t be changed.
+         * @param vswitchId The `vswitchId` of the HaVip, the field can&#39;t be changed.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class HAVipArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The vswitchId of the HaVip, the field can&#39;t be changed.
+         * @param vswitchId The `vswitchId` of the HaVip, the field can&#39;t be changed.
          * 
          * @return builder
          * 

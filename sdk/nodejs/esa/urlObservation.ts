@@ -89,7 +89,7 @@ export class UrlObservation extends pulumi.CustomResource {
     }
 
     /**
-     * Config Id
+     * (Int) Config Id
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -148,7 +148,7 @@ export class UrlObservation extends pulumi.CustomResource {
  */
 export interface UrlObservationState {
     /**
-     * Config Id
+     * (Int) Config Id
      */
     configId?: pulumi.Input<number | undefined>;
     /**

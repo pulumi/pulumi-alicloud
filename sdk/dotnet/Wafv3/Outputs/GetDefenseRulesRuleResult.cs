@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigResult> Configs;
         /// <summary>
-        /// Sources of protection.
+        /// (String) Sources of protection.
         /// </summary>
         public readonly string DefenseOrigin;
         /// <summary>
-        /// The WAF protection scenario to be created.
+        /// (String) The WAF protection scenario to be created.
         /// </summary>
         public readonly string DefenseScene;
         /// <summary>
@@ -30,31 +30,31 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly string DefenseType;
         /// <summary>
-        /// The modification time of the protection rule.
+        /// (String) The modification time of the protection rule.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The protection object corresponding to the rule to be queried.
+        /// (String) The protection object corresponding to the rule to be queried.
         /// </summary>
         public readonly string Resource;
         /// <summary>
-        /// The protection rule ID.
+        /// (String) The ID of the core Web protection rule.
         /// </summary>
         public readonly int RuleId;
         /// <summary>
-        /// The rule name.
+        /// (String) The rule name.
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// Protection rule status.
+        /// (Int) The status of Web core protection rules.
         /// </summary>
         public readonly int RuleStatus;
         /// <summary>
-        /// The protection template ID of the protection rule to be created.
+        /// (Int) The protection template ID of the protection rule to be created.
         /// </summary>
         public readonly int TemplateId;
 

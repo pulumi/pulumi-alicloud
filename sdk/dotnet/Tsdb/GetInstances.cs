@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Tsdb
         /// <summary>
         /// This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.112.0+.
+        /// &gt; **NOTE:** Available since v1.112.0.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Tsdb
         /// <summary>
         /// This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.112.0+.
+        /// &gt; **NOTE:** Available since v1.112.0.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Tsdb
         /// <summary>
         /// This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.112.0+.
+        /// &gt; **NOTE:** Available since v1.112.0.
         /// 
         /// ## Example Usage
         /// 
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Tsdb
         public bool? EnableDetails { get; set; }
 
         /// <summary>
-        /// The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `TsdbInfluxdb`, `TsdbTsdb`.
         /// </summary>
         [Input("engineType")]
         public string? EngineType { get; set; }
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.Tsdb
         public string? QueryStr { get; set; }
 
         /// <summary>
-        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<bool>? EnableDetails { get; set; }
 
         /// <summary>
-        /// The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `TsdbInfluxdb`, `TsdbTsdb`.
         /// </summary>
         [Input("engineType")]
         public Input<string>? EngineType { get; set; }
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.Tsdb
         public Input<string>? QueryStr { get; set; }
 
         /// <summary>
-        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -248,15 +248,24 @@ namespace Pulumi.AliCloud.Tsdb
     {
         public readonly string? AppKey;
         public readonly bool? EnableDetails;
+        /// <summary>
+        /// (String) The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// </summary>
         public readonly string? EngineType;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of TSDB Instances.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
         public readonly string? QueryStr;
+        /// <summary>
+        /// (String) Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+        /// </summary>
         public readonly string? Status;
         public readonly string? StatusList;
 

@@ -63,7 +63,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter(name="associateType")
     def associate_type(self) -> Optional[_builtins.str]:
         """
-        The binding type of the routing table.
+        (String) The binding type of the routing table.
         """
         return pulumi.get(self, "associate_type")
 
@@ -79,7 +79,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of routing table IDs.
+        (List) A list of routing table IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -87,7 +87,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of routing table names.
+        (List) A list of routing table names.
         """
         return pulumi.get(self, "names")
 
@@ -95,7 +95,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter(name="networkId")
     def network_id(self) -> Optional[_builtins.str]:
         """
-        The network ID.
+        (String) The network ID.
         """
         return pulumi.get(self, "network_id")
 
@@ -108,7 +108,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the routing table.
+        (String) The ID of the routing table.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -116,7 +116,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter(name="routeTableName")
     def route_table_name(self) -> Optional[_builtins.str]:
         """
-        The name of the routing table.
+        (String) The name of the routing table.
         """
         return pulumi.get(self, "route_table_name")
 
@@ -124,7 +124,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter(name="routeTableType")
     def route_table_type(self) -> Optional[_builtins.str]:
         """
-        The type of the routing table.
+        (String) The type of the routing table.
         """
         return pulumi.get(self, "route_table_type")
 
@@ -132,7 +132,7 @@ class GetNetworkRouteTablesResult:
     @pulumi.getter
     def tables(self) -> Sequence['outputs.GetNetworkRouteTablesTableResult']:
         """
-        A list of routing tables. Each element contains the following attributes:
+        A list of routing tables.
         """
         return pulumi.get(self, "tables")
 
@@ -196,12 +196,16 @@ def get_network_route_tables(associate_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str associate_type: The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+    :param _builtins.str associate_type: The binding type of the routing table. Supported values:
+           - `VSwitch`: VSwitch.
+           - `Gateway`: Gateway.
     :param _builtins.str network_id: The network ID.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str route_table_id: The ID of the routing table.
     :param _builtins.str route_table_name: The name of the routing table.
-    :param _builtins.str route_table_type: The type of the routing table. Value: `Custom`, `System`.
+    :param _builtins.str route_table_type: The type of the routing table. Supported values:
+           - `Custom`: Custom.
+           - `System`: System.
     """
     __args__ = dict()
     __args__['associateType'] = associate_type
@@ -265,12 +269,16 @@ def get_network_route_tables_output(associate_type: pulumi.Input[Optional[_built
     ```
 
 
-    :param _builtins.str associate_type: The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+    :param _builtins.str associate_type: The binding type of the routing table. Supported values:
+           - `VSwitch`: VSwitch.
+           - `Gateway`: Gateway.
     :param _builtins.str network_id: The network ID.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str route_table_id: The ID of the routing table.
     :param _builtins.str route_table_name: The name of the routing table.
-    :param _builtins.str route_table_type: The type of the routing table. Value: `Custom`, `System`.
+    :param _builtins.str route_table_type: The type of the routing table. Supported values:
+           - `Custom`: Custom.
+           - `System`: System.
     """
     __args__ = dict()
     __args__['associateType'] = associate_type

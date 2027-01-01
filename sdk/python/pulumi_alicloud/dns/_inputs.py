@@ -174,7 +174,9 @@ class AddressPoolAddressArgsDict(TypedDict):
     """
     lba_weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The weight of the address. **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
+    The weight of the address.
+
+    > **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
     """
     remark: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -195,7 +197,9 @@ class AddressPoolAddressArgs:
                * `LineCodes`: List of home lineCodes.
                * `lineCodeRectifyType`: The rectification type of the line code. Default value: `AUTO`. Valid values: `NO_NEED`: no need for rectification. `RECTIFIED`: rectified. `AUTO`: automatic rectification.
         :param pulumi.Input[_builtins.str] mode: The type of the address. Valid values:`SMART`, `ONLINE` and `OFFLINE`.
-        :param pulumi.Input[_builtins.int] lba_weight: The weight of the address. **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
+        :param pulumi.Input[_builtins.int] lba_weight: The weight of the address.
+               
+               > **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
         :param pulumi.Input[_builtins.str] remark: The description of the address.
         """
         pulumi.set(__self__, "address", address)
@@ -248,7 +252,9 @@ class AddressPoolAddressArgs:
     @pulumi.getter(name="lbaWeight")
     def lba_weight(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The weight of the address. **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
+        The weight of the address.
+
+        > **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
         """
         return pulumi.get(self, "lba_weight")
 

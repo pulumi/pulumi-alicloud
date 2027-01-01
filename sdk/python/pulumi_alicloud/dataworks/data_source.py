@@ -136,15 +136,15 @@ class _DataSourceState:
 
         :param pulumi.Input[_builtins.str] connection_properties: Data source connection configuration information, including the connection address, access identity, and environment information. The data source environment EnvType information is a member property of this object, including DEV (Development Environment) and PROD (production environment). The value of EnvType is not case-sensitive.
         :param pulumi.Input[_builtins.str] connection_properties_mode: The configuration mode of the data source. Different types of data sources have different configuration modes. For example, MySQL data sources support UrlMode and InstanceMode.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] create_user: Creator of the data source
-        :param pulumi.Input[_builtins.int] data_source_id: The first ID of the resource
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_user: (String) Creator of the data source
+        :param pulumi.Input[_builtins.int] data_source_id: (Int) The first ID of the resource
         :param pulumi.Input[_builtins.str] data_source_name: The data source name. The name of a data source in a specific environment (development environment or production environment) is unique in a project.
         :param pulumi.Input[_builtins.str] description: Description of the data source
-        :param pulumi.Input[_builtins.int] modify_time: Modification time
-        :param pulumi.Input[_builtins.str] modify_user: Modifier of the data source
+        :param pulumi.Input[_builtins.int] modify_time: (Int) Modification time
+        :param pulumi.Input[_builtins.str] modify_user: (String) Modifier of the data source
         :param pulumi.Input[_builtins.int] project_id: The ID of the project to which the data source belongs.
-        :param pulumi.Input[_builtins.str] qualified_name: Business Unique Key of Data Source
+        :param pulumi.Input[_builtins.str] qualified_name: (String) Business Unique Key of Data Source
         :param pulumi.Input[_builtins.str] type: The type of data source. For a list of data source types, see the values listed in the API documentation.
         """
         if connection_properties is not None:
@@ -200,7 +200,7 @@ class _DataSourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time of the resource
+        (Int) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -212,7 +212,7 @@ class _DataSourceState:
     @pulumi.getter(name="createUser")
     def create_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creator of the data source
+        (String) Creator of the data source
         """
         return pulumi.get(self, "create_user")
 
@@ -224,7 +224,7 @@ class _DataSourceState:
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The first ID of the resource
+        (Int) The first ID of the resource
         """
         return pulumi.get(self, "data_source_id")
 
@@ -260,7 +260,7 @@ class _DataSourceState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Modification time
+        (Int) Modification time
         """
         return pulumi.get(self, "modify_time")
 
@@ -272,7 +272,7 @@ class _DataSourceState:
     @pulumi.getter(name="modifyUser")
     def modify_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Modifier of the data source
+        (String) Modifier of the data source
         """
         return pulumi.get(self, "modify_user")
 
@@ -296,7 +296,7 @@ class _DataSourceState:
     @pulumi.getter(name="qualifiedName")
     def qualified_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Business Unique Key of Data Source
+        (String) Business Unique Key of Data Source
         """
         return pulumi.get(self, "qualified_name")
 
@@ -568,15 +568,15 @@ class DataSource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_properties: Data source connection configuration information, including the connection address, access identity, and environment information. The data source environment EnvType information is a member property of this object, including DEV (Development Environment) and PROD (production environment). The value of EnvType is not case-sensitive.
         :param pulumi.Input[_builtins.str] connection_properties_mode: The configuration mode of the data source. Different types of data sources have different configuration modes. For example, MySQL data sources support UrlMode and InstanceMode.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] create_user: Creator of the data source
-        :param pulumi.Input[_builtins.int] data_source_id: The first ID of the resource
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_user: (String) Creator of the data source
+        :param pulumi.Input[_builtins.int] data_source_id: (Int) The first ID of the resource
         :param pulumi.Input[_builtins.str] data_source_name: The data source name. The name of a data source in a specific environment (development environment or production environment) is unique in a project.
         :param pulumi.Input[_builtins.str] description: Description of the data source
-        :param pulumi.Input[_builtins.int] modify_time: Modification time
-        :param pulumi.Input[_builtins.str] modify_user: Modifier of the data source
+        :param pulumi.Input[_builtins.int] modify_time: (Int) Modification time
+        :param pulumi.Input[_builtins.str] modify_user: (String) Modifier of the data source
         :param pulumi.Input[_builtins.int] project_id: The ID of the project to which the data source belongs.
-        :param pulumi.Input[_builtins.str] qualified_name: Business Unique Key of Data Source
+        :param pulumi.Input[_builtins.str] qualified_name: (String) Business Unique Key of Data Source
         :param pulumi.Input[_builtins.str] type: The type of data source. For a list of data source types, see the values listed in the API documentation.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -647,7 +647,7 @@ class DataSource(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time of the resource
+        (Int) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -655,7 +655,7 @@ class DataSource(pulumi.CustomResource):
     @pulumi.getter(name="createUser")
     def create_user(self) -> pulumi.Output[_builtins.str]:
         """
-        Creator of the data source
+        (String) Creator of the data source
         """
         return pulumi.get(self, "create_user")
 
@@ -663,7 +663,7 @@ class DataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The first ID of the resource
+        (Int) The first ID of the resource
         """
         return pulumi.get(self, "data_source_id")
 
@@ -687,7 +687,7 @@ class DataSource(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Modification time
+        (Int) Modification time
         """
         return pulumi.get(self, "modify_time")
 
@@ -695,7 +695,7 @@ class DataSource(pulumi.CustomResource):
     @pulumi.getter(name="modifyUser")
     def modify_user(self) -> pulumi.Output[_builtins.str]:
         """
-        Modifier of the data source
+        (String) Modifier of the data source
         """
         return pulumi.get(self, "modify_user")
 
@@ -711,7 +711,7 @@ class DataSource(pulumi.CustomResource):
     @pulumi.getter(name="qualifiedName")
     def qualified_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Business Unique Key of Data Source
+        (String) Business Unique Key of Data Source
         """
         return pulumi.get(self, "qualified_name")
 

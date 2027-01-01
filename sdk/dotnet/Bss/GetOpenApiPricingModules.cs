@@ -116,6 +116,10 @@ namespace Pulumi.AliCloud.Bss
     {
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of Price Module IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
@@ -147,9 +151,9 @@ namespace Pulumi.AliCloud.Bss
         public string? ProductType { get; set; }
 
         /// <summary>
-        /// Subscription type. Value:
-        /// * Subscription: Prepaid.
-        /// * PayAsYouGo: postpaid.
+        /// Subscription type. Supported values:
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`: Postpaid.
         /// </summary>
         [Input("subscriptionType", required: true)]
         public string SubscriptionType { get; set; } = null!;
@@ -164,6 +168,10 @@ namespace Pulumi.AliCloud.Bss
     {
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of Price Module IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
@@ -195,9 +203,9 @@ namespace Pulumi.AliCloud.Bss
         public Input<string>? ProductType { get; set; }
 
         /// <summary>
-        /// Subscription type. Value:
-        /// * Subscription: Prepaid.
-        /// * PayAsYouGo: postpaid.
+        /// Subscription type. Supported values:
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`: Postpaid.
         /// </summary>
         [Input("subscriptionType", required: true)]
         public Input<string> SubscriptionType { get; set; } = null!;
@@ -218,17 +226,26 @@ namespace Pulumi.AliCloud.Bss
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Pricing Module Entries. Each element contains the following attributes:
+        /// A list of Pricing Module Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOpenApiPricingModulesModuleResult> Modules;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Pricing Modules.
+        /// (List) A list of name of Pricing Modules.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The product code.
+        /// </summary>
         public readonly string ProductCode;
+        /// <summary>
+        /// (String) The product type.
+        /// </summary>
         public readonly string? ProductType;
+        /// <summary>
+        /// (String) The subscription type.
+        /// </summary>
         public readonly string SubscriptionType;
 
         [OutputConstructor]

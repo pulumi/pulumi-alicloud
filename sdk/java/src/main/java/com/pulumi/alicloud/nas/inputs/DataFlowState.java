@@ -18,14 +18,14 @@ public final class DataFlowState extends com.pulumi.resources.ResourceArgs {
     public static final DataFlowState Empty = new DataFlowState();
 
     /**
-     * The ID of the Data flow.
+     * (String) The ID of the Data flow.
      * 
      */
     @Import(name="dataFlowId")
     private @Nullable Output<String> dataFlowId;
 
     /**
-     * @return The ID of the Data flow.
+     * @return (String) The ID of the Data flow.
      * 
      */
     public Optional<Output<String>> dataFlowId() {
@@ -148,14 +148,18 @@ public final class DataFlowState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     * 
+     * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      * 
      */
     @Import(name="throughput")
     private @Nullable Output<Integer> throughput;
 
     /**
-     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     * 
+     * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      * 
      */
     public Optional<Output<Integer>> throughput() {
@@ -195,7 +199,7 @@ public final class DataFlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataFlowId The ID of the Data flow.
+         * @param dataFlowId (String) The ID of the Data flow.
          * 
          * @return builder
          * 
@@ -206,7 +210,7 @@ public final class DataFlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataFlowId The ID of the Data flow.
+         * @param dataFlowId (String) The ID of the Data flow.
          * 
          * @return builder
          * 
@@ -373,7 +377,9 @@ public final class DataFlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+         * 
+         * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
          * 
          * @return builder
          * 
@@ -384,7 +390,9 @@ public final class DataFlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+         * 
+         * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
          * 
          * @return builder
          * 

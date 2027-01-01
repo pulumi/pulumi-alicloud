@@ -67,19 +67,23 @@ import (
 type Acl struct {
 	pulumi.CustomResourceState
 
-	// The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
+	// The entries of the Acl. See `aclEntries` below.
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
 	//
 	// Deprecated: Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`.
 	AclEntries AclAclEntryArrayOutput `pulumi:"aclEntries"`
-	// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+	// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	AclName pulumi.StringPtrOutput `pulumi:"aclName"`
 	// The IP version. Valid values: `IPv4` and `IPv6`.
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
 	// The dry run.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -118,38 +122,46 @@ func GetAcl(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Acl resources.
 type aclState struct {
-	// The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
+	// The entries of the Acl. See `aclEntries` below.
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
 	//
 	// Deprecated: Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`.
 	AclEntries []AclAclEntry `pulumi:"aclEntries"`
-	// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+	// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	AclName *string `pulumi:"aclName"`
 	// The IP version. Valid values: `IPv4` and `IPv6`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// The dry run.
 	DryRun *bool `pulumi:"dryRun"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type AclState struct {
-	// The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
+	// The entries of the Acl. See `aclEntries` below.
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
 	//
 	// Deprecated: Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`.
 	AclEntries AclAclEntryArrayInput
-	// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+	// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	AclName pulumi.StringPtrInput
 	// The IP version. Valid values: `IPv4` and `IPv6`.
 	AddressIpVersion pulumi.StringPtrInput
 	// The dry run.
 	DryRun pulumi.BoolPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -166,17 +178,21 @@ func AclExists(ctx *pulumi.Context,
 }
 
 type aclArgs struct {
-	// The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
+	// The entries of the Acl. See `aclEntries` below.
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
 	//
 	// Deprecated: Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`.
 	AclEntries []AclAclEntry `pulumi:"aclEntries"`
-	// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+	// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	AclName *string `pulumi:"aclName"`
 	// The IP version. Valid values: `IPv4` and `IPv6`.
 	AddressIpVersion string `pulumi:"addressIpVersion"`
 	// The dry run.
 	DryRun *bool `pulumi:"dryRun"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -184,17 +200,21 @@ type aclArgs struct {
 
 // The set of arguments for constructing a Acl resource.
 type AclArgs struct {
-	// The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
+	// The entries of the Acl. See `aclEntries` below.
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
 	//
 	// Deprecated: Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`.
 	AclEntries AclAclEntryArrayInput
-	// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+	// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	AclName pulumi.StringPtrInput
 	// The IP version. Valid values: `IPv4` and `IPv6`.
 	AddressIpVersion pulumi.StringInput
 	// The dry run.
 	DryRun pulumi.BoolPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -287,14 +307,16 @@ func (o AclOutput) ToAclOutputWithContext(ctx context.Context) AclOutput {
 	return o
 }
 
-// The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
+// The entries of the Acl. See `aclEntries` below.
+//
+// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`."
 //
 // Deprecated: Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `ga.AclEntryAttachment`.
 func (o AclOutput) AclEntries() AclAclEntryArrayOutput {
 	return o.ApplyT(func(v *Acl) AclAclEntryArrayOutput { return v.AclEntries }).(AclAclEntryArrayOutput)
 }
 
-// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 func (o AclOutput) AclName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Acl) pulumi.StringPtrOutput { return v.AclName }).(pulumi.StringPtrOutput)
 }
@@ -309,12 +331,14 @@ func (o AclOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Acl) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// The ID of the resource group.
+//
+// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 func (o AclOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Acl) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o AclOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Acl) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

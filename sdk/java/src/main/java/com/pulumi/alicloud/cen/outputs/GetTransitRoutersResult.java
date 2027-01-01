@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRoutersResult {
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private String cenId;
@@ -27,31 +27,31 @@ public final class GetTransitRoutersResult {
     private @Nullable List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of  CEN Transit Routers names.
+     * @return (List) A list of  CEN Transit Routers names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the transit router attachment.
+     * @return (String) The status of the transit router attachment.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     private @Nullable String transitRouterId;
     private @Nullable List<String> transitRouterIds;
     /**
-     * @return A list of CEN Transit Routers. Each element contains the following attributes:
+     * @return A list of CEN Transit Routers.
      * 
      */
     private List<GetTransitRoutersTransitRouter> transitRouters;
 
     private GetTransitRoutersResult() {}
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public String cenId() {
@@ -71,7 +71,7 @@ public final class GetTransitRoutersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of  CEN Transit Routers names.
+     * @return (List) A list of  CEN Transit Routers names.
      * 
      */
     public List<String> names() {
@@ -81,14 +81,14 @@ public final class GetTransitRoutersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the transit router attachment.
+     * @return (String) The status of the transit router attachment.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     public Optional<String> transitRouterId() {
@@ -98,7 +98,7 @@ public final class GetTransitRoutersResult {
         return this.transitRouterIds == null ? List.of() : this.transitRouterIds;
     }
     /**
-     * @return A list of CEN Transit Routers. Each element contains the following attributes:
+     * @return A list of CEN Transit Routers.
      * 
      */
     public List<GetTransitRoutersTransitRouter> transitRouters() {

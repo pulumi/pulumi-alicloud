@@ -23,6 +23,7 @@ class RoutineArgs:
                  code_description: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_env: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_assets: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Routine resource.
@@ -31,6 +32,7 @@ class RoutineArgs:
         :param pulumi.Input[_builtins.str] code_description: The description attached to the committed code version.
         :param pulumi.Input[_builtins.str] deploy_env: The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
         :param pulumi.Input[_builtins.str] description: The description of the routine.
+        :param pulumi.Input[_builtins.bool] has_assets: Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: Routine Name, which must be unique in the same account.
         """
         if code is not None:
@@ -41,6 +43,8 @@ class RoutineArgs:
             pulumi.set(__self__, "deploy_env", deploy_env)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if has_assets is not None:
+            pulumi.set(__self__, "has_assets", has_assets)
         if name is not None:
             pulumi.set(__self__, "name", name)
 
@@ -93,6 +97,18 @@ class RoutineArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="hasAssets")
+    def has_assets(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        """
+        return pulumi.get(self, "has_assets")
+
+    @has_assets.setter
+    def has_assets(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "has_assets", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -113,6 +129,7 @@ class _RoutineState:
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_env: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_assets: pulumi.Input[Optional[_builtins.bool]] = None,
                  latest_code_version: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -120,10 +137,11 @@ class _RoutineState:
 
         :param pulumi.Input[_builtins.str] code: The JavaScript source code of the routine. When set or changed, the code is uploaded as a new staging version and then committed into a formal code version. To manage the code from a local file, use the Terraform built-in `file()` function, e.g. `code = file("index.js")`.
         :param pulumi.Input[_builtins.str] code_description: The description attached to the committed code version.
-        :param pulumi.Input[_builtins.str] create_time: The time when the routine was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the routine was created.
         :param pulumi.Input[_builtins.str] deploy_env: The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
         :param pulumi.Input[_builtins.str] description: The description of the routine.
-        :param pulumi.Input[_builtins.str] latest_code_version: The most recent committed code version of the routine.
+        :param pulumi.Input[_builtins.bool] has_assets: Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] latest_code_version: (String) The most recent committed code version of the routine.
         :param pulumi.Input[_builtins.str] name: Routine Name, which must be unique in the same account.
         """
         if code is not None:
@@ -136,6 +154,8 @@ class _RoutineState:
             pulumi.set(__self__, "deploy_env", deploy_env)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if has_assets is not None:
+            pulumi.set(__self__, "has_assets", has_assets)
         if latest_code_version is not None:
             pulumi.set(__self__, "latest_code_version", latest_code_version)
         if name is not None:
@@ -169,7 +189,7 @@ class _RoutineState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the routine was created.
+        (String) The time when the routine was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -202,10 +222,22 @@ class _RoutineState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="hasAssets")
+    def has_assets(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        """
+        return pulumi.get(self, "has_assets")
+
+    @has_assets.setter
+    def has_assets(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "has_assets", value)
+
+    @_builtins.property
     @pulumi.getter(name="latestCodeVersion")
     def latest_code_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The most recent committed code version of the routine.
+        (String) The most recent committed code version of the routine.
         """
         return pulumi.get(self, "latest_code_version")
 
@@ -236,6 +268,7 @@ class Routine(pulumi.CustomResource):
                  code_description: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_env: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_assets: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -282,6 +315,7 @@ class Routine(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] code_description: The description attached to the committed code version.
         :param pulumi.Input[_builtins.str] deploy_env: The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
         :param pulumi.Input[_builtins.str] description: The description of the routine.
+        :param pulumi.Input[_builtins.bool] has_assets: Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: Routine Name, which must be unique in the same account.
         """
         ...
@@ -347,6 +381,7 @@ class Routine(pulumi.CustomResource):
                  code_description: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_env: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_assets: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -361,6 +396,7 @@ class Routine(pulumi.CustomResource):
             __props__.__dict__["code_description"] = code_description
             __props__.__dict__["deploy_env"] = deploy_env
             __props__.__dict__["description"] = description
+            __props__.__dict__["has_assets"] = has_assets
             __props__.__dict__["name"] = name
             __props__.__dict__["create_time"] = None
             __props__.__dict__["latest_code_version"] = None
@@ -379,6 +415,7 @@ class Routine(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             deploy_env: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            has_assets: pulumi.Input[Optional[_builtins.bool]] = None,
             latest_code_version: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Routine':
         """
@@ -390,10 +427,11 @@ class Routine(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] code: The JavaScript source code of the routine. When set or changed, the code is uploaded as a new staging version and then committed into a formal code version. To manage the code from a local file, use the Terraform built-in `file()` function, e.g. `code = file("index.js")`.
         :param pulumi.Input[_builtins.str] code_description: The description attached to the committed code version.
-        :param pulumi.Input[_builtins.str] create_time: The time when the routine was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the routine was created.
         :param pulumi.Input[_builtins.str] deploy_env: The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
         :param pulumi.Input[_builtins.str] description: The description of the routine.
-        :param pulumi.Input[_builtins.str] latest_code_version: The most recent committed code version of the routine.
+        :param pulumi.Input[_builtins.bool] has_assets: Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] latest_code_version: (String) The most recent committed code version of the routine.
         :param pulumi.Input[_builtins.str] name: Routine Name, which must be unique in the same account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -405,6 +443,7 @@ class Routine(pulumi.CustomResource):
         __props__.__dict__["create_time"] = create_time
         __props__.__dict__["deploy_env"] = deploy_env
         __props__.__dict__["description"] = description
+        __props__.__dict__["has_assets"] = has_assets
         __props__.__dict__["latest_code_version"] = latest_code_version
         __props__.__dict__["name"] = name
         return Routine(resource_name, opts=opts, __props__=__props__)
@@ -417,6 +456,7 @@ class Routine(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             deploy_env: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            has_assets: pulumi.Input[Optional[_builtins.bool]] = None,
             latest_code_version: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -425,6 +465,7 @@ class Routine(pulumi.CustomResource):
         __props__["createTime"] = create_time
         __props__["deployEnv"] = deploy_env
         __props__["description"] = description
+        __props__["hasAssets"] = has_assets
         __props__["latestCodeVersion"] = latest_code_version
         __props__["name"] = name
         return pulumi.runtime.exists_resource(None, 'alicloud:esa/routine:Routine', id, __props__, opts or pulumi.ResourceOptions())
@@ -449,7 +490,7 @@ class Routine(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the routine was created.
+        (String) The time when the routine was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -470,10 +511,18 @@ class Routine(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="hasAssets")
+    def has_assets(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        """
+        return pulumi.get(self, "has_assets")
+
+    @_builtins.property
     @pulumi.getter(name="latestCodeVersion")
     def latest_code_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The most recent committed code version of the routine.
+        (String) The most recent committed code version of the routine.
         """
         return pulumi.get(self, "latest_code_version")
 

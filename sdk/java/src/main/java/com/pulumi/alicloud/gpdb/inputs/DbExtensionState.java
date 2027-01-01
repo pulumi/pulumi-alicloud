@@ -17,14 +17,14 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
     public static final DbExtensionState Empty = new DbExtensionState();
 
     /**
-     * Plug-in current version.
+     * (String) Plug-in current version.
      * 
      */
     @Import(name="currentVersion")
     private @Nullable Output<String> currentVersion;
 
     /**
-     * @return Plug-in current version.
+     * @return (String) Plug-in current version.
      * 
      */
     public Optional<Output<String>> currentVersion() {
@@ -66,14 +66,14 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Plug-in description.
+     * (String) Plug-in description.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Plug-in description.
+     * @return (String) Plug-in description.
      * 
      */
     public Optional<Output<String>> description() {
@@ -81,14 +81,14 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Plug-in id.
+     * (String) Plug-in id.
      * 
      */
     @Import(name="extensionId")
     private @Nullable Output<String> extensionId;
 
     /**
-     * @return Plug-in id.
+     * @return (String) Plug-in id.
      * 
      */
     public Optional<Output<String>> extensionId() {
@@ -111,14 +111,14 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the instance needs to be restarted for installation.
+     * (Bool) Whether the instance needs to be restarted for installation.
      * 
      */
     @Import(name="isInstallNeedRestart")
     private @Nullable Output<Boolean> isInstallNeedRestart;
 
     /**
-     * @return Whether the instance needs to be restarted for installation.
+     * @return (Bool) Whether the instance needs to be restarted for installation.
      * 
      */
     public Optional<Output<Boolean>> isInstallNeedRestart() {
@@ -141,14 +141,14 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Plug-in latest version.
+     * (String) Plug-in latest version.
      * 
      */
     @Import(name="latestVersion")
     private @Nullable Output<String> latestVersion;
 
     /**
-     * @return Plug-in latest version.
+     * @return (String) Plug-in latest version.
      * 
      */
     public Optional<Output<String>> latestVersion() {
@@ -156,14 +156,14 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the extension.
+     * (String) The status of the extension.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the extension.
+     * @return (String) The status of the extension.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +204,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param currentVersion Plug-in current version.
+         * @param currentVersion (String) Plug-in current version.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param currentVersion Plug-in current version.
+         * @param currentVersion (String) Plug-in current version.
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Plug-in description.
+         * @param description (String) Plug-in description.
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Plug-in description.
+         * @param description (String) Plug-in description.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param extensionId Plug-in id.
+         * @param extensionId (String) Plug-in id.
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param extensionId Plug-in id.
+         * @param extensionId (String) Plug-in id.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isInstallNeedRestart Whether the instance needs to be restarted for installation.
+         * @param isInstallNeedRestart (Bool) Whether the instance needs to be restarted for installation.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isInstallNeedRestart Whether the instance needs to be restarted for installation.
+         * @param isInstallNeedRestart (Bool) Whether the instance needs to be restarted for installation.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestVersion Plug-in latest version.
+         * @param latestVersion (String) Plug-in latest version.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestVersion Plug-in latest version.
+         * @param latestVersion (String) Plug-in latest version.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the extension.
+         * @param status (String) The status of the extension.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class DbExtensionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the extension.
+         * @param status (String) The status of the extension.
          * 
          * @return builder
          * 

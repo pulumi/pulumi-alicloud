@@ -123,7 +123,7 @@ export class JdbcDataSource extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -131,7 +131,7 @@ export class JdbcDataSource extends pulumi.CustomResource {
      */
     declare public readonly dataSourceDescription: pulumi.Output<string | undefined>;
     /**
-     * The data source ID.
+     * (String) The data source ID.
      */
     declare public /*out*/ readonly dataSourceId: pulumi.Output<string>;
     /**
@@ -139,7 +139,7 @@ export class JdbcDataSource extends pulumi.CustomResource {
      */
     declare public readonly dataSourceName: pulumi.Output<string | undefined>;
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      */
     declare public readonly dataSourceType: pulumi.Output<string | undefined>;
     /**
@@ -159,7 +159,7 @@ export class JdbcDataSource extends pulumi.CustomResource {
      */
     declare public readonly jdbcUserName: pulumi.Output<string>;
     /**
-     * Data Source Status
+     * (String) Data Source Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -215,7 +215,7 @@ export class JdbcDataSource extends pulumi.CustomResource {
  */
 export interface JdbcDataSourceState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface JdbcDataSourceState {
      */
     dataSourceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The data source ID.
+     * (String) The data source ID.
      */
     dataSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -231,7 +231,7 @@ export interface JdbcDataSourceState {
      */
     dataSourceName?: pulumi.Input<string | undefined>;
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      */
     dataSourceType?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +251,7 @@ export interface JdbcDataSourceState {
      */
     jdbcUserName?: pulumi.Input<string | undefined>;
     /**
-     * Data Source Status
+     * (String) Data Source Status
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -269,7 +269,7 @@ export interface JdbcDataSourceArgs {
      */
     dataSourceName?: pulumi.Input<string | undefined>;
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      */
     dataSourceType?: pulumi.Input<string | undefined>;
     /**

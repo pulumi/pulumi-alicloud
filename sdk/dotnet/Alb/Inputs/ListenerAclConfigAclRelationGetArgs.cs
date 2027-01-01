@@ -19,7 +19,13 @@ namespace Pulumi.AliCloud.Alb.Inputs
         public Input<string>? AclId { get; set; }
 
         /// <summary>
-        /// The Current IP Address of the Listened State
+        /// The current status of the listener. Supported values:
+        /// - `Provisioning`: Provisioning.
+        /// - `Running`: Running.
+        /// - `Configuring`: Configuring.
+        /// - `Stopped`: Stopped.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

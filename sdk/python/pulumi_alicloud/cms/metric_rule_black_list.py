@@ -35,7 +35,7 @@ class MetricRuleBlackListArgs:
         """
         The set of arguments for constructing a MetricRuleBlackList resource.
 
-        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instances: The list of instances of cloud services specified in the alert blacklist policy.
         :param pulumi.Input[_builtins.str] metric_rule_black_list_name: The name of the alert blacklist policy.
         :param pulumi.Input[_builtins.str] namespace: The data namespace of the cloud service.
@@ -45,7 +45,7 @@ class MetricRuleBlackListArgs:
         :param pulumi.Input[_builtins.bool] is_enable: The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
         :param pulumi.Input[Sequence[pulumi.Input['MetricRuleBlackListMetricArgs']]] metrics: Monitoring metrics in the instance. See `metrics` below.
         :param pulumi.Input[_builtins.str] scope_type: The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "instances", instances)
@@ -70,7 +70,7 @@ class MetricRuleBlackListArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[_builtins.str]:
         """
-        Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         """
         return pulumi.get(self, "category")
 
@@ -190,7 +190,7 @@ class MetricRuleBlackListArgs:
     @pulumi.getter(name="scopeValues")
     def scope_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         return pulumi.get(self, "scope_values")
 
@@ -219,20 +219,20 @@ class _MetricRuleBlackListState:
         """
         Input properties used for looking up and filtering MetricRuleBlackList resources.
 
-        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
-        :param pulumi.Input[_builtins.str] create_time: The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[_builtins.str] effective_time: The effective time range of the alert blacklist policy.
         :param pulumi.Input[_builtins.str] enable_end_time: The start timestamp of the alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[_builtins.str] enable_start_time: The end timestamp of the alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instances: The list of instances of cloud services specified in the alert blacklist policy.
         :param pulumi.Input[_builtins.bool] is_enable: The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
-        :param pulumi.Input[_builtins.str] metric_rule_black_list_id: The ID of the blacklist policy.
+        :param pulumi.Input[_builtins.str] metric_rule_black_list_id: (String) The ID of the blacklist policy.
         :param pulumi.Input[_builtins.str] metric_rule_black_list_name: The name of the alert blacklist policy.
         :param pulumi.Input[Sequence[pulumi.Input['MetricRuleBlackListMetricArgs']]] metrics: Monitoring metrics in the instance. See `metrics` below.
         :param pulumi.Input[_builtins.str] namespace: The data namespace of the cloud service.
         :param pulumi.Input[_builtins.str] scope_type: The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
-        :param pulumi.Input[_builtins.str] update_time: Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
+        :param pulumi.Input[_builtins.str] update_time: (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -267,7 +267,7 @@ class _MetricRuleBlackListState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         """
         return pulumi.get(self, "category")
 
@@ -279,7 +279,7 @@ class _MetricRuleBlackListState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -351,7 +351,7 @@ class _MetricRuleBlackListState:
     @pulumi.getter(name="metricRuleBlackListId")
     def metric_rule_black_list_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the blacklist policy.
+        (String) The ID of the blacklist policy.
         """
         return pulumi.get(self, "metric_rule_black_list_id")
 
@@ -411,7 +411,7 @@ class _MetricRuleBlackListState:
     @pulumi.getter(name="scopeValues")
     def scope_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         return pulumi.get(self, "scope_values")
 
@@ -423,7 +423,7 @@ class _MetricRuleBlackListState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+        (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "update_time")
 
@@ -518,7 +518,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         :param pulumi.Input[_builtins.str] effective_time: The effective time range of the alert blacklist policy.
         :param pulumi.Input[_builtins.str] enable_end_time: The start timestamp of the alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[_builtins.str] enable_start_time: The end timestamp of the alert blacklist policy.Unit: milliseconds.
@@ -528,7 +528,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['MetricRuleBlackListMetricArgs', 'MetricRuleBlackListMetricArgsDict', 'outputs.MetricRuleBlackListMetric']]]] metrics: Monitoring metrics in the instance. See `metrics` below.
         :param pulumi.Input[_builtins.str] namespace: The data namespace of the cloud service.
         :param pulumi.Input[_builtins.str] scope_type: The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         ...
     @overload
@@ -690,20 +690,20 @@ class MetricRuleBlackList(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
-        :param pulumi.Input[_builtins.str] create_time: The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[_builtins.str] effective_time: The effective time range of the alert blacklist policy.
         :param pulumi.Input[_builtins.str] enable_end_time: The start timestamp of the alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[_builtins.str] enable_start_time: The end timestamp of the alert blacklist policy.Unit: milliseconds.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instances: The list of instances of cloud services specified in the alert blacklist policy.
         :param pulumi.Input[_builtins.bool] is_enable: The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
-        :param pulumi.Input[_builtins.str] metric_rule_black_list_id: The ID of the blacklist policy.
+        :param pulumi.Input[_builtins.str] metric_rule_black_list_id: (String) The ID of the blacklist policy.
         :param pulumi.Input[_builtins.str] metric_rule_black_list_name: The name of the alert blacklist policy.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MetricRuleBlackListMetricArgs', 'MetricRuleBlackListMetricArgsDict', 'outputs.MetricRuleBlackListMetric']]]] metrics: Monitoring metrics in the instance. See `metrics` below.
         :param pulumi.Input[_builtins.str] namespace: The data namespace of the cloud service.
         :param pulumi.Input[_builtins.str] scope_type: The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
-        :param pulumi.Input[_builtins.str] update_time: Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
+        :param pulumi.Input[_builtins.str] update_time: (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -763,7 +763,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         """
         return pulumi.get(self, "category")
 
@@ -771,7 +771,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -819,7 +819,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
     @pulumi.getter(name="metricRuleBlackListId")
     def metric_rule_black_list_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the blacklist policy.
+        (String) The ID of the blacklist policy.
         """
         return pulumi.get(self, "metric_rule_black_list_id")
 
@@ -859,7 +859,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
     @pulumi.getter(name="scopeValues")
     def scope_values(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         return pulumi.get(self, "scope_values")
 
@@ -867,7 +867,7 @@ class MetricRuleBlackList(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+        (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "update_time")
 

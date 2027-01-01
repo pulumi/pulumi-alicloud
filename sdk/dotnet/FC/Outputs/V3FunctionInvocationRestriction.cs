@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly bool? Disable;
         /// <summary>
-        /// Last time the function was Updated
+        /// (String) Last modified time of invocation restriction
         /// </summary>
         public readonly string? LastModifiedTime;
         /// <summary>

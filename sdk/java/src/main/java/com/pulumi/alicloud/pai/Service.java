@@ -95,98 +95,144 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/service:Service")
 public class Service extends com.pulumi.resources.CustomResource {
     /**
-     * Creation time of the service
+     * (String) Creation time of the service
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time of the service
+     * @return (String) Creation time of the service
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Whether to enter the development mode.
+     * Specifies whether to enter development mode. Valid values: `true`, `false`.
      * 
      */
     @Export(name="develop", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> develop;
 
     /**
-     * @return Whether to enter the development mode.
+     * @return Specifies whether to enter development mode. Valid values: `true`, `false`.
      * 
      */
     public Output<Optional<String>> develop() {
         return Codegen.optional(this.develop);
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      * 
      */
     @Export(name="serviceConfig", refs={String.class}, tree="[0]")
     private Output<String> serviceConfig;
 
     /**
-     * @return Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * @return Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      * 
      */
     public Output<String> serviceConfig() {
         return this.serviceConfig;
     }
     /**
-     * Service Current Status.
+     * (String, Available since v2.1.0) Unique Service ID
+     * 
+     */
+    @Export(name="serviceUid", refs={String.class}, tree="[0]")
+    private Output<String> serviceUid;
+
+    /**
+     * @return (String, Available since v2.1.0) Unique Service ID
+     * 
+     */
+    public Output<String> serviceUid() {
+        return this.serviceUid;
+    }
+    /**
+     * The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Service Current Status.
+     * @return The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The tag of the resource.
+     * The custom label.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return The tag of the resource.
+     * @return The custom label.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * Workspace id
+     * The workspace ID.
      * 
      */
     @Export(name="workspaceId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> workspaceId;
 
     /**
-     * @return Workspace id
+     * @return The workspace ID.
      * 
      */
     public Output<Optional<String>> workspaceId() {

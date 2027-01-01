@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServiceMetricAlarmRulesResult {
     /**
-     * @return The monitoring dimensions for the specified resource.
+     * @return (String) The monitoring dimensions for the specified resource.
      * 
      */
     private @Nullable String dimensions;
@@ -27,45 +27,45 @@ public final class GetServiceMetricAlarmRulesResult {
      */
     private String id;
     /**
-     * @return A list of Metric Alarm Rule IDs.
+     * @return (List) A list of Metric Alarm Rule IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The ID of the alarm rule.
+     * @return (String) The ID of the alarm rule.
      * 
      */
     private @Nullable String metricAlarmRuleId;
     /**
-     * @return The name of the metric.
+     * @return (String) The name of the cloud service metric.
      * 
      */
     private @Nullable String metricName;
     /**
-     * @return The namespace of the cloud service metric data.
+     * @return (String) The namespace of the cloud service metric data.
      * 
      */
     private @Nullable String namespace;
     private @Nullable String outputFile;
     /**
-     * @return Alert rule name.
+     * @return (String) Alert rule name.
      * 
      */
     private @Nullable String ruleName;
     /**
-     * @return A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+     * @return A list of Metric Alarm Rule Entries.
      * 
      */
     private List<GetServiceMetricAlarmRulesRule> rules;
     /**
-     * @return The enabled status of the alarm rule.
+     * @return (Bool) The enabled status of the alarm rule.
      * 
      */
     private @Nullable Boolean status;
 
     private GetServiceMetricAlarmRulesResult() {}
     /**
-     * @return The monitoring dimensions for the specified resource.
+     * @return (String) The monitoring dimensions for the specified resource.
      * 
      */
     public Optional<String> dimensions() {
@@ -82,28 +82,28 @@ public final class GetServiceMetricAlarmRulesResult {
         return this.id;
     }
     /**
-     * @return A list of Metric Alarm Rule IDs.
+     * @return (List) A list of Metric Alarm Rule IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The ID of the alarm rule.
+     * @return (String) The ID of the alarm rule.
      * 
      */
     public Optional<String> metricAlarmRuleId() {
         return Optional.ofNullable(this.metricAlarmRuleId);
     }
     /**
-     * @return The name of the metric.
+     * @return (String) The name of the cloud service metric.
      * 
      */
     public Optional<String> metricName() {
         return Optional.ofNullable(this.metricName);
     }
     /**
-     * @return The namespace of the cloud service metric data.
+     * @return (String) The namespace of the cloud service metric data.
      * 
      */
     public Optional<String> namespace() {
@@ -113,21 +113,21 @@ public final class GetServiceMetricAlarmRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Alert rule name.
+     * @return (String) Alert rule name.
      * 
      */
     public Optional<String> ruleName() {
         return Optional.ofNullable(this.ruleName);
     }
     /**
-     * @return A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+     * @return A list of Metric Alarm Rule Entries.
      * 
      */
     public List<GetServiceMetricAlarmRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return The enabled status of the alarm rule.
+     * @return (Bool) The enabled status of the alarm rule.
      * 
      */
     public Optional<Boolean> status() {

@@ -13,41 +13,175 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDBAuditInstanceInstance {
+    /**
+     * @return (String) The instance&#39;s remark.
+     * 
+     */
     private String description;
+    /**
+     * @return (String) The instance&#39;s id.
+     * 
+     */
     private String id;
+    /**
+     * @return (String) The instance&#39;s status.
+     * 
+     */
     private String instanceStatus;
+    /**
+     * @return (String) The instance&#39;s license code.
+     * 
+     */
     private String licenseCode;
+    /**
+     * @return (String) The instance&#39;s private domain name.
+     * 
+     */
     private String privateDomain;
+    /**
+     * @return (Optional, String) The instance&#39;s public domain name.
+     * 
+     */
     private String publicDomain;
+    /**
+     * @return (Bool) The instance&#39;s public network access configuration.
+     * 
+     */
     private Boolean publicNetworkAccess;
+    /**
+     * @return A map of tags assigned to the dbaudit instance. It must be in the format:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .tags(Map.of("tagKey1", "tagValue1"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) The instance&#39;s vSwitch ID.
+     * 
+     */
     private String userVswitchId;
 
     private GetDBAuditInstanceInstance() {}
+    /**
+     * @return (String) The instance&#39;s remark.
+     * 
+     */
     public String description() {
         return this.description;
     }
+    /**
+     * @return (String) The instance&#39;s id.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) The instance&#39;s status.
+     * 
+     */
     public String instanceStatus() {
         return this.instanceStatus;
     }
+    /**
+     * @return (String) The instance&#39;s license code.
+     * 
+     */
     public String licenseCode() {
         return this.licenseCode;
     }
+    /**
+     * @return (String) The instance&#39;s private domain name.
+     * 
+     */
     public String privateDomain() {
         return this.privateDomain;
     }
+    /**
+     * @return (Optional, String) The instance&#39;s public domain name.
+     * 
+     */
     public String publicDomain() {
         return this.publicDomain;
     }
+    /**
+     * @return (Bool) The instance&#39;s public network access configuration.
+     * 
+     */
     public Boolean publicNetworkAccess() {
         return this.publicNetworkAccess;
     }
+    /**
+     * @return A map of tags assigned to the dbaudit instance. It must be in the format:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .tags(Map.of("tagKey1", "tagValue1"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) The instance&#39;s vSwitch ID.
+     * 
+     */
     public String userVswitchId() {
         return this.userVswitchId;
     }

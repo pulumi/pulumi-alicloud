@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Cassandra
         /// The `alicloud.cassandra.getClusters` data source provides a collection of Cassandra clusters available in Alicloud account.
         /// Filters support regular expression for the cluster name, ids or tags.
         /// 
-        /// &gt; **NOTE:**  Available in 1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// &gt; **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Cassandra
         /// The `alicloud.cassandra.getClusters` data source provides a collection of Cassandra clusters available in Alicloud account.
         /// Filters support regular expression for the cluster name, ids or tags.
         /// 
-        /// &gt; **NOTE:**  Available in 1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// &gt; **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
         /// 
@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Cassandra
         /// The `alicloud.cassandra.getClusters` data source provides a collection of Cassandra clusters available in Alicloud account.
         /// Filters support regular expression for the cluster name, ids or tags.
         /// 
-        /// &gt; **NOTE:**  Available in 1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// &gt; **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
         /// 
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Cassandra
     public sealed class GetClustersResult
     {
         /// <summary>
-        /// A list of Cassandra clusters. Its every element contains the following attributes:
+        /// A list of Cassandra clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterResult> Clusters;
         /// <summary>
@@ -201,17 +201,17 @@ namespace Pulumi.AliCloud.Cassandra
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The list of Cassandra cluster ids.
+        /// (List) The list of Cassandra cluster ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// The name list of Cassandra clusters.
+        /// (List) The name list of Cassandra clusters.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Optional, Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

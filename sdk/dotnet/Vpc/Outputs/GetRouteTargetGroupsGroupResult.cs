@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetRouteTargetGroupsGroupResult
     {
         /// <summary>
-        /// The configuration mode of the route target group.
+        /// (String) The configuration mode of the route target group.
         /// </summary>
         public readonly string ConfigMode;
         /// <summary>
-        /// The time when the route target group was created.
+        /// (String) The time when the route target group was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The region ID of the VPC to which the route target group belongs.
+        /// (String) The region ID of the VPC to which the route target group belongs.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The description of the route target group.
+        /// (String) The description of the route target group.
         /// </summary>
         public readonly string RouteTargetGroupDescription;
         /// <summary>
@@ -43,18 +43,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string RouteTargetGroupId;
         /// <summary>
-        /// The name of the route target group.
+        /// (String) The name of the route target group.
         /// </summary>
         public readonly string RouteTargetGroupName;
         /// <summary>
         /// The member list of the route target group.
         /// In active/standby mode, the following restrictions apply to route target group members:
+        /// 
         /// 1. The route target group must contain exactly two members.
         /// 2. The route target group members must belong to different zones. See `RouteTargetMemberList` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteTargetGroupsGroupRouteTargetMemberListResult> RouteTargetMemberLists;
         /// <summary>
-        /// The status of the route target group. Valid values: `Pending`, `Available`.
+        /// (String) The status of the route target group. Valid values: `Pending`, `Available`.
         /// </summary>
         public readonly string Status;
         /// <summary>

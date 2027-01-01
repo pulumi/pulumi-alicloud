@@ -100,11 +100,11 @@ class _NetworkState:
         Input properties used for looking up and filtering Network resources.
 
         :param pulumi.Input[_builtins.str] cidr_block: The network segment of the network. You can use the following network segments or a subset of them as the network segment: `10.0.0.0/8` (default), `172.16.0.0/12`, `192.168.0.0/16`.
-        :param pulumi.Input[_builtins.str] create_time: Creation time, timestamp (MS).
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time, timestamp (MS).
         :param pulumi.Input[_builtins.str] description: Description information.Rules:It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`. Example value: this is my first network.
         :param pulumi.Input[_builtins.str] ens_region_id: Ens node IDExample value: cn-beijing-telecom.
         :param pulumi.Input[_builtins.str] network_name: Name of the network instanceThe naming rules are as follows: 1. Length is 2~128 English or Chinese characters; 2. It must start with a large or small letter or Chinese, not with `http://` and `https://`; 3. Can contain numbers, colons (:), underscores (_), or dashes (-).
-        :param pulumi.Input[_builtins.str] status: The status of the network instance. Pending: Configuring, Available: Available.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the network instance. Pending: Configuring, Available: Available.
         """
         if cidr_block is not None:
             pulumi.set(__self__, "cidr_block", cidr_block)
@@ -135,7 +135,7 @@ class _NetworkState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time, timestamp (MS).
+        (String) Creation time, timestamp (MS).
         """
         return pulumi.get(self, "create_time")
 
@@ -183,7 +183,7 @@ class _NetworkState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the network instance. Pending: Configuring, Available: Available.
+        (String) The status of the network instance. Pending: Configuring, Available: Available.
         """
         return pulumi.get(self, "status")
 
@@ -352,11 +352,11 @@ class Network(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr_block: The network segment of the network. You can use the following network segments or a subset of them as the network segment: `10.0.0.0/8` (default), `172.16.0.0/12`, `192.168.0.0/16`.
-        :param pulumi.Input[_builtins.str] create_time: Creation time, timestamp (MS).
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time, timestamp (MS).
         :param pulumi.Input[_builtins.str] description: Description information.Rules:It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`. Example value: this is my first network.
         :param pulumi.Input[_builtins.str] ens_region_id: Ens node IDExample value: cn-beijing-telecom.
         :param pulumi.Input[_builtins.str] network_name: Name of the network instanceThe naming rules are as follows: 1. Length is 2~128 English or Chinese characters; 2. It must start with a large or small letter or Chinese, not with `http://` and `https://`; 3. Can contain numbers, colons (:), underscores (_), or dashes (-).
-        :param pulumi.Input[_builtins.str] status: The status of the network instance. Pending: Configuring, Available: Available.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the network instance. Pending: Configuring, Available: Available.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -400,7 +400,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time, timestamp (MS).
+        (String) Creation time, timestamp (MS).
         """
         return pulumi.get(self, "create_time")
 
@@ -432,7 +432,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the network instance. Pending: Configuring, Available: Available.
+        (String) The status of the network instance. Pending: Configuring, Available: Available.
         """
         return pulumi.get(self, "status")
 

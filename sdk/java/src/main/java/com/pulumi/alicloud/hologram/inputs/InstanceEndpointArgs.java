@@ -17,14 +17,14 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
     public static final InstanceEndpointArgs Empty = new InstanceEndpointArgs();
 
     /**
-     * Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+     * (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
      * 
      */
     @Import(name="alternativeEndpoints")
     private @Nullable Output<String> alternativeEndpoints;
 
     /**
-     * @return Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+     * @return (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
      * 
      */
     public Optional<Output<String>> alternativeEndpoints() {
@@ -32,14 +32,14 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether to turn on the network.
+     * (Bool) Whether to turn on the network.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether to turn on the network.
+     * @return (Bool) Whether to turn on the network.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -47,14 +47,14 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Domain name.
+     * (String) Domain name.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return Domain name.
+     * @return (String) Domain name.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -92,14 +92,14 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The vpc instance ID.
+     * (String) The vpc instance ID.
      * 
      */
     @Import(name="vpcInstanceId")
     private @Nullable Output<String> vpcInstanceId;
 
     /**
-     * @return The vpc instance ID.
+     * @return (String) The vpc instance ID.
      * 
      */
     public Optional<Output<String>> vpcInstanceId() {
@@ -152,7 +152,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param alternativeEndpoints Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+         * @param alternativeEndpoints (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param alternativeEndpoints Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+         * @param alternativeEndpoints (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enabled Whether to turn on the network.
+         * @param enabled (Bool) Whether to turn on the network.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enabled Whether to turn on the network.
+         * @param enabled (Bool) Whether to turn on the network.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpoint Domain name.
+         * @param endpoint (String) Domain name.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpoint Domain name.
+         * @param endpoint (String) Domain name.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vpcInstanceId The vpc instance ID.
+         * @param vpcInstanceId (String) The vpc instance ID.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class InstanceEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vpcInstanceId The vpc instance ID.
+         * @param vpcInstanceId (String) The vpc instance ID.
          * 
          * @return builder
          * 

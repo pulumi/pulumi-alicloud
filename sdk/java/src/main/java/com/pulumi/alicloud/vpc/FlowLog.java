@@ -130,42 +130,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/flowLog:FlowLog")
 public class FlowLog extends com.pulumi.resources.CustomResource {
     /**
-     * The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      * 
      */
     @Export(name="aggregationInterval", refs={String.class}, tree="[0]")
     private Output<String> aggregationInterval;
 
     /**
-     * @return The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * @return The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      * 
      */
     public Output<String> aggregationInterval() {
         return this.aggregationInterval;
     }
     /**
-     * Business status
+     * (String) Business status
      * 
      */
     @Export(name="businessStatus", refs={String.class}, tree="[0]")
     private Output<String> businessStatus;
 
     /**
-     * @return Business status
+     * @return (String) Business status
      * 
      */
     public Output<String> businessStatus() {
         return this.businessStatus;
     }
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Output<String> createTime() {
@@ -186,14 +186,14 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The flow log ID.
+     * (String) The flow log ID.
      * 
      */
     @Export(name="flowLogId", refs={String.class}, tree="[0]")
     private Output<String> flowLogId;
 
     /**
-     * @return The flow log ID.
+     * @return (String) The flow log ID.
      * 
      */
     public Output<String> flowLogId() {
@@ -256,14 +256,14 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -364,7 +364,7 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
         return this.trafficPaths;
     }
     /**
-     * The type of traffic collected. Valid values:
+     * The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -374,7 +374,7 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
     private Output<String> trafficType;
 
     /**
-     * @return The type of traffic collected. Valid values:
+     * @return The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.

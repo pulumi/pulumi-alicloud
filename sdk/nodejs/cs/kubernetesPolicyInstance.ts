@@ -184,7 +184,7 @@ export class KubernetesPolicyInstance extends pulumi.CustomResource {
     }
 
     /**
-     * Policy Governance Implementation Actions
+     * Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      */
     declare public readonly action: pulumi.Output<string>;
     /**
@@ -192,7 +192,7 @@ export class KubernetesPolicyInstance extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * Rule Instance Name
+     * (String) Rule Instance Name
      */
     declare public /*out*/ readonly instanceName: pulumi.Output<string>;
     /**
@@ -252,7 +252,7 @@ export class KubernetesPolicyInstance extends pulumi.CustomResource {
  */
 export interface KubernetesPolicyInstanceState {
     /**
-     * Policy Governance Implementation Actions
+     * Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      */
     action?: pulumi.Input<string | undefined>;
     /**
@@ -260,7 +260,7 @@ export interface KubernetesPolicyInstanceState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * Rule Instance Name
+     * (String) Rule Instance Name
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
@@ -282,7 +282,7 @@ export interface KubernetesPolicyInstanceState {
  */
 export interface KubernetesPolicyInstanceArgs {
     /**
-     * Policy Governance Implementation Actions
+     * Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      */
     action?: pulumi.Input<string | undefined>;
     /**

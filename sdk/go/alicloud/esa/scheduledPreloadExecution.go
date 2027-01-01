@@ -90,7 +90,7 @@ type ScheduledPreloadExecution struct {
 	EndTime pulumi.StringPtrOutput `pulumi:"endTime"`
 	// The time interval between each batch execution. Unit: seconds.
 	Interval pulumi.IntOutput `pulumi:"interval"`
-	// The ID of the prefetch plan.
+	// (String) The ID of the prefetch plan.
 	ScheduledPreloadExecutionId pulumi.StringOutput `pulumi:"scheduledPreloadExecutionId"`
 	// The ID of the prefetch task.
 	ScheduledPreloadJobId pulumi.StringOutput `pulumi:"scheduledPreloadJobId"`
@@ -98,7 +98,7 @@ type ScheduledPreloadExecution struct {
 	SliceLen pulumi.IntOutput `pulumi:"sliceLen"`
 	// The start time of the prefetch plan.
 	StartTime pulumi.StringPtrOutput `pulumi:"startTime"`
-	// The status of the prefetch plan, including the following statuses.
+	// (String) The status of the prefetch plan, including the following statuses.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -145,7 +145,7 @@ type scheduledPreloadExecutionState struct {
 	EndTime *string `pulumi:"endTime"`
 	// The time interval between each batch execution. Unit: seconds.
 	Interval *int `pulumi:"interval"`
-	// The ID of the prefetch plan.
+	// (String) The ID of the prefetch plan.
 	ScheduledPreloadExecutionId *string `pulumi:"scheduledPreloadExecutionId"`
 	// The ID of the prefetch task.
 	ScheduledPreloadJobId *string `pulumi:"scheduledPreloadJobId"`
@@ -153,7 +153,7 @@ type scheduledPreloadExecutionState struct {
 	SliceLen *int `pulumi:"sliceLen"`
 	// The start time of the prefetch plan.
 	StartTime *string `pulumi:"startTime"`
-	// The status of the prefetch plan, including the following statuses.
+	// (String) The status of the prefetch plan, including the following statuses.
 	Status *string `pulumi:"status"`
 }
 
@@ -162,7 +162,7 @@ type ScheduledPreloadExecutionState struct {
 	EndTime pulumi.StringPtrInput
 	// The time interval between each batch execution. Unit: seconds.
 	Interval pulumi.IntPtrInput
-	// The ID of the prefetch plan.
+	// (String) The ID of the prefetch plan.
 	ScheduledPreloadExecutionId pulumi.StringPtrInput
 	// The ID of the prefetch task.
 	ScheduledPreloadJobId pulumi.StringPtrInput
@@ -170,7 +170,7 @@ type ScheduledPreloadExecutionState struct {
 	SliceLen pulumi.IntPtrInput
 	// The start time of the prefetch plan.
 	StartTime pulumi.StringPtrInput
-	// The status of the prefetch plan, including the following statuses.
+	// (String) The status of the prefetch plan, including the following statuses.
 	Status pulumi.StringPtrInput
 }
 
@@ -308,7 +308,7 @@ func (o ScheduledPreloadExecutionOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScheduledPreloadExecution) pulumi.IntOutput { return v.Interval }).(pulumi.IntOutput)
 }
 
-// The ID of the prefetch plan.
+// (String) The ID of the prefetch plan.
 func (o ScheduledPreloadExecutionOutput) ScheduledPreloadExecutionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledPreloadExecution) pulumi.StringOutput { return v.ScheduledPreloadExecutionId }).(pulumi.StringOutput)
 }
@@ -328,7 +328,7 @@ func (o ScheduledPreloadExecutionOutput) StartTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScheduledPreloadExecution) pulumi.StringPtrOutput { return v.StartTime }).(pulumi.StringPtrOutput)
 }
 
-// The status of the prefetch plan, including the following statuses.
+// (String) The status of the prefetch plan, including the following statuses.
 func (o ScheduledPreloadExecutionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledPreloadExecution) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

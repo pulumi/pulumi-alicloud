@@ -81,14 +81,14 @@ type GetContactsArgs struct {
 
 // A collection of values returned by getContacts.
 type GetContactsResult struct {
-	// A list of Contact Entries. Each element contains the following attributes:
+	// A list of Contact Entries.
 	Contacts      []GetContactsContact `pulumi:"contacts"`
 	EnableDetails *bool                `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Contact IDs.
+	// (List) A list of Contact IDs.
 	Ids []string `pulumi:"ids"`
-	// The name of the contact.
+	// (String) The name of the contact.
 	Name       *string `pulumi:"name"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -129,7 +129,7 @@ func (o GetContactsResultOutput) ToGetContactsResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of Contact Entries. Each element contains the following attributes:
+// A list of Contact Entries.
 func (o GetContactsResultOutput) Contacts() GetContactsContactArrayOutput {
 	return o.ApplyT(func(v GetContactsResult) []GetContactsContact { return v.Contacts }).(GetContactsContactArrayOutput)
 }
@@ -143,12 +143,12 @@ func (o GetContactsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContactsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Contact IDs.
+// (List) A list of Contact IDs.
 func (o GetContactsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetContactsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of the contact.
+// (String) The name of the contact.
 func (o GetContactsResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetContactsResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }

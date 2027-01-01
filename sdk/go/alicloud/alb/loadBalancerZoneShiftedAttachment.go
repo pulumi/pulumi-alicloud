@@ -159,7 +159,7 @@ type LoadBalancerZoneShiftedAttachment struct {
 
 	// The ID of the load balancing instance.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// Availability zone status. Value:
+	// (String) Availability zone status. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The VSwitch corresponding to the zone. By default, each zone uses one VSwitch and one subnet.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -208,7 +208,7 @@ func GetLoadBalancerZoneShiftedAttachment(ctx *pulumi.Context,
 type loadBalancerZoneShiftedAttachmentState struct {
 	// The ID of the load balancing instance.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// Availability zone status. Value:
+	// (String) Availability zone status. Value:
 	Status *string `pulumi:"status"`
 	// The VSwitch corresponding to the zone. By default, each zone uses one VSwitch and one subnet.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -219,7 +219,7 @@ type loadBalancerZoneShiftedAttachmentState struct {
 type LoadBalancerZoneShiftedAttachmentState struct {
 	// The ID of the load balancing instance.
 	LoadBalancerId pulumi.StringPtrInput
-	// Availability zone status. Value:
+	// (String) Availability zone status. Value:
 	Status pulumi.StringPtrInput
 	// The VSwitch corresponding to the zone. By default, each zone uses one VSwitch and one subnet.
 	VswitchId pulumi.StringPtrInput
@@ -348,7 +348,7 @@ func (o LoadBalancerZoneShiftedAttachmentOutput) LoadBalancerId() pulumi.StringO
 	return o.ApplyT(func(v *LoadBalancerZoneShiftedAttachment) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Availability zone status. Value:
+// (String) Availability zone status. Value:
 func (o LoadBalancerZoneShiftedAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerZoneShiftedAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

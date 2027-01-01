@@ -103,13 +103,17 @@ export class ChartRepository extends pulumi.CustomResource {
      */
     declare public readonly repoName: pulumi.Output<string>;
     /**
-     * The namespace to which the repository belongs.
+     * The name of the namespace.
      */
     declare public readonly repoNamespaceName: pulumi.Output<string>;
     /**
      * The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
      */
     declare public readonly repoType: pulumi.Output<string>;
+    /**
+     * (String, Available since v2.8.0) The ID of the resource group.
+     */
+    declare public /*out*/ readonly resourceGroupId: pulumi.Output<string>;
     /**
      * The summary about the repository.
      */
@@ -132,6 +136,7 @@ export class ChartRepository extends pulumi.CustomResource {
             resourceInputs["repoName"] = state?.repoName;
             resourceInputs["repoNamespaceName"] = state?.repoNamespaceName;
             resourceInputs["repoType"] = state?.repoType;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["summary"] = state?.summary;
         } else {
             const args = argsOrState as ChartRepositoryArgs | undefined;
@@ -149,6 +154,7 @@ export class ChartRepository extends pulumi.CustomResource {
             resourceInputs["repoNamespaceName"] = args?.repoNamespaceName;
             resourceInputs["repoType"] = args?.repoType;
             resourceInputs["summary"] = args?.summary;
+            resourceInputs["resourceGroupId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ChartRepository.__pulumiType, name, resourceInputs, opts);
@@ -168,13 +174,17 @@ export interface ChartRepositoryState {
      */
     repoName?: pulumi.Input<string | undefined>;
     /**
-     * The namespace to which the repository belongs.
+     * The name of the namespace.
      */
     repoNamespaceName?: pulumi.Input<string | undefined>;
     /**
      * The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
      */
     repoType?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v2.8.0) The ID of the resource group.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The summary about the repository.
      */
@@ -194,7 +204,7 @@ export interface ChartRepositoryArgs {
      */
     repoName: pulumi.Input<string>;
     /**
-     * The namespace to which the repository belongs.
+     * The name of the namespace.
      */
     repoNamespaceName: pulumi.Input<string>;
     /**

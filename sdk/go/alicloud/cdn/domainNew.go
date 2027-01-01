@@ -79,28 +79,68 @@ import (
 type DomainNew struct {
 	pulumi.CustomResourceState
 
-	// Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+	// Cdn type of the accelerated domain. Supported values:
 	CdnType pulumi.StringOutput `pulumi:"cdnType"`
 	// Certificate configuration See `certificateConfig` below.
 	CertificateConfig DomainNewCertificateConfigOutput `pulumi:"certificateConfig"`
 	// Health test URL.
 	CheckUrl pulumi.StringPtrOutput `pulumi:"checkUrl"`
-	// The CNAME domain name corresponding to the accelerated domain name.
+	// (String) The CNAME domain name corresponding to the accelerated domain name.
 	Cname pulumi.StringOutput `pulumi:"cname"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
-	// Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+	// Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+	//
+	// Deprecated: Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
 	Env pulumi.StringPtrOutput `pulumi:"env"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// Scope of the accelerated domain. Valid values are `domestic`, `overseas`, `global`. Default value is `domestic`. This parameter's setting is valid Only for the international users and domestic L3 and above users. Value:
 	Scope pulumi.StringOutput `pulumi:"scope"`
-	// The source address list of the accelerated domain. Defaults to null. See `sources` below.
+	// The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
 	Sources DomainNewSourceArrayOutput `pulumi:"sources"`
 	// The status of the resource, valid values: `online`, `offline`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
+	// Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+	VerifyDomainOwner pulumi.BoolPtrOutput `pulumi:"verifyDomainOwner"`
+	// The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+	//
+	// > **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+	// - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+	// - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://<root_domain>/verification.html`.
+	//
+	// The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName <root_domain>` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName <root_domain>` for the verification file).
+	//
+	// The `dnsCheck` TXT record can be managed with the `dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/dns"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := dns.NewAlidnsRecord(ctx, "verify", &dns.AlidnsRecordArgs{
+	// 			DomainName: pulumi.String("example.com"),
+	// 			Rr:         pulumi.String("verification"),
+	// 			Type:       pulumi.String("TXT"),
+	// 			Value:      pulumi.String("verify_xxx"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	//
+	// > **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+	VerifyType pulumi.StringPtrOutput `pulumi:"verifyType"`
 }
 
 // NewDomainNew registers a new resource with the given unique name, arguments, and options.
@@ -142,53 +182,133 @@ func GetDomainNew(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DomainNew resources.
 type domainNewState struct {
-	// Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+	// Cdn type of the accelerated domain. Supported values:
 	CdnType *string `pulumi:"cdnType"`
 	// Certificate configuration See `certificateConfig` below.
 	CertificateConfig *DomainNewCertificateConfig `pulumi:"certificateConfig"`
 	// Health test URL.
 	CheckUrl *string `pulumi:"checkUrl"`
-	// The CNAME domain name corresponding to the accelerated domain name.
+	// (String) The CNAME domain name corresponding to the accelerated domain name.
 	Cname *string `pulumi:"cname"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName *string `pulumi:"domainName"`
-	// Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+	// Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+	//
+	// Deprecated: Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
 	Env *string `pulumi:"env"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Scope of the accelerated domain. Valid values are `domestic`, `overseas`, `global`. Default value is `domestic`. This parameter's setting is valid Only for the international users and domestic L3 and above users. Value:
 	Scope *string `pulumi:"scope"`
-	// The source address list of the accelerated domain. Defaults to null. See `sources` below.
+	// The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
 	Sources []DomainNewSource `pulumi:"sources"`
 	// The status of the resource, valid values: `online`, `offline`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
+	// Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+	VerifyDomainOwner *bool `pulumi:"verifyDomainOwner"`
+	// The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+	//
+	// > **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+	// - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+	// - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://<root_domain>/verification.html`.
+	//
+	// The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName <root_domain>` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName <root_domain>` for the verification file).
+	//
+	// The `dnsCheck` TXT record can be managed with the `dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/dns"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := dns.NewAlidnsRecord(ctx, "verify", &dns.AlidnsRecordArgs{
+	// 			DomainName: pulumi.String("example.com"),
+	// 			Rr:         pulumi.String("verification"),
+	// 			Type:       pulumi.String("TXT"),
+	// 			Value:      pulumi.String("verify_xxx"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	//
+	// > **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+	VerifyType *string `pulumi:"verifyType"`
 }
 
 type DomainNewState struct {
-	// Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+	// Cdn type of the accelerated domain. Supported values:
 	CdnType pulumi.StringPtrInput
 	// Certificate configuration See `certificateConfig` below.
 	CertificateConfig DomainNewCertificateConfigPtrInput
 	// Health test URL.
 	CheckUrl pulumi.StringPtrInput
-	// The CNAME domain name corresponding to the accelerated domain name.
+	// (String) The CNAME domain name corresponding to the accelerated domain name.
 	Cname pulumi.StringPtrInput
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringPtrInput
-	// Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+	// Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+	//
+	// Deprecated: Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
 	Env pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// Scope of the accelerated domain. Valid values are `domestic`, `overseas`, `global`. Default value is `domestic`. This parameter's setting is valid Only for the international users and domestic L3 and above users. Value:
 	Scope pulumi.StringPtrInput
-	// The source address list of the accelerated domain. Defaults to null. See `sources` below.
+	// The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
 	Sources DomainNewSourceArrayInput
 	// The status of the resource, valid values: `online`, `offline`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
+	// Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+	VerifyDomainOwner pulumi.BoolPtrInput
+	// The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+	//
+	// > **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+	// - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+	// - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://<root_domain>/verification.html`.
+	//
+	// The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName <root_domain>` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName <root_domain>` for the verification file).
+	//
+	// The `dnsCheck` TXT record can be managed with the `dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/dns"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := dns.NewAlidnsRecord(ctx, "verify", &dns.AlidnsRecordArgs{
+	// 			DomainName: pulumi.String("example.com"),
+	// 			Rr:         pulumi.String("verification"),
+	// 			Type:       pulumi.String("TXT"),
+	// 			Value:      pulumi.String("verify_xxx"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	//
+	// > **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+	VerifyType pulumi.StringPtrInput
 }
 
 func (DomainNewState) ElementType() reflect.Type {
@@ -202,7 +322,7 @@ func DomainNewExists(ctx *pulumi.Context,
 }
 
 type domainNewArgs struct {
-	// Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+	// Cdn type of the accelerated domain. Supported values:
 	CdnType string `pulumi:"cdnType"`
 	// Certificate configuration See `certificateConfig` below.
 	CertificateConfig *DomainNewCertificateConfig `pulumi:"certificateConfig"`
@@ -210,23 +330,63 @@ type domainNewArgs struct {
 	CheckUrl *string `pulumi:"checkUrl"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName string `pulumi:"domainName"`
-	// Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+	// Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+	//
+	// Deprecated: Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
 	Env *string `pulumi:"env"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Scope of the accelerated domain. Valid values are `domestic`, `overseas`, `global`. Default value is `domestic`. This parameter's setting is valid Only for the international users and domestic L3 and above users. Value:
 	Scope *string `pulumi:"scope"`
-	// The source address list of the accelerated domain. Defaults to null. See `sources` below.
+	// The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
 	Sources []DomainNewSource `pulumi:"sources"`
 	// The status of the resource, valid values: `online`, `offline`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
+	// Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+	VerifyDomainOwner *bool `pulumi:"verifyDomainOwner"`
+	// The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+	//
+	// > **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+	// - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+	// - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://<root_domain>/verification.html`.
+	//
+	// The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName <root_domain>` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName <root_domain>` for the verification file).
+	//
+	// The `dnsCheck` TXT record can be managed with the `dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/dns"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := dns.NewAlidnsRecord(ctx, "verify", &dns.AlidnsRecordArgs{
+	// 			DomainName: pulumi.String("example.com"),
+	// 			Rr:         pulumi.String("verification"),
+	// 			Type:       pulumi.String("TXT"),
+	// 			Value:      pulumi.String("verify_xxx"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	//
+	// > **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+	VerifyType *string `pulumi:"verifyType"`
 }
 
 // The set of arguments for constructing a DomainNew resource.
 type DomainNewArgs struct {
-	// Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+	// Cdn type of the accelerated domain. Supported values:
 	CdnType pulumi.StringInput
 	// Certificate configuration See `certificateConfig` below.
 	CertificateConfig DomainNewCertificateConfigPtrInput
@@ -234,18 +394,58 @@ type DomainNewArgs struct {
 	CheckUrl pulumi.StringPtrInput
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringInput
-	// Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+	// Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+	//
+	// Deprecated: Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
 	Env pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// Scope of the accelerated domain. Valid values are `domestic`, `overseas`, `global`. Default value is `domestic`. This parameter's setting is valid Only for the international users and domestic L3 and above users. Value:
 	Scope pulumi.StringPtrInput
-	// The source address list of the accelerated domain. Defaults to null. See `sources` below.
+	// The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
 	Sources DomainNewSourceArrayInput
 	// The status of the resource, valid values: `online`, `offline`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
+	// Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+	VerifyDomainOwner pulumi.BoolPtrInput
+	// The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+	//
+	// > **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+	// - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+	// - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://<root_domain>/verification.html`.
+	//
+	// The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName <root_domain>` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName <root_domain>` for the verification file).
+	//
+	// The `dnsCheck` TXT record can be managed with the `dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/dns"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := dns.NewAlidnsRecord(ctx, "verify", &dns.AlidnsRecordArgs{
+	// 			DomainName: pulumi.String("example.com"),
+	// 			Rr:         pulumi.String("verification"),
+	// 			Type:       pulumi.String("TXT"),
+	// 			Value:      pulumi.String("verify_xxx"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	//
+	// > **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+	VerifyType pulumi.StringPtrInput
 }
 
 func (DomainNewArgs) ElementType() reflect.Type {
@@ -335,7 +535,7 @@ func (o DomainNewOutput) ToDomainNewOutputWithContext(ctx context.Context) Domai
 	return o
 }
 
-// Cdn type of the accelerated domain. Valid values are `web`, `download`, `video`.
+// Cdn type of the accelerated domain. Supported values:
 func (o DomainNewOutput) CdnType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringOutput { return v.CdnType }).(pulumi.StringOutput)
 }
@@ -350,7 +550,7 @@ func (o DomainNewOutput) CheckUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringPtrOutput { return v.CheckUrl }).(pulumi.StringPtrOutput)
 }
 
-// The CNAME domain name corresponding to the accelerated domain name.
+// (String) The CNAME domain name corresponding to the accelerated domain name.
 func (o DomainNewOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringOutput { return v.Cname }).(pulumi.StringOutput)
 }
@@ -360,7 +560,9 @@ func (o DomainNewOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringOutput { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// Whether to issue a certificate in grayscale. Value: staging: issued certificate in grayscale. Not passing or passing any other value is a formal certificate.
+// Whether to issue a certificate in grayscale. The `Env` parameter was removed from the CDN OpenAPI definition on 2025-06-24 and is accepted without validation by the API; the attribute is retained for backward compatibility. See [SetCdnDomainSSLCertificate](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-setcdomainsslcertificate).
+//
+// Deprecated: Field `env` has been deprecated from provider version 2.8.0. The `Env` parameter was removed from the CDN OpenAPI definition and is accepted without validation by the API; the attribute is retained for backward compatibility.
 func (o DomainNewOutput) Env() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringPtrOutput { return v.Env }).(pulumi.StringPtrOutput)
 }
@@ -375,7 +577,7 @@ func (o DomainNewOutput) Scope() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringOutput { return v.Scope }).(pulumi.StringOutput)
 }
 
-// The source address list of the accelerated domain. Defaults to null. See `sources` below.
+// The source address list of the accelerated domain. Defaults to `null`. See `sources` below.
 func (o DomainNewOutput) Sources() DomainNewSourceArrayOutput {
 	return o.ApplyT(func(v *DomainNew) DomainNewSourceArrayOutput { return v.Sources }).(DomainNewSourceArrayOutput)
 }
@@ -388,6 +590,53 @@ func (o DomainNewOutput) Status() pulumi.StringOutput {
 // The tag of the resource
 func (o DomainNewOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *DomainNew) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// Whether to verify ownership of the root domain before creating the accelerated domain. Default value is `false`. Set it to `true` when the root domain has not been verified in CDN yet, otherwise creation fails with `DomainNotRegistration`. The verification record must be prepared before apply; see the NOTE below.
+func (o DomainNewOutput) VerifyDomainOwner() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DomainNew) pulumi.BoolPtrOutput { return v.VerifyDomainOwner }).(pulumi.BoolPtrOutput)
+}
+
+// The method used to verify ownership of the root domain, used only when `verifyDomainOwner` is `true`. Valid values are `dnsCheck` (default) and `fileCheck`. Setting `verifyType` without setting `verifyDomainOwner` is rejected at plan time.
+//
+// > **NOTE:** Before applying with `verifyDomainOwner = true`, the verification content must be configured at the root domain, otherwise creation keeps retrying until the create timeout and then fails with an error naming the root domain:
+// - For `dnsCheck`, add a TXT record at the root domain (`RootDomain`): the record host is the `verifyKey` returned by [DescribeDomainVerifyData](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describedomainverifydata) (or shown on the console domain-verification page, e.g. `verification`) and the record value is the `verifyCode` (e.g. `verifyXxx`).
+// - For `fileCheck`, host the verification file returned by [DescribeVerifyContent](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-describeverifycontent) at `http://<root_domain>/verification.html`.
+//
+// The verification content is account-specific: query it with the same account that owns the CDN domain, on the console domain-verification page or with the CLI (`aliyun cdn DescribeDomainVerifyData --DomainName <root_domain>` for the TXT record, `aliyun cdn DescribeVerifyContent --DomainName <root_domain>` for the verification file).
+//
+// The `dnsCheck` TXT record can be managed with the `dns.AlidnsRecord` resource; replace `domainName`, `rr` and `value` with the `RootDomain`, `verifyKey` and `verifyCode` of your own domain:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/dns"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dns.NewAlidnsRecord(ctx, "verify", &dns.AlidnsRecordArgs{
+//				DomainName: pulumi.String("example.com"),
+//				Rr:         pulumi.String("verification"),
+//				Type:       pulumi.String("TXT"),
+//				Value:      pulumi.String("verify_xxx"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// > **NOTE:** `verifyDomainOwner` and `verifyType` only take effect at creation. Changing them on an existing resource does not re-trigger the ownership verification.
+func (o DomainNewOutput) VerifyType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DomainNew) pulumi.StringPtrOutput { return v.VerifyType }).(pulumi.StringPtrOutput)
 }
 
 type DomainNewArrayOutput struct{ *pulumi.OutputState }

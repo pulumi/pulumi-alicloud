@@ -22,12 +22,12 @@ public final class BucketCnameCertificate {
      */
     private @Nullable String certificate;
     /**
-     * @return Certificate creation time
+     * @return (String) Certificate creation time
      * 
      */
     private @Nullable String creationDate;
     /**
-     * @return Certificate Fingerprint
+     * @return (String) Certificate Fingerprint
      * 
      */
     private @Nullable String fingerprint;
@@ -37,22 +37,22 @@ public final class BucketCnameCertificate {
      */
     private @Nullable String privateKey;
     /**
-     * @return Cname status
+     * @return (String) Certificate Status
      * 
      */
     private @Nullable String status;
     /**
-     * @return Certificate Type
+     * @return (String) Certificate Type
      * 
      */
     private @Nullable String type;
     /**
-     * @return Certificate validity period end time
+     * @return (String) Certificate validity period end time
      * 
      */
     private @Nullable String validEndDate;
     /**
-     * @return Certificate validity period start time
+     * @return (String) Certificate validity period start time
      * 
      */
     private @Nullable String validStartDate;
@@ -73,14 +73,14 @@ public final class BucketCnameCertificate {
         return Optional.ofNullable(this.certificate);
     }
     /**
-     * @return Certificate creation time
+     * @return (String) Certificate creation time
      * 
      */
     public Optional<String> creationDate() {
         return Optional.ofNullable(this.creationDate);
     }
     /**
-     * @return Certificate Fingerprint
+     * @return (String) Certificate Fingerprint
      * 
      */
     public Optional<String> fingerprint() {
@@ -94,28 +94,28 @@ public final class BucketCnameCertificate {
         return Optional.ofNullable(this.privateKey);
     }
     /**
-     * @return Cname status
+     * @return (String) Certificate Status
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Certificate Type
+     * @return (String) Certificate Type
      * 
      */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return Certificate validity period end time
+     * @return (String) Certificate validity period end time
      * 
      */
     public Optional<String> validEndDate() {
         return Optional.ofNullable(this.validEndDate);
     }
     /**
-     * @return Certificate validity period start time
+     * @return (String) Certificate validity period start time
      * 
      */
     public Optional<String> validStartDate() {

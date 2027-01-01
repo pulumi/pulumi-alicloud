@@ -117,11 +117,11 @@ class _ScheduledPreloadExecutionState:
 
         :param pulumi.Input[_builtins.str] end_time: The end time of the prefetch plan.
         :param pulumi.Input[_builtins.int] interval: The time interval between each batch execution. Unit: seconds.
-        :param pulumi.Input[_builtins.str] scheduled_preload_execution_id: The ID of the prefetch plan.
+        :param pulumi.Input[_builtins.str] scheduled_preload_execution_id: (String) The ID of the prefetch plan.
         :param pulumi.Input[_builtins.str] scheduled_preload_job_id: The ID of the prefetch task.
         :param pulumi.Input[_builtins.int] slice_len: The number of URLs prefetched in each batch.
         :param pulumi.Input[_builtins.str] start_time: The start time of the prefetch plan.
-        :param pulumi.Input[_builtins.str] status: The status of the prefetch plan, including the following statuses.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the prefetch plan, including the following statuses.
         """
         if end_time is not None:
             pulumi.set(__self__, "end_time", end_time)
@@ -166,7 +166,7 @@ class _ScheduledPreloadExecutionState:
     @pulumi.getter(name="scheduledPreloadExecutionId")
     def scheduled_preload_execution_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the prefetch plan.
+        (String) The ID of the prefetch plan.
         """
         return pulumi.get(self, "scheduled_preload_execution_id")
 
@@ -214,7 +214,7 @@ class _ScheduledPreloadExecutionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the prefetch plan, including the following statuses.
+        (String) The status of the prefetch plan, including the following statuses.
         """
         return pulumi.get(self, "status")
 
@@ -407,11 +407,11 @@ class ScheduledPreloadExecution(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] end_time: The end time of the prefetch plan.
         :param pulumi.Input[_builtins.int] interval: The time interval between each batch execution. Unit: seconds.
-        :param pulumi.Input[_builtins.str] scheduled_preload_execution_id: The ID of the prefetch plan.
+        :param pulumi.Input[_builtins.str] scheduled_preload_execution_id: (String) The ID of the prefetch plan.
         :param pulumi.Input[_builtins.str] scheduled_preload_job_id: The ID of the prefetch task.
         :param pulumi.Input[_builtins.int] slice_len: The number of URLs prefetched in each batch.
         :param pulumi.Input[_builtins.str] start_time: The start time of the prefetch plan.
-        :param pulumi.Input[_builtins.str] status: The status of the prefetch plan, including the following statuses.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the prefetch plan, including the following statuses.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -466,7 +466,7 @@ class ScheduledPreloadExecution(pulumi.CustomResource):
     @pulumi.getter(name="scheduledPreloadExecutionId")
     def scheduled_preload_execution_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the prefetch plan.
+        (String) The ID of the prefetch plan.
         """
         return pulumi.get(self, "scheduled_preload_execution_id")
 
@@ -498,7 +498,7 @@ class ScheduledPreloadExecution(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the prefetch plan, including the following statuses.
+        (String) The status of the prefetch plan, including the following statuses.
         """
         return pulumi.get(self, "status")
 

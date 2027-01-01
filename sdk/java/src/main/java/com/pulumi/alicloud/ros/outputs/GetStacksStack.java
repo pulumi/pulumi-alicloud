@@ -16,27 +16,27 @@ import java.util.Objects;
 @CustomType
 public final class GetStacksStack {
     /**
-     * @return Specifies whether to enable deletion protection on the stack.
+     * @return (String) Specifies whether to enable deletion protection on the stack.
      * 
      */
     private String deletionProtection;
     /**
-     * @return The Description of the Stack.
+     * @return (String) The Description of the Stack.
      * 
      */
     private String description;
     /**
-     * @return Specifies whether to disable rollback on stack creation failure..
+     * @return (Bool) Specifies whether to disable rollback on stack creation failure..
      * 
      */
     private Boolean disableRollback;
     /**
-     * @return Drift DetectionTime.
+     * @return (String) Drift DetectionTime.
      * 
      */
     private String driftDetectionTime;
     /**
-     * @return The ID of the Stack.
+     * @return (String) The ID of the Stack.
      * 
      */
     private String id;
@@ -46,37 +46,37 @@ public final class GetStacksStack {
      */
     private List<GetStacksStackParameter> parameters;
     /**
-     * @return Parent Stack Id.
+     * @return ParentStackId.
      * 
      */
     private String parentStackId;
     /**
-     * @return The RamRoleName.
+     * @return (String) The RamRoleName.
      * 
      */
     private String ramRoleName;
     /**
-     * @return Root Stack Id.
+     * @return (String) Root Stack Id.
      * 
      */
     private String rootStackId;
     /**
-     * @return Stack DriftStatus.
+     * @return (String) Stack DriftStatus.
      * 
      */
     private String stackDriftStatus;
     /**
-     * @return Stack Id.
+     * @return (String) Stack Id.
      * 
      */
     private String stackId;
     /**
-     * @return Stack Name.
+     * @return StackName.
      * 
      */
     private String stackName;
     /**
-     * @return The structure that contains the stack policy body.
+     * @return (String) The structure that contains the stack policy body.
      * 
      */
     private String stackPolicyBody;
@@ -86,7 +86,7 @@ public final class GetStacksStack {
      */
     private String status;
     /**
-     * @return Status Reason.
+     * @return (String) Status Reason.
      * 
      */
     private String statusReason;
@@ -96,47 +96,47 @@ public final class GetStacksStack {
      */
     private Map<String,String> tags;
     /**
-     * @return Template Description.
+     * @return (String) Template Description.
      * 
      */
     private String templateDescription;
     /**
-     * @return Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+     * @return (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
      * 
      */
     private Integer timeoutInMinutes;
 
     private GetStacksStack() {}
     /**
-     * @return Specifies whether to enable deletion protection on the stack.
+     * @return (String) Specifies whether to enable deletion protection on the stack.
      * 
      */
     public String deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The Description of the Stack.
+     * @return (String) The Description of the Stack.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Specifies whether to disable rollback on stack creation failure..
+     * @return (Bool) Specifies whether to disable rollback on stack creation failure..
      * 
      */
     public Boolean disableRollback() {
         return this.disableRollback;
     }
     /**
-     * @return Drift DetectionTime.
+     * @return (String) Drift DetectionTime.
      * 
      */
     public String driftDetectionTime() {
         return this.driftDetectionTime;
     }
     /**
-     * @return The ID of the Stack.
+     * @return (String) The ID of the Stack.
      * 
      */
     public String id() {
@@ -150,49 +150,49 @@ public final class GetStacksStack {
         return this.parameters;
     }
     /**
-     * @return Parent Stack Id.
+     * @return ParentStackId.
      * 
      */
     public String parentStackId() {
         return this.parentStackId;
     }
     /**
-     * @return The RamRoleName.
+     * @return (String) The RamRoleName.
      * 
      */
     public String ramRoleName() {
         return this.ramRoleName;
     }
     /**
-     * @return Root Stack Id.
+     * @return (String) Root Stack Id.
      * 
      */
     public String rootStackId() {
         return this.rootStackId;
     }
     /**
-     * @return Stack DriftStatus.
+     * @return (String) Stack DriftStatus.
      * 
      */
     public String stackDriftStatus() {
         return this.stackDriftStatus;
     }
     /**
-     * @return Stack Id.
+     * @return (String) Stack Id.
      * 
      */
     public String stackId() {
         return this.stackId;
     }
     /**
-     * @return Stack Name.
+     * @return StackName.
      * 
      */
     public String stackName() {
         return this.stackName;
     }
     /**
-     * @return The structure that contains the stack policy body.
+     * @return (String) The structure that contains the stack policy body.
      * 
      */
     public String stackPolicyBody() {
@@ -206,7 +206,7 @@ public final class GetStacksStack {
         return this.status;
     }
     /**
-     * @return Status Reason.
+     * @return (String) Status Reason.
      * 
      */
     public String statusReason() {
@@ -220,14 +220,14 @@ public final class GetStacksStack {
         return this.tags;
     }
     /**
-     * @return Template Description.
+     * @return (String) Template Description.
      * 
      */
     public String templateDescription() {
         return this.templateDescription;
     }
     /**
-     * @return Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+     * @return (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
      * 
      */
     public Integer timeoutInMinutes() {

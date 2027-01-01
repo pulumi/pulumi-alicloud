@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigResult
     {
         /// <summary>
-        /// Security group ID.
+        /// (String) Security group ID.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// VPC network ID.
+        /// (String) VPC network ID.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the vSwitch that can connect to the image registry.
+        /// (String) The ID of the vSwitch that can connect to the image registry.
         /// </summary>
         public readonly string VswitchId;
 

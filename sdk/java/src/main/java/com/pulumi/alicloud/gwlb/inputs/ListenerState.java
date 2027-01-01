@@ -68,14 +68,14 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -98,14 +98,14 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the listener.
+     * @return (String) The status of the listener.
      * 
      */
     public Optional<Output<String>> status() {
@@ -241,7 +241,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the listener.
+         * @param status (String) The status of the listener.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the listener.
+         * @param status (String) The status of the listener.
          * 
          * @return builder
          * 

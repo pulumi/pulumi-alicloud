@@ -12,170 +12,170 @@ import java.util.Objects;
 @CustomType
 public final class GetSnapshotsSnapshot {
     /**
-     * @return The type of the Snapshot.
+     * @return (String) The type of the Snapshot.
      * 
      */
     private String category;
     /**
-     * @return The creation time of the snapshot.
+     * @return (String) The creation time of the snapshot.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String id;
     /**
-     * @return The ID of the database file system.
+     * @return (String) The ID of the database file system.
      * 
      */
     private String instanceId;
     /**
-     * @return The last modification time of the snapshot.
+     * @return (String) The last modification time of the snapshot.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The progress of the snapshot.
+     * @return (String) The progress of the snapshot.
      * 
      */
     private String progress;
     /**
-     * @return The remaining completion time of the snapshot being created, in seconds.
+     * @return (Int) The remaining completion time of the snapshot being created, in seconds.
      * 
      */
     private Integer remainTime;
     /**
-     * @return The retention days of the snapshot.
+     * @return (Int) The retention days of the snapshot.
      * 
      */
     private Integer retentionDays;
     /**
-     * @return The ID of the snapshot.
+     * @return (String) The ID of the snapshot.
      * 
      */
     private String snapshotId;
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     private String snapshotName;
     /**
-     * @return The creation of the snapshot.
+     * @return (String) The creation of the snapshot.
      * 
      */
     private String snapshotType;
     /**
-     * @return Source database file system capacity.
+     * @return (Int) Source database file system capacity.
      * 
      */
     private Integer sourceFsSize;
     /**
-     * @return The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+     * @return The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
      * 
      */
     private String status;
 
     private GetSnapshotsSnapshot() {}
     /**
-     * @return The type of the Snapshot.
+     * @return (String) The type of the Snapshot.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The creation time of the snapshot.
+     * @return (String) The creation time of the snapshot.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the database file system.
+     * @return (String) The ID of the database file system.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The last modification time of the snapshot.
+     * @return (String) The last modification time of the snapshot.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The progress of the snapshot.
+     * @return (String) The progress of the snapshot.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The remaining completion time of the snapshot being created, in seconds.
+     * @return (Int) The remaining completion time of the snapshot being created, in seconds.
      * 
      */
     public Integer remainTime() {
         return this.remainTime;
     }
     /**
-     * @return The retention days of the snapshot.
+     * @return (Int) The retention days of the snapshot.
      * 
      */
     public Integer retentionDays() {
         return this.retentionDays;
     }
     /**
-     * @return The ID of the snapshot.
+     * @return (String) The ID of the snapshot.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     public String snapshotName() {
         return this.snapshotName;
     }
     /**
-     * @return The creation of the snapshot.
+     * @return (String) The creation of the snapshot.
      * 
      */
     public String snapshotType() {
         return this.snapshotType;
     }
     /**
-     * @return Source database file system capacity.
+     * @return (Int) Source database file system capacity.
      * 
      */
     public Integer sourceFsSize() {
         return this.sourceFsSize;
     }
     /**
-     * @return The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+     * @return The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
      * 
      */
     public String status() {

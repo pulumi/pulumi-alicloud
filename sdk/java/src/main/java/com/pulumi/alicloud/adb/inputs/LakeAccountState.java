@@ -78,14 +78,18 @@ public final class LakeAccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the account.
+     * The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      * 
      */
     @Import(name="accountType")
     private @Nullable Output<String> accountType;
 
     /**
-     * @return The type of the account.
+     * @return The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      * 
      */
     public Optional<Output<String>> accountType() {
@@ -123,14 +127,14 @@ public final class LakeAccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -263,7 +267,9 @@ public final class LakeAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The type of the account.
+         * @param accountType The type of the account. Supported values:
+         * - `Normal`: Normal account.
+         * - `Super`: Super account.
          * 
          * @return builder
          * 
@@ -274,7 +280,9 @@ public final class LakeAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The type of the account.
+         * @param accountType The type of the account. Supported values:
+         * - `Normal`: Normal account.
+         * - `Super`: Super account.
          * 
          * @return builder
          * 
@@ -336,7 +344,7 @@ public final class LakeAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -347,7 +355,7 @@ public final class LakeAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

@@ -66,16 +66,16 @@ export interface GetDataLimitsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Sddp Data Limits. Each element contains the following attributes:
+     * A list of Sddp Data Limits.
      */
     readonly limits: outputs.sddp.GetDataLimitsLimit[];
     readonly outputFile?: string;
     /**
-     * The ID of the data asset.
+     * (String) The ID of the data asset.
      */
     readonly parentId?: string;
     /**
-     * The type of the service to which the data asset belongs.
+     * (String) The type of the service to which the data asset belongs.
      */
     readonly resourceType?: string;
 }

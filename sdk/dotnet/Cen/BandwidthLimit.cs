@@ -105,15 +105,13 @@ namespace Pulumi.AliCloud.Cen
     /// $ pulumi import alicloud:cen/bandwidthLimit:BandwidthLimit example cen-abc123456:cn-beijing:eu-west-1
     /// ```
     /// 
-    /// -&gt;**NOTE:** The sequence of the RegionId1 and RegionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
+    /// &gt; **NOTE:** The sequence of the RegionId1 and RegionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
     /// </summary>
     [AliCloudResourceType("alicloud:cen/bandwidthLimit:BandwidthLimit")]
     public partial class BandwidthLimit : global::Pulumi.CustomResource
     {
         /// <summary>
         /// The bandwidth configured for the interconnected regions communication.
-        /// 
-        /// -&gt;**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related "alicloud.cen.BandwidthPackageAttachment" resource and "alicloud.cen.InstanceAttachment" resource.
         /// </summary>
         [Output("bandwidthLimit")]
         public Output<int> Limit { get; private set; } = null!;
@@ -178,8 +176,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The bandwidth configured for the interconnected regions communication.
-        /// 
-        /// -&gt;**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related "alicloud.cen.BandwidthPackageAttachment" resource and "alicloud.cen.InstanceAttachment" resource.
         /// </summary>
         [Input("bandwidthLimit", required: true)]
         public Input<int> Limit { get; set; } = null!;
@@ -212,8 +208,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The bandwidth configured for the interconnected regions communication.
-        /// 
-        /// -&gt;**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related "alicloud.cen.BandwidthPackageAttachment" resource and "alicloud.cen.InstanceAttachment" resource.
         /// </summary>
         [Input("bandwidthLimit")]
         public Input<int>? Limit { get; set; }

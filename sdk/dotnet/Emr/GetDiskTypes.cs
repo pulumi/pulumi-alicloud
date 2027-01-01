@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
         /// system disk types available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.60.0+
+        /// &gt; **NOTE:** Available since v1.60.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
         /// system disk types available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.60.0+
+        /// &gt; **NOTE:** Available since v1.60.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
         /// system disk types available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.60.0+
+        /// &gt; **NOTE:** Available since v1.60.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -121,13 +121,17 @@ namespace Pulumi.AliCloud.Emr
     public sealed class GetDiskTypesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+        /// The cluster type of the EMR cluster instance. Supported values:
+        /// - `HADOOP`: Hadoop.
+        /// - `KAFKA`: Kafka.
+        /// - `ZOOKEEPER`: ZooKeeper.
+        /// - `DRUID`: Druid.
         /// </summary>
         [Input("clusterType", required: true)]
         public string ClusterType { get; set; } = null!;
 
         /// <summary>
-        /// The destination resource of emr cluster instance
+        /// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
         /// </summary>
         [Input("destinationResource", required: true)]
         public string DestinationResource { get; set; } = null!;
@@ -165,13 +169,17 @@ namespace Pulumi.AliCloud.Emr
     public sealed class GetDiskTypesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+        /// The cluster type of the EMR cluster instance. Supported values:
+        /// - `HADOOP`: Hadoop.
+        /// - `KAFKA`: Kafka.
+        /// - `ZOOKEEPER`: ZooKeeper.
+        /// - `DRUID`: Druid.
         /// </summary>
         [Input("clusterType", required: true)]
         public Input<string> ClusterType { get; set; } = null!;
 
         /// <summary>
-        /// The destination resource of emr cluster instance
+        /// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
         /// </summary>
         [Input("destinationResource", required: true)]
         public Input<string> DestinationResource { get; set; } = null!;
@@ -217,14 +225,14 @@ namespace Pulumi.AliCloud.Emr
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of data disk and system disk type IDs.
+        /// (List) A list of data disk and system disk type IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string InstanceChargeType;
         public readonly string InstanceType;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of emr instance types. Each element contains the following attributes:
+        /// A list of emr instance types.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDiskTypesTypeResult> Types;
         public readonly string? ZoneId;

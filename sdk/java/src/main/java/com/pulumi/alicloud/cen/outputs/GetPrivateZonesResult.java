@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPrivateZonesResult {
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private String cenId;
     /**
-     * @return The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * @return (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
      * 
      */
     private @Nullable String hostRegionId;
@@ -30,33 +30,32 @@ public final class GetPrivateZonesResult {
      */
     private String id;
     /**
-     * @return A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
-     * **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
+     * @return (List) A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the PrivateZone service.
+     * @return (String) The status of the PrivateZone service.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of CEN private zones. Each element contains the following attributes:
+     * @return A list of CEN private zones.
      * 
      */
     private List<GetPrivateZonesZone> zones;
 
     private GetPrivateZonesResult() {}
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * @return (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
      * 
      */
     public Optional<String> hostRegionId() {
@@ -70,8 +69,7 @@ public final class GetPrivateZonesResult {
         return this.id;
     }
     /**
-     * @return A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
-     * **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
+     * @return (List) A list of CEN private zone IDs. Each element format as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
      * 
      */
     public List<String> ids() {
@@ -81,14 +79,14 @@ public final class GetPrivateZonesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the PrivateZone service.
+     * @return (String) The status of the PrivateZone service.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of CEN private zones. Each element contains the following attributes:
+     * @return A list of CEN private zones.
      * 
      */
     public List<GetPrivateZonesZone> zones() {

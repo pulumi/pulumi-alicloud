@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertContactsContact {
     /**
-     * @return Contact ID.
+     * @return (String) Contact ID.
      * 
      */
     private String alertContactId;
@@ -22,12 +22,12 @@ public final class GetAlertContactsContact {
      */
     private String alertContactName;
     /**
-     * @return The Creation Time Timestamp.
+     * @return (String) The Creation Time Timestamp.
      * 
      */
     private String createTime;
     /**
-     * @return The webhook URL of the DingTalk chatbot.
+     * @return (String) The webhook URL of the DingTalk chatbot.
      * 
      */
     private String dingRobotWebhookUrl;
@@ -37,7 +37,7 @@ public final class GetAlertContactsContact {
      */
     private String email;
     /**
-     * @return The ID of the Alert Contact.
+     * @return (String) The ID of the Alert Contact.
      * 
      */
     private String id;
@@ -47,19 +47,19 @@ public final class GetAlertContactsContact {
      */
     private String phoneNum;
     /**
-     * @return Specifies whether the alert contact receives system notifications.
+     * @return (Bool) Specifies whether the alert contact receives system notifications.
      * 
      */
     private Boolean systemNoc;
     /**
-     * @return Webhook Information.
+     * @return (String) Webhook Information.
      * 
      */
     private String webhook;
 
     private GetAlertContactsContact() {}
     /**
-     * @return Contact ID.
+     * @return (String) Contact ID.
      * 
      */
     public String alertContactId() {
@@ -73,14 +73,14 @@ public final class GetAlertContactsContact {
         return this.alertContactName;
     }
     /**
-     * @return The Creation Time Timestamp.
+     * @return (String) The Creation Time Timestamp.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The webhook URL of the DingTalk chatbot.
+     * @return (String) The webhook URL of the DingTalk chatbot.
      * 
      */
     public String dingRobotWebhookUrl() {
@@ -94,7 +94,7 @@ public final class GetAlertContactsContact {
         return this.email;
     }
     /**
-     * @return The ID of the Alert Contact.
+     * @return (String) The ID of the Alert Contact.
      * 
      */
     public String id() {
@@ -108,14 +108,14 @@ public final class GetAlertContactsContact {
         return this.phoneNum;
     }
     /**
-     * @return Specifies whether the alert contact receives system notifications.
+     * @return (Bool) Specifies whether the alert contact receives system notifications.
      * 
      */
     public Boolean systemNoc() {
         return this.systemNoc;
     }
     /**
-     * @return Webhook Information.
+     * @return (String) Webhook Information.
      * 
      */
     public String webhook() {

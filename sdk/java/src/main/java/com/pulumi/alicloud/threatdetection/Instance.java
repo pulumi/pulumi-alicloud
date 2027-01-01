@@ -152,14 +152,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.containerImageScanNew);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -185,8 +185,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      * 
      */
     @Export(name="honeypotSwitch", refs={String.class}, tree="[0]")
@@ -194,8 +192,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      * 
      */
     public Output<String> honeypotSwitch() {
@@ -203,8 +199,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      * 
      */
     @Export(name="modifyType", refs={String.class}, tree="[0]")
@@ -212,22 +208,22 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      * 
      */
     public Output<Optional<String>> modifyType() {
         return Codegen.optional(this.modifyType);
     }
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -307,6 +303,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     * 
      * &gt; **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      * 
      * @deprecated Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -330,6 +327,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     * 
      * &gt; **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      * 
      */
@@ -384,8 +382,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      * 
      * &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      * 
@@ -395,8 +393,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      * 
      * &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      * 
@@ -406,8 +404,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -417,8 +415,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -464,8 +462,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     @Export(name="sasCspmSwitch", refs={String.class}, tree="[0]")
@@ -473,8 +469,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     public Output<String> sasCspmSwitch() {
@@ -517,14 +511,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sasSdk);
     }
     /**
-     * Malicious file detection SDK.
+     * Malicious file detection SDK. Valid values: `0`, `1`.
      * 
      */
     @Export(name="sasSdkSwitch", refs={String.class}, tree="[0]")
     private Output<String> sasSdkSwitch;
 
     /**
-     * @return Malicious file detection SDK.
+     * @return Malicious file detection SDK. Valid values: `0`, `1`.
      * 
      */
     public Output<String> sasSdkSwitch() {
@@ -550,8 +544,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     @Export(name="sasWebguardBoolean", refs={String.class}, tree="[0]")
@@ -559,8 +551,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     public Output<String> sasWebguardBoolean() {
@@ -585,14 +575,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sasWebguardOrderNum);
     }
     /**
-     * The resource attribute field representing the resource status.
+     * (String) The resource attribute field representing the resource status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The resource attribute field representing the resource status.
+     * @return (String) The resource attribute field representing the resource status.
      * 
      */
     public Output<String> status() {
@@ -600,8 +590,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      * 
      */
     @Export(name="subscriptionType", refs={String.class}, tree="[0]")
@@ -609,8 +599,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      * 
      */
     public Output<Optional<String>> subscriptionType() {
@@ -672,8 +662,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     @Export(name="threatAnalysisSwitch", refs={String.class}, tree="[0]")
@@ -681,8 +669,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     public Output<String> threatAnalysisSwitch() {
@@ -690,8 +676,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      * 
      */
     @Export(name="threatAnalysisSwitch1", refs={String.class}, tree="[0]")
@@ -699,8 +683,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      * 
      */
     public Output<String> threatAnalysisSwitch1() {
@@ -722,11 +704,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      * 
      */
     @Export(name="versionCode", refs={String.class}, tree="[0]")
@@ -734,11 +711,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      * 
      */
     public Output<Optional<String>> versionCode() {
@@ -764,10 +736,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     * 
-     * &gt; **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      * 
      */
     @Export(name="vulSwitch", refs={String.class}, tree="[0]")
@@ -775,10 +743,6 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     * 
-     * &gt; **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      * 
      */
     public Output<String> vulSwitch() {

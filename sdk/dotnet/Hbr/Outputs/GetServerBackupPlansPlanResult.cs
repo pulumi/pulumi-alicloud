@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetServerBackupPlansPlanResult
     {
         /// <summary>
-        /// The creation time of backup plan.
+        /// (String) The creation time of backup plan.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -22,31 +22,31 @@ namespace Pulumi.AliCloud.Hbr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerBackupPlansPlanDetailResult> Details;
         /// <summary>
-        /// Whether to disable the backup task. Valid values: `True`, `False`.
+        /// (Bool) Whether to disable the backup task. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool Disabled;
         /// <summary>
-        /// The ID of the server backup plan.
+        /// (String) The ID of the server backup plan.
         /// </summary>
         public readonly string EcsServerBackupPlanId;
         /// <summary>
-        /// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        /// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         /// </summary>
         public readonly string EcsServerBackupPlanName;
         /// <summary>
-        /// The ID of the server backup plan.
+        /// (String) The ID of the server backup plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of ECS Instance.
+        /// (String) The ID of ECS Instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Backup retention days, the minimum is 1.
+        /// (String) Backup retention days, the minimum is 1.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// Backup strategy.
+        /// (String) Backup strategy.
         /// </summary>
         public readonly string Schedule;
 

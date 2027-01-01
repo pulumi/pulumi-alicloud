@@ -18,14 +18,14 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
     public static final MscSubSubscriptionState Empty = new MscSubSubscriptionState();
 
     /**
-     * The channel the Subscription.
+     * (String) The channel the Subscription.
      * 
      */
     @Import(name="channel")
     private @Nullable Output<String> channel;
 
     /**
-     * @return The channel the Subscription.
+     * @return (String) The channel the Subscription.
      * 
      */
     public Optional<Output<String>> channel() {
@@ -34,7 +34,8 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
 
     /**
      * The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -44,7 +45,8 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
 
     /**
      * @return The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -54,14 +56,14 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The description of the Subscription.
+     * (String) The description of the Subscription.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the Subscription.
+     * @return (String) The description of the Subscription.
      * 
      */
     public Optional<Output<String>> description() {
@@ -84,14 +86,18 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * The name of the Subscription.
+     * 
+     * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      * 
      */
     @Import(name="itemName")
     private @Nullable Output<String> itemName;
 
     /**
-     * @return The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * @return The name of the Subscription.
+     * 
+     * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      * 
      */
     public Optional<Output<String>> itemName() {
@@ -207,7 +213,7 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param channel The channel the Subscription.
+         * @param channel (String) The channel the Subscription.
          * 
          * @return builder
          * 
@@ -218,7 +224,7 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param channel The channel the Subscription.
+         * @param channel (String) The channel the Subscription.
          * 
          * @return builder
          * 
@@ -229,7 +235,8 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
 
         /**
          * @param contactIds The ids of subscribed contacts.
-         * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
          * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -243,7 +250,8 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
 
         /**
          * @param contactIds The ids of subscribed contacts.
-         * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
          * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -256,7 +264,8 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
 
         /**
          * @param contactIds The ids of subscribed contacts.
-         * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
          * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -268,7 +277,7 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param description The description of the Subscription.
+         * @param description (String) The description of the Subscription.
          * 
          * @return builder
          * 
@@ -279,7 +288,7 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param description The description of the Subscription.
+         * @param description (String) The description of the Subscription.
          * 
          * @return builder
          * 
@@ -310,7 +319,9 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param itemName The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+         * @param itemName The name of the Subscription.
+         * 
+         * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
          * 
          * @return builder
          * 
@@ -321,7 +332,9 @@ public final class MscSubSubscriptionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param itemName The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+         * @param itemName The name of the Subscription.
+         * 
+         * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
          * 
          * @return builder
          * 

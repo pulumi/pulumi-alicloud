@@ -28,7 +28,7 @@ class ConfigArgs:
 
         :param pulumi.Input[_builtins.str] code: Abnormal Alarm General Configuration Module by Using the Encoding. Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
         :param pulumi.Input[_builtins.str] description: Abnormal Alarm General Description of the Configuration Item.
-        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`.
+        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         :param pulumi.Input[_builtins.str] value: The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
         """
         if code is not None:
@@ -68,7 +68,7 @@ class ConfigArgs:
     @pulumi.getter
     def lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The language of the request and response. Valid values: `zh`,`en`.
+        The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         """
         return pulumi.get(self, "lang")
 
@@ -101,7 +101,7 @@ class _ConfigState:
 
         :param pulumi.Input[_builtins.str] code: Abnormal Alarm General Configuration Module by Using the Encoding. Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
         :param pulumi.Input[_builtins.str] description: Abnormal Alarm General Description of the Configuration Item.
-        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`.
+        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         :param pulumi.Input[_builtins.str] value: The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
         """
         if code is not None:
@@ -141,7 +141,7 @@ class _ConfigState:
     @pulumi.getter
     def lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The language of the request and response. Valid values: `zh`,`en`.
+        The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         """
         return pulumi.get(self, "lang")
 
@@ -208,7 +208,7 @@ class Config(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] code: Abnormal Alarm General Configuration Module by Using the Encoding. Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
         :param pulumi.Input[_builtins.str] description: Abnormal Alarm General Description of the Configuration Item.
-        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`.
+        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         :param pulumi.Input[_builtins.str] value: The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
         """
         ...
@@ -303,7 +303,7 @@ class Config(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] code: Abnormal Alarm General Configuration Module by Using the Encoding. Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
         :param pulumi.Input[_builtins.str] description: Abnormal Alarm General Description of the Configuration Item.
-        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`.
+        :param pulumi.Input[_builtins.str] lang: The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         :param pulumi.Input[_builtins.str] value: The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -350,7 +350,7 @@ class Config(pulumi.CustomResource):
     @pulumi.getter
     def lang(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The language of the request and response. Valid values: `zh`,`en`.
+        The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
         """
         return pulumi.get(self, "lang")
 

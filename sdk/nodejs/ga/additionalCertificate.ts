@@ -193,15 +193,21 @@ export class AdditionalCertificate extends pulumi.CustomResource {
      */
     declare public readonly acceleratorId: pulumi.Output<string>;
     /**
-     * The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * The Certificate ID.
+     *
+     * > **NOTE:** From version 1.209.1, `certificateId` can be modified.
      */
     declare public readonly certificateId: pulumi.Output<string>;
     /**
-     * The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * The domain name specified by the certificate.
+     *
+     * > **NOTE:** You can associate each domain name with only one additional certificate.
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * The ID of the listener.
+     *
+     * > **NOTE:** Only HTTPS listeners support this parameter.
      */
     declare public readonly listenerId: pulumi.Output<string>;
 
@@ -255,15 +261,21 @@ export interface AdditionalCertificateState {
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * The Certificate ID.
+     *
+     * > **NOTE:** From version 1.209.1, `certificateId` can be modified.
      */
     certificateId?: pulumi.Input<string | undefined>;
     /**
-     * The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * The domain name specified by the certificate.
+     *
+     * > **NOTE:** You can associate each domain name with only one additional certificate.
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * The ID of the listener.
+     *
+     * > **NOTE:** Only HTTPS listeners support this parameter.
      */
     listenerId?: pulumi.Input<string | undefined>;
 }
@@ -277,15 +289,21 @@ export interface AdditionalCertificateArgs {
      */
     acceleratorId: pulumi.Input<string>;
     /**
-     * The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * The Certificate ID.
+     *
+     * > **NOTE:** From version 1.209.1, `certificateId` can be modified.
      */
     certificateId: pulumi.Input<string>;
     /**
-     * The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * The domain name specified by the certificate.
+     *
+     * > **NOTE:** You can associate each domain name with only one additional certificate.
      */
     domain: pulumi.Input<string>;
     /**
-     * The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * The ID of the listener.
+     *
+     * > **NOTE:** Only HTTPS listeners support this parameter.
      */
     listenerId: pulumi.Input<string>;
 }

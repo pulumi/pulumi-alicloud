@@ -31,14 +31,14 @@ public final class RoutineCodeDeploymentCodeVersionArgs extends com.pulumi.resou
     }
 
     /**
-     * The traffic percentage of this code version. Valid values: 1 to 100.
+     * The traffic percentage of this code version. Valid values: `1` to `100`.
      * 
      */
     @Import(name="percentage", required=true)
     private Output<Integer> percentage;
 
     /**
-     * @return The traffic percentage of this code version. Valid values: 1 to 100.
+     * @return The traffic percentage of this code version. Valid values: `1` to `100`.
      * 
      */
     public Output<Integer> percentage() {
@@ -92,7 +92,7 @@ public final class RoutineCodeDeploymentCodeVersionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param percentage The traffic percentage of this code version. Valid values: 1 to 100.
+         * @param percentage The traffic percentage of this code version. Valid values: `1` to `100`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class RoutineCodeDeploymentCodeVersionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param percentage The traffic percentage of this code version. Valid values: 1 to 100.
+         * @param percentage The traffic percentage of this code version. Valid values: `1` to `100`.
          * 
          * @return builder
          * 

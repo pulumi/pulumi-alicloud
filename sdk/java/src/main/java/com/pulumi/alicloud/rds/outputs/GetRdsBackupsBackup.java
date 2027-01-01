@@ -12,78 +12,69 @@ import java.util.Objects;
 @CustomType
 public final class GetRdsBackupsBackup {
     /**
-     * @return The backup download url.
+     * @return (String) The backup download url.
      * 
      */
     private String backupDownloadUrl;
     /**
-     * @return BackupEndTime.
+     * @return (String) BackupEndTime.
      * 
      */
     private String backupEndTime;
     /**
-     * @return BackupId.
+     * @return (String) BackupId.
      * 
      */
     private String backupId;
     /**
-     * @return The initiator of the backup task. Value:
+     * @return (String) The initiator of the backup task. Value:
      * * **System**: automatically initiated by the System
      * * **User**: manually initiated by the User.
      * 
      */
     private String backupInitiator;
     /**
-     * @return The backup intranet download url.
+     * @return (String) The backup intranet download url.
      * 
      */
     private String backupIntranetDownloadUrl;
     /**
-     * @return BackupMethod.
+     * @return (String) BackupMethod.
      * 
      */
     private String backupMethod;
     /**
-     * @return BackupMode.
+     * @return BackupMode. Valid values: `Automated` and `Manual`.
      * 
      */
     private String backupMode;
     /**
-     * @return BackupSize.
+     * @return (String) BackupSize.
      * 
      */
     private String backupSize;
     /**
-     * @return BackupStartTime.
+     * @return (String) BackupStartTime.
      * 
      */
     private String backupStartTime;
     /**
-     * @return Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-     * * **NoStart**: Not started
-     * * **Checking**: check the backup
-     * * **Preparing**: Prepare a backup
-     * * **Waiting**: Waiting for backup
-     * * **Uploading**: Upload backup
-     * * **Finished**: Complete backup
-     * * **Failed**: backup Failed
+     * @return Backup task status. Valid values: `Success` and `Failed`.
      * 
      */
     private String backupStatus;
     /**
-     * @return BackupType.
+     * @return (String) BackupType.
      * 
      */
     private String backupType;
     /**
-     * @return The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+     * @return (String) The consistency point of the backup set. The return value is a timestamp.
      * 
      */
     private String consistentTime;
     /**
-     * @return The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-     * * **0**: General Backup Mode
-     * * **1**: Copy only mode
+     * @return (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
      * 
      */
     private String copyOnlyBackup;
@@ -93,72 +84,69 @@ public final class GetRdsBackupsBackup {
      */
     private String dbInstanceId;
     /**
-     * @return The encrypted information of the backup set.
+     * @return (String) The encrypted information of the backup set.
      * 
      */
     private String encryption;
     /**
-     * @return HostInstanceID.
+     * @return (String) HostInstanceID.
      * 
      */
     private String hostInstanceId;
     /**
-     * @return The ID of the Backup.
+     * @return (String) The ID of the Backup.
      * 
      */
     private String id;
     /**
-     * @return Whether the backup set is available, the value is:
+     * @return (Int) Whether the backup set is available, the value is:
      * * **0**: Not available
      * * **1**: Available.
      * 
      */
     private Integer isAvail;
     /**
-     * @return The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-     * * **OK**: normal.
-     * * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-     * * **EMPTY**: The backup set that failed to be backed up.
+     * @return (String) The backup set status of the database table.
      * 
      */
     private String metaStatus;
     /**
-     * @return The storage medium for the backup set. Valid values:
+     * @return (String) The storage medium for the backup set. Valid values:
      * * **0**: Regular storage
      * * **1**: Archive storage.
      * 
      */
     private String storageClass;
     /**
-     * @return StoreStatus.
+     * @return (String) StoreStatus.
      * 
      */
     private String storeStatus;
 
     private GetRdsBackupsBackup() {}
     /**
-     * @return The backup download url.
+     * @return (String) The backup download url.
      * 
      */
     public String backupDownloadUrl() {
         return this.backupDownloadUrl;
     }
     /**
-     * @return BackupEndTime.
+     * @return (String) BackupEndTime.
      * 
      */
     public String backupEndTime() {
         return this.backupEndTime;
     }
     /**
-     * @return BackupId.
+     * @return (String) BackupId.
      * 
      */
     public String backupId() {
         return this.backupId;
     }
     /**
-     * @return The initiator of the backup task. Value:
+     * @return (String) The initiator of the backup task. Value:
      * * **System**: automatically initiated by the System
      * * **User**: manually initiated by the User.
      * 
@@ -167,72 +155,63 @@ public final class GetRdsBackupsBackup {
         return this.backupInitiator;
     }
     /**
-     * @return The backup intranet download url.
+     * @return (String) The backup intranet download url.
      * 
      */
     public String backupIntranetDownloadUrl() {
         return this.backupIntranetDownloadUrl;
     }
     /**
-     * @return BackupMethod.
+     * @return (String) BackupMethod.
      * 
      */
     public String backupMethod() {
         return this.backupMethod;
     }
     /**
-     * @return BackupMode.
+     * @return BackupMode. Valid values: `Automated` and `Manual`.
      * 
      */
     public String backupMode() {
         return this.backupMode;
     }
     /**
-     * @return BackupSize.
+     * @return (String) BackupSize.
      * 
      */
     public String backupSize() {
         return this.backupSize;
     }
     /**
-     * @return BackupStartTime.
+     * @return (String) BackupStartTime.
      * 
      */
     public String backupStartTime() {
         return this.backupStartTime;
     }
     /**
-     * @return Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-     * * **NoStart**: Not started
-     * * **Checking**: check the backup
-     * * **Preparing**: Prepare a backup
-     * * **Waiting**: Waiting for backup
-     * * **Uploading**: Upload backup
-     * * **Finished**: Complete backup
-     * * **Failed**: backup Failed
+     * @return Backup task status. Valid values: `Success` and `Failed`.
      * 
      */
     public String backupStatus() {
         return this.backupStatus;
     }
     /**
-     * @return BackupType.
+     * @return (String) BackupType.
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+     * @return (String) The consistency point of the backup set. The return value is a timestamp.
      * 
      */
     public String consistentTime() {
         return this.consistentTime;
     }
     /**
-     * @return The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-     * * **0**: General Backup Mode
-     * * **1**: Copy only mode
+     * @return (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
      * 
      */
     public String copyOnlyBackup() {
@@ -246,28 +225,28 @@ public final class GetRdsBackupsBackup {
         return this.dbInstanceId;
     }
     /**
-     * @return The encrypted information of the backup set.
+     * @return (String) The encrypted information of the backup set.
      * 
      */
     public String encryption() {
         return this.encryption;
     }
     /**
-     * @return HostInstanceID.
+     * @return (String) HostInstanceID.
      * 
      */
     public String hostInstanceId() {
         return this.hostInstanceId;
     }
     /**
-     * @return The ID of the Backup.
+     * @return (String) The ID of the Backup.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether the backup set is available, the value is:
+     * @return (Int) Whether the backup set is available, the value is:
      * * **0**: Not available
      * * **1**: Available.
      * 
@@ -276,17 +255,14 @@ public final class GetRdsBackupsBackup {
         return this.isAvail;
     }
     /**
-     * @return The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-     * * **OK**: normal.
-     * * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-     * * **EMPTY**: The backup set that failed to be backed up.
+     * @return (String) The backup set status of the database table.
      * 
      */
     public String metaStatus() {
         return this.metaStatus;
     }
     /**
-     * @return The storage medium for the backup set. Valid values:
+     * @return (String) The storage medium for the backup set. Valid values:
      * * **0**: Regular storage
      * * **1**: Archive storage.
      * 
@@ -295,7 +271,7 @@ public final class GetRdsBackupsBackup {
         return this.storageClass;
     }
     /**
-     * @return StoreStatus.
+     * @return (String) StoreStatus.
      * 
      */
     public String storeStatus() {

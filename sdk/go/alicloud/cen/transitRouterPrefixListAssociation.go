@@ -41,8 +41,8 @@ import (
 //				return err
 //			}
 //			example, err := vpc.NewPrefixList(ctx, "example", &vpc.PrefixListArgs{
-//				Entrys: vpc.PrefixListEntryArray{
-//					&vpc.PrefixListEntryArgs{
+//				Entrys: vpc.PrefixListEntryTypeArray{
+//					&vpc.PrefixListEntryTypeArgs{
 //						Cidr: pulumi.String("192.168.0.0/16"),
 //					},
 //				},
@@ -99,7 +99,9 @@ import (
 type TransitRouterPrefixListAssociation struct {
 	pulumi.CustomResourceState
 
-	// The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+	// The ID of the next hop.
+	//
+	// > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
 	NextHop pulumi.StringOutput `pulumi:"nextHop"`
 	// The type of the next hop. Valid values:
 	// - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
@@ -111,7 +113,7 @@ type TransitRouterPrefixListAssociation struct {
 	OwnerUid pulumi.IntOutput `pulumi:"ownerUid"`
 	// The ID of the prefix list.
 	PrefixListId pulumi.StringOutput `pulumi:"prefixListId"`
-	// The status of the prefix list.
+	// (String) The status of the prefix list.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringOutput `pulumi:"transitRouterId"`
@@ -161,7 +163,9 @@ func GetTransitRouterPrefixListAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TransitRouterPrefixListAssociation resources.
 type transitRouterPrefixListAssociationState struct {
-	// The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+	// The ID of the next hop.
+	//
+	// > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
 	NextHop *string `pulumi:"nextHop"`
 	// The type of the next hop. Valid values:
 	// - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
@@ -173,7 +177,7 @@ type transitRouterPrefixListAssociationState struct {
 	OwnerUid *int `pulumi:"ownerUid"`
 	// The ID of the prefix list.
 	PrefixListId *string `pulumi:"prefixListId"`
-	// The status of the prefix list.
+	// (String) The status of the prefix list.
 	Status *string `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId *string `pulumi:"transitRouterId"`
@@ -182,7 +186,9 @@ type transitRouterPrefixListAssociationState struct {
 }
 
 type TransitRouterPrefixListAssociationState struct {
-	// The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+	// The ID of the next hop.
+	//
+	// > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
 	NextHop pulumi.StringPtrInput
 	// The type of the next hop. Valid values:
 	// - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
@@ -194,7 +200,7 @@ type TransitRouterPrefixListAssociationState struct {
 	OwnerUid pulumi.IntPtrInput
 	// The ID of the prefix list.
 	PrefixListId pulumi.StringPtrInput
-	// The status of the prefix list.
+	// (String) The status of the prefix list.
 	Status pulumi.StringPtrInput
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringPtrInput
@@ -213,7 +219,9 @@ func TransitRouterPrefixListAssociationExists(ctx *pulumi.Context,
 }
 
 type transitRouterPrefixListAssociationArgs struct {
-	// The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+	// The ID of the next hop.
+	//
+	// > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
 	NextHop string `pulumi:"nextHop"`
 	// The type of the next hop. Valid values:
 	// - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
@@ -233,7 +241,9 @@ type transitRouterPrefixListAssociationArgs struct {
 
 // The set of arguments for constructing a TransitRouterPrefixListAssociation resource.
 type TransitRouterPrefixListAssociationArgs struct {
-	// The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+	// The ID of the next hop.
+	//
+	// > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
 	NextHop pulumi.StringInput
 	// The type of the next hop. Valid values:
 	// - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
@@ -338,7 +348,9 @@ func (o TransitRouterPrefixListAssociationOutput) ToTransitRouterPrefixListAssoc
 	return o
 }
 
-// The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+// The ID of the next hop.
+//
+// > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
 func (o TransitRouterPrefixListAssociationOutput) NextHop() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPrefixListAssociation) pulumi.StringOutput { return v.NextHop }).(pulumi.StringOutput)
 }
@@ -362,7 +374,7 @@ func (o TransitRouterPrefixListAssociationOutput) PrefixListId() pulumi.StringOu
 	return o.ApplyT(func(v *TransitRouterPrefixListAssociation) pulumi.StringOutput { return v.PrefixListId }).(pulumi.StringOutput)
 }
 
-// The status of the prefix list.
+// (String) The status of the prefix list.
 func (o TransitRouterPrefixListAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPrefixListAssociation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

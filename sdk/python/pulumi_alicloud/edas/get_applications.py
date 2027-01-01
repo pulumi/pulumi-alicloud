@@ -67,7 +67,7 @@ class GetApplicationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of application IDs.
+        (List) A list of application IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetApplicationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of applications names.
+        (List) A list of applications names.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ def get_applications(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of EDAS application in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.82.0+
+    > **NOTE:** Available since v1.82.0+.
 
     ## Example Usage
 
@@ -150,7 +150,7 @@ def get_applications_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides a list of EDAS application in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.82.0+
+    > **NOTE:** Available since v1.82.0+.
 
     ## Example Usage
 

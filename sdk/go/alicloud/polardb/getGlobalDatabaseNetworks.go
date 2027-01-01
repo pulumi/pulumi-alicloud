@@ -17,83 +17,7 @@ import (
 //
 // ## Example Usage
 //
-// # Basic Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/polardb"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			this, err := polardb.GetNodeClasses(ctx, &polardb.GetNodeClassesArgs{
-//				DbType:    pulumi.StringRef("MySQL"),
-//				DbVersion: pulumi.StringRef("8.0"),
-//				PayType:   "PostPaid",
-//				Category:  pulumi.StringRef("Normal"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_default, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-//				VpcName:   pulumi.String("terraform-example"),
-//				CidrBlock: pulumi.String("172.16.0.0/16"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
-//				VpcId:       _default.ID(),
-//				CidrBlock:   pulumi.String("172.16.0.0/24"),
-//				ZoneId:      pulumi.String(this.Classes[0].ZoneId),
-//				VswitchName: pulumi.String("terraform-example"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			cluster, err := polardb.NewCluster(ctx, "cluster", &polardb.ClusterArgs{
-//				DbType:      pulumi.String("MySQL"),
-//				DbVersion:   pulumi.String("8.0"),
-//				PayType:     pulumi.String("PostPaid"),
-//				DbNodeCount: pulumi.Int(2),
-//				DbNodeClass: pulumi.String(this.Classes[0].SupportedEngines[0].AvailableResources[0].DbNodeClass),
-//				VswitchId:   defaultSwitch.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultGlobalDatabaseNetwork, err := polardb.NewGlobalDatabaseNetwork(ctx, "default", &polardb.GlobalDatabaseNetworkArgs{
-//				DbClusterId: cluster.ID(),
-//				Description: cluster.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			ids := polardb.GetGlobalDatabaseNetworksOutput(ctx, polardb.GetGlobalDatabaseNetworksOutputArgs{
-//				Ids: pulumi.StringArray{
-//					defaultGlobalDatabaseNetwork.ID(),
-//				},
-//			}, nil)
-//			ctx.Export("polardbGlobalDatabaseNetworkId1", ids.ApplyT(func(ids polardb.GetGlobalDatabaseNetworksResult) (*string, error) {
-//				return ids.Networks[0].Id, nil
-//			}).(pulumi.StringPtrOutput))
-//			description := polardb.GetGlobalDatabaseNetworksOutput(ctx, polardb.GetGlobalDatabaseNetworksOutputArgs{
-//				Description: defaultGlobalDatabaseNetwork.Description,
-//			}, nil)
-//			ctx.Export("polardbGlobalDatabaseNetworkId2", description.ApplyT(func(description polardb.GetGlobalDatabaseNetworksResult) (*string, error) {
-//				return description.Networks[0].Id, nil
-//			}).(pulumi.StringPtrOutput))
-//			return nil
-//		})
-//	}
-//
-// ```
+// Basic Usage
 func GetGlobalDatabaseNetworks(ctx *pulumi.Context, args *GetGlobalDatabaseNetworksArgs, opts ...pulumi.InvokeOption) (*GetGlobalDatabaseNetworksResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetGlobalDatabaseNetworksResult
@@ -124,21 +48,21 @@ type GetGlobalDatabaseNetworksArgs struct {
 
 // A collection of values returned by getGlobalDatabaseNetworks.
 type GetGlobalDatabaseNetworksResult struct {
-	// The ID of the PolarDB cluster.
+	// (String) The ID of the PolarDB cluster.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// The description of the Global Database Network.
+	// (String) The description of the Global Database Network.
 	Description *string `pulumi:"description"`
-	// The ID of the Global Database Network.
+	// (String) The ID of the Global Database Network.
 	GdnId *string `pulumi:"gdnId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of PolarDB Global Database Networks. Each element contains the following attributes:
+	// A list of PolarDB Global Database Networks.
 	Networks   []GetGlobalDatabaseNetworksNetwork `pulumi:"networks"`
 	OutputFile *string                            `pulumi:"outputFile"`
 	PageNumber *int                               `pulumi:"pageNumber"`
 	PageSize   *int                               `pulumi:"pageSize"`
-	// The status of the Global Database Network.
+	// (String) The status of the Global Database Network.
 	Status *string `pulumi:"status"`
 }
 
@@ -184,17 +108,17 @@ func (o GetGlobalDatabaseNetworksResultOutput) ToGetGlobalDatabaseNetworksResult
 	return o
 }
 
-// The ID of the PolarDB cluster.
+// (String) The ID of the PolarDB cluster.
 func (o GetGlobalDatabaseNetworksResultOutput) DbClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) *string { return v.DbClusterId }).(pulumi.StringPtrOutput)
 }
 
-// The description of the Global Database Network.
+// (String) The description of the Global Database Network.
 func (o GetGlobalDatabaseNetworksResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Global Database Network.
+// (String) The ID of the Global Database Network.
 func (o GetGlobalDatabaseNetworksResultOutput) GdnId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) *string { return v.GdnId }).(pulumi.StringPtrOutput)
 }
@@ -208,7 +132,7 @@ func (o GetGlobalDatabaseNetworksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of PolarDB Global Database Networks. Each element contains the following attributes:
+// A list of PolarDB Global Database Networks.
 func (o GetGlobalDatabaseNetworksResultOutput) Networks() GetGlobalDatabaseNetworksNetworkArrayOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) []GetGlobalDatabaseNetworksNetwork { return v.Networks }).(GetGlobalDatabaseNetworksNetworkArrayOutput)
 }
@@ -225,7 +149,7 @@ func (o GetGlobalDatabaseNetworksResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The status of the Global Database Network.
+// (String) The status of the Global Database Network.
 func (o GetGlobalDatabaseNetworksResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGlobalDatabaseNetworksResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

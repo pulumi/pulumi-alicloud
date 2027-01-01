@@ -31,14 +31,14 @@ public final class EnterpriseWorkspaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -124,7 +124,7 @@ public final class EnterpriseWorkspaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class EnterpriseWorkspaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 

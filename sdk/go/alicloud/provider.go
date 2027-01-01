@@ -92,8 +92,8 @@ type providerArgs struct {
 	// The account ID for some service API operations. You can retrieve this from the 'Security Settings' section of the Alibaba Cloud console.
 	AccountId          *string                     `pulumi:"accountId"`
 	AccountType        *string                     `pulumi:"accountType"`
-	AssumeRole         *ProviderAssumeRole         `pulumi:"assumeRole"`
 	AssumeRoleWithOidc *ProviderAssumeRoleWithOidc `pulumi:"assumeRoleWithOidc"`
+	AssumeRoles        []ProviderAssumeRole        `pulumi:"assumeRoles"`
 	// The maximum timeout of the client connection server.
 	ClientConnectTimeout *int `pulumi:"clientConnectTimeout"`
 	// The maximum timeout of the client read request.
@@ -145,8 +145,8 @@ type ProviderArgs struct {
 	// The account ID for some service API operations. You can retrieve this from the 'Security Settings' section of the Alibaba Cloud console.
 	AccountId          pulumi.StringPtrInput
 	AccountType        pulumi.StringPtrInput
-	AssumeRole         ProviderAssumeRolePtrInput
 	AssumeRoleWithOidc ProviderAssumeRoleWithOidcPtrInput
+	AssumeRoles        ProviderAssumeRoleArrayInput
 	// The maximum timeout of the client connection server.
 	ClientConnectTimeout pulumi.IntPtrInput
 	// The maximum timeout of the client read request.

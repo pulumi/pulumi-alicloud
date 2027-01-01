@@ -18,14 +18,14 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
     public static final IpamIpamResourceDiscoveryState Empty = new IpamIpamResourceDiscoveryState();
 
     /**
-     * The time when the resource discovery was created.
+     * (String) The time when the resource discovery was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the resource discovery was created.
+     * @return (String) The time when the resource discovery was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -78,14 +78,14 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -108,14 +108,14 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
     }
 
     /**
-     * The status of the resource discovery instance. Value:
+     * (String) The status of the resource discovery instance. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource discovery instance. Value:
+     * @return (String) The status of the resource discovery instance. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -169,7 +169,7 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createTime The time when the resource discovery was created.
+         * @param createTime (String) The time when the resource discovery was created.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createTime The time when the resource discovery was created.
+         * @param createTime (String) The time when the resource discovery was created.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the resource discovery instance. Value:
+         * @param status (String) The status of the resource discovery instance. Value:
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class IpamIpamResourceDiscoveryState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the resource discovery instance. Value:
+         * @param status (String) The status of the resource discovery instance. Value:
          * 
          * @return builder
          * 

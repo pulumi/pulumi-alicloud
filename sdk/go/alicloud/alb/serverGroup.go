@@ -27,9 +27,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/alb"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -48,60 +46,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleGetZones, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-//				AvailableResourceCreation: pulumi.StringRef("Instance"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			exampleGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-//				AvailabilityZone: pulumi.StringRef(exampleGetZones.Zones[0].Id),
-//				CpuCoreCount:     pulumi.IntRef(1),
-//				MemorySize:       pulumi.Float64Ref(2),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			exampleGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-//				NameRegex: pulumi.StringRef("^ubuntu_18.*64"),
-//				Owners:    pulumi.StringRef("system"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
 //				VpcName:   pulumi.String(name),
 //				CidrBlock: pulumi.String("10.4.0.0/16"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
-//				VswitchName: pulumi.String(name),
-//				CidrBlock:   pulumi.String("10.4.0.0/16"),
-//				VpcId:       exampleNetwork.ID(),
-//				ZoneId:      pulumi.String(exampleGetZones.Zones[0].Id),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleSecurityGroup, err := ecs.NewSecurityGroup(ctx, "example", &ecs.SecurityGroupArgs{
-//				Name:        pulumi.String(name),
-//				Description: pulumi.String(name),
-//				VpcId:       exampleNetwork.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleInstance, err := ecs.NewInstance(ctx, "example", &ecs.InstanceArgs{
-//				AvailabilityZone: pulumi.String(exampleGetZones.Zones[0].Id),
-//				InstanceName:     pulumi.String(name),
-//				ImageId:          pulumi.String(exampleGetImages.Images[0].Id),
-//				InstanceType:     pulumi.String(exampleGetInstanceTypes.InstanceTypes[0].Id),
-//				SecurityGroups: pulumi.StringArray{
-//					exampleSecurityGroup.ID(),
-//				},
-//				VswitchId: exampleSwitch.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -134,16 +81,6 @@ import (
 //					HealthyThreshold:       pulumi.Int(3),
 //					UnhealthyThreshold:     pulumi.Int(3),
 //				},
-//				Servers: alb.ServerGroupServerArray{
-//					&alb.ServerGroupServerArgs{
-//						Description: pulumi.String(name),
-//						Port:        pulumi.Int(80),
-//						ServerId:    exampleInstance.ID(),
-//						ServerIp:    exampleInstance.PrivateIp,
-//						ServerType:  pulumi.String("Ecs"),
-//						Weight:      pulumi.Int(10),
-//					},
-//				},
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //				},
@@ -171,7 +108,7 @@ type ServerGroup struct {
 
 	// Elegant interrupt configuration. See `connectionDrainConfig` below.
 	ConnectionDrainConfig ServerGroupConnectionDrainConfigOutput `pulumi:"connectionDrainConfig"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Indicates whether cross-zone load balancing is enabled for the server group. Valid values:
 	CrossZoneEnabled pulumi.BoolOutput `pulumi:"crossZoneEnabled"`
@@ -189,23 +126,23 @@ type ServerGroup struct {
 	Ipv6Enabled pulumi.BoolPtrOutput `pulumi:"ipv6Enabled"`
 	// The backend protocol. Valid values:
 	//
-	// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+	// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 	//
-	// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+	// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 	//
-	// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+	// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 	//
 	// > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
 	// Elegant interrupt configuration.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 	//
-	// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+	// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 	//
-	// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+	// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 	//
-	// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+	// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 	//
 	// > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
 	Scheduler pulumi.StringOutput `pulumi:"scheduler"`
@@ -220,13 +157,17 @@ type ServerGroup struct {
 	// List of servers. See `servers` below.
 	Servers ServerGroupServerArrayOutput `pulumi:"servers"`
 	// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
-	ServiceName pulumi.StringPtrOutput `pulumi:"serviceName"`
+	//
+	// > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
+	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
 	// Slow start configuration. See `slowStartConfig` below.
 	SlowStartConfig ServerGroupSlowStartConfigOutput `pulumi:"slowStartConfig"`
-	// The status of the resource
+	// (String) The addition status of the backend server. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The configuration of health checks See `stickySessionConfig` below.
-	StickySessionConfig ServerGroupStickySessionConfigPtrOutput `pulumi:"stickySessionConfig"`
+	// The configuration of the session persistence. See `stickySessionConfig` below.
+	//
+	// > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
+	StickySessionConfig ServerGroupStickySessionConfigOutput `pulumi:"stickySessionConfig"`
 	// The creation time of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Url consistency hash parameter configuration See `uchConfig` below.
@@ -277,7 +218,7 @@ func GetServerGroup(ctx *pulumi.Context,
 type serverGroupState struct {
 	// Elegant interrupt configuration. See `connectionDrainConfig` below.
 	ConnectionDrainConfig *ServerGroupConnectionDrainConfig `pulumi:"connectionDrainConfig"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Indicates whether cross-zone load balancing is enabled for the server group. Valid values:
 	CrossZoneEnabled *bool `pulumi:"crossZoneEnabled"`
@@ -295,23 +236,23 @@ type serverGroupState struct {
 	Ipv6Enabled *bool `pulumi:"ipv6Enabled"`
 	// The backend protocol. Valid values:
 	//
-	// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+	// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 	//
-	// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+	// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 	//
-	// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+	// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 	//
 	// > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
 	Protocol *string `pulumi:"protocol"`
 	// Elegant interrupt configuration.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 	//
-	// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+	// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 	//
-	// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+	// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 	//
-	// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+	// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 	//
 	// > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
 	Scheduler *string `pulumi:"scheduler"`
@@ -326,12 +267,16 @@ type serverGroupState struct {
 	// List of servers. See `servers` below.
 	Servers []ServerGroupServer `pulumi:"servers"`
 	// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+	//
+	// > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
 	ServiceName *string `pulumi:"serviceName"`
 	// Slow start configuration. See `slowStartConfig` below.
 	SlowStartConfig *ServerGroupSlowStartConfig `pulumi:"slowStartConfig"`
-	// The status of the resource
+	// (String) The addition status of the backend server. Value:
 	Status *string `pulumi:"status"`
-	// The configuration of health checks See `stickySessionConfig` below.
+	// The configuration of the session persistence. See `stickySessionConfig` below.
+	//
+	// > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
 	StickySessionConfig *ServerGroupStickySessionConfig `pulumi:"stickySessionConfig"`
 	// The creation time of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -348,7 +293,7 @@ type serverGroupState struct {
 type ServerGroupState struct {
 	// Elegant interrupt configuration. See `connectionDrainConfig` below.
 	ConnectionDrainConfig ServerGroupConnectionDrainConfigPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Indicates whether cross-zone load balancing is enabled for the server group. Valid values:
 	CrossZoneEnabled pulumi.BoolPtrInput
@@ -366,23 +311,23 @@ type ServerGroupState struct {
 	Ipv6Enabled pulumi.BoolPtrInput
 	// The backend protocol. Valid values:
 	//
-	// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+	// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 	//
-	// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+	// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 	//
-	// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+	// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 	//
 	// > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
 	Protocol pulumi.StringPtrInput
 	// Elegant interrupt configuration.
 	ResourceGroupId pulumi.StringPtrInput
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 	//
-	// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+	// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 	//
-	// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+	// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 	//
-	// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+	// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 	//
 	// > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
 	Scheduler pulumi.StringPtrInput
@@ -397,12 +342,16 @@ type ServerGroupState struct {
 	// List of servers. See `servers` below.
 	Servers ServerGroupServerArrayInput
 	// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+	//
+	// > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
 	ServiceName pulumi.StringPtrInput
 	// Slow start configuration. See `slowStartConfig` below.
 	SlowStartConfig ServerGroupSlowStartConfigPtrInput
-	// The status of the resource
+	// (String) The addition status of the backend server. Value:
 	Status pulumi.StringPtrInput
-	// The configuration of health checks See `stickySessionConfig` below.
+	// The configuration of the session persistence. See `stickySessionConfig` below.
+	//
+	// > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
 	StickySessionConfig ServerGroupStickySessionConfigPtrInput
 	// The creation time of the resource
 	Tags pulumi.StringMapInput
@@ -445,23 +394,23 @@ type serverGroupArgs struct {
 	Ipv6Enabled *bool `pulumi:"ipv6Enabled"`
 	// The backend protocol. Valid values:
 	//
-	// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+	// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 	//
-	// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+	// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 	//
-	// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+	// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 	//
 	// > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
 	Protocol *string `pulumi:"protocol"`
 	// Elegant interrupt configuration.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 	//
-	// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+	// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 	//
-	// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+	// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 	//
-	// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+	// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 	//
 	// > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
 	Scheduler *string `pulumi:"scheduler"`
@@ -476,10 +425,14 @@ type serverGroupArgs struct {
 	// List of servers. See `servers` below.
 	Servers []ServerGroupServer `pulumi:"servers"`
 	// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+	//
+	// > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
 	ServiceName *string `pulumi:"serviceName"`
 	// Slow start configuration. See `slowStartConfig` below.
 	SlowStartConfig *ServerGroupSlowStartConfig `pulumi:"slowStartConfig"`
-	// The configuration of health checks See `stickySessionConfig` below.
+	// The configuration of the session persistence. See `stickySessionConfig` below.
+	//
+	// > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
 	StickySessionConfig *ServerGroupStickySessionConfig `pulumi:"stickySessionConfig"`
 	// The creation time of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -513,23 +466,23 @@ type ServerGroupArgs struct {
 	Ipv6Enabled pulumi.BoolPtrInput
 	// The backend protocol. Valid values:
 	//
-	// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+	// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 	//
-	// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+	// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 	//
-	// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+	// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 	//
 	// > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
 	Protocol pulumi.StringPtrInput
 	// Elegant interrupt configuration.
 	ResourceGroupId pulumi.StringPtrInput
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 	//
-	// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+	// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 	//
-	// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+	// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 	//
-	// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+	// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 	//
 	// > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
 	Scheduler pulumi.StringPtrInput
@@ -544,10 +497,14 @@ type ServerGroupArgs struct {
 	// List of servers. See `servers` below.
 	Servers ServerGroupServerArrayInput
 	// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+	//
+	// > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
 	ServiceName pulumi.StringPtrInput
 	// Slow start configuration. See `slowStartConfig` below.
 	SlowStartConfig ServerGroupSlowStartConfigPtrInput
-	// The configuration of health checks See `stickySessionConfig` below.
+	// The configuration of the session persistence. See `stickySessionConfig` below.
+	//
+	// > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
 	StickySessionConfig ServerGroupStickySessionConfigPtrInput
 	// The creation time of the resource
 	Tags pulumi.StringMapInput
@@ -653,7 +610,7 @@ func (o ServerGroupOutput) ConnectionDrainConfig() ServerGroupConnectionDrainCon
 	return o.ApplyT(func(v *ServerGroup) ServerGroupConnectionDrainConfigOutput { return v.ConnectionDrainConfig }).(ServerGroupConnectionDrainConfigOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ServerGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -689,11 +646,11 @@ func (o ServerGroupOutput) Ipv6Enabled() pulumi.BoolPtrOutput {
 
 // The backend protocol. Valid values:
 //
-// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 //
-// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 //
-// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 //
 // > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
 func (o ServerGroupOutput) Protocol() pulumi.StringOutput {
@@ -705,13 +662,13 @@ func (o ServerGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The scheduling algorithm. Valid values:
+// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 //
-// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 //
-// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 //
-// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 //
 // > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
 func (o ServerGroupOutput) Scheduler() pulumi.StringOutput {
@@ -738,8 +695,10 @@ func (o ServerGroupOutput) Servers() ServerGroupServerArrayOutput {
 }
 
 // Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
-func (o ServerGroupOutput) ServiceName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ServerGroup) pulumi.StringPtrOutput { return v.ServiceName }).(pulumi.StringPtrOutput)
+//
+// > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
+func (o ServerGroupOutput) ServiceName() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
 // Slow start configuration. See `slowStartConfig` below.
@@ -747,14 +706,16 @@ func (o ServerGroupOutput) SlowStartConfig() ServerGroupSlowStartConfigOutput {
 	return o.ApplyT(func(v *ServerGroup) ServerGroupSlowStartConfigOutput { return v.SlowStartConfig }).(ServerGroupSlowStartConfigOutput)
 }
 
-// The status of the resource
+// (String) The addition status of the backend server. Value:
 func (o ServerGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The configuration of health checks See `stickySessionConfig` below.
-func (o ServerGroupOutput) StickySessionConfig() ServerGroupStickySessionConfigPtrOutput {
-	return o.ApplyT(func(v *ServerGroup) ServerGroupStickySessionConfigPtrOutput { return v.StickySessionConfig }).(ServerGroupStickySessionConfigPtrOutput)
+// The configuration of the session persistence. See `stickySessionConfig` below.
+//
+// > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
+func (o ServerGroupOutput) StickySessionConfig() ServerGroupStickySessionConfigOutput {
+	return o.ApplyT(func(v *ServerGroup) ServerGroupStickySessionConfigOutput { return v.StickySessionConfig }).(ServerGroupStickySessionConfigOutput)
 }
 
 // The creation time of the resource

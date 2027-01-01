@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccount {
     /**
-     * @return The description of the account.
+     * @return (String) The description of the account.
      * 
      */
     private String accountDescription;
     /**
-     * @return The name of the account.
+     * @return The name of the account. Valid values: `root`.
      * 
      */
     private String accountName;
     /**
-     * @return The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+     * @return (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
      * 
      */
     private String characterType;
     /**
-     * @return The ID of the Account. The value formats as `&lt;instance_id&gt;:&lt;account_name&gt;`.
+     * @return (String) The ID of the Account. The value formats as `&lt;instance_id&gt;:&lt;account_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The id of the instance to which the account belongs.
+     * @return The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The status of the account. Valid values: `Unavailable`, `Available`.
+     * @return (String) The status of the account. Valid values: `Unavailable`, `Available`.
      * 
      */
     private String status;
 
     private GetAccountsAccount() {}
     /**
-     * @return The description of the account.
+     * @return (String) The description of the account.
      * 
      */
     public String accountDescription() {
         return this.accountDescription;
     }
     /**
-     * @return The name of the account.
+     * @return The name of the account. Valid values: `root`.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+     * @return (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
      * 
      */
     public String characterType() {
         return this.characterType;
     }
     /**
-     * @return The ID of the Account. The value formats as `&lt;instance_id&gt;:&lt;account_name&gt;`.
+     * @return (String) The ID of the Account. The value formats as `&lt;instance_id&gt;:&lt;account_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The id of the instance to which the account belongs.
+     * @return The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The status of the account. Valid values: `Unavailable`, `Available`.
+     * @return (String) The status of the account. Valid values: `Unavailable`, `Available`.
      * 
      */
     public String status() {

@@ -16,14 +16,14 @@ public final class V3TriggerHttpTriggerArgs extends com.pulumi.resources.Resourc
     public static final V3TriggerHttpTriggerArgs Empty = new V3TriggerHttpTriggerArgs();
 
     /**
-     * The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+     * (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
      * 
      */
     @Import(name="urlInternet")
     private @Nullable Output<String> urlInternet;
 
     /**
-     * @return The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+     * @return (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
      * 
      */
     public Optional<Output<String>> urlInternet() {
@@ -31,14 +31,14 @@ public final class V3TriggerHttpTriggerArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+     * (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
      * 
      */
     @Import(name="urlIntranet")
     private @Nullable Output<String> urlIntranet;
 
     /**
-     * @return The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+     * @return (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
      * 
      */
     public Optional<Output<String>> urlIntranet() {
@@ -71,7 +71,7 @@ public final class V3TriggerHttpTriggerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param urlInternet The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+         * @param urlInternet (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class V3TriggerHttpTriggerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param urlInternet The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+         * @param urlInternet (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class V3TriggerHttpTriggerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param urlIntranet The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+         * @param urlIntranet (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class V3TriggerHttpTriggerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param urlIntranet The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+         * @param urlIntranet (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
          * 
          * @return builder
          * 

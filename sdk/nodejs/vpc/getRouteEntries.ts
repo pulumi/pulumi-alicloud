@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available in 1.37.0+.
+ * > **NOTE:** Available since v1.37.0+.
  *
  * ## Example Usage
  *
@@ -31,7 +31,7 @@ import * as utilities from "../utilities";
  *     owners: "system",
  * });
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testAccRouteEntryConfig";
+ * const name = config.get("name") || "tf-exampleAccRouteEntryConfig";
  * const fooNetwork = new alicloud.vpc.Network("foo", {
  *     name: name,
  *     cidrBlock: "10.1.0.0/21",
@@ -112,7 +112,12 @@ export interface GetRouteEntriesArgs {
      */
     routeTableId: string;
     /**
-     * The type of the route entry.
+     * The type of the route entry. Supported values:
+     * - `Custom`: Custom route.
+     * - `System`: System route.
+     * - `BGP`: BGP route.
+     * - `CEN`: Cloud Enterprise Network (CEN) route.
+     * - `ECR`: Express Connect Router route.
      */
     type?: string;
 }
@@ -122,11 +127,11 @@ export interface GetRouteEntriesArgs {
  */
 export interface GetRouteEntriesResult {
     /**
-     * The destination CIDR block of the route entry.
+     * (String) The destination CIDR block of the route entry.
      */
     readonly cidrBlock?: string;
     /**
-     * A list of Route Entries. Each element contains the following attributes:
+     * A list of Route Entries.
      */
     readonly entries: outputs.vpc.GetRouteEntriesEntry[];
     /**
@@ -134,23 +139,23 @@ export interface GetRouteEntriesResult {
      */
     readonly id: string;
     /**
-     * The instance ID of the next hop.
+     * (String) The instance ID of the next hop.
      */
     readonly instanceId?: string;
     readonly outputFile?: string;
     /**
-     * The ID of the router table to which the route entry belongs.
+     * (String) The ID of the router table to which the route entry belongs.
      */
     readonly routeTableId: string;
     /**
-     * The type of the route entry.
+     * (String) The type of the route entry.
      */
     readonly type?: string;
 }
 /**
  * This data source provides a list of Route Entries owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available in 1.37.0+.
+ * > **NOTE:** Available since v1.37.0+.
  *
  * ## Example Usage
  *
@@ -172,7 +177,7 @@ export interface GetRouteEntriesResult {
  *     owners: "system",
  * });
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testAccRouteEntryConfig";
+ * const name = config.get("name") || "tf-exampleAccRouteEntryConfig";
  * const fooNetwork = new alicloud.vpc.Network("foo", {
  *     name: name,
  *     cidrBlock: "10.1.0.0/21",
@@ -253,7 +258,12 @@ export interface GetRouteEntriesOutputArgs {
      */
     routeTableId: pulumi.Input<string>;
     /**
-     * The type of the route entry.
+     * The type of the route entry. Supported values:
+     * - `Custom`: Custom route.
+     * - `System`: System route.
+     * - `BGP`: BGP route.
+     * - `CEN`: Cloud Enterprise Network (CEN) route.
+     * - `ECR`: Express Connect Router route.
      */
     type?: pulumi.Input<string | undefined>;
 }

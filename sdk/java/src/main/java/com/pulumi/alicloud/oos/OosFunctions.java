@@ -10,6 +10,8 @@ import com.pulumi.alicloud.oos.inputs.GetApplicationsArgs;
 import com.pulumi.alicloud.oos.inputs.GetApplicationsPlainArgs;
 import com.pulumi.alicloud.oos.inputs.GetExecutionsArgs;
 import com.pulumi.alicloud.oos.inputs.GetExecutionsPlainArgs;
+import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+import com.pulumi.alicloud.oos.inputs.GetInventoriesPlainArgs;
 import com.pulumi.alicloud.oos.inputs.GetParametersArgs;
 import com.pulumi.alicloud.oos.inputs.GetParametersPlainArgs;
 import com.pulumi.alicloud.oos.inputs.GetPatchBaselinesArgs;
@@ -23,6 +25,7 @@ import com.pulumi.alicloud.oos.inputs.GetTemplatesPlainArgs;
 import com.pulumi.alicloud.oos.outputs.GetApplicationGroupsResult;
 import com.pulumi.alicloud.oos.outputs.GetApplicationsResult;
 import com.pulumi.alicloud.oos.outputs.GetExecutionsResult;
+import com.pulumi.alicloud.oos.outputs.GetInventoriesResult;
 import com.pulumi.alicloud.oos.outputs.GetParametersResult;
 import com.pulumi.alicloud.oos.outputs.GetPatchBaselinesResult;
 import com.pulumi.alicloud.oos.outputs.GetSecretParametersResult;
@@ -39,7 +42,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Application Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -93,7 +96,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Application Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -147,7 +150,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Application Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -201,7 +204,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Application Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -255,7 +258,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Application Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -309,7 +312,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -358,7 +361,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -407,7 +410,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -456,7 +459,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -505,7 +508,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -554,7 +557,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -603,7 +606,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Applications of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.145.0+.
+     * &gt; **NOTE:** Available since v1.145.0.
      * 
      * ## Example Usage
      * 
@@ -970,6 +973,314 @@ public final class OosFunctions {
      */
     public static CompletableFuture<GetExecutionsResult> getExecutionsPlain(GetExecutionsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:oos/getExecutions:getExecutions", TypeShape.of(GetExecutionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInventoriesResult> getInventories() {
+        return getInventories(GetInventoriesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInventoriesResult> getInventoriesPlain() {
+        return getInventoriesPlain(GetInventoriesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInventoriesResult> getInventories(GetInventoriesArgs args) {
+        return getInventories(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInventoriesResult> getInventoriesPlain(GetInventoriesPlainArgs args) {
+        return getInventoriesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInventoriesResult> getInventories(GetInventoriesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:oos/getInventories:getInventories", TypeShape.of(GetInventoriesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInventoriesResult> getInventories(GetInventoriesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:oos/getInventories:getInventories", TypeShape.of(GetInventoriesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Oos Inventories of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oos.OosFunctions;
+     * import com.pulumi.alicloud.oos.inputs.GetInventoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = OosFunctions.getInventories(GetInventoriesArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("inventoryEntities", default_.inventories());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInventoriesResult> getInventoriesPlain(GetInventoriesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:oos/getInventories:getInventories", TypeShape.of(GetInventoriesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Oos Parameters of the current Alibaba Cloud user.
@@ -1464,7 +1775,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static Output<GetPatchBaselinesResult> getPatchBaselines() {
@@ -1473,7 +1784,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static CompletableFuture<GetPatchBaselinesResult> getPatchBaselinesPlain() {
@@ -1482,7 +1793,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static Output<GetPatchBaselinesResult> getPatchBaselines(GetPatchBaselinesArgs args) {
@@ -1491,7 +1802,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static CompletableFuture<GetPatchBaselinesResult> getPatchBaselinesPlain(GetPatchBaselinesPlainArgs args) {
@@ -1500,7 +1811,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static Output<GetPatchBaselinesResult> getPatchBaselines(GetPatchBaselinesArgs args, InvokeOptions options) {
@@ -1509,7 +1820,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static Output<GetPatchBaselinesResult> getPatchBaselines(GetPatchBaselinesArgs args, InvokeOutputOptions options) {
@@ -1518,7 +1829,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      */
     public static CompletableFuture<GetPatchBaselinesResult> getPatchBaselinesPlain(GetPatchBaselinesPlainArgs args, InvokeOptions options) {
@@ -2017,7 +2328,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2061,7 +2372,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2105,7 +2416,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2149,7 +2460,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2193,7 +2504,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2237,7 +2548,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2281,7 +2592,7 @@ public final class OosFunctions {
     /**
      * This data source provides the Oos State Configurations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.147.0+.
+     * &gt; **NOTE:** Available since v1.147.0.
      * 
      * ## Example Usage
      * 
@@ -2325,7 +2636,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 
@@ -2375,7 +2686,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 
@@ -2425,7 +2736,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 
@@ -2475,7 +2786,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 
@@ -2525,7 +2836,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 
@@ -2575,7 +2886,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 
@@ -2625,7 +2936,7 @@ public final class OosFunctions {
     /**
      * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.92.0+.
+     * &gt; **NOTE:** Available since v1.92.0.
      * 
      * ## Example Usage
      * 

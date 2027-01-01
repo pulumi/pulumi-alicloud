@@ -5,6 +5,7 @@ package com.pulumi.alicloud.log;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
@@ -15,6 +16,21 @@ import javax.annotation.Nullable;
 public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ProjectArgs Empty = new ProjectArgs();
+
+    /**
+     * The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+     * 
+     */
+    @Import(name="dataRedundancyType")
+    private @Nullable Output<String> dataRedundancyType;
+
+    /**
+     * @return The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+     * 
+     */
+    public Optional<Output<String>> dataRedundancyType() {
+        return Optional.ofNullable(this.dataRedundancyType);
+    }
 
     /**
      * Description.
@@ -32,7 +48,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.223.0. New field &#39;project_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.223.0. New field &#39;project_name&#39; instead.
      * 
@@ -42,7 +58,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.223.0. New field &#39;project_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.223.0. New field &#39;project_name&#39; instead.
      * 
@@ -53,14 +69,14 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Log project policy, used to set a policy for a project.
+     * The project&#39;s access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
      * 
      */
     @Import(name="policy")
     private @Nullable Output<String> policy;
 
     /**
-     * @return Log project policy, used to set a policy for a project.
+     * @return The project&#39;s access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
      * 
      */
     public Optional<Output<String>> policy() {
@@ -68,7 +84,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+     * The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
      * - The project name must be globally unique.
      * - The name can contain only lowercase letters, digits, and hyphens (-).
      * - It must start and end with a lowercase letter or number.
@@ -79,7 +95,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> projectName;
 
     /**
-     * @return The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+     * @return The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
      * - The project name must be globally unique.
      * - The name can contain only lowercase letters, digits, and hyphens (-).
      * - It must start and end with a lowercase letter or number.
@@ -88,6 +104,21 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> projectName() {
         return Optional.ofNullable(this.projectName);
+    }
+
+    /**
+     * Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+     * 
+     */
+    @Import(name="recycleBinEnabled")
+    private @Nullable Output<Boolean> recycleBinEnabled;
+
+    /**
+     * @return Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+     * 
+     */
+    public Optional<Output<Boolean>> recycleBinEnabled() {
+        return Optional.ofNullable(this.recycleBinEnabled);
     }
 
     /**
@@ -127,10 +158,12 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     private ProjectArgs() {}
 
     private ProjectArgs(ProjectArgs $) {
+        this.dataRedundancyType = $.dataRedundancyType;
         this.description = $.description;
         this.name = $.name;
         this.policy = $.policy;
         this.projectName = $.projectName;
+        this.recycleBinEnabled = $.recycleBinEnabled;
         this.resourceGroupId = $.resourceGroupId;
         this.tags = $.tags;
     }
@@ -151,6 +184,27 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder(ProjectArgs defaults) {
             $ = new ProjectArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param dataRedundancyType The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dataRedundancyType(@Nullable Output<String> dataRedundancyType) {
+            $.dataRedundancyType = dataRedundancyType;
+            return this;
+        }
+
+        /**
+         * @param dataRedundancyType The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dataRedundancyType(String dataRedundancyType) {
+            return dataRedundancyType(Output.of(dataRedundancyType));
         }
 
         /**
@@ -175,7 +229,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.223.0. New field &#39;project_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
          * 
          * @return builder
          * 
@@ -189,7 +243,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.223.0. New field &#39;project_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
          * 
          * @return builder
          * 
@@ -202,7 +256,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policy Log project policy, used to set a policy for a project.
+         * @param policy The project&#39;s access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
          * 
          * @return builder
          * 
@@ -213,7 +267,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policy Log project policy, used to set a policy for a project.
+         * @param policy The project&#39;s access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
          * 
          * @return builder
          * 
@@ -223,7 +277,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param projectName The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+         * @param projectName The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
          * - The project name must be globally unique.
          * - The name can contain only lowercase letters, digits, and hyphens (-).
          * - It must start and end with a lowercase letter or number.
@@ -238,7 +292,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param projectName The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+         * @param projectName The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
          * - The project name must be globally unique.
          * - The name can contain only lowercase letters, digits, and hyphens (-).
          * - It must start and end with a lowercase letter or number.
@@ -249,6 +303,27 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder projectName(String projectName) {
             return projectName(Output.of(projectName));
+        }
+
+        /**
+         * @param recycleBinEnabled Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recycleBinEnabled(@Nullable Output<Boolean> recycleBinEnabled) {
+            $.recycleBinEnabled = recycleBinEnabled;
+            return this;
+        }
+
+        /**
+         * @param recycleBinEnabled Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recycleBinEnabled(Boolean recycleBinEnabled) {
+            return recycleBinEnabled(Output.of(recycleBinEnabled));
         }
 
         /**

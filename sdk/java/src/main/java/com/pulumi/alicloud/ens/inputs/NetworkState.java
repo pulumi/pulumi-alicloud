@@ -31,14 +31,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time, timestamp (MS).
+     * (String) Creation time, timestamp (MS).
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time, timestamp (MS).
+     * @return (String) Creation time, timestamp (MS).
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -91,14 +91,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the network instance. Pending: Configuring, Available: Available.
+     * (String) The status of the network instance. Pending: Configuring, Available: Available.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the network instance. Pending: Configuring, Available: Available.
+     * @return (String) The status of the network instance. Pending: Configuring, Available: Available.
      * 
      */
     public Optional<Output<String>> status() {
@@ -156,7 +156,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time, timestamp (MS).
+         * @param createTime (String) Creation time, timestamp (MS).
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time, timestamp (MS).
+         * @param createTime (String) Creation time, timestamp (MS).
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the network instance. Pending: Configuring, Available: Available.
+         * @param status (String) The status of the network instance. Pending: Configuring, Available: Available.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the network instance. Pending: Configuring, Available: Available.
+         * @param status (String) The status of the network instance. Pending: Configuring, Available: Available.
          * 
          * @return builder
          * 

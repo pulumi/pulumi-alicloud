@@ -124,7 +124,7 @@ class GetInstanceClassesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Available in 1.60.0+) A list of Rds instance class codes.
+        (List, Available in 1.60.0+) A list of Rds instance class codes.
         """
         return pulumi.get(self, "ids")
 
@@ -137,7 +137,7 @@ class GetInstanceClassesResult:
     @pulumi.getter(name="instanceClasses")
     def instance_classes(self) -> Sequence['outputs.GetInstanceClassesInstanceClassResult']:
         """
-        A list of Rds available resource. Each element contains the following attributes:
+        A list of Rds available resource.
         """
         return pulumi.get(self, "instance_classes")
 
@@ -224,32 +224,20 @@ def get_instance_classes(category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`.
     :param _builtins.str commodity_code: The commodity code of the instance. Valid values:
-           * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-           * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-           * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-           * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-           * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-           * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-           * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-           * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-           
-           > **NOTE**: The field `db_instance_id` will be ignored when `commodity_code` is not a read-only type.
     :param _builtins.str db_instance_class: The DB instance class type by the user.
     :param _builtins.str db_instance_id: The ID of the instance.
            
-           > **NOTE**: The field `db_instance_id` will be ignored when `commodity_code` is not a read-only type.
-    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: "cloud_ssd", "local_ssd", "cloud_essd", "cloud_essd2", "cloud_essd3", "general_essd".
-    :param _builtins.str engine: Database type. Valid values:"MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+           > **NOTE:** The field `db_instance_id` will be ignored when `commodity_code` is not a read-only type.
+    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: `cloud_ssd`, `local_ssd`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`, `general_essd`.
+    :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
     :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid` and `Serverless`. Default to `PostPaid`.
     :param _builtins.bool multi_zone: Whether to show multi available zone. Default false to not show multi availability zone.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
-    :param _builtins.str sorted_by: Sort the results by specified fields. The supported value is' Price '. Modifying this field will trigger resource reconstruction.
-    :param _builtins.str storage_type: It has been deprecated from version 1.134.0+ and using `db_instance_storage_type` instead.
+    :param _builtins.str sorted_by: Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
+    :param _builtins.str storage_type: It has been deprecated from version 1.134.0+ and using `db_instance_storage_type` instead. Valid values: `cloud_ssd`, `local_ssd`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`, `general_essd`.
     :param _builtins.str zone_id: The Zone to launch the DB instance.
     """
     __args__ = dict()
@@ -319,32 +307,20 @@ def get_instance_classes_output(category: pulumi.Input[Optional[_builtins.str]] 
     ```
 
 
-    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+    :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverless_basic`, `serverless_standard`, `serverless_ha`, `cluster`.
     :param _builtins.str commodity_code: The commodity code of the instance. Valid values:
-           * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-           * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-           * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-           * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-           * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-           * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-           * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-           * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-           
-           > **NOTE**: The field `db_instance_id` will be ignored when `commodity_code` is not a read-only type.
     :param _builtins.str db_instance_class: The DB instance class type by the user.
     :param _builtins.str db_instance_id: The ID of the instance.
            
-           > **NOTE**: The field `db_instance_id` will be ignored when `commodity_code` is not a read-only type.
-    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: "cloud_ssd", "local_ssd", "cloud_essd", "cloud_essd2", "cloud_essd3", "general_essd".
-    :param _builtins.str engine: Database type. Valid values:"MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+           > **NOTE:** The field `db_instance_id` will be ignored when `commodity_code` is not a read-only type.
+    :param _builtins.str db_instance_storage_type: The DB instance storage space required by the user. Valid values: `cloud_ssd`, `local_ssd`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`, `general_essd`.
+    :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
     :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid` and `Serverless`. Default to `PostPaid`.
     :param _builtins.bool multi_zone: Whether to show multi available zone. Default false to not show multi availability zone.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
-    :param _builtins.str sorted_by: Sort the results by specified fields. The supported value is' Price '. Modifying this field will trigger resource reconstruction.
-    :param _builtins.str storage_type: It has been deprecated from version 1.134.0+ and using `db_instance_storage_type` instead.
+    :param _builtins.str sorted_by: Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
+    :param _builtins.str storage_type: It has been deprecated from version 1.134.0+ and using `db_instance_storage_type` instead. Valid values: `cloud_ssd`, `local_ssd`, `cloud_essd`, `cloud_essd2`, `cloud_essd3`, `general_essd`.
     :param _builtins.str zone_id: The Zone to launch the DB instance.
     """
     __args__ = dict()

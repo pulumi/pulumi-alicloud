@@ -58,13 +58,13 @@ namespace Pulumi.AliCloud.Esa
     public partial class ClientCertificate : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ClientCertificate Id
+        /// (String) ClientCertificate Id
         /// </summary>
         [Output("clientCertId")]
         public Output<string> ClientCertId { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the certificate was created.
+        /// (String) The time when the certificate was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -78,7 +78,9 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Csr { get; private set; } = null!;
 
         /// <summary>
-        /// The private key algorithm type.
+        /// The private key algorithm type. Required when `Csr` is not provided. Supported values:
+        /// - `RSA`: RSA algorithm.
+        /// - `ECC`: ECC algorithm.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
@@ -160,7 +162,9 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Csr { get; set; }
 
         /// <summary>
-        /// The private key algorithm type.
+        /// The private key algorithm type. Required when `Csr` is not provided. Supported values:
+        /// - `RSA`: RSA algorithm.
+        /// - `ECC`: ECC algorithm.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
@@ -196,13 +200,13 @@ namespace Pulumi.AliCloud.Esa
     public sealed class ClientCertificateState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ClientCertificate Id
+        /// (String) ClientCertificate Id
         /// </summary>
         [Input("clientCertId")]
         public Input<string>? ClientCertId { get; set; }
 
         /// <summary>
-        /// The time when the certificate was created.
+        /// (String) The time when the certificate was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -216,7 +220,9 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Csr { get; set; }
 
         /// <summary>
-        /// The private key algorithm type.
+        /// The private key algorithm type. Required when `Csr` is not provided. Supported values:
+        /// - `RSA`: RSA algorithm.
+        /// - `ECC`: ECC algorithm.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>

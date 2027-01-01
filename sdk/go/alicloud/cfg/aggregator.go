@@ -86,6 +86,7 @@ type Aggregator struct {
 	pulumi.CustomResourceState
 
 	// The member accounts of the account group. See `aggregatorAccounts` below.
+	//
 	// > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
 	AggregatorAccounts AggregatorAggregatorAccountArrayOutput `pulumi:"aggregatorAccounts"`
 	// The name of the account group.
@@ -95,13 +96,15 @@ type Aggregator struct {
 	// - `FOLDER`: Folder account group.
 	// - `CUSTOM`: Custom account group.
 	AggregatorType pulumi.StringOutput `pulumi:"aggregatorType"`
-	// (Available since v1.262.0) The timestamp when the account group was created.
+	// (Int, Available since v1.262.0) The timestamp when the account group was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the account group.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+	//
+	// > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
 	FolderId pulumi.StringPtrOutput `pulumi:"folderId"`
-	// The status of the account group.
+	// (String) The status of the account group.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -142,6 +145,7 @@ func GetAggregator(ctx *pulumi.Context,
 // Input properties used for looking up and filtering Aggregator resources.
 type aggregatorState struct {
 	// The member accounts of the account group. See `aggregatorAccounts` below.
+	//
 	// > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
 	AggregatorAccounts []AggregatorAggregatorAccount `pulumi:"aggregatorAccounts"`
 	// The name of the account group.
@@ -151,18 +155,21 @@ type aggregatorState struct {
 	// - `FOLDER`: Folder account group.
 	// - `CUSTOM`: Custom account group.
 	AggregatorType *string `pulumi:"aggregatorType"`
-	// (Available since v1.262.0) The timestamp when the account group was created.
+	// (Int, Available since v1.262.0) The timestamp when the account group was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the account group.
 	Description *string `pulumi:"description"`
-	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+	//
+	// > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
 	FolderId *string `pulumi:"folderId"`
-	// The status of the account group.
+	// (String) The status of the account group.
 	Status *string `pulumi:"status"`
 }
 
 type AggregatorState struct {
 	// The member accounts of the account group. See `aggregatorAccounts` below.
+	//
 	// > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
 	AggregatorAccounts AggregatorAggregatorAccountArrayInput
 	// The name of the account group.
@@ -172,13 +179,15 @@ type AggregatorState struct {
 	// - `FOLDER`: Folder account group.
 	// - `CUSTOM`: Custom account group.
 	AggregatorType pulumi.StringPtrInput
-	// (Available since v1.262.0) The timestamp when the account group was created.
+	// (Int, Available since v1.262.0) The timestamp when the account group was created.
 	CreateTime pulumi.IntPtrInput
 	// The description of the account group.
 	Description pulumi.StringPtrInput
-	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+	//
+	// > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
 	FolderId pulumi.StringPtrInput
-	// The status of the account group.
+	// (String) The status of the account group.
 	Status pulumi.StringPtrInput
 }
 
@@ -194,6 +203,7 @@ func AggregatorExists(ctx *pulumi.Context,
 
 type aggregatorArgs struct {
 	// The member accounts of the account group. See `aggregatorAccounts` below.
+	//
 	// > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
 	AggregatorAccounts []AggregatorAggregatorAccount `pulumi:"aggregatorAccounts"`
 	// The name of the account group.
@@ -205,13 +215,16 @@ type aggregatorArgs struct {
 	AggregatorType *string `pulumi:"aggregatorType"`
 	// The description of the account group.
 	Description string `pulumi:"description"`
-	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+	//
+	// > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
 	FolderId *string `pulumi:"folderId"`
 }
 
 // The set of arguments for constructing a Aggregator resource.
 type AggregatorArgs struct {
 	// The member accounts of the account group. See `aggregatorAccounts` below.
+	//
 	// > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
 	AggregatorAccounts AggregatorAggregatorAccountArrayInput
 	// The name of the account group.
@@ -223,7 +236,9 @@ type AggregatorArgs struct {
 	AggregatorType pulumi.StringPtrInput
 	// The description of the account group.
 	Description pulumi.StringInput
-	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+	// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+	//
+	// > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
 	FolderId pulumi.StringPtrInput
 }
 
@@ -315,6 +330,7 @@ func (o AggregatorOutput) ToAggregatorOutputWithContext(ctx context.Context) Agg
 }
 
 // The member accounts of the account group. See `aggregatorAccounts` below.
+//
 // > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
 func (o AggregatorOutput) AggregatorAccounts() AggregatorAggregatorAccountArrayOutput {
 	return o.ApplyT(func(v *Aggregator) AggregatorAggregatorAccountArrayOutput { return v.AggregatorAccounts }).(AggregatorAggregatorAccountArrayOutput)
@@ -333,7 +349,7 @@ func (o AggregatorOutput) AggregatorType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aggregator) pulumi.StringOutput { return v.AggregatorType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.262.0) The timestamp when the account group was created.
+// (Int, Available since v1.262.0) The timestamp when the account group was created.
 func (o AggregatorOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Aggregator) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -343,12 +359,14 @@ func (o AggregatorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aggregator) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+//
+// > **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
 func (o AggregatorOutput) FolderId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Aggregator) pulumi.StringPtrOutput { return v.FolderId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the account group.
+// (String) The status of the account group.
 func (o AggregatorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aggregator) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

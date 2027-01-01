@@ -82,14 +82,14 @@ type GetLogBackupsArgs struct {
 
 // A collection of values returned by getLogBackups.
 type GetLogBackupsResult struct {
-	// The ID of the Master node of the instance.
+	// (String) The ID of the Master node of the instance.
 	DbInstanceId string  `pulumi:"dbInstanceId"`
 	EndTime      *string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Logbackup IDs.
+	// (List) A list of Logbackup IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Logbackup Entries. Each element contains the following attributes:
+	// A list of Logbackup Entries.
 	Logbackups []GetLogBackupsLogbackup `pulumi:"logbackups"`
 	OutputFile *string                  `pulumi:"outputFile"`
 	PageNumber *int                     `pulumi:"pageNumber"`
@@ -139,7 +139,7 @@ func (o GetLogBackupsResultOutput) ToGetLogBackupsResultOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Master node of the instance.
+// (String) The ID of the Master node of the instance.
 func (o GetLogBackupsResultOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsResult) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
@@ -153,12 +153,12 @@ func (o GetLogBackupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Logbackup IDs.
+// (List) A list of Logbackup IDs.
 func (o GetLogBackupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLogBackupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Logbackup Entries. Each element contains the following attributes:
+// A list of Logbackup Entries.
 func (o GetLogBackupsResultOutput) Logbackups() GetLogBackupsLogbackupArrayOutput {
 	return o.ApplyT(func(v GetLogBackupsResult) []GetLogBackupsLogbackup { return v.Logbackups }).(GetLogBackupsLogbackupArrayOutput)
 }

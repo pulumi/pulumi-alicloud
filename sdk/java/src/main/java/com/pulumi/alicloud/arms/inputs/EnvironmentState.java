@@ -62,14 +62,14 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="environmentId")
     private @Nullable Output<String> environmentId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> environmentId() {
@@ -96,6 +96,13 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      * 
      */
     @Import(name="environmentSubType")
@@ -106,6 +113,13 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      * 
      */
     public Optional<Output<String>> environmentSubType() {
@@ -113,14 +127,14 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of environment.
+     * Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      * 
      */
     @Import(name="environmentType")
     private @Nullable Output<String> environmentType;
 
     /**
-     * @return Type of environment.
+     * @return Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      * 
      */
     public Optional<Output<String>> environmentType() {
@@ -129,9 +143,6 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      * 
      */
     @Import(name="managedType")
@@ -139,9 +150,6 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      * 
      */
     public Optional<Output<String>> managedType() {
@@ -275,7 +283,7 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environmentId The first ID of the resource.
+         * @param environmentId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -286,7 +294,7 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environmentId The first ID of the resource.
+         * @param environmentId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -321,6 +329,13 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
          * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
          * - Type of ECS: currently supports ECS.
          * - Type of Cloud: currently supports Cloud.
+         * - `ECS`
+         * - `ACK`
+         * - `Cloud`
+         * - `ManagedKubernetes`
+         * - `Kubernetes`
+         * - `ExternalKubernetes`
+         * - `One`
          * 
          * @return builder
          * 
@@ -335,6 +350,13 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
          * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
          * - Type of ECS: currently supports ECS.
          * - Type of Cloud: currently supports Cloud.
+         * - `ECS`
+         * - `ACK`
+         * - `Cloud`
+         * - `ManagedKubernetes`
+         * - `Kubernetes`
+         * - `ExternalKubernetes`
+         * - `One`
          * 
          * @return builder
          * 
@@ -344,7 +366,7 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environmentType Type of environment.
+         * @param environmentType Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
          * 
          * @return builder
          * 
@@ -355,7 +377,7 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environmentType Type of environment.
+         * @param environmentType Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
          * 
          * @return builder
          * 
@@ -366,9 +388,6 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param managedType Hosting type:
-         * - none: unmanaged. The default value of the ACK cluster.
-         * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-         * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
          * 
          * @return builder
          * 
@@ -380,9 +399,6 @@ public final class EnvironmentState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param managedType Hosting type:
-         * - none: unmanaged. The default value of the ACK cluster.
-         * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-         * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
          * 
          * @return builder
          * 

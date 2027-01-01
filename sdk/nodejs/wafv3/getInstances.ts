@@ -53,11 +53,11 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of Instance IDs.
+     * (List) A list of Instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Instance Entries. Each element contains the following attributes:
+     * A list of Instance Entries.
      */
     readonly instances: outputs.wafv3.GetInstancesInstance[];
     readonly outputFile?: string;

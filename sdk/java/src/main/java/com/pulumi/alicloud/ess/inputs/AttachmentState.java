@@ -19,14 +19,14 @@ public final class AttachmentState extends com.pulumi.resources.ResourceArgs {
     public static final AttachmentState Empty = new AttachmentState();
 
     /**
-     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      * 
      */
     @Import(name="entrusted")
     private @Nullable Output<Boolean> entrusted;
 
     /**
-     * @return Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * @return Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> entrusted() {
@@ -34,14 +34,14 @@ public final class AttachmentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to false.
+     * Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to `false`.
      * 
      */
     @Import(name="force")
     private @Nullable Output<Boolean> force;
 
     /**
-     * @return Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to false.
+     * @return Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -158,7 +158,7 @@ public final class AttachmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrusted Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+         * @param entrusted Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class AttachmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrusted Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+         * @param entrusted Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class AttachmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param force Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to false.
+         * @param force Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to `false`.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class AttachmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param force Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to false.
+         * @param force Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to `false`.
          * 
          * @return builder
          * 

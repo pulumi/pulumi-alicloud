@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsSnapshotGroupsGroupResult
     {
         /// <summary>
-        /// The description of the snapshot-consistent group.
+        /// (String) The description of the snapshot-consistent group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Snapshot Group.
+        /// (String) The ID of the Snapshot Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The ID of the resource group to which the snapshot consistency group belongs.
+        /// (String) The ID of the resource group to which the snapshot consistency group belongs.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string SnapshotGroupId;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string SnapshotGroupName;
         /// <summary>
-        /// The status of the resource.
+        /// The state of snapshot-consistent group. Valid Values: `Accomplished`, `Failed` and `Progressing`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// List of label key-value pairs.
+        /// A mapping of tags to assign to the snapshot group.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

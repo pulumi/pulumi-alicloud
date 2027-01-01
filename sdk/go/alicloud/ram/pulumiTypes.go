@@ -13,12 +13,187 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type MfaDeviceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+}
+
+// MfaDeviceTimeoutsInput is an input type that accepts MfaDeviceTimeoutsArgs and MfaDeviceTimeoutsOutput values.
+// You can construct a concrete instance of `MfaDeviceTimeoutsInput` via:
+//
+//	MfaDeviceTimeoutsArgs{...}
+type MfaDeviceTimeoutsInput interface {
+	pulumi.Input
+
+	ToMfaDeviceTimeoutsOutput() MfaDeviceTimeoutsOutput
+	ToMfaDeviceTimeoutsOutputWithContext(context.Context) MfaDeviceTimeoutsOutput
+}
+
+type MfaDeviceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (MfaDeviceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MfaDeviceTimeouts)(nil)).Elem()
+}
+
+func (i MfaDeviceTimeoutsArgs) ToMfaDeviceTimeoutsOutput() MfaDeviceTimeoutsOutput {
+	return i.ToMfaDeviceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i MfaDeviceTimeoutsArgs) ToMfaDeviceTimeoutsOutputWithContext(ctx context.Context) MfaDeviceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MfaDeviceTimeoutsOutput)
+}
+
+func (i MfaDeviceTimeoutsArgs) ToMfaDeviceTimeoutsPtrOutput() MfaDeviceTimeoutsPtrOutput {
+	return i.ToMfaDeviceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i MfaDeviceTimeoutsArgs) ToMfaDeviceTimeoutsPtrOutputWithContext(ctx context.Context) MfaDeviceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MfaDeviceTimeoutsOutput).ToMfaDeviceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// MfaDeviceTimeoutsPtrInput is an input type that accepts MfaDeviceTimeoutsArgs, MfaDeviceTimeoutsPtr and MfaDeviceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `MfaDeviceTimeoutsPtrInput` via:
+//
+//	        MfaDeviceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MfaDeviceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToMfaDeviceTimeoutsPtrOutput() MfaDeviceTimeoutsPtrOutput
+	ToMfaDeviceTimeoutsPtrOutputWithContext(context.Context) MfaDeviceTimeoutsPtrOutput
+}
+
+type mfaDeviceTimeoutsPtrType MfaDeviceTimeoutsArgs
+
+func MfaDeviceTimeoutsPtr(v *MfaDeviceTimeoutsArgs) MfaDeviceTimeoutsPtrInput {
+	return (*mfaDeviceTimeoutsPtrType)(v)
+}
+
+func (*mfaDeviceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MfaDeviceTimeouts)(nil)).Elem()
+}
+
+func (i *mfaDeviceTimeoutsPtrType) ToMfaDeviceTimeoutsPtrOutput() MfaDeviceTimeoutsPtrOutput {
+	return i.ToMfaDeviceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *mfaDeviceTimeoutsPtrType) ToMfaDeviceTimeoutsPtrOutputWithContext(ctx context.Context) MfaDeviceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MfaDeviceTimeoutsPtrOutput)
+}
+
+type MfaDeviceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (MfaDeviceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MfaDeviceTimeouts)(nil)).Elem()
+}
+
+func (o MfaDeviceTimeoutsOutput) ToMfaDeviceTimeoutsOutput() MfaDeviceTimeoutsOutput {
+	return o
+}
+
+func (o MfaDeviceTimeoutsOutput) ToMfaDeviceTimeoutsOutputWithContext(ctx context.Context) MfaDeviceTimeoutsOutput {
+	return o
+}
+
+func (o MfaDeviceTimeoutsOutput) ToMfaDeviceTimeoutsPtrOutput() MfaDeviceTimeoutsPtrOutput {
+	return o.ToMfaDeviceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o MfaDeviceTimeoutsOutput) ToMfaDeviceTimeoutsPtrOutputWithContext(ctx context.Context) MfaDeviceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MfaDeviceTimeouts) *MfaDeviceTimeouts {
+		return &v
+	}).(MfaDeviceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o MfaDeviceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MfaDeviceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o MfaDeviceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MfaDeviceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o MfaDeviceTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MfaDeviceTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type MfaDeviceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (MfaDeviceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MfaDeviceTimeouts)(nil)).Elem()
+}
+
+func (o MfaDeviceTimeoutsPtrOutput) ToMfaDeviceTimeoutsPtrOutput() MfaDeviceTimeoutsPtrOutput {
+	return o
+}
+
+func (o MfaDeviceTimeoutsPtrOutput) ToMfaDeviceTimeoutsPtrOutputWithContext(ctx context.Context) MfaDeviceTimeoutsPtrOutput {
+	return o
+}
+
+func (o MfaDeviceTimeoutsPtrOutput) Elem() MfaDeviceTimeoutsOutput {
+	return o.ApplyT(func(v *MfaDeviceTimeouts) MfaDeviceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret MfaDeviceTimeouts
+		return ret
+	}).(MfaDeviceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o MfaDeviceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MfaDeviceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o MfaDeviceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MfaDeviceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o MfaDeviceTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MfaDeviceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type PolicyStatement struct {
-	// (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
+	// List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
 	Actions []string `pulumi:"actions"`
-	// (It has been deprecated since version 1.49.0, and use field `document` to replace.) This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
+	// This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
 	Effect string `pulumi:"effect"`
-	// (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone` s Alicloud account id or you can use  `*`to replace, the`${relative_id}`is the resource description section which related to the`${service}`.
+	// List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone's Alicloud account id or you can use `*` to replace, the `${relative_id}` is the resource description section which related to the `${service}`.
 	Resources []string `pulumi:"resources"`
 }
 
@@ -34,11 +209,11 @@ type PolicyStatementInput interface {
 }
 
 type PolicyStatementArgs struct {
-	// (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
+	// List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
 	Actions pulumi.StringArrayInput `pulumi:"actions"`
-	// (It has been deprecated since version 1.49.0, and use field `document` to replace.) This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
+	// This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
 	Effect pulumi.StringInput `pulumi:"effect"`
-	// (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone` s Alicloud account id or you can use  `*`to replace, the`${relative_id}`is the resource description section which related to the`${service}`.
+	// List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone's Alicloud account id or you can use `*` to replace, the `${relative_id}` is the resource description section which related to the `${service}`.
 	Resources pulumi.StringArrayInput `pulumi:"resources"`
 }
 
@@ -93,17 +268,17 @@ func (o PolicyStatementOutput) ToPolicyStatementOutputWithContext(ctx context.Co
 	return o
 }
 
-// (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
+// List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
 func (o PolicyStatementOutput) Actions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v PolicyStatement) []string { return v.Actions }).(pulumi.StringArrayOutput)
 }
 
-// (It has been deprecated since version 1.49.0, and use field `document` to replace.) This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
+// This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
 func (o PolicyStatementOutput) Effect() pulumi.StringOutput {
 	return o.ApplyT(func(v PolicyStatement) string { return v.Effect }).(pulumi.StringOutput)
 }
 
-// (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone` s Alicloud account id or you can use  `*`to replace, the`${relative_id}`is the resource description section which related to the`${service}`.
+// List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone's Alicloud account id or you can use `*` to replace, the `${relative_id}` is the resource description section which related to the `${service}`.
 func (o PolicyStatementOutput) Resources() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v PolicyStatement) []string { return v.Resources }).(pulumi.StringArrayOutput)
 }
@@ -129,9 +304,9 @@ func (o PolicyStatementArrayOutput) Index(i pulumi.IntInput) PolicyStatementOutp
 }
 
 type GetGroupsGroup struct {
-	// Comments of the group.
+	// (String) Comments of the group.
 	Comments string `pulumi:"comments"`
-	// Name of the group.
+	// (String) Name of the group.
 	Name string `pulumi:"name"`
 }
 
@@ -147,9 +322,9 @@ type GetGroupsGroupInput interface {
 }
 
 type GetGroupsGroupArgs struct {
-	// Comments of the group.
+	// (String) Comments of the group.
 	Comments pulumi.StringInput `pulumi:"comments"`
-	// Name of the group.
+	// (String) Name of the group.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -204,12 +379,12 @@ func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Comments of the group.
+// (String) Comments of the group.
 func (o GetGroupsGroupOutput) Comments() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Comments }).(pulumi.StringOutput)
 }
 
-// Name of the group.
+// (String) Name of the group.
 func (o GetGroupsGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -234,32 +409,284 @@ func (o GetGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGroupsGroupOutput
 	}).(GetGroupsGroupOutput)
 }
 
+type GetMfaDevicesMfaDevice struct {
+	// (String) The activation time of the MFA device, in RFC 3339 format. It is empty while the device is not bound to a RAM user and activated.
+	ActivateDate string `pulumi:"activateDate"`
+	// (String) The serial number of the MFA device.
+	SerialNumber string `pulumi:"serialNumber"`
+	// (String) The name of the MFA device, derived from the serial number.
+	VirtualMfaDeviceName string `pulumi:"virtualMfaDeviceName"`
+}
+
+// GetMfaDevicesMfaDeviceInput is an input type that accepts GetMfaDevicesMfaDeviceArgs and GetMfaDevicesMfaDeviceOutput values.
+// You can construct a concrete instance of `GetMfaDevicesMfaDeviceInput` via:
+//
+//	GetMfaDevicesMfaDeviceArgs{...}
+type GetMfaDevicesMfaDeviceInput interface {
+	pulumi.Input
+
+	ToGetMfaDevicesMfaDeviceOutput() GetMfaDevicesMfaDeviceOutput
+	ToGetMfaDevicesMfaDeviceOutputWithContext(context.Context) GetMfaDevicesMfaDeviceOutput
+}
+
+type GetMfaDevicesMfaDeviceArgs struct {
+	// (String) The activation time of the MFA device, in RFC 3339 format. It is empty while the device is not bound to a RAM user and activated.
+	ActivateDate pulumi.StringInput `pulumi:"activateDate"`
+	// (String) The serial number of the MFA device.
+	SerialNumber pulumi.StringInput `pulumi:"serialNumber"`
+	// (String) The name of the MFA device, derived from the serial number.
+	VirtualMfaDeviceName pulumi.StringInput `pulumi:"virtualMfaDeviceName"`
+}
+
+func (GetMfaDevicesMfaDeviceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMfaDevicesMfaDevice)(nil)).Elem()
+}
+
+func (i GetMfaDevicesMfaDeviceArgs) ToGetMfaDevicesMfaDeviceOutput() GetMfaDevicesMfaDeviceOutput {
+	return i.ToGetMfaDevicesMfaDeviceOutputWithContext(context.Background())
+}
+
+func (i GetMfaDevicesMfaDeviceArgs) ToGetMfaDevicesMfaDeviceOutputWithContext(ctx context.Context) GetMfaDevicesMfaDeviceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMfaDevicesMfaDeviceOutput)
+}
+
+// GetMfaDevicesMfaDeviceArrayInput is an input type that accepts GetMfaDevicesMfaDeviceArray and GetMfaDevicesMfaDeviceArrayOutput values.
+// You can construct a concrete instance of `GetMfaDevicesMfaDeviceArrayInput` via:
+//
+//	GetMfaDevicesMfaDeviceArray{ GetMfaDevicesMfaDeviceArgs{...} }
+type GetMfaDevicesMfaDeviceArrayInput interface {
+	pulumi.Input
+
+	ToGetMfaDevicesMfaDeviceArrayOutput() GetMfaDevicesMfaDeviceArrayOutput
+	ToGetMfaDevicesMfaDeviceArrayOutputWithContext(context.Context) GetMfaDevicesMfaDeviceArrayOutput
+}
+
+type GetMfaDevicesMfaDeviceArray []GetMfaDevicesMfaDeviceInput
+
+func (GetMfaDevicesMfaDeviceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMfaDevicesMfaDevice)(nil)).Elem()
+}
+
+func (i GetMfaDevicesMfaDeviceArray) ToGetMfaDevicesMfaDeviceArrayOutput() GetMfaDevicesMfaDeviceArrayOutput {
+	return i.ToGetMfaDevicesMfaDeviceArrayOutputWithContext(context.Background())
+}
+
+func (i GetMfaDevicesMfaDeviceArray) ToGetMfaDevicesMfaDeviceArrayOutputWithContext(ctx context.Context) GetMfaDevicesMfaDeviceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMfaDevicesMfaDeviceArrayOutput)
+}
+
+type GetMfaDevicesMfaDeviceOutput struct{ *pulumi.OutputState }
+
+func (GetMfaDevicesMfaDeviceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMfaDevicesMfaDevice)(nil)).Elem()
+}
+
+func (o GetMfaDevicesMfaDeviceOutput) ToGetMfaDevicesMfaDeviceOutput() GetMfaDevicesMfaDeviceOutput {
+	return o
+}
+
+func (o GetMfaDevicesMfaDeviceOutput) ToGetMfaDevicesMfaDeviceOutputWithContext(ctx context.Context) GetMfaDevicesMfaDeviceOutput {
+	return o
+}
+
+// (String) The activation time of the MFA device, in RFC 3339 format. It is empty while the device is not bound to a RAM user and activated.
+func (o GetMfaDevicesMfaDeviceOutput) ActivateDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMfaDevicesMfaDevice) string { return v.ActivateDate }).(pulumi.StringOutput)
+}
+
+// (String) The serial number of the MFA device.
+func (o GetMfaDevicesMfaDeviceOutput) SerialNumber() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMfaDevicesMfaDevice) string { return v.SerialNumber }).(pulumi.StringOutput)
+}
+
+// (String) The name of the MFA device, derived from the serial number.
+func (o GetMfaDevicesMfaDeviceOutput) VirtualMfaDeviceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMfaDevicesMfaDevice) string { return v.VirtualMfaDeviceName }).(pulumi.StringOutput)
+}
+
+type GetMfaDevicesMfaDeviceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMfaDevicesMfaDeviceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMfaDevicesMfaDevice)(nil)).Elem()
+}
+
+func (o GetMfaDevicesMfaDeviceArrayOutput) ToGetMfaDevicesMfaDeviceArrayOutput() GetMfaDevicesMfaDeviceArrayOutput {
+	return o
+}
+
+func (o GetMfaDevicesMfaDeviceArrayOutput) ToGetMfaDevicesMfaDeviceArrayOutputWithContext(ctx context.Context) GetMfaDevicesMfaDeviceArrayOutput {
+	return o
+}
+
+func (o GetMfaDevicesMfaDeviceArrayOutput) Index(i pulumi.IntInput) GetMfaDevicesMfaDeviceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMfaDevicesMfaDevice {
+		return vs[0].([]GetMfaDevicesMfaDevice)[vs[1].(int)]
+	}).(GetMfaDevicesMfaDeviceOutput)
+}
+
+type GetMfaDevicesTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read *string `pulumi:"read"`
+}
+
+// GetMfaDevicesTimeoutsInput is an input type that accepts GetMfaDevicesTimeoutsArgs and GetMfaDevicesTimeoutsOutput values.
+// You can construct a concrete instance of `GetMfaDevicesTimeoutsInput` via:
+//
+//	GetMfaDevicesTimeoutsArgs{...}
+type GetMfaDevicesTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetMfaDevicesTimeoutsOutput() GetMfaDevicesTimeoutsOutput
+	ToGetMfaDevicesTimeoutsOutputWithContext(context.Context) GetMfaDevicesTimeoutsOutput
+}
+
+type GetMfaDevicesTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetMfaDevicesTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMfaDevicesTimeouts)(nil)).Elem()
+}
+
+func (i GetMfaDevicesTimeoutsArgs) ToGetMfaDevicesTimeoutsOutput() GetMfaDevicesTimeoutsOutput {
+	return i.ToGetMfaDevicesTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetMfaDevicesTimeoutsArgs) ToGetMfaDevicesTimeoutsOutputWithContext(ctx context.Context) GetMfaDevicesTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMfaDevicesTimeoutsOutput)
+}
+
+func (i GetMfaDevicesTimeoutsArgs) ToGetMfaDevicesTimeoutsPtrOutput() GetMfaDevicesTimeoutsPtrOutput {
+	return i.ToGetMfaDevicesTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetMfaDevicesTimeoutsArgs) ToGetMfaDevicesTimeoutsPtrOutputWithContext(ctx context.Context) GetMfaDevicesTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMfaDevicesTimeoutsOutput).ToGetMfaDevicesTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetMfaDevicesTimeoutsPtrInput is an input type that accepts GetMfaDevicesTimeoutsArgs, GetMfaDevicesTimeoutsPtr and GetMfaDevicesTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetMfaDevicesTimeoutsPtrInput` via:
+//
+//	        GetMfaDevicesTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetMfaDevicesTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetMfaDevicesTimeoutsPtrOutput() GetMfaDevicesTimeoutsPtrOutput
+	ToGetMfaDevicesTimeoutsPtrOutputWithContext(context.Context) GetMfaDevicesTimeoutsPtrOutput
+}
+
+type getMfaDevicesTimeoutsPtrType GetMfaDevicesTimeoutsArgs
+
+func GetMfaDevicesTimeoutsPtr(v *GetMfaDevicesTimeoutsArgs) GetMfaDevicesTimeoutsPtrInput {
+	return (*getMfaDevicesTimeoutsPtrType)(v)
+}
+
+func (*getMfaDevicesTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMfaDevicesTimeouts)(nil)).Elem()
+}
+
+func (i *getMfaDevicesTimeoutsPtrType) ToGetMfaDevicesTimeoutsPtrOutput() GetMfaDevicesTimeoutsPtrOutput {
+	return i.ToGetMfaDevicesTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getMfaDevicesTimeoutsPtrType) ToGetMfaDevicesTimeoutsPtrOutputWithContext(ctx context.Context) GetMfaDevicesTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMfaDevicesTimeoutsPtrOutput)
+}
+
+type GetMfaDevicesTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetMfaDevicesTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMfaDevicesTimeouts)(nil)).Elem()
+}
+
+func (o GetMfaDevicesTimeoutsOutput) ToGetMfaDevicesTimeoutsOutput() GetMfaDevicesTimeoutsOutput {
+	return o
+}
+
+func (o GetMfaDevicesTimeoutsOutput) ToGetMfaDevicesTimeoutsOutputWithContext(ctx context.Context) GetMfaDevicesTimeoutsOutput {
+	return o
+}
+
+func (o GetMfaDevicesTimeoutsOutput) ToGetMfaDevicesTimeoutsPtrOutput() GetMfaDevicesTimeoutsPtrOutput {
+	return o.ToGetMfaDevicesTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetMfaDevicesTimeoutsOutput) ToGetMfaDevicesTimeoutsPtrOutputWithContext(ctx context.Context) GetMfaDevicesTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMfaDevicesTimeouts) *GetMfaDevicesTimeouts {
+		return &v
+	}).(GetMfaDevicesTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetMfaDevicesTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMfaDevicesTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetMfaDevicesTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMfaDevicesTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMfaDevicesTimeouts)(nil)).Elem()
+}
+
+func (o GetMfaDevicesTimeoutsPtrOutput) ToGetMfaDevicesTimeoutsPtrOutput() GetMfaDevicesTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetMfaDevicesTimeoutsPtrOutput) ToGetMfaDevicesTimeoutsPtrOutputWithContext(ctx context.Context) GetMfaDevicesTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetMfaDevicesTimeoutsPtrOutput) Elem() GetMfaDevicesTimeoutsOutput {
+	return o.ApplyT(func(v *GetMfaDevicesTimeouts) GetMfaDevicesTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetMfaDevicesTimeouts
+		return ret
+	}).(GetMfaDevicesTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetMfaDevicesTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetMfaDevicesTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetPoliciesPolicy struct {
-	// The number of references to the policy.
+	// (Int) The number of references to the policy.
 	AttachmentCount int `pulumi:"attachmentCount"`
-	// The time when the policy was created.
+	// (String) The time when the policy was created.
 	CreateDate string `pulumi:"createDate"`
-	// The default version of the policy.
+	// (String) The default version of the policy.
 	DefaultVersion string `pulumi:"defaultVersion"`
-	// The description of the policy.
+	// (String) The description of the policy.
 	Description string `pulumi:"description"`
-	// The document of the policy. **Note:** `document` takes effect only if `enableDetails` is set to `true`.
+	// (String) The document of the policy.
 	Document string `pulumi:"document"`
-	// (Available since v1.114.0) The ID of the Policy.
+	// (String, Available since v1.114.0) The ID of the Policy.
 	Id string `pulumi:"id"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	Name string `pulumi:"name"`
-	// (Available since v1.114.0) The document of the policy. **Note:** `policyDocument` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.114.0) The document of the policy.
 	PolicyDocument string `pulumi:"policyDocument"`
-	// (Available since v1.114.0) The name of the policy.
+	// (String, Available since v1.114.0) The name of the policy.
 	PolicyName string `pulumi:"policyName"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The type of the policy. Valid values: `System` and `Custom`.
 	Type string `pulumi:"type"`
-	// The time when the policy was updated.
+	// (String) The time when the policy was updated.
 	UpdateDate string `pulumi:"updateDate"`
-	// (Available since v1.114.0) The ID of the default policy version. **Note:** `versionId` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.114.0) The ID of the default policy version.
 	VersionId string `pulumi:"versionId"`
 }
 
@@ -275,31 +702,31 @@ type GetPoliciesPolicyInput interface {
 }
 
 type GetPoliciesPolicyArgs struct {
-	// The number of references to the policy.
+	// (Int) The number of references to the policy.
 	AttachmentCount pulumi.IntInput `pulumi:"attachmentCount"`
-	// The time when the policy was created.
+	// (String) The time when the policy was created.
 	CreateDate pulumi.StringInput `pulumi:"createDate"`
-	// The default version of the policy.
+	// (String) The default version of the policy.
 	DefaultVersion pulumi.StringInput `pulumi:"defaultVersion"`
-	// The description of the policy.
+	// (String) The description of the policy.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The document of the policy. **Note:** `document` takes effect only if `enableDetails` is set to `true`.
+	// (String) The document of the policy.
 	Document pulumi.StringInput `pulumi:"document"`
-	// (Available since v1.114.0) The ID of the Policy.
+	// (String, Available since v1.114.0) The ID of the Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Available since v1.114.0) The document of the policy. **Note:** `policyDocument` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.114.0) The document of the policy.
 	PolicyDocument pulumi.StringInput `pulumi:"policyDocument"`
-	// (Available since v1.114.0) The name of the policy.
+	// (String, Available since v1.114.0) The name of the policy.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The type of the policy. Valid values: `System` and `Custom`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The time when the policy was updated.
+	// (String) The time when the policy was updated.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
-	// (Available since v1.114.0) The ID of the default policy version. **Note:** `versionId` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.114.0) The ID of the default policy version.
 	VersionId pulumi.StringInput `pulumi:"versionId"`
 }
 
@@ -354,47 +781,47 @@ func (o GetPoliciesPolicyOutput) ToGetPoliciesPolicyOutputWithContext(ctx contex
 	return o
 }
 
-// The number of references to the policy.
+// (Int) The number of references to the policy.
 func (o GetPoliciesPolicyOutput) AttachmentCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) int { return v.AttachmentCount }).(pulumi.IntOutput)
 }
 
-// The time when the policy was created.
+// (String) The time when the policy was created.
 func (o GetPoliciesPolicyOutput) CreateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.CreateDate }).(pulumi.StringOutput)
 }
 
-// The default version of the policy.
+// (String) The default version of the policy.
 func (o GetPoliciesPolicyOutput) DefaultVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.DefaultVersion }).(pulumi.StringOutput)
 }
 
-// The description of the policy.
+// (String) The description of the policy.
 func (o GetPoliciesPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The document of the policy. **Note:** `document` takes effect only if `enableDetails` is set to `true`.
+// (String) The document of the policy.
 func (o GetPoliciesPolicyOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Document }).(pulumi.StringOutput)
 }
 
-// (Available since v1.114.0) The ID of the Policy.
+// (String, Available since v1.114.0) The ID of the Policy.
 func (o GetPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the policy.
+// (String) The name of the policy.
 func (o GetPoliciesPolicyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.114.0) The document of the policy. **Note:** `policyDocument` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.114.0) The document of the policy.
 func (o GetPoliciesPolicyOutput) PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyDocument }).(pulumi.StringOutput)
 }
 
-// (Available since v1.114.0) The name of the policy.
+// (String, Available since v1.114.0) The name of the policy.
 func (o GetPoliciesPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
 }
@@ -409,12 +836,12 @@ func (o GetPoliciesPolicyOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The time when the policy was updated.
+// (String) The time when the policy was updated.
 func (o GetPoliciesPolicyOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
 
-// (Available since v1.114.0) The ID of the default policy version. **Note:** `versionId` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.114.0) The ID of the default policy version.
 func (o GetPoliciesPolicyOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.VersionId }).(pulumi.StringOutput)
 }
@@ -794,15 +1221,15 @@ func (o GetPolicyDocumentStatementPrincipalArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetRolePolicyAttachmentsAttachment struct {
-	// The time when the role was attached to the policy.
+	// (String) The time when the role was attached to the policy.
 	AttachDate string `pulumi:"attachDate"`
-	// The policy description.
+	// (String) The policy description.
 	Description string `pulumi:"description"`
-	// The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
+	// (String) The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
 	Id string `pulumi:"id"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	PolicyName string `pulumi:"policyName"`
-	// Policy type.- Custom: Custom policy.- System: System policy.
+	// (String) Policy type.- Custom: Custom policy.- System: System policy.
 	PolicyType string `pulumi:"policyType"`
 }
 
@@ -818,15 +1245,15 @@ type GetRolePolicyAttachmentsAttachmentInput interface {
 }
 
 type GetRolePolicyAttachmentsAttachmentArgs struct {
-	// The time when the role was attached to the policy.
+	// (String) The time when the role was attached to the policy.
 	AttachDate pulumi.StringInput `pulumi:"attachDate"`
-	// The policy description.
+	// (String) The policy description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
+	// (String) The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
-	// Policy type.- Custom: Custom policy.- System: System policy.
+	// (String) Policy type.- Custom: Custom policy.- System: System policy.
 	PolicyType pulumi.StringInput `pulumi:"policyType"`
 }
 
@@ -881,27 +1308,27 @@ func (o GetRolePolicyAttachmentsAttachmentOutput) ToGetRolePolicyAttachmentsAtta
 	return o
 }
 
-// The time when the role was attached to the policy.
+// (String) The time when the role was attached to the policy.
 func (o GetRolePolicyAttachmentsAttachmentOutput) AttachDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsAttachment) string { return v.AttachDate }).(pulumi.StringOutput)
 }
 
-// The policy description.
+// (String) The policy description.
 func (o GetRolePolicyAttachmentsAttachmentOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsAttachment) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
+// (String) The ID of the resource supplied above. The value is formulated as `role:<policy_name>:<policy_type>:<role_name>`.
 func (o GetRolePolicyAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the policy.
+// (String) The name of the policy.
 func (o GetRolePolicyAttachmentsAttachmentOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsAttachment) string { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Policy type.- Custom: Custom policy.- System: System policy.
+// (String) Policy type.- Custom: Custom policy.- System: System policy.
 func (o GetRolePolicyAttachmentsAttachmentOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsAttachment) string { return v.PolicyType }).(pulumi.StringOutput)
 }
@@ -927,23 +1354,23 @@ func (o GetRolePolicyAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetRolesRole struct {
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn string `pulumi:"arn"`
-	// The policy that specifies the trusted entity to assume the RAM role.
+	// (String) The policy that specifies the trusted entity to assume the RAM role.
 	AssumeRolePolicyDocument string `pulumi:"assumeRolePolicyDocument"`
-	// The creation time.
+	// (String) The creation time.
 	CreateDate string `pulumi:"createDate"`
-	// The description of the RAM role.
+	// (String) The description of the RAM role.
 	Description string `pulumi:"description"`
-	// The policy that specifies the trusted entity to assume the RAM role.
+	// (String) The policy that specifies the trusted entity to assume the RAM role.
 	Document string `pulumi:"document"`
-	// The ID of the RAM role.
+	// (String) The ID of the RAM role.
 	Id string `pulumi:"id"`
-	// The name of the RAM role.
+	// (String) The name of the RAM role.
 	Name string `pulumi:"name"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The update time.
+	// (String) The update time.
 	UpdateDate string `pulumi:"updateDate"`
 }
 
@@ -959,23 +1386,23 @@ type GetRolesRoleInput interface {
 }
 
 type GetRolesRoleArgs struct {
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// The policy that specifies the trusted entity to assume the RAM role.
+	// (String) The policy that specifies the trusted entity to assume the RAM role.
 	AssumeRolePolicyDocument pulumi.StringInput `pulumi:"assumeRolePolicyDocument"`
-	// The creation time.
+	// (String) The creation time.
 	CreateDate pulumi.StringInput `pulumi:"createDate"`
-	// The description of the RAM role.
+	// (String) The description of the RAM role.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The policy that specifies the trusted entity to assume the RAM role.
+	// (String) The policy that specifies the trusted entity to assume the RAM role.
 	Document pulumi.StringInput `pulumi:"document"`
-	// The ID of the RAM role.
+	// (String) The ID of the RAM role.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the RAM role.
+	// (String) The name of the RAM role.
 	Name pulumi.StringInput `pulumi:"name"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The update time.
+	// (String) The update time.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
 }
 
@@ -1030,37 +1457,37 @@ func (o GetRolesRoleOutput) ToGetRolesRoleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 func (o GetRolesRoleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The policy that specifies the trusted entity to assume the RAM role.
+// (String) The policy that specifies the trusted entity to assume the RAM role.
 func (o GetRolesRoleOutput) AssumeRolePolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.AssumeRolePolicyDocument }).(pulumi.StringOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o GetRolesRoleOutput) CreateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.CreateDate }).(pulumi.StringOutput)
 }
 
-// The description of the RAM role.
+// (String) The description of the RAM role.
 func (o GetRolesRoleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The policy that specifies the trusted entity to assume the RAM role.
+// (String) The policy that specifies the trusted entity to assume the RAM role.
 func (o GetRolesRoleOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Document }).(pulumi.StringOutput)
 }
 
-// The ID of the RAM role.
+// (String) The ID of the RAM role.
 func (o GetRolesRoleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the RAM role.
+// (String) The name of the RAM role.
 func (o GetRolesRoleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1070,7 +1497,7 @@ func (o GetRolesRoleOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRolesRole) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The update time.
+// (String) The update time.
 func (o GetRolesRoleOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesRole) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
@@ -1096,17 +1523,17 @@ func (o GetRolesRoleArrayOutput) Index(i pulumi.IntInput) GetRolesRoleOutput {
 }
 
 type GetSamlProvidersProvider struct {
-	// The Alibaba Cloud Resource Name (ARN) of the IdP.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
 	Arn string `pulumi:"arn"`
-	// The description of SAML Provider.
+	// (String) The description of SAML Provider.
 	Description string `pulumi:"description"`
-	// The encodedsaml metadata document.
+	// (String) The encodedsaml metadata document.
 	EncodedsamlMetadataDocument string `pulumi:"encodedsamlMetadataDocument"`
-	// The ID of the SAML Provider.
+	// (String) The ID of the SAML Provider.
 	Id string `pulumi:"id"`
-	// The saml provider name.
+	// (String) The saml provider name.
 	SamlProviderName string `pulumi:"samlProviderName"`
-	// The update time.
+	// (String) The update time.
 	UpdateDate string `pulumi:"updateDate"`
 }
 
@@ -1122,17 +1549,17 @@ type GetSamlProvidersProviderInput interface {
 }
 
 type GetSamlProvidersProviderArgs struct {
-	// The Alibaba Cloud Resource Name (ARN) of the IdP.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// The description of SAML Provider.
+	// (String) The description of SAML Provider.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The encodedsaml metadata document.
+	// (String) The encodedsaml metadata document.
 	EncodedsamlMetadataDocument pulumi.StringInput `pulumi:"encodedsamlMetadataDocument"`
-	// The ID of the SAML Provider.
+	// (String) The ID of the SAML Provider.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The saml provider name.
+	// (String) The saml provider name.
 	SamlProviderName pulumi.StringInput `pulumi:"samlProviderName"`
-	// The update time.
+	// (String) The update time.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
 }
 
@@ -1187,32 +1614,32 @@ func (o GetSamlProvidersProviderOutput) ToGetSamlProvidersProviderOutputWithCont
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the IdP.
+// (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
 func (o GetSamlProvidersProviderOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSamlProvidersProvider) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The description of SAML Provider.
+// (String) The description of SAML Provider.
 func (o GetSamlProvidersProviderOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSamlProvidersProvider) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The encodedsaml metadata document.
+// (String) The encodedsaml metadata document.
 func (o GetSamlProvidersProviderOutput) EncodedsamlMetadataDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSamlProvidersProvider) string { return v.EncodedsamlMetadataDocument }).(pulumi.StringOutput)
 }
 
-// The ID of the SAML Provider.
+// (String) The ID of the SAML Provider.
 func (o GetSamlProvidersProviderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSamlProvidersProvider) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The saml provider name.
+// (String) The saml provider name.
 func (o GetSamlProvidersProviderOutput) SamlProviderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSamlProvidersProvider) string { return v.SamlProviderName }).(pulumi.StringOutput)
 }
 
-// The update time.
+// (String) The update time.
 func (o GetSamlProvidersProviderOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSamlProvidersProvider) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
@@ -1238,19 +1665,19 @@ func (o GetSamlProvidersProviderArrayOutput) Index(i pulumi.IntInput) GetSamlPro
 }
 
 type GetSystemPolicysPolicy struct {
-	// Number of references.
+	// (Int) Number of references.
 	AttachmentCount int `pulumi:"attachmentCount"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The permission policy description.
+	// (String) The permission policy description.
 	Description string `pulumi:"description"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The permission policy name.
+	// (String) The permission policy name.
 	PolicyName string `pulumi:"policyName"`
-	// Permission policy type.
+	// (String) Permission policy type.
 	PolicyType string `pulumi:"policyType"`
-	// Modification time.
+	// (String) Modification time.
 	UpdateDate string `pulumi:"updateDate"`
 }
 
@@ -1266,19 +1693,19 @@ type GetSystemPolicysPolicyInput interface {
 }
 
 type GetSystemPolicysPolicyArgs struct {
-	// Number of references.
+	// (Int) Number of references.
 	AttachmentCount pulumi.IntInput `pulumi:"attachmentCount"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The permission policy description.
+	// (String) The permission policy description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The permission policy name.
+	// (String) The permission policy name.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
-	// Permission policy type.
+	// (String) Permission policy type.
 	PolicyType pulumi.StringInput `pulumi:"policyType"`
-	// Modification time.
+	// (String) Modification time.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
 }
 
@@ -1333,37 +1760,37 @@ func (o GetSystemPolicysPolicyOutput) ToGetSystemPolicysPolicyOutputWithContext(
 	return o
 }
 
-// Number of references.
+// (Int) Number of references.
 func (o GetSystemPolicysPolicyOutput) AttachmentCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) int { return v.AttachmentCount }).(pulumi.IntOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o GetSystemPolicysPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The permission policy description.
+// (String) The permission policy description.
 func (o GetSystemPolicysPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetSystemPolicysPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The permission policy name.
+// (String) The permission policy name.
 func (o GetSystemPolicysPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Permission policy type.
+// (String) Permission policy type.
 func (o GetSystemPolicysPolicyOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
 }
 
-// Modification time.
+// (String) Modification time.
 func (o GetSystemPolicysPolicyOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemPolicysPolicy) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
@@ -1389,11 +1816,11 @@ func (o GetSystemPolicysPolicyArrayOutput) Index(i pulumi.IntInput) GetSystemPol
 }
 
 type GetUsersUser struct {
-	// Creation date of the user.
+	// (String) Creation date of the user.
 	CreateDate string `pulumi:"createDate"`
-	// The original id is user's name, but it is user id in 1.37.0+.
+	// (String) The original id is user's name, but it is user id in 1.37.0+.
 	Id string `pulumi:"id"`
-	// Name of the user.
+	// (String) Name of the user.
 	Name string `pulumi:"name"`
 }
 
@@ -1409,11 +1836,11 @@ type GetUsersUserInput interface {
 }
 
 type GetUsersUserArgs struct {
-	// Creation date of the user.
+	// (String) Creation date of the user.
 	CreateDate pulumi.StringInput `pulumi:"createDate"`
-	// The original id is user's name, but it is user id in 1.37.0+.
+	// (String) The original id is user's name, but it is user id in 1.37.0+.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the user.
+	// (String) Name of the user.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -1468,17 +1895,17 @@ func (o GetUsersUserOutput) ToGetUsersUserOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Creation date of the user.
+// (String) Creation date of the user.
 func (o GetUsersUserOutput) CreateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.CreateDate }).(pulumi.StringOutput)
 }
 
-// The original id is user's name, but it is user id in 1.37.0+.
+// (String) The original id is user's name, but it is user id in 1.37.0+.
 func (o GetUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the user.
+// (String) Name of the user.
 func (o GetUsersUserOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1504,10 +1931,16 @@ func (o GetUsersUserArrayOutput) Index(i pulumi.IntInput) GetUsersUserOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*MfaDeviceTimeoutsInput)(nil)).Elem(), MfaDeviceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MfaDeviceTimeoutsPtrInput)(nil)).Elem(), MfaDeviceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyStatementInput)(nil)).Elem(), PolicyStatementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyStatementArrayInput)(nil)).Elem(), PolicyStatementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupsGroupInput)(nil)).Elem(), GetGroupsGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupsGroupArrayInput)(nil)).Elem(), GetGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMfaDevicesMfaDeviceInput)(nil)).Elem(), GetMfaDevicesMfaDeviceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMfaDevicesMfaDeviceArrayInput)(nil)).Elem(), GetMfaDevicesMfaDeviceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMfaDevicesTimeoutsInput)(nil)).Elem(), GetMfaDevicesTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMfaDevicesTimeoutsPtrInput)(nil)).Elem(), GetMfaDevicesTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesPolicyInput)(nil)).Elem(), GetPoliciesPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesPolicyArrayInput)(nil)).Elem(), GetPoliciesPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPolicyDocumentStatementInput)(nil)).Elem(), GetPolicyDocumentStatementArgs{})
@@ -1526,10 +1959,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemPolicysPolicyArrayInput)(nil)).Elem(), GetSystemPolicysPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserInput)(nil)).Elem(), GetUsersUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserArrayInput)(nil)).Elem(), GetUsersUserArray{})
+	pulumi.RegisterOutputType(MfaDeviceTimeoutsOutput{})
+	pulumi.RegisterOutputType(MfaDeviceTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(PolicyStatementOutput{})
 	pulumi.RegisterOutputType(PolicyStatementArrayOutput{})
 	pulumi.RegisterOutputType(GetGroupsGroupOutput{})
 	pulumi.RegisterOutputType(GetGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetMfaDevicesMfaDeviceOutput{})
+	pulumi.RegisterOutputType(GetMfaDevicesMfaDeviceArrayOutput{})
+	pulumi.RegisterOutputType(GetMfaDevicesTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetMfaDevicesTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetPoliciesPolicyOutput{})
 	pulumi.RegisterOutputType(GetPoliciesPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetPolicyDocumentStatementOutput{})

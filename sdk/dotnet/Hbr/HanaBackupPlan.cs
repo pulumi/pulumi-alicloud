@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> DatabaseName { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the plan.
+        /// (String) The id of the plan.
         /// </summary>
         [Output("planId")]
         public Output<string> PlanId { get; private set; } = null!;
@@ -290,7 +290,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? DatabaseName { get; set; }
 
         /// <summary>
-        /// The id of the plan.
+        /// (String) The id of the plan.
         /// </summary>
         [Input("planId")]
         public Input<string>? PlanId { get; set; }

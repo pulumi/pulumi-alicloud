@@ -47,7 +47,7 @@ class JobTemplateArgs:
         :param pulumi.Input[_builtins.str] mem: A Single Compute Node Maximum Memory.
         :param pulumi.Input[_builtins.int] node: Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
         :param pulumi.Input[_builtins.str] package_path: Job Commands the Directory.
-        :param pulumi.Input[_builtins.int] priority: The Job Priority.
+        :param pulumi.Input[_builtins.int] priority: The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue: The Job Queue.
         :param pulumi.Input[_builtins.bool] re_runable: If the Job Is Support for the Re-Run.
         :param pulumi.Input[_builtins.str] runas_user: The name of the user who performed the job.
@@ -55,7 +55,7 @@ class JobTemplateArgs:
         :param pulumi.Input[_builtins.str] stdout_redirect_path: Standard Output Path and.
         :param pulumi.Input[_builtins.int] task: A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
         :param pulumi.Input[_builtins.int] thread: A Single Task and the Number of Required Threads.
-        :param pulumi.Input[_builtins.str] variables: The Job of the Environment Variable.
+        :param pulumi.Input[_builtins.str] variables: The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         pulumi.set(__self__, "command_line", command_line)
         pulumi.set(__self__, "job_template_name", job_template_name)
@@ -190,7 +190,7 @@ class JobTemplateArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Job Priority.
+        The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         """
         return pulumi.get(self, "priority")
 
@@ -286,7 +286,7 @@ class JobTemplateArgs:
     @pulumi.getter
     def variables(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Job of the Environment Variable.
+        The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         return pulumi.get(self, "variables")
 
@@ -326,7 +326,7 @@ class _JobTemplateState:
         :param pulumi.Input[_builtins.str] mem: A Single Compute Node Maximum Memory.
         :param pulumi.Input[_builtins.int] node: Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
         :param pulumi.Input[_builtins.str] package_path: Job Commands the Directory.
-        :param pulumi.Input[_builtins.int] priority: The Job Priority.
+        :param pulumi.Input[_builtins.int] priority: The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue: The Job Queue.
         :param pulumi.Input[_builtins.bool] re_runable: If the Job Is Support for the Re-Run.
         :param pulumi.Input[_builtins.str] runas_user: The name of the user who performed the job.
@@ -334,7 +334,7 @@ class _JobTemplateState:
         :param pulumi.Input[_builtins.str] stdout_redirect_path: Standard Output Path and.
         :param pulumi.Input[_builtins.int] task: A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
         :param pulumi.Input[_builtins.int] thread: A Single Task and the Number of Required Threads.
-        :param pulumi.Input[_builtins.str] variables: The Job of the Environment Variable.
+        :param pulumi.Input[_builtins.str] variables: The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         if array_request is not None:
             pulumi.set(__self__, "array_request", array_request)
@@ -471,7 +471,7 @@ class _JobTemplateState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Job Priority.
+        The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         """
         return pulumi.get(self, "priority")
 
@@ -567,7 +567,7 @@ class _JobTemplateState:
     @pulumi.getter
     def variables(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Job of the Environment Variable.
+        The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         return pulumi.get(self, "variables")
 
@@ -641,7 +641,7 @@ class JobTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mem: A Single Compute Node Maximum Memory.
         :param pulumi.Input[_builtins.int] node: Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
         :param pulumi.Input[_builtins.str] package_path: Job Commands the Directory.
-        :param pulumi.Input[_builtins.int] priority: The Job Priority.
+        :param pulumi.Input[_builtins.int] priority: The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue: The Job Queue.
         :param pulumi.Input[_builtins.bool] re_runable: If the Job Is Support for the Re-Run.
         :param pulumi.Input[_builtins.str] runas_user: The name of the user who performed the job.
@@ -649,7 +649,7 @@ class JobTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] stdout_redirect_path: Standard Output Path and.
         :param pulumi.Input[_builtins.int] task: A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
         :param pulumi.Input[_builtins.int] thread: A Single Task and the Number of Required Threads.
-        :param pulumi.Input[_builtins.str] variables: The Job of the Environment Variable.
+        :param pulumi.Input[_builtins.str] variables: The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         ...
     @overload
@@ -792,7 +792,7 @@ class JobTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mem: A Single Compute Node Maximum Memory.
         :param pulumi.Input[_builtins.int] node: Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
         :param pulumi.Input[_builtins.str] package_path: Job Commands the Directory.
-        :param pulumi.Input[_builtins.int] priority: The Job Priority.
+        :param pulumi.Input[_builtins.int] priority: The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         :param pulumi.Input[_builtins.str] queue: The Job Queue.
         :param pulumi.Input[_builtins.bool] re_runable: If the Job Is Support for the Re-Run.
         :param pulumi.Input[_builtins.str] runas_user: The name of the user who performed the job.
@@ -800,7 +800,7 @@ class JobTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] stdout_redirect_path: Standard Output Path and.
         :param pulumi.Input[_builtins.int] task: A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
         :param pulumi.Input[_builtins.int] thread: A Single Task and the Number of Required Threads.
-        :param pulumi.Input[_builtins.str] variables: The Job of the Environment Variable.
+        :param pulumi.Input[_builtins.str] variables: The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -933,7 +933,7 @@ class JobTemplate(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The Job Priority.
+        The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         """
         return pulumi.get(self, "priority")
 
@@ -997,7 +997,7 @@ class JobTemplate(pulumi.CustomResource):
     @pulumi.getter
     def variables(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Job of the Environment Variable.
+        The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         """
         return pulumi.get(self, "variables")
 

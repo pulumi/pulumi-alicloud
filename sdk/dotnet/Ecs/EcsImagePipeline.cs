@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// For information about ECS Image Pipeline and how to use it, see [What is Image Pipeline](https://www.alibabacloud.com/help/en/doc-detail/200427.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.163.0+.
+    /// &gt; **NOTE:** Available since v1.163.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -145,7 +145,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool> DeleteInstanceOnFailure { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        /// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -289,7 +291,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? DeleteInstanceOnFailure { get; set; }
 
         /// <summary>
-        /// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        /// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -407,7 +411,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? DeleteInstanceOnFailure { get; set; }
 
         /// <summary>
-        /// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        /// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }

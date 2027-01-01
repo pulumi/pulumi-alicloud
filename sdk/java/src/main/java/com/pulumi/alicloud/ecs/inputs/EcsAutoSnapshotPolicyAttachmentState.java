@@ -46,14 +46,14 @@ public final class EcsAutoSnapshotPolicyAttachmentState extends com.pulumi.resou
     }
 
     /**
-     * (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+     * (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+     * @return (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -129,7 +129,7 @@ public final class EcsAutoSnapshotPolicyAttachmentState extends com.pulumi.resou
         }
 
         /**
-         * @param regionId (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+         * @param regionId (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class EcsAutoSnapshotPolicyAttachmentState extends com.pulumi.resou
         }
 
         /**
-         * @param regionId (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+         * @param regionId (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
          * 
          * @return builder
          * 

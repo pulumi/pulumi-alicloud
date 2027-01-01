@@ -98,45 +98,45 @@ export interface GetRouterInterfacesResult {
      */
     readonly id: string;
     /**
-     * A list of router interface IDs.
+     * (List) A list of router interface IDs.
      */
     readonly ids: string[];
     /**
-     * A list of router interfaces. Each element contains the following attributes:
+     * A list of router interfaces.
      */
     readonly interfaces: outputs.vpc.GetRouterInterfacesInterface[];
     readonly nameRegex?: string;
     /**
-     * A list of router interface names.
+     * (List) A list of router interface names.
      */
     readonly names: string[];
     /**
-     * Peer router interface ID.
+     * (String) Peer router interface ID.
      */
     readonly oppositeInterfaceId?: string;
     /**
-     * Account ID of the owner of the peer router interface.
+     * (String) Account ID of the owner of the peer router interface.
      */
     readonly oppositeInterfaceOwnerId?: string;
     readonly outputFile?: string;
     /**
-     * Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+     * (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
      */
     readonly role?: string;
     /**
-     * ID of the VRouter located in the local region.
+     * (String) ID of the VRouter located in the local region.
      */
     readonly routerId?: string;
     /**
-     * Router type in the local region. Possible values: `VRouter` and `VBR`.
+     * (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
      */
     readonly routerType?: string;
     /**
-     * Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+     * (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
      */
     readonly specification?: string;
     /**
-     * Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+     * (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
      */
     readonly status?: string;
 }

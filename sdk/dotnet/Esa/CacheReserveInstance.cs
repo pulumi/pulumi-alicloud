@@ -76,13 +76,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> CrRegion { get; private set; } = null!;
 
         /// <summary>
-        /// Instance purchase time.
+        /// (String) Instance purchase time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable auto payment.
+        /// Specifies whether to enable auto payment. Valid values: `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<int?> QuotaGb { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the cache reserve instance. , it is unavailable.
+        /// (String) The status of the cache reserve instance. , it is unavailable.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? CrRegion { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable auto payment.
+        /// Specifies whether to enable auto payment. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -218,13 +218,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? CrRegion { get; set; }
 
         /// <summary>
-        /// Instance purchase time.
+        /// (String) Instance purchase time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable auto payment.
+        /// Specifies whether to enable auto payment. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? QuotaGb { get; set; }
 
         /// <summary>
-        /// The status of the cache reserve instance. , it is unavailable.
+        /// (String) The status of the cache reserve instance. , it is unavailable.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

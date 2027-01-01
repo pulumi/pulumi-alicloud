@@ -40,14 +40,14 @@ public final class SecretParameterState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Parameter creation time
+     * (String) Parameter creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Parameter creation time
+     * @return (String) Parameter creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -237,7 +237,7 @@ public final class SecretParameterState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime Parameter creation time
+         * @param createTime (String) Parameter creation time
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class SecretParameterState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime Parameter creation time
+         * @param createTime (String) Parameter creation time
          * 
          * @return builder
          * 

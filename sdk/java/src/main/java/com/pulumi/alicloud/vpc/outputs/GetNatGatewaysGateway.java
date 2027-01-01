@@ -14,57 +14,57 @@ import java.util.Objects;
 @CustomType
 public final class GetNatGatewaysGateway {
     /**
-     * @return The state of the NAT gateway.
+     * @return (String) The state of the NAT gateway.
      * 
      */
     private String businessStatus;
     /**
-     * @return Indicates whether deletion protection is enabled.
+     * @return (Bool) Indicates whether deletion protection is enabled.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return The description of the NAT gateway.
+     * @return (String) The description of the NAT gateway.
      * 
      */
     private String description;
     /**
-     * @return Indicates whether the traffic monitoring feature is enabled.
+     * @return (Bool) Indicates whether the traffic monitoring feature is enabled.
      * 
      */
     private Boolean ecsMetricEnabled;
     /**
-     * @return The time when the NAT gateway expires.
+     * @return (String) The time when the NAT gateway expires.
      * 
      */
     private String expiredTime;
     /**
-     * @return The ID of the DNAT table.
+     * @return (List) The ID of the DNAT table.
      * 
      */
     private List<String> forwardTableIds;
     /**
-     * @return The ID of the NAT gateway.
+     * @return (String) The ID of the NAT gateway.
      * 
      */
     private String id;
     /**
-     * @return The metering method of the NAT gateway.
+     * @return (String) The metering method of the NAT gateway.
      * 
      */
     private String internetChargeType;
     /**
-     * @return The ip address of the bind eip.
+     * @return (List) The ip address of the bind eip.
      * 
      */
     private List<String> ipLists;
     /**
-     * @return Name of the NAT gateway.
+     * @return (String) Name of the NAT gateway.
      * 
      */
     private String name;
     /**
-     * @return The ID of the NAT gateway.
+     * @return (String) The ID of the NAT gateway.
      * 
      */
     private String natGatewayId;
@@ -79,7 +79,7 @@ public final class GetNatGatewaysGateway {
      */
     private String natType;
     /**
-     * @return (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+     * @return (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
      * 
      */
     private String networkType;
@@ -94,12 +94,12 @@ public final class GetNatGatewaysGateway {
      */
     private String resourceGroupId;
     /**
-     * @return The ID of the SNAT table that is associated with the NAT gateway.
+     * @return (List) The ID of the SNAT table that is associated with the NAT gateway.
      * 
      */
     private List<String> snatTableIds;
     /**
-     * @return The specification of the NAT gateway.
+     * @return (String) The specification of the NAT gateway.
      * 
      */
     private String spec;
@@ -124,84 +124,84 @@ public final class GetNatGatewaysGateway {
      */
     private String vpcId;
     /**
-     * @return The ID of the vSwitch to which the NAT gateway belongs.
+     * @return (String) The ID of the vSwitch to which the NAT gateway belongs.
      * 
      */
     private String vswitchId;
 
     private GetNatGatewaysGateway() {}
     /**
-     * @return The state of the NAT gateway.
+     * @return (String) The state of the NAT gateway.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return Indicates whether deletion protection is enabled.
+     * @return (Bool) Indicates whether deletion protection is enabled.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The description of the NAT gateway.
+     * @return (String) The description of the NAT gateway.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Indicates whether the traffic monitoring feature is enabled.
+     * @return (Bool) Indicates whether the traffic monitoring feature is enabled.
      * 
      */
     public Boolean ecsMetricEnabled() {
         return this.ecsMetricEnabled;
     }
     /**
-     * @return The time when the NAT gateway expires.
+     * @return (String) The time when the NAT gateway expires.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the DNAT table.
+     * @return (List) The ID of the DNAT table.
      * 
      */
     public List<String> forwardTableIds() {
         return this.forwardTableIds;
     }
     /**
-     * @return The ID of the NAT gateway.
+     * @return (String) The ID of the NAT gateway.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The metering method of the NAT gateway.
+     * @return (String) The metering method of the NAT gateway.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return The ip address of the bind eip.
+     * @return (List) The ip address of the bind eip.
      * 
      */
     public List<String> ipLists() {
         return this.ipLists;
     }
     /**
-     * @return Name of the NAT gateway.
+     * @return (String) Name of the NAT gateway.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of the NAT gateway.
+     * @return (String) The ID of the NAT gateway.
      * 
      */
     public String natGatewayId() {
@@ -222,7 +222,7 @@ public final class GetNatGatewaysGateway {
         return this.natType;
     }
     /**
-     * @return (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+     * @return (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
      * 
      */
     public String networkType() {
@@ -243,14 +243,14 @@ public final class GetNatGatewaysGateway {
         return this.resourceGroupId;
     }
     /**
-     * @return The ID of the SNAT table that is associated with the NAT gateway.
+     * @return (List) The ID of the SNAT table that is associated with the NAT gateway.
      * 
      */
     public List<String> snatTableIds() {
         return this.snatTableIds;
     }
     /**
-     * @return The specification of the NAT gateway.
+     * @return (String) The specification of the NAT gateway.
      * 
      */
     public String spec() {
@@ -285,7 +285,7 @@ public final class GetNatGatewaysGateway {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vSwitch to which the NAT gateway belongs.
+     * @return (String) The ID of the vSwitch to which the NAT gateway belongs.
      * 
      */
     public String vswitchId() {

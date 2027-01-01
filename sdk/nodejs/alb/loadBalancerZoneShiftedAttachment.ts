@@ -139,7 +139,7 @@ export class LoadBalancerZoneShiftedAttachment extends pulumi.CustomResource {
      */
     declare public readonly loadBalancerId: pulumi.Output<string>;
     /**
-     * Availability zone status. Value:
+     * (String) Availability zone status. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -198,7 +198,7 @@ export interface LoadBalancerZoneShiftedAttachmentState {
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
-     * Availability zone status. Value:
+     * (String) Availability zone status. Value:
      */
     status?: pulumi.Input<string | undefined>;
     /**

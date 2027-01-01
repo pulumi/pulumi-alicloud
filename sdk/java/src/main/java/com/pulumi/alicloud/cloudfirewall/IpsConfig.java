@@ -28,6 +28,8 @@ import javax.annotation.Nullable;
  * 
  * Basic Usage
  * 
+ * Before applying this configuration, create a Cloud Firewall instance and wait until it is available.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -35,11 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.cloudfirewall.Instance;
- * import com.pulumi.alicloud.cloudfirewall.InstanceArgs;
  * import com.pulumi.alicloud.cloudfirewall.IpsConfig;
  * import com.pulumi.alicloud.cloudfirewall.IpsConfigArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -55,11 +54,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Instance("default", InstanceArgs.builder()
- *             .paymentType("PayAsYouGo")
- *             .build());
- * 
- *         var defaultIpsConfig = new IpsConfig("defaultIpsConfig", IpsConfigArgs.builder()
+ *         var default_ = new IpsConfig("default", IpsConfigArgs.builder()
  *             .lang("zh")
  *             .maxSdl(1000)
  *             .basicRules(1)
@@ -67,9 +62,7 @@ import javax.annotation.Nullable;
  *             .ctiRules(0)
  *             .patchRules(0)
  *             .ruleClass(1)
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(default_)
- *                 .build());
+ *             .build());
  * 
  *     }
  * }
@@ -87,43 +80,35 @@ import javax.annotation.Nullable;
  * Cloud Firewall IPS Config can be imported using the id, e.g.
  * 
  * ```sh
- * $ terraform import alicloud_cloud_firewall_ips_config.example 
+ * $ terraform import alicloud_cloud_firewall_ips_config.example
  * ```
  * 
  */
 @ResourceType(type="alicloud:cloudfirewall/ipsConfig:IpsConfig")
 public class IpsConfig extends com.pulumi.resources.CustomResource {
     /**
-     * Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Basic rule switch. Valid values:
      * 
      */
     @Export(name="basicRules", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> basicRules;
 
     /**
-     * @return Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * @return Basic rule switch. Valid values:
      * 
      */
     public Output<Optional<Integer>> basicRules() {
         return Codegen.optional(this.basicRules);
     }
     /**
-     * Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Threat intelligence. Valid values:
      * 
      */
     @Export(name="ctiRules", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> ctiRules;
 
     /**
-     * @return Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * @return Threat intelligence. Valid values:
      * 
      */
     public Output<Optional<Integer>> ctiRules() {
@@ -144,70 +129,56 @@ public class IpsConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lang);
     }
     /**
-     * Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      * 
      */
     @Export(name="maxSdl", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maxSdl;
 
     /**
-     * @return Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * @return Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      * 
      */
     public Output<Optional<Integer>> maxSdl() {
         return Codegen.optional(this.maxSdl);
     }
     /**
-     * Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Virtual patch switch. Valid values:
      * 
      */
     @Export(name="patchRules", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> patchRules;
 
     /**
-     * @return Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * @return Virtual patch switch. Valid values:
      * 
      */
     public Output<Optional<Integer>> patchRules() {
         return Codegen.optional(this.patchRules);
     }
     /**
-     * The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * The IPS rule group. Supported values:
      * 
      */
     @Export(name="ruleClass", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> ruleClass;
 
     /**
-     * @return The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * @return The IPS rule group. Supported values:
      * 
      */
     public Output<Optional<Integer>> ruleClass() {
         return Codegen.optional(this.ruleClass);
     }
     /**
-     * IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * The IPS defense mode. Supported values:
      * 
      */
     @Export(name="runMode", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> runMode;
 
     /**
-     * @return IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * @return The IPS defense mode. Supported values:
      * 
      */
     public Output<Optional<Integer>> runMode() {

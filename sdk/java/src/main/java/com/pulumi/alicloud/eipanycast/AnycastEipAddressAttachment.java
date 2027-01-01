@@ -113,7 +113,7 @@ import javax.annotation.Nullable;
  * 
  * Multiple Usage
  * 
- * &gt; **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default * *. /li&gt; li&gt; If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
+ * &gt; **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default**. /li&gt; li&gt; If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
  * 
  * <pre>
  * {@code
@@ -293,8 +293,8 @@ public class AnycastEipAddressAttachment extends com.pulumi.resources.CustomReso
     }
     /**
      * Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      * 
      */
     @Export(name="associationMode", refs={String.class}, tree="[0]")
@@ -302,8 +302,8 @@ public class AnycastEipAddressAttachment extends com.pulumi.resources.CustomReso
 
     /**
      * @return Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      * 
      */
     public Output<String> associationMode() {
@@ -339,8 +339,8 @@ public class AnycastEipAddressAttachment extends com.pulumi.resources.CustomReso
     }
     /**
      * The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      * 
      */
     @Export(name="bindInstanceType", refs={String.class}, tree="[0]")
@@ -348,22 +348,22 @@ public class AnycastEipAddressAttachment extends com.pulumi.resources.CustomReso
 
     /**
      * @return The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      * 
      */
     public Output<String> bindInstanceType() {
         return this.bindInstanceType;
     }
     /**
-     * Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
+     * (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
      * 
      */
     @Export(name="bindTime", refs={String.class}, tree="[0]")
     private Output<String> bindTime;
 
     /**
-     * @return Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
+     * @return (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
      * 
      */
     public Output<String> bindTime() {
@@ -398,14 +398,14 @@ public class AnycastEipAddressAttachment extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.privateIpAddress);
     }
     /**
-     * The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+     * (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+     * @return (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
      * 
      */
     public Output<String> status() {

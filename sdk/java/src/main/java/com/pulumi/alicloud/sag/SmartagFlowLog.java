@@ -228,14 +228,14 @@ public class SmartagFlowLog extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.slsRegionId);
     }
     /**
-     * The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * @return The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      * 
      */
     public Output<String> status() {

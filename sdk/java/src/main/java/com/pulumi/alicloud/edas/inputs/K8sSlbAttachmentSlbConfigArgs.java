@@ -49,14 +49,14 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The scheduler policy of SLB configuration, values can be &#39;rr&#39;(round-robin) or &#39;wrr&#39;(weighted round-robin).
+     * The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
      * 
      */
     @Import(name="scheduler", required=true)
     private Output<String> scheduler;
 
     /**
-     * @return The scheduler policy of SLB configuration, values can be &#39;rr&#39;(round-robin) or &#39;wrr&#39;(weighted round-robin).
+     * @return The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
      * 
      */
     public Output<String> scheduler() {
@@ -64,14 +64,14 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with &#39;specification&#39; field.
+     * The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
      * 
      */
     @Import(name="slbId")
     private @Nullable Output<String> slbId;
 
     /**
-     * @return The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with &#39;specification&#39; field.
+     * @return The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
      * 
      */
     public Optional<Output<String>> slbId() {
@@ -79,14 +79,14 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for &#39;slb.s1.small&#39;.
+     * The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
      * 
      */
     @Import(name="specification")
     private @Nullable Output<String> specification;
 
     /**
-     * @return The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for &#39;slb.s1.small&#39;.
+     * @return The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
      * 
      */
     public Optional<Output<String>> specification() {
@@ -94,14 +94,14 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The type of SLB instance, values can be &#39;internet&#39; or &#39;intranet&#39;.
+     * The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The type of SLB instance, values can be &#39;internet&#39; or &#39;intranet&#39;.
+     * @return The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
      * 
      */
     public Output<String> type() {
@@ -190,7 +190,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param scheduler The scheduler policy of SLB configuration, values can be &#39;rr&#39;(round-robin) or &#39;wrr&#39;(weighted round-robin).
+         * @param scheduler The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param scheduler The scheduler policy of SLB configuration, values can be &#39;rr&#39;(round-robin) or &#39;wrr&#39;(weighted round-robin).
+         * @param scheduler The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param slbId The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with &#39;specification&#39; field.
+         * @param slbId The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param slbId The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with &#39;specification&#39; field.
+         * @param slbId The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param specification The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for &#39;slb.s1.small&#39;.
+         * @param specification The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param specification The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for &#39;slb.s1.small&#39;.
+         * @param specification The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type The type of SLB instance, values can be &#39;internet&#39; or &#39;intranet&#39;.
+         * @param type The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class K8sSlbAttachmentSlbConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type The type of SLB instance, values can be &#39;internet&#39; or &#39;intranet&#39;.
+         * @param type The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 

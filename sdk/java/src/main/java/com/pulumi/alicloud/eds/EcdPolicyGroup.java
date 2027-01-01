@@ -8,6 +8,8 @@ import com.pulumi.alicloud.eds.EcdPolicyGroupArgs;
 import com.pulumi.alicloud.eds.inputs.EcdPolicyGroupState;
 import com.pulumi.alicloud.eds.outputs.EcdPolicyGroupAuthorizeAccessPolicyRule;
 import com.pulumi.alicloud.eds.outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule;
+import com.pulumi.alicloud.eds.outputs.EcdPolicyGroupClientType;
+import com.pulumi.alicloud.eds.outputs.EcdPolicyGroupDomainResolveRule;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -24,6 +26,8 @@ import javax.annotation.Nullable;
  * For information about Elastic Desktop Service (ECD) Policy Group and how to use it, see [What is Policy Group](https://www.alibabacloud.com/help/en/wuying-workspace/developer-reference/api-ecd-2020-09-30-createpolicygroup).
  * 
  * &gt; **NOTE:** Available since v1.130.0.
+ * 
+ * &gt; **NOTE:** Importing a policy group records the domain access control the server returns: `domainResolveRuleType` comes from the service, and the rules are recorded as `domainList` when they carry no descriptions or as `domainResolveRule` blocks when they do. Dropping the recorded fields without managing them is a visible removal diff, and applying it disables the control. To take over an imported configuration, manage the same form with matching values; to clear it, set `domainResolveRuleType = &#34;off&#34;`. Refresh records the switch the server reports, so a close that failed or was reverted out of band reappears as a plan diff against the configured value and the next apply re-sends it.
  * 
  * ## Example Usage
  * 
@@ -81,6 +85,80 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * Domain Access Control Usage
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.eds.EcdPolicyGroup;
+ * import com.pulumi.alicloud.eds.EcdPolicyGroupArgs;
+ * import com.pulumi.alicloud.eds.inputs.EcdPolicyGroupDomainResolveRuleArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var default_ = new EcdPolicyGroup("default", EcdPolicyGroupArgs.builder()
+ *             .policyGroupName("terraform-example")
+ *             .domainResolveRuleType("on")
+ *             .domainResolveRules(EcdPolicyGroupDomainResolveRuleArgs.builder()
+ *                 .domain("*.trycloudflare.com")
+ *                 .policy("block")
+ *                 .description("block wildcard domain")
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * To remove the domain access control configuration, set `domainResolveRuleType` to `off` (and drop the `domainResolveRule` blocks):
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.eds.EcdPolicyGroup;
+ * import com.pulumi.alicloud.eds.EcdPolicyGroupArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var default_ = new EcdPolicyGroup("default", EcdPolicyGroupArgs.builder()
+ *             .policyGroupName("terraform-example")
+ *             .domainResolveRuleType("off")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Elastic Desktop Service (ECD) Policy Group can be imported using the id, e.g.
@@ -135,6 +213,20 @@ public class EcdPolicyGroup extends com.pulumi.resources.CustomResource {
         return this.cameraRedirect;
     }
     /**
+     * The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+     * 
+     */
+    @Export(name="clientTypes", refs={List.class,EcdPolicyGroupClientType.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<EcdPolicyGroupClientType>> clientTypes;
+
+    /**
+     * @return The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+     * 
+     */
+    public Output<Optional<List<EcdPolicyGroupClientType>>> clientTypes() {
+        return Codegen.optional(this.clientTypes);
+    }
+    /**
      * The clipboard policy. Valid values: `off`, `read`, `readwrite`.
      * 
      */
@@ -149,18 +241,78 @@ public class EcdPolicyGroup extends com.pulumi.resources.CustomResource {
         return this.clipboard;
     }
     /**
-     * The list of domain.
+     * The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+     * 
+     * &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = &#34;off&#34;` and drop the configured form), apply, then configure the other form.
      * 
      */
     @Export(name="domainList", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> domainList;
 
     /**
-     * @return The list of domain.
+     * @return The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+     * 
+     * &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = &#34;off&#34;` and drop the configured form), apply, then configure the other form.
      * 
      */
     public Output<Optional<String>> domainList() {
         return Codegen.optional(this.domainList);
+    }
+    /**
+     * The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+     * 
+     */
+    @Export(name="domainResolveRuleType", refs={String.class}, tree="[0]")
+    private Output<String> domainResolveRuleType;
+
+    /**
+     * @return The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+     * 
+     */
+    public Output<String> domainResolveRuleType() {
+        return this.domainResolveRuleType;
+    }
+    /**
+     * The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+     * 
+     */
+    @Export(name="domainResolveRules", refs={List.class,EcdPolicyGroupDomainResolveRule.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<EcdPolicyGroupDomainResolveRule>> domainResolveRules;
+
+    /**
+     * @return The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+     * 
+     */
+    public Output<Optional<List<EcdPolicyGroupDomainResolveRule>>> domainResolveRules() {
+        return Codegen.optional(this.domainResolveRules);
+    }
+    /**
+     * Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+     * 
+     */
+    @Export(name="endUserApplyAdminCoordinate", refs={String.class}, tree="[0]")
+    private Output<String> endUserApplyAdminCoordinate;
+
+    /**
+     * @return Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+     * 
+     */
+    public Output<String> endUserApplyAdminCoordinate() {
+        return this.endUserApplyAdminCoordinate;
+    }
+    /**
+     * Whether to allow end users to join user groups. Valid values: `off`, `on`.
+     * 
+     */
+    @Export(name="endUserGroupCoordinate", refs={String.class}, tree="[0]")
+    private Output<String> endUserGroupCoordinate;
+
+    /**
+     * @return Whether to allow end users to join user groups. Valid values: `off`, `on`.
+     * 
+     */
+    public Output<String> endUserGroupCoordinate() {
+        return this.endUserGroupCoordinate;
     }
     /**
      * The access of html5. Valid values: `off`, `on`.
@@ -191,46 +343,74 @@ public class EcdPolicyGroup extends com.pulumi.resources.CustomResource {
         return this.htmlFileTransfer;
     }
     /**
-     * Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+     * The network communication protocol. Valid values: `BOTH`, `TCP`.
+     * 
+     */
+    @Export(name="internetCommunicationProtocol", refs={String.class}, tree="[0]")
+    private Output<String> internetCommunicationProtocol;
+
+    /**
+     * @return The network communication protocol. Valid values: `BOTH`, `TCP`.
+     * 
+     */
+    public Output<String> internetCommunicationProtocol() {
+        return this.internetCommunicationProtocol;
+    }
+    /**
+     * Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
      * 
      */
     @Export(name="localDrive", refs={String.class}, tree="[0]")
     private Output<String> localDrive;
 
     /**
-     * @return Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+     * @return Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
      * 
      */
     public Output<String> localDrive() {
         return this.localDrive;
     }
     /**
-     * The name of policy group.
+     * The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
      * 
      */
     @Export(name="policyGroupName", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> policyGroupName;
+    private Output<String> policyGroupName;
 
     /**
-     * @return The name of policy group.
+     * @return The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
      * 
      */
-    public Output<Optional<String>> policyGroupName() {
-        return Codegen.optional(this.policyGroupName);
+    public Output<String> policyGroupName() {
+        return this.policyGroupName;
     }
     /**
-     * Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+     * Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
      * 
      */
     @Export(name="recording", refs={String.class}, tree="[0]")
     private Output<String> recording;
 
     /**
-     * @return Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+     * @return Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
      * 
      */
     public Output<String> recording() {
         return this.recording;
+    }
+    /**
+     * The recording duration. Valid values: `10`, `20`, `30`, `60`.
+     * 
+     */
+    @Export(name="recordingDuration", refs={Integer.class}, tree="[0]")
+    private Output<Integer> recordingDuration;
+
+    /**
+     * @return The recording duration. Valid values: `10`, `20`, `30`, `60`.
+     * 
+     */
+    public Output<Integer> recordingDuration() {
+        return this.recordingDuration;
     }
     /**
      * The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
@@ -247,14 +427,14 @@ public class EcdPolicyGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.recordingEndTime);
     }
     /**
-     * The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+     * The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
      * 
      */
     @Export(name="recordingExpires", refs={Integer.class}, tree="[0]")
     private Output<Integer> recordingExpires;
 
     /**
-     * @return The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+     * @return The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
      * 
      */
     public Output<Integer> recordingExpires() {
@@ -289,14 +469,14 @@ public class EcdPolicyGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.recordingStartTime);
     }
     /**
-     * The status of policy.
+     * (String) The status of policy.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of policy.
+     * @return (String) The status of policy.
      * 
      */
     public Output<String> status() {

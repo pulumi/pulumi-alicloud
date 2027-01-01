@@ -74,13 +74,14 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+        /// 
         /// &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         /// </summary>
         [Output("cidrMask")]
         public Output<int?> CidrMask { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -92,7 +93,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> PublicIpAddressPoolId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the VPC Public Ip Address Pool Cidr Block.
+        /// (String) The status of the VPC Public Ip Address Pool Cidr Block.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -151,6 +152,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+        /// 
         /// &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         /// </summary>
         [Input("cidrMask")]
@@ -178,13 +180,14 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+        /// 
         /// &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         /// </summary>
         [Input("cidrMask")]
         public Input<int>? CidrMask { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -196,7 +199,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PublicIpAddressPoolId { get; set; }
 
         /// <summary>
-        /// The status of the VPC Public Ip Address Pool Cidr Block.
+        /// (String) The status of the VPC Public Ip Address Pool Cidr Block.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

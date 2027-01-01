@@ -52,14 +52,14 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     @Import(name="dbInstanceClass", required=true)
     private Output<String> dbInstanceClass;
 
     /**
-     * @return The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     public Output<String> dbInstanceClass() {
@@ -112,14 +112,14 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      * 
      */
     @Import(name="engineMinorVersion")
     private @Nullable Output<String> engineMinorVersion;
 
     /**
-     * @return The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * @return The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      * 
      */
     public Optional<Output<String>> engineMinorVersion() {
@@ -142,14 +142,14 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * @return It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      * 
      */
     public Optional<Output<String>> period() {
@@ -157,14 +157,14 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     @Import(name="periodTime")
     private @Nullable Output<Integer> periodTime;
 
     /**
-     * @return The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     public Optional<Output<Integer>> periodTime() {
@@ -191,7 +191,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      * 
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      * 
@@ -201,7 +201,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> upgradedEngineMinorVersion;
 
     /**
-     * @return Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * @return Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      * 
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      * 
@@ -337,7 +337,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbInstanceClass The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbInstanceClass The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbInstanceClass The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbInstanceClass The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
          * 
          * @return builder
          * 
@@ -473,7 +473,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+         * @param period It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
          * 
          * @return builder
          * 
@@ -484,7 +484,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+         * @param period It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
          * 
          * @return builder
          * 
@@ -494,7 +494,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodTime The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+         * @param periodTime The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -505,7 +505,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodTime The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+         * @param periodTime The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
          * 
          * @return builder
          * 
@@ -554,7 +554,7 @@ public final class DbInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
          * 
          * @return builder
          * 

@@ -118,19 +118,19 @@ import (
 type CustomRoutingEndpointGroupDestination struct {
 	pulumi.CustomResourceState
 
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint Group Destination.
+	// (String) The ID of the Custom Routing Endpoint Group Destination.
 	CustomRoutingEndpointGroupDestinationId pulumi.StringOutput `pulumi:"customRoutingEndpointGroupDestinationId"`
 	// The ID of the endpoint group.
 	EndpointGroupId pulumi.StringOutput `pulumi:"endpointGroupId"`
 	// The start port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	FromPort pulumi.IntOutput `pulumi:"fromPort"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
 	// The backend service protocol of the endpoint group. Valid values: `TCP`, `UDP`, `TCP, UDP`.
 	Protocols pulumi.StringArrayOutput `pulumi:"protocols"`
-	// The status of the Custom Routing Endpoint Group Destination.
+	// (String) The status of the Custom Routing Endpoint Group Destination.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The end port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	ToPort pulumi.IntOutput `pulumi:"toPort"`
@@ -178,38 +178,38 @@ func GetCustomRoutingEndpointGroupDestination(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CustomRoutingEndpointGroupDestination resources.
 type customRoutingEndpointGroupDestinationState struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint Group Destination.
+	// (String) The ID of the Custom Routing Endpoint Group Destination.
 	CustomRoutingEndpointGroupDestinationId *string `pulumi:"customRoutingEndpointGroupDestinationId"`
 	// The ID of the endpoint group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
 	// The start port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	FromPort *int `pulumi:"fromPort"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId *string `pulumi:"listenerId"`
 	// The backend service protocol of the endpoint group. Valid values: `TCP`, `UDP`, `TCP, UDP`.
 	Protocols []string `pulumi:"protocols"`
-	// The status of the Custom Routing Endpoint Group Destination.
+	// (String) The status of the Custom Routing Endpoint Group Destination.
 	Status *string `pulumi:"status"`
 	// The end port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	ToPort *int `pulumi:"toPort"`
 }
 
 type CustomRoutingEndpointGroupDestinationState struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId pulumi.StringPtrInput
-	// The ID of the Custom Routing Endpoint Group Destination.
+	// (String) The ID of the Custom Routing Endpoint Group Destination.
 	CustomRoutingEndpointGroupDestinationId pulumi.StringPtrInput
 	// The ID of the endpoint group.
 	EndpointGroupId pulumi.StringPtrInput
 	// The start port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	FromPort pulumi.IntPtrInput
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId pulumi.StringPtrInput
 	// The backend service protocol of the endpoint group. Valid values: `TCP`, `UDP`, `TCP, UDP`.
 	Protocols pulumi.StringArrayInput
-	// The status of the Custom Routing Endpoint Group Destination.
+	// (String) The status of the Custom Routing Endpoint Group Destination.
 	Status pulumi.StringPtrInput
 	// The end port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	ToPort pulumi.IntPtrInput
@@ -335,12 +335,12 @@ func (o CustomRoutingEndpointGroupDestinationOutput) ToCustomRoutingEndpointGrou
 	return o
 }
 
-// The ID of the GA instance.
+// (String) The ID of the GA instance.
 func (o CustomRoutingEndpointGroupDestinationOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointGroupDestination) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint Group Destination.
+// (String) The ID of the Custom Routing Endpoint Group Destination.
 func (o CustomRoutingEndpointGroupDestinationOutput) CustomRoutingEndpointGroupDestinationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointGroupDestination) pulumi.StringOutput {
 		return v.CustomRoutingEndpointGroupDestinationId
@@ -357,7 +357,7 @@ func (o CustomRoutingEndpointGroupDestinationOutput) FromPort() pulumi.IntOutput
 	return o.ApplyT(func(v *CustomRoutingEndpointGroupDestination) pulumi.IntOutput { return v.FromPort }).(pulumi.IntOutput)
 }
 
-// The ID of the listener.
+// (String) The ID of the listener.
 func (o CustomRoutingEndpointGroupDestinationOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointGroupDestination) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
@@ -367,7 +367,7 @@ func (o CustomRoutingEndpointGroupDestinationOutput) Protocols() pulumi.StringAr
 	return o.ApplyT(func(v *CustomRoutingEndpointGroupDestination) pulumi.StringArrayOutput { return v.Protocols }).(pulumi.StringArrayOutput)
 }
 
-// The status of the Custom Routing Endpoint Group Destination.
+// (String) The status of the Custom Routing Endpoint Group Destination.
 func (o CustomRoutingEndpointGroupDestinationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointGroupDestination) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

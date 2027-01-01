@@ -20,17 +20,17 @@ public final class GetApplicationScalingRulesRule {
      */
     private String appId;
     /**
-     * @return The CreateTime of the Application Scaling Rule.
+     * @return (String) The CreateTime of the Application Scaling Rule.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Application Scaling Rule.
+     * @return (String) The ID of the Application Scaling Rule.
      * 
      */
     private String id;
     /**
-     * @return Whether to enable the auto scaling policy.
+     * @return (Bool) Whether to enable the auto scaling policy.
      * 
      */
     private Boolean scalingRuleEnable;
@@ -40,7 +40,7 @@ public final class GetApplicationScalingRulesRule {
      */
     private List<GetApplicationScalingRulesRuleScalingRuleMetric> scalingRuleMetrics;
     /**
-     * @return The name of the scaling rule.
+     * @return (String) The name of the scaling rule.
      * 
      */
     private String scalingRuleName;
@@ -50,7 +50,7 @@ public final class GetApplicationScalingRulesRule {
      */
     private List<GetApplicationScalingRulesRuleScalingRuleTimer> scalingRuleTimers;
     /**
-     * @return Flexible strategy type.
+     * @return (String) Flexible strategy type.
      * 
      */
     private String scalingRuleType;
@@ -64,21 +64,21 @@ public final class GetApplicationScalingRulesRule {
         return this.appId;
     }
     /**
-     * @return The CreateTime of the Application Scaling Rule.
+     * @return (String) The CreateTime of the Application Scaling Rule.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Application Scaling Rule.
+     * @return (String) The ID of the Application Scaling Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to enable the auto scaling policy.
+     * @return (Bool) Whether to enable the auto scaling policy.
      * 
      */
     public Boolean scalingRuleEnable() {
@@ -92,7 +92,7 @@ public final class GetApplicationScalingRulesRule {
         return this.scalingRuleMetrics;
     }
     /**
-     * @return The name of the scaling rule.
+     * @return (String) The name of the scaling rule.
      * 
      */
     public String scalingRuleName() {
@@ -106,7 +106,7 @@ public final class GetApplicationScalingRulesRule {
         return this.scalingRuleTimers;
     }
     /**
-     * @return Flexible strategy type.
+     * @return (String) Flexible strategy type.
      * 
      */
     public String scalingRuleType() {

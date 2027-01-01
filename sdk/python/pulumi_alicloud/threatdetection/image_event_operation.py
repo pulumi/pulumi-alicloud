@@ -30,9 +30,11 @@ class ImageEventOperationArgs:
         """
         The set of arguments for constructing a ImageEventOperation resource.
 
-        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
-        :param pulumi.Input[_builtins.str] event_type: The alert type.
-        :param pulumi.Input[_builtins.str] operation_code: The operation code.
+        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+               
+               > **NOTE:** From version 1.255.0, `conditions` can be modified.
+        :param pulumi.Input[_builtins.str] event_type: The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
+        :param pulumi.Input[_builtins.str] operation_code: The operation code. Valid values: `whitelist`.
         :param pulumi.Input[_builtins.str] event_key: The keyword of the alert item.
         :param pulumi.Input[_builtins.str] event_name: The name of the alert item.
         :param pulumi.Input[_builtins.str] note: The remarks.
@@ -57,7 +59,9 @@ class ImageEventOperationArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[_builtins.str]:
         """
-        The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+        The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+
+        > **NOTE:** From version 1.255.0, `conditions` can be modified.
         """
         return pulumi.get(self, "conditions")
 
@@ -69,7 +73,7 @@ class ImageEventOperationArgs:
     @pulumi.getter(name="eventType")
     def event_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The alert type.
+        The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         """
         return pulumi.get(self, "event_type")
 
@@ -81,7 +85,7 @@ class ImageEventOperationArgs:
     @pulumi.getter(name="operationCode")
     def operation_code(self) -> pulumi.Input[_builtins.str]:
         """
-        The operation code.
+        The operation code. Valid values: `whitelist`.
         """
         return pulumi.get(self, "operation_code")
 
@@ -164,12 +168,14 @@ class _ImageEventOperationState:
         """
         Input properties used for looking up and filtering ImageEventOperation resources.
 
-        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+               
+               > **NOTE:** From version 1.255.0, `conditions` can be modified.
         :param pulumi.Input[_builtins.str] event_key: The keyword of the alert item.
         :param pulumi.Input[_builtins.str] event_name: The name of the alert item.
-        :param pulumi.Input[_builtins.str] event_type: The alert type.
+        :param pulumi.Input[_builtins.str] event_type: The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         :param pulumi.Input[_builtins.str] note: The remarks.
-        :param pulumi.Input[_builtins.str] operation_code: The operation code.
+        :param pulumi.Input[_builtins.str] operation_code: The operation code. Valid values: `whitelist`.
         :param pulumi.Input[_builtins.str] scenarios: The application scope of the rule.
         :param pulumi.Input[_builtins.str] source: The source of the whitelist. Valid values:
         """
@@ -194,7 +200,9 @@ class _ImageEventOperationState:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+        The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+
+        > **NOTE:** From version 1.255.0, `conditions` can be modified.
         """
         return pulumi.get(self, "conditions")
 
@@ -230,7 +238,7 @@ class _ImageEventOperationState:
     @pulumi.getter(name="eventType")
     def event_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert type.
+        The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         """
         return pulumi.get(self, "event_type")
 
@@ -254,7 +262,7 @@ class _ImageEventOperationState:
     @pulumi.getter(name="operationCode")
     def operation_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operation code.
+        The operation code. Valid values: `whitelist`.
         """
         return pulumi.get(self, "operation_code")
 
@@ -356,12 +364,14 @@ class ImageEventOperation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+               
+               > **NOTE:** From version 1.255.0, `conditions` can be modified.
         :param pulumi.Input[_builtins.str] event_key: The keyword of the alert item.
         :param pulumi.Input[_builtins.str] event_name: The name of the alert item.
-        :param pulumi.Input[_builtins.str] event_type: The alert type.
+        :param pulumi.Input[_builtins.str] event_type: The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         :param pulumi.Input[_builtins.str] note: The remarks.
-        :param pulumi.Input[_builtins.str] operation_code: The operation code.
+        :param pulumi.Input[_builtins.str] operation_code: The operation code. Valid values: `whitelist`.
         :param pulumi.Input[_builtins.str] scenarios: The application scope of the rule.
         :param pulumi.Input[_builtins.str] source: The source of the whitelist. Valid values:
         """
@@ -494,12 +504,14 @@ class ImageEventOperation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+        :param pulumi.Input[_builtins.str] conditions: The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+               
+               > **NOTE:** From version 1.255.0, `conditions` can be modified.
         :param pulumi.Input[_builtins.str] event_key: The keyword of the alert item.
         :param pulumi.Input[_builtins.str] event_name: The name of the alert item.
-        :param pulumi.Input[_builtins.str] event_type: The alert type.
+        :param pulumi.Input[_builtins.str] event_type: The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         :param pulumi.Input[_builtins.str] note: The remarks.
-        :param pulumi.Input[_builtins.str] operation_code: The operation code.
+        :param pulumi.Input[_builtins.str] operation_code: The operation code. Valid values: `whitelist`.
         :param pulumi.Input[_builtins.str] scenarios: The application scope of the rule.
         :param pulumi.Input[_builtins.str] source: The source of the whitelist. Valid values:
         """
@@ -543,7 +555,9 @@ class ImageEventOperation(pulumi.CustomResource):
     @pulumi.getter
     def conditions(self) -> pulumi.Output[_builtins.str]:
         """
-        The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+        The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+
+        > **NOTE:** From version 1.255.0, `conditions` can be modified.
         """
         return pulumi.get(self, "conditions")
 
@@ -567,7 +581,7 @@ class ImageEventOperation(pulumi.CustomResource):
     @pulumi.getter(name="eventType")
     def event_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The alert type.
+        The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         """
         return pulumi.get(self, "event_type")
 
@@ -583,7 +597,7 @@ class ImageEventOperation(pulumi.CustomResource):
     @pulumi.getter(name="operationCode")
     def operation_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The operation code.
+        The operation code. Valid values: `whitelist`.
         """
         return pulumi.get(self, "operation_code")
 

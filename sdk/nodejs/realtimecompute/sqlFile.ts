@@ -112,7 +112,7 @@ export class SqlFile extends pulumi.CustomResource {
     }
 
     /**
-     * Whether the SQL query script runs in batch mode.
+     * Whether the SQL query script runs in batch mode. Supported values:
      */
     declare public readonly batchMode: pulumi.Output<string>;
     /**
@@ -136,11 +136,11 @@ export class SqlFile extends pulumi.CustomResource {
      */
     declare public readonly sessionClusterName: pulumi.Output<string>;
     /**
-     * The ID of the SQL file.
+     * (String) The ID of the SQL file.
      */
     declare public /*out*/ readonly sqlFileId: pulumi.Output<string>;
     /**
-     * The SQL script content.
+     * The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      */
     declare public readonly sqlScript: pulumi.Output<string>;
     /**
@@ -201,7 +201,7 @@ export class SqlFile extends pulumi.CustomResource {
  */
 export interface SqlFileState {
     /**
-     * Whether the SQL query script runs in batch mode.
+     * Whether the SQL query script runs in batch mode. Supported values:
      */
     batchMode?: pulumi.Input<string | undefined>;
     /**
@@ -225,11 +225,11 @@ export interface SqlFileState {
      */
     sessionClusterName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the SQL file.
+     * (String) The ID of the SQL file.
      */
     sqlFileId?: pulumi.Input<string | undefined>;
     /**
-     * The SQL script content.
+     * The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      */
     sqlScript?: pulumi.Input<string | undefined>;
     /**
@@ -243,7 +243,7 @@ export interface SqlFileState {
  */
 export interface SqlFileArgs {
     /**
-     * Whether the SQL query script runs in batch mode.
+     * Whether the SQL query script runs in batch mode. Supported values:
      */
     batchMode?: pulumi.Input<string | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface SqlFileArgs {
      */
     sessionClusterName: pulumi.Input<string>;
     /**
-     * The SQL script content.
+     * The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      */
     sqlScript: pulumi.Input<string>;
     /**

@@ -134,11 +134,11 @@ class _ComputingGroupState:
         Input properties used for looking up and filtering ComputingGroup resources.
 
         :param pulumi.Input[_builtins.str] computing_group_description: Computing group name
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoint_names: A list of computing group endpoint names.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoints: List of computing group endpoints.
-        :param pulumi.Input[_builtins.str] computing_group_id: A resource property field representing the primary resource ID.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_public_endpoints: List of public endpoints for the computing group.
-        :param pulumi.Input[_builtins.str] computing_group_status: Computing group status.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoint_names: (List) A list of computing group endpoint names.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoints: (List) List of computing group endpoints.
+        :param pulumi.Input[_builtins.str] computing_group_id: (String) A resource property field representing the primary resource ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_public_endpoints: (List) List of public endpoints for the computing group.
+        :param pulumi.Input[_builtins.str] computing_group_status: (String) Computing group status.
         :param pulumi.Input[_builtins.str] db_instance_id: ClickHouse Enterprise Edition instance ID
         :param pulumi.Input[_builtins.bool] is_readonly: Computing group read-only
         :param pulumi.Input[_builtins.int] node_count: Number of computing group nodes
@@ -184,7 +184,7 @@ class _ComputingGroupState:
     @pulumi.getter(name="computingGroupEndpointNames")
     def computing_group_endpoint_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of computing group endpoint names.
+        (List) A list of computing group endpoint names.
         """
         return pulumi.get(self, "computing_group_endpoint_names")
 
@@ -196,7 +196,7 @@ class _ComputingGroupState:
     @pulumi.getter(name="computingGroupEndpoints")
     def computing_group_endpoints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of computing group endpoints.
+        (List) List of computing group endpoints.
         """
         return pulumi.get(self, "computing_group_endpoints")
 
@@ -208,7 +208,7 @@ class _ComputingGroupState:
     @pulumi.getter(name="computingGroupId")
     def computing_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A resource property field representing the primary resource ID.
+        (String) A resource property field representing the primary resource ID.
         """
         return pulumi.get(self, "computing_group_id")
 
@@ -220,7 +220,7 @@ class _ComputingGroupState:
     @pulumi.getter(name="computingGroupPublicEndpoints")
     def computing_group_public_endpoints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of public endpoints for the computing group.
+        (List) List of public endpoints for the computing group.
         """
         return pulumi.get(self, "computing_group_public_endpoints")
 
@@ -232,7 +232,7 @@ class _ComputingGroupState:
     @pulumi.getter(name="computingGroupStatus")
     def computing_group_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Computing group status.
+        (String) Computing group status.
         """
         return pulumi.get(self, "computing_group_status")
 
@@ -563,11 +563,11 @@ class ComputingGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] computing_group_description: Computing group name
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoint_names: A list of computing group endpoint names.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoints: List of computing group endpoints.
-        :param pulumi.Input[_builtins.str] computing_group_id: A resource property field representing the primary resource ID.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_public_endpoints: List of public endpoints for the computing group.
-        :param pulumi.Input[_builtins.str] computing_group_status: Computing group status.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoint_names: (List) A list of computing group endpoint names.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_endpoints: (List) List of computing group endpoints.
+        :param pulumi.Input[_builtins.str] computing_group_id: (String) A resource property field representing the primary resource ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] computing_group_public_endpoints: (List) List of public endpoints for the computing group.
+        :param pulumi.Input[_builtins.str] computing_group_status: (String) Computing group status.
         :param pulumi.Input[_builtins.str] db_instance_id: ClickHouse Enterprise Edition instance ID
         :param pulumi.Input[_builtins.bool] is_readonly: Computing group read-only
         :param pulumi.Input[_builtins.int] node_count: Number of computing group nodes
@@ -631,7 +631,7 @@ class ComputingGroup(pulumi.CustomResource):
     @pulumi.getter(name="computingGroupEndpointNames")
     def computing_group_endpoint_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of computing group endpoint names.
+        (List) A list of computing group endpoint names.
         """
         return pulumi.get(self, "computing_group_endpoint_names")
 
@@ -639,7 +639,7 @@ class ComputingGroup(pulumi.CustomResource):
     @pulumi.getter(name="computingGroupEndpoints")
     def computing_group_endpoints(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of computing group endpoints.
+        (List) List of computing group endpoints.
         """
         return pulumi.get(self, "computing_group_endpoints")
 
@@ -647,7 +647,7 @@ class ComputingGroup(pulumi.CustomResource):
     @pulumi.getter(name="computingGroupId")
     def computing_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        A resource property field representing the primary resource ID.
+        (String) A resource property field representing the primary resource ID.
         """
         return pulumi.get(self, "computing_group_id")
 
@@ -655,7 +655,7 @@ class ComputingGroup(pulumi.CustomResource):
     @pulumi.getter(name="computingGroupPublicEndpoints")
     def computing_group_public_endpoints(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of public endpoints for the computing group.
+        (List) List of public endpoints for the computing group.
         """
         return pulumi.get(self, "computing_group_public_endpoints")
 
@@ -663,7 +663,7 @@ class ComputingGroup(pulumi.CustomResource):
     @pulumi.getter(name="computingGroupStatus")
     def computing_group_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Computing group status.
+        (String) Computing group status.
         """
         return pulumi.get(self, "computing_group_status")
 

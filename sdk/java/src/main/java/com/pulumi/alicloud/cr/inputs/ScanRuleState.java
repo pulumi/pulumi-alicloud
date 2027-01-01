@@ -18,14 +18,14 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
     public static final ScanRuleState Empty = new ScanRuleState();
 
     /**
-     * Creation time
+     * (Int) Creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Creation time
+     * @return (Int) Creation time
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -116,14 +116,14 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Rule ID
+     * (String) Rule ID
      * 
      */
     @Import(name="scanRuleId")
     private @Nullable Output<String> scanRuleId;
 
     /**
-     * @return Rule ID
+     * @return (String) Rule ID
      * 
      */
     public Optional<Output<String>> scanRuleId() {
@@ -131,14 +131,14 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Scan scope
+     * Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      * 
      */
     @Import(name="scanScope")
     private @Nullable Output<String> scanScope;
 
     /**
-     * @return Scan scope
+     * @return Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      * 
      */
     public Optional<Output<String>> scanScope() {
@@ -169,14 +169,14 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Trigger type
+     * Trigger type. Valid values: `MANUAL`, `AUTO`.
      * 
      */
     @Import(name="triggerType")
     private @Nullable Output<String> triggerType;
 
     /**
-     * @return Trigger type
+     * @return Trigger type. Valid values: `MANUAL`, `AUTO`.
      * 
      */
     public Optional<Output<String>> triggerType() {
@@ -217,7 +217,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (Int) Creation time
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (Int) Creation time
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scanRuleId Rule ID
+         * @param scanRuleId (String) Rule ID
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scanRuleId Rule ID
+         * @param scanRuleId (String) Rule ID
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scanScope Scan scope
+         * @param scanScope Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
          * 
          * @return builder
          * 
@@ -407,7 +407,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scanScope Scan scope
+         * @param scanScope Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
          * 
          * @return builder
          * 
@@ -446,7 +446,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerType Trigger type
+         * @param triggerType Trigger type. Valid values: `MANUAL`, `AUTO`.
          * 
          * @return builder
          * 
@@ -457,7 +457,7 @@ public final class ScanRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerType Trigger type
+         * @param triggerType Trigger type. Valid values: `MANUAL`, `AUTO`.
          * 
          * @return builder
          * 

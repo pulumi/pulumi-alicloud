@@ -22,10 +22,10 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * The ID of the Alibaba Cloud account to which the accepter VPC belongs.
      * 
-     * *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-     * *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+     * * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+     * * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
      * 
-     * &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+     * &gt; **NOTE:**   If you omit `acceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
      * 
      */
     @Import(name="acceptingAliUid")
@@ -34,10 +34,10 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * @return The ID of the Alibaba Cloud account to which the accepter VPC belongs.
      * 
-     * *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-     * *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+     * * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+     * * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
      * 
-     * &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+     * &gt; **NOTE:**   If you omit `acceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
      * 
      */
     public Optional<Output<Integer>> acceptingAliUid() {
@@ -50,9 +50,11 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
      * - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
      * - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
      * 
+     * &gt; **NOTE:**   If you omit `acceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
+     * 
      */
-    @Import(name="acceptingRegionId", required=true)
-    private Output<String> acceptingRegionId;
+    @Import(name="acceptingRegionId")
+    private @Nullable Output<String> acceptingRegionId;
 
     /**
      * @return The region ID of the accepter VPC of the VPC peering connection that you want to create.
@@ -60,9 +62,11 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
      * - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
      * - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
      * 
+     * &gt; **NOTE:**   If you omit `acceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
+     * 
      */
-    public Output<String> acceptingRegionId() {
-        return this.acceptingRegionId;
+    public Optional<Output<String>> acceptingRegionId() {
+        return Optional.ofNullable(this.acceptingRegionId);
     }
 
     /**
@@ -143,9 +147,9 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The link type of the VPC peering connection that you want to create. Valid values:
+     * The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
      * - Platinum.
-     * - Gold: default value.
+     * - `Gold`: default value.
      * 
      * &gt; **NOTE:**
      * 
@@ -156,9 +160,9 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> linkType;
 
     /**
-     * @return The link type of the VPC peering connection that you want to create. Valid values:
+     * @return The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
      * - Platinum.
-     * - Gold: default value.
+     * - `Gold`: default value.
      * 
      * &gt; **NOTE:**
      * 
@@ -206,14 +210,34 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the resource
+     * The status of the VPC peering connection. Supported values:
+     * - `Creating`: Creating.
+     * - `Accepting`: Accepting.
+     * - `Updating`: Updating.
+     * - `Rejected`: Rejected.
+     * - `Expired`: Expired.
+     * - `Activated`: Activated.
+     * - `Deleting`: Deleting.
+     * - `Deleted`: Deleted.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the VPC peering connection. Supported values:
+     * - `Creating`: Creating.
+     * - `Accepting`: Accepting.
+     * - `Updating`: Updating.
+     * - `Rejected`: Rejected.
+     * - `Expired`: Expired.
+     * - `Activated`: Activated.
+     * - `Deleting`: Deleting.
+     * - `Deleted`: Deleted.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
      * 
      */
     public Optional<Output<String>> status() {
@@ -289,10 +313,10 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param acceptingAliUid The ID of the Alibaba Cloud account to which the accepter VPC belongs.
          * 
-         * *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-         * *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+         * * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+         * * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
          * 
-         * &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+         * &gt; **NOTE:**   If you omit `acceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
          * 
          * @return builder
          * 
@@ -305,10 +329,10 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param acceptingAliUid The ID of the Alibaba Cloud account to which the accepter VPC belongs.
          * 
-         * *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-         * *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+         * * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+         * * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
          * 
-         * &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+         * &gt; **NOTE:**   If you omit `acceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
          * 
          * @return builder
          * 
@@ -323,10 +347,12 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
          * - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
          * - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
          * 
+         * &gt; **NOTE:**   If you omit `acceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
+         * 
          * @return builder
          * 
          */
-        public Builder acceptingRegionId(Output<String> acceptingRegionId) {
+        public Builder acceptingRegionId(@Nullable Output<String> acceptingRegionId) {
             $.acceptingRegionId = acceptingRegionId;
             return this;
         }
@@ -336,6 +362,8 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
          * 
          * - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
          * - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
+         * 
+         * &gt; **NOTE:**   If you omit `acceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
          * 
          * @return builder
          * 
@@ -452,9 +480,9 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param linkType The link type of the VPC peering connection that you want to create. Valid values:
+         * @param linkType The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
          * - Platinum.
-         * - Gold: default value.
+         * - `Gold`: default value.
          * 
          * &gt; **NOTE:**
          * 
@@ -469,9 +497,9 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param linkType The link type of the VPC peering connection that you want to create. Valid values:
+         * @param linkType The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
          * - Platinum.
-         * - Gold: default value.
+         * - `Gold`: default value.
          * 
          * &gt; **NOTE:**
          * 
@@ -533,7 +561,17 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the VPC peering connection. Supported values:
+         * - `Creating`: Creating.
+         * - `Accepting`: Accepting.
+         * - `Updating`: Updating.
+         * - `Rejected`: Rejected.
+         * - `Expired`: Expired.
+         * - `Activated`: Activated.
+         * - `Deleting`: Deleting.
+         * - `Deleted`: Deleted.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
          * 
          * @return builder
          * 
@@ -544,7 +582,17 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the VPC peering connection. Supported values:
+         * - `Creating`: Creating.
+         * - `Accepting`: Accepting.
+         * - `Updating`: Updating.
+         * - `Rejected`: Rejected.
+         * - `Expired`: Expired.
+         * - `Activated`: Activated.
+         * - `Deleting`: Deleting.
+         * - `Deleted`: Deleted.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
          * 
          * @return builder
          * 
@@ -596,9 +644,6 @@ public final class PeerConnectionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         public PeerConnectionArgs build() {
-            if ($.acceptingRegionId == null) {
-                throw new MissingRequiredPropertyException("PeerConnectionArgs", "acceptingRegionId");
-            }
             if ($.acceptingVpcId == null) {
                 throw new MissingRequiredPropertyException("PeerConnectionArgs", "acceptingVpcId");
             }

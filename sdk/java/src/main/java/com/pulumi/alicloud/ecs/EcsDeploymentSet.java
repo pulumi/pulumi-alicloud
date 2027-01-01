@@ -10,6 +10,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -74,6 +75,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/ecsDeploymentSet:EcsDeploymentSet")
 public class EcsDeploymentSet extends com.pulumi.resources.CustomResource {
     /**
+     * The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    @Export(name="affinity", refs={Integer.class}, tree="[0]")
+    private Output<Integer> affinity;
+
+    /**
+     * @return The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    public Output<Integer> affinity() {
+        return this.affinity;
+    }
+    /**
      * The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
      * 
      */
@@ -102,7 +117,7 @@ public class EcsDeploymentSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Field `domain` has been deprecated from provider version 1.243.0.
+     * Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      * 
      * @deprecated Field `domain` has been deprecated from provider version 1.243.0.
      * 
@@ -112,14 +127,14 @@ public class EcsDeploymentSet extends com.pulumi.resources.CustomResource {
     private Output<String> domain;
 
     /**
-     * @return Field `domain` has been deprecated from provider version 1.243.0.
+     * @return Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      * 
      */
     public Output<String> domain() {
         return this.domain;
     }
     /**
-     * Field `granularity` has been deprecated from provider version 1.243.0.
+     * Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      * 
      * @deprecated Field `granularity` has been deprecated from provider version 1.243.0.
      * 
@@ -129,11 +144,25 @@ public class EcsDeploymentSet extends com.pulumi.resources.CustomResource {
     private Output<String> granularity;
 
     /**
-     * @return Field `granularity` has been deprecated from provider version 1.243.0.
+     * @return Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      * 
      */
     public Output<String> granularity() {
         return this.granularity;
+    }
+    /**
+     * The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     * 
+     */
+    @Export(name="groupCount", refs={Integer.class}, tree="[0]")
+    private Output<Integer> groupCount;
+
+    /**
+     * @return The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     * 
+     */
+    public Output<Integer> groupCount() {
+        return this.groupCount;
     }
     /**
      * The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
@@ -166,6 +195,20 @@ public class EcsDeploymentSet extends com.pulumi.resources.CustomResource {
      */
     public Output<String> strategy() {
         return this.strategy;
+    }
+    /**
+     * The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    @Export(name="type", refs={String.class}, tree="[0]")
+    private Output<String> type;
+
+    /**
+     * @return The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    public Output<String> type() {
+        return this.type;
     }
 
     /**

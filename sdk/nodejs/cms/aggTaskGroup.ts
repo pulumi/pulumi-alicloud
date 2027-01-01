@@ -104,15 +104,16 @@ export class AggTaskGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The configuration of the aggregation task group.
+     * The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      */
     declare public readonly aggTaskGroupConfig: pulumi.Output<string>;
     /**
-     * The type of the aggregation task group configuration.
+     * The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      */
     declare public readonly aggTaskGroupConfigType: pulumi.Output<string | undefined>;
     /**
-     * The ID of the aggregation task group.
+     * (String) The ID of the aggregation task group.
      */
     declare public /*out*/ readonly aggTaskGroupId: pulumi.Output<string>;
     /**
@@ -148,7 +149,7 @@ export class AggTaskGroup extends pulumi.CustomResource {
      */
     declare public readonly precheckString: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -250,15 +251,16 @@ export class AggTaskGroup extends pulumi.CustomResource {
  */
 export interface AggTaskGroupState {
     /**
-     * The configuration of the aggregation task group.
+     * The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      */
     aggTaskGroupConfig?: pulumi.Input<string | undefined>;
     /**
-     * The type of the aggregation task group configuration.
+     * The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      */
     aggTaskGroupConfigType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the aggregation task group.
+     * (String) The ID of the aggregation task group.
      */
     aggTaskGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +296,7 @@ export interface AggTaskGroupState {
      */
     precheckString?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -328,11 +330,12 @@ export interface AggTaskGroupState {
  */
 export interface AggTaskGroupArgs {
     /**
-     * The configuration of the aggregation task group.
+     * The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      */
     aggTaskGroupConfig: pulumi.Input<string>;
     /**
-     * The type of the aggregation task group configuration.
+     * The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      */
     aggTaskGroupConfigType?: pulumi.Input<string | undefined>;
     /**

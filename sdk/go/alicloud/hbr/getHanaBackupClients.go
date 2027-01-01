@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in 1.198.0+
+// > **NOTE:** Available since v1.198.0.
 //
 // ## Example Usage
 //
@@ -76,11 +76,11 @@ type GetHanaBackupClientsArgs struct {
 
 // A collection of values returned by getHanaBackupClients.
 type GetHanaBackupClientsResult struct {
-	// The ID of the backup client.
+	// (String) The ID of the backup client.
 	ClientId *string `pulumi:"clientId"`
-	// The ID of the SAP HANA instance.
+	// (String) The ID of the SAP HANA instance.
 	ClusterId *string `pulumi:"clusterId"`
-	// A list of Hana Backup Clients. Each element contains the following attributes:
+	// A list of Hana Backup Clients.
 	HanaBackupClients []GetHanaBackupClientsHanaBackupClient `pulumi:"hanaBackupClients"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -88,9 +88,9 @@ type GetHanaBackupClientsResult struct {
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The status of the backup client.
+	// (String) The status of the backup client.
 	Status *string `pulumi:"status"`
-	// The ID of the backup vault.
+	// (String) The ID of the backup vault.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -136,17 +136,17 @@ func (o GetHanaBackupClientsResultOutput) ToGetHanaBackupClientsResultOutputWith
 	return o
 }
 
-// The ID of the backup client.
+// (String) The ID of the backup client.
 func (o GetHanaBackupClientsResultOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsResult) *string { return v.ClientId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the SAP HANA instance.
+// (String) The ID of the SAP HANA instance.
 func (o GetHanaBackupClientsResultOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsResult) *string { return v.ClusterId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Hana Backup Clients. Each element contains the following attributes:
+// A list of Hana Backup Clients.
 func (o GetHanaBackupClientsResultOutput) HanaBackupClients() GetHanaBackupClientsHanaBackupClientArrayOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsResult) []GetHanaBackupClientsHanaBackupClient { return v.HanaBackupClients }).(GetHanaBackupClientsHanaBackupClientArrayOutput)
 }
@@ -172,12 +172,12 @@ func (o GetHanaBackupClientsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The status of the backup client.
+// (String) The status of the backup client.
 func (o GetHanaBackupClientsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the backup vault.
+// (String) The ID of the backup vault.
 func (o GetHanaBackupClientsResultOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsResult) string { return v.VaultId }).(pulumi.StringOutput)
 }

@@ -23,7 +23,7 @@ public final class GetInstanceTypesResult {
      */
     private String id;
     /**
-     * @return A list of emr instance types IDs.
+     * @return (List) A list of emr instance types IDs.
      * 
      */
     private List<String> ids;
@@ -33,12 +33,12 @@ public final class GetInstanceTypesResult {
     private @Nullable Boolean supportLocalStorage;
     private @Nullable List<String> supportNodeTypes;
     /**
-     * @return A list of emr instance types. Each element contains the following attributes:
+     * @return A list of emr instance types.
      * 
      */
     private List<GetInstanceTypesType> types;
     /**
-     * @return The available zone id in Alibaba Cloud account
+     * @return (String) The available zone id in Alibaba Cloud account
      * 
      */
     private @Nullable String zoneId;
@@ -58,7 +58,7 @@ public final class GetInstanceTypesResult {
         return this.id;
     }
     /**
-     * @return A list of emr instance types IDs.
+     * @return (List) A list of emr instance types IDs.
      * 
      */
     public List<String> ids() {
@@ -80,14 +80,14 @@ public final class GetInstanceTypesResult {
         return this.supportNodeTypes == null ? List.of() : this.supportNodeTypes;
     }
     /**
-     * @return A list of emr instance types. Each element contains the following attributes:
+     * @return A list of emr instance types.
      * 
      */
     public List<GetInstanceTypesType> types() {
         return this.types;
     }
     /**
-     * @return The available zone id in Alibaba Cloud account
+     * @return (String) The available zone id in Alibaba Cloud account
      * 
      */
     public Optional<String> zoneId() {

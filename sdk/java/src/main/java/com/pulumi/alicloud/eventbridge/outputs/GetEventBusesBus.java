@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetEventBusesBus {
     /**
-     * @return The time of this bus was created.
+     * @return (String) The time of this bus was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of event bus.
+     * @return (String) The description of event bus.
      * 
      */
     private String description;
     /**
-     * @return The name of event bus.
+     * @return (String) The name of event bus.
      * 
      */
     private String eventBusName;
     /**
-     * @return The ID of the Event Bus. Its value is same as Queue Name.
+     * @return (String) The ID of the Event Bus. Its value is same as Queue Name.
      * 
      */
     private String id;
 
     private GetEventBusesBus() {}
     /**
-     * @return The time of this bus was created.
+     * @return (String) The time of this bus was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of event bus.
+     * @return (String) The description of event bus.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The name of event bus.
+     * @return (String) The name of event bus.
      * 
      */
     public String eventBusName() {
         return this.eventBusName;
     }
     /**
-     * @return The ID of the Event Bus. Its value is same as Queue Name.
+     * @return (String) The ID of the Event Bus. Its value is same as Queue Name.
      * 
      */
     public String id() {

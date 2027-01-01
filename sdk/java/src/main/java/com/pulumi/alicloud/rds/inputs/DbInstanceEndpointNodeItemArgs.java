@@ -31,14 +31,14 @@ public final class DbInstanceEndpointNodeItemArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+     * The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
      * 
      */
     @Import(name="weight", required=true)
     private Output<Integer> weight;
 
     /**
-     * @return The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+     * @return The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
      * 
      */
     public Output<Integer> weight() {
@@ -92,7 +92,7 @@ public final class DbInstanceEndpointNodeItemArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param weight The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+         * @param weight The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class DbInstanceEndpointNodeItemArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param weight The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+         * @param weight The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
          * 
          * @return builder
          * 

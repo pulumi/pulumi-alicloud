@@ -11,22 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetSqlFilesFile {
     /**
-     * @return Whether the SQL query script runs in batch mode.
+     * @return (String) Whether the SQL query script runs in batch mode.
      * 
      */
     private String batchMode;
     /**
-     * @return The description of the SQL file.
+     * @return (String) The description of the SQL file.
      * 
      */
     private String description;
     /**
-     * @return The ID of the SQL file. The value is formulated as `&lt;workspace&gt;:&lt;namespace&gt;:&lt;sql_file_id&gt;`.
+     * @return (String) The ID of the SQL file. The value is formulated as `&lt;workspace&gt;:&lt;namespace&gt;:&lt;sql_file_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The name of the SQL file.
+     * @return (String) The name of the SQL file.
      * 
      */
     private String name;
@@ -36,22 +36,22 @@ public final class GetSqlFilesFile {
      */
     private String namespace;
     /**
-     * @return The ID of the parent folder of the SQL file.
+     * @return (String) The ID of the parent folder of the SQL file.
      * 
      */
     private String parentId;
     /**
-     * @return The name of the session cluster that runs the SQL query script.
+     * @return (String) The name of the session cluster that runs the SQL query script.
      * 
      */
     private String sessionClusterName;
     /**
-     * @return The ID of the SQL file.
+     * @return (String) The ID of the SQL file.
      * 
      */
     private String sqlFileId;
     /**
-     * @return The SQL script content.
+     * @return (String) The SQL script content.
      * 
      */
     private String sqlScript;
@@ -63,28 +63,28 @@ public final class GetSqlFilesFile {
 
     private GetSqlFilesFile() {}
     /**
-     * @return Whether the SQL query script runs in batch mode.
+     * @return (String) Whether the SQL query script runs in batch mode.
      * 
      */
     public String batchMode() {
         return this.batchMode;
     }
     /**
-     * @return The description of the SQL file.
+     * @return (String) The description of the SQL file.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the SQL file. The value is formulated as `&lt;workspace&gt;:&lt;namespace&gt;:&lt;sql_file_id&gt;`.
+     * @return (String) The ID of the SQL file. The value is formulated as `&lt;workspace&gt;:&lt;namespace&gt;:&lt;sql_file_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the SQL file.
+     * @return (String) The name of the SQL file.
      * 
      */
     public String name() {
@@ -98,28 +98,28 @@ public final class GetSqlFilesFile {
         return this.namespace;
     }
     /**
-     * @return The ID of the parent folder of the SQL file.
+     * @return (String) The ID of the parent folder of the SQL file.
      * 
      */
     public String parentId() {
         return this.parentId;
     }
     /**
-     * @return The name of the session cluster that runs the SQL query script.
+     * @return (String) The name of the session cluster that runs the SQL query script.
      * 
      */
     public String sessionClusterName() {
         return this.sessionClusterName;
     }
     /**
-     * @return The ID of the SQL file.
+     * @return (String) The ID of the SQL file.
      * 
      */
     public String sqlFileId() {
         return this.sqlFileId;
     }
     /**
-     * @return The SQL script content.
+     * @return (String) The SQL script content.
      * 
      */
     public String sqlScript() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class RuleCompliance
     {
         /// <summary>
-        /// The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+        /// (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
         /// </summary>
         public readonly string? ComplianceType;
         /// <summary>
-        /// The count of compliance.
+        /// (Int) The count of compliance.
         /// </summary>
         public readonly int? Count;
 

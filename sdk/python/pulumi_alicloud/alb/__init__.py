@@ -31,5 +31,6 @@ from .load_balancer_zone_shifted_attachment import *
 from .rule import *
 from .security_policy import *
 from .server_group import *
+from .server_group_attachment import *
 from ._inputs import *
 from . import outputs

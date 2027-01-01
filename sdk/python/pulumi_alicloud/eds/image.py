@@ -85,7 +85,7 @@ class _ImageState:
         :param pulumi.Input[_builtins.str] description: The description of the image.
         :param pulumi.Input[_builtins.str] desktop_id: The desktop id of the desktop.
         :param pulumi.Input[_builtins.str] image_name: The name of the image.
-        :param pulumi.Input[_builtins.str] status: The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -136,7 +136,7 @@ class _ImageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+        (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         """
         return pulumi.get(self, "status")
 
@@ -364,7 +364,7 @@ class Image(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the image.
         :param pulumi.Input[_builtins.str] desktop_id: The desktop id of the desktop.
         :param pulumi.Input[_builtins.str] image_name: The name of the image.
-        :param pulumi.Input[_builtins.str] status: The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -418,7 +418,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+        (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         """
         return pulumi.get(self, "status")
 

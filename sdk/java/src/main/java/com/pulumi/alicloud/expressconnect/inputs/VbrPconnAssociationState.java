@@ -18,14 +18,14 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
     public static final VbrPconnAssociationState Empty = new VbrPconnAssociationState();
 
     /**
-     * (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+     * (Computed, String) The circuit code provided by the operator for the physical connection.
      * 
      */
     @Import(name="circuitCode")
     private @Nullable Output<String> circuitCode;
 
     /**
-     * @return (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+     * @return (Computed, String) The circuit code provided by the operator for the physical connection.
      * 
      */
     public Optional<Output<String>> circuitCode() {
@@ -165,14 +165,14 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -195,7 +195,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * VLAN ID of the VBR. Valid values: `0` to `2999`.
      * 
      * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      * 
@@ -204,7 +204,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
     private @Nullable Output<Integer> vlanId;
 
     /**
-     * @return VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * @return VLAN ID of the VBR. Valid values: `0` to `2999`.
      * 
      * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      * 
@@ -249,7 +249,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param circuitCode (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+         * @param circuitCode (Computed, String) The circuit code provided by the operator for the physical connection.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param circuitCode (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+         * @param circuitCode (Computed, String) The circuit code provided by the operator for the physical connection.
          * 
          * @return builder
          * 
@@ -450,7 +450,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -492,7 +492,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vlanId VLAN ID of the VBR. Valid values: **0 to 2999**.
+         * @param vlanId VLAN ID of the VBR. Valid values: `0` to `2999`.
          * 
          * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
          * 
@@ -505,7 +505,7 @@ public final class VbrPconnAssociationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vlanId VLAN ID of the VBR. Valid values: **0 to 2999**.
+         * @param vlanId VLAN ID of the VBR. Valid values: `0` to `2999`.
          * 
          * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
          * 

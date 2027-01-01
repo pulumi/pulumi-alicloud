@@ -46,7 +46,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use &#39;description_regex&#39; instead.
+     * A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
      * 
      * @deprecated Field &#39;name_regex&#39; is deprecated and will be removed in a future release. Please use &#39;description_regex&#39; instead.
      * 
@@ -56,7 +56,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     private @Nullable String nameRegex;
 
     /**
-     * @return A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use &#39;description_regex&#39; instead.
+     * @return A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
      * 
      * @deprecated Field &#39;name_regex&#39; is deprecated and will be removed in a future release. Please use &#39;description_regex&#39; instead.
      * 
@@ -66,9 +66,17 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         return Optional.ofNullable(this.nameRegex);
     }
 
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     @Import(name="outputFile")
     private @Nullable String outputFile;
 
+    /**
+     * @return File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
@@ -133,7 +141,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param nameRegex A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use &#39;description_regex&#39; instead.
+         * @param nameRegex A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
          * 
          * @return builder
          * 
@@ -146,6 +154,12 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
             return this;
         }
 
+        /**
+         * @param outputFile File name where to save data source results (after running `pulumi preview`).
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(@Nullable String outputFile) {
             $.outputFile = outputFile;
             return this;

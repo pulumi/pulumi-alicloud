@@ -106,11 +106,11 @@ export class HistoryDeliveryJob extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
@@ -153,11 +153,11 @@ export class HistoryDeliveryJob extends pulumi.CustomResource {
  */
 export interface HistoryDeliveryJobState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      */
     status?: pulumi.Input<number | undefined>;
     /**

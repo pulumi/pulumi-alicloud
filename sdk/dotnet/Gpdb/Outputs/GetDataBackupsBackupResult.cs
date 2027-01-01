@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetDataBackupsBackupResult
     {
         /// <summary>
-        /// The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        /// (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
         /// </summary>
         public readonly string BackupEndTime;
         /// <summary>
-        /// The end time of the backup (local time).
+        /// (String) The end time of the backup (local time).
         /// </summary>
         public readonly string BackupEndTimeLocal;
         /// <summary>
-        /// Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+        /// (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
         /// </summary>
         public readonly string BackupMethod;
         /// <summary>
@@ -30,27 +30,27 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string BackupMode;
         /// <summary>
-        /// The ID of the backup set.
+        /// (String) The ID of the backup set.
         /// </summary>
         public readonly string BackupSetId;
         /// <summary>
-        /// The size of the backup file. Unit: Byte.
+        /// (Int) The size of the backup file. Unit: Byte.
         /// </summary>
         public readonly int BackupSize;
         /// <summary>
-        /// The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        /// (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
         /// </summary>
         public readonly string BackupStartTime;
         /// <summary>
-        /// The start time of the backup (local time).
+        /// (String) The start time of the backup (local time).
         /// </summary>
         public readonly string BackupStartTimeLocal;
         /// <summary>
-        /// The name of the recovery point or full backup set.
+        /// (String) The name of the recovery point or full backup set.
         /// </summary>
         public readonly string BaksetName;
         /// <summary>
-        /// -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+        /// (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
         /// </summary>
         public readonly int ConsistentTime;
         /// <summary>

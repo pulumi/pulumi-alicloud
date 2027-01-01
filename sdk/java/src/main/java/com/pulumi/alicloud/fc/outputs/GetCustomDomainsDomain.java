@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomDomainsDomain {
     /**
-     * @return The account id.
+     * @return (String) The account id.
      * 
      */
     private String accountId;
     /**
-     * @return The API version of the Function Compute service.
+     * @return (String) The API version of the Function Compute service.
      * 
      */
     private String apiVersion;
@@ -29,27 +29,27 @@ public final class GetCustomDomainsDomain {
      */
     private GetCustomDomainsDomainCertConfig certConfig;
     /**
-     * @return The created time of the custom domain.
+     * @return (String) The created time of the custom domain.
      * 
      */
     private String createdTime;
     /**
-     * @return The custom domain name.
+     * @return (String) The custom domain name.
      * 
      */
     private String domainName;
     /**
-     * @return The custom domain id, same as domain name.
+     * @return (String) The custom domain id, same as domain name.
      * 
      */
     private String id;
     /**
-     * @return The last modified time of the custom domain.
+     * @return (String) The last modified time of the custom domain.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The custom domain protocol.
+     * @return (String) The custom domain protocol.
      * 
      */
     private String protocol;
@@ -61,14 +61,14 @@ public final class GetCustomDomainsDomain {
 
     private GetCustomDomainsDomain() {}
     /**
-     * @return The account id.
+     * @return (String) The account id.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The API version of the Function Compute service.
+     * @return (String) The API version of the Function Compute service.
      * 
      */
     public String apiVersion() {
@@ -82,35 +82,35 @@ public final class GetCustomDomainsDomain {
         return this.certConfig;
     }
     /**
-     * @return The created time of the custom domain.
+     * @return (String) The created time of the custom domain.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return The custom domain name.
+     * @return (String) The custom domain name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The custom domain id, same as domain name.
+     * @return (String) The custom domain id, same as domain name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The last modified time of the custom domain.
+     * @return (String) The last modified time of the custom domain.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The custom domain protocol.
+     * @return (String) The custom domain protocol.
      * 
      */
     public String protocol() {

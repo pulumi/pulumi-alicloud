@@ -78,6 +78,20 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.caCertificateId);
     }
 
+    @Import(name="connectionDrain")
+    private @Nullable Output<String> connectionDrain;
+
+    public Optional<Output<String>> connectionDrain() {
+        return Optional.ofNullable(this.connectionDrain);
+    }
+
+    @Import(name="connectionDrainTimeout")
+    private @Nullable Output<Integer> connectionDrainTimeout;
+
+    public Optional<Output<Integer>> connectionDrainTimeout() {
+        return Optional.ofNullable(this.connectionDrainTimeout);
+    }
+
     @Import(name="cookie")
     private @Nullable Output<String> cookie;
 
@@ -162,6 +176,13 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.healthCheckDomain);
     }
 
+    @Import(name="healthCheckExp")
+    private @Nullable Output<String> healthCheckExp;
+
+    public Optional<Output<String>> healthCheckExp() {
+        return Optional.ofNullable(this.healthCheckExp);
+    }
+
     @Import(name="healthCheckHttpCode")
     private @Nullable Output<String> healthCheckHttpCode;
 
@@ -181,6 +202,13 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
 
     public Optional<Output<String>> healthCheckMethod() {
         return Optional.ofNullable(this.healthCheckMethod);
+    }
+
+    @Import(name="healthCheckReq")
+    private @Nullable Output<String> healthCheckReq;
+
+    public Optional<Output<String>> healthCheckReq() {
+        return Optional.ofNullable(this.healthCheckReq);
     }
 
     @Import(name="healthCheckTimeout")
@@ -319,6 +347,13 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.stickySessionType);
     }
 
+    @Import(name="synProxy")
+    private @Nullable Output<String> synProxy;
+
+    public Optional<Output<String>> synProxy() {
+        return Optional.ofNullable(this.synProxy);
+    }
+
     @Import(name="tlsCipherPolicy")
     private @Nullable Output<String> tlsCipherPolicy;
 
@@ -358,6 +393,8 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         this.backendPort = $.backendPort;
         this.bandwidth = $.bandwidth;
         this.caCertificateId = $.caCertificateId;
+        this.connectionDrain = $.connectionDrain;
+        this.connectionDrainTimeout = $.connectionDrainTimeout;
         this.cookie = $.cookie;
         this.cookieTimeout = $.cookieTimeout;
         this.deleteProtectionValidation = $.deleteProtectionValidation;
@@ -370,9 +407,11 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         this.healthCheck = $.healthCheck;
         this.healthCheckConnectPort = $.healthCheckConnectPort;
         this.healthCheckDomain = $.healthCheckDomain;
+        this.healthCheckExp = $.healthCheckExp;
         this.healthCheckHttpCode = $.healthCheckHttpCode;
         this.healthCheckInterval = $.healthCheckInterval;
         this.healthCheckMethod = $.healthCheckMethod;
+        this.healthCheckReq = $.healthCheckReq;
         this.healthCheckTimeout = $.healthCheckTimeout;
         this.healthCheckType = $.healthCheckType;
         this.healthCheckUri = $.healthCheckUri;
@@ -391,6 +430,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         this.sslCertificateId = $.sslCertificateId;
         this.stickySession = $.stickySession;
         this.stickySessionType = $.stickySessionType;
+        this.synProxy = $.synProxy;
         this.tlsCipherPolicy = $.tlsCipherPolicy;
         this.unhealthyThreshold = $.unhealthyThreshold;
         this.xForwardedFor = $.xForwardedFor;
@@ -493,6 +533,24 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
 
         public Builder caCertificateId(String caCertificateId) {
             return caCertificateId(Output.of(caCertificateId));
+        }
+
+        public Builder connectionDrain(@Nullable Output<String> connectionDrain) {
+            $.connectionDrain = connectionDrain;
+            return this;
+        }
+
+        public Builder connectionDrain(String connectionDrain) {
+            return connectionDrain(Output.of(connectionDrain));
+        }
+
+        public Builder connectionDrainTimeout(@Nullable Output<Integer> connectionDrainTimeout) {
+            $.connectionDrainTimeout = connectionDrainTimeout;
+            return this;
+        }
+
+        public Builder connectionDrainTimeout(Integer connectionDrainTimeout) {
+            return connectionDrainTimeout(Output.of(connectionDrainTimeout));
         }
 
         public Builder cookie(@Nullable Output<String> cookie) {
@@ -603,6 +661,15 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
             return healthCheckDomain(Output.of(healthCheckDomain));
         }
 
+        public Builder healthCheckExp(@Nullable Output<String> healthCheckExp) {
+            $.healthCheckExp = healthCheckExp;
+            return this;
+        }
+
+        public Builder healthCheckExp(String healthCheckExp) {
+            return healthCheckExp(Output.of(healthCheckExp));
+        }
+
         public Builder healthCheckHttpCode(@Nullable Output<String> healthCheckHttpCode) {
             $.healthCheckHttpCode = healthCheckHttpCode;
             return this;
@@ -628,6 +695,15 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
 
         public Builder healthCheckMethod(String healthCheckMethod) {
             return healthCheckMethod(Output.of(healthCheckMethod));
+        }
+
+        public Builder healthCheckReq(@Nullable Output<String> healthCheckReq) {
+            $.healthCheckReq = healthCheckReq;
+            return this;
+        }
+
+        public Builder healthCheckReq(String healthCheckReq) {
+            return healthCheckReq(Output.of(healthCheckReq));
         }
 
         public Builder healthCheckTimeout(@Nullable Output<Integer> healthCheckTimeout) {
@@ -804,6 +880,15 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
 
         public Builder stickySessionType(String stickySessionType) {
             return stickySessionType(Output.of(stickySessionType));
+        }
+
+        public Builder synProxy(@Nullable Output<String> synProxy) {
+            $.synProxy = synProxy;
+            return this;
+        }
+
+        public Builder synProxy(String synProxy) {
+            return synProxy(Output.of(synProxy));
         }
 
         public Builder tlsCipherPolicy(@Nullable Output<String> tlsCipherPolicy) {

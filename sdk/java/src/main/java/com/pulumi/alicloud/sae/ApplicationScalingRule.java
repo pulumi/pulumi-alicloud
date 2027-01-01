@@ -250,14 +250,14 @@ public class ApplicationScalingRule extends com.pulumi.resources.CustomResource 
         return this.scalingRuleEnable;
     }
     /**
-     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      * 
      */
     @Export(name="scalingRuleMetric", refs={ApplicationScalingRuleScalingRuleMetric.class}, tree="[0]")
     private Output</* @Nullable */ ApplicationScalingRuleScalingRuleMetric> scalingRuleMetric;
 
     /**
-     * @return Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * @return Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      * 
      */
     public Output<Optional<ApplicationScalingRuleScalingRuleMetric>> scalingRuleMetric() {

@@ -152,7 +152,7 @@ public class CustomImage extends com.pulumi.resources.CustomResource {
     /**
      * The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      * 
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * &gt; **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
@@ -161,7 +161,7 @@ public class CustomImage extends com.pulumi.resources.CustomResource {
     /**
      * @return The Shared status of the Custom Image. Valid values: `Share`, `UnShare`.
      * 
-     * **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
+     * &gt; **NOTE:** The `status` will be automatically change to `UnShare` when the resource is deleted, please operate with caution.
      * 
      */
     public Output<Optional<String>> status() {

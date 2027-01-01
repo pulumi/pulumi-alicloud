@@ -100,7 +100,7 @@ export class KeywordLib extends pulumi.CustomResource {
      */
     declare public readonly bizTypes: pulumi.Output<string[] | undefined>;
     /**
-     * The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      */
     declare public readonly category: pulumi.Output<string>;
     /**
@@ -120,15 +120,15 @@ export class KeywordLib extends pulumi.CustomResource {
      */
     declare public readonly language: pulumi.Output<string>;
     /**
-     * The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      */
     declare public readonly libType: pulumi.Output<string>;
     /**
-     * The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      */
     declare public readonly matchMode: pulumi.Output<string>;
     /**
-     * The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      */
     declare public readonly resourceType: pulumi.Output<string>;
 
@@ -186,7 +186,7 @@ export interface KeywordLibState {
      */
     bizTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -206,15 +206,15 @@ export interface KeywordLibState {
      */
     language?: pulumi.Input<string | undefined>;
     /**
-     * The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      */
     libType?: pulumi.Input<string | undefined>;
     /**
-     * The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      */
     matchMode?: pulumi.Input<string | undefined>;
     /**
-     * The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      */
     resourceType?: pulumi.Input<string | undefined>;
 }
@@ -228,7 +228,7 @@ export interface KeywordLibArgs {
      */
     bizTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -248,15 +248,15 @@ export interface KeywordLibArgs {
      */
     language?: pulumi.Input<string | undefined>;
     /**
-     * The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      */
     libType?: pulumi.Input<string | undefined>;
     /**
-     * The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      */
     matchMode?: pulumi.Input<string | undefined>;
     /**
-     * The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      */
     resourceType: pulumi.Input<string>;
 }

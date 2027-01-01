@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterResult
     {
         /// <summary>
-        /// The Parameter Name.
+        /// (String) The Parameter Name.
         /// </summary>
         public readonly string ParameterName;
         /// <summary>
-        /// The Parameter Value.
+        /// (String) The Parameter Value.
         /// </summary>
         public readonly string ParameterValue;
         /// <summary>
-        /// Required.
+        /// (Bool) Required.
         /// </summary>
         public readonly bool Required;
 

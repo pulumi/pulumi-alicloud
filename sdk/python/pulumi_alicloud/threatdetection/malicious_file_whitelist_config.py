@@ -153,7 +153,7 @@ class _MaliciousFileWhitelistConfigState:
         """
         Input properties used for looking up and filtering MaliciousFileWhitelistConfig resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] event_name: The name of the security alert associated with the representative rule.
         :param pulumi.Input[_builtins.str] field: Represents the alarm associated with the resource and the white field.
         :param pulumi.Input[_builtins.str] field_value: Represents the whiteout target value in effect for the resource.
@@ -184,7 +184,7 @@ class _MaliciousFileWhitelistConfigState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -453,7 +453,7 @@ class MaliciousFileWhitelistConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] event_name: The name of the security alert associated with the representative rule.
         :param pulumi.Input[_builtins.str] field: Represents the alarm associated with the resource and the white field.
         :param pulumi.Input[_builtins.str] field_value: Represents the whiteout target value in effect for the resource.
@@ -503,7 +503,7 @@ class MaliciousFileWhitelistConfig(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 

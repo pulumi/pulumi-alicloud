@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceTypesCoreInstanceType {
     /**
-     * @return Name of the category, single or cluster.
+     * @return (String) Name of the category, single or cluster.
      * 
      */
     private String category;
     /**
-     * @return Cpu size of the instance type.
+     * @return (Int) Cpu size of the instance type.
      * 
      */
     private Integer cpuSize;
     /**
-     * @return The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+     * @return The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
      * 
      */
     private String engine;
@@ -32,17 +32,17 @@ public final class GetInstanceTypesCoreInstanceType {
      */
     private String instanceType;
     /**
-     * @return Max count of the core instance nodes.
+     * @return (Int) Max count of the core instance nodes.
      * 
      */
     private Integer maxCoreCount;
     /**
-     * @return Mem size of the instance type.
+     * @return (Int) Mem size of the instance type.
      * 
      */
     private Integer memSize;
     /**
-     * @return Name of the storage type.
+     * @return (String) Name of the storage type.
      * 
      */
     private String storageType;
@@ -52,28 +52,28 @@ public final class GetInstanceTypesCoreInstanceType {
      */
     private String version;
     /**
-     * @return Name of zone id.
+     * @return (String) Name of zone id.
      * 
      */
     private String zone;
 
     private GetInstanceTypesCoreInstanceType() {}
     /**
-     * @return Name of the category, single or cluster.
+     * @return (String) Name of the category, single or cluster.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return Cpu size of the instance type.
+     * @return (Int) Cpu size of the instance type.
      * 
      */
     public Integer cpuSize() {
         return this.cpuSize;
     }
     /**
-     * @return The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+     * @return The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
      * 
      */
     public String engine() {
@@ -87,21 +87,21 @@ public final class GetInstanceTypesCoreInstanceType {
         return this.instanceType;
     }
     /**
-     * @return Max count of the core instance nodes.
+     * @return (Int) Max count of the core instance nodes.
      * 
      */
     public Integer maxCoreCount() {
         return this.maxCoreCount;
     }
     /**
-     * @return Mem size of the instance type.
+     * @return (Int) Mem size of the instance type.
      * 
      */
     public Integer memSize() {
         return this.memSize;
     }
     /**
-     * @return Name of the storage type.
+     * @return (String) Name of the storage type.
      * 
      */
     public String storageType() {
@@ -115,7 +115,7 @@ public final class GetInstanceTypesCoreInstanceType {
         return this.version;
     }
     /**
-     * @return Name of zone id.
+     * @return (String) Name of zone id.
      * 
      */
     public String zone() {

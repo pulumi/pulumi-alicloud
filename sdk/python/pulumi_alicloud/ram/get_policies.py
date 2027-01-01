@@ -97,7 +97,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.42.0) A list of Policy names.
+        (List, Available since v1.42.0) A list of Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -110,7 +110,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetPoliciesPolicyResult']:
         """
-        A list of Policy. Each element contains the following attributes:
+        A list of Policy.
         """
         return pulumi.get(self, "policies")
 
@@ -123,7 +123,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.262.1) The tags of the Policy.
+        (Map, Available since v1.262.1) The tags of the Policy.
         """
         return pulumi.get(self, "tags")
 
@@ -131,7 +131,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the policy.
+        (String) The type of the policy.
         """
         return pulumi.get(self, "type")
 

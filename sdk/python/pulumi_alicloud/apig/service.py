@@ -33,7 +33,8 @@ class ServiceArgs:
                  qualifier: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 source_type: pulumi.Input[Optional[_builtins.str]] = None):
+                 source_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_socks5_proxy: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a Service resource.
 
@@ -55,6 +56,7 @@ class ServiceArgs:
                - `VIP`: a fixed-address service (set `addresses`).
                - `DNS`: a DNS domain service (set `addresses`, optionally `dns_servers`).
                - `FC3`: a Function Compute service (set `qualifier`).
+        :param pulumi.Input[_builtins.bool] use_socks5_proxy: Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
         """
         if addresses is not None:
             pulumi.set(__self__, "addresses", addresses)
@@ -82,6 +84,8 @@ class ServiceArgs:
             pulumi.set(__self__, "service_name", service_name)
         if source_type is not None:
             pulumi.set(__self__, "source_type", source_type)
+        if use_socks5_proxy is not None:
+            pulumi.set(__self__, "use_socks5_proxy", use_socks5_proxy)
 
     @_builtins.property
     @pulumi.getter
@@ -244,6 +248,18 @@ class ServiceArgs:
     def source_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_type", value)
 
+    @_builtins.property
+    @pulumi.getter(name="useSocks5Proxy")
+    def use_socks5_proxy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+        """
+        return pulumi.get(self, "use_socks5_proxy")
+
+    @use_socks5_proxy.setter
+    def use_socks5_proxy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_socks5_proxy", value)
+
 
 @pulumi.input_type
 class _ServiceState:
@@ -268,36 +284,38 @@ class _ServiceState:
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_type: pulumi.Input[Optional[_builtins.str]] = None,
                  unhealthy_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 update_timestamp: pulumi.Input[Optional[_builtins.int]] = None):
+                 update_timestamp: pulumi.Input[Optional[_builtins.int]] = None,
+                 use_socks5_proxy: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering Service resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] addresses: A list of domain names or fixed addresses.
-        :param pulumi.Input[_builtins.int] create_timestamp: Creation timestamp.
+        :param pulumi.Input[_builtins.int] create_timestamp: (Int) Creation timestamp.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: The list of DNS server addresses. Used when `source_type` is `DNS`.
         :param pulumi.Input[_builtins.str] express_type: The service express type, which identifies a special type or mode of the service. Example value: `Standard`.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Cloud Native API Gateway.
         :param pulumi.Input['ServiceHealthCheckConfigArgs'] health_check_config: Health check configuration See `health_check_config` below.
-        :param pulumi.Input[_builtins.str] health_status: Health status.
+        :param pulumi.Input[_builtins.str] health_status: (String) Health status.
         :param pulumi.Input[_builtins.float] healthy_panic_threshold: Healthy panic threshold
         :param pulumi.Input[_builtins.str] namespace: The namespace of the service.
         :param pulumi.Input['ServiceOutlierDetectionConfigArgs'] outlier_detection_config: Outlier detection configuration See `outlier_detection_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outlier_endpoints: Outlier endpoints.
-        :param pulumi.Input[Sequence[pulumi.Input['ServicePortArgs']]] ports: Port information derived by the gateway. Each element contains:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outlier_endpoints: (List) Outlier endpoints.
+        :param pulumi.Input[Sequence[pulumi.Input['ServicePortArgs']]] ports: Port information derived by the gateway.
         :param pulumi.Input[_builtins.str] protocol: Service protocol.
                
                > **NOTE:** The parameter `protocol` is immutable after resource creation. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] qualifier: The function version or alias. Used when `source_type` is `FC3`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] runtime_detail_error_code: Runtime detail error code.
-        :param pulumi.Input[_builtins.str] runtime_detail_status: Runtime detail status.
+        :param pulumi.Input[_builtins.str] runtime_detail_error_code: (String) Runtime detail error code.
+        :param pulumi.Input[_builtins.str] runtime_detail_status: (String) Runtime detail status.
         :param pulumi.Input[_builtins.str] service_name: The service name.
         :param pulumi.Input[_builtins.str] source_type: The service source type. Valid values: `DNS`, `VIP`, `FC3`.
                - `VIP`: a fixed-address service (set `addresses`).
                - `DNS`: a DNS domain service (set `addresses`, optionally `dns_servers`).
                - `FC3`: a Function Compute service (set `qualifier`).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] unhealthy_endpoints: Unhealthy endpoints.
-        :param pulumi.Input[_builtins.int] update_timestamp: Update timestamp.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] unhealthy_endpoints: (List) Unhealthy endpoints.
+        :param pulumi.Input[_builtins.int] update_timestamp: (Int) Update timestamp.
+        :param pulumi.Input[_builtins.bool] use_socks5_proxy: Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
         """
         if addresses is not None:
             pulumi.set(__self__, "addresses", addresses)
@@ -341,6 +359,8 @@ class _ServiceState:
             pulumi.set(__self__, "unhealthy_endpoints", unhealthy_endpoints)
         if update_timestamp is not None:
             pulumi.set(__self__, "update_timestamp", update_timestamp)
+        if use_socks5_proxy is not None:
+            pulumi.set(__self__, "use_socks5_proxy", use_socks5_proxy)
 
     @_builtins.property
     @pulumi.getter
@@ -358,7 +378,7 @@ class _ServiceState:
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Creation timestamp.
+        (Int) Creation timestamp.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -418,7 +438,7 @@ class _ServiceState:
     @pulumi.getter(name="healthStatus")
     def health_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Health status.
+        (String) Health status.
         """
         return pulumi.get(self, "health_status")
 
@@ -466,7 +486,7 @@ class _ServiceState:
     @pulumi.getter(name="outlierEndpoints")
     def outlier_endpoints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Outlier endpoints.
+        (List) Outlier endpoints.
         """
         return pulumi.get(self, "outlier_endpoints")
 
@@ -478,7 +498,7 @@ class _ServiceState:
     @pulumi.getter
     def ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServicePortArgs']]]]:
         """
-        Port information derived by the gateway. Each element contains:
+        Port information derived by the gateway.
         """
         return pulumi.get(self, "ports")
 
@@ -528,7 +548,7 @@ class _ServiceState:
     @pulumi.getter(name="runtimeDetailErrorCode")
     def runtime_detail_error_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Runtime detail error code.
+        (String) Runtime detail error code.
         """
         return pulumi.get(self, "runtime_detail_error_code")
 
@@ -540,7 +560,7 @@ class _ServiceState:
     @pulumi.getter(name="runtimeDetailStatus")
     def runtime_detail_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Runtime detail status.
+        (String) Runtime detail status.
         """
         return pulumi.get(self, "runtime_detail_status")
 
@@ -579,7 +599,7 @@ class _ServiceState:
     @pulumi.getter(name="unhealthyEndpoints")
     def unhealthy_endpoints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Unhealthy endpoints.
+        (List) Unhealthy endpoints.
         """
         return pulumi.get(self, "unhealthy_endpoints")
 
@@ -591,13 +611,25 @@ class _ServiceState:
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Update timestamp.
+        (Int) Update timestamp.
         """
         return pulumi.get(self, "update_timestamp")
 
     @update_timestamp.setter
     def update_timestamp(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "update_timestamp", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useSocks5Proxy")
+    def use_socks5_proxy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+        """
+        return pulumi.get(self, "use_socks5_proxy")
+
+    @use_socks5_proxy.setter
+    def use_socks5_proxy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_socks5_proxy", value)
 
 
 @pulumi.type_token("alicloud:apig/service:Service")
@@ -619,6 +651,7 @@ class Service(pulumi.CustomResource):
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_socks5_proxy: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Provides an APIG Service resource.
@@ -662,7 +695,6 @@ class Service(pulumi.CustomResource):
             },
             vswitch={
                 "vswitch_id": defaultvswitch.id,
-                "name": defaultvswitch.vswitch_name,
             },
             zone_config={
                 "select_option": "Auto",
@@ -717,6 +749,7 @@ class Service(pulumi.CustomResource):
                - `VIP`: a fixed-address service (set `addresses`).
                - `DNS`: a DNS domain service (set `addresses`, optionally `dns_servers`).
                - `FC3`: a Function Compute service (set `qualifier`).
+        :param pulumi.Input[_builtins.bool] use_socks5_proxy: Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
         """
         ...
     @overload
@@ -766,7 +799,6 @@ class Service(pulumi.CustomResource):
             },
             vswitch={
                 "vswitch_id": defaultvswitch.id,
-                "name": defaultvswitch.vswitch_name,
             },
             zone_config={
                 "select_option": "Auto",
@@ -829,6 +861,7 @@ class Service(pulumi.CustomResource):
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_socks5_proxy: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -851,6 +884,7 @@ class Service(pulumi.CustomResource):
             __props__.__dict__["resource_group_id"] = resource_group_id
             __props__.__dict__["service_name"] = service_name
             __props__.__dict__["source_type"] = source_type
+            __props__.__dict__["use_socks5_proxy"] = use_socks5_proxy
             __props__.__dict__["create_timestamp"] = None
             __props__.__dict__["health_status"] = None
             __props__.__dict__["outlier_endpoints"] = None
@@ -889,7 +923,8 @@ class Service(pulumi.CustomResource):
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_type: pulumi.Input[Optional[_builtins.str]] = None,
             unhealthy_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            update_timestamp: pulumi.Input[Optional[_builtins.int]] = None) -> 'Service':
+            update_timestamp: pulumi.Input[Optional[_builtins.int]] = None,
+            use_socks5_proxy: pulumi.Input[Optional[_builtins.bool]] = None) -> 'Service':
         """
         Get an existing Service resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -898,31 +933,32 @@ class Service(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] addresses: A list of domain names or fixed addresses.
-        :param pulumi.Input[_builtins.int] create_timestamp: Creation timestamp.
+        :param pulumi.Input[_builtins.int] create_timestamp: (Int) Creation timestamp.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: The list of DNS server addresses. Used when `source_type` is `DNS`.
         :param pulumi.Input[_builtins.str] express_type: The service express type, which identifies a special type or mode of the service. Example value: `Standard`.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Cloud Native API Gateway.
         :param pulumi.Input[Union['ServiceHealthCheckConfigArgs', 'ServiceHealthCheckConfigArgsDict', 'outputs.ServiceHealthCheckConfig']] health_check_config: Health check configuration See `health_check_config` below.
-        :param pulumi.Input[_builtins.str] health_status: Health status.
+        :param pulumi.Input[_builtins.str] health_status: (String) Health status.
         :param pulumi.Input[_builtins.float] healthy_panic_threshold: Healthy panic threshold
         :param pulumi.Input[_builtins.str] namespace: The namespace of the service.
         :param pulumi.Input[Union['ServiceOutlierDetectionConfigArgs', 'ServiceOutlierDetectionConfigArgsDict', 'outputs.ServiceOutlierDetectionConfig']] outlier_detection_config: Outlier detection configuration See `outlier_detection_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outlier_endpoints: Outlier endpoints.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ServicePortArgs', 'ServicePortArgsDict', 'outputs.ServicePort']]]] ports: Port information derived by the gateway. Each element contains:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outlier_endpoints: (List) Outlier endpoints.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ServicePortArgs', 'ServicePortArgsDict', 'outputs.ServicePort']]]] ports: Port information derived by the gateway.
         :param pulumi.Input[_builtins.str] protocol: Service protocol.
                
                > **NOTE:** The parameter `protocol` is immutable after resource creation. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] qualifier: The function version or alias. Used when `source_type` is `FC3`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] runtime_detail_error_code: Runtime detail error code.
-        :param pulumi.Input[_builtins.str] runtime_detail_status: Runtime detail status.
+        :param pulumi.Input[_builtins.str] runtime_detail_error_code: (String) Runtime detail error code.
+        :param pulumi.Input[_builtins.str] runtime_detail_status: (String) Runtime detail status.
         :param pulumi.Input[_builtins.str] service_name: The service name.
         :param pulumi.Input[_builtins.str] source_type: The service source type. Valid values: `DNS`, `VIP`, `FC3`.
                - `VIP`: a fixed-address service (set `addresses`).
                - `DNS`: a DNS domain service (set `addresses`, optionally `dns_servers`).
                - `FC3`: a Function Compute service (set `qualifier`).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] unhealthy_endpoints: Unhealthy endpoints.
-        :param pulumi.Input[_builtins.int] update_timestamp: Update timestamp.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] unhealthy_endpoints: (List) Unhealthy endpoints.
+        :param pulumi.Input[_builtins.int] update_timestamp: (Int) Update timestamp.
+        :param pulumi.Input[_builtins.bool] use_socks5_proxy: Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -949,6 +985,7 @@ class Service(pulumi.CustomResource):
         __props__.__dict__["source_type"] = source_type
         __props__.__dict__["unhealthy_endpoints"] = unhealthy_endpoints
         __props__.__dict__["update_timestamp"] = update_timestamp
+        __props__.__dict__["use_socks5_proxy"] = use_socks5_proxy
         return Service(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -974,7 +1011,8 @@ class Service(pulumi.CustomResource):
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_type: pulumi.Input[Optional[_builtins.str]] = None,
             unhealthy_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            update_timestamp: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+            update_timestamp: pulumi.Input[Optional[_builtins.int]] = None,
+            use_socks5_proxy: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["addresses"] = addresses
         __props__["createTimestamp"] = create_timestamp
@@ -997,6 +1035,7 @@ class Service(pulumi.CustomResource):
         __props__["sourceType"] = source_type
         __props__["unhealthyEndpoints"] = unhealthy_endpoints
         __props__["updateTimestamp"] = update_timestamp
+        __props__["useSocks5Proxy"] = use_socks5_proxy
         return pulumi.runtime.exists_resource(None, 'alicloud:apig/service:Service', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -1011,7 +1050,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> pulumi.Output[_builtins.int]:
         """
-        Creation timestamp.
+        (Int) Creation timestamp.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -1051,7 +1090,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="healthStatus")
     def health_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Health status.
+        (String) Health status.
         """
         return pulumi.get(self, "health_status")
 
@@ -1083,7 +1122,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="outlierEndpoints")
     def outlier_endpoints(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Outlier endpoints.
+        (List) Outlier endpoints.
         """
         return pulumi.get(self, "outlier_endpoints")
 
@@ -1091,7 +1130,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter
     def ports(self) -> pulumi.Output[Sequence['outputs.ServicePort']]:
         """
-        Port information derived by the gateway. Each element contains:
+        Port information derived by the gateway.
         """
         return pulumi.get(self, "ports")
 
@@ -1125,7 +1164,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="runtimeDetailErrorCode")
     def runtime_detail_error_code(self) -> pulumi.Output[_builtins.str]:
         """
-        Runtime detail error code.
+        (String) Runtime detail error code.
         """
         return pulumi.get(self, "runtime_detail_error_code")
 
@@ -1133,7 +1172,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="runtimeDetailStatus")
     def runtime_detail_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Runtime detail status.
+        (String) Runtime detail status.
         """
         return pulumi.get(self, "runtime_detail_status")
 
@@ -1160,7 +1199,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="unhealthyEndpoints")
     def unhealthy_endpoints(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Unhealthy endpoints.
+        (List) Unhealthy endpoints.
         """
         return pulumi.get(self, "unhealthy_endpoints")
 
@@ -1168,7 +1207,15 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> pulumi.Output[_builtins.int]:
         """
-        Update timestamp.
+        (Int) Update timestamp.
         """
         return pulumi.get(self, "update_timestamp")
+
+    @_builtins.property
+    @pulumi.getter(name="useSocks5Proxy")
+    def use_socks5_proxy(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+        """
+        return pulumi.get(self, "use_socks5_proxy")
 

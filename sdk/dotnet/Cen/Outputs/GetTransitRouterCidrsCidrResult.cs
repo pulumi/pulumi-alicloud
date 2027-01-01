@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterCidrsCidrResult
     {
         /// <summary>
-        /// The cidr of the transit router.
+        /// (String) The cidr of the transit router.
         /// </summary>
         public readonly string Cidr;
         /// <summary>
-        /// The description of the transit router.
+        /// (String) The description of the transit router.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The type of the transit router cidr.
+        /// (String) The type of the transit router cidr.
         /// </summary>
         public readonly string Family;
         /// <summary>
-        /// The ID of the Cen Transit Router Cidr. It formats as `&lt;transit_router_id&gt;:&lt;transit_router_cidr_id&gt;`.
+        /// (String) The ID of the Cen Transit Router Cidr. It formats as `&lt;transit_router_id&gt;:&lt;transit_router_cidr_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+        /// (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
         /// </summary>
         public readonly bool PublishCidrRoute;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterCidrId;
         /// <summary>
-        /// The name of the transit router.
+        /// (String) The name of the transit router.
         /// </summary>
         public readonly string TransitRouterCidrName;
         /// <summary>

@@ -266,11 +266,11 @@ namespace Pulumi.AliCloud.PolarDB
     {
         public readonly string DbClusterId;
         /// <summary>
-        /// The endpoint ID.
+        /// (String) The endpoint ID.
         /// </summary>
         public readonly string? DbEndpointId;
         /// <summary>
-        /// A list of PolarDB cluster endpoints. Each element contains the following attributes:
+        /// A list of PolarDB cluster endpoints.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointsEndpointResult> Endpoints;
         /// <summary>

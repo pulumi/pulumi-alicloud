@@ -11,32 +11,32 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancersBalancerZoneMapping {
     /**
-     * @return The ID of the elastic IP address (EIP).
+     * @return (String) The ID of the elastic IP address (EIP).
      * 
      */
     private String allocationId;
     /**
-     * @return The ID of the elastic network interface (ENI) attached to the NLB instance.
+     * @return (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
      * 
      */
     private String eniId;
     /**
-     * @return The IPv6 address of the NLB instance.
+     * @return (String) The IPv6 address of the NLB instance.
      * 
      */
     private String ipv6Address;
     /**
-     * @return The private IPv4 address used by the NLB instance.
+     * @return (String) The private IPv4 address used by the NLB instance.
      * 
      */
     private String privateIpv4Address;
     /**
-     * @return The public IPv4 address used by the NLB instance.
+     * @return (String) The public IPv4 address used by the NLB instance.
      * 
      */
     private String publicIpv4Address;
     /**
-     * @return The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+     * @return (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
      * 
      */
     private String vswitchId;
@@ -48,42 +48,42 @@ public final class GetLoadBalancersBalancerZoneMapping {
 
     private GetLoadBalancersBalancerZoneMapping() {}
     /**
-     * @return The ID of the elastic IP address (EIP).
+     * @return (String) The ID of the elastic IP address (EIP).
      * 
      */
     public String allocationId() {
         return this.allocationId;
     }
     /**
-     * @return The ID of the elastic network interface (ENI) attached to the NLB instance.
+     * @return (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
      * 
      */
     public String eniId() {
         return this.eniId;
     }
     /**
-     * @return The IPv6 address of the NLB instance.
+     * @return (String) The IPv6 address of the NLB instance.
      * 
      */
     public String ipv6Address() {
         return this.ipv6Address;
     }
     /**
-     * @return The private IPv4 address used by the NLB instance.
+     * @return (String) The private IPv4 address used by the NLB instance.
      * 
      */
     public String privateIpv4Address() {
         return this.privateIpv4Address;
     }
     /**
-     * @return The public IPv4 address used by the NLB instance.
+     * @return (String) The public IPv4 address used by the NLB instance.
      * 
      */
     public String publicIpv4Address() {
         return this.publicIpv4Address;
     }
     /**
-     * @return The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+     * @return (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
      * 
      */
     public String vswitchId() {

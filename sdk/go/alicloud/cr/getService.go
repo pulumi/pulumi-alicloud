@@ -15,7 +15,7 @@ import (
 //
 // For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
 //
-// > **NOTE:** Available in v1.116.0+
+// > **NOTE:** Available since v1.116.0+
 //
 // ## Example Usage
 //
@@ -69,7 +69,7 @@ type GetServiceResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id       string `pulumi:"id"`
 	Password string `pulumi:"password"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -120,7 +120,7 @@ func (o GetServiceResultOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

@@ -10,6 +10,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -22,6 +23,10 @@ import javax.annotation.Nullable;
  * For information about Express Connect Router Express Connect Router Tr Association and how to use it, see [What is Express Connect Router Tr Association](https://next.api.alibabacloud.com/api/ExpressConnectRouter/2023-09-01/CreateExpressConnectRouterAssociation).
  * 
  * &gt; **NOTE:** Available since v1.224.0.
+ * 
+ * &gt; **NOTE:** When an association is created with `createAttachment = true`, destroying it also deletes the TR-side attachment created by that request. When `createAttachment` is `false` or unavailable after import, the provider does not send `DeleteAttachment` and does not inspect or delete independently managed attachments. If deletion returns `OperationDenied.EcrAttachmentExisted`, the attachment manager must delete the TR-side attachment before the association destroy is retried; the provider does not retry that error with `DeleteAttachment = true`. No pre-delete `cen:ListTransitRouterEcrAttachments` permission is required.
+ * 
+ * &gt; **NOTE:** The TR-side ECR attachment can also be managed by `alicloud.cen.TransitRouterEcrAttachment`. `CreateTransitRouterEcrAttachment` requires the association to exist first. When the two resources are used together, preserve the association-to-attachment reference shown in the CEN attachment example so Terraform creates the association first and destroys the independently managed attachment before the association. The association resource does not automatically delete an independently managed or unknown-ownership attachment.
  * 
  * ## Example Usage
  * 
@@ -87,6 +92,9 @@ import javax.annotation.Nullable;
  *                 allowprefix2)
  *             .transitRouterId(defaultRYcjsc.transitRouterId())
  *             .associationRegionId("cn-hangzhou")
+ *             .createAttachment(true)
+ *             .allowedPrefixesMode("MatchMode")
+ *             .description("tf-testacc-description")
  *             .build());
  * 
  *     }
@@ -103,6 +111,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import alicloud:expressconnect/routerTrAssociation:RouterTrAssociation example &lt;ecr_id&gt;:&lt;association_id&gt;:&lt;transit_router_id&gt;
  * ```
+ * 
+ * `createAttachment` is create-only and is not returned by the API, so it is not restored on import. An imported association has unknown attachment ownership: the provider omits `DeleteAttachment`, does not inspect the TR side, and does not escalate `OperationDenied.EcrAttachmentExisted` into a cascading delete. The attachment manager must remove an independently managed or unknown-ownership attachment before the association can be destroyed. Only an association configured with `createAttachment = true` may use `DeleteAttachment = true`. Other transient errors (`IncorrectStatus.EcrAssociation`, `Conflict.Lock`, `IncorrectStatus.Ecr`, `OperationDenied.ForceDeleting`) are retried without changing the delete scope.
  * 
  */
 @ResourceType(type="alicloud:expressconnect/routerTrAssociation:RouterTrAssociation")
@@ -122,14 +132,28 @@ public class RouterTrAssociation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.allowedPrefixes);
     }
     /**
-     * The first ID of the resource.
+     * The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     * 
+     */
+    @Export(name="allowedPrefixesMode", refs={String.class}, tree="[0]")
+    private Output<String> allowedPrefixesMode;
+
+    /**
+     * @return The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     * 
+     */
+    public Output<String> allowedPrefixesMode() {
+        return this.allowedPrefixesMode;
+    }
+    /**
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="associationId", refs={String.class}, tree="[0]")
     private Output<String> associationId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> associationId() {
@@ -164,18 +188,46 @@ public class RouterTrAssociation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cenId);
     }
     /**
-     * The creation time of the resource.
+     * Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     * 
+     */
+    @Export(name="createAttachment", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> createAttachment;
+
+    /**
+     * @return Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     * 
+     */
+    public Output<Boolean> createAttachment() {
+        return this.createAttachment;
+    }
+    /**
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
+    }
+    /**
+     * The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     * 
+     */
+    @Export(name="description", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> description;
+
+    /**
+     * @return The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     * 
+     */
+    public Output<Optional<String>> description() {
+        return Codegen.optional(this.description);
     }
     /**
      * The ID of the leased line gateway instance.
@@ -192,14 +244,14 @@ public class RouterTrAssociation extends com.pulumi.resources.CustomResource {
         return this.ecrId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

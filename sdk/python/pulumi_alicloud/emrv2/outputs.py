@@ -97,7 +97,7 @@ class ClusterApplicationConfig(dict):
         :param _builtins.str config_item_key: The configuration item key of application installed.
         :param _builtins.str config_item_value: The configuration item value of application installed.
         :param _builtins.str config_description: The configuration description of application installed.
-        :param _builtins.str config_scope: The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+        :param _builtins.str config_scope: The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
         :param _builtins.str node_group_id: The configuration effected which node group id of emr cluster.
         :param _builtins.str node_group_name: The configuration effected which node group name of emr cluster.
         """
@@ -158,7 +158,7 @@ class ClusterApplicationConfig(dict):
     @pulumi.getter(name="configScope")
     def config_scope(self) -> Optional[_builtins.str]:
         """
-        The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+        The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
         """
         return pulumi.get(self, "config_scope")
 
@@ -217,8 +217,8 @@ class ClusterBootstrapScript(dict):
                  script_path: _builtins.str,
                  priority: Optional[_builtins.int] = None):
         """
-        :param _builtins.str execution_fail_strategy: The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
-        :param _builtins.str execution_moment: The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+        :param _builtins.str execution_fail_strategy: The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
+        :param _builtins.str execution_moment: The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
         :param 'ClusterBootstrapScriptNodeSelectorArgs' node_selector: The bootstrap scripts execution target. See `node_selector` below.
         :param _builtins.str script_args: The bootstrap script args, e.g. "--a=b".
         :param _builtins.str script_name: The bootstrap script name.
@@ -238,7 +238,7 @@ class ClusterBootstrapScript(dict):
     @pulumi.getter(name="executionFailStrategy")
     def execution_fail_strategy(self) -> _builtins.str:
         """
-        The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+        The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
         """
         return pulumi.get(self, "execution_fail_strategy")
 
@@ -246,7 +246,7 @@ class ClusterBootstrapScript(dict):
     @pulumi.getter(name="executionMoment")
     def execution_moment(self) -> _builtins.str:
         """
-        The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+        The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
         """
         return pulumi.get(self, "execution_moment")
 
@@ -332,7 +332,7 @@ class ClusterBootstrapScriptNodeSelector(dict):
                  node_group_types: Optional[Sequence[_builtins.str]] = None,
                  node_names: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str node_select_type: The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+        :param _builtins.str node_select_type: The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
         :param Sequence[_builtins.str] node_group_ids: The bootstrap scripts execution target node group ids.
         :param Sequence[_builtins.str] node_group_names: The bootstrap scripts execution target node group names.
         :param Sequence[_builtins.str] node_group_types: The bootstrap scripts execution target node group types.
@@ -356,7 +356,7 @@ class ClusterBootstrapScriptNodeSelector(dict):
     @pulumi.getter(name="nodeSelectType")
     def node_select_type(self) -> _builtins.str:
         """
-        The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+        The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
         """
         return pulumi.get(self, "node_select_type")
 
@@ -457,9 +457,9 @@ class ClusterNodeAttribute(dict):
         :param _builtins.str vpc_id: Used to retrieve instances belong to specified VPC.
         :param _builtins.str zone_id: Zone ID, e.g. cn-hangzhou-i
         :param _builtins.bool data_disk_encrypted: Whether to enable data disk encryption.
-        :param _builtins.str data_disk_kms_key_id: The kms key id used to encrypt the data disk. It takes effect when data_disk_encrypted is true.
+        :param _builtins.str data_disk_kms_key_id: The kms key id used to encrypt the data disk. It takes effect when `data_disk_encrypted` is true.
         :param _builtins.bool system_disk_encrypted: Whether to enable system disk encryption.
-        :param _builtins.str system_disk_kms_key_id: The kms key id used to encrypt the system disk. It takes effect when system_disk_encrypted is true.
+        :param _builtins.str system_disk_kms_key_id: The kms key id used to encrypt the system disk. It takes effect when `system_disk_encrypted` is true.
         """
         pulumi.set(__self__, "key_pair_name", key_pair_name)
         pulumi.set(__self__, "ram_role", ram_role)
@@ -527,7 +527,7 @@ class ClusterNodeAttribute(dict):
     @pulumi.getter(name="dataDiskKmsKeyId")
     def data_disk_kms_key_id(self) -> Optional[_builtins.str]:
         """
-        The kms key id used to encrypt the data disk. It takes effect when data_disk_encrypted is true.
+        The kms key id used to encrypt the data disk. It takes effect when `data_disk_encrypted` is true.
         """
         return pulumi.get(self, "data_disk_kms_key_id")
 
@@ -543,7 +543,7 @@ class ClusterNodeAttribute(dict):
     @pulumi.getter(name="systemDiskKmsKeyId")
     def system_disk_kms_key_id(self) -> Optional[_builtins.str]:
         """
-        The kms key id used to encrypt the system disk. It takes effect when system_disk_encrypted is true.
+        The kms key id used to encrypt the system disk. It takes effect when `system_disk_encrypted` is true.
         """
         return pulumi.get(self, "system_disk_kms_key_id")
 
@@ -631,26 +631,38 @@ class ClusterNodeGroup(dict):
                  with_public_ip: Optional[_builtins.bool] = None):
         """
         :param Sequence['ClusterNodeGroupDataDiskArgs'] data_disks: Host Ecs data disks information in this node group. See `data_disks` below.
-        :param Sequence[_builtins.str] instance_types: Host Ecs instance types. **NOTE:** From version 1.236.0, `instance_types` can be modified.
+        :param Sequence[_builtins.str] instance_types: Host Ecs instance types.
+               
+               > **NOTE:** From version 1.236.0, `instance_types` can be modified.
         :param _builtins.int node_count: Host Ecs number in this node group.
         :param _builtins.str node_group_name: The node group name of emr cluster.
-        :param _builtins.str node_group_type: The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+        :param _builtins.str node_group_type: The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
         :param 'ClusterNodeGroupSystemDiskArgs' system_disk: Host Ecs system disk information in this node group. See `system_disk` below.
         :param 'ClusterNodeGroupAckConfigArgs' ack_config: The node group of ack configuration for emr cluster to deploying on kubernetes. See `ack_config` below.
-        :param Sequence[_builtins.str] additional_security_group_ids: Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
+        :param Sequence[_builtins.str] additional_security_group_ids: Additional security Group IDS for Cluster, you can also specify this key for each node group.
+               
+               > **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
         :param 'ClusterNodeGroupAutoScalingPolicyArgs' auto_scaling_policy: The node group auto scaling policy for emr cluster. See `auto_scaling_policy` below.
-        :param 'ClusterNodeGroupCostOptimizedConfigArgs' cost_optimized_config: The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below. **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
-        :param _builtins.str deployment_set_strategy: Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
+        :param 'ClusterNodeGroupCostOptimizedConfigArgs' cost_optimized_config: The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below.
+               
+               > **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
+        :param _builtins.str deployment_set_strategy: Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+               
+               > **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
         :param _builtins.bool graceful_shutdown: Enable emr cluster of task node graceful decommission, ’true’ or ‘false’ .
-        :param _builtins.str node_resize_strategy: Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+        :param _builtins.str node_resize_strategy: Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
         :param _builtins.str payment_type: Payment Type for this cluster. Supported value: PayAsYouGo or Subscription.
         :param 'ClusterNodeGroupPrivatePoolOptionsArgs' private_pool_options: The node group specific private pool resources. See `private_pool_options` below.
         :param Sequence['ClusterNodeGroupSpotBidPriceArgs'] spot_bid_prices: The spot bid prices of a PayAsYouGo instance. See `spot_bid_prices` below.
         :param _builtins.bool spot_instance_remedy: Whether to replace spot instances with newly created spot/onDemand instance when receive a spot recycling message.
         :param _builtins.str spot_strategy: The spot strategy configuration of emr cluster. Valid values: `NoSpot`, `SpotWithPriceLimit`, `SpotAsPriceGo`.
         :param 'ClusterNodeGroupSubscriptionConfigArgs' subscription_config: The detail configuration of subscription payment type. See `subscription_config` below.
-        :param Sequence[_builtins.str] vswitch_ids: Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
-        :param _builtins.bool with_public_ip: Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
+        :param Sequence[_builtins.str] vswitch_ids: Global vSwitch ids, you can also specify it in node group.
+               
+               > **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
+        :param _builtins.bool with_public_ip: Whether the node has a public IP address enabled.
+               
+               > **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
         """
         pulumi.set(__self__, "data_disks", data_disks)
         pulumi.set(__self__, "instance_types", instance_types)
@@ -701,7 +713,9 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> Sequence[_builtins.str]:
         """
-        Host Ecs instance types. **NOTE:** From version 1.236.0, `instance_types` can be modified.
+        Host Ecs instance types.
+
+        > **NOTE:** From version 1.236.0, `instance_types` can be modified.
         """
         return pulumi.get(self, "instance_types")
 
@@ -725,7 +739,7 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="nodeGroupType")
     def node_group_type(self) -> _builtins.str:
         """
-        The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+        The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
         """
         return pulumi.get(self, "node_group_type")
 
@@ -749,7 +763,9 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="additionalSecurityGroupIds")
     def additional_security_group_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
+        Additional security Group IDS for Cluster, you can also specify this key for each node group.
+
+        > **NOTE:** From version 1.236.0, `additional_security_group_ids` can be modified.
         """
         return pulumi.get(self, "additional_security_group_ids")
 
@@ -765,7 +781,9 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="costOptimizedConfig")
     def cost_optimized_config(self) -> Optional['outputs.ClusterNodeGroupCostOptimizedConfig']:
         """
-        The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below. **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
+        The detail cost optimized configuration of emr cluster. See `cost_optimized_config` below.
+
+        > **NOTE:** From version 1.236.0, `cost_optimized_config` can be modified.
         """
         return pulumi.get(self, "cost_optimized_config")
 
@@ -773,7 +791,9 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="deploymentSetStrategy")
     def deployment_set_strategy(self) -> Optional[_builtins.str]:
         """
-        Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
+        Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+
+        > **NOTE:** From version 1.236.0, `deployment_set_strategy` can be modified.
         """
         return pulumi.get(self, "deployment_set_strategy")
 
@@ -789,7 +809,7 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="nodeResizeStrategy")
     def node_resize_strategy(self) -> Optional[_builtins.str]:
         """
-        Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+        Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
         """
         return pulumi.get(self, "node_resize_strategy")
 
@@ -845,7 +865,9 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
+        Global vSwitch ids, you can also specify it in node group.
+
+        > **NOTE:** From version 1.236.0, `vswitch_ids` can be modified.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -853,7 +875,9 @@ class ClusterNodeGroup(dict):
     @pulumi.getter(name="withPublicIp")
     def with_public_ip(self) -> Optional[_builtins.bool]:
         """
-        Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
+        Whether the node has a public IP address enabled.
+
+        > **NOTE:** From version 1.236.0, `with_public_ip` can be modified.
         """
         return pulumi.get(self, "with_public_ip")
 
@@ -1748,7 +1772,7 @@ class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCondition(dict):
         """
         :param _builtins.str comparison_operator: The comparison operator for this scaling rule specific metrics trigger. Invalid values: `EQ`, `NE`, `GT`, `LT`, `GE`, `LE`.
         :param _builtins.str metric_name: The metric name for this scaling rule specific metrics trigger.
-        :param _builtins.str statistics: The statistics for this scaling rule specific metrics trigger.
+        :param _builtins.str statistics: The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
         :param _builtins.float threshold: The threshold for this scaling rule specific metrics trigger.
         :param Sequence['ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionTagArgs'] tags: A mapping of tags to assign to the resource.
         """
@@ -1779,7 +1803,7 @@ class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCondition(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistics for this scaling rule specific metrics trigger.
+        The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
         """
         return pulumi.get(self, "statistics")
 
@@ -2071,7 +2095,9 @@ class ClusterNodeGroupDataDisk(dict):
                  count: Optional[_builtins.int] = None,
                  performance_level: Optional[_builtins.str] = None):
         """
-        :param _builtins.str category: The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        :param _builtins.str category: The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+               
+               > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         :param _builtins.int size: The size of a data disk, at least 40. Unit: GiB.
         :param _builtins.int count: The count of a data disk.
         :param _builtins.str performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity.
@@ -2087,7 +2113,9 @@ class ClusterNodeGroupDataDisk(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+
+        > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         """
         return pulumi.get(self, "category")
 
@@ -2252,11 +2280,11 @@ class ClusterNodeGroupSubscriptionConfig(dict):
                  auto_renew_duration_unit: Optional[_builtins.str] = None):
         """
         :param _builtins.int payment_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param _builtins.str payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param _builtins.str payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         :param _builtins.bool auto_pay_order: Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
-        :param _builtins.bool auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        :param _builtins.bool auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         :param _builtins.int auto_renew_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param _builtins.str auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param _builtins.str auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         pulumi.set(__self__, "payment_duration", payment_duration)
         pulumi.set(__self__, "payment_duration_unit", payment_duration_unit)
@@ -2281,7 +2309,7 @@ class ClusterNodeGroupSubscriptionConfig(dict):
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> _builtins.str:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -2297,7 +2325,7 @@ class ClusterNodeGroupSubscriptionConfig(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> Optional[_builtins.bool]:
         """
-        Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -2313,7 +2341,7 @@ class ClusterNodeGroupSubscriptionConfig(dict):
     @pulumi.getter(name="autoRenewDurationUnit")
     def auto_renew_duration_unit(self) -> Optional[_builtins.str]:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "auto_renew_duration_unit")
 
@@ -2343,7 +2371,9 @@ class ClusterNodeGroupSystemDisk(dict):
                  count: Optional[_builtins.int] = None,
                  performance_level: Optional[_builtins.str] = None):
         """
-        :param _builtins.str category: The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        :param _builtins.str category: The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+               
+               > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         :param _builtins.int size: The size of a data disk, at least 40. Unit: GiB.
         :param _builtins.int count: The count of a data disk.
         :param _builtins.str performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity.
@@ -2359,7 +2389,9 @@ class ClusterNodeGroupSystemDisk(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of the data disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
+        The type of the data disk. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `local_disk`, `local_hdd_pro`, `local_ssd_pro`.
+
+        > **NOTE:** Since version v1.230.0, the categories `cloud`, `local_hdd_pro`, `local_disk`, `local_ssd_pro` are available.
         """
         return pulumi.get(self, "category")
 
@@ -2426,11 +2458,11 @@ class ClusterSubscriptionConfig(dict):
                  auto_renew_duration_unit: Optional[_builtins.str] = None):
         """
         :param _builtins.int payment_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param _builtins.str payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param _builtins.str payment_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         :param _builtins.bool auto_pay_order: Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
-        :param _builtins.bool auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        :param _builtins.bool auto_renew: Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         :param _builtins.int auto_renew_duration: If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
-        :param _builtins.str auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        :param _builtins.str auto_renew_duration_unit: If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         pulumi.set(__self__, "payment_duration", payment_duration)
         pulumi.set(__self__, "payment_duration_unit", payment_duration_unit)
@@ -2455,7 +2487,7 @@ class ClusterSubscriptionConfig(dict):
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> _builtins.str:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -2471,7 +2503,7 @@ class ClusterSubscriptionConfig(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> Optional[_builtins.bool]:
         """
-        Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -2487,7 +2519,7 @@ class ClusterSubscriptionConfig(dict):
     @pulumi.getter(name="autoRenewDurationUnit")
     def auto_renew_duration_unit(self) -> Optional[_builtins.str]:
         """
-        If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "auto_renew_duration_unit")
 
@@ -2510,20 +2542,20 @@ class GetClusterInstancesInstanceResult(dict):
                  public_ip: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.bool auto_renew: The emr cluster node group whether auto renew when payment type is 'Subscription'.
-        :param _builtins.int auto_renew_duration: The emr cluster node group auto renew duration when payment type is 'Subscription'.
-        :param _builtins.str auto_renew_duration_unit: The emr cluster node group auto renew duration unit when payment type is 'Subscription'.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str expire_time: The expire time of the resource.
-        :param _builtins.str instance_id: The emr cluster ecs instance ID.
-        :param _builtins.str instance_name: The emr cluster ecs instance name.
-        :param _builtins.str instance_state: The emr cluster ecs instance state.
-        :param _builtins.str instance_type: The emr cluster ecs instance type.
-        :param _builtins.str node_group_id: The emr cluster node group ID.
-        :param _builtins.str node_group_type: The emr cluster node group type.
-        :param _builtins.str private_ip: The emr cluster ecs instance private ip.
-        :param _builtins.str public_ip: The emr cluster ecs instance public ip.
-        :param _builtins.str zone_id: The emr cluster node group zone ID.
+        :param _builtins.bool auto_renew: (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
+        :param _builtins.int auto_renew_duration: (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
+        :param _builtins.str auto_renew_duration_unit: (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str expire_time: (String) The expire time of the resource.
+        :param _builtins.str instance_id: (String) The emr cluster ecs instance ID.
+        :param _builtins.str instance_name: (String) The emr cluster ecs instance name.
+        :param _builtins.str instance_state: (String) The emr cluster ecs instance state.
+        :param _builtins.str instance_type: (String) The emr cluster ecs instance type.
+        :param _builtins.str node_group_id: (String) The emr cluster node group ID.
+        :param _builtins.str node_group_type: (String) The emr cluster node group type.
+        :param _builtins.str private_ip: (String) The emr cluster ecs instance private ip.
+        :param _builtins.str public_ip: (String) The emr cluster ecs instance public ip.
+        :param _builtins.str zone_id: (String) The emr cluster node group zone ID.
         """
         pulumi.set(__self__, "auto_renew", auto_renew)
         pulumi.set(__self__, "auto_renew_duration", auto_renew_duration)
@@ -2544,7 +2576,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> _builtins.bool:
         """
-        The emr cluster node group whether auto renew when payment type is 'Subscription'.
+        (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -2552,7 +2584,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenewDuration")
     def auto_renew_duration(self) -> _builtins.int:
         """
-        The emr cluster node group auto renew duration when payment type is 'Subscription'.
+        (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
         """
         return pulumi.get(self, "auto_renew_duration")
 
@@ -2560,7 +2592,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenewDurationUnit")
     def auto_renew_duration_unit(self) -> _builtins.str:
         """
-        The emr cluster node group auto renew duration unit when payment type is 'Subscription'.
+        (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
         """
         return pulumi.get(self, "auto_renew_duration_unit")
 
@@ -2568,7 +2600,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -2576,7 +2608,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expire time of the resource.
+        (String) The expire time of the resource.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2584,7 +2616,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The emr cluster ecs instance ID.
+        (String) The emr cluster ecs instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -2592,7 +2624,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The emr cluster ecs instance name.
+        (String) The emr cluster ecs instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2600,7 +2632,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceState")
     def instance_state(self) -> _builtins.str:
         """
-        The emr cluster ecs instance state.
+        (String) The emr cluster ecs instance state.
         """
         return pulumi.get(self, "instance_state")
 
@@ -2608,7 +2640,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The emr cluster ecs instance type.
+        (String) The emr cluster ecs instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2616,7 +2648,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="nodeGroupId")
     def node_group_id(self) -> _builtins.str:
         """
-        The emr cluster node group ID.
+        (String) The emr cluster node group ID.
         """
         return pulumi.get(self, "node_group_id")
 
@@ -2624,7 +2656,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="nodeGroupType")
     def node_group_type(self) -> _builtins.str:
         """
-        The emr cluster node group type.
+        (String) The emr cluster node group type.
         """
         return pulumi.get(self, "node_group_type")
 
@@ -2632,7 +2664,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The emr cluster ecs instance private ip.
+        (String) The emr cluster ecs instance private ip.
         """
         return pulumi.get(self, "private_ip")
 
@@ -2640,7 +2672,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> _builtins.str:
         """
-        The emr cluster ecs instance public ip.
+        (String) The emr cluster ecs instance public ip.
         """
         return pulumi.get(self, "public_ip")
 
@@ -2648,7 +2680,7 @@ class GetClusterInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The emr cluster node group zone ID.
+        (String) The emr cluster node group zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -2671,19 +2703,19 @@ class GetClustersClusterResult(dict):
                  state_change_reason: Mapping[str, _builtins.str],
                  tags: Sequence['outputs.GetClustersClusterTagResult']):
         """
-        :param _builtins.str cluster_id: The first ID of the resource.
+        :param _builtins.str cluster_id: (String) The first ID of the resource.
         :param _builtins.str cluster_name: The cluster name.
-        :param _builtins.str cluster_state: The state of the emr cluster.
-        :param _builtins.str cluster_type: The type of the emr cluster.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str emr_default_role: The ecs default role belongs to this emr cluster.
-        :param _builtins.str end_time: The end time of the resource.
-        :param _builtins.str expire_time: The expire time of the resource.
-        :param _builtins.str payment_type: The payment type of the emr cluster.
-        :param _builtins.str ready_time: The ready time of the resource.
-        :param _builtins.str release_version: The release version of the resource.
+        :param _builtins.str cluster_state: (String) The state of the emr cluster.
+        :param _builtins.str cluster_type: (String) The type of the emr cluster.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str emr_default_role: (String) The ecs default role belongs to this emr cluster.
+        :param _builtins.str end_time: (String) The end time of the resource.
+        :param _builtins.str expire_time: (String) The expire time of the resource.
+        :param _builtins.str payment_type: (String) The payment type of the emr cluster.
+        :param _builtins.str ready_time: (String) The ready time of the resource.
+        :param _builtins.str release_version: (String) The release version of the resource.
         :param _builtins.str resource_group_id: The Resource Group ID.
-        :param Mapping[str, _builtins.str] state_change_reason: The cluster state change reason.
+        :param Mapping[str, _builtins.str] state_change_reason: (Map) The cluster state change reason.
         :param Sequence['GetClustersClusterTagArgs'] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -2705,7 +2737,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -2721,7 +2753,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterState")
     def cluster_state(self) -> _builtins.str:
         """
-        The state of the emr cluster.
+        (String) The state of the emr cluster.
         """
         return pulumi.get(self, "cluster_state")
 
@@ -2729,7 +2761,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The type of the emr cluster.
+        (String) The type of the emr cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -2737,7 +2769,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -2745,7 +2777,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="emrDefaultRole")
     def emr_default_role(self) -> _builtins.str:
         """
-        The ecs default role belongs to this emr cluster.
+        (String) The ecs default role belongs to this emr cluster.
         """
         return pulumi.get(self, "emr_default_role")
 
@@ -2753,7 +2785,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The end time of the resource.
+        (String) The end time of the resource.
         """
         return pulumi.get(self, "end_time")
 
@@ -2761,7 +2793,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expire time of the resource.
+        (String) The expire time of the resource.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2769,7 +2801,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the emr cluster.
+        (String) The payment type of the emr cluster.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2777,7 +2809,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="readyTime")
     def ready_time(self) -> _builtins.str:
         """
-        The ready time of the resource.
+        (String) The ready time of the resource.
         """
         return pulumi.get(self, "ready_time")
 
@@ -2785,7 +2817,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="releaseVersion")
     def release_version(self) -> _builtins.str:
         """
-        The release version of the resource.
+        (String) The release version of the resource.
         """
         return pulumi.get(self, "release_version")
 
@@ -2801,7 +2833,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="stateChangeReason")
     def state_change_reason(self) -> Mapping[str, _builtins.str]:
         """
-        The cluster state change reason.
+        (Map) The cluster state change reason.
         """
         return pulumi.get(self, "state_change_reason")
 
@@ -2819,17 +2851,27 @@ class GetClustersClusterTagResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  value: _builtins.str):
+        """
+        :param _builtins.str key: (String) The key of the tag.
+        :param _builtins.str value: (String) The value of the tag.
+        """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        (String) The key of the tag.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> _builtins.str:
+        """
+        (String) The value of the tag.
+        """
         return pulumi.get(self, "value")
 
 

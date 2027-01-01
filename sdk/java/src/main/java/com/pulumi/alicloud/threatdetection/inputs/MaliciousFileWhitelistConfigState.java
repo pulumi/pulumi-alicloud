@@ -16,14 +16,14 @@ public final class MaliciousFileWhitelistConfigState extends com.pulumi.resource
     public static final MaliciousFileWhitelistConfigState Empty = new MaliciousFileWhitelistConfigState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -169,7 +169,7 @@ public final class MaliciousFileWhitelistConfigState extends com.pulumi.resource
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class MaliciousFileWhitelistConfigState extends com.pulumi.resource
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 

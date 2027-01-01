@@ -165,28 +165,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apigateway/instance:Instance")
 public class Instance extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+     * (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
      * 
      */
     @Export(name="connectCidrBlocks", refs={String.class}, tree="[0]")
     private Output<String> connectCidrBlocks;
 
     /**
-     * @return (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+     * @return (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
      * 
      */
     public Output<String> connectCidrBlocks() {
         return this.connectCidrBlocks;
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -373,14 +373,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipv6Enabled);
     }
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -415,28 +415,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.skipWaitSwitch);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Does ipv6 support.
+     * (Bool) Does ipv6 support.
      * 
      */
     @Export(name="supportIpv6", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> supportIpv6;
 
     /**
-     * @return Does ipv6 support.
+     * @return (Bool) Does ipv6 support.
      * 
      */
     public Output<Boolean> supportIpv6() {

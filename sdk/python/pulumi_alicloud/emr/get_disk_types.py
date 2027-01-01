@@ -78,7 +78,7 @@ class GetDiskTypesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of data disk and system disk type IDs.
+        (List) A list of data disk and system disk type IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -101,7 +101,7 @@ class GetDiskTypesResult:
     @pulumi.getter
     def types(self) -> Sequence['outputs.GetDiskTypesTypeResult']:
         """
-        A list of emr instance types. Each element contains the following attributes:
+        A list of emr instance types.
         """
         return pulumi.get(self, "types")
 
@@ -139,7 +139,7 @@ def get_disk_types(cluster_type: Optional[_builtins.str] = None,
     The `emr_get_disk_types` data source provides a collection of data disk and
     system disk types available in Alibaba Cloud account when create a emr cluster.
 
-    > **NOTE:** Available in 1.60.0+
+    > **NOTE:** Available since v1.60.0+.
 
     ## Example Usage
 
@@ -156,8 +156,12 @@ def get_disk_types(cluster_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str cluster_type: The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
-    :param _builtins.str destination_resource: The destination resource of emr cluster instance
+    :param _builtins.str cluster_type: The cluster type of the EMR cluster instance. Supported values:
+           - `HADOOP`: Hadoop.
+           - `KAFKA`: Kafka.
+           - `ZOOKEEPER`: ZooKeeper.
+           - `DRUID`: Druid.
+    :param _builtins.str destination_resource: The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.str instance_type: The ecs instance type of create emr cluster instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -194,7 +198,7 @@ def get_disk_types_output(cluster_type: pulumi.Input[Optional[_builtins.str]] = 
     The `emr_get_disk_types` data source provides a collection of data disk and
     system disk types available in Alibaba Cloud account when create a emr cluster.
 
-    > **NOTE:** Available in 1.60.0+
+    > **NOTE:** Available since v1.60.0+.
 
     ## Example Usage
 
@@ -211,8 +215,12 @@ def get_disk_types_output(cluster_type: pulumi.Input[Optional[_builtins.str]] = 
     ```
 
 
-    :param _builtins.str cluster_type: The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
-    :param _builtins.str destination_resource: The destination resource of emr cluster instance
+    :param _builtins.str cluster_type: The cluster type of the EMR cluster instance. Supported values:
+           - `HADOOP`: Hadoop.
+           - `KAFKA`: Kafka.
+           - `ZOOKEEPER`: ZooKeeper.
+           - `DRUID`: Druid.
+    :param _builtins.str destination_resource: The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.str instance_type: The ecs instance type of create emr cluster instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

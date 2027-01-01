@@ -67,30 +67,32 @@ class ScalingGroupArgs:
         The set of arguments for constructing a ScalingGroup resource.
 
         :param pulumi.Input[_builtins.int] max_size: Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+               
+               > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         :param pulumi.Input[_builtins.int] min_size: Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+               
+               > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingGroupAlbServerGroupArgs']]] alb_server_groups: If a Serve ALB instance is specified in the scaling group, the scaling group automatically attaches its ECS instances to the Server ALB instance.  See `alb_server_group` below for details.
-        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
+        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         :param pulumi.Input[_builtins.bool] az_balance: Specifies whether to evenly distribute instances in the scaling group across multiple zones. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
-        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
-        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
-        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
-        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
+        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
+        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
+        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] container_group_id: The ID of the elastic container instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_instance_ids: If an RDS instance is specified in the scaling group, the scaling group automatically attaches the Intranet IP addresses of its ECS instances to the RDS access whitelist.
                - The specified RDS instance must be in running status.
                - The specified RDS instance’s whitelist must have room for more IP addresses.
         :param pulumi.Input[_builtins.int] default_cooldown: Default cool-down time (in seconds) of the scaling group. Value range: [0, 86400]. The default value is 300s.
-        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         :param pulumi.Input[_builtins.bool] group_deletion_protection: Specifies whether the scaling group deletion protection is enabled. `true` or `false`, Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
-        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
+        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance from which Auto Scaling obtains the required configuration information and uses the information to automatically create a scaling configuration.
         :param pulumi.Input[_builtins.str] launch_template_id: Instance launch template ID, scaling group obtains launch configuration from instance launch template, see [Launch Template](https://www.alibabacloud.com/help/doc-detail/73916.html). Creating scaling group from launch template enable group automatically.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingGroupLaunchTemplateOverrideArgs']]] launch_template_overrides: The details of the instance types that are specified by using the Extend Instance Type of Launch Template feature.  See `launch_template_override` below for details.
@@ -102,7 +104,7 @@ class ScalingGroupArgs:
                - The Server Load Balancer instance attached with VPC-type ECS instances cannot be attached to the scaling group.
                - The default weight of an ECS instance attached to the Server Load Balancer instance is 50.
         :param pulumi.Input[_builtins.int] max_instance_lifetime: The maximum life span of an instance in the scaling group. Unit: seconds.
-        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         :param pulumi.Input[_builtins.int] on_demand_base_capacity: The minimum amount of the Auto Scaling group's capacity that must be fulfilled by On-Demand Instances. This base portion is provisioned first as your group scales.
         :param pulumi.Input[_builtins.int] on_demand_percentage_above_base_capacity: Controls the percentages of On-Demand Instances and Spot Instances for your additional capacity beyond OnDemandBaseCapacity.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protected_instances: Set or unset instances within group into protected status.
@@ -113,15 +115,15 @@ class ScalingGroupArgs:
                - Default values: Default value of RemovalPolicy.1: OldestScalingConfiguration. Default value of RemovalPolicy.2: OldestInstance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to add the scaling group.
         :param pulumi.Input[_builtins.str] scaling_group_name: Name shown for the scaling group, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain numbers, underscores `_`, hyphens `-`, and decimal points `.`. If this parameter is not specified, the default value is ScalingGroupId.
-        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
-        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
+        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         :param pulumi.Input[_builtins.int] spot_instance_pools: The number of Spot pools to use to allocate your Spot capacity. The Spot pools is composed of instance types of lowest price.
         :param pulumi.Input[_builtins.bool] spot_instance_remedy: Whether to replace spot instances with newly created spot/onDemand instance when receive a spot recycling message.
-        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: List of virtual switch IDs in which the ecs instances to be launched.
         """
         pulumi.set(__self__, "max_size", max_size)
@@ -215,7 +217,8 @@ class ScalingGroupArgs:
     def max_size(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-        **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+
+        > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         """
         return pulumi.get(self, "max_size")
 
@@ -228,7 +231,8 @@ class ScalingGroupArgs:
     def min_size(self) -> pulumi.Input[_builtins.int]:
         """
         Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-        **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+
+        > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
         """
         return pulumi.get(self, "min_size")
 
@@ -252,7 +256,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="allocationStrategy")
     def allocation_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         """
         return pulumi.get(self, "allocation_strategy")
 
@@ -264,7 +268,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="autoRebalance")
     def auto_rebalance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         """
         return pulumi.get(self, "auto_rebalance")
 
@@ -288,7 +292,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="balanceMode")
     def balance_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+        The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
         """
         return pulumi.get(self, "balance_mode")
 
@@ -300,7 +304,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="capacityOptionsCompensateWithOnDemand")
     def capacity_options_compensate_with_on_demand(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_compensate_with_on_demand")
 
@@ -312,7 +316,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="capacityOptionsOnDemandBaseCapacity")
     def capacity_options_on_demand_base_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+        The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
         """
         return pulumi.get(self, "capacity_options_on_demand_base_capacity")
 
@@ -324,7 +328,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="capacityOptionsOnDemandPercentageAboveBaseCapacity")
     def capacity_options_on_demand_percentage_above_base_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+        The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
         """
         return pulumi.get(self, "capacity_options_on_demand_percentage_above_base_capacity")
 
@@ -336,7 +340,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="capacityOptionsPriceComparisonMode")
     def capacity_options_price_comparison_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+        The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
         """
         return pulumi.get(self, "capacity_options_price_comparison_mode")
 
@@ -348,7 +352,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="capacityOptionsSpotAutoReplaceOnDemand")
     def capacity_options_spot_auto_replace_on_demand(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_spot_auto_replace_on_demand")
 
@@ -360,7 +364,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="compensateWithOnDemand")
     def compensate_with_on_demand(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "compensate_with_on_demand")
 
@@ -410,7 +414,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="desiredCapacity")
     def desired_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         """
         return pulumi.get(self, "desired_capacity")
 
@@ -434,7 +438,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+        Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
         """
         return pulumi.get(self, "group_type")
 
@@ -446,7 +450,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+        Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
         """
         return pulumi.get(self, "health_check_type")
 
@@ -458,7 +462,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="healthCheckTypes")
     def health_check_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         """
         return pulumi.get(self, "health_check_types")
 
@@ -547,7 +551,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="multiAzPolicy")
     def multi_az_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         """
         return pulumi.get(self, "multi_az_policy")
 
@@ -635,7 +639,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="scalingPolicy")
     def scaling_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+        The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
         """
         return pulumi.get(self, "scaling_policy")
 
@@ -647,7 +651,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="spotAllocationStrategy")
     def spot_allocation_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         """
         return pulumi.get(self, "spot_allocation_strategy")
 
@@ -683,7 +687,7 @@ class ScalingGroupArgs:
     @pulumi.getter(name="stopInstanceTimeout")
     def stop_instance_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         """
         return pulumi.get(self, "stop_instance_timeout")
 
@@ -710,7 +714,7 @@ class ScalingGroupArgs:
     @_utilities.deprecated("""Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.""")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -780,26 +784,26 @@ class _ScalingGroupState:
         Input properties used for looking up and filtering ScalingGroup resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['ScalingGroupAlbServerGroupArgs']]] alb_server_groups: If a Serve ALB instance is specified in the scaling group, the scaling group automatically attaches its ECS instances to the Server ALB instance.  See `alb_server_group` below for details.
-        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
+        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         :param pulumi.Input[_builtins.bool] az_balance: Specifies whether to evenly distribute instances in the scaling group across multiple zones. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
-        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
-        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
-        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
-        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
+        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
+        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
+        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] container_group_id: The ID of the elastic container instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_instance_ids: If an RDS instance is specified in the scaling group, the scaling group automatically attaches the Intranet IP addresses of its ECS instances to the RDS access whitelist.
                - The specified RDS instance must be in running status.
                - The specified RDS instance’s whitelist must have room for more IP addresses.
         :param pulumi.Input[_builtins.int] default_cooldown: Default cool-down time (in seconds) of the scaling group. Value range: [0, 86400]. The default value is 300s.
-        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         :param pulumi.Input[_builtins.bool] group_deletion_protection: Specifies whether the scaling group deletion protection is enabled. `true` or `false`, Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
-        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
+        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance from which Auto Scaling obtains the required configuration information and uses the information to automatically create a scaling configuration.
         :param pulumi.Input[_builtins.str] launch_template_id: Instance launch template ID, scaling group obtains launch configuration from instance launch template, see [Launch Template](https://www.alibabacloud.com/help/doc-detail/73916.html). Creating scaling group from launch template enable group automatically.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingGroupLaunchTemplateOverrideArgs']]] launch_template_overrides: The details of the instance types that are specified by using the Extend Instance Type of Launch Template feature.  See `launch_template_override` below for details.
@@ -812,10 +816,12 @@ class _ScalingGroupState:
                - The default weight of an ECS instance attached to the Server Load Balancer instance is 50.
         :param pulumi.Input[_builtins.int] max_instance_lifetime: The maximum life span of an instance in the scaling group. Unit: seconds.
         :param pulumi.Input[_builtins.int] max_size: Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+               
+               > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         :param pulumi.Input[_builtins.int] min_size: Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
-        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+               
+               > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         :param pulumi.Input[_builtins.int] on_demand_base_capacity: The minimum amount of the Auto Scaling group's capacity that must be fulfilled by On-Demand Instances. This base portion is provisioned first as your group scales.
         :param pulumi.Input[_builtins.int] on_demand_percentage_above_base_capacity: Controls the percentages of On-Demand Instances and Spot Instances for your additional capacity beyond OnDemandBaseCapacity.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protected_instances: Set or unset instances within group into protected status.
@@ -826,15 +832,15 @@ class _ScalingGroupState:
                - Default values: Default value of RemovalPolicy.1: OldestScalingConfiguration. Default value of RemovalPolicy.2: OldestInstance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to add the scaling group.
         :param pulumi.Input[_builtins.str] scaling_group_name: Name shown for the scaling group, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain numbers, underscores `_`, hyphens `-`, and decimal points `.`. If this parameter is not specified, the default value is ScalingGroupId.
-        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
-        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
+        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         :param pulumi.Input[_builtins.int] spot_instance_pools: The number of Spot pools to use to allocate your Spot capacity. The Spot pools is composed of instance types of lowest price.
         :param pulumi.Input[_builtins.bool] spot_instance_remedy: Whether to replace spot instances with newly created spot/onDemand instance when receive a spot recycling message.
-        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: List of virtual switch IDs in which the ecs instances to be launched.
         """
         if alb_server_groups is not None:
@@ -941,7 +947,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="allocationStrategy")
     def allocation_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         """
         return pulumi.get(self, "allocation_strategy")
 
@@ -953,7 +959,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="autoRebalance")
     def auto_rebalance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         """
         return pulumi.get(self, "auto_rebalance")
 
@@ -977,7 +983,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="balanceMode")
     def balance_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+        The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
         """
         return pulumi.get(self, "balance_mode")
 
@@ -989,7 +995,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="capacityOptionsCompensateWithOnDemand")
     def capacity_options_compensate_with_on_demand(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_compensate_with_on_demand")
 
@@ -1001,7 +1007,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="capacityOptionsOnDemandBaseCapacity")
     def capacity_options_on_demand_base_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+        The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
         """
         return pulumi.get(self, "capacity_options_on_demand_base_capacity")
 
@@ -1013,7 +1019,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="capacityOptionsOnDemandPercentageAboveBaseCapacity")
     def capacity_options_on_demand_percentage_above_base_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+        The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
         """
         return pulumi.get(self, "capacity_options_on_demand_percentage_above_base_capacity")
 
@@ -1025,7 +1031,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="capacityOptionsPriceComparisonMode")
     def capacity_options_price_comparison_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+        The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
         """
         return pulumi.get(self, "capacity_options_price_comparison_mode")
 
@@ -1037,7 +1043,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="capacityOptionsSpotAutoReplaceOnDemand")
     def capacity_options_spot_auto_replace_on_demand(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_spot_auto_replace_on_demand")
 
@@ -1049,7 +1055,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="compensateWithOnDemand")
     def compensate_with_on_demand(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "compensate_with_on_demand")
 
@@ -1099,7 +1105,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="desiredCapacity")
     def desired_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         """
         return pulumi.get(self, "desired_capacity")
 
@@ -1123,7 +1129,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+        Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
         """
         return pulumi.get(self, "group_type")
 
@@ -1135,7 +1141,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+        Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
         """
         return pulumi.get(self, "health_check_type")
 
@@ -1147,7 +1153,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="healthCheckTypes")
     def health_check_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         """
         return pulumi.get(self, "health_check_types")
 
@@ -1237,7 +1243,8 @@ class _ScalingGroupState:
     def max_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-        **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+
+        > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         """
         return pulumi.get(self, "max_size")
 
@@ -1250,7 +1257,8 @@ class _ScalingGroupState:
     def min_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-        **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+
+        > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
         """
         return pulumi.get(self, "min_size")
 
@@ -1262,7 +1270,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="multiAzPolicy")
     def multi_az_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         """
         return pulumi.get(self, "multi_az_policy")
 
@@ -1350,7 +1358,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="scalingPolicy")
     def scaling_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+        The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
         """
         return pulumi.get(self, "scaling_policy")
 
@@ -1362,7 +1370,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="spotAllocationStrategy")
     def spot_allocation_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         """
         return pulumi.get(self, "spot_allocation_strategy")
 
@@ -1398,7 +1406,7 @@ class _ScalingGroupState:
     @pulumi.getter(name="stopInstanceTimeout")
     def stop_instance_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         """
         return pulumi.get(self, "stop_instance_timeout")
 
@@ -1425,7 +1433,7 @@ class _ScalingGroupState:
     @_utilities.deprecated("""Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.""")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1588,26 +1596,26 @@ class ScalingGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingGroupAlbServerGroupArgs', 'ScalingGroupAlbServerGroupArgsDict', 'outputs.ScalingGroupAlbServerGroup']]]] alb_server_groups: If a Serve ALB instance is specified in the scaling group, the scaling group automatically attaches its ECS instances to the Server ALB instance.  See `alb_server_group` below for details.
-        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
+        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         :param pulumi.Input[_builtins.bool] az_balance: Specifies whether to evenly distribute instances in the scaling group across multiple zones. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
-        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
-        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
-        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
-        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
+        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
+        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
+        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] container_group_id: The ID of the elastic container instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_instance_ids: If an RDS instance is specified in the scaling group, the scaling group automatically attaches the Intranet IP addresses of its ECS instances to the RDS access whitelist.
                - The specified RDS instance must be in running status.
                - The specified RDS instance’s whitelist must have room for more IP addresses.
         :param pulumi.Input[_builtins.int] default_cooldown: Default cool-down time (in seconds) of the scaling group. Value range: [0, 86400]. The default value is 300s.
-        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         :param pulumi.Input[_builtins.bool] group_deletion_protection: Specifies whether the scaling group deletion protection is enabled. `true` or `false`, Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
-        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
+        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance from which Auto Scaling obtains the required configuration information and uses the information to automatically create a scaling configuration.
         :param pulumi.Input[_builtins.str] launch_template_id: Instance launch template ID, scaling group obtains launch configuration from instance launch template, see [Launch Template](https://www.alibabacloud.com/help/doc-detail/73916.html). Creating scaling group from launch template enable group automatically.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingGroupLaunchTemplateOverrideArgs', 'ScalingGroupLaunchTemplateOverrideArgsDict', 'outputs.ScalingGroupLaunchTemplateOverride']]]] launch_template_overrides: The details of the instance types that are specified by using the Extend Instance Type of Launch Template feature.  See `launch_template_override` below for details.
@@ -1620,10 +1628,12 @@ class ScalingGroup(pulumi.CustomResource):
                - The default weight of an ECS instance attached to the Server Load Balancer instance is 50.
         :param pulumi.Input[_builtins.int] max_instance_lifetime: The maximum life span of an instance in the scaling group. Unit: seconds.
         :param pulumi.Input[_builtins.int] max_size: Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+               
+               > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         :param pulumi.Input[_builtins.int] min_size: Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
-        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+               
+               > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         :param pulumi.Input[_builtins.int] on_demand_base_capacity: The minimum amount of the Auto Scaling group's capacity that must be fulfilled by On-Demand Instances. This base portion is provisioned first as your group scales.
         :param pulumi.Input[_builtins.int] on_demand_percentage_above_base_capacity: Controls the percentages of On-Demand Instances and Spot Instances for your additional capacity beyond OnDemandBaseCapacity.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protected_instances: Set or unset instances within group into protected status.
@@ -1634,15 +1644,15 @@ class ScalingGroup(pulumi.CustomResource):
                - Default values: Default value of RemovalPolicy.1: OldestScalingConfiguration. Default value of RemovalPolicy.2: OldestInstance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to add the scaling group.
         :param pulumi.Input[_builtins.str] scaling_group_name: Name shown for the scaling group, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain numbers, underscores `_`, hyphens `-`, and decimal points `.`. If this parameter is not specified, the default value is ScalingGroupId.
-        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
-        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
+        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         :param pulumi.Input[_builtins.int] spot_instance_pools: The number of Spot pools to use to allocate your Spot capacity. The Spot pools is composed of instance types of lowest price.
         :param pulumi.Input[_builtins.bool] spot_instance_remedy: Whether to replace spot instances with newly created spot/onDemand instance when receive a spot recycling message.
-        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: List of virtual switch IDs in which the ecs instances to be launched.
         """
         ...
@@ -1913,26 +1923,26 @@ class ScalingGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingGroupAlbServerGroupArgs', 'ScalingGroupAlbServerGroupArgsDict', 'outputs.ScalingGroupAlbServerGroup']]]] alb_server_groups: If a Serve ALB instance is specified in the scaling group, the scaling group automatically attaches its ECS instances to the Server ALB instance.  See `alb_server_group` below for details.
-        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        :param pulumi.Input[_builtins.str] allocation_strategy: The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
+        :param pulumi.Input[_builtins.bool] auto_rebalance: Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         :param pulumi.Input[_builtins.bool] az_balance: Specifies whether to evenly distribute instances in the scaling group across multiple zones. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
-        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
-        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
-        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
-        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
-        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
-        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        :param pulumi.Input[_builtins.str] balance_mode: The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
+        :param pulumi.Input[_builtins.bool] capacity_options_compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_base_capacity: The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
+        :param pulumi.Input[_builtins.int] capacity_options_on_demand_percentage_above_base_capacity: The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
+        :param pulumi.Input[_builtins.str] capacity_options_price_comparison_mode: The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
+        :param pulumi.Input[_builtins.bool] capacity_options_spot_auto_replace_on_demand: Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] compensate_with_on_demand: Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] container_group_id: The ID of the elastic container instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_instance_ids: If an RDS instance is specified in the scaling group, the scaling group automatically attaches the Intranet IP addresses of its ECS instances to the RDS access whitelist.
                - The specified RDS instance must be in running status.
                - The specified RDS instance’s whitelist must have room for more IP addresses.
         :param pulumi.Input[_builtins.int] default_cooldown: Default cool-down time (in seconds) of the scaling group. Value range: [0, 86400]. The default value is 300s.
-        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        :param pulumi.Input[_builtins.int] desired_capacity: Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         :param pulumi.Input[_builtins.bool] group_deletion_protection: Specifies whether the scaling group deletion protection is enabled. `true` or `false`, Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
-        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        :param pulumi.Input[_builtins.str] group_type: Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
+        :param pulumi.Input[_builtins.str] health_check_type: Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_types: The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance from which Auto Scaling obtains the required configuration information and uses the information to automatically create a scaling configuration.
         :param pulumi.Input[_builtins.str] launch_template_id: Instance launch template ID, scaling group obtains launch configuration from instance launch template, see [Launch Template](https://www.alibabacloud.com/help/doc-detail/73916.html). Creating scaling group from launch template enable group automatically.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingGroupLaunchTemplateOverrideArgs', 'ScalingGroupLaunchTemplateOverrideArgsDict', 'outputs.ScalingGroupLaunchTemplateOverride']]]] launch_template_overrides: The details of the instance types that are specified by using the Extend Instance Type of Launch Template feature.  See `launch_template_override` below for details.
@@ -1945,10 +1955,12 @@ class ScalingGroup(pulumi.CustomResource):
                - The default weight of an ECS instance attached to the Server Load Balancer instance is 50.
         :param pulumi.Input[_builtins.int] max_instance_lifetime: The maximum life span of an instance in the scaling group. Unit: seconds.
         :param pulumi.Input[_builtins.int] max_size: Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+               
+               > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         :param pulumi.Input[_builtins.int] min_size: Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-               **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
-        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+               
+               > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+        :param pulumi.Input[_builtins.str] multi_az_policy: Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         :param pulumi.Input[_builtins.int] on_demand_base_capacity: The minimum amount of the Auto Scaling group's capacity that must be fulfilled by On-Demand Instances. This base portion is provisioned first as your group scales.
         :param pulumi.Input[_builtins.int] on_demand_percentage_above_base_capacity: Controls the percentages of On-Demand Instances and Spot Instances for your additional capacity beyond OnDemandBaseCapacity.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protected_instances: Set or unset instances within group into protected status.
@@ -1959,15 +1971,15 @@ class ScalingGroup(pulumi.CustomResource):
                - Default values: Default value of RemovalPolicy.1: OldestScalingConfiguration. Default value of RemovalPolicy.2: OldestInstance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to add the scaling group.
         :param pulumi.Input[_builtins.str] scaling_group_name: Name shown for the scaling group, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain numbers, underscores `_`, hyphens `-`, and decimal points `.`. If this parameter is not specified, the default value is ScalingGroupId.
-        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
-        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        :param pulumi.Input[_builtins.str] scaling_policy: The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
+        :param pulumi.Input[_builtins.str] spot_allocation_strategy: The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         :param pulumi.Input[_builtins.int] spot_instance_pools: The number of Spot pools to use to allocate your Spot capacity. The Spot pools is composed of instance types of lowest price.
         :param pulumi.Input[_builtins.bool] spot_instance_remedy: Whether to replace spot instances with newly created spot/onDemand instance when receive a spot recycling message.
-        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        :param pulumi.Input[_builtins.int] stop_instance_timeout: The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        :param pulumi.Input[_builtins.str] vswitch_id: It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: List of virtual switch IDs in which the ecs instances to be launched.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -2120,7 +2132,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="allocationStrategy")
     def allocation_strategy(self) -> pulumi.Output[_builtins.str]:
         """
-        The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         """
         return pulumi.get(self, "allocation_strategy")
 
@@ -2128,7 +2140,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="autoRebalance")
     def auto_rebalance(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
         """
         return pulumi.get(self, "auto_rebalance")
 
@@ -2144,7 +2156,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="balanceMode")
     def balance_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+        The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
         """
         return pulumi.get(self, "balance_mode")
 
@@ -2152,7 +2164,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="capacityOptionsCompensateWithOnDemand")
     def capacity_options_compensate_with_on_demand(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_compensate_with_on_demand")
 
@@ -2160,7 +2172,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="capacityOptionsOnDemandBaseCapacity")
     def capacity_options_on_demand_base_capacity(self) -> pulumi.Output[_builtins.int]:
         """
-        The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+        The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 0.
         """
         return pulumi.get(self, "capacity_options_on_demand_base_capacity")
 
@@ -2168,7 +2180,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="capacityOptionsOnDemandPercentageAboveBaseCapacity")
     def capacity_options_on_demand_percentage_above_base_capacity(self) -> pulumi.Output[_builtins.int]:
         """
-        The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+        The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `on_demand_base_capacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multi_az_policy` to COMPOSABLE, the default value of this parameter is 100.
         """
         return pulumi.get(self, "capacity_options_on_demand_percentage_above_base_capacity")
 
@@ -2176,7 +2188,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="capacityOptionsPriceComparisonMode")
     def capacity_options_price_comparison_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+        The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
         """
         return pulumi.get(self, "capacity_options_price_comparison_mode")
 
@@ -2184,7 +2196,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="capacityOptionsSpotAutoReplaceOnDemand")
     def capacity_options_spot_auto_replace_on_demand(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensate_with_on_demand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `on_demand_percentage_above_base_capacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensate_with_on_demand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_spot_auto_replace_on_demand")
 
@@ -2192,7 +2204,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="compensateWithOnDemand")
     def compensate_with_on_demand(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multi_az_policy` to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "compensate_with_on_demand")
 
@@ -2226,7 +2238,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="desiredCapacity")
     def desired_capacity(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Expected number of ECS instances in the scaling group. Value range: [min_size, max_size].
+        Expected number of ECS instances in the scaling group. Value range: [`min_size`, `max_size`].
         """
         return pulumi.get(self, "desired_capacity")
 
@@ -2242,7 +2254,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+        Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
         """
         return pulumi.get(self, "group_type")
 
@@ -2250,7 +2262,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+        Resource type within scaling group. Default to `ECS`. It conflicts with `health_check_types`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
         """
         return pulumi.get(self, "health_check_type")
 
@@ -2258,7 +2270,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckTypes")
     def health_check_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `health_check_type`.
         """
         return pulumi.get(self, "health_check_types")
 
@@ -2320,7 +2332,8 @@ class ScalingGroup(pulumi.CustomResource):
     def max_size(self) -> pulumi.Output[_builtins.int]:
         """
         Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-        **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
+
+        > **NOTE:** From version 1.204.1, `max_size` can be set to `2000`.
         """
         return pulumi.get(self, "max_size")
 
@@ -2329,7 +2342,8 @@ class ScalingGroup(pulumi.CustomResource):
     def min_size(self) -> pulumi.Output[_builtins.int]:
         """
         Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-        **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
+
+        > **NOTE:** From version 1.204.1, `min_size` can be set to `2000`.
         """
         return pulumi.get(self, "min_size")
 
@@ -2337,7 +2351,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="multiAzPolicy")
     def multi_az_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         """
         return pulumi.get(self, "multi_az_policy")
 
@@ -2397,7 +2411,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="scalingPolicy")
     def scaling_policy(self) -> pulumi.Output[_builtins.str]:
         """
-        The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+        The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
         """
         return pulumi.get(self, "scaling_policy")
 
@@ -2405,7 +2419,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="spotAllocationStrategy")
     def spot_allocation_strategy(self) -> pulumi.Output[_builtins.str]:
         """
-        The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
         """
         return pulumi.get(self, "spot_allocation_strategy")
 
@@ -2429,7 +2443,7 @@ class ScalingGroup(pulumi.CustomResource):
     @pulumi.getter(name="stopInstanceTimeout")
     def stop_instance_timeout(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         """
         return pulumi.get(self, "stop_instance_timeout")
 
@@ -2448,7 +2462,7 @@ class ScalingGroup(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.""")
     def vswitch_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        It has been deprecated from version 1.7.1 and new field `vswitch_ids` replaces it.
         """
         return pulumi.get(self, "vswitch_id")
 

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult
     {
         /// <summary>
-        /// The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+        /// (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
         /// </summary>
         public readonly string? Action;
         /// <summary>
-        /// The count of scanning vulnerabilities that triggers blocking.
+        /// (String) The count of scanning vulnerabilities that triggers blocking.
         /// </summary>
         public readonly string IssueCount;
         /// <summary>
-        /// The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+        /// (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
         /// </summary>
         public readonly string IssueLevel;
         /// <summary>
-        /// The logic of trigger blocking. Valid values: `AND`, `OR`.
+        /// (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
         /// </summary>
         public readonly string Logic;
 

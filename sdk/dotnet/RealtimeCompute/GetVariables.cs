@@ -412,20 +412,20 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Variable names.
+        /// (List) A list of Variable names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The name of the namespace.
+        /// (String) The name of the namespace.
         /// </summary>
         public readonly string Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Variables. Each element contains the following attributes:
+        /// A list of Variables.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVariablesVariableResult> Variables;
         /// <summary>
-        /// The workspace ID.
+        /// (String) The workspace ID.
         /// </summary>
         public readonly string Workspace;
 

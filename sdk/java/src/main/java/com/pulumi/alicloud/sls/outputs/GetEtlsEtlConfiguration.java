@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEtlsEtlConfiguration {
     /**
-     * @return Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+     * @return (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
      * 
      */
     private Integer fromTime;
     /**
-     * @return Data processing syntax type.
+     * @return (String) Data processing syntax type.
      * 
      */
     private String lang;
@@ -30,17 +30,17 @@ public final class GetEtlsEtlConfiguration {
      */
     private String logstore;
     /**
-     * @return Advanced parameter configuration.
+     * @return (Map) Advanced parameter configuration.
      * 
      */
     private Map<String,String> parameters;
     /**
-     * @return The ARN role that authorizes writing to the target Logstore.
+     * @return (String) The ARN role that authorizes writing to the target Logstore.
      * 
      */
     private String roleArn;
     /**
-     * @return Processing script.
+     * @return (String) Processing script.
      * 
      */
     private String script;
@@ -50,21 +50,21 @@ public final class GetEtlsEtlConfiguration {
      */
     private List<GetEtlsEtlConfigurationSink> sinks;
     /**
-     * @return Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+     * @return (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
      * 
      */
     private Integer toTime;
 
     private GetEtlsEtlConfiguration() {}
     /**
-     * @return Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+     * @return (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
      * 
      */
     public Integer fromTime() {
         return this.fromTime;
     }
     /**
-     * @return Data processing syntax type.
+     * @return (String) Data processing syntax type.
      * 
      */
     public String lang() {
@@ -78,21 +78,21 @@ public final class GetEtlsEtlConfiguration {
         return this.logstore;
     }
     /**
-     * @return Advanced parameter configuration.
+     * @return (Map) Advanced parameter configuration.
      * 
      */
     public Map<String,String> parameters() {
         return this.parameters;
     }
     /**
-     * @return The ARN role that authorizes writing to the target Logstore.
+     * @return (String) The ARN role that authorizes writing to the target Logstore.
      * 
      */
     public String roleArn() {
         return this.roleArn;
     }
     /**
-     * @return Processing script.
+     * @return (String) Processing script.
      * 
      */
     public String script() {
@@ -106,7 +106,7 @@ public final class GetEtlsEtlConfiguration {
         return this.sinks;
     }
     /**
-     * @return Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+     * @return (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
      * 
      */
     public Integer toTime() {

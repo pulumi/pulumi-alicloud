@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetDdosBgpInstancesInstance {
     /**
-     * @return The instance&#39;s elastic defend bandwidth.
+     * @return (Int) The instance&#39;s elastic defend bandwidth.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The instance&#39;s base defend bandwidth.
+     * @return (Int) The instance&#39;s base defend bandwidth.
      * 
      */
     private Integer baseBandwidth;
     /**
-     * @return The instance&#39;s id.
+     * @return (String) The instance&#39;s id.
      * 
      */
     private String id;
     /**
-     * @return The instance&#39;s count of ip config.
+     * @return (Int) The instance&#39;s count of ip config.
      * 
      */
     private Integer ipCount;
     /**
-     * @return The instance&#39;s IP version.
+     * @return (String) The instance&#39;s IP version.
      * 
      */
     private String ipType;
     /**
-     * @return The instance&#39;s remark.
+     * @return (String) The instance&#39;s remark.
      * 
      */
     private String name;
     /**
-     * @return Normal defend bandwidth of the instance. The unit is Gbps.
+     * @return (Int) Normal defend bandwidth of the instance. The unit is Gbps.
      * 
      */
     private Integer normalBandwidth;
     /**
-     * @return The instance&#39;s region.
+     * @return (String) The instance&#39;s region.
      * 
      */
     private String region;
     /**
-     * @return The instance&#39;s type.
+     * @return (String) The instance&#39;s type.
      * 
      */
     private String type;
 
     private GetDdosBgpInstancesInstance() {}
     /**
-     * @return The instance&#39;s elastic defend bandwidth.
+     * @return (Int) The instance&#39;s elastic defend bandwidth.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The instance&#39;s base defend bandwidth.
+     * @return (Int) The instance&#39;s base defend bandwidth.
      * 
      */
     public Integer baseBandwidth() {
         return this.baseBandwidth;
     }
     /**
-     * @return The instance&#39;s id.
+     * @return (String) The instance&#39;s id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The instance&#39;s count of ip config.
+     * @return (Int) The instance&#39;s count of ip config.
      * 
      */
     public Integer ipCount() {
         return this.ipCount;
     }
     /**
-     * @return The instance&#39;s IP version.
+     * @return (String) The instance&#39;s IP version.
      * 
      */
     public String ipType() {
         return this.ipType;
     }
     /**
-     * @return The instance&#39;s remark.
+     * @return (String) The instance&#39;s remark.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Normal defend bandwidth of the instance. The unit is Gbps.
+     * @return (Int) Normal defend bandwidth of the instance. The unit is Gbps.
      * 
      */
     public Integer normalBandwidth() {
         return this.normalBandwidth;
     }
     /**
-     * @return The instance&#39;s region.
+     * @return (String) The instance&#39;s region.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return The instance&#39;s type.
+     * @return (String) The instance&#39;s type.
      * 
      */
     public String type() {

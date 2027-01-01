@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.Vpc
         public string? IpamPoolAllocationId { get; set; }
 
         /// <summary>
-        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ipamPoolAllocationName")]
         public string? IpamPoolAllocationName { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpamPoolAllocationId { get; set; }
 
         /// <summary>
-        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ipamPoolAllocationName")]
         public Input<string>? IpamPoolAllocationName { get; set; }
@@ -325,11 +325,11 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetIpamIpamPoolAllocationsResult
     {
         /// <summary>
-        /// A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+        /// A list of Ipam Pool Allocation Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpamIpamPoolAllocationsAllocationResult> Allocations;
         /// <summary>
-        /// The allocated address segment.
+        /// (String) The allocated address segment.
         /// </summary>
         public readonly string? Cidr;
         /// <summary>
@@ -337,24 +337,24 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Ipam Pool Allocation IDs.
+        /// (List) A list of Ipam Pool Allocation IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The instance ID of the ipam pool allocation.
+        /// (String) The instance ID of the ipam pool allocation.
         /// </summary>
         public readonly string? IpamPoolAllocationId;
         /// <summary>
-        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         public readonly string? IpamPoolAllocationName;
         /// <summary>
-        /// The ID of the IPAM Pool.
+        /// (String) The ID of the IPAM Pool.
         /// </summary>
         public readonly string IpamPoolId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Ipam Pool Allocations.
+        /// (List) A list of name of Ipam Pool Allocations.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

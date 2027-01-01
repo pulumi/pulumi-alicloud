@@ -34,18 +34,15 @@ class CycleTaskArgs:
 
         :param pulumi.Input[_builtins.int] enable: Whether to enable. Value:
         :param pulumi.Input[_builtins.int] first_date_str: First execution time.
-        :param pulumi.Input[_builtins.int] interval_period: Interval period.
+        :param pulumi.Input[_builtins.int] interval_period: The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         :param pulumi.Input[_builtins.str] period_unit: Unit of scan cycle, value:
         :param pulumi.Input[_builtins.int] target_end_time: Task end time (hours).
         :param pulumi.Input[_builtins.int] target_start_time: Task start time (hours).
         :param pulumi.Input[_builtins.str] task_name: The task name.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
-        :param pulumi.Input[_builtins.str] task_type: The task type.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        :param pulumi.Input[_builtins.str] task_type: The task type. Supported values:
+               - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+               - `IMAGE_SCAN`: Image scan.
+               - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         :param pulumi.Input[_builtins.str] param: Extended information field.
         :param pulumi.Input[_builtins.str] source: Added the source of the task.
         """
@@ -90,7 +87,7 @@ class CycleTaskArgs:
     @pulumi.getter(name="intervalPeriod")
     def interval_period(self) -> pulumi.Input[_builtins.int]:
         """
-        Interval period.
+        The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         """
         return pulumi.get(self, "interval_period")
 
@@ -139,9 +136,6 @@ class CycleTaskArgs:
     def task_name(self) -> pulumi.Input[_builtins.str]:
         """
         The task name.
-        - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        - **IMAGE_SCAN**: Image scan.
-        - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
         """
         return pulumi.get(self, "task_name")
 
@@ -153,10 +147,10 @@ class CycleTaskArgs:
     @pulumi.getter(name="taskType")
     def task_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The task type.
-        - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        - **IMAGE_SCAN**: Image scan.
-        - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        The task type. Supported values:
+        - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+        - `IMAGE_SCAN`: Image scan.
+        - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         """
         return pulumi.get(self, "task_type")
 
@@ -207,20 +201,17 @@ class _CycleTaskState:
 
         :param pulumi.Input[_builtins.int] enable: Whether to enable. Value:
         :param pulumi.Input[_builtins.int] first_date_str: First execution time.
-        :param pulumi.Input[_builtins.int] interval_period: Interval period.
+        :param pulumi.Input[_builtins.int] interval_period: The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         :param pulumi.Input[_builtins.str] param: Extended information field.
         :param pulumi.Input[_builtins.str] period_unit: Unit of scan cycle, value:
         :param pulumi.Input[_builtins.str] source: Added the source of the task.
         :param pulumi.Input[_builtins.int] target_end_time: Task end time (hours).
         :param pulumi.Input[_builtins.int] target_start_time: Task start time (hours).
         :param pulumi.Input[_builtins.str] task_name: The task name.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
-        :param pulumi.Input[_builtins.str] task_type: The task type.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        :param pulumi.Input[_builtins.str] task_type: The task type. Supported values:
+               - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+               - `IMAGE_SCAN`: Image scan.
+               - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         """
         if enable is not None:
             pulumi.set(__self__, "enable", enable)
@@ -271,7 +262,7 @@ class _CycleTaskState:
     @pulumi.getter(name="intervalPeriod")
     def interval_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Interval period.
+        The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         """
         return pulumi.get(self, "interval_period")
 
@@ -344,9 +335,6 @@ class _CycleTaskState:
     def task_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The task name.
-        - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        - **IMAGE_SCAN**: Image scan.
-        - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
         """
         return pulumi.get(self, "task_name")
 
@@ -358,10 +346,10 @@ class _CycleTaskState:
     @pulumi.getter(name="taskType")
     def task_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The task type.
-        - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        - **IMAGE_SCAN**: Image scan.
-        - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        The task type. Supported values:
+        - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+        - `IMAGE_SCAN`: Image scan.
+        - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         """
         return pulumi.get(self, "task_type")
 
@@ -450,20 +438,17 @@ class CycleTask(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] enable: Whether to enable. Value:
         :param pulumi.Input[_builtins.int] first_date_str: First execution time.
-        :param pulumi.Input[_builtins.int] interval_period: Interval period.
+        :param pulumi.Input[_builtins.int] interval_period: The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         :param pulumi.Input[_builtins.str] param: Extended information field.
         :param pulumi.Input[_builtins.str] period_unit: Unit of scan cycle, value:
         :param pulumi.Input[_builtins.str] source: Added the source of the task.
         :param pulumi.Input[_builtins.int] target_end_time: Task end time (hours).
         :param pulumi.Input[_builtins.int] target_start_time: Task start time (hours).
         :param pulumi.Input[_builtins.str] task_name: The task name.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
-        :param pulumi.Input[_builtins.str] task_type: The task type.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        :param pulumi.Input[_builtins.str] task_type: The task type. Supported values:
+               - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+               - `IMAGE_SCAN`: Image scan.
+               - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         """
         ...
     @overload
@@ -619,20 +604,17 @@ class CycleTask(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] enable: Whether to enable. Value:
         :param pulumi.Input[_builtins.int] first_date_str: First execution time.
-        :param pulumi.Input[_builtins.int] interval_period: Interval period.
+        :param pulumi.Input[_builtins.int] interval_period: The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         :param pulumi.Input[_builtins.str] param: Extended information field.
         :param pulumi.Input[_builtins.str] period_unit: Unit of scan cycle, value:
         :param pulumi.Input[_builtins.str] source: Added the source of the task.
         :param pulumi.Input[_builtins.int] target_end_time: Task end time (hours).
         :param pulumi.Input[_builtins.int] target_start_time: Task start time (hours).
         :param pulumi.Input[_builtins.str] task_name: The task name.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
-        :param pulumi.Input[_builtins.str] task_type: The task type.
-               - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-               - **IMAGE_SCAN**: Image scan.
-               - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        :param pulumi.Input[_builtins.str] task_type: The task type. Supported values:
+               - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+               - `IMAGE_SCAN`: Image scan.
+               - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -696,7 +678,7 @@ class CycleTask(pulumi.CustomResource):
     @pulumi.getter(name="intervalPeriod")
     def interval_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Interval period.
+        The interval between consecutive scan cycles. The unit is determined by `period_unit` (`day` or `hour`).
         """
         return pulumi.get(self, "interval_period")
 
@@ -745,9 +727,6 @@ class CycleTask(pulumi.CustomResource):
     def task_name(self) -> pulumi.Output[_builtins.str]:
         """
         The task name.
-        - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        - **IMAGE_SCAN**: Image scan.
-        - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
         """
         return pulumi.get(self, "task_name")
 
@@ -755,10 +734,10 @@ class CycleTask(pulumi.CustomResource):
     @pulumi.getter(name="taskType")
     def task_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The task type.
-        - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-        - **IMAGE_SCAN**: Image scan.
-        - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+        The task type. Supported values:
+        - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+        - `IMAGE_SCAN`: Image scan.
+        - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
         """
         return pulumi.get(self, "task_type")
 

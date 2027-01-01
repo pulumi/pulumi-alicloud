@@ -16,7 +16,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The ACL policy. Valid value:
-     * - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
      * 
      */
     @Import(name="aclStrategy", required=true)
@@ -24,7 +23,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The ACL policy. Valid value:
-     * - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
      * 
      */
     public Output<String> aclStrategy() {
@@ -33,6 +31,7 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The CIDR block.
+     * 
      * &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
      * 
      */
@@ -41,6 +40,7 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The CIDR block.
+     * 
      * &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
      * 
      */
@@ -50,7 +50,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     @Import(name="endpointType", required=true)
@@ -58,7 +57,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     public Output<String> endpointType() {
@@ -93,7 +91,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param aclStrategy The ACL policy. Valid value:
-         * - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
          * 
          * @return builder
          * 
@@ -105,7 +102,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param aclStrategy The ACL policy. Valid value:
-         * - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
          * 
          * @return builder
          * 
@@ -116,6 +112,7 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param cidr The CIDR block.
+         * 
          * &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
          * 
          * @return builder
@@ -128,6 +125,7 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param cidr The CIDR block.
+         * 
          * &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
          * 
          * @return builder
@@ -139,7 +137,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param endpointType Access point type. Value:
-         * - public: indicates a public access point. (Currently only public is supported)
          * 
          * @return builder
          * 
@@ -151,7 +148,6 @@ public final class ServiceEndpointAclArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param endpointType Access point type. Value:
-         * - public: indicates a public access point. (Currently only public is supported)
          * 
          * @return builder
          * 

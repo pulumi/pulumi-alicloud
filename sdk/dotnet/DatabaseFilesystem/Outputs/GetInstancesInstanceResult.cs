@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.DatabaseFilesystem.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// the number of nodes of the Database file system.
+        /// (Int) the number of nodes of the Database file system.
         /// </summary>
         public readonly int AttachNodeNumber;
         /// <summary>
-        /// The type of the Database file system. Valid values: `Standard`.
+        /// (String) The type of the Database file system. Valid values: `Standard`.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The create time of the Database file system.
+        /// (String) The create time of the Database file system.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The cluster ID of the Database file system.
+        /// (String) The cluster ID of the Database file system.
         /// </summary>
         public readonly string DbfsClusterId;
         /// <summary>
@@ -34,51 +34,51 @@ namespace Pulumi.AliCloud.DatabaseFilesystem.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceEcsListResult> EcsLists;
         /// <summary>
-        /// Whether to create the Database file system in RAID way. Valid values : `True` anf `False`.
+        /// (Bool) Whether to create the Database file system in RAID way. Valid values : `True` anf `False`.
         /// </summary>
         public readonly bool EnableRaid;
         /// <summary>
-        /// Whether to encrypt the Database file system. Valid values: `True` and `False`.
+        /// (Bool) Whether to encrypt the Database file system. Valid values: `True` and `False`.
         /// </summary>
         public readonly bool Encryption;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Database File System
+        /// (String) The ID of the Database File System
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the Database file system.
+        /// (String) The name of the Database file system.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The KMS key ID of the Database file system used. This parameter is valid When `Encryption` parameter is set to `True`.
+        /// (String) The KMS key ID of the Database file system used. This parameter is valid When `Encryption` parameter is set to `True`.
         /// </summary>
         public readonly string KmsKeyId;
         /// <summary>
-        /// Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+        /// (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        /// (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
         /// </summary>
         public readonly string PerformanceLevel;
         /// <summary>
-        /// The number of strip . When `EnableRaid` parameter is set to `True` will transfer. This parameter is valid When `EnableRaid` parameter is set to `True`.
+        /// (String) The number of strip . When `EnableRaid` parameter is set to `True` will transfer. This parameter is valid When `EnableRaid` parameter is set to `True`.
         /// </summary>
         public readonly string RaidStripeUnitNumber;
         /// <summary>
-        /// The size Of the Database file system. Unit: GiB.
+        /// (Int) The size Of the Database file system. Unit: GiB.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// The status of the Database file system.
+        /// Database file system state. Valid values: `Attached`, `Attaching`, `Creating`, `Deleted`, `Deleting`, `Detaching`, `Resizing`, `Snapshotting`, `Unattached`, `Upgrading`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The Zone ID of the Database file system.
+        /// (String) The Zone ID of the Database file system.
         /// </summary>
         public readonly string ZoneId;
 

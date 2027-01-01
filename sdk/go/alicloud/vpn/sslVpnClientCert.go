@@ -130,19 +130,19 @@ import (
 type SslVpnClientCert struct {
 	pulumi.CustomResourceState
 
-	// The client ca cert.
+	// (Computed, Sensitive, String) The client ca cert.
 	CaCert pulumi.StringOutput `pulumi:"caCert"`
-	// The client cert.
+	// (Computed, Sensitive, String) The client cert.
 	ClientCert pulumi.StringOutput `pulumi:"clientCert"`
-	// The vpn client config.
+	// (Computed, Sensitive, String) The vpn client config.
 	ClientConfig pulumi.StringOutput `pulumi:"clientConfig"`
-	// The client key.
+	// (Computed, Sensitive, String) The client key.
 	ClientKey pulumi.StringOutput `pulumi:"clientKey"`
 	// The name of the client certificate.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The ID of the SSL-VPN server.
 	SslVpnServerId pulumi.StringOutput `pulumi:"sslVpnServerId"`
-	// The status of the client certificate.
+	// (Computed, String) The status of the client certificate.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -186,36 +186,36 @@ func GetSslVpnClientCert(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SslVpnClientCert resources.
 type sslVpnClientCertState struct {
-	// The client ca cert.
+	// (Computed, Sensitive, String) The client ca cert.
 	CaCert *string `pulumi:"caCert"`
-	// The client cert.
+	// (Computed, Sensitive, String) The client cert.
 	ClientCert *string `pulumi:"clientCert"`
-	// The vpn client config.
+	// (Computed, Sensitive, String) The vpn client config.
 	ClientConfig *string `pulumi:"clientConfig"`
-	// The client key.
+	// (Computed, Sensitive, String) The client key.
 	ClientKey *string `pulumi:"clientKey"`
 	// The name of the client certificate.
 	Name *string `pulumi:"name"`
 	// The ID of the SSL-VPN server.
 	SslVpnServerId *string `pulumi:"sslVpnServerId"`
-	// The status of the client certificate.
+	// (Computed, String) The status of the client certificate.
 	Status *string `pulumi:"status"`
 }
 
 type SslVpnClientCertState struct {
-	// The client ca cert.
+	// (Computed, Sensitive, String) The client ca cert.
 	CaCert pulumi.StringPtrInput
-	// The client cert.
+	// (Computed, Sensitive, String) The client cert.
 	ClientCert pulumi.StringPtrInput
-	// The vpn client config.
+	// (Computed, Sensitive, String) The vpn client config.
 	ClientConfig pulumi.StringPtrInput
-	// The client key.
+	// (Computed, Sensitive, String) The client key.
 	ClientKey pulumi.StringPtrInput
 	// The name of the client certificate.
 	Name pulumi.StringPtrInput
 	// The ID of the SSL-VPN server.
 	SslVpnServerId pulumi.StringPtrInput
-	// The status of the client certificate.
+	// (Computed, String) The status of the client certificate.
 	Status pulumi.StringPtrInput
 }
 
@@ -331,22 +331,22 @@ func (o SslVpnClientCertOutput) ToSslVpnClientCertOutputWithContext(ctx context.
 	return o
 }
 
-// The client ca cert.
+// (Computed, Sensitive, String) The client ca cert.
 func (o SslVpnClientCertOutput) CaCert() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslVpnClientCert) pulumi.StringOutput { return v.CaCert }).(pulumi.StringOutput)
 }
 
-// The client cert.
+// (Computed, Sensitive, String) The client cert.
 func (o SslVpnClientCertOutput) ClientCert() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslVpnClientCert) pulumi.StringOutput { return v.ClientCert }).(pulumi.StringOutput)
 }
 
-// The vpn client config.
+// (Computed, Sensitive, String) The vpn client config.
 func (o SslVpnClientCertOutput) ClientConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslVpnClientCert) pulumi.StringOutput { return v.ClientConfig }).(pulumi.StringOutput)
 }
 
-// The client key.
+// (Computed, Sensitive, String) The client key.
 func (o SslVpnClientCertOutput) ClientKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslVpnClientCert) pulumi.StringOutput { return v.ClientKey }).(pulumi.StringOutput)
 }
@@ -361,7 +361,7 @@ func (o SslVpnClientCertOutput) SslVpnServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslVpnClientCert) pulumi.StringOutput { return v.SslVpnServerId }).(pulumi.StringOutput)
 }
 
-// The status of the client certificate.
+// (Computed, String) The status of the client certificate.
 func (o SslVpnClientCertOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslVpnClientCert) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetExtensionProvidersProviderResult
     {
         /// <summary>
-        /// The config of the Service Mesh Extension Provider.
+        /// (String) The config of the Service Mesh Extension Provider.
         /// </summary>
         public readonly string Config;
         /// <summary>
-        /// The name of the Service Mesh Extension Provider.
+        /// (String) The name of the Service Mesh Extension Provider.
         /// </summary>
         public readonly string ExtensionProviderName;
         /// <summary>
-        /// The ID of the Service Mesh Extension Provider. It formats as `&lt;service_mesh_id&gt;:&lt;type&gt;:&lt;extension_provider_name&gt;`.
+        /// (String) The ID of the Service Mesh Extension Provider. It formats as `&lt;service_mesh_id&gt;:&lt;type&gt;:&lt;extension_provider_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>

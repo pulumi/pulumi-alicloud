@@ -25,6 +25,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.105.0.
  * 
+ * &gt; **NOTE:** One of the input parameters `templateBody`, `templateUrl` should be specified.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -85,28 +87,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ros/changeSet:ChangeSet")
 public class ChangeSet extends com.pulumi.resources.CustomResource {
     /**
-     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     @Export(name="changeSetName", refs={String.class}, tree="[0]")
     private Output<String> changeSetName;
 
     /**
-     * @return The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     public Output<String> changeSetName() {
         return this.changeSetName;
     }
     /**
-     * The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      * 
      */
     @Export(name="changeSetType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> changeSetType;
 
     /**
-     * @return The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * @return The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      * 
      */
     public Output<Optional<String>> changeSetType() {
@@ -127,14 +129,14 @@ public class ChangeSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     @Export(name="disableRollback", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> disableRollback;
 
     /**
-     * @return Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     public Output<Optional<Boolean>> disableRollback() {
@@ -155,14 +157,14 @@ public class ChangeSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.notificationUrls);
     }
     /**
-     * Parameters.
+     * Parameters. See `parameters` below.
      * 
      */
     @Export(name="parameters", refs={List.class,ChangeSetParameter.class}, tree="[0,1]")
     private Output<List<ChangeSetParameter>> parameters;
 
     /**
-     * @return Parameters.
+     * @return Parameters. See `parameters` below.
      * 
      */
     public Output<List<ChangeSetParameter>> parameters() {
@@ -183,14 +185,14 @@ public class ChangeSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ramRoleName);
     }
     /**
-     * The replacement option.
+     * Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      * 
      */
     @Export(name="replacementOption", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> replacementOption;
 
     /**
-     * @return The replacement option.
+     * @return Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      * 
      */
     public Output<Optional<String>> replacementOption() {
@@ -211,42 +213,42 @@ public class ChangeSet extends com.pulumi.resources.CustomResource {
         return this.stackId;
     }
     /**
-     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     @Export(name="stackName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> stackName;
 
     /**
-     * @return The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     public Output<Optional<String>> stackName() {
         return Codegen.optional(this.stackName);
     }
     /**
-     * The stack policy body.
+     * The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     @Export(name="stackPolicyBody", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> stackPolicyBody;
 
     /**
-     * @return The stack policy body.
+     * @return The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     public Output<Optional<String>> stackPolicyBody() {
         return Codegen.optional(this.stackPolicyBody);
     }
     /**
-     * The stack policy during update body.
+     * The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     @Export(name="stackPolicyDuringUpdateBody", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> stackPolicyDuringUpdateBody;
 
     /**
-     * @return The stack policy during update body.
+     * @return The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     public Output<Optional<String>> stackPolicyDuringUpdateBody() {
@@ -281,14 +283,14 @@ public class ChangeSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.stackPolicyUrl);
     }
     /**
-     * The status of the change set.
+     * (String) The status of the change set.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the change set.
+     * @return (String) The status of the change set.
      * 
      */
     public Output<String> status() {

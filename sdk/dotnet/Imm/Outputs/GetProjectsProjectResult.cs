@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Imm.Outputs
     public sealed class GetProjectsProjectResult
     {
         /// <summary>
-        /// The billing type. **Note:** This parameter is deprecated from 2021-04-01.
+        /// (String) The billing type.
         /// </summary>
         public readonly string BillingType;
         /// <summary>
-        /// The maximum number of requests that can be processed per second. **Note:** This parameter is deprecated from 2021-04-01.
+        /// (Int) The maximum number of requests that can be processed per second.
         /// </summary>
         public readonly int ComputeUnit;
         /// <summary>
-        /// The creation time of project.
+        /// (String) The creation time of project.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The service address of project.
+        /// (String) The service address of project.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// The ID of project.
+        /// (String) The ID of project.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The modification time of project.
+        /// (String) The modification time of project.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// The name of project.
+        /// (String) The name of project.
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// The service role authorized to the Intelligent Media Management service to access other cloud resources.
+        /// (String) The service role authorized to the Intelligent Media Management service to access other cloud resources.
         /// </summary>
         public readonly string ServiceRole;
         /// <summary>
-        /// The type of project.
+        /// (String) The type of project.
         /// </summary>
         public readonly string Type;
 

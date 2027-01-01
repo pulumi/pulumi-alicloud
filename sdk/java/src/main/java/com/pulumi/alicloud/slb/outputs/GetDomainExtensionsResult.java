@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDomainExtensionsResult {
     /**
-     * @return A list of SLB domain extension. Each element contains the following attributes:
+     * @return A list of SLB domain extension.
      * 
      */
     private List<GetDomainExtensionsExtension> extensions;
@@ -32,7 +32,7 @@ public final class GetDomainExtensionsResult {
 
     private GetDomainExtensionsResult() {}
     /**
-     * @return A list of SLB domain extension. Each element contains the following attributes:
+     * @return A list of SLB domain extension.
      * 
      */
     public List<GetDomainExtensionsExtension> extensions() {

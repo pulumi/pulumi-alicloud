@@ -214,7 +214,7 @@ namespace Pulumi.AliCloud.Nas
     public sealed class GetLogAnalysesResult
     {
         /// <summary>
-        /// A list of Log Analysis. Each element contains the following attributes:
+        /// A list of Log Analysis.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLogAnalysesAnalysisResult> Analyses;
         public readonly string? FileSystemType;

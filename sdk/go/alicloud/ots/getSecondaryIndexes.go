@@ -11,11 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides the ots secondary index of the current Alibaba Cloud user.
+// This data source provides the ots secondary indexes of the current Alibaba Cloud user.
 //
 // For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
 //
-// > **NOTE:** Available in v1.187.0+.
+// > **NOTE:** Available since v1.187.0.
 //
 // ## Example Usage
 //
@@ -74,17 +74,17 @@ type GetSecondaryIndexesArgs struct {
 type GetSecondaryIndexesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of secondary index IDs.
+	// (List) A list of secondary index IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of indexes. Each element contains the following attributes:
+	// A list of indexes.
 	Indexes []GetSecondaryIndexesIndex `pulumi:"indexes"`
-	// The OTS instance name.
+	// (String) The OTS instance name.
 	InstanceName string  `pulumi:"instanceName"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of secondary index  names.
+	// (List) A list of secondary index  names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName string `pulumi:"tableName"`
 }
 
@@ -131,17 +131,17 @@ func (o GetSecondaryIndexesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of secondary index IDs.
+// (List) A list of secondary index IDs.
 func (o GetSecondaryIndexesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of indexes. Each element contains the following attributes:
+// A list of indexes.
 func (o GetSecondaryIndexesResultOutput) Indexes() GetSecondaryIndexesIndexArrayOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) []GetSecondaryIndexesIndex { return v.Indexes }).(GetSecondaryIndexesIndexArrayOutput)
 }
 
-// The OTS instance name.
+// (String) The OTS instance name.
 func (o GetSecondaryIndexesResultOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -150,7 +150,7 @@ func (o GetSecondaryIndexesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of secondary index  names.
+// (List) A list of secondary index  names.
 func (o GetSecondaryIndexesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -159,7 +159,7 @@ func (o GetSecondaryIndexesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The table name of the OTS which could not be changed.
+// (String) The table name of the OTS which could not be changed.
 func (o GetSecondaryIndexesResultOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecondaryIndexesResult) string { return v.TableName }).(pulumi.StringOutput)
 }

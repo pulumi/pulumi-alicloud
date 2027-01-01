@@ -62,7 +62,7 @@ class GetResourceGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetResourceGroupsGroupResult']:
         """
-        A list of resource groups. Each element contains the following attributes:
+        A list of resource groups.
         """
         return pulumi.get(self, "groups")
 
@@ -91,7 +91,7 @@ class GetResourceGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of resource group identifiers.
+        (List) A list of resource group identifiers.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetResourceGroupsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the regional resource group.
+        (String) The status of the regional resource group.
         """
         return pulumi.get(self, "status")
 
@@ -153,7 +153,9 @@ def get_resource_groups(enable_details: Optional[_builtins.bool] = None,
     :param Sequence[_builtins.str] ids: A list of resource group IDs.
     :param _builtins.str name_regex: A regex string to filter results by resource group identifier.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+    :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+           
+           > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -201,7 +203,9 @@ def get_resource_groups_output(enable_details: pulumi.Input[Optional[_builtins.b
     :param Sequence[_builtins.str] ids: A list of resource group IDs.
     :param _builtins.str name_regex: A regex string to filter results by resource group identifier.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+    :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+           
+           > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

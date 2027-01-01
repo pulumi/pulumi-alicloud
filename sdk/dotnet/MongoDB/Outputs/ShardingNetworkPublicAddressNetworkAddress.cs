@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class ShardingNetworkPublicAddressNetworkAddress
     {
         /// <summary>
-        /// The remaining duration of the classic network address. Unit: `Seconds`.
+        /// (String) The remaining duration of the classic network address. Unit: `Seconds`.
         /// </summary>
         public readonly string? ExpiredTime;
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         public readonly string? IpAddress;
         /// <summary>
-        /// The endpoint of the instance.
+        /// (String) The endpoint of the instance.
         /// </summary>
         public readonly string? NetworkAddress;
         /// <summary>
-        /// The network type.
+        /// (String) The network type.
         /// </summary>
         public readonly string? NetworkType;
         /// <summary>
@@ -34,23 +34,23 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string? NodeId;
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         public readonly string? NodeType;
         /// <summary>
-        /// The port number.
+        /// (String) The port number.
         /// </summary>
         public readonly string? Port;
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         public readonly string? Role;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// The vSwitch ID of the VPC.
+        /// (String) The vSwitch ID of the VPC.
         /// </summary>
         public readonly string? VswitchId;
 

@@ -18,7 +18,7 @@ public final class GetZonesResult {
     private @Nullable String availableDiskCategory;
     private @Nullable String availableInstanceType;
     /**
-     * @return Type of resources that can be created.
+     * @return (List) Type of resources that can be created.
      * 
      */
     private @Nullable String availableResourceCreation;
@@ -31,7 +31,7 @@ public final class GetZonesResult {
      */
     private String id;
     /**
-     * @return A list of zone IDs.
+     * @return (List) A list of zone IDs.
      * 
      */
     private List<String> ids;
@@ -41,7 +41,7 @@ public final class GetZonesResult {
     private @Nullable String outputFile;
     private @Nullable String spotStrategy;
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     private List<GetZonesZone> zones;
@@ -54,7 +54,7 @@ public final class GetZonesResult {
         return Optional.ofNullable(this.availableInstanceType);
     }
     /**
-     * @return Type of resources that can be created.
+     * @return (List) Type of resources that can be created.
      * 
      */
     public Optional<String> availableResourceCreation() {
@@ -77,7 +77,7 @@ public final class GetZonesResult {
         return this.id;
     }
     /**
-     * @return A list of zone IDs.
+     * @return (List) A list of zone IDs.
      * 
      */
     public List<String> ids() {
@@ -99,7 +99,7 @@ public final class GetZonesResult {
         return Optional.ofNullable(this.spotStrategy);
     }
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     public List<GetZonesZone> zones() {

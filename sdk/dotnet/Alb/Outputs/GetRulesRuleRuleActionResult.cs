@@ -14,6 +14,10 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionResult
     {
         /// <summary>
+        /// (List, Available since v2.7.0) The configuration of the CORS policy. See `CorsConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionCorsConfigResult> CorsConfigs;
+        /// <summary>
         /// The configuration of the fixed response.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionFixedResponseConfigResult> FixedResponseConfigs;
@@ -26,13 +30,17 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionInsertHeaderConfigResult> InsertHeaderConfigs;
         /// <summary>
-        /// The order of the forwarding rule actions.
+        /// (Int) The order of the forwarding rule actions.
         /// </summary>
         public readonly int Order;
         /// <summary>
         /// The configuration of the external redirect action.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionRedirectConfigResult> RedirectConfigs;
+        /// <summary>
+        /// (List, Available since v2.7.0) The configuration of the removed header field. See `RemoveHeaderConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionRemoveHeaderConfigResult> RemoveHeaderConfigs;
         /// <summary>
         /// The redirect action within ALB.
         /// </summary>
@@ -46,12 +54,14 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionTrafficMirrorConfigResult> TrafficMirrorConfigs;
         /// <summary>
-        /// The type of the forwarding rule.
+        /// (String) The type of the forwarding rule.
         /// </summary>
         public readonly string Type;
 
         [OutputConstructor]
         private GetRulesRuleRuleActionResult(
+            ImmutableArray<Outputs.GetRulesRuleRuleActionCorsConfigResult> corsConfigs,
+
             ImmutableArray<Outputs.GetRulesRuleRuleActionFixedResponseConfigResult> fixedResponseConfigs,
 
             ImmutableArray<Outputs.GetRulesRuleRuleActionForwardGroupConfigResult> forwardGroupConfigs,
@@ -62,6 +72,8 @@ namespace Pulumi.AliCloud.Alb.Outputs
 
             ImmutableArray<Outputs.GetRulesRuleRuleActionRedirectConfigResult> redirectConfigs,
 
+            ImmutableArray<Outputs.GetRulesRuleRuleActionRemoveHeaderConfigResult> removeHeaderConfigs,
+
             ImmutableArray<Outputs.GetRulesRuleRuleActionRewriteConfigResult> rewriteConfigs,
 
             ImmutableArray<Outputs.GetRulesRuleRuleActionTrafficLimitConfigResult> trafficLimitConfigs,
@@ -70,11 +82,13 @@ namespace Pulumi.AliCloud.Alb.Outputs
 
             string type)
         {
+            CorsConfigs = corsConfigs;
             FixedResponseConfigs = fixedResponseConfigs;
             ForwardGroupConfigs = forwardGroupConfigs;
             InsertHeaderConfigs = insertHeaderConfigs;
             Order = order;
             RedirectConfigs = redirectConfigs;
+            RemoveHeaderConfigs = removeHeaderConfigs;
             RewriteConfigs = rewriteConfigs;
             TrafficLimitConfigs = trafficLimitConfigs;
             TrafficMirrorConfigs = trafficMirrorConfigs;

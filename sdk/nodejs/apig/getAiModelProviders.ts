@@ -58,7 +58,7 @@ export interface GetAiModelProvidersArgs {
  */
 export interface GetAiModelProvidersResult {
     /**
-     * The gateway ID of the model card.
+     * (String) The gateway ID of the model card.
      */
     readonly gatewayId: string;
     /**
@@ -66,12 +66,12 @@ export interface GetAiModelProvidersResult {
      */
     readonly id: string;
     /**
-     * A list of Ai Model Provider IDs.
+     * (List) A list of Ai Model Provider IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Ai Model Provider Entries. Each element contains the following attributes:
+     * A list of Ai Model Provider Entries.
      */
     readonly providers: outputs.apig.GetAiModelProvidersProvider[];
 }

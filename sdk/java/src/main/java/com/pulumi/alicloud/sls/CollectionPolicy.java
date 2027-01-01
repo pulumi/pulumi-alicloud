@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
  * 
  * Orchestration policies for cloud product log collection.
  * 
- * For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/zh/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
+ * For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/en/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
  * 
  * &gt; **NOTE:** Available since v1.232.0.
  * 
@@ -95,28 +95,6 @@ import javax.annotation.Nullable;
  *                 .build()).result())
  *             .build());
  * 
- *         var update01 = new Project("update01", ProjectArgs.builder()
- *             .description(name)
- *             .projectName(StdFunctions.format(FormatArgs.builder()
- *                 .input("%s2%s")
- *                 .args(                
- *                     name,
- *                     default_.get("result"))
- *                 .build()).result())
- *             .build());
- * 
- *         var logstore002 = new Store("logstore002", StoreArgs.builder()
- *             .retentionPeriod(30)
- *             .shardCount(2)
- *             .projectName(update01.projectName())
- *             .logstoreName(StdFunctions.format(FormatArgs.builder()
- *                 .input("%s2%s")
- *                 .args(                
- *                     name,
- *                     default_.get("result"))
- *                 .build()).result())
- *             .build());
- * 
  *         var defaultCollectionPolicy = new CollectionPolicy("defaultCollectionPolicy", CollectionPolicyArgs.builder()
  *             .policyConfig(CollectionPolicyPolicyConfigArgs.builder()
  *                 .resourceMode("all")
@@ -125,7 +103,10 @@ import javax.annotation.Nullable;
  *             .dataCode("metering_log")
  *             .centralizeEnabled(true)
  *             .productCode("oss")
- *             .policyName("xc-example-oss-01")
+ *             .policyName(StdFunctions.format(FormatArgs.builder()
+ *                 .input("xc-example-oss-%s")
+ *                 .args(default_.get("result"))
+ *                 .build()).result())
  *             .enabled(true)
  *             .dataConfig(CollectionPolicyDataConfigArgs.builder()
  *                 .dataRegion("cn-hangzhou")
@@ -137,8 +118,7 @@ import javax.annotation.Nullable;
  *                 .destLogstore(logstoreCreate01.logstoreName())
  *                 .build())
  *             .resourceDirectory(CollectionPolicyResourceDirectoryArgs.builder()
- *                 .accountGroupType("custom")
- *                 .members("1936728897040477")
+ *                 .accountGroupType("all")
  *                 .build())
  *             .build());
  * 
@@ -158,14 +138,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.random.Integer;
  * import com.pulumi.random.IntegerArgs;
- * import com.pulumi.alicloud.log.Project;
- * import com.pulumi.alicloud.log.ProjectArgs;
- * import com.pulumi.std.StdFunctions;
- * import com.pulumi.std.inputs.FormatArgs;
- * import com.pulumi.alicloud.log.Store;
- * import com.pulumi.alicloud.log.StoreArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
+ * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.FormatArgs;
  * import com.pulumi.alicloud.sls.CollectionPolicy;
  * import com.pulumi.alicloud.sls.CollectionPolicyArgs;
  * import com.pulumi.alicloud.sls.inputs.CollectionPolicyPolicyConfigArgs;
@@ -189,50 +165,6 @@ import javax.annotation.Nullable;
  *             .max(99999)
  *             .build());
  * 
- *         var projectCreate01 = new Project("projectCreate01", ProjectArgs.builder()
- *             .description(name)
- *             .projectName(StdFunctions.format(FormatArgs.builder()
- *                 .input("%s1%s")
- *                 .args(                
- *                     name,
- *                     default_.get("result"))
- *                 .build()).result())
- *             .build());
- * 
- *         var logstoreCreate01 = new Store("logstoreCreate01", StoreArgs.builder()
- *             .retentionPeriod(30)
- *             .shardCount(2)
- *             .projectName(projectCreate01.projectName())
- *             .logstoreName(StdFunctions.format(FormatArgs.builder()
- *                 .input("%s1%s")
- *                 .args(                
- *                     name,
- *                     default_.get("result"))
- *                 .build()).result())
- *             .build());
- * 
- *         var update01 = new Project("update01", ProjectArgs.builder()
- *             .description(name)
- *             .projectName(StdFunctions.format(FormatArgs.builder()
- *                 .input("%s2%s")
- *                 .args(                
- *                     name,
- *                     default_.get("result"))
- *                 .build()).result())
- *             .build());
- * 
- *         var logstore002 = new Store("logstore002", StoreArgs.builder()
- *             .retentionPeriod(30)
- *             .shardCount(2)
- *             .projectName(update01.projectName())
- *             .logstoreName(StdFunctions.format(FormatArgs.builder()
- *                 .input("%s2%s")
- *                 .args(                
- *                     name,
- *                     default_.get("result"))
- *                 .build()).result())
- *             .build());
- * 
  *         var bucket = new Bucket("bucket", BucketArgs.builder()
  *             .bucket(StdFunctions.format(FormatArgs.builder()
  *                 .input("%s1%s")
@@ -250,7 +182,10 @@ import javax.annotation.Nullable;
  *             .dataCode("access_log")
  *             .centralizeEnabled(false)
  *             .productCode("oss")
- *             .policyName("xc-example-oss-01")
+ *             .policyName(StdFunctions.format(FormatArgs.builder()
+ *                 .input("xc-example-oss-%s")
+ *                 .args(default_.get("result"))
+ *                 .build()).result())
  *             .enabled(true)
  *             .build());
  * 
@@ -287,18 +222,18 @@ public class CollectionPolicy extends com.pulumi.resources.CustomResource {
         return this.centralizeConfig;
     }
     /**
-     * Specifies whether to enable centralized forwarding. Default value: false.
+     * Specifies whether to enable centralized forwarding. Default value: `false`.
      * 
      */
     @Export(name="centralizeEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> centralizeEnabled;
+    private Output<Boolean> centralizeEnabled;
 
     /**
-     * @return Specifies whether to enable centralized forwarding. Default value: false.
+     * @return Specifies whether to enable centralized forwarding. Default value: `false`.
      * 
      */
-    public Output<Optional<Boolean>> centralizeEnabled() {
-        return Codegen.optional(this.centralizeEnabled);
+    public Output<Boolean> centralizeEnabled() {
+        return this.centralizeEnabled;
     }
     /**
      * Log type code.
@@ -393,16 +328,20 @@ public class CollectionPolicy extends com.pulumi.resources.CustomResource {
     /**
      * Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
      * 
+     * &gt; **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
+     * 
      */
     @Export(name="resourceDirectory", refs={CollectionPolicyResourceDirectory.class}, tree="[0]")
-    private Output<CollectionPolicyResourceDirectory> resourceDirectory;
+    private Output</* @Nullable */ CollectionPolicyResourceDirectory> resourceDirectory;
 
     /**
      * @return Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
      * 
+     * &gt; **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
+     * 
      */
-    public Output<CollectionPolicyResourceDirectory> resourceDirectory() {
-        return this.resourceDirectory;
+    public Output<Optional<CollectionPolicyResourceDirectory>> resourceDirectory() {
+        return Codegen.optional(this.resourceDirectory);
     }
 
     /**

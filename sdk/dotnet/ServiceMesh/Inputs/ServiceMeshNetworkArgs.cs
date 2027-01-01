@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
     public sealed class ServiceMeshNetworkArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Security group ID
+        /// (String) Security group ID
         /// </summary>
         [Input("securityGroupId")]
         public Input<string>? SecurityGroupId { get; set; }

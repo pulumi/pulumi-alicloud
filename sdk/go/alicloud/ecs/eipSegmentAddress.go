@@ -75,7 +75,7 @@ type EipSegmentAddress struct {
 	//
 	// Default value: `5`. Unit: Mbit/s.
 	Bandwidth pulumi.StringPtrOutput `pulumi:"bandwidth"`
-	// The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The subnet mask of the contiguous EIP group. Valid values:
 	EipMask pulumi.StringOutput `pulumi:"eipMask"`
@@ -99,13 +99,13 @@ type EipSegmentAddress struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
 	Isp pulumi.StringPtrOutput `pulumi:"isp"`
-	// The network type. Set the value to `public`, which specifies the public network type.
+	// The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
 	Netmode pulumi.StringPtrOutput `pulumi:"netmode"`
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// The name of the contiguous Elastic IP address group.
+	// (String) The name of the contiguous Elastic IP address group.
 	SegmentAddressName pulumi.StringOutput `pulumi:"segmentAddressName"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The zone of the contiguous EIP group.
 	Zone pulumi.StringOutput `pulumi:"zone"`
@@ -151,7 +151,7 @@ type eipSegmentAddressState struct {
 	//
 	// Default value: `5`. Unit: Mbit/s.
 	Bandwidth *string `pulumi:"bandwidth"`
-	// The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
 	// The subnet mask of the contiguous EIP group. Valid values:
 	EipMask *string `pulumi:"eipMask"`
@@ -175,13 +175,13 @@ type eipSegmentAddressState struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
 	Isp *string `pulumi:"isp"`
-	// The network type. Set the value to `public`, which specifies the public network type.
+	// The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
 	Netmode *string `pulumi:"netmode"`
 	// The resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The name of the contiguous Elastic IP address group.
+	// (String) The name of the contiguous Elastic IP address group.
 	SegmentAddressName *string `pulumi:"segmentAddressName"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The zone of the contiguous EIP group.
 	Zone *string `pulumi:"zone"`
@@ -195,7 +195,7 @@ type EipSegmentAddressState struct {
 	//
 	// Default value: `5`. Unit: Mbit/s.
 	Bandwidth pulumi.StringPtrInput
-	// The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
 	// The subnet mask of the contiguous EIP group. Valid values:
 	EipMask pulumi.StringPtrInput
@@ -219,13 +219,13 @@ type EipSegmentAddressState struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
 	Isp pulumi.StringPtrInput
-	// The network type. Set the value to `public`, which specifies the public network type.
+	// The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
 	Netmode pulumi.StringPtrInput
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
-	// The name of the contiguous Elastic IP address group.
+	// (String) The name of the contiguous Elastic IP address group.
 	SegmentAddressName pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The zone of the contiguous EIP group.
 	Zone pulumi.StringPtrInput
@@ -271,7 +271,7 @@ type eipSegmentAddressArgs struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
 	Isp *string `pulumi:"isp"`
-	// The network type. Set the value to `public`, which specifies the public network type.
+	// The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
 	Netmode *string `pulumi:"netmode"`
 	// The resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -310,7 +310,7 @@ type EipSegmentAddressArgs struct {
 	//
 	// If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
 	Isp pulumi.StringPtrInput
-	// The network type. Set the value to `public`, which specifies the public network type.
+	// The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
 	Netmode pulumi.StringPtrInput
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
@@ -415,7 +415,7 @@ func (o EipSegmentAddressOutput) Bandwidth() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringPtrOutput { return v.Bandwidth }).(pulumi.StringPtrOutput)
 }
 
-// The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o EipSegmentAddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -451,7 +451,7 @@ func (o EipSegmentAddressOutput) Isp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringPtrOutput { return v.Isp }).(pulumi.StringPtrOutput)
 }
 
-// The network type. Set the value to `public`, which specifies the public network type.
+// The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
 func (o EipSegmentAddressOutput) Netmode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringPtrOutput { return v.Netmode }).(pulumi.StringPtrOutput)
 }
@@ -461,12 +461,12 @@ func (o EipSegmentAddressOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the contiguous Elastic IP address group.
+// (String) The name of the contiguous Elastic IP address group.
 func (o EipSegmentAddressOutput) SegmentAddressName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringOutput { return v.SegmentAddressName }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o EipSegmentAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EipSegmentAddress) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

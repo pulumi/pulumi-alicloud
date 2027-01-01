@@ -13,7 +13,7 @@ import (
 
 // This data source provides the master slave server groups related to a server load balancer.
 //
-// > **NOTE:** Available in 1.54.0+
+// > **NOTE:** Available since v1.54.0.
 func GetMasterSlaveServerGroups(ctx *pulumi.Context, args *GetMasterSlaveServerGroupsArgs, opts ...pulumi.InvokeOption) (*GetMasterSlaveServerGroupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetMasterSlaveServerGroupsResult
@@ -38,15 +38,15 @@ type GetMasterSlaveServerGroupsArgs struct {
 
 // A collection of values returned by getMasterSlaveServerGroups.
 type GetMasterSlaveServerGroupsResult struct {
-	// A list of SLB master slave server groups. Each element contains the following attributes:
+	// A list of SLB master slave server groups.
 	Groups []GetMasterSlaveServerGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SLB master slave server groups IDs.
+	// (List) A list of SLB master slave server groups IDs.
 	Ids            []string `pulumi:"ids"`
 	LoadBalancerId string   `pulumi:"loadBalancerId"`
 	NameRegex      *string  `pulumi:"nameRegex"`
-	// A list of SLB master slave server groups names.
+	// (List) A list of SLB master slave server groups names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -87,7 +87,7 @@ func (o GetMasterSlaveServerGroupsResultOutput) ToGetMasterSlaveServerGroupsResu
 	return o
 }
 
-// A list of SLB master slave server groups. Each element contains the following attributes:
+// A list of SLB master slave server groups.
 func (o GetMasterSlaveServerGroupsResultOutput) Groups() GetMasterSlaveServerGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetMasterSlaveServerGroupsResult) []GetMasterSlaveServerGroupsGroup { return v.Groups }).(GetMasterSlaveServerGroupsGroupArrayOutput)
 }
@@ -97,7 +97,7 @@ func (o GetMasterSlaveServerGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMasterSlaveServerGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SLB master slave server groups IDs.
+// (List) A list of SLB master slave server groups IDs.
 func (o GetMasterSlaveServerGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMasterSlaveServerGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -110,7 +110,7 @@ func (o GetMasterSlaveServerGroupsResultOutput) NameRegex() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetMasterSlaveServerGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB master slave server groups names.
+// (List) A list of SLB master slave server groups names.
 func (o GetMasterSlaveServerGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMasterSlaveServerGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

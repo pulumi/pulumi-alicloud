@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Slb
         public Output<string> BackendServers { get; private set; } = null!;
 
         /// <summary>
-        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `False`.
         /// </summary>
         [Output("deleteProtectionValidation")]
         public Output<bool?> DeleteProtectionValidation { get; private set; } = null!;
@@ -139,13 +139,13 @@ namespace Pulumi.AliCloud.Slb
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// Type of the instances. Valid value ecs, eni. Default to ecs.
+        /// Type of the instances. Valid value ecs, eni. Default to `Ecs`. Valid values: `Eni`, `Ecs`.
         /// </summary>
         [Output("serverType")]
         public Output<string?> ServerType { get; private set; } = null!;
 
         /// <summary>
-        /// Weight of the instances. Valid value range: [0-100]. Default to 100.
+        /// Weight of the instances. Valid value range: [0-100]. Default to `100`.
         /// </summary>
         [Output("weight")]
         public Output<int?> Weight { get; private set; } = null!;
@@ -203,7 +203,7 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? BackendServers { get; set; }
 
         /// <summary>
-        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `False`.
         /// </summary>
         [Input("deleteProtectionValidation")]
         public Input<bool>? DeleteProtectionValidation { get; set; }
@@ -227,13 +227,13 @@ namespace Pulumi.AliCloud.Slb
         public Input<string> LoadBalancerId { get; set; } = null!;
 
         /// <summary>
-        /// Type of the instances. Valid value ecs, eni. Default to ecs.
+        /// Type of the instances. Valid value ecs, eni. Default to `Ecs`. Valid values: `Eni`, `Ecs`.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// Weight of the instances. Valid value range: [0-100]. Default to 100.
+        /// Weight of the instances. Valid value range: [0-100]. Default to `100`.
         /// </summary>
         [Input("weight")]
         public Input<int>? Weight { get; set; }
@@ -253,7 +253,7 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? BackendServers { get; set; }
 
         /// <summary>
-        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `False`.
         /// </summary>
         [Input("deleteProtectionValidation")]
         public Input<bool>? DeleteProtectionValidation { get; set; }
@@ -277,13 +277,13 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// Type of the instances. Valid value ecs, eni. Default to ecs.
+        /// Type of the instances. Valid value ecs, eni. Default to `Ecs`. Valid values: `Eni`, `Ecs`.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// Weight of the instances. Valid value range: [0-100]. Default to 100.
+        /// Weight of the instances. Valid value range: [0-100]. Default to `100`.
         /// </summary>
         [Input("weight")]
         public Input<int>? Weight { get; set; }

@@ -264,13 +264,15 @@ type NodeGroup struct {
 	Az pulumi.StringOutput `pulumi:"az"`
 	// Cluster ID
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// Create time
+	// (String) Create time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled pulumi.BoolPtrOutput `pulumi:"fileSystemMountEnabled"`
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks pulumi.BoolPtrOutput `pulumi:"ignoreFailedNodeTasks"`
 	// Image ID. You can modify the image ID since v1.252.0.
 	ImageId pulumi.StringOutput `pulumi:"imageId"`
-	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
 	IpAllocationPolicies NodeGroupIpAllocationPolicyArrayOutput `pulumi:"ipAllocationPolicies"`
 	// key pair name
 	KeyPairName pulumi.StringPtrOutput `pulumi:"keyPairName"`
@@ -280,13 +282,15 @@ type NodeGroup struct {
 	MachineType pulumi.StringOutput `pulumi:"machineType"`
 	// NodeGroupDescription
 	NodeGroupDescription pulumi.StringPtrOutput `pulumi:"nodeGroupDescription"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	NodeGroupId pulumi.StringOutput `pulumi:"nodeGroupId"`
 	// The name of the resource
 	NodeGroupName pulumi.StringOutput `pulumi:"nodeGroupName"`
 	// Node List See `nodes` below.
 	Nodes NodeGroupNodeArrayOutput `pulumi:"nodes"`
-	// Custom Data
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk NodeGroupSystemDiskPtrOutput `pulumi:"systemDisk"`
+	// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrOutput `pulumi:"userData"`
 	// Cluster subnet list
 	VpdSubnets pulumi.StringArrayOutput `pulumi:"vpdSubnets"`
@@ -352,13 +356,15 @@ type nodeGroupState struct {
 	Az *string `pulumi:"az"`
 	// Cluster ID
 	ClusterId *string `pulumi:"clusterId"`
-	// Create time
+	// (String) Create time
 	CreateTime *string `pulumi:"createTime"`
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled *bool `pulumi:"fileSystemMountEnabled"`
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks *bool `pulumi:"ignoreFailedNodeTasks"`
 	// Image ID. You can modify the image ID since v1.252.0.
 	ImageId *string `pulumi:"imageId"`
-	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
 	IpAllocationPolicies []NodeGroupIpAllocationPolicy `pulumi:"ipAllocationPolicies"`
 	// key pair name
 	KeyPairName *string `pulumi:"keyPairName"`
@@ -368,13 +374,15 @@ type nodeGroupState struct {
 	MachineType *string `pulumi:"machineType"`
 	// NodeGroupDescription
 	NodeGroupDescription *string `pulumi:"nodeGroupDescription"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	NodeGroupId *string `pulumi:"nodeGroupId"`
 	// The name of the resource
 	NodeGroupName *string `pulumi:"nodeGroupName"`
 	// Node List See `nodes` below.
 	Nodes []NodeGroupNode `pulumi:"nodes"`
-	// Custom Data
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk *NodeGroupSystemDisk `pulumi:"systemDisk"`
+	// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
 	// Cluster subnet list
 	VpdSubnets []string `pulumi:"vpdSubnets"`
@@ -389,13 +397,15 @@ type NodeGroupState struct {
 	Az pulumi.StringPtrInput
 	// Cluster ID
 	ClusterId pulumi.StringPtrInput
-	// Create time
+	// (String) Create time
 	CreateTime pulumi.StringPtrInput
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled pulumi.BoolPtrInput
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks pulumi.BoolPtrInput
 	// Image ID. You can modify the image ID since v1.252.0.
 	ImageId pulumi.StringPtrInput
-	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
 	IpAllocationPolicies NodeGroupIpAllocationPolicyArrayInput
 	// key pair name
 	KeyPairName pulumi.StringPtrInput
@@ -405,13 +415,15 @@ type NodeGroupState struct {
 	MachineType pulumi.StringPtrInput
 	// NodeGroupDescription
 	NodeGroupDescription pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	NodeGroupId pulumi.StringPtrInput
 	// The name of the resource
 	NodeGroupName pulumi.StringPtrInput
 	// Node List See `nodes` below.
 	Nodes NodeGroupNodeArrayInput
-	// Custom Data
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk NodeGroupSystemDiskPtrInput
+	// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
 	// Cluster subnet list
 	VpdSubnets pulumi.StringArrayInput
@@ -436,11 +448,13 @@ type nodeGroupArgs struct {
 	Az string `pulumi:"az"`
 	// Cluster ID
 	ClusterId string `pulumi:"clusterId"`
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled *bool `pulumi:"fileSystemMountEnabled"`
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks *bool `pulumi:"ignoreFailedNodeTasks"`
 	// Image ID. You can modify the image ID since v1.252.0.
 	ImageId string `pulumi:"imageId"`
-	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
 	IpAllocationPolicies []NodeGroupIpAllocationPolicy `pulumi:"ipAllocationPolicies"`
 	// key pair name
 	KeyPairName *string `pulumi:"keyPairName"`
@@ -454,7 +468,9 @@ type nodeGroupArgs struct {
 	NodeGroupName string `pulumi:"nodeGroupName"`
 	// Node List See `nodes` below.
 	Nodes []NodeGroupNode `pulumi:"nodes"`
-	// Custom Data
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk *NodeGroupSystemDisk `pulumi:"systemDisk"`
+	// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
 	// Cluster subnet list
 	VpdSubnets []string `pulumi:"vpdSubnets"`
@@ -470,11 +486,13 @@ type NodeGroupArgs struct {
 	Az pulumi.StringInput
 	// Cluster ID
 	ClusterId pulumi.StringInput
-	// Whether to allow skipping failed nodes. Default value: False
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled pulumi.BoolPtrInput
+	// Whether to allow skipping failed nodes. Default value: `False`
 	IgnoreFailedNodeTasks pulumi.BoolPtrInput
 	// Image ID. You can modify the image ID since v1.252.0.
 	ImageId pulumi.StringInput
-	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+	// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
 	IpAllocationPolicies NodeGroupIpAllocationPolicyArrayInput
 	// key pair name
 	KeyPairName pulumi.StringPtrInput
@@ -488,7 +506,9 @@ type NodeGroupArgs struct {
 	NodeGroupName pulumi.StringInput
 	// Node List See `nodes` below.
 	Nodes NodeGroupNodeArrayInput
-	// Custom Data
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk NodeGroupSystemDiskPtrInput
+	// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
 	// Cluster subnet list
 	VpdSubnets pulumi.StringArrayInput
@@ -595,12 +615,17 @@ func (o NodeGroupOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// Create time
+// (String) Create time
 func (o NodeGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Whether to allow skipping failed nodes. Default value: False
+// Whether to enable file system mounting.
+func (o NodeGroupOutput) FileSystemMountEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NodeGroup) pulumi.BoolPtrOutput { return v.FileSystemMountEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to allow skipping failed nodes. Default value: `False`
 func (o NodeGroupOutput) IgnoreFailedNodeTasks() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.BoolPtrOutput { return v.IgnoreFailedNodeTasks }).(pulumi.BoolPtrOutput)
 }
@@ -610,7 +635,7 @@ func (o NodeGroupOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
 func (o NodeGroupOutput) IpAllocationPolicies() NodeGroupIpAllocationPolicyArrayOutput {
 	return o.ApplyT(func(v *NodeGroup) NodeGroupIpAllocationPolicyArrayOutput { return v.IpAllocationPolicies }).(NodeGroupIpAllocationPolicyArrayOutput)
 }
@@ -635,7 +660,7 @@ func (o NodeGroupOutput) NodeGroupDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringPtrOutput { return v.NodeGroupDescription }).(pulumi.StringPtrOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o NodeGroupOutput) NodeGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.NodeGroupId }).(pulumi.StringOutput)
 }
@@ -650,7 +675,12 @@ func (o NodeGroupOutput) Nodes() NodeGroupNodeArrayOutput {
 	return o.ApplyT(func(v *NodeGroup) NodeGroupNodeArrayOutput { return v.Nodes }).(NodeGroupNodeArrayOutput)
 }
 
-// Custom Data
+// System disk configuration. See `systemDisk` below.
+func (o NodeGroupOutput) SystemDisk() NodeGroupSystemDiskPtrOutput {
+	return o.ApplyT(func(v *NodeGroup) NodeGroupSystemDiskPtrOutput { return v.SystemDisk }).(NodeGroupSystemDiskPtrOutput)
+}
+
+// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 func (o NodeGroupOutput) UserData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringPtrOutput { return v.UserData }).(pulumi.StringPtrOutput)
 }

@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.FC.Inputs
     public sealed class V3TriggerHttpTriggerGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        /// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
         /// </summary>
         [Input("urlInternet")]
         public Input<string>? UrlInternet { get; set; }
 
         /// <summary>
-        /// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        /// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         /// </summary>
         [Input("urlIntranet")]
         public Input<string>? UrlIntranet { get; set; }

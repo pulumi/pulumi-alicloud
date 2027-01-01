@@ -87,14 +87,14 @@ class _CustomRoutingEndpointTrafficPolicyState:
         """
         Input properties used for looking up and filtering CustomRoutingEndpointTrafficPolicy resources.
 
-        :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
+        :param pulumi.Input[_builtins.str] accelerator_id: (String) The ID of the GA instance.
         :param pulumi.Input[_builtins.str] address: The IP address of the destination to which traffic is allowed.
-        :param pulumi.Input[_builtins.str] custom_routing_endpoint_traffic_policy_id: The ID of the Custom Routing Endpoint Traffic Policy.
-        :param pulumi.Input[_builtins.str] endpoint_group_id: The ID of the endpoint group.
+        :param pulumi.Input[_builtins.str] custom_routing_endpoint_traffic_policy_id: (String) The ID of the Custom Routing Endpoint Traffic Policy.
+        :param pulumi.Input[_builtins.str] endpoint_group_id: (String) The ID of the endpoint group.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the Custom Routing Endpoint.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+        :param pulumi.Input[_builtins.str] listener_id: (String) The ID of the listener.
         :param pulumi.Input[Sequence[pulumi.Input['CustomRoutingEndpointTrafficPolicyPortRangeArgs']]] port_ranges: Port rangeSee the following. See `port_ranges` below.
-        :param pulumi.Input[_builtins.str] status: The status of the Custom Routing Endpoint Traffic Policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Custom Routing Endpoint Traffic Policy.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -117,7 +117,7 @@ class _CustomRoutingEndpointTrafficPolicyState:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -141,7 +141,7 @@ class _CustomRoutingEndpointTrafficPolicyState:
     @pulumi.getter(name="customRoutingEndpointTrafficPolicyId")
     def custom_routing_endpoint_traffic_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Custom Routing Endpoint Traffic Policy.
+        (String) The ID of the Custom Routing Endpoint Traffic Policy.
         """
         return pulumi.get(self, "custom_routing_endpoint_traffic_policy_id")
 
@@ -153,7 +153,7 @@ class _CustomRoutingEndpointTrafficPolicyState:
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the endpoint group.
+        (String) The ID of the endpoint group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -177,7 +177,7 @@ class _CustomRoutingEndpointTrafficPolicyState:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -201,7 +201,7 @@ class _CustomRoutingEndpointTrafficPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Custom Routing Endpoint Traffic Policy.
+        (String) The status of the Custom Routing Endpoint Traffic Policy.
         """
         return pulumi.get(self, "status")
 
@@ -470,14 +470,14 @@ class CustomRoutingEndpointTrafficPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
+        :param pulumi.Input[_builtins.str] accelerator_id: (String) The ID of the GA instance.
         :param pulumi.Input[_builtins.str] address: The IP address of the destination to which traffic is allowed.
-        :param pulumi.Input[_builtins.str] custom_routing_endpoint_traffic_policy_id: The ID of the Custom Routing Endpoint Traffic Policy.
-        :param pulumi.Input[_builtins.str] endpoint_group_id: The ID of the endpoint group.
+        :param pulumi.Input[_builtins.str] custom_routing_endpoint_traffic_policy_id: (String) The ID of the Custom Routing Endpoint Traffic Policy.
+        :param pulumi.Input[_builtins.str] endpoint_group_id: (String) The ID of the endpoint group.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the Custom Routing Endpoint.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+        :param pulumi.Input[_builtins.str] listener_id: (String) The ID of the listener.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CustomRoutingEndpointTrafficPolicyPortRangeArgs', 'CustomRoutingEndpointTrafficPolicyPortRangeArgsDict', 'outputs.CustomRoutingEndpointTrafficPolicyPortRange']]]] port_ranges: Port rangeSee the following. See `port_ranges` below.
-        :param pulumi.Input[_builtins.str] status: The status of the Custom Routing Endpoint Traffic Policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Custom Routing Endpoint Traffic Policy.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -519,7 +519,7 @@ class CustomRoutingEndpointTrafficPolicy(pulumi.CustomResource):
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -535,7 +535,7 @@ class CustomRoutingEndpointTrafficPolicy(pulumi.CustomResource):
     @pulumi.getter(name="customRoutingEndpointTrafficPolicyId")
     def custom_routing_endpoint_traffic_policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Custom Routing Endpoint Traffic Policy.
+        (String) The ID of the Custom Routing Endpoint Traffic Policy.
         """
         return pulumi.get(self, "custom_routing_endpoint_traffic_policy_id")
 
@@ -543,7 +543,7 @@ class CustomRoutingEndpointTrafficPolicy(pulumi.CustomResource):
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the endpoint group.
+        (String) The ID of the endpoint group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -559,7 +559,7 @@ class CustomRoutingEndpointTrafficPolicy(pulumi.CustomResource):
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -575,7 +575,7 @@ class CustomRoutingEndpointTrafficPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Custom Routing Endpoint Traffic Policy.
+        (String) The status of the Custom Routing Endpoint Traffic Policy.
         """
         return pulumi.get(self, "status")
 

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlarmContactGroupsGroupResult
     {
         /// <summary>
-        /// The name of Alarm Contact Group.
+        /// (String) The name of Alarm Contact Group.
         /// </summary>
         public readonly string AlarmContactGroupName;
         /// <summary>
-        /// The alarm contacts in the alarm group.
+        /// (List) The alarm contacts in the alarm group.
         /// </summary>
         public readonly ImmutableArray<string> Contacts;
         /// <summary>
-        /// The description of the Alarm Group.
+        /// (String) The description of the Alarm Group.
         /// </summary>
         public readonly string Describe;
         /// <summary>
-        /// Indicates whether the alarm group subscribes to weekly reports.
+        /// (Bool) Indicates whether the alarm group subscribes to weekly reports.
         /// </summary>
         public readonly bool EnableSubscribed;
         /// <summary>
-        /// The ID of the CMS.
+        /// (String) The ID of the CMS.
         /// </summary>
         public readonly string Id;
 

@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// The statistics for this scaling rule specific metrics trigger.
+        /// The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
         /// </summary>
         public readonly string Statistics;
         /// <summary>

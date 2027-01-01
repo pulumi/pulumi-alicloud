@@ -104,7 +104,7 @@ type Resource struct {
 	ClusterName pulumi.StringOutput `pulumi:"clusterName"`
 	// Generally refers to the type or instance type of a computing resource. See `machineTypes` below.
 	MachineTypes ResourceMachineTypesOutput `pulumi:"machineTypes"`
-	// The ID of the Resource.
+	// (String) The ID of the Resource.
 	ResourceId pulumi.StringOutput `pulumi:"resourceId"`
 	// Used to define the access parameters for the user. See `userAccessParam` below.
 	UserAccessParam ResourceUserAccessParamOutput `pulumi:"userAccessParam"`
@@ -160,7 +160,7 @@ type resourceState struct {
 	ClusterName *string `pulumi:"clusterName"`
 	// Generally refers to the type or instance type of a computing resource. See `machineTypes` below.
 	MachineTypes *ResourceMachineTypes `pulumi:"machineTypes"`
-	// The ID of the Resource.
+	// (String) The ID of the Resource.
 	ResourceId *string `pulumi:"resourceId"`
 	// Used to define the access parameters for the user. See `userAccessParam` below.
 	UserAccessParam *ResourceUserAccessParam `pulumi:"userAccessParam"`
@@ -175,7 +175,7 @@ type ResourceState struct {
 	ClusterName pulumi.StringPtrInput
 	// Generally refers to the type or instance type of a computing resource. See `machineTypes` below.
 	MachineTypes ResourceMachineTypesPtrInput
-	// The ID of the Resource.
+	// (String) The ID of the Resource.
 	ResourceId pulumi.StringPtrInput
 	// Used to define the access parameters for the user. See `userAccessParam` below.
 	UserAccessParam ResourceUserAccessParamPtrInput
@@ -325,7 +325,7 @@ func (o ResourceOutput) MachineTypes() ResourceMachineTypesOutput {
 	return o.ApplyT(func(v *Resource) ResourceMachineTypesOutput { return v.MachineTypes }).(ResourceMachineTypesOutput)
 }
 
-// The ID of the Resource.
+// (String) The ID of the Resource.
 func (o ResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Resource) pulumi.StringOutput { return v.ResourceId }).(pulumi.StringOutput)
 }

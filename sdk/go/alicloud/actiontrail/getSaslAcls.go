@@ -59,7 +59,7 @@ func GetSaslAcls(ctx *pulumi.Context, args *GetSaslAclsArgs, opts ...pulumi.Invo
 type GetSaslAclsArgs struct {
 	// Get results for the specified resource name.
 	AclResourceName string `pulumi:"aclResourceName"`
-	// Get results for the specified resource type.
+	// Get results for the specified resource type. Valid values: `Group`, `Topic`.
 	AclResourceType string `pulumi:"aclResourceType"`
 	// ID of the ALIKAFKA Instance that owns the sasl acls.
 	InstanceId string `pulumi:"instanceId"`
@@ -71,17 +71,17 @@ type GetSaslAclsArgs struct {
 
 // A collection of values returned by getSaslAcls.
 type GetSaslAclsResult struct {
-	// The resource name of the sasl acl.
+	// (String) The resource name of the sasl acl.
 	AclResourceName string `pulumi:"aclResourceName"`
-	// The resource type of the sasl acl.
+	// (String) The resource type of the sasl acl.
 	AclResourceType string `pulumi:"aclResourceType"`
-	// A list of sasl acls. Each element contains the following attributes:
+	// A list of sasl acls.
 	Acls []GetSaslAclsAcl `pulumi:"acls"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The username of the sasl acl.
+	// (String) The username of the sasl acl.
 	Username string `pulumi:"username"`
 }
 
@@ -94,7 +94,7 @@ func GetSaslAclsOutput(ctx *pulumi.Context, args GetSaslAclsOutputArgs, opts ...
 type GetSaslAclsOutputArgs struct {
 	// Get results for the specified resource name.
 	AclResourceName pulumi.StringInput `pulumi:"aclResourceName"`
-	// Get results for the specified resource type.
+	// Get results for the specified resource type. Valid values: `Group`, `Topic`.
 	AclResourceType pulumi.StringInput `pulumi:"aclResourceType"`
 	// ID of the ALIKAFKA Instance that owns the sasl acls.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -123,17 +123,17 @@ func (o GetSaslAclsResultOutput) ToGetSaslAclsResultOutputWithContext(ctx contex
 	return o
 }
 
-// The resource name of the sasl acl.
+// (String) The resource name of the sasl acl.
 func (o GetSaslAclsResultOutput) AclResourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsResult) string { return v.AclResourceName }).(pulumi.StringOutput)
 }
 
-// The resource type of the sasl acl.
+// (String) The resource type of the sasl acl.
 func (o GetSaslAclsResultOutput) AclResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsResult) string { return v.AclResourceType }).(pulumi.StringOutput)
 }
 
-// A list of sasl acls. Each element contains the following attributes:
+// A list of sasl acls.
 func (o GetSaslAclsResultOutput) Acls() GetSaslAclsAclArrayOutput {
 	return o.ApplyT(func(v GetSaslAclsResult) []GetSaslAclsAcl { return v.Acls }).(GetSaslAclsAclArrayOutput)
 }
@@ -151,7 +151,7 @@ func (o GetSaslAclsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSaslAclsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The username of the sasl acl.
+// (String) The username of the sasl acl.
 func (o GetSaslAclsResultOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsResult) string { return v.Username }).(pulumi.StringOutput)
 }

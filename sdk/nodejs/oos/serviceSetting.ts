@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about OOS Service Setting and how to use it, see [What is Service Setting](https://www.alibabacloud.com/help/en/doc-detail/268700.html).
  *
- * > **NOTE:** Available in v1.147.0+.
+ * > **NOTE:** Available since v1.147.0.
  *
  * ## Example Usage
  *
@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testaccoossetting";
+ * const name = config.get("name") || "tf-example-oos-setting";
  * const _default = new alicloud.oss.Bucket("default", {bucket: name});
  * const defaultBucketAcl = new alicloud.oss.BucketAcl("default", {
  *     bucket: _default.bucket,
@@ -86,7 +86,9 @@ export class ServiceSetting extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+     * The name of the OSS bucket.
+     *
+     * > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
      */
     declare public readonly deliveryOssBucketName: pulumi.Output<string | undefined>;
     /**
@@ -94,7 +96,9 @@ export class ServiceSetting extends pulumi.CustomResource {
      */
     declare public readonly deliveryOssEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+     * The Directory of the OSS bucket.
+     *
+     * > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
      */
     declare public readonly deliveryOssKeyPrefix: pulumi.Output<string | undefined>;
     /**
@@ -102,7 +106,9 @@ export class ServiceSetting extends pulumi.CustomResource {
      */
     declare public readonly deliverySlsEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+     * The name of SLS  Project.
+     *
+     * > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
      */
     declare public readonly deliverySlsProjectName: pulumi.Output<string | undefined>;
 
@@ -142,7 +148,9 @@ export class ServiceSetting extends pulumi.CustomResource {
  */
 export interface ServiceSettingState {
     /**
-     * The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+     * The name of the OSS bucket.
+     *
+     * > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
      */
     deliveryOssBucketName?: pulumi.Input<string | undefined>;
     /**
@@ -150,7 +158,9 @@ export interface ServiceSettingState {
      */
     deliveryOssEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+     * The Directory of the OSS bucket.
+     *
+     * > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
      */
     deliveryOssKeyPrefix?: pulumi.Input<string | undefined>;
     /**
@@ -158,7 +168,9 @@ export interface ServiceSettingState {
      */
     deliverySlsEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+     * The name of SLS  Project.
+     *
+     * > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
      */
     deliverySlsProjectName?: pulumi.Input<string | undefined>;
 }
@@ -168,7 +180,9 @@ export interface ServiceSettingState {
  */
 export interface ServiceSettingArgs {
     /**
-     * The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+     * The name of the OSS bucket.
+     *
+     * > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
      */
     deliveryOssBucketName?: pulumi.Input<string | undefined>;
     /**
@@ -176,7 +190,9 @@ export interface ServiceSettingArgs {
      */
     deliveryOssEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+     * The Directory of the OSS bucket.
+     *
+     * > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
      */
     deliveryOssKeyPrefix?: pulumi.Input<string | undefined>;
     /**
@@ -184,7 +200,9 @@ export interface ServiceSettingArgs {
      */
     deliverySlsEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+     * The name of SLS  Project.
+     *
+     * > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
      */
     deliverySlsProjectName?: pulumi.Input<string | undefined>;
 }

@@ -13,20 +13,195 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GadInstanceTimeouts struct {
+	// Maximum retry and wait duration for this operation, for example 10m.
+	Create *string `pulumi:"create"`
+	// Maximum retry and wait duration for this operation, for example 10m.
+	Delete *string `pulumi:"delete"`
+	// Maximum retry and wait duration for this operation, for example 10m.
+	Update *string `pulumi:"update"`
+}
+
+// GadInstanceTimeoutsInput is an input type that accepts GadInstanceTimeoutsArgs and GadInstanceTimeoutsOutput values.
+// You can construct a concrete instance of `GadInstanceTimeoutsInput` via:
+//
+//	GadInstanceTimeoutsArgs{...}
+type GadInstanceTimeoutsInput interface {
+	pulumi.Input
+
+	ToGadInstanceTimeoutsOutput() GadInstanceTimeoutsOutput
+	ToGadInstanceTimeoutsOutputWithContext(context.Context) GadInstanceTimeoutsOutput
+}
+
+type GadInstanceTimeoutsArgs struct {
+	// Maximum retry and wait duration for this operation, for example 10m.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// Maximum retry and wait duration for this operation, for example 10m.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// Maximum retry and wait duration for this operation, for example 10m.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (GadInstanceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GadInstanceTimeouts)(nil)).Elem()
+}
+
+func (i GadInstanceTimeoutsArgs) ToGadInstanceTimeoutsOutput() GadInstanceTimeoutsOutput {
+	return i.ToGadInstanceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GadInstanceTimeoutsArgs) ToGadInstanceTimeoutsOutputWithContext(ctx context.Context) GadInstanceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GadInstanceTimeoutsOutput)
+}
+
+func (i GadInstanceTimeoutsArgs) ToGadInstanceTimeoutsPtrOutput() GadInstanceTimeoutsPtrOutput {
+	return i.ToGadInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GadInstanceTimeoutsArgs) ToGadInstanceTimeoutsPtrOutputWithContext(ctx context.Context) GadInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GadInstanceTimeoutsOutput).ToGadInstanceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GadInstanceTimeoutsPtrInput is an input type that accepts GadInstanceTimeoutsArgs, GadInstanceTimeoutsPtr and GadInstanceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GadInstanceTimeoutsPtrInput` via:
+//
+//	        GadInstanceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GadInstanceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGadInstanceTimeoutsPtrOutput() GadInstanceTimeoutsPtrOutput
+	ToGadInstanceTimeoutsPtrOutputWithContext(context.Context) GadInstanceTimeoutsPtrOutput
+}
+
+type gadInstanceTimeoutsPtrType GadInstanceTimeoutsArgs
+
+func GadInstanceTimeoutsPtr(v *GadInstanceTimeoutsArgs) GadInstanceTimeoutsPtrInput {
+	return (*gadInstanceTimeoutsPtrType)(v)
+}
+
+func (*gadInstanceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GadInstanceTimeouts)(nil)).Elem()
+}
+
+func (i *gadInstanceTimeoutsPtrType) ToGadInstanceTimeoutsPtrOutput() GadInstanceTimeoutsPtrOutput {
+	return i.ToGadInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *gadInstanceTimeoutsPtrType) ToGadInstanceTimeoutsPtrOutputWithContext(ctx context.Context) GadInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GadInstanceTimeoutsPtrOutput)
+}
+
+type GadInstanceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GadInstanceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GadInstanceTimeouts)(nil)).Elem()
+}
+
+func (o GadInstanceTimeoutsOutput) ToGadInstanceTimeoutsOutput() GadInstanceTimeoutsOutput {
+	return o
+}
+
+func (o GadInstanceTimeoutsOutput) ToGadInstanceTimeoutsOutputWithContext(ctx context.Context) GadInstanceTimeoutsOutput {
+	return o
+}
+
+func (o GadInstanceTimeoutsOutput) ToGadInstanceTimeoutsPtrOutput() GadInstanceTimeoutsPtrOutput {
+	return o.ToGadInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GadInstanceTimeoutsOutput) ToGadInstanceTimeoutsPtrOutputWithContext(ctx context.Context) GadInstanceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GadInstanceTimeouts) *GadInstanceTimeouts {
+		return &v
+	}).(GadInstanceTimeoutsPtrOutput)
+}
+
+// Maximum retry and wait duration for this operation, for example 10m.
+func (o GadInstanceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GadInstanceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// Maximum retry and wait duration for this operation, for example 10m.
+func (o GadInstanceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GadInstanceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// Maximum retry and wait duration for this operation, for example 10m.
+func (o GadInstanceTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GadInstanceTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type GadInstanceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GadInstanceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GadInstanceTimeouts)(nil)).Elem()
+}
+
+func (o GadInstanceTimeoutsPtrOutput) ToGadInstanceTimeoutsPtrOutput() GadInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o GadInstanceTimeoutsPtrOutput) ToGadInstanceTimeoutsPtrOutputWithContext(ctx context.Context) GadInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o GadInstanceTimeoutsPtrOutput) Elem() GadInstanceTimeoutsOutput {
+	return o.ApplyT(func(v *GadInstanceTimeouts) GadInstanceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GadInstanceTimeouts
+		return ret
+	}).(GadInstanceTimeoutsOutput)
+}
+
+// Maximum retry and wait duration for this operation, for example 10m.
+func (o GadInstanceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GadInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// Maximum retry and wait duration for this operation, for example 10m.
+func (o GadInstanceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GadInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// Maximum retry and wait duration for this operation, for example 10m.
+func (o GadInstanceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GadInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetConsumerChannelsChannel struct {
-	// The ID of the consumer group.
+	// (String) The ID of the consumer group.
 	ConsumerGroupId string `pulumi:"consumerGroupId"`
-	// The name of the consumer group.
+	// (String) The name of the consumer group.
 	ConsumerGroupName string `pulumi:"consumerGroupName"`
-	// The username of the consumer group.
+	// (String) The username of the consumer group.
 	ConsumerGroupUserName string `pulumi:"consumerGroupUserName"`
-	// The time point when the client consumed the last message in the subscription channel.
+	// (String) The time point when the client consumed the last message in the subscription channel.
 	ConsumptionCheckpoint string `pulumi:"consumptionCheckpoint"`
-	// The ID of the Consumer Channel.
+	// (String) The ID of the Consumer Channel.
 	Id string `pulumi:"id"`
-	// The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+	// (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
 	MessageDelay int `pulumi:"messageDelay"`
-	// The total number of unconsumed messages.
+	// (Int) The total number of unconsumed messages.
 	UnconsumedData int `pulumi:"unconsumedData"`
 }
 
@@ -42,19 +217,19 @@ type GetConsumerChannelsChannelInput interface {
 }
 
 type GetConsumerChannelsChannelArgs struct {
-	// The ID of the consumer group.
+	// (String) The ID of the consumer group.
 	ConsumerGroupId pulumi.StringInput `pulumi:"consumerGroupId"`
-	// The name of the consumer group.
+	// (String) The name of the consumer group.
 	ConsumerGroupName pulumi.StringInput `pulumi:"consumerGroupName"`
-	// The username of the consumer group.
+	// (String) The username of the consumer group.
 	ConsumerGroupUserName pulumi.StringInput `pulumi:"consumerGroupUserName"`
-	// The time point when the client consumed the last message in the subscription channel.
+	// (String) The time point when the client consumed the last message in the subscription channel.
 	ConsumptionCheckpoint pulumi.StringInput `pulumi:"consumptionCheckpoint"`
-	// The ID of the Consumer Channel.
+	// (String) The ID of the Consumer Channel.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+	// (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
 	MessageDelay pulumi.IntInput `pulumi:"messageDelay"`
-	// The total number of unconsumed messages.
+	// (Int) The total number of unconsumed messages.
 	UnconsumedData pulumi.IntInput `pulumi:"unconsumedData"`
 }
 
@@ -109,37 +284,37 @@ func (o GetConsumerChannelsChannelOutput) ToGetConsumerChannelsChannelOutputWith
 	return o
 }
 
-// The ID of the consumer group.
+// (String) The ID of the consumer group.
 func (o GetConsumerChannelsChannelOutput) ConsumerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) string { return v.ConsumerGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the consumer group.
+// (String) The name of the consumer group.
 func (o GetConsumerChannelsChannelOutput) ConsumerGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) string { return v.ConsumerGroupName }).(pulumi.StringOutput)
 }
 
-// The username of the consumer group.
+// (String) The username of the consumer group.
 func (o GetConsumerChannelsChannelOutput) ConsumerGroupUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) string { return v.ConsumerGroupUserName }).(pulumi.StringOutput)
 }
 
-// The time point when the client consumed the last message in the subscription channel.
+// (String) The time point when the client consumed the last message in the subscription channel.
 func (o GetConsumerChannelsChannelOutput) ConsumptionCheckpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) string { return v.ConsumptionCheckpoint }).(pulumi.StringOutput)
 }
 
-// The ID of the Consumer Channel.
+// (String) The ID of the Consumer Channel.
 func (o GetConsumerChannelsChannelOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+// (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
 func (o GetConsumerChannelsChannelOutput) MessageDelay() pulumi.IntOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) int { return v.MessageDelay }).(pulumi.IntOutput)
 }
 
-// The total number of unconsumed messages.
+// (Int) The total number of unconsumed messages.
 func (o GetConsumerChannelsChannelOutput) UnconsumedData() pulumi.IntOutput {
 	return o.ApplyT(func(v GetConsumerChannelsChannel) int { return v.UnconsumedData }).(pulumi.IntOutput)
 }
@@ -165,32 +340,33 @@ func (o GetConsumerChannelsChannelArrayOutput) Index(i pulumi.IntInput) GetConsu
 }
 
 type GetInstancesInstance struct {
-	// Instance creation time
+	// (String) Instance creation time
 	CreateTime string `pulumi:"createTime"`
-	// The target database engine type.
+	// (String) The target database engine type.
 	DestinationEndpointEngineName string `pulumi:"destinationEndpointEngineName"`
-	// The destination instance region.
+	// (String) The target instance region.
 	DestinationRegion string `pulumi:"destinationRegion"`
-	// The ID of the subscription instance.
+	// (String) The ID of the subscription instance.
 	DtsInstanceId string `pulumi:"dtsInstanceId"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	Id string `pulumi:"id"`
-	// The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+	// (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
 	InstanceClass string `pulumi:"instanceClass"`
-	InstanceName  string `pulumi:"instanceName"`
-	// The payment type of the resource.
+	// (String) The name of the instance.
+	InstanceName string `pulumi:"instanceName"`
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
 	// Resource Group ID
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Source instance database engine type.
+	// (String) Source instance database engine type.
 	SourceEndpointEngineName string `pulumi:"sourceEndpointEngineName"`
-	// The source instance region.
+	// (String) The source instance region.
 	SourceRegion string `pulumi:"sourceRegion"`
-	// Instance status.
+	// (String) Instance status.
 	Status string `pulumi:"status"`
-	// The tag value corresponding to the tag key.
+	// (Optional, Map) The tag value corresponding to the tag key.
 	Tags map[string]string `pulumi:"tags"`
-	// The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+	// (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
 	Type string `pulumi:"type"`
 }
 
@@ -206,32 +382,33 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// Instance creation time
+	// (String) Instance creation time
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The target database engine type.
+	// (String) The target database engine type.
 	DestinationEndpointEngineName pulumi.StringInput `pulumi:"destinationEndpointEngineName"`
-	// The destination instance region.
+	// (String) The target instance region.
 	DestinationRegion pulumi.StringInput `pulumi:"destinationRegion"`
-	// The ID of the subscription instance.
+	// (String) The ID of the subscription instance.
 	DtsInstanceId pulumi.StringInput `pulumi:"dtsInstanceId"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+	// (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
-	InstanceName  pulumi.StringInput `pulumi:"instanceName"`
-	// The payment type of the resource.
+	// (String) The name of the instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
 	// Resource Group ID
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Source instance database engine type.
+	// (String) Source instance database engine type.
 	SourceEndpointEngineName pulumi.StringInput `pulumi:"sourceEndpointEngineName"`
-	// The source instance region.
+	// (String) The source instance region.
 	SourceRegion pulumi.StringInput `pulumi:"sourceRegion"`
-	// Instance status.
+	// (String) Instance status.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The tag value corresponding to the tag key.
+	// (Optional, Map) The tag value corresponding to the tag key.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+	// (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -286,41 +463,42 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// Instance creation time
+// (String) Instance creation time
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The target database engine type.
+// (String) The target database engine type.
 func (o GetInstancesInstanceOutput) DestinationEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DestinationEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The destination instance region.
+// (String) The target instance region.
 func (o GetInstancesInstanceOutput) DestinationRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DestinationRegion }).(pulumi.StringOutput)
 }
 
-// The ID of the subscription instance.
+// (String) The ID of the subscription instance.
 func (o GetInstancesInstanceOutput) DtsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DtsInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+// (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
 func (o GetInstancesInstanceOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
+// (String) The name of the instance.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -330,27 +508,27 @@ func (o GetInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Source instance database engine type.
+// (String) Source instance database engine type.
 func (o GetInstancesInstanceOutput) SourceEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SourceEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The source instance region.
+// (String) The source instance region.
 func (o GetInstancesInstanceOutput) SourceRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SourceRegion }).(pulumi.StringOutput)
 }
 
-// Instance status.
+// (String) Instance status.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The tag value corresponding to the tag key.
+// (Optional, Map) The tag value corresponding to the tag key.
 func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+// (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
 func (o GetInstancesInstanceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -376,65 +554,65 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetMigrationJobsJob struct {
-	// Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+	// (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
 	DataInitialization bool `pulumi:"dataInitialization"`
-	// Whether to perform incremental data migration for migration types or synchronization values include:
+	// (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
 	DataSynchronization bool `pulumi:"dataSynchronization"`
-	// The Migration object, in the format of JSON strings.
+	// (String) The Migration object, in the format of JSON strings.
 	DbList string `pulumi:"dbList"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	DestinationEndpointDataBaseName string `pulumi:"destinationEndpointDataBaseName"`
-	// The type of destination database.
+	// (String) The type of destination database.
 	DestinationEndpointEngineName string `pulumi:"destinationEndpointEngineName"`
-	// The ID of destination instance.
+	// (String) The ID of destination instance.
 	DestinationEndpointInstanceId string `pulumi:"destinationEndpointInstanceId"`
-	// The type of destination instance.
+	// (String) The type of destination instance.
 	DestinationEndpointInstanceType string `pulumi:"destinationEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	DestinationEndpointIp string `pulumi:"destinationEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	DestinationEndpointOracleSid string `pulumi:"destinationEndpointOracleSid"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	DestinationEndpointPort string `pulumi:"destinationEndpointPort"`
-	// The region of destination instance.
+	// (String) The region of destination instance.
 	DestinationEndpointRegion string `pulumi:"destinationEndpointRegion"`
-	// The username of database account.
+	// (String) The username of database account.
 	DestinationEndpointUserName string `pulumi:"destinationEndpointUserName"`
-	// The Migration instance ID. The ID of `dts.MigrationInstance`.
+	// (String) The Migration instance ID. The ID of `dts.MigrationInstance`.
 	DtsInstanceId string `pulumi:"dtsInstanceId"`
-	// The ID of the Migration Job.
+	// (String) The ID of the Migration Job.
 	DtsJobId string `pulumi:"dtsJobId"`
-	// The name of synchronization job.
+	// (String) The name of synchronization job.
 	DtsJobName string `pulumi:"dtsJobName"`
-	// The ID of the Migration Job. Its value is same as `dtsJobId`.
+	// (String) The ID of the Migration Job. Its value is same as `dtsJobId`.
 	Id string `pulumi:"id"`
-	// The payment type of the Migration Instance.
+	// (String) The payment type of the Migration Instance.
 	PaymentType string `pulumi:"paymentType"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	SourceEndpointDatabaseName string `pulumi:"sourceEndpointDatabaseName"`
-	// The type of source database.
+	// (String) The type of source database.
 	SourceEndpointEngineName string `pulumi:"sourceEndpointEngineName"`
-	// The ID of source instance.
+	// (String) The ID of source instance.
 	SourceEndpointInstanceId string `pulumi:"sourceEndpointInstanceId"`
-	// The type of source instance.
+	// (String) The type of source instance.
 	SourceEndpointInstanceType string `pulumi:"sourceEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	SourceEndpointIp string `pulumi:"sourceEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	SourceEndpointOracleSid string `pulumi:"sourceEndpointOracleSid"`
-	// The Alibaba Cloud account ID to which the source instance belongs.
+	// (String) The Alibaba Cloud account ID to which the source instance belongs.
 	SourceEndpointOwnerId string `pulumi:"sourceEndpointOwnerId"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	SourceEndpointPort string `pulumi:"sourceEndpointPort"`
-	// The region of source instance.
+	// (String) The region of source instance.
 	SourceEndpointRegion string `pulumi:"sourceEndpointRegion"`
-	// The name of the role configured for the cloud account to which the source instance belongs.
+	// (String) The name of the role configured for the cloud account to which the source instance belongs.
 	SourceEndpointRole string `pulumi:"sourceEndpointRole"`
-	// The username of database account.
+	// (String) The username of database account.
 	SourceEndpointUserName string `pulumi:"sourceEndpointUserName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
-	// Whether to perform a database table structure to migrate or initialization.
+	// (Bool) Whether to perform a database table structure to migrate or initialization.
 	StructureInitialization bool `pulumi:"structureInitialization"`
 }
 
@@ -450,65 +628,65 @@ type GetMigrationJobsJobInput interface {
 }
 
 type GetMigrationJobsJobArgs struct {
-	// Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+	// (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
 	DataInitialization pulumi.BoolInput `pulumi:"dataInitialization"`
-	// Whether to perform incremental data migration for migration types or synchronization values include:
+	// (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
 	DataSynchronization pulumi.BoolInput `pulumi:"dataSynchronization"`
-	// The Migration object, in the format of JSON strings.
+	// (String) The Migration object, in the format of JSON strings.
 	DbList pulumi.StringInput `pulumi:"dbList"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	DestinationEndpointDataBaseName pulumi.StringInput `pulumi:"destinationEndpointDataBaseName"`
-	// The type of destination database.
+	// (String) The type of destination database.
 	DestinationEndpointEngineName pulumi.StringInput `pulumi:"destinationEndpointEngineName"`
-	// The ID of destination instance.
+	// (String) The ID of destination instance.
 	DestinationEndpointInstanceId pulumi.StringInput `pulumi:"destinationEndpointInstanceId"`
-	// The type of destination instance.
+	// (String) The type of destination instance.
 	DestinationEndpointInstanceType pulumi.StringInput `pulumi:"destinationEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	DestinationEndpointIp pulumi.StringInput `pulumi:"destinationEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	DestinationEndpointOracleSid pulumi.StringInput `pulumi:"destinationEndpointOracleSid"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	DestinationEndpointPort pulumi.StringInput `pulumi:"destinationEndpointPort"`
-	// The region of destination instance.
+	// (String) The region of destination instance.
 	DestinationEndpointRegion pulumi.StringInput `pulumi:"destinationEndpointRegion"`
-	// The username of database account.
+	// (String) The username of database account.
 	DestinationEndpointUserName pulumi.StringInput `pulumi:"destinationEndpointUserName"`
-	// The Migration instance ID. The ID of `dts.MigrationInstance`.
+	// (String) The Migration instance ID. The ID of `dts.MigrationInstance`.
 	DtsInstanceId pulumi.StringInput `pulumi:"dtsInstanceId"`
-	// The ID of the Migration Job.
+	// (String) The ID of the Migration Job.
 	DtsJobId pulumi.StringInput `pulumi:"dtsJobId"`
-	// The name of synchronization job.
+	// (String) The name of synchronization job.
 	DtsJobName pulumi.StringInput `pulumi:"dtsJobName"`
-	// The ID of the Migration Job. Its value is same as `dtsJobId`.
+	// (String) The ID of the Migration Job. Its value is same as `dtsJobId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The payment type of the Migration Instance.
+	// (String) The payment type of the Migration Instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	SourceEndpointDatabaseName pulumi.StringInput `pulumi:"sourceEndpointDatabaseName"`
-	// The type of source database.
+	// (String) The type of source database.
 	SourceEndpointEngineName pulumi.StringInput `pulumi:"sourceEndpointEngineName"`
-	// The ID of source instance.
+	// (String) The ID of source instance.
 	SourceEndpointInstanceId pulumi.StringInput `pulumi:"sourceEndpointInstanceId"`
-	// The type of source instance.
+	// (String) The type of source instance.
 	SourceEndpointInstanceType pulumi.StringInput `pulumi:"sourceEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	SourceEndpointIp pulumi.StringInput `pulumi:"sourceEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	SourceEndpointOracleSid pulumi.StringInput `pulumi:"sourceEndpointOracleSid"`
-	// The Alibaba Cloud account ID to which the source instance belongs.
+	// (String) The Alibaba Cloud account ID to which the source instance belongs.
 	SourceEndpointOwnerId pulumi.StringInput `pulumi:"sourceEndpointOwnerId"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	SourceEndpointPort pulumi.StringInput `pulumi:"sourceEndpointPort"`
-	// The region of source instance.
+	// (String) The region of source instance.
 	SourceEndpointRegion pulumi.StringInput `pulumi:"sourceEndpointRegion"`
-	// The name of the role configured for the cloud account to which the source instance belongs.
+	// (String) The name of the role configured for the cloud account to which the source instance belongs.
 	SourceEndpointRole pulumi.StringInput `pulumi:"sourceEndpointRole"`
-	// The username of database account.
+	// (String) The username of database account.
 	SourceEndpointUserName pulumi.StringInput `pulumi:"sourceEndpointUserName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Whether to perform a database table structure to migrate or initialization.
+	// (Bool) Whether to perform a database table structure to migrate or initialization.
 	StructureInitialization pulumi.BoolInput `pulumi:"structureInitialization"`
 }
 
@@ -563,152 +741,152 @@ func (o GetMigrationJobsJobOutput) ToGetMigrationJobsJobOutputWithContext(ctx co
 	return o
 }
 
-// Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+// (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
 func (o GetMigrationJobsJobOutput) DataInitialization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) bool { return v.DataInitialization }).(pulumi.BoolOutput)
 }
 
-// Whether to perform incremental data migration for migration types or synchronization values include:
+// (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
 func (o GetMigrationJobsJobOutput) DataSynchronization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) bool { return v.DataSynchronization }).(pulumi.BoolOutput)
 }
 
-// The Migration object, in the format of JSON strings.
+// (String) The Migration object, in the format of JSON strings.
 func (o GetMigrationJobsJobOutput) DbList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DbList }).(pulumi.StringOutput)
 }
 
-// The name of migrate the database.
+// (String) The name of migrate the database.
 func (o GetMigrationJobsJobOutput) DestinationEndpointDataBaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointDataBaseName }).(pulumi.StringOutput)
 }
 
-// The type of destination database.
+// (String) The type of destination database.
 func (o GetMigrationJobsJobOutput) DestinationEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The ID of destination instance.
+// (String) The ID of destination instance.
 func (o GetMigrationJobsJobOutput) DestinationEndpointInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of destination instance.
+// (String) The type of destination instance.
 func (o GetMigrationJobsJobOutput) DestinationEndpointInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointInstanceType }).(pulumi.StringOutput)
 }
 
-// The ip of source endpoint.
+// (String) The ip of source endpoint.
 func (o GetMigrationJobsJobOutput) DestinationEndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointIp }).(pulumi.StringOutput)
 }
 
-// The SID of Oracle database.
+// (String) The SID of Oracle database.
 func (o GetMigrationJobsJobOutput) DestinationEndpointOracleSid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointOracleSid }).(pulumi.StringOutput)
 }
 
-// The port of source endpoint.
+// (String) The port of source endpoint.
 func (o GetMigrationJobsJobOutput) DestinationEndpointPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointPort }).(pulumi.StringOutput)
 }
 
-// The region of destination instance.
+// (String) The region of destination instance.
 func (o GetMigrationJobsJobOutput) DestinationEndpointRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointRegion }).(pulumi.StringOutput)
 }
 
-// The username of database account.
+// (String) The username of database account.
 func (o GetMigrationJobsJobOutput) DestinationEndpointUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DestinationEndpointUserName }).(pulumi.StringOutput)
 }
 
-// The Migration instance ID. The ID of `dts.MigrationInstance`.
+// (String) The Migration instance ID. The ID of `dts.MigrationInstance`.
 func (o GetMigrationJobsJobOutput) DtsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DtsInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Migration Job.
+// (String) The ID of the Migration Job.
 func (o GetMigrationJobsJobOutput) DtsJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DtsJobId }).(pulumi.StringOutput)
 }
 
-// The name of synchronization job.
+// (String) The name of synchronization job.
 func (o GetMigrationJobsJobOutput) DtsJobName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.DtsJobName }).(pulumi.StringOutput)
 }
 
-// The ID of the Migration Job. Its value is same as `dtsJobId`.
+// (String) The ID of the Migration Job. Its value is same as `dtsJobId`.
 func (o GetMigrationJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The payment type of the Migration Instance.
+// (String) The payment type of the Migration Instance.
 func (o GetMigrationJobsJobOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The name of migrate the database.
+// (String) The name of migrate the database.
 func (o GetMigrationJobsJobOutput) SourceEndpointDatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointDatabaseName }).(pulumi.StringOutput)
 }
 
-// The type of source database.
+// (String) The type of source database.
 func (o GetMigrationJobsJobOutput) SourceEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The ID of source instance.
+// (String) The ID of source instance.
 func (o GetMigrationJobsJobOutput) SourceEndpointInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of source instance.
+// (String) The type of source instance.
 func (o GetMigrationJobsJobOutput) SourceEndpointInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointInstanceType }).(pulumi.StringOutput)
 }
 
-// The ip of source endpoint.
+// (String) The ip of source endpoint.
 func (o GetMigrationJobsJobOutput) SourceEndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointIp }).(pulumi.StringOutput)
 }
 
-// The SID of Oracle database.
+// (String) The SID of Oracle database.
 func (o GetMigrationJobsJobOutput) SourceEndpointOracleSid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointOracleSid }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud account ID to which the source instance belongs.
+// (String) The Alibaba Cloud account ID to which the source instance belongs.
 func (o GetMigrationJobsJobOutput) SourceEndpointOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointOwnerId }).(pulumi.StringOutput)
 }
 
-// The port of source endpoint.
+// (String) The port of source endpoint.
 func (o GetMigrationJobsJobOutput) SourceEndpointPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointPort }).(pulumi.StringOutput)
 }
 
-// The region of source instance.
+// (String) The region of source instance.
 func (o GetMigrationJobsJobOutput) SourceEndpointRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointRegion }).(pulumi.StringOutput)
 }
 
-// The name of the role configured for the cloud account to which the source instance belongs.
+// (String) The name of the role configured for the cloud account to which the source instance belongs.
 func (o GetMigrationJobsJobOutput) SourceEndpointRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointRole }).(pulumi.StringOutput)
 }
 
-// The username of database account.
+// (String) The username of database account.
 func (o GetMigrationJobsJobOutput) SourceEndpointUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.SourceEndpointUserName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetMigrationJobsJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Whether to perform a database table structure to migrate or initialization.
+// (Bool) Whether to perform a database table structure to migrate or initialization.
 func (o GetMigrationJobsJobOutput) StructureInitialization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMigrationJobsJob) bool { return v.StructureInitialization }).(pulumi.BoolOutput)
 }
@@ -734,61 +912,61 @@ func (o GetMigrationJobsJobArrayOutput) Index(i pulumi.IntInput) GetMigrationJob
 }
 
 type GetSubscriptionJobsJob struct {
-	// Subscription start time in Unix timestamp format.
+	// (String) Subscription start time in Unix timestamp format.
 	Checkpoint string `pulumi:"checkpoint"`
-	// The creation time of subscription job instance.
+	// (String) The creation time of subscription job instance.
 	CreateTime string `pulumi:"createTime"`
-	// Subscription object, in the format of JSON strings.
+	// (String) Subscription object, in the format of JSON strings.
 	DbList string `pulumi:"dbList"`
-	// The ID of subscription job instance.
+	// (String) The ID of subscription job instance.
 	DtsInstanceId string `pulumi:"dtsInstanceId"`
-	// The ID of subscription job instance.
+	// (String) The ID of subscription job instance.
 	DtsJobId string `pulumi:"dtsJobId"`
-	// The name of subscription job instance.
+	// (String) The name of subscription job instance.
 	DtsJobName string `pulumi:"dtsJobName"`
-	// The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+	// (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Subscription Job.
+	// (String) The ID of the Subscription Job.
 	Id string `pulumi:"id"`
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	// (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// To subscribe to the name of the database.
+	// (String) To subscribe to the name of the database.
 	SourceEndpointDatabaseName string `pulumi:"sourceEndpointDatabaseName"`
-	// The source database type value is MySQL or Oracle.
+	// (String) The source database type value is MySQL or Oracle.
 	SourceEndpointEngineName string `pulumi:"sourceEndpointEngineName"`
-	// The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+	// (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
 	SourceEndpointInstanceId string `pulumi:"sourceEndpointInstanceId"`
-	// The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+	// (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
 	SourceEndpointInstanceType string `pulumi:"sourceEndpointInstanceType"`
-	// The IP of source endpoint.
+	// (String) The IP of source endpoint.
 	SourceEndpointIp string `pulumi:"sourceEndpointIp"`
-	// The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+	// (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
 	SourceEndpointOracleSid string `pulumi:"sourceEndpointOracleSid"`
-	// The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+	// (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
 	SourceEndpointOwnerId string `pulumi:"sourceEndpointOwnerId"`
-	// The  port of source database.
+	// (String) The  port of source database.
 	SourceEndpointPort string `pulumi:"sourceEndpointPort"`
-	// The region of source database.
+	// (String) The region of source database.
 	SourceEndpointRegion string `pulumi:"sourceEndpointRegion"`
-	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+	// (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole string `pulumi:"sourceEndpointRole"`
-	// The username of source database instance account.
+	// (String) The username of source database instance account.
 	SourceEndpointUserName string `pulumi:"sourceEndpointUserName"`
-	// The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
 	Status string `pulumi:"status"`
-	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+	// (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl bool `pulumi:"subscriptionDataTypeDdl"`
-	// Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+	// (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDml bool `pulumi:"subscriptionDataTypeDml"`
 	// Network information.
 	SubscriptionHosts []GetSubscriptionJobsJobSubscriptionHost `pulumi:"subscriptionHosts"`
-	// The type of subscription instance network. Valid value: `classic`, `vpc`.
+	// (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
 	SubscriptionInstanceNetworkType string `pulumi:"subscriptionInstanceNetworkType"`
-	// The ID of subscription instance vpc.
+	// (String) The ID of subscription instance vpc.
 	SubscriptionInstanceVpcId string `pulumi:"subscriptionInstanceVpcId"`
-	// The ID of subscription instance vswitch.
+	// (String) The ID of subscription instance vswitch.
 	SubscriptionInstanceVswitchId string `pulumi:"subscriptionInstanceVswitchId"`
-	// The tag of the resource.
+	// A mapping of tags to filter results.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -804,61 +982,61 @@ type GetSubscriptionJobsJobInput interface {
 }
 
 type GetSubscriptionJobsJobArgs struct {
-	// Subscription start time in Unix timestamp format.
+	// (String) Subscription start time in Unix timestamp format.
 	Checkpoint pulumi.StringInput `pulumi:"checkpoint"`
-	// The creation time of subscription job instance.
+	// (String) The creation time of subscription job instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Subscription object, in the format of JSON strings.
+	// (String) Subscription object, in the format of JSON strings.
 	DbList pulumi.StringInput `pulumi:"dbList"`
-	// The ID of subscription job instance.
+	// (String) The ID of subscription job instance.
 	DtsInstanceId pulumi.StringInput `pulumi:"dtsInstanceId"`
-	// The ID of subscription job instance.
+	// (String) The ID of subscription job instance.
 	DtsJobId pulumi.StringInput `pulumi:"dtsJobId"`
-	// The name of subscription job instance.
+	// (String) The name of subscription job instance.
 	DtsJobName pulumi.StringInput `pulumi:"dtsJobName"`
-	// The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+	// (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Subscription Job.
+	// (String) The ID of the Subscription Job.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+	// (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// To subscribe to the name of the database.
+	// (String) To subscribe to the name of the database.
 	SourceEndpointDatabaseName pulumi.StringInput `pulumi:"sourceEndpointDatabaseName"`
-	// The source database type value is MySQL or Oracle.
+	// (String) The source database type value is MySQL or Oracle.
 	SourceEndpointEngineName pulumi.StringInput `pulumi:"sourceEndpointEngineName"`
-	// The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+	// (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
 	SourceEndpointInstanceId pulumi.StringInput `pulumi:"sourceEndpointInstanceId"`
-	// The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+	// (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
 	SourceEndpointInstanceType pulumi.StringInput `pulumi:"sourceEndpointInstanceType"`
-	// The IP of source endpoint.
+	// (String) The IP of source endpoint.
 	SourceEndpointIp pulumi.StringInput `pulumi:"sourceEndpointIp"`
-	// The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+	// (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
 	SourceEndpointOracleSid pulumi.StringInput `pulumi:"sourceEndpointOracleSid"`
-	// The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+	// (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
 	SourceEndpointOwnerId pulumi.StringInput `pulumi:"sourceEndpointOwnerId"`
-	// The  port of source database.
+	// (String) The  port of source database.
 	SourceEndpointPort pulumi.StringInput `pulumi:"sourceEndpointPort"`
-	// The region of source database.
+	// (String) The region of source database.
 	SourceEndpointRegion pulumi.StringInput `pulumi:"sourceEndpointRegion"`
-	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+	// (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole pulumi.StringInput `pulumi:"sourceEndpointRole"`
-	// The username of source database instance account.
+	// (String) The username of source database instance account.
 	SourceEndpointUserName pulumi.StringInput `pulumi:"sourceEndpointUserName"`
-	// The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+	// (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl pulumi.BoolInput `pulumi:"subscriptionDataTypeDdl"`
-	// Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+	// (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDml pulumi.BoolInput `pulumi:"subscriptionDataTypeDml"`
 	// Network information.
 	SubscriptionHosts GetSubscriptionJobsJobSubscriptionHostArrayInput `pulumi:"subscriptionHosts"`
-	// The type of subscription instance network. Valid value: `classic`, `vpc`.
+	// (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
 	SubscriptionInstanceNetworkType pulumi.StringInput `pulumi:"subscriptionInstanceNetworkType"`
-	// The ID of subscription instance vpc.
+	// (String) The ID of subscription instance vpc.
 	SubscriptionInstanceVpcId pulumi.StringInput `pulumi:"subscriptionInstanceVpcId"`
-	// The ID of subscription instance vswitch.
+	// (String) The ID of subscription instance vswitch.
 	SubscriptionInstanceVswitchId pulumi.StringInput `pulumi:"subscriptionInstanceVswitchId"`
-	// The tag of the resource.
+	// A mapping of tags to filter results.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -913,117 +1091,117 @@ func (o GetSubscriptionJobsJobOutput) ToGetSubscriptionJobsJobOutputWithContext(
 	return o
 }
 
-// Subscription start time in Unix timestamp format.
+// (String) Subscription start time in Unix timestamp format.
 func (o GetSubscriptionJobsJobOutput) Checkpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.Checkpoint }).(pulumi.StringOutput)
 }
 
-// The creation time of subscription job instance.
+// (String) The creation time of subscription job instance.
 func (o GetSubscriptionJobsJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Subscription object, in the format of JSON strings.
+// (String) Subscription object, in the format of JSON strings.
 func (o GetSubscriptionJobsJobOutput) DbList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.DbList }).(pulumi.StringOutput)
 }
 
-// The ID of subscription job instance.
+// (String) The ID of subscription job instance.
 func (o GetSubscriptionJobsJobOutput) DtsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.DtsInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of subscription job instance.
+// (String) The ID of subscription job instance.
 func (o GetSubscriptionJobsJobOutput) DtsJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.DtsJobId }).(pulumi.StringOutput)
 }
 
-// The name of subscription job instance.
+// (String) The name of subscription job instance.
 func (o GetSubscriptionJobsJobOutput) DtsJobName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.DtsJobName }).(pulumi.StringOutput)
 }
 
-// The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+// (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
 func (o GetSubscriptionJobsJobOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Subscription Job.
+// (String) The ID of the Subscription Job.
 func (o GetSubscriptionJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+// (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 func (o GetSubscriptionJobsJobOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// To subscribe to the name of the database.
+// (String) To subscribe to the name of the database.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointDatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointDatabaseName }).(pulumi.StringOutput)
 }
 
-// The source database type value is MySQL or Oracle.
+// (String) The source database type value is MySQL or Oracle.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+// (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+// (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointInstanceType }).(pulumi.StringOutput)
 }
 
-// The IP of source endpoint.
+// (String) The IP of source endpoint.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointIp }).(pulumi.StringOutput)
 }
 
-// The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+// (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointOracleSid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointOracleSid }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+// (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointOwnerId }).(pulumi.StringOutput)
 }
 
-// The  port of source database.
+// (String) The  port of source database.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointPort }).(pulumi.StringOutput)
 }
 
-// The region of source database.
+// (String) The region of source database.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointRegion }).(pulumi.StringOutput)
 }
 
-// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+// (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointRole }).(pulumi.StringOutput)
 }
 
-// The username of source database instance account.
+// (String) The username of source database instance account.
 func (o GetSubscriptionJobsJobOutput) SourceEndpointUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SourceEndpointUserName }).(pulumi.StringOutput)
 }
 
-// The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
 func (o GetSubscriptionJobsJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+// (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 func (o GetSubscriptionJobsJobOutput) SubscriptionDataTypeDdl() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) bool { return v.SubscriptionDataTypeDdl }).(pulumi.BoolOutput)
 }
 
-// Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+// (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
 func (o GetSubscriptionJobsJobOutput) SubscriptionDataTypeDml() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) bool { return v.SubscriptionDataTypeDml }).(pulumi.BoolOutput)
 }
@@ -1033,22 +1211,22 @@ func (o GetSubscriptionJobsJobOutput) SubscriptionHosts() GetSubscriptionJobsJob
 	return o.ApplyT(func(v GetSubscriptionJobsJob) []GetSubscriptionJobsJobSubscriptionHost { return v.SubscriptionHosts }).(GetSubscriptionJobsJobSubscriptionHostArrayOutput)
 }
 
-// The type of subscription instance network. Valid value: `classic`, `vpc`.
+// (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
 func (o GetSubscriptionJobsJobOutput) SubscriptionInstanceNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SubscriptionInstanceNetworkType }).(pulumi.StringOutput)
 }
 
-// The ID of subscription instance vpc.
+// (String) The ID of subscription instance vpc.
 func (o GetSubscriptionJobsJobOutput) SubscriptionInstanceVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SubscriptionInstanceVpcId }).(pulumi.StringOutput)
 }
 
-// The ID of subscription instance vswitch.
+// (String) The ID of subscription instance vswitch.
 func (o GetSubscriptionJobsJobOutput) SubscriptionInstanceVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) string { return v.SubscriptionInstanceVswitchId }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// A mapping of tags to filter results.
 func (o GetSubscriptionJobsJobOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJob) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -1074,11 +1252,11 @@ func (o GetSubscriptionJobsJobArrayOutput) Index(i pulumi.IntInput) GetSubscript
 }
 
 type GetSubscriptionJobsJobSubscriptionHost struct {
-	// Classic network address.
+	// (String) Classic network address.
 	PrivateHost string `pulumi:"privateHost"`
-	// Public network address.
+	// (String) Public network address.
 	PublicHost string `pulumi:"publicHost"`
-	// VPC network address.
+	// (String) VPC network address.
 	VpcHost string `pulumi:"vpcHost"`
 }
 
@@ -1094,11 +1272,11 @@ type GetSubscriptionJobsJobSubscriptionHostInput interface {
 }
 
 type GetSubscriptionJobsJobSubscriptionHostArgs struct {
-	// Classic network address.
+	// (String) Classic network address.
 	PrivateHost pulumi.StringInput `pulumi:"privateHost"`
-	// Public network address.
+	// (String) Public network address.
 	PublicHost pulumi.StringInput `pulumi:"publicHost"`
-	// VPC network address.
+	// (String) VPC network address.
 	VpcHost pulumi.StringInput `pulumi:"vpcHost"`
 }
 
@@ -1153,17 +1331,17 @@ func (o GetSubscriptionJobsJobSubscriptionHostOutput) ToGetSubscriptionJobsJobSu
 	return o
 }
 
-// Classic network address.
+// (String) Classic network address.
 func (o GetSubscriptionJobsJobSubscriptionHostOutput) PrivateHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJobSubscriptionHost) string { return v.PrivateHost }).(pulumi.StringOutput)
 }
 
-// Public network address.
+// (String) Public network address.
 func (o GetSubscriptionJobsJobSubscriptionHostOutput) PublicHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJobSubscriptionHost) string { return v.PublicHost }).(pulumi.StringOutput)
 }
 
-// VPC network address.
+// (String) VPC network address.
 func (o GetSubscriptionJobsJobSubscriptionHostOutput) VpcHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubscriptionJobsJobSubscriptionHost) string { return v.VpcHost }).(pulumi.StringOutput)
 }
@@ -1189,67 +1367,71 @@ func (o GetSubscriptionJobsJobSubscriptionHostArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetSynchronizationJobsJob struct {
-	// Start time in Unix timestamp format.
+	// (String) Start time in Unix timestamp format.
 	Checkpoint string `pulumi:"checkpoint"`
+	// (String) The creation time of synchronization job.
 	CreateTime string `pulumi:"createTime"`
-	// Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
+	// (Bool) Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
 	DataInitialization bool `pulumi:"dataInitialization"`
-	// Whether to perform incremental data migration for migration types or synchronization.
+	// (Bool) Whether to perform incremental data migration for migration types or synchronization.
 	DataSynchronization bool `pulumi:"dataSynchronization"`
-	// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+	// (String) Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
 	DbList string `pulumi:"dbList"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	DestinationEndpointDataBaseName string `pulumi:"destinationEndpointDataBaseName"`
-	// The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
+	// (String) The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
 	DestinationEndpointEngineName string `pulumi:"destinationEndpointEngineName"`
-	// The ID of destination instance.
+	// (String) The ID of destination instance.
 	DestinationEndpointInstanceId string `pulumi:"destinationEndpointInstanceId"`
-	// The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+	// (String) The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
 	DestinationEndpointInstanceType string `pulumi:"destinationEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	DestinationEndpointIp string `pulumi:"destinationEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	DestinationEndpointOracleSid string `pulumi:"destinationEndpointOracleSid"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	DestinationEndpointPort string `pulumi:"destinationEndpointPort"`
-	// The region of destination instance.
+	// (String) The region of destination instance.
 	DestinationEndpointRegion string `pulumi:"destinationEndpointRegion"`
-	// The username of database account.
+	// (String) The username of database account.
 	DestinationEndpointUserName string `pulumi:"destinationEndpointUserName"`
-	DtsInstanceId               string `pulumi:"dtsInstanceId"`
-	DtsJobId                    string `pulumi:"dtsJobId"`
-	// The name of synchronization job.
+	// (String) The ID of synchronization instance.
+	DtsInstanceId string `pulumi:"dtsInstanceId"`
+	// (String) The ID of synchronization job.
+	DtsJobId string `pulumi:"dtsJobId"`
+	// (String) The name of synchronization job.
 	DtsJobName string `pulumi:"dtsJobName"`
+	// (String) The expiration time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
+	// (String) The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
 	Id string `pulumi:"id"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	SourceEndpointDatabaseName string `pulumi:"sourceEndpointDatabaseName"`
-	// The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
+	// (String) The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
 	SourceEndpointEngineName string `pulumi:"sourceEndpointEngineName"`
-	// The ID of source instance.
+	// (String) The ID of source instance.
 	SourceEndpointInstanceId string `pulumi:"sourceEndpointInstanceId"`
-	// The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+	// (String) The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
 	SourceEndpointInstanceType string `pulumi:"sourceEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	SourceEndpointIp string `pulumi:"sourceEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	SourceEndpointOracleSid string `pulumi:"sourceEndpointOracleSid"`
-	// The Alibaba Cloud account ID to which the source instance belongs.
+	// (String) The Alibaba Cloud account ID to which the source instance belongs.
 	SourceEndpointOwnerId string `pulumi:"sourceEndpointOwnerId"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	SourceEndpointPort string `pulumi:"sourceEndpointPort"`
-	// The region of source instance.
+	// (String) The region of source instance.
 	SourceEndpointRegion string `pulumi:"sourceEndpointRegion"`
-	// The name of the role configured for the cloud account to which the source instance belongs.
+	// (String) The name of the role configured for the cloud account to which the source instance belongs.
 	SourceEndpointRole string `pulumi:"sourceEndpointRole"`
-	// The username of database account.
+	// (String) The username of database account.
 	SourceEndpointUserName string `pulumi:"sourceEndpointUserName"`
-	// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+	// The status of the resource. Valid values: `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Initializing`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Suspending`, `Synchronizing`, `Upgrade`. `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Upgrade`.
 	Status string `pulumi:"status"`
-	// Whether to perform a database table structure to migrate or initialization values include:
+	// (Bool) Whether to perform a database table structure to migrate or initialization values include:
 	StructureInitialization bool `pulumi:"structureInitialization"`
-	// Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `syncArchitecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+	// (String) Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `syncArchitecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
 	SynchronizationDirection string `pulumi:"synchronizationDirection"`
 }
 
@@ -1265,67 +1447,71 @@ type GetSynchronizationJobsJobInput interface {
 }
 
 type GetSynchronizationJobsJobArgs struct {
-	// Start time in Unix timestamp format.
+	// (String) Start time in Unix timestamp format.
 	Checkpoint pulumi.StringInput `pulumi:"checkpoint"`
+	// (String) The creation time of synchronization job.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
+	// (Bool) Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
 	DataInitialization pulumi.BoolInput `pulumi:"dataInitialization"`
-	// Whether to perform incremental data migration for migration types or synchronization.
+	// (Bool) Whether to perform incremental data migration for migration types or synchronization.
 	DataSynchronization pulumi.BoolInput `pulumi:"dataSynchronization"`
-	// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+	// (String) Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
 	DbList pulumi.StringInput `pulumi:"dbList"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	DestinationEndpointDataBaseName pulumi.StringInput `pulumi:"destinationEndpointDataBaseName"`
-	// The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
+	// (String) The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
 	DestinationEndpointEngineName pulumi.StringInput `pulumi:"destinationEndpointEngineName"`
-	// The ID of destination instance.
+	// (String) The ID of destination instance.
 	DestinationEndpointInstanceId pulumi.StringInput `pulumi:"destinationEndpointInstanceId"`
-	// The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+	// (String) The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
 	DestinationEndpointInstanceType pulumi.StringInput `pulumi:"destinationEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	DestinationEndpointIp pulumi.StringInput `pulumi:"destinationEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	DestinationEndpointOracleSid pulumi.StringInput `pulumi:"destinationEndpointOracleSid"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	DestinationEndpointPort pulumi.StringInput `pulumi:"destinationEndpointPort"`
-	// The region of destination instance.
+	// (String) The region of destination instance.
 	DestinationEndpointRegion pulumi.StringInput `pulumi:"destinationEndpointRegion"`
-	// The username of database account.
+	// (String) The username of database account.
 	DestinationEndpointUserName pulumi.StringInput `pulumi:"destinationEndpointUserName"`
-	DtsInstanceId               pulumi.StringInput `pulumi:"dtsInstanceId"`
-	DtsJobId                    pulumi.StringInput `pulumi:"dtsJobId"`
-	// The name of synchronization job.
+	// (String) The ID of synchronization instance.
+	DtsInstanceId pulumi.StringInput `pulumi:"dtsInstanceId"`
+	// (String) The ID of synchronization job.
+	DtsJobId pulumi.StringInput `pulumi:"dtsJobId"`
+	// (String) The name of synchronization job.
 	DtsJobName pulumi.StringInput `pulumi:"dtsJobName"`
+	// (String) The expiration time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
+	// (String) The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of migrate the database.
+	// (String) The name of migrate the database.
 	SourceEndpointDatabaseName pulumi.StringInput `pulumi:"sourceEndpointDatabaseName"`
-	// The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
+	// (String) The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
 	SourceEndpointEngineName pulumi.StringInput `pulumi:"sourceEndpointEngineName"`
-	// The ID of source instance.
+	// (String) The ID of source instance.
 	SourceEndpointInstanceId pulumi.StringInput `pulumi:"sourceEndpointInstanceId"`
-	// The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+	// (String) The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
 	SourceEndpointInstanceType pulumi.StringInput `pulumi:"sourceEndpointInstanceType"`
-	// The ip of source endpoint.
+	// (String) The ip of source endpoint.
 	SourceEndpointIp pulumi.StringInput `pulumi:"sourceEndpointIp"`
-	// The SID of Oracle database.
+	// (String) The SID of Oracle database.
 	SourceEndpointOracleSid pulumi.StringInput `pulumi:"sourceEndpointOracleSid"`
-	// The Alibaba Cloud account ID to which the source instance belongs.
+	// (String) The Alibaba Cloud account ID to which the source instance belongs.
 	SourceEndpointOwnerId pulumi.StringInput `pulumi:"sourceEndpointOwnerId"`
-	// The port of source endpoint.
+	// (String) The port of source endpoint.
 	SourceEndpointPort pulumi.StringInput `pulumi:"sourceEndpointPort"`
-	// The region of source instance.
+	// (String) The region of source instance.
 	SourceEndpointRegion pulumi.StringInput `pulumi:"sourceEndpointRegion"`
-	// The name of the role configured for the cloud account to which the source instance belongs.
+	// (String) The name of the role configured for the cloud account to which the source instance belongs.
 	SourceEndpointRole pulumi.StringInput `pulumi:"sourceEndpointRole"`
-	// The username of database account.
+	// (String) The username of database account.
 	SourceEndpointUserName pulumi.StringInput `pulumi:"sourceEndpointUserName"`
-	// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+	// The status of the resource. Valid values: `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Initializing`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Suspending`, `Synchronizing`, `Upgrade`. `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Upgrade`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Whether to perform a database table structure to migrate or initialization values include:
+	// (Bool) Whether to perform a database table structure to migrate or initialization values include:
 	StructureInitialization pulumi.BoolInput `pulumi:"structureInitialization"`
-	// Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `syncArchitecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+	// (String) Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `syncArchitecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
 	SynchronizationDirection pulumi.StringInput `pulumi:"synchronizationDirection"`
 }
 
@@ -1380,163 +1566,167 @@ func (o GetSynchronizationJobsJobOutput) ToGetSynchronizationJobsJobOutputWithCo
 	return o
 }
 
-// Start time in Unix timestamp format.
+// (String) Start time in Unix timestamp format.
 func (o GetSynchronizationJobsJobOutput) Checkpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.Checkpoint }).(pulumi.StringOutput)
 }
 
+// (String) The creation time of synchronization job.
 func (o GetSynchronizationJobsJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
+// (Bool) Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
 func (o GetSynchronizationJobsJobOutput) DataInitialization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) bool { return v.DataInitialization }).(pulumi.BoolOutput)
 }
 
-// Whether to perform incremental data migration for migration types or synchronization.
+// (Bool) Whether to perform incremental data migration for migration types or synchronization.
 func (o GetSynchronizationJobsJobOutput) DataSynchronization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) bool { return v.DataSynchronization }).(pulumi.BoolOutput)
 }
 
-// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+// (String) Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
 func (o GetSynchronizationJobsJobOutput) DbList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DbList }).(pulumi.StringOutput)
 }
 
-// The name of migrate the database.
+// (String) The name of migrate the database.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointDataBaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointDataBaseName }).(pulumi.StringOutput)
 }
 
-// The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
+// (String) The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The ID of destination instance.
+// (String) The ID of destination instance.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+// (String) The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointInstanceType }).(pulumi.StringOutput)
 }
 
-// The ip of source endpoint.
+// (String) The ip of source endpoint.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointIp }).(pulumi.StringOutput)
 }
 
-// The SID of Oracle database.
+// (String) The SID of Oracle database.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointOracleSid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointOracleSid }).(pulumi.StringOutput)
 }
 
-// The port of source endpoint.
+// (String) The port of source endpoint.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointPort }).(pulumi.StringOutput)
 }
 
-// The region of destination instance.
+// (String) The region of destination instance.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointRegion }).(pulumi.StringOutput)
 }
 
-// The username of database account.
+// (String) The username of database account.
 func (o GetSynchronizationJobsJobOutput) DestinationEndpointUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DestinationEndpointUserName }).(pulumi.StringOutput)
 }
 
+// (String) The ID of synchronization instance.
 func (o GetSynchronizationJobsJobOutput) DtsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DtsInstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The ID of synchronization job.
 func (o GetSynchronizationJobsJobOutput) DtsJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DtsJobId }).(pulumi.StringOutput)
 }
 
-// The name of synchronization job.
+// (String) The name of synchronization job.
 func (o GetSynchronizationJobsJobOutput) DtsJobName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.DtsJobName }).(pulumi.StringOutput)
 }
 
+// (String) The expiration time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
 func (o GetSynchronizationJobsJobOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
+// (String) The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
 func (o GetSynchronizationJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of migrate the database.
+// (String) The name of migrate the database.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointDatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointDatabaseName }).(pulumi.StringOutput)
 }
 
-// The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
+// (String) The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointEngineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointEngineName }).(pulumi.StringOutput)
 }
 
-// The ID of source instance.
+// (String) The ID of source instance.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+// (String) The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointInstanceType }).(pulumi.StringOutput)
 }
 
-// The ip of source endpoint.
+// (String) The ip of source endpoint.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointIp }).(pulumi.StringOutput)
 }
 
-// The SID of Oracle database.
+// (String) The SID of Oracle database.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointOracleSid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointOracleSid }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud account ID to which the source instance belongs.
+// (String) The Alibaba Cloud account ID to which the source instance belongs.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointOwnerId }).(pulumi.StringOutput)
 }
 
-// The port of source endpoint.
+// (String) The port of source endpoint.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointPort }).(pulumi.StringOutput)
 }
 
-// The region of source instance.
+// (String) The region of source instance.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointRegion }).(pulumi.StringOutput)
 }
 
-// The name of the role configured for the cloud account to which the source instance belongs.
+// (String) The name of the role configured for the cloud account to which the source instance belongs.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointRole }).(pulumi.StringOutput)
 }
 
-// The username of database account.
+// (String) The username of database account.
 func (o GetSynchronizationJobsJobOutput) SourceEndpointUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SourceEndpointUserName }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+// The status of the resource. Valid values: `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Initializing`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Suspending`, `Synchronizing`, `Upgrade`. `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Upgrade`.
 func (o GetSynchronizationJobsJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Whether to perform a database table structure to migrate or initialization values include:
+// (Bool) Whether to perform a database table structure to migrate or initialization values include:
 func (o GetSynchronizationJobsJobOutput) StructureInitialization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) bool { return v.StructureInitialization }).(pulumi.BoolOutput)
 }
 
-// Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `syncArchitecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+// (String) Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `syncArchitecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
 func (o GetSynchronizationJobsJobOutput) SynchronizationDirection() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSynchronizationJobsJob) string { return v.SynchronizationDirection }).(pulumi.StringOutput)
 }
@@ -1562,6 +1752,8 @@ func (o GetSynchronizationJobsJobArrayOutput) Index(i pulumi.IntInput) GetSynchr
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GadInstanceTimeoutsInput)(nil)).Elem(), GadInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GadInstanceTimeoutsPtrInput)(nil)).Elem(), GadInstanceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerChannelsChannelInput)(nil)).Elem(), GetConsumerChannelsChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerChannelsChannelArrayInput)(nil)).Elem(), GetConsumerChannelsChannelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
@@ -1574,6 +1766,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionJobsJobSubscriptionHostArrayInput)(nil)).Elem(), GetSubscriptionJobsJobSubscriptionHostArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSynchronizationJobsJobInput)(nil)).Elem(), GetSynchronizationJobsJobArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSynchronizationJobsJobArrayInput)(nil)).Elem(), GetSynchronizationJobsJobArray{})
+	pulumi.RegisterOutputType(GadInstanceTimeoutsOutput{})
+	pulumi.RegisterOutputType(GadInstanceTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetConsumerChannelsChannelOutput{})
 	pulumi.RegisterOutputType(GetConsumerChannelsChannelArrayOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceOutput{})

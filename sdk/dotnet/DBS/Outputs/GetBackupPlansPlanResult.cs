@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.DBS.Outputs
     public sealed class GetBackupPlansPlanResult
     {
         /// <summary>
-        /// The ID of the backup gateway.
+        /// (String) The ID of the backup gateway.
         /// </summary>
         public readonly string BackupGatewayId;
         /// <summary>
-        /// The Backup method.
+        /// (String) The Backup method.
         /// </summary>
         public readonly string BackupMethod;
         /// <summary>
-        /// The backup object.
+        /// (String) The backup object.
         /// </summary>
         public readonly string BackupObjects;
         /// <summary>
-        /// Full backup cycle.
+        /// (String) Full backup cycle.
         /// </summary>
         public readonly string BackupPeriod;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string BackupPlanId;
         /// <summary>
@@ -38,87 +38,87 @@ namespace Pulumi.AliCloud.DBS.Outputs
         /// </summary>
         public readonly string BackupPlanName;
         /// <summary>
-        /// The retention time of backup data.
+        /// (Int) The retention time of backup data.
         /// </summary>
         public readonly int BackupRetentionPeriod;
         /// <summary>
-        /// The start time of full Backup.
+        /// (String) The start time of full Backup.
         /// </summary>
         public readonly string BackupStartTime;
         /// <summary>
-        /// Built-in storage type.
+        /// (String) Built-in storage type.
         /// </summary>
         public readonly string BackupStorageType;
         /// <summary>
-        /// The UID that is backed up across Alibaba cloud accounts.
+        /// (String) The UID that is backed up across Alibaba cloud accounts.
         /// </summary>
         public readonly string CrossAliyunId;
         /// <summary>
-        /// The name of the RAM role that is backed up across Alibaba cloud accounts.
+        /// (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
         /// </summary>
         public readonly string CrossRoleName;
         /// <summary>
-        /// The database type.
+        /// (String) The database type.
         /// </summary>
         public readonly string DatabaseType;
         /// <summary>
-        /// The storage time for conversion to archive cold standby is 365 days by default.
+        /// (Int) The storage time for conversion to archive cold standby is 365 days by default.
         /// </summary>
         public readonly int DuplicationArchivePeriod;
         /// <summary>
-        /// The storage time is converted to low-frequency access. The default time is 180 days.
+        /// (Int) The storage time is converted to low-frequency access. The default time is 180 days.
         /// </summary>
         public readonly int DuplicationInfrequentAccessPeriod;
         /// <summary>
-        /// Whether to enable incremental log Backup.
+        /// (Bool) Whether to enable incremental log Backup.
         /// </summary>
         public readonly bool EnableBackupLog;
         /// <summary>
-        /// The ID of the Backup Plan.
+        /// (String) The ID of the Backup Plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Instance class.
+        /// (String) The Instance class.
         /// </summary>
         public readonly string InstanceClass;
         /// <summary>
-        /// The OSS Bucket name.
+        /// (String) The OSS Bucket name.
         /// </summary>
         public readonly string OssBucketName;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The name of the database.
+        /// (String) The name of the database.
         /// </summary>
         public readonly string SourceEndpointDatabaseName;
         /// <summary>
-        /// The ID of the database instance.
+        /// (String) The ID of the database instance.
         /// </summary>
         public readonly string SourceEndpointInstanceId;
         /// <summary>
-        /// The location of the database.
+        /// (String) The location of the database.
         /// </summary>
         public readonly string SourceEndpointInstanceType;
         /// <summary>
-        /// The region of the database.
+        /// (String) The region of the database.
         /// </summary>
         public readonly string SourceEndpointRegion;
         /// <summary>
-        /// The Oracle SID name.
+        /// (String) The Oracle SID name.
         /// </summary>
         public readonly string SourceEndpointSid;
         /// <summary>
-        /// The source endpoint username.
+        /// (String) The source endpoint username.
         /// </summary>
         public readonly string SourceEndpointUserName;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `CheckPass`, `Init`, `Locked`, `Pause`, `Running`, `Stop`, `Wait`.
         /// </summary>
         public readonly string Status;
 

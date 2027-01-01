@@ -132,98 +132,98 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return this.cacheSize;
     }
     /**
-     * The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Export(name="cacheSizePostpaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> cacheSizePostpaid;
 
     /**
-     * @return The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Output<Integer> cacheSizePostpaid() {
         return this.cacheSizePostpaid;
     }
     /**
-     * The sum of cache size for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      * 
      */
     @Export(name="cacheSizePrepaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> cacheSizePrepaid;
 
     /**
-     * @return The sum of cache size for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      * 
      */
     public Output<Integer> cacheSizePrepaid() {
         return this.cacheSizePrepaid;
     }
     /**
-     * The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Export(name="clusterCountPostpaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> clusterCountPostpaid;
 
     /**
-     * @return The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Output<Integer> clusterCountPostpaid() {
         return this.clusterCountPostpaid;
     }
     /**
-     * The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      * 
      */
     @Export(name="clusterCountPrepaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> clusterCountPrepaid;
 
     /**
-     * @return The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      * 
      */
     public Output<Integer> clusterCountPrepaid() {
         return this.clusterCountPrepaid;
     }
     /**
-     * The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Export(name="cpuPostpaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpuPostpaid;
 
     /**
-     * @return The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Output<Integer> cpuPostpaid() {
         return this.cpuPostpaid;
     }
     /**
-     * The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      * 
      */
     @Export(name="cpuPrepaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpuPrepaid;
 
     /**
-     * @return The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      * 
      */
     public Output<Integer> cpuPrepaid() {
         return this.cpuPrepaid;
     }
     /**
-     * The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     @Export(name="dbInstanceClass", refs={String.class}, tree="[0]")
     private Output<String> dbInstanceClass;
 
     /**
-     * @return The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     public Output<String> dbInstanceClass() {
@@ -272,70 +272,70 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enablePublicNetwork);
     }
     /**
-     * The engine of DBInstance. Always `selectdb`.
+     * (String) The engine of DBInstance. Always `selectdb`.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output<String> engine;
 
     /**
-     * @return The engine of DBInstance. Always `selectdb`.
+     * @return (String) The engine of DBInstance. Always `selectdb`.
      * 
      */
     public Output<String> engine() {
         return this.engine;
     }
     /**
-     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      * 
      */
     @Export(name="engineMinorVersion", refs={String.class}, tree="[0]")
     private Output<String> engineMinorVersion;
 
     /**
-     * @return The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * @return The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      * 
      */
     public Output<String> engineMinorVersion() {
         return this.engineMinorVersion;
     }
     /**
-     * The time when DBInstance is created.
+     * (String) The time when DBInstance is created.
      * 
      */
     @Export(name="gmtCreated", refs={String.class}, tree="[0]")
     private Output<String> gmtCreated;
 
     /**
-     * @return The time when DBInstance is created.
+     * @return (String) The time when DBInstance is created.
      * 
      */
     public Output<String> gmtCreated() {
         return this.gmtCreated;
     }
     /**
-     * The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      * 
      */
     @Export(name="gmtExpired", refs={String.class}, tree="[0]")
     private Output<String> gmtExpired;
 
     /**
-     * @return The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * @return (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      * 
      */
     public Output<String> gmtExpired() {
         return this.gmtExpired;
     }
     /**
-     * The time when DBInstance is modified.
+     * (String) The time when DBInstance is modified.
      * 
      */
     @Export(name="gmtModified", refs={String.class}, tree="[0]")
     private Output<String> gmtModified;
 
     /**
-     * @return The time when DBInstance is modified.
+     * @return (String) The time when DBInstance is modified.
      * 
      */
     public Output<String> gmtModified() {
@@ -356,56 +356,56 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return this.instanceNetInfos;
     }
     /**
-     * The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      * 
      */
     @Export(name="lockMode", refs={String.class}, tree="[0]")
     private Output<String> lockMode;
 
     /**
-     * @return The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * @return (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      * 
      */
     public Output<String> lockMode() {
         return this.lockMode;
     }
     /**
-     * The reason why the instance is locked.
+     * (String) The reason why the instance is locked.
      * 
      */
     @Export(name="lockReason", refs={String.class}, tree="[0]")
     private Output<String> lockReason;
 
     /**
-     * @return The reason why the instance is locked.
+     * @return (String) The reason why the instance is locked.
      * 
      */
     public Output<String> lockReason() {
         return this.lockReason;
     }
     /**
-     * The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Export(name="memoryPostpaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> memoryPostpaid;
 
     /**
-     * @return The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Output<Integer> memoryPostpaid() {
         return this.memoryPostpaid;
     }
     /**
-     * The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      * 
      */
     @Export(name="memoryPrepaid", refs={Integer.class}, tree="[0]")
     private Output<Integer> memoryPrepaid;
 
     /**
-     * @return The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      * 
      */
     public Output<Integer> memoryPrepaid() {
@@ -426,42 +426,42 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      * 
      */
     @Export(name="period", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> period;
 
     /**
-     * @return It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * @return It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      * 
      */
     public Output<Optional<String>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     @Export(name="periodTime", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> periodTime;
 
     /**
-     * @return The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     public Output<Optional<Integer>> periodTime() {
         return Codegen.optional(this.periodTime);
     }
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public Output<String> regionId() {
@@ -482,28 +482,28 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return this.securityIpLists;
     }
     /**
-     * The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * @return (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The sub domain of DBInstance.
+     * (String) The sub domain of DBInstance.
      * 
      */
     @Export(name="subDomain", refs={String.class}, tree="[0]")
     private Output<String> subDomain;
 
     /**
-     * @return The sub domain of DBInstance.
+     * @return (String) The sub domain of DBInstance.
      * 
      */
     public Output<String> subDomain() {
@@ -528,7 +528,7 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      * 
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      * 
@@ -538,7 +538,7 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
     private Output<String> upgradedEngineMinorVersion;
 
     /**
-     * @return Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * @return Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      * 
      */
     public Output<String> upgradedEngineMinorVersion() {

@@ -32,14 +32,14 @@ public final class TrafficQosAssociationArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The type of the associated instance. Value: **physical connection** physical connection.
+     * The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The type of the associated instance. Value: **physical connection** physical connection.
+     * @return The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -109,7 +109,7 @@ public final class TrafficQosAssociationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection.
+         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class TrafficQosAssociationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection.
+         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
          * 
          * @return builder
          * 

@@ -70,7 +70,7 @@ type GetMscSubContactVerificationMessageResult struct {
 	ContactId string `pulumi:"contactId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The sending status of the message. Valid values : `Success`, `Failed`.
+	// (String) The sending status of the message. Valid values : `Success`, `Failed`.
 	Status string `pulumi:"status"`
 	Type   int    `pulumi:"type"`
 }
@@ -116,7 +116,7 @@ func (o GetMscSubContactVerificationMessageResultOutput) Id() pulumi.StringOutpu
 	return o.ApplyT(func(v GetMscSubContactVerificationMessageResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The sending status of the message. Valid values : `Success`, `Failed`.
+// (String) The sending status of the message. Valid values : `Success`, `Failed`.
 func (o GetMscSubContactVerificationMessageResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactVerificationMessageResult) string { return v.Status }).(pulumi.StringOutput)
 }

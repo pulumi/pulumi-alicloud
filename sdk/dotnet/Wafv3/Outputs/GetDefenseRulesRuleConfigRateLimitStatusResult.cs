@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigRateLimitStatusResult
     {
         /// <summary>
-        /// Required.
+        /// (Int) Required.
         /// </summary>
         public readonly int Code;
         /// <summary>
-        /// The threshold for the number of occurrences.
+        /// (Int) The threshold for the number of occurrences.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// The threshold for the proportion of occurrences (percentage).
+        /// (Int) The threshold for the proportion of occurrences (percentage).
         /// </summary>
         public readonly int Ratio;
 

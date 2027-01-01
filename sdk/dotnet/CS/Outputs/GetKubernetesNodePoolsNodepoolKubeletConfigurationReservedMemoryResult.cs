@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryResult
     {
         /// <summary>
-        /// Memory resource limit.
+        /// (Map) Memory resource limit.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Limits;
         /// <summary>
-        /// The NUMA node.
+        /// (Int) The NUMA node.
         /// </summary>
         public readonly int NumaNode;
 

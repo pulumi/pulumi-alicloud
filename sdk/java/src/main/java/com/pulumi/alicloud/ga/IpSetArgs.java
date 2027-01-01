@@ -49,6 +49,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The bandwidth allocated to the acceleration region.
+     * 
      * &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      * 
      */
@@ -57,6 +58,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The bandwidth allocated to the acceleration region.
+     * 
      * &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      * 
      */
@@ -65,14 +67,18 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      * 
      */
     @Import(name="ipVersion")
     private @Nullable Output<String> ipVersion;
 
     /**
-     * @return The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * @return The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      * 
      */
     public Optional<Output<String>> ipVersion() {
@@ -166,6 +172,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param bandwidth The bandwidth allocated to the acceleration region.
+         * 
          * &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
          * 
          * @return builder
@@ -178,6 +185,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param bandwidth The bandwidth allocated to the acceleration region.
+         * 
          * &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
          * 
          * @return builder
@@ -188,7 +196,9 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+         * @param ipVersion The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+         * 
+         * &gt; **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
          * 
          * @return builder
          * 
@@ -199,7 +209,9 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+         * @param ipVersion The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+         * 
+         * &gt; **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
          * 
          * @return builder
          * 

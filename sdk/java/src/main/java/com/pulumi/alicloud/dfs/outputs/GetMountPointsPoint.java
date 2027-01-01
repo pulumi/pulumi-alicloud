@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetMountPointsPoint {
     /**
-     * @return The ID of the Access Group.
+     * @return (String) The ID of the Access Group.
      * 
      */
     private String accessGroupId;
     /**
-     * @return The created time of the Mount Point.
+     * @return (String) The created time of the Mount Point.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Mount Point.
+     * @return (String) The description of the Mount Point.
      * 
      */
     private String description;
@@ -31,22 +31,22 @@ public final class GetMountPointsPoint {
      */
     private String fileSystemId;
     /**
-     * @return The ID of the Mount Point.
+     * @return (String) The ID of the Mount Point.
      * 
      */
     private String id;
     /**
-     * @return The domain name of the Mount Point.
+     * @return (String) The domain name of the Mount Point.
      * 
      */
     private String mountPointDomain;
     /**
-     * @return The ID of the Mount Point.
+     * @return (String) The ID of the Mount Point.
      * 
      */
     private String mountPointId;
     /**
-     * @return The network type of the Mount Point. Valid values: `VPC`.
+     * @return (String) The network type of the Mount Point. Valid values: `VPC`.
      * 
      */
     private String networkType;
@@ -56,33 +56,33 @@ public final class GetMountPointsPoint {
      */
     private String status;
     /**
-     * @return The ID of the VPC network.
+     * @return (String) The ID of the VPC network.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
 
     private GetMountPointsPoint() {}
     /**
-     * @return The ID of the Access Group.
+     * @return (String) The ID of the Access Group.
      * 
      */
     public String accessGroupId() {
         return this.accessGroupId;
     }
     /**
-     * @return The created time of the Mount Point.
+     * @return (String) The created time of the Mount Point.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Mount Point.
+     * @return (String) The description of the Mount Point.
      * 
      */
     public String description() {
@@ -96,28 +96,28 @@ public final class GetMountPointsPoint {
         return this.fileSystemId;
     }
     /**
-     * @return The ID of the Mount Point.
+     * @return (String) The ID of the Mount Point.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The domain name of the Mount Point.
+     * @return (String) The domain name of the Mount Point.
      * 
      */
     public String mountPointDomain() {
         return this.mountPointDomain;
     }
     /**
-     * @return The ID of the Mount Point.
+     * @return (String) The ID of the Mount Point.
      * 
      */
     public String mountPointId() {
         return this.mountPointId;
     }
     /**
-     * @return The network type of the Mount Point. Valid values: `VPC`.
+     * @return (String) The network type of the Mount Point. Valid values: `VPC`.
      * 
      */
     public String networkType() {
@@ -131,14 +131,14 @@ public final class GetMountPointsPoint {
         return this.status;
     }
     /**
-     * @return The ID of the VPC network.
+     * @return (String) The ID of the VPC network.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {

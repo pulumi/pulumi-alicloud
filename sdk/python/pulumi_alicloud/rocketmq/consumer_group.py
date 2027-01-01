@@ -33,7 +33,7 @@ class ConsumerGroupArgs:
         :param pulumi.Input['ConsumerGroupConsumeRetryPolicyArgs'] consume_retry_policy: Consumption retry strategy. See `consume_retry_policy` below.
         :param pulumi.Input[_builtins.str] consumer_group_id: The first ID of the resource.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
-        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order.
+        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order. Valid values: `Concurrently`, `Orderly`.
         :param pulumi.Input[_builtins.int] max_receive_tps: Maximum received message tps.
         :param pulumi.Input[_builtins.str] remark: Custom remarks.
         """
@@ -87,7 +87,7 @@ class ConsumerGroupArgs:
     @pulumi.getter(name="deliveryOrderType")
     def delivery_order_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Delivery order.
+        Delivery order. Valid values: `Concurrently`, `Orderly`.
         """
         return pulumi.get(self, "delivery_order_type")
 
@@ -137,13 +137,13 @@ class _ConsumerGroupState:
 
         :param pulumi.Input['ConsumerGroupConsumeRetryPolicyArgs'] consume_retry_policy: Consumption retry strategy. See `consume_retry_policy` below.
         :param pulumi.Input[_builtins.str] consumer_group_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order. Valid values: `Concurrently`, `Orderly`.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
         :param pulumi.Input[_builtins.int] max_receive_tps: Maximum received message tps.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.247.0) The ID of the region in which the instance resides.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.247.0) The ID of the region in which the instance resides.
         :param pulumi.Input[_builtins.str] remark: Custom remarks.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if consume_retry_policy is not None:
             pulumi.set(__self__, "consume_retry_policy", consume_retry_policy)
@@ -192,7 +192,7 @@ class _ConsumerGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -204,7 +204,7 @@ class _ConsumerGroupState:
     @pulumi.getter(name="deliveryOrderType")
     def delivery_order_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Delivery order.
+        Delivery order. Valid values: `Concurrently`, `Orderly`.
         """
         return pulumi.get(self, "delivery_order_type")
 
@@ -240,7 +240,7 @@ class _ConsumerGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.247.0) The ID of the region in which the instance resides.
+        (String, Available since v1.247.0) The ID of the region in which the instance resides.
         """
         return pulumi.get(self, "region_id")
 
@@ -264,7 +264,7 @@ class _ConsumerGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -379,7 +379,7 @@ class ConsumerGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ConsumerGroupConsumeRetryPolicyArgs', 'ConsumerGroupConsumeRetryPolicyArgsDict', 'outputs.ConsumerGroupConsumeRetryPolicy']] consume_retry_policy: Consumption retry strategy. See `consume_retry_policy` below.
         :param pulumi.Input[_builtins.str] consumer_group_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order.
+        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order. Valid values: `Concurrently`, `Orderly`.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
         :param pulumi.Input[_builtins.int] max_receive_tps: Maximum received message tps.
         :param pulumi.Input[_builtins.str] remark: Custom remarks.
@@ -552,13 +552,13 @@ class ConsumerGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ConsumerGroupConsumeRetryPolicyArgs', 'ConsumerGroupConsumeRetryPolicyArgsDict', 'outputs.ConsumerGroupConsumeRetryPolicy']] consume_retry_policy: Consumption retry strategy. See `consume_retry_policy` below.
         :param pulumi.Input[_builtins.str] consumer_group_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] delivery_order_type: Delivery order. Valid values: `Concurrently`, `Orderly`.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
         :param pulumi.Input[_builtins.int] max_receive_tps: Maximum received message tps.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.247.0) The ID of the region in which the instance resides.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.247.0) The ID of the region in which the instance resides.
         :param pulumi.Input[_builtins.str] remark: Custom remarks.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -619,7 +619,7 @@ class ConsumerGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -627,7 +627,7 @@ class ConsumerGroup(pulumi.CustomResource):
     @pulumi.getter(name="deliveryOrderType")
     def delivery_order_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Delivery order.
+        Delivery order. Valid values: `Concurrently`, `Orderly`.
         """
         return pulumi.get(self, "delivery_order_type")
 
@@ -651,7 +651,7 @@ class ConsumerGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.247.0) The ID of the region in which the instance resides.
+        (String, Available since v1.247.0) The ID of the region in which the instance resides.
         """
         return pulumi.get(self, "region_id")
 
@@ -667,7 +667,7 @@ class ConsumerGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

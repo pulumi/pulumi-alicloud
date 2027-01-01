@@ -77,14 +77,16 @@ public final class GetChildInstanceRouteEntryToAttachmentsPlainArgs extends com.
     }
 
     /**
-     * ServiceType
+     * The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      * 
      */
     @Import(name="serviceType")
     private @Nullable String serviceType;
 
     /**
-     * @return ServiceType
+     * @return The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      * 
      */
     public Optional<String> serviceType() {
@@ -190,7 +192,8 @@ public final class GetChildInstanceRouteEntryToAttachmentsPlainArgs extends com.
         }
 
         /**
-         * @param serviceType ServiceType
+         * @param serviceType The route hosting type. Supported values:
+         * - `TR`: The route is hosted by a transit router.
          * 
          * @return builder
          * 

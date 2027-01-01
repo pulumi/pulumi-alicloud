@@ -33,14 +33,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * Access control over VPC firewalls strategy unique identifier.
+     * (String) Access control over VPC firewalls strategy unique identifier.
      * 
      */
     @Import(name="aclUuid")
     private @Nullable Output<String> aclUuid;
 
     /**
-     * @return Access control over VPC firewalls strategy unique identifier.
+     * @return (String) Access control over VPC firewalls strategy unique identifier.
      * 
      */
     public Optional<Output<String>> aclUuid() {
@@ -48,14 +48,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * Policy specifies the application ID.
+     * (String) Policy specifies the application ID.
      * 
      */
     @Import(name="applicationId")
     private @Nullable Output<String> applicationId;
 
     /**
-     * @return Policy specifies the application ID.
+     * @return (String) Policy specifies the application ID.
      * 
      */
     public Optional<Output<String>> applicationId() {
@@ -97,14 +97,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * (Available since v1.267.0) The time when the policy was created.
+     * (Int, Available since v1.267.0) The time when the policy was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.267.0) The time when the policy was created.
+     * @return (Int, Available since v1.267.0) The time when the policy was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -129,7 +129,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     /**
      * The destination port in the access control policy.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      * 
      */
     @Import(name="destPort")
@@ -138,7 +138,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     /**
      * @return The destination port in the access control policy.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      * 
      */
     public Optional<Output<String>> destPort() {
@@ -148,7 +148,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     /**
      * Access control policy in the access traffic of the destination port address book name.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      * 
      */
     @Import(name="destPortGroup")
@@ -157,7 +157,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     /**
      * @return Access control policy in the access traffic of the destination port address book name.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      * 
      */
     public Optional<Output<String>> destPortGroup() {
@@ -165,14 +165,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * Port Address Book port list.
+     * (List) Port Address Book port list.
      * 
      */
     @Import(name="destPortGroupPorts")
     private @Nullable Output<List<String>> destPortGroupPorts;
 
     /**
-     * @return Port Address Book port list.
+     * @return (List) Port Address Book port list.
      * 
      */
     public Optional<Output<List<String>>> destPortGroupPorts() {
@@ -216,14 +216,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * Destination address book defined in the address list.
+     * (List) Destination address book defined in the address list.
      * 
      */
     @Import(name="destinationGroupCidrs")
     private @Nullable Output<List<String>> destinationGroupCidrs;
 
     /**
-     * @return Destination address book defined in the address list.
+     * @return (List) Destination address book defined in the address list.
      * 
      */
     public Optional<Output<List<String>>> destinationGroupCidrs() {
@@ -231,14 +231,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * The destination address book type in the access control policy.
+     * (String) The destination address book type in the access control policy.
      * 
      */
     @Import(name="destinationGroupType")
     private @Nullable Output<String> destinationGroupType;
 
     /**
-     * @return The destination address book type in the access control policy.
+     * @return (String) The destination address book type in the access control policy.
      * 
      */
     public Optional<Output<String>> destinationGroupType() {
@@ -291,14 +291,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * Control strategy of hits per second.
+     * (Int) Control strategy of hits per second.
      * 
      */
     @Import(name="hitTimes")
     private @Nullable Output<Integer> hitTimes;
 
     /**
-     * @return Control strategy of hits per second.
+     * @return (Int) Control strategy of hits per second.
      * 
      */
     public Optional<Output<Integer>> hitTimes() {
@@ -460,14 +460,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * SOURCE address of the address list.
+     * (List) SOURCE address of the address list.
      * 
      */
     @Import(name="sourceGroupCidrs")
     private @Nullable Output<List<String>> sourceGroupCidrs;
 
     /**
-     * @return SOURCE address of the address list.
+     * @return (List) SOURCE address of the address list.
      * 
      */
     public Optional<Output<List<String>>> sourceGroupCidrs() {
@@ -475,14 +475,14 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
     }
 
     /**
-     * The source address type in the access control policy.
+     * (String) The source address type in the access control policy.
      * 
      */
     @Import(name="sourceGroupType")
     private @Nullable Output<String> sourceGroupType;
 
     /**
-     * @return The source address type in the access control policy.
+     * @return (String) The source address type in the access control policy.
      * 
      */
     public Optional<Output<String>> sourceGroupType() {
@@ -616,7 +616,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param aclUuid Access control over VPC firewalls strategy unique identifier.
+         * @param aclUuid (String) Access control over VPC firewalls strategy unique identifier.
          * 
          * @return builder
          * 
@@ -627,7 +627,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param aclUuid Access control over VPC firewalls strategy unique identifier.
+         * @param aclUuid (String) Access control over VPC firewalls strategy unique identifier.
          * 
          * @return builder
          * 
@@ -637,7 +637,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param applicationId Policy specifies the application ID.
+         * @param applicationId (String) Policy specifies the application ID.
          * 
          * @return builder
          * 
@@ -648,7 +648,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param applicationId Policy specifies the application ID.
+         * @param applicationId (String) Policy specifies the application ID.
          * 
          * @return builder
          * 
@@ -716,7 +716,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param createTime (Available since v1.267.0) The time when the policy was created.
+         * @param createTime (Int, Available since v1.267.0) The time when the policy was created.
          * 
          * @return builder
          * 
@@ -727,7 +727,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param createTime (Available since v1.267.0) The time when the policy was created.
+         * @param createTime (Int, Available since v1.267.0) The time when the policy was created.
          * 
          * @return builder
          * 
@@ -760,7 +760,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         /**
          * @param destPort The destination port in the access control policy.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
          * 
          * @return builder
          * 
@@ -773,7 +773,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         /**
          * @param destPort The destination port in the access control policy.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
          * 
          * @return builder
          * 
@@ -785,7 +785,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         /**
          * @param destPortGroup Access control policy in the access traffic of the destination port address book name.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
          * 
          * @return builder
          * 
@@ -798,7 +798,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         /**
          * @param destPortGroup Access control policy in the access traffic of the destination port address book name.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
          * 
          * @return builder
          * 
@@ -808,7 +808,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destPortGroupPorts Port Address Book port list.
+         * @param destPortGroupPorts (List) Port Address Book port list.
          * 
          * @return builder
          * 
@@ -819,7 +819,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destPortGroupPorts Port Address Book port list.
+         * @param destPortGroupPorts (List) Port Address Book port list.
          * 
          * @return builder
          * 
@@ -829,7 +829,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destPortGroupPorts Port Address Book port list.
+         * @param destPortGroupPorts (List) Port Address Book port list.
          * 
          * @return builder
          * 
@@ -887,7 +887,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destinationGroupCidrs Destination address book defined in the address list.
+         * @param destinationGroupCidrs (List) Destination address book defined in the address list.
          * 
          * @return builder
          * 
@@ -898,7 +898,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destinationGroupCidrs Destination address book defined in the address list.
+         * @param destinationGroupCidrs (List) Destination address book defined in the address list.
          * 
          * @return builder
          * 
@@ -908,7 +908,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destinationGroupCidrs Destination address book defined in the address list.
+         * @param destinationGroupCidrs (List) Destination address book defined in the address list.
          * 
          * @return builder
          * 
@@ -918,7 +918,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destinationGroupType The destination address book type in the access control policy.
+         * @param destinationGroupType (String) The destination address book type in the access control policy.
          * 
          * @return builder
          * 
@@ -929,7 +929,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param destinationGroupType The destination address book type in the access control policy.
+         * @param destinationGroupType (String) The destination address book type in the access control policy.
          * 
          * @return builder
          * 
@@ -1002,7 +1002,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param hitTimes Control strategy of hits per second.
+         * @param hitTimes (Int) Control strategy of hits per second.
          * 
          * @return builder
          * 
@@ -1013,7 +1013,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param hitTimes Control strategy of hits per second.
+         * @param hitTimes (Int) Control strategy of hits per second.
          * 
          * @return builder
          * 
@@ -1249,7 +1249,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param sourceGroupCidrs SOURCE address of the address list.
+         * @param sourceGroupCidrs (List) SOURCE address of the address list.
          * 
          * @return builder
          * 
@@ -1260,7 +1260,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param sourceGroupCidrs SOURCE address of the address list.
+         * @param sourceGroupCidrs (List) SOURCE address of the address list.
          * 
          * @return builder
          * 
@@ -1270,7 +1270,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param sourceGroupCidrs SOURCE address of the address list.
+         * @param sourceGroupCidrs (List) SOURCE address of the address list.
          * 
          * @return builder
          * 
@@ -1280,7 +1280,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param sourceGroupType The source address type in the access control policy.
+         * @param sourceGroupType (String) The source address type in the access control policy.
          * 
          * @return builder
          * 
@@ -1291,7 +1291,7 @@ public final class FirewallVpcFirewallControlPolicyState extends com.pulumi.reso
         }
 
         /**
-         * @param sourceGroupType The source address type in the access control policy.
+         * @param sourceGroupType (String) The source address type in the access control policy.
          * 
          * @return builder
          * 

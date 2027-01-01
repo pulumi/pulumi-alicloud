@@ -97,7 +97,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly logicalRegionId: pulumi.Output<string | undefined>;
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      */
     declare public readonly networkMode: pulumi.Output<number>;
     /**
@@ -162,7 +162,7 @@ export interface ClusterState {
      */
     logicalRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      */
     networkMode?: pulumi.Input<number | undefined>;
     /**
@@ -188,7 +188,7 @@ export interface ClusterArgs {
      */
     logicalRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      */
     networkMode: pulumi.Input<number>;
     /**

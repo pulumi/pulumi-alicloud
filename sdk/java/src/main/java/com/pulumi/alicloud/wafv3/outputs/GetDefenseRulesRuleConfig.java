@@ -20,7 +20,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfig {
     /**
-     * @return The regions outside China from which you want to block requests.
+     * @return (String) The regions outside China from which you want to block requests.
      * 
      */
     private String abroadRegions;
@@ -30,42 +30,42 @@ public final class GetDefenseRulesRuleConfig {
      */
     private List<GetDefenseRulesRuleConfigAccountIdentifier> accountIdentifiers;
     /**
-     * @return Whether the new Web core protection rules are automatically updated.
+     * @return (Bool) Whether the new Web core protection rules are automatically updated.
      * 
      */
     private Boolean autoUpdate;
     /**
-     * @return The list of regular rule IDs that are not detected.
+     * @return (Set) The list of regular rule IDs that are not detected.
      * 
      */
     private List<String> bypassRegularRules;
     /**
-     * @return The regular rule type is not detected.
+     * @return (Set) The regular rule type is not detected.
      * 
      */
     private List<String> bypassRegularTypes;
     /**
-     * @return The modules to which the whitelist applies.
+     * @return (Set) The modules to which the whitelist applies.
      * 
      */
     private List<String> bypassTags;
     /**
-     * @return Set the effective range of the speed limit.
+     * @return (String) Set the effective range of the speed limit.
      * 
      */
     private String ccEffect;
     /**
-     * @return Whether to open the speed limit.
+     * @return (Int) Whether to open the speed limit.
      * 
      */
     private Integer ccStatus;
     /**
-     * @return The regions in China from which you want to block requests.
+     * @return (String) The regions in China from which you want to block requests.
      * 
      */
     private String cnRegions;
     /**
-     * @return The type to enable decoding.
+     * @return (Set) The type to enable decoding.
      * 
      */
     private List<String> codecLists;
@@ -80,17 +80,17 @@ public final class GetDefenseRulesRuleConfig {
      */
     private List<GetDefenseRulesRuleConfigGrayConfig> grayConfigs;
     /**
-     * @return Specifies whether to enable canary release for the rule.
+     * @return (Int) Specifies whether to enable canary release for the rule.
      * 
      */
     private Integer grayStatus;
     /**
-     * @return The HTTP flood protection mode.
+     * @return (Int) The HTTP flood protection mode.
      * 
      */
     private Integer mode;
     /**
-     * @return The protocol type of the cached page address.
+     * @return (String) The protocol type of the cached page address.
      * 
      */
     private String protocol;
@@ -100,22 +100,22 @@ public final class GetDefenseRulesRuleConfig {
      */
     private List<GetDefenseRulesRuleConfigRateLimit> rateLimits;
     /**
-     * @return The IP addresses that you want to add to the blacklist.
+     * @return (Set) The IP addresses that you want to add to the blacklist.
      * 
      */
     private List<String> remoteAddrs;
     /**
-     * @return Web core protection rule action.
+     * @return (String) Web core protection rule action.
      * 
      */
     private String ruleAction;
     /**
-     * @return The throttling threshold.
+     * @return (Int) The throttling threshold.
      * 
      */
     private Integer throttleThrehold;
     /**
-     * @return The throttling method.
+     * @return (String) The throttling method.
      * 
      */
     private String throttleType;
@@ -125,12 +125,12 @@ public final class GetDefenseRulesRuleConfig {
      */
     private List<GetDefenseRulesRuleConfigTimeConfig> timeConfigs;
     /**
-     * @return The User-Agent string that is allowed for access to the address.
+     * @return (String) The User-Agent string that is allowed for access to the address.
      * 
      */
     private String ua;
     /**
-     * @return The address of the cached page.
+     * @return (String) The address of the cached page.
      * 
      */
     private String url;
@@ -142,7 +142,7 @@ public final class GetDefenseRulesRuleConfig {
 
     private GetDefenseRulesRuleConfig() {}
     /**
-     * @return The regions outside China from which you want to block requests.
+     * @return (String) The regions outside China from which you want to block requests.
      * 
      */
     public String abroadRegions() {
@@ -156,56 +156,56 @@ public final class GetDefenseRulesRuleConfig {
         return this.accountIdentifiers;
     }
     /**
-     * @return Whether the new Web core protection rules are automatically updated.
+     * @return (Bool) Whether the new Web core protection rules are automatically updated.
      * 
      */
     public Boolean autoUpdate() {
         return this.autoUpdate;
     }
     /**
-     * @return The list of regular rule IDs that are not detected.
+     * @return (Set) The list of regular rule IDs that are not detected.
      * 
      */
     public List<String> bypassRegularRules() {
         return this.bypassRegularRules;
     }
     /**
-     * @return The regular rule type is not detected.
+     * @return (Set) The regular rule type is not detected.
      * 
      */
     public List<String> bypassRegularTypes() {
         return this.bypassRegularTypes;
     }
     /**
-     * @return The modules to which the whitelist applies.
+     * @return (Set) The modules to which the whitelist applies.
      * 
      */
     public List<String> bypassTags() {
         return this.bypassTags;
     }
     /**
-     * @return Set the effective range of the speed limit.
+     * @return (String) Set the effective range of the speed limit.
      * 
      */
     public String ccEffect() {
         return this.ccEffect;
     }
     /**
-     * @return Whether to open the speed limit.
+     * @return (Int) Whether to open the speed limit.
      * 
      */
     public Integer ccStatus() {
         return this.ccStatus;
     }
     /**
-     * @return The regions in China from which you want to block requests.
+     * @return (String) The regions in China from which you want to block requests.
      * 
      */
     public String cnRegions() {
         return this.cnRegions;
     }
     /**
-     * @return The type to enable decoding.
+     * @return (Set) The type to enable decoding.
      * 
      */
     public List<String> codecLists() {
@@ -226,21 +226,21 @@ public final class GetDefenseRulesRuleConfig {
         return this.grayConfigs;
     }
     /**
-     * @return Specifies whether to enable canary release for the rule.
+     * @return (Int) Specifies whether to enable canary release for the rule.
      * 
      */
     public Integer grayStatus() {
         return this.grayStatus;
     }
     /**
-     * @return The HTTP flood protection mode.
+     * @return (Int) The HTTP flood protection mode.
      * 
      */
     public Integer mode() {
         return this.mode;
     }
     /**
-     * @return The protocol type of the cached page address.
+     * @return (String) The protocol type of the cached page address.
      * 
      */
     public String protocol() {
@@ -254,28 +254,28 @@ public final class GetDefenseRulesRuleConfig {
         return this.rateLimits;
     }
     /**
-     * @return The IP addresses that you want to add to the blacklist.
+     * @return (Set) The IP addresses that you want to add to the blacklist.
      * 
      */
     public List<String> remoteAddrs() {
         return this.remoteAddrs;
     }
     /**
-     * @return Web core protection rule action.
+     * @return (String) Web core protection rule action.
      * 
      */
     public String ruleAction() {
         return this.ruleAction;
     }
     /**
-     * @return The throttling threshold.
+     * @return (Int) The throttling threshold.
      * 
      */
     public Integer throttleThrehold() {
         return this.throttleThrehold;
     }
     /**
-     * @return The throttling method.
+     * @return (String) The throttling method.
      * 
      */
     public String throttleType() {
@@ -289,14 +289,14 @@ public final class GetDefenseRulesRuleConfig {
         return this.timeConfigs;
     }
     /**
-     * @return The User-Agent string that is allowed for access to the address.
+     * @return (String) The User-Agent string that is allowed for access to the address.
      * 
      */
     public String ua() {
         return this.ua;
     }
     /**
-     * @return The address of the cached page.
+     * @return (String) The address of the cached page.
      * 
      */
     public String url() {

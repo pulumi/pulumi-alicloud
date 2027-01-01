@@ -84,11 +84,11 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly acceleratorId: pulumi.Output<string>;
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -134,11 +134,11 @@ export interface DomainState {
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -152,7 +152,7 @@ export interface DomainArgs {
      */
     acceleratorId: pulumi.Input<string>;
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      */
     domain: pulumi.Input<string>;
 }

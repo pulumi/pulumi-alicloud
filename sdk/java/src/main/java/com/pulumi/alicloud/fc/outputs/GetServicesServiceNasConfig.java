@@ -13,38 +13,38 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesServiceNasConfig {
     /**
-     * @return The group id of the NAS file system.
+     * @return (Int) The group id of the NAS file system.
      * 
      */
     private Integer groupId;
     /**
-     * @return The mount points configuration, including following attributes:
+     * @return The mount points configuration.
      * 
      */
     private List<GetServicesServiceNasConfigMountPoint> mountPoints;
     /**
-     * @return The user id of the NAS file system.
+     * @return (Int) The user id of the NAS file system.
      * 
      */
     private Integer userId;
 
     private GetServicesServiceNasConfig() {}
     /**
-     * @return The group id of the NAS file system.
+     * @return (Int) The group id of the NAS file system.
      * 
      */
     public Integer groupId() {
         return this.groupId;
     }
     /**
-     * @return The mount points configuration, including following attributes:
+     * @return The mount points configuration.
      * 
      */
     public List<GetServicesServiceNasConfigMountPoint> mountPoints() {
         return this.mountPoints;
     }
     /**
-     * @return The user id of the NAS file system.
+     * @return (Int) The user id of the NAS file system.
      * 
      */
     public Integer userId() {

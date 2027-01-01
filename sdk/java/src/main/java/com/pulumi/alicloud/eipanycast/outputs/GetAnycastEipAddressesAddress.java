@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAnycastEipAddressesAddress {
     /**
-     * @return Anycast EIP instance account ID.
+     * @return (Int) Anycast EIP instance account ID.
      * 
      */
     private Integer aliUid;
@@ -29,17 +29,17 @@ public final class GetAnycastEipAddressesAddress {
      */
     private List<GetAnycastEipAddressesAddressAnycastEipBindInfoList> anycastEipBindInfoLists;
     /**
-     * @return Anycast EIP instance ID.
+     * @return (String) Anycast EIP instance ID.
      * 
      */
     private String anycastId;
     /**
-     * @return The peak bandwidth of the Anycast EIP instance, in Mbps.
+     * @return (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return Anycast EIP instance account BID.
+     * @return (String) Anycast EIP instance account BID.
      * 
      */
     private String bid;
@@ -49,17 +49,17 @@ public final class GetAnycastEipAddressesAddress {
      */
     private String businessStatus;
     /**
-     * @return Anycast EIP instance description.
+     * @return (String) Anycast EIP instance description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Anycast Eip Address.
+     * @return (String) The ID of the Anycast Eip Address.
      * 
      */
     private String id;
     /**
-     * @return The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     * @return The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     private String internetChargeType;
@@ -69,24 +69,24 @@ public final class GetAnycastEipAddressesAddress {
      */
     private String ipAddress;
     /**
-     * @return The payment model of Anycast EIP instance. &#34;PostPaid&#34;: Refers to the post-paid mode.
+     * @return The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     private String paymentType;
     /**
-     * @return Anycast EIP instance access area. &#34;international&#34;: Refers to areas outside of Mainland China.
+     * @return Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
      * 
      */
     private String serviceLocation;
     /**
-     * @return IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+     * @return IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
      * 
      */
     private String status;
 
     private GetAnycastEipAddressesAddress() {}
     /**
-     * @return Anycast EIP instance account ID.
+     * @return (Int) Anycast EIP instance account ID.
      * 
      */
     public Integer aliUid() {
@@ -107,21 +107,21 @@ public final class GetAnycastEipAddressesAddress {
         return this.anycastEipBindInfoLists;
     }
     /**
-     * @return Anycast EIP instance ID.
+     * @return (String) Anycast EIP instance ID.
      * 
      */
     public String anycastId() {
         return this.anycastId;
     }
     /**
-     * @return The peak bandwidth of the Anycast EIP instance, in Mbps.
+     * @return (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return Anycast EIP instance account BID.
+     * @return (String) Anycast EIP instance account BID.
      * 
      */
     public String bid() {
@@ -135,21 +135,21 @@ public final class GetAnycastEipAddressesAddress {
         return this.businessStatus;
     }
     /**
-     * @return Anycast EIP instance description.
+     * @return (String) Anycast EIP instance description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Anycast Eip Address.
+     * @return (String) The ID of the Anycast Eip Address.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     * @return The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     public String internetChargeType() {
@@ -163,21 +163,21 @@ public final class GetAnycastEipAddressesAddress {
         return this.ipAddress;
     }
     /**
-     * @return The payment model of Anycast EIP instance. &#34;PostPaid&#34;: Refers to the post-paid mode.
+     * @return The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Anycast EIP instance access area. &#34;international&#34;: Refers to areas outside of Mainland China.
+     * @return Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
      * 
      */
     public String serviceLocation() {
         return this.serviceLocation;
     }
     /**
-     * @return IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+     * @return IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
      * 
      */
     public String status() {

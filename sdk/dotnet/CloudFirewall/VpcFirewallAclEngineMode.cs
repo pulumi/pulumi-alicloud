@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> MemberUid { get; private set; } = null!;
 
         /// <summary>
-        /// The mode of the ACL engine. Possible values are `0`, `1`.
+        /// The mode of the ACL engine. Supported values:
         /// </summary>
         [Output("strictMode")]
         public Output<int> StrictMode { get; private set; } = null!;
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// The mode of the ACL engine. Possible values are `0`, `1`.
+        /// The mode of the ACL engine. Supported values:
         /// </summary>
         [Input("strictMode", required: true)]
         public Input<int> StrictMode { get; set; } = null!;
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// The mode of the ACL engine. Possible values are `0`, `1`.
+        /// The mode of the ACL engine. Supported values:
         /// </summary>
         [Input("strictMode")]
         public Input<int>? StrictMode { get; set; }

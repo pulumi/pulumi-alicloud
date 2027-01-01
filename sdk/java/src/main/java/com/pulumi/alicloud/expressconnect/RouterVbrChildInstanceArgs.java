@@ -66,14 +66,16 @@ public final class RouterVbrChildInstanceArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The type of the network instance. Value: `VBR`: VBR instance.
+     * The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      * 
      */
     @Import(name="childInstanceType", required=true)
     private Output<String> childInstanceType;
 
     /**
-     * @return The type of the network instance. Value: `VBR`: VBR instance.
+     * @return The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      * 
      */
     public Output<String> childInstanceType() {
@@ -207,7 +209,8 @@ public final class RouterVbrChildInstanceArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param childInstanceType The type of the network instance. Value: `VBR`: VBR instance.
+         * @param childInstanceType The type of the network instance. Supported values:
+         * - `VBR`: VBR instance.
          * 
          * @return builder
          * 
@@ -218,7 +221,8 @@ public final class RouterVbrChildInstanceArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param childInstanceType The type of the network instance. Value: `VBR`: VBR instance.
+         * @param childInstanceType The type of the network instance. Supported values:
+         * - `VBR`: VBR instance.
          * 
          * @return builder
          * 

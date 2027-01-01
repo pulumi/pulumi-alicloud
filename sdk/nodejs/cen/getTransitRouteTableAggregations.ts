@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.202.0+.
+ * > **NOTE:** Available since v1.202.0+.
  *
  * ## Example Usage
  *
@@ -84,31 +84,31 @@ export interface GetTransitRouteTableAggregationsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Transit Route Table Aggregation names.
+     * (List) A list of Transit Route Table Aggregation names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the Transit Route Table Aggregation.
+     * (String) The status of the Transit Route Table Aggregation.
      */
     readonly status?: string;
     /**
-     * The destination CIDR block of the aggregate route.
+     * (String) The destination CIDR block of the aggregate route.
      */
     readonly transitRouteTableAggregationCidr?: string;
     /**
-     * A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+     * A list of Cen Transit Route Table Aggregations.
      */
     readonly transitRouteTableAggregations: outputs.cen.GetTransitRouteTableAggregationsTransitRouteTableAggregation[];
     /**
-     * The ID of the route table of the Enterprise Edition transit router.
+     * (String) The ID of the route table of the Enterprise Edition transit router.
      */
     readonly transitRouteTableId: string;
 }
 /**
  * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.202.0+.
+ * > **NOTE:** Available since v1.202.0+.
  *
  * ## Example Usage
  *

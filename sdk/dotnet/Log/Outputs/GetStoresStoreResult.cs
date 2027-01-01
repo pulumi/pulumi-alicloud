@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Log.Outputs
     public sealed class GetStoresStoreResult
     {
         /// <summary>
-        /// The ID of the store.
+        /// (String) The ID of the store.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the store.
+        /// (String) The name of the store.
         /// </summary>
         public readonly string StoreName;
 

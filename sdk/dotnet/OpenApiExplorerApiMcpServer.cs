@@ -318,7 +318,7 @@ namespace Pulumi.AliCloud
         public Output<string?> AssumeRoleName { get; private set; } = null!;
 
         /// <summary>
-        /// MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+        /// (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -330,7 +330,7 @@ namespace Pulumi.AliCloud
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the XAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        /// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `XAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         /// </summary>
         [Output("enableAssumeRole")]
         public Output<bool?> EnableAssumeRole { get; private set; } = null!;
@@ -348,7 +348,7 @@ namespace Pulumi.AliCloud
         public Output<string?> Instructions { get; private set; } = null!;
 
         /// <summary>
-        /// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        /// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         /// </summary>
         [Output("language")]
         public Output<string?> Language { get; private set; } = null!;
@@ -360,8 +360,7 @@ namespace Pulumi.AliCloud
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The custom OAuth Client ID when selecting a custom OAuth configuration.
-        /// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        /// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         /// </summary>
         [Output("oauthClientId")]
         public Output<string?> OauthClientId { get; private set; } = null!;
@@ -374,9 +373,6 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-        /// - on: enables public network access;
-        /// - off: disables public network access;
-        /// - follow: inherits the account-level configuration.
         /// </summary>
         [Output("publicAccess")]
         public Output<string?> PublicAccess { get; private set; } = null!;
@@ -493,7 +489,7 @@ namespace Pulumi.AliCloud
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the XAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        /// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `XAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         /// </summary>
         [Input("enableAssumeRole")]
         public Input<bool>? EnableAssumeRole { get; set; }
@@ -511,7 +507,7 @@ namespace Pulumi.AliCloud
         public Input<string>? Instructions { get; set; }
 
         /// <summary>
-        /// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        /// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         /// </summary>
         [Input("language")]
         public Input<string>? Language { get; set; }
@@ -523,8 +519,7 @@ namespace Pulumi.AliCloud
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The custom OAuth Client ID when selecting a custom OAuth configuration.
-        /// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        /// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         /// </summary>
         [Input("oauthClientId")]
         public Input<string>? OauthClientId { get; set; }
@@ -543,9 +538,6 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-        /// - on: enables public network access;
-        /// - off: disables public network access;
-        /// - follow: inherits the account-level configuration.
         /// </summary>
         [Input("publicAccess")]
         public Input<string>? PublicAccess { get; set; }
@@ -636,7 +628,7 @@ namespace Pulumi.AliCloud
         public Input<string>? AssumeRoleName { get; set; }
 
         /// <summary>
-        /// MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+        /// (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -648,7 +640,7 @@ namespace Pulumi.AliCloud
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the XAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+        /// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `XAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
         /// </summary>
         [Input("enableAssumeRole")]
         public Input<bool>? EnableAssumeRole { get; set; }
@@ -666,7 +658,7 @@ namespace Pulumi.AliCloud
         public Input<string>? Instructions { get; set; }
 
         /// <summary>
-        /// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+        /// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
         /// </summary>
         [Input("language")]
         public Input<string>? Language { get; set; }
@@ -678,8 +670,7 @@ namespace Pulumi.AliCloud
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The custom OAuth Client ID when selecting a custom OAuth configuration.
-        /// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+        /// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
         /// </summary>
         [Input("oauthClientId")]
         public Input<string>? OauthClientId { get; set; }
@@ -698,9 +689,6 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-        /// - on: enables public network access;
-        /// - off: disables public network access;
-        /// - follow: inherits the account-level configuration.
         /// </summary>
         [Input("publicAccess")]
         public Input<string>? PublicAccess { get; set; }

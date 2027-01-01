@@ -17,29 +17,23 @@ import * as utilities from "../utilities";
  *
  * Basic Usage
  *
+ * This example uses the [contains-tag managed rule](https://help.aliyun.com/en/document_detail/209624.html), whose input parameters are `key` and `value`.
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const _default = alicloud.resourcemanager.getResourceGroups({
- *     status: "OK",
- * });
- * const defaultRule = new alicloud.cfg.Rule("default", {
- *     description: "If the resource matches one of the specified tag key-value pairs, the configuration is considered compliant.",
+ * const _default = new alicloud.cfg.Rule("default", {
+ *     description: "Check that ECS instances have the Environment tag set to production.",
  *     sourceOwner: "ALIYUN",
  *     sourceIdentifier: "contains-tag",
  *     riskLevel: 1,
- *     tagValueScope: "example-value",
- *     tagKeyScope: "example-key",
- *     excludeResourceIdsScope: "example-resource_id",
- *     regionIdsScope: "cn-hangzhou",
  *     configRuleTriggerTypes: "ConfigurationItemChangeNotification",
- *     resourceGroupIdsScope: _default.then(_default => _default.ids?.[0]),
- *     resourceTypesScopes: ["ACS::RDS::DBInstance"],
- *     ruleName: "contains-tag",
+ *     resourceTypesScopes: ["ACS::ECS::Instance"],
+ *     ruleName: "contains-tag-example",
  *     inputParameters: {
- *         key1: "value1",
- *         key2: "value2",
+ *         key: "Environment",
+ *         value: "production",
  *     },
  * });
  * ```
@@ -94,7 +88,7 @@ export class Rule extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of Alicloud account.
+     * (Int) The ID of Alicloud account.
      */
     declare public /*out*/ readonly accountId: pulumi.Output<number>;
     /**
@@ -102,23 +96,23 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly compliance: pulumi.Output<outputs.cfg.RuleCompliance>;
     /**
-     * Compliance Package ID.
+     * (String) Compliance Package ID.
      */
     declare public /*out*/ readonly compliancePackId: pulumi.Output<string>;
     /**
-     * config rule arn.
+     * (String) config rule arn.
      */
     declare public /*out*/ readonly configRuleArn: pulumi.Output<string>;
     /**
-     * The ID of the rule.
+     * (String) The ID of the rule.
      */
     declare public /*out*/ readonly configRuleId: pulumi.Output<string>;
     /**
-     * The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      */
     declare public readonly configRuleTriggerTypes: pulumi.Output<string>;
     /**
-     * The timestamp when the rule was created.
+     * (Int) The timestamp when the rule was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -126,7 +120,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The event source of the rule.
+     * (String) The event source of the rule.
      */
     declare public /*out*/ readonly eventSource: pulumi.Output<string>;
     /**
@@ -138,11 +132,11 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly inputParameters: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      */
     declare public readonly maximumExecutionFrequency: pulumi.Output<string>;
     /**
-     * The timestamp when the rule was last modified.
+     * (Int) The timestamp when the rule was last modified.
      */
     declare public /*out*/ readonly modifiedTimestamp: pulumi.Output<number>;
     /**
@@ -154,7 +148,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupIdsScope: pulumi.Output<string | undefined>;
     /**
-     * The types of the resources to be evaluated against the rule.
+     * The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      */
     declare public readonly resourceTypesScopes: pulumi.Output<string[]>;
     /**
@@ -166,13 +160,13 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly ruleName: pulumi.Output<string>;
     /**
-     * Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+     * Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      *
      * @deprecated Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
      */
     declare public readonly scopeComplianceResourceTypes: pulumi.Output<string>;
     /**
-     * Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+     * Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      *
      * @deprecated Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
      */
@@ -182,7 +176,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly sourceIdentifier: pulumi.Output<string>;
     /**
-     * Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+     * Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      *
      * @deprecated Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
      */
@@ -192,7 +186,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly sourceOwner: pulumi.Output<string>;
     /**
-     * The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -296,7 +290,7 @@ export class Rule extends pulumi.CustomResource {
  */
 export interface RuleState {
     /**
-     * The ID of Alicloud account.
+     * (Int) The ID of Alicloud account.
      */
     accountId?: pulumi.Input<number | undefined>;
     /**
@@ -304,23 +298,23 @@ export interface RuleState {
      */
     compliance?: pulumi.Input<inputs.cfg.RuleCompliance | undefined>;
     /**
-     * Compliance Package ID.
+     * (String) Compliance Package ID.
      */
     compliancePackId?: pulumi.Input<string | undefined>;
     /**
-     * config rule arn.
+     * (String) config rule arn.
      */
     configRuleArn?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the rule.
+     * (String) The ID of the rule.
      */
     configRuleId?: pulumi.Input<string | undefined>;
     /**
-     * The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      */
     configRuleTriggerTypes?: pulumi.Input<string | undefined>;
     /**
-     * The timestamp when the rule was created.
+     * (Int) The timestamp when the rule was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -328,7 +322,7 @@ export interface RuleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The event source of the rule.
+     * (String) The event source of the rule.
      */
     eventSource?: pulumi.Input<string | undefined>;
     /**
@@ -340,11 +334,11 @@ export interface RuleState {
      */
     inputParameters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      */
     maximumExecutionFrequency?: pulumi.Input<string | undefined>;
     /**
-     * The timestamp when the rule was last modified.
+     * (Int) The timestamp when the rule was last modified.
      */
     modifiedTimestamp?: pulumi.Input<number | undefined>;
     /**
@@ -356,7 +350,7 @@ export interface RuleState {
      */
     resourceGroupIdsScope?: pulumi.Input<string | undefined>;
     /**
-     * The types of the resources to be evaluated against the rule.
+     * The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      */
     resourceTypesScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -368,13 +362,13 @@ export interface RuleState {
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
-     * Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+     * Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      *
      * @deprecated Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
      */
     scopeComplianceResourceTypes?: pulumi.Input<string | undefined>;
     /**
-     * Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+     * Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      *
      * @deprecated Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
      */
@@ -384,7 +378,7 @@ export interface RuleState {
      */
     sourceIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+     * Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      *
      * @deprecated Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
      */
@@ -394,7 +388,7 @@ export interface RuleState {
      */
     sourceOwner?: pulumi.Input<string | undefined>;
     /**
-     * The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -414,7 +408,7 @@ export interface RuleState {
  */
 export interface RuleArgs {
     /**
-     * The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      */
     configRuleTriggerTypes?: pulumi.Input<string | undefined>;
     /**
@@ -430,7 +424,7 @@ export interface RuleArgs {
      */
     inputParameters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      */
     maximumExecutionFrequency?: pulumi.Input<string | undefined>;
     /**
@@ -442,7 +436,7 @@ export interface RuleArgs {
      */
     resourceGroupIdsScope?: pulumi.Input<string | undefined>;
     /**
-     * The types of the resources to be evaluated against the rule.
+     * The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      */
     resourceTypesScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -454,13 +448,13 @@ export interface RuleArgs {
      */
     ruleName: pulumi.Input<string>;
     /**
-     * Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+     * Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      *
      * @deprecated Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
      */
     scopeComplianceResourceTypes?: pulumi.Input<string | undefined>;
     /**
-     * Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+     * Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      *
      * @deprecated Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
      */
@@ -470,7 +464,7 @@ export interface RuleArgs {
      */
     sourceIdentifier: pulumi.Input<string>;
     /**
-     * Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+     * Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      *
      * @deprecated Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
      */
@@ -480,7 +474,7 @@ export interface RuleArgs {
      */
     sourceOwner: pulumi.Input<string>;
     /**
-     * The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      */
     status?: pulumi.Input<string | undefined>;
     /**

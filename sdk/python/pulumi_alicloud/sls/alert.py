@@ -37,7 +37,7 @@ class AlertArgs:
         :param pulumi.Input[_builtins.str] project_name: Project Name.
         :param pulumi.Input['AlertScheduleArgs'] schedule: Check the frequency-dependent configuration. See `schedule` below.
         :param pulumi.Input[_builtins.str] description: Compatible fields, set to empty strings.
-        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status.
+        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         pulumi.set(__self__, "alert_name", alert_name)
         pulumi.set(__self__, "configuration", configuration)
@@ -125,7 +125,7 @@ class AlertArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute field representing alarm status.
+        Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         return pulumi.get(self, "status")
 
@@ -150,12 +150,12 @@ class _AlertState:
 
         :param pulumi.Input[_builtins.str] alert_name: Alert rule ID, unique under Project.
         :param pulumi.Input['AlertConfigurationArgs'] configuration: Detailed configuration of alarm monitoring rules. See `configuration` below.
-        :param pulumi.Input[_builtins.int] create_time: Alarm rule creation time.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Alarm rule creation time.
         :param pulumi.Input[_builtins.str] description: Compatible fields, set to empty strings.
         :param pulumi.Input[_builtins.str] display_name: Display name of the alarm rule.
         :param pulumi.Input[_builtins.str] project_name: Project Name.
         :param pulumi.Input['AlertScheduleArgs'] schedule: Check the frequency-dependent configuration. See `schedule` below.
-        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status.
+        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         if alert_name is not None:
             pulumi.set(__self__, "alert_name", alert_name)
@@ -202,7 +202,7 @@ class _AlertState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Alarm rule creation time.
+        (Int) Alarm rule creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -262,7 +262,7 @@ class _AlertState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute field representing alarm status.
+        Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         return pulumi.get(self, "status")
 
@@ -462,7 +462,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: Display name of the alarm rule.
         :param pulumi.Input[_builtins.str] project_name: Project Name.
         :param pulumi.Input[Union['AlertScheduleArgs', 'AlertScheduleArgsDict', 'outputs.AlertSchedule']] schedule: Check the frequency-dependent configuration. See `schedule` below.
-        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status.
+        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         ...
     @overload
@@ -715,12 +715,12 @@ class Alert(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_name: Alert rule ID, unique under Project.
         :param pulumi.Input[Union['AlertConfigurationArgs', 'AlertConfigurationArgsDict', 'outputs.AlertConfiguration']] configuration: Detailed configuration of alarm monitoring rules. See `configuration` below.
-        :param pulumi.Input[_builtins.int] create_time: Alarm rule creation time.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Alarm rule creation time.
         :param pulumi.Input[_builtins.str] description: Compatible fields, set to empty strings.
         :param pulumi.Input[_builtins.str] display_name: Display name of the alarm rule.
         :param pulumi.Input[_builtins.str] project_name: Project Name.
         :param pulumi.Input[Union['AlertScheduleArgs', 'AlertScheduleArgsDict', 'outputs.AlertSchedule']] schedule: Check the frequency-dependent configuration. See `schedule` below.
-        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status.
+        :param pulumi.Input[_builtins.str] status: Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -778,7 +778,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Alarm rule creation time.
+        (Int) Alarm rule creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -818,7 +818,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource attribute field representing alarm status.
+        Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         """
         return pulumi.get(self, "status")
 

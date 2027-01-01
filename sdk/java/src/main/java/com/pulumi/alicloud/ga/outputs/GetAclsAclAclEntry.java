@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAclsAclAclEntry {
     /**
-     * @return The IP entry that you want to add to the ACL.
+     * @return (String) The IP entry that you want to add to the ACL.
      * 
      */
     private String entry;
     /**
-     * @return The description of the IP entry.
+     * @return (String) The description of the IP entry.
      * 
      */
     private String entryDescription;
 
     private GetAclsAclAclEntry() {}
     /**
-     * @return The IP entry that you want to add to the ACL.
+     * @return (String) The IP entry that you want to add to the ACL.
      * 
      */
     public String entry() {
         return this.entry;
     }
     /**
-     * @return The description of the IP entry.
+     * @return (String) The description of the IP entry.
      * 
      */
     public String entryDescription() {

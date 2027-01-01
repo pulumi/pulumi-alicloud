@@ -62,14 +62,30 @@ public final class GetSiteMonitorsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Task Type.
+     * The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      * 
      */
     @Import(name="taskType")
     private @Nullable Output<String> taskType;
 
     /**
-     * @return Task Type.
+     * @return The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      * 
      */
     public Optional<Output<String>> taskType() {
@@ -177,7 +193,15 @@ public final class GetSiteMonitorsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param taskType Task Type.
+         * @param taskType The site monitoring task probe type. Supported values:
+         * - `HTTP`: HTTP probe.
+         * - `PING`: PING probe.
+         * - `TCP`: TCP probe.
+         * - `UDP`: UDP probe.
+         * - `DNS`: DNS probe.
+         * - `SMTP`: SMTP probe.
+         * - `POP3`: POP3 probe.
+         * - `FTP`: FTP probe.
          * 
          * @return builder
          * 
@@ -188,7 +212,15 @@ public final class GetSiteMonitorsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param taskType Task Type.
+         * @param taskType The site monitoring task probe type. Supported values:
+         * - `HTTP`: HTTP probe.
+         * - `PING`: PING probe.
+         * - `TCP`: TCP probe.
+         * - `UDP`: UDP probe.
+         * - `DNS`: DNS probe.
+         * - `SMTP`: SMTP probe.
+         * - `POP3`: POP3 probe.
+         * - `FTP`: FTP probe.
          * 
          * @return builder
          * 

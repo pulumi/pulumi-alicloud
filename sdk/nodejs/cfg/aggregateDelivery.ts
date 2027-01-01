@@ -140,7 +140,7 @@ export class AggregateDelivery extends pulumi.CustomResource {
      *
      * If you specify the risk level or resource types for subscription events, this is as follows:
      *
-     * The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+     * The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
      *
      * The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
      *
@@ -148,7 +148,7 @@ export class AggregateDelivery extends pulumi.CustomResource {
      */
     declare public readonly deliveryChannelCondition: pulumi.Output<string | undefined>;
     /**
-     * The ID of the delivery method. This parameter is required when you modify a delivery method.
+     * (String) The ID of the delivery method. This parameter is required when you modify a delivery method.
      */
     declare public /*out*/ readonly deliveryChannelId: pulumi.Output<string>;
     /**
@@ -271,7 +271,7 @@ export interface AggregateDeliveryState {
      *
      * If you specify the risk level or resource types for subscription events, this is as follows:
      *
-     * The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+     * The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
      *
      * The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
      *
@@ -279,7 +279,7 @@ export interface AggregateDeliveryState {
      */
     deliveryChannelCondition?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the delivery method. This parameter is required when you modify a delivery method.
+     * (String) The ID of the delivery method. This parameter is required when you modify a delivery method.
      */
     deliveryChannelId?: pulumi.Input<string | undefined>;
     /**
@@ -349,7 +349,7 @@ export interface AggregateDeliveryArgs {
      *
      * If you specify the risk level or resource types for subscription events, this is as follows:
      *
-     * The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+     * The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
      *
      * The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
      *

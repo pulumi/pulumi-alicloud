@@ -71,17 +71,17 @@ type Group struct {
 
 	// The base path of the api gateway group. Defaults to `/`.
 	BasePath pulumi.StringOutput `pulumi:"basePath"`
-	// The description of the api gateway group. Defaults to null.
+	// The description of the api gateway group. Defaults to `null`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The id of the api gateway.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The name of the api gateway group. Defaults to null.
+	// The name of the api gateway group. Defaults to `null`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+	// (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
 	SubDomain pulumi.StringOutput `pulumi:"subDomain"`
-	// user_log_config defines the config of user log of the group. See `userLogConfig` below.
+	// `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
 	UserLogConfig GroupUserLogConfigPtrOutput `pulumi:"userLogConfig"`
-	// (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+	// (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
 	VpcDomain pulumi.StringOutput `pulumi:"vpcDomain"`
 	// Whether to enable `vpcDomain`. Defaults to `false`.
 	VpcIntranetEnable pulumi.BoolPtrOutput `pulumi:"vpcIntranetEnable"`
@@ -119,17 +119,17 @@ func GetGroup(ctx *pulumi.Context,
 type groupState struct {
 	// The base path of the api gateway group. Defaults to `/`.
 	BasePath *string `pulumi:"basePath"`
-	// The description of the api gateway group. Defaults to null.
+	// The description of the api gateway group. Defaults to `null`.
 	Description *string `pulumi:"description"`
 	// The id of the api gateway.
 	InstanceId *string `pulumi:"instanceId"`
-	// The name of the api gateway group. Defaults to null.
+	// The name of the api gateway group. Defaults to `null`.
 	Name *string `pulumi:"name"`
-	// (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+	// (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
 	SubDomain *string `pulumi:"subDomain"`
-	// user_log_config defines the config of user log of the group. See `userLogConfig` below.
+	// `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
 	UserLogConfig *GroupUserLogConfig `pulumi:"userLogConfig"`
-	// (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+	// (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
 	VpcDomain *string `pulumi:"vpcDomain"`
 	// Whether to enable `vpcDomain`. Defaults to `false`.
 	VpcIntranetEnable *bool `pulumi:"vpcIntranetEnable"`
@@ -138,17 +138,17 @@ type groupState struct {
 type GroupState struct {
 	// The base path of the api gateway group. Defaults to `/`.
 	BasePath pulumi.StringPtrInput
-	// The description of the api gateway group. Defaults to null.
+	// The description of the api gateway group. Defaults to `null`.
 	Description pulumi.StringPtrInput
 	// The id of the api gateway.
 	InstanceId pulumi.StringPtrInput
-	// The name of the api gateway group. Defaults to null.
+	// The name of the api gateway group. Defaults to `null`.
 	Name pulumi.StringPtrInput
-	// (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+	// (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
 	SubDomain pulumi.StringPtrInput
-	// user_log_config defines the config of user log of the group. See `userLogConfig` below.
+	// `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
 	UserLogConfig GroupUserLogConfigPtrInput
-	// (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+	// (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
 	VpcDomain pulumi.StringPtrInput
 	// Whether to enable `vpcDomain`. Defaults to `false`.
 	VpcIntranetEnable pulumi.BoolPtrInput
@@ -167,13 +167,13 @@ func GroupExists(ctx *pulumi.Context,
 type groupArgs struct {
 	// The base path of the api gateway group. Defaults to `/`.
 	BasePath *string `pulumi:"basePath"`
-	// The description of the api gateway group. Defaults to null.
+	// The description of the api gateway group. Defaults to `null`.
 	Description *string `pulumi:"description"`
 	// The id of the api gateway.
 	InstanceId *string `pulumi:"instanceId"`
-	// The name of the api gateway group. Defaults to null.
+	// The name of the api gateway group. Defaults to `null`.
 	Name *string `pulumi:"name"`
-	// user_log_config defines the config of user log of the group. See `userLogConfig` below.
+	// `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
 	UserLogConfig *GroupUserLogConfig `pulumi:"userLogConfig"`
 	// Whether to enable `vpcDomain`. Defaults to `false`.
 	VpcIntranetEnable *bool `pulumi:"vpcIntranetEnable"`
@@ -183,13 +183,13 @@ type groupArgs struct {
 type GroupArgs struct {
 	// The base path of the api gateway group. Defaults to `/`.
 	BasePath pulumi.StringPtrInput
-	// The description of the api gateway group. Defaults to null.
+	// The description of the api gateway group. Defaults to `null`.
 	Description pulumi.StringPtrInput
 	// The id of the api gateway.
 	InstanceId pulumi.StringPtrInput
-	// The name of the api gateway group. Defaults to null.
+	// The name of the api gateway group. Defaults to `null`.
 	Name pulumi.StringPtrInput
-	// user_log_config defines the config of user log of the group. See `userLogConfig` below.
+	// `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
 	UserLogConfig GroupUserLogConfigPtrInput
 	// Whether to enable `vpcDomain`. Defaults to `false`.
 	VpcIntranetEnable pulumi.BoolPtrInput
@@ -287,7 +287,7 @@ func (o GroupOutput) BasePath() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.BasePath }).(pulumi.StringOutput)
 }
 
-// The description of the api gateway group. Defaults to null.
+// The description of the api gateway group. Defaults to `null`.
 func (o GroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -297,22 +297,22 @@ func (o GroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the api gateway group. Defaults to null.
+// The name of the api gateway group. Defaults to `null`.
 func (o GroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+// (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
 func (o GroupOutput) SubDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.SubDomain }).(pulumi.StringOutput)
 }
 
-// user_log_config defines the config of user log of the group. See `userLogConfig` below.
+// `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
 func (o GroupOutput) UserLogConfig() GroupUserLogConfigPtrOutput {
 	return o.ApplyT(func(v *Group) GroupUserLogConfigPtrOutput { return v.UserLogConfig }).(GroupUserLogConfigPtrOutput)
 }
 
-// (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+// (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
 func (o GroupOutput) VpcDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.VpcDomain }).(pulumi.StringOutput)
 }

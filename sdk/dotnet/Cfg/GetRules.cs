@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetRulesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead.
+        /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
         /// </summary>
         [Input("configRuleState")]
         [Obsolete(@"Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.")]
@@ -181,7 +181,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetRulesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead.
+        /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
         /// </summary>
         [Input("configRuleState")]
         [Obsolete(@"Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.")]
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetRulesResult
     {
         /// <summary>
-        /// The state of the Config Rule.
+        /// (String) The state of the Config Rule.
         /// </summary>
         [Obsolete(@"Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.")]
         public readonly string? ConfigRuleState;
@@ -256,29 +256,29 @@ namespace Pulumi.AliCloud.Cfg
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Config Rule IDs.
+        /// (List) A list of Config Rule IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Config Rule names.
+        /// (List) A list of Config Rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The risk level of the Config Rule.
+        /// (Int) The risk level of the Config Rule.
         /// </summary>
         public readonly int? RiskLevel;
         /// <summary>
-        /// The name of the Config Rule.
+        /// (String) The name of the Config Rule.
         /// </summary>
         public readonly string? RuleName;
         /// <summary>
-        /// A list of Config Rules. Each element contains the following attributes:
+        /// A list of Config Rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleResult> Rules;
         /// <summary>
-        /// (Available since v1.124.1) The status of config rule.
+        /// (String, Available since v1.124.1) The status of config rule.
         /// </summary>
         public readonly string? Status;
 

@@ -16,14 +16,14 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
     public static final VPCRouteEntryNextHopNextHopRelatedInfoArgs Empty = new VPCRouteEntryNextHopNextHopRelatedInfoArgs();
 
     /**
-     * InstanceId
+     * (String) InstanceId
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return InstanceId
+     * @return (String) InstanceId
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -31,14 +31,14 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
     }
 
     /**
-     * InstanceType
+     * (String) InstanceType
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return InstanceType
+     * @return (String) InstanceType
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -46,14 +46,14 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
     }
 
     /**
-     * The region of the instance associated with the next hop.
+     * (String) The region of the instance associated with the next hop.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region of the instance associated with the next hop.
+     * @return (String) The region of the instance associated with the next hop.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -87,7 +87,7 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
         }
 
         /**
-         * @param instanceId InstanceId
+         * @param instanceId (String) InstanceId
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
         }
 
         /**
-         * @param instanceId InstanceId
+         * @param instanceId (String) InstanceId
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
         }
 
         /**
-         * @param instanceType InstanceType
+         * @param instanceType (String) InstanceType
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
         }
 
         /**
-         * @param instanceType InstanceType
+         * @param instanceType (String) InstanceType
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
         }
 
         /**
-         * @param regionId The region of the instance associated with the next hop.
+         * @param regionId (String) The region of the instance associated with the next hop.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class VPCRouteEntryNextHopNextHopRelatedInfoArgs extends com.pulumi
         }
 
         /**
-         * @param regionId The region of the instance associated with the next hop.
+         * @param regionId (String) The region of the instance associated with the next hop.
          * 
          * @return builder
          * 

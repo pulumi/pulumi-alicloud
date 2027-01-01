@@ -101,15 +101,15 @@ class _AutoSnapShotPolicyState:
         """
         Input properties used for looking up and filtering AutoSnapShotPolicy resources.
 
-        :param pulumi.Input[_builtins.int] applied_dbfs_number: The number of database file systems set by the automatic snapshot policy.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] last_modified: Last modification time of automatic snapshot policy
-        :param pulumi.Input[_builtins.str] policy_id: Automatic snapshot policy ID
+        :param pulumi.Input[_builtins.int] applied_dbfs_number: (Int) The number of database file systems set by the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] last_modified: (String) Last modification time of automatic snapshot policy
+        :param pulumi.Input[_builtins.str] policy_id: (String) Automatic snapshot policy ID
         :param pulumi.Input[_builtins.str] policy_name: Automatic snapshot policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: A collection of automatic snapshots performed on several days of the week. Value range: 1~7, for example, `1` means Monday.
         :param pulumi.Input[_builtins.int] retention_days: Automatic snapshot retention days.
-        :param pulumi.Input[_builtins.str] status: Automatic snapshot policy status
-        :param pulumi.Input[_builtins.str] status_detail: Automatic snapshot policy status details
+        :param pulumi.Input[_builtins.str] status: (String) Automatic snapshot policy status
+        :param pulumi.Input[_builtins.str] status_detail: (String) Automatic snapshot policy status details
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] time_points: The set of times at which the snapshot is taken on the day the automatic snapshot is executed. Value range: `00` to `23`, representing 24 time points from 00:00 to 23:00, for example, `01` indicates 01:00.
         """
         if applied_dbfs_number is not None:
@@ -137,7 +137,7 @@ class _AutoSnapShotPolicyState:
     @pulumi.getter(name="appliedDbfsNumber")
     def applied_dbfs_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of database file systems set by the automatic snapshot policy.
+        (Int) The number of database file systems set by the automatic snapshot policy.
         """
         return pulumi.get(self, "applied_dbfs_number")
 
@@ -149,7 +149,7 @@ class _AutoSnapShotPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -161,7 +161,7 @@ class _AutoSnapShotPolicyState:
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last modification time of automatic snapshot policy
+        (String) Last modification time of automatic snapshot policy
         """
         return pulumi.get(self, "last_modified")
 
@@ -173,7 +173,7 @@ class _AutoSnapShotPolicyState:
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic snapshot policy ID
+        (String) Automatic snapshot policy ID
         """
         return pulumi.get(self, "policy_id")
 
@@ -221,7 +221,7 @@ class _AutoSnapShotPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic snapshot policy status
+        (String) Automatic snapshot policy status
         """
         return pulumi.get(self, "status")
 
@@ -233,7 +233,7 @@ class _AutoSnapShotPolicyState:
     @pulumi.getter(name="statusDetail")
     def status_detail(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic snapshot policy status details
+        (String) Automatic snapshot policy status details
         """
         return pulumi.get(self, "status_detail")
 
@@ -266,7 +266,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
                  time_points: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 
         Provides a Dbfs Auto Snap Shot Policy resource.
 
@@ -314,7 +314,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
                  args: AutoSnapShotPolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 
         Provides a Dbfs Auto Snap Shot Policy resource.
 
@@ -421,15 +421,15 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] applied_dbfs_number: The number of database file systems set by the automatic snapshot policy.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] last_modified: Last modification time of automatic snapshot policy
-        :param pulumi.Input[_builtins.str] policy_id: Automatic snapshot policy ID
+        :param pulumi.Input[_builtins.int] applied_dbfs_number: (Int) The number of database file systems set by the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] last_modified: (String) Last modification time of automatic snapshot policy
+        :param pulumi.Input[_builtins.str] policy_id: (String) Automatic snapshot policy ID
         :param pulumi.Input[_builtins.str] policy_name: Automatic snapshot policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: A collection of automatic snapshots performed on several days of the week. Value range: 1~7, for example, `1` means Monday.
         :param pulumi.Input[_builtins.int] retention_days: Automatic snapshot retention days.
-        :param pulumi.Input[_builtins.str] status: Automatic snapshot policy status
-        :param pulumi.Input[_builtins.str] status_detail: Automatic snapshot policy status details
+        :param pulumi.Input[_builtins.str] status: (String) Automatic snapshot policy status
+        :param pulumi.Input[_builtins.str] status_detail: (String) Automatic snapshot policy status details
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] time_points: The set of times at which the snapshot is taken on the day the automatic snapshot is executed. Value range: `00` to `23`, representing 24 time points from 00:00 to 23:00, for example, `01` indicates 01:00.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -478,7 +478,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="appliedDbfsNumber")
     def applied_dbfs_number(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of database file systems set by the automatic snapshot policy.
+        (Int) The number of database file systems set by the automatic snapshot policy.
         """
         return pulumi.get(self, "applied_dbfs_number")
 
@@ -486,7 +486,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -494,7 +494,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        Last modification time of automatic snapshot policy
+        (String) Last modification time of automatic snapshot policy
         """
         return pulumi.get(self, "last_modified")
 
@@ -502,7 +502,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Automatic snapshot policy ID
+        (String) Automatic snapshot policy ID
         """
         return pulumi.get(self, "policy_id")
 
@@ -534,7 +534,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Automatic snapshot policy status
+        (String) Automatic snapshot policy status
         """
         return pulumi.get(self, "status")
 
@@ -542,7 +542,7 @@ class AutoSnapShotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="statusDetail")
     def status_detail(self) -> pulumi.Output[_builtins.str]:
         """
-        Automatic snapshot policy status details
+        (String) Automatic snapshot policy status details
         """
         return pulumi.get(self, "status_detail")
 

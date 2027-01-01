@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AScriptExtAttribute {
     /**
-     * @return Key to extend attribute
+     * @return Key to extend attribute. Valid values: `EsDebug`.
      * 
      */
     private @Nullable String attributeKey;
@@ -24,7 +24,7 @@ public final class AScriptExtAttribute {
 
     private AScriptExtAttribute() {}
     /**
-     * @return Key to extend attribute
+     * @return Key to extend attribute. Valid values: `EsDebug`.
      * 
      */
     public Optional<String> attributeKey() {

@@ -159,14 +159,14 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.coldStorage;
     }
     /**
-     * (Available since v1.196.0) - The connection string of the cluster.
+     * (String, Available since v1.196.0) - The connection string of the cluster.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return (Available since v1.196.0) - The connection string of the cluster.
+     * @return (String, Available since v1.196.0) - The connection string of the cluster.
      * 
      */
     public Output<String> connectionString() {
@@ -187,7 +187,7 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbClusterAccessWhiteLists);
     }
     /**
-     * The DBCluster class. According to the category, dbClusterClass has two value ranges:
+     * The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
      * * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
      * * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
      * 
@@ -196,7 +196,7 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
     private Output<String> dbClusterClass;
 
     /**
-     * @return The DBCluster class. According to the category, dbClusterClass has two value ranges:
+     * @return The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
      * * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
      * * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
      * 
@@ -233,14 +233,18 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.dbClusterNetworkType;
     }
     /**
-     * The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+     * The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+     * 
+     * &gt; **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
      * 
      */
     @Export(name="dbClusterVersion", refs={String.class}, tree="[0]")
     private Output<String> dbClusterVersion;
 
     /**
-     * @return The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+     * @return The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+     * 
+     * &gt; **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
      * 
      */
     public Output<String> dbClusterVersion() {
@@ -275,14 +279,14 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.dbNodeStorage;
     }
     /**
-     * Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+     * Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
      * 
      */
     @Export(name="encryptionKey", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> encryptionKey;
 
     /**
-     * @return Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+     * @return Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
      * 
      */
     public Output<Optional<String>> encryptionKey() {
@@ -347,56 +351,56 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+     * Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
      * 
      */
     @Export(name="period", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> period;
 
     /**
-     * @return Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+     * @return Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
      * 
      */
     public Output<Optional<String>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * (Available since v1.196.0) The connection port of the cluster.
+     * (String, Available since v1.196.0) The connection port of the cluster.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the cluster.
+     * @return (String, Available since v1.196.0) The connection port of the cluster.
      * 
      */
     public Output<String> port() {
         return this.port;
     }
     /**
-     * (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+     * (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
      * 
      */
     @Export(name="publicConnectionString", refs={String.class}, tree="[0]")
     private Output<String> publicConnectionString;
 
     /**
-     * @return (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+     * @return (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
      * 
      */
     public Output<String> publicConnectionString() {
         return this.publicConnectionString;
     }
     /**
-     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+     * The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
      * 
      */
     @Export(name="renewalStatus", refs={String.class}, tree="[0]")
     private Output<String> renewalStatus;
 
     /**
-     * @return The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+     * @return The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
      * 
      */
     public Output<String> renewalStatus() {
@@ -445,14 +449,14 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.storageType;
     }
     /**
-     * The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+     * The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
      * 
      */
     @Export(name="usedTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> usedTime;
 
     /**
-     * @return The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+     * @return The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
      * 
      */
     public Output<Optional<String>> usedTime() {

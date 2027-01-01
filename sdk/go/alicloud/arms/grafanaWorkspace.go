@@ -79,7 +79,7 @@ type GrafanaWorkspace struct {
 
 	// Value Description:
 	// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
 	// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
 	// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
 	AccountNumber pulumi.StringPtrOutput `pulumi:"accountNumber"`
@@ -88,10 +88,10 @@ type GrafanaWorkspace struct {
 	// - en
 	AliyunLang pulumi.StringPtrOutput `pulumi:"aliyunLang"`
 	// Whether to automatically renew. Value range:
-	// - true: Automatic renewal. Default value: true.
+	// - true: Automatic renewal. Default value: `true`.
 	// - false: Do not renew automatically.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The number of additional user-defined accounts. Value Description:
 	// - GrafanaWorkspaceEdition is standard, this parameter is invalid.
@@ -103,27 +103,27 @@ type GrafanaWorkspace struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The time of the instance package. Valid values:
 	// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
 	Duration pulumi.StringPtrOutput `pulumi:"duration"`
 	// Grafana version
 	GrafanaVersion pulumi.StringPtrOutput `pulumi:"grafanaVersion"`
-	// The edition. **Valid values:**
-	// - standard: ` Beta Edition(For internal testing only)  `
+	// The edition. Valid values:
+	// - standard: `Beta Edition(For internal testing only)`
 	// - personal_edition: Developer Edition
 	// - experts_edition: Pro Edition
 	// - advanced_edition: Advanced Edition
 	GrafanaWorkspaceEdition pulumi.StringPtrOutput `pulumi:"grafanaWorkspaceEdition"`
 	// The name of the resource
 	GrafanaWorkspaceName pulumi.StringOutput `pulumi:"grafanaWorkspaceName"`
-	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -164,7 +164,7 @@ func GetGrafanaWorkspace(ctx *pulumi.Context,
 type grafanaWorkspaceState struct {
 	// Value Description:
 	// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
 	// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
 	// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
 	AccountNumber *string `pulumi:"accountNumber"`
@@ -173,10 +173,10 @@ type grafanaWorkspaceState struct {
 	// - en
 	AliyunLang *string `pulumi:"aliyunLang"`
 	// Whether to automatically renew. Value range:
-	// - true: Automatic renewal. Default value: true.
+	// - true: Automatic renewal. Default value: `true`.
 	// - false: Do not renew automatically.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The number of additional user-defined accounts. Value Description:
 	// - GrafanaWorkspaceEdition is standard, this parameter is invalid.
@@ -188,27 +188,27 @@ type grafanaWorkspaceState struct {
 	Description *string `pulumi:"description"`
 	// The time of the instance package. Valid values:
 	// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
 	Duration *string `pulumi:"duration"`
 	// Grafana version
 	GrafanaVersion *string `pulumi:"grafanaVersion"`
-	// The edition. **Valid values:**
-	// - standard: ` Beta Edition(For internal testing only)  `
+	// The edition. Valid values:
+	// - standard: `Beta Edition(For internal testing only)`
 	// - personal_edition: Developer Edition
 	// - experts_edition: Pro Edition
 	// - advanced_edition: Advanced Edition
 	GrafanaWorkspaceEdition *string `pulumi:"grafanaWorkspaceEdition"`
 	// The name of the resource
 	GrafanaWorkspaceName *string `pulumi:"grafanaWorkspaceName"`
-	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
 	Password *string `pulumi:"password"`
 	// The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -217,7 +217,7 @@ type grafanaWorkspaceState struct {
 type GrafanaWorkspaceState struct {
 	// Value Description:
 	// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
 	// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
 	// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
 	AccountNumber pulumi.StringPtrInput
@@ -226,10 +226,10 @@ type GrafanaWorkspaceState struct {
 	// - en
 	AliyunLang pulumi.StringPtrInput
 	// Whether to automatically renew. Value range:
-	// - true: Automatic renewal. Default value: true.
+	// - true: Automatic renewal. Default value: `true`.
 	// - false: Do not renew automatically.
 	AutoRenew pulumi.BoolPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The number of additional user-defined accounts. Value Description:
 	// - GrafanaWorkspaceEdition is standard, this parameter is invalid.
@@ -241,27 +241,27 @@ type GrafanaWorkspaceState struct {
 	Description pulumi.StringPtrInput
 	// The time of the instance package. Valid values:
 	// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
 	Duration pulumi.StringPtrInput
 	// Grafana version
 	GrafanaVersion pulumi.StringPtrInput
-	// The edition. **Valid values:**
-	// - standard: ` Beta Edition(For internal testing only)  `
+	// The edition. Valid values:
+	// - standard: `Beta Edition(For internal testing only)`
 	// - personal_edition: Developer Edition
 	// - experts_edition: Pro Edition
 	// - advanced_edition: Advanced Edition
 	GrafanaWorkspaceEdition pulumi.StringPtrInput
 	// The name of the resource
 	GrafanaWorkspaceName pulumi.StringPtrInput
-	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
 	Password pulumi.StringPtrInput
 	// The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
 	PricingCycle pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -280,7 +280,7 @@ func GrafanaWorkspaceExists(ctx *pulumi.Context,
 type grafanaWorkspaceArgs struct {
 	// Value Description:
 	// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
 	// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
 	// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
 	AccountNumber *string `pulumi:"accountNumber"`
@@ -289,7 +289,7 @@ type grafanaWorkspaceArgs struct {
 	// - en
 	AliyunLang *string `pulumi:"aliyunLang"`
 	// Whether to automatically renew. Value range:
-	// - true: Automatic renewal. Default value: true.
+	// - true: Automatic renewal. Default value: `true`.
 	// - false: Do not renew automatically.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The number of additional user-defined accounts. Value Description:
@@ -302,19 +302,19 @@ type grafanaWorkspaceArgs struct {
 	Description *string `pulumi:"description"`
 	// The time of the instance package. Valid values:
 	// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
 	Duration *string `pulumi:"duration"`
 	// Grafana version
 	GrafanaVersion *string `pulumi:"grafanaVersion"`
-	// The edition. **Valid values:**
-	// - standard: ` Beta Edition(For internal testing only)  `
+	// The edition. Valid values:
+	// - standard: `Beta Edition(For internal testing only)`
 	// - personal_edition: Developer Edition
 	// - experts_edition: Pro Edition
 	// - advanced_edition: Advanced Edition
 	GrafanaWorkspaceEdition *string `pulumi:"grafanaWorkspaceEdition"`
 	// The name of the resource
 	GrafanaWorkspaceName string `pulumi:"grafanaWorkspaceName"`
-	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
 	Password *string `pulumi:"password"`
 	// The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
 	PricingCycle *string `pulumi:"pricingCycle"`
@@ -328,7 +328,7 @@ type grafanaWorkspaceArgs struct {
 type GrafanaWorkspaceArgs struct {
 	// Value Description:
 	// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+	// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
 	// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
 	// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
 	AccountNumber pulumi.StringPtrInput
@@ -337,7 +337,7 @@ type GrafanaWorkspaceArgs struct {
 	// - en
 	AliyunLang pulumi.StringPtrInput
 	// Whether to automatically renew. Value range:
-	// - true: Automatic renewal. Default value: true.
+	// - true: Automatic renewal. Default value: `true`.
 	// - false: Do not renew automatically.
 	AutoRenew pulumi.BoolPtrInput
 	// The number of additional user-defined accounts. Value Description:
@@ -350,19 +350,19 @@ type GrafanaWorkspaceArgs struct {
 	Description pulumi.StringPtrInput
 	// The time of the instance package. Valid values:
 	// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+	// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
 	Duration pulumi.StringPtrInput
 	// Grafana version
 	GrafanaVersion pulumi.StringPtrInput
-	// The edition. **Valid values:**
-	// - standard: ` Beta Edition(For internal testing only)  `
+	// The edition. Valid values:
+	// - standard: `Beta Edition(For internal testing only)`
 	// - personal_edition: Developer Edition
 	// - experts_edition: Pro Edition
 	// - advanced_edition: Advanced Edition
 	GrafanaWorkspaceEdition pulumi.StringPtrInput
 	// The name of the resource
 	GrafanaWorkspaceName pulumi.StringInput
-	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+	// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
 	Password pulumi.StringPtrInput
 	// The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
 	PricingCycle pulumi.StringPtrInput
@@ -461,7 +461,7 @@ func (o GrafanaWorkspaceOutput) ToGrafanaWorkspaceOutputWithContext(ctx context.
 
 // Value Description:
 // GrafanaWorkspaceEdition is standard, this parameter is invalid.
-// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
 // The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
 // The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
 func (o GrafanaWorkspaceOutput) AccountNumber() pulumi.StringPtrOutput {
@@ -476,13 +476,13 @@ func (o GrafanaWorkspaceOutput) AliyunLang() pulumi.StringPtrOutput {
 }
 
 // Whether to automatically renew. Value range:
-// - true: Automatic renewal. Default value: true.
+// - true: Automatic renewal. Default value: `true`.
 // - false: Do not renew automatically.
 func (o GrafanaWorkspaceOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GrafanaWorkspaceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -503,7 +503,7 @@ func (o GrafanaWorkspaceOutput) Description() pulumi.StringPtrOutput {
 
 // The time of the instance package. Valid values:
 // - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
 func (o GrafanaWorkspaceOutput) Duration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringPtrOutput { return v.Duration }).(pulumi.StringPtrOutput)
 }
@@ -513,8 +513,8 @@ func (o GrafanaWorkspaceOutput) GrafanaVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringPtrOutput { return v.GrafanaVersion }).(pulumi.StringPtrOutput)
 }
 
-// The edition. **Valid values:**
-// - standard: ` Beta Edition(For internal testing only)  `
+// The edition. Valid values:
+// - standard: `Beta Edition(For internal testing only)`
 // - personal_edition: Developer Edition
 // - experts_edition: Pro Edition
 // - advanced_edition: Advanced Edition
@@ -527,7 +527,7 @@ func (o GrafanaWorkspaceOutput) GrafanaWorkspaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringOutput { return v.GrafanaWorkspaceName }).(pulumi.StringOutput)
 }
 
-// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
 func (o GrafanaWorkspaceOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
@@ -537,7 +537,7 @@ func (o GrafanaWorkspaceOutput) PricingCycle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringPtrOutput { return v.PricingCycle }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o GrafanaWorkspaceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -547,7 +547,7 @@ func (o GrafanaWorkspaceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GrafanaWorkspaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrafanaWorkspace) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

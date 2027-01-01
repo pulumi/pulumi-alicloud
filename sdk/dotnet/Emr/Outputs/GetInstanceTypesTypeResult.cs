@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetInstanceTypesTypeResult
     {
         /// <summary>
-        /// The ID of the instance type.
+        /// (String) The ID of the instance type.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+        /// (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
         /// </summary>
         public readonly int LocalStorageCapacity;
         /// <summary>

@@ -95,7 +95,7 @@ class GetAlidnsRecordsResult:
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Name of the domain record belongs to.
+        (String) Name of the domain record belongs to.
         """
         return pulumi.get(self, "domain_name")
 
@@ -116,7 +116,7 @@ class GetAlidnsRecordsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of record IDs.
+        (List) A list of record IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -134,7 +134,7 @@ class GetAlidnsRecordsResult:
     @pulumi.getter
     def line(self) -> Optional[_builtins.str]:
         """
-        ISP line of the record.
+        (String) ISP line of the record.
         """
         return pulumi.get(self, "line")
 
@@ -152,7 +152,7 @@ class GetAlidnsRecordsResult:
     @pulumi.getter
     def records(self) -> Sequence['outputs.GetAlidnsRecordsRecordResult']:
         """
-        A list of records. Each element contains the following attributes:
+        A list of records.
         """
         return pulumi.get(self, "records")
 
@@ -175,7 +175,7 @@ class GetAlidnsRecordsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the record.
+        (String) Status of the record.
         """
         return pulumi.get(self, "status")
 
@@ -183,7 +183,7 @@ class GetAlidnsRecordsResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Type of the record.
+        (String) Type of the record.
         """
         return pulumi.get(self, "type")
 
@@ -273,14 +273,14 @@ def get_alidns_records(direction: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of record IDs.
     :param _builtins.str key_word: Keywords.
     :param _builtins.str lang: User language.
-    :param _builtins.str line: ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+    :param _builtins.str line: ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
     :param _builtins.str order_by: Sort by. Sort from newest to oldest according to the time added by resolution.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str rr_key_word: The keywords recorded by the host are searched according to the `%RRKeyWord%` mode, and are not case sensitive.
     :param _builtins.str rr_regex: Host record regex.
     :param _builtins.str search_mode: Search mode, Valid values: `LIKE`, `EXACT`, `ADVANCED`, `LIKE` (fuzzy), `EXACT` (accurate) search supports KeyWord field, `ADVANCED` (advanced) mode supports other fields.
-    :param _builtins.str status: Record status. Valid values: `ENABLE` and `DISABLE`.
-    :param _builtins.str type: Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+    :param _builtins.str status: Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
+    :param _builtins.str type: Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
     :param _builtins.str type_key_word: Analyze type keywords, search by full match, not case sensitive.
     :param _builtins.str value_key_word: The keywords of the recorded value are searched according to the `%ValueKeyWord%` mode, and are not case sensitive.
     :param _builtins.str value_regex: Host record value regex.
@@ -369,14 +369,14 @@ def get_alidns_records_output(direction: pulumi.Input[Optional[_builtins.str]] =
     :param Sequence[_builtins.str] ids: A list of record IDs.
     :param _builtins.str key_word: Keywords.
     :param _builtins.str lang: User language.
-    :param _builtins.str line: ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+    :param _builtins.str line: ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
     :param _builtins.str order_by: Sort by. Sort from newest to oldest according to the time added by resolution.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str rr_key_word: The keywords recorded by the host are searched according to the `%RRKeyWord%` mode, and are not case sensitive.
     :param _builtins.str rr_regex: Host record regex.
     :param _builtins.str search_mode: Search mode, Valid values: `LIKE`, `EXACT`, `ADVANCED`, `LIKE` (fuzzy), `EXACT` (accurate) search supports KeyWord field, `ADVANCED` (advanced) mode supports other fields.
-    :param _builtins.str status: Record status. Valid values: `ENABLE` and `DISABLE`.
-    :param _builtins.str type: Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+    :param _builtins.str status: Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
+    :param _builtins.str type: Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
     :param _builtins.str type_key_word: Analyze type keywords, search by full match, not case sensitive.
     :param _builtins.str value_key_word: The keywords of the recorded value are searched according to the `%ValueKeyWord%` mode, and are not case sensitive.
     :param _builtins.str value_regex: Host record value regex.

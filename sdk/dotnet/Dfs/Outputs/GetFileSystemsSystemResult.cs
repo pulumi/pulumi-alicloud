@@ -14,67 +14,67 @@ namespace Pulumi.AliCloud.Dfs.Outputs
     public sealed class GetFileSystemsSystemResult
     {
         /// <summary>
-        /// The creation time of the File system.
+        /// (String) The creation time of the File system.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the File system.
+        /// (String) The description of the File system.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the File System.
+        /// (String) The ID of the File System.
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The name of the File system.
+        /// (String) The name of the File system.
         /// </summary>
         public readonly string FileSystemName;
         /// <summary>
-        /// The ID of the File System.
+        /// (String) The ID of the File System.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The number of Mount points.
+        /// (Int) The number of Mount points.
         /// </summary>
         public readonly int MountPointCount;
         /// <summary>
-        /// The number of directories.
+        /// (Int) The number of directories.
         /// </summary>
         public readonly int NumberOfDirectories;
         /// <summary>
-        /// The number of files.
+        /// (Int) The number of files.
         /// </summary>
         public readonly int NumberOfFiles;
         /// <summary>
-        /// The protocol type. Valid values: `HDFS`.
+        /// (String) The protocol type. Valid values: `HDFS`.
         /// </summary>
         public readonly string ProtocolType;
         /// <summary>
-        /// The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+        /// (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
         /// </summary>
         public readonly int ProvisionedThroughputInMiBps;
         /// <summary>
-        /// The capacity budget of the File system.
+        /// (Int) The capacity budget of the File system.
         /// </summary>
         public readonly int SpaceCapacity;
         /// <summary>
-        /// Storage package Id.
+        /// (String) Storage package Id.
         /// </summary>
         public readonly string StoragePackageId;
         /// <summary>
-        /// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+        /// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
         /// </summary>
         public readonly string StorageType;
         /// <summary>
-        /// The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+        /// (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
         /// </summary>
         public readonly string ThroughputMode;
         /// <summary>
-        /// The used space of the File system.
+        /// (Float) The used space of the File system.
         /// </summary>
         public readonly double UsedSpaceSize;
         /// <summary>
-        /// The zone ID of the File system.
+        /// (String) The zone ID of the File system.
         /// </summary>
         public readonly string ZoneId;
 

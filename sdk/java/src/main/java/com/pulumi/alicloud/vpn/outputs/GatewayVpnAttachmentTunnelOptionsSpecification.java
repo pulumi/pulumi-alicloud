@@ -35,7 +35,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
      */
     private @Nullable Boolean enableNatTraversal;
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     private @Nullable String internetIp;
@@ -45,12 +45,12 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
      */
     private @Nullable String role;
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     private @Nullable String state;
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     private @Nullable String status;
@@ -63,7 +63,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
      */
     private @Nullable GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     private @Nullable String tunnelId;
@@ -83,7 +83,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
      */
     private @Nullable GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     private @Nullable String zoneNo;
@@ -113,7 +113,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
         return Optional.ofNullable(this.enableNatTraversal);
     }
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     public Optional<String> internetIp() {
@@ -127,14 +127,14 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
         return Optional.ofNullable(this.role);
     }
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     public Optional<String> state() {
         return Optional.ofNullable(this.state);
     }
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<String> status() {
@@ -151,7 +151,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
         return Optional.ofNullable(this.tunnelBgpConfig);
     }
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     public Optional<String> tunnelId() {
@@ -179,7 +179,7 @@ public final class GatewayVpnAttachmentTunnelOptionsSpecification {
         return Optional.ofNullable(this.tunnelIpsecConfig);
     }
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     public Optional<String> zoneNo() {

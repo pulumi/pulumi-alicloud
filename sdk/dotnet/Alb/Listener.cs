@@ -35,19 +35,6 @@ namespace Pulumi.AliCloud.Alb
     /// 
     ///     var defaultGetResourceGroups = AliCloud.ResourceManager.GetResourceGroups.Invoke();
     /// 
-    ///     var defaultGetInstanceTypes = AliCloud.Ecs.GetInstanceTypes.Invoke(new()
-    ///     {
-    ///         AvailabilityZone = @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///         CpuCoreCount = 1,
-    ///         MemorySize = 2.0,
-    ///     });
-    /// 
-    ///     var defaultGetImages = AliCloud.Ecs.GetImages.Invoke(new()
-    ///     {
-    ///         NameRegex = "^ubuntu_18.*64",
-    ///         Owners = "system",
-    ///     });
-    /// 
     ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
     ///     {
     ///         VpcName = name,
@@ -80,13 +67,6 @@ namespace Pulumi.AliCloud.Alb
     ///             }).Apply(invoke =&gt; invoke.Result),
     ///         }));
     ///     }
-    ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
-    ///     {
-    ///         SecurityGroupName = name,
-    ///         Description = name,
-    ///         VpcId = defaultNetwork.Id,
-    ///     });
-    /// 
     ///     var defaultLoadBalancer = new AliCloud.Alb.LoadBalancer("default", new()
     ///     {
     ///         VpcId = defaultNetwork.Id,
@@ -122,22 +102,10 @@ namespace Pulumi.AliCloud.Alb
     ///         },
     ///     });
     /// 
-    ///     var defaultInstance = new AliCloud.Ecs.Instance("default", new()
-    ///     {
-    ///         AvailabilityZone = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
-    ///         InstanceName = name,
-    ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
-    ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-    ///         SecurityGroups = new[]
-    ///         {
-    ///             defaultSecurityGroup.Id,
-    ///         },
-    ///         VswitchId = defaultSwitch[0].Id,
-    ///     });
-    /// 
     ///     var defaultServerGroup = new AliCloud.Alb.ServerGroup("default", new()
     ///     {
     ///         Protocol = "HTTP",
+    ///         ServerGroupType = "Ip",
     ///         VpcId = defaultNetwork.Id,
     ///         ServerGroupName = name,
     ///         ResourceGroupId = defaultGetResourceGroups.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Groups[0]?.Id),
@@ -173,9 +141,17 @@ namespace Pulumi.AliCloud.Alb
     ///             {
     ///                 Description = name,
     ///                 Port = 80,
-    ///                 ServerId = defaultInstance.Id,
-    ///                 ServerIp = defaultInstance.PrivateIp,
-    ///                 ServerType = "Ecs",
+    ///                 ServerId = Std.Cidrhost.Invoke(new()
+    ///                 {
+    ///                     Input = defaultSwitch[0].CidrBlock,
+    ///                     Host = 2,
+    ///                 }).Apply(invoke =&gt; invoke.Result),
+    ///                 ServerIp = Std.Cidrhost.Invoke(new()
+    ///                 {
+    ///                     Input = defaultSwitch[0].CidrBlock,
+    ///                     Host = 2,
+    ///                 }).Apply(invoke =&gt; invoke.Result),
+    ///                 ServerType = "Ip",
     ///                 Weight = 10,
     ///             },
     ///         },
@@ -237,7 +213,9 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.ListenerAccessLogTracingConfig?> AccessLogTracingConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The configurations of the access control lists (ACLs). See `AclConfig` below for details. **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+        /// The configurations of the access control lists (ACLs). See `AclConfig` below for details.
+        /// 
+        /// &gt; **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
         /// </summary>
         [Output("aclConfig")]
         [Obsolete(@"Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.")]
@@ -274,19 +252,19 @@ namespace Pulumi.AliCloud.Alb
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         /// </summary>
         [Output("gzipEnabled")]
         public Output<bool> GzipEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+        /// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
         /// </summary>
         [Output("http2Enabled")]
         public Output<bool> Http2Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        /// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         /// </summary>
         [Output("idleTimeout")]
         public Output<int> IdleTimeout { get; private set; } = null!;
@@ -304,7 +282,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<int> ListenerPort { get; private set; } = null!;
 
         /// <summary>
-        /// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        /// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         /// </summary>
         [Output("listenerProtocol")]
         public Output<string> ListenerProtocol { get; private set; } = null!;
@@ -322,7 +300,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.ListenerQuicConfig> QuicConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        /// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         /// </summary>
         [Output("requestTimeout")]
         public Output<int> RequestTimeout { get; private set; } = null!;
@@ -334,7 +312,13 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> SecurityPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// The Current IP Address of the Listened State
+        /// The current status of the listener. Supported values:
+        /// - `Provisioning`: Provisioning.
+        /// - `Running`: Running.
+        /// - `Configuring`: Configuring.
+        /// - `Stopped`: Stopped.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -412,7 +396,9 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ListenerAccessLogTracingConfigArgs>? AccessLogTracingConfig { get; set; }
 
         /// <summary>
-        /// The configurations of the access control lists (ACLs). See `AclConfig` below for details. **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+        /// The configurations of the access control lists (ACLs). See `AclConfig` below for details.
+        /// 
+        /// &gt; **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
         /// </summary>
         [Input("aclConfig")]
         [Obsolete(@"Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.")]
@@ -461,19 +447,19 @@ namespace Pulumi.AliCloud.Alb
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         /// </summary>
         [Input("gzipEnabled")]
         public Input<bool>? GzipEnabled { get; set; }
 
         /// <summary>
-        /// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+        /// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
         /// </summary>
         [Input("http2Enabled")]
         public Input<bool>? Http2Enabled { get; set; }
 
         /// <summary>
-        /// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        /// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         /// </summary>
         [Input("idleTimeout")]
         public Input<int>? IdleTimeout { get; set; }
@@ -491,7 +477,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<int> ListenerPort { get; set; } = null!;
 
         /// <summary>
-        /// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        /// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         /// </summary>
         [Input("listenerProtocol", required: true)]
         public Input<string> ListenerProtocol { get; set; } = null!;
@@ -509,7 +495,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ListenerQuicConfigArgs>? QuicConfig { get; set; }
 
         /// <summary>
-        /// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        /// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
@@ -521,7 +507,13 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? SecurityPolicyId { get; set; }
 
         /// <summary>
-        /// The Current IP Address of the Listened State
+        /// The current status of the listener. Supported values:
+        /// - `Provisioning`: Provisioning.
+        /// - `Running`: Running.
+        /// - `Configuring`: Configuring.
+        /// - `Stopped`: Stopped.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -567,7 +559,9 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ListenerAccessLogTracingConfigGetArgs>? AccessLogTracingConfig { get; set; }
 
         /// <summary>
-        /// The configurations of the access control lists (ACLs). See `AclConfig` below for details. **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+        /// The configurations of the access control lists (ACLs). See `AclConfig` below for details.
+        /// 
+        /// &gt; **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
         /// </summary>
         [Input("aclConfig")]
         [Obsolete(@"Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.")]
@@ -616,19 +610,19 @@ namespace Pulumi.AliCloud.Alb
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         /// </summary>
         [Input("gzipEnabled")]
         public Input<bool>? GzipEnabled { get; set; }
 
         /// <summary>
-        /// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+        /// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
         /// </summary>
         [Input("http2Enabled")]
         public Input<bool>? Http2Enabled { get; set; }
 
         /// <summary>
-        /// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        /// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         /// </summary>
         [Input("idleTimeout")]
         public Input<int>? IdleTimeout { get; set; }
@@ -646,7 +640,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<int>? ListenerPort { get; set; }
 
         /// <summary>
-        /// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        /// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         /// </summary>
         [Input("listenerProtocol")]
         public Input<string>? ListenerProtocol { get; set; }
@@ -664,7 +658,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ListenerQuicConfigGetArgs>? QuicConfig { get; set; }
 
         /// <summary>
-        /// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        /// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
@@ -676,7 +670,13 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? SecurityPolicyId { get; set; }
 
         /// <summary>
-        /// The Current IP Address of the Listened State
+        /// The current status of the listener. Supported values:
+        /// - `Provisioning`: Provisioning.
+        /// - `Running`: Running.
+        /// - `Configuring`: Configuring.
+        /// - `Stopped`: Stopped.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

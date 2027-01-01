@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.152.0+.
+// > **NOTE:** Available since v1.152.0+.
 //
 // ## Example Usage
 //
@@ -83,15 +83,19 @@ type GetAccessStrategiesArgs struct {
 type GetAccessStrategiesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id           string                        `pulumi:"id"`
-	Ids          []string                      `pulumi:"ids"`
-	InstanceId   string                        `pulumi:"instanceId"`
-	Lang         *string                       `pulumi:"lang"`
-	NameRegex    *string                       `pulumi:"nameRegex"`
-	Names        []string                      `pulumi:"names"`
-	OutputFile   *string                       `pulumi:"outputFile"`
-	Strategies   []GetAccessStrategiesStrategy `pulumi:"strategies"`
-	StrategyMode string                        `pulumi:"strategyMode"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The Id of the associated instance.
+	InstanceId string  `pulumi:"instanceId"`
+	Lang       *string `pulumi:"lang"`
+	NameRegex  *string `pulumi:"nameRegex"`
+	// (List) A list of Access Strategy names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Alidns Access Strategies.
+	Strategies []GetAccessStrategiesStrategy `pulumi:"strategies"`
+	// (String) The type of the access policy.
+	StrategyMode string `pulumi:"strategyMode"`
 }
 
 func GetAccessStrategiesOutput(ctx *pulumi.Context, args GetAccessStrategiesOutputArgs, opts ...pulumi.InvokeOption) GetAccessStrategiesResultOutput {
@@ -151,6 +155,7 @@ func (o GetAccessStrategiesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The Id of the associated instance.
 func (o GetAccessStrategiesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -163,6 +168,7 @@ func (o GetAccessStrategiesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Access Strategy names.
 func (o GetAccessStrategiesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -171,10 +177,12 @@ func (o GetAccessStrategiesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Alidns Access Strategies.
 func (o GetAccessStrategiesResultOutput) Strategies() GetAccessStrategiesStrategyArrayOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) []GetAccessStrategiesStrategy { return v.Strategies }).(GetAccessStrategiesStrategyArrayOutput)
 }
 
+// (String) The type of the access policy.
 func (o GetAccessStrategiesResultOutput) StrategyMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesResult) string { return v.StrategyMode }).(pulumi.StringOutput)
 }

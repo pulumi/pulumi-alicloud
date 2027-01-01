@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetGreyTagRoutesRoute {
     /**
-     * @return The description of GreyTagRoute.
+     * @return (String) The description of GreyTagRoute.
      * 
      */
     private String description;
@@ -24,12 +24,12 @@ public final class GetGreyTagRoutesRoute {
      */
     private List<GetGreyTagRoutesRouteDubboRule> dubboRules;
     /**
-     * @return The name of GreyTagRoute.
+     * @return (String) The name of GreyTagRoute.
      * 
      */
     private String greyTagRouteName;
     /**
-     * @return The ID of the GreyTagRoute.
+     * @return (String) The ID of the GreyTagRoute.
      * 
      */
     private String id;
@@ -41,7 +41,7 @@ public final class GetGreyTagRoutesRoute {
 
     private GetGreyTagRoutesRoute() {}
     /**
-     * @return The description of GreyTagRoute.
+     * @return (String) The description of GreyTagRoute.
      * 
      */
     public String description() {
@@ -55,14 +55,14 @@ public final class GetGreyTagRoutesRoute {
         return this.dubboRules;
     }
     /**
-     * @return The name of GreyTagRoute.
+     * @return (String) The name of GreyTagRoute.
      * 
      */
     public String greyTagRouteName() {
         return this.greyTagRouteName;
     }
     /**
-     * @return The ID of the GreyTagRoute.
+     * @return (String) The ID of the GreyTagRoute.
      * 
      */
     public String id() {

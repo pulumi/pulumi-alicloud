@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **DEPRECATED:**  This resource has been deprecated from version `1.260.0`.
  * 
- * &gt; **NOTE:** Deprecated since v1.260.0.
+ * &gt; **DEPRECATED:** Deprecated since v1.260.0.
  * 
  * ## Example Usage
  * 

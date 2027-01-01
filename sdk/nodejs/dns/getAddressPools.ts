@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.152.0+.
+ * > **NOTE:** Available since v1.152.0+.
  *
  * ## Example Usage
  *
@@ -81,16 +81,25 @@ export interface GetAddressPoolsResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The id of the instance.
+     */
     readonly instanceId: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Address Pool names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Alidns Address Pools.
+     */
     readonly pools: outputs.dns.GetAddressPoolsPool[];
 }
 /**
  * This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.152.0+.
+ * > **NOTE:** Available since v1.152.0+.
  *
  * ## Example Usage
  *

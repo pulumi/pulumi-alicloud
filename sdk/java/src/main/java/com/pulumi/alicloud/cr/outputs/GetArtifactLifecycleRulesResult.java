@@ -20,18 +20,18 @@ public final class GetArtifactLifecycleRulesResult {
      */
     private String id;
     /**
-     * @return A list of Artifact Lifecycle Rule IDs.
+     * @return (List) A list of Artifact Lifecycle Rule IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     private String instanceId;
     private @Nullable String outputFile;
     /**
-     * @return A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+     * @return A list of Artifact Lifecycle Rule Entries.
      * 
      */
     private List<GetArtifactLifecycleRulesRule> rules;
@@ -45,14 +45,14 @@ public final class GetArtifactLifecycleRulesResult {
         return this.id;
     }
     /**
-     * @return A list of Artifact Lifecycle Rule IDs.
+     * @return (List) A list of Artifact Lifecycle Rule IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     public String instanceId() {
@@ -62,7 +62,7 @@ public final class GetArtifactLifecycleRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+     * @return A list of Artifact Lifecycle Rule Entries.
      * 
      */
     public List<GetArtifactLifecycleRulesRule> rules() {

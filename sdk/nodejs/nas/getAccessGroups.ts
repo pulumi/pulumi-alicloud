@@ -75,7 +75,7 @@ export interface GetAccessGroupsArgs {
      */
     type?: string;
     /**
-     * Specifies whether the time to return is in UTC. Valid values: true and false.
+     * Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
      */
     useutcDateTime?: boolean;
 }
@@ -85,20 +85,20 @@ export interface GetAccessGroupsArgs {
  */
 export interface GetAccessGroupsResult {
     /**
-     * (Available in 1.95.0+) The name of the AccessGroup.
+     * (String, Available in 1.95.0+) The name of the AccessGroup.
      */
     readonly accessGroupName?: string;
     /**
-     * (Available in 1.95.0+) The type of the AccessGroup.
+     * (String, Available in 1.95.0+) The type of the AccessGroup.
      */
     readonly accessGroupType?: string;
     /**
-     * Description of the AccessGroup.
+     * (String) Description of the AccessGroup.
      */
     readonly description?: string;
     readonly fileSystemType?: string;
     /**
-     * A list of AccessGroups. Each element contains the following attributes:
+     * A list of AccessGroups.
      */
     readonly groups: outputs.nas.GetAccessGroupsGroup[];
     /**
@@ -106,17 +106,17 @@ export interface GetAccessGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
+     * (List) A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of AccessGroup names.
+     * (List) A list of AccessGroup names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `accessGroupType` after version 1.95.0.
+     * (String) AccessGroupType of the AccessGroup. It is the same as `accessGroupType` since version 1.95.0.
      *
      * @deprecated Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.
      */
@@ -192,7 +192,7 @@ export interface GetAccessGroupsOutputArgs {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the time to return is in UTC. Valid values: true and false.
+     * Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
      */
     useutcDateTime?: pulumi.Input<boolean | undefined>;
 }

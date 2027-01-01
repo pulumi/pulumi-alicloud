@@ -69,7 +69,7 @@ import (
 type AiTrafficAnalysisStatus struct {
 	pulumi.CustomResourceState
 
-	// Status
+	// Status. Valid values: `Open`, `Close`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -103,12 +103,12 @@ func GetAiTrafficAnalysisStatus(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AiTrafficAnalysisStatus resources.
 type aiTrafficAnalysisStatusState struct {
-	// Status
+	// Status. Valid values: `Open`, `Close`.
 	Status *string `pulumi:"status"`
 }
 
 type AiTrafficAnalysisStatusState struct {
-	// Status
+	// Status. Valid values: `Open`, `Close`.
 	Status pulumi.StringPtrInput
 }
 
@@ -123,13 +123,13 @@ func AiTrafficAnalysisStatusExists(ctx *pulumi.Context,
 }
 
 type aiTrafficAnalysisStatusArgs struct {
-	// Status
+	// Status. Valid values: `Open`, `Close`.
 	Status *string `pulumi:"status"`
 }
 
 // The set of arguments for constructing a AiTrafficAnalysisStatus resource.
 type AiTrafficAnalysisStatusArgs struct {
-	// Status
+	// Status. Valid values: `Open`, `Close`.
 	Status pulumi.StringPtrInput
 }
 
@@ -220,7 +220,7 @@ func (o AiTrafficAnalysisStatusOutput) ToAiTrafficAnalysisStatusOutputWithContex
 	return o
 }
 
-// Status
+// Status. Valid values: `Open`, `Close`.
 func (o AiTrafficAnalysisStatusOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiTrafficAnalysisStatus) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

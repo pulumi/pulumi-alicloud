@@ -5,24 +5,24 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Provides a Lindorm Instance resource.
+ * Provides a Classic Load Balancer (SLB) Forwarding Rule resource.
  *
  * For information about Load Balancer Forwarding Rule and how to use it, see [What is Rule](https://www.alibabacloud.com/help/en/slb/classic-load-balancer/developer-reference/api-slb-2014-05-15-dir-forwarding-rules).
  *
  * > **NOTE:** Available since v1.6.0.
  *
- * A forwarding rule is configured in `HTTP`/`HTTPS` listener and it used to listen a list of backend servers which in one specified virtual backend server group.
+ * A forwarding rule can only be configured on an `HTTP` or `HTTPS` listener and is used to forward requests to the backend servers in a specified virtual backend server group.
  * You can add forwarding rules to a listener to forward requests based on the domain names or the URL in the request.
  *
  * > **NOTE:** One virtual backend server group can be attached in multiple forwarding rules.
  *
  * > **NOTE:** At least one "Domain" or "Url" must be specified when creating a new rule.
  *
- * > **NOTE:** Having the same 'Domain' and 'Url' rule can not be created repeatedly in the one listener.
- *
- * > **NOTE:** Rule only be created in the `HTTP` or `HTTPS` listener.
+ * > **NOTE:** Having the same `Domain` and `Url` rule can not be created repeatedly in the one listener.
  *
  * > **NOTE:** Only rule's virtual server group can be modified.
+ *
+ * > **NOTE:** When creating multiple forwarding rules on the same listener, set a distinct `name` for each rule. The default `tf-slb-rule` can cause a rule name conflict.
  *
  * ## Example Usage
  *
@@ -33,18 +33,7 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const slbRuleName = config.get("slbRuleName") || "terraform-example";
  * const rule = alicloud.getZones({
- *     availableDiskCategory: "cloud_efficiency",
  *     availableResourceCreation: "VSwitch",
- * });
- * const ruleGetInstanceTypes = rule.then(rule => alicloud.ecs.getInstanceTypes({
- *     availabilityZone: rule.zones?.[0]?.id,
- *     cpuCoreCount: 1,
- *     memorySize: 2,
- * }));
- * const ruleGetImages = alicloud.ecs.getImages({
- *     nameRegex: "^ubuntu_18.*64",
- *     mostRecent: true,
- *     owners: "system",
  * });
  * const ruleNetwork = new alicloud.vpc.Network("rule", {
  *     vpcName: slbRuleName,
@@ -55,22 +44,6 @@ import * as utilities from "../utilities";
  *     cidrBlock: "172.16.0.0/16",
  *     zoneId: rule.then(rule => rule.zones?.[0]?.id),
  *     vswitchName: slbRuleName,
- * });
- * const ruleSecurityGroup = new alicloud.ecs.SecurityGroup("rule", {
- *     name: slbRuleName,
- *     vpcId: ruleNetwork.id,
- * });
- * const ruleInstance = new alicloud.ecs.Instance("rule", {
- *     imageId: ruleGetImages.then(ruleGetImages => ruleGetImages.images?.[0]?.id),
- *     instanceType: ruleGetInstanceTypes.then(ruleGetInstanceTypes => ruleGetInstanceTypes.instanceTypes?.[0]?.id),
- *     securityGroups: [ruleSecurityGroup].map(__item => __item.id),
- *     internetChargeType: "PayByTraffic",
- *     internetMaxBandwidthOut: 10,
- *     availabilityZone: rule.then(rule => rule.zones?.[0]?.id),
- *     instanceChargeType: "PostPaid",
- *     systemDiskCategory: "cloud_efficiency",
- *     vswitchId: ruleSwitch.id,
- *     instanceName: slbRuleName,
  * });
  * const ruleApplicationLoadBalancer = new alicloud.slb.ApplicationLoadBalancer("rule", {
  *     loadBalancerName: slbRuleName,
@@ -123,6 +96,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:slb/rule:Rule example <id>
  * ```
+ *
+ * The provider recovers `listenerProtocol` from the rule's listener during import. Configuring the same protocol after import produces no change. Omitting or removing the argument preserves the current listener protocol; changing between `http` and `https` replaces the forwarding rule. If the rule later needs to be replaced while listeners with different protocols use the same `frontendPort`, explicitly configure `listenerProtocol` so that the replacement rule can be created on the intended listener.
  */
 export class Rule extends pulumi.CustomResource {
     /**
@@ -164,11 +139,11 @@ export class Rule extends pulumi.CustomResource {
     }
 
     /**
-     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
      */
     declare public readonly cookie: pulumi.Output<string | undefined>;
     /**
-     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
      */
     declare public readonly cookieTimeout: pulumi.Output<number | undefined>;
     /**
@@ -176,22 +151,26 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly deleteProtectionValidation: pulumi.Output<boolean | undefined>;
     /**
-     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
      * and wildcard characters. The following two domain name formats are supported:
-     * - Standard domain name: www.test.com
-     * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+     * - Standard domain name: `www.test.com`
+     * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
      */
     declare public readonly domain: pulumi.Output<string | undefined>;
     /**
-     * The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+     * The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
      */
     declare public readonly frontendPort: pulumi.Output<number>;
     /**
-     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener's `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener's `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+     *
+     * > **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
      */
     declare public readonly healthCheck: pulumi.Output<string | undefined>;
     /**
-     * Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+     * Port used for health check. For an active rule-level health check (`listenerSync = "off"` and `healthCheck = "on"`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+     *
+     * > **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
      */
     declare public readonly healthCheckConnectPort: pulumi.Output<number>;
     /**
@@ -203,21 +182,25 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly healthCheckHttpCode: pulumi.Output<string | undefined>;
     /**
-     * Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+     * Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
      */
     declare public readonly healthCheckInterval: pulumi.Output<number | undefined>;
     /**
-     * Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` < `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+     * Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` < `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
      */
     declare public readonly healthCheckTimeout: pulumi.Output<number | undefined>;
     /**
-     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&’ are allowed.
+     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
      */
     declare public readonly healthCheckUri: pulumi.Output<string | undefined>;
     /**
-     * Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      */
     declare public readonly healthyThreshold: pulumi.Output<number | undefined>;
+    /**
+     * The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+     */
+    declare public readonly listenerProtocol: pulumi.Output<string>;
     /**
      * Indicates whether a forwarding rule inherits the settings of a health check , session persistence, and scheduling algorithm from a listener. Default value: `on`. Valid values: `on` and `off`.
      */
@@ -231,7 +214,9 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+     *
+     * > **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
      */
     declare public readonly scheduler: pulumi.Output<string | undefined>;
     /**
@@ -239,7 +224,9 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly serverGroupId: pulumi.Output<string>;
     /**
-     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+     *
+     * > **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
      */
     declare public readonly stickySession: pulumi.Output<string | undefined>;
     /**
@@ -247,7 +234,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly stickySessionType: pulumi.Output<string | undefined>;
     /**
-     * Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      */
     declare public readonly unhealthyThreshold: pulumi.Output<number | undefined>;
     /**
@@ -281,6 +268,7 @@ export class Rule extends pulumi.CustomResource {
             resourceInputs["healthCheckTimeout"] = state?.healthCheckTimeout;
             resourceInputs["healthCheckUri"] = state?.healthCheckUri;
             resourceInputs["healthyThreshold"] = state?.healthyThreshold;
+            resourceInputs["listenerProtocol"] = state?.listenerProtocol;
             resourceInputs["listenerSync"] = state?.listenerSync;
             resourceInputs["loadBalancerId"] = state?.loadBalancerId;
             resourceInputs["name"] = state?.name;
@@ -314,6 +302,7 @@ export class Rule extends pulumi.CustomResource {
             resourceInputs["healthCheckTimeout"] = args?.healthCheckTimeout;
             resourceInputs["healthCheckUri"] = args?.healthCheckUri;
             resourceInputs["healthyThreshold"] = args?.healthyThreshold;
+            resourceInputs["listenerProtocol"] = args?.listenerProtocol;
             resourceInputs["listenerSync"] = args?.listenerSync;
             resourceInputs["loadBalancerId"] = args?.loadBalancerId;
             resourceInputs["name"] = args?.name;
@@ -334,11 +323,11 @@ export class Rule extends pulumi.CustomResource {
  */
 export interface RuleState {
     /**
-     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
      */
     cookie?: pulumi.Input<string | undefined>;
     /**
-     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
      */
     cookieTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -346,22 +335,26 @@ export interface RuleState {
      */
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
     /**
-     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
      * and wildcard characters. The following two domain name formats are supported:
-     * - Standard domain name: www.test.com
-     * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+     * - Standard domain name: `www.test.com`
+     * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+     * The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
      */
     frontendPort?: pulumi.Input<number | undefined>;
     /**
-     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener's `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener's `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+     *
+     * > **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
      */
     healthCheck?: pulumi.Input<string | undefined>;
     /**
-     * Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+     * Port used for health check. For an active rule-level health check (`listenerSync = "off"` and `healthCheck = "on"`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+     *
+     * > **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
      */
     healthCheckConnectPort?: pulumi.Input<number | undefined>;
     /**
@@ -373,21 +366,25 @@ export interface RuleState {
      */
     healthCheckHttpCode?: pulumi.Input<string | undefined>;
     /**
-     * Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+     * Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
      */
     healthCheckInterval?: pulumi.Input<number | undefined>;
     /**
-     * Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` < `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+     * Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` < `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
      */
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     /**
-     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&’ are allowed.
+     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
      */
     healthCheckUri?: pulumi.Input<string | undefined>;
     /**
-     * Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      */
     healthyThreshold?: pulumi.Input<number | undefined>;
+    /**
+     * The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+     */
+    listenerProtocol?: pulumi.Input<string | undefined>;
     /**
      * Indicates whether a forwarding rule inherits the settings of a health check , session persistence, and scheduling algorithm from a listener. Default value: `on`. Valid values: `on` and `off`.
      */
@@ -401,7 +398,9 @@ export interface RuleState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+     *
+     * > **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
      */
     scheduler?: pulumi.Input<string | undefined>;
     /**
@@ -409,7 +408,9 @@ export interface RuleState {
      */
     serverGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+     *
+     * > **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
      */
     stickySession?: pulumi.Input<string | undefined>;
     /**
@@ -417,7 +418,7 @@ export interface RuleState {
      */
     stickySessionType?: pulumi.Input<string | undefined>;
     /**
-     * Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      */
     unhealthyThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -431,11 +432,11 @@ export interface RuleState {
  */
 export interface RuleArgs {
     /**
-     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+     * The cookie configured on the server. It is mandatory when `stickySession` is `on` and `stickySessionType` is `server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
      */
     cookie?: pulumi.Input<string | undefined>;
     /**
-     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+     * Cookie timeout. It is mandatory when `stickySession` is `on` and `stickySessionType` is `insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
      */
     cookieTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -443,22 +444,26 @@ export interface RuleArgs {
      */
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
     /**
-     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+     * Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `domain` and `url` must be specified.
      * and wildcard characters. The following two domain name formats are supported:
-     * - Standard domain name: www.test.com
-     * - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+     * - Standard domain name: `www.test.com`
+     * - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+     * The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
      */
     frontendPort: pulumi.Input<number>;
     /**
-     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener's `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable health check. Valid values: `on` and `off`. `TCP` and `UDP` listener's `healthCheck` is always `on`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `on`.
+     *
+     * > **NOTE:** `healthCheck` is required and takes effect only when `listenerSync` is set to `off`. When `listenerSync` is `off` and `healthCheck` is `on`, `healthCheckInterval`, `healthCheckTimeout`, `healthyThreshold`, `unhealthyThreshold` and `healthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
      */
     healthCheck?: pulumi.Input<string | undefined>;
     /**
-     * Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+     * Port used for health check. For an active rule-level health check (`listenerSync = "off"` and `healthCheck = "on"`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+     *
+     * > **NOTE:** This argument is also `Computed`. When `healthCheck` is `off`, or the rule inherits the listener settings (the default `listenerSync` is `on`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
      */
     healthCheckConnectPort?: pulumi.Input<number | undefined>;
     /**
@@ -470,21 +475,25 @@ export interface RuleArgs {
      */
     healthCheckHttpCode?: pulumi.Input<string | undefined>;
     /**
-     * Time interval of health checks. It is required when `healthCheck` is `on`. Valid values: [1-50] in seconds. Default value: `2`.
+     * Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
      */
     healthCheckInterval?: pulumi.Input<number | undefined>;
     /**
-     * Maximum timeout of each health check response. It is required when `healthCheck` is `on`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `healthCheckTimeout` < `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
+     * Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `healthCheckTimeout` < `healthCheckInterval`, its will be replaced by `healthCheckInterval`.
      */
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     /**
-     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&’ are allowed.
+     * URI used for health check. When it used to launch TCP listener, `healthCheckType` must be `http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
      */
     healthCheckUri?: pulumi.Input<string | undefined>;
     /**
-     * Threshold determining the result of the health check is success. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      */
     healthyThreshold?: pulumi.Input<number | undefined>;
+    /**
+     * The protocol of the listener on which the forwarding rule is created. Valid values: `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+     */
+    listenerProtocol?: pulumi.Input<string | undefined>;
     /**
      * Indicates whether a forwarding rule inherits the settings of a health check , session persistence, and scheduling algorithm from a listener. Default value: `on`. Valid values: `on` and `off`.
      */
@@ -498,7 +507,9 @@ export interface RuleArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`. **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
+     * Scheduling algorithm. Valid values: `wrr`, `rr` and `wlc`. Default value: `wrr`.
+     *
+     * > **NOTE:** `scheduler` is required and takes effect only when `listenerSync` is set to `off`.
      */
     scheduler?: pulumi.Input<string | undefined>;
     /**
@@ -506,7 +517,9 @@ export interface RuleArgs {
      */
     serverGroupId: pulumi.Input<string>;
     /**
-     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`. **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
+     * Whether to enable session persistence. Valid values: `on` and `off`. Default value: `off`.
+     *
+     * > **NOTE:** `stickySession` is required and takes effect only when `listenerSync` is set to `off`.
      */
     stickySession?: pulumi.Input<string | undefined>;
     /**
@@ -514,7 +527,7 @@ export interface RuleArgs {
      */
     stickySessionType?: pulumi.Input<string | undefined>;
     /**
-     * Threshold determining the result of the health check is fail. It is required when `healthCheck` is `on`. Valid values: [1-10] in seconds. Default value: `3`.
+     * The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `listenerSync` is `off` and `healthCheck` is `on`.
      */
     unhealthyThreshold?: pulumi.Input<number | undefined>;
     /**

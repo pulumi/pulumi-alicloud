@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketLifecycleRule {
     /**
-     * @return Indicate whether the rule is enabled or not.
+     * @return (Bool) Indicate whether the rule is enabled or not.
      * 
      */
     private Boolean enabled;
     /**
-     * @return A list of one element containing expiration attributes of an object. It contains the following attributes:
+     * @return A list of one element containing expiration attributes of an object.
      * 
      */
     private GetBucketsBucketLifecycleRuleExpiration expiration;
     /**
-     * @return Unique ID of the rule.
+     * @return (String) Unique ID of the rule.
      * 
      */
     private String id;
     /**
-     * @return Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+     * @return (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
      * 
      */
     private String prefix;
 
     private GetBucketsBucketLifecycleRule() {}
     /**
-     * @return Indicate whether the rule is enabled or not.
+     * @return (Bool) Indicate whether the rule is enabled or not.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return A list of one element containing expiration attributes of an object. It contains the following attributes:
+     * @return A list of one element containing expiration attributes of an object.
      * 
      */
     public GetBucketsBucketLifecycleRuleExpiration expiration() {
         return this.expiration;
     }
     /**
-     * @return Unique ID of the rule.
+     * @return (String) Unique ID of the rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+     * @return (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
      * 
      */
     public String prefix() {

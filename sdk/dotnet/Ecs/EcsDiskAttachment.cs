@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> DeleteWithInstance { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the cloud disk device.
+        /// (String) The name of the cloud disk device.
         /// </summary>
         [Output("device")]
         public Output<string> Device { get; private set; } = null!;
@@ -271,7 +271,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? DeleteWithInstance { get; set; }
 
         /// <summary>
-        /// The name of the cloud disk device.
+        /// (String) The name of the cloud disk device.
         /// </summary>
         [Input("device")]
         public Input<string>? Device { get; set; }

@@ -200,14 +200,14 @@ public class BasicAccelerateIpEndpointRelation extends com.pulumi.resources.Cust
         return this.endpointId;
     }
     /**
-     * The status of the Basic Accelerate Ip Endpoint Relation.
+     * (String) The status of the Basic Accelerate Ip Endpoint Relation.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Basic Accelerate Ip Endpoint Relation.
+     * @return (String) The status of the Basic Accelerate Ip Endpoint Relation.
      * 
      */
     public Output<String> status() {

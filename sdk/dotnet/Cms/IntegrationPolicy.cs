@@ -92,19 +92,22 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> IntegrationPolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// The policy type.
+        /// The type of the integration policy. Valid values:
+        /// - `CS`: The Container Service clusters. The `EntityGroup` block specifies the cluster to integrate (`ClusterId`).
+        /// - `ECS`: The Elastic Compute Service hosts.
+        /// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
         /// </summary>
         [Output("policyType")]
         public Output<string> PolicyType { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The workspace.
+        /// The ID of the workspace to which the policy belongs, for example the `Id` of an `alicloud.cms.Workspace` resource.
         /// </summary>
         [Output("workspace")]
         public Output<string> Workspace { get; private set; } = null!;
@@ -174,13 +177,16 @@ namespace Pulumi.AliCloud.Cms
         public Input<string> IntegrationPolicyName { get; set; } = null!;
 
         /// <summary>
-        /// The policy type.
+        /// The type of the integration policy. Valid values:
+        /// - `CS`: The Container Service clusters. The `EntityGroup` block specifies the cluster to integrate (`ClusterId`).
+        /// - `ECS`: The Elastic Compute Service hosts.
+        /// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
         /// </summary>
         [Input("policyType", required: true)]
         public Input<string> PolicyType { get; set; } = null!;
 
         /// <summary>
-        /// The workspace.
+        /// The ID of the workspace to which the policy belongs, for example the `Id` of an `alicloud.cms.Workspace` resource.
         /// </summary>
         [Input("workspace", required: true)]
         public Input<string> Workspace { get; set; } = null!;
@@ -212,19 +218,22 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? IntegrationPolicyName { get; set; }
 
         /// <summary>
-        /// The policy type.
+        /// The type of the integration policy. Valid values:
+        /// - `CS`: The Container Service clusters. The `EntityGroup` block specifies the cluster to integrate (`ClusterId`).
+        /// - `ECS`: The Elastic Compute Service hosts.
+        /// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
         /// </summary>
         [Input("policyType")]
         public Input<string>? PolicyType { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The workspace.
+        /// The ID of the workspace to which the policy belongs, for example the `Id` of an `alicloud.cms.Workspace` resource.
         /// </summary>
         [Input("workspace")]
         public Input<string>? Workspace { get; set; }

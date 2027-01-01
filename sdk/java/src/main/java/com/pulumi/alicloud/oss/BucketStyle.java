@@ -104,14 +104,14 @@ public class BucketStyle extends com.pulumi.resources.CustomResource {
         return this.bucket;
     }
     /**
-     * Style category, valid values: image, document, video.
+     * Style category, valid values: `image`, `document`, `video`.
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return Style category, valid values: image, document, video.
+     * @return Style category, valid values: `image`, `document`, `video`.
      * 
      */
     public Output<String> category() {
@@ -132,14 +132,14 @@ public class BucketStyle extends com.pulumi.resources.CustomResource {
         return this.content;
     }
     /**
-     * Image Style Creation Time
+     * (String) Image Style Creation Time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Image Style Creation Time
+     * @return (String) Image Style Creation Time
      * 
      */
     public Output<String> createTime() {

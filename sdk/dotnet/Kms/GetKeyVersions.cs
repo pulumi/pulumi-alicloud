@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; NOTE: Available in v1.85.0+
+        /// &gt; **NOTE:** Available since v1.85.0+
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; NOTE: Available in v1.85.0+
+        /// &gt; **NOTE:** Available since v1.85.0+
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; NOTE: Available in v1.85.0+
+        /// &gt; **NOTE:** Available since v1.85.0+
         /// 
         /// ## Example Usage
         /// 
@@ -191,16 +191,16 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of KMS KeyVersion IDs.
+        /// (List) A list of KMS KeyVersion IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// ID of the key.
+        /// (String) ID of the key.
         /// </summary>
         public readonly string KeyId;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of KMS KeyVersions. Each element contains the following attributes:
+        /// A list of KMS KeyVersions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKeyVersionsVersionResult> Versions;
 

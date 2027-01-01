@@ -44,7 +44,7 @@ export interface GetAccountAliasArgs {
  */
 export interface GetAccountAliasResult {
     /**
-     * Alias of the account.
+     * (String) Alias of the account.
      */
     readonly accountAlias: string;
     /**

@@ -13,22 +13,22 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceGroupsGroup {
     /**
-     * @return The ID of the Alibaba Cloud account to which the resource group belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     private String accountId;
     /**
-     * @return The display name of the resource group.
+     * @return (String) The display name of the resource group.
      * 
      */
     private String displayName;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String id;
     /**
-     * @return The unique identifier of the resource group.
+     * @return (String) The unique identifier of the resource group.
      * 
      */
     private String name;
@@ -38,40 +38,42 @@ public final class GetResourceGroupsGroup {
      */
     private List<GetResourceGroupsGroupRegionStatus> regionStatuses;
     /**
-     * @return (Available since v1.114.0) The unique identifier of the resource group.
+     * @return (String, Available since v1.114.0) The unique identifier of the resource group.
      * 
      */
     private String resourceGroupName;
     /**
-     * @return The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+     * @return The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+     * 
+     * &gt; **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
      * 
      */
     private String status;
 
     private GetResourceGroupsGroup() {}
     /**
-     * @return The ID of the Alibaba Cloud account to which the resource group belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The display name of the resource group.
+     * @return (String) The display name of the resource group.
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The unique identifier of the resource group.
+     * @return (String) The unique identifier of the resource group.
      * 
      */
     public String name() {
@@ -85,14 +87,16 @@ public final class GetResourceGroupsGroup {
         return this.regionStatuses;
     }
     /**
-     * @return (Available since v1.114.0) The unique identifier of the resource group.
+     * @return (String, Available since v1.114.0) The unique identifier of the resource group.
      * 
      */
     public String resourceGroupName() {
         return this.resourceGroupName;
     }
     /**
-     * @return The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+     * @return The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+     * 
+     * &gt; **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
      * 
      */
     public String status() {

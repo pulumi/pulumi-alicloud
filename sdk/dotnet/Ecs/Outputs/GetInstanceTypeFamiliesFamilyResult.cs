@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Generation;
         /// <summary>
-        /// ID of the instance type family.
+        /// (String) ID of the instance type family.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Zone to launch the instance.
+        /// (List) A list of Zone to launch the instance.
         /// </summary>
         public readonly ImmutableArray<string> ZoneIds;
 

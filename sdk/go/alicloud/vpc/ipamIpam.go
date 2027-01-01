@@ -75,24 +75,24 @@ import (
 type IpamIpam struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of IPAM.
-	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription pulumi.StringPtrOutput `pulumi:"ipamDescription"`
 	// The name of the resource.
 	IpamName pulumi.StringPtrOutput `pulumi:"ipamName"`
 	// List of IPAM effective regions.
 	OperatingRegionLists pulumi.StringArrayOutput `pulumi:"operatingRegionLists"`
-	// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+	// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 	PrivateDefaultScopeId pulumi.StringOutput `pulumi:"privateDefaultScopeId"`
-	// After an IPAM is created, the public network IPAM is created by default.
+	// (String) After an IPAM is created, the public network IPAM is created by default.
 	PublicDefaultScopeId pulumi.StringOutput `pulumi:"publicDefaultScopeId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -131,48 +131,48 @@ func GetIpamIpam(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IpamIpam resources.
 type ipamIpamState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of IPAM.
-	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription *string `pulumi:"ipamDescription"`
 	// The name of the resource.
 	IpamName *string `pulumi:"ipamName"`
 	// List of IPAM effective regions.
 	OperatingRegionLists []string `pulumi:"operatingRegionLists"`
-	// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+	// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 	PrivateDefaultScopeId *string `pulumi:"privateDefaultScopeId"`
-	// After an IPAM is created, the public network IPAM is created by default.
+	// (String) After an IPAM is created, the public network IPAM is created by default.
 	PublicDefaultScopeId *string `pulumi:"publicDefaultScopeId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type IpamIpamState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The description of IPAM.
-	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription pulumi.StringPtrInput
 	// The name of the resource.
 	IpamName pulumi.StringPtrInput
 	// List of IPAM effective regions.
 	OperatingRegionLists pulumi.StringArrayInput
-	// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+	// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 	PrivateDefaultScopeId pulumi.StringPtrInput
-	// After an IPAM is created, the public network IPAM is created by default.
+	// (String) After an IPAM is created, the public network IPAM is created by default.
 	PublicDefaultScopeId pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -190,7 +190,7 @@ func IpamIpamExists(ctx *pulumi.Context,
 
 type ipamIpamArgs struct {
 	// The description of IPAM.
-	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription *string `pulumi:"ipamDescription"`
 	// The name of the resource.
 	IpamName *string `pulumi:"ipamName"`
@@ -205,7 +205,7 @@ type ipamIpamArgs struct {
 // The set of arguments for constructing a IpamIpam resource.
 type IpamIpamArgs struct {
 	// The description of IPAM.
-	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription pulumi.StringPtrInput
 	// The name of the resource.
 	IpamName pulumi.StringPtrInput
@@ -304,13 +304,13 @@ func (o IpamIpamOutput) ToIpamIpamOutputWithContext(ctx context.Context) IpamIpa
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o IpamIpamOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // The description of IPAM.
-// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 func (o IpamIpamOutput) IpamDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringPtrOutput { return v.IpamDescription }).(pulumi.StringPtrOutput)
 }
@@ -325,17 +325,17 @@ func (o IpamIpamOutput) OperatingRegionLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringArrayOutput { return v.OperatingRegionLists }).(pulumi.StringArrayOutput)
 }
 
-// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 func (o IpamIpamOutput) PrivateDefaultScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringOutput { return v.PrivateDefaultScopeId }).(pulumi.StringOutput)
 }
 
-// After an IPAM is created, the public network IPAM is created by default.
+// (String) After an IPAM is created, the public network IPAM is created by default.
 func (o IpamIpamOutput) PublicDefaultScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringOutput { return v.PublicDefaultScopeId }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o IpamIpamOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -345,7 +345,7 @@ func (o IpamIpamOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o IpamIpamOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpam) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

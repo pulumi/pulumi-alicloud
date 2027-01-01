@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigOpa {
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     private Boolean enabled;
     /**
-     * @return Sidecar injector Pods on the throttle.
+     * @return (String) Sidecar injector Pods on the throttle.
      * 
      */
     private String limitCpu;
     /**
-     * @return The memory limit  of the Sidecar injector Pods.
+     * @return (String) The memory limit  of the Sidecar injector Pods.
      * 
      */
     private String limitMemory;
     /**
-     * @return The log level of the OPA proxy container .
+     * @return (String) The log level of the OPA proxy container .
      * 
      */
     private String logLevel;
     /**
-     * @return The requested cpu the Sidecar injector Pods.
+     * @return (String) The requested cpu the Sidecar injector Pods.
      * 
      */
     private String requestCpu;
     /**
-     * @return The requested memory the Sidecar injector Pods.
+     * @return (String) The requested memory the Sidecar injector Pods.
      * 
      */
     private String requestMemory;
 
     private GetServiceMeshesMeshMeshConfigOpa() {}
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return Sidecar injector Pods on the throttle.
+     * @return (String) Sidecar injector Pods on the throttle.
      * 
      */
     public String limitCpu() {
         return this.limitCpu;
     }
     /**
-     * @return The memory limit  of the Sidecar injector Pods.
+     * @return (String) The memory limit  of the Sidecar injector Pods.
      * 
      */
     public String limitMemory() {
         return this.limitMemory;
     }
     /**
-     * @return The log level of the OPA proxy container .
+     * @return (String) The log level of the OPA proxy container .
      * 
      */
     public String logLevel() {
         return this.logLevel;
     }
     /**
-     * @return The requested cpu the Sidecar injector Pods.
+     * @return (String) The requested cpu the Sidecar injector Pods.
      * 
      */
     public String requestCpu() {
         return this.requestCpu;
     }
     /**
-     * @return The requested memory the Sidecar injector Pods.
+     * @return (String) The requested memory the Sidecar injector Pods.
      * 
      */
     public String requestMemory() {

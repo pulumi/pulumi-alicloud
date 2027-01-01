@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleQueryConfigFilterListResult
     {
         /// <summary>
-        /// APM filter dimension key.
+        /// (String) APM filter dimension key.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The scheduling type.
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Label value.
+        /// (String, Available since 待发布) Label value.
         /// </summary>
         public readonly string Value;
 

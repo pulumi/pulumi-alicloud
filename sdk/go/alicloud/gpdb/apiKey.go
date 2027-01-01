@@ -74,7 +74,7 @@ type ApiKey struct {
 
 	// The description of the API key.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ID of the API key.
+	// (String) The ID of the API key.
 	KeyId pulumi.StringOutput `pulumi:"keyId"`
 	// The name of the API key.
 	KeyName pulumi.StringOutput `pulumi:"keyName"`
@@ -122,7 +122,7 @@ func GetApiKey(ctx *pulumi.Context,
 type apiKeyState struct {
 	// The description of the API key.
 	Description *string `pulumi:"description"`
-	// The ID of the API key.
+	// (String) The ID of the API key.
 	KeyId *string `pulumi:"keyId"`
 	// The name of the API key.
 	KeyName *string `pulumi:"keyName"`
@@ -135,7 +135,7 @@ type apiKeyState struct {
 type ApiKeyState struct {
 	// The description of the API key.
 	Description pulumi.StringPtrInput
-	// The ID of the API key.
+	// (String) The ID of the API key.
 	KeyId pulumi.StringPtrInput
 	// The name of the API key.
 	KeyName pulumi.StringPtrInput
@@ -270,7 +270,7 @@ func (o ApiKeyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the API key.
+// (String) The ID of the API key.
 func (o ApiKeyOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.KeyId }).(pulumi.StringOutput)
 }

@@ -48,7 +48,7 @@ class GetPbrRouteEntriesResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetPbrRouteEntriesEntryResult']:
         """
-        A list of VPN Pbr Route Entries. Each element contains the following attributes:
+        A list of VPN Pbr Route Entries.
         """
         return pulumi.get(self, "entries")
 
@@ -74,7 +74,7 @@ class GetPbrRouteEntriesResult:
     @pulumi.getter(name="vpnGatewayId")
     def vpn_gateway_id(self) -> _builtins.str:
         """
-        The ID of the vpn gateway.
+        (String) The ID of the vpn gateway.
         """
         return pulumi.get(self, "vpn_gateway_id")
 
@@ -97,9 +97,9 @@ def get_pbr_route_entries(ids: Optional[Sequence[_builtins.str]] = None,
                           vpn_gateway_id: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPbrRouteEntriesResult:
     """
-    > **NOTE:** Available in v1.162.0+.
-
     The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.162.0+.
 
     ## Example Usage
 
@@ -135,9 +135,9 @@ def get_pbr_route_entries_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inpu
                                  vpn_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPbrRouteEntriesResult]:
     """
-    > **NOTE:** Available in v1.162.0+.
-
     The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.162.0+.
 
     ## Example Usage
 

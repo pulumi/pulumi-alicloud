@@ -36,6 +36,7 @@ public final class DeliveryChannelResourceChangeDelivery {
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - SLS
      * 
      */
@@ -71,6 +72,7 @@ public final class DeliveryChannelResourceChangeDelivery {
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - SLS
      * 
      */

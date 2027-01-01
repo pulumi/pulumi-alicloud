@@ -16,14 +16,14 @@ public final class RegistryEnterpriseInstanceInstanceEndpointDomainArgs extends 
     public static final RegistryEnterpriseInstanceInstanceEndpointDomainArgs Empty = new RegistryEnterpriseInstanceInstanceEndpointDomainArgs();
 
     /**
-     * Domain
+     * (String) Domain
      * 
      */
     @Import(name="domain")
     private @Nullable Output<String> domain;
 
     /**
-     * @return Domain
+     * @return (String) Domain
      * 
      */
     public Optional<Output<String>> domain() {
@@ -31,14 +31,14 @@ public final class RegistryEnterpriseInstanceInstanceEndpointDomainArgs extends 
     }
 
     /**
-     * Domain Type
+     * (String) Domain Type
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Domain Type
+     * @return (String) Domain Type
      * 
      */
     public Optional<Output<String>> type() {
@@ -71,7 +71,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointDomainArgs extends 
         }
 
         /**
-         * @param domain Domain
+         * @param domain (String) Domain
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointDomainArgs extends 
         }
 
         /**
-         * @param domain Domain
+         * @param domain (String) Domain
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointDomainArgs extends 
         }
 
         /**
-         * @param type Domain Type
+         * @param type (String) Domain Type
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointDomainArgs extends 
         }
 
         /**
-         * @param type Domain Type
+         * @param type (String) Domain Type
          * 
          * @return builder
          * 

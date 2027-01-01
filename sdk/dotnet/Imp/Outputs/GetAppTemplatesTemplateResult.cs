@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Imp.Outputs
     public sealed class GetAppTemplatesTemplateResult
     {
         /// <summary>
-        /// Apply template creator.
+        /// (String) Apply template creator.
         /// </summary>
         public readonly string AppTemplateCreator;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string AppTemplateId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string AppTemplateName;
         /// <summary>
-        /// List of components.
+        /// (List) List of components.
         /// </summary>
         public readonly ImmutableArray<string> ComponentLists;
         /// <summary>
@@ -34,31 +34,31 @@ namespace Pulumi.AliCloud.Imp.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAppTemplatesTemplateConfigListResult> ConfigLists;
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the App Template.
+        /// (String) The ID of the App Template.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+        /// (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
         /// </summary>
         public readonly string IntegrationMode;
         /// <summary>
-        /// Application Template scenario, e-commerce business, classroom classroom.
+        /// (String) Application Template scenario, e-commerce business, classroom classroom.
         /// </summary>
         public readonly string Scene;
         /// <summary>
-        /// SDK information.
+        /// (String) SDK information.
         /// </summary>
         public readonly string SdkInfo;
         /// <summary>
-        /// Model room information.
+        /// (String) Model room information.
         /// </summary>
         public readonly string StandardRoomInfo;
         /// <summary>
-        /// Application template usage status.
+        /// Application template usage status. Valid values: `Attached`, `Unattached`.
         /// </summary>
         public readonly string Status;
 

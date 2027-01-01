@@ -18,6 +18,8 @@ public final class ReadOnlyInstanceParameter {
     /**
      * @return The parameter value.
      * 
+     * &gt; **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance&#39;s parameter &#39;&lt;name&gt;&#39; requires setting &#39;force_restart = true&#39;.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
+     * 
      */
     private String value;
 
@@ -31,6 +33,8 @@ public final class ReadOnlyInstanceParameter {
     }
     /**
      * @return The parameter value.
+     * 
+     * &gt; **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance&#39;s parameter &#39;&lt;name&gt;&#39; requires setting &#39;force_restart = true&#39;.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
      * 
      */
     public String value() {

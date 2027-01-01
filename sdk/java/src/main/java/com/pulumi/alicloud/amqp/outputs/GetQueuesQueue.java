@@ -13,27 +13,27 @@ import java.util.Objects;
 @CustomType
 public final class GetQueuesQueue {
     /**
-     * @return The attributes for the Queue.
+     * @return (Map) The attributes for the Queue.
      * 
      */
     private Map<String,String> attributes;
     /**
-     * @return Specifies whether the Auto Delete attribute is configured.
+     * @return (Bool) Specifies whether the Auto Delete attribute is configured.
      * 
      */
     private Boolean autoDeleteState;
     /**
-     * @return CreateTime.
+     * @return (String) CreateTime.
      * 
      */
     private String createTime;
     /**
-     * @return Specifies whether the queue is an exclusive queue.
+     * @return (Bool) Specifies whether the queue is an exclusive queue.
      * 
      */
     private Boolean exclusiveState;
     /**
-     * @return The ID of the Queue. Its value is same as Queue Name.
+     * @return (String) The ID of the Queue. Its value is same as Queue Name.
      * 
      */
     private String id;
@@ -43,12 +43,12 @@ public final class GetQueuesQueue {
      */
     private String instanceId;
     /**
-     * @return The last consume time.
+     * @return (String) The last consume time.
      * 
      */
     private String lastConsumeTime;
     /**
-     * @return The queue name.
+     * @return (String) The queue name.
      * 
      */
     private String queueName;
@@ -60,35 +60,35 @@ public final class GetQueuesQueue {
 
     private GetQueuesQueue() {}
     /**
-     * @return The attributes for the Queue.
+     * @return (Map) The attributes for the Queue.
      * 
      */
     public Map<String,String> attributes() {
         return this.attributes;
     }
     /**
-     * @return Specifies whether the Auto Delete attribute is configured.
+     * @return (Bool) Specifies whether the Auto Delete attribute is configured.
      * 
      */
     public Boolean autoDeleteState() {
         return this.autoDeleteState;
     }
     /**
-     * @return CreateTime.
+     * @return (String) CreateTime.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Specifies whether the queue is an exclusive queue.
+     * @return (Bool) Specifies whether the queue is an exclusive queue.
      * 
      */
     public Boolean exclusiveState() {
         return this.exclusiveState;
     }
     /**
-     * @return The ID of the Queue. Its value is same as Queue Name.
+     * @return (String) The ID of the Queue. Its value is same as Queue Name.
      * 
      */
     public String id() {
@@ -102,14 +102,14 @@ public final class GetQueuesQueue {
         return this.instanceId;
     }
     /**
-     * @return The last consume time.
+     * @return (String) The last consume time.
      * 
      */
     public String lastConsumeTime() {
         return this.lastConsumeTime;
     }
     /**
-     * @return The queue name.
+     * @return (String) The queue name.
      * 
      */
     public String queueName() {

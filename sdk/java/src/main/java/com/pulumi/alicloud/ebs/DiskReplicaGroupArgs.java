@@ -81,14 +81,14 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether to enable replication time control. Default value: false.
+     * Whether to enable replication time control. Default value: `false`.
      * 
      */
     @Import(name="enableRtc")
     private @Nullable Output<Boolean> enableRtc;
 
     /**
-     * @return Whether to enable replication time control. Default value: false.
+     * @return Whether to enable replication time control. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> enableRtc() {
@@ -96,7 +96,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * . Field &#39;group_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_group_name&#39; instead.
+     * . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
      * 
      * @deprecated Field &#39;group_name&#39; has been deprecated since provider version 1.245.0. New field &#39;disk_replica_group_name&#39; instead.
      * 
@@ -106,7 +106,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> groupName;
 
     /**
-     * @return . Field &#39;group_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_group_name&#39; instead.
+     * @return . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
      * 
      * @deprecated Field &#39;group_name&#39; has been deprecated since provider version 1.245.0. New field &#39;disk_replica_group_name&#39; instead.
      * 
@@ -121,7 +121,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Import(name="oneShot")
@@ -132,7 +132,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> oneShot() {
@@ -170,14 +170,14 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      * 
      */
     @Import(name="reverseReplicate")
     private @Nullable Output<Boolean> reverseReplicate;
 
     /**
-     * @return Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * @return Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      * 
      */
     public Optional<Output<Boolean>> reverseReplicate() {
@@ -231,24 +231,6 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The status of the consistent replication group. Possible values:
-     * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-     * - creating: creating.
-     * - created: created.
-     * - create_failed: creation failed.
-     * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-     * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-     * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-     * - stopping: stopping.
-     * - stopped: stopped.
-     * - stop_failed: Stop failed.
-     * - Failover: failover.
-     * - Failed: failover completed.
-     * - failover_failed: failover failed.
-     * - Reprotection: In reverse copy operation.
-     * - reprotect_failed: reverse replication failed.
-     * - deleting: deleting.
-     * - delete_failed: delete failed.
-     * - deleted: deleted.
      * 
      */
     @Import(name="status")
@@ -256,24 +238,6 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The status of the consistent replication group. Possible values:
-     * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-     * - creating: creating.
-     * - created: created.
-     * - create_failed: creation failed.
-     * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-     * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-     * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-     * - stopping: stopping.
-     * - stopped: stopped.
-     * - stop_failed: Stop failed.
-     * - Failover: failover.
-     * - Failed: failover completed.
-     * - failover_failed: failover failed.
-     * - Reprotection: In reverse copy operation.
-     * - reprotect_failed: reverse replication failed.
-     * - deleting: deleting.
-     * - delete_failed: delete failed.
-     * - deleted: deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -422,7 +386,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enableRtc Whether to enable replication time control. Default value: false.
+         * @param enableRtc Whether to enable replication time control. Default value: `false`.
          * 
          * @return builder
          * 
@@ -433,7 +397,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enableRtc Whether to enable replication time control. Default value: false.
+         * @param enableRtc Whether to enable replication time control. Default value: `false`.
          * 
          * @return builder
          * 
@@ -443,7 +407,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param groupName . Field &#39;group_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_group_name&#39; instead.
+         * @param groupName . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
          * 
          * @return builder
          * 
@@ -457,7 +421,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param groupName . Field &#39;group_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_group_name&#39; instead.
+         * @param groupName . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
          * 
          * @return builder
          * 
@@ -474,7 +438,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
          * - true: Start data synchronization immediately.
          * - false: Data Synchronization starts after the RPO time period.
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 
@@ -489,7 +453,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
          * - true: Start data synchronization immediately.
          * - false: Data Synchronization starts after the RPO time period.
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 
@@ -551,7 +515,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
          * 
          * @return builder
          * 
@@ -562,7 +526,7 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
          * 
          * @return builder
          * 
@@ -636,24 +600,6 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param status The status of the consistent replication group. Possible values:
-         * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-         * - creating: creating.
-         * - created: created.
-         * - create_failed: creation failed.
-         * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-         * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-         * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-         * - stopping: stopping.
-         * - stopped: stopped.
-         * - stop_failed: Stop failed.
-         * - Failover: failover.
-         * - Failed: failover completed.
-         * - failover_failed: failover failed.
-         * - Reprotection: In reverse copy operation.
-         * - reprotect_failed: reverse replication failed.
-         * - deleting: deleting.
-         * - delete_failed: delete failed.
-         * - deleted: deleted.
          * 
          * @return builder
          * 
@@ -665,24 +611,6 @@ public final class DiskReplicaGroupArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param status The status of the consistent replication group. Possible values:
-         * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-         * - creating: creating.
-         * - created: created.
-         * - create_failed: creation failed.
-         * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-         * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-         * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-         * - stopping: stopping.
-         * - stopped: stopped.
-         * - stop_failed: Stop failed.
-         * - Failover: failover.
-         * - Failed: failover completed.
-         * - failover_failed: failover failed.
-         * - Reprotection: In reverse copy operation.
-         * - reprotect_failed: reverse replication failed.
-         * - deleting: deleting.
-         * - delete_failed: delete failed.
-         * - deleted: deleted.
          * 
          * @return builder
          * 

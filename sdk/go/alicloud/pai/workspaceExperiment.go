@@ -78,14 +78,16 @@ import (
 type WorkspaceExperiment struct {
 	pulumi.CustomResourceState
 
-	// Experimental Visibility
+	// Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
 	Accessibility pulumi.StringOutput `pulumi:"accessibility"`
 	// ArtifactUri is default OSS storage path of the output of trials in the experiment
 	ArtifactUri pulumi.StringOutput `pulumi:"artifactUri"`
-	// GmtCreateTime is time when this entity is created.
+	// (String) GmtCreateTime is time when this entity is created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Name is the name of the experiment, unique in a namespace
 	ExperimentName pulumi.StringOutput `pulumi:"experimentName"`
+	// Labels are tags of the experiment. See `labels` below.
+	Labels WorkspaceExperimentLabelArrayOutput `pulumi:"labels"`
 	// WorkspaceId is the workspace id which contains the experiment
 	WorkspaceId pulumi.StringOutput `pulumi:"workspaceId"`
 }
@@ -129,27 +131,31 @@ func GetWorkspaceExperiment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WorkspaceExperiment resources.
 type workspaceExperimentState struct {
-	// Experimental Visibility
+	// Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
 	Accessibility *string `pulumi:"accessibility"`
 	// ArtifactUri is default OSS storage path of the output of trials in the experiment
 	ArtifactUri *string `pulumi:"artifactUri"`
-	// GmtCreateTime is time when this entity is created.
+	// (String) GmtCreateTime is time when this entity is created.
 	CreateTime *string `pulumi:"createTime"`
 	// Name is the name of the experiment, unique in a namespace
 	ExperimentName *string `pulumi:"experimentName"`
+	// Labels are tags of the experiment. See `labels` below.
+	Labels []WorkspaceExperimentLabel `pulumi:"labels"`
 	// WorkspaceId is the workspace id which contains the experiment
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 type WorkspaceExperimentState struct {
-	// Experimental Visibility
+	// Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
 	Accessibility pulumi.StringPtrInput
 	// ArtifactUri is default OSS storage path of the output of trials in the experiment
 	ArtifactUri pulumi.StringPtrInput
-	// GmtCreateTime is time when this entity is created.
+	// (String) GmtCreateTime is time when this entity is created.
 	CreateTime pulumi.StringPtrInput
 	// Name is the name of the experiment, unique in a namespace
 	ExperimentName pulumi.StringPtrInput
+	// Labels are tags of the experiment. See `labels` below.
+	Labels WorkspaceExperimentLabelArrayInput
 	// WorkspaceId is the workspace id which contains the experiment
 	WorkspaceId pulumi.StringPtrInput
 }
@@ -165,24 +171,28 @@ func WorkspaceExperimentExists(ctx *pulumi.Context,
 }
 
 type workspaceExperimentArgs struct {
-	// Experimental Visibility
+	// Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
 	Accessibility *string `pulumi:"accessibility"`
 	// ArtifactUri is default OSS storage path of the output of trials in the experiment
 	ArtifactUri string `pulumi:"artifactUri"`
 	// Name is the name of the experiment, unique in a namespace
 	ExperimentName string `pulumi:"experimentName"`
+	// Labels are tags of the experiment. See `labels` below.
+	Labels []WorkspaceExperimentLabel `pulumi:"labels"`
 	// WorkspaceId is the workspace id which contains the experiment
 	WorkspaceId string `pulumi:"workspaceId"`
 }
 
 // The set of arguments for constructing a WorkspaceExperiment resource.
 type WorkspaceExperimentArgs struct {
-	// Experimental Visibility
+	// Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
 	Accessibility pulumi.StringPtrInput
 	// ArtifactUri is default OSS storage path of the output of trials in the experiment
 	ArtifactUri pulumi.StringInput
 	// Name is the name of the experiment, unique in a namespace
 	ExperimentName pulumi.StringInput
+	// Labels are tags of the experiment. See `labels` below.
+	Labels WorkspaceExperimentLabelArrayInput
 	// WorkspaceId is the workspace id which contains the experiment
 	WorkspaceId pulumi.StringInput
 }
@@ -274,7 +284,7 @@ func (o WorkspaceExperimentOutput) ToWorkspaceExperimentOutputWithContext(ctx co
 	return o
 }
 
-// Experimental Visibility
+// Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
 func (o WorkspaceExperimentOutput) Accessibility() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceExperiment) pulumi.StringOutput { return v.Accessibility }).(pulumi.StringOutput)
 }
@@ -284,7 +294,7 @@ func (o WorkspaceExperimentOutput) ArtifactUri() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceExperiment) pulumi.StringOutput { return v.ArtifactUri }).(pulumi.StringOutput)
 }
 
-// GmtCreateTime is time when this entity is created.
+// (String) GmtCreateTime is time when this entity is created.
 func (o WorkspaceExperimentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceExperiment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -292,6 +302,11 @@ func (o WorkspaceExperimentOutput) CreateTime() pulumi.StringOutput {
 // Name is the name of the experiment, unique in a namespace
 func (o WorkspaceExperimentOutput) ExperimentName() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceExperiment) pulumi.StringOutput { return v.ExperimentName }).(pulumi.StringOutput)
+}
+
+// Labels are tags of the experiment. See `labels` below.
+func (o WorkspaceExperimentOutput) Labels() WorkspaceExperimentLabelArrayOutput {
+	return o.ApplyT(func(v *WorkspaceExperiment) WorkspaceExperimentLabelArrayOutput { return v.Labels }).(WorkspaceExperimentLabelArrayOutput)
 }
 
 // WorkspaceId is the workspace id which contains the experiment

@@ -18,7 +18,7 @@ public final class GetNodeClassesClassSupportedEngine {
      */
     private List<GetNodeClassesClassSupportedEngineAvailableResource> availableResources;
     /**
-     * @return In the zone, the database type supports classes in the following available_resources.
+     * @return (String) In the zone, the database type supports classes in the following `availableResources`.
      * 
      */
     private String engine;
@@ -32,7 +32,7 @@ public final class GetNodeClassesClassSupportedEngine {
         return this.availableResources;
     }
     /**
-     * @return In the zone, the database type supports classes in the following available_resources.
+     * @return (String) In the zone, the database type supports classes in the following `availableResources`.
      * 
      */
     public String engine() {

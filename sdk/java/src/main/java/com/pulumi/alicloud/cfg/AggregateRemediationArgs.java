@@ -51,22 +51,22 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      * 
      */
     @Import(name="invokeType", required=true)
     private Output<String> invokeType;
 
     /**
-     * @return Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * @return The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      * 
      */
     public Output<String> invokeType() {
@@ -74,16 +74,14 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+     * The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      * 
      */
     @Import(name="remediationOriginParams", required=true)
     private Output<String> remediationOriginParams;
 
     /**
-     * @return Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+     * @return The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      * 
      */
     public Output<String> remediationOriginParams() {
@@ -127,18 +125,18 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      * 
      */
     @Import(name="remediationType", required=true)
     private Output<String> remediationType;
 
     /**
-     * @return Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * @return Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      * 
      */
     public Output<String> remediationType() {
@@ -222,11 +220,11 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param invokeType Correction of execution mode. Value:
-         * - NON_EXECUTION: Not executed.
-         * - AUTO_EXECUTION: Automatically executed.
-         * - MANUAL_EXECUTION: Execute manually.
-         * - NOT_CONFIG: Not set.
+         * @param invokeType The execution mode of the remediation. Supported values:
+         * - `NON_EXECUTION`: Not executed.
+         * - `AUTO_EXECUTION`: Automatically executed.
+         * - `MANUAL_EXECUTION`: Execute manually.
+         * - `NOT_CONFIG`: Not set.
          * 
          * @return builder
          * 
@@ -237,11 +235,11 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param invokeType Correction of execution mode. Value:
-         * - NON_EXECUTION: Not executed.
-         * - AUTO_EXECUTION: Automatically executed.
-         * - MANUAL_EXECUTION: Execute manually.
-         * - NOT_CONFIG: Not set.
+         * @param invokeType The execution mode of the remediation. Supported values:
+         * - `NON_EXECUTION`: Not executed.
+         * - `AUTO_EXECUTION`: Automatically executed.
+         * - `MANUAL_EXECUTION`: Execute manually.
+         * - `NOT_CONFIG`: Not set.
          * 
          * @return builder
          * 
@@ -251,8 +249,7 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param remediationOriginParams Correct the parameters of the settings.
-         * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+         * @param remediationOriginParams The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
          * 
          * @return builder
          * 
@@ -263,8 +260,7 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param remediationOriginParams Correct the parameters of the settings.
-         * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+         * @param remediationOriginParams The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
          * 
          * @return builder
          * 
@@ -322,9 +318,9 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param remediationType Remediation type. Value:
-         * - OOS: Operation and maintenance orchestration (Template correction).
-         * - FC: Function Compute (custom correction).
+         * @param remediationType Remediation type. Supported values:
+         * - `OOS`: Operation and maintenance orchestration (template correction).
+         * - `FC`: Function Compute (custom correction).
          * 
          * @return builder
          * 
@@ -335,9 +331,9 @@ public final class AggregateRemediationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param remediationType Remediation type. Value:
-         * - OOS: Operation and maintenance orchestration (Template correction).
-         * - FC: Function Compute (custom correction).
+         * @param remediationType Remediation type. Supported values:
+         * - `OOS`: Operation and maintenance orchestration (template correction).
+         * - `FC`: Function Compute (custom correction).
          * 
          * @return builder
          * 

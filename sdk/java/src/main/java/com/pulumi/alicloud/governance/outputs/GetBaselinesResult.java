@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBaselinesResult {
     /**
-     * @return A list of Baseline Entries. Each element contains the following attributes:
+     * @return A list of Baseline Entries.
      * 
      */
     private List<GetBaselinesBaseline> baselines;
@@ -25,13 +25,13 @@ public final class GetBaselinesResult {
      */
     private String id;
     /**
-     * @return A list of Baseline IDs.
+     * @return (List) A list of Baseline IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Baselines.
+     * @return (List) A list of name of Baselines.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetBaselinesResult {
 
     private GetBaselinesResult() {}
     /**
-     * @return A list of Baseline Entries. Each element contains the following attributes:
+     * @return A list of Baseline Entries.
      * 
      */
     public List<GetBaselinesBaseline> baselines() {
@@ -53,7 +53,7 @@ public final class GetBaselinesResult {
         return this.id;
     }
     /**
-     * @return A list of Baseline IDs.
+     * @return (List) A list of Baseline IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetBaselinesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Baselines.
+     * @return (List) A list of name of Baselines.
      * 
      */
     public List<String> names() {

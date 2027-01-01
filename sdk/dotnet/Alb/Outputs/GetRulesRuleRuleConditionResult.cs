@@ -38,11 +38,19 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleConditionQueryStringConfigResult> QueryStringConfigs;
         /// <summary>
+        /// (List, Available since v2.7.0) The configuration of the response header field. See `ResponseHeaderConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetRulesRuleRuleConditionResponseHeaderConfigResult> ResponseHeaderConfigs;
+        /// <summary>
+        /// (List, Available since v2.7.0) The configuration of the response status code. See `ResponseStatusCodeConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetRulesRuleRuleConditionResponseStatusCodeConfigResult> ResponseStatusCodeConfigs;
+        /// <summary>
         /// The Based on source IP traffic matching.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleConditionSourceIpConfigResult> SourceIpConfigs;
         /// <summary>
-        /// The type of the forwarding rule.
+        /// (String) The type of the forwarding rule.
         /// </summary>
         public readonly string Type;
 
@@ -60,6 +68,10 @@ namespace Pulumi.AliCloud.Alb.Outputs
 
             ImmutableArray<Outputs.GetRulesRuleRuleConditionQueryStringConfigResult> queryStringConfigs,
 
+            ImmutableArray<Outputs.GetRulesRuleRuleConditionResponseHeaderConfigResult> responseHeaderConfigs,
+
+            ImmutableArray<Outputs.GetRulesRuleRuleConditionResponseStatusCodeConfigResult> responseStatusCodeConfigs,
+
             ImmutableArray<Outputs.GetRulesRuleRuleConditionSourceIpConfigResult> sourceIpConfigs,
 
             string type)
@@ -70,6 +82,8 @@ namespace Pulumi.AliCloud.Alb.Outputs
             MethodConfigs = methodConfigs;
             PathConfigs = pathConfigs;
             QueryStringConfigs = queryStringConfigs;
+            ResponseHeaderConfigs = responseHeaderConfigs;
+            ResponseStatusCodeConfigs = responseStatusCodeConfigs;
             SourceIpConfigs = sourceIpConfigs;
             Type = type;
         }

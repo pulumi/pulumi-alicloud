@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSnatEntriesEntry {
     /**
-     * @return The ID of the Snat Entry.
+     * @return (String) The ID of the Snat Entry.
      * 
      */
     private String id;
     /**
-     * @return The ID of snat entry.
+     * @return (String) The ID of snat entry.
      * 
      */
     private String snatEntryId;
@@ -48,14 +48,14 @@ public final class GetSnatEntriesEntry {
 
     private GetSnatEntriesEntry() {}
     /**
-     * @return The ID of the Snat Entry.
+     * @return (String) The ID of the Snat Entry.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of snat entry.
+     * @return (String) The ID of snat entry.
      * 
      */
     public String snatEntryId() {

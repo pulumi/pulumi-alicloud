@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         }
 
         /// <summary>
-        /// Whether the RRSA feature has been enabled.
+        /// (Bool) Whether the RRSA feature has been enabled.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

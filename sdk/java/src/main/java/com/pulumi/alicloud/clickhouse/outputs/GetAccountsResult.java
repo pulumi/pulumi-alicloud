@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccountsResult {
     /**
-     * @return A list of Click House Accounts. Each element contains the following attributes:
+     * @return A list of Click House Accounts.
      * 
      */
     private List<GetAccountsAccount> accounts;
     /**
-     * @return The DBCluster id.
+     * @return (String) The DBCluster id.
      * 
      */
     private String dbClusterId;
@@ -32,27 +32,27 @@ public final class GetAccountsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Account names.
+     * @return (List) A list of Account names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
 
     private GetAccountsResult() {}
     /**
-     * @return A list of Click House Accounts. Each element contains the following attributes:
+     * @return A list of Click House Accounts.
      * 
      */
     public List<GetAccountsAccount> accounts() {
         return this.accounts;
     }
     /**
-     * @return The DBCluster id.
+     * @return (String) The DBCluster id.
      * 
      */
     public String dbClusterId() {
@@ -72,7 +72,7 @@ public final class GetAccountsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Account names.
+     * @return (List) A list of Account names.
      * 
      */
     public List<String> names() {
@@ -82,7 +82,7 @@ public final class GetAccountsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

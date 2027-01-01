@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "alicloud:pvtz/endpoint:Endpoint":
 		r = &Endpoint{}
+	case "alicloud:pvtz/inboundEndpoint:InboundEndpoint":
+		r = &InboundEndpoint{}
 	case "alicloud:pvtz/rule:Rule":
 		r = &Rule{}
 	case "alicloud:pvtz/ruleAttachment:RuleAttachment":
@@ -51,6 +53,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"pvtz/endpoint",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"pvtz/inboundEndpoint",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

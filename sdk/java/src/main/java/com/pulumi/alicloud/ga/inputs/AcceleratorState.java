@@ -65,14 +65,18 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     * 
+     * &gt; **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * @return The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     * 
+     * &gt; **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
@@ -99,14 +103,18 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     * 
+     * &gt; **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      * 
      */
     @Import(name="crossBorderMode")
     private @Nullable Output<String> crossBorderMode;
 
     /**
-     * @return The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * @return The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     * 
+     * &gt; **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      * 
      */
     public Optional<Output<String>> crossBorderMode() {
@@ -212,14 +220,18 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     @Import(name="promotionOptionNo")
     private @Nullable Output<String> promotionOptionNo;
 
     /**
-     * @return The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * @return The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     public Optional<Output<String>> promotionOptionNo() {
@@ -248,14 +260,18 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -278,14 +294,14 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the GA instance.
+     * (String) The status of the GA instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the GA instance.
+     * @return (String) The status of the GA instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -412,7 +428,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidth The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+         * @param bandwidth The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+         * 
+         * &gt; **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
          * 
          * @return builder
          * 
@@ -423,7 +441,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidth The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+         * @param bandwidth The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+         * 
+         * &gt; **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
          * 
          * @return builder
          * 
@@ -458,7 +478,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param crossBorderMode The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+         * @param crossBorderMode The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+         * 
+         * &gt; **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
          * 
          * @return builder
          * 
@@ -469,7 +491,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param crossBorderMode The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+         * @param crossBorderMode The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+         * 
+         * &gt; **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
          * 
          * @return builder
          * 
@@ -613,7 +637,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param promotionOptionNo The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+         * @param promotionOptionNo The code of the coupon.
+         * 
+         * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -624,7 +650,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param promotionOptionNo The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+         * @param promotionOptionNo The code of the coupon.
+         * 
+         * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -661,7 +689,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 
@@ -672,7 +702,9 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 
@@ -703,7 +735,7 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the GA instance.
+         * @param status (String) The status of the GA instance.
          * 
          * @return builder
          * 
@@ -714,7 +746,7 @@ public final class AcceleratorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the GA instance.
+         * @param status (String) The status of the GA instance.
          * 
          * @return builder
          * 

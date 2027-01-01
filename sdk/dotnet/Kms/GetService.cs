@@ -14,9 +14,9 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+        /// For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.108.0+
+        /// &gt; **NOTE:** Available since v1.108.0+
         /// 
         /// ## Example Usage
         /// 
@@ -42,9 +42,9 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+        /// For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.108.0+
+        /// &gt; **NOTE:** Available since v1.108.0+
         /// 
         /// ## Example Usage
         /// 
@@ -70,9 +70,9 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+        /// For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.108.0+
+        /// &gt; **NOTE:** Available since v1.108.0+
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetServiceArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the KMS service that means you have read and agreed the [KMS Terms of Service](https://help.aliyun.com/document_detail/125937.html). The service can not closed once it is opened.
         /// </summary>
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetServiceInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the KMS service that means you have read and agreed the [KMS Terms of Service](https://help.aliyun.com/document_detail/125937.html). The service can not closed once it is opened.
         /// </summary>
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

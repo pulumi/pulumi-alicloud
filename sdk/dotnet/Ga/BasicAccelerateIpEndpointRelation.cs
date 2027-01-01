@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> EndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Basic Accelerate Ip Endpoint Relation.
+        /// (String) The status of the Basic Accelerate Ip Endpoint Relation.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? EndpointId { get; set; }
 
         /// <summary>
-        /// The status of the Basic Accelerate Ip Endpoint Relation.
+        /// (String) The status of the Basic Accelerate Ip Endpoint Relation.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

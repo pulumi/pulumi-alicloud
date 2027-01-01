@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionLayerResult
     {
         /// <summary>
-        /// The resource identifier of the layer version.
+        /// (String) The resource identifier of the layer version.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// The size of the layer code package. Unit: bytes.
+        /// (String) The size of the layer code package. Unit: bytes.
         /// </summary>
         public readonly string Size;
 

@@ -113,11 +113,11 @@ export class IntegrationExporter extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * The ID of the Integration Exporter instance.
+     * (Int) The ID of the Integration Exporter instance.
      */
     declare public /*out*/ readonly instanceId: pulumi.Output<number>;
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      */
     declare public readonly integrationType: pulumi.Output<string>;
     /**
@@ -172,11 +172,11 @@ export interface IntegrationExporterState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Integration Exporter instance.
+     * (Int) The ID of the Integration Exporter instance.
      */
     instanceId?: pulumi.Input<number | undefined>;
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      */
     integrationType?: pulumi.Input<string | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface IntegrationExporterArgs {
      */
     clusterId: pulumi.Input<string>;
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      */
     integrationType: pulumi.Input<string>;
     /**

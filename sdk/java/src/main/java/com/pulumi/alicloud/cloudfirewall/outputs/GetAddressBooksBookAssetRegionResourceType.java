@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressBooksBookAssetRegionResourceType {
     /**
-     * @return The region ID of the assets.
+     * @return (String) The region ID of the assets.
      * 
      */
     private String assetRegionId;
@@ -25,7 +25,7 @@ public final class GetAddressBooksBookAssetRegionResourceType {
 
     private GetAddressBooksBookAssetRegionResourceType() {}
     /**
-     * @return The region ID of the assets.
+     * @return (String) The region ID of the assets.
      * 
      */
     public String assetRegionId() {

@@ -118,19 +118,19 @@ export class SslVpnClientCert extends pulumi.CustomResource {
     }
 
     /**
-     * The client ca cert.
+     * (Computed, Sensitive, String) The client ca cert.
      */
     declare public /*out*/ readonly caCert: pulumi.Output<string>;
     /**
-     * The client cert.
+     * (Computed, Sensitive, String) The client cert.
      */
     declare public /*out*/ readonly clientCert: pulumi.Output<string>;
     /**
-     * The vpn client config.
+     * (Computed, Sensitive, String) The vpn client config.
      */
     declare public /*out*/ readonly clientConfig: pulumi.Output<string>;
     /**
-     * The client key.
+     * (Computed, Sensitive, String) The client key.
      */
     declare public /*out*/ readonly clientKey: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export class SslVpnClientCert extends pulumi.CustomResource {
      */
     declare public readonly sslVpnServerId: pulumi.Output<string>;
     /**
-     * The status of the client certificate.
+     * (Computed, String) The status of the client certificate.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -191,19 +191,19 @@ export class SslVpnClientCert extends pulumi.CustomResource {
  */
 export interface SslVpnClientCertState {
     /**
-     * The client ca cert.
+     * (Computed, Sensitive, String) The client ca cert.
      */
     caCert?: pulumi.Input<string | undefined>;
     /**
-     * The client cert.
+     * (Computed, Sensitive, String) The client cert.
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * The vpn client config.
+     * (Computed, Sensitive, String) The vpn client config.
      */
     clientConfig?: pulumi.Input<string | undefined>;
     /**
-     * The client key.
+     * (Computed, Sensitive, String) The client key.
      */
     clientKey?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +215,7 @@ export interface SslVpnClientCertState {
      */
     sslVpnServerId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the client certificate.
+     * (Computed, String) The status of the client certificate.
      */
     status?: pulumi.Input<string | undefined>;
 }

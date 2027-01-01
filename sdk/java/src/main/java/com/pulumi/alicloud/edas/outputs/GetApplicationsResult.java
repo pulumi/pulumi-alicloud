@@ -25,13 +25,13 @@ public final class GetApplicationsResult {
      */
     private String id;
     /**
-     * @return A list of application IDs.
+     * @return (List) A list of application IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of applications names.
+     * @return (List) A list of applications names.
      * 
      */
     private List<String> names;
@@ -53,7 +53,7 @@ public final class GetApplicationsResult {
         return this.id;
     }
     /**
-     * @return A list of application IDs.
+     * @return (List) A list of application IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetApplicationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of applications names.
+     * @return (List) A list of applications names.
      * 
      */
     public List<String> names() {

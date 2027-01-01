@@ -95,7 +95,7 @@ type EditingProject struct {
 	Division pulumi.StringPtrOutput `pulumi:"division"`
 	// The description of the online editing project.
 	EditingProjectName pulumi.StringOutput `pulumi:"editingProjectName"`
-	// The Status of the resource.
+	// (String) The Status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The timeline of the online editing project, in JSON format. For more information about the structure, see [Timeline](https://www.alibabacloud.com/help/en/apsaravideo-for-vod/latest/basic-structures). If you do not specify this parameter, an empty timeline is created and the duration of the online editing project is zero.
 	Timeline pulumi.StringOutput `pulumi:"timeline"`
@@ -142,7 +142,7 @@ type editingProjectState struct {
 	Division *string `pulumi:"division"`
 	// The description of the online editing project.
 	EditingProjectName *string `pulumi:"editingProjectName"`
-	// The Status of the resource.
+	// (String) The Status of the resource.
 	Status *string `pulumi:"status"`
 	// The timeline of the online editing project, in JSON format. For more information about the structure, see [Timeline](https://www.alibabacloud.com/help/en/apsaravideo-for-vod/latest/basic-structures). If you do not specify this parameter, an empty timeline is created and the duration of the online editing project is zero.
 	Timeline *string `pulumi:"timeline"`
@@ -157,7 +157,7 @@ type EditingProjectState struct {
 	Division pulumi.StringPtrInput
 	// The description of the online editing project.
 	EditingProjectName pulumi.StringPtrInput
-	// The Status of the resource.
+	// (String) The Status of the resource.
 	Status pulumi.StringPtrInput
 	// The timeline of the online editing project, in JSON format. For more information about the structure, see [Timeline](https://www.alibabacloud.com/help/en/apsaravideo-for-vod/latest/basic-structures). If you do not specify this parameter, an empty timeline is created and the duration of the online editing project is zero.
 	Timeline pulumi.StringPtrInput
@@ -304,7 +304,7 @@ func (o EditingProjectOutput) EditingProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EditingProject) pulumi.StringOutput { return v.EditingProjectName }).(pulumi.StringOutput)
 }
 
-// The Status of the resource.
+// (String) The Status of the resource.
 func (o EditingProjectOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EditingProject) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

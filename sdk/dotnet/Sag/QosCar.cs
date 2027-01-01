@@ -108,13 +108,13 @@ namespace Pulumi.AliCloud.Sag
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        /// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         /// </summary>
         [Output("percentSourceType")]
         public Output<string?> PercentSourceType { get; private set; } = null!;
 
         /// <summary>
-        /// The priority of the specified stream.
+        /// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         /// </summary>
         [Output("priority")]
         public Output<int> Priority { get; private set; } = null!;
@@ -218,13 +218,13 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        /// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         /// </summary>
         [Input("percentSourceType")]
         public Input<string>? PercentSourceType { get; set; }
 
         /// <summary>
-        /// The priority of the specified stream.
+        /// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         /// </summary>
         [Input("priority", required: true)]
         public Input<int> Priority { get; set; } = null!;
@@ -286,13 +286,13 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        /// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         /// </summary>
         [Input("percentSourceType")]
         public Input<string>? PercentSourceType { get; set; }
 
         /// <summary>
-        /// The priority of the specified stream.
+        /// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }

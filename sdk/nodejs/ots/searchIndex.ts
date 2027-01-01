@@ -13,21 +13,22 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.187.0.
  *
+ * > **NOTE:** The examples use short fixed OTS instance names (`tf-example-ots2`, `tf-example-ots3`) to fit the 16-byte instance name limit. Destroy the instance before running an example again with the same account, or change the name.
+ *
+ * > **NOTE:** The search index API does not return every configured value, so the imported `schema` is a best-effort reconstruction. `store` is returned only when the service keeps it, the default `PrimaryKeySort` sorter is added when the index has no custom sort, and the `mode` of a `FieldSort` sorter cannot be read back. Review the plan after importing and align the configuration with the imported state; the importer only fills `schema` when the state does not have one, and normal refreshes never rewrite the configured schema.
+ *
+ * > **NOTE:** `schema.field_schema` remains a list in configuration, but the Provider ignores only the top-level field order when comparing the enclosing `schema` block. Changing only the field order does not change the index or propose replacement; changing field membership or values still forces replacement. Order normalization changes the hash used to represent the existing `schema` state, so review the first plan after upgrading the Provider before applying it.
+ *
  * ## Example Usage
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
- * import * as random from "@pulumi/random";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
- *     min: 10000,
- *     max: 99999,
- * });
- * const defaultInstance = new alicloud.ots.Instance("default", {
- *     name: `${name}-${_default.result}`,
+ * const _default = new alicloud.ots.Instance("default", {
+ *     name: "tf-example-ots3",
  *     description: name,
  *     accessedBy: "Any",
  *     tags: {
@@ -36,7 +37,7 @@ import * as utilities from "../utilities";
  *     },
  * });
  * const defaultTable = new alicloud.ots.Table("default", {
- *     instanceName: defaultInstance.name,
+ *     instanceName: _default.name,
  *     tableName: "tf_example",
  *     timeToLive: -1,
  *     maxVersion: 1,
@@ -58,7 +59,7 @@ import * as utilities from "../utilities";
  *     ],
  * });
  * const defaultSearchIndex = new alicloud.ots.SearchIndex("default", {
- *     instanceName: defaultInstance.name,
+ *     instanceName: _default.name,
  *     tableName: defaultTable.tableName,
  *     indexName: "example_index",
  *     timeToLive: -1,
@@ -112,6 +113,117 @@ import * as utilities from "../utilities";
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
+ * ### Search Index with Nested, Vector, Date and Virtual Fields
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const _default = new alicloud.ots.Instance("default", {
+ *     name: "tf-example-ots2",
+ *     description: "tf-example-ots2",
+ *     accessedBy: "Any",
+ * });
+ * const defaultTable = new alicloud.ots.Table("default", {
+ *     instanceName: _default.name,
+ *     tableName: "terraform_example_nested",
+ *     primaryKeys: [
+ *         {
+ *             name: "pk1",
+ *             type: "Integer",
+ *         },
+ *         {
+ *             name: "pk2",
+ *             type: "String",
+ *         },
+ *     ],
+ *     definedColumns: [
+ *         {
+ *             name: "vector_col",
+ *             type: "String",
+ *         },
+ *         {
+ *             name: "fuzzy_col",
+ *             type: "String",
+ *         },
+ *         {
+ *             name: "nested_col",
+ *             type: "String",
+ *         },
+ *         {
+ *             name: "date_col",
+ *             type: "String",
+ *         },
+ *     ],
+ *     timeToLive: -1,
+ *     maxVersion: 1,
+ * });
+ * const defaultSearchIndex = new alicloud.ots.SearchIndex("default", {
+ *     instanceName: _default.name,
+ *     tableName: defaultTable.tableName,
+ *     indexName: "terraform_example_nested_index",
+ *     timeToLive: -1,
+ *     schemas: [{
+ *         fieldSchemas: [
+ *             {
+ *                 fieldName: "vector_col",
+ *                 fieldType: "Vector",
+ *                 vectorOptions: {
+ *                     dataType: "float32",
+ *                     dimension: 4,
+ *                     metricType: "cosine",
+ *                 },
+ *             },
+ *             {
+ *                 fieldName: "fuzzy_col",
+ *                 fieldType: "FuzzyKeyword",
+ *             },
+ *             {
+ *                 fieldName: "nested_col",
+ *                 fieldType: "Nested",
+ *                 subFieldSchemas: [
+ *                     {
+ *                         fieldName: "nested_long",
+ *                         fieldType: "Long",
+ *                         enableSortAndAgg: true,
+ *                     },
+ *                     {
+ *                         fieldName: "nested_text",
+ *                         fieldType: "Text",
+ *                         analyzer: "SingleWord",
+ *                         store: true,
+ *                     },
+ *                     {
+ *                         fieldName: "nested_virtual",
+ *                         fieldType: "Keyword",
+ *                         isVirtualField: true,
+ *                         sourceFieldName: "pk2",
+ *                     },
+ *                 ],
+ *             },
+ *             {
+ *                 fieldName: "date_col",
+ *                 fieldType: "Date",
+ *                 dateFormatLists: [
+ *                     "yyyy-MM-dd HH:mm:ss",
+ *                     "yyyy-MM-dd",
+ *                 ],
+ *             },
+ *             {
+ *                 fieldName: "virtual_keyword",
+ *                 fieldType: "Keyword",
+ *                 isVirtualField: true,
+ *                 sourceFieldName: "pk2",
+ *             },
+ *             {
+ *                 fieldName: "pk2",
+ *                 fieldType: "Text",
+ *             },
+ *         ],
+ *     }],
+ * });
+ * ```
+ *
  * ## Import
  *
  * OTS search index can be imported using id, e.g.
@@ -119,6 +231,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:ots/searchIndex:SearchIndex index1 <instance_name>:<table_name>:<index_name>:<index_type>
  * ```
+ *
+ * The importer reads `schema`, `instanceName`, `tableName`, `indexName` and `timeToLive` from the existing search index.
  */
 export class SearchIndex extends pulumi.CustomResource {
     /**
@@ -160,15 +274,15 @@ export class SearchIndex extends pulumi.CustomResource {
     }
 
     /**
-     * The search index create time.
+     * (Int) The search index create time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
-     * The timestamp for sync phase.
+     * (Int) The timestamp for sync phase.
      */
     declare public /*out*/ readonly currentSyncTimestamp: pulumi.Output<number>;
     /**
-     * The index id of the search index which could not be changed.
+     * (String) The index id of the search index which could not be changed.
      */
     declare public /*out*/ readonly indexId: pulumi.Output<string>;
     /**
@@ -184,7 +298,7 @@ export class SearchIndex extends pulumi.CustomResource {
      */
     declare public readonly schemas: pulumi.Output<outputs.ots.SearchIndexSchema[]>;
     /**
-     * The search index sync phase. possible values: `Full`, `Incr`.
+     * (String) The search index sync phase. possible values: `Full`, `Incr`.
      */
     declare public /*out*/ readonly syncPhase: pulumi.Output<string>;
     /**
@@ -192,7 +306,7 @@ export class SearchIndex extends pulumi.CustomResource {
      */
     declare public readonly tableName: pulumi.Output<string>;
     /**
-     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      */
     declare public readonly timeToLive: pulumi.Output<number | undefined>;
@@ -253,15 +367,15 @@ export class SearchIndex extends pulumi.CustomResource {
  */
 export interface SearchIndexState {
     /**
-     * The search index create time.
+     * (Int) The search index create time.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
-     * The timestamp for sync phase.
+     * (Int) The timestamp for sync phase.
      */
     currentSyncTimestamp?: pulumi.Input<number | undefined>;
     /**
-     * The index id of the search index which could not be changed.
+     * (String) The index id of the search index which could not be changed.
      */
     indexId?: pulumi.Input<string | undefined>;
     /**
@@ -277,7 +391,7 @@ export interface SearchIndexState {
      */
     schemas?: pulumi.Input<pulumi.Input<inputs.ots.SearchIndexSchema>[] | undefined>;
     /**
-     * The search index sync phase. possible values: `Full`, `Incr`.
+     * (String) The search index sync phase. possible values: `Full`, `Incr`.
      */
     syncPhase?: pulumi.Input<string | undefined>;
     /**
@@ -285,7 +399,7 @@ export interface SearchIndexState {
      */
     tableName?: pulumi.Input<string | undefined>;
     /**
-     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      */
     timeToLive?: pulumi.Input<number | undefined>;
@@ -312,7 +426,7 @@ export interface SearchIndexArgs {
      */
     tableName: pulumi.Input<string>;
     /**
-     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      */
     timeToLive?: pulumi.Input<number | undefined>;

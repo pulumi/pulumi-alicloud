@@ -16,14 +16,14 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
     public static final AccessKeyState Empty = new AccessKeyState();
 
     /**
-     * (Available since v1.246.0) The create time of the AccessKey.
+     * (String, Available since v1.246.0) The create time of the AccessKey.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.246.0) The create time of the AccessKey.
+     * @return (String, Available since v1.246.0) The create time of the AccessKey.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+     * (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
      * 
      */
     @Import(name="encryptedSecret")
     private @Nullable Output<String> encryptedSecret;
 
     /**
-     * @return (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+     * @return (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
      * 
      */
     public Optional<Output<String>> encryptedSecret() {
@@ -46,14 +46,14 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+     * (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
      * 
      */
     @Import(name="keyFingerprint")
     private @Nullable Output<String> keyFingerprint;
 
     /**
-     * @return (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+     * @return (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
      * 
      */
     public Optional<Output<String>> keyFingerprint() {
@@ -76,7 +76,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+     * (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
      * If you use this, please protect your backend state file judiciously.
      * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
      * at the cost of preventing the use of the secret key in automation.
@@ -86,7 +86,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> secret;
 
     /**
-     * @return (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+     * @return (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
      * If you use this, please protect your backend state file judiciously.
      * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
      * at the cost of preventing the use of the secret key in automation.
@@ -113,8 +113,8 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      * 
      */
     @Import(name="status")
@@ -122,8 +122,8 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -177,7 +177,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.246.0) The create time of the AccessKey.
+         * @param createTime (String, Available since v1.246.0) The create time of the AccessKey.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.246.0) The create time of the AccessKey.
+         * @param createTime (String, Available since v1.246.0) The create time of the AccessKey.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptedSecret (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+         * @param encryptedSecret (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptedSecret (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+         * @param encryptedSecret (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyFingerprint (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+         * @param keyFingerprint (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyFingerprint (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+         * @param keyFingerprint (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secret (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+         * @param secret (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
          * If you use this, please protect your backend state file judiciously.
          * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
          * at the cost of preventing the use of the secret key in automation.
@@ -275,7 +275,7 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secret (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+         * @param secret (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
          * If you use this, please protect your backend state file judiciously.
          * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
          * at the cost of preventing the use of the secret key in automation.
@@ -310,8 +310,8 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status The status of the AccessKey. Value:
-         * - Active: Activated.
-         * - Inactive: Disabled.
+         * - `Active`: Activated.
+         * - `Inactive`: Disabled.
          * 
          * @return builder
          * 
@@ -323,8 +323,8 @@ public final class AccessKeyState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status The status of the AccessKey. Value:
-         * - Active: Activated.
-         * - Inactive: Disabled.
+         * - `Active`: Activated.
+         * - `Inactive`: Disabled.
          * 
          * @return builder
          * 

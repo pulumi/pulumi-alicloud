@@ -28,7 +28,7 @@ public final class DomainNewSource {
      */
     private @Nullable Integer priority;
     /**
-     * @return The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+     * @return The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
      * 
      */
     private @Nullable String type;
@@ -61,7 +61,7 @@ public final class DomainNewSource {
         return Optional.ofNullable(this.priority);
     }
     /**
-     * @return The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+     * @return The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
      * 
      */
     public Optional<String> type() {

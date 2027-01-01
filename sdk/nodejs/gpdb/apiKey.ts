@@ -85,7 +85,7 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ID of the API key.
+     * (String) The ID of the API key.
      */
     declare public /*out*/ readonly keyId: pulumi.Output<string>;
     /**
@@ -147,7 +147,7 @@ export interface ApiKeyState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the API key.
+     * (String) The ID of the API key.
      */
     keyId?: pulumi.Input<string | undefined>;
     /**

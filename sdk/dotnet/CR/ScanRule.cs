@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.CR
     public partial class ScanRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time
+        /// (Int) Creation time
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -120,13 +120,13 @@ namespace Pulumi.AliCloud.CR
         public Output<string> RuleName { get; private set; } = null!;
 
         /// <summary>
-        /// Rule ID
+        /// (String) Rule ID
         /// </summary>
         [Output("scanRuleId")]
         public Output<string> ScanRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// Scan scope
+        /// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         /// </summary>
         [Output("scanScope")]
         public Output<string> ScanScope { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> ScanType { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger type
+        /// Trigger type. Valid values: `MANUAL`, `AUTO`.
         /// </summary>
         [Output("triggerType")]
         public Output<string> TriggerType { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string> RuleName { get; set; } = null!;
 
         /// <summary>
-        /// Scan scope
+        /// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         /// </summary>
         [Input("scanScope", required: true)]
         public Input<string> ScanScope { get; set; } = null!;
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string> ScanType { get; set; } = null!;
 
         /// <summary>
-        /// Trigger type
+        /// Trigger type. Valid values: `MANUAL`, `AUTO`.
         /// </summary>
         [Input("triggerType", required: true)]
         public Input<string> TriggerType { get; set; } = null!;
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.CR
     public sealed class ScanRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time
+        /// (Int) Creation time
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -322,13 +322,13 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
-        /// Rule ID
+        /// (String) Rule ID
         /// </summary>
         [Input("scanRuleId")]
         public Input<string>? ScanRuleId { get; set; }
 
         /// <summary>
-        /// Scan scope
+        /// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
         /// </summary>
         [Input("scanScope")]
         public Input<string>? ScanScope { get; set; }
@@ -344,7 +344,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? ScanType { get; set; }
 
         /// <summary>
-        /// Trigger type
+        /// Trigger type. Valid values: `MANUAL`, `AUTO`.
         /// </summary>
         [Input("triggerType")]
         public Input<string>? TriggerType { get; set; }

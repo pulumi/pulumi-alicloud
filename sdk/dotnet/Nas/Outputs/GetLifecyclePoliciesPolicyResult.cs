@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetLifecyclePoliciesPolicyResult
     {
         /// <summary>
-        /// The time when the lifecycle management policy was created.
+        /// (String) The time when the lifecycle management policy was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -22,23 +22,23 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The ID of the Lifecycle Policy. Its value is same as Queue Name.
+        /// (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the lifecycle management policy.
+        /// (String) The name of the lifecycle management policy.
         /// </summary>
         public readonly string LifecyclePolicyName;
         /// <summary>
-        /// The rules in the lifecycle management policy.
+        /// (String) The rules in the lifecycle management policy.
         /// </summary>
         public readonly string LifecycleRuleName;
         /// <summary>
-        /// The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+        /// (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
         /// </summary>
         public readonly ImmutableArray<string> Paths;
         /// <summary>
-        /// The storage type of the data that is dumped to the IA storage medium.
+        /// (String) The storage type of the data that is dumped to the IA storage medium.
         /// </summary>
         public readonly string StorageType;
 

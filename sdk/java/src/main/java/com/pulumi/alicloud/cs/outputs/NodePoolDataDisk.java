@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodePoolDataDisk {
     /**
-     * @return Whether to automatically mount the data disk. Valid values: true and false.
+     * @return Whether to automatically mount the data disk. Valid values: `true` and `false`.
      * 
      */
     private @Nullable String autoFormat;
@@ -24,7 +24,7 @@ public final class NodePoolDataDisk {
      */
     private @Nullable String autoSnapshotPolicyId;
     /**
-     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
      * 
      */
     private @Nullable Boolean burstingEnabled;
@@ -39,12 +39,12 @@ public final class NodePoolDataDisk {
      */
     private @Nullable String device;
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+     * @return Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
      * 
      */
     private @Nullable String encrypted;
     /**
-     * @return The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+     * @return The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
      * 
      */
     private @Nullable String fileSystem;
@@ -54,12 +54,12 @@ public final class NodePoolDataDisk {
      */
     private @Nullable String kmsKeyId;
     /**
-     * @return The Mount path. Works when autoFormat is true.
+     * @return The Mount path. Works when `autoFormat` is true.
      * 
      */
     private @Nullable String mountTarget;
     /**
-     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
      * 
      */
     private @Nullable String name;
@@ -69,7 +69,7 @@ public final class NodePoolDataDisk {
      */
     private @Nullable String performanceLevel;
     /**
-     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
      * 
      */
     private @Nullable Integer provisionedIops;
@@ -86,7 +86,7 @@ public final class NodePoolDataDisk {
 
     private NodePoolDataDisk() {}
     /**
-     * @return Whether to automatically mount the data disk. Valid values: true and false.
+     * @return Whether to automatically mount the data disk. Valid values: `true` and `false`.
      * 
      */
     public Optional<String> autoFormat() {
@@ -100,7 +100,7 @@ public final class NodePoolDataDisk {
         return Optional.ofNullable(this.autoSnapshotPolicyId);
     }
     /**
-     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
      * 
      */
     public Optional<Boolean> burstingEnabled() {
@@ -121,14 +121,14 @@ public final class NodePoolDataDisk {
         return Optional.ofNullable(this.device);
     }
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+     * @return Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
      * 
      */
     public Optional<String> encrypted() {
         return Optional.ofNullable(this.encrypted);
     }
     /**
-     * @return The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+     * @return The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
      * 
      */
     public Optional<String> fileSystem() {
@@ -142,14 +142,14 @@ public final class NodePoolDataDisk {
         return Optional.ofNullable(this.kmsKeyId);
     }
     /**
-     * @return The Mount path. Works when autoFormat is true.
+     * @return The Mount path. Works when `autoFormat` is true.
      * 
      */
     public Optional<String> mountTarget() {
         return Optional.ofNullable(this.mountTarget);
     }
     /**
-     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
      * 
      */
     public Optional<String> name() {
@@ -163,7 +163,7 @@ public final class NodePoolDataDisk {
         return Optional.ofNullable(this.performanceLevel);
     }
     /**
-     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
      * 
      */
     public Optional<Integer> provisionedIops() {

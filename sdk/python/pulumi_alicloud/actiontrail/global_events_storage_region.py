@@ -23,7 +23,7 @@ class GlobalEventsStorageRegionArgs:
         """
         The set of arguments for constructing a GlobalEventsStorageRegion resource.
 
-        :param pulumi.Input[_builtins.str] storage_region: Global Events Storage Region.
+        :param pulumi.Input[_builtins.str] storage_region: The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         if storage_region is not None:
             pulumi.set(__self__, "storage_region", storage_region)
@@ -32,7 +32,7 @@ class GlobalEventsStorageRegionArgs:
     @pulumi.getter(name="storageRegion")
     def storage_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Global Events Storage Region.
+        The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         return pulumi.get(self, "storage_region")
 
@@ -48,7 +48,7 @@ class _GlobalEventsStorageRegionState:
         """
         Input properties used for looking up and filtering GlobalEventsStorageRegion resources.
 
-        :param pulumi.Input[_builtins.str] storage_region: Global Events Storage Region.
+        :param pulumi.Input[_builtins.str] storage_region: The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         if storage_region is not None:
             pulumi.set(__self__, "storage_region", storage_region)
@@ -57,7 +57,7 @@ class _GlobalEventsStorageRegionState:
     @pulumi.getter(name="storageRegion")
     def storage_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Global Events Storage Region.
+        The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         return pulumi.get(self, "storage_region")
 
@@ -81,6 +81,8 @@ class GlobalEventsStorageRegion(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.201.0.
 
+        > **NOTE:** Before changing the storage region, submit an Alibaba Cloud support ticket to obtain access to the `UpdateGlobalEventsStorageRegion` API. This resource manages an account-level setting. Destroying it only removes it from Terraform state; it does not reset the storage region or restore the previous value. To restore a previous region, configure that value and apply before removing the resource.
+
         ## Example Usage
 
         ```python
@@ -94,12 +96,12 @@ class GlobalEventsStorageRegion(pulumi.CustomResource):
 
         ## Import
 
-        Global events storage region not can be imported.
+        This resource does not support import.
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] storage_region: Global Events Storage Region.
+        :param pulumi.Input[_builtins.str] storage_region: The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         ...
     @overload
@@ -114,6 +116,8 @@ class GlobalEventsStorageRegion(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.201.0.
 
+        > **NOTE:** Before changing the storage region, submit an Alibaba Cloud support ticket to obtain access to the `UpdateGlobalEventsStorageRegion` API. This resource manages an account-level setting. Destroying it only removes it from Terraform state; it does not reset the storage region or restore the previous value. To restore a previous region, configure that value and apply before removing the resource.
+
         ## Example Usage
 
         ```python
@@ -127,7 +131,7 @@ class GlobalEventsStorageRegion(pulumi.CustomResource):
 
         ## Import
 
-        Global events storage region not can be imported.
+        This resource does not support import.
 
 
         :param str resource_name: The name of the resource.
@@ -174,7 +178,7 @@ class GlobalEventsStorageRegion(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] storage_region: Global Events Storage Region.
+        :param pulumi.Input[_builtins.str] storage_region: The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -195,7 +199,7 @@ class GlobalEventsStorageRegion(pulumi.CustomResource):
     @pulumi.getter(name="storageRegion")
     def storage_region(self) -> pulumi.Output[_builtins.str]:
         """
-        Global Events Storage Region.
+        The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         """
         return pulumi.get(self, "storage_region")
 

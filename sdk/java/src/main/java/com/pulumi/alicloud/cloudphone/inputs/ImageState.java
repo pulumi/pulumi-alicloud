@@ -46,14 +46,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the mirror.
+     * (String) The status of the mirror.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the mirror.
+     * @return (String) The status of the mirror.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,7 +129,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the mirror.
+         * @param status (String) The status of the mirror.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the mirror.
+         * @param status (String) The status of the mirror.
          * 
          * @return builder
          * 

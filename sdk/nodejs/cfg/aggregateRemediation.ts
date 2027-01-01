@@ -143,20 +143,19 @@ export class AggregateRemediation extends pulumi.CustomResource {
      */
     declare public readonly configRuleId: pulumi.Output<string>;
     /**
-     * Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      */
     declare public readonly invokeType: pulumi.Output<string>;
     /**
-     * Multi-account remediation ID
+     * (String) Multi-account remediation ID
      */
     declare public /*out*/ readonly remediationId: pulumi.Output<string>;
     /**
-     * Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+     * The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      */
     declare public readonly remediationOriginParams: pulumi.Output<string>;
     /**
@@ -171,9 +170,9 @@ export class AggregateRemediation extends pulumi.CustomResource {
      */
     declare public readonly remediationTemplateId: pulumi.Output<string>;
     /**
-     * Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      */
     declare public readonly remediationType: pulumi.Output<string>;
 
@@ -249,20 +248,19 @@ export interface AggregateRemediationState {
      */
     configRuleId?: pulumi.Input<string | undefined>;
     /**
-     * Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      */
     invokeType?: pulumi.Input<string | undefined>;
     /**
-     * Multi-account remediation ID
+     * (String) Multi-account remediation ID
      */
     remediationId?: pulumi.Input<string | undefined>;
     /**
-     * Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+     * The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      */
     remediationOriginParams?: pulumi.Input<string | undefined>;
     /**
@@ -277,9 +275,9 @@ export interface AggregateRemediationState {
      */
     remediationTemplateId?: pulumi.Input<string | undefined>;
     /**
-     * Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      */
     remediationType?: pulumi.Input<string | undefined>;
 }
@@ -299,16 +297,15 @@ export interface AggregateRemediationArgs {
      */
     configRuleId: pulumi.Input<string>;
     /**
-     * Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      */
     invokeType: pulumi.Input<string>;
     /**
-     * Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+     * The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      */
     remediationOriginParams: pulumi.Input<string>;
     /**
@@ -323,9 +320,9 @@ export interface AggregateRemediationArgs {
      */
     remediationTemplateId: pulumi.Input<string>;
     /**
-     * Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      */
     remediationType: pulumi.Input<string>;
 }

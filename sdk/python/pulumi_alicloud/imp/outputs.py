@@ -27,7 +27,7 @@ class AppTemplateConfigList(dict):
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str key: Configuration item key. Valid values: ["config.appCallbackAuthKey","config.appCallbackUrl","config.callbackClass.live","config.callbackClass.user","config.livePullDomain","config.livePushDomain","config.multipleClientsLogin","config.regionId","config.streamChangeCallbackUrl"].
+        :param _builtins.str key: Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
         :param _builtins.str value: Configuration item content.
                
                > **NOTE:**  By default, the attribute `config_list` will return all of nine keys with empty value. If you want to set one or more of the key's value, you had better also set other keys, otherwise, there will be a diff.
@@ -41,7 +41,7 @@ class AppTemplateConfigList(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        Configuration item key. Valid values: ["config.appCallbackAuthKey","config.appCallbackUrl","config.callbackClass.live","config.callbackClass.user","config.livePullDomain","config.livePushDomain","config.multipleClientsLogin","config.regionId","config.streamChangeCallbackUrl"].
+        Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
         """
         return pulumi.get(self, "key")
 
@@ -72,18 +72,18 @@ class GetAppTemplatesTemplateResult(dict):
                  standard_room_info: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str app_template_creator: Apply template creator.
-        :param _builtins.str app_template_id: The first ID of the resource.
-        :param _builtins.str app_template_name: The name of the resource.
-        :param Sequence[_builtins.str] component_lists: List of components.
+        :param _builtins.str app_template_creator: (String) Apply template creator.
+        :param _builtins.str app_template_id: (String) The first ID of the resource.
+        :param _builtins.str app_template_name: (String) The name of the resource.
+        :param Sequence[_builtins.str] component_lists: (List) List of components.
         :param Sequence['GetAppTemplatesTemplateConfigListArgs'] config_lists: List of config.
-        :param _builtins.str create_time: Creation time.
-        :param _builtins.str id: The ID of the App Template.
-        :param _builtins.str integration_mode: Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
-        :param _builtins.str scene: Application Template scenario, e-commerce business, classroom classroom.
-        :param _builtins.str sdk_info: SDK information.
-        :param _builtins.str standard_room_info: Model room information.
-        :param _builtins.str status: Application template usage status.
+        :param _builtins.str create_time: (String) Creation time.
+        :param _builtins.str id: (String) The ID of the App Template.
+        :param _builtins.str integration_mode: (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+        :param _builtins.str scene: (String) Application Template scenario, e-commerce business, classroom classroom.
+        :param _builtins.str sdk_info: (String) SDK information.
+        :param _builtins.str standard_room_info: (String) Model room information.
+        :param _builtins.str status: Application template usage status. Valid values: `attached`, `unattached`.
         """
         pulumi.set(__self__, "app_template_creator", app_template_creator)
         pulumi.set(__self__, "app_template_id", app_template_id)
@@ -102,7 +102,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="appTemplateCreator")
     def app_template_creator(self) -> _builtins.str:
         """
-        Apply template creator.
+        (String) Apply template creator.
         """
         return pulumi.get(self, "app_template_creator")
 
@@ -110,7 +110,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="appTemplateId")
     def app_template_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "app_template_id")
 
@@ -118,7 +118,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="appTemplateName")
     def app_template_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "app_template_name")
 
@@ -126,7 +126,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="componentLists")
     def component_lists(self) -> Sequence[_builtins.str]:
         """
-        List of components.
+        (List) List of components.
         """
         return pulumi.get(self, "component_lists")
 
@@ -142,7 +142,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -150,7 +150,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the App Template.
+        (String) The ID of the App Template.
         """
         return pulumi.get(self, "id")
 
@@ -158,7 +158,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="integrationMode")
     def integration_mode(self) -> _builtins.str:
         """
-        Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+        (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
         """
         return pulumi.get(self, "integration_mode")
 
@@ -166,7 +166,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter
     def scene(self) -> _builtins.str:
         """
-        Application Template scenario, e-commerce business, classroom classroom.
+        (String) Application Template scenario, e-commerce business, classroom classroom.
         """
         return pulumi.get(self, "scene")
 
@@ -174,7 +174,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="sdkInfo")
     def sdk_info(self) -> _builtins.str:
         """
-        SDK information.
+        (String) SDK information.
         """
         return pulumi.get(self, "sdk_info")
 
@@ -182,7 +182,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter(name="standardRoomInfo")
     def standard_room_info(self) -> _builtins.str:
         """
-        Model room information.
+        (String) Model room information.
         """
         return pulumi.get(self, "standard_room_info")
 
@@ -190,7 +190,7 @@ class GetAppTemplatesTemplateResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Application template usage status.
+        Application template usage status. Valid values: `attached`, `unattached`.
         """
         return pulumi.get(self, "status")
 
@@ -201,8 +201,8 @@ class GetAppTemplatesTemplateConfigListResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: Config key.
-        :param _builtins.str value: Config Value.
+        :param _builtins.str key: (String) Config key.
+        :param _builtins.str value: (String) Config Value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -211,7 +211,7 @@ class GetAppTemplatesTemplateConfigListResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Config key.
+        (String) Config key.
         """
         return pulumi.get(self, "key")
 
@@ -219,7 +219,7 @@ class GetAppTemplatesTemplateConfigListResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Config Value.
+        (String) Config Value.
         """
         return pulumi.get(self, "value")
 

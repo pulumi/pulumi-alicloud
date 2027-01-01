@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.FC
     public partial class V3Trigger : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string?> InvocationRole { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) The last modified time of the trigger
+        /// (String, Available since v1.234.0) The last modified time of the trigger
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -205,25 +205,25 @@ namespace Pulumi.AliCloud.FC
         public Output<string> SourceArn { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the trigger
+        /// (String) The state of the trigger
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Resource identity of the function
+        /// (String, Available since v1.234.0) Resource identity of the function
         /// </summary>
         [Output("targetArn")]
         public Output<string> TargetArn { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger configuration. The configuration varies for different types of triggers.
+        /// The configuration of the trigger, in JSON format. The keys depend on `TriggerType`:
         /// </summary>
         [Output("triggerConfig")]
         public Output<string?> TriggerConfig { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Trigger ID
+        /// (String, Available since v1.234.0) Trigger ID
         /// </summary>
         [Output("triggerId")]
         public Output<string> TriggerId { get; private set; } = null!;
@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> TriggerName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, MnsTopic and eventbridge.
+        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `CdnEvents`, `MnsTopic` and eventbridge.
         /// </summary>
         [Output("triggerType")]
         public Output<string> TriggerType { get; private set; } = null!;
@@ -317,7 +317,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? SourceArn { get; set; }
 
         /// <summary>
-        /// Trigger configuration. The configuration varies for different types of triggers.
+        /// The configuration of the trigger, in JSON format. The keys depend on `TriggerType`:
         /// </summary>
         [Input("triggerConfig")]
         public Input<string>? TriggerConfig { get; set; }
@@ -329,7 +329,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? TriggerName { get; set; }
 
         /// <summary>
-        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, MnsTopic and eventbridge.
+        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `CdnEvents`, `MnsTopic` and eventbridge.
         /// </summary>
         [Input("triggerType", required: true)]
         public Input<string> TriggerType { get; set; } = null!;
@@ -343,7 +343,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3TriggerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -373,7 +373,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? InvocationRole { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) The last modified time of the trigger
+        /// (String, Available since v1.234.0) The last modified time of the trigger
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
@@ -391,25 +391,25 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? SourceArn { get; set; }
 
         /// <summary>
-        /// The state of the trigger
+        /// (String) The state of the trigger
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Resource identity of the function
+        /// (String, Available since v1.234.0) Resource identity of the function
         /// </summary>
         [Input("targetArn")]
         public Input<string>? TargetArn { get; set; }
 
         /// <summary>
-        /// Trigger configuration. The configuration varies for different types of triggers.
+        /// The configuration of the trigger, in JSON format. The keys depend on `TriggerType`:
         /// </summary>
         [Input("triggerConfig")]
         public Input<string>? TriggerConfig { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Trigger ID
+        /// (String, Available since v1.234.0) Trigger ID
         /// </summary>
         [Input("triggerId")]
         public Input<string>? TriggerId { get; set; }
@@ -421,7 +421,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? TriggerName { get; set; }
 
         /// <summary>
-        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, MnsTopic and eventbridge.
+        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `CdnEvents`, `MnsTopic` and eventbridge.
         /// </summary>
         [Input("triggerType")]
         public Input<string>? TriggerType { get; set; }

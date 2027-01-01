@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
     public partial class FirewallRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the firewall rule.
+        /// (String) The ID of the firewall rule.
         /// </summary>
         [Output("firewallRuleId")]
         public Output<string> FirewallRuleId { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
     public sealed class FirewallRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the firewall rule.
+        /// (String) The ID of the firewall rule.
         /// </summary>
         [Input("firewallRuleId")]
         public Input<string>? FirewallRuleId { get; set; }

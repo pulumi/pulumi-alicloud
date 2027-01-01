@@ -82,7 +82,7 @@ import (
 type QuotaAlarm struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The Product Code.
 	ProductCode pulumi.StringOutput `pulumi:"productCode"`
@@ -94,11 +94,9 @@ type QuotaAlarm struct {
 	QuotaDimensions QuotaAlarmQuotaDimensionArrayOutput `pulumi:"quotaDimensions"`
 	// The threshold of Quota Alarm.
 	Threshold pulumi.Float64PtrOutput `pulumi:"threshold"`
-	// The threshold percent of Quota Alarm.
+	// The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
 	ThresholdPercent pulumi.Float64PtrOutput `pulumi:"thresholdPercent"`
-	// Quota alarm type. Value:
-	// - used: Quota used alarm.
-	// - usable: alarm for the remaining available quota.
+	// Quota alarm type. Supported values:
 	ThresholdType pulumi.StringOutput `pulumi:"thresholdType"`
 	// The WebHook of Quota Alarm.
 	WebHook pulumi.StringPtrOutput `pulumi:"webHook"`
@@ -143,7 +141,7 @@ func GetQuotaAlarm(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering QuotaAlarm resources.
 type quotaAlarmState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The Product Code.
 	ProductCode *string `pulumi:"productCode"`
@@ -155,18 +153,16 @@ type quotaAlarmState struct {
 	QuotaDimensions []QuotaAlarmQuotaDimension `pulumi:"quotaDimensions"`
 	// The threshold of Quota Alarm.
 	Threshold *float64 `pulumi:"threshold"`
-	// The threshold percent of Quota Alarm.
+	// The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
 	ThresholdPercent *float64 `pulumi:"thresholdPercent"`
-	// Quota alarm type. Value:
-	// - used: Quota used alarm.
-	// - usable: alarm for the remaining available quota.
+	// Quota alarm type. Supported values:
 	ThresholdType *string `pulumi:"thresholdType"`
 	// The WebHook of Quota Alarm.
 	WebHook *string `pulumi:"webHook"`
 }
 
 type QuotaAlarmState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The Product Code.
 	ProductCode pulumi.StringPtrInput
@@ -178,11 +174,9 @@ type QuotaAlarmState struct {
 	QuotaDimensions QuotaAlarmQuotaDimensionArrayInput
 	// The threshold of Quota Alarm.
 	Threshold pulumi.Float64PtrInput
-	// The threshold percent of Quota Alarm.
+	// The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
 	ThresholdPercent pulumi.Float64PtrInput
-	// Quota alarm type. Value:
-	// - used: Quota used alarm.
-	// - usable: alarm for the remaining available quota.
+	// Quota alarm type. Supported values:
 	ThresholdType pulumi.StringPtrInput
 	// The WebHook of Quota Alarm.
 	WebHook pulumi.StringPtrInput
@@ -209,11 +203,9 @@ type quotaAlarmArgs struct {
 	QuotaDimensions []QuotaAlarmQuotaDimension `pulumi:"quotaDimensions"`
 	// The threshold of Quota Alarm.
 	Threshold *float64 `pulumi:"threshold"`
-	// The threshold percent of Quota Alarm.
+	// The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
 	ThresholdPercent *float64 `pulumi:"thresholdPercent"`
-	// Quota alarm type. Value:
-	// - used: Quota used alarm.
-	// - usable: alarm for the remaining available quota.
+	// Quota alarm type. Supported values:
 	ThresholdType *string `pulumi:"thresholdType"`
 	// The WebHook of Quota Alarm.
 	WebHook *string `pulumi:"webHook"`
@@ -231,11 +223,9 @@ type QuotaAlarmArgs struct {
 	QuotaDimensions QuotaAlarmQuotaDimensionArrayInput
 	// The threshold of Quota Alarm.
 	Threshold pulumi.Float64PtrInput
-	// The threshold percent of Quota Alarm.
+	// The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
 	ThresholdPercent pulumi.Float64PtrInput
-	// Quota alarm type. Value:
-	// - used: Quota used alarm.
-	// - usable: alarm for the remaining available quota.
+	// Quota alarm type. Supported values:
 	ThresholdType pulumi.StringPtrInput
 	// The WebHook of Quota Alarm.
 	WebHook pulumi.StringPtrInput
@@ -328,7 +318,7 @@ func (o QuotaAlarmOutput) ToQuotaAlarmOutputWithContext(ctx context.Context) Quo
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o QuotaAlarmOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *QuotaAlarm) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -358,14 +348,12 @@ func (o QuotaAlarmOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *QuotaAlarm) pulumi.Float64PtrOutput { return v.Threshold }).(pulumi.Float64PtrOutput)
 }
 
-// The threshold percent of Quota Alarm.
+// The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
 func (o QuotaAlarmOutput) ThresholdPercent() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *QuotaAlarm) pulumi.Float64PtrOutput { return v.ThresholdPercent }).(pulumi.Float64PtrOutput)
 }
 
-// Quota alarm type. Value:
-// - used: Quota used alarm.
-// - usable: alarm for the remaining available quota.
+// Quota alarm type. Supported values:
 func (o QuotaAlarmOutput) ThresholdType() pulumi.StringOutput {
 	return o.ApplyT(func(v *QuotaAlarm) pulumi.StringOutput { return v.ThresholdType }).(pulumi.StringOutput)
 }

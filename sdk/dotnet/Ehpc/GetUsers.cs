@@ -667,7 +667,7 @@ namespace Pulumi.AliCloud.Ehpc
     public sealed class GetUsersResult
     {
         /// <summary>
-        /// The cluster ID.
+        /// (String) The cluster ID.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -677,12 +677,12 @@ namespace Pulumi.AliCloud.Ehpc
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of User names.
+        /// (List) A list of User names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Users. Each element contains the following attributes:
+        /// A list of Users.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUsersUserResult> Users;
 

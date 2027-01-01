@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Ram
         public string? PolicyName { get; set; }
 
         /// <summary>
-        /// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `PolicyName` as well.
+        /// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `PolicyName` as well. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("policyType")]
         public string? PolicyType { get; set; }
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `PolicyName` as well.
+        /// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `PolicyName` as well. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("policyType")]
         public Input<string>? PolicyType { get; set; }
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.Ram
     public sealed class GetGroupsResult
     {
         /// <summary>
-        /// A list of groups. Each element contains the following attributes:
+        /// A list of groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupsGroupResult> Groups;
         /// <summary>
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Ram
         public readonly string Id;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ram group names.
+        /// (List) A list of ram group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

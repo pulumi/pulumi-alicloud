@@ -67,6 +67,9 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     readonly descriptionRegex?: string;
+    /**
+     * (List) A list of descriptions of the matched instances.
+     */
     readonly descriptions: string[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -74,12 +77,12 @@ export interface GetInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of apis. Each element contains the following attributes:
+     * A list of apis.
      */
     readonly instances: outputs.bastionhost.GetInstancesInstance[];
     readonly outputFile?: string;
     /**
-     * A map of tags assigned to the bastionhost instance.
+     * (Map) A map of tags assigned to the bastionhost instance.
      */
     readonly tags?: {[key: string]: string};
 }

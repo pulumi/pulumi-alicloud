@@ -46,7 +46,7 @@ class GetKvAccountResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current kv account enable status.
+        (String) The current kv account enable status.
         """
         return pulumi.get(self, "status")
 

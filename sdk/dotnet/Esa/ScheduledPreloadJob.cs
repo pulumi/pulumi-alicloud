@@ -66,13 +66,13 @@ namespace Pulumi.AliCloud.Esa
     public partial class ScheduledPreloadJob : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the task was created.
+        /// (String) The time when the task was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The method to submit the URLs to be prefetched.
+        /// The method to submit the URLs to be prefetched. Valid values: `textBox`, `Oss`.
         /// </summary>
         [Output("insertWay")]
         public Output<string> InsertWay { get; private set; } = null!;
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> OssUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the prefetch task.
+        /// (String) The ID of the prefetch task.
         /// </summary>
         [Output("scheduledPreloadJobId")]
         public Output<string> ScheduledPreloadJobId { get; private set; } = null!;
@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class ScheduledPreloadJobArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The method to submit the URLs to be prefetched.
+        /// The method to submit the URLs to be prefetched. Valid values: `textBox`, `Oss`.
         /// </summary>
         [Input("insertWay", required: true)]
         public Input<string> InsertWay { get; set; } = null!;
@@ -200,13 +200,13 @@ namespace Pulumi.AliCloud.Esa
     public sealed class ScheduledPreloadJobState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the task was created.
+        /// (String) The time when the task was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The method to submit the URLs to be prefetched.
+        /// The method to submit the URLs to be prefetched. Valid values: `textBox`, `Oss`.
         /// </summary>
         [Input("insertWay")]
         public Input<string>? InsertWay { get; set; }
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? OssUrl { get; set; }
 
         /// <summary>
-        /// The ID of the prefetch task.
+        /// (String) The ID of the prefetch task.
         /// </summary>
         [Input("scheduledPreloadJobId")]
         public Input<string>? ScheduledPreloadJobId { get; set; }

@@ -83,6 +83,7 @@ import (
 //	}
 //
 // ```
+//
 // ### Removing adb.Cluster from your configuration
 //
 // The adb.BackupPolicy resource allows you to manage your adb cluster policy, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the cluster policy. You can resume managing the cluster via the adb Console.
@@ -99,11 +100,11 @@ import (
 type BackupPolicy struct {
 	pulumi.CustomResourceState
 
-	// Cluster backup retention days, Fixed for 7 days, not modified.
+	// (String) Cluster backup retention days, Fixed for 7 days, not modified.
 	BackupRetentionPeriod pulumi.StringOutput `pulumi:"backupRetentionPeriod"`
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
-	// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+	// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods pulumi.StringArrayOutput `pulumi:"preferredBackupPeriods"`
 	// ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime pulumi.StringOutput `pulumi:"preferredBackupTime"`
@@ -148,22 +149,22 @@ func GetBackupPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BackupPolicy resources.
 type backupPolicyState struct {
-	// Cluster backup retention days, Fixed for 7 days, not modified.
+	// (String) Cluster backup retention days, Fixed for 7 days, not modified.
 	BackupRetentionPeriod *string `pulumi:"backupRetentionPeriod"`
 	// The Id of cluster that can run database.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+	// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods []string `pulumi:"preferredBackupPeriods"`
 	// ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime *string `pulumi:"preferredBackupTime"`
 }
 
 type BackupPolicyState struct {
-	// Cluster backup retention days, Fixed for 7 days, not modified.
+	// (String) Cluster backup retention days, Fixed for 7 days, not modified.
 	BackupRetentionPeriod pulumi.StringPtrInput
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringPtrInput
-	// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+	// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods pulumi.StringArrayInput
 	// ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime pulumi.StringPtrInput
@@ -182,7 +183,7 @@ func BackupPolicyExists(ctx *pulumi.Context,
 type backupPolicyArgs struct {
 	// The Id of cluster that can run database.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+	// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods []string `pulumi:"preferredBackupPeriods"`
 	// ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime string `pulumi:"preferredBackupTime"`
@@ -192,7 +193,7 @@ type backupPolicyArgs struct {
 type BackupPolicyArgs struct {
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringInput
-	// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+	// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods pulumi.StringArrayInput
 	// ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime pulumi.StringInput
@@ -285,7 +286,7 @@ func (o BackupPolicyOutput) ToBackupPolicyOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Cluster backup retention days, Fixed for 7 days, not modified.
+// (String) Cluster backup retention days, Fixed for 7 days, not modified.
 func (o BackupPolicyOutput) BackupRetentionPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.BackupRetentionPeriod }).(pulumi.StringOutput)
 }
@@ -295,7 +296,7 @@ func (o BackupPolicyOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 func (o BackupPolicyOutput) PreferredBackupPeriods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringArrayOutput { return v.PreferredBackupPeriods }).(pulumi.StringArrayOutput)
 }

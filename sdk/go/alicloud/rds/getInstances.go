@@ -59,9 +59,9 @@ func GetInstances(ctx *pulumi.Context, args *GetInstancesArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getInstances.
 type GetInstancesArgs struct {
-	// `Standard` for standard access mode and `Safe` for high security access mode.
+	// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
 	ConnectionMode *string `pulumi:"connectionMode"`
-	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
 	DbType *string `pulumi:"dbType"`
 	// Default to `false`. Set it to `true` can output parameter template about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
@@ -88,32 +88,32 @@ type GetInstancesArgs struct {
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
-	// `Standard` for standard access mode and `Safe` for high security access mode.
+	// (String) `Standard` for standard access mode and `Safe` for high security access mode.
 	ConnectionMode *string `pulumi:"connectionMode"`
-	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+	// (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
 	DbType        *string `pulumi:"dbType"`
 	EnableDetails *bool   `pulumi:"enableDetails"`
-	// Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+	// (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
 	Engine *string `pulumi:"engine"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of RDS instance IDs.
+	// (List) A list of RDS instance IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of RDS instances. Each element contains the following attributes:
+	// A list of RDS instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of RDS instance names.
+	// (List) A list of RDS instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status     *string           `pulumi:"status"`
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// ID of the VPC the instance belongs to.
+	// (String) ID of the VPC the instance belongs to.
 	VpcId *string `pulumi:"vpcId"`
-	// ID of the vSwitch the instance belongs to.
+	// (String) ID of the vSwitch the instance belongs to.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -124,9 +124,9 @@ func GetInstancesOutput(ctx *pulumi.Context, args GetInstancesOutputArgs, opts .
 
 // A collection of arguments for invoking getInstances.
 type GetInstancesOutputArgs struct {
-	// `Standard` for standard access mode and `Safe` for high security access mode.
+	// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
 	ConnectionMode pulumi.StringPtrInput `pulumi:"connectionMode"`
-	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+	// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
 	DbType pulumi.StringPtrInput `pulumi:"dbType"`
 	// Default to `false`. Set it to `true` can output parameter template about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
@@ -170,12 +170,12 @@ func (o GetInstancesResultOutput) ToGetInstancesResultOutputWithContext(ctx cont
 	return o
 }
 
-// `Standard` for standard access mode and `Safe` for high security access mode.
+// (String) `Standard` for standard access mode and `Safe` for high security access mode.
 func (o GetInstancesResultOutput) ConnectionMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ConnectionMode }).(pulumi.StringPtrOutput)
 }
 
-// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+// (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
 func (o GetInstancesResultOutput) DbType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.DbType }).(pulumi.StringPtrOutput)
 }
@@ -184,7 +184,7 @@ func (o GetInstancesResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+// (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
 func (o GetInstancesResultOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Engine }).(pulumi.StringPtrOutput)
 }
@@ -194,12 +194,12 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of RDS instance IDs.
+// (List) A list of RDS instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of RDS instances. Each element contains the following attributes:
+// A list of RDS instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -208,7 +208,7 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of RDS instance names.
+// (List) A list of RDS instance names.
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -225,7 +225,7 @@ func (o GetInstancesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// Status of the instance.
+// (String) Status of the instance.
 func (o GetInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -238,12 +238,12 @@ func (o GetInstancesResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// ID of the VPC the instance belongs to.
+// (String) ID of the VPC the instance belongs to.
 func (o GetInstancesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the vSwitch the instance belongs to.
+// (String) ID of the vSwitch the instance belongs to.
 func (o GetInstancesResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

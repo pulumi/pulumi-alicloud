@@ -18,7 +18,7 @@ public final class LoadBalancerDeletionProtectionConfig {
      */
     private @Nullable Boolean enabled;
     /**
-     * @return Opening time of the configuration read-only mode.
+     * @return (String) Opening time of the configuration read-only mode.
      * 
      */
     private @Nullable String enabledTime;
@@ -39,7 +39,7 @@ public final class LoadBalancerDeletionProtectionConfig {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return Opening time of the configuration read-only mode.
+     * @return (String) Opening time of the configuration read-only mode.
      * 
      */
     public Optional<String> enabledTime() {

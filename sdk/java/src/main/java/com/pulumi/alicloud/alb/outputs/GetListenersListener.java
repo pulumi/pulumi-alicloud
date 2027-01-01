@@ -20,9 +20,7 @@ import java.util.Objects;
 @CustomType
 public final class GetListenersListener {
     /**
-     * @return Indicates whether the access log has a custom header field. Valid values: true and false. Default value: false.
-     * 
-     * &gt; **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+     * @return (Bool) Indicates whether the access log has a custom header field. Valid values: `true` and `false`. Default value: `false`.
      * 
      */
     private Boolean accessLogRecordCustomizedHeadersEnabled;
@@ -47,39 +45,37 @@ public final class GetListenersListener {
      */
     private List<GetListenersListenerDefaultAction> defaultActions;
     /**
-     * @return Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
+     * @return (Bool) Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
      * 
      */
     private Boolean gzipEnabled;
     /**
-     * @return Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
-     * 
-     * &gt; **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+     * @return (Bool) Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
      * 
      */
     private Boolean http2Enabled;
     /**
-     * @return The ID of the Listener.
+     * @return (String) The ID of the Listener.
      * 
      */
     private String id;
     /**
-     * @return Specify the Connection Idle Timeout Value: `1` to `60`. Unit: Seconds.
+     * @return (Int) Specify the Connection Idle Timeout Value: `1` to `600`. Unit: Seconds.
      * 
      */
     private Integer idleTimeout;
     /**
-     * @return Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
+     * @return (String) Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
      * 
      */
     private String listenerDescription;
     /**
-     * @return on Behalf of the Resource Level Id of the Resources Property Fields.
+     * @return (String) on Behalf of the Resource Level Id of the Resources Property Fields.
      * 
      */
     private String listenerId;
     /**
-     * @return The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
+     * @return (Int) The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
      * 
      */
     private Integer listenerPort;
@@ -89,7 +85,7 @@ public final class GetListenersListener {
      */
     private String listenerProtocol;
     /**
-     * @return The ALB Instance Id.
+     * @return (String) The ALB Instance Id.
      * 
      */
     private String loadBalancerId;
@@ -99,7 +95,7 @@ public final class GetListenersListener {
      */
     private String maxResults;
     /**
-     * @return The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
+     * @return (String) The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
      * 
      */
     private String nextToken;
@@ -109,19 +105,17 @@ public final class GetListenersListener {
      */
     private List<GetListenersListenerQuicConfig> quicConfigs;
     /**
-     * @return The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: 60. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * @return (Int) The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: `60`. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      * 
      */
     private Integer requestTimeout;
     /**
-     * @return Security Policy.
-     * 
-     * &gt; **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+     * @return (String) Security Policy.
      * 
      */
     private String securityPolicyId;
     /**
-     * @return The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+     * @return The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      * 
      */
     private String status;
@@ -133,9 +127,7 @@ public final class GetListenersListener {
 
     private GetListenersListener() {}
     /**
-     * @return Indicates whether the access log has a custom header field. Valid values: true and false. Default value: false.
-     * 
-     * &gt; **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+     * @return (Bool) Indicates whether the access log has a custom header field. Valid values: `true` and `false`. Default value: `false`.
      * 
      */
     public Boolean accessLogRecordCustomizedHeadersEnabled() {
@@ -170,51 +162,49 @@ public final class GetListenersListener {
         return this.defaultActions;
     }
     /**
-     * @return Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
+     * @return (Bool) Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
      * 
      */
     public Boolean gzipEnabled() {
         return this.gzipEnabled;
     }
     /**
-     * @return Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
-     * 
-     * &gt; **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+     * @return (Bool) Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
      * 
      */
     public Boolean http2Enabled() {
         return this.http2Enabled;
     }
     /**
-     * @return The ID of the Listener.
+     * @return (String) The ID of the Listener.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Specify the Connection Idle Timeout Value: `1` to `60`. Unit: Seconds.
+     * @return (Int) Specify the Connection Idle Timeout Value: `1` to `600`. Unit: Seconds.
      * 
      */
     public Integer idleTimeout() {
         return this.idleTimeout;
     }
     /**
-     * @return Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
+     * @return (String) Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
      * 
      */
     public String listenerDescription() {
         return this.listenerDescription;
     }
     /**
-     * @return on Behalf of the Resource Level Id of the Resources Property Fields.
+     * @return (String) on Behalf of the Resource Level Id of the Resources Property Fields.
      * 
      */
     public String listenerId() {
         return this.listenerId;
     }
     /**
-     * @return The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
+     * @return (Int) The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
      * 
      */
     public Integer listenerPort() {
@@ -228,7 +218,7 @@ public final class GetListenersListener {
         return this.listenerProtocol;
     }
     /**
-     * @return The ALB Instance Id.
+     * @return (String) The ALB Instance Id.
      * 
      */
     public String loadBalancerId() {
@@ -242,7 +232,7 @@ public final class GetListenersListener {
         return this.maxResults;
     }
     /**
-     * @return The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
+     * @return (String) The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
      * 
      */
     public String nextToken() {
@@ -256,23 +246,21 @@ public final class GetListenersListener {
         return this.quicConfigs;
     }
     /**
-     * @return The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: 60. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * @return (Int) The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: `60`. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      * 
      */
     public Integer requestTimeout() {
         return this.requestTimeout;
     }
     /**
-     * @return Security Policy.
-     * 
-     * &gt; **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+     * @return (String) Security Policy.
      * 
      */
     public String securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * @return The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+     * @return The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      * 
      */
     public String status() {

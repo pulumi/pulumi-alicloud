@@ -64,7 +64,7 @@ export interface GetAccountsArgs {
  */
 export interface GetAccountsResult {
     /**
-     * A list of accounts. Each element contains the following attributes:
+     * A list of accounts.
      */
     readonly accounts: outputs.resourcemanager.GetAccountsAccount[];
     readonly enableDetails?: boolean;
@@ -75,11 +75,11 @@ export interface GetAccountsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the member.
+     * (String) The status of the member.
      */
     readonly status?: string;
     /**
-     * (Available since v1.259.0) The tags that are added to the member.
+     * (Map, Available since v1.259.0) The tags that are added to the member.
      */
     readonly tags?: {[key: string]: string};
 }

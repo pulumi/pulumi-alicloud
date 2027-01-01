@@ -23,16 +23,12 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
     /**
      * List configurations of field search index. See `fieldSearch` below.
      * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
-     * 
      */
     @Import(name="fieldSearches")
     private @Nullable Output<List<StoreIndexFieldSearchArgs>> fieldSearches;
 
     /**
      * @return List configurations of field search index. See `fieldSearch` below.
-     * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
      * 
      */
     public Optional<Output<List<StoreIndexFieldSearchArgs>>> fieldSearches() {
@@ -55,14 +51,14 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable log reduce. Default to false.
+     * Whether to enable log reduce. Default to `false`.
      * 
      */
     @Import(name="logReduce")
     private @Nullable Output<Boolean> logReduce;
 
     /**
-     * @return Whether to enable log reduce. Default to false.
+     * @return Whether to enable log reduce. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> logReduce() {
@@ -178,8 +174,6 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param fieldSearches List configurations of field search index. See `fieldSearch` below.
          * 
-         * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
-         * 
          * @return builder
          * 
          */
@@ -191,8 +185,6 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param fieldSearches List configurations of field search index. See `fieldSearch` below.
          * 
-         * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
-         * 
          * @return builder
          * 
          */
@@ -202,8 +194,6 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param fieldSearches List configurations of field search index. See `fieldSearch` below.
-         * 
-         * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
          * 
          * @return builder
          * 
@@ -234,7 +224,7 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logReduce Whether to enable log reduce. Default to false.
+         * @param logReduce Whether to enable log reduce. Default to `false`.
          * 
          * @return builder
          * 
@@ -245,7 +235,7 @@ public final class StoreIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logReduce Whether to enable log reduce. Default to false.
+         * @param logReduce Whether to enable log reduce. Default to `false`.
          * 
          * @return builder
          * 

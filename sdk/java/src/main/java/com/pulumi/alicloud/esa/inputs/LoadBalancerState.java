@@ -98,14 +98,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier ID of the load balancer.
+     * (String) The unique identifier ID of the load balancer.
      * 
      */
     @Import(name="loadBalancerId")
     private @Nullable Output<String> loadBalancerId;
 
     /**
-     * @return The unique identifier ID of the load balancer.
+     * @return (String) The unique identifier ID of the load balancer.
      * 
      */
     public Optional<Output<String>> loadBalancerId() {
@@ -218,14 +218,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the load balancer.
+     * (String) The status of the load balancer.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the load balancer.
+     * @return (String) The status of the load balancer.
      * 
      */
     public Optional<Output<String>> status() {
@@ -233,14 +233,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Load balancing policy.
+     * The load balancing policy. Supported values:
      * 
      */
     @Import(name="steeringPolicy")
     private @Nullable Output<String> steeringPolicy;
 
     /**
-     * @return Load balancing policy.
+     * @return The load balancing policy. Supported values:
      * 
      */
     public Optional<Output<String>> steeringPolicy() {
@@ -433,7 +433,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerId The unique identifier ID of the load balancer.
+         * @param loadBalancerId (String) The unique identifier ID of the load balancer.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerId The unique identifier ID of the load balancer.
+         * @param loadBalancerId (String) The unique identifier ID of the load balancer.
          * 
          * @return builder
          * 
@@ -611,7 +611,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the load balancer.
+         * @param status (String) The status of the load balancer.
          * 
          * @return builder
          * 
@@ -622,7 +622,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the load balancer.
+         * @param status (String) The status of the load balancer.
          * 
          * @return builder
          * 
@@ -632,7 +632,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param steeringPolicy Load balancing policy.
+         * @param steeringPolicy The load balancing policy. Supported values:
          * 
          * @return builder
          * 
@@ -643,7 +643,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param steeringPolicy Load balancing policy.
+         * @param steeringPolicy The load balancing policy. Supported values:
          * 
          * @return builder
          * 

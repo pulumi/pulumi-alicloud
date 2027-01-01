@@ -20,15 +20,19 @@ __all__ = ['SharedTargetArgs', 'SharedTarget']
 class SharedTargetArgs:
     def __init__(__self__, *,
                  resource_share_id: pulumi.Input[_builtins.str],
-                 target_id: pulumi.Input[_builtins.str]):
+                 target_id: pulumi.Input[_builtins.str],
+                 wait_for_association: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a SharedTarget resource.
 
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
         :param pulumi.Input[_builtins.str] target_id: The ID of the principal.
+        :param pulumi.Input[_builtins.bool] wait_for_association: Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
         """
         pulumi.set(__self__, "resource_share_id", resource_share_id)
         pulumi.set(__self__, "target_id", target_id)
+        if wait_for_association is not None:
+            pulumi.set(__self__, "wait_for_association", wait_for_association)
 
     @_builtins.property
     @pulumi.getter(name="resourceShareId")
@@ -54,6 +58,18 @@ class SharedTargetArgs:
     def target_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "target_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="waitForAssociation")
+    def wait_for_association(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
+        """
+        return pulumi.get(self, "wait_for_association")
+
+    @wait_for_association.setter
+    def wait_for_association(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "wait_for_association", value)
+
 
 @pulumi.input_type
 class _SharedTargetState:
@@ -61,14 +77,16 @@ class _SharedTargetState:
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_share_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
-                 target_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_association: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering SharedTarget resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.259.0) The time when the association of the entity was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.259.0) The time when the association of the entity was created.
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
-        :param pulumi.Input[_builtins.str] status: The status of shared target.
+        :param pulumi.Input[_builtins.str] status: (String) The status of shared target.
         :param pulumi.Input[_builtins.str] target_id: The ID of the principal.
+        :param pulumi.Input[_builtins.bool] wait_for_association: Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -78,12 +96,14 @@ class _SharedTargetState:
             pulumi.set(__self__, "status", status)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if wait_for_association is not None:
+            pulumi.set(__self__, "wait_for_association", wait_for_association)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.259.0) The time when the association of the entity was created.
+        (String, Available since v1.259.0) The time when the association of the entity was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -107,7 +127,7 @@ class _SharedTargetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of shared target.
+        (String) The status of shared target.
         """
         return pulumi.get(self, "status")
 
@@ -127,6 +147,18 @@ class _SharedTargetState:
     def target_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="waitForAssociation")
+    def wait_for_association(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
+        """
+        return pulumi.get(self, "wait_for_association")
+
+    @wait_for_association.setter
+    def wait_for_association(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "wait_for_association", value)
+
 
 @pulumi.type_token("alicloud:resourcemanager/sharedTarget:SharedTarget")
 class SharedTarget(pulumi.CustomResource):
@@ -136,6 +168,7 @@ class SharedTarget(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  resource_share_id: pulumi.Input[Optional[_builtins.str]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_association: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Provides a Resource Manager Shared Target resource.
@@ -143,6 +176,12 @@ class SharedTarget(pulumi.CustomResource):
         For information about Resource Manager Shared Target and how to use it, see [What is Shared Target](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/developer-reference/api-resourcesharing-2020-01-10-associateresourceshare).
 
         > **NOTE:** Available since v1.111.0.
+
+        > **NOTE:** Cross-site resource sharing is not supported: the owner and the target account must be on the same site (China site or international site), otherwise the association fails with `InvalidTarget.SiteMismatch`.
+
+        > **NOTE:** Do not re-run `pulumi up` after a standalone `resourcemanager.SharedTarget` timed out: Terraform replaces the tainted resource, which resets an already accepted share, and the receiver immediately loses access. Accept the share within the create timeout in parallel, run `terraform untaint` after the acceptance, use `wait_for_association = false`, or use the inline `targets` of `resourcemanager.ResourceShare` instead.
+
+        > **NOTE:** The shared resources such as prefix lists are regional, so both sides must use the same region.
 
         ## Example Usage
 
@@ -182,6 +221,7 @@ class SharedTarget(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
         :param pulumi.Input[_builtins.str] target_id: The ID of the principal.
+        :param pulumi.Input[_builtins.bool] wait_for_association: Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
         """
         ...
     @overload
@@ -195,6 +235,12 @@ class SharedTarget(pulumi.CustomResource):
         For information about Resource Manager Shared Target and how to use it, see [What is Shared Target](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/developer-reference/api-resourcesharing-2020-01-10-associateresourceshare).
 
         > **NOTE:** Available since v1.111.0.
+
+        > **NOTE:** Cross-site resource sharing is not supported: the owner and the target account must be on the same site (China site or international site), otherwise the association fails with `InvalidTarget.SiteMismatch`.
+
+        > **NOTE:** Do not re-run `pulumi up` after a standalone `resourcemanager.SharedTarget` timed out: Terraform replaces the tainted resource, which resets an already accepted share, and the receiver immediately loses access. Accept the share within the create timeout in parallel, run `terraform untaint` after the acceptance, use `wait_for_association = false`, or use the inline `targets` of `resourcemanager.ResourceShare` instead.
+
+        > **NOTE:** The shared resources such as prefix lists are regional, so both sides must use the same region.
 
         ## Example Usage
 
@@ -247,6 +293,7 @@ class SharedTarget(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  resource_share_id: pulumi.Input[Optional[_builtins.str]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_association: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -262,6 +309,7 @@ class SharedTarget(pulumi.CustomResource):
             if target_id is None and not opts.urn:
                 raise TypeError("Missing required property 'target_id'")
             __props__.__dict__["target_id"] = target_id
+            __props__.__dict__["wait_for_association"] = wait_for_association
             __props__.__dict__["create_time"] = None
             __props__.__dict__["status"] = None
         super(SharedTarget, __self__).__init__(
@@ -277,7 +325,8 @@ class SharedTarget(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             resource_share_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
-            target_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'SharedTarget':
+            target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            wait_for_association: pulumi.Input[Optional[_builtins.bool]] = None) -> 'SharedTarget':
         """
         Get an existing SharedTarget resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -285,10 +334,11 @@ class SharedTarget(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.259.0) The time when the association of the entity was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.259.0) The time when the association of the entity was created.
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
-        :param pulumi.Input[_builtins.str] status: The status of shared target.
+        :param pulumi.Input[_builtins.str] status: (String) The status of shared target.
         :param pulumi.Input[_builtins.str] target_id: The ID of the principal.
+        :param pulumi.Input[_builtins.bool] wait_for_association: Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -298,6 +348,7 @@ class SharedTarget(pulumi.CustomResource):
         __props__.__dict__["resource_share_id"] = resource_share_id
         __props__.__dict__["status"] = status
         __props__.__dict__["target_id"] = target_id
+        __props__.__dict__["wait_for_association"] = wait_for_association
         return SharedTarget(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -306,19 +357,21 @@ class SharedTarget(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             resource_share_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
-            target_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            wait_for_association: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createTime"] = create_time
         __props__["resourceShareId"] = resource_share_id
         __props__["status"] = status
         __props__["targetId"] = target_id
+        __props__["waitForAssociation"] = wait_for_association
         return pulumi.runtime.exists_resource(None, 'alicloud:resourcemanager/sharedTarget:SharedTarget', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.259.0) The time when the association of the entity was created.
+        (String, Available since v1.259.0) The time when the association of the entity was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -334,7 +387,7 @@ class SharedTarget(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of shared target.
+        (String) The status of shared target.
         """
         return pulumi.get(self, "status")
 
@@ -345,4 +398,12 @@ class SharedTarget(pulumi.CustomResource):
         The ID of the principal.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="waitForAssociation")
+    def wait_for_association(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `wait_for_association = false` configuration plans the same in-place update instead of a replacement.
+        """
+        return pulumi.get(self, "wait_for_association")
 

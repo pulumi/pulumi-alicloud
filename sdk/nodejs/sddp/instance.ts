@@ -7,9 +7,9 @@ import * as utilities from "../utilities";
 /**
  * Provides a Data Security Center Instance resource.
  *
- * For information about Data Security Center Instance and how to use it, see [What is Instance](https://help.aliyun.com/product/88674.html).
+ * For information about Data Security Center Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/product/88674.html).
  *
- * > **NOTE:** Available in v1.136.0+.
+ * > **NOTE:** Available since v1.136.0.
  *
  * > **NOTE:** The Data Security Center Instance is not support in the international site.
  *
@@ -83,7 +83,7 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * Whether the required RAM authorization is configured.
+     * (Bool) Whether the required RAM authorization is configured.
      */
     declare public /*out*/ readonly authed: pulumi.Output<boolean>;
     /**
@@ -91,11 +91,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly dataphin: pulumi.Output<string | undefined>;
     /**
-     * The dataphin count. Valid values: 1 to 20.
+     * The dataphin count. Valid values: `1` to `20`.
      */
     declare public readonly dataphinCount: pulumi.Output<string | undefined>;
     /**
-     * The number of instances.
+     * (String) The number of instances.
      */
     declare public /*out*/ readonly instanceNum: pulumi.Output<string>;
     /**
@@ -103,15 +103,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly logistics: pulumi.Output<string | undefined>;
     /**
-     * The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * The modify type. Valid values: `Upgrade`, `Downgrade`.
+     *
+     * > **NOTE:** The `modifyType` is required when you execute a update operation.
      */
     declare public readonly modifyType: pulumi.Output<string | undefined>;
     /**
-     * Whether the authorized MaxCompute (ODPS) assets.
+     * (Bool) Whether the authorized MaxCompute (ODPS) assets.
      */
     declare public /*out*/ readonly odpsSet: pulumi.Output<boolean>;
     /**
-     * Whether the authorized oss assets.
+     * (Bool) Whether the authorized oss assets.
      */
     declare public /*out*/ readonly ossBucketSet: pulumi.Output<boolean>;
     /**
@@ -127,15 +129,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number>;
     /**
-     * Whether the authorized rds assets.
+     * (Bool) Whether the authorized rds assets.
      */
     declare public /*out*/ readonly rdsSet: pulumi.Output<boolean>;
     /**
-     * The remaining days of the protection period of the assets in the current login account.
+     * (String) The remaining days of the protection period of the assets in the current login account.
      */
     declare public /*out*/ readonly remainDays: pulumi.Output<string>;
     /**
-     * Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * Automatic renewal period. Valid values: `1` to `12`.
+     *
+     * > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      */
     declare public readonly renewPeriod: pulumi.Output<number | undefined>;
     /**
@@ -155,7 +159,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly sddpVersion: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -256,7 +260,7 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * Whether the required RAM authorization is configured.
+     * (Bool) Whether the required RAM authorization is configured.
      */
     authed?: pulumi.Input<boolean | undefined>;
     /**
@@ -264,11 +268,11 @@ export interface InstanceState {
      */
     dataphin?: pulumi.Input<string | undefined>;
     /**
-     * The dataphin count. Valid values: 1 to 20.
+     * The dataphin count. Valid values: `1` to `20`.
      */
     dataphinCount?: pulumi.Input<string | undefined>;
     /**
-     * The number of instances.
+     * (String) The number of instances.
      */
     instanceNum?: pulumi.Input<string | undefined>;
     /**
@@ -276,15 +280,17 @@ export interface InstanceState {
      */
     logistics?: pulumi.Input<string | undefined>;
     /**
-     * The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * The modify type. Valid values: `Upgrade`, `Downgrade`.
+     *
+     * > **NOTE:** The `modifyType` is required when you execute a update operation.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
-     * Whether the authorized MaxCompute (ODPS) assets.
+     * (Bool) Whether the authorized MaxCompute (ODPS) assets.
      */
     odpsSet?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether the authorized oss assets.
+     * (Bool) Whether the authorized oss assets.
      */
     ossBucketSet?: pulumi.Input<boolean | undefined>;
     /**
@@ -300,15 +306,17 @@ export interface InstanceState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Whether the authorized rds assets.
+     * (Bool) Whether the authorized rds assets.
      */
     rdsSet?: pulumi.Input<boolean | undefined>;
     /**
-     * The remaining days of the protection period of the assets in the current login account.
+     * (String) The remaining days of the protection period of the assets in the current login account.
      */
     remainDays?: pulumi.Input<string | undefined>;
     /**
-     * Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * Automatic renewal period. Valid values: `1` to `12`.
+     *
+     * > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -328,7 +336,7 @@ export interface InstanceState {
      */
     sddpVersion?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -350,7 +358,7 @@ export interface InstanceArgs {
      */
     dataphin?: pulumi.Input<string | undefined>;
     /**
-     * The dataphin count. Valid values: 1 to 20.
+     * The dataphin count. Valid values: `1` to `20`.
      */
     dataphinCount?: pulumi.Input<string | undefined>;
     /**
@@ -358,7 +366,9 @@ export interface InstanceArgs {
      */
     logistics?: pulumi.Input<string | undefined>;
     /**
-     * The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * The modify type. Valid values: `Upgrade`, `Downgrade`.
+     *
+     * > **NOTE:** The `modifyType` is required when you execute a update operation.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
@@ -374,7 +384,9 @@ export interface InstanceArgs {
      */
     period: pulumi.Input<number>;
     /**
-     * Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * Automatic renewal period. Valid values: `1` to `12`.
+     *
+     * > **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**

@@ -276,14 +276,14 @@ public class BackupPlan extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backupRateLimit);
     }
     /**
-     * The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      * 
      */
     @Export(name="backupRetentionPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> backupRetentionPeriod;
 
     /**
-     * @return The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * @return The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      * 
      */
     public Output<Integer> backupRetentionPeriod() {

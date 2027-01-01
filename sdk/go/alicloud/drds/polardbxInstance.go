@@ -102,7 +102,7 @@ type PolardbxInstance struct {
 	CnClass pulumi.StringOutput `pulumi:"cnClass"`
 	// Number of computing nodes.
 	CnNodeCount pulumi.IntOutput `pulumi:"cnNodeCount"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Instance remarks
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -112,7 +112,7 @@ type PolardbxInstance struct {
 	DnNodeCount pulumi.IntOutput `pulumi:"dnNodeCount"`
 	// Storage space per storage node, in GB. Only applicable when `storageType` is `cloudAuto`; leave unset for `customLocalSsd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
 	DnStorageSpace pulumi.StringOutput `pulumi:"dnStorageSpace"`
-	// Engine version, default 5.7
+	// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// Whether the instance is read-only.
 	IsReadDbInstance pulumi.BoolPtrOutput `pulumi:"isReadDbInstance"`
@@ -122,7 +122,7 @@ type PolardbxInstance struct {
 	PrimaryDbInstanceName pulumi.StringPtrOutput `pulumi:"primaryDbInstanceName"`
 	// Primary Availability Zone.
 	PrimaryZone pulumi.StringOutput `pulumi:"primaryZone"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The resource group ID can be empty. This parameter is not supported for the time being.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -132,7 +132,7 @@ type PolardbxInstance struct {
 	SpecifiedDnScale pulumi.BoolPtrOutput `pulumi:"specifiedDnScale"`
 	// JSON string describing the per-DN target specification during a class change.
 	SpecifiedDnSpecMapJson pulumi.StringPtrOutput `pulumi:"specifiedDnSpecMapJson"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Storage type of the instance. Valid values:
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
@@ -208,7 +208,7 @@ type polardbxInstanceState struct {
 	CnClass *string `pulumi:"cnClass"`
 	// Number of computing nodes.
 	CnNodeCount *int `pulumi:"cnNodeCount"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Instance remarks
 	Description *string `pulumi:"description"`
@@ -218,7 +218,7 @@ type polardbxInstanceState struct {
 	DnNodeCount *int `pulumi:"dnNodeCount"`
 	// Storage space per storage node, in GB. Only applicable when `storageType` is `cloudAuto`; leave unset for `customLocalSsd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
 	DnStorageSpace *string `pulumi:"dnStorageSpace"`
-	// Engine version, default 5.7
+	// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Whether the instance is read-only.
 	IsReadDbInstance *bool `pulumi:"isReadDbInstance"`
@@ -228,7 +228,7 @@ type polardbxInstanceState struct {
 	PrimaryDbInstanceName *string `pulumi:"primaryDbInstanceName"`
 	// Primary Availability Zone.
 	PrimaryZone *string `pulumi:"primaryZone"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// The resource group ID can be empty. This parameter is not supported for the time being.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -238,7 +238,7 @@ type polardbxInstanceState struct {
 	SpecifiedDnScale *bool `pulumi:"specifiedDnScale"`
 	// JSON string describing the per-DN target specification during a class change.
 	SpecifiedDnSpecMapJson *string `pulumi:"specifiedDnSpecMapJson"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// Storage type of the instance. Valid values:
 	StorageType *string `pulumi:"storageType"`
@@ -261,7 +261,7 @@ type PolardbxInstanceState struct {
 	CnClass pulumi.StringPtrInput
 	// Number of computing nodes.
 	CnNodeCount pulumi.IntPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Instance remarks
 	Description pulumi.StringPtrInput
@@ -271,7 +271,7 @@ type PolardbxInstanceState struct {
 	DnNodeCount pulumi.IntPtrInput
 	// Storage space per storage node, in GB. Only applicable when `storageType` is `cloudAuto`; leave unset for `customLocalSsd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
 	DnStorageSpace pulumi.StringPtrInput
-	// Engine version, default 5.7
+	// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
 	EngineVersion pulumi.StringPtrInput
 	// Whether the instance is read-only.
 	IsReadDbInstance pulumi.BoolPtrInput
@@ -281,7 +281,7 @@ type PolardbxInstanceState struct {
 	PrimaryDbInstanceName pulumi.StringPtrInput
 	// Primary Availability Zone.
 	PrimaryZone pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// The resource group ID can be empty. This parameter is not supported for the time being.
 	ResourceGroupId pulumi.StringPtrInput
@@ -291,7 +291,7 @@ type PolardbxInstanceState struct {
 	SpecifiedDnScale pulumi.BoolPtrInput
 	// JSON string describing the per-DN target specification during a class change.
 	SpecifiedDnSpecMapJson pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// Storage type of the instance. Valid values:
 	StorageType pulumi.StringPtrInput
@@ -332,7 +332,7 @@ type polardbxInstanceArgs struct {
 	DnNodeCount int `pulumi:"dnNodeCount"`
 	// Storage space per storage node, in GB. Only applicable when `storageType` is `cloudAuto`; leave unset for `customLocalSsd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
 	DnStorageSpace *string `pulumi:"dnStorageSpace"`
-	// Engine version, default 5.7
+	// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Whether the instance is read-only.
 	IsReadDbInstance *bool `pulumi:"isReadDbInstance"`
@@ -380,7 +380,7 @@ type PolardbxInstanceArgs struct {
 	DnNodeCount pulumi.IntInput
 	// Storage space per storage node, in GB. Only applicable when `storageType` is `cloudAuto`; leave unset for `customLocalSsd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
 	DnStorageSpace pulumi.StringPtrInput
-	// Engine version, default 5.7
+	// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
 	EngineVersion pulumi.StringPtrInput
 	// Whether the instance is read-only.
 	IsReadDbInstance pulumi.BoolPtrInput
@@ -511,7 +511,7 @@ func (o PolardbxInstanceOutput) CnNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.IntOutput { return v.CnNodeCount }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o PolardbxInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -536,7 +536,7 @@ func (o PolardbxInstanceOutput) DnStorageSpace() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringOutput { return v.DnStorageSpace }).(pulumi.StringOutput)
 }
 
-// Engine version, default 5.7
+// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
 func (o PolardbxInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
@@ -558,7 +558,7 @@ func (o PolardbxInstanceOutput) PrimaryZone() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringOutput { return v.PrimaryZone }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o PolardbxInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -583,7 +583,7 @@ func (o PolardbxInstanceOutput) SpecifiedDnSpecMapJson() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringPtrOutput { return v.SpecifiedDnSpecMapJson }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o PolardbxInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolardbxInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

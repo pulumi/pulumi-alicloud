@@ -29,6 +29,7 @@ import (
 //
 // import (
 //
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpn"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
@@ -42,9 +43,16 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := vpn.NewCustomerGateway(ctx, "default", &vpn.CustomerGatewayArgs{
+//			_default, err := ecs.NewEipAddress(ctx, "default", &ecs.EipAddressArgs{
+//				AddressName: pulumi.String(name),
+//				PaymentType: pulumi.String("PayAsYouGo"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultCustomerGateway, err := vpn.NewCustomerGateway(ctx, "default", &vpn.CustomerGatewayArgs{
 //				CustomerGatewayName: pulumi.String(name),
-//				IpAddress:           pulumi.String("42.104.22.210"),
+//				IpAddress:           _default.IpAddress,
 //				Asn:                 pulumi.String("45014"),
 //				Description:         pulumi.String(name),
 //			})
@@ -60,7 +68,7 @@ import (
 //				TunnelOptionsSpecifications: vpn.GatewayVpnAttachmentTunnelOptionsSpecificationArray{
 //					&vpn.GatewayVpnAttachmentTunnelOptionsSpecificationArgs{
 //						TunnelIndex:        pulumi.Int(1),
-//						CustomerGatewayId:  _default.ID(),
+//						CustomerGatewayId:  defaultCustomerGateway.ID(),
 //						EnableDpd:          pulumi.Bool(true),
 //						EnableNatTraversal: pulumi.Bool(true),
 //						TunnelIkeConfig: &vpn.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs{
@@ -71,8 +79,8 @@ import (
 //							IkePfs:      pulumi.String("group2"),
 //							IkeLifetime: pulumi.Int(86400),
 //							Psk:         pulumi.String("tf-example-psk1"),
-//							LocalId:     pulumi.String("42.104.22.210"),
-//							RemoteId:    pulumi.String("42.104.22.210"),
+//							LocalId:     _default.IpAddress,
+//							RemoteId:    _default.IpAddress,
 //						},
 //						TunnelIpsecConfig: &vpn.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs{
 //							IpsecAuthAlg:  pulumi.String("sha256"),
@@ -83,7 +91,7 @@ import (
 //					},
 //					&vpn.GatewayVpnAttachmentTunnelOptionsSpecificationArgs{
 //						TunnelIndex:        pulumi.Int(2),
-//						CustomerGatewayId:  _default.ID(),
+//						CustomerGatewayId:  defaultCustomerGateway.ID(),
 //						EnableDpd:          pulumi.Bool(true),
 //						EnableNatTraversal: pulumi.Bool(true),
 //						TunnelIkeConfig: &vpn.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs{
@@ -94,8 +102,8 @@ import (
 //							IkePfs:      pulumi.String("group2"),
 //							IkeLifetime: pulumi.Int(86400),
 //							Psk:         pulumi.String("tf-example-psk2"),
-//							LocalId:     pulumi.String("42.104.22.210"),
-//							RemoteId:    pulumi.String("42.104.22.210"),
+//							LocalId:     _default.IpAddress,
+//							RemoteId:    _default.IpAddress,
 //						},
 //						TunnelIpsecConfig: &vpn.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs{
 //							IpsecAuthAlg:  pulumi.String("sha256"),
@@ -245,7 +253,7 @@ type GatewayVpnAttachment struct {
 	// Bgp configuration information.
 	// - This parameter is supported when you create an vpn attachment in single-tunnel mode. See `bgpConfig` below.
 	BgpConfig GatewayVpnAttachmentBgpConfigOutput `pulumi:"bgpConfig"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Customer gateway ID.
 	// - This parameter is required when creating a single-tunnel mode vpn attachment.
@@ -287,7 +295,7 @@ type GatewayVpnAttachment struct {
 	RemoteSubnet pulumi.StringOutput `pulumi:"remoteSubnet"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tags
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -342,7 +350,7 @@ type gatewayVpnAttachmentState struct {
 	// Bgp configuration information.
 	// - This parameter is supported when you create an vpn attachment in single-tunnel mode. See `bgpConfig` below.
 	BgpConfig *GatewayVpnAttachmentBgpConfig `pulumi:"bgpConfig"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Customer gateway ID.
 	// - This parameter is required when creating a single-tunnel mode vpn attachment.
@@ -384,7 +392,7 @@ type gatewayVpnAttachmentState struct {
 	RemoteSubnet *string `pulumi:"remoteSubnet"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 	// Tags
 	Tags map[string]string `pulumi:"tags"`
@@ -404,7 +412,7 @@ type GatewayVpnAttachmentState struct {
 	// Bgp configuration information.
 	// - This parameter is supported when you create an vpn attachment in single-tunnel mode. See `bgpConfig` below.
 	BgpConfig GatewayVpnAttachmentBgpConfigPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Customer gateway ID.
 	// - This parameter is required when creating a single-tunnel mode vpn attachment.
@@ -446,7 +454,7 @@ type GatewayVpnAttachmentState struct {
 	RemoteSubnet pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput
 	// Tags
 	Tags pulumi.StringMapInput
@@ -682,7 +690,7 @@ func (o GatewayVpnAttachmentOutput) BgpConfig() GatewayVpnAttachmentBgpConfigOut
 	return o.ApplyT(func(v *GatewayVpnAttachment) GatewayVpnAttachmentBgpConfigOutput { return v.BgpConfig }).(GatewayVpnAttachmentBgpConfigOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GatewayVpnAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -763,7 +771,7 @@ func (o GatewayVpnAttachmentOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachment) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o GatewayVpnAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayVpnAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

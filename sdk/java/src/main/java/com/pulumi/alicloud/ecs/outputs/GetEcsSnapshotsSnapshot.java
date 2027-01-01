@@ -19,17 +19,17 @@ public final class GetEcsSnapshotsSnapshot {
      */
     private String category;
     /**
-     * @return The time when the snapshot was created.
+     * @return (String) The time when the snapshot was created.
      * 
      */
     private String creationTime;
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     private String description;
     /**
-     * @return The ID of the source disk.
+     * @return (String) The ID of the source disk.
      * 
      */
     private String diskId;
@@ -39,37 +39,37 @@ public final class GetEcsSnapshotsSnapshot {
      */
     private Boolean encrypted;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the instant access feature is enabled.
+     * @return (Bool) Indicates whether the instant access feature is enabled.
      * 
      */
     private Boolean instantAccess;
     /**
-     * @return Indicates the validity period of the instant access feature.
+     * @return (Int) Indicates the validity period of the instant access feature.
      * 
      */
     private Integer instantAccessRetentionDays;
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     private String name;
     /**
-     * @return The product code of the Alibaba Cloud Marketplace image.
+     * @return (String) The product code of the Alibaba Cloud Marketplace image.
      * 
      */
     private String productCode;
     /**
-     * @return The progress of the snapshot creation task.
+     * @return (String) The progress of the snapshot creation task.
      * 
      */
     private String progress;
     /**
-     * @return The amount of remaining time required to create the snapshot.
+     * @return (Int) The amount of remaining time required to create the snapshot.
      * 
      */
     private Integer remainTime;
@@ -79,12 +79,12 @@ public final class GetEcsSnapshotsSnapshot {
      */
     private String resourceGroupId;
     /**
-     * @return The retention period of the automatic snapshot.
+     * @return (Int) The retention period of the automatic snapshot.
      * 
      */
     private Integer retentionDays;
     /**
-     * @return The ID of the snapshot.
+     * @return (String) The ID of the snapshot.
      * 
      */
     private String snapshotId;
@@ -94,7 +94,7 @@ public final class GetEcsSnapshotsSnapshot {
      */
     private String snapshotName;
     /**
-     * @return The serial number of the snapshot.
+     * @return (String) The serial number of the snapshot.
      * 
      */
     private String snapshotSn;
@@ -104,12 +104,12 @@ public final class GetEcsSnapshotsSnapshot {
      */
     private String snapshotType;
     /**
-     * @return The ID of the source disk.
+     * @return (String) The ID of the source disk.
      * 
      */
     private String sourceDiskId;
     /**
-     * @return The capacity of the source disk.
+     * @return (String) The capacity of the source disk.
      * 
      */
     private String sourceDiskSize;
@@ -119,7 +119,7 @@ public final class GetEcsSnapshotsSnapshot {
      */
     private String sourceDiskType;
     /**
-     * @return The category of the source disk.
+     * @return (String) The category of the source disk.
      * 
      */
     private String sourceStorageType;
@@ -153,21 +153,21 @@ public final class GetEcsSnapshotsSnapshot {
         return this.category;
     }
     /**
-     * @return The time when the snapshot was created.
+     * @return (String) The time when the snapshot was created.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the source disk.
+     * @return (String) The ID of the source disk.
      * 
      */
     public String diskId() {
@@ -181,49 +181,49 @@ public final class GetEcsSnapshotsSnapshot {
         return this.encrypted;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the instant access feature is enabled.
+     * @return (Bool) Indicates whether the instant access feature is enabled.
      * 
      */
     public Boolean instantAccess() {
         return this.instantAccess;
     }
     /**
-     * @return Indicates the validity period of the instant access feature.
+     * @return (Int) Indicates the validity period of the instant access feature.
      * 
      */
     public Integer instantAccessRetentionDays() {
         return this.instantAccessRetentionDays;
     }
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The product code of the Alibaba Cloud Marketplace image.
+     * @return (String) The product code of the Alibaba Cloud Marketplace image.
      * 
      */
     public String productCode() {
         return this.productCode;
     }
     /**
-     * @return The progress of the snapshot creation task.
+     * @return (String) The progress of the snapshot creation task.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The amount of remaining time required to create the snapshot.
+     * @return (Int) The amount of remaining time required to create the snapshot.
      * 
      */
     public Integer remainTime() {
@@ -237,14 +237,14 @@ public final class GetEcsSnapshotsSnapshot {
         return this.resourceGroupId;
     }
     /**
-     * @return The retention period of the automatic snapshot.
+     * @return (Int) The retention period of the automatic snapshot.
      * 
      */
     public Integer retentionDays() {
         return this.retentionDays;
     }
     /**
-     * @return The ID of the snapshot.
+     * @return (String) The ID of the snapshot.
      * 
      */
     public String snapshotId() {
@@ -258,7 +258,7 @@ public final class GetEcsSnapshotsSnapshot {
         return this.snapshotName;
     }
     /**
-     * @return The serial number of the snapshot.
+     * @return (String) The serial number of the snapshot.
      * 
      */
     public String snapshotSn() {
@@ -272,14 +272,14 @@ public final class GetEcsSnapshotsSnapshot {
         return this.snapshotType;
     }
     /**
-     * @return The ID of the source disk.
+     * @return (String) The ID of the source disk.
      * 
      */
     public String sourceDiskId() {
         return this.sourceDiskId;
     }
     /**
-     * @return The capacity of the source disk.
+     * @return (String) The capacity of the source disk.
      * 
      */
     public String sourceDiskSize() {
@@ -293,7 +293,7 @@ public final class GetEcsSnapshotsSnapshot {
         return this.sourceDiskType;
     }
     /**
-     * @return The category of the source disk.
+     * @return (String) The category of the source disk.
      * 
      */
     public String sourceStorageType() {

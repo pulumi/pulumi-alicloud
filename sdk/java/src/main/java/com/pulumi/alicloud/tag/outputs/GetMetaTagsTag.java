@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetMetaTagsTag {
     /**
-     * @return The type of the resource tags.
+     * @return (String) The type of the resource tags.
      * 
      */
     private String category;
@@ -21,14 +21,14 @@ public final class GetMetaTagsTag {
      */
     private String keyName;
     /**
-     * @return The name of the value.
+     * @return (String) The name of the value.
      * 
      */
     private String valueName;
 
     private GetMetaTagsTag() {}
     /**
-     * @return The type of the resource tags.
+     * @return (String) The type of the resource tags.
      * 
      */
     public String category() {
@@ -42,7 +42,7 @@ public final class GetMetaTagsTag {
         return this.keyName;
     }
     /**
-     * @return The name of the value.
+     * @return (String) The name of the value.
      * 
      */
     public String valueName() {

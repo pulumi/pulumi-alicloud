@@ -111,8 +111,6 @@ export class StoreIndex extends pulumi.CustomResource {
 
     /**
      * List configurations of field search index. See `fieldSearch` below.
-     *
-     * > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
      */
     declare public readonly fieldSearches: pulumi.Output<outputs.log.StoreIndexFieldSearch[] | undefined>;
     /**
@@ -120,7 +118,7 @@ export class StoreIndex extends pulumi.CustomResource {
      */
     declare public readonly fullText: pulumi.Output<outputs.log.StoreIndexFullText | undefined>;
     /**
-     * Whether to enable log reduce. Default to false.
+     * Whether to enable log reduce. Default to `false`.
      */
     declare public readonly logReduce: pulumi.Output<boolean | undefined>;
     /**
@@ -193,8 +191,6 @@ export class StoreIndex extends pulumi.CustomResource {
 export interface StoreIndexState {
     /**
      * List configurations of field search index. See `fieldSearch` below.
-     *
-     * > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
      */
     fieldSearches?: pulumi.Input<pulumi.Input<inputs.log.StoreIndexFieldSearch>[] | undefined>;
     /**
@@ -202,7 +198,7 @@ export interface StoreIndexState {
      */
     fullText?: pulumi.Input<inputs.log.StoreIndexFullText | undefined>;
     /**
-     * Whether to enable log reduce. Default to false.
+     * Whether to enable log reduce. Default to `false`.
      */
     logReduce?: pulumi.Input<boolean | undefined>;
     /**
@@ -233,8 +229,6 @@ export interface StoreIndexState {
 export interface StoreIndexArgs {
     /**
      * List configurations of field search index. See `fieldSearch` below.
-     *
-     * > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
      */
     fieldSearches?: pulumi.Input<pulumi.Input<inputs.log.StoreIndexFieldSearch>[] | undefined>;
     /**
@@ -242,7 +236,7 @@ export interface StoreIndexArgs {
      */
     fullText?: pulumi.Input<inputs.log.StoreIndexFullText | undefined>;
     /**
-     * Whether to enable log reduce. Default to false.
+     * Whether to enable log reduce. Default to `false`.
      */
     logReduce?: pulumi.Input<boolean | undefined>;
     /**

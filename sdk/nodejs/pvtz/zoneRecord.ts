@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Terraform will auto Create a Private Zone Record while it uses `alicloud.pvtz.ZoneRecord` to build a Private Zone Record resource.
  *
+ * > **NOTE:** Available since v1.13.0.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -17,12 +19,28 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const zone = new alicloud.pvtz.Zone("zone", {zoneName: "foo.test.com"});
+ * const zone = new alicloud.pvtz.Zone("zone", {zoneName: "terraform-example.com"});
  * const foo = new alicloud.pvtz.ZoneRecord("foo", {
  *     zoneId: zone.id,
  *     rr: "www",
  *     type: "CNAME",
  *     value: "bbb.test.com",
+ *     ttl: 60,
+ * });
+ * ```
+ *
+ * AAAA (IPv6) Record
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const zone = new alicloud.pvtz.Zone("zone", {zoneName: "terraform-example-aaaa.com"});
+ * const foo = new alicloud.pvtz.ZoneRecord("foo", {
+ *     zoneId: zone.id,
+ *     rr: "www",
+ *     type: "AAAA",
+ *     value: "2001:db8::1",
  *     ttl: 60,
  * });
  * ```
@@ -81,11 +99,11 @@ export class ZoneRecord extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+     * The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
      */
     declare public readonly priority: pulumi.Output<number | undefined>;
     /**
-     * The Private Zone Record ID.
+     * (String) The Private Zone Record ID.
      */
     declare public /*out*/ readonly recordId: pulumi.Output<string>;
     /**
@@ -93,19 +111,19 @@ export class ZoneRecord extends pulumi.CustomResource {
      */
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
-     * The resource record of the Private Zone Record.
+     * The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      *
      * @deprecated Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
      */
     declare public readonly resourceRecord: pulumi.Output<string>;
     /**
-     * The rr of the Private Zone Record.
+     * The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      */
     declare public readonly rr: pulumi.Output<string>;
     /**
-     * Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      */
     declare public readonly status: pulumi.Output<string | undefined>;
     /**
@@ -113,9 +131,12 @@ export class ZoneRecord extends pulumi.CustomResource {
      */
     declare public readonly ttl: pulumi.Output<number | undefined>;
     /**
-     * The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      */
     declare public readonly type: pulumi.Output<string>;
+    /**
+     * The user client ip of the Private Zone Record.
+     */
     declare public readonly userClientIp: pulumi.Output<string | undefined>;
     /**
      * The value of the Private Zone Record.
@@ -189,11 +210,11 @@ export interface ZoneRecordState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+     * The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * The Private Zone Record ID.
+     * (String) The Private Zone Record ID.
      */
     recordId?: pulumi.Input<string | undefined>;
     /**
@@ -201,19 +222,19 @@ export interface ZoneRecordState {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * The resource record of the Private Zone Record.
+     * The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      *
      * @deprecated Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
      */
     resourceRecord?: pulumi.Input<string | undefined>;
     /**
-     * The rr of the Private Zone Record.
+     * The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      */
     rr?: pulumi.Input<string | undefined>;
     /**
-     * Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -221,9 +242,12 @@ export interface ZoneRecordState {
      */
     ttl?: pulumi.Input<number | undefined>;
     /**
-     * The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      */
     type?: pulumi.Input<string | undefined>;
+    /**
+     * The user client ip of the Private Zone Record.
+     */
     userClientIp?: pulumi.Input<string | undefined>;
     /**
      * The value of the Private Zone Record.
@@ -244,7 +268,7 @@ export interface ZoneRecordArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+     * The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -252,19 +276,19 @@ export interface ZoneRecordArgs {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * The resource record of the Private Zone Record.
+     * The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      *
      * @deprecated Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
      */
     resourceRecord?: pulumi.Input<string | undefined>;
     /**
-     * The rr of the Private Zone Record.
+     * The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      */
     rr?: pulumi.Input<string | undefined>;
     /**
-     * Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -272,9 +296,12 @@ export interface ZoneRecordArgs {
      */
     ttl?: pulumi.Input<number | undefined>;
     /**
-     * The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      */
     type: pulumi.Input<string>;
+    /**
+     * The user client ip of the Private Zone Record.
+     */
     userClientIp?: pulumi.Input<string | undefined>;
     /**
      * The value of the Private Zone Record.

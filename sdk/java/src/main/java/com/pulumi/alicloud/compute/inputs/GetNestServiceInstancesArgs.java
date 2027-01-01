@@ -19,14 +19,14 @@ public final class GetNestServiceInstancesArgs extends com.pulumi.resources.Invo
     public static final GetNestServiceInstancesArgs Empty = new GetNestServiceInstancesArgs();
 
     /**
-     * The conditions that are used to filter. See the following `Block filter`.
+     * The conditions that are used to filter. See `filter` below.
      * 
      */
     @Import(name="filters")
     private @Nullable Output<List<GetNestServiceInstancesFilterArgs>> filters;
 
     /**
-     * @return The conditions that are used to filter. See the following `Block filter`.
+     * @return The conditions that are used to filter. See `filter` below.
      * 
      */
     public Optional<Output<List<GetNestServiceInstancesFilterArgs>>> filters() {
@@ -138,7 +138,7 @@ public final class GetNestServiceInstancesArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param filters The conditions that are used to filter. See the following `Block filter`.
+         * @param filters The conditions that are used to filter. See `filter` below.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class GetNestServiceInstancesArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param filters The conditions that are used to filter. See the following `Block filter`.
+         * @param filters The conditions that are used to filter. See `filter` below.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class GetNestServiceInstancesArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param filters The conditions that are used to filter. See the following `Block filter`.
+         * @param filters The conditions that are used to filter. See `filter` below.
          * 
          * @return builder
          * 

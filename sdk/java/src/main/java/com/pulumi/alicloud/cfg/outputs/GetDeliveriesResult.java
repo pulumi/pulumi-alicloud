@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDeliveriesResult {
     /**
-     * @return A list of Config Deliveries. Each element contains the following attributes:
+     * @return A list of Config Deliveries.
      * 
      */
     private List<GetDeliveriesDelivery> deliveries;
@@ -28,20 +28,20 @@ public final class GetDeliveriesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Config Delivery names.
+     * @return (List) A list of Config Delivery names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+     * @return (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
      * 
      */
     private @Nullable Integer status;
 
     private GetDeliveriesResult() {}
     /**
-     * @return A list of Config Deliveries. Each element contains the following attributes:
+     * @return A list of Config Deliveries.
      * 
      */
     public List<GetDeliveriesDelivery> deliveries() {
@@ -61,7 +61,7 @@ public final class GetDeliveriesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Config Delivery names.
+     * @return (List) A list of Config Delivery names.
      * 
      */
     public List<String> names() {
@@ -71,7 +71,7 @@ public final class GetDeliveriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+     * @return (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
      * 
      */
     public Optional<Integer> status() {

@@ -31,11 +31,11 @@ class KubernetesAutoscalerArgs:
         The set of arguments for constructing a KubernetesAutoscaler resource.
 
         :param pulumi.Input[_builtins.str] cluster_id: The id of kubernetes cluster.
-        :param pulumi.Input[_builtins.str] cool_down_duration: The cool_down_duration option of cluster-autoscaler.
-        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The defer_scale_in_duration option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] cool_down_duration: The `cool_down_duration` option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The `defer_scale_in_duration` option of cluster-autoscaler.
         :param pulumi.Input[_builtins.str] utilization: The utilization option of cluster-autoscaler.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesAutoscalerNodepoolArgs']]] nodepools: The list of the node pools. See `nodepools` below.
-        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cool_down_duration", cool_down_duration)
@@ -62,7 +62,7 @@ class KubernetesAutoscalerArgs:
     @pulumi.getter(name="coolDownDuration")
     def cool_down_duration(self) -> pulumi.Input[_builtins.str]:
         """
-        The cool_down_duration option of cluster-autoscaler.
+        The `cool_down_duration` option of cluster-autoscaler.
         """
         return pulumi.get(self, "cool_down_duration")
 
@@ -74,7 +74,7 @@ class KubernetesAutoscalerArgs:
     @pulumi.getter(name="deferScaleInDuration")
     def defer_scale_in_duration(self) -> pulumi.Input[_builtins.str]:
         """
-        The defer_scale_in_duration option of cluster-autoscaler.
+        The `defer_scale_in_duration` option of cluster-autoscaler.
         """
         return pulumi.get(self, "defer_scale_in_duration")
 
@@ -110,7 +110,7 @@ class KubernetesAutoscalerArgs:
     @pulumi.getter(name="useEcsRamRoleToken")
     def use_ecs_ram_role_token(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         """
         return pulumi.get(self, "use_ecs_ram_role_token")
 
@@ -132,10 +132,10 @@ class _KubernetesAutoscalerState:
         Input properties used for looking up and filtering KubernetesAutoscaler resources.
 
         :param pulumi.Input[_builtins.str] cluster_id: The id of kubernetes cluster.
-        :param pulumi.Input[_builtins.str] cool_down_duration: The cool_down_duration option of cluster-autoscaler.
-        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The defer_scale_in_duration option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] cool_down_duration: The `cool_down_duration` option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The `defer_scale_in_duration` option of cluster-autoscaler.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesAutoscalerNodepoolArgs']]] nodepools: The list of the node pools. See `nodepools` below.
-        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         :param pulumi.Input[_builtins.str] utilization: The utilization option of cluster-autoscaler.
         """
         if cluster_id is not None:
@@ -167,7 +167,7 @@ class _KubernetesAutoscalerState:
     @pulumi.getter(name="coolDownDuration")
     def cool_down_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cool_down_duration option of cluster-autoscaler.
+        The `cool_down_duration` option of cluster-autoscaler.
         """
         return pulumi.get(self, "cool_down_duration")
 
@@ -179,7 +179,7 @@ class _KubernetesAutoscalerState:
     @pulumi.getter(name="deferScaleInDuration")
     def defer_scale_in_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The defer_scale_in_duration option of cluster-autoscaler.
+        The `defer_scale_in_duration` option of cluster-autoscaler.
         """
         return pulumi.get(self, "defer_scale_in_duration")
 
@@ -203,7 +203,7 @@ class _KubernetesAutoscalerState:
     @pulumi.getter(name="useEcsRamRoleToken")
     def use_ecs_ram_role_token(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         """
         return pulumi.get(self, "use_ecs_ram_role_token")
 
@@ -323,18 +323,22 @@ class KubernetesAutoscaler(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
-        ## Ignoring Changes to tags and user_data
+        ## Import
 
-        > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ignore_changes` to create a  a autoscaler group, then ignore any changes to that tags and user_data caused externally (e.g. Application Autoscaling).
+        Cs Kubernetes Autoscaler can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler example <id>
+        ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The id of kubernetes cluster.
-        :param pulumi.Input[_builtins.str] cool_down_duration: The cool_down_duration option of cluster-autoscaler.
-        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The defer_scale_in_duration option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] cool_down_duration: The `cool_down_duration` option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The `defer_scale_in_duration` option of cluster-autoscaler.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesAutoscalerNodepoolArgs', 'KubernetesAutoscalerNodepoolArgsDict', 'outputs.KubernetesAutoscalerNodepool']]]] nodepools: The list of the node pools. See `nodepools` below.
-        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         :param pulumi.Input[_builtins.str] utilization: The utilization option of cluster-autoscaler.
         """
         ...
@@ -429,9 +433,13 @@ class KubernetesAutoscaler(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
-        ## Ignoring Changes to tags and user_data
+        ## Import
 
-        > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ignore_changes` to create a  a autoscaler group, then ignore any changes to that tags and user_data caused externally (e.g. Application Autoscaling).
+        Cs Kubernetes Autoscaler can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler example <id>
+        ```
 
 
         :param str resource_name: The name of the resource.
@@ -502,10 +510,10 @@ class KubernetesAutoscaler(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The id of kubernetes cluster.
-        :param pulumi.Input[_builtins.str] cool_down_duration: The cool_down_duration option of cluster-autoscaler.
-        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The defer_scale_in_duration option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] cool_down_duration: The `cool_down_duration` option of cluster-autoscaler.
+        :param pulumi.Input[_builtins.str] defer_scale_in_duration: The `defer_scale_in_duration` option of cluster-autoscaler.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesAutoscalerNodepoolArgs', 'KubernetesAutoscalerNodepoolArgsDict', 'outputs.KubernetesAutoscalerNodepool']]]] nodepools: The list of the node pools. See `nodepools` below.
-        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        :param pulumi.Input[_builtins.bool] use_ecs_ram_role_token: Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         :param pulumi.Input[_builtins.str] utilization: The utilization option of cluster-autoscaler.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -550,7 +558,7 @@ class KubernetesAutoscaler(pulumi.CustomResource):
     @pulumi.getter(name="coolDownDuration")
     def cool_down_duration(self) -> pulumi.Output[_builtins.str]:
         """
-        The cool_down_duration option of cluster-autoscaler.
+        The `cool_down_duration` option of cluster-autoscaler.
         """
         return pulumi.get(self, "cool_down_duration")
 
@@ -558,7 +566,7 @@ class KubernetesAutoscaler(pulumi.CustomResource):
     @pulumi.getter(name="deferScaleInDuration")
     def defer_scale_in_duration(self) -> pulumi.Output[_builtins.str]:
         """
-        The defer_scale_in_duration option of cluster-autoscaler.
+        The `defer_scale_in_duration` option of cluster-autoscaler.
         """
         return pulumi.get(self, "defer_scale_in_duration")
 
@@ -574,7 +582,7 @@ class KubernetesAutoscaler(pulumi.CustomResource):
     @pulumi.getter(name="useEcsRamRoleToken")
     def use_ecs_ram_role_token(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
         """
         return pulumi.get(self, "use_ecs_ram_role_token")
 

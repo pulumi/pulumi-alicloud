@@ -70,7 +70,7 @@ export interface GetForwardingRulesArgs {
 export interface GetForwardingRulesResult {
     readonly acceleratorId: string;
     /**
-     * A list of Ga Forwarding Rules. Each element contains the following attributes:
+     * A list of Ga Forwarding Rules.
      */
     readonly forwardingRules: outputs.ga.GetForwardingRulesForwardingRule[];
     /**
@@ -79,7 +79,7 @@ export interface GetForwardingRulesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     readonly listenerId: string;
     readonly outputFile?: string;

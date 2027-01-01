@@ -145,11 +145,11 @@ import (
 type Network struct {
 	pulumi.CustomResourceState
 
-	// Time when the network resource was created
+	// (Int) Time when the network resource was created
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The ID of the resource group.
 	DwResourceGroupId pulumi.StringOutput `pulumi:"dwResourceGroupId"`
-	// Network Resource Status
+	// (String) Network Resource Status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Virtual Private Cloud ID of network resources
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -196,11 +196,11 @@ func GetNetwork(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Network resources.
 type networkState struct {
-	// Time when the network resource was created
+	// (Int) Time when the network resource was created
 	CreateTime *int `pulumi:"createTime"`
 	// The ID of the resource group.
 	DwResourceGroupId *string `pulumi:"dwResourceGroupId"`
-	// Network Resource Status
+	// (String) Network Resource Status
 	Status *string `pulumi:"status"`
 	// Virtual Private Cloud ID of network resources
 	VpcId *string `pulumi:"vpcId"`
@@ -209,11 +209,11 @@ type networkState struct {
 }
 
 type NetworkState struct {
-	// Time when the network resource was created
+	// (Int) Time when the network resource was created
 	CreateTime pulumi.IntPtrInput
 	// The ID of the resource group.
 	DwResourceGroupId pulumi.StringPtrInput
-	// Network Resource Status
+	// (String) Network Resource Status
 	Status pulumi.StringPtrInput
 	// Virtual Private Cloud ID of network resources
 	VpcId pulumi.StringPtrInput
@@ -337,7 +337,7 @@ func (o NetworkOutput) ToNetworkOutputWithContext(ctx context.Context) NetworkOu
 	return o
 }
 
-// Time when the network resource was created
+// (Int) Time when the network resource was created
 func (o NetworkOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Network) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -347,7 +347,7 @@ func (o NetworkOutput) DwResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.DwResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Network Resource Status
+// (String) Network Resource Status
 func (o NetworkOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

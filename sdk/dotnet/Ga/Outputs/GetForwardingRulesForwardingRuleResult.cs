@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetForwardingRulesForwardingRuleResult
     {
         /// <summary>
-        /// Forwarding Policy ID.
+        /// (String) Forwarding Policy ID.
         /// </summary>
         public readonly string ForwardingRuleId;
         /// <summary>
-        /// Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+        /// (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
         /// </summary>
         public readonly string ForwardingRuleName;
         /// <summary>
-        /// Forwarding Policy Status.
+        /// (String) Forwarding Policy Status.
         /// </summary>
         public readonly string ForwardingRuleStatus;
         /// <summary>
-        /// The resource ID in terraform of Forwarding Rule.
+        /// (String) The resource ID in terraform of Forwarding Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// Forwarding policy priority.
+        /// (Int) Forwarding policy priority.
         /// </summary>
         public readonly int Priority;
         /// <summary>

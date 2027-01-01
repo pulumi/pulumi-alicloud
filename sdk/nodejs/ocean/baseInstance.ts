@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.203.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -105,27 +107,22 @@ export class BaseInstance extends pulumi.CustomResource {
     declare public readonly autoRenewPeriod: pulumi.Output<number | undefined>;
     /**
      * The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     *
-     * > **NOTE:**   The default value is delete_all.
      */
     declare public readonly backupRetainMode: pulumi.Output<string | undefined>;
     /**
-     * The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+     * (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
      */
     declare public /*out*/ readonly commodityCode: pulumi.Output<string>;
     /**
-     * The number of CPU cores of the cluster.
+     * (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
      */
     declare public /*out*/ readonly cpu: pulumi.Output<number>;
     /**
-     * Cpu architecture, x86, arm. If no, the default value is x86
+     * The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      */
     declare public readonly cpuArch: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -141,7 +138,7 @@ export class BaseInstance extends pulumi.CustomResource {
      */
     declare public readonly diskSize: pulumi.Output<number>;
     /**
-     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      *
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -194,8 +191,8 @@ export class BaseInstance extends pulumi.CustomResource {
     declare public readonly obVersion: pulumi.Output<string>;
     /**
      * The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -207,7 +204,7 @@ export class BaseInstance extends pulumi.CustomResource {
      *
      * Package year and Month value range: Month.
      *
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
@@ -223,11 +220,11 @@ export class BaseInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      */
     declare public readonly series: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -343,27 +340,22 @@ export interface BaseInstanceState {
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
      * The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     *
-     * > **NOTE:**   The default value is delete_all.
      */
     backupRetainMode?: pulumi.Input<string | undefined>;
     /**
-     * The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+     * (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
      */
     commodityCode?: pulumi.Input<string | undefined>;
     /**
-     * The number of CPU cores of the cluster.
+     * (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * Cpu architecture, x86, arm. If no, the default value is x86
+     * The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      */
     cpuArch?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -379,7 +371,7 @@ export interface BaseInstanceState {
      */
     diskSize?: pulumi.Input<number | undefined>;
     /**
-     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      *
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -432,8 +424,8 @@ export interface BaseInstanceState {
     obVersion?: pulumi.Input<string | undefined>;
     /**
      * The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -445,7 +437,7 @@ export interface BaseInstanceState {
      *
      * Package year and Month value range: Month.
      *
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -461,11 +453,11 @@ export interface BaseInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      */
     series?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -500,15 +492,10 @@ export interface BaseInstanceArgs {
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
      * The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     *
-     * > **NOTE:**   The default value is delete_all.
      */
     backupRetainMode?: pulumi.Input<string | undefined>;
     /**
-     * Cpu architecture, x86, arm. If no, the default value is x86
+     * The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      */
     cpuArch?: pulumi.Input<string | undefined>;
     /**
@@ -524,7 +511,7 @@ export interface BaseInstanceArgs {
      */
     diskSize: pulumi.Input<number>;
     /**
-     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      *
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -577,8 +564,8 @@ export interface BaseInstanceArgs {
     obVersion?: pulumi.Input<string | undefined>;
     /**
      * The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -590,7 +577,7 @@ export interface BaseInstanceArgs {
      *
      * Package year and Month value range: Month.
      *
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -606,7 +593,7 @@ export interface BaseInstanceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      */
     series: pulumi.Input<string>;
     /**

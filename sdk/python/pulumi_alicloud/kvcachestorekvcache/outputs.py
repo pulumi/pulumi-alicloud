@@ -33,15 +33,15 @@ class GetStoresStoreResult(dict):
                  status: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int capacity: The storage capacity of the instance. Unit: GiB.
-        :param _builtins.str create_time: The creation time of the instance (ISO 8601).
-        :param _builtins.str description: The description of the instance.
-        :param _builtins.str hpn_zone: The cluster ID (HPN zone) of the instance.
-        :param _builtins.str id: The ID of the instance. The value is the same as `kvcs_id`.
-        :param _builtins.str kvcs_id: The ID of the instance.
+        :param _builtins.int capacity: (Int) The storage capacity of the instance. Unit: GiB.
+        :param _builtins.str create_time: (String) The creation time of the instance (ISO 8601).
+        :param _builtins.str description: (String) The description of the instance.
+        :param _builtins.str hpn_zone: (String) The cluster ID (HPN zone) of the instance.
+        :param _builtins.str id: (String) The ID of the instance. The value is the same as `kvcs_id`.
+        :param _builtins.str kvcs_id: (String) The ID of the instance.
         :param _builtins.str name: The instance name used to filter the results.
-        :param _builtins.str payment_type: The payment type of the instance.
-        :param _builtins.str region_id: The region ID of the instance.
+        :param _builtins.str payment_type: (String) The payment type of the instance.
+        :param _builtins.str region_id: (String) The region ID of the instance.
         :param _builtins.str status: The instance status used to filter the results. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         :param _builtins.str zone_id: The zone ID used to filter the results.
         """
@@ -61,7 +61,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter
     def capacity(self) -> _builtins.int:
         """
-        The storage capacity of the instance. Unit: GiB.
+        (Int) The storage capacity of the instance. Unit: GiB.
         """
         return pulumi.get(self, "capacity")
 
@@ -69,7 +69,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the instance (ISO 8601).
+        (String) The creation time of the instance (ISO 8601).
         """
         return pulumi.get(self, "create_time")
 
@@ -77,7 +77,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the instance.
+        (String) The description of the instance.
         """
         return pulumi.get(self, "description")
 
@@ -85,7 +85,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter(name="hpnZone")
     def hpn_zone(self) -> _builtins.str:
         """
-        The cluster ID (HPN zone) of the instance.
+        (String) The cluster ID (HPN zone) of the instance.
         """
         return pulumi.get(self, "hpn_zone")
 
@@ -93,7 +93,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the instance. The value is the same as `kvcs_id`.
+        (String) The ID of the instance. The value is the same as `kvcs_id`.
         """
         return pulumi.get(self, "id")
 
@@ -101,7 +101,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter(name="kvcsId")
     def kvcs_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "kvcs_id")
 
@@ -117,7 +117,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the instance.
+        (String) The payment type of the instance.
         """
         return pulumi.get(self, "payment_type")
 
@@ -125,7 +125,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 

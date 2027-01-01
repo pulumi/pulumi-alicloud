@@ -36,14 +36,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Represents the creation time of the project
+     * (String) Represents the creation time of the project
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Represents the creation time of the project
+     * @return (String) Represents the creation time of the project
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -51,7 +51,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
@@ -59,7 +59,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> defaultQuota;
 
     /**
-     * @return Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * @return Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
@@ -83,7 +83,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to logically delete. Default value: true. Value: (ture/false),
+     * Whether to logically delete. Default value: `true`. Value: (ture/false),
      * 
      * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      * 
@@ -92,7 +92,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> isLogical;
 
     /**
-     * @return Whether to logically delete. Default value: true. Value: (ture/false),
+     * @return Whether to logically delete. Default value: `true`. Value: (ture/false),
      * 
      * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      * 
@@ -102,23 +102,31 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Project owner
+     * (String) Project owner
      * 
      */
     @Import(name="owner")
     private @Nullable Output<String> owner;
 
     /**
-     * @return Project owner
+     * @return (String) Project owner
      * 
      */
     public Optional<Output<String>> owner() {
         return Optional.ofNullable(this.owner);
     }
 
+    /**
+     * The product type of the MaxCompute project.
+     * 
+     */
     @Import(name="productType")
     private @Nullable Output<String> productType;
 
+    /**
+     * @return The product type of the MaxCompute project.
+     * 
+     */
     public Optional<Output<String>> productType() {
         return Optional.ofNullable(this.productType);
     }
@@ -154,14 +162,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -184,14 +192,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -229,14 +237,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Project type
+     * (String) Project type
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Project type
+     * @return (String) Project type
      * 
      */
     public Optional<Output<String>> type() {
@@ -303,7 +311,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Represents the creation time of the project
+         * @param createTime (String) Represents the creation time of the project
          * 
          * @return builder
          * 
@@ -314,7 +322,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Represents the creation time of the project
+         * @param createTime (String) Represents the creation time of the project
          * 
          * @return builder
          * 
@@ -324,7 +332,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultQuota Used to implement computing resource allocation. Valid values: subQuota Nickname
+         * @param defaultQuota Used to implement computing resource allocation. Valid values: `subQuota` Nickname
          * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
          * 
          * @return builder
@@ -336,7 +344,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultQuota Used to implement computing resource allocation. Valid values: subQuota Nickname
+         * @param defaultQuota Used to implement computing resource allocation. Valid values: `subQuota` Nickname
          * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
          * 
          * @return builder
@@ -368,7 +376,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isLogical Whether to logically delete. Default value: true. Value: (ture/false),
+         * @param isLogical Whether to logically delete. Default value: `true`. Value: (ture/false),
          * 
          * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
          * 
@@ -381,7 +389,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isLogical Whether to logically delete. Default value: true. Value: (ture/false),
+         * @param isLogical Whether to logically delete. Default value: `true`. Value: (ture/false),
          * 
          * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
          * 
@@ -393,7 +401,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param owner Project owner
+         * @param owner (String) Project owner
          * 
          * @return builder
          * 
@@ -404,7 +412,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param owner Project owner
+         * @param owner (String) Project owner
          * 
          * @return builder
          * 
@@ -413,11 +421,23 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
             return owner(Output.of(owner));
         }
 
+        /**
+         * @param productType The product type of the MaxCompute project.
+         * 
+         * @return builder
+         * 
+         */
         public Builder productType(@Nullable Output<String> productType) {
             $.productType = productType;
             return this;
         }
 
+        /**
+         * @param productType The product type of the MaxCompute project.
+         * 
+         * @return builder
+         * 
+         */
         public Builder productType(String productType) {
             return productType(Output.of(productType));
         }
@@ -465,7 +485,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -476,7 +496,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -507,7 +527,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+         * @param status The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
          * 
          * @return builder
          * 
@@ -518,7 +538,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+         * @param status The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
          * 
          * @return builder
          * 
@@ -570,7 +590,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Project type
+         * @param type (String) Project type
          * 
          * @return builder
          * 
@@ -581,7 +601,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Project type
+         * @param type (String) Project type
          * 
          * @return builder
          * 

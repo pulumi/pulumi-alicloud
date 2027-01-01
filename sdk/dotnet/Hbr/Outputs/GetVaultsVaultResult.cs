@@ -14,106 +14,105 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetVaultsVaultResult
     {
         /// <summary>
-        /// The name of the OSS bucket of the Vault.
+        /// (String) The name of the OSS bucket of the Vault.
         /// </summary>
         public readonly string BucketName;
         /// <summary>
-        /// The amount of backup data. The unit is Byte.
+        /// (String) The amount of backup data. The unit is Byte.
         /// </summary>
         public readonly string BytesDone;
         /// <summary>
-        /// The creation time of the Vault. UNIX time in seconds.
+        /// (String) The creation time of the Vault. UNIX time in seconds.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// Whether to enable the deduplication function for the database backup Vault.
+        /// (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
         /// </summary>
         public readonly bool Dedup;
         /// <summary>
-        /// The description of the vault.
+        /// (String) The description of the vault.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of vault.
+        /// (String) The ID of vault.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Index available.
+        /// (Bool) (Not yet open) Index available.
         /// </summary>
         public readonly bool IndexAvailable;
         /// <summary>
-        /// Index level.
+        /// (String) (Not yet open) Index level.
         /// </summary>
         public readonly string IndexLevel;
         /// <summary>
-        /// Index update time.
+        /// (String) (Not yet open) Index update time.
         /// </summary>
         public readonly string IndexUpdateTime;
         /// <summary>
-        /// The time of the last remote backup synchronization.
+        /// (String) The time of the last remote backup synchronization.
         /// </summary>
         public readonly string LatestReplicationTime;
         /// <summary>
-        /// Billing model, possible values:
-        /// * `FREE` is not billed
-        /// * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-        /// * `V2` new version of metering mode
-        /// * `AEGIS` Billing method for cloud security use
-        /// * `UNI_BACKUP` the backup of deduplication database
-        /// * `ARCHIVE` archive library.
+        /// (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Whether it is a remote backup warehouse. It's a boolean value.
+        /// (Bool) Whether it is a remote backup warehouse. It's a boolean value.
         /// </summary>
         public readonly bool Replication;
         /// <summary>
-        /// The region ID to which the remote backup Vault belongs.
+        /// (String) The region ID to which the remote backup Vault belongs.
         /// </summary>
         public readonly string ReplicationSourceRegionId;
         /// <summary>
-        /// The source vault ID of the remote backup Vault.
+        /// (String) The source vault ID of the remote backup Vault.
         /// </summary>
         public readonly string ReplicationSourceVaultId;
         /// <summary>
-        /// Warehouse-level data retention days, only valid for archive libraries.
+        /// (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// Whether to enable the backup search function.
+        /// (Bool) (Not yet open) Whether to enable the backup search function.
         /// </summary>
         public readonly bool SearchEnabled;
+        /// <summary>
+        /// (List) The list of data source types supported by the vault.
+        /// </summary>
         public readonly ImmutableArray<string> SourceTypes;
         /// <summary>
         /// The status of Vault. Valid values: `CREATED`, `ERROR`, `UNKNOWN`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Backup vault storage usage. The unit is Byte.
+        /// (String) Backup vault storage usage. The unit is Byte.
         /// </summary>
         public readonly string StorageSize;
         /// <summary>
-        /// The update time of the Vault. UNIX time in seconds.
+        /// (String) The update time of the Vault. UNIX time in seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// The ID of vault, same as `Id`.
+        /// (String) The ID of vault, same as `Id`.
         /// </summary>
         public readonly string VaultId;
         /// <summary>
-        /// The name of vault.
+        /// (String) The name of vault.
         /// </summary>
         public readonly string VaultName;
         /// <summary>
-        /// Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+        /// (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
         /// </summary>
         public readonly string VaultStatusMessage;
         /// <summary>
-        /// The storage class of vault. Valid values: `STANDARD`.
+        /// (String) The storage class of vault. Valid values: `STANDARD`.
         /// </summary>
         public readonly string VaultStorageClass;
         /// <summary>
-        /// The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+        /// VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+        /// - `STANDARD` - used in OSS, NAS and ECS File backup.
+        /// - `OTS_BACKUP` -  used in OTS backup.
         /// </summary>
         public readonly string VaultType;
 

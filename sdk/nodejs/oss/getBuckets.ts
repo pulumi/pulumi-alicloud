@@ -57,7 +57,7 @@ export interface GetBucketsArgs {
  */
 export interface GetBucketsResult {
     /**
-     * A list of buckets. Each element contains the following attributes:
+     * A list of buckets.
      */
     readonly buckets: outputs.oss.GetBucketsBucket[];
     /**
@@ -66,7 +66,7 @@ export interface GetBucketsResult {
     readonly id: string;
     readonly nameRegex?: string;
     /**
-     * A list of bucket names.
+     * (List) A list of bucket names.
      */
     readonly names: string[];
     readonly outputFile?: string;

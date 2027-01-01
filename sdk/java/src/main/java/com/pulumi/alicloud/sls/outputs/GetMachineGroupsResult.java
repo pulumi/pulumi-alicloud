@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetMachineGroupsResult {
     /**
-     * @return Machine Group name
+     * @return (String) Machine Group name
      * 
      */
     private @Nullable String groupName;
     /**
-     * @return A list of Machine Group Entries. Each element contains the following attributes:
+     * @return A list of Machine Group Entries.
      * 
      */
     private List<GetMachineGroupsGroup> groups;
@@ -30,7 +30,7 @@ public final class GetMachineGroupsResult {
      */
     private String id;
     /**
-     * @return A list of Machine Group IDs.
+     * @return (List) A list of Machine Group IDs.
      * 
      */
     private List<String> ids;
@@ -39,14 +39,14 @@ public final class GetMachineGroupsResult {
 
     private GetMachineGroupsResult() {}
     /**
-     * @return Machine Group name
+     * @return (String) Machine Group name
      * 
      */
     public Optional<String> groupName() {
         return Optional.ofNullable(this.groupName);
     }
     /**
-     * @return A list of Machine Group Entries. Each element contains the following attributes:
+     * @return A list of Machine Group Entries.
      * 
      */
     public List<GetMachineGroupsGroup> groups() {
@@ -60,7 +60,7 @@ public final class GetMachineGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of Machine Group IDs.
+     * @return (List) A list of Machine Group IDs.
      * 
      */
     public List<String> ids() {

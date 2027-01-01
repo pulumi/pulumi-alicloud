@@ -192,7 +192,7 @@ export interface GetDefenseRulesArgs {
  */
 export interface GetDefenseRulesResult {
     /**
-     * The protection rule type.
+     * (String) The protection rule type.
      */
     readonly defenseType?: string;
     readonly enableDetails?: boolean;
@@ -201,18 +201,18 @@ export interface GetDefenseRulesResult {
      */
     readonly id: string;
     /**
-     * A list of Defense Rule IDs.
+     * (List) A list of Defense Rule IDs.
      */
     readonly ids: string[];
     readonly instanceId: string;
     readonly outputFile?: string;
     readonly query?: string;
     /**
-     * The type of the rule.
+     * (String) The type of the rule.
      */
     readonly ruleType?: string;
     /**
-     * A list of Defense Rule Entries. Each element contains the following attributes:
+     * A list of Defense Rule Entries.
      */
     readonly rules: outputs.wafv3.GetDefenseRulesRule[];
 }

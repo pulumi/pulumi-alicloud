@@ -90,28 +90,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/handshakeAcceptance:HandshakeAcceptance")
 public class HandshakeAcceptance extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the invitation was created. The time is displayed in UTC.
+     * (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the invitation was created. The time is displayed in UTC.
+     * @return (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The time when the invitation expires. The time is displayed in UTC.
+     * (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     @Export(name="expireTime", refs={String.class}, tree="[0]")
     private Output<String> expireTime;
 
     /**
-     * @return The time when the invitation expires. The time is displayed in UTC.
+     * @return (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     public Output<String> expireTime() {
@@ -132,140 +132,140 @@ public class HandshakeAcceptance extends com.pulumi.resources.CustomResource {
         return this.handshakeId;
     }
     /**
-     * The real-name verification information of the invited account.
+     * (String) The real-name verification information of the invited account.
      * 
      */
     @Export(name="invitedAccountRealName", refs={String.class}, tree="[0]")
     private Output<String> invitedAccountRealName;
 
     /**
-     * @return The real-name verification information of the invited account.
+     * @return (String) The real-name verification information of the invited account.
      * 
      */
     public Output<String> invitedAccountRealName() {
         return this.invitedAccountRealName;
     }
     /**
-     * The ID of the management account of the resource directory.
+     * (String) The ID of the management account of the resource directory.
      * 
      */
     @Export(name="masterAccountId", refs={String.class}, tree="[0]")
     private Output<String> masterAccountId;
 
     /**
-     * @return The ID of the management account of the resource directory.
+     * @return (String) The ID of the management account of the resource directory.
      * 
      */
     public Output<String> masterAccountId() {
         return this.masterAccountId;
     }
     /**
-     * The name of the management account of the resource directory.
+     * (String) The name of the management account of the resource directory.
      * 
      */
     @Export(name="masterAccountName", refs={String.class}, tree="[0]")
     private Output<String> masterAccountName;
 
     /**
-     * @return The name of the management account of the resource directory.
+     * @return (String) The name of the management account of the resource directory.
      * 
      */
     public Output<String> masterAccountName() {
         return this.masterAccountName;
     }
     /**
-     * The real-name verification information of the management account.
+     * (String) The real-name verification information of the management account.
      * 
      */
     @Export(name="masterAccountRealName", refs={String.class}, tree="[0]")
     private Output<String> masterAccountRealName;
 
     /**
-     * @return The real-name verification information of the management account.
+     * @return (String) The real-name verification information of the management account.
      * 
      */
     public Output<String> masterAccountRealName() {
         return this.masterAccountRealName;
     }
     /**
-     * The time when the invitation was modified. The time is displayed in UTC.
+     * (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     @Export(name="modifyTime", refs={String.class}, tree="[0]")
     private Output<String> modifyTime;
 
     /**
-     * @return The time when the invitation was modified. The time is displayed in UTC.
+     * @return (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     public Output<String> modifyTime() {
         return this.modifyTime;
     }
     /**
-     * The note of the invitation.
+     * (String) The note of the invitation.
      * 
      */
     @Export(name="note", refs={String.class}, tree="[0]")
     private Output<String> note;
 
     /**
-     * @return The note of the invitation.
+     * @return (String) The note of the invitation.
      * 
      */
     public Output<String> note() {
         return this.note;
     }
     /**
-     * The ID of the resource directory.
+     * (String) The ID of the resource directory.
      * 
      */
     @Export(name="resourceDirectoryId", refs={String.class}, tree="[0]")
     private Output<String> resourceDirectoryId;
 
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public Output<String> resourceDirectoryId() {
         return this.resourceDirectoryId;
     }
     /**
-     * The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+     * (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+     * @return (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+     * (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
      * 
      */
     @Export(name="targetEntity", refs={String.class}, tree="[0]")
     private Output<String> targetEntity;
 
     /**
-     * @return The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+     * @return (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
      * 
      */
     public Output<String> targetEntity() {
         return this.targetEntity;
     }
     /**
-     * The type of the invited account. Valid values: `Account` and `Email`.
+     * (String) The type of the invited account. Valid values: `Account` and `Email`.
      * 
      */
     @Export(name="targetType", refs={String.class}, tree="[0]")
     private Output<String> targetType;
 
     /**
-     * @return The type of the invited account. Valid values: `Account` and `Email`.
+     * @return (String) The type of the invited account. Valid values: `Account` and `Email`.
      * 
      */
     public Output<String> targetType() {

@@ -114,7 +114,7 @@ type PublicEndpoint struct {
 	// The cluster ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
 	// Network type of the connection address. Valid values:
-	// - Public: Public network.
+	// - `Public`: Public network.
 	NetType pulumi.StringOutput `pulumi:"netType"`
 }
 
@@ -162,7 +162,7 @@ type publicEndpointState struct {
 	// The cluster ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
 	// Network type of the connection address. Valid values:
-	// - Public: Public network.
+	// - `Public`: Public network.
 	NetType *string `pulumi:"netType"`
 }
 
@@ -172,7 +172,7 @@ type PublicEndpointState struct {
 	// The cluster ID.
 	DbInstanceId pulumi.StringPtrInput
 	// Network type of the connection address. Valid values:
-	// - Public: Public network.
+	// - `Public`: Public network.
 	NetType pulumi.StringPtrInput
 }
 
@@ -192,7 +192,7 @@ type publicEndpointArgs struct {
 	// The cluster ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
 	// Network type of the connection address. Valid values:
-	// - Public: Public network.
+	// - `Public`: Public network.
 	NetType string `pulumi:"netType"`
 }
 
@@ -203,7 +203,7 @@ type PublicEndpointArgs struct {
 	// The cluster ID.
 	DbInstanceId pulumi.StringInput
 	// Network type of the connection address. Valid values:
-	// - Public: Public network.
+	// - `Public`: Public network.
 	NetType pulumi.StringInput
 }
 
@@ -305,7 +305,7 @@ func (o PublicEndpointOutput) DbInstanceId() pulumi.StringOutput {
 }
 
 // Network type of the connection address. Valid values:
-// - Public: Public network.
+// - `Public`: Public network.
 func (o PublicEndpointOutput) NetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicEndpoint) pulumi.StringOutput { return v.NetType }).(pulumi.StringOutput)
 }

@@ -66,9 +66,9 @@ type ReplicaPairDrill struct {
 
 	// Copy the ID of the pair. You can call DescribeDiskReplicaPairs to query the list of asynchronous replication pairs to obtain the replication pair ID.
 	PairId pulumi.StringOutput `pulumi:"pairId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ReplicaPairDrillId pulumi.StringOutput `pulumi:"replicaPairDrillId"`
-	// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+	// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -107,18 +107,18 @@ func GetReplicaPairDrill(ctx *pulumi.Context,
 type replicaPairDrillState struct {
 	// Copy the ID of the pair. You can call DescribeDiskReplicaPairs to query the list of asynchronous replication pairs to obtain the replication pair ID.
 	PairId *string `pulumi:"pairId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ReplicaPairDrillId *string `pulumi:"replicaPairDrillId"`
-	// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+	// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 	Status *string `pulumi:"status"`
 }
 
 type ReplicaPairDrillState struct {
 	// Copy the ID of the pair. You can call DescribeDiskReplicaPairs to query the list of asynchronous replication pairs to obtain the replication pair ID.
 	PairId pulumi.StringPtrInput
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ReplicaPairDrillId pulumi.StringPtrInput
-	// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+	// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 	Status pulumi.StringPtrInput
 }
 
@@ -235,12 +235,12 @@ func (o ReplicaPairDrillOutput) PairId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaPairDrill) pulumi.StringOutput { return v.PairId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o ReplicaPairDrillOutput) ReplicaPairDrillId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaPairDrill) pulumi.StringOutput { return v.ReplicaPairDrillId }).(pulumi.StringOutput)
 }
 
-// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 func (o ReplicaPairDrillOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaPairDrill) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -182,11 +182,11 @@ type Listener struct {
 	ListenerDescription pulumi.StringPtrOutput `pulumi:"listenerDescription"`
 	// The GWLB instance ID.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The server group ID.
 	ServerGroupId pulumi.StringOutput `pulumi:"serverGroupId"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags. You can specify at most 20 tags in each call.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -238,11 +238,11 @@ type listenerState struct {
 	ListenerDescription *string `pulumi:"listenerDescription"`
 	// The GWLB instance ID.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The server group ID.
 	ServerGroupId *string `pulumi:"serverGroupId"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status *string `pulumi:"status"`
 	// The tags. You can specify at most 20 tags in each call.
 	Tags map[string]string `pulumi:"tags"`
@@ -259,11 +259,11 @@ type ListenerState struct {
 	ListenerDescription pulumi.StringPtrInput
 	// The GWLB instance ID.
 	LoadBalancerId pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The server group ID.
 	ServerGroupId pulumi.StringPtrInput
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status pulumi.StringPtrInput
 	// The tags. You can specify at most 20 tags in each call.
 	Tags pulumi.StringMapInput
@@ -420,7 +420,7 @@ func (o ListenerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o ListenerOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -430,7 +430,7 @@ func (o ListenerOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the listener.
+// (String) The status of the listener.
 func (o ListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

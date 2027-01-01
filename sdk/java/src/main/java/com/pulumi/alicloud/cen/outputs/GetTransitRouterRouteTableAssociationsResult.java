@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterRouteTableAssociationsResult {
     /**
-     * @return A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+     * @return (List) A list of CEN Transit Router Route Table Associations. See `associations` below.
      * 
      */
     private List<GetTransitRouterRouteTableAssociationsAssociation> associations;
@@ -25,32 +25,32 @@ public final class GetTransitRouterRouteTableAssociationsResult {
      */
     private String id;
     /**
-     * @return A list of CEN Transit Router Route Table Association IDs.
+     * @return (List) A list of transit router attachment IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the route table.
+     * @return (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
      * 
      */
     private @Nullable String status;
     /**
-     * @return ID of the transit router attachment.
+     * @return (String) ID of the transit router attachment.
      * 
      */
     private @Nullable String transitRouterAttachmentId;
     private @Nullable String transitRouterAttachmentResourceId;
     private @Nullable String transitRouterAttachmentResourceType;
     /**
-     * @return ID of the transit router route table.
+     * @return (String) ID of the transit router route table.
      * 
      */
     private @Nullable String transitRouterRouteTableId;
 
     private GetTransitRouterRouteTableAssociationsResult() {}
     /**
-     * @return A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+     * @return (List) A list of CEN Transit Router Route Table Associations. See `associations` below.
      * 
      */
     public List<GetTransitRouterRouteTableAssociationsAssociation> associations() {
@@ -64,7 +64,7 @@ public final class GetTransitRouterRouteTableAssociationsResult {
         return this.id;
     }
     /**
-     * @return A list of CEN Transit Router Route Table Association IDs.
+     * @return (List) A list of transit router attachment IDs.
      * 
      */
     public List<String> ids() {
@@ -74,14 +74,14 @@ public final class GetTransitRouterRouteTableAssociationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the route table.
+     * @return (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return ID of the transit router attachment.
+     * @return (String) ID of the transit router attachment.
      * 
      */
     public Optional<String> transitRouterAttachmentId() {
@@ -94,7 +94,7 @@ public final class GetTransitRouterRouteTableAssociationsResult {
         return Optional.ofNullable(this.transitRouterAttachmentResourceType);
     }
     /**
-     * @return ID of the transit router route table.
+     * @return (String) ID of the transit router route table.
      * 
      */
     public Optional<String> transitRouterRouteTableId() {

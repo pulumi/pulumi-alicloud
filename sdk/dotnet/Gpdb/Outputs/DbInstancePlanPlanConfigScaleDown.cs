@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string? PlanCronTime;
         /// <summary>
-        /// (Available since v1.231.0) The status of the plan task.
+        /// (String, Available since v1.231.0) The status of the plan task.
         /// </summary>
         public readonly string? PlanTaskStatus;
 

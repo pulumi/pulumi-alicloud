@@ -86,7 +86,7 @@ type GetRouteTablesArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The route table name.
 	RouteTableName *string `pulumi:"routeTableName"`
-	// The route table type.
+	// The route table type. Valid values: `System`, `Custom`.
 	RouteTableType *string `pulumi:"routeTableType"`
 	// The router ID.
 	RouterId *string `pulumi:"routerId"`
@@ -104,32 +104,32 @@ type GetRouteTablesArgs struct {
 type GetRouteTablesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Optional) A list of Route Tables IDs.
+	// (Optional, List) A list of Route Tables IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Route Tables names.
+	// (List) A list of Route Tables names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The Id of resource group which route tables belongs.
+	// (String) The Id of resource group which route tables belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The route table name.
+	// (String) The route table name.
 	RouteTableName *string `pulumi:"routeTableName"`
-	// The type of route table.
+	// (String) The type of route table.
 	RouteTableType *string `pulumi:"routeTableType"`
-	// Router Id of the route table.
+	// (String) Router Id of the route table.
 	RouterId *string `pulumi:"routerId"`
-	// The route type.
+	// (String) The route type.
 	RouterType *string `pulumi:"routerType"`
-	// The status of route table.
+	// (String) The status of route table.
 	Status *string `pulumi:"status"`
-	// A list of Route Tables. Each element contains the following attributes:
+	// A list of Route Tables.
 	Tables []GetRouteTablesTable `pulumi:"tables"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// The VPC ID.
+	// (String) The VPC ID.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -152,7 +152,7 @@ type GetRouteTablesOutputArgs struct {
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
 	// The route table name.
 	RouteTableName pulumi.StringPtrInput `pulumi:"routeTableName"`
-	// The route table type.
+	// The route table type. Valid values: `System`, `Custom`.
 	RouteTableType pulumi.StringPtrInput `pulumi:"routeTableType"`
 	// The router ID.
 	RouterId pulumi.StringPtrInput `pulumi:"routerId"`
@@ -190,7 +190,7 @@ func (o GetRouteTablesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional) A list of Route Tables IDs.
+// (Optional, List) A list of Route Tables IDs.
 func (o GetRouteTablesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -199,7 +199,7 @@ func (o GetRouteTablesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Route Tables names.
+// (List) A list of Route Tables names.
 func (o GetRouteTablesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -216,42 +216,42 @@ func (o GetRouteTablesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The Id of resource group which route tables belongs.
+// (String) The Id of resource group which route tables belongs.
 func (o GetRouteTablesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The route table name.
+// (String) The route table name.
 func (o GetRouteTablesResultOutput) RouteTableName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.RouteTableName }).(pulumi.StringPtrOutput)
 }
 
-// The type of route table.
+// (String) The type of route table.
 func (o GetRouteTablesResultOutput) RouteTableType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.RouteTableType }).(pulumi.StringPtrOutput)
 }
 
-// Router Id of the route table.
+// (String) Router Id of the route table.
 func (o GetRouteTablesResultOutput) RouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.RouterId }).(pulumi.StringPtrOutput)
 }
 
-// The route type.
+// (String) The route type.
 func (o GetRouteTablesResultOutput) RouterType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.RouterType }).(pulumi.StringPtrOutput)
 }
 
-// The status of route table.
+// (String) The status of route table.
 func (o GetRouteTablesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of Route Tables. Each element contains the following attributes:
+// A list of Route Tables.
 func (o GetRouteTablesResultOutput) Tables() GetRouteTablesTableArrayOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) []GetRouteTablesTable { return v.Tables }).(GetRouteTablesTableArrayOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetRouteTablesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -260,7 +260,7 @@ func (o GetRouteTablesResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// The VPC ID.
+// (String) The VPC ID.
 func (o GetRouteTablesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteTablesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

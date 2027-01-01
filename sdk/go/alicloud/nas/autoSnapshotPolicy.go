@@ -82,9 +82,9 @@ type AutoSnapshotPolicy struct {
 	// - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
 	// - The value of this parameter is empty by default.
 	AutoSnapshotPolicyName pulumi.StringPtrOutput `pulumi:"autoSnapshotPolicyName"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The file system type.
+	// The file system type. Valid values: `extreme`.
 	FileSystemType pulumi.StringOutput `pulumi:"fileSystemType"`
 	// The day on which an auto snapshot is created.
 	// - A maximum of 7 time points can be selected.
@@ -93,7 +93,7 @@ type AutoSnapshotPolicy struct {
 	// The number of days for which you want to retain auto snapshots. Unit: days. Valid values:
 	// - `-1`: the default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
 	RetentionDays pulumi.IntOutput `pulumi:"retentionDays"`
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The point in time at which an auto snapshot is created.
 	// - A maximum of 24 time points can be selected.
@@ -143,9 +143,9 @@ type autoSnapshotPolicyState struct {
 	// - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
 	// - The value of this parameter is empty by default.
 	AutoSnapshotPolicyName *string `pulumi:"autoSnapshotPolicyName"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
-	// The file system type.
+	// The file system type. Valid values: `extreme`.
 	FileSystemType *string `pulumi:"fileSystemType"`
 	// The day on which an auto snapshot is created.
 	// - A maximum of 7 time points can be selected.
@@ -154,7 +154,7 @@ type autoSnapshotPolicyState struct {
 	// The number of days for which you want to retain auto snapshots. Unit: days. Valid values:
 	// - `-1`: the default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
 	RetentionDays *int `pulumi:"retentionDays"`
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status *string `pulumi:"status"`
 	// The point in time at which an auto snapshot is created.
 	// - A maximum of 24 time points can be selected.
@@ -169,9 +169,9 @@ type AutoSnapshotPolicyState struct {
 	// - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
 	// - The value of this parameter is empty by default.
 	AutoSnapshotPolicyName pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
-	// The file system type.
+	// The file system type. Valid values: `extreme`.
 	FileSystemType pulumi.StringPtrInput
 	// The day on which an auto snapshot is created.
 	// - A maximum of 7 time points can be selected.
@@ -180,7 +180,7 @@ type AutoSnapshotPolicyState struct {
 	// The number of days for which you want to retain auto snapshots. Unit: days. Valid values:
 	// - `-1`: the default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
 	RetentionDays pulumi.IntPtrInput
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status pulumi.StringPtrInput
 	// The point in time at which an auto snapshot is created.
 	// - A maximum of 24 time points can be selected.
@@ -205,7 +205,7 @@ type autoSnapshotPolicyArgs struct {
 	// - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
 	// - The value of this parameter is empty by default.
 	AutoSnapshotPolicyName *string `pulumi:"autoSnapshotPolicyName"`
-	// The file system type.
+	// The file system type. Valid values: `extreme`.
 	FileSystemType *string `pulumi:"fileSystemType"`
 	// The day on which an auto snapshot is created.
 	// - A maximum of 7 time points can be selected.
@@ -228,7 +228,7 @@ type AutoSnapshotPolicyArgs struct {
 	// - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
 	// - The value of this parameter is empty by default.
 	AutoSnapshotPolicyName pulumi.StringPtrInput
-	// The file system type.
+	// The file system type. Valid values: `extreme`.
 	FileSystemType pulumi.StringPtrInput
 	// The day on which an auto snapshot is created.
 	// - A maximum of 7 time points can be selected.
@@ -339,12 +339,12 @@ func (o AutoSnapshotPolicyOutput) AutoSnapshotPolicyName() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringPtrOutput { return v.AutoSnapshotPolicyName }).(pulumi.StringPtrOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o AutoSnapshotPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The file system type.
+// The file system type. Valid values: `extreme`.
 func (o AutoSnapshotPolicyOutput) FileSystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.FileSystemType }).(pulumi.StringOutput)
 }
@@ -362,7 +362,7 @@ func (o AutoSnapshotPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.IntOutput { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// The status of the automatic snapshot policy.
+// (String) The status of the automatic snapshot policy.
 func (o AutoSnapshotPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

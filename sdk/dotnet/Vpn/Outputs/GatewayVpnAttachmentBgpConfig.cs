@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GatewayVpnAttachmentBgpConfig
     {
         /// <summary>
-        /// Whether to enable the BGP function. Valid values: true or false (default).
+        /// Whether to enable the BGP function. Valid values: `True` or `False` (default).
         /// </summary>
         public readonly bool? Enable;
         /// <summary>
-        /// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+        /// The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
         /// </summary>
         public readonly int? LocalAsn;
         /// <summary>
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string? LocalBgpIp;
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         public readonly string? Status;
         /// <summary>

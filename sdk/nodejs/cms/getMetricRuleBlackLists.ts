@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
  *
- * > **NOTE:** Available in 1.194.0+
+ * > **NOTE:** Available since v1.194.0+
  *
  * ## Example Usage
  *
@@ -46,7 +46,7 @@ export function getMetricRuleBlackLists(args?: GetMetricRuleBlackListsArgs, opts
  */
 export interface GetMetricRuleBlackListsArgs {
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      */
     category?: string;
     /**
@@ -65,6 +65,9 @@ export interface GetMetricRuleBlackListsArgs {
      * The data namespace of the cloud service.
      */
     namespace?: string;
+    /**
+     * The order of the Metric Rule Black List.
+     */
     order?: number;
     /**
      * File name where to save data source results (after running `pulumi preview`).
@@ -79,7 +82,7 @@ export interface GetMetricRuleBlackListsArgs {
  */
 export interface GetMetricRuleBlackListsResult {
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * (String) Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      */
     readonly category?: string;
     /**
@@ -87,24 +90,24 @@ export interface GetMetricRuleBlackListsResult {
      */
     readonly id: string;
     /**
-     * A list of Metric Rule Black List IDs.
+     * (List) A list of Metric Rule Black List IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Metric Rule Black List Entries. Each element contains the following attributes:
+     * A list of Metric Rule Black List Entries.
      */
     readonly lists: outputs.cms.GetMetricRuleBlackListsList[];
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     readonly metricRuleBlackListId?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Metric Rule Black Lists.
+     * (List) A list of name of Metric Rule Black Lists.
      */
     readonly names: string[];
     /**
-     * The data namespace of the cloud service.
+     * (String) The data namespace of the cloud service.
      */
     readonly namespace?: string;
     readonly order?: number;
@@ -115,7 +118,7 @@ export interface GetMetricRuleBlackListsResult {
 /**
  * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
  *
- * > **NOTE:** Available in 1.194.0+
+ * > **NOTE:** Available since v1.194.0+
  *
  * ## Example Usage
  *
@@ -152,7 +155,7 @@ export function getMetricRuleBlackListsOutput(args?: GetMetricRuleBlackListsOutp
  */
 export interface GetMetricRuleBlackListsOutputArgs {
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -171,6 +174,9 @@ export interface GetMetricRuleBlackListsOutputArgs {
      * The data namespace of the cloud service.
      */
     namespace?: pulumi.Input<string | undefined>;
+    /**
+     * The order of the Metric Rule Black List.
+     */
     order?: pulumi.Input<number | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).

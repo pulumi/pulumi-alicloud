@@ -62,14 +62,18 @@ public final class UserProvisioningArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Processing Policy for Synchronization Conflicts
+     * The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      * 
      */
     @Import(name="duplicationStrategy", required=true)
     private Output<String> duplicationStrategy;
 
     /**
-     * @return Processing Policy for Synchronization Conflicts
+     * @return The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      * 
      */
     public Output<String> duplicationStrategy() {
@@ -122,14 +126,14 @@ public final class UserProvisioningArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The target type associated with the synchronization
+     * The target type associated with the synchronization. Valid values: `RD-Account`.
      * 
      */
     @Import(name="targetType", required=true)
     private Output<String> targetType;
 
     /**
-     * @return The target type associated with the synchronization
+     * @return The target type associated with the synchronization. Valid values: `RD-Account`.
      * 
      */
     public Output<String> targetType() {
@@ -231,7 +235,9 @@ public final class UserProvisioningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param duplicationStrategy Processing Policy for Synchronization Conflicts
+         * @param duplicationStrategy The conflict handling policy when a RAM user with the same name already exists. Supported values:
+         * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+         * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
          * 
          * @return builder
          * 
@@ -242,7 +248,9 @@ public final class UserProvisioningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param duplicationStrategy Processing Policy for Synchronization Conflicts
+         * @param duplicationStrategy The conflict handling policy when a RAM user with the same name already exists. Supported values:
+         * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+         * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
          * 
          * @return builder
          * 
@@ -315,7 +323,7 @@ public final class UserProvisioningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param targetType The target type associated with the synchronization
+         * @param targetType The target type associated with the synchronization. Valid values: `RD-Account`.
          * 
          * @return builder
          * 
@@ -326,7 +334,7 @@ public final class UserProvisioningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param targetType The target type associated with the synchronization
+         * @param targetType The target type associated with the synchronization. Valid values: `RD-Account`.
          * 
          * @return builder
          * 

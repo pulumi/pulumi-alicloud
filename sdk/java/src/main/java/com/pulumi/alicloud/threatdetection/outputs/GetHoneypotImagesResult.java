@@ -20,18 +20,18 @@ public final class GetHoneypotImagesResult {
      */
     private String id;
     /**
-     * @return A list of Honeypot Image IDs.
+     * @return (List) A list of Honeypot Image IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Honeypot Image Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Image Entries.
      * 
      */
     private List<GetHoneypotImagesImage> images;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Honeypot Images.
+     * @return (List) A list of name of Honeypot Images.
      * 
      */
     private List<String> names;
@@ -47,14 +47,14 @@ public final class GetHoneypotImagesResult {
         return this.id;
     }
     /**
-     * @return A list of Honeypot Image IDs.
+     * @return (List) A list of Honeypot Image IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Honeypot Image Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Image Entries.
      * 
      */
     public List<GetHoneypotImagesImage> images() {
@@ -64,7 +64,7 @@ public final class GetHoneypotImagesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Honeypot Images.
+     * @return (List) A list of name of Honeypot Images.
      * 
      */
     public List<String> names() {

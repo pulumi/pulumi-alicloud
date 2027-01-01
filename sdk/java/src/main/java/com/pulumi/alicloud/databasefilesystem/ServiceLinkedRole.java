@@ -15,7 +15,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
  * 
  * Using this data source can create Dbfs service-linked roles(SLR). Dbfs may need to access another Alibaba Cloud service to implement a specific feature. In this case, Dbfs must assume a specific service-linked role, which is a Resource Access Management (RAM) role, to obtain permissions to access another Alibaba Cloud service.
  * 
@@ -84,14 +84,14 @@ public class ServiceLinkedRole extends com.pulumi.resources.CustomResource {
         return this.productName;
     }
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      * 
      */
     @Export(name="status", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> status;
 
     /**
-     * @return The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * @return (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      * 
      */
     public Output<Boolean> status() {

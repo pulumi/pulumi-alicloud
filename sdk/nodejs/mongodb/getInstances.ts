@@ -112,7 +112,7 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     /**
-     * The zone ID of the instance.
+     * (String) The zone ID of the instance.
      */
     readonly availabilityZone?: string;
     readonly enableDetails?: boolean;
@@ -122,29 +122,29 @@ export interface GetInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The instance type.
+     * (String) The instance type.
      */
     readonly instanceClass?: string;
     /**
-     * The instance architecture.
+     * (String) The instance architecture.
      */
     readonly instanceType?: string;
     /**
-     * A list of Instances. Each element contains the following attributes:
+     * A list of Instances.
      */
     readonly instances: outputs.mongodb.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * (Available since v1.42.0) A list of Instance names.
+     * (List, Available since v1.42.0) A list of Instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     readonly status?: string;
     /**
-     * (Available since v1.66.0) The details of the resource tags.
+     * (Map, Available since v1.66.0) The details of the resource tags.
      */
     readonly tags?: {[key: string]: string};
 }

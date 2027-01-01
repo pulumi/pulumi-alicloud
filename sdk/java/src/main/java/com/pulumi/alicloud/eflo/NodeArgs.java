@@ -75,7 +75,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Node Model
+     * Node Model. This parameter conflicts with `machineType`.
      * 
      * @deprecated Field &#39;computing_server&#39; has been deprecated from provider version 1.261.0. New field &#39;machine_type&#39; instead.
      * 
@@ -85,7 +85,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> computingServer;
 
     /**
-     * @return Node Model
+     * @return Node Model. This parameter conflicts with `machineType`.
      * 
      * @deprecated Field &#39;computing_server&#39; has been deprecated from provider version 1.261.0. New field &#39;machine_type&#39; instead.
      * 
@@ -235,14 +235,22 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * node type
+     * The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      * 
      */
     @Import(name="nodeType")
     private @Nullable Output<String> nodeType;
 
     /**
-     * @return node type
+     * @return The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      * 
      */
     public Optional<Output<String>> nodeType() {
@@ -269,7 +277,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      * 
      */
@@ -277,7 +285,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * @return The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      * 
      */
@@ -324,7 +332,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Automatic renewal period, in months.
+     * Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -333,7 +341,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period, in months.
+     * @return Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -344,8 +352,8 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * The default ManualRenewal.
      * 
@@ -355,8 +363,8 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * The default ManualRenewal.
      * 
@@ -419,14 +427,14 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * The status of the resource. Valid values: `Unused`, `Using`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the resource. Valid values: `Unused`, `Using`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -449,14 +457,14 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Custom Data
+     * The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     @Import(name="userData")
     private @Nullable Output<String> userData;
 
     /**
-     * @return Custom Data
+     * @return The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     public Optional<Output<String>> userData() {
@@ -632,7 +640,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param computingServer Node Model
+         * @param computingServer Node Model. This parameter conflicts with `machineType`.
          * 
          * @return builder
          * 
@@ -646,7 +654,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param computingServer Node Model
+         * @param computingServer Node Model. This parameter conflicts with `machineType`.
          * 
          * @return builder
          * 
@@ -872,7 +880,11 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeType node type
+         * @param nodeType The node type. Supported values:
+         * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+         * - `ebs-enhanced`: Enhanced EBS node specification.
+         * - `cpfs-enhanced`: Enhanced CPFS node specification.
+         * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
          * 
          * @return builder
          * 
@@ -883,7 +895,11 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeType node type
+         * @param nodeType The node type. Supported values:
+         * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+         * - `ebs-enhanced`: Enhanced EBS node specification.
+         * - `cpfs-enhanced`: Enhanced CPFS node specification.
+         * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
          * 
          * @return builder
          * 
@@ -918,7 +934,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+         * @param paymentType The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
          * The default is Subscription.
          * 
          * @return builder
@@ -930,7 +946,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+         * @param paymentType The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
          * The default is Subscription.
          * 
          * @return builder
@@ -991,7 +1007,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period, in months.
+         * @param renewPeriod Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
          * 
          * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
          * 
@@ -1004,7 +1020,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period, in months.
+         * @param renewPeriod Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
          * 
          * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
          * 
@@ -1017,8 +1033,8 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * The default ManualRenewal.
          * 
@@ -1032,8 +1048,8 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * The default ManualRenewal.
          * 
@@ -1116,7 +1132,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the resource. Valid values: `Unused`, `Using`.
          * 
          * @return builder
          * 
@@ -1127,7 +1143,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the resource. Valid values: `Unused`, `Using`.
          * 
          * @return builder
          * 
@@ -1158,7 +1174,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData Custom Data
+         * @param userData The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
          * 
          * @return builder
          * 
@@ -1169,7 +1185,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData Custom Data
+         * @param userData The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
          * 
          * @return builder
          * 

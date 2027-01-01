@@ -29,7 +29,7 @@ class ChartRepositoryArgs:
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry instance.
         :param pulumi.Input[_builtins.str] repo_name: The name of the repository that you want to create.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The namespace to which the repository belongs.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of the namespace.
         :param pulumi.Input[_builtins.str] repo_type: The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
         :param pulumi.Input[_builtins.str] summary: The summary about the repository.
         """
@@ -69,7 +69,7 @@ class ChartRepositoryArgs:
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The namespace to which the repository belongs.
+        The name of the namespace.
         """
         return pulumi.get(self, "repo_namespace_name")
 
@@ -109,14 +109,16 @@ class _ChartRepositoryState:
                  repo_name: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_namespace_name: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  summary: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering ChartRepository resources.
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry instance.
         :param pulumi.Input[_builtins.str] repo_name: The name of the repository that you want to create.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The namespace to which the repository belongs.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of the namespace.
         :param pulumi.Input[_builtins.str] repo_type: The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String, Available since v2.8.0) The ID of the resource group.
         :param pulumi.Input[_builtins.str] summary: The summary about the repository.
         """
         if instance_id is not None:
@@ -127,6 +129,8 @@ class _ChartRepositoryState:
             pulumi.set(__self__, "repo_namespace_name", repo_namespace_name)
         if repo_type is not None:
             pulumi.set(__self__, "repo_type", repo_type)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if summary is not None:
             pulumi.set(__self__, "summary", summary)
 
@@ -158,7 +162,7 @@ class _ChartRepositoryState:
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The namespace to which the repository belongs.
+        The name of the namespace.
         """
         return pulumi.get(self, "repo_namespace_name")
 
@@ -177,6 +181,18 @@ class _ChartRepositoryState:
     @repo_type.setter
     def repo_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.8.0) The ID of the resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -257,7 +273,7 @@ class ChartRepository(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry instance.
         :param pulumi.Input[_builtins.str] repo_name: The name of the repository that you want to create.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The namespace to which the repository belongs.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of the namespace.
         :param pulumi.Input[_builtins.str] repo_type: The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
         :param pulumi.Input[_builtins.str] summary: The summary about the repository.
         """
@@ -357,6 +373,7 @@ class ChartRepository(pulumi.CustomResource):
             __props__.__dict__["repo_namespace_name"] = repo_namespace_name
             __props__.__dict__["repo_type"] = repo_type
             __props__.__dict__["summary"] = summary
+            __props__.__dict__["resource_group_id"] = None
         super(ChartRepository, __self__).__init__(
             'alicloud:cr/chartRepository:ChartRepository',
             resource_name,
@@ -371,6 +388,7 @@ class ChartRepository(pulumi.CustomResource):
             repo_name: pulumi.Input[Optional[_builtins.str]] = None,
             repo_namespace_name: pulumi.Input[Optional[_builtins.str]] = None,
             repo_type: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             summary: pulumi.Input[Optional[_builtins.str]] = None) -> 'ChartRepository':
         """
         Get an existing ChartRepository resource's state with the given name, id, and optional extra
@@ -381,8 +399,9 @@ class ChartRepository(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry instance.
         :param pulumi.Input[_builtins.str] repo_name: The name of the repository that you want to create.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The namespace to which the repository belongs.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of the namespace.
         :param pulumi.Input[_builtins.str] repo_type: The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String, Available since v2.8.0) The ID of the resource group.
         :param pulumi.Input[_builtins.str] summary: The summary about the repository.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -393,6 +412,7 @@ class ChartRepository(pulumi.CustomResource):
         __props__.__dict__["repo_name"] = repo_name
         __props__.__dict__["repo_namespace_name"] = repo_namespace_name
         __props__.__dict__["repo_type"] = repo_type
+        __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["summary"] = summary
         return ChartRepository(resource_name, opts=opts, __props__=__props__)
 
@@ -403,12 +423,14 @@ class ChartRepository(pulumi.CustomResource):
             repo_name: pulumi.Input[Optional[_builtins.str]] = None,
             repo_namespace_name: pulumi.Input[Optional[_builtins.str]] = None,
             repo_type: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             summary: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["instanceId"] = instance_id
         __props__["repoName"] = repo_name
         __props__["repoNamespaceName"] = repo_namespace_name
         __props__["repoType"] = repo_type
+        __props__["resourceGroupId"] = resource_group_id
         __props__["summary"] = summary
         return pulumi.runtime.exists_resource(None, 'alicloud:cr/chartRepository:ChartRepository', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -432,7 +454,7 @@ class ChartRepository(pulumi.CustomResource):
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The namespace to which the repository belongs.
+        The name of the namespace.
         """
         return pulumi.get(self, "repo_namespace_name")
 
@@ -443,6 +465,14 @@ class ChartRepository(pulumi.CustomResource):
         The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
         """
         return pulumi.get(self, "repo_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.8.0) The ID of the resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter

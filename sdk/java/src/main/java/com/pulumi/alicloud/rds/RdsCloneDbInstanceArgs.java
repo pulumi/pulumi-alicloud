@@ -24,14 +24,14 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     public static final RdsCloneDbInstanceArgs Empty = new RdsCloneDbInstanceArgs();
 
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
-     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     public Optional<Output<String>> acl() {
@@ -40,8 +40,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * How to upgrade the minor version of the instance. Valid values:
-     * * **Auto**: automatically upgrade the minor version.
-     * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+     * * `Auto`: automatically upgrade the minor version.
+     * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
      * 
      */
     @Import(name="autoUpgradeMinorVersion")
@@ -49,8 +49,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return How to upgrade the minor version of the instance. Valid values:
-     * * **Auto**: automatically upgrade the minor version.
-     * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+     * * `Auto`: automatically upgrade the minor version.
+     * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
      * 
      */
     public Optional<Output<String>> autoUpgradeMinorVersion() {
@@ -78,8 +78,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The type of backup that is used to restore the data of the original instance. Valid values:
-     * * **FullBackup**: full backup
-     * * **IncrementalBackup**: incremental backup
+     * * `FullBackup`: full backup
+     * * `IncrementalBackup`: incremental backup
      * 
      */
     @Import(name="backupType")
@@ -87,8 +87,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The type of backup that is used to restore the data of the original instance. Valid values:
-     * * **FullBackup**: full backup
-     * * **IncrementalBackup**: incremental backup
+     * * `FullBackup`: full backup
+     * * `IncrementalBackup`: incremental backup
      * 
      */
     public Optional<Output<String>> backupType() {
@@ -96,7 +96,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
      * * **aliyun**: using cloud certificates
      * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
      * 
@@ -105,7 +105,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     private @Nullable Output<String> caType;
 
     /**
-     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
      * * **aliyun**: using cloud certificates
      * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
      * 
@@ -116,14 +116,10 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * Instance series. Valid values:
-     * * **Basic**: Basic Edition
-     * * **HighAvailability**: High availability
-     * * **AlwaysOn**: Cluster Edition
-     * * **Finance**: Three-node Enterprise Edition.
-     * * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-     * * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-     * * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-     * * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+     * * `Basic`: Basic Edition
+     * * `HighAvailability`: High availability
+     * * `AlwaysOn`: Cluster Edition
+     * * `Finance`: Three-node Enterprise Edition.
      * 
      */
     @Import(name="category")
@@ -131,14 +127,10 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return Instance series. Valid values:
-     * * **Basic**: Basic Edition
-     * * **HighAvailability**: High availability
-     * * **AlwaysOn**: Cluster Edition
-     * * **Finance**: Three-node Enterprise Edition.
-     * * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-     * * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-     * * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-     * * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+     * * `Basic`: Basic Edition
+     * * `HighAvailability`: High availability
+     * * `AlwaysOn`: Cluster Edition
+     * * `Finance`: Three-node Enterprise Edition.
      * 
      */
     public Optional<Output<String>> category() {
@@ -161,14 +153,14 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
      * 
      */
     @Import(name="clientCaCert")
     private @Nullable Output<String> clientCaCert;
 
     /**
-     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
      * 
      */
     public Optional<Output<String>> clientCaCert() {
@@ -191,14 +183,14 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
      * 
      */
     @Import(name="clientCertRevocationList")
     private @Nullable Output<String> clientCertRevocationList;
 
     /**
-     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
      * 
      */
     public Optional<Output<String>> clientCertRevocationList() {
@@ -286,12 +278,6 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The type of storage media that is used for the new instance. Valid values:
-     * * **local_ssd**: local SSDs
-     * * **cloud_ssd**: standard SSDs
-     * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-     * * **cloud_essd2**: ESSDs of PL2
-     * * **cloud_essd3**: ESSDs of PL3
-     * * **general_essd**: general ESSDS Available since v1.258.0
      * 
      */
     @Import(name="dbInstanceStorageType", required=true)
@@ -299,12 +285,6 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The type of storage media that is used for the new instance. Valid values:
-     * * **local_ssd**: local SSDs
-     * * **cloud_ssd**: standard SSDs
-     * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-     * * **cloud_essd2**: ESSDs of PL2
-     * * **cloud_essd3**: ESSDs of PL3
-     * * **general_essd**: general ESSDS Available since v1.258.0
      * 
      */
     public Output<String> dbInstanceStorageType() {
@@ -433,14 +413,22 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * @return Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -471,14 +459,14 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      * 
      */
     @Import(name="forceRestart")
     private @Nullable Output<Boolean> forceRestart;
 
     /**
-     * @return Set it to true to make some parameter efficient when modifying them. Default to false.
+     * @return Set it to true to make some parameter efficient when modifying them. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> forceRestart() {
@@ -487,8 +475,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The high availability mode. Valid values:
-     * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-     * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+     * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+     * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
      * 
      */
     @Import(name="haMode")
@@ -496,8 +484,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The high availability mode. Valid values:
-     * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-     * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+     * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+     * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
      * 
      */
     public Optional<Output<String>> haMode() {
@@ -506,8 +494,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The network type of the instance. Valid values:
-     * * **Classic**: Classic Network
-     * * **VPC**: VPC.
+     * * `Classic`: Classic Network
+     * * `VPC`: VPC.
      * 
      */
     @Import(name="instanceNetworkType")
@@ -515,8 +503,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The network type of the instance. Valid values:
-     * * **Classic**: Classic Network
-     * * **VPC**: VPC.
+     * * `Classic`: Classic Network
+     * * `VPC`: VPC.
      * 
      */
     public Optional<Output<String>> instanceNetworkType() {
@@ -667,14 +655,24 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The released keep policy.
+     * The retention policy for archived backups after the instance is released. Supported values:
+     * - `None`: Does not retain any archived backup.
+     * - `Lastest`: Retains the last archived backup.
+     * - `All`: Retains all archived backups.
+     * 
+     * Only RDS MySQL instances that use high-performance local disks support this parameter.
      * 
      */
     @Import(name="releasedKeepPolicy")
     private @Nullable Output<String> releasedKeepPolicy;
 
     /**
-     * @return The released keep policy.
+     * @return The retention policy for archived backups after the instance is released. Supported values:
+     * - `None`: Does not retain any archived backup.
+     * - `Lastest`: Retains the last archived backup.
+     * - `All`: Retains all archived backups.
+     * 
+     * Only RDS MySQL instances that use high-performance local disks support this parameter.
      * 
      */
     public Optional<Output<String>> releasedKeepPolicy() {
@@ -682,14 +680,14 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     @Import(name="replicationAcl")
     private @Nullable Output<String> replicationAcl;
 
     /**
-     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * @return This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      * 
      */
     public Optional<Output<String>> replicationAcl() {
@@ -890,9 +888,9 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-     * * **Sync**: strong synchronization
-     * * **Semi-sync**: Semi-synchronous
-     * * **Async**: asynchronous
+     * * `Sync`: strong synchronization
+     * * `Semi-sync`: Semi-synchronous
+     * * `Async`: asynchronous
      * 
      * &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
      * 
@@ -902,9 +900,9 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-     * * **Sync**: strong synchronization
-     * * **Semi-sync**: Semi-synchronous
-     * * **Async**: asynchronous
+     * * `Sync`: strong synchronization
+     * * `Semi-sync`: Semi-synchronous
+     * * `Async`: asynchronous
      * 
      * &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
      * 
@@ -951,8 +949,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      * 
      */
     @Import(name="tcpConnectionType")
@@ -960,8 +958,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      * 
      */
     public Optional<Output<String>> tcpConnectionType() {
@@ -1183,7 +1181,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param acl This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+         * @param acl This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -1194,7 +1192,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param acl This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+         * @param acl This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -1205,8 +1203,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param autoUpgradeMinorVersion How to upgrade the minor version of the instance. Valid values:
-         * * **Auto**: automatically upgrade the minor version.
-         * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+         * * `Auto`: automatically upgrade the minor version.
+         * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
          * 
          * @return builder
          * 
@@ -1218,8 +1216,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param autoUpgradeMinorVersion How to upgrade the minor version of the instance. Valid values:
-         * * **Auto**: automatically upgrade the minor version.
-         * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+         * * `Auto`: automatically upgrade the minor version.
+         * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
          * 
          * @return builder
          * 
@@ -1255,8 +1253,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param backupType The type of backup that is used to restore the data of the original instance. Valid values:
-         * * **FullBackup**: full backup
-         * * **IncrementalBackup**: incremental backup
+         * * `FullBackup`: full backup
+         * * `IncrementalBackup`: incremental backup
          * 
          * @return builder
          * 
@@ -1268,8 +1266,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param backupType The type of backup that is used to restore the data of the original instance. Valid values:
-         * * **FullBackup**: full backup
-         * * **IncrementalBackup**: incremental backup
+         * * `FullBackup`: full backup
+         * * `IncrementalBackup`: incremental backup
          * 
          * @return builder
          * 
@@ -1279,7 +1277,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param caType This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+         * @param caType This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
          * * **aliyun**: using cloud certificates
          * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
          * 
@@ -1292,7 +1290,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param caType This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+         * @param caType This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
          * * **aliyun**: using cloud certificates
          * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
          * 
@@ -1305,14 +1303,10 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param category Instance series. Valid values:
-         * * **Basic**: Basic Edition
-         * * **HighAvailability**: High availability
-         * * **AlwaysOn**: Cluster Edition
-         * * **Finance**: Three-node Enterprise Edition.
-         * * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-         * * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-         * * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-         * * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+         * * `Basic`: Basic Edition
+         * * `HighAvailability`: High availability
+         * * `AlwaysOn`: Cluster Edition
+         * * `Finance`: Three-node Enterprise Edition.
          * 
          * @return builder
          * 
@@ -1324,14 +1318,10 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param category Instance series. Valid values:
-         * * **Basic**: Basic Edition
-         * * **HighAvailability**: High availability
-         * * **AlwaysOn**: Cluster Edition
-         * * **Finance**: Three-node Enterprise Edition.
-         * * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-         * * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-         * * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-         * * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+         * * `Basic`: Basic Edition
+         * * `HighAvailability`: High availability
+         * * `AlwaysOn`: Cluster Edition
+         * * `Finance`: Three-node Enterprise Edition.
          * 
          * @return builder
          * 
@@ -1362,7 +1352,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param clientCaCert This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+         * @param clientCaCert This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
          * 
          * @return builder
          * 
@@ -1373,7 +1363,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param clientCaCert This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+         * @param clientCaCert This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
          * 
          * @return builder
          * 
@@ -1404,7 +1394,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param clientCertRevocationList This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+         * @param clientCertRevocationList This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
          * 
          * @return builder
          * 
@@ -1415,7 +1405,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param clientCertRevocationList This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+         * @param clientCertRevocationList This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
          * 
          * @return builder
          * 
@@ -1535,12 +1525,6 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param dbInstanceStorageType The type of storage media that is used for the new instance. Valid values:
-         * * **local_ssd**: local SSDs
-         * * **cloud_ssd**: standard SSDs
-         * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-         * * **cloud_essd2**: ESSDs of PL2
-         * * **cloud_essd3**: ESSDs of PL3
-         * * **general_essd**: general ESSDS Available since v1.258.0
          * 
          * @return builder
          * 
@@ -1552,12 +1536,6 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param dbInstanceStorageType The type of storage media that is used for the new instance. Valid values:
-         * * **local_ssd**: local SSDs
-         * * **cloud_ssd**: standard SSDs
-         * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-         * * **cloud_essd2**: ESSDs of PL2
-         * * **cloud_essd3**: ESSDs of PL3
-         * * **general_essd**: general ESSDS Available since v1.258.0
          * 
          * @return builder
          * 
@@ -1730,7 +1708,11 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param engine Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+         * @param engine Database type. Supported values:
+         * - `MySQL`: MySQL.
+         * - `SQLServer`: SQL Server.
+         * - `PostgreSQL`: PostgreSQL.
+         * - `MariaDB`: MariaDB.
          * 
          * @return builder
          * 
@@ -1741,7 +1723,11 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param engine Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+         * @param engine Database type. Supported values:
+         * - `MySQL`: MySQL.
+         * - `SQLServer`: SQL Server.
+         * - `PostgreSQL`: PostgreSQL.
+         * - `MariaDB`: MariaDB.
          * 
          * @return builder
          * 
@@ -1780,7 +1766,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to false.
+         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to `false`.
          * 
          * @return builder
          * 
@@ -1791,7 +1777,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to false.
+         * @param forceRestart Set it to true to make some parameter efficient when modifying them. Default to `false`.
          * 
          * @return builder
          * 
@@ -1802,8 +1788,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param haMode The high availability mode. Valid values:
-         * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-         * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+         * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+         * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
          * 
          * @return builder
          * 
@@ -1815,8 +1801,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param haMode The high availability mode. Valid values:
-         * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-         * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+         * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+         * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
          * 
          * @return builder
          * 
@@ -1827,8 +1813,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param instanceNetworkType The network type of the instance. Valid values:
-         * * **Classic**: Classic Network
-         * * **VPC**: VPC.
+         * * `Classic`: Classic Network
+         * * `VPC`: VPC.
          * 
          * @return builder
          * 
@@ -1840,8 +1826,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param instanceNetworkType The network type of the instance. Valid values:
-         * * **Classic**: Classic Network
-         * * **VPC**: VPC.
+         * * `Classic`: Classic Network
+         * * `VPC`: VPC.
          * 
          * @return builder
          * 
@@ -2068,7 +2054,12 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param releasedKeepPolicy The released keep policy.
+         * @param releasedKeepPolicy The retention policy for archived backups after the instance is released. Supported values:
+         * - `None`: Does not retain any archived backup.
+         * - `Lastest`: Retains the last archived backup.
+         * - `All`: Retains all archived backups.
+         * 
+         * Only RDS MySQL instances that use high-performance local disks support this parameter.
          * 
          * @return builder
          * 
@@ -2079,7 +2070,12 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param releasedKeepPolicy The released keep policy.
+         * @param releasedKeepPolicy The retention policy for archived backups after the instance is released. Supported values:
+         * - `None`: Does not retain any archived backup.
+         * - `Lastest`: Retains the last archived backup.
+         * - `All`: Retains all archived backups.
+         * 
+         * Only RDS MySQL instances that use high-performance local disks support this parameter.
          * 
          * @return builder
          * 
@@ -2089,7 +2085,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param replicationAcl This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+         * @param replicationAcl This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -2100,7 +2096,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param replicationAcl This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+         * @param replicationAcl This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
          * 
          * @return builder
          * 
@@ -2399,9 +2395,9 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param syncMode [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-         * * **Sync**: strong synchronization
-         * * **Semi-sync**: Semi-synchronous
-         * * **Async**: asynchronous
+         * * `Sync`: strong synchronization
+         * * `Semi-sync`: Semi-synchronous
+         * * `Async`: asynchronous
          * 
          * &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
          * 
@@ -2415,9 +2411,9 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param syncMode [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-         * * **Sync**: strong synchronization
-         * * **Semi-sync**: Semi-synchronous
-         * * **Async**: asynchronous
+         * * `Sync`: strong synchronization
+         * * `Semi-sync`: Semi-synchronous
+         * * `Async`: asynchronous
          * 
          * &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
          * 
@@ -2478,8 +2474,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param tcpConnectionType The availability check method of the instance. Valid values:
-         * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-         * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+         * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+         * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
          * 
          * @return builder
          * 
@@ -2491,8 +2487,8 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param tcpConnectionType The availability check method of the instance. Valid values:
-         * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-         * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+         * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+         * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
          * 
          * @return builder
          * 

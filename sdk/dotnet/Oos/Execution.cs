@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Oos
     /// 
     /// &gt; **NOTE:** Available since v1.93.0.
     /// 
+    /// &gt; **NOTE:** For executions launched by a trigger task (e.g. `ACS::TimerTrigger`, `ACS::EventTrigger` or `ACS::AlarmTrigger`), the parent execution stays in `Waiting` until the trigger end date and only reaches `Success` at that time. Terraform completes the creation as soon as such an execution reaches `Waiting` or `Running` instead of waiting for a terminal state, and destroying it cancels and removes the waiting execution with force.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -69,7 +71,7 @@ namespace Pulumi.AliCloud.Oos
     ///     {
     ///         TemplateName = defaultTemplate.TemplateName,
     ///         Description = "From TF Test",
-    ///         Parameters = @"\t\t\t\t{\""Status\"":\""Running\""}
+    ///         Parameters = @"    {\""Status\"":\""Running\""}
     /// ",
     ///         Tags = 
     ///         {
@@ -95,13 +97,13 @@ namespace Pulumi.AliCloud.Oos
     public partial class Execution : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The counters of OOS Execution.
+        /// (String) The counters of OOS Execution.
         /// </summary>
         [Output("counters")]
         public Output<string> Counters { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the execution was created.
+        /// (String) The time when the execution was created.
         /// </summary>
         [Output("createDate")]
         public Output<string> CreateDate { get; private set; } = null!;
@@ -113,37 +115,40 @@ namespace Pulumi.AliCloud.Oos
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the execution was ended.
+        /// (String) The time when the execution was ended.
         /// </summary>
         [Output("endDate")]
         public Output<string> EndDate { get; private set; } = null!;
 
         /// <summary>
-        /// The user who execute the template.
+        /// (String) The user who execute the template.
         /// </summary>
         [Output("executedBy")]
         public Output<string> ExecutedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to include subtasks.
+        /// (Bool) Whether to include subtasks.
         /// </summary>
         [Output("isParent")]
         public Output<bool> IsParent { get; private set; } = null!;
 
         /// <summary>
-        /// The loop mode of OOS Execution.
+        /// The loop mode of OOS execution. Supported values:
+        /// - `Automatic`: Do not pause (default).
+        /// - `FirstBatchPause`: Pause after the first batch.
+        /// - `EveryBatchPause`: Pause after each batch.
         /// </summary>
         [Output("loopMode")]
         public Output<string?> LoopMode { get; private set; } = null!;
 
         /// <summary>
-        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         /// </summary>
         [Output("mode")]
         public Output<string?> Mode { get; private set; } = null!;
 
         /// <summary>
-        /// The outputs of OOS Execution.
+        /// (String) The outputs of OOS Execution.
         /// </summary>
         [Output("outputs")]
         public Output<string> Outputs { get; private set; } = null!;
@@ -161,31 +166,31 @@ namespace Pulumi.AliCloud.Oos
         public Output<string?> ParentExecutionId { get; private set; } = null!;
 
         /// <summary>
-        /// The role that executes the current template.
+        /// (String) The role that executes the current template.
         /// </summary>
         [Output("ramRole")]
         public Output<string> RamRole { get; private set; } = null!;
 
         /// <summary>
-        /// The mode of safety check.
+        /// The mode of safety check. If not specified, the mode returned by the server is used.
         /// </summary>
         [Output("safetyCheck")]
-        public Output<string?> SafetyCheck { get; private set; } = null!;
+        public Output<string> SafetyCheck { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the execution was started.
+        /// (String) The time when the execution was started.
         /// </summary>
         [Output("startDate")]
         public Output<string> StartDate { get; private set; } = null!;
 
         /// <summary>
-        /// The status of OOS Execution.
+        /// (String) The status of OOS Execution.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The message of status.
+        /// (String) The message of status.
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
@@ -203,7 +208,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string?> TemplateContent { get; private set; } = null!;
 
         /// <summary>
-        /// The id of template.
+        /// (String) The id of template.
         /// </summary>
         [Output("templateId")]
         public Output<string> TemplateId { get; private set; } = null!;
@@ -221,7 +226,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string> TemplateVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the execution was updated.
+        /// (String) The time when the execution was updated.
         /// </summary>
         [Output("updateDate")]
         public Output<string> UpdateDate { get; private set; } = null!;
@@ -279,13 +284,16 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The loop mode of OOS Execution.
+        /// The loop mode of OOS execution. Supported values:
+        /// - `Automatic`: Do not pause (default).
+        /// - `FirstBatchPause`: Pause after the first batch.
+        /// - `EveryBatchPause`: Pause after each batch.
         /// </summary>
         [Input("loopMode")]
         public Input<string>? LoopMode { get; set; }
 
         /// <summary>
-        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
@@ -303,7 +311,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? ParentExecutionId { get; set; }
 
         /// <summary>
-        /// The mode of safety check.
+        /// The mode of safety check. If not specified, the mode returned by the server is used.
         /// </summary>
         [Input("safetyCheck")]
         public Input<string>? SafetyCheck { get; set; }
@@ -347,13 +355,13 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ExecutionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The counters of OOS Execution.
+        /// (String) The counters of OOS Execution.
         /// </summary>
         [Input("counters")]
         public Input<string>? Counters { get; set; }
 
         /// <summary>
-        /// The time when the execution was created.
+        /// (String) The time when the execution was created.
         /// </summary>
         [Input("createDate")]
         public Input<string>? CreateDate { get; set; }
@@ -365,37 +373,40 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The time when the execution was ended.
+        /// (String) The time when the execution was ended.
         /// </summary>
         [Input("endDate")]
         public Input<string>? EndDate { get; set; }
 
         /// <summary>
-        /// The user who execute the template.
+        /// (String) The user who execute the template.
         /// </summary>
         [Input("executedBy")]
         public Input<string>? ExecutedBy { get; set; }
 
         /// <summary>
-        /// Whether to include subtasks.
+        /// (Bool) Whether to include subtasks.
         /// </summary>
         [Input("isParent")]
         public Input<bool>? IsParent { get; set; }
 
         /// <summary>
-        /// The loop mode of OOS Execution.
+        /// The loop mode of OOS execution. Supported values:
+        /// - `Automatic`: Do not pause (default).
+        /// - `FirstBatchPause`: Pause after the first batch.
+        /// - `EveryBatchPause`: Pause after each batch.
         /// </summary>
         [Input("loopMode")]
         public Input<string>? LoopMode { get; set; }
 
         /// <summary>
-        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// The outputs of OOS Execution.
+        /// (String) The outputs of OOS Execution.
         /// </summary>
         [Input("outputs")]
         public Input<string>? Outputs { get; set; }
@@ -413,31 +424,31 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? ParentExecutionId { get; set; }
 
         /// <summary>
-        /// The role that executes the current template.
+        /// (String) The role that executes the current template.
         /// </summary>
         [Input("ramRole")]
         public Input<string>? RamRole { get; set; }
 
         /// <summary>
-        /// The mode of safety check.
+        /// The mode of safety check. If not specified, the mode returned by the server is used.
         /// </summary>
         [Input("safetyCheck")]
         public Input<string>? SafetyCheck { get; set; }
 
         /// <summary>
-        /// The time when the execution was started.
+        /// (String) The time when the execution was started.
         /// </summary>
         [Input("startDate")]
         public Input<string>? StartDate { get; set; }
 
         /// <summary>
-        /// The status of OOS Execution.
+        /// (String) The status of OOS Execution.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The message of status.
+        /// (String) The message of status.
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }
@@ -461,7 +472,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? TemplateContent { get; set; }
 
         /// <summary>
-        /// The id of template.
+        /// (String) The id of template.
         /// </summary>
         [Input("templateId")]
         public Input<string>? TemplateId { get; set; }
@@ -479,7 +490,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? TemplateVersion { get; set; }
 
         /// <summary>
-        /// The time when the execution was updated.
+        /// (String) The time when the execution was updated.
         /// </summary>
         [Input("updateDate")]
         public Input<string>? UpdateDate { get; set; }

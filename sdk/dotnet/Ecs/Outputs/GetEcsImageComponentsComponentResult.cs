@@ -14,35 +14,37 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsImageComponentsComponentResult
     {
         /// <summary>
-        /// The type of the image component.
+        /// (String) The type of the image component.
         /// </summary>
         public readonly string ComponentType;
         /// <summary>
-        /// The content of the image component.
+        /// (String) The content of the image component.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The time when the image component was created.
+        /// (String) The time when the image component was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the image component.
+        /// (String) The description of the image component.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Image Component.
+        /// (String) The ID of the Image Component.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the image component.
+        /// (String) The ID of the image component.
         /// </summary>
         public readonly string ImageComponentId;
         /// <summary>
-        /// The name of the image component.
+        /// The name of the component.
         /// </summary>
         public readonly string ImageComponentName;
         /// <summary>
-        /// The type of the image component.
+        /// Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+        /// - SELF: The custom image component you created.
+        /// - ALIYUN: System components provided by Alibaba Cloud.
         /// </summary>
         public readonly string Owner;
         /// <summary>
@@ -50,11 +52,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The operating system type supported by the image component.
+        /// (String) The operating system type supported by the image component.
         /// </summary>
         public readonly string SystemType;
         /// <summary>
-        /// List of label key-value pairs.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
 

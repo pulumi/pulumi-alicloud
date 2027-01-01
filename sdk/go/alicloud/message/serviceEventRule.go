@@ -135,8 +135,9 @@ import (
 type ServiceEventRule struct {
 	pulumi.CustomResourceState
 
-	// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-	// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+	// The delivery mode of the event notification rule. Supported values:
+	// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+	// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
 	DeliveryMode pulumi.StringOutput `pulumi:"deliveryMode"`
 	// Message Receiving Terminal Endpoint Object. See `endpoint` below.
 	Endpoint ServiceEventRuleEndpointPtrOutput `pulumi:"endpoint"`
@@ -184,8 +185,9 @@ func GetServiceEventRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceEventRule resources.
 type serviceEventRuleState struct {
-	// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-	// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+	// The delivery mode of the event notification rule. Supported values:
+	// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+	// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
 	DeliveryMode *string `pulumi:"deliveryMode"`
 	// Message Receiving Terminal Endpoint Object. See `endpoint` below.
 	Endpoint *ServiceEventRuleEndpoint `pulumi:"endpoint"`
@@ -198,8 +200,9 @@ type serviceEventRuleState struct {
 }
 
 type ServiceEventRuleState struct {
-	// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-	// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+	// The delivery mode of the event notification rule. Supported values:
+	// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+	// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
 	DeliveryMode pulumi.StringPtrInput
 	// Message Receiving Terminal Endpoint Object. See `endpoint` below.
 	Endpoint ServiceEventRuleEndpointPtrInput
@@ -222,8 +225,9 @@ func ServiceEventRuleExists(ctx *pulumi.Context,
 }
 
 type serviceEventRuleArgs struct {
-	// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-	// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+	// The delivery mode of the event notification rule. Supported values:
+	// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+	// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
 	DeliveryMode *string `pulumi:"deliveryMode"`
 	// Message Receiving Terminal Endpoint Object. See `endpoint` below.
 	Endpoint *ServiceEventRuleEndpoint `pulumi:"endpoint"`
@@ -237,8 +241,9 @@ type serviceEventRuleArgs struct {
 
 // The set of arguments for constructing a ServiceEventRule resource.
 type ServiceEventRuleArgs struct {
-	// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-	// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+	// The delivery mode of the event notification rule. Supported values:
+	// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+	// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
 	DeliveryMode pulumi.StringPtrInput
 	// Message Receiving Terminal Endpoint Object. See `endpoint` below.
 	Endpoint ServiceEventRuleEndpointPtrInput
@@ -337,8 +342,9 @@ func (o ServiceEventRuleOutput) ToServiceEventRuleOutputWithContext(ctx context.
 	return o
 }
 
-// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+// The delivery mode of the event notification rule. Supported values:
+// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
 func (o ServiceEventRuleOutput) DeliveryMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceEventRule) pulumi.StringOutput { return v.DeliveryMode }).(pulumi.StringOutput)
 }

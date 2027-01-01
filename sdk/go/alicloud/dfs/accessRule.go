@@ -78,9 +78,9 @@ type AccessRule struct {
 
 	// Permission group resource ID. You must specify the permission group ID when creating a permission rule.
 	AccessGroupId pulumi.StringOutput `pulumi:"accessGroupId"`
-	// The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+	// (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
 	AccessRuleId pulumi.StringOutput `pulumi:"accessRuleId"`
-	// Permission rule resource creation time.
+	// (String) Permission rule resource creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Permission rule description.  No more than 32 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -88,7 +88,7 @@ type AccessRule struct {
 	NetworkSegment pulumi.StringOutput `pulumi:"networkSegment"`
 	// Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
 	Priority pulumi.IntOutput `pulumi:"priority"`
-	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType pulumi.StringOutput `pulumi:"rwAccessType"`
 }
 
@@ -136,9 +136,9 @@ func GetAccessRule(ctx *pulumi.Context,
 type accessRuleState struct {
 	// Permission group resource ID. You must specify the permission group ID when creating a permission rule.
 	AccessGroupId *string `pulumi:"accessGroupId"`
-	// The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+	// (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
 	AccessRuleId *string `pulumi:"accessRuleId"`
-	// Permission rule resource creation time.
+	// (String) Permission rule resource creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Permission rule description.  No more than 32 characters in length.
 	Description *string `pulumi:"description"`
@@ -146,16 +146,16 @@ type accessRuleState struct {
 	NetworkSegment *string `pulumi:"networkSegment"`
 	// Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
 	Priority *int `pulumi:"priority"`
-	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType *string `pulumi:"rwAccessType"`
 }
 
 type AccessRuleState struct {
 	// Permission group resource ID. You must specify the permission group ID when creating a permission rule.
 	AccessGroupId pulumi.StringPtrInput
-	// The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+	// (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
 	AccessRuleId pulumi.StringPtrInput
-	// Permission rule resource creation time.
+	// (String) Permission rule resource creation time.
 	CreateTime pulumi.StringPtrInput
 	// Permission rule description.  No more than 32 characters in length.
 	Description pulumi.StringPtrInput
@@ -163,7 +163,7 @@ type AccessRuleState struct {
 	NetworkSegment pulumi.StringPtrInput
 	// Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
 	Priority pulumi.IntPtrInput
-	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType pulumi.StringPtrInput
 }
 
@@ -186,7 +186,7 @@ type accessRuleArgs struct {
 	NetworkSegment string `pulumi:"networkSegment"`
 	// Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
 	Priority int `pulumi:"priority"`
-	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType string `pulumi:"rwAccessType"`
 }
 
@@ -200,7 +200,7 @@ type AccessRuleArgs struct {
 	NetworkSegment pulumi.StringInput
 	// Permission rule priority. When the same authorization object matches multiple rules, the high-priority rule takes effect. Value range: 1~100,1 is the highest priority.
 	Priority pulumi.IntInput
-	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+	// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType pulumi.StringInput
 }
 
@@ -296,12 +296,12 @@ func (o AccessRuleOutput) AccessGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.AccessGroupId }).(pulumi.StringOutput)
 }
 
-// The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+// (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
 func (o AccessRuleOutput) AccessRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.AccessRuleId }).(pulumi.StringOutput)
 }
 
-// Permission rule resource creation time.
+// (String) Permission rule resource creation time.
 func (o AccessRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -321,7 +321,7 @@ func (o AccessRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
 func (o AccessRuleOutput) RwAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.RwAccessType }).(pulumi.StringOutput)
 }

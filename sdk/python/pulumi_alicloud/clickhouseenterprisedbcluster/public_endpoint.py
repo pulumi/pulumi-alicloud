@@ -28,7 +28,7 @@ class PublicEndpointArgs:
         :param pulumi.Input[_builtins.str] connection_string_prefix: The public network connection string prefix of the instance.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
         :param pulumi.Input[_builtins.str] net_type: Network type of the connection address. Valid values:
-               - Public: Public network.
+               - `Public`: Public network.
         """
         pulumi.set(__self__, "connection_string_prefix", connection_string_prefix)
         pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -63,7 +63,7 @@ class PublicEndpointArgs:
     def net_type(self) -> pulumi.Input[_builtins.str]:
         """
         Network type of the connection address. Valid values:
-        - Public: Public network.
+        - `Public`: Public network.
         """
         return pulumi.get(self, "net_type")
 
@@ -84,7 +84,7 @@ class _PublicEndpointState:
         :param pulumi.Input[_builtins.str] connection_string_prefix: The public network connection string prefix of the instance.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
         :param pulumi.Input[_builtins.str] net_type: Network type of the connection address. Valid values:
-               - Public: Public network.
+               - `Public`: Public network.
         """
         if connection_string_prefix is not None:
             pulumi.set(__self__, "connection_string_prefix", connection_string_prefix)
@@ -122,7 +122,7 @@ class _PublicEndpointState:
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Network type of the connection address. Valid values:
-        - Public: Public network.
+        - `Public`: Public network.
         """
         return pulumi.get(self, "net_type")
 
@@ -207,7 +207,7 @@ class PublicEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_string_prefix: The public network connection string prefix of the instance.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
         :param pulumi.Input[_builtins.str] net_type: Network type of the connection address. Valid values:
-               - Public: Public network.
+               - `Public`: Public network.
         """
         ...
     @overload
@@ -335,7 +335,7 @@ class PublicEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_string_prefix: The public network connection string prefix of the instance.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
         :param pulumi.Input[_builtins.str] net_type: Network type of the connection address. Valid values:
-               - Public: Public network.
+               - `Public`: Public network.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -379,7 +379,7 @@ class PublicEndpoint(pulumi.CustomResource):
     def net_type(self) -> pulumi.Output[_builtins.str]:
         """
         Network type of the connection address. Valid values:
-        - Public: Public network.
+        - `Public`: Public network.
         """
         return pulumi.get(self, "net_type")
 

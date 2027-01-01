@@ -16,14 +16,14 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
     public static final V3FunctionVersionState Empty = new V3FunctionVersionState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * (Available since v1.234.0) Update time
+     * (String, Available since v1.234.0) Update time
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) Update time
+     * @return (String, Available since v1.234.0) Update time
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -76,14 +76,14 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Function Version
+     * (String) Function Version
      * 
      */
     @Import(name="versionId")
     private @Nullable Output<String> versionId;
 
     /**
-     * @return Function Version
+     * @return (String) Function Version
      * 
      */
     public Optional<Output<String>> versionId() {
@@ -119,7 +119,7 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param lastModifiedTime (Available since v1.234.0) Update time
+         * @param lastModifiedTime (String, Available since v1.234.0) Update time
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param lastModifiedTime (Available since v1.234.0) Update time
+         * @param lastModifiedTime (String, Available since v1.234.0) Update time
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param versionId Function Version
+         * @param versionId (String) Function Version
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class V3FunctionVersionState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param versionId Function Version
+         * @param versionId (String) Function Version
          * 
          * @return builder
          * 

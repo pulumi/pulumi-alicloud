@@ -13,38 +13,38 @@ import java.util.Objects;
 @CustomType
 public final class GetMasterSlaveServerGroupsGroup {
     /**
-     * @return master slave server group ID.
+     * @return (String) master slave server group ID.
      * 
      */
     private String id;
     /**
-     * @return master slave server group name.
+     * @return (String) master slave server group name.
      * 
      */
     private String name;
     /**
-     * @return ECS instances associated to the group. Each element contains the following attributes:
+     * @return ECS instances associated to the group.
      * 
      */
     private List<GetMasterSlaveServerGroupsGroupServer> servers;
 
     private GetMasterSlaveServerGroupsGroup() {}
     /**
-     * @return master slave server group ID.
+     * @return (String) master slave server group ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return master slave server group name.
+     * @return (String) master slave server group name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return ECS instances associated to the group. Each element contains the following attributes:
+     * @return ECS instances associated to the group.
      * 
      */
     public List<GetMasterSlaveServerGroupsGroupServer> servers() {

@@ -32,7 +32,7 @@ import * as utilities from "../utilities";
  *         layer4RuleLists: [{
  *             method: "hex",
  *             match: "1",
- *             action: "1",
+ *             action: "block",
  *             limited: 0,
  *             conditionLists: [{
  *                 arg: "3C",
@@ -106,7 +106,7 @@ export class BgpPolicy extends pulumi.CustomResource {
      */
     declare public readonly policyName: pulumi.Output<string>;
     /**
-     * Type
+     * The type of the policy, for example `l4`.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -156,7 +156,7 @@ export interface BgpPolicyState {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * Type
+     * The type of the policy, for example `l4`.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -174,7 +174,7 @@ export interface BgpPolicyArgs {
      */
     policyName: pulumi.Input<string>;
     /**
-     * Type
+     * The type of the policy, for example `l4`.
      */
     type: pulumi.Input<string>;
 }

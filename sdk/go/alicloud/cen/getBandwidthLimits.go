@@ -13,34 +13,7 @@ import (
 
 // This data source provides CEN Bandwidth Limits available to the user.
 //
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cen"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			bwl, err := cen.GetBandwidthLimits(ctx, &cen.GetBandwidthLimitsArgs{
-//				InstanceIds: []string{
-//					"cen-id1",
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("firstCenBandwidthLimitsLocalRegionId", bwl.Limits[0].LocalRegionId)
-//			return nil
-//		})
-//	}
-//
-// ```
+// > **NOTE:** Available since v1.19.0+.
 func GetBandwidthLimits(ctx *pulumi.Context, args *GetBandwidthLimitsArgs, opts ...pulumi.InvokeOption) (*GetBandwidthLimitsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetBandwidthLimitsResult
@@ -64,7 +37,7 @@ type GetBandwidthLimitsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id          string   `pulumi:"id"`
 	InstanceIds []string `pulumi:"instanceIds"`
-	// A list of CEN Bandwidth Limits. Each element contains the following attributes:
+	// A list of CEN Bandwidth Limits.
 	Limits     []GetBandwidthLimitsLimit `pulumi:"limits"`
 	OutputFile *string                   `pulumi:"outputFile"`
 }
@@ -110,7 +83,7 @@ func (o GetBandwidthLimitsResultOutput) InstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsResult) []string { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// A list of CEN Bandwidth Limits. Each element contains the following attributes:
+// A list of CEN Bandwidth Limits.
 func (o GetBandwidthLimitsResultOutput) Limits() GetBandwidthLimitsLimitArrayOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsResult) []GetBandwidthLimitsLimit { return v.Limits }).(GetBandwidthLimitsLimitArrayOutput)
 }

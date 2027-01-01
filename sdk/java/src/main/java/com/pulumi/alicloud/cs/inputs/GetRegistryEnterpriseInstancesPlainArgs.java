@@ -18,14 +18,14 @@ public final class GetRegistryEnterpriseInstancesPlainArgs extends com.pulumi.re
     public static final GetRegistryEnterpriseInstancesPlainArgs Empty = new GetRegistryEnterpriseInstancesPlainArgs();
 
     /**
-     * Default to `true`. Set it to true can output instance authorization token.
+     * Default to `false`. Set it to true can output instance authorization token.
      * 
      */
     @Import(name="enableDetails")
     private @Nullable Boolean enableDetails;
 
     /**
-     * @return Default to `true`. Set it to true can output instance authorization token.
+     * @return Default to `false`. Set it to true can output instance authorization token.
      * 
      */
     public Optional<Boolean> enableDetails() {
@@ -121,7 +121,7 @@ public final class GetRegistryEnterpriseInstancesPlainArgs extends com.pulumi.re
         }
 
         /**
-         * @param enableDetails Default to `true`. Set it to true can output instance authorization token.
+         * @param enableDetails Default to `false`. Set it to true can output instance authorization token.
          * 
          * @return builder
          * 

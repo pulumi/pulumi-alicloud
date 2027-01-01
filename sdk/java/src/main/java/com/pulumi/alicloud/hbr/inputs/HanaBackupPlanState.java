@@ -82,14 +82,14 @@ public final class HanaBackupPlanState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The id of the plan.
+     * (String) The id of the plan.
      * 
      */
     @Import(name="planId")
     private @Nullable Output<String> planId;
 
     /**
-     * @return The id of the plan.
+     * @return (String) The id of the plan.
      * 
      */
     public Optional<Output<String>> planId() {
@@ -295,7 +295,7 @@ public final class HanaBackupPlanState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param planId The id of the plan.
+         * @param planId (String) The id of the plan.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class HanaBackupPlanState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param planId The id of the plan.
+         * @param planId (String) The id of the plan.
          * 
          * @return builder
          * 

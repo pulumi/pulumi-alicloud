@@ -65,7 +65,7 @@ class GetTunnelsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of tunnel IDs.
+        (List) A list of tunnel IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -73,7 +73,7 @@ class GetTunnelsResult:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The OTS instance name.
+        (String) The OTS instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -86,7 +86,7 @@ class GetTunnelsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of tunnel names.
+        (List) A list of tunnel names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetTunnelsResult:
     @pulumi.getter(name="tableName")
     def table_name(self) -> _builtins.str:
         """
-        The table name of the OTS which could not be changed.
+        (String) The table name of the OTS which could not be changed.
         """
         return pulumi.get(self, "table_name")
 
@@ -107,7 +107,7 @@ class GetTunnelsResult:
     @pulumi.getter
     def tunnels(self) -> Sequence['outputs.GetTunnelsTunnelResult']:
         """
-        A list of tunnels. Each element contains the following attributes:
+        A list of tunnels.
         """
         return pulumi.get(self, "tunnels")
 
@@ -139,7 +139,7 @@ def get_tunnels(ids: Optional[Sequence[_builtins.str]] = None,
 
     For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
 
-    > **NOTE:** Available in v1.172.0+.
+    > **NOTE:** Available since v1.172.0+.
 
     ## Example Usage
 
@@ -190,7 +190,7 @@ def get_tunnels_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtin
 
     For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
 
-    > **NOTE:** Available in v1.172.0+.
+    > **NOTE:** Available since v1.172.0+.
 
     ## Example Usage
 

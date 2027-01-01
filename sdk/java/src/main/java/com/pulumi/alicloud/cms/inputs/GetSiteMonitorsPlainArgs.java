@@ -61,14 +61,30 @@ public final class GetSiteMonitorsPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Task Type.
+     * The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      * 
      */
     @Import(name="taskType")
     private @Nullable String taskType;
 
     /**
-     * @return Task Type.
+     * @return The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      * 
      */
     public Optional<String> taskType() {
@@ -146,7 +162,15 @@ public final class GetSiteMonitorsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param taskType Task Type.
+         * @param taskType The site monitoring task probe type. Supported values:
+         * - `HTTP`: HTTP probe.
+         * - `PING`: PING probe.
+         * - `TCP`: TCP probe.
+         * - `UDP`: UDP probe.
+         * - `DNS`: DNS probe.
+         * - `SMTP`: SMTP probe.
+         * - `POP3`: POP3 probe.
+         * - `FTP`: FTP probe.
          * 
          * @return builder
          * 

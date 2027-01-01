@@ -129,14 +129,18 @@ func (o VpcEndpointServiceResourceTypeArrayOutput) Index(i pulumi.IntInput) VpcE
 }
 
 type GetVpcEndpointConnectionsConnection struct {
-	// The Bandwidth.
+	// (Int) The Bandwidth.
 	Bandwidth int `pulumi:"bandwidth"`
 	// The ID of the Vpc Endpoint.
 	EndpointId string `pulumi:"endpointId"`
-	// The ID of the Vpc Endpoint Connection.
+	// The endpoint owner id.
+	EndpointOwnerId int `pulumi:"endpointOwnerId"`
+	// (String) The ID of the Vpc Endpoint Connection.
 	Id string `pulumi:"id"`
 	// The status of Vpc Endpoint Connection. Valid Values: `Connected`, `Connecting`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting`, `Pending` and `ServiceDeleted`.
 	Status string `pulumi:"status"`
+	// (String) The traffic control mode of the endpoint connection.
+	TrafficControlMode string `pulumi:"trafficControlMode"`
 }
 
 // GetVpcEndpointConnectionsConnectionInput is an input type that accepts GetVpcEndpointConnectionsConnectionArgs and GetVpcEndpointConnectionsConnectionOutput values.
@@ -151,14 +155,18 @@ type GetVpcEndpointConnectionsConnectionInput interface {
 }
 
 type GetVpcEndpointConnectionsConnectionArgs struct {
-	// The Bandwidth.
+	// (Int) The Bandwidth.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
 	// The ID of the Vpc Endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The ID of the Vpc Endpoint Connection.
+	// The endpoint owner id.
+	EndpointOwnerId pulumi.IntInput `pulumi:"endpointOwnerId"`
+	// (String) The ID of the Vpc Endpoint Connection.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of Vpc Endpoint Connection. Valid Values: `Connected`, `Connecting`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting`, `Pending` and `ServiceDeleted`.
 	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The traffic control mode of the endpoint connection.
+	TrafficControlMode pulumi.StringInput `pulumi:"trafficControlMode"`
 }
 
 func (GetVpcEndpointConnectionsConnectionArgs) ElementType() reflect.Type {
@@ -212,7 +220,7 @@ func (o GetVpcEndpointConnectionsConnectionOutput) ToGetVpcEndpointConnectionsCo
 	return o
 }
 
-// The Bandwidth.
+// (Int) The Bandwidth.
 func (o GetVpcEndpointConnectionsConnectionOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsConnection) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
@@ -222,7 +230,12 @@ func (o GetVpcEndpointConnectionsConnectionOutput) EndpointId() pulumi.StringOut
 	return o.ApplyT(func(v GetVpcEndpointConnectionsConnection) string { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Endpoint Connection.
+// The endpoint owner id.
+func (o GetVpcEndpointConnectionsConnectionOutput) EndpointOwnerId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcEndpointConnectionsConnection) int { return v.EndpointOwnerId }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the Vpc Endpoint Connection.
 func (o GetVpcEndpointConnectionsConnectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsConnection) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -230,6 +243,11 @@ func (o GetVpcEndpointConnectionsConnectionOutput) Id() pulumi.StringOutput {
 // The status of Vpc Endpoint Connection. Valid Values: `Connected`, `Connecting`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting`, `Pending` and `ServiceDeleted`.
 func (o GetVpcEndpointConnectionsConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsConnection) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The traffic control mode of the endpoint connection.
+func (o GetVpcEndpointConnectionsConnectionOutput) TrafficControlMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcEndpointConnectionsConnection) string { return v.TrafficControlMode }).(pulumi.StringOutput)
 }
 
 type GetVpcEndpointConnectionsConnectionArrayOutput struct{ *pulumi.OutputState }
@@ -253,11 +271,11 @@ func (o GetVpcEndpointConnectionsConnectionArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetVpcEndpointServiceResourcesResource struct {
-	// The ID of the Vpc Endpoint Service Resource.
+	// (String) The ID of the Vpc Endpoint Service Resource.
 	Id string `pulumi:"id"`
-	// The ID of Resource.
+	// (String) The ID of Resource.
 	ResourceId string `pulumi:"resourceId"`
-	// The type of Resource.
+	// (String) The type of Resource.
 	ResourceType string `pulumi:"resourceType"`
 }
 
@@ -273,11 +291,11 @@ type GetVpcEndpointServiceResourcesResourceInput interface {
 }
 
 type GetVpcEndpointServiceResourcesResourceArgs struct {
-	// The ID of the Vpc Endpoint Service Resource.
+	// (String) The ID of the Vpc Endpoint Service Resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of Resource.
+	// (String) The ID of Resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The type of Resource.
+	// (String) The type of Resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 }
 
@@ -332,17 +350,17 @@ func (o GetVpcEndpointServiceResourcesResourceOutput) ToGetVpcEndpointServiceRes
 	return o
 }
 
-// The ID of the Vpc Endpoint Service Resource.
+// (String) The ID of the Vpc Endpoint Service Resource.
 func (o GetVpcEndpointServiceResourcesResourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResource) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of Resource.
+// (String) The ID of Resource.
 func (o GetVpcEndpointServiceResourcesResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The type of Resource.
+// (String) The type of Resource.
 func (o GetVpcEndpointServiceResourcesResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -368,8 +386,10 @@ func (o GetVpcEndpointServiceResourcesResourceArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetVpcEndpointServiceUsersUser struct {
-	// The ID of the Vpc Endpoint Service User.
+	// (String) The ID of the Vpc Endpoint Service User. The value is formulated as `<service_id>:<user_id>` for entries with a `userId`, or `<service_id>::<user_arn>` for pure ARN entries such as `*`.
 	Id string `pulumi:"id"`
+	// The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+	UserArn string `pulumi:"userArn"`
 	// The Id of Ram User.
 	UserId string `pulumi:"userId"`
 }
@@ -386,8 +406,10 @@ type GetVpcEndpointServiceUsersUserInput interface {
 }
 
 type GetVpcEndpointServiceUsersUserArgs struct {
-	// The ID of the Vpc Endpoint Service User.
+	// (String) The ID of the Vpc Endpoint Service User. The value is formulated as `<service_id>:<user_id>` for entries with a `userId`, or `<service_id>::<user_arn>` for pure ARN entries such as `*`.
 	Id pulumi.StringInput `pulumi:"id"`
+	// The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+	UserArn pulumi.StringInput `pulumi:"userArn"`
 	// The Id of Ram User.
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
@@ -443,9 +465,14 @@ func (o GetVpcEndpointServiceUsersUserOutput) ToGetVpcEndpointServiceUsersUserOu
 	return o
 }
 
-// The ID of the Vpc Endpoint Service User.
+// (String) The ID of the Vpc Endpoint Service User. The value is formulated as `<service_id>:<user_id>` for entries with a `userId`, or `<service_id>::<user_arn>` for pure ARN entries such as `*`.
 func (o GetVpcEndpointServiceUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceUsersUser) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+func (o GetVpcEndpointServiceUsersUserOutput) UserArn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcEndpointServiceUsersUser) string { return v.UserArn }).(pulumi.StringOutput)
 }
 
 // The Id of Ram User.
@@ -476,17 +503,17 @@ func (o GetVpcEndpointServiceUsersUserArrayOutput) Index(i pulumi.IntInput) GetV
 type GetVpcEndpointServicesService struct {
 	// Specifies whether to automatically accept endpoint connection requests. Valid values: : `true`, `false`.
 	AutoAcceptConnection bool `pulumi:"autoAcceptConnection"`
-	// The default maximum bandwidth of the endpoint connection.
+	// (Int) The default maximum bandwidth of the endpoint connection.
 	ConnectBandwidth int `pulumi:"connectBandwidth"`
-	// The ID of the Vpc Endpoint Service.
+	// (String) The ID of the Vpc Endpoint Service.
 	Id string `pulumi:"id"`
 	// The service state of the endpoint service. Default value: `Normal`. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
 	ServiceBusinessStatus string `pulumi:"serviceBusinessStatus"`
-	// The description of the endpoint service.
+	// (String) The description of the endpoint service.
 	ServiceDescription string `pulumi:"serviceDescription"`
-	// The domain name of the endpoint service.
+	// (String) The domain name of the endpoint service.
 	ServiceDomain string `pulumi:"serviceDomain"`
-	// The ID of the endpoint service.
+	// (String) The ID of the endpoint service.
 	ServiceId string `pulumi:"serviceId"`
 	// The state of the endpoint service. Valid values: `Active`, `Creating`, `Deleted`, `Deleting` and `Pending`.
 	Status string `pulumi:"status"`
@@ -510,17 +537,17 @@ type GetVpcEndpointServicesServiceInput interface {
 type GetVpcEndpointServicesServiceArgs struct {
 	// Specifies whether to automatically accept endpoint connection requests. Valid values: : `true`, `false`.
 	AutoAcceptConnection pulumi.BoolInput `pulumi:"autoAcceptConnection"`
-	// The default maximum bandwidth of the endpoint connection.
+	// (Int) The default maximum bandwidth of the endpoint connection.
 	ConnectBandwidth pulumi.IntInput `pulumi:"connectBandwidth"`
-	// The ID of the Vpc Endpoint Service.
+	// (String) The ID of the Vpc Endpoint Service.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The service state of the endpoint service. Default value: `Normal`. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
 	ServiceBusinessStatus pulumi.StringInput `pulumi:"serviceBusinessStatus"`
-	// The description of the endpoint service.
+	// (String) The description of the endpoint service.
 	ServiceDescription pulumi.StringInput `pulumi:"serviceDescription"`
-	// The domain name of the endpoint service.
+	// (String) The domain name of the endpoint service.
 	ServiceDomain pulumi.StringInput `pulumi:"serviceDomain"`
-	// The ID of the endpoint service.
+	// (String) The ID of the endpoint service.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
 	// The state of the endpoint service. Valid values: `Active`, `Creating`, `Deleted`, `Deleting` and `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -586,12 +613,12 @@ func (o GetVpcEndpointServicesServiceOutput) AutoAcceptConnection() pulumi.BoolO
 	return o.ApplyT(func(v GetVpcEndpointServicesService) bool { return v.AutoAcceptConnection }).(pulumi.BoolOutput)
 }
 
-// The default maximum bandwidth of the endpoint connection.
+// (Int) The default maximum bandwidth of the endpoint connection.
 func (o GetVpcEndpointServicesServiceOutput) ConnectBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesService) int { return v.ConnectBandwidth }).(pulumi.IntOutput)
 }
 
-// The ID of the Vpc Endpoint Service.
+// (String) The ID of the Vpc Endpoint Service.
 func (o GetVpcEndpointServicesServiceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesService) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -601,17 +628,17 @@ func (o GetVpcEndpointServicesServiceOutput) ServiceBusinessStatus() pulumi.Stri
 	return o.ApplyT(func(v GetVpcEndpointServicesService) string { return v.ServiceBusinessStatus }).(pulumi.StringOutput)
 }
 
-// The description of the endpoint service.
+// (String) The description of the endpoint service.
 func (o GetVpcEndpointServicesServiceOutput) ServiceDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesService) string { return v.ServiceDescription }).(pulumi.StringOutput)
 }
 
-// The domain name of the endpoint service.
+// (String) The domain name of the endpoint service.
 func (o GetVpcEndpointServicesServiceOutput) ServiceDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesService) string { return v.ServiceDomain }).(pulumi.StringOutput)
 }
 
-// The ID of the endpoint service.
+// (String) The ID of the endpoint service.
 func (o GetVpcEndpointServicesServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServicesService) string { return v.ServiceId }).(pulumi.StringOutput)
 }
@@ -652,19 +679,19 @@ func (o GetVpcEndpointServicesServiceArrayOutput) Index(i pulumi.IntInput) GetVp
 }
 
 type GetVpcEndpointZonesZone struct {
-	// Terminal node network card.
+	// (String) Terminal node network card.
 	EniId string `pulumi:"eniId"`
-	// IP address of the terminal node network card.
+	// (String) IP address of the terminal node network card.
 	EniIp string `pulumi:"eniIp"`
-	// The ID of the Vpc Endpoint Zone.
+	// (String) The ID of the Vpc Endpoint Zone.
 	Id string `pulumi:"id"`
 	// The Status of Vpc Endpoint Zone. Valid Values: `Connected`, `Connecting`, `Creating`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting` and `Wait`.
 	Status string `pulumi:"status"`
-	// The vSwitch id.
+	// (String) The vSwitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The Zone Domain.
+	// (String) The Zone Domain.
 	ZoneDomain string `pulumi:"zoneDomain"`
-	// The Zone Id.
+	// (String) The Zone Id.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -680,19 +707,19 @@ type GetVpcEndpointZonesZoneInput interface {
 }
 
 type GetVpcEndpointZonesZoneArgs struct {
-	// Terminal node network card.
+	// (String) Terminal node network card.
 	EniId pulumi.StringInput `pulumi:"eniId"`
-	// IP address of the terminal node network card.
+	// (String) IP address of the terminal node network card.
 	EniIp pulumi.StringInput `pulumi:"eniIp"`
-	// The ID of the Vpc Endpoint Zone.
+	// (String) The ID of the Vpc Endpoint Zone.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Status of Vpc Endpoint Zone. Valid Values: `Connected`, `Connecting`, `Creating`, `Deleted`, `Deleting`, `Disconnected`, `Disconnecting` and `Wait`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The vSwitch id.
+	// (String) The vSwitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The Zone Domain.
+	// (String) The Zone Domain.
 	ZoneDomain pulumi.StringInput `pulumi:"zoneDomain"`
-	// The Zone Id.
+	// (String) The Zone Id.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -747,17 +774,17 @@ func (o GetVpcEndpointZonesZoneOutput) ToGetVpcEndpointZonesZoneOutputWithContex
 	return o
 }
 
-// Terminal node network card.
+// (String) Terminal node network card.
 func (o GetVpcEndpointZonesZoneOutput) EniId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.EniId }).(pulumi.StringOutput)
 }
 
-// IP address of the terminal node network card.
+// (String) IP address of the terminal node network card.
 func (o GetVpcEndpointZonesZoneOutput) EniIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.EniIp }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Endpoint Zone.
+// (String) The ID of the Vpc Endpoint Zone.
 func (o GetVpcEndpointZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -767,17 +794,17 @@ func (o GetVpcEndpointZonesZoneOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The vSwitch id.
+// (String) The vSwitch id.
 func (o GetVpcEndpointZonesZoneOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The Zone Domain.
+// (String) The Zone Domain.
 func (o GetVpcEndpointZonesZoneOutput) ZoneDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.ZoneDomain }).(pulumi.StringOutput)
 }
 
-// The Zone Id.
+// (String) The Zone Id.
 func (o GetVpcEndpointZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -803,27 +830,27 @@ func (o GetVpcEndpointZonesZoneArrayOutput) Index(i pulumi.IntInput) GetVpcEndpo
 }
 
 type GetVpcEndpointsEndpoint struct {
-	// The Bandwidth.
+	// (Int) The Bandwidth.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The status of Connection.
+	// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
 	ConnectionStatus string `pulumi:"connectionStatus"`
-	// The status of Endpoint Business.
+	// (String) The status of Endpoint Business.
 	EndpointBusinessStatus string `pulumi:"endpointBusinessStatus"`
-	// The description of Vpc Endpoint.
+	// (String) The description of Vpc Endpoint.
 	EndpointDescription string `pulumi:"endpointDescription"`
-	// The Endpoint Domain.
+	// (String) The Endpoint Domain.
 	EndpointDomain string `pulumi:"endpointDomain"`
-	// The ID of the Vpc Endpoint.
+	// (String) The ID of the Vpc Endpoint.
 	EndpointId string `pulumi:"endpointId"`
-	// The ID of the Vpc Endpoint.
+	// (String) The ID of the Vpc Endpoint.
 	Id string `pulumi:"id"`
-	// The security group associated with the terminal node network card.
+	// (List) The security group associated with the terminal node network card.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The terminal node service associated with the terminal node.
+	// (String) The terminal node service associated with the terminal node.
 	ServiceId string `pulumi:"serviceId"`
 	// The name of the terminal node service associated with the terminal node.
 	ServiceName string `pulumi:"serviceName"`
-	// The status of Vpc Endpoint.
+	// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
 	Status string `pulumi:"status"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags map[string]string `pulumi:"tags"`
@@ -845,27 +872,27 @@ type GetVpcEndpointsEndpointInput interface {
 }
 
 type GetVpcEndpointsEndpointArgs struct {
-	// The Bandwidth.
+	// (Int) The Bandwidth.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The status of Connection.
+	// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
 	ConnectionStatus pulumi.StringInput `pulumi:"connectionStatus"`
-	// The status of Endpoint Business.
+	// (String) The status of Endpoint Business.
 	EndpointBusinessStatus pulumi.StringInput `pulumi:"endpointBusinessStatus"`
-	// The description of Vpc Endpoint.
+	// (String) The description of Vpc Endpoint.
 	EndpointDescription pulumi.StringInput `pulumi:"endpointDescription"`
-	// The Endpoint Domain.
+	// (String) The Endpoint Domain.
 	EndpointDomain pulumi.StringInput `pulumi:"endpointDomain"`
-	// The ID of the Vpc Endpoint.
+	// (String) The ID of the Vpc Endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The ID of the Vpc Endpoint.
+	// (String) The ID of the Vpc Endpoint.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The security group associated with the terminal node network card.
+	// (List) The security group associated with the terminal node network card.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// The terminal node service associated with the terminal node.
+	// (String) The terminal node service associated with the terminal node.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
 	// The name of the terminal node service associated with the terminal node.
 	ServiceName pulumi.StringInput `pulumi:"serviceName"`
-	// The status of Vpc Endpoint.
+	// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -926,47 +953,47 @@ func (o GetVpcEndpointsEndpointOutput) ToGetVpcEndpointsEndpointOutputWithContex
 	return o
 }
 
-// The Bandwidth.
+// (Int) The Bandwidth.
 func (o GetVpcEndpointsEndpointOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The status of Connection.
+// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
 func (o GetVpcEndpointsEndpointOutput) ConnectionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.ConnectionStatus }).(pulumi.StringOutput)
 }
 
-// The status of Endpoint Business.
+// (String) The status of Endpoint Business.
 func (o GetVpcEndpointsEndpointOutput) EndpointBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.EndpointBusinessStatus }).(pulumi.StringOutput)
 }
 
-// The description of Vpc Endpoint.
+// (String) The description of Vpc Endpoint.
 func (o GetVpcEndpointsEndpointOutput) EndpointDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.EndpointDescription }).(pulumi.StringOutput)
 }
 
-// The Endpoint Domain.
+// (String) The Endpoint Domain.
 func (o GetVpcEndpointsEndpointOutput) EndpointDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.EndpointDomain }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Endpoint.
+// (String) The ID of the Vpc Endpoint.
 func (o GetVpcEndpointsEndpointOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Endpoint.
+// (String) The ID of the Vpc Endpoint.
 func (o GetVpcEndpointsEndpointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The security group associated with the terminal node network card.
+// (List) The security group associated with the terminal node network card.
 func (o GetVpcEndpointsEndpointOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The terminal node service associated with the terminal node.
+// (String) The terminal node service associated with the terminal node.
 func (o GetVpcEndpointsEndpointOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.ServiceId }).(pulumi.StringOutput)
 }
@@ -976,7 +1003,7 @@ func (o GetVpcEndpointsEndpointOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// The status of Vpc Endpoint.
+// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
 func (o GetVpcEndpointsEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointsEndpoint) string { return v.Status }).(pulumi.StringOutput)
 }

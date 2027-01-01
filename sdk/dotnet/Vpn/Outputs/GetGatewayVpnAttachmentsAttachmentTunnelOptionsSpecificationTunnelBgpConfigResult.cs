@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult
     {
         /// <summary>
-        /// BGP status.
+        /// (String) BGP status.
         /// </summary>
         public readonly string BgpStatus;
         /// <summary>
-        /// The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.&gt; We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+        /// (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
         /// </summary>
         public readonly int LocalAsn;
         /// <summary>
-        /// The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+        /// (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
         /// </summary>
         public readonly string LocalBgpIp;
         /// <summary>
-        /// Peer asn.
+        /// (String) Peer asn.
         /// </summary>
         public readonly string PeerAsn;
         /// <summary>
-        /// Peer bgp ip.
+        /// (String) Peer bgp ip.
         /// </summary>
         public readonly string PeerBgpIp;
         /// <summary>
-        /// The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.&gt; the network segments of two tunnels under an IPsec connection cannot be the same.
+        /// (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.&gt; the network segments of two tunnels under an IPsec connection cannot be the same.
         /// </summary>
         public readonly string TunnelCidr;
 

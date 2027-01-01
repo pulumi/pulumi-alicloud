@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetDedicatedHostsHostInstanceResult
     {
         /// <summary>
-        /// The ID of the ECS instance.
+        /// (String) The ID of the ECS instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The ID of the ECS instance owner.
+        /// (Int) The ID of the ECS instance owner.
         /// </summary>
         public readonly int InstanceOwnerId;
         /// <summary>
-        /// The instance type of the ECS instance that was created on the dedicated host.
+        /// (String) The instance type of the ECS instance that was created on the dedicated host.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The ID of the socket to which the ECS instance belongs.
+        /// (String) The ID of the socket to which the ECS instance belongs.
         /// </summary>
         public readonly string SocketId;
 

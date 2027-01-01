@@ -84,7 +84,7 @@ export interface GetGatewayEnhancedVpnGatewaysArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource
+     * The status of the resource. Supported values:
      */
     status?: string;
     /**
@@ -103,7 +103,7 @@ export interface GetGatewayEnhancedVpnGatewaysArgs {
 export interface GetGatewayEnhancedVpnGatewaysResult {
     readonly enableDetails?: boolean;
     /**
-     * A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+     * A list of Enhanced Vpn Gateway Entries.
      */
     readonly gateways: outputs.vpn.GetGatewayEnhancedVpnGatewaysGateway[];
     /**
@@ -111,20 +111,20 @@ export interface GetGatewayEnhancedVpnGatewaysResult {
      */
     readonly id: string;
     /**
-     * A list of Enhanced Vpn Gateway IDs.
+     * (List) A list of Enhanced Vpn Gateway IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
     /**
-     * The ID of the VPC to which the VPN gateway belongs.
+     * (String) The ID of the VPC to which the VPN gateway belongs.
      */
     readonly vpcId?: string;
     /**
-     * The ID of the VPN gateway.
+     * (String) The ID of the VPN gateway.
      */
     readonly vpnInstanceId?: string;
 }
@@ -206,7 +206,7 @@ export interface GetGatewayEnhancedVpnGatewaysOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the resource. Supported values:
      */
     status?: pulumi.Input<string | undefined>;
     /**

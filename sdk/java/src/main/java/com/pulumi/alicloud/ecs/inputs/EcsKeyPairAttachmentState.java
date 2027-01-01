@@ -50,7 +50,7 @@ public final class EcsKeyPairAttachmentState extends com.pulumi.resources.Resour
     /**
      * Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      * 
-     * &gt; **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+     * &gt; **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
      * 
      * @deprecated Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      * 
@@ -62,7 +62,7 @@ public final class EcsKeyPairAttachmentState extends com.pulumi.resources.Resour
     /**
      * @return Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      * 
-     * &gt; **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+     * &gt; **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
      * 
      * @deprecated Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      * 
@@ -169,7 +169,7 @@ public final class EcsKeyPairAttachmentState extends com.pulumi.resources.Resour
         /**
          * @param keyName Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
          * 
-         * &gt; **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+         * &gt; **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class EcsKeyPairAttachmentState extends com.pulumi.resources.Resour
         /**
          * @param keyName Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
          * 
-         * &gt; **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+         * &gt; **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
          * 
          * @return builder
          * 

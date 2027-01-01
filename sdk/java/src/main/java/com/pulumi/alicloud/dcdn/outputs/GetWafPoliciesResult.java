@@ -19,18 +19,26 @@ public final class GetWafPoliciesResult {
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of Waf Policy IDs.
+     * 
+     */
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Waf Policy names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Dcdn Waf Policies. Each element contains the following attributes:
+     * @return A list of Dcdn Waf Policies.
      * 
      */
     private List<GetWafPoliciesPolicy> policies;
     private @Nullable String queryArgs;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
@@ -43,12 +51,20 @@ public final class GetWafPoliciesResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of Waf Policy IDs.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Waf Policy names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
@@ -56,7 +72,7 @@ public final class GetWafPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Dcdn Waf Policies. Each element contains the following attributes:
+     * @return A list of Dcdn Waf Policies.
      * 
      */
     public List<GetWafPoliciesPolicy> policies() {
@@ -66,7 +82,7 @@ public final class GetWafPoliciesResult {
         return Optional.ofNullable(this.queryArgs);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

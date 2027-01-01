@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Nas.Inputs
         private InputList<int>? _posixSecondaryGroupIds;
 
         /// <summary>
-        /// The ID of the second user group.
+        /// (List) The ID of the second user group.
         /// </summary>
         public InputList<int> PosixSecondaryGroupIds
         {

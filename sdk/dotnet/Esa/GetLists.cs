@@ -246,12 +246,12 @@ namespace Pulumi.AliCloud.Esa
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Lists. Each element contains the following attributes:
+        /// A list of Lists.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListsListResult> Lists;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of List names.
+        /// (List) A list of List names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

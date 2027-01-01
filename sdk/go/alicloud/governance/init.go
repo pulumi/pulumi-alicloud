@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Account{}
 	case "alicloud:governance/baseline:Baseline":
 		r = &Baseline{}
+	case "alicloud:governance/serviceActivation:ServiceActivation":
+		r = &ServiceActivation{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +48,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"governance/baseline",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"governance/serviceActivation",
 		&module{version},
 	)
 }

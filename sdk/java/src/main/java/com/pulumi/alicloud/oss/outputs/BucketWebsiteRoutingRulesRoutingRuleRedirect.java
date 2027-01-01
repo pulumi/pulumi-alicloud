@@ -94,7 +94,9 @@ public final class BucketWebsiteRoutingRulesRoutingRuleRedirect {
      */
     private @Nullable Boolean mirrorIsExpressTunnel;
     /**
-     * @return Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+     * @return Mirror back-to-source multi-source station configuration container.
+     * 
+     * &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
      * 
      */
     private @Nullable BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates mirrorMultiAlternates;
@@ -114,7 +116,9 @@ public final class BucketWebsiteRoutingRulesRoutingRuleRedirect {
      */
     private @Nullable Boolean mirrorProxyPass;
     /**
-     * @return The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+     * @return The container that saves the image back to the source and returns the response header rule.
+     * 
+     * &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
      * 
      */
     private @Nullable BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders mirrorReturnHeaders;
@@ -139,7 +143,9 @@ public final class BucketWebsiteRoutingRulesRoutingRuleRedirect {
      */
     private @Nullable Boolean mirrorSwitchAllErrors;
     /**
-     * @return Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+     * @return Save the label according to the parameters when saving the file from the mirror back to the source.
+     * 
+     * &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
      * 
      */
     private @Nullable BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings mirrorTaggings;
@@ -311,7 +317,9 @@ public final class BucketWebsiteRoutingRulesRoutingRuleRedirect {
         return Optional.ofNullable(this.mirrorIsExpressTunnel);
     }
     /**
-     * @return Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+     * @return Mirror back-to-source multi-source station configuration container.
+     * 
+     * &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
      * 
      */
     public Optional<BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates> mirrorMultiAlternates() {
@@ -339,7 +347,9 @@ public final class BucketWebsiteRoutingRulesRoutingRuleRedirect {
         return Optional.ofNullable(this.mirrorProxyPass);
     }
     /**
-     * @return The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+     * @return The container that saves the image back to the source and returns the response header rule.
+     * 
+     * &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
      * 
      */
     public Optional<BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders> mirrorReturnHeaders() {
@@ -374,7 +384,9 @@ public final class BucketWebsiteRoutingRulesRoutingRuleRedirect {
         return Optional.ofNullable(this.mirrorSwitchAllErrors);
     }
     /**
-     * @return Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+     * @return Save the label according to the parameters when saving the file from the mirror back to the source.
+     * 
+     * &gt; **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
      * 
      */
     public Optional<BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings> mirrorTaggings() {

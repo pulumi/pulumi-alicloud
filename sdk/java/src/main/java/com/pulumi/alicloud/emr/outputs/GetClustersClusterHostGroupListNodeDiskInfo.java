@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterHostGroupListNodeDiskInfo {
     /**
-     * @return The disk name.
+     * @return (String) The disk name.
      * 
      */
     private String device;
     /**
-     * @return The ID of the disk.
+     * @return (String) The ID of the disk.
      * 
      */
     private String diskId;
     /**
-     * @return The disk name.
+     * @return (String) The disk name.
      * 
      */
     private String diskName;
     /**
-     * @return Disk capacity.
+     * @return (Int) Disk capacity.
      * 
      */
     private Integer size;
     /**
-     * @return Disk type.
+     * @return (String) Disk type.
      * 
      */
     private String type;
 
     private GetClustersClusterHostGroupListNodeDiskInfo() {}
     /**
-     * @return The disk name.
+     * @return (String) The disk name.
      * 
      */
     public String device() {
         return this.device;
     }
     /**
-     * @return The ID of the disk.
+     * @return (String) The ID of the disk.
      * 
      */
     public String diskId() {
         return this.diskId;
     }
     /**
-     * @return The disk name.
+     * @return (String) The disk name.
      * 
      */
     public String diskName() {
         return this.diskName;
     }
     /**
-     * @return Disk capacity.
+     * @return (Int) Disk capacity.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return Disk type.
+     * @return (String) Disk type.
      * 
      */
     public String type() {

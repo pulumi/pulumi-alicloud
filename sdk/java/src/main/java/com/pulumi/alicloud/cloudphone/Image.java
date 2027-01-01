@@ -129,14 +129,14 @@ public class Image extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The status of the mirror.
+     * (String) The status of the mirror.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the mirror.
+     * @return (String) The status of the mirror.
      * 
      */
     public Output<String> status() {

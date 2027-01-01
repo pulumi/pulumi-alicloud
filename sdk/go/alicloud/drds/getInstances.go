@@ -11,10 +11,10 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The `drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+// The `drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
 // Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
 //
-// > **NOTE:** Available in 1.35.0+.
+// > **NOTE:** Available since v1.35.0+.
 //
 // ## Example Usage
 //
@@ -29,19 +29,19 @@ import (
 // )
 //
 //	func main() {
-//	   pulumi.Run(func(ctx *pulumi.Context) error {
-//	       drdsInstancesDs, err := drds.GetInstances(ctx, &drds.GetInstancesArgs{
-//	           NameRegex: pulumi.StringRef("drds-\\d+"),
-//	           Ids: []string{
-//	               "drdsabc123456",
-//	           },
-//	       }, nil)
-//	       if err != nil {
-//	           return err
-//	       }
-//	       ctx.Export("firstDbInstanceId", drdsInstancesDs.Instances[0].Id)
-//	       return nil
-//	   })
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			drdsInstancesDs, err := drds.GetInstances(ctx, &drds.GetInstancesArgs{
+//				NameRegex: pulumi.StringRef("drds-\\d+"),
+//				Ids: []string{
+//					"drdsabc123456",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("firstDbInstanceId", drdsInstancesDs.Instances[0].Id)
+//			return nil
+//		})
 //	}
 //
 // ```
@@ -61,21 +61,22 @@ type GetInstancesArgs struct {
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
 	// A list of DRDS instance IDs.
 	Ids []string `pulumi:"ids"`
-	// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+	// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
 	//
 	// Deprecated: Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.
-	NameRegex  *string `pulumi:"nameRegex"`
+	NameRegex *string `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
-	// A list of DRDS descriptions.
+	// (List) A list of DRDS descriptions.
 	Descriptions []string `pulumi:"descriptions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of DRDS instance IDs.
+	// (List) A list of DRDS instance IDs.
 	Ids []string `pulumi:"ids"`
 	// A list of DRDS instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
@@ -95,10 +96,11 @@ type GetInstancesOutputArgs struct {
 	DescriptionRegex pulumi.StringPtrInput `pulumi:"descriptionRegex"`
 	// A list of DRDS instance IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+	// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
 	//
 	// Deprecated: Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.
-	NameRegex  pulumi.StringPtrInput `pulumi:"nameRegex"`
+	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
@@ -125,7 +127,7 @@ func (o GetInstancesResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of DRDS descriptions.
+// (List) A list of DRDS descriptions.
 func (o GetInstancesResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -135,7 +137,7 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of DRDS instance IDs.
+// (List) A list of DRDS instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

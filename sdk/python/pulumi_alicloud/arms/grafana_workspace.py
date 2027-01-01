@@ -38,14 +38,14 @@ class GrafanaWorkspaceArgs:
         :param pulumi.Input[_builtins.str] grafana_workspace_name: The name of the resource
         :param pulumi.Input[_builtins.str] account_number: Value Description:
                GrafanaWorkspaceEdition is standard, this parameter is invalid.
-               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
                The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
                The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         :param pulumi.Input[_builtins.str] aliyun_lang: Language environment (if not filled in, default is zh):
                - zh
                - en
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. Value range:
-               - true: Automatic renewal. Default value: true.
+               - true: Automatic renewal. Default value: `true`.
                - false: Do not renew automatically.
         :param pulumi.Input[_builtins.str] custom_account_number: The number of additional user-defined accounts. Value Description:
                - GrafanaWorkspaceEdition is standard, this parameter is invalid.
@@ -55,14 +55,14 @@ class GrafanaWorkspaceArgs:
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] duration: The time of the instance package. Valid values:
                - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         :param pulumi.Input[_builtins.str] grafana_version: Grafana version
-        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. **Valid values:**
-               - standard: ` Beta Edition(For internal testing only)  `
+        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. Valid values:
+               - standard: `Beta Edition(For internal testing only)`
                - personal_edition: Developer Edition
                - experts_edition: Pro Edition
                - advanced_edition: Advanced Edition
-        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -111,7 +111,7 @@ class GrafanaWorkspaceArgs:
         """
         Value Description:
         GrafanaWorkspaceEdition is standard, this parameter is invalid.
-        GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+        GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
         The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
         The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         """
@@ -140,7 +140,7 @@ class GrafanaWorkspaceArgs:
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically renew. Value range:
-        - true: Automatic renewal. Default value: true.
+        - true: Automatic renewal. Default value: `true`.
         - false: Do not renew automatically.
         """
         return pulumi.get(self, "auto_renew")
@@ -183,7 +183,7 @@ class GrafanaWorkspaceArgs:
         """
         The time of the instance package. Valid values:
         - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-        - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+        - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         """
         return pulumi.get(self, "duration")
 
@@ -207,8 +207,8 @@ class GrafanaWorkspaceArgs:
     @pulumi.getter(name="grafanaWorkspaceEdition")
     def grafana_workspace_edition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The edition. **Valid values:**
-        - standard: ` Beta Edition(For internal testing only)  `
+        The edition. Valid values:
+        - standard: `Beta Edition(For internal testing only)`
         - personal_edition: Developer Edition
         - experts_edition: Pro Edition
         - advanced_edition: Advanced Edition
@@ -223,7 +223,7 @@ class GrafanaWorkspaceArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         """
         return pulumi.get(self, "password")
 
@@ -292,16 +292,16 @@ class _GrafanaWorkspaceState:
 
         :param pulumi.Input[_builtins.str] account_number: Value Description:
                GrafanaWorkspaceEdition is standard, this parameter is invalid.
-               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
                The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
                The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         :param pulumi.Input[_builtins.str] aliyun_lang: Language environment (if not filled in, default is zh):
                - zh
                - en
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. Value range:
-               - true: Automatic renewal. Default value: true.
+               - true: Automatic renewal. Default value: `true`.
                - false: Do not renew automatically.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] custom_account_number: The number of additional user-defined accounts. Value Description:
                - GrafanaWorkspaceEdition is standard, this parameter is invalid.
                - GrafanaWorkspaceEdition is personal_edition, this parameter is invalid.
@@ -310,19 +310,19 @@ class _GrafanaWorkspaceState:
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] duration: The time of the instance package. Valid values:
                - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         :param pulumi.Input[_builtins.str] grafana_version: Grafana version
-        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. **Valid values:**
-               - standard: ` Beta Edition(For internal testing only)  `
+        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. Valid values:
+               - standard: `Beta Edition(For internal testing only)`
                - personal_edition: Developer Edition
                - experts_edition: Pro Edition
                - advanced_edition: Advanced Edition
         :param pulumi.Input[_builtins.str] grafana_workspace_name: The name of the resource
-        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         """
         if account_number is not None:
@@ -364,7 +364,7 @@ class _GrafanaWorkspaceState:
         """
         Value Description:
         GrafanaWorkspaceEdition is standard, this parameter is invalid.
-        GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+        GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
         The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
         The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         """
@@ -393,7 +393,7 @@ class _GrafanaWorkspaceState:
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically renew. Value range:
-        - true: Automatic renewal. Default value: true.
+        - true: Automatic renewal. Default value: `true`.
         - false: Do not renew automatically.
         """
         return pulumi.get(self, "auto_renew")
@@ -406,7 +406,7 @@ class _GrafanaWorkspaceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -448,7 +448,7 @@ class _GrafanaWorkspaceState:
         """
         The time of the instance package. Valid values:
         - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-        - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+        - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         """
         return pulumi.get(self, "duration")
 
@@ -472,8 +472,8 @@ class _GrafanaWorkspaceState:
     @pulumi.getter(name="grafanaWorkspaceEdition")
     def grafana_workspace_edition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The edition. **Valid values:**
-        - standard: ` Beta Edition(For internal testing only)  `
+        The edition. Valid values:
+        - standard: `Beta Edition(For internal testing only)`
         - personal_edition: Developer Edition
         - experts_edition: Pro Edition
         - advanced_edition: Advanced Edition
@@ -500,7 +500,7 @@ class _GrafanaWorkspaceState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         """
         return pulumi.get(self, "password")
 
@@ -524,7 +524,7 @@ class _GrafanaWorkspaceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -548,7 +548,7 @@ class _GrafanaWorkspaceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -636,14 +636,14 @@ class GrafanaWorkspace(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_number: Value Description:
                GrafanaWorkspaceEdition is standard, this parameter is invalid.
-               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
                The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
                The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         :param pulumi.Input[_builtins.str] aliyun_lang: Language environment (if not filled in, default is zh):
                - zh
                - en
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. Value range:
-               - true: Automatic renewal. Default value: true.
+               - true: Automatic renewal. Default value: `true`.
                - false: Do not renew automatically.
         :param pulumi.Input[_builtins.str] custom_account_number: The number of additional user-defined accounts. Value Description:
                - GrafanaWorkspaceEdition is standard, this parameter is invalid.
@@ -653,15 +653,15 @@ class GrafanaWorkspace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] duration: The time of the instance package. Valid values:
                - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         :param pulumi.Input[_builtins.str] grafana_version: Grafana version
-        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. **Valid values:**
-               - standard: ` Beta Edition(For internal testing only)  `
+        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. Valid values:
+               - standard: `Beta Edition(For internal testing only)`
                - personal_edition: Developer Edition
                - experts_edition: Pro Edition
                - advanced_edition: Advanced Edition
         :param pulumi.Input[_builtins.str] grafana_workspace_name: The name of the resource
-        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -805,16 +805,16 @@ class GrafanaWorkspace(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_number: Value Description:
                GrafanaWorkspaceEdition is standard, this parameter is invalid.
-               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+               GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
                The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
                The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         :param pulumi.Input[_builtins.str] aliyun_lang: Language environment (if not filled in, default is zh):
                - zh
                - en
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. Value range:
-               - true: Automatic renewal. Default value: true.
+               - true: Automatic renewal. Default value: `true`.
                - false: Do not renew automatically.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] custom_account_number: The number of additional user-defined accounts. Value Description:
                - GrafanaWorkspaceEdition is standard, this parameter is invalid.
                - GrafanaWorkspaceEdition is personal_edition, this parameter is invalid.
@@ -823,19 +823,19 @@ class GrafanaWorkspace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description
         :param pulumi.Input[_builtins.str] duration: The time of the instance package. Valid values:
                - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+               - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         :param pulumi.Input[_builtins.str] grafana_version: Grafana version
-        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. **Valid values:**
-               - standard: ` Beta Edition(For internal testing only)  `
+        :param pulumi.Input[_builtins.str] grafana_workspace_edition: The edition. Valid values:
+               - standard: `Beta Edition(For internal testing only)`
                - personal_edition: Developer Edition
                - experts_edition: Pro Edition
                - advanced_edition: Advanced Edition
         :param pulumi.Input[_builtins.str] grafana_workspace_name: The name of the resource
-        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        :param pulumi.Input[_builtins.str] password: The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the package year and Month. Value: Month (default): purchase by Month. Year: Purchased by Year.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -904,7 +904,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
         """
         Value Description:
         GrafanaWorkspaceEdition is standard, this parameter is invalid.
-        GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+        GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
         The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
         The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         """
@@ -925,7 +925,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
     def auto_renew(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Whether to automatically renew. Value range:
-        - true: Automatic renewal. Default value: true.
+        - true: Automatic renewal. Default value: `true`.
         - false: Do not renew automatically.
         """
         return pulumi.get(self, "auto_renew")
@@ -934,7 +934,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -964,7 +964,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
         """
         The time of the instance package. Valid values:
         - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-        - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+        - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         """
         return pulumi.get(self, "duration")
 
@@ -980,8 +980,8 @@ class GrafanaWorkspace(pulumi.CustomResource):
     @pulumi.getter(name="grafanaWorkspaceEdition")
     def grafana_workspace_edition(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The edition. **Valid values:**
-        - standard: ` Beta Edition(For internal testing only)  `
+        The edition. Valid values:
+        - standard: `Beta Edition(For internal testing only)`
         - personal_edition: Developer Edition
         - experts_edition: Pro Edition
         - advanced_edition: Advanced Edition
@@ -1000,7 +1000,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+        The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
         """
         return pulumi.get(self, "password")
 
@@ -1016,7 +1016,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -1032,7 +1032,7 @@ class GrafanaWorkspace(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

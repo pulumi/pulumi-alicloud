@@ -109,9 +109,7 @@ type AppGroup struct {
 
 	// Application Name
 	AppName pulumi.StringOutput `pulumi:"appName"`
-	// Application type.
-	// - 1, general application.
-	// - 2, k8s application.
+	// Application type. Supported values:
 	AppType pulumi.IntPtrOutput `pulumi:"appType"`
 	// Application Version, 1: Basic Edition, 2: Professional Edition
 	AppVersion pulumi.StringOutput `pulumi:"appVersion"`
@@ -129,9 +127,13 @@ type AppGroup struct {
 	MaxConcurrency pulumi.IntPtrOutput `pulumi:"maxConcurrency"`
 	// Application Grouping Configurable Maximum Number of Tasks
 	MaxJobs pulumi.IntOutput `pulumi:"maxJobs"`
-	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all).
+	//
+	// > **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
 	MonitorConfigJson pulumi.StringPtrOutput `pulumi:"monitorConfigJson"`
-	// Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
+	// Alarm contact JSON format.
+	//
+	// > **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
 	MonitorContactsJson pulumi.StringPtrOutput `pulumi:"monitorContactsJson"`
 	// The namespace ID, which is obtained on the namespace page of the console.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
@@ -187,9 +189,7 @@ func GetAppGroup(ctx *pulumi.Context,
 type appGroupState struct {
 	// Application Name
 	AppName *string `pulumi:"appName"`
-	// Application type.
-	// - 1, general application.
-	// - 2, k8s application.
+	// Application type. Supported values:
 	AppType *int `pulumi:"appType"`
 	// Application Version, 1: Basic Edition, 2: Professional Edition
 	AppVersion *string `pulumi:"appVersion"`
@@ -207,9 +207,13 @@ type appGroupState struct {
 	MaxConcurrency *int `pulumi:"maxConcurrency"`
 	// Application Grouping Configurable Maximum Number of Tasks
 	MaxJobs *int `pulumi:"maxJobs"`
-	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all).
+	//
+	// > **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
 	MonitorConfigJson *string `pulumi:"monitorConfigJson"`
-	// Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
+	// Alarm contact JSON format.
+	//
+	// > **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
 	MonitorContactsJson *string `pulumi:"monitorContactsJson"`
 	// The namespace ID, which is obtained on the namespace page of the console.
 	Namespace *string `pulumi:"namespace"`
@@ -224,9 +228,7 @@ type appGroupState struct {
 type AppGroupState struct {
 	// Application Name
 	AppName pulumi.StringPtrInput
-	// Application type.
-	// - 1, general application.
-	// - 2, k8s application.
+	// Application type. Supported values:
 	AppType pulumi.IntPtrInput
 	// Application Version, 1: Basic Edition, 2: Professional Edition
 	AppVersion pulumi.StringPtrInput
@@ -244,9 +246,13 @@ type AppGroupState struct {
 	MaxConcurrency pulumi.IntPtrInput
 	// Application Grouping Configurable Maximum Number of Tasks
 	MaxJobs pulumi.IntPtrInput
-	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all).
+	//
+	// > **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
 	MonitorConfigJson pulumi.StringPtrInput
-	// Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
+	// Alarm contact JSON format.
+	//
+	// > **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
 	MonitorContactsJson pulumi.StringPtrInput
 	// The namespace ID, which is obtained on the namespace page of the console.
 	Namespace pulumi.StringPtrInput
@@ -271,9 +277,7 @@ func AppGroupExists(ctx *pulumi.Context,
 type appGroupArgs struct {
 	// Application Name
 	AppName string `pulumi:"appName"`
-	// Application type.
-	// - 1, general application.
-	// - 2, k8s application.
+	// Application type. Supported values:
 	AppType *int `pulumi:"appType"`
 	// Application Version, 1: Basic Edition, 2: Professional Edition
 	AppVersion *string `pulumi:"appVersion"`
@@ -291,9 +295,13 @@ type appGroupArgs struct {
 	MaxConcurrency *int `pulumi:"maxConcurrency"`
 	// Application Grouping Configurable Maximum Number of Tasks
 	MaxJobs *int `pulumi:"maxJobs"`
-	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all).
+	//
+	// > **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
 	MonitorConfigJson *string `pulumi:"monitorConfigJson"`
-	// Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
+	// Alarm contact JSON format.
+	//
+	// > **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
 	MonitorContactsJson *string `pulumi:"monitorContactsJson"`
 	// The namespace ID, which is obtained on the namespace page of the console.
 	Namespace string `pulumi:"namespace"`
@@ -309,9 +317,7 @@ type appGroupArgs struct {
 type AppGroupArgs struct {
 	// Application Name
 	AppName pulumi.StringInput
-	// Application type.
-	// - 1, general application.
-	// - 2, k8s application.
+	// Application type. Supported values:
 	AppType pulumi.IntPtrInput
 	// Application Version, 1: Basic Edition, 2: Professional Edition
 	AppVersion pulumi.StringPtrInput
@@ -329,9 +335,13 @@ type AppGroupArgs struct {
 	MaxConcurrency pulumi.IntPtrInput
 	// Application Grouping Configurable Maximum Number of Tasks
 	MaxJobs pulumi.IntPtrInput
-	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+	// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all).
+	//
+	// > **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
 	MonitorConfigJson pulumi.StringPtrInput
-	// Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
+	// Alarm contact JSON format.
+	//
+	// > **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
 	MonitorContactsJson pulumi.StringPtrInput
 	// The namespace ID, which is obtained on the namespace page of the console.
 	Namespace pulumi.StringInput
@@ -435,9 +445,7 @@ func (o AppGroupOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppGroup) pulumi.StringOutput { return v.AppName }).(pulumi.StringOutput)
 }
 
-// Application type.
-// - 1, general application.
-// - 2, k8s application.
+// Application type. Supported values:
 func (o AppGroupOutput) AppType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AppGroup) pulumi.IntPtrOutput { return v.AppType }).(pulumi.IntPtrOutput)
 }
@@ -479,12 +487,16 @@ func (o AppGroupOutput) MaxJobs() pulumi.IntOutput {
 	return o.ApplyT(func(v *AppGroup) pulumi.IntOutput { return v.MaxJobs }).(pulumi.IntOutput)
 }
 
-// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+// Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `"sms,ding"`), `alarmType` (alarm type, e.g. `"Contacts"` or `"CustomContacts"`), and `webhookIsAtAll` (whether webhook @all).
+//
+// > **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `"CustomContacts"` for custom contacts or `"Contacts"` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
 func (o AppGroupOutput) MonitorConfigJson() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppGroup) pulumi.StringPtrOutput { return v.MonitorConfigJson }).(pulumi.StringPtrOutput)
 }
 
-// Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
+// Alarm contact JSON format.
+//
+// > **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `"CustomContacts"` or `"Contacts"`). The format depends on `alarmType`: for `"CustomContacts"`, use `[{"userName":"name","userPhone":"phone","ding":"webhookUrl"}]`; for `"Contacts"`, use `[{"name":"contactGroupName"}]`.
 func (o AppGroupOutput) MonitorContactsJson() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppGroup) pulumi.StringPtrOutput { return v.MonitorContactsJson }).(pulumi.StringPtrOutput)
 }

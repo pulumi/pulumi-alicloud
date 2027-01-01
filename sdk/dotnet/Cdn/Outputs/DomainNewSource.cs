@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Cdn.Outputs
         /// </summary>
         public readonly int? Priority;
         /// <summary>
-        /// The type of the source. Valid values are `Ipaddr`, `Domain` and `Oss`.
+        /// The type of the source. Valid values are `Common`, `Domain`, `Ipaddr`, `Oss`.
         /// </summary>
         public readonly string? Type;
         /// <summary>

@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Vpn
         /// <summary>
         /// The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
         /// 
+        /// &gt; **NOTE:** Available since v1.18.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -44,6 +46,8 @@ namespace Pulumi.AliCloud.Vpn
         /// <summary>
         /// The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
         /// 
+        /// &gt; **NOTE:** Available since v1.18.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -73,6 +77,8 @@ namespace Pulumi.AliCloud.Vpn
 
         /// <summary>
         /// The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+        /// 
+        /// &gt; **NOTE:** Available since v1.18.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -172,7 +178,7 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class GetCustomerGatewaysResult
     {
         /// <summary>
-        /// A list of VPN customer gateways. Each element contains the following attributes:
+        /// A list of VPN customer gateways.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCustomerGatewaysGatewayResult> Gateways;
         /// <summary>
@@ -180,12 +186,12 @@ namespace Pulumi.AliCloud.Vpn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// IDs of VPN customer gateway.
+        /// (List) IDs of VPN customer gateway.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// names of VPN customer gateway.
+        /// (List) names of VPN customer gateway.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

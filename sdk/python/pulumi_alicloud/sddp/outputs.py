@@ -31,12 +31,12 @@ class GetConfigsConfigResult(dict):
                  id: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str code: Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
-        :param _builtins.str config_id: Configure the Number.
-        :param _builtins.str default_value: Default Value.
-        :param _builtins.str description: Abnormal Alarm General Description of the Configuration Item.
-        :param _builtins.str id: The ID of the Config.
-        :param _builtins.str value: The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+        :param _builtins.str code: (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
+        :param _builtins.str config_id: (String) Configure the Number.
+        :param _builtins.str default_value: (String) Default Value.
+        :param _builtins.str description: (String) Abnormal Alarm General Description of the Configuration Item.
+        :param _builtins.str id: (String) The ID of the Config.
+        :param _builtins.str value: (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
         """
         pulumi.set(__self__, "code", code)
         pulumi.set(__self__, "config_id", config_id)
@@ -49,7 +49,7 @@ class GetConfigsConfigResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.str:
         """
-        Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
+        (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `access_failed_cnt`, `access_permission_exprie_max_days`, `log_datasize_avg_days`.
         """
         return pulumi.get(self, "code")
 
@@ -57,7 +57,7 @@ class GetConfigsConfigResult(dict):
     @pulumi.getter(name="configId")
     def config_id(self) -> _builtins.str:
         """
-        Configure the Number.
+        (String) Configure the Number.
         """
         return pulumi.get(self, "config_id")
 
@@ -65,7 +65,7 @@ class GetConfigsConfigResult(dict):
     @pulumi.getter(name="defaultValue")
     def default_value(self) -> _builtins.str:
         """
-        Default Value.
+        (String) Default Value.
         """
         return pulumi.get(self, "default_value")
 
@@ -73,7 +73,7 @@ class GetConfigsConfigResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Abnormal Alarm General Description of the Configuration Item.
+        (String) Abnormal Alarm General Description of the Configuration Item.
         """
         return pulumi.get(self, "description")
 
@@ -81,7 +81,7 @@ class GetConfigsConfigResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Config.
+        (String) The ID of the Config.
         """
         return pulumi.get(self, "id")
 
@@ -89,7 +89,7 @@ class GetConfigsConfigResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+        (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
         """
         return pulumi.get(self, "value")
 
@@ -109,17 +109,17 @@ class GetDataLimitsLimitResult(dict):
                  resource_type: _builtins.str,
                  user_name: _builtins.str):
         """
-        :param _builtins.int audit_status: Whether to enable the log auditing feature.
-        :param _builtins.int check_status: The status of the connectivity test between the data asset and SDDP.
-        :param _builtins.str data_limit_id: The first ID of the resource.
-        :param _builtins.str engine_type: The type of the database.
-        :param _builtins.str id: The ID of the Data Limit.
-        :param _builtins.str local_name: The name of the service to which the data asset belongs.
-        :param _builtins.int log_store_day: The retention period of raw logs after you enable the log auditing feature.
+        :param _builtins.int audit_status: (Int) Whether to enable the log auditing feature.
+        :param _builtins.int check_status: (Int) The status of the connectivity test between the data asset and SDDP.
+        :param _builtins.str data_limit_id: (String) The first ID of the resource.
+        :param _builtins.str engine_type: (String) The type of the database.
+        :param _builtins.str id: (String) The ID of the Data Limit.
+        :param _builtins.str local_name: (String) The name of the service to which the data asset belongs.
+        :param _builtins.int log_store_day: (Int) The retention period of raw logs after you enable the log auditing feature.
         :param _builtins.str parent_id: The parent asset ID of the data asset.
-        :param _builtins.int port: The port that is used to connect to the database.
+        :param _builtins.int port: (Int) The port that is used to connect to the database.
         :param _builtins.str resource_type: The type of the service to which the data asset belongs. Valid values: `MaxCompute`, `OSS`, `RDS`.
-        :param _builtins.str user_name: The name of the user who owns the data asset.
+        :param _builtins.str user_name: (String) The name of the user who owns the data asset.
         """
         pulumi.set(__self__, "audit_status", audit_status)
         pulumi.set(__self__, "check_status", check_status)
@@ -137,7 +137,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="auditStatus")
     def audit_status(self) -> _builtins.int:
         """
-        Whether to enable the log auditing feature.
+        (Int) Whether to enable the log auditing feature.
         """
         return pulumi.get(self, "audit_status")
 
@@ -145,7 +145,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="checkStatus")
     def check_status(self) -> _builtins.int:
         """
-        The status of the connectivity test between the data asset and SDDP.
+        (Int) The status of the connectivity test between the data asset and SDDP.
         """
         return pulumi.get(self, "check_status")
 
@@ -153,7 +153,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="dataLimitId")
     def data_limit_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "data_limit_id")
 
@@ -161,7 +161,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="engineType")
     def engine_type(self) -> _builtins.str:
         """
-        The type of the database.
+        (String) The type of the database.
         """
         return pulumi.get(self, "engine_type")
 
@@ -169,7 +169,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Data Limit.
+        (String) The ID of the Data Limit.
         """
         return pulumi.get(self, "id")
 
@@ -177,7 +177,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        The name of the service to which the data asset belongs.
+        (String) The name of the service to which the data asset belongs.
         """
         return pulumi.get(self, "local_name")
 
@@ -185,7 +185,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="logStoreDay")
     def log_store_day(self) -> _builtins.int:
         """
-        The retention period of raw logs after you enable the log auditing feature.
+        (Int) The retention period of raw logs after you enable the log auditing feature.
         """
         return pulumi.get(self, "log_store_day")
 
@@ -201,7 +201,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port that is used to connect to the database.
+        (Int) The port that is used to connect to the database.
         """
         return pulumi.get(self, "port")
 
@@ -217,7 +217,7 @@ class GetDataLimitsLimitResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        The name of the user who owns the data asset.
+        (String) The name of the user who owns the data asset.
         """
         return pulumi.get(self, "user_name")
 
@@ -236,15 +236,16 @@ class GetInstancesInstanceResult(dict):
                  rds_set: _builtins.bool,
                  status: _builtins.str):
         """
-        :param _builtins.bool authed: Whether the required RAM authorization is configured.
-        :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str instance_num: The number of instances.
-        :param _builtins.bool odps_set: Whether the authorized MaxCompute (ODPS) assets.
-        :param _builtins.bool oss_bucket_set: Whether the authorized oss assets.
-        :param _builtins.str oss_size: The OSS size of the instance.
-        :param _builtins.str payment_type: The payment type of the resource. Valid values: `Subscription`.
-        :param _builtins.bool rds_set: Whether the authorized rds assets.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.bool authed: (Bool) Whether the required RAM authorization is configured.
+        :param _builtins.str id: (String) The ID of the instance.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_num: (String) The number of instances.
+        :param _builtins.bool odps_set: (Bool) Whether the authorized MaxCompute (ODPS) assets.
+        :param _builtins.bool oss_bucket_set: (Bool) Whether the authorized oss assets.
+        :param _builtins.str oss_size: (String) The OSS size of the instance.
+        :param _builtins.str payment_type: (String) The payment type of the resource. Valid values: `Subscription`.
+        :param _builtins.bool rds_set: (Bool) Whether the authorized rds assets.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "authed", authed)
         pulumi.set(__self__, "id", id)
@@ -261,20 +262,23 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def authed(self) -> _builtins.bool:
         """
-        Whether the required RAM authorization is configured.
+        (Bool) Whether the required RAM authorization is configured.
         """
         return pulumi.get(self, "authed")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -282,7 +286,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceNum")
     def instance_num(self) -> _builtins.str:
         """
-        The number of instances.
+        (String) The number of instances.
         """
         return pulumi.get(self, "instance_num")
 
@@ -290,7 +294,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="odpsSet")
     def odps_set(self) -> _builtins.bool:
         """
-        Whether the authorized MaxCompute (ODPS) assets.
+        (Bool) Whether the authorized MaxCompute (ODPS) assets.
         """
         return pulumi.get(self, "odps_set")
 
@@ -298,7 +302,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ossBucketSet")
     def oss_bucket_set(self) -> _builtins.bool:
         """
-        Whether the authorized oss assets.
+        (Bool) Whether the authorized oss assets.
         """
         return pulumi.get(self, "oss_bucket_set")
 
@@ -306,7 +310,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ossSize")
     def oss_size(self) -> _builtins.str:
         """
-        The OSS size of the instance.
+        (String) The OSS size of the instance.
         """
         return pulumi.get(self, "oss_size")
 
@@ -314,7 +318,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. Valid values: `Subscription`.
+        (String) The payment type of the resource. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -322,7 +326,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="rdsSet")
     def rds_set(self) -> _builtins.bool:
         """
-        Whether the authorized rds assets.
+        (Bool) Whether the authorized rds assets.
         """
         return pulumi.get(self, "rds_set")
 
@@ -330,7 +334,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -363,27 +367,27 @@ class GetRulesRuleResult(dict):
                  warn_level: _builtins.int):
         """
         :param _builtins.int category: Sensitive Data Identification Rules for the Type of. Valid values:
-        :param _builtins.str category_name: Sensitive Data Identification Rules Belongs Type Name.
-        :param _builtins.str content: Sensitive Data Identification Rules the Content.
-        :param _builtins.str content_category: The Content Classification.
-        :param _builtins.str create_time: Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+        :param _builtins.str category_name: (String) Sensitive Data Identification Rules Belongs Type Name.
+        :param _builtins.str content: (String) Sensitive Data Identification Rules the Content.
+        :param _builtins.str content_category: The content category. Supported values:
+        :param _builtins.str create_time: (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
         :param _builtins.int custom_type: Sensitive Data Identification Rules of Type. Valid values:
-        :param _builtins.str description: Sensitive Data Identification a Description of the Rule Information.
-        :param _builtins.str display_name: Sensitive Data Identification Rules, Founder of Account Display Name.
-        :param _builtins.str gmt_modified: Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
-        :param _builtins.str id: The ID of the Rule.
-        :param _builtins.str login_name: Sensitive Data Identification Rules, Founder Of Account Login.
-        :param _builtins.str major_key: The Primary Key.
+        :param _builtins.str description: (String) Sensitive Data Identification a Description of the Rule Information.
+        :param _builtins.str display_name: (String) Sensitive Data Identification Rules, Founder of Account Display Name.
+        :param _builtins.str gmt_modified: (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+        :param _builtins.str id: (String) The ID of the Rule.
+        :param _builtins.str login_name: (String) Sensitive Data Identification Rules, Founder Of Account Login.
+        :param _builtins.str major_key: (String) The Primary Key.
         :param _builtins.str name: The name of rule.
-        :param _builtins.str product_code: Product Code.
+        :param _builtins.str product_code: (String) Product Code.
         :param _builtins.str product_id: Product ID. Valid values:
         :param _builtins.str risk_level_id: Sensitive Data Identification Rules of Risk Level ID. Valid values:
-        :param _builtins.str risk_level_name: Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
-        :param _builtins.str rule_id: The first ID of the resource.
-        :param _builtins.str stat_express: Triggered the Alarm Conditions.
-        :param _builtins.int status: Sensitive Data Identification Rules Detection State of.
-        :param _builtins.str target: The Target.
-        :param _builtins.str user_id: The User ID.
+        :param _builtins.str risk_level_name: (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+        :param _builtins.str rule_id: (String) The first ID of the resource.
+        :param _builtins.str stat_express: (String) Triggered the Alarm Conditions.
+        :param _builtins.int status: Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
+        :param _builtins.str target: (String) The Target.
+        :param _builtins.str user_id: (String) The User ID.
         :param _builtins.int warn_level: The Level of Risk. Valid values:
         """
         pulumi.set(__self__, "category", category)
@@ -422,7 +426,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="categoryName")
     def category_name(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules Belongs Type Name.
+        (String) Sensitive Data Identification Rules Belongs Type Name.
         """
         return pulumi.get(self, "category_name")
 
@@ -430,7 +434,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules the Content.
+        (String) Sensitive Data Identification Rules the Content.
         """
         return pulumi.get(self, "content")
 
@@ -438,7 +442,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="contentCategory")
     def content_category(self) -> _builtins.str:
         """
-        The Content Classification.
+        The content category. Supported values:
         """
         return pulumi.get(self, "content_category")
 
@@ -446,7 +450,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+        (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -462,7 +466,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Sensitive Data Identification a Description of the Rule Information.
+        (String) Sensitive Data Identification a Description of the Rule Information.
         """
         return pulumi.get(self, "description")
 
@@ -470,7 +474,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules, Founder of Account Display Name.
+        (String) Sensitive Data Identification Rules, Founder of Account Display Name.
         """
         return pulumi.get(self, "display_name")
 
@@ -478,7 +482,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+        (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -486,7 +490,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Rule.
+        (String) The ID of the Rule.
         """
         return pulumi.get(self, "id")
 
@@ -494,7 +498,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="loginName")
     def login_name(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules, Founder Of Account Login.
+        (String) Sensitive Data Identification Rules, Founder Of Account Login.
         """
         return pulumi.get(self, "login_name")
 
@@ -502,7 +506,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="majorKey")
     def major_key(self) -> _builtins.str:
         """
-        The Primary Key.
+        (String) The Primary Key.
         """
         return pulumi.get(self, "major_key")
 
@@ -518,7 +522,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        Product Code.
+        (String) Product Code.
         """
         return pulumi.get(self, "product_code")
 
@@ -542,7 +546,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="riskLevelName")
     def risk_level_name(self) -> _builtins.str:
         """
-        Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+        (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
         """
         return pulumi.get(self, "risk_level_name")
 
@@ -550,7 +554,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "rule_id")
 
@@ -558,7 +562,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="statExpress")
     def stat_express(self) -> _builtins.str:
         """
-        Triggered the Alarm Conditions.
+        (String) Triggered the Alarm Conditions.
         """
         return pulumi.get(self, "stat_express")
 
@@ -566,7 +570,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        Sensitive Data Identification Rules Detection State of.
+        Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "status")
 
@@ -574,7 +578,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        The Target.
+        (String) The Target.
         """
         return pulumi.get(self, "target")
 
@@ -582,7 +586,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The User ID.
+        (String) The User ID.
         """
         return pulumi.get(self, "user_id")
 

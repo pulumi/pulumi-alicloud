@@ -66,9 +66,9 @@ type ReplicaGroupDrill struct {
 
 	// The ID of the replication group. You can use the describediskreplicaggroups interface to query the asynchronous replication group list to obtain the value of the replication group ID input parameter.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ReplicaGroupDrillId pulumi.StringOutput `pulumi:"replicaGroupDrillId"`
-	// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+	// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -107,18 +107,18 @@ func GetReplicaGroupDrill(ctx *pulumi.Context,
 type replicaGroupDrillState struct {
 	// The ID of the replication group. You can use the describediskreplicaggroups interface to query the asynchronous replication group list to obtain the value of the replication group ID input parameter.
 	GroupId *string `pulumi:"groupId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ReplicaGroupDrillId *string `pulumi:"replicaGroupDrillId"`
-	// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+	// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 	Status *string `pulumi:"status"`
 }
 
 type ReplicaGroupDrillState struct {
 	// The ID of the replication group. You can use the describediskreplicaggroups interface to query the asynchronous replication group list to obtain the value of the replication group ID input parameter.
 	GroupId pulumi.StringPtrInput
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ReplicaGroupDrillId pulumi.StringPtrInput
-	// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+	// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 	Status pulumi.StringPtrInput
 }
 
@@ -235,12 +235,12 @@ func (o ReplicaGroupDrillOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaGroupDrill) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o ReplicaGroupDrillOutput) ReplicaGroupDrillId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaGroupDrill) pulumi.StringOutput { return v.ReplicaGroupDrillId }).(pulumi.StringOutput)
 }
 
-// Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+// (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
 func (o ReplicaGroupDrillOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaGroupDrill) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

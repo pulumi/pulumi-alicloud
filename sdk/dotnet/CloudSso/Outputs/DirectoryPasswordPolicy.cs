@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class DirectoryPasswordPolicy
     {
         /// <summary>
-        /// Whether to restrict login after Password Expiration
+        /// (Bool) Whether to restrict login after Password Expiration
         /// </summary>
         public readonly bool? HardExpire;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly int? MaxPasswordAge;
         /// <summary>
-        /// Maximum password length.
+        /// (Int) Maximum password length.
         /// </summary>
         public readonly int? MaxPasswordLength;
         /// <summary>
@@ -46,19 +46,19 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly int? PasswordReusePrevention;
         /// <summary>
-        /// Whether lowercase letters are required in the password.
+        /// (Bool) Whether lowercase letters are required in the password.
         /// </summary>
         public readonly bool? RequireLowerCaseChars;
         /// <summary>
-        /// Whether numbers are required in the password.
+        /// (Bool) Whether numbers are required in the password.
         /// </summary>
         public readonly bool? RequireNumbers;
         /// <summary>
-        /// Whether symbols are required in the password.
+        /// (Bool) Whether symbols are required in the password.
         /// </summary>
         public readonly bool? RequireSymbols;
         /// <summary>
-        /// Whether uppercase letters are required in the password.
+        /// (Bool) Whether uppercase letters are required in the password.
         /// </summary>
         public readonly bool? RequireUpperCaseChars;
 

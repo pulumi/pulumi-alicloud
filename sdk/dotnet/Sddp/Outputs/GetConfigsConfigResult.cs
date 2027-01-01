@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Sddp.Outputs
     public sealed class GetConfigsConfigResult
     {
         /// <summary>
-        /// Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `AccessFailedCnt`, `AccessPermissionExprieMaxDays`, `LogDatasizeAvgDays`.
+        /// (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `AccessFailedCnt`, `AccessPermissionExprieMaxDays`, `LogDatasizeAvgDays`.
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// Configure the Number.
+        /// (String) Configure the Number.
         /// </summary>
         public readonly string ConfigId;
         /// <summary>
-        /// Default Value.
+        /// (String) Default Value.
         /// </summary>
         public readonly string DefaultValue;
         /// <summary>
-        /// Abnormal Alarm General Description of the Configuration Item.
+        /// (String) Abnormal Alarm General Description of the Configuration Item.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Config.
+        /// (String) The ID of the Config.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+        /// (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
         /// </summary>
         public readonly string Value;
 

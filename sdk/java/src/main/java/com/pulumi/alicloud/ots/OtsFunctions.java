@@ -36,6 +36,8 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -78,6 +80,8 @@ public final class OtsFunctions {
     }
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -122,6 +126,8 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -165,6 +171,8 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -207,6 +215,8 @@ public final class OtsFunctions {
     }
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -550,11 +560,11 @@ public final class OtsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:ots/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the ots search index of the current Alibaba Cloud user.
+     * This data source provides the OTS search indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0+.
      * 
      * ## Example Usage
      * 
@@ -584,10 +594,10 @@ public final class OtsFunctions {
      *             .instanceName("sample-instance")
      *             .tableName("sample-table")
      *             .nameRegex("sample-search-index")
-     *             .outputFile("search-indexs.txt")
+     *             .outputFile("search-indexes.txt")
      *             .build());
      * 
-     *         ctx.export("firstSearchIndexId", searchIndexDs.indexs()[0].id());
+     *         ctx.export("firstSearchIndexId", searchIndexDs.indexes()[0].id());
      *     }
      * }
      * }
@@ -598,11 +608,11 @@ public final class OtsFunctions {
         return getSearchIndexes(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides the ots search index of the current Alibaba Cloud user.
+     * This data source provides the OTS search indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0+.
      * 
      * ## Example Usage
      * 
@@ -632,10 +642,10 @@ public final class OtsFunctions {
      *             .instanceName("sample-instance")
      *             .tableName("sample-table")
      *             .nameRegex("sample-search-index")
-     *             .outputFile("search-indexs.txt")
+     *             .outputFile("search-indexes.txt")
      *             .build());
      * 
-     *         ctx.export("firstSearchIndexId", searchIndexDs.indexs()[0].id());
+     *         ctx.export("firstSearchIndexId", searchIndexDs.indexes()[0].id());
      *     }
      * }
      * }
@@ -646,11 +656,11 @@ public final class OtsFunctions {
         return getSearchIndexesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides the ots search index of the current Alibaba Cloud user.
+     * This data source provides the OTS search indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0+.
      * 
      * ## Example Usage
      * 
@@ -680,10 +690,10 @@ public final class OtsFunctions {
      *             .instanceName("sample-instance")
      *             .tableName("sample-table")
      *             .nameRegex("sample-search-index")
-     *             .outputFile("search-indexs.txt")
+     *             .outputFile("search-indexes.txt")
      *             .build());
      * 
-     *         ctx.export("firstSearchIndexId", searchIndexDs.indexs()[0].id());
+     *         ctx.export("firstSearchIndexId", searchIndexDs.indexes()[0].id());
      *     }
      * }
      * }
@@ -694,11 +704,11 @@ public final class OtsFunctions {
         return Deployment.getInstance().invoke("alicloud:ots/getSearchIndexes:getSearchIndexes", TypeShape.of(GetSearchIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the ots search index of the current Alibaba Cloud user.
+     * This data source provides the OTS search indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0+.
      * 
      * ## Example Usage
      * 
@@ -728,10 +738,10 @@ public final class OtsFunctions {
      *             .instanceName("sample-instance")
      *             .tableName("sample-table")
      *             .nameRegex("sample-search-index")
-     *             .outputFile("search-indexs.txt")
+     *             .outputFile("search-indexes.txt")
      *             .build());
      * 
-     *         ctx.export("firstSearchIndexId", searchIndexDs.indexs()[0].id());
+     *         ctx.export("firstSearchIndexId", searchIndexDs.indexes()[0].id());
      *     }
      * }
      * }
@@ -742,11 +752,11 @@ public final class OtsFunctions {
         return Deployment.getInstance().invoke("alicloud:ots/getSearchIndexes:getSearchIndexes", TypeShape.of(GetSearchIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the ots search index of the current Alibaba Cloud user.
+     * This data source provides the OTS search indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0+.
      * 
      * ## Example Usage
      * 
@@ -776,10 +786,10 @@ public final class OtsFunctions {
      *             .instanceName("sample-instance")
      *             .tableName("sample-table")
      *             .nameRegex("sample-search-index")
-     *             .outputFile("search-indexs.txt")
+     *             .outputFile("search-indexes.txt")
      *             .build());
      * 
-     *         ctx.export("firstSearchIndexId", searchIndexDs.indexs()[0].id());
+     *         ctx.export("firstSearchIndexId", searchIndexDs.indexes()[0].id());
      *     }
      * }
      * }
@@ -790,11 +800,11 @@ public final class OtsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:ots/getSearchIndexes:getSearchIndexes", TypeShape.of(GetSearchIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the ots secondary index of the current Alibaba Cloud user.
+     * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -838,11 +848,11 @@ public final class OtsFunctions {
         return getSecondaryIndexes(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides the ots secondary index of the current Alibaba Cloud user.
+     * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -886,11 +896,11 @@ public final class OtsFunctions {
         return getSecondaryIndexesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides the ots secondary index of the current Alibaba Cloud user.
+     * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -934,11 +944,11 @@ public final class OtsFunctions {
         return Deployment.getInstance().invoke("alicloud:ots/getSecondaryIndexes:getSecondaryIndexes", TypeShape.of(GetSecondaryIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the ots secondary index of the current Alibaba Cloud user.
+     * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -982,11 +992,11 @@ public final class OtsFunctions {
         return Deployment.getInstance().invoke("alicloud:ots/getSecondaryIndexes:getSecondaryIndexes", TypeShape.of(GetSecondaryIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the ots secondary index of the current Alibaba Cloud user.
+     * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
      * 
      * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1034,7 +1044,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1078,7 +1088,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1122,7 +1132,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1166,7 +1176,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1210,7 +1220,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1254,7 +1264,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1298,7 +1308,7 @@ public final class OtsFunctions {
      * 
      * For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1340,7 +1350,7 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -1385,7 +1395,7 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -1430,7 +1440,7 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -1475,7 +1485,7 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -1520,7 +1530,7 @@ public final class OtsFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -1567,7 +1577,7 @@ public final class OtsFunctions {
      * 
      * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
      * 
-     * &gt; **NOTE:** Available in v1.172.0+.
+     * &gt; **NOTE:** Available since v1.172.0+.
      * 
      * ## Example Usage
      * 
@@ -1615,7 +1625,7 @@ public final class OtsFunctions {
      * 
      * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
      * 
-     * &gt; **NOTE:** Available in v1.172.0+.
+     * &gt; **NOTE:** Available since v1.172.0+.
      * 
      * ## Example Usage
      * 
@@ -1663,7 +1673,7 @@ public final class OtsFunctions {
      * 
      * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
      * 
-     * &gt; **NOTE:** Available in v1.172.0+.
+     * &gt; **NOTE:** Available since v1.172.0+.
      * 
      * ## Example Usage
      * 
@@ -1711,7 +1721,7 @@ public final class OtsFunctions {
      * 
      * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
      * 
-     * &gt; **NOTE:** Available in v1.172.0+.
+     * &gt; **NOTE:** Available since v1.172.0+.
      * 
      * ## Example Usage
      * 
@@ -1759,7 +1769,7 @@ public final class OtsFunctions {
      * 
      * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
      * 
-     * &gt; **NOTE:** Available in v1.172.0+.
+     * &gt; **NOTE:** Available since v1.172.0+.
      * 
      * ## Example Usage
      * 

@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetEcsKeyPairsResult
     {
         /// <summary>
-        /// The fingerprint of the Key Pair.
+        /// (String) The fingerprint of the Key Pair.
         /// </summary>
         public readonly string? FingerPrint;
         /// <summary>
@@ -292,26 +292,26 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// (Deprecated since v1.121.0) A list of Ecs Key Pairs. Each element contains the following attributes:
+        /// (Deprecated since v1.121.0) A list of Ecs Key Pairs.
         /// </summary>
         [Obsolete(@"Field `KeyPairs` has been deprecated from provider version 1.121.0. New field `Pairs` instead.")]
         public readonly ImmutableArray<Outputs.GetEcsKeyPairsKeyPairResult> KeyPairs;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Key Pair names.
+        /// (List) A list of Key Pair names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ecs Key Pairs. Each element contains the following attributes:
+        /// A list of Ecs Key Pairs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsKeyPairsPairResult> Pairs;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The tags of the Key Pair.
+        /// (Map) The tags of the Key Pair.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

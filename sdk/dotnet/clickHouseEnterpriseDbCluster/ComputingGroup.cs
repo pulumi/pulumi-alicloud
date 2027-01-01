@@ -95,31 +95,31 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Output<string?> ComputingGroupDescription { get; private set; } = null!;
 
         /// <summary>
-        /// A list of computing group endpoint names.
+        /// (List) A list of computing group endpoint names.
         /// </summary>
         [Output("computingGroupEndpointNames")]
         public Output<ImmutableArray<string>> ComputingGroupEndpointNames { get; private set; } = null!;
 
         /// <summary>
-        /// List of computing group endpoints.
+        /// (List) List of computing group endpoints.
         /// </summary>
         [Output("computingGroupEndpoints")]
         public Output<ImmutableArray<string>> ComputingGroupEndpoints { get; private set; } = null!;
 
         /// <summary>
-        /// A resource property field representing the primary resource ID.
+        /// (String) A resource property field representing the primary resource ID.
         /// </summary>
         [Output("computingGroupId")]
         public Output<string> ComputingGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// List of public endpoints for the computing group.
+        /// (List) List of public endpoints for the computing group.
         /// </summary>
         [Output("computingGroupPublicEndpoints")]
         public Output<ImmutableArray<string>> ComputingGroupPublicEndpoints { get; private set; } = null!;
 
         /// <summary>
-        /// Computing group status.
+        /// (String) Computing group status.
         /// </summary>
         [Output("computingGroupStatus")]
         public Output<string> ComputingGroupStatus { get; private set; } = null!;
@@ -254,7 +254,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         private InputList<string>? _computingGroupEndpointNames;
 
         /// <summary>
-        /// A list of computing group endpoint names.
+        /// (List) A list of computing group endpoint names.
         /// </summary>
         public InputList<string> ComputingGroupEndpointNames
         {
@@ -266,7 +266,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         private InputList<string>? _computingGroupEndpoints;
 
         /// <summary>
-        /// List of computing group endpoints.
+        /// (List) List of computing group endpoints.
         /// </summary>
         public InputList<string> ComputingGroupEndpoints
         {
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         }
 
         /// <summary>
-        /// A resource property field representing the primary resource ID.
+        /// (String) A resource property field representing the primary resource ID.
         /// </summary>
         [Input("computingGroupId")]
         public Input<string>? ComputingGroupId { get; set; }
@@ -284,7 +284,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         private InputList<string>? _computingGroupPublicEndpoints;
 
         /// <summary>
-        /// List of public endpoints for the computing group.
+        /// (List) List of public endpoints for the computing group.
         /// </summary>
         public InputList<string> ComputingGroupPublicEndpoints
         {
@@ -293,7 +293,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         }
 
         /// <summary>
-        /// Computing group status.
+        /// (String) Computing group status.
         /// </summary>
         [Input("computingGroupStatus")]
         public Input<string>? ComputingGroupStatus { get; set; }

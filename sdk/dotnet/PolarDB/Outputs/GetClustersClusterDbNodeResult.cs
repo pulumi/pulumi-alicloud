@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetClustersClusterDbNodeResult
     {
         /// <summary>
-        /// The CreateTime of the db_nodes.
+        /// (String) The `CreateTime` of the `DbNodes`.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The DbNodeClass of the db_nodes.
+        /// (String) The `DbNodeClass` of the `DbNodes`.
         /// </summary>
         public readonly string DbNodeClass;
         /// <summary>
-        /// The DbNodeId of the db_nodes.
+        /// (String) The `DbNodeId` of the `DbNodes`.
         /// </summary>
         public readonly string DbNodeId;
         /// <summary>
-        /// The DbNodeRole of the db_nodes.
+        /// (String) The `DbNodeRole` of the `DbNodes`.
         /// </summary>
         public readonly string DbNodeRole;
         /// <summary>
-        /// The DbNodeStatus of the db_nodes.
+        /// (String) The `DbNodeStatus` of the `DbNodes`.
         /// </summary>
         public readonly string DbNodeStatus;
         /// <summary>
-        /// The MaxConnections of the db_nodes.
+        /// (Int) The `MaxConnections` of the `DbNodes`.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// The MaxIops of the db_nodes.
+        /// (Int) The `MaxIops` of the `DbNodes`.
         /// </summary>
         public readonly int MaxIops;
         /// <summary>
-        /// The RegionId of the db_nodes.
+        /// (String) The `RegionId` of the `DbNodes`.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The ZoneId of the db_nodes.
+        /// (String) The `ZoneId` of the `DbNodes`.
         /// </summary>
         public readonly string ZoneId;
 

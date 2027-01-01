@@ -265,17 +265,17 @@ namespace Pulumi.AliCloud.Amqp
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Amqp Instances. Each element contains the following attributes:
+        /// A list of Amqp Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Instance names.
+        /// (List) A list of Instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         public readonly string? Status;
 

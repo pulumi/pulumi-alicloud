@@ -22,7 +22,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         private InputList<string>? _additionalSecurityGroupIds;
 
         /// <summary>
-        /// Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `AdditionalSecurityGroupIds` can be modified.
+        /// Additional security Group IDS for Cluster, you can also specify this key for each node group.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `AdditionalSecurityGroupIds` can be modified.
         /// </summary>
         public InputList<string> AdditionalSecurityGroupIds
         {
@@ -37,7 +39,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         public Input<Inputs.ClusterNodeGroupAutoScalingPolicyArgs>? AutoScalingPolicy { get; set; }
 
         /// <summary>
-        /// The detail cost optimized configuration of emr cluster. See `CostOptimizedConfig` below. **NOTE:** From version 1.236.0, `CostOptimizedConfig` can be modified.
+        /// The detail cost optimized configuration of emr cluster. See `CostOptimizedConfig` below.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `CostOptimizedConfig` can be modified.
         /// </summary>
         [Input("costOptimizedConfig")]
         public Input<Inputs.ClusterNodeGroupCostOptimizedConfigArgs>? CostOptimizedConfig { get; set; }
@@ -55,7 +59,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         }
 
         /// <summary>
-        /// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `DeploymentSetStrategy` can be modified.
+        /// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `DeploymentSetStrategy` can be modified.
         /// </summary>
         [Input("deploymentSetStrategy")]
         public Input<string>? DeploymentSetStrategy { get; set; }
@@ -70,7 +76,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         private InputList<string>? _instanceTypes;
 
         /// <summary>
-        /// Host Ecs instance types. **NOTE:** From version 1.236.0, `InstanceTypes` can be modified.
+        /// Host Ecs instance types.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `InstanceTypes` can be modified.
         /// </summary>
         public InputList<string> InstanceTypes
         {
@@ -91,13 +99,13 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         public Input<string> NodeGroupName { get; set; } = null!;
 
         /// <summary>
-        /// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+        /// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
         /// </summary>
         [Input("nodeGroupType", required: true)]
         public Input<string> NodeGroupType { get; set; } = null!;
 
         /// <summary>
-        /// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+        /// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
         /// </summary>
         [Input("nodeResizeStrategy")]
         public Input<string>? NodeResizeStrategy { get; set; }
@@ -154,7 +162,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         private InputList<string>? _vswitchIds;
 
         /// <summary>
-        /// Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `VswitchIds` can be modified.
+        /// Global vSwitch ids, you can also specify it in node group.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `VswitchIds` can be modified.
         /// </summary>
         public InputList<string> VswitchIds
         {
@@ -163,7 +173,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         }
 
         /// <summary>
-        /// Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `WithPublicIp` can be modified.
+        /// Whether the node has a public IP address enabled.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `WithPublicIp` can be modified.
         /// </summary>
         [Input("withPublicIp")]
         public Input<bool>? WithPublicIp { get; set; }

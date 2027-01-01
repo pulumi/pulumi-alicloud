@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayVpnAttachmentBgpConfig {
     /**
-     * @return Whether to enable the BGP function. Valid values: true or false (default).
+     * @return Whether to enable the BGP function. Valid values: `true` or `false` (default).
      * 
      */
     private @Nullable Boolean enable;
     /**
-     * @return The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+     * @return The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
      * 
      */
     private @Nullable Integer localAsn;
@@ -31,7 +31,7 @@ public final class GatewayVpnAttachmentBgpConfig {
      */
     private @Nullable String localBgpIp;
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     private @Nullable String status;
@@ -43,14 +43,14 @@ public final class GatewayVpnAttachmentBgpConfig {
 
     private GatewayVpnAttachmentBgpConfig() {}
     /**
-     * @return Whether to enable the BGP function. Valid values: true or false (default).
+     * @return Whether to enable the BGP function. Valid values: `true` or `false` (default).
      * 
      */
     public Optional<Boolean> enable() {
         return Optional.ofNullable(this.enable);
     }
     /**
-     * @return The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+     * @return The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
      * 
      */
     public Optional<Integer> localAsn() {
@@ -66,7 +66,7 @@ public final class GatewayVpnAttachmentBgpConfig {
         return Optional.ofNullable(this.localBgpIp);
     }
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<String> status() {

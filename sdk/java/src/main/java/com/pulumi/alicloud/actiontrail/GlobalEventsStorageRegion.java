@@ -20,6 +20,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.201.0.
  * 
+ * &gt; **NOTE:** Before changing the storage region, submit an Alibaba Cloud support ticket to obtain access to the `UpdateGlobalEventsStorageRegion` API. This resource manages an account-level setting. Destroying it only removes it from Terraform state; it does not reset the storage region or restore the previous value. To restore a previous region, configure that value and apply before removing the resource.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -57,20 +59,20 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Global events storage region not can be imported.
+ * This resource does not support import.
  * 
  */
 @ResourceType(type="alicloud:actiontrail/globalEventsStorageRegion:GlobalEventsStorageRegion")
 public class GlobalEventsStorageRegion extends com.pulumi.resources.CustomResource {
     /**
-     * Global Events Storage Region.
+     * The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      * 
      */
     @Export(name="storageRegion", refs={String.class}, tree="[0]")
     private Output<String> storageRegion;
 
     /**
-     * @return Global Events Storage Region.
+     * @return The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      * 
      */
     public Output<String> storageRegion() {

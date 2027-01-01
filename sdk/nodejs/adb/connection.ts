@@ -96,7 +96,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly connectionPrefix: pulumi.Output<string>;
     /**
-     * Connection cluster string.
+     * (String) Connection cluster string.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -104,11 +104,11 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly dbClusterId: pulumi.Output<string>;
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      */
     declare public /*out*/ readonly ipAddress: pulumi.Output<string>;
     /**
-     * Connection cluster port.
+     * (String) Connection cluster port.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
 
@@ -155,7 +155,7 @@ export interface ConnectionState {
      */
     connectionPrefix?: pulumi.Input<string | undefined>;
     /**
-     * Connection cluster string.
+     * (String) Connection cluster string.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -163,11 +163,11 @@ export interface ConnectionState {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * Connection cluster port.
+     * (String) Connection cluster port.
      */
     port?: pulumi.Input<string | undefined>;
 }

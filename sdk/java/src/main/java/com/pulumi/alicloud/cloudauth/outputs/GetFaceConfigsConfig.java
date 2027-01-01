@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetFaceConfigsConfig {
     /**
-     * @return Scene name.
+     * @return (String) Scene name.
      * 
      */
     private String bizName;
     /**
-     * @return Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+     * @return (String) Scene type.
      * 
      */
     private String bizType;
     /**
-     * @return The Update Time.
+     * @return (String) The Update Time.
      * 
      */
     private String gmtUpdated;
 
     private GetFaceConfigsConfig() {}
     /**
-     * @return Scene name.
+     * @return (String) Scene name.
      * 
      */
     public String bizName() {
         return this.bizName;
     }
     /**
-     * @return Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+     * @return (String) Scene type.
      * 
      */
     public String bizType() {
         return this.bizType;
     }
     /**
-     * @return The Update Time.
+     * @return (String) The Update Time.
      * 
      */
     public String gmtUpdated() {

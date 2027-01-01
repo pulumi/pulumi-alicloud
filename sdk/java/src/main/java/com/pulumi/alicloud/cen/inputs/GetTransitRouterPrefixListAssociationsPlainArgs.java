@@ -92,14 +92,14 @@ public final class GetTransitRouterPrefixListAssociationsPlainArgs extends com.p
     }
 
     /**
-     * The status of the prefix list. Valid Value: `Active`, `Updating`.
+     * The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the prefix list. Valid Value: `Active`, `Updating`.
+     * @return The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
      * 
      */
     public Optional<String> status() {
@@ -233,7 +233,7 @@ public final class GetTransitRouterPrefixListAssociationsPlainArgs extends com.p
         }
 
         /**
-         * @param status The status of the prefix list. Valid Value: `Active`, `Updating`.
+         * @param status The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
          * 
          * @return builder
          * 

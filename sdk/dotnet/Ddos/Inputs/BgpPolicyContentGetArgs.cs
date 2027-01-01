@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Ddos.Inputs
         }
 
         /// <summary>
-        /// Smart mode. Valid values: weak, hard, and default.
+        /// Smart mode. Valid values: `Weak`, `Hard`, and `Default`.
         /// </summary>
         [Input("intelligenceLevel")]
         public Input<string>? IntelligenceLevel { get; set; }

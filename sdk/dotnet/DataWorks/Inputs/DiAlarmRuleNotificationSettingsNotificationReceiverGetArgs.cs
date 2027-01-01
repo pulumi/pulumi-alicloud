@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.DataWorks.Inputs
     public sealed class DiAlarmRuleNotificationSettingsNotificationReceiverGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+        /// The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
         /// </summary>
         [Input("receiverType")]
         public Input<string>? ReceiverType { get; set; }

@@ -12,52 +12,52 @@ import java.util.Objects;
 @CustomType
 public final class GetBandwidthPackagesPackage {
     /**
-     * @return The bandwidth value of bandwidth packet.
+     * @return (Int) The bandwidth value of bandwidth packet.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The Resource ID of the bandwidth.
+     * @return (String) The Resource ID of the bandwidth.
      * 
      */
     private String bandwidthPackageId;
     /**
-     * @return The name of the bandwidth packet.
+     * @return (String) The name of the bandwidth packet.
      * 
      */
     private String bandwidthPackageName;
     /**
-     * @return The bandwidth type of the bandwidth.
+     * @return (String) The bandwidth type of the bandwidth.
      * 
      */
     private String bandwidthType;
     /**
-     * @return Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+     * @return (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
      * 
      */
     private String cbnGeographicRegionIda;
     /**
-     * @return Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+     * @return (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
      * 
      */
     private String cbnGeographicRegionIdb;
     /**
-     * @return The description of bandwidth package.
+     * @return (String) The description of bandwidth package.
      * 
      */
     private String description;
     /**
-     * @return Bandwidth package expiration time.
+     * @return (String) Bandwidth package expiration time.
      * 
      */
     private String expiredTime;
     /**
-     * @return The ID of the Bandwidth Package.
+     * @return (String) The ID of the Bandwidth Package.
      * 
      */
     private String id;
     /**
-     * @return The payment type of the bandwidth.
+     * @return (String) The payment type of the bandwidth.
      * 
      */
     private String paymentType;
@@ -74,70 +74,70 @@ public final class GetBandwidthPackagesPackage {
 
     private GetBandwidthPackagesPackage() {}
     /**
-     * @return The bandwidth value of bandwidth packet.
+     * @return (Int) The bandwidth value of bandwidth packet.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The Resource ID of the bandwidth.
+     * @return (String) The Resource ID of the bandwidth.
      * 
      */
     public String bandwidthPackageId() {
         return this.bandwidthPackageId;
     }
     /**
-     * @return The name of the bandwidth packet.
+     * @return (String) The name of the bandwidth packet.
      * 
      */
     public String bandwidthPackageName() {
         return this.bandwidthPackageName;
     }
     /**
-     * @return The bandwidth type of the bandwidth.
+     * @return (String) The bandwidth type of the bandwidth.
      * 
      */
     public String bandwidthType() {
         return this.bandwidthType;
     }
     /**
-     * @return Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+     * @return (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
      * 
      */
     public String cbnGeographicRegionIda() {
         return this.cbnGeographicRegionIda;
     }
     /**
-     * @return Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+     * @return (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
      * 
      */
     public String cbnGeographicRegionIdb() {
         return this.cbnGeographicRegionIdb;
     }
     /**
-     * @return The description of bandwidth package.
+     * @return (String) The description of bandwidth package.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Bandwidth package expiration time.
+     * @return (String) Bandwidth package expiration time.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Bandwidth Package.
+     * @return (String) The ID of the Bandwidth Package.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The payment type of the bandwidth.
+     * @return (String) The payment type of the bandwidth.
      * 
      */
     public String paymentType() {

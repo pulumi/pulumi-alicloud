@@ -16,14 +16,14 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
     public static final PolicyAttachmentState Empty = new PolicyAttachmentState();
 
     /**
-     * The ID of the tag policy.
+     * The tag policy ID, for example `alicloud_tag_policy.example.id`.
      * 
      */
     @Import(name="policyId")
     private @Nullable Output<String> policyId;
 
     /**
-     * @return The ID of the tag policy.
+     * @return The tag policy ID, for example `alicloud_tag_policy.example.id`.
      * 
      */
     public Optional<Output<String>> policyId() {
@@ -31,14 +31,14 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the object.
+     * The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
      * 
      */
     @Import(name="targetId")
     private @Nullable Output<String> targetId;
 
     /**
-     * @return The ID of the object.
+     * @return The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
      * 
      */
     public Optional<Output<String>> targetId() {
@@ -46,14 +46,14 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+     * The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
      * 
      */
     @Import(name="targetType")
     private @Nullable Output<String> targetType;
 
     /**
-     * @return The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+     * @return The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
      * 
      */
     public Optional<Output<String>> targetType() {
@@ -87,7 +87,7 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param policyId The ID of the tag policy.
+         * @param policyId The tag policy ID, for example `alicloud_tag_policy.example.id`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param policyId The ID of the tag policy.
+         * @param policyId The tag policy ID, for example `alicloud_tag_policy.example.id`.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetId The ID of the object.
+         * @param targetId The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetId The ID of the object.
+         * @param targetId The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetType The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+         * @param targetType The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class PolicyAttachmentState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetType The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+         * @param targetType The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
          * 
          * @return builder
          * 

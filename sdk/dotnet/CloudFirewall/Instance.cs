@@ -41,6 +41,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// ```
     /// 
     /// create a subscription instance
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -88,7 +89,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> AutoAssetProtection { get; private set; } = null!;
 
         /// <summary>
-        /// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        /// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         /// </summary>
         [Output("bandWidth")]
         public Output<int?> BandWidth { get; private set; } = null!;
@@ -100,25 +101,29 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<bool?> CfwAccount { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to use log audit. Valid values: `True`, `False`. **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, `CfwLog` can only be set to `True`, `CfwLog` cannot be modified to `False`.
+        /// Whether to use log audit. Valid values: `True`, `False`.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, `CfwLog` can only be set to `True`, `CfwLog` cannot be modified to `False`.
         /// </summary>
         [Output("cfwLog")]
         public Output<bool?> CfwLog { get; private set; } = null!;
 
         /// <summary>
-        /// The log storage capacity. **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, or `CfwLog` is set to `False`, `CfwLogStorage` will be ignored.
+        /// The log storage capacity.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, or `CfwLog` is set to `False`, `CfwLogStorage` will be ignored.
         /// </summary>
         [Output("cfwLogStorage")]
         public Output<int?> CfwLogStorage { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The end time.
+        /// (String) The end time.
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
@@ -136,7 +141,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<int?> InstanceCount { get; private set; } = null!;
 
         /// <summary>
-        /// The number of public IPs that can be protected. Valid values: 20 to 4000.
+        /// The number of public IPs that can be protected. Valid values: `20` to `4000`.
         /// </summary>
         [Output("ipNumber")]
         public Output<int> IpNumber { get; private set; } = null!;
@@ -148,25 +153,31 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> Logistics { get; private set; } = null!;
 
         /// <summary>
-        /// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `ModifyType` is required when you execute an update operation.
+        /// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute an update operation.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `PaymentType` can be set to `PayAsYouGo`.
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** From version 1.220.0, `PaymentType` can be set to `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `PaymentType` is set to `Subscription`, `Period` is required. Otherwise, it will be ignored.
+        /// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** 1 and 3 available since 1.204.1. If `PaymentType` is set to `Subscription`, `Period` is required. Otherwise, it will be ignored.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The release time.
+        /// (String) The release time.
         /// </summary>
         [Output("releaseTime")]
         public Output<string> ReleaseTime { get; private set; } = null!;
@@ -179,8 +190,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<int> RenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// Auto-Renewal Duration. It is required under the condition that `RenewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-        /// **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
+        /// Auto-Renewal Duration. It is required under the condition that `RenewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `RenewPeriod`.
+        /// 
+        /// &gt; **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
         /// </summary>
         [Output("renewalDuration")]
         public Output<int> RenewalDuration { get; private set; } = null!;
@@ -196,25 +208,26 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// - `AutoRenewal`: Auto renewal.
         /// - `ManualRenewal`: Manual renewal.
         /// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        ///   **NOTE:** `RenewalStatus` takes effect only if `PaymentType` is set to `Subscription`.
+        /// 
+        /// &gt; **NOTE:** `RenewalStatus` takes effect only if `PaymentType` is set to `Subscription`.
         /// </summary>
         [Output("renewalStatus")]
         public Output<string> RenewalStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Current version. Valid values: `PremiumVersion`, `EnterpriseVersion`,`UltimateVersion`.
+        /// Current version. Valid values: `EnterpriseVersion`, `PaygVersion`, `PremiumVersion`, `UltimateVersion`.
         /// </summary>
         [Output("spec")]
         public Output<string> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Cloud Firewall Instance.
+        /// (String) The status of Cloud Firewall Instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.232.0) The user status of Cloud Firewall Instance.
+        /// (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
         /// </summary>
         [Output("userStatus")]
         public Output<bool> UserStatus { get; private set; } = null!;
@@ -278,7 +291,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? AutoAssetProtection { get; set; }
 
         /// <summary>
-        /// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        /// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         /// </summary>
         [Input("bandWidth")]
         public Input<int>? BandWidth { get; set; }
@@ -290,13 +303,17 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<bool>? CfwAccount { get; set; }
 
         /// <summary>
-        /// Whether to use log audit. Valid values: `True`, `False`. **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, `CfwLog` can only be set to `True`, `CfwLog` cannot be modified to `False`.
+        /// Whether to use log audit. Valid values: `True`, `False`.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, `CfwLog` can only be set to `True`, `CfwLog` cannot be modified to `False`.
         /// </summary>
         [Input("cfwLog")]
         public Input<bool>? CfwLog { get; set; }
 
         /// <summary>
-        /// The log storage capacity. **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, or `CfwLog` is set to `False`, `CfwLogStorage` will be ignored.
+        /// The log storage capacity.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, or `CfwLog` is set to `False`, `CfwLogStorage` will be ignored.
         /// </summary>
         [Input("cfwLogStorage")]
         public Input<int>? CfwLogStorage { get; set; }
@@ -314,7 +331,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? InstanceCount { get; set; }
 
         /// <summary>
-        /// The number of public IPs that can be protected. Valid values: 20 to 4000.
+        /// The number of public IPs that can be protected. Valid values: `20` to `4000`.
         /// </summary>
         [Input("ipNumber")]
         public Input<int>? IpNumber { get; set; }
@@ -326,19 +343,25 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Logistics { get; set; }
 
         /// <summary>
-        /// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `ModifyType` is required when you execute an update operation.
+        /// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute an update operation.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `PaymentType` can be set to `PayAsYouGo`.
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** From version 1.220.0, `PaymentType` can be set to `PayAsYouGo`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `PaymentType` is set to `Subscription`, `Period` is required. Otherwise, it will be ignored.
+        /// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** 1 and 3 available since 1.204.1. If `PaymentType` is set to `Subscription`, `Period` is required. Otherwise, it will be ignored.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -351,8 +374,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
-        /// Auto-Renewal Duration. It is required under the condition that `RenewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-        /// **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
+        /// Auto-Renewal Duration. It is required under the condition that `RenewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `RenewPeriod`.
+        /// 
+        /// &gt; **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
         /// </summary>
         [Input("renewalDuration")]
         public Input<int>? RenewalDuration { get; set; }
@@ -368,13 +392,14 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// - `AutoRenewal`: Auto renewal.
         /// - `ManualRenewal`: Manual renewal.
         /// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        ///   **NOTE:** `RenewalStatus` takes effect only if `PaymentType` is set to `Subscription`.
+        /// 
+        /// &gt; **NOTE:** `RenewalStatus` takes effect only if `PaymentType` is set to `Subscription`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// Current version. Valid values: `PremiumVersion`, `EnterpriseVersion`,`UltimateVersion`.
+        /// Current version. Valid values: `EnterpriseVersion`, `PaygVersion`, `PremiumVersion`, `UltimateVersion`.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
@@ -400,7 +425,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? AutoAssetProtection { get; set; }
 
         /// <summary>
-        /// Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        /// Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         /// </summary>
         [Input("bandWidth")]
         public Input<int>? BandWidth { get; set; }
@@ -412,25 +437,29 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<bool>? CfwAccount { get; set; }
 
         /// <summary>
-        /// Whether to use log audit. Valid values: `True`, `False`. **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, `CfwLog` can only be set to `True`, `CfwLog` cannot be modified to `False`.
+        /// Whether to use log audit. Valid values: `True`, `False`.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, `CfwLog` can only be set to `True`, `CfwLog` cannot be modified to `False`.
         /// </summary>
         [Input("cfwLog")]
         public Input<bool>? CfwLog { get; set; }
 
         /// <summary>
-        /// The log storage capacity. **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, or `CfwLog` is set to `False`, `CfwLogStorage` will be ignored.
+        /// The log storage capacity.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, When `PaymentType` is set to `PayAsYouGo`, or `CfwLog` is set to `False`, `CfwLogStorage` will be ignored.
         /// </summary>
         [Input("cfwLogStorage")]
         public Input<int>? CfwLogStorage { get; set; }
 
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The end time.
+        /// (String) The end time.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
@@ -448,7 +477,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? InstanceCount { get; set; }
 
         /// <summary>
-        /// The number of public IPs that can be protected. Valid values: 20 to 4000.
+        /// The number of public IPs that can be protected. Valid values: `20` to `4000`.
         /// </summary>
         [Input("ipNumber")]
         public Input<int>? IpNumber { get; set; }
@@ -460,25 +489,31 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Logistics { get; set; }
 
         /// <summary>
-        /// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `ModifyType` is required when you execute an update operation.
+        /// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute an update operation.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `PaymentType` can be set to `PayAsYouGo`.
+        /// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** From version 1.220.0, `PaymentType` can be set to `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `PaymentType` is set to `Subscription`, `Period` is required. Otherwise, it will be ignored.
+        /// The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** 1 and 3 available since 1.204.1. If `PaymentType` is set to `Subscription`, `Period` is required. Otherwise, it will be ignored.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The release time.
+        /// (String) The release time.
         /// </summary>
         [Input("releaseTime")]
         public Input<string>? ReleaseTime { get; set; }
@@ -491,8 +526,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
-        /// Auto-Renewal Duration. It is required under the condition that `RenewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-        /// **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
+        /// Auto-Renewal Duration. It is required under the condition that `RenewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `RenewPeriod`.
+        /// 
+        /// &gt; **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
         /// </summary>
         [Input("renewalDuration")]
         public Input<int>? RenewalDuration { get; set; }
@@ -508,25 +544,26 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// - `AutoRenewal`: Auto renewal.
         /// - `ManualRenewal`: Manual renewal.
         /// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        ///   **NOTE:** `RenewalStatus` takes effect only if `PaymentType` is set to `Subscription`.
+        /// 
+        /// &gt; **NOTE:** `RenewalStatus` takes effect only if `PaymentType` is set to `Subscription`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// Current version. Valid values: `PremiumVersion`, `EnterpriseVersion`,`UltimateVersion`.
+        /// Current version. Valid values: `EnterpriseVersion`, `PaygVersion`, `PremiumVersion`, `UltimateVersion`.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The status of Cloud Firewall Instance.
+        /// (String) The status of Cloud Firewall Instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// (Available since v1.232.0) The user status of Cloud Firewall Instance.
+        /// (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
         /// </summary>
         [Input("userStatus")]
         public Input<bool>? UserStatus { get; set; }

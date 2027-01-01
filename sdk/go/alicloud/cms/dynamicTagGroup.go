@@ -85,7 +85,7 @@ type DynamicTagGroup struct {
 	MatchExpressFilterRelation pulumi.StringOutput `pulumi:"matchExpressFilterRelation"`
 	// The conditional expressions used to create an application group based on the tag. See `matchExpress` below.
 	MatchExpresses DynamicTagGroupMatchExpressArrayOutput `pulumi:"matchExpresses"`
-	// The status of the Dynamic Tag Group.
+	// (String) The status of the Dynamic Tag Group.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag keys of the cloud resources.
 	TagKey pulumi.StringOutput `pulumi:"tagKey"`
@@ -138,7 +138,7 @@ type dynamicTagGroupState struct {
 	MatchExpressFilterRelation *string `pulumi:"matchExpressFilterRelation"`
 	// The conditional expressions used to create an application group based on the tag. See `matchExpress` below.
 	MatchExpresses []DynamicTagGroupMatchExpress `pulumi:"matchExpresses"`
-	// The status of the Dynamic Tag Group.
+	// (String) The status of the Dynamic Tag Group.
 	Status *string `pulumi:"status"`
 	// The tag keys of the cloud resources.
 	TagKey *string `pulumi:"tagKey"`
@@ -153,7 +153,7 @@ type DynamicTagGroupState struct {
 	MatchExpressFilterRelation pulumi.StringPtrInput
 	// The conditional expressions used to create an application group based on the tag. See `matchExpress` below.
 	MatchExpresses DynamicTagGroupMatchExpressArrayInput
-	// The status of the Dynamic Tag Group.
+	// (String) The status of the Dynamic Tag Group.
 	Status pulumi.StringPtrInput
 	// The tag keys of the cloud resources.
 	TagKey pulumi.StringPtrInput
@@ -300,7 +300,7 @@ func (o DynamicTagGroupOutput) MatchExpresses() DynamicTagGroupMatchExpressArray
 	return o.ApplyT(func(v *DynamicTagGroup) DynamicTagGroupMatchExpressArrayOutput { return v.MatchExpresses }).(DynamicTagGroupMatchExpressArrayOutput)
 }
 
-// The status of the Dynamic Tag Group.
+// (String) The status of the Dynamic Tag Group.
 func (o DynamicTagGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DynamicTagGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

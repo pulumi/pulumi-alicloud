@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Sae
         public Output<bool> ScalingRuleEnable { get; private set; } = null!;
 
         /// <summary>
-        /// Monitor the configuration of the indicator elasticity strategy. See `ScalingRuleMetric` below.
+        /// Monitor the configuration of the indicator elasticity strategy. See `ScalingRuleMetric` below. At least one of `ScalingRuleMetric` and `ScalingRuleTimer` must be specified.
         /// </summary>
         [Output("scalingRuleMetric")]
         public Output<Outputs.ApplicationScalingRuleScalingRuleMetric?> ScalingRuleMetric { get; private set; } = null!;
@@ -289,7 +289,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<bool>? ScalingRuleEnable { get; set; }
 
         /// <summary>
-        /// Monitor the configuration of the indicator elasticity strategy. See `ScalingRuleMetric` below.
+        /// Monitor the configuration of the indicator elasticity strategy. See `ScalingRuleMetric` below. At least one of `ScalingRuleMetric` and `ScalingRuleTimer` must be specified.
         /// </summary>
         [Input("scalingRuleMetric")]
         public Input<Inputs.ApplicationScalingRuleScalingRuleMetricArgs>? ScalingRuleMetric { get; set; }
@@ -345,7 +345,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<bool>? ScalingRuleEnable { get; set; }
 
         /// <summary>
-        /// Monitor the configuration of the indicator elasticity strategy. See `ScalingRuleMetric` below.
+        /// Monitor the configuration of the indicator elasticity strategy. See `ScalingRuleMetric` below. At least one of `ScalingRuleMetric` and `ScalingRuleTimer` must be specified.
         /// </summary>
         [Input("scalingRuleMetric")]
         public Input<Inputs.ApplicationScalingRuleScalingRuleMetricGetArgs>? ScalingRuleMetric { get; set; }

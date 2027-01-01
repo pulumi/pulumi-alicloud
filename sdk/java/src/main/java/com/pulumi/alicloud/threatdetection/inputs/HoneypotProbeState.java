@@ -64,14 +64,14 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Configure the service.See the following `Block HoneypotBindList`.
+     * Configure the service.See the following `honeypotBindList` below.
      * 
      */
     @Import(name="honeypotBindLists")
     private @Nullable Output<List<HoneypotProbeHoneypotBindListArgs>> honeypotBindLists;
 
     /**
-     * @return Configure the service.See the following `Block HoneypotBindList`.
+     * @return Configure the service.See the following `honeypotBindList` below.
      * 
      */
     public Optional<Output<List<HoneypotProbeHoneypotBindListArgs>>> honeypotBindLists() {
@@ -79,14 +79,14 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Import(name="honeypotProbeId")
     private @Nullable Output<String> honeypotProbeId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<Output<String>> honeypotProbeId() {
@@ -169,14 +169,14 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -184,14 +184,14 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      * 
      */
     @Import(name="uuid")
     private @Nullable Output<String> uuid;
 
     /**
-     * @return Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * @return Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      * 
      */
     public Optional<Output<String>> uuid() {
@@ -199,14 +199,14 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * @return The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -313,7 +313,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param honeypotBindLists Configure the service.See the following `Block HoneypotBindList`.
+         * @param honeypotBindLists Configure the service.See the following `honeypotBindList` below.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param honeypotBindLists Configure the service.See the following `Block HoneypotBindList`.
+         * @param honeypotBindLists Configure the service.See the following `honeypotBindList` below.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param honeypotBindLists Configure the service.See the following `Block HoneypotBindList`.
+         * @param honeypotBindLists Configure the service.See the following `honeypotBindList` below.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param honeypotProbeId The first ID of the resource
+         * @param honeypotProbeId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param honeypotProbeId The first ID of the resource
+         * @param honeypotProbeId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param uuid Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+         * @param uuid Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
          * 
          * @return builder
          * 
@@ -512,7 +512,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param uuid Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+         * @param uuid Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param vpcId The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+         * @param vpcId The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
          * 
          * @return builder
          * 
@@ -533,7 +533,7 @@ public final class HoneypotProbeState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param vpcId The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+         * @param vpcId The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
          * 
          * @return builder
          * 

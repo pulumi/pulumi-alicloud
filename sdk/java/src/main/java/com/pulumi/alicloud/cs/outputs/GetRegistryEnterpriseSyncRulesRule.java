@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRegistryEnterpriseSyncRulesRule {
     /**
-     * @return ID of Container Registry Enterprise Edition sync rule.
+     * @return (String) ID of Container Registry Enterprise Edition sync rule.
      * 
      */
     private String id;
@@ -21,7 +21,7 @@ public final class GetRegistryEnterpriseSyncRulesRule {
      */
     private String instanceId;
     /**
-     * @return Name of Container Registry Enterprise Edition sync rule.
+     * @return (String) Name of Container Registry Enterprise Edition sync rule.
      * 
      */
     private String name;
@@ -31,7 +31,7 @@ public final class GetRegistryEnterpriseSyncRulesRule {
      */
     private String namespaceName;
     /**
-     * @return Region of Container Registry Enterprise Edition local instance.
+     * @return (String) Region of Container Registry Enterprise Edition local instance.
      * 
      */
     private String regionId;
@@ -41,22 +41,22 @@ public final class GetRegistryEnterpriseSyncRulesRule {
      */
     private String repoName;
     /**
-     * @return `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
+     * @return (String) `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
      * 
      */
     private String syncDirection;
     /**
-     * @return `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
+     * @return (String) `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
      * 
      */
     private String syncScope;
     /**
-     * @return `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
+     * @return (String) `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
      * 
      */
     private String syncTrigger;
     /**
-     * @return The regular expression used to filter image tags for synchronization in the source repository.
+     * @return (String) The regular expression used to filter image tags for synchronization in the source repository.
      * 
      */
     private String tagFilter;
@@ -66,24 +66,24 @@ public final class GetRegistryEnterpriseSyncRulesRule {
      */
     private String targetInstanceId;
     /**
-     * @return Name of Container Registry Enterprise Edition target namespace.
+     * @return (String) Name of Container Registry Enterprise Edition target namespace.
      * 
      */
     private String targetNamespaceName;
     /**
-     * @return Region of Container Registry Enterprise Edition target instance.
+     * @return (String) Region of Container Registry Enterprise Edition target instance.
      * 
      */
     private String targetRegionId;
     /**
-     * @return Name of Container Registry Enterprise Edition target repo.
+     * @return (String) Name of Container Registry Enterprise Edition target repo.
      * 
      */
     private String targetRepoName;
 
     private GetRegistryEnterpriseSyncRulesRule() {}
     /**
-     * @return ID of Container Registry Enterprise Edition sync rule.
+     * @return (String) ID of Container Registry Enterprise Edition sync rule.
      * 
      */
     public String id() {
@@ -97,7 +97,7 @@ public final class GetRegistryEnterpriseSyncRulesRule {
         return this.instanceId;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition sync rule.
+     * @return (String) Name of Container Registry Enterprise Edition sync rule.
      * 
      */
     public String name() {
@@ -111,7 +111,7 @@ public final class GetRegistryEnterpriseSyncRulesRule {
         return this.namespaceName;
     }
     /**
-     * @return Region of Container Registry Enterprise Edition local instance.
+     * @return (String) Region of Container Registry Enterprise Edition local instance.
      * 
      */
     public String regionId() {
@@ -125,28 +125,28 @@ public final class GetRegistryEnterpriseSyncRulesRule {
         return this.repoName;
     }
     /**
-     * @return `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
+     * @return (String) `FROM` or `TO`, the direction of synchronization. `FROM` indicates that the local instance is the source instance. `TO` indicates that the local instance is the target instance to be synchronized.
      * 
      */
     public String syncDirection() {
         return this.syncDirection;
     }
     /**
-     * @return `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
+     * @return (String) `REPO` or `NAMESPACE`,the scope that the synchronization rule applies.
      * 
      */
     public String syncScope() {
         return this.syncScope;
     }
     /**
-     * @return `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
+     * @return (String) `PASSIVE` or `INITIATIVE`, the policy configured to trigger the synchronization rule.
      * 
      */
     public String syncTrigger() {
         return this.syncTrigger;
     }
     /**
-     * @return The regular expression used to filter image tags for synchronization in the source repository.
+     * @return (String) The regular expression used to filter image tags for synchronization in the source repository.
      * 
      */
     public String tagFilter() {
@@ -160,21 +160,21 @@ public final class GetRegistryEnterpriseSyncRulesRule {
         return this.targetInstanceId;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition target namespace.
+     * @return (String) Name of Container Registry Enterprise Edition target namespace.
      * 
      */
     public String targetNamespaceName() {
         return this.targetNamespaceName;
     }
     /**
-     * @return Region of Container Registry Enterprise Edition target instance.
+     * @return (String) Region of Container Registry Enterprise Edition target instance.
      * 
      */
     public String targetRegionId() {
         return this.targetRegionId;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition target repo.
+     * @return (String) Name of Container Registry Enterprise Edition target repo.
      * 
      */
     public String targetRepoName() {

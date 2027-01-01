@@ -140,14 +140,14 @@ public class EngineNamespace extends com.pulumi.resources.CustomResource {
         return this.clusterId;
     }
     /**
-     * (Available since v1.279.1) The current number of configurations in the namespace.
+     * (Int, Available since v1.279.1) The current number of configurations in the namespace.
      * 
      */
     @Export(name="configCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> configCount;
 
     /**
-     * @return (Available since v1.279.1) The current number of configurations in the namespace.
+     * @return (Int, Available since v1.279.1) The current number of configurations in the namespace.
      * 
      */
     public Output<Integer> configCount() {
@@ -170,7 +170,7 @@ public class EngineNamespace extends com.pulumi.resources.CustomResource {
     /**
      * The description of the namespace.
      * 
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * &gt; **NOTE:** You must set `clusterId` or `instanceId` or both.
      * 
      */
     @Export(name="namespaceDesc", refs={String.class}, tree="[0]")
@@ -179,7 +179,7 @@ public class EngineNamespace extends com.pulumi.resources.CustomResource {
     /**
      * @return The description of the namespace.
      * 
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * &gt; **NOTE:** You must set `clusterId` or `instanceId` or both.
      * 
      */
     public Output<String> namespaceDesc() {
@@ -214,56 +214,56 @@ public class EngineNamespace extends com.pulumi.resources.CustomResource {
         return this.namespaceShowName;
     }
     /**
-     * (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+     * (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
      * 
      */
     @Export(name="quota", refs={Integer.class}, tree="[0]")
     private Output<Integer> quota;
 
     /**
-     * @return (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+     * @return (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
      * 
      */
     public Output<Integer> quota() {
         return this.quota;
     }
     /**
-     * (Available since v1.279.1) The current number of services registered to the namespace.
+     * (String, Available since v1.279.1) The current number of services registered to the namespace.
      * 
      */
     @Export(name="serviceCount", refs={String.class}, tree="[0]")
     private Output<String> serviceCount;
 
     /**
-     * @return (Available since v1.279.1) The current number of services registered to the namespace.
+     * @return (String, Available since v1.279.1) The current number of services registered to the namespace.
      * 
      */
     public Output<String> serviceCount() {
         return this.serviceCount;
     }
     /**
-     * (Available since v1.279.1) The source type of the namespace.
+     * (String, Available since v1.279.1) The source type of the namespace.
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
     private Output<String> sourceType;
 
     /**
-     * @return (Available since v1.279.1) The source type of the namespace.
+     * @return (String, Available since v1.279.1) The source type of the namespace.
      * 
      */
     public Output<String> sourceType() {
         return this.sourceType;
     }
     /**
-     * (Available since v1.279.1) The type of the namespace.
+     * (Int, Available since v1.279.1) The type of the namespace.
      * 
      */
     @Export(name="type", refs={Integer.class}, tree="[0]")
     private Output<Integer> type;
 
     /**
-     * @return (Available since v1.279.1) The type of the namespace.
+     * @return (Int, Available since v1.279.1) The type of the namespace.
      * 
      */
     public Output<Integer> type() {

@@ -56,7 +56,7 @@ class GetVpcEndpointServiceResourcesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Endpoint Service Resource IDs.
+        (List) A list of Vpc Endpoint Service Resource IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -69,7 +69,7 @@ class GetVpcEndpointServiceResourcesResult:
     @pulumi.getter
     def resources(self) -> Sequence['outputs.GetVpcEndpointServiceResourcesResourceResult']:
         """
-        A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+        A list of Privatelink Vpc Endpoint Service Resources.
         """
         return pulumi.get(self, "resources")
 

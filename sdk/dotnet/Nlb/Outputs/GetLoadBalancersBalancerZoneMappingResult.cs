@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Nlb.Outputs
     public sealed class GetLoadBalancersBalancerZoneMappingResult
     {
         /// <summary>
-        /// The ID of the elastic IP address (EIP).
+        /// (String) The ID of the elastic IP address (EIP).
         /// </summary>
         public readonly string AllocationId;
         /// <summary>
-        /// The ID of the elastic network interface (ENI) attached to the NLB instance.
+        /// (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
         /// </summary>
         public readonly string EniId;
         /// <summary>
-        /// The IPv6 address of the NLB instance.
+        /// (String) The IPv6 address of the NLB instance.
         /// </summary>
         public readonly string Ipv6Address;
         /// <summary>
-        /// The private IPv4 address used by the NLB instance.
+        /// (String) The private IPv4 address used by the NLB instance.
         /// </summary>
         public readonly string PrivateIpv4Address;
         /// <summary>
-        /// The public IPv4 address used by the NLB instance.
+        /// (String) The public IPv4 address used by the NLB instance.
         /// </summary>
         public readonly string PublicIpv4Address;
         /// <summary>
-        /// The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+        /// (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>

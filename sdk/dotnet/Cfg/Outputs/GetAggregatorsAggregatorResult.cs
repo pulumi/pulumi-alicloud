@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregatorsAggregatorResult
     {
         /// <summary>
-        /// Aggregator account uid.
+        /// (String) Aggregator account uid.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
@@ -22,27 +22,27 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregatorsAggregatorAggregatorAccountResult> AggregatorAccounts;
         /// <summary>
-        /// The id of aggregator.
+        /// (String) The id of aggregator.
         /// </summary>
         public readonly string AggregatorId;
         /// <summary>
-        /// The name of aggregator.
+        /// (String) The name of aggregator.
         /// </summary>
         public readonly string AggregatorName;
         /// <summary>
-        /// The type of aggregator.
+        /// (String) The type of aggregator.
         /// </summary>
         public readonly string AggregatorType;
         /// <summary>
-        /// The description of aggregator.
+        /// (String) The description of aggregator.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The id of the aggregator.
+        /// (String) The id of the aggregator.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+        /// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
         /// </summary>
         public readonly string Status;
 

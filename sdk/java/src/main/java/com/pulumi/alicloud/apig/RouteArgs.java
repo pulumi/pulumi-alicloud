@@ -8,6 +8,7 @@ import com.pulumi.alicloud.apig.inputs.RouteEnvironmentInfoArgs;
 import com.pulumi.alicloud.apig.inputs.RouteMatchArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -32,6 +33,37 @@ public final class RouteArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<RouteBackendArgs>> backend() {
         return Optional.ofNullable(this.backend);
+    }
+
+    /**
+     * Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+     * 
+     * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     * 
+     * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     * 
+     */
+    @Import(name="deploy")
+    private @Nullable Output<Boolean> deploy;
+
+    /**
+     * @return Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+     * 
+     * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     * 
+     * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     * 
+     */
+    public Optional<Output<Boolean>> deploy() {
+        return Optional.ofNullable(this.deploy);
     }
 
     /**
@@ -136,6 +168,7 @@ public final class RouteArgs extends com.pulumi.resources.ResourceArgs {
 
     private RouteArgs(RouteArgs $) {
         this.backend = $.backend;
+        this.deploy = $.deploy;
         this.description = $.description;
         this.domainIds = $.domainIds;
         this.environmentInfo = $.environmentInfo;
@@ -181,6 +214,43 @@ public final class RouteArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder backend(RouteBackendArgs backend) {
             return backend(Output.of(backend));
+        }
+
+        /**
+         * @param deploy Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+         * 
+         * &gt; **NOTE:** Available since v2.5.0.
+         * 
+         * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+         * 
+         * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+         * 
+         * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder deploy(@Nullable Output<Boolean> deploy) {
+            $.deploy = deploy;
+            return this;
+        }
+
+        /**
+         * @param deploy Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+         * 
+         * &gt; **NOTE:** Available since v2.5.0.
+         * 
+         * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+         * 
+         * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+         * 
+         * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder deploy(Boolean deploy) {
+            return deploy(Output.of(deploy));
         }
 
         /**

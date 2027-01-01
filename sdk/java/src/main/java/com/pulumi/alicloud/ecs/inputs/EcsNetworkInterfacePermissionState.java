@@ -77,14 +77,14 @@ public final class EcsNetworkInterfacePermissionState extends com.pulumi.resourc
     }
 
     /**
-     * The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+     * (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+     * @return (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +204,7 @@ public final class EcsNetworkInterfacePermissionState extends com.pulumi.resourc
         }
 
         /**
-         * @param status The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+         * @param status (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class EcsNetworkInterfacePermissionState extends com.pulumi.resourc
         }
 
         /**
-         * @param status The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+         * @param status (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
          * 
          * @return builder
          * 

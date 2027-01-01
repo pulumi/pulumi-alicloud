@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetServerCustomImagesImage {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String customImageId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String customImageName;
     /**
-     * @return Image description information.
+     * @return (String) Image description information.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Custom Image.
+     * @return (String) The ID of the Custom Image.
      * 
      */
     private String id;
     /**
-     * @return The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+     * @return (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
      * 
      */
     private String platform;
 
     private GetServerCustomImagesImage() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String customImageId() {
         return this.customImageId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String customImageName() {
         return this.customImageName;
     }
     /**
-     * @return Image description information.
+     * @return (String) Image description information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Custom Image.
+     * @return (String) The ID of the Custom Image.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+     * @return (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
      * 
      */
     public String platform() {

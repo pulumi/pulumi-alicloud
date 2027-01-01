@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.82.0+
+// > **NOTE:** Available since v1.82.0+.
 //
 // ## Example Usage
 //
@@ -73,11 +73,11 @@ type GetClustersResult struct {
 	Clusters []GetClustersCluster `pulumi:"clusters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of cluster IDs.
+	// (List) A list of cluster IDs.
 	Ids             []string `pulumi:"ids"`
 	LogicalRegionId string   `pulumi:"logicalRegionId"`
 	NameRegex       *string  `pulumi:"nameRegex"`
-	// A list of cluster names.
+	// (List) A list of cluster names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -128,7 +128,7 @@ func (o GetClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of cluster IDs.
+// (List) A list of cluster IDs.
 func (o GetClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetClustersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of cluster names.
+// (List) A list of cluster names.
 func (o GetClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

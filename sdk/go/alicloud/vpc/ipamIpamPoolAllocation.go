@@ -97,20 +97,20 @@ type IpamIpamPoolAllocation struct {
 	//
 	// > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
 	CidrMask pulumi.IntPtrOutput `pulumi:"cidrMask"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the ipam pool alloctaion.
-	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription pulumi.StringPtrOutput `pulumi:"ipamPoolAllocationDescription"`
 	// The name of the ipam pool allocation.
-	// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName pulumi.StringPtrOutput `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId pulumi.StringOutput `pulumi:"ipamPoolId"`
-	// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+	// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
 	// When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The status of the instance. Value:
+	// (String) The status of the instance. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -153,20 +153,20 @@ type ipamIpamPoolAllocationState struct {
 	//
 	// > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
 	CidrMask *int `pulumi:"cidrMask"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the ipam pool alloctaion.
-	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription *string `pulumi:"ipamPoolAllocationDescription"`
 	// The name of the ipam pool allocation.
-	// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName *string `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId *string `pulumi:"ipamPoolId"`
-	// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+	// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
 	// When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 	RegionId *string `pulumi:"regionId"`
-	// The status of the instance. Value:
+	// (String) The status of the instance. Value:
 	Status *string `pulumi:"status"`
 }
 
@@ -177,20 +177,20 @@ type IpamIpamPoolAllocationState struct {
 	//
 	// > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
 	CidrMask pulumi.IntPtrInput
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime pulumi.StringPtrInput
 	// The description of the ipam pool alloctaion.
-	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription pulumi.StringPtrInput
 	// The name of the ipam pool allocation.
-	// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName pulumi.StringPtrInput
 	// The ID of the IPAM Pool.
 	IpamPoolId pulumi.StringPtrInput
-	// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+	// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
 	// When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 	RegionId pulumi.StringPtrInput
-	// The status of the instance. Value:
+	// (String) The status of the instance. Value:
 	Status pulumi.StringPtrInput
 }
 
@@ -212,10 +212,10 @@ type ipamIpamPoolAllocationArgs struct {
 	// > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
 	CidrMask *int `pulumi:"cidrMask"`
 	// The description of the ipam pool alloctaion.
-	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription *string `pulumi:"ipamPoolAllocationDescription"`
 	// The name of the ipam pool allocation.
-	// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName *string `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId string `pulumi:"ipamPoolId"`
@@ -230,10 +230,10 @@ type IpamIpamPoolAllocationArgs struct {
 	// > **NOTE:**  Enter at least one of `Cidr` or **CidrMask.
 	CidrMask pulumi.IntPtrInput
 	// The description of the ipam pool alloctaion.
-	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription pulumi.StringPtrInput
 	// The name of the ipam pool allocation.
-	// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName pulumi.StringPtrInput
 	// The ID of the IPAM Pool.
 	IpamPoolId pulumi.StringInput
@@ -338,19 +338,19 @@ func (o IpamIpamPoolAllocationOutput) CidrMask() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.IntPtrOutput { return v.CidrMask }).(pulumi.IntPtrOutput)
 }
 
-// Instance creation time.
+// (String) Instance creation time.
 func (o IpamIpamPoolAllocationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // The description of the ipam pool alloctaion.
-// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 func (o IpamIpamPoolAllocationOutput) IpamPoolAllocationDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.StringPtrOutput { return v.IpamPoolAllocationDescription }).(pulumi.StringPtrOutput)
 }
 
 // The name of the ipam pool allocation.
-// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+// It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 func (o IpamIpamPoolAllocationOutput) IpamPoolAllocationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.StringPtrOutput { return v.IpamPoolAllocationName }).(pulumi.StringPtrOutput)
 }
@@ -360,13 +360,13 @@ func (o IpamIpamPoolAllocationOutput) IpamPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.StringOutput { return v.IpamPoolId }).(pulumi.StringOutput)
 }
 
-// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
 // When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 func (o IpamIpamPoolAllocationOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the instance. Value:
+// (String) The status of the instance. Value:
 func (o IpamIpamPoolAllocationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPoolAllocation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

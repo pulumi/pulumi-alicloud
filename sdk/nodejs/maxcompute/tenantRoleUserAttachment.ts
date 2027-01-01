@@ -94,7 +94,7 @@ export class TenantRoleUserAttachment extends pulumi.CustomResource {
      */
     declare public readonly accountId: pulumi.Output<string>;
     /**
-     * Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      */
     declare public readonly tenantRole: pulumi.Output<string>;
 
@@ -141,7 +141,7 @@ export interface TenantRoleUserAttachmentState {
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      */
     tenantRole?: pulumi.Input<string | undefined>;
 }
@@ -164,7 +164,7 @@ export interface TenantRoleUserAttachmentArgs {
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      */
     tenantRole?: pulumi.Input<string | undefined>;
 }

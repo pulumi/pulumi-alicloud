@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class GetQuotasQuotaResult
     {
         /// <summary>
-        /// Is the quota adjustable.
+        /// (Bool) Is the quota adjustable.
         /// </summary>
         public readonly bool Adjustable;
         /// <summary>
-        /// The range of quota adjustment.
+        /// (List) The range of quota adjustment.
         /// </summary>
         public readonly ImmutableArray<string> ApplicableRanges;
         /// <summary>
-        /// The type of quota.
+        /// (String) The type of quota.
         /// </summary>
         public readonly string ApplicableType;
         /// <summary>
-        /// Show used quota.
+        /// (Bool) Show used quota.
         /// </summary>
         public readonly bool Consumable;
         /// <summary>
-        /// The ID of the Quota.
+        /// (String) The ID of the Quota.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,31 +38,31 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly string QuotaActionCode;
         /// <summary>
-        /// The quota description.
+        /// (String) The quota description.
         /// </summary>
         public readonly string QuotaDescription;
         /// <summary>
-        /// The quota name.
+        /// (String) The quota name.
         /// </summary>
         public readonly string QuotaName;
         /// <summary>
-        /// The quota type.
+        /// (String) The quota type.
         /// </summary>
         public readonly string QuotaType;
         /// <summary>
-        /// The quota unit.
+        /// (String) The quota unit.
         /// </summary>
         public readonly string QuotaUnit;
         /// <summary>
-        /// TotalQuota.
+        /// (Float) TotalQuota.
         /// </summary>
         public readonly double TotalQuota;
         /// <summary>
-        /// The total of usage.
+        /// (Float) The total of usage.
         /// </summary>
         public readonly double TotalUsage;
         /// <summary>
-        /// The unadjustable detail.
+        /// (String) The unadjustable detail.
         /// </summary>
         public readonly string UnadjustableDetail;
 

@@ -22,17 +22,17 @@ public final class GetLoadBalancerUdpListenersResult {
      */
     private String id;
     /**
-     * @return A list of Load Balancer Udp Listener IDs.
+     * @return (List) A list of Load Balancer Udp Listener IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+     * @return A list of Load Balancer Udp Listener Entries.
      * 
      */
     private List<GetLoadBalancerUdpListenersListener> listeners;
     /**
-     * @return The ID of the load balancer instance.
+     * @return (String) The ID of the load balancer instance.
      * 
      */
     private String loadBalancerId;
@@ -50,21 +50,21 @@ public final class GetLoadBalancerUdpListenersResult {
         return this.id;
     }
     /**
-     * @return A list of Load Balancer Udp Listener IDs.
+     * @return (List) A list of Load Balancer Udp Listener IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+     * @return A list of Load Balancer Udp Listener Entries.
      * 
      */
     public List<GetLoadBalancerUdpListenersListener> listeners() {
         return this.listeners;
     }
     /**
-     * @return The ID of the load balancer instance.
+     * @return (String) The ID of the load balancer instance.
      * 
      */
     public String loadBalancerId() {

@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleCompliance {
     /**
-     * @return The compliance evaluation result of the target resources.
+     * @return (String) The compliance evaluation result of the target resources.
      * 
      */
     private String complianceType;
     /**
-     * @return The number of resources with the specified compliance evaluation result.
+     * @return (Int) The number of resources with the specified compliance evaluation result.
      * 
      */
     private Integer count;
 
     private GetRulesRuleCompliance() {}
     /**
-     * @return The compliance evaluation result of the target resources.
+     * @return (String) The compliance evaluation result of the target resources.
      * 
      */
     public String complianceType() {
         return this.complianceType;
     }
     /**
-     * @return The number of resources with the specified compliance evaluation result.
+     * @return (Int) The number of resources with the specified compliance evaluation result.
      * 
      */
     public Integer count() {

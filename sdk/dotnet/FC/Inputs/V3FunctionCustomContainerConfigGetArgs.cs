@@ -20,7 +20,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         public Input<Inputs.V3FunctionCustomContainerConfigAccelerationInfoGetArgs>? AccelerationInfo { get; set; }
 
         /// <summary>
-        /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        /// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         /// </summary>
         [Input("accelerationType")]
         [Obsolete(@"Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)")]
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         public Input<Inputs.V3FunctionCustomContainerConfigRegistryConfigGetArgs>? RegistryConfig { get; set; }
 
         /// <summary>
-        /// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        /// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         /// </summary>
         [Input("resolvedImageUri")]
         public Input<string>? ResolvedImageUri { get; set; }

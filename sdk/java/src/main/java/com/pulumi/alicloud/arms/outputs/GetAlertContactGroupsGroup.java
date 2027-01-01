@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertContactGroupsGroup {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String alertContactGroupId;
@@ -22,24 +22,24 @@ public final class GetAlertContactGroupsGroup {
      */
     private String alertContactGroupName;
     /**
-     * @return contact ids.
+     * @return (List) contact ids.
      * 
      */
     private List<String> contactIds;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Alert Contact Group.
+     * @return (String) The ID of the Alert Contact Group.
      * 
      */
     private String id;
 
     private GetAlertContactGroupsGroup() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String alertContactGroupId() {
@@ -53,21 +53,21 @@ public final class GetAlertContactGroupsGroup {
         return this.alertContactGroupName;
     }
     /**
-     * @return contact ids.
+     * @return (List) contact ids.
      * 
      */
     public List<String> contactIds() {
         return this.contactIds;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Alert Contact Group.
+     * @return (String) The ID of the Alert Contact Group.
      * 
      */
     public String id() {

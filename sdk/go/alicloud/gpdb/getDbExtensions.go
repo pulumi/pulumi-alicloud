@@ -145,11 +145,11 @@ type GetDbExtensionsResult struct {
 	DatabaseName  string `pulumi:"databaseName"`
 	DbInstanceId  string `pulumi:"dbInstanceId"`
 	EnableDetails *bool  `pulumi:"enableDetails"`
-	// A list of Db Extension Entries. Each element contains the following attributes:
+	// A list of Db Extension Entries.
 	Extensions []GetDbExtensionsExtension `pulumi:"extensions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Db Extension IDs.
+	// (List) A list of Db Extension IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -206,7 +206,7 @@ func (o GetDbExtensionsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetDbExtensionsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Db Extension Entries. Each element contains the following attributes:
+// A list of Db Extension Entries.
 func (o GetDbExtensionsResultOutput) Extensions() GetDbExtensionsExtensionArrayOutput {
 	return o.ApplyT(func(v GetDbExtensionsResult) []GetDbExtensionsExtension { return v.Extensions }).(GetDbExtensionsExtensionArrayOutput)
 }
@@ -216,7 +216,7 @@ func (o GetDbExtensionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Db Extension IDs.
+// (List) A list of Db Extension IDs.
 func (o GetDbExtensionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDbExtensionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

@@ -13,7 +13,7 @@ import (
 
 // This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
 //
-// > **NOTE:** Available in v1.97.0+.
+// > **NOTE:** Available since v1.97.0+.
 //
 // ## Example Usage
 //
@@ -61,26 +61,26 @@ type GetInstanceAttachmentsArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getInstanceAttachments.
 type GetInstanceAttachmentsResult struct {
-	// A list of CEN Instance Attachments. Each element contains the following attributes:
+	// A list of CEN Instance Attachments.
 	Attachments []GetInstanceAttachmentsAttachment `pulumi:"attachments"`
-	// The ID of the region to which the network belongs.
+	// (String) The ID of the region to which the network belongs.
 	ChildInstanceRegionId *string `pulumi:"childInstanceRegionId"`
-	// The type of the associated network.
+	// (String) The type of the associated network.
 	ChildInstanceType *string `pulumi:"childInstanceType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN Instance Attachment IDs.
+	// (List) A list of CEN Instance Attachment IDs.
 	Ids []string `pulumi:"ids"`
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the network.
+	// (String) The status of the network.
 	Status *string `pulumi:"status"`
 }
 
@@ -99,7 +99,7 @@ type GetInstanceAttachmentsOutputArgs struct {
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -122,17 +122,17 @@ func (o GetInstanceAttachmentsResultOutput) ToGetInstanceAttachmentsResultOutput
 	return o
 }
 
-// A list of CEN Instance Attachments. Each element contains the following attributes:
+// A list of CEN Instance Attachments.
 func (o GetInstanceAttachmentsResultOutput) Attachments() GetInstanceAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) []GetInstanceAttachmentsAttachment { return v.Attachments }).(GetInstanceAttachmentsAttachmentArrayOutput)
 }
 
-// The ID of the region to which the network belongs.
+// (String) The ID of the region to which the network belongs.
 func (o GetInstanceAttachmentsResultOutput) ChildInstanceRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) *string { return v.ChildInstanceRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the associated network.
+// (String) The type of the associated network.
 func (o GetInstanceAttachmentsResultOutput) ChildInstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) *string { return v.ChildInstanceType }).(pulumi.StringPtrOutput)
 }
@@ -142,12 +142,12 @@ func (o GetInstanceAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN Instance Attachment IDs.
+// (List) A list of CEN Instance Attachment IDs.
 func (o GetInstanceAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetInstanceAttachmentsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -156,7 +156,7 @@ func (o GetInstanceAttachmentsResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the network.
+// (String) The status of the network.
 func (o GetInstanceAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

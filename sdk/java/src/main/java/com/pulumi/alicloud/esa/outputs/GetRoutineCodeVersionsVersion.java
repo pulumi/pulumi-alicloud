@@ -13,98 +13,98 @@ import java.util.Objects;
 @CustomType
 public final class GetRoutineCodeVersionsVersion {
     /**
-     * @return The build ID of the code version.
+     * @return (Int) The build ID of the code version.
      * 
      */
     private Integer buildId;
     /**
-     * @return The description of the code version.
+     * @return (String) The description of the code version.
      * 
      */
     private String codeDescription;
     /**
-     * @return The code version number.
+     * @return (String) The code version number.
      * 
      */
     private String codeVersion;
     /**
-     * @return The time when the code version was created, in RFC 3339 (UTC) format.
+     * @return (String) The time when the code version was created, in RFC 3339 (UTC) format.
      * 
      */
     private String createTime;
     /**
-     * @return The environment bundled with the code version. Valid values: `staging`, `production`.
+     * @return (String) The environment bundled with the code version. Valid values: `staging`, `production`.
      * 
      */
     private String deployEnv;
     /**
-     * @return Whether the code version bundles environment variables.
+     * @return (Bool) Whether the code version bundles environment variables.
      * 
      */
     private Boolean hasEnvVars;
     /**
-     * @return The ID of the code version. Same as `codeVersion`.
+     * @return (String) The ID of the code version. Same as `codeVersion`.
      * 
      */
     private String id;
     /**
-     * @return The status of the code version.
+     * @return (String) The status of the code version.
      * 
      */
     private String status;
 
     private GetRoutineCodeVersionsVersion() {}
     /**
-     * @return The build ID of the code version.
+     * @return (Int) The build ID of the code version.
      * 
      */
     public Integer buildId() {
         return this.buildId;
     }
     /**
-     * @return The description of the code version.
+     * @return (String) The description of the code version.
      * 
      */
     public String codeDescription() {
         return this.codeDescription;
     }
     /**
-     * @return The code version number.
+     * @return (String) The code version number.
      * 
      */
     public String codeVersion() {
         return this.codeVersion;
     }
     /**
-     * @return The time when the code version was created, in RFC 3339 (UTC) format.
+     * @return (String) The time when the code version was created, in RFC 3339 (UTC) format.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The environment bundled with the code version. Valid values: `staging`, `production`.
+     * @return (String) The environment bundled with the code version. Valid values: `staging`, `production`.
      * 
      */
     public String deployEnv() {
         return this.deployEnv;
     }
     /**
-     * @return Whether the code version bundles environment variables.
+     * @return (Bool) Whether the code version bundles environment variables.
      * 
      */
     public Boolean hasEnvVars() {
         return this.hasEnvVars;
     }
     /**
-     * @return The ID of the code version. Same as `codeVersion`.
+     * @return (String) The ID of the code version. Same as `codeVersion`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the code version.
+     * @return (String) The status of the code version.
      * 
      */
     public String status() {

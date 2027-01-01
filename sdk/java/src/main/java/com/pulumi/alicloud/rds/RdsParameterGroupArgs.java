@@ -34,14 +34,14 @@ public final class RdsParameterGroupArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+     * The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
      * 
      */
     @Import(name="engineVersion", required=true)
     private Output<String> engineVersion;
 
     /**
-     * @return The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+     * @return The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
      * 
      */
     public Output<String> engineVersion() {
@@ -143,7 +143,7 @@ public final class RdsParameterGroupArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param engineVersion The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+         * @param engineVersion The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class RdsParameterGroupArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param engineVersion The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+         * @param engineVersion The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
          * 
          * @return builder
          * 

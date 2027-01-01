@@ -309,22 +309,22 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Attack Path Whitelist IDs.
+        /// (List) A list of Attack Path Whitelist IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;
         public readonly string? OutputFile;
         public readonly string? PathNameDesc;
         /// <summary>
-        /// The path type of the whitelist.
+        /// (String) The path type of the whitelist.
         /// </summary>
         public readonly string? PathType;
         /// <summary>
-        /// The name of the whitelist.
+        /// (String) The name of the whitelist.
         /// </summary>
         public readonly string? WhitelistName;
         /// <summary>
-        /// A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+        /// A list of Attack Path Whitelist Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAttackPathWhitelistsWhitelistResult> Whitelists;
 

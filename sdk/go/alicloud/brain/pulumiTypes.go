@@ -14,23 +14,25 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetIndustrialPidLoopsLoop struct {
-	// The ID of the Pid Loop.
-	Id                   string `pulumi:"id"`
+	// (String) The ID of the Pid Loop.
+	Id string `pulumi:"id"`
+	// (String) The configuration of Pid Loop.
 	PidLoopConfiguration string `pulumi:"pidLoopConfiguration"`
-	// The dcs type of Pid Loop.
+	// (String) The dcs type of Pid Loop.
 	PidLoopDcsType string `pulumi:"pidLoopDcsType"`
-	PidLoopDesc    string `pulumi:"pidLoopDesc"`
-	// The ID of the Pid Loop.
+	// (String) The description of Pid Loop.
+	PidLoopDesc string `pulumi:"pidLoopDesc"`
+	// (String) The ID of the Pid Loop.
 	PidLoopId string `pulumi:"pidLoopId"`
-	// Whether is crucial Pid Loop.
+	// (Bool) Whether is crucial Pid Loop.
 	PidLoopIsCrucial bool `pulumi:"pidLoopIsCrucial"`
 	// The name of Pid Loop.
 	PidLoopName string `pulumi:"pidLoopName"`
-	// The type of Pid Loop.
+	// (String) The type of Pid Loop.
 	PidLoopType string `pulumi:"pidLoopType"`
 	// The pid project id.
 	PidProjectId string `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// The status of Pid Loop. Valid values: `0`, `1`.
 	Status string `pulumi:"status"`
 }
 
@@ -46,23 +48,25 @@ type GetIndustrialPidLoopsLoopInput interface {
 }
 
 type GetIndustrialPidLoopsLoopArgs struct {
-	// The ID of the Pid Loop.
-	Id                   pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the Pid Loop.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The configuration of Pid Loop.
 	PidLoopConfiguration pulumi.StringInput `pulumi:"pidLoopConfiguration"`
-	// The dcs type of Pid Loop.
+	// (String) The dcs type of Pid Loop.
 	PidLoopDcsType pulumi.StringInput `pulumi:"pidLoopDcsType"`
-	PidLoopDesc    pulumi.StringInput `pulumi:"pidLoopDesc"`
-	// The ID of the Pid Loop.
+	// (String) The description of Pid Loop.
+	PidLoopDesc pulumi.StringInput `pulumi:"pidLoopDesc"`
+	// (String) The ID of the Pid Loop.
 	PidLoopId pulumi.StringInput `pulumi:"pidLoopId"`
-	// Whether is crucial Pid Loop.
+	// (Bool) Whether is crucial Pid Loop.
 	PidLoopIsCrucial pulumi.BoolInput `pulumi:"pidLoopIsCrucial"`
 	// The name of Pid Loop.
 	PidLoopName pulumi.StringInput `pulumi:"pidLoopName"`
-	// The type of Pid Loop.
+	// (String) The type of Pid Loop.
 	PidLoopType pulumi.StringInput `pulumi:"pidLoopType"`
 	// The pid project id.
 	PidProjectId pulumi.StringInput `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// The status of Pid Loop. Valid values: `0`, `1`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -117,30 +121,32 @@ func (o GetIndustrialPidLoopsLoopOutput) ToGetIndustrialPidLoopsLoopOutputWithCo
 	return o
 }
 
-// The ID of the Pid Loop.
+// (String) The ID of the Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) The configuration of Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) PidLoopConfiguration() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidLoopConfiguration }).(pulumi.StringOutput)
 }
 
-// The dcs type of Pid Loop.
+// (String) The dcs type of Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) PidLoopDcsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidLoopDcsType }).(pulumi.StringOutput)
 }
 
+// (String) The description of Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) PidLoopDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidLoopDesc }).(pulumi.StringOutput)
 }
 
-// The ID of the Pid Loop.
+// (String) The ID of the Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) PidLoopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidLoopId }).(pulumi.StringOutput)
 }
 
-// Whether is crucial Pid Loop.
+// (Bool) Whether is crucial Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) PidLoopIsCrucial() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) bool { return v.PidLoopIsCrucial }).(pulumi.BoolOutput)
 }
@@ -150,7 +156,7 @@ func (o GetIndustrialPidLoopsLoopOutput) PidLoopName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidLoopName }).(pulumi.StringOutput)
 }
 
-// The type of Pid Loop.
+// (String) The type of Pid Loop.
 func (o GetIndustrialPidLoopsLoopOutput) PidLoopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidLoopType }).(pulumi.StringOutput)
 }
@@ -160,7 +166,7 @@ func (o GetIndustrialPidLoopsLoopOutput) PidProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.PidProjectId }).(pulumi.StringOutput)
 }
 
-// The status of Pid Loop.
+// The status of Pid Loop. Valid values: `0`, `1`.
 func (o GetIndustrialPidLoopsLoopOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsLoop) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -186,15 +192,15 @@ func (o GetIndustrialPidLoopsLoopArrayOutput) Index(i pulumi.IntInput) GetIndust
 }
 
 type GetIndustrialPidOrganizationsOrganization struct {
-	// The ID of the Pid Organization.
+	// (String) The ID of the Pid Organization.
 	Id string `pulumi:"id"`
-	// The parent organization id.
+	// (String) The parent organization id.
 	ParentPidOrganizationId string `pulumi:"parentPidOrganizationId"`
-	// The organization id.
+	// (String) The organization id.
 	PidOrganizationId string `pulumi:"pidOrganizationId"`
-	// The organization level.
+	// (Int) The organization level.
 	PidOrganizationLevel int `pulumi:"pidOrganizationLevel"`
-	// The organization name.
+	// (String) The organization name.
 	PidOrganizationName string `pulumi:"pidOrganizationName"`
 }
 
@@ -210,15 +216,15 @@ type GetIndustrialPidOrganizationsOrganizationInput interface {
 }
 
 type GetIndustrialPidOrganizationsOrganizationArgs struct {
-	// The ID of the Pid Organization.
+	// (String) The ID of the Pid Organization.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The parent organization id.
+	// (String) The parent organization id.
 	ParentPidOrganizationId pulumi.StringInput `pulumi:"parentPidOrganizationId"`
-	// The organization id.
+	// (String) The organization id.
 	PidOrganizationId pulumi.StringInput `pulumi:"pidOrganizationId"`
-	// The organization level.
+	// (Int) The organization level.
 	PidOrganizationLevel pulumi.IntInput `pulumi:"pidOrganizationLevel"`
-	// The organization name.
+	// (String) The organization name.
 	PidOrganizationName pulumi.StringInput `pulumi:"pidOrganizationName"`
 }
 
@@ -273,27 +279,27 @@ func (o GetIndustrialPidOrganizationsOrganizationOutput) ToGetIndustrialPidOrgan
 	return o
 }
 
-// The ID of the Pid Organization.
+// (String) The ID of the Pid Organization.
 func (o GetIndustrialPidOrganizationsOrganizationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsOrganization) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The parent organization id.
+// (String) The parent organization id.
 func (o GetIndustrialPidOrganizationsOrganizationOutput) ParentPidOrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsOrganization) string { return v.ParentPidOrganizationId }).(pulumi.StringOutput)
 }
 
-// The organization id.
+// (String) The organization id.
 func (o GetIndustrialPidOrganizationsOrganizationOutput) PidOrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsOrganization) string { return v.PidOrganizationId }).(pulumi.StringOutput)
 }
 
-// The organization level.
+// (Int) The organization level.
 func (o GetIndustrialPidOrganizationsOrganizationOutput) PidOrganizationLevel() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsOrganization) int { return v.PidOrganizationLevel }).(pulumi.IntOutput)
 }
 
-// The organization name.
+// (String) The organization name.
 func (o GetIndustrialPidOrganizationsOrganizationOutput) PidOrganizationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidOrganizationsOrganization) string { return v.PidOrganizationName }).(pulumi.StringOutput)
 }
@@ -319,13 +325,13 @@ func (o GetIndustrialPidOrganizationsOrganizationArrayOutput) Index(i pulumi.Int
 }
 
 type GetIndustrialPidProjectsProject struct {
-	// The ID of the Pid Project.
+	// (String) The ID of the Pid Project.
 	Id string `pulumi:"id"`
 	// The ID of Pid Organization.
 	PidOrganizationId string `pulumi:"pidOrganizationId"`
-	// The description of Pid Project.
+	// (String) The description of Pid Project.
 	PidProjectDesc string `pulumi:"pidProjectDesc"`
-	// The ID of Pid Project.
+	// (String) The ID of Pid Project.
 	PidProjectId string `pulumi:"pidProjectId"`
 	// The name of Pid Project.
 	PidProjectName string `pulumi:"pidProjectName"`
@@ -343,13 +349,13 @@ type GetIndustrialPidProjectsProjectInput interface {
 }
 
 type GetIndustrialPidProjectsProjectArgs struct {
-	// The ID of the Pid Project.
+	// (String) The ID of the Pid Project.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of Pid Organization.
 	PidOrganizationId pulumi.StringInput `pulumi:"pidOrganizationId"`
-	// The description of Pid Project.
+	// (String) The description of Pid Project.
 	PidProjectDesc pulumi.StringInput `pulumi:"pidProjectDesc"`
-	// The ID of Pid Project.
+	// (String) The ID of Pid Project.
 	PidProjectId pulumi.StringInput `pulumi:"pidProjectId"`
 	// The name of Pid Project.
 	PidProjectName pulumi.StringInput `pulumi:"pidProjectName"`
@@ -406,7 +412,7 @@ func (o GetIndustrialPidProjectsProjectOutput) ToGetIndustrialPidProjectsProject
 	return o
 }
 
-// The ID of the Pid Project.
+// (String) The ID of the Pid Project.
 func (o GetIndustrialPidProjectsProjectOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsProject) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -416,12 +422,12 @@ func (o GetIndustrialPidProjectsProjectOutput) PidOrganizationId() pulumi.String
 	return o.ApplyT(func(v GetIndustrialPidProjectsProject) string { return v.PidOrganizationId }).(pulumi.StringOutput)
 }
 
-// The description of Pid Project.
+// (String) The description of Pid Project.
 func (o GetIndustrialPidProjectsProjectOutput) PidProjectDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsProject) string { return v.PidProjectDesc }).(pulumi.StringOutput)
 }
 
-// The ID of Pid Project.
+// (String) The ID of Pid Project.
 func (o GetIndustrialPidProjectsProjectOutput) PidProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsProject) string { return v.PidProjectId }).(pulumi.StringOutput)
 }

@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly int? JobStartTimeInMs;
         /// <summary>
-        /// Restore type
+        /// Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
         /// </summary>
         public readonly string? Kind;
         /// <summary>

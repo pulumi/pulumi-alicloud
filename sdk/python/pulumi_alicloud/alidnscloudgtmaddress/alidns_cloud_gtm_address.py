@@ -184,7 +184,7 @@ class _AlidnsCloudGtmAddressState:
 
         :param pulumi.Input[_builtins.str] address: The address value. Must match `type`: an IPv4 address, an IPv6 address, or a domain name.
         :param pulumi.Input[_builtins.str] available_mode: How the availability of the address is determined. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the address.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the address.
         :param pulumi.Input[_builtins.str] enable_status: Whether the address participates in DNS resolution. Valid values:
         :param pulumi.Input[_builtins.str] health_judgement: The rule used to judge overall health when the address has multiple health-check tasks. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input['AlidnsCloudGtmAddressHealthTaskArgs']]] health_tasks: The health-check tasks attached to this address. Each task references a Cloud GTM monitor template. See `health_tasks` below.
@@ -242,7 +242,7 @@ class _AlidnsCloudGtmAddressState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the address.
+        (String) The creation time of the address.
         """
         return pulumi.get(self, "create_time")
 
@@ -695,7 +695,7 @@ class AlidnsCloudGtmAddress(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] address: The address value. Must match `type`: an IPv4 address, an IPv6 address, or a domain name.
         :param pulumi.Input[_builtins.str] available_mode: How the availability of the address is determined. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the address.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the address.
         :param pulumi.Input[_builtins.str] enable_status: Whether the address participates in DNS resolution. Valid values:
         :param pulumi.Input[_builtins.str] health_judgement: The rule used to judge overall health when the address has multiple health-check tasks. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlidnsCloudGtmAddressHealthTaskArgs', 'AlidnsCloudGtmAddressHealthTaskArgsDict', 'outputs.AlidnsCloudGtmAddressHealthTask']]]] health_tasks: The health-check tasks attached to this address. Each task references a Cloud GTM monitor template. See `health_tasks` below.
@@ -766,7 +766,7 @@ class AlidnsCloudGtmAddress(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the address.
+        (String) The creation time of the address.
         """
         return pulumi.get(self, "create_time")
 

@@ -33,14 +33,14 @@ public final class RoutineCodeDeploymentState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the deployment record.
+     * (String) The ID of the deployment record.
      * 
      */
     @Import(name="deploymentId")
     private @Nullable Output<String> deploymentId;
 
     /**
-     * @return The ID of the deployment record.
+     * @return (String) The ID of the deployment record.
      * 
      */
     public Optional<Output<String>> deploymentId() {
@@ -152,7 +152,7 @@ public final class RoutineCodeDeploymentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param deploymentId The ID of the deployment record.
+         * @param deploymentId (String) The ID of the deployment record.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class RoutineCodeDeploymentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param deploymentId The ID of the deployment record.
+         * @param deploymentId (String) The ID of the deployment record.
          * 
          * @return builder
          * 

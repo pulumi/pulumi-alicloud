@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.135.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -89,7 +91,9 @@ type Instance struct {
 
 	// Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
 	AutoRenewPeriod pulumi.IntPtrOutput `pulumi:"autoRenewPeriod"`
 	// The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
 	DataDiskSize pulumi.IntPtrOutput `pulumi:"dataDiskSize"`
@@ -106,6 +110,8 @@ type Instance struct {
 	// The ID of the plan. You can use the `simpleapplicationserver.getServerPlans`  to query all the plans provided by Simple Application Server in the specified region.
 	PlanId pulumi.StringOutput `pulumi:"planId"`
 	// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+	//
+	// > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -150,7 +156,9 @@ func GetInstance(ctx *pulumi.Context,
 type instanceState struct {
 	// Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
 	DataDiskSize *int `pulumi:"dataDiskSize"`
@@ -167,13 +175,17 @@ type instanceState struct {
 	// The ID of the plan. You can use the `simpleapplicationserver.getServerPlans`  to query all the plans provided by Simple Application Server in the specified region.
 	PlanId *string `pulumi:"planId"`
 	// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+	//
+	// > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
 	Status *string `pulumi:"status"`
 }
 
 type InstanceState struct {
 	// Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
 	DataDiskSize pulumi.IntPtrInput
@@ -190,6 +202,8 @@ type InstanceState struct {
 	// The ID of the plan. You can use the `simpleapplicationserver.getServerPlans`  to query all the plans provided by Simple Application Server in the specified region.
 	PlanId pulumi.StringPtrInput
 	// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+	//
+	// > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
 	Status pulumi.StringPtrInput
 }
 
@@ -206,7 +220,9 @@ func InstanceExists(ctx *pulumi.Context,
 type instanceArgs struct {
 	// Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
 	DataDiskSize *int `pulumi:"dataDiskSize"`
@@ -223,6 +239,8 @@ type instanceArgs struct {
 	// The ID of the plan. You can use the `simpleapplicationserver.getServerPlans`  to query all the plans provided by Simple Application Server in the specified region.
 	PlanId string `pulumi:"planId"`
 	// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+	//
+	// > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
 	Status *string `pulumi:"status"`
 }
 
@@ -230,7 +248,9 @@ type instanceArgs struct {
 type InstanceArgs struct {
 	// Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+	// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
 	DataDiskSize pulumi.IntPtrInput
@@ -247,6 +267,8 @@ type InstanceArgs struct {
 	// The ID of the plan. You can use the `simpleapplicationserver.getServerPlans`  to query all the plans provided by Simple Application Server in the specified region.
 	PlanId pulumi.StringInput
 	// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+	//
+	// > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
 	Status pulumi.StringPtrInput
 }
 
@@ -342,7 +364,9 @@ func (o InstanceOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+//
+// > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
 func (o InstanceOutput) AutoRenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.AutoRenewPeriod }).(pulumi.IntPtrOutput)
 }
@@ -383,6 +407,8 @@ func (o InstanceOutput) PlanId() pulumi.StringOutput {
 }
 
 // The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+//
+// > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

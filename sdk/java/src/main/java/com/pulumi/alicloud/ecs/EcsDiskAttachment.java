@@ -178,14 +178,14 @@ public class EcsDiskAttachment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deleteWithInstance);
     }
     /**
-     * The name of the cloud disk device.
+     * (String) The name of the cloud disk device.
      * 
      */
     @Export(name="device", refs={String.class}, tree="[0]")
     private Output<String> device;
 
     /**
-     * @return The name of the cloud disk device.
+     * @return (String) The name of the cloud disk device.
      * 
      */
     public Output<String> device() {

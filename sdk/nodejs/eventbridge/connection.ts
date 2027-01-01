@@ -145,7 +145,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly connectionName: pulumi.Output<string>;
     /**
-     * The creation time of the Connection.
+     * (String) The creation time of the Connection.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -207,7 +207,7 @@ export interface ConnectionState {
      */
     connectionName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the Connection.
+     * (String) The creation time of the Connection.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

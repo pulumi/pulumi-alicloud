@@ -68,7 +68,7 @@ export interface GetServerGroupServerAttachmentsArgs {
  */
 export interface GetServerGroupServerAttachmentsResult {
     /**
-     * A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+     * A list of Nlb Server Group Server Attachments.
      */
     readonly attachments: outputs.nlb.GetServerGroupServerAttachmentsAttachment[];
     /**
@@ -78,7 +78,7 @@ export interface GetServerGroupServerAttachmentsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the server group.
+     * (String) The ID of the server group.
      */
     readonly serverGroupId?: string;
     readonly serverIds?: string[];

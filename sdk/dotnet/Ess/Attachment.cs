@@ -166,13 +166,13 @@ namespace Pulumi.AliCloud.Ess
     public partial class Attachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+        /// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `False`.
         /// </summary>
         [Output("entrusted")]
         public Output<bool?> Entrusted { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        /// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `False`.
         /// </summary>
         [Output("force")]
         public Output<bool?> Force { get; private set; } = null!;
@@ -258,13 +258,13 @@ namespace Pulumi.AliCloud.Ess
     public sealed class AttachmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+        /// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `False`.
         /// </summary>
         [Input("entrusted")]
         public Input<bool>? Entrusted { get; set; }
 
         /// <summary>
-        /// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        /// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `False`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -324,13 +324,13 @@ namespace Pulumi.AliCloud.Ess
     public sealed class AttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+        /// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `False`.
         /// </summary>
         [Input("entrusted")]
         public Input<bool>? Entrusted { get; set; }
 
         /// <summary>
-        /// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        /// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `False`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }

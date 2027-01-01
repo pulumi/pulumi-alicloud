@@ -135,7 +135,7 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public readonly sourceDiskType: pulumi.Output<string>;
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -200,7 +200,7 @@ export interface SnapshotState {
      */
     sourceDiskType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      */
     status?: pulumi.Input<string | undefined>;
 }

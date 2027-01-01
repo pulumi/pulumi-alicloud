@@ -82,7 +82,7 @@ type BucketWorm struct {
 
 	// The name of the bucket
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The specified number of days to retain the Object.
 	RetentionPeriodInDays pulumi.IntPtrOutput `pulumi:"retentionPeriodInDays"`
@@ -90,7 +90,7 @@ type BucketWorm struct {
 	// - `InProgress`: After a compliance retention policy is created, the policy is in the InProgress status by default, and the validity period of this status is 24 hours.
 	// - `Locked`: The compliance retention policy is Locked.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of the retention policy.
+	// (String) The ID of the retention policy.
 	WormId pulumi.StringOutput `pulumi:"wormId"`
 }
 
@@ -129,7 +129,7 @@ func GetBucketWorm(ctx *pulumi.Context,
 type bucketWormState struct {
 	// The name of the bucket
 	Bucket *string `pulumi:"bucket"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The specified number of days to retain the Object.
 	RetentionPeriodInDays *int `pulumi:"retentionPeriodInDays"`
@@ -137,14 +137,14 @@ type bucketWormState struct {
 	// - `InProgress`: After a compliance retention policy is created, the policy is in the InProgress status by default, and the validity period of this status is 24 hours.
 	// - `Locked`: The compliance retention policy is Locked.
 	Status *string `pulumi:"status"`
-	// The ID of the retention policy.
+	// (String) The ID of the retention policy.
 	WormId *string `pulumi:"wormId"`
 }
 
 type BucketWormState struct {
 	// The name of the bucket
 	Bucket pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The specified number of days to retain the Object.
 	RetentionPeriodInDays pulumi.IntPtrInput
@@ -152,7 +152,7 @@ type BucketWormState struct {
 	// - `InProgress`: After a compliance retention policy is created, the policy is in the InProgress status by default, and the validity period of this status is 24 hours.
 	// - `Locked`: The compliance retention policy is Locked.
 	Status pulumi.StringPtrInput
-	// The ID of the retention policy.
+	// (String) The ID of the retention policy.
 	WormId pulumi.StringPtrInput
 }
 
@@ -281,7 +281,7 @@ func (o BucketWormOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketWorm) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o BucketWormOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketWorm) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -298,7 +298,7 @@ func (o BucketWormOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketWorm) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the retention policy.
+// (String) The ID of the retention policy.
 func (o BucketWormOutput) WormId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketWorm) pulumi.StringOutput { return v.WormId }).(pulumi.StringOutput)
 }

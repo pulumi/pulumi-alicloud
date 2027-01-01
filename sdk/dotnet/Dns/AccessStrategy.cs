@@ -176,13 +176,17 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> DefaultLatencyOptimization { get; private set; } = null!;
 
         /// <summary>
-        /// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `DefaultLbaStrategy` is required under the condition that `StrategyMode` is `GEO`.
+        /// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+        /// 
+        /// &gt; **NOTE:** The `DefaultLbaStrategy` is required under the condition that `StrategyMode` is `GEO`.
         /// </summary>
         [Output("defaultLbaStrategy")]
         public Output<string?> DefaultLbaStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `DefaultMaxReturnAddrNum` is required under the condition that `StrategyMode` is `LATENCY`.
+        /// The maximum number of addresses returned by the primary address pool set.
+        /// 
+        /// &gt; **NOTE:** The `DefaultMaxReturnAddrNum` is required under the condition that `StrategyMode` is `LATENCY`.
         /// </summary>
         [Output("defaultMaxReturnAddrNum")]
         public Output<int?> DefaultMaxReturnAddrNum { get; private set; } = null!;
@@ -242,7 +246,9 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// The source regions. See `Lines` below for details. **NOTE:** The `Lines` is required under the condition that `StrategyMode` is `GEO`.
+        /// The source regions. See `Lines` below for details.
+        /// 
+        /// &gt; **NOTE:** The `Lines` is required under the condition that `StrategyMode` is `GEO`.
         /// </summary>
         [Output("lines")]
         public Output<ImmutableArray<Outputs.AccessStrategyLine>> Lines { get; private set; } = null!;
@@ -336,13 +342,17 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? DefaultLatencyOptimization { get; set; }
 
         /// <summary>
-        /// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `DefaultLbaStrategy` is required under the condition that `StrategyMode` is `GEO`.
+        /// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+        /// 
+        /// &gt; **NOTE:** The `DefaultLbaStrategy` is required under the condition that `StrategyMode` is `GEO`.
         /// </summary>
         [Input("defaultLbaStrategy")]
         public Input<string>? DefaultLbaStrategy { get; set; }
 
         /// <summary>
-        /// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `DefaultMaxReturnAddrNum` is required under the condition that `StrategyMode` is `LATENCY`.
+        /// The maximum number of addresses returned by the primary address pool set.
+        /// 
+        /// &gt; **NOTE:** The `DefaultMaxReturnAddrNum` is required under the condition that `StrategyMode` is `LATENCY`.
         /// </summary>
         [Input("defaultMaxReturnAddrNum")]
         public Input<int>? DefaultMaxReturnAddrNum { get; set; }
@@ -411,7 +421,9 @@ namespace Pulumi.AliCloud.Dns
         private InputList<Inputs.AccessStrategyLineArgs>? _lines;
 
         /// <summary>
-        /// The source regions. See `Lines` below for details. **NOTE:** The `Lines` is required under the condition that `StrategyMode` is `GEO`.
+        /// The source regions. See `Lines` below for details.
+        /// 
+        /// &gt; **NOTE:** The `Lines` is required under the condition that `StrategyMode` is `GEO`.
         /// </summary>
         public InputList<Inputs.AccessStrategyLineArgs> Lines
         {
@@ -470,13 +482,17 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? DefaultLatencyOptimization { get; set; }
 
         /// <summary>
-        /// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `DefaultLbaStrategy` is required under the condition that `StrategyMode` is `GEO`.
+        /// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+        /// 
+        /// &gt; **NOTE:** The `DefaultLbaStrategy` is required under the condition that `StrategyMode` is `GEO`.
         /// </summary>
         [Input("defaultLbaStrategy")]
         public Input<string>? DefaultLbaStrategy { get; set; }
 
         /// <summary>
-        /// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `DefaultMaxReturnAddrNum` is required under the condition that `StrategyMode` is `LATENCY`.
+        /// The maximum number of addresses returned by the primary address pool set.
+        /// 
+        /// &gt; **NOTE:** The `DefaultMaxReturnAddrNum` is required under the condition that `StrategyMode` is `LATENCY`.
         /// </summary>
         [Input("defaultMaxReturnAddrNum")]
         public Input<int>? DefaultMaxReturnAddrNum { get; set; }
@@ -545,7 +561,9 @@ namespace Pulumi.AliCloud.Dns
         private InputList<Inputs.AccessStrategyLineGetArgs>? _lines;
 
         /// <summary>
-        /// The source regions. See `Lines` below for details. **NOTE:** The `Lines` is required under the condition that `StrategyMode` is `GEO`.
+        /// The source regions. See `Lines` below for details.
+        /// 
+        /// &gt; **NOTE:** The `Lines` is required under the condition that `StrategyMode` is `GEO`.
         /// </summary>
         public InputList<Inputs.AccessStrategyLineGetArgs> Lines
         {

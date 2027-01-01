@@ -17,14 +17,14 @@ public final class ServicePortArgs extends com.pulumi.resources.ResourceArgs {
     public static final ServicePortArgs Empty = new ServicePortArgs();
 
     /**
-     * Port name.
+     * (String) Port name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Port name.
+     * @return (String) Port name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -32,14 +32,14 @@ public final class ServicePortArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Port number.
+     * (Int) Port number.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -92,7 +92,7 @@ public final class ServicePortArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Port name.
+         * @param name (String) Port name.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ServicePortArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Port name.
+         * @param name (String) Port name.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class ServicePortArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Port number.
+         * @param port (Int) Port number.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ServicePortArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Port number.
+         * @param port (Int) Port number.
          * 
          * @return builder
          * 

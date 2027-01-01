@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAccessStrategiesStrategyDefaultAddrPoolResult
     {
         /// <summary>
-        /// The number of addresses in the address pool.
+        /// (Int) The number of addresses in the address pool.
         /// </summary>
         public readonly int AddrCount;
         /// <summary>
-        /// The ID of the address pool.
+        /// (String) The ID of the address pool.
         /// </summary>
         public readonly string AddrPoolId;
         /// <summary>
-        /// The weight of the address pool.
+        /// (Int) The weight of the address pool.
         /// </summary>
         public readonly int LbaWeight;
         /// <summary>
-        /// The name of the address pool.
+        /// (String) The name of the address pool.
         /// </summary>
         public readonly string Name;
 

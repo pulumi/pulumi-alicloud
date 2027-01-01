@@ -68,13 +68,13 @@ type GetEnterpriseDatabasesArgs struct {
 
 // A collection of values returned by getEnterpriseDatabases.
 type GetEnterpriseDatabasesResult struct {
-	// A list of Database Entries. Each element contains the following attributes:
+	// A list of Database Entries.
 	Databases []GetEnterpriseDatabasesDatabase `pulumi:"databases"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Database IDs.
+	// (List) A list of Database IDs.
 	Ids []string `pulumi:"ids"`
-	// The instance ID of the target database.
+	// (String) The instance ID of the target database.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
 	OutputFile *string `pulumi:"outputFile"`
@@ -116,7 +116,7 @@ func (o GetEnterpriseDatabasesResultOutput) ToGetEnterpriseDatabasesResultOutput
 	return o
 }
 
-// A list of Database Entries. Each element contains the following attributes:
+// A list of Database Entries.
 func (o GetEnterpriseDatabasesResultOutput) Databases() GetEnterpriseDatabasesDatabaseArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesResult) []GetEnterpriseDatabasesDatabase { return v.Databases }).(GetEnterpriseDatabasesDatabaseArrayOutput)
 }
@@ -126,12 +126,12 @@ func (o GetEnterpriseDatabasesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Database IDs.
+// (List) A list of Database IDs.
 func (o GetEnterpriseDatabasesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The instance ID of the target database.
+// (String) The instance ID of the target database.
 func (o GetEnterpriseDatabasesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseDatabasesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }

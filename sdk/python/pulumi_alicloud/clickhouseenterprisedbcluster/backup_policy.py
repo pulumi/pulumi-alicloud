@@ -26,9 +26,16 @@ class BackupPolicyArgs:
         """
         The set of arguments for constructing a BackupPolicy resource.
 
-        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention time.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention period in `days` (`BackupRetentionPeriod`).
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Backup period.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Backup time.
         """
         pulumi.set(__self__, "backup_retention_period", backup_retention_period)
@@ -40,7 +47,7 @@ class BackupPolicyArgs:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[_builtins.int]:
         """
-        Backup retention time.
+        Backup retention period in `days` (`BackupRetentionPeriod`).
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -64,7 +71,14 @@ class BackupPolicyArgs:
     @pulumi.getter(name="preferredBackupPeriod")
     def preferred_backup_period(self) -> pulumi.Input[_builtins.str]:
         """
-        Backup period.
+        The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+        - `Monday`: Monday.
+        - `Tuesday`: Tuesday.
+        - `Wednesday`: Wednesday.
+        - `Thursday`: Thursday.
+        - `Friday`: Friday.
+        - `Saturday`: Saturday.
+        - `Sunday`: Sunday.
         """
         return pulumi.get(self, "preferred_backup_period")
 
@@ -95,9 +109,16 @@ class _BackupPolicyState:
         """
         Input properties used for looking up and filtering BackupPolicy resources.
 
-        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention time.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention period in `days` (`BackupRetentionPeriod`).
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Backup period.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Backup time.
         """
         if backup_retention_period is not None:
@@ -113,7 +134,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Backup retention time.
+        Backup retention period in `days` (`BackupRetentionPeriod`).
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -137,7 +158,14 @@ class _BackupPolicyState:
     @pulumi.getter(name="preferredBackupPeriod")
     def preferred_backup_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup period.
+        The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+        - `Monday`: Monday.
+        - `Tuesday`: Tuesday.
+        - `Wednesday`: Wednesday.
+        - `Thursday`: Thursday.
+        - `Friday`: Friday.
+        - `Saturday`: Saturday.
+        - `Sunday`: Sunday.
         """
         return pulumi.get(self, "preferred_backup_period")
 
@@ -233,9 +261,16 @@ class BackupPolicy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention time.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention period in `days` (`BackupRetentionPeriod`).
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Backup period.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Backup time.
         """
         ...
@@ -367,9 +402,16 @@ class BackupPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention time.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention period in `days` (`BackupRetentionPeriod`).
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Backup period.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Backup time.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -400,7 +442,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Backup retention time.
+        Backup retention period in `days` (`BackupRetentionPeriod`).
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -416,7 +458,14 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="preferredBackupPeriod")
     def preferred_backup_period(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup period.
+        The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+        - `Monday`: Monday.
+        - `Tuesday`: Tuesday.
+        - `Wednesday`: Wednesday.
+        - `Thursday`: Thursday.
+        - `Friday`: Friday.
+        - `Saturday`: Saturday.
+        - `Sunday`: Sunday.
         """
         return pulumi.get(self, "preferred_backup_period")
 

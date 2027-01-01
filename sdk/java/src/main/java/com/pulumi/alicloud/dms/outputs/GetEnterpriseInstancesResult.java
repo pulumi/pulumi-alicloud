@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnterpriseInstancesResult {
     /**
-     * @return The type of the environment to which the database instance belongs..
+     * @return (String) The type of the environment to which the database instance belongs..
      * 
      */
     private @Nullable String envType;
@@ -26,29 +26,29 @@ public final class GetEnterpriseInstancesResult {
      */
     private String id;
     /**
-     * @return A list of DMS Enterprise IDs (Each of them consists of host:port).
+     * @return (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
      * 
      */
     private List<String> ids;
     private @Nullable String instanceAliasRegex;
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     private @Nullable String instanceSource;
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return A list of KMS keys. Each element contains the following attributes:
+     * @return A list of KMS keys.
      * 
      */
     private List<GetEnterpriseInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of DMS Enterprise names.
+     * @return (List) A list of DMS Enterprise names.
      * 
      */
     private List<String> names;
@@ -56,7 +56,7 @@ public final class GetEnterpriseInstancesResult {
     private @Nullable String outputFile;
     private @Nullable String searchKey;
     /**
-     * @return The status of the database instance.
+     * @return (String) The status of the database instance.
      * 
      */
     private @Nullable String status;
@@ -64,7 +64,7 @@ public final class GetEnterpriseInstancesResult {
 
     private GetEnterpriseInstancesResult() {}
     /**
-     * @return The type of the environment to which the database instance belongs..
+     * @return (String) The type of the environment to which the database instance belongs..
      * 
      */
     public Optional<String> envType() {
@@ -78,7 +78,7 @@ public final class GetEnterpriseInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of DMS Enterprise IDs (Each of them consists of host:port).
+     * @return (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
      * 
      */
     public List<String> ids() {
@@ -88,21 +88,21 @@ public final class GetEnterpriseInstancesResult {
         return Optional.ofNullable(this.instanceAliasRegex);
     }
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     public Optional<String> instanceSource() {
         return Optional.ofNullable(this.instanceSource);
     }
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return A list of KMS keys. Each element contains the following attributes:
+     * @return A list of KMS keys.
      * 
      */
     public List<GetEnterpriseInstancesInstance> instances() {
@@ -112,7 +112,7 @@ public final class GetEnterpriseInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of DMS Enterprise names.
+     * @return (List) A list of DMS Enterprise names.
      * 
      */
     public List<String> names() {
@@ -128,7 +128,7 @@ public final class GetEnterpriseInstancesResult {
         return Optional.ofNullable(this.searchKey);
     }
     /**
-     * @return The status of the database instance.
+     * @return (String) The status of the database instance.
      * 
      */
     public Optional<String> status() {

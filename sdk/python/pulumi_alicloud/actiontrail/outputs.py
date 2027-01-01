@@ -42,10 +42,10 @@ class GetConsumerGroupsGroupResult(dict):
                  remark: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str consumer_id: The name of the consumer group.
-        :param _builtins.str id: The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
+        :param _builtins.str consumer_id: (String) The name of the consumer group.
+        :param _builtins.str id: (String) The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
         :param _builtins.str instance_id: ID of the ALIKAFKA Instance that owns the consumer groups.
-        :param _builtins.str remark: The remark of the consumer group.
+        :param _builtins.str remark: (String) The remark of the consumer group.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the consumer group.
         """
         pulumi.set(__self__, "consumer_id", consumer_id)
@@ -59,7 +59,7 @@ class GetConsumerGroupsGroupResult(dict):
     @pulumi.getter(name="consumerId")
     def consumer_id(self) -> _builtins.str:
         """
-        The name of the consumer group.
+        (String) The name of the consumer group.
         """
         return pulumi.get(self, "consumer_id")
 
@@ -67,7 +67,7 @@ class GetConsumerGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
+        (String) The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -83,7 +83,7 @@ class GetConsumerGroupsGroupResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The remark of the consumer group.
+        (String) The remark of the consumer group.
         """
         return pulumi.get(self, "remark")
 
@@ -110,16 +110,16 @@ class GetHistoryDeliveryJobsJobResult(dict):
                  trail_name: _builtins.str,
                  updated_time: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the task was created.
-        :param _builtins.str end_time: The time when the task ended.
-        :param _builtins.str history_delivery_job_id: The resource ID in terraform of History Delivery Job.
-        :param _builtins.str home_region: The home region of the trail.
-        :param _builtins.str id: The ID of the History Delivery Job.
+        :param _builtins.str create_time: (String) The time when the task was created.
+        :param _builtins.str end_time: (String) The time when the task ended.
+        :param _builtins.str history_delivery_job_id: (String) The resource ID in terraform of History Delivery Job.
+        :param _builtins.str home_region: (String) The home region of the trail.
+        :param _builtins.str id: (String) The ID of the History Delivery Job.
         :param Sequence['GetHistoryDeliveryJobsJobJobStatusArgs'] job_statuses: Detail status of delivery job.
-        :param _builtins.str start_time: The time when the task started.
+        :param _builtins.str start_time: (String) The time when the task started.
         :param _builtins.int status: The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
-        :param _builtins.str trail_name: The name of the trail.
-        :param _builtins.str updated_time: The time when the task was updated.
+        :param _builtins.str trail_name: (String) The name of the trail.
+        :param _builtins.str updated_time: (String) The time when the task was updated.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "end_time", end_time)
@@ -136,7 +136,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the task was created.
+        (String) The time when the task was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -144,7 +144,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The time when the task ended.
+        (String) The time when the task ended.
         """
         return pulumi.get(self, "end_time")
 
@@ -152,7 +152,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="historyDeliveryJobId")
     def history_delivery_job_id(self) -> _builtins.str:
         """
-        The resource ID in terraform of History Delivery Job.
+        (String) The resource ID in terraform of History Delivery Job.
         """
         return pulumi.get(self, "history_delivery_job_id")
 
@@ -160,7 +160,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="homeRegion")
     def home_region(self) -> _builtins.str:
         """
-        The home region of the trail.
+        (String) The home region of the trail.
         """
         return pulumi.get(self, "home_region")
 
@@ -168,7 +168,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the History Delivery Job.
+        (String) The ID of the History Delivery Job.
         """
         return pulumi.get(self, "id")
 
@@ -184,7 +184,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The time when the task started.
+        (String) The time when the task started.
         """
         return pulumi.get(self, "start_time")
 
@@ -200,7 +200,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="trailName")
     def trail_name(self) -> _builtins.str:
         """
-        The name of the trail.
+        (String) The name of the trail.
         """
         return pulumi.get(self, "trail_name")
 
@@ -208,7 +208,7 @@ class GetHistoryDeliveryJobsJobResult(dict):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        The time when the task was updated.
+        (String) The time when the task was updated.
         """
         return pulumi.get(self, "updated_time")
 
@@ -219,7 +219,7 @@ class GetHistoryDeliveryJobsJobJobStatusResult(dict):
                  region: _builtins.str,
                  status: _builtins.int):
         """
-        :param _builtins.str region: The region of the delivery job.
+        :param _builtins.str region: (String) The region of the delivery job.
         :param _builtins.int status: The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
         """
         pulumi.set(__self__, "region", region)
@@ -229,7 +229,7 @@ class GetHistoryDeliveryJobsJobJobStatusResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The region of the delivery job.
+        (String) The region of the delivery job.
         """
         return pulumi.get(self, "region")
 
@@ -276,33 +276,33 @@ class GetInstancesInstanceResult(dict):
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
         :param Sequence['GetInstancesInstanceAllowedListArgs'] allowed_lists: The allowed list of the instance.
-        :param _builtins.str config: The config the instance.
-        :param _builtins.str create_time: The create time of the instance.
-        :param _builtins.int deploy_type: The deployed type of the instance.
-        :param _builtins.int disk_size: The disk size of the instance.
-        :param _builtins.int disk_type: The disk type of the instance. 0: efficient cloud disk , 1: SSD.
-        :param _builtins.str domain_endpoint: The domain point of the instance.
-        :param _builtins.int eip_max: The peak bandwidth of the instance.
-        :param _builtins.str end_point: The endPoint to access the instance.
-        :param _builtins.int expired_time: The expired time  of the instance.
-        :param _builtins.str id: ID of the instance.
-        :param _builtins.int io_max: The peak value of io of the instance.
-        :param _builtins.int msg_retain: The msg retain of the instance.
-        :param _builtins.str name: Name of the instance.
-        :param _builtins.str paid_type: The paid type of the instance.
-        :param _builtins.int partition_num: (Available in 1.194.0+) The number of partitions.
-        :param _builtins.str sasl_domain_endpoint: The SASL domain point of the instance.
-        :param _builtins.str security_group: The security group of the instance.
-        :param _builtins.int service_status: The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
-        :param _builtins.str service_version: The kafka openSource version of the instance.
-        :param _builtins.str spec_type: The spec type of the instance.
-        :param _builtins.str ssl_domain_endpoint: The SSL domain point of the instance.
-        :param _builtins.str ssl_end_point: The SSL end point of the instance.
-        :param _builtins.int topic_quota: The max num of topic can be create of the instance.
+        :param _builtins.str config: (String) The config the instance.
+        :param _builtins.str create_time: (String) The create time of the instance.
+        :param _builtins.int deploy_type: (String) The deployed type of the instance.
+        :param _builtins.int disk_size: (Int) The disk size of the instance.
+        :param _builtins.int disk_type: (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+        :param _builtins.str domain_endpoint: (String) The domain point of the instance.
+        :param _builtins.int eip_max: (Int) The peak bandwidth of the instance.
+        :param _builtins.str end_point: (String) The endPoint to access the instance.
+        :param _builtins.int expired_time: (Int) The expired time  of the instance.
+        :param _builtins.str id: (String) ID of the instance.
+        :param _builtins.int io_max: (Int) The peak value of io of the instance.
+        :param _builtins.int msg_retain: (Int) The msg retain of the instance.
+        :param _builtins.str name: (String) Name of the instance.
+        :param _builtins.str paid_type: (String) The paid type of the instance.
+        :param _builtins.int partition_num: (Int, Available in 1.194.0+) The number of partitions.
+        :param _builtins.str sasl_domain_endpoint: (String) The SASL domain point of the instance.
+        :param _builtins.str security_group: (String) The security group of the instance.
+        :param _builtins.int service_status: (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+        :param _builtins.str service_version: (String) The kafka openSource version of the instance.
+        :param _builtins.str spec_type: (String) The spec type of the instance.
+        :param _builtins.str ssl_domain_endpoint: (String) The SSL domain point of the instance.
+        :param _builtins.str ssl_end_point: (String) The SSL end point of the instance.
+        :param _builtins.int topic_quota: (Int) The max num of topic can be create of the instance.
         :param Sequence['GetInstancesInstanceUpgradeServiceDetailInfoArgs'] upgrade_service_detail_infos: The UpgradeServiceDetailInfo List.
-        :param _builtins.str vpc_id: The ID of attaching VPC to instance.
-        :param _builtins.str vswitch_id: The ID of attaching vswitch to instance.
-        :param _builtins.str zone_id: The ID of attaching zone to instance.
+        :param _builtins.str vpc_id: (String) The ID of attaching VPC to instance.
+        :param _builtins.str vswitch_id: (String) The ID of attaching vswitch to instance.
+        :param _builtins.str zone_id: (String) The ID of attaching zone to instance.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the instance.
         """
         pulumi.set(__self__, "allowed_lists", allowed_lists)
@@ -348,7 +348,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def config(self) -> _builtins.str:
         """
-        The config the instance.
+        (String) The config the instance.
         """
         return pulumi.get(self, "config")
 
@@ -356,7 +356,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of the instance.
+        (String) The create time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -364,7 +364,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> _builtins.int:
         """
-        The deployed type of the instance.
+        (String) The deployed type of the instance.
         """
         return pulumi.get(self, "deploy_type")
 
@@ -372,7 +372,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="diskSize")
     def disk_size(self) -> _builtins.int:
         """
-        The disk size of the instance.
+        (Int) The disk size of the instance.
         """
         return pulumi.get(self, "disk_size")
 
@@ -380,7 +380,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.int:
         """
-        The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+        (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
         """
         return pulumi.get(self, "disk_type")
 
@@ -388,7 +388,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="domainEndpoint")
     def domain_endpoint(self) -> _builtins.str:
         """
-        The domain point of the instance.
+        (String) The domain point of the instance.
         """
         return pulumi.get(self, "domain_endpoint")
 
@@ -396,7 +396,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="eipMax")
     def eip_max(self) -> _builtins.int:
         """
-        The peak bandwidth of the instance.
+        (Int) The peak bandwidth of the instance.
         """
         return pulumi.get(self, "eip_max")
 
@@ -404,7 +404,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="endPoint")
     def end_point(self) -> _builtins.str:
         """
-        The endPoint to access the instance.
+        (String) The endPoint to access the instance.
         """
         return pulumi.get(self, "end_point")
 
@@ -412,7 +412,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.int:
         """
-        The expired time  of the instance.
+        (Int) The expired time  of the instance.
         """
         return pulumi.get(self, "expired_time")
 
@@ -420,7 +420,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -428,7 +428,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ioMax")
     def io_max(self) -> _builtins.int:
         """
-        The peak value of io of the instance.
+        (Int) The peak value of io of the instance.
         """
         return pulumi.get(self, "io_max")
 
@@ -436,7 +436,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="msgRetain")
     def msg_retain(self) -> _builtins.int:
         """
-        The msg retain of the instance.
+        (Int) The msg retain of the instance.
         """
         return pulumi.get(self, "msg_retain")
 
@@ -444,7 +444,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the instance.
+        (String) Name of the instance.
         """
         return pulumi.get(self, "name")
 
@@ -452,7 +452,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paidType")
     def paid_type(self) -> _builtins.str:
         """
-        The paid type of the instance.
+        (String) The paid type of the instance.
         """
         return pulumi.get(self, "paid_type")
 
@@ -460,7 +460,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="partitionNum")
     def partition_num(self) -> _builtins.int:
         """
-        (Available in 1.194.0+) The number of partitions.
+        (Int, Available in 1.194.0+) The number of partitions.
         """
         return pulumi.get(self, "partition_num")
 
@@ -468,7 +468,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="saslDomainEndpoint")
     def sasl_domain_endpoint(self) -> _builtins.str:
         """
-        The SASL domain point of the instance.
+        (String) The SASL domain point of the instance.
         """
         return pulumi.get(self, "sasl_domain_endpoint")
 
@@ -476,7 +476,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityGroup")
     def security_group(self) -> _builtins.str:
         """
-        The security group of the instance.
+        (String) The security group of the instance.
         """
         return pulumi.get(self, "security_group")
 
@@ -484,7 +484,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serviceStatus")
     def service_status(self) -> _builtins.int:
         """
-        The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+        (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
         """
         return pulumi.get(self, "service_status")
 
@@ -492,7 +492,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serviceVersion")
     def service_version(self) -> _builtins.str:
         """
-        The kafka openSource version of the instance.
+        (String) The kafka openSource version of the instance.
         """
         return pulumi.get(self, "service_version")
 
@@ -500,7 +500,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="specType")
     def spec_type(self) -> _builtins.str:
         """
-        The spec type of the instance.
+        (String) The spec type of the instance.
         """
         return pulumi.get(self, "spec_type")
 
@@ -508,7 +508,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sslDomainEndpoint")
     def ssl_domain_endpoint(self) -> _builtins.str:
         """
-        The SSL domain point of the instance.
+        (String) The SSL domain point of the instance.
         """
         return pulumi.get(self, "ssl_domain_endpoint")
 
@@ -516,7 +516,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sslEndPoint")
     def ssl_end_point(self) -> _builtins.str:
         """
-        The SSL end point of the instance.
+        (String) The SSL end point of the instance.
         """
         return pulumi.get(self, "ssl_end_point")
 
@@ -524,7 +524,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="topicQuota")
     def topic_quota(self) -> _builtins.int:
         """
-        The max num of topic can be create of the instance.
+        (Int) The max num of topic can be create of the instance.
         """
         return pulumi.get(self, "topic_quota")
 
@@ -540,7 +540,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of attaching VPC to instance.
+        (String) The ID of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -548,7 +548,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of attaching vswitch to instance.
+        (String) The ID of attaching vswitch to instance.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -556,7 +556,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of attaching zone to instance.
+        (String) The ID of attaching zone to instance.
         """
         return pulumi.get(self, "zone_id")
 
@@ -576,7 +576,7 @@ class GetInstancesInstanceAllowedListResult(dict):
                  internet_lists: Sequence['outputs.GetInstancesInstanceAllowedListInternetListResult'],
                  vpc_lists: Sequence['outputs.GetInstancesInstanceAllowedListVpcListResult']):
         """
-        :param _builtins.str deploy_type: The deployed type of the instance.
+        :param _builtins.str deploy_type: (String) The deployed type of the instance.
         :param Sequence['GetInstancesInstanceAllowedListInternetListArgs'] internet_lists: The internet list of the instance.
         :param Sequence['GetInstancesInstanceAllowedListVpcListArgs'] vpc_lists: The vpc list of the instance.
         """
@@ -588,7 +588,7 @@ class GetInstancesInstanceAllowedListResult(dict):
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> _builtins.str:
         """
-        The deployed type of the instance.
+        (String) The deployed type of the instance.
         """
         return pulumi.get(self, "deploy_type")
 
@@ -615,8 +615,8 @@ class GetInstancesInstanceAllowedListInternetListResult(dict):
                  allowed_ip_lists: Sequence[_builtins.str],
                  port_range: _builtins.str):
         """
-        :param Sequence[_builtins.str] allowed_ip_lists: The allowed ip list of the internet_list.
-        :param _builtins.str port_range: The port range of the internet_list.
+        :param Sequence[_builtins.str] allowed_ip_lists: (List) The allowed ip list of the `internet_list`.
+        :param _builtins.str port_range: (String) The port range of the `internet_list`.
         """
         pulumi.set(__self__, "allowed_ip_lists", allowed_ip_lists)
         pulumi.set(__self__, "port_range", port_range)
@@ -625,7 +625,7 @@ class GetInstancesInstanceAllowedListInternetListResult(dict):
     @pulumi.getter(name="allowedIpLists")
     def allowed_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        The allowed ip list of the internet_list.
+        (List) The allowed ip list of the `internet_list`.
         """
         return pulumi.get(self, "allowed_ip_lists")
 
@@ -633,7 +633,7 @@ class GetInstancesInstanceAllowedListInternetListResult(dict):
     @pulumi.getter(name="portRange")
     def port_range(self) -> _builtins.str:
         """
-        The port range of the internet_list.
+        (String) The port range of the `internet_list`.
         """
         return pulumi.get(self, "port_range")
 
@@ -644,8 +644,8 @@ class GetInstancesInstanceAllowedListVpcListResult(dict):
                  allowed_ip_lists: Sequence[_builtins.str],
                  port_range: _builtins.str):
         """
-        :param Sequence[_builtins.str] allowed_ip_lists: The allowed ip list of the internet_list.
-        :param _builtins.str port_range: The port range of the internet_list.
+        :param Sequence[_builtins.str] allowed_ip_lists: (List) The allowed ip list of the `internet_list`.
+        :param _builtins.str port_range: (String) The port range of the `internet_list`.
         """
         pulumi.set(__self__, "allowed_ip_lists", allowed_ip_lists)
         pulumi.set(__self__, "port_range", port_range)
@@ -654,7 +654,7 @@ class GetInstancesInstanceAllowedListVpcListResult(dict):
     @pulumi.getter(name="allowedIpLists")
     def allowed_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        The allowed ip list of the internet_list.
+        (List) The allowed ip list of the `internet_list`.
         """
         return pulumi.get(self, "allowed_ip_lists")
 
@@ -662,7 +662,7 @@ class GetInstancesInstanceAllowedListVpcListResult(dict):
     @pulumi.getter(name="portRange")
     def port_range(self) -> _builtins.str:
         """
-        The port range of the internet_list.
+        (String) The port range of the `internet_list`.
         """
         return pulumi.get(self, "port_range")
 
@@ -672,7 +672,7 @@ class GetInstancesInstanceUpgradeServiceDetailInfoResult(dict):
     def __init__(__self__, *,
                  current2_open_source_version: _builtins.str):
         """
-        :param _builtins.str current2_open_source_version: The Current2OpenSourceVersion of the instance.
+        :param _builtins.str current2_open_source_version: (String) The Current2OpenSourceVersion of the instance.
         """
         pulumi.set(__self__, "current2_open_source_version", current2_open_source_version)
 
@@ -680,7 +680,7 @@ class GetInstancesInstanceUpgradeServiceDetailInfoResult(dict):
     @pulumi.getter(name="current2OpenSourceVersion")
     def current2_open_source_version(self) -> _builtins.str:
         """
-        The Current2OpenSourceVersion of the instance.
+        (String) The Current2OpenSourceVersion of the instance.
         """
         return pulumi.get(self, "current2_open_source_version")
 
@@ -696,12 +696,12 @@ class GetSaslAclsAclResult(dict):
                  id: _builtins.str,
                  username: _builtins.str):
         """
-        :param _builtins.str acl_operation_type: The operation type of the sasl acl.
+        :param _builtins.str acl_operation_type: (String) The operation type of the sasl acl.
         :param _builtins.str acl_resource_name: Get results for the specified resource name.
-        :param _builtins.str acl_resource_pattern_type: The resource pattern type of the sasl acl.
-        :param _builtins.str acl_resource_type: Get results for the specified resource type.
-        :param _builtins.str host: The host of the sasl acl.
-        :param _builtins.str id: (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
+        :param _builtins.str acl_resource_pattern_type: (String) The resource pattern type of the sasl acl.
+        :param _builtins.str acl_resource_type: Get results for the specified resource type. Valid values: `Group`, `Topic`.
+        :param _builtins.str host: (String) The host of the sasl acl.
+        :param _builtins.str id: (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
         :param _builtins.str username: Get results for the specified username.
         """
         pulumi.set(__self__, "acl_operation_type", acl_operation_type)
@@ -716,7 +716,7 @@ class GetSaslAclsAclResult(dict):
     @pulumi.getter(name="aclOperationType")
     def acl_operation_type(self) -> _builtins.str:
         """
-        The operation type of the sasl acl.
+        (String) The operation type of the sasl acl.
         """
         return pulumi.get(self, "acl_operation_type")
 
@@ -732,7 +732,7 @@ class GetSaslAclsAclResult(dict):
     @pulumi.getter(name="aclResourcePatternType")
     def acl_resource_pattern_type(self) -> _builtins.str:
         """
-        The resource pattern type of the sasl acl.
+        (String) The resource pattern type of the sasl acl.
         """
         return pulumi.get(self, "acl_resource_pattern_type")
 
@@ -740,7 +740,7 @@ class GetSaslAclsAclResult(dict):
     @pulumi.getter(name="aclResourceType")
     def acl_resource_type(self) -> _builtins.str:
         """
-        Get results for the specified resource type.
+        Get results for the specified resource type. Valid values: `Group`, `Topic`.
         """
         return pulumi.get(self, "acl_resource_type")
 
@@ -748,7 +748,7 @@ class GetSaslAclsAclResult(dict):
     @pulumi.getter
     def host(self) -> _builtins.str:
         """
-        The host of the sasl acl.
+        (String) The host of the sasl acl.
         """
         return pulumi.get(self, "host")
 
@@ -756,7 +756,7 @@ class GetSaslAclsAclResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
+        (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
         """
         return pulumi.get(self, "id")
 
@@ -777,10 +777,10 @@ class GetSaslUsersUserResult(dict):
                  type: _builtins.str,
                  username: _builtins.str):
         """
-        :param _builtins.str id: (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
-        :param _builtins.str password: The password of the user.
-        :param _builtins.str type: (Available since v1.260.0) The type of the user.
-        :param _builtins.str username: The username of the user.
+        :param _builtins.str id: (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
+        :param _builtins.str password: (String) The password of the user.
+        :param _builtins.str type: (String, Available since v1.260.0) The type of the user.
+        :param _builtins.str username: (String) The username of the user.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "password", password)
@@ -791,7 +791,7 @@ class GetSaslUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
+        (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
         """
         return pulumi.get(self, "id")
 
@@ -799,7 +799,7 @@ class GetSaslUsersUserResult(dict):
     @pulumi.getter
     def password(self) -> _builtins.str:
         """
-        The password of the user.
+        (String) The password of the user.
         """
         return pulumi.get(self, "password")
 
@@ -807,7 +807,7 @@ class GetSaslUsersUserResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Available since v1.260.0) The type of the user.
+        (String, Available since v1.260.0) The type of the user.
         """
         return pulumi.get(self, "type")
 
@@ -815,7 +815,7 @@ class GetSaslUsersUserResult(dict):
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        The username of the user.
+        (String) The username of the user.
         """
         return pulumi.get(self, "username")
 
@@ -835,15 +835,15 @@ class GetTopicsTopicResult(dict):
                  topic: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.bool compact_topic: whether the current topic is kafka compact topic or not.
-        :param _builtins.str create_time: Time of creation.
-        :param _builtins.str id: The ID of the topic, It is formatted to `<instance_id>:<topic>`.
+        :param _builtins.bool compact_topic: (Bool) whether the current topic is kafka compact topic or not.
+        :param _builtins.str create_time: (String) Time of creation.
+        :param _builtins.str id: (String) The ID of the topic, It is formatted to `<instance_id>:<topic>`.
         :param _builtins.str instance_id: ID of the instance.
-        :param _builtins.bool local_topic: whether the current topic is kafka local topic or not.
-        :param _builtins.int partition_num: Partition number of the topic.
-        :param _builtins.str remark: Remark of the topic.
-        :param _builtins.int status: The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
-        :param _builtins.str status_name: The status_name of the topic.
+        :param _builtins.bool local_topic: (Bool) whether the current topic is kafka local topic or not.
+        :param _builtins.int partition_num: (Int) Partition number of the topic.
+        :param _builtins.str remark: (String) Remark of the topic.
+        :param _builtins.int status: (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+        :param _builtins.str status_name: (String) The `status_name` of the topic.
         :param _builtins.str topic: A topic to filter results by the topic name.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the topic.
         """
@@ -864,7 +864,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="compactTopic")
     def compact_topic(self) -> _builtins.bool:
         """
-        whether the current topic is kafka compact topic or not.
+        (Bool) whether the current topic is kafka compact topic or not.
         """
         return pulumi.get(self, "compact_topic")
 
@@ -872,7 +872,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Time of creation.
+        (String) Time of creation.
         """
         return pulumi.get(self, "create_time")
 
@@ -880,7 +880,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the topic, It is formatted to `<instance_id>:<topic>`.
+        (String) The ID of the topic, It is formatted to `<instance_id>:<topic>`.
         """
         return pulumi.get(self, "id")
 
@@ -896,7 +896,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="localTopic")
     def local_topic(self) -> _builtins.bool:
         """
-        whether the current topic is kafka local topic or not.
+        (Bool) whether the current topic is kafka local topic or not.
         """
         return pulumi.get(self, "local_topic")
 
@@ -904,7 +904,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="partitionNum")
     def partition_num(self) -> _builtins.int:
         """
-        Partition number of the topic.
+        (Int) Partition number of the topic.
         """
         return pulumi.get(self, "partition_num")
 
@@ -912,7 +912,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        Remark of the topic.
+        (String) Remark of the topic.
         """
         return pulumi.get(self, "remark")
 
@@ -920,7 +920,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+        (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
         """
         return pulumi.get(self, "status")
 
@@ -928,7 +928,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="statusName")
     def status_name(self) -> _builtins.str:
         """
-        The status_name of the topic.
+        (String) The `status_name` of the topic.
         """
         return pulumi.get(self, "status_name")
 
@@ -964,15 +964,17 @@ class GetTrailsActiontrailResult(dict):
                  trail_name: _builtins.str,
                  trail_region: _builtins.str):
         """
-        :param _builtins.str event_rw: Indicates whether the event is a read or a write event.
-        :param _builtins.str id: The id of the ActionTrail Trail. It is the same as trail name.
-        :param _builtins.str oss_bucket_name: The name of the specified OSS bucket.
-        :param _builtins.str oss_key_prefix: The prefix of the specified OSS bucket name.
-        :param _builtins.str sls_project_arn: The unique ARN of the Log Service project.
-        :param _builtins.str sls_write_role_arn: The unique ARN of the Log Service role.
+        :param _builtins.str event_rw: (String) Indicates whether the event is a read or a write event.
+        :param _builtins.str id: (String) The id of the ActionTrail Trail. It is the same as trail name.
+        :param _builtins.bool is_organization_trail: (Bool) Indicates whether the trail is a multi-account trail.
+        :param _builtins.str oss_bucket_name: (String) The name of the specified OSS bucket.
+        :param _builtins.str oss_key_prefix: (String) The prefix of the specified OSS bucket name.
+        :param _builtins.str oss_write_role_arn: (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        :param _builtins.str sls_project_arn: (String) The unique ARN of the Log Service project.
+        :param _builtins.str sls_write_role_arn: (String) The unique ARN of the Log Service role.
         :param _builtins.str status: Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
-        :param _builtins.str trail_name: The name of the ActionTrail Trail.
-        :param _builtins.str trail_region: The regions to which the trail is applied.
+        :param _builtins.str trail_name: (String) The name of the ActionTrail Trail.
+        :param _builtins.str trail_region: (String) The regions to which the trail is applied.
         """
         pulumi.set(__self__, "event_rw", event_rw)
         pulumi.set(__self__, "id", id)
@@ -990,7 +992,7 @@ class GetTrailsActiontrailResult(dict):
     @pulumi.getter(name="eventRw")
     def event_rw(self) -> _builtins.str:
         """
-        Indicates whether the event is a read or a write event.
+        (String) Indicates whether the event is a read or a write event.
         """
         return pulumi.get(self, "event_rw")
 
@@ -998,20 +1000,23 @@ class GetTrailsActiontrailResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the ActionTrail Trail. It is the same as trail name.
+        (String) The id of the ActionTrail Trail. It is the same as trail name.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="isOrganizationTrail")
     def is_organization_trail(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the trail is a multi-account trail.
+        """
         return pulumi.get(self, "is_organization_trail")
 
     @_builtins.property
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The name of the specified OSS bucket.
+        (String) The name of the specified OSS bucket.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -1019,20 +1024,23 @@ class GetTrailsActiontrailResult(dict):
     @pulumi.getter(name="ossKeyPrefix")
     def oss_key_prefix(self) -> _builtins.str:
         """
-        The prefix of the specified OSS bucket name.
+        (String) The prefix of the specified OSS bucket name.
         """
         return pulumi.get(self, "oss_key_prefix")
 
     @_builtins.property
     @pulumi.getter(name="ossWriteRoleArn")
     def oss_write_role_arn(self) -> _builtins.str:
+        """
+        (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        """
         return pulumi.get(self, "oss_write_role_arn")
 
     @_builtins.property
     @pulumi.getter(name="slsProjectArn")
     def sls_project_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service project.
+        (String) The unique ARN of the Log Service project.
         """
         return pulumi.get(self, "sls_project_arn")
 
@@ -1040,7 +1048,7 @@ class GetTrailsActiontrailResult(dict):
     @pulumi.getter(name="slsWriteRoleArn")
     def sls_write_role_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service role.
+        (String) The unique ARN of the Log Service role.
         """
         return pulumi.get(self, "sls_write_role_arn")
 
@@ -1056,7 +1064,7 @@ class GetTrailsActiontrailResult(dict):
     @pulumi.getter(name="trailName")
     def trail_name(self) -> _builtins.str:
         """
-        The name of the ActionTrail Trail.
+        (String) The name of the ActionTrail Trail.
         """
         return pulumi.get(self, "trail_name")
 
@@ -1064,7 +1072,7 @@ class GetTrailsActiontrailResult(dict):
     @pulumi.getter(name="trailRegion")
     def trail_region(self) -> _builtins.str:
         """
-        The regions to which the trail is applied.
+        (String) The regions to which the trail is applied.
         """
         return pulumi.get(self, "trail_region")
 
@@ -1084,11 +1092,17 @@ class GetTrailsDeprecatedActiontrailResult(dict):
                  trail_name: _builtins.str,
                  trail_region: _builtins.str):
         """
-        :param _builtins.str event_rw: Indicates whether the event is a read or a write event.
-        :param _builtins.str oss_bucket_name: The name of the specified OSS bucket.
-        :param _builtins.str oss_key_prefix: The prefix of the specified OSS bucket name.
-        :param _builtins.str sls_project_arn: The unique ARN of the Log Service project.
-        :param _builtins.str sls_write_role_arn: The unique ARN of the Log Service role.
+        :param _builtins.str event_rw: (String) Indicates whether the event is a read or a write event.
+        :param _builtins.str id: (String) The id of the ActionTrail Trail. It is the same as trail name.
+        :param _builtins.bool is_organization_trail: (Bool) Indicates whether the trail is a multi-account trail.
+        :param _builtins.str oss_bucket_name: (String) The name of the specified OSS bucket.
+        :param _builtins.str oss_key_prefix: (String) The prefix of the specified OSS bucket name.
+        :param _builtins.str oss_write_role_arn: (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        :param _builtins.str sls_project_arn: (String) The unique ARN of the Log Service project.
+        :param _builtins.str sls_write_role_arn: (String) The unique ARN of the Log Service role.
+        :param _builtins.str status: Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+        :param _builtins.str trail_name: (String) The name of the ActionTrail Trail.
+        :param _builtins.str trail_region: (String) The regions to which the trail is applied.
         """
         pulumi.set(__self__, "event_rw", event_rw)
         pulumi.set(__self__, "id", id)
@@ -1106,25 +1120,31 @@ class GetTrailsDeprecatedActiontrailResult(dict):
     @pulumi.getter(name="eventRw")
     def event_rw(self) -> _builtins.str:
         """
-        Indicates whether the event is a read or a write event.
+        (String) Indicates whether the event is a read or a write event.
         """
         return pulumi.get(self, "event_rw")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The id of the ActionTrail Trail. It is the same as trail name.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="isOrganizationTrail")
     def is_organization_trail(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the trail is a multi-account trail.
+        """
         return pulumi.get(self, "is_organization_trail")
 
     @_builtins.property
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The name of the specified OSS bucket.
+        (String) The name of the specified OSS bucket.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -1132,20 +1152,23 @@ class GetTrailsDeprecatedActiontrailResult(dict):
     @pulumi.getter(name="ossKeyPrefix")
     def oss_key_prefix(self) -> _builtins.str:
         """
-        The prefix of the specified OSS bucket name.
+        (String) The prefix of the specified OSS bucket name.
         """
         return pulumi.get(self, "oss_key_prefix")
 
     @_builtins.property
     @pulumi.getter(name="ossWriteRoleArn")
     def oss_write_role_arn(self) -> _builtins.str:
+        """
+        (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        """
         return pulumi.get(self, "oss_write_role_arn")
 
     @_builtins.property
     @pulumi.getter(name="slsProjectArn")
     def sls_project_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service project.
+        (String) The unique ARN of the Log Service project.
         """
         return pulumi.get(self, "sls_project_arn")
 
@@ -1153,23 +1176,32 @@ class GetTrailsDeprecatedActiontrailResult(dict):
     @pulumi.getter(name="slsWriteRoleArn")
     def sls_write_role_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service role.
+        (String) The unique ARN of the Log Service role.
         """
         return pulumi.get(self, "sls_write_role_arn")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="trailName")
     def trail_name(self) -> _builtins.str:
+        """
+        (String) The name of the ActionTrail Trail.
+        """
         return pulumi.get(self, "trail_name")
 
     @_builtins.property
     @pulumi.getter(name="trailRegion")
     def trail_region(self) -> _builtins.str:
+        """
+        (String) The regions to which the trail is applied.
+        """
         return pulumi.get(self, "trail_region")
 
 
@@ -1188,11 +1220,17 @@ class GetTrailsDeprecatedTrailResult(dict):
                  trail_name: _builtins.str,
                  trail_region: _builtins.str):
         """
-        :param _builtins.str event_rw: Indicates whether the event is a read or a write event.
-        :param _builtins.str oss_bucket_name: The name of the specified OSS bucket.
-        :param _builtins.str oss_key_prefix: The prefix of the specified OSS bucket name.
-        :param _builtins.str sls_project_arn: The unique ARN of the Log Service project.
-        :param _builtins.str sls_write_role_arn: The unique ARN of the Log Service role.
+        :param _builtins.str event_rw: (String) Indicates whether the event is a read or a write event.
+        :param _builtins.str id: (String) The id of the ActionTrail Trail. It is the same as trail name.
+        :param _builtins.bool is_organization_trail: (Bool) Indicates whether the trail is a multi-account trail.
+        :param _builtins.str oss_bucket_name: (String) The name of the specified OSS bucket.
+        :param _builtins.str oss_key_prefix: (String) The prefix of the specified OSS bucket name.
+        :param _builtins.str oss_write_role_arn: (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        :param _builtins.str sls_project_arn: (String) The unique ARN of the Log Service project.
+        :param _builtins.str sls_write_role_arn: (String) The unique ARN of the Log Service role.
+        :param _builtins.str status: Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+        :param _builtins.str trail_name: (String) The name of the ActionTrail Trail.
+        :param _builtins.str trail_region: (String) The regions to which the trail is applied.
         """
         pulumi.set(__self__, "event_rw", event_rw)
         pulumi.set(__self__, "id", id)
@@ -1210,25 +1248,31 @@ class GetTrailsDeprecatedTrailResult(dict):
     @pulumi.getter(name="eventRw")
     def event_rw(self) -> _builtins.str:
         """
-        Indicates whether the event is a read or a write event.
+        (String) Indicates whether the event is a read or a write event.
         """
         return pulumi.get(self, "event_rw")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The id of the ActionTrail Trail. It is the same as trail name.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="isOrganizationTrail")
     def is_organization_trail(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the trail is a multi-account trail.
+        """
         return pulumi.get(self, "is_organization_trail")
 
     @_builtins.property
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The name of the specified OSS bucket.
+        (String) The name of the specified OSS bucket.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -1236,20 +1280,23 @@ class GetTrailsDeprecatedTrailResult(dict):
     @pulumi.getter(name="ossKeyPrefix")
     def oss_key_prefix(self) -> _builtins.str:
         """
-        The prefix of the specified OSS bucket name.
+        (String) The prefix of the specified OSS bucket name.
         """
         return pulumi.get(self, "oss_key_prefix")
 
     @_builtins.property
     @pulumi.getter(name="ossWriteRoleArn")
     def oss_write_role_arn(self) -> _builtins.str:
+        """
+        (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        """
         return pulumi.get(self, "oss_write_role_arn")
 
     @_builtins.property
     @pulumi.getter(name="slsProjectArn")
     def sls_project_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service project.
+        (String) The unique ARN of the Log Service project.
         """
         return pulumi.get(self, "sls_project_arn")
 
@@ -1257,23 +1304,32 @@ class GetTrailsDeprecatedTrailResult(dict):
     @pulumi.getter(name="slsWriteRoleArn")
     def sls_write_role_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service role.
+        (String) The unique ARN of the Log Service role.
         """
         return pulumi.get(self, "sls_write_role_arn")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="trailName")
     def trail_name(self) -> _builtins.str:
+        """
+        (String) The name of the ActionTrail Trail.
+        """
         return pulumi.get(self, "trail_name")
 
     @_builtins.property
     @pulumi.getter(name="trailRegion")
     def trail_region(self) -> _builtins.str:
+        """
+        (String) The regions to which the trail is applied.
+        """
         return pulumi.get(self, "trail_region")
 
 
@@ -1292,15 +1348,17 @@ class GetTrailsTrailResult(dict):
                  trail_name: _builtins.str,
                  trail_region: _builtins.str):
         """
-        :param _builtins.str event_rw: Indicates whether the event is a read or a write event.
-        :param _builtins.str id: The id of the ActionTrail Trail. It is the same as trail name.
-        :param _builtins.str oss_bucket_name: The name of the specified OSS bucket.
-        :param _builtins.str oss_key_prefix: The prefix of the specified OSS bucket name.
-        :param _builtins.str sls_project_arn: The unique ARN of the Log Service project.
-        :param _builtins.str sls_write_role_arn: The unique ARN of the Log Service role.
+        :param _builtins.str event_rw: (String) Indicates whether the event is a read or a write event.
+        :param _builtins.str id: (String) The id of the ActionTrail Trail. It is the same as trail name.
+        :param _builtins.bool is_organization_trail: (Bool) Indicates whether the trail is a multi-account trail.
+        :param _builtins.str oss_bucket_name: (String) The name of the specified OSS bucket.
+        :param _builtins.str oss_key_prefix: (String) The prefix of the specified OSS bucket name.
+        :param _builtins.str oss_write_role_arn: (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        :param _builtins.str sls_project_arn: (String) The unique ARN of the Log Service project.
+        :param _builtins.str sls_write_role_arn: (String) The unique ARN of the Log Service role.
         :param _builtins.str status: Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
-        :param _builtins.str trail_name: The name of the ActionTrail Trail.
-        :param _builtins.str trail_region: The regions to which the trail is applied.
+        :param _builtins.str trail_name: (String) The name of the ActionTrail Trail.
+        :param _builtins.str trail_region: (String) The regions to which the trail is applied.
         """
         pulumi.set(__self__, "event_rw", event_rw)
         pulumi.set(__self__, "id", id)
@@ -1318,7 +1376,7 @@ class GetTrailsTrailResult(dict):
     @pulumi.getter(name="eventRw")
     def event_rw(self) -> _builtins.str:
         """
-        Indicates whether the event is a read or a write event.
+        (String) Indicates whether the event is a read or a write event.
         """
         return pulumi.get(self, "event_rw")
 
@@ -1326,20 +1384,23 @@ class GetTrailsTrailResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the ActionTrail Trail. It is the same as trail name.
+        (String) The id of the ActionTrail Trail. It is the same as trail name.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="isOrganizationTrail")
     def is_organization_trail(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the trail is a multi-account trail.
+        """
         return pulumi.get(self, "is_organization_trail")
 
     @_builtins.property
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The name of the specified OSS bucket.
+        (String) The name of the specified OSS bucket.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -1347,20 +1408,23 @@ class GetTrailsTrailResult(dict):
     @pulumi.getter(name="ossKeyPrefix")
     def oss_key_prefix(self) -> _builtins.str:
         """
-        The prefix of the specified OSS bucket name.
+        (String) The prefix of the specified OSS bucket name.
         """
         return pulumi.get(self, "oss_key_prefix")
 
     @_builtins.property
     @pulumi.getter(name="ossWriteRoleArn")
     def oss_write_role_arn(self) -> _builtins.str:
+        """
+        (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        """
         return pulumi.get(self, "oss_write_role_arn")
 
     @_builtins.property
     @pulumi.getter(name="slsProjectArn")
     def sls_project_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service project.
+        (String) The unique ARN of the Log Service project.
         """
         return pulumi.get(self, "sls_project_arn")
 
@@ -1368,7 +1432,7 @@ class GetTrailsTrailResult(dict):
     @pulumi.getter(name="slsWriteRoleArn")
     def sls_write_role_arn(self) -> _builtins.str:
         """
-        The unique ARN of the Log Service role.
+        (String) The unique ARN of the Log Service role.
         """
         return pulumi.get(self, "sls_write_role_arn")
 
@@ -1384,7 +1448,7 @@ class GetTrailsTrailResult(dict):
     @pulumi.getter(name="trailName")
     def trail_name(self) -> _builtins.str:
         """
-        The name of the ActionTrail Trail.
+        (String) The name of the ActionTrail Trail.
         """
         return pulumi.get(self, "trail_name")
 
@@ -1392,7 +1456,7 @@ class GetTrailsTrailResult(dict):
     @pulumi.getter(name="trailRegion")
     def trail_region(self) -> _builtins.str:
         """
-        The regions to which the trail is applied.
+        (String) The regions to which the trail is applied.
         """
         return pulumi.get(self, "trail_region")
 

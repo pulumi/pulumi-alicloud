@@ -50,7 +50,7 @@ class NetworkArgs:
                
                - You can specify one of the following CIDR blocks or their subsets as the primary IPv4 CIDR block of the VPC: 192.168.0.0/16, 172.16.0.0/12, and 10.0.0.0/8. These CIDR blocks are standard private CIDR blocks as defined by Request for Comments (RFC) documents. The subnet mask must be 8 to 28 bits in length.
                - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of the VPC.
-        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         :param pulumi.Input[_builtins.str] description: The new description of the VPC.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] dns_hostname_status: Whether to enable the DNS hostname feature. Valid values: `ENABLED`, `DISABLED`.
@@ -72,16 +72,18 @@ class NetworkArgs:
                
                > **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VPC in the specified region. Valid values:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to move the resource.
                
                > **NOTE:**   You can use resource groups to facilitate resource grouping and permission management for an Alibaba Cloud. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
-        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
         :param pulumi.Input[_builtins.str] system_route_table_description: The description of the route table.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] system_route_table_name: The name of the route table.
                The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         :param pulumi.Input[_builtins.bool] system_route_table_route_propagation_enable: Whether the system route table receives propagation routes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of Vpc.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_cidrs: A list of user CIDRs. Up to `3` CIDR blocks can be specified.
@@ -173,7 +175,7 @@ class NetworkArgs:
     @_utilities.deprecated("""Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.""")
     def classic_link_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         """
         return pulumi.get(self, "classic_link_enabled")
 
@@ -319,7 +321,7 @@ class NetworkArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+        . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -346,7 +348,7 @@ class NetworkArgs:
     @_utilities.deprecated("""Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.""")
     def secondary_cidr_blocks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
         """
         return pulumi.get(self, "secondary_cidr_blocks")
 
@@ -359,7 +361,7 @@ class NetworkArgs:
     @_utilities.deprecated("""Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_mask` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.""")
     def secondary_cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+        Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
         """
         return pulumi.get(self, "secondary_cidr_mask")
 
@@ -386,6 +388,8 @@ class NetworkArgs:
         """
         The name of the route table.
         The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+
+        > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         """
         return pulumi.get(self, "system_route_table_name")
 
@@ -484,8 +488,8 @@ class _NetworkState:
                
                - You can specify one of the following CIDR blocks or their subsets as the primary IPv4 CIDR block of the VPC: 192.168.0.0/16, 172.16.0.0/12, and 10.0.0.0/8. These CIDR blocks are standard private CIDR blocks as defined by Request for Comments (RFC) documents. The subnet mask must be 8 to 28 bits in length.
                - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of the VPC.
-        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VPC.
+        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VPC.
         :param pulumi.Input[_builtins.str] description: The new description of the VPC.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] dns_hostname_status: Whether to enable the DNS hostname feature. Valid values: `ENABLED`, `DISABLED`.
@@ -508,21 +512,23 @@ class _NetworkState:
                
                > **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VPC in the specified region. Valid values:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the VPC is located.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the VPC is located.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to move the resource.
                
                > **NOTE:**   You can use resource groups to facilitate resource grouping and permission management for an Alibaba Cloud. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
-        :param pulumi.Input[_builtins.str] route_table_id: The ID of the system route table.
-        :param pulumi.Input[_builtins.str] router_id: The ID of the VRouter.
-        :param pulumi.Input[_builtins.str] router_table_id: . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
-        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
-        :param pulumi.Input[_builtins.str] status: The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+        :param pulumi.Input[_builtins.str] route_table_id: (String) The ID of the system route table.
+        :param pulumi.Input[_builtins.str] router_id: (String) The ID of the VRouter.
+        :param pulumi.Input[_builtins.str] router_table_id: . Field `router_table_id` has been deprecated from provider version 1.227.1. New field `route_table_id` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
         :param pulumi.Input[_builtins.str] system_route_table_description: The description of the route table.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] system_route_table_name: The name of the route table.
                The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         :param pulumi.Input[_builtins.bool] system_route_table_route_propagation_enable: Whether the system route table receives propagation routes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of Vpc.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_cidrs: A list of user CIDRs. Up to `3` CIDR blocks can be specified.
@@ -631,7 +637,7 @@ class _NetworkState:
     @_utilities.deprecated("""Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.""")
     def classic_link_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         """
         return pulumi.get(self, "classic_link_enabled")
 
@@ -643,7 +649,7 @@ class _NetworkState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the VPC.
+        (String) The creation time of the VPC.
         """
         return pulumi.get(self, "create_time")
 
@@ -801,7 +807,7 @@ class _NetworkState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+        . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -813,7 +819,7 @@ class _NetworkState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the VPC is located.
+        (String) The ID of the region where the VPC is located.
         """
         return pulumi.get(self, "region_id")
 
@@ -839,7 +845,7 @@ class _NetworkState:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the system route table.
+        (String) The ID of the system route table.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -851,7 +857,7 @@ class _NetworkState:
     @pulumi.getter(name="routerId")
     def router_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VRouter.
+        (String) The ID of the VRouter.
         """
         return pulumi.get(self, "router_id")
 
@@ -864,7 +870,7 @@ class _NetworkState:
     @_utilities.deprecated("""Field 'router_table_id' has been deprecated since provider version 1.221.0. New field 'route_table_id' instead.""")
     def router_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
+        . Field `router_table_id` has been deprecated from provider version 1.227.1. New field `route_table_id` instead.
         """
         return pulumi.get(self, "router_table_id")
 
@@ -877,7 +883,7 @@ class _NetworkState:
     @_utilities.deprecated("""Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.""")
     def secondary_cidr_blocks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
         """
         return pulumi.get(self, "secondary_cidr_blocks")
 
@@ -890,7 +896,7 @@ class _NetworkState:
     @_utilities.deprecated("""Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_mask` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.""")
     def secondary_cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+        Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
         """
         return pulumi.get(self, "secondary_cidr_mask")
 
@@ -902,7 +908,7 @@ class _NetworkState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+        (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
         """
         return pulumi.get(self, "status")
 
@@ -929,6 +935,8 @@ class _NetworkState:
         """
         The name of the route table.
         The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+
+        > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         """
         return pulumi.get(self, "system_route_table_name")
 
@@ -1069,7 +1077,7 @@ class Network(pulumi.CustomResource):
                
                - You can specify one of the following CIDR blocks or their subsets as the primary IPv4 CIDR block of the VPC: 192.168.0.0/16, 172.16.0.0/12, and 10.0.0.0/8. These CIDR blocks are standard private CIDR blocks as defined by Request for Comments (RFC) documents. The subnet mask must be 8 to 28 bits in length.
                - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of the VPC.
-        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         :param pulumi.Input[_builtins.str] description: The new description of the VPC.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] dns_hostname_status: Whether to enable the DNS hostname feature. Valid values: `ENABLED`, `DISABLED`.
@@ -1091,16 +1099,18 @@ class Network(pulumi.CustomResource):
                
                > **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VPC in the specified region. Valid values:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to move the resource.
                
                > **NOTE:**   You can use resource groups to facilitate resource grouping and permission management for an Alibaba Cloud. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
-        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
         :param pulumi.Input[_builtins.str] system_route_table_description: The description of the route table.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] system_route_table_name: The name of the route table.
                The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         :param pulumi.Input[_builtins.bool] system_route_table_route_propagation_enable: Whether the system route table receives propagation routes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of Vpc.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_cidrs: A list of user CIDRs. Up to `3` CIDR blocks can be specified.
@@ -1286,8 +1296,8 @@ class Network(pulumi.CustomResource):
                
                - You can specify one of the following CIDR blocks or their subsets as the primary IPv4 CIDR block of the VPC: 192.168.0.0/16, 172.16.0.0/12, and 10.0.0.0/8. These CIDR blocks are standard private CIDR blocks as defined by Request for Comments (RFC) documents. The subnet mask must be 8 to 28 bits in length.
                - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of the VPC.
-        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VPC.
+        :param pulumi.Input[_builtins.bool] classic_link_enabled: The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VPC.
         :param pulumi.Input[_builtins.str] description: The new description of the VPC.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] dns_hostname_status: Whether to enable the DNS hostname feature. Valid values: `ENABLED`, `DISABLED`.
@@ -1310,21 +1320,23 @@ class Network(pulumi.CustomResource):
                
                > **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VPC in the specified region. Valid values:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the VPC is located.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the VPC is located.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to move the resource.
                
                > **NOTE:**   You can use resource groups to facilitate resource grouping and permission management for an Alibaba Cloud. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
-        :param pulumi.Input[_builtins.str] route_table_id: The ID of the system route table.
-        :param pulumi.Input[_builtins.str] router_id: The ID of the VRouter.
-        :param pulumi.Input[_builtins.str] router_table_id: . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
-        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
-        :param pulumi.Input[_builtins.str] status: The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+        :param pulumi.Input[_builtins.str] route_table_id: (String) The ID of the system route table.
+        :param pulumi.Input[_builtins.str] router_id: (String) The ID of the VRouter.
+        :param pulumi.Input[_builtins.str] router_table_id: . Field `router_table_id` has been deprecated from provider version 1.227.1. New field `route_table_id` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        :param pulumi.Input[_builtins.int] secondary_cidr_mask: Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
         :param pulumi.Input[_builtins.str] system_route_table_description: The description of the route table.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] system_route_table_name: The name of the route table.
                The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         :param pulumi.Input[_builtins.bool] system_route_table_route_propagation_enable: Whether the system route table receives propagation routes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of Vpc.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_cidrs: A list of user CIDRs. Up to `3` CIDR blocks can be specified.
@@ -1448,7 +1460,7 @@ class Network(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.""")
     def classic_link_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+        The status of ClassicLink function. Field `classic_link_enabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         """
         return pulumi.get(self, "classic_link_enabled")
 
@@ -1456,7 +1468,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the VPC.
+        (String) The creation time of the VPC.
         """
         return pulumi.get(self, "create_time")
 
@@ -1566,7 +1578,7 @@ class Network(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+        . Field `name` has been deprecated from provider version 1.119.0. New field `vpc_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1574,7 +1586,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the VPC is located.
+        (String) The ID of the region where the VPC is located.
         """
         return pulumi.get(self, "region_id")
 
@@ -1592,7 +1604,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the system route table.
+        (String) The ID of the system route table.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -1600,7 +1612,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="routerId")
     def router_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the VRouter.
+        (String) The ID of the VRouter.
         """
         return pulumi.get(self, "router_id")
 
@@ -1609,7 +1621,7 @@ class Network(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'router_table_id' has been deprecated since provider version 1.221.0. New field 'route_table_id' instead.""")
     def router_table_id(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
+        . Field `router_table_id` has been deprecated from provider version 1.227.1. New field `route_table_id` instead.
         """
         return pulumi.get(self, "router_table_id")
 
@@ -1618,7 +1630,7 @@ class Network(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.""")
     def secondary_cidr_blocks(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+        Field `secondary_cidr_blocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `vpc.Ipv4CidrBlock`. `secondary_cidr_blocks` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.
         """
         return pulumi.get(self, "secondary_cidr_blocks")
 
@@ -1627,7 +1639,7 @@ class Network(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondary_cidr_mask` attributes and `vpc.Ipv4CidrBlock` resource cannot be used at the same time.""")
     def secondary_cidr_mask(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+        Field `secondary_cidr_mask` has been deprecated from provider version 1.248.0. New resource `vpc.Ipv4CidrBlock` instead.
         """
         return pulumi.get(self, "secondary_cidr_mask")
 
@@ -1635,13 +1647,13 @@ class Network(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+        (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="systemRouteTableDescription")
-    def system_route_table_description(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def system_route_table_description(self) -> pulumi.Output[_builtins.str]:
         """
         The description of the route table.
         The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
@@ -1650,10 +1662,12 @@ class Network(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="systemRouteTableName")
-    def system_route_table_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def system_route_table_name(self) -> pulumi.Output[_builtins.str]:
         """
         The name of the route table.
         The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+
+        > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
         """
         return pulumi.get(self, "system_route_table_name")
 

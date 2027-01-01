@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available since 1.37.0+.
+ * > **NOTE:** Available since v1.37.0.
  *
  * ## Example Usage
  *
@@ -114,7 +114,7 @@ export interface GetSnatEntriesArgs {
  */
 export interface GetSnatEntriesResult {
     /**
-     * A list of Snat Entries. Each element contains the following attributes:
+     * A list of Snat Entries.
      */
     readonly entries: outputs.vpc.GetSnatEntriesEntry[];
     /**
@@ -122,41 +122,41 @@ export interface GetSnatEntriesResult {
      */
     readonly id: string;
     /**
-     * (Optional) A list of Snat Entries IDs.
+     * (Optional, List) A list of Snat Entries IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Snat Entries names.
+     * (List) A list of Snat Entries names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of snat entry.
+     * (String) The name of snat entry.
      */
     readonly snatEntryName?: string;
     /**
-     * The public IP of the Snat Entry.
+     * (String) The public IP of the Snat Entry.
      */
     readonly snatIp?: string;
     readonly snatTableId: string;
     /**
-     * The source CIDR block of the Snat Entry.
+     * (String) The source CIDR block of the Snat Entry.
      */
     readonly sourceCidr?: string;
     /**
-     * The source vswitch ID.
+     * (String) The source vswitch ID.
      */
     readonly sourceVswitchId?: string;
     /**
-     * The status of the Snat Entry.
+     * (String) The status of the Snat Entry.
      */
     readonly status?: string;
 }
 /**
  * This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available since 1.37.0+.
+ * > **NOTE:** Available since v1.37.0.
  *
  * ## Example Usage
  *

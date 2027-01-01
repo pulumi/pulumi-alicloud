@@ -82,23 +82,23 @@ type GetUdmSnapshotsArgs struct {
 
 // A collection of values returned by getUdmSnapshots.
 type GetUdmSnapshotsResult struct {
-	// Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+	// (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
 	DiskId  *string `pulumi:"diskId"`
 	EndTime int     `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Udm Snapshot IDs.
+	// (List) A list of Udm Snapshot IDs.
 	Ids []string `pulumi:"ids"`
-	// ECS instance ID
+	// (String) ECS instance ID
 	InstanceId string `pulumi:"instanceId"`
-	// The ID of the backup job that creates the snapshot.
+	// (String) The ID of the backup job that creates the snapshot.
 	JobId      *string `pulumi:"jobId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Udm Snapshot Entries. Each element contains the following attributes:
+	// A list of Udm Snapshot Entries.
 	Snapshots []GetUdmSnapshotsSnapshot `pulumi:"snapshots"`
-	// Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+	// (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
 	SourceType string `pulumi:"sourceType"`
-	// Start Time
+	// (Int) Start Time
 	StartTime int `pulumi:"startTime"`
 }
 
@@ -146,7 +146,7 @@ func (o GetUdmSnapshotsResultOutput) ToGetUdmSnapshotsResultOutputWithContext(ct
 	return o
 }
 
-// Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+// (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
 func (o GetUdmSnapshotsResultOutput) DiskId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) *string { return v.DiskId }).(pulumi.StringPtrOutput)
 }
@@ -160,17 +160,17 @@ func (o GetUdmSnapshotsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Udm Snapshot IDs.
+// (List) A list of Udm Snapshot IDs.
 func (o GetUdmSnapshotsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// ECS instance ID
+// (String) ECS instance ID
 func (o GetUdmSnapshotsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the backup job that creates the snapshot.
+// (String) The ID of the backup job that creates the snapshot.
 func (o GetUdmSnapshotsResultOutput) JobId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) *string { return v.JobId }).(pulumi.StringPtrOutput)
 }
@@ -179,17 +179,17 @@ func (o GetUdmSnapshotsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Udm Snapshot Entries. Each element contains the following attributes:
+// A list of Udm Snapshot Entries.
 func (o GetUdmSnapshotsResultOutput) Snapshots() GetUdmSnapshotsSnapshotArrayOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) []GetUdmSnapshotsSnapshot { return v.Snapshots }).(GetUdmSnapshotsSnapshotArrayOutput)
 }
 
-// Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+// (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
 func (o GetUdmSnapshotsResultOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// Start Time
+// (Int) Start Time
 func (o GetUdmSnapshotsResultOutput) StartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsResult) int { return v.StartTime }).(pulumi.IntOutput)
 }

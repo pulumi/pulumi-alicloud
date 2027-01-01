@@ -152,9 +152,9 @@ type BasicThreshold struct {
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// The IP address of the public IP address asset.
 	InternetIp pulumi.StringOutput `pulumi:"internetIp"`
-	// Maximum flow cleaning threshold. Unit: Mbps.
+	// (Int) Maximum flow cleaning threshold. Unit: Mbps.
 	MaxBps pulumi.IntOutput `pulumi:"maxBps"`
-	// The maximum number of messages cleaning threshold. Unit: pps.
+	// (Int) The maximum number of messages cleaning threshold. Unit: pps.
 	MaxPps pulumi.IntOutput `pulumi:"maxPps"`
 	// The current message number cleaning threshold. Unit: pps.
 	Pps pulumi.IntOutput `pulumi:"pps"`
@@ -213,9 +213,9 @@ type basicThresholdState struct {
 	InstanceType *string `pulumi:"instanceType"`
 	// The IP address of the public IP address asset.
 	InternetIp *string `pulumi:"internetIp"`
-	// Maximum flow cleaning threshold. Unit: Mbps.
+	// (Int) Maximum flow cleaning threshold. Unit: Mbps.
 	MaxBps *int `pulumi:"maxBps"`
-	// The maximum number of messages cleaning threshold. Unit: pps.
+	// (Int) The maximum number of messages cleaning threshold. Unit: pps.
 	MaxPps *int `pulumi:"maxPps"`
 	// The current message number cleaning threshold. Unit: pps.
 	Pps *int `pulumi:"pps"`
@@ -230,9 +230,9 @@ type BasicThresholdState struct {
 	InstanceType pulumi.StringPtrInput
 	// The IP address of the public IP address asset.
 	InternetIp pulumi.StringPtrInput
-	// Maximum flow cleaning threshold. Unit: Mbps.
+	// (Int) Maximum flow cleaning threshold. Unit: Mbps.
 	MaxBps pulumi.IntPtrInput
-	// The maximum number of messages cleaning threshold. Unit: pps.
+	// (Int) The maximum number of messages cleaning threshold. Unit: pps.
 	MaxPps pulumi.IntPtrInput
 	// The current message number cleaning threshold. Unit: pps.
 	Pps pulumi.IntPtrInput
@@ -382,12 +382,12 @@ func (o BasicThresholdOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicThreshold) pulumi.StringOutput { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// Maximum flow cleaning threshold. Unit: Mbps.
+// (Int) Maximum flow cleaning threshold. Unit: Mbps.
 func (o BasicThresholdOutput) MaxBps() pulumi.IntOutput {
 	return o.ApplyT(func(v *BasicThreshold) pulumi.IntOutput { return v.MaxBps }).(pulumi.IntOutput)
 }
 
-// The maximum number of messages cleaning threshold. Unit: pps.
+// (Int) The maximum number of messages cleaning threshold. Unit: pps.
 func (o BasicThresholdOutput) MaxPps() pulumi.IntOutput {
 	return o.ApplyT(func(v *BasicThreshold) pulumi.IntOutput { return v.MaxPps }).(pulumi.IntOutput)
 }

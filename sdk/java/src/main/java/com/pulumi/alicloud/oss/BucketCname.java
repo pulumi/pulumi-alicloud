@@ -66,7 +66,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultZaWJfG = new BucketCnameToken("defaultZaWJfG", BucketCnameTokenArgs.builder()
  *             .bucket(createBucket.bucket())
- *             .domain("tftestacc.com")
+ *             .domain("tf-example-acc.com")
  *             .build());
  * 
  *         var defaultnHqm5p = new AlidnsRecord("defaultnHqm5p", AlidnsRecordArgs.builder()
@@ -74,7 +74,7 @@ import javax.annotation.Nullable;
  *             .line("default")
  *             .rr("_dnsauth")
  *             .type("TXT")
- *             .domainName("tftestacc.com")
+ *             .domainName("tf-example-acc.com")
  *             .priority(1)
  *             .value(defaultZaWJfG.token())
  *             .ttl(600)
@@ -188,14 +188,14 @@ public class BucketCname extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.previousCertId);
     }
     /**
-     * Cname status
+     * (String) Certificate Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Cname status
+     * @return (String) Certificate Status
      * 
      */
     public Output<String> status() {

@@ -13,7 +13,13 @@ namespace Pulumi.AliCloud.Oss.Outputs
     [OutputType]
     public sealed class GetTablesTableDefinedColumnResult
     {
+        /// <summary>
+        /// (String) Name for defined column.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        /// </summary>
         public readonly string Type;
 
         [OutputConstructor]

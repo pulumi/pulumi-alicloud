@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetAdConnectorOfficeSitesSiteAdConnectorResult
     {
         /// <summary>
-        /// AD Connector across Zones, Its Connection Addresses.
+        /// (String) AD Connector across Zones, Its Connection Addresses.
         /// </summary>
         public readonly string AdConnectorAddress;
         /// <summary>
-        /// AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+        /// (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
         /// </summary>
         public readonly string ConnectorStatus;
         /// <summary>
-        /// AD Connector Mount of the Card ID.
+        /// (String) AD Connector Mount of the Card ID.
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
-        /// AD Connector in the Network Corresponding to the ID of the vSwitch in.
+        /// (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
         /// </summary>
         public readonly string VswitchId;
 

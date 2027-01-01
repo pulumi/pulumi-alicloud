@@ -84,11 +84,11 @@ export interface GetDomainsArgs {
 export interface GetDomainsResult {
     readonly backend?: string;
     /**
-     * The name of the domain.
+     * (String) The name of the domain.
      */
     readonly domain?: string;
     /**
-     * A list of Domain Entries. Each element contains the following attributes:
+     * A list of Domain Entries.
      */
     readonly domains: outputs.wafv3.GetDomainsDomain[];
     readonly enableDetails?: boolean;

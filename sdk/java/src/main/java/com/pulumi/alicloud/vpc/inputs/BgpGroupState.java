@@ -146,14 +146,14 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Region ID of the BGP group.
+     * (String) The Region ID of the BGP group.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The Region ID of the BGP group.
+     * @return (String) The Region ID of the BGP group.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -161,14 +161,14 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum number of routes supported by a BGP peer. Default value: 110.
+     * The maximum number of routes supported by a BGP peer. Default value: `110`.
      * 
      */
     @Import(name="routeLimit")
     private @Nullable Output<Integer> routeLimit;
 
     /**
-     * @return The maximum number of routes supported by a BGP peer. Default value: 110.
+     * @return The maximum number of routes supported by a BGP peer. Default value: `110`.
      * 
      */
     public Optional<Output<Integer>> routeLimit() {
@@ -191,14 +191,14 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -417,7 +417,7 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The Region ID of the BGP group.
+         * @param regionId (String) The Region ID of the BGP group.
          * 
          * @return builder
          * 
@@ -428,7 +428,7 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The Region ID of the BGP group.
+         * @param regionId (String) The Region ID of the BGP group.
          * 
          * @return builder
          * 
@@ -438,7 +438,7 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: 110.
+         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: `110`.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: 110.
+         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: `110`.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class BgpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

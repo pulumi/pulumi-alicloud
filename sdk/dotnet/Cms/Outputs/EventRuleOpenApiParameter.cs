@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string? Action;
         /// <summary>
-        /// (Available since v1.211.1) The ARN of the API operation.
+        /// (String, Available since v1.211.1) The ARN of the API operation.
         /// </summary>
         public readonly string? Arn;
         /// <summary>

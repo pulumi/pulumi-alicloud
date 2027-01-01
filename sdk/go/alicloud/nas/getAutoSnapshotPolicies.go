@@ -13,7 +13,7 @@ import (
 
 // This data source provides Auto Snapshot Policies available to the user.
 //
-// > **NOTE**: Available in v1.153.0+.
+// > **NOTE:** Available since v1.153.0+.
 //
 // ## Example Usage
 //
@@ -71,12 +71,12 @@ type GetAutoSnapshotPoliciesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Auto Snapshot Policy names.
+	// (List) A list of Auto Snapshot Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Auto Snapshot Policies. Each element contains the following attributes:
+	// A list of Auto Snapshot Policies.
 	Policies []GetAutoSnapshotPoliciesPolicy `pulumi:"policies"`
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status *string `pulumi:"status"`
 }
 
@@ -129,7 +129,7 @@ func (o GetAutoSnapshotPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Auto Snapshot Policy names.
+// (List) A list of Auto Snapshot Policy names.
 func (o GetAutoSnapshotPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -138,12 +138,12 @@ func (o GetAutoSnapshotPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Auto Snapshot Policies. Each element contains the following attributes:
+// A list of Auto Snapshot Policies.
 func (o GetAutoSnapshotPoliciesResultOutput) Policies() GetAutoSnapshotPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) []GetAutoSnapshotPoliciesPolicy { return v.Policies }).(GetAutoSnapshotPoliciesPolicyArrayOutput)
 }
 
-// The status of the automatic snapshot policy.
+// (String) The status of the automatic snapshot policy.
 func (o GetAutoSnapshotPoliciesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

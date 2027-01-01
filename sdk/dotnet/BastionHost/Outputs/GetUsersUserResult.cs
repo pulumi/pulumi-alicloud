@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetUsersUserResult
     {
         /// <summary>
-        /// Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+        /// (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
         /// </summary>
         public readonly string Comment;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// Specify the New User's Mailbox.
+        /// (String) Specify the New User's Mailbox.
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The ID of the User.
+        /// (String) The ID of the User.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string Mobile;
         /// <summary>
-        /// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+        /// (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
         /// </summary>
         public readonly string MobileCountryCode;
         /// <summary>
-        /// Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+        /// Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
         /// </summary>
         public readonly string Source;
         /// <summary>
@@ -50,11 +50,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string SourceUserId;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The User ID.
+        /// (String) The User ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>

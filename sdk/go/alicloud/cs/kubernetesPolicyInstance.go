@@ -230,11 +230,11 @@ import (
 type KubernetesPolicyInstance struct {
 	pulumi.CustomResourceState
 
-	// Policy Governance Implementation Actions
+	// Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
 	Action pulumi.StringOutput `pulumi:"action"`
 	// Target cluster ID
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// Rule Instance Name
+	// (String) Rule Instance Name
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
 	// Limits the namespace of the policy implementation. Empty indicates all namespaces.
 	Namespaces pulumi.StringArrayOutput `pulumi:"namespaces"`
@@ -280,11 +280,11 @@ func GetKubernetesPolicyInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KubernetesPolicyInstance resources.
 type kubernetesPolicyInstanceState struct {
-	// Policy Governance Implementation Actions
+	// Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
 	Action *string `pulumi:"action"`
 	// Target cluster ID
 	ClusterId *string `pulumi:"clusterId"`
-	// Rule Instance Name
+	// (String) Rule Instance Name
 	InstanceName *string `pulumi:"instanceName"`
 	// Limits the namespace of the policy implementation. Empty indicates all namespaces.
 	Namespaces []string `pulumi:"namespaces"`
@@ -295,11 +295,11 @@ type kubernetesPolicyInstanceState struct {
 }
 
 type KubernetesPolicyInstanceState struct {
-	// Policy Governance Implementation Actions
+	// Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
 	Action pulumi.StringPtrInput
 	// Target cluster ID
 	ClusterId pulumi.StringPtrInput
-	// Rule Instance Name
+	// (String) Rule Instance Name
 	InstanceName pulumi.StringPtrInput
 	// Limits the namespace of the policy implementation. Empty indicates all namespaces.
 	Namespaces pulumi.StringArrayInput
@@ -320,7 +320,7 @@ func KubernetesPolicyInstanceExists(ctx *pulumi.Context,
 }
 
 type kubernetesPolicyInstanceArgs struct {
-	// Policy Governance Implementation Actions
+	// Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
 	Action *string `pulumi:"action"`
 	// Target cluster ID
 	ClusterId string `pulumi:"clusterId"`
@@ -334,7 +334,7 @@ type kubernetesPolicyInstanceArgs struct {
 
 // The set of arguments for constructing a KubernetesPolicyInstance resource.
 type KubernetesPolicyInstanceArgs struct {
-	// Policy Governance Implementation Actions
+	// Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
 	Action pulumi.StringPtrInput
 	// Target cluster ID
 	ClusterId pulumi.StringInput
@@ -433,7 +433,7 @@ func (o KubernetesPolicyInstanceOutput) ToKubernetesPolicyInstanceOutputWithCont
 	return o
 }
 
-// Policy Governance Implementation Actions
+// Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
 func (o KubernetesPolicyInstanceOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesPolicyInstance) pulumi.StringOutput { return v.Action }).(pulumi.StringOutput)
 }
@@ -443,7 +443,7 @@ func (o KubernetesPolicyInstanceOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesPolicyInstance) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// Rule Instance Name
+// (String) Rule Instance Name
 func (o KubernetesPolicyInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesPolicyInstance) pulumi.StringOutput { return v.InstanceName }).(pulumi.StringOutput)
 }

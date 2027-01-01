@@ -124,13 +124,14 @@ type ProtocolMountTarget struct {
 	pulumi.CustomResourceState
 
 	// The permission group name.
-	// Default value: DEFAULT_VPC_GROUP_NAME
+	// Default value: `DEFAULT_VPC_GROUP_NAME`
 	AccessGroupName pulumi.StringOutput `pulumi:"accessGroupName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the protocol service mount target. Display as the export directory name in the console.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -139,13 +140,14 @@ type ProtocolMountTarget struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// Protocol Service Mount Target ID
+	// (String) Protocol Service Mount Target ID
 	ExportId pulumi.StringOutput `pulumi:"exportId"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
 	// The ID of the Fileset to be mounted.
 	//
 	// Limitations:
+	//
 	// - The Fileset must already exist.
 	// - A Fileset allows only one export directory to be created.
 	// - Fileset and Path can and must specify only one.
@@ -153,18 +155,20 @@ type ProtocolMountTarget struct {
 	// The path of the CPFS directory to be mounted.
 	//
 	// Limitations:
+	//
 	// - The directory must be an existing directory on the CPFS.
 	// - Only one export is allowed for the same directory.
 	// - Fileset and Path can and must specify only one.
 	//
 	// Format:
+	//
 	// - 1~1024 characters in length.
 	// - Use UTF-8 encoding.
 	// - Must start and end with a forward slash (/) and root directory is/.
 	Path pulumi.StringOutput `pulumi:"path"`
 	// Protocol Service ID
 	ProtocolServiceId pulumi.StringOutput `pulumi:"protocolServiceId"`
-	// Status
+	// (String) Status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The VPC ID of the protocol service mount point.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
@@ -212,13 +216,14 @@ func GetProtocolMountTarget(ctx *pulumi.Context,
 // Input properties used for looking up and filtering ProtocolMountTarget resources.
 type protocolMountTargetState struct {
 	// The permission group name.
-	// Default value: DEFAULT_VPC_GROUP_NAME
+	// Default value: `DEFAULT_VPC_GROUP_NAME`
 	AccessGroupName *string `pulumi:"accessGroupName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the protocol service mount target. Display as the export directory name in the console.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -227,13 +232,14 @@ type protocolMountTargetState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	DryRun *bool `pulumi:"dryRun"`
-	// Protocol Service Mount Target ID
+	// (String) Protocol Service Mount Target ID
 	ExportId *string `pulumi:"exportId"`
 	// The ID of the file system.
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The ID of the Fileset to be mounted.
 	//
 	// Limitations:
+	//
 	// - The Fileset must already exist.
 	// - A Fileset allows only one export directory to be created.
 	// - Fileset and Path can and must specify only one.
@@ -241,18 +247,20 @@ type protocolMountTargetState struct {
 	// The path of the CPFS directory to be mounted.
 	//
 	// Limitations:
+	//
 	// - The directory must be an existing directory on the CPFS.
 	// - Only one export is allowed for the same directory.
 	// - Fileset and Path can and must specify only one.
 	//
 	// Format:
+	//
 	// - 1~1024 characters in length.
 	// - Use UTF-8 encoding.
 	// - Must start and end with a forward slash (/) and root directory is/.
 	Path *string `pulumi:"path"`
 	// Protocol Service ID
 	ProtocolServiceId *string `pulumi:"protocolServiceId"`
-	// Status
+	// (String) Status
 	Status *string `pulumi:"status"`
 	// The VPC ID of the protocol service mount point.
 	VpcId *string `pulumi:"vpcId"`
@@ -265,13 +273,14 @@ type protocolMountTargetState struct {
 
 type ProtocolMountTargetState struct {
 	// The permission group name.
-	// Default value: DEFAULT_VPC_GROUP_NAME
+	// Default value: `DEFAULT_VPC_GROUP_NAME`
 	AccessGroupName pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Description of the protocol service mount target. Display as the export directory name in the console.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -280,13 +289,14 @@ type ProtocolMountTargetState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	DryRun pulumi.BoolPtrInput
-	// Protocol Service Mount Target ID
+	// (String) Protocol Service Mount Target ID
 	ExportId pulumi.StringPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringPtrInput
 	// The ID of the Fileset to be mounted.
 	//
 	// Limitations:
+	//
 	// - The Fileset must already exist.
 	// - A Fileset allows only one export directory to be created.
 	// - Fileset and Path can and must specify only one.
@@ -294,18 +304,20 @@ type ProtocolMountTargetState struct {
 	// The path of the CPFS directory to be mounted.
 	//
 	// Limitations:
+	//
 	// - The directory must be an existing directory on the CPFS.
 	// - Only one export is allowed for the same directory.
 	// - Fileset and Path can and must specify only one.
 	//
 	// Format:
+	//
 	// - 1~1024 characters in length.
 	// - Use UTF-8 encoding.
 	// - Must start and end with a forward slash (/) and root directory is/.
 	Path pulumi.StringPtrInput
 	// Protocol Service ID
 	ProtocolServiceId pulumi.StringPtrInput
-	// Status
+	// (String) Status
 	Status pulumi.StringPtrInput
 	// The VPC ID of the protocol service mount point.
 	VpcId pulumi.StringPtrInput
@@ -328,11 +340,12 @@ func ProtocolMountTargetExists(ctx *pulumi.Context,
 
 type protocolMountTargetArgs struct {
 	// The permission group name.
-	// Default value: DEFAULT_VPC_GROUP_NAME
+	// Default value: `DEFAULT_VPC_GROUP_NAME`
 	AccessGroupName *string `pulumi:"accessGroupName"`
 	// Description of the protocol service mount target. Display as the export directory name in the console.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -346,6 +359,7 @@ type protocolMountTargetArgs struct {
 	// The ID of the Fileset to be mounted.
 	//
 	// Limitations:
+	//
 	// - The Fileset must already exist.
 	// - A Fileset allows only one export directory to be created.
 	// - Fileset and Path can and must specify only one.
@@ -353,11 +367,13 @@ type protocolMountTargetArgs struct {
 	// The path of the CPFS directory to be mounted.
 	//
 	// Limitations:
+	//
 	// - The directory must be an existing directory on the CPFS.
 	// - Only one export is allowed for the same directory.
 	// - Fileset and Path can and must specify only one.
 	//
 	// Format:
+	//
 	// - 1~1024 characters in length.
 	// - Use UTF-8 encoding.
 	// - Must start and end with a forward slash (/) and root directory is/.
@@ -376,11 +392,12 @@ type protocolMountTargetArgs struct {
 // The set of arguments for constructing a ProtocolMountTarget resource.
 type ProtocolMountTargetArgs struct {
 	// The permission group name.
-	// Default value: DEFAULT_VPC_GROUP_NAME
+	// Default value: `DEFAULT_VPC_GROUP_NAME`
 	AccessGroupName pulumi.StringPtrInput
 	// Description of the protocol service mount target. Display as the export directory name in the console.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -394,6 +411,7 @@ type ProtocolMountTargetArgs struct {
 	// The ID of the Fileset to be mounted.
 	//
 	// Limitations:
+	//
 	// - The Fileset must already exist.
 	// - A Fileset allows only one export directory to be created.
 	// - Fileset and Path can and must specify only one.
@@ -401,11 +419,13 @@ type ProtocolMountTargetArgs struct {
 	// The path of the CPFS directory to be mounted.
 	//
 	// Limitations:
+	//
 	// - The directory must be an existing directory on the CPFS.
 	// - Only one export is allowed for the same directory.
 	// - Fileset and Path can and must specify only one.
 	//
 	// Format:
+	//
 	// - 1~1024 characters in length.
 	// - Use UTF-8 encoding.
 	// - Must start and end with a forward slash (/) and root directory is/.
@@ -509,12 +529,12 @@ func (o ProtocolMountTargetOutput) ToProtocolMountTargetOutputWithContext(ctx co
 }
 
 // The permission group name.
-// Default value: DEFAULT_VPC_GROUP_NAME
+// Default value: `DEFAULT_VPC_GROUP_NAME`
 func (o ProtocolMountTargetOutput) AccessGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolMountTarget) pulumi.StringOutput { return v.AccessGroupName }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ProtocolMountTargetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolMountTarget) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -522,6 +542,7 @@ func (o ProtocolMountTargetOutput) CreateTime() pulumi.StringOutput {
 // Description of the protocol service mount target. Display as the export directory name in the console.
 //
 // Limitations:
+//
 // - Length is 2~128 English or Chinese characters.
 // - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
 // - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -536,7 +557,7 @@ func (o ProtocolMountTargetOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ProtocolMountTarget) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// Protocol Service Mount Target ID
+// (String) Protocol Service Mount Target ID
 func (o ProtocolMountTargetOutput) ExportId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolMountTarget) pulumi.StringOutput { return v.ExportId }).(pulumi.StringOutput)
 }
@@ -549,6 +570,7 @@ func (o ProtocolMountTargetOutput) FileSystemId() pulumi.StringOutput {
 // The ID of the Fileset to be mounted.
 //
 // Limitations:
+//
 // - The Fileset must already exist.
 // - A Fileset allows only one export directory to be created.
 // - Fileset and Path can and must specify only one.
@@ -559,11 +581,13 @@ func (o ProtocolMountTargetOutput) FsetId() pulumi.StringPtrOutput {
 // The path of the CPFS directory to be mounted.
 //
 // Limitations:
+//
 // - The directory must be an existing directory on the CPFS.
 // - Only one export is allowed for the same directory.
 // - Fileset and Path can and must specify only one.
 //
 // Format:
+//
 // - 1~1024 characters in length.
 // - Use UTF-8 encoding.
 // - Must start and end with a forward slash (/) and root directory is/.
@@ -576,7 +600,7 @@ func (o ProtocolMountTargetOutput) ProtocolServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolMountTarget) pulumi.StringOutput { return v.ProtocolServiceId }).(pulumi.StringOutput)
 }
 
-// Status
+// (String) Status
 func (o ProtocolMountTargetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolMountTarget) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

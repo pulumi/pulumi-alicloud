@@ -111,7 +111,7 @@ export class EngineNamespace extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * (Available since v1.279.1) The current number of configurations in the namespace.
+     * (Int, Available since v1.279.1) The current number of configurations in the namespace.
      */
     declare public /*out*/ readonly configCount: pulumi.Output<number>;
     /**
@@ -121,7 +121,7 @@ export class EngineNamespace extends pulumi.CustomResource {
     /**
      * The description of the namespace.
      *
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * > **NOTE:** You must set `clusterId` or `instanceId` or both.
      */
     declare public readonly namespaceDesc: pulumi.Output<string>;
     /**
@@ -133,19 +133,19 @@ export class EngineNamespace extends pulumi.CustomResource {
      */
     declare public readonly namespaceShowName: pulumi.Output<string>;
     /**
-     * (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+     * (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
      */
     declare public /*out*/ readonly quota: pulumi.Output<number>;
     /**
-     * (Available since v1.279.1) The current number of services registered to the namespace.
+     * (String, Available since v1.279.1) The current number of services registered to the namespace.
      */
     declare public /*out*/ readonly serviceCount: pulumi.Output<string>;
     /**
-     * (Available since v1.279.1) The source type of the namespace.
+     * (String, Available since v1.279.1) The source type of the namespace.
      */
     declare public /*out*/ readonly sourceType: pulumi.Output<string>;
     /**
-     * (Available since v1.279.1) The type of the namespace.
+     * (Int, Available since v1.279.1) The type of the namespace.
      */
     declare public /*out*/ readonly type: pulumi.Output<number>;
 
@@ -208,7 +208,7 @@ export interface EngineNamespaceState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.279.1) The current number of configurations in the namespace.
+     * (Int, Available since v1.279.1) The current number of configurations in the namespace.
      */
     configCount?: pulumi.Input<number | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface EngineNamespaceState {
     /**
      * The description of the namespace.
      *
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * > **NOTE:** You must set `clusterId` or `instanceId` or both.
      */
     namespaceDesc?: pulumi.Input<string | undefined>;
     /**
@@ -230,19 +230,19 @@ export interface EngineNamespaceState {
      */
     namespaceShowName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+     * (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
      */
     quota?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.279.1) The current number of services registered to the namespace.
+     * (String, Available since v1.279.1) The current number of services registered to the namespace.
      */
     serviceCount?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.279.1) The source type of the namespace.
+     * (String, Available since v1.279.1) The source type of the namespace.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.279.1) The type of the namespace.
+     * (Int, Available since v1.279.1) The type of the namespace.
      */
     type?: pulumi.Input<number | undefined>;
 }
@@ -266,7 +266,7 @@ export interface EngineNamespaceArgs {
     /**
      * The description of the namespace.
      *
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * > **NOTE:** You must set `clusterId` or `instanceId` or both.
      */
     namespaceDesc?: pulumi.Input<string | undefined>;
     /**

@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntry {
     /**
-     * @return The UUID of the template.
+     * @return (String) The UUID of the template.
      * 
      */
     private String templateUuid;
 
     private GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntry() {}
     /**
-     * @return The UUID of the template.
+     * @return (String) The UUID of the template.
      * 
      */
     public String templateUuid() {

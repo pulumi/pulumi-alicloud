@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class VPCRouteEntryNextHopNextHopRelatedInfo
     {
         /// <summary>
-        /// InstanceId
+        /// (String) InstanceId
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// InstanceType
+        /// (String) InstanceType
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// The region of the instance associated with the next hop.
+        /// (String) The region of the instance associated with the next hop.
         /// </summary>
         public readonly string? RegionId;
 

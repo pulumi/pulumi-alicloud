@@ -28,18 +28,19 @@ class AccessGroupArgs:
         """
         The set of arguments for constructing a AccessGroup resource.
 
-        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group.
-        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc.
+        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
         :param pulumi.Input[_builtins.str] description: Permission group description information.
-        :param pulumi.Input[_builtins.str] file_system_type: File system type.
+        :param pulumi.Input[_builtins.str] file_system_type: File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
                
                Value:
+               
                - standard (default): Universal NAS
                - extreme: extreme NAS
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-        :param pulumi.Input[_builtins.str] type: Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] type: Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         if access_group_name is not None:
             pulumi.set(__self__, "access_group_name", access_group_name)
@@ -64,7 +65,7 @@ class AccessGroupArgs:
     @pulumi.getter(name="accessGroupName")
     def access_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the permission group.
+        The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
         """
         return pulumi.get(self, "access_group_name")
 
@@ -76,7 +77,7 @@ class AccessGroupArgs:
     @pulumi.getter(name="accessGroupType")
     def access_group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Permission group types, including Vpc.
+        Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
         """
         return pulumi.get(self, "access_group_type")
 
@@ -100,9 +101,10 @@ class AccessGroupArgs:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        File system type.
+        File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 
         Value:
+
         - standard (default): Universal NAS
         - extreme: extreme NAS
 
@@ -119,7 +121,7 @@ class AccessGroupArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+        Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
         """
         return pulumi.get(self, "name")
 
@@ -132,7 +134,7 @@ class AccessGroupArgs:
     @_utilities.deprecated("""Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.""")
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         return pulumi.get(self, "type")
 
@@ -155,20 +157,21 @@ class _AccessGroupState:
         """
         Input properties used for looking up and filtering AccessGroup resources.
 
-        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group.
-        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.218.0) Creation time.
+        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.218.0) Creation time.
         :param pulumi.Input[_builtins.str] description: Permission group description information.
-        :param pulumi.Input[_builtins.str] file_system_type: File system type.
+        :param pulumi.Input[_builtins.str] file_system_type: File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
                
                Value:
+               
                - standard (default): Universal NAS
                - extreme: extreme NAS
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.256.0) The region ID.
-        :param pulumi.Input[_builtins.str] type: Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.256.0) The region ID.
+        :param pulumi.Input[_builtins.str] type: Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         if access_group_name is not None:
             pulumi.set(__self__, "access_group_name", access_group_name)
@@ -197,7 +200,7 @@ class _AccessGroupState:
     @pulumi.getter(name="accessGroupName")
     def access_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the permission group.
+        The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
         """
         return pulumi.get(self, "access_group_name")
 
@@ -209,7 +212,7 @@ class _AccessGroupState:
     @pulumi.getter(name="accessGroupType")
     def access_group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Permission group types, including Vpc.
+        Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
         """
         return pulumi.get(self, "access_group_type")
 
@@ -221,7 +224,7 @@ class _AccessGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.218.0) Creation time.
+        (String, Available since v1.218.0) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -245,9 +248,10 @@ class _AccessGroupState:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        File system type.
+        File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 
         Value:
+
         - standard (default): Universal NAS
         - extreme: extreme NAS
 
@@ -264,7 +268,7 @@ class _AccessGroupState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+        Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
         """
         return pulumi.get(self, "name")
 
@@ -276,7 +280,7 @@ class _AccessGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.256.0) The region ID.
+        (String, Available since v1.256.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -289,7 +293,7 @@ class _AccessGroupState:
     @_utilities.deprecated("""Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.""")
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         return pulumi.get(self, "type")
 
@@ -352,18 +356,19 @@ class AccessGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group.
-        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc.
+        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
         :param pulumi.Input[_builtins.str] description: Permission group description information.
-        :param pulumi.Input[_builtins.str] file_system_type: File system type.
+        :param pulumi.Input[_builtins.str] file_system_type: File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
                
                Value:
+               
                - standard (default): Universal NAS
                - extreme: extreme NAS
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-        :param pulumi.Input[_builtins.str] type: Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] type: Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         ...
     @overload
@@ -473,20 +478,21 @@ class AccessGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group.
-        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.218.0) Creation time.
+        :param pulumi.Input[_builtins.str] access_group_name: The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] access_group_type: Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.218.0) Creation time.
         :param pulumi.Input[_builtins.str] description: Permission group description information.
-        :param pulumi.Input[_builtins.str] file_system_type: File system type.
+        :param pulumi.Input[_builtins.str] file_system_type: File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
                
                Value:
+               
                - standard (default): Universal NAS
                - extreme: extreme NAS
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.256.0) The region ID.
-        :param pulumi.Input[_builtins.str] type: Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.256.0) The region ID.
+        :param pulumi.Input[_builtins.str] type: Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -528,7 +534,7 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="accessGroupName")
     def access_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the permission group.
+        The name of the permission group. Exactly one of `access_group_name`, `name` must be specified.
         """
         return pulumi.get(self, "access_group_name")
 
@@ -536,7 +542,7 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="accessGroupType")
     def access_group_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Permission group types, including Vpc.
+        Permission group types, including Vpc. Exactly one of `access_group_type`, `type` must be specified.
         """
         return pulumi.get(self, "access_group_type")
 
@@ -544,7 +550,7 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.218.0) Creation time.
+        (String, Available since v1.218.0) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -560,9 +566,10 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        File system type.
+        File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 
         Value:
+
         - standard (default): Universal NAS
         - extreme: extreme NAS
 
@@ -575,7 +582,7 @@ class AccessGroup(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+        Field `name` has been deprecated from provider version 1.218.0. New field `access_group_name` instead. Exactly one of `access_group_name`, `name` must be specified.
         """
         return pulumi.get(self, "name")
 
@@ -583,7 +590,7 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.256.0) The region ID.
+        (String, Available since v1.256.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -592,7 +599,7 @@ class AccessGroup(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.""")
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        Field `type` has been deprecated from provider version 1.218.0. New field `access_group_type` instead.
         """
         return pulumi.get(self, "type")
 

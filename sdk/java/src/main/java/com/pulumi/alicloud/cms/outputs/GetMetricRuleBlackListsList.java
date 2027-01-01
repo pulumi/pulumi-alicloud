@@ -14,38 +14,42 @@ import java.util.Objects;
 @CustomType
 public final class GetMetricRuleBlackListsList {
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     private String category;
     /**
-     * @return The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * @return (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      * 
      */
     private String createTime;
     /**
-     * @return The effective time range of the alert blacklist policy.
+     * @return (String) The effective time range of the alert blacklist policy.
      * 
      */
     private String effectiveTime;
     /**
-     * @return The start timestamp of the alert blacklist policy.Unit: milliseconds.
+     * @return (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     private String enableEndTime;
     /**
-     * @return The end timestamp of the alert blacklist policy.Unit: milliseconds.
+     * @return (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     private String enableStartTime;
+    /**
+     * @return (String) The ID of the Metric Rule Black List.
+     * 
+     */
     private String id;
     /**
-     * @return The list of instances of cloud services specified in the alert blacklist policy.
+     * @return (List) The list of instances of cloud services specified in the alert blacklist policy.
      * 
      */
     private List<String> instances;
     /**
-     * @return The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+     * @return (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
      * 
      */
     private Boolean isEnable;
@@ -55,7 +59,7 @@ public final class GetMetricRuleBlackListsList {
      */
     private String metricRuleBlackListId;
     /**
-     * @return The name of the alert blacklist policy.
+     * @return (String) The name of the alert blacklist policy.
      * 
      */
     private String metricRuleBlackListName;
@@ -70,64 +74,68 @@ public final class GetMetricRuleBlackListsList {
      */
     private String namespace;
     /**
-     * @return The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+     * @return (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
      * 
      */
     private String scopeType;
     /**
-     * @return Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * @return (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     private List<String> scopeValues;
 
     private GetMetricRuleBlackListsList() {}
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * @return (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The effective time range of the alert blacklist policy.
+     * @return (String) The effective time range of the alert blacklist policy.
      * 
      */
     public String effectiveTime() {
         return this.effectiveTime;
     }
     /**
-     * @return The start timestamp of the alert blacklist policy.Unit: milliseconds.
+     * @return (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     public String enableEndTime() {
         return this.enableEndTime;
     }
     /**
-     * @return The end timestamp of the alert blacklist policy.Unit: milliseconds.
+     * @return (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     public String enableStartTime() {
         return this.enableStartTime;
     }
+    /**
+     * @return (String) The ID of the Metric Rule Black List.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The list of instances of cloud services specified in the alert blacklist policy.
+     * @return (List) The list of instances of cloud services specified in the alert blacklist policy.
      * 
      */
     public List<String> instances() {
         return this.instances;
     }
     /**
-     * @return The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+     * @return (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
      * 
      */
     public Boolean isEnable() {
@@ -141,7 +149,7 @@ public final class GetMetricRuleBlackListsList {
         return this.metricRuleBlackListId;
     }
     /**
-     * @return The name of the alert blacklist policy.
+     * @return (String) The name of the alert blacklist policy.
      * 
      */
     public String metricRuleBlackListName() {
@@ -162,14 +170,14 @@ public final class GetMetricRuleBlackListsList {
         return this.namespace;
     }
     /**
-     * @return The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+     * @return (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
      * 
      */
     public String scopeType() {
         return this.scopeType;
     }
     /**
-     * @return Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * @return (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     public List<String> scopeValues() {

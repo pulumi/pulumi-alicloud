@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafRulesWafRuleResult
     {
         /// <summary>
-        /// Specifies the action of the rule.
+        /// (String) Specifies the action of the rule.
         /// </summary>
         public readonly string Action;
         /// <summary>
-        /// Whether to turn on Frequency Control, on/off
+        /// (String) Whether to turn on Frequency Control, on/off
         /// </summary>
         public readonly string CcStatus;
         /// <summary>
-        /// The blocked regions in the Chinese mainland, separated by commas (,).
+        /// (String) The blocked regions in the Chinese mainland, separated by commas (,).
         /// </summary>
         public readonly string CnRegionList;
         /// <summary>
@@ -30,27 +30,27 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafRulesWafRuleConditionResult> Conditions;
         /// <summary>
-        /// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+        /// (String) The type of protection policy. The following scenarios are supported:-`WafGroup`:Web basic protection-`CustomAcl`: Custom protection policy-whitelist: whitelist
         /// </summary>
         public readonly string DefenseScene;
         /// <summary>
-        /// The effective range of the frequency control blacklist.
+        /// (String) The effective range of the frequency control blacklist.
         /// </summary>
         public readonly string Effect;
         /// <summary>
-        /// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the Waf Rule.
+        /// (String) The ID of the Waf Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The effective range of the frequency control blacklist.
+        /// (String) The effective range of the frequency control blacklist.
         /// </summary>
         public readonly string OtherRegionList;
         /// <summary>
-        /// The protection policy ID.
+        /// (String) The protection policy ID.
         /// </summary>
         public readonly string PolicyId;
         /// <summary>
@@ -58,23 +58,23 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafRulesWafRuleRateLimitResult> RateLimits;
         /// <summary>
-        /// The regular expression.
+        /// (List) The regular expression.
         /// </summary>
         public readonly ImmutableArray<string> RegularRules;
         /// <summary>
-        /// The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+        /// (List) The type of the regular expression. If the value of the tags field contains `WafGroup`, you can specify this field.
         /// </summary>
         public readonly ImmutableArray<string> RegularTypes;
         /// <summary>
-        /// Filter by IP address.
+        /// (List) Filter by IP address.
         /// </summary>
         public readonly ImmutableArray<string> RemoteAddrs;
         /// <summary>
-        /// The name of the protection rule.
+        /// (String) The name of the protection rule.
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// List of protection scenarios
+        /// (List) List of protection scenarios
         /// </summary>
         public readonly ImmutableArray<string> Scenes;
         /// <summary>
@@ -82,11 +82,11 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The id of the waf rule group.
+        /// (String) The id of the waf rule group.
         /// </summary>
         public readonly string WafGroupIds;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string WafRuleId;
 

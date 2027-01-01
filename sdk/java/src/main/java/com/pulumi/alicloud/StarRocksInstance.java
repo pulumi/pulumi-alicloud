@@ -213,14 +213,14 @@ public class StarRocksInstance extends com.pulumi.resources.CustomResource {
         return this.clusterZoneId;
     }
     /**
-     * The creation time of the instance.
+     * (String) The creation time of the instance.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the instance.
+     * @return (String) The creation time of the instance.
      * 
      */
     public Output<String> createTime() {
@@ -395,14 +395,14 @@ public class StarRocksInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.promotionOptionNo);
     }
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public Output<String> regionId() {
@@ -443,14 +443,14 @@ public class StarRocksInstance extends com.pulumi.resources.CustomResource {
         return this.runMode;
     }
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     public Output<String> status() {

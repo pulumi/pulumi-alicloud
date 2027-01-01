@@ -13,33 +13,37 @@ import java.util.Objects;
 @CustomType
 public final class GetInterRegionTrafficQosQueuesQueue {
     /**
-     * @return The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+     * @return (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
      * 
      */
     private List<String> dscps;
+    /**
+     * @return (String) The ID of the Inter Region Traffic Qos Queue.
+     * 
+     */
     private String id;
     /**
-     * @return The description information of the traffic scheduling policy.
+     * @return (String) The description information of the traffic scheduling policy.
      * 
      */
     private String interRegionTrafficQosQueueDescription;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String interRegionTrafficQosQueueId;
     /**
-     * @return The name of the traffic scheduling policy.
+     * @return (String) The name of the traffic scheduling policy.
      * 
      */
     private String interRegionTrafficQosQueueName;
     /**
-     * @return The percentage of cross-region bandwidth that the current queue can use.
+     * @return (Int) The percentage of cross-region bandwidth that the current queue can use.
      * 
      */
     private Integer remainBandwidthPercent;
     /**
-     * @return The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+     * @return (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
      * 
      */
     private String status;
@@ -51,45 +55,49 @@ public final class GetInterRegionTrafficQosQueuesQueue {
 
     private GetInterRegionTrafficQosQueuesQueue() {}
     /**
-     * @return The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+     * @return (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
      * 
      */
     public List<String> dscps() {
         return this.dscps;
     }
+    /**
+     * @return (String) The ID of the Inter Region Traffic Qos Queue.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The description information of the traffic scheduling policy.
+     * @return (String) The description information of the traffic scheduling policy.
      * 
      */
     public String interRegionTrafficQosQueueDescription() {
         return this.interRegionTrafficQosQueueDescription;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String interRegionTrafficQosQueueId() {
         return this.interRegionTrafficQosQueueId;
     }
     /**
-     * @return The name of the traffic scheduling policy.
+     * @return (String) The name of the traffic scheduling policy.
      * 
      */
     public String interRegionTrafficQosQueueName() {
         return this.interRegionTrafficQosQueueName;
     }
     /**
-     * @return The percentage of cross-region bandwidth that the current queue can use.
+     * @return (Int) The percentage of cross-region bandwidth that the current queue can use.
      * 
      */
     public Integer remainBandwidthPercent() {
         return this.remainBandwidthPercent;
     }
     /**
-     * @return The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+     * @return (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
      * 
      */
     public String status() {

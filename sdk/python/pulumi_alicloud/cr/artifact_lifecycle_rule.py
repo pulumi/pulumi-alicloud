@@ -168,11 +168,11 @@ class _ArtifactLifecycleRuleState:
         """
         Input properties used for looking up and filtering ArtifactLifecycleRule resources.
 
-        :param pulumi.Input[_builtins.str] artifact_lifecycle_rule_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] artifact_lifecycle_rule_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.bool] auto: Whether to execute automatically
-        :param pulumi.Input[_builtins.int] create_time: Creation time.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Creation time.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
-        :param pulumi.Input[_builtins.int] modified_time: Change time.
+        :param pulumi.Input[_builtins.int] modified_time: (Int) Change time.
         :param pulumi.Input[_builtins.str] namespace_name: Namespace name
         :param pulumi.Input[_builtins.str] repo_name: Repository Name
         :param pulumi.Input[_builtins.int] retention_tag_count: Number of Retention Tags
@@ -207,7 +207,7 @@ class _ArtifactLifecycleRuleState:
     @pulumi.getter(name="artifactLifecycleRuleId")
     def artifact_lifecycle_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "artifact_lifecycle_rule_id")
 
@@ -231,7 +231,7 @@ class _ArtifactLifecycleRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Creation time.
+        (Int) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -255,7 +255,7 @@ class _ArtifactLifecycleRuleState:
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Change time.
+        (Int) Change time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -567,11 +567,11 @@ class ArtifactLifecycleRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] artifact_lifecycle_rule_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] artifact_lifecycle_rule_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.bool] auto: Whether to execute automatically
-        :param pulumi.Input[_builtins.int] create_time: Creation time.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Creation time.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
-        :param pulumi.Input[_builtins.int] modified_time: Change time.
+        :param pulumi.Input[_builtins.int] modified_time: (Int) Change time.
         :param pulumi.Input[_builtins.str] namespace_name: Namespace name
         :param pulumi.Input[_builtins.str] repo_name: Repository Name
         :param pulumi.Input[_builtins.int] retention_tag_count: Number of Retention Tags
@@ -628,7 +628,7 @@ class ArtifactLifecycleRule(pulumi.CustomResource):
     @pulumi.getter(name="artifactLifecycleRuleId")
     def artifact_lifecycle_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "artifact_lifecycle_rule_id")
 
@@ -644,7 +644,7 @@ class ArtifactLifecycleRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Creation time.
+        (Int) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -660,7 +660,7 @@ class ArtifactLifecycleRule(pulumi.CustomResource):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Change time.
+        (Int) Change time.
         """
         return pulumi.get(self, "modified_time")
 

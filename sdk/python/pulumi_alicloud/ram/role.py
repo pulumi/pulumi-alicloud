@@ -19,6 +19,7 @@ __all__ = ['RoleArgs', 'Role']
 @pulumi.input_type
 class RoleArgs:
     def __init__(__self__, *,
+                 allow_console_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  assume_role_policy_document: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  document: pulumi.Input[Optional[_builtins.str]] = None,
@@ -33,18 +34,21 @@ class RoleArgs:
         """
         The set of arguments for constructing a Role resource.
 
-        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        :param pulumi.Input[_builtins.bool] allow_console_login: Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
         :param pulumi.Input[_builtins.str] description: The description of the RAM role. The description must be `1` to `1024` characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.int] max_session_duration: The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.252.0. New field `role_name` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
-        :param pulumi.Input[_builtins.str] role_name: The name of the RAM role.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
+        :param pulumi.Input[_builtins.str] role_name: The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags for the role.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
+        if allow_console_login is not None:
+            pulumi.set(__self__, "allow_console_login", allow_console_login)
         if assume_role_policy_document is not None:
             pulumi.set(__self__, "assume_role_policy_document", assume_role_policy_document)
         if description is not None:
@@ -84,10 +88,22 @@ class RoleArgs:
             pulumi.set(__self__, "version", version)
 
     @_builtins.property
+    @pulumi.getter(name="allowConsoleLogin")
+    def allow_console_login(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        """
+        return pulumi.get(self, "allow_console_login")
+
+    @allow_console_login.setter
+    def allow_console_login(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_console_login", value)
+
+    @_builtins.property
     @pulumi.getter(name="assumeRolePolicyDocument")
     def assume_role_policy_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
         """
         return pulumi.get(self, "assume_role_policy_document")
 
@@ -112,7 +128,7 @@ class RoleArgs:
     @_utilities.deprecated("""Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.""")
     def document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
+        Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
         """
         return pulumi.get(self, "document")
 
@@ -124,7 +140,7 @@ class RoleArgs:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -162,7 +178,7 @@ class RoleArgs:
     @_utilities.deprecated("""Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def ram_users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "ram_users")
 
@@ -174,7 +190,7 @@ class RoleArgs:
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the RAM role.
+        The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
         """
         return pulumi.get(self, "role_name")
 
@@ -187,7 +203,7 @@ class RoleArgs:
     @_utilities.deprecated("""Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "services")
 
@@ -212,7 +228,7 @@ class RoleArgs:
     @_utilities.deprecated("""Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "version")
 
@@ -224,6 +240,7 @@ class RoleArgs:
 @pulumi.input_type
 class _RoleState:
     def __init__(__self__, *,
+                 allow_console_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  arn: pulumi.Input[Optional[_builtins.str]] = None,
                  assume_role_policy_document: pulumi.Input[Optional[_builtins.str]] = None,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -241,21 +258,24 @@ class _RoleState:
         """
         Input properties used for looking up and filtering Role resources.
 
-        :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the RAM role.
-        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.252.0) The time when the RAM role was created.
+        :param pulumi.Input[_builtins.bool] allow_console_login: Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        :param pulumi.Input[_builtins.str] arn: (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.252.0) The time when the RAM role was created.
         :param pulumi.Input[_builtins.str] description: The description of the RAM role. The description must be `1` to `1024` characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.int] max_session_duration: The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.252.0. New field `role_name` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the RAM role.
-        :param pulumi.Input[_builtins.str] role_name: The name of the RAM role.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
+        :param pulumi.Input[_builtins.str] role_id: (String) The ID of the RAM role.
+        :param pulumi.Input[_builtins.str] role_name: The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags for the role.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
+        if allow_console_login is not None:
+            pulumi.set(__self__, "allow_console_login", allow_console_login)
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
         if assume_role_policy_document is not None:
@@ -301,10 +321,22 @@ class _RoleState:
             pulumi.set(__self__, "version", version)
 
     @_builtins.property
+    @pulumi.getter(name="allowConsoleLogin")
+    def allow_console_login(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        """
+        return pulumi.get(self, "allow_console_login")
+
+    @allow_console_login.setter
+    def allow_console_login(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_console_login", value)
+
+    @_builtins.property
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         """
         return pulumi.get(self, "arn")
 
@@ -316,7 +348,7 @@ class _RoleState:
     @pulumi.getter(name="assumeRolePolicyDocument")
     def assume_role_policy_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
         """
         return pulumi.get(self, "assume_role_policy_document")
 
@@ -328,7 +360,7 @@ class _RoleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.252.0) The time when the RAM role was created.
+        (String, Available since v1.252.0) The time when the RAM role was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -353,7 +385,7 @@ class _RoleState:
     @_utilities.deprecated("""Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.""")
     def document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
+        Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
         """
         return pulumi.get(self, "document")
 
@@ -365,7 +397,7 @@ class _RoleState:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -403,7 +435,7 @@ class _RoleState:
     @_utilities.deprecated("""Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def ram_users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "ram_users")
 
@@ -415,7 +447,7 @@ class _RoleState:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the RAM role.
+        (String) The ID of the RAM role.
         """
         return pulumi.get(self, "role_id")
 
@@ -427,7 +459,7 @@ class _RoleState:
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the RAM role.
+        The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
         """
         return pulumi.get(self, "role_name")
 
@@ -440,7 +472,7 @@ class _RoleState:
     @_utilities.deprecated("""Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "services")
 
@@ -465,7 +497,7 @@ class _RoleState:
     @_utilities.deprecated("""Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "version")
 
@@ -480,6 +512,7 @@ class Role(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 allow_console_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  assume_role_policy_document: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  document: pulumi.Input[Optional[_builtins.str]] = None,
@@ -499,7 +532,7 @@ class Role(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.0.0.
 
-        > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+        > **NOTE:** To have Terraform detach policies before deleting this role, set `force = true` and run `pulumi up` while the role is still in the configuration. The delete operation uses the value saved in state.
 
         ## Example Usage
 
@@ -547,17 +580,18 @@ class Role(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        :param pulumi.Input[_builtins.bool] allow_console_login: Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
         :param pulumi.Input[_builtins.str] description: The description of the RAM role. The description must be `1` to `1024` characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.int] max_session_duration: The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.252.0. New field `role_name` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
-        :param pulumi.Input[_builtins.str] role_name: The name of the RAM role.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
+        :param pulumi.Input[_builtins.str] role_name: The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags for the role.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         ...
     @overload
@@ -572,7 +606,7 @@ class Role(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.0.0.
 
-        > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+        > **NOTE:** To have Terraform detach policies before deleting this role, set `force = true` and run `pulumi up` while the role is still in the configuration. The delete operation uses the value saved in state.
 
         ## Example Usage
 
@@ -633,6 +667,7 @@ class Role(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 allow_console_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  assume_role_policy_document: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  document: pulumi.Input[Optional[_builtins.str]] = None,
@@ -653,6 +688,7 @@ class Role(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = RoleArgs.__new__(RoleArgs)
 
+            __props__.__dict__["allow_console_login"] = allow_console_login
             __props__.__dict__["assume_role_policy_document"] = assume_role_policy_document
             __props__.__dict__["description"] = description
             __props__.__dict__["document"] = document
@@ -677,6 +713,7 @@ class Role(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            allow_console_login: pulumi.Input[Optional[_builtins.bool]] = None,
             arn: pulumi.Input[Optional[_builtins.str]] = None,
             assume_role_policy_document: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -698,25 +735,27 @@ class Role(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the RAM role.
-        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.252.0) The time when the RAM role was created.
+        :param pulumi.Input[_builtins.bool] allow_console_login: Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        :param pulumi.Input[_builtins.str] arn: (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        :param pulumi.Input[_builtins.str] assume_role_policy_document: The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.252.0) The time when the RAM role was created.
         :param pulumi.Input[_builtins.str] description: The description of the RAM role. The description must be `1` to `1024` characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.int] max_session_duration: The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.252.0. New field `role_name` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the RAM role.
-        :param pulumi.Input[_builtins.str] role_name: The name of the RAM role.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_users: Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
+        :param pulumi.Input[_builtins.str] role_id: (String) The ID of the RAM role.
+        :param pulumi.Input[_builtins.str] role_name: The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags for the role.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _RoleState.__new__(_RoleState)
 
+        __props__.__dict__["allow_console_login"] = allow_console_login
         __props__.__dict__["arn"] = arn
         __props__.__dict__["assume_role_policy_document"] = assume_role_policy_document
         __props__.__dict__["create_time"] = create_time
@@ -736,6 +775,7 @@ class Role(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            allow_console_login: pulumi.Input[Optional[_builtins.bool]] = None,
             arn: pulumi.Input[Optional[_builtins.str]] = None,
             assume_role_policy_document: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -751,6 +791,7 @@ class Role(pulumi.CustomResource):
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             version: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["allowConsoleLogin"] = allow_console_login
         __props__["arn"] = arn
         __props__["assumeRolePolicyDocument"] = assume_role_policy_document
         __props__["createTime"] = create_time
@@ -768,10 +809,18 @@ class Role(pulumi.CustomResource):
         return pulumi.runtime.exists_resource(None, 'alicloud:ram/role:Role', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="allowConsoleLogin")
+    def allow_console_login(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+        """
+        return pulumi.get(self, "allow_console_login")
+
+    @_builtins.property
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         """
         return pulumi.get(self, "arn")
 
@@ -779,7 +828,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="assumeRolePolicyDocument")
     def assume_role_policy_document(self) -> pulumi.Output[_builtins.str]:
         """
-        The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+        The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ram_users`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ram_users`, and `services` arguments.
         """
         return pulumi.get(self, "assume_role_policy_document")
 
@@ -787,7 +836,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.252.0) The time when the RAM role was created.
+        (String, Available since v1.252.0) The time when the RAM role was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -804,7 +853,7 @@ class Role(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.""")
     def document(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead.
+        Field `document` has been deprecated from provider version 1.252.0. New field `assume_role_policy_document` instead. This parameter conflicts with `assume_role_policy_document`, `version`, `ram_users`, `services`.
         """
         return pulumi.get(self, "document")
 
@@ -812,7 +861,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter
     def force(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to force delete the Role. Default value: `false`. Valid values:
+        Set to `true` to detach policies from the role before deletion. Defaults to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -838,7 +887,7 @@ class Role(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def ram_users(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `ram_users` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "ram_users")
 
@@ -846,7 +895,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the RAM role.
+        (String) The ID of the RAM role.
         """
         return pulumi.get(self, "role_id")
 
@@ -854,7 +903,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the RAM role.
+        The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
         """
         return pulumi.get(self, "role_name")
 
@@ -863,7 +912,7 @@ class Role(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def services(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "services")
 
@@ -880,7 +929,7 @@ class Role(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.""")
     def version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assume_role_policy_document`, `document`.
         """
         return pulumi.get(self, "version")
 

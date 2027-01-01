@@ -62,11 +62,6 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     * 
-     * &gt; **NOTE:**   The default value is delete_all.
      * 
      */
     @Import(name="backupRetainMode")
@@ -74,11 +69,6 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     * 
-     * &gt; **NOTE:**   The default value is delete_all.
      * 
      */
     public Optional<Output<String>> backupRetainMode() {
@@ -86,14 +76,14 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+     * (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
      * 
      */
     @Import(name="commodityCode")
     private @Nullable Output<String> commodityCode;
 
     /**
-     * @return The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+     * @return (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
      * 
      */
     public Optional<Output<String>> commodityCode() {
@@ -101,14 +91,14 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of CPU cores of the cluster.
+     * (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
      * 
      */
     @Import(name="cpu")
     private @Nullable Output<Integer> cpu;
 
     /**
-     * @return The number of CPU cores of the cluster.
+     * @return (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
      * 
      */
     public Optional<Output<Integer>> cpu() {
@@ -116,14 +106,14 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cpu architecture, x86, arm. If no, the default value is x86
+     * The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      * 
      */
     @Import(name="cpuArch")
     private @Nullable Output<String> cpuArch;
 
     /**
-     * @return Cpu architecture, x86, arm. If no, the default value is x86
+     * @return The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      * 
      */
     public Optional<Output<String>> cpuArch() {
@@ -131,14 +121,14 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -177,7 +167,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      * 
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -188,7 +178,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> diskType;
 
     /**
-     * @return The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * @return The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      * 
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -317,8 +307,8 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      * 
      */
     @Import(name="paymentType")
@@ -326,8 +316,8 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -354,7 +344,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
      * 
      * Package year and Month value range: Month.
      * 
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      * 
      */
     @Import(name="periodUnit")
@@ -365,7 +355,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
      * 
      * Package year and Month value range: Month.
      * 
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -418,14 +408,14 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      * 
      */
     @Import(name="series")
     private @Nullable Output<String> series;
 
     /**
-     * @return Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * @return The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      * 
      */
     public Optional<Output<String>> series() {
@@ -433,14 +423,14 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -583,11 +573,6 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param backupRetainMode The backup retention policy after the cluster is deleted. The values are as follows:
-         * - receive_all: Keep all backup sets;
-         * - delete_all: delete all backup sets;
-         * - receive_last: Keep the last backup set.
-         * 
-         * &gt; **NOTE:**   The default value is delete_all.
          * 
          * @return builder
          * 
@@ -599,11 +584,6 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param backupRetainMode The backup retention policy after the cluster is deleted. The values are as follows:
-         * - receive_all: Keep all backup sets;
-         * - delete_all: delete all backup sets;
-         * - receive_last: Keep the last backup set.
-         * 
-         * &gt; **NOTE:**   The default value is delete_all.
          * 
          * @return builder
          * 
@@ -613,7 +593,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commodityCode The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+         * @param commodityCode (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
          * 
          * @return builder
          * 
@@ -624,7 +604,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commodityCode The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+         * @param commodityCode (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
          * 
          * @return builder
          * 
@@ -634,7 +614,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The number of CPU cores of the cluster.
+         * @param cpu (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
          * 
          * @return builder
          * 
@@ -645,7 +625,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The number of CPU cores of the cluster.
+         * @param cpu (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
          * 
          * @return builder
          * 
@@ -655,7 +635,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuArch Cpu architecture, x86, arm. If no, the default value is x86
+         * @param cpuArch The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
          * 
          * @return builder
          * 
@@ -666,7 +646,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuArch Cpu architecture, x86, arm. If no, the default value is x86
+         * @param cpuArch The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
          * 
          * @return builder
          * 
@@ -676,7 +656,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -687,7 +667,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -734,7 +714,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskType The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+         * @param diskType The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
          * 
          * Two types are currently supported:
          * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -749,7 +729,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskType The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+         * @param diskType The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
          * 
          * Two types are currently supported:
          * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -904,8 +884,8 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType The payment method of the instance. Value range:
-         * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-         * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+         * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+         * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
          * 
          * @return builder
          * 
@@ -917,8 +897,8 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType The payment method of the instance. Value range:
-         * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-         * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+         * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+         * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
          * 
          * @return builder
          * 
@@ -953,7 +933,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
          * 
          * Package year and Month value range: Month.
          * 
-         * Default value: Month of the package, which is billed by volume. The default period is Hour.
+         * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
          * 
          * @return builder
          * 
@@ -968,7 +948,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
          * 
          * Package year and Month value range: Month.
          * 
-         * Default value: Month of the package, which is billed by volume. The default period is Hour.
+         * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
          * 
          * @return builder
          * 
@@ -1041,7 +1021,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param series Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+         * @param series The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
          * 
          * @return builder
          * 
@@ -1052,7 +1032,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param series Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+         * @param series The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
          * 
          * @return builder
          * 
@@ -1062,7 +1042,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -1073,7 +1053,7 @@ public final class BaseInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

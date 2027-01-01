@@ -30,14 +30,14 @@ public final class CustomDomainCertConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Certificate data of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * Certificate data of the HTTPS certificates, follow the `pem` format.
      * 
      */
     @Import(name="certificate", required=true)
     private Output<String> certificate;
 
     /**
-     * @return Certificate data of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * @return Certificate data of the HTTPS certificates, follow the `pem` format.
      * 
      */
     public Output<String> certificate() {
@@ -45,14 +45,14 @@ public final class CustomDomainCertConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Private key of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * Private key of the HTTPS certificates, follow the `pem` format.
      * 
      */
     @Import(name="privateKey", required=true)
     private Output<String> privateKey;
 
     /**
-     * @return Private key of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * @return Private key of the HTTPS certificates, follow the `pem` format.
      * 
      */
     public Output<String> privateKey() {
@@ -107,7 +107,7 @@ public final class CustomDomainCertConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param certificate Certificate data of the HTTPS certificates, follow the &#39;pem&#39; format.
+         * @param certificate Certificate data of the HTTPS certificates, follow the `pem` format.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class CustomDomainCertConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param certificate Certificate data of the HTTPS certificates, follow the &#39;pem&#39; format.
+         * @param certificate Certificate data of the HTTPS certificates, follow the `pem` format.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class CustomDomainCertConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param privateKey Private key of the HTTPS certificates, follow the &#39;pem&#39; format.
+         * @param privateKey Private key of the HTTPS certificates, follow the `pem` format.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class CustomDomainCertConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param privateKey Private key of the HTTPS certificates, follow the &#39;pem&#39; format.
+         * @param privateKey Private key of the HTTPS certificates, follow the `pem` format.
          * 
          * @return builder
          * 

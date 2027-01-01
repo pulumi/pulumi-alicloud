@@ -16,14 +16,14 @@ public final class NetworkPackageArgs extends com.pulumi.resources.ResourceArgs 
     public static final NetworkPackageArgs Empty = new NetworkPackageArgs();
 
     /**
-     * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      * 
      */
     @Import(name="bandwidth", required=true)
     private Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * @return The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      * 
      */
     public Output<Integer> bandwidth() {
@@ -71,7 +71,7 @@ public final class NetworkPackageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class NetworkPackageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
          * 
          * @return builder
          * 

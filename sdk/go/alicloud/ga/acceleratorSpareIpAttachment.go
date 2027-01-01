@@ -96,7 +96,7 @@ type AcceleratorSpareIpAttachment struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
 	SpareIp pulumi.StringOutput `pulumi:"spareIp"`
-	// The status of the standby CNAME IP address.
+	// (String) The status of the standby CNAME IP address.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -142,7 +142,7 @@ type acceleratorSpareIpAttachmentState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
 	SpareIp *string `pulumi:"spareIp"`
-	// The status of the standby CNAME IP address.
+	// (String) The status of the standby CNAME IP address.
 	Status *string `pulumi:"status"`
 }
 
@@ -153,7 +153,7 @@ type AcceleratorSpareIpAttachmentState struct {
 	DryRun pulumi.BoolPtrInput
 	// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
 	SpareIp pulumi.StringPtrInput
-	// The status of the standby CNAME IP address.
+	// (String) The status of the standby CNAME IP address.
 	Status pulumi.StringPtrInput
 }
 
@@ -288,7 +288,7 @@ func (o AcceleratorSpareIpAttachmentOutput) SpareIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *AcceleratorSpareIpAttachment) pulumi.StringOutput { return v.SpareIp }).(pulumi.StringOutput)
 }
 
-// The status of the standby CNAME IP address.
+// (String) The status of the standby CNAME IP address.
 func (o AcceleratorSpareIpAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AcceleratorSpareIpAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

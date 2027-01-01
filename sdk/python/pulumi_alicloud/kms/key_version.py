@@ -55,7 +55,7 @@ class _KeyVersionState:
         :param pulumi.Input[_builtins.str] key_id: The id of the master key (CMK).
                
                > **NOTE:** The minimum interval for creating a Alikms key version is 7 days.
-        :param pulumi.Input[_builtins.str] key_version_id: The id of the Alikms key version.
+        :param pulumi.Input[_builtins.str] key_version_id: (String) The id of the Alikms key version.
         """
         if key_id is not None:
             pulumi.set(__self__, "key_id", key_id)
@@ -80,7 +80,7 @@ class _KeyVersionState:
     @pulumi.getter(name="keyVersionId")
     def key_version_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the Alikms key version.
+        (String) The id of the Alikms key version.
         """
         return pulumi.get(self, "key_version_id")
 
@@ -100,7 +100,7 @@ class KeyVersion(pulumi.CustomResource):
         """
         Provides a Alikms Key Version resource. For information about Alikms Key Version and how to use it, see [What is Resource Alikms Key Version](https://www.alibabacloud.com/help/doc-detail/133838.htm).
 
-        > **NOTE:** Available in v1.85.0+.
+        > **NOTE:** Available since v1.85.0.
 
         ## Example Usage
 
@@ -140,7 +140,7 @@ class KeyVersion(pulumi.CustomResource):
         """
         Provides a Alikms Key Version resource. For information about Alikms Key Version and how to use it, see [What is Resource Alikms Key Version](https://www.alibabacloud.com/help/doc-detail/133838.htm).
 
-        > **NOTE:** Available in v1.85.0+.
+        > **NOTE:** Available since v1.85.0.
 
         ## Example Usage
 
@@ -216,7 +216,7 @@ class KeyVersion(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] key_id: The id of the master key (CMK).
                
                > **NOTE:** The minimum interval for creating a Alikms key version is 7 days.
-        :param pulumi.Input[_builtins.str] key_version_id: The id of the Alikms key version.
+        :param pulumi.Input[_builtins.str] key_version_id: (String) The id of the Alikms key version.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -250,7 +250,7 @@ class KeyVersion(pulumi.CustomResource):
     @pulumi.getter(name="keyVersionId")
     def key_version_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the Alikms key version.
+        (String) The id of the Alikms key version.
         """
         return pulumi.get(self, "key_version_id")
 

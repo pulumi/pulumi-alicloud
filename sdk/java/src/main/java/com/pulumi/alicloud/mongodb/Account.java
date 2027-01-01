@@ -198,14 +198,14 @@ public class Account extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * Account Status
+     * (String) Account Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Account Status
+     * @return (String) Account Status
      * 
      */
     public Output<String> status() {

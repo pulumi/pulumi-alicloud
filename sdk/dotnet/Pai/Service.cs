@@ -76,43 +76,65 @@ namespace Pulumi.AliCloud.Pai
     public partial class Service : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time of the service
+        /// (String) Creation time of the service
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enter the development mode.
+        /// Specifies whether to enter development mode. Valid values: `True`, `False`.
         /// </summary>
         [Output("develop")]
         public Output<string?> Develop { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+        /// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
         /// </summary>
         [Output("serviceConfig")]
         public Output<string> ServiceConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Service Current Status.
+        /// (String, Available since v2.1.0) Unique Service ID
+        /// </summary>
+        [Output("serviceUid")]
+        public Output<string> ServiceUid { get; private set; } = null!;
+
+        /// <summary>
+        /// The service status. Supported values:
+        /// - `Creating`: Creating.
+        /// - `Deploying`: Waiting for deployment to complete.
+        /// - `Stopped`: Stopped.
+        /// - `Failed`: Deployment failed.
+        /// - `Stopping`: Stopping.
+        /// - `Updating`: Updating; the instance is updated.
+        /// - `HotUpdate`: Hot updating; the instance is not updated.
+        /// - `Waiting`: Waiting for the instance to start.
+        /// - `DeleteFailed`: Deletion failed.
+        /// - `Starting`: Starting.
+        /// - `Running`: Running.
+        /// - `Scaling`: Scaling.
+        /// - `Deleting`: Deleting.
+        /// - `Pending`: Waiting for processing.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the service and `Stopped` stops the service.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The tag of the resource.
+        /// The custom label.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace id
+        /// The workspace ID.
         /// </summary>
         [Output("workspaceId")]
         public Output<string?> WorkspaceId { get; private set; } = null!;
@@ -164,19 +186,35 @@ namespace Pulumi.AliCloud.Pai
     public sealed class ServiceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enter the development mode.
+        /// Specifies whether to enter development mode. Valid values: `True`, `False`.
         /// </summary>
         [Input("develop")]
         public Input<string>? Develop { get; set; }
 
         /// <summary>
-        /// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+        /// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
         /// </summary>
         [Input("serviceConfig", required: true)]
         public Input<string> ServiceConfig { get; set; } = null!;
 
         /// <summary>
-        /// Service Current Status.
+        /// The service status. Supported values:
+        /// - `Creating`: Creating.
+        /// - `Deploying`: Waiting for deployment to complete.
+        /// - `Stopped`: Stopped.
+        /// - `Failed`: Deployment failed.
+        /// - `Stopping`: Stopping.
+        /// - `Updating`: Updating; the instance is updated.
+        /// - `HotUpdate`: Hot updating; the instance is not updated.
+        /// - `Waiting`: Waiting for the instance to start.
+        /// - `DeleteFailed`: Deletion failed.
+        /// - `Starting`: Starting.
+        /// - `Running`: Running.
+        /// - `Scaling`: Scaling.
+        /// - `Deleting`: Deleting.
+        /// - `Pending`: Waiting for processing.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the service and `Stopped` stops the service.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -185,7 +223,7 @@ namespace Pulumi.AliCloud.Pai
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The tag of the resource.
+        /// The custom label.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -194,7 +232,7 @@ namespace Pulumi.AliCloud.Pai
         }
 
         /// <summary>
-        /// Workspace id
+        /// The workspace ID.
         /// </summary>
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }
@@ -208,31 +246,53 @@ namespace Pulumi.AliCloud.Pai
     public sealed class ServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time of the service
+        /// (String) Creation time of the service
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Whether to enter the development mode.
+        /// Specifies whether to enter development mode. Valid values: `True`, `False`.
         /// </summary>
         [Input("develop")]
         public Input<string>? Develop { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+        /// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
         /// </summary>
         [Input("serviceConfig")]
         public Input<string>? ServiceConfig { get; set; }
 
         /// <summary>
-        /// Service Current Status.
+        /// (String, Available since v2.1.0) Unique Service ID
+        /// </summary>
+        [Input("serviceUid")]
+        public Input<string>? ServiceUid { get; set; }
+
+        /// <summary>
+        /// The service status. Supported values:
+        /// - `Creating`: Creating.
+        /// - `Deploying`: Waiting for deployment to complete.
+        /// - `Stopped`: Stopped.
+        /// - `Failed`: Deployment failed.
+        /// - `Stopping`: Stopping.
+        /// - `Updating`: Updating; the instance is updated.
+        /// - `HotUpdate`: Hot updating; the instance is not updated.
+        /// - `Waiting`: Waiting for the instance to start.
+        /// - `DeleteFailed`: Deletion failed.
+        /// - `Starting`: Starting.
+        /// - `Running`: Running.
+        /// - `Scaling`: Scaling.
+        /// - `Deleting`: Deleting.
+        /// - `Pending`: Waiting for processing.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Running` starts the service and `Stopped` stops the service.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -241,7 +301,7 @@ namespace Pulumi.AliCloud.Pai
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The tag of the resource.
+        /// The custom label.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -250,7 +310,7 @@ namespace Pulumi.AliCloud.Pai
         }
 
         /// <summary>
-        /// Workspace id
+        /// The workspace ID.
         /// </summary>
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }

@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly int? TracingSample;
         /// <summary>
-        /// Xtrace Type Value Is `Zipkin`.
+        /// Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
         /// 
         /// &gt; **NOTE:**  `Tracingenabled` valued True When Effective.
         /// </summary>

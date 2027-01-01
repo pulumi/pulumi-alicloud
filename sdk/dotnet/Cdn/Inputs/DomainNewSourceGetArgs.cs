@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Cdn.Inputs
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The type of the source. Valid values are `Ipaddr`, `Domain` and `Oss`.
+        /// The type of the source. Valid values are `Common`, `Domain`, `Ipaddr`, `Oss`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

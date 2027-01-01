@@ -91,7 +91,9 @@ namespace Pulumi.AliCloud.Vpc
     public partial class BgpPeer : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `EnableBfd` is `True`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        /// The BFD hop count. Valid values: `1` to `255`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `EnableBfd` is `True`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         /// </summary>
         [Output("bfdMultiHop")]
         public Output<int?> BfdMultiHop { get; private set; } = null!;
@@ -103,7 +105,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> BgpGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the BGP neighbor.
+        /// (String) The name of the BGP neighbor.
         /// </summary>
         [Output("bgpPeerName")]
         public Output<string> BgpPeerName { get; private set; } = null!;
@@ -127,7 +129,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> PeerIpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// Status of BGP neighbors.
+        /// (String) Status of BGP neighbors.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -179,7 +181,9 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class BgpPeerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `EnableBfd` is `True`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        /// The BFD hop count. Valid values: `1` to `255`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `EnableBfd` is `True`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         /// </summary>
         [Input("bfdMultiHop")]
         public Input<int>? BfdMultiHop { get; set; }
@@ -217,7 +221,9 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class BgpPeerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `EnableBfd` is `True`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        /// The BFD hop count. Valid values: `1` to `255`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `EnableBfd` is `True`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         /// </summary>
         [Input("bfdMultiHop")]
         public Input<int>? BfdMultiHop { get; set; }
@@ -229,7 +235,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? BgpGroupId { get; set; }
 
         /// <summary>
-        /// The name of the BGP neighbor.
+        /// (String) The name of the BGP neighbor.
         /// </summary>
         [Input("bgpPeerName")]
         public Input<string>? BgpPeerName { get; set; }
@@ -253,7 +259,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PeerIpAddress { get; set; }
 
         /// <summary>
-        /// Status of BGP neighbors.
+        /// (String) Status of BGP neighbors.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
